@@ -17,6 +17,8 @@ FieldErrors purchaseOrderRefusedFields(AppLocalizations l10n, Object error) {
     PurchaseOrderRefusedField.description => {'desc-$i': l10n.purchaseOrderNeedsDescription},
     PurchaseOrderRefusedField.quantity => {'qty-$i': l10n.purchaseOrderNeedsQuantity},
     PurchaseOrderRefusedField.price => {'price-$i': l10n.purchaseOrderNeedsPrice},
+    // a price with VAT in it is refused where the line has no rate
+    PurchaseOrderRefusedField.priceGross => {'vat-$i': l10n.purchaseOrderVatUndecided},
     PurchaseOrderRefusedField.unit => {'unit-$i': l10n.masterDataUnlisted},
     PurchaseOrderRefusedField.vatRate || PurchaseOrderRefusedField.vatPercent => {'vat-$i': l10n.masterDataUnlisted},
     PurchaseOrderRefusedField.supplier => {'supplier': l10n.purchaseOrderNeedsSupplier},

@@ -25575,6 +25575,7 @@
       }
     }
   },
+  "purchaseOrderPriceNet": "{amount} sin IVA",
   "purchaseOrderPrint": "Imprimir",
   "purchaseOrderProjectClosed": "Este proyecto está cerrado. El pedido lo conserva hasta que elija otro.",
   "purchaseOrderProjectHidden": "Este pedido es para un proyecto que usted no puede abrir.",
@@ -30630,7 +30631,7 @@
   "searchWordsFunctionProjectTime": "hoja de horas, horas, tiempo de trabajo, anotar horas, informe de horas",
   "searchWordsFunctionPromotions": "rebajas, oferta, descuento",
   "searchWordsFunctionPublicHolidays": "feriado, puente, navidad, cerrado",
-  "searchWordsFunctionPurchaseOrders": "comprar, compra, reponer",
+  "searchWordsFunctionPurchaseOrders": "comprar, compra, reponer, precio con IVA",
   "searchWordsFunctionRoleManagement": "derechos, permisos, quién puede",
   "searchWordsFunctionSalesOrders": "confirmación, encargo, reservar mercancía, venta al extranjero, venta sin IVA, entrega intracomunitaria, prueba del transporte, carta de porte",
   "searchWordsFunctionScheduledExpenses": "suscripción, internet, teléfono, seguro, factura recurrente",

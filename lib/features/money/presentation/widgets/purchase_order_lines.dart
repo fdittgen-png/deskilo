@@ -44,11 +44,18 @@ class PurchaseOrderLines extends ConsumerWidget {
     _ => true,
   };
 
-  /// The columns after the item; the prices are before VAT where the order speaks of it ([withVat]), else what is paid.
+  /// The columns after the item; the prices are before VAT where the order speaks of it ([withVat]) and has it in none of them, else
+  /// what is paid. Where only some prices have the VAT in them, each says which one it is.
   List<_Column> _columns(BuildContext context, {required bool withVat}) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final money = format.moneyIn(order.currency);
+    final gross = order.lines.where((l) => l.priceGross).length;
+    final mixed = gross > 0 && gross < order.lines.length;
+    String price(PurchaseOrderLine l) => switch (money.formatMinor(l.unitPriceCents)) {
+      final amount when mixed => l.priceGross ? l10n.rosterPriceVat(amount) : l10n.purchaseOrderPriceNet(amount),
+      final amount => amount,
+    };
     Widget quantity(PurchaseOrderLine l, ExactQuantity q) => Text(purchaseQuantityInUnit(l10n, format, q, l.unit));
     return [
       (label: l10n.purchaseOrderColumnOrdered, cell: (l) => quantity(l, l.ordered)),
@@ -58,7 +65,14 @@ class PurchaseOrderLines extends ConsumerWidget {
         if (inStock case final goods?)
           (label: l10n.purchaseOrderColumnInStock, cell: (l) => goods[l.lineNo] ?? const Text(_none)),
       ],
-      (label: withVat ? l10n.purchaseOrderColumnPrice : l10n.purchaseOrderColumnPriceWithTax, cell: (l) => Text(money.formatMinor(l.unitPriceCents))),
+      (
+        label: switch (withVat) {
+          true when mixed => l10n.reportColUnitPrice,
+          true when gross == 0 => l10n.purchaseOrderColumnPrice,
+          _ => l10n.purchaseOrderColumnPriceWithTax,
+        },
+        cell: (l) => Text(price(l)),
+      ),
       (label: withVat ? l10n.purchaseOrderColumnTotal : l10n.purchasesGross, cell: (l) => Text(money.formatMinor(l.netCents))),
     ];
   }

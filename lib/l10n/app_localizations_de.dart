@@ -52612,6 +52612,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderPriceNet(String amount) {
+    return '$amount ohne MwSt.';
+  }
+
+  @override
   String get purchaseOrderPrint => 'Drucken';
 
   @override
@@ -61715,7 +61720,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionPurchaseOrders =>
-      'einkaufen, einkauf, nachbestellen';
+      'einkaufen, einkauf, nachbestellen, Preis mit MwSt., Bruttopreis';
 
   @override
   String get searchWordsFunctionRoleManagement =>

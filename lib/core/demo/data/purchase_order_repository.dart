@@ -222,6 +222,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     quantity: l.quantity,
     unit: l.unit,
     unitPriceCents: l.unitPriceCents,
+    priceGross: l.priceGross,
     vatRatePercent: l.vatRatePercent,
     vatRateId: l.vatRateId,
     sellerShipsOn: ships == null ? l.sellerShipsOn : ships.on,
@@ -356,6 +357,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
           quantity: l.quantity,
           unit: l.unit.trim(),
           unitPriceCents: l.unitPriceCents,
+          priceGross: l.priceGross ?? _keepsGross(was, l),
           vatRatePercent: l.vatRatePercent,
           vatRateId: l.vatRateId,
         ),
@@ -438,6 +440,17 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     return id;
   }
 
+  /// Whether [l], which says nothing of it, keeps the VAT in its price: a line of the order as it [was] has the same words, price and rate.
+  static bool _keepsGross(PurchaseOrder? was, PurchaseOrderLineDraft l) =>
+      was?.lines.any(
+        (w) =>
+            w.priceGross &&
+            w.description == l.description.trim() &&
+            w.unitPriceCents == l.unitPriceCents &&
+            w.vatRatePercent == l.vatRatePercent,
+      ) ??
+      false;
+
   /// Refuses the first line of [draft] the server would not take, naming its field. An order book that was given no
   /// catalogue cannot tell which items exist and takes each as named.
   void _checkLines(PurchaseOrderDraft draft) {
@@ -454,6 +467,9 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
       }
       if (l.unitPriceCents < 0) {
         throw demoFieldRefused('lines[$i].unit_price_cents', 'missing', 'a line has a unit price');
+      }
+      if ((l.priceGross ?? false) && l.vatRatePercent == null) {
+        throw demoFieldRefused('lines[$i].price_gross', 'unexpected', 'a price with VAT in it needs the rate of the line');
       }
     }
   }

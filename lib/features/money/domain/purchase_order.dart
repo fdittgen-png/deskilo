@@ -13,6 +13,7 @@ import 'dart:math' as math;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'order_closed_rest.dart';
+import 'purchase_line_amounts.dart';
 import 'purchase_match.dart';
 import 'purchase_order_line.dart';
 import 'purchase_order_mail_settings.dart';
@@ -194,7 +195,15 @@ class PurchaseOrder {
       state == PurchaseOrderState.partlyReceived && lines.any((l) => l.receivedQuantity > ExactQuantity.zero);
 
   /// What the accepted goods come to at the ordered prices, before VAT: what a bill is matched against (#4968).
-  int get acceptedCents => acceptedGoodsCents([for (final l in lines) l.accepted]);
+  int get acceptedCents => lines.fold(0, (s, l) => s + l.amountsOf(l.receivedQuantity).netCents);
+
+  /// The same with VAT, where every price of what arrived has it: then a bill also agrees by that amount. Null where one is a price
+  /// before VAT, and while nothing arrived.
+  int? get acceptedGrossCents {
+    final arrived = lines.where((l) => l.receivedQuantity > ExactQuantity.zero);
+    if (arrived.isEmpty || arrived.any((l) => !l.priceGross)) return null;
+    return arrived.fold<int>(0, (s, l) => s + l.amountsOf(l.receivedQuantity).grossCents);
+  }
 
   /// Whether any line names a VAT rate: else the order says nothing of VAT in a business that charges none.
   bool get statesVat => lines.any((l) => l.statesVat);
@@ -209,6 +218,7 @@ class PurchaseOrderLineDraft {
   const PurchaseOrderLineDraft({
     required this.quantity,
     required this.unitPriceCents,
+    this.priceGross,
     this.serviceId,
     this.variantId,
     this.saysVariant = false,
@@ -230,6 +240,9 @@ class PurchaseOrderLineDraft {
   final double quantity;
   final String unit;
   final int unitPriceCents;
+
+  /// Whether the VAT is in the price; null where nothing is said of it, to a server that does not keep it: a price before VAT.
+  final bool? priceGross;
   final double? vatRatePercent;
 
   /// The rate the person picked: the server reads the percent from it (#4479).
@@ -239,17 +252,22 @@ class PurchaseOrderLineDraft {
   /// undecided, never read as no VAT; a line already stored is decided. The form sends nothing of it.
   final bool vatDecided;
 
-  /// The line before VAT, rounded to the minor unit; 0 while its quantity
-  /// or price is not a valid entry (the form says so under the field).
-  int get netCents => quantity > 0 && unitPriceCents >= 0
-      ? (quantity * unitPriceCents).round()
-      : 0;
+  /// What the line comes to, before VAT and with it; 0 while its quantity or price is not a valid entry (the form says so under the
+  /// field), without VAT while its rate is none.
+  LineAmounts get amounts => quantity > 0 && quantity <= PurchaseOrderLimits.maxQuantity && unitPriceCents >= 0
+      ? purchaseLineAmounts(
+          quantity: orderQuantityOf(quantity),
+          unitPriceCents: unitPriceCents,
+          percent: switch (vatRatePercent) {
+            final r? when r >= 0 && r < 100 => r,
+            _ => null,
+          },
+          priceGross: priceGross ?? false,
+        )
+      : (netCents: 0, grossCents: 0);
 
-  /// Its VAT at the stated rate; 0 when none, or an invalid one, is stated.
-  int get vatCents => switch (vatRatePercent) {
-    final r? when r >= 0 && r < 100 => ((netCents * r) / 100).round(),
-    _ => 0,
-  };
+  int get netCents => amounts.netCents;
+  int get vatCents => amounts.grossCents - amounts.netCents;
 
   Map<String, Object?> toJson() => {
     'service_id': ?serviceId,
@@ -258,6 +276,7 @@ class PurchaseOrderLineDraft {
     'quantity': quantity,
     'unit': unit.trim(),
     'unit_price_cents': unitPriceCents,
+    'price_gross': ?priceGross,
     'vat_rate_id': ?vatRateId,
     if (vatRateId == null) 'vat_rate_percent': ?vatRatePercent,
   };

@@ -49,7 +49,7 @@ WeighedChange? weighDemoChange({
 }
 
 /// What the lines of [terms] cost together, each rounded to the cent.
-int _cost(CounterpartTerms terms) => terms.lines.fold(0, (sum, l) => sum + (l.quantity * l.unitPriceCents).round());
+int _cost(CounterpartTerms terms) => terms.lines.fold(0, (sum, l) => sum + l.netCents);
 
 /// Whether two lines say the same thing in the same unit.
 bool _sameThing(CounterpartLine a, CounterpartLine b) => a.description == b.description && a.unitCode == b.unitCode;
@@ -79,7 +79,7 @@ List<_Pair> _paired(CounterpartTerms was, CounterpartTerms now, Map<String, Stri
 
 /// Whether the two lines of [pair] are equal in thing, quantity and price.
 bool _sameLine(_Pair pair) => switch (pair) {
-  (final a?, final b?) => _sameThing(a, b) && a.quantity == b.quantity && a.unitPriceCents == b.unitPriceCents,
+  (final a?, final b?) => _sameThing(a, b) && a.quantity == b.quantity && a.samePrice(b),
   _ => false,
 };
 

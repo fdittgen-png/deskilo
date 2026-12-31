@@ -2,6 +2,7 @@
 //
 // The two documents of a shared order in the Demo: the seller's sales order and the buyer's purchase order, read live from
 // the stores of their businesses and written there with the businesses' own commands.
+import '../../../features/money/domain/purchase_line_amounts.dart';
 import '../../codes/dk_code.dart';
 import '../data/demo_orders_domain.dart';
 import '../data/demo_workspace_domain.dart';
@@ -31,17 +32,37 @@ CounterpartTerms demoSharedTerms(
   wantedOn: wantedOn,
 );
 
+/// The rate the linked businesses of the Demo sell under.
+const double _sellerVatPercent = 20;
+
 /// The sold [lines] as the other business reads them.
 List<CounterpartLine> demoSoldLines(List<StandaloneLine> lines) => [
   for (final l in lines)
-    CounterpartLine(
-      id: l.lineId ?? '',
-      description: l.description,
-      quantity: num.parse(l.quantity),
-      unit: l.unitLabel,
-      unitPriceCents: (num.parse(l.unitPrice) * 100).round(),
-    ),
+    switch ((num.parse(l.unitPrice) * 100).round()) {
+      final cents => _pricedLine(
+        cents,
+        l.grossPrice ? _sellerVatPercent : null,
+        (before, withVat) => CounterpartLine(
+          id: l.lineId ?? '',
+          description: l.description,
+          quantity: num.parse(l.quantity),
+          unit: l.unitLabel,
+          unitPriceCents: before,
+          priceWithVat: withVat,
+        ),
+      ),
+    },
 ];
+
+/// The line [make] builds from the price before VAT and the one with VAT, of the price [cents] that has the VAT of [percent] in it; a
+/// price before VAT where that is null.
+CounterpartLine _pricedLine(
+  int cents,
+  double? percent,
+  CounterpartLine Function(int before, ({int cents, double percent})? withVat) make,
+) => percent == null
+    ? make(cents, null)
+    : make(lineAmountsFrom(cents, percent: percent, gross: true).netCents, (cents: cents, percent: percent));
 
 /// What the purchase [order] shares; one whose rest was closed stands for what was kept.
 CounterpartTerms demoPurchaseTerms(PurchaseOrder order) => demoSharedTerms(
@@ -50,12 +71,17 @@ CounterpartTerms demoPurchaseTerms(PurchaseOrder order) => demoSharedTerms(
   [
     for (final l in order.lines)
       if (order.state != PurchaseOrderState.closed || !l.receivedQuantity.isZero)
-        CounterpartLine(
-          id: '${l.lineNo}',
-          description: l.text,
-          quantity: order.state == PurchaseOrderState.closed ? num.parse(l.receivedQuantity.text) : _whole(l.quantity),
-          unit: l.unit,
-          unitPriceCents: l.unitPriceCents,
+        _pricedLine(
+          l.unitPriceCents,
+          l.priceGross ? l.vatRatePercent : null,
+          (before, withVat) => CounterpartLine(
+            id: '${l.lineNo}',
+            description: l.text,
+            quantity: order.state == PurchaseOrderState.closed ? num.parse(l.receivedQuantity.text) : _whole(l.quantity),
+            unit: l.unit,
+            unitPriceCents: before,
+            priceWithVat: withVat,
+          ),
         ),
   ],
   wantedOn: order.expectedOn,
@@ -68,8 +94,32 @@ StandaloneLine demoLineToSell(CounterpartLine l) => StandaloneLine(
   unitCode: 'piece',
   unitLabel: l.unit,
   // a price nobody has stated is left to the seller, who writes it before confirming
-  unitPrice: l.priced ? _decimal(l.unitPriceCents) : '',
+  unitPrice: l.priced ? _sellerPrice(l).price : '',
+  grossPrice: _sellerPrice(l).gross,
 );
+
+/// The price of [l] as the seller enters it: with VAT where that is the seller's own rate, else the one before VAT.
+({String price, bool gross}) _sellerPrice(CounterpartLine l) => switch (l.priceWithVat) {
+  (:final cents, percent: _sellerVatPercent) => (price: _decimal(cents), gross: true),
+  _ => (price: _decimal(l.unitPriceCents), gross: false),
+};
+
+/// The price a line of the buyer has after [sale]: its own as typed while it is the same, else the seller's, with VAT where the rate is
+/// the one of the line; a new line takes the seller's rate with it.
+({int cents, bool gross, double? percent}) _buyerPrice(CounterpartLine sale, PurchaseOrderLine? was) {
+  if (was != null) {
+    final own = _pricedLine(
+      was.unitPriceCents,
+      was.priceGross ? was.vatRatePercent : null,
+      (before, withVat) => CounterpartLine(id: '', description: '', quantity: sale.quantity, unitPriceCents: before, priceWithVat: withVat),
+    );
+    if (sale.samePrice(own)) return (cents: was.unitPriceCents, gross: was.priceGross, percent: was.vatRatePercent);
+  }
+  final price = sale.priceWithVat;
+  return price != null && (was == null || was.vatRatePercent == price.percent)
+      ? (cents: price.cents, gross: true, percent: price.percent)
+      : (cents: sale.unitPriceCents, gross: false, percent: was?.vatRatePercent);
+}
 
 /// [cents] as a price is entered: units and two decimals.
 String _decimal(int cents) => '${cents ~/ 100}.${(cents % 100).toString().padLeft(2, '0')}';
@@ -202,8 +252,9 @@ class DemoSharedDocuments implements SharedOrderDocuments {
         description: other ? sale.description : was?.description ?? sale.description,
         quantity: sale.quantity.toDouble(),
         unit: sale.unit,
-        unitPriceCents: sale.unitPriceCents,
-        vatRatePercent: was?.vatRatePercent,
+        unitPriceCents: _buyerPrice(sale, was).cents,
+        priceGross: _buyerPrice(sale, was).gross,
+        vatRatePercent: _buyerPrice(sale, was).percent,
         vatRateId: was?.vatRateId,
         sellerShipsOn: was?.sellerShipsOn,
         receivedQuantity: was?.receivedQuantity,
@@ -239,7 +290,7 @@ class DemoSharedDocuments implements SharedOrderDocuments {
         if (arrived > 0 && (other || sale.quantity < arrived)) return held(CounterpartSyncReason.received, was.lineNo);
         final bill = _billOf(row, order, was.lineNo);
         if (bill.isNotEmpty &&
-            (other || sale.quantity < was.quantity || sale.unitPriceCents != was.unitPriceCents)) {
+            (other || sale.quantity < was.quantity || !sale.samePrice(purchase))) {
           return held(CounterpartSyncReason.billed, was.lineNo, bill);
         }
       }
@@ -303,14 +354,14 @@ class DemoSharedDocuments implements SharedOrderDocuments {
                 // a line the order has keeps all of its own but the quantity, and the price where another one is stated
                 final kept when sameWords(sold[l.id]!, l) => kept.copyWith(
                   quantity: '${l.quantity}',
-                  unitPrice: l.priced && l.unitPriceCents != sold[l.id]!.unitPriceCents
-                      ? _decimal(l.unitPriceCents)
-                      : null,
+                  unitPrice: l.priced && !l.samePrice(sold[l.id]!) ? _sellerPrice(l).price : null,
+                  grossPrice: l.priced && !l.samePrice(sold[l.id]!) ? _sellerPrice(l).gross : null,
                 ),
                 final kept => kept.copyWith(
                   description: l.description,
                   quantity: '${l.quantity}',
-                  unitPrice: l.priced ? _decimal(l.unitPriceCents) : null,
+                  unitPrice: l.priced ? _sellerPrice(l).price : null,
+                  grossPrice: l.priced ? _sellerPrice(l).gross : null,
                 ),
               },
           ],

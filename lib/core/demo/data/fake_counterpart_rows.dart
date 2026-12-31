@@ -191,16 +191,17 @@ List<PairedLines> pairedLines(Map<String, String> matches, CounterpartTerms? sal
 /// Whether two lines name the same thing.
 bool sameWords(CounterpartLine a, CounterpartLine b) => a.description == b.description && a.unit == b.unit;
 
-/// [line] with what is given here in place of its own.
-CounterpartLine lineWith(CounterpartLine line, {String? match, num? quantity, int? unitPriceCents}) => CounterpartLine(
+/// [line] with what is given here in place of its own; [pricedAs] is the line whose price it gets.
+CounterpartLine lineWith(CounterpartLine line, {String? match, num? quantity, CounterpartLine? pricedAs}) => CounterpartLine(
   id: line.id,
   description: line.description,
   quantity: quantity ?? line.quantity,
-  unitPriceCents: unitPriceCents ?? line.unitPriceCents,
+  unitPriceCents: (pricedAs ?? line).unitPriceCents,
   unit: line.unit,
   unitCode: line.unitCode,
   articleCode: line.articleCode,
-  priced: line.priced || unitPriceCents != null,
+  priced: line.priced || pricedAs != null,
+  priceWithVat: (pricedAs ?? line).priceWithVat,
   match: match ?? line.match,
 );
 

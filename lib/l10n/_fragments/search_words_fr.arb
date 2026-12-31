@@ -44,7 +44,7 @@
   "searchWordsFunctionOnlinePayments": "carte bancaire, stripe, mollie",
   "searchWordsFunctionInvoiceCreditNotes": "remboursement, rembourser, annuler une facture",
   "searchWordsFunctionPremisesLease": "salles que nous louons, propriétaire, bailleur, locataire, quelles salles utilisons-nous, que se passe-t-il à la fin du bail",
-  "searchWordsFunctionPurchaseOrders": "acheter, achat",
+  "searchWordsFunctionPurchaseOrders": "acheter, achat, prix TTC",
   "searchWordsFunctionCustomerQuotes": "estimation, proposition, acompte, arrhes, avance",
   "searchWordsFunctionSalesOrders": "bon de commande, confirmation, précommande, vente à l’étranger, vente sans TVA, livraison intracommunautaire, preuve du transport, lettre de voiture",
   "searchWordsFunctionSupplyExpenses": "reçu, note de frais, rembourser",

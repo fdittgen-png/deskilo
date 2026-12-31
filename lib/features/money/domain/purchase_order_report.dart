@@ -16,14 +16,18 @@ typedef PurchaseOrderFormats = ({
   String Function(int minor) money,
   String Function(DateTime day) date,
   String Function(double quantity) quantity,
+  OrderPriceWords priced,
 });
 
 /// When an order is issued and by whom (the space's name), and whether that business charges VAT.
 typedef PurchaseOrderIssue = ({DateTime on, String by, bool chargesVat});
 
+/// Writes the [amount] of a price with the words that say whether the VAT is in it ([gross]) or comes on top.
+typedef OrderPriceWords = String Function(String amount, {required bool gross});
+
 /// The data of [order] to [supplier] for the `purchase_order` kind, under
 /// [letterhead] (the space's name, address and legal mentions). Where the business charges no VAT, an order that names no
-/// rate has no amount before VAT, since its prices are what is paid.
+/// rate has no amount before VAT, since its prices are what is paid. Where a price has the VAT in it, each says which one it is.
 Map<String, Object?> purchaseOrderReportData(
   PurchaseOrder order, {
   required Supplier? supplier,
@@ -63,7 +67,10 @@ Map<String, Object?> purchaseOrderReportData(
             ? l.text
             : '${l.text} (${l.unit})',
         'qty': format.quantity(l.quantity),
-        'unit_price': format.money(l.unitPriceCents),
+        'unit_price': switch (format.money(l.unitPriceCents)) {
+          final amount when order.lines.any((l) => l.priceGross) => format.priced(amount, gross: l.priceGross),
+          final amount => amount,
+        },
         'amount': format.money(l.netCents),
       },
   ],

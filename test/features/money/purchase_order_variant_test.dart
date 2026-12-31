@@ -208,7 +208,7 @@ void main() {
         lines: [line(1, variant: 'Colour: Red', unit: 'piece'), line(2, variant: 'Colour: Blue'), line(3, unit: 'piece'), line(4)],
       ),
       supplier: null,
-      format: (money: (m) => '$m', date: (d) => '$d', quantity: (q) => '$q'),
+      format: (money: (m) => '$m', date: (d) => '$d', quantity: (q) => '$q', priced: (a, {required gross}) => a),
       issued: (on: DateTime(2026, 11, 4), by: 'Bar', chargesVat: true),
     );
     expect([for (final l in data['lines']! as List) (l as Map)['label']], [

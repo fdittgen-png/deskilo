@@ -189,7 +189,7 @@ class FakeCounterpartChanges {
     if (terms != null) ...[
       terms.currency,
       terms.wantedOn,
-      for (final l in terms.lines) (l.id, l.description, l.quantity, l.unit, l.priced ? l.unitPriceCents : null),
+      for (final l in terms.lines) (l.id, l.description, l.quantity, l.unit, l.priced ? (l.unitPriceCents, l.priceWithVat) : null),
     ],
   ].join('|');
 
@@ -550,9 +550,9 @@ class FakeCounterpartChanges {
     final wish = row.waiting(CounterpartSide.buyer);
     final now = (await documents.stated(row, CounterpartSide.buyer)).terms;
     if (wish == null || wish.kind != CounterpartAskKind.revise || now == null) return;
-    final prices = {for (final l in now.lines) l.id: l.unitPriceCents};
+    final prices = {for (final l in now.lines) l.id: l};
     final terms = termsWith(wish.terms!, [
-      for (final l in wish.terms!.lines) lineWith(l, unitPriceCents: prices[l.id]),
+      for (final l in wish.terms!.lines) lineWith(l, pricedAs: prices[l.id]),
     ], wantedOn: wish.terms!.wantedOn);
     wish.terms = terms;
     if (!_asksNothing(now, terms)) return;

@@ -52105,6 +52105,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderPriceNet(String amount) {
+    return '$amount before VAT';
+  }
+
+  @override
   String get purchaseOrderPrint => 'Print';
 
   @override
@@ -61115,7 +61120,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsFunctionPublicHolidays => 'bank holiday, closed days';
 
   @override
-  String get searchWordsFunctionPurchaseOrders => 'buy, reorder';
+  String get searchWordsFunctionPurchaseOrders =>
+      'buy, reorder, price with VAT, gross price';
 
   @override
   String get searchWordsFunctionRoleManagement =>

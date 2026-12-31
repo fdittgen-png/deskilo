@@ -69566,6 +69566,15 @@
       }
     }
   },
+  "purchaseOrderPriceNet": "{amount} before VAT",
+  "@purchaseOrderPriceNet": {
+    "description": "A price of an order line beside others that have the VAT in them: this one is before VAT",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderPrint": "Print",
   "@purchaseOrderPrint": {
     "description": "#3307 purchase orders"
@@ -80813,7 +80822,7 @@
   "@searchWordsFunctionPublicHolidays": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Public holidays\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionPurchaseOrders": "buy, reorder",
+  "searchWordsFunctionPurchaseOrders": "buy, reorder, price with VAT, gross price",
   "@searchWordsFunctionPurchaseOrders": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Order from suppliers\"; words a person would type, not a translation"
   },

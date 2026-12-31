@@ -15,6 +15,7 @@
   "purchaseOrderFreeText": "Testo libero",
   "purchaseOrderDescription": "Cosa si ordina",
   "purchaseOrderUnit": "Unità (es. scatola)",
+  "purchaseOrderPriceNet": "{amount} senza IVA",
   "purchaseOrderUnitPrice": "Prezzo unitario IVA esclusa",
   "purchaseOrderVatRate": "Aliquota IVA (%)",
   "purchaseOrderAddLine": "Aggiungi una riga",

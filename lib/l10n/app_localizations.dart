@@ -79183,6 +79183,12 @@ abstract class AppLocalizations {
   /// **'The supplier\'s price is {price}. This order is in {currency}: the price is not converted.'**
   String purchaseOrderPriceElsewhere(String price, String currency);
 
+  /// A price of an order line beside others that have the VAT in them: this one is before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} before VAT'**
+  String purchaseOrderPriceNet(String amount);
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
@@ -92588,7 +92594,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Order from suppliers"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'buy, reorder'**
+  /// **'buy, reorder, price with VAT, gross price'**
   String get searchWordsFunctionPurchaseOrders;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Role management"; words a person would type, not a translation

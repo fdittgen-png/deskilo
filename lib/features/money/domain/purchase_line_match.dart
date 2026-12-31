@@ -20,6 +20,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'purchase_draft.dart';
 import 'purchase_line.dart';
+import 'purchase_line_amounts.dart';
 import 'purchase_match.dart';
 import 'purchase_order.dart';
 import 'purchase_order_receipt.dart';
@@ -54,7 +55,8 @@ class MatchBillLine {
     this.description = '',
     this.unit = '',
     this.advance = false,
-  });
+    int? grossCents,
+  }) : grossCents = grossCents ?? netCents;
 
   factory MatchBillLine.fromJson(JsonReader r) => MatchBillLine(
     serviceId: r.stringOrNull('service_id'),
@@ -66,6 +68,7 @@ class MatchBillLine {
       grossCents: r.integer('gross_cents'),
       taxCents: r.intOrNull('tax_cents'),
     ),
+    grossCents: r.integer('gross_cents'),
     advance: const {'prepayment', 'deposit'}.contains(r.stringOr('recognition_kind')),
   );
 
@@ -76,6 +79,7 @@ class MatchBillLine {
     quantity: orderQuantityOf(l.chargedQuantity),
     unit: l.chargedUnit,
     netCents: lineNetCents(grossCents: l.grossCents, taxCents: l.taxCents),
+    grossCents: l.grossCents,
     advance: const {PurchasePurpose.prepayment, PurchasePurpose.deposit}.contains(PurchasePurpose.fromWire(l.recognitionKind)),
   );
 
@@ -84,6 +88,9 @@ class MatchBillLine {
   final ExactQuantity quantity;
   final String unit;
   final int netCents;
+
+  /// The same with its VAT.
+  final int grossCents;
 
   /// A prepayment or a deposit (its purpose).
   final bool advance;
@@ -157,7 +164,6 @@ class OrderBills {
 
 ExactQuantity _max0(ExactQuantity q) => q.isNegative ? ExactQuantity.zero : q;
 ExactQuantity _min(ExactQuantity a, ExactQuantity b) => a <= b ? a : b;
-int _at(ExactQuantity q, int unitPriceCents) => acceptedGoodsCents([(accepted: q, unitPriceCents: unitPriceCents)]);
 
 /// One order line compared: everything in the order line's unit, at its ordered price.
 class LineComparison {
@@ -167,6 +173,7 @@ class LineComparison {
     required this.billedBefore,
     required this.proposed,
     required this.proposedNetCents,
+    this.proposedGrossCents,
     this.pendingElsewhere,
   });
 
@@ -181,6 +188,9 @@ class LineComparison {
   /// What this bill charges of the line, and its net.
   final ExactQuantity proposed;
   final int proposedNetCents;
+
+  /// The same with VAT, where the bill may agree with the order by that amount as well; null where it may not.
+  final int? proposedGrossCents;
 
   /// What other bills awaiting approval charge of the line: the same goods may be claimed twice.
   final ExactQuantity? pendingElsewhere;
@@ -197,13 +207,25 @@ class LineComparison {
   ExactQuantity get unmatched => _max0(proposed - available);
 
   /// What the matched part comes to at the ordered price.
-  int get expectedCents => _at(_min(proposed, available), line.unitPriceCents);
+  int get expectedCents => _expected.netCents;
+
+  LineAmounts get _expected => line.amountsOf(_min(proposed, available));
+
+  /// Whether the bill charges no more than [ordered] with VAT, where that amount counts: how the supplier rounded the tax of the line
+  /// makes no difference then.
+  bool _agreesWithVat(LineAmounts ordered) => switch (proposedGrossCents) {
+    final gross? => gross == ordered.grossCents,
+    null => false,
+  };
 
   /// What this bill charges beyond the accepted goods at the ordered prices; never below zero.
-  int get exposureCents => proposedNetCents > expectedCents ? proposedNetCents - expectedCents : 0;
+  int get exposureCents => proposedNetCents > expectedCents && !_agreesWithVat(_expected) ? proposedNetCents - expectedCents : 0;
 
   /// The bill's price against the ordered price for the quantity it charges: above zero it charges more.
-  int get priceDifferenceCents => proposedNetCents - _at(proposed, line.unitPriceCents);
+  int get priceDifferenceCents {
+    final ordered = line.amountsOf(proposed);
+    return _agreesWithVat(ordered) ? 0 : proposedNetCents - ordered.netCents;
+  }
 
   bool get matches => unmatched.isZero && exposureCents == 0;
 }
@@ -273,34 +295,42 @@ typedef BillAmounts = ({int grossCents, int taxCents});
 
 /// What charging [quantity] of [line] comes to at the ordered price, with the line's VAT.
 BillAmounts billAmountsOf(PurchaseOrderLine line, ExactQuantity quantity) {
-  final net = _at(quantity, line.unitPriceCents);
-  final tax = line.vatOn(net);
-  return (grossCents: net + tax, taxCents: tax);
+  final amounts = line.amountsOf(quantity);
+  return (grossCents: amounts.grossCents, taxCents: amounts.grossCents - amounts.netCents);
 }
 
-/// What the accepted goods of the order of [of] leave to charge: each line with its quantity and its amount before VAT.
+/// A part of an order line with what it comes to.
+typedef _LinePart = ({PurchaseOrderLine line, ExactQuantity quantity, LineAmounts amounts});
+
+/// What the accepted goods of the order of [of] leave to charge: each line with its quantity and its amounts.
 /// Never more in all than the accepted goods less every approved bill, which is what the server holds a bill against: an
-/// earlier bill that names no item lowers it too, taken off the lines in their order. Null while nothing was accepted.
-List<({PurchaseOrderLine line, ExactQuantity quantity, int netCents})>? _leftToCharge(OrderBills of, {UnitStep? unitStep}) {
+/// earlier bill that names no item lowers it too, taken off the lines in their order. Reckoned with VAT where every price of what
+/// arrived has it, else before VAT. Null while nothing was accepted.
+List<_LinePart>? _leftToCharge(OrderBills of, {UnitStep? unitStep}) {
   final lines = of.order.lines;
   if (lines.every((l) => l.receivedQuantity.isZero)) return null;
   final before = _billedByLine(of, unitStep: unitStep).before;
   final quantities = [for (final l in lines) _max0(l.receivedQuantity - (before[l.lineNo] ?? ExactQuantity.zero))];
-  final nets = [for (final (i, l) in lines.indexed) _at(quantities[i], l.unitPriceCents)];
+  final acceptedGross = of.order.acceptedGrossCents;
+  final withVat = acceptedGross != null;
+  final whole = [for (final (i, l) in lines.indexed) l.amountsOf(quantities[i])];
+  int chargedOf(LineAmounts a) => withVat ? a.grossCents : a.netCents;
+  final amounts = whole.map(chargedOf).toList();
   final left = expectedPayableCents(
-    acceptedCents: of.order.acceptedCents,
+    acceptedCents: acceptedGross ?? of.order.acceptedCents,
     billedBeforeCents: of.bills
         .where((b) => b.approved && !b.credit)
-        .fold(0, (s, b) => b.lines.fold(s, (t, l) => t + l.netCents)),
+        .fold(0, (s, b) => b.lines.fold(s, (t, l) => t + (withVat ? l.grossCents : l.netCents))),
   );
-  var over = nets.fold(0, (s, n) => s + n) - left;
-  final out = <({PurchaseOrderLine line, ExactQuantity quantity, int netCents})>[];
+  var over = amounts.fold(0, (s, n) => s + n) - left;
+  final out = <_LinePart>[];
   for (final (i, l) in lines.indexed) {
-    final off = over <= 0 ? 0 : (over < nets[i] ? over : nets[i]);
+    final off = over <= 0 ? 0 : (over < amounts[i] ? over : amounts[i]);
     over -= off;
     // a line whose whole amount an earlier bill already took has nothing left of it
-    final none = off > 0 && off == nets[i];
-    out.add((line: l, quantity: none ? ExactQuantity.zero : quantities[i], netCents: nets[i] - off));
+    final none = off > 0 && off == amounts[i];
+    final charged = off == 0 ? whole[i] : lineAmountsFrom(amounts[i] - off, percent: l.vatRatePercent, gross: withVat);
+    out.add((line: l, quantity: none ? ExactQuantity.zero : quantities[i], amounts: charged));
   }
   return out;
 }
@@ -316,19 +346,19 @@ typedef BillLineUse = ({PurchasePurpose purpose, bool isService, double deductib
 List<PurchaseLineDraft> billLinesOf(OrderBills of, {required BillLineUse Function(PurchaseOrderLine line) useOf, UnitStep? unitStep, int? only}) {
   final left =
       _leftToCharge(of, unitStep: unitStep) ??
-      [for (final l in of.order.lines) (line: l, quantity: l.ordered, netCents: _at(l.ordered, l.unitPriceCents))];
+      [for (final l in of.order.lines) (line: l, quantity: l.ordered, amounts: l.amounts)];
   return [
-    for (final (:line, :quantity, :netCents) in left)
-      if (!quantity.isZero && (only == null || line.lineNo == only)) _billLine(line, double.parse(quantity.text), netCents, useOf(line)),
+    for (final (:line, :quantity, :amounts) in left)
+      if (!quantity.isZero && (only == null || line.lineNo == only)) _billLine(line, double.parse(quantity.text), amounts, useOf(line)),
   ];
 }
 
-/// [quantity] of the order line [l] as a line of a bill, at [netCents] before its VAT.
-PurchaseLineDraft _billLine(PurchaseOrderLine l, double quantity, int netCents, BillLineUse use) {
-  final tax = l.vatOn(netCents);
+/// [quantity] of the order line [l] as a line of a bill that comes to [amounts].
+PurchaseLineDraft _billLine(PurchaseOrderLine l, double quantity, LineAmounts amounts, BillLineUse use) {
+  final tax = amounts.grossCents - amounts.netCents;
   final item = l.serviceId;
   return PurchaseLineDraft.atRate(
-    grossCents: netCents + tax,
+    grossCents: amounts.grossCents,
     percent: l.vatRatePercent ?? 0,
     deductiblePct: use.deductiblePct,
     description: l.text,
@@ -356,7 +386,8 @@ BillComparison compareBill({
   if (of.order.currency != billCurrency) return const BillComparison(whole: LineMatchSkip.otherCurrency);
   final lines = of.order.lines;
   final (:before, :pending) = _billedByLine(of, billId: billId, unitStep: unitStep);
-  final charged = <int, ({ExactQuantity q, int net})>{};
+  final withVat = of.order.acceptedGrossCents != null;
+  final charged = <int, ({ExactQuantity q, int net, int gross})>{};
   final skipped = <({MatchBillLine line, LineMatchSkip why})>[];
   for (final l in proposed) {
     final a = _allocate(l, lines, unitStep: unitStep);
@@ -365,7 +396,7 @@ BillComparison compareBill({
       continue;
     }
     final was = charged[a.line!.lineNo];
-    charged[a.line!.lineNo] = (q: (was?.q ?? ExactQuantity.zero) + a.quantity, net: (was?.net ?? 0) + l.netCents);
+    charged[a.line!.lineNo] = (q: (was?.q ?? ExactQuantity.zero) + a.quantity, net: (was?.net ?? 0) + l.netCents, gross: (was?.gross ?? 0) + l.grossCents);
   }
   return BillComparison(
     lines: [
@@ -377,6 +408,7 @@ BillComparison compareBill({
             billedBefore: before[o.lineNo] ?? ExactQuantity.zero,
             proposed: c.q,
             proposedNetCents: c.net,
+            proposedGrossCents: withVat ? c.gross : null,
             pendingElsewhere: pending[o.lineNo],
           ),
     ],

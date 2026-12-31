@@ -41,7 +41,7 @@ FakePurchaseOrderRepository demoPurchaseOrders(
   // #4968 -- an approved bill is matched against the goods its order accepted, as the server holds it
   purchasing.purchases.orderOfBill = (purchaseId) {
     final order = repo.orders.byId(repo.billOrders[purchaseId]);
-    return order == null ? null : (orderId: order.id, acceptedCents: order.acceptedCents, currency: order.currency);
+    return order == null ? null : (orderId: order.id, acceptedCents: order.acceptedCents, acceptedGrossCents: order.acceptedGrossCents, currency: order.currency);
   };
   return repo;
 }

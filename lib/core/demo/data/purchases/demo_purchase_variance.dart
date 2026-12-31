@@ -7,8 +7,9 @@ import 'demo_purchase_book.dart';
 import 'demo_purchase_rules.dart';
 import 'demo_purchases_domain.dart';
 
-/// The order a Demo bill charges: its id, what its accepted goods come to, and its currency.
-typedef DemoBillOrder = ({String orderId, int acceptedCents, String currency});
+/// The order a Demo bill charges: its id, what its accepted goods come to before VAT and, where every price of them has the VAT in
+/// it, with VAT, and its currency.
+typedef DemoBillOrder = ({String orderId, int acceptedCents, int? acceptedGrossCents, String currency});
 
 /// The comparison of the Demo's bills with the goods their orders accepted.
 mixin DemoPurchaseVariance on DemoPurchaseBook {
@@ -19,12 +20,16 @@ mixin DemoPurchaseVariance on DemoPurchaseBook {
   DemoBillOrder? Function(String purchaseId)? orderOfBill;
 
   /// What the bill [d] charges before tax, less the credit notes applied to it.
-  int _billedNetCents(PurchaseDetail d) {
-    int netOf(PurchaseDetail x) => x.lines.fold(
-      0,
-      (sum, l) => sum + lineNetCents(netCents: l.netCents, grossCents: l.grossCents, taxCents: l.taxCents),
-    );
-    return demoNotesOf(this, d.summary.id).fold(netOf(d), (sum, note) => sum - netOf(note));
+  int _billedNetCents(PurchaseDetail d) =>
+      _less(d, (l) => lineNetCents(netCents: l.netCents, grossCents: l.grossCents, taxCents: l.taxCents));
+
+  /// The same with tax.
+  int _billedGrossCents(PurchaseDetail d) => _less(d, (l) => l.grossCents);
+
+  /// The sum of [amount] over the lines of the bill [d], less its credit notes.
+  int _less(PurchaseDetail d, int Function(PurchaseLine line) amount) {
+    int of(PurchaseDetail x) => x.lines.fold(0, (sum, l) => sum + amount(l));
+    return demoNotesOf(this, d.summary.id).fold(of(d), (sum, note) => sum - of(note));
   }
 
   /// Whether the bill [purchaseId] agrees with the accepted goods of its order, and what those goods leave to charge
@@ -45,13 +50,22 @@ mixin DemoPurchaseVariance on DemoPurchaseBook {
       billedBeforeCents: others.fold(0, (sum, d) => sum + _billedNetCents(d)),
     );
     final bill = held[i];
-    return (
-      agrees: !varianceHeld(
-        billedNetCents: _billedNetCents(bill),
-        expectedCents: expected,
-        tolerancePercent: varianceTolerancePercent,
-        sameCurrency: bill.summary.currency.isEmpty || bill.summary.currency == order.currency,
+    bool agrees(int billed, int expected) => !varianceHeld(
+      billedNetCents: billed,
+      expectedCents: expected,
+      tolerancePercent: varianceTolerancePercent,
+      sameCurrency: bill.summary.currency.isEmpty || bill.summary.currency == order.currency,
+    );
+    // where every price has the VAT in it, the amount with VAT agrees as well as the one before it
+    final withVat = switch (order.acceptedGrossCents) {
+      final gross? => expectedPayableCents(
+        acceptedCents: gross,
+        billedBeforeCents: others.fold(0, (sum, d) => sum + _billedGrossCents(d)),
       ),
+      null => null,
+    };
+    return (
+      agrees: agrees(_billedNetCents(bill), expected) || (withVat != null && agrees(_billedGrossCents(bill), withVat)),
       expectedCents: expected,
     );
   }

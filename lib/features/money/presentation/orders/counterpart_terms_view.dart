@@ -93,7 +93,7 @@ class _Line extends StatelessWidget {
             Text(
               context.l10n.counterpartLineTimes(
                 format.quantityText('${line.quantity}', unit: line.unit),
-                line.priced ? money.formatMinor(line.unitPriceCents) : context.l10n.counterpartPriceOpen,
+                line.priced ? counterpartPriceText(context.l10n, money, line) : context.l10n.counterpartPriceOpen,
               ),
               style: Theme.of(context).textTheme.bodySmall,
             ),

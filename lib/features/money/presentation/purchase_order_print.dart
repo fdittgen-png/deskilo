@@ -77,11 +77,11 @@ class PurchaseOrderPrint {
         money: money.formatMinor,
         date: day.format,
         quantity: quantity.format,
+        priced: (amount, {required gross}) => gross ? l10n.rosterPriceVat(amount) : l10n.purchaseOrderPriceNet(amount),
       ),
       issued: (on: ref.read(clockProvider).now(), by: letterhead.name, chargesVat: ref.read(businessChargesVatProvider)),
       contactName: contact?.name ?? '',
-      letterhead: letterhead.data,
-    );
+      letterhead: letterhead.data,    );
     return (
       letter: prepareLetter(
         context,

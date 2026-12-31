@@ -25575,6 +25575,7 @@
       }
     }
   },
+  "purchaseOrderPriceNet": "{amount} hors TVA",
   "purchaseOrderPrint": "Imprimer",
   "purchaseOrderProjectClosed": "Ce projet est clôturé. La commande le conserve tant que vous n’en choisissez pas un autre.",
   "purchaseOrderProjectHidden": "Cette commande est pour un projet que vous ne pouvez pas ouvrir.",
@@ -30630,7 +30631,7 @@
   "searchWordsFunctionProjectTime": "feuille de temps, heures, temps de travail, saisie des heures, rapport d’heures",
   "searchWordsFunctionPromotions": "soldes, offre spéciale, réduction",
   "searchWordsFunctionPublicHolidays": "fermé, congés, pont, noël",
-  "searchWordsFunctionPurchaseOrders": "acheter, achat",
+  "searchWordsFunctionPurchaseOrders": "acheter, achat, prix TTC",
   "searchWordsFunctionRoleManagement": "droits, autorisations, qui peut",
   "searchWordsFunctionSalesOrders": "bon de commande, confirmation, précommande, vente à l’étranger, vente sans TVA, livraison intracommunautaire, preuve du transport, lettre de voiture",
   "searchWordsFunctionScheduledExpenses": "abonnement, internet, téléphone, assurance, facture récurrente",

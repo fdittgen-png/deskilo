@@ -231,7 +231,7 @@ void main() {
     Map<String, Object?> data(String contact) => purchaseOrderReportData(
       o,
       supplier: _alpha,
-      format: (money: (m) => '$m', date: (d) => '$d', quantity: (q) => '$q'),
+      format: (money: (m) => '$m', date: (d) => '$d', quantity: (q) => '$q', priced: (a, {required gross}) => a),
       issued: (on: DateTime(2026, 11, 4), by: 'Atelier', chargesVat: true),
       contactName: contact,
     );
@@ -251,6 +251,7 @@ void main() {
           money: (minor) => '€${(minor / 100).toStringAsFixed(2)}',
           date: (d) => '${d.day}/${d.month}/${d.year}',
           quantity: (q) => q.toStringAsFixed(0),
+          priced: (a, {required gross}) => a,
         ),
         issued: (on: DateTime(2026, 11, 4), by: 'Atelier', chargesVat: true),
         letterhead: const {'workspace': 'Atelier'},
@@ -278,7 +279,7 @@ void main() {
     final data = purchaseOrderReportData(
       o,
       supplier: _alpha,
-      format: (money: (m) => '$m', date: (d) => '${d.day}/${d.month}/${d.year}', quantity: (q) => '$q'),
+      format: (money: (m) => '$m', date: (d) => '${d.day}/${d.month}/${d.year}', quantity: (q) => '$q', priced: (a, {required gross}) => a),
       issued: (on: DateTime(2026, 11, 4), by: 'Atelier', chargesVat: true),
       letterhead: const {'workspace': 'Atelier', 'workspace_address': '2 place Haute'},
     );

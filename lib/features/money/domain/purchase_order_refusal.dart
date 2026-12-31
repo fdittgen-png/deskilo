@@ -13,6 +13,9 @@ enum PurchaseOrderRefusedField {
   description('description'),
   quantity('quantity'),
   price('unit_price_cents'),
+
+  /// Whether the VAT is in the price.
+  priceGross('price_gross'),
   unit('unit'),
   vatRate('vat_rate_id'),
   vatPercent('vat_rate_percent'),
