@@ -223,6 +223,9 @@ What was found on the way:
 - Own money put in has no end of its own at the bank: it is set aside as Privé, which books nothing.
 - The walk has no way to read a PDF. F1 and A1 are compared with the words of the page: number, amounts before VAT, VAT and total, for
   F1 the day as well. Whether the printed papers carry the VAT number, the rate and, on A1, the number of F2 is for a person to look at.
+- The 40.00 of F6 name their invoice, and 40.00 were paid back for A3 two days before. The app asks first whether that payment came
+  back, with it chosen; "Décider autrement" leads on to the invoice. Nothing is booked without a reason typed in. The better order is
+  the invoice first (#5846).
 - The comparison of a bill with its order showed the code of the unit, "10 piece". It says "10 pièces" now, as the other pages do.
 
 ## Questions for the accountant

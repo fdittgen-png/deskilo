@@ -132,6 +132,8 @@ export function movementRow(cents, language) {
  * holds the movement is opened first then, so that one failure does not take the next steps with it.
  */
 async function openMovement(app, t, cents) {
+  await app.see(t('bankPageStatements')); // the page loaded again is drawn before it is read
+  await app.idle();
   if (await app.has(t('bankPageChoose'))) {
     const { day } = BANK.find(({ amount }) => amount === cents);
     await app.tap(shownDay(february(STATEMENTS.findLast((first) => first <= day)), t.language) + ' –');
@@ -155,10 +157,17 @@ async function payBill(owner, t, key, { gross } = totalsOf(BILLS[key])) {
   });
 }
 
-/** Takes the movement of [cents] as a part of the invoice [key], of which [rest] then stays open. */
-async function takePart(owner, t, key, { cents, rest }) {
+/**
+ * Takes the movement of [cents] as a part of the invoice [key], of which [rest] then stays open. With [asBack] the same
+ * amount left the bank a few days before, so the app asks first whether that payment came back: it did not.
+ */
+async function takePart(owner, t, key, { cents, rest, asBack = false }) {
   await owner.step('takes the part of ' + key, async (app) => {
     await openMovement(app, t, cents);
+    if (asBack) {
+      await app.see(t('bankReturnTitle'));
+      await app.tap(t('bankPairElse'));
+    }
     await app.tap(numberOf(key));
     await app.see(t('bankReviewRestOpen', { amount: money(rest, t.language) }));
     await app.tap(t('bankReviewConfirmPartial', { amount: money(cents, t.language) }));
@@ -258,7 +267,7 @@ export async function settleByMonthEnd(owner, t) {
   await startOver(owner, t);
   await readFile(owner, t, lines, 3);
   await takePart(owner, t, 'F4', { cents: paid[REST], rest: LEFT.givenUp.F4 });
-  await takePart(owner, t, 'F6', { cents: paid[F6_PART], rest: LEFT.customers.F6 });
+  await takePart(owner, t, 'F6', { cents: paid[F6_PART], rest: LEFT.customers.F6, asBack: true });
   await findRefund(owner, t, 'A2', -paid[CARD_BACK]);
   await findRefund(owner, t, 'A3', -paid[BACK_1]);
   await findRefund(owner, t, 'A3', -paid[BACK_2]);
