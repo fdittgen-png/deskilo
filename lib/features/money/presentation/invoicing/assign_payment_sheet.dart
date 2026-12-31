@@ -13,7 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/cents.dart';
-import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -340,7 +339,7 @@ class _AssignPaymentBodyState extends ConsumerState<_AssignPaymentBody> {
     final due = moneyIn.formatMinor(r.openMinor);
     final caption = r.dueOn == null
         ? l10n.assignPaymentRowCaptionNoDate(due)
-        : l10n.assignPaymentRowCaption(format.dates(DateShape.date).format(r.dueOn!), due);
+        : l10n.assignPaymentRowCaption(format.calendarDay(r.dueOn!), due);
     return Padding(
       key: ValueKey('assign-payment-row-${r.invoiceId}'),
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
