@@ -7,10 +7,10 @@ import 'dart:ui' show VoidCallback;
 /// closed.
 final class RefusalAction {
   /// A button named [label] that opens the page at [route].
-  const RefusalAction.open(this.label, String this.route) : run = null;
+  const RefusalAction.open(this.label, String this.route, {this.ofPage = false}) : run = null;
 
   /// A button named [label] that runs [run].
-  const RefusalAction.run(this.label, VoidCallback this.run) : route = null;
+  const RefusalAction.run(this.label, VoidCallback this.run) : route = null, ofPage = false;
 
   /// The words of the button, in the reader's language.
   final String label;
@@ -20,4 +20,7 @@ final class RefusalAction {
 
   /// What the button runs; null when it opens [route].
   final VoidCallback? run;
+
+  /// Whether the refusal is about the page the person is on, so that its notice goes when they leave that page.
+  final bool ofPage;
 }

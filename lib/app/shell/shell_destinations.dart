@@ -67,6 +67,10 @@ class ShellNav {
   /// destination that is its whole branch (opened with `goBranch`).
   final String? location;
 
+  /// Whether it opens its branch's own page. The others are pages of their own that lie in the branch (the overview,
+  /// the classes) or elsewhere (a studio's customers): what is placed on the tab is not theirs.
+  bool get isTab => location == null || location == Routes.messages;
+
   /// Whether this destination is the one on screen.
   bool selectedAt({required int branch, required String path}) =>
       location == null ? this.branch == branch : path.startsWith(location!);
@@ -116,12 +120,7 @@ List<ShellNav> _destinationsFor(
   }
   return [
     if (classes) _classes,
-    if (features.contains(WorkspaceFeature.workspaceOverview))
-      const ShellNav(
-        'overview',
-        ShellBranch.messages,
-        location: Routes.workspaceOverview,
-      ),
+    if (features.contains(WorkspaceFeature.workspaceOverview)) _overview,
     // with sessions on, Clients opens the studio's customers table for whoever may read it, not the members' directory
     if (branches.contains(ShellBranch.directory))
       ShellNav(
@@ -140,8 +139,20 @@ List<ShellNav> _destinationsFor(
   ];
 }
 
+/// The overview, a page of branch 0 beside the messages.
+const _overview = ShellNav('overview', ShellBranch.messages, location: Routes.workspaceOverview);
+
 /// The classes to book, a page of branch 0 like the overview.
 const _classes = ShellNav('classes', ShellBranch.messages, location: Routes.sessionBooking);
+
+/// The name of the page at [path] that shares a tab's branch, also for somebody whose menu does not offer it; null for
+/// a tab's own page.
+String? shellBranchPageName(String path, AppLocalizations l10n) {
+  for (final page in const [_overview, _classes]) {
+    if (page.location == path) return shellPageNavLabel(page, l10n);
+  }
+  return null;
+}
 
 /// Whether the business gives sessions and the person may book one: the
 /// rule of the classes' route (session_routes.dart), so the entry and the
@@ -166,6 +177,8 @@ String? shellPageNavLabel(ShellNav nav, AppLocalizations l10n) =>
     switch (nav.id) {
       'overview' => l10n.overviewTitle,
       'classes' => l10n.sessionBookingTitle,
+      // it opens the studio's customers, and is called as their page is
+      'directory' when !nav.isTab => l10n.deskCustomersTitle,
       _ => null,
     };
 

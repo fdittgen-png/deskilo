@@ -1447,7 +1447,7 @@ You want one place that answers: does anything need me today?
 **Steps**
 
 1. Open [What needs you](app:/attention) from the menu. On the Overview, **Needs attention** shows the first five lines, says how many tasks that is (“Showing 5 of 6 tasks”), and “View all 6” opens the whole list.
-2. Read the summary at the top ("3 things wait for you"), then the lines under their headings: **Money that leaves**, **A person waiting**, **Work that waits**, **A month that closes**, **Setup not doing what it says** and, last, **Yours**. Each heading shows how many lines it has. The most costly delays come first, and under a heading what is overdue or has waited longest comes first.
+2. Read the summary at the top ("3 things wait for you"), then the lines under their headings: **Money that leaves**, **Money that comes in**, **A person waiting**, **Work that waits**, **A month that closes**, **Setup not doing what it says** and, last, **Yours**. Each heading shows how many lines it has. The most costly delays come first, and under a heading what is overdue or has waited longest comes first.
 3. Tap a line to deal with it: it opens the screen where the work is done.
 
 **Good to know**

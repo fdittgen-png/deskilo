@@ -56,25 +56,29 @@ of the invoicing "To do" has a sentence.
 By **what the delay costs**, never by recency. The order of the enum
 `AttentionKind` is this ranking.
 
-1. **Money that leaves** — a payment awaiting confirmation, a reversal to
-   look at, a purchase to approve, a settlement report, a supplier
-   e-invoice, a bank line to match. Delay costs the business cash, or a
-   member an unfair reminder.
-2. **A person waiting** — a join request, a decision on a person's
+1. **Money that leaves** — an expense to accept, a purchase to approve, a
+   supplier e-invoice, a refund to pay out, a reversal to look at. Somebody
+   waits for the money, and a bill left lying costs more later.
+2. **Money that comes in** — a payment awaiting confirmation, a service to
+   charge, a reminder to share, a bank movement to match, a settlement
+   report, a class place nobody paid for. Delay costs the business cash, or
+   a member an unfair reminder.
+3. **A person waiting** — a join request, a decision on a person's
    request, a personal data request, a link another business asked for.
    Somebody is blocked on an answer.
-3. **Work that waits** — goods to reorder, a stock count to approve, a
+4. **Work that waits** — goods to reorder, a stock count to approve, a
    cycle count due, a transfer to receive. Nobody is blocked yet, but the
    stock drifts from the truth while it waits.
-4. **A month that closes** — members to invoice, the rest of the invoicing
-   "To do", VAT returns to file. Costs nothing today and everything on the
+5. **A month that closes** — members to invoice, the paperwork of the
+   invoicing "To do", the transport papers of goods invoiced without VAT,
+   VAT returns to file, documents the accounting refused. Costs nothing today and everything on the
    last day.
-5. **The installation** — kept for the server's own state. No source gives
+6. **The installation** — kept for the server's own state. No source gives
    it today (see I1 below).
-6. **Setup not doing what it says** — a required setup step, a feature
+7. **Setup not doing what it says** — a required setup step, a feature
    held back by a prerequisite, the document language to confirm, an
    accounting connection to sign in to again.
-7. **Yours** — the person's own work in this business: a class place
+8. **Yours** — the person's own work in this business: a class place
    offered to them, a booking of theirs whose answer was lost, their
    documents of this business still to pay, message requests to answer,
    their assistant access ending soon. Last, because the business waits
@@ -92,28 +96,28 @@ read stands above everything.
 
 | Row | Source | Line | Kind | Feature | Permissions | Opens |
 |---|---|---|---|---|---|---|
-| decisions, P4 | `events` | Decide: … (one per pending event; a late check-in is one of them) | money or person | — | the validation policy's | `/events` |
+| decisions, P4 | `events` | The question of the request: *Has Chiara Bernard paid €60.00?* (one per pending event; a late check-in is one of them) | money, money in or person | — | the validation policy's | `/events` |
 | admit | `members` | Admit n people asking to join | person | — | `manageMembers` | the person, or `/members` |
 | heldBack | `features` | n switched-on features wait for … | setup | — | `manageConfiguration` | `/features` |
 | setup | `setup` | Set up: … (one per required step not ready) | setup | — | `manageConfiguration` | the step's screen |
 | language | `language` | Confirm the language of the documents | setup | — | `manageConfiguration`, `workspaceSettings` | `/workspace-settings` |
 | reversals | `reversals` | Look at n payments the provider reversed | money | `moneyTab` | `viewFinances` | `/money/payments` |
-| M1 | `invoicing` | each entry of the invoicing "To do", credit notes apart | month | `invoicing` | `issueInvoices` | `/invoices`, or the invoicing wizard |
+| M1 | `invoicing` | each entry of the invoicing "To do", credit notes apart | money in for reminders, payments to confirm and to match; money for refunds; month for the rest | `invoicing` | `issueInvoices` | `/invoices`, or the invoicing wizard |
 | M2 | `purchaseApprovals` | Decide on n purchase documents | money | `purchases` | `approveExpenses` | `/money/purchases/approvals` |
-| M4 | `settlementReviews` | Look at n settlement reports kept for review | money | `onlinePayments` | `manageIntegrations` | `/payment-config` |
+| M4 | `settlementReviews` | Look at n settlement reports kept for review | money in | `onlinePayments` | `manageIntegrations` | `/payment-config` |
 | M5-linked | `linkedInvoices` | Take over the invoice of a linked business, by its name; several by their number | money | `purchases` | `approveExpenses`, `viewFinances` | `/money/purchases` |
 | M5 | `eInvoiceInbox` | Match or reject n supplier e-invoices | money | `einvoiceCustomerDelivery` | `approveExpenses`, `viewFinances` | `/einvoice-config` |
-| M6 | `bankLines` | Match n bank movements | money | `bankImport` | `viewFinances` | `/money/bank` |
+| M6 | `bankLines` | Match n bank movements | money in | `bankImport` | `viewFinances` | `/money/bank` |
 | M7 | `vatReturns` | File n VAT returns (the owner only) | month | `vatDeclarations` | `viewFinances` | `/vat-declarations` |
 | M9 | `accountingConnections` | Sign in again to n accounting connections | setup | `accountingConnectors` | `manageBilling` | `/money/accounting` |
-| M13 | `cardPayments` | Record what the terminal said about a card payment without an answer for 15 minutes; one line each | money | `counterReceipts` | `issueInvoices` (an unknown one also `viewFinances`) | `/till/receipts` |
-| M14 | `tillSignatures` | Look at a sale whose signature got no answer; one line each | money | `counterReceipts` | `issueInvoices` | `/till/receipts`, or `/till/drawer` for what the sweep left |
-| M15 | `invoiceMails` | Say whether an invoice or a reminder arrived; one line each | money | `invoicing` | `issueInvoices` | the invoice |
+| M13 | `cardPayments` | Record what the terminal said about a card payment without an answer for 15 minutes; one line each | money in | `counterReceipts` | `issueInvoices` (an unknown one also `viewFinances`) | `/till/receipts` |
+| M14 | `tillSignatures` | Look at a sale whose signature got no answer; one line each | money in | `counterReceipts` | `issueInvoices` | `/till/receipts`, or `/till/drawer` for what the sweep left |
+| M15 | `invoiceMails` | Say whether an invoice or a reminder arrived; one line each | money in | `invoicing` | `issueInvoices` | the invoice |
 | M16 | `orderMails` | Say whether a purchase order arrived; one line each | money | `purchaseOrders` | `managePurchases` | the order |
-| M17 | `accountingTransfers` | Deliver n documents again that the accounting refused | money | `accountingConnectors` | `manageBilling`, `viewFinances` | `/money/accounting` |
+| M17 | `accountingTransfers` | Deliver n documents again that the accounting refused | month | `accountingConnectors` | `manageBilling`, `viewFinances` | `/money/accounting` |
 | P6 | `classNotices` | Tell n people of a class what a notice did not; one line for each class, until it begins | person | `sessions` | `viewRoster` | the roster of the class |
 | I5 | `refusedStatuses` | Ask the operator of a joined server that refused a message, then send it again or record that it was settled with them; one line for each server (operators of this server only) | instance | — | — | `/installation/diagnostics?tab=businesses` |
-| M11 | `openClassPlaces` | n class or course places open, with their sum (one line per currency) | money | `sessions` | `manageBilling`, `viewRoster` | the roster of the class that waits longest |
+| M11 | `openClassPlaces` | n class or course places open, with their sum (one line per currency) | money in | `sessions` | `manageBilling`, `viewRoster` | the roster of the class that waits longest |
 | S1 | `stockLow` | Order n items at their reorder point | work | `stockReorder` | `managePurchases` | `/stock/reorder` |
 | S2 | `stockCounts` | Approve or reject n stock counts | work | `stockCounts` | `approveStockAdjustments` | `/stock/counts` |
 | S3 | `stockCountTasks` | Make n cycle counts that are due | work | `stockCycleCounts` | `countStock` | the task, or `/stock/cycle-counts` |
@@ -178,9 +182,11 @@ periods to close, memberships about to end.
   kind and "2 lines".
 - **The lines** under their kind. Each says, in this order: the kind (for
   a screen reader, from the line's icon), the decision as a sentence with
-  its count (*Admit 2 people asking to join*), who, how much and which day
-  when the line is about one record, and *Waiting since …* when its age is
-  known. The line IS the button: one tap opens the screen where the
+  its count (*Admit 2 people asking to join*) or, for a request, as the
+  question to answer (*Has Chiara Bernard paid €60.00?*), then who, how much
+  and which day where the sentence does not say it already, and *Waiting
+  since …* when its age is known. A request that does not carry the amount
+  or the service its question names reads *Decide: Payment*. The line IS the button: one tap opens the screen where the
   decision is made, with no detail page in between. A row of a part not
   read reads that part again in place.
 - The same headed list at every width, in a reading column at the desk:

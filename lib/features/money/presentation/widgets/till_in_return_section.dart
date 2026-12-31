@@ -27,7 +27,9 @@ List<String> _sentences(AppLocalizations l10n, TillInReturns till, AppFormat for
   return [
     if (sums && till.sales > 0) l10n.tillInReturnSales(till.sales, money.formatMinor(till.salesMinor)),
     if (sums && till.corrections > 0) l10n.tillInReturnCorrections(till.corrections, money.formatMinor(till.correctionsMinor)),
-    for (final d in till.notClosed) l10n.tillDayNotClosed(days.format(d.day), d.till, money.formatMinor(d.totalMinor)),
+    // a business with one till need not name it
+    for (final d in till.notClosed)
+      l10n.tillDayNotClosed(days.format(d.day), d.till.isEmpty ? l10n.tillTitle : d.till, money.formatMinor(d.totalMinor)),
   ];
 }
 

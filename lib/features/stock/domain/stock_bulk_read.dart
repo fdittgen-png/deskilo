@@ -6,6 +6,8 @@
 // is pure: the collector, the tally of what the server resolved, and the comparison of a delivery with what was read.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+import 'optional_code_read.dart';
+
 /// The code as the server normalises it: upper case, without spaces, `:` or `-`.
 String _normaliseTag(String code) => code.replaceAll(RegExp(r'[\s:\-]'), '').toUpperCase();
 
@@ -154,7 +156,7 @@ class BulkCode {
       kind: r.string('kind'),
       itemName: item?.stringOrNull('name'),
       variantLabel: variant?.stringOrNull('label'),
-      lotCode: lot?.stringOrNull('code'),
+      lotCode: lot?.codeOrNull('code'),
       piece: piece.isEmpty ? null : BulkPiece.fromJson(piece),
     );
   }

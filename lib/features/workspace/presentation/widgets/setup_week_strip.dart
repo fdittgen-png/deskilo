@@ -27,10 +27,7 @@ class SetupWeekStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final material = MaterialLocalizations.of(context);
-    String clock(int minutes) => material.formatTimeOfDay(
-      TimeOfDay(hour: minutes ~/ 60 % 24, minute: minutes % 60),
-    );
+    final clock = appFormatOf(context).timeOfDay;
     // The hours shown: the working day, and at least 07:00 to 20:00.
     final first = (workHours.startMinutes ~/ 60).clamp(0, 7);
     final last = ((workHours.endMinutes + 59) ~/ 60).clamp(20, 24);

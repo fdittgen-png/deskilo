@@ -11,7 +11,7 @@
   },
   "fileDropWrongKind": "This place takes {kinds} files. Drop another file, or use the button.",
   "@fileDropWrongKind": {
-    "description": "Refusal of a dropped file of another kind than the place takes (#3623).",
+    "description": "Refusal of a dropped file of another kind than the place takes (#3623); the kinds of files the place takes, by name [not a count: kinds]",
     "placeholders": {
       "kinds": {
         "type": "String"

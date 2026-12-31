@@ -35,6 +35,7 @@ import '../../providers/bank_statement_providers.dart';
 import '../../providers/book_period_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/vat_declaration_providers.dart';
+import '../widgets/accounting_export_sheet.dart' show accountingFormatNameOf;
 import '../widgets/book_periods_sheet.dart';
 import '../widgets/period_check_panel.dart';
 
@@ -257,13 +258,13 @@ class AccountingStatusGrid extends ConsumerWidget {
     );
   }
 
-  /// "FEC, 1/1/2026 – 3/31/2026": as the export log names it.
+  /// "SAF-T (Portugal), 1/1/2026 – 3/31/2026": as the export log names it.
   static String _exportLine(
     AppLocalizations l,
     DateFormat dates,
     BookExport e,
   ) => l.bookPeriodsExportLine(
-    e.formatId.toUpperCase(),
+    accountingFormatNameOf(l, e.formatId),
     dates.format(e.from),
     dates.format(e.to),
   );

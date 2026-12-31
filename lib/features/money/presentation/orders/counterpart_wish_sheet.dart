@@ -18,6 +18,7 @@ import '../../domain/purchase_match.dart' show orderQuantityOf;
 import '../../domain/purchase_order.dart';
 import '../../providers/counterpart_providers.dart';
 import '../widgets/line_unit_picker.dart';
+import '../widgets/purchase_labels.dart';
 import 'counterpart_answer.dart';
 import 'counterpart_wish_form.dart';
 
@@ -133,12 +134,12 @@ class _WishLine extends StatelessWidget {
   /// What the order says of the line [own], and what of it arrived.
   List<Widget> _ordered(BuildContext context, CounterpartLine own) {
     final (l10n, format) = (context.l10n, form.format);
-    final ordered = format.quantity(orderQuantityOf(own.quantity), unit: own.unit);
+    final ordered = purchaseQuantityInUnit(l10n, format, orderQuantityOf(own.quantity), own.unit);
     return [
       Text(own.description, style: Theme.of(context).textTheme.titleSmall),
       Text(
         line.stays
-            ? l10n.counterpartWishOrderedArrived(ordered, format.quantity(line.arrived, unit: own.unit))
+            ? l10n.counterpartWishOrderedArrived(ordered, purchaseQuantityInUnit(l10n, format, line.arrived, own.unit))
             : l10n.counterpartWishOrdered(ordered),
       ),
     ];

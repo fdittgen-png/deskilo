@@ -76,7 +76,7 @@
   "tillLotFirstToExpire": "Il primo a scadere (scelto dal magazzino)",
   "tillLotExpires": "Da consumare entro il {date}",
   "tillLotExpired": "Scaduto ({date}): non si vende",
-  "tillLotOnHand": "{quantity} {unit} disponibili",
+  "tillLotOnHand": "{quantity} disponibili",
   "tillLotNone": "{item} non ha un lotto da scegliere: si vende così com'è.",
   "tillReturnOffline": "Il vuoto non viene ripreso mentre la cassa è offline.",
   "tillReturnNoDeposit": "L'ultimo articolo non ha un vuoto da riprendere.",

@@ -95,8 +95,8 @@ class _Moved extends StatelessWidget {
       OldRecordsStage.waits => l10n.operatorRecordsWaits(format.date(business.asksAt)),
       OldRecordsStage.asked => l10n.operatorRecordsAsked(format.date(business.asksAt)),
       OldRecordsStage.agreed => l10n.operatorRecordsAgreed(format.date(business.goesAt!)),
-      OldRecordsStage.records => l10n.operatorRecordsRuns(format.number(business.rowsGone)),
-      OldRecordsStage.files => l10n.operatorRecordsFiles(format.number(business.rowsGone)),
+      OldRecordsStage.records => l10n.operatorRecordsRuns(business.rowsGone, format.number(business.rowsGone)),
+      OldRecordsStage.files => l10n.operatorRecordsFiles(business.rowsGone, format.number(business.rowsGone)),
       OldRecordsStage.done => l10n.operatorRecordsDone(format.date(business.doneAt!)),
     };
   }
@@ -114,7 +114,7 @@ class _Moved extends StatelessWidget {
           Text(business.name, style: Theme.of(context).textTheme.titleMedium),
           Text(l10n.operatorRecordsMoved(business.livesAt, format.date(business.movedAt))),
           if ((business.rows, business.files) case (final rows?, final files?))
-            Text(l10n.operatorRecordsSize(format.number(rows), format.number(files))),
+            Text(l10n.operatorRecordsSize(rows, format.number(rows), files, format.number(files))),
           Text(_stage(context)),
           if (business.backAtRest case final atRest?)
             InlineBanner(

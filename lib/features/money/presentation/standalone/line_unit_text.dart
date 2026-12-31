@@ -45,9 +45,8 @@ String freeLineUnitName(AppLocalizations l10n, LineUnit unit) {
 }
 
 /// How many units a price is for, in words, from the [baseQuantity] of its line; null for the usual one.
-String? linePriceBase(BuildContext context, String baseQuantity) => baseQuantity == '1'
-    ? null
-    : context.l10n.lineBaseQuantity(switch (parseDecimalInput(baseQuantity, locale: 'en', grouping: false)) {
-        final units? => appFormatOf(context).number(units),
-        null => baseQuantity,
-      });
+String? linePriceBase(BuildContext context, String baseQuantity) {
+  if (baseQuantity == '1') return null;
+  final units = parseDecimalInput(baseQuantity, locale: 'en', grouping: false);
+  return context.l10n.lineBaseQuantity(units ?? 0, units == null ? baseQuantity : appFormatOf(context).number(units));
+}

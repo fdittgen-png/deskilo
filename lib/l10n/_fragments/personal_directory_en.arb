@@ -31,8 +31,13 @@
   "@settingHintPersonalMessageDirectoryQueryLength": {
     "description": "#2472 personal directory: Setting hint."
   },
-  "settingUnitCharacters": "characters",
+  "settingUnitCharacters": "{count, plural, one{character} other{characters}}",
   "@settingUnitCharacters": {
-    "description": "#2472 personal directory: Unit of a setting counted in characters."
+    "description": "#2472 personal directory: Unit of a setting counted in characters.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   }
 }

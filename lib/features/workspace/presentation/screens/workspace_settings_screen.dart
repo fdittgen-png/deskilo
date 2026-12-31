@@ -92,7 +92,7 @@ class _WorkspaceSettingsScreenState
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final helpTopic = l10n.helpHintWorkspaceTopic;
     if (widget.reportsOnly) { return Scaffold(
-      appBar: pageBar(context, title: labels.uxReportsTitle),
+      appBar: pageBar(context, title: reportsPageTitle(labels, widget.reportSection)),
       body: workspace == null ? const LoadingView() : WorkspaceReports(
         workspaceName: workspace.name,
         initialSection: widget.reportSection,

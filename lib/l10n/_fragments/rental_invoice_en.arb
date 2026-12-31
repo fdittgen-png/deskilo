@@ -1,11 +1,13 @@
 {
-  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} half day} other{{count} half days}}",
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{quantity} half day} other{{quantity} half days}}",
   "@standaloneUnitHalfDaysCount": {
-    "description": "A line's quantity in half days, as a person reads it and as the document prints it",
+    "description": "A line's quantity in half days, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },

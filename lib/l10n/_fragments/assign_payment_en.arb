@@ -5,7 +5,7 @@
   },
   "assignPaymentActionFor": "Assign {amount} to invoices",
   "@assignPaymentActionFor": {
-    "description": "#3671: assign a payment to invoices (assignPaymentActionFor)",
+    "description": "#3671: assign a payment to invoices (assignPaymentActionFor); an amount of money [not a count: amount]",
     "placeholders": {
       "amount": {
         "type": "String"

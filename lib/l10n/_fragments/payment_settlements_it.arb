@@ -1,6 +1,6 @@
 {
   "payConfigSettlementsFetch": "Recupera i pagamenti",
-  "payConfigSettlementsFetched": "{count} pagamenti registrati",
+  "payConfigSettlementsFetched": "{count, plural, one{{count} pagamento registrato} other{{count} pagamenti registrati}}",
   "payConfigSettlementsReviewTitle": "Liquidazioni da verificare",
   "payConfigSettlementCostsChanged": "{settlement}: il fornitore ha modificato i costi dopo la registrazione. Nulla del nuovo resoconto è stato contabilizzato.",
   "payConfigSettlementAmountChanged": "{settlement}: il fornitore ha modificato l'importo dopo la registrazione. Nulla del nuovo resoconto è stato contabilizzato.",

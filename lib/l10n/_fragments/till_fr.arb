@@ -111,7 +111,7 @@
   },
   "tillAgeQuestion": "Cet article est réservé aux clients de {age} ans ou plus. Le client a-t-il au moins {age} ans ?",
   "@tillAgeQuestion": {
-    "description": "#4366 the till",
+    "description": "#4366 the till; the age the law asks for, far above one [not a count: age]",
     "placeholders": {
       "age": {
         "type": "String"
@@ -124,7 +124,7 @@
   },
   "tillAgeYes": "Oui, {age} ans ou plus",
   "@tillAgeYes": {
-    "description": "#4366 the till",
+    "description": "#4366 the till; the age the law asks for, far above one [not a count: age]",
     "placeholders": {
       "age": {
         "type": "String"

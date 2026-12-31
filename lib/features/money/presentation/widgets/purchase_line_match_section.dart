@@ -115,9 +115,8 @@ class PurchaseLineMatchView extends StatelessWidget {
     LineMatchSkip.unit => l10n.purchaseMatchSkipUnit,
   };
 
-  Widget _line(AppLocalizations l10n, MoneyFormat money, LineComparison c) {
-    final unit = c.line.unit.isEmpty ? '' : ' ${c.line.unit}';
-    String measured(ExactQuantity x) => '${x.text}$unit';
+  Widget _line(AppLocalizations l10n, AppFormat format, MoneyFormat money, LineComparison c) {
+    String measured(ExactQuantity x) => purchaseQuantityInUnit(l10n, format, x, c.line.unit);
     final no = c.line.lineNo;
     return ListTile(
       key: ValueKey('purchase-match-line-$no'),
@@ -178,7 +177,8 @@ class PurchaseLineMatchView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final money = appFormatOf(context).moneyIn(currency);
+    final format = appFormatOf(context);
+    final money = format.moneyIn(currency);
     final c = view.comparison;
     return Column(
       key: const ValueKey('purchase-line-match'),
@@ -189,7 +189,7 @@ class PurchaseLineMatchView extends StatelessWidget {
         if (c.whole case final why?)
           Text(l10n.purchaseMatchWhole(_reason(l10n, why)), key: ValueKey('purchase-match-skip-${why.name}'))
         else ...[
-          for (final l in c.lines) _line(l10n, money, l),
+          for (final l in c.lines) _line(l10n, format, money, l),
           for (final (i, s) in c.notCompared.indexed)
             Text(
               l10n.purchaseMatchNotCompared(s.line.description, _reason(l10n, s.why)),

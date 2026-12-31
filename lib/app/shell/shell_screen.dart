@@ -12,6 +12,7 @@ import '../../features/events/providers/event_providers.dart';
 import '../../features/money/presentation/widgets/new_invoice_choice.dart';
 import '../../features/workspace/providers/conversation_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import 'desk_frame.dart';
 import 'desk_scaffold.dart';
 import 'main_activity_lead.dart';
 import 'shell_bar_visibility.dart';
@@ -74,7 +75,8 @@ class ShellScreen extends ConsumerWidget {
       permissions,
       membershipKnown: ref.watch(myMemberProvider).value != null,
     );
-    final path = GoRouterState.of(context).uri.path;
+    final uri = GoRouterState.of(context).uri;
+    final path = uri.path;
     final selectedPosition = navs.indexWhere(
       (n) => n.selectedAt(branch: navigationShell.currentIndex, path: path),
     );
@@ -88,11 +90,11 @@ class ShellScreen extends ConsumerWidget {
       onBranch: (branch) => navigationShell.goBranch(branch,
           initialLocation: branch == navigationShell.currentIndex),
     );
-    // #3060 F7 — the overview sits in the first branch but is not its alerts:
-    // the bar names what is on screen.
-    final tabTitle = path == '/workspace-overview'
-        ? l10n.overviewTitle
-        : tabTitles[navigationShell.currentIndex];
+    // The bar names what is on screen as the menu does: by the entry that
+    // owns the page, not by the tab whose branch it lies in.
+    final tabTitle =
+        deskPlaceOf(context, ref, GoRouter.of(context), path, query: uri.queryParameters).crumbs.lastOrNull?.label ??
+        tabTitles[navigationShell.currentIndex];
     // #1818 — one navigation shell at a time: see ShellSlot.
     final page = FadeInOnChange(
       changeKey: navigationShell.currentIndex,
@@ -191,8 +193,10 @@ class ShellScreen extends ConsumerWidget {
                 for (final nav in navs)
                   if (shellPageNavLabel(nav, l10n) case final label?)
                     ShellDestination(
-                      icon: Icon(shellPageNavIcon(nav)),
-                      selectedIcon: Icon(shellPageNavIcon(nav, selected: true)),
+                      icon: Icon(shellPageNavIcon(nav) ?? shellBranchIcon(nav.branch)),
+                      selectedIcon: Icon(
+                        shellPageNavIcon(nav, selected: true) ?? shellBranchIcon(nav.branch, selected: true),
+                      ),
                       label: label,
                     )
                   else

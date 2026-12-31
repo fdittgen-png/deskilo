@@ -76,10 +76,10 @@
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitJob": "trabajo",
-  "standaloneUnitHoursCount": "{count, plural, one{{count} hora} other{{count} horas}}",
-  "standaloneUnitPiecesCount": "{count, plural, one{{count} pieza} other{{count} piezas}}",
-  "standaloneUnitDaysCount": "{count, plural, one{{count} día} other{{count} días}}",
-  "standaloneUnitJobsCount": "{count, plural, one{{count} trabajo} other{{count} trabajos}}",
+  "standaloneUnitHoursCount": "{count, plural, one{{quantity} hora} other{{quantity} horas}}",
+  "standaloneUnitPiecesCount": "{count, plural, one{{quantity} pieza} other{{quantity} piezas}}",
+  "standaloneUnitDaysCount": "{count, plural, one{{quantity} día} other{{quantity} días}}",
+  "standaloneUnitJobsCount": "{count, plural, one{{quantity} trabajo} other{{quantity} trabajos}}",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
@@ -264,7 +264,7 @@
   "@standaloneUnitFlatRate": {
     "description": "Unit of a line sold at one price for the whole"
   },
-  "standaloneUnitWeeksCount": "{count, plural, one{{count} semana} other{{count} semanas}}",
+  "standaloneUnitWeeksCount": "{count, plural, one{{quantity} semana} other{{quantity} semanas}}",
   "@standaloneUnitWeeksCount": {
     "description": "A line's quantity in weeks, as a person reads it and as the document prints it",
     "placeholders": {
@@ -274,7 +274,7 @@
       }
     }
   },
-  "standaloneUnitMonthsCount": "{count, plural, one{{count} mes} other{{count} meses}}",
+  "standaloneUnitMonthsCount": "{count, plural, one{{quantity} mes} other{{quantity} meses}}",
   "@standaloneUnitMonthsCount": {
     "description": "A line's quantity in months, as a person reads it and as the document prints it",
     "placeholders": {
@@ -284,7 +284,7 @@
       }
     }
   },
-  "standaloneUnitYearsCount": "{count, plural, one{{count} año} other{{count} años}}",
+  "standaloneUnitYearsCount": "{count, plural, one{{quantity} año} other{{quantity} años}}",
   "@standaloneUnitYearsCount": {
     "description": "A line's quantity in years, as a person reads it and as the document prints it",
     "placeholders": {
@@ -294,7 +294,7 @@
       }
     }
   },
-  "standaloneUnitFlatRatesCount": "{count, plural, one{{count} tarifa fija} other{{count} tarifas fijas}}",
+  "standaloneUnitFlatRatesCount": "{count, plural, one{{quantity} tarifa fija} other{{quantity} tarifas fijas}}",
   "@standaloneUnitFlatRatesCount": {
     "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
     "placeholders": {

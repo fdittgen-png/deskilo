@@ -14,5 +14,9 @@
   "itemGroupReceiveFactor": "Un'unità ricevuta vale (dell'unità di magazzino)",
   "@itemGroupReceiveFactor": {
     "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
+  },
+  "itemGroupReceiveFactorName": "Unità di magazzino per unità ricevuta",
+  "@itemGroupReceiveFactorName": {
+    "description": "The name of a factor before its value in a list of settings (\"Inventory units per purchase unit: 12\")"
   }
 }

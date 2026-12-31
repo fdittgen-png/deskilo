@@ -96,11 +96,11 @@ class CapacityEvidence extends StatelessWidget {
               children: [
                 if (free >= 0)
                   Text(
-                    l10n.biSeatHoursFree(hours.format(free)),
+                    l10n.biSeatHoursFree(free, hours.format(free)),
                   ),
                 if (blocked >= 0)
                   Text(
-                    l10n.biSeatHoursBlocked(hours.format(blocked)),
+                    l10n.biSeatHoursBlocked(blocked, hours.format(blocked)),
                   ),
               ],
             ),

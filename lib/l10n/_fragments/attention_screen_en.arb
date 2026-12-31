@@ -21,6 +21,10 @@
   "@attentionKindMoney": {
     "description": "What needs you: the heading of the lines about money that leaves (payments to confirm, reminders, refunds)"
   },
+  "attentionKindMoneyIn": "Money that comes in",
+  "@attentionKindMoneyIn": {
+    "description": "What needs you: heading of the payments to confirm, reminders to share, bank movements to match and other money customers owe or have paid"
+  },
   "attentionKindPerson": "A person waiting",
   "@attentionKindPerson": {
     "description": "What needs you: the heading of the lines about a person waiting for an answer"
@@ -85,6 +89,19 @@
         "type": "int"
       }
     }
+  },
+  "overviewAttentionMore": "{count, plural, one{Show {count} more} other{Show {count} more}}",
+  "@overviewAttentionMore": {
+    "description": "The button of the Overview that shows the tasks left out in place, where the list has no page of its own; count is how many they are.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewAttentionFewer": "Show fewer",
+  "@overviewAttentionFewer": {
+    "description": "The same button once every task is shown: it leaves the first ones only."
   },
   "attentionKindYours": "Yours",
   "@attentionKindYours": {

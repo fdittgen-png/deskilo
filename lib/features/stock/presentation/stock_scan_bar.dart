@@ -17,6 +17,7 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_scan_session.dart';
 import 'stock_camera_scan.dart';
 import 'stock_nfc_button.dart';
+import 'stock_place_text.dart';
 import 'stock_scan_feed.dart';
 
 class StockScanBar extends ConsumerWidget {
@@ -69,7 +70,7 @@ class StockScanBar extends ConsumerWidget {
                 Text(l10n.stockScanFailed, key: const ValueKey('stock-scan-failed'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
               if (last != null && last.outcome == ScanOutcome.line && last.line != null)
                 Text(
-                  l10n.stockScanLast(last.line!.itemName, last.line!.shownQuantity, last.line!.unit),
+                  stockScanSaid(context, last.line!),
                   key: const ValueKey('stock-scan-last'),
                   style: style.bodySmall,
                 ),

@@ -7,6 +7,7 @@
   "stockReorderToOrderTitle": "Was zu bestellen ist",
   "stockReorderToOrderEmpty": "Es gibt nichts zu bestellen.",
   "stockReorderGroupLine": "{item}: {quantity} für {site}",
+  "stockReorderGroupLineNeeded": "{item}: {quantity} für {site} (Bedarf: {needed})",
   "stockReorderDraftHelp": "Es wird ein Bestellentwurf mit den Preisen, Mengen und der Lieferzeit Ihres Lieferanten erstellt: Nichts wird bestellt oder gesendet, bis Sie ihn bestätigen.",
   "stockReorderCreateDraft": "Bestellentwurf erstellen",
   "stockReorderDraftCreated": "Bestellentwurf {number} erstellt. Nichts wurde bestellt oder gesendet.",

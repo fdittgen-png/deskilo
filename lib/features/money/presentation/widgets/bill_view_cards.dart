@@ -209,10 +209,9 @@ class BillEntitlementCard extends StatelessWidget {
         : (used / cap).clamp(0.0, 1.0);
     final barColor = overCap ? scheme.error : scheme.primary;
 
-    final usedLabel = l10n.entitlementDaysUsed(days(used), days(cap));
-    final leftLabel = l10n.entitlementDaysLeft(
-      days(statement.remainingHalfDays),
-    );
+    final left = statement.remainingHalfDays;
+    final usedLabel = l10n.entitlementDaysUsed(days(used), cap / 2, days(cap));
+    final leftLabel = l10n.entitlementDaysLeft(left / 2, days(left));
 
     // Policy-aware footer, precomputed to a plain string (keeps the
     // no-hardcoded-strings lint happy — no interpolation inside Text()).

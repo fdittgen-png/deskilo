@@ -22,7 +22,7 @@ BiSeries _months(List<num?> values, {bool lastRunning = true}) {
       BiSeriesPoint(
         period: end.shift(i - (values.length - 1)),
         value: v,
-        partial: lastRunning && i == values.length - 1,
+        standing: lastRunning && i == values.length - 1 ? BiStanding.running : BiStanding.whole,
       ),
   ]);
 }
@@ -108,7 +108,7 @@ void main() {
     const running = BiSeriesPoint(
       period: BiPeriod(BiGrain.month, 2026, 10),
       value: 500,
-      partial: true,
+      standing: BiStanding.running,
     );
 
     test('scales an additive figure to the whole period', () {
@@ -370,7 +370,7 @@ void main() {
       // Half-way through May with 60 so far: heading for 120 against April's 100.
       final c = compare(const [
         BiSeriesPoint(period: april, value: 100),
-        BiSeriesPoint(period: may, value: 60, partial: true),
+        BiSeriesPoint(period: may, value: 60, standing: BiStanding.running),
       ], DateTime.utc(2026, 5, 16, 12));
       expect(c?.provisional, isTrue);
       expect(c?.change.relative, closeTo(0.2, 0.01));
@@ -379,7 +379,7 @@ void main() {
     test('what falls due in the month is known from its first day: 500 against 500 is unchanged', () {
       const months = [
         BiSeriesPoint(period: april, value: 500),
-        BiSeriesPoint(period: may, value: 500, partial: true),
+        BiSeriesPoint(period: may, value: 500, standing: BiStanding.running),
       ];
       final now = DateTime.utc(2026, 5, 16, 12);
       final c = compare(months, now, dateBasis: KpiDateBasis.occurrenceDue)!;

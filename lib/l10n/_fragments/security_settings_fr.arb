@@ -60,7 +60,7 @@
   "@settingHintMessagingMessageRequestsPerDay": {
     "description": "#2485 settings: Setting hint."
   },
-  "settingUnitAttempts": "essais",
+  "settingUnitAttempts": "{count, plural, =0{essai} one{essai} other{essais}}",
   "@settingUnitAttempts": {
     "description": "#2485 settings: Unit."
   },

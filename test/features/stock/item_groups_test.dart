@@ -395,8 +395,7 @@ void main() {
         await _tap(tester, 'item-group-save');
         expect((await w.groups('ws-1')).map((g) => g.name), contains('Gift baskets'));
         final id = (await w.groups('ws-1')).firstWhere((g) => g.name == 'Gift baskets').id;
-        await tester.tap(find.byKey(ValueKey('item-group-$id')));
-        await _frames(tester);
+        await _tap(tester, 'item-group-$id');
         await _tap(tester, 'item-group-delete');
         expect((await w.groups('ws-1')).map((g) => g.name), isNot(contains('Gift baskets')));
       });

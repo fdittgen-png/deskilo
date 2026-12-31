@@ -176,14 +176,14 @@ class _Reversals extends ConsumerWidget {
                 title: Text(
                   a.fullyReversed
                       ? l10n.stockReversalFully
-                      : l10n.stockReversalRemaining(appFormatOf(context).shownQuantity(a.remaining), stockUnitWord(l10n, movement.unit), appFormatOf(context).shownQuantity(a.reversed)),
+                      : l10n.stockReversalRemaining(stockQuantityShown(context, a.remaining, movement.unit), appFormatOf(context).shownQuantity(a.reversed)),
                 ),
               ),
               for (final r in a.reversals)
                 ListTile(
                   dense: true,
                   key: ValueKey('stock-reversal-${r.lineId}'),
-                  title: Text(l10n.stockReversalEntry(_kindText(l10n, r.kind), appFormatOf(context).shownQuantity(r.quantity), stockUnitWord(l10n, movement.unit))),
+                  title: Text(l10n.stockReversalEntry(_kindText(l10n, r.kind), stockQuantityShown(context, r.quantity, movement.unit))),
                   subtitle: switch (r.again) {
                     true => Text(l10n.stockReversalAgainEntryYes),
                     false => Text(l10n.stockReversalAgainNo),

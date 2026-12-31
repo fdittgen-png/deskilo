@@ -15,7 +15,7 @@
   "@compareSearch": {
     "description": "#1660 template_compare"
   },
-  "compareCount": "{shown} of {total} settings",
+  "compareCount": "{shown} of {total, plural, one{{total} setting} other{{total} settings}}",
   "@compareCount": {
     "description": "#1660 template_compare",
     "placeholders": {
@@ -23,7 +23,7 @@
         "type": "String"
       },
       "total": {
-        "type": "String"
+        "type": "int"
       }
     }
   },

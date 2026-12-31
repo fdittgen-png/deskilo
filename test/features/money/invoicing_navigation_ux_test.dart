@@ -150,7 +150,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('invoicing-setup-guide')));
     await tester.pumpAndSettle();
-    expect(find.text('Setup guide'), findsWidgets);
+    expect(find.text('Configure workspace'), findsWidgets);
   });
 
   testWidgets('workspace settings remain reachable when the guide is off', (

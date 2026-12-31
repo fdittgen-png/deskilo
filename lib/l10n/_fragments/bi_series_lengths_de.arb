@@ -6,5 +6,5 @@
   "settingHintBiSeriesQuarters": "Wie viele Quartale eine Quartalsentwicklung zeigt, das laufende eingeschlossen: 9 sind zwei Jahre und dasselbe Quartal vor zwei Jahren.",
   "settingLabelBiSeriesYears": "Ein Diagramm nach Jahren zeigt",
   "settingHintBiSeriesYears": "Wie viele Jahre eine Jahresentwicklung zeigt, das laufende eingeschlossen.",
-  "settingUnitQuarters": "Quartale"
+  "settingUnitQuarters": "{count, plural, one{Quartal} other{Quartale}}"
 }

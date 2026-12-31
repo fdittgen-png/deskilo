@@ -116,7 +116,7 @@ void main() {
         await _open(tester, w, size);
         expect(find.byKey(const ValueKey('stock-transfer-demo-transfer-1')), findsOneWidget);
         expect(find.text(_en.stockTransferRoute('MAIN', 'BRANCH')), findsOneWidget);
-        expect(find.text(_en.stockTransferLine('Mugs', '6', 'piece', '6')), findsOneWidget);
+        expect(find.text(_en.stockTransferLine('Mugs', '6 pieces', '6')), findsOneWidget);
         expect(
           find.descendant(
             of: find.byKey(const ValueKey('stock-transfer-status-demo-transfer-1')),
@@ -134,7 +134,7 @@ void main() {
         await tester.enterText(find.byKey(const ValueKey('stock-receive-demo-transfer-line-1')), '2');
         await tester.tap(find.byKey(const ValueKey('stock-receive-submit')));
         await _settle(tester);
-        expect(find.text(_en.stockTransferLine('Mugs', '4', 'piece', '6')), findsOneWidget);
+        expect(find.text(_en.stockTransferLine('Mugs', '4 pieces', '6')), findsOneWidget);
         expect(find.text(_en.stockTransferStatusPartly), findsOneWidget);
         expect(w.ledger.balance('demo-item-mugs', 'demo-place-transit').text, '4');
         expect(w.ledger.balance('demo-item-mugs', 'demo-place-branch').text, '2');

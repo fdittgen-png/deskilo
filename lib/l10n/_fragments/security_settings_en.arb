@@ -60,9 +60,14 @@
   "@settingHintMessagingMessageRequestsPerDay": {
     "description": "#2485 settings: Setting hint."
   },
-  "settingUnitAttempts": "attempts",
+  "settingUnitAttempts": "{count, plural, one{attempt} other{attempts}}",
   "@settingUnitAttempts": {
-    "description": "#2485 settings: Unit."
+    "description": "#2485 settings: Unit.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
   "settingUnitPerHour": "per hour",
   "@settingUnitPerHour": {

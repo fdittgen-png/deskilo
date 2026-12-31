@@ -403,7 +403,7 @@
   },
   "instanceDoctorProbeFactDelivery": "Membership fact delivery",
   "instanceDoctorFactBacklogTitle": "Membership facts wait longer than a refresh period",
-  "instanceDoctorFactBacklogDetail": "{overdue} of {waiting} waiting facts are older than one refresh period; {live} relationships are live and one period delivers {capacity}.\n        Fix: raise federation.fact_drain_batch (or lengthen the refresh period) so that batch x period / 60 exceeds the live relationships.",
+  "instanceDoctorFactBacklogDetail": "{overdue} of {waiting, plural, one{{waiting} waiting fact is} other{{waiting} waiting facts are}} older than one refresh period; {live, plural, one{{live} relationship is} other{{live} relationships are}} live and one period delivers {capacity}.\n        Fix: raise federation.fact_drain_batch (or lengthen the refresh period) so that batch x period / 60 exceeds the live relationships.",
   "@instanceDoctorProbeFactDelivery": {
     "description": "#4327 Doctor probe name: the delivery of membership facts."
   },
@@ -417,10 +417,10 @@
         "type": "String"
       },
       "waiting": {
-        "type": "String"
+        "type": "int"
       },
       "live": {
-        "type": "String"
+        "type": "int"
       },
       "capacity": {
         "type": "String"

@@ -32,7 +32,6 @@ billCreditNoteCard number
 billInvoiceCard number
 bookingPriceCharge amount
 calendarDueTitle number
-capacityKpiRooms count
 commercialLineMeasure quantity
 commercialLineMeasurePer quantity
 compareOpen count
@@ -149,7 +148,6 @@ moneyOverdueBanner amount
 organisationOverviewAsOf amount
 organisationOverviewCardLine amount
 overviewTilePosition count
-payConfigSettlementsFetched count
 payOnlineFailedDetail amount
 payOnlineReversedDetail amount
 payOnlineReversedPartDetail amount

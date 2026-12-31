@@ -11,6 +11,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/counterpart.dart';
 import '../../domain/purchase_match.dart' show orderQuantityOf;
 import '../../domain/purchase_order.dart';
+import '../widgets/purchase_labels.dart';
 
 /// One line of the form, under the number [key] its fields keep while other lines come and go.
 class CounterpartWishLine {
@@ -171,7 +172,7 @@ class CounterpartWishForm {
     if (problems.contains(PurchaseOrderProblem.lineQuantity)) return l10n.purchaseOrderNeedsQuantity;
     if (problems.contains(PurchaseOrderProblem.lineQuantityDecimals)) return l10n.purchaseOrderQuantityDecimals;
     return orderQuantityOf(typed) < line.arrived
-        ? l10n.counterpartWishArrivedMore(format.quantity(line.arrived, unit: line.own?.unit))
+        ? l10n.counterpartWishArrivedMore(purchaseQuantityInUnit(l10n, format, line.arrived, line.own?.unit ?? ''))
         : null;
   }
 

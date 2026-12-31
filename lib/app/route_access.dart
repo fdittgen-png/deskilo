@@ -355,6 +355,9 @@ enum RouteRefusal {
 
   /// The business switched its function off.
   switchedOff,
+
+  /// The cash page at the desk, whose doors are entries of the menu there ([cashDeskLanding]).
+  cashInMenu,
 }
 
 /// Who may open a route, declared beside the route and evaluated by ONE

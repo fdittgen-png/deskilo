@@ -6,12 +6,16 @@
 // A no-show of a closed attendance is reported as checked in late: sent for review, the row unchanged until decided.
 // #4691 -- the day said without a time, someone who gives no class opened on all of them, and at the desk the day's list
 // beside the chosen session's people, a check-in one click in that pane.
+// A day on which the reader gives no class says that, and how many others there are with the way to them; it says that
+// there is no class only where nobody gives one.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/device_prefs.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/l10n/lexicon.dart';
+import 'package:deskilo/core/locale/locale_controller.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_roster.dart';
 import 'package:deskilo/features/sessions/domain/session_roster.dart';
@@ -31,6 +35,7 @@ import '../../helpers/mock_providers.dart';
 
 const _yoga = 'demo-roster-session-yoga';
 const _barre = 'demo-roster-session-barre';
+const _pilates = 'demo-roster-session-pilates';
 const _phone = Size(390, 844);
 
 DateTime _yogaStart(List<SessionRoster> sessions) => sessions.firstWhere((s) => s.sessionId == _yoga).startsAt;
@@ -43,6 +48,8 @@ Future<InMemorySessionRoster> _pump(
   bool closed = false,
   String? kind,
   Set<String>? mine,
+  bool givesOtherDay = false,
+  String language = 'en',
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -50,13 +57,26 @@ Future<InMemorySessionRoster> _pump(
   final seed = demoSessionRosters(kTestNow);
   final roster = InMemorySessionRoster(
     sessions: [
-      for (final s in seed.sessions)
+      // [givesOtherDay]: the reader gives one class two days earlier; the classes of today are the two of others
+      for (final s in seed.sessions.where((s) => !givesOtherDay || {_yoga, _barre, _pilates}.contains(s.sessionId)))
         if (closed && s.sessionId == _yoga)
           SessionRoster(
             sessionId: s.sessionId,
             startsAt: s.startsAt,
             endsAt: s.endsAt,
             state: RosterSessionState.completed,
+            service: s.service,
+            practitioner: s.practitioner,
+            room: s.room,
+            capacity: s.capacity,
+            places: s.places,
+          )
+        else if (givesOtherDay && s.sessionId == _pilates)
+          SessionRoster(
+            sessionId: s.sessionId,
+            startsAt: s.startsAt.subtract(const Duration(days: 2)),
+            endsAt: s.endsAt.subtract(const Duration(days: 2)),
+            state: s.state,
             service: s.service,
             practitioner: s.practitioner,
             room: s.room,
@@ -80,7 +100,7 @@ Future<InMemorySessionRoster> _pump(
         else
           s,
     ],
-    mine: mine ?? seed.mine,
+    mine: mine ?? (givesOtherDay ? {_pilates} : seed.mine),
     now: () => kTestNow,
   );
   await tester.pumpWidget(
@@ -90,6 +110,7 @@ Future<InMemorySessionRoster> _pump(
         enabledFeaturesSyncProvider.overrideWithValue(
           WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy),
         ),
+        localeStoreProvider.overrideWithValue(InMemoryLocaleStore()..languageCode = language),
         if (kind != null)
           myBusinessKindsProvider.overrideWith((ref) async {
             final workspace = await ref.watch(currentWorkspaceProvider.future);
@@ -272,11 +293,45 @@ void main() {
     (tester) async {
       await _pump(tester);
       await _tap(tester, _key('roster-next-day'));
-      expect(_key('roster-none'), findsOneWidget);
+      expect(_text(tester, 'roster-none'), 'No class on this day.', reason: 'nobody gives one, whatever is chosen');
+      expect(_key('roster-show-others'), findsNothing);
       await _tap(tester, _key('roster-previous-day'));
       expect(_key('roster-session-$_yoga'), findsOneWidget);
     },
   );
+
+  for (final size in const [_phone, Size(820, 1180), Size(1280, 900)]) {
+    testWidgets('at ${size.width.toInt()}: a day of others only says that the reader gives none, and shows the others', (
+      tester,
+    ) async {
+      await _pump(tester, size: size, givesOtherDay: true);
+      expect(tester.widget<SegmentedButton<bool>>(_key('roster-scope')).selected, {true}, reason: 'theirs are chosen');
+      expect(_text(tester, 'roster-none'), 'You give no class on this day.');
+      expect(_key('roster-session-$_yoga'), findsNothing);
+      await _tap(tester, find.text('Show 2 other classes'));
+      expect(_key('roster-session-$_yoga'), findsOneWidget);
+      expect(_key('roster-session-$_barre'), findsOneWidget);
+      expect(tester.widget<SegmentedButton<bool>>(_key('roster-scope')).selected, {false}, reason: 'All is chosen');
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final (language, none, others) in const [
+    ('de', 'Sie geben an diesem Tag keinen Kurs.', '2 andere Kurse zeigen'),
+    ('fr', 'Vous ne donnez aucun cours ce jour-là.', 'Voir les 2 autres cours'),
+    ('es', 'Usted no da ninguna clase este día.', 'Ver 2 clases más'),
+    ('it', 'In questo giorno non tiene corsi.', 'Mostra altri 2 corsi'),
+  ]) {
+    testWidgets('in $language, at 390, 820 and 1280, the day of others only', (tester) async {
+      for (final width in const [390.0, 820.0, 1280.0]) {
+        await _pump(tester, size: Size(width, 900), givesOtherDay: true, language: language);
+        expect(find.text(none), findsOneWidget, reason: '$width');
+        expect(find.text(others), findsOneWidget, reason: '$width');
+        expect(tester.takeException(), isNull, reason: '$width');
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+  }
 
   testWidgets(
     'a check-in changes the row; not come and undo move a place and say so',

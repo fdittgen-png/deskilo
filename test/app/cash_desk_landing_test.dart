@@ -3,8 +3,9 @@
 // #4096 — `/money/cash` at the desk forwards, by design (#3926), to the first
 // Cash door the person may open: the status page while the space shows it,
 // otherwise the purchases. Nobody is refused: an administrator lands on a
-// page of theirs. A phone keeps the cash page. The router's golden records
-// the forwarding as a `@desk` line.
+// page of theirs, and they are told why it is not the page they asked for. A
+// phone keeps the cash page and says nothing. The router's golden records the
+// forwarding as a `@desk` line.
 import 'dart:async';
 
 import 'package:deskilo/app/entry_resumption.dart';
@@ -93,6 +94,34 @@ void main() {
       await _cashAsAdmin(tester, size: const Size(390, 844), status: true),
       '/money/cash',
     );
+  });
+
+  group('who asks for the cash page', () {
+    const said = 'In a wide window Cash has no page of its own: the menu lists what it holds.';
+
+    for (final width in const [1280.0, 1440.0]) {
+      testWidgets('at ${width.toInt()} is told why they are elsewhere, on that page only', (tester) async {
+        final app = await _admin(tester, size: Size(width, 900));
+        app.router.go('/money/cash');
+        await tester.pumpAndSettle();
+        expect(_on(app.router), '/money/status');
+        expect(find.text(said), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        app.router.go('/money/purchases');
+        await tester.pumpAndSettle();
+        expect(find.text(said), findsNothing);
+      });
+    }
+
+    for (final width in const [390.0, 820.0]) {
+      testWidgets('at ${width.toInt()} has it, and is told nothing', (tester) async {
+        final app = await _admin(tester, size: Size(width, 900));
+        app.router.go('/money/cash');
+        await tester.pumpAndSettle();
+        expect(_on(app.router), '/money/cash');
+        expect(find.byType(SnackBar), findsNothing);
+      });
+    }
   });
 
   group('a cash page that is open when the tablet is turned', () {

@@ -13,17 +13,25 @@
   "biDataNotRecorded": "No registrado",
   "biDataNotApplicable": "Sin capacidad aplicable",
   "biComparisonUnqualified": "Cambio no disponible: un periodo contiene datos parciales o desactualizados.",
-  "biSeatHoursFree": "{hours} horas-asiento sin reservar",
+  "biSeatHoursFree": "{count, plural, one{{hours} hora-asiento sin reservar} other{{hours} horas-asiento sin reservar}}",
   "@biSeatHoursFree": {
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
     }
   },
-  "biSeatHoursBlocked": "{hours} horas-asiento bloqueadas",
+  "biSeatHoursBlocked": "{count, plural, one{{hours} hora-asiento bloqueada} other{{hours} horas-asiento bloqueadas}}",
   "@biSeatHoursBlocked": {
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }

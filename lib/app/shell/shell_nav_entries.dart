@@ -34,10 +34,10 @@ extension NavTableEntries on DrawerEntries {
               ? l10n.navBookClass
               : shellPageNavLabel(nav, l10n) ?? tabTitles[nav.branch],
           () => go(nav.location!, push: false),
-          // #3603 — a page placed in the tab selects it here too.
+          // #3603 — a page placed in the tab selects it here too; never a page that only shares the tab's branch.
           selected:
               nav.selectedAt(branch: currentIndex, path: path) ||
-              placeOf(path) == 'drawer-tab-${nav.branch}',
+              (nav.isTab && placeOf(path) == 'drawer-tab-${nav.branch}'),
         ),
   ];
 }

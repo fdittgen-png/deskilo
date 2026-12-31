@@ -298,7 +298,7 @@ String _detail(AppLocalizations l10n, DoctorFinding f, AppFormat format) {
     DoctorWords.guardPublicBucket =>
       l10n.instanceDoctorGuardPublicBucketDetail('${facts[0]}'),
     DoctorWords.rolesUndeclared || DoctorWords.rolesUnknown => _rolesDetail(l10n, f.words!, facts),
-    DoctorWords.factBacklog => l10n.instanceDoctorFactBacklogDetail('${facts[0]}', '${facts[1]}', '${facts[2]}', '${facts[3]}'),
+    DoctorWords.factBacklog => l10n.instanceDoctorFactBacklogDetail('${facts[0]}', facts[1] as int, facts[2] as int, '${facts[3]}'),
     DoctorWords.jobs || DoctorWords.movedBack => doctorDatabaseDetail(l10n, f, format),
     DoctorWords.pushOwn => l10n.instanceDoctorPushOwnDetail('${facts[0]}'),
     DoctorWords.pushForeign =>

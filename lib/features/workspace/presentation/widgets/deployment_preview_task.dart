@@ -93,7 +93,7 @@ class DeploymentPreviewTask extends StatelessWidget {
   }
 }
 
-/// #988 — the entity's name in the reader's language.
+/// #988 — the entity's name in the reader's language; one of a newer server is told as another part, never by its key.
 String deploymentEntityName(AppLocalizations l10n, String key) =>
     switch (DeploymentEntity.fromWire(key)) {
       DeploymentEntity.identity => l10n.deployEntityIdentity,
@@ -113,6 +113,8 @@ String deploymentEntityName(AppLocalizations l10n, String key) =>
       DeploymentEntity.documentLinks => l10n.deployEntityDocumentLinks,
       DeploymentEntity.closureDays => l10n.availabilityClosureDays,
       DeploymentEntity.invitations => l10n.deployEntityInvitations,
+      DeploymentEntity.numberSequences => l10n.featureNumberSequences,
+      DeploymentEntity.lexicon => l10n.wordingTitle,
       DeploymentEntity.features => l10n.deployEntityFeatures,
       DeploymentEntity.branding => l10n.coloursTitle,
       DeploymentEntity.fieldDefinitions => l10n.deployEntityFieldDefinitions,
@@ -135,5 +137,5 @@ String deploymentEntityName(AppLocalizations l10n, String key) =>
       DeploymentEntity.sessionSettings => l10n.deployEntitySessionSettings,
       DeploymentEntity.priceRules => l10n.deployEntityPriceRules,
       DeploymentEntity.spaceRental => l10n.deployEntitySpaceRental,
-      DeploymentEntity.unknown => key,
+      DeploymentEntity.unknown => l10n.deployEntityUnknown,
     };

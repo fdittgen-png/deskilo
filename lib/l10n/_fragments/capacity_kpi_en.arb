@@ -11,12 +11,15 @@
   "@capacityKpiTitle": {
     "description": "#1918 capacity KPI"
   },
-  "capacityKpiRatio": "{reserved} of {offered} seat-hours reserved",
+  "capacityKpiRatio": "{reserved} of {count, plural, one{{offered} seat-hour} other{{offered} seat-hours}} reserved",
   "@capacityKpiRatio": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the offered hours for the plural, the texts arrive formatted",
     "placeholders": {
       "reserved": {
         "type": "String"
+      },
+      "count": {
+        "type": "num"
       },
       "offered": {
         "type": "String"
@@ -35,42 +38,54 @@
   "@capacityKpiDefinition": {
     "description": "#1918 capacity KPI"
   },
-  "capacityKpiPhysical": "Physical capacity: {hours} seat-hours",
+  "capacityKpiPhysical": "Physical capacity: {count, plural, one{{hours} seat-hour} other{{hours} seat-hours}}",
   "@capacityKpiPhysical": {
-    "description": "#1918 capacity KPI",
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "capacityKpiOutside": "Reserved outside the offered hours: {hours} seat-hours, not in the ratio",
-  "@capacityKpiOutside": {
-    "description": "#1918 capacity KPI",
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "capacityKpiOverlap": "Claimed twice at the same time: {hours} seat-hours, counted once",
-  "@capacityKpiOverlap": {
-    "description": "#1918 capacity KPI",
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "capacityKpiRooms": "Rooms without seats: {count}, {reserved} of {offered} room-hours reserved",
-  "@capacityKpiRooms": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the number for the plural, hours its text",
     "placeholders": {
       "count": {
+        "type": "num"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "capacityKpiOutside": "Reserved outside the offered hours: {count, plural, one{{hours} seat-hour} other{{hours} seat-hours}}, not in the ratio",
+  "@capacityKpiOutside": {
+    "description": "#1918 capacity KPI; count is the number for the plural, hours its text",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "capacityKpiOverlap": "Claimed twice at the same time: {count, plural, one{{hours} seat-hour} other{{hours} seat-hours}}, counted once",
+  "@capacityKpiOverlap": {
+    "description": "#1918 capacity KPI; count is the number for the plural, hours its text",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "capacityKpiRooms": "Rooms without seats: {rooms}, {reserved} of {count, plural, one{{offered} room-hour} other{{offered} room-hours}} reserved",
+  "@capacityKpiRooms": {
+    "description": "#1918 capacity KPI; count is the offered hours for the plural, the texts arrive formatted",
+    "placeholders": {
+      "rooms": {
         "type": "String"
       },
       "reserved": {
         "type": "String"
+      },
+      "count": {
+        "type": "num"
       },
       "offered": {
         "type": "String"

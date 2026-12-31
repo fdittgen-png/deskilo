@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
@@ -17,6 +18,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_order.dart';
 import '../../providers/customer_order_providers.dart';
 import '../quotes/quote_text.dart';
+import '../widgets/purchase_labels.dart';
 import 'order_text.dart';
 import 'partial_delivery_field.dart';
 
@@ -79,14 +81,16 @@ class OrderBacklogView extends ConsumerWidget {
           if (b.requestedOn case final day?) l10n.orderWantedBy(quoteDate(context, day)),
           if (!b.line.partial.allowed) l10n.goodsLineWhole(partialDeliverySourceText(l10n, b.line.partial)),
         ].join(' · ')),
-        trailing: Text(_left(l10n, b)),
+        trailing: Text(_left(context, b)),
       ),
     );
   }
 
   /// What is left of what was ordered, with the line's unit.
-  String _left(AppLocalizations l10n, OrderBacklogLine b) =>
-      l10n.ordersRemainingOf(b.line.left.text, '${b.line.ordered.text} ${b.unitLabel}'.trim());
+  String _left(BuildContext context, OrderBacklogLine b) {
+    final (l10n, format) = (context.l10n, appFormatOf(context));
+    return l10n.ordersRemainingOf(format.quantity(b.line.left), purchaseQuantityInUnit(l10n, format, b.line.ordered, b.unitLabel));
+  }
 
   List<RecordColumn<OrderBacklogLine>> _columns(
     BuildContext context,
@@ -121,7 +125,7 @@ class OrderBacklogView extends ConsumerWidget {
       label: l10n.ordersRemainingLeft,
       numeric: true,
       flex: 3,
-      cell: (_, b) => Text(_left(l10n, b)),
+      cell: (context, b) => Text(_left(context, b)),
     ),
     RecordColumn(
       id: 'wanted-by',

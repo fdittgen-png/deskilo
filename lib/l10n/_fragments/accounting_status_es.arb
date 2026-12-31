@@ -8,6 +8,7 @@
   "accountingExportsBy": "Hecho por",
   "accountingExportsRows": "Filas",
   "accountingExportsFingerprint": "Huella",
+  "accountingExportsFormatOther": "Otro formato",
   "accountingExportsAgain": "Exportar de nuevo este periodo",
   "bankChooseMovement": "Elija a la izquierda un movimiento de entrada: aquí se listan sus facturas abiertas.",
   "vatReturnChooseBox": "Elija una casilla: sus documentos se listan aquí.",

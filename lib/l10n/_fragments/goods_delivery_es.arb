@@ -189,7 +189,7 @@
   "@goodsDeliverScanField": {
     "description": "Field of the delivery sheet for the code of a lot or a piece, typed or scanned"
   },
-  "goodsDeliverPieces": "{named} de {needed} piezas escaneadas",
+  "goodsDeliverPieces": "{named} de {needed, plural, one{{needed} pieza escaneada} other{{needed} piezas escaneadas}}",
   "@goodsDeliverPieces": {
     "description": "Under a line kept piece by piece: how many of its pieces were scanned",
     "placeholders": {
@@ -197,7 +197,7 @@
         "type": "String"
       },
       "needed": {
-        "type": "String"
+        "type": "int"
       }
     }
   },

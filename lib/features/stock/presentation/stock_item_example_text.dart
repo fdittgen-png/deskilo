@@ -2,8 +2,10 @@
 //
 // The words of an example: its lines, what leaves the stock of other items, and the hints, with the names of the units and
 // the money of the business.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/widgets.dart';
 
+import '../../../core/i18n/stock_quantity_text.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/item_example.dart';
@@ -45,7 +47,8 @@ class _Words {
   String unit(String code) => form.unitChoices(l10n, code).firstWhere((u) => u.$1 == code).$2;
 
   /// The exact number [quantity] with its unit.
-  String count(String quantity, String code) => form.format.quantityText(quantity, unit: unit(code));
+  String count(String quantity, String code) =>
+      stockQuantityText(l10n, ExactQuantity.parse(quantity), form.format.quantityText(quantity), code, word: unit(code));
 
   /// An amount in the currency of the business.
   String shownAmount(int minor) => form.format.moneyIn(form.setup.currency).formatMinor(minor);

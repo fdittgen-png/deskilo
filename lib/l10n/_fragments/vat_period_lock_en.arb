@@ -20,9 +20,9 @@
   "@vatDeclPeriodHint": {
     "description": "#2357 VAT period locks: vatDeclPeriodHint"
   },
-  "vatDeclPeriodNote": "Filing period: {period}. Change it under Legal identity & e-invoicing.",
+  "vatDeclPeriodNote": "DesKilo prepares the return; the business files it itself. Filing period: {period}. Change it under Legal identity & e-invoicing.",
   "@vatDeclPeriodNote": {
-    "description": "#2357 VAT period locks: vatDeclPeriodNote",
+    "description": "First line of the VAT declaration page: the app prepares the return, the business files it (#2357); then the length of a filing period and where it is set",
     "placeholders": {
       "period": {
         "type": "String"

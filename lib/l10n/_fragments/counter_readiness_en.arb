@@ -109,17 +109,14 @@
       }
     }
   },
-  "tillReceiptLine": "{label}: {quantity} {unit}  {amount}",
+  "tillReceiptLine": "{label}: {quantity}  {amount}",
   "@tillReceiptLine": {
-    "description": "#4184 the counter receipt document; quantity and amount arrive formatted",
+    "description": "#4184 the counter receipt document; quantity and amount arrive formatted; quantity arrives with its unit",
     "placeholders": {
       "label": {
         "type": "String"
       },
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       },
       "amount": {

@@ -21,7 +21,6 @@ final List<AccountingFormat> exportFormats = () {
 }();
 
 /// The format registered under [formatId], or null for an id nobody offers.
-@visibleForTesting
 AccountingFormat? exportFormatOf(String formatId) {
   for (final f in exportFormats) {
     if (f.id == formatId) return f;

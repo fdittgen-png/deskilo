@@ -76,10 +76,10 @@
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitJob": "forfait",
-  "standaloneUnitHoursCount": "{count, plural, one{{count} heure} other{{count} heures}}",
-  "standaloneUnitPiecesCount": "{count, plural, one{{count} pièce} other{{count} pièces}}",
-  "standaloneUnitDaysCount": "{count, plural, one{{count} jour} other{{count} jours}}",
-  "standaloneUnitJobsCount": "{count, plural, one{{count} prestation} other{{count} prestations}}",
+  "standaloneUnitHoursCount": "{count, plural, one{{quantity} heure} other{{quantity} heures}}",
+  "standaloneUnitPiecesCount": "{count, plural, one{{quantity} pièce} other{{quantity} pièces}}",
+  "standaloneUnitDaysCount": "{count, plural, one{{quantity} jour} other{{quantity} jours}}",
+  "standaloneUnitJobsCount": "{count, plural, one{{quantity} prestation} other{{quantity} prestations}}",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
@@ -264,7 +264,7 @@
   "@standaloneUnitFlatRate": {
     "description": "Unit of a line sold at one price for the whole"
   },
-  "standaloneUnitWeeksCount": "{count, plural, one{{count} semaine} other{{count} semaines}}",
+  "standaloneUnitWeeksCount": "{count, plural, one{{quantity} semaine} other{{quantity} semaines}}",
   "@standaloneUnitWeeksCount": {
     "description": "A line's quantity in weeks, as a person reads it and as the document prints it",
     "placeholders": {
@@ -274,7 +274,7 @@
       }
     }
   },
-  "standaloneUnitMonthsCount": "{count, plural, one{{count} mois} other{{count} mois}}",
+  "standaloneUnitMonthsCount": "{count, plural, one{{quantity} mois} other{{quantity} mois}}",
   "@standaloneUnitMonthsCount": {
     "description": "A line's quantity in months, as a person reads it and as the document prints it",
     "placeholders": {
@@ -284,7 +284,7 @@
       }
     }
   },
-  "standaloneUnitYearsCount": "{count, plural, one{{count} année} other{{count} années}}",
+  "standaloneUnitYearsCount": "{count, plural, one{{quantity} année} other{{quantity} années}}",
   "@standaloneUnitYearsCount": {
     "description": "A line's quantity in years, as a person reads it and as the document prints it",
     "placeholders": {
@@ -294,7 +294,7 @@
       }
     }
   },
-  "standaloneUnitFlatRatesCount": "{count, plural, one{{count} forfait} other{{count} forfaits}}",
+  "standaloneUnitFlatRatesCount": "{count, plural, one{{quantity} forfait} other{{quantity} forfaits}}",
   "@standaloneUnitFlatRatesCount": {
     "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
     "placeholders": {
