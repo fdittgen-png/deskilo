@@ -4875,9 +4875,14 @@
   "@bookPeriodsClose": {
     "description": "#2365 accounting periods"
   },
-  "bookPeriodsCloseBody": "Wählen Sie den ersten und den letzten Tag. Eine Periode, die noch nicht zu Ende ist, kann nicht abgeschlossen werden.",
+  "bookPeriodsCloseBody": "Wählen Sie den ersten und den letzten Tag. Eine Periode, die noch nicht zu Ende ist, kann nicht abgeschlossen werden: Der letzte wählbare Tag ist der {day}.",
   "@bookPeriodsCloseBody": {
-    "description": "#2365 accounting periods"
+    "description": "Closing a period of the books: what to choose; day is yesterday, the last day a period can end on",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "bookPeriodsClosedOwner": "Von einem Eigentümer abgeschlossen",
   "@bookPeriodsClosedOwner": {
@@ -4929,6 +4934,15 @@
   "bookPeriodsNoExports": "Noch kein Export.",
   "@bookPeriodsNoExports": {
     "description": "#2365 accounting periods"
+  },
+  "bookPeriodsNothingYet": "Alle vergangenen Tage sind schon abgeschlossen. Die nächste Periode können Sie ab dem {day} abschließen.",
+  "@bookPeriodsNothingYet": {
+    "description": "Said instead of offering days when every day that is over is closed already; day is the first day on which something can be closed again",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "bookPeriodsReason": "Warum sie wieder geöffnet wird",
   "@bookPeriodsReason": {
@@ -8598,6 +8612,18 @@
   "@depositInCollectiveUnnamed": {
     "description": "the same for a reader who may not open the collective invoice, or when its number is unknown"
   },
+  "designMovedChoose": "Wählen Sie zuerst für jeden Eintrag eine der beiden Fassungen.",
+  "designMovedInLanguage": "{name}, {language}",
+  "designMovedIntro": "Es ist noch nichts gespeichert. Wählen Sie, welche Fassung gelten soll.",
+  "designMovedLook": "Andere Fassung ansehen",
+  "designMovedMine": "Meine nehmen",
+  "designMovedOther": "Die andere Fassung: {value}",
+  "designMovedSubmit": "So speichern",
+  "designMovedTaken": "Gespeichert. Auf der Seite steht jetzt die andere Fassung; mit „Rückgängig“ holen Sie Ihre zurück.",
+  "designMovedTakenText": "Gespeichert. Auf der Seite steht jetzt die andere Fassung.",
+  "designMovedText": "Text „{key}“",
+  "designMovedTheirs": "Die andere nehmen",
+  "designMovedUnknown": "Seit Sie diese Seite geöffnet haben, wurde das geändert.",
   "deskCustomerBookingCancelled": "Storniert",
   "deskCustomerBookingCancelledLate": "Verspätet storniert",
   "deskCustomerBookingUnnamed": "Termin",
@@ -27030,6 +27056,28 @@
   },
   "refusalBankRecordedFor": "Diese Zahlung ist für {customer} erfasst. Nehmen Sie sie zuerst zurück.",
   "refusalBankRecordedForOther": "Diese Zahlung ist für einen anderen Kunden erfasst. Nehmen Sie sie zuerst zurück.",
+  "refusalBookPeriodNotOver": "Diese Periode ist noch nicht zu Ende. Sie können sie ab dem {day} abschließen.",
+  "@refusalBookPeriodNotOver": {
+    "description": "Refusal DKB09, not_over: the last day of the period to close is today or later; day is the first day on which it can be closed",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalBookPeriodOverlap": "Ein Teil dieser Periode ist schon abgeschlossen. Wählen Sie Tage, die in keiner abgeschlossenen Periode liegen.",
+  "@refusalBookPeriodOverlap": {
+    "description": "Refusal DKB09, overlap: a day of the period to close is closed already"
+  },
+  "refusalBookPeriodReturnNotOver": "Der Zeitraum dieser Erklärung ist noch nicht zu Ende. Mit der Abgabe wird die Periode abgeschlossen; Sie können sie deshalb ab dem {day} als abgegeben markieren.",
+  "@refusalBookPeriodReturnNotOver": {
+    "description": "Refusal DKB09, not_over of a return: a VAT return closes its period where periods are kept; day is the first day on which it can be filed",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "refusalBooksClosedPeriodDated": "Dieses Datum liegt in einem abgeschlossenen Buchungszeitraum: Es wurde nichts erfasst. Ein Datum im offenen Zeitraum ist möglich; nur der Inhaber kann den Zeitraum wieder öffnen.",
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
@@ -33726,6 +33774,8 @@
   "setupGrowDocumentsLayout": "Ihre Rechnung hat ein positioniertes Layout: Die gedruckte Seite folgt ihm, dieses Beispiel zeigt den Inhalt.",
   "setupGrowDocumentsOpenDesigner": "Dokument-Designer öffnen",
   "setupGrowDocumentsOwn": "Ihre Rechnungen werden mit Ihrem eigenen Design gedruckt.",
+  "setupGrowDocumentsReplacedBy": "Er ersetzt das Design, das {name} am {date} gespeichert hat.",
+  "setupGrowDocumentsReplacedOther": "Er ersetzt ein Design, das gespeichert wurde, während diese Seite offen war.",
   "setupGrowDocumentsReplaces": "Ein Stil ersetzt Ihr eigenes Rechnungsdesign.",
   "setupGrowDocumentsSaved": "Der Rechnungsstil ist gespeichert.",
   "setupGrowEinvoicingChannel": "Hier läuft jede Rechnung über die nationale Plattform des Landes: Der Server stellt echte Rechnungen aus, sobald der Betreiber der Installation die Produktivzulassung erfasst hat.",

@@ -9933,8 +9933,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookPeriodsClose => 'Clôturer une période';
 
   @override
-  String get bookPeriodsCloseBody =>
-      'Choisissez le premier et le dernier jour. Une période qui n\'est pas terminée ne peut pas être clôturée.';
+  String bookPeriodsCloseBody(String day) {
+    return 'Choisissez le premier et le dernier jour. Une période qui n’est pas terminée ne peut pas être clôturée : le dernier jour possible est le $day.';
+  }
 
   @override
   String get bookPeriodsClosedOwner => 'Clôturée par un propriétaire';
@@ -9971,6 +9972,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bookPeriodsNoExports => 'Aucun export pour l\'instant.';
+
+  @override
+  String bookPeriodsNothingYet(String day) {
+    return 'Tous les jours passés sont déjà clôturés. Vous pourrez clôturer la prochaine période à partir du $day.';
+  }
 
   @override
   String get bookPeriodsReason => 'Pourquoi elle est rouverte';
@@ -17134,6 +17140,53 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get depositInCollectiveUnnamed =>
       'Cette facture d’acompte est dans une facture regroupée. Le paiement y est demandé et enregistré.';
+
+  @override
+  String get designMovedChoose =>
+      'Choisissez d’abord l’une des deux versions pour chaque élément.';
+
+  @override
+  String designMovedInLanguage(String name, String language) {
+    return '$name, $language';
+  }
+
+  @override
+  String get designMovedIntro =>
+      'Rien n’est encore enregistré. Choisissez la version à garder.';
+
+  @override
+  String get designMovedLook => 'Voir l’autre version';
+
+  @override
+  String get designMovedMine => 'Prendre la mienne';
+
+  @override
+  String designMovedOther(String value) {
+    return 'L’autre version : $value';
+  }
+
+  @override
+  String get designMovedSubmit => 'Enregistrer ainsi';
+
+  @override
+  String get designMovedTaken =>
+      'Enregistré. L’autre version est maintenant sur la page ; « Annuler » rétablit la vôtre.';
+
+  @override
+  String get designMovedTakenText =>
+      'Enregistré. L’autre version est maintenant sur la page.';
+
+  @override
+  String designMovedText(String key) {
+    return 'Texte « $key »';
+  }
+
+  @override
+  String get designMovedTheirs => 'Prendre l’autre';
+
+  @override
+  String get designMovedUnknown =>
+      'Ceci a changé depuis que vous avez ouvert cette page.';
 
   @override
   String get deskCustomerBookingCancelled => 'Annulée';
@@ -55779,6 +55832,20 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce paiement est enregistré pour un autre client. Annulez-le d\'abord.';
 
   @override
+  String refusalBookPeriodNotOver(String day) {
+    return 'Cette période n’est pas terminée. Vous pourrez la clôturer à partir du $day.';
+  }
+
+  @override
+  String get refusalBookPeriodOverlap =>
+      'Une partie de cette période est déjà clôturée. Choisissez des jours qui ne sont dans aucune période clôturée.';
+
+  @override
+  String refusalBookPeriodReturnNotOver(String day) {
+    return 'La période de cette déclaration n’est pas terminée. Son dépôt clôture la période : vous pourrez la marquer comme déposée à partir du $day.';
+  }
+
+  @override
   String get refusalBooksClosedPeriodDated =>
       'Cette date se situe dans une période comptable clôturée : rien n\'a été enregistré. Une date de la période ouverte est possible ; seul le propriétaire peut rouvrir la période.';
 
@@ -68480,6 +68547,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get setupGrowDocumentsOwn =>
       'Vos factures sont imprimées avec votre propre mise en page.';
+
+  @override
+  String setupGrowDocumentsReplacedBy(String name, String date) {
+    return 'Il a remplacé la mise en page que $name a enregistrée le $date.';
+  }
+
+  @override
+  String get setupGrowDocumentsReplacedOther =>
+      'Il a remplacé une mise en page enregistrée pendant que cette page était ouverte.';
 
   @override
   String get setupGrowDocumentsReplaces =>

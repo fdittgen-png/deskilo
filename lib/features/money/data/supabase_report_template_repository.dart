@@ -3,7 +3,9 @@ import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/data/seen_saver.dart';
 import '../../../core/data/server_names.dart';
+import '../../../core/failure/saved_as_seen.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/report_template_repository.dart';
 import 'report_image_read.dart';
@@ -16,6 +18,9 @@ class SupabaseReportTemplateRepository implements ReportTemplateRepository {
 
   final SupabaseClient _client;
 
+  /// Sends a save under the same request id again while its answer is not known.
+  late final _saver = SeenSaver(_client);
+
   @override
   Future<InvoicePdfTemplate> fetchInvoicePdfTemplate(String workspaceId) async {
     final row = await _client
@@ -25,6 +30,23 @@ class SupabaseReportTemplateRepository implements ReportTemplateRepository {
         .single();
     return InvoicePdfTemplate.fromJson(
       row['invoice_pdf_template'] as Map<String, dynamic>? ?? const {},
+    );
+  }
+
+  @override
+  Future<void> saveDesignParts(
+    String workspaceId,
+    SeenChanges changes, {
+    required InvoicePdfTemplate whole,
+  }) async {
+    await _saver.save(
+      'set_invoice_pdf_template_v2',
+      record: {'p_workspace_id': workspaceId},
+      changes: changes,
+      released: () async {
+        await setInvoicePdfTemplate(workspaceId, whole);
+        return null;
+      },
     );
   }
 

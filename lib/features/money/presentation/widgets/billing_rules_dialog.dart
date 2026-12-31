@@ -119,7 +119,7 @@ class _BillingDialogState extends ConsumerState<_BillingDialog> {
           switch (value.lastRun) {
             null => l10n.billingNoRunYet,
             final run => l10n.billingLastRun(
-              appFormatOf(context).dates(DateShape.monthDay).format(ref.read(businessDateOfProvider)(run.ranAt)),
+              appFormatOf(context).dates(DateShape.monthDay).format(run.day ?? ref.read(businessDateOfProvider)(run.ranAt)),
               run.issued,
             ),
           },

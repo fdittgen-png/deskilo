@@ -14521,11 +14521,11 @@ abstract class AppLocalizations {
   /// **'Close a period'**
   String get bookPeriodsClose;
 
-  /// #2365 accounting periods
+  /// Closing a period of the books: what to choose; day is yesterday, the last day a period can end on
   ///
   /// In en, this message translates to:
-  /// **'Choose the first and the last day. A period that has not ended cannot be closed.'**
-  String get bookPeriodsCloseBody;
+  /// **'Choose the first and the last day. A period that has not ended cannot be closed: {day} is the last day you can choose.'**
+  String bookPeriodsCloseBody(String day);
 
   /// #2365 accounting periods
   ///
@@ -14586,6 +14586,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No export yet.'**
   String get bookPeriodsNoExports;
+
+  /// Said instead of offering days when every day that is over is closed already; day is the first day on which something can be closed again
+  ///
+  /// In en, this message translates to:
+  /// **'Every day that is over is closed already. The next period can be closed from {day} on.'**
+  String bookPeriodsNothingYet(String day);
 
   /// #2365 accounting periods
   ///
@@ -25510,6 +25516,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This deposit invoice is in a collective invoice. The payment is asked and recorded there.'**
   String get depositInCollectiveUnnamed;
+
+  /// Above the button when a version is still to be chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one of the two versions for each entry first.'**
+  String get designMovedChoose;
+
+  /// A document or a text of the business in one language, as a heading.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {language}'**
+  String designMovedInLanguage(String name, String language);
+
+  /// In the question after somebody else saved the same printed document: what it asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is saved yet. Choose which version stands.'**
+  String get designMovedIntro;
+
+  /// Button: show the document as somebody else saved it.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the other version'**
+  String get designMovedLook;
+
+  /// Choice: the version of the reader replaces the one somebody else saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Take mine'**
+  String get designMovedMine;
+
+  /// What somebody else saved for a text or for the address window.
+  ///
+  /// In en, this message translates to:
+  /// **'The other version: {value}'**
+  String designMovedOther(String value);
+
+  /// Button: save with the versions chosen above.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this way'**
+  String get designMovedSubmit;
+
+  /// After saving in the designer when the reader took a version somebody else saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The other version is on the page now; Undo brings yours back.'**
+  String get designMovedTaken;
+
+  /// Like designMovedTaken, when a text was taken, which Undo does not bring back.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The other version is on the page now.'**
+  String get designMovedTakenText;
+
+  /// Heading of one of the owner's own texts for documents; key is the name the owner gave it.
+  ///
+  /// In en, this message translates to:
+  /// **'Text “{key}”'**
+  String designMovedText(String key);
+
+  /// Choice: the version somebody else saved stays.
+  ///
+  /// In en, this message translates to:
+  /// **'Take theirs'**
+  String get designMovedTheirs;
+
+  /// About a document that somebody else saved, when it is not known who and when.
+  ///
+  /// In en, this message translates to:
+  /// **'It has changed since you opened this page.'**
+  String get designMovedUnknown;
 
   /// the customer's pane: a booking that was cancelled in time
   ///
@@ -83845,6 +83923,24 @@ abstract class AppLocalizations {
   /// **'This payment is recorded for another customer. Take it back first.'**
   String get refusalBankRecordedForOther;
 
+  /// Refusal DKB09, not_over: the last day of the period to close is today or later; day is the first day on which it can be closed
+  ///
+  /// In en, this message translates to:
+  /// **'This period has not ended. You can close it from {day} on.'**
+  String refusalBookPeriodNotOver(String day);
+
+  /// Refusal DKB09, overlap: a day of the period to close is closed already
+  ///
+  /// In en, this message translates to:
+  /// **'Part of this period is already closed. Choose days that no closed period holds.'**
+  String get refusalBookPeriodOverlap;
+
+  /// Refusal DKB09, not_over of a return: a VAT return closes its period where periods are kept; day is the first day on which it can be filed
+  ///
+  /// In en, this message translates to:
+  /// **'The period of this return has not ended. Filing it closes the period, so you can mark it as filed from {day} on.'**
+  String refusalBookPeriodReturnNotOver(String day);
+
   /// #4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books.
   ///
   /// In en, this message translates to:
@@ -102831,6 +102927,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your invoices are printed with your own design.'**
   String get setupGrowDocumentsOwn;
+
+  /// After setupGrowDocumentsSaved, when somebody else had saved the invoice design meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'It replaced the design that {name} saved on {date}.'**
+  String setupGrowDocumentsReplacedBy(String name, String date);
+
+  /// After setupGrowDocumentsSaved, when it is not known who saved the invoice design meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'It replaced a design that was saved while this page was open.'**
+  String get setupGrowDocumentsReplacedOther;
 
   /// #2875 setup grow steps: setupGrowDocumentsReplaces
   ///

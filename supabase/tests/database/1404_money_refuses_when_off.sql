@@ -5,7 +5,7 @@
 -- goes through; with it off a refusing one answers DKG01 with the key of the switch, a working one still goes through,
 -- and somebody without the right hears that first and learns nothing about the switch. u:xx stands for one id. Rolled back.
 begin;
-select plan(118);
+select plan(121);
 
 create function pg_temp.u(p text) returns uuid language sql immutable as $$ select ('00000000-0000-4000-8000-0000005472' || p)::uuid $$;
 create temp table door (n int primary key, feature text, name text, who text, call text, works text);
@@ -138,6 +138,9 @@ insert into door (n, feature, name, who, call, works) values
   'it closes an invoice that is open'),
  (43, 'billingCustomers', 'billing_customer_create_v1', 'a1',
   $c$select public.billing_customer_create_v1('u:b1', '{"company": "New"}')$c$,
+  null),
+ (44, 'invoicePdfTemplate', 'set_invoice_pdf_template_v2', 'a1',
+  $c$select public.set_invoice_pdf_template_v2('u:b1', 'u:f8', '{"design::invoice": {"header": "Old words"}}', '{"design::invoice": {"header": "New words"}}')$c$,
   null);
 grant select on door to authenticated;
 

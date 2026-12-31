@@ -5,6 +5,7 @@
 // layouts, the texts, the address window) stays as it is stored.
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../domain/design_part.dart';
 import '../domain/invoice_pdf_template.dart';
 import 'save_designs.dart';
 
@@ -15,10 +16,16 @@ class SaveInvoiceLook {
   const SaveInvoiceLook(this._save);
   final SaveDesigns _save;
 
-  /// Stores [look] as the invoice's bands. Throws whatever the repository
-  /// throws.
-  Future<void> apply(String workspaceId, ReportBands look) =>
-      _save(workspaceId, (stored) => stored.copyWith(invoice: look));
+  /// The part of the designs a look is written into: the invoice in the default language.
+  static const invoice = DesignPart.document('', 'invoice');
+
+  /// Stores [look] as the invoice's bands, while the invoice is still what the
+  /// guide showed ([opened]). Throws a ValuesChangedMeanwhile when somebody
+  /// changed it since, and whatever the repository throws.
+  Future<void> apply(String workspaceId, ReportBands look, {required InvoicePdfTemplate opened}) => _save(
+    workspaceId,
+    DesignEdit(opened: opened, parts: {invoice}, change: (stored) => stored.copyWith(invoice: look)),
+  );
 }
 
 /// The setup guide's write of the invoice look.

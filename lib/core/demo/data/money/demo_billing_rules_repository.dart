@@ -11,6 +11,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../book_profile_repository.dart' show demoDayOf;
 import '../demo_money.dart';
 
 /// #2591 — the demo's billing rules, the repartition rule and the workspace
@@ -185,7 +186,7 @@ class DemoBillingRun {
     // a second run on the same day adds to the figures of that day
     final sameDay = before != null && lookedThrough == today;
     _m.runOverview = BillingRunOverview(
-      lastRun: (ranAt: _m.clock(), issued: issued + (sameDay ? before.issued : 0), notIssued: open.length),
+      lastRun: (ranAt: _m.clock(), day: today, issued: issued + (sameDay ? before.issued : 0), notIssued: open.length),
       notIssued: open,
       expenses: _m.runOverview.expenses,
       failedRuns: _m.runOverview.failedRuns,
@@ -267,7 +268,7 @@ class DemoBillingRun {
     final customer = from.customers().firstWhere((c) => c.id == memberId);
     _keep(customer, period, NotIssuedKind.subscription, _reasonOf(missing), missing);
     _m.runOverview = BillingRunOverview(
-      lastRun: (ranAt: ranAt, issued: 0, notIssued: _m.runOverview.notIssued.length),
+      lastRun: (ranAt: ranAt, day: demoDayOf(ranAt), issued: 0, notIssued: _m.runOverview.notIssued.length),
       notIssued: _m.runOverview.notIssued,
     );
   }

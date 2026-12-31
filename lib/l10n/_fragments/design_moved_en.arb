@@ -1,0 +1,85 @@
+{
+  "@@locale": "en",
+  "designMovedIntro": "Nothing is saved yet. Choose which version stands.",
+  "@designMovedIntro": {
+    "description": "In the question after somebody else saved the same printed document: what it asks."
+  },
+  "designMovedInLanguage": "{name}, {language}",
+  "@designMovedInLanguage": {
+    "description": "A document or a text of the business in one language, as a heading.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "designMovedText": "Text “{key}”",
+  "@designMovedText": {
+    "description": "Heading of one of the owner's own texts for documents; key is the name the owner gave it.",
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "designMovedUnknown": "It has changed since you opened this page.",
+  "@designMovedUnknown": {
+    "description": "About a document that somebody else saved, when it is not known who and when."
+  },
+  "designMovedLook": "Look at the other version",
+  "@designMovedLook": {
+    "description": "Button: show the document as somebody else saved it."
+  },
+  "designMovedOther": "The other version: {value}",
+  "@designMovedOther": {
+    "description": "What somebody else saved for a text or for the address window.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "designMovedMine": "Take mine",
+  "@designMovedMine": {
+    "description": "Choice: the version of the reader replaces the one somebody else saved."
+  },
+  "designMovedTheirs": "Take theirs",
+  "@designMovedTheirs": {
+    "description": "Choice: the version somebody else saved stays."
+  },
+  "designMovedSubmit": "Save this way",
+  "@designMovedSubmit": {
+    "description": "Button: save with the versions chosen above."
+  },
+  "designMovedChoose": "Choose one of the two versions for each entry first.",
+  "@designMovedChoose": {
+    "description": "Above the button when a version is still to be chosen."
+  },
+  "designMovedTaken": "Saved. The other version is on the page now; Undo brings yours back.",
+  "@designMovedTaken": {
+    "description": "After saving in the designer when the reader took a version somebody else saved."
+  },
+  "designMovedTakenText": "Saved. The other version is on the page now.",
+  "@designMovedTakenText": {
+    "description": "Like designMovedTaken, when a text was taken, which Undo does not bring back."
+  },
+  "setupGrowDocumentsReplacedBy": "It replaced the design that {name} saved on {date}.",
+  "@setupGrowDocumentsReplacedBy": {
+    "description": "After setupGrowDocumentsSaved, when somebody else had saved the invoice design meanwhile.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setupGrowDocumentsReplacedOther": "It replaced a design that was saved while this page was open.",
+  "@setupGrowDocumentsReplacedOther": {
+    "description": "After setupGrowDocumentsSaved, when it is not known who saved the invoice design meanwhile."
+  }
+}
