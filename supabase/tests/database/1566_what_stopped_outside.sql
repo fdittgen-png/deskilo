@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- What stopped halfway outside DesKilo (1564): who is told of it, from when on, until when; and a refused status message that the
+-- What stopped halfway outside DesKilo (1566): who is told of it, from when on, until when; and a refused status message that the
 -- operator sends again as it is. Rolled back.
 begin;
 select plan(33);
@@ -91,7 +91,7 @@ select is(pg_temp.said(1, 'orderMails'), '', 'a decided one is gone');
 insert into public.sessions (id, workspace_id, company_id, starts_at, ends_at, state, service_id, practitioner_id, occupied, capacity, origin)
   select pg_temp.u(50), pg_temp.u(100), pg_temp.u(100), s.at, s.at + interval '1 hour', 'scheduled', pg_temp.u(53), pg_temp.u(11), tstzrange(s.at, s.at + interval '1 hour'), 5, 'single'
     from (select public.business_now(pg_temp.u(100)) + interval '1 day') s(at);
-insert into public.session_notices (id, workspace_id, company_id, kind, session_id, booking_id, member_id, occasion) values (pg_temp.u(51), pg_temp.u(100), pg_temp.u(100), 'session_called_off', pg_temp.u(50), pg_temp.u(54), pg_temp.u(12), '1564');
+insert into public.session_notices (id, workspace_id, company_id, kind, session_id, booking_id, member_id, occasion) values (pg_temp.u(51), pg_temp.u(100), pg_temp.u(100), 'session_called_off', pg_temp.u(50), pg_temp.u(54), pg_temp.u(12), '1566');
 insert into public.session_notice_deliveries (id, workspace_id, company_id, notice_id, member_id, kind, channel, state, attempts, next_attempt_at)
   values (pg_temp.u(52), pg_temp.u(100), pg_temp.u(100), pg_temp.u(51), pg_temp.u(12), 'session_called_off', 'push', 'retry', 1, now() + interval '2 minutes');
 delete from public.push_config;

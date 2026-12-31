@@ -4,7 +4,7 @@
 --
 -- What stopped halfway outside DesKilo is told to whoever may act on it.
 --
---   * stopped_outside_v1 reads one source at a time: card payments without an answer, signatures of sales without one, e-mails nobody
+--   * stopped_outside_v1 reads the sources it is asked for in one request: card payments without an answer, signatures of sales without one, e-mails nobody
 --     knows the outcome of, notices of classes that did not arrive, and transfers to the accounting that failed while the connection
 --     stands. It changes nothing, and what is still tried by itself is not in it.
 --   * It asks for the right to act on the source, and refuses without it (DKN01).
@@ -199,4 +199,4 @@ revoke execute on function public.instance_refused_statuses_again_v1(uuid) from 
 grant execute on function public.instance_refused_statuses_again_v1(uuid) to authenticated;
 comment on function public.instance_refused_statuses_again_v1(uuid) is 'Sends the refused status messages for one joined server again, as they are; the operator only.';
 
-select public.set_deskilo_schema_version(1564);
+select public.set_deskilo_schema_version(1566);
