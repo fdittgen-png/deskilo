@@ -291,11 +291,11 @@ export async function typeCustomer(app, t, { name, street, postalCode, city, vat
 }
 
 /**
- * Empties the country the cursor is in and types [country] key by key, as a person does. The list closes first and opens
- * anew over the empty field: the cursor has to stay in the field for that, or the letters arrive nowhere.
+ * Empties the country the cursor is in and types [country] key by key, as a person does. The list opens beside the empty
+ * field: the cursor has to stay in the field for that, or the letters arrive nowhere.
  */
 async function retypeCountry(app, country) {
-  for (const key of ['Escape', 'ControlOrMeta+A', 'Backspace', ...country]) await app.press(key);
+  for (const key of ['ControlOrMeta+A', 'Backspace', ...country]) await app.press(key);
   const typed = await app.held();
   if (typed !== country) throw new Error('of the country "' + country + '" the field holds "' + typed + '"');
   await app.press('Tab'); // takes the marked entry
