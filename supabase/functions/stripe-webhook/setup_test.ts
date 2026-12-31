@@ -32,12 +32,13 @@ const refundEvent = message("refund.created", refund);
 const disputeEvent = message("charge.dispute.created", dispute);
 const payoutEvent = message("payout.paid", { id: "po_1", amount: 9800, currency: "eur" });
 
-/** One message of Stripe signed with [SECRET]. Stripe knows the payment, its
+/** One message of Stripe signed with [secret]. Stripe knows the payment, its
  * refund and its dispute, and answers for the key sk_live_1 alone; for any
- * other it answers [refusal], or with none that it holds no such payment. */
-async function send(f: ReturnType<typeof books>, event: Row, { refusal = 401, env = {} }: { refusal?: number | null; env?: Record<string, string> } = {}) {
+ * other it answers [refusal], or with none that it holds no such payment.
+ * [asked] receives the key of each question. */
+async function send(f: ReturnType<typeof books>, event: Row, { refusal = 401, env = {}, asked = [], secret = SECRET }: { refusal?: number | null; env?: Record<string, string>; asked?: string[]; secret?: string } = {}) {
   const body = JSON.stringify(event);
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${NOW}.${body}`)));
   const signature = `t=${NOW},v1=${[...mac].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
   const res = await handle(new Request("http://x/stripe-webhook", { method: "POST", body, headers: { "stripe-signature": signature } }), {
@@ -45,7 +46,9 @@ async function send(f: ReturnType<typeof books>, event: Row, { refusal = 401, en
     env: (name) => env[name],
     nowS: () => NOW,
     fetch: ((input: string, init?: RequestInit) => {
-      const ours = new Headers(init?.headers).get("Authorization") === "Bearer sk_live_1";
+      const key = new Headers(init?.headers).get("Authorization")!.replace("Bearer ", "");
+      asked.push(key);
+      const ours = key === "sk_live_1" || key === "sk_live_1_second";
       if (!ours && refusal) return Promise.resolve(new Response("", { status: refusal }));
       const path = new URL(input).pathname;
       const fee = { id: "txn_1", type: "charge", amount: 10000, fee: 200, net: 9800, currency: "eur" };
@@ -114,11 +117,69 @@ Deno.test("everybody is set up and nobody's secret signed it: it is not for a bu
   assertEquals([await answers(f, [refundEvent, disputeEvent, payoutEvent]), f.rpcCalls], [[200, 200, 200], []]);
 });
 
-Deno.test("a part a business did not store is the installation's own, as for a payment", async () => {
-  const f = books([{ workspace_id: "ws-1", config: { webhook_secret: SECRET } }]);
-  assertEquals(await answers(f, [refundEvent, payoutEvent], { env: { STRIPE_SECRET_KEY: "sk_live_1" } }), [200, 200]);
-  const g = books([{ workspace_id: "ws-1", config: { secret_key: "sk_live_1" } }]);
-  assertEquals(await send(g, refundEvent, { env: { STRIPE_WEBHOOK_SECRET: SECRET, STRIPE_SECRET_KEY: "sk_live_installation" } }), 200);
-  // the installation's own secret names no business, so a payout has nowhere to go
-  assertEquals(await send(g, payoutEvent, { env: { STRIPE_WEBHOOK_SECRET: SECRET } }), 200);
+const INSTALLATION = { STRIPE_WEBHOOK_SECRET: "whsec_installation", STRIPE_SECRET_KEY: "sk_live_1" };
+
+Deno.test("a secret and a key count together, from one source: half an access asks nobody and keeps nothing", async () => {
+  // the payment is of ws-1, which stored nothing and uses the installation's access
+  for (const half of [{ webhook_secret: SECRET }, { secret_key: "sk_live_1" }]) {
+    for (const over of [{}, early]) {
+      const f = books([{ workspace_id: "ws-half", config: half }], over);
+      const asked: string[] = [];
+      assertEquals(await answers(f, [refundEvent, disputeEvent, payoutEvent], { env: INSTALLATION, asked }), over === early || "webhook_secret" in half ? [503, 503, 503] : [400, 400, 503]);
+      assertEquals([asked, f.rpcCalls, f.kept()], [[], [], []]);
+    }
+  }
+  // its own secret or key is not completed by the installation's either way
+  const own = books([{ workspace_id: "ws-1", config: { secret_key: "sk_live_elsewhere" } }]);
+  assertEquals([await answers(own, [refundEvent, disputeEvent], { env: INSTALLATION, secret: "whsec_installation" }), own.kept()], [[503, 503], []]);
+});
+
+Deno.test("the installation's access as a whole serves a business that stored nothing", async () => {
+  for (const businesses of [[], [OTHER], [{ workspace_id: "ws-1", config: {} }]]) {
+    const f = books(businesses);
+    assertEquals(await answers(f, [refundEvent, disputeEvent], { env: INSTALLATION, secret: "whsec_installation" }), [200, 200]);
+    assertEquals(f.kept(), ["refund re_1 done 2000 EUR", "dispute dp_1 open 1200 EUR"]);
+    // the installation's secret names no business, so a payout has nowhere to go
+    assertEquals(await send(f, payoutEvent, { env: INSTALLATION, secret: "whsec_installation" }), 200);
+  }
+});
+
+Deno.test("two businesses share one account of Stripe: the refund is kept on the payment of its own, whoever signed it", async () => {
+  const twin = (over: Row): Business => ({ workspace_id: "ws-twin", config: { ...ACCESS, ...over } });
+  const ours: Business = { workspace_id: "ws-1", config: ACCESS };
+  // one secret and one key; a secret of its own each; a key of its own each
+  for (const other of [twin({}), twin({ webhook_secret: "whsec_twin" }), twin({ secret_key: "sk_live_1_second" })]) {
+    for (const businesses of [[ours, other], [other, ours]]) {
+      const f = books(businesses);
+      const secret = String(other.config.webhook_secret);
+      assertEquals([await send(f, refundEvent, { secret }), f.kept()], [200, ["refund re_1 done 2000 EUR", "dispute dp_1 open 1200 EUR"]]);
+    }
+  }
+});
+
+Deno.test("a payment is reported only by the access of its own business: another one keeps nothing on it", async () => {
+  const signer: Business = { workspace_id: "ws-signer", config: ACCESS };
+  const elsewhere = { webhook_secret: "whsec_2", secret_key: "sk_live_2" };
+  // [what the payment's business stored, the installation's access, the answer]
+  const cases: Array<[Row, Record<string, string>, number]> = [
+    [elsewhere, {}, 400],
+    [{ secret_key: "sk_live_2" }, {}, 503],
+    [{ webhook_secret: "whsec_2" }, {}, 503],
+    [{}, {}, 503],
+    [{}, { STRIPE_WEBHOOK_SECRET: "whsec_installation", STRIPE_SECRET_KEY: "sk_live_installation" }, 400],
+  ];
+  for (const [config, env, answer] of cases) {
+    const f = books([signer, { workspace_id: "ws-1", config }]);
+    assertEquals([await answers(f, [refundEvent, disputeEvent], { env }), f.rpcCalls, f.rows[0].status], [[answer, answer], [], "captured"], JSON.stringify([config, env]));
+  }
+});
+
+Deno.test("with every access whole a message that is not ours is acknowledged, whatever the installation has", async () => {
+  for (const env of [{}, INSTALLATION]) {
+    const f = books([OTHER, { workspace_id: "ws-1", config: ACCESS }], { order_id: "cs_else", capture_id: "pi_else" });
+    assertEquals([await answers(f, [refundEvent, disputeEvent, payoutEvent], { env, secret: "whsec_nobody" }), f.rpcCalls], [[200, 200, 200], []]);
+    assertEquals([await answers(f, [refundEvent, disputeEvent], { env }), f.rpcCalls], [[200, 200], []], "signed, of a session that is not ours");
+  }
+  const none = books([], { order_id: "cs_else", capture_id: "pi_else" });
+  assertEquals(await answers(none, [refundEvent, payoutEvent], { env: INSTALLATION, secret: "whsec_nobody" }), [200, 200]);
 });

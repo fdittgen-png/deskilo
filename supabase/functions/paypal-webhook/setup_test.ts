@@ -32,7 +32,7 @@ const disputeEvent = { event_type: "CUSTOMER.DISPUTE.CREATED", resource: dispute
 
 /** One message of PayPal, sent for the webhook wh-1 of the account c / s, which
  * knows [refunds] and [disputes] of the payment. */
-async function send(f: ReturnType<typeof books>, event: unknown, refunds: Row[] = [], disputes: Row[] = []) {
+async function send(f: ReturnType<typeof books>, event: unknown, refunds: Row[] = [], disputes: Row[] = [], env: Record<string, string> = {}) {
   const pages: Record<string, Row> = {
     "/v1/oauth2/token": { access_token: "t" },
     "/v2/payments/captures/CAP-1": { id: "CAP-1", ...order },
@@ -51,7 +51,7 @@ async function send(f: ReturnType<typeof books>, event: unknown, refunds: Row[] 
     }),
     {
       admin: () => f.admin,
-      env: () => undefined,
+      env: (name) => env[name],
       allowTest: () => false,
       now: () => NOW,
       fetch: ((input: string, init?: RequestInit) => {
@@ -104,6 +104,18 @@ Deno.test("a refund of a payment nobody told of yet comes again while an account
   const f = books([{ workspace_id: "ws-1", config: ACCESS }, other], early);
   for (let twice = 0; twice < 2; twice++) assertEquals(await send(f, refundEvent, [refund]), "200 ok");
   assertEquals(f.kept(), ["refund REF-1 done 2000 EUR"]);
+});
+
+Deno.test("a payment is reported only by the account of its own business: another one keeps nothing on it", async () => {
+  // the payment is of ws-1, which stored nothing and uses the installation's account
+  const installation = { PAYPAL_CLIENT_ID: "c", PAYPAL_SECRET: "s", PAYPAL_ENV: "live", PAYPAL_WEBHOOK_ID: "wh-installation" };
+  for (const config of [{ webhook_id: "wh-1" }, ACCESS]) {
+    const other: Business = { workspace_id: "ws-other", config };
+    for (const [over, answer] of [[early, "200 ok"], [{}, "400 verification_failed"]] as const) {
+      const f = intentsFake({ rows: books([], over).rows, credentials: {}, businesses: [other] });
+      assertEquals([await send(f, refundEvent, [refund], [], installation), f.rpcCalls], [answer, []]);
+    }
+  }
 });
 
 Deno.test("what does not concern a business here is acknowledged without an access too", async () => {

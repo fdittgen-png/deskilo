@@ -9,7 +9,8 @@
 // OWN webhook secret signed it (the same per-workspace secrets as a payment's
 // event, tried in turn; an event only the installation's secret signs belongs
 // to no workspace and is acknowledged unread). While a signing secret or the key
-// is missing the payout cannot be read, and Stripe sends it again. Its balance
+// is missing the payout cannot be read, and Stripe sends it again; a secret and a
+// key count together, both stored by the workspace. Its balance
 // transactions are read with that workspace's key; their ids are the
 // `provider_transaction_id` recorded with each payment's fee.
 //
@@ -19,7 +20,7 @@
 // against a live account.
 import { chosenDateStop } from "../_shared/chosen_date.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
-import { accessOf, secretMissing } from "./access.ts";
+import { installationAccess, ownAccess, secretMissing } from "./access.ts";
 import { tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 
@@ -109,10 +110,8 @@ export async function handlePayout(
   const signed: Array<{ workspaceId: string; key: string }> = [];
   const businesses = (data ?? []) as Array<{ workspace_id: string; config: Row | null }>;
   for (const row of businesses) {
-    const config = (row.config ?? {}) as Record<string, string>;
-    if (config.webhook_secret && (await verify(config.webhook_secret))) {
-      signed.push({ workspaceId: row.workspace_id, key: accessOf(config, deps.env).key });
-    }
+    const { secret, key } = ownAccess(row.config);
+    if (secret && (await verify(secret))) signed.push({ workspaceId: row.workspace_id, key });
   }
   if (signed.length > 1) {
     logLine("error", FN, "payout_signed_by_several", { workspaces: signed.length });
@@ -121,8 +120,8 @@ export async function handlePayout(
   const workspaceId = signed[0]?.workspaceId ?? "";
   const key = signed[0]?.key ?? "";
   if (!workspaceId) {
-    const own = accessOf(null, deps.env).secret;
-    if (secretMissing(businesses, deps.env) && !(own && (await verify(own)))) {
+    const installation = installationAccess(deps.env).secret;
+    if (secretMissing(businesses, deps.env) && !(installation && (await verify(installation)))) {
       logLine("info", FN, "payout_no_signing_secret_for_a_workspace");
       return new Response("not_configured", { status: 503 });
     }
