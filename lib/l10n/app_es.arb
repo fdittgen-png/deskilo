@@ -18220,7 +18220,7 @@
   "lateDepositsIntro": "Estas citas no se mantuvieron: el dinero sigue siendo un crédito del cliente hasta que indique si se reembolsó o se mantiene como crédito.",
   "lateDepositsTitle": "Anticipos pagados tras terminar su reserva",
   "laterPartLoading": "Cargando esta parte de DesKilo…",
-  "laterPartShare": "Cargando esta parte de DesKilo… {percent} %",
+  "laterPartShare": "Cargando esta parte de DesKilo… {percent}",
   "leaseActivate": "Activar el contrato",
   "leaseAdd": "Añadir un contrato",
   "@leaseAdd": {

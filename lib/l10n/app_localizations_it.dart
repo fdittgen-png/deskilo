@@ -35640,8 +35640,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get laterPartLoading => 'Caricamento di questa parte di DesKilo…';
 
   @override
-  String laterPartShare(int percent) {
-    return 'Caricamento di questa parte di DesKilo… $percent%';
+  String laterPartShare(String percent) {
+    return 'Caricamento di questa parte di DesKilo… $percent';
   }
 
   @override

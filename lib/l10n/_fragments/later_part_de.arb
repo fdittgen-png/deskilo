@@ -1,5 +1,5 @@
 {
   "@@locale": "de",
   "laterPartLoading": "Dieser Teil von DesKilo wird geladen …",
-  "laterPartShare": "Dieser Teil von DesKilo wird geladen … {percent} %"
+  "laterPartShare": "Dieser Teil von DesKilo wird geladen … {percent}"
 }

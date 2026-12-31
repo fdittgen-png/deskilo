@@ -4,12 +4,12 @@
   "@laterPartLoading": {
     "description": "#5830 A part of the web app that is fetched when it is opened: it is on its way."
   },
-  "laterPartShare": "Loading this part of DesKilo… {percent}%",
+  "laterPartShare": "Loading this part of DesKilo… {percent}",
   "@laterPartShare": {
-    "description": "#5830 The same, with how much of it has arrived. [not a count: percent]",
+    "description": "#5830 The same, with how much of it has arrived, in the percent form of the language (42%, 42 %).",
     "placeholders": {
       "percent": {
-        "type": "int"
+        "type": "String"
       }
     }
   }

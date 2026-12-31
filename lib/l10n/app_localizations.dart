@@ -53414,11 +53414,11 @@ abstract class AppLocalizations {
   /// **'Loading this part of DesKilo…'**
   String get laterPartLoading;
 
-  /// #5830 The same, with how much of it has arrived. [not a count: percent]
+  /// #5830 The same, with how much of it has arrived, in the percent form of the language (42%, 42 %).
   ///
   /// In en, this message translates to:
-  /// **'Loading this part of DesKilo… {percent}%'**
-  String laterPartShare(int percent);
+  /// **'Loading this part of DesKilo… {percent}'**
+  String laterPartShare(String percent);
 
   /// Recording and showing a premises lease: "Activate lease"
   ///

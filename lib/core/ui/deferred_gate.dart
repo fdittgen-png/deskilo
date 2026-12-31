@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 
 import '../browser/part_progress.dart';
+import '../i18n/rate_format.dart';
 import '../l10n/context_l10n.dart';
 import '../theme/app_spacing.dart';
 import 'async_read_body.dart';
@@ -89,7 +90,7 @@ class _Arriving extends StatelessWidget {
       child: ValueListenableBuilder(
         valueListenable: partArrived,
         builder: (context, percent, _) => Text(
-          percent == null ? l10n.laterPartLoading : l10n.laterPartShare(percent),
+          percent == null ? l10n.laterPartLoading : l10n.laterPartShare(ratePercentText(percent, locale: l10n.localeName)),
           textAlign: TextAlign.center,
         ),
       ),
