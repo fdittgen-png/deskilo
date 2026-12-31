@@ -77,14 +77,14 @@ async function openPlaces(app, t) {
   await app.idle();
 }
 
-/** What the list "On hand" of [words] says of [item] by the address of the place: a Map of quantities. */
+/** What the list "On hand" of [words] says of [item] by the address of the place: a Map of quantities, all lots of a place together. */
 export function heldAt(words, item) {
   const held = new Map();
   for (const one of words) {
     const plain = one.replace(/\s+/g, ' ');
     if (!plain.includes(item)) continue;
     const place = /\b(MAIN(?:-[A-Z]+)*)\b/.exec(plain)?.[1], quantity = /(?:^|\s)(-?\d+)(?:\s|$)/.exec(plain.replace(place ?? '', ''))?.[1];
-    if (place && quantity !== undefined) held.set(place, Number(quantity));
+    if (place && quantity !== undefined) held.set(place, (held.get(place) ?? 0) + Number(quantity));
   }
   return held;
 }
@@ -95,7 +95,7 @@ async function readHeld(app, t, item) {
   await app.tap(t('permModuleStock'), { exact: true, nth: 1 });
   await app.idle();
   await app.see(t('stockTabOnHand'));
-  return heldAt(await app.words(), item);
+  return heldAt(await app.words({ each: true }), item); // two lots of one place are two rows that say the same
 }
 
 /** How many of [item] the page has at all places together. */

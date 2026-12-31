@@ -144,9 +144,12 @@ export function fieldsOf(all, label, { below } = {}) {
   return exact.length ? exact : fields;
 }
 
-/** The words of [all] from the top down, one line for each node and once each, never what stands in a field. */
-export function wordsOf(all) {
-  return linesOf(all.filter((n) => n.shown));
+/**
+ * The words of [all] from the top down, one line for each node and once each, never what stands in a field. With [each], rows of a list that say
+ * the same are there as often as they stand below each other.
+ */
+export function wordsOf(all, { each = false } = {}) {
+  return linesOf(all.filter((n) => n.shown), each);
 }
 
 /** The controls and fields of [all] that are there but not in view, in the same lines. */
@@ -155,13 +158,15 @@ export function unseenOf(all) {
   return linesOf(all.filter((n) => !n.shown && (CONTROLS.has(n.role) || n.role === 'field'))).filter((line) => !seen.has(line));
 }
 
-/** One line for each of [nodes] that says something of its own: its role, its words and whether it can be used. */
-function linesOf(nodes) {
+/** One line for each of [nodes] that says something of its own: its role, its words and whether it can be used; the same line once, or with [each] once at each height. */
+function linesOf(nodes, each = false) {
+  const heights = new Set();
   const lines = nodes
     .filter((n) => n.whole && !n.typed)
     .sort((a, b) => Math.round(a.y) - Math.round(b.y) || a.x - b.x)
-    .map((n) => (n.role ? n.role + ': ' : '') + n.text.replace(/\s+/g, ' ') + (n.off ? ' (switched off)' : ''));
-  return [...new Set(lines)];
+    .map((n) => ({ y: Math.round(n.y), line: (n.role ? n.role + ': ' : '') + n.text.replace(/\s+/g, ' ') + (n.off ? ' (switched off)' : '') }));
+  if (!each) return [...new Set(lines.map(({ line }) => line))];
+  return lines.filter(({ y, line }) => !heights.has(y + line) && heights.add(y + line)).map(({ line }) => line);
 }
 
 /**
@@ -529,7 +534,7 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
   }
 
   /** What the page says now, line by line and without what stands in its fields; for the report of a failed step. */
-  const words = async () => wordsOf(await nodes());
+  const words = async (how) => wordsOf(await nodes(), how);
 
   /**
    * The amount that belongs to [label], as cents: after it in the same words, else the nearest one to its right. With

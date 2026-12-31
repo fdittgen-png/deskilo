@@ -320,6 +320,12 @@ await test('a failed journey reports the words on each page, not what stands in 
     + '\nThe page of buyer says:\n  (nothing)\n');
 });
 
+await test('rows of a list that say the same are counted where somebody asks for each', () => {
+  const rows = [node('Lamp 1 piece', 0), node('Lamp 1 piece', 0), node('Lamp 1 piece', 40)];
+  assert.deepEqual(wordsOf(rows), ['button: Lamp 1 piece']);
+  assert.deepEqual(wordsOf(rows, { each: true }), ['button: Lamp 1 piece', 'button: Lamp 1 piece']);
+});
+
 await test('the report also names the buttons and fields that are not in view', () => {
   const page = [node('Save', 0), node('Save', 950, { shown: false }), node('Send', 990, { shown: false, off: true }),
     node('Note', 960, { role: 'field', shown: false }), node('Total 5', 970, { role: '', shown: false })];

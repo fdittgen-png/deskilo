@@ -96,6 +96,7 @@ test('the count goes over every place, and another number in all than the scenar
 
 test('a place is read by its whole address, and each is made once inside the main store', async () => {
   assert.deepEqual([...heldAt(['button: Cola MAIN-BAR · Lot 3 pieces', 'button: Cola MAIN · Lot 5 pieces', 'button: Tea MAIN · Lot 7 pieces'], 'Cola')], [['MAIN-BAR', 3], ['MAIN', 5]]);
+  assert.deepEqual([...heldAt(['button: Cola MAIN-BAR · Lot 1 piece', 'button: Cola MAIN-BAR · Lot 1 piece'], 'Cola')], [['MAIN-BAR', 2]], 'two lots at one place');
   assert.equal(codeOfPlace('Back room'), 'BACK');
   const made = [], typed = {};
   const app = new Proxy({ fill: async (label, value) => { typed[label] = value; }, choose: async (label, value) => { typed[label] = value; }, tap: async (words) => { if (words === 'stockEditSave') made.push({ ...typed }); } },
