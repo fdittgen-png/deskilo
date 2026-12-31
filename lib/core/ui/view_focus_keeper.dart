@@ -12,8 +12,7 @@ import 'package:flutter/widgets.dart';
 
 import '../browser/browser_facts.dart';
 
-/// Gives the focus back to what had it when the browser, not the person, took it out of the app, and keeps the pages where
-/// they are in the browser while something opens over them, so that a field someone types in keeps the cursor.
+/// Gives the focus back to what had it when the browser, not the person, took it out of the app.
 class ViewFocusKeeper extends StatefulWidget {
   const ViewFocusKeeper({super.key, required this.child, this.leftToNothing = browserFocusOnNothing});
 
@@ -122,9 +121,6 @@ class _ViewFocusKeeperState extends State<ViewFocusKeeper> with WidgetsBindingOb
     );
   }
 
-  /// Every page, panel and open list is a part of its own in the words of the page, also while it is the only one. Else a
-  /// lone page is counted to what lies around it, and becomes a part of its own when a field opens its list: the browser
-  /// moves the page's elements for that, and the field loses the cursor before the first letter.
   @override
-  Widget build(BuildContext context) => Semantics(explicitChildNodes: true, child: widget.child);
+  Widget build(BuildContext context) => widget.child;
 }
