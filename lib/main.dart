@@ -57,7 +57,7 @@ Future<void> main() async {
   })) {
     final chosen = Completer<void>();
     await (loadWholeApp(), language).wait;
-    runApp(serverChoice(chosen.complete));
+    openServerChoice(chosen.complete);
     await chosen.future;
   }
 
@@ -89,10 +89,7 @@ Future<void> main() async {
   // tap that launched the app waits for the router instead of being lost.
   final taps = NotificationTaps();
   _attachNotifications(notifications, taps, trace);
-  void openWholeApp(Uri? address) => runApp(KeyedSubtree(
-    key: const ValueKey('whole-app'),
-    child: wholeApp((notifications: notifications, taps: taps, address: address)),
-  ));
+  void openAppAt(Uri? address) => openWholeApp((notifications: notifications, taps: taps, address: address));
   // #5830 — on the web the sign-in opens without the rest of the app, which is
   // fetched behind it. For whoever is signed in, and for every page but the
   // sign-in, the whole app is fetched first; the page says how far it is and
@@ -108,14 +105,14 @@ Future<void> main() async {
           inDemo: needsDemoReloadEntry(createDemoReloadMarker()?.read() ?? DemoReloadMarkerState.absent, asked),
         );
     if (signIn || (kIsWeb && aPageIsShown)) {
-      return runApp(FrontDoor(asked: asked, signIn: signIn, open: openWholeApp));
+      return openFrontDoor(asked: asked, signIn: signIn, open: openAppAt);
     }
     try {
       await loadWholeApp();
     } on Object catch (e, st) {
       return trace.error('boot', 'the app could not be fetched', error: e, stackTrace: st);
     }
-    openWholeApp(null);
+    openAppAt(null);
   }
 
   final state = await boot.settle(Future<void>.delayed(kEssentialBootDeadline));

@@ -201,8 +201,9 @@ const cases = {
     const v = await visit(line, '#/demo?space=studio&persona=owner&to=/sessions/roster');
     await v.failure('nothing has arrived for 20 seconds', 60000);
     await v.page.evaluate(() => { window.samePage = true; });
-    line.down = false;
+    // The press comes first: once the line is back the page also goes on by itself, and takes the button away.
     await v.page.click('#boot-status-retry');
+    line.down = false;
     await v.opened(120000);
     assert.equal(await v.page.evaluate(() => window.samePage), true, 'the page was not loaded anew');
     assert.equal(await v.loads(), 1, 'one app');

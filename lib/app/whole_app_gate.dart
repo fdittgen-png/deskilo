@@ -32,8 +32,8 @@ Future<void> loadWholeApp() async {
 /// How the sign-in fetches the whole app. A test overrides it to hold or fail the fetch.
 final wholeAppLoaderProvider = Provider<Future<void> Function()>((ref) => loadWholeApp);
 
-/// The whole app, once [loadWholeApp] has completed.
-Widget wholeApp(AppStart start) => whole.wholeApp(start);
+/// Shows the whole app, once [loadWholeApp] has completed.
+void openWholeApp(AppStart start) => whole.openWholeApp(start);
 
-/// The question which server to use, once [loadWholeApp] has completed; [onChosen] hears that one was chosen.
-Widget serverChoice(VoidCallback onChosen) => whole.serverChoice(onChosen);
+/// Asks which server to use, once [loadWholeApp] has completed; [onChosen] hears that one was chosen.
+void openServerChoice(VoidCallback onChosen) => whole.openServerChoice(onChosen);

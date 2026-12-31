@@ -21,6 +21,7 @@ import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/auth/presentation/screens/auth_screen.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/first_download.dart';
@@ -54,12 +55,10 @@ class _Door {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      FrontDoor(
+      ProviderScope(
         key: UniqueKey(),
-        asked: Uri.parse(asked),
-        signIn: signIn,
-        open: opened.add,
         overrides: [
+          sessionSourceFromAuth,
           authRepositoryProvider.overrideWithValue(auth),
           entryIntentStoreProvider.overrideWithValue(store),
           backendSettingsStoreProvider.overrideWithValue(InMemoryBackendSettingsStore()),
@@ -71,6 +70,7 @@ class _Door {
             return fetch();
           }),
         ],
+        child: FrontDoor(asked: Uri.parse(asked), signIn: signIn, open: opened.add),
       ),
     );
     await tester.pumpAndSettle();

@@ -13,7 +13,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:go_router/go_router.dart';
 
 import '../core/browser/part_progress.dart';
@@ -51,9 +50,20 @@ bool opensOnSignIn(Uri address, {required Uri page, required bool signedIn, requ
       const {RouteClass.nativeAccount, RouteClass.workspace}.contains(classifyRoute(address.path));
 }
 
+/// Shows the front door in a scope of its own, which goes when the whole app takes its place.
+void openFrontDoor({required Uri asked, required bool signIn, required ValueChanged<Uri> open}) => runApp(
+  ProviderScope(
+    key: const ValueKey('front-door'),
+    observers: const [TraceProviderObserver()],
+    retry: readRetry,
+    overrides: [sessionSourceFromAuth],
+    child: FrontDoor(asked: asked, signIn: signIn, open: open),
+  ),
+);
+
 /// The sign-in, until the whole app is needed.
-class FrontDoor extends StatelessWidget {
-  const FrontDoor({required this.asked, required this.open, this.signIn = true, this.overrides = const [], super.key});
+class FrontDoor extends ConsumerStatefulWidget {
+  const FrontDoor({required this.asked, required this.open, this.signIn = true, super.key});
 
   /// The address the app was opened with.
   final Uri asked;
@@ -64,31 +74,11 @@ class FrontDoor extends StatelessWidget {
   /// Whether the sign-in opens first; else the way to the whole app does.
   final bool signIn;
 
-  /// What a test puts in place of the server and the device.
-  @visibleForTesting
-  final List<Override> overrides;
-
   @override
-  Widget build(BuildContext context) => ProviderScope(
-    observers: const [TraceProviderObserver()],
-    retry: readRetry,
-    overrides: [sessionSourceFromAuth, ...overrides],
-    child: _FrontDoorApp(asked: asked, signIn: signIn, open: open),
-  );
+  ConsumerState<FrontDoor> createState() => _FrontDoorState();
 }
 
-class _FrontDoorApp extends ConsumerStatefulWidget {
-  const _FrontDoorApp({required this.asked, required this.signIn, required this.open});
-
-  final Uri asked;
-  final bool signIn;
-  final ValueChanged<Uri> open;
-
-  @override
-  ConsumerState<_FrontDoorApp> createState() => _FrontDoorAppState();
-}
-
-class _FrontDoorAppState extends ConsumerState<_FrontDoorApp> {
+class _FrontDoorState extends ConsumerState<FrontDoor> {
   late final GoRouter _router = GoRouter(
     initialLocation: widget.signIn ? '/auth' : _address,
     overridePlatformDefaultLocation: true,

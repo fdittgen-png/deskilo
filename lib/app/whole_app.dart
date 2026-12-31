@@ -67,64 +67,70 @@ Future<void> prepareWholeApp() async {
   await taxReference;
 }
 
-/// The app in its scope.
-Widget wholeApp(AppStart start) => ProviderScope(
-  // #742 — every provider failure lands in the trace.
-  observers: const [TraceProviderObserver(), TimingProviderObserver()], // #4731 a provider's time, while measured
-  // #3103 — no tenfold retry of a denial; two quick ones for a blip.
-  retry: readRetry,
-  overrides: [
-    notificationServiceProvider.overrideWithValue(start.notifications),
-    notificationTapsProvider.overrideWithValue(start.taps),
-    handedOverRouteProvider.overrideWithValue(start.address),
-    sessionSourceFromAuth, // #2495
-    captureReaderNameFromProfile, // #2495
-    enabledFeatureKeysFromWorkspace, // #2495
-    taskContextFromWorkspace, // #3608
-    activeSettingsFromWorkspace, // #2486
-    platformSettingsFromWorkspace, // #2553
-    audienceRolesFromWorkspace, // #2575
-    audienceMembersFromReservations, // #2575
-    myReservationsSourcesFromMe, ...mySessionsFromMe, // #2553, #3634
-    pendingAdmissionsFromMe, // #3696
-    financeHostsFromMe, ...memberRolesFromFeatures, ...overviewTodayFromFeatures, ...attentionFromFeatures, waitingFiguresFromServer, attentionAfterThePage, countryChoiceNoticeFromMoney, usualVatRatesFromMoney, setupStepValuesFromFeatures, // #2557, #4690, #4935; the coverage beside a country choice
-    ...takeOnFromApp, // what of a file a person may bring, and its records
-    financeHomeFromMe, ...meMoneyFromApp, // #3556; the open invoices of a business and ending an access, for Me
-    financeWorkspaceEntryFromApp, // #3556 1b
-    financeBilledEntryFromApp, // #4165
-    samePersonFromApp,
-    businessWorkspacesFromApp, // #4167
-    tillPortFromApp, // #4366
-    tillDrawerPortFromApp, tseConnectionPortFromApp, dsfinvkPortFromApp, tillJournalPortFromApp, tillCommissioningPortFromApp, // #4367, #4369, #4371, #4932
-    tillSessionsFromApp, tillBillsOfferedFromApp, // #4367
-    tillTagReaderFromApp, tillSellingPlaceFromApp, tillPassKeysFromApp, tillPassesOfferedFromApp, cashReasonsEditableFromApp, cashReasonAccountsEditableFromApp, cashReasonIssuersFromApp, serviceRoomKindsFromApp, serviceActivityBusinessFromApp, sessionActivityStartFromApp, serviceActivityRoomsFromApp, serviceActivityPeopleFromApp, classFilterNamesFromApp, biTeacherNamesFromApp, serviceDepositsFromApp, placeClassSpansFromApp, rosterOutboxOwnerFromApp, planClassInRoomFromApp, openRoomRateCardFromApp, openPlaceRateCardFromApp, openRentedRoomsFromApp, rentOutPlacesFromApp, planPlacesFromApp, // #4578, #4473, #4629, #4690, #5254
-    drawerSettingsFromApp, // #4367
-    tillOfflinePortFromApp, // #4373
-    tillOfflineStoreFromApp, // #4373
-    timeDraftStoreFromApp,
-    tillOfflineEnabledFromApp, tillOfflineDeciderFromApp, // #4373, #4962
-    counterDocumentChannelFromApp, // #4184
-    tillCustomersFromApp, counterCustomerRequiredFromApp, // #4583
-    counterSettingsEditorFromApp, // #4184
-    counterBookPortFromApp, counterHangingPortFromApp, tillInvoicePaymentFromApp, tillSecondPersonFromApp, // #4185, #4970
-    tillLayoutPortFromApp, tillBoardPortFromApp, deviceScopeFromApp, tillLayoutsOnFromApp, mayLayOutTillsFromApp, tillPrinterOnFromApp, tillBusinessFromApp, usbLinkHostFromApp, boardInstallTargetFromApp, boardInstallerFromApp, // #4448, #4368, #4906, #4466
-    businessDayFromApp, // #4426
-    ...systemDateFromApp,
-    businessIconFromApp,
-    privateValuesFromAccount, // #2552
-    eventSourceOpenersFromMoney, // #2573
-    ...realtimeWiringFromApp, // #2495
-    ...recorderTargetsFromApp, employmentFromApp, whatsappGroupsFromApp, whatsappAudienceChoicesFromApp, whatsappGroupsListFromApp, conversationWhatsappFromApp, classWhatsappFromApp, // #4158
-    ...featureSheetsFromApp, clientRecordsFromApp, clientRecordDisposalFromApp, clientRecordHoldsFromApp, // #2495, #4182
-  ],
-  child: const DeskiloRoot(),
+/// Shows the app in its scope, in place of what stood before it: a scope of its own, never the one before it with other
+/// overrides.
+void openWholeApp(AppStart start) => runApp(
+  ProviderScope(
+    key: const ValueKey('whole-app'),
+    // #742 — every provider failure lands in the trace.
+    observers: const [TraceProviderObserver(), TimingProviderObserver()], // #4731 a provider's time, while measured
+    // #3103 — no tenfold retry of a denial; two quick ones for a blip.
+    retry: readRetry,
+    overrides: [
+      notificationServiceProvider.overrideWithValue(start.notifications),
+      notificationTapsProvider.overrideWithValue(start.taps),
+      handedOverRouteProvider.overrideWithValue(start.address),
+      sessionSourceFromAuth, // #2495
+      captureReaderNameFromProfile, // #2495
+      enabledFeatureKeysFromWorkspace, // #2495
+      taskContextFromWorkspace, // #3608
+      activeSettingsFromWorkspace, // #2486
+      platformSettingsFromWorkspace, // #2553
+      audienceRolesFromWorkspace, // #2575
+      audienceMembersFromReservations, // #2575
+      myReservationsSourcesFromMe, ...mySessionsFromMe, // #2553, #3634
+      pendingAdmissionsFromMe, // #3696
+      financeHostsFromMe, ...memberRolesFromFeatures, ...overviewTodayFromFeatures, ...attentionFromFeatures, waitingFiguresFromServer, attentionAfterThePage, countryChoiceNoticeFromMoney, usualVatRatesFromMoney, setupStepValuesFromFeatures, // #2557, #4690, #4935; the coverage beside a country choice
+      ...takeOnFromApp, // what of a file a person may bring, and its records
+      financeHomeFromMe, ...meMoneyFromApp, // #3556; the open invoices of a business and ending an access, for Me
+      financeWorkspaceEntryFromApp, // #3556 1b
+      financeBilledEntryFromApp, // #4165
+      samePersonFromApp,
+      businessWorkspacesFromApp, // #4167
+      tillPortFromApp, // #4366
+      tillDrawerPortFromApp, tseConnectionPortFromApp, dsfinvkPortFromApp, tillJournalPortFromApp, tillCommissioningPortFromApp, // #4367, #4369, #4371, #4932
+      tillSessionsFromApp, tillBillsOfferedFromApp, // #4367
+      tillTagReaderFromApp, tillSellingPlaceFromApp, tillPassKeysFromApp, tillPassesOfferedFromApp, cashReasonsEditableFromApp, cashReasonAccountsEditableFromApp, cashReasonIssuersFromApp, serviceRoomKindsFromApp, serviceActivityBusinessFromApp, sessionActivityStartFromApp, serviceActivityRoomsFromApp, serviceActivityPeopleFromApp, classFilterNamesFromApp, biTeacherNamesFromApp, serviceDepositsFromApp, placeClassSpansFromApp, rosterOutboxOwnerFromApp, planClassInRoomFromApp, openRoomRateCardFromApp, openPlaceRateCardFromApp, openRentedRoomsFromApp, rentOutPlacesFromApp, planPlacesFromApp, // #4578, #4473, #4629, #4690, #5254
+      drawerSettingsFromApp, // #4367
+      tillOfflinePortFromApp, // #4373
+      tillOfflineStoreFromApp, // #4373
+      timeDraftStoreFromApp,
+      tillOfflineEnabledFromApp, tillOfflineDeciderFromApp, // #4373, #4962
+      counterDocumentChannelFromApp, // #4184
+      tillCustomersFromApp, counterCustomerRequiredFromApp, // #4583
+      counterSettingsEditorFromApp, // #4184
+      counterBookPortFromApp, counterHangingPortFromApp, tillInvoicePaymentFromApp, tillSecondPersonFromApp, // #4185, #4970
+      tillLayoutPortFromApp, tillBoardPortFromApp, deviceScopeFromApp, tillLayoutsOnFromApp, mayLayOutTillsFromApp, tillPrinterOnFromApp, tillBusinessFromApp, usbLinkHostFromApp, boardInstallTargetFromApp, boardInstallerFromApp, // #4448, #4368, #4906, #4466
+      businessDayFromApp, // #4426
+      ...systemDateFromApp,
+      businessIconFromApp,
+      privateValuesFromAccount, // #2552
+      eventSourceOpenersFromMoney, // #2573
+      ...realtimeWiringFromApp, // #2495
+      ...recorderTargetsFromApp, employmentFromApp, whatsappGroupsFromApp, whatsappAudienceChoicesFromApp, whatsappGroupsListFromApp, conversationWhatsappFromApp, classWhatsappFromApp, // #4158
+      ...featureSheetsFromApp, clientRecordsFromApp, clientRecordDisposalFromApp, clientRecordHoldsFromApp, // #2495, #4182
+    ],
+    child: const DeskiloRoot(),
+  ),
 );
 
 /// #2343 — asks which server to use, before there is one.
-Widget serverChoice(VoidCallback onChosen) => ProviderScope(
-  overrides: [
-    enabledFeaturesSyncProvider.overrideWithValue(ServerChoiceApp.features),
-    enabledFeatureKeysFromWorkspace, // #2495
-  ],
-  child: ServerChoiceApp(onChosen: onChosen),
+void openServerChoice(VoidCallback onChosen) => runApp(
+  ProviderScope(
+    overrides: [
+      enabledFeaturesSyncProvider.overrideWithValue(ServerChoiceApp.features),
+      enabledFeatureKeysFromWorkspace, // #2495
+    ],
+    child: ServerChoiceApp(onChosen: onChosen),
+  ),
 );
