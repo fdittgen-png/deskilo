@@ -68,7 +68,7 @@ class StoppedOutside {
   /// The record its page opens; empty where the page is a list.
   final String target;
 
-  /// What stopped, by its id; empty for several of one cause. For documents nobody knows the accounting has right, the year they are
+  /// What stopped, by its id; empty for several of one cause. For documents of the accounting, the year they are
   /// from, because the page shows one year.
   final String id;
 }

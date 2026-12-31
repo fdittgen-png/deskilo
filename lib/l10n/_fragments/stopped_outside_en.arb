@@ -77,23 +77,31 @@
       }
     }
   },
-  "attentionStoppedTransfer": "Document {number} did not reach the accounting, so the books there are incomplete. Deliver it again.",
+  "attentionStoppedTransfer": "Document {number} from {year} did not reach the accounting, so the books there are incomplete. Deliver it again.",
   "@attentionStoppedTransfer": {
-    "description": "Line of What needs you: the accounting program refused one document; the line opens the accounting page; number is the reference of the document.",
+    "description": "Line of What needs you: the accounting program refused one document; the line opens the accounting page; number is the reference of the document, year the year whose transfers show it.",
     "placeholders": {
       "number": {
         "type": "String",
         "example": "F-2026-0012"
+      },
+      "year": {
+        "type": "String",
+        "example": "2026"
       }
     }
   },
-  "attentionStoppedTransfers": "{count, plural, one{1 document did not reach the accounting, so the books there are incomplete. Deliver it again.} other{{count} documents did not reach the accounting, so the books there are incomplete. Deliver them again.}}",
+  "attentionStoppedTransfers": "{count, plural, one{1 document from {year} did not reach the accounting, so the books there are incomplete. Deliver it again.} other{{count} documents from {year} did not reach the accounting, so the books there are incomplete. Deliver them again.}}",
   "@attentionStoppedTransfers": {
-    "description": "Line of What needs you: the accounting program refused documents; the line opens the accounting page.",
+    "description": "Line of What needs you: the accounting program refused documents of one year; the line opens the accounting page; year is the year whose transfers show them.",
     "placeholders": {
       "count": {
         "type": "int",
         "example": "3"
+      },
+      "year": {
+        "type": "String",
+        "example": "2026"
       }
     }
   },

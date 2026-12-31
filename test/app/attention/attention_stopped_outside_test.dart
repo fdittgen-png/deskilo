@@ -151,7 +151,7 @@ void main() {
         attentionStoppedTitle(l10n, (await lines(of(_fact(source, what)))).single, const AppFormat(locale: 'en_GB', currencyCode: 'EUR'));
     expect(await said(StoppedSource.cardPayments, 'unknown'), allOf(contains('24.00'), contains('no receipt yet')));
     expect(await said(StoppedSource.invoiceMails, 'invoice'), contains('Not known whether invoice F-12'));
-    expect(await said(StoppedSource.accountingTransfers, 'transfer'), contains('Document F-12'));
+    expect(await said(StoppedSource.accountingTransfers, 'transfer'), contains('Document F-12 from x-1 did not reach'));
     expect(await said(StoppedSource.accountingUnclear, 'unclear'), allOf(contains('not certain that document F-12'), contains('creates nothing twice')));
     expect(await said(StoppedSource.passNotices, 'passNotice'), contains('their pass is ending'));
     expect(await said(StoppedSource.roomNotices, 'roomNotice'), contains('a room was reserved for them or moved'));

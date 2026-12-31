@@ -2,7 +2,7 @@
 -- What stopped outside and was told to nobody before (1569): documents nobody knows the accounting has right, notices of passes and rooms
 -- that did not arrive, and memberships the home server refused: who is told, from when on, until when. Rolled back.
 begin;
-select plan(43);
+select plan(45);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000a569' || lpad(n::text, 4, '0'))::uuid;
@@ -56,6 +56,10 @@ select is(pg_temp.said(2, 'accountingUnclear'), 'ERR DKN01', 'a member without t
 insert into public.accounting_deliveries (id, workspace_id, company_id, connection_id, issuer_site_id, target_id, identity_key, idempotency_key, payload_sha256, period_from, period_to, document_id, document_kind, document_number, event_date, status, attempts, sent_at)
   select pg_temp.u(62 + n), pg_temp.u(100), pg_temp.u(100), pg_temp.u(60), pg_temp.u(62), 'xero', 'k-' || (1 + n), repeat(n::text, 64), repeat('b', 64), '2025-12-01', '2025-12-31', pg_temp.u(40 + n), 'invoice', 'F-' || n, '2025-12-04', 'conflict', 1, now() - interval '1 day' from generate_series(1, 2) n;
 select is(pg_temp.said(1, 'accountingUnclear'), 'unclear:2025:2,unclear:2026:F-12:1', 'each year is a line of its own, as the page shows one year');
+update public.accounting_deliveries set status = 'failed', modified_datetime = sent_at where workspace_id = pg_temp.u(100);
+select is(pg_temp.said(1, 'accountingTransfers'), 'transfer:2025:2,transfer:2026:F-12:1', 'those that failed are told by year too');
+select is(pg_temp.said(1, 'accountingUnclear'), '', 'and are not unclear');
+update public.accounting_deliveries set status = 'conflict' where workspace_id = pg_temp.u(100);
 update public.accounting_connections set status = 'expired' where id = pg_temp.u(60);
 select is(pg_temp.said(1, 'accountingUnclear'), '', 'where the connection does not stand, its own line says so');
 update public.accounting_connections set status = 'connected' where id = pg_temp.u(60);

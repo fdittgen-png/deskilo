@@ -23,13 +23,15 @@ String attentionStoppedTitle(AppLocalizations l10n, Attention item, AppFormat fo
       _ => l10n.attentionStoppedInvoice(item.number, amount),
     },
     AttentionAction.tellClassYourself => _noticeTitle(l10n, what, item.count),
-    // the record of an unclear one is the year of its documents
+    // the record of either is the year of its documents, the one the page has to show
     AttentionAction.deliverToAccountingAgain when what == StoppedKind.unclear =>
       item.number.isEmpty
           ? l10n.attentionStoppedUnclears(item.count, item.record ?? '')
           : l10n.attentionStoppedUnclear(item.number, item.record ?? ''),
     AttentionAction.deliverToAccountingAgain =>
-      item.number.isEmpty ? l10n.attentionStoppedTransfers(item.count) : l10n.attentionStoppedTransfer(item.number),
+      item.number.isEmpty
+          ? l10n.attentionStoppedTransfers(item.count, item.record ?? '')
+          : l10n.attentionStoppedTransfer(item.number, item.record ?? ''),
     _ => _refusedTitle(l10n, item.subject, item.business, item.count),
   };
 }

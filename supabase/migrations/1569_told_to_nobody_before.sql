@@ -6,7 +6,7 @@
 --
 --   * stopped_outside_v1 knows three more sources. accountingUnclear: documents of which nobody knows whether they stand correctly in the
 --     accounting, for manageBilling with viewFinances. passNotices and roomNotices: a notice that a pass ends, or that a room was
---     reserved or moved, that did not arrive and is still true, for viewRoster.
+--     reserved or moved, that did not arrive and is still true, for viewRoster. accountingTransfers says the year too, one line for each.
 --   * That the home server refused a membership is kept with the membership, not with the message, which is deleted when its time ends.
 --     It goes when that server accepts the membership, when a newer one replaces it, or when an operator settles it with a note.
 --   * instance_refused_memberships_v1 tells the operator which server refused, how many, since when, and whether they are ended ones. It
@@ -35,8 +35,17 @@ begin
     when 'accountingUnclear' then '{manageBilling,viewFinances}'
     when 'passNotices' then '{viewRoster}'
     when 'roomNotices' then '{viewRoster}' end;$a$);
-  v_def := pg_temp.anchor_replace(v_def, $a$        having count(*) > 0) x;
-  end case;$a$, $a$        having count(*) > 0) x;
+  -- the page shows the transfers of one year: those that failed are told by year too, so that the line says which one to open
+  v_def := pg_temp.anchor_replace(v_def, $a$its transfers wait for it. One fault usually stops many: one line.
+      select jsonb_agg(to_jsonb(x)) into v_said from (
+        select 'transfer' as what,$a$, $a$its transfers wait for it. One fault usually stops many: one line
+      -- for each year, with the year as its id, because the page shows the transfers of one year.
+      select jsonb_agg(to_jsonb(x) order by x.since, x.id) into v_said from (
+        select to_char(d.event_date, 'YYYY') as id, 'transfer' as what,$a$);
+  v_def := pg_temp.anchor_replace(v_def, $a$d.status = 'failed' and c.status = 'connected' and c.revoked_at is null
+        having count(*) > 0) x;
+  end case;$a$, $a$d.status = 'failed' and c.status = 'connected' and c.revoked_at is null
+         group by to_char(d.event_date, 'YYYY')) x;
     when 'accountingUnclear' then
       -- no answer, a copy that differs or several copies; and a run that broke off after sending. The page shows the transfers of one
       -- year, so each year is a line of its own, with the year as its id.
@@ -209,7 +218,7 @@ revoke execute on function public.instance_refused_memberships_v1() from public,
 grant execute on function public.instance_refused_memberships_v1() to authenticated;
 comment on function public.instance_refused_memberships_v1() is 'Which memberships the home server refused, counted, for the operator; it names no person and no business.';
 
--- restates 1567: @SHARE@
+-- restates 1567
 -- For the operator: what was settled last, the newest first: the server, which kind, how many, the note, who and when.
 create or replace function public.instance_settled_statuses_v1()
  RETURNS jsonb
