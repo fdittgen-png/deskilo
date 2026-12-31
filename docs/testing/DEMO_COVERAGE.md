@@ -78,11 +78,11 @@ none: it is read as reassurance.
 | The guide of a business without places (the practice in Berlin, #4223) is offered no place step (places, kiosk and badges, a first booking, the booking limits), in the list or under Add more, and reads no seat, desk, level, floor plan, kiosk, badge, check-in, meeting room, half-day or day pack on any page it offers or in its questionnaire, at a phone's and a desk's width, writing no flag; Leipzig keeps its words; "Prices and plans" is no step of the practice's guide (0815), so how members pay is its next step | `test/core/demo/demo_practice_guide_words_test.dart`, `test/core/demo/demo_practice_guide_words_desk_test.dart` |
 | The owner of the practice accepts a customer's declared payment and the Overview agrees with the books (#4233): the "request waits on a decision in the space" line is gone and the overdue receivables fall by the invoice's amount, at once and after leaving the Overview and coming back | `test/core/demo/demo_declared_payment_overview_test.dart` |
 | A selectable customer finds and contacts the published Berlin practice and Atelier, sees their own invoices together in Me, pays each within its business, and keeps balances per currency; the practice retains its city clients and does not invoice its owner (#4199) | `test/ux/demo_practice_customer_walk_test.dart` |
-| Demo entry, the explanation before consent, leaving — and that a whole visit leaves the device's own preferences byte-for-byte as it found them (#1565) | `test/core/demo/demo_entry_test.dart` |
+| Demo entry, the explanation before consent, leaving — and that a whole visit leaves the device's own preferences byte-for-byte as it found them (#1564) | `test/core/demo/demo_entry_test.dart` |
 | Demo entry said once (#4824, #4795 slice 9): at the desk and on a phone the entry page is the one explanation, with one start action; no sheet repeats it, and starting still asks for consent. | `test/core/demo/demo_entry_once_test.dart` |
 | Demo examples (#4952): the entry offers a start per kind of business (coworking, shop, studio, a practitioner who hires a room, practice, consultancy, a member's own home), at the desk and on a phone; each opens its space, as its persona, on its screen, and reads back as the same shareable link. | `test/core/demo/demo_examples_test.dart` |
 | Opening the Demo (#5218): from the visitor's choice until the Demo shows, the page says it is opening and nothing behind it can be used, a second start does nothing, and a failed start's retry opens the example chosen without asking again; on a phone and at the desk | `test/core/demo/demo_entry_preparing_test.dart` |
-| Isolation: the overrides are complete — every repository, every outward edge, the schema probe, the push pair and every per-device preference (#1565) | `test/core/demo/demo_scope_test.dart` |
+| Isolation: the overrides are complete — every repository, every outward edge, the schema probe, the push pair and every per-device preference (#1564) | `test/core/demo/demo_scope_test.dart` |
 | Isolation reaches the providers screens actually read | `test/core/demo/demo_scope_reach_test.dart` |
 | The demo year and its finance story: rooms and parking booked until 31 December, room and parking invoices at France's four VAT rates in every payment state (paid, part-paid, written off, unpaid, refunded), the rent and utilities schedules, two sites (the garage with the parking), suppliers, received supplier invoices, bills at several rates, receipts and claims with a payment (#2574) | `test/core/demo/demo_year_test.dart` |
 | A simulated Demo supplier bill is approved and posted, then the Polish JPK_KR_PD adapter refuses the EUR book and missing required evidence (#2379). This is a repository-level refusal, not a reachable Polish export journey; the separate synthetic schema sample proves XML structure only. | `test/core/demo/demo_jpk_export_test.dart`, `test/features/money/jpk_kr_pd_test.dart` |
@@ -361,7 +361,7 @@ defect. The journey harness supplied the device preferences in memory
 itself, through `standardTestOverrides` — so the suite, and only the
 suite, was isolated from the device. In the product those same stores
 resolved to SharedPreferences inside the Demo scope, and entering the
-demonstration deleted the member's real default profile (#1565). The
+demonstration deleted the member's real default profile (#1564). The
 preferences are in memory because `demoOverrides` puts them there now,
 which is a property of the product and can therefore be tested.
 
