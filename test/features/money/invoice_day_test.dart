@@ -9,6 +9,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart' show WorkspaceCalendarUnavailable;
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
@@ -40,7 +41,7 @@ SupabaseClient _server({bool cancelled = false, _BusinessRead business = _Busine
   httpClient: MockClient((request) async {
     final query = request.url.queryParameters;
     if (business == _BusinessRead.refused && request.url.path.endsWith('/workspaces')) {
-      return http.Response(jsonEncode({'code': '42501', 'message': 'permission denied'}), 403, request: request);
+      return http.Response(jsonEncode({'code': PgCode.insufficientPrivilege, 'message': 'permission denied'}), 403, request: request);
     }
     final Object body = switch (request.url.path.split('/').last) {
       'workspaces' => [

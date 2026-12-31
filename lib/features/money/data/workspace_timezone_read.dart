@@ -11,8 +11,9 @@ import '../../../core/time/workspace_calendar.dart' show WorkspaceCalendarUnavai
 /// The IANA zone of [workspaceId] as the business keeps it.
 Future<String> workspaceTimezone(SupabaseClient client, String workspaceId) async {
   final row = await client.from(ServerTable.workspaces).select('timezone').eq('id', workspaceId).maybeSingle();
-  return switch (row?['timezone']) {
-    final String zone when zone.isNotEmpty => zone,
-    _ => throw const WorkspaceCalendarUnavailable('the server did not answer the time zone of the business'),
-  };
+  final zone = row?['timezone'] as String?;
+  if (zone == null || zone.isEmpty) {
+    throw const WorkspaceCalendarUnavailable('the server did not answer the time zone of the business');
+  }
+  return zone;
 }
