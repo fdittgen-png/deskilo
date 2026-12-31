@@ -53870,6 +53870,43 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa risposta viene registrata dall\'emittente. Non è la firma del cliente e non fattura nulla.';
 
   @override
+  String get quoteKeptByDelivery =>
+      'Con questo preventivo sono state consegnate merci. Fatturalo o riprendi prima le merci.';
+
+  @override
+  String get quoteKeptByDeposit =>
+      'Su questo preventivo è stato chiesto un acconto. Emetti prima una nota di credito per la fattura di acconto.';
+
+  @override
+  String get quoteKeptByDraft =>
+      'Questo preventivo ha una fattura non finita. Verrebbe eliminata con esso.';
+
+  @override
+  String get quoteKeptByInvoice =>
+      'Da questo preventivo è stata emessa una fattura. Resta com’è.';
+
+  @override
+  String get quoteKeptByOrder =>
+      'Un ordine nato da questo preventivo è ancora valido. Annulla prima l’ordine.';
+
+  @override
+  String get quoteKeptByPartnerOrder =>
+      'L’azienda collegata ha ancora un ordine da questo preventivo. Deve prima annullarlo.';
+
+  @override
+  String get quoteKeptByService =>
+      'Un servizio di questo preventivo è in corso o concluso. Annulla prima il servizio o fattura il preventivo.';
+
+  @override
+  String get quoteKeptOpenDeposit => 'Apri la fattura d’acconto';
+
+  @override
+  String get quoteKeptOpenService => 'Apri il servizio';
+
+  @override
+  String get quoteKeptShowDeliveries => 'Vedi le consegne';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }
@@ -53968,6 +54005,39 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get quoteSetAsideAction => 'Accantona';
+
+  @override
+  String get quoteSetAsideDraftBody =>
+      'Questo preventivo ha una fattura non finita. Se si accantona il preventivo, la fattura non finita viene eliminata con esso.';
+
+  @override
+  String get quoteSetAsideDraftDelete => 'Elimina e accantona';
+
+  @override
+  String get quoteSetAsideDraftKeep => 'Tieni entrambi';
+
+  @override
+  String get quoteSetAsideDraftTitle =>
+      'Eliminare anche la fattura non finita?';
+
+  @override
+  String get quoteSetAsideIntro =>
+      'Il cliente ha accettato questo preventivo, ma non avrà seguito. Non diventerà né ordine né fattura. L’operazione non si può annullare.';
+
+  @override
+  String quoteSetAsideOn(String date, String reason) {
+    return 'Accantonato il $date: $reason';
+  }
+
+  @override
+  String get quoteSetAsideReason => 'Motivo';
+
+  @override
+  String get quoteSetAsideReasonNeeded =>
+      'Indicare il motivo, in 500 caratteri al massimo.';
+
+  @override
   String get quoteSourceEmail => 'Per e-mail';
 
   @override
@@ -54004,6 +54074,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get quoteStatusSent => 'Inviato';
+
+  @override
+  String get quoteStatusSetAside => 'Accantonato';
 
   @override
   String get quoteTotal => 'Totale';
@@ -61539,7 +61612,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'stima, proposta, acconto, caparra, anticipo';
+      'stima, proposta, acconto, caparra, anticipo, accantonare, preventivo perso';
 
   @override
   String get searchWordsFunctionDataTakeOn =>

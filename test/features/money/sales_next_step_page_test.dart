@@ -215,15 +215,17 @@ void main() {
     expect(find.textContaining('200.00'), findsNothing);
   });
 
-  testWidgets('accepted goods become an order first, the invoice beside it; nothing to correct, no Corrections', (tester) async {
+  testWidgets('accepted goods become an order first, the invoice beside it; the one correction is setting the quote aside', (tester) async {
     await _open(tester, quotePage, seed: (d) => _quote(d, const [_mugs, _advice], accepted: true, note: 'PO 77 by phone'));
     expect(_filled(tester), _en.quoteMakeOrder);
     expect(find.descendant(of: find.byType(AppBar), matching: find.text(_en.quoteConvert)), findsOneWidget);
     expect(find.text(_en.quoteDecisionNote('PO 77 by phone')), findsOneWidget);
     await tester.tap(_key('quote-more'));
     await _settle(tester);
-    expect(find.text(_en.quoteDepositAsk), findsOneWidget, reason: 'the menu is there for the deposit alone');
-    expect(_key('quote-more-corrections'), findsNothing);
+    expect(find.text(_en.quoteDepositAsk), findsOneWidget, reason: 'the deposit is asked for from the menu');
+    expect(_key('quote-more-corrections'), findsOneWidget);
+    expect(find.text(_en.quoteSetAsideAction), findsOneWidget);
+    expect(find.text(_en.quoteAmend), findsNothing, reason: 'what the customer accepted is not changed');
   });
 
   testWidgets('the check of the invoice of a quote says what of its goods is still to deliver', (tester) async {

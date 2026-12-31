@@ -212,6 +212,12 @@ class FakeCounterpartRepository implements CounterpartRepository {
       .where((r) => r.state == CounterpartState.linked && r.documents[kind] == documentId)
       .firstOrNull;
 
+  /// The shared order that came from the quote [quoteId] and was accepted, also after the link ended; null without one.
+  SharedOrderRow? fromQuote(String quoteId) => _rows
+      .where((r) => r.origin == CounterpartKind.quote && r.documents[CounterpartKind.quote] == quoteId)
+      .where((r) => r.documents.containsKey(CounterpartKind.purchaseOrder))
+      .firstOrNull;
+
   /// Whether the supplier of the purchase order [purchaseId] says itself which refused goods it sends again.
   Future<bool> supplierSays(String purchaseId) async => switch (_linkedOf(CounterpartKind.purchaseOrder, purchaseId)) {
     final row? => await _changes?.tells(row) ?? false,

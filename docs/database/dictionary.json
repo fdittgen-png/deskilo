@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 542,
-            "columns": 8835,
+            "columns": 8836,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1491
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "5b775933a5b6756eb20aea84ebc531a6cbe124006c6ea7abcf1efb0abf4e48c8",
+        "checksum": "c77d0f08a3a01def366fac1eac8632e8c41868a8f87c5590f3ef7ac478afa07e",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1561,
+        "schemaMarker": 1563,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -86315,6 +86315,14 @@
                     "comment": "Where an event takes place, as it was typed; empty where nobody said it, and on every other kind of entry.",
                     "notNull": false,
                     "position": 33
+                },
+                {
+                    "name": "sell_gross",
+                    "type": "boolean",
+                    "comment": "Whether the price \"sell\" has the VAT in it; without it the price is one before VAT.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 34
                 }
             ],
             "indexes": [
@@ -86778,6 +86786,19 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((sell > (0)::numeric))"
+                },
+                {
+                    "name": "project_entries_sell_gross",
+                    "type": "check",
+                    "columns": [
+                        "sell_gross",
+                        "sell",
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((NOT sell_gross) OR ((sell IS NOT NULL) AND (kind = ANY (ARRAY['Time'::text, 'Sale'::text])))))"
                 },
                 {
                     "name": "project_entries_unit",

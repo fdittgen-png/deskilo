@@ -40,7 +40,13 @@ class QuotePageContent extends ConsumerWidget {
     required this.missing,
     required this.asksForPart,
     required this.onFilled,
+    this.scroll,
+    this.deliveriesKey,
   });
+
+  /// Moves the page, so that the screen can go to the deliveries, which [deliveriesKey] finds.
+  final ScrollController? scroll;
+  final Key? deliveriesKey;
 
   final CustomerQuote quote;
   final String workspaceId;
@@ -71,6 +77,7 @@ class QuotePageContent extends ConsumerWidget {
     );
     final shown = quote.shown;
     return ListView(
+      controller: scroll,
       padding: AppSpacing.mdAll,
       children: [
         if (said case final words?)
@@ -123,6 +130,7 @@ class QuotePageContent extends ConsumerWidget {
             MoneyViewData.gates(ref).goodsDeliveryOn) ...[
           const SizedBox(height: AppSpacing.md),
           GoodsDeliverySection(
+            key: deliveriesKey,
             workspaceId: workspaceId,
             source: GoodsDeliverySource.quote,
             sourceId: quote.id,

@@ -30,7 +30,8 @@ String _statusLabel(AppLocalizations l10n, CustomerQuote q) {
     QuoteStatus.sent => l10n.quoteStatusSent,
     QuoteStatus.accepted => l10n.quoteStatusAccepted,
     QuoteStatus.declined => l10n.quoteStatusDeclined,
-    QuoteStatus.cancelled => l10n.quoteStatusCancelled,
+    // the customer had accepted it: that is not a sent quote the business took back
+    QuoteStatus.cancelled => q.setAside == null ? l10n.quoteStatusCancelled : l10n.quoteStatusSetAside,
     QuoteStatus.converted => l10n.quoteStatusConverted,
   };
 }
@@ -92,7 +93,20 @@ String quoteRefusalText(AppLocalizations l10n, QuoteRefusal refusal, {AppFormat 
       QuoteRefusalKind.pricesChanged => linePricesRefusalText(l10n, refusal.missing, format),
       QuoteRefusalKind.featureOff => l10n.quoteFeatureOff,
       QuoteRefusalKind.notAllowed => l10n.quoteNotAllowedAction,
+      QuoteRefusalKind.kept => _keptText(l10n, refusal.kept),
       QuoteRefusalKind.other => causeUnknown(l10n, l10n.quoteNotChanged),
+    };
+
+/// What keeps an accepted quote from being set aside, and what to do about it first.
+String _keptText(AppLocalizations l10n, QuoteKeptBy? kept) => switch (kept) {
+      QuoteKeptBy.order => l10n.quoteKeptByOrder,
+      QuoteKeptBy.invoice => l10n.quoteKeptByInvoice,
+      QuoteKeptBy.deposit => l10n.quoteKeptByDeposit,
+      QuoteKeptBy.delivery => l10n.quoteKeptByDelivery,
+      QuoteKeptBy.service => l10n.quoteKeptByService,
+      QuoteKeptBy.partnerOrder => l10n.quoteKeptByPartnerOrder,
+      QuoteKeptBy.draft => l10n.quoteKeptByDraft,
+      null => l10n.quoteStateRefused,
     };
 
 /// The facts an incomplete quote lacks, as the server's stable keys; empty for any other refusal.

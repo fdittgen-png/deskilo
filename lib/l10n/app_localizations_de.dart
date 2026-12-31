@@ -53951,6 +53951,43 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie halten diese Antwort als Aussteller fest. Sie ist nicht die Unterschrift des Kunden und berechnet nichts.';
 
   @override
+  String get quoteKeptByDelivery =>
+      'Aus diesem Angebot wurde Ware geliefert. Zuerst die Rechnung stellen oder die Ware zurücknehmen.';
+
+  @override
+  String get quoteKeptByDeposit =>
+      'Zu diesem Angebot wurde eine Anzahlung verlangt. Zuerst eine Gutschrift zur Anzahlungsrechnung schreiben.';
+
+  @override
+  String get quoteKeptByDraft =>
+      'Zu diesem Angebot gibt es eine unfertige Rechnung. Sie würde mit ihm gelöscht.';
+
+  @override
+  String get quoteKeptByInvoice =>
+      'Aus diesem Angebot wurde eine Rechnung ausgestellt. Es bleibt, wie es ist.';
+
+  @override
+  String get quoteKeptByOrder =>
+      'Aus diesem Angebot gibt es noch einen Auftrag. Zuerst den Auftrag stornieren.';
+
+  @override
+  String get quoteKeptByPartnerOrder =>
+      'Das verbundene Unternehmen hat noch eine Bestellung aus diesem Angebot. Es muss sie zuerst stornieren.';
+
+  @override
+  String get quoteKeptByService =>
+      'Eine Leistung aus diesem Angebot läuft oder ist erbracht. Zuerst die Leistung stornieren oder das Angebot abrechnen.';
+
+  @override
+  String get quoteKeptOpenDeposit => 'Anzahlungsrechnung öffnen';
+
+  @override
+  String get quoteKeptOpenService => 'Leistung öffnen';
+
+  @override
+  String get quoteKeptShowDeliveries => 'Lieferungen ansehen';
+
+  @override
   String quoteLineComesTo(String line, String amount) {
     return '$line = $amount';
   }
@@ -54049,6 +54086,38 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get quoteSetAsideAction => 'Zurücklegen';
+
+  @override
+  String get quoteSetAsideDraftBody =>
+      'Zu diesem Angebot gibt es eine unfertige Rechnung. Wenn Sie das Angebot zurücklegen, wird die unfertige Rechnung mit gelöscht.';
+
+  @override
+  String get quoteSetAsideDraftDelete => 'Löschen und zurücklegen';
+
+  @override
+  String get quoteSetAsideDraftKeep => 'Beides behalten';
+
+  @override
+  String get quoteSetAsideDraftTitle => 'Auch die unfertige Rechnung löschen?';
+
+  @override
+  String get quoteSetAsideIntro =>
+      'Der Kunde hat dieses Angebot angenommen, aber es wird nichts daraus. Es wird dann weder Auftrag noch Rechnung. Das lässt sich nicht rückgängig machen.';
+
+  @override
+  String quoteSetAsideOn(String date, String reason) {
+    return 'Zurückgelegt am $date: $reason';
+  }
+
+  @override
+  String get quoteSetAsideReason => 'Grund';
+
+  @override
+  String get quoteSetAsideReasonNeeded =>
+      'Nennen Sie den Grund, mit höchstens 500 Zeichen.';
+
+  @override
   String get quoteSourceEmail => 'Per E-Mail';
 
   @override
@@ -54085,6 +54154,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quoteStatusSent => 'Gesendet';
+
+  @override
+  String get quoteStatusSetAside => 'Zurückgelegt';
 
   @override
   String get quoteTotal => 'Gesamt';
@@ -61635,7 +61707,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionCustomerQuotes =>
-      'kostenvoranschlag, offerte, preisangebot, anzahlung, vorauszahlung';
+      'kostenvoranschlag, offerte, preisangebot, anzahlung, vorauszahlung, zurücklegen, geplatztes angebot';
 
   @override
   String get searchWordsFunctionDataTakeOn =>
