@@ -90,7 +90,6 @@ const PURCHASE_ORDER: MailDocument<SendRequest> = {
   kind: "purchase-order",
   undecided:
     "an earlier send of this order has no confirmed outcome: decide it by hand",
-  notNow: ["55000"],
 };
 
 /** Answers one request to send. */

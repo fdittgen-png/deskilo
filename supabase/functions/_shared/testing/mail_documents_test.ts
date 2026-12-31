@@ -175,7 +175,6 @@ export const DOCUMENTS: Document[] = [
       [{ revision: 0 }, "revision required"],
       [{ revision: "2", subject: "" }, "revision required"],
     ],
-    // Its own: read as a wrong request, where the two others say "try again".
-    met: 400,
+    met: 409,
   },
 ];

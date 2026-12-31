@@ -77,8 +77,6 @@ export type MailDocument<T extends MailLetter> = {
   kind: NonNullable<SendOrder["kind"]>;
   /** The words for an earlier attempt that a person decides. */
   undecided: string;
-  /** The database's codes that mean "not now" (409), not a wrong request. */
-  notNow: readonly ("55000" | "40001")[];
 };
 
 /** A database client, as far as the course uses one. */
@@ -128,11 +126,15 @@ function attemptOf(data: unknown): Attempt | null {
     : null;
 }
 
+/** The database's codes that mean "not now": an earlier attempt still open,
+ * and another call that got there first. The request is not wrong. */
+const NOT_NOW = ["55000", "40001"];
+
 /** The answer to a `begin_*` that refused: no right, not now, or a request
  * that is wrong as it stands. */
-function notBegun(error: unknown, notNow: readonly string[]): Response {
+function notBegun(error: unknown): Response {
   const e = error as { code?: string; message?: string };
-  const status = e.code === "42501" ? 403 : notNow.includes(e.code ?? "") ? 409 : 400;
+  const status = e.code === "42501" ? 403 : NOT_NOW.includes(e.code ?? "") ? 409 : 400;
   return refuseDb(e, status);
 }
 
@@ -149,7 +151,7 @@ export async function sendDocument<T extends MailLetter>(
   const { begin, key, finish } = document.functions;
 
   const begun = await deps.caller(authorization).rpc(begin, document.beginArgs(parsed));
-  if (begun.error) return notBegun(begun.error, document.notNow);
+  if (begun.error) return notBegun(begun.error);
   const attempt = attemptOf(begun.data);
   if (!attempt) return refuse("no attempt", 500);
   // An attempt that already has its outcome is answered as it is.

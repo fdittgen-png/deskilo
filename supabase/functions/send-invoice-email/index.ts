@@ -100,7 +100,6 @@ const INVOICE: MailDocument<SendRequest> = {
   kind: "invoice",
   undecided:
     "an earlier e-mail of this invoice has no confirmed outcome: decide it by hand",
-  notNow: ["55000", "40001"],
 };
 
 /** Answers one request to send. */

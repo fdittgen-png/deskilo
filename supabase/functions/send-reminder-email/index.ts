@@ -99,7 +99,6 @@ const REMINDER: MailDocument<SendRequest> = {
   kind: "payment-reminder",
   undecided:
     "an earlier e-mail of this reminder has no confirmed outcome: decide it by hand",
-  notNow: ["55000", "40001"],
 };
 
 /** Answers one request to send. */
