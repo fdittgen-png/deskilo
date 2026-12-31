@@ -14,6 +14,7 @@ AS $function$
         'unit', case when l.unit <> '' then jsonb_build_object('code', l.unit, 'label', coalesce(
           (select u.label from public.workspace_units u where u.workspace_id = l.workspace_id and u.code = l.unit), l.unit)) end,
         'unit_price_cents', (public.purchase_order_line_amounts(l, 1)).net,
+        'price_with_vat', case when l.price_gross then jsonb_build_object('cents', l.unit_price_cents, 'percent', trim_scale(l.vat_rate_percent)::text) end,
         'article_code', c.code, 'several_codes', case when c.several then true end,
         'variant', public.stock_variant_label(l.variant_id), 'code_of_item', case when c.of_item then true end) order by l.line_no)
       from public.purchase_order_lines l

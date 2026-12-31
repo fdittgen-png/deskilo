@@ -33,10 +33,11 @@ begin
   -- a confirmed line without a price in whole cents has no terms to compare: its words and its id still tell it
   v_now := coalesce(v_now, jsonb_build_object('lines', (select jsonb_agg(e || jsonb_build_object('id', e -> 'line_id')) from jsonb_array_elements(v_rev.lines) e)));
   select jsonb_agg(case when own.e is null then public.interworkspace_sales_line(v_sale.workspace_id, v_sale.subject_member_id, w.e)
-      when not another.variant and public.interworkspace_same_text(x.sale, w.e) and (w.e ->> 'unit_price_cents' is null or w.e ->> 'unit_price_cents' = x.sale ->> 'unit_price_cents')
+      when not another.variant and public.interworkspace_same_text(x.sale, w.e) and (w.e ->> 'unit_price_cents' is null or public.interworkspace_same_price(w.e, x.sale))
         then own.e || jsonb_build_object('quantity', w.e -> 'quantity')
-      else public.interworkspace_sales_line(v_sale.workspace_id, v_sale.subject_member_id, w.e)
-        || (select coalesce(jsonb_object_agg(o.key, o.value), '{}') from jsonb_each(own.e) o where o.key in ('line_id', 'supply', 'item_id', 'variant_id', 'service_id', 'vat_rate_id') and not (another.variant and o.key = 'variant_id')) end order by w.i)
+      -- the price is chosen by the rate the line keeps, not by the one of the item
+      else (select m.line || public.interworkspace_sales_price(v_sale.workspace_id, v_sale.subject_member_id, m.line, w.e) from (select public.interworkspace_sales_line(v_sale.workspace_id, v_sale.subject_member_id, w.e)
+        || (select coalesce(jsonb_object_agg(o.key, o.value), '{}') from jsonb_each(own.e) o where o.key in ('line_id', 'supply', 'item_id', 'variant_id', 'service_id', 'vat_rate_id') and not (another.variant and o.key = 'variant_id')) as line) m) end order by w.i)
     into v_lines
     from jsonb_array_elements(p_terms -> 'lines') with ordinality w(e, i)
     left join public.interworkspace_paired(p_order.line_matches, v_now, p_terms) x on x.purchase ->> 'id' = w.e ->> 'id'

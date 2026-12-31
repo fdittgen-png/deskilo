@@ -185,7 +185,7 @@ select is((select concat_ws('|', e ->> 'item_id', e ->> 'variant_id', e ->> 'des
 -- ── a change of the variant is a change of the order ────────────────────────────────────────────────────
 select is(public.interworkspace_same_thing(pg_temp.row_of('red'), '{"description": "Shirt", "article_code": "P-RED"}', '{"description": "Shirt", "article_code": "P-RED"}'), true, 'the same variant is the same thing');
 select is(public.interworkspace_same_thing(pg_temp.row_of('red'), '{"description": "Shirt", "article_code": "P-BLUE"}', '{"description": "Shirt", "article_code": "P-RED"}'), false, 'another one is not');
-select throws_ok(format('update public.purchase_order_lines set variant_id = %L where order_id = %L', pg_temp.u(442), (pg_temp.row_of('red')).purchase_order_id), 'P0001', null, 'the variant of a sent line is frozen');
+select throws_ok(format('update public.purchase_order_lines set variant_id = %L where order_id = %L', pg_temp.u(442), (pg_temp.row_of('red')).purchase_order_id), 'DKG32', null, 'the variant of a sent line is frozen');
 
 -- ── red changed to blue after it was sent ────────────────────────────────────────────────────────────────
 -- the variant of the first line of the two documents of the order k: the buyer's, then the seller's in force and its open draft

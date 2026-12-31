@@ -12,8 +12,10 @@ AS $function$
      and not exists (select 1 from jsonb_array_elements(o.terms -> 'lines') t
        left join jsonb_array_elements(p_rev.lines) d on d ->> 'line_id' = t ->> 'id'
        left join jsonb_array_elements(o.lines) f on f ->> 'id' = t ->> 'id'
-      where ((d ->> 'quantity')::numeric = (t ->> 'quantity')::numeric and (d ->> 'unit_price')::numeric = (t ->> 'unit_price_cents')::numeric / 100
-             and coalesce(d ->> 'basis', 'net') = 'net' and coalesce((d ->> 'base_quantity')::numeric, 1) = 1 and coalesce((d ->> 'discount_percent')::numeric, 0) = 0
+      where ((d ->> 'quantity')::numeric = (t ->> 'quantity')::numeric and case when coalesce(d ->> 'basis', 'net') = 'net' then (d ->> 'unit_price')::numeric = (t ->> 'unit_price_cents')::numeric / 100
+                  -- a price with VAT is the one that was sent, under the rate it was sent with
+                  else (select p.price ->> 'basis' = d ->> 'basis' and (p.price ->> 'unit_price')::numeric = (d ->> 'unit_price')::numeric from public.remote_business_links l
+                         cross join lateral public.interworkspace_sales_price(o.workspace_id, l.member_id, d, t) p(price) where l.link_id = o.link_id) end and coalesce((d ->> 'base_quantity')::numeric, 1) = 1 and coalesce((d ->> 'discount_percent')::numeric, 0) = 0
              -- a unit the terms do not name, or one that cannot be used here, is the supplier's to say in the draft
              and btrim(d ->> 'description') in (btrim(left(t ->> 'description', 300)), btrim(left(public.interworkspace_line_text(public.remote_order_line_here(o.workspace_id, null, t), false), 300)))
              and (d #>> '{unit,code}' is not distinct from t #>> '{unit,code}'

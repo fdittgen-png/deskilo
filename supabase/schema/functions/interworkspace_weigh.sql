@@ -17,7 +17,7 @@ declare
   v_now numeric;
   -- what the terms of an order are made of; anything else that differs is something no limit measures
   c_terms constant text[] := '{reference,issued_on,valid_until,wanted_on,currency,net_cents,lines}';
-  c_line constant text[] := '{id,description,quantity,unit,unit_price_cents,article_code,variant,service,several_codes,code_of_item}';
+  c_line constant text[] := '{id,description,quantity,unit,unit_price_cents,article_code,variant,service,several_codes,code_of_item,price_with_vat}';
   f record;
   x record;
 begin
@@ -29,8 +29,8 @@ begin
   if v_percent is null and v_cents is null then return jsonb_build_object('asks', 'no_limit'); end if;
   if p_terms ->> 'currency' is distinct from v_first ->> 'currency' then return v_limit || jsonb_build_object('asks', 'currency'); end if;
   -- what the lines cost, worked out here; what the terms say of it has to be the same
-  select sum(round((e ->> 'quantity')::numeric * (e ->> 'unit_price_cents')::numeric)) into v_was from jsonb_array_elements(v_first -> 'lines') e;
-  select sum(round((e ->> 'quantity')::numeric * (e ->> 'unit_price_cents')::numeric)) into v_now from jsonb_array_elements(p_terms -> 'lines') e;
+  select sum(public.interworkspace_line_net(e)) into v_was from jsonb_array_elements(v_first -> 'lines') e;
+  select sum(public.interworkspace_line_net(e)) into v_now from jsonb_array_elements(p_terms -> 'lines') e;
   if p_terms - c_terms <> v_first - c_terms or f.terms is null and f.state not in ('none', 'draft') then
     return v_limit || jsonb_build_object('asks', 'unknown');
   end if;
