@@ -21,7 +21,8 @@ export async function setUp(owner, t) {
   await createBusiness(owner, t, BUSINESS, {
     country: 'countryNameFR', kind: 'businessKindDescCoworking', plan: 'templateTinyName', notice: 'setupGoalReady',
   });
-  await switchOn(owner, t, ['featureSystemDateTitle', 'featureStandaloneInvoicingTitle']);
+  // a coworking space begins with invoices without a month switched on
+  await switchOn(owner, t, ['featureSystemDateTitle']);
   await chooseDay(owner, t, february(1));
   await registerForVat(owner, t, ADDRESS);
 }

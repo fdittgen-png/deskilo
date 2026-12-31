@@ -396,7 +396,8 @@ export async function invoiceDirectly(person, t, { customer, lines, net, vat, gr
   });
   await person.expectAmount(t('standaloneInvoicePreviewNet'), net);
   await person.expectAmount(t('standaloneInvoicePreviewTax'), vat);
-  await person.expectAmount(t('standaloneInvoicePreviewTotal'), gross);
+  // the lines above it have a column of the same name
+  await person.expectAmount(t('standaloneInvoicePreviewTotal'), gross, { after: t('standaloneInvoicePreviewTax') });
   await person.step('issues the invoice', async (app) => {
     await app.tap(t('standaloneInvoiceIssue'));
     await app.see(number);
