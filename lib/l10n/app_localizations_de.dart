@@ -70762,6 +70762,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Adressen, die Ebenen je Standort, und wer wo zu Hause ist';
 
   @override
+  String smallBusinessCountedOn(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'paid': 'Eine Rechnung zählt hier am Tag ihrer Zahlung.',
+      'other': 'Eine Rechnung zählt hier am Tag ihrer Ausstellung.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String smallBusinessEndedOnDay(
     String measures,
     String year,
@@ -70895,8 +70904,36 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String smallBusinessToGiveBack(String amount) {
+    return 'Noch zurückzuzahlen: $amount. Der Betrag wird abgezogen, sobald Sie ihn zurückzahlen.';
+  }
+
+  @override
+  String smallBusinessUndated(String documents, int more, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' und $more weitere',
+      one: ' und 1 weitere',
+      zero: '',
+    );
+    return 'Bezahlt, aber ohne festgehaltenen Zahlungstag: $documents$_temp0. Diese Beträge fehlen in Ihrem Umsatz $year.';
+  }
+
+  @override
   String get smallBusinessUnknown =>
       'Ihr Umsatz für die Kleinunternehmergrenze ist nicht bekannt, weil er nicht gelesen werden konnte.';
+
+  @override
+  String smallBusinessUnpaid(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen',
+      one: '1 Rechnung',
+    );
+    return 'Noch nicht bezahlt: $amount aus $_temp0. Der Betrag zählt, sobald das Geld eingeht.';
+  }
 
   @override
   String smallBusinessUnsaid(String amount) {

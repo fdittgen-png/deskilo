@@ -106,7 +106,11 @@ final moneyInvalidations = [
   ),
   InvalidationContribution(const ['invoices'], [invoicesProvider, invoiceByIdProvider]),
   // what counts against the limit for small businesses, and that somebody has read what the till changed
-  InvalidationContribution(const ['invoices', 'small_business_till_told', kResyncSignal], [smallBusinessStandingProvider]),
+  InvalidationContribution(
+    // where the law counts money received, a payment moves the turnover: each one, and each refund, writes the match
+    const ['invoices', 'invoice_matches', 'small_business_till_told', kResyncSignal],
+    [smallBusinessStandingProvider],
+  ),
   // A member's bill for the month is asked again when it is no longer what is left to invoice (the overview compares),
   // not at each change of an invoice; after changes that may have been missed, always.
   InvalidationContribution(const [kResyncSignal], [monthBillsProvider]),

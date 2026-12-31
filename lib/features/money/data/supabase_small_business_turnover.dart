@@ -32,6 +32,16 @@ class SupabaseSmallBusinessTurnover implements SmallBusinessTurnoverReader {
 /// The answer of the server as the app keeps it.
 SmallBusinessTurnover _turnoverFrom(Object? answer) {
   final row = JsonReader.of(answer, context: 'small_business_turnover_v1');
+  List<NotCountedDocument> named({required bool undated}) => [
+    for (final n in row.objects(
+      'not_counted',
+      (n) => (
+        undated: n.stringOr('reason') == _undatedReason,
+        document: (number: n.string('number'), currency: n.string('currency'), amountMinor: n.integer('amount_minor')),
+      ),
+    ))
+      if (n.undated == undated) n.document,
+  ];
   return SmallBusinessTurnover(
     year: row.integer('year'),
     turnoverMinor: row.integer('turnover_minor'),
@@ -51,9 +61,14 @@ SmallBusinessTurnover _turnoverFrom(Object? answer) {
         confirmed: l.isTrue('confirmed'),
       ),
     ),
-    notCounted: row.objects(
-      'not_counted',
-      (n) => (number: n.string('number'), currency: n.string('currency'), amountMinor: n.integer('amount_minor')),
-    ),
+    // a server of before says none of these where it counts by the day of issue
+    countedOn: CountedOn.fromWire(row.stringOr('counts_on')),
+    unpaidMinor: row.intOrNull('unpaid_minor') ?? 0,
+    unpaidCount: row.intOrNull('unpaid_count') ?? 0,
+    notCounted: named(undated: false),
+    undated: named(undated: true),
   );
 }
+
+/// Why an invoice is named that is paid while nobody recorded on which day.
+const _undatedReason = 'payment_day';

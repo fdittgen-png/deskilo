@@ -36,8 +36,8 @@ const _readers = <String, List<String>>{
     'accounting_source_snapshot_v1', 'bank_line_facts', 'bank_refund_facts', 'bank_refunds_unpaid', 'bank_statement_lines_v1',
     'calendar_items', 'compute_postings', 'invoice_dunning_state_core', 'invoice_matches_at', 'invoice_member_matches_at',
     'invoice_members_matches_at', 'invoice_receipt_lists', 'kpi_customer_quality', 'member_account', 'my_finance_overview', 'my_finance_overview_v2',
-    'period_check_checks', 'period_check_exports', 'period_check_moves', 'reconcile_workspace',
-    'vat_return_parts',
+    'invoice_money_in', 'period_check_checks', 'period_check_exports', 'period_check_moves', 'reconcile_workspace',
+    'small_business_sold_when_paid', 'vat_return_parts',
   ],
 };
 

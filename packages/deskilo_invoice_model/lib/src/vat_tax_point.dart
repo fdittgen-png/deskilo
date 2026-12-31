@@ -370,7 +370,6 @@ List<VatTaxPointAmount> _slices(
 /// A match still awaiting validation pays nothing yet — the exports make
 /// the same exclusion — and the instalments never count for more than
 /// the confirmed aggregate.
-@visibleForTesting
 List<TaxPointPayment> paymentsOf(
   InvoiceMatch? match,
   List<TaxPointPayment> recorded,

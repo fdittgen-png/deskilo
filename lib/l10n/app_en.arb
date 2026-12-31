@@ -92052,6 +92052,16 @@
   "@sitesSubtitle": {
     "description": "#945 sites: sitesSubtitle"
   },
+  "smallBusinessCountedOn": "{day, select, paid{An invoice counts here on the day it is paid.} other{An invoice counts here on the day it is issued.}}",
+  "@smallBusinessCountedOn": {
+    "description": "One sentence on which day an invoice counts for the limit for small businesses; it depends on the law of the country",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "paid"
+      }
+    }
+  },
   "smallBusinessEndedOnDay": "{measures, select, services{Your turnover from services in {year} was {turnover} without VAT. On {day} it passed the limit of {limit} for services.} other{Your turnover in {year} was {turnover} without VAT. On {day} it passed the limit of {limit}.}} The exemption for small businesses has ended, but your business is still set as exempt here.",
   "@smallBusinessEndedOnDay": {
     "description": "The year before passed the limit that ends the exemption at once",
@@ -92217,9 +92227,51 @@
       }
     }
   },
+  "smallBusinessToGiveBack": "Still to be given back: {amount}. It is taken off when you pay it back.",
+  "@smallBusinessToGiveBack": {
+    "description": "The same where the open credit notes are more than the open invoices. {amount} arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€60.00"
+      }
+    }
+  },
+  "smallBusinessUndated": "Paid, but nobody recorded the day: {documents}{more, plural, =0{} one{ and 1 more} other{ and {more} more}}. These amounts are not in your turnover of {year}.",
+  "@smallBusinessUndated": {
+    "description": "Names the invoices that are marked as paid while no day of payment is recorded, so that they count in no year",
+    "placeholders": {
+      "documents": {
+        "type": "String",
+        "example": "2026-014 (€400.00)"
+      },
+      "more": {
+        "type": "int",
+        "example": "2"
+      },
+      "year": {
+        "type": "String",
+        "example": "2026"
+      }
+    }
+  },
   "smallBusinessUnknown": "Your turnover for the small-business limit is not known, because it could not be read.",
   "@smallBusinessUnknown": {
     "description": "The turnover could not be read; a button Try again stands beside it"
+  },
+  "smallBusinessUnpaid": "Not yet paid: {amount} from {count, plural, one{1 invoice} other{{count} invoices}}. It counts when the money comes in.",
+  "@smallBusinessUnpaid": {
+    "description": "Beside the turnover where an invoice counts when it is paid: what is invoiced and still open, without VAT. {amount} arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€1,200.00"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
   },
   "smallBusinessUnsaid": "{amount} counts as services because the invoices do not say what they sold.",
   "@smallBusinessUnsaid": {

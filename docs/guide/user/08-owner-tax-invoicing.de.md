@@ -336,7 +336,9 @@ Ein Betrieb unter der Grenze für Kleinunternehmer berechnet keine Umsatzsteuer.
 - In Frankreich gelten für einen Betrieb, der Waren verkauft, zwei Paare von Grenzen: alles, was er verkauft, gegen die Grenzen für Waren, und seine Dienstleistungen allein gegen die Grenzen für Dienstleistungen. Ohne Waren gelten nur die Grenzen für Dienstleistungen.
 - Rechnungen, die nicht sagen, ob Waren oder eine Dienstleistung verkauft wurden, zählen als Dienstleistungen. Vor Ort verzehrte Speisen und Beherbergung gehören in Frankreich zu den Waren, die App erkennt sie aber nicht.
 - Rechnungen und Belege in einer anderen Währung werden genannt und nicht mitgezählt. Der Verkauf von Betriebsausstattung zählt hier mit, obwohl das französische Recht ihn ausnimmt: Ziehen Sie ihn selbst ab.
-- Das deutsche Recht zählt nach dem Tag der Zahlung, die App zählt Rechnungen nach dem Tag der Ausstellung.
+- In Deutschland zählt eine Rechnung am Tag ihrer Zahlung, eine Teilzahlung mit ihrem Anteil. Eine Gutschrift wird abgezogen, wenn Sie das Geld zurückgeben. Was berechnet und noch nicht bezahlt ist, steht mit seiner Summe neben dem Umsatz und zählt noch nicht.
+- Ist eine Rechnung in Deutschland als bezahlt vermerkt, aber kein Zahlungstag festgehalten, nennt der Hinweis sie und zählt sie nicht mit.
+- In Frankreich und in jedem anderen Land zählt die App eine Rechnung am Tag ihrer Ausstellung.
 - In Frankreich sind die Grenzen im Jahr der Gründung auf die restlichen Tage des Jahres gekürzt. Die App kennt Ihren ersten Geschäftstag nicht und zeigt die vollen Grenzen.
 - Die App ändert Ihre Einstellung zur Umsatzsteuer nie von selbst und entscheidet nicht, welcher Verkauf der erste mit Umsatzsteuer ist. Fragen Sie Ihr Finanzamt.
 

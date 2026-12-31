@@ -1,0 +1,141 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Where the law counts money received, the Demo gives the figures of the server (pgTAP 1562, its workspace 101) for the same
+// invoices and payments, and those of its own VAT return on receipts.
+import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/data/money/demo_book_matches.dart';
+import 'package:deskilo/core/demo/data/money/demo_small_business_turnover.dart';
+import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/demo/routing/demo_space_till_ports.dart';
+import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/money/domain/small_business_threshold.dart';
+import 'package:deskilo/features/money/domain/small_business_turnover.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// The Demo's money with invoices and what came in for them.
+class _Books {
+  final money = DemoMoney(clock: () => DateTime(2026, 6, 1, 12));
+
+  /// Issues [id] on [on] for [services] and [goods]; with [groups] it asks for those invoices together.
+  void issue(String id, DateTime on, {List<int> services = const [], int goods = 0, List<String> groups = const []}) {
+    final lines = [
+      if (goods != 0) InvoiceLine(label: 'Goods', amountCents: goods, sells: 'goods'),
+      for (final s in services) InvoiceLine(label: 'Service', amountCents: s, sells: 'service'),
+    ];
+    final total = lines.fold(0, (sum, l) => sum + l.amountCents);
+    money.invoices.add(
+      Invoice(
+        id: id, workspaceId: 'ws-1', memberId: 'm', number: id, issuedAt: on, period: '', title: id, lines: lines, totalCents: total,
+        currency: 'EUR', memberName: '', memberAddress: '', workspaceName: '', workspaceAddress: '', issuerName: '', signature: '',
+        kind: groups.isEmpty ? InvoiceKind.full : InvoiceKind.settlement,
+        settles: [
+          for (final g in money.invoices)
+            if (groups.contains(g.id)) SettledSource(invoiceId: g.id, number: g.number, totalCents: g.totalCents),
+        ],
+        vatTotals: [InvoiceVatTotal(percent: 0, category: 'E', grossCents: total, netCents: total, vatCents: 0)],
+      ),
+    );
+  }
+
+  /// Records [payments] of [id], each on its day; [givenUp] when nobody waits for the rest.
+  void pay(String id, List<(DateTime, int)> payments, {bool givenUp = false}) {
+    InvoiceMatch match(DateTime at, int cents) => InvoiceMatch(
+      invoiceId: id, paidCents: cents, resolution: 'exact', matchedAt: at, writeoffAt: givenUp ? DateTime(2026, 4, 5) : null,
+    );
+    money.invoiceMatchesStore[id] = match(payments.last.$1, payments.fold(0, (sum, p) => sum + p.$2));
+    money.invoiceMatchPaymentsStore[id] = [for (final (at, cents) in payments) match(at, cents)];
+  }
+
+  /// What the Demo answers for [year] in [country].
+  Future<SmallBusinessTurnover> answer(int year, {String country = 'DE'}) async =>
+      (await DemoSmallBusinessTurnover.of(money).read((workspaceId: 'ws-1', country: country, currency: 'EUR', year: year)))!;
+}
+
+/// The invoices and payments of the server's test.
+_Books _asOnTheServer() {
+  final books = _Books()
+    ..issue('F1001', DateTime(2025, 12, 31), services: [10000])
+    ..pay('F1001', [(DateTime(2026, 1, 2, 10), 10000)])
+    ..issue('F1002', DateTime(2025, 11), services: [1000])
+    ..issue('F1003', DateTime(2025, 11, 2), goods: 700)
+    ..issue('F1004', DateTime(2025, 12), services: [1700], groups: ['F1002', 'F1003'])
+    ..pay('F1004', [(DateTime(2025, 12, 15), 1200), (DateTime(2026, 1, 15), 500)])
+    ..issue('F1005', DateTime(2026, 2), services: [-600])
+    ..issue('F1006', DateTime(2026, 3), services: [1000])
+    ..pay('F1006', [(DateTime(2026, 3, 5), 800), (DateTime(2026, 3, 6), 900)])
+    ..issue('F1007', DateTime(2026, 4), services: [1000])
+    ..pay('F1007', [(DateTime(2026, 4, 5), 300)], givenUp: true)
+    ..issue('F1008', DateTime(2026, 4, 2), services: [400])
+    ..issue('F1009', DateTime(2026, 4, 3), services: [400], groups: ['F1008'])
+    ..pay('F1009', [(DateTime(2026, 4, 5), 0)], givenUp: true)
+    ..issue('F1010', DateTime(2026, 5), services: [500, -500]);
+  books.money.invoiceMatchesStore['F1005'] = InvoiceMatch(
+    invoiceId: 'F1005', paidCents: 600, resolution: 'exact', matchedAt: DateTime(2026, 2, 20),
+  );
+  books.money.creditNoteRefundsStore['F1005'] = [
+    CreditNoteRefund(invoiceId: 'F1005', amountCents: 200, paidAt: DateTime(2026, 2, 10)),
+    CreditNoteRefund(invoiceId: 'F1005', amountCents: 400, paidAt: DateTime(2026, 2, 20)),
+  ];
+  return books;
+}
+
+void main() {
+  test('groupings, a credit note, too much money and write-offs give the figures of the server', () async {
+    final books = _asOnTheServer();
+    final before = await books.answer(2025);
+    final now = await books.answer(2026);
+    expect((before.countedOn, before.turnoverMinor, before.unpaidMinor, before.unpaidCount), (CountedOn.paid, 1200, 10500, 2));
+    expect((now.countedOn, now.turnoverMinor, now.unpaidMinor, now.unpaidCount), (CountedOn.paid, 11200, 0, 0));
+    expect([...before.undated, ...now.undated, ...before.notCounted, ...now.notCounted], isEmpty);
+  });
+
+  test('the VAT return of the Demo on receipts has the same net in each year', () async {
+    final books = _asOnTheServer();
+    final view = demoBooksOf(books.money);
+    final points = vatTaxPointLedger(
+      view.invoices,
+      matches: view.matches,
+      instalments: view.instalments,
+      basis: vatTaxPointBasis('DE', VatTaxPointOption.cash, reference: ActiveTaxReference.current),
+      reference: ActiveTaxReference.current,
+      dayOf: (at) => DateTime(at.year, at.month, at.day),
+    );
+    for (final year in [2025, 2026]) {
+      final net = [for (final p in points) if (p.on.year == year) p.grossCents - p.vatCents].fold<int>(0, (a, b) => a + b);
+      expect((await books.answer(year)).turnoverMinor, net, reason: '$year');
+    }
+  });
+
+  test('a limit passed by what was invoiced is not passed before the money is there', () async {
+    final books = _Books()..issue('F1', DateTime(2026, 3), services: [2600000]);
+    final open = await books.answer(2026);
+    expect((open.turnoverMinor, open.unpaidMinor, open.unpaidMatters), (0, 2600000, true));
+    expect(open.limits.where((l) => l.passedOn != null), isEmpty);
+    books.pay('F1', [(DateTime(2026, 5, 3), 2600000)]);
+    expect((await books.answer(2026)).limits.singleWhere((l) => l.passedOn != null).passedOn, DateTime(2026, 5, 3));
+  });
+
+  test('a country without the row counts by the day of issue, paid or not', () async {
+    final books = _asOnTheServer();
+    final before = await books.answer(2025, country: 'AT');
+    expect((before.countedOn, before.turnoverMinor, before.unpaidMinor, before.unpaidCount), (CountedOn.issued, 11700, 0, 0));
+  });
+
+  test('what the till sold counts beside the invoices paid, and no invoice twice', () async {
+    final fixture = DemoFixture.build();
+    final money = fixture.space(DemoSpaceKey.home).money;
+    final ask = (workspaceId: DemoSpaceKey.home.id, country: 'DE', currency: 'EUR', year: money.clock().year);
+    final invoicesAlone = await DemoSmallBusinessTurnover.of(money).read(ask);
+    DemoTills.on(fixture).join(DemoSpaceKey.home, money);
+    final both = await DemoSmallBusinessTurnover.of(money).read(ask);
+    final till = [
+      for (final r in money.till()!.soldNet)
+        if (r.day.year == ask.year && r.currency == 'EUR') r.goods + r.services,
+    ].fold(0, (a, b) => a + b);
+    expect(till, greaterThan(0));
+    expect(both!.turnoverMinor - invoicesAlone!.turnoverMinor, till);
+    expect(both.unpaidMinor, invoicesAlone.unpaidMinor);
+  });
+}

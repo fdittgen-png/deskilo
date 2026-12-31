@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
-import '../../../../features/money/domain/small_business_turnover.dart';
+import '../../../../features/money/domain/small_business_paid.dart';
 import '../book_profile_repository.dart' show demoDayOf;
 import '../demo_money.dart';
+import 'demo_book_matches.dart';
 
 /// The turnover of a Demo business for the limit for small businesses: its invoices and its till, by the server's rule.
 class DemoSmallBusinessTurnover implements SmallBusinessTurnoverReader {
@@ -22,10 +23,17 @@ class DemoSmallBusinessTurnover implements SmallBusinessTurnoverReader {
   @override
   Future<SmallBusinessTurnover?> read(SmallBusinessAsk ask) async {
     final today = demoDayOf(_money.clock());
-    return smallBusinessTurnoverOf(
+    final asOf = isoDay(ask.year == today.year ? today : DateTime(ask.year, 12, 31));
+    final books = demoBooksOf(_money);
+    return smallBusinessTurnoverOfBooks(
       ask: ask,
-      sold: [
-        ...soldByInvoice(_money.invoices, demoDayOf),
+      books: (
+        invoices: books.invoices,
+        matches: books.matches,
+        instalments: books.instalments,
+        givenUp: invoicesGivenUp(_money.invoices, demoBookMatches(_money)),
+      ),
+      till: [
         if (_money.till() case final till?)
           for (final r in till.soldNet)
             (
@@ -40,7 +48,8 @@ class DemoSmallBusinessTurnover implements SmallBusinessTurnoverReader {
               unsaid: 0,
             ),
       ],
-      asOf: isoDay(ask.year == today.year ? today : DateTime(ask.year, 12, 31)),
+      asOf: asOf,
+      dayOf: demoDayOf,
       told: {for (final (year, key) in _told) if (year == ask.year) key},
     );
   }

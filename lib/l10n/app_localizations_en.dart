@@ -70058,6 +70058,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Addresses, the levels at each, and who calls which home';
 
   @override
+  String smallBusinessCountedOn(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'paid': 'An invoice counts here on the day it is paid.',
+      'other': 'An invoice counts here on the day it is issued.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String smallBusinessEndedOnDay(
     String measures,
     String year,
@@ -70191,8 +70200,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String smallBusinessToGiveBack(String amount) {
+    return 'Still to be given back: $amount. It is taken off when you pay it back.';
+  }
+
+  @override
+  String smallBusinessUndated(String documents, int more, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' and $more more',
+      one: ' and 1 more',
+      zero: '',
+    );
+    return 'Paid, but nobody recorded the day: $documents$_temp0. These amounts are not in your turnover of $year.';
+  }
+
+  @override
   String get smallBusinessUnknown =>
       'Your turnover for the small-business limit is not known, because it could not be read.';
+
+  @override
+  String smallBusinessUnpaid(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices',
+      one: '1 invoice',
+    );
+    return 'Not yet paid: $amount from $_temp0. It counts when the money comes in.';
+  }
 
   @override
   String smallBusinessUnsaid(String amount) {

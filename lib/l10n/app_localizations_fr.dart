@@ -70886,6 +70886,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Adresses, étages de chaque site, et site de rattachement de chacun';
 
   @override
+  String smallBusinessCountedOn(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'paid': 'Ici, une facture compte le jour où elle est payée.',
+      'other': 'Ici, une facture compte le jour où elle est émise.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String smallBusinessEndedOnDay(
     String measures,
     String year,
@@ -71019,8 +71028,36 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String smallBusinessToGiveBack(String amount) {
+    return 'Reste à rembourser : $amount. Ce montant est déduit quand vous le remboursez.';
+  }
+
+  @override
+  String smallBusinessUndated(String documents, int more, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' et $more autres',
+      one: ' et 1 autre',
+      zero: '',
+    );
+    return 'Payé, mais sans jour de paiement enregistré : $documents$_temp0. Ces montants manquent dans votre chiffre d’affaires de $year.';
+  }
+
+  @override
   String get smallBusinessUnknown =>
       'Votre chiffre d’affaires pour la limite de la franchise n’est pas connu, car il n’a pas pu être lu.';
+
+  @override
+  String smallBusinessUnpaid(String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count factures',
+      one: '$count facture',
+    );
+    return 'Pas encore payé : $amount sur $_temp0. Ce montant compte quand l’argent arrive.';
+  }
 
   @override
   String smallBusinessUnsaid(String amount) {

@@ -54,6 +54,7 @@ revoke execute on function public.small_business_split(jsonb, jsonb, bigint) fro
 grant execute on function public.small_business_split(jsonb, jsonb, bigint) to service_role;
 
 -- as before, with the split of an invoice taken from the function above
+-- restates 1549
 CREATE OR REPLACE FUNCTION public.small_business_sold(p_workspace_id uuid, p_year integer)
  RETURNS TABLE(sold_at timestamp with time zone, day date, kind text, number text, currency text, counted boolean, goods bigint, services bigint, unsaid bigint, unread bigint, foreign_minor bigint)
  LANGUAGE sql
@@ -101,6 +102,7 @@ revoke execute on function public.invoice_payment_shares_of(uuid, uuid[]) from p
 grant execute on function public.invoice_payment_shares_of(uuid, uuid[]) to service_role;
 
 -- as before, for every payer
+-- restates 1317
 CREATE OR REPLACE FUNCTION public.invoice_payment_shares(p_workspace_id uuid)
  RETURNS TABLE(payer_id uuid, grouped boolean, invoice_id uuid, "position" bigint, part bigint, cents bigint, over_cents bigint, paid_at timestamp with time zone, moved_money boolean, payment_ledger_id uuid)
  LANGUAGE sql
@@ -235,6 +237,7 @@ revoke execute on function public.small_business_sold_when_paid(uuid, integer) f
 grant execute on function public.small_business_sold_when_paid(uuid, integer) to service_role;
 
 -- ── 4. the answer ────────────────────────────────────────────────────────
+-- restates 1503
 CREATE OR REPLACE FUNCTION public.small_business_turnover_of(p_workspace_id uuid, p_year integer)
  RETURNS jsonb
  LANGUAGE sql
@@ -306,5 +309,9 @@ AS $function$
                     from sold s where s.state = 'unpaid') end
     from ws cross join rule cross join sums;
 $function$;
+
+revoke execute on function public.small_business_sold(uuid, integer) from public, anon, authenticated;
+revoke execute on function public.invoice_payment_shares(uuid) from public, anon, authenticated;
+revoke execute on function public.small_business_turnover_of(uuid, integer) from public, anon, authenticated;
 
 select public.set_deskilo_schema_version(1562);
