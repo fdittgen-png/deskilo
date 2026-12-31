@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, rowsOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
-import { openingOf, paidBetween, paidByTenth, receivedBy, SAYS, statementOf } from './french/bank.mjs';
+import { movementRow, openingOf, paidBetween, paidByTenth, receivedBy, SAYS, statementOf } from './french/bank.mjs';
 import { orderedOf, orderOf, PRICE_CREDIT, stockOf } from './french/buying.mjs';
 import { checkFec, FEC_COLUMNS, readFec } from './french/fec.mjs';
 import { BOOKS, outputOf } from './french/month_end.mjs';
@@ -1045,6 +1045,12 @@ await test('a file the app makes is read under the name it is saved with', async
     }));
     assert.deepEqual(await app.download('Export'), { name: '999999915FEC20271231.txt', text: 'a\tb' });
   } finally { fs.rmSync(path.dirname(at), { recursive: true }); }
+});
+
+await test('French month: the row of a movement is in no other row, not even in that of the same amount that left', () => {
+  // F1 and F2 have the same amount and are confirmed together, never opened
+  const rows = [...new Set(BANK.map(({ amount }) => movementRow(amount, 'fr')))];
+  for (const row of rows) assert.equal(rows.filter((other) => other.includes(row)).length, 1, row);
 });
 
 console.log('browser walk: ' + passed + ' cases passed');

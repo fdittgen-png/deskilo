@@ -4,7 +4,7 @@
 // which state each movement on its own day and the balance before and after; then every movement is given its end.
 import { BANK, BILLS, LEFT, ONLINE, SALES, totalsOf } from '../french_month.mjs';
 import { fixedWords } from '../guard.mjs';
-import { money, open, reference, startOver } from '../ways.mjs';
+import { money, open, reference, shownDay, startOver } from '../ways.mjs';
 import { REFERENCES } from './buying.mjs';
 import { numberOf } from './sales.mjs';
 import { february } from './setup.mjs';
@@ -115,8 +115,29 @@ async function readFile(owner, t, lines, nth) {
   await owner.expectAmount(t('bankCheckSum').split('{movements}')[1].split('{closing}')[0].trim(), closing); // "= fin"
 }
 
-/** Opens the movement of [cents]; its row starts with the amount and the day. */
-const openMovement = (app, t, cents) => app.tap(money(cents, t.language) + ' ·');
+/** The first day of each statement of the month. */
+const STATEMENTS = [1, 12, 20];
+
+/**
+ * How the row of the movement of [cents] begins: with the amount and the day. The day tells money that came from the same
+ * amount that left, whose row holds the same words behind its minus.
+ */
+export function movementRow(cents, language) {
+  const { day } = BANK.find(({ amount }) => amount === cents);
+  return money(cents, language) + ' · ' + shownDay(february(day), language);
+}
+
+/**
+ * Opens the movement of [cents]. After a step that failed the page is loaded again and shows no statement: the one that
+ * holds the movement is opened first then, so that one failure does not take the next steps with it.
+ */
+async function openMovement(app, t, cents) {
+  if (await app.has(t('bankPageChoose'))) {
+    const { day } = BANK.find(({ amount }) => amount === cents);
+    await app.tap(shownDay(february(STATEMENTS.findLast((first) => first <= day)), t.language) + ' –');
+  }
+  await app.tap(movementRow(cents, t.language));
+}
 
 /** Pays the bill [key] with the movement of [gross], its total unless a credit was taken off, and reads that nothing of it stays open. */
 async function payBill(owner, t, key, { gross } = totalsOf(BILLS[key])) {
