@@ -29,27 +29,31 @@ ask() {
   return 1
 }
 
-# Sets `after` when HEAD ($1) is a batch and all of this holds for the last batch
+# Sets `after` when HEAD ($2) is a batch and all of this holds for the last batch
 # that was merged: it is a merged pull request of this repository, it is part of
 # HEAD, the rules of the scan are the same since, and the job `quality · secret
 # scan` succeeded on exactly that commit in a run of the pull request. A run that
 # was started by hand or by a push reads the files and no commits, so its green
 # proves nothing here.
 earlier_batch() {
-  local head=$1 repo=${GITHUB_REPOSITORY:-} found number sha runs run jobs
+  local base=$1 head=$2 repo=${GITHUB_REPOSITORY:-} found number sha squash changed runs run jobs
+  local rules=(.gitleaks.toml .gitleaksignore scripts/secret_scan.sh scripts/install_gitleaks.sh)
   [[ -n "$repo" && "${SCAN_REPOSITORY:-}" == "$repo" ]] || { why="the pull request comes from another repository"; return; }
   [[ "${SCAN_BRANCH:-}" == milestone/* ]] || { why="the pull request is not a batch"; return; }
   found=$(ask "repos/$repo/pulls?state=closed&base=master&sort=updated&direction=desc&per_page=100" --jq \
     '[.[] | select(.merged_at != null and .head.repo.full_name == "'"$repo"'" and (.head.ref | startswith("milestone/")))]
-      | max_by(.merged_at) | select(. != null) | "\(.number) \(.head.sha)"') \
+      | max_by(.merged_at) | select(. != null) | "\(.number) \(.head.sha) \(.merge_commit_sha)"') \
     || { why="the host could not be asked for the last merged batch"; return; }
-  read -r number sha <<< "$found" || true
+  read -r number sha squash <<< "$found" || true
   [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { why="there is no merged batch"; return; }
   [[ "$sha" != "$head" ]] || { why="the last merged batch (#$number) is this one"; return; }
   git merge-base --is-ancestor "$sha" "$head" 2>/dev/null \
     || { why="the last merged batch (#$number, ${sha:0:12}) is not part of this one"; return; }
-  # The files as they lie here, because they are what scans.
-  git diff --quiet "$sha" -- .gitleaks.toml .gitleaksignore scripts/secret_scan.sh scripts/install_gitleaks.sh \
+  # The files as they lie here, because they are what scans. That batch was read
+  # with master's rules of its day, so a change that master took back since counts.
+  changed=$(git rev-list --full-history "$base" "^$sha" -- "${rules[@]}") \
+    || { why="the changes of the rules since the last merged batch (#$number, ${sha:0:12}) could not be read"; return; }
+  { git diff --quiet "$sha" -- "${rules[@]}" && [[ -z "$changed" || "$changed" == "$squash" ]]; } \
     || { why="the rules, the scanner or this script changed since the last merged batch (#$number, ${sha:0:12})"; return; }
   runs=$(ask "repos/$repo/actions/workflows/quality.yml/runs?event=pull_request&per_page=20&head_sha=$sha" --jq \
     '.workflow_runs[] | select(.event == "pull_request") | .id') \
@@ -85,7 +89,7 @@ commits() {
   # A checkout without file contents (filter: blob:none) reads them from the
   # server one commit at a time: 8 minutes for a batch on 21 Dec 2026. Ask for
   # every content the range adds or replaces at once. A failed request costs
-  # only that time: the scan below still reads what is missing by itself.
+  # only that time: the scan below still asks for what is missing by itself.
   if [[ "$(git config --get remote.origin.promisor || true)" == true ]]; then
     # shellcheck disable=SC2086 # the words of the range are separate arguments
     git log --raw --no-abbrev --no-renames --format= $1 -- \
@@ -97,7 +101,11 @@ commits() {
     fi
   fi
   # --text: .gitattributes leaves the text of generated files out of a diff, and the scan reads diffs.
-  "$scanner" git . --config "$config" --redact=100 --no-banner --ignore-gitleaks-allow --log-opts="--text $1"
+  "$scanner" git . --config "$config" --redact=100 --no-banner --no-color --ignore-gitleaks-allow --log-opts="--text $1" \
+    2>&1 | tee "$scratch/commits.log"
+  # When git stops halfway, the scanner names the error, finds nothing in what it
+  # did read and ends well. The next batch relies on this green, so it is red.
+  ! grep -qE ' (ERR|FTL) ' "$scratch/commits.log" || { echo "Not every commit was read, see the error above" >&2; return 3; }
 }
 
 if [[ "${1:-}" == --history ]]; then
@@ -119,7 +127,7 @@ if [[ -n "$base" || -n "$head" ]]; then
   git cat-file -e "$base^{commit}"
   git cat-file -e "$head^{commit}"
   all=$(git rev-list --count "$base..$head")
-  earlier_batch "$head"
+  earlier_batch "$base" "$head"
   if [[ -n "$after" ]]; then
     say "$(git rev-list --count "$base..$head" "^$after") of $all commits are read. The scan starts after ${after:0:12}, $why."
   else

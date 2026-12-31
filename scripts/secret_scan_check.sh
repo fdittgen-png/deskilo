@@ -5,6 +5,8 @@
 set -euo pipefail
 scanner=${GITLEAKS_BIN:?pinned scanner path required}
 config="$(pwd)/.gitleaks.toml"
+# The run that these cases are part of is not theirs: neither its summary nor its host.
+unset GITHUB_STEP_SUMMARY GITHUB_REPOSITORY SCAN_REPOSITORY SCAN_BRANCH GH_TOKEN
 scratch=$(mktemp -d)
 partial=$(mktemp -d)
 batches=$(mktemp -d)
@@ -53,6 +55,16 @@ if grep -q 'could not be fetched at once' "$partial/scan.log" \
   || git -C "$partial/clone" rev-list --objects --missing=print "$base..$head" | grep -q '^?'; then
   echo "The scan left contents of the range to be fetched one by one" >&2; exit 1
 fi
+# Contents that never come are commits that nobody read: never green.
+git clone --quiet --filter=blob:none "file://$scratch" "$partial/cut"
+cp "$config" "$partial/cut/.gitleaks.toml"
+git -C "$partial/cut" remote set-url origin "file://$partial/gone"
+set +e
+(cd "$partial/cut" && env -u GITHUB_EVENT_NAME bash "$here" "$base" "$head") > "$partial/scan.log" 2>&1
+code=$?
+set -e
+[[ "$code" != 0 ]] && grep -q 'Not every commit was read' "$partial/scan.log" \
+  || { echo "A scan whose commits could not be read ended green" >&2; cat "$partial/scan.log" >&2; exit 1; }
 # A generated file whose text a diff leaves out (`-diff` in .gitattributes) is read all the same.
 cp "$config" "$scratch/.gitleaks.toml"
 printf 'generated.arb -diff\n' > "$scratch/.gitattributes"
@@ -105,6 +117,27 @@ clean=$(git -C "$repo" rev-parse HEAD)
 commit lib/b.dart "$(credential 'ZyXwVu9876543210TsRqPoNmLkJiHgFeDcBa')" "the second batch: introduced"
 commit lib/b.dart 'second' "the second batch: removed"
 second=$(git -C "$repo" rev-parse HEAD)
+git -C "$repo" checkout --quiet --detach "$clean"
+commit .gitleaks.toml "$(cat .gitleaks.toml; echo '# wider')" "master changes a rule"
+other_rules=$(git -C "$repo" rev-parse HEAD)
+wider=$(git -C "$repo" commit-tree "$other_rules^{tree}" -p "$squash" -m "master changes a rule")
+taken_back=$(git -C "$repo" commit-tree "$squash^{tree}" -p "$wider" -m "master takes it back")
+
+# The weekly run reads the commits of master and of every open batch.
+git -C "$repo" checkout --quiet master
+git clone --quiet "$repo" "$batches/history"
+set +e
+(cd "$batches/history" && bash scripts/secret_scan.sh --history) > "$batches/scan.log" 2>&1
+code=$?
+set -e
+[[ "$code" == 1 ]] && grep -qF "leaks found: 2" "$batches/scan.log" \
+  || { echo "The whole history does not hold the credentials of both batches" >&2; cat "$batches/scan.log" >&2; exit 1; }
+git clone --quiet --single-branch --branch milestone/v3-r1 "$repo" "$batches/no-master"
+set +e
+(cd "$batches/no-master" && bash scripts/secret_scan.sh --history) > "$batches/scan.log" 2>&1
+code=$?
+set -e
+[[ "$code" == 2 ]] || { echo "A history without master was taken for the whole one" >&2; exit 1; }
 
 # The answers of the host, one file each; a file that is not there is a question
 # the host does not answer. The filters are the script's own.
@@ -120,7 +153,7 @@ while (($#)); do
   esac
 done
 case "$path" in
-  repos/o/r/pulls\?*) file=pulls.json ;;
+  repos/o/r/pulls\?*state=closed*base=master*) file=pulls.json ;;
   repos/o/r/actions/workflows/quality.yml/runs\?*) file=runs-${path##*head_sha=}; file=${file%%&*}.json ;;
   repos/o/r/actions/runs/*/jobs\?*) file=${path#repos/o/r/actions/runs/}; file=jobs-${file%%/*}.json ;;
   *) echo "the stand-in knows no $path" >&2; exit 1 ;;
@@ -141,28 +174,29 @@ done
 FAKE
 chmod +x "$batches/bin/gh" "$batches/bin/reader"
 job='quality · secret scan'
-answers() { # the first batch is merged, and its scan was green on its last commit
+answers() { # the first batch is the last one merged, and its scan was green on its last commit
   rm -rf "$batches/host" && mkdir "$batches/host"
-  pull 1 "$first" milestone/v3-r1 o/r '"2026-12-31T09:40:37Z"' > "$batches/host/pulls.json"
+  pull 7 "$squash" milestone/v3-r0 o/r '"2026-12-30T09:40:37Z"' 1 "$first" milestone/v3-r1 o/r '"2026-12-31T09:40:37Z"' \
+    9 "$squash" fix/9-its-own o/r '"2026-12-31T10:40:37Z"' > "$batches/host/pulls.json"
   printf '{"workflow_runs":[{"id":71,"event":"pull_request"}]}' > "$batches/host/runs-$first.json"
   printf '{"jobs":[{"name":"quality · static gates","conclusion":"failure"},{"name":"%s","conclusion":"success"}]}' "$job" > "$batches/host/jobs-71.json"
 }
 pull() { # NUMBER HEAD BRANCH REPOSITORY MERGED_AT...
   local list=""
   while (($#)); do
-    list+="${list:+,}{\"number\":$1,\"merged_at\":$5,\"head\":{\"sha\":\"$2\",\"ref\":\"$3\",\"repo\":{\"full_name\":\"$4\"}}}"
+    list+="${list:+,}{\"number\":$1,\"merged_at\":$5,\"merge_commit_sha\":\"$squash\",\"head\":{\"sha\":\"$2\",\"ref\":\"$3\",\"repo\":{\"full_name\":\"$4\"}}}"
     shift 5
   done
   printf '[%s]' "$list"
 }
 scan() { # HEAD, then settings: the scan of a pull request from the branch of a batch
   local head=$1; shift
-  git -C "$repo" checkout --quiet --detach "$head"
+  git -C "$repo" checkout --quiet --detach "${lies_here:-$head}"
   : > "$batches/summary"
   set +e
   (cd "$repo" && env PATH="$batches/bin:$PATH" HOST_ANSWERS="$batches/host" GITHUB_EVENT_NAME=pull_request \
     GITHUB_REPOSITORY=o/r GITHUB_STEP_SUMMARY="$batches/summary" SCAN_BRANCH=milestone/v3-r2 SCAN_REPOSITORY=o/r SCAN_ASK_WAIT=0 \
-    "$@" bash scripts/secret_scan.sh "$squash" "$head") > "$batches/scan.log" 2>&1
+    "$@" bash scripts/secret_scan.sh "${onto:-$squash}" "$head") > "$batches/scan.log" 2>&1
   code=$?
   set -e
 }
@@ -235,4 +269,6 @@ for file in "${rules[@]}" .gitleaksignore; do
   git -C "$repo" commit --quiet -m "a rule of the scan changes"
   scan "$(git -C "$repo" rev-parse HEAD)"; whole "$file changed" "changed since"
 done
+lies_here=$other_rules scan "$clean"; whole "The merge with master has other rules than the batch" "changed since"
+onto=$taken_back scan "$clean"; whole "Master changed a rule and took it back" "changed since"
 echo "Secret-scanner refusal, removed-credential and batch-range checks passed"
