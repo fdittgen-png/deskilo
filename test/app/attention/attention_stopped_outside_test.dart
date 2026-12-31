@@ -158,17 +158,17 @@ void main() {
   });
 
   test('a refused membership says that it is sent again by itself, an ended one what is left to do', () async {
-    Future<Attention> line(RefusedKind kind) async => (await lines(
+    Future<Attention> line(ServerMessageKind kind) async => (await lines(
       FakeStoppedOutside(
         now: () => _now,
         servers: [RefusedStatuses(id: kind.name, server: 'https://home.example', count: 2, again: false, kind: kind, since: _now)],
       ),
       role: InstanceRole.owner,
     )).single;
-    Future<String> said(RefusedKind kind) async =>
+    Future<String> said(ServerMessageKind kind) async =>
         attentionStoppedTitle(AppLocalizationsEn(), await line(kind), const AppFormat(locale: 'en_GB', currencyCode: 'EUR'));
-    expect((await line(RefusedKind.membership)).waitingSince, _now);
-    expect(await said(RefusedKind.membership), allOf(contains('https://home.example refused 2 memberships'), contains('sent again by themselves')));
-    expect(await said(RefusedKind.endedMembership), allOf(contains('not sent again'), contains('mark them as settled')));
+    expect((await line(ServerMessageKind.membership)).waitingSince, _now);
+    expect(await said(ServerMessageKind.membership), allOf(contains('https://home.example refused 2 memberships'), contains('sent again by themselves')));
+    expect(await said(ServerMessageKind.endedMembership), allOf(contains('not sent again'), contains('mark them as settled')));
   });
 }

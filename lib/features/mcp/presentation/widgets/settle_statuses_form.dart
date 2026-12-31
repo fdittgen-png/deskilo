@@ -62,7 +62,7 @@ class _SettleStatusesFormState extends ConsumerState<SettleStatusesForm> {
       onSubmit: _settle,
       builder: (context, _) => [
         Text(
-          widget.server.kind == RefusedKind.membership
+          widget.server.kind == ServerMessageKind.membership
               ? l10n.settledMembershipsMeaning(widget.server.server)
               : l10n.settledStatusesMeaning(widget.server.server),
         ),

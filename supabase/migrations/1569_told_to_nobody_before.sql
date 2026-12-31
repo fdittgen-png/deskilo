@@ -121,7 +121,7 @@ begin
   return new;
 end;
 $function$;
-revoke execute on function public.membership_fact_refusal_ends() from public, anon, authenticated;
+revoke execute on function public.membership_fact_refusal_ends() from public, anon, authenticated, service_role;
 comment on function public.membership_fact_refusal_ends() is 'Forgets the refusal of a membership when a newer revision replaces it.';
 drop trigger if exists membership_fact_refusal_ends on public.membership_fact_state;
 create trigger membership_fact_refusal_ends before update on public.membership_fact_state
@@ -160,7 +160,7 @@ begin
   end if;
 end;
 $function$;
-revoke execute on function public.membership_fact_answered(uuid) from public, anon, authenticated;
+revoke execute on function public.membership_fact_answered(uuid) from public, anon, authenticated, service_role;
 comment on function public.membership_fact_answered(uuid) is 'Keeps with a membership that the home server refused it, or forgets it once it is accepted.';
 
 do $do$

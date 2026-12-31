@@ -27,7 +27,7 @@ const _save = ValueKey('settle-statuses-save');
 
 /// Refuses to send while [refuses].
 class _Server extends FakeStoppedOutside {
-  _Server({required bool inTime, RefusedKind kind = RefusedKind.status})
+  _Server({required bool inTime, ServerMessageKind kind = ServerMessageKind.status})
     : super(
         now: DateTime.now,
         servers: [
@@ -152,8 +152,8 @@ void main() {
   });
 
   for (final (kind, says, meaning, kept) in [
-    (RefusedKind.membership, 'sent again by itself', l10n.settledMembershipsMeaning, l10n.settledMembershipsLine),
-    (RefusedKind.endedMembership, 'not sent again', l10n.settledStatusesMeaning, l10n.settledEndedMembershipsLine),
+    (ServerMessageKind.membership, 'sent again by itself', l10n.settledMembershipsMeaning, l10n.settledMembershipsLine),
+    (ServerMessageKind.endedMembership, 'not sent again', l10n.settledStatusesMeaning, l10n.settledEndedMembershipsLine),
   ]) {
     testWidgets('a refused ${kind.name} has no button to send, and settled the list says what it was', (tester) async {
       final server = _Server(inTime: false, kind: kind);

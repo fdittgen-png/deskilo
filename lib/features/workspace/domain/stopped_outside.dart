@@ -73,9 +73,9 @@ class StoppedOutside {
   final String id;
 }
 
-/// What another server refused: a message about the status of an account, a membership, or that a membership has ended. The name is
+/// What a message to another server is about, where that server refused it: a message about the status of an account, a membership, or that a membership has ended. The name is
 /// what the server calls it in the list of settled ones.
-enum RefusedKind { status, membership, endedMembership }
+enum ServerMessageKind { status, membership, endedMembership }
 
 /// A server that refused messages for good, all of one [kind]. It names no person.
 class RefusedStatuses {
@@ -84,7 +84,7 @@ class RefusedStatuses {
     required this.server,
     required this.count,
     required this.again,
-    this.kind = RefusedKind.status,
+    this.kind = ServerMessageKind.status,
     this.since,
     this.messages = const [],
   });
@@ -102,7 +102,7 @@ class RefusedStatuses {
   /// One row of `instance_refused_memberships_v1`: what the home server refused, the ended ones apart. Nothing of it can be sent again by
   /// hand.
   factory RefusedStatuses.membership(JsonReader r) {
-    final kind = r.isTrue('ended') ? RefusedKind.endedMembership : RefusedKind.membership;
+    final kind = r.isTrue('ended') ? ServerMessageKind.endedMembership : ServerMessageKind.membership;
     return RefusedStatuses(
       id: kind.name,
       server: r.string('server'),
@@ -120,7 +120,7 @@ class RefusedStatuses {
   /// The address of the server.
   final String server;
   final int count;
-  final RefusedKind kind;
+  final ServerMessageKind kind;
 
   /// Whether one of them is still within its time, so that the server can accept it.
   final bool again;
@@ -131,9 +131,9 @@ class RefusedStatuses {
 
   /// The subject of its line in What needs you, by its kind and whether it can still be sent again.
   String get subject => switch (kind) {
-    RefusedKind.membership => refusedMemberships,
-    RefusedKind.endedMembership => refusedEndedMemberships,
-    RefusedKind.status => again ? 'refusedStatuses' : refusedPastItsTime,
+    ServerMessageKind.membership => refusedMemberships,
+    ServerMessageKind.endedMembership => refusedEndedMemberships,
+    ServerMessageKind.status => again ? 'refusedStatuses' : refusedPastItsTime,
   };
 }
 
@@ -153,7 +153,7 @@ class SettledStatuses {
     server: r.string('server'),
     count: r.integer('count'),
     note: r.string('note'),
-    kind: RefusedKind.values.asNameMap()[r.stringOr('kind')],
+    kind: ServerMessageKind.values.asNameMap()[r.stringOr('kind')],
     who: r.stringOrNull('who'),
     at: r.dateTimeOrNull('at'),
   );
@@ -163,7 +163,7 @@ class SettledStatuses {
   final int count;
 
   /// What was refused; null where the server does not say, or says a word this app does not know.
-  final RefusedKind? kind;
+  final ServerMessageKind? kind;
 
   /// With whom and how, in the words of the operator.
   final String note;

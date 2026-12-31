@@ -7877,7 +7877,7 @@ routine public.members_term_history() -> trigger | function | definer | volatile
 routine public.members_terms_by_command() -> trigger | function | invoker | volatile | exec:service_role | body:fde6083608c7
 routine public.members_vies_guard() -> trigger | function | definer | volatile | exec:service_role | body:9a473e9c6b36
 routine public.members_zero_subscription_guard() -> trigger | function | invoker | volatile | exec:service_role | body:c6c375c30e6f
-routine public.membership_fact_answered(p_event uuid) -> void | function | definer | volatile | exec:service_role | body:916411a7ae90
+routine public.membership_fact_answered(p_event uuid) -> void | function | definer | volatile | exec: | body:916411a7ae90
 routine public.membership_fact_apply(p_body jsonb, p_source uuid, p_event uuid, p_request_ts bigint) -> text | function | definer | volatile | exec: | body:5e49fde06bf7
 routine public.membership_fact_backlog() -> text | function | definer | stable | exec: | body:0c0116bef6f6
 routine public.membership_fact_directory_changed() -> trigger | function | definer | volatile | exec: | body:a3ca5d260025
@@ -7890,7 +7890,7 @@ routine public.membership_fact_on_binding_change() -> trigger | function | defin
 routine public.membership_fact_on_member_change() -> trigger | function | definer | volatile | exec: | body:865c3b9b8a98
 routine public.membership_fact_produce(p_workspace uuid, p_user uuid) -> integer | function | definer | volatile | exec: | body:4e50714a9b15
 routine public.membership_fact_reconcile() -> jsonb | function | definer | volatile | exec: | body:c2e608591dde
-routine public.membership_fact_refusal_ends() -> trigger | function | invoker | volatile | exec:service_role | body:ca23ed230e94
+routine public.membership_fact_refusal_ends() -> trigger | function | invoker | volatile | exec: | body:ca23ed230e94
 routine public.membership_snapshot_apply(p_body jsonb, p_source uuid, p_event uuid, p_request_ts bigint) -> text | function | definer | volatile | exec: | body:e9ae4b827a82
 routine public.membership_snapshot_digest(p_entries jsonb) -> text | function | invoker | stable | exec: | body:8611fd1e0d7c
 routine public.membership_snapshot_drain() -> jsonb | function | definer | volatile | exec: | body:010bb3f1d2eb
