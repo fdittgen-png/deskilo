@@ -4,6 +4,7 @@
 import '../../../../core/i18n/app_format.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/attention.dart';
+import '../../domain/stopped_outside.dart';
 
 /// The sentence of [item], a line of work that stopped outside; [format] writes its amount.
 String attentionStoppedTitle(AppLocalizations l10n, Attention item, AppFormat format) {
@@ -11,13 +12,14 @@ String attentionStoppedTitle(AppLocalizations l10n, Attention item, AppFormat fo
     final sum? => format.money(sum.minor, currency: sum.currency),
     null => '',
   };
+  final what = StoppedKind.values.asNameMap()[item.subject];
   return switch (item.action) {
     AttentionAction.answerCardPayment => l10n.attentionStoppedCard(amount),
     AttentionAction.checkSaleSignature =>
-      item.subject == 'left' ? l10n.attentionStoppedSignatureLeft(amount) : l10n.attentionStoppedSignature(amount),
-    AttentionAction.sayWhetherMailArrived => switch (item.subject) {
-      'reminder' => l10n.attentionStoppedReminder(item.number, amount),
-      'order' => l10n.attentionStoppedOrder(item.number),
+      what == StoppedKind.left ? l10n.attentionStoppedSignatureLeft(amount) : l10n.attentionStoppedSignature(amount),
+    AttentionAction.sayWhetherMailArrived => switch (what) {
+      StoppedKind.reminder => l10n.attentionStoppedReminder(item.number, amount),
+      StoppedKind.order => l10n.attentionStoppedOrder(item.number),
       _ => l10n.attentionStoppedInvoice(item.number, amount),
     },
     AttentionAction.tellClassYourself => l10n.attentionStoppedNotice(item.count),

@@ -10,6 +10,10 @@ const stoppedAnswerAfter = Duration(minutes: 15);
 /// The kinds of work that can stop outside, each a source of What needs you of its own. The name is what the server calls it.
 enum StoppedSource { cardPayments, tillSignatures, invoiceMails, orderMails, classNotices, accountingTransfers }
 
+/// What a row is within its source: asked for or without a known outcome, left by the sweep, or which document. The name is what
+/// the server calls it; [other] is a word this app does not know yet.
+enum StoppedKind { requested, unknown, left, invoice, reminder, order, notice, transfer, other }
+
 /// One thing that stopped, or several of one cause.
 class StoppedOutside {
   const StoppedOutside({
@@ -25,7 +29,7 @@ class StoppedOutside {
 
   /// One row of `stopped_outside_v1`.
   factory StoppedOutside.fromJson(JsonReader r) => StoppedOutside(
-    what: r.string('what'),
+    what: StoppedKind.values.asNameMap()[r.string('what')] ?? StoppedKind.other,
     since: r.dateTimeOrNull('since'),
     label: r.stringOr('label'),
     minor: r.intOrNull('minor'),
@@ -36,7 +40,7 @@ class StoppedOutside {
   );
 
   /// Which kind within its source: an invoice or a reminder, asked for or unknown.
-  final String what;
+  final StoppedKind what;
 
   /// When it was asked for, or when it failed.
   final DateTime? since;

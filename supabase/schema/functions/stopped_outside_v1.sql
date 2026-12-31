@@ -20,7 +20,7 @@ declare
     when 'accountingTransfers' then '{manageBilling,viewFinances}' end;
   v_said jsonb;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or v_needs is null
+  if public.mcp_is_delegated() or v_needs is null
      or exists (select 1 from unnest(v_needs) p where public.has_permission(p_workspace_id, p) is not true) then
     raise exception 'what stopped outside is told to whoever may act on it' using errcode = 'DKN01';
   end if;

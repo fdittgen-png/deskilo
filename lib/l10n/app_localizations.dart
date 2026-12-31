@@ -4048,13 +4048,13 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Share 1 reminder by hand} other{Share {count} reminders by hand}}'**
   String attentionShareReminders(int count);
 
-  /// Line of What needs you: a card payment at the till has had no answer for 15 minutes; the line opens the receipts of the till.
+  /// Line of What needs you: a card payment at the till has had no answer for 15 minutes; the line opens the receipts of the till; amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Card payment of {amount} has no answer, so the sale has no receipt yet. Look at the terminal and record what it says.'**
   String attentionStoppedCard(String amount);
 
-  /// Line of What needs you: nobody knows whether the e-mail with an invoice was sent; the line opens the invoice.
+  /// Line of What needs you: nobody knows whether the e-mail with an invoice was sent; the line opens the invoice; number is the reference of the document, amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Not known whether invoice {number} ({amount}) was sent. Ask the customer and say whether it arrived.'**
@@ -4066,31 +4066,31 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 person may not know what changed about a class. Tell them yourself.} other{{count} people may not know what changed about a class. Tell them yourself.}}'**
   String attentionStoppedNotice(int count);
 
-  /// Line of What needs you: nobody knows whether the e-mail with a purchase order was sent; the line opens the order.
+  /// Line of What needs you: nobody knows whether the e-mail with a purchase order was sent; the line opens the order; number is the reference of the document.
   ///
   /// In en, this message translates to:
   /// **'Not known whether purchase order {number} was sent. Ask the supplier and say whether it arrived.'**
   String attentionStoppedOrder(String number);
 
-  /// Line of What needs you: nobody knows whether the e-mail with a payment reminder was sent; the line opens the invoice.
+  /// Line of What needs you: nobody knows whether the e-mail with a payment reminder was sent; the line opens the invoice; number is the reference of the document, amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Not known whether the reminder for invoice {number} ({amount}) was sent. Ask the customer and say whether it arrived.'**
   String attentionStoppedReminder(String number, String amount);
 
-  /// Line of What needs you: the signing service gave no answer for a sale; the line opens the receipts of the till.
+  /// Line of What needs you: the signing service gave no answer for a sale; the line opens the receipts of the till; amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'The sale of {amount} is not signed, so it cannot be finished yet. Take the payment again at the till.'**
   String attentionStoppedSignature(String amount);
 
-  /// Line of What needs you: a transaction at the signing service is still open after a till session was closed; the line opens the cash drawer.
+  /// Line of What needs you: a transaction at the signing service is still open after a till session was closed; the line opens the cash drawer; amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'A sale of {amount} that was not finished is still open at the signing service. It is tried again when a till session is closed.'**
   String attentionStoppedSignatureLeft(String amount);
 
-  /// Line of What needs you: the accounting program refused one document; the line opens the accounting page.
+  /// Line of What needs you: the accounting program refused one document; the line opens the accounting page; number is the reference of the document.
   ///
   /// In en, this message translates to:
   /// **'Document {number} did not reach the accounting, so the books there are incomplete. Deliver it again.'**

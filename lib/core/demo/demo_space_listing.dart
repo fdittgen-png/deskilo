@@ -5,8 +5,7 @@
 // (plan, bookings, requests, money) is built when the space is first read
 // (demo_fixture.dart); this is what [viewAs] moves with the persona and what
 // a build is seeded under.
-import '../../features/workspace/domain/member.dart';
-import '../../features/workspace/domain/workspace.dart';
+import 'data/demo_workspace_domain.dart';
 import 'data/workspace_repository.dart';
 
 class DemoSpaceListing {

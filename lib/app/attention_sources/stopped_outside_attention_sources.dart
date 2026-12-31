@@ -27,7 +27,7 @@ final stoppedOutsideAttentionSources = [
     features: const [WorkspaceFeature.counterReceipts],
     permissions: const {WorkspacePermission.issueInvoices},
     // what the sweep left is swept again where a till session is closed; another one is signed when its sale goes on
-    route: (row) => row.what == 'left' ? Routes.tillDrawer : Routes.tillReceipts,
+    route: (row) => row.what == StoppedKind.left ? Routes.tillDrawer : Routes.tillReceipts,
   ),
   _stopped(
     StoppedSource.invoiceMails,
@@ -83,7 +83,7 @@ AttentionSource _stopped(
       for (final row in await ref.watch(stoppedOutsideProvider((workspaceId: workspaceId, source: source)).future))
         Attention(
           kind: kind,
-          subject: row.what,
+          subject: row.what.name,
           action: action,
           record: row.id.isEmpty ? null : row.id,
           waitingSince: row.since,

@@ -35,7 +35,7 @@ const _house = Workspace(
 /// [source] with one row [what] asked for [ago] before now.
 OutsideFact _fact(StoppedSource source, String what, {Duration ago = const Duration(hours: 1), bool open = true, bool tries = false}) => (
   source: source,
-  row: StoppedOutside(what: what, since: _now.subtract(ago), label: 'F-12', minor: 2400, currency: 'EUR', target: 't-1', id: 'x-1'),
+  row: StoppedOutside(what: StoppedKind.values.byName(what), since: _now.subtract(ago), label: 'F-12', minor: 2400, currency: 'EUR', target: 't-1', id: 'x-1'),
   open: open,
   tries: tries,
 );

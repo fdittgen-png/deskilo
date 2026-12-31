@@ -141,10 +141,10 @@ FakeStoppedOutside _stoppedOutside(StoppedSource source, int n) => FakeStoppedOu
   now: () => _now,
   facts: [
     if (source == StoppedSource.accountingTransfers && n > 0)
-      (source: source, row: StoppedOutside(what: 'transfer', since: _since(n - 1), count: n), open: true, tries: false)
+      (source: source, row: StoppedOutside(what: StoppedKind.transfer, since: _since(n - 1), count: n), open: true, tries: false)
     else if (source != StoppedSource.accountingTransfers)
       for (var i = 0; i < n; i++)
-        (source: source, row: StoppedOutside(what: 'x', since: _since(i), id: 'x-$i', target: 't-$i'), open: true, tries: false),
+        (source: source, row: StoppedOutside(what: StoppedKind.other, since: _since(i), id: 'x-$i', target: 't-$i'), open: true, tries: false),
   ],
 );
 
