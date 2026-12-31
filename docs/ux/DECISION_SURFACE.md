@@ -112,7 +112,7 @@ read stands above everything.
 | M16 | `orderMails` | Say whether a purchase order arrived; one line each | money | `purchaseOrders` | `managePurchases` | the order |
 | M17 | `accountingTransfers` | Deliver n documents again that the accounting refused | money | `accountingConnectors` | `manageBilling`, `viewFinances` | `/money/accounting` |
 | P6 | `classNotices` | Tell n people of a class what a notice did not; one line for each class, until it begins | person | `sessions` | `viewRoster` | the roster of the class |
-| I5 | `refusedStatuses` | Ask the operator of a joined server that refused a message, then send it again; one line for each server (operators of this server only) | instance | — | — | `/installation/diagnostics?tab=businesses` |
+| I5 | `refusedStatuses` | Ask the operator of a joined server that refused a message, then send it again or record that it was settled with them; one line for each server (operators of this server only) | instance | — | — | `/installation/diagnostics?tab=businesses` |
 | M11 | `openClassPlaces` | n class or course places open, with their sum (one line per currency) | money | `sessions` | `manageBilling`, `viewRoster` | the roster of the class that waits longest |
 | S1 | `stockLow` | Order n items at their reorder point | work | `stockReorder` | `managePurchases` | `/stock/reorder` |
 | S2 | `stockCounts` | Approve or reject n stock counts | work | `stockCounts` | `approveStockAdjustments` | `/stock/counts` |

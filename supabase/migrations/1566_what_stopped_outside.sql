@@ -124,6 +124,7 @@ comment on function public.stopped_outside_v1(uuid, text[]) is 'What stopped hal
 
 -- ── what a joined server refused ────────────────────────────────────────────────────────────────────────────
 -- An operator may settle a refused message with the operator of the other server: when, who and how. The message stays refused.
+-- audience: all row readers (no app role reads identity_status_outbox itself, instance_settled_statuses_v1 answers for it)
 alter table public.identity_status_outbox
   add column if not exists handled_at timestamptz,
   add column if not exists handled_by uuid references auth.users(id) on delete set null,

@@ -15,6 +15,7 @@
 // confirm, until the visitor says whether it arrived.
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:meta/meta.dart';
 
 import '../../../../features/money/domain/invoice_mail.dart';
 import '../../../../features/money/domain/reminder_mail.dart';
@@ -27,6 +28,7 @@ import '../../demo_spaces.dart';
 const demoMemberWithoutAddress = 'member-3';
 
 /// The open invoice of the main space whose e-mail nobody can confirm.
+@visibleForTesting
 const demoUnconfirmedMailInvoice = 'demo-usage-bruno';
 
 /// What an e-mail of the outbox was.

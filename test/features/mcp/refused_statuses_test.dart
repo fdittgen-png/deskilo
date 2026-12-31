@@ -10,6 +10,7 @@ import 'package:deskilo/core/demo/data/mcp_admin_repository.dart';
 import 'package:deskilo/core/trace/refusal_text.dart';
 import 'package:deskilo/features/mcp/presentation/diagnostics_screen.dart';
 import 'package:deskilo/features/mcp/presentation/widgets/refused_statuses.dart';
+import 'package:deskilo/features/mcp/presentation/widgets/settle_statuses_form.dart';
 import 'package:deskilo/features/workspace/domain/stopped_outside.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
@@ -69,6 +70,12 @@ Future<void> _open(WidgetTester tester, _Server server) async {
   await tester.pumpAndSettle();
 }
 
+/// Taps what has [key] and lets the page settle.
+Future<void> _tap(WidgetTester tester, Key key) async {
+  await tester.tap(find.byKey(key));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   final l10n = AppLocalizationsEn();
 
@@ -111,12 +118,10 @@ void main() {
   testWidgets('a failed sending says so and can be tried again', (tester) async {
     final server = _Server(inTime: true)..refuses = true;
     await _open(tester, server);
-    await tester.tap(find.byKey(_again));
-    await tester.pumpAndSettle();
+    await _tap(tester, _again);
     expect(find.text(l10n.refusedStatusesNotSent), findsOneWidget);
     server.refuses = false;
-    await tester.tap(find.byKey(_again));
-    await tester.pumpAndSettle();
+    await _tap(tester, _again);
     expect(server.sentAgain, ['s-1']);
   });
 
@@ -124,38 +129,35 @@ void main() {
     final server = _Server(inTime: false);
     await _open(tester, server);
     expect(find.text(l10n.settledStatusesTitle), findsNothing);
-    await tester.tap(find.byKey(_settle));
-    await tester.pumpAndSettle();
+    await _tap(tester, _settle);
+    expect(find.byType(SettleStatusesForm), findsOneWidget);
     expect(find.text(l10n.settledStatusesMeaning('https://partner.example')), findsOneWidget);
     expect(find.text(l10n.settledStatusesNoteHelp), findsOneWidget);
 
     await tester.enterText(find.byKey(_note), '   ');
-    await tester.tap(find.byKey(_save));
-    await tester.pumpAndSettle();
+    await _tap(tester, _save);
     expect(find.text(l10n.settledStatusesNoteMissing), findsOneWidget);
     expect(server.notes, isEmpty, reason: 'blanks do not reach the server');
 
     await tester.enterText(find.byKey(_note), ' by telephone ');
     await tester.tap(find.byKey(_save));
-    await tester.tap(find.byKey(_save));
-    await tester.pumpAndSettle();
+    await _tap(tester, _save);
     expect(server.notes, ['by telephone']);
     expect(server.sentAgain, isEmpty);
     expect(find.byKey(const ValueKey('refused-statuses-s-1')), findsNothing);
     expect(find.text(l10n.settledStatusesLine('https://partner.example', 1)), findsOneWidget);
     expect(find.textContaining(RegExp(r'^by telephone\n.*Ada Lindqvist$')), findsOneWidget);
+    expect(find.byType(SettleStatusesForm), findsNothing);
     expect(find.text(l10n.settledStatusesDone), findsOneWidget);
   });
 
   testWidgets('one a second operator settled meanwhile keeps its first note', (tester) async {
     final server = _Server(inTime: true);
     await _open(tester, server);
-    await tester.tap(find.byKey(_settle));
-    await tester.pumpAndSettle();
+    await _tap(tester, _settle);
     await server.settle(['m-1'], 'by letter');
     await tester.enterText(find.byKey(_note), 'by telephone');
-    await tester.tap(find.byKey(_save));
-    await tester.pumpAndSettle();
+    await _tap(tester, _save);
     expect(find.text(l10n.settledStatusesBefore), findsOneWidget);
     expect(find.textContaining('by letter'), findsOneWidget);
     expect(find.textContaining('by telephone'), findsNothing);
