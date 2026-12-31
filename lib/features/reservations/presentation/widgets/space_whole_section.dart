@@ -20,6 +20,7 @@ class SpaceWholeSection {
     required this.title,
     required this.myId,
     required this.busy,
+    required this.begun,
     required this.onCheckInExisting,
     required this.onCheckOutExisting,
     required this.onCheckInNow,
@@ -32,6 +33,9 @@ class SpaceWholeSection {
   final String title;
   final String? myId;
   final bool busy;
+
+  /// Whether the time of the sheet has begun: nobody sits down in a time that is still to come.
+  final bool begun;
   final void Function(Reservation reservation) onCheckInExisting;
   final void Function(Reservation reservation) onCheckOutExisting;
   final VoidCallback onCheckInNow;
@@ -117,7 +121,7 @@ class SpaceWholeSection {
     return [
             // Checking in seats ME here and now — that needs the
             // personal grant, never the assignment right alone (#638).
-            if (bookability.rights.granted) ...[
+            if (bookability.rights.granted && begun) ...[
               FilledButton.icon(
                 key: const ValueKey('space-checkin'),
                 onPressed: busy || blocking != null ? null : onCheckInNow,

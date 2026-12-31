@@ -302,6 +302,7 @@ Usted necesita la mesa entera, la sala entera o toda la planta, para una reunió
 
 - Un miembro necesita el derecho a reservar espacios enteros; los propietarios y los administradores lo tienen. Sin él, la hoja dice **No tiene permiso para reservar una mesa, oficina o planta entera.**
 - Un espacio entero no se puede reservar mientras una de sus plazas esté ocupada en ese periodo, y ninguna plaza se puede reservar mientras su mesa, sala o planta esté reservada como un todo.
+- **Registrarse** aparece en la hoja en cuanto ha empezado el periodo indicado. Para un periodo que aún no ha llegado solo está **Reservar**.
 - Cuando el propietario pide aprobación, la reserva de un espacio entero bloquea el espacio de inmediato y espera a los validadores; si la rechazan, se cancela.
 
 **Véase también:** [Cuando una reserva está pendiente de confirmación](help:user.reserve.awaiting) · [Escanear un código de espacio](help:user.reserve.scan)

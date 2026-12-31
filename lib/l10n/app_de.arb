@@ -1321,6 +1321,15 @@
   "availabilityApartResource": "nicht verglichen: das Angebot ist nicht angegeben",
   "availabilityApartUnit": "nicht verglichen: keine Einheit angegeben",
   "availabilityClosureDays": "Schließtage",
+  "availabilityClosureExists": "{date} ist bereits ein Schließtag.",
+  "@availabilityClosureExists": {
+    "description": "adding a closure day on a day that is one already; the date is written out",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "availabilityFullDayHours": "Stunden, die als ganzer Tag gelten",
   "availabilityGranularity15": "15-Minuten-Slots",
   "availabilityGranularity30": "30-Minuten-Slots",
@@ -25253,6 +25262,22 @@
       }
     }
   },
+  "publicHolidaysCreatedAndLeft": "{created, plural, one{1 Schließtag erstellt.} other{{created} Schließtage erstellt.}} {left, plural, one{1 war schon da und bleibt, wie er ist.} other{{left} waren schon da und bleiben, wie sie sind.}}",
+  "@publicHolidaysCreatedAndLeft": {
+    "description": "after adding the public holidays: how many closure days were made and how many of the year were there before and are left as they are",
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "publicHolidaysJustAdded": "Einer dieser Tage ist gerade ein Schließtag geworden. Sehen Sie sich die Liste noch einmal an.",
+  "@publicHolidaysJustAdded": {
+    "description": "adding the public holidays was refused because somebody made one of the days a closure day meanwhile; the list below is read again"
+  },
   "publicHolidaysLocked": "Abgerechneter Monat — nicht erstellt",
   "@publicHolidaysLocked": {
     "description": "#1274 this date's month already carries an invoice"
@@ -41820,6 +41845,9 @@
   "@vatRegisterEsSii": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterEsSii"
   },
+  "vatRegisterItCorrispettivi": "Tageseinnahmen der Kasse (CSV)",
+  "vatRegisterItCorrispettiviEmpty": "Die Kasse hat in diesem Zeitraum nichts verkauft.",
+  "vatRegisterItCorrispettiviNote": "Die Einnahmen der Kasse für Ihre Bücher und zum Vergleich mit dem, was die Kasse übermittelt hat. Ob Ihr Unternehmen ein solches Register noch führen muss, sagt Ihnen Ihre Beraterin oder Ihr Berater.",
   "vatRegisterItRegistro": "Register der ausgestellten Rechnungen (CSV)",
   "@vatRegisterItRegistro": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterItRegistro"
@@ -41828,6 +41856,9 @@
   "@vatRegisterNif": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterNif"
   },
+  "vatRegisterNotInFile": "Nicht in dieser Datei",
+  "vatRegisterTillOffUnread": "Die Kasse ist ausgeschaltet, und es konnte nicht gelesen werden, ob sie in diesem Zeitraum etwas verkauft hat. Falls ja, fehlen diese Verkäufe in dieser Datei.",
+  "vatRegisterTillUnread": "Die Datei wurde nicht gespeichert: Die Verkäufe an der Kasse konnten nicht gelesen werden, und ohne sie würde sie nicht zur Voranmeldung passen. Versuchen Sie es noch einmal.",
   "vatReportByRate": "Summen je Satz",
   "@vatReportByRate": {
     "description": "#878 VAT review / report: vatReportByRate"

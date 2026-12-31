@@ -3041,6 +3041,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get availabilityClosureDays => 'Closure days';
 
   @override
+  String availabilityClosureExists(String date) {
+    return '$date is already a closure day.';
+  }
+
+  @override
   String get availabilityFullDayHours => 'Hours billed as a full day';
 
   @override
@@ -51391,6 +51396,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String publicHolidaysCreatedAndLeft(int created, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      created,
+      locale: localeName,
+      other: '$created closure days created.',
+      one: '1 closure day created.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left were there already and stay as they are.',
+      one: '1 was there already and stays as it is.',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String get publicHolidaysJustAdded =>
+      'One of these days has just become a closure day. Look at the list again.';
+
+  @override
   String get publicHolidaysLocked => 'Invoiced month — not created';
 
   @override
@@ -84167,11 +84193,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatRegisterEsSii => 'SII: issued invoices (XML)';
 
   @override
+  String get vatRegisterItCorrispettivi => 'Takings of the till by day (CSV)';
+
+  @override
+  String get vatRegisterItCorrispettiviEmpty =>
+      'The till sold nothing in this period.';
+
+  @override
+  String get vatRegisterItCorrispettiviNote =>
+      'The takings of the till for your books, to compare with what the till transmitted. Whether your business still has to keep such a register, your adviser can tell you.';
+
+  @override
   String get vatRegisterItRegistro => 'Register of issued invoices (CSV)';
 
   @override
   String get vatRegisterNif =>
       'Enter the NIF of the workspace as its VAT number (nine characters, ES first if you like): the file names it.';
+
+  @override
+  String get vatRegisterNotInFile => 'Not in this file';
+
+  @override
+  String get vatRegisterTillOffUnread =>
+      'The till is switched off, and it could not be read whether it sold anything in this period. If it did, those sales are missing from this file.';
+
+  @override
+  String get vatRegisterTillUnread =>
+      'The file was not saved: the sales at the till could not be read, and without them it would not match the return. Try again.';
 
   @override
   String get vatReportByRate => 'Totals per rate';

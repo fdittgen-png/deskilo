@@ -3087,6 +3087,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get availabilityClosureDays => 'Schließtage';
 
   @override
+  String availabilityClosureExists(String date) {
+    return '$date ist bereits ein Schließtag.';
+  }
+
+  @override
   String get availabilityFullDayHours => 'Stunden, die als ganzer Tag gelten';
 
   @override
@@ -51890,6 +51895,27 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String publicHolidaysCreatedAndLeft(int created, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      created,
+      locale: localeName,
+      other: '$created Schließtage erstellt.',
+      one: '1 Schließtag erstellt.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left waren schon da und bleiben, wie sie sind.',
+      one: '1 war schon da und bleibt, wie er ist.',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String get publicHolidaysJustAdded =>
+      'Einer dieser Tage ist gerade ein Schließtag geworden. Sehen Sie sich die Liste noch einmal an.';
+
+  @override
   String get publicHolidaysLocked => 'Abgerechneter Monat — nicht erstellt';
 
   @override
@@ -85037,12 +85063,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vatRegisterEsSii => 'SII: ausgestellte Rechnungen (XML)';
 
   @override
+  String get vatRegisterItCorrispettivi => 'Tageseinnahmen der Kasse (CSV)';
+
+  @override
+  String get vatRegisterItCorrispettiviEmpty =>
+      'Die Kasse hat in diesem Zeitraum nichts verkauft.';
+
+  @override
+  String get vatRegisterItCorrispettiviNote =>
+      'Die Einnahmen der Kasse für Ihre Bücher und zum Vergleich mit dem, was die Kasse übermittelt hat. Ob Ihr Unternehmen ein solches Register noch führen muss, sagt Ihnen Ihre Beraterin oder Ihr Berater.';
+
+  @override
   String get vatRegisterItRegistro =>
       'Register der ausgestellten Rechnungen (CSV)';
 
   @override
   String get vatRegisterNif =>
       'Geben Sie die NIF des Space als USt-IdNr. ein (neun Zeichen, auf Wunsch mit ES davor): die Datei nennt sie.';
+
+  @override
+  String get vatRegisterNotInFile => 'Nicht in dieser Datei';
+
+  @override
+  String get vatRegisterTillOffUnread =>
+      'Die Kasse ist ausgeschaltet, und es konnte nicht gelesen werden, ob sie in diesem Zeitraum etwas verkauft hat. Falls ja, fehlen diese Verkäufe in dieser Datei.';
+
+  @override
+  String get vatRegisterTillUnread =>
+      'Die Datei wurde nicht gespeichert: Die Verkäufe an der Kasse konnten nicht gelesen werden, und ohne sie würde sie nicht zur Voranmeldung passen. Versuchen Sie es noch einmal.';
 
   @override
   String get vatReportByRate => 'Summen je Satz';

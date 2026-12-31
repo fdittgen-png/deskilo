@@ -1002,6 +1002,7 @@ Usted necesita la mesa entera, la sala entera o toda la planta, para una reunió
 
 - Un miembro necesita el derecho a reservar espacios enteros; los propietarios y los administradores lo tienen. Sin él, la hoja dice **No tiene permiso para reservar una mesa, oficina o planta entera.**
 - Un espacio entero no se puede reservar mientras una de sus plazas esté ocupada en ese periodo, y ninguna plaza se puede reservar mientras su mesa, sala o planta esté reservada como un todo.
+- **Registrarse** aparece en la hoja en cuanto ha empezado el periodo indicado. Para un periodo que aún no ha llegado solo está **Reservar**.
 - Cuando el propietario pide aprobación, la reserva de un espacio entero bloquea el espacio de inmediato y espera a los validadores; si la rechazan, se cancela.
 
 **Véase también:** [Cuando una reserva está pendiente de confirmación](#cuando-una-reserva-está-pendiente-de-confirmación) · [Escanear un código de espacio](#escanear-un-código-de-espacio)
@@ -5997,7 +5998,7 @@ Usted quiere que un equipo pueda ocupar una planta completa durante un día.
 **Conviene saber**
 
 - El botón de capas aparece relleno cuando la planta es reservable por completo.
-- Reservar una planta, oficina o mesa entera exige además la función **Reservas de mesa, oficina y planta**. Cada miembro necesita el derecho de reservar plantas; los administradores lo tienen automáticamente. Véase [Un interruptor de función](#un-interruptor-de-función).
+- Reservar una planta, oficina o mesa entera exige además la función **Reservas de mesa, oficina y planta**. Cada miembro necesita el derecho de reservar plantas; los administradores lo tienen automáticamente. Véase [Un interruptor de función](#un-interruptor-de-función). Mientras la función está desactivada, el interruptor lo dice, con **Activar** para quien puede activar funciones.
 
 **Véase también:** [Propiedades de oficinas y mesas](#dar-nombre-y-precio-a-una-oficina-o-una-mesa)
 
@@ -9962,6 +9963,7 @@ Una declaración que usted presentó antes de que la caja estuviera en ella no c
 - **En una declaración pueden faltar facturas.** La declaración nombra cada una, y antes de presentar la aplicación le pregunta: consulte [Facturas que faltan en la declaración de IVA](#facturas-que-faltan-en-la-declaración-de-iva).
 - Solo existe con el régimen de sujeto a IVA. La nota de arriba indica cuándo se devenga el IVA del periodo.
 - **El informe de IVA contiene la caja igual que la declaración**: una línea por cada día cerrado de una caja, por cada día que nadie cerró y por cada corrección, con su tipo y el número que tiene en sus libros. Los días sin cerrar, y lo que no está ni en la lista ni en la declaración, se nombran con su importe.
+- **En España e Italia los archivos junto a la declaración contienen la caja.** El libro español de facturas expedidas y el mensaje del SII tienen un asiento por cada serie seguida de recibos de un día, uno por un recibo suelto y uno por cada corrección. El Modelo 347 nombra clientes, por eso no contiene ninguna venta en caja. Italia tiene un archivo propio, **Ventas de la caja por día (CSV)**; su registro de facturas emitidas sigue sin ellas. Lo que un archivo no contiene se nombra con su importe antes de guardarlo. Si no se puede leer la caja, no se guarda ningún archivo: inténtelo de nuevo.
 - El servidor calcula los importes a partir de las facturas, de los cobros registrados uno a uno y del devengo de cada factura. Cada tipo se desglosa por categoría: tipo general, inversión del sujeto pasivo, exenta y tipo cero quedan separadas. Las facturas de agrupación se excluyen; su cobro cuenta para las facturas que agrupan.
 - **Las ventas sin IVA** figuran separadas por su clase en las declaraciones de Alemania, Francia, Suiza y España: bienes vendidos al extranjero, servicios para clientes en el extranjero, trabajos en inmuebles en el extranjero, ventas en las que el cliente debe el IVA y ventas exentas. Las declaraciones del Reino Unido e Italia cuentan los trabajos en inmuebles en el extranjero en el total de las ventas. Una declaración ya presentada conserva sus casillas. Si una declaración está preparada pero no presentada, prepárela de nuevo.
 - En los demás países, **los trabajos en inmuebles en el extranjero** figuran en una línea aparte, con su importe sin IVA. Tributan donde está el inmueble y no figuran en ninguna casilla de la declaración. Indique el importe donde su oficina tributaria lo pida; en caso de duda, pregunte a su gestor.

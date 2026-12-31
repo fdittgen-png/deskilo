@@ -3080,6 +3080,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get availabilityClosureDays => 'Giorni di chiusura';
 
   @override
+  String availabilityClosureExists(String date) {
+    return '$date è già un giorno di chiusura.';
+  }
+
+  @override
   String get availabilityFullDayHours => 'Ore fatturate come giornata intera';
 
   @override
@@ -51814,6 +51819,27 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String publicHolidaysCreatedAndLeft(int created, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      created,
+      locale: localeName,
+      other: '$created giorni di chiusura creati.',
+      one: '1 giorno di chiusura creato.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left c’erano già e restano come sono.',
+      one: '1 c’era già e resta com’è.',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String get publicHolidaysJustAdded =>
+      'Uno di questi giorni è appena diventato un giorno di chiusura. Guardi di nuovo l’elenco.';
+
+  @override
   String get publicHolidaysLocked => 'Mese fatturato — non creato';
 
   @override
@@ -84903,11 +84929,34 @@ class AppLocalizationsIt extends AppLocalizations {
   String get vatRegisterEsSii => 'SII: fatture emesse (XML)';
 
   @override
+  String get vatRegisterItCorrispettivi =>
+      'Corrispettivi della cassa per giorno (CSV)';
+
+  @override
+  String get vatRegisterItCorrispettiviEmpty =>
+      'La cassa non ha venduto nulla in questo periodo.';
+
+  @override
+  String get vatRegisterItCorrispettiviNote =>
+      'Gli incassi della cassa per la Sua contabilità e per il confronto con quanto la cassa ha trasmesso. Se la Sua attività debba ancora tenere un registro simile, lo dice il Suo consulente.';
+
+  @override
   String get vatRegisterItRegistro => 'Registro delle fatture emesse (CSV)';
 
   @override
   String get vatRegisterNif =>
       'Inserisca il NIF dello spazio come partita IVA (nove caratteri, con ES davanti se desidera): il file lo indica.';
+
+  @override
+  String get vatRegisterNotInFile => 'Non compreso in questo file';
+
+  @override
+  String get vatRegisterTillOffUnread =>
+      'La cassa è disattivata e non è stato possibile leggere se ha venduto qualcosa in questo periodo. In tal caso quelle vendite mancano in questo file.';
+
+  @override
+  String get vatRegisterTillUnread =>
+      'Il file non è stato salvato: non è stato possibile leggere le vendite della cassa e, senza di esse, non corrisponderebbe alla dichiarazione. Riprovi.';
 
   @override
   String get vatReportByRate => 'Totali per aliquota';

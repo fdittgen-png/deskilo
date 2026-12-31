@@ -960,6 +960,7 @@ Il vous faut toute la table, toute la salle ou tout l'étage, pour une réunion 
 
 - Un membre a besoin du droit de réserver des espaces entiers ; les propriétaires et les administrateurs l'ont. Sans lui, la feuille indique **Vous n'êtes pas autorisé à réserver une table, un bureau ou un niveau entier.**
 - Un espace entier ne peut pas être réservé tant qu'une de ses places est prise sur cette période, et aucune place ne peut être réservée tant que sa table, sa salle ou son niveau est réservé en entier.
+- **Arrivée** figure sur la fiche dès que la période indiquée a commencé. Pour une période à venir, il n'y a que **Réserver**.
 - Lorsque le propriétaire exige une approbation, la réservation d'un espace entier bloque l'espace immédiatement et attend les validateurs ; s'ils la rejettent, elle est annulée.
 
 **Voir aussi:** [Quand une réservation attend une confirmation](help:user.reserve.awaiting) · [Scanner un code d'espace](help:user.reserve.scan)
@@ -5733,7 +5734,7 @@ Vous voulez qu'une équipe puisse prendre un étage complet pour une journée.
 **Bon à savoir**
 
 - Le bouton de couches est plein quand l'étage est réservable en entier.
-- Réserver un étage, un bureau ou une table en entier demande aussi la fonctionnalité **Réservations de table, bureau et niveau**. Chaque membre doit avoir le droit de réserver un niveau ; les administrateurs l'ont automatiquement. Voir [Un interrupteur de fonctionnalité](help:user.features.switch).
+- Réserver un étage, un bureau ou une table en entier demande aussi la fonctionnalité **Réservations de table, bureau et niveau**. Chaque membre doit avoir le droit de réserver un niveau ; les administrateurs l'ont automatiquement. Voir [Un interrupteur de fonctionnalité](help:user.features.switch). Tant que la fonction est désactivée, l'interrupteur le dit, avec **Activer** pour qui peut activer les fonctions.
 
 **Voir aussi:** [Propriétés d'un bureau ou d'une table](help:user.space.editor.office)
 
@@ -9508,6 +9509,7 @@ Une déclaration que vous avez déposée avant que la caisse y figure ne change 
 - **Des factures peuvent manquer dans une déclaration.** Elle nomme chacune d'elles, et l'application vous interroge avant le dépôt : voir [Les factures absentes de la déclaration de TVA](help:user.money.vat.left-out).
 - Elle n'existe que sous le régime des assujettis à la TVA. La note en haut indique quand la TVA de la période devient exigible.
 - **Le rapport de TVA contient la caisse comme la déclaration** : une ligne pour chaque journée clôturée d’une caisse, pour chaque journée que personne n’a clôturée et pour chaque correction, avec son taux et le numéro qu’elle porte dans vos livres. Les journées non clôturées, et ce qui ne figure ni dans la liste ni dans la déclaration, sont nommés avec leur montant.
+- **En Espagne et en Italie, les fichiers à côté de la déclaration contiennent la caisse.** Le livre espagnol des factures émises et le message SII ont une entrée pour chaque suite de tickets d’une journée, une pour un ticket isolé et une pour chaque correction. Le Modelo 347 nomme des clients et ne contient donc aucune vente à la caisse. L’Italie a son propre fichier, **Recettes de la caisse par jour (CSV)** ; son registre des factures émises reste sans elles. Ce qu’un fichier ne contient pas est nommé avec son montant avant l’enregistrement. Si la caisse ne peut pas être lue, aucun fichier n’est enregistré : réessayez.
 - Le serveur calcule les montants, à partir des factures, des encaissements enregistrés un à un et de l'exigibilité de chaque facture. Chaque taux est ventilé par catégorie : taux normal, autoliquidation, exonération et taux zéro restent séparés. Les factures de regroupement sont écartées ; leur paiement compte pour les factures qu'elles regroupent.
 - **Les ventes sans TVA** figurent séparément selon leur nature dans les déclarations de l'Allemagne, de la France, de la Suisse et de l'Espagne : biens vendus à l'étranger, services pour des clients à l'étranger, travaux sur des immeubles à l'étranger, ventes pour lesquelles le client doit la TVA et ventes exonérées. Les déclarations du Royaume-Uni et de l'Italie comptent les travaux sur des immeubles à l'étranger dans le total des ventes. Une déclaration déjà déposée garde ses cases. Si une déclaration est préparée mais pas déposée, préparez-la de nouveau.
 - Dans les autres pays, **les travaux sur des immeubles à l'étranger** figurent sur une ligne à part, avec leur montant hors TVA. Ils sont taxés là où se trouve l'immeuble et ne figurent dans aucune case de la déclaration. Inscrivez ce montant là où votre administration fiscale le demande ; en cas de doute, demandez à votre conseiller fiscal.
@@ -12066,6 +12068,7 @@ Vous voulez que l’espace soit fermé les jours fériés, sans que personne les
 
 - Des listes de jours fériés sont fournies pour la France et l’Allemagne. Pour les autres pays, activez *Jours fériés* et *Importer les jours fériés* (données ouvertes, connexion nécessaire). Rien n’est créé avant votre confirmation.
 - Une réservation un jour de fermeture est refusée, et le plan montre le jour comme fermé, avec son motif.
+- Un jour déjà fermé reste tel quel : si vous l'ajoutez de nouveau, l'application le dit, et **Ajouter les jours fériés** indique combien de jours ont été créés et combien existaient déjà. Chacun lit les noms des jours fériés dans sa langue.
 - Les mois déjà facturés sont ignorés : ajoutez donc les jours de fermeture avant la clôture du mois.
 
 **Voir aussi :** [Jours de fermeture](help:user.workspace.availability.closure-days) · [Jours fériés](help:user.workspace.availability.public-holidays)

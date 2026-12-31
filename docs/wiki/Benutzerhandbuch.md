@@ -1002,6 +1002,7 @@ Sie brauchen den ganzen Tisch, den ganzen Raum oder die ganze Etage, für eine B
 
 - Ein Mitglied braucht das Recht, ganze Spaces zu buchen; Inhaber und Administratoren haben es. Ohne dieses Recht sagt das Blatt **Sie dürfen keinen ganzen Tisch, kein Büro und keine ganze Etage reservieren.**
 - Ein ganzer Space lässt sich nicht buchen, solange einer seiner Plätze in diesem Zeitraum belegt ist, und kein Platz lässt sich buchen, solange sein Tisch, Raum oder seine Etage als Ganzes gebucht ist.
+- **Einchecken** steht auf dem Blatt, sobald der genannte Zeitraum begonnen hat. Für einen Zeitraum, der noch kommt, gibt es nur **Reservieren**.
 - Verlangt der Inhaber eine Freigabe, sperrt eine Buchung eines ganzen Spaces den Space sofort und wartet auf die Prüfenden; lehnen sie ab, wird sie storniert.
 
 **Siehe auch:** [Wenn eine Buchung auf Bestätigung wartet](#wenn-eine-buchung-auf-bestätigung-wartet) · [Einen Raumcode scannen](#einen-raumcode-scannen)
@@ -5997,7 +5998,7 @@ Sie möchten, dass ein Team für einen Tag eine komplette Etage übernehmen kann
 **Gut zu wissen**
 
 - Die Ebenen-Schaltfläche ist gefüllt, wenn die Etage als Ganzes buchbar ist.
-- Eine ganze Etage, ein ganzes Büro oder einen ganzen Tisch zu buchen, setzt außerdem die Funktion **Tisch-, Büro- & Etagen-Reservierungen** voraus. Jedes Mitglied braucht das Recht, Etagen zu reservieren; Administratoren haben es automatisch. Siehe [Ein Funktionsschalter](#ein-funktionsschalter).
+- Eine ganze Etage, ein ganzes Büro oder einen ganzen Tisch zu buchen, setzt außerdem die Funktion **Tisch-, Büro- & Etagen-Reservierungen** voraus. Jedes Mitglied braucht das Recht, Etagen zu reservieren; Administratoren haben es automatisch. Siehe [Ein Funktionsschalter](#ein-funktionsschalter). Solange die Funktion ausgeschaltet ist, sagt der Schalter das, mit **Einschalten** für alle, die Funktionen einschalten dürfen.
 
 **Siehe auch:** [Eigenschaften von Büro und Tisch](#ein-büro-oder-einen-tisch-benennen-und-mit-einem-preis-versehen)
 
@@ -9962,6 +9963,7 @@ Eine Meldung, die Sie abgegeben haben, bevor die Kasse darin stand, ändert sich
 - **In einer Voranmeldung können Rechnungen fehlen.** Sie nennt jede einzelne, und vor der Abgabe fragt die App nach: siehe [Rechnungen, die in der Voranmeldung fehlen](#rechnungen-die-in-der-voranmeldung-fehlen).
 - Es gibt sie nur beim Regime „umsatzsteuerpflichtig“. Der Hinweis oben sagt, wann die Umsatzsteuer des Zeitraums entsteht.
 - **Der MwSt-Bericht enthält die Kasse wie die Voranmeldung**: eine Zeile für jeden abgeschlossenen Tag einer Kasse, für jeden nicht abgeschlossenen Tag und für jede Korrektur, mit ihrem Steuersatz und der Nummer aus Ihren Büchern. Nicht abgeschlossene Tage und alles, was weder in der Liste noch in der Voranmeldung steht, werden mit ihrem Betrag genannt.
+- **In Spanien und Italien enthalten die Dateien neben der Voranmeldung die Kasse.** Das spanische Buch der ausgestellten Rechnungen und die SII-Meldung haben einen Eintrag für jede fortlaufende Reihe von Belegen eines Tages, einen für einen einzelnen Beleg und einen für jede Korrektur. Das Modelo 347 nennt Kunden und enthält deshalb keinen Verkauf an der Kasse. Italien erhält eine eigene Datei, **Tageseinnahmen der Kasse (CSV)**; das Register der ausgestellten Rechnungen bleibt ohne sie. Was eine Datei nicht enthält, wird vor dem Speichern mit seinem Betrag genannt. Kann die Kasse nicht gelesen werden, wird keine Datei gespeichert: Versuchen Sie es noch einmal.
 - Der Server berechnet die Beträge aus den Rechnungen, den einzeln erfassten Zahlungseingängen und dem Steuerzeitpunkt jeder Rechnung. Jeder Steuersatz wird nach Kategorie aufgeteilt: Regelsatz, Reverse Charge, steuerfrei und Nullsatz bleiben getrennt. Sammelrechnungen bleiben außen vor; ihre Zahlung zählt für die zusammengefassten Rechnungen.
 - **Umsätze ohne MwSt.** stehen in den Voranmeldungen von Deutschland, Frankreich, der Schweiz und Spanien nach ihrer Art getrennt: ins Ausland verkaufte Waren, Leistungen für Kunden im Ausland, Arbeiten an Gebäuden im Ausland, Umsätze, für die der Kunde die MwSt. schuldet, und steuerfreie Umsätze. Die Voranmeldungen des Vereinigten Königreichs und Italiens zählen Arbeiten an Gebäuden im Ausland in der Summe der Umsätze mit. Eine bereits eingereichte Voranmeldung behält ihre Felder. Ist eine Voranmeldung vorbereitet, aber nicht eingereicht, bereiten Sie sie noch einmal vor.
 - In jedem anderen Land stehen **Arbeiten an Gebäuden im Ausland** in einer eigenen Zeile, mit ihrem Betrag ohne MwSt. Sie werden dort besteuert, wo das Gebäude steht, und stehen in keinem Feld der Voranmeldung. Tragen Sie den Betrag dort ein, wo Ihr Finanzamt danach fragt; fragen Sie im Zweifel Ihre Steuerberatung.

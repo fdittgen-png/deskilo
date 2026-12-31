@@ -1002,6 +1002,7 @@ You need the whole table, the whole room or the whole floor, for a meeting or a 
 
 - A member needs the right to book whole spaces; owners and administrators have it. Without it the sheet says **You are not allowed to reserve a whole desk, office or level.**
 - A whole space cannot be booked while one of its places is taken in that period, and no place can be booked while its table, room or level is booked as a whole.
+- **Check in** stands on the sheet once the period it names has begun. For a period still to come there is only **Reserve**.
 - Where the owner asks for approval, a whole-space booking blocks the space at once and waits for the validators; if they reject it, it is cancelled.
 
 **See also:** [When a booking is awaiting confirmation](#when-a-booking-is-awaiting-confirmation) · [Scan a space code](#scan-a-space-code)
@@ -5997,7 +5998,7 @@ You want one team to be able to take a complete floor for a day.
 **Good to know**
 
 - The layers button is filled when the floor is bookable as a whole.
-- Booking a whole floor, office or desk also needs the **Desk, office & level reservations** feature. Each member needs the level-reservation right; administrators have it automatically. See [A feature switch](#a-feature-switch).
+- Booking a whole floor, office or desk also needs the **Desk, office & level reservations** feature. Each member needs the level-reservation right; administrators have it automatically. See [A feature switch](#a-feature-switch). While the feature is off, the switch says so, with **Switch it on** for whoever may switch functions on.
 
 **See also:** [Office and desk properties](#name-an-office-or-a-desk-and-put-a-price-on-it)
 
@@ -9962,6 +9963,7 @@ A return you declared before the till was in it does not change. The page says h
 - **Bills can be missing from a return.** The return names each one, and filing asks you first: see [Bills missing from the VAT return](#bills-missing-from-the-vat-return).
 - It exists only under the VAT-registered regime. The note at the top says when the period's VAT falls due.
 - **The VAT report holds the till as the return does**: one line for each closed day of a till, for each day nobody closed and for each correction, with its rate and the number it has in your books. Days not closed, and what neither the list nor the return holds, are named with their amount.
+- **In Spain and Italy the files beside the return hold the till.** Spain's book of issued invoices and the SII message have one entry for each run of receipts of a day, one for a single receipt and one for each correction. The Modelo 347 names customers, so it holds no sale at the till. Italy gets a file of its own, **Takings of the till by day (CSV)**; its register of issued invoices stays without them. What a file leaves out is named with its amount before you save it. If the till cannot be read, no file is saved: try again.
 - The server computes the figures, from the invoices, the payments recorded one by one and each invoice's tax point. Each rate is split by category: standard, reverse charge, exempt and zero-rated stay apart. Settlements are left out; their payment counts for the invoices they regroup.
 - **Sales without VAT** stand apart by their kind in the returns of Germany, France, Switzerland and Spain: goods sold abroad, services for customers abroad, work on buildings abroad, sales for which the customer owes the VAT, and exempt sales. The returns of the United Kingdom and Italy count work on buildings abroad in their total of sales. A return you have already filed keeps its boxes. If a return is prepared but not filed, prepare it again.
 - In every other country, **work on buildings abroad** stands on a line of its own, with its amount before VAT. It is taxed where the building stands and is in no box of the return. Enter the amount where your tax office asks for it; when in doubt, ask your tax adviser.

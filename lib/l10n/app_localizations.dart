@@ -4444,6 +4444,12 @@ abstract class AppLocalizations {
   /// **'Closure days'**
   String get availabilityClosureDays;
 
+  /// adding a closure day on a day that is one already; the date is written out
+  ///
+  /// In en, this message translates to:
+  /// **'{date} is already a closure day.'**
+  String availabilityClosureExists(String date);
+
   /// Shown as a title in availability sections (workspace).
   ///
   /// In en, this message translates to:
@@ -78108,6 +78114,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 closure day created} other{{count} closure days created}}'**
   String publicHolidaysCreated(int count);
 
+  /// after adding the public holidays: how many closure days were made and how many of the year were there before and are left as they are
+  ///
+  /// In en, this message translates to:
+  /// **'{created, plural, one{1 closure day created.} other{{created} closure days created.}} {left, plural, one{1 was there already and stays as it is.} other{{left} were there already and stay as they are.}}'**
+  String publicHolidaysCreatedAndLeft(int created, int left);
+
+  /// adding the public holidays was refused because somebody made one of the days a closure day meanwhile; the list below is read again
+  ///
+  /// In en, this message translates to:
+  /// **'One of these days has just become a closure day. Look at the list again.'**
+  String get publicHolidaysJustAdded;
+
   /// #1274 this date's month already carries an invoice
   ///
   /// In en, this message translates to:
@@ -127393,6 +127411,24 @@ abstract class AppLocalizations {
   /// **'SII: issued invoices (XML)'**
   String get vatRegisterEsSii;
 
+  /// Button beside an Italian VAT return: saves what the till sold, by day and rate
+  ///
+  /// In en, this message translates to:
+  /// **'Takings of the till by day (CSV)'**
+  String get vatRegisterItCorrispettivi;
+
+  /// Shown when that file would hold nothing
+  ///
+  /// In en, this message translates to:
+  /// **'The till sold nothing in this period.'**
+  String get vatRegisterItCorrispettiviEmpty;
+
+  /// One sentence under that button: what the file is, and that the adviser says whether such a register is still a duty
+  ///
+  /// In en, this message translates to:
+  /// **'The takings of the till for your books, to compare with what the till transmitted. Whether your business still has to keep such a register, your adviser can tell you.'**
+  String get vatRegisterItCorrispettiviNote;
+
   /// #2363 VAT registers (ES, IT): vatRegisterItRegistro
   ///
   /// In en, this message translates to:
@@ -127404,6 +127440,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the NIF of the workspace as its VAT number (nine characters, ES first if you like): the file names it.'**
   String get vatRegisterNif;
+
+  /// Title of the dialog that names, before a register is saved, what of the till it does not hold
+  ///
+  /// In en, this message translates to:
+  /// **'Not in this file'**
+  String get vatRegisterNotInFile;
+
+  /// Shown before a register is saved when the till is switched off and its past sales could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The till is switched off, and it could not be read whether it sold anything in this period. If it did, those sales are missing from this file.'**
+  String get vatRegisterTillOffUnread;
+
+  /// Shown when a register of issued invoices (Spain) or the takings (Italy) cannot be made because the till did not answer
+  ///
+  /// In en, this message translates to:
+  /// **'The file was not saved: the sales at the till could not be read, and without them it would not match the return. Try again.'**
+  String get vatRegisterTillUnread;
 
   /// #878 VAT review / report: vatReportByRate
   ///

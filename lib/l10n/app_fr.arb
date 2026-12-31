@@ -1321,6 +1321,15 @@
   "availabilityApartResource": "non comparé : rien n’est indiqué sur ce qui est proposé",
   "availabilityApartUnit": "non comparé : aucune unité indiquée",
   "availabilityClosureDays": "Jours de fermeture",
+  "availabilityClosureExists": "Le {date} est déjà un jour de fermeture.",
+  "@availabilityClosureExists": {
+    "description": "adding a closure day on a day that is one already; the date is written out",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "availabilityFullDayHours": "Heures facturées comme journée complète",
   "availabilityGranularity15": "Créneaux de 15 minutes",
   "availabilityGranularity30": "Créneaux de 30 minutes",
@@ -25253,6 +25262,22 @@
       }
     }
   },
+  "publicHolidaysCreatedAndLeft": "{created, plural, one{{created} jour de fermeture créé.} other{{created} jours de fermeture créés.}} {left, plural, one{{left} existait déjà et reste tel quel.} other{{left} existaient déjà et restent tels quels.}}",
+  "@publicHolidaysCreatedAndLeft": {
+    "description": "after adding the public holidays: how many closure days were made and how many of the year were there before and are left as they are",
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "publicHolidaysJustAdded": "L’un de ces jours vient de devenir un jour de fermeture. Regardez la liste à nouveau.",
+  "@publicHolidaysJustAdded": {
+    "description": "adding the public holidays was refused because somebody made one of the days a closure day meanwhile; the list below is read again"
+  },
   "publicHolidaysLocked": "Mois facturé — non créé",
   "@publicHolidaysLocked": {
     "description": "#1274 this date's month already carries an invoice"
@@ -41820,6 +41845,9 @@
   "@vatRegisterEsSii": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterEsSii"
   },
+  "vatRegisterItCorrispettivi": "Recettes de la caisse par jour (CSV)",
+  "vatRegisterItCorrispettiviEmpty": "La caisse n’a rien vendu pendant cette période.",
+  "vatRegisterItCorrispettiviNote": "Les recettes de la caisse pour votre comptabilité et pour les comparer avec ce que la caisse a transmis. Votre conseil vous dira si votre entreprise doit encore tenir un tel registre.",
   "vatRegisterItRegistro": "Registre des factures émises (CSV)",
   "@vatRegisterItRegistro": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterItRegistro"
@@ -41828,6 +41856,9 @@
   "@vatRegisterNif": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterNif"
   },
+  "vatRegisterNotInFile": "Absent de ce fichier",
+  "vatRegisterTillOffUnread": "La caisse est désactivée, et il n’a pas été possible de savoir si elle a vendu pendant cette période. Si c’est le cas, ces ventes manquent dans ce fichier.",
+  "vatRegisterTillUnread": "Le fichier n’a pas été enregistré : les ventes à la caisse n’ont pas pu être lues et, sans elles, il ne correspondrait pas à la déclaration. Réessayez.",
   "vatReportByRate": "Totaux par taux",
   "@vatReportByRate": {
     "description": "#878 VAT review / report: vatReportByRate"

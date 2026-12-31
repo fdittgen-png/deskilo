@@ -61,7 +61,7 @@ You want one team to be able to take a complete floor for a day.
 **Good to know**
 
 - The layers button is filled when the floor is bookable as a whole.
-- Booking a whole floor, office or desk also needs the **Desk, office & level reservations** feature. Each member needs the level-reservation right; administrators have it automatically. See [A feature switch](help:user.features.switch).
+- Booking a whole floor, office or desk also needs the **Desk, office & level reservations** feature. Each member needs the level-reservation right; administrators have it automatically. See [A feature switch](help:user.features.switch). While the feature is off, the switch says so, with **Switch it on** for whoever may switch functions on.
 
 **See also:** [Office and desk properties](help:user.space.editor.office)
 

@@ -57,3 +57,6 @@ const String spaceRentalKey = 'spaceRental';
 
 /// The customers a business bills who are no members.
 const String billingCustomersKey = 'billingCustomers';
+
+/// A desk, a room or a floor booked as a whole.
+const String wholePlaceBookingKey = 'levelBooking';

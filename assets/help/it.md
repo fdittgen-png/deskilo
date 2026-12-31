@@ -960,6 +960,7 @@ Ha bisogno dell'intero tavolo, dell'intera sala o dell'intero piano, per una riu
 
 - Un membro ha bisogno del diritto di prenotare spazi interi; i proprietari e gli amministratori ce l'hanno. Senza di esso la scheda indica **Non è autorizzato a prenotare un tavolo, ufficio o piano intero.**
 - Uno spazio intero non può essere prenotato se uno dei suoi posti è occupato in quel periodo, e nessun posto può essere prenotato mentre il suo tavolo, la sua sala o il suo piano sono prenotati per intero.
+- **Check-in** compare sulla scheda quando il periodo indicato è iniziato. Per un periodo che deve ancora venire c'è solo **Prenota**.
 - Dove il proprietario richiede un'approvazione, la prenotazione di uno spazio intero blocca subito lo spazio e attende i convalidatori; se la rifiutano, viene annullata.
 
 **Vedi anche:** [Quando una prenotazione è in attesa di conferma](help:user.reserve.awaiting) · [Scansionare un codice spazio](help:user.reserve.scan)
@@ -5733,7 +5734,7 @@ Vuole che una squadra possa prendere un piano completo per un giorno.
 **Da sapere**
 
 - Il pulsante dei livelli è pieno quando il piano è prenotabile per intero.
-- Prenotare un intero piano, ufficio o scrivania richiede anche la funzionalità **Prenotazioni di tavolo, ufficio e piano**. Ogni membro deve avere il diritto di prenotare un piano; gli amministratori lo hanno automaticamente. Vedi [Un interruttore di funzionalità](help:user.features.switch).
+- Prenotare un intero piano, ufficio o scrivania richiede anche la funzionalità **Prenotazioni di tavolo, ufficio e piano**. Ogni membro deve avere il diritto di prenotare un piano; gli amministratori lo hanno automaticamente. Vedi [Un interruttore di funzionalità](help:user.features.switch). Finché la funzione è disattivata, l'interruttore lo dice, con **Attivare** per chi può attivare le funzioni.
 
 **Vedi anche:** [Proprietà di uffici e scrivanie](help:user.space.editor.office)
 
@@ -9508,6 +9509,7 @@ Una dichiarazione che Lei ha presentato prima che contenesse la cassa non cambia
 - **In una dichiarazione possono mancare fatture.** La dichiarazione le nomina una per una, e prima della presentazione l'app Le chiede conferma: veda [Fatture che mancano nella dichiarazione IVA](help:user.money.vat.left-out).
 - Esiste solo con il regime di soggetto IVA. La nota in alto indica quando l'IVA del periodo diventa esigibile.
 - **Il report IVA contiene la cassa come la dichiarazione**: una riga per ogni giorno chiuso di una cassa, per ogni giorno che nessuno ha chiuso e per ogni correzione, con la sua aliquota e il numero che ha nei Suoi libri. I giorni non chiusi, e ciò che non è né nell’elenco né nella dichiarazione, sono indicati con il loro importo.
+- **In Spagna e in Italia i file accanto alla dichiarazione contengono la cassa.** Il libro spagnolo delle fatture emesse e il messaggio SII hanno una voce per ogni serie continua di scontrini di un giorno, una per uno scontrino singolo e una per ogni correzione. Il Modelo 347 nomina i clienti e quindi non contiene alcuna vendita alla cassa. L’Italia ha un file proprio, **Corrispettivi della cassa per giorno (CSV)**; il registro delle fatture emesse resta senza di essi. Ciò che un file non contiene è indicato con il suo importo prima del salvataggio. Se la cassa non può essere letta, nessun file viene salvato: riprovi.
 - Il server calcola gli importi dalle fatture, dagli incassi registrati uno per uno e dall'esigibilità di ogni fattura. Ogni aliquota è suddivisa per categoria: aliquota ordinaria, inversione contabile, esente e aliquota zero restano separate. Le fatture di raggruppamento sono escluse; il loro pagamento conta per le fatture che raggruppano.
 - **Le vendite senza IVA** sono separate per tipo nelle dichiarazioni di Germania, Francia, Svizzera e Spagna: beni venduti all'estero, servizi per clienti all'estero, lavori su immobili all'estero, vendite per cui il cliente deve l'IVA e vendite esenti. Le dichiarazioni del Regno Unito e dell'Italia contano i lavori su immobili all'estero nel totale delle vendite. Una dichiarazione già presentata mantiene i suoi righi. Se una dichiarazione è preparata ma non presentata, la prepari di nuovo.
 - Negli altri Paesi, **i lavori su immobili all'estero** stanno su una riga a parte, con il loro importo IVA esclusa. Sono tassati dove si trova l'immobile e non sono in nessun rigo della dichiarazione. Indichi l'importo dove il Suo ufficio fiscale lo richiede; in caso di dubbio, chieda al Suo commercialista.
@@ -12066,6 +12068,7 @@ Vuole che lo spazio sia chiuso nei giorni festivi, senza che nessuno li prenoti 
 
 - Esistono elenchi di giorni festivi integrati per la Francia e la Germania. Per gli altri paesi attivi *Giorni festivi* e *Importa i giorni festivi* (dati aperti, serve una connessione). Non viene creato nulla prima che Lei confermi.
 - Una prenotazione in un giorno di chiusura viene rifiutata, e la planimetria mostra il giorno come chiuso con il suo motivo.
+- Un giorno già chiuso resta com'è: se lo aggiunge di nuovo, l'app lo dice, e **Aggiungi i giorni festivi** indica quanti giorni ha creato e quanti c'erano già. Ognuno legge i nomi dei giorni festivi nella propria lingua.
 - I mesi già fatturati vengono saltati, quindi aggiunga i giorni di chiusura prima della chiusura del mese.
 
 **Vedi anche:** [Giorni di chiusura](help:user.workspace.availability.closure-days) · [Giorni festivi](help:user.workspace.availability.public-holidays)

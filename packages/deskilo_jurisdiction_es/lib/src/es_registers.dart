@@ -20,7 +20,8 @@ import 'vat_register_es_sii.dart';
 /// column, a key, a layout): the application's parity goldens change with it.
 /// 1 = the writers as they stood when they left the application.
 /// 5 = a deposit stands in the period its VAT falls due in.
-const String esRegistersImplementationVersion = '5';
+/// 6 = the libro and the SII message hold the receipts of a till.
+const String esRegistersImplementationVersion = '6';
 
 const _xlsx = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
@@ -42,6 +43,10 @@ class EsRegisters extends RegisterContribution {
 
   @override
   String? thresholdKey(String kind) => kind == 'es347' ? 'modelo347' : null;
+
+  /// The 347 names customers by their tax number, and a receipt names nobody.
+  @override
+  bool takesReceipts(String kind) => kind == 'esLibro' || kind == 'esSii';
 
   @override
   bool acceptsActivity(String raw) => isEsActivity(raw);

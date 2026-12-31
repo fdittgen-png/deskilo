@@ -38,7 +38,19 @@ void main() {
       expect(d.capabilityId, startsWith('registers.'));
       expect(ids.add(d.capabilityId), isTrue, reason: 'one add-on per country');
     }
-    expect(ids, {'registers.ES'});
+    expect(ids, {'registers.ES', 'registers.IT'});
+  });
+
+  test('the Italian add-on writes the takings of the till, and nothing of the invoices', () {
+    final it = registersOf('IT')!;
+    expect(it.kinds, {'itCorrispettivi'});
+    expect(it.takesReceipts('itCorrispettivi'), isTrue);
+    expect(it.takesReceipts('itRegistro'), isFalse);
+  });
+
+  test('the receipts of a till stand in the Spanish libro and message, not in the 347', () {
+    final es = registersOf('ES')!;
+    expect([for (final kind in es.kinds) if (es.takesReceipts(kind)) kind], ['esLibro', 'esSii']);
   });
 
   test('the Spanish add-on writes the three registers, and declares the 347 line', () {
@@ -58,7 +70,7 @@ void main() {
   });
 
   test('a country with no add-on writes none, and never another\'s', () {
-    for (final c in ['DE', 'IT', 'FR', '', '  ', 'XX']) {
+    for (final c in ['DE', 'FR', '', '  ', 'XX']) {
       expect(registersOf(c), isNull, reason: c);
     }
   });

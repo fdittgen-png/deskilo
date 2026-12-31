@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/features/function_off_notice.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/inline_banner.dart';
@@ -68,3 +69,8 @@ class SwitchedOffNotice extends ConsumerWidget {
     );
   }
 }
+
+/// The words of a function that is off, for the features that know it by its key only.
+final functionOffNoticeFromWorkspace = functionOffNoticeProvider.overrideWithValue(
+  (key) => SwitchedOffNotice(feature: WorkspaceFeature.values.firstWhere((f) => f.dbKey == key)),
+);

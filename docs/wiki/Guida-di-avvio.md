@@ -564,6 +564,7 @@ Vuole che lo spazio sia chiuso nei giorni festivi, senza che nessuno li prenoti 
 
 - Esistono elenchi di giorni festivi integrati per la Francia e la Germania. Per gli altri paesi attivi *Giorni festivi* e *Importa i giorni festivi* (dati aperti, serve una connessione). Non viene creato nulla prima che Lei confermi.
 - Una prenotazione in un giorno di chiusura viene rifiutata, e la planimetria mostra il giorno come chiuso con il suo motivo.
+- Un giorno già chiuso resta com'è: se lo aggiunge di nuovo, l'app lo dice, e **Aggiungi i giorni festivi** indica quanti giorni ha creato e quanti c'erano già. Ognuno legge i nomi dei giorni festivi nella propria lingua.
 - I mesi già fatturati vengono saltati, quindi aggiunga i giorni di chiusura prima della chiusura del mese.
 
 **Vedi anche:** [Giorni di chiusura](Guida-utente#giorni-di-chiusura) · [Giorni festivi](Guida-utente#giorni-festivi)

@@ -96,6 +96,7 @@ LIPE=it_lipe/ivp/2018/fornituraIvp_2018_v1.xsd
 validate it_lipe.xml "$LIPE"
 validate it_lipe_month.xml "$LIPE"
 validate es_sii.xml es_sii/SuministroLR.xsd
+validate es_sii_till.xml es_sii/SuministroLR.xsd
 # The eCH schemas import each other by URL: the catalog serves the copies.
 export XML_CATALOG_FILES="$fixtures/ch_mwst/catalog.xml"
 validate ch_mwst.xml ch_mwst/eCH-0217-2-0-0.xsd

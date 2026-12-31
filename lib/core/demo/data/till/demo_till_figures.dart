@@ -234,6 +234,46 @@ class DemoTillFigures {
     );
   }
 
+  /// The till from [from] to [to] receipt by receipt, by the server's rule: the sales of a day as runs of consecutive numbers,
+  /// each correction by itself.
+  TillIssued issued(DateTime from, DateTime to) {
+    final runs = <List<DemoTillReceipt>>[];
+    final receipts = [
+      for (final r in _finished)
+        if (_dayOf(r) case final day when !day.isBefore(from) && !day.isAfter(to)) r,
+    ]..sort((a, b) => _dayOf(a) != _dayOf(b) ? _dayOf(a).compareTo(_dayOf(b)) : _countOf(a).compareTo(_countOf(b)));
+    for (final r in receipts) {
+      final before = runs.lastOrNull?.last;
+      final follows = before != null &&
+          before.kind == 'sale' &&
+          r.kind == 'sale' &&
+          _dayOf(before) == _dayOf(r) &&
+          _countOf(before) + 1 == _countOf(r);
+      follows ? runs.last.add(r) : runs.add([r]);
+    }
+    return TillIssued(
+      entries: [
+        for (final run in runs)
+          TillIssuedEntry(
+            day: _dayOf(run.first),
+            number: run.first.number,
+            last: run.last.number,
+            receipts: run.length,
+            currency: _t.currency,
+            reverses: _s.book[run.first.correctsId]?.number ?? '',
+            reversedOn: switch (_s.book[run.first.correctsId]) {
+              final sale? => _dayOf(sale),
+              null => null,
+            },
+            rates: _ratesOf(run),
+          ),
+      ],
+    );
+  }
+
+  /// The count in the number of [r]: its last digits.
+  int _countOf(DemoTillReceipt r) => int.parse(RegExp(r'(\d+)\D*$').firstMatch(r.number)?.group(1) ?? '0');
+
   /// The name of the till [r] was made at; a correction stands at the till of its sale.
   String _tillOf(DemoTillReceipt r) => _drawer?.nameOfTill(r.tillId ?? _s.book[r.correctsId]?.tillId) ?? '';
 
