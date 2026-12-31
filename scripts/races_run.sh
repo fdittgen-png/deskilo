@@ -40,6 +40,7 @@ scripts/concurrency_check.sh
 scripts/hmrc_recovery_race.sh
 scripts/invoice_goods_race.sh
 scripts/invoice_twice_race.sh
+scripts/money_twice_race.sh
 scripts/session_timetable_race.sh
 scripts/session_price_race.sh
 scripts/session_sale_share_race.sh
