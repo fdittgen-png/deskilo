@@ -30,7 +30,7 @@ export const creditFor = (file, { line, plan }) => {
 export const paysBack = ({ file }, the) => !!creditFor(file, the);
 
 /** Shows every invoice and credit note in the list of [app], each in a row of its own, and opens [number]. */
-async function openDocument(app, t, number, filter) {
+export async function openDocument(app, t, number, filter) {
   await openInvoices(app, t);
   await app.idle();
   await app.tap(t('featureInvoicing'), { exact: true, beside: t('invoicingViewCustomers') }); // the menu has an entry of the same name

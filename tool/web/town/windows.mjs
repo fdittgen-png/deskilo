@@ -91,6 +91,8 @@ export class Windows {
       storageState: { cookies: [], origins: [{ origin: this.base, localStorage: known.storage }] },
     });
     await context.addInitScript(([api, anon]) => {
+      // a hidden window never answers the share sheet of the computer; without one the app keeps the file as a download
+      if (navigator.canShare) navigator.canShare = () => false;
       if (location.protocol === 'about:') return; // the empty page has no storage
       localStorage.setItem('flutter.backend_supabase_url', JSON.stringify(api));
       localStorage.setItem('flutter.backend_supabase_key', JSON.stringify(anon));

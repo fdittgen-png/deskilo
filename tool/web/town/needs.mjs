@@ -14,6 +14,7 @@ import { hoursOf } from './hours.mjs';
 import { phaseOf, pieceOf, summedBy } from './projects.mjs';
 import { quoteFor } from './quotes.mjs';
 import { table } from './reader.mjs';
+import { reminderBefore } from './reminders.mjs';
 import { creditFor, creditOf } from './returns.mjs';
 import { closesTill, ticketOf } from './till.mjs';
 import { documentOf, fromStock, invoicedBy, ofNoSupplier } from './trade.mjs';
@@ -80,6 +81,10 @@ const NEEDS = {
   Timesheet: (_, { line }, rows) => rows.filter((row) => row.Action === 'Time entry' && row.Party === line.party && row.Date.slice(0, 7) === line.date.slice(0, 7) && row.Date <= line.date).map((row) => row.ID),
   'Credit note': ({ file }, { line, plan }) => [invoicedBy(file, plan, { detail: creditOf(file, line)?.corrects })?.id].filter(Boolean),
   Refund: ({ file }, the) => [creditFor(file, the) ?? lineOfNote(file, the, 'Credit note')].filter(Boolean),
+  Reminder: ({ file }, { line, plan }) => [invoicedBy(file, plan, line)?.id].filter(Boolean),
+  'Follow-up': ({ file }, { line, plan }, rows) => [invoicedBy(file, plan, line)?.id, reminderBefore(line, rows)].filter(Boolean),
+  Escalation: ({ file }, { line, plan }, rows) => [invoicedBy(file, plan, line)?.id, reminderBefore(line, rows)].filter(Boolean),
+  'Stop reminders': ({ file }, { line, plan }, rows) => [invoicedBy(file, plan, line)?.id, rows.find((row) => row.Action === 'Bank match' && numberIn(row.Detail) === numberIn(line.detail))?.ID].filter(Boolean),
   Inspection: ({ file }, { line }) => [broughtBy(file, line)?.ID].filter(Boolean),
   Transfer: ({ file }, { line }) => [broughtBy(file, line)?.ID].filter(Boolean),
   Pickup: ({ file }, the) => [soldFor(file, the)?.id].filter(Boolean),

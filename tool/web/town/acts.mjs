@@ -23,6 +23,7 @@ import { putOnTab, putsOnTab, takenByTab } from './tabs.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
 import { acceptPhase, assign, beginPhase, compareSheet, compareSum, finish, givesToOne, ofProject, phaseOf, planHours, sheetsHours, sumsHours } from './projects.mjs';
 import { bringBack, comesBack, looksAt, readCondition } from './goodsback.mjs';
+import { chases, remind, stopsReminding } from './reminders.mjs';
 import { bringRefund, comesFromSupplier, matchesNote, matchNote } from './moneyback.mjs';
 import { countGoods, countsGoods, discard, discards, moveGoods, movesGoods } from './shelves.mjs';
 import { bill, documentOf, euros, fromStock, goodsOf, invoice, match, matches, matchSupplier, ofNoSupplier, onStatement, order, paysSupplier, receive, settle } from './trade.mjs';
@@ -92,6 +93,10 @@ export const ACTS = {
   'Supplier bill': [{ can: buys, act: bill }],
   Settlement: [{ can: paysCards, act: bringCards }, { can: onStatement, act: settle }],
   'Bank match': [{ can: paysCards, act: matchCards }, { can: matches, act: match }, { can: paysSupplier, act: matchSupplier }, { can: matchesNote, act: matchNote }],
+  Reminder: [{ can: chases, act: remind }],
+  'Follow-up': [{ can: chases, act: remind }],
+  Escalation: [{ can: chases, act: remind }],
+  'Stop reminders': [{ can: chases, act: stopsReminding }],
   ...CLOSING,
 
   /** The balance at the beginning came with the setup, as the first statement of the bank: the page has to show its amount. */
