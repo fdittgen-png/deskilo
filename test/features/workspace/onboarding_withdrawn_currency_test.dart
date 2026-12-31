@@ -53,7 +53,7 @@ void main() {
       ),
       isFalse,
     );
-    expect(isTemplateRefusal(_withdrawn), isFalse);
+    expect(creationFailureOf(_withdrawn, earlier: false), CreationFailure.nothingMadeAsSaid);
   });
 
   testWidgets(

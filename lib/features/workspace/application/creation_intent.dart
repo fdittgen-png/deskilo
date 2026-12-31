@@ -13,13 +13,16 @@
 //     lost reply or a restart retries the SAME creation;
 //   * after an uncertain failure the payload may not change until the
 //     retry has found out what happened;
-//   * only a refusal the server actually gave about the template offers
-//     the template remedy.
+//   * after an answer that says nothing was made it may, and a start from a
+//     template offers the one without.
 import 'dart:convert';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/data/app_failure_from.dart';
+import '../../../core/failure/app_failure.dart';
 import '../../../core/storage/prefs_stores.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -159,18 +162,62 @@ class CreationIntent {
   }
 }
 
-/// A sent creation whose outcome the device does not know yet, and the
-/// account that sent it. Nothing secret: no password, no token, no key.
+/// What a failed creation says of the business it was to make.
+enum CreationFailure {
+  /// It may stand: no answer came, or none that settles it. Only the same request finds out.
+  open,
+
+  /// Nothing was made.
+  nothingMade,
+
+  /// Nothing was made, and the refusal says in a sentence of its own what is in the way: it stands in the way of a start
+  /// without the template too.
+  nothingMadeAsSaid,
+}
+
+/// The server's sentence while another attempt of the same creation is still at work: it has a code as a refusal has, but
+/// the business may be made in the next moment.
+@visibleForTesting
+const String creationRunningSentence = 'that workspace is already being created';
+
+/// What [error], the answer to a creation, says of the business. A creation is one transaction: a refusal of the server
+/// and a statement it stopped leave nothing behind. [earlier]: an earlier answer to the same request never came. A business
+/// that one made is what the server answers with before it refuses anything, so a refusal speaks for both; a statement it
+/// stopped, and a session it no longer takes, speak only for this attempt.
+CreationFailure creationFailureOf(Object error, {required bool earlier}) {
+  final known = knownRefusalOf(error);
+  if (known == KnownRefusal.currencyWithdrawn ||
+      known == KnownRefusal.serverTakesNoBusiness ||
+      error is BusinessStartProfileChanged) {
+    return CreationFailure.nothingMadeAsSaid;
+  }
+  return switch (appFailureFrom(error)) {
+    Refusal(:final code, :final message)
+        when (code ?? '').isNotEmpty &&
+            message != creationRunningSentence &&
+            !(earlier && known == KnownRefusal.session) =>
+      CreationFailure.nothingMade,
+    TransportFailure(nothingDone: true) when !staysUnknown(error, earlier: earlier) => CreationFailure.nothingMade,
+    _ => CreationFailure.open,
+  };
+}
+
+/// A sent creation that no answer confirmed, and the account that sent it.
+/// Nothing secret: no password, no token, no key.
 class CreationDraft {
   const CreationDraft({
     required this.userId,
     required this.savedAt,
     required this.intent,
+    this.failure = CreationFailure.open,
   });
 
   final String userId;
   final DateTime savedAt;
   final CreationIntent intent;
+
+  /// What the last answer said; open while none came.
+  final CreationFailure failure;
 
   /// Older than this, the draft is dropped rather than resumed: a server
   /// that did create the workspace shows it in the list by then.
@@ -185,6 +232,7 @@ class CreationDraft {
         'userId': userId,
         'savedAt': savedAt.toUtc().toIso8601String(),
         'intent': intent.toJson(),
+        if (failure != CreationFailure.open) 'failure': failure.name,
       });
 
   /// The draft in [raw] if it is [userId]'s and still fresh at [now].
@@ -207,24 +255,14 @@ class CreationDraft {
     final intent = CreationIntent.fromJson(json['intent']);
     if (savedAt == null || intent == null) return null;
     if (now.toUtc().difference(savedAt.toUtc()) > lifetime) return null;
-    return CreationDraft(userId: userId, savedAt: savedAt, intent: intent);
+    // a word of a later version settles nothing here
+    final failure = CreationFailure.values.asNameMap()['${json['failure']}'] ?? CreationFailure.open;
+    return CreationDraft(userId: userId, savedAt: savedAt, intent: intent, failure: failure);
   }
 }
 
-/// Whether [error] is the server refusing the TEMPLATE — the only failure
-/// after which creating without it is a safe remedy. `create_workspace_
-/// once` applies the template in the creation's transaction, so these
-/// refusals roll the whole creation back: nothing was made.
-bool isTemplateRefusal(Object error) {
-  final message = '$error'.toLowerCase();
-  return message.contains('unknown template') ||
-      message.contains('not supported:') ||
-      message.contains('applies a template');
-}
-
 /// #5287 -- whether [error] is the server refusing the currency as withdrawn on the new workspace's day (DKR04,
-/// 1218). Like a template refusal it rolls the whole creation back: nothing was made, and the person picks another
-/// currency in the form they filled.
+/// 1218). Nothing was made, and the person picks another currency in the form they filled.
 bool isCurrencyWithdrawnRefusal(Object error) => knownRefusalOf(error) == KnownRefusal.currencyWithdrawn;
 
 /// Whether [error] is the server taking no new business (DKR05): it filled up, or was closed, since the first step asked.
@@ -282,15 +320,29 @@ class CreationDrafts {
           now: _clock.now(),
         );
 
-  /// Records [intent] as sent. Without an account there is nobody to
-  /// resume it for, so nothing is kept.
-  Future<void> sent(CreationIntent intent) async {
+  /// Sends [intent] with [send]. It is kept before it leaves, and an answer that says nothing was made is kept with it.
+  /// [earlier]: an earlier answer to the same request never came.
+  Future<T> sending<T>(CreationIntent intent, Future<T> Function() send, {required bool earlier}) async {
+    await _keep(intent, CreationFailure.open);
+    try {
+      return await send();
+    } on Object catch (e, st) {
+      // trace-exempt: rethrown with its stack; runGuarded traces it.
+      final failure = creationFailureOf(e, earlier: earlier);
+      if (failure != CreationFailure.open) await _keep(intent, failure);
+      Error.throwWithStackTrace(e, st);
+    }
+  }
+
+  /// Without an account there is nobody to resume it for, so nothing is kept.
+  Future<void> _keep(CreationIntent intent, CreationFailure failure) async {
     final userId = _userId();
     if (userId == null || _onHost()) return;
     await _store.write(CreationDraft(
       userId: userId,
       savedAt: _clock.now(),
       intent: intent,
+      failure: failure,
     ).encode());
   }
 

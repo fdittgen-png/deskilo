@@ -177,7 +177,7 @@ void main() {
   test('DKR05 is read by its code: nothing was made, and it is no refusal of the template or the currency', () {
     expect(isServerFullRefusal(_full), isTrue);
     expect(isCurrencyWithdrawnRefusal(_full), isFalse);
-    expect(isTemplateRefusal(_full), isFalse);
+    expect(creationFailureOf(_full, earlier: false), CreationFailure.nothingMadeAsSaid);
     expect(isServerFullRefusal(const PostgrestException(message: 'this server is full', code: DkCode.dkr01)), isFalse);
   });
 

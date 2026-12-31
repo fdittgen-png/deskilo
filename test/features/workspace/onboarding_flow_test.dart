@@ -4,12 +4,14 @@
 // put, a member with a workspace never sees it.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/shell/shell_bottom_bar.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/workspace/domain/template_outline.dart';
 import 'package:deskilo/features/workspace/domain/template_preview.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_guide_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/onboarding_flow.dart';
@@ -307,7 +309,7 @@ void main() {
         'offers to create without one', (tester) async {
       final repo = await pumpWithoutWorkspace(tester)
         ..createFailure =
-            Exception('not supported: this server has no entity forms');
+            const PostgrestException(message: 'not supported: this server has no entity forms', code: PgCode.raiseException);
       await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
       await confirmWithTinyPlan(tester);
       await tester.tap(find.text('Create workspace'));

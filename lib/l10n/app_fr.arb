@@ -22195,6 +22195,7 @@
   "onboardingKindsUnread": "Les genres d'activité n'ont pas pu être lus.",
   "onboardingMoreKinds": "Nous faisons aussi …",
   "onboardingNoVat": "Vous ne facturez pas la TVA",
+  "onboardingNothingMade": "Rien n’a été créé. Votre saisie est conservée. Vous pouvez la modifier et réessayer.",
   "onboardingOrdersProjects": "Devis, commandes, projets",
   "onboardingPlansLoading": "Chargement des plans…",
   "onboardingRateBecomesUsual": "{rate} devient votre taux habituel.",

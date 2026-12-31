@@ -58185,6 +58185,10 @@
   "@onboardingNoVat": {
     "description": "On the last screen of the creation"
   },
+  "onboardingNothingMade": "Nothing was created. Your entries are kept. You can change them and try again.",
+  "@onboardingNothingMade": {
+    "description": "Said on the last page of making a workspace after the server refused it: nothing exists, and every entry may be changed."
+  },
   "onboardingOrdersProjects": "Quotes, orders, projects",
   "@onboardingOrdersProjects": {
     "description": "Heading over the boxes for quotes, orders and projects"

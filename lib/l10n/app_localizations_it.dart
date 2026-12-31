@@ -43923,6 +43923,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboardingNoVat => 'Non addebita l’IVA';
 
   @override
+  String get onboardingNothingMade =>
+      'Non è stato creato nulla. I dati inseriti sono conservati. Può modificarli e riprovare.';
+
+  @override
   String get onboardingOrdersProjects => 'Preventivi, ordini, progetti';
 
   @override

@@ -66342,6 +66342,12 @@ abstract class AppLocalizations {
   /// **'You charge no VAT'**
   String get onboardingNoVat;
 
+  /// Said on the last page of making a workspace after the server refused it: nothing exists, and every entry may be changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was created. Your entries are kept. You can change them and try again.'**
+  String get onboardingNothingMade;
+
   /// Heading over the boxes for quotes, orders and projects
   ///
   /// In en, this message translates to:

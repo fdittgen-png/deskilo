@@ -43556,6 +43556,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingNoVat => 'You charge no VAT';
 
   @override
+  String get onboardingNothingMade =>
+      'Nothing was created. Your entries are kept. You can change them and try again.';
+
+  @override
   String get onboardingOrdersProjects => 'Quotes, orders, projects';
 
   @override

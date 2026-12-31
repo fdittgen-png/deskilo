@@ -22195,6 +22195,7 @@
   "onboardingKindsUnread": "Die Arten von Unternehmen konnten nicht gelesen werden.",
   "onboardingMoreKinds": "Wir machen auch …",
   "onboardingNoVat": "Sie berechnen keine Umsatzsteuer",
+  "onboardingNothingMade": "Es wurde nichts erstellt. Die Eingaben bleiben erhalten. Sie können sie ändern und es erneut versuchen.",
   "onboardingOrdersProjects": "Angebote, Aufträge, Projekte",
   "onboardingPlansLoading": "Pläne werden geladen…",
   "onboardingRateBecomesUsual": "{rate} wird Ihr üblicher Satz.",

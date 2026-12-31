@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The VAT rate editor against rates kept the way the server keeps them:
-// `set_vat_rates` updates the ids it is given, inserts a row for a rate
-// without an id, and switches off (never deletes) the ids it was not given;
+// `set_vat_rates` updates the ids it is given, takes a rate without an id for
+// the row of the same name, percentage and category that has no end, or
+// inserts one, and switches off (never deletes) the rows it was not given;
 // the read answers every row, switched off or not. The invariant: the
 // editor lists the rates in use, a Save never switches a removed rate back
-// on, and after a Save the editor holds what the server now holds, ids
-// included, so a second Save changes nothing.
+// on, one that is added again is the row it was, and after a Save the editor
+// holds what the server now holds, ids included, so a second Save changes
+// nothing.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -39,9 +41,14 @@ class _ServerRates extends DemoTaxReporting {
       throw StateError('exactly one rate must be the default');
     }
     final rows = {for (final r in _money.vatRates) r.id: r};
+    final named = {for (final r in rates) r.id};
     final kept = <String>{};
     for (final rate in rates) {
-      final id = rate.id.isEmpty ? 'new-${++_money.inserts}' : rate.id;
+      final again = rate.id.isNotEmpty || rate.supersedesId.isNotEmpty || rate.validTo != null
+          ? null
+          : rows.values.where((r) => !named.contains(r.id) && !kept.contains(r.id) && r.validTo == null &&
+              (r.label, r.percent, r.category) == (rate.label, rate.percent, rate.category)).firstOrNull;
+      final id = again?.id ?? (rate.id.isEmpty ? 'new-${++_money.inserts}' : rate.id);
       rows[id] = VatRate(
         id: id,
         label: rate.label,
@@ -179,6 +186,32 @@ void main() {
     expect(money.inserts, 1, reason: 'the second Save names the saved rate');
     expect(money.vatRates.map((r) => r.id), ['new-1']);
     expect(money.vatRates.single.isDefault, isTrue);
+  });
+
+  testWidgets('all rates are removed and the usual ones put back with the button: '
+      'each is the row it was, and one is the default', (tester) async {
+    final money = _Money();
+    await _open(tester, money);
+    final seed = find.byKey(const ValueKey('vat-seed'));
+    await tester.tap(seed);
+    await tester.pumpAndSettle();
+    await _save(tester);
+    final before = {for (final r in money.inUse) r.id: (r.label, r.isDefault)};
+    expect(before.length, greaterThan(1));
+
+    for (final _ in before.keys) {
+      await tester.tap(find.byKey(const ValueKey('vat-rate-remove-0')));
+      await tester.pumpAndSettle();
+    }
+    await _save(tester);
+    expect(money.inUse, isEmpty);
+    await tester.tap(seed);
+    await tester.pumpAndSettle();
+    await _save(tester);
+
+    expect({for (final r in money.inUse) r.id: (r.label, r.isDefault)}, before);
+    expect(money.vatRates, hasLength(before.length), reason: 'each rate stands once');
+    expect(money.vatRates.where((r) => r.isDefault), hasLength(1));
   });
 
   testWidgets('a rate added and saved in this visit can be changed by law at '

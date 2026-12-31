@@ -44032,6 +44032,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onboardingNoVat => 'Vous ne facturez pas la TVA';
 
   @override
+  String get onboardingNothingMade =>
+      'Rien n’a été créé. Votre saisie est conservée. Vous pouvez la modifier et réessayer.';
+
+  @override
   String get onboardingOrdersProjects => 'Devis, commandes, projets';
 
   @override

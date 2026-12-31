@@ -22195,6 +22195,7 @@
   "onboardingKindsUnread": "No se pudieron leer los tipos de negocio.",
   "onboardingMoreKinds": "También hacemos …",
   "onboardingNoVat": "No cobra IVA",
+  "onboardingNothingMade": "No se ha creado nada. Sus datos se conservan. Puede cambiarlos y volver a intentarlo.",
   "onboardingOrdersProjects": "Presupuestos, pedidos, proyectos",
   "onboardingPlansLoading": "Cargando los planos…",
   "onboardingRateBecomesUsual": "{rate} pasa a ser su tipo habitual.",

@@ -43986,6 +43986,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onboardingNoVat => 'Sie berechnen keine Umsatzsteuer';
 
   @override
+  String get onboardingNothingMade =>
+      'Es wurde nichts erstellt. Die Eingaben bleiben erhalten. Sie können sie ändern und es erneut versuchen.';
+
+  @override
   String get onboardingOrdersProjects => 'Angebote, Aufträge, Projekte';
 
   @override
