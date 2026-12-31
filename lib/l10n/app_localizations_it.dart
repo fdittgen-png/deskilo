@@ -57773,6 +57773,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo contatto del fornitore non può essere salvato: controllare nome, ruolo ed e-mail, oppure chiedere al titolare di ripristinare un ruolo ritirato.';
 
   @override
+  String get refusalSupplierCreditNoteClosedPeriod =>
+      'Questa nota di credito ha la data di un periodo contabile chiuso, quindi resta. Solo il proprietario può riaprire il periodo.';
+
+  @override
+  String get refusalSupplierCreditNoteUsed =>
+      'Una parte di questa nota di credito ha già pagato un\'altra fattura, o il fornitore l\'ha rimborsata. Annulli prima questa operazione. Nulla è stato modificato.';
+
+  @override
   String get refusalSupplierCreditUsedUp =>
       'Di questa nota di credito non resta nulla: una fattura o un altro movimento l\'ha utilizzata nel frattempo. Nulla è stato modificato.';
 
@@ -71261,6 +71269,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'billRejected': 'Fattura respinta',
       'holdReleased': 'Fattura bloccata sbloccata',
       'creditApplied': 'Nota di credito applicata',
+      'creditTakenBack': 'Nota di credito annullata',
       'billWithdrawn': 'Documento ritirato a favore della fattura',
       'claimOffset': 'Proprio rimborso compensato',
       'claimPaid': 'Proprio rimborso pagato',
@@ -76367,9 +76376,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteFor => 'Per che cosa è la nota di credito?';
+
+  @override
   String supplierCreditNoteForBill(String reference) {
     return 'Per la fattura $reference';
   }
+
+  @override
+  String get supplierCreditNoteForGoods => 'Merce restituita';
+
+  @override
+  String get supplierCreditNoteForPrice => 'Il prezzo';
 
   @override
   String get supplierCreditNoteHint =>
@@ -76413,6 +76431,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supplierCreditNotePaidBills => 'Fatture pagate';
 
   @override
+  String get supplierCreditNotePriceAmount => 'Importo senza IVA';
+
+  @override
+  String get supplierCreditNotePriceHint => 'Nessuna merce viene restituita';
+
+  @override
   String get supplierCreditNoteQuantity => 'Quantità stornata';
 
   @override
@@ -76426,6 +76450,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supplierCreditNoteSaveApply => 'Salva e applica';
 
   @override
+  String supplierCreditNoteSoldLess(String amount) {
+    return 'La merce venduta o usata nel frattempo è costata $amount in meno.';
+  }
+
+  @override
   String get supplierCreditNoteStateApplied => 'Applicata';
 
   @override
@@ -76435,9 +76464,39 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supplierCreditNoteStateWithdrawn => 'Ritirata';
 
   @override
+  String get supplierCreditNoteStockAtOrder =>
+      'Il valore del magazzino non cambia: la merce è contata al prezzo dell\'ordine.';
+
+  @override
+  String supplierCreditNoteStockLess(String amount) {
+    return 'La merce in magazzino vale $amount in meno.';
+  }
+
+  @override
+  String get supplierCreditNoteStockSame =>
+      'Il valore del magazzino non cambia.';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'Il fornitore Le dovrà $amount';
   }
+
+  @override
+  String get supplierCreditNoteTakeBack => 'Annulla la nota di credito';
+
+  @override
+  String get supplierCreditNoteTakeBackNote =>
+      'La fattura, il magazzino e la contabilità tornano com\'erano prima della nota di credito.';
+
+  @override
+  String get supplierCreditNoteTakeBackReason => 'Perché viene annullata?';
+
+  @override
+  String get supplierCreditNoteTakeBackRefused =>
+      'La nota di credito non è stata annullata. Nulla è stato modificato.';
+
+  @override
+  String get supplierCreditNoteTakenBack => 'Nota di credito annullata';
 
   @override
   String get supplierCreditNoteTitle => 'Nota di credito di un fornitore';

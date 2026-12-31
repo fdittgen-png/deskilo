@@ -31,5 +31,21 @@
   "supplierCreditNoteStateApplied": "Imputé",
   "supplierCreditNoteStateWaiting": "Pas encore imputé",
   "supplierCreditNoteStateWithdrawn": "Retiré",
-  "supplierCreditNoteOpenDraft": "Ouvrir le brouillon de l'avoir"
+  "supplierCreditNoteOpenDraft": "Ouvrir le brouillon de l'avoir",
+  "supplierCreditNoteFor": "Pour quoi est cet avoir ?",
+  "supplierCreditNoteForGoods": "Des articles retournés",
+  "supplierCreditNoteForPrice": "Le prix",
+  "supplierCreditNotePriceAmount": "Montant hors TVA",
+  "supplierCreditNotePriceHint": "Aucun article n'est retourné",
+  "supplierCreditNoteStockLess": "Les articles en stock valent {amount} de moins.",
+  "supplierCreditNoteSoldLess": "Les articles vendus ou utilisés depuis ont coûté {amount} de moins.",
+  "supplierCreditNoteStockAtOrder": "La valeur du stock ne change pas : les articles y sont comptés au prix de la commande.",
+  "supplierCreditNoteStockSame": "La valeur du stock ne change pas.",
+  "supplierCreditNoteTakeBack": "Annuler cet avoir",
+  "supplierCreditNoteTakeBackNote": "La facture, le stock et les comptes reviennent à ce qu'ils étaient avant l'avoir.",
+  "supplierCreditNoteTakeBackReason": "Pourquoi l'annule-t-on ?",
+  "supplierCreditNoteTakeBackRefused": "L'avoir n'a pas été annulé. Rien n'a été modifié.",
+  "supplierCreditNoteTakenBack": "Avoir annulé",
+  "refusalSupplierCreditNoteUsed": "Une partie de cet avoir a déjà réglé une autre facture, ou le fournisseur l'a remboursée. Annulez d'abord cette opération. Rien n'a été modifié.",
+  "refusalSupplierCreditNoteClosedPeriod": "Cet avoir est daté d'une période comptable clôturée : il reste donc en place. Seul le propriétaire peut rouvrir la période."
 }

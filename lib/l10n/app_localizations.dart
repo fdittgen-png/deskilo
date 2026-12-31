@@ -86593,6 +86593,18 @@ abstract class AppLocalizations {
   /// **'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.'**
   String get refusalSupplierContact;
 
+  /// Refuses to take back a credit note dated in a closed period.
+  ///
+  /// In en, this message translates to:
+  /// **'This credit note is dated in a closed period of the books, so it stays. Only the owner can reopen the period.'**
+  String get refusalSupplierCreditNoteClosedPeriod;
+
+  /// Refuses to take back a credit note of which something was used.
+  ///
+  /// In en, this message translates to:
+  /// **'A part of this credit note already paid another bill, or the supplier paid it back. Undo that first. Nothing was changed.'**
+  String get refusalSupplierCreditNoteUsed;
+
   /// Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left.
   ///
   /// In en, this message translates to:
@@ -107130,7 +107142,7 @@ abstract class AppLocalizations {
   /// What was decided alone
   ///
   /// In en, this message translates to:
-  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} billWithdrawn{Bill withdrawn for the invoice} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}'**
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} creditTakenBack{Credit note taken back} billWithdrawn{Bill withdrawn for the invoice} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}'**
   String soleDecisionWhat(String what);
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.
@@ -114787,11 +114799,29 @@ abstract class AppLocalizations {
   /// **'This is before the date of the bill, {date}.'**
   String supplierCreditNoteDateBefore(String date);
 
+  /// Over the choice on one line of a credit note between goods and price.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the credit for?'**
+  String get supplierCreditNoteFor;
+
   /// The bill a credit note corrects.
   ///
   /// In en, this message translates to:
   /// **'For bill {reference}'**
   String supplierCreditNoteForBill(String reference);
+
+  /// Choice on one line of a credit note: a quantity goes back to the supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods that go back'**
+  String get supplierCreditNoteForGoods;
+
+  /// Choice on one line of a credit note: the supplier lowers the price and the goods stay.
+  ///
+  /// In en, this message translates to:
+  /// **'The price'**
+  String get supplierCreditNoteForPrice;
 
   /// Under the entry of a supplier's credit note in Add purchase.
   ///
@@ -114865,6 +114895,18 @@ abstract class AppLocalizations {
   /// **'Paid bills'**
   String get supplierCreditNotePaidBills;
 
+  /// Field of one line of a credit note for the price.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount before VAT'**
+  String get supplierCreditNotePriceAmount;
+
+  /// Under the amount field of a credit for the price, and on its line on the page of the credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'No goods go back'**
+  String get supplierCreditNotePriceHint;
+
   /// Field of one line of a credit note.
   ///
   /// In en, this message translates to:
@@ -114889,6 +114931,12 @@ abstract class AppLocalizations {
   /// **'Save and apply'**
   String get supplierCreditNoteSaveApply;
 
+  /// On an applied credit note for the price: its part for the goods that left the stock; the amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods sold or used since cost {amount} less.'**
+  String supplierCreditNoteSoldLess(String amount);
+
   /// State of a credit note listed on its bill: set against it.
   ///
   /// In en, this message translates to:
@@ -114907,11 +114955,59 @@ abstract class AppLocalizations {
   /// **'Withdrawn'**
   String get supplierCreditNoteStateWithdrawn;
 
+  /// On an applied credit note that only takes back what the bill charged above the order.
+  ///
+  /// In en, this message translates to:
+  /// **'The value of the stock stays: the goods are counted at the price of the order.'**
+  String get supplierCreditNoteStockAtOrder;
+
+  /// On an applied credit note for the price: what the goods still there lost in value, before VAT; the amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods in stock are worth {amount} less.'**
+  String supplierCreditNoteStockLess(String amount);
+
+  /// On an applied credit note for the price whose goods were not put into stock.
+  ///
+  /// In en, this message translates to:
+  /// **'The value of the stock does not change.'**
+  String get supplierCreditNoteStockSame;
+
   /// Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.
   ///
   /// In en, this message translates to:
   /// **'The supplier then owes you {amount}'**
   String supplierCreditNoteSupplierOwes(String amount);
+
+  /// Button on an applied credit note, and title of its dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the credit note back'**
+  String get supplierCreditNoteTakeBack;
+
+  /// In the dialog that takes a credit note back.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill, the stock and the books go back to what they were before the credit note.'**
+  String get supplierCreditNoteTakeBackNote;
+
+  /// Field of the dialog that takes a credit note back.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is it taken back?'**
+  String get supplierCreditNoteTakeBackReason;
+
+  /// The server refused to take a credit note back.
+  ///
+  /// In en, this message translates to:
+  /// **'The credit note was not taken back. Nothing was changed.'**
+  String get supplierCreditNoteTakeBackRefused;
+
+  /// Said once a credit note was taken back.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note taken back'**
+  String get supplierCreditNoteTakenBack;
 
   /// Title of the form that records a supplier's credit note, and its entry in Add purchase.
   ///

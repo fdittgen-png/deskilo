@@ -57678,6 +57678,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se puede guardar este contacto de proveedor: compruebe su nombre, su rol y su correo electrónico, o pida al propietario que recupere un rol retirado.';
 
   @override
+  String get refusalSupplierCreditNoteClosedPeriod =>
+      'Este abono tiene fecha de un periodo contable cerrado, por lo que se mantiene. Solo el propietario puede reabrir el periodo.';
+
+  @override
+  String get refusalSupplierCreditNoteUsed =>
+      'Una parte de este abono ya pagó otra factura, o el proveedor la devolvió. Deshaga eso primero. No se cambió nada.';
+
+  @override
   String get refusalSupplierCreditUsedUp =>
       'No queda nada de este abono: una factura u otro movimiento lo ha utilizado entretanto. No se cambió nada.';
 
@@ -71159,6 +71167,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'billRejected': 'Factura rechazada',
       'holdReleased': 'Factura retenida liberada',
       'creditApplied': 'Nota de crédito aplicada',
+      'creditTakenBack': 'Nota de crédito anulada',
       'billWithdrawn': 'Documento retirado en favor de la factura',
       'claimOffset': 'Reembolso propio compensado',
       'claimPaid': 'Reembolso propio pagado',
@@ -76264,9 +76273,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteFor => '¿Por qué es el abono?';
+
+  @override
   String supplierCreditNoteForBill(String reference) {
     return 'Para la factura $reference';
   }
+
+  @override
+  String get supplierCreditNoteForGoods => 'Artículos que se devuelven';
+
+  @override
+  String get supplierCreditNoteForPrice => 'El precio';
 
   @override
   String get supplierCreditNoteHint =>
@@ -76309,6 +76327,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supplierCreditNotePaidBills => 'Facturas pagadas';
 
   @override
+  String get supplierCreditNotePriceAmount => 'Importe sin IVA';
+
+  @override
+  String get supplierCreditNotePriceHint => 'No se devuelve ningún artículo';
+
+  @override
   String get supplierCreditNoteQuantity => 'Cantidad devuelta';
 
   @override
@@ -76322,6 +76346,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supplierCreditNoteSaveApply => 'Guardar y aplicar';
 
   @override
+  String supplierCreditNoteSoldLess(String amount) {
+    return 'Los artículos vendidos o usados desde entonces costaron $amount menos.';
+  }
+
+  @override
   String get supplierCreditNoteStateApplied => 'Aplicado';
 
   @override
@@ -76331,9 +76360,38 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supplierCreditNoteStateWithdrawn => 'Retirado';
 
   @override
+  String get supplierCreditNoteStockAtOrder =>
+      'El valor del stock no cambia: los artículos se cuentan al precio del pedido.';
+
+  @override
+  String supplierCreditNoteStockLess(String amount) {
+    return 'Los artículos en stock valen $amount menos.';
+  }
+
+  @override
+  String get supplierCreditNoteStockSame => 'El valor del stock no cambia.';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'El proveedor le deberá $amount';
   }
+
+  @override
+  String get supplierCreditNoteTakeBack => 'Anular el abono';
+
+  @override
+  String get supplierCreditNoteTakeBackNote =>
+      'La factura, el stock y la contabilidad vuelven a como estaban antes del abono.';
+
+  @override
+  String get supplierCreditNoteTakeBackReason => '¿Por qué se anula?';
+
+  @override
+  String get supplierCreditNoteTakeBackRefused =>
+      'El abono no se anuló. No se cambió nada.';
+
+  @override
+  String get supplierCreditNoteTakenBack => 'Abono anulado';
 
   @override
   String get supplierCreditNoteTitle => 'Abono de un proveedor';

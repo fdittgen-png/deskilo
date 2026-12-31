@@ -57929,6 +57929,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce contact de fournisseur ne peut pas être enregistré : vérifiez son nom, son rôle et son e-mail, ou demandez au propriétaire de rétablir un rôle retiré.';
 
   @override
+  String get refusalSupplierCreditNoteClosedPeriod =>
+      'Cet avoir est daté d\'une période comptable clôturée : il reste donc en place. Seul le propriétaire peut rouvrir la période.';
+
+  @override
+  String get refusalSupplierCreditNoteUsed =>
+      'Une partie de cet avoir a déjà réglé une autre facture, ou le fournisseur l\'a remboursée. Annulez d\'abord cette opération. Rien n\'a été modifié.';
+
+  @override
   String get refusalSupplierCreditUsedUp =>
       'Il ne reste rien de cet avoir : une facture ou un autre mouvement l\'a utilisé entre-temps. Rien n\'a été modifié.';
 
@@ -71487,6 +71495,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'billRejected': 'Facture refusée',
       'holdReleased': 'Facture débloquée',
       'creditApplied': 'Avoir appliqué',
+      'creditTakenBack': 'Avoir annulé',
       'billWithdrawn': 'Pièce retirée au profit de la facture',
       'claimOffset': 'Propre remboursement compensé',
       'claimPaid': 'Propre remboursement payé',
@@ -76603,9 +76612,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteFor => 'Pour quoi est cet avoir ?';
+
+  @override
   String supplierCreditNoteForBill(String reference) {
     return 'Pour la facture $reference';
   }
+
+  @override
+  String get supplierCreditNoteForGoods => 'Des articles retournés';
+
+  @override
+  String get supplierCreditNoteForPrice => 'Le prix';
 
   @override
   String get supplierCreditNoteHint =>
@@ -76648,6 +76666,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supplierCreditNotePaidBills => 'Factures payées';
 
   @override
+  String get supplierCreditNotePriceAmount => 'Montant hors TVA';
+
+  @override
+  String get supplierCreditNotePriceHint => 'Aucun article n\'est retourné';
+
+  @override
   String get supplierCreditNoteQuantity => 'Quantité reprise';
 
   @override
@@ -76661,6 +76685,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supplierCreditNoteSaveApply => 'Enregistrer et imputer';
 
   @override
+  String supplierCreditNoteSoldLess(String amount) {
+    return 'Les articles vendus ou utilisés depuis ont coûté $amount de moins.';
+  }
+
+  @override
   String get supplierCreditNoteStateApplied => 'Imputé';
 
   @override
@@ -76670,9 +76699,38 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supplierCreditNoteStateWithdrawn => 'Retiré';
 
   @override
+  String get supplierCreditNoteStockAtOrder =>
+      'La valeur du stock ne change pas : les articles y sont comptés au prix de la commande.';
+
+  @override
+  String supplierCreditNoteStockLess(String amount) {
+    return 'Les articles en stock valent $amount de moins.';
+  }
+
+  @override
+  String get supplierCreditNoteStockSame => 'La valeur du stock ne change pas.';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'Le fournisseur vous devra $amount';
   }
+
+  @override
+  String get supplierCreditNoteTakeBack => 'Annuler cet avoir';
+
+  @override
+  String get supplierCreditNoteTakeBackNote =>
+      'La facture, le stock et les comptes reviennent à ce qu\'ils étaient avant l\'avoir.';
+
+  @override
+  String get supplierCreditNoteTakeBackReason => 'Pourquoi l\'annule-t-on ?';
+
+  @override
+  String get supplierCreditNoteTakeBackRefused =>
+      'L\'avoir n\'a pas été annulé. Rien n\'a été modifié.';
+
+  @override
+  String get supplierCreditNoteTakenBack => 'Avoir annulé';
 
   @override
   String get supplierCreditNoteTitle => 'Avoir d\'un fournisseur';
