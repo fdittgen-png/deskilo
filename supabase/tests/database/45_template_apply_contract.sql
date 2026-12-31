@@ -373,11 +373,7 @@ select is(
   'change',
   'the refused template WOULD change the guard''s booking rules');
 
--- KNOWN DEFECT: the preview shows the number series as an ordinary change,
--- then the apply refuses it. The owner learns of the conflict only by
--- pressing Apply. Marked TODO so the suite stays green until it is fixed;
--- when it passes, remove the todo().
-select todo('#1338: the preview does not flag a number-series change the apply will refuse', 1);
+-- The preview says beforehand that the apply will refuse the number series.
 select is(
   (select g.value->>'state' from jsonb_array_elements(public.preview_workspace_template(
      current_setting('deskilo.ct.guard')::uuid, current_setting('deskilo.ct.unsafe')::uuid)->'groups') g

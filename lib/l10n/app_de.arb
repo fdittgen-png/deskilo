@@ -1173,6 +1173,8 @@
   "@attentionReconnectAccounting": {
     "description": "What needs you: the line for accounting connections that need signing in again"
   },
+  "attentionRefusedEndedMembership": "{count, plural, one{{server} hat die Nachricht abgelehnt, dass eine Mitgliedschaft hier beendet ist, und sie wird nicht erneut gesendet. Bitten Sie den Betreiber, sie dort zu beenden, und vermerken Sie es dann als geklärt.} other{{server} hat die Nachrichten abgelehnt, dass {count} Mitgliedschaften hier beendet sind, und sie werden nicht erneut gesendet. Bitten Sie den Betreiber, sie dort zu beenden, und vermerken Sie es dann als geklärt.}}",
+  "attentionRefusedMembership": "{count, plural, one{{server} hat eine Mitgliedschaft von diesem Server abgelehnt. Sie wird alle paar Minuten von selbst erneut gesendet. Fragen Sie den Betreiber dort nach dem Grund.} other{{server} hat {count} Mitgliedschaften von diesem Server abgelehnt. Sie werden alle paar Minuten von selbst erneut gesendet. Fragen Sie den Betreiber dort nach dem Grund.}}",
   "attentionRefusedStatus": "{count, plural, one{{server} hat eine Nachricht über den Stand eines Kontos abgelehnt. Fragen Sie den Betreiber nach dem Grund und senden Sie sie noch einmal.} other{{server} hat {count} Nachrichten über den Stand von Konten abgelehnt. Fragen Sie den Betreiber nach dem Grund und senden Sie sie noch einmal.}}",
   "attentionRefusedStatusLate": "{count, plural, one{{server} hat eine Nachricht über den Stand eines Kontos abgelehnt, und sie kann nicht mehr gesendet werden. Sagen Sie es dem Betreiber und vermerken Sie es dann als geklärt.} other{{server} hat {count} Nachrichten über den Stand von Konten abgelehnt, und sie können nicht mehr gesendet werden. Sagen Sie es dem Betreiber und vermerken Sie es dann als geklärt.}}",
   "attentionRejectedEInvoices": "{count, plural, one{1 abgelehnte E-Rechnung korrigieren} other{{count} abgelehnte E-Rechnungen korrigieren}}",
@@ -1211,11 +1213,15 @@
   "attentionStoppedInvoice": "Nicht bekannt, ob Rechnung {number} ({amount}) versendet wurde. Fragen Sie den Kunden und geben Sie an, ob sie ankam.",
   "attentionStoppedNotice": "{count, plural, one{1 Person weiß vielleicht nicht, was sich bei einem Kurs geändert hat. Sagen Sie es ihr selbst.} other{{count} Personen wissen vielleicht nicht, was sich bei einem Kurs geändert hat. Sagen Sie es ihnen selbst.}}",
   "attentionStoppedOrder": "Nicht bekannt, ob Bestellung {number} versendet wurde. Fragen Sie den Lieferanten und geben Sie an, ob sie ankam.",
+  "attentionStoppedPassNotice": "{count, plural, one{1 Person weiß vielleicht nicht, dass ihre Karte bald endet. Sagen Sie es ihr selbst.} other{{count} Personen wissen vielleicht nicht, dass ihre Karte bald endet. Sagen Sie es ihnen selbst.}}",
   "attentionStoppedReminder": "Nicht bekannt, ob die Mahnung zu Rechnung {number} ({amount}) versendet wurde. Fragen Sie den Kunden und geben Sie an, ob sie ankam.",
+  "attentionStoppedRoomNotice": "{count, plural, one{1 Person weiß vielleicht nicht, dass ein Raum für sie reserviert oder verlegt wurde. Sagen Sie es ihr selbst.} other{{count} Personen wissen vielleicht nicht, dass ein Raum für sie reserviert oder verlegt wurde. Sagen Sie es ihnen selbst.}}",
   "attentionStoppedSignature": "Der Verkauf über {amount} ist nicht signiert und kann noch nicht abgeschlossen werden. Nehmen Sie die Zahlung an der Kasse noch einmal auf.",
   "attentionStoppedSignatureLeft": "Ein nicht abgeschlossener Verkauf über {amount} ist beim Signaturdienst noch offen. Der nächste Kassenabschluss versucht es wieder.",
-  "attentionStoppedTransfer": "Beleg {number} ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.",
-  "attentionStoppedTransfers": "{count, plural, one{1 Beleg ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.} other{{count} Belege sind nicht in der Buchhaltung angekommen, dort fehlen sie. Übertragen Sie sie noch einmal.}}",
+  "attentionStoppedTransfer": "Beleg {number} aus {year} ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.",
+  "attentionStoppedTransfers": "{count, plural, one{1 Beleg aus {year} ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.} other{{count} Belege aus {year} sind nicht in der Buchhaltung angekommen, dort fehlen sie. Übertragen Sie sie noch einmal.}}",
+  "attentionStoppedUnclear": "Es ist nicht sicher, ob Beleg {number} aus {year} richtig in der Buchhaltung steht. Übertragen Sie ihn noch einmal: Dabei wird zuerst dort nachgesehen und nichts doppelt angelegt.",
+  "attentionStoppedUnclears": "{count, plural, one{Es ist nicht sicher, ob 1 Beleg aus {year} richtig in der Buchhaltung steht. Übertragen Sie ihn noch einmal: Dabei wird zuerst dort nachgesehen und nichts doppelt angelegt.} other{Es ist nicht sicher, ob {count} Belege aus {year} richtig in der Buchhaltung stehen. Übertragen Sie sie noch einmal: Dabei wird zuerst dort nachgesehen und nichts doppelt angelegt.}}",
   "attentionSummary": "{count, plural, one{1 Sache wartet auf Sie} other{{count} Sachen warten auf Sie}}",
   "attentionSummaryUnread": "{count, plural, one{1 Teil konnte nicht gelesen werden, es kann also etwas fehlen} other{{count} Teile konnten nicht gelesen werden, es kann also etwas fehlen}}",
   "attentionTakeOfferedPlaces": "{count, plural, one{{count} angebotenen Kursplatz annehmen, bevor das Angebot endet} other{{count} angebotene Kursplätze annehmen, bevor die Angebote enden}}",
@@ -1237,6 +1243,7 @@
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
   "attentionUnreadStopped": "{part, select, cardPayments{Die Kartenzahlungen ohne Antwort konnten nicht gelesen werden} tillSignatures{Die Signaturen der Verkäufe konnten nicht gelesen werden} invoiceMails{Die versendeten Rechnungen und Mahnungen konnten nicht gelesen werden} orderMails{Die versendeten Bestellungen konnten nicht gelesen werden} classNotices{Die Nachrichten zu den Kursen konnten nicht gelesen werden} accountingTransfers{Die Übertragungen in die Buchhaltung konnten nicht gelesen werden} other{Die Nachrichten an verbundene Server konnten nicht gelesen werden}}",
+  "attentionUnreadUntold": "{part, select, accountingUnclear{Die Übertragungen ohne klares Ergebnis konnten nicht gelesen werden} passNotices{Die Hinweise zu den Karten konnten nicht gelesen werden} other{Die Hinweise zu den Räumen konnten nicht gelesen werden}}",
   "attentionUnreadWork": "{part, select, stockLow{Die nachzubestellenden Artikel konnten nicht gelesen werden} stockCounts{Die zu genehmigenden Zählungen konnten nicht gelesen werden} stockCountTasks{Die fälligen Stichtagszählungen konnten nicht gelesen werden} stockTransfers{Die Umlagerungen unterwegs konnten nicht gelesen werden} rightsRequests{Die Anfragen zu personenbezogenen Daten konnten nicht gelesen werden} linkRequests{Die Verknüpfungsanfragen konnten nicht gelesen werden} assistantAccess{Ihr Assistentenzugang konnte nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
   "@attentionUnreadWork": {
     "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
@@ -6584,6 +6591,8 @@
   "configurationLeftFeature": "Dieses Unternehmen nutzt nicht, wozu das gehört, deshalb ist es nicht angekommen:",
   "configurationLeftKeptHere": "Das hat dieses Unternehmen selbst angegeben, und es behält es:",
   "configurationLeftNotCarried": "Eine Konfiguration trägt das nicht, deshalb bleibt es, wie es ist:",
+  "configurationLeftNumberDate": "Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine könnte also doppelt vorkommen. Geben Sie diesen Serien hier zuerst ein anderes Präfix; bis dahin wird nichts übernommen:",
+  "configurationLeftNumberPair": "In der Konfiguration beginnen diese Nummern öfter neu, als sie ihr Datum zeigen, eine könnte also doppelt vorkommen. Es wird nichts übernommen:",
   "configurationLeftOther": "Das ist nicht angekommen.",
   "configurationLeftPermission": "Das dürfen Sie nicht ändern, deshalb bleibt es, wie es ist:",
   "configurationLeftPrice": "Die Konfiguration nennt keinen Preis; geben Sie hier einen an:",
@@ -6603,6 +6612,8 @@
   "configurationRowChangedHere": "{part}: „{name}“ wurde hier geändert. Das bleibt, wie es ist: {fields}.",
   "configurationRowClash": "{part}: „{name}“ bleibt, wie es ist. Dieses Unternehmen hat etwas Eigenes mit diesem Namen.",
   "configurationRowKeptHere": "{part}: Was dieses Unternehmen selbst angegeben hat, bleibt, wie es ist.",
+  "configurationRowNumberDate": "{part}, {name}: Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine Nummer könnte also doppelt vorkommen. Geben Sie dieser Serie hier zuerst ein anderes Präfix; bis dahin wird diese Gruppe nicht angewendet.",
+  "configurationRowNumberPair": "{part}, {name}: In der Konfiguration beginnen die Nummern öfter neu, als sie ihr Datum zeigen, eine Nummer könnte also doppelt vorkommen. Diese Gruppe wird nicht angewendet.",
   "configurationRowOther": "{part}: „{name}“ bitte ansehen.",
   "configurationStillToDo": "Hier noch zu tun",
   "configureWorkspaceTitle": "Bereich konfigurieren",
@@ -22084,6 +22095,7 @@
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
   },
+  "numberSequenceLonger": "Ab {number} haben die Nummern eine Stelle mehr.",
   "numberSequenceNext": "Nächste Nummer",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
@@ -33645,6 +33657,9 @@
   "@settingsWorkspaceTitle": {
     "description": "#2484 settings: Title of the workspace settings editor section."
   },
+  "settledEndedMembershipsLine": "{server}: {count, plural, one{eine beendete Mitgliedschaft} other{{count} beendete Mitgliedschaften}}",
+  "settledMembershipsLine": "{server}: {count, plural, one{eine Mitgliedschaft} other{{count} Mitgliedschaften}}",
+  "settledMembershipsMeaning": "Das hält fest, dass Sie es mit dem Betreiber von {server} geklärt haben. Die Zeile verschwindet. Die Mitgliedschaften werden weiterhin von selbst gesendet.",
   "settledStatusesBefore": "Das war schon geklärt. Die erste Notiz bleibt.",
   "settledStatusesDone": "Als geklärt festgehalten.",
   "settledStatusesLine": "{server}: {count, plural, one{eine Nachricht} other{{count} Nachrichten}}",

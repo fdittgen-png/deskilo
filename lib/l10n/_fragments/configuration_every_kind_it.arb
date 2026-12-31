@@ -25,5 +25,9 @@
   "configurationNamesAPerson": "{part}, {field}: un testo nomina una persona o contiene un indirizzo, un numero o un conto. Lo tolga lì, poi salvi di nuovo.",
   "configurationNamesAPersonHere": "{field}: questo testo nomina una persona o contiene un indirizzo, un numero o un conto. Lo tolga qui sopra, poi salvi di nuovo.",
   "localSlotClassTeacher": "Chi insegna: {names}",
-  "localSlotPrices": "I suoi prezzi, se non conta in {currency}: {names}"
+  "localSlotPrices": "I suoi prezzi, se non conta in {currency}: {names}",
+  "configurationRowNumberDate": "{part}, {name}: i numeri emessi qui mostrano più parti della data rispetto alla configurazione, quindi un numero potrebbe ripetersi. Dia prima qui un altro prefisso a questa serie; fino ad allora questo gruppo non viene applicato.",
+  "configurationRowNumberPair": "{part}, {name}: nella configurazione i numeri ricominciano più spesso di quanto mostrino la data, quindi un numero potrebbe ripetersi. Questo gruppo non viene applicato.",
+  "configurationLeftNumberDate": "I numeri emessi qui mostrano più parti della data rispetto alla configurazione, quindi uno potrebbe ripetersi. Dia prima qui un altro prefisso a queste serie; fino ad allora non viene ripreso nulla:",
+  "configurationLeftNumberPair": "Nella configurazione questi numeri ricominciano più spesso di quanto mostrino la data, quindi uno potrebbe ripetersi. Non viene ripreso nulla:"
 }

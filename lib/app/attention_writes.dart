@@ -222,5 +222,25 @@ const attentionWrites = <String, Set<String>>{
   'accountingTransfers': {
     'accounting-connect', 'accounting_deliveries', 'record_accounting_delivery', 'record_file_deliveries_v1',
   },
-  'refusedStatuses': {'identity_status_outbox', 'instance_refused_statuses_again_v1', 'instance_refused_statuses_settle_v1'},
+  'accountingUnclear': {
+    'accounting-connect', 'accounting_deliveries', 'record_accounting_delivery', 'record_file_deliveries_v1',
+  },
+  // a pass renewed, given, used up or taken back
+  'passNotices': {
+    'appointment_book_for_client_v1', 'book_appointment_once', 'book_session_once', 'cancel_session_booking',
+    'class_buy_cancel_v1', 'class_buy_v1', 'class_reserve_v1', 'class_withdraw_v1', 'counter_hanging_receipts_v1',
+    'counter_receipt_end_v1', 'counter_tender_request_v1', 'reschedule_appointment_once', 'session_book_for_client_v1',
+    'session_cancel_for_business_v1', 'session_change_set_publish', 'session_course_book_v1', 'session_course_cancel_v1',
+    'session_entitlement_freeze_v1', 'session_entitlement_give_back_v1', 'session_entitlement_grant_v1',
+    'session_entitlement_sell_v1', 'session_entitlements', 'session_entry_save', 'session_first_class_v1',
+    'session_join_request_decide_v1', 'session_move_booking_v1', 'session_notice_deliveries', 'session_place_settle_v1',
+    'session_subscription_change_v1', 'session_subscription_open_v1', 'session_subscriptions_bill_due', 'session_walk_in_v1',
+    'session_withdrawal_settle_v1', 'workspace_day_run_v1',
+  },
+  // a room moved again or cancelled
+  'roomNotices': {
+    'cancel_session_room_reservation_v1', 'move_session_room_reservation_v1', 'reserve_session_room_once',
+    'session_notice_deliveries', 'session_room_reservations', 'workspace_day_run_v1',
+  },
+  'refusedStatuses': {'identity_status_outbox', 'membership_fact_state', 'instance_refused_statuses_again_v1', 'instance_refused_statuses_settle_v1'},
 };

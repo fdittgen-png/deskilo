@@ -36,7 +36,10 @@ const _records = {
   'orderMails': ['purchase_order_sends'],
   'classNotices': ['session_notice_deliveries'],
   'accountingTransfers': ['accounting_deliveries'],
-  'refusedStatuses': ['identity_status_outbox'],
+  'accountingUnclear': ['accounting_deliveries'],
+  'passNotices': ['session_notice_deliveries', 'session_entitlements'],
+  'roomNotices': ['session_notice_deliveries', 'session_room_reservations'],
+  'refusedStatuses': ['identity_status_outbox', 'membership_fact_state'],
 };
 
 /// Sent by a read each time it opens, not by a person's act: what they change comes with the change feed.

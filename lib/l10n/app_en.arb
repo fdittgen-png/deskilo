@@ -3492,6 +3492,34 @@
       }
     }
   },
+  "attentionRefusedEndedMembership": "{count, plural, one{{server} refused the message that a membership here has ended, and it is not sent again. Ask its operator to end it there, then mark it as settled.} other{{server} refused the messages that {count} memberships here have ended, and they are not sent again. Ask its operator to end them there, then mark them as settled.}}",
+  "@attentionRefusedEndedMembership": {
+    "description": "Line of What needs you for the operator, and title on the server page: the home server refused the message that memberships ended; it is sent only once.",
+    "placeholders": {
+      "server": {
+        "type": "String",
+        "example": "https://partner.example"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "attentionRefusedMembership": "{count, plural, one{{server} refused a membership from this server. It is sent again by itself every few minutes. Ask its operator why.} other{{server} refused {count} memberships from this server. They are sent again by themselves every few minutes. Ask its operator why.}}",
+  "@attentionRefusedMembership": {
+    "description": "Line of What needs you for the operator, and title on the server page: the home server refused memberships that go on; they are sent again by themselves.",
+    "placeholders": {
+      "server": {
+        "type": "String",
+        "example": "https://partner.example"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "attentionRefusedStatus": "{count, plural, one{{server} refused a message about the status of an account. Ask its operator why, then send it again.} other{{server} refused {count} messages about the status of accounts. Ask its operator why, then send them again.}}",
   "@attentionRefusedStatus": {
     "description": "Line of What needs you for the operator, and title on the server page: a joined server refused messages about the status of an account.",
@@ -3656,6 +3684,16 @@
       }
     }
   },
+  "attentionStoppedPassNotice": "{count, plural, one{1 person may not know that their pass is ending. Tell them yourself.} other{{count} people may not know that their pass is ending. Tell them yourself.}}",
+  "@attentionStoppedPassNotice": {
+    "description": "Line of What needs you: the push notice that a pass is ending did not arrive or nobody knows; the line opens the customers of the studio.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "attentionStoppedReminder": "Not known whether the reminder for invoice {number} ({amount}) was sent. Ask the customer and say whether it arrived.",
   "@attentionStoppedReminder": {
     "description": "Line of What needs you: nobody knows whether the e-mail with a payment reminder was sent; the line opens the invoice; number is the reference of the document, amount arrives formatted.",
@@ -3667,6 +3705,16 @@
       "amount": {
         "type": "String",
         "example": "24.00 €"
+      }
+    }
+  },
+  "attentionStoppedRoomNotice": "{count, plural, one{1 person may not know that a room was reserved for them or moved. Tell them yourself.} other{{count} people may not know that a room was reserved for them or moved. Tell them yourself.}}",
+  "@attentionStoppedRoomNotice": {
+    "description": "Line of What needs you: the push notice that a room was reserved for a teacher, or moved, did not arrive or nobody knows; the line opens the day of the room.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
       }
     }
   },
@@ -3690,23 +3738,59 @@
       }
     }
   },
-  "attentionStoppedTransfer": "Document {number} did not reach the accounting, so the books there are incomplete. Deliver it again.",
+  "attentionStoppedTransfer": "Document {number} from {year} did not reach the accounting, so the books there are incomplete. Deliver it again.",
   "@attentionStoppedTransfer": {
-    "description": "Line of What needs you: the accounting program refused one document; the line opens the accounting page; number is the reference of the document.",
+    "description": "Line of What needs you: the accounting program refused one document; the line opens the accounting page; number is the reference of the document, year the year whose transfers show it.",
     "placeholders": {
       "number": {
         "type": "String",
         "example": "F-2026-0012"
+      },
+      "year": {
+        "type": "String",
+        "example": "2026"
       }
     }
   },
-  "attentionStoppedTransfers": "{count, plural, one{1 document did not reach the accounting, so the books there are incomplete. Deliver it again.} other{{count} documents did not reach the accounting, so the books there are incomplete. Deliver them again.}}",
+  "attentionStoppedTransfers": "{count, plural, one{1 document from {year} did not reach the accounting, so the books there are incomplete. Deliver it again.} other{{count} documents from {year} did not reach the accounting, so the books there are incomplete. Deliver them again.}}",
   "@attentionStoppedTransfers": {
-    "description": "Line of What needs you: the accounting program refused documents; the line opens the accounting page.",
+    "description": "Line of What needs you: the accounting program refused documents of one year; the line opens the accounting page; year is the year whose transfers show them.",
     "placeholders": {
       "count": {
         "type": "int",
         "example": "3"
+      },
+      "year": {
+        "type": "String",
+        "example": "2026"
+      }
+    }
+  },
+  "attentionStoppedUnclear": "It is not certain that document {number} from {year} is correct in the accounting. Deliver it again: that looks there first and creates nothing twice.",
+  "@attentionStoppedUnclear": {
+    "description": "Line of What needs you: nobody knows whether one document is correct in the accounting: no answer, or the copy there differs; the line opens the accounting page; number is the reference of the document, year the year whose transfers show it.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "F-2026-0012"
+      },
+      "year": {
+        "type": "String",
+        "example": "2026"
+      }
+    }
+  },
+  "attentionStoppedUnclears": "{count, plural, one{It is not certain that 1 document from {year} is correct in the accounting. Deliver it again: that looks there first and creates nothing twice.} other{It is not certain that {count} documents from {year} are correct in the accounting. Deliver them again: that looks there first and creates nothing twice.}}",
+  "@attentionStoppedUnclears": {
+    "description": "Line of What needs you: nobody knows whether documents of one year are correct in the accounting; the line opens the accounting page; year is the year whose transfers show them.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "year": {
+        "type": "String",
+        "example": "2026"
       }
     }
   },
@@ -3774,6 +3858,16 @@
       "part": {
         "type": "String",
         "example": "cardPayments"
+      }
+    }
+  },
+  "attentionUnreadUntold": "{part, select, accountingUnclear{The transfers without a clear outcome could not be read} passNotices{The notices of the passes could not be read} other{The notices of the rooms could not be read}}",
+  "@attentionUnreadUntold": {
+    "description": "Line of What needs you: which part of the work that stopped outside DesKilo could not be read: unclear transfers to the accounting, notices of passes, or those of rooms.",
+    "placeholders": {
+      "part": {
+        "type": "String",
+        "example": "passNotices"
       }
     }
   },
@@ -17865,6 +17959,14 @@
   "@configurationLeftNotCarried": {
     "description": "Reason over the rows left out"
   },
+  "configurationLeftNumberDate": "Numbers issued here show more of the date than the configuration does, so one could come twice. Give these series another prefix here first; until then nothing is taken in:",
+  "@configurationLeftNumberDate": {
+    "description": "Reason over the number series that keep a configuration from being taken in"
+  },
+  "configurationLeftNumberPair": "In the configuration these numbers start again more often than they show their date, so one could come twice. Nothing is taken in:",
+  "@configurationLeftNumberPair": {
+    "description": "Reason over the number series that keep a configuration from being taken in"
+  },
   "configurationLeftOther": "This did not arrive.",
   "@configurationLeftOther": {
     "description": "Reason over rows left out with a code this app does not know"
@@ -18006,6 +18108,30 @@
     "description": "Preview: what the business said itself stays",
     "placeholders": {
       "part": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowNumberDate": "{part}, {name}: numbers issued here show more of the date than the configuration does, so a number could come twice. Give this series another prefix here first; until then this group is not applied.",
+  "@configurationRowNumberDate": {
+    "description": "A number series of a configuration that cannot be taken in: numbers issued here carry more of the date",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowNumberPair": "{part}, {name}: in the configuration the numbers start again more often than they show their date, so a number could come twice. This group is not applied.",
+  "@configurationRowNumberPair": {
+    "description": "A number series of a configuration that cannot be taken in: it starts again more often than it shows its date",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
         "type": "String"
       }
     }
@@ -57749,6 +57875,15 @@
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
   },
+  "numberSequenceLonger": "From {number} on, numbers are one digit longer.",
+  "@numberSequenceLonger": {
+    "description": "Under the next number of a series once nine tenths of the numbers with its digits are used; number is the first longer one and arrives formatted, such as 10000",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "numberSequenceNext": "Next number",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
@@ -88810,6 +88945,44 @@
   "settingsWorkspaceTitle": "Settings values",
   "@settingsWorkspaceTitle": {
     "description": "#2484 settings: Title of the workspace settings editor section."
+  },
+  "settledEndedMembershipsLine": "{server}: {count, plural, one{one ended membership} other{{count} ended memberships}}",
+  "@settledEndedMembershipsLine": {
+    "description": "Title of one entry in the list of what was settled: the server and how many refused messages about ended memberships.",
+    "placeholders": {
+      "server": {
+        "type": "String",
+        "example": "https://partner.example"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "settledMembershipsLine": "{server}: {count, plural, one{one membership} other{{count} memberships}}",
+  "@settledMembershipsLine": {
+    "description": "Title of one entry in the list of what was settled: the server and how many refused memberships.",
+    "placeholders": {
+      "server": {
+        "type": "String",
+        "example": "https://partner.example"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "settledMembershipsMeaning": "This records that you settled it with the operator of {server}. The line goes. The memberships are still sent by themselves.",
+  "@settledMembershipsMeaning": {
+    "description": "First text of the form that records refused memberships as settled, which are still sent by themselves: what it means.",
+    "placeholders": {
+      "server": {
+        "type": "String",
+        "example": "https://partner.example"
+      }
+    }
   },
   "settledStatusesBefore": "This was settled before. The first note stays.",
   "@settledStatusesBefore": {

@@ -136,13 +136,21 @@ class _Fixture {
   int get n => shape == _Shape.single ? 1 : most;
 }
 
-/// [n] things that stopped outside in [source]; the transfers to the accounting are one line that counts them.
+/// The sources whose things are one line that counts them.
+const _counted = {
+  StoppedSource.accountingTransfers: StoppedKind.transfer,
+  StoppedSource.accountingUnclear: StoppedKind.unclear,
+  StoppedSource.passNotices: StoppedKind.passNotice,
+  StoppedSource.roomNotices: StoppedKind.roomNotice,
+};
+
+/// [n] things that stopped outside in [source]; those of [_counted] are one line that counts them.
 FakeStoppedOutside _stoppedOutside(StoppedSource source, int n) => FakeStoppedOutside(
   now: () => _now,
   facts: [
-    if (source == StoppedSource.accountingTransfers && n > 0)
-      (source: source, row: StoppedOutside(what: StoppedKind.transfer, since: _since(n - 1), count: n), open: true, tries: false)
-    else if (source != StoppedSource.accountingTransfers)
+    if (_counted[source] case final what? when n > 0)
+      (source: source, row: StoppedOutside(what: what, since: _since(n - 1), count: n), open: true, tries: false)
+    else if (!_counted.containsKey(source))
       for (var i = 0; i < n; i++)
         (source: source, row: StoppedOutside(what: StoppedKind.unknown, since: _since(i), id: 'x-$i', target: 't-$i'), open: true, tries: false),
   ],
@@ -847,7 +855,7 @@ final _fixtures = <String, _Fixture>{
   // One question, asked of the owner of a business that has moved.
   for (final source in StoppedSource.values)
     source.name: _Fixture(
-      source == StoppedSource.accountingTransfers ? _Shape.count : _Shape.perRecord,
+      _counted.containsKey(source) ? _Shape.count : _Shape.perRecord,
       (n) => standardTestOverrides(
         workspace: FakeWorkspaceRepository.withWorkspace(),
         stoppedOutside: _stoppedOutside(source, n),

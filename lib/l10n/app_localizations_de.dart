@@ -2654,6 +2654,32 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionRefusedEndedMembership(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$server hat die Nachrichten abgelehnt, dass $count Mitgliedschaften hier beendet sind, und sie werden nicht erneut gesendet. Bitten Sie den Betreiber, sie dort zu beenden, und vermerken Sie es dann als geklärt.',
+      one:
+          '$server hat die Nachricht abgelehnt, dass eine Mitgliedschaft hier beendet ist, und sie wird nicht erneut gesendet. Bitten Sie den Betreiber, sie dort zu beenden, und vermerken Sie es dann als geklärt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionRefusedMembership(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$server hat $count Mitgliedschaften von diesem Server abgelehnt. Sie werden alle paar Minuten von selbst erneut gesendet. Fragen Sie den Betreiber dort nach dem Grund.',
+      one:
+          '$server hat eine Mitgliedschaft von diesem Server abgelehnt. Sie wird alle paar Minuten von selbst erneut gesendet. Fragen Sie den Betreiber dort nach dem Grund.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionRefusedStatus(String server, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2809,8 +2835,32 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionStoppedPassNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Personen wissen vielleicht nicht, dass ihre Karte bald endet. Sagen Sie es ihnen selbst.',
+      one: '1 Person weiß vielleicht nicht, dass ihre Karte bald endet. Sagen Sie es ihr selbst.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionStoppedReminder(String number, String amount) {
     return 'Nicht bekannt, ob die Mahnung zu Rechnung $number ($amount) versendet wurde. Fragen Sie den Kunden und geben Sie an, ob sie ankam.';
+  }
+
+  @override
+  String attentionStoppedRoomNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Personen wissen vielleicht nicht, dass ein Raum für sie reserviert oder verlegt wurde. Sagen Sie es ihnen selbst.',
+      one: '1 Person weiß vielleicht nicht, dass ein Raum für sie reserviert oder verlegt wurde. Sagen Sie es ihr selbst.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2824,18 +2874,37 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String attentionStoppedTransfer(String number) {
-    return 'Beleg $number ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.';
+  String attentionStoppedTransfer(String number, String year) {
+    return 'Beleg $number aus $year ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.';
   }
 
   @override
-  String attentionStoppedTransfers(int count) {
+  String attentionStoppedTransfers(int count, String year) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other:
-          '$count Belege sind nicht in der Buchhaltung angekommen, dort fehlen sie. Übertragen Sie sie noch einmal.',
-      one: '1 Beleg ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.',
+          '$count Belege aus $year sind nicht in der Buchhaltung angekommen, dort fehlen sie. Übertragen Sie sie noch einmal.',
+      one:
+          '1 Beleg aus $year ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionStoppedUnclear(String number, String year) {
+    return 'Es ist nicht sicher, ob Beleg $number aus $year richtig in der Buchhaltung steht. Übertragen Sie ihn noch einmal: Dabei wird zuerst dort nachgesehen und nichts doppelt angelegt.';
+  }
+
+  @override
+  String attentionStoppedUnclears(int count, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Es ist nicht sicher, ob $count Belege aus $year richtig in der Buchhaltung stehen. Übertragen Sie sie noch einmal: Dabei wird zuerst dort nachgesehen und nichts doppelt angelegt.',
+      one:
+          'Es ist nicht sicher, ob 1 Beleg aus $year richtig in der Buchhaltung steht. Übertragen Sie ihn noch einmal: Dabei wird zuerst dort nachgesehen und nichts doppelt angelegt.',
     );
     return '$_temp0';
   }
@@ -2937,6 +3006,17 @@ class AppLocalizationsDe extends AppLocalizations {
           'Die Übertragungen in die Buchhaltung konnten nicht gelesen werden',
       'other':
           'Die Nachrichten an verbundene Server konnten nicht gelesen werden',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadUntold(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'accountingUnclear':
+          'Die Übertragungen ohne klares Ergebnis konnten nicht gelesen werden',
+      'passNotices': 'Die Hinweise zu den Karten konnten nicht gelesen werden',
+      'other': 'Die Hinweise zu den Räumen konnten nicht gelesen werden',
     });
     return '$_temp0';
   }
@@ -13680,6 +13760,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Konfiguration trägt das nicht, deshalb bleibt es, wie es ist:';
 
   @override
+  String get configurationLeftNumberDate =>
+      'Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine könnte also doppelt vorkommen. Geben Sie diesen Serien hier zuerst ein anderes Präfix; bis dahin wird nichts übernommen:';
+
+  @override
+  String get configurationLeftNumberPair =>
+      'In der Konfiguration beginnen diese Nummern öfter neu, als sie ihr Datum zeigen, eine könnte also doppelt vorkommen. Es wird nichts übernommen:';
+
+  @override
   String get configurationLeftOther => 'Das ist nicht angekommen.';
 
   @override
@@ -13760,6 +13848,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String configurationRowKeptHere(String part) {
     return '$part: Was dieses Unternehmen selbst angegeben hat, bleibt, wie es ist.';
+  }
+
+  @override
+  String configurationRowNumberDate(String part, String name) {
+    return '$part, $name: Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine Nummer könnte also doppelt vorkommen. Geben Sie dieser Serie hier zuerst ein anderes Präfix; bis dahin wird diese Gruppe nicht angewendet.';
+  }
+
+  @override
+  String configurationRowNumberPair(String part, String name) {
+    return '$part, $name: In der Konfiguration beginnen die Nummern öfter neu, als sie ihr Datum zeigen, eine Nummer könnte also doppelt vorkommen. Diese Gruppe wird nicht angewendet.';
   }
 
   @override
@@ -43647,6 +43745,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get numberSequenceJournalVatDeclaration => 'USt-Voranmeldungen';
 
   @override
+  String numberSequenceLonger(String number) {
+    return 'Ab $number haben die Nummern eine Stelle mehr.';
+  }
+
+  @override
   String get numberSequenceNext => 'Nächste Nummer';
 
   @override
@@ -68125,6 +68228,33 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsWorkspaceTitle => 'Einstellungswerte';
+
+  @override
+  String settledEndedMembershipsLine(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count beendete Mitgliedschaften',
+      one: 'eine beendete Mitgliedschaft',
+    );
+    return '$server: $_temp0';
+  }
+
+  @override
+  String settledMembershipsLine(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mitgliedschaften',
+      one: 'eine Mitgliedschaft',
+    );
+    return '$server: $_temp0';
+  }
+
+  @override
+  String settledMembershipsMeaning(String server) {
+    return 'Das hält fest, dass Sie es mit dem Betreiber von $server geklärt haben. Die Zeile verschwindet. Die Mitgliedschaften werden weiterhin von selbst gesendet.';
+  }
 
   @override
   String get settledStatusesBefore =>

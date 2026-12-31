@@ -47,6 +47,9 @@ const _stoppedParts = {
   'refusedStatuses',
 };
 
+/// More of what stopped outside, in a sentence of its own.
+const _untoldParts = {'accountingUnclear', 'passNotices', 'roomNotices'};
+
 /// The rentals to invoice, which say what could not be read in a sentence of their own.
 const _rentalParts = {'rentals'};
 
@@ -54,19 +57,14 @@ const _rentalParts = {'rentals'};
 const _otherServerParts = {'otherServers', 'otherServerCustomers', 'otherServerOrders'};
 
 /// The sentence of a row saying that [part] could not be read.
-String attentionUnreadTitle(AppLocalizations l10n, String part) =>
-    _rentalParts.contains(part)
-        ? l10n.attentionRentalsUnread
-        : part == 'goodsProofs'
-        ? l10n.attentionGoodsProofsUnread
-        : _otherServerParts.contains(part)
-        ? l10n.attentionOtherServersUnread
-        : _moneyParts.contains(part)
-        ? l10n.attentionUnreadMoney(part)
-        : _workParts.contains(part)
-        ? l10n.attentionUnreadWork(part)
-        : _yourParts.contains(part)
-        ? l10n.attentionUnreadYours(part)
-        : _stoppedParts.contains(part)
-        ? l10n.attentionUnreadStopped(part)
-        : l10n.attentionUnread(part);
+String attentionUnreadTitle(AppLocalizations l10n, String part) => switch (part) {
+  'goodsProofs' => l10n.attentionGoodsProofsUnread,
+  _ when _rentalParts.contains(part) => l10n.attentionRentalsUnread,
+  _ when _otherServerParts.contains(part) => l10n.attentionOtherServersUnread,
+  _ when _moneyParts.contains(part) => l10n.attentionUnreadMoney(part),
+  _ when _workParts.contains(part) => l10n.attentionUnreadWork(part),
+  _ when _yourParts.contains(part) => l10n.attentionUnreadYours(part),
+  _ when _untoldParts.contains(part) => l10n.attentionUnreadUntold(part),
+  _ when _stoppedParts.contains(part) => l10n.attentionUnreadStopped(part),
+  _ => l10n.attentionUnread(part),
+};

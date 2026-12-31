@@ -10,7 +10,8 @@ AS $function$
            when 'year'       then to_char(coalesce(p_at, public.business_now(p_workspace_id)) at time zone coalesce(w.timezone,'UTC'), 'YYYY') || '-'
            when 'year_month' then to_char(coalesce(p_at, public.business_now(p_workspace_id)) at time zone coalesce(w.timezone,'UTC'), 'YYYY-MM') || '-'
            else '' end
-      || lpad(p_value::text, p_seq.digits, '0')
+      -- lpad cuts a text that is longer than asked for: the length is never less than that of the number
+      || lpad(p_value::text, greatest(p_seq.digits, length(p_value::text)), '0')
       || p_seq.suffix
   from public.workspaces w where w.id = p_workspace_id;
 $function$
