@@ -213,16 +213,15 @@ test('a kind without a way is counted and named, and no business is opened for i
   assert.equal(String(await live({ book, log: assert.fail }, [], [])), 'no line is due');
 });
 
-test('goods are ordered at the price before VAT of their bill, and only what the book knows an invoice of is paid', () => {
+test('goods are ordered at the price of their bill with the VAT in it, and only what the book knows an invoice of is paid', () => {
   const Documents = [['ID', 'Seller', 'Buyer', 'Description', 'EUR', 'CCY', 'Link'], [
     ['F1', 'Mill', 'BA', 'Flour × 10', 30, 'EUR', 'L1'], ['F2', 'BA', 'Ada', 'Bread', 5, 'EUR', 'L2']]];
   const file = { ...town([['E1', '2031-01-02', '08:00', 'BA', 'Document', 'F2 · Bread']]), Documents };
   const order = { id: 'O1', kind: 'PO', business: 'BA', link: 'L1', qty: 10, detail: 'Flour' };
   const goods = goodsOf(file, order);
   assert.deepEqual([goods.supplier, goods.item, goods.quantity, goods.number], ['Mill', 'Flour', '10', 'F1']);
-  assert.equal(priceOf(goods, { outfit: { identity: { vatId: 'X' } } }), '2.50');
-  assert.equal(priceOf(goods, { outfit: { identity: {} } }), '3.00');
-  assert.throws(() => priceOf({ gross: 1, quantity: '3' }, { outfit: {} }), /more than two decimals/);
+  assert.equal(priceOf(goods), '3.00');
+  assert.throws(() => priceOf({ gross: 1, quantity: '3' }), /more than two decimals/);
 
   const plan = { id: 'BA' };
   const paid = { id: 'S1', kind: 'Settlement', business: 'BA', detail: 'F2 · card' };

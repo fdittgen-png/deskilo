@@ -149,6 +149,42 @@ export async function putRight(context, plan, lines, kinds = KINDS, asOwner = ow
 /** Whether [line] failed on its day: one that could not even look on the page has only its gap in the [book]. */
 export const missed = (book, line) => book.of(line.id)?.state === 'failed' || (book.of(line.id)?.state !== 'done' && !!book.of('gap/' + line.id));
 
+/**
+ * Sets the accepted quotes of the business of [plan] aside that putRight had to leave where they were, each beside its new one. That
+ * cannot be undone, so the page has to show another total than the scenario first. Answers a row of words for each.
+ */
+export async function setAsideWrong(context, plan, lines, asOwner = ownerOf, kind = KINDS.Quote) {
+  const { book, t, file } = context, rows = [];
+  for (const line of lines.filter((one) => one.kind === 'Quote')) {
+    const was = book.of('corrected/' + plan.id + '/' + line.id)?.gave, id = 'aside/' + plan.id + '/' + line.id;
+    if (!was?.stays || book.of(id)?.state === 'done' || was.number === book.of(line.id)?.gave?.number) continue;
+    const owner = await asOwner(context, plan), due = kind.due(file, line);
+    /** Opens the wrong quote and answers whether it says that it is set aside; the list beside it has a filter with the same word. */
+    const isAside = async (app) => {
+      await kind.show(app, t, { number: was.number });
+      return ownWords(await app.words()).some((words) => words.includes(t('quoteStatusSetAside')));
+    };
+    await book.once(id, {
+      look: () => owner.step('looks whether ' + was.number + ' is set aside', async (app) => (await isAside(app) ? { number: was.number } : null)),
+      act: () => owner.step('sets ' + was.number + ' aside', async (app) => {
+        await kind.show(app, t, { number: was.number });
+        const seen = await kind.total(app);
+        if (!seen || seen === due) return { number: was.number, kept: seen ?? 'no total' };
+        await app.tap(MORE, { exact: true, nth: -1 });
+        await app.tap(t('quoteSetAsideAction'));
+        await app.fill(t('quoteSetAsideReason'), REASON);
+        await app.tap(t('quoteSetAsideAction'), { exact: true, nth: -1 }); // the title of the sheet says it too
+        await app.idle();
+        if (!await isAside(app)) throw new Error('the page does not say that ' + was.number + ' is set aside');
+        return { number: was.number, cents: seen };
+      }),
+    });
+    const { kept } = book.of(id).gave;
+    rows.push(line.id + ' ' + was.number + (kept === undefined ? ' set aside' : ' stays: its total is ' + (kept === due ? 'right' : kept)));
+  }
+  return rows;
+}
+
 /** Matches the payments of [lines] that failed on their day, by their [way] (acts.mjs). Answers a row of words for each. */
 export async function matchesMissed(context, plan, lines, way) {
   const { book } = context, rows = [];

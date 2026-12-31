@@ -13,6 +13,7 @@ import { wordsThrough } from './before.mjs';
 import { missed } from './corrections.mjs';
 import { personCalled, personIn } from './people.mjs';
 import { standsOn } from './moments.mjs';
+import { vatInPrice } from './prices.mjs';
 import { ownerOf } from './standing.mjs';
 import { Doubt } from './stops.mjs';
 
@@ -135,7 +136,10 @@ export async function recordHours(context, { line, plan }, asOwner = ownerOf) {
       await app.fill(t('sessionHoursExceptionDate'), typedDate(line.date)); // hours that were missed are recorded later
       await app.fill(t('projectsFieldTime'), typedLength(minutes));
       if (plan.members?.length) await app.choose(t('projectsFieldWorker'), who.name); // who works alone is not asked
-      if (rate) await app.fill(t('projectsFieldSellHourly'), rate);
+      if (rate && vatInPrice(plan)) { // the switch gives the field its other name
+        await app.set(t('standaloneInvoiceLineGross'), true);
+        await app.fill(t('projectsFieldSellHourlyGross'), rate);
+      } else if (rate) await app.fill(t('projectsFieldSellHourly'), rate);
       else await app.set(t('projectsNotBillable'), true);
       await app.tap(t('commonSave'));
       await app.idle();

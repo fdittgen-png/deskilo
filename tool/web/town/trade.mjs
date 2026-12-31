@@ -65,11 +65,11 @@ export function fromStock(file, { line, plan }) {
   return Math.abs(cents - Math.round(cents)) > 1e-6 ? undefined : { item: plan.outfit.fromStock[word], quantity, price: (Math.round(cents) / 100).toFixed(2) };
 }
 
-/** The price of one piece without VAT, as an order asks for it; who charges no VAT orders at the whole price. */
-export function priceOf({ gross, quantity }, plan) {
-  const net = gross / Number(quantity) / (plan.outfit.identity?.vatId ? USUAL_RATE : 1);
-  if (Math.abs(net * 100 - Math.round(net * 100)) > 1e-6) throw new Error('a price of ' + net + ' has more than two decimals');
-  return net.toFixed(2);
+/** The price of one piece as the scenario has it, with any VAT in it. */
+export function priceOf({ gross, quantity }) {
+  const price = gross / Number(quantity);
+  if (Math.abs(price * 100 - Math.round(price * 100)) > 1e-6) throw new Error('a price of ' + price + ' has more than two decimals');
+  return price.toFixed(2);
 }
 
 /** Chooses the usual rate for a purchase; who charges no VAT deducts none and is not asked. */
@@ -118,9 +118,10 @@ export async function order(context, { line, plan, all }, asOwner = ownerOf) {
       if (plan.outfit.items?.some(({ name }) => name === goods.item)) await app.choose(t('purchaseOrderItem'), goods.item, { nth: -1 });
       else await app.fill(t('purchaseOrderDescription'), line.detail, { nth: -1 });
       await app.fill(t('purchasesQuantity'), goods.quantity, { nth: -1 });
-      // the field says which price it asks for: who charges no VAT is asked for the one with tax in it
-      await app.fill(t(plan.outfit.identity?.vatId ? 'purchaseOrderColumnPrice' : 'purchaseOrderColumnPriceWithTax'), priceOf(goods, plan), { nth: -1 });
+      // the switch comes with the rate, and the field of the price takes its other name from the switch
       await chooseRate(app, t('purchaseOrderSummaryVat'), plan);
+      if (vatInPrice(plan)) await app.set(t('standaloneInvoiceLineGross'), true, { nth: -1 });
+      await app.fill(t('purchaseOrderColumnPriceWithTax'), priceOf(goods), { nth: -1 });
       await app.tap(t('purchaseOrderSaveSent'));
       await app.see(t('purchaseOrderReceive'));
       const number = NUMBER.exec((await app.words()).join('\n'))?.[0];

@@ -102,6 +102,19 @@ test('an entry at the end of a long list is found', async () => {
   assert.equal(entries.length, 61, 'it is not recorded again');
 });
 
+test('the price of an hour is entered with the VAT in it by who charges VAT, and as it is by who charges none', async () => {
+  const typedBy = async (identity) => {
+    const typed = [];
+    const app = new Proxy({ words: async () => ['Barn', 'T1 Drawing'], has: async () => true, set: async (label, on) => { typed.push(label + ' ' + on); },
+      fill: async (label, value) => { if (label.startsWith('projectsFieldSell')) typed.push(label + ' ' + value); } }, { get: (own, name) => (name === 'then' ? undefined : own[name] ?? (async () => {})) });
+    const context = { t: (key) => key, file: office([]).context.file, windows: { scroll: async () => {} }, book: { of: () => undefined, once: (_, { act }) => act() } };
+    await recordHours(context, { line: line('U1', 'T1'), plan: { ...plan, outfit: { ...plan.outfit, identity } } }, async () => ({ step: (_, act) => act(app) }));
+    return typed;
+  };
+  assert.deepEqual(await typedBy({ vatId: 'X' }), ['standaloneInvoiceLineGross true', 'projectsFieldSellHourlyGross 65']);
+  assert.deepEqual(await typedBy({}), ['projectsFieldSellHourly 65']);
+});
+
 test('hours go to their own project, also when the work of another one is still open', async () => {
   const { context, entries, asOwner } = office([]);
   const both = { ...plan, outfit: { projects: [...plan.outfit.projects, { name: 'Office', basis: ['Overhead'], team: [] }] } };

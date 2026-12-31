@@ -24,7 +24,7 @@ import { wayOf } from './acts.mjs';
 import { figuresAgain } from './again.mjs';
 import { monthOf, openMonth } from './closing.mjs';
 import { againstFile } from './compare.mjs';
-import { matchesMissed, putRight } from './corrections.mjs';
+import { matchesMissed, putRight, setAsideWrong } from './corrections.mjs';
 import { daysOf, live, standOn } from './days.mjs';
 import { hoursMissed, hoursOnce, notYet } from './hours.mjs';
 import { liveNight } from './night.mjs';
@@ -117,7 +117,7 @@ const COMMANDS = {
         await context.windows.only(one.owner.id);
         await enter(await openAccount(context, one.owner), context, one.name);
         const own = lines.filter((line) => line.business === one.id), full = { ...context, file };
-        const rows = [...await putRight(full, one, own), ...await hoursOnce(full, one, own), ...await hoursMissed(full, one, own), ...await matchesMissed(full, one, own, wayOf)];
+        const rows = [...await putRight(full, one, own), ...await setAsideWrong(full, one, own), ...await hoursOnce(full, one, own), ...await hoursMissed(full, one, own), ...await matchesMissed(full, one, own, wayOf)];
         console.log(one.id + ': ' + (rows.join('\n  ') || 'nothing to put right'));
       }
     });
