@@ -139,7 +139,7 @@ void main() {
       const AppFormat(locale: 'en_GB', currencyCode: 'EUR'),
     );
     expect(await said(again: true), contains('send it again'));
-    expect(await said(again: false), allOf(contains('time to send it is over'), contains('what is missing'), isNot(contains('send it again'))));
+    expect(await said(again: false), allOf(contains('can no longer be sent'), contains('Tell its operator, then mark it as settled'), isNot(contains('send it again'))));
   });
 
   test('a line says what happened, which amount or document, and what it means', () async {
