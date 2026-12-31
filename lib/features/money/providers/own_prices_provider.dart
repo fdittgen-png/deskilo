@@ -64,7 +64,8 @@ final agreementFactsProvider = FutureProvider.autoDispose.family<AgreementFacts,
     for (final level in levels) await ref.watch(floorPlanProvider(level.id).future),
   ];
   return AgreementFacts(
-    now: ref.watch(clockProvider).now(),
+    // the business's day dates the paper, as every paper of report_facts_of.dart
+    now: onBusinessClock(ref.watch(clockProvider).now(), ref.watch(currentWorkspaceProvider).value?.timezone),
     prices: prices,
     workspace: ref.watch(currentWorkspaceProvider).value,
     bands: bands,
