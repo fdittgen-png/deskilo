@@ -109,7 +109,7 @@ select is(pg_temp.said(1, 'classNotices'), '', 'once the class has begun it is g
 -- ── a transfer to the accounting ──
 insert into public.accounting_connections (id, workspace_id, company_id, issuer_site_id, target_id, auth_kind, status) values (pg_temp.u(60), pg_temp.u(100), pg_temp.u(100), pg_temp.u(62), 'xero', 'oauth2', 'connected');
 insert into public.accounting_deliveries (id, workspace_id, company_id, connection_id, issuer_site_id, target_id, identity_key, idempotency_key, payload_sha256, period_from, period_to, document_id, document_kind, document_number, event_date, status, attempts, sent_at)
-  values (pg_temp.u(61), pg_temp.u(100), pg_temp.u(100), pg_temp.u(60), pg_temp.u(62), 'xero', 'k-1', repeat('a', 64), repeat('b', 64), current_date, current_date, pg_temp.u(40), 'invoice', 'F-12', current_date, 'sent', 1, now());
+  values (pg_temp.u(61), pg_temp.u(100), pg_temp.u(100), pg_temp.u(60), pg_temp.u(62), 'xero', 'k-1', repeat('a', 64), repeat('b', 64), public.workspace_today(pg_temp.u(100)), public.workspace_today(pg_temp.u(100)), pg_temp.u(40), 'invoice', 'F-12', public.workspace_today(pg_temp.u(100)), 'sent', 1, now());
 select is(pg_temp.said(1, 'accountingTransfers'), '', 'a transfer that is still under way raises no line');
 update public.accounting_deliveries set status = 'failed', attempts = 3 where id = pg_temp.u(61);
 select is(pg_temp.said(1, 'accountingTransfers'), 'transfer:F-12:1', 'one that failed does');

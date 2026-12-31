@@ -452,7 +452,7 @@ String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.sayWhetherMailArrived => '/invoices',
       AttentionAction.tellClassYourself => Routes.sessionRoster,
       AttentionAction.deliverToAccountingAgain => Routes.moneyAccounting,
-      AttentionAction.askServerOperator => Routes.server,
+      AttentionAction.askServerOperator => Routes.installationBusinesses,
       // Never opened: a tap on this row reads the part again (AttentionRow.open).
       AttentionAction.retryRead => '/attention',
     };

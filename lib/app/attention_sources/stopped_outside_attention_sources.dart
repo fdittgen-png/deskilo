@@ -115,7 +115,7 @@ final _refusedStatusesAttention = AttentionSource(
           waitingSince: server.since,
           count: server.count,
           business: server.server,
-          route: Routes.server,
+          route: Routes.installationBusinesses,
         ),
     ];
   },

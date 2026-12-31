@@ -27,13 +27,17 @@ const _windows = [24, 168, 336];
 
 /// The page: its four tabs, each with a list of its own.
 class DiagnosticsScreen extends StatelessWidget {
-  const DiagnosticsScreen({super.key});
+  const DiagnosticsScreen({this.businesses = false, super.key});
+
+  /// Whether the page opens at the businesses and the other servers, where a line of What needs you leads.
+  final bool businesses;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return DefaultTabController(
       length: 4,
+      initialIndex: businesses ? 2 : 0,
       child: Scaffold(
         appBar: pageBar(
           context,

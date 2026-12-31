@@ -445,7 +445,7 @@ void main() {
       AttentionAction.sayWhetherMailArrived: '/invoices',
       AttentionAction.tellClassYourself: '/sessions/roster',
       AttentionAction.deliverToAccountingAgain: '/money/accounting',
-      AttentionAction.askServerOperator: '/server',
+      AttentionAction.askServerOperator: '/installation/diagnostics?tab=businesses',
       AttentionAction.renewAssistantAccess: '/assistants/connect',
       AttentionAction.takeOfferedPlaces: '/sessions/book',
       AttentionAction.checkLostBookings: '/reserve',

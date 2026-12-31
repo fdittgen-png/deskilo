@@ -17,6 +17,8 @@ import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/backend/operation_context.dart';
 import 'package:deskilo/core/demo/data/fake_remote_links.dart';
 import 'package:deskilo/core/demo/data/fake_remote_orders.dart';
+import 'package:deskilo/core/demo/data/fake_stopped_outside.dart';
+import 'package:deskilo/core/demo/data/instance_repository.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/auth/domain/database_capabilities.dart';
@@ -73,8 +75,10 @@ import 'package:deskilo/features/stock/domain/stock_reversals.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/attention.dart';
 import 'package:deskilo/features/workspace/domain/business_move.dart';
+import 'package:deskilo/features/workspace/domain/instance_responsibles.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
+import 'package:deskilo/features/workspace/domain/stopped_outside.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/attention_lines.dart';
@@ -131,6 +135,18 @@ class _Fixture {
   /// How many things wait in the "waiting" case.
   int get n => shape == _Shape.single ? 1 : most;
 }
+
+/// [n] things that stopped outside in [source]; the transfers to the accounting are one line that counts them.
+FakeStoppedOutside _stoppedOutside(StoppedSource source, int n) => FakeStoppedOutside(
+  now: () => _now,
+  facts: [
+    if (source == StoppedSource.accountingTransfers && n > 0)
+      (source: source, row: StoppedOutside(what: 'transfer', since: _since(n - 1), count: n), open: true, tries: false)
+    else if (source != StoppedSource.accountingTransfers)
+      for (var i = 0; i < n; i++)
+        (source: source, row: StoppedOutside(what: 'x', since: _since(i), id: 'x-$i', target: 't-$i'), open: true, tries: false),
+  ],
+);
 
 /// A rental of the customer number [i] that no invoice has taken, for two hours from [startsAt].
 RentalToInvoice _rental(int i, DateTime startsAt) => RentalToInvoice(
@@ -829,6 +845,28 @@ final _fixtures = <String, _Fixture>{
     ];
   }),
   // One question, asked of the owner of a business that has moved.
+  for (final source in StoppedSource.values)
+    source.name: _Fixture(
+      source == StoppedSource.accountingTransfers ? _Shape.count : _Shape.perRecord,
+      (n) => standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+        stoppedOutside: _stoppedOutside(source, n),
+      ),
+    ),
+  'refusedStatuses': _Fixture(
+    _Shape.perRecord,
+    (n) => standardTestOverrides(
+      workspace: FakeWorkspaceRepository.withWorkspace(),
+      instance: FakeInstanceRepository(state: const InstanceResponsibles(you: InstanceRole.delegate)),
+      stoppedOutside: FakeStoppedOutside(
+        now: () => _now,
+        servers: [
+          for (var i = 0; i < n; i++)
+            RefusedStatuses(id: 'server-$i', server: 'https://partner-$i.example', count: 1, again: true, since: _since(i)),
+        ],
+      ),
+    ),
+  ),
   'oldRecords': _Fixture(
     _Shape.perRecord,
     most: 1,
@@ -1164,6 +1202,8 @@ void main() {
       'customerLinkLimits',
       'assistantAccess',
       'lostBookings',
+      for (final s in StoppedSource.values) s.name,
+      'refusedStatuses',
     });
   });
 
@@ -1354,7 +1394,8 @@ void main() {
 
   test('a plain member meets only their own work, every part of it', () async {
     for (final source in _registered()) {
-      if (source.id == 'events') continue;
+      // an operator of the server may be a plain member here; attention_stopped_outside_test.dart proves that nobody else is told
+      if (source.id == 'events' || source.id == 'refusedStatuses') continue;
       final fixture = _fixtures[source.id]!;
       final lines = await _linesOf(
         source,

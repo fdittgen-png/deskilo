@@ -121,7 +121,7 @@ void main() {
       servers: [RefusedStatuses(id: 's-1', server: 'https://partner.example', count: 1, again: true, since: _now)],
     );
     final line = (await lines(refused(), role: InstanceRole.delegate)).single;
-    expect((line.action, line.route, line.business, line.waitingSince), (AttentionAction.askServerOperator, '/server', 'https://partner.example', _now));
+    expect((line.action, line.route, line.business, line.waitingSince), (AttentionAction.askServerOperator, '/installation/diagnostics?tab=businesses', 'https://partner.example', _now));
     expect(await lines(refused()), isEmpty);
     final sent = refused();
     await sent.sendAgain('s-1');

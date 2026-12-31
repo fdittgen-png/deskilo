@@ -44,7 +44,7 @@ List<RouteBase> mcpRoutes(RouteEnv env) {
     // #4731 — the installation's errors and its forms' timings, for the operator (the server refuses everyone else, 1127).
     GoRoute(
       path: Routes.installationDiagnostics,
-      builder: (context, state) => const DiagnosticsScreen(),
+      builder: (context, state) => DiagnosticsScreen(businesses: state.uri.queryParameters['tab'] == 'businesses'),
     ),
     // #1627 — database administrators review eligibility; the server
     // checks administrator status and the second factor on every call.

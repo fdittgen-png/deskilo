@@ -91,6 +91,9 @@ abstract final class Routes {
   static const features = '/features';
   static const installationAssistants = '/installation/assistants';
   static const installationDiagnostics = '/installation/diagnostics'; // #4731
+
+  /// The same page at the businesses of the server and the other servers.
+  static const installationBusinesses = '/installation/diagnostics?tab=businesses';
   /// The values of the whole installation, for its operator.
   static const installationSettings = '/installation/settings';
   static const invoiceRegister = '/invoice-register';

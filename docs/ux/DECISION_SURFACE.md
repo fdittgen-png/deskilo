@@ -106,6 +106,13 @@ read stands above everything.
 | M6 | `bankLines` | Match n bank movements | money | `bankImport` | `viewFinances` | `/money/bank` |
 | M7 | `vatReturns` | File n VAT returns (the owner only) | month | `vatDeclarations` | `viewFinances` | `/vat-declarations` |
 | M9 | `accountingConnections` | Sign in again to n accounting connections | setup | `accountingConnectors` | `manageBilling` | `/money/accounting` |
+| M12 | `cardPayments` | Record what the terminal said about a card payment without an answer for 15 minutes; one line each | money | `counterReceipts` | `issueInvoices` (an unknown one also `viewFinances`) | `/till/receipts` |
+| M13 | `tillSignatures` | Look at a sale whose signature got no answer; one line each | money | `counterReceipts` | `issueInvoices` | `/till/receipts`, or `/till/drawer` for what the sweep left |
+| M14 | `invoiceMails` | Say whether an invoice or a reminder arrived; one line each | money | `invoicing` | `issueInvoices` | the invoice |
+| M15 | `orderMails` | Say whether a purchase order arrived; one line each | money | `purchaseOrders` | `managePurchases` | the order |
+| M16 | `accountingTransfers` | Deliver n documents again that the accounting refused | money | `accountingConnectors` | `manageBilling`, `viewFinances` | `/money/accounting` |
+| P5 | `classNotices` | Tell n people of a class what a notice did not; one line for each class, until it begins | person | `sessions` | `viewRoster` | the roster of the class |
+| I4 | `refusedStatuses` | Ask the operator of a joined server that refused a message, then send it again; one line for each server (operators of this server only) | instance | — | — | `/installation/diagnostics?tab=businesses` |
 | M11 | `openClassPlaces` | n class or course places open, with their sum (one line per currency) | money | `sessions` | `manageBilling`, `viewRoster` | the roster of the class that waits longest |
 | S1 | `stockLow` | Order n items at their reorder point | work | `stockReorder` | `managePurchases` | `/stock/reorder` |
 | S2 | `stockCounts` | Approve or reject n stock counts | work | `stockCounts` | `approveStockAdjustments` | `/stock/counts` |

@@ -2667,7 +2667,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other:
           '$server a refusé $count messages sur l’état de comptes. Demandez pourquoi à son exploitant, puis renvoyez-les.',
       one:
-          '$server a refusé un message sur l’état d’un compte. Demandez pourquoi à son exploitant, puis renvoyez-le.',
+          '$server a refusé $count message sur l’état d’un compte. Demandez pourquoi à son exploitant, puis renvoyez-le.',
     );
     return '$_temp0';
   }
@@ -2790,7 +2790,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count personnes ne savent peut-être pas ce qui a changé pour un cours. Prévenez-les vous-même.',
-      one: '1 personne ne sait peut-être pas ce qui a changé pour un cours. Prévenez-la vous-même.',
+      one:
+          '$count personne ne sait peut-être pas ce qui a changé pour un cours. Prévenez-la vous-même.',
     );
     return '$_temp0';
   }
@@ -2827,7 +2828,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count documents ne sont pas arrivés dans la comptabilité, où ils manquent. Transférez-les à nouveau.',
-      one: '1 document n’est pas arrivé dans la comptabilité, où il manque. Transférez-le à nouveau.',
+      one:
+          '$count document n’est pas arrivé dans la comptabilité, où il manque. Transférez-le à nouveau.',
     );
     return '$_temp0';
   }

@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The operator sends a refused status message again: the same one, once, also when the button is tapped twice.
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/fake_stopped_outside.dart';
 import 'package:deskilo/core/demo/data/mcp_admin_repository.dart';
+import 'package:deskilo/features/mcp/presentation/diagnostics_screen.dart';
 import 'package:deskilo/features/mcp/presentation/widgets/refused_statuses.dart';
 import 'package:deskilo/features/workspace/domain/stopped_outside.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -29,7 +31,7 @@ class _Server extends FakeStoppedOutside {
 
   @override
   Future<StatusesAgain> sendAgain(String id) async {
-    if (refuses) throw const PostgrestException(message: 'no', code: 'P0001');
+    if (refuses) throw const PostgrestException(message: 'no', code: PgCode.raiseException);
     return super.sendAgain(id);
   }
 }
@@ -56,6 +58,15 @@ void main() {
     expect(server.sentAgain, ['s-1']);
     expect(find.byKey(_again), findsNothing);
     expect(find.text(l10n.refusedStatusesSent('https://partner.example')), findsOneWidget);
+  });
+
+  testWidgets('the page of the server holds it, at the other servers', (tester) async {
+    await pumpApp(tester, const DiagnosticsScreen(businesses: true), overrides: standardTestOverrides(
+      stoppedOutside: _Server(inTime: true),
+      secondFactor: FakeSecondFactorRepository(aal2: true, verifiedTotpId: 'factor'),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byKey(_again), findsOneWidget);
   });
 
   testWidgets('one past its time has no button and says why', (tester) async {
