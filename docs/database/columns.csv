@@ -2203,6 +2203,9 @@ public,customer_quotes,table,8,company_id,uuid,false,,,,false,,
 public,customer_quotes,table,9,site_id,uuid,false,,,,false,,
 public,customer_quotes,table,10,created_by_user,uuid,false,,,,false,,
 public,customer_quotes,table,11,modified_by_user,uuid,false,,,,false,,
+public,customer_quotes,table,12,set_aside_at,timestamp with time zone,false,,,,false,,When an accepted quote was set aside; null for every other quote.
+public,customer_quotes,table,13,set_aside_reason,text,false,,,,false,,"Why an accepted quote was set aside, in the words of the business."
+public,customer_quotes,table,14,set_aside_by_member_id,uuid,false,,,,false,,"The member who set the quote aside: an account of what happened, kept as it was, so it is no foreign key."
 public,customer_vat_numbers,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,customer_vat_numbers,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id; public.members.workspace_id,
 public,customer_vat_numbers,table,3,member_id,uuid,true,,,,false,public.members.id,

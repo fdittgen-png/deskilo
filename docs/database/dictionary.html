@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1565</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1566</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
-<tr><th>Counts</th><td>0 enums, 0 views, 542 tables, 8837 columns, 0 domains, 0 partitions, 1491 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>2cb97dfd1ed25778845a6419710c2b0fda16bd553c48d0c364bfc91443f47ad2</td></tr>
+<tr><th>Counts</th><td>0 enums, 0 views, 542 tables, 8840 columns, 0 domains, 0 partitions, 1491 foreignKeys</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>896f2dc23756d0b6148a4071887230259dc7a8bac042ac95ed48362949a93989</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -6741,7 +6741,7 @@ END)</code></td></tr>
 </tbody></table>
 <p class="muted">Left: tables that reference this one. Right: tables this one references.</p><svg role="img" width="720" height="96" viewBox="0 0 720 96" aria-label="Relations of public.customer_quote_revisions"><rect x="245.0" y="36.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="251.0" y="53.0" font-size="12" fill="currentColor">public.customer_quote_revisions</text><a href="#t-public__customer_quote_conversions"><rect x="5.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="37.0" font-size="12" fill="currentColor">public.customer_quote_conversions</text></a><line x1="235.0" y1="32.0" x2="245.0" y2="48.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__customer_quote_decisions"><rect x="5.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="11.0" y="65.0" font-size="12" fill="currentColor">public.customer_quote_decisions</text></a><line x1="235.0" y1="60.0" x2="245.0" y2="48.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__customer_quotes"><rect x="485.0" y="20.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="37.0" font-size="12" fill="currentColor">public.customer_quotes</text></a><line x1="485.0" y1="32.0" x2="475.0" y2="48.0" stroke="currentColor" opacity="0.4"/><a href="#t-public__payment_term_profiles"><rect x="485.0" y="48.0" width="230" height="24" rx="4" fill="none" stroke="currentColor" opacity="0.6"/><text x="491.0" y="65.0" font-size="12" fill="currentColor">public.payment_term_profiles</text></a><line x1="485.0" y1="60.0" x2="475.0" y2="48.0" stroke="currentColor" opacity="0.4"/></svg>
 </section>
-<section class="obj" id="t-public__customer_quotes" data-s="public.customer_quotes table  id uuid workspace_id uuid subject_member_id uuid reference text status text created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid">
+<section class="obj" id="t-public__customer_quotes" data-s="public.customer_quotes table  id uuid workspace_id uuid subject_member_id uuid reference text status text created_datetime timestamp with time zone modified_datetime timestamp with time zone company_id uuid site_id uuid created_by_user uuid modified_by_user uuid set_aside_at timestamp with time zone set_aside_reason text set_aside_by_member_id uuid">
 <h2>public.customer_quotes <span class="kind">table</span></h2>
 <table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Null</th><th>Default / generated</th><th>Comment</th></tr></thead><tbody>
 <tr id="c-public__customer_quotes__id"><td>1</td><td><code>id</code></td><td>uuid</td><td>NOT NULL</td><td><code>gen_random_uuid()</code></td><td></td></tr>
@@ -6755,10 +6755,15 @@ END)</code></td></tr>
 <tr id="c-public__customer_quotes__site_id"><td>9</td><td><code>site_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__customer_quotes__created_by_user"><td>10</td><td><code>created_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 <tr id="c-public__customer_quotes__modified_by_user"><td>11</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
+<tr id="c-public__customer_quotes__set_aside_at"><td>12</td><td><code>set_aside_at</code></td><td>timestamp with time zone</td><td>null</td><td><code></code></td><td>When an accepted quote was set aside; null for every other quote.</td></tr>
+<tr id="c-public__customer_quotes__set_aside_reason"><td>13</td><td><code>set_aside_reason</code></td><td>text</td><td>null</td><td><code></code></td><td>Why an accepted quote was set aside, in the words of the business.</td></tr>
+<tr id="c-public__customer_quotes__set_aside_by_member_id"><td>14</td><td><code>set_aside_by_member_id</code></td><td>uuid</td><td>null</td><td><code></code></td><td>The member who set the quote aside: an account of what happened, kept as it was, so it is no foreign key.</td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
 <tr><td><code>customer_quotes_check</code></td><td>check</td><td><code>CHECK (((status = 'draft'::text) OR (reference IS NOT NULL)))</code></td></tr>
 <tr><td><code>customer_quotes_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (id)</code></td></tr>
+<tr><td><code>customer_quotes_set_aside</code></td><td>check</td><td><code>CHECK ((((set_aside_at IS NULL) = (set_aside_reason IS NULL)) AND ((set_aside_at IS NULL) OR (status = 'cancelled'::text))))</code></td></tr>
+<tr><td><code>customer_quotes_set_aside_reason</code></td><td>check</td><td><code>CHECK (((char_length(set_aside_reason) &gt;= 1) AND (char_length(set_aside_reason) &lt;= 500)))</code></td></tr>
 <tr><td><code>customer_quotes_status_check</code></td><td>check</td><td><code>CHECK ((status = ANY (ARRAY['draft'::text, 'sent'::text, 'accepted'::text, 'declined'::text, 'cancelled'::text, 'converted'::text])))</code></td></tr>
 <tr><td><code>customer_quotes_workspace_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE</code></td></tr>
 <tr><td><code>customer_quotes_workspace_id_id_key</code></td><td>unique</td><td><code>UNIQUE (workspace_id, id)</code></td></tr>
