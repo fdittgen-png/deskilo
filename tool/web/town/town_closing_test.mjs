@@ -35,6 +35,8 @@ test('overdue is what was due before the day and is not matched, and only what t
       ['E4', 'BA', '2031-02-01', 'Document', 'F3 · Dues'], ['E5', 'BA', '2031-02-01', 'Document', 'F4 · Dues'], ['E6', 'BA', '2031-02-01', 'Document', 'F5 · Flour']]],
   };
   assert.equal(overdueOf(file, { of: (id) => ({ state: id === 'E5' ? 'gap' : 'done' }) }, 'BA', '2031-02-28'), 1000);
+  const till = { ...file, Tickets: [['ID', 'Batch'], [['R1', 'F1'], ['R2', 'F2'], ['R3', 'F3']]] };
+  assert.equal(overdueOf(till, { of: () => ({ state: 'done' }) }, 'BA', '2031-02-28'), overdueOf(file, { of: () => ({ state: 'done' }) }, 'BA', '2031-02-28') - 1000, 'the sum of a day at the till is paid at the counter');
 });
 
 test('an amount is read beside its heading or right below it, and a heading without one says nothing', () => {

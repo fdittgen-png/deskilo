@@ -5,7 +5,7 @@
 // period that has not begun its last day, so the lock is the last thing of that day: nothing of the month can come after it.
 import { MORE, open, typedDate } from '../walk/ways.mjs';
 import { statementsIn, throughStatements } from './before.mjs';
-import { customersWrong, figuresOf, suppliersWrong } from './compare.mjs';
+import { customersWrong, figuresOf, suppliersWrong, tillDays } from './compare.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
 import { Difference, Doubt } from './stops.mjs';
@@ -20,8 +20,9 @@ export function monthOf(date) {
 /** What customers of the business [id] owe at the end of [date] although it was due before, in cents, from the lines that [book] has done. */
 export function overdueOf(file, book, id, date) {
   const rows = table(file, 'Calendar').filter((row) => row.Space === id && row.Date <= date && book.of(row.ID)?.state === 'done');
+  const atTill = tillDays(file);
   const has = (doc, action) => rows.some((row) => row.Action === action && /^F\d+/.exec(row.Detail)?.[0] === doc.ID);
-  return table(file, 'Documents').filter((doc) => doc.Seller === id && doc.CCY === 'EUR' && doc.Due < date && has(doc, 'Document') && !has(doc, 'Bank match'))
+  return table(file, 'Documents').filter((doc) => doc.Seller === id && doc.CCY === 'EUR' && !atTill.has(doc.ID) && doc.Due < date && has(doc, 'Document') && !has(doc, 'Bank match'))
     .reduce((sum, doc) => sum + Math.round(Number(doc.EUR) * 100), 0);
 }
 

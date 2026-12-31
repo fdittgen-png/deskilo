@@ -10,10 +10,13 @@ import { table } from './reader.mjs';
 import { Difference } from './stops.mjs';
 import { euros } from './trade.mjs';
 
+/** The documents of [file] that sum up a day of a till: its receipts are paid at the counter and nobody owes them, and the till has a report of its own. */
+export const tillDays = (file) => new Set((file.Tickets ? table(file, 'Tickets') : []).map((one) => one.Batch));
+
 /** What the pages of the business [id] have to say at the end of [date], in cents, by the lines that [book] has as done. */
 export function figuresOf(file, book, id, date) {
   const documents = new Map(table(file, 'Documents').map((d) => [d.ID, d]));
-  const batches = new Set((file.Tickets ? table(file, 'Tickets') : []).map((one) => one.Batch)); // the till has a report of its own
+  const batches = tillDays(file);
   const settled = new Set(table(file, 'Calendar').filter((row) => row.Space === id && row.Action === 'Settlement').map((row) => /^F\d+/.exec(row.Detail)?.[0]));
   const documentLine = new Map(table(file, 'Calendar').filter((row) => row.Space === id && row.Action === 'Document').map((row) => [/^F\d+/.exec(row.Detail)?.[0], row.ID]));
   const sum = { invoiced: 0, received: 0, owed: 0, toPay: 0, open: [] };
