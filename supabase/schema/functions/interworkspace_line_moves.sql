@@ -27,7 +27,7 @@ begin
   end if;
   v_bill := public.purchase_order_line_bill(p_old.order_id, p_old.line_no);
   if v_bill is not null and (v_other_thing or p_new.quantity < p_old.quantity
-       or (p_new.unit_price_cents, p_new.vat_rate_percent) is distinct from (p_old.unit_price_cents, p_old.vat_rate_percent)) then
+       or (p_new.unit_price_cents, p_new.price_gross, p_new.vat_rate_percent) is distinct from (p_old.unit_price_cents, p_old.price_gross, p_old.vat_rate_percent)) then
     raise exception 'line % is billed', p_old.line_no using errcode = 'DKQ19',
       detail = jsonb_build_object('reason', 'billed', 'line', p_old.line_no, 'bill', v_bill)::text;
   end if;

@@ -9,11 +9,11 @@ AS $function$
   select jsonb_strip_nulls(jsonb_build_object('reference', coalesce(p_order.document_number, p_order.reference),
     'issued_on', (p_order.sent_at at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date, 'wanted_on', p_order.expected_on,
     'currency', p_order.currency,
-    'net_cents', (select sum(round(l.quantity * l.unit_price_cents))::bigint from public.purchase_order_lines l where l.order_id = p_order.id),
+    'net_cents', (select sum((public.purchase_order_line_amounts(l, l.quantity)).net)::bigint from public.purchase_order_lines l where l.order_id = p_order.id),
     'lines', (select jsonb_agg(jsonb_build_object('id', l.id, 'description', l.description, 'quantity', trim_scale(l.quantity)::text,
         'unit', case when l.unit <> '' then jsonb_build_object('code', l.unit, 'label', coalesce(
           (select u.label from public.workspace_units u where u.workspace_id = l.workspace_id and u.code = l.unit), l.unit)) end,
-        'unit_price_cents', l.unit_price_cents,
+        'unit_price_cents', (public.purchase_order_line_amounts(l, 1)).net,
         'article_code', c.code, 'several_codes', case when c.several then true end,
         'variant', public.stock_variant_label(l.variant_id), 'code_of_item', case when c.of_item then true end) order by l.line_no)
       from public.purchase_order_lines l

@@ -10,7 +10,7 @@
 -- the put-away, receipts and allocations are insert-only, and only a buyer who manages
 -- the stock (not a delegated session) writes. Rolled back.
 begin;
-select plan(55);
+select plan(56);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -289,6 +289,16 @@ select pg_temp.run_as(pg_temp.u(1), format($q$select public.save_stock_item_v1(%
 select is((select a.factor_num::text || ' ' || a.inventory_quantity::text || ' ' || m.quantity::text from public.stock_receipt_allocations a join public.stock_movements m on m.id = a.movement_id
             where a.order_line_id = (select id from public.purchase_order_lines where order_id = pg_temp.u(501) and line_no = 1)),
   '12 24.000000 24.000000', 'a carton edited to six pieces later cannot reinterpret the delivery already put away');
+
+-- a price with the VAT in it: the goods are worth the amount before VAT, of the line and not of the piece
+insert into public.purchase_orders (id, workspace_id, year, number, supplier_id, currency, created_by_member_id)
+values (pg_temp.u(577), pg_temp.u(101), 2026, 577, pg_temp.u(401), 'EUR', pg_temp.u(201));
+insert into public.purchase_order_lines select (jsonb_populate_record(l, jsonb_build_object('id', pg_temp.u(578), 'order_id', pg_temp.u(577), 'line_no', 1, 'quantity', 2, 'received_quantity', 0,
+  'unit_price_cents', 17000, 'price_gross', true, 'vat_rate_percent', 20))).* from public.purchase_order_lines l where l.order_id = pg_temp.u(501) and l.line_no = 2;
+do $$ begin perform pg_temp.run_as(pg_temp.u(1), format('select public.mark_purchase_order_sent_v1(%L, %L, %s, %L)::text', pg_temp.u(101), pg_temp.u(577), pg_temp.orev(577), pg_temp.u(776))); end $$;
+do $$ begin perform set_config('t.gross', pg_temp.combined(1, 777, 577, '[{"line_no": 1, "quantity": 2}]', '[' || pg_temp.alloc(1, 2, current_setting('t.main'), ', "cost": {"state": "order_price"}') || ']'), true); end $$;
+select is((select string_agg(l.total_cost_minor::text, ',') from public.stock_lots l join public.stock_receipt_allocations a on a.lot_id = l.id where a.order_line_id = pg_temp.u(578)),
+  '28333', 'two at 170.00 with 20 % VAT in it are worth 283.33: ' || left(current_setting('t.gross'), 200));
 
 -- The business's own deletion still removes everything, history included.
 alter table public.members disable trigger members_protect_last_owner;

@@ -46,7 +46,7 @@ begin
   -- the number the supplier was sent; before it left, the order's own
   select 'purchase_order',o.id,coalesce(o.document_number,o.reference),(coalesce(o.sent_at,coalesce(o.happened_at, o.created_datetime)) at time zone zone_name)::date,
     case when o.closed_at is not null then public.purchase_order_expected_cents(o.id)
-     else (select sum(round(l.quantity*l.unit_price_cents))::bigint from public.purchase_order_lines l where l.order_id=o.id) end,o.currency,o.state,null,coalesce(o.happened_at, o.created_datetime),1
+     else (select sum((public.purchase_order_line_amounts(l,l.quantity)).net)::bigint from public.purchase_order_lines l where l.order_id=o.id) end,o.currency,o.state,null,coalesce(o.happened_at, o.created_datetime),1
    from public.purchase_orders o where buys and o.workspace_id=w and o.project_id=p.id
   union all
   select 'bill',d.id,nullif(btrim(d.original_reference),''),coalesce(d.original_date,d.received_on,(coalesce(d.happened_at, d.created_datetime) at time zone zone_name)::date),

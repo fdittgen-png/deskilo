@@ -30,6 +30,7 @@ declare
   v_closed date;
   v_was jsonb := '[]';
   v_variant uuid;
+  v_gross boolean;
 begin
   v_me := p_actor;
   if p_request_id is null or p_payload is null or jsonb_typeof(p_payload) <> 'object' then
@@ -160,11 +161,18 @@ begin
     if not public.vat_percent_is_known(p_workspace_id, v_rate) then
       perform public.stock_config_refuse(format('lines[%s].vat_rate_percent', n - 1), 'vat_rate_unknown');
     end if;
+    -- an app of before does not send the key: a line with the same words, price and rate keeps its choice
+    v_gross := case when jsonb_typeof(e -> 'price_gross') = 'boolean' then (e ->> 'price_gross')::boolean
+      else exists (select 1 from jsonb_array_elements(v_was) w where (w ->> 'price_gross')::boolean and w ->> 'description' = left(v_desc, 500)
+                      and (w ->> 'unit_price_cents')::bigint = v_price and (w ->> 'vat_rate_percent')::numeric = v_rate) end;
+    if v_gross and v_rate is null then
+      perform public.refuse('DKG11', jsonb_build_object('field', format('lines[%s].price_gross', n - 1), 'reason', 'unexpected'), 'a price with VAT in it needs the rate of the line');
+    end if;
     insert into public.purchase_order_lines
       (workspace_id, order_id, line_no, service_id, description, quantity, unit,
-       unit_price_cents, vat_rate_percent, vat_rate_id, variant_id)
+       unit_price_cents, price_gross, vat_rate_percent, vat_rate_id, variant_id)
     values (p_workspace_id, v_order.id, n, v_item, left(v_desc, 500), v_qty,
-            left(btrim(coalesce(e ->> 'unit', '')), 20), v_price, v_rate, v_rate_id, v_variant);
+            left(btrim(coalesce(e ->> 'unit', '')), 20), v_price, v_gross, v_rate, v_rate_id, v_variant);
   end loop;
 
   return public.purchase_request_end(p_workspace_id, p_request_id, 'order_save', v_digest,

@@ -6,6 +6,6 @@ CREATE OR REPLACE FUNCTION public.purchase_order_expected_cents(p_order_id uuid)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select coalesce(sum(round(l.received_quantity * l.unit_price_cents)), 0)::bigint
+  select coalesce(sum((public.purchase_order_line_amounts(l, l.received_quantity)).net), 0)::bigint
     from public.purchase_order_lines l where l.order_id = p_order_id;
 $function$

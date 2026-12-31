@@ -43,10 +43,11 @@ begin
         continue;
       end if;
       if x.purchase is not null and public.interworkspace_same_thing(p_order, x.sale, x.purchase) then
-        -- the buyer's own words, item and rate stay
+        -- the buyer's own words, item and rate stay, and a price with the VAT in it as long as the seller's is what it comes to before VAT
         v_line := (x.purchase ->> 'id')::uuid;
-        update public.purchase_order_lines l set quantity = (x.sale ->> 'quantity')::numeric, unit_price_cents = (x.sale ->> 'unit_price_cents')::bigint
-         where l.id = v_line and (l.quantity, l.unit_price_cents) is distinct from ((x.sale ->> 'quantity')::numeric, (x.sale ->> 'unit_price_cents')::bigint);
+        update public.purchase_order_lines l set quantity = (x.sale ->> 'quantity')::numeric, price_gross = l.price_gross and (public.purchase_order_line_amounts(l, 1)).net = (x.sale ->> 'unit_price_cents')::bigint,
+              unit_price_cents = case when l.price_gross and (public.purchase_order_line_amounts(l, 1)).net = (x.sale ->> 'unit_price_cents')::bigint then l.unit_price_cents else (x.sale ->> 'unit_price_cents')::bigint end
+         where l.id = v_line and (l.quantity, (public.purchase_order_line_amounts(l, 1)).net) is distinct from ((x.sale ->> 'quantity')::numeric, (x.sale ->> 'unit_price_cents')::bigint);
       else
         select f.item_id, y.id as variant_id, u.known, -- a variant that is none of the buyer's stands in the text, for a person to choose
                left(public.interworkspace_line_text(case when y.id is null then public.interworkspace_variant_text(x.sale) else x.sale end, u.known), 500) as said, case when u.known then coalesce(x.sale #>> '{unit,code}', '') else '' end as unit,
@@ -65,7 +66,8 @@ begin
           v_line := (x.purchase ->> 'id')::uuid;
           update public.purchase_order_lines l set variant_id = n.variant, description = case when n.variant is null then k.said
                 else left(public.interworkspace_line_text(x.sale, l.unit <> ''), 500) end,
-              quantity = (x.sale ->> 'quantity')::numeric, unit_price_cents = (x.sale ->> 'unit_price_cents')::bigint
+              quantity = (x.sale ->> 'quantity')::numeric, price_gross = l.price_gross and (public.purchase_order_line_amounts(l, 1)).net = (x.sale ->> 'unit_price_cents')::bigint,
+              unit_price_cents = case when l.price_gross and (public.purchase_order_line_amounts(l, 1)).net = (x.sale ->> 'unit_price_cents')::bigint then l.unit_price_cents else (x.sale ->> 'unit_price_cents')::bigint end
             from (select public.interworkspace_variant_named(w.service_id, x.sale ->> 'variant') as variant from public.purchase_order_lines w where w.id = v_line) n
            where l.id = v_line;
         elsif x.purchase is null then
@@ -77,7 +79,7 @@ begin
         else
           v_line := (x.purchase ->> 'id')::uuid;
           update public.purchase_order_lines l set service_id = k.item_id, variant_id = k.variant_id, description = k.said, unit = k.unit, quantity = (x.sale ->> 'quantity')::numeric,
-              unit_price_cents = (x.sale ->> 'unit_price_cents')::bigint,
+              unit_price_cents = (x.sale ->> 'unit_price_cents')::bigint, price_gross = false,
               vat_rate_id = case when k.rate_id is null then l.vat_rate_id else k.rate_id end, vat_rate_percent = coalesce(k.percent, l.vat_rate_percent)
            where l.id = v_line;
         end if;
