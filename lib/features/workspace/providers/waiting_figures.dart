@@ -37,7 +37,7 @@ final waitingFigureProvider = FutureProvider.autoDispose
     .family<WaitingFigure?, ({String workspaceId, String source})>((ref, key) async {
       final reader = ref.watch(_readerProvider(key.workspaceId));
       // Heard from before the read goes out: a change that comes while it is under way is not in its answer.
-      _hearChanges(ref, key.source);
+      hearChangesOf(ref, key.source);
       final answer = await reader.ask(key.source);
       if (answer == null) return null;
       if (answer.failed.contains(key.source)) {
@@ -59,8 +59,8 @@ Future<WaitingFigure?> standingWaitingFigure(Ref ref, ({String workspaceId, Stri
   return ref.read(waitingFigureProvider(key).future);
 }
 
-/// Has the figure of [source] read again after each change that touches it.
-void _hearChanges(Ref ref, String source) {
+/// Has the provider of [ref] read [source] again after each change that touches it.
+void hearChangesOf(Ref ref, String source) {
   for (final table in attentionTables) {
     if (!sourcesTouchedBy(ref, table).contains(source)) continue;
     ref.listen(attentionChangeProvider(table), (_, _) => ref.invalidateSelf());

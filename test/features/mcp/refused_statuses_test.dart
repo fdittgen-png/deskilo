@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The operator sends a refused status message again: the same one, once, also when the button is tapped twice.
+import 'package:deskilo/core/demo/data/fake_stopped_outside.dart';
+import 'package:deskilo/core/demo/data/mcp_admin_repository.dart';
+import 'package:deskilo/features/mcp/presentation/widgets/refused_statuses.dart';
+import 'package:deskilo/features/workspace/domain/stopped_outside.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
+
+const _again = ValueKey('refused-statuses-again-s-1');
+
+/// Refuses to send while [refuses].
+class _Server extends FakeStoppedOutside {
+  _Server({required bool inTime})
+    : super(
+        now: DateTime.now,
+        servers: [
+          RefusedStatuses(id: 's-1', server: 'https://partner.example', count: 1, again: inTime, since: DateTime.utc(2026, 12)),
+        ],
+      );
+
+  bool refuses = false;
+
+  @override
+  Future<StatusesAgain> sendAgain(String id) async {
+    if (refuses) throw const PostgrestException(message: 'no', code: 'P0001');
+    return super.sendAgain(id);
+  }
+}
+
+/// Shows the list of [server].
+Future<void> _open(WidgetTester tester, _Server server) async {
+  await pumpApp(tester, const Scaffold(body: SingleChildScrollView(child: RefusedStatusesPart())), overrides: standardTestOverrides(
+    stoppedOutside: server,
+    secondFactor: FakeSecondFactorRepository(aal2: true, verifiedTotpId: 'factor'),
+  ));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  final l10n = AppLocalizationsEn();
+
+  testWidgets('two taps send it once, and then the server is gone from the list', (tester) async {
+    final server = _Server(inTime: true);
+    await _open(tester, server);
+    expect(find.text(l10n.attentionRefusedStatus('https://partner.example', 1)), findsOneWidget);
+    await tester.tap(find.byKey(_again));
+    await tester.tap(find.byKey(_again), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(server.sentAgain, ['s-1']);
+    expect(find.byKey(_again), findsNothing);
+    expect(find.text(l10n.refusedStatusesSent('https://partner.example')), findsOneWidget);
+  });
+
+  testWidgets('one past its time has no button and says why', (tester) async {
+    await _open(tester, _Server(inTime: false));
+    expect(find.byKey(_again), findsNothing);
+    expect(find.textContaining(l10n.refusedStatusesLate), findsOneWidget);
+  });
+
+  testWidgets('a failed sending says so and can be tried again', (tester) async {
+    final server = _Server(inTime: true)..refuses = true;
+    await _open(tester, server);
+    await tester.tap(find.byKey(_again));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.refusedStatusesNotSent), findsOneWidget);
+    server.refuses = false;
+    await tester.tap(find.byKey(_again));
+    await tester.pumpAndSettle();
+    expect(server.sentAgain, ['s-1']);
+  });
+}

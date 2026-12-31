@@ -18,6 +18,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/linked_servers.dart';
 import '../../../workspace/providers/instance_providers.dart';
+import 'refused_statuses.dart';
 import 'second_factor_sheet.dart';
 
 /// The form's address of a server, by its key.
@@ -73,6 +74,7 @@ class LinkedServersSection extends ConsumerWidget {
                       onPressed: () => _remove(context, ref, known, server),
                     ),
                   ),
+                const RefusedStatusesPart(),
                 const SizedBox(height: AppSpacing.sm),
                 Align(
                   alignment: AlignmentDirectional.centerStart,

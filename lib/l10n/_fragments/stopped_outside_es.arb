@@ -1,0 +1,17 @@
+{
+  "attentionStoppedCard": "El pago con tarjeta de {amount} no tiene respuesta y la venta aún no tiene recibo. Mire el terminal y anote lo que dice.",
+  "attentionStoppedSignature": "La venta de {amount} no está firmada y aún no se puede terminar. Vuelva a registrar el pago en la caja.",
+  "attentionStoppedSignatureLeft": "Una venta de {amount} sin terminar sigue abierta en el servicio de firma. Se vuelve a intentar al cerrar una sesión de caja.",
+  "attentionStoppedInvoice": "No se sabe si la factura {number} ({amount}) se envió. Pregunte al cliente e indique si llegó.",
+  "attentionStoppedReminder": "No se sabe si el recordatorio de la factura {number} ({amount}) se envió. Pregunte al cliente e indique si llegó.",
+  "attentionStoppedOrder": "No se sabe si el pedido {number} se envió. Pregunte al proveedor e indique si llegó.",
+  "attentionStoppedNotice": "{count, plural, one{1 persona quizá no sepa qué cambió en una clase. Avísele usted.} other{{count} personas quizá no sepan qué cambió en una clase. Avíseles usted.}}",
+  "attentionStoppedTransfer": "El documento {number} no llegó a la contabilidad y allí falta. Vuelva a transferirlo.",
+  "attentionStoppedTransfers": "{count, plural, one{1 documento no llegó a la contabilidad y allí falta. Vuelva a transferirlo.} other{{count} documentos no llegaron a la contabilidad y allí faltan. Vuelva a transferirlos.}}",
+  "attentionRefusedStatus": "{count, plural, one{{server} rechazó un mensaje sobre el estado de una cuenta. Pregunte el motivo a su operador y envíelo de nuevo.} other{{server} rechazó {count} mensajes sobre el estado de cuentas. Pregunte el motivo a su operador y envíelos de nuevo.}}",
+  "attentionUnreadStopped": "{part, select, cardPayments{No se pudieron leer los pagos con tarjeta sin respuesta} tillSignatures{No se pudieron leer las firmas de las ventas} invoiceMails{No se pudieron leer las facturas y los recordatorios enviados} orderMails{No se pudieron leer los pedidos enviados} classNotices{No se pudieron leer los avisos de las clases} accountingTransfers{No se pudieron leer las transferencias a la contabilidad} other{No se pudieron leer los mensajes a los servidores conectados}}",
+  "refusedStatusesAgain": "Enviar de nuevo",
+  "refusedStatusesSent": "El mismo mensaje sale de nuevo hacia {server} en un minuto.",
+  "refusedStatusesLate": "El plazo en que el otro servidor acepta este mensaje ha terminado y ya no se puede enviar.",
+  "refusedStatusesNotSent": "El mensaje no se envió de nuevo. Inténtelo otra vez."
+}

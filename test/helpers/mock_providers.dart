@@ -49,6 +49,7 @@ import 'package:deskilo/core/demo/data/fake_party_links.dart';
 import 'package:deskilo/core/demo/data/fake_remote_links.dart';
 import 'package:deskilo/core/demo/data/fake_remote_orders.dart';
 import 'package:deskilo/core/demo/data/fake_workspace_templates.dart';
+import 'package:deskilo/core/demo/data/fake_stopped_outside.dart';
 import 'package:deskilo/core/demo/data/finance_kpi_repository.dart'
     show DemoRecordedPaymentsRepository;
 import 'package:deskilo/core/demo/data/guest_participation_repository.dart';
@@ -244,6 +245,7 @@ import 'package:deskilo/features/workspace/providers/workspace_clock_providers.d
 import 'package:deskilo/features/workspace/providers/workspace_fields_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_files_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_host_providers.dart';
+import 'package:deskilo/features/workspace/providers/stopped_outside_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_roles_providers.dart';
 import 'package:flutter/foundation.dart' show ValueChanged;
@@ -434,6 +436,7 @@ List<Override> standardTestOverrides({
   FakeMcpAdminRepository? mcpAdmin,
   FakeMcpOnboardingRepository? mcpOnboarding,
   FakeInstanceRepository? instance,
+  FakeStoppedOutside? stoppedOutside,
   FakeBusinessMoveRepository? businessMove,
   FakeOldRecordsRepository? oldRecords,
   bool severalMoveServers = false,
@@ -733,6 +736,7 @@ List<Override> standardTestOverrides({
     mcpOnboardingRepositoryProvider
         .overrideWithValue(mcpOnboarding ?? FakeMcpOnboardingRepository()),
     instanceRepositoryProvider.overrideWithValue(instance ?? FakeInstanceRepository()),
+    stoppedOutsideRepositoryProvider.overrideWithValue(stoppedOutside ?? FakeStoppedOutside(now: DateTime.now)),
     businessMoveRepositoryProvider.overrideWithValue(businessMove ?? FakeBusinessMoveRepository()),
     // a test with several servers names the clients and the pool itself
     if (!severalMoveServers) oneMoveServer(),

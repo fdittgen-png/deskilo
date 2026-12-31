@@ -1173,6 +1173,7 @@
   "@attentionReconnectAccounting": {
     "description": "What needs you: the line for accounting connections that need signing in again"
   },
+  "attentionRefusedStatus": "{count, plural, one{{server} rechazó un mensaje sobre el estado de una cuenta. Pregunte el motivo a su operador y envíelo de nuevo.} other{{server} rechazó {count} mensajes sobre el estado de cuentas. Pregunte el motivo a su operador y envíelos de nuevo.}}",
   "attentionRejectedEInvoices": "{count, plural, one{Corregir 1 factura electrónica rechazada} other{Corregir {count} facturas electrónicas rechazadas}}",
   "@attentionRejectedEInvoices": {
     "description": "What needs you: the line for e-invoices the platform rejected"
@@ -1205,6 +1206,15 @@
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
   },
+  "attentionStoppedCard": "El pago con tarjeta de {amount} no tiene respuesta y la venta aún no tiene recibo. Mire el terminal y anote lo que dice.",
+  "attentionStoppedInvoice": "No se sabe si la factura {number} ({amount}) se envió. Pregunte al cliente e indique si llegó.",
+  "attentionStoppedNotice": "{count, plural, one{1 persona quizá no sepa qué cambió en una clase. Avísele usted.} other{{count} personas quizá no sepan qué cambió en una clase. Avíseles usted.}}",
+  "attentionStoppedOrder": "No se sabe si el pedido {number} se envió. Pregunte al proveedor e indique si llegó.",
+  "attentionStoppedReminder": "No se sabe si el recordatorio de la factura {number} ({amount}) se envió. Pregunte al cliente e indique si llegó.",
+  "attentionStoppedSignature": "La venta de {amount} no está firmada y aún no se puede terminar. Vuelva a registrar el pago en la caja.",
+  "attentionStoppedSignatureLeft": "Una venta de {amount} sin terminar sigue abierta en el servicio de firma. Se vuelve a intentar al cerrar una sesión de caja.",
+  "attentionStoppedTransfer": "El documento {number} no llegó a la contabilidad y allí falta. Vuelva a transferirlo.",
+  "attentionStoppedTransfers": "{count, plural, one{1 documento no llegó a la contabilidad y allí falta. Vuelva a transferirlo.} other{{count} documentos no llegaron a la contabilidad y allí faltan. Vuelva a transferirlos.}}",
   "attentionSummary": "{count, plural, one{1 cosa le espera} other{{count} cosas le esperan}}",
   "attentionSummaryUnread": "{count, plural, one{No se pudo leer 1 parte: puede faltar algo} other{No se pudieron leer {count} partes: puede faltar algo}}",
   "attentionTakeOfferedPlaces": "{count, plural, one{Tomar {count} plaza de clase que se le ofrece antes de que termine la oferta} other{Tomar {count} plazas de clase que se le ofrecen antes de que terminen las ofertas}}",
@@ -1225,6 +1235,7 @@
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
+  "attentionUnreadStopped": "{part, select, cardPayments{No se pudieron leer los pagos con tarjeta sin respuesta} tillSignatures{No se pudieron leer las firmas de las ventas} invoiceMails{No se pudieron leer las facturas y los recordatorios enviados} orderMails{No se pudieron leer los pedidos enviados} classNotices{No se pudieron leer los avisos de las clases} accountingTransfers{No se pudieron leer las transferencias a la contabilidad} other{No se pudieron leer los mensajes a los servidores conectados}}",
   "attentionUnreadWork": "{part, select, stockLow{No se pudieron leer los artículos que pedir} stockCounts{No se pudieron leer los recuentos que aprobar} stockCountTasks{No se pudieron leer los recuentos cíclicos pendientes} stockTransfers{No se pudieron leer los traspasos en camino} rightsRequests{No se pudieron leer las solicitudes sobre datos personales} linkRequests{No se pudieron leer las solicitudes de vínculo} assistantAccess{No se pudo leer su acceso a los asistentes} other{No se pudo leer una parte de esta lista}}",
   "@attentionUnreadWork": {
     "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
@@ -27716,6 +27727,10 @@
   "@refusalWriteoffPaymentWaits": {
     "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
   },
+  "refusedStatusesAgain": "Enviar de nuevo",
+  "refusedStatusesLate": "El plazo en que el otro servidor acepta este mensaje ha terminado y ya no se puede enviar.",
+  "refusedStatusesNotSent": "El mensaje no se envió de nuevo. Inténtelo otra vez.",
+  "refusedStatusesSent": "El mismo mensaje sale de nuevo hacia {server} en un minuto.",
   "regionalClock": "Reloj",
   "@regionalClock": {
     "description": "#711 - globalization"

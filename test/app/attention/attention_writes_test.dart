@@ -30,6 +30,13 @@ const _records = {
   'stockCountTasks': ['stock_count_tasks'],
   'stockTransfers': ['stock_transfers'],
   'placeOffers': ['session_bookings'],
+  'cardPayments': ['counter_tenders'],
+  'tillSignatures': ['counter_tse_transactions'],
+  'invoiceMails': ['invoice_email_sends', 'reminder_email_sends'],
+  'orderMails': ['purchase_order_sends'],
+  'classNotices': ['session_notice_deliveries'],
+  'accountingTransfers': ['accounting_deliveries'],
+  'refusedStatuses': ['identity_status_outbox'],
 };
 
 /// Sent by a read each time it opens, not by a person's act: what they change comes with the change feed.

@@ -25,6 +25,8 @@ import '../../providers/attention_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../feature_names.dart';
 import 'attention_leaver_row.dart';
+import 'attention_stopped_words.dart';
+import 'attention_unread_words.dart';
 import 'local_setup_views.dart' show eventTypeWord;
 import 'workspace_readiness_card.dart' show readinessAreaLabel;
 
@@ -338,7 +340,13 @@ String _attentionTitle(AppLocalizations l10n, Attention item, AppFormat format) 
       AttentionAction.payMyDocuments => l10n.attentionPayMyDocuments(item.count),
       AttentionAction.answerMessageRequests =>
         l10n.attentionAnswerMessageRequests(item.count),
-      AttentionAction.retryRead => _unreadTitle(l10n, item.subject),
+      AttentionAction.answerCardPayment ||
+      AttentionAction.checkSaleSignature ||
+      AttentionAction.sayWhetherMailArrived ||
+      AttentionAction.tellClassYourself ||
+      AttentionAction.deliverToAccountingAgain ||
+      AttentionAction.askServerOperator => attentionStoppedTitle(l10n, item, format),
+      AttentionAction.retryRead => attentionUnreadTitle(l10n, item.subject),
     };
 
 /// The sentence of a line saying how many switched-on features wait for the
@@ -377,61 +385,6 @@ String _openPlacesTitle(AppLocalizations l10n, Attention item, AppFormat format)
         null => '',
       },
     );
-
-/// The parts of money's work beyond the invoices, which name what could not
-/// be read in a sentence of their own.
-const _moneyParts = {
-  'openClassPlaces',
-  'purchaseApprovals',
-  'settlementReviews',
-  'eInvoiceInbox',
-  'bankLines',
-  'vatReturns',
-  'accountingConnections',
-};
-
-/// The parts of the stock's, the people's and the assistant's work, which
-/// name what could not be read in a sentence of their own.
-const _workParts = {
-  'stockLow',
-  'stockCounts',
-  'stockCountTasks',
-  'stockTransfers',
-  'rightsRequests',
-  'linkRequests',
-  'assistantAccess',
-};
-
-/// The parts of the person's own work, which name what could not be read in
-/// a sentence of their own.
-const _yourParts = {
-  'placeOffers',
-  'lostBookings',
-  'myDocuments',
-  'messageRequests',
-};
-
-/// The rentals to invoice, which say what could not be read in a sentence of their own.
-const _rentalParts = {'rentals'};
-
-/// What goes on with businesses on other servers, of suppliers, customers and orders: one sentence for all.
-const _otherServerParts = {'otherServers', 'otherServerCustomers', 'otherServerOrders'};
-
-/// The sentence of a row saying that [part] could not be read.
-String _unreadTitle(AppLocalizations l10n, String part) =>
-    _rentalParts.contains(part)
-        ? l10n.attentionRentalsUnread
-        : part == 'goodsProofs'
-        ? l10n.attentionGoodsProofsUnread
-        : _otherServerParts.contains(part)
-        ? l10n.attentionOtherServersUnread
-        : _moneyParts.contains(part)
-        ? l10n.attentionUnreadMoney(part)
-        : _workParts.contains(part)
-        ? l10n.attentionUnreadWork(part)
-        : _yourParts.contains(part)
-        ? l10n.attentionUnreadYours(part)
-        : l10n.attentionUnread(part);
 
 /// The sentence of an entry of the invoicing "To do": [Attention.subject]
 /// names the entry by its kind, so the workspace needs no word of money's.
@@ -495,6 +448,11 @@ String _usualRoute(AttentionAction action) => switch (action) {
       // shell keeps them at, so these are only the legacy addresses.
       AttentionAction.payMyDocuments => Routes.accountActivity,
       AttentionAction.answerMessageRequests => '${Routes.me}?tab=messages',
+      AttentionAction.answerCardPayment || AttentionAction.checkSaleSignature => Routes.tillReceipts,
+      AttentionAction.sayWhetherMailArrived => '/invoices',
+      AttentionAction.tellClassYourself => Routes.sessionRoster,
+      AttentionAction.deliverToAccountingAgain => Routes.moneyAccounting,
+      AttentionAction.askServerOperator => Routes.server,
       // Never opened: a tap on this row reads the part again (AttentionRow.open).
       AttentionAction.retryRead => '/attention',
     };

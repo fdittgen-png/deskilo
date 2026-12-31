@@ -26,6 +26,7 @@ import '../../features/workspace/providers/customer_kpi_providers.dart';
 import '../../features/workspace/providers/item_kpi_providers.dart';
 import '../../features/workspace/providers/kpi_providers.dart';
 import '../../features/workspace/providers/sales_kpi_providers.dart';
+import '../../features/workspace/providers/stopped_outside_providers.dart';
 import '../../features/workspace/providers/vendor_kpi_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../settings/active_settings.dart';
@@ -49,6 +50,7 @@ import 'data/fake_business_receivables.dart';
 import 'data/fake_customer_orders.dart';
 import 'data/fake_customer_quotes.dart';
 import 'data/fake_remote_orders.dart' show RemoteItemHere;
+import 'data/fake_stopped_outside.dart';
 import 'data/item_kpi_repository.dart';
 import 'data/kpi_repositories.dart';
 import 'data/money/demo_goods_delivery.dart' show demoDeliveriesSeeded, demoGoodsLeaveWithInvoice;
@@ -225,6 +227,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     businessLinkRepositoryProvider.overrideWith((ref) => demoBusinessLinks(fixture)),
     // the connections with businesses on another server: one set for the visit
     remoteLinkRepositoryProvider.overrideWith((ref) => demoRemoteLinks(fixture, () => ref.read(clockProvider).now())),
+    // nothing leaves the Demo, so nothing stops on its way out
+    stoppedOutsideRepositoryProvider.overrideWithValue(FakeStoppedOutside(now: DateTime.now)),
     // the orders with them, whose steps change the space's own purchase orders and sales orders
     remoteOrderRepositoryProvider.overrideWith((ref) => demoRemoteOrders(fixture)
       ..itemHere = (id) => _itemHere(ref, fixture, id)),

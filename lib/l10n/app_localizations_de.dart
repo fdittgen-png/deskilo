@@ -2654,6 +2654,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionRefusedStatus(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$server hat $count Nachrichten über den Stand von Konten abgelehnt. Fragen Sie den Betreiber nach dem Grund und senden Sie sie noch einmal.',
+      one:
+          '$server hat eine Nachricht über den Stand eines Kontos abgelehnt. Fragen Sie den Betreiber nach dem Grund und senden Sie sie noch einmal.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionRejectedEInvoices(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2756,6 +2769,65 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionStoppedCard(String amount) {
+    return 'Kartenzahlung über $amount ohne Antwort, der Verkauf hat noch keinen Beleg. Sehen Sie am Terminal nach und halten Sie fest, was es sagt.';
+  }
+
+  @override
+  String attentionStoppedInvoice(String number, String amount) {
+    return 'Nicht bekannt, ob Rechnung $number ($amount) versendet wurde. Fragen Sie den Kunden und geben Sie an, ob sie ankam.';
+  }
+
+  @override
+  String attentionStoppedNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Personen wissen vielleicht nicht, was sich bei einem Kurs geändert hat. Sagen Sie es ihnen selbst.',
+      one: '1 Person weiß vielleicht nicht, was sich bei einem Kurs geändert hat. Sagen Sie es ihr selbst.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionStoppedOrder(String number) {
+    return 'Nicht bekannt, ob Bestellung $number versendet wurde. Fragen Sie den Lieferanten und geben Sie an, ob sie ankam.';
+  }
+
+  @override
+  String attentionStoppedReminder(String number, String amount) {
+    return 'Nicht bekannt, ob die Mahnung zu Rechnung $number ($amount) versendet wurde. Fragen Sie den Kunden und geben Sie an, ob sie ankam.';
+  }
+
+  @override
+  String attentionStoppedSignature(String amount) {
+    return 'Der Verkauf über $amount ist nicht signiert und kann noch nicht abgeschlossen werden. Nehmen Sie die Zahlung an der Kasse noch einmal auf.';
+  }
+
+  @override
+  String attentionStoppedSignatureLeft(String amount) {
+    return 'Ein nicht abgeschlossener Verkauf über $amount ist beim Signaturdienst noch offen. Der nächste Kassenabschluss versucht es wieder.';
+  }
+
+  @override
+  String attentionStoppedTransfer(String number) {
+    return 'Beleg $number ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.';
+  }
+
+  @override
+  String attentionStoppedTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Belege sind nicht in der Buchhaltung angekommen, dort fehlen sie. Übertragen Sie sie noch einmal.',
+      one: '1 Beleg ist nicht in der Buchhaltung angekommen, dort fehlt er. Übertragen Sie ihn noch einmal.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionSummary(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2833,6 +2905,25 @@ class AppLocalizationsDe extends AppLocalizations {
       'accountingConnections':
           'Die Buchhaltungsverbindungen konnten nicht gelesen werden',
       'other': 'Ein Teil dieser Liste konnte nicht gelesen werden',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadStopped(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'cardPayments':
+          'Die Kartenzahlungen ohne Antwort konnten nicht gelesen werden',
+      'tillSignatures':
+          'Die Signaturen der Verkäufe konnten nicht gelesen werden',
+      'invoiceMails': 'Die versendeten Rechnungen und Mahnungen konnten nicht gelesen werden',
+      'orderMails': 'Die versendeten Bestellungen konnten nicht gelesen werden',
+      'classNotices':
+          'Die Nachrichten zu den Kursen konnten nicht gelesen werden',
+      'accountingTransfers':
+          'Die Übertragungen in die Buchhaltung konnten nicht gelesen werden',
+      'other':
+          'Die Nachrichten an verbundene Server konnten nicht gelesen werden',
     });
     return '$_temp0';
   }
@@ -57709,6 +57800,22 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalWriteoffPaymentWaits =>
       'Eine Zahlung zu dieser Rechnung wartet auf ihre Freigabe. Geben Sie sie zuerst frei oder lehnen Sie sie ab, dann können Sie den Rest erlassen.';
+
+  @override
+  String get refusedStatusesAgain => 'Noch einmal senden';
+
+  @override
+  String get refusedStatusesLate =>
+      'Die Zeit, in der der andere Server diese Nachricht annimmt, ist vorbei. Sie kann nicht mehr gesendet werden.';
+
+  @override
+  String get refusedStatusesNotSent =>
+      'Die Nachricht wurde nicht noch einmal gesendet. Versuchen Sie es noch einmal.';
+
+  @override
+  String refusedStatusesSent(String server) {
+    return 'Dieselbe Nachricht geht innerhalb einer Minute noch einmal an $server.';
+  }
 
   @override
   String get regionalClock => 'Uhr';

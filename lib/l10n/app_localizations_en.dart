@@ -2629,6 +2629,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionRefusedStatus(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$server refused $count messages about the status of accounts. Ask its operator why, then send them again.',
+      one:
+          '$server refused a message about the status of an account. Ask its operator why, then send it again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionRejectedEInvoices(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2730,6 +2743,65 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionStoppedCard(String amount) {
+    return 'Card payment of $amount has no answer, so the sale has no receipt yet. Look at the terminal and record what it says.';
+  }
+
+  @override
+  String attentionStoppedInvoice(String number, String amount) {
+    return 'Not known whether invoice $number ($amount) was sent. Ask the customer and say whether it arrived.';
+  }
+
+  @override
+  String attentionStoppedNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count people may not know what changed about a class. Tell them yourself.',
+      one: '1 person may not know what changed about a class. Tell them yourself.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionStoppedOrder(String number) {
+    return 'Not known whether purchase order $number was sent. Ask the supplier and say whether it arrived.';
+  }
+
+  @override
+  String attentionStoppedReminder(String number, String amount) {
+    return 'Not known whether the reminder for invoice $number ($amount) was sent. Ask the customer and say whether it arrived.';
+  }
+
+  @override
+  String attentionStoppedSignature(String amount) {
+    return 'The sale of $amount is not signed, so it cannot be finished yet. Take the payment again at the till.';
+  }
+
+  @override
+  String attentionStoppedSignatureLeft(String amount) {
+    return 'A sale of $amount that was not finished is still open at the signing service. It is tried again when a till session is closed.';
+  }
+
+  @override
+  String attentionStoppedTransfer(String number) {
+    return 'Document $number did not reach the accounting, so the books there are incomplete. Deliver it again.';
+  }
+
+  @override
+  String attentionStoppedTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count documents did not reach the accounting, so the books there are incomplete. Deliver them again.',
+      one: '1 document did not reach the accounting, so the books there are incomplete. Deliver it again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionSummary(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2801,6 +2873,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'openClassPlaces': 'The class places still open could not be read',
       'accountingConnections': 'The accounting connections could not be read',
       'other': 'A part of this list could not be read',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadStopped(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'cardPayments': 'The card payments without an answer could not be read',
+      'tillSignatures': 'The signatures of the sales could not be read',
+      'invoiceMails': 'The sent invoices and reminders could not be read',
+      'orderMails': 'The sent purchase orders could not be read',
+      'classNotices': 'The notices of the classes could not be read',
+      'accountingTransfers':
+          'The transfers to the accounting could not be read',
+      'other': 'The messages to joined servers could not be read',
     });
     return '$_temp0';
   }
@@ -57162,6 +57249,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalWriteoffPaymentWaits =>
       'A payment of this invoice waits for approval. Approve or refuse it first, then you can give up the rest.';
+
+  @override
+  String get refusedStatusesAgain => 'Send again';
+
+  @override
+  String get refusedStatusesLate =>
+      'The time in which the other server accepts this message is over, so it can no longer be sent.';
+
+  @override
+  String get refusedStatusesNotSent =>
+      'The message was not sent again. Try once more.';
+
+  @override
+  String refusedStatusesSent(String server) {
+    return 'The same message goes to $server again within a minute.';
+  }
 
   @override
   String get regionalClock => 'Clock';

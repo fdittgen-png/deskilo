@@ -173,6 +173,24 @@ enum AttentionAction {
   /// Confirm or set up to where changes of the orders with a linked business are taken over; [Attention.business] names it.
   setLinkLimit,
 
+  /// Record what the terminal said about a card payment without an answer; [Attention.owed] is its amount.
+  answerCardPayment,
+
+  /// Look at a sale whose signature got no answer.
+  checkSaleSignature,
+
+  /// Say whether an e-mail arrived; [Attention.subject] is what it carried and [Attention.number] names the document.
+  sayWhetherMailArrived,
+
+  /// Tell the people of a class yourself what a notice did not; [Attention.count] how many.
+  tellClassYourself,
+
+  /// Deliver the documents the accounting refused again; [Attention.number] names the one, when it is one.
+  deliverToAccountingAgain,
+
+  /// Ask the operator of a joined server that refused status messages; [Attention.business] is its address.
+  askServerOperator,
+
   /// Renew my assistant access before it ends.
   renewAssistantAccess,
 
@@ -225,6 +243,7 @@ class Attention {
     this.leaver,
     this.business = '',
     this.address = '',
+    this.number = '',
     this.done,
   });
 
@@ -290,6 +309,9 @@ class Attention {
 
   /// The linked business, or the one on another server whose order the line is about; empty for every other line.
   final String business;
+
+  /// The number of the document that stopped outside DesKilo; empty for every other line.
+  final String number;
 
   /// Says that the work of the line is done, for a line the person ends here with one tap; null for a line that ends elsewhere.
   final Future<void> Function()? done;

@@ -3492,6 +3492,20 @@
       }
     }
   },
+  "attentionRefusedStatus": "{count, plural, one{{server} refused a message about the status of an account. Ask its operator why, then send it again.} other{{server} refused {count} messages about the status of accounts. Ask its operator why, then send them again.}}",
+  "@attentionRefusedStatus": {
+    "description": "Line of What needs you for the operator, and title on the server page: a joined server refused messages about the status of an account.",
+    "placeholders": {
+      "server": {
+        "type": "String",
+        "example": "https://partner.example"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "attentionRejectedEInvoices": "{count, plural, one{Correct 1 rejected e-invoice} other{Correct {count} rejected e-invoices}}",
   "@attentionRejectedEInvoices": {
     "description": "What needs you: the line for e-invoices the platform rejected",
@@ -3584,6 +3598,104 @@
       }
     }
   },
+  "attentionStoppedCard": "Card payment of {amount} has no answer, so the sale has no receipt yet. Look at the terminal and record what it says.",
+  "@attentionStoppedCard": {
+    "description": "Line of What needs you: a card payment at the till has had no answer for 15 minutes; the line opens the receipts of the till.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "24.00 €"
+      }
+    }
+  },
+  "attentionStoppedInvoice": "Not known whether invoice {number} ({amount}) was sent. Ask the customer and say whether it arrived.",
+  "@attentionStoppedInvoice": {
+    "description": "Line of What needs you: nobody knows whether the e-mail with an invoice was sent; the line opens the invoice.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "F-2026-0012"
+      },
+      "amount": {
+        "type": "String",
+        "example": "24.00 €"
+      }
+    }
+  },
+  "attentionStoppedNotice": "{count, plural, one{1 person may not know what changed about a class. Tell them yourself.} other{{count} people may not know what changed about a class. Tell them yourself.}}",
+  "@attentionStoppedNotice": {
+    "description": "Line of What needs you: a push notice about a coming class did not arrive or nobody knows; the line opens the list of the class.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "attentionStoppedOrder": "Not known whether purchase order {number} was sent. Ask the supplier and say whether it arrived.",
+  "@attentionStoppedOrder": {
+    "description": "Line of What needs you: nobody knows whether the e-mail with a purchase order was sent; the line opens the order.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "F-2026-0012"
+      }
+    }
+  },
+  "attentionStoppedReminder": "Not known whether the reminder for invoice {number} ({amount}) was sent. Ask the customer and say whether it arrived.",
+  "@attentionStoppedReminder": {
+    "description": "Line of What needs you: nobody knows whether the e-mail with a payment reminder was sent; the line opens the invoice.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "F-2026-0012"
+      },
+      "amount": {
+        "type": "String",
+        "example": "24.00 €"
+      }
+    }
+  },
+  "attentionStoppedSignature": "The sale of {amount} is not signed, so it cannot be finished yet. Take the payment again at the till.",
+  "@attentionStoppedSignature": {
+    "description": "Line of What needs you: the signing service gave no answer for a sale; the line opens the receipts of the till.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "24.00 €"
+      }
+    }
+  },
+  "attentionStoppedSignatureLeft": "A sale of {amount} that was not finished is still open at the signing service. It is tried again when a till session is closed.",
+  "@attentionStoppedSignatureLeft": {
+    "description": "Line of What needs you: a transaction at the signing service is still open after a till session was closed; the line opens the cash drawer.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "24.00 €"
+      }
+    }
+  },
+  "attentionStoppedTransfer": "Document {number} did not reach the accounting, so the books there are incomplete. Deliver it again.",
+  "@attentionStoppedTransfer": {
+    "description": "Line of What needs you: the accounting program refused one document; the line opens the accounting page.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "F-2026-0012"
+      }
+    }
+  },
+  "attentionStoppedTransfers": "{count, plural, one{1 document did not reach the accounting, so the books there are incomplete. Deliver it again.} other{{count} documents did not reach the accounting, so the books there are incomplete. Deliver them again.}}",
+  "@attentionStoppedTransfers": {
+    "description": "Line of What needs you: the accounting program refused documents; the line opens the accounting page.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "attentionSummary": "{count, plural, one{1 thing waits for you} other{{count} things wait for you}}",
   "@attentionSummary": {
     "description": "What needs you: the line above the list, how many lines of work wait for the person",
@@ -3638,6 +3750,16 @@
     "placeholders": {
       "part": {
         "type": "String"
+      }
+    }
+  },
+  "attentionUnreadStopped": "{part, select, cardPayments{The card payments without an answer could not be read} tillSignatures{The signatures of the sales could not be read} invoiceMails{The sent invoices and reminders could not be read} orderMails{The sent purchase orders could not be read} classNotices{The notices of the classes could not be read} accountingTransfers{The transfers to the accounting could not be read} other{The messages to joined servers could not be read}}",
+  "@attentionUnreadStopped": {
+    "description": "Line of What needs you: which part of the work that stopped outside DesKilo could not be read.",
+    "placeholders": {
+      "part": {
+        "type": "String",
+        "example": "cardPayments"
       }
     }
   },
@@ -75685,6 +75807,28 @@
   "refusalWriteoffPaymentWaits": "A payment of this invoice waits for approval. Approve or refuse it first, then you can give up the rest.",
   "@refusalWriteoffPaymentWaits": {
     "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
+  },
+  "refusedStatusesAgain": "Send again",
+  "@refusedStatusesAgain": {
+    "description": "Button for the operator: sends the refused message to the joined server again, the same one."
+  },
+  "refusedStatusesLate": "The time in which the other server accepts this message is over, so it can no longer be sent.",
+  "@refusedStatusesLate": {
+    "description": "Said to the operator where a refused message is past the time in which the other server accepts it."
+  },
+  "refusedStatusesNotSent": "The message was not sent again. Try once more.",
+  "@refusedStatusesNotSent": {
+    "description": "Said when sending a refused message again did not work."
+  },
+  "refusedStatusesSent": "The same message goes to {server} again within a minute.",
+  "@refusedStatusesSent": {
+    "description": "Notice after the operator sent a refused message again.",
+    "placeholders": {
+      "server": {
+        "type": "String",
+        "example": "https://partner.example"
+      }
+    }
   },
   "regionalClock": "Clock",
   "@regionalClock": {

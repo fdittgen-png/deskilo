@@ -24,6 +24,7 @@ import 'attention_sources/money_attention_sources.dart';
 import 'attention_sources/money_review_attention_sources.dart';
 import 'attention_sources/people_attention_sources.dart';
 import 'attention_sources/stock_attention_sources.dart';
+import 'attention_sources/stopped_outside_attention_sources.dart';
 import 'attention_sources/yours_attention_sources.dart';
 import 'attention_writes.dart';
 
@@ -36,6 +37,7 @@ final List<Override> attentionFromFeatures = [
     ...workspaceAttentionSources,
     ...moneyAttentionSources,
     ...moneyReviewAttentionSources,
+    ...stoppedOutsideAttentionSources,
     ...stockAttentionSources,
     ...peopleAttentionSources,
     openSessionsAttention,

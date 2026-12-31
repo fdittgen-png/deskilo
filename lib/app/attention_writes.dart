@@ -197,4 +197,30 @@ const attentionWrites = <String, Set<String>>{
     'session_mark_attendance_v1', 'session_move_booking_v1', 'session_place_settle_v1', 'session_walk_in_v1',
     'session_withdrawal_settle_v1',
   },
+  // an answer recorded, or the sale it belongs to gone on
+  'cardPayments': {
+    'counter_board_receipt_draft_v1', 'counter_board_receipt_finalize_v1', 'counter_hanging_receipts_v1',
+    'counter_invoice_payment_reverse_v1', 'counter_invoice_payment_v1', 'counter_offline_sync_v1', 'counter_receipt_draft_v1',
+    'counter_receipt_end_v1', 'counter_receipt_finalize_v1', 'counter_tender_reconcile_v1', 'counter_tender_request_v1',
+    'counter_tender_resolve_v1', 'counter_tenders', 'counter_tse_transfer_begin_v1',
+  },
+  // a sale signed, or its transaction swept after a till session
+  'tillSignatures': {
+    'counter_board_receipt_draft_v1', 'counter_offline_sync_v1', 'counter_receipt_draft_v1', 'counter_receipt_end_v1',
+    'counter_tse_begin_v1', 'counter_tse_correction_begin_v1', 'counter_tse_lifecycle_v1', 'counter_tse_sweep_v1',
+    'counter_tse_transactions', 'counter_tse_transfer_begin_v1', 'counter-tse-de',
+  },
+  // an e-mail sent, and what a person says of one
+  'invoiceMails': {
+    'begin_invoice_email_v1', 'begin_reminder_email_v1', 'invoice_email_sends', 'reminder_email_sends', 'resolve_invoice_email_v1',
+    'resolve_reminder_email_v1', 'send-invoice-email', 'send-reminder-email',
+  },
+  'orderMails': {
+    'begin_purchase_order_send_v1', 'purchase_order_sends', 'resolve_purchase_order_send_v1', 'send-purchase-order',
+  },
+  'classNotices': {'session_notice_deliveries', 'workspace_day_run_v1'},
+  'accountingTransfers': {
+    'accounting-connect', 'accounting_deliveries', 'record_accounting_delivery', 'record_file_deliveries_v1',
+  },
+  'refusedStatuses': {'identity_status_outbox', 'instance_refused_statuses_again_v1'},
 };
