@@ -2,6 +2,7 @@
 //
 // What the page of the books reads beside the chart: the day the accounts
 // apply from, and whether the year's journal can be written.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceDay;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show BookPeriod;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

@@ -2,7 +2,7 @@
 //
 // The sales at the till an accounting export leaves out: which periods its files cover, and the same words in the folder
 // for the accountant.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice, InvoiceDay;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

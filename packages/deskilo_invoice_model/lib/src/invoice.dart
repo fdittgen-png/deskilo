@@ -394,23 +394,6 @@ sealed class Invoice with _$Invoice implements SystemStamped {
   /// only, every operation happens on the settlement.
   bool get isFolded => settledByInvoiceId != null && !isVoided;
 
-  /// The calendar day it was issued on, date-only, on the clock [issuedAt] carries. A day (the first of a period, a
-  /// booking date) is compared with this one: compared with the moment it would be read on the device's clock.
-  DateTime get issuedOn => _dayOf(issuedAt);
-
-  /// Whether it was issued in the days from [from] up to and without [to]: calendar days, on whatever clock they are given.
-  bool issuedWithin(DateTime from, DateTime to) {
-    DateTime day(DateTime d) => DateTime.utc(d.year, d.month, d.day);
-    final on = day(issuedAt);
-    return !on.isBefore(day(from)) && on.isBefore(day(to));
-  }
-
-  /// The calendar day it was cancelled on, as [issuedOn]; null while it stands.
-  DateTime? get voidedOn => switch (voidedAt) {
-        null => null,
-        final at => _dayOf(at),
-      };
-
   /// The invoice of a stored [row]. [clock] puts a moment on the clock of the business that issued it: the server keeps
   /// moments, and every paper, e-invoice and export reads the day of an invoice off [issuedAt] and [voidedAt].
   factory Invoice.fromRow(Map<String, dynamic> row, {required DateTime Function(DateTime moment) clock}) => Invoice(
@@ -462,9 +445,6 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     attendance: _attendanceOf(row['details']),
   );
 }
-
-/// The day [moment] falls on, date-only, on the clock it carries.
-DateTime _dayOf(DateTime moment) => DateTime(moment.year, moment.month, moment.day);
 
 /// The party the [parties] of an invoice keep under [role]; null when they name none.
 InvoiceParty? _partyOf(Object? parties, String role) => switch ((parties as Map?)?[role]) {
