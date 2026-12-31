@@ -11,6 +11,7 @@ import '../domain/event_decision.dart';
 import '../domain/event_repository.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
+import 'asked_half_days.dart';
 import 'supabase_stuck_decisions.dart';
 
 class SupabaseEventRepository with SupabaseStuckDecisions implements EventRepository {
@@ -149,6 +150,28 @@ class SupabaseEventRepository with SupabaseStuckDecisions implements EventReposi
       'p_reason': reason,
     });
     return result as String;
+  }
+
+  @override
+  Future<int> fetchWaitingHalfDays(
+    String workspaceId, {
+    required String memberId,
+    required String period,
+  }) async {
+    final rows = await fetchAllPages(
+      table: ServerTable.events,
+      build: () => _newestFirst(
+        _client
+            .from(ServerTable.events)
+            .select()
+            .eq('workspace_id', workspaceId)
+            .eq('type', EventType.quota.dbName)
+            .eq('status', EventStatus.pending.name)
+            .eq('actor_member_id', memberId)
+            .eq('payload->>period', period),
+      ),
+    );
+    return askedHalfDaysOf(rows.map(_fromRow), memberId: memberId, period: period);
   }
 
   @override

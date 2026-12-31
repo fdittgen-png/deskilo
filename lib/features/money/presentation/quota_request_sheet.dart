@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The request for more half days in one month. While the answer to a sent request is not known the number rests and the
-// button sends the same request, which the server files once. What the person asked for in that month and still waits
-// for a decision is said before anything more is sent.
+// button sends the same request, which the server files once; what became of it meanwhile is said, and only a request
+// that no longer stands is followed by a new one. What the person asked for in that month and still waits for a decision
+// is said before anything more is sent.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,9 +12,11 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../events/domain/event_repository.dart';
+import '../../events/domain/workspace_event.dart';
 import '../../events/providers/asked_half_days_provider.dart';
 import '../providers/outstanding_attempts.dart';
 import '../providers/outstanding_requests.dart';
@@ -74,6 +77,9 @@ class QuotaRequestForm {
 
   String get _key => '$workspaceId|$period';
 
+  /// The month the half days are asked for.
+  BusinessMonth get _month => (workspaceId: workspaceId, period: period);
+
   int? get _count => switch (int.tryParse(_fields[_countField].text.trim())) {
     final count? when count >= 1 && count <= _halfDaysMax => count,
     _ => null,
@@ -112,39 +118,58 @@ class QuotaRequestForm {
   /// said above the number, also when the form is opened again.
   Future<String?> _submit() async {
     if (!_outstanding.isSignedIn(_form)) return l10n.payBackAccountUnconfirmed;
+    final again = _unknown;
     final attempt = _sent = _taken();
     _asking = true;
     _outstanding[_key] = attempt;
     try {
       _unknown = false;
+      final events = _form.read(eventRepositoryProvider);
+      String? id;
       final problem = await guardSave(
         domain: 'money',
         message: 'quota request failed',
         requestId: attempt.requestId,
-        action: () => _form
-            .read(eventRepositoryProvider)
-            .requestQuotaExtension(
-              workspaceId,
-              requestId: attempt.requestId,
-              period: period,
-              halfDays: attempt.halfDays,
-            ),
+        action: () async => id = await events.requestQuotaExtension(
+          workspaceId,
+          requestId: attempt.requestId,
+          period: period,
+          halfDays: attempt.halfDays,
+        ),
         problem: (error) {
           _unknown = requestMayStand(error);
           return requestFailureText(l10n, error);
         },
       );
       if (!_unknown) _outstanding.remove(_key);
+      // a request whose answer was missing may have been decided since
+      final fate = problem == null && again ? await _fateOf(events, id!) : RequestFate.waits;
+      if (fate == RequestFate.gone) _sent = null;
       final context = _form.context;
       if (!context.mounted) return problem;
-      // Also without an answer: the list then shows whether the request arrived.
-      _form.invalidate(eventsProvider);
-      if (problem == null) AppSnack.success(context, l10n.quotaRequestPending);
-      return _unknown ? '' : problem;
+      // Also without an answer: the lists then show whether the request arrived.
+      _form
+        ..invalidate(eventsProvider)
+        ..invalidate(askedHalfDaysProvider(_month));
+      if (problem != null) return _unknown ? '' : problem;
+      return sayRequestFate(context, fate, waits: l10n.quotaRequestPending);
     } finally {
       _asking = false;
     }
   }
+
+  /// What became of the request [id], as the server has it now.
+  Future<RequestFate> _fateOf(EventRepository events, String id) => guardRead(
+    domain: 'money',
+    message: 'quota request could not be read again',
+    read: () async => switch ((await events.fetchEvent(id))?.status) {
+      EventStatus.pending => RequestFate.waits,
+      EventStatus.confirmed || EventStatus.applied => RequestFate.approved,
+      EventStatus.rejected || EventStatus.expired || EventStatus.withdrawn => RequestFate.gone,
+      EventStatus.unknown || null => RequestFate.unread,
+    },
+    fallback: (_) => RequestFate.unread,
+  );
 
   /// The request made of the number as it stands: the same number keeps its id until it is answered.
   QuotaAttempt _taken() {
@@ -180,17 +205,37 @@ class QuotaRequestForm {
     ),
   ];
 
-  /// What the person already asked for in this month and nobody decided yet; nothing while there is none.
+  /// What the person already asked for in this month and nobody decided yet; nothing while there is none. While the answer
+  /// to a request is missing it may be among them, and what is sent again adds nothing: only else the next one is said to
+  /// come on top.
   Widget _waiting() => Consumer(
     builder: (context, ref, _) {
-      final waits = ref.watch(askedHalfDaysProvider(period)).settled ?? 0;
+      final read = ref.watch(askedHalfDaysProvider(_month));
+      if (read.hasError && !read.hasValue) {
+        return ReadFailureBanner(
+          error: read.error!,
+          onRetry: () => ref.invalidate(askedHalfDaysProvider(_month)),
+          retryKey: const ValueKey('quota-request-waiting-retry'),
+        );
+      }
+      final waits = read.settled ?? 0; // empty-ok: still reading, a failure is said above
       return waits == 0
           ? const SizedBox.shrink()
           : Padding(
               padding: const EdgeInsets.only(top: AppSpacing.md),
-              child: Text(
-                l10n.quotaRequestWaiting(waits),
-                key: const ValueKey('quota-request-waiting'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    l10n.quotaRequestWaiting(waits),
+                    key: const ValueKey('quota-request-waiting'),
+                  ),
+                  if (!_unknown)
+                    Text(
+                      l10n.quotaRequestOnTop,
+                      key: const ValueKey('quota-request-on-top'),
+                    ),
+                ],
               ),
             );
     },

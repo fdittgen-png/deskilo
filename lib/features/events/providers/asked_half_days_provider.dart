@@ -1,22 +1,24 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/asked_half_days.dart';
+import '../../workspace/providers/workspace_providers.dart';
 import 'event_providers.dart';
 
 export 'event_providers.dart' show eventRepositoryProvider, eventsProvider;
 
-/// The half days the person looking asked for in a month ('YYYY-MM') that wait for a decision, as far as the events are
-/// read.
-final askedHalfDaysProvider = Provider.autoDispose
-    .family<AsyncValue<int>, String>((ref, period) {
-      final memberId = ref.watch(
-        requestReaderProvider.select((reader) => reader.memberId),
+/// A month ('YYYY-MM') of a business.
+typedef BusinessMonth = ({String workspaceId, String period});
+
+/// The half days, all requests together, that the person looking asked for in a month and that still wait for a
+/// decision, however long ago they were asked for.
+final askedHalfDaysProvider = FutureProvider.autoDispose
+    .family<int, BusinessMonth>((ref, month) async {
+      final repository = ref.watch(eventRepositoryProvider);
+      final me = await ref.watch(myMemberProvider.future);
+      if (me == null) return 0; // who is no member asked for nothing
+      return repository.fetchWaitingHalfDays(
+        month.workspaceId,
+        memberId: me.id,
+        period: month.period,
       );
-      return ref
-          .watch(eventsProvider)
-          .whenData(
-            (events) =>
-                askedHalfDaysOf(events, memberId: memberId, period: period),
-          );
     });

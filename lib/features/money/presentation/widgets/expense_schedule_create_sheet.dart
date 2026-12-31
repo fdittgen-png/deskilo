@@ -28,20 +28,40 @@ import '../../domain/expense_schedule_draft.dart';
 import '../../domain/schedule_cadence.dart';
 import '../../providers/expense_schedule_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/outstanding_attempts.dart';
 import 'expense_schedule_sending.dart';
 import 'expense_schedule_texts.dart';
 import 'expense_vat_fields.dart';
 import 'schedule_cadence_preview.dart';
 import 'schedule_ends_choice.dart';
+import 'schedule_payer_choice.dart';
 import 'schedule_supplier_field.dart';
 import 'supplier_order_defaults.dart';
 
 /// What the form holds while it is open, and its write once submitted.
 class _ScheduleDraft {
-  _ScheduleDraft(this.now, {required this.today}) : startsOn = now;
+  _ScheduleDraft(this.now, {required this.today, required this.vat}) : startsOn = now;
+
+  /// The form for [workspace]: with [resumes] the one of a person's own expense whose answer is missing, as it was sent,
+  /// else an empty one.
+  factory _ScheduleDraft.of(WidgetRef ref, ScheduleTarget workspace, {required bool resumes}) =>
+      (resumes ? ref.read(_unansweredFormsProvider)[workspace.id] : null) ??
+      _ScheduleDraft(
+        ref.read(clockProvider).now(),
+        today: SupplierOrderDefaults.today(ref),
+        vat: ExpenseVatChoice.of(
+          ref,
+          workspace.countryCode,
+          FormControllers({'deductible': '100'}),
+          keyPrefix: 'schedule',
+        ),
+      );
 
   /// The business's day, up to which the past periods of a contract are written.
   final DateTime today;
+
+  /// #2357 — the VAT every occurrence will carry.
+  final ExpenseVatChoice vat;
 
   final title = TextEditingController();
   final amount = TextEditingController();
@@ -85,7 +105,7 @@ class _ScheduleDraft {
   String requestId = newRequestId();
   String? _sent;
 
-  /// How a person's own expense is sent, and what is said of it while its answer is missing.
+  /// How a person's own expense is sent, and what rests and is said of it until its outcome is known.
   final sending = ExpenseScheduleSending();
 
   final everyFocus = FocusNode();
@@ -124,14 +144,20 @@ class _ScheduleDraft {
     }
   }
 
+  /// The submitted form, written for whoever pays; true once nothing is left to do about it. A person's own expense is
+  /// kept from the moment it is sent until it is answered, so that the page may be left meanwhile.
+  Future<bool> write(BuildContext context, WidgetRef ref, String workspaceId) async {
+    if (payer == SchedulePayer.business) return contract(context, ref, workspaceId);
+    final unanswered = ref.read(_unansweredFormsProvider);
+    unanswered[workspaceId] = this;
+    final done = await create(context, ref, workspaceId);
+    if (!sending.isUnanswered) unanswered.remove(workspaceId);
+    return done;
+  }
+
   /// The submitted form, written: refused with the reason when it lacks a fact, else scheduled for [workspaceId]
   /// and sent for validation.
-  Future<bool> create(
-    BuildContext context,
-    WidgetRef ref,
-    String workspaceId,
-    ExpenseVatChoice vat,
-  ) async {
+  Future<bool> create(BuildContext context, WidgetRef ref, String workspaceId) async {
     final l10n = context.l10n;
     final cents = appFormatOf(context).parseMinor(amount.text);
     // #1449 — the command refuses it and writes nothing; the sheet says so.
@@ -213,6 +239,10 @@ class _ScheduleDraft {
   }
 }
 
+/// The forms of a person's own expense whose answer is missing, by their workspace: opened again by the account that
+/// sent one, the form goes on with it, as it was sent.
+final _unansweredFormsProvider = outstandingAttemptsProvider<_ScheduleDraft>();
+
 /// The workspace a schedule is created for: its id, VAT regime and country, as the list read them.
 typedef ScheduleTarget = ({String id, String vatRegime, String countryCode});
 
@@ -228,16 +258,9 @@ Future<bool> showCreateExpenseScheduleSheet(
   bool businessPays = false,
 }) async {
   final l10n = context.l10n;
-  final draft = _ScheduleDraft(ref.read(clockProvider).now(), today: SupplierOrderDefaults.today(ref));
-  // #2357 — the VAT every occurrence will carry.
+  final draft = _ScheduleDraft.of(ref, workspace, resumes: !businessPays && proposal == null);
   final vatRates = await expenseVatRates(ref, workspace.vatRegime);
   if (!context.mounted) return false;
-  final vat = ExpenseVatChoice.of(
-    ref,
-    workspace.countryCode,
-    FormControllers({'deductible': '100'}),
-    keyPrefix: 'schedule',
-  );
   final workspaceId = workspace.id;
   // #5203 -- the business pays a contract itself only where its bills are captured: purchases on, managePurchases held
   final mayContract = ref.read(mayCapturePurchasesProvider);
@@ -256,93 +279,77 @@ Future<bool> showCreateExpenseScheduleSheet(
             child: draft.help(l10n),
           ),
           ...draft.sending.note(l10n),
-          AppTextField(
-            key: const ValueKey('schedule-title'),
-            controller: draft.title,
-            label: l10n.scheduleTitleLabel,
-            autofocus: true,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          AppAmountField(
-            key: const ValueKey('schedule-amount'),
-            controller: draft.amount,
-            label: l10n.moneyAmountLabel,
-            currency: currency.code,
-            allowNegative: false,
-            showProblem: draft.invalid,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          AppTextField(
-            controller: draft.description,
-            label: l10n.moneyDescriptionLabel,
-          ),
-          if (mayContract && !draft.payerDecided) ..._payerFields(context, draft, setSheetState),
+          draft.sending.entries([
+            AppTextField(
+              key: const ValueKey('schedule-title'),
+              controller: draft.title,
+              label: l10n.scheduleTitleLabel,
+              autofocus: true,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            AppAmountField(
+              key: const ValueKey('schedule-amount'),
+              controller: draft.amount,
+              label: l10n.moneyAmountLabel,
+              currency: currency.code,
+              allowNegative: false,
+              showProblem: draft.invalid,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            AppTextField(
+              controller: draft.description,
+              label: l10n.moneyDescriptionLabel,
+            ),
+            if (mayContract && !draft.payerDecided)
+              SchedulePayerChoice(value: draft.payer, onChanged: (v) => setSheetState(() => draft.payer = v)),
+          ]),
           // the VAT of a contract of the business is on its supplier's bills
           if (draft.payer == SchedulePayer.person)
-            ...expenseVatFields(
-              l10n: l10n,
-              currency: currency,
-              rates: vatRates,
-              choice: vat,
-              amount: draft.amount.text,
-              refresh: () => setSheetState(() {}),
+            draft.sending.entries(
+              detail: ScheduleDetail.vat,
+              expenseVatFields(
+                l10n: l10n,
+                currency: currency,
+                rates: vatRates,
+                choice: draft.vat,
+                amount: draft.amount.text,
+                refresh: () => setSheetState(() {}),
+              ),
             ),
-          ScheduleSupplierField(
-            key: const ValueKey('schedule-supplier-field'),
-            workspaceId: workspaceId,
-            forBusiness: draft.payer == SchedulePayer.business,
-            value: draft.supplierId,
-            onChanged: (v) => setSheetState(() => draft.supplierId = v),
-          ),
+          draft.sending.entries(detail: ScheduleDetail.supplier, [
+            ScheduleSupplierField(
+              key: const ValueKey('schedule-supplier-field'),
+              workspaceId: workspaceId,
+              forBusiness: draft.payer == SchedulePayer.business,
+              value: draft.supplierId,
+              onChanged: (v) => setSheetState(() => draft.supplierId = v),
+            ),
+          ]),
           const SizedBox(height: AppSpacing.md),
-          ScheduleStartsField(
-            key: const ValueKey('schedule-starts'),
-            now: draft.now,
-            value: draft.starts.date,
-            showProblem: draft.invalid,
-            onChanged: (read) => setSheetState(() {
-              draft.starts = read;
-              draft.startsOn = read.date ?? draft.startsOn;
-            }),
-          ),
-          ..._cadenceFields(context, draft, currency, setSheetState),
+          draft.sending.entries([
+            ScheduleStartsField(
+              key: const ValueKey('schedule-starts'),
+              now: draft.now,
+              value: draft.starts.date,
+              showProblem: draft.invalid,
+              onChanged: (read) => setSheetState(() {
+                draft.starts = read;
+                draft.startsOn = read.date ?? draft.startsOn;
+              }),
+            ),
+            ..._cadenceFields(context, draft, currency, setSheetState),
+          ]),
+          ..._sendFields(context, draft, currency, setSheetState),
         ],
       ),
     ),
   );
   while (true) {
     if (await ask() != true || !context.mounted) return false;
-    final person = draft.payer == SchedulePayer.person;
-    if (await (person ? draft.create(context, ref, workspaceId, vat) : draft.contract(context, ref, workspaceId))) return true;
+    if (await draft.write(context, ref, workspaceId)) return true;
     if (!context.mounted) return false;
     // refused or not reached: the form comes back with everything that was typed
   }
-}
-
-/// #5203 -- who pays: the person, who is paid back, or the business, whose supplier's bills are matched.
-List<Widget> _payerFields(BuildContext context, _ScheduleDraft draft, StateSetter setSheetState) {
-  final l10n = context.l10n;
-  return [
-    const FormGap(),
-    AppDropdownField<SchedulePayer>(
-      key: const ValueKey('schedule-payer'),
-      value: draft.payer,
-      label: l10n.schedulePayerLabel,
-      items: [
-        (SchedulePayer.person, l10n.schedulePayerPerson),
-        (SchedulePayer.business, l10n.schedulePayerBusiness),
-      ],
-      onChanged: (v) => setSheetState(() => draft.payer = v ?? draft.payer),
-    ),
-    if (draft.payer == SchedulePayer.business) ...[
-      const FormGap.small(),
-      Text(
-        l10n.scheduleBusinessHint,
-        key: const ValueKey('schedule-business-hint'),
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
-    ],
-  ];
 }
 
 /// When it stops. A person's own expense shows the count and the last day; a contract of the business first asks how it
@@ -388,7 +395,7 @@ List<Widget> _endFields(BuildContext context, _ScheduleDraft draft, StateSetter 
   ];
 }
 
-/// The cadence half of the form: how often, how many times or until when, then the send.
+/// The cadence half of the form: how often, how many times or until when, and what that comes to.
 List<Widget> _cadenceFields(
   BuildContext context,
   _ScheduleDraft draft,
@@ -435,6 +442,18 @@ List<Widget> _cadenceFields(
         endsOn: draft.lastDay,
         today: draft.payer == SchedulePayer.business ? draft.today : null,
       ),
+  ];
+}
+
+/// The end of the form: who is asked, and the send, which stays while the entries rest.
+List<Widget> _sendFields(
+  BuildContext context,
+  _ScheduleDraft draft,
+  MoneyFormat currency,
+  StateSetter setSheetState,
+) {
+  final l10n = context.l10n;
+  return [
     // a contract of the business is not sent to the validators
     if (draft.payer == SchedulePayer.person) ...[
       const SizedBox(height: AppSpacing.sm),

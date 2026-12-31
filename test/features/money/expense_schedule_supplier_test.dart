@@ -168,7 +168,7 @@ void main() {
         requestId: 'rent',
         details: const ScheduleDetails(supplierId: 'sup-acme'),
       ),
-      isFalse,
+      isA<ScheduleIncomplete>(),
     );
     expect(money.expenseScheduleSuppliers, isEmpty);
     expect(
@@ -183,7 +183,7 @@ void main() {
         requestId: 'rent',
         details: const ScheduleDetails(supplierId: 'sup-acme'),
       ),
-      isTrue,
+      isA<ScheduleRecorded>(),
     );
     expect(money.expenseScheduleSuppliers.values.single, 'sup-acme');
   });

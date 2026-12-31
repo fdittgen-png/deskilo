@@ -53831,6 +53831,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get quotaRequestOnTop => 'Quello che invia ora si aggiunge.';
+
+  @override
   String get quotaRequestPending =>
       'Richiesta inviata — in attesa di convalida.';
 
@@ -53843,8 +53846,8 @@ class AppLocalizationsIt extends AppLocalizations {
       halfDays,
       locale: localeName,
       other:
-          'Ha già richiesto $halfDays mezze giornate extra per questo mese, in attesa di convalida. Quello che invia ora si aggiunge.',
-      one: 'Ha già richiesto 1 mezza giornata extra per questo mese, in attesa di convalida. Quello che invia ora si aggiunge.',
+          'Ha già richiesto $halfDays mezze giornate extra per questo mese, in attesa di convalida.',
+      one: 'Ha già richiesto 1 mezza giornata extra per questo mese, in attesa di convalida.',
     );
     return '$_temp0';
   }
@@ -59839,6 +59842,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get requestAccept => 'Accetta';
 
   @override
+  String get requestApprovedMeanwhile =>
+      'La sua richiesta era arrivata ed è già approvata.';
+
+  @override
   String get requestBlock => 'Blocca';
 
   @override
@@ -59886,6 +59893,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get requestIgnore => 'Ignora';
 
   @override
+  String get requestNoLongerStands =>
+      'La sua richiesta era arrivata, ma non è più valida: è stata rifiutata o è terminata. Se la invia di nuovo, è una richiesta nuova.';
+
+  @override
   String get requestPersonAway =>
       'La persona interessata al momento non è attiva. La richiesta attende che lo sia, o che la ritiri chi l\'ha fatta.';
 
@@ -59897,6 +59908,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String requestSince(String when) {
     return 'In attesa da: $when';
   }
+
+  @override
+  String get requestStandsUnread =>
+      'La sua richiesta è registrata. Non è stato possibile leggere se è ancora in attesa.';
 
   @override
   String get requestSubjectLeft =>
@@ -61461,6 +61476,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get scheduleDaily => 'giornaliera';
+
+  @override
+  String scheduleDetailRefused(String detail) {
+    String _temp0 = intl.Intl.selectLogic(detail, {
+      'vat': 'La spesa ricorrente è registrata, ma la sua IVA non è stata accettata. Corregga l’IVA o non ne scelga nessuna e la invii di nuovo: non viene registrata due volte.',
+      'other': 'La spesa ricorrente è registrata, ma il suo fornitore non è stato accettato. Scelga un altro fornitore o nessuno e la invii di nuovo: non viene registrata due volte.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get scheduleEndsOn => 'Fino al (facoltativo)';

@@ -77,7 +77,7 @@ void main() {
   test('the command refuses an out-of-bounds cadence and writes nothing', () async {
     final money = DemoMoney();
     final command = ExpenseSchedules(DemoExpenses(money));
-    Future<bool> schedule(int every, int? count) => command.schedule(
+    Future<ScheduleSent> schedule(int every, int? count) => command.schedule(
       'ws-1',
       ExpenseScheduleDraft(
         title: 'Internet',
@@ -89,12 +89,12 @@ void main() {
       ),
       requestId: 'internet',
     );
-    expect(await schedule(0, null), isFalse);
-    expect(await schedule(366, null), isFalse);
-    expect(await schedule(1, 0), isFalse);
-    expect(await schedule(1, 501), isFalse);
+    expect(await schedule(0, null), isA<ScheduleIncomplete>());
+    expect(await schedule(366, null), isA<ScheduleIncomplete>());
+    expect(await schedule(1, 0), isA<ScheduleIncomplete>());
+    expect(await schedule(1, 501), isA<ScheduleIncomplete>());
     expect(money.createdSchedules, isEmpty);
-    expect(await schedule(1, 3), isTrue);
+    expect(await schedule(1, 3), isA<ScheduleRecorded>());
     expect(money.createdSchedules.single.repeatCount, 3);
   });
 

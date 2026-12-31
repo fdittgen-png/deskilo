@@ -12,8 +12,9 @@
 --     request_refund and to request_refund_v1 is one request. The others are kept in command_request.
 --   * Without an id only the state can tell a repeat. A request for as many half days of the same month, and an agreement with
 --     the same words, amount and rhythm, that still wait for a decision are not filed a second time: refused (DK409) with what
---     already waits. A part of a credit note paid back leaves nothing that tells a repeat from a second payout of the same
---     amount, so without an id it is paid again, as before.
+--     already waits, in the message and the detail. An app that sends no id words the code alone: it says that something changed
+--     and is to be opened again, not what waits. A part of a credit note paid back leaves nothing that tells a repeat from a
+--     second payout of the same amount, so without an id it is paid again, as before.
 --   * confirm_expense_occurrence holds the occurrence before it reads what became of it: of two confirmations at once the second
 --     finds it handled (DKD01).
 --   * A payout asked for over MCP carries the request id it came with.

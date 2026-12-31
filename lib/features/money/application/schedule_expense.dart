@@ -18,7 +18,10 @@
 // reason whatever a future caller forgets.
 import '../../../core/backend/sent_requests.dart';
 import '../../../core/codes/dk_code.dart';
+import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/server_error.dart';
+import '../../../core/failure/app_failure.dart';
+import '../../../core/trace/guarded.dart';
 import '../domain/business_contract.dart';
 import '../domain/expense_repository.dart';
 import '../domain/expense_schedule.dart';
@@ -94,6 +97,35 @@ class ScheduleDetails {
   final String? supplierId;
 }
 
+/// One of the [ScheduleDetails].
+enum ScheduleDetail { vat, supplier }
+
+/// What sending a person's own recurring expense came to. Without an answer nothing comes to anything: that is thrown.
+sealed class ScheduleSent {
+  const ScheduleSent();
+}
+
+/// It lacks a fact: nothing was sent.
+final class ScheduleIncomplete extends ScheduleSent {
+  const ScheduleIncomplete();
+}
+
+/// It is recorded with its details, or was decided against before they were written.
+final class ScheduleRecorded extends ScheduleSent {
+  const ScheduleRecorded(this.status);
+
+  /// How it stands; null: that could not be read.
+  final ScheduleStatus? status;
+}
+
+/// It is recorded, and [detail] was not taken for [reason]: neither it nor the one after it is written.
+final class ScheduleDetailRefused extends ScheduleSent {
+  const ScheduleDetailRefused(this.detail, this.reason);
+
+  final ScheduleDetail detail;
+  final AppFailure reason;
+}
+
 /// A schedule the command writes: a name, an amount above zero, and (#5217) an interval and a count inside the
 /// server's bounds, refused here before anything is written.
 bool _writable(ExpenseScheduleDraft draft) =>
@@ -106,28 +138,54 @@ class ExpenseSchedules {
 
   final ExpenseRepository _money;
 
-  /// Schedules a recurring expense; false when it was refused and
-  /// NOTHING was written. Sent again under its [requestId] it is the same
-  /// schedule, and what was missing of its details is written.
-  Future<bool> schedule(
+  /// Schedules a recurring expense under its [requestId] and says what it came to. Sent [again] under it, it is the same
+  /// schedule: what became of it since is read, and what was missing of its details is written while it still stands.
+  Future<ScheduleSent> schedule(
     String workspaceId,
     ExpenseScheduleDraft draft, {
     required String requestId,
     ScheduleDetails details = const ScheduleDetails(),
+    bool again = false,
   }) async {
-    if (!_writable(draft)) return false;
+    if (!_writable(draft)) return const ScheduleIncomplete();
     final id = await _money.createExpenseSchedule(workspaceId, draft, requestId: requestId);
+    final status = again ? await _statusOf(workspaceId, id) : ScheduleStatus.pending;
+    if (status == ScheduleStatus.rejected || status == ScheduleStatus.ended) return ScheduleRecorded(status);
     // #2357 — the VAT every occurrence carries.
-    final vat = details.vat;
-    if (vat != null) await afterFirstWrite(() => _money.setExpenseScheduleVat(id, vat));
+    if (details.vat case final vat?) {
+      final refused = await _detail(ScheduleDetail.vat, () => _money.setExpenseScheduleVat(id, vat));
+      if (refused != null) return refused;
+    }
     // The supplier is named on the schedule that now exists, so a refused
     // schedule never names one.
-    final supplierId = details.supplierId;
-    if (supplierId != null) {
-      await afterFirstWrite(() => _money.setExpenseScheduleSupplier(id, supplierId));
+    if (details.supplierId case final supplierId?) {
+      final refused = await _detail(
+        ScheduleDetail.supplier,
+        () => _money.setExpenseScheduleSupplier(id, supplierId),
+      );
+      if (refused != null) return refused;
     }
-    return true;
+    return ScheduleRecorded(status);
   }
+
+  /// Writes [detail] on a schedule that exists; what refused it, or null once it is written. An answer that is missing
+  /// is thrown: the same request then writes it again.
+  Future<ScheduleDetailRefused?> _detail(ScheduleDetail detail, Future<void> Function() write) async =>
+      switch (await runCommand(() => afterFirstWrite(write), what: 'the ${detail.name} of a recurring expense')) {
+        CommandDone() || CommandHeld() => null,
+        CommandRefused(:final refusal) => ScheduleDetailRefused(detail, refusal),
+        CommandUnreached(failure: final Defect defect) => ScheduleDetailRefused(detail, defect),
+        CommandUnreached(:final failure, :final stack) => Error.throwWithStackTrace(failure, stack ?? StackTrace.current),
+      };
+
+  /// How the schedule [id] stands now; null when that cannot be read.
+  Future<ScheduleStatus?> _statusOf(String workspaceId, String id) => guardRead(
+    domain: 'money',
+    message: 'recurring expense could not be read again',
+    read: () async =>
+        (await _money.fetchExpenseSchedules(workspaceId)).where((s) => s.id == id).firstOrNull?.status,
+    fallback: (_) => null,
+  );
 
   /// #5203 -- saves a contract the business pays itself, and says what it came to. Nothing is sent for a draft
   /// without its supplier or with a value the server refuses; a value refused by the server (DKX13) saves nothing,

@@ -81193,6 +81193,12 @@ abstract class AppLocalizations {
   /// **'Your reservations are capped by your subscription. Extra half-days for {period} apply once validated.'**
   String quotaRequestExplainer(String period);
 
+  /// In the request sheet, after what already waits (quotaRequestWaiting): the next request adds to it
+  ///
+  /// In en, this message translates to:
+  /// **'What you send now comes on top.'**
+  String get quotaRequestOnTop;
+
   /// Snackbar after a quota-extension request was submitted
   ///
   /// In en, this message translates to:
@@ -81208,7 +81214,7 @@ abstract class AppLocalizations {
   /// In the request sheet, above the number: what the person already asked for in the month and nobody decided yet
   ///
   /// In en, this message translates to:
-  /// **'{halfDays, plural, one{You already asked for 1 extra half-day in this month, and it waits for validation. What you send now comes on top.} other{You already asked for {halfDays} extra half-days in this month, and they wait for validation. What you send now comes on top.}}'**
+  /// **'{halfDays, plural, one{You already asked for 1 extra half-day in this month, and it waits for validation.} other{You already asked for {halfDays} extra half-days in this month, and they wait for validation.}}'**
   String quotaRequestWaiting(int halfDays);
 
   /// customer quotes: the quotes list, editor and detail (#4166)
@@ -89867,6 +89873,12 @@ abstract class AppLocalizations {
   /// **'Accept'**
   String get requestAccept;
 
+  /// In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it had been filed and was approved meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'Your request had arrived and is already approved.'**
+  String get requestApprovedMeanwhile;
+
   /// Shown as a text in message requests card (directory).
   ///
   /// In en, this message translates to:
@@ -89933,6 +89945,12 @@ abstract class AppLocalizations {
   /// **'Ignore'**
   String get requestIgnore;
 
+  /// In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it had been filed and was declined, ran out or was ended meanwhile; what is sent next is a new request
+  ///
+  /// In en, this message translates to:
+  /// **'Your request had arrived and no longer stands: it was declined or has ended. Sending it again makes a new request.'**
+  String get requestNoLongerStands;
+
   /// Under a waiting request about a person with an account who is paused or has left
   ///
   /// In en, this message translates to:
@@ -89950,6 +89968,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting since {when}'**
   String requestSince(String when);
+
+  /// In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it is filed, and what became of it could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is recorded. Whether it still waits could not be read.'**
+  String get requestStandsUnread;
 
   /// Under the decisions of a request: the person it is about had left the workspace and was not asked
   ///
@@ -92182,6 +92206,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'daily'**
   String get scheduleDaily;
+
+  /// Above the entries of a recurring expense that is recorded while its VAT (vat) or its supplier (supplier) was refused; the reason is said apart
+  ///
+  /// In en, this message translates to:
+  /// **'{detail, select, vat{The recurring expense is recorded, but its VAT was not taken. Correct the VAT or choose none, and send it again: it is not recorded twice.} other{The recurring expense is recorded, but its supplier was not taken. Choose another supplier or none, and send it again: it is not recorded twice.}}'**
+  String scheduleDetailRefused(String detail);
 
   /// Shown as a title in schedule supplier field (money).
   ///

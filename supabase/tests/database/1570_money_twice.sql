@@ -6,7 +6,7 @@
 -- another row, so no posting, entitlement, request or notice came with it. Two sessions at once: scripts/money_twice_race.sh.
 -- Rolled back.
 begin;
-select plan(50);
+select plan(52);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$ select ('00000000-0000-4000-8000-00005847' || lpad(n::text, 4, '0'))::uuid; $$;
 -- p_sql as user n: its answer as text, or 'ERR <sqlstate>' and the detail
 create function pg_temp.run_as(n int, p_sql text) returns text language plpgsql as $f$
@@ -183,6 +183,13 @@ do $d$ declare v text; e uuid; begin
 select is((select string_agg(status, ', ') from public.expense_schedules where id = pg_temp.got('a1')::uuid), 'active', 'approved, it runs');
 do $d$ begin perform pg_temp.act('a11', 2, pg_temp.agree(931)); perform pg_temp.act('a12', 2, pg_temp.agree(933)); end $d$;
 select is(array[pg_temp.got('a11'), pg_temp.added_by('a11')], array[pg_temp.got('a1'), 'nothing'], 'the lost answer asked for after the decision is still the first one');
+-- declined before the answer was asked for again: whoever asked reads that, and only a new id is a new agreement
+do $d$ declare v text := pg_temp.run_as(1, format('select public.respond_to_event(%L, false)::text',
+  (select ev.id from public.events ev where ev.type = 'expense_schedule' and ev.payload ->> 'schedule_id' = pg_temp.got('a10')))); begin
+ if v like 'ERR%' then raise exception 'the agreement is not declined: %', v; end if;
+ perform pg_temp.act('a15', 2, pg_temp.agree(932)); end $d$;
+select is(array[pg_temp.got('a15'), pg_temp.added_by('a15'), pg_temp.run_as(2, format('select status from public.expense_schedules where id = %L', pg_temp.got('a10')))],
+  array[pg_temp.got('a10'), 'nothing', 'rejected'], 'a declined agreement is named again under its id, adds nothing, and reads as declined to who asked');
 
 -- ── more half days ──
 create function pg_temp.more(p_req int, p_half int default 4) returns text language sql immutable as $f$
@@ -206,6 +213,11 @@ select is((select string_agg(half_days::text, ', ') from public.quota_extensions
 select is(array[pg_temp.got('q10'), pg_temp.added_by('q10')], array[pg_temp.got('q1'), 'nothing'], 'the lost answer asked for after the decision gives no more');
 do $d$ begin perform pg_temp.act('q11', 2, pg_temp.more(null)); perform pg_temp.act('q12', 2, pg_temp.more(942)); end $d$;
 select is(pg_temp.asked(), 5, 'once decided, as many again can be asked for, without an id and with a new one');
+do $d$ declare v text := pg_temp.run_as(1, format('select public.respond_to_event(%L, false)::text', pg_temp.got('q12'))); begin
+ if v like 'ERR%' then raise exception 'the request is not declined: %', v; end if;
+ perform pg_temp.act('q13', 2, pg_temp.more(942)); end $d$;
+select is(array[pg_temp.got('q13'), pg_temp.added_by('q13'), pg_temp.run_as(2, format('select status from public.events where id = %L', pg_temp.got('q12')))],
+  array[pg_temp.got('q12'), 'nothing', 'rejected'], 'a declined request is named again under its id, adds nothing, and reads as declined to who asked');
 
 -- ── a repeated expense that came due, confirmed ──
 insert into public.expense_occurrences (id, workspace_id, schedule_id, member_id, due_on, amount_cents, status)

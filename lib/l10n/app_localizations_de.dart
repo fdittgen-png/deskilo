@@ -53917,6 +53917,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get quotaRequestOnTop => 'Was Sie jetzt senden, kommt hinzu.';
+
+  @override
   String get quotaRequestPending => 'Antrag gesendet — wartet auf Freigabe.';
 
   @override
@@ -53928,8 +53931,8 @@ class AppLocalizationsDe extends AppLocalizations {
       halfDays,
       locale: localeName,
       other:
-          'Sie haben für diesen Monat schon $halfDays zusätzliche halbe Tage beantragt, sie warten auf Freigabe. Was Sie jetzt senden, kommt hinzu.',
-      one: 'Sie haben für diesen Monat schon 1 zusätzlichen halben Tag beantragt, er wartet auf Freigabe. Was Sie jetzt senden, kommt hinzu.',
+          'Sie haben für diesen Monat schon $halfDays zusätzliche halbe Tage beantragt, sie warten auf Freigabe.',
+      one: 'Sie haben für diesen Monat schon 1 zusätzlichen halben Tag beantragt, er wartet auf Freigabe.',
     );
     return '$_temp0';
   }
@@ -59936,6 +59939,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get requestAccept => 'Annehmen';
 
   @override
+  String get requestApprovedMeanwhile =>
+      'Ihre Anfrage war angekommen und ist schon freigegeben.';
+
+  @override
   String get requestBlock => 'Blockieren';
 
   @override
@@ -59983,6 +59990,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get requestIgnore => 'Ignorieren';
 
   @override
+  String get requestNoLongerStands =>
+      'Ihre Anfrage war angekommen, gilt aber nicht mehr: Sie wurde abgelehnt oder ist beendet. Wenn Sie sie erneut senden, ist es eine neue Anfrage.';
+
+  @override
   String get requestPersonAway =>
       'Die betroffene Person ist im Moment nicht aktiv. Die Anfrage wartet, bis sich das ändert oder bis sie zurückgenommen wird.';
 
@@ -59994,6 +60005,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String requestSince(String when) {
     return 'Wartet seit: $when';
   }
+
+  @override
+  String get requestStandsUnread =>
+      'Ihre Anfrage ist erfasst. Ob sie noch wartet, konnte nicht gelesen werden.';
 
   @override
   String get requestSubjectLeft =>
@@ -61560,6 +61575,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scheduleDaily => 'täglich';
+
+  @override
+  String scheduleDetailRefused(String detail) {
+    String _temp0 = intl.Intl.selectLogic(detail, {
+      'vat': 'Die wiederkehrende Ausgabe ist erfasst, ihre Umsatzsteuer wurde aber nicht übernommen. Berichtigen Sie die Umsatzsteuer oder wählen Sie keine und senden Sie die Ausgabe erneut: Sie wird nicht doppelt erfasst.',
+      'other': 'Die wiederkehrende Ausgabe ist erfasst, ihr Lieferant wurde aber nicht übernommen. Wählen Sie einen anderen Lieferanten oder keinen und senden Sie die Ausgabe erneut: Sie wird nicht doppelt erfasst.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get scheduleEndsOn => 'Bis (optional)';

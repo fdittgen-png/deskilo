@@ -53393,6 +53393,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quotaRequestOnTop => 'What you send now comes on top.';
+
+  @override
   String get quotaRequestPending => 'Request sent — waiting for validation.';
 
   @override
@@ -53404,8 +53407,8 @@ class AppLocalizationsEn extends AppLocalizations {
       halfDays,
       locale: localeName,
       other:
-          'You already asked for $halfDays extra half-days in this month, and they wait for validation. What you send now comes on top.',
-      one: 'You already asked for 1 extra half-day in this month, and it waits for validation. What you send now comes on top.',
+          'You already asked for $halfDays extra half-days in this month, and they wait for validation.',
+      one: 'You already asked for 1 extra half-day in this month, and it waits for validation.',
     );
     return '$_temp0';
   }
@@ -59361,6 +59364,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestAccept => 'Accept';
 
   @override
+  String get requestApprovedMeanwhile =>
+      'Your request had arrived and is already approved.';
+
+  @override
   String get requestBlock => 'Block';
 
   @override
@@ -59408,6 +59415,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestIgnore => 'Ignore';
 
   @override
+  String get requestNoLongerStands =>
+      'Your request had arrived and no longer stands: it was declined or has ended. Sending it again makes a new request.';
+
+  @override
   String get requestPersonAway =>
       'The person it is about is not active at the moment. It waits until they are, or until whoever asked takes it back.';
 
@@ -59419,6 +59430,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String requestSince(String when) {
     return 'Waiting since $when';
   }
+
+  @override
+  String get requestStandsUnread =>
+      'Your request is recorded. Whether it still waits could not be read.';
 
   @override
   String get requestSubjectLeft =>
@@ -60968,6 +60983,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleDaily => 'daily';
+
+  @override
+  String scheduleDetailRefused(String detail) {
+    String _temp0 = intl.Intl.selectLogic(detail, {
+      'vat': 'The recurring expense is recorded, but its VAT was not taken. Correct the VAT or choose none, and send it again: it is not recorded twice.',
+      'other': 'The recurring expense is recorded, but its supplier was not taken. Choose another supplier or none, and send it again: it is not recorded twice.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get scheduleEndsOn => 'Until (optional)';
