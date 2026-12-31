@@ -7,22 +7,42 @@ import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 import '../../../core/data/released_call.dart';
 import '../domain/stopped_outside.dart';
 
-/// Reads `stopped_outside_v1` and `instance_refused_statuses_v1`. A server that has not taken the migration yet has no such read,
+/// Reads `stopped_outside_v1`, once for the sources that ask together, and `instance_refused_statuses_v1`. A server that has not taken the migration yet has no such read,
 /// and then there is nothing to tell; any other failure is thrown, so that the list says the part could not be read.
 class SupabaseStoppedOutside implements StoppedOutsideRepository {
-  const SupabaseStoppedOutside(this._client);
+  SupabaseStoppedOutside(this._client);
 
   final SupabaseClient _client;
 
+  /// The read to come for each business: the sources in it, and the answer they wait for.
+  final _next = <String, ({Set<StoppedSource> sources, Future<Map<StoppedSource, List<StoppedOutside>>> answer})>{};
+
   @override
-  Future<List<StoppedOutside>> of(String workspaceId, StoppedSource source) => callOrReleased(
+  Future<List<StoppedOutside>> of(String workspaceId, StoppedSource source) async {
+    final next = _next[workspaceId] ??= (
+      sources: {},
+      // a turn later, when the other sources of the page have asked too
+      answer: Future(() => _read(workspaceId, _next.remove(workspaceId)!.sources)),
+    );
+    next.sources.add(source);
+    return (await next.answer)[source] ?? const [];
+  }
+
+  /// What waits in each of [sources].
+  Future<Map<StoppedSource, List<StoppedOutside>>> _read(String workspaceId, Set<StoppedSource> sources) => callOrReleased(
     _client,
     function: 'stopped_outside_v1',
-    call: () async => _rows(
-      await _client.rpc<Object?>('stopped_outside_v1', params: {'p_workspace_id': workspaceId, 'p_source': source.name}),
-      StoppedOutside.fromJson,
-    ),
-    released: () async => const [],
+    call: () async {
+      final said = JsonReader.of(
+        await _client.rpc<Object?>('stopped_outside_v1', params: {
+          'p_workspace_id': workspaceId,
+          'p_sources': [for (final s in sources) s.name],
+        }),
+        context: 'stopped_outside_v1',
+      );
+      return {for (final s in sources) s: _rows(said.list(s.name), StoppedOutside.fromJson)};
+    },
+    released: () async => const {},
   );
 
   @override

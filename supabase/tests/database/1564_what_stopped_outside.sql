@@ -24,7 +24,7 @@ end $f$;
 -- the lines of one source as user n: what, label, amount and count of each
 create function pg_temp.said(n int, p_source text) returns text language sql as $$
   select pg_temp.run_as(n, format($q$select coalesce(string_agg(concat_ws(':', x ->> 'what', x ->> 'label', x ->> 'minor', x ->> 'count'), ',' order by x ->> 'since', x ->> 'what'), '')
-    from jsonb_array_elements(public.stopped_outside_v1(%L, %L)) x$q$, pg_temp.u(100), p_source));
+    from jsonb_array_elements(public.stopped_outside_v1(%L, array[%L]) -> %L) x$q$, pg_temp.u(100), p_source, p_source));
 $$;
 
 insert into auth.users (id, email, email_confirmed_at)
@@ -73,7 +73,7 @@ insert into public.invoice_email_sends (id, workspace_id, company_id, invoice_id
 insert into public.reminder_email_sends (id, workspace_id, company_id, invoice_id, intent_id, actor_member_id, level, state, recipient, language, created_datetime)
   values (pg_temp.u(42), pg_temp.u(100), pg_temp.u(100), pg_temp.u(40), pg_temp.u(45), pg_temp.u(11), 1, 'unconfirmed', 'c@example.org', 'en', now() - interval '1 hour');
 select is(pg_temp.said(1, 'invoiceMails'), 'invoice:F-12:9900:1,reminder:F-12:9900:1', 'an unconfirmed invoice and an unconfirmed reminder each raise a line');
-select unalike(pg_temp.run_as(1, format('select public.stopped_outside_v1(%L, %L)::text', pg_temp.u(100), 'invoiceMails')), '%example.org%', 'which holds no address');
+select unalike(pg_temp.run_as(1, format('select public.stopped_outside_v1(%L, array[%L])::text', pg_temp.u(100), 'invoiceMails')), '%example.org%', 'which holds no address');
 select is(pg_temp.said(2, 'invoiceMails'), 'ERR DKN01', 'a member without the right is not told');
 update public.invoice_email_sends set state = 'delivered' where id = pg_temp.u(41);
 update public.reminder_email_sends set state = 'not_delivered' where id = pg_temp.u(42);

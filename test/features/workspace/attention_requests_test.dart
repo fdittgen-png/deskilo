@@ -36,12 +36,13 @@ const _askedByTwoParts = {'GET /rest/v1/installation_identity?select=installatio
 
 /// How many requests one opening of every source takes: the figures of sixteen sources are one of them, and so are the orders
 /// between two servers, which the suppliers' and the customers' side read once together. One asks for the owner whether the business has
-/// moved, which the app reads anyway to know its first page.
-const _requests = 34;
+/// moved, which the app reads anyway to know its first page. What stopped outside DesKilo is one read for its six sources, and one more
+/// asks whether the person is an operator of the server, who alone is told of a refused message.
+const _requests = 36;
 
 /// The same on a server without the figures: every source reads its own list, after the one question that finds it out. The payments
 /// take a question more: that server does not know the records of each refund either.
-const _requestsWithoutFigures = 51;
+const _requestsWithoutFigures = 53;
 
 /// A server that has nothing waiting and notes every request. It holds its
 /// answers until [answerNext] hands them out, so no two arrive together.
@@ -158,6 +159,7 @@ void _opensOnce({required bool figures}) {
     );
     expect(server.asked, hasLength(figures ? _requests : _requestsWithoutFigures), reason: 'the requests of one opening');
     expect(times.keys.where((r) => r.contains('workspace_waiting_v1')), hasLength(1), reason: 'the sources ask together');
+    expect(times.keys.where((r) => r.contains('stopped_outside_v1')).map((r) => 'cardPayments'.allMatches(r).length), [1], reason: 'what stopped outside is one read');
     final payments = times.keys.where((r) => r.contains('payment_intents')).toList();
     expect(payments, hasLength(figures ? 0 : 1), reason: 'the reversed payments are read by one request, or counted by the server');
     if (!figures) {

@@ -16,7 +16,7 @@
 -- ── what stopped halfway in a business ──────────────────────────────────────────────────────────────────────
 -- The things of one source that wait for a person, the oldest first: what it is, since when, the document and the amount where there is
 -- one, how many it stands for, and the record its page opens.
-create or replace function public.stopped_outside_v1(p_workspace_id uuid, p_source text)
+create or replace function public.stopped_outside_of(p_workspace_id uuid, p_source text)
  RETURNS jsonb
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
@@ -102,9 +102,22 @@ begin
   return coalesce(v_said, '[]'::jsonb);
 end;
 $function$;
-revoke execute on function public.stopped_outside_v1(uuid, text) from public, anon;
-grant execute on function public.stopped_outside_v1(uuid, text) to authenticated;
-comment on function public.stopped_outside_v1(uuid, text) is 'What stopped halfway outside DesKilo in one source of a business, for whoever may act on it.';
+revoke execute on function public.stopped_outside_of(uuid, text) from public, anon, authenticated;
+comment on function public.stopped_outside_of(uuid, text) is 'What stopped halfway outside DesKilo in one source of a business, for whoever may act on it.';
+
+-- Several sources in one request, by their names: the page asks for all that are open to the person at once. One without the right
+-- refuses the whole request, because the app asks only for what the person may act on.
+create or replace function public.stopped_outside_v1(p_workspace_id uuid, p_sources text[])
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select coalesce(jsonb_object_agg(s, public.stopped_outside_of(p_workspace_id, s)), '{}'::jsonb) from unnest(p_sources) s;
+$function$;
+revoke execute on function public.stopped_outside_v1(uuid, text[]) from public, anon;
+grant execute on function public.stopped_outside_v1(uuid, text[]) to authenticated;
+comment on function public.stopped_outside_v1(uuid, text[]) is 'What stopped halfway outside DesKilo in the named sources of a business, for whoever may act on them.';
 
 -- ── what a joined server refused ────────────────────────────────────────────────────────────────────────────
 -- The refused messages that still say the newest about a person to a server that is joined.
