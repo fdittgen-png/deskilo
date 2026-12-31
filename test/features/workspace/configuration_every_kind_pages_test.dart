@@ -281,7 +281,7 @@ void main() {
         _item('number_sequences', 'quote', reason: 'number_pair'),
       ]),
     );
-    expect(find.textContaining('Number sequences, Invoicing: numbers issued here show more of the date'), findsOneWidget);
+    expect(find.textContaining('Number sequences, Invoices: numbers issued here show more of the date'), findsOneWidget);
     expect(find.textContaining('Number sequences, Quotes: in the configuration the numbers start again'), findsOneWidget);
     expect(
       find.descendant(of: find.byKey(const ValueKey('template-group-pricing_credits')), matching: find.byType(CheckboxListTile)),
@@ -294,7 +294,7 @@ void main() {
     final [refused] = ConfigurationRefusal.ofItem('number_sequences', _item('number_sequences', 'invoice', reason: 'number_date'));
     expect(configurationReasonTitle(l10n, refused.code), contains('one could come twice'));
     final [row] = configurationLeftRows(l10n, [refused]);
-    expect(row.text, 'Number sequences: Invoicing');
+    expect(row.text, 'Number sequences: Invoices');
     expect(row.route, Routes.settingsNumberSequences);
   });
 
