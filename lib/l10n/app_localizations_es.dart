@@ -84549,11 +84549,33 @@ class AppLocalizationsEs extends AppLocalizations {
   String get vatRegisterEsSii => 'SII: facturas emitidas (XML)';
 
   @override
+  String get vatRegisterItCorrispettivi => 'Ventas de la caja por día (CSV)';
+
+  @override
+  String get vatRegisterItCorrispettiviEmpty =>
+      'La caja no ha vendido nada en este periodo.';
+
+  @override
+  String get vatRegisterItCorrispettiviNote =>
+      'Las ventas de la caja para sus libros y para compararlas con lo que la caja ha transmitido. Su asesor le dirá si su empresa todavía tiene que llevar un registro así.';
+
+  @override
   String get vatRegisterItRegistro => 'Registro de facturas emitidas (CSV)';
 
   @override
   String get vatRegisterNif =>
       'Introduzca el NIF del espacio como número de IVA (nueve caracteres, con ES delante si lo desea): el fichero lo indica.';
+
+  @override
+  String get vatRegisterNotInFile => 'No está en este archivo';
+
+  @override
+  String get vatRegisterTillOffUnread =>
+      'La caja está desactivada y no se ha podido leer si vendió algo en este periodo. Si fue así, esas ventas faltan en este archivo.';
+
+  @override
+  String get vatRegisterTillUnread =>
+      'No se ha guardado el archivo: no se han podido leer las ventas de la caja y, sin ellas, no coincidiría con la declaración. Inténtelo de nuevo.';
 
   @override
   String get vatReportByRate => 'Totales por tipo';

@@ -38,7 +38,7 @@ class ItVatFilingContribution extends VatFilingContribution {
   Map<String, List<String>> get factChoices => const {'declarantRole': lipeDeclarantRoles};
 
   @override
-  Set<String> get registers => const {'itRegistro'};
+  Set<String> get registers => const {'itRegistro', 'itCorrispettivi'};
 
   @override
   String get returnCurrency => 'EUR'; // #4938

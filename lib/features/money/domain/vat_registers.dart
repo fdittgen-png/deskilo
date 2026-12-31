@@ -23,6 +23,9 @@ enum VatRegisterKind {
 
   /// The Italian registro delle fatture emesse of the period.
   itRegistro,
+
+  /// The takings of the till of an Italian space in the period, by day and rate.
+  itCorrispettivi,
 }
 
 /// The registers a space of [country] can save: the ones the installed VAT

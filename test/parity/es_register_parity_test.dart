@@ -15,7 +15,13 @@
 // the move must change none of them. Rewrite only with
 // `UPDATE_PARITY_GOLDENS=1`, never under CI. Dates are UTC, so the files do
 // not depend on the machine's zone.
+import 'dart:convert' show utf8;
+import 'dart:io';
+
 import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/money/application/vat_register_files.dart';
+import 'package:deskilo/features/money/domain/till_issued.dart';
+import 'package:deskilo/features/money/domain/vat_filing_files.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -124,6 +130,29 @@ void main() {
     text['verifactu_chain.xml'] = chain.toString();
 
     expectParity(dir: dir, text: text);
+  });
+
+  test('a business without a till, and one whose till sold nothing, keep the message to the byte', () async {
+    VatRegisterFiles files(VatRegisterTill? till) => VatRegisterFiles(
+      party: const VatFilingParty(
+        countryCode: 'ES',
+        name: 'Espacio Coworking, S.L.',
+        street: '',
+        postalCode: '',
+        city: '',
+        vatId: 'ESB12345678',
+        legalId: '',
+      ),
+      invoices: () async => documents(),
+      declarations: () async => const [],
+      reference: reference,
+      till: till,
+    );
+    final golden = File('test/parity/golden/es_register/sii_year.xml').readAsStringSync();
+    for (final till in [null, (read: (DateTime from, DateTime to) async => const TillIssued(), inUse: true)]) {
+      final message = await files(till).esSii(start: DateTime.utc(2026), end: DateTime.utc(2026, 12, 31));
+      expect(utf8.decode(message!.bytes).trimRight(), golden.trimRight(), reason: till == null ? 'none' : 'empty');
+    }
   });
 
   test('the 347 line comes from the reference: supplied, other, missing', () {

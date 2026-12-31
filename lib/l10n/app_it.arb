@@ -41744,6 +41744,9 @@
   "@vatRegisterEsSii": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterEsSii"
   },
+  "vatRegisterItCorrispettivi": "Corrispettivi della cassa per giorno (CSV)",
+  "vatRegisterItCorrispettiviEmpty": "La cassa non ha venduto nulla in questo periodo.",
+  "vatRegisterItCorrispettiviNote": "Gli incassi della cassa per la Sua contabilità e per il confronto con quanto la cassa ha trasmesso. Se la Sua attività debba ancora tenere un registro simile, lo dice il Suo consulente.",
   "vatRegisterItRegistro": "Registro delle fatture emesse (CSV)",
   "@vatRegisterItRegistro": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterItRegistro"
@@ -41752,6 +41755,9 @@
   "@vatRegisterNif": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterNif"
   },
+  "vatRegisterNotInFile": "Non compreso in questo file",
+  "vatRegisterTillOffUnread": "La cassa è disattivata e non è stato possibile leggere se ha venduto qualcosa in questo periodo. In tal caso quelle vendite mancano in questo file.",
+  "vatRegisterTillUnread": "Il file non è stato salvato: non è stato possibile leggere le vendite della cassa e, senza di esse, non corrisponderebbe alla dichiarazione. Riprovi.",
   "vatReportByRate": "Totali per aliquota",
   "@vatReportByRate": {
     "description": "#878 VAT review / report: vatReportByRate"

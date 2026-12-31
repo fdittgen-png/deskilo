@@ -17,6 +17,7 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:deskilo_xlsx/deskilo_xlsx.dart';
 
 import '../../../core/jurisdiction/installed_registers.dart';
+import '../domain/till_issued.dart';
 import '../domain/vat_annual_summary.dart';
 import '../domain/vat_filing_files.dart';
 import '../domain/vat_register_it.dart';
@@ -24,6 +25,11 @@ import 'jurisdiction/register_context_builder.dart';
 
 typedef VatRegisterFile = ({String fileName, Uint8List bytes});
 
+/// The till of the space: who reads its receipts of a period, and whether the space sells at one today.
+typedef VatRegisterTill = ({Future<TillIssued> Function(DateTime from, DateTime to) read, bool inUse});
+
+/// Writes the registers of the space from what it issued. A file that takes the till is never written without it: it reads
+/// the till itself where nobody hands it one, and a reading that fails ends in that failure.
 class VatRegisterFiles {
   const VatRegisterFiles({
     required this.party,
@@ -31,6 +37,7 @@ class VatRegisterFiles {
     required this.declarations,
     required this.reference,
     this.taxPoints,
+    this.till,
     this.monthly = false,
   });
 
@@ -43,6 +50,9 @@ class VatRegisterFiles {
 
   /// Reads what the return states of the issued documents, for the day of a deposit; null where the space has none to ask.
   final Future<List<VatTaxPointAmount>> Function()? taxPoints;
+
+  /// The till of the space; null for a space that never had one.
+  final VatRegisterTill? till;
 
   /// The workspace's tax reference, or null before its context is ready.
   final TaxReferenceSet? reference;
@@ -59,25 +69,46 @@ class VatRegisterFiles {
   bool acceptsActivity(String raw) =>
       registersOf(_party.countryCode)?.acceptsActivity(raw) ?? true;
 
+  /// Whether the receipts of a till stand in the register [kind] of the space's country.
+  bool takesTill(String kind) => registersOf(_party.countryCode)?.takesReceipts(kind) ?? false;
+
+  /// The receipts the register [kind] holds for the period `[start, end]` of a return; none for a register without a till.
+  /// The libro is that of the year so far, and so is its till.
+  Future<TillIssued> tillOf(String kind, {required DateTime start, required DateTime end}) async {
+    final till = this.till;
+    if (till == null || !takesTill(kind)) return const TillIssued();
+    return till.read(kind == _esLibro ? DateTime(end.year) : start, end);
+  }
+
   /// The libro of the year up to [end] (its last day included): Pre303
   /// reads the book of the year so far, never one quarter. [activity] is
-  /// the AEAT's code, type and IAE heading of the lines.
+  /// the AEAT's code, type and IAE heading of the lines. [sold] is the till as [tillOf] read it for the same days.
   Future<VatRegisterFile?> esLibro({
     required DateTime end,
     required String activity,
+    TillIssued? sold,
   }) => _register(
-    'esLibro',
+    _esLibro,
     start: DateTime(end.year),
     end: end,
     activity: activity,
+    sold: sold,
   );
 
   /// The SII message of the documents of `[start, end]`. Throws
-  /// [VatFilingFileException] when the space's NIF is not one.
+  /// [VatFilingFileException] when the space's NIF is not one. [sold] is the till as [tillOf] read it for the same days.
   Future<VatRegisterFile?> esSii({
     required DateTime start,
     required DateTime end,
-  }) => _register('esSii', start: start, end: end);
+    TillIssued? sold,
+  }) => _register('esSii', start: start, end: end, sold: sold);
+
+  /// The takings of the till of `[start, end]` by day and rate. [sold] is the till as [tillOf] read it for the same days.
+  Future<VatRegisterFile?> itCorrispettivi({
+    required DateTime start,
+    required DateTime end,
+    TillIssued? sold,
+  }) => _register('itCorrispettivi', start: start, end: end, sold: sold);
 
   /// The modelo 347 list of [year]: the customers above the line. Throws
   /// [VatFilingFileException] for a space in SII ([immediateSupply]).
@@ -99,12 +130,14 @@ class VatRegisterFiles {
     required DateTime end,
     String activity = '',
     bool immediateSupply = false,
+    TillIssued? sold,
   }) async {
     final data = reference;
     if (data == null) return null;
     final party = _party;
     final add = registersOf(party.countryCode);
     if (add == null || !add.kinds.contains(kind)) return null;
+    final receipts = sold ?? await tillOf(kind, start: start, end: end);
     final issued = await invoices();
     final context = registerContextOf(
       issued,
@@ -116,7 +149,10 @@ class VatRegisterFiles {
       activity: activity,
       monthly: monthly,
       immediateSupply: immediateSupply,
-    ).withDocuments(registerDocumentsOf(issued, await taxPoints?.call() ?? const []));
+    ).withDocuments([
+      ...registerDocumentsOf(issued, await taxPoints?.call() ?? const []),
+      ...registerReceiptsOf(receipts),
+    ]);
     try {
       final file = add.generate(kind, context);
       return file == null ? null : (fileName: file.fileName, bytes: file.bytes);
@@ -179,6 +215,9 @@ class VatRegisterFiles {
     );
   }
 }
+
+/// The register that is a book of the year so far, whatever period is asked for.
+const _esLibro = 'esLibro';
 
 /// The day after [end]: registers read `[from, to)`.
 DateTime _after(DateTime end) => DateTime(end.year, end.month, end.day + 1);

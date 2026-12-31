@@ -36,7 +36,8 @@ const _xmlPackages = {
 /// each with its reason (a new one is a reviewed addition here). Spain's
 /// registers write a spreadsheet (`deskilo_xlsx`), format minor units
 /// (`deskilo_money_kernel`) and chain Verifactu records by a SHA-256 digest
-/// (`crypto`); `meta` carries `@visibleForTesting`.
+/// (`crypto`); `meta` carries `@visibleForTesting`. Italy's takings of the
+/// till format minor units too.
 const _extraDeps = {
   'deskilo_jurisdiction_es': {
     'deskilo_money_kernel',
@@ -44,6 +45,7 @@ const _extraDeps = {
     'crypto',
     'meta',
   },
+  'deskilo_jurisdiction_it': {'deskilo_money_kernel'},
 };
 
 void main() {
