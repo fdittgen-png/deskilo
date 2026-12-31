@@ -92,7 +92,8 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **corrections.mjs** puts right what went out with another total: `town.mjs correct SCENARIO PLAN --only BA` cancels the invoice or
   the order on its page, on the day on which the business stands, and makes it again. The book keeps the wrong one, and
   `against` names it beside the figures. A quote that the customer accepted stays beside the new one; `town.mjs aside SCENARIO PLAN --only BA`
-  sets it aside on its page when its total is not that of the scenario, since that cannot be undone.
+  sets it aside on its page when its total is not that of the scenario, since that cannot be undone. The wrong order made from it is cancelled
+  before, where it is not invoiced and no delivery, deposit or project belongs to it; else both stay, with the reason.
 - **before.mjs** is what a step that sells, bills or pays looks for first, also when the book knows nothing of it: what it
   made before, in this business and by its own ID. An invoice, a bill or half a statement that nobody can explain ends the
   run. The till has no such look: a receipt names no ID, so a sale whose end is not known is looked at by hand.
@@ -109,6 +110,8 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   customers owe and what it owes its suppliers, and compares it with the lines that are done; a line without a way is
   named beside the figures. `town.mjs against SCENARIO --only CO --from DAY --to DAY` prints the figures of the file beside
   those of the lines done and needs no server; `live ... --again` reads the pages of the day on which a business stands anew. No page says how much is on a bank account, so that figure is not compared.
+  A business that goes back to a day has the bills and payments of its later days on the pages already: such a day is compared with all that is
+  recorded by then, and the table says so ("known to 2031-01-31"). The last day of a month is always compared with its own lines alone.
 - **closing.mjs** ends a month: whoever closes it reads what was invoiced, what is owed both ways, what is overdue and what the
   bank still has to match, each on its page, walks the month-close wizard to its end, and closes the month in the books. The
   lock waits for every bill of its day. Both are done on the first minute of the next day: a month is closed when its last day is over. It needs "Accounting periods" among the functions of the plan.

@@ -13,8 +13,26 @@ import { euros } from './trade.mjs';
 /** The documents of [file] that sum up a day of a till: its receipts are paid at the counter and nobody owes them, and the till has a report of its own. */
 export const tillDays = (file) => new Set((file.Tickets ? table(file, 'Tickets') : []).map((one) => one.Batch));
 
-/** What the pages of the business [id] have to say at the end of [date], in cents, by the lines that [book] has as done. */
-export function figuresOf(file, book, id, date) {
+/** The kinds of line that change what is owed, on either side. */
+const MONEY = ['Document', 'Supplier bill', 'Settlement', 'Bank match', 'Credit note'];
+
+/** Whether [date] is the last day of its month: the day by which a month is closed. */
+const endsMonth = (date) => new Date(Date.parse(date) + 86400000).getUTCDate() === 1;
+
+/**
+ * The last day of which the business [id] has something recorded, where that is after [date]: whoever goes back to a day has the
+ * bills and payments of the later ones on the pages already. Null for a day that is lived for the first time, and for the last
+ * day of a month, whose figures are those that the month is closed with.
+ */
+export const knownUpTo = (file, book, id, date) => (endsMonth(date) ? null
+  : table(file, 'Calendar').filter((row) => row.Space === id && row.Date > date && MONEY.includes(row.Action) && book.of(row.ID)?.state === 'done')
+    .reduce((last, row) => (last && last > row.Date ? last : row.Date), null));
+
+/**
+ * What the pages of the business [id] have to say at the end of [date], in cents, by the lines that [book] has as done.
+ * With [upTo], a later day (knownUpTo), the lines that are done up to it count too; one of them that is not done is no gap of [date].
+ */
+export function figuresOf(file, book, id, date, upTo = date) {
   const documents = new Map(table(file, 'Documents').map((d) => [d.ID, d]));
   const batches = tillDays(file);
   const settled = new Set(table(file, 'Calendar').filter((row) => row.Space === id && row.Action === 'Settlement').map((row) => /^F\d+/.exec(row.Detail)?.[0]));
@@ -22,15 +40,16 @@ export function figuresOf(file, book, id, date) {
   const sum = { invoiced: 0, received: 0, owed: 0, toPay: 0, open: [] };
   for (const row of table(file, 'Calendar')) {
     const back = row.Action === 'Credit note' && documents.get(/^CN-F\d+/.exec(row.Detail)?.[0]); // it lowers what was invoiced in its own month
-    if (back && back.Seller === id && row.Space === id && row.Date <= date && row.Date.slice(0, 7) === date.slice(0, 7) && book.of(row.ID)?.state === 'done') sum.invoiced += Math.round(Number(back.EUR) * 100);
-    if (row.Space !== id || row.Date > date || !['Document', 'Supplier bill', 'Settlement', 'Bank match'].includes(row.Action)) continue;
+    if (back && back.Seller === id && row.Space === id && row.Date <= upTo && row.Date.slice(0, 7) === date.slice(0, 7) && book.of(row.ID)?.state === 'done') sum.invoiced += Math.round(Number(back.EUR) * 100);
+    if (row.Space !== id || row.Date > upTo || !['Document', 'Supplier bill', 'Settlement', 'Bank match'].includes(row.Action)) continue;
     const doc = documents.get(/^F\d+/.exec(row.Detail)?.[0]);
     // between two businesses of the town only the seller has a line for the payment: for the buyer the match stands for it
     if (row.Action === 'Bank match' && (doc?.Buyer !== id || settled.has(doc.ID))) continue;
     if (!doc || doc.CCY !== 'EUR' || batches.has(doc.ID)) continue;
-    if (book.of(row.ID)?.state !== 'done') { sum.open.push(row.ID); continue; }
+    const leaveOut = () => { if (row.Date <= date) sum.open.push(row.ID); };
+    if (book.of(row.ID)?.state !== 'done') { leaveOut(); continue; }
     const sold = documentLine.get(doc.ID); // a pass on its month counts with the bill of that month, and its payment with the match
-    if (sold && book.of(sold)?.gave?.onMonth && !book.of(sold).gave.number) { sum.open.push(row.ID); continue; }
+    if (sold && book.of(sold)?.gave?.onMonth && !book.of(sold).gave.number) { leaveOut(); continue; }
     const cents = Math.round(Number(doc.EUR) * 100);
     const paid = row.Action === 'Settlement' || row.Action === 'Bank match';
     const thisMonth = row.Date.slice(0, 7) === date.slice(0, 7);
@@ -54,12 +73,12 @@ export const centsBelow = (words, heading, paid = 'Paid on', total = 'Still to p
   .flatMap((line) => line.match(/€[\d,]+\.\d\d/g)?.slice(-1) ?? [])
   .reduce((sum, amount) => sum + Math.round(Number(amount.replace(/[€,]/g, '')) * 100), 0);
 
-/** What [book] says of the comparison of the business [id] on [date]: "equal", with how many lines were left out, or "-". */
+/** What [book] says of the comparison of the business [id] on [date]: "equal", with how many lines were left out and up to which later day the page knew more, or "-". */
 export function comparedOn(book, id, date) {
   const key = 'compared/' + id + '/' + date;
   const last = [...book.entries].filter(([one, { state }]) => (one === key || one.startsWith(key + '/')) && state === 'done').at(-1);
-  const without = /\/without (\d+)/.exec(last?.[0] ?? '')?.[1];
-  return last ? 'equal' + (without ? ' -' + without : '') : '-';
+  const without = /\/without (\d+)/.exec(last?.[0] ?? '')?.[1], known = /\/known to ([\d-]+)/.exec(last?.[0] ?? '')?.[1];
+  return last ? 'equal' + (without ? ' -' + without : '') + (known ? ' (known to ' + known + ')' : '') : '-';
 }
 
 /** Which of the figures [names] of the customers in [due] the page of the invoices does not say for the month of [date], in words. */
@@ -90,15 +109,19 @@ export async function suppliersWrong(app, t, due) {
   return owed === due.toPay ? [] : ['owed to suppliers is not ' + euros(due.toPay) + ' but ' + euros(owed) + ' in: ' + words.filter((w) => w.includes('€') || w.endsWith(t('purchasesOwedSuppliers'))).join('; ')];
 }
 
-/** Reads the figures of [date] on the pages of the business of [plan] and compares them; a difference stops the run. */
-export async function compareDay(context, { plan, date }) {
-  const { book, t, file } = context;
-  const due = figuresOf(file, book, plan.id, date);
+/**
+ * Reads the figures of [date] on the pages of the business of [plan] and compares them; a difference stops the run. A day that
+ * is lived again is compared with what the pages can know by then (knownUpTo). [asOwner] is for a test.
+ */
+export async function compareDay(context, { plan, date }, asOwner = ownerOf) {
+  const { book, t, file } = context, later = knownUpTo(file, book, plan.id, date);
+  const due = figuresOf(file, book, plan.id, date, later ?? date);
   // "again" reads the pages of a day anew, for a town that has gone on since they were compared
-  const id = 'compared/' + plan.id + '/' + date + (due.open.length ? '/without ' + due.open.length : '') + (context.again ? '/again ' + new Date().toISOString() : '');
+  const id = 'compared/' + plan.id + '/' + date + (due.open.length ? '/without ' + due.open.length : '') + (later ? '/known to ' + later : '') + (context.again ? '/again ' + new Date().toISOString() : '');
   if (!due.invoiced && !due.toPay && !due.open.length) return;
   if (book.of(id)?.state === 'done') return;
-  const owner = await ownerOf(context, plan);
+  if (later) context.log?.(plan.id + ' ' + date + ' is lived again: its figures are compared with all that is recorded up to ' + later + ', since the pages count that too');
+  const owner = await asOwner(context, plan);
   await book.once(id, {
     look: async () => null,
     act: () => owner.step('compares the figures of ' + date, async (app) => {

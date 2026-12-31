@@ -3,7 +3,7 @@
 // Accepted quotes at a wrong price: set aside once, and never one that has the total of the scenario.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { setAsideWrong } from './corrections.mjs';
+import { cancelWrongOrder, setAsideWrong } from './corrections.mjs';
 
 /** A page with the quote Q1 at [total] cents, and a book that knows it as wrong with a newer one beside it. */
 function desk(total, order = false) {
@@ -35,4 +35,48 @@ test('a quote whose order stands stays, with the words of the refusal, and the n
   const { renewed, run } = desk(1200, true);
   assert.deepEqual(await run(), ['E1 Q1 stays: something made from this quote still stands']);
   assert.equal(renewed(), 1);
+});
+
+test('a refusal that the sheet says is the reason, not the list that lies under it', async () => {
+  const entries = new Map([['corrected/BA/E1', { state: 'done', gave: { number: 'Q1', stays: 'Accepted' } }], ['E1', { state: 'done', gave: { number: 'Q2' } }]]);
+  let sheet = false, shown = 0;
+  const app = { idle: async () => {}, fill: async () => {}, tap: async (words) => { sheet ||= words === 'quoteSetAsideAction'; },
+    words: async () => (sheet ? ['quoteSetAsideIntro', 'quoteKeptByOrder'] : ['quoteStatusAccepted']) };
+  const book = { of: (id) => entries.get(id), once: async (id, { look, act }) => { entries.set(id, { state: 'done', gave: await look() ?? await act() }); } };
+  const kind = { due: () => 1000, total: async () => 1200, show: async () => { if (sheet) throw new Error('no control "Q1" can be used'); shown++; } };
+  const rows = await setAsideWrong({ book, t: (key) => key, file: {}, windows: { renew: async () => {} } }, { id: 'BA' }, [{ id: 'E1', kind: 'Quote' }], async () => ({ step: (_, act) => act(app) }), kind);
+  assert.deepEqual(rows, ['E1 Q1 stays: quoteKeptByOrder']);
+  assert.equal(shown, 2);
+});
+
+/** The page of the wrong order O1, made from the quote E1, that says [words] of its own; the chips of the list beside it count the cancelled ones. */
+function orderPage(words, now = 'O2') {
+  const file = { Calendar: [['ID', 'Space', 'Link', 'Action', 'Party'], [['E1', 'BA', 'L1', 'Quote', 'Ada'], ['E2', 'BA', 'L1', 'Sales order', 'Ada']]] };
+  const entries = new Map([['corrected/BA/E2', { state: 'done', gave: { number: 'O1' } }], ['E2', { state: 'done', gave: { number: now } }]]);
+  const lines = [{ id: 'E1', kind: 'Quote', business: 'BA', link: 'L1', party: 'Ada' }, { id: 'E2', kind: 'Sales order', business: 'BA', link: 'L1', party: 'Ada' }];
+  const book = { of: (id) => entries.get(id), once: async (id, { look, act }) => { entries.set(id, { state: 'done', gave: await look() ?? await act() }); } };
+  let gone = false, cancels = 0;
+  const app = { idle: async () => {}, words: async () => ['checkbox: orderStatusCancelled 0', ...(gone ? ['orderStatusCancelled'] : words)] };
+  const kind = { gone: 'orderStatusCancelled', show: async () => {}, cancel: async () => { cancels++; gone = true; } };
+  return { cancels: () => cancels, run: () => cancelWrongOrder({ book, file, t: (key, { title } = {}) => (title === undefined ? key : key + title) }, { id: 'BA' }, lines[0], lines, async () => ({ step: (_, act) => act(app) }), kind) };
+}
+
+test('the wrong order of a quote is cancelled when nothing hangs on it, whatever the list beside it counts', async () => {
+  const { cancels, run } = orderPage(['orderStandNotInvoicedAlone', 'orderStatusConfirmed']);
+  assert.deepEqual(await run(), { number: 'O1' });
+  assert.equal(cancels(), 1);
+  await run();
+  assert.equal(cancels(), 1, 'not a second time');
+});
+
+test('an order with a delivery, a deposit, a project or an invoice stays, and so does the one that the scenario has', async () => {
+  for (const words of [['orderStandNotInvoicedAlone', 'goodsDeliveredTitle · 8 Jan'], ['orderStandNotInvoicedAlone', 'orderDepositsTitle'], ['orderStandNotInvoicedAlone', 'quoteDepositTitle'],
+    ['orderStandNotInvoicedAlone', 'orderProjectLineHall'], ['orderStatusInvoiced']]) {
+    const { cancels, run } = orderPage(words);
+    assert.match((await run()).kept, /hangs on it|not say/);
+    assert.equal(cancels(), 0);
+  }
+  const right = orderPage(['orderStandNotInvoicedAlone'], 'O1');
+  assert.equal(await right.run(), null);
+  assert.equal(right.cancels(), 0);
 });

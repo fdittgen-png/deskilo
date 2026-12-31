@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ACTS, isDone, wayOf } from './acts.mjs';
-import { againstFile, centsBelow, figuresOf } from './compare.mjs';
+import { againstFile, centsBelow, compareDay, comparedOn, figuresOf, knownUpTo } from './compare.mjs';
 import { deskIn } from './bookings.mjs';
 import { bandIn, shareIn } from './fees.mjs';
 import { momentOf } from './moments.mjs';
@@ -205,4 +205,28 @@ test('the figures of the file stand beside those of the lines that are done', ()
   assert.match(words, /invoiced +file +€42\.00 +done +€30\.00 +differs by €12\.00/);
   assert.match(words, /without: E2$/m);
   assert.match(words, /in another currency: E3/);
+});
+
+test('a day that is lived again is compared with what is recorded of later days too, and says so; the closing day is not', async () => {
+  const file = {
+    Documents: [['ID', 'Seller', 'Buyer', 'EUR', 'CCY'], [['F1', 'MI', 'BA', 40, 'EUR'], ['F2', 'MI', 'BA', 25, 'EUR'], ['F3', 'MI', 'BA', 7, 'EUR'], ['F4', 'BA', 'Ada', 90, 'EUR'], ['F5', 'MI', 'BA', 3, 'EUR']]],
+    Calendar: [['ID', 'Space', 'Date', 'Action', 'Detail'], [['E1', 'BA', '2031-01-04', 'Document', 'F1 · Flour'], ['E2', 'BA', '2031-01-08', 'Document', 'F2 · Lamps'], ['E3', 'BA', '2031-01-09', 'Settlement', 'F1 · SEPA'],
+      ['E4', 'BA', '2031-01-31', 'Supplier bill', 'F3 · Survey'], ['E5', 'BA', '2031-01-20', 'Document', 'F4 · Plan'], ['E6', 'BA', '2031-01-21', 'Document', 'F5 · Nails'], ['E7', 'BA', '2031-02-02', 'Settlement', 'F4 · SEPA']]],
+  };
+  const done = new Set(['E1', 'E2', 'E3', 'E4', 'E5']), entries = new Map([...done].map((id) => [id, { state: 'done' }]));
+  const book = { entries, of: (id) => entries.get(id), once: async (id, { act }) => { entries.set(id, { state: 'done', gave: await act() }); } };
+  assert.equal(knownUpTo(file, book, 'BA', '2031-01-08'), '2031-01-31');
+  assert.equal(knownUpTo(file, book, 'BA', '2031-01-31'), null);
+  assert.equal(figuresOf(file, book, 'BA', '2031-01-08').toPay, 6500, 'what the scenario says of that day stays what it is');
+  // the bill of 4 January is paid on the page, and that of 31 January is there; one that is not recorded is missing nowhere
+  assert.deepEqual(figuresOf(file, book, 'BA', '2031-01-08', '2031-01-31'), { invoiced: 9000, received: 0, owed: 9000, toPay: 3200, open: [] });
+  const said = [], pages = { words: async () => ['invoicingInvoicedInJanuary €90.00', 'invoicingReceivedInJanuary €0.00', '€90.00', 'purchasesOwedSuppliers', 'toPayTotal€32.00', 'button: Mill To pay €25.00', 'button: Survey To pay €7.00'], idle: async () => {}, press: async () => {}, has: async () => true, tap: async () => {}, see: async () => {}, reaches: async () => true };
+  const context = { book, file, t: (key, { month, amount, date } = {}) => key + (month ?? amount ?? date ?? ''), log: (words) => said.push(words), windows: {} };
+  await compareDay(context, { plan: { id: 'BA' }, date: '2031-01-08' }, async () => ({ step: (_, act) => act(pages) }));
+  assert.match(said.join(), /BA 2031-01-08 .*up to 2031-01-31/);
+  assert.equal(comparedOn(book, 'BA', '2031-01-08'), 'equal (known to 2031-01-31)');
+  // before anything of February, the last day of the month knows nothing later; with it, that day is compared in full all the same
+  entries.set('E7', { state: 'done' });
+  assert.equal(knownUpTo(file, book, 'BA', '2031-01-31'), null);
+  assert.equal(knownUpTo(file, book, 'BA', '2031-01-30'), '2031-02-02');
 });

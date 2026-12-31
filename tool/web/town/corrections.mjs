@@ -81,8 +81,21 @@ const KINDS = {
 
 /** The word that the menu of a page has in English; it is Flutter's own and in no file of the app. */
 const MORE = 'More';
+/** The keys of what the app answers when something made from a quote stands in the way of setting it aside. */
+const REFUSALS = ['quoteKeptByOrder', 'quoteKeptByInvoice', 'quoteKeptByDeposit', 'quoteKeptByDelivery', 'quoteKeptByService', 'quoteKeptByPartnerOrder', 'quoteKeptByDraft'];
 /** Why an order is cancelled, as its page says it. */
 const REASON = 'The VAT was put on top of a price that has it in it';
+
+/**
+ * What hangs on the wrong order whose page says [words], or null: it is not invoiced, and no delivery, deposit or project
+ * belongs to it. A page that does not say "Not invoiced" may have an invoice, in whole or in part.
+ */
+export function hangsOn(words, t) {
+  const own = ownWords(words), begins = [t('goodsDeliveredTitle'), t('orderDepositsTitle'), t('quoteDepositTitle'), t('orderProjectLine', { title: '' }).trim()];
+  if (!own.includes(t('orderStandNotInvoicedAlone'))) return 'its page does not say "' + t('orderStandNotInvoicedAlone') + '"';
+  const found = own.find((one) => begins.some((begin) => one.startsWith(begin)));
+  return found ? 'hangs on it: ' + found : null;
+}
 
 /** Whether a payment was matched with the document of [line]: of its amount to the cent, and the list of the open invoices has it no more. */
 const isPaid = ({ book, file }, line, lines) => lines.some((one) => one.kind === 'Bank match' && book.of(one.id)?.state === 'done' && documentOf(file, one) === documentOf(file, line));
@@ -123,7 +136,7 @@ export async function putRight(context, plan, lines, kinds = KINDS, asOwner = ow
     const cancelled = async (app) => {
       if (kind.isGone) return kind.isGone(app, t, the);
       await kind.show(app, t, the);
-      return (await app.words()).some((words) => words.includes(t(kind.gone)));
+      return ownWords(await app.words()).some((words) => words.includes(t(kind.gone))); // the list beside it counts the cancelled ones
     };
     await book.once('corrected/' + plan.id + '/' + line.id, {
       look: () => owner.step('looks whether ' + number + ' is cancelled', async (app) => (await cancelled(app) ? { number, cents: seen } : null)),
@@ -150,14 +163,57 @@ export async function putRight(context, plan, lines, kinds = KINDS, asOwner = ow
 export const missed = (book, line) => book.of(line.id)?.state === 'failed' || (book.of(line.id)?.state !== 'done' && !!book.of('gap/' + line.id));
 
 /**
+ * Cancels the wrong order that was made from the wrong quote of the line [quote], one of [lines], where nothing hangs on it: the app
+ * sets no quote aside whose order stands. Answers null where there is none, else its number, with why it was "kept". The order that the
+ * scenario has is never touched: the book has another number for its line by now, or nothing was corrected.
+ */
+export async function cancelWrongOrder(context, plan, quote, lines, asOwner = ownerOf, kind = KINDS['Sales order']) {
+  const { book, t, file } = context;
+  const line = lines.find((one) => one.kind === 'Sales order' && quoteFor(file, one) === quote.id);
+  const number = line && book.of('corrected/' + plan.id + '/' + line.id)?.gave?.number, id = line && 'aside/' + plan.id + '/' + line.id;
+  if (!number || number === book.of(line.id)?.gave?.number) return null;
+  const owner = await asOwner(context, plan);
+  /** Whether the page of the order itself says that it is cancelled. */
+  const isGone = async (app) => {
+    await kind.show(app, t, { number });
+    return ownWords(await app.words()).some((words) => words.includes(t(kind.gone)));
+  };
+  await book.once(id, {
+    first: true, // an earlier run may have taken it for cancelled, or a person may have done it by hand
+    look: () => owner.step('looks whether ' + number + ' is cancelled', async (app) => (await isGone(app) ? { number } : null)),
+    act: () => owner.step('cancels ' + number, async (app) => {
+      await kind.show(app, t, { number });
+      const hangs = hangsOn(await app.words(), t);
+      if (hangs) return { number, kept: hangs };
+      await kind.cancel(app, t);
+      await app.idle();
+      if (!await isGone(app)) throw new Error('the page does not say that ' + number + ' is cancelled');
+      return { number };
+    }),
+  });
+  return book.of(id).gave;
+}
+
+/** What the sheet for setting a quote aside answers while it still lies over the page, or null once it is closed. */
+async function refusalOf(app, t) {
+  const words = await app.words();
+  if (!words.includes(t('quoteSetAsideIntro'))) return null;
+  return REFUSALS.map((key) => t(key)).find((one) => words.includes(one)) ?? 'the sheet for it is still open, and says no reason';
+}
+
+/**
  * Sets the accepted quotes of the business of [plan] aside that putRight had to leave where they were, each beside its new one. That
- * cannot be undone, so the page has to show another total than the scenario first. Answers a row of words for each.
+ * cannot be undone, so the page has to show another total than the scenario first. The wrong order of the quote goes before it
+ * (cancelWrongOrder). Answers a row of words for each.
  */
 export async function setAsideWrong(context, plan, lines, asOwner = ownerOf, kind = KINDS.Quote) {
   const { book, t, file } = context, rows = [];
   for (const line of lines.filter((one) => one.kind === 'Quote')) {
     const was = book.of('corrected/' + plan.id + '/' + line.id)?.gave, id = 'aside/' + plan.id + '/' + line.id;
     if (!was?.stays || book.of(id)?.state === 'done' || was.number === book.of(line.id)?.gave?.number) continue;
+    const order = await cancelWrongOrder(context, plan, line, lines, asOwner);
+    if (order) rows.push(line.id + ' ' + order.number + (order.kept ? ' stays, and ' + was.number + ' with it: ' + order.kept : ' cancelled'));
+    if (order?.kept) continue;
     const owner = await asOwner(context, plan), due = kind.due(file, line);
     /** Opens the wrong quote and answers whether it says that it is set aside; the list beside it has a filter with the same word. */
     const isAside = async (app) => {
@@ -175,6 +231,8 @@ export async function setAsideWrong(context, plan, lines, asOwner = ownerOf, kin
         await app.fill(t('quoteSetAsideReason'), REASON);
         await app.tap(t('quoteSetAsideAction'), { exact: true, nth: -1 }); // the title of the sheet says it too
         await app.idle();
+        const refused = await refusalOf(app, t); // the list lies under the sheet: looking there would only say that it cannot be used
+        if (refused) throw new Error(refused);
         if (!await isAside(app)) throw new Error('the page does not say that ' + was.number + ' is set aside');
         return { number: was.number, cents: seen };
       }),
