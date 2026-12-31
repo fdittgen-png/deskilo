@@ -50,8 +50,9 @@ class ProjectWorkTotals {
   /// The minutes of the time, and of that part of it somebody is billed for.
   final int minutes, billableMinutes;
 
-  /// What the time and the sales sell for; what nobody is billed for is not in it.
-  final int net;
+  /// What the time and the sales sell for; what nobody is billed for is not in it. Null while the amount before VAT of one is
+  /// not known.
+  final int? net;
 
   /// What the work costs; null for a person who may not read it.
   final int? cost;
@@ -59,8 +60,11 @@ class ProjectWorkTotals {
   /// How many costs were typed with VAT and are in no sum.
   final int costsWithVat;
 
-  /// How many rows have a day after today, with their minutes and what they sell for. They are in none of the other figures.
-  final int later, laterMinutes, laterNet;
+  /// How many rows have a day after today, with their minutes. They are in none of the other figures.
+  final int later, laterMinutes;
+
+  /// What those rows sell for; null while the amount before VAT of one is not known.
+  final int? laterNet;
 
   /// Somebody is billed for [e].
   static bool _billable(ProjectEntry e) => e.state != ProjectEntryState.notBillable;
@@ -69,14 +73,18 @@ class ProjectWorkTotals {
   static int _minutes(Iterable<ProjectEntry> rows) =>
       rows.where((e) => e.kind == ProjectKind.time).fold(0, (sum, e) => sum + e.minutes);
 
-  /// What the time and the sales among [rows] sell for.
-  static int _net(Iterable<ProjectEntry> rows, int digits) => rows
-      .where((e) => (e.kind == ProjectKind.time || e.kind == ProjectKind.sale) && _billable(e))
-      .fold(0, (sum, e) => sum + (projectEntryNet(e, digits) ?? 0));
+  /// What the time and the sales among [rows] sell for; null while the amount of one that has a price is not known.
+  static int? _net(Iterable<ProjectEntry> rows, int digits) {
+    final sold = rows.where((e) => (e.kind == ProjectKind.time || e.kind == ProjectKind.sale) && _billable(e));
+    final amounts = [for (final e in sold) if (e.sell != null) projectEntryNet(e, digits)];
+    return amounts.contains(null) ? null : amounts.nonNulls.fold<int>(0, (sum, net) => sum + net);
+  }
 }
 
-/// What [e] sells for in the smallest unit of a currency with [digits] decimals; null without a price.
+/// What [e] sells for before VAT in the smallest unit of a currency with [digits] decimals; null without a price, and where
+/// the VAT is in the price and the server did not say what is left without it.
 int? projectEntryNet(ProjectEntry e, int digits) => switch (e.sell) {
+  _ when e.sellGross => e.sellNet,
   final price? => projectEntryMinor(e, price, digits),
   null => null,
 };
@@ -122,6 +130,9 @@ class ProjectWorkReport {
 
   /// Work was recorded on the project, whether or not the [filter] keeps any of it.
   final bool recorded;
+
+  /// Whether a price among the [rows] has the VAT in it: it then stands in a column of its own.
+  bool get pricesWithVat => rows.any((e) => e.sell != null && e.sellGross);
 
   /// The decimals of the business's currency.
   final int digits;

@@ -77359,11 +77359,23 @@ abstract class AppLocalizations {
   /// **'Price before VAT'**
   String get projectsFieldSell;
 
+  /// What the customer pays for a sale on a project, with the VAT in it; also the heading of a column of such prices
+  ///
+  /// In en, this message translates to:
+  /// **'Price incl. VAT'**
+  String get projectsFieldSellGross;
+
   /// What the customer pays for an hour, before VAT
   ///
   /// In en, this message translates to:
   /// **'Price before VAT / h'**
   String get projectsFieldSellHourly;
+
+  /// What the customer pays for an hour, with the VAT in it
+  ///
+  /// In en, this message translates to:
+  /// **'Price incl. VAT / h'**
+  String get projectsFieldSellHourlyGross;
 
   /// The first day of a project
   ///
@@ -77747,6 +77759,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Runs until {day}'**
   String projectsRunsUntil(String day);
+
+  /// An amount or a sum of a time or a sale whose price has the VAT in it; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} incl. VAT'**
+  String projectsSaleGross(String amount);
 
   /// Sales of a project on an invoice that is not paid in full.
   ///
@@ -92762,7 +92780,7 @@ abstract class AppLocalizations {
   /// Words a person may type to find the function of the customers' projects and invoices; never shown
   ///
   /// In en, this message translates to:
-  /// **'margin per project, hours per project, project profit'**
+  /// **'margin per project, hours per project, project profit, price including VAT, gross price'**
   String get searchWordsFunctionStandaloneInvoicing;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
@@ -106726,6 +106744,12 @@ abstract class AppLocalizations {
   /// **'Addresses, the levels at each, and who calls which home'**
   String get sitesSubtitle;
 
+  /// One sentence on which day an invoice counts for the limit for small businesses; it depends on the law of the country
+  ///
+  /// In en, this message translates to:
+  /// **'{day, select, paid{An invoice counts here on the day it is paid.} taxDue{Here a service counts on the day it is paid, or on the day of its invoice if you chose that for your VAT. Goods count on the day they are delivered.} other{An invoice counts here on the day it is issued.}}'**
+  String smallBusinessCountedOn(String day);
+
   /// The year before passed the limit that ends the exemption at once
   ///
   /// In en, this message translates to:
@@ -106834,11 +106858,29 @@ abstract class AppLocalizations {
   /// **'{amount} of it comes from the till.'**
   String smallBusinessTillPart(String amount);
 
+  /// The same where the open credit notes are more than the open invoices. {amount} arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Still to be given back: {amount}. It is taken off when you pay it back.'**
+  String smallBusinessToGiveBack(String amount);
+
+  /// Names the invoices that are marked as paid while no day of payment is recorded, so that they count in no year
+  ///
+  /// In en, this message translates to:
+  /// **'Paid, but nobody recorded the day: {documents}{more, plural, =0{} one{ and 1 more} other{ and {more} more}}. These amounts are not in your turnover of {year}.'**
+  String smallBusinessUndated(String documents, int more, String year);
+
   /// The turnover could not be read; a button Try again stands beside it
   ///
   /// In en, this message translates to:
   /// **'Your turnover for the small-business limit is not known, because it could not be read.'**
   String get smallBusinessUnknown;
+
+  /// Beside the turnover where an invoice counts when it is paid: what is invoiced and still open, without VAT. {amount} arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet paid: {amount} from {count, plural, one{1 invoice} other{{count} invoices}}. It counts when the money comes in.'**
+  String smallBusinessUnpaid(String amount, int count);
 
   /// The part of the services whose invoices do not say goods or services; the amount arrives formatted with its currency
   ///

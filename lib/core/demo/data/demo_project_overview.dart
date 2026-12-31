@@ -44,7 +44,7 @@ typedef _Sales = ({Map<_SaleState, int> by, int onVoidInvoice, int unpaid, Set<S
 /// The figures of the [project] with the entries [work], as the server answers them. [at] is now, and the day it is in
 /// the business; amounts have [decimals] decimals. The drafts are asked of [books] only when an entry is on one; the
 /// orders and bills they hold are in the figures too. The costs and the margin are named only to a person who manages
-/// purchases ([buys]).
+/// purchases ([buys]). The [books] say what an entry with the VAT in its price comes to before VAT.
 Map<String, Object?> demoProjectOverview(
   Map<String, Object?> project,
   List<Map<String, Object?>> work, {
@@ -53,7 +53,9 @@ Map<String, Object?> demoProjectOverview(
   required DemoProjectBooks books,
   required bool buys,
 }) {
-  final sold = _salesOf(work, at.today, decimals, books.sales);
+  int saleOf(Map<String, Object?> e) =>
+      e['sell_gross'] == true ? books.netOf?.call(e) ?? 0 : demoProjectAmount(e, 'sell', decimals);
+  final sold = _salesOf(work, at.today, saleOf, books.sales);
   final (:orders, unpaid: due, :elsewhere) = books.orderFigures(sold.invoices);
   final bills = books.billFigures(), other = elsewhere + bills.elsewhere;
   final done = sold.by.entries.fold<int>(0, (sum, s) => _done.contains(s.key) ? sum + s.value : sum);
@@ -96,11 +98,11 @@ const _done = {_SaleState.ready, _SaleState.inReview, _SaleState.invoiced, _Sale
 /// Whether the entry [e] is dated after [today].
 bool _isPlanned(Map<String, Object?> e, String today) => (e['day']! as String).compareTo(today) > 0;
 
-/// The times and sales of [work] by how far they are on [today].
+/// The times and sales of [work] by how far they are on [today], each at what [saleOf] says it comes to before VAT.
 _Sales _salesOf(
   List<Map<String, Object?>> work,
   String today,
-  int decimals,
+  int Function(Map<String, Object?> e) saleOf,
   DemoStandaloneInvoiceCommands Function() sales,
 ) {
   final issued = <String, _Issued>{};
@@ -122,7 +124,7 @@ _Sales _salesOf(
   for (final e in work.where((e) => e['kind'] == 'Time' || e['kind'] == 'Sale')) {
     final state = stateOf(e);
     if (state == null) continue;
-    by[state] = (by[state] ?? 0) + demoProjectAmount(e, 'sell', decimals);
+    by[state] = (by[state] ?? 0) + saleOf(e);
     if (state == _SaleState.onVoidInvoice) onVoidInvoice++;
   }
   final unpaid = issued.values.where((i) => i.stands).fold<int>(0, (sum, i) => sum + i.due);

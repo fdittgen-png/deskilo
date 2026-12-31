@@ -81,12 +81,14 @@ begin
     'sell',b.sell,'created_by_user',b.created_by_user,'worker',b.worker,'done_on',b.done_on,'quantity',b.quantity,'unit',b.unit,'item',b.item,'variant',b.variant,
     -- an entry whose line was taken out of its draft names no draft
     'invoice',case when s.state is null or s.state not in ('ready','not_billable') then b.invoice end)
+   ||case when b.sell_gross then jsonb_build_object('sell_gross',true,'sell_net',v.net) else '{}' end
    ||case when s.state is null then '{}' else jsonb_build_object('state',s.state) end
    ||case when buys then jsonb_build_object('supplier',b.supplier,'cost',b.cost,'cost_net',b.cost_net,'bill',b.bill) else '{}' end
    ||case when marks and b.milestone is not null then jsonb_build_object('milestone',b.milestone) else '{}' end
    ||case when b.place is null then '{}' else jsonb_build_object('place',b.place) end
    ||case when b.reservation is null then '{}' else public.project_entry_booking(w,b.reservation,b.at_time,b.minutes) end order by b.ordinality),'[]')
-  into answer from unnest(page) with ordinality b cross join lateral (select states->>b.id::text state) s;
+  into answer from unnest(page) with ordinality b cross join lateral (select states->>b.id::text state) s
+   left join public.project_sales_net(w,page) v on v.entry=b.id;
  return jsonb_build_object('entries',answer,'next',next,'total',in_all)
   ||case when marks and op='dated' and whole_days and after is null then jsonb_build_object('milestones',(select coalesce(jsonb_agg(jsonb_build_object('id',m.id,'project',m.project,
      'title',m.title,'due',m.due,'state',public.project_milestone_state(m)) order by m.due,m.created_datetime,m.id),'[]') from public.project_milestones m

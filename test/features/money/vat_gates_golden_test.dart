@@ -175,6 +175,11 @@ void main() {
             InvoiceVatTotal(percent: 0, category: 'E', grossCents: 2600000, netCents: 2600000, vatCents: 0),
           ],
         ));
+      // the limit in Germany counts what is paid
+      final invoice = money.invoices.last;
+      money.invoiceMatchesStore[invoice.id] = InvoiceMatch(
+        invoiceId: invoice.id, paidCents: invoice.totalCents, resolution: 'exact', matchedAt: invoice.issuedAt,
+      );
       await tester.pumpWidget(ProviderScope(
         overrides: standardTestOverrides(money: money, workspace: FakeWorkspaceRepository.withWorkspace()),
         child: const MaterialApp(

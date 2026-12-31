@@ -19,14 +19,15 @@ import '../domain/project.dart';
 import '../domain/project_amount.dart';
 import '../domain/project_rules.dart';
 import '../providers/project_providers.dart';
+import 'project_price_vat.dart';
 import 'project_words.dart';
 
 /// The form's only field.
 const _sell = 'sell';
 
 /// What the form says: the [name] its keys begin with, its [title], what the price is for [above] the field where the page
-/// around it does not name it, the button where it does more than save, the [help] under the field, and whether a price is
-/// [needed].
+/// around it does not name it, the button where it does more than save, the [help] under the field, whether a price is
+/// [needed], and with [vat] whether the VAT is in it, which is asked then; without it the price is one before VAT.
 typedef ProjectPriceWords = ({
   String name,
   String title,
@@ -34,7 +35,13 @@ typedef ProjectPriceWords = ({
   String? submit,
   String? help,
   bool needed,
+  ProjectPriceVat? vat,
 });
+
+/// Whether the VAT is in the price a form asks for, as its switch says.
+class ProjectPriceVat {
+  bool gross = false;
+}
 
 /// Asks for the price of an hour with the [words], opened on the one that [stands]; unless one is needed, the
 /// field may be left empty. [save] files it, and [failed] says why another refusal than one of the price came; true once it
@@ -48,6 +55,7 @@ Future<bool> askProjectPrice(
   String? requestId,
 }) {
   final l10n = context.l10n, saveLabel = MaterialLocalizations.of(context).saveButtonLabel;
+  final vat = words.vat;
   final currency = appFormatOf(context).currencyCode, digits = Currencies.minorDigits(currency);
   final fields = FormControllers({_sell: stands == null ? '' : projectAmountText(stands)});
   var refused = const <String, String>{};
@@ -93,9 +101,20 @@ Future<bool> askProjectPrice(
           allowNegative: false,
           controller: fields[_sell],
           fieldKey: _sell,
-          label: l10n.projectsFieldSellHourly,
+          label: projectPriceLabel(l10n, hourly: true, gross: vat?.gross ?? false),
           helper: words.help,
         ),
+        if (vat != null)
+          ProjectPriceVatSwitch(
+            key: ValueKey('${words.name}-vat'),
+            name: words.name,
+            known: const [],
+            value: vat.gross,
+            onChanged: (gross) {
+              vat.gross = gross;
+              refresh();
+            },
+          ),
       ],
     ),
   );
@@ -110,16 +129,21 @@ String _refusedText(AppLocalizations l10n, ProjectAmountRefusal reason, int digi
 };
 
 /// Asks for the price of the time [entry], which has none, and makes it billable with it; true once it is.
-Future<bool> openProjectPrice(BuildContext context, String workspaceId, ProjectEntry entry) => askProjectPrice(
-  context,
-  (
-    name: 'project-price',
-    title: context.l10n.projectsMakeBillable,
-    above: projectEntryName(context.l10n, entry),
-    submit: null,
-    help: null,
-    needed: true,
-  ),
-  save: (actions, sell) => actions.setBillable(workspaceId, entry, billable: true, sell: sell),
-  failed: (l10n, e) => projectEventFailureText(l10n, e) ?? projectFailureText(l10n, e),
-);
+Future<bool> openProjectPrice(BuildContext context, String workspaceId, ProjectEntry entry) {
+  final vat = ProjectPriceVat();
+  return askProjectPrice(
+    context,
+    (
+      name: 'project-price',
+      title: context.l10n.projectsMakeBillable,
+      above: projectEntryName(context.l10n, entry),
+      submit: null,
+      help: null,
+      needed: true,
+      vat: vat,
+    ),
+    save: (actions, sell) =>
+        actions.setBillable(workspaceId, entry, billable: true, sell: sell, sellGross: vat.gross),
+    failed: (l10n, e) => projectEventFailureText(l10n, e) ?? projectFailureText(l10n, e),
+  );
+}

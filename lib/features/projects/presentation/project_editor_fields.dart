@@ -6,6 +6,7 @@
 // cost; everything but a project and an event its supplier, and time, an
 // event and a place on the team the member who does it.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
@@ -27,6 +28,7 @@ import 'project_form_fields.dart';
 import 'project_goods_fields.dart';
 import 'project_milestone_choice.dart';
 import 'project_people_fields.dart';
+import 'project_price_vat.dart';
 import 'project_time_words.dart';
 import 'project_words.dart';
 
@@ -50,7 +52,7 @@ List<Widget> projectEditorFields(
       ProjectKind.partner => l10n.projectsFieldRole,
       _ => l10n.projectsFieldName,
     }),
-    if (kind == ProjectKind.time && editor.priced) _rates(l10n, appFormatOf(context), editor),
+    if (kind == ProjectKind.time && editor.priced) _rates(l10n, appFormatOf(context), editor, refresh),
     if (kind == ProjectKind.event)
       ProjectDoerFields(editor: editor, onChosen: refresh, above: _projectPicker(l10n, editor, refresh)),
     if (kind == ProjectKind.event) projectTextField(editor, ProjectField.place, l10n.projectsFieldPlace),
@@ -91,21 +93,31 @@ List<Widget> _prices(AppLocalizations l10n, ProjectEditorState editor, VoidCallb
         refresh();
       },
     ),
-  if (editor.priced)
+  if (editor.priced) ...[
     FieldPair(
       // recorder-key-exempt: projectNumberField keys the field by its name
       first: _price(l10n, editor, onChanged: editor.counted ? refresh : null),
       second: _cost(l10n, editor),
-    )
-  else
+    ),
+    ProjectPriceVatSwitch(
+      key: const ValueKey('project-price-vat'),
+      name: 'project-field-sell',
+      known: editor.book.entries,
+      value: editor.sellGross,
+      onChanged: (gross) {
+        editor.sayGross(gross: gross);
+        refresh();
+      },
+    ),
+  ] else
     _cost(l10n, editor),
 ];
 
-/// What the customer pays, before VAT; [onChanged] redraws what is worked out from it.
+/// What the customer pays, before VAT or with it as the switch under it says; [onChanged] redraws what is worked out from it.
 Widget _price(AppLocalizations l10n, ProjectEditorState editor, {VoidCallback? onChanged}) => projectNumberField(
   editor,
   ProjectField.sell,
-  editor.kind == ProjectKind.time ? l10n.projectsFieldSellHourly : l10n.projectsFieldSell,
+  projectPriceLabel(l10n, hourly: editor.kind == ProjectKind.time, gross: editor.sellGross),
   // recorder-key-exempt: projectNumberField keys the field by its name
   onChanged: onChanged,
 );
@@ -118,20 +130,33 @@ Widget _cost(AppLocalizations l10n, ProjectEditorState editor) => projectNumberF
   helper: l10n.projectsCostHelper,
 );
 
-/// The rates used on the project, one tap filling the work type and price.
-Widget _rates(AppLocalizations l10n, AppFormat format, ProjectEditorState editor) => Wrap(
-  children: [
-    for (final e in projectRates(editor.book.entriesOf(editor.project)))
-      if (e.sell case final price?)
-        ActionChip(
-          key: ValueKey('project-rate-${e.id}'),
-          label: Text(l10n.projectsRate(e.label, projectMoney(format, price))),
-          onPressed: () {
-            editor.fields[ProjectField.label].text = e.label;
-            editor.fields[ProjectField.sell].text = projectAmountText(price);
-          },
-        ),
-  ],
+/// The rates used on the project, one tap filling the work type, the price and whether the VAT is in it.
+Widget _rates(AppLocalizations l10n, AppFormat format, ProjectEditorState editor, VoidCallback refresh) => Consumer(
+  builder: (context, ref, _) {
+    final asked = watchPriceWithVat(ref, editor.book.entries);
+    return Wrap(
+      children: [
+        for (final e in projectRates(editor.book.entriesOf(editor.project)))
+          if (e.sell case final price?)
+            ActionChip(
+              key: ValueKey('project-rate-${e.id}'),
+              label: Text(
+                [
+                  l10n.projectsRate(e.label, projectMoney(format, price)),
+                  if (asked && e.sellGross) l10n.standaloneInvoiceLineGrossMark,
+                ].join(' '),
+              ),
+              onPressed: () {
+                editor.fields[ProjectField.label].text = e.label;
+                editor.fields[ProjectField.sell].text = projectAmountText(price);
+                // a business that no longer charges VAT is not asked: its prices have none in them
+                editor.sellGross = asked && e.sellGross;
+                refresh();
+              },
+            ),
+      ],
+    );
+  },
 );
 
 /// The project the entry is on: one of those that take new work.

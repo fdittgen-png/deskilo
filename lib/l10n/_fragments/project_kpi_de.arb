@@ -17,5 +17,5 @@
   "biEditorBasisWorkDay": "nach dem Tag der Arbeit",
   "biEditorBasisInvoiceAndWorkDay": "nach Rechnungsmonat, Kosten nach dem Tag der Arbeit",
   "biEditorUnitTime": "Stunden und Minuten",
-  "searchWordsFunctionStandaloneInvoicing": "Marge pro Projekt, Stunden pro Projekt, Projektergebnis"
+  "searchWordsFunctionStandaloneInvoicing": "Marge pro Projekt, Stunden pro Projekt, Projektergebnis, Preis mit MwSt., Bruttopreis"
 }

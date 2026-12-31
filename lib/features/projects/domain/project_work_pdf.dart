@@ -113,6 +113,7 @@ pw.Widget _rows(ProjectWorkTable table) {
 bool _isFigure(ProjectWorkColumn column) => switch (column) {
   ProjectWorkColumn.minutes ||
   ProjectWorkColumn.price ||
+  ProjectWorkColumn.priceWithVat ||
   ProjectWorkColumn.net ||
   ProjectWorkColumn.cost ||
   ProjectWorkColumn.costWithVat => true,
@@ -124,6 +125,7 @@ bool _isFigure(ProjectWorkColumn column) => switch (column) {
 double _share(ProjectWorkColumn column) => switch (column) {
   ProjectWorkColumn.description => 2.6,
   ProjectWorkColumn.price ||
+  ProjectWorkColumn.priceWithVat ||
   ProjectWorkColumn.net ||
   ProjectWorkColumn.cost ||
   ProjectWorkColumn.costWithVat ||
