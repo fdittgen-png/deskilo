@@ -50,7 +50,8 @@ void main() {
     'the Demo opens with one invoice and one reminder already sent',
     () async {
       await withDemoSession((f, outbox, c) async {
-        final sent = outbox.sent;
+        expect(outbox.sent.singleWhere((r) => r.state == ReminderMailState.unconfirmed).invoiceId, demoUnconfirmedMailInvoice);
+        final sent = [for (final r in outbox.sent) if (r.state == ReminderMailState.accepted) r];
         expect(sent.map((r) => r.kind), [
           DemoMailKind.invoice,
           DemoMailKind.reminder,
@@ -78,6 +79,25 @@ void main() {
       });
     },
   );
+
+  test('the e-mail nobody can confirm is decided once, and only then the invoice goes out again', () async {
+    await withDemoSession((f, outbox, c) async {
+      final mail = c.read(invoiceMailProvider);
+      Future<InvoiceMailSend> send(String attempt) => mail.send(
+        workspaceId: 'ws-1',
+        invoiceId: demoUnconfirmedMailInvoice,
+        kind: InvoiceMailKind.first,
+        attemptId: attempt,
+        letter: _letter,
+      );
+      final waiting = (await mail.state('ws-1', demoUnconfirmedMailInvoice)).latest!;
+      expect(waiting.awaitsDecision, isTrue);
+      await expectLater(send('u1'), throwsA(isA<ReminderMailAwaitsDecision>()));
+      expect((await mail.resolve('ws-1', waiting.id, delivered: false)).state, ReminderMailState.notDelivered);
+      expect((await mail.resolve('ws-1', waiting.id, delivered: true)).state, ReminderMailState.notDelivered, reason: 'decided once');
+      expect((await send('u2')).state, ReminderMailState.accepted);
+    });
+  });
 
   test('the owner records a reminder and an invoice', () async {
     expect(await reminderEmailJourney(), isTrue);
@@ -123,7 +143,7 @@ void main() {
             .state('ws-1', noAddressInvoice);
         expect(view.available, isFalse);
         expect(view.reason, InvoiceMailUnavailable.noAddress);
-        expect(outbox.sent.length, 2, reason: 'a refusal records nothing');
+        expect(outbox.sent.length, 3, reason: 'a refusal records nothing');
       });
     },
   );
@@ -195,7 +215,7 @@ void main() {
       final first = await send('r1');
       final again = await send('r1');
       expect(again.id, first.id);
-      expect(outbox.sent.length, 3);
+      expect(outbox.sent.length, 4);
       await expectLater(send('r2'), throwsA(isA<ReminderMailRefused>()));
       expect((await send('r3', level: 2)).level, 2);
 
@@ -294,7 +314,7 @@ void main() {
           );
     });
     await withDemoSession((f, outbox, c) async {
-      expect(outbox.sent.length, 2);
+      expect(outbox.sent.length, 3);
     });
   });
 }

@@ -10,10 +10,12 @@
 // Demo can know them: the customer's address on file (a refusal in the
 // server's words), the first e-mail of an invoice and a reminder level once,
 // the same attempt id replaying the same send, and a reminder only for an
-// invoice that still owes. What only the provider could say (an e-mail
-// nobody can confirm) is never produced here: every send is accepted.
+// invoice that still owes. Every send of a visit is accepted; what only the
+// provider could say is seeded once: one invoice whose e-mail nobody can
+// confirm, until the visitor says whether it arrived.
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:meta/meta.dart';
 
 import '../../../../features/money/domain/invoice_mail.dart';
 import '../../../../features/money/domain/reminder_mail.dart';
@@ -25,12 +27,16 @@ import '../../demo_spaces.dart';
 /// for: the refusal "no address on file" is reachable on their bills.
 const demoMemberWithoutAddress = 'member-3';
 
+/// The open invoice of the main space whose e-mail nobody can confirm.
+@visibleForTesting
+const demoUnconfirmedMailInvoice = 'demo-usage-bruno';
+
 /// What an e-mail of the outbox was.
 enum DemoMailKind { invoice, reminder }
 
 /// One message the outbox holds: what the server's row and the letter say.
 class DemoMailRecord {
-  const DemoMailRecord({
+  DemoMailRecord({
     required this.kind,
     required this.attemptId,
     required this.invoiceId,
@@ -41,6 +47,7 @@ class DemoMailRecord {
     required this.language,
     required this.at,
     this.resend = false,
+    this.state = ReminderMailState.accepted,
   });
 
   final DemoMailKind kind;
@@ -57,6 +64,9 @@ class DemoMailRecord {
   final String language;
   final DateTime at;
   final bool resend;
+
+  /// What is known of it: accepted, or unconfirmed until a person decides.
+  ReminderMailState state;
 }
 
 /// The Demo's in-memory outbox; [DemoReminderMail] and [DemoInvoiceMail]
@@ -79,6 +89,17 @@ class DemoOutbox {
 
   final DemoFixture _fixture;
   final List<DemoMailRecord> _records = [];
+
+  /// Told when a person has decided an e-mail, so that What needs you reads again.
+  void Function()? onDecided;
+
+  /// The invoices whose e-mail nobody can confirm, for the line of What needs you.
+  List<({DemoMailRecord mail, String number, int minor, String currency})> get unconfirmedInvoices => [
+    for (final r in _of(DemoMailKind.invoice))
+      if (r.state == ReminderMailState.unconfirmed)
+        if (_invoice(r.invoiceId) case final invoice?)
+          (mail: r, number: invoice.number, minor: invoice.totalCents, currency: invoice.currency),
+  ];
 
   /// Every message recorded, oldest first.
   List<DemoMailRecord> get sent => List.unmodifiable(_records);
@@ -145,6 +166,7 @@ class DemoOutbox {
         ),
       );
     }
+    _seedUnconfirmed();
     final reminded = _fixture.money.invoiceReminders[sentInvoice];
     if (reminded != null && reminded.isNotEmpty && address.isNotEmpty) {
       _records.add(
@@ -161,6 +183,27 @@ class DemoOutbox {
         ),
       );
     }
+  }
+
+  /// One open invoice whose e-mail got no answer when it was issued: the visitor says on its page whether it arrived.
+  void _seedUnconfirmed() {
+    final invoice = _invoice(demoUnconfirmedMailInvoice);
+    final address = _addressOf(demoUnconfirmedMailInvoice).address;
+    if (invoice == null || address.isEmpty) return;
+    _records.add(
+      DemoMailRecord(
+        kind: DemoMailKind.invoice,
+        attemptId: 'demo-mail-seed-unconfirmed',
+        invoiceId: invoice.id,
+        level: 0,
+        recipient: address,
+        subject: invoice.number,
+        fileName: '${invoice.number}.pdf',
+        language: 'fr',
+        at: invoice.issuedAt,
+        state: ReminderMailState.unconfirmed,
+      ),
+    );
   }
 
   Iterable<DemoMailRecord> _of(DemoMailKind kind) =>
@@ -196,10 +239,10 @@ class DemoOutbox {
     id: r.attemptId,
     invoiceId: r.invoiceId,
     kind: r.resend ? InvoiceMailKind.resend : InvoiceMailKind.first,
-    state: ReminderMailState.accepted,
+    state: r.state,
     recipient: r.recipient,
     createdAt: r.at,
-    finishedAt: r.at,
+    finishedAt: r.state == ReminderMailState.unconfirmed ? null : r.at,
   );
 
   // ── reminders ──────────────────────────────────────────────────────────
@@ -288,12 +331,19 @@ class DemoOutbox {
     return record;
   }
 
-  // Nothing here is ever unconfirmed, so a person never decides one.
+  // No reminder here is ever unconfirmed, so a person never decides one.
   Future<ReminderMailSend> resolveReminder(String attemptId) async =>
       _reminderSend(_records.firstWhere((r) => r.attemptId == attemptId));
 
-  Future<InvoiceMailSend> resolveInvoice(String attemptId) async =>
-      _invoiceSend(_records.firstWhere((r) => r.attemptId == attemptId));
+  /// The person says whether an unconfirmed e-mail arrived; one that is decided stays as it is.
+  Future<InvoiceMailSend> resolveInvoice(String attemptId, {required bool delivered}) async {
+    final record = _records.firstWhere((r) => r.attemptId == attemptId);
+    if (record.state == ReminderMailState.unconfirmed) {
+      record.state = delivered ? ReminderMailState.delivered : ReminderMailState.notDelivered;
+      onDecided?.call();
+    }
+    return _invoiceSend(record);
+  }
 
   // ── invoices ───────────────────────────────────────────────────────────
 
@@ -332,8 +382,13 @@ class DemoOutbox {
     if (!target.available) {
       throw const ReminderMailRefused(noAddressMessage);
     }
+    final earlier = _of(DemoMailKind.invoice).where((r) => r.invoiceId == invoiceId);
+    if (earlier.any((r) => r.state == ReminderMailState.unconfirmed)) {
+      throw const ReminderMailAwaitsDecision();
+    }
+    // one that did not arrive is as if none had left
     if (kind == InvoiceMailKind.first &&
-        _of(DemoMailKind.invoice).any((r) => r.invoiceId == invoiceId)) {
+        earlier.any((r) => r.state != ReminderMailState.notDelivered)) {
       throw const ReminderMailRefused(
         'this invoice was already sent by e-mail',
       );
