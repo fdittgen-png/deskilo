@@ -11,7 +11,7 @@
 // read and write in store.ts.
 
 import { env as readEnv, KEYS } from "../_shared/config.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { guard } from "../_shared/serve.ts";
 import { handle } from "./handler.ts";
 import { supabaseStore } from "./store.ts";

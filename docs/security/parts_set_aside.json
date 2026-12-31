@@ -1,0 +1,39 @@
+{
+  "set_aside": [
+    {
+      "id": "GHSA-22jm-h49p-29qw",
+      "part": "@modelcontextprotocol/sdk",
+      "reason": "Only servers with a store for tasks. deskilo-mcp has none.",
+      "since": "2026-12-31",
+      "look_again": "2027-03-31"
+    },
+    {
+      "id": "GHSA-46jr-4wx8-v453",
+      "part": "@modelcontextprotocol/sdk",
+      "reason": "deskilo-mcp reads 64 KiB at most, and knows the caller before the library sees the request.",
+      "since": "2026-12-31",
+      "look_again": "2027-03-31"
+    },
+    {
+      "id": "GHSA-6prh-2h8m-c8cw",
+      "part": "@modelcontextprotocol/sdk",
+      "reason": "Only clients. deskilo-mcp is a server.",
+      "since": "2026-12-31",
+      "look_again": "2027-03-31"
+    },
+    {
+      "id": "GHSA-6qxp-vccf-f47h",
+      "part": "@modelcontextprotocol/sdk",
+      "reason": "Only clients. deskilo-mcp is a server.",
+      "since": "2026-12-31",
+      "look_again": "2027-03-31"
+    },
+    {
+      "id": "GHSA-rvq5-wwqv-78pq",
+      "part": "@modelcontextprotocol/sdk",
+      "reason": "Only servers that let the library check the caller. deskilo-mcp checks the token itself.",
+      "since": "2026-12-31",
+      "look_again": "2027-03-31"
+    }
+  ]
+}

@@ -8,7 +8,7 @@
 // was tried answers 503, worth another attempt. The events path keeps its
 // one opaque accepted answer.
 import { assert, assertEquals, assertNotEquals } from "jsr:@std/assert@1";
-import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import {
   deliveryCounts,
   GENERIC_KIND,

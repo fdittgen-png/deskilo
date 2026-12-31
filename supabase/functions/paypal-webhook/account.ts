@@ -3,7 +3,7 @@
 // A business's PayPal account as the webhook uses it: its configuration (table
 // first, env fallback), its access token, and PayPal's own answer whether a
 // message was sent for the business's webhook.
-import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { configOf } from "../_shared/webhook_guard.ts";
 import { PROVIDER_CALL_TIMEOUT_MS } from "../_shared/limits.ts";
 import { paypalApi } from "../_shared/providers.ts";

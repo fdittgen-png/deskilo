@@ -26,7 +26,7 @@ import { CHOSEN_DATE, CHOSEN_DATE_CODE, chosenDateStop } from "../_shared/chosen
 import { CORS, preflight } from "../_shared/cors.ts";
 import { recorderOf, scanSettlements } from "../_shared/mollie_settlements.ts";
 import { mollieApi } from "../_shared/providers.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { describeError, logLine } from "../_shared/log.ts";
 import { ok, refuse } from "../_shared/respond.ts";
 import { guard } from "../_shared/serve.ts";

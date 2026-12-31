@@ -51,7 +51,7 @@ import {
   ListToolsRequestSchema,
   ReadResourceRequestSchema,
 } from "npm:@modelcontextprotocol/sdk@1.30.1/types.js";
-import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { readBoundedText } from "../_shared/body.ts";
 import { delegatedClient } from "../_shared/delegated.ts";
 import { logLine } from "../_shared/log.ts";

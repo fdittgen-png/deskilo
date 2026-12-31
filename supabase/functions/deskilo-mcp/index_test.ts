@@ -713,7 +713,7 @@ Deno.test("#2393 tools/list matches the reviewed golden: names, titles, annotati
   }
   const golden = JSON.parse(await Deno.readTextFile(goldenUrl));
   assertEquals(current, golden,
-    "a contract change reached tools/list: review it, then UPDATE_GOLDEN=1 deno test --allow-all supabase/functions/deskilo-mcp/index_test.ts");
+    "a contract change reached tools/list: review it, then UPDATE_GOLDEN=1 deno test --allow-all --lock=supabase/functions/deno.lock --frozen supabase/functions/deskilo-mcp/index_test.ts");
 });
 
 const PLACE_RENDER = JSON.stringify({

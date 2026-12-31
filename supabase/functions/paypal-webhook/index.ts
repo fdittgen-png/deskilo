@@ -22,7 +22,7 @@ import { paypalConfig, verifyMessage } from "./account.ts";
 import { handleReversal } from "./reversal.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
 import { redactedProviderLog } from "../_shared/webhook_guard.ts";
-import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { paypalApi } from "../_shared/providers.ts";
 import { paypalFeeOf } from "../_shared/provider_settlement.ts";
 import { approvedOrderMatches, captureApprovedOrder, paypalMatches } from "../_shared/paypal_capture.ts";
