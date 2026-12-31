@@ -300,7 +300,7 @@ class VatCountryRegisters extends ConsumerWidget {
 
 /// Says what a register does not hold before it is saved: [notes], one paragraph each. True when the person saves it.
 class VatRegisterNotInFileDialog extends StatelessWidget {
-  const VatRegisterNotInFileDialog({required this.notes});
+  const VatRegisterNotInFileDialog({required this.notes, super.key});
 
   final List<String> notes;
 
