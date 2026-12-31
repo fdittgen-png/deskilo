@@ -5,6 +5,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/text/text_limits.dart';
@@ -16,6 +18,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/closure_day_refusal.dart';
 import '../../application/generate_public_holidays.dart';
 import '../../domain/booking_granularity.dart';
 import '../../domain/booking_policies.dart';
@@ -231,6 +234,7 @@ class AvailabilityActions {
     await setWorkHours(apply(picked.hour * 60 + picked.minute));
   }
 
+  /// Asks for a day and a reason and closes the business on that day; a day that is closed already is said to be.
   Future<void> addClosure() async {
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
@@ -264,6 +268,15 @@ class AvailabilityActions {
         stackTrace: st,
       );
       if (!context.mounted) return;
+      if (closedAlready(e)) {
+        // the day may be closed since the list was read: it is read again beside the words
+        AppSnack.error(
+          context,
+          l10n.availabilityClosureExists(appFormatOf(context).dates(DateShape.longDate).format(day)),
+        );
+        unawaited(savedTo(ref, const ['closure_days']));
+        return;
+      }
       _showGenericError(l10n);
       return;
     }

@@ -8,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import 'whole_place_off_notice.dart';
 
 /// What the properties sheet hands back when saved.
 typedef SpaceProperties = ({String name, bool bookable, int priceCents});
@@ -38,7 +39,7 @@ Future<SpaceProperties?> showSpacePropertiesSheet(
   final saved = await showTask<bool>(
     context,
     size: TaskSize.standard,
-    builder: (context) => Padding(
+    builder: (context) => SingleChildScrollView(
       padding: EdgeInsets.only(
         left: AppSpacing.xl,
         right: AppSpacing.xl,
@@ -67,28 +68,8 @@ Future<SpaceProperties?> showSpacePropertiesSheet(
               value: isBookable,
               onChanged: (v) => setSheetState(() => isBookable = v),
             ),
-            // #1216 — the price field used to sit here DISABLED while
-            // the switch was off: visible, greyed and inert, which reads
-            // as broken rather than as inapplicable. A price only means
-            // anything for something that can be booked, so it arrives
-            // with the switch.
-            AnimatedSize(
-              duration: const Duration(milliseconds: 160),
-              curve: Curves.easeOut,
-              alignment: Alignment.topCenter,
-              child: isBookable
-                  ? Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.xs),
-                      child: AppTextField(
-                        key: ValueKey('$keyPrefix-price-field'),
-                        controller: price,
-                        label: l10n.levelPriceLabel,
-                        keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true),
-                      ),
-                    )
-                  : const SizedBox(width: double.infinity),
-            ),
+            WholePlaceOffNotice(bookable: isBookable),
+            _PriceWhileBookable(bookable: isBookable, price: price, keyPrefix: keyPrefix),
             const SizedBox(height: AppSpacing.md),
             FilledButton(
               key: ValueKey('space-properties-sheet-save-$keyPrefix'),
@@ -105,5 +86,35 @@ Future<SpaceProperties?> showSpacePropertiesSheet(
     name: nameField.text.trim().isEmpty ? name : nameField.text.trim(),
     bookable: isBookable,
     priceCents: format.parseMinor(price.text) ?? 0,
+  );
+}
+
+/// The price of a place that can be booked as a whole. A price means nothing for any other place, so the field arrives
+/// with the switch: greyed and inert it would read as broken.
+class _PriceWhileBookable extends StatelessWidget {
+  const _PriceWhileBookable({required this.bookable, required this.price, required this.keyPrefix});
+
+  final bool bookable;
+  final TextEditingController price;
+
+  /// Keeps the field's key apart between a room and a desk.
+  final String keyPrefix;
+
+  @override
+  Widget build(BuildContext context) => AnimatedSize(
+    duration: const Duration(milliseconds: 160),
+    curve: Curves.easeOut,
+    alignment: Alignment.topCenter,
+    child: bookable
+        ? Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.xs),
+            child: AppTextField(
+              key: ValueKey('$keyPrefix-price-field'),
+              controller: price,
+              label: context.l10n.levelPriceLabel,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            ),
+          )
+        : const SizedBox(width: double.infinity),
   );
 }

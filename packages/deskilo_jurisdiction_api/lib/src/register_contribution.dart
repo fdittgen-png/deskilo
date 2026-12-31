@@ -45,6 +45,32 @@ class RegisterVatLine {
   final SupplyNature nature;
 }
 
+/// The receipts of a till that stand in a register as one entry: the sales of one day with consecutive numbers, or one
+/// correction. The number of the document is the first of them.
+class RegisterReceipts {
+  const RegisterReceipts({
+    required this.last,
+    this.count = 1,
+    this.corrects = '',
+    this.correctedOn,
+  });
+
+  /// The last number of the entry; the first one again where it is a single receipt.
+  final String last;
+
+  /// How many receipts the entry holds.
+  final int count;
+
+  /// The number of the receipt a correction takes back; empty for sales.
+  final String corrects;
+
+  /// The day that receipt was issued on, where it is known.
+  final DateTime? correctedOn;
+
+  /// Whether the entry takes a sale back.
+  bool get isCorrection => corrects.isNotEmpty;
+}
+
 /// An issued document, as the registers read it. [voided] documents stay in
 /// the list so the add-on decides what a register leaves out.
 class RegisterDocument {
@@ -62,6 +88,7 @@ class RegisterDocument {
     this.buyerParty,
     this.operationOn,
     this.vatFallsDueOn,
+    this.receipts,
   }) : vatTotals = List.unmodifiable(vatTotals);
 
   final String number;
@@ -75,6 +102,9 @@ class RegisterDocument {
   final String correctionReason;
   final bool voided;
   final RegisterParty? buyerParty;
+
+  /// The receipts of a till this entry stands for; null for an invoice. They name no buyer.
+  final RegisterReceipts? receipts;
 
   /// The day the money of a deposit came in, where it is known and is not the day of the document; else null.
   final DateTime? operationOn;
@@ -210,6 +240,10 @@ abstract class RegisterContribution {
 
   /// The key of the `threshold` row a [kind] reads, or null when it has none.
   String? thresholdKey(String kind) => null;
+
+  /// Whether the receipts of a till stand in a [kind]: the host reads them for such a kind only, and hands them over as
+  /// documents with [RegisterDocument.receipts].
+  bool takesReceipts(String kind) => false;
 
   /// Whether [raw] has the shape of the activity code the register's lines ask
   /// ([RegisterContext.activity]); the host validates what a person types

@@ -124,7 +124,7 @@ void main() {
   testWidgets('a file with her e-mail address names both records, and after the joining only the one that stays', (tester) async {
     final demo = await _open(tester);
     expect(await _bringHer(tester, demo, 'before'), unorderedEquals([demoTwiceCustomerId, demoTwiceAtDeskId]));
-    expect(find.textContaining('Margaux Delorme is here already: customer'), findsNWidgets(2));
+    expect(find.textContaining('Margaux DELORME is here already: customer'), findsNWidgets(2));
 
     final joinings = demo.read(recordJoiningsProvider);
     final way = (await joinings.preview(demoFirstSpaceId, one: demoTwiceCustomerId, other: demoTwiceAtDeskId)).oneStays;
@@ -136,7 +136,7 @@ void main() {
       requestId: 'join-her',
     );
     expect(await _bringHer(tester, demo, 'after'), [demoTwiceCustomerId]);
-    expect(find.textContaining('Margaux Delorme is here already: customer'), findsOneWidget);
+    expect(find.textContaining('Margaux DELORME is here already: customer'), findsOneWidget);
 
     // whoever is named can be opened
     await tester.tap(find.byKey(const ValueKey('take-on-remark-4-0')));

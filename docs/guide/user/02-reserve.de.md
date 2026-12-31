@@ -302,6 +302,7 @@ Sie brauchen den ganzen Tisch, den ganzen Raum oder die ganze Etage, für eine B
 
 - Ein Mitglied braucht das Recht, ganze Spaces zu buchen; Inhaber und Administratoren haben es. Ohne dieses Recht sagt das Blatt **Sie dürfen keinen ganzen Tisch, kein Büro und keine ganze Etage reservieren.**
 - Ein ganzer Space lässt sich nicht buchen, solange einer seiner Plätze in diesem Zeitraum belegt ist, und kein Platz lässt sich buchen, solange sein Tisch, Raum oder seine Etage als Ganzes gebucht ist.
+- **Einchecken** steht auf dem Blatt, sobald der genannte Zeitraum begonnen hat. Für einen Zeitraum, der noch kommt, gibt es nur **Reservieren**.
 - Verlangt der Inhaber eine Freigabe, sperrt eine Buchung eines ganzen Spaces den Space sofort und wartet auf die Prüfenden; lehnen sie ab, wird sie storniert.
 
 **Siehe auch:** [Wenn eine Buchung auf Bestätigung wartet](help:user.reserve.awaiting) · [Einen Raumcode scannen](help:user.reserve.scan)

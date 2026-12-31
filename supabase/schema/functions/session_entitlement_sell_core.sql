@@ -69,13 +69,16 @@ begin
     'vat_rate_id', (select s.vat_rate_id from public.services s
                      where s.workspace_id = p_workspace_id and s.id = v_p.catalogue_item_id)));
   if p_actor.id is null then
-    v_draft := public.save_standalone_invoice_draft_v1(p_workspace_id, null, null, p_holder, v_today, v_today, '', '',
+    v_draft := public.save_standalone_invoice_draft_v1(p_workspace_id, null, null, p_holder, v_today,
+                                                       (select least(d.due_on, v_today + 365)
+                                                          from public.invoice_terms_due(p_workspace_id, p_holder, v_today) d), '', '',
                                                        jsonb_build_array(v_line));
     v_invoice := (public.issue_standalone_invoice_v1(p_workspace_id, (v_draft ->> 'draft_id')::uuid,
                                                      (v_draft ->> 'revision')::int, p_request_id) ->> 'invoice_id')::uuid;
   else
     -- the draft and its issue in one step, as the deposit invoice is made: the issuing checks of the core (the
-    -- feature, the subject, the essentials) still refuse it, only the caller's issuing right is not asked
+    -- feature, the subject, the essentials) still refuse it, only the caller's issuing right is not asked. Due today
+    -- whatever the terms say: the place it is bought for is held for minutes, not for days
     insert into public.standalone_invoice_drafts (workspace_id, subject_member_id, service_date, due_on, lines)
     values (p_workspace_id, p_holder, v_today, v_today, jsonb_build_array(v_line || jsonb_build_object('line_id', gen_random_uuid())))
     returning * into v_d;

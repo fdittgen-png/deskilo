@@ -18,6 +18,7 @@ void main() {
     expect(recordingPrivacyKey, WorkspaceFeature.recordingPrivacy.dbKey);
     expect(accountingBookKey, WorkspaceFeature.accountingBook.dbKey);
     expect(spaceRentalKey, WorkspaceFeature.spaceRental.dbKey);
+    expect(wholePlaceBookingKey, WorkspaceFeature.levelBooking.dbKey);
     expect(billingCustomersKey, WorkspaceFeature.billingCustomers.dbKey);
     expect(
       foreignCurrencyPurchasesKey,

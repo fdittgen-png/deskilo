@@ -68,6 +68,10 @@ suite_said() { # waits for the pgTAP suite and keeps its verdict
 }
 
 BASE=$mb HEAD=$sha bash scripts/tool_lines_check.sh > "$work/lines" 2>&1 || { red+=("attribution line in a commit message"); head -8 "$work/lines"; }
+# The rule of the server functions' own workflow, which no merge run starts: a catch says what happened.
+if grep -q '^supabase/functions/' "$work/changed" && command -v deno > /dev/null; then
+  deno run -A supabase/functions/_shared/catch_check.ts > "$work/catch" 2>&1 || { red+=("a catch of a server function that says nothing"); tail -12 "$work/catch"; }
+fi
 if gl=$(command -v gitleaks); then
   # 22 Dec: the item's own commits only (0.1 s). The scan of the whole tree took 37 s and four cores before every check, for
   # files int has had scanned already; CI still scans the whole tree of every item.

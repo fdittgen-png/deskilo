@@ -6,6 +6,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/closure_reason_words.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/work_hours.dart';
@@ -356,7 +357,7 @@ class AvailabilityClosures extends StatelessWidget {
 /// The closure day's name and, for an imported day, its source (#5119).
 Widget? _closureSubtitle(BuildContext context, ClosureDay closure) {
   final lines = [
-    if (closure.reason.isNotEmpty) closure.reason,
+    if (closure.reason.isNotEmpty) closureReasonText(context.l10n, closure.reason),
     ?closureDayProvenance(context, closure),
   ];
   return lines.isEmpty ? null : Text(lines.join('\n'));

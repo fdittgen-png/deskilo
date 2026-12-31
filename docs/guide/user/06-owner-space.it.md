@@ -61,7 +61,7 @@ Vuole che una squadra possa prendere un piano completo per un giorno.
 **Da sapere**
 
 - Il pulsante dei livelli è pieno quando il piano è prenotabile per intero.
-- Prenotare un intero piano, ufficio o scrivania richiede anche la funzionalità **Prenotazioni di tavolo, ufficio e piano**. Ogni membro deve avere il diritto di prenotare un piano; gli amministratori lo hanno automaticamente. Vedi [Un interruttore di funzionalità](help:user.features.switch).
+- Prenotare un intero piano, ufficio o scrivania richiede anche la funzionalità **Prenotazioni di tavolo, ufficio e piano**. Ogni membro deve avere il diritto di prenotare un piano; gli amministratori lo hanno automaticamente. Vedi [Un interruttore di funzionalità](help:user.features.switch). Finché la funzione è disattivata, l'interruttore lo dice, con **Attivare** per chi può attivare le funzioni.
 
 **Vedi anche:** [Proprietà di uffici e scrivanie](help:user.space.editor.office)
 
@@ -1358,6 +1358,9 @@ Anche chi finora ha ricevuto solo una fattura viene trovato quando Lei prenota o
 - Un professionista con **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** o **Prenotare appuntamenti per i miei clienti** vede solo i propri clienti, con la loro ultima visita con lui. Non vede nulla di ciò che un cliente possiede, né cancellazioni tardive né assenze.
 - La colonna **Da pagare** e il filtro **Con importo aperto** compaiono solo per chi ha **Consultare le finanze dello spazio** o **Emettere fatture e riconciliare pagamenti**. Ogni valuta ha la sua riga; importi in due valute non vengono mai sommati.
 - Un prodotto che manca si crea dalla vendita con **Nuovo carnet o abbonamento**, se può gestire i servizi. Una vendita emette una fattura: finché le fatture ai clienti sono disattivate, viene rifiutata e lo dice. Se cade la connessione, tocchi di nuovo **Vendere una tessera**: si vende una volta sola.
+- Chi gestisce la fatturazione trova nella vendita anche **Valida subito, pagata più tardi**. La usi quando prima fattura e poi viene pagato, per esempio da un datore di lavoro a fine mese: la tessera vale dal giorno della vendita, la sua fattura resta aperta e il motivo indicato resta registrato con la tessera. La lasci disattivata quando la persona paga ora o online: la tessera vale allora una volta pagata.
+- La fattura di una tessera e quella di un mese di abbonamento scadono secondo le condizioni di pagamento del cliente, o altrimenti secondo quelle della sua attività. Pagata subito alla reception, è saldata, qualunque giorno riporti.
+- Quando la fattura di una tessera viene annullata, o note di credito la restituiscono per intero, la tessera finisce: non paga più nulla, e le visite fatte con essa restano nello storico. I posti prenotati con essa per dopo restano prenotati, e decide lei che cosa farne. Una fattura accreditata in parte non cambia nulla.
 
 <!-- anchor: user.sessions.fees -->
 ### Rendiconti dei compensi

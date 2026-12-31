@@ -1321,6 +1321,15 @@
   "availabilityApartResource": "non comparé : rien n’est indiqué sur ce qui est proposé",
   "availabilityApartUnit": "non comparé : aucune unité indiquée",
   "availabilityClosureDays": "Jours de fermeture",
+  "availabilityClosureExists": "Le {date} est déjà un jour de fermeture.",
+  "@availabilityClosureExists": {
+    "description": "adding a closure day on a day that is one already; the date is written out",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "availabilityFullDayHours": "Heures facturées comme journée complète",
   "availabilityGranularity15": "Créneaux de 15 minutes",
   "availabilityGranularity30": "Créneaux de 30 minutes",
@@ -6226,6 +6235,24 @@
   "classDraftReview": "Vérifier",
   "classFilterChosen": "{filter} : {value}",
   "classFilterNone": "Aucun cours ne correspond à ces filtres.",
+  "classFollowAct": "{count, plural, one{Modifier {count} séance} other{Modifier {count} séances}}",
+  "classFollowCount": "{count, plural, one{{count} séance à venir garde ce avec quoi elle a été prévue.} other{{count} séances à venir gardent ce avec quoi elles ont été prévues.}}",
+  "classFollowDone": "{count, plural, =0{Il n’y avait plus rien à modifier.} one{{count} séance prévue suit la modification.} other{{count} séances prévues suivent la modification.}}",
+  "classFollowLost": "Aucune réponse n’est revenue. Appuyez à nouveau : rien n’est modifié deux fois.",
+  "classFollowNoRoom": "Il n’y a pas encore de salle de ce type. D’ici là, les séances gardent leur salle.",
+  "classFollowPlaces": "Places : {before} avant, {now} maintenant.",
+  "classFollowRefused": "{reason} Aucune séance prévue n’a été modifiée.",
+  "classFollowRoom": "Nouvelle salle",
+  "classFollowRoomChoice": "{room}, {places, plural, one{{places} place} other{{places} places}}",
+  "classFollowRoomKind": "Type de salle maintenant : {kind}.",
+  "classFollowRoomMissing": "Choisissez la salle de ces séances.",
+  "classFollowStands": "{reason} Aucune séance prévue n’a été modifiée. Les modifications attendent comme brouillon dans le calendrier des cours.",
+  "classFollowStaying": "{count, plural, one{{count} d’entre elles reste telle quelle, car plus de places sont prises qu’il n’y en a maintenant :} other{{count} d’entre elles restent telles quelles, car plus de places sont prises qu’il n’y en a maintenant :}}",
+  "classFollowStayingRow": "{when} : {count, plural, one{{count} place prise} other{{count} places prises}}",
+  "classFollowTells": "Les personnes inscrites passent dans la nouvelle salle et en sont informées.",
+  "classFollowTellsNobody": "Le jour, l’heure et la salle restent les mêmes : personne n’est prévenu.",
+  "classFollowTitle": "Séances prévues de {service}",
+  "classFollowUnread": "Les séances prévues de {service} n’ont pas pu être lues. Elles gardent les places et la salle avec lesquelles elles ont été prévues.",
   "classFrom": "à partir du {date}",
   "classMoveHere": "Choisir cette date",
   "classMoveKeep": "Garder cette date",
@@ -20207,6 +20234,7 @@
   "meCommandNoSuchDay": "« {text} » n’est pas un jour du calendrier : vérifiez le jour et le mois",
   "meCommandNone": "Rien ne correspond à « {query} »",
   "meCommandOpenDay": "L'agenda au {date}",
+  "meCommitmentBegun": "En cours",
   "meCommitmentBooked": "Réservé",
   "meCommitmentCancelBy": "Annulation sans frais jusqu’à {time}",
   "meCommitmentKindAppointment": "Rendez-vous",
@@ -25230,6 +25258,22 @@
         "type": "int"
       }
     }
+  },
+  "publicHolidaysCreatedAndLeft": "{created, plural, one{{created} jour de fermeture créé.} other{{created} jours de fermeture créés.}} {left, plural, one{{left} existait déjà et reste tel quel.} other{{left} existaient déjà et restent tels quels.}}",
+  "@publicHolidaysCreatedAndLeft": {
+    "description": "after adding the public holidays: how many closure days were made and how many of the year were there before and are left as they are",
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "publicHolidaysJustAdded": "L’un de ces jours vient de devenir un jour de fermeture. Regardez la liste à nouveau.",
+  "@publicHolidaysJustAdded": {
+    "description": "adding the public holidays was refused because somebody made one of the days a closure day meanwhile; the list below is read again"
   },
   "publicHolidaysLocked": "Mois facturé — non créé",
   "@publicHolidaysLocked": {
@@ -30339,6 +30383,7 @@
   "salesRevisionTotal": "Révision {revision} : {total} TTC",
   "salesRevisionTotalPlain": "Révision {revision} : {total}",
   "salesStillToDeliver": "{left} sur {ordered} encore à livrer",
+  "salesTaxTillReason": "La déclaration de taxe de vente ne contient rien de la caisse : un ticket n’indique pas à quel État ni à quelle administration fiscale revient sa taxe.",
   "salesTaxWorksheetCsv": "Feuille de taxe de vente (CSV)",
   "@salesTaxWorksheetCsv": {
     "description": "#2362 sales tax: salesTaxWorksheetCsv"
@@ -30590,7 +30635,7 @@
   "searchWordsFunctionSalesOrders": "bon de commande, confirmation, précommande, vente à l’étranger, vente sans TVA, livraison intracommunautaire, preuve du transport, lettre de voiture",
   "searchWordsFunctionScheduledExpenses": "abonnement, internet, téléphone, assurance, facture récurrente",
   "searchWordsFunctionSessionAppointments": "consultation, soin, massage",
-  "searchWordsFunctionSessionPasses": "carnet, dix cours, forfait, crédits",
+  "searchWordsFunctionSessionPasses": "carnet, dix cours, forfait, crédits, payer plus tard, sur facture",
   "searchWordsFunctionSessionRoomHire": "louer une salle, louer un studio, sous-louer",
   "searchWordsFunctionSessions": "leçon, planning, yoga, atelier, professeur, enseignant",
   "searchWordsFunctionSpaceRental": "louer une salle, louer, bail",
@@ -30708,6 +30753,9 @@
       }
     }
   },
+  "sellPassPaidLater": "Valable tout de suite, payée plus tard",
+  "sellPassPaidLaterHint": "La carte compte dès aujourd'hui, avant le paiement de sa facture. Indiquez pourquoi : le motif est conservé avec la carte.",
+  "sellPassPaidLaterNote": "Une facture est émise pour le produit choisi. La carte est valable tout de suite et sa facture est payée plus tard.",
   "sellerFactsAnswerRequired": "Choisissez l’une des trois réponses.",
   "sellerFactsEnter": "Le saisir maintenant",
   "sellerFactsIntro": "Seul ce qui manque encore est demandé. Enregistrez, et vous revenez à votre document.",
@@ -31360,7 +31408,7 @@
   "@sessionHeldPending": {
     "description": "#3633 what I hold"
   },
-  "sessionHeldRevoked": "Retiré par l'entreprise",
+  "sessionHeldRevoked": "N'est plus valable",
   "@sessionHeldRevoked": {
     "description": "#3633 what I hold"
   },
@@ -41794,6 +41842,9 @@
   "@vatRegisterEsSii": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterEsSii"
   },
+  "vatRegisterItCorrispettivi": "Recettes de la caisse par jour (CSV)",
+  "vatRegisterItCorrispettiviEmpty": "La caisse n’a rien vendu pendant cette période.",
+  "vatRegisterItCorrispettiviNote": "Les recettes de la caisse pour votre comptabilité et pour les comparer avec ce que la caisse a transmis. Votre conseil vous dira si votre entreprise doit encore tenir un tel registre.",
   "vatRegisterItRegistro": "Registre des factures émises (CSV)",
   "@vatRegisterItRegistro": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterItRegistro"
@@ -41802,6 +41853,9 @@
   "@vatRegisterNif": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterNif"
   },
+  "vatRegisterNotInFile": "Absent de ce fichier",
+  "vatRegisterTillOffUnread": "La caisse est désactivée, et il n’a pas été possible de savoir si elle a vendu pendant cette période. Si c’est le cas, ces ventes manquent dans ce fichier.",
+  "vatRegisterTillUnread": "Le fichier n’a pas été enregistré : les ventes à la caisse n’ont pas pu être lues et, sans elles, il ne correspondrait pas à la déclaration. Réessayez.",
   "vatReportByRate": "Totaux par taux",
   "@vatReportByRate": {
     "description": "#878 VAT review / report: vatReportByRate"

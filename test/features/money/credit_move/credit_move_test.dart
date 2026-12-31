@@ -344,7 +344,7 @@ void main() {
       await tester.pumpAndSettle();
       await _tap(tester, find.byKey(const ValueKey('member-payment-move-c-1')));
       await _tap(tester, find.byKey(const ValueKey('credit-move-member')));
-      expect(find.text('Cleo Marin · Was a member until March 2026'), findsWidgets);
+      expect(find.text('Cleo MARIN · Was a member until March 2026'), findsWidgets);
       expect(find.text('Dora'), findsNothing);
     });
 

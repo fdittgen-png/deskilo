@@ -372,7 +372,7 @@ Usted quiere ver en un solo sitio qué viene después, qué le espera y qué deb
 
 **Conviene saber**
 
-- Mientras un negocio tiene abierto el registro, **Registrarse** aparece junto a la reserva o la clase en **A continuación**. Si el negocio lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué.
+- Mientras un negocio tiene abierto el registro, **Registrarse** aparece junto a la reserva o la clase en **A continuación**. Si el negocio lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué. Una clase que ha empezado muestra **En curso** hasta que se registre su llegada, y su **Registrarse** está ahí también cuando otra reserva de la misma hora va primero.
 - Si pertenece a varios negocios, **Le espera** nombra también cada uno en el que algo le espera: cuántas cosas hay por decidir y desde cuándo. **Abrir** lleva a la lista de ese negocio. Un negocio de prueba lo indica y va al final.
 - El número junto a un lugar cuenta lo que le espera allí. Un lugar donde su solicitud sigue abierta muestra **Solicitud enviada · esperando respuesta** en vez de su rol.
 - Un lugar que está en otro servidor aparece bajo el nombre de ese servidor y se abre allí, con la cuenta que usted tiene en él.
@@ -960,6 +960,7 @@ Usted necesita la mesa entera, la sala entera o toda la planta, para una reunió
 
 - Un miembro necesita el derecho a reservar espacios enteros; los propietarios y los administradores lo tienen. Sin él, la hoja dice **No tiene permiso para reservar una mesa, oficina o planta entera.**
 - Un espacio entero no se puede reservar mientras una de sus plazas esté ocupada en ese periodo, y ninguna plaza se puede reservar mientras su mesa, sala o planta esté reservada como un todo.
+- **Registrarse** aparece en la hoja en cuanto ha empezado el periodo indicado. Para un periodo que aún no ha llegado solo está **Reservar**.
 - Cuando el propietario pide aprobación, la reserva de un espacio entero bloquea el espacio de inmediato y espera a los validadores; si la rechazan, se cancela.
 
 **Véase también:** [Cuando una reserva está pendiente de confirmación](help:user.reserve.awaiting) · [Escanear un código de espacio](help:user.reserve.scan)
@@ -5733,7 +5734,7 @@ Usted quiere que un equipo pueda ocupar una planta completa durante un día.
 **Conviene saber**
 
 - El botón de capas aparece relleno cuando la planta es reservable por completo.
-- Reservar una planta, oficina o mesa entera exige además la función **Reservas de mesa, oficina y planta**. Cada miembro necesita el derecho de reservar plantas; los administradores lo tienen automáticamente. Véase [Un interruptor de función](help:user.features.switch).
+- Reservar una planta, oficina o mesa entera exige además la función **Reservas de mesa, oficina y planta**. Cada miembro necesita el derecho de reservar plantas; los administradores lo tienen automáticamente. Véase [Un interruptor de función](help:user.features.switch). Mientras la función está desactivada, el interruptor lo dice, con **Activar** para quien puede activar funciones.
 
 **Véase también:** [Propiedades de oficinas y mesas](help:user.space.editor.office)
 
@@ -6971,6 +6972,9 @@ También se encuentra a quien hasta ahora solo ha recibido una factura cuando us
 - Un profesional con **Ver las listas de asistencia de las clases**, **Registrar la asistencia a las clases** o **Reservar citas para mis clientes** ve solo a sus propios clientes, con su última visita con él. No ve nada de lo que tiene un cliente, ni cancelaciones tardías ni ausencias.
 - La columna **Pendiente** y el filtro **Con importe pendiente** solo aparecen para quien tiene **Ver las finanzas del espacio** o **Emitir facturas y conciliar pagos**. Cada moneda va en su propia línea; los importes en dos monedas nunca se suman.
 - Si falta un producto, créelo desde la venta con **Nuevo bono o membresía**, si puede gestionar los servicios. Una venta emite una factura: mientras las facturas a clientes estén desactivadas, se rechaza y lo dice. Si se corta la conexión, toque **Vender un bono** otra vez: se vende una sola vez.
+- Quien gestiona la facturación encuentra también **Válido enseguida, pagado más tarde** en la venta. Úselo cuando factura primero y cobra después, por ejemplo a una empresa a fin de mes: el bono cuenta desde el día de la venta, su factura queda pendiente y el motivo que indique se guarda con el bono. Déjelo desactivado cuando la persona paga ahora o en línea: el bono cuenta entonces una vez pagado.
+- La factura de un bono y la de un mes de una suscripción vencen según las condiciones de pago del cliente o, si no tiene, según las de su empresa. Si se paga en el momento en recepción, queda saldada, sea cual sea la fecha que indique.
+- Cuando la factura de un bono se anula, o unas notas de abono la devuelven por completo, el bono termina: ya no paga nada, y las visitas hechas con él siguen en el historial. Las plazas reservadas con él para más adelante siguen reservadas, y usted decide sobre ellas. Una factura abonada en parte no cambia nada.
 
 ### Liquidaciones de honorarios
 
@@ -8622,6 +8626,8 @@ Con la función **Clases y citas** activa, **Ofrecido como** indica si el servic
 
 Una clase del horario cuesta lo que cuesta su servicio, IVA incluido: un bono, una membresía o una prueba paga la plaza. Un precio nuevo vale para las clases futuras que nadie ha reservado; una clase reservada conserva el precio al que se reservó. Una clase a 0 es gratuita, y una sesión de un curso no tiene precio propio. Quien reserva lee este precio junto a la clase, con su tipo de IVA, o que su bono la cubre. Las plazas aún sin pagar están en **Lo que le espera** para quien gestiona la facturación.
 
+**Capacidad habitual** y **Tipo de sala** rellenan las nuevas entradas del horario; las sesiones ya previstas conservan lo que se planificó. Cuando cambia uno de los dos, una hoja dice cuántas sesiones por venir conservan las plazas o la sala de antes. Si puede gestionar los servicios, con una pulsación siguen el cambio, todas o ninguna: con otras plazas solas no se avisa a nadie; con otra sala, las personas inscritas pasan a ella y reciben un aviso. Una sesión con más plazas ocupadas que las que la clase tiene ahora se nombra con su día y su hora, y se queda como está.
+
 Con la función **Clases bajo solicitud** activa, una clase o un curso tiene también una **Forma de participar**: **Como lo fija el negocio** (el ajuste Clases: forma de participar, **Reservar una plaza** salvo que lo cambie), **Reservar una plaza** o **Bajo solicitud**. Bajo solicitud, una persona envía una solicitud y quien reserva para cualquiera la acepta o la rechaza; una solicitud aceptada reserva la plaza comprobando de nuevo las reglas de la clase, y una solicitud pendiente no retiene ninguna plaza. Una cita siempre se reserva. Los ajustes dicen cuándo se cierran las solicitudes antes del inicio (24 horas salvo que lo cambie), qué longitud puede tener el mensaje de una solicitud, quién decide (también el profesional, para sus propias sesiones, si lo desea) y qué hace aceptar cuando la clase está completa.
 
 #### Promoción
@@ -9503,6 +9509,7 @@ Una declaración que usted presentó antes de que la caja estuviera en ella no c
 - **En una declaración pueden faltar facturas.** La declaración nombra cada una, y antes de presentar la aplicación le pregunta: consulte [Facturas que faltan en la declaración de IVA](help:user.money.vat.left-out).
 - Solo existe con el régimen de sujeto a IVA. La nota de arriba indica cuándo se devenga el IVA del periodo.
 - **El informe de IVA contiene la caja igual que la declaración**: una línea por cada día cerrado de una caja, por cada día que nadie cerró y por cada corrección, con su tipo y el número que tiene en sus libros. Los días sin cerrar, y lo que no está ni en la lista ni en la declaración, se nombran con su importe.
+- **En España e Italia los archivos junto a la declaración contienen la caja.** El libro español de facturas expedidas y el mensaje del SII tienen un asiento por cada serie seguida de recibos de un día, uno por un recibo suelto y uno por cada corrección. El Modelo 347 nombra clientes, por eso no contiene ninguna venta en caja. Italia tiene un archivo propio, **Ventas de la caja por día (CSV)**; su registro de facturas emitidas sigue sin ellas. Lo que un archivo no contiene se nombra con su importe antes de guardarlo. Si no se puede leer la caja, no se guarda ningún archivo: inténtelo de nuevo.
 - El servidor calcula los importes a partir de las facturas, de los cobros registrados uno a uno y del devengo de cada factura. Cada tipo se desglosa por categoría: tipo general, inversión del sujeto pasivo, exenta y tipo cero quedan separadas. Las facturas de agrupación se excluyen; su cobro cuenta para las facturas que agrupan.
 - **Las ventas sin IVA** figuran separadas por su clase en las declaraciones de Alemania, Francia, Suiza y España: bienes vendidos al extranjero, servicios para clientes en el extranjero, trabajos en inmuebles en el extranjero, ventas en las que el cliente debe el IVA y ventas exentas. Las declaraciones del Reino Unido e Italia cuentan los trabajos en inmuebles en el extranjero en el total de las ventas. Una declaración ya presentada conserva sus casillas. Si una declaración está preparada pero no presentada, prepárela de nuevo.
 - En los demás países, **los trabajos en inmuebles en el extranjero** figuran en una línea aparte, con su importe sin IVA. Tributan donde está el inmueble y no figuran en ninguna casilla de la declaración. Indique el importe donde su oficina tributaria lo pida; en caso de duda, pregunte a su gestor.
@@ -10626,7 +10633,7 @@ Algunos países dicen dónde guarda una empresa sus libros, y quiere saber qué 
 - **El dinero en tránsito** contiene también el dinero llevado al banco, una compra pagada desde la caja con su documento y el efectivo de una venta rechazada. Cada uno sale de ahí cuando se concilia: el dinero llevado al banco con su movimiento en **Banco**, la factura con su pago en **Facturas pagadas desde la caja**. La caja de una sede que emite sus propias facturas registra sus ingresos en el banco y su cajón en los libros de esa sede, mientras que las facturas de los proveedores están en los libros principales: ambos importes quedan entonces como dinero en tránsito, uno en cada libro. **¿Cuadra el periodo?** nombra lo que queda ahí, con su motivo y su importe.
 - **En los archivos.** Sage 50 recibe el día como líneas de diario sin código de impuesto; por eso la declaración de IVA de Sage no contiene el impuesto de la caja. El SAF-T de Luxemburgo rechaza un periodo con cobros con tarjeta o una diferencia de caja y dice qué cuenta no tiene lugar en la lista oficial.
 - **Por una conexión**, un pago se envía entero o no se envía. Una factura pagada en parte en efectivo y en parte con tarjeta no se envía: la aplicación le indica que la introduzca a mano. Mientras el operador no haya actualizado la parte del servidor de la conexión, los asientos de la caja y los pagos en la caja o a través de un proveedor de pagos esperan: **Transferencias** lo indica en cada uno, y después usted envía de nuevo el período.
-- **La declaración de IVA y la declaración francesa de ventas contienen las ventas de la caja**, también las de un día que nadie cerró. La francesa las da por día, por bienes o servicios y por tipo, con el número de recibos, y el dinero cobrado por servicios. Un recibo para una empresa detiene la declaración y se nombra: anule la venta en caja y haga una factura por ella. La declaración del impuesto sobre ventas de Estados Unidos no contiene nada de la caja y lo dice.
+- **La declaración de IVA y la declaración francesa de ventas contienen las ventas de la caja**, también las de un día que nadie cerró. La francesa las da por día, por bienes o servicios y por tipo, con el número de recibos, y el dinero cobrado por servicios. Un recibo para una empresa detiene la declaración y se nombra: anule la venta en caja y haga una factura por ella. La declaración del impuesto sobre las ventas de Estados Unidos no contiene nada de la caja, porque un recibo no indica a qué estado ni a qué autoridad fiscal corresponde su impuesto. Su página y el archivo que usted guarda dan el número y la suma de las ventas y correcciones que faltan, o dicen que no se han podido contar. Una empresa que cobra el impuesto sobre las ventas y no aplica IVA encuentra el periodo y la hoja en el menú, en **Declaración de IVA**.
 
 **Véase también:** [Transferencias: el vínculo digital con su sistema contable](help:user.invoicing.transfers)
 
@@ -12060,6 +12067,7 @@ Usted quiere que el espacio cierre los días festivos sin que nadie los reserve 
 
 - Hay listas de días festivos incluidas para Francia y Alemania. Para otros países, active *Días festivos* e *Importar días festivos* (datos abiertos, requiere conexión). No se crea nada antes de que usted lo confirme.
 - Se rechaza una reserva en un día de cierre, y el plano muestra el día como cerrado con su motivo.
+- Un día que ya está cerrado se queda como está: si lo añade otra vez, la aplicación lo dice, y **Añadir días festivos** indica cuántos días se han creado y cuántos ya existían. Cada persona lee los nombres de los días festivos en su idioma.
 - Los meses ya facturados se omiten, así que añada los días de cierre antes de que el mes se cierre.
 
 **Véase también:** [Días de cierre](help:user.workspace.availability.closure-days) · [Días festivos](help:user.workspace.availability.public-holidays)

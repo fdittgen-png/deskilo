@@ -61,7 +61,7 @@ Usted quiere que un equipo pueda ocupar una planta completa durante un día.
 **Conviene saber**
 
 - El botón de capas aparece relleno cuando la planta es reservable por completo.
-- Reservar una planta, oficina o mesa entera exige además la función **Reservas de mesa, oficina y planta**. Cada miembro necesita el derecho de reservar plantas; los administradores lo tienen automáticamente. Véase [Un interruptor de función](help:user.features.switch).
+- Reservar una planta, oficina o mesa entera exige además la función **Reservas de mesa, oficina y planta**. Cada miembro necesita el derecho de reservar plantas; los administradores lo tienen automáticamente. Véase [Un interruptor de función](help:user.features.switch). Mientras la función está desactivada, el interruptor lo dice, con **Activar** para quien puede activar funciones.
 
 **Véase también:** [Propiedades de oficinas y mesas](help:user.space.editor.office)
 
@@ -1358,6 +1358,9 @@ También se encuentra a quien hasta ahora solo ha recibido una factura cuando us
 - Un profesional con **Ver las listas de asistencia de las clases**, **Registrar la asistencia a las clases** o **Reservar citas para mis clientes** ve solo a sus propios clientes, con su última visita con él. No ve nada de lo que tiene un cliente, ni cancelaciones tardías ni ausencias.
 - La columna **Pendiente** y el filtro **Con importe pendiente** solo aparecen para quien tiene **Ver las finanzas del espacio** o **Emitir facturas y conciliar pagos**. Cada moneda va en su propia línea; los importes en dos monedas nunca se suman.
 - Si falta un producto, créelo desde la venta con **Nuevo bono o membresía**, si puede gestionar los servicios. Una venta emite una factura: mientras las facturas a clientes estén desactivadas, se rechaza y lo dice. Si se corta la conexión, toque **Vender un bono** otra vez: se vende una sola vez.
+- Quien gestiona la facturación encuentra también **Válido enseguida, pagado más tarde** en la venta. Úselo cuando factura primero y cobra después, por ejemplo a una empresa a fin de mes: el bono cuenta desde el día de la venta, su factura queda pendiente y el motivo que indique se guarda con el bono. Déjelo desactivado cuando la persona paga ahora o en línea: el bono cuenta entonces una vez pagado.
+- La factura de un bono y la de un mes de una suscripción vencen según las condiciones de pago del cliente o, si no tiene, según las de su empresa. Si se paga en el momento en recepción, queda saldada, sea cual sea la fecha que indique.
+- Cuando la factura de un bono se anula, o unas notas de abono la devuelven por completo, el bono termina: ya no paga nada, y las visitas hechas con él siguen en el historial. Las plazas reservadas con él para más adelante siguen reservadas, y usted decide sobre ellas. Una factura abonada en parte no cambia nada.
 
 <!-- anchor: user.sessions.fees -->
 ### Liquidaciones de honorarios

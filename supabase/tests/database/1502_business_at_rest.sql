@@ -88,7 +88,7 @@ select is((select string_agg(x, ', ') from (select table_name as x from public.t
             where to_regclass('public.' || x) is null), null, 'the two lists name only tables that are there');
 select is((select string_agg(t.proname, ', ' order by t.proname collate "C") from pg_proc t
             where t.pronamespace = 'public'::regnamespace and t.prosrc ~ 'deskilo\.(at_rest|rest_lets)' and t.prosrc ~* 'set_config'),
-  'business_back_rest, business_card_follows_the_move, business_move_start, business_move_wake, business_moved_keys_go, business_moved_lets, business_moved_settled, business_moved_tell, business_old_records_begin, business_outbox_take, business_records_piece, business_rest_guard, customer_contact_erase_v1, erase_my_membership, leave_workspace, operator_rest_business_v1, operator_wake_business_v1, rest_lets_person',
+  'business_back_rest, business_card_follows_the_move, business_move_start, business_move_wake, business_moved_keys_go, business_moved_lets, business_moved_settled, business_moved_tell, business_old_records_begin, business_outbox_take, business_records_piece, business_rest_guard, customer_contact_erase_v1, erase_my_membership, leave_workspace, operator_rest_business_v1, operator_wake_business_v1, rest_lets_migration, rest_lets_nobody, rest_lets_person',
   'only these functions set what the guard remembers');
 select is((select string_agg(p.oid::regprocedure::text, ', ') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname in ('public', 'graphql_public') and (p.proname = 'set_config'

@@ -9,6 +9,12 @@ AS $function$
 declare
   v_today date;
 begin
+  -- whether or not the passes are on: a cancelled sale never leaves its pass to be used or waited for
+  if public.invoice_cancelled_whole(p_invoice_id) then
+    update public.session_entitlements e set state = 'revoked', revision = e.revision + 1
+     where e.source_invoice_id = p_invoice_id and e.source_kind = 'sale' and e.state <> 'revoked';
+    return;
+  end if;
   if p_invoice_id is null
      or not exists (select 1 from public.session_entitlements e where e.source_invoice_id = p_invoice_id)
      or not public.feature_effective(p_workspace_id, 'sessionPasses') then

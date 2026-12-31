@@ -107,10 +107,10 @@ void main() {
     expect(await customers(), before, reason: 'a check writes nothing');
     await tap(key('take-on-add'));
     expect((await customers()).toSet().difference(before.toSet()), {
-      'Ashdown Joinery', 'Harbour Lane Bakery', 'Marlene Voss', 'Quillfeather Books', 'Tobias Renner', //
+      'Ashdown Joinery', 'Harbour Lane Bakery', 'Marlene VOSS', 'Quillfeather Books', 'Tobias RENNER', //
       'Pebble & Pine Studio',
-      // a line that is marked is added like every other
-      'Ada Lindqvist',
+      // a line that is marked is added like every other; its whole name stands in one column, so all of it is the family name
+      'ADA LINDQVIST',
     });
 
     // the page behind a line

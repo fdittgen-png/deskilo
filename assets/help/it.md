@@ -372,7 +372,7 @@ In Io trova cinque pagine: **Oggi**, **Calendario**, **I miei posti**, **Messagg
 
 **Da sapere**
 
-- Finché un'attività apre le presenze, **Check-in** compare accanto alla prenotazione o alla lezione in **In arrivo**. Se l'attività rifiuta (troppo presto, o il personale L'ha segnata come assente), il messaggio dice perché.
+- Finché un'attività apre le presenze, **Check-in** compare accanto alla prenotazione o alla lezione in **In arrivo**. Se l'attività rifiuta (troppo presto, o il personale L'ha segnata come assente), il messaggio dice perché. Una lezione iniziata mostra **In corso** finché il suo arrivo non è registrato, e il suo **Check-in** resta lì anche quando un'altra prenotazione della stessa ora viene prima.
 - Se fa parte di più attività, **La aspetta** nomina anche ciascuna di quelle in cui qualcosa La aspetta: quante cose ci sono da decidere e da quando. **Apri** porta all'elenco di quell'attività. Un'attività di prova è indicata come tale e viene per ultima.
 - Il numero accanto a un posto conta ciò che La aspetta lì. Un posto in cui la sua richiesta è ancora aperta mostra **Richiesta inviata · in attesa di risposta** invece del suo ruolo.
 - Un posto che si trova su un altro server sta sotto il nome di quel server e si apre lì, con l'account che ha su quel server.
@@ -960,6 +960,7 @@ Ha bisogno dell'intero tavolo, dell'intera sala o dell'intero piano, per una riu
 
 - Un membro ha bisogno del diritto di prenotare spazi interi; i proprietari e gli amministratori ce l'hanno. Senza di esso la scheda indica **Non è autorizzato a prenotare un tavolo, ufficio o piano intero.**
 - Uno spazio intero non può essere prenotato se uno dei suoi posti è occupato in quel periodo, e nessun posto può essere prenotato mentre il suo tavolo, la sua sala o il suo piano sono prenotati per intero.
+- **Check-in** compare sulla scheda quando il periodo indicato è iniziato. Per un periodo che deve ancora venire c'è solo **Prenota**.
 - Dove il proprietario richiede un'approvazione, la prenotazione di uno spazio intero blocca subito lo spazio e attende i convalidatori; se la rifiutano, viene annullata.
 
 **Vedi anche:** [Quando una prenotazione è in attesa di conferma](help:user.reserve.awaiting) · [Scansionare un codice spazio](help:user.reserve.scan)
@@ -5733,7 +5734,7 @@ Vuole che una squadra possa prendere un piano completo per un giorno.
 **Da sapere**
 
 - Il pulsante dei livelli è pieno quando il piano è prenotabile per intero.
-- Prenotare un intero piano, ufficio o scrivania richiede anche la funzionalità **Prenotazioni di tavolo, ufficio e piano**. Ogni membro deve avere il diritto di prenotare un piano; gli amministratori lo hanno automaticamente. Vedi [Un interruttore di funzionalità](help:user.features.switch).
+- Prenotare un intero piano, ufficio o scrivania richiede anche la funzionalità **Prenotazioni di tavolo, ufficio e piano**. Ogni membro deve avere il diritto di prenotare un piano; gli amministratori lo hanno automaticamente. Vedi [Un interruttore di funzionalità](help:user.features.switch). Finché la funzione è disattivata, l'interruttore lo dice, con **Attivare** per chi può attivare le funzioni.
 
 **Vedi anche:** [Proprietà di uffici e scrivanie](help:user.space.editor.office)
 
@@ -6971,6 +6972,9 @@ Anche chi finora ha ricevuto solo una fattura viene trovato quando Lei prenota o
 - Un professionista con **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** o **Prenotare appuntamenti per i miei clienti** vede solo i propri clienti, con la loro ultima visita con lui. Non vede nulla di ciò che un cliente possiede, né cancellazioni tardive né assenze.
 - La colonna **Da pagare** e il filtro **Con importo aperto** compaiono solo per chi ha **Consultare le finanze dello spazio** o **Emettere fatture e riconciliare pagamenti**. Ogni valuta ha la sua riga; importi in due valute non vengono mai sommati.
 - Un prodotto che manca si crea dalla vendita con **Nuovo carnet o abbonamento**, se può gestire i servizi. Una vendita emette una fattura: finché le fatture ai clienti sono disattivate, viene rifiutata e lo dice. Se cade la connessione, tocchi di nuovo **Vendere una tessera**: si vende una volta sola.
+- Chi gestisce la fatturazione trova nella vendita anche **Valida subito, pagata più tardi**. La usi quando prima fattura e poi viene pagato, per esempio da un datore di lavoro a fine mese: la tessera vale dal giorno della vendita, la sua fattura resta aperta e il motivo indicato resta registrato con la tessera. La lasci disattivata quando la persona paga ora o online: la tessera vale allora una volta pagata.
+- La fattura di una tessera e quella di un mese di abbonamento scadono secondo le condizioni di pagamento del cliente, o altrimenti secondo quelle della sua attività. Pagata subito alla reception, è saldata, qualunque giorno riporti.
+- Quando la fattura di una tessera viene annullata, o note di credito la restituiscono per intero, la tessera finisce: non paga più nulla, e le visite fatte con essa restano nello storico. I posti prenotati con essa per dopo restano prenotati, e decide lei che cosa farne. Una fattura accreditata in parte non cambia nulla.
 
 ### Rendiconti dei compensi
 
@@ -8622,6 +8626,8 @@ Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il s
 
 Una lezione dell'orario costa quanto costa il suo servizio, IVA inclusa: un carnet, un abbonamento o una lezione di prova paga il posto. Un nuovo prezzo vale per le lezioni future che nessuno ha prenotato; una lezione prenotata conserva il prezzo a cui è stata prenotata. Una lezione a 0 è gratuita, e una sessione di un corso non ha un prezzo proprio. Chi prenota legge questo prezzo accanto alla lezione, con la sua aliquota IVA, o che il suo carnet la copre. I posti ancora non pagati stanno in **Cosa la aspetta** per chi gestisce la fatturazione.
 
+**Capienza abituale** e **Tipo di sala** precompilano le nuove voci dell'orario; le sessioni già previste mantengono ciò con cui sono state pianificate. Quando cambia uno dei due, una scheda dice quante sessioni future mantengono i posti o la sala di prima. Se può gestire i servizi, con una pressione seguono la modifica, tutte o nessuna: con altri posti soltanto non viene avvisato nessuno, con un'altra sala le persone iscritte si spostano e vengono avvisate. Una sessione con più posti occupati di quanti la lezione ne abbia ora viene indicata con giorno e ora, e resta com'è.
+
 Con la funzione **Corsi su richiesta** attiva, una lezione o un corso ha anche un **Modo di partecipare**: **Come lo fissa l’attività** (l’impostazione Corsi: modo di partecipare, **Prenotare un posto** se non la cambia), **Prenotare un posto** o **Su richiesta**. Su richiesta, una persona invia una richiesta e chi prenota per chiunque la accetta o la rifiuta; una richiesta accettata prenota il posto verificando di nuovo le regole del corso, e una richiesta in attesa non trattiene alcun posto. Un appuntamento si prenota sempre. Le impostazioni dicono quando le richieste si chiudono prima dell’inizio (24 ore se non le cambia), quanto può essere lungo il messaggio di una richiesta, chi decide (anche il professionista, per le proprie sessioni, se lo desidera) e cosa fa l’accettazione quando il corso è pieno.
 
 #### Promozione
@@ -9503,6 +9509,7 @@ Una dichiarazione che Lei ha presentato prima che contenesse la cassa non cambia
 - **In una dichiarazione possono mancare fatture.** La dichiarazione le nomina una per una, e prima della presentazione l'app Le chiede conferma: veda [Fatture che mancano nella dichiarazione IVA](help:user.money.vat.left-out).
 - Esiste solo con il regime di soggetto IVA. La nota in alto indica quando l'IVA del periodo diventa esigibile.
 - **Il report IVA contiene la cassa come la dichiarazione**: una riga per ogni giorno chiuso di una cassa, per ogni giorno che nessuno ha chiuso e per ogni correzione, con la sua aliquota e il numero che ha nei Suoi libri. I giorni non chiusi, e ciò che non è né nell’elenco né nella dichiarazione, sono indicati con il loro importo.
+- **In Spagna e in Italia i file accanto alla dichiarazione contengono la cassa.** Il libro spagnolo delle fatture emesse e il messaggio SII hanno una voce per ogni serie continua di scontrini di un giorno, una per uno scontrino singolo e una per ogni correzione. Il Modelo 347 nomina i clienti e quindi non contiene alcuna vendita alla cassa. L’Italia ha un file proprio, **Corrispettivi della cassa per giorno (CSV)**; il registro delle fatture emesse resta senza di essi. Ciò che un file non contiene è indicato con il suo importo prima del salvataggio. Se la cassa non può essere letta, nessun file viene salvato: riprovi.
 - Il server calcola gli importi dalle fatture, dagli incassi registrati uno per uno e dall'esigibilità di ogni fattura. Ogni aliquota è suddivisa per categoria: aliquota ordinaria, inversione contabile, esente e aliquota zero restano separate. Le fatture di raggruppamento sono escluse; il loro pagamento conta per le fatture che raggruppano.
 - **Le vendite senza IVA** sono separate per tipo nelle dichiarazioni di Germania, Francia, Svizzera e Spagna: beni venduti all'estero, servizi per clienti all'estero, lavori su immobili all'estero, vendite per cui il cliente deve l'IVA e vendite esenti. Le dichiarazioni del Regno Unito e dell'Italia contano i lavori su immobili all'estero nel totale delle vendite. Una dichiarazione già presentata mantiene i suoi righi. Se una dichiarazione è preparata ma non presentata, la prepari di nuovo.
 - Negli altri Paesi, **i lavori su immobili all'estero** stanno su una riga a parte, con il loro importo IVA esclusa. Sono tassati dove si trova l'immobile e non sono in nessun rigo della dichiarazione. Indichi l'importo dove il Suo ufficio fiscale lo richiede; in caso di dubbio, chieda al Suo commercialista.
@@ -10626,7 +10633,7 @@ Alcuni paesi stabiliscono dove un'impresa conserva i suoi libri, e vuole sapere 
 - **Il denaro in transito** contiene anche il denaro portato in banca, un acquisto pagato dalla cassa con il suo documento e il contante di una vendita rifiutata. Ognuno ne esce quando è abbinato: il denaro portato in banca con il suo movimento in **Banca**, la fattura con il suo pagamento in **Fatture pagate dalla cassa**. La cassa di una sede che emette le proprie fatture registra i suoi versamenti e il suo cassetto nei libri di quella sede, mentre le fatture dei fornitori stanno nei libri principali: i due importi restano allora sul denaro in transito, uno in ciascun libro. **Il periodo quadra?** nomina ciò che vi resta, con il motivo e l’importo.
 - **Nei file.** Sage 50 riceve la giornata come righe di giornale senza codice d’imposta; la dichiarazione IVA di Sage non contiene quindi l’imposta della cassa. Il SAF-T per il Lussemburgo rifiuta un periodo con incassi con carta o una differenza di cassa e dice quale conto non ha posto nell’elenco ufficiale.
 - **Tramite una connessione** un pagamento è inviato per intero o per niente. Una fattura pagata in parte in contanti e in parte con carta non è inviata: l’app Le dice di inserirla a mano. Finché il gestore non ha aggiornato la parte server della connessione, le registrazioni della cassa e i pagamenti alla cassa o tramite un fornitore di pagamenti attendono: **Trasferimenti** lo dice per ciascuno, e poi Lei invia di nuovo il periodo.
-- **La dichiarazione IVA e la dichiarazione francese delle vendite contengono le vendite alla cassa**, anche quelle di una giornata che nessuno ha chiuso. Quella francese le riporta per giorno, per beni o servizi e per aliquota, con il numero degli scontrini, e il denaro incassato per i servizi. Uno scontrino per un’impresa ferma la dichiarazione e viene nominato: annulli la vendita alla cassa e faccia una fattura al suo posto. La dichiarazione della sales tax degli Stati Uniti non contiene nulla della cassa e lo dice.
+- **La dichiarazione IVA e la dichiarazione francese delle vendite contengono le vendite alla cassa**, anche quelle di una giornata che nessuno ha chiuso. Quella francese le riporta per giorno, per beni o servizi e per aliquota, con il numero degli scontrini, e il denaro incassato per i servizi. Uno scontrino per un’impresa ferma la dichiarazione e viene nominato: annulli la vendita alla cassa e faccia una fattura al suo posto. La dichiarazione della sales tax degli Stati Uniti non contiene nulla della cassa, perché uno scontrino non indica a quale stato né a quale autorità fiscale spetta la sua imposta. La sua pagina e il file che Lei salva indicano numero e somma delle vendite e delle correzioni che mancano, oppure dicono che non è stato possibile contarle. Un’impresa che riscuote la sales tax e non applica l’IVA trova il periodo e il foglio nel menu, in **Dichiarazione IVA**.
 
 **Vedi anche:** [Trasferimenti: il collegamento digitale con il Suo sistema contabile](help:user.invoicing.transfers)
 
@@ -12060,6 +12067,7 @@ Vuole che lo spazio sia chiuso nei giorni festivi, senza che nessuno li prenoti 
 
 - Esistono elenchi di giorni festivi integrati per la Francia e la Germania. Per gli altri paesi attivi *Giorni festivi* e *Importa i giorni festivi* (dati aperti, serve una connessione). Non viene creato nulla prima che Lei confermi.
 - Una prenotazione in un giorno di chiusura viene rifiutata, e la planimetria mostra il giorno come chiuso con il suo motivo.
+- Un giorno già chiuso resta com'è: se lo aggiunge di nuovo, l'app lo dice, e **Aggiungi i giorni festivi** indica quanti giorni ha creato e quanti c'erano già. Ognuno legge i nomi dei giorni festivi nella propria lingua.
 - I mesi già fatturati vengono saltati, quindi aggiunga i giorni di chiusura prima della chiusura del mese.
 
 **Vedi anche:** [Giorni di chiusura](help:user.workspace.availability.closure-days) · [Giorni festivi](help:user.workspace.availability.public-holidays)

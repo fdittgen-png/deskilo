@@ -22,19 +22,27 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
 
   /// #3636 -- whether a business tells the people it moves or calls off (its session notices on).
   final bool Function(String workspaceId) _notifies;
-  final Map<String, SessionChangeSet> _drafts = {};
+
+  /// The open drafts of each business, the one saved last at the end.
+  final Map<String, List<SessionChangeSet>> _drafts = {};
+
+  /// The open draft [id] of [workspaceId]; null when there is none.
+  SessionChangeSet? _open(String workspaceId, String? id) => _drafts[workspaceId]?.where((d) => d.id == id).firstOrNull;
+
+  /// Takes the draft [id] off the open ones.
+  void _close(String workspaceId, String id) => _drafts[workspaceId]?.removeWhere((d) => d.id == id);
 
   /// The answer to each request already answered.
   final Map<String, PlanPublished> _published = {};
   int _next = 0;
 
   @override
-  Future<SessionChangeSet?> draft(String workspaceId) async => _drafts[workspaceId];
+  Future<SessionChangeSet?> draft(String workspaceId) async => _drafts[workspaceId]?.lastOrNull;
 
   @override
   Future<SessionChangeSet> save(String workspaceId, List<PlanChange> changes, {String? id, int? revision}) async {
-    final held = _drafts[workspaceId];
-    if (id != null && (held == null || held.id != id)) {
+    final held = _open(workspaceId, id);
+    if (id != null && held == null) {
       throw const PostgrestException(message: 'no such draft', code: DkCode.dko01, details: 'set_unknown');
     }
     if (held != null && id != null && held.revision != revision) {
@@ -45,7 +53,8 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
       revision: id == null ? 1 : held!.revision + 1,
       changes: List.unmodifiable(changes),
     );
-    _drafts[workspaceId] = saved;
+    _close(workspaceId, saved.id);
+    (_drafts[workspaceId] ??= []).add(saved);
     return saved;
   }
 
@@ -65,8 +74,8 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
   @override
   Future<PlanPublished> publish(String workspaceId, {required String id, required int revision, required String requestId}) async {
     if (_published[requestId] case final answered?) return answered;
-    final held = _drafts[workspaceId];
-    if (held == null || held.id != id) {
+    final held = _open(workspaceId, id);
+    if (held == null) {
       throw const PostgrestException(message: 'no such draft', code: DkCode.dko01, details: 'set_unknown');
     }
     if (held.revision != revision) {
@@ -111,7 +120,7 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
           );
       }
     }
-    _drafts.remove(workspaceId);
+    _close(workspaceId, id);
     List<KeptSession> ordered(Iterable<KeptSession> s) => s.toList()..sort((a, b) => a.startsAt.compareTo(b.startsAt));
     return _published[requestId] = PlanPublished(
       applied: held.changes.length,

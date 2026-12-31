@@ -75,7 +75,7 @@ PersonalCommitment commitmentOfReservation(
 /// #3634 -- the commitment a booking of a session [item] is, beside the place bookings: only a place the person holds
 /// (booked, held, attended) is one; a waiting place, an offer, a cancelled booking and a state this build does not know
 /// are not (a waiting place is its own row, decision of 11 Nov), and give null. Its check-in is the host's answer, never
-/// computed here; [now] only says whether it is under way.
+/// computed here, and none once they are checked in; [now] only says whether it has begun or is over.
 PersonalCommitment? commitmentOfSession(
   MySessionItem item, {
   required DateTime now,
@@ -96,10 +96,12 @@ PersonalCommitment? commitmentOfSession(
     zone: zone,
     state: over
         ? CommitmentState.done
-        : started || item.state == SessionBookingState.attended
+        : item.state == SessionBookingState.attended
         ? CommitmentState.ongoing
+        : started
+        ? CommitmentState.begun
         : CommitmentState.upcoming,
-    canCheckIn: item.canCheckIn,
+    canCheckIn: item.canCheckIn && item.state != SessionBookingState.attended,
     source: source,
     cancelDeadline: item.cancelDeadline,
     leaderNames: item.leaderNames,

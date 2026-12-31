@@ -145,6 +145,18 @@
   "@deskTaskReason": {
     "description": "the desk's task: why a pass is granted or a session given back"
   },
+  "sellPassPaidLater": "Valid at once, paid later",
+  "@sellPassPaidLater": {
+    "description": "the sale of a pass: a switch, the pass is valid at once and its invoice is paid later"
+  },
+  "sellPassPaidLaterHint": "The pass counts from today, before its invoice is paid. Say why: the reason is kept with the pass.",
+  "@sellPassPaidLaterHint": {
+    "description": "the sale of a pass: what the switch does, and that a reason is asked for"
+  },
+  "sellPassPaidLaterNote": "An invoice is issued for the chosen product. The pass is valid at once, and its invoice is paid later.",
+  "@sellPassPaidLaterNote": {
+    "description": "the sale of a pass: what the sale does while the pass is valid at once and paid later"
+  },
   "deskTaskSellNote": "An invoice is issued for the chosen product. The pass becomes active once the invoice is paid.",
   "@deskTaskSellNote": {
     "description": "the desk's task: what selling a pass does"

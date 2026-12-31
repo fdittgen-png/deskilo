@@ -106,6 +106,8 @@ class _Record {
           nest: () {
             b.element('sii:IDEmisorFactura', nest: () => el('NIF', nif));
             el('NumSerieFacturaEmisor', invoice.number);
+            // the schema has a field of its own for the last number of a summary entry
+            if (invoice.receipts case final receipts? when receipts.count > 1) el('NumSerieFacturaEmisorResumenFin', receipts.last);
             el('FechaExpedicionFacturaEmisor', dmy(invoice.issuedAt, separator: '-'));
           },
         );
@@ -119,6 +121,7 @@ class _Record {
     el('TipoFactura', type);
     // A credit note of this app states the difference (por diferencias).
     if (type.startsWith('R')) el('TipoRectificativa', 'I');
+    _corrected();
     // the day the money of a deposit came in: our reading, as at the libro's column of the same name
     if (invoice.operationOn case final day?) el('FechaOperacion', dmy(day, separator: '-'));
     final keys = {for (final t in invoice.vatTotals) op(t).key};
@@ -129,10 +132,27 @@ class _Record {
     el('ImporteTotal', amount(invoice.totalCents));
     el(
       'DescripcionOperacion',
-      _cut(invoice.title.isEmpty ? invoice.number : invoice.title, 500),
+      invoice.receipts != null ? esFinalConsumer : _cut(invoice.title.isEmpty ? invoice.number : invoice.title, 500),
     );
     if (buyer.id.isNotEmpty) b.element('sii:Contraparte', nest: _counterpart);
     b.element('sii:TipoDesglose', nest: _desglose);
+  }
+
+  /// The receipt a correction at the till takes back; without the day it was issued on the schema has no place for it.
+  void _corrected() {
+    final receipts = invoice.receipts;
+    final day = receipts?.correctedOn;
+    if (receipts == null || day == null || !receipts.isCorrection) return;
+    b.element(
+      'sii:FacturasRectificadas',
+      nest: () => b.element(
+        'sii:IDFacturaRectificada',
+        nest: () {
+          el('NumSerieFacturaEmisor', receipts.corrects);
+          el('FechaExpedicionFacturaEmisor', dmy(day, separator: '-'));
+        },
+      ),
+    );
   }
 
   void _counterpart() {

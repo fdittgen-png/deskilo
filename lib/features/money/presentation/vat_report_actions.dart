@@ -32,8 +32,8 @@ import 'invoice_actions.dart';
 import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_strings_l10n.dart';
+import 'till_not_included.dart';
 import 'vat_tax_point_labels.dart';
-import 'widgets/till_sales_left_out_section.dart' show tillSalesLeftOutSentences;
 
 /// #2355 — the basis a space declares on: its [country]'s tax point, or
 /// the option its owner chose in [invoiceLegal].
@@ -75,10 +75,6 @@ class _TillOfReport {
 List<String> _tillNotes(BuildContext context, VatReport report) {
   final l10n = context.l10n;
   final format = appFormatOf(context);
-  final unsplit = <String, List<TillUnsplitReceipt>>{};
-  for (final r in report.till.unsplit) {
-    unsplit.putIfAbsent(r.currency, () => []).add(r);
-  }
   return [
     for (final d in report.till.notClosed)
       l10n.tillDayNotClosed(
@@ -86,13 +82,7 @@ List<String> _tillNotes(BuildContext context, VatReport report) {
         _tillName(l10n, d.till),
         format.moneyIn(d.currency).formatMinor(d.grossCents),
       ),
-    ...tillSalesLeftOutSentences(l10n, report.till.leftOut, format.moneyIn),
-    for (final MapEntry(key: currency, value: receipts) in unsplit.entries)
-      l10n.vatReportTillUnsplit(
-        receipts.length,
-        receipts.map((r) => r.number).join(', '),
-        format.moneyIn(currency).formatMinor(receipts.fold(0, (sum, r) => sum + r.totalMinor)),
-      ),
+    ...tillNotIncludedSentences(l10n, leftOut: report.till.leftOut, unsplit: report.till.unsplit, moneyIn: format.moneyIn),
   ];
 }
 

@@ -372,7 +372,7 @@ Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Di
 
 **Good to know**
 
-- While a business opens its check-in, **Check in** stands at the booking or the class in **Next up**. If the business refuses (too early, or staff marked you as not come), the message says why.
+- While a business opens its check-in, **Check in** stands at the booking or the class in **Next up**. If the business refuses (too early, or staff marked you as not come), the message says why. A class that has begun reads **In progress** until you are checked in, and its **Check in** stands there also while another booking of the same hour comes first.
 - If you belong to several businesses, **Needs you** also names each one in which something waits for you: how many things there are to decide and since when. **Open** takes you to that business's own list. A test business says so and comes last.
 - The number at a place counts what waits for you there. A place where your request is still open says **Request sent · waiting for an answer** instead of your role.
 - A place that lives on another server stands under the name of that server and opens there, with your account on it.
@@ -960,6 +960,7 @@ You need the whole table, the whole room or the whole floor, for a meeting or a 
 
 - A member needs the right to book whole spaces; owners and administrators have it. Without it the sheet says **You are not allowed to reserve a whole desk, office or level.**
 - A whole space cannot be booked while one of its places is taken in that period, and no place can be booked while its table, room or level is booked as a whole.
+- **Check in** stands on the sheet once the period it names has begun. For a period still to come there is only **Reserve**.
 - Where the owner asks for approval, a whole-space booking blocks the space at once and waits for the validators; if they reject it, it is cancelled.
 
 **See also:** [When a booking is awaiting confirmation](help:user.reserve.awaiting) · [Scan a space code](help:user.reserve.scan)
@@ -5733,7 +5734,7 @@ You want one team to be able to take a complete floor for a day.
 **Good to know**
 
 - The layers button is filled when the floor is bookable as a whole.
-- Booking a whole floor, office or desk also needs the **Desk, office & level reservations** feature. Each member needs the level-reservation right; administrators have it automatically. See [A feature switch](help:user.features.switch).
+- Booking a whole floor, office or desk also needs the **Desk, office & level reservations** feature. Each member needs the level-reservation right; administrators have it automatically. See [A feature switch](help:user.features.switch). While the feature is off, the switch says so, with **Switch it on** for whoever may switch functions on.
 
 **See also:** [Office and desk properties](help:user.space.editor.office)
 
@@ -6971,6 +6972,9 @@ Somebody you have only invoiced so far is found too when you book or sell and ma
 - A practitioner with **See the rosters of classes**, **Check people in to classes** or **Book appointments for my clients** sees their own clients only, with the last visit with them. They see nothing of what a client holds, no late cancellation and no no-show.
 - The **Open** column and the **With an open amount** chip are there only for whoever holds **View workspace finances** or **Issue invoices & match payments**. Each currency stands on its own line; amounts in two currencies are never added.
 - A missing product is made from the sale with **New pass or membership**, if you may manage the services. A sale writes an invoice: while invoices to customers are switched off, it is refused and says so. If the connection drops, tap **Sell a pass** again: it is sold once.
+- Whoever manages the billing also finds **Valid at once, paid later** in the sale. Use it when you bill first and are paid afterwards, for example by an employer at the end of the month: the pass counts from the day of the sale, its invoice stays open, and the reason you give is kept with the pass. Leave it off when the person pays now or online: the pass then counts once it is paid.
+- The invoice of a pass and that of a month of a membership are due by the payment terms of the customer, or else by those of your business. Paid at the desk at once, it is settled, whatever day it names.
+- When the invoice of a pass is cancelled, or credit notes give it back in full, the pass ends: it pays for nothing more, and the visits made with it stay in the history. Places booked with it for later stay booked, and you decide about them. An invoice credited in part changes nothing.
 
 ### Fee statements
 
@@ -8622,6 +8626,8 @@ With the **Classes and appointments** feature on, **Offered as** says whether th
 
 A class of the timetable costs what its service costs, VAT included: a session pass, a membership or a trial pays for the place. A new price applies to the classes still to come that nobody booked; a booked one keeps the price it was booked at. A class at 0 is free, and a session of a course has no price of its own. Whoever books reads this price beside the class, with its VAT rate, or that their pass covers it. The places still unpaid stand in **What needs you** for whoever manages the billing.
 
+**Usual capacity** and **Kind of room** fill in new entries of the timetable; the times planned already keep what they were planned with. When you change one of the two, a sheet says how many times still to come keep the old places or room. If you may manage the services, one press brings them along, all or none: with other places alone nobody is told, with another room the people booked move along and are told. A time with more places taken than the class has now is named with its day and hour, and stays as it is.
+
 With the **Classes on request** feature on, a class or a course also has a **Way to join**: **As the business sets it** (the setting Classes: way to join, **Book a place** unless you change it), **Book a place**, or **On request**. On request, a person sends a request and whoever books for anyone accepts or declines it; an accepted request books the place with the class's rules checked again, and a request holds no place while it waits. An appointment is always booked. The settings say when requests close before the start (24 hours unless you change it), how long a request's message may be, who decides (the practitioner too, for their own sessions, if you wish) and what accepting does when the class is full.
 
 #### Promotion
@@ -9503,6 +9509,7 @@ A return you declared before the till was in it does not change. The page says h
 - **Bills can be missing from a return.** The return names each one, and filing asks you first: see [Bills missing from the VAT return](help:user.money.vat.left-out).
 - It exists only under the VAT-registered regime. The note at the top says when the period's VAT falls due.
 - **The VAT report holds the till as the return does**: one line for each closed day of a till, for each day nobody closed and for each correction, with its rate and the number it has in your books. Days not closed, and what neither the list nor the return holds, are named with their amount.
+- **In Spain and Italy the files beside the return hold the till.** Spain's book of issued invoices and the SII message have one entry for each run of receipts of a day, one for a single receipt and one for each correction. The Modelo 347 names customers, so it holds no sale at the till. Italy gets a file of its own, **Takings of the till by day (CSV)**; its register of issued invoices stays without them. What a file leaves out is named with its amount before you save it. If the till cannot be read, no file is saved: try again.
 - The server computes the figures, from the invoices, the payments recorded one by one and each invoice's tax point. Each rate is split by category: standard, reverse charge, exempt and zero-rated stay apart. Settlements are left out; their payment counts for the invoices they regroup.
 - **Sales without VAT** stand apart by their kind in the returns of Germany, France, Switzerland and Spain: goods sold abroad, services for customers abroad, work on buildings abroad, sales for which the customer owes the VAT, and exempt sales. The returns of the United Kingdom and Italy count work on buildings abroad in their total of sales. A return you have already filed keeps its boxes. If a return is prepared but not filed, prepare it again.
 - In every other country, **work on buildings abroad** stands on a line of its own, with its amount before VAT. It is taxed where the building stands and is in no box of the return. Enter the amount where your tax office asks for it; when in doubt, ask your tax adviser.
@@ -10626,7 +10633,7 @@ Some countries say where a business keeps its books, and you want to know what t
 - **Money in transit** also holds the money brought to the bank, a purchase paid from the drawer with its document, and the cash of a refused sale. Each leaves it once it is matched: the money brought to the bank with its movement on **Bank**, the bill with its payment under **Bills paid from the drawer**. A till of a site that issues its own invoices posts its deposits and its drawer in the books of that site, while the bills of suppliers stand in the main books: both sums then stay on money in transit, one in each. **Does the period add up?** names what is left there, with its reason and sum.
 - **In the files.** Sage 50 gets the day as journal lines without a tax code, so Sage's own VAT return does not hold the tax of the till. SAF-T for Luxembourg refuses a period with card receipts or a cash difference at the till, and says which account has no place in the official list.
 - **Over a connection** a payment is sent whole or not at all. An invoice paid part in cash and part by card is not sent: the app says to enter it by hand. Until the operator has updated the server part of the connection, the entries of the till and the payments through the till or a payment provider wait: **Transfers** says so on each of them, and you deliver the period again afterwards.
-- **The VAT return and the French sales report hold the sales at the till**, also of a day nobody closed. The French report gives them by day, by goods or services and by rate, with the number of receipts, and the money taken for services. A receipt for a business stops the report and is named: take the sale back at the till and make an invoice for it. The sales tax return of the United States has nothing of the till and says so.
+- **The VAT return and the French sales report hold the sales at the till**, also of a day nobody closed. The French report gives them by day, by goods or services and by rate, with the number of receipts, and the money taken for services. A receipt for a business stops the report and is named: take the sale back at the till and make an invoice for it. The sales tax return of the United States has nothing of the till, because a receipt does not say for which state and which tax authority its tax is. Its page and the file you save name the sales and corrections left out, by number and sum, or say that they could not be counted. A business that collects sales tax and charges no VAT finds the period and the worksheet under **VAT declaration** in the menu.
 
 **See also:** [Transfers: the digital link to your accounting system](help:user.invoicing.transfers)
 
@@ -12060,6 +12067,7 @@ You want the space to be shut on holidays without anyone booking them by mistake
 
 - Built-in holiday lists exist for France and Germany. For other countries switch on *Public holidays* and *Import public holidays* (open data, needs a connection). Nothing is created before you confirm.
 - A booking on a closure day is refused, and the plan shows the day as closed with its reason.
+- A day that is closed already stays as it is: adding it again says so, and **Add public holidays** says how many days it created and how many were there. Everybody reads the names of the public holidays in their own language.
 - Months that are already invoiced are skipped, so add closure days before the month closes.
 
 **See also:** [Closure days](help:user.workspace.availability.closure-days) · [Public holidays](help:user.workspace.availability.public-holidays)

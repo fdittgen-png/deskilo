@@ -3087,6 +3087,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get availabilityClosureDays => 'Schließtage';
 
   @override
+  String availabilityClosureExists(String date) {
+    return '$date ist bereits ein Schließtag.';
+  }
+
+  @override
   String get availabilityFullDayHours => 'Stunden, die als ganzer Tag gelten';
 
   @override
@@ -12692,6 +12697,126 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get classFilterNone => 'Kein Kurs passt zu diesen Filtern.';
+
+  @override
+  String classFollowAct(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Termine ändern',
+      one: '1 Termin ändern',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count geplante Termine behalten, womit sie geplant wurden.',
+      one: '1 geplanter Termin behält, womit er geplant wurde.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count geplante Termine folgen der Änderung.',
+      one: '1 geplanter Termin folgt der Änderung.',
+      zero: 'Es gab nichts mehr zu ändern.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classFollowLost =>
+      'Es kam keine Antwort. Drücken Sie noch einmal: Nichts wird doppelt geändert.';
+
+  @override
+  String get classFollowNoRoom =>
+      'Es gibt noch keinen Raum dieser Art. Bis dahin behalten die Termine ihren Raum.';
+
+  @override
+  String classFollowPlaces(String before, String now) {
+    return 'Plätze: bisher $before, jetzt $now.';
+  }
+
+  @override
+  String classFollowRefused(String reason) {
+    return '$reason Es wurde kein geplanter Termin geändert.';
+  }
+
+  @override
+  String get classFollowRoom => 'Neuer Raum';
+
+  @override
+  String classFollowRoomChoice(String room, int places) {
+    String _temp0 = intl.Intl.pluralLogic(
+      places,
+      locale: localeName,
+      other: '$places Plätze',
+      one: '1 Platz',
+    );
+    return '$room, $_temp0';
+  }
+
+  @override
+  String classFollowRoomKind(String kind) {
+    return 'Raumart jetzt: $kind.';
+  }
+
+  @override
+  String get classFollowRoomMissing => 'Wählen Sie den Raum für diese Termine.';
+
+  @override
+  String classFollowStands(String reason) {
+    return '$reason Es wurde kein geplanter Termin geändert. Die Änderungen warten als Entwurf im Kurskalender.';
+  }
+
+  @override
+  String classFollowStaying(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count davon bleiben, wie sie sind, weil mehr Plätze belegt sind, als es jetzt gibt:',
+      one: '1 davon bleibt, wie er ist, weil mehr Plätze belegt sind, als es jetzt gibt:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String classFollowStayingRow(String when, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Plätze belegt',
+      one: '1 Platz belegt',
+    );
+    return '$when: $_temp0';
+  }
+
+  @override
+  String get classFollowTells =>
+      'Die Gebuchten ziehen in den neuen Raum mit um und werden benachrichtigt.';
+
+  @override
+  String get classFollowTellsNobody =>
+      'Tag, Uhrzeit und Raum bleiben gleich, deshalb wird niemand benachrichtigt.';
+
+  @override
+  String classFollowTitle(String service) {
+    return 'Geplante Termine von $service';
+  }
+
+  @override
+  String classFollowUnread(String service) {
+    return 'Die geplanten Termine von $service konnten nicht gelesen werden. Sie behalten Plätze und Raum, mit denen sie geplant wurden.';
+  }
 
   @override
   String classFrom(String date) {
@@ -39313,6 +39438,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get meCommitmentBegun => 'Läuft gerade';
+
+  @override
   String get meCommitmentBooked => 'Gebucht';
 
   @override
@@ -51756,6 +51884,27 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String publicHolidaysCreatedAndLeft(int created, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      created,
+      locale: localeName,
+      other: '$created Schließtage erstellt.',
+      one: '1 Schließtag erstellt.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left waren schon da und bleiben, wie sie sind.',
+      one: '1 war schon da und bleibt, wie er ist.',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String get publicHolidaysJustAdded =>
+      'Einer dieser Tage ist gerade ein Schließtag geworden. Sehen Sie sich die Liste noch einmal an.';
+
+  @override
   String get publicHolidaysLocked => 'Abgerechneter Monat — nicht erstellt';
 
   @override
@@ -61006,6 +61155,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get salesTaxTillReason =>
+      'Die Sales-Tax-Meldung enthält nichts von der Kasse: Ein Bon sagt nicht, für welchen Bundesstaat und welche Steuerbehörde seine Steuer ist.';
+
+  @override
   String get salesTaxWorksheetCsv => 'Sales-Tax-Arbeitsblatt (CSV)';
 
   @override
@@ -61582,7 +61735,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionSessionPasses =>
-      'zehnerkarte, mehrfachkarte, guthaben';
+      'zehnerkarte, mehrfachkarte, guthaben, später bezahlen, auf rechnung';
 
   @override
   String get searchWordsFunctionSessionRoomHire =>
@@ -61867,6 +62020,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String seatDayTitle(String seat) {
     return 'Platz $seat heute';
   }
+
+  @override
+  String get sellPassPaidLater => 'Sofort gültig, später bezahlt';
+
+  @override
+  String get sellPassPaidLaterHint =>
+      'Die Karte gilt ab heute, bevor ihre Rechnung bezahlt ist. Geben Sie den Grund an: Er wird bei der Karte festgehalten.';
+
+  @override
+  String get sellPassPaidLaterNote =>
+      'Für das gewählte Produkt wird eine Rechnung ausgestellt. Die Karte ist sofort gültig, die Rechnung wird später bezahlt.';
 
   @override
   String get sellerFactsAnswerRequired => 'Wählen Sie eine der drei Antworten.';
@@ -63478,7 +63642,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionHeldPending => 'Wartet auf die Zahlung';
 
   @override
-  String get sessionHeldRevoked => 'Vom Betrieb zurückgenommen';
+  String get sessionHeldRevoked => 'Nicht mehr gültig';
 
   @override
   String sessionHeldUntil(String date) {
@@ -84888,12 +85052,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vatRegisterEsSii => 'SII: ausgestellte Rechnungen (XML)';
 
   @override
+  String get vatRegisterItCorrispettivi => 'Tageseinnahmen der Kasse (CSV)';
+
+  @override
+  String get vatRegisterItCorrispettiviEmpty =>
+      'Die Kasse hat in diesem Zeitraum nichts verkauft.';
+
+  @override
+  String get vatRegisterItCorrispettiviNote =>
+      'Die Einnahmen der Kasse für Ihre Bücher und zum Vergleich mit dem, was die Kasse übermittelt hat. Ob Ihr Unternehmen ein solches Register noch führen muss, sagt Ihnen Ihre Beraterin oder Ihr Berater.';
+
+  @override
   String get vatRegisterItRegistro =>
       'Register der ausgestellten Rechnungen (CSV)';
 
   @override
   String get vatRegisterNif =>
       'Geben Sie die NIF des Space als USt-IdNr. ein (neun Zeichen, auf Wunsch mit ES davor): die Datei nennt sie.';
+
+  @override
+  String get vatRegisterNotInFile => 'Nicht in dieser Datei';
+
+  @override
+  String get vatRegisterTillOffUnread =>
+      'Die Kasse ist ausgeschaltet, und es konnte nicht gelesen werden, ob sie in diesem Zeitraum etwas verkauft hat. Falls ja, fehlen diese Verkäufe in dieser Datei.';
+
+  @override
+  String get vatRegisterTillUnread =>
+      'Die Datei wurde nicht gespeichert: Die Verkäufe an der Kasse konnten nicht gelesen werden, und ohne sie würde sie nicht zur Voranmeldung passen. Versuchen Sie es noch einmal.';
 
   @override
   String get vatReportByRate => 'Summen je Satz';

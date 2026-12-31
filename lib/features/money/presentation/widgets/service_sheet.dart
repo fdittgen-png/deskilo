@@ -37,6 +37,7 @@ import '../../domain/service_saved_values.dart';
 import '../../providers/bank_statement_providers.dart'
     show WorkspaceFeature, currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider,
         readyWorkspaceContextProvider;
+import '../../providers/class_times_follow_provider.dart';
 import '../../providers/credit_providers.dart' show spaceCurrencyProvider;
 import '../../providers/goods_form_provider.dart';
 import '../../providers/money_providers.dart';
@@ -105,6 +106,10 @@ abstract final class ServiceEditor {
       );
     }
     await savedTo(ref, const ['services']);
+    // the times planned already keep the places and the room they were planned with
+    if (service != null && context.mounted) {
+      await ref.read(classTimesFollowProvider)?.call(context, ref, workspaceId: workspaceId, before: service, after: saved);
+    }
     return saved.id;
   }
 
