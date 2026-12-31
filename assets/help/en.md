@@ -960,6 +960,7 @@ You need the whole table, the whole room or the whole floor, for a meeting or a 
 
 - A member needs the right to book whole spaces; owners and administrators have it. Without it the sheet says **You are not allowed to reserve a whole desk, office or level.**
 - A whole space cannot be booked while one of its places is taken in that period, and no place can be booked while its table, room or level is booked as a whole.
+- **Check in** stands on the sheet once the period it names has begun. For a period still to come there is only **Reserve**.
 - Where the owner asks for approval, a whole-space booking blocks the space at once and waits for the validators; if they reject it, it is cancelled.
 
 **See also:** [When a booking is awaiting confirmation](help:user.reserve.awaiting) · [Scan a space code](help:user.reserve.scan)
@@ -5733,7 +5734,7 @@ You want one team to be able to take a complete floor for a day.
 **Good to know**
 
 - The layers button is filled when the floor is bookable as a whole.
-- Booking a whole floor, office or desk also needs the **Desk, office & level reservations** feature. Each member needs the level-reservation right; administrators have it automatically. See [A feature switch](help:user.features.switch).
+- Booking a whole floor, office or desk also needs the **Desk, office & level reservations** feature. Each member needs the level-reservation right; administrators have it automatically. See [A feature switch](help:user.features.switch). While the feature is off, the switch says so, with **Switch it on** for whoever may switch functions on.
 
 **See also:** [Office and desk properties](help:user.space.editor.office)
 
@@ -12066,6 +12067,7 @@ You want the space to be shut on holidays without anyone booking them by mistake
 
 - Built-in holiday lists exist for France and Germany. For other countries switch on *Public holidays* and *Import public holidays* (open data, needs a connection). Nothing is created before you confirm.
 - A booking on a closure day is refused, and the plan shows the day as closed with its reason.
+- A day that is closed already stays as it is: adding it again says so, and **Add public holidays** says how many days it created and how many were there. Everybody reads the names of the public holidays in their own language.
 - Months that are already invoiced are skipped, so add closure days before the month closes.
 
 **See also:** [Closure days](help:user.workspace.availability.closure-days) · [Public holidays](help:user.workspace.availability.public-holidays)

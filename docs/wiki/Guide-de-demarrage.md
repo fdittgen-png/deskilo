@@ -564,6 +564,7 @@ Vous voulez que l’espace soit fermé les jours fériés, sans que personne les
 
 - Des listes de jours fériés sont fournies pour la France et l’Allemagne. Pour les autres pays, activez *Jours fériés* et *Importer les jours fériés* (données ouvertes, connexion nécessaire). Rien n’est créé avant votre confirmation.
 - Une réservation un jour de fermeture est refusée, et le plan montre le jour comme fermé, avec son motif.
+- Un jour déjà fermé reste tel quel : si vous l'ajoutez de nouveau, l'application le dit, et **Ajouter les jours fériés** indique combien de jours ont été créés et combien existaient déjà. Chacun lit les noms des jours fériés dans sa langue.
 - Les mois déjà facturés sont ignorés : ajoutez donc les jours de fermeture avant la clôture du mois.
 
 **Voir aussi :** [Jours de fermeture](Guide-utilisateur#jours-de-fermeture) · [Jours fériés](Guide-utilisateur#jours-fériés)

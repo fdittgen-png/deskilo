@@ -44,11 +44,11 @@ class SpaceSheetBooking {
   final bool Function() isBusy;
   final ValueSetter<bool> setBusy;
 
-  /// The walk-up window, read when a booking starts.
+  /// The time the sheet says, read when a booking starts.
   final ({DateTime start, DateTime end}) Function() window;
 
   /// Books [ids] for myself — checked in now when [checkIn], else for
-  /// [startsAt]..[endsAt] (the walk-up window by default).
+  /// [startsAt]..[endsAt] (the time of the sheet by default).
   Future<void> create(
     WholeSpaceIds ids, {
     required bool checkIn,

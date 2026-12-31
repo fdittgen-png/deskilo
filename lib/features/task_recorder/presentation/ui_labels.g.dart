@@ -8532,6 +8532,7 @@ Map<String, _Getter> _part11() => {
   'projectsTimeHint': (l) => l.projectsTimeHint,
   'projectsUnavailable': (l) => l.projectsUnavailable,
   'providerFeesNone': (l) => l.providerFeesNone,
+  'publicHolidaysJustAdded': (l) => l.publicHolidaysJustAdded,
   'purchaseApprovalsEmpty': (l) => l.purchaseApprovalsEmpty,
   'purchaseEntryUnpaid': (l) => l.purchaseEntryUnpaid,
   'purchaseMatchTitle': (l) => l.purchaseMatchTitle,

@@ -1002,6 +1002,7 @@ Ha bisogno dell'intero tavolo, dell'intera sala o dell'intero piano, per una riu
 
 - Un membro ha bisogno del diritto di prenotare spazi interi; i proprietari e gli amministratori ce l'hanno. Senza di esso la scheda indica **Non è autorizzato a prenotare un tavolo, ufficio o piano intero.**
 - Uno spazio intero non può essere prenotato se uno dei suoi posti è occupato in quel periodo, e nessun posto può essere prenotato mentre il suo tavolo, la sua sala o il suo piano sono prenotati per intero.
+- **Check-in** compare sulla scheda quando il periodo indicato è iniziato. Per un periodo che deve ancora venire c'è solo **Prenota**.
 - Dove il proprietario richiede un'approvazione, la prenotazione di uno spazio intero blocca subito lo spazio e attende i convalidatori; se la rifiutano, viene annullata.
 
 **Vedi anche:** [Quando una prenotazione è in attesa di conferma](#quando-una-prenotazione-è-in-attesa-di-conferma) · [Scansionare un codice spazio](#scansionare-un-codice-spazio)
@@ -5997,7 +5998,7 @@ Vuole che una squadra possa prendere un piano completo per un giorno.
 **Da sapere**
 
 - Il pulsante dei livelli è pieno quando il piano è prenotabile per intero.
-- Prenotare un intero piano, ufficio o scrivania richiede anche la funzionalità **Prenotazioni di tavolo, ufficio e piano**. Ogni membro deve avere il diritto di prenotare un piano; gli amministratori lo hanno automaticamente. Vedi [Un interruttore di funzionalità](#un-interruttore-di-funzionalità).
+- Prenotare un intero piano, ufficio o scrivania richiede anche la funzionalità **Prenotazioni di tavolo, ufficio e piano**. Ogni membro deve avere il diritto di prenotare un piano; gli amministratori lo hanno automaticamente. Vedi [Un interruttore di funzionalità](#un-interruttore-di-funzionalità). Finché la funzione è disattivata, l'interruttore lo dice, con **Attivare** per chi può attivare le funzioni.
 
 **Vedi anche:** [Proprietà di uffici e scrivanie](#dare-un-nome-a-un-ufficio-o-a-una-scrivania-e-fissarne-il-prezzo)
 

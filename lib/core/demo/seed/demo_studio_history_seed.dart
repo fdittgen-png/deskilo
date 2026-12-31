@@ -13,6 +13,7 @@ import 'dart:math' show max;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../data/demo_money.dart' show demoBrightonClasses, demoStudioPilatesMatId, demoStudioYogaFlowId;
+import '../data/demo_public_holidays.dart' show easterSunday;
 import '../demo_space_ids.dart' show demoStudioSpaceId;
 import 'demo_class_bookings.dart' show demoInversionsServiceId, demoSessionIdOf;
 import 'demo_course_features.dart' show TimetableEntry;
@@ -367,20 +368,10 @@ DateTime _dayOf(int number) {
 DateTime _firstFrom(DateTime day, int weekday) =>
     DateTime(day.year, day.month, day.day + (weekday - day.weekday) % DateTime.daysPerWeek);
 
-/// Easter Sunday of [year], by the calendar's own reckoning (the Gregorian computus).
-DateTime _easter(int year) {
-  final a = year % 19, b = year ~/ 100, c = year % 100;
-  final h = (19 * a + b - b ~/ 4 - (b - (b + 8) ~/ 25 + 1) ~/ 3 + 15) % 30;
-  final l = (32 + 2 * (b % 4) + 2 * (c ~/ 4) - h - c % 4) % 7;
-  final m = (a + 11 * h + 22 * l) ~/ 451;
-  final n = h + l - 7 * m + 114;
-  return DateTime(year, n ~/ 31, n % 31 + 1);
-}
-
 /// The weekdays of [year] the studio is closed on, each with its reason: England's bank holidays, the days from Christmas
 /// to New Year, and its training day, the first Wednesday of September.
 Map<DateTime, String> _closedDays(int year) {
-  final easter = _easter(year);
+  final easter = easterSunday(year);
   final newYear = DateTime(year);
   return {
     // a New Year's Day at a weekend is kept on the Monday after it

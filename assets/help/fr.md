@@ -960,6 +960,7 @@ Il vous faut toute la table, toute la salle ou tout l'étage, pour une réunion 
 
 - Un membre a besoin du droit de réserver des espaces entiers ; les propriétaires et les administrateurs l'ont. Sans lui, la feuille indique **Vous n'êtes pas autorisé à réserver une table, un bureau ou un niveau entier.**
 - Un espace entier ne peut pas être réservé tant qu'une de ses places est prise sur cette période, et aucune place ne peut être réservée tant que sa table, sa salle ou son niveau est réservé en entier.
+- **Arrivée** figure sur la fiche dès que la période indiquée a commencé. Pour une période à venir, il n'y a que **Réserver**.
 - Lorsque le propriétaire exige une approbation, la réservation d'un espace entier bloque l'espace immédiatement et attend les validateurs ; s'ils la rejettent, elle est annulée.
 
 **Voir aussi:** [Quand une réservation attend une confirmation](help:user.reserve.awaiting) · [Scanner un code d'espace](help:user.reserve.scan)
@@ -5733,7 +5734,7 @@ Vous voulez qu'une équipe puisse prendre un étage complet pour une journée.
 **Bon à savoir**
 
 - Le bouton de couches est plein quand l'étage est réservable en entier.
-- Réserver un étage, un bureau ou une table en entier demande aussi la fonctionnalité **Réservations de table, bureau et niveau**. Chaque membre doit avoir le droit de réserver un niveau ; les administrateurs l'ont automatiquement. Voir [Un interrupteur de fonctionnalité](help:user.features.switch).
+- Réserver un étage, un bureau ou une table en entier demande aussi la fonctionnalité **Réservations de table, bureau et niveau**. Chaque membre doit avoir le droit de réserver un niveau ; les administrateurs l'ont automatiquement. Voir [Un interrupteur de fonctionnalité](help:user.features.switch). Tant que la fonction est désactivée, l'interrupteur le dit, avec **Activer** pour qui peut activer les fonctions.
 
 **Voir aussi:** [Propriétés d'un bureau ou d'une table](help:user.space.editor.office)
 
@@ -12066,6 +12067,7 @@ Vous voulez que l’espace soit fermé les jours fériés, sans que personne les
 
 - Des listes de jours fériés sont fournies pour la France et l’Allemagne. Pour les autres pays, activez *Jours fériés* et *Importer les jours fériés* (données ouvertes, connexion nécessaire). Rien n’est créé avant votre confirmation.
 - Une réservation un jour de fermeture est refusée, et le plan montre le jour comme fermé, avec son motif.
+- Un jour déjà fermé reste tel quel : si vous l'ajoutez de nouveau, l'application le dit, et **Ajouter les jours fériés** indique combien de jours ont été créés et combien existaient déjà. Chacun lit les noms des jours fériés dans sa langue.
 - Les mois déjà facturés sont ignorés : ajoutez donc les jours de fermeture avant la clôture du mois.
 
 **Voir aussi :** [Jours de fermeture](help:user.workspace.availability.closure-days) · [Jours fériés](help:user.workspace.availability.public-holidays)

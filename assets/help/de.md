@@ -960,6 +960,7 @@ Sie brauchen den ganzen Tisch, den ganzen Raum oder die ganze Etage, für eine B
 
 - Ein Mitglied braucht das Recht, ganze Spaces zu buchen; Inhaber und Administratoren haben es. Ohne dieses Recht sagt das Blatt **Sie dürfen keinen ganzen Tisch, kein Büro und keine ganze Etage reservieren.**
 - Ein ganzer Space lässt sich nicht buchen, solange einer seiner Plätze in diesem Zeitraum belegt ist, und kein Platz lässt sich buchen, solange sein Tisch, Raum oder seine Etage als Ganzes gebucht ist.
+- **Einchecken** steht auf dem Blatt, sobald der genannte Zeitraum begonnen hat. Für einen Zeitraum, der noch kommt, gibt es nur **Reservieren**.
 - Verlangt der Inhaber eine Freigabe, sperrt eine Buchung eines ganzen Spaces den Space sofort und wartet auf die Prüfenden; lehnen sie ab, wird sie storniert.
 
 **Siehe auch:** [Wenn eine Buchung auf Bestätigung wartet](help:user.reserve.awaiting) · [Einen Raumcode scannen](help:user.reserve.scan)
@@ -5733,7 +5734,7 @@ Sie möchten, dass ein Team für einen Tag eine komplette Etage übernehmen kann
 **Gut zu wissen**
 
 - Die Ebenen-Schaltfläche ist gefüllt, wenn die Etage als Ganzes buchbar ist.
-- Eine ganze Etage, ein ganzes Büro oder einen ganzen Tisch zu buchen, setzt außerdem die Funktion **Tisch-, Büro- & Etagen-Reservierungen** voraus. Jedes Mitglied braucht das Recht, Etagen zu reservieren; Administratoren haben es automatisch. Siehe [Ein Funktionsschalter](help:user.features.switch).
+- Eine ganze Etage, ein ganzes Büro oder einen ganzen Tisch zu buchen, setzt außerdem die Funktion **Tisch-, Büro- & Etagen-Reservierungen** voraus. Jedes Mitglied braucht das Recht, Etagen zu reservieren; Administratoren haben es automatisch. Siehe [Ein Funktionsschalter](help:user.features.switch). Solange die Funktion ausgeschaltet ist, sagt der Schalter das, mit **Einschalten** für alle, die Funktionen einschalten dürfen.
 
 **Siehe auch:** [Eigenschaften von Büro und Tisch](help:user.space.editor.office)
 
@@ -12066,6 +12067,7 @@ Sie möchten, dass der Space an Feiertagen geschlossen ist, ohne dass jemand sie
 
 - Eingebaute Feiertagslisten gibt es für Frankreich und Deutschland. Für andere Länder schalten Sie *Feiertage* und *Feiertage importieren* ein (offene Daten, braucht eine Verbindung). Nichts wird angelegt, bevor Sie bestätigen.
 - Eine Buchung an einem Schließtag wird abgelehnt, und der Plan zeigt den Tag mit seinem Grund als geschlossen.
+- Ein Tag, der schon geschlossen ist, bleibt, wie er ist: Fügen Sie ihn noch einmal hinzu, sagt die App das, und **Feiertage hinzufügen** sagt, wie viele Tage erstellt wurden und wie viele schon da waren. Die Namen der Feiertage liest jeder in seiner eigenen Sprache.
 - Bereits abgerechnete Monate werden übersprungen; legen Sie Schließtage also vor Monatsabschluss an.
 
 **Siehe auch:** [Schließtage](help:user.workspace.availability.closure-days) · [Feiertage](help:user.workspace.availability.public-holidays)

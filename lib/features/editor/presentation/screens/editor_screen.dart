@@ -24,6 +24,7 @@ import '../../../plan/domain/level.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../delete_confirm_text.dart';
+import '../widgets/whole_place_off_notice.dart';
 
 Future<String?> _promptName(
   BuildContext context, {
@@ -368,6 +369,7 @@ class _LevelBookingDialogState extends ConsumerState<_LevelBookingDialog> {
             value: _bookable,
             onChanged: (v) => setState(() => _bookable = v),
           ),
+          WholePlaceOffNotice(bookable: _bookable),
           AppTextField(
             key: const ValueKey('level-price-field'),
             controller: _price,

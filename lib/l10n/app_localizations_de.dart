@@ -3087,6 +3087,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get availabilityClosureDays => 'Schließtage';
 
   @override
+  String availabilityClosureExists(String date) {
+    return '$date ist bereits ein Schließtag.';
+  }
+
+  @override
   String get availabilityFullDayHours => 'Stunden, die als ganzer Tag gelten';
 
   @override
@@ -51877,6 +51882,27 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String publicHolidaysCreatedAndLeft(int created, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      created,
+      locale: localeName,
+      other: '$created Schließtage erstellt.',
+      one: '1 Schließtag erstellt.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left waren schon da und bleiben, wie sie sind.',
+      one: '1 war schon da und bleibt, wie er ist.',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String get publicHolidaysJustAdded =>
+      'Einer dieser Tage ist gerade ein Schließtag geworden. Sehen Sie sich die Liste noch einmal an.';
 
   @override
   String get publicHolidaysLocked => 'Abgerechneter Monat — nicht erstellt';

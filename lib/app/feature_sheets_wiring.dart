@@ -81,6 +81,7 @@ import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/installation_features_sheet.dart';
 import '../features/workspace/presentation/widgets/setting_edit_sheet.dart';
+import '../features/workspace/presentation/widgets/switched_off_notice.dart';
 import '../features/workspace/providers/allocation_categories_provider.dart';
 import '../features/workspace/providers/business_kind_providers.dart' show placesInUseProvider;
 import '../features/workspace/providers/setting_places_provider.dart';
@@ -374,6 +375,7 @@ final List<Override> featureSheetsFromApp = [
   // what a lease and a place say of each other
   ...leasePlacesFromApp,
   ...placeUsesFromApp,
+  functionOffNoticeFromWorkspace,
   // #4498 — the names of the sites, for a lease form (the money feature reads no more of the workspace than it has to).
   leaseSiteNamesProvider.overrideWith((ref) => {for (final s in ref.watch(sitesProvider).value ?? const <Site>[]) s.id: s.name}), // empty-ok: no sites read yet means no names to show
   // #4294 — the names the low-stock notice of the inbox reads (events never import the stock).

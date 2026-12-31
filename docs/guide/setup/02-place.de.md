@@ -124,6 +124,7 @@ Sie möchten, dass der Space an Feiertagen geschlossen ist, ohne dass jemand sie
 
 - Eingebaute Feiertagslisten gibt es für Frankreich und Deutschland. Für andere Länder schalten Sie *Feiertage* und *Feiertage importieren* ein (offene Daten, braucht eine Verbindung). Nichts wird angelegt, bevor Sie bestätigen.
 - Eine Buchung an einem Schließtag wird abgelehnt, und der Plan zeigt den Tag mit seinem Grund als geschlossen.
+- Ein Tag, der schon geschlossen ist, bleibt, wie er ist: Fügen Sie ihn noch einmal hinzu, sagt die App das, und **Feiertage hinzufügen** sagt, wie viele Tage erstellt wurden und wie viele schon da waren. Die Namen der Feiertage liest jeder in seiner eigenen Sprache.
 - Bereits abgerechnete Monate werden übersprungen; legen Sie Schließtage also vor Monatsabschluss an.
 
 **Siehe auch:** [Schließtage](help:user.workspace.availability.closure-days) · [Feiertage](help:user.workspace.availability.public-holidays)
