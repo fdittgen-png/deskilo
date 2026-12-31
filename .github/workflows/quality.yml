@@ -222,13 +222,24 @@ jobs:
   # The secret scan reads the files and every commit of the pull request. A batch
   # carries thousands of commits and the scan of them took 10 to 14 of the 24
   # minutes of the static gates on 26 December 2026, longer than any test shard
-  # ran. It needs nothing of them, so it runs beside them, unchanged.
+  # ran. It needs nothing of them, so it runs beside them.
+  #
+  # #5856 -- nearly all of those commits were read by the scans of the batches
+  # before. scripts/secret_scan.sh leaves out what the last merged batch holds
+  # when the host says that this very job was green on its last commit, and reads
+  # the whole range otherwise; it asks with the rights below. The limit is for
+  # that whole range, which a change of the scan's rules reads once: 27 minutes
+  # on 31 December 2026, and longer with every batch.
   secrets:
     name: quality · secret scan
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
     runs-on: ubuntu-latest
     needs: [tested]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
         id: checkout
@@ -257,6 +268,9 @@ jobs:
           GITLEAKS_BIN: ${{ runner.temp }}/secret-scanner/gitleaks
           SCAN_BASE: ${{ github.event.pull_request.base.sha }}
           SCAN_HEAD: ${{ github.event.pull_request.head.sha }}
+          SCAN_BRANCH: ${{ github.head_ref }}
+          SCAN_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          GH_TOKEN: ${{ github.token }}
           # No speed limit here: the scan asks for every content of the range
           # at once, and the server is silent for minutes while it packs them.
           GIT_HTTP_LOW_SPEED_LIMIT: "0"
