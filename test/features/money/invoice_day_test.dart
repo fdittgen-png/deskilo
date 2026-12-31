@@ -9,6 +9,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:deskilo/core/time/workspace_calendar.dart' show WorkspaceCalendarUnavailable;
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/data/supabase_invoice_queries.dart';
@@ -28,17 +29,23 @@ import '../../helpers/pdf_text.dart';
 import '../../helpers/real_async.dart';
 import '../../helpers/tool_process.dart';
 
+/// How the server answers for the business itself: its row; no row; or a refusal.
+enum _BusinessRead { told, missing, refused }
+
 /// The server: each business with its zone and its one invoice.
-SupabaseClient _server({bool cancelled = false}) => SupabaseClient(
+SupabaseClient _server({bool cancelled = false, _BusinessRead business = _BusinessRead.told}) => SupabaseClient(
   'https://money.example',
   'sb_publishable_money',
   authOptions: const AuthClientOptions(autoRefreshToken: false),
   httpClient: MockClient((request) async {
     final query = request.url.queryParameters;
+    if (business == _BusinessRead.refused && request.url.path.endsWith('/workspaces')) {
+      return http.Response(jsonEncode({'code': '42501', 'message': 'permission denied'}), 403, request: request);
+    }
     final Object body = switch (request.url.path.split('/').last) {
       'workspaces' => [
         for (final c in invoiceDayCases)
-          if (query['id'] == 'eq.${c.business}') {'timezone': c.zone},
+          if (business == _BusinessRead.told && query['id'] == 'eq.${c.business}') {'timezone': c.zone},
       ],
       'invoices' => [
         for (final c in invoiceDayCases)
@@ -140,6 +147,19 @@ void main() {
       for (final c in invoiceDayCases) {
         expect(days[c.business], {..._expected(c), 'cancelled': c.day}, reason: c.zone);
       }
+    });
+  }
+
+  // Every business has a zone: an answer without it is not one, and the day of an invoice is never read on another clock.
+  for (final (business, failure) in [
+    (_BusinessRead.refused, isA<PostgrestException>()),
+    (_BusinessRead.missing, isA<WorkspaceCalendarUnavailable>()),
+  ]) {
+    test('the zone of the business is ${business.name}: its invoices are not read, with no day of another clock', () {
+      final queries = SupabaseInvoiceQueries(_server(business: business));
+      final [paris, _] = invoiceDayCases;
+      expect(queries.fetchInvoices(paris.business), throwsA(failure));
+      expect(queries.fetchInvoice(paris.business, 'i-paris'), throwsA(failure));
     });
   }
 
