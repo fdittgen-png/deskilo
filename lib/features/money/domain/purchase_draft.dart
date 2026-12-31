@@ -59,6 +59,7 @@ class PurchaseLineDraft {
     this.quantity = 1,
     this.unit = '',
     this.isService = false,
+    this.priceOnly = false,
   });
 
   /// The line [l] as a draft holds it, with everything it says: saved again it is the same line.
@@ -78,6 +79,7 @@ class PurchaseLineDraft {
     quantity: l.quantity,
     unit: l.unit,
     isService: l.isService,
+    priceOnly: l.priceOnly,
   );
 
   /// A line of [grossCents] taxed at [percent], of which [deductiblePct]
@@ -131,6 +133,7 @@ class PurchaseLineDraft {
       quantity: quantity,
       unit: unit,
       isService: isService,
+      priceOnly: priceOnly,
     );
   }
 
@@ -174,6 +177,9 @@ class PurchaseLineDraft {
   /// Whether the line is a bought service, whose tax can be due with the money.
   final bool isService;
 
+  /// Whether the line, of a credit note, corrects the price of the goods it names: an amount and no pieces of them.
+  final bool priceOnly;
+
   /// How many the line charges, of its item or of its own words.
   double get chargedQuantity => item?.quantity ?? quantity;
 
@@ -191,8 +197,14 @@ class PurchaseLineDraft {
     'tax_rate_percent': ?taxRatePercent,
     'recoverable_tax_cents': ?recoverableTaxCents,
     ...?place?.toJson(),
-    ...?item?.toJson(),
-    if (item == null && (quantity != 1 || unit.isNotEmpty)) ...{'quantity': quantity, 'unit': unit},
+    if (priceOnly) ...{
+      'price_only': true,
+      'service_id': ?item?.serviceId,
+      if (chargedUnit.isNotEmpty) 'unit': chargedUnit,
+    } else ...{
+      ...?item?.toJson(),
+      if (item == null && (quantity != 1 || unit.isNotEmpty)) ...{'quantity': quantity, 'unit': unit},
+    },
     if (isService) 'is_service': true,
   };
 
@@ -211,9 +223,10 @@ class PurchaseLineDraft {
     resourceId: place?.isSite == false ? place!.id : null,
     placeName: place?.name ?? '',
     serviceId: item?.serviceId,
-    quantity: chargedQuantity,
+    quantity: priceOnly ? 0 : chargedQuantity,
     unit: chargedUnit,
     isService: isService,
+    priceOnly: priceOnly,
   );
 }
 
