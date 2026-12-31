@@ -132,15 +132,15 @@ const storedBy = (businesses: Business[], workspaceId: string): Row | null =>
   businesses.find((b) => b.workspace_id === workspaceId)?.config ?? null;
 
 /** The key with which the business [workspaceId] reports its payment, which the
- * key [foundWith] found: its own when it is among the [signed] ones or is the
- * same key, the installation's when the business stored nothing. Null when its
- * access did not report it. */
-function reportingKey(workspaceId: string, foundWith: string, signed: Signer[], businesses: Business[]): string | null {
+ * key [foundWith] found: the key of its access, its own or, when it stored
+ * nothing, the installation's from [env], if that access is among the [signed]
+ * ones or has the same key. Null when its access did not report it. */
+function reportingKey(workspaceId: string, foundWith: string, signed: Signer[], businesses: Business[], env: ReversalDeps["env"]): string | null {
   const stored = storedBy(businesses, workspaceId);
   const holder = storesAccess(stored) ? workspaceId : null;
   const own = signed.find((s) => s.workspaceId === holder)?.key;
   if (own) return own;
-  return holder && ownAccess(stored).key === foundWith ? foundWith : null;
+  return accessOf(stored, env).key === foundWith ? foundWith : null;
 }
 
 /** What an event is answered that was not signed by the access of the business of
@@ -245,7 +245,7 @@ export async function handleReversal(
     }
     // A payment recorded here has a session: a key of its business that does not find it is of another account of Stripe.
     // And a business that signed the event but has no key could not be asked.
-    if (withoutKey || (known.data && reportingKey(known.data.workspace_id, "", signed, businesses))) {
+    if (withoutKey || (known.data && reportingKey(known.data.workspace_id, "", signed, businesses, deps.env))) {
       logLine("error", FN, "reversal_key_missing_or_of_another_account");
       return new Response("not_configured", { status: 503 });
     }
@@ -271,7 +271,7 @@ export async function handleReversal(
     logLine("info", FN, waiting?.data ? "reversal_session_not_placed_yet_retry" : "reversal_unknown_session_ignoring", { session: session.id });
     return waiting?.data ? new Response("not_ready", { status: 503 }) : new Response("ok", { status: 200 });
   }
-  const key = reportingKey(payment.workspace_id, sessionKey, signed, businesses);
+  const key = reportingKey(payment.workspace_id, sessionKey, signed, businesses, deps.env);
   if (!key) return notReported(payment, businesses, deps.env);
   // Kept only once the payment's own business has reported it. A business that has left still has the payment here.
   if (await tookLate(admin, FN, { provider: "stripe", number: session.id, kind })) return new Response("ok", { status: 200 });

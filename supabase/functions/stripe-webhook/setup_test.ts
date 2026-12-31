@@ -157,6 +157,12 @@ Deno.test("two businesses share one account of Stripe: the refund is kept on the
   }
 });
 
+Deno.test("a business that stored nothing shares the installation's account with another one: the refund is kept, whoever signed it", async () => {
+  const sharer: Business = { workspace_id: "ws-sharer", config: ACCESS };
+  const f = books([sharer, { workspace_id: "ws-1", config: {} }]);
+  assertEquals([await answers(f, [refundEvent, disputeEvent], { env: INSTALLATION }), f.kept()], [[200, 200], ["refund re_1 done 2000 EUR", "dispute dp_1 open 1200 EUR"]]);
+});
+
 Deno.test("a payment is reported only by the access of its own business: another one keeps nothing on it", async () => {
   const signer: Business = { workspace_id: "ws-signer", config: ACCESS };
   const elsewhere = { webhook_secret: "whsec_2", secret_key: "sk_live_2" };
