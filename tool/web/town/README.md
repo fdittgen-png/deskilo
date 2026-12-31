@@ -111,7 +111,12 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
 - **stock.mjs** compares what is left of an item once the sales and the tabs of the day are done.
 - **deliveries.mjs** hands over goods that an invoice sells from the stock: "fromStock": {"Lunch": "Roll"} in the plan says that "Lunch × 5" on an
   invoice is five rolls. The invoice names the item and the price of one; the goods leave with the line "Delivery" of the scenario, and the stock is
-  compared after it. Before the first such invoice the customer record gets its postal code, city and country, which the VAT of goods asks for.
+  compared after it. A thing that a customer fetches at the counter ("Pickup") is on their quote as an item of the stock and leaves on the page of the
+  order; what a supplier sends to the customer himself has no "Stock · Issue" in the scenario, stays free text, and its delivery has no way.
+- **customers.mjs** writes the country into the record of who buys goods, which their VAT asks for: that of the business, for a business of the same
+  town and for whoever fetches the goods at the counter.
+- **returns.mjs** credits a customer the whole invoice that a "Credit note" of the scenario names, pays the money back on it ("Refund"), and records
+  the credit note of a supplier. A closed month takes none of them. Money that a supplier sends back has no way yet.
 - **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a
   customer, so work for the business itself is kept on one whose customer is the business. A project without a "rate" in the plan takes
   hours that are not billable: the app asks for no price then. `town.mjs hours SCENARIO PLAN --to 2031-01-31 --only BA` records what had no

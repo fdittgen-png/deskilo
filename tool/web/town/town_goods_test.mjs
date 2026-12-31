@@ -6,6 +6,8 @@ import { test } from 'node:test';
 import { wayOf } from './acts.mjs';
 import { deliver } from './deliveries.mjs';
 import { needsOf } from './needs.mjs';
+import { sendQuote } from './quotes.mjs';
+import { checkStock } from './stock.mjs';
 import { fromStock, invoice } from './trade.mjs';
 
 /** The bakery sells three rolls at its till and brings two to the mill, which gets an invoice for them. */
@@ -59,6 +61,7 @@ test('goods brought to a customer leave from the page of their invoice, and neve
   assert.deepEqual(await deliver(context, { line: brought(), plan }, asOwner), undefined);
   assert.ok(seen.indexOf('tap INV-2031-0001') < seen.indexOf('tap goodsDeliverAction'));
   assert.ok(seen.includes('fill goodsDeliverQuantity 2'), seen.join('\n'));
+  assert.equal(seen.at(-1), 'press Escape', 'the sheet of the invoice would hide the menu from the next step');
   await assert.rejects(deliver(context, { line: brought(), plan }, asOwner), /are gone already/);
   way = 'look';
   await deliver(context, { line: brought(), plan }, asOwner); // a run that was stopped finds them gone, and does nothing
@@ -83,4 +86,37 @@ test('the invoice names the item, its number and the price of one, and leaves th
   assert.ok(!seen.some((one) => one.startsWith('choose standaloneInvoiceLineUnit')));
   assert.ok(at('fill personalInfoPostalCode 10000') > 0 && at('fill personalInfoPostalCode 10000') < at('choose standaloneInvoiceLineGoods Roll'), 'goods go nowhere without a country');
   assert.match(seen.join(), /press Tab,tap countryNameFR · FR,tap commonSave/);
+});
+
+/** The shop has a lamp fetched at its counter, which lies on its shelf, and one that its supplier sends to the customer. */
+const shop = {
+  ...file,
+  Workspaces: [['ID', 'Business', 'Area'], [['LA', 'Lamps UAT', 'Small Town · 10000']]], Roles: [['Space', 'Person', 'Role'], [['LA', 'Ada Low', 'Owner']]], Documents: [['ID', 'Seller', 'Buyer', 'Description', 'EUR', 'CCY', 'Due', 'Link'], []],
+  Calendar: [['ID', 'Date', 'Start', 'Space', 'Action', 'Party', 'Detail', 'Link', 'Qty'], [
+    ['Q1', '2031-01-02', '09:00', 'LA', 'Quote', 'Bo', 'Desk lamp', 'O1', 65], ['Q2', '2031-01-02', '09:10', 'LA', 'Sales order', 'Bo', 'Collect', 'O1', 1],
+    ['Q3', '2031-01-02', '16:00', 'LA', 'Stock', 'Lamp', 'Issue', 'O1', -1], ['Q4', '2031-01-02', '16:00', 'LA', 'Pickup', 'Bo', 'Counter', 'O1', 1],
+    ['Q5', '2031-01-02', '09:00', 'LA', 'Quote', 'Cy', 'Desk lamp', 'O2', 65], ['Q6', '2031-01-02', '09:10', 'LA', 'Sales order', 'Cy', 'Direct', 'O2', 1], ['Q7', '2031-01-04', '11:00', 'LA', 'Delivery', 'Cy', 'Carrier', 'O2', 1]]],
+};
+const lamps = { ...plan, id: 'LA', name: 'Lamps UAT', functions: ['featureCustomerQuotesTitle', 'featureSalesOrdersTitle'], outfit: { identity: {}, fromStock: { 'Desk lamp': 'Lamp' } } };
+const shopLines = shop.Calendar[1].map(([id, date, start, business, kind, party, detail, link, qty]) => ({ id, date, start, business, kind, party, detail, link, qty }));
+const shopLine = (id) => shopLines.find((one) => one.id === id);
+
+test('what a customer fetches is on the quote as an item of the stock, and leaves with the pickup of the order', async () => {
+  const book = { entries: new Map(), of: () => ({ gave: { number: 'SO-1' } }), once: (_, { act }) => act() }, context = { file: shop, t: (key) => key, book };
+  const the = (id) => ({ line: shopLine(id), plan: lamps, all: shopLines });
+  assert.equal(wayOf(context, the('Q4')), deliver);
+  assert.equal(wayOf(context, the('Q3')), checkStock);
+  assert.deepEqual([needsOf(context, the('Q3')), needsOf(context, the('Q4'))], [['Q4'], ['Q2']]);
+  assert.equal(wayOf(context, the('Q7')), null, 'what the supplier sends to the customer himself never lies in the stock');
+  const seen = [];
+  let gone = false;
+  const app = windowOf(seen, () => (gone ? ['goodsDeliveredTitle · not invoiced'] : ['button: goodsDeliverAction · 1 of 1 left']), () => { gone = seen.at(-1) === 'tap goodsDeliverAction'; });
+  await deliver(context, the('Q4'), async () => ({ step: (_, act) => act(app) }));
+  assert.ok(seen.indexOf('tap SO-1') < seen.indexOf('fill goodsDeliverQuantity 1'), seen.join('\n'));
+  for (const [id, goods] of [['Q1', 'Lamp'], ['Q5', undefined]]) {
+    const typed = [], page = windowOf(typed, () => ['Quote QU-2031-0001', 'Total', '€65.00']);
+    await sendQuote(context, the(id), async () => ({ step: (_, act) => act(page) })).catch(() => {}); // what the page answers is another test's
+    assert.equal(typed.includes('choose standaloneInvoiceLineGoods ' + goods), !!goods, typed.join('\n'));
+    assert.equal(typed.some((one) => one.startsWith('choose standaloneInvoiceLineUnit')), !goods);
+  }
 });

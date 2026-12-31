@@ -18,6 +18,8 @@ export function figuresOf(file, book, id, date) {
   const documentLine = new Map(table(file, 'Calendar').filter((row) => row.Space === id && row.Action === 'Document').map((row) => [/^F\d+/.exec(row.Detail)?.[0], row.ID]));
   const sum = { invoiced: 0, received: 0, owed: 0, toPay: 0, open: [] };
   for (const row of table(file, 'Calendar')) {
+    const back = row.Action === 'Credit note' && documents.get(/^CN-F\d+/.exec(row.Detail)?.[0]); // it lowers what was invoiced in its own month
+    if (back && back.Seller === id && row.Space === id && row.Date <= date && row.Date.slice(0, 7) === date.slice(0, 7) && book.of(row.ID)?.state === 'done') sum.invoiced += Math.round(Number(back.EUR) * 100);
     if (row.Space !== id || row.Date > date || !['Document', 'Supplier bill', 'Settlement', 'Bank match'].includes(row.Action)) continue;
     const doc = documents.get(/^F\d+/.exec(row.Detail)?.[0]);
     // between two businesses of the town only the seller has a line for the payment: for the buyer the match stands for it

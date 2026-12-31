@@ -7,6 +7,7 @@ import { broughtBefore, doubtful, numbersOf, throughStatements, wordsThrough } f
 import { personIn } from './people.mjs';
 import { invoiceTotal, ownWords, sameTotal, vatInPrice } from './prices.mjs';
 import { table } from './reader.mjs';
+import { giveCountry } from './customers.mjs';
 import { ownerOf } from './standing.mjs';
 import { Doubt } from './stops.mjs';
 
@@ -16,7 +17,7 @@ const NUMBER = /\b[A-Z]{2,}-\d{4}-\d+\b/;
 /** Says in the details of the last line that its price has the VAT in it, as every price of the scenario; who charges none is not asked. */
 export async function priceWithVat(app, t, plan) {
   if (!vatInPrice(plan)) return;
-  await app.tap(t('lineMore'), { nth: -1 });
+  if (!await app.has(t('standaloneInvoiceLineGross'))) await app.tap(t('lineMore'), { nth: -1 }); // an item of the stock has opened them already
   await app.set(t('standaloneInvoiceLineGross'), true, { nth: -1 });
 }
 
@@ -223,35 +224,6 @@ export const openInvoices = (app, t) => open(app, [t('uxNavSales')], t('featureI
 /** The name that the customer of the document [doc] has in the lists of the business of [plan]. */
 export const customerOf = (file, plan, doc) => personIn(file, plan.id, doc.Buyer)?.name ?? listedAs(file, doc.Buyer);
 
-/**
- * Writes the town and the country of [customer], the buyer of [doc], into their record: it decides the VAT of goods, and no invoice for them
- * goes out without it. Only of a business of the same town is it known: it lies where the one of [plan] does.
- */
-async function giveCountry({ book, t, file }, owner, plan, doc, customer) {
-  const [city, postalCode] = table(file, 'Workspaces').find((w) => w.ID === doc.Buyer)?.Area?.split(' · ') ?? [];
-  if (!postalCode) throw new Error('the scenario does not say in which country "' + doc.Buyer + '" is');
-  await book.once('setup/' + plan.id + '/country/' + doc.Buyer, {
-    look: async () => null, // the same country once more changes nothing
-    act: () => owner.step('writes down the country of "' + customer + '"', async (app) => {
-      await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
-      await app.idle();
-      await app.tap(customer);
-      await app.idle();
-      await app.tap(t('taskWizardEdit'));
-      await app.sleep(1000);
-      await app.fill(t('personalInfoPostalCode'), postalCode);
-      await app.fill(t('billingCustomerCity'), city);
-      // from there, and picked from the list: while the page gives its words to a screen reader, an empty field for a country
-      // loses the cursor when its list opens, so nothing can be typed into it
-      await app.press('Tab');
-      await app.tap(t(plan.country) + ' · ' + plan.country.slice(-2));
-      await app.tap(t('commonSave'));
-      await app.idle();
-      return { country: plan.country };
-    }),
-  });
-}
-
 /** Issues the invoice that [line] names to its customer; the number of the scenario stands in its text. */
 export async function invoice(context, { line, plan }) {
   const { book, t, file } = context;
@@ -260,7 +232,9 @@ export async function invoice(context, { line, plan }) {
   const owner = await ownerOf(context, plan);
   const listed = (app) => openInvoices(app, t);
   const known = numbersOf(context, plan), due = Math.round(Number(doc.EUR) * 100), goods = fromStock(file, { line, plan });
-  if (goods) await giveCountry(context, owner, plan, doc, customer);
+  const place = goods && table(file, 'Workspaces').find((w) => w.ID === doc.Buyer)?.Area?.split(' · ');
+  if (goods && !place?.[1]) throw new Error('the scenario does not say in which country "' + doc.Buyer + '" is');
+  if (goods) await giveCountry(context, owner, plan, { id: doc.Buyer, name: customer, city: place[0], postalCode: place[1] });
   await book.once(line.id, {
     first: true,
     look: () => owner.step('looks whether the invoice ' + doc.ID + ' is there', async (app) => {

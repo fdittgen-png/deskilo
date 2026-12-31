@@ -4,6 +4,7 @@
 // order is made from it, and the hours of a project are billed from its page. The amounts are those of the scenario, tax included.
 import { open } from '../walk/ways.mjs';
 import { doubtful, numbersOf } from './before.mjs';
+import { giveCountry } from './customers.mjs';
 import { invoiceTotal, sameTotal, totalIn, vatInPrice } from './prices.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
@@ -27,6 +28,15 @@ export function offerOf(file, line) {
   const pieces = Number(linked(file, line).find((row) => row.Action === 'Sales order')?.Qty) || 1;
   if (Math.abs(price * 100 / pieces - Math.round(price * 100 / pieces)) > 1e-6) throw new Error('a price of ' + price / pieces + ' has more than two decimals');
   return { text, quantity: String(pieces), price: (price / pieces).toFixed(2), unit: 'standaloneUnitPiece' };
+}
+
+/**
+ * The item of the stock that the quote of [line] offers, or undefined. The plan says under "fromStock" what stands behind the words; and the
+ * scenario has to take it out of the stock with the same link: what a supplier sends to the customer himself never lies in it.
+ */
+export function goodsOffered(file, line, plan) {
+  const { text } = offerOf(file, line), known = plan.outfit?.fromStock ?? {};
+  return Object.hasOwn(known, text) && linked(file, line).some((row) => row.Action === 'Stock' && row.Detail === 'Issue' && row.Party === known[text]) ? known[text] : undefined;
 }
 
 /** What an offer of offerOf comes to with VAT, in cents. */
@@ -61,17 +71,21 @@ async function madeBefore(app, t, title, line, cents, known) {
 
 /** Writes the quote of [line] to its customer and sends it; [asOwner] stands in for the owner's window in a test. */
 export async function sendQuote(context, { line, plan }, asOwner = ownerOf) {
-  const { book, t, file } = context, offer = offerOf(file, line);
+  const { book, t, file } = context, offer = offerOf(file, line), goods = goodsOffered(file, line, plan);
   const owner = await asOwner(context, plan);
+  // whoever fetches the goods at the counter takes them in the country of the shop; the app confirms no order of goods without one
+  if (goods) await giveCountry(context, owner, plan, { id: line.party, name: line.party });
   await book.once(line.id, {
     look: () => owner.step('looks whether the quote to "' + line.party + '" is there', (app) => madeBefore(app, t, 'quotesTitle', line, centsOf(offer), numbersOf(context, plan))),
     act: () => owner.step('offers "' + offer.text + '" to "' + line.party + '"', async (app) => {
       await open(app, [t('uxNavSales')], t('quotesTitle'));
       await app.tap(t('quotesNew'));
       await app.choose(t('invoicingColCustomer'), line.party);
+      if (goods && await app.reaches(t('handoverField'), { timeout: 3000 })) await app.choose(t('handoverField'), t('handoverModePickup')); // else the delivery asks for an address
+      if (goods) await app.choose(t('standaloneInvoiceLineGoods'), goods, { nth: -1 }); // first: the item brings its own name, unit and price
       await app.fill(t('standaloneInvoiceLineDescription'), offer.text, { nth: -1 });
       await app.fill(t('standaloneInvoiceLineQuantity'), offer.quantity, { nth: -1 });
-      await app.choose(t('standaloneInvoiceLineUnit'), t(offer.unit), { nth: -1 });
+      if (!goods) await app.choose(t('standaloneInvoiceLineUnit'), t(offer.unit), { nth: -1 });
       await app.fill(t('standaloneInvoiceLinePrice'), offer.price, { nth: -1 });
       await priceWithVat(app, t, plan);
       await app.tap(t('quoteSend'));
