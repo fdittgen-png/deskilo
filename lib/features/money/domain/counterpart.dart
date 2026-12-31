@@ -130,7 +130,10 @@ class CounterpartLine {
   final String? match;
 
   /// The line's amount before VAT: of a price with VAT the VAT leaves the amount, not the price of one.
-  int get netCents => purchaseLineAmounts(
+  int get netCents => netCentsOf(quantity);
+
+  /// What [quantity] of it comes to before VAT.
+  int netCentsOf(num quantity) => purchaseLineAmounts(
     quantity: orderQuantityOf(quantity),
     unitPriceCents: priceWithVat?.cents ?? unitPriceCents,
     percent: priceWithVat?.percent,

@@ -2646,6 +2646,32 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionRefusedStatus(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$server rechazó $count mensajes sobre el estado de cuentas. Pregunte el motivo a su operador y envíelos de nuevo.',
+      one:
+          '$server rechazó un mensaje sobre el estado de una cuenta. Pregunte el motivo a su operador y envíelo de nuevo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionRefusedStatusLate(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$server rechazó $count mensajes sobre el estado de cuentas y ya no se pueden enviar. Informe a su operador y márquelos después como resueltos.',
+      one:
+          '$server rechazó un mensaje sobre el estado de una cuenta y ya no se puede enviar. Informe a su operador y márquelo después como resuelto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionRejectedEInvoices(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2747,6 +2773,65 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionStoppedCard(String amount) {
+    return 'El pago con tarjeta de $amount no tiene respuesta y la venta aún no tiene recibo. Mire el terminal y anote lo que dice.';
+  }
+
+  @override
+  String attentionStoppedInvoice(String number, String amount) {
+    return 'No se sabe si la factura $number ($amount) se envió. Pregunte al cliente e indique si llegó.';
+  }
+
+  @override
+  String attentionStoppedNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count personas quizá no sepan qué cambió en una clase. Avíseles usted.',
+      one: '1 persona quizá no sepa qué cambió en una clase. Avísele usted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionStoppedOrder(String number) {
+    return 'No se sabe si el pedido $number se envió. Pregunte al proveedor e indique si llegó.';
+  }
+
+  @override
+  String attentionStoppedReminder(String number, String amount) {
+    return 'No se sabe si el recordatorio de la factura $number ($amount) se envió. Pregunte al cliente e indique si llegó.';
+  }
+
+  @override
+  String attentionStoppedSignature(String amount) {
+    return 'La venta de $amount no está firmada y aún no se puede terminar. Vuelva a registrar el pago en la caja.';
+  }
+
+  @override
+  String attentionStoppedSignatureLeft(String amount) {
+    return 'Una venta de $amount sin terminar sigue abierta en el servicio de firma. Se vuelve a intentar al cerrar una sesión de caja.';
+  }
+
+  @override
+  String attentionStoppedTransfer(String number) {
+    return 'El documento $number no llegó a la contabilidad y allí falta. Vuelva a transferirlo.';
+  }
+
+  @override
+  String attentionStoppedTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count documentos no llegaron a la contabilidad y allí faltan. Vuelva a transferirlos.',
+      one: '1 documento no llegó a la contabilidad y allí falta. Vuelva a transferirlo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionSummary(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2824,6 +2909,22 @@ class AppLocalizationsEs extends AppLocalizations {
           'No se han podido leer las plazas de clase pendientes de cobro',
       'accountingConnections': 'No se han podido leer las conexiones contables',
       'other': 'No se ha podido leer una parte de esta lista',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionUnreadStopped(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'cardPayments': 'No se pudieron leer los pagos con tarjeta sin respuesta',
+      'tillSignatures': 'No se pudieron leer las firmas de las ventas',
+      'invoiceMails':
+          'No se pudieron leer las facturas y los recordatorios enviados',
+      'orderMails': 'No se pudieron leer los pedidos enviados',
+      'classNotices': 'No se pudieron leer los avisos de las clases',
+      'accountingTransfers':
+          'No se pudieron leer las transferencias a la contabilidad',
+      'other': 'No se pudieron leer los mensajes a los servidores conectados',
     });
     return '$_temp0';
   }
@@ -57613,6 +57714,22 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un pago de esta factura espera su aprobación. Apruébelo o rechácelo primero; después podrá condonar el resto.';
 
   @override
+  String get refusedStatusesAgain => 'Enviar de nuevo';
+
+  @override
+  String get refusedStatusesLate =>
+      'El plazo en que el otro servidor acepta este mensaje ha terminado y ya no se puede enviar.';
+
+  @override
+  String get refusedStatusesNotSent =>
+      'El mensaje no se envió de nuevo. Inténtelo otra vez.';
+
+  @override
+  String refusedStatusesSent(String server) {
+    return 'El mismo mensaje sale de nuevo hacia $server en un minuto.';
+  }
+
+  @override
   String get regionalClock => 'Reloj';
 
   @override
@@ -67816,6 +67933,49 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsWorkspaceTitle => 'Valores de los ajustes';
+
+  @override
+  String get settledStatusesBefore =>
+      'Ya estaba resuelto. La primera nota se conserva.';
+
+  @override
+  String get settledStatusesDone => 'Anotado como resuelto.';
+
+  @override
+  String settledStatusesLine(String server, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mensajes',
+      one: 'un mensaje',
+    );
+    return '$server: $_temp0';
+  }
+
+  @override
+  String settledStatusesMeaning(String server) {
+    return 'Así queda anotado que usted informó al operador de $server por otra vía. Desde aquí no se envía nada, y la línea desaparece.';
+  }
+
+  @override
+  String get settledStatusesNotDone => 'No se anotó. Inténtelo de nuevo.';
+
+  @override
+  String get settledStatusesNote => 'Con quién y cómo';
+
+  @override
+  String get settledStatusesNoteHelp =>
+      'Por ejemplo: por teléfono con su operador. No escriba el nombre ni la dirección de la persona a la que pertenece la cuenta.';
+
+  @override
+  String get settledStatusesNoteMissing =>
+      'Escriba con quién y cómo se resolvió.';
+
+  @override
+  String get settledStatusesSettle => 'Resuelto con su operador';
+
+  @override
+  String get settledStatusesTitle => 'Resuelto con otros servidores';
 
   @override
   String get settlementAction => 'Agrupar en una factura';

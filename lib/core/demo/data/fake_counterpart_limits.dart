@@ -38,14 +38,26 @@ WeighedChange? weighDemoChange({
     for (final (why, from, to, times) in [
       (LimitReason.price, had.unitPriceCents, value.unitPriceCents, had.quantity),
       (LimitReason.quantity, had.quantity, value.quantity, had.unitPriceCents),
+      ..._withVat(had, value),
     ]) {
       final overPercent = over(from, to);
       if (overPercent || dear((to - from) * times)) {
-        return asks(why, line: value.description, from: from, to: to, overAmount: !overPercent);
+        final [was, now] = why == LimitReason.price ? [from.round(), to.round()] : [from, to];
+        return asks(why, line: value.description, from: was, to: now, overAmount: !overPercent);
       }
     }
   }
   return WeighedChange(limit: limit);
+}
+
+/// The price of a line that has the VAT in it, by itself as well: what the quantity first sent comes to before VAT at both prices
+/// and, where both have the VAT in them, with it. Nothing for two prices before VAT.
+Iterable<(LimitReason, num, num, num)> _withVat(CounterpartLine had, CounterpartLine value) sync* {
+  final (was, now) = (had.priceWithVat, value.priceWithVat);
+  if (was == null && now == null) return;
+  final pieces = had.quantity == 0 ? 1 : had.quantity;
+  yield (LimitReason.price, had.netCents / pieces, value.netCentsOf(had.quantity) / pieces, pieces);
+  if (was != null && now != null) yield (LimitReason.price, was.cents, now.cents, had.quantity);
 }
 
 /// What the lines of [terms] cost together, each rounded to the cent.

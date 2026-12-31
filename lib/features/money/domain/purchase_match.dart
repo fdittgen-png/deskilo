@@ -121,14 +121,17 @@ int expectedPayableCents({required int acceptedCents, int billedBeforeCents = 0}
 int lineNetCents({int? netCents, required int grossCents, int? taxCents}) => netCents ?? grossCents - (taxCents ?? 0);
 
 /// Whether a bill of [billedNetCents] matched against [expectedCents] is held: its difference is more than
-/// [tolerancePercent] of what was expected, or it is in another currency than the order and cannot be compared.
+/// [tolerancePercent] of what was expected and the [roundingCents] that rounding explains, or it is in another currency than
+/// the order and cannot be compared.
 bool varianceHeld({
   required int billedNetCents,
   required int expectedCents,
   required int tolerancePercent,
   bool sameCurrency = true,
+  int roundingCents = 0,
 }) =>
-    !sameCurrency || (billedNetCents - expectedCents).abs() * 100 > tolerancePercent * expectedCents;
+    !sameCurrency ||
+    (billedNetCents - expectedCents).abs() * 100 > tolerancePercent * expectedCents + 100 * roundingCents;
 
 /// The key a supplier invoice reference is compared by, per supplier and business: case and surrounding spaces aside;
 /// null for a blank reference, which is never compared (1152's purchase_documents_reference_unique, DKX09).

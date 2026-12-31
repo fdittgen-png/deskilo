@@ -113,5 +113,6 @@ Attention _stamped(Attention line, String sourceId) => line.source.isNotEmpty
         leaver: line.leaver,
         business: line.business,
         address: line.address,
+        number: line.number,
         done: line.done,
       );

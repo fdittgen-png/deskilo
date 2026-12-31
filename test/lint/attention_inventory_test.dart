@@ -66,6 +66,12 @@ final Map<String, _Row> _inventory = {
   ),
   'M11': _in('openClassPlaces'),
   'M12': _in('goodsProofs'),
+  // What stopped halfway outside DesKilo.
+  'M13': _in('cardPayments'),
+  'M14': _in('tillSignatures'),
+  'M15': _in('invoiceMails'),
+  'M16': _in('orderMails'),
+  'M17': _in('accountingTransfers'),
   // Stock.
   'S1': _in('stockLow'),
   'S2': _in('stockCounts'),
@@ -93,6 +99,8 @@ final Map<String, _Row> _inventory = {
   'P4': _in('events'),
   // The sessions nobody gives while the person who leads them is away.
   'P5': _in('openSessions'),
+  // A notice about a class that did not arrive.
+  'P6': _in('classNotices'),
   // Installation and assistant.
   'I1': _out(
     'while the schema is behind, the schema gate sends every route but the '
@@ -105,6 +113,8 @@ final Map<String, _Row> _inventory = {
   ),
   'I3': _in('assistantAccess'),
   'I4': _in('oldRecords'),
+  // A joined server that refused a message, for the operator.
+  'I5': _in('refusedStatuses'),
   // The member's own work in this business: the "Yours" section, last.
   'Y1': _in('placeOffers'),
   'Y2': _in('lostBookings'),

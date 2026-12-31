@@ -5381,6 +5381,7 @@ public,purchase_order_lines,table,19,rejected_quantity,numeric,true,0,,,false,,
 public,purchase_order_lines,table,20,seller_ships_on,date,false,,,,false,,"The day the linked seller says it ships this line. Told by the seller, never typed here."
 public,purchase_order_lines,table,21,replaced_quantity,numeric,true,0,,,false,,"How much of what was refused is sent again. It is open on the order until it arrives. Told by the linked supplier, or said by the buyer when the order is not linked."
 public,purchase_order_lines,table,22,variant_id,uuid,false,,,,false,public.item_variants.id,
+public,purchase_order_lines,table,23,price_gross,boolean,true,false,,,false,,Whether unit_price_cents has the VAT in it; without it the price is one before VAT.
 public,purchase_order_mail_settings,table,1,workspace_id,uuid,true,,,,true,public.workspaces.id,
 public,purchase_order_mail_settings,table,2,sender_email,text,true,,,,false,,
 public,purchase_order_mail_settings,table,3,sender_name,text,true,''::text,,,false,,

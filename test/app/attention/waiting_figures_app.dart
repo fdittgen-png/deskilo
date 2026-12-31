@@ -11,6 +11,7 @@ import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/workspace/data/supabase_waiting_figures.dart';
 import 'package:deskilo/features/workspace/domain/attention.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/stopped_outside.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -38,6 +39,9 @@ class Changing extends Notifier<String> {
   void to(String next) => state = next;
 }
 
+/// The sources that have a figure: every one the app's own writes touch, without what stopped outside, whose lines name each thing.
+final sourcesWithFigure = attentionWrites.keys.toSet().difference({for (final s in StoppedSource.values) s.name, 'refusedStatuses'});
+
 /// The open business.
 final openBusiness = NotifierProvider<Changing, String>(() => Changing('ws-1'));
 
@@ -55,7 +59,7 @@ ProviderContainer openWaiting(SupabaseClient client, {bool filmed = false, Set<S
     overrides: [
       attentionSourcesProvider.overrideWithValue([
         for (final s in app.read(attentionSourcesProvider))
-          if (attentionWrites.containsKey(s.id) && (sources?.contains(s.id) ?? true)) s,
+          if (sourcesWithFigure.contains(s.id) && (sources?.contains(s.id) ?? true)) s,
       ]),
       attentionTablesProvider.overrideWithValue(app.read(attentionTablesProvider)),
       attentionWritesProvider.overrideWithValue(app.read(attentionWritesProvider)),

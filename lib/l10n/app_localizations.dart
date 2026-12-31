@@ -3976,6 +3976,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Sign in again to 1 accounting connection} other{Sign in again to {count} accounting connections}}'**
   String attentionReconnectAccounting(int count);
 
+  /// Line of What needs you for the operator, and title on the server page: a joined server refused messages about the status of an account.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{server} refused a message about the status of an account. Ask its operator why, then send it again.} other{{server} refused {count} messages about the status of accounts. Ask its operator why, then send them again.}}'**
+  String attentionRefusedStatus(String server, int count);
+
+  /// Line of What needs you for the operator, and title on the server page: a joined server refused messages about the status of an account, and they can no longer be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{server} refused a message about the status of an account, and it can no longer be sent. Tell its operator, then mark it as settled.} other{{server} refused {count} messages about the status of accounts, and they can no longer be sent. Tell its operator, then mark them as settled.}}'**
+  String attentionRefusedStatusLate(String server, int count);
+
   /// What needs you: the line for e-invoices the platform rejected
   ///
   /// In en, this message translates to:
@@ -4042,6 +4054,60 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Share 1 reminder by hand} other{Share {count} reminders by hand}}'**
   String attentionShareReminders(int count);
 
+  /// Line of What needs you: a card payment at the till has had no answer for 15 minutes; the line opens the receipts of the till; amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Card payment of {amount} has no answer, so the sale has no receipt yet. Look at the terminal and record what it says.'**
+  String attentionStoppedCard(String amount);
+
+  /// Line of What needs you: nobody knows whether the e-mail with an invoice was sent; the line opens the invoice; number is the reference of the document, amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not known whether invoice {number} ({amount}) was sent. Ask the customer and say whether it arrived.'**
+  String attentionStoppedInvoice(String number, String amount);
+
+  /// Line of What needs you: a push notice about a coming class did not arrive or nobody knows; the line opens the list of the class.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person may not know what changed about a class. Tell them yourself.} other{{count} people may not know what changed about a class. Tell them yourself.}}'**
+  String attentionStoppedNotice(int count);
+
+  /// Line of What needs you: nobody knows whether the e-mail with a purchase order was sent; the line opens the order; number is the reference of the document.
+  ///
+  /// In en, this message translates to:
+  /// **'Not known whether purchase order {number} was sent. Ask the supplier and say whether it arrived.'**
+  String attentionStoppedOrder(String number);
+
+  /// Line of What needs you: nobody knows whether the e-mail with a payment reminder was sent; the line opens the invoice; number is the reference of the document, amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not known whether the reminder for invoice {number} ({amount}) was sent. Ask the customer and say whether it arrived.'**
+  String attentionStoppedReminder(String number, String amount);
+
+  /// Line of What needs you: the signing service gave no answer for a sale; the line opens the receipts of the till; amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The sale of {amount} is not signed, so it cannot be finished yet. Take the payment again at the till.'**
+  String attentionStoppedSignature(String amount);
+
+  /// Line of What needs you: a transaction at the signing service is still open after a till session was closed; the line opens the cash drawer; amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'A sale of {amount} that was not finished is still open at the signing service. It is tried again when a till session is closed.'**
+  String attentionStoppedSignatureLeft(String amount);
+
+  /// Line of What needs you: the accounting program refused one document; the line opens the accounting page; number is the reference of the document.
+  ///
+  /// In en, this message translates to:
+  /// **'Document {number} did not reach the accounting, so the books there are incomplete. Deliver it again.'**
+  String attentionStoppedTransfer(String number);
+
+  /// Line of What needs you: the accounting program refused documents; the line opens the accounting page.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document did not reach the accounting, so the books there are incomplete. Deliver it again.} other{{count} documents did not reach the accounting, so the books there are incomplete. Deliver them again.}}'**
+  String attentionStoppedTransfers(int count);
+
   /// What needs you: the line above the list, how many lines of work wait for the person
   ///
   /// In en, this message translates to:
@@ -4077,6 +4143,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{part, select, linkedInvoices{The invoices of linked businesses could not be read} purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} openClassPlaces{The class places still open could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
   String attentionUnreadMoney(String part);
+
+  /// Line of What needs you: which part of the work that stopped outside DesKilo could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, cardPayments{The card payments without an answer could not be read} tillSignatures{The signatures of the sales could not be read} invoiceMails{The sent invoices and reminders could not be read} orderMails{The sent purchase orders could not be read} classNotices{The notices of the classes could not be read} accountingTransfers{The transfers to the accounting could not be read} other{The messages to joined servers could not be read}}'**
+  String attentionUnreadStopped(String part);
 
   /// What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id
   ///
@@ -86653,6 +86725,30 @@ abstract class AppLocalizations {
   /// **'A payment of this invoice waits for approval. Approve or refuse it first, then you can give up the rest.'**
   String get refusalWriteoffPaymentWaits;
 
+  /// Button for the operator: sends the refused message to the joined server again, the same one.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get refusedStatusesAgain;
+
+  /// Said to the operator where a refused message is past the time in which the other server accepts it.
+  ///
+  /// In en, this message translates to:
+  /// **'The time in which the other server accepts this message is over, so it can no longer be sent.'**
+  String get refusedStatusesLate;
+
+  /// Said when sending a refused message again did not work.
+  ///
+  /// In en, this message translates to:
+  /// **'The message was not sent again. Try once more.'**
+  String get refusedStatusesNotSent;
+
+  /// Notice after the operator sent a refused message again.
+  ///
+  /// In en, this message translates to:
+  /// **'The same message goes to {server} again within a minute.'**
+  String refusedStatusesSent(String server);
+
   /// #711 - globalization
   ///
   /// In en, this message translates to:
@@ -102255,6 +102351,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings values'**
   String get settingsWorkspaceTitle;
+
+  /// Notice where another operator had settled the messages already.
+  ///
+  /// In en, this message translates to:
+  /// **'This was settled before. The first note stays.'**
+  String get settledStatusesBefore;
+
+  /// Notice after the operator recorded refused messages as settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded as settled.'**
+  String get settledStatusesDone;
+
+  /// Title of one entry in the list of settled messages: the server and how many messages.
+  ///
+  /// In en, this message translates to:
+  /// **'{server}: {count, plural, one{one message} other{{count} messages}}'**
+  String settledStatusesLine(String server, int count);
+
+  /// First text of the form that records refused messages as settled: what it means.
+  ///
+  /// In en, this message translates to:
+  /// **'This records that you told the operator of {server} in another way. Nothing is sent from here, and the line goes.'**
+  String settledStatusesMeaning(String server);
+
+  /// Said when recording refused messages as settled did not work.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not recorded. Try once more.'**
+  String get settledStatusesNotDone;
+
+  /// Label of the required note: with whom at the other server it was settled, and how.
+  ///
+  /// In en, this message translates to:
+  /// **'With whom and how'**
+  String get settledStatusesNote;
+
+  /// Help under the note.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: by telephone with its operator. Do not write the name or the address of the person the account belongs to.'**
+  String get settledStatusesNoteHelp;
+
+  /// Said where the note is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write with whom and how it was settled.'**
+  String get settledStatusesNoteMissing;
+
+  /// Button for the operator, title and button of the form: the refused messages were settled with the operator of the other server in another way; nothing is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled with its operator'**
+  String get settledStatusesSettle;
+
+  /// Heading of the short list of refused messages that operators settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled with other servers'**
+  String get settledStatusesTitle;
 
   /// Shown as a text in invoices screen (money), and 2 other places.
   ///
