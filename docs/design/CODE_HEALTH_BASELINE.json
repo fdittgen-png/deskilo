@@ -340,8 +340,6 @@
 
       "lib/features/workspace/presentation/screens/nfc_config_screen.dart": 1,
 
-      "lib/features/workspace/presentation/screens/onboarding_screen.dart": 1,
-
       "lib/features/workspace/presentation/screens/payment_methods_screen.dart": 1,
 
       "lib/features/workspace/presentation/screens/roles_screen.dart": 1,

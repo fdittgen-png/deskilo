@@ -256,7 +256,7 @@ class CreationDraft {
     if (savedAt == null || intent == null) return null;
     if (now.toUtc().difference(savedAt.toUtc()) > lifetime) return null;
     // a word of a later version settles nothing here
-    final failure = CreationFailure.values.asNameMap()['${json['failure']}'] ?? CreationFailure.open;
+    final failure = CreationFailure.values.asNameMap()[JsonReader.orEmpty(json).textOrAbsent('failure')] ?? CreationFailure.open;
     return CreationDraft(userId: userId, savedAt: savedAt, intent: intent, failure: failure);
   }
 }
@@ -327,7 +327,6 @@ class CreationDrafts {
     try {
       return await send();
     } on Object catch (e, st) {
-      // trace-exempt: rethrown with its stack; runGuarded traces it.
       final failure = creationFailureOf(e, earlier: earlier);
       if (failure != CreationFailure.open) await _keep(intent, failure);
       Error.throwWithStackTrace(e, st);

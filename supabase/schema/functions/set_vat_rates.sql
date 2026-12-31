@@ -23,7 +23,7 @@ begin
     raise exception 'not the owner of this workspace' using errcode = 'DKN01';
   end if;
   if p_rates is null or jsonb_typeof(p_rates) <> 'array' then
-    raise exception 'rates must be an array';
+    raise exception 'rates must be an array' using errcode = 'DKN02', detail = 'rates';
   end if;
   for v_rate in select * from jsonb_array_elements(p_rates) loop
     if coalesce((v_rate->>'is_default')::boolean, false) then
@@ -36,7 +36,7 @@ begin
     perform public.require_feature(p_workspace_id, 'vatManagement');
   end if;
   if jsonb_array_length(p_rates) > 0 and v_defaults <> 1 then
-    raise exception 'exactly one rate must be the default';
+    raise exception 'exactly one rate must be the default' using errcode = 'DKN02', detail = 'default_rate';
   end if;
 
   select coalesce(array_agg((e ->> 'id')::uuid), '{}') into v_named
@@ -62,8 +62,8 @@ begin
                       where i.workspace_id = p_workspace_id
                         and i.issued_at >= v_old.valid_from
                         and (v_old.valid_to is null or i.issued_at < v_old.valid_to)) then
-        raise exception 'vat_rate_versioned: % is on issued invoices; change it by law from a date', v_old.label
-          using errcode = 'DKV01';
+        raise exception using errcode = 'DKV01',
+          message = format('vat_rate_versioned: %s is on issued invoices; change it by law from a date', v_old.label);
       end if;
       update public.vat_rates
          set label = v_rate->>'label',

@@ -5,7 +5,7 @@
 -- category it had is the row it was, so what holds it stays taxed; a rate that ended stays as it ended; and one rate is the
 -- default, whatever else has its name and its percentage. Rolled back.
 begin;
-select plan(26);
+select plan(29);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004658' || lpad(n::text, 4, '0'))::uuid;
@@ -144,6 +144,10 @@ do $$ begin perform pg_temp.save(1, jsonb_build_array(pg_temp.sent('Standard', 2
 select is((select string_agg(label || ' ' || category || case when is_default then '*' else '' end, ', ' order by label desc, category, is_default desc)
              from public.vat_rates where workspace_id = pg_temp.u(101) and active and valid_to is null), 'Standard S*, Standard S, Reduced E',
           'another category is another rate, and two of one list stay two');
+
+select is(pg_temp.save(1, jsonb_build_array(pg_temp.sent('Standard', 20))), 'ERR DKN02', 'a list without a default is refused by its code');
+select is(pg_temp.save(1, '{}'), 'ERR DKN02', 'and so is what is no list');
+select is((select count(*) from public.vat_rates where workspace_id = pg_temp.u(101) and active and valid_to is null), 3::bigint, 'which changes nothing');
 
 select is(pg_temp.save(2, '[{"label": "Zero", "percent": 0, "is_default": true}]'), 'ERR DKN01',
           'a member without the billing right changes no rate');

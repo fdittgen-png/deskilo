@@ -13,6 +13,7 @@
 --     points at it is right. A rate that ended is history: going back to its percentage makes a new row.
 --   * While a business is made, a rate of its template that was not sent stays in use, because the copied services and
 --     packages hold it. Only the default is the one that was sent.
+--   * A list of rates that is none, or names no default or two, is refused with DKN02 and what is wrong in the detail.
 
 -- ── the answers ──
 create or replace function public.setup_over_template(p_setup jsonb, p_brought public.workspace_setup_journeys, p_vat_asked boolean)
@@ -82,13 +83,13 @@ begin
         v_setup -> 'answer_sources', v_setup -> 'level_sources',
         (select coalesce(array_agg(q), '{}') from jsonb_array_elements_text(coalesce(v_setup -> 'undecided', '[]'::jsonb)) q),
         (v_setup ->> 'catalogue_version')::int);$n$);
-  if v_def is null then raise exception 'create_business_v1 is not the function this was written for'; end if;
+  if v_def is null then raise exception 'create_business_v1 is not the function this was written for' using errcode = 'P0001'; end if;
   execute v_def;
 end;
 $do$;
 
 -- ── the rates ──
--- restates 0407: 39 of 131 lines change
+-- restates 0407: 43 of 131 lines change
 create or replace function public.set_vat_rates(p_workspace_id uuid, p_rates jsonb)
 returns void
 language plpgsql
@@ -112,7 +113,7 @@ begin
     raise exception 'not the owner of this workspace' using errcode = 'DKN01';
   end if;
   if p_rates is null or jsonb_typeof(p_rates) <> 'array' then
-    raise exception 'rates must be an array';
+    raise exception 'rates must be an array' using errcode = 'DKN02', detail = 'rates';
   end if;
   for v_rate in select * from jsonb_array_elements(p_rates) loop
     if coalesce((v_rate->>'is_default')::boolean, false) then
@@ -125,7 +126,7 @@ begin
     perform public.require_feature(p_workspace_id, 'vatManagement');
   end if;
   if jsonb_array_length(p_rates) > 0 and v_defaults <> 1 then
-    raise exception 'exactly one rate must be the default';
+    raise exception 'exactly one rate must be the default' using errcode = 'DKN02', detail = 'default_rate';
   end if;
 
   select coalesce(array_agg((e ->> 'id')::uuid), '{}') into v_named
@@ -151,8 +152,8 @@ begin
                       where i.workspace_id = p_workspace_id
                         and i.issued_at >= v_old.valid_from
                         and (v_old.valid_to is null or i.issued_at < v_old.valid_to)) then
-        raise exception 'vat_rate_versioned: % is on issued invoices; change it by law from a date', v_old.label
-          using errcode = 'DKV01';
+        raise exception using errcode = 'DKV01',
+          message = format('vat_rate_versioned: %s is on issued invoices; change it by law from a date', v_old.label);
       end if;
       update public.vat_rates
          set label = v_rate->>'label',
@@ -220,5 +221,7 @@ begin
   update public.vat_rates set is_default = true where id = v_default and workspace_id = p_workspace_id;
 end;
 $$;
+revoke execute on function public.set_vat_rates(uuid, jsonb) from public, anon;
+grant execute on function public.set_vat_rates(uuid, jsonb) to authenticated;
 
 select public.set_deskilo_schema_version(1570);

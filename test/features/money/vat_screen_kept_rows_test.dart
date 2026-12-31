@@ -131,9 +131,13 @@ Future<void> _save(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _addStandard(WidgetTester tester) async {
-  await tester.tap(find.byKey(const ValueKey('vat-add-rate')));
+Future<void> _tap(WidgetTester tester, String key) async {
+  await tester.tap(find.byKey(ValueKey(key)));
   await tester.pumpAndSettle();
+}
+
+Future<void> _addStandard(WidgetTester tester) async {
+  await _tap(tester, 'vat-add-rate');
   await tester.enterText(
     find.byKey(const ValueKey('vat-rate-label-0')),
     'Standard',
@@ -192,21 +196,17 @@ void main() {
       'each is the row it was, and one is the default', (tester) async {
     final money = _Money();
     await _open(tester, money);
-    final seed = find.byKey(const ValueKey('vat-seed'));
-    await tester.tap(seed);
-    await tester.pumpAndSettle();
+    await _tap(tester, 'vat-seed');
     await _save(tester);
     final before = {for (final r in money.inUse) r.id: (r.label, r.isDefault)};
     expect(before.length, greaterThan(1));
 
     for (final _ in before.keys) {
-      await tester.tap(find.byKey(const ValueKey('vat-rate-remove-0')));
-      await tester.pumpAndSettle();
+      await _tap(tester, 'vat-rate-remove-0');
     }
     await _save(tester);
     expect(money.inUse, isEmpty);
-    await tester.tap(seed);
-    await tester.pumpAndSettle();
+    await _tap(tester, 'vat-seed');
     await _save(tester);
 
     expect({for (final r in money.inUse) r.id: (r.label, r.isDefault)}, before);

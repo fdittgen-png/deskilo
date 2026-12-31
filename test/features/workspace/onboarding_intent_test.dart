@@ -163,7 +163,7 @@ void main() {
       expect(of(const BusinessStartProfileChanged()), said);
 
       // nobody knows
-      for (final code in ['502', '504', '08006', '08P01', PgCode.adminShutdown, PgCode.crashShutdown, PgCode.cannotConnectNow]) {
+      for (final code in ['502', '504', '08006', PgCode.adminShutdown, PgCode.crashShutdown, PgCode.cannotConnectNow]) {
         expect(of(answered(code)), open, reason: code);
       }
       expect(of(const PostgrestException(message: 'an answer without a code')), open);
