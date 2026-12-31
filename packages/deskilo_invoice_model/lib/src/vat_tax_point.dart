@@ -112,7 +112,7 @@ List<VatTaxPointAmount> _taxPointPartsOf(
   if (invoice.isVoided || invoice.kind == InvoiceKind.settlement) {
     return const [];
   }
-  final declared = _depositBasis(invoice, basis, reference: reference) ?? frozenTaxPointBasis(invoice, basis, reference: reference);
+  final declared = declaredBasisOf(invoice, basis, reference: reference);
   final gross = <_Group, int>{};
   final net = <_Group, int>{};
   for (final line in invoice.lines) {
@@ -157,6 +157,10 @@ List<VatTaxPointAmount> _taxPointPartsOf(
     ..._slices(invoice, portions, gross, net, goods: goods, returnCountry: basis.returnCountry),
   ];
 }
+
+/// The basis [invoice] is dated by in the return of a business on [basis]: that of a deposit, else what the invoice froze.
+VatTaxPointBasis declaredBasisOf(Invoice invoice, VatTaxPointBasis basis, {required TaxReferenceSet reference}) =>
+    _depositBasis(invoice, basis, reference: reference) ?? frozenTaxPointBasis(invoice, basis, reference: reference);
 
 /// #2357 — the basis [invoice] declares on: [basis], unless the invoice
 /// froze the other side of it when it was issued (`vat_exigibility` in
@@ -370,7 +374,6 @@ List<VatTaxPointAmount> _slices(
 /// A match still awaiting validation pays nothing yet — the exports make
 /// the same exclusion — and the instalments never count for more than
 /// the confirmed aggregate.
-@visibleForTesting
 List<TaxPointPayment> paymentsOf(
   InvoiceMatch? match,
   List<TaxPointPayment> recorded,

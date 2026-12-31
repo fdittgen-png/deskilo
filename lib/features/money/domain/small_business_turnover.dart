@@ -26,6 +26,10 @@ typedef SoldDocument = ({DateTime at, DateTime day, bool till, String kind, Stri
 /// A document that could not be counted, with the amount it holds in its own currency.
 typedef NotCountedDocument = ({String number, String currency, int amountMinor});
 
+/// What a year leaves out where an invoice counts when it is paid: the net still open at its end with the number of
+/// invoices, and those that are paid while nobody recorded on which day.
+typedef OpenInvoices = ({int unpaidMinor, int unpaidCount, List<NotCountedDocument> undated});
+
 /// One limit with what was sold against it.
 class SmallBusinessLimit {
   const SmallBusinessLimit({
@@ -84,6 +88,10 @@ class SmallBusinessTurnover {
     required this.limits,
     this.unsaidMinor = 0,
     this.notCounted = const [],
+    this.undated = const [],
+    this.countedOn = CountedOn.issued,
+    this.unpaidMinor = 0,
+    this.unpaidCount = 0,
     this.tillCounted = true,
   });
 
@@ -94,6 +102,37 @@ class SmallBusinessTurnover {
   /// The part of the services whose invoices do not say what they sold.
   final int unsaidMinor;
   final List<NotCountedDocument> notCounted;
+
+  /// The invoices that are paid while nobody recorded on which day, each with the amount that is therefore not counted.
+  final List<NotCountedDocument> undated;
+
+  /// Which day an invoice counts on here.
+  final CountedOn countedOn;
+
+  /// What is invoiced and not yet paid, net, where an invoice counts when it is paid; below zero where more is to be given back.
+  final int unpaidMinor;
+
+  /// How many invoices [unpaidMinor] is made of.
+  final int unpaidCount;
+
+  /// This turnover where money received counts, by the rule [countedOn], with what it therefore leaves out.
+  SmallBusinessTurnover countedWhenPaid(OpenInvoices open, CountedOn countedOn) => SmallBusinessTurnover(
+    year: year,
+    turnoverMinor: turnoverMinor,
+    limits: limits,
+    unsaidMinor: unsaidMinor,
+    notCounted: notCounted,
+    tillCounted: tillCounted,
+    countedOn: countedOn,
+    unpaidMinor: open.unpaidMinor,
+    unpaidCount: open.unpaidCount,
+    undated: open.undated,
+  );
+
+  /// Whether what is not yet paid would bring the turnover near a limit it is not near without it: the smaller number then
+  /// needs its explanation.
+  bool get unpaidMatters =>
+      unpaidMinor > 0 && limits.any((l) => !l.ends && !l.isNear && l.measuredMinor + unpaidMinor >= l.limitMinor * _nearShare);
 
   /// False where the server does not count the till yet, so its sales are missing here.
   final bool tillCounted;
@@ -115,11 +154,7 @@ List<SoldDocument> soldByInvoice(Iterable<Invoice> invoices, DateTime Function(D
 ];
 
 SoldDocument _soldOn(Invoice i, DateTime day) {
-  // a credit note without its tax totals counts what it gives back
-  final net = i.vatTotals.isEmpty && i.totalCents < 0 ? i.totalCents : i.netCents;
-  final kinds = [for (final l in i.lines) (goods: _soldGoods(l), net: l.authoritativeNetCents)];
-  int sum({required bool goods}) => kinds.where((k) => k.goods == goods).fold(0, (a, k) => a + k.net);
-  final goods = kinds.isNotEmpty && kinds.every((k) => k.goods ?? false) ? net : sum(goods: true);
+  final sold = soldSplitOf(i);
   return (
     at: i.issuedAt,
     day: day,
@@ -127,9 +162,32 @@ SoldDocument _soldOn(Invoice i, DateTime day) {
     kind: 'invoice',
     number: i.number,
     currency: i.currency,
+    goods: sold.goods,
+    services: sold.services,
+    unsaid: sold.unsaid,
+  );
+}
+
+/// What was sold, net: goods, services, and the part of the services whose lines do not say what they sold.
+typedef SoldAmounts = ({int goods, int services, int unsaid});
+
+/// The net of [i] as the limit takes it.
+SoldAmounts soldSplitOf(Invoice i) {
+  // a credit note without its tax totals counts what it gives back
+  final net = i.vatTotals.isEmpty && i.totalCents < 0 ? i.totalCents : i.netCents;
+  return soldSplitOfLines(i.lines, net: net);
+}
+
+/// The net of [lines] by what they sold; [net] is what the document says they come to, else their sum.
+SoldAmounts soldSplitOfLines(List<InvoiceLine> lines, {int? net}) {
+  final kinds = [for (final l in lines) (goods: _soldGoods(l), net: l.authoritativeNetCents)];
+  final whole = net ?? kinds.fold<int>(0, (a, k) => a + k.net);
+  int sum({required bool goods}) => kinds.where((k) => k.goods == goods).fold(0, (a, k) => a + k.net);
+  final goods = kinds.isNotEmpty && kinds.every((k) => k.goods ?? false) ? whole : sum(goods: true);
+  return (
     goods: goods,
-    services: net - goods,
-    unsaid: kinds.isEmpty || kinds.any((k) => k.goods == null) ? net - goods - sum(goods: false) : 0,
+    services: whole - goods,
+    unsaid: kinds.isEmpty || kinds.any((k) => k.goods == null) ? whole - goods - sum(goods: false) : 0,
   );
 }
 

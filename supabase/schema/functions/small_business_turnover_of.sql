@@ -11,8 +11,14 @@ AS $function$
            -- the limits of a year are those in force at its end, and of the running year those of today
            least(make_date(p_year, 12, 31), (public.business_now(p_workspace_id) at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date) as on_day
       from public.workspaces w where w.id = p_workspace_id
+  ), rule as materialized (
+    select public.small_business_day_rule(ws.country, ws.on_day) as counts_on from ws
   ), sold as materialized (
-    select s.*, row_number() over (order by s.sold_at, s.kind collate "C", s.number collate "C") as n from public.small_business_sold(p_workspace_id, p_year) s
+    select s.*, row_number() over (order by s.sold_at, s.kind collate "C", s.number collate "C") as n
+      from rule cross join lateral (
+        select i.*, 'sold' as state from public.small_business_sold(p_workspace_id, p_year) i where rule.counts_on = 'issued'
+        union all
+        select p.* from public.small_business_sold_when_paid(p_workspace_id, p_year, rule.counts_on) p where rule.counts_on <> 'issued') s
   ), run as materialized (
     select s.day, sum(s.goods + s.services) over w as everything, sum(s.services) over w as services, bool_or(s.goods > 0) over w as with_goods,
            sum(case when s.kind = 'invoice' then s.goods + s.services else 0 end) over w as inv_everything,
@@ -56,8 +62,12 @@ AS $function$
                     from run r) p
                where sums.with_goods or not l.for_goods),
     'not_counted', (select coalesce(jsonb_agg(jsonb_build_object('kind', s.kind, 'number', s.number, 'day', s.day, 'currency', s.currency,
-                              'amount_minor', case when s.counted then s.unread else s.foreign_minor end,
-                              'reason', case when s.counted then 'kind' else 'currency' end) order by s.n), '[]'::jsonb)
-                      from sold s where not s.counted or s.unread <> 0))
-    from ws cross join sums;
+                              'amount_minor', case when s.counted or s.state = 'undated' then s.unread else s.foreign_minor end,
+                              'reason', case when s.state = 'undated' then 'payment_day' when s.counted then 'kind' else 'currency' end) order by s.n), '[]'::jsonb)
+                      from sold s where s.state = 'undated' or (s.state = 'sold' and (not s.counted or s.unread <> 0))))
+    -- where the day of issue counts, the answer is the one it always was
+    || case when rule.counts_on = 'issued' then '{}'::jsonb
+            else (select jsonb_build_object('counts_on', rule.counts_on, 'unpaid_minor', coalesce(sum(s.goods + s.services), 0), 'unpaid_count', count(*))
+                    from sold s where s.state = 'unpaid') end
+    from ws cross join rule cross join sums;
 $function$

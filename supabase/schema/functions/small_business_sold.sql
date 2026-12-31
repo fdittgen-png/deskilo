@@ -13,22 +13,12 @@ AS $function$
       from public.workspaces w where w.id = p_workspace_id
   )
   select i.issued_at, (i.issued_at at time zone ws.tz)::date, 'invoice', i.number, upper(coalesce(i.currency, ws.currency)), c.counted,
-         g.goods, n.net - g.goods, case when l.any_unsaid then n.net - g.goods - l.said else 0 end, 0::bigint, i.total_cents::bigint
+         n.goods, n.net - n.goods, n.unsaid, 0::bigint, i.total_cents::bigint
     from ws
     join public.invoices i on i.workspace_id = ws.id and i.voided_at is null and i.kind <> 'settlement'
      and i.issued_at >= ws.since and i.issued_at < ws.until
     cross join lateral (select upper(coalesce(i.currency, ws.currency)) = ws.currency as counted) c
-    -- an invoice without its tax totals counts its charges, as the app did; a credit note without them what it gives back
-    cross join lateral (select coalesce(public.kpi_invoice_net(i.vat_totals), case when i.total_cents < 0 then i.total_cents
-             else (select coalesce(sum((e ->> 'amount_cents')::numeric::bigint) filter (where (e ->> 'amount_cents')::numeric > 0), 0)
-                     from jsonb_array_elements(case when jsonb_typeof(i.lines) = 'array' then i.lines else '[]'::jsonb end) e) end)::bigint as net) n
-    cross join lateral (
-      select coalesce(sum(x.net) filter (where x.sold = 'goods'), 0)::bigint as goods, coalesce(sum(x.net) filter (where x.sold = 'service'), 0)::bigint as said,
-             coalesce(bool_and(x.sold = 'goods'), false) as all_goods, coalesce(bool_or(coalesce(x.sold, 'general') not in ('goods', 'service')), true) as any_unsaid
-        from (select coalesce(public.sold_line_kind(e), 'general') as sold, public.invoice_line_net_cents(e) as net
-                from jsonb_array_elements(case when jsonb_typeof(i.lines) = 'array' then i.lines else '[]'::jsonb end) e) x) l
-    -- the total of the invoice stands: where every line is goods, a cent of rounding does not become a service
-    cross join lateral (select case when l.all_goods then n.net else l.goods end as goods) g
+    cross join lateral public.small_business_split(i.lines, i.vat_totals, i.total_cents) n
   union all
   select t.sold_at, (t.sold_at at time zone ws.tz)::date, t.kind, t.number, t.currency, t.currency = ws.currency,
          t.goods, t.services, 0::bigint, t.unsaid, t.total_minor
