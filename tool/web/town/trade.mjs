@@ -8,6 +8,7 @@ import { personIn } from './people.mjs';
 import { invoiceTotal, ownWords, sameTotal, vatInPrice } from './prices.mjs';
 import { table } from './reader.mjs';
 import { giveCountry } from './customers.mjs';
+import { MAIN } from './shelves.mjs';
 import { ownerOf } from './standing.mjs';
 import { Doubt } from './stops.mjs';
 
@@ -132,10 +133,10 @@ export async function order(context, { line, plan, all }, asOwner = ownerOf) {
 }
 
 /** Records that the goods of [line] arrived, on the page of their order. */
-export async function receive(context, { line, plan, all }) {
+export async function receive(context, { line, plan, all }, asOwner = ownerOf) {
   const { book, t } = context;
   const { number } = book.of(orderOf(all, line).id).gave;
-  const owner = await ownerOf(context, plan);
+  const owner = await asOwner(context, plan);
   await book.once(line.id, {
     look: () => owner.step('looks whether the goods of ' + number + ' are here', async (app) => {
       await openOrder(app, t, number);
@@ -145,6 +146,8 @@ export async function receive(context, { line, plan, all }) {
     act: () => owner.step('records the delivery of ' + number, async (app) => {
       await openOrder(app, t, number);
       await app.tap(t('purchaseOrderReceive'));
+      // with several places the app proposes none; goods in words go to no place, so the sheet does not ask
+      if (plan.outfit?.shelves && await app.reaches(t('stockPutAwayWholePlace'), { timeout: 3000 })) await app.choose(t('stockPutAwayWholePlace'), MAIN);
       await app.tap(t('purchaseOrderReceiveSubmit'));
       await app.see(t('bankOutRecordBill'));
       return { number };

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { wayOf } from './acts.mjs';
 import { needsOf } from './needs.mjs';
 import { invoiceOrder, orderBilledBy } from './orderbills.mjs';
-import { invoice } from './trade.mjs';
+import { invoice, receive } from './trade.mjs';
 
 /** A shop sells a lamp by quote and order, and an office hours up to a cap. */
 const file = {
@@ -67,4 +67,23 @@ test('an order that a stopped run invoiced is found and not invoiced again, and 
 
 test('an invoice over another amount than the scenario ends the run', async () => {
   await assert.rejects(bill({ invoiced: false, cents: 7800 }), /says 78 with VAT, the scenario 65/);
+});
+
+/** What is chosen when goods arrive at a business with [shelves], where the sheet [asks] for a place or, for goods in words, does not. */
+async function arrive(shelves, asks = true) {
+  const chosen = [];
+  const app = {
+    tap: async () => {}, words: async () => [], idle: async () => {}, sleep: async () => {}, see: async () => {}, has: async () => true, press: async () => {},
+    reaches: async () => asks, choose: async (field, what) => { chosen.push(field + ' ' + what); },
+  };
+  const book = { of: () => ({ gave: { number: 'PO-2031-0001' } }), once: (_, { act }) => act() };
+  const arrived = { ...line('F1'), kind: 'Stock', detail: 'Receipt' };
+  await receive({ book, t: (key) => key }, { line: arrived, plan: { id: 'BA', outfit: { shelves } }, all: [{ id: 'E9', kind: 'PO', link: 'L1' }] }, async () => ({ step: (_, act) => act(app) }));
+  return chosen;
+}
+
+test('goods arrive in the main store of a business that has several places', async () => {
+  assert.deepEqual(await arrive({ kiosk: 'Kiosk' }), ['stockPutAwayWholePlace MAIN']);
+  assert.deepEqual(await arrive({ kiosk: 'Kiosk' }, false), [], 'a meal in words goes to no place');
+  assert.deepEqual(await arrive(undefined), [], 'the only place is chosen by the app');
 });

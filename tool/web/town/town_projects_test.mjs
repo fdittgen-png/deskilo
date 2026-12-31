@@ -138,6 +138,18 @@ test('the hours are planned, the phase begins with its day, and its customer acc
   assert.ok(taps.indexOf('projectMilestoneAchieve') < taps.indexOf('projectMilestoneAccept'));
 });
 
+test('hours that were recorded after the page was read for another sum are read anew before a sum differs', async () => {
+  const early = line('S1', 'Time summary', 'Barn01-01 · walls', { qty: 3 }), sheet = line('X1', 'Timesheet', 'Approved minutes', { date: '2031-01-31', qty: 180, link: 'AT01' });
+  const rows = ['group: projectsKindTime · T1 Brief 6 Jan 2031 · 30 min · Ada Low To invoice', 'group: projectsKindTime · T2 Walls 6 Jan 2031 · 2 h 30 min · Ada Low To invoice'];
+  for (const [compare, one] of [[compareSum, early], [compareSheet, sheet]]) {
+    const { context, ways, work, book } = barn({ work: rows.slice(1) });
+    await assert.rejects(compare(context, { line: one, plan }, ways), (e) => stopIn(e) instanceof Difference);
+    work.push(rows[0]);
+    await compare(context, { line: one, plan }, ways);
+    assert.deepEqual(book.of(one.id).gave, { compared: { minutes: 180 } });
+  }
+});
+
 test('a sum has each of its entries on the page once; a missing one is a difference', async () => {
   const rows = ['group: projectsKindTime · T1 Brief 6 Jan 2031 · 30 min · Ada Low To invoice', 'group: projectsKindTime · T2 Walls 6 Jan 2031 · 2 h 30 min · Ada Low To invoice'];
   const sum = line('S1', 'Time summary', 'Barn01-01 · walls', { qty: 3 }), sheet = line('X1', 'Timesheet', 'Approved minutes', { date: '2031-01-31', qty: 180, link: 'AT01' });

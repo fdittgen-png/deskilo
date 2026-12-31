@@ -264,16 +264,31 @@ async function timesOf(context, owner, plan, name) {
   return kept.get(key);
 }
 
+/**
+ * Whether [holds] says yes to the hours of the project called [name]. Hours may have been recorded since the page was read for another sum, so
+ * what does not hold is read once more from the page before anybody calls it a difference.
+ */
+async function holdsOn(context, owner, plan, name, holds) {
+  const kept = context.times?.has(plan.id + '/' + name);
+  if (holds(await timesOf(context, owner, plan, name))) return true;
+  context.times.delete(plan.id + '/' + name);
+  return kept ? holds(await timesOf(context, owner, plan, name)) : false;
+}
+
 /** Compares the sum of [line] with its entries on the page of the project: each stands there once, on its day, with its person. */
 export async function compareSum(context, { line, plan }, { asOwner = ownerOf } = {}) {
   const { book, file } = context, owner = await asOwner(context, plan);
   await book.once(line.id, {
     look: async () => null, // it only reads
     act: async () => {
-      const times = await timesOf(context, owner, plan, projectSummed(file, plan, line).name), who = nameOn(file, plan, line);
-      const found = summedBy(file, line).map(({ Entry }) => times.filter((one) => one.label.startsWith(Entry + ' ') && one.day === line.date && one.rest.includes(who)));
-      const minutes = found.flat().reduce((sum, one) => sum + one.minutes, 0), due = Number(line.qty) * 60;
-      if (found.some((rows) => rows.length !== 1) || minutes !== due) {
+      const who = nameOn(file, plan, line), due = Number(line.qty) * 60;
+      let found, minutes;
+      const holds = await holdsOn(context, owner, plan, projectSummed(file, plan, line).name, (times) => {
+        found = summedBy(file, line).map(({ Entry }) => times.filter((one) => one.label.startsWith(Entry + ' ') && one.day === line.date && one.rest.includes(who)));
+        minutes = found.flat().reduce((sum, one) => sum + one.minutes, 0);
+        return found.every((rows) => rows.length === 1) && minutes === due;
+      });
+      if (!holds) {
         throw new Difference(line.id + ': the page has ' + minutes + ' minutes in ' + found.flat().length + ' entries, the scenario ' + due + ' in ' + found.length);
       }
       return { compared: { minutes } };
@@ -289,8 +304,17 @@ export async function compareSheet(context, { line, plan }, { asOwner = ownerOf 
     act: async () => {
       const who = nameOn(file, plan, line);
       let minutes = 0;
-      for (const { name } of plan.outfit.projects) {
-        for (const one of await timesOf(context, owner, plan, name)) if (one.day.slice(0, 7) === line.date.slice(0, 7) && one.rest.includes(who)) minutes += one.minutes;
+      /** The minutes of the person in that month on all projects, from what was read of each. */
+      const sum = async () => {
+        minutes = 0;
+        for (const { name } of plan.outfit.projects) {
+          for (const one of await timesOf(context, owner, plan, name)) if (one.day.slice(0, 7) === line.date.slice(0, 7) && one.rest.includes(who)) minutes += one.minutes;
+        }
+      };
+      await sum();
+      if (minutes !== Number(line.qty)) { // hours recorded since the pages were read for another sum: read them all anew
+        context.times.clear();
+        await sum();
       }
       if (minutes !== Number(line.qty)) throw new Difference(line.id + ': the projects have ' + minutes + ' minutes of ' + line.party + ', the scenario ' + line.qty);
       return { compared: { minutes } };

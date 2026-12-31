@@ -10,7 +10,7 @@ import { heldAfter } from './stock.mjs';
 import { Difference } from './stops.mjs';
 
 /** The code of the main store, as the app makes it with the first goods. */
-const MAIN = 'MAIN';
+export const MAIN = 'MAIN';
 
 /** The address of the place with [code]: every place of the plan lies inside the main store. */
 const addressOf = (code) => MAIN + '-' + code;
