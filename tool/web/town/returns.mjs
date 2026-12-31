@@ -88,13 +88,21 @@ export async function payBack(context, { line, plan }, asOwner = ownerOf) {
   const { book, t, file } = context, { cents } = creditOf(file, line), { number } = book.of(creditFor(file, { line, plan })).gave;
   const owner = await asOwner(context, plan);
   await book.once(line.id, {
-    look: byHand(line),
+    // as long as the whole amount is offered nothing of it went back; anything else is looked at by hand
+    look: () => owner.step('looks whether ' + number + ' is paid back', async (app) => {
+      await openDocument(app, t, number, 'invoicingFilterCreditNotes');
+      if (!await app.has(t('payBackAction'))) return byHand(line)();
+      await app.tap(t('payBackAction'), { exact: true });
+      const whole = (await app.words()).some((one) => one.includes(t('payBackIntro', { amount: euros(cents) })));
+      await app.press('Escape');
+      return whole ? null : byHand(line)();
+    }),
     act: () => owner.step('pays ' + euros(cents) + ' of ' + number + ' back', async (app) => {
       await openDocument(app, t, number, 'invoicingFilterCreditNotes');
       await app.tap(t('payBackAction'), { exact: true });
       await app.see(t('payBackTitle', { number }));
       await app.fill(t('payBackAmount'), (cents / 100).toFixed(2));
-      if (/card/i.test(line.detail)) await app.choose(t('payBackWay'), t('paymentMethodCard'));
+      if (/card/i.test(line.detail)) await app.tap(t('paymentMethodCard'), { exact: true }); // the ways stand side by side, one tap each
       await app.see(t('payBackNothingLeft'));
       await app.tap(t('payBackAction'), { exact: true, nth: -1 });
       await app.see(t('payBackDone', { amount: euros(cents) }));

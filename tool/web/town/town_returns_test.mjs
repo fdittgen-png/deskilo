@@ -25,15 +25,15 @@ const lines = file.Calendar[1].map(([id, date, business, kind, party, detail, li
 const the = (id) => ({ line: lines.find((one) => one.id === id), plan, all: lines });
 
 /** Does [act] for the line [id] in a window that shows [words], and answers what was done in it and what the book got. */
-async function doneBy(act, id, words) {
+async function doneBy(act, id, words, step = 'act') {
   const seen = [];
   let gave;
-  const app = new Proxy({ words: async () => words, has: async () => false }, {
+  const app = new Proxy({ words: async () => words, has: async (what) => words.includes(what) }, {
     get: (known, name) => (name === 'then' ? undefined : known[name] ?? (async (...what) => { seen.push([name, ...what.filter((w) => typeof w === 'string')].join(' ')); })),
   });
   const context = {
     file, t: (key, values) => (key === 'invoiceCreditNoteIssued' ? 'Credit note ' + values.number + ' issued.' : key),
-    book: { of: (one) => ({ state: 'done', gave: { number: { A1: 'INV-2031-0001', A4: 'CN-2031-0001' }[one] } }), once: async (_, { act: go }) => { gave = await go(); } },
+    book: { of: (one) => ({ state: 'done', gave: { number: { A1: 'INV-2031-0001', A4: 'CN-2031-0001' }[one] } }), once: async (_, all) => { gave = await all[step](); } },
   };
   await act(context, the(id), async () => ({ step: (_, step) => step(app) }));
   return { seen, gave };
@@ -53,13 +53,20 @@ test('the customer is credited the whole invoice only for the amount of the scen
   assert.ok(seen.indexOf('see €65.00') < seen.indexOf('tap invoiceCreditNoteSubmit') && seen.includes('see €65.00'), 'the amounts are read before it is issued');
 });
 
+test('the money goes back by card where the scenario says so, and a stopped run pays only while the whole of it is still offered', async () => {
+  assert.ok((await doneBy(payBack, 'A6', [])).seen.includes('tap paymentMethodCard'), 'the ways are taps, no list');
+  assert.equal((await doneBy(payBack, 'A6', ['payBackAction', 'payBackIntro'], 'look')).gave, null);
+  await assert.rejects(doneBy(payBack, 'A6', ['payBackAction', 'less'], 'look'), /not known whether/);
+  await assert.rejects(doneBy(payBack, 'A6', [], 'look'), /not known whether/);
+});
+
 test('a credit note whose number the page does not say ends the run, so that nobody issues a second one', async () => {
   await assert.rejects(doneBy(credit, 'A4', ['Lines']), /does not say the number/);
 });
 
 test('the money goes back by card on the credit note, and what a supplier takes back is applied to his bill', async () => {
   const back = (await doneBy(payBack, 'A6', [])).seen;
-  assert.ok(back.indexOf('tap CN-2031-0001') < back.indexOf('fill payBackAmount 65.00') && back.includes('choose payBackWay paymentMethodCard'), back.join('\n'));
+  assert.ok(back.indexOf('tap CN-2031-0001') < back.indexOf('fill payBackAmount 65.00') && back.includes('tap paymentMethodCard'), back.join('\n'));
   assert.ok(back.indexOf('see payBackNothingLeft') < back.lastIndexOf('tap payBackAction'));
   const { seen } = await doneBy(takeSupplierCredit, 'A5', []);
   assert.ok(seen.includes('fill supplierCreditNoteNumber CN-F2') && seen.includes('fill supplierCreditNoteAmount 36.00') && seen.indexOf('tap F2') > 0, seen.join('\n'));
