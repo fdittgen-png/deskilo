@@ -99,6 +99,7 @@ void main() {
     await desk.ask('set_billable', price);
     expect(await desk.sales('ready'), 5000);
     expect((await desk.ask('set_billable', price))['replayed'], isTrue);
+    expect((await desk.ask('set_billable', {...price}..remove('sell')))['replayed'], isTrue, reason: 'it names no other price');
     await expectLater(desk.ask('set_billable', {...price}..remove('sell_gross')), _refuses('sell', 'unexpected'));
   });
 

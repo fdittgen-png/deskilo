@@ -30616,7 +30616,7 @@
   "searchWordsFunctionSessionRoomHire": "alquilar una sala, alquilar, estudio",
   "searchWordsFunctionSessions": "horario, yoga, taller, profesor, maestra",
   "searchWordsFunctionSpaceRental": "alquilar una sala, alquilar, arrendar",
-  "searchWordsFunctionStandaloneInvoicing": "margen por proyecto, horas por proyecto, rentabilidad de proyectos",
+  "searchWordsFunctionStandaloneInvoicing": "margen por proyecto, horas por proyecto, rentabilidad de proyectos, precio con IVA, precio bruto",
   "searchWordsFunctionStockManagement": "inventario, almacén, productos, armario, trastero, entregado sin facturar, mercancía aún con el cliente, recibido de vuelta, mercancía de una factura anulada, mercancía de una rectificativa anulada, reabrir un pedido",
   "searchWordsFunctionStockRecipes": "receta, ingredientes, escandallo, lista de materiales, lote, kit, plato, menú, componentes, raciones",
   "searchWordsFunctionStockReorder": "stock mínimo, agotado, reponer",

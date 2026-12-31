@@ -61730,7 +61730,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStandaloneInvoicing =>
-      'Marge pro Projekt, Stunden pro Projekt, Projektergebnis';
+      'Marge pro Projekt, Stunden pro Projekt, Projektergebnis, Preis mit MwSt., Bruttopreis';
 
   @override
   String get searchWordsFunctionStockManagement =>

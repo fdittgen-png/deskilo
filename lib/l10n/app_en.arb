@@ -80832,7 +80832,7 @@
   "@searchWordsFunctionSpaceRental": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Renting out spaces\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionStandaloneInvoicing": "margin per project, hours per project, project profit",
+  "searchWordsFunctionStandaloneInvoicing": "margin per project, hours per project, project profit, price including VAT, gross price",
   "@searchWordsFunctionStandaloneInvoicing": {
     "description": "Words a person may type to find the function of the customers' projects and invoices; never shown"
   },

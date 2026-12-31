@@ -17,5 +17,5 @@
   "biEditorBasisWorkDay": "selon le jour du travail",
   "biEditorBasisInvoiceAndWorkDay": "selon le mois de facture, coûts selon le jour du travail",
   "biEditorUnitTime": "Heures et minutes",
-  "searchWordsFunctionStandaloneInvoicing": "marge par projet, heures par projet, rentabilité des projets"
+  "searchWordsFunctionStandaloneInvoicing": "marge par projet, heures par projet, rentabilité des projets, prix TTC, prix TVA comprise"
 }

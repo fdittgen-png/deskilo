@@ -61633,7 +61633,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStandaloneInvoicing =>
-      'margine per progetto, ore per progetto, redditività dei progetti';
+      'margine per progetto, ore per progetto, redditività dei progetti, prezzo IVA inclusa, prezzo lordo';
 
   @override
   String get searchWordsFunctionStockManagement =>

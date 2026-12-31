@@ -2,7 +2,7 @@
 -- The price of an hour or a sale on a project with the VAT in it: the invoice says the price as it was typed, and the sales of the project are
 -- what that invoice says before VAT, to the cent. Rolled back.
 begin;
-select plan(27);
+select plan(28);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001562' || lpad(n::text, 4, '0'))::uuid;
@@ -128,6 +128,12 @@ select is(pg_temp.sales(105, 505, 'ready') || ' / ' || pg_temp.invoiced(105, 505
 -- the rate of a member on the team stays a price before VAT
 select is(pg_temp.got(101, 'add', jsonb_build_object('id', pg_temp.u(630), 'project', pg_temp.u(506), 'kind', 'Partner', 'label', 'Team', 'day', '2026-03-10', 'minutes', 1,
   'worker', pg_temp.u(201), 'sell', 50, 'sell_gross', true)) #>> '{}', 'DKG11 {"field": "sell_gross", "reason": "unexpected"}', 'a place on the team takes no such choice');
+
+-- the records a business takes with it say it of each entry
+select ok((select exists (select from jsonb_array_elements(e -> 'rows') r, jsonb_array_elements_text(e -> 'columns') with ordinality c (name, at)
+    where c.name = 'sell_gross' and r -> (c.at::int - 1) = 'true')
+  from jsonb_array_elements(public.export_workspace_records(pg_temp.u(101))) e where e ->> 'table' = 'project_entries'),
+  'the export of the business says which prices have the VAT in them');
 
 select * from finish();
 rollback;

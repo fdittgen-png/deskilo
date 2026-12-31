@@ -61796,7 +61796,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStandaloneInvoicing =>
-      'marge par projet, heures par projet, rentabilité des projets';
+      'marge par projet, heures par projet, rentabilité des projets, prix TTC, prix TVA comprise';
 
   @override
   String get searchWordsFunctionStockManagement =>

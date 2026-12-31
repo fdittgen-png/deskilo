@@ -179,7 +179,8 @@ class DemoProjectInvoicing {
     if (billable == null) throw demoProjectRefused('billable', 'missing');
     final billed = (e['billable'] ?? true) == true, stands = e['sell'] as num?;
     final asked = data['sell'] == null ? null : num.parse('${data['sell']}');
-    final gross = data['sell_gross'] == true, other = stands != asked || gross != (e['sell_gross'] == true);
+    final gross = data['sell_gross'] == true;
+    final other = asked != null && stands != asked || gross != (e['sell_gross'] == true);
     if ((asked != null || stands != null && gross) && (!billable || stands != null && (!billed || other))) {
       throw demoProjectRefused('sell', 'unexpected');
     }

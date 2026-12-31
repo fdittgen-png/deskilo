@@ -92636,7 +92636,7 @@ abstract class AppLocalizations {
   /// Words a person may type to find the function of the customers' projects and invoices; never shown
   ///
   /// In en, this message translates to:
-  /// **'margin per project, hours per project, project profit'**
+  /// **'margin per project, hours per project, project profit, price including VAT, gross price'**
   String get searchWordsFunctionStandaloneInvoicing;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
