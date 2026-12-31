@@ -6,6 +6,7 @@
 // does: a letter arrives only while the field and all that lies around it are where they were when the cursor came.
 import 'package:deskilo/core/ui/adaptive/task_surface.dart';
 import 'package:deskilo/core/ui/country_field.dart';
+import 'package:deskilo/core/ui/currency_field.dart';
 import 'package:deskilo/core/ui/view_focus_keeper.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +15,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
-final _field = find.descendant(of: find.byKey(const ValueKey('country')), matching: find.byType(EditableText));
+final _field = find.descendant(of: find.byKey(const ValueKey('field')), matching: find.byType(EditableText));
 
 /// The window of the app: the pages, opened by their address, in a part of it with words of its own, as beside the menu
 /// of a wide window.
@@ -25,18 +26,21 @@ Widget _app(Widget home) => MaterialApp.router(
   routerConfig: GoRouter(routes: [GoRoute(path: '/', builder: (_, _) => home)]),
 );
 
-/// A form with the country between two other fields.
-Widget _form(TextEditingController country) => Material(
+/// A form with the country, or with [currency] the currency, between two other fields.
+Widget _form(TextEditingController chosen, {bool currency = false}) => Material(
   child: ListView(
     children: [
       const TextField(decoration: InputDecoration(labelText: 'Name')),
-      CountryField(controller: country, textKey: const ValueKey('country')),
+      if (currency)
+        CurrencyField(controller: chosen, label: 'Currency', textKey: const ValueKey('field'))
+      else
+        CountryField(controller: chosen, textKey: const ValueKey('field')),
       const TextField(decoration: InputDecoration(labelText: 'City')),
     ],
   ),
 );
 
-/// The nodes from the country's field up to the window, by their numbers.
+/// The nodes from the field up to the window, by their numbers.
 List<int> _around(WidgetTester tester) => [
   for (SemanticsNode? node = tester.getSemantics(_field); node != null; node = node.parent) node.id,
 ];
@@ -66,7 +70,7 @@ class _BrowserInput {
   }
 }
 
-/// Puts the cursor into the country's field the way a browser does it: through the words of the page.
+/// Puts the cursor into the field the way a browser does it: through the words of the page.
 Future<_BrowserInput> _enter(WidgetTester tester) async {
   final input = _BrowserInput(tester);
   final node = tester.getSemantics(_field);
@@ -136,4 +140,31 @@ void main() {
       });
     }
   }
+
+  testWidgets('a country is picked from the open list through the words of the page', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final country = TextEditingController();
+    addTearDown(country.dispose);
+    await tester.pumpWidget(_app(Scaffold(body: _form(country))));
+    final input = await _enter(tester);
+    await input.type('ger');
+    final offer = tester.getSemantics(find.textContaining(' · DE'));
+    offer.owner!.performAction(offer.id, SemanticsAction.tap);
+    await tester.pumpAndSettle();
+    expect(country.text, 'DE');
+    semantics.dispose();
+  });
+
+  testWidgets('a currency is typed letter by letter as a country is', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final currency = TextEditingController();
+    addTearDown(currency.dispose);
+    await tester.pumpWidget(_app(Scaffold(body: _form(currency, currency: true))));
+    final input = await _enter(tester);
+    await input.type('chf');
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(currency.text, 'CHF');
+    semantics.dispose();
+  });
 }
