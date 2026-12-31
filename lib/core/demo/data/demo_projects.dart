@@ -28,6 +28,7 @@ import 'demo_project_milestones.dart';
 import 'demo_project_overview.dart';
 import 'demo_project_parts.dart';
 import 'demo_project_place.dart';
+import 'demo_project_sales_net.dart';
 import 'demo_project_team.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 import 'money/standalone/demo_standalone_domain.dart';
@@ -167,7 +168,11 @@ demoProjects(
     if (milestones.answer(op, data, prefix: _milestonesDoor, marks: _marks) case final answer?) return answer;
     if (op == 'list' || demoProjectParts.contains(op)) {
       final bookings = _bookingsOf(visit, w, viewer);
-      final part = _read(book, sales, op, data, bookings, (buys: buys, zone: visit?.workspaces.target(w)?.timezone));
+      final part = _read(book, sales, op, data, bookings, (
+        buys: buys,
+        zone: visit?.workspaces.target(w)?.timezone,
+        netOf: (e) => _netOf(book, visit, w, e, sales),
+      ));
       return {...part, ...milestones.beside(op, data, (at) => _dayOf(visit, w, at))};
     }
     if (op == demoProjectFigureOps.hours || op == demoProjectFigureOps.margin) {
@@ -261,10 +266,10 @@ _Row _read(
   String op,
   _Row data,
   DemoProjectBookings bookings,
-  ({bool buys, String? zone}) reader,
+  ({bool buys, String? zone, int? Function(_Row e) netOf}) reader,
 ) {
   final whole = op == 'list';
-  final listed = _listed(book, sales, bookings, buys: reader.buys, states: !whole || data['states'] == true);
+  final listed = _listed(book, sales, bookings, buys: reader.buys, states: !whole || data['states'] == true, netOf: whole ? null : reader.netOf);
   return whole ? listed : demoProjectPart(listed, op, data, buys: reader.buys, zone: reader.zone);
 }
 
@@ -277,6 +282,7 @@ _Row _listed(
   DemoProjectBookings bookings, {
   required bool buys,
   bool states = false,
+  int? Function(_Row e)? netOf,
 }) => {
   'projects': [
     for (final p in book.projects)
@@ -289,6 +295,7 @@ _Row _listed(
           ..._noTeam,
           ..._noGoods,
           ...e,
+          if (netOf != null && e['sell_gross'] == true) 'sell_net': netOf(e),
           ...bookings.shownOn(e),
           if (e['review'] case final review?) 'state': review else ...demoProjectStateShown(e, sales),
         }..removeWhere(
@@ -340,6 +347,15 @@ _Row _overview(DemoProjectBooks kept, DemoFixture? visit, String w, {required bo
   buys: buys,
 );
 
+/// What the entry [e] of the [book] of the business [w] of [visit], whose price has the VAT in it, comes to before VAT.
+int? _netOf(_Book book, DemoFixture? visit, String w, _Row e, StandaloneInvoiceCommands Function() sales) => demoProjectSalesNet(
+  w,
+  book.projects.firstWhere((p) => p['id'] == e['project']),
+  e,
+  currency: _currencyOf(visit, w) ?? 'EUR',
+  sales: sales(),
+);
+
 /// What belongs to the project [id] of the [book] beside its work: of the [records] of the business [w] of [visit] what
 /// names the project, and the invoices its work went on in [sales]. A project the book does not have is refused.
 DemoProjectBooks _booksOn(
@@ -362,6 +378,7 @@ DemoProjectBooks _booksOn(
   },
   currency: _currencyOf(visit, w),
   dayOf: (at) => _dayOf(visit, w, at),
+  netOf: (e) => _netOf(book, visit, w, e, sales),
 );
 
 /// Refuses that [op] files the cost budget of a project, for a person who does not manage purchases.
@@ -525,13 +542,16 @@ void _keep(_Book book, String op, _Row data) =>
     book.asked['$op:${data['id']}'] = (content: jsonEncode(data), draft: null, bills: const []);
 
 /// Refuses new work of [data] whose price does not go with what it says of being billed: time that is not billable takes
-/// none, billable time and every sale need one.
+/// none, billable time and every sale need one, and only such a price may have the VAT in it.
 void _checkBilled(_Row data) {
   final own = data['billable'] == false, priced = data['sell'] != null;
   if (own && data['kind'] != 'Time') throw demoProjectRefused('billable', 'unexpected');
   if (own && priced) throw demoProjectRefused('sell', 'unexpected');
   if (own && data['extra'] == true) throw demoProjectRefused('extra', 'unexpected');
   if (!own && !priced && const {'Time', 'Sale'}.contains(data['kind'])) throw demoProjectRefused('sell', 'missing');
+  if (data['sell_gross'] == true && (!priced || !const {'Time', 'Sale'}.contains(data['kind']))) {
+    throw demoProjectRefused('sell_gross', 'unexpected');
+  }
 }
 
 /// Refuses an amount of [data] with more than [decimals] decimals.

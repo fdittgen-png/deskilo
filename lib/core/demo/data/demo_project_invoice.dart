@@ -9,6 +9,7 @@ import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
 import '../../format/decimal_input.dart';
 import 'demo_project_overview.dart';
+import 'demo_project_sales_net.dart';
 import 'demo_project_team.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 import 'money/standalone/demo_standalone_domain.dart';
@@ -171,14 +172,15 @@ class DemoProjectInvoicing {
   }
 
   /// Says of [e] whether it is billable, as [data] does; whether it was so already. Work on a document is refused. Time
-  /// without a price takes the one of [data] when it becomes billable; the price an entry has is not changed.
+  /// without a price takes the one of [data] when it becomes billable, with whether the VAT is in it; the price an entry has is not changed.
   bool setBillable(DemoProjectRow e, DemoProjectRow data) {
     final state = stateOf(e), billable = data['billable'] as bool?;
     if (state == null) throw demoProjectRefused('id', 'not_billable_kind');
     if (billable == null) throw demoProjectRefused('billable', 'missing');
     final billed = (e['billable'] ?? true) == true, stands = e['sell'] as num?;
     final asked = data['sell'] == null ? null : num.parse('${data['sell']}');
-    if (asked != null && (!billable || stands != null && (!billed || stands != asked))) {
+    final gross = data['sell_gross'] == true, other = stands != asked || gross != (e['sell_gross'] == true);
+    if ((asked != null || stands != null && gross) && (!billable || stands != null && (!billed || other))) {
       throw demoProjectRefused('sell', 'unexpected');
     }
     if (billed == billable) return true;
@@ -189,6 +191,7 @@ class DemoProjectInvoicing {
       if (asked == null) throw demoProjectRefused('sell', 'missing');
       if (asked <= 0) throw demoProjectRefused('sell', 'not_positive');
       e['sell'] = asked;
+      if (gross) e['sell_gross'] = true;
     }
     e['billable'] = billable;
     return false;
@@ -268,42 +271,14 @@ class DemoProjectInvoicing {
         subjectMemberId: _project['customer']! as String,
         serviceDate: last,
         dueOn: last,
-        lines: [for (final e in _inOrder(work)) _line(e)],
+        lines: [for (final e in _inOrder(work)) demoProjectLine(_project, e)],
       ),
     );
     for (final e in work) {
       e['invoice'] = saved.draftId;
-      e['invoice_line'] = _lineIdOf(e);
+      e['invoice_line'] = demoProjectLineId(e);
     }
     return saved.draftId;
-  }
-
-  /// The id of the line of [e] on its draft.
-  static String _lineIdOf(DemoProjectRow e) => 'project-line-${e['id']}';
-
-  /// What a line of [e] is called on every document.
-  String _descriptionOf(DemoProjectRow e) => '${_project['title']} · ${e['label']}';
-
-  /// The line [e] is on a sales draft.
-  StandaloneLine _line(DemoProjectRow e) {
-    final (code, label, unEce) = switch ((e['kind'], e['unit'])) {
-      ('Time', _) => ('hour', 'h', 'HUR'),
-      (_, null || 'piece') => ('piece', 'pc', 'C62'),
-      (_, final unit) => ('$unit', '$unit', ''),
-    };
-    return StandaloneLine(
-      lineId: _lineIdOf(e),
-      description: _descriptionOf(e),
-      quantity: demoProjectQuantity(e),
-      unitCode: code,
-      unitLabel: label,
-      unEceCode: unEce,
-      unitPrice: '${e['sell']}',
-      supply: e['item'] == null ? _project['supply'] as String? ?? 'general' : 'goods',
-      itemId: e['item'] as String?,
-      variantId: e['variant'] as String?,
-      vatRateId: _project['vat_rate_id'] as String?,
-    ).withPlace(_project['place_country'] as String?, owes: _project['place_vat_reviewed'] == true);
   }
 
   /// Puts the suppliers' part of [work] that has no bill yet on one bill draft for each supplier, a line each, and answers
@@ -365,7 +340,7 @@ class DemoProjectInvoicing {
     final net = e['cost_net'] != null, rate = _documents.vatPercent;
     final asked = demoProjectAmount(e, net ? 'cost_net' : 'cost', _decimals);
     final tax = !net || rate == 0 ? null : (asked * rate / 100).round();
-    return PurchaseLineDraft(grossCents: asked + (tax ?? 0), taxCents: tax, description: _descriptionOf(e));
+    return PurchaseLineDraft(grossCents: asked + (tax ?? 0), taxCents: tax, description: demoProjectLineText(_project, e));
   }
 
   /// The decimals of the business's currency; two while it is not known.

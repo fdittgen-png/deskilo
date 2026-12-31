@@ -370,6 +370,14 @@
   "@projectsFieldSellHourly": {
     "description": "What the customer pays for an hour, before VAT"
   },
+  "projectsFieldSellGross": "Price incl. VAT",
+  "@projectsFieldSellGross": {
+    "description": "What the customer pays for a sale on a project, with the VAT in it; also the heading of a column of such prices"
+  },
+  "projectsFieldSellHourlyGross": "Price incl. VAT / h",
+  "@projectsFieldSellHourlyGross": {
+    "description": "What the customer pays for an hour, with the VAT in it"
+  },
   "projectsFieldCost": "Cost before VAT",
   "@projectsFieldCost": {
     "description": "What a supplier asks for a sale or a purchase, before VAT"

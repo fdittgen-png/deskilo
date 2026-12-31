@@ -71,6 +71,8 @@
   "projectsMinutes": "{minutes} min",
   "projectsFieldSell": "Precio sin IVA",
   "projectsFieldSellHourly": "Precio sin IVA / h",
+  "projectsFieldSellGross": "Precio con IVA",
+  "projectsFieldSellHourlyGross": "Precio con IVA / h",
   "projectsFieldCost": "Coste sin IVA",
   "projectsFieldCostHourly": "Coste sin IVA / h",
   "projectsCostHelper": "La factura del proveedor añade el IVA.",

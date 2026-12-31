@@ -51426,7 +51426,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsFieldSell => 'Prix HT';
 
   @override
+  String get projectsFieldSellGross => 'Prix TTC';
+
+  @override
   String get projectsFieldSellHourly => 'Prix HT / h';
+
+  @override
+  String get projectsFieldSellHourlyGross => 'Prix TTC / h';
 
   @override
   String get projectsFieldStart => 'Début';

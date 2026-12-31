@@ -71,6 +71,8 @@
   "projectsMinutes": "{minutes} min",
   "projectsFieldSell": "Prix HT",
   "projectsFieldSellHourly": "Prix HT / h",
+  "projectsFieldSellGross": "Prix TTC",
+  "projectsFieldSellHourlyGross": "Prix TTC / h",
   "projectsFieldCost": "Coût HT",
   "projectsFieldCostHourly": "Coût HT / h",
   "projectsCostHelper": "La facture du fournisseur ajoute la TVA.",

@@ -33,6 +33,8 @@ String projectEntryLine(
   if (e.kind == ProjectKind.unknown) return day;
   final digits = Currencies.minorDigits(format.currencyCode);
   String total(ExactDecimal price) => projectMoney(format, projectEntryTotal(e, price, digits));
+  // a price with the VAT in it says so beside its amount
+  String said(String sale) => e.sellGross ? '$sale ${l10n.standaloneInvoiceLineGrossMark}' : sale;
   final time = e.timed ? projectTimeText(l10n, format, e.minutes) : null;
   final cost = switch ((e.costNet, e.cost)) {
     (final net?, _) => l10n.projectsEntryCost(total(net)),
@@ -44,8 +46,8 @@ String projectEntryLine(
     if (e.atTime != null) projectEntryClock(calendar, e),
     ?e.place,
     switch ((time ?? _quantityText(l10n, format, e), e.sell)) {
-      (final t?, final price?) => l10n.projectsEntrySale(t, projectMoney(format, price), total(price)),
-      (final t, final price) => t ?? (price == null ? null : total(price)),
+      (final t?, final price?) => said(l10n.projectsEntrySale(t, projectMoney(format, price), total(price))),
+      (final t, final price) => t ?? (price == null ? null : said(total(price))),
     },
     if (cost != null && supplier != null) l10n.projectsEntryCostOf(cost, supplier) else ?cost,
     ?who,

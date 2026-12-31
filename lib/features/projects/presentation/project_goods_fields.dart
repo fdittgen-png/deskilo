@@ -37,6 +37,7 @@ import '../domain/project_amount.dart';
 import 'project_editor_state.dart';
 import 'project_entry_line.dart' show projectQuantityText;
 import 'project_form_fields.dart';
+import 'project_price_vat.dart';
 import 'project_words.dart';
 
 /// The fields of what a sale is of; [onChanged] redraws the form.
@@ -179,14 +180,15 @@ class _ProjectGoodsFieldsState extends ConsumerState<ProjectGoodsFields> {
     if (context.mounted && editor.goods.item == item) await _askPrice(ref);
   }
 
-  /// Puts the price the business configured for what is sold into the form, before VAT, unless the person typed one.
+  /// Puts the price the business configured for what is sold into the form, unless the person typed one: as it was
+  /// configured, and before VAT where the form does not ask whether the VAT is in it.
   Future<void> _askPrice(WidgetRef ref) async {
     final context = ref.context;
     final goods = editor.goods, item = goods.item;
     if (item == null || editor.priceIsTyped) return;
     final asked = ++goods.asked;
     ExactDecimal? price;
-    var unread = false;
+    var unread = false, gross = false;
     try {
       final answer = await ref
           .read(linePriceReaderProvider)
@@ -202,7 +204,8 @@ class _ProjectGoodsFieldsState extends ConsumerState<ProjectGoodsFields> {
           );
       if (answer.unitPrice case final text? when context.mounted) {
         final stated = ExactDecimal.parse(text);
-        price = answer.gross ? await _withoutVat(ref, item, stated) : stated;
+        gross = answer.gross && readPriceWithVat(ref, editor.book.entries);
+        price = answer.gross && !gross ? await _withoutVat(ref, item, stated) : stated;
       }
     } on Object catch (e, st) {
       unread = true;
@@ -210,7 +213,7 @@ class _ProjectGoodsFieldsState extends ConsumerState<ProjectGoodsFields> {
     }
     // another choice, or a price typed meanwhile, makes this answer out of date
     if (!context.mounted || goods.asked != asked || editor.priceIsTyped) return;
-    editor.fillPrice(price, unread: unread);
+    editor.fillPrice(price, gross: gross, unread: unread);
     onChanged();
   }
 
@@ -247,11 +250,14 @@ class ProjectSaleTotal extends StatelessWidget {
           Text(l10n.projectsPerUnit, style: theme.textTheme.bodySmall),
         if (quantity != null && price != null)
           Text(
-            l10n.projectsEntrySale(
-              projectQuantityText(l10n, format, quantity, editor.goods.unit),
-              projectMoney(format, price),
-              projectMoney(format, projectQuantityAmount(price, quantity, editor.decimals)),
-            ),
+            [
+              l10n.projectsEntrySale(
+                projectQuantityText(l10n, format, quantity, editor.goods.unit),
+                projectMoney(format, price),
+                projectMoney(format, projectQuantityAmount(price, quantity, editor.decimals)),
+              ),
+              if (editor.sellGross) l10n.standaloneInvoiceLineGrossMark,
+            ].join(' '),
             key: const ValueKey('project-sale-total'),
           ),
       ],

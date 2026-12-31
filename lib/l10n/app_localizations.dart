@@ -77353,11 +77353,23 @@ abstract class AppLocalizations {
   /// **'Price before VAT'**
   String get projectsFieldSell;
 
+  /// What the customer pays for a sale on a project, with the VAT in it; also the heading of a column of such prices
+  ///
+  /// In en, this message translates to:
+  /// **'Price incl. VAT'**
+  String get projectsFieldSellGross;
+
   /// What the customer pays for an hour, before VAT
   ///
   /// In en, this message translates to:
   /// **'Price before VAT / h'**
   String get projectsFieldSellHourly;
+
+  /// What the customer pays for an hour, with the VAT in it
+  ///
+  /// In en, this message translates to:
+  /// **'Price incl. VAT / h'**
+  String get projectsFieldSellHourlyGross;
 
   /// The first day of a project
   ///

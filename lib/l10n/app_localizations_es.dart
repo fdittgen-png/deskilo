@@ -51206,7 +51206,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsFieldSell => 'Precio sin IVA';
 
   @override
+  String get projectsFieldSellGross => 'Precio con IVA';
+
+  @override
   String get projectsFieldSellHourly => 'Precio sin IVA / h';
+
+  @override
+  String get projectsFieldSellHourlyGross => 'Precio con IVA / h';
 
   @override
   String get projectsFieldStart => 'Inicio';

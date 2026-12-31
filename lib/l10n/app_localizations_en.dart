@@ -50876,7 +50876,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsFieldSell => 'Price before VAT';
 
   @override
+  String get projectsFieldSellGross => 'Price incl. VAT';
+
+  @override
   String get projectsFieldSellHourly => 'Price before VAT / h';
+
+  @override
+  String get projectsFieldSellHourlyGross => 'Price incl. VAT / h';
 
   @override
   String get projectsFieldStart => 'Start';

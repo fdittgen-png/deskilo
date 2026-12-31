@@ -51369,7 +51369,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsFieldSell => 'Preis ohne MwSt.';
 
   @override
+  String get projectsFieldSellGross => 'Preis inkl. MwSt.';
+
+  @override
   String get projectsFieldSellHourly => 'Preis ohne MwSt. / h';
+
+  @override
+  String get projectsFieldSellHourlyGross => 'Preis inkl. MwSt. / h';
 
   @override
   String get projectsFieldStart => 'Beginn';
