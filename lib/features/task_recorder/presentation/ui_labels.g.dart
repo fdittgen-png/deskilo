@@ -404,6 +404,7 @@ Map<String, _Getter> _part0() => {
   'numberSequenceNext': (l) => l.numberSequenceNext,
   'onboardingChange': (l) => l.onboardingChange,
   'onboardingKindsUnread': (l) => l.onboardingKindsUnread,
+  'onboardingNothingMade': (l) => l.onboardingNothingMade,
   'onboardingSummaryBillingOff': (l) => l.onboardingSummaryBillingOff,
   'operatorRecordsBusy': (l) => l.operatorRecordsBusy,
   'orderDepositWhenConfirmed': (l) => l.orderDepositWhenConfirmed,

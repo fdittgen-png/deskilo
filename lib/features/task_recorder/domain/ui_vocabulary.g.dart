@@ -21208,6 +21208,7 @@ const Set<String> uiLabelKeys = {
   'onboardingKindsUnread',
   'onboardingMoreKinds',
   'onboardingNoVat',
+  'onboardingNothingMade',
   'onboardingOrdersProjects',
   'onboardingPlansLoading',
   'onboardingRetryAsSent',
