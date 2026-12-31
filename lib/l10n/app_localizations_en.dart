@@ -13623,6 +13623,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'A configuration does not carry this, so it stays as it is:';
 
   @override
+  String get configurationLeftNumberDate =>
+      'Numbers issued here show more of the date than the configuration does, so one could come twice. Give these series another prefix here first; until then nothing is taken in:';
+
+  @override
+  String get configurationLeftNumberPair =>
+      'In the configuration these numbers start again more often than they show their date, so one could come twice. Nothing is taken in:';
+
+  @override
   String get configurationLeftOther => 'This did not arrive.';
 
   @override
@@ -13702,6 +13710,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String configurationRowKeptHere(String part) {
     return '$part: what this business said itself stays as it is.';
+  }
+
+  @override
+  String configurationRowNumberDate(String part, String name) {
+    return '$part, $name: numbers issued here show more of the date than the configuration does, so a number could come twice. Give this series another prefix here first; until then this group is not applied.';
+  }
+
+  @override
+  String configurationRowNumberPair(String part, String name) {
+    return '$part, $name: in the configuration the numbers start again more often than they show their date, so a number could come twice. This group is not applied.';
   }
 
   @override
@@ -43305,6 +43323,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get numberSequenceJournalVatDeclaration => 'VAT declarations';
+
+  @override
+  String numberSequenceLonger(String number) {
+    return 'From $number on, numbers are one digit longer.';
+  }
 
   @override
   String get numberSequenceNext => 'Next number';

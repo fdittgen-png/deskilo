@@ -12,7 +12,11 @@
 /// Pinned to the migration directory by
 /// `test/lint/migration_version_marker_test.dart`, so a migration cannot
 /// land without the app saying it needs it.
+<<<<<<< origin/master
 const int requiredSchemaVersion = 1569;
+=======
+const int requiredSchemaVersion = 1570;
+>>>>>>> refs/wipread/fix/5824-number-ten-thousand
 
 /// #3729 (K2) — the schema this build CANNOT WORK without: below it an
 /// installation is told to update. [requiredSchemaVersion] only says what

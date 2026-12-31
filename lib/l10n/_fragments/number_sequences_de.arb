@@ -105,5 +105,6 @@
   "numberSequenceResetWasInvalid": "Diese Serie begann öfter neu, als sie ihr Datum zeigt. Speichern Sie, um einen Neustart zu behalten, der keine Nummer wiederholt.",
   "numberSequenceDateRemovalBlocked": "Mit dem Datum wurden bereits Nummern vergeben. Es zu entfernen könnte eine wiederholen – ändern Sie auch Präfix oder Suffix.",
   "numberSequenceCreditNoteUnsaved": "Noch nicht gespeichert: Bis diese Serie gespeichert ist, erhalten Gutschriften Rechnungsnummern.",
-  "masterDataNumberSequencesDesc": "Wie jedes Journal seine Belege nummeriert: Präfix, Datum, Stellen und Neustart"
+  "masterDataNumberSequencesDesc": "Wie jedes Journal seine Belege nummeriert: Präfix, Datum, Stellen und Neustart",
+  "numberSequenceLonger": "Ab {number} haben die Nummern eine Stelle mehr."
 }

@@ -6591,6 +6591,8 @@
   "configurationLeftFeature": "Dieses Unternehmen nutzt nicht, wozu das gehört, deshalb ist es nicht angekommen:",
   "configurationLeftKeptHere": "Das hat dieses Unternehmen selbst angegeben, und es behält es:",
   "configurationLeftNotCarried": "Eine Konfiguration trägt das nicht, deshalb bleibt es, wie es ist:",
+  "configurationLeftNumberDate": "Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine könnte also doppelt vorkommen. Geben Sie diesen Serien hier zuerst ein anderes Präfix; bis dahin wird nichts übernommen:",
+  "configurationLeftNumberPair": "In der Konfiguration beginnen diese Nummern öfter neu, als sie ihr Datum zeigen, eine könnte also doppelt vorkommen. Es wird nichts übernommen:",
   "configurationLeftOther": "Das ist nicht angekommen.",
   "configurationLeftPermission": "Das dürfen Sie nicht ändern, deshalb bleibt es, wie es ist:",
   "configurationLeftPrice": "Die Konfiguration nennt keinen Preis; geben Sie hier einen an:",
@@ -6610,6 +6612,8 @@
   "configurationRowChangedHere": "{part}: „{name}“ wurde hier geändert. Das bleibt, wie es ist: {fields}.",
   "configurationRowClash": "{part}: „{name}“ bleibt, wie es ist. Dieses Unternehmen hat etwas Eigenes mit diesem Namen.",
   "configurationRowKeptHere": "{part}: Was dieses Unternehmen selbst angegeben hat, bleibt, wie es ist.",
+  "configurationRowNumberDate": "{part}, {name}: Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine Nummer könnte also doppelt vorkommen. Geben Sie dieser Serie hier zuerst ein anderes Präfix; bis dahin wird diese Gruppe nicht angewendet.",
+  "configurationRowNumberPair": "{part}, {name}: In der Konfiguration beginnen die Nummern öfter neu, als sie ihr Datum zeigen, eine Nummer könnte also doppelt vorkommen. Diese Gruppe wird nicht angewendet.",
   "configurationRowOther": "{part}: „{name}“ bitte ansehen.",
   "configurationStillToDo": "Hier noch zu tun",
   "configureWorkspaceTitle": "Bereich konfigurieren",
@@ -22093,6 +22097,7 @@
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
   },
+  "numberSequenceLonger": "Ab {number} haben die Nummern eine Stelle mehr.",
   "numberSequenceNext": "Nächste Nummer",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"

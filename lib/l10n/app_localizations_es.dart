@@ -13705,6 +13705,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una configuración no lleva esto, por eso queda como está:';
 
   @override
+  String get configurationLeftNumberDate =>
+      'Los números emitidos aquí muestran más de la fecha que la configuración, así que uno podría repetirse. Dé antes otro prefijo a estas series aquí; hasta entonces no se incorpora nada:';
+
+  @override
+  String get configurationLeftNumberPair =>
+      'En la configuración estos números vuelven a empezar más a menudo de lo que muestran su fecha, así que uno podría repetirse. No se incorpora nada:';
+
+  @override
   String get configurationLeftOther => 'Esto no llegó.';
 
   @override
@@ -13785,6 +13793,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String configurationRowKeptHere(String part) {
     return '$part: lo que este negocio indicó queda como está.';
+  }
+
+  @override
+  String configurationRowNumberDate(String part, String name) {
+    return '$part, $name: los números emitidos aquí muestran más de la fecha que la configuración, así que un número podría repetirse. Dé antes otro prefijo a esta serie aquí; hasta entonces este grupo no se aplica.';
+  }
+
+  @override
+  String configurationRowNumberPair(String part, String name) {
+    return '$part, $name: en la configuración los números vuelven a empezar más a menudo de lo que muestran su fecha, así que un número podría repetirse. Este grupo no se aplica.';
   }
 
   @override
@@ -43591,6 +43609,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get numberSequenceJournalVatDeclaration => 'Declaraciones de IVA';
+
+  @override
+  String numberSequenceLonger(String number) {
+    return 'A partir de $number, los números tienen un dígito más.';
+  }
 
   @override
   String get numberSequenceNext => 'Próximo número';

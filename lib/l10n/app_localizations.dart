@@ -19948,6 +19948,18 @@ abstract class AppLocalizations {
   /// **'A configuration does not carry this, so it stays as it is:'**
   String get configurationLeftNotCarried;
 
+  /// Reason over the number series that keep a configuration from being taken in
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers issued here show more of the date than the configuration does, so one could come twice. Give these series another prefix here first; until then nothing is taken in:'**
+  String get configurationLeftNumberDate;
+
+  /// Reason over the number series that keep a configuration from being taken in
+  ///
+  /// In en, this message translates to:
+  /// **'In the configuration these numbers start again more often than they show their date, so one could come twice. Nothing is taken in:'**
+  String get configurationLeftNumberPair;
+
   /// Reason over rows left out with a code this app does not know
   ///
   /// In en, this message translates to:
@@ -20061,6 +20073,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{part}: what this business said itself stays as it is.'**
   String configurationRowKeptHere(String part);
+
+  /// A number series of a configuration that cannot be taken in: numbers issued here carry more of the date
+  ///
+  /// In en, this message translates to:
+  /// **'{part}, {name}: numbers issued here show more of the date than the configuration does, so a number could come twice. Give this series another prefix here first; until then this group is not applied.'**
+  String configurationRowNumberDate(String part, String name);
+
+  /// A number series of a configuration that cannot be taken in: it starts again more often than it shows its date
+  ///
+  /// In en, this message translates to:
+  /// **'{part}, {name}: in the configuration the numbers start again more often than they show their date, so a number could come twice. This group is not applied.'**
+  String configurationRowNumberPair(String part, String name);
 
   /// Preview: a row needs a look for a reason this app does not know
   ///
@@ -65945,6 +65969,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT declarations'**
   String get numberSequenceJournalVatDeclaration;
+
+  /// Under the next number of a series once nine tenths of the numbers with its digits are used; number is the first longer one and arrives formatted, such as 10000
+  ///
+  /// In en, this message translates to:
+  /// **'From {number} on, numbers are one digit longer.'**
+  String numberSequenceLonger(String number);
 
   /// #925 number sequences: numberSequenceNext
   ///

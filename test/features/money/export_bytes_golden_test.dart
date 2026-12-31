@@ -70,10 +70,13 @@ Invoice _invoice({
   vatTotals: vat,
 );
 
-final _invoices = [
+/// The number of the first invoice; the last test gives it one digit more.
+var _first = 'INV-2026-0001';
+
+List<Invoice> get _invoices => [
   _invoice(
     id: 'i1',
-    number: 'INV-2026-0001',
+    number: _first,
     issuedAt: DateTime.utc(2026, 3, 4, 10),
     title: 'Coworking "March"\nsecond line; part',
     memberName: 'Müller, Ana "AM"',
@@ -110,7 +113,7 @@ final _invoices = [
     issuedAt: DateTime.utc(2026, 3, 20, 15, 30),
     title: 'Credit note',
     memberName: 'Müller, Ana "AM"',
-    replacesNumber: 'INV-2026-0001',
+    replacesNumber: _first,
     lines: const [
       InvoiceLine(label: 'Desk', amountCents: -3000, vatPercent: 20),
     ],
@@ -255,6 +258,18 @@ void main() {
           ..writeAsBytesSync(bytes);
       }
       expect(bytes, file.readAsBytesSync());
+    });
+
+    test('$name takes a number of five digits as it is', () {
+      const longer = 'INV-2026-10001';
+      final before = build();
+      final short = _first;
+      addTearDown(() => _first = short);
+      _first = longer;
+      // a payment reference is made of the number, with check digits of its own
+      String withoutReference(String text) => text.replaceAll(RegExp(r'RF\d{2}INV\d+'), 'RF');
+      expect(withoutReference(build()), withoutReference(before.replaceAll(short, longer)));
+      expect(build(), contains(longer));
     });
   }
 }

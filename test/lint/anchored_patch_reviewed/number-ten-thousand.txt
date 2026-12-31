@@ -1,0 +1,5 @@
+# both stated from their snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries every
+# earlier patch. counter_day_close_v1: only the first and the last receipt are chosen by the time of issue; pgTAP 529, 555, 581,
+# 773 and 1570 run it. configuration_change_set: only the reason beside a number series is new; pgTAP 45, 46 and 1570 run it.
+configuration_change_set@1570
+counter_day_close_v1@1570
