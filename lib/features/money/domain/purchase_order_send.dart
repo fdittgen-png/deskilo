@@ -9,6 +9,8 @@ library;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../core/failure/app_failure.dart' show TypedRefusal;
+
 /// Where one e-mail attempt of an order stands. `unconfirmed` is nobody
 /// knowing whether it left (a timeout): a person decides it, delivered or
 /// not delivered; it is never sent again on its own.
@@ -32,6 +34,13 @@ enum PurchaseOrderSendState {
 /// decides the earlier one first.
 class PurchaseOrderSendUndecided implements Exception {
   const PurchaseOrderSendUndecided();
+}
+
+/// The order changed on the server while its e-mail was asked for: nothing was
+/// sent and nothing waits for a decision. The order is read again, and a
+/// person sends it as it stands now.
+class PurchaseOrderSendOvertaken implements TypedRefusal {
+  const PurchaseOrderSendOvertaken();
 }
 
 /// One e-mail attempt of an order (`purchase_order_sends`, 0683).
