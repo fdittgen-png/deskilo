@@ -61129,6 +61129,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get salesTaxTillReason =>
+      'Die Sales-Tax-Meldung enthält nichts von der Kasse: Ein Bon sagt nicht, für welchen Bundesstaat und welche Steuerbehörde seine Steuer ist.';
+
+  @override
   String get salesTaxWorksheetCsv => 'Sales-Tax-Arbeitsblatt (CSV)';
 
   @override

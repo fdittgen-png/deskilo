@@ -88,6 +88,15 @@ void main() {
     },
   );
 
+  test('what the till sold stands under the rows, one quoted cell each, and changes none of them', () {
+    final plain = salesTaxWorksheetCsv(_rows, start: start, end: end);
+    expect(plain, isNot(contains('#')));
+    expect(
+      salesTaxWorksheetCsv(_rows, start: start, end: end, notes: const ['2 sales, 85.00', 'why']),
+      '$plain"# 2 sales, 85.00"\r\n"# why"\r\n',
+    );
+  });
+
   test('a currency without minor units is written whole', () {
     final csv = salesTaxWorksheetCsv(
       _rows.sublist(2),

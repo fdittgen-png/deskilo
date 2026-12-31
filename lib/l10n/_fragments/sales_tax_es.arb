@@ -68,6 +68,7 @@
   "@salesTaxWorksheetEmpty": {
     "description": "#2362 sales tax: salesTaxWorksheetEmpty"
   },
+  "salesTaxTillReason": "La declaración del impuesto sobre las ventas no contiene nada de la caja: un recibo no indica a qué estado ni a qué autoridad fiscal corresponde su impuesto.",
   "taxCertTitle": "Certificados de exención",
   "@taxCertTitle": {
     "description": "#2362 sales tax: taxCertTitle"
