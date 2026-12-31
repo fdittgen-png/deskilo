@@ -36,6 +36,12 @@ export function documentOf(file, line) {
   return number && table(file, 'Documents').find((d) => d.ID === number);
 }
 
+/** Whether [line] asks money for somebody whom the plan leaves out of the suppliers, such as wages: no record is there that a bill could name. */
+export const ofNoSupplier = (file, { line, plan }) => {
+  const doc = documentOf(file, line);
+  return doc?.Buyer === plan.id && !!plan.outfit?.leaveOut?.includes(doc.Seller);
+};
+
 /** The name that [who], a buyer or a seller of a document, has in the lists: a business of the town is written there by its whole name. */
 const listedAs = (file, who) => table(file, 'Workspaces').find((w) => w.ID === who)?.Business ?? who;
 

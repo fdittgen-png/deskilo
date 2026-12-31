@@ -77,4 +77,7 @@ test('a bill comes from a supplier of the business: money for wages that the pla
   const context = { file, book: { of: () => undefined } }, left = { ...plan, outfit: { leaveOut: ['Light South'] } };
   assert.equal(wayOf(context, the('A2')), bill);
   assert.equal(wayOf(context, { ...the('A2'), plan: left }), null, 'nobody has a record for it that a bill could name');
+  const lock = { id: 'A9', kind: 'Lock', business: 'LA', date: '2031-01-31', detail: '' }, all = [the('A1').line, the('A2').line, lock];
+  assert.deepEqual(needsOf(context, { line: lock, plan, all }), ['A1', 'A2']);
+  assert.deepEqual(needsOf(context, { line: lock, plan: left, all }), ['A1'], 'the month closes without the wages');
 });

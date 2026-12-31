@@ -20,13 +20,10 @@ import { bookForClient, booksLesson, comeToLesson, holdsLesson, sellsTicket } fr
 import { comparePlan, readsPlan } from './plans.mjs';
 import { putOnTab, putsOnTab, takenByTab } from './tabs.mjs';
 import { closeDay, closesTill, sell, sellsAtTill } from './till.mjs';
-import { bill, documentOf, euros, fromStock, goodsOf, invoice, match, matches, matchSupplier, onStatement, order, paysSupplier, receive, settle } from './trade.mjs';
+import { bill, documentOf, euros, fromStock, goodsOf, invoice, match, matches, matchSupplier, ofNoSupplier, onStatement, order, paysSupplier, receive, settle } from './trade.mjs';
 
-/** Whether [line] is the bill of a supplier, of a business of the town or of one outside; who is left out of the outfit has no record a bill could name. */
-const buys = ({ file }, { line, plan }) => {
-  const doc = documentOf(file, line);
-  return doc?.Buyer === plan.id && !plan.outfit?.leaveOut?.includes(doc.Seller);
-};
+/** Whether [line] is the bill of a supplier, of a business of the town or of one outside. */
+const buys = ({ file }, { line, plan }) => documentOf(file, line)?.Buyer === plan.id && !ofNoSupplier(file, { line, plan });
 
 /** Whether [line] sells what an invoice with a line of text can say: a pass and a class have a sale of their own. */
 const invoices = ({ file }, { line, plan }) => {

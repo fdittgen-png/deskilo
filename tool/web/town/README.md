@@ -117,6 +117,8 @@ node tool/web/town/town.mjs live SCENARIO PLAN --from 2031-01-01 --to 2031-01-05
   town and for whoever fetches the goods at the counter.
 - **returns.mjs** credits a customer the whole invoice that a "Credit note" of the scenario names, pays the money back on it ("Refund"), and records
   the credit note of a supplier. A closed month takes none of them. Money that a supplier sends back has no way yet.
+- Whoever stands under "leaveOut" is no supplier: money that goes to them, such as wages, is a gap, and the month closes without it. The owner can
+  open the month again.
 - **hours.mjs** makes the projects with their teams and records the hours of each person on them. A project needs a
   customer, so work for the business itself is kept on one whose customer is the business. A project without a "rate" in the plan takes
   hours that are not billable: the app asks for no price then. `town.mjs hours SCENARIO PLAN --to 2031-01-31 --only BA` records what had no

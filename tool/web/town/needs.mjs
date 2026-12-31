@@ -12,7 +12,7 @@ import { quoteFor } from './quotes.mjs';
 import { table } from './reader.mjs';
 import { creditFor, creditOf } from './returns.mjs';
 import { closesTill, ticketOf } from './till.mjs';
-import { documentOf, fromStock, invoicedBy } from './trade.mjs';
+import { documentOf, fromStock, invoicedBy, ofNoSupplier } from './trade.mjs';
 
 /** What only a member can do or be charged for, so they have to have joined first. */
 const OF_MEMBERS = new Set(['Reservation', 'Check-in', 'Attendance', 'Tab', 'Entitlement']);
@@ -26,7 +26,8 @@ const numberIn = (detail) => /^F\d+/.exec(detail ?? '')?.[0];
 /** What each kind builds on, as IDs; [all] are the lines of the day and [rows] those of the business. */
 const NEEDS = {
   Close: (_, { all }) => closingNeeds.Close(all),
-  Lock: (_, { all }) => closingNeeds.Lock(all),
+  // money that has no way would hold the month open for ever; it is named as a gap, and the owner can open the month again
+  Lock: ({ file }, { plan, all }) => closingNeeds.Lock(all.filter((line) => !ofNoSupplier(file, { line, plan }))),
   'Check-in': (_, { line, all }, rows) => [
     ...all.filter((l) => l.kind === 'Reservation' && l.link === line.link && deskIn(l.detail)?.desk === deskIn(line.detail)?.desk).map((l) => l.id),
     // a desk that was paid and booked on a day before names the day, and no desk
