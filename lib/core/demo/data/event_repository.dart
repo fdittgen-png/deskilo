@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:convert';
 
-import 'package:deskilo/features/events/data/asked_half_days.dart';
 import 'package:deskilo/features/events/domain/event_decision.dart';
 import 'package:deskilo/features/events/domain/event_repository.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
@@ -831,11 +830,16 @@ class FakeEventRepository implements EventRepository {
     String workspaceId, {
     required String memberId,
     required String period,
-  }) async => askedHalfDaysOf(
-    events.where((e) => e.workspaceId == workspaceId && _mayRead(e)),
-    memberId: memberId,
-    period: period,
-  );
+  }) async => [
+    for (final e in events)
+      if (e.workspaceId == workspaceId &&
+          _mayRead(e) &&
+          e.type == EventType.quota &&
+          e.isPending &&
+          e.actorMemberId == memberId &&
+          e.payload['period'] == period)
+        if (e.payload['half_days'] case final int halfDays) halfDays,
+  ].fold<int>(0, (sum, halfDays) => sum + halfDays);
 
   @override
   Future<String> requestQuotaExtension(

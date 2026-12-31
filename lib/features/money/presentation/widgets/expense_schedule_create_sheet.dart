@@ -301,7 +301,11 @@ Future<bool> showCreateExpenseScheduleSheet(
               label: l10n.moneyDescriptionLabel,
             ),
             if (mayContract && !draft.payerDecided)
-              SchedulePayerChoice(value: draft.payer, onChanged: (v) => setSheetState(() => draft.payer = v)),
+              SchedulePayerChoice(
+                key: const ValueKey('schedule-payer-choice'),
+                value: draft.payer,
+                onChanged: (v) => setSheetState(() => draft.payer = v),
+              ),
           ]),
           // the VAT of a contract of the business is on its supplier's bills
           if (draft.payer == SchedulePayer.person)

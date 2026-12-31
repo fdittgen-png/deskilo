@@ -6651,6 +6651,7 @@ const Set<String> uiKeys = {
   'schedule-finished',
   'schedule-new',
   'schedule-payer',
+  'schedule-payer-choice',
   'schedule-preview',
   'schedule-starts',
   'schedule-submit',

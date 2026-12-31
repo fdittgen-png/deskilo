@@ -70,7 +70,7 @@ class ExpenseScheduleSending {
     final sent = _sent;
     final requestId = sent != null && (again || sent.said == draft.content) ? sent.requestId : newRequestId();
     _sent = (said: draft.content, requestId: requestId);
-    ScheduleSent? came;
+    ScheduleSent answer = const ScheduleIncomplete();
     Object? failure;
     // from here on it may stand, whatever becomes of the page behind the form
     _unanswered = true;
@@ -79,7 +79,7 @@ class ExpenseScheduleSending {
       domain: 'money',
       message: 'create expense schedule failed',
       requestId: requestId,
-      action: () async => came = await command.schedule(
+      action: () async => answer = await command.schedule(
         workspaceId,
         draft,
         requestId: requestId,
@@ -92,15 +92,10 @@ class ExpenseScheduleSending {
       },
     );
     _unanswered = failure != null && requestMayStand(failure!);
-    _refused = switch (came) {
-      ScheduleDetailRefused(:final detail) => detail,
-      null => _refused, // no news of an agreement that is recorded
-      _ => null,
-    };
-    final fate = switch (came) {
-      ScheduleRecorded(:final status) => _fateOf(status),
-      _ => null,
-    };
+    final came = answer;
+    // a failure is no news of an agreement that is recorded
+    if (failure == null) _refused = came is ScheduleDetailRefused ? came.detail : null;
+    final fate = came is ScheduleRecorded ? _fateOf(came.status) : null;
     if (fate == RequestFate.gone) _sent = null;
     if (!context.mounted) return problem == null;
     // Also without an answer: the lists then show whether it arrived.
@@ -122,7 +117,7 @@ class ExpenseScheduleSending {
           wayOut: refusalLinkOf(l10n, reason),
         );
         return false;
-      case ScheduleIncomplete() || null:
+      case ScheduleIncomplete():
         AppSnack.error(context, l10n.scheduleMissingFields);
         return false;
     }

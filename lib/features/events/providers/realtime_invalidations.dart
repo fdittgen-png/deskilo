@@ -3,7 +3,6 @@
 // #2495 — what the events feature caches, by table. Composed in
 // lib/app/realtime_invalidations.dart.
 import '../../../core/realtime/invalidation_registry.dart';
-import 'asked_half_days_provider.dart';
 import 'event_providers.dart';
 
 final eventsInvalidations = [

@@ -11,7 +11,6 @@ import '../domain/event_decision.dart';
 import '../domain/event_repository.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
-import 'asked_half_days.dart';
 import 'supabase_stuck_decisions.dart';
 
 class SupabaseEventRepository with SupabaseStuckDecisions implements EventRepository {
@@ -171,7 +170,11 @@ class SupabaseEventRepository with SupabaseStuckDecisions implements EventReposi
             .eq('payload->>period', period),
       ),
     );
-    return askedHalfDaysOf(rows.map(_fromRow), memberId: memberId, period: period);
+    var halfDays = 0;
+    for (final event in rows.map(_fromRow)) {
+      if (event.payload['half_days'] case final int asked) halfDays += asked;
+    }
+    return halfDays;
   }
 
   @override
