@@ -1695,7 +1695,8 @@ A line marked **Sold from stock** on an invoice without a month (or on an accept
 
 **Good to know**
 
-- Issuing takes the goods out. When you choose **Issue the invoice**, the goods leave the place named in **Stock settings** → **Stock rules** → **Place goods sold on an invoice leave from**, in the same step as the invoice is numbered. An item kept by lot leaves from the lot the line names, else from the earliest expiry first; an item kept piece by piece leaves as the pieces the line names.
+- With **Goods deliveries** on, issuing takes nothing out of the stock: the goods leave it when you press **Deliver** on the page of the invoice, in parts or all at once. See [Deliver goods apart from the invoice](#deliver-goods-apart-from-the-invoice).
+- Without them, issuing takes the goods out. When you choose **Issue the invoice**, the goods leave the place named in **Stock settings** → **Stock rules** → **Place goods sold on an invoice leave from**, in the same step as the invoice is numbered. An item kept by lot leaves from the lot the line names, else from the earliest expiry first; an item kept piece by piece leaves as the pieces the line names.
 - A shortage is told before the issue. **Check the invoice** names the line whose goods are not on hand. Issuing it is refused, and nothing is numbered, unless the business allows **Stock may go below zero**. Even then, an item kept by lot or piece by piece never goes below zero.
 - Cancelling the invoice asks where its goods are. What is back returns to the place it left, with its lot and its pieces, recorded as a customer return of that invoice; what the customer keeps is listed on their page. Goods already returned through the stock are not asked about. See [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
 - A monthly invoice carries no stock items, and its stock is not touched.
