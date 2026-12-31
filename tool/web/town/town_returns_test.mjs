@@ -7,6 +7,7 @@ import { wayOf } from './acts.mjs';
 import { figuresOf } from './compare.mjs';
 import { needsOf } from './needs.mjs';
 import { credit, creditOf, payBack, takeSupplierCredit } from './returns.mjs';
+import { bill } from './trade.mjs';
 
 /** The shop sold a lamp that came back, and its supplier takes back the bill for it. */
 const file = {
@@ -70,4 +71,10 @@ test('a credit note lowers what was invoiced in its month, once it is done', () 
   done.add('A4');
   assert.equal(figuresOf(file, book, 'LA', '2031-01-04').invoiced, 0);
   assert.equal(figuresOf(file, book, 'LA', '2031-01-03').invoiced, 6500, 'not before its day');
+});
+
+test('a bill comes from a supplier of the business: money for wages that the plan leaves out has no way', () => {
+  const context = { file, book: { of: () => undefined } }, left = { ...plan, outfit: { leaveOut: ['Light South'] } };
+  assert.equal(wayOf(context, the('A2')), bill);
+  assert.equal(wayOf(context, { ...the('A2'), plan: left }), null, 'nobody has a record for it that a bill could name');
 });
