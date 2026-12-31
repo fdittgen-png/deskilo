@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 540,
-            "columns": 8797,
+            "tables": 542,
+            "columns": 8835,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1477
+            "foreignKeys": 1491
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "a9adf25c67199954974c8b91996470b4c4af35417ce43aa4a76b304eaf0d3350",
+        "checksum": "5b775933a5b6756eb20aea84ebc531a6cbe124006c6ea7abcf1efb0abf4e48c8",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1551,
+        "schemaMarker": 1555,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -23075,7 +23075,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'former_member_stays_customer'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'request_member_status_change'::text, 'project_milestone'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))"
+                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'former_member_stays_customer'::text, 'billing_customer_becomes_member'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text, 'absence_request'::text, 'absence_withdraw'::text, 'absence_report'::text, 'absence_extend'::text, 'absence_return'::text, 'take_on_stage'::text, 'project_create'::text, 'charges_to_next_bill'::text, 'request_member_status_change'::text, 'project_milestone'::text, 'project_add'::text, 'project_convert'::text, 'project_invoice'::text])))"
                 },
                 {
                     "name": "command_request_pkey",
@@ -26686,6 +26686,426 @@
         },
         {
             "kind": "table",
+            "name": "counter_goods_short",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "receipt_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "receipt_line_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "item_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "variant_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "lot_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "piece",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "location_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "direction",
+                    "type": "text",
+                    "default": "'out'::text",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "quantity",
+                    "type": "numeric(18,6)",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "unit",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "reason",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 15
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 19
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "counter_goods_short_item",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX counter_goods_short_item ON public.counter_goods_short USING btree (workspace_id, item_id)"
+                },
+                {
+                    "name": "counter_goods_short_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX counter_goods_short_pkey ON public.counter_goods_short USING btree (id)"
+                },
+                {
+                    "name": "counter_goods_short_receipt",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX counter_goods_short_receipt ON public.counter_goods_short USING btree (receipt_id)"
+                },
+                {
+                    "name": "counter_goods_short_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX counter_goods_short_workspace_id_id_key ON public.counter_goods_short USING btree (workspace_id, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "counter_goods_short_direction_check",
+                    "type": "check",
+                    "columns": [
+                        "direction"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((direction = ANY (ARRAY['out'::text, 'back'::text])))"
+                },
+                {
+                    "name": "counter_goods_short_piece_check",
+                    "type": "check",
+                    "columns": [
+                        "piece"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((piece IS NULL) OR (char_length(piece) <= 200)))"
+                },
+                {
+                    "name": "counter_goods_short_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "counter_goods_short_quantity_check",
+                    "type": "check",
+                    "columns": [
+                        "quantity"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((quantity > (0)::numeric))"
+                },
+                {
+                    "name": "counter_goods_short_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((reason = ANY (ARRAY['not_enough'::text, 'lot'::text, 'piece'::text, 'not_kept'::text, 'ledger_off'::text, 'no_place'::text, 'refused'::text])))"
+                },
+                {
+                    "name": "counter_goods_short_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "counter_goods_short_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "counter_goods_short_workspace_id_item_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "item_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, item_id) REFERENCES services(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "services",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "counter_goods_short_workspace_id_location_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "location_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, location_id) REFERENCES stock_locations(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "stock_locations",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "counter_goods_short_workspace_id_lot_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "lot_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, lot_id) REFERENCES stock_lots(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "stock_lots",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "counter_goods_short_workspace_id_receipt_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "receipt_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, receipt_id) REFERENCES counter_receipts(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "counter_receipts",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "counter_goods_short_workspace_id_receipt_line_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "receipt_line_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, receipt_line_id) REFERENCES counter_receipt_lines(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "counter_receipt_lines",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "counter_goods_short_workspace_id_variant_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "variant_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, variant_id) REFERENCES item_variants(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "item_variants",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "counter_grand_totals",
             "schema": "public",
             "columns": [
@@ -29712,7 +30132,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((state = ANY (ARRAY['draft'::text, 'finalized'::text])))"
+                    "definition": "CHECK ((state = ANY (ARRAY['draft'::text, 'finalized'::text, 'ended'::text])))"
                 },
                 {
                     "name": "counter_receipts_total_minor_sign",
@@ -30768,6 +31188,24 @@
                     "type": "bigint",
                     "notNull": false,
                     "position": 24
+                },
+                {
+                    "name": "given_back_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 25
+                },
+                {
+                    "name": "given_back_by_member_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 26
+                },
+                {
+                    "name": "given_back_ref",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 27
                 }
             ],
             "indexes": [
@@ -30838,6 +31276,57 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((((cash_given_minor IS NULL) AND (change_minor IS NULL)) OR ((kind = 'cash'::text) AND (cash_given_minor >= amount_minor) AND (change_minor = (cash_given_minor - amount_minor)))))"
+                },
+                {
+                    "name": "counter_tenders_given_back",
+                    "type": "check",
+                    "columns": [
+                        "given_back_at",
+                        "given_back_by_member_id",
+                        "given_back_ref",
+                        "kind",
+                        "state"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((given_back_at IS NULL) = (given_back_by_member_id IS NULL)) AND ((given_back_at IS NULL) = (given_back_ref IS NULL)) AND ((given_back_at IS NULL) OR ((kind = 'card'::text) AND (state = 'accepted'::text)))))"
+                },
+                {
+                    "name": "counter_tenders_given_back_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "given_back_by_member_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, given_back_by_member_id) REFERENCES members(workspace_id, id)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "counter_tenders_given_back_ref_check",
+                    "type": "check",
+                    "columns": [
+                        "given_back_ref"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((given_back_ref IS NULL) OR ((char_length(given_back_ref) >= 1) AND (char_length(given_back_ref) <= 200))))"
                 },
                 {
                     "name": "counter_tenders_kind_check",
@@ -62751,6 +63240,365 @@
         },
         {
             "kind": "table",
+            "name": "ledger_charge_moves",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "charge_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "reversal_ledger_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "to_charge_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "from_period",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "to_period",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "actor_member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "moved_at",
+                    "type": "timestamp with time zone",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "ledger_charge_moves_actor",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX ledger_charge_moves_actor ON public.ledger_charge_moves USING btree (workspace_id, actor_member_id)"
+                },
+                {
+                    "name": "ledger_charge_moves_back",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX ledger_charge_moves_back ON public.ledger_charge_moves USING btree (reversal_ledger_id)"
+                },
+                {
+                    "name": "ledger_charge_moves_charge",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX ledger_charge_moves_charge ON public.ledger_charge_moves USING btree (workspace_id, charge_id)"
+                },
+                {
+                    "name": "ledger_charge_moves_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX ledger_charge_moves_once ON public.ledger_charge_moves USING btree (charge_id)"
+                },
+                {
+                    "name": "ledger_charge_moves_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX ledger_charge_moves_pkey ON public.ledger_charge_moves USING btree (id)"
+                },
+                {
+                    "name": "ledger_charge_moves_reversal",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX ledger_charge_moves_reversal ON public.ledger_charge_moves USING btree (workspace_id, reversal_ledger_id)"
+                },
+                {
+                    "name": "ledger_charge_moves_to",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX ledger_charge_moves_to ON public.ledger_charge_moves USING btree (workspace_id, to_charge_id)"
+                },
+                {
+                    "name": "ledger_charge_moves_workspace",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX ledger_charge_moves_workspace ON public.ledger_charge_moves USING btree (workspace_id, member_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "ledger_charge_moves_once",
+                    "type": "unique",
+                    "columns": [
+                        "charge_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (charge_id)"
+                },
+                {
+                    "name": "ledger_charge_moves_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "ledger_charge_moves_workspace_id_actor_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "actor_member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, actor_member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "ledger_charge_moves_workspace_id_charge_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "charge_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, charge_id) REFERENCES ledger_entries(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "ledger_entries",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "ledger_charge_moves_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "ledger_charge_moves_workspace_id_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "ledger_charge_moves_workspace_id_reversal_ledger_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "reversal_ledger_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, reversal_ledger_id) REFERENCES ledger_entries(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "ledger_entries",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "ledger_charge_moves_workspace_id_to_charge_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "to_charge_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, to_charge_id) REFERENCES ledger_entries(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "ledger_entries",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "ledger_credit_moves",
             "schema": "public",
             "columns": [
@@ -85557,6 +86405,19 @@
                     "definition": "CHECK ((billable OR (kind = ANY (ARRAY['Time'::text, 'Sale'::text]))))"
                 },
                 {
+                    "name": "project_entries_billed_price",
+                    "type": "check",
+                    "columns": [
+                        "sell",
+                        "kind",
+                        "billable"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((sell IS NOT NULL) OR (kind <> ALL (ARRAY['Time'::text, 'Sale'::text])) OR ((kind = 'Time'::text) AND (NOT billable))))"
+                },
+                {
                     "name": "project_entries_check",
                     "type": "check",
                     "columns": [
@@ -85567,18 +86428,6 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((place IS NULL) OR ((kind = 'Event'::text) AND ((char_length(place) >= 1) AND (char_length(place) <= 120)))))"
-                },
-                {
-                    "name": "project_entries_check1",
-                    "type": "check",
-                    "columns": [
-                        "kind",
-                        "sell"
-                    ],
-                    "inherited": false,
-                    "validated": true,
-                    "deferrable": false,
-                    "definition": "CHECK (((kind <> ALL (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NOT NULL)))"
                 },
                 {
                     "name": "project_entries_check5",
