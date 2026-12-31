@@ -340,6 +340,8 @@ Une entreprise sous le seuil des petites entreprises ne facture pas la TVA. DesK
 - Si une facture en Allemagne ou en France est marquée comme payée sans que le jour ait été enregistré, l’avis la nomme et ne la compte pas.
 - En France, une nouvelle règle vaut depuis le 1er juillet 2026, et l’app l’applique à 2026 et à chaque année suivante : c’est le jour où la TVA serait exigible qui compte. Un service compte le jour où il est payé, ou le jour de sa facture si vous avez choisi cela pour votre TVA. Les biens comptent le jour de leur livraison, ou le jour de la facture si elle n’indique pas de jour de livraison.
 - Pour 2025 et les années précédentes en France, et dans tous les autres pays, l’app compte une facture le jour où elle est émise. En France, une facture de service émise en décembre 2025 et payée en janvier 2026 compte donc dans les deux années.
+- En France, des biens livrés en 2025 et facturés en 2026 peuvent ne compter dans aucune des deux années, car 2025 retient le jour de la facture et 2026 le jour de la livraison. L’avis nomme ces factures avec le montant des biens hors TVA, encore en 2027. Demandez à votre comptable à quelle année ils appartiennent.
+- La règle française n’a pas encore été confirmée par un professionnel de la fiscalité. L’avis le dit là où il indique le jour qui compte.
 - En France, l’année où vous commencez, les limites sont réduites aux jours restants de l’année. L’app ne connaît pas votre premier jour d’activité et montre les limites entières.
 - L’app ne change jamais votre réglage de TVA d’elle-même et ne décide pas quelle vente est la première avec TVA. Demandez à votre service des impôts.
 

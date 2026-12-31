@@ -70113,6 +70113,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: ', $total together',
       one: '',
+      zero: '',
     );
     return 'These goods count in no year, because the rule changed between the year of their delivery and the year of their invoice: $documents$_temp0$_temp1. Ask your accountant in which year they belong.';
   }

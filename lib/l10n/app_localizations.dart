@@ -106627,7 +106627,7 @@ abstract class AppLocalizations {
   /// Names the invoices with goods that count in no year for the limit: up to three with the amount of these goods before VAT, how many more there are, and the sum of all of them when there is more than one
   ///
   /// In en, this message translates to:
-  /// **'These goods count in no year, because the rule changed between the year of their delivery and the year of their invoice: {documents}{more, plural, =0{} one{ and 1 more} other{ and {more} more}}{count, plural, one{} other{, {total} together}}. Ask your accountant in which year they belong.'**
+  /// **'These goods count in no year, because the rule changed between the year of their delivery and the year of their invoice: {documents}{more, plural, =0{} one{ and 1 more} other{ and {more} more}}{count, plural, =0{} one{} other{, {total} together}}. Ask your accountant in which year they belong.'**
   String smallBusinessBetweenRules(
     String documents,
     int more,

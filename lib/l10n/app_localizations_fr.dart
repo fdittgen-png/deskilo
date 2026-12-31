@@ -70941,6 +70941,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: ', $total au total',
       one: '',
+      zero: '',
     );
     return 'Ces biens ne comptent dans aucune année, car la règle a changé entre l’année de leur livraison et celle de leur facture : $documents$_temp0$_temp1. Demandez à votre comptable à quelle année ils appartiennent.';
   }

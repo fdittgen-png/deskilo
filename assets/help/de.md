@@ -9147,6 +9147,8 @@ Ein Betrieb unter der Grenze für Kleinunternehmer berechnet keine Umsatzsteuer.
 - Ist eine Rechnung in Deutschland oder in Frankreich als bezahlt vermerkt, aber kein Zahlungstag festgehalten, nennt der Hinweis sie und zählt sie nicht mit.
 - In Frankreich gilt seit dem 1. Juli 2026 eine neue Regel, und die App wendet sie für 2026 und jedes spätere Jahr an: Es zählt der Tag, an dem die Umsatzsteuer fällig würde. Eine Dienstleistung zählt am Tag ihrer Zahlung, oder am Tag ihrer Rechnung, wenn Sie das für Ihre Umsatzsteuer gewählt haben. Waren zählen am Tag ihrer Lieferung, oder am Tag der Rechnung, wenn sie keinen Liefertag nennt.
 - Für 2025 und frühere Jahre in Frankreich und in jedem anderen Land zählt die App eine Rechnung am Tag ihrer Ausstellung. Eine Rechnung für eine Dienstleistung in Frankreich, die im Dezember 2025 ausgestellt und im Januar 2026 bezahlt wurde, zählt deshalb in beiden Jahren.
+- Waren, die in Frankreich 2025 geliefert und 2026 berechnet wurden, können in keinem der beiden Jahre zählen, weil 2025 nach dem Tag der Rechnung fragt und 2026 nach dem Tag der Lieferung. Der Hinweis nennt diese Rechnungen mit dem Betrag der Waren ohne Umsatzsteuer, auch noch 2027. Fragen Sie Ihre Steuerberatung, in welches Jahr sie gehören.
+- Die französische Regel ist noch nicht von einer Steuerberatung bestätigt. Der Hinweis sagt das dort, wo er den Tag nennt, der zählt.
 - In Frankreich sind die Grenzen im Jahr der Gründung auf die restlichen Tage des Jahres gekürzt. Die App kennt Ihren ersten Geschäftstag nicht und zeigt die vollen Grenzen.
 - Die App ändert Ihre Einstellung zur Umsatzsteuer nie von selbst und entscheidet nicht, welcher Verkauf der erste mit Umsatzsteuer ist. Fragen Sie Ihr Finanzamt.
 

@@ -340,6 +340,8 @@ A business below the limit for small businesses charges no VAT. DesKilo compares
 - If an invoice in Germany or in France is marked as paid but nobody recorded the day, the notice names it and does not count it.
 - In France a new rule holds from 1 July 2026, and the app uses it for 2026 and every later year: the day counts on which the VAT would fall due. A service counts on the day it is paid, or on the day of its invoice if you chose that for your VAT. Goods count on the day they are delivered, or on the day of the invoice if it names no delivery day.
 - For 2025 and earlier years in France, and in every other country, the app counts an invoice on the day it is issued. An invoice for a service in France that was issued in December 2025 and paid in January 2026 therefore counts in both years.
+- Goods that were delivered in France in 2025 and invoiced in 2026 can count in neither year, because 2025 asks for the day of the invoice and 2026 for the day of delivery. The notice names these invoices with the amount of the goods without VAT, and it still does so in 2027. Ask your accountant in which year they belong.
+- The French rule has not been confirmed by a tax professional yet. The notice says so where it names the day that counts.
 - In France, in the year you start, the limits are reduced to the days left in the year. The app does not know your first day of business and shows the full limits.
 - The app never changes your VAT setting by itself, and it does not decide which sale is the first with VAT. Ask your tax office.
 

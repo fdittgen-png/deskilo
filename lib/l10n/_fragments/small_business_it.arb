@@ -18,6 +18,6 @@
   "smallBusinessUnpaid": "Non ancora pagato: {amount} da {count, plural, one{1 fattura} other{{count} fatture}}. L’importo conta quando arriva il denaro.",
   "smallBusinessToGiveBack": "Ancora da restituire: {amount}. L’importo è sottratto quando Lei lo restituisce.",
   "smallBusinessUndated": "Pagato, ma senza giorno di pagamento registrato: {documents}{more, plural, =0{} one{ e 1 altro} other{ e altri {more}}}. Questi importi mancano nel Suo fatturato del {year}.",
-  "smallBusinessBetweenRules": "Questi beni non contano in nessun anno, perché la regola è cambiata tra l’anno della loro consegna e quello della loro fattura: {documents}{more, plural, =0{} one{ e 1 altro} other{ e altri {more}}}{count, plural, one{} other{, {total} in tutto}}. Chieda al Suo commercialista a quale anno appartengono.",
+  "smallBusinessBetweenRules": "Questi beni non contano in nessun anno, perché la regola è cambiata tra l’anno della loro consegna e quello della loro fattura: {documents}{more, plural, =0{} one{ e 1 altro} other{ e altri {more}}}{count, plural, =0{} one{} other{, {total} in tutto}}. Chieda al Suo commercialista a quale anno appartengono.",
   "smallBusinessRuleUnconfirmed": "{message} Questa regola non è ancora stata confermata da un professionista fiscale."
 }

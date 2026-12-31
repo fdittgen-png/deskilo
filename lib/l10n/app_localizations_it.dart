@@ -70720,6 +70720,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: ', $total in tutto',
       one: '',
+      zero: '',
     );
     return 'Questi beni non contano in nessun anno, perché la regola è cambiata tra l’anno della loro consegna e quello della loro fattura: $documents$_temp0$_temp1. Chieda al Suo commercialista a quale anno appartengono.';
   }
