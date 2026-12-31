@@ -94,5 +94,11 @@
   "vatRegister347Sii": "Un espacio que lleva los libros registro del IVA a través del SII no presenta el modelo 347: la AEAT ya dispone de sus facturas.",
   "@vatRegister347Sii": {
     "description": "#2363 VAT registers (ES, IT): vatRegister347Sii"
-  }
+  },
+  "vatRegisterItCorrispettivi": "Ventas de la caja por día (CSV)",
+  "vatRegisterItCorrispettiviNote": "Las ventas de la caja para sus libros y para compararlas con lo que la caja ha transmitido. Su asesor le dirá si su empresa todavía tiene que llevar un registro así.",
+  "vatRegisterItCorrispettiviEmpty": "La caja no ha vendido nada en este periodo.",
+  "vatRegisterTillUnread": "No se ha guardado el archivo: no se han podido leer las ventas de la caja y, sin ellas, no coincidiría con la declaración. Inténtelo de nuevo.",
+  "vatRegisterTillOffUnread": "La caja está desactivada y no se ha podido leer si vendió algo en este periodo. Si fue así, esas ventas faltan en este archivo.",
+  "vatRegisterNotInFile": "No está en este archivo"
 }

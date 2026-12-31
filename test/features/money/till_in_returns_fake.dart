@@ -44,6 +44,16 @@ class FakeTillVatDays implements TillVatDaysReader {
   TillVatDays held = const TillVatDays();
   List<int> ofYears = const [];
 
+  /// The receipts as issued, and the periods they were asked for.
+  TillIssued ofReceipts = const TillIssued();
+  final List<TillReturnPeriod> asked = [];
+
+  @override
+  Future<TillIssued> issued(TillReturnPeriod period) async {
+    asked.add(period);
+    return unreadable ? throw StateError('no answer') : ofReceipts;
+  }
+
   @override
   Future<TillVatDays> read(TillReturnPeriod period) async => unreadable ? throw StateError('no answer') : held;
   @override

@@ -41817,6 +41817,9 @@
   "@vatRegisterEsSii": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterEsSii"
   },
+  "vatRegisterItCorrispettivi": "Tageseinnahmen der Kasse (CSV)",
+  "vatRegisterItCorrispettiviEmpty": "Die Kasse hat in diesem Zeitraum nichts verkauft.",
+  "vatRegisterItCorrispettiviNote": "Die Einnahmen der Kasse für Ihre Bücher und zum Vergleich mit dem, was die Kasse übermittelt hat. Ob Ihr Unternehmen ein solches Register noch führen muss, sagt Ihnen Ihre Beraterin oder Ihr Berater.",
   "vatRegisterItRegistro": "Register der ausgestellten Rechnungen (CSV)",
   "@vatRegisterItRegistro": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterItRegistro"
@@ -41825,6 +41828,9 @@
   "@vatRegisterNif": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterNif"
   },
+  "vatRegisterNotInFile": "Nicht in dieser Datei",
+  "vatRegisterTillOffUnread": "Die Kasse ist ausgeschaltet, und es konnte nicht gelesen werden, ob sie in diesem Zeitraum etwas verkauft hat. Falls ja, fehlen diese Verkäufe in dieser Datei.",
+  "vatRegisterTillUnread": "Die Datei wurde nicht gespeichert: Die Verkäufe an der Kasse konnten nicht gelesen werden, und ohne sie würde sie nicht zur Voranmeldung passen. Versuchen Sie es noch einmal.",
   "vatReportByRate": "Summen je Satz",
   "@vatReportByRate": {
     "description": "#878 VAT review / report: vatReportByRate"

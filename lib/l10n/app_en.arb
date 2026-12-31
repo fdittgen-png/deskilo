@@ -110085,6 +110085,18 @@
   "@vatRegisterEsSii": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterEsSii"
   },
+  "vatRegisterItCorrispettivi": "Takings of the till by day (CSV)",
+  "@vatRegisterItCorrispettivi": {
+    "description": "Button beside an Italian VAT return: saves what the till sold, by day and rate"
+  },
+  "vatRegisterItCorrispettiviEmpty": "The till sold nothing in this period.",
+  "@vatRegisterItCorrispettiviEmpty": {
+    "description": "Shown when that file would hold nothing"
+  },
+  "vatRegisterItCorrispettiviNote": "The takings of the till for your books, to compare with what the till transmitted. Whether your business still has to keep such a register, your adviser can tell you.",
+  "@vatRegisterItCorrispettiviNote": {
+    "description": "One sentence under that button: what the file is, and that the adviser says whether such a register is still a duty"
+  },
   "vatRegisterItRegistro": "Register of issued invoices (CSV)",
   "@vatRegisterItRegistro": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterItRegistro"
@@ -110092,6 +110104,18 @@
   "vatRegisterNif": "Enter the NIF of the workspace as its VAT number (nine characters, ES first if you like): the file names it.",
   "@vatRegisterNif": {
     "description": "#2363 VAT registers (ES, IT): vatRegisterNif"
+  },
+  "vatRegisterNotInFile": "Not in this file",
+  "@vatRegisterNotInFile": {
+    "description": "Title of the dialog that names, before a register is saved, what of the till it does not hold"
+  },
+  "vatRegisterTillOffUnread": "The till is switched off, and it could not be read whether it sold anything in this period. If it did, those sales are missing from this file.",
+  "@vatRegisterTillOffUnread": {
+    "description": "Shown before a register is saved when the till is switched off and its past sales could not be read"
+  },
+  "vatRegisterTillUnread": "The file was not saved: the sales at the till could not be read, and without them it would not match the return. Try again.",
+  "@vatRegisterTillUnread": {
+    "description": "Shown when a register of issued invoices (Spain) or the takings (Italy) cannot be made because the till did not answer"
   },
   "vatReportByRate": "Totals per rate",
   "@vatReportByRate": {

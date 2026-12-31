@@ -127375,6 +127375,24 @@ abstract class AppLocalizations {
   /// **'SII: issued invoices (XML)'**
   String get vatRegisterEsSii;
 
+  /// Button beside an Italian VAT return: saves what the till sold, by day and rate
+  ///
+  /// In en, this message translates to:
+  /// **'Takings of the till by day (CSV)'**
+  String get vatRegisterItCorrispettivi;
+
+  /// Shown when that file would hold nothing
+  ///
+  /// In en, this message translates to:
+  /// **'The till sold nothing in this period.'**
+  String get vatRegisterItCorrispettiviEmpty;
+
+  /// One sentence under that button: what the file is, and that the adviser says whether such a register is still a duty
+  ///
+  /// In en, this message translates to:
+  /// **'The takings of the till for your books, to compare with what the till transmitted. Whether your business still has to keep such a register, your adviser can tell you.'**
+  String get vatRegisterItCorrispettiviNote;
+
   /// #2363 VAT registers (ES, IT): vatRegisterItRegistro
   ///
   /// In en, this message translates to:
@@ -127386,6 +127404,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the NIF of the workspace as its VAT number (nine characters, ES first if you like): the file names it.'**
   String get vatRegisterNif;
+
+  /// Title of the dialog that names, before a register is saved, what of the till it does not hold
+  ///
+  /// In en, this message translates to:
+  /// **'Not in this file'**
+  String get vatRegisterNotInFile;
+
+  /// Shown before a register is saved when the till is switched off and its past sales could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The till is switched off, and it could not be read whether it sold anything in this period. If it did, those sales are missing from this file.'**
+  String get vatRegisterTillOffUnread;
+
+  /// Shown when a register of issued invoices (Spain) or the takings (Italy) cannot be made because the till did not answer
+  ///
+  /// In en, this message translates to:
+  /// **'The file was not saved: the sales at the till could not be read, and without them it would not match the return. Try again.'**
+  String get vatRegisterTillUnread;
 
   /// #878 VAT review / report: vatReportByRate
   ///
