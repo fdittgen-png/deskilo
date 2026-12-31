@@ -47,6 +47,7 @@ FakePurchaseOrderRepository demoPurchaseOrders(
             orderId: order.id,
             acceptedCents: order.acceptedCents,
             acceptedGrossCents: order.acceptedGrossCents,
+            acceptedLines: order.lines.where((l) => !l.receivedQuantity.isZero).length,
             currency: order.currency,
           );
   };

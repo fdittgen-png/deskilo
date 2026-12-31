@@ -7218,7 +7218,7 @@ routine public.interworkspace_terms_change(p_old jsonb, p_new jsonb) -> jsonb | 
 routine public.interworkspace_told(p_workspace_id uuid, p_id uuid, p_change_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:0d9a32f2b28f
 routine public.interworkspace_variant_named(p_item uuid, p_name text) -> uuid | function | definer | stable | exec:service_role | body:acaf7ee7abe7
 routine public.interworkspace_variant_text(p_line jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:549e61d3e1c6
-routine public.interworkspace_weigh(p_order interworkspace_orders, p_side text, p_terms jsonb, p_limit jsonb) -> jsonb | function | definer | stable | exec:service_role | body:91f06586c2b6
+routine public.interworkspace_weigh(p_order interworkspace_orders, p_side text, p_terms jsonb, p_limit jsonb) -> jsonb | function | definer | stable | exec:service_role | body:ec1d4d7793b1
 routine public.interworkspace_wish_follows(p_order_id uuid, p_terms jsonb) -> void | function | definer | volatile | exec:service_role | body:dc8429e13685
 routine public.interworkspace_writer(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:932ec6aa50e4
 routine public.invitation_preview(p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0fc4c09e55ef
@@ -8388,7 +8388,7 @@ routine public.purchase_tax_country(p_supplier_snapshot jsonb, p_supplier text, 
 routine public.purchase_tax_lines(p_workspace_id uuid) -> TABLE(purchase_id uuid, line_id uuid, day date, dated boolean, percent numeric, category text, tax_cents bigint, net_cents bigint, deductible_cents bigint, waits boolean, reason text) | function | definer | stable | exec:service_role | body:b3cfe9cb280f
 routine public.purchase_tax_off_rate(p_gross bigint, p_rate numeric, p_tax bigint) -> boolean | function | invoker | immutable | exec:service_role | body:77e3d3a0d2bd
 routine public.purchase_tax_points(p_workspace_id uuid) -> TABLE(purchase_id uuid, tax_point date, percent numeric, category text, net_cents bigint, deductible_cents bigint, part bigint, released boolean) | function | definer | stable | exec:service_role | body:a2c1792277bd
-routine public.purchase_variance(p_purchase_id uuid) -> TABLE(agrees boolean, expected_cents bigint) | function | definer | stable | exec:service_role | body:2330358643e3
+routine public.purchase_variance(p_purchase_id uuid) -> TABLE(agrees boolean, expected_cents bigint) | function | definer | stable | exec:service_role | body:a2ed4bd925c6
 routine public.purchase_variance_hold(p_obligation_id uuid) -> void | function | definer | volatile | exec:service_role | body:38646a720caf
 routine public.purchase_withdrawal_json(p_purchase_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:6ffe19b28d0d
 routine public.purchase_write_lines(p_workspace_id uuid, p_purchase_id uuid, p_lines jsonb) -> void | function | definer | volatile | exec:service_role | body:d3ebad8e0e30

@@ -48,6 +48,34 @@ void main() {
     expect(_weigh(_terms(5, 10500), five, own: _terms(5, 10400))?.asks, isNull, reason: 'the order as sent is the measure');
   });
 
+  test('a price with VAT is measured by itself, whatever the price before VAT beside it says', () {
+    CounterpartTerms order(int first, int second) => CounterpartTerms.fromJson({
+      'reference': 'A',
+      'currency': 'EUR',
+      'net_cents': [first, second].fold<int>(0, (sum, cents) => sum + (2 * cents / 1.2).round()),
+      'lines': [
+        for (final (i, cents) in [first, second].indexed)
+          {
+            'id': 'l$i',
+            'description': 'Shelf $i',
+            'quantity': '2',
+            'unit_price_cents': 14167,
+            'price_with_vat': {'cents': cents, 'percent': 20},
+          },
+      ],
+    });
+    WeighedChange? then(int first, int second) => weighDemoChange(
+      first: order(17000, 17000),
+      own: order(17000, 17000),
+      asked: order(first, second),
+      matches: const {},
+      limit: const LinkAutoLimit(percentTenths: 100),
+    );
+    final dearer = then(27000, 7000);
+    expect((dearer?.asks, dearer?.line, dearer?.was, dearer?.now), (LimitReason.price, 'Shelf 0', 14167, 22500));
+    expect(then(17500, 16500)?.asks, isNull);
+  });
+
   test('a server that knows no limit is read as one that asks about every change', () {
     final read = LinkAutoAccept.of(
       JsonReader.of({'auto_accept': true, 'auto_accept_since': '2026-12-26T08:00:00Z'}, context: 'test'),

@@ -111,7 +111,7 @@ void main() {
       final ended = <Map<String, Object?>>[];
       repo
         ..varianceTolerancePercent = 0
-        ..orderOfBill = ((id) => id == 'b1' ? (orderId: 'o1', acceptedCents: accepted, acceptedGrossCents: null, currency: 'EUR') : null)
+        ..orderOfBill = ((id) => id == 'b1' ? (orderId: 'o1', acceptedCents: accepted, acceptedGrossCents: null, acceptedLines: 1, currency: 'EUR') : null)
         ..onHoldEnded = ((_, payload) => ended.add(payload))
         ..add(_bill())
         ..add(_note());
@@ -121,6 +121,17 @@ void main() {
       await apply();
       return ended;
     }
+
+    test('agrees by the amount with VAT only when the amount before VAT is apart by rounding', () async {
+      await held(65957);
+      bool agrees(int net) {
+        repo.orderOfBill = (_) =>
+            (orderId: 'o1', acceptedCents: net, acceptedGrossCents: 69584, acceptedLines: 1, currency: 'EUR');
+        return repo.varianceOf('b1')!.agrees;
+      }
+
+      expect((agrees(65955), agrees(60000)), (true, false));
+    });
 
     test('takes its note, and the hold ends when the amounts agree', () async {
       final ended = await held(65957);

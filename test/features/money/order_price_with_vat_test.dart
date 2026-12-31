@@ -112,6 +112,11 @@ void main() {
       expect(compared(order, billed(28334, 34001)).matches, isFalse);
     });
 
+    test('is another one at 340.00 with another rate of VAT', () {
+      final c = compared(_order([_line(_gross)]), billed(34000, 34000));
+      expect((c.matches, c.priceDifferenceCents), (false, 5667));
+    });
+
     test('is held to the amount before VAT where one price that arrived is one before VAT', () {
       final order = _order([_line(_gross), _line({'line_no': 2, 'description': 'Tables'})]);
       expect(compared(order, billed(28334, 34000)).exposureCents, 1);

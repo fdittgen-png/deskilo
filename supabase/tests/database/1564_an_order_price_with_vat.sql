@@ -2,7 +2,7 @@
 -- 1564: the price of a line of a purchase order may have the VAT in it. The line keeps the price as typed, its amount before VAT is the one
 -- an invoice line of that price has, and a supplier's bill of the same amount with VAT agrees with the order.
 begin;
-select plan(22);
+select plan(24);
 
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-0000058142'||suffix)::uuid,'00000000-0000-0000-0000-000000000000',
@@ -100,6 +100,8 @@ select is((select j ->> 'accepted_cents' from o where name = 'two'), '28333', 'w
 select is(pg_temp.bill((select j from o where name = 'two'), '{34000}', '{5667}'), 'true 28333', 'a bill of 340.00 agrees');
 select is(pg_temp.bill((select j from o where name = 'two'), '{17000,17000}', '{2833,2833}'), 'true 28333', 'also with the tax rounded for each piece');
 select is(pg_temp.bill((select j from o where name = 'two'), '{34001}', '{5667}'), 'false 28333', 'a bill of 340.01 does not');
+select is(pg_temp.bill((select j from o where name = 'two'), '{34000}', '{0}'), 'false 28333', 'nor one of 340.00 without VAT');
+select is(pg_temp.bill((select j from o where name = 'two'), '{34000}', '{1773}'), 'false 28333', 'nor one of 340.00 at the reduced rate');
 select throws_ok($$ update public.purchase_order_lines set price_gross = false where order_id = (select (j ->> 'id')::uuid from o where name = 'two') $$,
   'DKG32', null, 'the choice of a sent order does not change');
 

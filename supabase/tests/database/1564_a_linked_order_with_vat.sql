@@ -2,7 +2,7 @@
 -- 1564: an order whose price has the VAT in it goes to a linked business of the same server. The seller's order has the price as it was typed
 -- where its VAT rate is the one of the buyer's line, else the price before VAT; both stay equal through every change, delivery and bill.
 begin;
-select plan(31);
+select plan(33);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad((n + 581430000)::text, 12, '0'))::uuid
@@ -307,6 +307,16 @@ select is(pg_temp.changed('k', 'Screw', format('{"vat_rate_id": "%s"}', pg_temp.
 select is(pg_temp.changed('k', 'Screw', '{"unit_price": "0.02", "basis": "net"}'), 'in_sync | 1000 2 net: 2000 2400', 'and a price before VAT of the seller brings the two together');
 select is(pg_temp.offered('l', jsonb_build_array(pg_temp.line(1, 'Nail', '1000', '0.03', 'piece', format('{"basis": "gross", "vat_rate_id": "%s"}', (select r.id from public.vat_rates r where r.workspace_id = pg_temp.u(101) and r.percent = 5.5 limit 1))::jsonb))),
   'setup: ERR DKQ19 document', 'a buyer without the rate of a quote does not get another amount than the one it accepted');
+
+-- ── each price with VAT is measured by itself, whatever the price before VAT beside it says ──
+do $do$ begin perform pg_temp.ordered('n', jsonb_build_array(pg_temp.buys('Shelf', '2', 17000), pg_temp.buys('Board', '2', 17000))); end $do$;
+create function pg_temp.dearer(p_first int, p_second int) returns jsonb language sql as $f$
+  select public.interworkspace_weigh(o, 'seller', jsonb_set(c.terms, '{net_cents}', (select to_jsonb(sum(public.interworkspace_line_net(e))) from jsonb_array_elements(c.terms -> 'lines') e)), '{"percent": 10}')
+    from (select pg_temp.row_of('n') o) x cross join lateral public.interworkspace_firm(x.o, 'seller') f
+   cross join lateral (select jsonb_set(jsonb_set(f.terms, '{lines,0,price_with_vat,cents}', to_jsonb(p_first)), '{lines,1,price_with_vat,cents}', to_jsonb(p_second)) as terms) c
+$f$;
+select is(pg_temp.dearer(27000, 7000) - 'percent', '{"asks": "price", "line": "Shelf", "was": 14167, "now": 22500, "over": "percent"}', 'a dearer line is not made up for by a cheaper one');
+select is(pg_temp.dearer(17500, 16500) ->> 'asks', null, 'within the limit nobody is asked');
 
 select * from finish();
 rollback;
