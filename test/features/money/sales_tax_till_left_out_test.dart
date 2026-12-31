@@ -12,6 +12,7 @@ import 'package:deskilo/features/money/domain/sales_tax_return.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -201,6 +202,31 @@ void main() {
     await openSalesTaxPage(tester, country: 'FR', currency: 'EUR', sales: FakeSalesTaxRepository(), till: till);
     expect(till.asked, isEmpty);
     expect(find.byKey(_said), findsNothing);
+  });
+
+  testWidgets('a business that charges no VAT reaches its return: the chosen period, what is left out, and the file', (tester) async {
+    final till = _Till();
+    final saved = await openSalesTaxPage(tester, country: 'US', currency: 'USD', sales: _oneInvoice(), till: till, regime: 'not_subject');
+    expect(find.byKey(const ValueKey('vat-decl-regime-gate')), findsNothing);
+    expect(find.byKey(const ValueKey('vat-decl-generate')), findsNothing, reason: 'it declares no VAT');
+    expect(find.descendant(of: find.byKey(_said), matching: find.textContaining(_reason)), findsOneWidget);
+    final first = till.asked.last;
+
+    await tester.tap(find.byKey(const ValueKey('sales-tax-period')));
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(till.asked.last.from.isBefore(first.from), isTrue, reason: 'the period before is asked about');
+    await save(tester);
+    expect(saved.single.name, 'sales-tax-worksheet-${till.asked.last.from.toIso8601String().substring(0, 10)}.csv');
+    expect(utf8.decode(saved.single.bytes), endsWith('"# $_reason"\r\n'));
+  });
+
+  testWidgets('a business that charges neither VAT nor sales tax is told as before', (tester) async {
+    await openSalesTaxPage(tester, country: 'FR', currency: 'EUR', sales: FakeSalesTaxRepository(), till: _Till(), regime: 'not_subject');
+    expect(find.byKey(const ValueKey('vat-decl-regime-gate')), findsOneWidget);
+    expect(find.byKey(_button), findsNothing);
   });
 
   testWidgets('at 360 with double text nothing runs over', (tester) async {

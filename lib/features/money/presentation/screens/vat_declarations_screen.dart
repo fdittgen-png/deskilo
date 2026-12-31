@@ -37,7 +37,7 @@ import '../../application/vat_declaration_rows.dart';
 import '../../domain/vat_declaration_report.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/vat_declaration_providers.dart';
-import '../invoice_actions.dart' show requireWorkspaceTaxReference, watchWorkspaceTaxReference, workspaceTaxReference;
+import '../invoice_actions.dart' show requireWorkspaceTaxReference, salesTaxModeOn, watchWorkspaceTaxReference, workspaceTaxReference;
 import '../invoice_documents.dart';
 import '../recapitulative_actions.dart';
 import '../report_actions.dart';
@@ -47,6 +47,7 @@ import '../vat_register_actions.dart';
 import '../vat_report_actions.dart';
 import '../vat_tax_point_labels.dart';
 import '../widgets/hmrc_submit_sheet.dart';
+import '../widgets/sales_tax_return_body.dart';
 import '../widgets/till_in_return_section.dart';
 import '../widgets/vat_declaration_card.dart';
 import '../widgets/vat_declaration_period_field.dart';
@@ -419,7 +420,8 @@ class _VatDeclarationsScreenState
         leading: BackButton(key: const ValueKey('vat-declarations-back-button'), onPressed: () => context.go('/money')),
       ),
       body: regime != VatRegime.vatRegistered
-          ? VatRegimeGate(setsRegime: _files) // #4695
+          // a business that collects sales tax charges no VAT and still prepares its return here
+          ? (salesTaxModeOn(ref) ? SalesTaxReturnBody(workspaceId: workspace?.id ?? '', periods: periods) : VatRegimeGate(setsRegime: _files))
           : ListView(
               padding: AppSpacing.lgAll,
               children: [

@@ -45,7 +45,7 @@ class _NothingSold implements TillSalesLeftOutReader {
 }
 
 /// Opens the declarations of a business of [country], [width] wide, and answers the files saved from there. [till] counts
-/// what its till sold; where null it sold nothing. [features] are switched on or off beside those it has.
+/// what its till sold; where null it sold nothing. [regime] is what it says about VAT. [features] are switched on or off beside those it has.
 Future<List<({String name, Uint8List bytes})>> openSalesTaxPage(
   WidgetTester tester, {
   required String country,
@@ -53,13 +53,14 @@ Future<List<({String name, Uint8List bytes})>> openSalesTaxPage(
   required FakeSalesTaxRepository sales,
   TillSalesLeftOutReader? till,
   double width = 900,
+  String regime = 'vat_registered',
   Map<String, Object?> features = const {},
 }) async {
   final workspace = FakeWorkspaceRepository.withWorkspace();
   workspace.workspaces[0] = workspace.workspaces[0].copyWith(
     countryCode: country,
     currencyCode: currency,
-    vatRegime: 'vat_registered',
+    vatRegime: regime,
     featureFlags: {...workspace.workspaces[0].featureFlags, ...features},
   );
   final saved = <({String name, Uint8List bytes})>[];
