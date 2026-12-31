@@ -35,6 +35,9 @@ void main() {
       );
       final row = find.text('Match ${line.count} bank movements');
       await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).last);
+      // The scrolling stops once the line is built, which can be just below the edge of the window.
+      await tester.ensureVisible(row);
+      await tester.pump();
       await tester.tap(row);
       await _settle(tester);
       expect(find.byType(AttentionScreen), findsNothing);
