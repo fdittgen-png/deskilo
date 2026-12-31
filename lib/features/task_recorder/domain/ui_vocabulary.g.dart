@@ -3707,6 +3707,7 @@ const Set<String> uiKeys = {
   'invoice-page-close',
   'invoice-page-confirm',
   'invoice-page-credit-story',
+  'invoice-page-delivery',
   'invoice-page-details',
   'invoice-page-einvoice',
   'invoice-page-lines',

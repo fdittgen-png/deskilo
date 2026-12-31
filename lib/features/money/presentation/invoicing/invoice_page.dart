@@ -125,6 +125,16 @@ class InvoicePage extends ConsumerWidget {
     ),
   };
 
+  /// What was invoiced, and for goods what became of them: when and how they are delivered, what is left to deliver, and
+  /// the proofs that they left the country.
+  List<Widget> _linesAndGoods(WidgetRef ref, Invoice invoice) => [
+    InvoiceLinesCard(invoice: invoice),
+    InvoiceDeliveryTermLine(invoice: invoice),
+    InvoiceHomeVatLines(invoice: invoice),
+    InvoiceGoodsDelivery(invoice: invoice, mayIssue: ref.watch(mayIssueInvoicesProvider), asCard: true),
+    GoodsProofsCard(invoice: invoice),
+  ];
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
@@ -263,11 +273,7 @@ class InvoicePage extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.md),
           ],
-          InvoiceLinesCard(invoice: invoice),
-          InvoiceDeliveryTermLine(invoice: invoice),
-          InvoiceHomeVatLines(invoice: invoice),
-          InvoiceGoodsDelivery(invoice: invoice, mayIssue: ref.watch(mayIssueInvoicesProvider), asCard: true),
-          GoodsProofsCard(invoice: invoice),
+          ..._linesAndGoods(ref, invoice),
           const SizedBox(height: AppSpacing.md),
           InvoicePdfCard(invoice: invoice),
         ],
