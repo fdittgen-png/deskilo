@@ -29,6 +29,7 @@ import 'adaptive/task_surface.dart';
 import 'composer_send_keys.dart';
 import 'form_kit.dart';
 import 'master_data_offer_list.dart';
+import 'offer_autocomplete.dart';
 
 export 'master_data_offer_list.dart' show MasterDataOption;
 
@@ -403,7 +404,7 @@ class _MasterDataFieldState extends State<MasterDataField> {
         (!_focus.hasFocus ||
             _checked ||
             optionsMatching(widget.options, _text.text).isEmpty);
-    return RawAutocomplete<MasterDataOption>(
+    return OfferAutocomplete<MasterDataOption>(
       textEditingController: _text,
       focusNode: _focus,
       displayStringForOption: (o) => o.label,

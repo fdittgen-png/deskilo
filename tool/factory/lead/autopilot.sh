@@ -78,6 +78,8 @@ open_pr() { # $1 = batch
   log "OPENED batch $k PR #$PR at ${h:0:10}; int/v3-r$((k+1)) started"
   # 23 Dec (coordinator): a browser walk of this batch, beside the PR; nothing waits for it. Its last line says GREEN or RED
   bash "$S/walk_batch.sh" "$k" "$h" >> "$S/walk_batch.log" 2>&1 &
+  # the database tests of this batch on a later day, beside the PR; nothing waits for them. DAYS GREEN or DAYS RED in the same log
+  bash "$S/day_batch.sh" "$k" "$h" >> "$S/walk_batch.log" 2>&1 &
   # says in the log whether a generated file of this batch is out of date; nothing waits for it, the Lead repairs it
   bash "$S/batch_generated.sh" "$k" 2>&1 &
   echo "$PR" > "$S/autopilot_pr_r$k"

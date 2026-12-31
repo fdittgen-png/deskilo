@@ -75,6 +75,8 @@ def findings(log):
             other.append(' '.join(l.split()) + ' ' + '; '.join(why))
         elif l.startswith('##[error]') and 'Process completed with exit code' not in l:
             other.append(short(l[9:].strip()))
+        elif re.match(r'^=== \S+/failure\.txt$', l) and i + 1 < len(lines):   # a browser walk: its journey, the step and what the page did not show
+            other.append(short(lines[i + 1].strip()))
         elif re.search(r'\bERROR:  ', l) and 'raise' not in l:            # psql
             other.append(l.strip())
         i += 1

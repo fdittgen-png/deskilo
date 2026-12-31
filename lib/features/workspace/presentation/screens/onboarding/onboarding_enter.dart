@@ -4,6 +4,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../../core/ui/offer_autocomplete.dart';
+
 /// Runs [onEnter] when Enter is pressed on a field or a choice of [child]. A button, a list to unfold and a search with its
 /// suggestions keep the key for themselves.
 class OnboardingEnter extends StatelessWidget {
@@ -36,7 +38,7 @@ class OnboardingEnter extends StatelessWidget {
           widget is RadioListTile ||
           widget is CheckboxListTile ||
           widget is SwitchListTile;
-      keeps = keeps || widget is RawAutocomplete || widget is ButtonStyleButton;
+      keeps = keeps || widget is OfferAutocomplete || widget is ButtonStyleButton;
       return widget is! OnboardingEnter;
     }
 
