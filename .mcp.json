@@ -10,6 +10,13 @@
       "env": {
         "PATH": "${HOME}/development/flutter/bin:/opt/homebrew/bin:/usr/bin:/bin"
       }
+    },
+    "obscura": {
+      "command": "node",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/tool/web/obscura/mcp.mjs"],
+      "env": {
+        "PATH": "${PATH}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     }
   }
 }
