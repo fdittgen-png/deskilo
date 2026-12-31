@@ -3,7 +3,7 @@
 // The books of a French office with one site: its accounts, two invoices in the journal, their payment, the VAT return,
 // and a supplier's bill typed by hand, whose VAT comes off what is due.
 import {
-  addBankAccount, addCustomer, addSupplier, clock, createBusiness, expectVatReturn, findFeature, invoiceByQuote,
+  addBankAccount, addCustomer, addSupplier, approveBill, clock, createBusiness, expectVatReturn, findFeature, invoiceByQuote,
   invoiceNumber, open, readStatement, reference, registerForVat, signIn, startOver, switchOn, typeIdentity, visitOverview,
 } from '../ways.mjs';
 
@@ -121,14 +121,7 @@ async function recordBill(owner, t) {
     await app.see(t('purchasesSubmitAction'));
   });
   await owner.expectAmount(t('purchasesTotal') + ':', BILL.cents);
-  await owner.step('sends the bill for approval', async (app) => {
-    await app.tap(t('purchasesSubmitAction'));
-    await app.see(t('purchasesStatePending'));
-  });
-  await owner.step('approves the bill alone', async (app) => {
-    await app.tap(t('decideAloneAction', { action: t('purchasesApproveAction') }));
-    await app.see(t('purchasesStateApproved')); // the notice at the foot lies under the bill, which stays open
-  });
+  await approveBill(owner, t);
 }
 
 /** Prepares the return of the same period once more, now with the bill, and opens its form. */

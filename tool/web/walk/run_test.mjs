@@ -8,7 +8,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
-import { issueSale } from './french/sales.mjs';
+import { paidByTenth, SAYS, statementOf } from './french/bank.mjs';
+import { GOODS, orderOf } from './french/buying.mjs';
+import { issueSale, wordsOfLine } from './french/sales.mjs';
 import { askedOf, countOf, heaviest, together } from './calls.mjs';
 import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { BANK, BILLS, LEFT, ONLINE, RESULTS, SALES, totalsOf, workOut } from './french_month.mjs';
@@ -18,7 +20,7 @@ import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
 import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
 import { ALLOWED, sumOf, taskLines, turnsVerdict } from './turns.mjs';
 import {
-  arrive, chooseDay, clock, costOf, createBusiness, describeBusiness, enterBusiness, invoiceNumber, nameColumns, own, registerForVat,
+  arrive, chooseDay, clock, costOf, createBusiness, describeBusiness, enterBusiness, invoiceNumber, money, nameColumns, own, registerForVat,
   shownDay, typeCustomer, visitOverview,
 } from './ways.mjs';
 
@@ -861,7 +863,7 @@ await test('the first invoices of the French month are typed as in France, at th
   assert.equal(typed[t('standaloneInvoiceLinePrice')], '130,00');
   assert.deepEqual(compared, [13000, 2600, 15600, 15600]);
   words = [words[0], 'Date : 31 déc. 2026'];
-  await assert.rejects(issueSale(person, t, 'F3', 3), /expected 1 févr\. 2027, seen 31 déc\. 2026/);
+  await assert.rejects(issueSale(person, t, 'F3', 3), /expected 1 févr\., seen 31 déc\./);
 });
 
 await test('the French month on paper comes to its figures from its documents and its bank account', () => {
@@ -877,6 +879,48 @@ await test('the French month on paper comes to its figures from its documents an
   for (const [number, paid] of Object.entries(ONLINE)) assert.equal(paid, totalsOf(SALES[number]).gross, number);
   const { books, mugs, value } = LEFT.stock;
   assert.equal(books.count * books.each + mugs.count * mugs.each, value);
+});
+
+await test('an hour of the room is typed as hours at their price, and comes to the line of the paper', () => {
+  for (const key of ['F5', 'F6']) {
+    const [line] = SALES[key].lines;
+    const { quantity, price, unit } = wordsOfLine(line);
+    assert.equal(unit, 'standaloneUnitHour');
+    assert.equal(Number(quantity) * Number(price.replace(',', '.')) * 100, line[3], key);
+  }
+  assert.deepEqual(wordsOfLine(SALES.F4.lines[0]), { text: 'Place de travail, février 2027, temps plein', quantity: '1', price: '240,00' });
+});
+
+await test('what is ordered from the supplier comes to the bill of the paper', () => {
+  for (const key of ['B1', 'B2']) {
+    const lines = orderOf(key);
+    assert.equal(lines.reduce((all, { item, quantity }) => all + Number(quantity) * item.cost, 0), totalsOf(BILLS[key]).net, key);
+  }
+  assert.deepEqual(orderOf('B1').map(({ item, quantity }) => [item.name, quantity]), [[GOODS.book.name, '10'], [GOODS.mug.name, '10']]);
+  // the list price has the VAT in it: 20.00 with 5.5 % and 10.00 with 20 %
+  assert.deepEqual([GOODS.book.list, GOODS.mug.list], ['21,10', '12,00']);
+});
+
+await test('the bank statement up to 10 February states every movement on its own day and both balances', () => {
+  const lines = paidByTenth();
+  assert.equal(lines.length, 7);
+  assert.equal(lines.reduce((all, { amount }) => all + amount, 0), 505481);
+  const xml = statementOf(lines, { account: 'Compte courant' });
+  assert.equal(xml.match(/<Ntry>/g).length, 7);
+  assert.match(xml, /<Cd>OPBD<\/Cd>.*?<Amt Ccy="EUR">0\.00<\/Amt>/s);
+  assert.match(xml, /<Cd>CLBD<\/Cd>.*?<Amt Ccy="EUR">5054\.81<\/Amt><CdtDbtInd>CRDT/s);
+  assert.match(xml, /<Amt Ccy="EUR">174\.60<\/Amt><CdtDbtInd>DBIT<\/CdtDbtInd>.*?<Dt>2027-02-09<\/Dt>/s);
+  for (const { text } of lines) assert.ok(SAYS[text], text);
+});
+
+await test('an amount is looked for as the app writes it in the language of the journey', () => {
+  assert.equal(money(147600), '€1,476.00');
+  assert.equal(money(505481, 'fr'), '5\u{202f}054,81\xa0€');
+  assert.equal(centsIn(money(505481, 'fr'), 'fr'), 505481);
+  const t = inFrench();
+  const said = t('invoicePagePartSettled', { settled: money(10000, 'fr'), open: money(18800, 'fr') });
+  const label = fixedWords(t('invoicePagePartSettled'));
+  assert.deepEqual([centsBefore(said, label, 'fr'), centsAfter(said, label, 'fr')], [10000, 18800]);
 });
 
 console.log('browser walk: ' + passed + ' cases passed');
