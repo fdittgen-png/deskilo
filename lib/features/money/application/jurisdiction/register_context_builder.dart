@@ -108,7 +108,8 @@ List<RegisterDocument> registerReceiptsOf(TillIssued till) => [
             category: r.category,
             grossCents: r.grossCents,
             netCents: r.netCents,
-            vatCents: r.grossCents - r.netCents,          ),
+            vatCents: r.grossCents - r.netCents,
+          ),
       ],
     ),
 ];

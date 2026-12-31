@@ -83,4 +83,4 @@ $$;
 revoke execute on function public.till_receipts_issued_v1(uuid, date, date) from public, anon;
 grant execute on function public.till_receipts_issued_v1(uuid, date, date) to authenticated;
 
-select public.set_deskilo_schema_version(1559);
+select public.set_deskilo_schema_version(1560);
