@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The made-up businesses a visitor may look around in, as the operator of the server reads them: the scenarios, what is shown,
-// what could be shown, and how many came. Pure.
+// what could be shown, and how many came. Pure, but for the note that a file was none.
 import 'dart:convert';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
+
+import '../../../core/trace/trace_logger.dart';
 
 /// The ending of the files a scenario is read from.
 const lookScenarioExtension = 'json';
@@ -21,7 +23,8 @@ Map<String, Object?>? lookScenarioIn(String text) {
   try {
     final file = jsonDecode(text);
     return file is Map<String, Object?> ? file : null;
-  } on FormatException { // trace-exempt: the page says that the file is no scenario
+  } on FormatException catch (e, st) {
+    TraceLogger.instance.log(TraceLevel.info, 'instance', 'the file chosen as a scenario is no JSON', error: e, stackTrace: st);
     return null;
   }
 }
