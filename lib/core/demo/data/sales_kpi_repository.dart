@@ -76,15 +76,9 @@ class DemoSalesKpiRepository implements SalesKpiRepository {
   }) async {
     bool inRange(String? m) =>
         m != null && m.compareTo(fromMonth) >= 0 && m.compareTo(toMonth) <= 0;
-    final documents = [
-      for (final i in invoices())
-        if (!i.isVoided &&
-            i.kind != InvoiceKind.settlement &&
-            inRange(i.period))
-          i,
-    ];
+    final documents = invoicedIn(invoices(), from: fromMonth, to: toMonth);
     final mixed =
-        documents.any((i) => i.currency != currency) ||
+        documents.any((d) => d.invoice.currency != currency) ||
         (roomsEnabled() &&
             rooms.rentals.any(
               (r) =>
@@ -92,10 +86,10 @@ class DemoSalesKpiRepository implements SalesKpiRepository {
             ));
     int? money(int v) => mixed ? null : v;
     final lines = [
-      for (final i in documents)
-        for (final l in i.lines)
+      for (final d in documents)
+        for (final l in d.invoice.lines)
           if (!_credits.contains(l.kind))
-            (invoice: i.id, period: i.period!, line: l),
+            (invoice: d.invoice.id, period: d.month, line: l),
     ];
     final sales = _Sales.of(lines);
     final partial = toMonth.compareTo(_month(now)) >= 0;
@@ -142,12 +136,7 @@ class DemoSalesKpiRepository implements SalesKpiRepository {
     String toMonth,
   ) async {
     return [
-      for (final i in invoices())
-        if (i.period case final month?
-            when !i.isVoided &&
-                i.kind != InvoiceKind.settlement &&
-                month.compareTo(fromMonth) >= 0 &&
-                month.compareTo(toMonth) <= 0)
+      for (final (invoice: i, :month) in invoicedIn(invoices(), from: fromMonth, to: toMonth))
           for (final l in i.lines)
             if (bookingKinds.contains(l.kind))
               (memberId: i.memberId, period: month, currency: i.currency, net: _net(l)),

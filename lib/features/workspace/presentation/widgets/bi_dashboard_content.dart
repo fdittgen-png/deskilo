@@ -271,7 +271,7 @@ class _DashboardBuilder {
     FinanceSummaryKpi detail,
   ) {
     final parts = collectionComposition(
-      invoiced: inv.invoicedMinor,
+      invoiced: inv.invoicedLessCreditsMinor,
       collected: detail.collectedMinor,
       collectedLabel: l10n.biCollectionCollected,
       outstandingLabel: l10n.biCollectionOutstanding,

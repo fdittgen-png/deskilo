@@ -7232,15 +7232,15 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'From $count invoices; credit notes $credit, shown apart',
-      one: 'From 1 invoice; credit notes $credit, shown apart',
+      other: 'From $count invoices; credit notes $credit, taken off',
+      one: 'From 1 invoice; credit notes $credit, taken off',
     );
     return '$_temp0';
   }
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted); positive totals only.';
+      'Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted), each in its billing month or, if it has none, in the month it was issued; credit notes are taken off in the month they were issued.';
 
   @override
   String get biFinanceInvoicedZero => 'Measured: nothing was invoiced.';
@@ -13299,6 +13299,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.';
 
   @override
+  String classNoneHourOver(String day, String time) {
+    return 'No class on $day: $time is over.';
+  }
+
+  @override
   String get classNotGiven =>
       'Not carried out, because the room is taken then:';
 
@@ -13345,6 +13350,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classRequiresPass => 'Requires a valid pass';
+
+  @override
+  String classStaysBegun(String day, String time) {
+    return 'The class on $day at $time has begun and stays as it is.';
+  }
+
+  @override
+  String classStaysHourOver(String day, String time) {
+    return 'The class on $day at $time stays as it is: its new hour is over.';
+  }
 
   @override
   String get classTeacherConsent =>
@@ -14030,6 +14045,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'A configuration does not carry this, so it stays as it is:';
 
   @override
+  String get configurationLeftNumberDate =>
+      'Numbers issued here show more of the date than the configuration does, so one could come twice. Give these series another prefix here first; until then nothing is taken in:';
+
+  @override
+  String get configurationLeftNumberPair =>
+      'In the configuration these numbers start again more often than they show their date, so one could come twice. Nothing is taken in:';
+
+  @override
   String get configurationLeftOther => 'This did not arrive.';
 
   @override
@@ -14109,6 +14132,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String configurationRowKeptHere(String part) {
     return '$part: what this business said itself stays as it is.';
+  }
+
+  @override
+  String configurationRowNumberDate(String part, String name) {
+    return '$part, $name: numbers issued here show more of the date than the configuration does, so a number could come twice. Give this series another prefix here first; until then this group is not applied.';
+  }
+
+  @override
+  String configurationRowNumberPair(String part, String name) {
+    return '$part, $name: in the configuration the numbers start again more often than they show their date, so a number could come twice. This group is not applied.';
   }
 
   @override
@@ -43847,6 +43880,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get numberSequenceJournalVatDeclaration => 'VAT declarations';
 
   @override
+  String numberSequenceLonger(String number) {
+    return 'From $number on, numbers are one digit longer.';
+  }
+
+  @override
   String get numberSequenceNext => 'Next number';
 
   @override
@@ -44102,6 +44140,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingNoVat => 'You charge no VAT';
+
+  @override
+  String get onboardingNothingMade =>
+      'Nothing was created. Your entries are kept. You can change them and try again.';
 
   @override
   String get onboardingOrdersProjects => 'Quotes, orders, projects';
@@ -57128,6 +57170,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This booking cannot be cancelled here.';
 
   @override
+  String get refusalSessionClassBegun =>
+      'This class has begun. It stays as it is.';
+
+  @override
   String get refusalSessionClientName => 'A new client needs a name.';
 
   @override
@@ -57308,6 +57354,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionGuestPurchaseOff =>
       'This business sells its passes to its clients only.';
+
+  @override
+  String get refusalSessionHourOver =>
+      'That hour is over. Choose one still to come.';
 
   @override
   String get refusalSessionLeadTeacher =>
@@ -59435,7 +59485,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportFieldMeaningStatusFrom => 'The status period\'s first day';
 
   @override
-  String get reportFieldMeaningStatusInvoiced => 'What the workspace invoiced';
+  String get reportFieldMeaningStatusInvoiced =>
+      'What the workspace invoiced, credit notes taken off';
 
   @override
   String get reportFieldMeaningStatusMembers =>
@@ -72552,7 +72603,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusAwaiting => 'Awaiting';
 
   @override
-  String get statusCreditNotes => 'Credit notes';
+  String get statusCreditNotes => 'Credit notes taken off';
 
   @override
   String get statusCredits => 'Credits granted';
@@ -72571,7 +72622,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statusNetExplanation =>
-      'This subtotal is invoiced amounts less credit notes, reimbursements and credits. It is neither profit nor a bank balance. Matched and received payments overlap and must not be added together.';
+      'This subtotal is what was invoiced, credit notes already taken off, less reimbursements and credits. It is neither profit nor a bank balance. Matched and received payments overlap and must not be added together.';
 
   @override
   String get statusPaymentsMatched => 'Payments matched';

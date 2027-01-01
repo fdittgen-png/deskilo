@@ -3631,8 +3631,8 @@
   "biFinanceComputed": "Berechnet am {date}",
   "biFinanceCurrencyMix": "Dieser Zeitraum enthält Beträge in einer anderen Währung; verschiedene Währungen werden nicht addiert, daher wird kein Betrag gezeigt.",
   "biFinanceInvoiced": "Fakturiert",
-  "biFinanceInvoicedBasis": "{count, plural, one{Aus 1 Rechnung; Gutschriften {credit}, gesondert ausgewiesen} other{Aus {count} Rechnungen; Gutschriften {credit}, gesondert ausgewiesen}}",
-  "biFinanceInvoicedDefinition": "Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen); nur positive Summen.",
+  "biFinanceInvoicedBasis": "{count, plural, one{Aus 1 Rechnung; Gutschriften {credit}, abgezogen} other{Aus {count} Rechnungen; Gutschriften {credit}, abgezogen}}",
+  "biFinanceInvoicedDefinition": "Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen), jede in ihrem Abrechnungsmonat oder, wenn sie keinen hat, im Monat der Ausstellung; Gutschriften werden im Monat ihrer Ausstellung abgezogen.",
   "biFinanceInvoicedZero": "Gemessen: Es wurde nichts fakturiert.",
   "biFinanceLastChange": "Letzte Änderung der Quelle: {date}",
   "biFinanceNotExact": "Ein Betrag ist zu groß, um exakt angezeigt zu werden, und wird daher nicht gezeigt.",
@@ -6351,6 +6351,7 @@
   "classMoveWhich": "Auf welchen Termin wechseln?",
   "classMoved": "Verlegt auf {when}.",
   "classNeedsConsent": "Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.",
+  "classNoneHourOver": "Kein Kurs am {day}: {time} ist vorbei.",
   "classNotGiven": "Nicht umgesetzt, weil der Raum dann belegt ist:",
   "classNotGivenTitle": "Einige Termine wurden nicht geändert",
   "classNotPublished": "Noch nicht veröffentlicht",
@@ -6364,6 +6365,8 @@
   "classPricesUnread": "Die Preise der Kurse konnten nicht gelesen werden.",
   "classPublishInMe": "In Mein Bereich veröffentlichen",
   "classRequiresPass": "Gültiger Pass erforderlich",
+  "classStaysBegun": "Der Kurs am {day} um {time} hat begonnen und bleibt, wie er ist.",
+  "classStaysHourOver": "Der Kurs am {day} um {time} bleibt, wie er ist: Seine neue Uhrzeit ist vorbei.",
   "classTeacherConsent": "Meine Kurse für alle Deskilo-Konten freigeben",
   "classWeekly": "Jede Woche ab {day}",
   "classWorkspacePublic": "Öffentliche Kurse für registrierte Nutzer erlauben",
@@ -6663,6 +6666,8 @@
   "configurationLeftFeature": "Dieses Unternehmen nutzt nicht, wozu das gehört, deshalb ist es nicht angekommen:",
   "configurationLeftKeptHere": "Das hat dieses Unternehmen selbst angegeben, und es behält es:",
   "configurationLeftNotCarried": "Eine Konfiguration trägt das nicht, deshalb bleibt es, wie es ist:",
+  "configurationLeftNumberDate": "Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine könnte also doppelt vorkommen. Geben Sie diesen Serien hier zuerst ein anderes Präfix; bis dahin wird nichts übernommen:",
+  "configurationLeftNumberPair": "In der Konfiguration beginnen diese Nummern öfter neu, als sie ihr Datum zeigen, eine könnte also doppelt vorkommen. Es wird nichts übernommen:",
   "configurationLeftOther": "Das ist nicht angekommen.",
   "configurationLeftPermission": "Das dürfen Sie nicht ändern, deshalb bleibt es, wie es ist:",
   "configurationLeftPrice": "Die Konfiguration nennt keinen Preis; geben Sie hier einen an:",
@@ -6682,6 +6687,8 @@
   "configurationRowChangedHere": "{part}: „{name}“ wurde hier geändert. Das bleibt, wie es ist: {fields}.",
   "configurationRowClash": "{part}: „{name}“ bleibt, wie es ist. Dieses Unternehmen hat etwas Eigenes mit diesem Namen.",
   "configurationRowKeptHere": "{part}: Was dieses Unternehmen selbst angegeben hat, bleibt, wie es ist.",
+  "configurationRowNumberDate": "{part}, {name}: Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine Nummer könnte also doppelt vorkommen. Geben Sie dieser Serie hier zuerst ein anderes Präfix; bis dahin wird diese Gruppe nicht angewendet.",
+  "configurationRowNumberPair": "{part}, {name}: In der Konfiguration beginnen die Nummern öfter neu, als sie ihr Datum zeigen, eine Nummer könnte also doppelt vorkommen. Diese Gruppe wird nicht angewendet.",
   "configurationRowOther": "{part}: „{name}“ bitte ansehen.",
   "configurationStillToDo": "Hier noch zu tun",
   "configureWorkspaceTitle": "Bereich konfigurieren",
@@ -22195,6 +22202,7 @@
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
   },
+  "numberSequenceLonger": "Ab {number} haben die Nummern eine Stelle mehr.",
   "numberSequenceNext": "Nächste Nummer",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
@@ -22299,6 +22307,7 @@
   "onboardingKindsUnread": "Die Arten von Unternehmen konnten nicht gelesen werden.",
   "onboardingMoreKinds": "Wir machen auch …",
   "onboardingNoVat": "Sie berechnen keine Umsatzsteuer",
+  "onboardingNothingMade": "Es wurde nichts erstellt. Die Eingaben bleiben erhalten. Sie können sie ändern und es erneut versuchen.",
   "onboardingOrdersProjects": "Angebote, Aufträge, Projekte",
   "onboardingPlansLoading": "Pläne werden geladen…",
   "onboardingRateBecomesUsual": "{rate} wird Ihr üblicher Satz.",
@@ -27591,6 +27600,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClassBegun": "Dieser Kurs hat begonnen. Er bleibt, wie er ist.",
   "refusalSessionClientName": "Ein neuer Kunde braucht einen Namen.",
   "refusalSessionClosedDay": "Das Unternehmen ist an diesem Tag geschlossen.",
   "refusalSessionCompensation": "Eine Entschädigung wird nur auf bezahlte Arrhes gewährt, höchstens in ihrer Höhe, von jemandem, der Rechnungen ausstellt.",
@@ -27636,6 +27646,7 @@
   "refusalSessionGiveBackRevoked": "Diese Karte wurde entzogen: Es kann kein Termin darauf zurückgegeben werden.",
   "refusalSessionGiveBackUpcoming": "Diese Buchung steht noch bevor: Bitte stornieren Sie sie stattdessen, dann wird ihr Termin zurückgegeben.",
   "refusalSessionGuestPurchaseOff": "Dieses Unternehmen verkauft seine Karten nur an seine Kunden.",
+  "refusalSessionHourOver": "Diese Uhrzeit ist vorbei. Wählen Sie eine, die noch kommt.",
   "refusalSessionLeadTeacher": "Einen Kurs leitet eine Lehrperson. Setzen Sie eine Lehrperson an die erste Stelle.",
   "refusalSessionLeaderActivity": "Eine der Lehrpersonen unterrichtet nicht in dieser Aktivität. Nennen Sie sie als Organisierende, oder fügen Sie sie der Aktivität hinzu.",
   "refusalSessionLeaderAppointment": "Einen Einzeltermin gibt eine einzige Person.",
@@ -28974,7 +28985,7 @@
   "@reportFieldMeaningStatusFrom": {
     "description": "#966 report guide: meaning of status_from"
   },
-  "reportFieldMeaningStatusInvoiced": "Was der Raum in Rechnung stellte",
+  "reportFieldMeaningStatusInvoiced": "Was der Raum in Rechnung stellte, Gutschriften abgezogen",
   "@reportFieldMeaningStatusInvoiced": {
     "description": "#966 report guide: meaning of status_invoiced"
   },
@@ -35356,7 +35367,7 @@
   "@statusAwaiting": {
     "description": "#934 workspace status / repartition wizard: statusAwaiting"
   },
-  "statusCreditNotes": "Gutschriften",
+  "statusCreditNotes": "Abgezogene Gutschriften",
   "@statusCreditNotes": {
     "description": "#934 workspace status / repartition wizard: statusCreditNotes"
   },
@@ -35380,7 +35391,7 @@
   "@statusNet": {
     "description": "#934 workspace status / repartition wizard: statusNet"
   },
-  "statusNetExplanation": "Diese Zwischensumme entspricht Rechnungsbeträgen abzüglich Gutschriften, Erstattungen und Guthaben. Sie ist weder Gewinn noch Bankguthaben. Zugeordnete und eingegangene Zahlungen überschneiden sich und dürfen nicht addiert werden.",
+  "statusNetExplanation": "Diese Zwischensumme ist der fakturierte Betrag, von dem die Gutschriften schon abgezogen sind, abzüglich Erstattungen und Guthaben. Sie ist weder Gewinn noch Bankguthaben. Zugeordnete und eingegangene Zahlungen überschneiden sich und dürfen nicht addiert werden.",
   "statusPaymentsMatched": "Zugeordnete Zahlungen",
   "@statusPaymentsMatched": {
     "description": "#934 workspace status / repartition wizard: statusPaymentsMatched"

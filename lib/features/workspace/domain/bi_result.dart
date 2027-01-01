@@ -232,7 +232,7 @@ BiMeasure biFinanceMeasure(
   bool currencyCompatible = true,
 }) {
   final minor = moduleId == 'finance.invoiced'
-      ? k.invoicedMinor
+      ? k.invoicedLessCreditsMinor
       : k.collectedMinor;
   final quality = {
     ...k.quality,

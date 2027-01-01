@@ -4974,7 +4974,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4>Organisation</h4>
 <p><strong>Sites</strong>: the business's addresses and the levels at each.</p>
 <p><strong>Practitioners</strong>: see <a href="#user.sessions.practitioners">Practitioners</a>.</p>
-<p><strong>Number sequences</strong>: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the <strong>Number sequences</strong> feature is on and you hold <strong>Manage tariffs and billing rules</strong>. The card opens <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/number-sequences">Number sequences</a>.</p>
+<p><strong>Number sequences</strong>: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the <strong>Number sequences</strong> feature is on and you hold <strong>Manage tariffs and billing rules</strong>. The card opens <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/number-sequences">Number sequences</a>. When a series has used nearly all its digits, its card says from which number on they are one digit longer.</p>
 <p><strong>Retention policies</strong> and <strong>Data stores</strong>, when the business keeps its privacy records (see <a href="#user.workspace.settings.privacy-records">Privacy records</a>).</p>
 </div></article><article class="section no-media" id="user.sessions.rooms" data-roles="admin owner"><header><h3>Session rooms <a class="permalink" href="#user.sessions.rooms" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrator</span><span class="role role-owner">Owner</span></div></header><div class="body"><p>You keep the rooms your sessions are given in: their kind and how many people each holds.</p>
 <h4 class="lbl lbl-steps">Steps</h4>
@@ -5091,6 +5091,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>Who booked the date you move comes along and is told once, unless <strong>Session notices</strong> are off. In <strong>Review</strong> you can choose otherwise: <strong>Keep the class as it was</strong>, <strong>Move it with the people booked</strong> or <strong>Cancel it for the people booked</strong>, which gives back what paid for their place. A change for every week leaves the dates somebody booked as they are.</li>
 <li><strong>Publish</strong> applies every change or none: if one no longer fits, the draft stays and names it. Afterwards a list names the booked classes that were kept, moved or cancelled, and each date that was not changed because its room is taken.</li>
+<li>A class that has begun stays as it is, with its people and what paid for them, and no class is put at an hour that is over: <strong>Review</strong> names it, with its day and hour, before you publish.</li>
 <li><strong>Copy last week</strong> adds each class of the week before that the timetable does not bring back by itself. A class already copied is not copied again.</li>
 <li><strong>By project</strong> gives each project a row with its dated work; a tap opens the project. It is offered to who issues invoices from Sales.</li>
 </ul>
@@ -7565,6 +7566,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>A customer with rentals up to today that are on no invoice has an entry of their own under <strong>To do</strong>: their name, the number of rentals, the amount and <strong>Invoice</strong>. The button opens a new invoice with these rentals; the customer's page shows the same line. Later dates of a repeated rental wait until their day has come.</li>
 <li>An invoice that was not issued by itself has an entry under <strong>To do</strong>; planned expenses and runs that did not go through have a second one. <strong>Show the reasons</strong> opens the list: the customer, the month, the reason and one button. <strong>Open customer</strong> leads to the missing address; back in the list, tap <strong>Issue</strong>. The line goes once the invoice is there. See <a href="#user.money.billing.schedule">Invoice schedule</a>.</li>
+<li><strong>Invoiced in</strong> counts the same invoices as the overview, the business analytics and the register, and takes the credit notes issued in the month off: an invoice counts in its billing month and, without one, in the month it was issued. The register opened from a figure lists the invoices behind it.</li>
 <li>A credit note the business owes is never counted as owed to you: it waits in <strong>Pay out refunds</strong>.</li>
 <li>Every status is a word as well as a colour: <strong>Due today</strong>, <strong>Payment received · to match</strong>, <strong>Waiting for the customer to confirm</strong>, <strong>On hold</strong>. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.</li>
 <li>Your own invoices are in your finances, under <strong>My own invoices</strong>.</li>
@@ -8136,6 +8138,8 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>You only see analyses you are allowed to read.</li>
+<li>Invoiced is everything the business invoiced, the same amount on every page. An invoice counts in its billing month; one without a billing month, such as a single invoice or that of an order, in the month it was issued. A credit note is taken off in the month it was issued, and the line under the figure names it; a month that only gave back is below zero. A cancelled invoice and its credit note do not count.</li>
+<li>Figures of past months can change with this rule: before, some pages left out an invoice without a billing month.</li>
 <li>Collected is payments matched to invoices. It is not a profit: no costs are in the figure.</li>
 <li>What you sold at the till stands on a line of its own under <strong>Invoiced</strong>, with corrections taken off, and what the till took in under <strong>Collected</strong>. Neither is added to the figure. An invoice paid at the till is in <strong>Collected</strong> and not in the line.</li>
 <li>The current period is partial; its figures still change.</li>
@@ -8282,11 +8286,12 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
 <li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/status">Workspace status</a>. Pick the months in <strong>From</strong> and <strong>To</strong>.</li>
-<li>Read <strong>Invoiced</strong>, <strong>Credit notes</strong>, <strong>Payments matched</strong>, <strong>Payments received</strong>, <strong>Expenses reimbursed</strong>, <strong>Expenses shared out</strong> and <strong>Credits granted</strong>; <strong>Net</strong> sums it up. Tap the printer to <strong>Print the status</strong>.</li>
+<li>Read <strong>Invoiced</strong>, <strong>Credit notes taken off</strong>, <strong>Payments matched</strong>, <strong>Payments received</strong>, <strong>Expenses reimbursed</strong>, <strong>Expenses shared out</strong> and <strong>Credits granted</strong>; <strong>Net</strong> sums it up. Tap the printer to <strong>Print the status</strong>.</li>
 <li>For the yearly file, choose <strong>Year archive (zip)</strong> in the invoice exports.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
+<li><strong>Invoiced</strong> is what every other page says for these months: the credit notes are taken off already, and stand beside it.</li>
 <li><strong>Net</strong> is neither a profit nor a bank balance. Matched and received payments overlap, so do not add them together.</li>
 <li>The status appears when the <strong>Workspace status</strong> feature is on.</li>
 <li>A test space produces files marked DEV: they are not the real books.</li>

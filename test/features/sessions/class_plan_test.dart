@@ -87,13 +87,14 @@ EntryLeaders _read({List<SessionLeader>? own, int? places, String? kind}) => Ent
 );
 
 /// Wednesday 13 May 2026, the weeks from Monday 11 May to Sunday 14 June in sight.
-PlanFacts _facts({TimetableEntry? entry, DateTime? from, DateTime? last}) => (
+PlanFacts _facts({TimetableEntry? entry, DateTime? from, DateTime? last, DateTime? now}) => (
   entries: {_yoga: entry ?? _entry()},
   services: const {'service-yoga': 'Yoga', 'service-pilates': 'Pilates'},
   capacities: const {'studio': 14, 'hall': 40, 'cabin': 1},
   from: from ?? DateTime(2026, 5, 11),
   last: last ?? DateTime(2026, 6, 14),
   today: DateTime(2026, 5, 13),
+  now: now ?? DateTime.utc(2026, 5, 13),
   calendar: _calendar,
 );
 

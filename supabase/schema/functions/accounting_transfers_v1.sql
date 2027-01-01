@@ -16,13 +16,13 @@ begin
         'document_count', e.document_count, 'closed_period', e.closed_period,
         'exported_at', e.exported_at, 'exported_by_member_id', e.exported_by_member_id,
         'deliveries', coalesce((select jsonb_agg(public.accounting_delivery_json(d)
-                                                 order by d.event_date, d.document_number, d.document_kind)
+                                                 order by d.event_date, public.document_number_key(d.document_number) collate "C", d.document_number, d.document_kind)
                                   from public.accounting_deliveries d where d.book_export_id = e.id), '[]'::jsonb))
         order by e.exported_at desc)
       from public.book_exports e
      where e.workspace_id = p_workspace_id and e.period_from <= p_to and e.period_to >= p_from), '[]'::jsonb),
     'deliveries', coalesce((select jsonb_agg(public.accounting_delivery_json(d)
-                                             order by d.event_date desc, d.document_number)
+                                             order by d.event_date desc, public.document_number_key(d.document_number) collate "C", d.document_number)
       from public.accounting_deliveries d
      where d.workspace_id = p_workspace_id and d.connection_id is not null
        and d.event_date between p_from and p_to), '[]'::jsonb));

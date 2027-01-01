@@ -7310,16 +7310,15 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Aus $count Rechnungen; Gutschriften $credit, gesondert ausgewiesen',
-      one: 'Aus 1 Rechnung; Gutschriften $credit, gesondert ausgewiesen',
+      other: 'Aus $count Rechnungen; Gutschriften $credit, abgezogen',
+      one: 'Aus 1 Rechnung; Gutschriften $credit, abgezogen',
     );
     return '$_temp0';
   }
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen); nur positive Summen.';
+      'Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen), jede in ihrem Abrechnungsmonat oder, wenn sie keinen hat, im Monat der Ausstellung; Gutschriften werden im Monat ihrer Ausstellung abgezogen.';
 
   @override
   String get biFinanceInvoicedZero => 'Gemessen: Es wurde nichts fakturiert.';
@@ -13429,6 +13428,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.';
 
   @override
+  String classNoneHourOver(String day, String time) {
+    return 'Kein Kurs am $day: $time ist vorbei.';
+  }
+
+  @override
   String get classNotGiven => 'Nicht umgesetzt, weil der Raum dann belegt ist:';
 
   @override
@@ -13474,6 +13478,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get classRequiresPass => 'Gültiger Pass erforderlich';
+
+  @override
+  String classStaysBegun(String day, String time) {
+    return 'Der Kurs am $day um $time hat begonnen und bleibt, wie er ist.';
+  }
+
+  @override
+  String classStaysHourOver(String day, String time) {
+    return 'Der Kurs am $day um $time bleibt, wie er ist: Seine neue Uhrzeit ist vorbei.';
+  }
 
   @override
   String get classTeacherConsent =>
@@ -14167,6 +14181,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Konfiguration trägt das nicht, deshalb bleibt es, wie es ist:';
 
   @override
+  String get configurationLeftNumberDate =>
+      'Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine könnte also doppelt vorkommen. Geben Sie diesen Serien hier zuerst ein anderes Präfix; bis dahin wird nichts übernommen:';
+
+  @override
+  String get configurationLeftNumberPair =>
+      'In der Konfiguration beginnen diese Nummern öfter neu, als sie ihr Datum zeigen, eine könnte also doppelt vorkommen. Es wird nichts übernommen:';
+
+  @override
   String get configurationLeftOther => 'Das ist nicht angekommen.';
 
   @override
@@ -14247,6 +14269,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String configurationRowKeptHere(String part) {
     return '$part: Was dieses Unternehmen selbst angegeben hat, bleibt, wie es ist.';
+  }
+
+  @override
+  String configurationRowNumberDate(String part, String name) {
+    return '$part, $name: Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine Nummer könnte also doppelt vorkommen. Geben Sie dieser Serie hier zuerst ein anderes Präfix; bis dahin wird diese Gruppe nicht angewendet.';
+  }
+
+  @override
+  String configurationRowNumberPair(String part, String name) {
+    return '$part, $name: In der Konfiguration beginnen die Nummern öfter neu, als sie ihr Datum zeigen, eine Nummer könnte also doppelt vorkommen. Diese Gruppe wird nicht angewendet.';
   }
 
   @override
@@ -44277,6 +44309,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get numberSequenceJournalVatDeclaration => 'USt-Voranmeldungen';
 
   @override
+  String numberSequenceLonger(String number) {
+    return 'Ab $number haben die Nummern eine Stelle mehr.';
+  }
+
+  @override
   String get numberSequenceNext => 'Nächste Nummer';
 
   @override
@@ -44534,6 +44571,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingNoVat => 'Sie berechnen keine Umsatzsteuer';
+
+  @override
+  String get onboardingNothingMade =>
+      'Es wurde nichts erstellt. Die Eingaben bleiben erhalten. Sie können sie ändern und es erneut versuchen.';
 
   @override
   String get onboardingOrdersProjects => 'Angebote, Aufträge, Projekte';
@@ -57674,6 +57715,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Buchung kann hier nicht storniert werden.';
 
   @override
+  String get refusalSessionClassBegun =>
+      'Dieser Kurs hat begonnen. Er bleibt, wie er ist.';
+
+  @override
   String get refusalSessionClientName => 'Ein neuer Kunde braucht einen Namen.';
 
   @override
@@ -57856,6 +57901,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionGuestPurchaseOff =>
       'Dieses Unternehmen verkauft seine Karten nur an seine Kunden.';
+
+  @override
+  String get refusalSessionHourOver =>
+      'Diese Uhrzeit ist vorbei. Wählen Sie eine, die noch kommt.';
 
   @override
   String get refusalSessionLeadTeacher =>
@@ -60004,7 +60053,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportFieldMeaningStatusInvoiced =>
-      'Was der Raum in Rechnung stellte';
+      'Was der Raum in Rechnung stellte, Gutschriften abgezogen';
 
   @override
   String get reportFieldMeaningStatusMembers =>
@@ -73281,7 +73330,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get statusAwaiting => 'Offen';
 
   @override
-  String get statusCreditNotes => 'Gutschriften';
+  String get statusCreditNotes => 'Abgezogene Gutschriften';
 
   @override
   String get statusCredits => 'Gewährte Gutschriften';
@@ -73300,7 +73349,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get statusNetExplanation =>
-      'Diese Zwischensumme entspricht Rechnungsbeträgen abzüglich Gutschriften, Erstattungen und Guthaben. Sie ist weder Gewinn noch Bankguthaben. Zugeordnete und eingegangene Zahlungen überschneiden sich und dürfen nicht addiert werden.';
+      'Diese Zwischensumme ist der fakturierte Betrag, von dem die Gutschriften schon abgezogen sind, abzüglich Erstattungen und Guthaben. Sie ist weder Gewinn noch Bankguthaben. Zugeordnete und eingegangene Zahlungen überschneiden sich und dürfen nicht addiert werden.';
 
   @override
   String get statusPaymentsMatched => 'Zugeordnete Zahlungen';

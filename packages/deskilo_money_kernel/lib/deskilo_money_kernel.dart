@@ -11,6 +11,7 @@ export 'src/courtesy.dart';
 export 'src/credit_note_rule.dart';
 export 'src/currencies.dart';
 export 'src/date_text.dart';
+export 'src/document_number.dart';
 export 'src/euro_format.dart';
 export 'src/exact_quantity.dart';
 export 'src/expense_repartition.dart';

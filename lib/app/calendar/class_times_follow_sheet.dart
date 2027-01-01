@@ -272,7 +272,7 @@ class _TimesFollowForm {
   Future<void> sayDone(BuildContext context) async {
     AppSnack.success(context, context.l10n.classFollowDone(_done?.followed ?? 0));
     final published = _done?.published;
-    if (published == null || (published.notGiven.isEmpty && (published.notified || published.moved.isEmpty))) return;
+    if (published == null || (published.notGiven.isEmpty && published.staying.isEmpty && (published.notified || published.moved.isEmpty))) return;
     await showPublished(
       context,
       // who stays was named before the press
@@ -280,6 +280,7 @@ class _TimesFollowForm {
         applied: published.applied,
         moved: published.moved,
         notGiven: published.notGiven,
+        staying: published.staying,
         notified: published.notified,
       ),
       calendar: calendar,

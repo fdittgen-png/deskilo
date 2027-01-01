@@ -21,12 +21,7 @@ WorkspaceStatus demoWorkspaceStatus(
       period != null &&
       period.compareTo(from) >= 0 &&
       period.compareTo(to) <= 0;
-  final counted = invoices.where(
-    (i) =>
-        i.voidedAt == null &&
-        i.kind != InvoiceKind.settlement &&
-        inRange(i.period),
-  );
+  final counted = [for (final c in invoicedIn(invoices, from: from, to: to)) c.invoice];
   int ledgerSum(
     LedgerKind kind,
     LedgerCategory? category, [

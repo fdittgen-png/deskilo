@@ -493,8 +493,14 @@ void main() {
               toMonth: yearMonth(until.year, until.month),
             );
         expect(summary.collectedMinor, count.receivedMinor);
-        // this figure is of the bills of a month, on the server too: of what the studio sold, its memberships
-        expect(summary.invoicedMinor, count.membershipsMinor);
+        // every invoice of the months, whoever it is for: what the studio sold, and the rooms and the course beside it
+        final monthEnd = DateTime(until.year, until.month + 1, 0);
+        final others = [
+          for (final i in await studio.read(invoicesProvider.future))
+            if (!i.number.startsWith('SBC-') && !i.issuedAt.isBefore(from) && i.issuedAt.isBefore(_next(monthEnd)))
+              i.totalCents,
+        ];
+        expect(summary.invoicedMinor, others.fold(count.invoicedMinor, (sum, cents) => sum + cents));
         // how the customers pay, by the day their invoices were due: every invoice of the history, the rooms and the course
         final paying = await studio
             .read(customerKpiRepositoryProvider)
@@ -503,16 +509,10 @@ void main() {
               fromMonth: yearMonth(from.year, from.month),
               toMonth: yearMonth(until.year, until.month),
             );
-        final monthEnd = DateTime(until.year, until.month + 1, 0);
         final due = facts.invoices.where((i) {
           final on = DateTime(i.issuedOn.year, i.issuedOn.month, i.issuedOn.day + demoStudioPaysWithin);
           return !on.isBefore(from) && !on.isAfter(monthEnd);
         });
-        final others = [
-          for (final i in await studio.read(invoicesProvider.future))
-            if (!i.number.startsWith('SBC-') && !i.issuedAt.isBefore(from) && i.issuedAt.isBefore(_next(monthEnd)))
-              i.totalCents,
-        ];
         expect(
           paying.cohorts.values.fold<int>(0, (sum, c) => sum + c.minor!),
           due.fold(others.fold(0, (sum, cents) => sum + cents), (sum, i) => sum + i.totalMinor),

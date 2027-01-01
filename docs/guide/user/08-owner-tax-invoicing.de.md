@@ -1147,6 +1147,7 @@ Sie öffnen die Rechnungsstellung und sehen, was Ihnen geschuldet wird, was als 
 
 - Ein Kunde mit Vermietungen bis heute, die auf keiner Rechnung stehen, hat unter **Zu tun** einen eigenen Eintrag: Name, Anzahl der Vermietungen, Betrag und **Abrechnen**. Die Schaltfläche öffnet eine neue Rechnung mit diesen Vermietungen; die Seite des Kunden zeigt dieselbe Zeile. Spätere Termine einer wiederholten Vermietung warten, bis ihr Tag gekommen ist.
 - Eine Rechnung, die nicht von selbst ausgestellt wurde, hat einen Eintrag unter **Zu tun**; geplante Ausgaben und Läufe, die nicht durchgelaufen sind, haben einen zweiten. **Gründe anzeigen** öffnet die Liste: der Kunde, der Monat, der Grund und eine Schaltfläche. **Kunde öffnen** führt zur fehlenden Adresse; zurück in der Liste tippen Sie auf **Ausstellen**. Die Zeile verschwindet, sobald die Rechnung da ist. Siehe [Rechnungsplan](help:user.money.billing.schedule).
+- **Berechnet im** zählt dieselben Rechnungen wie die Übersicht, die Geschäftsanalyse und das Rechnungsregister und zieht die im Monat ausgestellten Gutschriften ab: Eine Rechnung zählt in ihrem Abrechnungsmonat und, wenn sie keinen hat, im Monat der Ausstellung. Das aus einer Zahl geöffnete Register listet die Rechnungen dahinter.
 - Eine Gutschrift, die der Betrieb schuldet, zählt nie zu dem, was Ihnen geschuldet wird: Sie wartet in **Erstattungen auszahlen**.
 - Jeder Status ist ein Wort und eine Farbe: **Heute fällig**, **Zahlung eingegangen · zuzuordnen**, **Wartet auf die Bestätigung des Kunden**, **Angehalten**. Eine Rechnung ist ab dem Tag nach ihrer Fälligkeit überfällig: Erst dann zählt sie die Tage, und erst dann wird eine Mahnung angeboten.
 - Ihre eigenen Rechnungen finden Sie in Ihren Finanzen unter **Meine eigenen Rechnungen**.
@@ -1987,6 +1988,8 @@ Sie sehen sich an, wie der Workspace abschneidet.
 **Gut zu wissen**
 
 - Sie sehen nur Analysen, die Sie lesen dürfen.
+- Fakturiert ist alles, was der Betrieb in Rechnung gestellt hat, auf jeder Seite derselbe Betrag. Eine Rechnung zählt in ihrem Abrechnungsmonat; eine ohne Abrechnungsmonat, etwa eine einzelne Rechnung oder die eines Auftrags, im Monat der Ausstellung. Eine Gutschrift wird im Monat ihrer Ausstellung abgezogen, und die Zeile unter der Zahl nennt sie; ein Monat, in dem nur gutgeschrieben wurde, liegt unter null. Eine stornierte Rechnung und ihre Gutschrift zählen nicht.
+- Zahlen vergangener Monate können sich durch diese Regel ändern: Bisher ließen einige Seiten eine Rechnung ohne Abrechnungsmonat weg.
 - Eingenommen sind Zahlungen, die Rechnungen zugeordnet sind. Es ist kein Gewinn: Es sind keine Kosten in der Zahl.
 - Was Sie an der Kasse verkauft haben, steht in einer eigenen Zeile unter **Fakturiert**, Korrekturen abgezogen; was die Kasse eingenommen hat, unter **Eingenommen**. Beides ist in der Zahl darüber nicht enthalten. Eine an der Kasse bezahlte Rechnung steht unter **Eingenommen** und nicht in der Zeile.
 - Der laufende Zeitraum ist unvollständig; seine Zahlen ändern sich noch.

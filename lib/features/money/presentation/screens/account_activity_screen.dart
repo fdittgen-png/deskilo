@@ -2,6 +2,7 @@
 //
 // #4795 -- a sectioned page: what this server holds of my account as a records table (a table at the desk, cards on
 // a phone), my preferred online payment beside the payments, and the history every connected server holds.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -166,8 +167,7 @@ class _ActivityState extends ConsumerState<AccountActivityScreen> {
                 rank: 2,
                 flex: 2,
                 shownFrom: WindowClass.medium,
-                sortKey: (e) => e.reference,
-                sortsAsWritten: true,
+                sortKey: (e) => DocumentNumber(e.reference),
                 cell: (_, e) => Text(e.reference),
               ),
               RecordColumn(

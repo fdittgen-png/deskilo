@@ -57,7 +57,7 @@ begin
         -- for the months asked, or a state as of when it was read
         v_figures := jsonb_build_object(
           'invoiced', case when v_fin is not null then jsonb_build_object(
-            'minor', to_jsonb((v_fin->>'invoiced_minor')::bigint), 'kind', 'period', 'from', p_from, 'to', p_to) end,
+            'minor', to_jsonb((v_fin->>'invoiced_minor')::bigint - (v_fin->>'credit_notes_minor')::bigint), 'kind', 'period', 'from', p_from, 'to', p_to) end,
           'collected', case when v_fin is not null then jsonb_build_object(
             'minor', to_jsonb((v_fin->>'collected_minor')::bigint), 'kind', 'period', 'from', p_from, 'to', p_to) end,
           'overdue', case when v_overdue is not null then jsonb_build_object(

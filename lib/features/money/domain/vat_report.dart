@@ -176,7 +176,7 @@ VatReport buildVatReport(
 VatReport _reportOf(DateTime start, DateTime end, List<VatReportPosition> positions, {TillVatDays till = const TillVatDays()}) {
   positions.sort((a, b) {
     final byDate = a.issuedAt.compareTo(b.issuedAt);
-    return byDate != 0 ? byDate : a.number.compareTo(b.number);
+    return byDate != 0 ? byDate : compareDocumentNumbers(a.number, b.number);
   });
   final byRate = <String, List<VatReportPosition>>{};
   for (final p in positions) {

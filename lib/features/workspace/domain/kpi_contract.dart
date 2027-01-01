@@ -127,21 +127,22 @@ const seatUtilisationKpi = KpiDefinition(
 );
 
 /// #1924 — what was invoiced over whole workspace months: invoices of
-/// the months, non-void, settlements left out (they regroup invoices
-/// already counted), positive totals. Credit notes are named beside it,
-/// never netted silently. Not a profit: no cost is in it.
+/// the months (the billing month, else the month of issue; a credit note by
+/// the month it was issued), non-void, settlements left out (they regroup invoices
+/// already counted), less the credit notes of the months, which are named
+/// beside it. Not a profit: no cost is in it.
 @visibleForTesting
 const invoicedKpi = KpiDefinition(
   id: 'finance.invoiced',
   version: 1,
   unit: 'currency_minor',
   timeBasis:
-      'the invoice\'s month (YYYY-MM), whole months [from, to] on the '
-      'workspace calendar',
+      'the invoice\'s billing month (YYYY-MM), else the month it was issued '
+      'on the workspace clock, whole months [from, to]',
   dateBasis: KpiDateBasis.invoiceMonth,
   coverage: KpiCoverage.currentRecords,
   dimensions: [],
-  numerator: 'invoiced_minor',
+  numerator: 'invoiced_minor - credit_notes_minor',
   denominator: '',
   aggregation: KpiAggregation.sum,
   permissions: ['viewAnalytics', 'viewFinances'],
@@ -394,6 +395,14 @@ class FinanceSummaryKpi {
   final int? invoicedMinor;
   final int? creditNotesMinor;
   final int? collectedMinor;
+
+  /// What was invoiced, the credit notes taken off: the amount every page
+  /// calls "Invoiced". Below zero in a month that only took back; null when one
+  /// of its two parts could not travel exactly.
+  int? get invoicedLessCreditsMinor => switch ((invoicedMinor, creditNotesMinor)) {
+    (final int invoiced, final int credited) => invoiced - credited,
+    _ => null,
+  };
 
   /// How many invoices and matches the figures are made of.
   final int invoices;

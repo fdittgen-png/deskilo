@@ -7,6 +7,7 @@
 // the result is said per item with a Retry for what did not answer.
 import 'dart:async';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -80,8 +81,7 @@ class PurchaseApprovalsTable extends ConsumerWidget {
           kind: RecordColumnKind.documentNumber,
           flex: 3,
           hideable: false,
-          sortKey: (p) => p.reference,
-          sortsAsWritten: true,
+          sortKey: (p) => DocumentNumber(p.reference),
           cell: (_, p) => Text(
             p.reference.isEmpty ? purchaseKindLabel(l, p.kind) : p.reference,
             overflow: TextOverflow.ellipsis,

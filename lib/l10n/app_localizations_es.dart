@@ -7287,15 +7287,15 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'De $count facturas; abonos $credit, mostrados aparte',
-      one: 'De 1 factura; abonos $credit, mostrados aparte',
+      other: 'De $count facturas; abonos $credit, descontados',
+      one: 'De 1 factura; abonos $credit, descontados',
     );
     return '$_temp0';
   }
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas); solo totales positivos.';
+      'Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas), cada una en su mes de facturación o, si no tiene, en el mes en que se emitió; los abonos se descuentan en el mes en que se emitieron.';
 
   @override
   String get biFinanceInvoicedZero => 'Medido: no se facturó nada.';
@@ -13376,6 +13376,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se requiere permiso del espacio y del docente en Mi espacio → Descubrir → Clases.';
 
   @override
+  String classNoneHourOver(String day, String time) {
+    return 'Sin clase el $day: las $time ya han pasado.';
+  }
+
+  @override
   String get classNotGiven =>
       'No aplicado, porque la sala está ocupada entonces:';
 
@@ -13422,6 +13427,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get classRequiresPass => 'Se necesita un pase válido';
+
+  @override
+  String classStaysBegun(String day, String time) {
+    return 'La clase del $day a las $time ha empezado y se queda como está.';
+  }
+
+  @override
+  String classStaysHourOver(String day, String time) {
+    return 'La clase del $day a las $time se queda como está: su nueva hora ya ha pasado.';
+  }
 
   @override
   String get classTeacherConsent =>
@@ -14112,6 +14127,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una configuración no lleva esto, por eso queda como está:';
 
   @override
+  String get configurationLeftNumberDate =>
+      'Los números emitidos aquí muestran más de la fecha que la configuración, así que uno podría repetirse. Dé antes otro prefijo a estas series aquí; hasta entonces no se incorpora nada:';
+
+  @override
+  String get configurationLeftNumberPair =>
+      'En la configuración estos números vuelven a empezar más a menudo de lo que muestran su fecha, así que uno podría repetirse. No se incorpora nada:';
+
+  @override
   String get configurationLeftOther => 'Esto no llegó.';
 
   @override
@@ -14192,6 +14215,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String configurationRowKeptHere(String part) {
     return '$part: lo que este negocio indicó queda como está.';
+  }
+
+  @override
+  String configurationRowNumberDate(String part, String name) {
+    return '$part, $name: los números emitidos aquí muestran más de la fecha que la configuración, así que un número podría repetirse. Dé antes otro prefijo a esta serie aquí; hasta entonces este grupo no se aplica.';
+  }
+
+  @override
+  String configurationRowNumberPair(String part, String name) {
+    return '$part, $name: en la configuración los números vuelven a empezar más a menudo de lo que muestran su fecha, así que un número podría repetirse. Este grupo no se aplica.';
   }
 
   @override
@@ -44138,6 +44171,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get numberSequenceJournalVatDeclaration => 'Declaraciones de IVA';
 
   @override
+  String numberSequenceLonger(String number) {
+    return 'A partir de $number, los números tienen un dígito más.';
+  }
+
+  @override
   String get numberSequenceNext => 'Próximo número';
 
   @override
@@ -44393,6 +44431,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboardingNoVat => 'No cobra IVA';
+
+  @override
+  String get onboardingNothingMade =>
+      'No se ha creado nada. Sus datos se conservan. Puede cambiarlos y volver a intentarlo.';
 
   @override
   String get onboardingOrdersProjects => 'Presupuestos, pedidos, proyectos';
@@ -57496,6 +57538,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta reserva no se puede cancelar aquí.';
 
   @override
+  String get refusalSessionClassBegun =>
+      'Esta clase ha empezado. Se queda como está.';
+
+  @override
   String get refusalSessionClientName => 'Un nuevo cliente necesita un nombre.';
 
   @override
@@ -57676,6 +57722,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSessionGuestPurchaseOff =>
       'Este negocio solo vende sus bonos a sus clientes.';
+
+  @override
+  String get refusalSessionHourOver =>
+      'Esa hora ya ha pasado. Elija una que esté por llegar.';
 
   @override
   String get refusalSessionLeadTeacher =>
@@ -59811,7 +59861,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'El primer día del periodo de situación';
 
   @override
-  String get reportFieldMeaningStatusInvoiced => 'Lo que el espacio facturó';
+  String get reportFieldMeaningStatusInvoiced =>
+      'Lo que el espacio facturó, con los abonos descontados';
 
   @override
   String get reportFieldMeaningStatusMembers =>
@@ -73073,7 +73124,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statusAwaiting => 'Pendiente';
 
   @override
-  String get statusCreditNotes => 'Abonos';
+  String get statusCreditNotes => 'Abonos descontados';
 
   @override
   String get statusCredits => 'Créditos concedidos';
@@ -73092,7 +73143,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get statusNetExplanation =>
-      'Este subtotal son importes facturados menos abonos, reembolsos y créditos. No es un beneficio ni un saldo bancario. Los pagos conciliados y recibidos se solapan y no deben sumarse.';
+      'Este subtotal es lo facturado, con los abonos ya descontados, menos reembolsos y créditos. No es un beneficio ni un saldo bancario. Los pagos conciliados y recibidos se solapan y no deben sumarse.';
 
   @override
   String get statusPaymentsMatched => 'Pagos conciliados';

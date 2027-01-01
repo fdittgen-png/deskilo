@@ -5,22 +5,23 @@ import '../../../../../l10n/app_localizations.dart';
 import '../../../application/creation_intent.dart';
 import '../../../domain/business_start.dart';
 
-/// The sentence for [error], and what it means. The server refusing the template, a withdrawn currency, a business it has no
-/// room for or a kind that changed since it was read rolls everything back: nothing was made, and every entry stays. Any other failure may have created the
-/// workspace.
-({String text, bool template, bool nothingMade}) onboardingFailureOf(
-  AppLocalizations l10n,
-  Object? error,
-) {
-  final template = error != null && isTemplateRefusal(error);
-  final withdrawn = error != null && isCurrencyWithdrawnRefusal(error);
-  final noRoom = error != null && isServerFullRefusal(error);
-  final kindsChanged = error is BusinessStartProfileChanged;
-  final text = switch (null) {
-    _ when withdrawn => l10n.refusalCurrencyWithdrawn,
-    _ when noRoom => l10n.refusalServerTakesNoBusiness,
-    _ when kindsChanged => l10n.onboardingKindsChanged,
-    _ => l10n.onboardingUnconfirmed,
+/// What the page says, and what that means for the entries and the way on.
+typedef OnboardingFailure = ({String text, CreationFailure means});
+
+/// The sentence for [error], and what it means. The server refusing a withdrawn currency, a business it has no room for or a
+/// kind that changed since it was read says so in a sentence of its own. [earlier]: an earlier answer to the same request
+/// never came.
+OnboardingFailure onboardingFailureOf(AppLocalizations l10n, Object? error, {required bool earlier}) {
+  final means = error == null ? CreationFailure.open : creationFailureOf(error, earlier: earlier);
+  final text = switch (error) {
+    final e? when isCurrencyWithdrawnRefusal(e) => l10n.refusalCurrencyWithdrawn,
+    final e? when isServerFullRefusal(e) => l10n.refusalServerTakesNoBusiness,
+    BusinessStartProfileChanged() => l10n.onboardingKindsChanged,
+    _ => onboardingFailureKept(l10n, means)?.text ?? l10n.onboardingUnconfirmed,
   };
-  return (text: text, template: template, nothingMade: template || withdrawn || noRoom || kindsChanged);
+  return (text: text, means: means);
 }
+
+/// What the page says of a creation kept with what its answer said; null while it is open.
+OnboardingFailure? onboardingFailureKept(AppLocalizations l10n, CreationFailure means) =>
+    means == CreationFailure.open ? null : (text: l10n.onboardingNothingMade, means: means);

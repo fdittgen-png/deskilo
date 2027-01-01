@@ -141,11 +141,12 @@ You want one look at what the space invoiced and collected, and a complete file 
 **Steps**
 
 1. Open [Workspace status](app:/money/status). Pick the months in **From** and **To**.
-2. Read **Invoiced**, **Credit notes**, **Payments matched**, **Payments received**, **Expenses reimbursed**, **Expenses shared out** and **Credits granted**; **Net** sums it up. Tap the printer to **Print the status**.
+2. Read **Invoiced**, **Credit notes taken off**, **Payments matched**, **Payments received**, **Expenses reimbursed**, **Expenses shared out** and **Credits granted**; **Net** sums it up. Tap the printer to **Print the status**.
 3. For the yearly file, choose **Year archive (zip)** in the invoice exports.
 
 **Good to know**
 
+- **Invoiced** is what every other page says for these months: the credit notes are taken off already, and stand beside it.
 - **Net** is neither a profit nor a bank balance. Matched and received payments overlap, so do not add them together.
 - The status appears when the **Workspace status** feature is on.
 - A test space produces files marked DEV: they are not the real books.

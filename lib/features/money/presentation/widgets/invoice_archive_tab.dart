@@ -154,12 +154,12 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
     };
     // Filter options come from the ARCHIVE itself: member names are the
     // invoices' snapshots (departed members keep working), periods the
-    // distinct issued months.
+    // months they count in: a standalone invoice stands in the month it was issued.
     // Two joined records are one customer to filter by, under the name of the one that stays.
     final joined = ref.watch(joinedRecordsProvider).settled ?? JoinedRecords.none; // empty-ok: each record is one to filter by until it answers
     final memberOptions = _customersOf(invoices, joined);
     final periodOptions = {
-      for (final invoice in invoices) ?invoice.period,
+      for (final invoice in invoices) countedMonthOf(invoice),
     }.toList()
       ..sort((a, b) => b.compareTo(a));
 
@@ -186,7 +186,7 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
                 : !invoice.isVoided) &&
             (_filterMemberId == null ||
                 joined.keptOf(invoice.memberId) == _filterMemberId) &&
-            (_filterPeriod == null || invoice.period == _filterPeriod))
+            (_filterPeriod == null || countedMonthOf(invoice) == _filterPeriod))
           invoice,
     ]..sort((a, b) => switch (_sort) {
         _InvoiceSort.newest => b.issuedAt.compareTo(a.issuedAt),
@@ -194,8 +194,8 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
             ? compareNames(a.memberName, b.memberName)
             : b.issuedAt.compareTo(a.issuedAt),
         _InvoiceSort.period =>
-          (b.period ?? '').compareTo(a.period ?? '') != 0
-              ? (b.period ?? '').compareTo(a.period ?? '')
+          countedMonthOf(b).compareTo(countedMonthOf(a)) != 0
+              ? countedMonthOf(b).compareTo(countedMonthOf(a))
               : b.issuedAt.compareTo(a.issuedAt),
       });
 

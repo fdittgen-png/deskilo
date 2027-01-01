@@ -45,5 +45,5 @@
       }
     }
   },
-  "statusNetExplanation": "Ce sous-total correspond aux montants facturés moins les avoirs, remboursements et crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés."
+  "statusNetExplanation": "Ce sous-total est le montant facturé, avoirs déjà déduits, moins les remboursements et les crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés."
 }

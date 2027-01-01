@@ -137,7 +137,13 @@ select pg_temp.u(952), pg_temp.u(101), pg_temp.u(202), p.id,
        p.sessions, public.workspace_today(pg_temp.u(101)) - 1, public.workspace_today(pg_temp.u(101)) + 60, 'active', 'grant',
        pg_temp.u(201), 'welcome'
   from public.session_entitlement_products p where p.id = pg_temp.u(901);
-do $$ begin perform pg_temp.generate(e) from generate_series(701, 706) e; end $$;
+do $$ begin perform pg_temp.generate(e) from generate_series(701, 705) e; end $$;
+-- the last one was planned while its hour was still to come: two minutes ago
+do $$ begin
+  perform set_config('deskilo.clock', pg_temp.u(101) || '=' || extract(epoch from now() - interval '2 minutes') || '|', true);
+  perform pg_temp.generate(706);
+  perform set_config('deskilo.clock', '', true);
+end $$;
 
 -- ── a class becomes a course ──
 select is(pg_temp.price(pg_temp.s(701, 0)) || ', ' || pg_temp.course_of(pg_temp.s(701, 0)), '1800 EUR, no course',

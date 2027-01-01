@@ -6700,7 +6700,7 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Professionisti**: vedi [Professionisti](#professionisti).
 
-**Serie di numerazione**: come ogni registro numera i suoi documenti (prefisso, data, cifre, azzeramento del contatore), quando la funzione **Serie di numerazione** è attiva e ha **Gestire tariffe e regole di fatturazione**. La scheda apre [Serie di numerazione](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences).
+**Serie di numerazione**: come ogni registro numera i suoi documenti (prefisso, data, cifre, azzeramento del contatore), quando la funzione **Serie di numerazione** è attiva e ha **Gestire tariffe e regole di fatturazione**. La scheda apre [Serie di numerazione](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences). Quando una serie ha quasi esaurito le sue cifre, la sua scheda dice da quale numero in poi ne hanno una in più.
 
 **Politiche di conservazione** e **Archivi di dati**, quando l’attività tiene i propri registri della privacy (vedi [Registri della privacy](#registri-della-privacy)).
 
@@ -6863,6 +6863,7 @@ Una settimana non è come le altre: manca un insegnante, una sala è occupata, s
 
 - Chi ha prenotato la data che Lei sposta segue la lezione e viene avvisato una volta, a meno che gli **Avvisi di sessione** siano disattivati. In **Rivedi** può scegliere altrimenti: **Lasciare la lezione com’era**, **Spostarla con le persone iscritte** o **Annullarla per le persone iscritte**, che restituisce ciò che ha pagato il loro posto. Una modifica per ogni settimana lascia come sono le date già prenotate.
 - **Pubblica** applica tutte le modifiche o nessuna: se una non va più bene, la bozza resta e la nomina. Dopo, un elenco nomina le lezioni prenotate che sono rimaste, spostate o annullate, e ogni data che non è stata modificata perché la sua sala è occupata.
+- Una lezione iniziata resta com’è, con le sue persone e ciò che ha pagato i loro posti, e nessuna lezione va a un orario già passato: **Rivedi** la nomina, con giorno e ora, prima che Lei pubblichi.
 - **Copia la settimana scorsa** aggiunge ogni lezione della settimana precedente che l'orario non riporta da sé. Una lezione già copiata non viene copiata di nuovo.
 - **Per progetto** dà a ogni progetto una riga con il suo lavoro datato; un tocco apre il progetto. È offerto a chi emette fatture dalle Vendite.
 
@@ -10426,6 +10427,7 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 
 - Un cliente con affitti fino a oggi che non sono su nessuna fattura ha una propria voce sotto **Da fare**: il nome, il numero di affitti, l’importo e **Fattura**. Il pulsante apre una nuova fattura con questi affitti; la pagina del cliente mostra la stessa riga. Le date successive di un affitto ripetuto aspettano che arrivi il loro giorno.
 - Una fattura che non è stata emessa da sola ha una voce sotto **Da fare**; le spese previste e le esecuzioni non riuscite ne hanno una seconda. **Mostra i motivi** apre l’elenco: il cliente, il mese, il motivo e un pulsante. **Apri cliente** porta all’indirizzo mancante; tornato nell’elenco, tocchi **Emetti**. La riga scompare appena la fattura esiste. Veda [Calendario di fatturazione](#calendario-di-fatturazione).
+- **Fatturato a** conta le stesse fatture della panoramica, dell’analisi dell’attività e del registro, e toglie le note di credito emesse nel mese: una fattura conta nel suo mese di fatturazione e, se non ne ha, nel mese di emissione. Il registro aperto da una cifra elenca le fatture che la compongono.
 - Una nota di credito che l'attività deve non conta mai in ciò che le è dovuto: attende in **Pagare i rimborsi**.
 - Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**. Una fattura è in ritardo dal giorno dopo la scadenza: solo allora conta i giorni di ritardo e solo allora viene proposto un sollecito.
 - Le sue fatture sono nelle sue finanze, in **Le mie fatture**.
@@ -11266,6 +11268,8 @@ Guarda come funziona lo spazio.
 **Da sapere**
 
 - Vede solo le analisi che ha il permesso di leggere.
+- Fatturato è tutto ciò che l’attività ha fatturato, lo stesso importo in ogni pagina. Una fattura conta nel suo mese di fatturazione; una senza mese di fatturazione, come una fattura singola o quella di un ordine, nel mese di emissione. Una nota di credito è detratta nel mese di emissione, e la riga sotto la cifra la nomina; un mese in cui si è solo accreditato è sotto lo zero. Una fattura annullata e la sua nota di credito non contano.
+- Le cifre dei mesi passati possono cambiare con questa regola: prima, alcune pagine tralasciavano una fattura senza mese di fatturazione.
 - Incassato sono i pagamenti abbinati alle fatture. Non è un utile: nelle cifre non ci sono costi.
 - Ciò che Lei ha venduto alla cassa sta su una riga a parte sotto **Fatturato**, tolte le correzioni, e ciò che la cassa ha incassato sotto **Incassato**. Nessuno dei due è aggiunto alla cifra. Una fattura pagata alla cassa è in **Incassato** e non nella riga.
 - Il periodo in corso è parziale; le sue cifre cambiano ancora.
@@ -11475,11 +11479,12 @@ Vuole un colpo d'occhio su ciò che lo spazio ha fatturato e incassato, e un fil
 **Passaggi**
 
 1. Apra [Situazione dello spazio](https://fdittgen-png.github.io/deskilo/#/money/status). Scelga i mesi in **Dal** e **Al**.
-2. Legga **Fatturato**, **Note di credito**, **Pagamenti abbinati**, **Pagamenti ricevuti**, **Spese rimborsate**, **Spese ripartite** e **Crediti concessi**; **Netto** li riassume. Tocchi la stampante per **Stampa la situazione**.
+2. Legga **Fatturato**, **Note di credito detratte**, **Pagamenti abbinati**, **Pagamenti ricevuti**, **Spese rimborsate**, **Spese ripartite** e **Crediti concessi**; **Netto** li riassume. Tocchi la stampante per **Stampa la situazione**.
 3. Per il file annuale, scelga **Archivio dell'esercizio (zip)** nelle esportazioni delle fatture.
 
 **Da sapere**
 
+- **Fatturato** è ciò che dice anche ogni altra pagina per questi mesi: le note di credito sono già detratte e stanno accanto.
 - **Netto** non è né un utile né un saldo bancario. I pagamenti abbinati e quelli ricevuti si sovrappongono, quindi non li sommi.
 - La situazione compare quando la funzione **Situazione dello spazio** è attiva.
 - Uno spazio di prova produce file contrassegnati DEV: non sono la contabilità reale.

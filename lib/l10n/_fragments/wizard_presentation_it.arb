@@ -6,5 +6,6 @@
   "wizardStepOpen": "aperto ora",
   "wizardSubmitting": "Invio in corso",
   "onboardingUnconfirmed": "Impossibile confermare il risultato. I dati inseriti sono conservati. Riprovi per verificare la stessa richiesta.",
+  "onboardingNothingMade": "Non è stato creato nulla. I dati inseriti sono conservati. Può modificarli e riprovare.",
   "onboardingDiscardDraft": "I dati inseriti andranno persi. Questo non annulla una richiesta già inviata."
 }

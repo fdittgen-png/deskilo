@@ -3,7 +3,7 @@ import 'package:deskilo/core/settings/setting_defaults.g.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/recorded_payments.dart';
-
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'demo_kpi_domain.dart';
 import 'demo_money.dart';
@@ -48,13 +48,12 @@ class DemoFinanceKpiRepository implements FinanceKpiRepository {
 
     var invoiced = 0, creditNotes = 0, invoices = 0;
     var mixed = false;
-    for (final i in money.invoices) {
-      if (i.workspaceId != workspaceId ||
-          i.voidedAt != null ||
-          i.kind == InvoiceKind.settlement ||
-          !inRange(i.period)) {
-        continue;
-      }
+    final counted = invoicedIn(
+      money.invoices.where((i) => i.workspaceId == workspaceId),
+      from: fromMonth,
+      to: toMonth,
+    );
+    for (final (invoice: i, month: _) in counted) {
       if (i.currency.isNotEmpty && i.currency.toUpperCase() != currency) {
         mixed = true;
       }

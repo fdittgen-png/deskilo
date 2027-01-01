@@ -438,7 +438,8 @@ select is(current_setting('rc.contribution')::jsonb ->> 'net_cents', '11000', 't
 select is(pg_temp.must(1, format('select public.sales_contribution_v1(%L, ''order'', %L)::text', pg_temp.u(101), current_setting('rc.o.goods'))), current_setting('rc.contribution'), 'and the pair on its invoice changes nothing of it: no line, no quantity, no net amount');
 select is((select string_agg(coalesce(l #>> '{commercial,deposit,role}', 'sold') || ':' || (l #>> '{commercial,quantity}'), ' ' order by o) from jsonb_array_elements(public.goods_delivery_source_lines(pg_temp.u(101), 'invoice', current_setting('rc.f.goods')::uuid)) with ordinality x(l, o)
             where l ->> 'supply' = 'goods' or l #>> '{stock,item_id}' is not null), 'sold:2', 'a delivery from the invoice sees the two pieces and nothing of the pair');
-select is((select count(*) from public.kpi_sales_lines(pg_temp.u(101), '1900-01', '2999-12') s where s.invoice_id::text = current_setting('rc.f.goods')), 0::bigint, 'the sales by service read the invoices of a month, so neither the sold lines nor the pair stand there');
+select is((select sum(s.gross) from public.kpi_sales_lines(pg_temp.u(101), '1900-01', '2999-12') s where s.invoice_id::text = current_setting('rc.f.goods')),
+  (select i.total_cents::numeric from public.invoices i where i.id::text = current_setting('rc.f.goods')), 'the sales by service hold the lines of the invoice, though it has no billing month: with the deposit taken off and the pair they come to its total');
 
 -- ── the words ──
 select is((select string_agg(public.deposit_rate_label(r, '2026-12-03', 5.5, l), ' | ' order by l, r) from unnest(array['en', 'de', 'es', 'fr_FR', 'it']) l, unnest(array['rate_off', 'rate_paid']) r),

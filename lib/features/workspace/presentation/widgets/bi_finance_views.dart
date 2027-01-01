@@ -28,7 +28,11 @@ String _withTill(String line, FinanceSummaryKpi k, AppLocalizations l10n, String
 List<String> _financeCounted(BiMeasure m, AppLocalizations l10n, bool invoiced) => [
   ...biMeaning(m, l10n).skip(1),
   if (m.quality.contains(KpiQuality.knownZero))
-    if (invoiced) l10n.biFinanceInvoicedZero else l10n.biFinanceCollectedZero,
+    if (!invoiced)
+      l10n.biFinanceCollectedZero
+    // A month whose credit notes took everything off again did have invoices.
+    else if (_finance(m)?.invoices == 0)
+      l10n.biFinanceInvoicedZero,
 ];
 
 /// What the figure is, which report shows the same one, and when it was read.

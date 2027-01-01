@@ -79,7 +79,7 @@ void main() {
             toMonth: month,
           );
 
-      expect(house.invoiced?.minor, own.invoicedMinor);
+      expect(house.invoiced?.minor, own.invoicedLessCreditsMinor);
       expect(house.collected?.minor, own.collectedMinor);
       expect(house.overdue?.minor, overdue.value);
       expect(house.overdue?.isState, isTrue, reason: 'overdue is as of a time');
@@ -121,11 +121,11 @@ void main() {
         fromMonth: month,
         toMonth: month,
       );
-      expect(house.invoiced?.minor, own.invoicedMinor, reason: house.name);
+      expect(house.invoiced?.minor, own.invoicedLessCreditsMinor, reason: house.name);
       expect(house.collected?.minor, own.collectedMinor, reason: house.name);
       expect(house.overdue?.minor, overdue.value, reason: house.name);
       owned[house.workspaceId] = (
-        invoiced: own.invoicedMinor ?? 0,
+        invoiced: own.invoicedLessCreditsMinor ?? 0,
         collected: own.collectedMinor ?? 0,
       );
     }

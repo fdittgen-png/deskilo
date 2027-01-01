@@ -354,6 +354,14 @@
   "@refusalSessionNotARecurrence": {
     "description": "#3631 a refusal of the timetable: refusalSessionNotARecurrence"
   },
+  "refusalSessionClassBegun": "This class has begun. It stays as it is.",
+  "@refusalSessionClassBegun": {
+    "description": "A refusal of the timetable: one date of a class cannot change any more, the class having begun"
+  },
+  "refusalSessionHourOver": "That hour is over. Choose one still to come.",
+  "@refusalSessionHourOver": {
+    "description": "A refusal of the timetable: one date of a class cannot be moved, or given back to its weekly hour, when that hour is over"
+  },
   "refusalSessionClosedDay": "The business is closed on that day.",
   "@refusalSessionClosedDay": {
     "description": "#3631 a refusal of the timetable: refusalSessionClosedDay"

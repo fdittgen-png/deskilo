@@ -5,7 +5,7 @@
 // joins it declares. The names and descriptions are German, the language of
 // the auditor who reads the index.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show PostingKind;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show PostingKind, compareDocumentNumbers;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import 'accounting_source_snapshot.dart' show SourcePurchase;
@@ -41,7 +41,7 @@ List<GobdTable> gobdTables(GobdRequest r) {
   final invoices = [...r.invoices]
     ..sort((a, b) {
       final byDay = a.issuedAt.compareTo(b.issuedAt);
-      return byDay != 0 ? byDay : a.number.compareTo(b.number);
+      return byDay != 0 ? byDay : compareDocumentNumbers(a.number, b.number);
     });
   final matches = [
     for (final i in invoices)

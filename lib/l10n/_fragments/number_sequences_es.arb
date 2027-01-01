@@ -105,5 +105,6 @@
   "numberSequenceResetWasInvalid": "Esta serie se reiniciaba más a menudo de lo que muestra su fecha. Guarde para mantener un reinicio que no repita ningún número.",
   "numberSequenceDateRemovalBlocked": "Ya se emitieron números con la fecha. Quitarla podría repetir uno: cambie también el prefijo o el sufijo.",
   "numberSequenceCreditNoteUnsaved": "Aún sin guardar: mientras esta serie no se guarde, los abonos toman números de factura.",
-  "masterDataNumberSequencesDesc": "Cómo numera cada diario sus documentos: prefijo, fecha, dígitos y reinicio"
+  "masterDataNumberSequencesDesc": "Cómo numera cada diario sus documentos: prefijo, fecha, dígitos y reinicio",
+  "numberSequenceLonger": "A partir de {number}, los números tienen un dígito más."
 }

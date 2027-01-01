@@ -123,5 +123,14 @@
   "masterDataNumberSequencesDesc": "How each journal numbers its documents: prefix, date, digits and restart",
   "@masterDataNumberSequencesDesc": {
     "description": "#4996 the number sequences card on the Master data page"
+  },
+  "numberSequenceLonger": "From {number} on, numbers are one digit longer.",
+  "@numberSequenceLonger": {
+    "description": "Under the next number of a series once nine tenths of the numbers with its digits are used; number is the first longer one and arrives formatted, such as 10000",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   }
 }

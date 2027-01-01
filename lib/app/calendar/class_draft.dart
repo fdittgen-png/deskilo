@@ -12,6 +12,8 @@ import 'package:schedule_board/schedule_board.dart' show FirstThatFits;
 
 import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/time/clock.dart';
+import '../../core/trace/guarded.dart';
 import '../../core/trace/trace_logger.dart';
 import '../../core/ui/adaptive/task_choice.dart';
 import '../../core/ui/adaptive/task_surface.dart';
@@ -19,13 +21,16 @@ import '../../core/ui/app_snack.dart';
 import '../../core/ui/kit/bottom_action_bar.dart';
 import '../../core/ui/kit/kit_metrics.dart';
 import '../../features/sessions/domain/class_plan.dart';
+import '../../features/sessions/domain/class_stays.dart';
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/domain/session_timetable.dart';
 import '../../features/sessions/domain/session_week_copy.dart';
+import '../../features/sessions/presentation/class_stays_words.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart'
-    show sessionPlanReaderProvider, sessionTimetableRepositoryProvider;
+    show classesOfTodayProvider, sessionPlanReaderProvider, sessionTimetableRepositoryProvider;
+import '../../l10n/app_localizations.dart';
 import 'class_booked.dart';
 import 'class_rooms.dart';
 import 'class_words.dart';
@@ -132,6 +137,11 @@ class _Review extends ConsumerWidget {
     // empty-ok: the review opens on a draft that was read, and closes with its last change
     final changes = ref.watch(sessionPlanDraftProvider(workspaceId)).value?.changes ?? const <PlanChange>[];
     final touching = changesTouchingBooked(published, changes, facts);
+    final staying = switch (ref.watch(classesOfTodayProvider(workspaceId))) {
+      AsyncData(value: final today) => classesStaying(today, changes, factsOfToday(facts, ref.read(clockProvider).now())),
+      // while today is not read nothing is said here: the server names the classes that stay once it has published
+      _ => const <int, List<ClassStays>>{},
+    };
     return TaskChoice(
       title: l10n.sessionPlannerDraftCount(changes.length),
       content: Column(
@@ -143,6 +153,10 @@ class _Review extends ConsumerWidget {
               contentPadding: EdgeInsets.zero,
               leading: Icon(_sign(change)),
               title: Text(words.of(change)),
+              subtitle: switch (staying[i]) {
+                final left? => ClassStaysLines(_staysWords(l10n, change, left)),
+                null => null,
+              },
               trailing: IconButton(
                 key: ValueKey('planner-change-remove-$i'),
                 tooltip: l10n.sessionPlannerRemoveChange,
@@ -174,6 +188,16 @@ class _Review extends ConsumerWidget {
     );
   }
 
+  /// What of [change] stays as it is. One date alone is refused instead, so the words are those of the refusal.
+  List<String> _staysWords(AppLocalizations l10n, PlanChange change, List<ClassStays> staying) => [
+    for (final one in staying)
+      switch ((change, one.reason)) {
+        (DatePlanned(), StaysReason.hasBegun) => l10n.refusalSessionClassBegun,
+        (DatePlanned(), StaysReason.hourOver) => l10n.refusalSessionHourOver,
+        (EntryPlanned(), _) => classStaysWords(l10n, words.format, facts.calendar, one),
+      },
+  ];
+
   static IconData _sign(PlanChange change) => switch (change) {
     PlanChange(removes: true) => Icons.event_busy_outlined,
     EntryPlanned(entryId: null) => Icons.add_circle_outline,
@@ -191,6 +215,24 @@ class _Review extends ConsumerWidget {
       Navigator.of(context).pop();
     }
   }
+}
+
+/// Whether one of [changes] leaves a class of today as it is: it has begun, or its new hour is over. The review says it,
+/// so a draft that does is looked at before it is published.
+Future<bool> leavesClassesOfToday(
+  WidgetRef ref,
+  String workspaceId,
+  List<PlanChange> changes,
+  PlanFacts facts,
+) async {
+  final now = ref.read(clockProvider).now();
+  final today = await guardRead<List<PlannedSession>>(
+    domain: 'sessions',
+    message: 'the classes of today could not be read before publishing',
+    read: () => ref.read(classesOfTodayProvider(workspaceId).future),
+    fallback: (_) => const [], // empty-ok: the server names the classes that stay in its answer
+  );
+  return classesStaying(today, changes, factsOfToday(facts, now)).isNotEmpty;
 }
 
 /// Takes every one of [changes] out of the draft. What was thrown away can be fetched back for as long as the page says so.

@@ -4,7 +4,7 @@
 // reads the report: the sessions with their differences and reasons, the takings by tender and by tax rate, the cash paid in
 // and out, the refunds and the range of receipt numbers. The report is the server's immutable record; this screen only says
 // it. It is the business record, not a country's legal day close.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber, isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -208,8 +208,7 @@ class _Closes extends ConsumerWidget {
                     kind: RecordColumnKind.documentNumber,
                     rank: 0,
                     cell: (context, r) => Text(r.number, key: ValueKey('day-row-${r.id}')),
-                    sortKey: (r) => r.number,
-                    sortsAsWritten: true,
+                    sortKey: (r) => DocumentNumber(r.number),
                   ),
                   RecordColumn(
                     id: 'day',

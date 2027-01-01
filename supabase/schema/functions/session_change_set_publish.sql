@@ -19,6 +19,7 @@ declare
   v_moved uuid[] := array[]::uuid[];
   v_called_off uuid[] := array[]::uuid[];
   v_skipped jsonb := '{}'::jsonb;
+  v_begun jsonb := '[]'::jsonb;
   v_outcome jsonb;
   v_state text;
   v_message text;
@@ -90,6 +91,11 @@ begin
     v_moved := v_moved || array(select jsonb_array_elements_text(coalesce(v_result -> 'sessions' -> 'moved', '[]'))::uuid);
     v_called_off := v_called_off
       || array(select jsonb_array_elements_text(coalesce(v_result -> 'sessions' -> 'called_off', '[]'))::uuid);
+    -- the classes that stay because they have begun, or because the hour they would be given at is over
+    v_begun := v_begun || (select coalesce(jsonb_agg(b.value || jsonb_build_object('service_id', coalesce(k.service_id, t.service_id))), '[]')
+                             from jsonb_array_elements(coalesce(v_result -> 'sessions' -> 'begun', '[]')) b
+                             join public.session_timetable_entries t on t.id = (v_result ->> 'entry_id')::uuid
+                             left join public.sessions k on k.id = (b.value ->> 'session_id')::uuid);
     -- each run makes all dates of the entry, so the last one says which it could not
     v_skipped := v_skipped || jsonb_build_object(v_result ->> 'entry_id', coalesce(v_result -> 'sessions' -> 'skipped', '[]'));
     v_applied := v_applied || jsonb_build_array(jsonb_build_object(
@@ -107,6 +113,12 @@ begin
                     from jsonb_each(v_skipped) k
                     join public.session_timetable_entries t on t.id = k.key::uuid
                     cross join lateral jsonb_array_elements(k.value) d),
+    -- each once, however many changes left it as it was; one that a later change moved or called off does not stay
+    'begun', (select coalesce(jsonb_agg(d.value order by d.value ->> 'starts_at', d.value ->> 'session_id'), '[]')
+                from (select distinct b.value from jsonb_array_elements(v_begun) b) d
+               where (d.value ->> 'session_id')::uuid is null
+                  or (d.value ->> 'session_id')::uuid <> all (v_moved || v_called_off) and exists (select 1 from public.sessions k where k.id = (d.value ->> 'session_id')::uuid and k.state = 'scheduled'
+                                and k.starts_at = (d.value ->> 'starts_at')::timestamptz)),
     -- whether the people moved or called off were told: not while the session notices are off
     'notified', public.feature_effective(p_workspace_id, 'sessionNotices'));
   update public.session_change_sets

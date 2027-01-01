@@ -7316,15 +7316,15 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Sur $count factures ; avoirs $credit, montrés à part',
-      one: 'Sur $count facture ; avoirs $credit, montrés à part',
+      other: 'Sur $count factures ; avoirs $credit, déduits',
+      one: 'Sur $count facture ; avoirs $credit, déduits',
     );
     return '$_temp0';
   }
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées) ; totaux positifs seulement.';
+      'Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées), chacune dans son mois de facturation ou, si elle n’en a pas, dans le mois de son émission ; les avoirs sont déduits dans le mois de leur émission.';
 
   @override
   String get biFinanceInvoicedZero => 'Mesuré : rien n’a été facturé.';
@@ -13453,6 +13453,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.';
 
   @override
+  String classNoneHourOver(String day, String time) {
+    return 'Pas de cours le $day : $time est passé.';
+  }
+
+  @override
   String get classNotGiven =>
       'Non appliqué, car la salle est prise à ce moment :';
 
@@ -13498,6 +13503,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get classRequiresPass => 'Pass valide requis';
+
+  @override
+  String classStaysBegun(String day, String time) {
+    return 'Le cours du $day à $time a commencé et reste tel quel.';
+  }
+
+  @override
+  String classStaysHourOver(String day, String time) {
+    return 'Le cours du $day à $time reste tel quel : sa nouvelle heure est passée.';
+  }
 
   @override
   String get classTeacherConsent =>
@@ -14191,6 +14206,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une configuration ne transporte pas ceci, donc cela reste tel quel :';
 
   @override
+  String get configurationLeftNumberDate =>
+      'Les numéros attribués ici montrent davantage de la date que la configuration, l’un d’eux pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à ces séries ; d’ici là, rien n’est repris :';
+
+  @override
+  String get configurationLeftNumberPair =>
+      'Dans la configuration, ces numéros recommencent plus souvent qu’ils n’affichent leur date, l’un d’eux pourrait donc revenir deux fois. Rien n’est repris :';
+
+  @override
   String get configurationLeftOther => 'Ceci n\'est pas arrivé.';
 
   @override
@@ -14270,6 +14293,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String configurationRowKeptHere(String part) {
     return '$part : ce que cette entreprise a indiqué elle-même reste tel quel.';
+  }
+
+  @override
+  String configurationRowNumberDate(String part, String name) {
+    return '$part, $name : les numéros attribués ici montrent davantage de la date que la configuration, un numéro pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à cette série ; d’ici là, ce groupe n’est pas appliqué.';
+  }
+
+  @override
+  String configurationRowNumberPair(String part, String name) {
+    return '$part, $name : dans la configuration, les numéros recommencent plus souvent qu’ils n’affichent leur date, un numéro pourrait donc revenir deux fois. Ce groupe n’est pas appliqué.';
   }
 
   @override
@@ -44336,6 +44369,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get numberSequenceJournalVatDeclaration => 'Déclarations de TVA';
 
   @override
+  String numberSequenceLonger(String number) {
+    return 'À partir de $number, les numéros ont un chiffre de plus.';
+  }
+
+  @override
   String get numberSequenceNext => 'Prochain numéro';
 
   @override
@@ -44594,6 +44632,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get onboardingNoVat => 'Vous ne facturez pas la TVA';
+
+  @override
+  String get onboardingNothingMade =>
+      'Rien n’a été créé. Votre saisie est conservée. Vous pouvez la modifier et réessayer.';
 
   @override
   String get onboardingOrdersProjects => 'Devis, commandes, projets';
@@ -57758,6 +57800,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette réservation ne peut pas être annulée ici.';
 
   @override
+  String get refusalSessionClassBegun =>
+      'Ce cours a commencé. Il reste tel quel.';
+
+  @override
   String get refusalSessionClientName => 'Un nouveau client doit avoir un nom.';
 
   @override
@@ -57939,6 +57985,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionGuestPurchaseOff =>
       'Cet établissement ne vend ses abonnements qu’à ses clients.';
+
+  @override
+  String get refusalSessionHourOver =>
+      'Cette heure est passée. Choisissez une heure à venir.';
 
   @override
   String get refusalSessionLeadTeacher =>
@@ -60084,7 +60134,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le premier jour de la période de situation';
 
   @override
-  String get reportFieldMeaningStatusInvoiced => 'Ce que l\'espace a facturé';
+  String get reportFieldMeaningStatusInvoiced =>
+      'Ce que l\'espace a facturé, avoirs déduits';
 
   @override
   String get reportFieldMeaningStatusMembers =>
@@ -73434,7 +73485,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statusAwaiting => 'En attente';
 
   @override
-  String get statusCreditNotes => 'Avoirs';
+  String get statusCreditNotes => 'Avoirs déduits';
 
   @override
   String get statusCredits => 'Crédits accordés';
@@ -73453,7 +73504,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statusNetExplanation =>
-      'Ce sous-total correspond aux montants facturés moins les avoirs, remboursements et crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés.';
+      'Ce sous-total est le montant facturé, avoirs déjà déduits, moins les remboursements et les crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés.';
 
   @override
   String get statusPaymentsMatched => 'Paiements lettrés';

@@ -2,6 +2,8 @@
 //
 // #4367, #4576 -- the Demo drawer's day close: the day's closed sessions numbered in one report (cash and card sales,
 // the counts and their differences, the cash moved in and out), the closes listed, and the Demo's seeded closed day.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show compareDocumentNumbers;
+
 import '../../../codes/dk_code.dart';
 import 'demo_drawer_rules.dart';
 import 'demo_drawer_setup.dart';
@@ -126,11 +128,20 @@ class DemoDrawerDay {
     ]..sort((a, b) => a.day.compareTo(b.day));
   }
 
+  /// [numbers] of several tills in the order they were issued: one series after the other as they began, each by its numbers.
+  List<String> _asIssued(List<String> numbers) {
+    final series = <String, List<String>>{};
+    for (final n in numbers) {
+      (series[n.replaceAll(RegExp('[0-9]+'), '#')] ??= []).add(n);
+    }
+    return [for (final s in series.values) ...s..sort(compareDocumentNumbers)];
+  }
+
   /// The numbered report of the closed [sessions] on [businessDate].
   DayReport _report(List<DemoDrawerSession> sessions, String businessDate) {
     final sold = sessions.fold<int>(0, (a, s) => a + s.cashSales);
     final card = sessions.fold<int>(0, (a, s) => a + s.cardSales);
-    final numbers = [for (final s in sessions) ...s.receipts];
+    final numbers = _asIssued([for (final s in sessions) ...s.receipts]);
     final id = _s.id('day');
     _s.closeReceipts[id] = numbers.toSet();
     return DayReport(

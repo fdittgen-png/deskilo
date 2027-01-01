@@ -232,6 +232,8 @@ class DemoItemKpiRepository implements ItemKpiRepository {
     final byName = {for (final s in services()) s.name: s.id};
     final sold = <String, _Sold>{};
     for (final i in invoices()) {
+      // As the server counts what an item sold: the consumptions charged to the
+      // account of a member, by their billing month. A standalone invoice charges none.
       if (i.isVoided || i.period == null || !inRange(i.period!)) continue;
       for (final l in i.lines) {
         final item = byName[l.label];

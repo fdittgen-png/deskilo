@@ -9649,7 +9649,7 @@
   "@biFinanceInvoiced": {
     "description": "#1924 finance KPI / #1923 analyses picker"
   },
-  "biFinanceInvoicedBasis": "{count, plural, one{From 1 invoice; credit notes {credit}, shown apart} other{From {count} invoices; credit notes {credit}, shown apart}}",
+  "biFinanceInvoicedBasis": "{count, plural, one{From 1 invoice; credit notes {credit}, taken off} other{From {count} invoices; credit notes {credit}, taken off}}",
   "@biFinanceInvoicedBasis": {
     "description": "#1924 finance KPI / #1923 analyses picker",
     "placeholders": {
@@ -9661,7 +9661,7 @@
       }
     }
   },
-  "biFinanceInvoicedDefinition": "Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted); positive totals only.",
+  "biFinanceInvoicedDefinition": "Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted), each in its billing month or, if it has none, in the month it was issued; credit notes are taken off in the month they were issued.",
   "@biFinanceInvoicedDefinition": {
     "description": "#1924 finance KPI / #1923 analyses picker"
   },
@@ -17446,6 +17446,18 @@
   "@classNeedsConsent": {
     "description": "#4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs."
   },
+  "classNoneHourOver": "No class on {day}: {time} is over.",
+  "@classNoneHourOver": {
+    "description": "Before a new weekly class or course is saved or published: today gets none, its hour being over",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "classNotGiven": "Not carried out, because the room is taken then:",
   "@classNotGiven": {
     "description": "calendar: after publishing: the dates the server could not change"
@@ -17518,6 +17530,30 @@
   "classRequiresPass": "Requires a valid pass",
   "@classRequiresPass": {
     "description": "#4993 beside the price of a class: a valid pass is needed to book it."
+  },
+  "classStaysBegun": "The class on {day} at {time} has begun and stays as it is.",
+  "@classStaysBegun": {
+    "description": "Before a change of the timetable is saved or published: a class that has begun is not changed by it. day is a date with its weekday, time the hour the class began",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "classStaysHourOver": "The class on {day} at {time} stays as it is: its new hour is over.",
+  "@classStaysHourOver": {
+    "description": "Before a change of the timetable is saved or published: a class still to come whose new hour is over already keeps the one it has",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "classTeacherConsent": "Allow my classes to be offered to all Deskilo accounts",
   "@classTeacherConsent": {
@@ -18373,6 +18409,14 @@
   "@configurationLeftNotCarried": {
     "description": "Reason over the rows left out"
   },
+  "configurationLeftNumberDate": "Numbers issued here show more of the date than the configuration does, so one could come twice. Give these series another prefix here first; until then nothing is taken in:",
+  "@configurationLeftNumberDate": {
+    "description": "Reason over the number series that keep a configuration from being taken in"
+  },
+  "configurationLeftNumberPair": "In the configuration these numbers start again more often than they show their date, so one could come twice. Nothing is taken in:",
+  "@configurationLeftNumberPair": {
+    "description": "Reason over the number series that keep a configuration from being taken in"
+  },
   "configurationLeftOther": "This did not arrive.",
   "@configurationLeftOther": {
     "description": "Reason over rows left out with a code this app does not know"
@@ -18514,6 +18558,30 @@
     "description": "Preview: what the business said itself stays",
     "placeholders": {
       "part": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowNumberDate": "{part}, {name}: numbers issued here show more of the date than the configuration does, so a number could come twice. Give this series another prefix here first; until then this group is not applied.",
+  "@configurationRowNumberDate": {
+    "description": "A number series of a configuration that cannot be taken in: numbers issued here carry more of the date",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowNumberPair": "{part}, {name}: in the configuration the numbers start again more often than they show their date, so a number could come twice. This group is not applied.",
+  "@configurationRowNumberPair": {
+    "description": "A number series of a configuration that cannot be taken in: it starts again more often than it shows its date",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
         "type": "String"
       }
     }
@@ -58390,6 +58458,15 @@
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
   },
+  "numberSequenceLonger": "From {number} on, numbers are one digit longer.",
+  "@numberSequenceLonger": {
+    "description": "Under the next number of a series once nine tenths of the numbers with its digits are used; number is the first longer one and arrives formatted, such as 10000",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "numberSequenceNext": "Next number",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
@@ -58731,6 +58808,10 @@
   "onboardingNoVat": "You charge no VAT",
   "@onboardingNoVat": {
     "description": "On the last screen of the creation"
+  },
+  "onboardingNothingMade": "Nothing was created. Your entries are kept. You can change them and try again.",
+  "@onboardingNothingMade": {
+    "description": "Said on the last page of making a workspace after the server refused it: nothing exists, and every entry may be changed."
   },
   "onboardingOrdersProjects": "Quotes, orders, projects",
   "@onboardingOrdersProjects": {
@@ -75670,6 +75751,10 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClassBegun": "This class has begun. It stays as it is.",
+  "@refusalSessionClassBegun": {
+    "description": "A refusal of the timetable: one date of a class cannot change any more, the class having begun"
+  },
   "refusalSessionClientName": "A new client needs a name.",
   "@refusalSessionClientName": {
     "description": "#3635 #4356 refusal: a new client without a name"
@@ -75855,6 +75940,10 @@
   "refusalSessionGuestPurchaseOff": "This business sells its passes to its clients only.",
   "@refusalSessionGuestPurchaseOff": {
     "description": "A purchase refused: the business does not sell passes to people who are not its clients."
+  },
+  "refusalSessionHourOver": "That hour is over. Choose one still to come.",
+  "@refusalSessionHourOver": {
+    "description": "A refusal of the timetable: one date of a class cannot be moved, or given back to its weekly hour, when that hour is over"
   },
   "refusalSessionLeadTeacher": "A class is led by a teacher. Put a teacher first.",
   "@refusalSessionLeadTeacher": {
@@ -78299,7 +78388,7 @@
   "@reportFieldMeaningStatusFrom": {
     "description": "#966 report guide: meaning of status_from"
   },
-  "reportFieldMeaningStatusInvoiced": "What the workspace invoiced",
+  "reportFieldMeaningStatusInvoiced": "What the workspace invoiced, credit notes taken off",
   "@reportFieldMeaningStatusInvoiced": {
     "description": "#966 report guide: meaning of status_invoiced"
   },
@@ -94943,7 +95032,7 @@
   "@statusAwaiting": {
     "description": "#934 workspace status / repartition wizard: statusAwaiting"
   },
-  "statusCreditNotes": "Credit notes",
+  "statusCreditNotes": "Credit notes taken off",
   "@statusCreditNotes": {
     "description": "#934 workspace status / repartition wizard: statusCreditNotes"
   },
@@ -94967,7 +95056,7 @@
   "@statusNet": {
     "description": "#934 workspace status / repartition wizard: statusNet"
   },
-  "statusNetExplanation": "This subtotal is invoiced amounts less credit notes, reimbursements and credits. It is neither profit nor a bank balance. Matched and received payments overlap and must not be added together.",
+  "statusNetExplanation": "This subtotal is what was invoiced, credit notes already taken off, less reimbursements and credits. It is neither profit nor a bank balance. Matched and received payments overlap and must not be added together.",
   "@statusNetExplanation": {
     "description": "Shown as the line under a title in workspace status screen (money)."
   },

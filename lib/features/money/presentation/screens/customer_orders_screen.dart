@@ -9,6 +9,7 @@
 // picker above the table shows one kind of order only (the server filters, and
 // its counts then count that kind). Where goods leave on deliveries the same
 // list also shows what is left to deliver, line by line (order_backlog_view.dart).
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -371,8 +372,7 @@ class _OrdersTable extends StatelessWidget {
           kind: RecordColumnKind.documentNumber,
           flex: 2,
           hideable: false,
-          sortKey: (o) => o.reference ?? '',
-          sortsAsWritten: true,
+          sortKey: (o) => DocumentNumber(o.reference ?? ''),
           cell: (_, o) => Text(o.reference ?? ''),
         ),
         RecordColumn(

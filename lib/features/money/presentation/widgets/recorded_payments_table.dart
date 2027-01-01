@@ -6,6 +6,7 @@
 // currency under the amount column. While more pages remain the table says
 // it is partly read; the page reads the next one on request. A row opens its
 // invoice at the invoice's own address.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -65,8 +66,7 @@ class RecordedPaymentsTable extends StatelessWidget {
           label: l.invoicingColInvoice,
           kind: RecordColumnKind.documentNumber,
           flex: 2,
-          sortKey: (p) => p.invoiceNumber ?? '',
-          sortsAsWritten: true,
+          sortKey: (p) => DocumentNumber(p.invoiceNumber ?? ''),
           cell: (_, p) => Text(p.invoiceNumber ?? ''),
         ),
         RecordColumn(

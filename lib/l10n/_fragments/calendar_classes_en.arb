@@ -104,6 +104,42 @@
       }
     }
   },
+  "classStaysBegun": "The class on {day} at {time} has begun and stays as it is.",
+  "@classStaysBegun": {
+    "description": "Before a change of the timetable is saved or published: a class that has begun is not changed by it. day is a date with its weekday, time the hour the class began",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "classStaysHourOver": "The class on {day} at {time} stays as it is: its new hour is over.",
+  "@classStaysHourOver": {
+    "description": "Before a change of the timetable is saved or published: a class still to come whose new hour is over already keeps the one it has",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "classNoneHourOver": "No class on {day}: {time} is over.",
+  "@classNoneHourOver": {
+    "description": "Before a new weekly class or course is saved or published: today gets none, its hour being over",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "classNotGiven": "Not carried out, because the room is taken then:",
   "@classNotGiven": {
     "description": "calendar: after publishing: the dates the server could not change"

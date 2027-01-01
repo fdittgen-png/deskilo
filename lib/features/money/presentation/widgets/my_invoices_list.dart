@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -317,8 +318,7 @@ class MyInvoicesTable extends ConsumerWidget {
           kind: RecordColumnKind.documentNumber,
           flex: 2,
           hideable: false,
-          sortKey: (i) => i.number,
-          sortsAsWritten: true,
+          sortKey: (i) => DocumentNumber(i.number),
           cell: (_, i) => Text(i.number),
         ),
         RecordColumn(

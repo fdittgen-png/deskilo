@@ -3631,8 +3631,8 @@
   "biFinanceComputed": "Calculé le {date}",
   "biFinanceCurrencyMix": "Cette période contient des montants dans une autre devise ; des devises différentes ne s’additionnent pas, aucun montant n’est donc affiché.",
   "biFinanceInvoiced": "Facturé",
-  "biFinanceInvoicedBasis": "{count, plural, one{Sur {count} facture ; avoirs {credit}, montrés à part} other{Sur {count} factures ; avoirs {credit}, montrés à part}}",
-  "biFinanceInvoicedDefinition": "Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées) ; totaux positifs seulement.",
+  "biFinanceInvoicedBasis": "{count, plural, one{Sur {count} facture ; avoirs {credit}, déduits} other{Sur {count} factures ; avoirs {credit}, déduits}}",
+  "biFinanceInvoicedDefinition": "Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées), chacune dans son mois de facturation ou, si elle n’en a pas, dans le mois de son émission ; les avoirs sont déduits dans le mois de leur émission.",
   "biFinanceInvoicedZero": "Mesuré : rien n’a été facturé.",
   "biFinanceLastChange": "Dernière modification de la source : {date}",
   "biFinanceNotExact": "Un montant est trop grand pour être affiché exactement ; il n’est donc pas affiché.",
@@ -6351,6 +6351,7 @@
   "classMoveWhich": "Quelle date à la place ?",
   "classMoved": "Déplacé au {when}.",
   "classNeedsConsent": "Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.",
+  "classNoneHourOver": "Pas de cours le {day} : {time} est passé.",
   "classNotGiven": "Non appliqué, car la salle est prise à ce moment :",
   "classNotGivenTitle": "Certaines dates n’ont pas été modifiées",
   "classNotPublished": "Pas encore publié",
@@ -6364,6 +6365,8 @@
   "classPricesUnread": "Les prix des cours n’ont pas pu être lus.",
   "classPublishInMe": "Publier dans Mon espace",
   "classRequiresPass": "Pass valide requis",
+  "classStaysBegun": "Le cours du {day} à {time} a commencé et reste tel quel.",
+  "classStaysHourOver": "Le cours du {day} à {time} reste tel quel : sa nouvelle heure est passée.",
   "classTeacherConsent": "Ouvrir mes cours à tous les comptes Deskilo",
   "classWeekly": "Chaque semaine à partir de {day}",
   "classWorkspacePublic": "Autoriser les cours ouverts aux utilisateurs inscrits",
@@ -6663,6 +6666,8 @@
   "configurationLeftFeature": "Cette entreprise n'utilise pas la fonction concernée, donc ce n'est pas arrivé :",
   "configurationLeftKeptHere": "Cette entreprise l'a indiqué elle-même, et le garde :",
   "configurationLeftNotCarried": "Une configuration ne transporte pas ceci, donc cela reste tel quel :",
+  "configurationLeftNumberDate": "Les numéros attribués ici montrent davantage de la date que la configuration, l’un d’eux pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à ces séries ; d’ici là, rien n’est repris :",
+  "configurationLeftNumberPair": "Dans la configuration, ces numéros recommencent plus souvent qu’ils n’affichent leur date, l’un d’eux pourrait donc revenir deux fois. Rien n’est repris :",
   "configurationLeftOther": "Ceci n'est pas arrivé.",
   "configurationLeftPermission": "Vous ne pouvez pas modifier ceci, donc cela reste tel quel :",
   "configurationLeftPrice": "La configuration n'indique pas de prix ; donnez-en un ici :",
@@ -6682,6 +6687,8 @@
   "configurationRowChangedHere": "{part} : « {name} » a été modifié ici. Ceci reste tel quel : {fields}.",
   "configurationRowClash": "{part} : « {name} » reste tel quel. Cette entreprise a le sien sous ce nom.",
   "configurationRowKeptHere": "{part} : ce que cette entreprise a indiqué elle-même reste tel quel.",
+  "configurationRowNumberDate": "{part}, {name} : les numéros attribués ici montrent davantage de la date que la configuration, un numéro pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à cette série ; d’ici là, ce groupe n’est pas appliqué.",
+  "configurationRowNumberPair": "{part}, {name} : dans la configuration, les numéros recommencent plus souvent qu’ils n’affichent leur date, un numéro pourrait donc revenir deux fois. Ce groupe n’est pas appliqué.",
   "configurationRowOther": "{part} : « {name} » est à vérifier.",
   "configurationStillToDo": "Encore à faire ici",
   "configureWorkspaceTitle": "Configurer l’espace",
@@ -22195,6 +22202,7 @@
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
   },
+  "numberSequenceLonger": "À partir de {number}, les numéros ont un chiffre de plus.",
   "numberSequenceNext": "Prochain numéro",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
@@ -22299,6 +22307,7 @@
   "onboardingKindsUnread": "Les genres d'activité n'ont pas pu être lus.",
   "onboardingMoreKinds": "Nous faisons aussi …",
   "onboardingNoVat": "Vous ne facturez pas la TVA",
+  "onboardingNothingMade": "Rien n’a été créé. Votre saisie est conservée. Vous pouvez la modifier et réessayer.",
   "onboardingOrdersProjects": "Devis, commandes, projets",
   "onboardingPlansLoading": "Chargement des plans…",
   "onboardingRateBecomesUsual": "{rate} devient votre taux habituel.",
@@ -27591,6 +27600,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClassBegun": "Ce cours a commencé. Il reste tel quel.",
   "refusalSessionClientName": "Un nouveau client doit avoir un nom.",
   "refusalSessionClosedDay": "L'entreprise est fermée ce jour-là.",
   "refusalSessionCompensation": "Une indemnité n'est accordée que sur des arrhes payées, au plus leur montant, par une personne qui émet les factures.",
@@ -27636,6 +27646,7 @@
   "refusalSessionGiveBackRevoked": "Cette carte a été retirée : aucune séance ne peut y être rendue.",
   "refusalSessionGiveBackUpcoming": "Cette réservation est à venir : veuillez plutôt l'annuler, ce qui rend sa séance.",
   "refusalSessionGuestPurchaseOff": "Cet établissement ne vend ses abonnements qu’à ses clients.",
+  "refusalSessionHourOver": "Cette heure est passée. Choisissez une heure à venir.",
   "refusalSessionLeadTeacher": "Un cours est mené par un enseignant. Placez un enseignant en premier.",
   "refusalSessionLeaderActivity": "L’un des enseignants n’enseigne pas dans cette activité. Nommez-le organisateur, ou ajoutez-le à l’activité.",
   "refusalSessionLeaderAppointment": "Un rendez-vous est donné par une seule personne.",
@@ -28974,7 +28985,7 @@
   "@reportFieldMeaningStatusFrom": {
     "description": "#966 report guide: meaning of status_from"
   },
-  "reportFieldMeaningStatusInvoiced": "Ce que l'espace a facturé",
+  "reportFieldMeaningStatusInvoiced": "Ce que l'espace a facturé, avoirs déduits",
   "@reportFieldMeaningStatusInvoiced": {
     "description": "#966 report guide: meaning of status_invoiced"
   },
@@ -35356,7 +35367,7 @@
   "@statusAwaiting": {
     "description": "#934 workspace status / repartition wizard: statusAwaiting"
   },
-  "statusCreditNotes": "Avoirs",
+  "statusCreditNotes": "Avoirs déduits",
   "@statusCreditNotes": {
     "description": "#934 workspace status / repartition wizard: statusCreditNotes"
   },
@@ -35380,7 +35391,7 @@
   "@statusNet": {
     "description": "#934 workspace status / repartition wizard: statusNet"
   },
-  "statusNetExplanation": "Ce sous-total correspond aux montants facturés moins les avoirs, remboursements et crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés.",
+  "statusNetExplanation": "Ce sous-total est le montant facturé, avoirs déjà déduits, moins les remboursements et les crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés.",
   "statusPaymentsMatched": "Paiements lettrés",
   "@statusPaymentsMatched": {
     "description": "#934 workspace status / repartition wizard: statusPaymentsMatched"

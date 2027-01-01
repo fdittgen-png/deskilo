@@ -3,7 +3,7 @@
 // What belongs to a project of the Demo beside its work, by the rules of the server's `project_documents` and of the
 // orders and bills in its `project_overview`: customer orders and their invoices, the invoices of the work, credit notes,
 // purchase orders and bills, each once.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice, countedMonthOf;
 
 import '../seed/purchasing/demo_purchasing_domain.dart';
 import 'demo_money.dart';
@@ -164,11 +164,8 @@ class DemoProjectBooks {
     return (net: net, elsewhere: elsewhere);
   }
 
-  /// The day [i] counts on: the first of the month it is for, else the day it was issued.
-  String _invoiceDay(Invoice i) => switch (i.period) {
-    final month? when month.isNotEmpty => '$month-01',
-    _ => dayOf(i.issuedAt),
-  };
+  /// The day [i] counts on: the first of the month it counts in ([countedMonthOf]).
+  String _invoiceDay(Invoice i) => '${countedMonthOf(i)}-01';
 
   /// The date of the bill [b]: its own, else the day it came.
   String _billDay(PurchaseSummary b) => switch (b.originalDate) {

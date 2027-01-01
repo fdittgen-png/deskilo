@@ -62,7 +62,7 @@ invoice_payment_numbers | 4 | -
 invoice_sale_place | 1 | -
 invoice_sent_document | 1 | -
 item_group_history_v1 | 3 | -
-kpi_finance_summary | 2 | -
+kpi_finance_summary | 1 | -
 lease_rent_spread_v1 | 1 | -
 mcp_op_withdraw_join_request | 1 | -
 member_erased | 1 | -

@@ -7298,15 +7298,15 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Da $count fatture; note di credito $credit, mostrate a parte',
-      one: 'Da 1 fattura; note di credito $credit, mostrate a parte',
+      other: 'Da $count fatture; note di credito $credit, detratte',
+      one: 'Da 1 fattura; note di credito $credit, detratte',
     );
     return '$_temp0';
   }
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Fatture di questi mesi, escluse quelle annullate e i raggruppamenti (un raggruppamento riunisce fatture già contate); solo totali positivi.';
+      'Fatture di questi mesi, escluse quelle annullate e i raggruppamenti (un raggruppamento riunisce fatture già contate), ciascuna nel suo mese di fatturazione o, se non ne ha, nel mese di emissione; le note di credito sono detratte nel mese di emissione.';
 
   @override
   String get biFinanceInvoicedZero => 'Misurato: non è stato fatturato nulla.';
@@ -13396,6 +13396,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Serve il consenso dello spazio e del docente in Il mio spazio → Scopri → Corsi.';
 
   @override
+  String classNoneHourOver(String day, String time) {
+    return 'Nessuna lezione $day: le $time sono passate.';
+  }
+
+  @override
   String get classNotGiven =>
       'Non applicato, perché la sala è occupata in quel momento:';
 
@@ -13442,6 +13447,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get classRequiresPass => 'È necessario un pass valido';
+
+  @override
+  String classStaysBegun(String day, String time) {
+    return 'La lezione di $day alle $time è iniziata e resta com’è.';
+  }
+
+  @override
+  String classStaysHourOver(String day, String time) {
+    return 'La lezione di $day alle $time resta com’è: il suo nuovo orario è passato.';
+  }
 
   @override
   String get classTeacherConsent =>
@@ -14135,6 +14150,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una configurazione non porta questo, quindi resta com\'è:';
 
   @override
+  String get configurationLeftNumberDate =>
+      'I numeri emessi qui mostrano più parti della data rispetto alla configurazione, quindi uno potrebbe ripetersi. Dia prima qui un altro prefisso a queste serie; fino ad allora non viene ripreso nulla:';
+
+  @override
+  String get configurationLeftNumberPair =>
+      'Nella configurazione questi numeri ricominciano più spesso di quanto mostrino la data, quindi uno potrebbe ripetersi. Non viene ripreso nulla:';
+
+  @override
   String get configurationLeftOther => 'Questo non è arrivato.';
 
   @override
@@ -14215,6 +14238,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String configurationRowKeptHere(String part) {
     return '$part: ciò che questa attività ha indicato resta com\'è.';
+  }
+
+  @override
+  String configurationRowNumberDate(String part, String name) {
+    return '$part, $name: i numeri emessi qui mostrano più parti della data rispetto alla configurazione, quindi un numero potrebbe ripetersi. Dia prima qui un altro prefisso a questa serie; fino ad allora questo gruppo non viene applicato.';
+  }
+
+  @override
+  String configurationRowNumberPair(String part, String name) {
+    return '$part, $name: nella configurazione i numeri ricominciano più spesso di quanto mostrino la data, quindi un numero potrebbe ripetersi. Questo gruppo non viene applicato.';
   }
 
   @override
@@ -44218,6 +44251,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get numberSequenceJournalVatDeclaration => 'Dichiarazioni IVA';
 
   @override
+  String numberSequenceLonger(String number) {
+    return 'Da $number in poi i numeri hanno una cifra in più.';
+  }
+
+  @override
   String get numberSequenceNext => 'Prossimo numero';
 
   @override
@@ -44474,6 +44512,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get onboardingNoVat => 'Non addebita l’IVA';
+
+  @override
+  String get onboardingNothingMade =>
+      'Non è stato creato nulla. I dati inseriti sono conservati. Può modificarli e riprovare.';
 
   @override
   String get onboardingOrdersProjects => 'Preventivi, ordini, progetti';
@@ -57587,6 +57629,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa prenotazione non può essere annullata qui.';
 
   @override
+  String get refusalSessionClassBegun =>
+      'Questa lezione è iniziata. Resta com’è.';
+
+  @override
   String get refusalSessionClientName => 'Un nuovo cliente deve avere un nome.';
 
   @override
@@ -57768,6 +57814,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionGuestPurchaseOff =>
       'Questa attività vende i suoi abbonamenti solo ai suoi clienti.';
+
+  @override
+  String get refusalSessionHourOver =>
+      'Quell’orario è passato. Scegline uno ancora da venire.';
 
   @override
   String get refusalSessionLeadTeacher =>
@@ -59908,7 +59958,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportFieldMeaningStatusInvoiced =>
-      'Quanto lo spazio ha fatturato';
+      'Quanto lo spazio ha fatturato, note di credito detratte';
 
   @override
   String get reportFieldMeaningStatusMembers =>
@@ -73174,7 +73224,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get statusAwaiting => 'In attesa';
 
   @override
-  String get statusCreditNotes => 'Note di credito';
+  String get statusCreditNotes => 'Note di credito detratte';
 
   @override
   String get statusCredits => 'Crediti concessi';
@@ -73193,7 +73243,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get statusNetExplanation =>
-      'Questo subtotale è costituito dagli importi fatturati meno note di credito, rimborsi e crediti. Non è un utile né un saldo bancario. I pagamenti abbinati e ricevuti si sovrappongono e non devono essere sommati.';
+      'Questo subtotale è quanto è stato fatturato, con le note di credito già detratte, meno rimborsi e crediti. Non è un utile né un saldo bancario. I pagamenti abbinati e ricevuti si sovrappongono e non devono essere sommati.';
 
   @override
   String get statusPaymentsMatched => 'Pagamenti abbinati';

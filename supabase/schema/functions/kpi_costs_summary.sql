@@ -84,9 +84,7 @@ begin
                                    from jsonb_array_elements(i.vat_totals) e) end), 0),
          v_mixed or coalesce(bool_or(upper(coalesce(i.currency, v_currency)) <> upper(v_currency)), false)
     into v_sales, v_mixed
-    from public.invoices i
-   where i.workspace_id = p_workspace_id and i.voided_at is null
-     and i.kind <> 'settlement' and i.period between p_from and p_to;
+    from public.invoiced_in(p_workspace_id, p_from, p_to) i;
 
   -- What the till sold in the same months, net, by the day of the receipt on the clock of the business. A receipt that cannot be
   -- counted leaves the sales unknown, and with them what is worked out from them; the costs stay as they are.

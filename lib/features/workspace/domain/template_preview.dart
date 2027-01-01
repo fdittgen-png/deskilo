@@ -93,6 +93,12 @@ enum TemplateRowReason {
   /// This business said it itself, and keeps it.
   keptHere('kept_here'),
 
+  /// Numbers were issued here with more of the date than the configuration has: one could come twice.
+  numberDate('number_date'),
+
+  /// The series would start again more often than it shows its date: a number could come twice.
+  numberPair('number_pair'),
+
   /// A reason a newer server gives, or one that is about more than the row.
   unknown('');
 
@@ -100,6 +106,13 @@ enum TemplateRowReason {
 
   /// The reason the server sends.
   final String wire;
+
+  /// Whether it only says that what stands here stays; the rest of the group can be applied then. For any other reason
+  /// the group as a whole would be refused, or nobody knows.
+  bool get stays => switch (this) {
+    clash || changedHere || keptHere => true,
+    numberDate || numberPair || unknown => false,
+  };
 
   /// [raw] as this app reads it; one it does not know is [unknown].
   static TemplateRowReason fromWire(String? raw) =>
@@ -157,7 +170,7 @@ class TemplateGroupPreview {
   final Map<String, bool> featureChanges;
 
   /// Whether all that needs a look is rows that stay as they are here: applying the rest harms none of them.
-  bool get _onlyStays => notes.isNotEmpty && notes.every((n) => n.reason != TemplateRowReason.unknown);
+  bool get _onlyStays => notes.isNotEmpty && notes.every((n) => n.reason.stays);
 
   /// Offered for selection at all.
   bool get selectable =>
@@ -294,7 +307,7 @@ TemplateRowNote? _noteOf(Object? item) {
 /// Whether [item] only says that a row stays: its reason is one of a row that is kept, and nothing of it changes.
 bool _staysWhole(Object? item) {
   final note = _noteOf(item);
-  if (item is! Map || note == null || note.reason == TemplateRowReason.unknown) return false;
+  if (item is! Map || note == null || !note.reason.stays) return false;
   final (:before, :after) = _sides(item);
   return jsonEncode(before) == jsonEncode(after);
 }

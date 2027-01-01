@@ -653,12 +653,11 @@ const _patchCeiling = 2;
 /// #4397 -- the functions past [_patchCeiling] when the ceiling came in, with their count then. A count may only fall; an entry that
 /// falls to the ceiling leaves the list. A NEW patch of one of these restates it instead (from the live definition).
 const _overPatchCeiling = <String, int>{
-  // 1428 patches these three, and settle_invoices below, once more: one word each, the server's day for the business's.
+  // 1428 patches these two, and settle_invoices below, once more: one word each, the server's day for the business's.
   // Restated whole they would have to refuse with codes of their own (refusal_codes_test), and the apps in use read
   // their refusals as they are.
   'offset_member_claim_v1': 3,
   'propose_price_negotiation': 3,
-  'set_vat_rates': 3,
   // 1358 adds two figures and keeps version 1 of a third for an app already installed. That app knows a refusal of the
   // batch by 42501 alone; a restatement has to refuse with a DK code, which it would show as a broken read. 1361
   // adds six figures the same way, for the same app; 1367 the five on the classes held, with the second right a
@@ -666,6 +665,9 @@ const _overPatchCeiling = <String, int>{
   // classes, asked and refused the same way; 1443 the hours and the margin of the projects, for the same app, which has
   // to see a missing right as the refusal of the batch.
   'bi_query_batch_v1': 7,
+  // 1575 has it ask which invoices count, with one word of its patch. The batch and the apps in use know its refusals by
+  // 42501, which a restatement may not raise, as for the batch above.
+  'kpi_finance_summary': 3,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'create_sample_data': 3,
   'delete_plan_object': 3,

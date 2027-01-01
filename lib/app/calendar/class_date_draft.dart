@@ -5,6 +5,8 @@
 // leaves what else the date has as it is.
 import '../../core/ui/form_kit.dart';
 import '../../features/sessions/domain/class_in_hand.dart';
+import '../../features/sessions/domain/class_plan.dart';
+import '../../features/sessions/domain/class_stays.dart';
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_date_statement.dart';
 import '../../features/sessions/domain/session_leader_refusal.dart';
@@ -20,12 +22,15 @@ const classDatePlaces = 'planner-date-places';
 const classDateLeaders = 'planner-date-leaders';
 
 class ClassDateDraft {
-  ClassDateDraft(this.hand)
+  ClassDateDraft(this.hand, {required this._now})
     : at = hand.at,
       off = hand.session.state.isOff,
       leaders = [SessionLeader(hand.session.practitionerId)];
 
   final ClassInHand hand;
+
+  /// The instant it is, asked each time: the class may begin while the form is open.
+  final DateTime Function() _now;
 
   /// The text of the places.
   final fields = FormControllers();
@@ -110,6 +115,29 @@ class ClassDateDraft {
     return hand.once(at, asked: _asked);
   }
 
+  /// Whether the form leaves a change of this one date, which the server refuses for a class that has begun and for an hour
+  /// that is over; a change of every week leaves such a class as it is instead.
+  bool get _ofOneDate => !hand.isNew && !(weekly && lasting != null);
+
+  /// The classes the draft the form leaves does not change, because they have begun or their new hour is over.
+  List<ClassStays> get staying {
+    if (_ofOneDate) return const [];
+    final left = next, held = hand.held;
+    final staying = classesStaying([?hand.published], left, factsOfToday(hand.facts, _now()));
+    return [
+      for (final (i, change) in left.indexed)
+        if (!held.contains(change)) ...?staying[i],
+    ];
+  }
+
+  /// Why this one date cannot change any more, or not to this hour.
+  String? _hourProblem(AppLocalizations l10n) {
+    bool over(DateTime startsAt) => !startsAt.isAfter(_now());
+    if (!_ofOneDate) return null;
+    if (over(hand.session.startsAt)) return l10n.refusalSessionClassBegun;
+    return over(classInstantOf(at, hand.facts.calendar)) ? l10n.refusalSessionHourOver : null;
+  }
+
   void move({DateTime? day, int? minute, String? roomId}) => at = DateStand(
     day: day ?? at.day,
     minute: minute ?? at.minute,
@@ -144,7 +172,9 @@ class ClassDateDraft {
   FieldErrors problems(AppLocalizations l10n, List<SessionPractitioner> practitioners) => {
     if (!off) ...{
       if (day case (date: null, :final problem))
-        classDateDay: problem == null ? l10n.dateFieldRequired : dateInputProblemText(l10n, problem),
+        classDateDay: problem == null ? l10n.dateFieldRequired : dateInputProblemText(l10n, problem)
+      else
+        classDateDay: ?_hourProblem(l10n),
       classDateLeaders: ?_leadersProblem(l10n, practitioners),
       if (!weekly) classDatePlaces: ?_placesProblem(l10n),
     },

@@ -10406,13 +10406,13 @@ abstract class AppLocalizations {
   /// #1924 finance KPI / #1923 analyses picker
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{From 1 invoice; credit notes {credit}, shown apart} other{From {count} invoices; credit notes {credit}, shown apart}}'**
+  /// **'{count, plural, one{From 1 invoice; credit notes {credit}, taken off} other{From {count} invoices; credit notes {credit}, taken off}}'**
   String biFinanceInvoicedBasis(int count, String credit);
 
   /// #1924 finance KPI / #1923 analyses picker
   ///
   /// In en, this message translates to:
-  /// **'Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted); positive totals only.'**
+  /// **'Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted), each in its billing month or, if it has none, in the month it was issued; credit notes are taken off in the month they were issued.'**
   String get biFinanceInvoicedDefinition;
 
   /// #1924 finance KPI / #1923 analyses picker
@@ -19131,6 +19131,12 @@ abstract class AppLocalizations {
   /// **'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.'**
   String get classNeedsConsent;
 
+  /// Before a new weekly class or course is saved or published: today gets none, its hour being over
+  ///
+  /// In en, this message translates to:
+  /// **'No class on {day}: {time} is over.'**
+  String classNoneHourOver(String day, String time);
+
   /// calendar: after publishing: the dates the server could not change
   ///
   /// In en, this message translates to:
@@ -19208,6 +19214,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Requires a valid pass'**
   String get classRequiresPass;
+
+  /// Before a change of the timetable is saved or published: a class that has begun is not changed by it. day is a date with its weekday, time the hour the class began
+  ///
+  /// In en, this message translates to:
+  /// **'The class on {day} at {time} has begun and stays as it is.'**
+  String classStaysBegun(String day, String time);
+
+  /// Before a change of the timetable is saved or published: a class still to come whose new hour is over already keeps the one it has
+  ///
+  /// In en, this message translates to:
+  /// **'The class on {day} at {time} stays as it is: its new hour is over.'**
+  String classStaysHourOver(String day, String time);
 
   /// #4993 a teacher switch offering their classes to every DesKilo account.
   ///
@@ -20234,6 +20252,18 @@ abstract class AppLocalizations {
   /// **'A configuration does not carry this, so it stays as it is:'**
   String get configurationLeftNotCarried;
 
+  /// Reason over the number series that keep a configuration from being taken in
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers issued here show more of the date than the configuration does, so one could come twice. Give these series another prefix here first; until then nothing is taken in:'**
+  String get configurationLeftNumberDate;
+
+  /// Reason over the number series that keep a configuration from being taken in
+  ///
+  /// In en, this message translates to:
+  /// **'In the configuration these numbers start again more often than they show their date, so one could come twice. Nothing is taken in:'**
+  String get configurationLeftNumberPair;
+
   /// Reason over rows left out with a code this app does not know
   ///
   /// In en, this message translates to:
@@ -20347,6 +20377,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{part}: what this business said itself stays as it is.'**
   String configurationRowKeptHere(String part);
+
+  /// A number series of a configuration that cannot be taken in: numbers issued here carry more of the date
+  ///
+  /// In en, this message translates to:
+  /// **'{part}, {name}: numbers issued here show more of the date than the configuration does, so a number could come twice. Give this series another prefix here first; until then this group is not applied.'**
+  String configurationRowNumberDate(String part, String name);
+
+  /// A number series of a configuration that cannot be taken in: it starts again more often than it shows its date
+  ///
+  /// In en, this message translates to:
+  /// **'{part}, {name}: in the configuration the numbers start again more often than they show their date, so a number could come twice. This group is not applied.'**
+  String configurationRowNumberPair(String part, String name);
 
   /// Preview: a row needs a look for a reason this app does not know
   ///
@@ -66340,6 +66382,12 @@ abstract class AppLocalizations {
   /// **'VAT declarations'**
   String get numberSequenceJournalVatDeclaration;
 
+  /// Under the next number of a series once nine tenths of the numbers with its digits are used; number is the first longer one and arrives formatted, such as 10000
+  ///
+  /// In en, this message translates to:
+  /// **'From {number} on, numbers are one digit longer.'**
+  String numberSequenceLonger(String number);
+
   /// #925 number sequences: numberSequenceNext
   ///
   /// In en, this message translates to:
@@ -66747,6 +66795,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You charge no VAT'**
   String get onboardingNoVat;
+
+  /// Said on the last page of making a workspace after the server refused it: nothing exists, and every entry may be changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was created. Your entries are kept. You can change them and try again.'**
+  String get onboardingNothingMade;
 
   /// Heading over the boxes for quotes, orders and projects
   ///
@@ -85990,6 +86044,12 @@ abstract class AppLocalizations {
   /// **'This booking cannot be cancelled here.'**
   String get refusalSessionCancelUnknown;
 
+  /// A refusal of the timetable: one date of a class cannot change any more, the class having begun
+  ///
+  /// In en, this message translates to:
+  /// **'This class has begun. It stays as it is.'**
+  String get refusalSessionClassBegun;
+
   /// #3635 #4356 refusal: a new client without a name
   ///
   /// In en, this message translates to:
@@ -86259,6 +86319,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This business sells its passes to its clients only.'**
   String get refusalSessionGuestPurchaseOff;
+
+  /// A refusal of the timetable: one date of a class cannot be moved, or given back to its weekly hour, when that hour is over
+  ///
+  /// In en, this message translates to:
+  /// **'That hour is over. Choose one still to come.'**
+  String get refusalSessionHourOver;
 
   /// a change of who leads a class, or of one date's places, refused: refusalSessionLeadTeacher
   ///
@@ -89399,7 +89465,7 @@ abstract class AppLocalizations {
   /// #966 report guide: meaning of status_invoiced
   ///
   /// In en, this message translates to:
-  /// **'What the workspace invoiced'**
+  /// **'What the workspace invoiced, credit notes taken off'**
   String get reportFieldMeaningStatusInvoiced;
 
   /// #966 report guide: meaning of status_members
@@ -109214,7 +109280,7 @@ abstract class AppLocalizations {
   /// #934 workspace status / repartition wizard: statusCreditNotes
   ///
   /// In en, this message translates to:
-  /// **'Credit notes'**
+  /// **'Credit notes taken off'**
   String get statusCreditNotes;
 
   /// #934 workspace status / repartition wizard: statusCredits
@@ -109250,7 +109316,7 @@ abstract class AppLocalizations {
   /// Shown as the line under a title in workspace status screen (money).
   ///
   /// In en, this message translates to:
-  /// **'This subtotal is invoiced amounts less credit notes, reimbursements and credits. It is neither profit nor a bank balance. Matched and received payments overlap and must not be added together.'**
+  /// **'This subtotal is what was invoiced, credit notes already taken off, less reimbursements and credits. It is neither profit nor a bank balance. Matched and received payments overlap and must not be added together.'**
   String get statusNetExplanation;
 
   /// #934 workspace status / repartition wizard: statusPaymentsMatched

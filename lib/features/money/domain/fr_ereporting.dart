@@ -314,7 +314,7 @@ int _byDayThenRate(DateTime a, DateTime b, double ratea, double rateb) {
 /// Day first, then the invoice number.
 int _byDayThenNumber(DateTime a, DateTime b, String numa, String numb) {
   final d = a.compareTo(b);
-  return d != 0 ? d : numa.compareTo(numb);
+  return d != 0 ? d : compareDocumentNumbers(numa, numb);
 }
 
 /// The money received, from the tax-point [receipts] of services and deposits

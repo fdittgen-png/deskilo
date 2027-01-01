@@ -730,7 +730,7 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Practitioners**: see [Practitioners](help:user.sessions.practitioners).
 
-**Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](app:/settings/number-sequences).
+**Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](app:/settings/number-sequences). When a series has used nearly all its digits, its card says from which number on they are one digit longer.
 
 **Retention policies** and **Data stores**, when the business keeps its privacy records (see [Privacy records](help:user.workspace.settings.privacy-records)).
 
@@ -893,6 +893,7 @@ One week is not like the others: a teacher is away, a room is taken, a class is 
 
 - Who booked the date you move comes along and is told once, unless **Session notices** are off. In **Review** you can choose otherwise: **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**, which gives back what paid for their place. A change for every week leaves the dates somebody booked as they are.
 - **Publish** applies every change or none: if one no longer fits, the draft stays and names it. Afterwards a list names the booked classes that were kept, moved or cancelled, and each date that was not changed because its room is taken.
+- A class that has begun stays as it is, with its people and what paid for them, and no class is put at an hour that is over: **Review** names it, with its day and hour, before you publish.
 - **Copy last week** adds each class of the week before that the timetable does not bring back by itself. A class already copied is not copied again.
 - **By project** gives each project a row with its dated work; a tap opens the project. It is offered to who issues invoices from Sales.
 

@@ -289,9 +289,11 @@ String? _engagementWords(AppLocalizations l10n, String? details) => switch (deta
 };
 
 /// A change of one date, or of every week from it, refused: it is no date of the class, or the change is more than the
-/// dates before can stay without; null for any other rule.
+/// dates before can stay without, or its class has begun or would be given at an hour that is over; null for any other rule.
 String? _dateWords(AppLocalizations l10n, String? details) => switch (details) {
   _notARecurrence => l10n.refusalSessionNotARecurrence,
+  _classBegun => l10n.refusalSessionClassBegun,
+  _hourOver => l10n.refusalSessionHourOver,
   _fromChangesMore => l10n.refusalSessionFromChangesMore,
   _ => null,
 };
@@ -332,6 +334,9 @@ const _sharedRoomPending = 'shared_room_pending';
 const _notARecurrence = 'not_a_recurrence';
 // a class changed from a date on in more than a single date can keep
 const _fromChangesMore = 'from_changes_more';
+// one date of a class that has begun, or that would come to an hour that is over
+const _classBegun = 'class_begun';
+const _hourOver = 'hour_over';
 const _closedDay = 'closed_day';
 // #3636 -- and 1095: a session copied into a date it was already copied into
 const _alreadyCopied = 'already_copied';

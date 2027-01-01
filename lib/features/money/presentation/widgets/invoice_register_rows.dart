@@ -6,6 +6,7 @@
 // it; a status is never cut; and the card carries the number, and the mark of
 // an invoice whose integrity is not verified, as the desk row does.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -56,8 +57,7 @@ List<RecordColumn<Invoice>> invoiceRegisterColumns(
       kind: RecordColumnKind.documentNumber,
       flex: 2,
       hideable: false,
-      sortKey: (i) => i.number,
-      sortsAsWritten: true,
+      sortKey: (i) => DocumentNumber(i.number),
       cell: (_, i) => Text(i.number, key: ValueKey('invoice-number-${i.id}')),
     ),
     RecordColumn(

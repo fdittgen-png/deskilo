@@ -8,6 +8,7 @@
 // large window and as a page of its own below it (#3607). The segment before
 // the id keeps the order's form (`/new`, a pushed long task) from being
 // read as an order.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -147,8 +148,7 @@ class _OrdersTable extends StatelessWidget {
           kind: RecordColumnKind.documentNumber,
           flex: 2,
           hideable: false,
-          sortKey: (o) => o.reference,
-          sortsAsWritten: true,
+          sortKey: (o) => DocumentNumber(o.reference),
           // a draft has no number yet and says so; its total and its lines stand in their own columns and on its page
           cell: (_, o) => Text(
             purchaseOrderNumberText(l, o),
