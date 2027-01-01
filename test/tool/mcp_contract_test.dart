@@ -13,6 +13,7 @@ import 'dart:io';
 
 import 'package:deskilo/core/mcp/mcp_operations.dart';
 import 'package:deskilo/core/mcp/mcp_spec.dart';
+import 'package:deskilo/features/workspace/domain/setup_steps.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -157,6 +158,17 @@ void main() {
         'member_id': '6b1d3f0e-0000-4000-8000-000000000004',
         'status': 'owner',
       })['status'], 'invalid_value');
+    });
+
+    test('a step the setup guide gives an assistant can be asked about; an unknown one cannot', () {
+      final explain = mcpOperations['explain_setup_step']!;
+      Map<String, String> asked(String step) =>
+          validateMcpInput(explain, {'workspace_id': '6b1d3f0e-0000-4000-8000-000000000002', 'step': step});
+      expect({
+        for (final s in setupSteps)
+          if (asked(s.id).isNotEmpty) s.id: asked(s.id),
+      }, isEmpty);
+      expect(asked('no_such_step'), {'step': 'invalid_value'});
     });
   });
 

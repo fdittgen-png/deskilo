@@ -63,11 +63,11 @@
   "@setupLaunchGoLiveTitle": {
     "description": "#2876 setup launch: setupLaunchGoLiveTitle"
   },
-  "setupLaunchGoLiveBody": "Ihre Konfiguration wird in Ihr echtes Unternehmen kopiert, wo Mitglieder sie sofort sehen. Buchungen, Rechnungen und Zahlungen dort sind echt und lassen sich nicht zurücknehmen. Im nächsten Schritt wählen Sie, was kopiert wird.",
+  "setupLaunchGoLiveBody": "Ihre Konfiguration wird in Ihr echtes Unternehmen kopiert, wo Mitglieder sie sofort sehen. Buchungen, Rechnungen und Zahlungen dort sind echt und lassen sich nicht zurücknehmen. Dort wählen Sie, was kopiert wird.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
-  "setupLaunchGoLiveConfirm": "Weiter zur Bereitstellung",
+  "setupLaunchGoLiveConfirm": "Weiter zur Ausrollung",
   "@setupLaunchGoLiveConfirm": {
     "description": "#2876 setup launch: setupLaunchGoLiveConfirm"
   },
@@ -83,5 +83,17 @@
   "@setupLaunchCannot": {
     "description": "#2876 setup launch: setupLaunchCannot"
   },
-  "setupLaunchOpenLower": "Nur mit {milestone} live gehen"
+  "setupLaunchOpenLower": "Nur mit {milestone} live gehen",
+  "setupLaunchOwnerOnly": "Nur Inhaber oder Mitinhaber können mit diesem Unternehmen live gehen.",
+  "@setupLaunchOwnerOnly": {
+    "description": "Check and go live, in the place of the button: the person may configure the business but does not own it"
+  },
+  "setupLaunchRealSideNotOpen": "Zu diesem Testunternehmen gehört eine echte Seite, auf die Sie keinen Zugriff haben. Live gehen kann nur, wer zu beiden Seiten gehört.",
+  "@setupLaunchRealSideNotOpen": {
+    "description": "Check and go live of a test business in a pair, in the place of the button: the person is not in its real side"
+  },
+  "refusalSampleData": "In diesem Unternehmen sind noch Beispieldaten. Löschen Sie diese zuerst, dann kann es live gehen.",
+  "@refusalSampleData": {
+    "description": "Check and go live, above the button that clears the sample data; also why declaring the business real was refused"
+  }
 }

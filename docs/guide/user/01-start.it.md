@@ -631,6 +631,7 @@ Quando il Suo obiettivo è raggiunto, una scheda lo dice, per esempio **Il Suo p
 - Raggiunto l'obiettivo, il suo titolo scompare. I passi sotto **Più tardi** restano per quando Le serviranno.
 - Aprire un passo non lo conclude. Lo conclude ciò che salva.
 - Sotto l'elenco, **Che cosa fa la Sua attività** cambia le funzioni che usa e **Controlla e apri** mostra che cosa è pronto, che cosa resta da fare e che cosa è pubblico. **Impostazioni avanzate** è chiuso più in basso.
+- **Aprire**, sotto **Controlla e apri**, rende reale un’attività di prova dopo una sola domanda. Può farlo solo il proprietario o un comproprietario. In una coppia La porta al lato reale, dove sceglie che cosa copiare. Veda [che cosa è necessario](help:setup.before.necessary).
 - Su un telefono, una barra in basso riporta alla guida e porta al passo successivo. In una finestra larga, l'elenco resta accanto alla pagina del passo.
 - Quando sceglie il paese, in **Nome, paese e fuso orario** o per un'altra attività, una frase dice se le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte lì. **Altro** apre i dettagli.
 - La guida di avvio online è documentazione, non un modulo di configurazione separato.

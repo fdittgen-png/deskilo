@@ -662,6 +662,7 @@ Cuando alcanza su objetivo, una tarjeta lo dice, por ejemplo **Su primer presupu
 - Una vez alcanzado el objetivo, su título desaparece. Los pasos de **Más tarde** siguen ahí para cuando los necesite.
 - Abrir un paso no lo termina. Lo que usted guarda, sí.
 - Debajo de la lista, **Lo que hace su empresa** cambia las funciones que usa, y **Revisar y abrir** muestra qué está listo, qué queda por hacer y qué es público. **Ajustes avanzados** está plegado debajo.
+- **Abrir**, en **Revisar y abrir**, convierte en real una empresa de prueba tras una sola pregunta. Solo puede hacerlo su propietario o un copropietario. En una pareja, le lleva al lado real, donde elige qué copiar. Véase [lo que es necesario](help:setup.before.necessary).
 - En un teléfono, una barra al pie lleva de vuelta a la guía y al paso siguiente. En una ventana ancha, la lista permanece junto a la página del paso.
 - Cuando elige el país, en **Nombre, país y zona horaria** o para otra empresa, una frase dice si las facturas, las facturas electrónicas y la declaración de IVA están listas allí. **Más** abre los detalles.
 - La guía de puesta en marcha en línea es documentación, no un formulario de configuración aparte.
@@ -10787,7 +10788,7 @@ Quiere un lugar donde probar cosas sin tocar las reservas y facturas reales. Un 
 
 - La cara de prueba se llama **Prueba — para ensayar**. La cara real es **Real — las facturas se deben**.
 - Todo documento impreso en la cara de prueba lleva una marca de agua, para que no pueda confundirse con uno real.
-- **Crear su gemelo** solo aparece cuando la función **Pares de entornos** está activada, y solo para el propietario. El despliegue entre los lados corresponde a quienes tienen los permisos de despliegue.
+- **Crear su gemelo** solo aparece cuando la función **Pares de entornos** está activada, y solo para el propietario o un copropietario. El despliegue entre los lados corresponde a quienes tienen los permisos de despliegue.
 - Los miembros, las reservas, las facturas y los pagos nunca se copian entre las caras.
 
 **Véase también:** [Entre en una cara](help:user.advanced.enter-environment) · [Un espacio de prueba](help:user.advanced.test-space)
@@ -10826,7 +10827,7 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 
 **Conviene saber**
 
-- El interruptor **Tipo de espacio** en [Ajustes](app:/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven los propietarios.
+- El interruptor **Tipo de espacio** en [Ajustes](app:/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven el propietario y los copropietarios.
 - Declarar real un espacio plantea **¿Declarar real este espacio?**: el banner desaparece y los documentos pierden su marca de agua. Las facturas ya emitidas conservan la marca de agua que tenían.
 - Declárelo real solo cuando las facturas que salen del espacio se deban realmente.
 - **Decidir como segunda persona (lado de prueba)**: en un lado de prueba que nunca fue real, su propietario toma las decisiones que esperan a una segunda persona: una solicitud, una factura de proveedor, un pago, un crédito, un abono. La página dice quién decidiría en el lado real, y el historial indica que se decidió en solitario en el lado de prueba. Un espacio que fue real sigue pidiendo a su segunda persona, también después de pasarlo a prueba.
@@ -11069,7 +11070,7 @@ Usted decide qué servicios ofrece un espacio a los asistentes.
 1. Abra [Acceso de asistentes](app:/settings/assistants).
 2. Active **Ofrecer servicios de asistente**.
 3. Bajo **Registros sobre los que puede actuar un asistente**, elija **Solo registros propios** o **Todo el espacio**.
-4. Marque las operaciones, por grupos: **Reservas y cuenta propias**, **Solicitudes financieras**, **Solicitudes de membresía**, **Validaciones**, **Clases, citas y clientes**.
+4. Marque las operaciones, por grupos: **Reservas y cuenta propias**, **Finanzas**, **Solicitudes de membresía**, **Validaciones**, **Configuración del espacio**, **Clases, citas y clientes**.
 5. Pulse **Guardar**.
 
 **Conviene saber**
@@ -11759,6 +11760,12 @@ Usted quiere ver el conjunto antes de elegir nada. DesKilo agrupa sus funciones 
 La guía de configuración sigue en el menú, en **Configurar el espacio** > **Configurar el espacio**. Nombra el primer objetivo de su empresa y los pasos previos, dos como máximo, con una línea como «1 de 2 hechos». Solo estos hacen falta para empezar. Lo que puede esperar está en **Más tarde** y lo terminado, en **Hecho**. Una vez alcanzado el objetivo, su título desaparece. **Revisar y abrir** muestra qué está listo y qué queda por hacer. Véase [el primer objetivo de cada tipo de negocio](help:user.start.questionnaire).
 
 La guía dice también si esa primera reserva o factura es realmente posible. Una frase como **Ya puede recibir su primera reserva.** significa que DesKilo acaba de comprobarlo. Si no, la guía nombra lo único que falta, por ejemplo **Todas las clases están completas.**, con el botón a la página donde lo resuelve. **No se pudo comprobar** significa que nadie lo sabe por ahora, así que no es un sí: toque **Reintentar**. La misma frase está en el resumen y en **Revisar y abrir**.
+
+Cuando todo lo necesario está hecho, **Revisar y abrir** tiene el botón **Abrir**. Una empresa de prueba sin lado real se convierte ella misma en la real: DesKilo pregunta **¿Declarar real este espacio?** y, tras su sí, la página dice **Esta empresa está abierta.** Solo puede hacerlo el propietario o un copropietario.
+
+- Los datos de ejemplo tienen que irse antes. Mientras los haya, la página lo dice y tiene **Borrar los datos de ejemplo** en lugar del botón.
+- Una empresa que tuvo alguna vez una fecha elegida sigue siendo de prueba. Empiece de verdad con una nueva.
+- En una pareja, el lado de prueba sigue siendo de prueba. **Abrir** le lleva al lado real, donde elige en [Despliegue](app:/deployment) qué copiar. Si **Despliegues** está desactivado allí, toque antes **Activar**.
 
 Usted quiere conocer el camino más corto hacia un espacio que se pueda reservar. La aplicación mantiene una lista de preparación llamada **Configuración de este espacio** y, en la pantalla Reservar, dice a los propietarios **Antes de que alguien pueda reservar aquí** qué falta.
 
@@ -13842,7 +13849,9 @@ La aplicación permite que un asistente como Claude o ChatGPT actúe en nombre d
 | El miembro | Cada miembro | Pide la aprobación una vez y elige este espacio. |
 | Una solicitud con efectos | El miembro, en su dispositivo | Confirma la solicitud exacta, que además sigue sus reglas de validación. |
 
-El asistente de un miembro trabaja sobre los registros de ese miembro: encontrar y describir puestos libres, favoritos y valoraciones, reservar, modificar o cancelar su propia reserva, pedir que se borre una reserva ya iniciada, registrar la entrada y la salida, leer su extracto y sus facturas, y enumerar y responder las validaciones que se le piden. Unas pocas solicitudes (emisión de factura, anulación de factura, reembolso, cambio de estado de un miembro, parte de la suscripción) son solo para el personal: exigen derechos de personal, la confirmación de la persona en la aplicación y, después, sus reglas de validación. No tiene ninguna operación que configure un espacio: no puede activar una función, fijar una tarifa, cambiar un rol ni construir un plano. No puede configurar su espacio por usted, y actúa únicamente dentro de lo que usted expone.
+El asistente de un miembro trabaja sobre los registros de ese miembro: encontrar y describir puestos libres, favoritos y valoraciones, reservar, modificar o cancelar su propia reserva, pedir que se borre una reserva ya iniciada, registrar la entrada y la salida, leer su extracto y sus facturas, y enumerar y responder las validaciones que se le piden. Unas pocas solicitudes (emisión de factura, anulación de factura, reembolso, cambio de estado de un miembro, parte de la suscripción) son solo para el personal: exigen derechos de personal, la confirmación de la persona en la aplicación y, después, sus reglas de validación.
+
+Un asistente también puede ayudar a configurar su espacio, para una persona que puede cambiar estos ajustes. Dice en qué punto está la configuración, explica un paso y propone cambios: los niveles y complementos de **Lo que hace su empresa**, la zona horaria, el idioma y la dirección, los horarios de apertura y los días de cierre, los derechos habituales de los miembros, una invitación, un nuevo plan de membresía, la numeración de los documentos y la cuenta bancaria. Nada cambia antes de que esa persona confirme ese cambio exacto en la aplicación. Para ello, en [Qué pueden hacer los asistentes](help:user.advanced.assistants-policy), marque aquello en lo que puede ayudar bajo **Configuración del espacio** y, para un plan de membresía o la cuenta bancaria, bajo **Finanzas**, y elija **Todo el espacio**. Un asistente no puede crear una empresa, introducir la identidad legal ni los tipos de IVA, fijar precios, servicios ni el horario de clases, conceder otro derecho ni dibujar el plano, y nunca acepta una contraseña ni una clave. Actúa únicamente dentro de lo que usted expone.
 
 **Conviene saber**
 

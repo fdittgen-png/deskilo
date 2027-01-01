@@ -57291,6 +57291,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'En esta venta no hay nada que pagar, por eso no lleva ticket. Un bono o un pase de clase gratuito se entrega desde la página de la persona.';
 
   @override
+  String get refusalSampleData =>
+      'Esta empresa todavía contiene datos de ejemplo. Bórrelos primero y después podrá abrir.';
+
+  @override
   String get refusalServerTakesNoBusiness =>
       'Este servidor no admite nuevas empresas por el momento. Pregunte a su operador o use otro servidor.';
 
@@ -69901,7 +69905,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupLaunchGoLiveBody =>
-      'Su configuración se copia a su empresa real, donde los miembros la ven de inmediato. Las reservas, facturas y pagos hechos allí son reales y no se pueden deshacer. En la siguiente pantalla elige qué copiar.';
+      'Su configuración se copia a su empresa real, donde los miembros la ven de inmediato. Las reservas, facturas y pagos hechos allí son reales y no se pueden deshacer. Allí elige qué copiar.';
 
   @override
   String get setupLaunchGoLiveConfirm => 'Continuar al despliegue';
@@ -69940,10 +69944,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setupLaunchOperator => 'Solo su operador puede hacer esto:';
 
   @override
+  String get setupLaunchOwnerOnly =>
+      'Solo el propietario o un copropietario puede abrir esta empresa.';
+
+  @override
   String get setupLaunchPublicOff => 'Nada de su empresa es público todavía.';
 
   @override
   String get setupLaunchPublicOn => 'Su página pública es visible para todos.';
+
+  @override
+  String get setupLaunchRealSideNotOpen =>
+      'Esta empresa de prueba tiene un lado real al que usted no tiene acceso. Solo quien pertenece a los dos lados puede abrir.';
 
   @override
   String get setupLaunchReport => 'Copiar el informe de preparación';

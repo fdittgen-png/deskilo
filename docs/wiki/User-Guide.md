@@ -692,6 +692,7 @@ When your goal is reached, a card says so, for example **Your first quote is sen
 - Once the goal is reached, its heading goes. The steps under **Later** stay for whenever you need them.
 - Opening a step does not finish it. What you save does.
 - Below the list, **What your business does** changes the functions you use, and **Check and go live** shows what is ready, what is still open and what is public. **Advanced settings** is folded under them.
+- **Go live** under **Check and go live** makes a test business real after one question. Only its owner or a co-owner can do it. In a pair, it takes you to the real side, where you choose what to copy. See [what is necessary](Setup-Guide#what-is-necessary-and-what-is-optional).
 - On a phone, a bar at the foot leads back to the guide and on to the next step. In a wide window, the list stays beside the page of the step.
 - When you choose the country, in **Name, country and time zone** or for a further business, one sentence says whether invoices, e-invoices and the VAT return are ready there. **More** opens the details.
 - The online Setup Guide is documentation, not a separate configuration form.
@@ -11339,7 +11340,7 @@ You want a place to try things out without touching the real bookings and invoic
 
 - The test side is called **Test — for trying things out**. The real side is **Real — the invoices are owed**.
 - Every document printed on the test side carries a watermark, so it cannot be mistaken for a real one.
-- **Create its twin** only appears when the **Environment pairs** feature is on, and only to the owner. Deploying between the sides belongs to the holders of the deploy permissions.
+- **Create its twin** only appears when the **Environment pairs** feature is on, and only to the owner or a co-owner. Deploying between the sides belongs to the holders of the deploy permissions.
 - Members, bookings, invoices and payments are never copied between the sides.
 
 **See also:** [Enter a side](#enter-the-real-side-or-the-test-side) · [A test space](#what-a-test-space-is-for)
@@ -11380,7 +11381,7 @@ You are about to change prices, rules or the plan and want to see the effect fir
 
 **Good to know**
 
-- The **Workspace type** switch in [Settings](https://fdittgen-png.github.io/deskilo/#/settings) (under **Governance**) says which kind a space is. Only owners see it.
+- The **Workspace type** switch in [Settings](https://fdittgen-png.github.io/deskilo/#/settings) (under **Governance**) says which kind a space is. Only the owner and co-owners see it.
 - Declaring a space real asks **Declare this workspace real?** — the banner goes away and documents lose their watermark. Invoices already issued keep the watermark they had.
 - Declare it real only when the invoices leaving the space are really owed.
 - **Decide as the second person (test side)**: on a test side that was never live, its owner takes the decisions that wait for a second person: a request, a supplier bill, a payment, a claim, a credit note. The page names who would decide on the live side, and the history says it was decided alone on the test side. A space that was live keeps asking its second person, also after it was switched to test.
@@ -11634,7 +11635,7 @@ You decide which services a workspace offers to assistants.
 1. Open [Assistant access](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Switch **Offer assistant services** on.
 3. Under **Records an assistant may act on**, choose **Own records only** or **Workspace-wide**.
-4. Tick the operations, in groups: **Own bookings and account**, **Financial requests**, **Membership requests**, **Validations**, **Classes, appointments and clients**.
+4. Tick the operations, in groups: **Own bookings and account**, **Finances**, **Membership requests**, **Validations**, **Setting up the space**, **Classes, appointments and clients**.
 5. Tap **Save**.
 
 **Good to know**

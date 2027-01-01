@@ -234,6 +234,12 @@ La guida alla configurazione resta nel menu, sotto **Configurare lo spazio** > *
 
 La guida dice anche se quella prima prenotazione o fattura è davvero possibile. Una frase come **Può ricevere la Sua prima prenotazione.** significa che DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
 
+Quando tutto il necessario è fatto, **Controlla e apri** ha il pulsante **Aprire**. Un’attività di prova senza lato reale diventa essa stessa quella reale: DesKilo chiede **Dichiarare reale questo spazio?** e, dopo il Suo sì, la pagina dice **Questa attività è aperta.** Può farlo solo il proprietario o un comproprietario.
+
+- I dati di esempio devono sparire prima. Finché ce ne sono, la pagina lo dice e ha **Cancella i dati di esempio** al posto del pulsante.
+- Un’attività che ha avuto una volta una data scelta resta di prova. Inizi davvero con una nuova.
+- In una coppia, il lato di prova resta di prova. **Aprire** La porta al lato reale, dove sceglie in [Distribuzione](https://fdittgen-png.github.io/deskilo/#/deployment) che cosa copiare. Se **Distribuzioni** è disattivata lì, tocchi prima **Attivare**.
+
 Vuole conoscere la strada più breve verso uno spazio prenotabile. L’app tiene un elenco di preparazione chiamato **Configurazione di questo spazio** e, nella schermata Prenota, indica ai proprietari che cosa manca con «Prima che qualcuno possa prenotare qui».
 
 *Che cosa deve esserci prima della prima prenotazione*
@@ -2385,7 +2391,9 @@ L'app consente a un assistente come Claude o ChatGPT di agire per un membro tram
 | Il membro | Ogni membro | Chiede una volta l'approvazione e sceglie questo spazio. |
 | Una richiesta con effetti | Il membro, sul proprio dispositivo | Conferma la richiesta esatta, che segue comunque le Sue regole di convalida. |
 
-L'assistente di un membro lavora sui dati di quel membro: trovare e descrivere i posti liberi, preferiti e valutazioni, prenotare, modificare o annullare la propria prenotazione, chiedere di eliminare una prenotazione iniziata, fare check-in e check-out, leggere il proprio estratto conto e le proprie fatture, elencare e risolvere le convalide richieste. Alcune richieste (emissione di fattura, annullamento di fattura, rimborso, cambio di stato di un membro, quota di abbonamento) sono riservate al personale: richiedono i diritti del personale, la conferma della persona nell'app e poi le Sue regole di convalida. Non esiste alcuna operazione che configuri uno spazio: non può attivare una funzione, impostare una tariffa, cambiare un ruolo né costruire una planimetria. Non può configurare lo spazio al posto Suo e agisce solo entro ciò che Lei espone.
+L'assistente di un membro lavora sui dati di quel membro: trovare e descrivere i posti liberi, preferiti e valutazioni, prenotare, modificare o annullare la propria prenotazione, chiedere di eliminare una prenotazione iniziata, fare check-in e check-out, leggere il proprio estratto conto e le proprie fatture, elencare e risolvere le convalide richieste. Alcune richieste (emissione di fattura, annullamento di fattura, rimborso, cambio di stato di un membro, quota di abbonamento) sono riservate al personale: richiedono i diritti del personale, la conferma della persona nell'app e poi le Sue regole di convalida.
+
+Un assistente può anche aiutare a configurare il Suo spazio, per una persona che può modificare queste impostazioni. Dice a che punto è la configurazione, spiega un passo e propone modifiche: i livelli e le aggiunte sotto **Che cosa fa la Sua attività**, il fuso orario, la lingua e l'indirizzo, gli orari di apertura e i giorni di chiusura, i diritti quotidiani dei membri, un invito, un nuovo piano di abbonamento, la numerazione dei documenti e il conto bancario. Nulla cambia prima che quella persona confermi nell'app proprio quella modifica. Per questo, in [Che cosa possono fare gli assistenti](Guida-utente#che-cosa-possono-fare-gli-assistenti-in-uno-spazio), spunti ciò in cui può aiutare sotto **Configurazione dello spazio** e, per un piano di abbonamento o il conto bancario, sotto **Finanze**, e scelga **Tutto lo spazio**. Un assistente non può creare un'attività, inserire l'identità legale o le aliquote IVA, stabilire prezzi, servizi o l'orario dei corsi, concedere un altro diritto né disegnare la planimetria, e non accetta mai una password o una chiave. Agisce solo entro ciò che Lei espone.
 
 **Da sapere**
 

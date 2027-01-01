@@ -662,6 +662,7 @@ Quando il Suo obiettivo è raggiunto, una scheda lo dice, per esempio **Il Suo p
 - Raggiunto l'obiettivo, il suo titolo scompare. I passi sotto **Più tardi** restano per quando Le serviranno.
 - Aprire un passo non lo conclude. Lo conclude ciò che salva.
 - Sotto l'elenco, **Che cosa fa la Sua attività** cambia le funzioni che usa e **Controlla e apri** mostra che cosa è pronto, che cosa resta da fare e che cosa è pubblico. **Impostazioni avanzate** è chiuso più in basso.
+- **Aprire**, sotto **Controlla e apri**, rende reale un’attività di prova dopo una sola domanda. Può farlo solo il proprietario o un comproprietario. In una coppia La porta al lato reale, dove sceglie che cosa copiare. Veda [che cosa è necessario](help:setup.before.necessary).
 - Su un telefono, una barra in basso riporta alla guida e porta al passo successivo. In una finestra larga, l'elenco resta accanto alla pagina del passo.
 - Quando sceglie il paese, in **Nome, paese e fuso orario** o per un'altra attività, una frase dice se le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte lì. **Altro** apre i dettagli.
 - La guida di avvio online è documentazione, non un modulo di configurazione separato.
@@ -10787,7 +10788,7 @@ Vuole un posto dove provare senza toccare le prenotazioni e le fatture reali. Un
 
 - Il lato di prova si chiama **Prova — per esercitarsi**. Il lato reale è **Reale — le fatture sono dovute**.
 - Ogni documento stampato sul lato di prova porta una filigrana, così non può essere scambiato per uno reale.
-- **Crea il suo gemello** compare solo quando la funzione **Coppie di ambienti** è attiva, e solo per il proprietario. Il rilascio tra i due lati spetta a chi ha i permessi di rilascio.
+- **Crea il suo gemello** compare solo quando la funzione **Coppie di ambienti** è attiva, e solo per il proprietario o un comproprietario. Il rilascio tra i due lati spetta a chi ha i permessi di rilascio.
 - Membri, prenotazioni, fatture e pagamenti non vengono mai copiati tra i lati.
 
 **Vedi anche:** [Entrare in un lato](help:user.advanced.enter-environment) · [Uno spazio di prova](help:user.advanced.test-space)
@@ -10826,7 +10827,7 @@ Sta per cambiare prezzi, regole o la piantina e vuole vedere prima l'effetto. Lo
 
 **Da sapere**
 
-- L'interruttore **Tipo di spazio** in [Impostazioni](app:/settings) (sotto **Governance**) indica di che tipo è uno spazio. Lo vedono solo i proprietari.
+- L'interruttore **Tipo di spazio** in [Impostazioni](app:/settings) (sotto **Governance**) indica di che tipo è uno spazio. Lo vedono solo il proprietario e i comproprietari.
 - Dichiarare reale uno spazio fa comparire **Dichiarare reale questo spazio?** — il banner scompare e i documenti perdono la filigrana. Le fatture già emesse conservano la filigrana che avevano.
 - Lo dichiari reale solo quando le fatture che escono dallo spazio sono davvero dovute.
 - **Decidere come seconda persona (lato di prova)**: su un lato di prova che non è mai stato reale, il suo proprietario prende le decisioni che attendono una seconda persona: una richiesta, una fattura fornitore, un pagamento, un credito, una nota di credito. La pagina dice chi deciderebbe sul lato reale, e la cronologia riporta che si è deciso da soli sul lato di prova. Uno spazio che è stato reale continua a chiedere alla sua seconda persona, anche dopo il passaggio a prova.
@@ -11069,7 +11070,7 @@ Decide quali servizi uno spazio offre agli assistenti.
 1. Apra [Accesso degli assistenti](app:/settings/assistants).
 2. Attivi **Offri i servizi per assistenti**.
 3. Sotto **Dati su cui un assistente può agire**, scelga **Solo i propri dati** o **Tutto lo spazio**.
-4. Spunti le operazioni, per gruppi: **Prenotazioni e conto personali**, **Richieste finanziarie**, **Richieste di iscrizione**, **Convalide**, **Corsi, appuntamenti e clienti**.
+4. Spunti le operazioni, per gruppi: **Prenotazioni e conto personali**, **Finanze**, **Richieste di iscrizione**, **Convalide**, **Configurazione dello spazio**, **Corsi, appuntamenti e clienti**.
 5. Tocchi **Salva**.
 
 **Da sapere**
@@ -11759,6 +11760,12 @@ Vuole avere un quadro d’insieme prima di scegliere qualsiasi cosa. DesKilo rag
 La guida alla configurazione resta nel menu, sotto **Configurare lo spazio** > **Configurare lo spazio**. Indica il primo obiettivo della Sua attività e i passi che lo precedono, al massimo due, con una riga come «1 di 2 fatti». Solo questi servono per cominciare. Ciò che può aspettare si trova sotto **Più tardi**, ciò che è concluso sotto **Fatto**. Raggiunto l’obiettivo, il suo titolo scompare. **Controlla e apri** mostra che cosa è pronto e che cosa resta da fare. Veda [il primo obiettivo di ogni tipo di attività](help:user.start.questionnaire).
 
 La guida dice anche se quella prima prenotazione o fattura è davvero possibile. Una frase come **Può ricevere la Sua prima prenotazione.** significa che DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
+
+Quando tutto il necessario è fatto, **Controlla e apri** ha il pulsante **Aprire**. Un’attività di prova senza lato reale diventa essa stessa quella reale: DesKilo chiede **Dichiarare reale questo spazio?** e, dopo il Suo sì, la pagina dice **Questa attività è aperta.** Può farlo solo il proprietario o un comproprietario.
+
+- I dati di esempio devono sparire prima. Finché ce ne sono, la pagina lo dice e ha **Cancella i dati di esempio** al posto del pulsante.
+- Un’attività che ha avuto una volta una data scelta resta di prova. Inizi davvero con una nuova.
+- In una coppia, il lato di prova resta di prova. **Aprire** La porta al lato reale, dove sceglie in [Distribuzione](app:/deployment) che cosa copiare. Se **Distribuzioni** è disattivata lì, tocchi prima **Attivare**.
 
 Vuole conoscere la strada più breve verso uno spazio prenotabile. L’app tiene un elenco di preparazione chiamato **Configurazione di questo spazio** e, nella schermata Prenota, indica ai proprietari che cosa manca con «Prima che qualcuno possa prenotare qui».
 
@@ -13842,7 +13849,9 @@ L'app consente a un assistente come Claude o ChatGPT di agire per un membro tram
 | Il membro | Ogni membro | Chiede una volta l'approvazione e sceglie questo spazio. |
 | Una richiesta con effetti | Il membro, sul proprio dispositivo | Conferma la richiesta esatta, che segue comunque le Sue regole di convalida. |
 
-L'assistente di un membro lavora sui dati di quel membro: trovare e descrivere i posti liberi, preferiti e valutazioni, prenotare, modificare o annullare la propria prenotazione, chiedere di eliminare una prenotazione iniziata, fare check-in e check-out, leggere il proprio estratto conto e le proprie fatture, elencare e risolvere le convalide richieste. Alcune richieste (emissione di fattura, annullamento di fattura, rimborso, cambio di stato di un membro, quota di abbonamento) sono riservate al personale: richiedono i diritti del personale, la conferma della persona nell'app e poi le Sue regole di convalida. Non esiste alcuna operazione che configuri uno spazio: non può attivare una funzione, impostare una tariffa, cambiare un ruolo né costruire una planimetria. Non può configurare lo spazio al posto Suo e agisce solo entro ciò che Lei espone.
+L'assistente di un membro lavora sui dati di quel membro: trovare e descrivere i posti liberi, preferiti e valutazioni, prenotare, modificare o annullare la propria prenotazione, chiedere di eliminare una prenotazione iniziata, fare check-in e check-out, leggere il proprio estratto conto e le proprie fatture, elencare e risolvere le convalide richieste. Alcune richieste (emissione di fattura, annullamento di fattura, rimborso, cambio di stato di un membro, quota di abbonamento) sono riservate al personale: richiedono i diritti del personale, la conferma della persona nell'app e poi le Sue regole di convalida.
+
+Un assistente può anche aiutare a configurare il Suo spazio, per una persona che può modificare queste impostazioni. Dice a che punto è la configurazione, spiega un passo e propone modifiche: i livelli e le aggiunte sotto **Che cosa fa la Sua attività**, il fuso orario, la lingua e l'indirizzo, gli orari di apertura e i giorni di chiusura, i diritti quotidiani dei membri, un invito, un nuovo piano di abbonamento, la numerazione dei documenti e il conto bancario. Nulla cambia prima che quella persona confermi nell'app proprio quella modifica. Per questo, in [Che cosa possono fare gli assistenti](help:user.advanced.assistants-policy), spunti ciò in cui può aiutare sotto **Configurazione dello spazio** e, per un piano di abbonamento o il conto bancario, sotto **Finanze**, e scelga **Tutto lo spazio**. Un assistente non può creare un'attività, inserire l'identità legale o le aliquote IVA, stabilire prezzi, servizi o l'orario dei corsi, concedere un altro diritto né disegnare la planimetria, e non accetta mai una password o una chiave. Agisce solo entro ciò che Lei espone.
 
 **Da sapere**
 

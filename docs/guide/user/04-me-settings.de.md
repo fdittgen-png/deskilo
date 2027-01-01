@@ -763,6 +763,6 @@ Sie leiten eine Gemeinschaft und möchten DesKilo selbst hosten.
 
 - Der Test sagt Ihnen, was nicht stimmt: nicht erreichbare Adresse, abgelehnter Schlüssel oder fehlende Tabellen.
 - Mitglieder treten demselben Server bei, indem sie den QR-Code auf diesem Bildschirm scannen.
-- Die Betreiberseite, Umgebungen und Bereitstellung, steht im Kapitel für Fortgeschrittene.
+- Die Betreiberseite, Umgebungen und Ausrollung, steht im Kapitel für Fortgeschrittene.
 
 **Siehe auch:** [Ihr eigener Server](help:user.backend.server)

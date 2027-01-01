@@ -27511,6 +27511,10 @@
   "refusalSaleTseFinal": "Esta venta ya está firmada. Termínela primero y devuelva después el dinero con una corrección.",
   "refusalSaleTseUnsigned": "El módulo de seguridad (TSE) no ha firmado esta venta. Inténtelo de nuevo en un momento; si sigue sin responder, haga revisar la configuración de la caja.",
   "refusalSaleZero": "En esta venta no hay nada que pagar, por eso no lleva ticket. Un bono o un pase de clase gratuito se entrega desde la página de la persona.",
+  "refusalSampleData": "Esta empresa todavía contiene datos de ejemplo. Bórrelos primero y después podrá abrir.",
+  "@refusalSampleData": {
+    "description": "Check and go live, above the button that clears the sample data; also why declaring the business real was refused"
+  },
   "refusalServerTakesNoBusiness": "Este servidor no admite nuevas empresas por el momento. Pregunte a su operador o use otro servidor.",
   "refusalServiceCategory": "Esta categoría de servicios no puede usarse: elija una que el negocio ofrezca, o pida al propietario que la recupere.",
   "@refusalServiceCategory": {
@@ -34108,7 +34112,7 @@
   "@setupLaunchGoLive": {
     "description": "#2876 setup launch: setupLaunchGoLive"
   },
-  "setupLaunchGoLiveBody": "Su configuración se copia a su empresa real, donde los miembros la ven de inmediato. Las reservas, facturas y pagos hechos allí son reales y no se pueden deshacer. En la siguiente pantalla elige qué copiar.",
+  "setupLaunchGoLiveBody": "Su configuración se copia a su empresa real, donde los miembros la ven de inmediato. Las reservas, facturas y pagos hechos allí son reales y no se pueden deshacer. Allí elige qué copiar.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -34141,6 +34145,10 @@
   "@setupLaunchOperator": {
     "description": "#2876 setup launch: setupLaunchOperator"
   },
+  "setupLaunchOwnerOnly": "Solo el propietario o un copropietario puede abrir esta empresa.",
+  "@setupLaunchOwnerOnly": {
+    "description": "Check and go live, in the place of the button: the person may configure the business but does not own it"
+  },
   "setupLaunchPublicOff": "Nada de su empresa es público todavía.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
@@ -34148,6 +34156,10 @@
   "setupLaunchPublicOn": "Su página pública es visible para todos.",
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
+  },
+  "setupLaunchRealSideNotOpen": "Esta empresa de prueba tiene un lado real al que usted no tiene acceso. Solo quien pertenece a los dos lados puede abrir.",
+  "@setupLaunchRealSideNotOpen": {
+    "description": "Check and go live of a test business in a pair, in the place of the button: the person is not in its real side"
   },
   "setupLaunchReport": "Copiar el informe de preparación",
   "@setupLaunchReport": {

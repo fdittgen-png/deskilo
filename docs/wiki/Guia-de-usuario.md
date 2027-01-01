@@ -692,6 +692,7 @@ Cuando alcanza su objetivo, una tarjeta lo dice, por ejemplo **Su primer presupu
 - Una vez alcanzado el objetivo, su título desaparece. Los pasos de **Más tarde** siguen ahí para cuando los necesite.
 - Abrir un paso no lo termina. Lo que usted guarda, sí.
 - Debajo de la lista, **Lo que hace su empresa** cambia las funciones que usa, y **Revisar y abrir** muestra qué está listo, qué queda por hacer y qué es público. **Ajustes avanzados** está plegado debajo.
+- **Abrir**, en **Revisar y abrir**, convierte en real una empresa de prueba tras una sola pregunta. Solo puede hacerlo su propietario o un copropietario. En una pareja, le lleva al lado real, donde elige qué copiar. Véase [lo que es necesario](Guia-de-puesta-en-marcha#qué-es-necesario-y-qué-es-opcional).
 - En un teléfono, una barra al pie lleva de vuelta a la guía y al paso siguiente. En una ventana ancha, la lista permanece junto a la página del paso.
 - Cuando elige el país, en **Nombre, país y zona horaria** o para otra empresa, una frase dice si las facturas, las facturas electrónicas y la declaración de IVA están listas allí. **Más** abre los detalles.
 - La guía de puesta en marcha en línea es documentación, no un formulario de configuración aparte.
@@ -11339,7 +11340,7 @@ Quiere un lugar donde probar cosas sin tocar las reservas y facturas reales. Un 
 
 - La cara de prueba se llama **Prueba — para ensayar**. La cara real es **Real — las facturas se deben**.
 - Todo documento impreso en la cara de prueba lleva una marca de agua, para que no pueda confundirse con uno real.
-- **Crear su gemelo** solo aparece cuando la función **Pares de entornos** está activada, y solo para el propietario. El despliegue entre los lados corresponde a quienes tienen los permisos de despliegue.
+- **Crear su gemelo** solo aparece cuando la función **Pares de entornos** está activada, y solo para el propietario o un copropietario. El despliegue entre los lados corresponde a quienes tienen los permisos de despliegue.
 - Los miembros, las reservas, las facturas y los pagos nunca se copian entre las caras.
 
 **Véase también:** [Entre en una cara](#entre-en-la-cara-real-o-en-la-de-pruebas) · [Un espacio de prueba](#para-qué-sirve-un-espacio-de-prueba)
@@ -11380,7 +11381,7 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 
 **Conviene saber**
 
-- El interruptor **Tipo de espacio** en [Ajustes](https://fdittgen-png.github.io/deskilo/#/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven los propietarios.
+- El interruptor **Tipo de espacio** en [Ajustes](https://fdittgen-png.github.io/deskilo/#/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven el propietario y los copropietarios.
 - Declarar real un espacio plantea **¿Declarar real este espacio?**: el banner desaparece y los documentos pierden su marca de agua. Las facturas ya emitidas conservan la marca de agua que tenían.
 - Declárelo real solo cuando las facturas que salen del espacio se deban realmente.
 - **Decidir como segunda persona (lado de prueba)**: en un lado de prueba que nunca fue real, su propietario toma las decisiones que esperan a una segunda persona: una solicitud, una factura de proveedor, un pago, un crédito, un abono. La página dice quién decidiría en el lado real, y el historial indica que se decidió en solitario en el lado de prueba. Un espacio que fue real sigue pidiendo a su segunda persona, también después de pasarlo a prueba.
@@ -11634,7 +11635,7 @@ Usted decide qué servicios ofrece un espacio a los asistentes.
 1. Abra [Acceso de asistentes](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Active **Ofrecer servicios de asistente**.
 3. Bajo **Registros sobre los que puede actuar un asistente**, elija **Solo registros propios** o **Todo el espacio**.
-4. Marque las operaciones, por grupos: **Reservas y cuenta propias**, **Solicitudes financieras**, **Solicitudes de membresía**, **Validaciones**, **Clases, citas y clientes**.
+4. Marque las operaciones, por grupos: **Reservas y cuenta propias**, **Finanzas**, **Solicitudes de membresía**, **Validaciones**, **Configuración del espacio**, **Clases, citas y clientes**.
 5. Pulse **Guardar**.
 
 **Conviene saber**
