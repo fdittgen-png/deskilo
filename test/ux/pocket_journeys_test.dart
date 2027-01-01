@@ -320,6 +320,12 @@ void main() {
         expect(find.text('Ana'), findsNothing, reason: 'no receipt, no name');
         expect(repo.kioskActs, isEmpty);
         expect(find.byType(KioskScreen), findsOneWidget);
+        // the sheet stays with the reason (#5852); whoever gives up closes it
+        expect(find.byKey(const ValueKey('kiosk-badge-refused')), findsOneWidget);
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.byKey(_field), findsNothing);
 
         repo.kioskName = 'Ben';
         await _openSheet(tester);

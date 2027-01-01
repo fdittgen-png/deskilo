@@ -67,7 +67,6 @@
 
       "lib/features/reservations/presentation/widgets/booking_sheet.dart": 8,
 
-      "lib/features/reservations/presentation/widgets/space_act_form.dart": 6,
 
       "lib/features/workspace/presentation/screens/colours_screen.dart": 11,
 
@@ -679,7 +678,7 @@
     {"id":"lib/features/editor/presentation/widgets/seat_properties_sheet.dart#showSeatPropertiesSheet(BuildContext context,WidgetRef ref,{required String levelId,required FloorPlan plan,required Seat seat})","cog":39,"cyc":20,"len":217,"params":5},
     {"id":"lib/features/editor/presentation/widgets/space_properties_sheet.dart#showSpacePropertiesSheet(BuildContext context,{required String title,required String nameLabel,required String name,required bool bookable,required int priceCents,required String keyPrefix})","cog":3,"cyc":5,"len":75,"params":7},
     {"id":"lib/features/events/presentation/widgets/policy_editor_sheet.dart#PolicyEditorSheetState.build(BuildContext context)","cog":14,"cyc":12,"len":192,"params":1},
-    {"id":"lib/features/kiosk/presentation/widgets/kiosk_act_sheet.dart#showKioskActSheet(BuildContext context,{required String targetName,required BookingGranularity granularity,required DateTime now,required NfcUidReader reader,required bool nfcEnabled,QrScanWidgetBuilder? scanBuilder,BookingRefusal? Function(SpaceActChoice choice)? refusalOf,String Function(BookingRefusal refusal)? refusalTextOf,bool explainNoCamera})","cog":0,"cyc":1,"len":40,"params":10},
+    {"id":"lib/features/kiosk/presentation/widgets/kiosk_act_sheet.dart#showKioskActSheet(BuildContext context,{required String targetName,required BookingGranularity granularity,required KioskBadgeInput badge,BookingRefusal? Function(SpaceActChoice choice)? refusalOf,String Function(BookingRefusal refusal)? refusalTextOf,required Future<(T?, String? refused)> Function(KioskActRequest request) act})","cog":4,"cyc":5,"len":56,"params":7},
     {"id":"lib/features/mcp/application/assistant_setup.dart#AssistantSetup.new.derive({required String workspaceId,required IdentityBindingStatus? identity,required DatabaseCapabilities? capabilities,required McpPolicy? policy,required List<McpConnectionInfo>? connections,required bool featureOn,required bool canConfigure,required bool canManageIntegrations})","cog":32,"cyc":28,"len":104,"params":8},
     {"id":"lib/features/mcp/application/connect_checklist.dart#ConnectChecklist.new.derive({required McpAccessStatus status,required DatabaseCapabilities? capabilities,required DateTime now,bool isOperator,bool canManageIntegrations,bool workspaceOn})","cog":45,"cyc":39,"len":198,"params":6},
     {"id":"lib/features/mcp/data/supabase_mcp_admin_repository.dart#SupabaseMcpAdminRepository.savePolicy({required String workspaceId,required int expectedRevision,required String mutationId,required bool enabled,required Set<String> operations,required String targetCeiling,required Set<String> optionalFields})","cog":0,"cyc":1,"len":23,"params":7},
