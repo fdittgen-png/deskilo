@@ -207,6 +207,12 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   /// The order an invoice was made of, whose deliveries are the invoice's too. Unset, an invoice has its own only.
   String? Function(String invoiceId) orderBehind = (_) => null;
 
+  /// The invoice made of an order; null while there is none.
+  String? invoiceOf(String orderId) => _money.invoices
+      .where((i) => !i.isVoided && i.creditOfInvoiceId == null && orderBehind(i.id) == orderId)
+      .firstOrNull
+      ?.id;
+
   /// What the deliveries of [invoiceId], and of the order it was made of, took out of [lineId].
   ExactQuantity deliveredOf(String invoiceId, String lineId) => _made
       .where((m) => m.sourceId == invoiceId || m.sourceId == orderBehind(invoiceId))
@@ -232,13 +238,65 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     return taken;
   }
 
+  /// How much of each goods line of [invoiceId] was credited before it left, as goods_credited_ahead says it: what is credited
+  /// comes first from the pieces that came back, then from the ones that never left. None for a document without an invoice.
+  Map<String, ExactQuantity> creditedAhead(String? invoiceId) {
+    final invoice = _money.invoices.where((i) => i.id == invoiceId && !i.isVoided).firstOrNull;
+    final stock = store;
+    if (invoice == null || stock == null) return const {};
+    final order = orderBehind(invoice.id);
+    final made = [for (final m in _made) if (m.sourceId == invoice.id || m.sourceId == order) m];
+    final ahead = <String, ExactQuantity>{};
+    for (final line in goodsLinesOf(invoice.lines)) {
+      final credited = _creditedOf(invoice.id, line.lineId, stock);
+      if (credited.isZero) continue;
+      ExactQuantity of(Iterable<Map<String, ExactQuantity>?> parts) =>
+          _sum([for (final part in parts) part?[line.lineId] ?? ExactQuantity.zero]);
+      final some = _neverLeft(
+        sold: line.quantity,
+        credited: credited,
+        sent: of([for (final m in made) m.delivery.lines]),
+        again: of([for (final m in made) _againOf(m)]),
+        back: of([for (final m in made) stock.backOf(m.delivery.id, m.delivery.lines)]),
+      );
+      if (some > ExactQuantity.zero) ahead[line.lineId] = some;
+    }
+    return ahead;
+  }
+
+  /// How much of the line [lineId] of [invoiceId] its credit notes took off the goods, as [stock] knows them.
+  ExactQuantity _creditedOf(String invoiceId, String lineId, DemoDeliveryStore stock) => _sum([
+    for (final note in _money.invoices)
+      if (note.creditOfInvoiceId == invoiceId && !note.isVoided && stock.creditTakes(note.id))
+        for (final line in note.lines)
+          if (line.commercial case final CommercialLineV1 entry when entry.creditsLineId == lineId)
+            ExactQuantity.parse(entry.quantity.text),
+  ]);
+
+  /// Of the [credited] pieces of a line of [sold], how many never left: the ones that came [back] for good are credited
+  /// first, then the ones of [sent] that lie here to go [again], and only then these.
+  static ExactQuantity _neverLeft({
+    required ExactQuantity sold,
+    required ExactQuantity credited,
+    required ExactQuantity sent,
+    required ExactQuantity again,
+    required ExactQuantity back,
+  }) {
+    final missing = sold - (sent - again);
+    final open = missing.isNegative ? ExactQuantity.zero : _least(again, missing);
+    return _least(credited - (back - again), missing - open);
+  }
+
+  static ExactQuantity _sum(Iterable<ExactQuantity> all) => all.fold(ExactQuantity.zero, (a, b) => a + b);
+  static ExactQuantity _least(ExactQuantity a, ExactQuantity b) => a < b ? a : b;
+
   /// What is left to deliver of each goods line of [orderId], [entered] as its revision in force; what its invoice
   /// [invoiceId] delivered counts too.
   List<DemoPromisedLine> leftOf(String orderId, DemoOrderedLines entered, {String? invoiceId}) {
     final made = [for (final m in _made) if (m.sourceId == orderId || m.sourceId == invoiceId) _read(m)];
     final items = {for (final l in entered) l.lineId: l};
     return [
-      for (final open in deliverableLines(goodsLinesOfQuote(entered), made))
+      for (final open in deliverableLines(goodsLinesOfQuote(entered), made, creditedAhead(invoiceId)))
         if (items[open.lineId]?.itemId case final item? when open.left > ExactQuantity.zero)
           (itemId: item, unit: items[open.lineId]!.unitCode, left: open.left),
     ];
@@ -294,7 +352,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     _orderSpace = workspaceId;
     final entered = orderLines(workspaceId, orderId);
     final made = await deliveries(workspaceId, GoodsDeliverySource.order, orderId);
-    final open = deliverableLines(goodsLinesOfQuote(entered), made);
+    final open = deliverableLines(goodsLinesOfQuote(entered), made, creditedAhead(invoiceOf(orderId)));
     if (open.isEmpty || lines.isEmpty) throw _refused(DkCode.dkj02);
     final sold = <({String itemId, ExactQuantity quantity})>[];
     for (final MapEntry(:key, :value) in lines.entries) {
@@ -363,7 +421,8 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
         : null;
     if (invoice == null || lines.isEmpty) throw _refused(DkCode.dkj02);
     if (demoDeliveryStopped(null, lines, to) case final code?) throw _refused(code);
-    final open = deliverableLines(goodsLinesOf(invoice.lines), await deliveries(workspaceId, source, sourceId));
+    final made = await deliveries(workspaceId, source, sourceId);
+    final open = deliverableLines(goodsLinesOf(invoice.lines), made, creditedAhead(invoice.id));
     final sold = <({int n, String itemId, ExactQuantity quantity})>[];
     for (final MapEntry(:key, :value) in lines.entries) {
       final line = open.where((l) => l.lineId == key).firstOrNull;
@@ -503,6 +562,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       places: read?.places ?? const [],
       lines: read?.lines ?? const {},
       delivered: read?.delivered ?? const {},
+      credited: creditedAhead(source == GoodsDeliverySource.order ? invoiceOf(sourceId) : sourceId),
       unitCodes: _unitCodesAsked(workspaceId, source, sourceId),
       deliveredUnitCodes: _unitCodes.of(sourceId),
     );

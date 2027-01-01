@@ -61,7 +61,9 @@ class DeliverableLine {
     required this.ordered,
     required this.delivered,
     ExactQuantity? again,
-  }) : again = again ?? ExactQuantity.zero;
+    ExactQuantity? credited,
+  }) : again = again ?? ExactQuantity.zero,
+       credited = credited ?? ExactQuantity.zero;
 
   final String lineId;
   final String label;
@@ -71,11 +73,16 @@ class DeliverableLine {
   /// How much came back to be sent again, over all deliveries.
   final ExactQuantity again;
 
+  /// How much was credited before it left: it leaves no more.
+  final ExactQuantity credited;
+
   /// How much of [left] is there because goods came back: none once others left for them.
   ExactQuantity get openAgain => again < left ? again : left;
 
-  ExactQuantity get left =>
-      delivered >= ordered ? ExactQuantity.zero : ordered - delivered;
+  ExactQuantity get left => switch (ordered - delivered - credited) {
+    final rest when rest.isNegative => ExactQuantity.zero,
+    final rest => rest,
+  };
   bool get done => left.isZero;
 }
 
@@ -138,11 +145,13 @@ class DeliveryCarriage {
   final String trackingCode;
 }
 
-/// The goods lines of a document with what its deliveries took out of each; goods that came back to be sent again are open.
+/// The goods lines of a document with what its deliveries took out of each; goods that came back to be sent again are open,
+/// and what was [credited] before it left is not ([DeliveryFacts.credited]).
 List<DeliverableLine> deliverableLines(
   Iterable<GoodsLine> lines,
-  Iterable<GoodsDelivery> deliveries,
-) {
+  Iterable<GoodsDelivery> deliveries, [
+  Map<String, ExactQuantity> credited = const {},
+]) {
   final delivered = <String, ExactQuantity>{};
   final again = <String, ExactQuantity>{};
   for (final d in deliveries) {
@@ -160,6 +169,7 @@ List<DeliverableLine> deliverableLines(
         ordered: l.quantity,
         delivered: delivered[l.lineId] ?? ExactQuantity.zero,
         again: again[l.lineId] ?? ExactQuantity.zero,
+        credited: credited[l.lineId],
       ),
   ];
 }

@@ -70,6 +70,7 @@ class DeliveryFacts {
     this.places = const [],
     this.lines = const {},
     this.delivered = const {},
+    this.credited = const {},
     this.unitCodes = const {},
     this.deliveredUnitCodes = const {},
   });
@@ -117,6 +118,9 @@ class DeliveryFacts {
                 },
           ],
       },
+      credited: {
+        for (final MapEntry(:key, :value) in _object(r.raw('credited'))) key: ExactQuantity.parse('$value'),
+      },
       unitCodes: _unitCodesOf(r),
       deliveredUnitCodes: _deliveredUnitCodesOf(r),
     );
@@ -136,6 +140,10 @@ class DeliveryFacts {
 
   /// What left of each line, by line id.
   final Map<String, List<DeliveredGoods>> delivered;
+
+  /// How much of a line was credited before it left, by line id: it is not left to deliver. A server that does not say it
+  /// yet names none.
+  final Map<String, ExactQuantity> credited;
 
   /// The lines whose units bear a code of the customer each, by line id.
   final Map<String, UnitCodesAsked> unitCodes;

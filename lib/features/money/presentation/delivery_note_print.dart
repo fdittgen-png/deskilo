@@ -70,7 +70,7 @@ class DeliveryNotePrint {
     final wordFormats = (date: formats.date, quantity: (ExactQuantity left) => formats.quantity(left.text));
     final data = deliveryNoteReportData(
       delivery,
-      goods: (document: goods, tracked: deliveredGoodsWords(l10n, wordFormats, left, delivery.id)),
+      goods: (document: goods, tracked: deliveredGoodsWords(l10n, wordFormats, left, delivery.id), credited: left.credited),
       deliveries: deliveries,
       heading: (
         source: source,

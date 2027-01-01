@@ -90,6 +90,9 @@ class DemoDeliveryStore {
     return least ?? ExactQuantity.zero;
   }
 
+  /// Whether the credit note [creditId] takes goods off its invoice.
+  bool creditTakes(String creditId) => _ledger.credits.takes(creditId);
+
   /// What the delivery of [lines] needs to know beside its [today], [since] and what was [delivered].
   Future<DeliveryFacts> facts(
     List<DemoDeliveryLine> lines, {

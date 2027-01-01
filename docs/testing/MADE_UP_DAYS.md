@@ -41,6 +41,5 @@ Everything happens in one transaction that is rolled back.
 
 ## Not in the days
 
-- A credit note for goods that were delivered only in part, and a delivery after a credit note: #5910.
 - Bank lines, the till, deposits, a month that is closed and a second person at the same moment. The months are closed in
   `three_businesses.sql`; two people at once are in the race scripts.

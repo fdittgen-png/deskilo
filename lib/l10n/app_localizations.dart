@@ -41774,6 +41774,12 @@ abstract class AppLocalizations {
   /// **'{quantity} came back and are sent again'**
   String goodsLineAgain(String quantity);
 
+  /// Under a goods line of an invoice or order: this much was credited by a credit note before it was delivered, so it is no longer left to deliver. {quantity} arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} credited before they left'**
+  String goodsLineCredited(String quantity);
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:

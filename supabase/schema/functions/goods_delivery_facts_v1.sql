@@ -40,7 +40,10 @@ begin
      where s.tracking <> 'none'
        -- a composed item has no lots or pieces to name
        and not exists (select 1 from public.item_composition_in_use(s.id, nullif(x #>> '{stock,variant_id}', '')::uuid))), '{}'::jsonb),
-    'delivered', public.goods_delivery_tracking(p_workspace_id, p_source_kind, p_source_id))
+    'delivered', public.goods_delivery_tracking(p_workspace_id, p_source_kind, p_source_id),
+    -- how much of a line was credited before it left: it is not left to deliver
+    'credited', coalesce((select jsonb_object_agg(a.line_id, trim_scale(a.quantity)::text)
+                            from public.goods_credited_ahead(p_workspace_id, p_source_kind, p_source_id) a), '{}'::jsonb))
     || public.goods_delivery_unit_codes_json(p_workspace_id, p_source_kind, p_source_id);
 end
 $function$

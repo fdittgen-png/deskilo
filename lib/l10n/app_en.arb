@@ -37109,6 +37109,15 @@
       }
     }
   },
+  "goodsLineCredited": "{quantity} credited before they left",
+  "@goodsLineCredited": {
+    "description": "Under a goods line of an invoice or order: this much was credited by a credit note before it was delivered, so it is no longer left to deliver. {quantity} arrives formatted.",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
   "goodsLineDone": "Delivered in full",
   "@goodsLineDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"

@@ -11,6 +11,8 @@ values (pg_temp.u(1), '00000000-0000-0000-0000-000000000000', 'authenticated', '
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by)
 select pg_temp.u(10 + n), 'Unread ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1) from generate_series(1, 2) n;
 delete from public.maintenance_runs;
+-- the real runs of the scheduler say nothing here: on another day they make every job late
+delete from cron.job_run_details;
 -- messages of [p_provider] for the business [p_business] cannot be read, or can be again: whether that is news
 create function pg_temp.marks(p_business int, p_provider text, p_unread boolean) returns text language plpgsql as $f$
 begin

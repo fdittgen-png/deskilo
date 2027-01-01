@@ -31,6 +31,7 @@ class OrderDeliveryLine {
     required this.ordered,
     required this.delivered,
     required this.left,
+    this.credited,
     this.partial = PartialDelivery.standard,
     this.together = false,
   });
@@ -41,6 +42,10 @@ class OrderDeliveryLine {
     ordered: ExactQuantity.parse(r.string('ordered')),
     delivered: ExactQuantity.parse(r.string('delivered')),
     left: ExactQuantity.parse(r.string('left')),
+    credited: switch (r.stringOrNull('credited')) {
+      final quantity? => ExactQuantity.parse(quantity),
+      null => null,
+    },
     partial: PartialDelivery.fromJson(r),
     together: r.isTrue('together'),
   );
@@ -49,6 +54,9 @@ class OrderDeliveryLine {
   final ExactQuantity ordered;
   final ExactQuantity delivered;
   final ExactQuantity left;
+
+  /// What a credit note took before it left, so it is not in [left]; null from a server that does not say it.
+  final ExactQuantity? credited;
 
   /// Whether a part of the line may leave, and which level says so.
   final PartialDelivery partial;

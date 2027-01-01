@@ -131,6 +131,7 @@ Map<String, Object?> _note(Map<String, String> codes) {
         customerCodes: codes,
       ),
       tracked: const {'mugs': 'Lot L7'},
+      credited: const {},
     ),
     deliveries: [delivery],
     heading: (

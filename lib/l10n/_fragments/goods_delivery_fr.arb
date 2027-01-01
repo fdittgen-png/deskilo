@@ -416,5 +416,6 @@
   "goodsBackAction": "Reprendre des marchandises",
   "goodsBackWhich": "Quelles marchandises reviennent ?",
   "goodsBackNothing": "Tout ce qui a été livré ici est déjà revenu.",
+  "goodsLineCredited": "{quantity} crédités avant leur départ",
   "goodsLineAgain": "{quantity} sont revenus et sont livrés de nouveau"
 }

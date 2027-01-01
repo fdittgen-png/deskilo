@@ -28004,6 +28004,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String goodsLineCredited(String quantity) {
+    return '$quantity crédités avant leur départ';
+  }
+
+  @override
   String get goodsLineDone => 'Entièrement livré';
 
   @override

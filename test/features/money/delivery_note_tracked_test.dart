@@ -48,6 +48,7 @@ Future<String> _printed(Map<String, String> tracked) async {
         customerCodes: const {},
       ),
       tracked: tracked,
+      credited: const {},
     ),
     deliveries: [delivery],
     heading: (

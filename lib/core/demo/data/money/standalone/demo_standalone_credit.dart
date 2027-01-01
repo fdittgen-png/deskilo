@@ -157,7 +157,14 @@ class DemoStandaloneCredit {
       creditOfInvoiceId: invoiceId,
       settledByInvoiceId: null,
     );
-    final hasGoods = _goodsOf(invoiceId, credited).any((g) => !g.quantity.isZero);
+    final goodsLines = _soldLines(invoiceId);
+    final hasGoods = credited.any((line) => switch (line.commercial) {
+      CommercialLineV1(:final creditsLineId) => switch (goodsLines[creditsLineId]) {
+        final sold? => !_outOf(invoiceId, creditsLineId, sold).isZero,
+        null => false,
+      },
+      _ => false,
+    });
     _m.invoices.insert(0, note);
     try {
       return CreditNotePreview(
@@ -185,14 +192,22 @@ class DemoStandaloneCredit {
     if (reason.length > creditNoteReasonMax) throw _b.refused('reason_too_long');
   }
 
+  /// The lines of the invoice that sold an item, by their identity.
+  Map<String, StandaloneLine> _soldLines(String invoiceId) => {
+    for (final d in _b.drafts.values)
+      if (d.invoiceId == invoiceId)
+        for (final l in d.draft.lines)
+          if (l.supply == 'goods' && l.itemId != null && l.lineId != null) l.lineId!: l,
+  };
+
+  /// How much of the line [lineId] is with the customer by the deliveries; all of it where the goods left with the invoice.
+  ExactQuantity _outOf(String invoiceId, String lineId, StandaloneLine line) =>
+      (_b.onDelivery.contains(invoiceId) ? _b.deliveredOf?.call(invoiceId, lineId) : null) ??
+      ExactQuantity.parse(line.quantity);
+
   /// The goods the credited lines sold, in their inventory unit: what goes back into the stock.
   List<DemoCreditedGoods> _goodsOf(String invoiceId, List<InvoiceLine> credited) {
-    final sold = {
-      for (final d in _b.drafts.values)
-        if (d.invoiceId == invoiceId)
-          for (final l in d.draft.lines)
-            if (l.supply == 'goods' && l.itemId != null && l.lineId != null) l.lineId!: l,
-    };
+    final sold = _soldLines(invoiceId);
     ExactQuantity counted(StandaloneLine l, ExactQuantity q) =>
         _b.goods?.inInventoryUnit(l.itemId!, l.unitCode, q) ?? q;
     final back = <DemoCreditedGoods>[];
@@ -201,11 +216,11 @@ class DemoStandaloneCredit {
       final l = sold[c.creditsLineId];
       if (l == null) continue;
       final asked = ExactQuantity.parse(c.quantity.text);
-      final out = _b.onDelivery.contains(invoiceId) ? _b.deliveredOf?.call(invoiceId, c.creditsLineId) : null;
+      final beyond = asked - (ExactQuantity.parse(l.quantity) - _outOf(invoiceId, c.creditsLineId, l));
       back.add((
         lineId: c.lineId,
         itemId: l.itemId!,
-        quantity: counted(l, out != null && out < asked ? out : asked),
+        quantity: counted(l, beyond.isNegative ? ExactQuantity.zero : beyond),
         asked: counted(l, asked),
         invoiced: [
           for (final s in sold.values)
