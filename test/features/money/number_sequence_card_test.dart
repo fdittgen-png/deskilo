@@ -76,7 +76,7 @@ void main() {
   testWidgets('a series that has used nine tenths of its digits says from which number on they are longer', (tester) async {
     const hint = ValueKey('number-sequence-longer-invoice');
     NumberSequence at(int next) => NumberSequence.defaultsFor('invoice').copyWith(stored: true, nextValue: next);
-    for (final (next, said) in [(9000, false), (9001, true), (9999, true), (10000, false)]) {
+    for (final (next, said) in [(8999, false), (9000, true), (9999, true), (10000, false)]) {
       await tester.pumpWidget(const SizedBox());
       await _pumpCard(tester, at(next));
       expect(find.byKey(hint), said ? findsOneWidget : findsNothing, reason: 'next is $next');

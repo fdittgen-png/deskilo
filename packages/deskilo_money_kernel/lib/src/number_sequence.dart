@@ -149,14 +149,14 @@ class NumberSequence {
     NumberReset.monthly => 'monthly',
   };
 
-  /// The first number with one digit more than [digits], said once nine tenths of the numbers with [digits] are used;
-  /// null before that, and once the series is past it.
+  /// The first number with one digit more than [digits], said as soon as the next number is in the last tenth of those with
+  /// [digits] (9000 of 9999, 9 of 9); null before that, and once the series is past it.
   int? get longerFrom {
     var first = 1;
     for (var i = 0; i < digits; i++) {
       first *= 10;
     }
-    return nextValue < first && nextValue * 10 > first * 9 ? first : null;
+    return nextValue < first && nextValue * 10 >= first * 9 ? first : null;
   }
 
   /// What [value] would read, on [at] — mirrors `number_sequence_format`
