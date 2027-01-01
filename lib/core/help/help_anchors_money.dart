@@ -13,6 +13,9 @@ abstract final class MoneyHelpAnchor {
   /// The card sales of the till, and the movement of the bank that pays them.
   static const moneyBankCards = 'user.money.bank.cards';
 
+  /// A payout of a payment service for payments recorded by hand.
+  static const moneyBankPayouts = 'user.money.bank.payouts';
+
   /// The owner's own money, put in or taken out by a movement of the bank.
   static const moneyBankOwn = 'user.money.bank.own';
 

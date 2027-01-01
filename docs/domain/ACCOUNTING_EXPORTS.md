@@ -127,6 +127,12 @@ is brought to nil once a person matches it:
   payment is then booked against `clearing` and not against the cash or the
   bank a second time, whether it was recorded by the drawer or by hand.
 
+A payout of a payment service holds payments that a person recorded before, each
+on `bank` from its own day. Naming them at the movement (table
+`bank_line_recorded_parts`) is no entry of its own: only the fee the service kept
+is booked, as a `bank_cost` on the day of the movement, so `bank` holds what
+arrived. Where a bill for bank charges holds that fee already, nothing is booked.
+
 Every format writes the entries `till_deposit` and `till_cards` by their
 accounts, as any entry of the bank, and names the closing of the day in the text
 (the day itself where no till was closed). DATEV writes the `bank_cost` beside

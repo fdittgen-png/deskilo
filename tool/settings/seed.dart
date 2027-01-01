@@ -1467,6 +1467,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'a_payout_explained',
+    row: (
+      key: 'bank.payout_fee_percent',
+      type: 'int',
+      defaultValue: 10,
+      min: 1,
+      max: 50,
+      unit: 'percent',
+      group: 'billing',
+      scopes: ['platform', 'workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'decided 1 Jan 2027: ten percent, a small payment carries the fixed part of a fee too',
+      note: 'Up to which share of the payments a payout is proposed for them, less the fee the payment service kept.',
+    ),
+  ),
+  (
     since: 'card_takings_paid',
     row: (
       key: 'bank.card_days_unpaid',

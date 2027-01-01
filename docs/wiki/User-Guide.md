@@ -3692,12 +3692,13 @@ Each movement of an imported statement waits until a person says what it is. A s
 13. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
 14. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap the button that names the amount. A credit note paid back in several parts is listed once for each part: every movement pays back one part, and DesKilo shows what is still to pay back.
 15. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
-16. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
+16. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices. When the text of the movement names an open invoice, that invoice comes first; the return is then under **Not an invoice**, **A payment that came back**.
 17. Money in that a supplier pays back: tap the movement. **Money a supplier pays back?** lists what your suppliers still owe from their credit notes, the payer's first, each with its amount: *Refund of Fibre Nord, credit note GS-7*. Tap the one it pays back and the movement is matched, or **Decide otherwise** to go on to the other choices. On a wide window the same credit notes stand beside the movement, above the invoices.
 18. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](https://fdittgen-png.github.io/deskilo/#/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
 19. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
 20. Cash of a till that somebody brought to the bank: tap the movement. **Cash brought from a till?** lists the closings of the tills whose cash has not arrived yet, each with its till, its day and its amount. One that fits is marked **Suggested: the amount and the day fit**; tap it, or another one. Where none stands out, tap **Not an invoice** and **Cash from a till arrived** to see them all. A movement can bring the cash of several closings, and one closing can arrive in several movements. What is left of the movement can only be booked with **Book the rest as income**. Tap the movement again and **Undo the match with the till** to take it back.
 21. What the bank paid for card sales of the till: tap the movement, choose the days it pays and tap **Mark these days as paid**. The whole way, with the bank's charge and a rest still to come, is under [Card sales of the till](#card-sales-of-the-till).
+22. What a payment service such as PayPal paid out for payments you recorded yourself: tap the movement, check the payments it holds, say that the missing part is the fee and tap **Assign these payments**. The whole way is under [A payout of a payment service](#a-payout-of-a-payment-service).
 
 A bank charge, its category already chosen:
 
@@ -3770,6 +3771,32 @@ The bank of your card terminal pays the card sales some days later, several days
 - **Did you book such a payment as "Interest or other income" before?** Then the sale counts twice. Undo that booking first: tap the movement, then the undo symbol beside the entry. After that choose the days here.
 - When the bank has not paid a day after ten days, **Does the period add up?** names it. Your workspace settings can change the number of days, and how far back days are offered.
 - It needs **Issue invoices & match payments**. If two people match the same movement at the same time, it is only paid once.
+
+<!-- anchor: user.money.bank.payouts -->
+### A payout of a payment service
+
+**Audience:** Administrator · Owner
+
+Customers pay by PayPal, by card or with another service, and you record each payment on its day. Days later the service pays several of them out together, less its fee. The payments already count, and here you only say which of them this payout holds. So nothing counts as income twice, and the fee is a cost.
+
+**Steps**
+
+1. Record each payment on the day the customer paid, with its way such as **PayPal**: see [Match a payment received](#match-a-payment-received).
+2. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap the payout. If one choice of payments fits its amount less a small fee, **Payout of payments already recorded** opens by itself with these payments chosen. Otherwise tap **Not an invoice**, then **Payout of payments already recorded**. On a wide window the payments that fit stand beside the movement.
+3. Tick the payments this payout holds. Below them stands what you have chosen and what arrived.
+4. If less arrived, tick **The payment service kept €2.57 as its fee: book it as a cost**.
+5. Tap **Assign these payments**.
+
+**Good to know**
+
+- An example: €78.20 and €60.00 were paid by PayPal, and PayPal pays out €135.63. Choose both payments and the fee of €2.57. The invoices stay paid, your income stays as it was, and the fee stands under **Bank charges**.
+- **The bill of the service is already recorded.** When a paid bill for bank charges could hold this fee, DesKilo asks which is true: book the fee now, or **It is already recorded** with the bill. Named in the bill, the fee is not booked a second time.
+- If more arrived than the payments you chose, choose a further one. DesKilo never books the difference by itself.
+- Payments are proposed up to a fee of 10 percent. **Largest fee when proposing a payout** in the settings of the workspace changes it. You can always choose the payments yourself.
+- Cash is not in the list, nor a payment another movement already brought. For a service connected to DesKilo use **A provider's payout arrived**: its report names the payments.
+- **To take it back**, tap the movement again, give a reason and tap **Take back**. The movement is open again and a fee booked with it is removed; the payments and a bill stay. This is not possible inside a closed period of the books.
+- **Did you book such a payout as "Interest or other income" before?** Then it counts twice. Undo that booking first: tap the movement, then the undo symbol beside the entry. After that choose the payments here.
+- It needs **Issue invoices & match payments**.
 
 <!-- anchor: user.money.bank.own -->
 ### Own money put in or taken out

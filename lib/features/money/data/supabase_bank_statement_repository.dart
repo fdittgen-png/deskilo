@@ -475,6 +475,25 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
       _status('unmatch_bank_line_till_cards_v1', {'p_line_id': lineId, 'p_reason': reason, 'p_request_id': requestId});
 
   @override
+  Future<BankLineStatus?> matchRecordedPayments(
+    String lineId, {
+    required List<String> paymentIds,
+    required String requestId,
+    int? feeCents,
+    String? feeBillId,
+  }) => _status('match_bank_line_recorded_v1', {
+    'p_line_id': lineId,
+    'p_payments': paymentIds,
+    'p_fee_cents': feeCents,
+    'p_fee_purchase_id': feeBillId,
+    'p_request_id': requestId,
+  });
+
+  @override
+  Future<BankLineStatus?> unmatchRecordedPayments(String lineId, {required String reason, required String requestId}) =>
+      _status('unmatch_bank_line_recorded_v1', {'p_line_id': lineId, 'p_reason': reason, 'p_request_id': requestId});
+
+  @override
   Future<PurchaseBankLines> fetchPurchaseLines(String workspaceId, String purchaseId) async =>
       PurchaseBankLines.fromJson(
         await _client.rpc<Object?>(

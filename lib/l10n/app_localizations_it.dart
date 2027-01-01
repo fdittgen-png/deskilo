@@ -5512,6 +5512,73 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bankServicePayoutBody =>
+      'Scelga i pagamenti contenuti in questo accredito. Restano come li ha registrati e nulla viene contato due volte come ricavo.';
+
+  @override
+  String get bankServicePayoutCharge => 'Commissione del servizio di pagamento';
+
+  @override
+  String bankServicePayoutFee(String amount) {
+    return 'Il servizio di pagamento ha trattenuto $amount di commissione: registrarla come costo';
+  }
+
+  @override
+  String bankServicePayoutFeeInBill(String bill, String day, String amount) {
+    return 'È già registrata: $bill, $day, $amount';
+  }
+
+  @override
+  String bankServicePayoutFeeTwice(String amount) {
+    return 'Mancano $amount. È già registrata una fattura pagata di spese bancarie. È questa commissione?';
+  }
+
+  @override
+  String get bankServicePayoutFits =>
+      'Suggerimento: questi pagamenti corrispondono all’importo, meno una commissione';
+
+  @override
+  String bankServicePayoutLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Accredito di $count pagamenti registrati',
+      one: 'Accredito di 1 pagamento registrato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankServicePayoutMatch => 'Assegna questi pagamenti';
+
+  @override
+  String get bankServicePayoutMatched =>
+      'L’accredito è assegnato ai suoi pagamenti.';
+
+  @override
+  String bankServicePayoutOver(String amount) {
+    return 'L’accredito supera questi pagamenti di $amount. Ne scelga un altro, oppure annulli e registri il movimento in altro modo.';
+  }
+
+  @override
+  String get bankServicePayoutReturned => 'Un pagamento tornato indietro';
+
+  @override
+  String get bankServicePayoutTakeBackBill =>
+      'Se lo ritira, il movimento è di nuovo aperto. I pagamenti e la fattura restano come sono. Il ritiro resta registrato.';
+
+  @override
+  String get bankServicePayoutTakeBackBody =>
+      'Se lo ritira, il movimento è di nuovo aperto e la commissione viene tolta. I pagamenti restano registrati. Il ritiro resta registrato.';
+
+  @override
+  String get bankServicePayoutTakenBack =>
+      'Ritirato. Il movimento è di nuovo aperto.';
+
+  @override
+  String get bankServicePayoutTitle => 'Accredito di pagamenti già registrati';
+
+  @override
   String get bankSetAsideAction => 'Metti da parte';
 
   @override
@@ -23315,6 +23382,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get exportSheetNameBankLineEntries => 'Costi e proventi bancari';
 
   @override
+  String get exportSheetNameBankLineRecordedParts =>
+      'Pagamenti registrati e accrediti';
+
+  @override
   String get exportSheetNameBookAccounts => 'Piano dei conti';
 
   @override
@@ -29420,6 +29491,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpTopicOwnMoney => 'Denaro proprio versato o prelevato';
+
+  @override
+  String get helpTopicPayouts => 'Accredito di un servizio di pagamento';
 
   @override
   String get helpTopicReadiness => 'ammissibilità';
@@ -57463,6 +57537,29 @@ class AppLocalizationsIt extends AppLocalizations {
       'Solo una piattaforma francese può portarle le fatture dei suoi fornitori. La scelga come canale e salvi.';
 
   @override
+  String get refusalRecordedPaymentsBill =>
+      'Questa fattura non contiene più la commissione: è cambiata o la usa un altro accredito. Controlli la lista e scelga di nuovo.';
+
+  @override
+  String get refusalRecordedPaymentsChanged =>
+      'Uno di questi pagamenti è cambiato nel frattempo, o lo contiene un altro movimento. Controlli la lista e scelga di nuovo.';
+
+  @override
+  String get refusalRecordedPaymentsDifference =>
+      'L’accredito è inferiore a questi pagamenti. Indichi che la differenza è la commissione, o scelga altri pagamenti.';
+
+  @override
+  String get refusalRecordedPaymentsNone => 'Scelga almeno un pagamento.';
+
+  @override
+  String get refusalRecordedPaymentsNothing =>
+      'Questo movimento non contiene più pagamenti registrati. Forse qualcuno li ha già ritirati.';
+
+  @override
+  String get refusalRecordedPaymentsTooMuch =>
+      'L’accredito supera questi pagamenti. Ne scelga un altro o registri il movimento in altro modo.';
+
+  @override
   String get refusalRequestOfAnother =>
       'Questa richiesta è stata inviata da un’altra persona. Non è stato modificato nulla; la avvii di nuovo Lei.';
 
@@ -62725,6 +62822,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'pos, bancomat, terminale delle carte';
 
   @override
+  String get searchWordsSettingBankPayoutFeePercent =>
+      'accredito, servizio di pagamento, commissione, Stripe, PayPal';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
       'arrivare prima, in anticipo, arrivo';
 
@@ -66922,6 +67023,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quanti giorni prima di un pagamento può essere stata emessa la sua fattura per essere proposta in base al solo importo e al pagatore. Un versamento di un fornitore di pagamenti è proposto quando il giorno previsto dista al massimo altrettanti giorni dal pagamento. Conferma sempre una persona.';
 
   @override
+  String get settingHintBankPayoutFeePercent =>
+      'Un accredito di un servizio di pagamento viene proposto per i pagamenti registrati a mano quando la differenza non supera questa quota. Può sempre scegliere i pagamenti da sé.';
+
+  @override
   String get settingHintBiBatchMaxRequests =>
       'Il numero massimo di cifre che una pagina di report può chiedere in una sola lettura. Una pagina che ne richiede di più viene divisa in più letture; un lotto più grande è rifiutato per intero.';
 
@@ -67808,6 +67913,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelBankMatchWindowDays =>
       'Pagamento senza riferimento: confronto con fatture degli ultimi';
+
+  @override
+  String get settingLabelBankPayoutFeePercent =>
+      'Commissione massima per proporre un accredito';
 
   @override
   String get settingLabelBiBatchMaxRequests => 'Cifre per lettura di report';

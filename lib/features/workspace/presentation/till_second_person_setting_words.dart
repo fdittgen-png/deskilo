@@ -11,6 +11,7 @@ String tillCashSettingLabel(
   String Function(AppLocalizations, String) rest,
 ) => switch (key) {
   'bank.card_days_offered' => l10n.settingLabelBankCardDaysOffered,
+  'bank.payout_fee_percent' => l10n.settingLabelBankPayoutFeePercent,
   'bank.card_days_unpaid' => l10n.settingLabelBankCardDaysUnpaid,
   'counter.paid_out_limit_minor' => l10n.settingLabelCounterPaidOutLimit,
   'counter.refund_second_person' => l10n.settingLabelCounterRefundSecondPerson,
@@ -28,6 +29,7 @@ String? tillCashSettingHint(
   String? Function(AppLocalizations, String) rest,
 ) => switch (key) {
   'bank.card_days_offered' => l10n.settingHintBankCardDaysOffered,
+  'bank.payout_fee_percent' => l10n.settingHintBankPayoutFeePercent,
   'bank.card_days_unpaid' => l10n.settingHintBankCardDaysUnpaid,
   'counter.paid_out_limit_minor' => l10n.settingHintCounterPaidOutLimit,
   'counter.refund_second_person' => l10n.settingHintCounterRefundSecondPerson,

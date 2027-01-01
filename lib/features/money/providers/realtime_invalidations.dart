@@ -192,6 +192,8 @@ final moneyInvalidations = [
   // Cash of a till that arrived at the bank is offered to no other movement.
   InvalidationContribution(const ['till_deposit_matches'], [bankWorkListProvider]),
   InvalidationContribution(const ['till_card_matches'], [bankWorkListProvider]),
+  // So is a payment recorded by hand that a payout holds.
+  InvalidationContribution(const ['bank_line_recorded_parts'], [bankWorkListProvider]),
   // A bill paid from the drawer is owed less, and no longer waits.
   InvalidationContribution(
     const ['till_bill_payments'],

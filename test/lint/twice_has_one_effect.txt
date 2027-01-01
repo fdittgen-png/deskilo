@@ -153,6 +153,7 @@ make_order_deposit_v1 | state | the payment is locked; it is taken into one depo
 mark_payment_failed | job | the message of the provider: the payment is locked and its state or its own number is kept once | -
 mark_payment_reversed | job | the message of the provider: the payment is locked and its state or its own number is kept once | supabase/tests/database/419_payment_reversals.sql
 mark_purchase_order_sent_v1 | request | the first answer is given again from purchase_requests | supabase/tests/database/1442_partner_order_shipment.sql
+match_bank_line_recorded_v1 | request | the first answer is given again from purchase_requests | supabase/tests/database/1582_a_payout_explained.sql
 match_bank_line_supplier_credit_v1 | request | the first answer is given again from purchase_requests | -
 match_bank_line_till_cards_v1 | request | the first answer is given again from purchase_requests | supabase/tests/database/1548_card_takings_paid.sql
 match_bank_line_till_deposit_v1 | request | the first answer is given again from purchase_requests | supabase/tests/database/1497_till_money_matched.sql
@@ -389,6 +390,7 @@ unallocate_bank_line_v1 | request | the request id is unique in purchase_request
 unbook_bank_line_v1 | request | the request id is unique in purchase_requests, through request_finish | -
 unchosen_plans_clear_v1 | state | the business is locked; a change on its way is not asked for again | -
 unmatch_bank_line_in_v1 | request | the request id is unique in bank_line_unlinks, through bank_line_unlink | supabase/tests/database/1378_bank_statement_counts.sql
+unmatch_bank_line_recorded_v1 | request | the first answer is given again from purchase_requests | supabase/tests/database/1582_a_payout_explained.sql
 unmatch_bank_line_supplier_credit_v1 | request | the first answer is given again from purchase_requests | -
 unmatch_bank_line_till_cards_v1 | request | the first answer is given again from purchase_requests | -
 unmatch_bank_line_till_deposit_v1 | request | the first answer is given again from purchase_requests | -

@@ -27,7 +27,7 @@ final _tables =
     'counter_offline_sales counter_till_sessions counter_goods_short counter_grand_totals till_bill_payments '
     'till_card_matches till_deposit_matches payment_intents payment_adjustments payment_adjustment_answers '
     'outgoing_payments provider_payouts provider_settlement_costs bank_statements bank_statement_lines '
-    'bank_line_payments bank_line_receipts bank_line_entries bank_line_customer_payments bank_line_links '
+    'bank_line_payments bank_line_receipts bank_line_recorded_parts bank_line_entries bank_line_customer_payments bank_line_links '
     'bank_line_payment_reversals bank_line_closures bank_line_pairs expense_schedules expense_occurrences '
     'expense_repartitions quota_extensions member_credits member_credit_uses purchase_documents purchase_lines '
     'purchase_obligations purchase_orders purchase_order_lines purchase_order_receipts '

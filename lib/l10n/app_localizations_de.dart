@@ -5528,6 +5528,73 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get bankServicePayoutBody =>
+      'Wählen Sie die Zahlungen, die in dieser Auszahlung stecken. Sie bleiben, wie Sie sie erfasst haben, und nichts wird ein zweites Mal als Ertrag gezählt.';
+
+  @override
+  String get bankServicePayoutCharge => 'Gebühr des Zahlungsdienstes';
+
+  @override
+  String bankServicePayoutFee(String amount) {
+    return 'Der Zahlungsdienst hat $amount als Gebühr behalten: als Kosten buchen';
+  }
+
+  @override
+  String bankServicePayoutFeeInBill(String bill, String day, String amount) {
+    return 'Sie ist schon erfasst: $bill, $day, $amount';
+  }
+
+  @override
+  String bankServicePayoutFeeTwice(String amount) {
+    return 'Es fehlen $amount. Eine bezahlte Rechnung für Bankspesen ist schon erfasst. Ist es diese Gebühr?';
+  }
+
+  @override
+  String get bankServicePayoutFits =>
+      'Vorschlag: Diese Zahlungen passen zum Betrag, abzüglich einer Gebühr';
+
+  @override
+  String bankServicePayoutLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Auszahlung von $count erfassten Zahlungen',
+      one: 'Auszahlung von 1 erfassten Zahlung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankServicePayoutMatch => 'Diese Zahlungen zuordnen';
+
+  @override
+  String get bankServicePayoutMatched =>
+      'Die Auszahlung ist ihren Zahlungen zugeordnet.';
+
+  @override
+  String bankServicePayoutOver(String amount) {
+    return 'Die Auszahlung ist um $amount höher als diese Zahlungen. Wählen Sie eine weitere, oder brechen Sie ab und buchen Sie die Bewegung anders.';
+  }
+
+  @override
+  String get bankServicePayoutReturned => 'Eine zurückgekommene Zahlung';
+
+  @override
+  String get bankServicePayoutTakeBackBill =>
+      'Wenn Sie dies zurücknehmen, ist die Bewegung wieder offen. Die Zahlungen und die Rechnung bleiben, wie sie sind. Das Zurücknehmen bleibt festgehalten.';
+
+  @override
+  String get bankServicePayoutTakeBackBody =>
+      'Wenn Sie dies zurücknehmen, ist die Bewegung wieder offen, und die Gebühr entfällt. Die Zahlungen bleiben erfasst. Das Zurücknehmen bleibt festgehalten.';
+
+  @override
+  String get bankServicePayoutTakenBack =>
+      'Zurückgenommen. Die Bewegung ist wieder offen.';
+
+  @override
+  String get bankServicePayoutTitle => 'Auszahlung bereits erfasster Zahlungen';
+
+  @override
   String get bankSetAsideAction => 'Beiseitelegen';
 
   @override
@@ -23354,6 +23421,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportSheetNameBankLineEntries => 'Bankkosten und -erträge';
 
   @override
+  String get exportSheetNameBankLineRecordedParts =>
+      'Erfasste Zahlungen in Auszahlungen';
+
+  @override
   String get exportSheetNameBookAccounts => 'Kontenrahmen';
 
   @override
@@ -29480,6 +29551,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpTopicOwnMoney => 'Eigenes Geld eingelegt oder entnommen';
+
+  @override
+  String get helpTopicPayouts => 'Auszahlung eines Zahlungsdienstes';
 
   @override
   String get helpTopicReadiness => 'Bereitschaftsprüfung';
@@ -57552,6 +57626,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nur eine französische Plattform kann Ihnen die Rechnungen Ihrer Lieferanten bringen. Wählen Sie sie als Kanal und speichern Sie.';
 
   @override
+  String get refusalRecordedPaymentsBill =>
+      'Diese Rechnung enthält die Gebühr nicht mehr: Sie hat sich geändert, oder eine andere Auszahlung nutzt sie. Prüfen Sie die Liste und wählen Sie neu.';
+
+  @override
+  String get refusalRecordedPaymentsChanged =>
+      'Eine dieser Zahlungen hat sich inzwischen geändert, oder eine andere Bewegung enthält sie. Prüfen Sie die Liste und wählen Sie neu.';
+
+  @override
+  String get refusalRecordedPaymentsDifference =>
+      'Die Auszahlung ist niedriger als diese Zahlungen. Geben Sie an, dass die Differenz die Gebühr ist, oder wählen Sie andere Zahlungen.';
+
+  @override
+  String get refusalRecordedPaymentsNone =>
+      'Wählen Sie mindestens eine Zahlung.';
+
+  @override
+  String get refusalRecordedPaymentsNothing =>
+      'Diese Bewegung enthält keine erfassten Zahlungen mehr. Vielleicht hat sie schon jemand zurückgenommen.';
+
+  @override
+  String get refusalRecordedPaymentsTooMuch =>
+      'Die Auszahlung ist höher als diese Zahlungen. Wählen Sie eine weitere, oder buchen Sie die Bewegung anders.';
+
+  @override
   String get refusalRequestOfAnother =>
       'Diese Anfrage wurde von jemand anderem gesendet. Es wurde nichts geändert; starten Sie sie selbst erneut.';
 
@@ -62821,6 +62919,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'kartenterminal, girocard, ec-karte, terminal';
 
   @override
+  String get searchWordsSettingBankPayoutFeePercent =>
+      'Auszahlung, Zahlungsdienst, Gebühr, Stripe, PayPal';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
       'früher kommen, zu früh, ankommen';
 
@@ -67028,6 +67130,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie viele Tage vor einer Zahlung ihre Rechnung ausgestellt sein darf, um allein nach Betrag und Zahler vorgeschlagen zu werden. Eine Auszahlung eines Anbieters wird vorgeschlagen, wenn ihr erwarteter Tag höchstens so viele Tage von der Zahlung entfernt ist. Bestätigt wird immer von einer Person.';
 
   @override
+  String get settingHintBankPayoutFeePercent =>
+      'Eine Auszahlung eines Zahlungsdienstes wird von Hand erfassten Zahlungen zugeordnet, wenn die Differenz höchstens diesen Anteil ausmacht. Sie können die Zahlungen immer selbst wählen.';
+
+  @override
   String get settingHintBiBatchMaxRequests =>
       'Die höchste Zahl von Kennzahlen, die eine Berichtsseite in einem Abruf anfordern darf. Braucht eine Seite mehr, wird sie auf mehrere Abrufe verteilt; ein größerer Stapel wird ganz abgelehnt.';
 
@@ -67912,6 +68018,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelBankMatchWindowDays =>
       'Zahlung ohne Referenz: Vergleich mit Rechnungen der letzten';
+
+  @override
+  String get settingLabelBankPayoutFeePercent =>
+      'Höchste Gebühr beim Vorschlagen einer Auszahlung';
 
   @override
   String get settingLabelBiBatchMaxRequests => 'Kennzahlen je Berichtsabruf';

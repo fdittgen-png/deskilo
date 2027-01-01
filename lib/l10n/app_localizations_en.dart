@@ -5460,6 +5460,73 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bankServicePayoutBody =>
+      'Choose the payments this payout holds. They stay as you recorded them, and nothing is counted as income a second time.';
+
+  @override
+  String get bankServicePayoutCharge => 'Fee of the payment service';
+
+  @override
+  String bankServicePayoutFee(String amount) {
+    return 'The payment service kept $amount as its fee: book it as a cost';
+  }
+
+  @override
+  String bankServicePayoutFeeInBill(String bill, String day, String amount) {
+    return 'It is already recorded: $bill, $day, $amount';
+  }
+
+  @override
+  String bankServicePayoutFeeTwice(String amount) {
+    return '$amount are missing. A paid bill for bank charges is already recorded. Is it this fee?';
+  }
+
+  @override
+  String get bankServicePayoutFits =>
+      'Suggested: these payments fit the amount, less a fee';
+
+  @override
+  String bankServicePayoutLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Payout of $count recorded payments',
+      one: 'Payout of 1 recorded payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankServicePayoutMatch => 'Assign these payments';
+
+  @override
+  String get bankServicePayoutMatched =>
+      'The payout is assigned to its payments.';
+
+  @override
+  String bankServicePayoutOver(String amount) {
+    return 'The payout is $amount more than these payments. Choose a further one, or cancel and book the movement another way.';
+  }
+
+  @override
+  String get bankServicePayoutReturned => 'A payment that came back';
+
+  @override
+  String get bankServicePayoutTakeBackBill =>
+      'If you take this back, the movement is open again. The payments and the bill stay as they are. The taking back stays on record.';
+
+  @override
+  String get bankServicePayoutTakeBackBody =>
+      'If you take this back, the movement is open again and the fee is removed. The payments stay recorded. The taking back stays on record.';
+
+  @override
+  String get bankServicePayoutTakenBack =>
+      'Taken back. The movement is open again.';
+
+  @override
+  String get bankServicePayoutTitle => 'Payout of payments already recorded';
+
+  @override
   String get bankSetAsideAction => 'Set aside';
 
   @override
@@ -23124,6 +23191,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportSheetNameBankLineEntries => 'Bank costs and income';
 
   @override
+  String get exportSheetNameBankLineRecordedParts =>
+      'Recorded payments in payouts';
+
+  @override
   String get exportSheetNameBookAccounts => 'Chart of accounts';
 
   @override
@@ -29193,6 +29264,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpTopicOwnMoney => 'Own money put in or taken out';
+
+  @override
+  String get helpTopicPayouts => 'A payout of a payment service';
 
   @override
   String get helpTopicReadiness => 'readiness gate';
@@ -57006,6 +57080,29 @@ class AppLocalizationsEn extends AppLocalizations {
       'Only a French platform can bring you your suppliers’ invoices. Choose it as the channel and save.';
 
   @override
+  String get refusalRecordedPaymentsBill =>
+      'This bill no longer holds the fee: it changed, or another payout uses it. Check the list and choose again.';
+
+  @override
+  String get refusalRecordedPaymentsChanged =>
+      'One of these payments changed meanwhile, or another movement holds it. Check the list and choose again.';
+
+  @override
+  String get refusalRecordedPaymentsDifference =>
+      'The payout is less than these payments. Say that the difference is the fee, or choose other payments.';
+
+  @override
+  String get refusalRecordedPaymentsNone => 'Choose at least one payment.';
+
+  @override
+  String get refusalRecordedPaymentsNothing =>
+      'This movement holds no recorded payments any more. Somebody may have taken them back already.';
+
+  @override
+  String get refusalRecordedPaymentsTooMuch =>
+      'The payout is more than these payments. Choose a further one, or book the movement another way.';
+
+  @override
   String get refusalRequestOfAnother =>
       'This request was sent by someone else. Nothing was changed; start it again yourself.';
 
@@ -62214,6 +62311,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'card terminal, card machine, card payments';
 
   @override
+  String get searchWordsSettingBankPayoutFeePercent =>
+      'payout, payment service, fee, Stripe, PayPal';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes => 'arrive early';
 
   @override
@@ -66374,6 +66475,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A provider\'s payout is suggested when its expected day is as many days from the payment. A person always confirms.';
 
   @override
+  String get settingHintBankPayoutFeePercent =>
+      'A payout of a payment service is matched with payments you recorded by hand when the difference is at most this share of them. You can always choose the payments yourself.';
+
+  @override
   String get settingHintBiBatchMaxRequests =>
       'The most figures one report page may ask for in a single read. A page that needs more is split into several reads; a batch over the limit is refused whole.';
 
@@ -67257,6 +67362,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelBankMatchWindowDays =>
       'A payment without a reference may match invoices of the last';
+
+  @override
+  String get settingLabelBankPayoutFeePercent =>
+      'Largest fee when proposing a payout';
 
   @override
   String get settingLabelBiBatchMaxRequests => 'Figures per report read';

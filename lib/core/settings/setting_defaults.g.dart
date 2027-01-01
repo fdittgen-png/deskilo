@@ -34,6 +34,8 @@ abstract final class SettingDefaults {
   static const int bankImportMaxLines = 5000;
   /// `bank.match_window_days`
   static const int bankMatchWindowDays = 60;
+  /// `bank.payout_fee_percent`
+  static const int bankPayoutFeePercent = 10;
   /// `bi.batch_max_requests`
   static const int biBatchMaxRequests = 60;
   /// `bi.batch_time_budget_ms`

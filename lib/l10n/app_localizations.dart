@@ -7808,6 +7808,96 @@ abstract class AppLocalizations {
   /// **'{applied} allocated, {rest} not allocated'**
   String bankReviewTotals(String applied, String rest);
 
+  /// Explains on that page what choosing payments does.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the payments this payout holds. They stay as you recorded them, and nothing is counted as income a second time.'**
+  String get bankServicePayoutBody;
+
+  /// The fee on a movement that holds payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee of the payment service'**
+  String get bankServicePayoutCharge;
+
+  /// A tick or a choice: the missing amount is booked as the fee of the payment service.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment service kept {amount} as its fee: book it as a cost'**
+  String bankServicePayoutFee(String amount);
+
+  /// A choice: the fee is in this bill already. bill is the supplier and the number, day the date of the bill, amount what is left of it.
+  ///
+  /// In en, this message translates to:
+  /// **'It is already recorded: {bill}, {day}, {amount}'**
+  String bankServicePayoutFeeInBill(String bill, String day, String amount);
+
+  /// Above two or more choices, where a bill for bank charges was already entered that may be the same fee.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} are missing. A paid bill for bank charges is already recorded. Is it this fee?'**
+  String bankServicePayoutFeeTwice(String amount);
+
+  /// Above the payments that are chosen already because they explain the movement together with a small fee.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested: these payments fit the amount, less a fee'**
+  String get bankServicePayoutFits;
+
+  /// The status of a movement explained this way, and what is suggested for one.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Payout of 1 recorded payment} other{Payout of {count} recorded payments}}'**
+  String bankServicePayoutLine(int count);
+
+  /// Button that explains the movement with the chosen payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign these payments'**
+  String get bankServicePayoutMatch;
+
+  /// Said once the movement is explained.
+  ///
+  /// In en, this message translates to:
+  /// **'The payout is assigned to its payments.'**
+  String get bankServicePayoutMatched;
+
+  /// Below the sum: the movement brought more than the chosen payments.
+  ///
+  /// In en, this message translates to:
+  /// **'The payout is {amount} more than these payments. Choose a further one, or cancel and book the movement another way.'**
+  String bankServicePayoutOver(String amount);
+
+  /// Button among the other ends of money in: it brought back an earlier payment out.
+  ///
+  /// In en, this message translates to:
+  /// **'A payment that came back'**
+  String get bankServicePayoutReturned;
+
+  /// Explains what taking back does, where the fee stands in a bill.
+  ///
+  /// In en, this message translates to:
+  /// **'If you take this back, the movement is open again. The payments and the bill stay as they are. The taking back stays on record.'**
+  String get bankServicePayoutTakeBackBill;
+
+  /// Explains what taking back does, where the fee was booked with the payout.
+  ///
+  /// In en, this message translates to:
+  /// **'If you take this back, the movement is open again and the fee is removed. The payments stay recorded. The taking back stays on record.'**
+  String get bankServicePayoutTakeBackBody;
+
+  /// Said once it was taken back.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back. The movement is open again.'**
+  String get bankServicePayoutTakenBack;
+
+  /// Title of the page that asks which payments, recorded by hand, a payment service paid out with a bank movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout of payments already recorded'**
+  String get bankServicePayoutTitle;
+
   /// #5136 4b Match task and money-out dialog: the button that sets a movement aside (it needs no match).
   ///
   /// In en, this message translates to:
@@ -34631,6 +34721,12 @@ abstract class AppLocalizations {
   /// **'Bank costs and income'**
   String get exportSheetNameBankLineEntries;
 
+  /// exportSheetName: the label for case 'bank_line_recorded_parts'.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded payments in payouts'**
+  String get exportSheetNameBankLineRecordedParts;
+
   /// #3485 exportSheetName: the label for case 'book_accounts'.
   ///
   /// In en, this message translates to:
@@ -43958,6 +44054,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Own money put in or taken out'**
   String get helpTopicOwnMoney;
+
+  /// Topic of the help symbol on the page of a payout: the heading of its guide section
+  ///
+  /// In en, this message translates to:
+  /// **'A payout of a payment service'**
+  String get helpTopicPayouts;
 
   /// Shown as the topic of a help symbol in e invoice sheet (money).
   ///
@@ -85792,6 +85894,42 @@ abstract class AppLocalizations {
   /// **'Only a French platform can bring you your suppliers’ invoices. Choose it as the channel and save.'**
   String get refusalReceivingProvider;
 
+  /// Refusal: the chosen bill cannot hold the fee any more.
+  ///
+  /// In en, this message translates to:
+  /// **'This bill no longer holds the fee: it changed, or another payout uses it. Check the list and choose again.'**
+  String get refusalRecordedPaymentsBill;
+
+  /// Refusal: a chosen payment is no longer free.
+  ///
+  /// In en, this message translates to:
+  /// **'One of these payments changed meanwhile, or another movement holds it. Check the list and choose again.'**
+  String get refusalRecordedPaymentsChanged;
+
+  /// Refusal: the movement brought less and nobody said that it is the fee.
+  ///
+  /// In en, this message translates to:
+  /// **'The payout is less than these payments. Say that the difference is the fee, or choose other payments.'**
+  String get refusalRecordedPaymentsDifference;
+
+  /// Refusal: no payment was chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one payment.'**
+  String get refusalRecordedPaymentsNone;
+
+  /// Refusal of a taking back: the movement holds no payment any more.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement holds no recorded payments any more. Somebody may have taken them back already.'**
+  String get refusalRecordedPaymentsNothing;
+
+  /// Refusal: the movement brought more than the chosen payments.
+  ///
+  /// In en, this message translates to:
+  /// **'The payout is more than these payments. Choose a further one, or book the movement another way.'**
+  String get refusalRecordedPaymentsTooMuch;
+
   /// #4456 DKG31: a request id sent again by a person other than the one who sent it first; nothing happened
   ///
   /// In en, this message translates to:
@@ -93596,6 +93734,12 @@ abstract class AppLocalizations {
   /// **'card terminal, card machine, card payments'**
   String get searchWordsSettingBankCardDaysUnpaid;
 
+  /// Other words people type to find that setting, separated by commas.
+  ///
+  /// In en, this message translates to:
+  /// **'payout, payment service, fee, Stripe, PayPal'**
+  String get searchWordsSettingBankPayoutFeePercent;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Check-in opens before the start"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -99937,6 +100081,12 @@ abstract class AppLocalizations {
   /// **'How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A provider\'s payout is suggested when its expected day is as many days from the payment. A person always confirms.'**
   String get settingHintBankMatchWindowDays;
 
+  /// Explains that setting.
+  ///
+  /// In en, this message translates to:
+  /// **'A payout of a payment service is matched with payments you recorded by hand when the difference is at most this share of them. You can always choose the payments yourself.'**
+  String get settingHintBankPayoutFeePercent;
+
   /// #2578 BI settings
   ///
   /// In en, this message translates to:
@@ -101280,6 +101430,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A payment without a reference may match invoices of the last'**
   String get settingLabelBankMatchWindowDays;
+
+  /// Name of the setting: up to which share of the payments a payout is proposed for them.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest fee when proposing a payout'**
+  String get settingLabelBankPayoutFeePercent;
 
   /// #2578 BI settings
   ///

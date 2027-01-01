@@ -9,6 +9,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/bank/bank_recorded_for_from_json.dart';
+import '../domain/bank/recorded_payments_refusal_from_json.dart';
 import '../domain/bank/supplier_refund_refusal_from_json.dart';
 import '../domain/bank/till_cards_refusal_from_json.dart';
 import '../domain/bank/till_deposit_refusal_from_json.dart';
@@ -24,6 +25,7 @@ void registerMoneyRefusals() {
   FeatureRefusals.register(_creditTakeBackWords);
   FeatureRefusals.register(_tillDepositWords);
   FeatureRefusals.register(_tillCardsWords);
+  FeatureRefusals.register(_recordedPaymentsWords);
   FeatureRefusals.register(_bookPeriodWords);
   FeatureRefusals.register(_moneyWords, filmed: _filmedMoneyWords);
   FeatureRefusals.register(_receivingWords);
@@ -88,6 +90,22 @@ String? _tillCardsWords(AppLocalizations l10n, String code, String? details) => 
     TillCardsRefusal.supplierRefund => l10n.refusalTillCardsSupplierRefund,
     TillCardsRefusal.nothingToTakeBack => l10n.refusalTillCardsNothing,
     TillCardsRefusal.closedPeriod => l10n.refusalTillCardsClosedPeriod,
+    null => null,
+  },
+  _ => null,
+};
+
+/// What stopped a payout from being explained with payments recorded by hand, or taken back; null for every other refusal of
+/// the same codes.
+String? _recordedPaymentsWords(AppLocalizations l10n, String code, String? details) => switch (code) {
+  DkCode.dkb01 || DkCode.dkb02 || DkCode.dkb06 || DkCode.dkb08 => switch (recordedPaymentsRefusalFromJson(details)) {
+    RecordedPaymentsRefusal.changed => l10n.refusalRecordedPaymentsChanged,
+    RecordedPaymentsRefusal.tooMuch => l10n.refusalRecordedPaymentsTooMuch,
+    RecordedPaymentsRefusal.difference => l10n.refusalRecordedPaymentsDifference,
+    RecordedPaymentsRefusal.noPayments => l10n.refusalRecordedPaymentsNone,
+    RecordedPaymentsRefusal.billChanged => l10n.refusalRecordedPaymentsBill,
+    RecordedPaymentsRefusal.nothingToTakeBack => l10n.refusalRecordedPaymentsNothing,
+    RecordedPaymentsRefusal.closedPeriod => l10n.refusalTillCardsClosedPeriod,
     null => null,
   },
   _ => null,

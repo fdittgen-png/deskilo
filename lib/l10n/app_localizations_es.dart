@@ -5504,6 +5504,72 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bankServicePayoutBody =>
+      'Elija los pagos que contiene este abono. Quedan como los registró y nada se cuenta dos veces como ingreso.';
+
+  @override
+  String get bankServicePayoutCharge => 'Comisión del servicio de pago';
+
+  @override
+  String bankServicePayoutFee(String amount) {
+    return 'El servicio de pago se quedó $amount como comisión: registrarla como gasto';
+  }
+
+  @override
+  String bankServicePayoutFeeInBill(String bill, String day, String amount) {
+    return 'Ya está registrada: $bill, $day, $amount';
+  }
+
+  @override
+  String bankServicePayoutFeeTwice(String amount) {
+    return 'Faltan $amount. Ya hay registrada una factura pagada de comisiones bancarias. ¿Es esta comisión?';
+  }
+
+  @override
+  String get bankServicePayoutFits =>
+      'Sugerencia: estos pagos coinciden con el importe, menos una comisión';
+
+  @override
+  String bankServicePayoutLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Abono de $count pagos registrados',
+      one: 'Abono de 1 pago registrado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankServicePayoutMatch => 'Asignar estos pagos';
+
+  @override
+  String get bankServicePayoutMatched => 'El abono está asignado a sus pagos.';
+
+  @override
+  String bankServicePayoutOver(String amount) {
+    return 'El abono supera estos pagos en $amount. Elija otro, o cancele y registre el movimiento de otra manera.';
+  }
+
+  @override
+  String get bankServicePayoutReturned => 'Un pago devuelto';
+
+  @override
+  String get bankServicePayoutTakeBackBill =>
+      'Si lo retira, el movimiento vuelve a estar abierto. Los pagos y la factura quedan como están. La retirada queda registrada.';
+
+  @override
+  String get bankServicePayoutTakeBackBody =>
+      'Si lo retira, el movimiento vuelve a estar abierto y se quita la comisión. Los pagos siguen registrados. La retirada queda registrada.';
+
+  @override
+  String get bankServicePayoutTakenBack =>
+      'Retirado. El movimiento vuelve a estar abierto.';
+
+  @override
+  String get bankServicePayoutTitle => 'Abono de pagos ya registrados';
+
+  @override
   String get bankSetAsideAction => 'Apartar';
 
   @override
@@ -23268,6 +23334,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportSheetNameBankLineEntries => 'Gastos e ingresos bancarios';
 
   @override
+  String get exportSheetNameBankLineRecordedParts =>
+      'Pagos registrados en abonos';
+
+  @override
   String get exportSheetNameBookAccounts => 'Plan de cuentas';
 
   @override
@@ -29376,6 +29446,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpTopicOwnMoney => 'Dinero propio aportado o retirado';
+
+  @override
+  String get helpTopicPayouts => 'Abono de un servicio de pago';
 
   @override
   String get helpTopicReadiness => 'admisibilidad';
@@ -57373,6 +57446,29 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solo una plataforma francesa puede traerle las facturas de sus proveedores. Elíjala como canal y guarde.';
 
   @override
+  String get refusalRecordedPaymentsBill =>
+      'Esta factura ya no contiene la comisión: ha cambiado o la usa otro abono. Revise la lista y elija de nuevo.';
+
+  @override
+  String get refusalRecordedPaymentsChanged =>
+      'Uno de estos pagos ha cambiado entretanto, o lo contiene otro movimiento. Revise la lista y elija de nuevo.';
+
+  @override
+  String get refusalRecordedPaymentsDifference =>
+      'El abono es menor que estos pagos. Indique que la diferencia es la comisión, o elija otros pagos.';
+
+  @override
+  String get refusalRecordedPaymentsNone => 'Elija al menos un pago.';
+
+  @override
+  String get refusalRecordedPaymentsNothing =>
+      'Este movimiento ya no contiene pagos registrados. Quizá alguien ya los retiró.';
+
+  @override
+  String get refusalRecordedPaymentsTooMuch =>
+      'El abono supera estos pagos. Elija otro o registre el movimiento de otra manera.';
+
+  @override
   String get refusalRequestOfAnother =>
       'Esta solicitud la envió otra persona. No se ha cambiado nada; iníciela de nuevo usted.';
 
@@ -62621,6 +62717,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'datáfono, tpv, terminal de tarjetas';
 
   @override
+  String get searchWordsSettingBankPayoutFeePercent =>
+      'abono, servicio de pago, comisión, Stripe, PayPal';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
       'llegar antes, llegar temprano';
 
@@ -66813,6 +66913,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuántos días antes de un pago puede haberse emitido su factura para proponerla solo por el importe y el pagador. Una liquidación de un proveedor se propone cuando su día previsto dista como mucho esos días del pago. Siempre confirma una persona.';
 
   @override
+  String get settingHintBankPayoutFeePercent =>
+      'Un abono de un servicio de pago se propone para los pagos registrados a mano cuando la diferencia no supera esta parte. Siempre puede elegir los pagos usted mismo.';
+
+  @override
   String get settingHintBiBatchMaxRequests =>
       'El mayor número de cifras que una página de informe puede pedir en una sola lectura. Una página que necesita más se divide en varias lecturas; un lote mayor se rechaza entero.';
 
@@ -67702,6 +67806,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelBankMatchWindowDays =>
       'Un pago sin referencia se compara con facturas de los últimos';
+
+  @override
+  String get settingLabelBankPayoutFeePercent =>
+      'Comisión máxima para proponer un abono';
 
   @override
   String get settingLabelBiBatchMaxRequests => 'Cifras por lectura de informe';

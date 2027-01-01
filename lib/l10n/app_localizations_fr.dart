@@ -5528,6 +5528,74 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get bankServicePayoutBody =>
+      'Choisissez les paiements contenus dans ce versement. Ils restent tels que vous les avez enregistrés, et rien n’est compté deux fois comme produit.';
+
+  @override
+  String get bankServicePayoutCharge => 'Frais du service de paiement';
+
+  @override
+  String bankServicePayoutFee(String amount) {
+    return 'Le service de paiement a retenu $amount de frais : les comptabiliser en dépense';
+  }
+
+  @override
+  String bankServicePayoutFeeInBill(String bill, String day, String amount) {
+    return 'Ils sont déjà enregistrés : $bill, $day, $amount';
+  }
+
+  @override
+  String bankServicePayoutFeeTwice(String amount) {
+    return 'Il manque $amount. Une facture de frais bancaires payée est déjà enregistrée. S’agit-il de ces frais ?';
+  }
+
+  @override
+  String get bankServicePayoutFits =>
+      'Suggestion : ces paiements correspondent au montant, moins des frais';
+
+  @override
+  String bankServicePayoutLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Versement de $count paiements enregistrés',
+      one: 'Versement de $count paiement enregistré',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankServicePayoutMatch => 'Affecter ces paiements';
+
+  @override
+  String get bankServicePayoutMatched =>
+      'Le versement est affecté à ses paiements.';
+
+  @override
+  String bankServicePayoutOver(String amount) {
+    return 'Le versement dépasse ces paiements de $amount. Choisissez-en un autre, ou annulez et comptabilisez le mouvement autrement.';
+  }
+
+  @override
+  String get bankServicePayoutReturned => 'Un paiement revenu';
+
+  @override
+  String get bankServicePayoutTakeBackBill =>
+      'Si vous annulez, le mouvement est de nouveau ouvert. Les paiements et la facture restent tels quels. L’annulation reste enregistrée.';
+
+  @override
+  String get bankServicePayoutTakeBackBody =>
+      'Si vous annulez, le mouvement est de nouveau ouvert et les frais sont retirés. Les paiements restent enregistrés. L’annulation reste enregistrée.';
+
+  @override
+  String get bankServicePayoutTakenBack =>
+      'Annulé. Le mouvement est de nouveau ouvert.';
+
+  @override
+  String get bankServicePayoutTitle =>
+      'Versement de paiements déjà enregistrés';
+
+  @override
   String get bankSetAsideAction => 'Mettre de côté';
 
   @override
@@ -23389,6 +23457,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportSheetNameBankLineEntries => 'Frais et produits bancaires';
 
   @override
+  String get exportSheetNameBankLineRecordedParts =>
+      'Paiements saisis et versements';
+
+  @override
   String get exportSheetNameBookAccounts => 'Plan comptable';
 
   @override
@@ -29519,6 +29591,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpTopicOwnMoney => 'Apport ou prélèvement personnel';
+
+  @override
+  String get helpTopicPayouts => 'Versement d’un service de paiement';
 
   @override
   String get helpTopicReadiness => 'recevabilité';
@@ -57636,6 +57711,29 @@ class AppLocalizationsFr extends AppLocalizations {
       'Seule une plateforme française peut vous apporter les factures de vos fournisseurs. Choisissez-la comme canal et enregistrez.';
 
   @override
+  String get refusalRecordedPaymentsBill =>
+      'Cette facture ne contient plus ces frais : elle a changé, ou un autre versement l’utilise. Vérifiez la liste et choisissez de nouveau.';
+
+  @override
+  String get refusalRecordedPaymentsChanged =>
+      'L’un de ces paiements a changé entre-temps, ou un autre mouvement le contient. Vérifiez la liste et choisissez de nouveau.';
+
+  @override
+  String get refusalRecordedPaymentsDifference =>
+      'Le versement est inférieur à ces paiements. Indiquez que la différence correspond aux frais, ou choisissez d’autres paiements.';
+
+  @override
+  String get refusalRecordedPaymentsNone => 'Choisissez au moins un paiement.';
+
+  @override
+  String get refusalRecordedPaymentsNothing =>
+      'Ce mouvement ne contient plus de paiements enregistrés. Quelqu’un les a peut-être déjà annulés.';
+
+  @override
+  String get refusalRecordedPaymentsTooMuch =>
+      'Le versement dépasse ces paiements. Choisissez-en un autre, ou comptabilisez le mouvement autrement.';
+
+  @override
   String get refusalRequestOfAnother =>
       'Cette demande a été envoyée par quelqu’un d’autre. Rien n’a été modifié ; recommencez-la vous-même.';
 
@@ -62910,6 +63008,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'terminal de paiement, tpe, carte bancaire';
 
   @override
+  String get searchWordsSettingBankPayoutFeePercent =>
+      'versement, service de paiement, frais, Stripe, PayPal';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
       'arriver en avance, arrivée, trop tôt';
 
@@ -67129,6 +67231,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d\'après le seul montant et le payeur. Un versement d\'un prestataire est proposé quand son jour prévu est à autant de jours du paiement. Une personne confirme toujours.';
 
   @override
+  String get settingHintBankPayoutFeePercent =>
+      'Un versement d’un service de paiement est rapproché des paiements saisis à la main quand la différence ne dépasse pas cette part. Vous pouvez toujours choisir les paiements vous-même.';
+
+  @override
   String get settingHintBiBatchMaxRequests =>
       'Le plus grand nombre de chiffres qu\'une page de rapport peut demander en une seule lecture. Une page qui en demande plus est scindée en plusieurs lectures ; un lot au-delà est refusé en entier.';
 
@@ -68016,6 +68122,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelBankMatchWindowDays =>
       'Un paiement sans référence est comparé aux factures des derniers';
+
+  @override
+  String get settingLabelBankPayoutFeePercent =>
+      'Frais maximaux pour proposer un versement';
 
   @override
   String get settingLabelBiBatchMaxRequests =>

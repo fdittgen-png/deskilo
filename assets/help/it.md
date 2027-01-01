@@ -3534,12 +3534,13 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 13. Un incasso che un cliente ha già dichiarato e che avete accettato: toccate il movimento. In **Pagamenti dichiarati dal cliente** il pagamento dello stesso importo compare per primo, con il giorno in cui dice di aver pagato e quante fatture ha saldato; se è l'unico, è già scelto. Toccate **Confermi**.
 14. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate il pulsante che indica l'importo. Una nota di credito rimborsata in più parti compare una volta per ogni parte: ogni movimento rimborsa una parte, e DesKilo mostra quanto resta da rimborsare.
 15. Un giroconto tra i vostri conti: toccate il movimento che ha lasciato un conto. **Un giroconto tra i Suoi conti?** propone i movimenti degli altri conti dello stesso importo entro i giorni della finestra di abbinamento, prima i bonifici della banca, il primo scelto. Toccate **Abbinarli**, oppure **Decidere diversamente** per passare alle altre scelte.
-16. Denaro tornato: toccate il movimento in entrata. **Un pagamento tornato?** propone i pagamenti usciti dallo stesso conto dello stesso importo, il giorno più vicino per primo, e viene per primo quando l'etichetta della banca indica un addebito diretto respinto. Compilate **Perché è tornato** e toccate **Conferma il ritorno**, oppure **Decidere diversamente** per passare alle altre scelte.
+16. Denaro tornato: toccate il movimento in entrata. **Un pagamento tornato?** propone i pagamenti usciti dallo stesso conto dello stesso importo, il giorno più vicino per primo, e viene per primo quando l'etichetta della banca indica un addebito diretto respinto. Compilate **Perché è tornato** e toccate **Conferma il ritorno**, oppure **Decidere diversamente** per passare alle altre scelte. Quando il testo del movimento nomina una fattura aperta, quella fattura viene prima; il ritorno sta allora sotto **Non è una fattura**, **Un pagamento tornato indietro**.
 17. Denaro in entrata che un fornitore Le restituisce: tocchi il movimento. **Un fornitore Le restituisce denaro?** elenca quanto i Suoi fornitori devono ancora per le loro note di credito, prima quelle di chi paga, ognuna con il suo importo: *Rimborso di Fibre Nord, nota di credito GS-7*. Tocchi quella rimborsata e il movimento è abbinato, oppure **Decidere diversamente** per passare alle altre scelte. In una finestra larga le stesse note di credito stanno accanto al movimento, sopra le fatture.
 18. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](app:/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
 19. Denaro in uscita per una fattura corretta e pagata: la registri dal movimento con **Registrare la fattura del fornitore**, oppure apra il movimento da cui è stata registrata, poi tocchi **La fattura è corretta e pagata · 793,43 €**. La fattura è approvata e il movimento le è abbinato. Il pulsante c'è quando Lei può approvare quella fattura e la fattura ha la sua data, la valuta del movimento ed esattamente l'importo che ne resta. Altrimenti DesKilo dice perché, per esempio *La fattura è più alta di 10,00 €.* o *In attesa di: Marc, per approvare la fattura*. Se qualcuno modifica la fattura nel frattempo, nulla è approvato e Lei vede la fattura com'è ora.
 20. Contante di una cassa che qualcuno ha portato in banca: tocchi il movimento. **Contanti di una cassa?** elenca le chiusure delle casse il cui contante non è ancora arrivato, ognuna con la cassa, il giorno e l'importo. Quella che corrisponde riporta **Suggerimento: importo e giorno corrispondono**; la tocchi, oppure ne tocchi un'altra. Se nessuna spicca, tocchi **Non è una fattura** e **Sono arrivati contanti da una cassa** per vederle tutte. Un movimento può portare il contante di più chiusure, e una chiusura può arrivare in più movimenti. Ciò che resta del movimento si può registrare solo con **Registra il resto come ricavo**. Tocchi di nuovo il movimento e **Annulla l'abbinamento con la cassa** per tornare indietro.
 21. Ciò che la banca ha pagato per le vendite con carta della cassa: tocchi il movimento, scelga i giorni che paga e tocchi **Segna questi giorni come pagati**. Tutto il percorso, con la commissione della banca e un resto ancora in arrivo, è in [Vendite con carta della cassa](help:user.money.bank.cards).
+22. Ciò che un servizio di pagamento come PayPal ha accreditato per pagamenti registrati da Lei: tocchi il movimento, controlli i pagamenti che contiene, indichi che la parte mancante è la commissione e tocchi **Assegna questi pagamenti**. Tutto il percorso è in [Accredito di un servizio di pagamento](help:user.money.bank.payouts).
 
 Una commissione bancaria, con la categoria già scelta:
 
@@ -3611,6 +3612,31 @@ La banca del Suo terminale paga le vendite con carta qualche giorno dopo, spesso
 - **Ha registrato prima un pagamento simile come «Interessi o altro ricavo»?** Allora la vendita conta due volte. Annulli prima quella registrazione: tocchi il movimento, poi il simbolo di annullamento accanto alla registrazione. Poi scelga qui i giorni.
 - Quando la banca non ha pagato un giorno dopo dieci giorni, **Il periodo quadra?** lo segnala. Nelle impostazioni dello spazio si possono cambiare questo numero di giorni e fino a quando indietro vengono proposti.
 - Serve il permesso **Emettere fatture e riconciliare pagamenti**. Se due persone assegnano lo stesso movimento nello stesso momento, viene pagato una volta sola.
+
+### Accredito di un servizio di pagamento
+
+**Destinatari:** Amministratore · Proprietario
+
+I clienti pagano con PayPal, con carta o con un altro servizio, e Lei registra ogni pagamento nel suo giorno. Giorni dopo il servizio ne accredita diversi insieme, meno la sua commissione. I pagamenti contano già, e qui indica solo quali contiene questo accredito. Così nulla conta due volte come ricavo, e la commissione è un costo.
+
+**Passaggi**
+
+1. Registri ogni pagamento il giorno in cui il cliente ha pagato, con il suo metodo, per esempio **PayPal**: vedi [Abbinare un pagamento ricevuto](help:user.invoicing.payments).
+2. Apra [Estratti conto](app:/money/bank) e tocchi l'accredito. Se una sola scelta di pagamenti corrisponde al suo importo meno una piccola commissione, **Accredito di pagamenti già registrati** si apre da solo con questi pagamenti scelti. Altrimenti tocchi **Non è una fattura** e poi **Accredito di pagamenti già registrati**. In una finestra larga i pagamenti che corrispondono stanno accanto al movimento.
+3. Spunti i pagamenti che questo accredito contiene. Sotto si legge che cosa ha scelto e che cosa è arrivato.
+4. Se è arrivato meno, spunti **Il servizio di pagamento ha trattenuto 2,57 € di commissione: registrarla come costo**.
+5. Tocchi **Assegna questi pagamenti**.
+
+**Da sapere**
+
+- Un esempio: 78,20 € e 60,00 € sono stati pagati con PayPal, e PayPal accredita 135,63 €. Scelga i due pagamenti e la commissione di 2,57 €. Le fatture restano pagate, i Suoi ricavi restano com'erano e la commissione sta sotto **Spese bancarie**.
+- **La fattura del servizio è già registrata.** Quando una fattura pagata di spese bancarie può contenere questa commissione, DesKilo chiede che cosa è vero: registrarla ora, oppure **È già registrata** con la fattura. Indicata nella fattura, la commissione non viene registrata una seconda volta.
+- Se è arrivato più dei pagamenti scelti, ne scelga un altro. DesKilo non registra mai la differenza da solo.
+- I pagamenti vengono proposti fino a una commissione del 10 per cento. **Commissione massima per proporre un accredito**, nelle impostazioni dello spazio, lo cambia. Può sempre scegliere i pagamenti di persona.
+- I contanti non stanno nell'elenco, né un pagamento già portato da un altro movimento. Per un servizio collegato a DesKilo usi **È arrivato un versamento di un fornitore di pagamenti**: il suo rapporto nomina i pagamenti.
+- **Per tornare indietro**, tocchi di nuovo il movimento, indichi un motivo e tocchi **Ritira**. Il movimento è di nuovo aperto e la commissione registrata con esso viene tolta; i pagamenti e una fattura restano. Non è possibile in un periodo chiuso della contabilità.
+- **Ha registrato prima un accredito simile come «Interessi o altro ricavo»?** Allora conta due volte. Annulli prima quella registrazione: tocchi il movimento, poi il simbolo di annullamento accanto alla registrazione. Poi scelga qui i pagamenti.
+- Serve il permesso **Emettere fatture e riconciliare pagamenti**.
 
 ### Denaro proprio versato o prelevato
 

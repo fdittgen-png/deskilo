@@ -7324,6 +7324,97 @@
       }
     }
   },
+  "bankServicePayoutBody": "Choose the payments this payout holds. They stay as you recorded them, and nothing is counted as income a second time.",
+  "@bankServicePayoutBody": {
+    "description": "Explains on that page what choosing payments does."
+  },
+  "bankServicePayoutCharge": "Fee of the payment service",
+  "@bankServicePayoutCharge": {
+    "description": "The fee on a movement that holds payments."
+  },
+  "bankServicePayoutFee": "The payment service kept {amount} as its fee: book it as a cost",
+  "@bankServicePayoutFee": {
+    "description": "A tick or a choice: the missing amount is booked as the fee of the payment service.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankServicePayoutFeeInBill": "It is already recorded: {bill}, {day}, {amount}",
+  "@bankServicePayoutFeeInBill": {
+    "description": "A choice: the fee is in this bill already. bill is the supplier and the number, day the date of the bill, amount what is left of it.",
+    "placeholders": {
+      "bill": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankServicePayoutFeeTwice": "{amount} are missing. A paid bill for bank charges is already recorded. Is it this fee?",
+  "@bankServicePayoutFeeTwice": {
+    "description": "Above two or more choices, where a bill for bank charges was already entered that may be the same fee.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankServicePayoutFits": "Suggested: these payments fit the amount, less a fee",
+  "@bankServicePayoutFits": {
+    "description": "Above the payments that are chosen already because they explain the movement together with a small fee."
+  },
+  "bankServicePayoutLine": "{count, plural, one{Payout of 1 recorded payment} other{Payout of {count} recorded payments}}",
+  "@bankServicePayoutLine": {
+    "description": "The status of a movement explained this way, and what is suggested for one.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankServicePayoutMatch": "Assign these payments",
+  "@bankServicePayoutMatch": {
+    "description": "Button that explains the movement with the chosen payments."
+  },
+  "bankServicePayoutMatched": "The payout is assigned to its payments.",
+  "@bankServicePayoutMatched": {
+    "description": "Said once the movement is explained."
+  },
+  "bankServicePayoutOver": "The payout is {amount} more than these payments. Choose a further one, or cancel and book the movement another way.",
+  "@bankServicePayoutOver": {
+    "description": "Below the sum: the movement brought more than the chosen payments.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankServicePayoutReturned": "A payment that came back",
+  "@bankServicePayoutReturned": {
+    "description": "Button among the other ends of money in: it brought back an earlier payment out."
+  },
+  "bankServicePayoutTakeBackBill": "If you take this back, the movement is open again. The payments and the bill stay as they are. The taking back stays on record.",
+  "@bankServicePayoutTakeBackBill": {
+    "description": "Explains what taking back does, where the fee stands in a bill."
+  },
+  "bankServicePayoutTakeBackBody": "If you take this back, the movement is open again and the fee is removed. The payments stay recorded. The taking back stays on record.",
+  "@bankServicePayoutTakeBackBody": {
+    "description": "Explains what taking back does, where the fee was booked with the payout."
+  },
+  "bankServicePayoutTakenBack": "Taken back. The movement is open again.",
+  "@bankServicePayoutTakenBack": {
+    "description": "Said once it was taken back."
+  },
+  "bankServicePayoutTitle": "Payout of payments already recorded",
+  "@bankServicePayoutTitle": {
+    "description": "Title of the page that asks which payments, recorded by hand, a payment service paid out with a bank movement."
+  },
   "bankSetAsideAction": "Set aside",
   "@bankSetAsideAction": {
     "description": "#5136 4b Match task and money-out dialog: the button that sets a movement aside (it needs no match)."
@@ -31213,6 +31304,10 @@
   "@exportSheetNameBankLineEntries": {
     "description": "exportSheetName: the label for case 'bank_line_entries'."
   },
+  "exportSheetNameBankLineRecordedParts": "Recorded payments in payouts",
+  "@exportSheetNameBankLineRecordedParts": {
+    "description": "exportSheetName: the label for case 'bank_line_recorded_parts'."
+  },
   "exportSheetNameBookAccounts": "Chart of accounts",
   "@exportSheetNameBookAccounts": {
     "description": "#3485 exportSheetName: the label for case 'book_accounts'."
@@ -38957,6 +39052,10 @@
   "helpTopicOwnMoney": "Own money put in or taken out",
   "@helpTopicOwnMoney": {
     "description": "Help topic: the page that books a movement of the bank as money the owner put into the business or took out of it."
+  },
+  "helpTopicPayouts": "A payout of a payment service",
+  "@helpTopicPayouts": {
+    "description": "Topic of the help symbol on the page of a payout: the heading of its guide section"
   },
   "helpTopicReadiness": "readiness gate",
   "@helpTopicReadiness": {
@@ -75583,6 +75682,30 @@
   "@refusalReceivingProvider": {
     "description": "refusal DKI14, detail provider: the stored channel cannot receive"
   },
+  "refusalRecordedPaymentsBill": "This bill no longer holds the fee: it changed, or another payout uses it. Check the list and choose again.",
+  "@refusalRecordedPaymentsBill": {
+    "description": "Refusal: the chosen bill cannot hold the fee any more."
+  },
+  "refusalRecordedPaymentsChanged": "One of these payments changed meanwhile, or another movement holds it. Check the list and choose again.",
+  "@refusalRecordedPaymentsChanged": {
+    "description": "Refusal: a chosen payment is no longer free."
+  },
+  "refusalRecordedPaymentsDifference": "The payout is less than these payments. Say that the difference is the fee, or choose other payments.",
+  "@refusalRecordedPaymentsDifference": {
+    "description": "Refusal: the movement brought less and nobody said that it is the fee."
+  },
+  "refusalRecordedPaymentsNone": "Choose at least one payment.",
+  "@refusalRecordedPaymentsNone": {
+    "description": "Refusal: no payment was chosen."
+  },
+  "refusalRecordedPaymentsNothing": "This movement holds no recorded payments any more. Somebody may have taken them back already.",
+  "@refusalRecordedPaymentsNothing": {
+    "description": "Refusal of a taking back: the movement holds no payment any more."
+  },
+  "refusalRecordedPaymentsTooMuch": "The payout is more than these payments. Choose a further one, or book the movement another way.",
+  "@refusalRecordedPaymentsTooMuch": {
+    "description": "Refusal: the movement brought more than the chosen payments."
+  },
   "refusalRequestOfAnother": "This request was sent by someone else. Nothing was changed; start it again yourself.",
   "@refusalRequestOfAnother": {
     "description": "#4456 DKG31: a request id sent again by a person other than the one who sent it first; nothing happened"
@@ -82020,6 +82143,10 @@
   "@searchWordsSettingBankCardDaysUnpaid": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting for unpaid card takings; words a person would type, not a translation"
   },
+  "searchWordsSettingBankPayoutFeePercent": "payout, payment service, fee, Stripe, PayPal",
+  "@searchWordsSettingBankPayoutFeePercent": {
+    "description": "Other words people type to find that setting, separated by commas."
+  },
   "searchWordsSettingBookingCheckInLeewayMinutes": "arrive early",
   "@searchWordsSettingBookingCheckInLeewayMinutes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Check-in opens before the start\"; words a person would type, not a translation"
@@ -87548,6 +87675,10 @@
   "@settingHintBankMatchWindowDays": {
     "description": "#2380 Settings hint: the window of a suggestion by amount."
   },
+  "settingHintBankPayoutFeePercent": "A payout of a payment service is matched with payments you recorded by hand when the difference is at most this share of them. You can always choose the payments yourself.",
+  "@settingHintBankPayoutFeePercent": {
+    "description": "Explains that setting."
+  },
   "settingHintBiBatchMaxRequests": "The most figures one report page may ask for in a single read. A page that needs more is split into several reads; a batch over the limit is refused whole.",
   "@settingHintBiBatchMaxRequests": {
     "description": "#2578 BI settings"
@@ -88443,6 +88574,10 @@
   "settingLabelBankMatchWindowDays": "A payment without a reference may match invoices of the last",
   "@settingLabelBankMatchWindowDays": {
     "description": "#2380 Settings: the window of a suggestion by amount."
+  },
+  "settingLabelBankPayoutFeePercent": "Largest fee when proposing a payout",
+  "@settingLabelBankPayoutFeePercent": {
+    "description": "Name of the setting: up to which share of the payments a payout is proposed for them."
   },
   "settingLabelBiBatchMaxRequests": "Figures per report read",
   "@settingLabelBiBatchMaxRequests": {

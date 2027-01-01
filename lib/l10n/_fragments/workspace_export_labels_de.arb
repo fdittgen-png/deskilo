@@ -39,6 +39,7 @@
   "exportSheetNamePurchaseLines": "Einkaufszeilen",
   "exportSheetNamePurchaseSupplierCredits": "Von Lieferanten geschuldet",
   "exportSheetNameCounterGoodsShort": "Zu zählende Ware",
+  "exportSheetNameBankLineRecordedParts": "Erfasste Zahlungen in Auszahlungen",
   "exportSheetNameTillCardMatches": "Kartenzahlungen auf der Bank",
   "exportSheetNameTillDepositMatches": "Kassengeld auf der Bank",
   "exportSheetNameSmallBusinessTillTold": "Durch die Kasse überschrittene Grenzen",
