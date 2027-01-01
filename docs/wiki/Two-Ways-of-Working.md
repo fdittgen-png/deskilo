@@ -83,7 +83,8 @@ HAND IN
 - Before the last push: newest master merged in, then the generators and tests that
   "dart run tool/preflight.dart --list" names, rules.py, and "dart analyze --fatal-infos" on
   the whole project; with a database file also db.py without a number.
-- Squash merge when the three required checks are green on exactly that commit.
+- Squash merge when the three required checks are green on exactly that commit, and that
+  commit holds the newest master. Has master moved meanwhile: merge it in, push, wait again.
 - Only one thread at a time has the next number for a database file. Every such file needs my
   yes before it is merged, and is merged at the time I agree to.
 - Commits, issues and pull requests name no tool and not who asked. The repository is public:
@@ -182,7 +183,7 @@ git symbolic-ref refs/remotes/origin/int/v3-r0 refs/remotes/origin/master
 1. The thread claims its row and reads the newest comments once more. On 1 January two threads built the same repair for over half an hour, because their claims crossed.
 2. It works on its own branch, with an ordinary pull request. A piece that has to wait stays a draft, and its database file gets its real number only when it is merged.
 3. Directly before the last check it takes in the newest master and runs the source rules again. Two pull requests can each be green and break a counting rule together.
-4. It merges when the three required checks are green, deletes nothing of others, and says in #3542 what is left. A piece with a database file is merged only after the owner's yes and at the time agreed with the owner, because of the daily build below.
+4. It merges when the three required checks are green on a commit that holds the newest master. If another change was merged meanwhile, it takes master in once more and waits for the checks again. It deletes nothing of others, and says in #3542 what is left. A piece with a database file is merged only after the owner's yes and at the time agreed with the owner, because of the daily build below.
 5. After that merge, a piece with a database file goes on with [what only the owner can do](#what-only-the-owner-can-do).
 
 ### What only the owner can do
@@ -271,7 +272,7 @@ This has not been tried yet. The rules follow from how the two number and merge,
 
 - **One issue, one owner.** Whoever begins says so on the issue first. `issue_queue.py --next` shows a claim to both sides once there is a branch under `refs/wip/` with the issue's number in its name, or a pull request with `#` and the number in its title. A number only in its text is not seen. Give each side whole rows of #3542, never two issues that write the same files.
 - **Database files on one side only,** best the CLI, which also runs them. The app threads do not see numbers that lanes have claimed, and the lanes do not see those of the app before it is merged.
-- **The app merges nothing right after a batch.** What reaches master while a batch is in its checks, the autopilot takes into the next int branch by itself. But from the line `MERGED batch N` to the line `AFTER_MERGE N DONE` in its log nothing else may reach master: the script could pass over the batch's database files, or the next batch could take the other change out again, without a word. The Lead says when that line is there.
+- **The app merges nothing right after a batch.** What reaches master while a batch is in its checks, the autopilot takes into that batch before it merges, and the checks run once more. But from the line `MERGED batch N` to the line `AFTER_MERGE N DONE` in its log nothing else may reach master: the script could pass over the batch's database files, or the next batch could take the other change out again, without a word. The Lead says when that line is there.
 - **One side keeps the table in #3542.** Name it there.
 
 ## Sources

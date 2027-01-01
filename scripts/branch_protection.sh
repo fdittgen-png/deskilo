@@ -32,8 +32,10 @@
 #   - Not required, because they do not report on every pull request or
 #     depend on foreign infrastructure: android-boot, the platform builds
 #     (web, windows-msi, macos-app) and the store uploads.
-#   - Strict mode ("branches must be up to date") is off: every merge would
-#     put every other open pull request out of date and run its CI again.
+#   - Strict mode ("branches must be up to date") is on (owner, 1 January
+#     2027): two pull requests can each be green and break master together,
+#     so the checks that count ran with the newest master in the branch. The
+#     price is one more run for every other pull request after each merge.
 #   - No approval is asked for: the author of a pull request cannot approve
 #     it, so the rule would stop every batch.
 #   - The repository administrator may bypass the rules. Who may bypass is
