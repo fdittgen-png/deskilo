@@ -139,6 +139,8 @@ enabled = false
         self.url = f'http://127.0.0.1:{self.ports[0]}'
         if self.credentials.get('API_URL') != self.url:
             raise Refused('runtime_target_mismatch')
+        # The migrations leave the address of a real installation behind; this one calls nobody.
+        self.sql((self.repo / 'scripts/calls_nobody.sql').read_text())
 
     def require_context(self, url):
         if url != self.url:

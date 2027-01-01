@@ -5,6 +5,9 @@
 -- business whose own rules cannot be read is one failure, and a person who asks for one business still gets the failure itself.
 begin;
 select plan(22);
+-- The notices need an address to be handed over to; this one is nobody's, and the test is rolled back.
+insert into public.push_config (id, functions_url, anon_key) values (true, 'https://functions.example.test', 'public-test-key')
+  on conflict (id) do update set functions_url = excluded.functions_url, anon_key = excluded.anon_key;
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005622' || lpad(n::text, 4, '0'))::uuid;
