@@ -127,6 +127,19 @@ void main() {
     expect(body, isNot(contains(c.number)));
   });
 
+  testWidgets('the numbers are sorted as their series counted them: 10000 after 9999', (tester) async {
+    final money = await _money();
+    for (final (i, number) in ['INV-2026-10000', 'INV-2026-9999', 'INV-2026-10001'].indexed) {
+      money.invoices[i] = money.invoices[i].copyWith(number: number);
+    }
+    await _pump(tester, money);
+    await tester.tap(_k('records-sort-number'));
+    await tester.pumpAndSettle();
+    double rowOf(int i) => tester.getTopLeft(_k('records-row-${money.invoices[i].id}')).dy;
+    expect(rowOf(1), lessThan(rowOf(0)), reason: '9999 before 10000');
+    expect(rowOf(0), lessThan(rowOf(2)), reason: '10000 before 10001');
+  });
+
   testWidgets('two currencies give two totals, each in its own currency, of '
       'what is shown, then of the selection', (tester) async {
     final money = await _money();

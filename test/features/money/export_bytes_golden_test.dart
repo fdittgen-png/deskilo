@@ -70,10 +70,14 @@ Invoice _invoice({
   vatTotals: vat,
 );
 
-/// The number of the first invoice; the last test gives it one digit more.
+/// The number of the first invoice; a test below gives it one digit more.
 var _first = 'INV-2026-0001';
 
-List<Invoice> get _invoices => [
+/// What the files are made of: [_usual], unless a test gives others.
+List<Invoice>? _given;
+List<Invoice> get _invoices => _given ?? _usual;
+
+List<Invoice> get _usual => [
   _invoice(
     id: 'i1',
     number: _first,
@@ -270,6 +274,30 @@ void main() {
       String withoutReference(String text) => text.replaceAll(RegExp(r'RF\d{2}INV\d+'), 'RF');
       expect(withoutReference(build()), withoutReference(before.replaceAll(short, longer)));
       expect(build(), contains(longer));
+    });
+  }
+
+  // the two that put the documents in an order of their own; the others keep the order they are given
+  for (final name in ['accountant.csv', 'vat_report.csv']) {
+    test('$name writes the invoices of one moment in the order of their numbers: 10000 after 9999', () {
+      addTearDown(() => _given = null);
+      final one = _usual.first;
+      _given = [
+        for (final (id, number) in [('a', 'INV-2026-10001'), ('b', 'INV-2026-9999'), ('c', 'INV-2026-10000')])
+          _invoice(
+            id: id,
+            number: number,
+            issuedAt: one.issuedAt,
+            title: one.title,
+            memberName: one.memberName,
+            lines: one.lines,
+            vat: one.vatTotals,
+          ),
+      ];
+      final file = _files()[name]!();
+      final places = [for (final number in ['INV-2026-9999', 'INV-2026-10000', 'INV-2026-10001']) file.indexOf(number)];
+      expect(places, everyElement(isNonNegative));
+      expect(places, [...places]..sort(), reason: 'the places of the three numbers in the file');
     });
   }
 }
