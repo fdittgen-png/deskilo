@@ -13,7 +13,7 @@
 --   R   30.00  a room on 31 January, 23:30, paid on 5 February
 -- January: 130.00. February: -10.00, and 30.00 came in.
 begin;
-select plan(35);
+select plan(40);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-1570' || lpad(n::text, 8, '0'))::uuid;
@@ -166,6 +166,28 @@ select is(public.invoice_month('2025-05', pg_temp.u(108), '2025-07-02T10:00:00Z'
 select is((select string_agg(right(m.id::text, 3), ' ' order by m.id) from public.invoiced_in(pg_temp.u(10), '2025-05', '2025-06') m),
   '101 102 103 104 105 108', 'a voided invoice, its credit note and a settlement are not among them, and none stands there twice');
 select is((select count(*)::int from public.invoiced_in(pg_temp.u(11), '2025-05', '2025-08')), 0, 'nothing of one business is in another');
+
+-- ── the last half hour of a month, where the day begins before UTC and where it ends after it ──
+-- 23:30 on 31 March and half an hour into April in Auckland; 23:30 on 30 April and half an hour into May in Honolulu. Each stands in
+-- another month when it is read in the other place. The last two are a settlement and what was credited of it.
+do $$ begin perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(3), 'role', 'authenticated')::text, true); end $$;
+select pg_temp.invoice(131, 23, 100, null, '2026-03-31T10:30:00Z');
+select pg_temp.invoice(132, 23, 200, null, '2026-03-31T11:30:00Z');
+select pg_temp.invoice(137, 23, 700, null, '2026-06-03T10:00:00Z', p_kind => 'settlement');
+select pg_temp.invoice(133, 23, 300, null, '2026-05-01T09:30:00Z', p_settled_by => 137);
+select pg_temp.invoice(134, 23, 400, null, '2026-05-01T10:30:00Z', p_settled_by => 137);
+select pg_temp.invoice(138, 23, -50, null, '2026-06-04T10:00:00Z', p_credits => 137);
+create function pg_temp.months(p_zone text) returns text language plpgsql as $$
+begin
+  update public.workspaces set timezone = p_zone where id = pg_temp.u(11);
+  return (select string_agg(right(m.id::text, 3) || ' ' || m.month, ', ' order by m.id) from public.invoiced_in(pg_temp.u(11), '2026-03', '2026-06') m);
+end $$;
+select is(pg_temp.months('Pacific/Auckland'), '131 2026-03, 132 2026-04, 133 2026-05, 134 2026-05, 138 2026-06', 'in Auckland the half hours of 31 March and 1 April are two months');
+select is(pg_temp.documents(11, '2026-03'), '131 100', '... and March alone holds the first of them');
+select is(pg_temp.months('Pacific/Honolulu'), '131 2026-03, 132 2026-03, 133 2026-04, 134 2026-05, 138 2026-06', 'in Honolulu those of 30 April and 1 May are');
+select is(pg_temp.documents(11, '2026-04'), '133 300', '... and April alone holds the first of these');
+select is(pg_temp.documents(11, '2026-06'), '138 -50', 'what is credited of a settlement is taken off, the settlement itself counts nothing');
+do $$ begin perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated')::text, true); end $$;
 
 -- ── two currencies ──
 select is(j ->> 'net_minor', null, 'August has euros and dollars: no sum of the sales') from (select public.kpi_sales_quality(pg_temp.u(10), '2025-08', '2025-08') -> 'revenue' as j) x;

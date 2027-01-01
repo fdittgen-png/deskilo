@@ -52,6 +52,18 @@ void main() {
     expect(countedMonthOf(_invoice('d', issued: _lastOfMay('Europe/Paris'))), '2026-06');
   });
 
+  test('the last half hour of a month, where the day begins before UTC and where it ends after it', () {
+    String monthAt(DateTime issued, String zone) => countedMonthOf(_invoice('e', issued: onBusinessClock(issued, zone)));
+    // 23:30 on 31 March and 00:30 on 1 April in Auckland: one day in Honolulu
+    final [lastOfMarch, firstOfApril] = [DateTime.utc(2026, 3, 31, 10, 30), DateTime.utc(2026, 3, 31, 11, 30)];
+    expect([for (final at in [lastOfMarch, firstOfApril]) monthAt(at, 'Pacific/Auckland')], ['2026-03', '2026-04']);
+    expect([for (final at in [lastOfMarch, firstOfApril]) monthAt(at, 'Pacific/Honolulu')], ['2026-03', '2026-03']);
+    // 23:30 on 30 April and 00:30 on 1 May in Honolulu: one day in Auckland
+    final [lastOfApril, firstOfMay] = [DateTime.utc(2026, 5, 1, 9, 30), DateTime.utc(2026, 5, 1, 10, 30)];
+    expect([for (final at in [lastOfApril, firstOfMay]) monthAt(at, 'Pacific/Honolulu')], ['2026-04', '2026-05']);
+    expect([for (final at in [lastOfApril, firstOfMay]) monthAt(at, 'Pacific/Auckland')], ['2026-05', '2026-05']);
+  });
+
   test('a credit note counts in the month it was issued, whatever month its invoice is for', () {
     expect(countedMonthOf(_invoice('n', period: '2026-03', creditOf: 'a', cents: -500)), '2026-05');
   });
@@ -64,8 +76,9 @@ void main() {
       _invoice('of-kept', creditOf: 'kept', cents: -2000),
       _invoice('settlement', kind: InvoiceKind.settlement),
       _invoice('regrouped').copyWith(settledByInvoiceId: 'settlement'),
+      _invoice('of-settlement', creditOf: 'settlement', cents: -500),
     ]);
-    expect([for (final i in counted) i.id], ['kept', 'of-kept', 'regrouped']);
+    expect([for (final i in counted) i.id], ['kept', 'of-kept', 'regrouped', 'of-settlement']);
   });
 
   test('page Invoices gives each document its month, and none to one that does not count', () {
