@@ -10816,6 +10816,7 @@
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
+  "errorConnectionLost": "La connexion a été perdue avant la réponse. Si vous étiez en train d'enregistrer, vérifiez si c'est fait avant de réessayer.",
   "errorOffline": "Pas de connexion — rien n'a été envoyé. Réessayez une fois reconnecté.",
   "eventAccept": "Accepter",
   "eventActionApproved": "approuvé",

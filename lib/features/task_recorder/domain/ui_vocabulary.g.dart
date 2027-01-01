@@ -16671,6 +16671,7 @@ const Set<String> uiLabelKeys = {
   'erasureStoreOtherInstallations',
   'erasureStorePastBookings',
   'erasureStoreProfile',
+  'errorConnectionLost',
   'errorOffline',
   'eventAccept',
   'eventActionApproved',

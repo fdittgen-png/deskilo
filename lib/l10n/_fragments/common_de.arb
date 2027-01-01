@@ -9,6 +9,7 @@
   "tabCalendar": "Kalender",
   "tabEvents": "Ereignisse",
   "tabMoney": "Meine Finanzen",
+  "errorConnectionLost": "Die Verbindung ging verloren, bevor eine Antwort kam. Wenn Sie gerade etwas gespeichert haben, sehen Sie nach, ob es da ist, bevor Sie es noch einmal versuchen.",
   "errorOffline": "Keine Verbindung — es wurde nichts gesendet. Versuchen Sie es erneut, sobald Sie wieder online sind.",
   "settingsTitle": "Einstellungen",
   "settingsSectionAdministration": "Verwaltung",

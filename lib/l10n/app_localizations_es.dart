@@ -21627,6 +21627,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Su perfil: nombre, datos de contacto, dirección, cumpleaños, números y foto';
 
   @override
+  String get errorConnectionLost =>
+      'La conexión se perdió antes de recibir la respuesta. Si estaba guardando algo, compruebe si ya está antes de intentarlo de nuevo.';
+
+  @override
   String get errorOffline =>
       'Sin conexión: no se ha enviado nada. Inténtelo de nuevo cuando vuelva a estar en línea.';
 

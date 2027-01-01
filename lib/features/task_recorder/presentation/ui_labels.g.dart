@@ -2402,6 +2402,7 @@ Map<String, _Getter> _part3() => {
   'engagementSaidDone': (l) => l.engagementSaidDone,
   'environmentProdConfirmAction': (l) => l.environmentProdConfirmAction,
   'equipmentIntro': (l) => l.equipmentIntro,
+  'errorConnectionLost': (l) => l.errorConnectionLost,
   'eventPartyLinkRequested': (l) => l.eventPartyLinkRequested,
   'eventRoleInUse': (l) => l.eventRoleInUse,
   'eventSessionReminder': (l) => l.eventSessionReminder,

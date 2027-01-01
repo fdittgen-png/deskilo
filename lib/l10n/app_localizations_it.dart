@@ -21665,6 +21665,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il suo profilo: nome, contatti, indirizzo, compleanno, numeri e foto';
 
   @override
+  String get errorConnectionLost =>
+      'La connessione si è interrotta prima della risposta. Se stava salvando qualcosa, controlli se c\'è già prima di riprovare.';
+
+  @override
   String get errorOffline =>
       'Nessuna connessione: non è stato inviato nulla. Riprovi quando è di nuovo online.';
 

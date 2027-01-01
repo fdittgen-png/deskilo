@@ -54,6 +54,30 @@ void main() {
     expect(find.textContaining('Something went wrong'), findsNothing);
   });
 
+  testWidgets('an answer that went missing is no "nothing was sent": the request may have arrived (#5908)', (tester) async {
+    for (final lost in const [
+      SocketException('Connection reset by peer'),
+      SocketException('Connection closed before full header was received'),
+      // all a browser says of a request without an answer
+      ClientException('Failed to fetch'),
+    ]) {
+      await pumpGuarded(tester, lost);
+      expect(find.text(englishL10n.errorConnectionLost), findsOneWidget, reason: '$lost');
+      expect(find.text(_offline), findsNothing, reason: '$lost');
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  test('a form and a booking say the same of a lost answer, each in every language (#5908)', () {
+    const lost = SocketException('Connection reset by peer');
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      expect(guardedFailureText(l10n, lost, otherwise: 'x'), l10n.errorConnectionLost, reason: '$locale');
+      expect(bookingErrorText(l10n, lost, 'x'), l10n.errorConnectionLost, reason: '$locale');
+      expect(l10n.errorConnectionLost, isNot(l10n.errorOffline), reason: '$locale');
+    }
+  });
+
   testWidgets('a real failure keeps its own message — a mis-classified '
       'fault is worse than a noisy list', (tester) async {
     await pumpGuarded(tester, Exception('the server refused'));
@@ -90,4 +114,12 @@ class SocketException implements Exception {
   final String message;
   @override
   String toString() => 'SocketException: $message';
+}
+
+/// The same for `http`'s exception.
+class ClientException implements Exception {
+  const ClientException(this.message);
+  final String message;
+  @override
+  String toString() => 'ClientException: $message';
 }

@@ -21491,6 +21491,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your profile: name, contact details, address, birthday, numbers and photo';
 
   @override
+  String get errorConnectionLost =>
+      'The connection was lost before an answer came. If you were saving something, look whether it is there before you try again.';
+
+  @override
   String get errorOffline =>
       'No connection — nothing was sent. Try again when you are back online.';
 

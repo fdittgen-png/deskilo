@@ -21700,6 +21700,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihr Profil: Name, Kontaktdaten, Adresse, Geburtstag, Nummern und Foto';
 
   @override
+  String get errorConnectionLost =>
+      'Die Verbindung ging verloren, bevor eine Antwort kam. Wenn Sie gerade etwas gespeichert haben, sehen Sie nach, ob es da ist, bevor Sie es noch einmal versuchen.';
+
+  @override
   String get errorOffline =>
       'Keine Verbindung — es wurde nichts gesendet. Versuchen Sie es erneut, sobald Sie wieder online sind.';
 

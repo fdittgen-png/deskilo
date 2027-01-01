@@ -21736,6 +21736,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre profil : nom, coordonnées, adresse, anniversaire, numéros et photo';
 
   @override
+  String get errorConnectionLost =>
+      'La connexion a été perdue avant la réponse. Si vous étiez en train d\'enregistrer, vérifiez si c\'est fait avant de réessayer.';
+
+  @override
   String get errorOffline =>
       'Pas de connexion — rien n\'a été envoyé. Réessayez une fois reconnecté.';
 
