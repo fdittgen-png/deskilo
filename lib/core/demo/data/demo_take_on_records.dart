@@ -25,13 +25,11 @@ import 'fake_billing_customers.dart';
 import 'money/demo_commercial_terms_repository.dart';
 import 'supplier_repository.dart';
 
-/// The goods of a business: its items and places, what moved, the command of the opening page, and what its seed still
-/// writes.
+/// The goods of a business: its items and places, what moved, and the command of the opening page.
 typedef DemoTakeOnGoods = ({
   DemoStockConfigCommands config,
   DemoStockLedger ledger,
   DemoStockOperations operations,
-  Future<void> seeded,
 });
 
 /// The records of a kind the documents of a business name, by what names them; a record can be named more than once.
@@ -88,7 +86,6 @@ class DemoTakeOnRecords implements InMemoryTakeOnRecords {
   @override
   Future<TakeOnJudgement> judge(String workspaceId, TakeOnKind kind, TakeOnRow row, {String? former}) async {
     final stores = storesOf(workspaceId);
-    await stores.goods?.seeded;
     final refusal = switch (kind) {
       TakeOnKind.customers => _judgeCustomer([
         for (final c in stores.customers.of(workspaceId))
@@ -177,7 +174,6 @@ class DemoTakeOnRecords implements InMemoryTakeOnRecords {
   @override
   Future<Map<String, Set<TakeOnUse>>> uses(String workspaceId, TakeOnKind kind, Set<String> ids) async {
     final stores = storesOf(workspaceId);
-    await stores.goods?.seeded;
     final uses = <String, Set<TakeOnUse>>{};
     void use(String? id, TakeOnUse by) {
       if (id != null && ids.contains(id)) uses.putIfAbsent(id, () => {}).add(by);

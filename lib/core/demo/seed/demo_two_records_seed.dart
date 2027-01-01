@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// One person who stands twice among the customers of the Demo's reference business: Margaux Delorme, written once for her
-// invoices and once more at the desk, where she bought her pass and booked a class. Her e-mail address is the same in both,
-// so the forms say "Probably the same", and nothing speaks against joining the two.
+// Margaux Delorme, a customer of the Demo's reference business who bought her pass and booked a class at the desk. The example
+// of joining two records starts with a second one of her, written for her invoices: her e-mail address is the same in both,
+// so the forms say "Probably the same", and nothing speaks against joining the two. In every other Demo she stands once.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:meta/meta.dart' show visibleForTesting;
@@ -15,10 +15,11 @@ import '../demo_space_ids.dart';
 import 'demo_frozen_capacity.dart';
 import 'demo_people_seed.dart';
 
-/// The record made for her invoices, with her address: the one that stays when the two are joined.
+/// The second record, made for her invoices with her address: the one that stays when the two are joined.
+@visibleForTesting
 const demoTwiceCustomerId = 'demo-customer-delorme';
 
-/// The record made at the desk, with her telephone number: it holds the pass, the class and the invoice.
+/// Her record, made at the desk with her telephone number: it holds the pass, the class and the invoice.
 const demoTwiceAtDeskId = 'demo-customer-delorme-desk';
 
 /// The invoice of the pass she bought at the desk.
@@ -34,42 +35,43 @@ const _dueDays = 10;
 /// The country of the reference business, where she lives.
 const _country = 'FR';
 
-/// Her two records, the one for her invoices first.
-const demoTwiceRecords = <BillingParty>[
-  BillingParty(
-    subjectId: demoTwiceCustomerId,
-    revision: 1,
-    capacity: 'consumer',
-    draft: BillingPartyDraft(
-      firstName: 'Margaux',
-      lastName: 'Delorme',
-      street: '5 rue de la Foire',
-      postalCode: '34120',
-      city: 'Pézenas',
-      countryCode: _country,
-      email: 'margaux.delorme@example.test',
-    ),
+/// Her record: made at the desk, where she bought her pass and booked a class.
+const demoDelorme = BillingParty(
+  subjectId: demoTwiceAtDeskId,
+  revision: 1,
+  capacity: 'consumer',
+  draft: BillingPartyDraft(
+    firstName: 'Margaux',
+    lastName: 'Delorme',
+    countryCode: _country,
+    email: 'margaux.delorme@example.test',
+    phone: '+33 6 12 34 56 78',
   ),
-  BillingParty(
-    subjectId: demoTwiceAtDeskId,
-    revision: 1,
-    capacity: 'consumer',
-    draft: BillingPartyDraft(
-      firstName: 'Margaux',
-      lastName: 'Delorme',
-      countryCode: _country,
-      email: 'Margaux.Delorme@example.test',
-      phone: '+33 6 12 34 56 78',
-    ),
+);
+
+/// The second one, which the example of joining two records adds.
+const demoDelormeAgain = BillingParty(
+  subjectId: demoTwiceCustomerId,
+  revision: 1,
+  capacity: 'consumer',
+  draft: BillingPartyDraft(
+    firstName: 'Margaux',
+    lastName: 'Delorme',
+    street: '5 rue de la Foire',
+    postalCode: '34120',
+    city: 'Pézenas',
+    countryCode: _country,
+    email: 'Margaux.Delorme@example.test',
   ),
-];
+);
 
 /// The invoice of her pass, paid in full on the day she bought it: no open amount of the business changes by it.
 void seedDemoTwoRecordsInvoice(DemoMoney money, DateTime today) {
   final bought = DateTime(today.year, today.month, today.day - demoTwiceBoughtDaysAgo);
   final pass = demoStudioPasses.firstWhere((s) => s.id == demoStudioPassTenId);
   final name = DemoNames.of(DemoName.tenClassCard);
-  const buyer = 'Margaux Delorme', paymentId = 'demo-payment-delorme-pass';
+  const paymentId = 'demo-payment-delorme-pass';
+  final buyer = demoDelorme.displayName;
   money.invoices.add(
     Invoice(
       id: demoTwiceInvoiceId,
@@ -87,7 +89,7 @@ void seedDemoTwoRecordsInvoice(DemoMoney money, DateTime today) {
       workspaceAddress: demoSpaceAddress,
       issuerName: 'Ada Lindqvist',
       signature: 'demo',
-      buyerParty: const InvoiceParty(name: buyer, country: _country),
+      buyerParty: InvoiceParty(name: buyer, country: _country),
       legalSnapshot: demoFrozenCapacity('consumer'),
       dueOn: addCalendarDays(bought, _dueDays),
     ),

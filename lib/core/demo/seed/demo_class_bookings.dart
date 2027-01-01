@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What people booked of the Demo's classes, by service and by position among its coming dates, never by a day number: the
-// timetable (demo_session_seed.dart) says when a class is, this file says who is in it. The person of the Demo has each
-// state once; the business called one class off.
+// timetable (demo_session_seed.dart) says when a class is, this file says who is in it. Each person the visitor may look
+// as has every state once, from the start; the business called one class off.
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_space_ids.dart';
 import 'demo_course_features.dart';
 import 'demo_session_seed.dart';
-import 'demo_two_records_seed.dart' show demoTwiceAtDeskId, demoTwiceCustomerId;
+import 'demo_two_records_seed.dart' show demoTwiceAtDeskId;
 
 /// The classes the reference business offers beside its Yoga, by the ids of its catalogue.
 const demoYogaFlowId = 'demo-service-yoga-flow',
@@ -70,15 +70,23 @@ DemoClassDate demoClassWaitedFor(DateTime today) => demoComingClasses(today, dem
 DemoClassDate demoClassGiven(DateTime today) => demoComingClasses(today, demoPilatesId)[4];
 DemoClassDate demoClassCalledOff(DateTime today) => demoComingClasses(today, demoBarreId)[1];
 
-/// A booking somebody has when their bookings are first read.
+/// A booking somebody has when the Demo starts.
 typedef DemoHeldClass = ({String sessionId, SessionBookingState state, int? position, bool late});
 
-/// Each state once, for the person of the Demo in the business [workspaceId]: only the reference business knows them.
-List<DemoHeldClass> demoHeldClasses(String workspaceId, DateTime today) => workspaceId != demoFirstSpaceId
+/// The people of the cast whom the visitor may look as, by member id: each has their own classes from the start.
+const demoPeopleWithClasses = ['member-1', 'member-2', 'member-3'];
+
+/// Each state once, for one of [demoPeopleWithClasses] in the business [workspaceId], who waits at [waitsAt] in the list
+/// of the class that is full: only the reference business knows them.
+List<DemoHeldClass> demoHeldClasses(String workspaceId, DateTime today, {required int waitsAt}) =>
+    workspaceId != demoFirstSpaceId
     ? const []
     : [
         (sessionId: demoClassBooked(today).sessionId, state: SessionBookingState.booked, position: null, late: false),
-        (sessionId: demoClassWaitedFor(today).sessionId, state: SessionBookingState.waiting, position: 1, late: false),
+        (
+          sessionId: demoClassWaitedFor(today).sessionId,
+          state: SessionBookingState.waiting, position: waitsAt, late: false,
+        ),
         // given to them from the waiting list when someone cancelled
         (sessionId: demoClassGiven(today).sessionId, state: SessionBookingState.booked, position: null, late: false),
         // cancelled when the business called the class off
@@ -92,12 +100,10 @@ List<DemoHeldClass> demoHeldClasses(String workspaceId, DateTime today) => works
         ),
       ];
 
-/// Who has booked a class of the business [workspaceId] under their own name when the Demo starts, by member id: the person
-/// who stands twice there has one with the record of the desk, and the other record has none. The place is one of those
-/// [demoClassPlaces] counts.
-Map<String, DemoClassDate?> demoBookedByName(String workspaceId, DateTime today) => workspaceId != demoFirstSpaceId
-    ? const {}
-    : {demoTwiceCustomerId: null, demoTwiceAtDeskId: demoComingClasses(today, demoYogaFlowId)[4]};
+/// Who else has booked a class of the business [workspaceId] under their own name when the Demo starts, by member id: the
+/// person who stands twice there has one with the record of the desk. The place is one of those [demoClassPlaces] counts.
+Map<String, DemoClassDate> demoBookedByName(String workspaceId, DateTime today) =>
+    workspaceId != demoFirstSpaceId ? const {} : {demoTwiceAtDeskId: demoComingClasses(today, demoYogaFlowId)[4]};
 
 /// The places taken and the people waiting when the Demo starts, by session, in the business [workspaceId] at [now].
 Map<String, ({int taken, int waiting})> demoClassPlaces(String workspaceId, DateTime today, DateTime now) {
@@ -111,8 +117,8 @@ Map<String, ({int taken, int waiting})> demoClassPlaces(String workspaceId, Date
     for (final (n, c) in demoComingClasses(today, demoYogaFlowId).indexed)
       c.sessionId: (taken: 4 + (n + 1) % 5, waiting: 0),
     for (final (n, c) in demoComingClasses(today, demoPilatesId).indexed)
-      // full, and somebody waits where the person of the Demo does
-      c.sessionId: (taken: 6, waiting: c.sessionId == waited ? 1 : (n + 1) % 3),
+      // full, and the people of the Demo wait for one of them
+      c.sessionId: (taken: 6, waiting: c.sessionId == waited ? demoPeopleWithClasses.length : (n + 1) % 3),
     for (final c in demoComingClasses(today, demoBarreId)) c.sessionId: (taken: 2, waiting: 0),
     for (final MapEntry(key: entry, value: dates) in demoSessionBooked(today).entries)
       for (final d in dates) demoSessionIdOf(entry, d): (taken: 1, waiting: 0),

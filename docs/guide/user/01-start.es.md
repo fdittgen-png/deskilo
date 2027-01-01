@@ -160,7 +160,7 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 
 1. En la pantalla de inicio de sesión, toque **Explorar el espacio de demostración**.
 2. Lea la nota y toque **Empezar**.
-3. Toque **Ver como** en la franja superior para elegir desde qué papel mira: **Propietario**, **Administrador/a**, **Miembro** o **La tableta del quiosco**, la tableta de pared donde los miembros registran su llegada. Los cuatro se despliegan en la franja, con el actual marcado.
+3. Toque **Ver como** en la franja superior para elegir desde qué papel mira: **Propietario**, **Administrador/a**, **Miembro** o **La tableta del quiosco**, la tableta de pared donde los miembros registran su llegada. Los cuatro se despliegan en la franja, cada persona con su nombre y el actual marcado.
 4. Toque **Reiniciar la demo** y confirme para dejarlo todo como estaba al principio: lo que hizo allí se pierde.
 5. Toque **Salir de la demo** cuando termine.
 
@@ -170,6 +170,7 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 
 - La franja lleva la marca **Demo** y permanece encima de todas las pantallas, de modo que no se puede confundir con un espacio real.
 - Ver la misma pantalla como propietario, como administrador y como miembro es la forma más rápida de aprender lo que puede hacer cada rol.
+- Una misma persona no tiene el mismo papel en todas partes: el miembro con cuyos ojos usted ve Atelier du Marché es propietario de la tienda de comestibles. La franja dice qué es en el negocio que usted está viendo, y nombra Atelier du Marché cuando no pertenece a él.
 - La demo se queda en este dispositivo. Salir de ella no crea ninguna cuenta.
 - **Descubrir** en Yo muestra el espacio de demostración, sus dos vecinos inventados Le Quai Numérique y La Fabrique des Halles, y los demás lugares de la demo. Lea una página y sus **Planes y precios**, pida unirse o escriba a los anfitriones con **Enviar un mensaje**: responde la demo y nadie real recibe nada. Como propietario o administrador, **Mensajes** contiene la solicitud de visita de una desconocida para contestar.
 

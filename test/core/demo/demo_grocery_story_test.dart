@@ -4,8 +4,10 @@
 // is it, shelf life, stock value, sale, waste, ranking), read through the ports the screens read, in the two businesses
 // that keep goods: the reference business a visitor lands in as the owner (Atelier du Marché), and the shop its member
 // owns (Épicerie du Marché). Each step the Demo holds is asserted on its seeded records and on one command a visitor
-// can run; each step it does not hold is a skipped test that names what is missing, so the gap is a line of the run and
-// not a sentence in a report. The invariant: the parts named here stay present, and a filled gap loses its skip.
+// can run; each part it does not hold is a test named GAP that asserts what is missing, so the gap is a line of the run
+// and its reason stays true. The invariant: the parts named here stay present, and a filled gap turns its line red.
+import 'dart:io';
+
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
@@ -13,6 +15,7 @@ import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_space_routing.dart' show kDemoInstallationId;
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_shop_seed.dart';
+import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
@@ -30,6 +33,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/demo_visit.dart';
 import '../../helpers/screens/demo_journeys.dart' show enterFromMyPlaces, pumpDemo;
 
 /// The switches the ten steps need: the order, the stock with its lots, receiving, taking out, the units, the expiry
@@ -71,8 +75,11 @@ Future<(ProviderContainer, Set<String>)> _open(WidgetTester tester, DemoPersona 
 
 ExactQuantity _q(String text) => ExactQuantity.parse(text);
 
+/// The reference business as its owner reads it, without a page.
+Future<ProviderContainer> _owner() => DemoVisit().lookAs(DemoPersona.owner);
+
 void main() {
-  testWidgets('the reference business holds seven of the ten steps, each on goods of its own', (tester) async {
+  testWidgets('the reference business holds nine of the ten steps, each on goods of its own', (tester) async {
     const ws = demoFirstSpaceId;
     final (c, listed) = await _open(tester, DemoPersona.owner);
     expect(listed, contains(ws));
@@ -83,6 +90,9 @@ void main() {
     final shelf = places['SHELF-A']!;
     Future<ExactQuantity> held(String item, String place) async => [
       for (final r in (await queries.onHandPage(ws, itemId: item, locationId: place)).rows) r.quantity,
+    ].fold<ExactQuantity>(ExactQuantity.zero, (s, q) => s + q);
+    Future<ExactQuantity> onHand(String item) async => [
+      for (final r in (await queries.onHandPage(ws, itemId: item)).rows) r.quantity,
     ].fold<ExactQuantity>(ExactQuantity.zero, (s, q) => s + q);
 
     // 1. order: an order awaited and one partly received, for goods the business keeps, with a unit and a price
@@ -141,9 +151,20 @@ void main() {
     expect(value.complete, isFalse);
     expect([for (final u in value.uncosted) u.itemId], [_mugs]);
 
-    // 8. sale: the counter's book holds issued receipts with goods lines
+    // 8. sale: the counter's book holds issued receipts with goods lines, a litre of milk among them below its price; what
+    // the till sells now leaves the stock
     final book = await c.read(counterBookPortProvider).book(ws);
-    expect(book.issued.expand((r) => r.lines).where((l) => l.goods), isNotEmpty);
+    final sold = book.issued.expand((r) => r.lines).where((l) => l.goods).toList();
+    expect(sold, isNotEmpty);
+    final milk = await onHand(_milk);
+    final till = c.read(tillPortProvider) as DemoTill;
+    final sale = await till.sellForCash(ws, 'grocery-story-sale', itemId: _milk, name: 'Oat milk');
+    expect(await onHand(_milk), milk - _q('1'));
+    int litre(CounterBookLine l) => (l.grossMinor / double.parse(l.quantity)).round();
+    final receipts = (await c.read(counterBookPortProvider).book(ws)).receipts;
+    final full = litre(receipts.firstWhere((r) => r.id == sale).lines.single);
+    final marked = sold.where((l) => l.label == 'Oat milk' && litre(l) < full);
+    expect(marked, isNotEmpty, reason: 'the discount a supervisor approved on the Saturday');
 
     // every switch of the flow is on in this business
     expect(resolveEnabledFeatures(c.read(currentWorkspaceProvider).value!.featureFlags), containsAll(_flow));
@@ -185,33 +206,71 @@ void main() {
     expect((await c.read(stockQueriesProvider).movementsPage(ws, limit: 5)).rows.first.reason, 'sale');
   });
 
-  test('the switches of the shop are those of its kind: stock, orders and the till (#4954), without the expiry report and the handling units', () {
+  // ── what the Demo holds no record of ─────────────────────────────────────────────────────────────────────────────────
+  // each line asserts its own reason: whoever fills the gap finds the line red and turns it into a step above
+  test('GAP shop: its kind (0890) proposes stock, orders and the till (#4954), its owner added the expiry report, and it has no handling units', () {
     expect(_flow.toSet().difference(resolveEnabledFeatures(demoShopSpace().featureFlags)),
-        {WorkspaceFeature.stockHandlingUnits, WorkspaceFeature.stockExpiryReport},
-        reason: 'the shop kind proposes neither (0890): the next skipped line asks for them');
+        {WorkspaceFeature.stockHandlingUnits});
   });
 
-  // ── what the Demo does not hold ──────────────────────────────────────────────────────────────────────────────────────
-  test('GAP shop: the grocery has the expiry report and the handling units switched on', () {
-    expect(resolveEnabledFeatures(demoShopSpace().featureFlags), containsAll(_flow));
-  }, skip: 'the shop kind (0890, demoShopProfile) proposes stock, orders and the till (#4954), not the expiry report or the handling units');
+  test('GAP step 1-2: no goods on an open order are tracked by lot or date, so the put-away asks for neither', () async {
+    final c = await _owner();
+    final orders = await c.read(purchaseOrderRepositoryProvider).fetchOrders(demoFirstSpaceId);
+    final goods = {
+      for (final o in orders)
+        if (o.state == PurchaseOrderState.sent || o.state == PurchaseOrderState.partlyReceived)
+          for (final l in o.lines) ?l.serviceId,
+    };
+    expect(goods, containsAll([_mugs, _beans]));
+    final items = c.read(stockConfigCommandsProvider);
+    expect({for (final id in goods) (await items.item(demoFirstSpaceId, id))?.tracking ?? 'none'}, {'none'});
+  });
 
-  test('GAP step 1-2: a product with a best-before date is on an open order, so its lot and date are captured at the put-away', () {},
-      skip: 'the ordered Demo items (mugs, beans) are tracked by nothing: the put-away sheet shows no lot and no date field');
+  test('GAP step 2/5/6/7: a lot put away keeps its code, and the expiry report is a list of its own that does not learn it', () async {
+    final c = await _owner();
+    const ws = demoFirstSpaceId;
+    final main = {for (final p in await c.read(stockConfigCommandsProvider).places(ws)) p.code: p.id}['MAIN']!;
+    Future<Set<String?>> lotsReported() async =>
+        {for (final r in (await c.read(stockExpiryProvider).report(ws, const ExpiryQuery(horizonDays: 365))).rows) r.lotCode};
+    final before = await lotsReported();
+    await c.read(stockReceivingCommandsProvider).putAway(ws, 'demo-receipt-3', [
+      PutAwayAllocation(lineNo: 1, quantity: '1', locationId: main, lotCode: 'BEANS-7', expiresOn: '2026-05-20'),
+    ], 'grocery-gap-lot');
+    expect(await lotsReported(), before);
+  });
 
-  test('GAP step 2/5/6/7: a lot put away in the Demo keeps its date and its cost, and shows in the expiry report, where-is and the value', () {},
-      skip: 'DemoStockReceivingCommands books the lot code only; DemoStockExpiry is a fixed list; the value reads the catalogue cost');
+  test('GAP step 3: the pallet and the carton hold loose goods of no lot, and no lot is traced into a unit', () async {
+    final c = await _owner();
+    const ws = demoFirstSpaceId;
+    final units = c.read(stockHandlingUnitsProvider);
+    for (final u in (await units.page(ws)).rows) {
+      final held = (await units.unit(ws, u.id))!;
+      expect(held.children, isEmpty, reason: u.id);
+      expect({for (final l in held.lines) (l.lotId, l.expiresOn)}, {(null, null)}, reason: u.id);
+    }
+    final trace = await units.lotTrace(ws, itemId: _milk, lotId: 'MILK-12');
+    expect([...trace.held, ...trace.repacks], isEmpty);
+  });
 
-  test('GAP step 3: the Demo pallet holds boxes, and its lines carry a lot with its date', () {},
-      skip: 'PAL-001 and CT-001 hold loose goods of no lot; DemoStockHandlingUnits.lotTrace answers nothing');
+  test('GAP step 6: the milk of the expiry report stands in two lots, the milk of the ledger in none', () async {
+    final c = await _owner();
+    const ws = demoFirstSpaceId;
+    final reported = (await c.read(stockExpiryProvider).report(ws, const ExpiryQuery())).rows.where((r) => r.itemId == _milk);
+    expect({for (final r in reported) r.lotCode}, {'MILK-09', 'MILK-12'});
+    final held = (await c.read(stockQueriesProvider).onHandPage(ws, itemId: _milk)).rows;
+    expect(held, isNotEmpty);
+    expect({for (final r in held) r.lotCode}, {null});
+  });
 
-  test('GAP step 6: the lots of the expiry report are the ledger\'s', () {},
-      skip: 'the report lists 8 l of oat milk in two lots at MAIN; the ledger holds 24 l of no lot');
+  test('GAP step 9: nothing was written off before the visitor does it (the command works, asserted above)', () async {
+    final c = await _owner();
+    expect({for (final m in (await c.read(stockQueriesProvider).movementsPage(demoFirstSpaceId, limit: 200)).rows) m.reason},
+        isNot(contains('loss')));
+  });
 
-  test('GAP step 8: a Demo till sale takes the goods out of the Demo ledger, and one seeded sale is marked down', () {},
-      skip: 'DemoTill prices from the catalogue and moves no stock; its two seeded receipts are at the item\'s price');
-
-  test('GAP step 9: a write-off is seeded', () {}, skip: 'no movement of the Demo\'s story goes to the loss place; the command works (asserted above)');
-
-  test('GAP step 10: the products are ranked', () {}, skip: 'the app has no ranking of products sold at the till: the Demo gap follows the app gap');
+  test('GAP step 10: the figures of the till are sums of the day, none of them by product', () async {
+    final figures = File('supabase/schema/functions/kpi_till_figures.sql').readAsStringSync();
+    expect(figures, contains('till_sales'));
+    expect(figures, isNot(contains('counter_receipt_lines')), reason: 'the app ranks no product sold at the till, nor does the Demo');
+  });
 }

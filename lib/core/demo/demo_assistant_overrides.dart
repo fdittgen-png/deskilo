@@ -47,7 +47,7 @@ const _assistantId = 'demo-assistant';
 /// repositories, kept for the session so a switch of persona reaches the
 /// same requests.
 class _DemoAssistants {
-  _DemoAssistants._(DemoFixture fixture) {
+  _DemoAssistants._(DemoFixture fixture) : onboarding = FakeMcpOnboardingRepository(now: fixture.seededAt) {
     final now = fixture.seededAt;
     final workspace = fixture.workspaces.workspaces.firstWhere(
       (w) => w.id == 'ws-1',
@@ -173,7 +173,7 @@ class _DemoAssistants {
   );
   final confirmations = FakeActionConfirmationRepository();
   final admin = FakeMcpAdminRepository();
-  final onboarding = FakeMcpOnboardingRepository();
+  final FakeMcpOnboardingRepository onboarding;
 }
 
 /// The four repositories of the assistants, the Demo's own.

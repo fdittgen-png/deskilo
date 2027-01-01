@@ -261,6 +261,7 @@ void main() {
     final fixture = DemoFixture.build();
     final money = fixture.space(DemoSpaceKey.home).money;
     final ask = (workspaceId: DemoSpaceKey.home.id, country: 'DE', currency: 'EUR', year: money.clock().year);
+    money.till = () => null; // the same books before the business has a till
     final invoicesAlone = await DemoSmallBusinessTurnover.of(money).read(ask);
     DemoTills.on(fixture).join(DemoSpaceKey.home, money);
     final both = await DemoSmallBusinessTurnover.of(money).read(ask);

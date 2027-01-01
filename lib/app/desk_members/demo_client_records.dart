@@ -51,7 +51,7 @@ final Override clientRecordsFromDemo = clientRecordRepositoryProvider.overrideWi
         : ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.clientRecords)
         ? clientRecordRightsHeld(ref.read(myPermissionsProvider))
         : const {},
-    // the practice makes no appointments, so nobody reads a record around one: its author and the administrator do
+    // in the Demo an appointment opens no record to who holds it: its author and the administrator read it
     teaches: (_, _) => false,
     nameOf: (_, id) => DemoPersona.values.where((p) => p.memberId == id).firstOrNull?.person.name,
   );

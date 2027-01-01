@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3863 — the Demo's practice (Berlin) as the repositories hold it: a
-// business without places. Its floor plan is empty and it has no booking;
-// its money is three years of monthly invoices for its own services, from
-// the generator the city spaces use, with the practice's words.
+// business without places. Its floor plan is empty and no place of it is
+// booked: its clients come by appointment. Its money is three years of
+// monthly invoices for its own services, from the generator the city spaces
+// use, with the practice's words.
 import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
 import 'data/decision_effects.dart';
 import 'data/demo_money.dart';
+import 'data/demo_sessions.dart' show demoBusinessCalendar;
+import 'data/demo_workspace_domain.dart' show WorkspacePermission, effectivePermissions;
 import 'data/event_repository.dart';
 import 'data/event_visibility.dart';
 import 'data/floor_plan_repository.dart';
@@ -19,6 +22,7 @@ import 'demo_spaces.dart';
 import 'seed/demo_calendar_seed.dart';
 import 'seed/demo_city_money_seed.dart';
 import 'seed/demo_practice_seed.dart';
+import 'seed/demo_practice_sessions_seed.dart' show seedPracticeSessionServices;
 
 class DemoPracticeData with DemoOwnStores {
   DemoPracticeData._({
@@ -76,6 +80,7 @@ class DemoPracticeData with DemoOwnStores {
     ), words: demoPracticeMoneyWords, newcomer: demoPracticeNewClient);
     seedPracticeTaxes(money);
     seedPracticePublicServices(money);
+    seedPracticeSessionServices(money);
     seedPracticeNewClient(money, now); // #4833 last month's one invoice to issue
     money.accountQueries.statementSource = demoStatementSource(
       space,
@@ -89,6 +94,12 @@ class DemoPracticeData with DemoOwnStores {
       reservations: reservations,
       money: money,
       events: events,
+      sessions: () => demoBusinessCalendar(
+        money,
+        actor(),
+        manages: effectivePermissions(space.myMember, space.target(demoPracticeSpaceId))
+            .contains(WorkspacePermission.manageServices),
+      ),
     );
     wireDecisionEffects(
       events,

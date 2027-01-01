@@ -158,10 +158,9 @@ void main() {
     expect(remainder.totalCents, 4500);
     expect(remainder.currency, deposit.currency);
     expect(deposit.totalCents + remainder.totalCents, demoStudioMassage.priceCents, reason: 'nothing is charged twice');
-    // the business is French with no language of its own set, so the words are English: its deposit is arrhes, and the
-    // remainder names the deposit invoice as the server does
-    expect(deposit.lines.single.label, 'Deposit (arrhes): Massage');
-    expect(remainder.lines.single.label, 'Balance: Massage (deposit invoice no. ${deposit.number})');
+    // the business is French and writes its papers so: its deposit is arrhes, and the remainder names the deposit invoice
+    expect(deposit.lines.single.label, 'Arrhes : Massage');
+    expect(remainder.lines.single.label, 'Solde : Massage (acompte facturé n° ${deposit.number})');
     expect(creditsOf(deposit.id), isEmpty);
     await appointments.freeTimes('ws-1', serviceId: demoStudioMassageId, day: wednesday);
     expect(money.invoices.where((i) => i.totalCents == 4500), hasLength(1), reason: 'said once');
@@ -192,19 +191,19 @@ void main() {
     expect(outcome.creditNoteId, creditsOf(deposit.id).single.id);
     final indemnity = money.invoices.singleWhere((i) => i.id == outcome.indemnityInvoiceId);
     // as the server issues it: the deposit's amount, one line at 0 % outside the scope (O) with its reason, for the
-    // deposit's person, a new invoice of the series rather than a credit note; the business has no language of its own
+    // deposit's person, a new invoice of the series rather than a credit note, in the language of the business's papers
     expect(indemnity.totalCents, 1500);
     expect(indemnity.creditOfInvoiceId, isNull);
     expect(indemnity.memberId, deposit.memberId);
     expect(indemnity.number, isNot(deposit.number));
-    expect(indemnity.lines.single.label, 'Cancellation indemnity: Massage');
+    expect(indemnity.lines.single.label, "Indemnité d'annulation : Massage");
     expect(indemnity.lines.single.vatPercent, 0);
     expect(indemnity.lines.single.vatCategory, 'O');
     final amounts = (indemnity.lines.single.commercial! as CommercialLineV1).amounts;
     expect((amounts.netMinor, amounts.taxMinor, amounts.grossMinor), (1500, 0, 1500));
     final total = indemnity.vatTotals.single;
     expect((total.percent, total.category, total.netCents, total.vatCents), (0.0, 'O', 1500, 0));
-    expect(total.exemptionReason, 'Outside the scope of VAT');
+    expect(total.exemptionReason, "Hors champ d'application de la TVA");
     expect(deposit.totalCents + creditsOf(deposit.id).single.totalCents + indemnity.totalCents, 1500,
         reason: 'what the person pays is the deposit, as when it is kept as invoiced');
     await appointments.freeTimes('ws-1', serviceId: demoStudioMassageId, day: wednesday);

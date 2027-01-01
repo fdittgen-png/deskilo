@@ -62,7 +62,12 @@ class DemoCountedPlan extends TimetableSessionPlan {
     required super.standing,
     required this.placesTaken,
     required this.givenBy,
+    required this.appointments,
   });
+
+  /// The appointments people have, each as a session of one: the planner shows them beside the classes, in the time of
+  /// whoever gives them.
+  final Iterable<PlannedSession> Function() appointments;
 
   /// Who gave the session of an id; null for one that is still to come, which the timetable knows.
   final String? Function(String sessionId) givenBy;
@@ -84,6 +89,8 @@ class DemoCountedPlan extends TimetableSessionPlan {
         )
       else
         s,
+    for (final a in appointments())
+      if (!a.startsAt.isBefore(from) && a.startsAt.isBefore(to)) a,
   ];
 }
 
@@ -149,6 +156,15 @@ class DemoClassWeek {
     standing: timetable.standingOf,
     placesTaken: (id) => book.sessionOf(id)?.taken,
     givenBy: _gaveIt,
+    appointments: () => [
+      for (final s in book.offered)
+        if (s.appointment && s.taken > 0)
+          PlannedSession(
+            id: s.id, serviceId: s.serviceId, serviceName: s.serviceName, practitionerId: s.practitionerId,
+            startsAt: s.startsAt, endsAt: s.endsAt, capacity: s.capacity, booked: s.taken,
+            roomId: demoSessionRooms[workspaceId]?.where((r) => r.name == s.roomName).firstOrNull?.id,
+          ),
+    ],
   );
 
   /// The same walk with the dates called off, for the bookings they had.

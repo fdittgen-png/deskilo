@@ -262,7 +262,7 @@ class DemoDepositBook {
       final invoice = invoiceOf(d);
       final label = depositDeductionLabel(
         invoice.number,
-        language: languageOf(workspaceId),
+        language: languageOf(workspaceId, invoice.memberId),
         arrhes: isArrhes(workspaceId, invoice.memberId),
       );
       final taken = d.lines.map((l) => _taken(d, l, label)).nonNulls;
@@ -341,7 +341,7 @@ class DemoDepositBook {
           ? [for (final d in deducted) (line: d.line, invoiceId: d.invoiceId, paidOn: d.paidOn, datedByPayment: false)]
           : deducted,
       former: money.formerVatPercents,
-      language: languageOf(workspaceId),
+      language: languageOf(workspaceId, _b.drafts[draftId]!.draft.subjectMemberId),
       currency: _b.currency,
     );
     if (pairs.late) rateEdited.add(draftId);
@@ -478,8 +478,10 @@ class DemoDepositBook {
     return back.isNotEmpty && _belowZero(_rated([...source.lines, ...others])) ? source.number : null;
   }
 
-  /// The language the business of [workspaceId] writes its documents in, '' when it names none.
-  String languageOf(String workspaceId) => _seller(workspaceId).language;
+  /// The language a document [workspaceId] issues to [memberId] is written in, the one its paper is printed in: a line the
+  /// business adds itself reads like the words around it. '' where the business is not known. The server still writes such a
+  /// line in the language of the business, in English where the business has chosen none.
+  String languageOf(String workspaceId, String memberId) => _b.frozenLocale(workspaceId, memberId)?.language ?? '';
 
   /// The country of the business of [workspaceId], '' when it names none.
   String countryOf(String workspaceId) => _seller(workspaceId).country;
@@ -487,9 +489,9 @@ class DemoDepositBook {
   /// Whether the business of [workspaceId] charges VAT.
   bool chargesVat(String workspaceId) => _seller(workspaceId).vat;
 
-  ({String country, String language, bool vat}) _seller(String workspaceId) {
+  ({String country, bool vat}) _seller(String workspaceId) {
     final w = _b.business?.workspaces.where((w) => w.id == workspaceId).firstOrNull;
-    return (country: w?.countryCode ?? '', language: w?.defaultLocale ?? '', vat: w?.vatRegime == 'vat_registered');
+    return (country: w?.countryCode ?? '', vat: w?.vatRegime == 'vat_registered');
   }
 
   /// Whether the deposit of [memberId] is "arrhes": a private customer's only, in a country that knows the word.

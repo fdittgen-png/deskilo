@@ -132,7 +132,8 @@ void main() {
     expect(rest.missing, isEmpty);
     expect((rest.contextChanged, rest.wouldBeTotalCents), (false, 261576));
     expect(rest.deducted.single.amountCents, -112104);
-    expect(rest.deducted.single.label, 'Less deposit invoice no. ${d.number}');
+    // in the language of the paper: the customer of a business in France
+    expect(rest.deducted.single.label, "Moins facture d'acompte n° ${d.number}");
     expect((rest.vatTotals.single.netCents, rest.vatTotals.single.vatCents), (217980, 43596));
 
     final made = await quotes.convert(home, q.id, draftRevision: rest.draftRevision, requestId: 'rest');
@@ -207,14 +208,5 @@ void main() {
       abroad.deposits.prepare(demoFreelancerSpaceId, accepted.id, ask: const DepositShare(30), dueOn: service),
       throwsA(isA<QuoteDepositRefusal>().having((r) => r.kind, 'kind', QuoteDepositRefusalKind.country)),
     );
-  });
-
-  group('quotes shared by several widget tests, each with a clock of its own, answer', () {
-    final shared = FakeCustomerQuoteRepository(clock: () => service)..onFirstRead = () async {};
-    for (final which in ['the first', 'the next']) {
-      testWidgets(which, timeout: const Timeout(Duration(seconds: 20)), (tester) async {
-        expect(await shared.quotes(home), isEmpty);
-      });
-    }
   });
 }

@@ -6,6 +6,7 @@ import 'package:deskilo/app/desk_members/demo_employment.dart';
 import 'package:deskilo/app/record_joining/record_joining_providers.dart';
 import 'package:deskilo/core/demo/data/demo_record_joinings.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
+import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_roles_repository.dart';
@@ -45,6 +46,7 @@ void main() {
     look = await visit.startOver();
     ws = (await look.read(currentWorkspaceProvider.future))!.id;
     joinings = look.read(recordJoiningsProvider) as DemoRecordJoinings;
+    (look.read(billingCustomerRepositoryProvider) as FakeBillingCustomerRepository).seed(ws, demoDelormeAgain);
   });
 
   /// What speaks against joining [goes] into [stays].

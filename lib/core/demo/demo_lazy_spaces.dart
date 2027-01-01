@@ -9,6 +9,7 @@ import 'data/demo_feature_gate.dart';
 import 'data/demo_workspace_domain.dart' show WorkspacePermission, effectivePermissions;
 import 'data/money/demo_document_numbering.dart' show demoBeforeSeries;
 import 'data/money/demo_issuing.dart';
+import 'demo_at_once.dart';
 import 'demo_dataset.dart';
 import 'demo_fixture.dart';
 import 'demo_freelancer_space.dart';
@@ -20,6 +21,7 @@ import 'demo_pilates_space.dart';
 import 'demo_practice_space.dart';
 import 'demo_second_space.dart';
 import 'demo_shop_space.dart';
+import 'demo_space_finish.dart';
 import 'demo_space_goods_abroad.dart' show demoGoodsAbroadReads;
 import 'demo_space_listing.dart';
 import 'demo_space_orders.dart' show demoCustomerOrders;
@@ -196,12 +198,25 @@ class DemoLazySpaces {
   /// suppliers, bank, books, lease, register, rooms, guest passes, cost
   /// rules): built when first read, once per space, so a switch of persona
   /// reaches the same stores and a Reset (a new fixture) the seeded ones.
-  late final DemoSpaces<DemoSpaceStores> stores = DemoSpaces(
+  late final DemoSpaces<DemoSpaceStores> stores = DemoSpaces((key) {
+    space(key); // whole before anything it keeps is read
+    return _kept.at(key);
+  });
+  late final DemoSpaces<DemoSpaceStores> _kept = DemoSpaces(
     (key) => seeded(key, () => buildDemoSpaceStores(_home, key)),
   );
 
-  /// The space [key] names, built now if it was not yet.
-  DemoSpaceParts space(DemoSpaceKey key) => _issuing(key, switch (key) {
+  /// The space [key] names, built now if it was not yet, and whole: what its business did before the visitor came is
+  /// done when it is handed out, so its first reader finds the figures every later one finds.
+  DemoSpaceParts space(DemoSpaceKey key) {
+    final space = _wired(key);
+    if (_finished.add(key)) seeded(key, () => demoAtOnce(() => finishDemoSpace(_home, key)));
+    return space;
+  }
+
+  final Set<DemoSpaceKey> _finished = {};
+
+  DemoSpaceParts _wired(DemoSpaceKey key) => _issuing(key, switch (key) {
     DemoSpaceKey.home => _home,
     DemoSpaceKey.leipzig => secondSpace,
     DemoSpaceKey.london => london,
@@ -236,6 +251,9 @@ class DemoLazySpaces {
     space.money.standaloneInvoiceCommands.rentals ??= () => demoRentalChargesMade(_home, key);
     // and asks about its goods from the space's own customers and people
     demoGoodsAbroadReads(_home, key, space.money.standaloneInvoiceCommands.abroad);
+    // an invoice to a customer who is no member names them as the business's list of customers does
+    space.money.invoiceQueries.buyers.customer ??=
+        demoCustomerBuyer(() => stores.at(key).billingCustomers.of(key.id));
     _keepLeasedFloors(key, space);
     return _issuingBusiness(space);
   }

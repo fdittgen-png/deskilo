@@ -27,11 +27,7 @@ class DemoSalesKpiRepository implements SalesKpiRepository {
     required this.roomsEnabled,
     required this.now,
     this.currency = 'EUR',
-    this.ready,
   });
-
-  /// What the business's stock still writes into its money; the figures wait for it.
-  final Future<void>? ready;
 
   final List<Invoice> Function() invoices;
   final FakeRoomRentalRepository rooms;
@@ -78,7 +74,6 @@ class DemoSalesKpiRepository implements SalesKpiRepository {
     required String fromMonth,
     required String toMonth,
   }) async {
-    await ready;
     bool inRange(String? m) =>
         m != null && m.compareTo(fromMonth) >= 0 && m.compareTo(toMonth) <= 0;
     final documents = invoicedIn(invoices(), from: fromMonth, to: toMonth);
@@ -140,7 +135,6 @@ class DemoSalesKpiRepository implements SalesKpiRepository {
     String fromMonth,
     String toMonth,
   ) async {
-    await ready;
     return [
       for (final (invoice: i, :month) in invoicedIn(invoices(), from: fromMonth, to: toMonth))
           for (final l in i.lines)
