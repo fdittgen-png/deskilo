@@ -9,6 +9,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'lint_sources.dart';
+
 const _step = 'calls_nobody.sql';
 
 /// The ways a database is made from the migrations, one for each tool that
@@ -44,9 +46,7 @@ bool _callsNobody(String body) => _code(body).any((l) => l.contains(_step));
 /// helpers of the tests. The Dart tests themselves only attach to one.
 Iterable<File> _places() sync* {
   for (final root in ['.github', 'scripts', 'tool', 'test/helpers']) {
-    yield* Directory(root)
-        .listSync(recursive: true)
-        .whereType<File>()
+    yield* filesWithExtension(root, '', recursive: true)
         .where((f) => RegExp(r'\.(yml|yaml|sh|py|mjs|js|dart)$').hasMatch(f.path))
         .where((f) => !f.path.contains('node_modules') && !f.path.contains('.dart_tool'));
   }
