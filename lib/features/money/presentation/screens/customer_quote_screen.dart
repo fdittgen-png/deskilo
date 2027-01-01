@@ -274,13 +274,14 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
   List<RecordPageAction> _actions(String workspaceId, CustomerQuote quote) {
     final l10n = context.l10n;
     final gates = MoneyViewData.gates(ref);
-    final offer = quoteAtOnce(ref, workspaceId, quote, deliveriesOn: gates.goodsDeliveryOn);
-    final steps = quoteSteps(quote, ordersOn: gates.salesOrdersOn, allAtOnce: offer != null);
+    final atOnce = quoteAtOnce(ref, workspaceId, quote, deliveriesOn: gates.goodsDeliveryOn);
+    final steps = quoteSteps(quote, ordersOn: gates.salesOrdersOn, allAtOnce: atOnce.takesPlace);
     RecordPageAction act(SalesStep step, String key, VoidCallback onPressed, {bool writes = true}) => RecordPageAction(
       key: ValueKey(key),
       label: quoteStepLabel(l10n, quote, step),
       beside: true,
-      onPressed: _busy && writes ? null : onPressed,
+      // nothing is pressed while a button may still come or go beside it
+      onPressed: (_busy || atOnce.reading) && writes ? null : onPressed,
     );
     return [
       for (final step in steps.reversed)
@@ -295,7 +296,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
           SalesStep.allAtOnce => act(
             step,
             'quote-all-at-once',
-            () => unawaited(_allAtOnce(workspaceId, quote, offer!)),
+            () => unawaited(_allAtOnce(workspaceId, quote, atOnce.offer!)),
           ),
           SalesStep.createOrder => act(step, 'quote-make-order', () => unawaited(_makeOrder(workspaceId, quote))),
           SalesStep.openOrder => act(

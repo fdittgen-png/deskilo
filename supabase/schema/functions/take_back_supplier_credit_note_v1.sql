@@ -71,7 +71,8 @@ begin
    where id = d.id;
   perform set_config('deskilo.purchase_take_back', '', true);
   select * into a from public.purchase_settlement_allocations x
-   where x.workspace_id = p_workspace_id and x.credit_document_id = d.id and x.kind = 'credit' and x.supplier_credit_id is null;
+   where x.workspace_id = p_workspace_id and x.credit_document_id = d.id and x.kind = 'credit' and x.supplier_credit_id is null
+     and not exists (select 1 from public.purchase_settlement_allocations r where r.original_allocation_id = x.id);
   if a.id is not null then
     insert into public.purchase_settlement_allocations
       (workspace_id, obligation_id, kind, amount_cents, original_allocation_id, credit_document_id, reason, request_id, actor_member_id)

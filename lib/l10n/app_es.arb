@@ -1897,6 +1897,9 @@
       }
     }
   },
+  "bankOutCrossedFacts": "{what} · abono de {credited}, quedan {amount}",
+  "bankOutCrossedHeading": "Facturas reducidas por un abono",
+  "bankOutCrossedOwes": "Paga {paid}, también lo que el abono había descontado. El proveedor le debe entonces {owed}.",
   "bankOutEquation": "{due} por pagar, {paid} pagado, {left} aún por pagar",
   "@bankOutEquation": {
     "description": "What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.",

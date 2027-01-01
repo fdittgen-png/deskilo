@@ -122,7 +122,8 @@ abstract interface class BankStatementRepository {
   /// #5136 L5 -- money out pays the supplier's bill [bill]: the payment is
   /// reported on the line's value day and reconciled with it in one act.
   /// #5202 -- for the least of what is left of the line and what remains
-  /// of the bill.
+  /// of the bill. What credit notes took off a bill offered with it
+  /// ([BillCandidate.creditedCents]) is paid too, and the supplier owes it.
   /// The same [requestId] again changes nothing.
   Future<BankLineStatus?> payBill(
     String lineId, {

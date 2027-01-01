@@ -9,5 +9,8 @@
   "bankDetachTitle": "Staccare dal pagamento dichiarato?",
   "bankDetachBody": "Il movimento torna aperto. Il pagamento dichiarato dal cliente resta com'è e conserva le fatture che ha saldato. Il motivo resta registrato.",
   "bankDetachConfirm": "Stacca",
-  "bankUndoRefundBody": "Il movimento torna aperto. Il rimborso della nota di credito resta registrato. La riconciliazione e il motivo dell'annullamento restano registrati."
+  "bankUndoRefundBody": "Il movimento torna aperto. Il rimborso della nota di credito resta registrato. La riconciliazione e il motivo dell'annullamento restano registrati.",
+  "bankOutCrossedHeading": "Fatture ridotte da una nota di credito",
+  "bankOutCrossedFacts": "{what} · nota di credito di {credited}, restano {amount}",
+  "bankOutCrossedOwes": "Paga {paid}, compreso quanto la nota di credito aveva tolto. Il fornitore Le deve allora {owed}."
 }
