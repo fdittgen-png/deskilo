@@ -110,7 +110,7 @@ class _GroupsTable extends ConsumerWidget {
           sortKey: (g) => g.name,
           cell: (_, g) => Text(g.name, key: ValueKey('customer-group-open-${g.id}'), overflow: TextOverflow.ellipsis),
         ),
-        RecordColumn(id: 'state', label: l10n.masterListState, flex: 2, cell: (_, g) => Text(state(g))),
+        RecordColumn(id: 'state', label: l10n.masterListState, kind: RecordColumnKind.state, rank: 0, flex: 2, cell: (_, g) => Text(state(g))),
       ],
       rowActions: actions,
       cardBuilder: (context, g) => RecordCard<CustomerGroup>(

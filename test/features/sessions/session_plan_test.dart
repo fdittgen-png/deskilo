@@ -44,7 +44,7 @@ void main() {
       PlanColumnSource.rooms,
       rooms: rooms,
       practitioners: practitioners,
-      named: {'demo-room-studio'},
+      named: {'demo-class-room-studio'},
     );
     expect(columns.map((c) => c.name), ['Studio Lumière', 'Cabine 2']);
   });
@@ -56,7 +56,7 @@ void main() {
       practitioners: practitioners,
       named: {'demo-room-old', null},
     );
-    expect(columns.map((c) => c.id), ['demo-room-studio', 'demo-room-cabin', 'demo-room-old', null]);
+    expect(columns.map((c) => c.id), ['demo-class-room-studio', 'demo-room-cabin', 'demo-room-old', null]);
     expect(columns.last.online, isTrue);
   });
 
@@ -103,7 +103,7 @@ void main() {
     expect(week, hasLength(2));
     final walls = [for (final s in week) tz.TZDateTime.from(s.startsAt, paris)];
     expect([for (final w in walls) (w.weekday, w.hour, w.minute)], [(2, 9, 30), (4, 18, 30)]);
-    expect(week.every((s) => s.roomId == 'demo-room-studio' && s.serviceName == 'Yoga'), isTrue);
+    expect(week.every((s) => s.roomId == 'demo-class-room-studio' && s.serviceName == 'Yoga'), isTrue);
     expect(week.map((s) => s.id).toSet(), hasLength(2), reason: 'one id per session');
     // nothing before the week or after it
     expect(await plan.sessions('ws-1', from: from, to: from.add(const Duration(hours: 9))), isEmpty);

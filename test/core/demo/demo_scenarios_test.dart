@@ -1947,7 +1947,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'Ada reserves the class room for Inès on an afternoon to come; Inès finds it in her week, a member who only sees '
         'the rooms reads that it is taken without for whom, and a second reservation over it is refused',
     (w) async {
-      const room = 'demo-room-studio', ines = 'demo-practitioner-ines';
+      const room = 'demo-class-room-studio', ines = 'demo-practitioner-ines';
       final store = RoomReservationStore();
       InMemorySessionRoomReservations as(RoomCaller caller) => demoRoomReservations(
           caller: (_) => caller, now: w.f.money.clock, wall: (at) => at.toUtc(), store: store);

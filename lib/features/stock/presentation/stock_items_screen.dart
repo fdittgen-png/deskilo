@@ -321,6 +321,7 @@ class _ItemsState extends ConsumerState<_Items> {
         : widget.desk
         ? StockItemsGrid(
             workspaceId: widget.workspaceId,
+            loaded: rows,
             rows: shown,
             separator: separator,
             selected: selected?.key,

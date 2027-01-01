@@ -173,7 +173,7 @@ class AppCompactDropdown<T> extends StatelessWidget {
     final picker = DropdownButtonHideUnderline(
       child: DropdownButton<T>(
         value: value,
-        isExpanded: expanded,
+        isExpanded: true,
         items: [
           for (final (v, text) in items)
             DropdownMenuItem<T>(
@@ -188,7 +188,9 @@ class AppCompactDropdown<T> extends StatelessWidget {
               },
       ),
     );
+    // as wide as its longest choice, and no wider than the room there is: with large text it is cut, not run over
+    final sized = expanded ? picker : IntrinsicWidth(child: picker);
     final label = semanticLabel;
-    return label == null ? picker : Semantics(label: label, child: picker);
+    return label == null ? sized : Semantics(label: label, child: sized);
   }
 }

@@ -137,6 +137,7 @@ class DocumentsTable extends StatelessWidget {
         RecordColumn(
           id: 'group',
           label: l10n.documentsColGroup,
+          rank: 2,
           flex: 3,
           sortKey: _documentShelf,
           cell: (_, d) =>
@@ -145,6 +146,7 @@ class DocumentsTable extends StatelessWidget {
         RecordColumn(
           id: 'provider',
           label: l10n.documentsProviderLabel,
+          rank: 3,
           flex: 2,
           sortKey: (d) => DocumentsScreen.providerName(d.provider),
           cell: (_, d) => Text(DocumentsScreen.providerName(d.provider)),
@@ -152,12 +154,16 @@ class DocumentsTable extends StatelessWidget {
         RecordColumn(
           id: 'audience',
           label: l10n.documentsColAudience,
+          kind: RecordColumnKind.state,
+          rank: 0,
           flex: 3,
           cell: (_, d) => _audienceChip(l10n, d.minRole),
         ),
         RecordColumn(
           id: 'added',
           label: l10n.documentsColAdded,
+          kind: RecordColumnKind.date,
+          rank: 1,
           flex: 2,
           sortKey: (d) => d.system.createdAt?.millisecondsSinceEpoch ?? 0,
           cell: (_, d) => Text(added(d)),

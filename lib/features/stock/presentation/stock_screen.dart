@@ -204,7 +204,7 @@ class _OnHandList extends ConsumerWidget {
         columns: [
           RecordColumn(id: 'item', label: l10n.acctMapKindItem, flex: 3, cell: (context, row) => Text(row.itemLabel, key: ValueKey(key(row))), sortKey: (row) => row.itemLabel),
           RecordColumn(id: 'where', label: l10n.stockColWhere, flex: 3, cell: (context, row) => Text(where(row)), sortKey: where, sortsAsWritten: true),
-          RecordColumn(id: 'quantity', label: l10n.standaloneInvoiceLineQuantity, numeric: true, cell: (context, row) => Text(quantity(row))),
+          RecordColumn(id: 'quantity', label: l10n.standaloneInvoiceLineQuantity, kind: RecordColumnKind.number, rank: 0, cell: (context, row) => Text(quantity(row))),
         ],
         cardBuilder: (context, row) => ListTile(
           key: ValueKey(key(row)),
@@ -254,9 +254,9 @@ class _MovementsList extends ConsumerWidget {
         columns: [
           RecordColumn(id: 'item', label: l10n.acctMapKindItem, flex: 3, cell: (context, m) => Text(m.itemLabel, key: ValueKey('stock-movement-${m.id}')), sortKey: (m) => m.itemLabel),
           RecordColumn(id: 'route', label: l10n.stockColRoute, flex: 3, cell: (context, m) => Text(route(m)), sortKey: route, sortsAsWritten: true),
-          RecordColumn(id: 'day', label: l10n.numberSequenceDatePart, flex: 2, cell: (context, m) => Text(when(m)), sortKey: (m) => m.occurredAt),
+          RecordColumn(id: 'day', label: l10n.numberSequenceDatePart, kind: RecordColumnKind.date, rank: 1, flex: 2, cell: (context, m) => Text(when(m)), sortKey: (m) => m.occurredAt),
           RecordColumn(id: 'cause', label: l10n.stockColCause, flex: 2, cell: (context, m) => Text(cause(m))),
-          RecordColumn(id: 'quantity', label: l10n.standaloneInvoiceLineQuantity, numeric: true, cell: (context, m) => Text(quantity(m))),
+          RecordColumn(id: 'quantity', label: l10n.standaloneInvoiceLineQuantity, kind: RecordColumnKind.number, rank: 0, cell: (context, m) => Text(quantity(m))),
         ],
         cardBuilder: (context, m) => ListTile(
           key: ValueKey('stock-movement-${m.id}'),

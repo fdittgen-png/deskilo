@@ -91,6 +91,8 @@ Future<_Roles> _open(WidgetTester tester) async {
 }
 
 void main() {
+  // the table measures its values: in the app's font, as at a desk
+  setUpAll(loadRealFonts);
   testWidgets('the roles are a column: each person\'s set', (tester) async {
     await _open(tester);
     expect(find.text('ROLES'), findsOneWidget);

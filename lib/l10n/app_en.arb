@@ -11600,6 +11600,10 @@
       }
     }
   },
+  "billStateWithdrawnShort": "Withdrawn",
+  "@billStateWithdrawnShort": {
+    "description": "State of a bill that gave way to an invoice, in one word in the table of purchases; the first word of billStateWithdrawn"
+  },
   "billSubscription": "Subscription {pct}",
   "@billSubscription": {
     "description": "Bill section header (#132): the member's percentage; the band fee renders as the trailing amount. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).",
@@ -42889,9 +42893,47 @@
   "@invoiceHoldTitle": {
     "description": "#1913 dunning holds: invoiceHoldTitle"
   },
+  "invoiceIntegrityAllBefore": "{count, plural, one{1 invoice, issued before integrity checks} other{All {count} invoices were issued before integrity checks}}",
+  "@invoiceIntegrityAllBefore": {
+    "description": "Above the invoice register when none of its count invoices can be verified, as all are older than the integrity checks",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invoiceIntegrityAllVerified": "{count, plural, one{Integrity verified: 1 invoice} other{Integrity verified: all {count} invoices}}",
+  "@invoiceIntegrityAllVerified": {
+    "description": "Above the invoice register: the fingerprint of every invoice in it matches its document; count is how many",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoiceIntegrityAltered": "Altered since issue",
   "@invoiceIntegrityAltered": {
     "description": "#955/#956 audit follow-ups: invoiceIntegrityAltered"
+  },
+  "invoiceIntegrityCheckRest": "Check the rest",
+  "@invoiceIntegrityCheckRest": {
+    "description": "Button beside how many invoices are verified: checks the invoices that are not checked yet"
+  },
+  "invoiceIntegrityChecking": "Checking the integrity of the invoices…",
+  "@invoiceIntegrityChecking": {
+    "description": "Above the invoice register while the fingerprints of its invoices are checked"
+  },
+  "invoiceIntegrityOfAll": "{count, plural, one{Integrity verified: {verified} of 1 invoice} other{Integrity verified: {verified} of {count} invoices}}",
+  "@invoiceIntegrityOfAll": {
+    "description": "Above the invoice register: how many of its count invoices are verified; the others are marked on their rows or not checked yet [not a count: verified]",
+    "placeholders": {
+      "verified": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "invoiceIntegrityUnverifiable": "Issued before integrity checks",
   "@invoiceIntegrityUnverifiable": {
@@ -45246,6 +45288,34 @@
   "invoicingSourceTransmissions": "E-invoice transmissions",
   "@invoicingSourceTransmissions": {
     "description": "#3587 a source name: the e-invoice transmission statuses"
+  },
+  "invoicingStateOpenOf": "{amount} open",
+  "@invoicingStateOpenOf": {
+    "description": "Beside the state Partly paid of an invoice: what is still open of it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "invoicingStateSettled": "Settled",
+  "@invoicingStateSettled": {
+    "description": "The state of an invoice settled by payment and credit, in a table: one word; the amounts stand beside it"
+  },
+  "invoicingStateSettledOf": "{paid} paid, {credited} credited",
+  "@invoicingStateSettledOf": {
+    "description": "Beside the state Settled of an invoice: what was paid and what was credited",
+    "placeholders": {
+      "paid": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      },
+      "credited": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
   },
   "invoicingStatusAwaitingCustomer": "Waiting for the customer to confirm",
   "@invoicingStatusAwaitingCustomer": {
@@ -74193,7 +74263,7 @@
       }
     }
   },
-  "recordsShownFiltered": "{count, plural, one{{shown} of 1 shown} other{{shown} of {count} shown}} · filter: {filter} ·",
+  "recordsShownFiltered": "{count, plural, one{{shown} of 1 shown} other{{shown} of {count} shown}} · filter: {filter}",
   "@recordsShownFiltered": {
     "description": "a records table: how many rows the filter leaves of all of them [not a count: shown]",
     "placeholders": {

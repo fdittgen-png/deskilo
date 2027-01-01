@@ -29,6 +29,7 @@ import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/record_card_parts.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/view_toggle.dart';
@@ -314,6 +315,7 @@ class _OrdersTable extends StatelessWidget {
   RecordColumn<CustomerOrder> _deliveryColumn(AppLocalizations l10n) => RecordColumn(
       id: 'delivery',
       label: l10n.orderDeliveryColumn,
+      rank: 3,
       staysBeside: false,
       flex: 3,
       sortKey: (o) => o.delivery?.state.index ?? -1,
@@ -327,6 +329,7 @@ class _OrdersTable extends StatelessWidget {
   RecordColumn<CustomerOrder> _paymentColumn(AppLocalizations l10n) => RecordColumn(
     id: 'payment',
     label: l10n.invoicePageMorePayment,
+    rank: 2,
     staysBeside: false,
     flex: 3,
     sortKey: (o) => o.payment.state.index,
@@ -366,6 +369,7 @@ class _OrdersTable extends StatelessWidget {
         RecordColumn(
           id: 'number',
           label: l10n.invoiceRegisterNumber,
+          kind: RecordColumnKind.documentNumber,
           flex: 2,
           hideable: false,
           sortKey: (o) => DocumentNumber(o.reference ?? ''),
@@ -374,6 +378,7 @@ class _OrdersTable extends StatelessWidget {
         RecordColumn(
           id: 'type',
           label: l10n.orderTypeField,
+          rank: 6,
           staysBeside: false,
           flex: 3,
           sortKey: (o) => o.type.index,
@@ -382,6 +387,7 @@ class _OrdersTable extends StatelessWidget {
         RecordColumn(
           id: 'customer',
           label: l10n.invoicingColCustomer,
+          rank: 0,
           flex: 4,
           sortKey: customer,
           cell: (_, o) => Text(customer(o), overflow: TextOverflow.ellipsis),
@@ -389,9 +395,11 @@ class _OrdersTable extends StatelessWidget {
         RecordColumn(
           id: 'state',
           label: l10n.invoicingColStatus,
+          kind: RecordColumnKind.state,
+          rank: 0,
           flex: 3,
           sortKey: (o) => o.status.index,
-          cell: (_, o) => Align(alignment: AlignmentDirectional.centerStart, child: orderRowChip(context, o, deliveriesOn: deliveriesOn)),
+          cell: (_, o) => Align(alignment: AlignmentDirectional.centerStart, child: orderStateChip(l10n, o, deliveriesOn: deliveriesOn)),
         ),
         if (remote.isNotEmpty) remoteOrderColumn(l10n, (o) => remoteOrderOf(remote, o.id)),
         if (deliveriesOn) _deliveryColumn(l10n),
@@ -399,6 +407,8 @@ class _OrdersTable extends StatelessWidget {
         RecordColumn(
           id: 'wanted-by',
           label: l10n.orderFieldRequestedOn,
+          kind: RecordColumnKind.date,
+          rank: 4,
           staysBeside: false,
           flex: 3,
           sortKey: (o) => o.shown?.requestedOn ?? DateTime(0),
@@ -408,6 +418,8 @@ class _OrdersTable extends StatelessWidget {
         RecordColumn(
           id: 'ships-on',
           label: l10n.orderFieldShipsOn,
+          kind: RecordColumnKind.date,
+          rank: 5,
           staysBeside: false,
           flex: 3,
           sortKey: (o) => o.ship.shipOn ?? DateTime(0),
@@ -416,35 +428,37 @@ class _OrdersTable extends StatelessWidget {
         RecordColumn(
           id: 'total',
           label: l10n.invoiceRegisterTotal,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 3,
           sortKey: (o) => o.saidTotals?.totalCents ?? 0,
           cell: (_, o) => Text(amount(o)),
         ),
       ],
-      cardBuilder: (context, o) {
-        // Its number and its customer name the card (#4996: a draft has its number too).
-        // An order of another kind than a sales order says its kind first.
-        final head = [
-          if (o.type != OrderType.sales) orderTypeLabel(l10n, o.type),
-          ?o.reference,
-          if (customer(o).isNotEmpty) customer(o),
-        ];
-        final status = orderRowChip(context, o, deliveriesOn: deliveriesOn);
-        // How much came of a closed order takes a line of its own; every other state stands beside the amount.
-        // where an order stands takes a line of its own; a stored state fits beside the name
-        final standing = o.closed != null || orderStandingText(context, o, deliveriesOn: deliveriesOn) != null;
-        return ListTile(
-          key: ValueKey('order-row-${o.id}'),
-          title: Text(head.isEmpty ? l10n.orderDocName : head.join(' · ')),
-          subtitle: _cardFacts(context, o, wanted(o), standing ? status : null),
-          trailing: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [if (amount(o).isNotEmpty) Text(amount(o)), if (!standing) status],
-          ),
-        );
-      },
+      cardBuilder: (context, o) => _card(context, o, wanted: wanted(o), amount: amount(o)),
+    );
+  }
+
+  /// The card of an order on a phone: its number and its customer, its amount, and where it stands.
+  Widget _card(BuildContext context, CustomerOrder o, {required String wanted, required String amount}) {
+    final l10n = context.l10n;
+    final customer = names[o.subjectId] ?? '';
+    // Its number and its customer name the card (#4996: a draft has its number too).
+    // An order of another kind than a sales order says its kind first.
+    final head = [
+      if (o.type != OrderType.sales) CardPart.words(orderTypeLabel(l10n, o.type)),
+      if (o.reference case final number?) CardPart.figure(number),
+      if (customer.isNotEmpty) CardPart.words(customer),
+    ];
+    final status = orderRowChip(context, o, deliveriesOn: deliveriesOn);
+    // Where an order stands, or how much came of a closed one, takes a line of its own; a stored state stands beside
+    // the amount.
+    final standing = o.closed != null || orderStandingText(context, o, deliveriesOn: deliveriesOn) != null;
+    return ListTile(
+      key: ValueKey('order-row-${o.id}'),
+      title: RecordCardLine(head.isEmpty ? [CardPart.words(l10n.orderDocName)] : head),
+      subtitle: _cardFacts(context, o, wanted, standing ? status : null),
+      trailing: RecordCardEnd(children: [if (amount.isNotEmpty) Text(amount), if (!standing) status]),
     );
   }
 
@@ -464,7 +478,7 @@ class _OrdersTable extends StatelessWidget {
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.xs,
             crossAxisAlignment: WrapCrossAlignment.center,
-            children: facts,
+            children: [for (final fact in facts) WholeOnCard(child: fact)],
           );
   }
 }

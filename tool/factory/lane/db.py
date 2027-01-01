@@ -211,12 +211,13 @@ def fine(r, f):
 
 def moments(today):
     """Every hour of tomorrow, ten o'clock on the six days after, the turn of the month and the nights the clock changes, in UTC."""
-    day = datetime.timedelta(days=1); at = lambda d, h: f'{d:%Y-%m-%d}T{h:02d}:20:00Z'
+    day = datetime.timedelta(days=1); at = lambda d, h, m=20: f'{d:%Y-%m-%d}T{h:02d}:{m:02d}:00Z'
     first = (today.replace(day=1) + 32 * day).replace(day=1)
     sunday = lambda y, m: next(d for d in (datetime.date(y, m, 31) - n * day for n in range(7)) if d.weekday() == 6)
     turns = [d for y in (today.year, today.year + 1) for d in (sunday(y, 3), sunday(y, 10)) if d > today][:2]
     return ([at(today + day, h) for h in range(24)] + [at(today + n * day, 10) for n in range(2, 8)]
-            + [at(first - day, 22), at(first, 0)] + [at(d - day, 23) for d in turns])
+            # five past midnight in Paris, in summer and in winter: what began ten minutes ago began in the month before (#5806)
+            + [at(first - day, 22, 5), at(first - day, 22), at(first - day, 23, 5), at(first, 0)] + [at(d - day, 23) for d in turns])
 
 
 def at_other_hours(data, tmp, files):

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../providers/credit_providers.dart';
 import 'purchase_tax_sheet.dart';
 
@@ -18,16 +19,14 @@ Future<void> showPurchaseTaxSheet(BuildContext context, {required String workspa
 );
 
 /// A small mark in a row of the purchases table for a bill whose VAT is missing. Its words say what is missing and who
-/// can state it, or that the document is not [approved] yet.
-class PurchaseVatMissingMark extends StatelessWidget {
-  const PurchaseVatMissingMark({required this.approved, super.key});
-
-  final bool approved;
-
-  @override
-  Widget build(BuildContext context) => Tooltip(
-    message: approved ? context.l10n.purchaseTaxMissing : context.l10n.purchaseTaxMissingOpen,
-    child: const Icon(Icons.rule_outlined, size: 18),
+/// can state it, or that the document is not [approved] yet. A records table measures it and reads its words.
+Widget purchaseVatMissingMark(AppLocalizations l10n, {required bool approved, Key? key}) {
+  final words = approved ? l10n.purchaseTaxMissing : l10n.purchaseTaxMissingOpen;
+  return Tooltip(
+    key: key,
+    message: words,
+    excludeFromSemantics: true,
+    child: Icon(Icons.rule_outlined, size: 18, semanticLabel: words),
   );
 }
 

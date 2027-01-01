@@ -5,6 +5,12 @@
 // that scrolls sideways and says so (EdgeFadeScroll, the filter row of
 // Alerts and the Agenda), never five rows of chips above the first record;
 // the column choice is left out there, because a phone shows cards.
+//
+// A filter with nothing behind it is not offered, unless it is chosen: a
+// person reads what there is. What is behind it is counted over every record
+// read, whatever is typed, so typing takes no filter away; where the records
+// are not all read, a filter that finds none so far stays. And none goes
+// while the pointer or the keyboard's focus is among them.
 import 'package:flutter/material.dart';
 
 import '../../l10n/context_l10n.dart';
@@ -14,7 +20,7 @@ import 'records_table_cells.dart';
 import 'records_table_controller.dart';
 import 'records_table_model.dart';
 
-class RecordsToolbar<T> extends StatelessWidget {
+class RecordsToolbar<T> extends StatefulWidget {
   const RecordsToolbar({
     required this.controller,
     required this.filter,
@@ -22,6 +28,7 @@ class RecordsToolbar<T> extends StatelessWidget {
     required this.onToggleColumn,
     required this.compact,
     this.counted = true,
+    this.complete = true,
     this.fieldKey,
     this.hint,
     super.key,
@@ -40,12 +47,56 @@ class RecordsToolbar<T> extends StatelessWidget {
 
   /// Whether the chips say how many rows they keep ([RecordsTable.counted]).
   final bool counted;
+
+  /// Whether every record is read ([RecordsTable.complete]): only then is a filter that finds none empty.
+  final bool complete;
   final Key? fieldKey;
   final String? hint;
 
   @override
-  Widget build(BuildContext context) {
-    final c = controller;
+  State<RecordsToolbar<T>> createState() => _RecordsToolbarState<T>();
+}
+
+class _RecordsToolbarState<T> extends State<RecordsToolbar<T>> {
+  /// The filters offered now, by id.
+  Set<String> _offered = const {};
+  bool _pointed = false;
+  bool _focused = false;
+
+  /// The filters there is something behind, the one chosen, and those already offered while somebody is at them.
+  List<RecordChip<T>> _chips(Map<String, int> counts) {
+    final c = widget.controller;
+    final behind = c.query.text.trim().isEmpty ? counts : chipCounts(c.rows, '', searchText: c.searchText, chips: c.chips);
+    final held = _pointed || _focused;
+    final offered = [
+      for (final chip in c.chips)
+        if (chip.id == c.query.chip ||
+            (behind[chip.id] ?? 0) > 0 ||
+            (chip.total == null && !(widget.counted && widget.complete)) ||
+            (held && _offered.contains(chip.id)))
+          chip,
+    ];
+    _offered = {for (final chip in offered) chip.id};
+    return offered;
+  }
+
+  @override
+  Widget build(BuildContext context) => MouseRegion(
+    onEnter: (_) => setState(() => _pointed = true),
+    onExit: (_) => setState(() => _pointed = false),
+    child: Focus(
+      canRequestFocus: false,
+      skipTraversal: true,
+      onFocusChange: (on) {
+        if (mounted) setState(() => _focused = on);
+      },
+      child: _bar(context),
+    ),
+  );
+
+  Widget _bar(BuildContext context) {
+    final c = widget.controller;
+    final counted = widget.counted;
     final counts = chipCounts(
       c.rows,
       c.query.text,
@@ -54,14 +105,14 @@ class RecordsToolbar<T> extends StatelessWidget {
       chips: c.chips,
     );
     final field = RecordsFilterField(
-      controller: filter.text,
-      focusNode: filter.focus,
-      fieldKey: fieldKey,
-      hint: hint,
+      controller: widget.filter.text,
+      focusNode: widget.filter.focus,
+      fieldKey: widget.fieldKey,
+      hint: widget.hint,
       onChanged: (t) => c.setQuery(c.query.copyWith(text: t)),
     );
     final chips = [
-      for (final chip in c.chips)
+      for (final chip in _chips(counts))
         FilterChip(
           key: ValueKey('records-chip-${chip.id}'),
           label: Text(counted ? '${chip.label} ${counts[chip.id] ?? 0}' : chip.label),
@@ -76,8 +127,10 @@ class RecordsToolbar<T> extends StatelessWidget {
       AppSpacing.md,
       AppSpacing.xs,
     );
-    if (compact) {
-      return Padding(
+    if (widget.compact) {
+      // as wide as the list, so that it starts where the cards do with one filter in it as with five
+      return Container(
+        width: double.infinity,
         padding: padding.copyWith(left: 0, right: 0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -110,7 +163,7 @@ class RecordsToolbar<T> extends StatelessWidget {
         children: [
           field,
           ...chips,
-          if (columns.any((col) => col.hideable)) _columnChoice(context),
+          if (widget.columns.any((col) => col.hideable)) _columnChoice(context),
         ],
       ),
     );
@@ -118,12 +171,12 @@ class RecordsToolbar<T> extends StatelessWidget {
 
   Widget _columnChoice(BuildContext context) => MenuAnchor(
     menuChildren: [
-      for (final col in columns)
+      for (final col in widget.columns)
         if (col.hideable)
           CheckboxMenuButton(
             key: ValueKey('records-column-${col.id}'),
-            value: !controller.hidden.contains(col.id),
-            onChanged: (_) => onToggleColumn(col.id),
+            value: !widget.controller.hidden.contains(col.id),
+            onChanged: (_) => widget.onToggleColumn(col.id),
             child: Text(col.label),
           ),
     ],

@@ -294,6 +294,8 @@ class _Filers extends ConsumerWidget {
         RecordColumn(
           id: 'from',
           label: l10n.taxRefValidFrom,
+          kind: RecordColumnKind.date,
+          rank: 1,
           flex: 2,
           sortKey: (p) => p.facts.validFrom,
           cell: (_, p) => Text(format.date(p.facts.validFrom)),
@@ -301,6 +303,7 @@ class _Filers extends ConsumerWidget {
         RecordColumn(
           id: 'office',
           label: l10n.vatFilingProfileTaxOffice,
+          rank: 2,
           flex: 3,
           sortKey: office,
           cell: (_, p) => Text(office(p), overflow: TextOverflow.ellipsis),
@@ -308,6 +311,8 @@ class _Filers extends ConsumerWidget {
         RecordColumn(
           id: 'state',
           label: l10n.masterListState,
+          kind: RecordColumnKind.state,
+          rank: 0,
           staysBeside: false,
           cell: (_, p) => Text(p.retired ? l10n.expenseCategoryRetiredMark : ''),
         ),

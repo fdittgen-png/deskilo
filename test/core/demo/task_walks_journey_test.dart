@@ -24,6 +24,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_journey.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 /// Opens the walk's link at a desk window: the Demo, its space, its persona and its screen.
 Future<(DemoJourney, ProviderContainer)> _open(
@@ -55,6 +56,9 @@ Future<void> _settle(WidgetTester tester) async {
 String _path(ProviderContainer c) => c.read(routerProvider).routeInformationProvider.value.uri.path;
 
 void main() {
+  // the table measures its values: in the app's font, as at a desk
+  setUpAll(loadRealFonts);
+
   testWidgets('walk 1: Chiara owes two late invoices; U-2026-04-01 is its total less her payment, late since 8 May', (
     tester,
   ) async {

@@ -18,7 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'matrix.dart';
 
 /// Screens named in the matrix, measured or not. RATCHET: up only.
-const _screenFloor = 21;
+const _screenFloor = 31;
 
 /// Screen × axis cells actually asserted. RATCHET: up only.
 ///
@@ -33,7 +33,8 @@ const _screenFloor = 21;
 // #4022: the member directory and three Me screens add 24 measured cells.
 // #4022: the dark axis adds a measured cell to every row.
 // #4022: eight more rows walk the locale axis.
-const _cellFloor = 163;
+// #5831: eleven desks of records are walked with the longest they hold.
+const _cellFloor = 174;
 
 /// Every gap reason carries the issue that owns it and the date it was
 /// written, so a reason cannot rot unnoticed into a permanent excuse.
@@ -59,7 +60,7 @@ void main() {
         expect(row.covers(axis) || row.gaps.containsKey(axis), isTrue,
             reason: '${row.screen} says nothing about ${axis.name}');
       }
-      expect(row.axes.isEmpty || row.pump != null, isTrue,
+      expect(row.axes.difference({MatrixAxis.records}).isEmpty || row.pump != null, isTrue,
           reason: '${row.screen} claims axes with no pump to run them');
     }
   });
@@ -75,7 +76,7 @@ void main() {
   });
 
   // A row may claim an axis no file walks — the claim would then be
-  // coverage on paper. The two walkers are read as text rather than
+  // coverage on paper. The walkers are read as text rather than
   // executed: each `matrixRowsFor(MatrixAxis.x)` call is the proof that
   // axis x is run over its rows.
   test('every axis a row claims is walked by a test file', () {
@@ -84,6 +85,7 @@ void main() {
       'test/a11y/responsive_matrix_test.dart',
       'test/a11y/screen_guidelines_test.dart',
       'test/i18n/screen_locales_test.dart',
+      'test/a11y/records_desks_walk.dart',
     ]) {
       final source = File(path).readAsStringSync();
       for (final match
