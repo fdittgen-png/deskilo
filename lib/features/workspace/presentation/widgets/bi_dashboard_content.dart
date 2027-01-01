@@ -18,6 +18,7 @@ import '../../domain/bi_sales_from.dart';
 import '../../domain/kpi_classes.dart' show heldKpiIds;
 import '../../domain/kpi_contract.dart';
 import '../../domain/kpi_session_sales.dart' show isSessionSalesKpi;
+import '../../domain/kpi_unit.dart';
 import 'bi_comparison_label.dart';
 import 'bi_module_section.dart' show BiModuleView, biChangeLabel;
 import 'bi_session_views.dart' show sessionNoneText;
@@ -358,12 +359,17 @@ class _DashboardBuilder {
               l10n.biProjectionLabel,
             ),
       format: format,
+      counts: KpiUnit.fromWire(module.metric.unit) == KpiUnit.count,
       periodLabel: periodLabel,
       shortLabel: (p) => _biShortPeriodLabel(p, locale),
       kindLabel: kindLabel,
       projectedLabel: l10n.biProjectionLabel,
       noDataLabel: l10n.biNoDataLabel,
-      partialLabel: l10n.biRunningLabel,
+      standingLabel: (standing) => switch (standing) {
+        BiStanding.whole => null,
+        BiStanding.running => l10n.biRunningLabel,
+        BiStanding.incomplete => l10n.biIncompleteLabel,
+      },
       noComparisonLabel: l10n.biDeltaNone,
       evolutionTitle: l10n.biEvolutionTitle,
       compareTitle: l10n.biCompareTitle,

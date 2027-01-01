@@ -42,6 +42,10 @@
   "@itemGroupPurchaseFactor": {
     "description": "#4361 G12 proposals: the factor of the proposed purchase unit, one number or a fraction"
   },
+  "itemGroupPurchaseFactorName": "Lagereinheiten je Einkaufseinheit",
+  "@itemGroupPurchaseFactorName": {
+    "description": "The name of a factor before its value in a list of settings (\"Inventory units per purchase unit: 12\")"
+  },
   "itemGroupReorderPoint": "Standard-Meldebestand",
   "@itemGroupReorderPoint": {
     "description": "#4361 G12 proposals: the reorder point a group proposes to an item that has none"

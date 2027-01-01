@@ -3,6 +3,7 @@
 // What changed a group before, in its sheet.
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../domain/item_groups.dart';
 import 'item_group_text.dart';
@@ -18,6 +19,7 @@ class ItemGroupHistoryBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final format = appFormatOf(context);
     return FutureBuilder<List<GroupHistoryRow>>(
       future: port.history(workspaceId, groupId: groupId),
       builder: (context, snapshot) {
@@ -32,8 +34,8 @@ class ItemGroupHistoryBlock extends StatelessWidget {
               Text(
                 l10n.itemGroupHistoryLine(
                   itemGroupParamLabel(l10n, r.parameter),
-                  itemGroupValueText(l10n, r.parameter, r.oldValue),
-                  itemGroupValueText(l10n, r.parameter, r.newValue),
+                  itemGroupValueText(l10n, format, r.parameter, r.oldValue),
+                  itemGroupValueText(l10n, format, r.parameter, r.newValue),
                   r.affected,
                 ),
               ),

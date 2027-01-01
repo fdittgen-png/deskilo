@@ -6,6 +6,8 @@
 // real places add up to [onHand]. Pure: the port, the answer and what a person reads off it.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'optional_code_read.dart';
+
 /// One place that holds the item, with what it holds there.
 class WhereIsPlace {
   const WhereIsPlace({
@@ -34,7 +36,7 @@ class WhereIsPlace {
       variantId: r.stringOrNull('variant_id'),
       variantLabel: r.stringOrNull('variant_label'),
       lotId: r.stringOrNull('lot_id'),
-      lotCode: r.stringOrNull('lot_code'),
+      lotCode: r.codeOrNull('lot_code'),
       expiresOn: r.stringOrNull('expires_on'),
     );
   }

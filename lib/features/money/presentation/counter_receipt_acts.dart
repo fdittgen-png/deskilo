@@ -32,6 +32,7 @@ import 'counter_receipt_sheets.dart';
 import 'till_invoice_payment_task.dart' show tillOpenSessionId;
 import 'till_second_person_dialog.dart';
 import 'till_text.dart';
+import 'widgets/purchase_labels.dart' show quantityTextInUnit;
 
 /// The request id of each one-tap act, per receipt revision, for as long as the app runs.
 final Map<String, String> _onceIds = {};
@@ -175,12 +176,13 @@ class CounterReceiptActs extends ConsumerWidget {
 
   Future<void> _share(BuildContext context, WidgetRef ref, MoneyFormat money) async {
     final l10n = context.l10n;
+    final format = appFormatOf(context);
     final text = counterReceiptText(
       receipt,
-      title: l10n.counterSaleShareTitle,
+      words: (title: l10n.counterSaleShareTitle, total: l10n.counterSaleTotalLabel, tax: l10n.counterSaleTaxLabel),
       money: money.formatMinor,
-      total: l10n.counterSaleTotalLabel,
-      tax: l10n.counterSaleTaxLabel,
+      quantity: (line) => quantityTextInUnit(l10n, format, line.quantity, line.unit),
+      time: format.dateTime,
     );
     try {
       await ref.read(textSharerProvider)(text);

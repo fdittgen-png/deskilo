@@ -42,19 +42,22 @@ class PageBackButton extends StatelessWidget {
     return home;
   }
 
-  /// Pops to the page below, or goes to the address above this one.
+  /// Pops to the page below, or goes to the address above this one: what every back of a page does that may have been
+  /// opened by a link.
+  static void leave(BuildContext context, {String home = '/'}) {
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) {
+      navigator.pop();
+      return;
+    }
+    final router = GoRouter.of(context);
+    router.go(parentOf(router, router.routeInformationProvider.value.uri, home: home));
+  }
+
   @override
   Widget build(BuildContext context) => IconButton(
     icon: const BackButtonIcon(),
     tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-    onPressed: () {
-      final navigator = Navigator.of(context);
-      if (navigator.canPop()) {
-        navigator.pop();
-        return;
-      }
-      final router = GoRouter.of(context);
-      router.go(parentOf(router, router.routeInformationProvider.value.uri, home: home));
-    },
+    onPressed: () => leave(context, home: home),
   );
 }

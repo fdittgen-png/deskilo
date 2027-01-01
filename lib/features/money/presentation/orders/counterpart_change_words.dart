@@ -6,6 +6,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/counterpart.dart';
+import '../widgets/purchase_labels.dart';
 
 /// What [now] changed against [before], one sentence for each thing; empty for a first version.
 List<String> counterpartChangeWords(
@@ -59,7 +60,7 @@ List<String> _lineWords(
   CounterpartLine before,
   CounterpartLine now,
 ) {
-  String quantity(CounterpartLine l) => format.quantityText('${l.quantity}', unit: l.unit);
+  String quantity(CounterpartLine l) => quantityTextInUnit(l10n, format, '${l.quantity}', l.unit);
   final words = [
     if (before.description != now.description) l10n.counterpartWordsChanged(now.description, before.description),
     if (before.quantity != now.quantity || before.unit != now.unit)

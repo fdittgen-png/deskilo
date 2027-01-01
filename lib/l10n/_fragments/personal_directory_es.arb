@@ -7,5 +7,5 @@
   "settingHintPersonalMessageDirectoryPageSize": "Cuántos espacios, personas o grupos muestra la nueva conversación a la vez; los siguientes llegan con Mostrar más.",
   "settingLabelPersonalMessageDirectoryQueryLength": "Búsqueda más larga en el directorio",
   "settingHintPersonalMessageDirectoryQueryLength": "El texto más largo que busca el directorio de la nueva conversación. Una búsqueda más larga se rechaza, nunca se recorta.",
-  "settingUnitCharacters": "caracteres"
+  "settingUnitCharacters": "{count, plural, one{carácter} other{caracteres}}"
 }

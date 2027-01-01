@@ -168,7 +168,7 @@ class RouteEnv implements AccessContext {
 
   /// #3926 — `/money/cash`: refused without the money tab; at the desk,
   /// where its doors are the Cash group's entries, the first one the person
-  /// may open ([cashDeskLanding]). A phone keeps the page.
+  /// may open ([cashDeskLanding]), and they are told so. A phone keeps the page.
   ///
   /// Only who arrives is sent on. A page that changes under an open form takes
   /// the form with it, so a cash page opened before the window became the
@@ -181,7 +181,7 @@ class RouteEnv implements AccessContext {
     if (!ref.read(openRightsProvider).whole) return null;
     if (_stands(context, state.matchedLocation)) return null;
     return deskShownAt(context, '/money/cash', inBusiness: true)
-        ? cashDeskLanding(this)
+        ? closed(RouteRefusal.cashInMenu, to: cashDeskLanding(this))
         : null;
   }
 

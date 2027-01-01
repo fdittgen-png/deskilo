@@ -164,7 +164,7 @@ void main() {
         expect(port.sent, isEmpty);
         expect(find.text(_en.goodsDeliverPiecesMissing('1')), findsOneWidget);
         await _scan(tester, 'B');
-        expect(find.text(_en.goodsDeliverPieces('2', '2')), findsOneWidget);
+        expect(find.text(_en.goodsDeliverPieces('2', 2)), findsOneWidget);
         await _tap(tester, 'goods-deliver-submit');
         final picks = port.sent.single.extras.picks;
         expect(picks.keys, ['drills']);
@@ -181,7 +181,7 @@ void main() {
         await _scan(tester, 'ZZ');
         expect(find.text(_en.goodsDeliverPickUnknown('ZZ')), findsOneWidget);
         await _tap(tester, 'goods-deliver-drop-drills-A');
-        expect(find.text(_en.goodsDeliverPieces('0', '2')), findsOneWidget);
+        expect(find.text(_en.goodsDeliverPieces('0', 2)), findsOneWidget);
       });
 
       testWidgets('a scanned lot takes the quantity of its line, and must come to it', (tester) async {
@@ -208,7 +208,7 @@ void main() {
         await tester.tap(find.text('NORTH').last);
         await _frames(tester);
         expect(find.text(_en.goodsDeliverTakenBack('NORTH', 'A')), findsOneWidget);
-        expect(find.text(_en.goodsDeliverPieces('1', '2')), findsOneWidget);
+        expect(find.text(_en.goodsDeliverPieces('1', 2)), findsOneWidget);
       });
 
       testWidgets('everything in one other place: that place is proposed, said and sent', (tester) async {
@@ -321,7 +321,7 @@ void main() {
         await _scan(tester, 'B');
         await _tap(tester, 'goods-deliver-submit');
         expect(find.text(_en.goodsDeliverPickAt('Drill', _en.goodsDeliverPickGone('B'))), findsOneWidget);
-        expect(find.text(_en.goodsDeliverPieces('2', '2')), findsOneWidget);
+        expect(find.text(_en.goodsDeliverPieces('2', 2)), findsOneWidget);
         await _tap(tester, 'goods-deliver-submit');
         expect(port.sent.single.extras.picks['drills'], hasLength(2));
       });

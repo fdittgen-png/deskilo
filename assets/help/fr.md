@@ -1447,7 +1447,7 @@ Vous voulez un seul endroit qui répond : quelque chose a-t-il besoin de moi auj
 **Étapes**
 
 1. Ouvrez [Ce qui vous attend](app:/attention) depuis le menu. Sur la vue d'ensemble, **À traiter** montre les cinq premières lignes et dit combien de tâches cela fait (« 5 tâches affichées sur 6 ») ; « Voir les 6 » ouvre la liste entière.
-2. Lisez le résumé en haut (« 3 choses vous attendent »), puis les lignes sous leurs titres : **L’argent qui sort**, **Une personne qui attend**, **Le travail qui attend**, **Un mois qui se clôt**, **Une configuration qui ne fait pas ce qu’elle dit** et, en dernier, **Pour vous**. Chaque titre indique combien de lignes il compte. Les retards les plus coûteux viennent d'abord, et sous un titre ce qui est en retard ou attend depuis le plus longtemps vient en premier.
+2. Lisez le résumé en haut (« 3 choses vous attendent »), puis les lignes sous leurs titres : **L’argent qui sort**, **L’argent qui rentre**, **Une personne qui attend**, **Le travail qui attend**, **Un mois qui se clôt**, **Une configuration qui ne fait pas ce qu’elle dit** et, en dernier, **Pour vous**. Chaque titre indique combien de lignes il compte. Les retards les plus coûteux viennent d'abord, et sous un titre ce qui est en retard ou attend depuis le plus longtemps vient en premier.
 3. Touchez une ligne pour la traiter : elle ouvre l'écran où le travail se fait.
 
 **Bon à savoir**

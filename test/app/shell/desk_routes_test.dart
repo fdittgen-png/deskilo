@@ -169,13 +169,13 @@ void main() {
 
   testWidgets('a place whose entry is off: the desk renders, nothing is '
       'selected, nothing throws', (tester) async {
-    // The status page opens with its own feature; its place, the Money tab,
-    // is not offered without the money tab.
-    final router = await _pump(tester, off: {WorkspaceFeature.moneyTab});
-    await _go(tester, router, '/money/status');
-    expect(router.state.uri.path, '/money/status');
+    // The kiosks open with a function of their own; their place, the badges,
+    // is not offered without badges.
+    final router = await _pump(tester, off: {WorkspaceFeature.nfcBadges});
+    await _go(tester, router, '/badge-kiosks');
+    expect(router.state.uri.path, '/badge-kiosks');
     expect(_key('shell-sidebar'), findsOneWidget);
-    expect(_key('drawer-tab-3'), findsNothing);
+    expect(_key('drawer-nfc-config'), findsNothing);
     final selected = tester
         .widgetList<ListTile>(
           find.descendant(
@@ -186,8 +186,8 @@ void main() {
         .where((t) => t.selected);
     expect(selected, isEmpty);
     expect(_crumbs(tester), isEmpty);
-    // No place: the app's name alone (#3605).
-    expect(_windowTitle(tester), 'DesKilo');
+    // No place: the window has the page's own name (#5829).
+    expect(_windowTitle(tester), startsWith(_en.kioskDevicesTitle));
     expect(tester.takeException(), isNull);
   });
 

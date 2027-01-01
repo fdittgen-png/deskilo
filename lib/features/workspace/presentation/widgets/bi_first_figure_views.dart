@@ -6,7 +6,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_overview.dart';
 import 'bi_module_section.dart';
-import 'bi_overview_views.dart' show overviewCountCell;
+import 'bi_overview_views.dart' show biCountCell;
 import 'bi_tile_face.dart';
 
 /// The words one of these figures takes from the language.
@@ -42,7 +42,7 @@ BiModuleView _countView(
   String Function(AppLocalizations l10n, int days)? ahead,
 }) => BiModuleView(
   title: title,
-  value: overviewCountCell,
+  value: biCountCell,
   basis: (m, l10n, locale) => '',
   note: _todayOnly,
   counted: (m, l10n, locale) => const [],

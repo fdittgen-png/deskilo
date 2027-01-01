@@ -157,14 +157,15 @@ class GroupUnitProposals {
   ];
 }
 
-/// The label of a unit proposal of a group, or null when [param] is none.
+/// What a unit proposal of a group is called before its value, or null when [param] is none. A factor has a name of its own
+/// here: the sentence that says how to fill it in stands at its field.
 String? groupUnitParamLabel(AppLocalizations l10n, String param) => switch (param) {
   groupParamPurchaseUnit => l10n.itemGroupPurchaseUnit,
-  groupParamPurchaseFactorNum || groupParamPurchaseFactorDen => l10n.itemGroupPurchaseFactor,
+  groupParamPurchaseFactorNum || groupParamPurchaseFactorDen => l10n.itemGroupPurchaseFactorName,
   groupParamReceiveUnit => l10n.itemGroupReceiveUnit,
-  groupParamReceiveFactorNum || groupParamReceiveFactorDen => l10n.itemGroupReceiveFactor,
+  groupParamReceiveFactorNum || groupParamReceiveFactorDen => l10n.itemGroupReceiveFactorName,
   groupParamSaleUnit => l10n.itemGroupSaleUnit,
-  groupParamSaleFactorNum || groupParamSaleFactorDen => l10n.itemGroupSaleFactor,
+  groupParamSaleFactorNum || groupParamSaleFactorDen => l10n.itemGroupSaleFactorName,
   groupParamSalePrice => l10n.itemGroupSalePrice,
   _ => null,
 };

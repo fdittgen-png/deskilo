@@ -15,6 +15,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_pay_place.dart';
 import 'standalone/line_unit_text.dart' show lineUnitName;
+import 'widgets/purchase_labels.dart';
 
 /// The smallest letters a price or a key's words are painted in.
 const double _smallest = 10;
@@ -116,7 +117,7 @@ Widget tillKeyLabel(BuildContext context, TillKey item) {
     if (item.hasVariants) line(l10n.tillKeyVariants, 'till-key-variants'),
     if (item.weighed) line(l10n.tillWeighByWeight, 'till-key-weighed'),
     if (parsed != null)
-      line(l10n.tillKeyInStock(appFormatOf(context).shownQuantity(parsed, unit: lineUnitName(l10n, code: item.unit))), 'till-key-stock'),
+      line(l10n.tillKeyInStock(quantityWithUnit(l10n, parsed, item.unit, shown: appFormatOf(context).shownQuantity(parsed))), 'till-key-stock'),
   ];
   return _ItemFace(item: item, price: price, more: more);
 }

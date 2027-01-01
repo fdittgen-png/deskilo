@@ -1,6 +1,6 @@
 {
   "payConfigSettlementsFetch": "Auszahlungen abrufen",
-  "payConfigSettlementsFetched": "{count} Auszahlungen erfasst",
+  "payConfigSettlementsFetched": "{count, plural, one{{count} Auszahlung erfasst} other{{count} Auszahlungen erfasst}}",
   "payConfigSettlementsReviewTitle": "Zu prüfende Abrechnungsmeldungen",
   "payConfigSettlementCostsChanged": "{settlement}: Der Anbieter hat die Kosten nach der Erfassung geändert. Nichts aus der neuen Meldung wurde gebucht.",
   "payConfigSettlementAmountChanged": "{settlement}: Der Anbieter hat den Betrag nach der Erfassung geändert. Nichts aus der neuen Meldung wurde gebucht.",

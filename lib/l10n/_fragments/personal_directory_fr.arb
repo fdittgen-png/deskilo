@@ -7,5 +7,5 @@
   "settingHintPersonalMessageDirectoryPageSize": "Combien d’espaces, de personnes ou de groupes la nouvelle discussion liste à la fois ; les suivants viennent avec Afficher plus.",
   "settingLabelPersonalMessageDirectoryQueryLength": "Recherche la plus longue dans l’annuaire",
   "settingHintPersonalMessageDirectoryQueryLength": "Le texte le plus long que l’annuaire de la nouvelle discussion recherche. Une recherche plus longue est refusée, jamais tronquée.",
-  "settingUnitCharacters": "caractères"
+  "settingUnitCharacters": "{count, plural, =0{caractère} one{caractère} other{caractères}}"
 }

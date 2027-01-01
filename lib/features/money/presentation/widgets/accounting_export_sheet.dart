@@ -8,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/accounting_capability.dart';
+import '../../domain/accounting_export_formats.dart' show exportFormatOf;
 import '../../domain/accounting_format.dart';
 import '../../domain/accounting_targets_saft.dart';
 import '../../domain/book_report.dart';
@@ -254,6 +255,13 @@ class AccountingFormatTile extends StatelessWidget {
         FormatClaim.subset => l10n.exportClaimSubset,
       };
 }
+
+/// The name the person chose the format [formatId] by, for a log that keeps its id: [accountingFormatName] of the
+/// registered format, and a plain word for one this app no longer offers, never the id.
+String accountingFormatNameOf(AppLocalizations l10n, String formatId) => switch (exportFormatOf(formatId)) {
+  final format? => accountingFormatName(l10n, format),
+  null => l10n.accountingExportsFormatOther,
+};
 
 /// The name of [format] on screen: by its writer family (#4418); the SAF-T
 /// Financial family names its country's file, and a format without words of

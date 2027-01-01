@@ -108,16 +108,16 @@
   "@setupGrowRemindersPreviewNote": {
     "description": "#2875 setup grow steps: setupGrowRemindersPreviewNote"
   },
-  "setupGrowRemindersFirst": "Reminder 1: once the {days} days to pay have passed.",
+  "setupGrowRemindersFirst": "Reminder 1: {days, plural, one{once the {days} day to pay has passed} other{once the {days} days to pay have passed}}.",
   "@setupGrowRemindersFirst": {
     "description": "#2875 setup grow steps: setupGrowRemindersFirst",
     "placeholders": {
       "days": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
-  "setupGrowRemindersNext": "Reminder {level}: {days} days after the previous one.",
+  "setupGrowRemindersNext": "Reminder {level}: {days, plural, one{{days} day} other{{days} days}} after the previous one.",
   "@setupGrowRemindersNext": {
     "description": "#2875 setup grow steps: setupGrowRemindersNext",
     "placeholders": {
@@ -125,7 +125,7 @@
         "type": "String"
       },
       "days": {
-        "type": "String"
+        "type": "int"
       }
     }
   },

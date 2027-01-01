@@ -8,7 +8,7 @@
   "settingChoicePurchaseItemCostMethodAverage": "La moyenne de ses achats",
   "settingChoicePurchaseItemCostMethodLast": "Celui de son dernier achat",
   "biItemPricesTitle": "Prix des articles par fournisseur",
-  "biItemPricesBasis": "{lines} lignes d’achat de {items} articles",
+  "biItemPricesBasis": "{lines, plural, one{{lines} ligne d’achat} other{{lines} lignes d’achat}} de {items, plural, one{{items} article} other{{items} articles}}",
   "biItemPricesDefinition": "Les lignes d’achat approuvées qui nomment un article, datées de la période : ce qu’elles coûtent (HT plus la taxe non récupérable). Le tableau donne le prix unitaire de chaque article par fournisseur. Les avoirs sont laissés de côté.",
   "biItemProductTitle": "Marge par produit",
   "biItemProductBasis": "Vendu {revenue} HT, coût {cost} ({method})",

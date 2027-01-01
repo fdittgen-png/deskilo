@@ -253,6 +253,15 @@ class DemoStockReorder implements StockReorder {
     return rows;
   }
 
+  /// [needed] of [itemId], in its inventory unit, as whole units of [unit]: rounded up, as the server does, which leaves it
+  /// as it is where the unit has no conversion.
+  ExactQuantity _bought(String itemId, String unit, ExactQuantity needed) {
+    if (unit == _ledger.itemOf(itemId)?.unit) return needed;
+    final one = _ledger.inInventoryUnit(itemId, unit, ExactQuantity.parse('1'));
+    if (one == null || one.isZero) return needed;
+    return ExactQuantity.parse('${(needed.micro + one.micro - BigInt.one) ~/ one.micro}');
+  }
+
   @override
   Future<ReplenishmentList> replenishment(String workspaceId, {String? siteId}) async {
     final all = await low(workspaceId, siteId: siteId);
@@ -285,7 +294,8 @@ class DemoStockReorder implements StockReorder {
           siteCode: r.siteCode,
           articleRef: article.ref,
           unit: article.unit,
-          quantity: r.proposed!,
+          quantity: _bought(r.itemId, article.unit, r.proposed!),
+          needed: r.proposed,
         ),
       );
     }

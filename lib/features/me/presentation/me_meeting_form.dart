@@ -340,7 +340,8 @@ class _Times extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final words = MaterialLocalizations.of(context);
+    final format = personalFormatOf(context);
+    String clock(TimeOfDay at) => format.timeOfDay(at.hour * 60 + at.minute);
     final problem = FormErrorsScope.maybeOf(context)?.errors[_times];
     Future<void> pick({required bool start}) async {
       final picked = await showAppTimePicker(context: context, initialTime: start ? when.from : when.to);
@@ -364,13 +365,13 @@ class _Times extends StatelessWidget {
             OutlinedButton.icon(
               key: const ValueKey('me-meeting-starts'),
               icon: const Icon(Icons.schedule_outlined),
-              label: Text(l10n.meMeetingStartsAt(words.formatTimeOfDay(when.from))),
+              label: Text(l10n.meMeetingStartsAt(clock(when.from))),
               onPressed: () => pick(start: true),
             ),
             OutlinedButton.icon(
               key: const ValueKey('me-meeting-ends'),
               icon: const Icon(Icons.schedule_outlined),
-              label: Text(l10n.meMeetingEndsAt(words.formatTimeOfDay(when.to))),
+              label: Text(l10n.meMeetingEndsAt(clock(when.to))),
               onPressed: () => pick(start: false),
             ),
           ],

@@ -79,43 +79,51 @@
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
-  "standaloneUnitHoursCount": "{count, plural, one{{count} hour} other{{count} hours}}",
+  "standaloneUnitHoursCount": "{count, plural, one{{quantity} hour} other{{quantity} hours}}",
   "@standaloneUnitHoursCount": {
-    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours); {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
-  "standaloneUnitPiecesCount": "{count, plural, one{{count} piece} other{{count} pieces}}",
+  "standaloneUnitPiecesCount": "{count, plural, one{{quantity} piece} other{{quantity} pieces}}",
   "@standaloneUnitPiecesCount": {
-    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours); {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
-  "standaloneUnitDaysCount": "{count, plural, one{{count} day} other{{count} days}}",
+  "standaloneUnitDaysCount": "{count, plural, one{{quantity} day} other{{quantity} days}}",
   "@standaloneUnitDaysCount": {
-    "description": "#5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)",
+    "description": "#5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days); {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
-  "standaloneUnitJobsCount": "{count, plural, one{{count} job} other{{count} jobs}}",
+  "standaloneUnitJobsCount": "{count, plural, one{{quantity} job} other{{quantity} jobs}}",
   "@standaloneUnitJobsCount": {
-    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours); {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
@@ -321,43 +329,51 @@
   "@standaloneUnitFlatRate": {
     "description": "Unit of a line sold at one price for the whole"
   },
-  "standaloneUnitWeeksCount": "{count, plural, one{{count} week} other{{count} weeks}}",
+  "standaloneUnitWeeksCount": "{count, plural, one{{quantity} week} other{{quantity} weeks}}",
   "@standaloneUnitWeeksCount": {
-    "description": "A line's quantity in weeks, as a person reads it and as the document prints it",
+    "description": "A line's quantity in weeks, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
-  "standaloneUnitMonthsCount": "{count, plural, one{{count} month} other{{count} months}}",
+  "standaloneUnitMonthsCount": "{count, plural, one{{quantity} month} other{{quantity} months}}",
   "@standaloneUnitMonthsCount": {
-    "description": "A line's quantity in months, as a person reads it and as the document prints it",
+    "description": "A line's quantity in months, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
-  "standaloneUnitYearsCount": "{count, plural, one{{count} year} other{{count} years}}",
+  "standaloneUnitYearsCount": "{count, plural, one{{quantity} year} other{{quantity} years}}",
   "@standaloneUnitYearsCount": {
-    "description": "A line's quantity in years, as a person reads it and as the document prints it",
+    "description": "A line's quantity in years, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
-  "standaloneUnitFlatRatesCount": "{count, plural, one{{count} flat rate} other{{count} flat rates}}",
+  "standaloneUnitFlatRatesCount": "{count, plural, one{{quantity} flat rate} other{{quantity} flat rates}}",
   "@standaloneUnitFlatRatesCount": {
-    "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
+    "description": "A line's quantity in flat rates, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },

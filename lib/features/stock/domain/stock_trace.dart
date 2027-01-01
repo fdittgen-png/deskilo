@@ -7,6 +7,7 @@
 // financial claim: the value is a qualified calculation, not a posted stock-book balance.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'optional_code_read.dart';
 import 'stock_page.dart';
 
 /// How far a layer of the trace could be read.
@@ -247,7 +248,7 @@ class StockTrace {
       quantity: ExactQuantity.parse(m.string('quantity')),
       reason: m.stringOr('reason'),
       lotId: lot?.stringOrNull('lot_id'),
-      lotCode: lot?.stringOrNull('lot_code'),
+      lotCode: lot?.codeOrNull('lot_code'),
       cost: lot?.objectOrNull('cost') == null ? null : TraceCost.fromJson(lot!.objectOrNull('cost')!),
       purchase: TracePurchase.fromJson(JsonReader.of(r.objectOrEmpty('purchase'), context: 'stock_goods_trace_v1')),
     );

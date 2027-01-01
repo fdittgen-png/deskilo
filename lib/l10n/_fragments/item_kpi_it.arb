@@ -8,7 +8,7 @@
   "settingChoicePurchaseItemCostMethodAverage": "La media dei suoi acquisti",
   "settingChoicePurchaseItemCostMethodLast": "Quello del suo ultimo acquisto",
   "biItemPricesTitle": "Prezzi degli articoli per fornitore",
-  "biItemPricesBasis": "{lines} righe d’acquisto di {items} articoli",
+  "biItemPricesBasis": "{lines, plural, one{{lines} riga d’acquisto} other{{lines} righe d’acquisto}} di {items, plural, one{{items} articolo} other{{items} articoli}}",
   "biItemPricesDefinition": "Le righe d’acquisto approvate che indicano un articolo, datate nel periodo: quanto costano (imponibile più l’imposta non recuperabile). La tabella riporta il prezzo unitario di ogni articolo per fornitore. Le note di credito sono escluse.",
   "biItemProductTitle": "Margine per prodotto",
   "biItemProductBasis": "Venduto a {revenue} netto, costo {cost} ({method})",

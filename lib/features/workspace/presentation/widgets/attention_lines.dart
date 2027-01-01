@@ -22,6 +22,7 @@ import '../../domain/attention.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_readiness.dart';
 import '../../providers/attention_providers.dart';
+import '../../providers/attention_sources.dart' show attentionQuestionProvider;
 import '../../providers/workspace_providers.dart';
 import '../feature_names.dart';
 import 'attention_leaver_row.dart';
@@ -39,6 +40,7 @@ String _rowKey(AttentionId id) => '${id.source}/${id.kind}/${id.record}';
 String _kindLabel(AppLocalizations l10n, AttentionKind kind) =>
     switch (kind) {
       AttentionKind.money => l10n.attentionKindMoney,
+      AttentionKind.moneyIn => l10n.attentionKindMoneyIn,
       AttentionKind.person => l10n.attentionKindPerson,
       AttentionKind.work => l10n.attentionKindWork,
       AttentionKind.month => l10n.attentionKindMonth,
@@ -127,9 +129,10 @@ class AttentionSections extends StatelessWidget {
 }
 
 /// The Overview's share of What needs you: the first [shown] lines, how many of
-/// all the tasks they are where some are left out, and, while the screen can be
-/// opened, the button that opens it with every task.
-class AttentionPreview extends StatelessWidget {
+/// all the tasks they are where some are left out, and the way to the others: the
+/// button that opens the screen with every task or, where it cannot be opened,
+/// one that shows the others here and leaves them out again.
+class AttentionPreview extends StatefulWidget {
   const AttentionPreview({
     super.key,
     required this.lines,
@@ -150,34 +153,63 @@ class AttentionPreview extends StatelessWidget {
   /// The key of the button that opens the whole list.
   static const allKey = ValueKey('overview-attention-all');
 
+  /// The key of the button that shows the others here, and leaves them out again.
+  static const moreKey = ValueKey('overview-attention-more');
+
   /// The key of the line saying how many of the tasks are shown.
   static const shownKey = ValueKey('overview-attention-shown');
 
   @override
+  State<AttentionPreview> createState() => _AttentionPreviewState();
+}
+
+class _AttentionPreviewState extends State<AttentionPreview> {
+  /// Whether the person asked to see the others here.
+  bool _open = false;
+
+  @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final lines = widget.lines;
+    final left = widget.opensAll ? 0 : lines.length - AttentionPreview.shown;
+    final open = _open && left > 0;
+    final here = lines.take(open ? lines.length : AttentionPreview.shown).toList();
     // A part that could not be read has a row here and is not a task, so both
     // numbers count the lines of work only, as the menu entry does.
     final tasks = workLinesOf(lines).length;
-    final shownTasks = workLinesOf(lines.take(shown)).length;
+    final shownTasks = workLinesOf(here).length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (shownTasks < tasks)
           Text(
-            context.l10n.overviewAttentionShown(shownTasks, tasks),
-            key: shownKey,
+            l10n.overviewAttentionShown(shownTasks, tasks),
+            key: AttentionPreview.shownKey,
             style: Theme.of(context).textTheme.bodySmall,
           ),
-        for (final (i, item) in lines.take(shown).indexed)
+        for (final (i, item) in here.indexed)
           AttentionRow(key: ValueKey('overview-attention-$i'), item: item),
-        if (opensAll)
+        if (widget.opensAll)
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton(
-              key: allKey,
+              key: AttentionPreview.allKey,
               onPressed: () => unawaited(context.push(Routes.attention)),
-              child: Text(
-                context.l10n.overviewAttentionAll(tasks),
+              child: Text(l10n.overviewAttentionAll(tasks)),
+            ),
+          )
+        else if (left > 0)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: MergeSemantics(
+              child: Semantics(
+                expanded: open,
+                child: TextButton.icon(
+                  key: AttentionPreview.moreKey,
+                  onPressed: () => setState(() => _open = !open),
+                  icon: Icon(open ? Icons.expand_less : Icons.expand_more),
+                  label: Text(open ? l10n.overviewAttentionFewer : l10n.overviewAttentionMore(left)),
+                ),
               ),
             ),
           ),
@@ -214,7 +246,7 @@ class AttentionRow extends ConsumerWidget {
             ? null
             : _kindLabel(l10n, item.kind),
       ),
-      title: Text(_attentionTitle(l10n, item, appFormatOf(context)), style: theme.textTheme.bodyLarge),
+      title: Text(ref.watch(attentionQuestionProvider)(context, ref, item) ?? _attentionTitle(l10n, item, appFormatOf(context)), style: theme.textTheme.bodyLarge),
       subtitle: AttentionAbout.saysAnything(item) ? AttentionAbout(item: item) : null,
       trailing: const Icon(Icons.chevron_right),
       onTap: () => AttentionRow.open(context, ref, item),
@@ -237,6 +269,7 @@ class AttentionRow extends ConsumerWidget {
 
   static IconData _iconOfKind(AttentionKind kind) => switch (kind) {
         AttentionKind.money => Icons.payments_outlined,
+        AttentionKind.moneyIn => Icons.account_balance_wallet_outlined,
         AttentionKind.person => Icons.person_outline,
         AttentionKind.work => Icons.inventory_2_outlined,
         AttentionKind.month => Icons.receipt_long_outlined,
@@ -265,8 +298,9 @@ class AttentionAbout extends ConsumerWidget {
     final l10n = context.l10n;
     if (item.action == AttentionAction.retryRead) return Text(l10n.commonRetry);
     final format = appFormatOf(context);
-    // #4825 -- a decision names its subject: who, how much, which day.
+    // #4825 -- a decision names its subject: who, how much, which day; what its question says already is not said again.
     final about = item.about;
+    final asked = ref.watch(attentionQuestionProvider)(context, ref, item) ?? '';
     final waiting = switch (item.waitingSince) {
       final since? => l10n.attentionWaitingSince(format.dates(DateShape.date).format(format.wall(since))),
       null => '',
@@ -279,7 +313,7 @@ class AttentionAbout extends ConsumerWidget {
               format.moneyIn(ref.watch(currentWorkspaceProvider).value?.currencyCode).formatMinor(amount),
             if (about.on case final on?) format.dates(DateShape.date).format(format.wall(on)),
             waiting,
-          ].where((part) => part.isNotEmpty).join(' · ');
+          ].where((part) => part.isNotEmpty && !asked.contains(part)).join(' · ');
     return Text(subtitle);
   }
 }

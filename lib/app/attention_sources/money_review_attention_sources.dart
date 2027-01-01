@@ -102,7 +102,7 @@ final _settlementReviewsAttention = figuredAttentionSource(
   },
   lines: (_) => (figure) => _one(
     figure.count,
-    kind: AttentionKind.money,
+    kind: AttentionKind.moneyIn,
     subject: 'settlementReviews',
     action: AttentionAction.reviewSettlements,
     route: '/payment-config',
@@ -202,7 +202,7 @@ final _bankLinesAttention = figuredAttentionSource(
       WaitingFigure(count: (await ref.watch(bankStatementsProvider(workspaceId).future)).toDoCount),
   lines: (_) => (figure) => _one(
     figure.count,
-    kind: AttentionKind.money,
+    kind: AttentionKind.moneyIn,
     subject: 'bankLines',
     action: AttentionAction.matchBankLines,
     route: Routes.moneyBankToMatch,
@@ -274,7 +274,7 @@ final _goodsProofsAttention = figuredAttentionSource(
   },
   lines: (_) => (figure) => _one(
     figure.count,
-    kind: AttentionKind.money,
+    kind: AttentionKind.month,
     subject: 'goodsProofs',
     action: AttentionAction.invoicingTodo,
     route: Routes.goodsProofsWaiting,

@@ -13,6 +13,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../directory/domain/group_details.dart';
 import '../../../directory/domain/message_marks.dart';
 import '../../../directory/domain/messenger.dart';
@@ -148,9 +149,8 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
   /// One key per bubble so a tapped quote can scroll to its original.
   final Map<String, GlobalKey> _bubbleKeys = {};
 
-  /// A route's Back pops it; in the pane Back is the messenger's.
-  VoidCallback? get _back =>
-      widget.inPane ? widget.onBack : () => context.pop();
+  /// A route's Back pops it, or leads to the messages when a link opened it; in the pane Back is the messenger's.
+  VoidCallback? get _back => widget.inPane ? widget.onBack : () => PageBackButton.leave(context, home: Routes.messages);
 
   bool get _hub => ref
       .watch(enabledFeaturesSyncProvider)

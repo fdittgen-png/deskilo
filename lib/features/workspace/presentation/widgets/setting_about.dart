@@ -48,7 +48,7 @@ class SettingAbout extends ConsumerWidget {
     final lines = [
       ?settingHint(l10n, d.key),
       if (range) ?settingRangeText(l10n, d, appFormatOf(context).money),
-      if (d.floor != null) l10n.settingFloorNote('${d.floor}', settingUnitLabel(l10n, d.shownUnit)),
+      if (d.floor != null) l10n.settingFloorNote('${d.floor}', settingUnitLabel(l10n, d.shownUnit, d.floor)),
       settingOriginLabel(l10n, set.originOf(d.key)),
       if (withheldBy != null) l10n.settingEditWithheld(permissionLabel(l10n, withheldBy!)),
       if (!d.editable) l10n.labelWithValue(l10n.settingGuardrail, d.note.isEmpty ? l10n.settingGuardrailFallback : d.note),
@@ -88,7 +88,6 @@ class SettingAbout extends ConsumerWidget {
       action: () async => versions = await ref.read(settingsSourceProvider).history(workspaceId, definition.key),
     );
     if (!read || !context.mounted) return;
-    final unit = settingUnitLabel(l10n, definition.shownUnit);
     await showTask<void>(
       context,
       size: TaskSize.standard,
@@ -99,7 +98,7 @@ class SettingAbout extends ConsumerWidget {
           for (final v in versions)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(l10n.settingVersionLine('${v.value}', unit, v.validFrom)),
+              title: Text(l10n.settingVersionLine('${v.value}', settingUnitLabel(l10n, definition.shownUnit, switch (v.value) { final num n => n, _ => null }), v.validFrom)),
               subtitle: Text([
                 if (v.validTo != null) l10n.settingVersionUntil(v.validTo!),
                 if (v.note.isNotEmpty) v.note,

@@ -2,7 +2,8 @@
 //
 // #4424 -- an exact quantity reads in the member's format locale with every
 // digit it holds: the decimal separator and the grouping are the locale's, no
-// digit is rounded away or added, a negative keeps its sign and a unit follows.
+// digit is rounded away or added and a negative keeps its sign. The number comes
+// without a unit: how a unit reads behind it is said where its plural is known.
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,11 +12,11 @@ import 'package:flutter_test/flutter_test.dart';
 String _plain(String s) => s.replaceAll(RegExp('[  ]'), ' ');
 
 void main() {
-  String q(String locale, String value, {String? unit}) => _plain(
+  String q(String locale, String value) => _plain(
     AppFormat(
       locale: locale,
       currencyCode: 'EUR',
-    ).quantity(ExactQuantity.parse(value), unit: unit),
+    ).quantity(ExactQuantity.parse(value)),
   );
 
   const table = <String, List<String>>{
@@ -34,30 +35,23 @@ void main() {
     });
   }
 
-  test('a unit follows the number', () {
-    expect(q('fr_FR', '1.5', unit: 'kg'), '1,5 kg');
-    expect(q('en_US', '1.5', unit: ''), '1.5');
-  });
-
-  test('#4818 a basket quantity stored as text reads with the locale\'s separator, its unit after it', () {
-    String t(String locale, String text, String unit) =>
-        _plain(AppFormat(locale: locale, currencyCode: 'EUR').quantityText(text, unit: unit));
-    expect(t('de_DE', '0.35', 'kg'), '0,35 kg');
-    expect(t('en_US', '0.35', 'kg'), '0.35 kg');
-    expect(t('fr_FR', '2', ''), '2', reason: 'no unit, no trailing space');
-    expect(t('de_DE', 'two', 'pc'), 'two pc', reason: 'a text that is not a quantity is shown as it is');
+  test('#4818 a basket quantity stored as text reads with the locale\'s separator', () {
+    String t(String locale, String text) => _plain(AppFormat(locale: locale, currencyCode: 'EUR').quantityText(text));
+    expect(t('de_DE', '0.35'), '0,35');
+    expect(t('en_US', '0.35'), '0.35');
+    expect(t('fr_FR', '2'), '2');
+    expect(t('de_DE', 'two'), 'two', reason: 'a text that is not a quantity is shown as it is');
   });
 
   // #4812 -- a page shows a quantity to at most three decimals, half away from zero; the stored one keeps every digit
   test('a shown quantity is rounded to three decimals, and only the shown one', () {
-    String shown(String locale, String value, {String? unit}) =>
-        _plain(AppFormat(locale: locale, currencyCode: 'EUR').shownQuantity(ExactQuantity.parse(value), unit: unit));
-    expect(shown('de_DE', '0.999999', unit: 'l'), '1 l', reason: 'not 0,999999 l');
-    expect(shown('de_DE', '0.333333', unit: 'l'), '0,333 l');
+    String shown(String locale, String value) => _plain(AppFormat(locale: locale, currencyCode: 'EUR').shownQuantity(ExactQuantity.parse(value)));
+    expect(shown('de_DE', '0.999999'), '1', reason: 'not 0,999999');
+    expect(shown('de_DE', '0.333333'), '0,333');
     expect(shown('en_US', '0.0005'), '0.001', reason: 'half away from zero');
     expect(shown('en_US', '-0.0005'), '-0.001');
     expect(shown('fr_FR', '1234.5'), '1 234,5', reason: 'fewer decimals stay as they are');
     expect(shown('en_US', '12'), '12');
-    expect(q('de_DE', '0.333333', unit: 'l'), '0,333333 l', reason: 'a stored quantity is never rounded');
+    expect(q('de_DE', '0.333333'), '0,333333', reason: 'a stored quantity is never rounded');
   });
 }

@@ -28,6 +28,9 @@ final _en = AppLocalizationsEn();
 
 ExactQuantity _q(String text) => ExactQuantity.parse(text);
 
+/// [text] of the beans, as the page says it.
+String _kg(String text) => _en.stockQuantityWithUnit(text, 'kg');
+
 /// The figures of an item with nothing on its way and nothing promised, unless named.
 StockOutlook _outlook({String onOrder = '0', String inDrafts = '0', String promised = '0', int unread = 0, bool allPlaces = false}) =>
     StockOutlook(onOrder: _q(onOrder), inDrafts: _q(inDrafts), promised: _q(promised), unread: unread, allPlaces: allPlaces);
@@ -201,7 +204,7 @@ void main() {
         expect(
           (beans.subtitle! as Text).data,
           '${_en.stockReorderLowRow('MAIN', _en.stockQuantityWithUnit('20', 'kg'))}\n'
-          '${_en.stockReorderFigures(_en.stockQuantityWithUnit('12.5', 'kg'), '0', '0')}',
+          '${_en.stockReorderFigures(_kg('12.5'), _kg('0'), _kg('0'))}',
         );
         expect(find.byKey(const ValueKey('stock-low-p-syrup')), findsOneWidget);
       });
@@ -213,14 +216,14 @@ void main() {
         String said() => (tester.widget<ListTile>(find.byKey(const ValueKey('stock-low-p-beans'))).subtitle! as Text).data!;
         final held = _en.stockQuantityWithUnit('12.5', 'kg');
         expect(said().split('\n').skip(1), [
-          _en.stockReorderFigures(held, '16', '3'),
+          _en.stockReorderFigures(held, _kg('16'), _kg('3')),
           _en.stockReorderInDrafts(_en.stockQuantityWithUnit('5', 'kg')),
           _en.stockReorderUnread(2),
         ]);
         reorder.beans = _outlook(onOrder: '16', promised: '3', allPlaces: true);
         await tester.tap(find.byKey(const ValueKey('stock-reorder-reload')));
         await _settle(tester);
-        expect(said().split('\n').last, _en.stockReorderFiguresAllPlaces(held, '16', '3'));
+        expect(said().split('\n').last, _en.stockReorderFiguresAllPlaces(held, _kg('16'), _kg('3')));
       });
 
       testWidgets('what an order already brings says "On its way" in place of the button', (tester) async {
@@ -228,7 +231,7 @@ void main() {
         final row = find.byKey(const ValueKey('stock-on-its-way-p-beans'));
         await _reveal(tester, row);
         expect(find.descendant(of: row, matching: find.text(_en.stockReorderOnItsWay)), findsOneWidget);
-        expect(find.descendant(of: row, matching: find.textContaining(_en.stockReorderFigures(_en.stockQuantityWithUnit('4', 'kg'), '16', '0'))), findsOneWidget);
+        expect(find.descendant(of: row, matching: find.textContaining(_en.stockReorderFigures(_kg('4'), _kg('16'), _kg('0')))), findsOneWidget);
         expect(find.byKey(const ValueKey('stock-order-draft-sup-1')), findsNothing);
         expect(tester.takeException(), isNull);
       });

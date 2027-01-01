@@ -99,9 +99,9 @@ void main() {
         expect(_shown(tester, 'stock-move-to'), 'demo-place-shelf');
         await _scan(tester, '4006381333931');
         expect(_shown(tester, 'stock-move-item'), 'demo-item-mugs');
-        expect(find.text(_en.stockScanLast('Mugs', '1', 'piece')), findsOneWidget);
+        expect(find.text(_en.stockScanLast('Mugs', '1 piece')), findsOneWidget);
         await _scan(tester, 'MUG-CARTON');
-        expect(find.text(_en.stockScanLast('Mugs', '13', 'piece')), findsOneWidget, reason: '1 piece + a carton of 12');
+        expect(find.text(_en.stockScanLast('Mugs', '13 pieces')), findsOneWidget, reason: '1 piece + a carton of 12');
         final before = w.ledger.balance('demo-item-mugs', 'demo-place-shelf').text;
         await tester.tap(find.byKey(const ValueKey('stock-move-submit')));
         await _frames(tester);
@@ -134,9 +134,9 @@ void main() {
         final w = _World();
         await _open(tester, w, size, addsOne: false);
         await _scan(tester, '4006381333931');
-        expect(find.text(_en.stockScanLast('Mugs', '1', 'piece')), findsOneWidget);
+        expect(find.text(_en.stockScanLast('Mugs', '1 piece')), findsOneWidget);
         await _scan(tester, '4006381333931');
-        expect(find.text(_en.stockScanLast('Mugs', '1', 'piece')), findsOneWidget, reason: 'not counted again');
+        expect(find.text(_en.stockScanLast('Mugs', '1 piece')), findsOneWidget, reason: 'not counted again');
         final field = tester.widget<EditableText>(find.descendant(of: find.byKey(const ValueKey('stock-move-quantity')), matching: find.byType(EditableText)));
         expect(field.focusNode.hasFocus, isTrue, reason: 'the quantity field is where the person is');
       });

@@ -47,7 +47,7 @@ BiDashboardContent _content(String moduleId, BiMeasure measure) {
     ),
     series: BiSeries([
       for (var back = 4; back > 0; back--) BiSeriesPoint(period: march.shift(-back), value: 1000 + back),
-      const BiSeriesPoint(period: march, value: 900, partial: true),
+      const BiSeriesPoint(period: march, value: 900, standing: BiStanding.running),
     ]),
     extras: const BiDashboardExtras(),
     l10n: AppLocalizationsEn(),

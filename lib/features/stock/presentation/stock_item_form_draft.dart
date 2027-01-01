@@ -266,7 +266,7 @@ class StockItemFormDraft {
   }
 
   /// What somebody else changed of the uses, as the last refused save found it.
-  List<({StockItemUse use, String now})> _theirs = const [];
+  List<StockItemUseTold> _theirs = const [];
 
   /// Sends what the form holds. After a refusal the rows somebody else changed are taken over here, because new ones may
   /// have to be read before the refusal is said.
@@ -404,7 +404,7 @@ class StockItemFormDraft {
 
   /// Somebody else changed the item's settings: a field nobody touched here takes what is stored now, one that was
   /// changed here stays, and the answer says what is stored now, so that nothing is written over unseen.
-  String _takeOver(AppLocalizations l10n, StockItemMoved moved, List<({StockItemUse use, String now})> theirs) {
+  String _takeOver(AppLocalizations l10n, StockItemMoved moved, List<StockItemUseTold> theirs) {
     final (:before, :now) = moved.settings;
     if (unit == before.unit) unit = now.unit;
     if (saleUnit == before.saleUnit) saleUnit = now.saleUnit;
@@ -426,7 +426,7 @@ class StockItemFormDraft {
         if (now.purchasable != before.purchasable) l10n.labelWithValue(l10n.stockEditPurchasable, yesNo(on: now.purchasable)),
         if (uses?.group case final group? when now.more?.groupId != before.more?.groupId)
           l10n.labelWithValue(l10n.taxRefGroup, now.more?.groupId == null ? l10n.itemGroupAssignNone : group.nameOf(now.more?.groupId) ?? '–'),
-        for (final t in theirs) l10n.labelWithValue(stockItemUseName(l10n, t.use), t.now.isEmpty ? '–' : t.now),
+        for (final t in theirs) l10n.labelWithValue(stockItemUseName(l10n, t.use), switch (t.now(l10n)) { '' => '–', final now => now }),
       ].join(', '),
     );
   }

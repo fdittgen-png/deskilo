@@ -27,7 +27,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/page_title.dart';
+import '../../../core/ui/kit/page_bar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/providers/activity_words_provider.dart';
 import '../../workspace/domain/workspace_permission.dart';
@@ -57,8 +57,9 @@ class SessionRosterScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
     return Scaffold(
-      appBar: AppBar(
-        title: PageTitle(l10n.sessionRosterTitle),
+      appBar: pageBar(
+        context,
+        title: l10n.sessionRosterTitle,
         actions: [
           HelpDot(l10n.sessionRosterTitle, anchor: HelpAnchor.sessionRoster),
         ],

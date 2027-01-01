@@ -8,7 +8,7 @@
   "@settingGroupKpi": {
     "description": "#2487 settings: Settings group title."
   },
-  "settingUnitMonths": "Monate",
+  "settingUnitMonths": "{count, plural, one{Monat} other{Monate}}",
   "@settingUnitMonths": {
     "description": "#2487 settings: Unit."
   },
@@ -80,7 +80,7 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
-  "settingUnitYears": "Jahre",
+  "settingUnitYears": "{count, plural, one{Jahr} other{Jahre}}",
   "@settingUnitYears": {
     "description": "#2571 retention settings"
   },
@@ -100,7 +100,7 @@
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingUnitCurrencyUnits": "Währungseinheiten",
+  "settingUnitCurrencyUnits": "{count, plural, one{Währungseinheit} other{Währungseinheiten}}",
   "@settingUnitCurrencyUnits": {
     "description": "#2574 maker-checker settings"
   },
@@ -113,7 +113,7 @@
     "description": "#2576 valuation settings"
   },
   "settingUnitPlaceCode": "Lagerortcode",
-  "settingUnitRows": "Zeilen",
+  "settingUnitRows": "{count, plural, one{Zeile} other{Zeilen}}",
   "@settingUnitRows": {
     "description": "#2576 valuation settings"
   },
@@ -125,7 +125,7 @@
   "@settingHintBiBatchMaxRequests": {
     "description": "#2578 BI settings"
   },
-  "settingUnitRequests": "Anfragen",
+  "settingUnitRequests": "{count, plural, one{Anfrage} other{Anfragen}}",
   "@settingUnitRequests": {
     "description": "#2578 BI settings"
   },
@@ -153,15 +153,15 @@
   "@settingHintBiReportMaxBytes": {
     "description": "#2579 report limits"
   },
-  "settingUnitPages": "Seiten",
+  "settingUnitPages": "{count, plural, one{Seite} other{Seiten}}",
   "@settingUnitPages": {
     "description": "#2579 report limits"
   },
-  "settingUnitCards": "Karten",
+  "settingUnitCards": "{count, plural, one{Karte} other{Karten}}",
   "@settingUnitCards": {
     "description": "#2579 report limits"
   },
-  "settingUnitBytes": "Bytes",
+  "settingUnitBytes": "{count, plural, one{Byte} other{Bytes}}",
   "@settingUnitBytes": {
     "description": "#2579 report limits"
   }

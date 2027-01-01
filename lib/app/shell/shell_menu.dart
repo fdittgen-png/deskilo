@@ -10,6 +10,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/navigation/routes.dart';
+import '../../features/money/domain/bank/bank_records.dart' show bankStatementReaders;
+import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart'
     show showsMemberAccountMenu;
 import '../../features/workspace/presentation/widgets/setup_resume_banner.dart'
@@ -64,7 +67,6 @@ class ShellMenu {
     required bool permanent,
     required ShellTabs tabs,
     VoidCallback? openToPay,
-    VoidCallback? openBankStatements,
   }) {
     final (:tabTitles, :visibleBranches, :navs, :currentIndex, :onBranch) =
         tabs;
@@ -111,7 +113,14 @@ class ShellMenu {
       actsAsOwner: ref.watch(myMemberProvider).value?.actsAsOwner ?? false,
       setupOpen: setupGuideOpenFor(ref, workspace?.id),
       openToPay: openToPay,
-      openBankStatements: openBankStatements,
+      // #3926 — for the owner and who may read them; #5136 — a page of its own
+      openBankStatements:
+          workspace != null &&
+              features.contains(WorkspaceFeature.bankImport) &&
+              ((ref.watch(myMemberProvider).value?.isOwner ?? false) ||
+                  perms.any((p) => bankStatementReaders.contains(p.wireName)))
+          ? () => go(Routes.moneyBank)
+          : null,
     );
     final administration = [
       ...entries.setupGuide(),

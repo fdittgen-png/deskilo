@@ -1,6 +1,6 @@
 {
   "biSalesKindTitle": "Vendite per tipo",
-  "biSalesKindBasis": "{gross} IVA inclusa, {lines} righe su {invoices} fatture",
+  "biSalesKindBasis": "{gross} IVA inclusa, {lines, plural, one{{lines} riga} other{{lines} righe}} su {invoices, plural, one{{invoices} fattura} other{{invoices} fatture}}",
   "biSalesKindDefinition": "Ciò che le fatture del periodo hanno venduto, al netto dell’IVA, per tipo di riga. Pagamenti e rimborsi riportati su una fattura non sono vendite; una nota di credito si sottrae. Il mese è quello della fattura.",
   "biSalesKindSubscription": "Abbonamenti",
   "biSalesKindOverage": "Mezze giornate extra",

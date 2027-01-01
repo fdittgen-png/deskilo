@@ -94,8 +94,8 @@ void main() {
     expect(center, findsOneWidget);
     expect(tester.widget<ShellCenterButton>(center).icon, Icons.event_seat_outlined,
         reason: 'an effective placeBooking shows Reserve, whatever the primary kind');
-    expect(find.text('Classes'), findsOneWidget);
-    await tester.tap(find.text('Classes'));
+    expect(find.text('Book a class'), findsOneWidget);
+    await tester.tap(find.text('Book a class'));
     await tester.pumpAndSettle();
     expect(GoRouter.of(tester.element(find.byType(Scaffold).first)).routeInformationProvider.value.uri.path, '/sessions/book');
     expect(find.byType(ShellCenterButton), findsOneWidget, reason: 'the bar stays on the classes');
@@ -120,7 +120,7 @@ void main() {
 
   testWidgets('a studio without places still shows Classes', (tester) async {
     await _pump(tester, places: false);
-    expect(find.text('Classes'), findsOneWidget);
+    expect(find.text('Book a class'), findsOneWidget);
     for (final b in tester.widgetList<ShellCenterButton>(find.byType(ShellCenterButton))) {
       expect(b.icon, isNot(Icons.event_seat_outlined));
     }

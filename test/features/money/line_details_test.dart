@@ -71,7 +71,7 @@ void main() {
   });
 
   testWidgets('a price for many units says so, as a person writes the number; a price for one says nothing', (tester) async {
-    for (final (stored, said) in [('1.000000', null), ('1000.000000', en.lineBaseQuantity('1,000'))]) {
+    for (final (stored, said) in [('1.000000', null), ('1000.000000', en.lineBaseQuantity(1000, '1,000'))]) {
       final form = StandaloneLineForm(
         from: StandaloneLine(description: 'Screws', quantity: '250', unitCode: 'piece', unitLabel: 'pc', unitPrice: '4.10', baseQuantity: stored),
       );

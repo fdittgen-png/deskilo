@@ -76,10 +76,10 @@
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitJob": "Pauschale",
-  "standaloneUnitHoursCount": "{count, plural, one{{count} Stunde} other{{count} Stunden}}",
-  "standaloneUnitPiecesCount": "{count, plural, one{{count} Stück} other{{count} Stück}}",
-  "standaloneUnitDaysCount": "{count, plural, one{{count} Tag} other{{count} Tage}}",
-  "standaloneUnitJobsCount": "{count, plural, one{{count} Auftrag} other{{count} Aufträge}}",
+  "standaloneUnitHoursCount": "{count, plural, one{{quantity} Stunde} other{{quantity} Stunden}}",
+  "standaloneUnitPiecesCount": "{count, plural, one{{quantity} Stück} other{{quantity} Stück}}",
+  "standaloneUnitDaysCount": "{count, plural, one{{quantity} Tag} other{{quantity} Tage}}",
+  "standaloneUnitJobsCount": "{count, plural, one{{quantity} Auftrag} other{{quantity} Aufträge}}",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
@@ -264,46 +264,10 @@
   "@standaloneUnitFlatRate": {
     "description": "Unit of a line sold at one price for the whole"
   },
-  "standaloneUnitWeeksCount": "{count, plural, one{{count} Woche} other{{count} Wochen}}",
-  "@standaloneUnitWeeksCount": {
-    "description": "A line's quantity in weeks, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "standaloneUnitMonthsCount": "{count, plural, one{{count} Monat} other{{count} Monate}}",
-  "@standaloneUnitMonthsCount": {
-    "description": "A line's quantity in months, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "standaloneUnitYearsCount": "{count, plural, one{{count} Jahr} other{{count} Jahre}}",
-  "@standaloneUnitYearsCount": {
-    "description": "A line's quantity in years, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "standaloneUnitFlatRatesCount": "{count, plural, one{{count} Pauschale} other{{count} Pauschalen}}",
-  "@standaloneUnitFlatRatesCount": {
-    "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
+  "standaloneUnitWeeksCount": "{count, plural, one{{quantity} Woche} other{{quantity} Wochen}}",
+  "standaloneUnitMonthsCount": "{count, plural, one{{quantity} Monat} other{{quantity} Monate}}",
+  "standaloneUnitYearsCount": "{count, plural, one{{quantity} Jahr} other{{quantity} Jahre}}",
+  "standaloneUnitFlatRatesCount": "{count, plural, one{{quantity} Pauschale} other{{quantity} Pauschalen}}",
   "standaloneRateFromItem": "{rate} · vom Artikel",
   "@standaloneRateFromItem": {
     "description": "A VAT rate of a line (20 %) that its item brought",

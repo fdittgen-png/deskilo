@@ -7,14 +7,11 @@
   "@stockReversalFully": {
     "description": "#4172 stock returns and counts screens"
   },
-  "stockReversalRemaining": "Can still be reversed: {quantity} {unit} · already reversed: {reversed}",
+  "stockReversalRemaining": "Can still be reversed: {quantity} · already reversed: {reversed}",
   "@stockReversalRemaining": {
-    "description": "#4172 stock returns and counts screens",
+    "description": "#4172 stock returns and counts screens; quantity arrives with its unit",
     "placeholders": {
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       },
       "reversed": {
@@ -22,17 +19,14 @@
       }
     }
   },
-  "stockReversalEntry": "{kind}: {quantity} {unit}",
+  "stockReversalEntry": "{kind}: {quantity}",
   "@stockReversalEntry": {
-    "description": "#4172 stock returns and counts screens",
+    "description": "#4172 stock returns and counts screens; quantity arrives with its unit",
     "placeholders": {
       "kind": {
         "type": "String"
       },
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       }
     }
@@ -77,17 +71,14 @@
   "@stockReversalSubmit": {
     "description": "#4172 stock returns and counts screens"
   },
-  "stockReversalSource": "{item}: {quantity} {unit}, {from} → {to}",
+  "stockReversalSource": "{item}: {quantity}, {from} → {to}",
   "@stockReversalSource": {
-    "description": "#4172 stock returns and counts screens",
+    "description": "#4172 stock returns and counts screens; quantity arrives with its unit",
     "placeholders": {
       "item": {
         "type": "String"
       },
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       },
       "from": {
@@ -110,14 +101,11 @@
   "@stockReversalNote": {
     "description": "#4172 stock returns and counts screens"
   },
-  "stockReversalMoreThanRemains": "At most {quantity} {unit} can still be reversed.",
+  "stockReversalMoreThanRemains": "At most {quantity} can still be reversed.",
   "@stockReversalMoreThanRemains": {
-    "description": "#4172 stock returns and counts screens",
+    "description": "#4172 stock returns and counts screens; quantity arrives with its unit",
     "placeholders": {
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       }
     }
@@ -260,14 +248,11 @@
   "@stockReversalAgainClosed": {
     "description": "The form in which goods a customer returned are taken back: refused, because the order was closed or cancelled meanwhile."
   },
-  "stockReversalAgainAccepted": "Your customer accepted the rest: at most {quantity} {unit} can be sent again. If you take more back, do it in a return of its own with “The matter is closed”.",
+  "stockReversalAgainAccepted": "Your customer accepted the rest: at most {quantity} can be sent again. If you take more back, do it in a return of its own with “The matter is closed”.",
   "@stockReversalAgainAccepted": {
-    "description": "The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again. quantity arrives formatted.",
+    "description": "The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again. quantity arrives formatted.; quantity arrives with its unit",
     "placeholders": {
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       }
     }
