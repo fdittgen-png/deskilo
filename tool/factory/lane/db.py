@@ -18,6 +18,7 @@ it for those). The first: a plan kept from an earlier call hides "record is not 
 the current hour met another one at 05:00, and "tomorrow" was a Saturday; every run of everybody was red for that hour.
 "DB GREEN <sha>" of a run on committed work is the READY evidence of an item with SQL; a lane's db-preview is needed only for a race
 script (-f race=<script>): the train repeats the whole database part in CI before it merges anything.
+A statement may keep 4 GB of temporary files (DB_TEMP_LIMIT); one that needs more is red, with its file, line and text.
 What it cannot see: two connections at once (locks, races), and the writes attempted on posted
 documents (scripts/posted_documents_check.sh, in the train), what a superuser may do and the platform's role may not
 (set_config of session_replication_role is looked for in the text), and the order of sorted names: here a text sorts by its
