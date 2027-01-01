@@ -163,14 +163,14 @@ select is((select count(*)::int from public.shown_businesses), 0, 'nothing is sh
 -- ── the door ────────────────────────────────────────────────────────────────────────────────────────────────────────
 create function pg_temp.look_list() returns text language sql as $f$
   select pg_temp.look_call_of('door', 'POST', '/rpc/look_scenarios_v1',
-    $q$select coalesce((select string_agg((s ->> 'key') || ': ' || (select string_agg((b ->> 'name') || ' ' || (b ->> 'sights'), ', ') from jsonb_array_elements(s -> 'businesses') b), '; ')
+    $q$select coalesce((select string_agg((s ->> 'key') || ': ' || (select string_agg((b ->> 'name') || ' ' || (select string_agg(k, '+' order by k) from jsonb_each_text(b -> 'sights') p(k, who) where who::uuid is not null), ', ') from jsonb_array_elements(s -> 'businesses') b), '; ')
                           from jsonb_array_elements(public.look_scenarios_v1() -> 'scenarios') s), 'nothing')$q$)
 $f$;
 select is(pg_temp.look_list(), 'nothing', 'the page is empty while nothing is shown');
 select is(pg_temp.look_show('Mill'), '{"open": false, "shown": true}', 'Mill is shown, and stays closed: its people also belong to Forge');
 select is(pg_temp.look_list(), 'nothing', 'so the page does not name it yet');
 select is(pg_temp.look_show('Forge'), '{"open": true, "shown": true}', 'with Forge shown too');
-select is(pg_temp.look_list(), 'valley: Mill ["owner", "member"], Forge ["owner", "member"]', 'both open, in the order of the file');
+select is(pg_temp.look_list(), 'valley: Mill member+owner, Forge member+owner', 'both open, in the order of the file, each with who lends their sight');
 select is(pg_temp.look_call_of(null, 'POST', '/rpc/look_scenarios_v1', 'select public.look_scenarios_v1()::text'), 'ERR 42501', 'without the header nobody without an account reads the list');
 
 do $$ begin

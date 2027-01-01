@@ -15,6 +15,7 @@ import 'core/demo/demo_reload_marker_provider.dart';
 import 'core/files/file_saver.dart';
 import 'core/l10n/app_language.dart' show fetchFirstLanguage;
 import 'core/locale/locale_controller.dart' show languageChosenHere;
+import 'core/looking_around/look_going_on.dart';
 import 'core/navigation/view_focus_after_frame.dart';
 import 'core/notifications/browser_notification_service.dart';
 import 'core/notifications/deferred_notification_service.dart';
@@ -100,7 +101,7 @@ Future<void> main() async {
           asked,
           page: Uri.base,
           signedIn: isSignedInHere(),
-          inDemo: demoVisitGoesOn(asked),
+          inDemo: demoVisitGoesOn(asked) || lookVisitGoesOn(),
         );
     if (signIn || (kIsWeb && aPageIsShown)) {
       return openFrontDoor(asked: asked, signIn: signIn, open: openAppAt);

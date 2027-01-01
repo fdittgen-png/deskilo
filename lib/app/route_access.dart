@@ -358,6 +358,9 @@ enum RouteRefusal {
 
   /// The cash page at the desk, whose doors are entries of the menu there ([cashDeskLanding]).
   cashInMenu,
+
+  /// A page of the made-up person, for somebody who visits one of their businesses.
+  notForVisitors,
 }
 
 /// Who may open a route, declared beside the route and evaluated by ONE

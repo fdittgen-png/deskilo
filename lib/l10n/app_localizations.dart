@@ -57442,6 +57442,132 @@ abstract class AppLocalizations {
   /// **'Who takes the appointments: {names}'**
   String localSlotWhoTreats(String names);
 
+  /// Button: begin a new visit of the same made-up business after the time was over
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get lookAgain;
+
+  /// Button: open the made-up business and see what one of its members sees
+  ///
+  /// In en, this message translates to:
+  /// **'Look as member'**
+  String get lookAsMember;
+
+  /// Button: open the made-up business and see what its owner sees
+  ///
+  /// In en, this message translates to:
+  /// **'Look as owner'**
+  String get lookAsOwner;
+
+  /// The slim line above every page of a made-up business, on a telephone
+  ///
+  /// In en, this message translates to:
+  /// **'Example, look only'**
+  String get lookBar;
+
+  /// What a screen reader says for the slim line of a made-up business
+  ///
+  /// In en, this message translates to:
+  /// **'You are looking at a made-up business. Nothing can be changed here.'**
+  String get lookBarHint;
+
+  /// The slim line above every page of a made-up business, with the day the story stands on; the date arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Example, look only · {date}'**
+  String lookBarOn(String date);
+
+  /// The operator took the made-up business away while a visitor was in it
+  ///
+  /// In en, this message translates to:
+  /// **'This example is no longer shown.'**
+  String get lookEndedClosed;
+
+  /// A visit of a made-up business lasts a set time; it is over
+  ///
+  /// In en, this message translates to:
+  /// **'The time of your visit is over.'**
+  String get lookEndedOver;
+
+  /// A visit of a made-up business did not begin, for a reason the app has no words for
+  ///
+  /// In en, this message translates to:
+  /// **'The example could not be opened. Try again.'**
+  String get lookEnterFailed;
+
+  /// Introduction of the public page of the made-up businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Every person and every amount here is made up. Look at everything as long as you like: nothing can be changed, and no account is needed.'**
+  String get lookIntro;
+
+  /// Button in the slim line: back to the page with all made-up businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the example'**
+  String get lookLeave;
+
+  /// The public page while no made-up business is shown
+  ///
+  /// In en, this message translates to:
+  /// **'This server shows no examples at the moment.'**
+  String get lookNothing;
+
+  /// Above the last button of every form in a made-up business
+  ///
+  /// In en, this message translates to:
+  /// **'This is an example to look at: nothing entered here is saved.'**
+  String get lookNothingKept;
+
+  /// The days a story of made-up businesses covers; both dates arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{first} to {last}'**
+  String lookPeriod(String first, String last);
+
+  /// The server had no room for a visitor's call
+  ///
+  /// In en, this message translates to:
+  /// **'Many people are looking right now. Try again in a moment.'**
+  String get lookRefusedBusy;
+
+  /// A visitor to a made-up business pressed something that changes, or opened a part that is withheld
+  ///
+  /// In en, this message translates to:
+  /// **'This is an example to look at: nothing can be changed here, and this part is not shown.'**
+  String get lookRefusedOnly;
+
+  /// The visits of the day to the made-up businesses are used up
+  ///
+  /// In en, this message translates to:
+  /// **'No more visits today. Come back tomorrow.'**
+  String get lookRefusedTomorrow;
+
+  /// Whose eyes the visitor looks with: a member's; follows the name of the business
+  ///
+  /// In en, this message translates to:
+  /// **'as member'**
+  String get lookSightMember;
+
+  /// Whose eyes the visitor looks with: the owner's; follows the name of the business
+  ///
+  /// In en, this message translates to:
+  /// **'as owner'**
+  String get lookSightOwner;
+
+  /// Title of the public page that lists the made-up businesses anybody may look at without an account
+  ///
+  /// In en, this message translates to:
+  /// **'Look around in example businesses'**
+  String get lookTitle;
+
+  /// Where a visitor stands: the name of the made-up business, then how they look at it (lookSightOwner, lookSightMember, lookAsOwner or lookAsMember)
+  ///
+  /// In en, this message translates to:
+  /// **'{business}, {sight}'**
+  String lookWhere(String business, String sight);
+
   /// Under a charge that the bill of its month may hold in other words.
   ///
   /// In en, this message translates to:

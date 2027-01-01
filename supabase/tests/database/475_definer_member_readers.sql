@@ -268,6 +268,10 @@ insert into listed (sig, reason) values
    'edits a managed identity: refused for a customer-only row (managed columns frozen, and managed_identities carries the refusal trigger); its billing identity is in billing_parties'),
   ('vies_check_subject(uuid,uuid,uuid)',
    'by one subject id, under an explicit finance or customer right: a customer-only subject is a legitimate target, the seller bills it'),
+  ('look_people()',
+   'for a visitor''s call alone, and nobody else: the ids of the people of made-up businesses the operator shows, a former one too, whose name stands on the records; a customer-only subject has no login'),
+  ('operator_shown_businesses_v1()',
+   'for the operator of the server alone: names the owner and the member whose sight a made-up business lends, one of each, by role and login'),
   ('workspace_owners(uuid)',
    'the owners, by role and login');
 

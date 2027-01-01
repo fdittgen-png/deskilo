@@ -9,6 +9,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/context_l10n.dart';
+import '../looking_around/look_environment.dart';
 import '../motion/motion.dart';
 import '../theme/app_spacing.dart';
 import 'adaptive/window_class.dart';
@@ -148,6 +149,7 @@ class WizardScaffold extends StatelessWidget {
                 spacing: AppSpacing.md,
                 runSpacing: AppSpacing.sm,
                 children: [
+                if (last) const LookOnlyNote(),
                 TextButton.icon(
                   key: const ValueKey('wizard-back'),
                   icon: const Icon(Icons.chevron_left),

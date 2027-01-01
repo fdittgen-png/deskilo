@@ -57,11 +57,8 @@ import 'package:deskilo/core/demo/demo_workspace_exports.dart';
 import 'package:deskilo/core/demo/routing/demo_space_till_ports.dart' show demoTillSettingSeed;
 import 'package:deskilo/core/instance/settings_bundle_asset.dart';
 import 'package:deskilo/core/session/session_source.dart';
-import 'package:deskilo/features/directory/providers/directory_location_providers.dart';
 import 'package:deskilo/features/directory/providers/directory_providers.dart';
-import 'package:deskilo/features/directory/providers/discovery_view_providers.dart';
 import 'package:deskilo/features/directory/providers/messenger_providers.dart';
-import 'package:deskilo/features/directory/providers/saved_places_providers.dart';
 import 'package:deskilo/features/money/providers/account_activity_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_group_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_mail_providers.dart';
@@ -89,20 +86,14 @@ import '../../app/me_dates_wiring.dart';
 import '../../app/projects_door_wiring.dart';
 import '../../app/realtime_invalidations.dart';
 import '../../app/recorder_target_wiring.dart';
-import '../../app/shell/desk_navigation.dart';
-import '../../app/shell/main_activity_device.dart';
-import '../../app/shell/shell_bar_visibility.dart';
 import '../../app/time_drafts_wiring.dart';
 import '../../features/auth/providers/auth_providers.dart';
 import '../../features/auth/providers/oauth_consent_providers.dart';
 import '../../features/mcp/providers/mcp_providers.dart';
-import '../../features/plan/providers/default_level_controller.dart';
 import '../../features/profile/providers/personal_preferences_providers.dart';
 import '../../features/reservations/domain/booking_intent.dart';
-import '../../features/reservations/providers/default_period_controller.dart';
 import '../../features/reservations/providers/place_feedback_providers.dart';
 import '../../features/reservations/providers/reservation_providers.dart';
-import '../../features/workspace/application/creation_intent.dart';
 import '../../features/workspace/application/template_compare.dart';
 import '../../features/workspace/domain/workspace_host.dart';
 import '../../features/workspace/providers/bi_providers.dart';
@@ -118,37 +109,16 @@ import '../../features/workspace/providers/workspace_files_providers.dart';
 import '../../features/workspace/providers/workspace_host_providers.dart';
 import '../../features/workspace/providers/workspace_import_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
-import '../backend/backend_settings.dart';
 import '../badge/app_badge.dart';
-import '../cache/cache_store.dart';
-import '../devices/board_ready_waits.dart';
-import '../devices/pairing_waits.dart';
-import '../devices/usb_recovery_waits.dart';
 import '../files/file_saver.dart';
 import '../links/link_launcher.dart';
-import '../locale/locale_controller.dart';
 import '../navigation/event_sources.dart';
-import '../navigation/navigation_style.dart';
 import '../notifications/notification_providers.dart';
-import '../push/push_address_store.dart';
-import '../push/push_opt_out.dart';
 import '../push/push_providers.dart';
 import '../realtime/realtime_providers.dart';
-import '../scan/front_camera.dart';
-import '../scan/scan_prefs.dart';
 import '../share/file_sharer.dart';
 import '../share/text_sharer.dart';
-import '../storage/active_workspace_store.dart';
-import '../storage/booking_intent_store.dart';
-import '../storage/entry_intent_store.dart';
-import '../storage/help_hint_store.dart';
-import '../storage/note_seen_store.dart';
-import '../storage/notification_filter_store.dart';
-import '../storage/pane_width_store.dart';
-import '../storage/space_prefs_store.dart';
-import '../theme/theme_controller.dart';
 import '../time/clock.dart';
-import '../webmcp/webmcp_device_switch.dart';
 import 'data/demo_feature_gate.dart';
 import 'data/demo_me_calendar.dart';
 import 'data/demo_me_calendar_feed.dart';
@@ -162,7 +132,6 @@ import 'data/demo_setup_repository.dart';
 import 'data/demo_till_journal.dart' show demoTillJournalOverrides;
 import 'data/demo_time_drafts.dart';
 import 'data/demo_workspace_domain.dart';
-import 'data/device_prefs.dart' show DemoDevicePrefs;
 import 'data/fake_organisation_repository.dart';
 import 'data/fake_workspace_templates.dart' show ReadyMadeInDemo, demoTemplateSearch, demoTemplateSharing;
 import 'data/instance_repository.dart';
@@ -174,6 +143,7 @@ import 'data/place_feedback_repository.dart';
 import 'data/usage_preparation.dart';
 import 'data/workbook_origin_repository.dart';
 import 'demo_city_commerce_overrides.dart';
+import 'demo_device_overrides.dart';
 import 'demo_fixture.dart';
 import 'demo_guest_pass_overrides.dart';
 import 'demo_house_join.dart';
@@ -367,7 +337,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       taxReferenceRepositoryProvider.overrideWithValue(FakeTaxReferenceRepository()), settingsRepositoryProvider.overrideWith((ref) => FakeSettingsRepository.fromLoader(ref.watch(settingsBundleLoaderProvider), seed: [...demoSettingSeed, ...demoTillSettingSeed])), // #2477 #2484 in memory; #5230 the till's declaration
       profileRepositoryProvider.overrideWithValue(fixture.profiles), memberProfileRepositoryProvider.overrideWithValue(fixture.profiles), privacyRecordRepositoryProvider.overrideWith((ref) => InMemoryPrivacyRecords.starter()), // #2564 #4534
       connectedInstallationsProvider.overrideWith((ref)=>FakeConnectedInstallations()), connectedSourcesProvider.overrideWith((ref) async=>[]), ...demoNoBackendOverrides(), // #3235
-      _demoPersonalContext, demoWorkspaceContext(_kDemoInstallationId), savedPlacesStoreProvider.overrideWithValue(fixture.prefs.savedPlaces), discoveryViewStoreProvider.overrideWithValue(fixture.prefs.discoveryView), directoryLocationMemoryProvider.overrideWithValue(fixture.prefs.directoryLocations), // #3684 #2555 — the persona at the fictional installation; saved pages in the session
+      _demoPersonalContext, demoWorkspaceContext(_kDemoInstallationId), // #3684 #2555 — the persona at the fictional installation; saved pages in the session
       // #1834 — Demo never opens another server's sign-in.
       identityConnectorProvider.overrideWithValue(const OfflineIdentityConnector()), workspaceHostRepositoryProvider.overrideWithValue(const LocalOnlyWorkspaceHostRepository()), // #2562 C2c: on its own server only
       // #1847 — public discovery, publication management and participant
@@ -430,45 +400,11 @@ List<Override> demoOverrides(DemoFixture fixture) {
       ...fixture.outward.compatibilityOverrides,
 
       // #1564 — every per-device preference, owned by the session.
-      //
-      // A separate root container does not replace SharedPreferences:
-      // each of these resolved to its `Prefs…Store` and wrote to the real
-      // app's memory. `DefaultWorkspaceId` was the sharpest — it reads
-      // "signed in" from the overridden auth repository, asks the fixture
-      // for a server default, gets null and writes it through, and a null
-      // write is `prefs.remove`. Entering Demo deleted the member's real
-      // default profile.
-      localeStoreProvider.overrideWithValue(fixture.prefs.locale),
-      themeStoreProvider.overrideWithValue(fixture.prefs.theme),
-      navigationStyleStoreProvider
-          .overrideWithValue(fixture.prefs.navigationStyle),
-      ..._shellPrefOverrides(fixture.prefs),
-      pushOptOutStoreProvider.overrideWithValue(fixture.prefs.pushOptOut),
-      webMcpSwitchStoreProvider.overrideWithValue(fixture.prefs.webMcpSwitch),
-      frontCameraStoreProvider.overrideWithValue(fixture.prefs.frontCamera),
-      activeWorkspaceStoreProvider
-          .overrideWithValue(fixture.prefs.activeWorkspace),
-      defaultWorkspaceStoreProvider
-          .overrideWithValue(fixture.prefs.defaultWorkspace),
-      defaultLevelStoreProvider.overrideWithValue(fixture.prefs.defaultLevel),
-      defaultPeriodStoreProvider.overrideWithValue(fixture.prefs.defaultPeriod),
-      notificationFilterStoreProvider.overrideWithValue(fixture.prefs.notificationFilters),
-      helpHintStoreProvider.overrideWithValue(fixture.prefs.helpHints),
-      spacePrefsStoreProvider.overrideWithValue(fixture.prefs.spacePrefs),
-      noteSeenStoreProvider.overrideWithValue(fixture.prefs.noteSeen),
-      backendSettingsStoreProvider.overrideWithValue(fixture.prefs.backend),
-      // #1650 — the resumable errand is device state too.
-      entryIntentStoreProvider.overrideWithValue(fixture.prefs.entryIntent),
-      creationDraftStoreProvider.overrideWithValue(fixture.prefs.creationDraft),
-      // #1855 — a visitor's interrupted booking stays inside the
-      // demonstration, scoped to its own synthetic account and server.
-      bookingIntentStoreProvider.overrideWithValue(fixture.prefs.bookingIntents),
+      ...deviceInMemory(fixture.prefs),
+      // #1855 — a visitor's interrupted booking stays inside the demonstration, scoped to its own synthetic account and server.
       bookingIntentScopeProvider.overrideWithValue(
         const BookingIntentScope(account: 'demo-visitor', origin: 'demo://'),
       ),
-      // The file cache is device state too: the real one writes the
-      // demonstration's synthetic rows to the device filesystem.
-      cacheStoreProvider.overrideWithValue(fixture.prefs.cache),
     ];
 }
 
@@ -510,26 +446,8 @@ final Override _demoPersonalContext = personalContextProvider.overrideWith(
   },
 );
 
-/// The local saves Demo keeps inert, and (#3613) the folder a desktop save
-/// dialog starts in, a device preference that is the demonstration's.
+/// The local saves Demo keeps inert.
 List<Override> _fileOverrides(DemoFixture fixture) => [
   fileSaverProvider.overrideWithValue(fixture.outward.saveFile),
   typedFileSaverProvider.overrideWithValue(fixture.outward.saveFileTyped),
-  saveFolderStoreProvider.overrideWithValue(fixture.prefs.saveFolder),
-];
-
-/// How the shell and the desk are drawn on this device (the bar swiped
-/// away, the swipe hint seen, the rail, #3607's record pane widths), on
-/// the fixture like every other device value.
-List<Override> _shellPrefOverrides(DemoDevicePrefs prefs) => [
-  shellBarHiddenStoreProvider.overrideWithValue(prefs.shellBarHidden),
-  shellSwipeCoachStoreProvider.overrideWithValue(prefs.shellSwipeCoach),
-  deskRailCollapsedStoreProvider.overrideWithValue(prefs.deskRailCollapsed),
-  paneWidthStoreProvider.overrideWithValue(prefs.paneWidths),
-  mainActivityFirstStoreProvider.overrideWithValue(prefs.mainActivityFirst),
-  scanPrefsStoreProvider.overrideWithValue(prefs.scanPrefs),
-  pushAddressStoreProvider.overrideWithValue(prefs.pushAddress),
-  pairingWaitsStoreProvider.overrideWithValue(prefs.pairingWaits),
-  recoveryWaitsStoreProvider.overrideWithValue(prefs.recoveryWaits),
-  readyWaitsStoreProvider.overrideWithValue(prefs.readyWaits),
 ];

@@ -38236,6 +38236,80 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get lookAgain => 'Start again';
+
+  @override
+  String get lookAsMember => 'Look as member';
+
+  @override
+  String get lookAsOwner => 'Look as owner';
+
+  @override
+  String get lookBar => 'Example, look only';
+
+  @override
+  String get lookBarHint =>
+      'You are looking at a made-up business. Nothing can be changed here.';
+
+  @override
+  String lookBarOn(String date) {
+    return 'Example, look only · $date';
+  }
+
+  @override
+  String get lookEndedClosed => 'This example is no longer shown.';
+
+  @override
+  String get lookEndedOver => 'The time of your visit is over.';
+
+  @override
+  String get lookEnterFailed => 'The example could not be opened. Try again.';
+
+  @override
+  String get lookIntro =>
+      'Every person and every amount here is made up. Look at everything as long as you like: nothing can be changed, and no account is needed.';
+
+  @override
+  String get lookLeave => 'Leave the example';
+
+  @override
+  String get lookNothing => 'This server shows no examples at the moment.';
+
+  @override
+  String get lookNothingKept =>
+      'This is an example to look at: nothing entered here is saved.';
+
+  @override
+  String lookPeriod(String first, String last) {
+    return '$first to $last';
+  }
+
+  @override
+  String get lookRefusedBusy =>
+      'Many people are looking right now. Try again in a moment.';
+
+  @override
+  String get lookRefusedOnly =>
+      'This is an example to look at: nothing can be changed here, and this part is not shown.';
+
+  @override
+  String get lookRefusedTomorrow => 'No more visits today. Come back tomorrow.';
+
+  @override
+  String get lookSightMember => 'as member';
+
+  @override
+  String get lookSightOwner => 'as owner';
+
+  @override
+  String get lookTitle => 'Look around in example businesses';
+
+  @override
+  String lookWhere(String business, String sight) {
+    return '$business, $sight';
+  }
+
+  @override
   String get looseChargeCheck =>
       'To be checked: look at the bill of that month first.';
 

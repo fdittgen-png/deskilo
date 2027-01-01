@@ -7616,7 +7616,7 @@ routine public.look_real_addresses(p_workspace_id uuid) -> jsonb | function | de
 routine public.look_related(p_workspace_id uuid) -> uuid[] | function | definer | stable | exec:service_role | body:532ebfd1dd56
 routine public.look_runs_the_server(p_user uuid) -> boolean | function | definer | stable | exec:service_role | body:bdb256af1f4e
 routine public.look_scenario_problem(p_file jsonb) -> text | function | invoker | stable | exec:service_role | body:47af5162230e
-routine public.look_scenarios_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:37e1000a77ea
+routine public.look_scenarios_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7e753a4782fd
 routine public.maintenance_failure(p_kind text, p_id text, p_sqlstate text) -> jsonb | function | invoker | volatile | exec:service_role | body:03522d12a306
 routine public.maintenance_finish_v1(p_job text, p_lease_token uuid, p_started_at timestamp with time zone, p_counts jsonb, p_failures jsonb) -> boolean | function | definer | volatile | exec:service_role | body:6dac701e11c2
 routine public.maintenance_reason(p_sqlstate text) -> text | function | invoker | immutable | exec:service_role | body:23323491b39f

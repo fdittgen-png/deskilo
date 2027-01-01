@@ -28,6 +28,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
+import '../looking_around/look_environment.dart';
 import '../theme/app_spacing.dart';
 import '../trace/guarded.dart' show guardSubmit;
 import 'adaptive/long_task_page.dart' show LongTaskLayout;
@@ -449,6 +450,7 @@ class _AppFormSheetState extends State<AppFormSheet> {
                   ),
                   const FormGap(),
                 ],
+                const LookOnlyNote(),
                 // Side by side while they fit; stacked when they do not.
                 OverflowBar(
                   alignment: MainAxisAlignment.end,

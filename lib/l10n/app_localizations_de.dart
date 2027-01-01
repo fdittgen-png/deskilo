@@ -38618,6 +38618,82 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get lookAgain => 'Neu beginnen';
+
+  @override
+  String get lookAsMember => 'Als Mitglied ansehen';
+
+  @override
+  String get lookAsOwner => 'Als Inhaber ansehen';
+
+  @override
+  String get lookBar => 'Beispiel, nur ansehen';
+
+  @override
+  String get lookBarHint =>
+      'Sie sehen einen erfundenen Betrieb. Hier kann nichts geändert werden.';
+
+  @override
+  String lookBarOn(String date) {
+    return 'Beispiel, nur ansehen · $date';
+  }
+
+  @override
+  String get lookEndedClosed => 'Dieses Beispiel wird nicht mehr gezeigt.';
+
+  @override
+  String get lookEndedOver => 'Die Zeit Ihres Besuchs ist um.';
+
+  @override
+  String get lookEnterFailed =>
+      'Das Beispiel konnte nicht geöffnet werden. Versuchen Sie es noch einmal.';
+
+  @override
+  String get lookIntro =>
+      'Jede Person und jeder Betrag ist hier erfunden. Sehen Sie sich alles in Ruhe an: Nichts kann geändert werden, und ein Konto ist nicht nötig.';
+
+  @override
+  String get lookLeave => 'Beispiel verlassen';
+
+  @override
+  String get lookNothing => 'Dieser Server zeigt zurzeit keine Beispiele.';
+
+  @override
+  String get lookNothingKept =>
+      'Dies ist ein Beispiel zum Ansehen: Nichts, was hier eingegeben wird, wird gespeichert.';
+
+  @override
+  String lookPeriod(String first, String last) {
+    return '$first bis $last';
+  }
+
+  @override
+  String get lookRefusedBusy =>
+      'Gerade sehen sich viele um. Versuchen Sie es gleich noch einmal.';
+
+  @override
+  String get lookRefusedOnly =>
+      'Dies ist ein Beispiel zum Ansehen: Hier kann nichts geändert werden, und dieser Teil wird nicht gezeigt.';
+
+  @override
+  String get lookRefusedTomorrow =>
+      'Heute sind keine Besuche mehr möglich. Kommen Sie morgen wieder.';
+
+  @override
+  String get lookSightMember => 'als Mitglied';
+
+  @override
+  String get lookSightOwner => 'als Inhaber';
+
+  @override
+  String get lookTitle => 'Beispielbetriebe ansehen';
+
+  @override
+  String lookWhere(String business, String sight) {
+    return '$business, $sight';
+  }
+
+  @override
   String get looseChargeCheck =>
       'Zu prüfen: Sehen Sie zuerst auf der Rechnung dieses Monats nach.';
 

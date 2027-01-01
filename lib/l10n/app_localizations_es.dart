@@ -38491,6 +38491,82 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get lookAgain => 'Empezar de nuevo';
+
+  @override
+  String get lookAsMember => 'Ver como miembro';
+
+  @override
+  String get lookAsOwner => 'Ver como propietario';
+
+  @override
+  String get lookBar => 'Ejemplo, solo para ver';
+
+  @override
+  String get lookBarHint =>
+      'Está viendo una empresa inventada. Aquí no se puede cambiar nada.';
+
+  @override
+  String lookBarOn(String date) {
+    return 'Ejemplo, solo para ver · $date';
+  }
+
+  @override
+  String get lookEndedClosed => 'Este ejemplo ya no se muestra.';
+
+  @override
+  String get lookEndedOver => 'El tiempo de su visita ha terminado.';
+
+  @override
+  String get lookEnterFailed =>
+      'No se pudo abrir el ejemplo. Inténtelo de nuevo.';
+
+  @override
+  String get lookIntro =>
+      'Aquí todas las personas y todos los importes son inventados. Mírelo todo con calma: no se puede cambiar nada y no hace falta ninguna cuenta.';
+
+  @override
+  String get lookLeave => 'Salir del ejemplo';
+
+  @override
+  String get lookNothing =>
+      'Este servidor no muestra ejemplos en este momento.';
+
+  @override
+  String get lookNothingKept =>
+      'Este es un ejemplo para ver: nada de lo que se escriba aquí se guarda.';
+
+  @override
+  String lookPeriod(String first, String last) {
+    return 'Del $first al $last';
+  }
+
+  @override
+  String get lookRefusedBusy =>
+      'Hay muchas personas mirando ahora mismo. Inténtelo de nuevo en un momento.';
+
+  @override
+  String get lookRefusedOnly =>
+      'Este es un ejemplo para ver: aquí no se puede cambiar nada, y esta parte no se muestra.';
+
+  @override
+  String get lookRefusedTomorrow => 'Hoy ya no hay más visitas. Vuelva mañana.';
+
+  @override
+  String get lookSightMember => 'como miembro';
+
+  @override
+  String get lookSightOwner => 'como propietario';
+
+  @override
+  String get lookTitle => 'Ver empresas de ejemplo';
+
+  @override
+  String lookWhere(String business, String sight) {
+    return '$business, $sight';
+  }
+
+  @override
   String get looseChargeCheck =>
       'Por comprobar: mire primero la factura de ese mes.';
 

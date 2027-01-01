@@ -21,24 +21,39 @@ import '../l10n/context_l10n.dart';
 import '../locale/locale_controller.dart';
 import 'demo_link.dart';
 import 'demo_runtime.dart' deferred as runtime;
+import 'look_runtime.dart' deferred as look;
 
-bool _loaded = false;
-Future<void>? _loading;
+/// A deferred library, fetched once; a failed fetch is asked for again.
+class _Part {
+  _Part(this._fetch);
 
-/// Fetches the deferred library (once; a failed fetch is asked for again).
-@visibleForTesting
-Future<void> loadDemoLibrary() async {
-  // A flag, not the finished future: a future keeps the zone it completed
-  // in, and a test's zone is gone by the next test.
-  if (_loaded) return;
-  try {
-    await (_loading ??= runtime.loadLibrary());
-    _loaded = true;
-  } on Object {
-    _loading = null;
-    rethrow;
+  final Future<void> Function() _fetch;
+  bool _loaded = false;
+  Future<void>? _loading;
+
+  Future<void> load() async {
+    // A flag, not the finished future: a future keeps the zone it completed
+    // in, and a test's zone is gone by the next test.
+    if (_loaded) return;
+    try {
+      await (_loading ??= _fetch());
+      _loaded = true;
+    } on Object {
+      _loading = null;
+      rethrow;
+    }
   }
 }
+
+final _demo = _Part(() => runtime.loadLibrary());
+final _look = _Part(() => look.loadLibrary());
+
+/// Fetches the Demo's deferred library (once; a failed fetch is asked for again).
+@visibleForTesting
+Future<void> loadDemoLibrary() => _demo.load();
+
+/// Fetches what a visit to the made-up businesses needs; the page in front of them calls it before a visit begins.
+Future<void> loadLookLibrary() => _look.load();
 
 /// How the Demo's library is fetched. Tests override it to hold or fail the
 /// fetch; the default is the deferred import.
@@ -80,7 +95,7 @@ Future<void> _loadForDemo(WidgetRef ref) async {
 ///
 /// Meanwhile the app's own loading state shows; a failed fetch says so and
 /// offers to try again.
-class DemoGate extends ConsumerStatefulWidget {
+class DemoGate extends ConsumerWidget {
   const DemoGate({required this.child, super.key});
 
   static const Key loadingKey = Key('demo-gate-loading');
@@ -90,16 +105,37 @@ class DemoGate extends ConsumerStatefulWidget {
   final Widget child;
 
   @override
-  ConsumerState<DemoGate> createState() => _DemoGateState();
+  Widget build(BuildContext context, WidgetRef ref) =>
+      _PartGate(load: ref.read(demoLibraryLoaderProvider), builder: () => runtime.buildDemoWorkspace(child));
 }
 
-class _DemoGateState extends ConsumerState<DemoGate> {
+/// The visit's environment around [child], once its library is fetched; the same way in as [DemoGate].
+class LookGate extends StatelessWidget {
+  const LookGate({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => _PartGate(load: loadLookLibrary, builder: () => look.buildLookWorkspace(child));
+}
+
+class _PartGate extends ConsumerStatefulWidget {
+  const _PartGate({required this.load, required this.builder});
+
+  final Future<void> Function() load;
+  final Widget Function() builder;
+
+  @override
+  ConsumerState<_PartGate> createState() => _PartGateState();
+}
+
+class _PartGateState extends ConsumerState<_PartGate> {
   late Future<void> _load = _loadForGate();
 
-  /// The Demo's library, and the device's language. No provider is read for the language a person chose: the container
+  /// The library, and the device's language. No provider is read for the language a person chose: the container
   /// here is the live app's, and the app's start has fetched that one.
   Future<void> _loadForGate() async {
-    await ref.read(demoLibraryLoaderProvider)();
+    await widget.load();
     await fetchFirstLanguage(null);
   }
 
@@ -162,7 +198,7 @@ class _DemoGateState extends ConsumerState<DemoGate> {
           ),
         );
       }
-      return runtime.buildDemoWorkspace(widget.child);
+      return widget.builder();
     },
   );
 }

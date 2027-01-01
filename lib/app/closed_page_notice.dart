@@ -41,6 +41,7 @@ String closedPageText(
 }) {
   final feature = closed.feature;
   if (closed.reason == RouteRefusal.cashInMenu) return l10n.closedPageInMenu(l10n.hubCashTitle);
+  if (closed.reason == RouteRefusal.notForVisitors) return l10n.lookRefusedOnly;
   if (closed.reason == RouteRefusal.notOpen || feature == null) {
     return l10n.closedPageNotOpen;
   }

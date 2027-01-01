@@ -15,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/demo/presentation/demo_environment.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/looking_around/look_environment.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/theme/status_colors.dart';
@@ -34,13 +35,15 @@ class DevelopmentBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    final show = !hidden && workspace != null && DemoEnvironment.maybeOf(context) == null;
+    // a visit's own line says that this is an example and which day it stands on
+    final looking = LookEnvironment.maybeOf(context) != null;
+    final show = !hidden && workspace != null && DemoEnvironment.maybeOf(context) == null && !looking;
     // Always the same Column, the body last: the strip coming and going
     // (a space entered, Me reached) never rebuilds the navigator below.
     return Column(
       children: [
         if (show) _DevelopmentStrip(development: workspace.isDevelopment),
-        if (!hidden && workspace != null && workspace.isDevelopment) ChosenDateBanner(workspace.id, key: ValueKey('chosen-date-${workspace.id}')),
+        if (!hidden && !looking && workspace != null && workspace.isDevelopment) ChosenDateBanner(workspace.id, key: ValueKey('chosen-date-${workspace.id}')),
         Expanded(key: const ValueKey('layer-body'),
             child: Semantics(container: true, child: child)),
       ],

@@ -147,6 +147,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/auth', RouteClass.publicEntry, measure: PageMeasure.reading),
   // #3235 — the demo entry: public, for a signed-in person too.
   RouteRule('/demo', RouteClass.publicEntry),
+  RouteRule('/look', RouteClass.publicEntry),
   RouteRule('/help', RouteClass.publicEntry),
   RouteRule('/privacy', RouteClass.publicEntry, measure: PageMeasure.reading),
   // #4057 — the same two pages opened from a business's sidebar: a business's
@@ -497,3 +498,8 @@ bool isPersonalLayer(String path) => switch (classifyRoute(path)) {
       RouteClass.publicEntry || RouteClass.operator => true,
       RouteClass.workspace || RouteClass.unknown => false,
     };
+
+/// Whether somebody who visits a made-up business may open [path]: its pages, the guide and the privacy page. The made-up person's own
+/// pages over all their businesses belong to an account nobody has, the operator's to the operator, and the other public pages lead to
+/// other businesses or to another visit.
+bool isOpenToVisitors(String path) => !isPersonalLayer(path) || const {'/help', '/privacy'}.contains(path);
