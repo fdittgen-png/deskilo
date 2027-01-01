@@ -102,7 +102,7 @@ List<Posting> _document(
   String Function(InvoiceVatTotal) groupOf, {
   required TaxWaiting waiting,
 }) {
-  final day = i.issuedAt;
+  final day = i.issuedOn;
   final parts = salePartsOf(i, groupOf);
   final gross = _gross(parts);
   final paid = _netted(i, 'payment').fold<int>(0, (s, l) => s - l.amountCents);

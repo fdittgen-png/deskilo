@@ -14,6 +14,7 @@ import 'package:deskilo/features/money/application/schedule_expense.dart';
 import 'package:deskilo/features/money/domain/business_contract.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
 import 'package:deskilo/features/money/domain/lease_commitment.dart';
+import 'package:deskilo/features/money/presentation/widgets/schedule_payer_choice.dart';
 import 'package:deskilo/features/money/providers/premises_lease_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
@@ -165,6 +166,7 @@ void main() {
   ) async {
     final money = DemoMoney();
     await _pump(tester, money);
+    expect(find.byType(SchedulePayerChoice), findsOneWidget);
     await _choose(tester, 'schedule-payer', 'The business pays the supplier');
     await _fillAndSubmit(tester);
     expect(money.expenseSchedules, isEmpty);
@@ -266,6 +268,7 @@ void main() {
   ) async {
     final money = DemoMoney();
     await _pump(tester, money, purchases: false);
+    expect(find.byType(SchedulePayerChoice), findsNothing);
     expect(find.byKey(const ValueKey('schedule-payer')), findsNothing);
     await _fillAndSubmit(tester);
     expect(money.expenseSchedules.single.isBusinessContract, isFalse);

@@ -110,9 +110,9 @@ class MyInvoicesList extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final dateFormat = appFormatOf(context).dates(DateShape.date);
-    final now = ref.watch(clockProvider).now();
+    final today = ref.watch(invoicingBusinessProvider).dayOf(ref.watch(clockProvider).now());
     final open = status == InvoiceLifecycle.open && invoice.totalCents > 0;
-    final days = exposure.daysToTerm(invoice, now);
+    final days = exposure.daysToTerm(invoice, today);
     final overdue = open && dueStateOf(days) == DueState.late;
     // #812 — the journey: the bar and "your move" on the row itself; the
     // facts line keeps its due/overdue count (#726) beside them.

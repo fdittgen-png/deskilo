@@ -257,7 +257,7 @@ void main() {
     );
     expect(
       ownFinanceCsvLines(container.read(financeOverviewProvider).value!),
-      contains('"# unavailable_source","Nice",,,,,,,,,,,,,,,,'),
+      contains('"# unavailable_source","Nice",,,,,,,,,,,,,,,,,'),
       reason: 'the file says which host it lacks',
     );
 

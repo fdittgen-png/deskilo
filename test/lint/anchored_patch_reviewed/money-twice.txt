@@ -1,0 +1,7 @@
+# restates create_expense_schedule (0141, patched by 0227's feature check) and settle_credit_invoice (1314) from their
+# snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry the earlier patches; against
+# them the change is the last argument, the id of the request, with the lookup and the entry of the finished request, and
+# for an agreement without an id the refusal of the same one while it still waits. pgTAP 1570 runs both; 14 and 291 run
+# the agreement as it was, 191, 960 and 965 the payout.
+create_expense_schedule@1570
+settle_credit_invoice@1570

@@ -599,6 +599,7 @@ Un fornitore storna una parte di una fattura, per esempio per merce che Lei ha r
 **Da sapere**
 
 - **Non può applicarla Lei?** Allora c'è solo **Salva bozza**, e il modulo dice chi può applicarla. Quella persona apre la bozza in **Acquisti** e tocca **Applica alla sua fattura**. Registrarla richiede **Registrare le fatture dei fornitori**, applicarla richiede **Approvare le spese**.
+- **Il fornitore ha solo abbassato il prezzo?** Su quella riga, scelga **Il prezzo** sotto **Per che cosa è la nota di credito?** e inserisca l'**Importo senza IVA**: nessuna merce viene restituita, e la pagina della nota di credito dice se la merce in magazzino vale meno.
 - **Una fattura bloccata** si sblocca da sola appena ciò che addebita ancora corrisponde alla merce accettata.
 - **Una fattura pagata** resta pagata: il fornitore Le deve ciò che la nota di credito storna. Quando arriva il denaro, scelga la nota di credito su quel movimento: veda [Assegnare i movimenti bancari](help:user.money.bank.lines).
 - **La fattura e le sue note di credito si nominano a vicenda.** La fattura le elenca sotto **Note di credito di questa fattura**, ciascuna come **Applicata**, **Non ancora applicata** o **Ritirata**; la nota di credito nomina la fattura che corregge. Ne tocchi una per aprirla. Finché una bozza storna già tutta la merce rifiutata, l'ordine mostra invece **Apri la bozza della nota di credito**.

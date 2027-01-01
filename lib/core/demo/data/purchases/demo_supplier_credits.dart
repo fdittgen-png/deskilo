@@ -4,6 +4,8 @@
 // supplier owes the rest, and that settles a later bill. What is left of it is always worked out from its uses.
 import 'dart:math' show max, min;
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+
 import '../../../codes/dk_code.dart';
 import '../book_profile_repository.dart' show demoDayOf;
 import 'demo_purchase_book.dart';
@@ -119,6 +121,79 @@ class DemoSupplierCredits {
     return p;
   }
 
+  /// The applied note [purchaseId] at [revision], refused when it is anything else. Asked before the rule on one's own
+  /// decisions, as on the server.
+  PurchaseDetail appliedNote(String purchaseId, int revision) {
+    final i = _b.doc(purchaseId);
+    if (i < 0) throw demoFieldRefused('purchase', 'unknown', 'unknown purchase');
+    final d = _b.held[i];
+    if (d.summary.kind != PurchaseKind.creditNote) {
+      throw demoFieldRefused('kind', 'not_a_credit_note', 'only a credit note is taken back');
+    }
+    // the withdrawal of a bill that an invoice replaced stands with that invoice
+    if (d.summary.state != PurchaseState.approved || d.summary.withdrawal != null) {
+      throw demoRefused(DkCode.dkd01, 'this credit note is not applied');
+    }
+    if (d.revision != revision) throw demoRefused(DkCode.dk409, 'stale revision', {'revision': d.revision});
+    return d;
+  }
+
+  /// Takes the applied [note] back for [reason]: its bill owes the amount again and waits for its goods again where the note
+  /// had ended that, and the supplier owes nothing from it. A bill that a person released stays released.
+  PurchaseState takeBack(PurchaseDetail note, String reason, String requestId) {
+    if (note.bookedOn case final day? when _b.booksClosedOn?.call(day) ?? false) {
+      throw demoRefused(DkCode.dkb08, 'the day of the credit note lies in a closed period', {
+        'day': isoDay(day),
+        'what': 'credit_note',
+      });
+    }
+    final credit = demoCreditOf(_b, note)!;
+    if (credit.leftCents != credit.owedCents) {
+      throw demoFieldRefused('credit', 'used', 'a part of what the supplier owes from it was used or paid back');
+    }
+    final id = note.summary.id;
+    _b.held[_b.doc(id)] = demoInState(note, PurchaseState.cancelled);
+    _b.owedCredits.removeWhere((c) => c.noteId == id);
+    final p = _b.supplierRow(note.originalDocumentId!);
+    final o = _b.payables[p].obligation;
+    final settled = o.allocations.where((a) => a.id == demoCreditAllocationId(id) && !a.reversed).firstOrNull;
+    _b.store(
+      p,
+      demoRestate(
+        o,
+        paid: o.paidCents - (settled?.amountCents ?? 0),
+        allocations: settled == null ? o.allocations : demoReversed(o, settled, reason),
+      ),
+    );
+    if (o.state == ObligationState.open && o.hold.reason == ObligationHold.variance && o.hold.releaseReason.isEmpty) {
+      _b.holdOnVariance(o.purchaseId);
+    }
+    _b.requests[requestId] = id;
+    return PurchaseState.cancelled;
+  }
+
+  /// Refuses [note] where it takes more off some goods than its bill [billId] and the notes before it left of them, for a
+  /// credit of their price and for every credit once their price was credited: goods are told by their item, or by their words
+  /// where they have none.
+  void _refuseAboveLine(PurchaseDetail note, String billId) {
+    String words(PurchaseLine l) => l.description.trim().toLowerCase();
+    bool alike(PurchaseLine a, PurchaseLine b) =>
+        a.serviceId == b.serviceId && (b.serviceId != null || words(a) == words(b));
+    int of(PurchaseDetail d, PurchaseLine goods) =>
+        d.lines.where((l) => alike(l, goods)).fold(0, (sum, l) => sum + l.grossCents);
+    final bill = _b.held[_b.doc(billId)];
+    final before = demoNotesOf(_b, billId);
+    bool repriced(PurchaseLine l) => before.any((n) => n.lines.any((x) => x.priceOnly && alike(x, l)));
+    for (final l in note.lines.where((l) => l.priceOnly || repriced(l))) {
+      final left = before.fold(of(bill, l), (rest, n) => rest - of(n, l));
+      if (of(note, l) > left) {
+        throw demoFieldRefused('lines', 'too_much', 'the credit is larger than what is left of the line it corrects', {
+          'left_cents': max(left, 0),
+        });
+      }
+    }
+  }
+
   /// Applies the draft note [purchaseId]: what remains of its bill is settled, the supplier owes the rest, and a hold
   /// for a variance ends when the bill less its notes agrees with the accepted goods.
   PurchaseState apply(String purchaseId, int revision, String requestId) {
@@ -137,6 +212,7 @@ class DemoSupplierCredits {
         {'left_cents': left},
       );
     }
+    _refuseAboveLine(note, o.purchaseId);
     final settles = min(cents, max(o.remainingCents, 0));
     final today = demoDayOf(_b.clock());
     final applied = demoInState(note, PurchaseState.approved);

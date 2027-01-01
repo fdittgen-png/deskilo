@@ -169,12 +169,12 @@ void main() {
         ],
       },
       {'line_id': '', 'tracks': <dynamic>[]},
-    ]));
+    ]), clock: (at) => at);
     expect(invoice.lineTracks.keys, ['L-1']);
     expect(invoice.lineTracks['L-1']!.map((t) => t.text), ['EARLY ×3', 'SN-1']);
-    expect(Invoice.fromRow(row(null)).lineTracks, isEmpty);
-    expect(Invoice.fromRow(row(<dynamic>[])).lineTracks, isEmpty);
-    expect(Invoice.fromRow(row([{'line_id': 'L-1', 'tracks': <dynamic>[]}])), isNot(equals(invoice)),
+    expect(Invoice.fromRow(row(null), clock: (at) => at).lineTracks, isEmpty);
+    expect(Invoice.fromRow(row(<dynamic>[]), clock: (at) => at).lineTracks, isEmpty);
+    expect(Invoice.fromRow(row([{'line_id': 'L-1', 'tracks': <dynamic>[]}]), clock: (at) => at), isNot(equals(invoice)),
         reason: 'the tracks are part of what an invoice is');
   });
 

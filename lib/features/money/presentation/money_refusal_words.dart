@@ -21,6 +21,7 @@ import 'own_decision_words.dart';
 /// of a code the bank's other decisions share.
 void registerMoneyRefusals() {
   FeatureRefusals.register(_supplierRefundWords);
+  FeatureRefusals.register(_creditTakeBackWords);
   FeatureRefusals.register(_tillDepositWords);
   FeatureRefusals.register(_tillCardsWords);
   FeatureRefusals.register(_bookPeriodWords);
@@ -45,6 +46,16 @@ String? _supplierRefundWords(AppLocalizations l10n, String code, String? details
     SupplierRefundRefusal.reasonMissing => l10n.bankUnmatchReasonRequired,
     // the refund has the day of the bank: no other day can be chosen for it
     SupplierRefundRefusal.closedPeriod => l10n.refusalSupplierRefundClosedPeriod,
+    null => null,
+  },
+  _ => null,
+};
+
+/// Why an applied credit note stays; null for every other refusal of the same codes.
+String? _creditTakeBackWords(AppLocalizations l10n, String code, String? details) => switch (code) {
+  DkCode.dkg11 || DkCode.dkb08 => switch (creditTakeBackRefusalFromJson(details)) {
+    CreditTakeBackRefusal.used => l10n.refusalSupplierCreditNoteUsed,
+    CreditTakeBackRefusal.closedPeriod => l10n.refusalSupplierCreditNoteClosedPeriod,
     null => null,
   },
   _ => null,

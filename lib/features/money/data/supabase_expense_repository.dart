@@ -74,29 +74,24 @@ class SupabaseExpenseRepository implements ExpenseRepository {
   }
 
   @override
-  Future<String> createExpenseSchedule({
-    required String workspaceId,
-    required String title,
-    required int amountCents,
-    required DateTime startsOn,
-    required ScheduleUnit unit,
-    int every = 1,
-    int? repeatCount,
-    DateTime? endsOn,
-    String description = '',
+  Future<String> createExpenseSchedule(
+    String workspaceId,
+    ExpenseScheduleDraft draft, {
+    required String requestId,
   }) async {
     final id = await _client.rpc<dynamic>(
       'create_expense_schedule',
       params: {
         'p_workspace_id': workspaceId,
-        'p_title': title,
-        'p_amount_cents': amountCents,
-        'p_starts_on': startsOn.toIso8601String().substring(0, 10),
-        'p_unit': unit.name,
-        'p_every': every,
-        'p_repeat_count': repeatCount,
-        'p_ends_on': endsOn?.toIso8601String().substring(0, 10),
-        'p_description': description,
+        'p_title': draft.title,
+        'p_amount_cents': draft.amountCents,
+        'p_starts_on': isoDay(draft.startsOn),
+        'p_unit': draft.unit.name,
+        'p_every': draft.every,
+        'p_repeat_count': draft.repeatCount,
+        'p_ends_on': draft.lastDay,
+        'p_description': draft.description,
+        'p_request_id': requestId,
       },
     );
     return id as String;

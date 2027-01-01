@@ -26,6 +26,7 @@ const _text = GobdType.text;
 const _amount = GobdType.amount;
 const _number = GobdType.number;
 const _date = GobdType.date;
+const _day = GobdType.day;
 
 const _yesNo = {true: 'yes', false: 'no'};
 
@@ -76,7 +77,7 @@ List<GobdTable> _invoiceTables(List<Invoice> invoices) => [
       _c('waehrung', 'Währung (ISO 4217)', _text),
       _c('status', 'issued, credit_note oder voided', _text),
       _c('ersetzt_nummer', 'Nummer des ersetzten Belegs', _text),
-      _c('faellig', 'Fälligkeit', _date),
+      _c('faellig', 'Fälligkeit', _day),
       _c('standort', 'Standort (Kostenstelle)', _text),
       _c('signatur', 'Signatur der Belegkette', _text),
     ],
@@ -199,7 +200,7 @@ List<GobdTable> _paymentTables(
     columns: [
       _k('rechnung_id', 'Kennung des Belegs', _text),
       _k('lfd', 'Laufende Nummer', _number),
-      _c('datum', 'Tag der Zahlung', _date),
+      _c('datum', 'Tag der Zahlung', _day),
       _c('betrag', 'Betrag', _amount),
       if (_keptAny(r, invoices)) _c('weg', 'cash, transfer, card, other oder credit (als Guthaben behalten)', _text),
     ],
@@ -246,7 +247,7 @@ List<GobdTable> _bookTables(GobdRequest r) => [
       _c('betrag', 'Betrag', _amount),
       _c('text', 'Beschreibung', _text),
       _c('zeitraum', 'Abrechnungszeitraum', _text),
-      _c('datum', 'Tag der Bewegung', _date),
+      _c('datum', 'Tag der Bewegung', _day),
       _c('erfasst', 'Tag der Erfassung', _date),
     ],
     rows: [
@@ -259,7 +260,7 @@ List<GobdTable> _bookTables(GobdRequest r) => [
           e.amountCents,
           e.description,
           e.period,
-          e.on,
+          e.occurredOn ?? r.dayOf(e.createdAt),
           e.createdAt,
         ],
     ],
@@ -292,7 +293,7 @@ List<GobdTable> _bookTables(GobdRequest r) => [
       _k('id', 'Kennung des Belegs', _text),
       _c('art', 'Belegart', _text),
       _c('waehrung', 'Währung (ISO 4217)', _text),
-      _c('datum', 'Belegdatum', _date),
+      _c('datum', 'Belegdatum', _day),
     ],
     rows: [
       for (final p in r.purchases) [p.id, _purchaseKind(p), p.currency, p.dated],
@@ -338,8 +339,8 @@ List<GobdTable> _referenceTables(GobdRequest r, List<Invoice> invoices) => [
     columns: [
       _k('land', 'Land (ISO 3166)', _text),
       _k('schluessel', 'Schlüssel des Satzes', _text),
-      _k('gueltig_ab', 'Gültig ab', _date),
-      _c('gueltig_bis', 'Gültig bis', _date),
+      _k('gueltig_ab', 'Gültig ab', _day),
+      _c('gueltig_bis', 'Gültig bis', _day),
       _c('bezeichnung', 'Bezeichnung', _text),
       _c('satz', 'Satz in Prozent', GobdType.percent),
       _c('gruppe', 'Steuergruppe', _text),
@@ -399,7 +400,7 @@ List<GobdTable> _referenceTables(GobdRequest r, List<Invoice> invoices) => [
     description: 'Prüfpfad: wer wann was an den Belegen getan hat',
     columns: [
       _k('lfd', 'Laufende Nummer', _number),
-      _c('datum', 'Tag des Ereignisses', _date),
+      _c('datum', 'Tag des Ereignisses', _day),
       _c('zeitpunkt', 'Zeitpunkt (ISO 8601)', _text),
       _c('art', 'Art des Ereignisses', _text),
       _c('beleg', 'Belegnummer', _text),
@@ -415,7 +416,7 @@ List<GobdTable> _referenceTables(GobdRequest r, List<Invoice> invoices) => [
         [
           n + 1,
           e.at,
-          e.at.toIso8601String(),
+          e.time,
           e.kind,
           e.reference,
           e.description,

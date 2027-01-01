@@ -12,6 +12,7 @@ import 'package:deskilo/features/events/presentation/event_labels.dart';
 import 'package:deskilo/features/events/presentation/event_lines.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo/l10n/dictionary_labels.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -43,8 +44,9 @@ void main() {
       for (final kind in SoleDecisionKind.values) {
         expect(
           line(_decided(what: kind.wire)),
-          '${l10n.eventSoleDecision('Tom', l10n.soleDecisionWhat(kind.name), euros.formatMinor(12050))} · NC-118',
+          '${l10n.eventSoleDecision('Tom', l10n.soleDecisionLabel(kind.name), euros.formatMinor(12050))} · NC-118',
         );
+        expect(l10n.soleDecisionLabel(kind.name), isNot(l10n.soleDecisionWhat('other')), reason: '$kind has words of its own');
       }
       expect(line(_decided(what: 'of_a_later_version')), contains(l10n.soleDecisionWhat('other')));
       expect(

@@ -113,7 +113,7 @@ String _csv(Map<String, InvoiceMatch> matches) => buildAccountantCsv(
 );
 
 List<AuditEvent> _trail(Map<String, InvoiceMatch> matches) =>
-    buildAuditEvents(invoices: SeededExportYear.invoices, matches: matches, ledger: SeededExportYear.ledger);
+    buildAuditEvents(invoices: SeededExportYear.invoices, matches: matches, timezone: 'Europe/Paris', ledger: SeededExportYear.ledger);
 
 /// The FEC rows of [file] whose entry number starts with [number]: number, day, account, debit, credit.
 List<String> _fecRows(String file, String number) => [
@@ -408,7 +408,7 @@ void main() {
     expect(xml.substring(xml.indexOf('INV-3-W')), contains('<DebitAmount>1559.20</DebitAmount>'));
     // the book's own rule takes the tax of the given-up amount back
     expect(_posted(m, 'INV-3', [invoice]), ['5-25 654:129934 44571:25986 411:-155920']);
-    final trail = buildAuditEvents(invoices: [invoice], matches: m);
+    final trail = buildAuditEvents(invoices: [invoice], matches: m, timezone: 'Europe/Paris');
     expect(trail.singleWhere((e) => e.kind == 'writeoff').amountCents, -155920);
   });
 

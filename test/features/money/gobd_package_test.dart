@@ -15,6 +15,7 @@ import 'dart:io';
 
 import 'package:deskilo/core/jurisdiction/installed_invoice_rules.dart';
 import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
+import 'package:deskilo/core/time/business_day.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/accounting_source_snapshot.dart';
@@ -34,6 +35,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:xml/xml.dart';
 
+import '../../helpers/invoice_day_files.dart';
 import 'support/dtd_validator.dart';
 import 'support/seeded_export_year.dart';
 final _de = lookupAppLocalizations(const Locale('de'));
@@ -108,6 +110,7 @@ Map<String, List<int>> _package({Map<String, InvoiceMatch>? matches, PurchaseWit
       auditEvents: buildAuditEvents(
         invoices: invoices,
         matches: matches ?? SeededExportYear.acceptanceMatches,
+        timezone: 'Europe/Berlin',
         ledger: SeededExportYear.ledger,
       ),
       taxRates: [
@@ -391,6 +394,24 @@ void main() {
       expect(index('BHD'), contains('<Accuracy>3</Accuracy>'));
       expect(index('EUR'), isNot(contains('<Accuracy>0</Accuracy>')));
     });
+  });
+
+  test('a moment is written on the calendar of the business, a calendar day as the day it is', () {
+    final invoice = invoiceOfDayCase(invoiceDayCases.last).copyWith(dueOn: DateTime(2027, 1, 31));
+    final written = utf8.decode(
+      buildGobdPackage(GobdRequest(
+        supplierName: 'Cowork',
+        // west of the device: a day read as a moment would be the day before
+        dayOf: (at) => businessDateOf(at, 'America/New_York'),
+        supplierLocation: 'München',
+        from: _from,
+        to: _to,
+        invoices: [invoice],
+        matches: const {},
+        currency: 'EUR',
+      )).entries.singleWhere((e) => e.key.endsWith('rechnungen.csv')).value,
+    );
+    expect(RegExp(r'\d{2}\.\d{2}\.\d{4}').allMatches(written).map((m) => m[0]), ['31.12.2026', '31.01.2027']);
   });
 
   test('a withdrawn bill stays a bill, and what withdraws it is not listed as a credit note', () {

@@ -41,6 +41,7 @@ scripts/hmrc_recovery_race.sh
 scripts/invoice_goods_race.sh
 scripts/invoice_twice_race.sh
 scripts/number_boundary_race.sh
+scripts/money_twice_race.sh
 scripts/session_timetable_race.sh
 scripts/session_price_race.sh
 scripts/session_sale_share_race.sh
@@ -77,6 +78,7 @@ scripts/business_move_in_check.sh
 scripts/business_move_switch_check.sh
 scripts/business_rest_race.sh
 scripts/workspace_clock_race.sh
+scripts/vat_rates_race.sh
 scripts/purchase_decision_race.sh
 scripts/credit_move_match_race.sh
 scripts/order_deposit_race.sh

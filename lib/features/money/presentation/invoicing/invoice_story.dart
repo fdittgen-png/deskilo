@@ -23,8 +23,23 @@ import '../../providers/money_workspace_seam.dart';
 import '../dunning_hold_actions.dart';
 import 'invoice_write_off_offer.dart';
 
-/// A story line with the day it is placed by; no day for one that has none.
-typedef _Dated = ({String text, DateTime? on});
+/// A story line with the day it is placed by; no day for one that has none. [at] is the moment it happened, for a line known
+/// by the hour: it orders two lines of one day.
+@immutable
+class _Dated {
+  const _Dated(this.text, {this.on, this.at});
+
+  final String text;
+  final DateTime? on;
+  final DateTime? at;
+
+  /// Whether it is told after [other]: it is of a later day, or of the same day and known to be later.
+  bool isAfter(_Dated other) {
+    final (hour, otherHour, day, otherDay) = (at, other.at, on, other.on);
+    if (hour != null && otherHour != null) return hour.isAfter(otherHour);
+    return day != null && otherDay != null && day.isAfter(otherDay);
+  }
+}
 
 /// The story of one invoice on its page.
 class InvoiceStory extends ConsumerWidget {
@@ -34,7 +49,7 @@ class InvoiceStory extends ConsumerWidget {
     required this.receivable,
     required this.today,
     this.heldReason,
-    this.cancelledOn,
+    this.cancelledAt,
     this.replacedBy,
   });
 
@@ -47,8 +62,8 @@ class InvoiceStory extends ConsumerWidget {
   /// Why its reminders are on hold; null when no reason is known.
   final String? heldReason;
 
-  /// The day it was cancelled, and the number of the invoice that replaced it.
-  final DateTime? cancelledOn;
+  /// The moment it was cancelled, and the number of the invoice that replaced it.
+  final DateTime? cancelledAt;
   final String? replacedBy;
 
   /// Whether the customer signs in to this business: false for one without an
@@ -100,13 +115,14 @@ class InvoiceStory extends ConsumerWidget {
     // Newest first, as the server lists them.
     final left = [...?mail?.sends.where((s) => s.left)];
     if (left.isEmpty) return const [];
-    DateTime? on(InvoiceMailSend send) => switch (send.finishedAt ?? send.createdAt) {
-      null => null,
-      final at => dayOf(at),
-    };
+    _Dated told(String text, InvoiceMailSend send) {
+      final at = send.finishedAt ?? send.createdAt;
+      return _Dated(text, on: at == null ? null : dayOf(at), at: at);
+    }
+
     return [
-      (text: l.invoicePageStoryMailed, on: on(left.last)),
-      if (left.length > 1) (text: l.invoicePageStoryMailedAgain, on: on(left.first)),
+      told(l.invoicePageStoryMailed, left.last),
+      if (left.length > 1) told(l.invoicePageStoryMailedAgain, left.first),
     ];
   }
 
@@ -122,38 +138,39 @@ class InvoiceStory extends ConsumerWidget {
     final mail = _mail(ref);
     final unsent = r.isOutstanding && account == false && _neverMailed(mail);
     final lines = <_Dated>[
-      (
-        text: unsent ? l.invoicePageStoryNotMailed : l.journeyStepIssued,
+      _Dated(
+        unsent ? l.invoicePageStoryNotMailed : l.journeyStepIssued,
         on: r.issuedOn,
       ),
       if (account ?? false)
-        (text: l.invoicePageStoryAccount(r.customerName), on: null),
+        _Dated(l.invoicePageStoryAccount(r.customerName)),
       if (r.isLateOn(today) && r.dueOn != null)
-        (text: l.invoicePageStoryDue, on: r.dueOn),
+        _Dated(l.invoicePageStoryDue, on: r.dueOn),
       for (var k = 1; k <= r.remindersSent; k++)
-        (
-          text: l.invoicePageStoryReminder(k),
+        _Dated(
+          l.invoicePageStoryReminder(k),
           // The last reminder's day is recorded; the earlier ones are counted.
           on: k == r.remindersSent ? reminder?.last : null,
         ),
       if (r.paymentDeclared)
-        (text: l.invoicePageStoryDeclared(r.customerName), on: r.declaredOn),
-      if (r.paidOn != null) (text: l.invoicePageStoryPaid, on: r.paidOn),
+        _Dated(l.invoicePageStoryDeclared(r.customerName), on: r.declaredOn),
+      if (r.paidOn != null) _Dated(l.invoicePageStoryPaid, on: r.paidOn),
       // A cancellation ends the story, dated, saying how it ended.
-      if (cancelledOn != null)
-        (
-          text: switch (replacedBy) {
+      if (cancelledAt case final cancelled?)
+        _Dated(
+          switch (replacedBy) {
             null => l.invoicePageCancelledNotReplaced,
             final number => l.invoicePageCancelledReplaced(number),
           },
-          on: cancelledOn,
+          on: dayOf(cancelled),
+          at: cancelled,
         ),
     ];
-    // An e-mail stands before the first line of a later day: one sent again
-    // after a reminder is told after it.
+    // An e-mail stands before the first line that came after it: one sent
+    // again after a reminder is told after it.
     for (final sent in _mailed(l, mail, dayOf)) {
       final later = lines.indexWhere(
-        (line) => line.on != null && sent.on != null && line.on!.isAfter(sent.on!),
+        (line) => line.isAfter(sent),
         1, // never before the day it was issued
       );
       lines.insert(later < 0 ? lines.length : later, sent);

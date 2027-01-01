@@ -61,6 +61,7 @@ class DemoStockTrace implements StockTraceReader {
       documents: _purchases.approvedDocuments(),
       orderOf: _orders.billOrders,
       deductsVat: deductsVat?.call() ?? true,
+      sentBack: _ledger.reversedOf,
     ).of(movementId);
     return cost == null
         ? const TraceCost(state: 'unknown')

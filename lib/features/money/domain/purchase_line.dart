@@ -50,6 +50,7 @@ class PurchaseLine {
     this.quantity = 1,
     this.unit = '',
     this.isService = false,
+    this.priceOnly = false,
   });
 
   factory PurchaseLine.fromJson(Object? raw) {
@@ -71,6 +72,7 @@ class PurchaseLine {
       quantity: r.doubleOrNull('quantity') ?? 1,
       unit: r.stringOr('unit'),
       isService: r.boolOr('is_service', fallback: false),
+      priceOnly: r.boolOr('price_only', fallback: false),
     );
   }
 
@@ -105,6 +107,9 @@ class PurchaseLine {
   /// Whether the line is a bought service, whose tax can be due with the money instead of the bill.
   final bool isService;
 
+  /// Whether the line of a credit note corrects the price of the goods it names: an amount and no pieces, its [quantity] is 0.
+  final bool priceOnly;
+
   bool get taxStated => taxCents != null;
 
   /// This line with its tax stated: [percent], [taxCents] of its amount and the [deductibleCents] of them.
@@ -130,5 +135,6 @@ class PurchaseLine {
     quantity: quantity,
     unit: unit,
     isService: isService,
+    priceOnly: priceOnly,
   );
 }

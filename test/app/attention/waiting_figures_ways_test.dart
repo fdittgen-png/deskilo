@@ -145,6 +145,10 @@ Map<String, Object?> _rows(int n) {
           'created_at': '2026-12-0${10 - i}T08:00:00Z',
         },
     ],
+    // the day of an invoice is the day of its business
+    'workspaces': [
+      {'id': 'ws-1', 'timezone': 'Europe/Berlin'},
+    ],
     // the list is asked for only where an invoice holds such goods
     'invoices': [if (n > 0) {
         'id': 'free-0', 'workspace_id': 'ws-1', 'member_id': 'c-1', 'issuer_member_id': 'm-1', 'number': 'F-0', 'issued_at': '2026-01-20T09:00:00Z',

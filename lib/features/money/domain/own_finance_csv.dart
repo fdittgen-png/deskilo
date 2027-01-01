@@ -18,6 +18,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/files/file_names.dart';
 import '../../../core/text/csv.dart';
+import '../../../core/time/business_day.dart';
 import 'account_activity.dart';
 import 'finance_overview.dart';
 import 'finance_sources.dart';
@@ -43,6 +44,8 @@ const List<String> _columns = [
   'description',
   'installation_id',
   'workspace_id',
+  // The day the invoice names, on the calendar of the business: `issued_at` is its moment in UTC.
+  'issued_on',
 ];
 
 /// [count] empty cells.
@@ -79,6 +82,7 @@ String _paymentRow(AccountActivity p, String source) => [
   csvCell(p.description),
   csvCell(p.installationId ?? ''),
   csvCell(p.workspaceId),
+  '',
 ].join(',');
 
 /// The invoices of [overview], newest first (the id breaks a tie), then
@@ -105,7 +109,7 @@ Uint8List ownFinanceCsv(FinanceOverview overview, {OwnPayments? payments}) {
       [
         csvCell(i.number),
         csvCell(i.workspaceName),
-        // The instant, in UTC: no device zone decides the day.
+        // The instant, in UTC; its day stands in the last column.
         i.issuedAt.toUtc().toIso8601String(),
         _day(i.dueOn),
         i.state.wire,
@@ -121,6 +125,7 @@ Uint8List ownFinanceCsv(FinanceOverview overview, {OwnPayments? payments}) {
         ..._blank(3),
         csvCell(i.installationId ?? ''),
         csvCell(i.workspaceId),
+        _day(businessDateOf(i.issuedAt, i.timezone)),
       ].join(','),
     if (payments != null)
       for (final p in FinanceOverview.newestFirst(payments.payments))

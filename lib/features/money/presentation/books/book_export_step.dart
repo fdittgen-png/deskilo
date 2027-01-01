@@ -101,6 +101,7 @@ class _BookExportStepState extends ConsumerState<BookExportStep> {
                     workspaceId: workspaceId,
                     invoices: invoices,
                     lastTillSale: till.lastSale,
+                    month: _reportMonth,
                     onMonth: (month) => _reportMonth = month,
                   )
                 : null,

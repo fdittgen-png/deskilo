@@ -94,8 +94,7 @@ PostingLine? _outputTax(
 /// Which part of [i]'s output tax is not exactly due on its issue day.
 TaxWaiting waitingTaxOf(Invoice i, VatTaxPointIndex? taxPoints) {
   final vat = i.vatTotals.fold<int>(0, (s, t) => s + t.vatCents);
-  final issued = DateTime(i.issuedAt.year, i.issuedAt.month, i.issuedAt.day);
-  return taxPoints?.waitingOf(i.id, issued, vat) ?? noTaxWaits;
+  return taxPoints?.waitingOf(i.id, i.issuedOn, vat) ?? noTaxWaits;
 }
 
 /// The tax of the part [p] of [i] that still waits on `vat_pending` when the

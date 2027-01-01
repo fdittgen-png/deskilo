@@ -144,6 +144,93 @@ void main() {
     });
   });
 
+  group('a credit for the price alone', () {
+    /// Five books at 13.00 plus 5.5 %.
+    const books = PurchaseLine(
+      lineNo: 1, description: 'Book', grossCents: 6858, netCents: 6500, taxCents: 358, taxRatePercent: 5.5, recoverableTaxCents: 358,
+      recognitionKind: 'stock', serviceId: 'book', quantity: 5, unit: 'piece');
+    BillCreditNote price(int net, int gross, {bool applied = true}) => BillCreditNote(
+      id: 'n', reference: 'N', grossCents: gross, applied: applied,
+      prices: [(description: 'Book', unit: 'piece', netCents: net, grossCents: gross)]);
+    // the order at 12.00, the bill less [credited] of its price
+    BillComparison order({int credited = 0, String accepted = '5'}) => BillComparison(
+      lines: [
+        LineComparison(
+          line: PurchaseOrderLine(
+            lineNo: 1, description: 'Book', quantity: 5, unitPriceCents: 1200, serviceId: 'book', unit: 'piece', receivedQuantity: q(accepted)),
+          returned: ExactQuantity.zero, billedBefore: ExactQuantity.zero, proposed: q('5'), proposedNetCents: 6500 - credited),
+      ],
+    );
+
+    test('5.00 before VAT come to 5.28, and the line says that no goods go with it', () {
+      final line = creditableLinesOf(bill(const [books])).single;
+      final five = line.draftOfPrice(500);
+      expect((five.grossCents, five.taxCents, five.recoverableTaxCents, five.taxRatePercent), (528, 28, 28, 5.5));
+      expect(five.toJson(), {
+        'description': 'Book', 'gross_cents': 528, 'net_cents': 500, 'tax_cents': 28, 'tax_rate_percent': 5.5, 'recoverable_tax_cents': 28,
+        'recognition_kind': 'stock', 'service_id': 'book', 'unit': 'piece', 'price_only': true,
+      });
+      expect((five.toLine(1).quantity, five.toLine(1).priceOnly), (0, true));
+    });
+
+    test('a credit of goods still names its quantity and nothing of a price', () {
+      final json = creditableLinesOf(bill(const [books])).single.draftOf(q('2')).toJson();
+      expect((json['quantity'], json.containsKey('price_only')), (2.0, false));
+    });
+
+    test('an earlier credit of the price lowers the amount that is left, and not the pieces', () {
+      final line = creditableLinesOf(bill(const [books], notes: [price(500, 528)])).single;
+      expect((line.left.text, line.leftNetCents, line.leftCents), ('5', 6000, 6330));
+      expect(line.centsOf(q('1')), 1266, reason: 'a book that goes back now is credited at the price it has after the note');
+      expect(line.centsOf(q('5')), 6330);
+    });
+
+    test('all that is left gives exactly the cents left', () {
+      final line = creditableLinesOf(bill(const [books], notes: [price(333, 351), price(333, 351)])).single;
+      final rest = line.draftOfPrice(line.leftNetCents);
+      expect((rest.grossCents, rest.taxCents), (6156, 6156 - line.leftNetCents));
+    });
+
+    test('goods and price taken back before both lower what is left', () {
+      final two = BillCreditNote(id: 'm', reference: 'M', grossCents: 2743, applied: true,
+          lines: [(description: 'Book', quantity: q('2'), unit: 'piece', grossCents: 2743)]);
+      final line = creditableLinesOf(bill(const [books], notes: [two, price(300, 317)])).single;
+      expect((line.left.text, line.leftCents, line.leftNetCents), ('3', 6858 - 2743 - 317, 3600));
+    });
+
+    test('the price above the order is preset where every piece was accepted, less what a draft already takes', () {
+      final open = creditableLinesOf(bill(const [books]), match: order()).single;
+      expect((open.start.text, open.startNetCents), ('0', 500));
+      final drafted = creditableLinesOf(bill(const [books], notes: [price(200, 211, applied: false)]), match: order()).single;
+      expect(drafted.startNetCents, 300);
+      final done = creditableLinesOf(bill(const [books], notes: [price(500, 528)]), match: order(credited: 500)).single;
+      expect(done.startNetCents, 0);
+    });
+
+    test('where pieces were billed that never came, the pieces are preset and no price', () {
+      final line = creditableLinesOf(bill(const [books]), match: order(accepted: '4')).single;
+      expect((line.start.text, line.startNetCents), ('1', 0));
+    });
+
+    test('a VAT nobody stated stays unstated, and the amount is taken as it is', () {
+      const unknown = PurchaseLine(lineNo: 1, description: 'Beans', grossCents: 1000, quantity: 2, unit: 'bag');
+      final line = creditableLinesOf(bill(const [unknown])).single;
+      expect((line.leftNetCents, line.draftOfPrice(300).grossCents, line.draftOfPrice(300).taxCents), (1000, 300, null));
+    });
+
+    test('a bill reads which of its credits are for the price', () {
+      final read = BillCreditNote.fromJson({
+        'id': 'n', 'reference': 'N', 'state': 'approved', 'gross_cents': 3271,
+        'lines': [
+          {'description': 'Book', 'quantity': 2, 'unit': 'piece', 'gross_cents': 2743, 'net_cents': 2600, 'price_only': false},
+          {'description': 'Book', 'quantity': 0, 'unit': 'piece', 'gross_cents': 528, 'net_cents': 500, 'price_only': true},
+        ],
+      });
+      expect(read.lines.single.quantity.text, '2');
+      expect(read.prices.single, (description: 'Book', unit: 'piece', netCents: 500, grossCents: 528));
+    });
+  });
+
   test('a note settles the bill first, and the supplier owes the rest', () {
     expect(afterCreditNote(billLeftCents: 79343, noteCents: 9759), (billOwesCents: 69584, supplierOwesCents: 0));
     expect(afterCreditNote(billLeftCents: 0, noteCents: 9759), (billOwesCents: 0, supplierOwesCents: 9759));

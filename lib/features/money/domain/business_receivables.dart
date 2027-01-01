@@ -153,12 +153,13 @@ class ReceivableInvoiceRow {
     required this.state,
   });
 
-  factory ReceivableInvoiceRow.fromJson(Object? raw) {
+  /// [clock] puts the moment of issue on the clock of the business it was issued by.
+  factory ReceivableInvoiceRow.fromJson(Object? raw, {required DateTime Function(DateTime moment) clock}) {
     final row = JsonReader.of(raw, context: 'receivable invoice');
     return ReceivableInvoiceRow(
       invoiceId: row.string('invoice_id'),
       number: row.stringOr('number'),
-      issuedAt: DateTime.parse(row.string('issued_at')),
+      issuedAt: clock(DateTime.parse(row.string('issued_at'))),
       dueOn: DateTime.tryParse(row.stringOr('due_on')),
       memberName: row.stringOr('member_name'),
       memberId: row.stringOr('member_id'),
@@ -195,12 +196,12 @@ class ReceivableInvoiceRow {
 class ReceivablesPage {
   const ReceivablesPage({required this.rows, required this.next});
 
-  factory ReceivablesPage.fromJson(Object? raw) {
+  factory ReceivablesPage.fromJson(Object? raw, {required DateTime Function(DateTime moment) clock}) {
     final result = JsonReader.of(raw, context: 'business_receivables_page_v1');
     final cursor = result.objectOrNull('next');
     return ReceivablesPage(
       rows: [
-        for (final row in result.list('rows')) ReceivableInvoiceRow.fromJson(row),
+        for (final row in result.list('rows')) ReceivableInvoiceRow.fromJson(row, clock: clock),
       ],
       next: cursor == null
           ? null
