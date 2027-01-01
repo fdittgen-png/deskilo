@@ -48,7 +48,7 @@ import argparse
 import sys
 import uuid
 
-from lib.business_copy import CannotLook, Database, Interrupted, Refused, plain, stop_cleanly
+from lib.business_copy import Database, exit_of, stop_cleanly
 from lib.business_move_clear import clear, files_away, hand_back
 from lib.business_move_in import bring
 from lib.business_move_look import look
@@ -97,37 +97,30 @@ def main():
         step.add_argument('--psql', help='the whole command that reaches a database beside this script, instead of the address')
     args = parser.parse_args()
     stop_cleanly()
-    try:
-        db = Database(args.psql)
-        if args.step == 'out':
-            out(db, str(args.business), args.folder, args.last and str(args.last))
-            return 0
-        if args.step == 'left':
-            return left(db)
-        if args.step == 'hand-back':
-            return hand_back(db, str(args.place), args.folder, args.leave_files)
-        if args.step in ('place', 'release', 'start', 'wake'):
-            {'place': lambda: make_place(db, str(args.business), args.name, args.country, args.key), 'release': lambda: release(db, args.receipt),
-             'start': lambda: start(db, str(args.place)), 'wake': lambda: wake(db, str(args.business), str(args.place))}[args.step]()
-            return 0
-        if args.step == 'in':
-            return bring(db, args.folder, str(args.owner))
-        if args.step == 'clear':
-            return clear(db, str(args.move), args.folder, args.leave_files)
-        if args.step == 'clear-files':
-            return files_away(db, args.folder)
-        return look(db, args.folder, args.owner and str(args.owner))
-    except Refused as e:
-        for line in e.args:
-            print(f'::error::business move: {plain(line)}')
-        return 1
-    except CannotLook as e:
-        print(f'::error::business move: could not do it: {plain(e)}')
-    except Interrupted:
-        print('::error::business move: stopped')
-    except Exception as e:  # the text of an unknown error may hold a value of the business
-        print(f'::error::business move: could not do it: {type(e).__name__}')
-    return 2
+    return exit_of('business move', lambda: do(args))
+
+
+def do(args):
+    """Does the step the arguments name."""
+    db = Database(args.psql)
+    if args.step == 'out':
+        out(db, str(args.business), args.folder, args.last and str(args.last))
+        return 0
+    if args.step == 'left':
+        return left(db)
+    if args.step == 'hand-back':
+        return hand_back(db, str(args.place), args.folder, args.leave_files)
+    if args.step in ('place', 'release', 'start', 'wake'):
+        {'place': lambda: make_place(db, str(args.business), args.name, args.country, args.key), 'release': lambda: release(db, args.receipt),
+         'start': lambda: start(db, str(args.place)), 'wake': lambda: wake(db, str(args.business), str(args.place))}[args.step]()
+        return 0
+    if args.step == 'in':
+        return bring(db, args.folder, str(args.owner))
+    if args.step == 'clear':
+        return clear(db, str(args.move), args.folder, args.leave_files)
+    if args.step == 'clear-files':
+        return files_away(db, args.folder)
+    return look(db, args.folder, args.owner and str(args.owner))
 
 
 if __name__ == '__main__':

@@ -13,6 +13,7 @@ import '../core/demo/demo_reload_marker.dart';
 import '../core/demo/demo_reload_marker_provider.dart';
 import '../core/navigation/routes.dart' show kHomeAddress;
 import '../core/observe/task_observer.dart' show taskObserver;
+import '../core/realtime/old_reads.dart';
 import '../core/trace/trace_place.dart';
 import '../features/auth/providers/auth_providers.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
@@ -145,6 +146,7 @@ GoRouter router(Ref ref) {
   final env = RouteEnv(ref);
   final marker = ref.read(demoReloadMarkerProvider);
   final route = ref.read(openingRouteProvider);
+  final handed = ref.read(handedOverRouteProvider);
   final recoverDemo = marker != null && needsDemoReloadEntry(marker.read(), route);
   final keeper = ref.read(resumeKeeperProvider);
   // The installation's answer about Me came after the first page and changed the route table: this router takes the place
@@ -159,8 +161,8 @@ GoRouter router(Ref ref) {
   router = GoRouter(
     // Before the business is read nobody's start page is known: the app opens
     // on the default location and goes on from there (route_env.dart).
-    initialLocation: stood?.toString() ?? (recoverDemo ? '/demo' : kDefaultHome),
-    overridePlatformDefaultLocation: stood != null || recoverDemo,
+    initialLocation: stood?.toString() ?? (recoverDemo ? '/demo' : handed?.toString() ?? kDefaultHome),
+    overridePlatformDefaultLocation: stood != null || recoverDemo || handed != null,
     // #2142 — tells a live task recording that a window opened or
     // closed; does nothing while none is live.
     // #3603 — and the desk, which rests its navigation while a window
@@ -187,6 +189,7 @@ GoRouter router(Ref ref) {
     spendOnArrival(router, ref);
     keeper.arrive(router.state.uri);
     followFormatSurface(router, ref);
+    ref.read(oldReadsProvider).pageShown(); // #5851
   }
   router.routerDelegate.addListener(arrived);
   ref.onDispose(() => router.routerDelegate.removeListener(arrived));

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 
+import '../theme/app_spacing.dart';
 import 'motion.dart';
 
 /// Centered progress indicator behind a short fade-in (#209): the spinner
@@ -11,7 +12,10 @@ import 'motion.dart';
 /// Drop-in replacement for the bare
 /// `Center(child: CircularProgressIndicator())` idiom — same layout.
 class LoadingView extends StatefulWidget {
-  const LoadingView({super.key});
+  const LoadingView({this.below, super.key});
+
+  /// What is said under the circle, faded in with it.
+  final Widget? below;
 
   @override
   State<LoadingView> createState() => _LoadingViewState();
@@ -36,7 +40,15 @@ class _LoadingViewState extends State<LoadingView> {
     return AnimatedOpacity(
       opacity: _visible ? 1 : 0,
       duration: AppMotion.loadingFadeInOf(context),
-      child: const Center(child: CircularProgressIndicator()),
+      child: Center(
+        child: switch (widget.below) {
+          null => const CircularProgressIndicator(),
+          final below => Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [const CircularProgressIndicator(), const SizedBox(height: AppSpacing.lg), below],
+          ),
+        },
+      ),
     );
   }
 }

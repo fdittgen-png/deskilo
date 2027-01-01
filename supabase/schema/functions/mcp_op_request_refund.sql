@@ -10,8 +10,10 @@ declare
   v_result jsonb;
 begin
   begin
-    v_result := public.request_refund(public.mcp_uuid_arg(p_args, 'invoice_id'), left(coalesce(p_args->>'note', ''), 500));
-  exception when sqlstate 'DKB08' then
+    v_result := public.request_refund(public.mcp_uuid_arg(p_args, 'invoice_id'), left(coalesce(p_args->>'note', ''), 500),
+      p_request_id => c.request_id);
+  -- a closed period, or an id that already holds another request
+  exception when sqlstate 'DKB08' or sqlstate 'DKG30' then
     raise exception '%', sqlerrm using errcode = 'DK409';
   end;
   return public.mcp_invoice_outcome(v_result, jsonb_strip_nulls(jsonb_build_object('event_id', v_result->'event_id')),

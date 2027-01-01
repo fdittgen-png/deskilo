@@ -161,7 +161,9 @@ class _ExpenseOccurrenceCardState extends ConsumerState<ExpenseOccurrenceCard> {
             );
       },
     );
-    if (!ok || !mounted) return;
+    if (!mounted) return;
+    // Also without an answer, or when it was answered from elsewhere: the page then shows what became of it.
+    if (!ok) return _readAgain(workspaceId);
     switch (answer) {
       case OccurrenceAnswer.noAmount || null:
         return;
@@ -173,6 +175,10 @@ class _ExpenseOccurrenceCardState extends ConsumerState<ExpenseOccurrenceCard> {
       case OccurrenceAnswer.settled:
         AppSnack.success(context, l10n.occurrenceAdded);
     }
+    _readAgain(workspaceId);
+  }
+
+  void _readAgain(String workspaceId) {
     ref.invalidate(expenseOccurrencesProvider(workspaceId));
     refreshExpenseDecisions(ref);
   }

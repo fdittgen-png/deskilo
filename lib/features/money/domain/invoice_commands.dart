@@ -114,11 +114,6 @@ abstract interface class InvoiceCommands {
   /// — collection metadata beside the immutable document.
   Future<void> remindInvoice(String invoiceId);
 
-  /// Settles a NEGATIVE invoice — a credit note the WORKSPACE pays
-  /// (#508, 0102): books the payout charge and closes the avoir with
-  /// resolution 'refunded' (through the invoice_payment policy).
-  Future<void> settleCreditInvoice(String invoiceId, {String note = ''});
-
   /// #804 — regroups [invoiceIds] into ONE invoice the member pays.
   /// The sources stay in the archive and stop being separately owed.
   /// Answers the settlement's id.

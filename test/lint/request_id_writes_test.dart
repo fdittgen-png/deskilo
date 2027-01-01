@@ -45,7 +45,6 @@ const _toDo = 'to do';
 const _withoutRequestId = <String, String>{
   'admin_create_reservation_for': _refusedByState, // the place is taken by the first reservation
   'confirm_expense_occurrence': _refusedByState, // an occurrence already handled is refused
-  'create_expense_schedule': _toDo,
   'create_invoice': _refusedByState, // a period already invoiced for the member is refused
   'create_series': _refusedByState, // a period already reserved is refused
   'join_workspace': _refusedByState, // an existing member is refused
@@ -59,8 +58,6 @@ const _withoutRequestId = <String, String>{
   'request_invoice_writeoff': _refusedByState, // an invoice already cancelled or mapped is refused
   'request_payment_term_profile_change': _refusedByState, // the request before it expires, so one waits
   'request_payment_terms_change': _refusedByState, // the request before it expires, so one waits
-  'request_quota_extension': _toDo,
-  'request_refund': _toDo,
   'request_reservation_deletion': _refusedByState, // the request before it expires, so one waits
   'request_role_change': _toDo,
   'request_subscription_change': _toDo,

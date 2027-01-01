@@ -47178,6 +47178,19 @@
   "@lateDepositsTitle": {
     "description": "#3637 the card of deposits paid after their hold ended"
   },
+  "laterPartLoading": "Loading this part of DesKilo…",
+  "@laterPartLoading": {
+    "description": "#5830 A part of the web app that is fetched when it is opened: it is on its way."
+  },
+  "laterPartShare": "Loading this part of DesKilo… {percent}",
+  "@laterPartShare": {
+    "description": "#5830 The same, with how much of it has arrived, in the percent form of the language (42%, 42 %).",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "leaseActivate": "Activate lease",
   "@leaseActivate": {
     "description": "Recording and showing a premises lease: \"Activate lease\""
@@ -71362,6 +71375,10 @@
       }
     }
   },
+  "quotaRequestOnTop": "What you send now comes on top.",
+  "@quotaRequestOnTop": {
+    "description": "In the request sheet, after what already waits (quotaRequestWaiting): the next request adds to it"
+  },
   "quotaRequestPending": "Request sent — waiting for validation.",
   "@quotaRequestPending": {
     "description": "Snackbar after a quota-extension request was submitted"
@@ -71369,6 +71386,15 @@
   "quotaRequestTitle": "Request extra half-days",
   "@quotaRequestTitle": {
     "description": "Title of the quota-extension request sheet"
+  },
+  "quotaRequestWaiting": "{halfDays, plural, one{You already asked for 1 extra half-day in this month, and it waits for validation.} other{You already asked for {halfDays} extra half-days in this month, and they wait for validation.}}",
+  "@quotaRequestWaiting": {
+    "description": "In the request sheet, above the number: what the person already asked for in the month and nobody decided yet",
+    "placeholders": {
+      "halfDays": {
+        "type": "int"
+      }
+    }
   },
   "quoteAmend": "Amend",
   "@quoteAmend": {
@@ -78480,6 +78506,10 @@
   "@requestAccept": {
     "description": "Shown as a text in message requests card (directory)."
   },
+  "requestApprovedMeanwhile": "Your request had arrived and is already approved.",
+  "@requestApprovedMeanwhile": {
+    "description": "In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it had been filed and was approved meanwhile"
+  },
   "requestBlock": "Block",
   "@requestBlock": {
     "description": "Shown as a text in message requests card (directory)."
@@ -78560,6 +78590,10 @@
   "@requestIgnore": {
     "description": "Shown as a text in message requests card (directory)."
   },
+  "requestNoLongerStands": "Your request had arrived and no longer stands: it was declined or has ended. Sending it again makes a new request.",
+  "@requestNoLongerStands": {
+    "description": "In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it had been filed and was declined, ran out or was ended meanwhile; what is sent next is a new request"
+  },
   "requestPersonAway": "The person it is about is not active at the moment. It waits until they are, or until whoever asked takes it back.",
   "@requestPersonAway": {
     "description": "Under a waiting request about a person with an account who is paused or has left"
@@ -78577,9 +78611,17 @@
       }
     }
   },
+  "requestStandsUnread": "Your request is recorded. Whether it still waits could not be read.",
+  "@requestStandsUnread": {
+    "description": "In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it is filed, and what became of it could not be read"
+  },
   "requestSubjectLeft": "The person it is about was not asked: they had left.",
   "@requestSubjectLeft": {
     "description": "Under the decisions of a request: the person it is about had left the workspace and was not asked"
+  },
+  "requestUnanswered": "The answer did not arrive, so your request may already be recorded. Send it again as it is: it is recorded only once.",
+  "@requestUnanswered": {
+    "description": "In the form of a request (a recurring expense, more half days) whose answer was lost: it may stand, and sending it again files it once"
   },
   "requestWithdraw": "Withdraw",
   "@requestWithdraw": {
@@ -80665,6 +80707,15 @@
   "scheduleDaily": "daily",
   "@scheduleDaily": {
     "description": "Shown as a text in expense schedule sheet (money)."
+  },
+  "scheduleDetailRefused": "{detail, select, vat{The recurring expense is recorded, but its VAT was not taken. Correct the VAT or choose none, and send it again: it is not recorded twice.} other{The recurring expense is recorded, but its supplier was not taken. Choose another supplier or none, and send it again: it is not recorded twice.}}",
+  "@scheduleDetailRefused": {
+    "description": "Above the entries of a recurring expense that is recorded while its VAT (vat) or its supplier (supplier) was refused; the reason is said apart",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
   },
   "scheduleEndsOn": "Until (optional)",
   "@scheduleEndsOn": {
@@ -87250,7 +87301,7 @@
   "@settingHintPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingHintPresenceResyncAfterAwayMinutes": "Minutes the app must have been out of sight (in the background, a hidden tab, a sleeping kiosk) before it re-reads everything it shows when it comes back. Switching windows never re-reads; a lost live connection always does.",
+  "settingHintPresenceResyncAfterAwayMinutes": "Minutes the app must have been out of sight (in the background, a hidden tab, a sleeping kiosk) before it re-reads everything it shows when it comes back. Switching windows never re-reads; a lost live connection always does. A list without live updates, such as the purchase orders or the bank movements, is also read again when you open its page and it is older than this.",
   "@settingHintPresenceResyncAfterAwayMinutes": {
     "description": "#3098 settings: Setting hint."
   },

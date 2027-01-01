@@ -7,7 +7,9 @@ import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/core/realtime/invalidation_map.dart';
 import 'package:deskilo/core/realtime/realtime_sync.dart';
 import 'package:deskilo/core/realtime/resume_resync.dart';
+import 'package:deskilo/features/members/providers/client_record_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/period_check_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
@@ -36,6 +38,27 @@ void main() {
         expect(viaResync, contains(provider),
             reason: 'a resync would miss $provider (reached via $table)');
       }
+    }
+  });
+
+  test('after a break no table of the registry stays as it was (#5851): the feed\'s are read at once, the others by '
+      'their age, and what is left out is named here', () {
+    final atOnce = {
+      for (final table in [...mappedTables, kResyncSignal])
+        ...invalidationFor(table).providers,
+    };
+    expect(readsOnlyWhenAsked, {clientRecordsOfProvider, clientRecordProvider, periodCheckChangeProvider});
+    expect(readsWithoutFeed.intersection(readsOnlyWhenAsked), isEmpty);
+    expect(readsWithoutFeed, containsAll(steadyReads));
+    for (final table in realtimeInvalidationRegistry.tables) {
+      for (final provider in invalidationFor(table).providers) {
+        expect({...atOnce, ...readsWithoutFeed, ...readsOnlyWhenAsked}, contains(provider),
+            reason: 'after a break $provider would show $table as it was before');
+      }
+    }
+    // what the feed reports on is current while a page is open: its age asks nothing
+    for (final table in realtimeTables) {
+      expect(readsWithoutFeed.intersection(invalidationFor(table).providers.toSet()), isEmpty, reason: table);
     }
   });
 

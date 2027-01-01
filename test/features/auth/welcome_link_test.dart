@@ -65,6 +65,7 @@ void main() {
           for (final f in WorkspaceFeature.values)
             if (f != WorkspaceFeature.demoMode) f,
         }),
+        enabledFeatureKeysFromWorkspace,
       ],
     );
     addTearDown(container.dispose);
