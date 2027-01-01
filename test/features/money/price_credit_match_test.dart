@@ -41,6 +41,55 @@ MatchBill _bill({List<MatchBillLine> credits = const []}) =>
 LineComparison _compared(OrderBills of, {String id = 'b-1', List<MatchBillLine>? proposed}) => compareBill(
   of: of, billCurrency: 'EUR', proposed: proposed ?? of.bills.first.lines, billId: id).lines.single;
 
+/// A server with one order, its bill and an applied note of its price; one [withoutPriceCredits] has no such column yet.
+SupabaseClient _server(List<Uri> asked, {bool withoutPriceCredits = false}) {
+  return SupabaseClient(
+    'http://localhost:54321',
+    'anon',
+    authOptions: const AuthClientOptions(autoRefreshToken: false),
+    httpClient: MockClient((request) async {
+      asked.add(request.url);
+      final notes = request.url.queryParameters.containsKey('original_document_id');
+      if (notes && withoutPriceCredits) {
+        return http.Response(
+          jsonEncode({'code': '42703', 'message': 'column purchase_lines_1.price_only does not exist'}),
+          400,
+          request: request,
+          headers: {'content-type': 'application/json'},
+        );
+      }
+      final Object body = switch (request.url.pathSegments.last) {
+        'purchase_orders' => {
+          'id': 'o-1', 'reference': 'PO-1', 'supplier_id': 's-1', 'state': 'received', 'currency': 'EUR', 'revision': 1,
+          'purchase_order_lines': [
+            {'line_no': 1, 'service_id': 'book', 'description': 'Book', 'quantity': 5, 'unit': 'piece', 'unit_price_cents': 1200,
+              'vat_rate_percent': 5.5, 'received_quantity': 5},
+          ],
+        },
+        'purchase_documents' when notes => [
+          {
+            'id': 'n-1', 'original_document_id': 'b-1',
+            'purchase_lines': [
+              {'line_no': 1, 'description': 'Book', 'service_id': 'book', 'quantity': 0, 'unit': 'piece', 'gross_cents': 528, 'net_cents': 500, 'tax_cents': 28},
+            ],
+          },
+        ],
+        'purchase_documents' when request.url.queryParameters.containsKey('purchase_order_id') => [
+          {
+            'id': 'b-1', 'kind': 'bill', 'state': 'approved', 'original_reference': 'F-1', 'currency': 'EUR',
+            'purchase_lines': [
+              {'line_no': 1, 'description': 'Book', 'service_id': 'book', 'quantity': 5, 'unit': 'piece', 'gross_cents': 6858, 'net_cents': 6500, 'tax_cents': 358},
+            ],
+          },
+        ],
+        'purchase_documents' => {'purchase_order_id': 'o-1'},
+        _ => const <Object?>[],
+      };
+      return http.Response(jsonEncode(body), 200, request: request, headers: {'content-type': 'application/json', 'content-range': '0-0/1'});
+    }),
+  );
+}
+
 void main() {
   test('five books billed at 13.00 and credited 5.00: five books charged, at the price of the order', () {
     final before = _compared(_order([_bill()]));
@@ -68,44 +117,7 @@ void main() {
 
   test('the bills of an order are read with what applied notes took off their prices', () async {
     final asked = <Uri>[];
-    final client = SupabaseClient(
-      'http://localhost:54321',
-      'anon',
-      authOptions: const AuthClientOptions(autoRefreshToken: false),
-      httpClient: MockClient((request) async {
-        asked.add(request.url);
-        final notes = request.url.queryParameters.containsKey('original_document_id');
-        final Object body = switch (request.url.pathSegments.last) {
-          'purchase_orders' => {
-            'id': 'o-1', 'reference': 'PO-1', 'supplier_id': 's-1', 'state': 'received', 'currency': 'EUR', 'revision': 1,
-            'purchase_order_lines': [
-              {'line_no': 1, 'service_id': 'book', 'description': 'Book', 'quantity': 5, 'unit': 'piece', 'unit_price_cents': 1200,
-                'vat_rate_percent': 5.5, 'received_quantity': 5},
-            ],
-          },
-          'purchase_documents' when notes => [
-            {
-              'id': 'n-1', 'original_document_id': 'b-1',
-              'purchase_lines': [
-                {'line_no': 1, 'description': 'Book', 'service_id': 'book', 'quantity': 0, 'unit': 'piece', 'gross_cents': 528, 'net_cents': 500, 'tax_cents': 28},
-              ],
-            },
-          ],
-          'purchase_documents' when request.url.queryParameters.containsKey('purchase_order_id') => [
-            {
-              'id': 'b-1', 'kind': 'bill', 'state': 'approved', 'original_reference': 'F-1', 'currency': 'EUR',
-              'purchase_lines': [
-                {'line_no': 1, 'description': 'Book', 'service_id': 'book', 'quantity': 5, 'unit': 'piece', 'gross_cents': 6858, 'net_cents': 6500, 'tax_cents': 358},
-              ],
-            },
-          ],
-          'purchase_documents' => {'purchase_order_id': 'o-1'},
-          _ => const <Object?>[],
-        };
-        return http.Response(jsonEncode(body), 200, request: request, headers: {'content-type': 'application/json', 'content-range': '0-0/1'});
-      }),
-    );
-    final view = await readBillMatch(SupabasePurchaseOrderRepository(client), workspaceId: 'ws-1', billId: 'b-1', currency: 'EUR');
+    final view = await readBillMatch(SupabasePurchaseOrderRepository(_server(asked)), workspaceId: 'ws-1', billId: 'b-1', currency: 'EUR');
     final l = view.comparison.lines.single;
     expect((l.proposed, l.priceDifferenceCents), (_q('5'), 0));
     final notes = asked.singleWhere((u) => u.queryParameters.containsKey('original_document_id')).queryParameters;
@@ -114,5 +126,11 @@ void main() {
       ('eq.credit_note', 'eq.approved', 'eq.true', 'in.("b-1")'),
       reason: 'only a note that is applied changes the price',
     );
+  });
+
+  test('a server from before the credit of a price still shows the order and its bills', () async {
+    final repository = SupabasePurchaseOrderRepository(_server([], withoutPriceCredits: true));
+    final view = await readBillMatch(repository, workspaceId: 'ws-1', billId: 'b-1', currency: 'EUR');
+    expect(view.comparison.lines.single.priceDifferenceCents, 500);
   });
 }

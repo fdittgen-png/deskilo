@@ -244,6 +244,7 @@ class DemoStock {
 
   /// Lets the page of a supplier's credit note in [purchases] say what the credited price did to the goods of [orders].
   void _creditsLowerGoods(FakePurchaseRepository purchases, FakePurchaseOrderRepository orders, DemoMoney money) {
+    purchases.booksClosedOn = (day) => money.booksClosedOn?.call(day) ?? false;
     purchases.creditedGoodsOf = (noteId) => demoCreditedGoods(
       noteId,
       receiving: receiving,

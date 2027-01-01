@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/server_error.dart' show serverErrorCode;
 import '../../../core/data/server_names.dart';
 import '../domain/purchase_match.dart';
 import '../domain/purchase_order.dart';
@@ -312,9 +313,25 @@ class SupabasePurchaseOrderRepository implements PurchaseOrderRepository {
     );
   }
 
-  /// What the applied credit notes took off the prices of [bills], by bill. A note names its bill and never the order.
+  /// What the applied credit notes took off the prices of [bills], by bill. A note names its bill and never the order. A
+  /// server from before 1571 has no credit of a price.
   Future<Map<String, List<MatchBillLine>>> _priceCredits(String workspaceId, List<String> bills) async {
-    final rows = await fetchAllIn(
+    final List<Map<String, dynamic>> rows;
+    try {
+      rows = await _priceCreditRows(workspaceId, bills);
+    } catch (e) {
+      if (serverErrorCode(e) != PgCode.undefinedColumn) rethrow;
+      return const {};
+    }
+    final out = <String, List<MatchBillLine>>{};
+    for (final row in rows) {
+      final r = JsonReader.of(row, context: 'credit note of an order');
+      out.putIfAbsent(r.string('original_document_id'), () => []).addAll(r.objects('purchase_lines', MatchBillLine.fromJson));
+    }
+    return out;
+  }
+
+  Future<List<Map<String, dynamic>>> _priceCreditRows(String workspaceId, List<String> bills) => fetchAllIn(
       table: ServerTable.purchaseDocuments,
       ids: bills,
       build: (chunk) => _client
@@ -330,11 +347,4 @@ class SupabasePurchaseOrderRepository implements PurchaseOrderRepository {
           .inFilter('original_document_id', chunk)
           .order('id', ascending: true),
     );
-    final out = <String, List<MatchBillLine>>{};
-    for (final row in rows) {
-      final r = JsonReader.of(row, context: 'credit note of an order');
-      out.putIfAbsent(r.string('original_document_id'), () => []).addAll(r.objects('purchase_lines', MatchBillLine.fromJson));
-    }
-    return out;
-  }
 }

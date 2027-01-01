@@ -3,7 +3,7 @@
 // What a credit note for a price does to the goods of its order in the Demo, by the rule of the server
 // (stock_price_credits): goods put away at the price of their order never held what the bill charged above it, so a credit
 // takes that back first, and only what goes below the price of the order lowers them. It is shared by the piece over what was
-// billed and not given back, or over what arrived where that is more; those sold have their part like those there.
+// billed and not credited, or over what arrived and was not sent back where that is more; those sold have their part like those there.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 
 import 'demo_goods_cost.dart';
@@ -14,12 +14,14 @@ import 'purchases/demo_purchases_domain.dart';
 typedef DemoPriceCredit = ({String noteId, int creditedCents, double aboveOrderCents, BigInt lowers, BigInt base});
 
 /// What the credit notes among [documents] take off the price of [goods], all of one item of one order, note after note.
-/// [bills] are the bills of that order; [ofNet] says whether the price of the order is one before VAT.
+/// [bills] are the bills of that order, [sentBack] how many of the goods that came in by a movement went back to the
+/// supplier; [ofNet] says whether the price of the order is one before VAT.
 List<DemoPriceCredit> demoPriceCredits(
   List<DemoOrderGoods> goods, {
   required Iterable<PurchaseDetail> bills,
   required List<PurchaseDetail> documents,
   required bool ofNet,
+  required ExactQuantity Function(String movementId) sentBack,
 }) {
   final (itemId, unit) = (goods.first.itemId, goods.first.unit);
   final billIds = {for (final b in bills) b.summary.id};
@@ -39,8 +41,7 @@ List<DemoPriceCredit> demoPriceCredits(
   // a line in another unit than the order cannot be counted with its pieces
   if ([...billed, ...returned].any((l) => l.unit.isNotEmpty && l.unit != unit)) return const [];
   BigInt sum(Iterable<BigInt> parts) => parts.fold(BigInt.zero, (a, b) => a + b);
-  final back = sum(returned.map(pieces));
-  final charged = sum(billed.map(pieces)) - back;
+  final charged = sum(billed.map(pieces)) - sum(returned.map(pieces));
   final arrived = sum([for (final g in goods) g.quantity.micro]);
   final worth = BigInt.from(goods.fold(0, (s, g) => s + g.orderMinor));
   if (charged <= BigInt.zero || worth <= BigInt.zero || arrived <= BigInt.zero) return const [];
@@ -53,6 +54,8 @@ List<DemoPriceCredit> demoPriceCredits(
     return rest.isNegative ? BigInt.zero : (rest > whole ? whole : rest);
   }
 
+  // a piece credited because it never came is none of those that arrived
+  final back = sum([for (final g in goods) sentBack(g.movementId).micro]);
   final base = worth * _larger(charged, arrived - back);
   final out = <DemoPriceCredit>[];
   var upto = 0;

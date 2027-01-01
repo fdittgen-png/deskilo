@@ -6,6 +6,8 @@
 // A credit note for the price of the goods lowers that price as far as it goes below the one of the order
 // (demo_price_credits.dart), and the VAT is that of the price that is left. The answer is worked out at each reading, so a
 // bill that is withdrawn or credited in full, and a credit note taken back, leave nothing behind.
+import 'dart:math' show max;
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'demo_price_credits.dart';
@@ -42,7 +44,13 @@ int? demoOrderPriceMinor(ExactQuantity quantity, int unitPriceMinor, {String? ra
 
 /// The cost of the goods of one space of the Demo.
 class DemoGoodsCost {
-  const DemoGoodsCost({required this.goods, required this.documents, required this.orderOf, required this.deductsVat});
+  const DemoGoodsCost({
+    required this.goods,
+    required this.documents,
+    required this.orderOf,
+    required this.deductsVat,
+    required this.sentBack,
+  });
 
   /// The goods put away at the price of an order, the earliest first.
   final List<DemoOrderGoods> goods;
@@ -56,6 +64,9 @@ class DemoGoodsCost {
   /// Whether the business takes VAT back at all.
   final bool deductsVat;
 
+  /// How many of the goods that came in by a movement went back to the supplier.
+  final ExactQuantity Function(String movementId) sentBack;
+
   /// The cost of the goods that came in as [movementId] and the VAT in it; null when they were not put away at the price
   /// of an order.
   ({int totalMinor, int vatMinor})? of(String movementId) {
@@ -65,8 +76,8 @@ class DemoGoodsCost {
     return (totalMinor: _net0(mine) + vat, vatMinor: vat);
   }
 
-  /// What the credit note [noteId] did to the goods of its order: how much less those on hand are worth and those gone cost,
-  /// [onHand] being the part of some goods still there, and how much of it only took back what the bill charged above the
+  /// What the credit note [noteId] did to the goods of its order: how much less those on hand are worth and those sold or
+  /// used cost, [onHand] being the part of some goods still there, and how much of it only took back what the bill charged above the
   /// order. Null for a note that corrects no price of an item.
   CreditedGoods? creditedGoodsOf(String noteId, double Function(DemoOrderGoods goods) onHand) {
     final note = documents
@@ -83,9 +94,10 @@ class DemoGoodsCost {
       final own = credits.where((c) => c.noteId == noteId).firstOrNull;
       if (own == null) continue;
       final share = whole == BigInt.zero ? 0.0 : own.lowers / whole;
-      final lowered = mine.fold(0, (s, g) => s - _priceChange(g));
       above += own.aboveOrderCents;
-      all += lowered * share;
+      // goods sent back to the supplier are neither there nor sold
+      double kept(DemoOrderGoods g) => max(onHand(g), 1 - sentBack(g.movementId).micro / g.quantity.micro);
+      all += mine.fold(0.0, (s, g) => s - _priceChange(g) * kept(g)) * share;
       here += mine.fold(0.0, (s, g) => s - _priceChange(g) * onHand(g)) * share;
     }
     return (onHandMinor: here.round(), goneMinor: all.round() - here.round(), aboveOrderCents: above.round());
@@ -101,6 +113,7 @@ class DemoGoodsCost {
     bills: documents.where((d) => d.summary.kind == PurchaseKind.bill && orderOf[d.summary.id] == g.orderId),
     documents: documents,
     ofNet: _alike(g).every(_beforeVat),
+    sentBack: sentBack,
   );
 
   /// How much credit notes changed what [mine] cost before VAT: below zero, or nothing. The goods before them take theirs

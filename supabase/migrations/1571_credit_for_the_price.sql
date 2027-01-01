@@ -6,7 +6,8 @@
 --
 --   * purchase_lines.price_only: the line of a credit note names an amount on the goods it corrects and no pieces of them, its quantity is
 --     0. An app that does not send it goes on as before: a quantity, one where none is said.
---   * Such a line takes at most what is left of the goods it names on the bill, the credit notes before it counted.
+--   * Such a line takes at most what is left of the goods it names on the bill, the credit notes before it counted. So does a line by the
+--     piece once the price of its goods was credited.
 --   * Goods put away at the price of their order never cost what the bill charged above that price. So a price credit first takes back that
 --     part, and only what goes below the price of the order lowers the cost of the goods: once, shared over every piece of the item in the
 --     order, those on hand and those sold. The VAT that cannot be deducted follows apart, as it does with a bill. A typed cost stays.
@@ -74,8 +75,14 @@ begin$a$);
   v_def := pg_temp.anchor_replace(v_def, $a$  -- up to what remains it settles the bill; the supplier owes the rest$a$,
     $a$  -- a price is credited at most for what is left of the goods the line names: their item, or their words where they have none
   select min(g.billed - g.noted) into v_left
+    -- a line by the piece is asked too where the price of its goods was credited before: the pieces are no longer worth what was billed
     from (select distinct l.service_id, case when l.service_id is null then lower(btrim(l.description)) end as words
-            from public.purchase_lines l where l.purchase_id = d.id and l.price_only) k
+            from public.purchase_lines l where l.purchase_id = d.id
+             and (l.price_only or exists (
+               select 1 from public.purchase_documents c join public.purchase_lines y on y.purchase_id = c.id and y.price_only
+                where c.workspace_id = p_workspace_id and c.original_document_id = b.id and c.kind = 'credit_note' and c.state = 'approved'
+                  and y.service_id is not distinct from l.service_id
+                  and (l.service_id is not null or lower(btrim(y.description)) = lower(btrim(l.description)))))) k
    cross join lateral (
      select coalesce(sum(x.gross_cents) filter (where n.id = b.id), 0) as billed,
             coalesce(sum(x.gross_cents) filter (where n.id not in (b.id, d.id)), 0) as noted,
@@ -134,10 +141,21 @@ $fn$;
 comment on function public.stock_order_price_net(uuid) is
   'Whether the price of an ordered line is one before VAT, for goods put away at that price.';
 
+-- How many of the goods that came in by a movement went back to where they came from, less those a correction brought here again.
+create function public.stock_sent_back(p_movement_id uuid) returns numeric
+language sql stable security definer set search_path = public as $fn$
+  select coalesce(sum(r.quantity - (select coalesce(sum(k.quantity), 0) from public.stock_reversals k
+                                     where k.workspace_id = r.workspace_id and k.source_movement_id = r.movement_id)), 0)
+    from public.stock_reversals r join public.stock_movements m on m.id = r.source_movement_id and m.workspace_id = r.workspace_id
+   where m.id = p_movement_id;
+$fn$;
+comment on function public.stock_sent_back(uuid) is
+  'How many of the goods that came in by a movement went back to where they came from.';
+
 -- What the standing credits of the price of one item in one order take, in the order they were applied: credited_cents of it, of which
 -- lowers_cents is below the price of the order; what is above that price was never in the cost of goods. base_cents is what the pieces that
--- share it come to at the price of the order: the pieces that were billed and not given back, or those that arrived and were not given back
--- where these are more. Papers in another currency than the order say nothing. The amounts have the VAT where the price of the order has it.
+-- share it come to at the price of the order: the pieces that were billed and not credited, or those that arrived and were not sent back
+-- where these are more. A piece credited because it never came is none of those that arrived, so the goods never lose more than the credit. Papers in another currency than the order say nothing. The amounts have the VAT where the price of the order has it.
 create function public.stock_price_credits(p_order_id uuid, p_item_id uuid)
 returns table (credit_id uuid, credited_cents numeric, lowers_cents numeric, base_cents numeric)
 language sql stable security definer set search_path = public as $fn$
@@ -166,21 +184,20 @@ language sql stable security definer set search_path = public as $fn$
   ), charged as (
     -- what was billed less what was given back by the piece; unknown where a unit does not convert
     select sum(case when p.bill then p.amount when p.price_only then 0 else -p.amount end) as amount,
-           case when bool_and(p.pieces is not null) then sum(case when p.bill then p.pieces else -p.pieces end) end as pieces,
-           coalesce(sum(p.pieces) filter (where not p.bill), 0) as returned
+           case when bool_and(p.pieces is not null) then sum(case when p.bill then p.pieces else -p.pieces end) end as pieces
       from papers p
   ), notes as (
     select p.id, sum(p.amount) as amount, sum(sum(p.amount)) over (order by min(p.decided), p.id) as upto
       from papers p where p.price_only group by p.id
   ), arrived as (
-    select coalesce(sum(a.inventory_quantity), 0) as pieces
+    select coalesce(sum(a.inventory_quantity - public.stock_sent_back(a.movement_id)), 0) as pieces
       from public.stock_receipt_allocations a join public.purchase_order_lines l on l.id = a.order_line_id
      where l.order_id = p_order_id and a.item_id = p_item_id
   )
   select n.id, n.amount,
          least(greatest(o.price * c.pieces - c.amount + n.upto, 0), n.upto)
            - least(greatest(o.price * c.pieces - c.amount + n.upto - n.amount, 0), n.upto - n.amount),
-         o.price * greatest(c.pieces, a.pieces - c.returned)
+         o.price * greatest(c.pieces, a.pieces)
     from notes n cross join ordered o cross join charged c cross join arrived a
    where o.price > 0 and c.pieces > 0;
 $fn$;
@@ -674,7 +691,7 @@ $function$;
 
 -- ── what the pages are told ─────────────────────────────────────────────────────────────────────────────────
 -- What an applied credit of the price did to the goods of its bill: how much of it lowers the value of what is on hand today, how much the
--- cost of what went out, both in the currency of the business, and how much took back what was above the price of the order, in the currency
+-- cost of what was sold or used (goods sent back to the supplier are neither), both in the currency of the business, and how much took back what was above the price of the order, in the currency
 -- of the bill. Null for a note without such a line.
 create function public.purchase_credit_goods_json(p_credit_id uuid) returns jsonb
 language sql stable security definer set search_path = public as $fn$
@@ -694,14 +711,17 @@ language sql stable security definer set search_path = public as $fn$
   ), lots as (
     select m.share * -(select sum(c.price_minor) from public.stock_lot_vat_changes c where c.lot_id = l.id) as lowered,
            (select coalesce(sum(q.quantity), 0) from public.stock_balances q
-             where q.lot_id = l.id and not public.stock_place_is_virtual(q.location_id)) / l.quantity_received as here
+             where q.lot_id = l.id and not public.stock_place_is_virtual(q.location_id)) / l.quantity_received as here,
+           (select coalesce(sum(public.stock_sent_back(a.movement_id)), 0) from public.stock_receipt_allocations a
+             where a.lot_id = l.id) / l.quantity_received as sent_back
       from mine m join public.stock_lots l
         on l.id in (select a.lot_id from public.stock_receipt_allocations a join public.purchase_order_lines o on o.id = a.order_line_id
                      where o.order_id = m.order_id and a.item_id = m.item_id)
        and exists (select 1 from public.stock_lot_vat_changes c where c.lot_id = l.id)
   )
   select jsonb_build_object('on_hand_minor', t.here, 'gone_minor', t.lowered - t.here, 'above_order_cents', (select round(coalesce(sum(m.above), 0)) from mine m))
-    from (select round(coalesce(sum(l.lowered * l.here), 0)) as here, round(coalesce(sum(l.lowered), 0)) as lowered from lots l) t
+    from (select round(coalesce(sum(l.lowered * l.here), 0)) as here,
+                 round(coalesce(sum(l.lowered * greatest(l.here, 1 - l.sent_back)), 0)) as lowered from lots l) t
    where exists (select 1 from items);
 $fn$;
 comment on function public.purchase_credit_goods_json(uuid) is
@@ -866,6 +886,7 @@ revoke execute on function public.purchase_lines_goods_vat() from public, anon, 
 revoke execute on function public.kpi_item_margins(uuid, text, text) from public, anon;
 revoke execute on function public.stock_order_price_net(uuid) from public, anon, authenticated;
 revoke execute on function public.stock_bill_line_speaks(public.purchase_lines) from public, anon, authenticated;
+revoke execute on function public.stock_sent_back(uuid) from public, anon, authenticated;
 revoke execute on function public.stock_price_credits(uuid, uuid) from public, anon, authenticated;
 revoke execute on function public.stock_lot_price_change(uuid) from public, anon, authenticated;
 revoke execute on function public.purchase_line_price_credit(uuid, date, text) from public, anon, authenticated;

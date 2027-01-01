@@ -4,7 +4,7 @@
 -- the credit takes below it lowers every piece of the order once, those still there and those sold. Taking the note back restores every total.
 -- NOT RUN here: two sessions that apply and take back one note at once (both hold the lock of the business and the rows).
 begin;
-select plan(76);
+select plan(81);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8570-%s', lpad(n::text, 12, '0'))::uuid
@@ -37,7 +37,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, vat_regime, vat_id, feature_flags, invoice_legal)
 select pg_temp.u(w), 'Price ' || w, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(w * 10 + 1), 'prod', case when w = 102 then 'vat_registered' else 'exempt' end,
        case when w = 102 then 'FR40303265045' else '' end,
-       '{"moneyTab": true, "services": true, "purchases": true, "purchaseOrders": true, "stockManagement": true, "stockReceiving": true, "stockTakeOut": true,
+       '{"moneyTab": true, "services": true, "purchases": true, "purchaseOrders": true, "stockManagement": true, "stockReceiving": true, "stockTakeOut": true, "stockReturns": true,
          "goodsDelivery": true, "salesOrders": true, "invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "accountingBook": true,
          "inputVat": true, "vatManagement": true, "vatDeclarations": true, "supplyExpenses": true, "purchaseAnalytics": true}', '{"vat_tax_point": "invoice", "vat_exigibility": "invoice"}'
   from generate_series(101, 103) w;
@@ -329,8 +329,31 @@ end $$;
 select is(pg_temp.credits('both credit', 102, 'both', jsonb_build_array(pg_temp.l('both', 1, 1300, 72, 72), pg_temp.l('both', null, 400, 22, 22))), 'none', 'one note takes back a book that never came and 4.00 of the price of the others');
 select is(pg_temp.lines_of('both credit') || ', ' || pg_temp.owes('both'), '1 f 1300 72, 0 t 400 22, held 5064', 'it names one book and one amount');
 select is(pg_temp.cost('both'), '4800 (-400 0)', 'the four that came share the 4.00 and nothing of the 13.00');
+do $$ begin perform pg_temp.arrives('both', 102, 1); end $$;
+select is((select sum(total_cost_minor)::int from pg_temp.lots('both')), 6100, 'the fifth that comes after all takes a share of the 4.00 and adds none: five at 13.00 less 4.00');
 do $$ begin perform pg_temp.takes_back('both credit', 102); end $$;
-select is(pg_temp.cost('both'), '5200 (0 0)', 'and get it back');
+select is((select sum(total_cost_minor)::int from pg_temp.lots('both')), 6500, 'and all five get it back');
+
+-- ── pieces that went back to the supplier ──
+do $$ begin
+  perform pg_temp.orders('sent back', 102, 5, 1300, 5.5); perform pg_temp.arrives('sent back', 102, 5);
+  perform pg_temp.bills('sent back', 102, jsonb_build_array(pg_temp.l('sent back', 5, 6500, 358, 358)));
+  perform pg_temp.does(102, format('select public.stock_return_v1(%L, gen_random_uuid(), gen_random_uuid(), ''supplier'', %L)::text', pg_temp.u(102), jsonb_build_array(jsonb_build_object(
+    'return_line_id', gen_random_uuid(), 'quantity', '2', 'source_movement_id', (select a.movement_id from public.stock_receipt_allocations a where a.item_id = pg_temp.id('item sent back')),
+    'location', (select id from public.stock_locations where workspace_id = pg_temp.u(102) and code = 'MAIN')))));
+end $$;
+select is(pg_temp.credits('sent back credit', 102, 'sent back', jsonb_build_array(pg_temp.l('sent back', 2, 2600, 143, 143), pg_temp.l('sent back', null, 300, 17, 17))), 'none', 'a note takes back two books that were sent back and 3.00 of the price of the three that stay');
+select is(pg_temp.page('sent back credit', 102) -> 'credit_goods', '{"on_hand_minor": 300, "gone_minor": 0, "above_order_cents": 0}'::jsonb, 'the three that stay take the 3.00, and nobody sold or used any');
+
+-- ── pieces credited after their price ──
+do $$ begin
+  perform pg_temp.orders('price first', 102, 5, 1300, 5.5); perform pg_temp.arrives('price first', 102, 5);
+  perform pg_temp.bills('price first', 102, jsonb_build_array(pg_temp.l('price first', 5, 6500, 358, 358),
+    '{"description": "Shipping", "gross_cents": 10550, "net_cents": 10000, "tax_cents": 550, "tax_rate_percent": 5.5, "recoverable_tax_cents": 550, "recognition_kind": "operating"}'::jsonb));
+  perform pg_temp.credits('price first credit', 102, 'price first', jsonb_build_array(pg_temp.l('price first', null, 500, 28, 28)));
+end $$;
+select is(pg_temp.credits('all pieces', 102, 'price first', jsonb_build_array(pg_temp.l('price first', 5, 6500, 358, 358))), 'DKG11 lines too_much 6330', 'five books at the billed price are more than is left of them');
+select is(pg_temp.credits('left pieces', 102, 'price first', jsonb_build_array(pg_temp.l('price first', 5, 6000, 330, 330))), 'none', 'at what is left they are credited');
 
 -- ── goods that arrive after the credit, several lots, rounding ──
 do $$ begin

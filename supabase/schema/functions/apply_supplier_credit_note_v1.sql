@@ -91,8 +91,14 @@ begin
   end if;
   -- a price is credited at most for what is left of the goods the line names: their item, or their words where they have none
   select min(g.billed - g.noted) into v_left
+    -- a line by the piece is asked too where the price of its goods was credited before: the pieces are no longer worth what was billed
     from (select distinct l.service_id, case when l.service_id is null then lower(btrim(l.description)) end as words
-            from public.purchase_lines l where l.purchase_id = d.id and l.price_only) k
+            from public.purchase_lines l where l.purchase_id = d.id
+             and (l.price_only or exists (
+               select 1 from public.purchase_documents c join public.purchase_lines y on y.purchase_id = c.id and y.price_only
+                where c.workspace_id = p_workspace_id and c.original_document_id = b.id and c.kind = 'credit_note' and c.state = 'approved'
+                  and y.service_id is not distinct from l.service_id
+                  and (l.service_id is not null or lower(btrim(y.description)) = lower(btrim(l.description)))))) k
    cross join lateral (
      select coalesce(sum(x.gross_cents) filter (where n.id = b.id), 0) as billed,
             coalesce(sum(x.gross_cents) filter (where n.id not in (b.id, d.id)), 0) as noted,

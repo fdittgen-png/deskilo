@@ -22,13 +22,16 @@ AS $function$
   ), lots as (
     select m.share * -(select sum(c.price_minor) from public.stock_lot_vat_changes c where c.lot_id = l.id) as lowered,
            (select coalesce(sum(q.quantity), 0) from public.stock_balances q
-             where q.lot_id = l.id and not public.stock_place_is_virtual(q.location_id)) / l.quantity_received as here
+             where q.lot_id = l.id and not public.stock_place_is_virtual(q.location_id)) / l.quantity_received as here,
+           (select coalesce(sum(public.stock_sent_back(a.movement_id)), 0) from public.stock_receipt_allocations a
+             where a.lot_id = l.id) / l.quantity_received as sent_back
       from mine m join public.stock_lots l
         on l.id in (select a.lot_id from public.stock_receipt_allocations a join public.purchase_order_lines o on o.id = a.order_line_id
                      where o.order_id = m.order_id and a.item_id = m.item_id)
        and exists (select 1 from public.stock_lot_vat_changes c where c.lot_id = l.id)
   )
   select jsonb_build_object('on_hand_minor', t.here, 'gone_minor', t.lowered - t.here, 'above_order_cents', (select round(coalesce(sum(m.above), 0)) from mine m))
-    from (select round(coalesce(sum(l.lowered * l.here), 0)) as here, round(coalesce(sum(l.lowered), 0)) as lowered from lots l) t
+    from (select round(coalesce(sum(l.lowered * l.here), 0)) as here,
+                 round(coalesce(sum(l.lowered * greatest(l.here, 1 - l.sent_back)), 0)) as lowered from lots l) t
    where exists (select 1 from items);
 $function$

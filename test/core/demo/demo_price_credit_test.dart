@@ -81,11 +81,12 @@ DemoOrderGoods _lot(String id, int pieces, {int each = 1200}) => (
 );
 
 /// The cost of [goods] with [papers], all of them applied.
-DemoGoodsCost _cost(List<DemoOrderGoods> goods, List<PurchaseDetail> papers, {bool deductsVat = true}) => DemoGoodsCost(
+DemoGoodsCost _cost(List<DemoOrderGoods> goods, List<PurchaseDetail> papers, {bool deductsVat = true, Map<String, int> sentBack = const {}}) => DemoGoodsCost(
   goods: goods,
   documents: papers,
   orderOf: {for (final d in papers) if (d.summary.kind == PurchaseKind.bill) d.summary.id: 'order'},
   deductsVat: deductsVat,
+  sentBack: (id) => ExactQuantity.parse('${sentBack[id] ?? 0}'),
 );
 
 PurchaseDetail _applied(String id, List<PurchaseLine> lines, {String? bill}) => _doc(id, lines, bill: bill, state: PurchaseState.approved);
@@ -102,6 +103,23 @@ void main() {
     final dear = _applied('dear', [_books(5, 6500, 358)]);
     PurchaseDetail credit(int net, int vat, {String id = 'note', String bill = 'dear', bool deducted = true}) =>
         _applied(id, [_books(0, net, vat, deducted: deducted)], bill: bill);
+
+    test('a piece credited because it never came adds nothing to the credit when it comes after all', () {
+      final note = _applied('note', [_books(1, 1300, 72), _books(0, 400, 22)], bill: 'dear');
+      int cost(List<DemoOrderGoods> goods) {
+        final c = _cost(goods, [dear, note]);
+        return goods.fold(0, (sum, g) => sum + c.of(g.movementId)!.totalMinor);
+      }
+
+      expect(cost([_lot('a', 4, each: 1300)]), 4800);
+      expect(cost([_lot('a', 4, each: 1300), _lot('b', 1, each: 1300)]), 6100);
+    });
+
+    test('pieces sent back to the supplier are neither there nor sold', () {
+      final note = _applied('note', [_books(2, 2600, 143), _books(0, 300, 17)], bill: 'dear');
+      final cost = _cost([_lot('a', 5, each: 1300)], [dear, note], sentBack: {'a': 2});
+      expect(cost.creditedGoodsOf('note', (_) => 3 / 5), (onHandMinor: 300, goneMinor: 0, aboveOrderCents: 0));
+    });
 
     test('what the bill charged above the order comes off first: the goods keep the price of the order', () {
       final cost = _cost([_lot('a', 5)], [dear, credit(500, 28)]);
@@ -211,6 +229,26 @@ void main() {
       repo.add(_doc('rest', [_books(0, 6000, 330)], bill: 'dear'));
       await apply('rest');
       expect((await owed()).remainingCents, 1055);
+    });
+
+    test('once the price of goods was credited, pieces of them are credited at most for what is left', () async {
+      const delivery = PurchaseLine(lineNo: 2, description: 'Shipping', grossCents: 1055, netCents: 1000, taxCents: 55, taxRatePercent: 5.5);
+      held(beside: const [delivery]);
+      repo.add(_doc('all', [_books(5, 6500, 358)], bill: 'dear'));
+      await apply('note');
+      await expectLater(apply('all'), _refused(DkCode.dkg11, {'field': 'lines', 'reason': 'too_much', 'left_cents': 6330}));
+      repo.add(_doc('left', [_books(5, 6000, 330)], bill: 'dear'));
+      await apply('left');
+      expect((await owed()).remainingCents, 1055);
+    });
+
+    test('a note whose month is closed is not taken back', () async {
+      held();
+      await apply('note');
+      repo.booksClosedOn = (_) => true;
+      await expectLater(takeBack('note'), throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkb08)));
+      repo.booksClosedOn = null;
+      await takeBack('note');
     });
 
     test('what the supplier owes is taken back with the note, unless a part of it was used', () async {

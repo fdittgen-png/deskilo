@@ -31,21 +31,20 @@ AS $function$
   ), charged as (
     -- what was billed less what was given back by the piece; unknown where a unit does not convert
     select sum(case when p.bill then p.amount when p.price_only then 0 else -p.amount end) as amount,
-           case when bool_and(p.pieces is not null) then sum(case when p.bill then p.pieces else -p.pieces end) end as pieces,
-           coalesce(sum(p.pieces) filter (where not p.bill), 0) as returned
+           case when bool_and(p.pieces is not null) then sum(case when p.bill then p.pieces else -p.pieces end) end as pieces
       from papers p
   ), notes as (
     select p.id, sum(p.amount) as amount, sum(sum(p.amount)) over (order by min(p.decided), p.id) as upto
       from papers p where p.price_only group by p.id
   ), arrived as (
-    select coalesce(sum(a.inventory_quantity), 0) as pieces
+    select coalesce(sum(a.inventory_quantity - public.stock_sent_back(a.movement_id)), 0) as pieces
       from public.stock_receipt_allocations a join public.purchase_order_lines l on l.id = a.order_line_id
      where l.order_id = p_order_id and a.item_id = p_item_id
   )
   select n.id, n.amount,
          least(greatest(o.price * c.pieces - c.amount + n.upto, 0), n.upto)
            - least(greatest(o.price * c.pieces - c.amount + n.upto - n.amount, 0), n.upto - n.amount),
-         o.price * greatest(c.pieces, a.pieces - c.returned)
+         o.price * greatest(c.pieces, a.pieces)
     from notes n cross join ordered o cross join charged c cross join arrived a
    where o.price > 0 and c.pieces > 0;
 $function$

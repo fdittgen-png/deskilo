@@ -38,5 +38,6 @@ Future<CreditedGoods?> demoCreditedGoods(
     documents: purchases.approvedDocuments(),
     orderOf: orders.billOrders,
     deductsVat: deductsVat,
+    sentBack: ledger.reversedOf,
   ).creditedGoodsOf(noteId, part);
 }

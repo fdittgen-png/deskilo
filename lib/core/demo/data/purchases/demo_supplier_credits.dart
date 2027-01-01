@@ -4,6 +4,8 @@
 // supplier owes the rest, and that settles a later bill. What is left of it is always worked out from its uses.
 import 'dart:math' show max, min;
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+
 import '../../../codes/dk_code.dart';
 import '../book_profile_repository.dart' show demoDayOf;
 import 'demo_purchase_book.dart';
@@ -139,6 +141,9 @@ class DemoSupplierCredits {
   /// Takes the applied [note] back for [reason]: its bill owes the amount again and waits for its goods again where the note
   /// had ended that, and the supplier owes nothing from it. A bill that a person released stays released.
   PurchaseState takeBack(PurchaseDetail note, String reason, String requestId) {
+    if (note.bookedOn case final day? when _b.booksClosedOn?.call(day) ?? false) {
+      throw demoRefused(DkCode.dkb08, 'the day of the credit note lies in a closed period', {'day': isoDay(day), 'what': 'credit_note'});
+    }
     final credit = demoCreditOf(_b, note)!;
     if (credit.leftCents != credit.owedCents) {
       throw demoFieldRefused('credit', 'used', 'a part of what the supplier owes from it was used or paid back');
@@ -164,16 +169,20 @@ class DemoSupplierCredits {
     return PurchaseState.cancelled;
   }
 
-  /// Refuses [note] where it takes more off the price of some goods than its bill [billId] and the notes before it left of
-  /// them: goods are told by their item, or by their words where they have none.
+  /// Refuses [note] where it takes more off some goods than its bill [billId] and the notes before it left of them, for a
+  /// credit of their price and for every credit once their price was credited: goods are told by their item, or by their words
+  /// where they have none.
   void _refuseAboveLine(PurchaseDetail note, String billId) {
     String words(PurchaseLine l) => l.description.trim().toLowerCase();
-    int of(PurchaseDetail d, PurchaseLine goods) => d.lines
-        .where((l) => l.serviceId == goods.serviceId && (goods.serviceId != null || words(l) == words(goods)))
-        .fold(0, (sum, l) => sum + l.grossCents);
+    bool alike(PurchaseLine a, PurchaseLine b) =>
+        a.serviceId == b.serviceId && (b.serviceId != null || words(a) == words(b));
+    int of(PurchaseDetail d, PurchaseLine goods) =>
+        d.lines.where((l) => alike(l, goods)).fold(0, (sum, l) => sum + l.grossCents);
     final bill = _b.held[_b.doc(billId)];
-    for (final l in note.lines.where((l) => l.priceOnly)) {
-      final left = demoNotesOf(_b, billId).fold(of(bill, l), (rest, n) => rest - of(n, l));
+    final before = demoNotesOf(_b, billId);
+    bool repriced(PurchaseLine l) => before.any((n) => n.lines.any((x) => x.priceOnly && alike(x, l)));
+    for (final l in note.lines.where((l) => l.priceOnly || repriced(l))) {
+      final left = before.fold(of(bill, l), (rest, n) => rest - of(n, l));
       if (of(note, l) > left) {
         throw demoFieldRefused('lines', 'too_much', 'the credit is larger than what is left of the line it corrects', {
           'left_cents': max(left, 0),
