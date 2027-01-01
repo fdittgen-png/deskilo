@@ -4,5 +4,6 @@
   "failureServerTooSlow": "Le serveur a été trop lent et s'est arrêté. Rien n'a été enregistré. Réessayez.",
   "failureServerNoAnswer": "Le serveur n'a pas répondu. Nous ne savons pas si l'enregistrement a eu lieu. Vérifiez avant de réessayer.",
   "failureNothingSaved": "Rien n'a été enregistré.",
-  "failureSupportNumber": "Numéro pour l'assistance : {number}"
+  "failureSupportNumber": "Numéro pour l'assistance : {reference}",
+  "failureWithSupportNumber": "{what} Numéro pour l'assistance : {reference}."
 }

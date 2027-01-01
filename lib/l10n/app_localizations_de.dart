@@ -23852,8 +23852,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Server war zu langsam und hat abgebrochen. Es wurde nichts gespeichert. Versuchen Sie es noch einmal.';
 
   @override
-  String failureSupportNumber(String number) {
-    return 'Nummer für den Support: $number';
+  String failureSupportNumber(String reference) {
+    return 'Nummer für den Support: $reference';
+  }
+
+  @override
+  String failureWithSupportNumber(String what, String reference) {
+    return '$what Nummer für den Support: $reference.';
   }
 
   @override

@@ -104,7 +104,7 @@ void main() {
       action: () async => throw ArgumentError('x'),
       problem: (_) => causeUnknown(l10n, 'Not saved.'),
     );
-    expect(said, endsWith(l10n.failureSupportNumber(_number(logger))));
+    expect(said, endsWith('${l10n.failureSupportNumber(_number(logger))}.'));
     expect(causeUnknown(l10n, 'Not saved.'), isNot(contains('Number for support')));
   });
 

@@ -31,4 +31,4 @@ String causeUnknown(AppLocalizations l10n, String what) => withSupportNumber(
 
 /// [sentence] followed by the [number] its failure is found by, or alone without one.
 String withSupportNumber(AppLocalizations l10n, String sentence, String? number) =>
-    number == null ? sentence : '$sentence ${l10n.failureSupportNumber(number)}';
+    number == null ? sentence : l10n.failureWithSupportNumber(sentence, number);

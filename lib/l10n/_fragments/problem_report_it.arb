@@ -4,5 +4,6 @@
   "failureServerTooSlow": "Il server è stato troppo lento e si è fermato. Non è stato salvato nulla. Riprovi.",
   "failureServerNoAnswer": "Il server non ha risposto. Non sappiamo se il salvataggio è avvenuto. Controlli prima di riprovare.",
   "failureNothingSaved": "Non è stato salvato nulla.",
-  "failureSupportNumber": "Numero per l'assistenza: {number}"
+  "failureSupportNumber": "Numero per l'assistenza: {reference}",
+  "failureWithSupportNumber": "{what} Numero per l'assistenza: {reference}."
 }

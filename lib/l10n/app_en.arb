@@ -31896,11 +31896,23 @@
   "@failureServerTooSlow": {
     "description": "The server stopped a request over its time limit, or could not reach its database, and undid everything: it is certain that nothing was saved."
   },
-  "failureSupportNumber": "Number for support: {number}",
+  "failureSupportNumber": "Number for support: {reference}",
   "@failureSupportNumber": {
-    "description": "The number a failure is found by in the log, under or after the sentence of what happened. The number is eight letters and digits.",
+    "description": "The number a failure is found by in the log, under or after the sentence of what happened. The placeholder reference is that number, eight letters and digits as they are.",
     "placeholders": {
-      "number": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "failureWithSupportNumber": "{what} Number for support: {reference}.",
+  "@failureWithSupportNumber": {
+    "description": "A failure and the number it is found by in the log. The placeholder what is the whole sentence of what happened, with its full stop; reference is the number, eight letters and digits as they are.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "reference": {
         "type": "String"
       }
     }

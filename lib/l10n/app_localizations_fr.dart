@@ -23885,8 +23885,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le serveur a été trop lent et s\'est arrêté. Rien n\'a été enregistré. Réessayez.';
 
   @override
-  String failureSupportNumber(String number) {
-    return 'Numéro pour l\'assistance : $number';
+  String failureSupportNumber(String reference) {
+    return 'Numéro pour l\'assistance : $reference';
+  }
+
+  @override
+  String failureWithSupportNumber(String what, String reference) {
+    return '$what Numéro pour l\'assistance : $reference.';
   }
 
   @override

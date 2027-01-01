@@ -4,5 +4,6 @@
   "failureServerTooSlow": "Der Server war zu langsam und hat abgebrochen. Es wurde nichts gespeichert. Versuchen Sie es noch einmal.",
   "failureServerNoAnswer": "Der Server hat nicht geantwortet. Wir wissen nicht, ob gespeichert wurde. Sehen Sie nach, bevor Sie es noch einmal versuchen.",
   "failureNothingSaved": "Es wurde nichts gespeichert.",
-  "failureSupportNumber": "Nummer für den Support: {number}"
+  "failureSupportNumber": "Nummer für den Support: {reference}",
+  "failureWithSupportNumber": "{what} Nummer für den Support: {reference}."
 }

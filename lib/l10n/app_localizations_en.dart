@@ -23617,8 +23617,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The server was too slow and stopped. Nothing was saved. Try again.';
 
   @override
-  String failureSupportNumber(String number) {
-    return 'Number for support: $number';
+  String failureSupportNumber(String reference) {
+    return 'Number for support: $reference';
+  }
+
+  @override
+  String failureWithSupportNumber(String what, String reference) {
+    return '$what Number for support: $reference.';
   }
 
   @override
