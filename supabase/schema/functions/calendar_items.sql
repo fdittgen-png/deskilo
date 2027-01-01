@@ -189,7 +189,7 @@ begin
   -- money: self or the finance permission; logged when it is not self
   if v_want && array['invoice','payment','consumption','due','scheduled'] then
     if v_money then
-      if not v_self then
+      if not v_self and not public.look_call() then
         insert into public.data_access_log
           (workspace_id, actor_member_id, subject_member_id, category)
         values (p_workspace_id, v_me.id, v_subject, 'finances');

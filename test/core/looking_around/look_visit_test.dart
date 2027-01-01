@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo/core/looking_around/look_scenario.dart';
-import 'package:deskilo/core/looking_around/look_visit.dart';
+import 'package:deskilo/core/looking_around/data/look_scenario.dart';
+import 'package:deskilo/core/looking_around/data/look_visit.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'look_samples.dart';

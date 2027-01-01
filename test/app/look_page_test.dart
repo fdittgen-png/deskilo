@@ -6,7 +6,8 @@ import 'dart:async';
 
 import 'package:deskilo/app/looking_around/look_page.dart';
 import 'package:deskilo/core/looking_around/look_providers.dart';
-import 'package:deskilo/core/looking_around/look_scenario.dart';
+import 'package:deskilo/core/looking_around/data/look_door.dart';
+import 'package:deskilo/core/looking_around/data/look_scenario.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

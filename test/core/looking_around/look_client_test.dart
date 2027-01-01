@@ -6,9 +6,9 @@ import 'dart:convert';
 
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/data/server_error.dart';
-import 'package:deskilo/core/looking_around/look_client.dart';
-import 'package:deskilo/core/looking_around/look_scenario.dart';
-import 'package:deskilo/core/looking_around/look_visit.dart';
+import 'package:deskilo/core/looking_around/data/look_client.dart';
+import 'package:deskilo/core/looking_around/data/look_scenario.dart';
+import 'package:deskilo/core/looking_around/data/look_visit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

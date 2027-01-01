@@ -3,8 +3,8 @@
 // The line above every page of a visit, where the app mounts it: in `MaterialApp.builder`, above the Navigator, where no popup has a
 // place to go.
 import 'package:deskilo/core/looking_around/look_environment.dart';
-import 'package:deskilo/core/looking_around/look_scenario.dart';
-import 'package:deskilo/core/looking_around/look_visit.dart';
+import 'package:deskilo/core/looking_around/data/look_scenario.dart';
+import 'package:deskilo/core/looking_around/data/look_visit.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/l10n/app_localizations.dart';

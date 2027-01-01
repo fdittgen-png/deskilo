@@ -18,7 +18,7 @@ begin
         from public.look_scenarios s
        cross join lateral (
          select jsonb_agg(jsonb_build_object('id', w.id, 'name', w.name, 'about', e.entry -> 'about',
-                                             'sights', case when x.member_user is null then '["owner"]'::jsonb else '["owner", "member"]'::jsonb end,
+                                             'sights', jsonb_strip_nulls(jsonb_build_object('owner', x.owner_user, 'member', x.member_user)),
                                              'today', public.workspace_today(w.id)) order by e.place) as list
            from public.shown_businesses x join public.workspaces w on w.id = x.workspace_id
            join lateral jsonb_array_elements(s.file -> 'businesses') with ordinality e(entry, place) on e.entry ->> 'name' = w.name

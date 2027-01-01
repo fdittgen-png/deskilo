@@ -25,10 +25,10 @@ import '../backend/context_clients.dart';
 import '../badge/app_badge.dart';
 import '../cache/read_retry.dart';
 import '../locale/locale_controller.dart';
-import '../looking_around/look_client.dart';
+import '../looking_around/data/look_client.dart';
 import '../looking_around/look_environment.dart';
 import '../looking_around/look_providers.dart';
-import '../looking_around/look_visit.dart';
+import '../looking_around/data/look_visit.dart';
 import '../navigation/routes.dart';
 import '../notifications/deferred_notification_service.dart';
 import '../notifications/notification_providers.dart';
@@ -95,13 +95,17 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
         ...deviceInMemory(_device),
         personalPreferencesRepositoryProvider.overrideWithValue(_preferences),
         connectedInstallationsProvider.overrideWith((inner) => _OneServer(inner.watch(personalClientProvider))),
-        workspaceListRepositoryProvider.overrideWith((inner) => _OneBusiness(inner.watch(personalClientProvider), visit.business.id)),
+        workspaceListRepositoryProvider.overrideWith(
+          (inner) => _OneBusiness(inner.watch(personalClientProvider), visit.business.id),
+        ),
         connectedSourcesProvider.overrideWith((_) async => []),
         identityConnectorProvider.overrideWithValue(const OfflineIdentityConnector()),
         // Nobody is here who could be seen, and nobody who could agree to anything: the made-up person did.
         presenceBootstrapProvider.overrideWith((_) {}),
         traceReportingProvider.overrideWith((_) {}),
-        requiredPrivacyVersionProvider.overrideWith((inner) => inner.watch(myProfileProvider).value?.privacyAcceptedVersion ?? ''),
+        requiredPrivacyVersionProvider.overrideWith(
+          (inner) => inner.watch(myProfileProvider).value?.privacyAcceptedVersion ?? '',
+        ),
         demoReloadMarkerProvider.overrideWithValue(null),
       ],
     );
@@ -170,7 +174,8 @@ class _OneServer extends FakeConnectedInstallations {
   final SupabaseClient _here;
 
   @override
-  Future<T> use<T>(String source, Future<T> Function(SupabaseClient) action) => source.isEmpty ? action(_here) : super.use(source, action);
+  Future<T> use<T>(String source, Future<T> Function(SupabaseClient) action) =>
+      source.isEmpty ? action(_here) : super.use(source, action);
 }
 
 /// The business of the visit, and no other: the made-up person may be in more of them, and the line above the page names this one. From

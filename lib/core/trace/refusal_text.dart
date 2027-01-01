@@ -19,6 +19,7 @@ import 'refusal_action.dart';
 import 'role_refusals.dart';
 import 'sample_data_refusals.dart';
 import 'settled_status_refusals.dart';
+import 'shown_business_refusals.dart';
 
 /// #1305 S2 — the refusals every surface can meet, whatever it was doing.
 ///
@@ -330,6 +331,7 @@ String? _topicText(AppLocalizations l10n, Object error) =>
     otherServerRefusalText(l10n, error) ??
     businessRestRefusalText(l10n, error) ??
     lookRefusalText(l10n, error) ??
+    shownBusinessRefusalText(l10n, error) ??
     settledStatusRefusalText(l10n, error) ??
     chosenDateRefusalText(l10n, error) ??
     sampleDataRefusalText(l10n, error) ??

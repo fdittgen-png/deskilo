@@ -5,10 +5,11 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthClientOptions, SupabaseClient;
 
-import '../codes/dk_code.dart';
+import '../../codes/dk_code.dart';
 import 'look_visit.dart';
 
 /// The refusals of this client and of the server, by the reason in their details.
@@ -24,6 +25,7 @@ abstract final class LookReason {
 }
 
 /// As many calls of one visit as the server answers at once.
+@visibleForTesting
 const lookCallsAtOnce = 3;
 
 /// What the app asks by itself and only an account gets. Not sent, as the server would refuse each of them every time; nor are the
@@ -40,6 +42,7 @@ const _tries = 6;
 const _firstWait = Duration(milliseconds: 250);
 
 /// Sends the calls of a visitor by [inner]: with the header that says what they look at, and without any account.
+@visibleForTesting
 class LookClient extends http.BaseClient {
   LookClient(this.inner, {required this.says, this.onEnd, this.pause = Future.delayed});
 

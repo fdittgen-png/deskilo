@@ -3,7 +3,7 @@
 // Asked at the start of the web app, before there is a provider; it belongs to the first download and reaches nothing else of a visit.
 import '../time/clock.dart' show SystemClock;
 import 'look_tab.dart';
-import 'look_visit.dart';
+import 'data/look_visit.dart';
 
 /// Whether a visit to the made-up businesses goes on in this tab.
 bool lookVisitGoesOn() => LookVisit.fromTab(readLookTab(), const SystemClock().now()) != null;

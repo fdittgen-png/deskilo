@@ -10,7 +10,7 @@ import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/looking_around/look_providers.dart';
-import '../../core/looking_around/look_scenario.dart';
+import '../../core/looking_around/data/look_scenario.dart';
 import '../../core/looking_around/look_tab.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/trace/refusal_text.dart';

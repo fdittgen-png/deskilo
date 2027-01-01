@@ -183,6 +183,9 @@ select is(pg_temp.look_read('Mill', 'member', 'members', 'select auth.uid()::tex
 select is(pg_temp.look_read('Mill', 'owner', 'members', 'select public.is_owner_of(' || quote_literal(pg_temp.look_shop('Mill')) || ')::text'), 'true', 'the owner is the owner');
 select is(pg_temp.look_read('Mill', 'member', 'members', 'select public.is_owner_of(' || quote_literal(pg_temp.look_shop('Mill')) || ')::text'), 'false', 'the member is not');
 select is(pg_temp.look_read('Mill', 'owner', 'members', 'select auth.jwt() ->> ''aal'''), 'aal1', 'never with a second factor');
+select is(pg_temp.look_call_of(pg_temp.look_head('Mill', 'owner'), 'POST', '/rpc/calendar_items',
+  format('select (public.calendar_items(%1$L, now(), now() + interval ''1 day'', null, (select id from public.members where workspace_id = %1$L and user_id = %2$L)) is not null)::text',
+         pg_temp.look_shop('Mill'), pg_temp.look_u(3))), 'true', 'the calendar of somebody else, whose reading is noted for anybody but a visitor');
 select is(pg_temp.look_read('Mill', 'owner', 'workspaces', $q$select string_agg(distinct left(invite_code, 7), ',') from public.workspaces$q$), 'EXAMPLE', 'the code to join with is none');
 select is(pg_temp.look_as(6, format('select public.join_workspace(%L)::text', (select invite_code from public.workspaces where name = 'Mill'))), 'ERR DKR24 at_rest', 'and joins nobody');
 
@@ -251,7 +254,7 @@ select is((select string_agg(r.kind || ' ' || r.name, ', ') from public.look_rea
 -- A function of the list that Postgres does not hold to reading by its own word: each was read by a person. A new one is read first, then added here.
 select is((select string_agg(distinct p.proname, ', ' order by p.proname) from pg_proc p join public.look_readings r on r.kind = 'function' and r.name = p.proname
             where p.pronamespace = 'public'::regnamespace and p.provolatile = 'v'),
-  'counter_hanging_receipts_v1, customer_order_rest_preview_v1, payment_invoice_capacity_v1, workspace_clock_v1', 'the readings that are not declared as such');
+  'calendar_items, counter_hanging_receipts_v1, customer_order_rest_preview_v1, payment_invoice_capacity_v1, project_work_v1, workspace_clock_v1', 'the readings that are not declared as such');
 select is((select string_agg(r.name, ', ' order by r.name) from public.look_readings r
             where r.name ~ '^(instance|operator|mcp|look|remote_link|kiosk|badge|invitation)_|_(set|save|delete|create|send|add|remove)(_v[0-9]+)?$|^(set|save|create|delete|send|add|remove|invite|join)_'),
   null, 'nothing of the server, of an assistant or with a word of writing is on it');

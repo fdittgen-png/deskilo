@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Two made-up businesses as the server answers them, for the tests of a visit.
-import 'package:deskilo/core/looking_around/look_scenario.dart';
-import 'package:deskilo/core/looking_around/look_visit.dart';
+import 'package:deskilo/core/looking_around/data/look_scenario.dart';
+import 'package:deskilo/core/looking_around/data/look_visit.dart';
 
 const sampleMill = '00000000-0000-4000-8000-0000000000a1';
 const sampleForge = '00000000-0000-4000-8000-0000000000a2';

@@ -189,27 +189,27 @@ insert into public.look_readings (kind, name) values
 ('function', 'book_profiles'), ('function', 'booking_prices'), ('function', 'business_access_ended_v1'),
 ('function', 'business_card_v1'), ('function', 'business_payables_page_v1'),
 ('function', 'business_receivables_page_v1'), ('function', 'business_receivables_summary_v1'),
-('function', 'capability_states_v1'), ('function', 'charge_codes_v1'), ('function', 'charges_without_bill_v1'),
-('function', 'class_buy_offer_v1'), ('function', 'class_feed_v1'), ('function', 'class_passes_v1'),
-('function', 'class_places_ahead_v1'), ('function', 'client_record_disposal_preview_v1'),
-('function', 'client_record_holds_v1'), ('function', 'client_record_policies_v1'),
-('function', 'client_record_reads_v1'), ('function', 'compute_postings'), ('function', 'conversation_details'),
-('function', 'conversation_whatsapp_group_v1'), ('function', 'cost_allocation_rules_v1'),
-('function', 'counter_day_report_v1'), ('function', 'counter_discount_approvers_v1'),
-('function', 'counter_dsfinvk_period_v1'), ('function', 'counter_goods_short_v1'),
-('function', 'counter_hanging_receipts_v1'), ('function', 'counter_item_lots_v1'),
-('function', 'counter_journal_archive_v1'), ('function', 'counter_offline_list_v1'),
-('function', 'counter_readiness_v1'), ('function', 'counter_second_person_approvers_v1'),
-('function', 'counter_selling_places_v1'), ('function', 'counter_session_expected_v1'),
-('function', 'counter_till_stock_v1'), ('function', 'counterparts_v1'), ('function', 'credit_note_goods_v1'),
-('function', 'current_privacy_notice'), ('function', 'customer_addresses_v1'), ('function', 'customer_contacts_v1'),
-('function', 'customer_groups_v1'), ('function', 'customer_item_code_resolve_v1'),
-('function', 'customer_item_codes_v1'), ('function', 'customer_order_history_v1'),
-('function', 'customer_order_rest_preview_v1'), ('function', 'customer_order_v1'),
-('function', 'customer_orders_v1'), ('function', 'customer_quote_v1'), ('function', 'customer_quotes_v1'),
-('function', 'customer_statement_period_v1'), ('function', 'customer_statement_v1'),
-('function', 'customer_vat_numbers_v1'), ('function', 'decision_waits_v1'), ('function', 'deskilo_app_floor'),
-('function', 'deskilo_schema_version'), ('function', 'einvoice_delivery_file_v1'),
+('function', 'calendar_items'), ('function', 'capability_states_v1'), ('function', 'charge_codes_v1'),
+('function', 'charges_without_bill_v1'), ('function', 'class_buy_offer_v1'), ('function', 'class_feed_v1'),
+('function', 'class_passes_v1'), ('function', 'class_places_ahead_v1'),
+('function', 'client_record_disposal_preview_v1'), ('function', 'client_record_holds_v1'),
+('function', 'client_record_policies_v1'), ('function', 'client_record_reads_v1'), ('function', 'compute_postings'),
+('function', 'conversation_details'), ('function', 'conversation_whatsapp_group_v1'),
+('function', 'cost_allocation_rules_v1'), ('function', 'counter_day_report_v1'),
+('function', 'counter_discount_approvers_v1'), ('function', 'counter_dsfinvk_period_v1'),
+('function', 'counter_goods_short_v1'), ('function', 'counter_hanging_receipts_v1'),
+('function', 'counter_item_lots_v1'), ('function', 'counter_journal_archive_v1'),
+('function', 'counter_offline_list_v1'), ('function', 'counter_readiness_v1'),
+('function', 'counter_second_person_approvers_v1'), ('function', 'counter_selling_places_v1'),
+('function', 'counter_session_expected_v1'), ('function', 'counter_till_stock_v1'), ('function', 'counterparts_v1'),
+('function', 'credit_note_goods_v1'), ('function', 'current_privacy_notice'), ('function', 'customer_addresses_v1'),
+('function', 'customer_contacts_v1'), ('function', 'customer_groups_v1'),
+('function', 'customer_item_code_resolve_v1'), ('function', 'customer_item_codes_v1'),
+('function', 'customer_order_history_v1'), ('function', 'customer_order_rest_preview_v1'),
+('function', 'customer_order_v1'), ('function', 'customer_orders_v1'), ('function', 'customer_quote_v1'),
+('function', 'customer_quotes_v1'), ('function', 'customer_statement_period_v1'),
+('function', 'customer_statement_v1'), ('function', 'customer_vat_numbers_v1'), ('function', 'decision_waits_v1'),
+('function', 'deskilo_app_floor'), ('function', 'deskilo_schema_version'), ('function', 'einvoice_delivery_file_v1'),
 ('function', 'einvoice_inbox_file_v1'), ('function', 'einvoice_match_candidates'),
 ('function', 'einvoice_originals_v1'), ('function', 'employment_terms_v1'),
 ('function', 'export_workspace_configuration'), ('function', 'export_workspace_records'),
@@ -217,8 +217,8 @@ insert into public.look_readings (kind, name) values
 ('function', 'former_member_customer_facts_v1'), ('function', 'get_setup_journey'),
 ('function', 'get_setup_step_draft'), ('function', 'goods_abroad_facts_v1'),
 ('function', 'goods_deliveries_back_v1'), ('function', 'goods_delivery_facts_v1'),
-('function', 'goods_proofs_missing_v1'), ('function', 'goods_with_customer_v1'), ('function', 'inquiry_messages'),
-('function', 'installation_features_v1'), ('function', 'invoice_email_state_v1'),
+('function', 'goods_proofs_missing_v1'), ('function', 'goods_with_customer_v1'), ('function', 'has_badge_pin'),
+('function', 'inquiry_messages'), ('function', 'installation_features_v1'), ('function', 'invoice_email_state_v1'),
 ('function', 'invoice_goods_home_vat_v1'), ('function', 'invoice_goods_proofs_v1'),
 ('function', 'invoice_link_deliveries_v1'), ('function', 'invoice_reminder_evidence'),
 ('function', 'invoice_send_basis'), ('function', 'invoice_sent_document'),
@@ -242,19 +242,21 @@ insert into public.look_readings (kind, name) values
 ('function', 'message_history'), ('function', 'message_info'), ('function', 'message_marks_in'),
 ('function', 'min_age_in_force'), ('function', 'my_account_conversation_with'),
 ('function', 'my_account_conversations'), ('function', 'my_account_group_messages'),
-('function', 'my_account_inbox_v1'), ('function', 'my_account_messages'), ('function', 'my_business_capacities_v1'),
-('function', 'my_business_kinds_v1'), ('function', 'my_businesses_summary_v1'),
-('function', 'my_contact_availability'), ('function', 'my_conversation_flags'), ('function', 'my_conversations'),
-('function', 'my_favorites'), ('function', 'my_finance_overview_v2'), ('function', 'my_financial_activity'),
+('function', 'my_account_inbox_v1'), ('function', 'my_account_messages'), ('function', 'my_blocks'),
+('function', 'my_business_capacities_v1'), ('function', 'my_business_kinds_v1'),
+('function', 'my_businesses_summary_v1'), ('function', 'my_contact_availability'),
+('function', 'my_conversation_flags'), ('function', 'my_conversations'), ('function', 'my_favorites'),
+('function', 'my_finance_overview_v2'), ('function', 'my_financial_activity'),
 ('function', 'my_financial_activity_v2'), ('function', 'my_group_inbox'), ('function', 'my_guest_participations'),
 ('function', 'my_inbox'), ('function', 'my_inquiries'), ('function', 'my_joined_records_v1'),
-('function', 'my_me_functions_v1'), ('function', 'my_organisation_houses_v1'), ('function', 'my_organisations_v1'),
-('function', 'my_personal_message_directory_v1'), ('function', 'my_personal_preferences'),
-('function', 'my_public_profile'), ('function', 'my_reachable_people'), ('function', 'my_reservations_page_v1'),
-('function', 'my_sessions_page_v1'), ('function', 'my_settings'), ('function', 'my_starred_messages'),
-('function', 'my_visibility'), ('function', 'my_visibility_network_v1'), ('function', 'my_waiting_v1'),
-('function', 'my_whatsapp_groups_v1'), ('function', 'my_whatsapp_shares_v1'), ('function', 'my_workspace_hosts_v1'),
-('function', 'my_workspace_inbox_v1'), ('function', 'my_workspace_public_page'), ('function', 'order_backlog_v1'),
+('function', 'my_me_functions_v1'), ('function', 'my_message_requests'), ('function', 'my_organisation_houses_v1'),
+('function', 'my_organisations_v1'), ('function', 'my_personal_message_directory_v1'),
+('function', 'my_personal_preferences'), ('function', 'my_public_profile'), ('function', 'my_reachable_people'),
+('function', 'my_reservations_page_v1'), ('function', 'my_sessions_page_v1'), ('function', 'my_settings'),
+('function', 'my_starred_messages'), ('function', 'my_visibility'), ('function', 'my_visibility_network_v1'),
+('function', 'my_waiting_v1'), ('function', 'my_whatsapp_groups_v1'), ('function', 'my_whatsapp_shares_v1'),
+('function', 'my_workspace_hosts_v1'), ('function', 'my_workspace_inbox_v1'),
+('function', 'my_workspace_public_page'), ('function', 'order_backlog_v1'),
 ('function', 'order_contact_suggestions_v1'), ('function', 'order_line_price_v1'),
 ('function', 'order_payments_left_out_v1'), ('function', 'order_supply_v1'),
 ('function', 'organisation_overview_v1'), ('function', 'own_money_account_v1'), ('function', 'party_link_hours_v1'),
@@ -263,8 +265,8 @@ insert into public.look_readings (kind, name) values
 ('function', 'payment_term_profile'), ('function', 'period_check_v1'), ('function', 'place_class_spans'),
 ('function', 'place_feedback_of'), ('function', 'plan_media_orphans'), ('function', 'posting_parties'),
 ('function', 'premises_leases_v1'), ('function', 'preview_document_number'), ('function', 'preview_invoice'),
-('function', 'preview_invoices_v1'), ('function', 'price_rule_quote'), ('function', 'provider_fee_kinds_v1'),
-('function', 'public_holidays'), ('function', 'purchase_approval_detail_v1'),
+('function', 'preview_invoices_v1'), ('function', 'price_rule_quote'), ('function', 'project_work_v1'),
+('function', 'provider_fee_kinds_v1'), ('function', 'public_holidays'), ('function', 'purchase_approval_detail_v1'),
 ('function', 'purchase_approval_page_v1'), ('function', 'purchase_bank_lines_v1'),
 ('function', 'purchase_commitment_page_v1'), ('function', 'purchase_decision_state_v1'),
 ('function', 'purchase_detail_v1'), ('function', 'purchase_payables_page_v1'),
@@ -334,6 +336,10 @@ alter table public.businesses_at_rest drop constraint businesses_at_rest_reason_
 alter table public.businesses_at_rest add constraint businesses_at_rest_reason_check
   check (reason in ('moving_away', 'arrived', 'other', 'moved_away', 'shown'));
 
+-- none of these is a record of a business: a business that moved away leaves nothing in them
+select pg_temp.look_patch('public.business_records_judged()', array[
+  [$a$'licence_plans', 'maintenance_runs'$a$, $a$'licence_plans', 'look_days', 'look_readings', 'look_scenarios', 'look_visits', 'maintenance_runs'$a$]]);
+
 -- ── 2. what a visitor's call is ─────────────────────────────────────────────────────────────────────────────────────
 -- The mark look_begin puts into the claims of the call. A token that came over the network cannot carry it: look_begin refuses one
 -- with a person in it, and the sign-in writes no such claim.
@@ -377,7 +383,7 @@ comment on function public.look_open(uuid) is
 create function public.look_people()
 returns setof uuid language sql stable security definer set search_path = public as $fn$
   select distinct m.user_id from public.shown_businesses s join public.members m on m.workspace_id = s.workspace_id
-   where public.look_call() and public.look_open(s.workspace_id) and m.user_id is not null
+   where auth.uid() is not null and public.look_call() and public.look_open(s.workspace_id) and m.user_id is not null
 $fn$;
 revoke execute on function public.look_people() from public, anon;
 grant execute on function public.look_people() to authenticated;
@@ -506,6 +512,12 @@ select pg_temp.look_patch('public.my_settings(uuid)', array[
   [$a$from public.setting_definitions d), '[]'::jsonb);$a$,
    $a$from public.setting_definitions d where not (public.look_call() and d.key like 'instance.%')), '[]'::jsonb);$a$]]);
 
+-- the calendar of somebody else notes who read it; a visitor is nobody, and their call could not write the note
+select pg_temp.look_patch('public.calendar_items(uuid, timestamptz, timestamptz, text[], uuid)', array[
+  [$a$      if not v_self then
+        insert into public.data_access_log$a$, $a$      if not v_self and not public.look_call() then
+        insert into public.data_access_log$a$]]);
+
 -- ── 3. what nobody sees while looking around ────────────────────────────────────────────────────────────────────────
 create policy look_withheld on public.accounting_connections as restrictive for all to authenticated
   using (not public.look_call()) with check (not public.look_call());
@@ -548,7 +560,7 @@ begin
         from public.look_scenarios s
        cross join lateral (
          select jsonb_agg(jsonb_build_object('id', w.id, 'name', w.name, 'about', e.entry -> 'about',
-                                             'sights', case when x.member_user is null then '["owner"]'::jsonb else '["owner", "member"]'::jsonb end,
+                                             'sights', jsonb_strip_nulls(jsonb_build_object('owner', x.owner_user, 'member', x.member_user)),
                                              'today', public.workspace_today(w.id)) order by e.place) as list
            from public.shown_businesses x join public.workspaces w on w.id = x.workspace_id
            join lateral jsonb_array_elements(s.file -> 'businesses') with ordinality e(entry, place) on e.entry ->> 'name' = w.name

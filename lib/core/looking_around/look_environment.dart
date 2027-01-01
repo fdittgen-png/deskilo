@@ -14,8 +14,8 @@ import '../theme/app_spacing.dart';
 import '../time/clock.dart';
 import '../ui/adaptive/window_class.dart';
 import '../ui/app_snack.dart';
-import 'look_scenario.dart';
-import 'look_visit.dart';
+import 'data/look_scenario.dart';
+import 'data/look_visit.dart';
 
 /// The visit a page is shown in. Its absence is the answer everywhere else: the app is the person's own.
 class LookEnvironment extends InheritedWidget {
@@ -45,7 +45,7 @@ class LookEnvironment extends InheritedWidget {
 }
 
 /// What the sight is called.
-String lookSightWords(AppLocalizations l10n, LookSight sight) => switch (sight) {
+String _sightWords(AppLocalizations l10n, LookSight sight) => switch (sight) {
   LookSight.owner => l10n.lookSightOwner,
   LookSight.member => l10n.lookSightMember,
 };
@@ -81,7 +81,7 @@ class _LookControlsState extends State<LookControls> {
     if (env == null) return widget.child;
     final theme = Theme.of(context);
     return Theme(
-      data: lookTheme(theme),
+      data: _quietButtons(theme),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -111,7 +111,7 @@ class _LookControlsState extends State<LookControls> {
   Widget _line(BuildContext context, LookEnvironment env) {
     final l10n = context.l10n;
     final narrow = WindowClass.ofWidth(MediaQuery.sizeOf(context).width) == WindowClass.compact;
-    final where = l10n.lookWhere(env.visit.business.name, lookSightWords(l10n, env.visit.sight));
+    final where = l10n.lookWhere(env.visit.business.name, _sightWords(l10n, env.visit.sight));
     final what = Semantics(
       label: l10n.lookBarHint,
       child: Consumer(
@@ -182,7 +182,7 @@ class _LookControlsState extends State<LookControls> {
                 for (final sight in visit.business.sights.keys)
                   ChoiceChip(
                     key: LookControls.sightKey(sight),
-                    label: Text(lookSightWords(l10n, sight)),
+                    label: Text(_sightWords(l10n, sight)),
                     selected: sight == visit.sight,
                     onSelected: (_) => _look(env, sight: sight),
                   ),
@@ -229,7 +229,7 @@ class _LookControlsState extends State<LookControls> {
 }
 
 /// The app's own look with its main actions quiet: they are there to be seen, and change nothing.
-ThemeData lookTheme(ThemeData theme) {
+ThemeData _quietButtons(ThemeData theme) {
   final scheme = theme.colorScheme;
   final quiet = ButtonStyle(
     backgroundColor: WidgetStatePropertyAll(scheme.surfaceContainerHighest),

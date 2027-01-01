@@ -2,51 +2,18 @@
 //
 // The visit that goes on, if any. It lives above the app it shows, in the container of the person's own app, which the visit leaves as
 // it is: whoever is signed in stays signed in, and the visit never acts for them.
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
-import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../backend/context_client_providers.dart';
 import '../backend/data/installation_public_key.dart';
 import '../time/clock.dart' show realClockProvider;
-import 'look_client.dart';
-import 'look_scenario.dart';
+import 'data/look_client.dart';
+import 'data/look_door.dart';
+import 'data/look_scenario.dart';
 import 'look_tab.dart';
-import 'look_visit.dart';
-
-/// What the page in front of the businesses asks the server.
-abstract interface class LookDoor {
-  /// The scenarios this server shows.
-  Future<LookOffer> offer();
-
-  /// Begins a visit: its id, and when it ends.
-  Future<({String id, DateTime endsAt})> enter();
-}
-
-/// The door of the server the app talks to.
-class SupabaseLookDoor implements LookDoor {
-  const SupabaseLookDoor(this._client);
-
-  final SupabaseClient Function() _client;
-
-  Future<T> _ask<T>(Future<T> Function(SupabaseClient client) what) async {
-    final client = _client();
-    try {
-      return await what(client);
-    } finally {
-      await client.dispose();
-    }
-  }
-
-  @override
-  Future<LookOffer> offer() => _ask((c) async => LookOffer.fromJson(await c.rpc<Object?>('look_scenarios_v1')));
-
-  @override
-  Future<({String id, DateTime endsAt})> enter() => _ask((c) async {
-    final visit = await c.rpc<Map<String, Object?>>('look_enter_v1');
-    return (id: visit['visit']! as String, endsAt: DateTime.parse(visit['ends_at']! as String));
-  });
-}
+import 'data/look_visit.dart';
 
 /// Where the server of this app is, and the key everybody may know; null while that is not known.
 final lookServerProvider = Provider<({String server, String publicKey})?>(
@@ -56,6 +23,8 @@ final lookServerProvider = Provider<({String server, String publicKey})?>(
 /// The way a visitor's calls leave.
 final lookTransportProvider = Provider<http.Client Function()>((ref) => http.Client.new);
 
+/// Who asks at the door.
+@visibleForTesting
 final lookDoorProvider = Provider<LookDoor>(
   (ref) => SupabaseLookDoor(() {
     final server = ref.read(lookServerProvider);
@@ -68,12 +37,13 @@ final lookDoorProvider = Provider<LookDoor>(
 final lookingAroundProvider = Provider<bool>((ref) => false);
 
 /// The scenarios this server shows, read when its page opens.
-final lookOfferProvider = FutureProvider.autoDispose<LookOffer>((ref) => ref.watch(lookDoorProvider).offer());
+final lookOfferProvider = FutureProvider.autoDispose<LookOffer>((ref) => ref.watch(lookDoorProvider).offer(), name: 'lookOfferProvider');
 
 /// The visit that goes on; null: the app is the person's own.
 final lookVisitProvider = NotifierProvider<LookVisits, LookVisit?>(LookVisits.new);
 
 /// Begins, moves and ends a visit.
+@visibleForTesting
 class LookVisits extends Notifier<LookVisit?> {
   @override
   LookVisit? build() => LookVisit.fromTab(readLookTab(), ref.read(realClockProvider).now());
