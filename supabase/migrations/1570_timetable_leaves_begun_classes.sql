@@ -9,6 +9,8 @@
 --     hour, teachers, room, places and price, its people and what paid for them. It keeps its place in a course, also when the
 --     business closes the day afterwards.
 --   * A class still to come is not moved to an hour that is over, and none is made for one.
+--   * A course keeps its number of sessions: a new one whose first hour is over begins a week later, and one put on another
+--     weekday gives none in a week whose session was given already.
 --   * session_generate names each class that stays though the timetable says something else by now, in "begun": session_id (null
 --     when none was made), date, starts_at, and reason, "has_begun" or "hour_over". That none was made is said by the first run
 --     of a new entry only. Publishing a draft hands the list on, each class once and with its service_id.
@@ -28,7 +30,7 @@ revoke execute on function pg_temp.anchor_replace(text, text, text) from public,
 -- ── the dates of an entry ─────────────────────────────────────────────────────────────────────────────────────────────
 -- Writes the sessions of a timetable entry up to a day, as the entry and its exceptions stand, and says what it did with
 -- each. A session that has begun stays as it is.
--- restates 1394: 44 of 276 lines change
+-- restates 1394: 60 of 291 lines change
 drop function public.session_generate(uuid, date, text);
 CREATE OR REPLACE FUNCTION public.session_generate(p_entry_id uuid, p_until date, p_booked text DEFAULT 'keep'::text, p_by_hand date DEFAULT NULL::date)
  RETURNS jsonb
@@ -69,6 +71,7 @@ declare
   v_now timestamptz;
   v_begun jsonb := '[]'::jsonb;
   v_first boolean;
+  v_over timestamptz;
 begin
   perform public.session_timetable_lock((select t.workspace_id from public.session_timetable_entries t where t.id = p_entry_id));
   perform pg_advisory_xact_lock(hashtextextended('session_entry:' || p_entry_id::text, 0));
@@ -89,6 +92,15 @@ begin
   v_first := e.revision = 1 and not exists (select 1 from public.sessions t where t.entry_id = e.id);
   if e.course_series_id is not null then
     select cs.occurrences into v_cap from public.session_course_series cs where cs.id = e.course_series_id;
+  end if;
+  -- a new course whose first hour is over begins on its next date: its sessions are counted from the first it gives
+  if v_first and v_cap is not null and e.retired_at is null then
+    v_day := e.valid_from + ((e.weekday - extract(isodow from e.valid_from)::int + 7) % 7);
+    select i.instant into v_over from public.session_wall_instant(v_day, e.starts_local, v_zone, e.dst_policy) i;
+    if v_day = v_today and v_over <= v_now and (e.valid_until is null or e.valid_until >= v_day + 7) then
+      v_begun := v_begun || jsonb_build_object('session_id', null, 'date', v_day, 'starts_at', v_over, 'reason', 'hour_over');
+      update public.session_timetable_entries set valid_from = v_day + 7 where id = e.id returning * into e;
+    end if;
   end if;
 
   -- the sessions of a course are locked first and by their start, as booking the course locks them: neither waits for the other
@@ -116,7 +128,11 @@ begin
         v_count := v_count + 1;
       end if;
       exit when v_cap is not null and v_count > v_cap;
-      if v_day >= v_today then
+      -- a course gives one session a week of its own: none beside the one given before it came to this weekday
+      if v_day >= v_today and not (v_cap is not null and exists (select 1 from public.sessions t
+           where t.entry_id = e.id and t.occurrence_index = 0 and t.recurrence_date >= e.valid_from and t.recurrence_date <> v_day
+             and (t.recurrence_date - e.valid_from) / 7 = (v_day - e.valid_from) / 7 and t.starts_at <= v_now
+             and t.state not in ('cancelled', 'expired'))) then
         v_seen := v_seen || v_day;
         select * into x from public.session_timetable_exceptions t
          where t.entry_id = e.id and t.recurrence_date = v_day;
@@ -346,7 +362,7 @@ $patch$;
 
 -- ── a draft published ─────────────────────────────────────────────────────────────────────────────────────────────────
 -- Applies the changes of a draft, all or none, and says what became of the booked classes and which classes stay.
--- restates 1167: 10 of 126 lines change
+-- restates 1167: 12 of 128 lines change
 CREATE OR REPLACE FUNCTION public.session_change_set_publish(p_workspace_id uuid, p_set_id uuid, p_expected_revision integer, p_request_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -460,10 +476,12 @@ begin
                     from jsonb_each(v_skipped) k
                     join public.session_timetable_entries t on t.id = k.key::uuid
                     cross join lateral jsonb_array_elements(k.value) d),
-    -- each once, however many changes left it as it was; one that a later change moved or called off is named there
+    -- each once, however many changes left it as it was; one that a later change moved or called off does not stay
     'begun', (select coalesce(jsonb_agg(d.value order by d.value ->> 'starts_at', d.value ->> 'session_id'), '[]')
                 from (select distinct b.value from jsonb_array_elements(v_begun) b) d
-               where (d.value ->> 'session_id')::uuid is null or (d.value ->> 'session_id')::uuid <> all (v_moved || v_called_off)),
+               where (d.value ->> 'session_id')::uuid is null
+                  or (d.value ->> 'session_id')::uuid <> all (v_moved || v_called_off) and exists (select 1 from public.sessions k where k.id = (d.value ->> 'session_id')::uuid and k.state = 'scheduled'
+                                and k.starts_at = (d.value ->> 'starts_at')::timestamptz)),
     -- whether the people moved or called off were told: not while the session notices are off
     'notified', public.feature_effective(p_workspace_id, 'sessionNotices'));
   update public.session_change_sets

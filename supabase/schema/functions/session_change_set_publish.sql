@@ -113,10 +113,12 @@ begin
                     from jsonb_each(v_skipped) k
                     join public.session_timetable_entries t on t.id = k.key::uuid
                     cross join lateral jsonb_array_elements(k.value) d),
-    -- each once, however many changes left it as it was; one that a later change moved or called off is named there
+    -- each once, however many changes left it as it was; one that a later change moved or called off does not stay
     'begun', (select coalesce(jsonb_agg(d.value order by d.value ->> 'starts_at', d.value ->> 'session_id'), '[]')
                 from (select distinct b.value from jsonb_array_elements(v_begun) b) d
-               where (d.value ->> 'session_id')::uuid is null or (d.value ->> 'session_id')::uuid <> all (v_moved || v_called_off)),
+               where (d.value ->> 'session_id')::uuid is null
+                  or (d.value ->> 'session_id')::uuid <> all (v_moved || v_called_off) and exists (select 1 from public.sessions k where k.id = (d.value ->> 'session_id')::uuid and k.state = 'scheduled'
+                                and k.starts_at = (d.value ->> 'starts_at')::timestamptz)),
     -- whether the people moved or called off were told: not while the session notices are off
     'notified', public.feature_effective(p_workspace_id, 'sessionNotices'));
   update public.session_change_sets

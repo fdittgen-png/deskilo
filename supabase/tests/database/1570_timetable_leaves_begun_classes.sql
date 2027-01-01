@@ -5,10 +5,10 @@
 -- dates to come follow. A class still to come is not moved to an hour that is over, and none is made for one. The answer names each
 -- class that stays, and why. One date of its own is refused in both cases before anything is written. Rolled back.
 begin;
-select plan(63);
+select plan(74);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
-  select ('00000000-0000-4000-8000-00001569' || lpad(n::text, 4, '0'))::uuid;
+  select ('00000000-0000-4000-8000-00001570' || lpad(n::text, 4, '0'))::uuid;
 $$;
 -- the Wednesday the whole file is about, and the dates given after it
 create function pg_temp.d(n int default 0) returns date language sql immutable as $$ select date '2031-03-12' + 7 * n $$;
@@ -111,7 +111,7 @@ grant execute on all functions in schema pg_temp to authenticated;
 
 do $setup$ begin delete from public.push_config; perform pg_temp.at('07:00'); end $setup$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'begun1569-' || n || '@example.test',
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'begun1570-' || n || '@example.test',
        '', now(), now(), now() from generate_series(1, 3) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags) values
   (pg_temp.u(101), 'Studio begun', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
@@ -298,5 +298,70 @@ insert into kept values ('after', pg_temp.publish(pg_temp.entry(703, '{"starts_l
 select is(pg_temp.class(703), pg_temp.kept('class 3'), 'a later change of the timetable does not call it off');
 select is(pg_temp.begun(pg_temp.kept('after')), '703 2031-03-12 10:00 has_begun', 'and names it');
 select is(pg_temp.hour(703, pg_temp.d(1)), 'scheduled 19.03. 11:00', 'the dates to come follow');
+-- ── a course has its sessions, whatever the hour ──────────────────────────────────────────────────────────────────────
+-- the dates to come of a course and those given, in their order
+create function pg_temp.course(p_entry uuid) returns text language sql stable as $$
+  select string_agg(to_char(starts_at at time zone 'Europe/Paris', 'DD.MM. HH24:MI'), ', ' order by starts_at)
+    from public.sessions where entry_id = p_entry and state = 'scheduled'
+$$;
+insert into kept values ('course weekday', pg_temp.publish(pg_temp.entry(711, '{"weekday": 4}', 'cancel')));
+select is(pg_temp.course(pg_temp.u(711)), '12.03. 11:30, 20.03. 11:30, 27.03. 11:30, 03.04. 11:30',
+          'a course on Thursdays from now on: the session given this morning is its first, and it still has four');
+select is(pg_temp.begun(pg_temp.kept('course weekday')), '711 2031-03-12 11:30 has_begun', 'the answer names the one given');
+do $again$ begin perform public.session_generate(pg_temp.u(711), pg_temp.d(8)); end $again$;
+select is(pg_temp.course(pg_temp.u(711)), '12.03. 11:30, 20.03. 11:30, 27.03. 11:30, 03.04. 11:30', 'a later run leaves it so');
+insert into kept values ('new course', pg_temp.publish(jsonb_build_object('kind', 'entry', 'entry',
+  (pg_temp.entry(708, jsonb_build_object('starts_local', '07:00', 'course_series_id', null, 'practitioner_id', pg_temp.u(519), 'room_id',
+    pg_temp.u(419), 'course', '{"title": "Evening start", "occurrences": 4}'::jsonb)) -> 'entry'))));
+select is(pg_temp.begun(pg_temp.kept('new course')), 'none 2031-03-12 07:00 hour_over', 'a new course for an hour that is over: none today, and why');
+create function pg_temp.new_course() returns uuid language sql stable as $$
+  select id from public.session_timetable_entries where practitioner_id = pg_temp.u(519)
+$$;
+select is((select valid_from::text from public.session_timetable_entries where id = pg_temp.new_course()) || ': ' || pg_temp.course(pg_temp.new_course()),
+          '2031-03-19: 19.03. 07:00, 26.03. 07:00, 02.04. 07:00, 09.04. 07:00', 'it begins next week, with all its four sessions');
+do $again$ begin perform public.session_generate(pg_temp.new_course(), pg_temp.d(8)); end $again$;
+select is(pg_temp.course(pg_temp.new_course()), '19.03. 07:00, 26.03. 07:00, 02.04. 07:00, 09.04. 07:00', 'a later run leaves it so');
+
+-- ── two changes of one class in one draft ─────────────────────────────────────────────────────────────────────────────
+insert into public.session_timetable_entries (id, workspace_id, service_id, practitioner_id, room_id, weekday, starts_local, duration_minutes,
+  capacity, valid_from) values (pg_temp.u(715), pg_temp.u(101), pg_temp.u(301), pg_temp.u(518), pg_temp.u(418), 3, '22:00', 60, 12, pg_temp.d());
+do $gen$ begin perform public.session_generate(pg_temp.u(715), pg_temp.d(5)); end $gen$;
+insert into kept values ('twice', pg_temp.publish(jsonb_build_array(pg_temp.entry(715, '{"starts_local": "18:00"}'),
+  pg_temp.dated(715, pg_temp.d(), '{"kind": "cancelled"}'))));
+select is(pg_temp.hour(715) || ', ' || pg_temp.begun(pg_temp.kept('twice')), 'cancelled 12.03. 22:00, nobody',
+          'a class the second change calls off is not named as staying');
+
+-- ── the hour the clocks go forward, and a business on the other side of the earth ─────────────────────────────────────
+insert into public.session_timetable_entries (id, workspace_id, service_id, practitioner_id, room_id, weekday, starts_local, duration_minutes,
+  capacity, valid_from, dst_policy) values
+  (pg_temp.u(716), pg_temp.u(101), pg_temp.u(301), pg_temp.u(517), pg_temp.u(417), 7, '02:30', 60, 12, '2031-03-30', 'earlier');
+do $clock$ begin
+  perform set_config('deskilo.clock', pg_temp.u(101) || '=' || extract(epoch from timestamptz '2031-03-30 01:10Z') || '|', true);
+  perform public.session_generate(pg_temp.u(716), '2031-04-10');
+end $clock$;
+select is((select to_char(starts_at at time zone 'UTC', 'DD.MM. HH24:MI') from public.sessions where entry_id = pg_temp.u(716) and recurrence_date = '2031-03-30'),
+          '30.03. 01:30', 'at ten past three the class of half past two, an hour that night has not, is still to come');
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags) values
+  (pg_temp.u(102), 'Studio far', 'FR', 'EUR', 'Pacific/Noumea', pg_temp.u(1), '{"services": true, "sessions": true}');
+insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery) values
+  (pg_temp.u(311), pg_temp.u(102), 'Yoga', 1500, 60, 'class', 12, 'on_site');
+insert into public.session_rooms (id, workspace_id, name, kind, capacity) values (pg_temp.u(431), pg_temp.u(102), 'R', 'studio', 12);
+insert into public.session_practitioners (id, workspace_id, display_name) values (pg_temp.u(531), pg_temp.u(102), 'T');
+insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values (pg_temp.u(102), pg_temp.u(531), pg_temp.u(311));
+insert into public.session_timetable_entries (id, workspace_id, service_id, practitioner_id, room_id, weekday, starts_local, duration_minutes,
+  capacity, valid_from) values
+  (pg_temp.u(721), pg_temp.u(102), pg_temp.u(311), pg_temp.u(531), pg_temp.u(431), 4, '07:30', 30, 12, '2031-03-13'),
+  (pg_temp.u(722), pg_temp.u(102), pg_temp.u(311), pg_temp.u(531), pg_temp.u(431), 4, '08:30', 30, 12, '2031-03-13');
+-- it is Thursday, five and then a quarter to eight in the morning there, and Wednesday still in Paris
+do $far$ begin
+  perform set_config('deskilo.clock', pg_temp.u(102) || '=' || extract(epoch from timestamptz '2031-03-12 18:00Z') || '|', true);
+  perform public.session_generate(e, '2031-03-20') from unnest(array[pg_temp.u(721), pg_temp.u(722)]) e;
+  perform set_config('deskilo.clock', pg_temp.u(102) || '=' || extract(epoch from timestamptz '2031-03-12 20:45Z') || '|', true);
+  update public.session_timetable_entries set retired_at = public.business_now(workspace_id) where workspace_id = pg_temp.u(102);
+end $far$;
+select is(pg_temp.begun(public.session_generate(pg_temp.u(721), '2031-03-20', 'cancel')::text), '721 2031-03-13 21:30 has_begun',
+          'there the class of half past seven has begun, on the day of the business');
+select is((select state from public.sessions where entry_id = pg_temp.u(721) and recurrence_date = '2031-03-13'), 'scheduled', 'and stays');
+select is(public.session_generate(pg_temp.u(722), '2031-03-20', 'cancel') ->> 'cancelled', '2', 'the class of half past eight is taken off');
 select * from finish();
 rollback;

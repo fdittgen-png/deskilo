@@ -8914,7 +8914,7 @@ routine public.session_cancel_core(p_workspace_id uuid, p_request_id uuid, p_boo
 routine public.session_cancel_for_business_v1(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid, p_compensation_minor bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bb727b86e6dd
 routine public.session_cancel_side(p_workspace_id uuid, p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:b54909c75d2b
 routine public.session_change_item_check(p_item jsonb, p_position integer) -> void | function | invoker | immutable | exec:service_role | body:a3bb6c69b6d3
-routine public.session_change_set_publish(p_workspace_id uuid, p_set_id uuid, p_expected_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:82565e4844c0
+routine public.session_change_set_publish(p_workspace_id uuid, p_set_id uuid, p_expected_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8d930c8b4f53
 routine public.session_change_set_save(p_workspace_id uuid, p_set_id uuid, p_expected_revision integer, p_title text, p_items jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4df34c769f36
 routine public.session_check_in_core(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid, p_via text) -> jsonb | function | definer | volatile | exec:service_role | body:5d8b38f2b863
 routine public.session_check_in_door_v1(p_workspace_id uuid, p_request_id uuid, p_badge_token text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ff3f72b855b7
@@ -9032,7 +9032,7 @@ routine public.session_fee_worth_missing(p_session_id uuid, p_currency text) -> 
 routine public.session_first_class_v1(p_workspace_id uuid, p_request_id uuid, p_class jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:851e82b664ba
 routine public.session_free_times_core(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_day date) -> TABLE(practitioner_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone, rank integer) | function | definer | stable | exec:service_role | body:a121e12b763f
 routine public.session_free_times_v1(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_day date) -> TABLE(practitioner_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:df2f6064f5d6
-routine public.session_generate(p_entry_id uuid, p_until date, p_booked text, p_by_hand date) -> jsonb | function | definer | volatile | exec:service_role | body:4d6de0f0be17
+routine public.session_generate(p_entry_id uuid, p_until date, p_booked text, p_by_hand date) -> jsonb | function | definer | volatile | exec:service_role | body:9b928adb8d7b
 routine public.session_generate_ahead() -> integer | function | definer | volatile | exec:service_role | body:c003bcc46511
 routine public.session_given_by(p_session_id uuid) -> TABLE(practitioner_id uuid, engagement_id uuid, role text, "position" integer) | function | definer | stable | exec:service_role | body:2e4bac2b1b1e
 routine public.session_horizon(p_workspace_id uuid) -> date | function | invoker | stable | exec:service_role | body:25a16d3cd043

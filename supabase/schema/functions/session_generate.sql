@@ -39,6 +39,7 @@ declare
   v_now timestamptz;
   v_begun jsonb := '[]'::jsonb;
   v_first boolean;
+  v_over timestamptz;
 begin
   perform public.session_timetable_lock((select t.workspace_id from public.session_timetable_entries t where t.id = p_entry_id));
   perform pg_advisory_xact_lock(hashtextextended('session_entry:' || p_entry_id::text, 0));
@@ -59,6 +60,15 @@ begin
   v_first := e.revision = 1 and not exists (select 1 from public.sessions t where t.entry_id = e.id);
   if e.course_series_id is not null then
     select cs.occurrences into v_cap from public.session_course_series cs where cs.id = e.course_series_id;
+  end if;
+  -- a new course whose first hour is over begins on its next date: its sessions are counted from the first it gives
+  if v_first and v_cap is not null and e.retired_at is null then
+    v_day := e.valid_from + ((e.weekday - extract(isodow from e.valid_from)::int + 7) % 7);
+    select i.instant into v_over from public.session_wall_instant(v_day, e.starts_local, v_zone, e.dst_policy) i;
+    if v_day = v_today and v_over <= v_now and (e.valid_until is null or e.valid_until >= v_day + 7) then
+      v_begun := v_begun || jsonb_build_object('session_id', null, 'date', v_day, 'starts_at', v_over, 'reason', 'hour_over');
+      update public.session_timetable_entries set valid_from = v_day + 7 where id = e.id returning * into e;
+    end if;
   end if;
 
   -- the sessions of a course are locked first and by their start, as booking the course locks them: neither waits for the other
@@ -86,7 +96,11 @@ begin
         v_count := v_count + 1;
       end if;
       exit when v_cap is not null and v_count > v_cap;
-      if v_day >= v_today then
+      -- a course gives one session a week of its own: none beside the one given before it came to this weekday
+      if v_day >= v_today and not (v_cap is not null and exists (select 1 from public.sessions t
+           where t.entry_id = e.id and t.occurrence_index = 0 and t.recurrence_date >= e.valid_from and t.recurrence_date <> v_day
+             and (t.recurrence_date - e.valid_from) / 7 = (v_day - e.valid_from) / 7 and t.starts_at <= v_now
+             and t.state not in ('cancelled', 'expired'))) then
         v_seen := v_seen || v_day;
         select * into x from public.session_timetable_exceptions t
          where t.entry_id = e.id and t.recurrence_date = v_day;
