@@ -482,6 +482,38 @@ gh workflow run web.yml --repo fdittgen-png/deskilo \
   --ref BRANCH -f ref=BRANCH -f deploy=false
 ```
 
+### A test that is red only on another day
+
+Two runs ask what will be red later. They look at different days, so one does not replace the other.
+
+| | The night | A batch |
+| --- | --- | --- |
+| Run | `CI · Quality report`, 04:30 UTC, on `master` | `Tools · Database preview` on a branch `lane/day-rN` with the batch's files, started by `day_batch.sh` |
+| The day its tests believe in | 14 days later, 23:20 UTC | 45 days later, 23:20 UTC |
+| Tests | The app's tests and the database tests; the database tests on today's date as well | The database tests |
+| When the answer comes | In the morning, for what is on `master` already | After 6 to 13 minutes. Nothing waits for it, so it can come after the merge |
+| Who sees a red | Whoever opens the run; it is written into the open issue about the night's reds | The Lead: `DAYS RED batch N on DAY (run ID)` and the failing tests stand in `walk_batch.log` on the development machine, and the script that waits for events passes the line on. The test is repaired in the batch that is open then |
+
+What to write down, so that the same red can be had again a week later:
+
+1. **The day.** The night says it in the summary of the run ("The tests of this run believed it was ..."). A batch says it in its line, and in the log of the step that runs the tests.
+2. **The commit.** `gh run view RUN_ID --json headSha,url`. The branch `lane/day-rN` is deleted after the run; its commit holds the same files as the batch's own.
+3. **The tests.** `python3 tool/factory/lane/red.py RUN_ID` prints each failing test with its message and the address of the job.
+
+The same day again, on any commit and at any later time:
+
+```sh
+git push origin COMMIT:refs/heads/lane/day-again
+gh workflow run db-preview.yml --repo fdittgen-png/deskilo \
+  --ref lane/day-again -f day="2027-02-14 23:20"
+# The app's tests too, as the night runs them:
+gh workflow run quality.yml --repo fdittgen-png/deskilo \
+  --ref lane/day-again -f day="2027-01-14 23:20"
+git push origin --delete lane/day-again   # when the run is over
+```
+
+The repair is in the test, never in the limit or the day: it takes its days from the day the business has (`workspace_today`), not from the calendar or from UTC. `db.py NUMBER --hours` tries one file at every hour of the next day, on six days after it, at the turn of the month, also in its first minutes, and in the nights the clock changes.
+
 ## Local preparation and maintenance
 
 Use the repository's pinned Flutter version and an isolated branch. On the shared development machine these commands, kept in [`tool/factory`](https://github.com/fdittgen-png/deskilo/tree/master/tool/factory), run from the branch's worktree:

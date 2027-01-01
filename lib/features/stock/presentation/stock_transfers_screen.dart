@@ -141,11 +141,19 @@ class _OnTheWay extends ConsumerWidget {
           RecordColumn(
             id: 'loaded',
             label: l10n.stockColLoaded,
+            kind: RecordColumnKind.date,
+            rank: 1,
             cell: (context, t) => Text(dates.format(stockDayOf(ref, t.loadedAt))),
             sortKey: (t) => t.loadedAt,
           ),
           RecordColumn(id: 'goods', label: l10n.stockColGoods, flex: 3, cell: (context, t) => _TransferLines(transfer: t)),
-          RecordColumn(id: 'state', label: l10n.stockColState, cell: (context, t) => _TransferState(transfer: t)),
+          RecordColumn(
+            id: 'state',
+            label: l10n.stockColState,
+            kind: RecordColumnKind.state,
+            rank: 0,
+            cell: (context, t) => Align(alignment: AlignmentDirectional.centerStart, child: _transferStateChip(context, t)),
+          ),
           if (mayManage)
             RecordColumn(id: 'receive', label: l10n.stockTransferReceive, cell: (context, t) => _ReceiveButton(transfer: t, onReceive: () => receive(t))),
         ],
@@ -196,22 +204,11 @@ class _TransferLines extends StatelessWidget {
 }
 
 /// Part of the load arrived: something to finish; the rest is on its way.
-class _TransferState extends StatelessWidget {
-  const _TransferState({required this.transfer});
-
-  final StockTransfer transfer;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final partly = transfer.partlyReceived;
-    return StatusChip(
-      key: ValueKey('stock-transfer-status-${transfer.id}'),
-      label: partly ? l10n.stockTransferStatusPartly : l10n.stockTransfersOnTheWay,
-      tone: partly ? StatusTone.warn : StatusTone.info,
-    );
-  }
-}
+StatusChip _transferStateChip(BuildContext context, StockTransfer transfer) => StatusChip(
+  key: ValueKey('stock-transfer-status-${transfer.id}'),
+  label: transfer.partlyReceived ? context.l10n.stockTransferStatusPartly : context.l10n.stockTransfersOnTheWay,
+  tone: transfer.partlyReceived ? StatusTone.warn : StatusTone.info,
+);
 
 class _ReceiveButton extends StatelessWidget {
   const _ReceiveButton({required this.transfer, required this.onReceive});
@@ -250,7 +247,7 @@ class _TransferCard extends StatelessWidget {
               Expanded(
                 child: Text(route, key: ValueKey('stock-transfer-${transfer.id}'), style: Theme.of(context).textTheme.titleSmall),
               ),
-              _TransferState(transfer: transfer),
+              _transferStateChip(context, transfer),
             ],
           ),
           Text(l10n.stockTransferLoadedOn(day), style: Theme.of(context).textTheme.bodySmall),

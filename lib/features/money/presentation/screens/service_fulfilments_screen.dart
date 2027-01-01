@@ -218,6 +218,8 @@ class _EngagementsTable extends StatelessWidget {
       RecordColumn(
         id: 'quantity',
         label: l10n.standaloneInvoiceLineQuantity,
+        kind: RecordColumnKind.number,
+        rank: 1,
         flex: 2,
         staysBeside: false,
         cell: (context, e) => Text(engagementQuantity(context, e.scope)),
@@ -225,6 +227,7 @@ class _EngagementsTable extends StatelessWidget {
       RecordColumn(
         id: 'customer',
         label: l10n.invoicingColCustomer,
+        rank: 0,
         flex: 3,
         staysBeside: false,
         sortKey: _customer,
@@ -233,6 +236,7 @@ class _EngagementsTable extends StatelessWidget {
       RecordColumn(
         id: 'source',
         label: l10n.taxRefSource,
+        rank: 4,
         flex: 3,
         staysBeside: false,
         shownFrom: WindowClass.expanded,
@@ -241,6 +245,8 @@ class _EngagementsTable extends StatelessWidget {
       RecordColumn(
         id: 'state',
         label: l10n.invoicingColStatus,
+        kind: RecordColumnKind.state,
+        rank: 0,
         flex: 2,
         sortKey: (e) => e.state.index,
         cell: (_, e) => Align(
@@ -251,6 +257,8 @@ class _EngagementsTable extends StatelessWidget {
       RecordColumn(
         id: 'last-step',
         label: l10n.engagementLastStep,
+        kind: RecordColumnKind.date,
+        rank: 2,
         flex: 2,
         staysBeside: false,
         shownFrom: WindowClass.expanded,
@@ -263,6 +271,7 @@ class _EngagementsTable extends StatelessWidget {
       RecordColumn(
         id: 'invoiced',
         label: l10n.engagementBilledOn,
+        rank: 3,
         flex: 3,
         staysBeside: false,
         shownFrom: WindowClass.expanded,

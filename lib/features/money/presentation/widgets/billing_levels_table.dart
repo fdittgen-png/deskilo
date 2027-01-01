@@ -10,7 +10,6 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/records_in_section.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/subscription_levels.dart';
 
@@ -36,38 +35,35 @@ class BillingLevelsTable extends StatelessWidget {
     final format = appFormatOf(context);
     String kind(LevelRow r) => r.suggested ? l10n.billingLevelSuggested : l10n.billingLevelOwn;
     String offered(LevelRow r) => r.offered ? l10n.billingLevelOffered : l10n.billingLevelNotOffered;
-    return RecordsInSection(
-      rows: rows.length,
-      table: RecordsTable<LevelRow>(
-        tableId: 'billing-levels',
-        rows: rows,
-        keyOf: (r) => '${r.pct}',
-        searchText: (r) => '${r.pct} ${kind(r)} ${offered(r)}',
-        onOpen: onOpen,
-        empty: const SizedBox.shrink(),
-        initialQuery: const RecordsQuery(sortColumn: 'level'),
-        cardBuilder: (context, r) => ListTile(
-          key: ValueKey('billing-level-${r.pct}'),
-          contentPadding: EdgeInsets.zero,
-          title: Text(format.ratePercent(r.pct)),
-          subtitle: Text('${kind(r)} · ${offered(r)}'),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => onOpen(r),
-        ),
-        columns: [
-          RecordColumn(
-            id: 'level',
-            label: l10n.billingLevels,
-            flex: 2,
-            hideable: false,
-            numeric: true,
-            sortKey: (r) => r.pct,
-            cell: (_, r) => Text(format.ratePercent(r.pct), key: ValueKey('billing-level-${r.pct}')),
-          ),
-          RecordColumn(id: 'kind', label: l10n.billingLevelKind, flex: 3, cell: (_, r) => Text(kind(r))),
-          RecordColumn(id: 'offered', label: l10n.billingLevelOffered, flex: 3, cell: (_, r) => Text(offered(r))),
-        ],
+    return RecordsTable<LevelRow>(
+      tableId: 'billing-levels',
+      rows: rows,
+      keyOf: (r) => '${r.pct}',
+      searchText: (r) => '${r.pct} ${kind(r)} ${offered(r)}',
+      onOpen: onOpen,
+      empty: const SizedBox.shrink(),
+      initialQuery: const RecordsQuery(sortColumn: 'level'),
+      cardBuilder: (context, r) => ListTile(
+        key: ValueKey('billing-level-${r.pct}'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(format.ratePercent(r.pct)),
+        subtitle: Text('${kind(r)} · ${offered(r)}'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => onOpen(r),
       ),
+      columns: [
+        RecordColumn(
+          id: 'level',
+          label: l10n.billingLevels,
+          kind: RecordColumnKind.number,
+          flex: 2,
+          hideable: false,
+          sortKey: (r) => r.pct,
+          cell: (_, r) => Text(format.ratePercent(r.pct), key: ValueKey('billing-level-${r.pct}')),
+        ),
+        RecordColumn(id: 'kind', label: l10n.billingLevelKind, rank: 1, flex: 3, cell: (_, r) => Text(kind(r))),
+        RecordColumn(id: 'offered', label: l10n.billingLevelOffered, rank: 2, flex: 3, cell: (_, r) => Text(offered(r))),
+      ],
     );
   }
 }

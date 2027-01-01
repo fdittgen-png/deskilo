@@ -8760,6 +8760,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get billStateWithdrawnShort => 'Withdrawn';
+
+  @override
   String billSubscription(String pct) {
     return 'Subscription $pct';
   }
@@ -32311,7 +32314,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceHoldTitle => 'Why hold the reminders?';
 
   @override
+  String invoiceIntegrityAllBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All $count invoices were issued before integrity checks',
+      one: '1 invoice, issued before integrity checks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String invoiceIntegrityAllVerified(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Integrity verified: all $count invoices',
+      one: 'Integrity verified: 1 invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoiceIntegrityAltered => 'Altered since issue';
+
+  @override
+  String get invoiceIntegrityCheckRest => 'Check the rest';
+
+  @override
+  String get invoiceIntegrityChecking =>
+      'Checking the integrity of the invoices…';
+
+  @override
+  String invoiceIntegrityOfAll(int verified, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Integrity verified: $verified of $count invoices',
+      one: 'Integrity verified: $verified of 1 invoice',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get invoiceIntegrityUnverifiable => 'Issued before integrity checks';
@@ -34108,6 +34151,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoicingSourceTransmissions => 'E-invoice transmissions';
+
+  @override
+  String invoicingStateOpenOf(String amount) {
+    return '$amount open';
+  }
+
+  @override
+  String get invoicingStateSettled => 'Settled';
+
+  @override
+  String invoicingStateSettledOf(String paid, String credited) {
+    return '$paid paid, $credited credited';
+  }
 
   @override
   String get invoicingStatusAwaitingCustomer =>
@@ -55848,7 +55904,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$shown of $count shown',
       one: '$shown of 1 shown',
     );
-    return '$_temp0 · filter: $filter ·';
+    return '$_temp0 · filter: $filter';
   }
 
   @override

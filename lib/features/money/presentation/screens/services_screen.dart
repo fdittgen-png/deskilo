@@ -130,63 +130,50 @@ class ServicesScreen extends ConsumerWidget {
           ),
         // #3614 — a records table from a medium window; a service opens
         // in a side panel beside it.
-        // The notices above it take at most a third of the page, scrolled within it, so the table keeps the rest of the
-        // height.
-        AsyncData(value: final services) => LayoutBuilder(builder: (context, page) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: page.maxHeight / 3),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _PublicPageNotice(services: services),
-                    for (final s in services)
-                      _UnmetRoomKind(s, named: true, onChoose: () => _editSheet(context, ref, service: s)),
-                  ],
-                ),
-              ),
+        // The notices stand above its rows and scroll away with them.
+        AsyncData(value: final services) => RecordsTable<ServiceItem>(
+          tableId: 'services',
+          above: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _PublicPageNotice(services: services),
+              for (final s in services)
+                _UnmetRoomKind(s, named: true, onChoose: () => _editSheet(context, ref, service: s)),
+            ],
+          ),
+          rows: services,
+          keyOf: (s) => s.id,
+          searchText: (s) => '${s.name} ${s.category}',
+          onOpen: (s) => _editSheet(context, ref, service: s),
+          empty: Center(child: Text(l10n.servicesEmpty)),
+          initialQuery: const RecordsQuery(sortColumn: 'name'),
+          chips: [
+            RecordChip(
+              id: 'active',
+              label: l10n.servicesActive,
+              keeps: (s) => s.active,
             ),
-            Expanded(
-              child: RecordsTable<ServiceItem>(
-              tableId: 'services',
-              rows: services,
-              keyOf: (s) => s.id,
-              searchText: (s) => '${s.name} ${s.category}',
-              onOpen: (s) => _editSheet(context, ref, service: s),
-              empty: Center(child: Text(l10n.servicesEmpty)),
-              initialQuery: const RecordsQuery(sortColumn: 'name'),
-              chips: [
-                RecordChip(
-                  id: 'active',
-                  label: l10n.servicesActive,
-                  keeps: (s) => s.active,
-                ),
-                RecordChip(
-                  id: 'inactive',
-                  label: l10n.servicesInactive,
-                  keeps: (s) => !s.active,
-                ),
-              ],
-              columns: _columns(
-                context,
-                look,
-                beyondPage,
-              ),
-              cardBuilder: (context, s) => _ServiceTile(
-                key: ValueKey('services-tile-${s.id}'),
-                service: s,
-                chargesVat: chargesVat,
-                vatRates: vatRates,
-                currency: currency,
-                inactiveColor: inactiveColor,
-                beyondPublicPage: beyondPage.contains(s.id),
-              ),
-              ),
+            RecordChip(
+              id: 'inactive',
+              label: l10n.servicesInactive,
+              keeps: (s) => !s.active,
             ),
           ],
-        )),
+          columns: _columns(
+            context,
+            look,
+            beyondPage,
+          ),
+          cardBuilder: (context, s) => _ServiceTile(
+            key: ValueKey('services-tile-${s.id}'),
+            service: s,
+            chargesVat: chargesVat,
+            vatRates: vatRates,
+            currency: currency,
+            inactiveColor: inactiveColor,
+            beyondPublicPage: beyondPage.contains(s.id),
+          ),
+        ),
         AsyncError(:final error) => ReadFailureBanner(
             error: error,
             onRetry: () => ref.invalidate(allServicesProvider),
@@ -221,6 +208,7 @@ class ServicesScreen extends ConsumerWidget {
       RecordColumn(
         id: 'category',
         label: l10n.servicesCategory,
+        rank: 2,
         flex: 2,
         sortKey: (s) => s.category,
         cell: (_, s) => muted(
@@ -231,13 +219,15 @@ class ServicesScreen extends ConsumerWidget {
       RecordColumn(
         id: 'unit',
         label: l10n.scheduleUnitLabel,
+        rank: 3,
         flex: 2,
         cell: (_, s) => muted(s, _unitOf(l10n, s)),
       ),
       RecordColumn(
         id: 'price',
         label: l10n.servicesPrice,
-        numeric: true,
+        kind: RecordColumnKind.number,
+        rank: 0,
         flex: 2,
         sortKey: (s) => s.priceCents,
         cell: (_, s) => muted(s, ItemPrice.cell(l10n, s.priceCents, look.currency.formatMinor, sold: ItemOffer.isSold(s))),
@@ -245,6 +235,7 @@ class ServicesScreen extends ConsumerWidget {
       RecordColumn(
         id: 'vat',
         label: l10n.vatTitle,
+        rank: 5,
         flex: 2,
         cell: (context, s) {
           final rate = vatRateSuffix(
@@ -261,6 +252,7 @@ class ServicesScreen extends ConsumerWidget {
       RecordColumn(
         id: 'public',
         label: l10n.setupStepTitlePublicPage,
+        rank: 4,
         flex: 2,
         cell: (_, s) => !s.active || !s.isPublic
             ? const SizedBox.shrink()
@@ -275,6 +267,8 @@ class ServicesScreen extends ConsumerWidget {
       RecordColumn(
         id: 'active',
         label: l10n.servicesActive,
+        kind: RecordColumnKind.state,
+        rank: 1,
         flex: 2,
         sortKey: (s) => s.active ? 0 : 1,
         cell: (_, s) => s.active

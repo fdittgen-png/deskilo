@@ -4472,6 +4472,7 @@
   "billStateSupplierOwes": "le fournisseur doit {amount}",
   "billStateWithdrawn": "Retirée : remplacée par une facture",
   "billStateWithdrawnFor": "Retirée : remplacée par la facture {reference}",
+  "billStateWithdrawnShort": "Retirée",
   "billSubscription": "Abonnement {pct}",
   "billSubscriptionMonth": "Abonnement {month} {pct}",
   "@billSubscriptionMonth": {
@@ -16037,10 +16038,15 @@
   "@invoiceHoldTitle": {
     "description": "#1913 dunning holds: invoiceHoldTitle"
   },
+  "invoiceIntegrityAllBefore": "{count, plural, one{{count} facture, émise avant les contrôles d’intégrité} other{Les {count} factures ont été émises avant les contrôles d’intégrité}}",
+  "invoiceIntegrityAllVerified": "{count, plural, one{Intégrité vérifiée : {count} facture} other{Intégrité vérifiée : les {count} factures}}",
   "invoiceIntegrityAltered": "Modifiée depuis l'émission",
   "@invoiceIntegrityAltered": {
     "description": "#955/#956 audit follow-ups: invoiceIntegrityAltered"
   },
+  "invoiceIntegrityCheckRest": "Vérifier les autres",
+  "invoiceIntegrityChecking": "Vérification de l’intégrité des factures…",
+  "invoiceIntegrityOfAll": "{count, plural, one{Intégrité vérifiée : {verified} sur {count} facture} other{Intégrité vérifiée : {verified} sur {count} factures}}",
   "invoiceIntegrityUnverifiable": "Émise avant les contrôles d'intégrité",
   "@invoiceIntegrityUnverifiable": {
     "description": "#955/#956 audit follow-ups: invoiceIntegrityUnverifiable"
@@ -17385,6 +17391,9 @@
   "@invoicingSourceTransmissions": {
     "description": "#3587 a source name: the e-invoice transmission statuses"
   },
+  "invoicingStateOpenOf": "{amount} restant",
+  "invoicingStateSettled": "Soldée",
+  "invoicingStateSettledOf": "{paid} payés, {credited} crédités",
   "invoicingStatusAwaitingCustomer": "En attente de la confirmation du client",
   "@invoicingStatusAwaitingCustomer": {
     "description": "#3587 status"
@@ -27116,7 +27125,7 @@
   "recordsSelected": "{count, plural, one{{count} sélectionné} other{{count} sélectionnés}}",
   "recordsShowAll": "Tout afficher",
   "recordsShown": "{count, plural, one{{count} affiché} other{{count} affichés}}",
-  "recordsShownFiltered": "{count, plural, one{{shown} sur {count} affiché} other{{shown} sur {count} affichés}} · filtre : {filter} ·",
+  "recordsShownFiltered": "{count, plural, one{{shown} sur {count} affiché} other{{shown} sur {count} affichés}} · filtre : {filter}",
   "recordsSortBy": "Trier par {column}",
   "recordsTotalOfSelection": "Total de la sélection",
   "recordsTotalOfShown": "Total des lignes affichées",
