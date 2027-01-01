@@ -6,11 +6,22 @@
 import 'dart:convert';
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/demo_credited_goods.dart';
 import 'package:deskilo/core/demo/data/demo_goods_cost.dart';
+import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
+import 'package:deskilo/core/demo/data/demo_stock_ids.dart';
+import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
+import 'package:deskilo/core/demo/data/demo_stock_receiving_commands.dart';
 import 'package:deskilo/core/demo/data/item_kpi_repository.dart';
+import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
+import 'package:deskilo/core/demo/data/supplier_repository.dart';
+import 'package:deskilo/features/money/application/purchase_bill_match.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
+import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
+import 'package:deskilo/features/stock/domain/stock_receiving.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show SupplierDraft;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -20,11 +31,11 @@ const _supplier = 'sup-1';
 
 /// A line of books: [quantity] of them, or an amount off their price where it is 0. The VAT can be deducted unless
 /// [deducted] is false.
-PurchaseLine _books(num quantity, int net, int vat, {int no = 1, bool deducted = true, String item = 'book'}) => PurchaseLine(
+PurchaseLine _books(num quantity, int net, int vat, {int no = 1, bool deducted = true, String item = 'book', String unit = 'piece'}) => PurchaseLine(
   lineNo: no,
   description: item,
   serviceId: item,
-  unit: 'piece',
+  unit: unit,
   quantity: quantity.toDouble(),
   grossCents: net + vat,
   netCents: net,
@@ -248,5 +259,56 @@ void main() {
       await takeBack('note');
       expect(await bought(), 6500);
     });
+  });
+
+  test('from the order to the page: five bags came at 12.00, two were sold, and 5.00 are credited', () async {
+    final today = DateTime(2026, 11, 23);
+    final suppliers = FakeSupplierRepository();
+    final supplier = await suppliers.save(_ws, const SupplierDraft(name: 'Alpha'));
+    final repo = FakePurchaseRepository();
+    final orders = FakePurchaseOrderRepository(suppliers: () => suppliers.suppliers, services: () => const [], now: () => today)
+      ..orderBills = repo.orderBills;
+    final draft = await orders.save(
+      _ws,
+      'order',
+      PurchaseOrderDraft(
+        supplierId: supplier,
+        lines: const [PurchaseOrderLineDraft(serviceId: 'demo-item-beans', description: 'Beans', quantity: 5, unitPriceCents: 1200, vatRatePercent: 5.5)],
+      ),
+    );
+    final order = await orders.markSent(_ws, draft.id, draft.revision, 'sent');
+    final config = DemoStockConfigCommands(_ws);
+    final ledger = DemoStockLedger(_ws, config);
+    final receiving = DemoStockReceivingCommands(_ws, orders, config, ledger);
+    await receiving.recordAndPutAway(
+      _ws,
+      DeliveryDraft(orderId: order.id, orderRevision: order.revision, receivedOn: '2026-11-23', lines: const [(lineNo: 1, quantity: '5')]),
+      const [PutAwayAllocation(lineNo: 1, quantity: '5', locationId: DemoStockPlace.main, lotCode: 'CR-1', cost: OrderPriceCost())],
+      'delivery',
+    );
+    final lot = receiving.atOrderPrice.single.lotId;
+    await ledger.post(
+      DemoStockPost(
+        item: ledger.itemOf('demo-item-beans')!,
+        quantity: ExactQuantity.parse('2'),
+        from: DemoStockPlace.main,
+        to: DemoStockPlace.supplier,
+        reason: 'consume',
+        lotId: lot,
+        lotCode: 'CR-1',
+      ),
+    );
+    repo
+      ..creditedGoodsOf = ((id) => demoCreditedGoods(id, receiving: receiving, ledger: ledger, orders: orders, purchases: repo, deductsVat: true))
+      ..addApprovedBill(_doc('bill', [_books(5, 6000, 330, item: 'demo-item-beans', unit: 'kg')]), supplier)
+      ..add(_doc('note', [_books(0, 500, 28, item: 'demo-item-beans', unit: 'kg')], bill: 'bill'));
+    orders.billOrders['bill'] = order.id;
+    expect((await repo.fetchDetail(_ws, 'note')).creditedGoods, isNull, reason: 'a draft changed nothing yet');
+    await repo.applyCreditNote(_ws, 'note', 1, 'apply');
+    expect((await repo.fetchDetail(_ws, 'note')).creditedGoods, (onHandMinor: 300, goneMinor: 200, aboveOrderCents: 0));
+    final compared = (await readBillMatch(orders, workspaceId: _ws, billId: 'bill', currency: 'EUR')).comparison.lines.single;
+    expect((compared.proposed.text, compared.priceDifferenceCents), ('5', -500), reason: 'five bags charged, 5.00 below the order');
+    await repo.takeBackCreditNote(_ws, 'note', 1, reason: 'Wrong', requestId: 'back');
+    expect((await repo.fetchDetail(_ws, 'note')).creditedGoods, isNull);
   });
 }
