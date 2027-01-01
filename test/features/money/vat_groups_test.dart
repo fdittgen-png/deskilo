@@ -98,7 +98,7 @@ void main() {
         {'percent': 0, 'category': 'E', 'gross_cents': 500, 'net_cents': 500, 'vat_cents': 0},
         {'percent': 0, 'category': 'Z', 'gross_cents': 1000, 'net_cents': 1000, 'vat_cents': 0},
       ],
-    });
+    }, clock: (at) => at);
     expect(invoice.lines.map((l) => l.vatCategory), ['S', 'Z', 'E']);
     expect(invoice.vatBreakdown(zeroCategory: 'O').map((t) => t.category), ['S', 'E', 'Z']);
     const seller = InvoiceParty(name: 'W', country: 'FR', legalId: '123456789', vatId: 'FR12123456789', vatRegime: 'vat_registered', street: '1 rue', city: 'Pézenas', postalCode: '34120');

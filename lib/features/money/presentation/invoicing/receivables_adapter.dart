@@ -122,7 +122,8 @@ class ReceivablesReader {
       creditsInvoice: invoice.creditOfInvoiceId != null,
       openMinor: owed.abs(),
       issuedOn: dayOf(invoice.issuedAt),
-      dueOn: dayOf(journey.dueOn),
+      // a calendar day already: no clock may move it
+      dueOn: DateTime(journey.dueOn.year, journey.dueOn.month, journey.dueOn.day),
       dueDateSet: invoice.dueOn != null,
       stage: stage,
       paymentDeclared: declared,
