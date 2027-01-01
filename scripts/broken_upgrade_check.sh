@@ -9,9 +9,9 @@
 #
 #   the server     the migrations up to BASELINE, two businesses (supabase/restore/seed.sql) and some years of bookings.
 #   a backup       scripts/backup.py out, as docs/guides/OPERATIONS.md says. Then people work on: a booking and a payment.
-#   the upgrade    every later migration is broken once in its last statement, and at BREAK_AT the connection is cut as well.
-#                  After each break every row and every definition of the database has to be what it was before. At BREAK_AT
-#                  the upgrade stops, the version is the one before, the books agree, and somebody books a seat.
+#   the upgrade    every migration up to BREAK_AT and the NEWEST ones are broken once in their last statement, and at BREAK_AT
+#                  the connection is cut as well. After each break every row and every definition of the database has to be
+#                  what it was before. At BREAK_AT the upgrade stops, the version is the one before, the books agree, and somebody books a seat.
 #
 # From there three ways lead on, and each has to end in the newest version with the same definitions as an upgrade that was
 # never broken, with books that agree and every record in its own business:
@@ -41,6 +41,8 @@ TEMPLATE="${TEMPLATE:-deskilo_lifecycle_empty}"
 BASELINE="${BASELINE:-1560}"
 # A migration that rewrites rows, so that half of it would be seen.
 BREAK_AT="${BREAK_AT:-1572}"
+# So many of the newest migrations are broken too. Those between were the newest on an earlier night.
+NEWEST="${NEWEST:-12}"
 BOOKINGS="${BOOKINGS:-100000}"
 P=deskilo_broken
 SERVER=${P}_server STRAIGHT=${P}_straight FIRST=${P}_first OLD=${P}_old LATE=${P}_late
@@ -132,9 +134,9 @@ whole() { definitions "$1" "$WORK/$2.defs"; rows "$1" "$WORK/$2.rows"; cat "$WOR
 # same A B WORDS: both prints are the same text, or the difference is the report.
 same() { diff "$WORK/$1" "$WORK/$2" > "$OUT/$2.diff" || { cut -c1-300 "$OUT/$2.diff" | head -30; fail "$3"; }; }
 
-# Every record that a backup carries, one per line: its table, its id, and a digest of what stands in it without the moment it
-# was written. A table without a business is a list the migrations write themselves, each time under new ids: there the
-# content alone counts. What belongs to the installation (scripts/recovery/authority.py) is another one in each by right.
+# Every record that a backup carries, one per line: its table, its id, and a digest of what stands in it without the system
+# columns. A table without a business is mostly a list the migrations write themselves, each time under new ids and at another
+# moment: there the rest counts, as in scripts/upgrade_equivalence.sql. What belongs to the installation (scripts/recovery/authority.py) is another one in each by right.
 records() {
   { printf "create temp table stays (name text);\n"
     PYTHONPATH="$HERE/recovery" python3 -B -c "from authority import EXCLUDED
@@ -142,9 +144,9 @@ for name in EXCLUDED: print(f\"insert into stays values ('{name.replace('_', chr
     cat <<'SQL'
 select format('select %L || '' '' || %s || '' '' || md5((to_jsonb(r) - %L::text[])::text) from public.%I r',
               c.relname, case when o.owned then 'r.id' else '''-''' end,
-              array(select a.attname from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped
-                       and (a.attname in ('created_at', 'updated_at', 'modified_at', 'system_created_at', 'system_modified_at')
-                            or not o.owned and a.attname = 'id')), c.relname)
+              public.system_column_names() || array(
+                select a.attname::text from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped and not o.owned
+                   and a.atttypid in ('uuid'::regtype, 'timestamptz'::regtype, 'timestamp'::regtype)), c.relname)
   from pg_class c
  cross join lateral (select count(*) = 2 as owned from pg_attribute a
                       where a.attrelid = c.oid and a.attname in ('id', 'workspace_id') and not a.attisdropped) o
@@ -296,19 +298,22 @@ ends() {
 }
 
 echo "--- go on: the same migration again, then the next ones"
-# The rest breaks once too, so that every migration of the upgrade was tried.
-for f in $(files "$((10#$(version_of "$stop") - 1))" "$latest"); do
+v="$(version_of "$stop")"
+rest="$(files "$v" "$latest" | tail -n "$NEWEST")"
+# The migration that stopped, and those up to the newest ones.
+upto="$latest"; [ -z "$rest" ] || upto="$(files 0 "$(($(version_of "$(head -1 <<< "$rest")") - 1))" | tail -1)"
+run_files "$SERVER" "$((v - 1))" "$([ "$upto" = "$latest" ] && echo "$latest" || version_of "$upto")" on
+whole "$SERVER" before
+for f in $rest; do
   v="$(version_of "$f")"
-  if [ "$f" != "$stop" ]; then
-    broken "$SERVER" "$f"; whole "$SERVER" after
-    same before after "something of $(basename "$f") stayed when it broke"
-    tried=$((tried + 1))
-  fi
+  broken "$SERVER" "$f"; whole "$SERVER" after
+  same before after "something of $(basename "$f") stayed when it broke"
+  tried=$((tried + 1))
   run_files "$SERVER" "$((v - 1))" "$v" step
   whole "$SERVER" before
 done
 ends "$SERVER" "gone on" on
-say "all $tried migrations of the upgrade were broken once; version $latest, the same $(grep -c '' "$WORK/on.defs") definitions, nothing lost"
+say "$tried of the $(files "$((10#$BASELINE))" "$latest" | grep -c '') migrations of the upgrade were broken once; version $latest, the same $(grep -c '' "$WORK/on.defs") definitions, nothing lost"
 
 echo "--- lost, and only the old backup is there"
 last=$SECONDS
