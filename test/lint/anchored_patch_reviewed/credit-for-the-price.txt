@@ -1,0 +1,5 @@
+# Restates kpi_item_margins from its snapshot (supabase/schema/functions, pg_get_functiondef of the schema replayed up to 1569),
+# which carries the patches of 1429, 1542 and 1554. The new body differs from it only where the cost of a line of a bill is
+# read: less its share of what was credited of its price (3 lines). pgTAP 1570_credit_for_the_price reads the report before
+# and after such a credit, and after the note was taken back; 355_item_margin_kpis and 919_composed_items_proofs run the rest.
+kpi_item_margins@1570

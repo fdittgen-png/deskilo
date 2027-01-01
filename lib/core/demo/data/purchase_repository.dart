@@ -449,7 +449,9 @@ class FakePurchaseRepository extends DemoPurchaseBook
   List<MatchBill> orderBills(Map<String, String> billOrders, String orderId) => [
     for (final d in held)
       if (billOrders[d.summary.id] == orderId)
-        _matchBill(d, priceCredits: [for (final n in demoNotesOf(this, d.summary.id)) ...n.lines.where((l) => l.priceOnly)]),
+        _matchBill(d, priceCredits: [
+          for (final n in demoNotesOf(this, d.summary.id)) ...n.lines.where((l) => l.priceOnly),
+        ]),
   ];
 
   static MatchBill _matchBill(PurchaseDetail d, {List<PurchaseLine> priceCredits = const []}) => MatchBill(

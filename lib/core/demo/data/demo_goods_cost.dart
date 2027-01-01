@@ -69,7 +69,9 @@ class DemoGoodsCost {
   /// [onHand] being the part of some goods still there, and how much of it only took back what the bill charged above the
   /// order. Null for a note that corrects no price of an item.
   CreditedGoods? creditedGoodsOf(String noteId, double Function(DemoOrderGoods goods) onHand) {
-    final note = documents.where((d) => d.summary.id == noteId && d.summary.kind == PurchaseKind.creditNote).firstOrNull;
+    final note = documents
+        .where((d) => d.summary.id == noteId && d.summary.kind == PurchaseKind.creditNote)
+        .firstOrNull;
     final items = {for (final l in note?.lines ?? const <PurchaseLine>[]) if (l.priceOnly) ?l.serviceId};
     if (note == null || items.isEmpty) return null;
     var (here, all, above) = (0.0, 0.0, 0.0);
@@ -90,7 +92,8 @@ class DemoGoodsCost {
   }
 
   /// The goods of the item and the order of [g], the earliest first.
-  Iterable<DemoOrderGoods> _alike(DemoOrderGoods g) => goods.where((o) => o.orderId == g.orderId && o.itemId == g.itemId);
+  Iterable<DemoOrderGoods> _alike(DemoOrderGoods g) =>
+      goods.where((o) => o.orderId == g.orderId && o.itemId == g.itemId);
 
   /// The credits of the price of the goods of [g].
   List<DemoPriceCredit> _credits(DemoOrderGoods g) => demoPriceCredits(
@@ -169,7 +172,8 @@ class DemoGoodsCost {
 
   /// The bills of the order of [g] that were not credited in full.
   Iterable<PurchaseDetail> _billsOf(DemoOrderGoods g) =>
-      documents.where((d) => d.summary.kind == PurchaseKind.bill && orderOf[d.summary.id] == g.orderId && !_creditedInFull(d));
+      documents.where((d) =>
+          d.summary.kind == PurchaseKind.bill && orderOf[d.summary.id] == g.orderId && !_creditedInFull(d));
 
   /// The lines of the bills of the order of [g] that say something about its item.
   Iterable<PurchaseLine> _papers(DemoOrderGoods g) => [

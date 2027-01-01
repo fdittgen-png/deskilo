@@ -17,7 +17,7 @@ AS $function$
      where l.order_id = p_order_id and l.service_id = p_item_id
      group by h.currency, h.workspace_id, s.id, s.inventory_unit
   ), papers as (
-    select d.id, d.kind = 'bill' as bill, coalesce(d.decided_at, d.created_datetime) as decided, x.price_only,
+    select d.id, d.kind = 'bill' as bill, coalesce(d.decided_at, coalesce(d.happened_at, d.created_datetime)) as decided, x.price_only,
            case when o.net then coalesce(x.net_cents, x.gross_cents - coalesce(x.tax_cents, 0))
                 else x.gross_cents - coalesce(x.recoverable_tax_cents, 0) end as amount,
            x.quantity * f.num / f.den as pieces

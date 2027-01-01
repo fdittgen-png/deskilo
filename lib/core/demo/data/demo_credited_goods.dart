@@ -25,7 +25,10 @@ Future<CreditedGoods?> demoCreditedGoods(
   final came = {for (final m in ledger.movements) m.id: m.quantity.micro};
   double part(DemoOrderGoods of) {
     final all = sum([for (final g in goods) if (g.itemId == of.itemId && g.lotId == of.lotId) ?came[g.movementId]]);
-    final here = sum([for (final r in there[of.itemId]!) if (of.lotId == null || r.lotId == of.lotId) r.quantity.micro]);
+    final here = sum([
+      for (final r in there[of.itemId]!)
+        if (of.lotId == null || r.lotId == of.lotId) r.quantity.micro,
+    ]);
     if (all <= BigInt.zero || here <= BigInt.zero) return 0;
     return here >= all ? 1 : here / all;
   }

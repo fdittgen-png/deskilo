@@ -265,56 +265,82 @@ class CreditableLine {
 /// and lower what is left. [unitStep] leads from the unit of the order to that of the bill.
 List<CreditableLine> creditableLinesOf(PurchaseDetail bill, {BillComparison? match, UnitStep? unitStep}) {
   final applied = _Pool([for (final n in bill.creditNotes) if (n.applied) ...n.lines]);
-  final drafted = _Pool([for (final n in bill.creditNotes) if (!n.applied && !n.withdrawn) ...n.lines]);
   final repriced = _Prices([for (final n in bill.creditNotes) if (n.applied) ...n.prices]);
-  final toReprice = _Prices([for (final n in bill.creditNotes) if (!n.applied && !n.withdrawn) ...n.prices]);
-  final beyond = {for (final c in match?.lines ?? const <LineComparison>[]) c.line.lineNo: _max0(c.unmatched - c.line.stillComesAgain)};
-  // a cent for each line of the bill is how its amounts were rounded, and no price
-  final above = {
-    for (final c in match?.lines ?? const <LineComparison>[])
-      if (beyond[c.line.lineNo]!.isZero && c.priceDifferenceCents > c.proposedParts) c.line.lineNo: c.priceDifferenceCents,
-  };
-  final out = <CreditableLine>[];
-  for (final l in bill.lines) {
-    final charged = _exact(l.quantity);
-    final gone = applied.take(l, charged);
-    final left = _max0(charged - gone.quantity);
-    final offPrice = repriced.take(l, l.grossCents - gone.cents).grossCents;
-    final leftCents = (l.grossCents - gone.cents - offPrice).clamp(0, l.grossCents);
-    final net = l.taxCents == null ? l.grossCents : l.grossCents - l.taxCents!;
-    final leftNet = _share(net, BigInt.from(leftCents), BigInt.from(l.grossCents));
-    var startNet = 0;
-    final order = match?.lines.where((c) => _sameGoods(c, l)).firstOrNull?.line;
-    var start = ExactQuantity.zero;
-    if (order != null) {
-      final same = order.unit.isEmpty || l.unit.isEmpty || order.unit == l.unit;
-      final step = same ? (num: 1, den: 1) : unitStep?.call(order.unit, l.unit);
-      final rest = beyond[order.lineNo]!;
-      final wanted = step == null ? null : rest.scaled(step.num, step.den).value;
-      if (wanted != null) {
-        final here = _min(wanted, left);
-        start = _max0(here - drafted.take(l, here).quantity);
-        // two lines of the bill for the same goods share what is beyond them
-        beyond[order.lineNo] = _max0(rest - (here.scaled(step!.den, step.num, round: true).value ?? rest));
-      }
-      if (above[order.lineNo] case final more?) {
-        final here = more < leftNet ? more : leftNet;
-        // two lines of the bill for the same goods share this as well
-        above[order.lineNo] = more - here;
-        startNet = (here - toReprice.take(l, l.grossCents).netCents).clamp(0, here);
-      }
+  final starts = _Starts(bill, match, unitStep);
+  return [for (final l in bill.lines) _creditable(l, applied, repriced, starts)];
+}
+
+/// What is left of the line [l] once [applied] and [repriced] took theirs, with the start of a new note from [starts].
+CreditableLine _creditable(PurchaseLine l, _Pool applied, _Prices repriced, _Starts starts) {
+  final charged = _exact(l.quantity);
+  final gone = applied.take(l, charged);
+  final left = _max0(charged - gone.quantity);
+  final offPrice = repriced.take(l, l.grossCents - gone.cents).grossCents;
+  final leftCents = (l.grossCents - gone.cents - offPrice).clamp(0, l.grossCents);
+  final net = l.taxCents == null ? l.grossCents : l.grossCents - l.taxCents!;
+  final leftNet = _share(net, BigInt.from(leftCents), BigInt.from(l.grossCents));
+  return CreditableLine(
+    line: l,
+    left: left,
+    leftCents: leftCents,
+    leftNetCents: leftNet,
+    start: starts.quantityOf(l, left),
+    startNetCents: starts.priceOf(l, leftNet),
+    repriced: offPrice > 0,
+  );
+}
+
+/// What a new credit note of a bill starts with, given out to the lines of the bill in their order.
+class _Starts {
+  _Starts(PurchaseDetail bill, BillComparison? match, this.unitStep)
+    : _lines = match?.lines ?? const [],
+      _drafted = _Pool([for (final n in bill.creditNotes) if (_isDraft(n)) ...n.lines]),
+      _toReprice = _Prices([for (final n in bill.creditNotes) if (_isDraft(n)) ...n.prices]) {
+    for (final c in _lines) {
+      final beyond = _beyond[c.line.lineNo] = _max0(c.unmatched - c.line.stillComesAgain);
+      // a cent for each line of the bill is how its amounts were rounded, and no price
+      if (beyond.isZero && c.priceDifferenceCents > c.proposedParts) _above[c.line.lineNo] = c.priceDifferenceCents;
     }
-    out.add(CreditableLine(
-      line: l,
-      left: left,
-      leftCents: leftCents,
-      leftNetCents: leftNet,
-      start: start,
-      startNetCents: startNet,
-      repriced: offPrice > 0,
-    ));
   }
-  return out;
+
+  final UnitStep? unitStep;
+  final List<LineComparison> _lines;
+  final _Pool _drafted;
+  final _Prices _toReprice;
+
+  /// By the line of the order: the pieces the bill charges beyond the accepted goods, and the cents its price is above.
+  final _beyond = <int, ExactQuantity>{};
+  final _above = <int, int>{};
+
+  static bool _isDraft(BillCreditNote n) => !n.applied && !n.withdrawn;
+
+  LineComparison? _orderOf(PurchaseLine l) => _lines.where((c) => _sameGoods(c, l)).firstOrNull;
+
+  /// The pieces of [l] a note starts with, at most [left].
+  ExactQuantity quantityOf(PurchaseLine l, ExactQuantity left) {
+    final order = _orderOf(l)?.line;
+    if (order == null) return ExactQuantity.zero;
+    final same = order.unit.isEmpty || l.unit.isEmpty || order.unit == l.unit;
+    final step = same ? (num: 1, den: 1) : unitStep?.call(order.unit, l.unit);
+    final rest = _beyond[order.lineNo]!;
+    final wanted = step == null ? null : rest.scaled(step.num, step.den).value;
+    if (wanted == null) return ExactQuantity.zero;
+    final here = _min(wanted, left);
+    // two lines of the bill for the same goods share what is beyond them
+    _beyond[order.lineNo] = _max0(rest - (here.scaled(step!.den, step.num, round: true).value ?? rest));
+    return _max0(here - _drafted.take(l, here).quantity);
+  }
+
+  /// The cents before VAT off the price of [l] a note starts with, at most [leftNet].
+  int priceOf(PurchaseLine l, int leftNet) {
+    final order = _orderOf(l)?.line;
+    final more = _above[order?.lineNo];
+    if (order == null || more == null) return 0;
+    final here = more < leftNet ? more : leftNet;
+    // two lines of the bill for the same goods share this as well
+    _above[order.lineNo] = more - here;
+    return (here - _toReprice.take(l, l.grossCents).netCents).clamp(0, here);
+  }
 }
 
 /// Whether [c] compares the goods the bill line [l] charges: the same item, or the same words where neither names one.

@@ -70,22 +70,23 @@ class SupplierCreditNoteApplied extends ConsumerWidget {
 Future<void> _takeBack(BuildContext context, String workspaceId, PurchaseDetail detail) async {
   final done = await showAppDialog<bool>(
     context: context,
-    builder: (_) => _TakeBackDialog(workspaceId: workspaceId, detail: detail),
+    builder: (_) => TakeBackCreditNoteDialog(workspaceId: workspaceId, detail: detail),
   );
   if (done == true && context.mounted) AppSnack.success(context, context.l10n.supplierCreditNoteTakenBack);
 }
 
-class _TakeBackDialog extends ConsumerStatefulWidget {
-  const _TakeBackDialog({required this.workspaceId, required this.detail});
+/// Asks for the reason why an applied credit note is taken back, and takes it back; closes with true once that is done.
+class TakeBackCreditNoteDialog extends ConsumerStatefulWidget {
+  const TakeBackCreditNoteDialog({required this.workspaceId, required this.detail, super.key});
 
   final String workspaceId;
   final PurchaseDetail detail;
 
   @override
-  ConsumerState<_TakeBackDialog> createState() => _TakeBackDialogState();
+  ConsumerState<TakeBackCreditNoteDialog> createState() => _TakeBackCreditNoteDialogState();
 }
 
-class _TakeBackDialogState extends ConsumerState<_TakeBackDialog> {
+class _TakeBackCreditNoteDialogState extends ConsumerState<TakeBackCreditNoteDialog> {
   final _reason = TextEditingController();
   bool _busy = false;
 

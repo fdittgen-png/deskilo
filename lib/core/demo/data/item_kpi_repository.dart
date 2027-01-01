@@ -198,7 +198,8 @@ class DemoItemKpiRepository implements ItemKpiRepository {
     if (d.summary.kind != PurchaseKind.bill) return 0;
     var credited = 0;
     for (final n in purchases.documents) {
-      if (n.originalDocumentId != d.summary.id || !n.summary.isCreditNote || n.summary.state != PurchaseState.approved) continue;
+      if (n.originalDocumentId != d.summary.id) continue;
+      if (!n.summary.isCreditNote || n.summary.state != PurchaseState.approved) continue;
       final dated = n.summary.originalDate ?? n.summary.receivedOn;
       if (dated == null || _month(dated).compareTo(toMonth) > 0) continue;
       for (final x in n.lines) {

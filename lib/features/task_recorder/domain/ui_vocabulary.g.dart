@@ -9341,6 +9341,7 @@ const List<String> uiKeyPatterns = [
   'credit-note-done-{}',
   'credit-note-for-goods-{}',
   'credit-note-for-price-{}',
+  'credit-note-for-{}',
   'credit-note-goods-{}',
   'credit-note-price-{}',
   'credit-note-row-{}',

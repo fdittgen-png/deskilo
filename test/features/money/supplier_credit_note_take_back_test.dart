@@ -10,6 +10,7 @@ import 'package:deskilo/core/trace/refusal_text.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/money_refusal_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart';
+import 'package:deskilo/features/money/presentation/widgets/supplier_credit_note_applied.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/realtime_invalidations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -78,11 +79,11 @@ void main() {
       expect(find.text('The value of the stock stays: the goods are counted at the price of the order.'), findsOneWidget);
 
       await tapBill(tester, 'credit-note-take-back');
-      final save = find.descendant(of: find.byType(AlertDialog), matching: billField('credit-note-take-back-save'));
+      final save = find.descendant(of: find.byType(TakeBackCreditNoteDialog), matching: billField('credit-note-take-back-save'));
       expect(tester.widget<FilledButton>(save).onPressed, isNull, reason: 'a reason is asked for');
       await typeBill(tester, 'credit-note-take-back-reason', 'Wrong bill');
       await tapBill(tester, 'credit-note-take-back-save');
-      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.byType(TakeBackCreditNoteDialog), findsNothing);
       expect(billField('credit-note-take-back'), findsNothing);
       expect(((await _owed(repo)).state, (await _owed(repo)).remainingCents), (ObligationState.held, 6858));
       await tapBill(tester, 'credit-note-corrected-bill');

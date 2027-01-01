@@ -204,6 +204,7 @@ class SupplierCreditNoteLines extends StatelessWidget {
       children: [
         Text(l10n.supplierCreditNoteFor, style: Theme.of(context).textTheme.labelMedium),
         AppChoiceChips<CreditedFor>(
+          key: ValueKey('credit-note-for-$i'),
           choices: [
             AppChoice(
               value: CreditedFor.goods,

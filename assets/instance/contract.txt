@@ -9574,7 +9574,7 @@ routine public.stock_place_is_virtual(p_location_id uuid) -> boolean | function 
 routine public.stock_place_stands(p_location_id uuid) -> TABLE(kind text, id uuid, given_by uuid) | function | definer | stable | exec:service_role | body:29ea93df5b84
 routine public.stock_place_tree(p_workspace_id uuid, p_root uuid) -> TABLE(id uuid, depth integer) | function | definer | stable | exec:service_role | body:5b3743876319
 routine public.stock_places_standing_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9c01c27c0ced
-routine public.stock_price_credits(p_order_id uuid, p_item_id uuid) -> TABLE(credit_id uuid, credited_cents numeric, lowers_cents numeric, base_cents numeric) | function | definer | stable | exec:service_role | body:c682094f1cca
+routine public.stock_price_credits(p_order_id uuid, p_item_id uuid) -> TABLE(credit_id uuid, credited_cents numeric, lowers_cents numeric, base_cents numeric) | function | definer | stable | exec:service_role | body:77a0a975454d
 routine public.stock_put_away_apply(p_workspace_id uuid, p_actor uuid, p_command uuid, p_receipt_id uuid, p_allocations jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:d9d44bda1450
 routine public.stock_read_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:91e0d63c0a45
 routine public.stock_read_distinct(p_codes text[], p_limit integer, OUT p_distinct text[], OUT p_more boolean) -> record | function | invoker | immutable | exec:service_role | body:6c27105a19df

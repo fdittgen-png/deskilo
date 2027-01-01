@@ -23,7 +23,10 @@ List<DemoPriceCredit> demoPriceCredits(
 }) {
   final (itemId, unit) = (goods.first.itemId, goods.first.unit);
   final billIds = {for (final b in bills) b.summary.id};
-  final notes = [for (final d in documents) if (d.summary.kind == PurchaseKind.creditNote && billIds.contains(d.originalDocumentId)) d];
+  final notes = [
+    for (final d in documents)
+      if (d.summary.kind == PurchaseKind.creditNote && billIds.contains(d.originalDocumentId)) d,
+  ];
   Iterable<PurchaseLine> of(PurchaseDetail d) => d.lines.where(
     (l) => l.serviceId == itemId && l.purpose != PurchasePurpose.prepayment && l.purpose != PurchasePurpose.deposit,
   );
@@ -57,7 +60,13 @@ List<DemoPriceCredit> demoPriceCredits(
     final credited = of(n).where((l) => l.priceOnly).fold(0, (s, l) => s + amount(l));
     if (credited == 0) continue;
     final lowers = lowered(upto + credited) - lowered(upto);
-    out.add((noteId: n.summary.id, creditedCents: credited, aboveOrderCents: credited - lowers / arrived, lowers: lowers, base: base));
+    out.add((
+      noteId: n.summary.id,
+      creditedCents: credited,
+      aboveOrderCents: credited - lowers / arrived,
+      lowers: lowers,
+      base: base,
+    ));
     upto += credited;
   }
   return out;
