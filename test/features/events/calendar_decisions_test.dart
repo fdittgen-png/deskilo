@@ -38,7 +38,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
-    expect(find.text(_en.readStateFailed), findsOneWidget);
+    expect(find.textContaining(_en.readStateFailed), findsOneWidget);
     await tester.tap(find.text(_en.commonRetry));
     await tester.pumpAndSettle();
     expect(reads, 2);

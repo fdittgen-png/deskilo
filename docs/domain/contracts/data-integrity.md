@@ -19,6 +19,7 @@
 | answer | a refusal the server worded, a lost connection, a request held for approval | a `Refusal` with its code, a `TransportFailure` |
 | fault | an answer that could not be read, or a defect of the app | `Unreadable`, `Defect`, with the stack of the first catch |
 | error report | a fault as it may leave the device | where it was recorded, its kind, its code, the program's own name for what failed and its redacted stack; never its sentence |
+| number for support | what a fault without a known cause is found by in a log | drawn when the fault is first recorded and kept with it; of a server function that failed, the beginning of its request's id; never made from a person, a business or a value |
 
 ## Relationships and cardinalities
 
