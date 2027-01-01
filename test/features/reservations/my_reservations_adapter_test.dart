@@ -16,6 +16,7 @@ import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/backend/connected_target.dart';
 import 'package:deskilo/core/backend/connection_outcome.dart';
 import 'package:deskilo/core/backend/context_clients.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/data/host_read_rpc.dart';
 import 'package:deskilo/core/data/unreadable_rows.dart';
@@ -385,8 +386,8 @@ void main() {
 
     test('the same two refusals in the codes of the project', () async {
       await expectRefusal(
-          (status: 400, code: 'DKN01', message: 'personal read unavailable'), MyReservationsFailure.forbidden);
-      await expectRefusal((status: 400, code: 'DKN02', message: 'the window ends after it starts'), MyReservationsFailure.invalid);
+          (status: 400, code: DkCode.dkn01, message: 'personal read unavailable'), MyReservationsFailure.forbidden);
+      await expectRefusal((status: 400, code: DkCode.dkn02, message: 'the window ends after it starts'), MyReservationsFailure.invalid);
     });
 
     test('a registry without the personal rows is misconfigured', () => expectRefusal(
