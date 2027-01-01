@@ -6097,7 +6097,7 @@ routine public.business_minute_jobs() -> TABLE(job text, place integer, every in
 routine public.business_minute_on(p_at timestamp with time zone, p_every integer, p_minute integer) -> timestamp with time zone | function | invoker | immutable | exec:service_role | body:a74a1a004083
 routine public.business_minute_run(p_workspace_id uuid, p_minute timestamp with time zone, p_at timestamp with time zone, p_stops boolean) -> jsonb | function | definer | volatile | exec:service_role | body:044e073e35c6
 routine public.business_minutes_run(p_workspace_id uuid, p_from timestamp with time zone, p_until timestamp with time zone, p_stops boolean, p_made jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:9a9094a1024a
-routine public.business_minutes_tick() -> integer | function | definer | volatile | exec:service_role | body:7d1d6460b6a3
+routine public.business_minutes_tick() -> integer | function | definer | volatile | exec:service_role | body:6ace8bce572d
 routine public.business_moment_again() -> trigger | function | definer | volatile | exec:service_role | body:197a9b9ae1d5
 routine public.business_moment_stamp() -> trigger | function | definer | volatile | exec:service_role | body:0e6ee4c04367
 routine public.business_move_agree_v1(p_workspace_id uuid, p_place jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:50a51cd2a0f0
@@ -9262,7 +9262,7 @@ routine public.session_room_takers(p_workspace_id uuid, p_room_id uuid, p_span t
 routine public.session_rooms_place_rule() -> trigger | function | definer | volatile | exec:service_role | body:91d6510bc6a5
 routine public.session_rooms_seat_rule() -> trigger | function | invoker | volatile | exec:service_role | body:fc1ae63e2ef2
 routine public.session_roster_core(p_workspace_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:c2937ad5f289
-routine public.session_roster_v1(p_workspace_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ebb2f2aa5b7e
+routine public.session_roster_v1(p_workspace_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1660e32aa9fb
 routine public.session_rule_setting(p_workspace_id uuid, p_key text) -> jsonb | function | definer | stable | exec:service_role | body:7a7e48a19641
 routine public.session_rule_version(p_workspace_id uuid, p_service_id uuid) -> session_rule_versions | function | definer | volatile | exec:service_role | body:f97a7a75f173
 routine public.session_sale_allocations_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:9f681842a16d
@@ -10119,9 +10119,10 @@ routine public.workspace_charges_vat_on(p_workspace_id uuid, p_day date) -> bool
 routine public.workspace_clock_actor(p_workspace_id uuid, p_revision bigint) -> workspace_clocks | function | definer | volatile | exec:service_role | body:059907d6d594
 routine public.workspace_clock_changes_append_only() -> trigger | function | definer | volatile | exec:service_role | body:25aaed3bdb5b
 routine public.workspace_clock_days_open(p_clock workspace_clocks) -> integer | function | definer | stable | exec:service_role | body:6f963faf6030
-routine public.workspace_clock_days_tick() -> integer | function | definer | volatile | exec:service_role | body:c1bc3360c13a
+routine public.workspace_clock_days_tick() -> integer | function | definer | volatile | exec:service_role | body:827e0da28fcd
 routine public.workspace_clock_days_v1(p_workspace_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d6bb7c884597
 routine public.workspace_clock_hold(p_workspace_id uuid) -> void | function | definer | volatile | exec:service_role | body:e9fbdf80649e
+routine public.workspace_clock_hold_next(p_workspace_id uuid) -> boolean | function | definer | volatile | exec:service_role | body:ff78cb69daa8
 routine public.workspace_clock_may(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:95b3b7e89cbf
 routine public.workspace_clock_moment(p_clock workspace_clocks, p_real timestamp with time zone) -> timestamp with time zone | function | invoker | stable | exec:service_role | body:1e215100ad6d
 routine public.workspace_clock_refusal(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:6f24cf79805b

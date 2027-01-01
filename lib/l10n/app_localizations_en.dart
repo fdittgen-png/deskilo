@@ -65615,6 +65615,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRosterViaMe => 'Checked in from the app';
 
   @override
+  String get sessionRosterWaitingNoNumber => 'Waits for a place';
+
+  @override
+  String sessionRosterWaitingOffered(String when) {
+    return 'A free place is held for them until $when. Tell them if they do not use the app.';
+  }
+
+  @override
+  String sessionRosterWaitingPosition(int position) {
+    return 'Number $position in line';
+  }
+
+  @override
+  String get sessionRosterWaitingTitle => 'Waiting list';
+
+  @override
   String get sessionRowsCourse => 'Course';
 
   @override
