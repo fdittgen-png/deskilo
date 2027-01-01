@@ -197,13 +197,17 @@ class _WithWrongFiles extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // a book that could not be read hides nothing: its files are named as if there were none
-    final profiles = ref.watch(bookProfilesProvider).settled ?? const [];
-    final wrong = misstatedExports(
-      exports,
-      issuedIn: issuedIn,
-      keepsBook: (year) => localBookOf(profiles, year) != null,
-    );
+    final books = ref.watch(bookProfilesProvider);
+    final profiles = books.settled ?? const []; // empty-ok: a book that could not be read hides nothing
+    final wrong = [
+      // nothing is said before the books have answered: a file written from a local book is right
+      if (!books.isLoading)
+        ...misstatedExports(
+          exports,
+          issuedIn: issuedIn,
+          keepsBook: (year) => localBookOf(profiles, year) != null,
+        ),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
