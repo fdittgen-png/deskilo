@@ -44,7 +44,7 @@ cancel_customer_order_v1 | state | the document is locked and its state refuses 
 cancel_customer_quote_v1 | state | the document is locked and its state refuses the repeat | -
 cancel_expense_schedule | same | sets what is given; a repeat sets the same | -
 cancel_member_term_change | state | the business is locked; a change already cancelled is not touched | supabase/tests/database/425_dated_member_terms.sql
-cancel_my_class_v1 | request | the first answer is given again from session_requests, through cancel_session_booking | supabase/tests/database/1590_me_asks_one_service.sql
+cancel_my_class_v1 | request | the first answer is given again from session_requests, through cancel_session_booking | supabase/tests/database/1597_me_asks_one_service.sql
 cancel_my_guest_visit | state | the row is locked and a decided one is refused | supabase/tests/database/136_guest_participation.sql
 cancel_purchase_order_v1 | request | the first answer is given again from purchase_requests, through cancel_purchase_order_core | supabase/tests/database/359_purchase_orders.sql
 cancel_reservation | state | the booking is locked; its state refuses the repeat | supabase/tests/database/161_pilot_journey.sql
@@ -54,7 +54,7 @@ cancel_session_room_reservation_v1 | request | the first answer is given again f
 change_business_contract_v1 | request | the first answer is given again from purchase_requests | -
 change_counterpart_v1 | request | the request id is kept on the row and answered again under a lock | -
 charges_to_next_bill_v1 | request | the first answer is given again from command_request | supabase/tests/database/1554_charge_after_the_bill.sql
-check_in_my_class_v1 | request | the first answer is given again from session_requests, through session_check_in_me_v1 | supabase/tests/database/1590_me_asks_one_service.sql
+check_in_my_class_v1 | request | the first answer is given again from session_requests, through session_check_in_me_v1 | supabase/tests/database/1597_me_asks_one_service.sql
 check_in_reservation | state | the booking is locked; its state refuses the repeat | -
 check_out_reservation | state | the booking is locked; its state refuses the repeat | -
 class_buy_cancel_v1 | same | sets what is given; a repeat sets the same | -
