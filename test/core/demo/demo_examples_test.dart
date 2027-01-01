@@ -9,10 +9,12 @@ import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_examples.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
+import 'package:deskilo/core/demo/demo_recovery.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
 import 'package:deskilo/core/demo/presentation/demo_entry_sheet.dart';
 import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -144,6 +146,17 @@ void main() {
         find.byKey(const Key('demo-entry-start')),
         findsOneWidget,
         reason: 'the plain start stays',
+      );
+      final more = find.text('More examples, by task');
+      expect(more, findsOneWidget, reason: 'the folded line says what it holds');
+      expect(find.text('Needs attention'), findsNothing);
+      await tester.ensureVisible(more);
+      await tester.tap(more);
+      await tester.pumpAndSettle();
+      final cases = demoRecoveryCases(AppLocalizationsEn());
+      expect(
+        find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('demo-recovery-'), skipOffstage: false),
+        findsNWidgets(cases.length),
       );
       expect(tester.takeException(), isNull);
     });

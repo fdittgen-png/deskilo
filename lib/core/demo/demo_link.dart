@@ -21,6 +21,7 @@ const demoLinkRoutes = {
   '/money/recurring-costs',
   '/money/quotes',
   '/money/orders',
+  '/money/customers',
   '/money/purchases/approvals',
   '/stock/cycle-counts',
   '/stock/reorder',

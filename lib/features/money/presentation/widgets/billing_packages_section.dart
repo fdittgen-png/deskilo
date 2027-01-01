@@ -12,7 +12,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/kit/records_in_section.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/package.dart';
 import '../../providers/money_providers.dart';
@@ -125,59 +124,59 @@ class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection>
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: AppSpacing.sm),
-        RecordsInSection(
-          rows: shown.length,
-          table: RecordsTable<Package>(
-            tableId: 'billing-packages',
-            rows: shown,
-            keyOf: (p) => p.id,
-            searchText: (p) => p.name,
-            onOpen: _edit,
-            empty: Text(l10n.billingPackagesNone),
-            cardBuilder: (context, p) => ListTile(
-              key: ValueKey('package-${p.id}'),
-              contentPadding: EdgeInsets.zero,
-              onTap: () => _edit(p),
-              title: Text(p.name),
-              subtitle: Text(
-                [l10n.billingPackageSummary(p.days, money.formatMinor(p.priceCents)), ?vat(p)].join(' · '),
-              ),
-              trailing: onOff(p),
+        RecordsTable<Package>(
+          tableId: 'billing-packages',
+          rows: shown,
+          keyOf: (p) => p.id,
+          searchText: (p) => p.name,
+          onOpen: _edit,
+          empty: Text(l10n.billingPackagesNone),
+          cardBuilder: (context, p) => ListTile(
+            key: ValueKey('package-${p.id}'),
+            contentPadding: EdgeInsets.zero,
+            onTap: () => _edit(p),
+            title: Text(p.name),
+            subtitle: Text(
+              [l10n.billingPackageSummary(p.days, money.formatMinor(p.priceCents)), ?vat(p)].join(' · '),
             ),
-            columns: [
-              RecordColumn(
-                id: 'name',
-                label: l10n.billingPackageName,
-                flex: 4,
-                hideable: false,
-                sortKey: (p) => p.name,
-                cell: (_, p) => Text(p.name, key: ValueKey('package-${p.id}'), overflow: TextOverflow.ellipsis),
-              ),
-              RecordColumn(
-                id: 'days',
-                label: l10n.billingPackageDays,
-                flex: 2,
-                numeric: true,
-                sortKey: (p) => p.days,
-                cell: (_, p) => Text('${p.days}'),
-              ),
-              RecordColumn(
-                id: 'price',
-                label: l10n.servicesPrice,
-                flex: 3,
-                numeric: true,
-                sortKey: (p) => p.priceCents,
-                cell: (_, p) => Text(money.formatMinor(p.priceCents)),
-              ),
-              RecordColumn(
-                id: 'vat',
-                label: l10n.billingVatColumn,
-                flex: 3,
-                cell: (_, p) => Text(vat(p) ?? '', overflow: TextOverflow.ellipsis),
-              ),
-              RecordColumn(id: 'on', label: l10n.billingOnColumn, flex: 2, hideable: false, cell: (_, p) => onOff(p)),
-            ],
+            trailing: onOff(p),
           ),
+          columns: [
+            RecordColumn(
+              id: 'name',
+              label: l10n.billingPackageName,
+              flex: 4,
+              hideable: false,
+              sortKey: (p) => p.name,
+              cell: (_, p) => Text(p.name, key: ValueKey('package-${p.id}'), overflow: TextOverflow.ellipsis),
+            ),
+            RecordColumn(
+              id: 'days',
+              label: l10n.billingPackageDays,
+              kind: RecordColumnKind.number,
+              rank: 1,
+              flex: 2,
+              sortKey: (p) => p.days,
+              cell: (_, p) => Text('${p.days}'),
+            ),
+            RecordColumn(
+              id: 'price',
+              label: l10n.servicesPrice,
+              kind: RecordColumnKind.number,
+              rank: 0,
+              flex: 3,
+              sortKey: (p) => p.priceCents,
+              cell: (_, p) => Text(money.formatMinor(p.priceCents)),
+            ),
+            RecordColumn(
+              id: 'vat',
+              label: l10n.billingVatColumn,
+              rank: 2,
+              flex: 3,
+              cell: (_, p) => Text(vat(p) ?? '', overflow: TextOverflow.ellipsis),
+            ),
+            RecordColumn(id: 'on', label: l10n.billingOnColumn, flex: 2, hideable: false, cell: (_, p) => onOff(p)),
+          ],
         ),
         // #4650 -- the switched-off packages only when asked for
         if (widget.packages.any((p) => !p.active))

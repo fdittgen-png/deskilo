@@ -24,6 +24,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_journey.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 /// Opens the walk's link at a desk window: the Demo, its space, its persona and its screen.
 Future<(DemoJourney, ProviderContainer)> _open(
@@ -55,7 +56,10 @@ Future<void> _settle(WidgetTester tester) async {
 String _path(ProviderContainer c) => c.read(routerProvider).routeInformationProvider.value.uri.path;
 
 void main() {
-  testWidgets('walk 1: Chiara owes two late invoices; U-2026-04-01 is its total less her payment, late since 8 May', (
+  // the table measures its values: in the app's font, as at a desk
+  setUpAll(loadRealFonts);
+
+  testWidgets('walk 1: Chiara owes three invoices, two of them late; U-2026-04-01 is its total less her payment, late since 8 May', (
     tester,
   ) async {
     final (_, container) = await _open(tester, persona: DemoPersona.owner, to: '/invoices');
@@ -63,12 +67,12 @@ void main() {
 
     // The invoicing home lists who owes: Chiara, with what she owes in all.
     final chiara = find.byKey(const ValueKey('records-row-member-3-EUR'));
-    expect(find.descendant(of: chiara, matching: find.text('€153.28')), findsOneWidget);
+    expect(find.descendant(of: chiara, matching: find.text('€381.28')), findsOneWidget);
     await tester.tap(chiara);
     await _settle(tester);
     expect(_path(container), '/invoices/customer/member-3');
 
-    // Her record: two invoices still open, each with its due date and how late it is.
+    // Her record: the two late invoices, each with what is open of it and how late it is; the goods of today are not due yet.
     final record = find.byKey(const ValueKey('list-detail-record-customer:member-3'));
     for (final text in ['U-2026-04-01', '€113.28', '5 days late', 'U-2026-04-04', '€40.00', '6 days late']) {
       expect(

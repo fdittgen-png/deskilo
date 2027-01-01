@@ -134,8 +134,8 @@ class _GroupList extends ConsumerWidget {
       empty: EmptyState(key: const ValueKey('item-groups-empty'), icon: Icons.folder_outlined, title: l10n.itemGroupsEmpty),
       columns: [
         RecordColumn(id: 'name', label: l10n.itemGroupName, flex: 2, cell: (context, g) => name(g), sortKey: (g) => g.name),
-        RecordColumn(id: 'items', label: l10n.stockItemsTitle, numeric: true, cell: (context, g) => Text(l10n.stockCyclePlanItemsCount(g.items)), sortKey: (g) => g.items),
-        RecordColumn(id: 'settings', label: l10n.stockColSettings, flex: 3, cell: (context, g) => Text(itemGroupSummary(l10n, format, g), overflow: TextOverflow.ellipsis)),
+        RecordColumn(id: 'items', label: l10n.stockItemsTitle, kind: RecordColumnKind.number, rank: 0, cell: (context, g) => Text(l10n.stockCyclePlanItemsCount(g.items)), sortKey: (g) => g.items),
+        RecordColumn(id: 'settings', label: l10n.stockColSettings, rank: 1, flex: 3, cell: (context, g) => Text(itemGroupSummary(l10n, format, g), overflow: TextOverflow.ellipsis)),
       ],
       cardBuilder: (context, g) => ListTile(
         key: ValueKey('item-group-${g.id}'),

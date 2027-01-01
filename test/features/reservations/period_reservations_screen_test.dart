@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 Reservation _booking(
   String id,
@@ -31,6 +32,9 @@ Reservation _booking(
 );
 
 void main() {
+  // the table measures its values: in the app's font, as on a screen
+  setUpAll(loadRealFonts);
+
   test('the capacity figure opens its own months', () {
     final drill = biModules
         .firstWhere((m) => m.id == 'capacity.seat_utilisation')

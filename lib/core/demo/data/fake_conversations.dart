@@ -381,7 +381,7 @@ mixin FakeConversations on FakeWorkspaceState implements ConversationRepository 
       fromMemberId: myMember.id, // #3293
       toMemberId: toMemberId,
       body: body,
-      createdAt: DateTime.utc(2026, 8, 4, 12, memberNotes.length),
+      createdAt: conversationClock().add(Duration(seconds: memberNotes.length)),
     ));
   }
 
@@ -428,7 +428,7 @@ mixin FakeConversations on FakeWorkspaceState implements ConversationRepository 
           toMemberId: n.toMemberId,
           body: n.body,
           createdAt: n.createdAt,
-          readAt: DateTime.utc(2026, 8, 9, 12),
+          readAt: conversationClock(),
         );
       }
     }

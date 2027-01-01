@@ -4,6 +4,7 @@
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
+import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
@@ -333,9 +334,12 @@ void main() {
       expect(find.text('edit-order-1'), findsOneWidget);
     });
 
-    testWidgets('stands in the State column of the list as on its page', (tester) async {
-      await _open(tester, const CustomerOrdersScreen(), width: 1440, seed: (d) => confirmed(d, const [_mugs]));
+    testWidgets('stands on its card in the list as on its page; in the table its state is one word', (tester) async {
+      await _open(tester, const CustomerOrdersScreen(), width: 390, seed: (d) => confirmed(d, const [_mugs]));
       expect(find.text('0 of 20 delivered · not invoiced'), findsOneWidget);
+      await _open(tester, const CustomerOrdersScreen(), width: 1440, seed: (d) => confirmed(d, const [_mugs]));
+      expect(find.text('0 of 20 delivered · not invoiced'), findsNothing);
+      expect(find.widgetWithText(StatusChip, _en.orderStatusConfirmed), findsOneWidget);
     });
   });
 }

@@ -51,7 +51,7 @@ final class DemoSessionControllerProvider
 }
 
 String _$demoSessionControllerHash() =>
-    r'72970ed496fc60531770b006f00ae83a5f228f9b';
+    r'f5d36d009e74dc934406ef185714bb76ca519097';
 
 /// The owner of the current session. It lives ABOVE the Demo scope: a
 /// provider inside the scope would be disposed by the very reset it was

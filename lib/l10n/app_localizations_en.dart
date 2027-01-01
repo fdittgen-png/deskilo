@@ -8760,6 +8760,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get billStateWithdrawnShort => 'Withdrawn';
+
+  @override
   String billSubscription(String pct) {
     return 'Subscription $pct';
   }
@@ -17198,7 +17201,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoExampleConsultancy => 'Follow a consultancy\'s work';
 
   @override
-  String get demoExampleConsultancyWho => 'As a member of a consultancy';
+  String get demoExampleConsultancyWho => 'As the owner of a consultancy';
 
   @override
   String get demoExampleCoworking => 'Book a desk for tomorrow';
@@ -17229,13 +17232,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoExampleShop => 'Find and count the stock';
 
   @override
-  String get demoExampleShopWho => 'As a member of a grocery shop';
+  String get demoExampleShopWho => 'As the owner of a grocery shop';
 
   @override
   String get demoExampleStudio => 'Plan the week\'s classes';
 
   @override
   String get demoExampleStudioWho => 'As the owner of a studio';
+
+  @override
+  String get demoExamplesByTask => 'More examples, by task';
 
   @override
   String get demoExamplesTitle => 'Or start with an example';
@@ -32319,7 +32325,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceHoldTitle => 'Why hold the reminders?';
 
   @override
+  String invoiceIntegrityAllBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All $count invoices were issued before integrity checks',
+      one: '1 invoice, issued before integrity checks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String invoiceIntegrityAllVerified(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Integrity verified: all $count invoices',
+      one: 'Integrity verified: 1 invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoiceIntegrityAltered => 'Altered since issue';
+
+  @override
+  String get invoiceIntegrityCheckRest => 'Check the rest';
+
+  @override
+  String get invoiceIntegrityChecking =>
+      'Checking the integrity of the invoices…';
+
+  @override
+  String invoiceIntegrityOfAll(int verified, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Integrity verified: $verified of $count invoices',
+      one: 'Integrity verified: $verified of 1 invoice',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get invoiceIntegrityUnverifiable => 'Issued before integrity checks';
@@ -34116,6 +34162,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoicingSourceTransmissions => 'E-invoice transmissions';
+
+  @override
+  String invoicingStateOpenOf(String amount) {
+    return '$amount open';
+  }
+
+  @override
+  String get invoicingStateSettled => 'Settled';
+
+  @override
+  String invoicingStateSettledOf(String paid, String credited) {
+    return '$paid paid, $credited credited';
+  }
 
   @override
   String get invoicingStatusAwaitingCustomer =>
@@ -55869,7 +55928,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$shown of $count shown',
       one: '$shown of 1 shown',
     );
-    return '$_temp0 · filter: $filter ·';
+    return '$_temp0 · filter: $filter';
   }
 
   @override
@@ -64286,9 +64345,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionPlannerCancelDate => 'Cancel this date';
-
-  @override
-  String get sessionPlannerCancelled => 'Cancelled';
 
   @override
   String sessionPlannerChangeCancelled(String service, String date) {

@@ -98,7 +98,7 @@
       }
     }
   },
-  "recordsShownFiltered": "{count, plural, one{{shown} of 1 shown} other{{shown} of {count} shown}} · filter: {filter} ·",
+  "recordsShownFiltered": "{count, plural, one{{shown} of 1 shown} other{{shown} of {count} shown}} · filter: {filter}",
   "@recordsShownFiltered": {
     "description": "a records table: how many rows the filter leaves of all of them [not a count: shown]",
     "placeholders": {

@@ -7,6 +7,10 @@
   "@billStateWithdrawn": {
     "description": "State of a bill that gave way to an invoice without a number"
   },
+  "billStateWithdrawnShort": "Withdrawn",
+  "@billStateWithdrawnShort": {
+    "description": "State of a bill that gave way to an invoice, in one word in the table of purchases; the first word of billStateWithdrawn"
+  },
   "billStateWithdrawnFor": "Withdrawn: replaced by invoice {reference}",
   "@billStateWithdrawnFor": {
     "description": "State of a bill that gave way to an invoice; reference is the number of the invoice",

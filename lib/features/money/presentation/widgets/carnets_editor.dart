@@ -14,7 +14,6 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/records_in_section.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/carnets.dart';
@@ -104,56 +103,55 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
         Text(l10n.billingSwitchesApplyAtOnce, style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: AppSpacing.sm),
         // #4689 -- the carnets as a table; one corrected or added in a task beside it
-        RecordsInSection(
-          rows: shown.length,
-          table: RecordsTable<CreditProduct>(
-            tableId: 'billing-carnets',
-            rows: shown,
-            keyOf: (p) => p.id,
-            searchText: (p) => p.name,
-            onOpen: _edit,
-            empty: Text(l10n.carnetsEmpty),
-            cardBuilder: (context, p) => ListTile(
-              key: ValueKey('carnet-row-${p.id}'),
-              contentPadding: EdgeInsets.zero,
-              onTap: () => _edit(p),
-              title: Text(p.name),
-              subtitle: Text(
-                [l10n.carnetSummary(p.halfDays, money.formatMinor(p.priceCents)), validity(p)]
-                    .where((t) => t.isNotEmpty)
-                    .join(' · '),
-              ),
-              trailing: onOff(p),
+        RecordsTable<CreditProduct>(
+          tableId: 'billing-carnets',
+          rows: shown,
+          keyOf: (p) => p.id,
+          searchText: (p) => p.name,
+          onOpen: _edit,
+          empty: Text(l10n.carnetsEmpty),
+          cardBuilder: (context, p) => ListTile(
+            key: ValueKey('carnet-row-${p.id}'),
+            contentPadding: EdgeInsets.zero,
+            onTap: () => _edit(p),
+            title: Text(p.name),
+            subtitle: Text(
+              [l10n.carnetSummary(p.halfDays, money.formatMinor(p.priceCents)), validity(p)]
+                  .where((t) => t.isNotEmpty)
+                  .join(' · '),
             ),
-            columns: [
-              RecordColumn(
-                id: 'name',
-                label: l10n.carnetName,
-                flex: 4,
-                hideable: false,
-                sortKey: (p) => p.name,
-                cell: (_, p) => Text(p.name, key: ValueKey('carnet-row-${p.id}'), overflow: TextOverflow.ellipsis),
-              ),
-              RecordColumn(
-                id: 'halfDays',
-                label: l10n.carnetHalfDays,
-                flex: 2,
-                numeric: true,
-                sortKey: (p) => p.halfDays,
-                cell: (_, p) => Text('${p.halfDays}'),
-              ),
-              RecordColumn(
-                id: 'price',
-                label: l10n.servicesPrice,
-                flex: 3,
-                numeric: true,
-                sortKey: (p) => p.priceCents,
-                cell: (_, p) => Text(money.formatMinor(p.priceCents)),
-              ),
-              RecordColumn(id: 'validity', label: l10n.carnetValidityColumn, flex: 3, cell: (_, p) => Text(validity(p))),
-              RecordColumn(id: 'on', label: l10n.billingOnColumn, flex: 2, hideable: false, cell: (_, p) => onOff(p)),
-            ],
+            trailing: onOff(p),
           ),
+          columns: [
+            RecordColumn(
+              id: 'name',
+              label: l10n.carnetName,
+              flex: 4,
+              hideable: false,
+              sortKey: (p) => p.name,
+              cell: (_, p) => Text(p.name, key: ValueKey('carnet-row-${p.id}'), overflow: TextOverflow.ellipsis),
+            ),
+            RecordColumn(
+              id: 'halfDays',
+              label: l10n.carnetHalfDays,
+              kind: RecordColumnKind.number,
+              rank: 1,
+              flex: 2,
+              sortKey: (p) => p.halfDays,
+              cell: (_, p) => Text('${p.halfDays}'),
+            ),
+            RecordColumn(
+              id: 'price',
+              label: l10n.servicesPrice,
+              kind: RecordColumnKind.number,
+              rank: 0,
+              flex: 3,
+              sortKey: (p) => p.priceCents,
+              cell: (_, p) => Text(money.formatMinor(p.priceCents)),
+            ),
+            RecordColumn(id: 'validity', label: l10n.carnetValidityColumn, rank: 2, flex: 3, cell: (_, p) => Text(validity(p))),
+            RecordColumn(id: 'on', label: l10n.billingOnColumn, flex: 2, hideable: false, cell: (_, p) => onOff(p)),
+          ],
         ),
         // #4650 -- the switched-off carnets only when asked for
         if (products.any((p) => !p.active))

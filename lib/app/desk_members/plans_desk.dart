@@ -119,14 +119,16 @@ class _PlansTable extends ConsumerWidget {
           RecordColumn(
             id: 'fee',
             label: l.billingBandFee,
+            kind: RecordColumnKind.number,
+            rank: 0,
             flex: 2,
-            numeric: true,
             sortKey: (b) => b.feeCents,
             cell: (_, b) => Text(money.formatMinor(b.feeCents)),
           ),
         RecordColumn(
           id: 'included',
           label: l.plansColIncluded,
+          rank: 2,
           flex: 5,
           cell: (_, b) =>
               Text(l.plansIncluded(money.formatMinor(b.overageFeeCents))),
@@ -134,7 +136,8 @@ class _PlansTable extends ConsumerWidget {
         RecordColumn(
           id: 'members',
           label: l.plansColMembers,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 1,
           sortKey: count,
           cell: (_, b) => Text('${count(b)}'),
         ),

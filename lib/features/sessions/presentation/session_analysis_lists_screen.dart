@@ -71,6 +71,7 @@ class ClassesAheadScreen extends ConsumerWidget {
           RecordColumn(
             id: 'starts',
             label: l.classesAheadColStarts,
+            kind: RecordColumnKind.date,
             flex: 2,
             hideable: false,
             sortKey: (c) => c.startsAt,
@@ -79,6 +80,7 @@ class ClassesAheadScreen extends ConsumerWidget {
           RecordColumn(
             id: 'class',
             label: l.classesAheadColClass,
+            rank: 0,
             flex: 3,
             sortKey: (c) => c.service,
             cell: (_, c) => Text(c.service, overflow: TextOverflow.ellipsis),
@@ -86,7 +88,8 @@ class ClassesAheadScreen extends ConsumerWidget {
           RecordColumn(
             id: 'places',
             label: l.classesAheadColPlaces,
-            numeric: true,
+            kind: RecordColumnKind.number,
+            rank: 0,
             sortKey: (c) => c.taken,
             cell: (_, c) => Text(places(c)),
           ),
@@ -160,14 +163,17 @@ class PassesEndingScreen extends ConsumerWidget {
           RecordColumn(
             id: 'pass',
             label: l.passesEndingColPass,
+            rank: 2,
             flex: 3,
             sortKey: (p) => p.pass,
             cell: (_, p) => Text(p.pass, overflow: TextOverflow.ellipsis),
           ),
-          RecordColumn(id: 'left', label: l.passesEndingColLeft, flex: 2, cell: (_, p) => Text(left(p))),
+          RecordColumn(id: 'left', label: l.passesEndingColLeft, kind: RecordColumnKind.number, rank: 0, flex: 2, cell: (_, p) => Text(left(p))),
           RecordColumn(
             id: 'until',
             label: l.bookPeriodsTo,
+            kind: RecordColumnKind.date,
+            rank: 1,
             flex: 2,
             // a pass without a last day comes after the dated ones
             sortKey: (p) => p.validUntil ?? DateTime(9999),

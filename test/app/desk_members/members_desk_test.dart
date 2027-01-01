@@ -10,6 +10,8 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/features/money/application/receivables.dart';
+import 'package:deskilo/features/money/presentation/invoicing/invoicing_reads.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/member_term_change.dart';
@@ -21,6 +23,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/figures_whole.dart';
 import '../../helpers/mock_providers.dart';
 import '../../ux/experience_guards.dart';
 
@@ -61,6 +64,7 @@ Future<FakeWorkspaceRepository> _open(
   List<MemberTermChange> terms = const [],
   List<Reservation> bookings = const [],
   Size size = const Size(1440, 900),
+  List<Receivable>? receivables,
 }) async {
   final space = _space(owner: owner)
     ..memberTermChanges.addAll(terms)
@@ -78,6 +82,7 @@ Future<FakeWorkspaceRepository> _open(
       enabledFeaturesSyncProvider.overrideWithValue(
         WorkspaceFeature.values.toSet(),
       ),
+      if (receivables != null) invoicingReceivablesProvider.overrideWithValue(receivables),
       if (!owner)
         // A member who manages members and nothing of the money.
         myPermissionsProvider.overrideWithValue({
@@ -115,6 +120,8 @@ Finder _row(String id) => find.byWidgetPredicate(
 );
 
 void main() {
+  // the table measures its values: in the app's font, as at a desk
+  setUpAll(loadRealFonts);
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   testWidgets('the owner sees the plan fee and the open amount', (
@@ -123,6 +130,27 @@ void main() {
     await _open(tester, owner: true);
     expect(_headers(tester), {'Plan fee', 'Open', 'Plan and share'});
   });
+
+  for (final width in const [1024.0, 1280.0]) {
+    testWidgets('at ${width.toInt()} px what a member owes is whole, in a currency with a long label too', (tester) async {
+      Receivable owes(String currency, int minor) => Receivable(
+        invoiceId: 'i-$currency',
+        customerId: 'member-2',
+        customerName: 'Bob',
+        number: 'INV-$currency',
+        currency: currency,
+        totalMinor: minor,
+        openMinor: minor,
+        issuedOn: kTestNow,
+        stage: ReceivableStage.open,
+      );
+      await _open(tester, owner: true, size: Size(width, 900), receivables: [owes('XAF', 1234567890), owes('EUR', 4500)]);
+      final amounts = find.descendant(of: _row('member-2'), matching: find.textContaining(RegExp(r'1.234.567.890|45\.00')));
+      expect(amounts, findsNWidgets(2));
+      expect(figureProblems(tester, amounts), isEmpty);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   // The list is shown to others with the screen: no address stands in it.
   for (final width in const [390.0, 768.0, 1440.0]) {

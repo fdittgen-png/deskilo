@@ -104,6 +104,7 @@ class PrivacyDesk extends ConsumerWidget {
         RecordColumn(
           id: 'kind',
           label: l.privacyRequestsColKind,
+          rank: 1,
           flex: 3,
           sortKey: (r) => r.kind,
           cell: (_, r) => Text(rightsKindLabel(l, r.kind)),
@@ -111,6 +112,8 @@ class PrivacyDesk extends ConsumerWidget {
         RecordColumn(
           id: 'received',
           label: l.privacyRequestsColReceived,
+          kind: RecordColumnKind.date,
+          rank: 2,
           flex: 2,
           staysBeside: false,
           sortKey: (r) => r.receivedAt,
@@ -119,6 +122,7 @@ class PrivacyDesk extends ConsumerWidget {
         RecordColumn(
           id: 'status',
           label: l.privacyRequestsColStatus,
+          rank: 0,
           flex: 4,
           sortKey: (r) => r.extendedDueOn ?? r.dueOn,
           cell: (_, r) => Text(

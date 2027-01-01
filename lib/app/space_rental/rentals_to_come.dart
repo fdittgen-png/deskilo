@@ -18,7 +18,6 @@ import '../../core/state/settled_value.dart';
 import '../../core/time/clock.dart';
 import '../../core/trace/guarded.dart';
 import '../../core/ui/async_read_body.dart';
-import '../../core/ui/kit/records_in_section.dart';
 import '../../core/ui/kit/records_table.dart';
 import '../../features/money/domain/billing_customer.dart';
 import '../../features/money/domain/rental_charges.dart';
@@ -184,59 +183,58 @@ class RentalsToCome extends ConsumerWidget {
         ]..sort(_Row.byStart);
         return rows.isEmpty
             ? Text(l10n.spaceRentalToComeNone, key: const ValueKey('rentals-to-come-none'))
-            : RecordsInSection(
-                rows: rows.length,
-                table: RecordsTable<_Row>(
-                  tableId: 'rentals-to-come',
-                  rows: rows,
-                  keyOf: (r) => r.id,
-                  searchText: (r) => [r.place, whoOf(r), ?stateOf(r)].join(' '),
-                  onOpen: (r) => unawaited(_open(context, ref, r)),
-                  empty: Text(l10n.spaceRentalToComeNone),
-                  cardBuilder: (context, r) => ListTile(
-                    key: ValueKey('rental-to-come-${r.id}'),
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(whenOf(r)),
-                    subtitle: Text(
-                      [
-                        [r.place, whoOf(r)].where((t) => t.isNotEmpty).join(' · '),
-                        ?stateOf(r),
-                      ].join('\n'),
-                    ),
-                    onTap: () => unawaited(_open(context, ref, r)),
+            : RecordsTable<_Row>(
+                tableId: 'rentals-to-come',
+                rows: rows,
+                keyOf: (r) => r.id,
+                searchText: (r) => [r.place, whoOf(r), ?stateOf(r)].join(' '),
+                onOpen: (r) => unawaited(_open(context, ref, r)),
+                empty: Text(l10n.spaceRentalToComeNone),
+                cardBuilder: (context, r) => ListTile(
+                  key: ValueKey('rental-to-come-${r.id}'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(whenOf(r)),
+                  subtitle: Text(
+                    [
+                      [r.place, whoOf(r)].where((t) => t.isNotEmpty).join(' · '),
+                      ?stateOf(r),
+                    ].join('\n'),
                   ),
-                  columns: [
-                    RecordColumn(
-                      id: 'when',
-                      label: l10n.stockWhenLabel,
-                      flex: 4,
-                      hideable: false,
-                      cell: (_, r) => Column(
-                        key: ValueKey('rental-to-come-${r.id}'),
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(whenOf(r), overflow: TextOverflow.ellipsis),
-                          // under the time, not in a column that is empty for nearly every rental
-                          if (stateOf(r) case final state?)
-                            Text(state, style: Theme.of(context).textTheme.bodySmall, overflow: TextOverflow.ellipsis),
-                        ],
-                      ),
-                    ),
-                    RecordColumn(
-                      id: 'place',
-                      label: l10n.spaceRentalPlaceColumn,
-                      flex: 4,
-                      cell: (_, r) => Text(r.place, overflow: TextOverflow.ellipsis),
-                    ),
-                    RecordColumn(
-                      id: 'customer',
-                      label: l10n.invoicingColCustomer,
-                      flex: 3,
-                      cell: (_, r) => Text(whoOf(r), overflow: TextOverflow.ellipsis),
-                    ),
-                  ],
+                  onTap: () => unawaited(_open(context, ref, r)),
                 ),
+                columns: [
+                  RecordColumn(
+                    id: 'when',
+                    label: l10n.stockWhenLabel,
+                    flex: 4,
+                    hideable: false,
+                    cell: (_, r) => Column(
+                      key: ValueKey('rental-to-come-${r.id}'),
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(whenOf(r), overflow: TextOverflow.ellipsis),
+                        // under the time, not in a column that is empty for nearly every rental
+                        if (stateOf(r) case final state?)
+                          Text(state, style: Theme.of(context).textTheme.bodySmall, overflow: TextOverflow.ellipsis),
+                      ],
+                    ),
+                  ),
+                  RecordColumn(
+                    id: 'place',
+                    label: l10n.spaceRentalPlaceColumn,
+                    rank: 2,
+                    flex: 4,
+                    cell: (_, r) => Text(r.place, overflow: TextOverflow.ellipsis),
+                  ),
+                  RecordColumn(
+                    id: 'customer',
+                    label: l10n.invoicingColCustomer,
+                    rank: 1,
+                    flex: 3,
+                    cell: (_, r) => Text(whoOf(r), overflow: TextOverflow.ellipsis),
+                  ),
+                ],
               );
       },
     );
