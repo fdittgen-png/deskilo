@@ -176,6 +176,7 @@ operator_wake_business_v1 | same | writes no money, only a notice or a record in
 order_payment_deposit_v1 | same | works the document out and takes everything back | -
 pair_bank_lines_v1 | request | the request id is unique in bank_line_closures | supabase/tests/database/1378_bank_statement_counts.sql
 pay_bill_from_bank_line_v1 | request | the first answer is given again from purchase_requests, through record_supplier_payment_v1 | supabase/tests/database/1378_bank_statement_counts.sql
+pay_credited_bill_from_bank_line_v1 | request | the first answer is given again from purchase_requests before any credit is given back | supabase/tests/database/1590_a_payment_crosses_a_credit_note.sql
 payment_adjustment_put_v1 | job | the message of the provider: the payment is locked and its state or its own number is kept once | supabase/tests/database/provider_adjustments.sql
 payment_adjustment_say_v1 | state | the payment is locked; the same answer is not written twice | -
 payment_reconciliation_finish_v1 | job | the message has its own id and lease, kept once | supabase/tests/database/450_open_payment_reconciliation.sql

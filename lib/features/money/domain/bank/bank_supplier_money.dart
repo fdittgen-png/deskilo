@@ -6,6 +6,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'bank_line_targets.dart' show BillCandidate;
+
 /// A supplier's credit note as a movement names it: money it paid back
 /// ([refundId] set), or money it could pay back.
 @immutable
@@ -114,6 +116,7 @@ class BankSupplierMoney {
     this.leftCents = 0,
     this.credits = const [],
     this.waitingBills = const [],
+    this.crossedBills = const [],
   });
 
   /// Read from the movement's own row.
@@ -122,6 +125,7 @@ class BankSupplierMoney {
     leftCents: r.intOrNull('supplier_refund_left_cents') ?? 0,
     credits: [for (final x in r.list('supplier_credit_candidates')) SupplierRefund.fromJson(x)],
     waitingBills: [for (final x in r.list('waiting_bills')) ?WaitingBill.fromJson(x)],
+    crossedBills: [for (final x in r.list('crossed_bills')) BillCandidate.fromJson(x)],
   );
 
   /// The refunds money in carries.
@@ -136,6 +140,9 @@ class BankSupplierMoney {
   /// The bills money out would pay if they did not wait.
   final List<WaitingBill> waitingBills;
 
+  /// The bills a credit note lowered and money out pays all the same, one of its very amount first.
+  final List<BillCandidate> crossedBills;
+
   /// Money in carries a refund, has something left, and another credit of the supplier could take it.
   bool get goesOn => refunds.isNotEmpty && leftCents > 0 && credits.isNotEmpty;
 
@@ -145,5 +152,6 @@ class BankSupplierMoney {
     leftCents: leftCents,
     credits: [for (final c in credits) c.called(named(c.supplier))],
     waitingBills: [for (final b in waitingBills) b.called(named(b.supplier))],
+    crossedBills: [for (final b in crossedBills) b.called(named(b.supplier))],
   );
 }

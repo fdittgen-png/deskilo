@@ -6476,6 +6476,37 @@
       }
     }
   },
+  "bankOutCrossedFacts": "{what} · credit note of {credited}, {amount} left",
+  "@bankOutCrossedFacts": {
+    "description": "One such bill: its number and due date, what its credit notes took off, and what remains of it; credited and amount arrive formatted.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "credited": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutCrossedHeading": "Bills a credit note lowered",
+  "@bankOutCrossedHeading": {
+    "description": "Bank line review, money out: heading over bills a supplier's credit note lowered and the movement pays in full all the same."
+  },
+  "bankOutCrossedOwes": "Pays {paid}, with what the credit note took off. The supplier then owes you {owed}.",
+  "@bankOutCrossedOwes": {
+    "description": "Said once such a bill is chosen: what the movement pays, and what the supplier owes the business afterwards; paid and owed arrive formatted.",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "owed": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutEquation": "{due} due, {paid} paid, {left} still due",
   "@bankOutEquation": {
     "description": "What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.",

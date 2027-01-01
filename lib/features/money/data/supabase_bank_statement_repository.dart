@@ -253,7 +253,7 @@ class SupabaseBankStatementRepository with SupabaseBankRecordedPaymentCalls impl
     String lineId, {
     required BillCandidate bill,
     required String requestId,
-  }) => bankLineStatus('pay_bill_from_bank_line_v1', {
+  }) => bankLineStatus(bill.creditedCents > 0 ? 'pay_credited_bill_from_bank_line_v1' : 'pay_bill_from_bank_line_v1', {
     'p_line_id': lineId,
     'p_obligation_id': bill.obligationId,
     'p_revision': bill.revision,

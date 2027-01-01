@@ -1897,6 +1897,9 @@
       }
     }
   },
+  "bankOutCrossedFacts": "{what} · nota di credito di {credited}, restano {amount}",
+  "bankOutCrossedHeading": "Fatture ridotte da una nota di credito",
+  "bankOutCrossedOwes": "Paga {paid}, compreso quanto la nota di credito aveva tolto. Il fornitore Le deve allora {owed}.",
   "bankOutEquation": "{due} da pagare, {paid} pagato, {left} ancora da pagare",
   "@bankOutEquation": {
     "description": "What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.",

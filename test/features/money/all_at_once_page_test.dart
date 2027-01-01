@@ -2,6 +2,8 @@
 //
 // The page of an accepted quote and of a confirmed order offers one press for order, delivery and invoice, and says what is
 // missing when a step does not go through.
+import 'dart:async';
+
 import 'package:deskilo/app/goods_leave_from.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/ui/form_kit.dart' show AppDateField;
@@ -49,8 +51,8 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-/// Opens the accepted quote of three goods, with [mugs] and two caps in stock at MAIN.
-Future<(AtOnceDesk, GoRouter)> _open(WidgetTester tester, {String mugs = '25'}) async {
+/// Opens the accepted quote of three goods, with [mugs] and two caps in stock at MAIN; the stock answers after [slow].
+Future<(AtOnceDesk, GoRouter)> _open(WidgetTester tester, {String mugs = '25', Future<void>? slow}) async {
   tester.view.physicalSize = const Size(1000, 1800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -72,9 +74,10 @@ Future<(AtOnceDesk, GoRouter)> _open(WidgetTester tester, {String mugs = '25'}) 
         if (!_seams.any((s) => identical(s, o))) o,
       goodsLeaveFromProvider.overrideWithValue('MAIN'),
       goodsInStockProvider.overrideWith(
-        (ref, item) async => <PlaceStock>[
-          (itemId: item, variantId: null, quantity: ExactQuantity.parse(stock[item]!), unit: 'C62'),
-        ],
+        (ref, item) async {
+          await slow;
+          return <PlaceStock>[(itemId: item, variantId: null, quantity: ExactQuantity.parse(stock[item]!), unit: 'C62')];
+        },
       ),
       goodsDeliveryPortProvider.overrideWithValue(desk.port),
       deliveryCodesReadableProvider.overrideWith((ref) => true),
@@ -130,6 +133,40 @@ void main() {
     await _open(tester, mugs: '24');
     expect(_key('quote-all-at-once'), findsNothing);
     expect(_key('quote-make-order'), findsOneWidget);
+  });
+
+  /// Whether the button [key] of the page can be pressed.
+  bool awake(WidgetTester tester, String key) =>
+      tester.widget<ButtonStyleButton>(find.descendant(of: _key(key), matching: find.bySubtype<ButtonStyleButton>(), matchRoot: true)).enabled;
+
+  testWidgets('while the stock is read the one press keeps its place and rests, and no button moves when it comes', (tester) async {
+    final stock = Completer<void>();
+    await _open(tester, slow: stock.future);
+    expect(awake(tester, 'quote-all-at-once'), isFalse);
+    expect(awake(tester, 'quote-make-order'), isFalse, reason: 'it may still move');
+    final before = [for (final k in ['quote-all-at-once', 'quote-make-order']) tester.getRect(_key(k))];
+    stock.complete();
+    await _settle(tester);
+    expect(awake(tester, 'quote-all-at-once'), isTrue);
+    expect(awake(tester, 'quote-make-order'), isTrue);
+    expect([for (final k in ['quote-all-at-once', 'quote-make-order']) tester.getRect(_key(k))], before);
+  });
+
+  testWidgets('a stock that cannot be read offers the single steps, and an order rests like a quote', (tester) async {
+    final stock = Completer<void>();
+    final (desk, router) = await _open(tester, slow: stock.future);
+    final id = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).read(currentWorkspaceProvider).value!.id;
+    await desk.orders.fromQuote(id, 'quote-1');
+    final draft = (await desk.orders.orderById(id, 'order-1')).draft!;
+    await desk.orders.confirm(id, 'order-1', revision: draft.revision, version: draft.draftVersion);
+    router.go('/money/orders/order-1');
+    await _settle(tester);
+    expect(awake(tester, 'order-all-at-once'), isFalse);
+    expect(awake(tester, 'order-deliver'), isFalse);
+    stock.completeError(StateError('no answer'));
+    await _settle(tester);
+    expect(_key('order-all-at-once'), findsNothing);
+    expect(awake(tester, 'order-deliver'), isTrue);
   });
 
   testWidgets('something is different: nothing is made, the single steps stand beside', (tester) async {

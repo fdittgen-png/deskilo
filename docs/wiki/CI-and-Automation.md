@@ -41,7 +41,7 @@ GitHub displays **workflow names** in the Actions sidebar and **job names** as s
 | `quality · database` | The database disciplines, or an independently recorded classifier verdict that they do not apply |
 | `quality · report` | The complete quality table, its inputs, and all required upstream jobs |
 
-The earlier `strict: false` observation is historical, not the current enforcement claim. Repository policy still requires successful checks for the exact candidate before merging; source-controlled workflow logic alone cannot force that wait. Readiness also requires the correct migration sequence and regenerated outputs when the target changes.
+**The checks count only when they ran with the newest `master` in the branch** (since 1 January 2027). Two pull requests can each be green and break `master` together. The committed rules ask GitHub for it (`strict_required_status_checks_policy`), and every session checks it by itself right before it merges, because an administrator's account may pass over the rule: [the exact step](https://github.com/fdittgen-png/deskilo/blob/master/docs/AGENT_RULES.md#decide-commit-never-park-owner-2026-10-25). Source-controlled workflow logic alone cannot force that wait. Readiness also requires the correct migration sequence and regenerated outputs when the target changes.
 
 A green code aggregate includes the shard verdicts. Additional native and format checks remain useful evidence. If platform protection is configured to require these results, changes to their names must be coordinated with those settings.
 
