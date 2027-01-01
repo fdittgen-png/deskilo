@@ -280,6 +280,7 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
               items: [for (final s in RoomRentalStatus.values) (s, roomRentalStatusLabel(l10n, s))],
               onChanged: (v) => choose(() => _status = v ?? _status),
             ),
+            const FormGap(),
             AppTextField(
               key: const ValueKey('room-rent-cost'),
               controller: _cost,
@@ -288,6 +289,7 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
                 decimal: true,
               ),
             ),
+            const FormGap(),
             AppTextField(
               key: const ValueKey('room-rent-fee'),
               controller: _fee,

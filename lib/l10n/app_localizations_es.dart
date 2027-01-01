@@ -57945,7 +57945,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalSessionNothingToTake =>
-      'Nada de lo que tiene esta persona paga esta sesión.';
+      'No hay ningún bono ni membresía válidos para esta sesión.';
 
   @override
   String get refusalSessionOfferExpired =>

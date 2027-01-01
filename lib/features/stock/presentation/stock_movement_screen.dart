@@ -15,6 +15,7 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
@@ -93,8 +94,11 @@ class _Detail extends ConsumerWidget {
         : m.unitCost == null
         ? l10n.stockCostUnknown
         : appFormatOf(context).exactMinor(m.unitCost!, currency);
-    Widget row(String key, String label, String value) => ListTile(
-      key: ValueKey('stock-movement-$key'),
+    // goods that came back have their condition in words; no other goods have a return to ask for
+    final key = (workspaceId: m.workspaceId, movementId: m.id);
+    final notes = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockReturns) ? ref.watch(stockReturnNotesProvider(key)) : null;
+    Widget row(String name, String label, String value) => ListTile(
+      key: ValueKey('stock-movement-$name'),
       title: Text(label),
       subtitle: Text(value),
     );
@@ -124,6 +128,9 @@ class _Detail extends ConsumerWidget {
         // a loss says why; one recorded without its cause says that it has none
         if (m.reason == StockTakeOutReason.loss.name) row('loss-cause', l10n.stockLossCauseLabel, m.lossCause == null ? l10n.stockLossCauseNone : stockLossCauseText(l10n, m.lossCause!)),
         if (m.lossNote case final note?) row('loss-note', l10n.stockLossNoteRow, note),
+        if (notes?.value?[m.id] case final note?) row('return-note', l10n.stockLossNoteRow, note),
+        if (notes case AsyncError(:final error, isLoading: false))
+          StockReadFailed(keyName: 'stock-return-notes', error: error, onRetry: () => ref.invalidate(stockReturnNotesProvider(key))),
         row('cost', l10n.stockCostLabel, cost),
         _Reversals(movement: m),
         // #4173 — where it came from: the receipt, the order, the bills and their payments, as recorded.
@@ -152,6 +159,7 @@ class _Reversals extends ConsumerWidget {
     final mayManage = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock);
     final key = (workspaceId: movement.workspaceId, movementId: movement.id);
     final allows = ref.watch(stockReversibleProvider(key));
+    final notes = ref.watch(stockReturnNotesProvider(key)).settled ?? const <String, String>{}; // empty-ok: the page above says what failed
     return Column(
       key: const ValueKey('stock-reversals'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,10 +192,12 @@ class _Reversals extends ConsumerWidget {
                   dense: true,
                   key: ValueKey('stock-reversal-${r.lineId}'),
                   title: Text(l10n.stockReversalEntry(_kindText(l10n, r.kind), stockQuantityShown(context, r.quantity, movement.unit))),
-                  subtitle: switch (r.again) {
-                    true => Text(l10n.stockReversalAgainEntryYes),
-                    false => Text(l10n.stockReversalAgainNo),
-                    null => null,
+                  subtitle: switch ([
+                    ?notes[r.movementId],
+                    ?switch (r.again) { true => l10n.stockReversalAgainEntryYes, false => l10n.stockReversalAgainNo, null => null },
+                  ]) {
+                    [] => null,
+                    final said => Text(said.join('\n')),
                   },
                 ),
               if (mayManage && !a.fullyReversed)
@@ -242,6 +252,7 @@ class _Reversals extends ConsumerWidget {
       ),
       reads: [
         stockReversibleProvider((workspaceId: movement.workspaceId, movementId: movement.id)),
+        stockReturnNotesProvider((workspaceId: movement.workspaceId, movementId: movement.id)),
         ...stockLedgerReads,
       ],
     );

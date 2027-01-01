@@ -86629,7 +86629,7 @@ abstract class AppLocalizations {
   /// #3633 the words of a session entitlement's refusal (1074)
   ///
   /// In en, this message translates to:
-  /// **'Nothing this person holds pays for this session.'**
+  /// **'There is no valid pass or membership for this session.'**
   String get refusalSessionNothingToTake;
 
   /// #3632 a session booking refused

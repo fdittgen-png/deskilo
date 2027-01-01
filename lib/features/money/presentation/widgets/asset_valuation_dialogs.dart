@@ -224,12 +224,14 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
               label: l10n.valuationFieldSource,
               maxLength: TextLimits.valuationSourceSystem,
             ),
+            const FormGap(),
             AppTextField(
               key: const ValueKey('valuation-reference'),
               controller: _reference,
               label: l10n.valuationFieldReference,
               maxLength: TextLimits.valuationSourceReference,
             ),
+            const FormGap(),
             AppDropdownField<String>(
               key: const ValueKey('valuation-movements'),
               value: _movements,

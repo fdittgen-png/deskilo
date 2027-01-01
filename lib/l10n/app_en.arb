@@ -76212,7 +76212,7 @@
   "@refusalSessionNoteNotAssigned": {
     "description": "#5253 refusal DKO14 not_assigned: the note of a session the caller does not give, without the booking rights"
   },
-  "refusalSessionNothingToTake": "Nothing this person holds pays for this session.",
+  "refusalSessionNothingToTake": "There is no valid pass or membership for this session.",
   "@refusalSessionNothingToTake": {
     "description": "#3633 the words of a session entitlement's refusal (1074)"
   },

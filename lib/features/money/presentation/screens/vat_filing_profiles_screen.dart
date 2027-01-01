@@ -172,7 +172,9 @@ List<Widget> _draftFields(_Draft d, AppLocalizations l10n, VoidCallback refresh)
       },
     ),
     AppTextField(key: const ValueKey('vat-filer-office'), controller: d.fields[_fOffice], label: l10n.vatFilingProfileTaxOffice),
+    const FormGap(),
     AppTextField(key: const ValueKey('vat-filer-office-code'), controller: d.fields[_fOfficeCode], label: l10n.vatFilingProfileTaxOfficeCode),
+    const FormGap(),
     AppDropdownField<String>(
       key: const ValueKey('vat-filer-period'),
       label: l10n.vatDeclPeriodField,
@@ -192,6 +194,7 @@ List<Widget> _draftFields(_Draft d, AppLocalizations l10n, VoidCallback refresh)
       AppTextField(key: const ValueKey('vat-filer-tax-number'), controller: d.fields[_fTaxNumber], label: l10n.vatDeclFilingTaxNumberField),
     if (asked.contains('italianDeclarant')) ...[
       AppTextField(key: const ValueKey('vat-filer-it-cf'), controller: d.fields[_fFiscalCode], label: l10n.vatDeclFilingItDeclarantCf),
+      const FormGap(),
       AppDropdownField<String>(
         key: const ValueKey('vat-filer-it-role'),
         label: l10n.vatDeclFilingItDeclarantRole,

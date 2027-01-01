@@ -420,6 +420,14 @@ final stockReversibleProvider = FutureProvider.autoDispose
       name: 'stockReversibleProvider',
     );
 
+/// What was written about the goods that came back of a movement, and about its own when it is a return, by the movement.
+final stockReturnNotesProvider = FutureProvider.autoDispose
+    .family<Map<String, String>, ({String workspaceId, String movementId})>(
+      (ref, key) => ref.watch(stockReversalsProvider).notes(key.workspaceId, key.movementId),
+      retry: (_, _) => null,
+      name: 'stockReturnNotesProvider',
+    );
+
 /// The counts of a business, newest first.
 final stockCountsProvider = FutureProvider.autoDispose
     .family<List<StockCountRow>, String>(

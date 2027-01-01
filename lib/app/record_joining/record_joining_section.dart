@@ -28,7 +28,7 @@ import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
-import '../person_roles/person_roles.dart' show PersonKey;
+import '../person_roles/person_roles.dart' show PersonKey, PersonRoles;
 import 'record_join_task.dart';
 import 'record_join_words.dart';
 import 'record_joining_providers.dart';
@@ -80,6 +80,8 @@ class RecordJoiningSection extends ConsumerWidget {
     if (!on || !rights.contains(WorkspacePermission.manageMembers)) return const SizedBox.shrink();
     final member = ref.watch(workspaceMembersProvider).settled?.where((m) => m.id == who.personId).firstOrNull;
     if (member?.isKiosk ?? false) return const SizedBox.shrink();
+    // the roles stand above and grow line by line: the button below them comes once it will not move under the finger
+    if (PersonRoles.watch(ref, who).reading) return const SizedBox.shrink();
     final l10n = context.l10n;
     final list = openRecordJoiningsProvider(who.workspaceId);
     final read = ref.watch(list);

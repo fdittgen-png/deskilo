@@ -58210,7 +58210,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refusalSessionNothingToTake =>
-      'Rien de ce que cette personne détient ne paie cette séance.';
+      'Aucune carte ni aucun abonnement valable ne paie cette séance.';
 
   @override
   String get refusalSessionOfferExpired =>

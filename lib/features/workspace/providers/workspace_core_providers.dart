@@ -319,6 +319,13 @@ Future<List<Member>> myMemberships(Ref ref) async {
   return ref.watch(workspaceListRepositoryProvider).fetchMyMembers();
 }
 
+/// Whether the person joined a business and waits to be let in, as far as the memberships are read already: asked at the
+/// moment of a call, and never a reason to read them.
+final waitsToBeLetInProvider = Provider.autoDispose.family<bool, String>((ref, workspaceId) =>
+    ref.exists(myMembershipsProvider) &&
+    (ref.read(myMembershipsProvider).value ?? const <Member>[])
+        .any((m) => m.workspaceId == workspaceId && m.status == MemberStatus.pending));
+
 /// Features enabled for the active workspace (#146). Deriving from
 /// [currentWorkspace] is what makes flags "apply on connect": switching
 /// profiles (#89) or refetching workspaces recomputes the set with the
