@@ -3,9 +3,8 @@
 // What belongs to a project of the Demo beside its work, by the rules of the server's `project_documents` and of the
 // orders and bills in its `project_overview`: customer orders and their invoices, the invoices of the work, credit notes,
 // purchase orders and bills, each once.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice, countedMonthOf;
 
-import '../../../features/money/domain/invoiced_months.dart';
 import '../seed/purchasing/demo_purchasing_domain.dart';
 import 'demo_money.dart';
 import 'demo_orders_domain.dart' show CustomerOrder, OrderStatus;

@@ -30,7 +30,6 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/asset_valuation.dart';
-import '../../../features/money/domain/invoiced_months.dart';
 import '../../../features/money/domain/purchase.dart';
 import '../../../features/money/domain/workspace_asset.dart';
 import '../../../features/workspace/domain/kpi_contract.dart';

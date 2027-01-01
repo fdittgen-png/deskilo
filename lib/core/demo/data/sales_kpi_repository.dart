@@ -12,7 +12,6 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/billing_rules.dart';
-import '../../../features/money/domain/invoiced_months.dart';
 import '../../../features/money/domain/room_rental.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/kpi_sales.dart';

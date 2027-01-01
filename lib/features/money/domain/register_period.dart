@@ -4,7 +4,6 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import 'invoiced_months.dart';
 
 /// An inclusive window of days the invoice register is narrowed to, read
 /// from the `from` / `to` address parameters (`YYYY-MM` or `YYYY-MM-DD`).

@@ -34,6 +34,7 @@ export 'src/invoice_receipt.dart';
 export 'src/invoice_seller_kind.dart';
 export 'src/invoice_ubl.dart';
 export 'src/invoice_ubl_check.dart';
+export 'src/invoiced_months.dart';
 export 'src/ledger_entry.dart';
 export 'src/line_track.dart';
 export 'src/match_money.dart';

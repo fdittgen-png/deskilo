@@ -3,8 +3,11 @@
 // Which invoices count as invoiced, and in which month: the one rule of every
 // figure that says what a business invoiced, on the server (`invoice_month`
 // and `invoiced_in`) and here for the pages and the Demo.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+
+import 'invoice.dart';
+import 'invoice_day.dart';
+import 'invoice_kind.dart';
 
 /// The month (`2026-05`) the invoice [i] counts in: its billing month, else the
 /// month it was issued ([InvoiceDay.issuedOn], a day of the business). A credit
