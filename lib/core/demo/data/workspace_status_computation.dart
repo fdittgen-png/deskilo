@@ -3,7 +3,6 @@
 // #2327 — the demonstration's workspace status, computed from the fake's
 // own invoices and ledger the way `workspace_status` (0167) computes them,
 // so the demo's status agrees with its money pages instead of reading zero.
-import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/invoiced_months.dart';
 import 'package:deskilo/features/money/domain/workspace_status.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';

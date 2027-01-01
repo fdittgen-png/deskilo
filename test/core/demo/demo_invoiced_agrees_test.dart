@@ -58,7 +58,7 @@ void main() {
       dayOf: (at) => DateTime(at.year, at.month, at.day),
     ).read(money.invoices);
     final [year, number] = [for (final part in month.split('-')) int.parse(part)];
-    final page = monthOf(receivables, DateTime(year, number, 15), received: const []).invoiced.byCurrency;
+    final page = monthOf(receivables, DateTime(year, number, 15)).invoiced.byCurrency;
     expect(page.keys.where((c) => c != key.currency), isEmpty, reason: '${key.label} invoices in one currency');
     final register = RegisterPeriod.parse(month, month)!.listed(money.invoices);
     return {

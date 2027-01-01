@@ -20,7 +20,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/accounting_view.dart';
-import '../../domain/export_reach.dart' show ExportWindow;import '../../domain/register_csv.dart';
+import '../../domain/export_reach.dart' show ExportWindow;
+import '../../domain/register_csv.dart';
 import '../../domain/register_period.dart';
 import '../../providers/money_providers.dart';
 import '../accounting_export.dart';
@@ -70,7 +71,7 @@ class _InvoiceRegisterScreenState
   }
 
   /// null = every year. An accountant works a fiscal year at a time, and
-  /// the SAF-T export takes exactly what the register shows.
+  /// the SAF-T export takes the documents issued in the days the register is narrowed to.
   int? _year;
 
   /// An export is running: the one command the register owns.

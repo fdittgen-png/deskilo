@@ -20,6 +20,8 @@ Future<DemoMoney> _seed() async {
       period: period,
     );
   }
+  // the oldest first, so that the bill of a month is issued in it
+  money.invoices.sort((a, b) => a.period!.compareTo(b.period!));
   for (var i = 0; i < money.invoices.length; i++) {
     money.invoices[i] = money.invoices[i].copyWith(
       issuedAt: DateTime(2026, 5 + i, 3),

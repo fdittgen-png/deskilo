@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/core/settings/setting_defaults.g.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
-import 'package:deskilo/features/money/domain/billing_rules.dart';
-import 'package:deskilo/features/money/domain/invoiced_months.dart';
 import 'package:deskilo/features/money/domain/recorded_payments.dart';
 
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'demo_kpi_domain.dart';
 import 'demo_money.dart';

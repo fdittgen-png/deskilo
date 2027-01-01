@@ -41,14 +41,14 @@ begin
   v_now_month := to_char(public.business_now(p_workspace_id) at time zone v_tz, 'YYYY-MM');
   -- [local midnight of the first month, local midnight after the last).
   v_start := to_date(p_from, 'YYYY-MM')::timestamp at time zone v_tz;
-  v_end := (to_date(p_to, 'YYYY-MM') + interval '1 month')::timestamp
+  v_end := (to_date(p_to, 'YYYY-MM') + make_interval(months => 1))::timestamp
              at time zone v_tz;
 
   select coalesce(sum(i.total_cents) filter (where i.total_cents > 0), 0),
          coalesce(-sum(i.total_cents) filter (where i.total_cents < 0), 0),
          count(*) filter (where i.total_cents > 0),
          bool_or(upper(coalesce(i.currency, v_currency)) <> upper(v_currency)),
-         case when public.workspace_was_dated(p_workspace_id) then max(i.issued_at) else max(i.modified_datetime) end
+         case when public.workspace_was_dated(p_workspace_id) then max(i.issued_at) else max(i.changed_at) end
     into v_invoiced, v_credit_notes, v_invoices, v_mixed, v_last
     from public.invoiced_in(p_workspace_id, p_from, p_to) i;
 
