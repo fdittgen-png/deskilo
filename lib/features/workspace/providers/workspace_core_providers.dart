@@ -323,8 +323,11 @@ Future<List<Member>> myMemberships(Ref ref) async {
 /// moment of a call, and never a reason to read them.
 final waitsToBeLetInProvider = Provider.autoDispose.family<bool, String>((ref, workspaceId) =>
     ref.exists(myMembershipsProvider) &&
-    (ref.read(myMembershipsProvider).value ?? const <Member>[])
-        .any((m) => m.workspaceId == workspaceId && m.status == MemberStatus.pending));
+    (ref
+            .read(myMembershipsProvider)
+            .value
+            ?.any((m) => m.workspaceId == workspaceId && m.status == MemberStatus.pending) ??
+        false));
 
 /// Features enabled for the active workspace (#146). Deriving from
 /// [currentWorkspace] is what makes flags "apply on connect": switching
