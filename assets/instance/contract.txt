@@ -8106,7 +8106,7 @@ routine public.operator_set_mcp_endpoint(p_url text) -> jsonb | function | defin
 routine public.operator_set_mcp_runtime(p_enabled boolean) -> jsonb | function | definer | volatile | exec:service_role | body:46902c960cbd
 routine public.operator_set_personal_home(p_kind text, p_url text, p_key text, p_installation_id uuid) -> jsonb | function | definer | volatile | exec: | body:862bc3e5136b
 routine public.operator_show_business_v1(p_workspace_id uuid, p_scenario text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8bd7b98ee04a
-routine public.operator_shown_businesses_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d87371687411
+routine public.operator_shown_businesses_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b8f6c6ee2199
 routine public.operator_wake_business_v1(p_workspace_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:773d8b798afc
 routine public.order_backlog_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:eb76e1b34966
 routine public.order_charges_reshared(p_workspace_id uuid, p_member_id uuid, p_lines jsonb, p_currency text, p_on date) -> jsonb | function | definer | stable | exec:service_role | body:f967026f981d

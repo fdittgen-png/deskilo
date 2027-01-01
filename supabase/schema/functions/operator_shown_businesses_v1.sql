@@ -13,7 +13,8 @@ begin
     'shown', coalesce((
       select jsonb_agg(jsonb_build_object(
                'business_id', w.id, 'name', w.name, 'scenario', s.scenario_key, 'since', s.shown_at, 'open', public.look_open(w.id),
-               'owner', public.profile_full_name(po), 'member', case when pm.id is not null then public.profile_full_name(pm) end,
+               'owner', coalesce(nullif(public.profile_full_name(po), ''), po.display_name),
+               'member', coalesce(nullif(public.profile_full_name(pm), ''), pm.display_name),
                'waits_for', coalesce((select jsonb_agg(distinct o.name) from public.workspaces o
                                        where o.id in (select unnest(s.related) union select m.workspace_id from public.members m where m.user_id in (s.owner_user, s.member_user))
                                          and not exists (select 1 from public.shown_businesses y where y.workspace_id = o.id)), '[]'::jsonb)) order by s.scenario_key, w.name, w.id)

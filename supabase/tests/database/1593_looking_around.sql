@@ -331,6 +331,9 @@ do $$ begin perform pg_temp.look_limit('instance.look_visits_per_day', 6); end $
 select is(pg_temp.look_enter('198.51.100.9'), 'ERR DKR38 day_full', 'all visitors together have a limit as well');
 select is((select count(*)::int from public.look_visits where caller ~ '203|198|2001'), 0, 'no address is kept');
 select is(pg_temp.look_as(1, $q$select public.operator_shown_businesses_v1() #>> '{days,0,visitors}'$q$), '4', 'the operator reads how many came');
+select is(pg_temp.look_as(1, $q$select min(s ->> 'owner') from jsonb_array_elements(public.operator_shown_businesses_v1() -> 'shown') s where s ->> 'name' = 'Mill'$q$),
+  (select min(p.display_name) from public.profiles p join public.shown_businesses b on b.owner_user = p.id where b.workspace_id = pg_temp.look_shop('Mill')::uuid),
+  'and through whose eyes, by the name they go by where no first and last name is written');
 update public.look_visits set ends_at = now() - interval '1 second';
 select is(pg_temp.look_try(pg_temp.look_head('Mill', 'owner')), 'ERR DKR38 visit_over 401', 'a visit ends');
 -- the day after: the salt and the visits are gone, the two numbers stay
