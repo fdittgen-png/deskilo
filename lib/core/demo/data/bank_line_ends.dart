@@ -73,16 +73,18 @@ class DemoPurchaseBankBills
   @override
   List<BillCandidate> creditedBills(String currency) => [
     for (final row in _open(currency))
-      if (_purchases.creditedCents(row.obligation) case final cents when cents > 0) _candidate(row, creditedCents: cents),
+      if (_purchases.creditedCents(row.obligation) case final cents when cents > 0)
+        _candidate(row, creditedCents: cents),
   ];
 
   @override
-  Future<T> givingBack<T>(BillCandidate bill, int cents, Future<T> Function(BillCandidate) pay) => _purchases.givingBackCredit(
-    bill.obligationId,
-    bill.revision,
-    cents,
-    () => pay(_candidate(_purchases.payables.firstWhere((r) => r.obligation.id == bill.obligationId))),
-  );
+  Future<T> givingBack<T>(BillCandidate bill, int cents, Future<T> Function(BillCandidate) pay) =>
+      _purchases.givingBackCredit(
+        bill.obligationId,
+        bill.revision,
+        cents,
+        () => pay(_candidate(_purchases.payables.firstWhere((r) => r.obligation.id == bill.obligationId))),
+      );
 
   /// The open payables to suppliers in [currency].
   Iterable<PayableRow> _open(String currency) => _purchases.payables.where(

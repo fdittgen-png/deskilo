@@ -8401,7 +8401,7 @@ routine public.purchase_lines_goods_vat() -> trigger | function | definer | vola
 routine public.purchase_lines_guard() -> trigger | function | definer | volatile | exec:service_role | body:4027b9abb41d
 routine public.purchase_lines_keep_variants(p_was jsonb, p_lines jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:83deb4c550b0
 routine public.purchase_needs_other_payer(p_ob purchase_obligations, p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:17ab3bbff477
-routine public.purchase_notes_to_give_back(p_obligation_id uuid) -> TABLE(allocation_id uuid, credit_document_id uuid, supplier_credit_id uuid, amount_cents bigint, place bigint) | function | definer | stable | exec:service_role | body:c3b648d9df4f
+routine public.purchase_notes_to_give_back(p_obligation_id uuid) -> TABLE(allocation_id uuid, credit_document_id uuid, supplier_credit_id uuid, amount_cents bigint, place bigint) | function | definer | stable | exec:service_role | body:e7f12899e751
 routine public.purchase_obligation_credit_link() -> trigger | function | definer | volatile | exec:service_role | body:72014b7ada91
 routine public.purchase_obligation_invoice(p_ob purchase_obligations) -> jsonb | function | definer | stable | exec:service_role | body:1b9672ee6aa2
 routine public.purchase_obligation_json(p_ob purchase_obligations) -> jsonb | function | definer | stable | exec:service_role | body:bd21c682ca75

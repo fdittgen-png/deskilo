@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.purchase_notes_to_give_back(p_obligation_id uu
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select a.id, a.credit_document_id, a.supplier_credit_id, a.amount_cents, row_number() over (order by a.created_datetime desc, a.id)
+  select a.id, a.credit_document_id, a.supplier_credit_id, a.amount_cents, row_number() over (order by a.created_datetime desc, a.id) -- real time: which note was applied last is evidence
     from public.purchase_settlement_allocations a
     join public.purchase_documents n on n.id = a.credit_document_id and n.workspace_id = a.workspace_id
    where a.obligation_id = p_obligation_id and a.kind = 'credit' and n.state = 'approved' and n.gives_way_to is null
