@@ -4,7 +4,7 @@
 -- receipt, also where two tills sold at the same moment or the prefix changed during the day. A list of a day's numbers has 10000
 -- after 9999. The preview of a stored configuration says which number series it cannot take in. Rolled back.
 begin;
-select plan(23);
+select plan(24);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -143,7 +143,7 @@ select is((select q.next_value from public.number_sequences q where q.workspace_
           'and the first business goes on where it was');
 select is((select public.number_sequence_format(q.workspace_id, q, q.next_value, now() - interval '40 days') from public.number_sequences q
             where q.workspace_id = pg_temp.u(102) and q.journal = 'quote'),
-          'Q-' || to_char(now() - interval '40 days', 'YYYY-MM') || '-10000', 'the month before could have reached its ten thousandth');
+          'Q-' || to_char((now() - interval '40 days') at time zone 'Europe/Paris', 'YYYY-MM') || '-10000', 'the month before could have reached its ten thousandth');
 select is(public.next_document_number(pg_temp.u(102), 'quote'), 'Q-' || to_char(public.workspace_today(pg_temp.u(102)), 'YYYY-MM') || '-0001',
           'the new month begins at 1, filled up to four digits');
 
@@ -178,6 +178,13 @@ select is((select e -> 'receipts' from jsonb_array_elements((select b -> 'entrie
              from public.till_postings(pg_temp.u(101), null, current_setting('t.today')::date, current_setting('t.today')::date, 'FR', 'Europe/Paris', 'EUR', true, '{}') b)) e
             where e ->> 'kind' = 'till_day'),
           '{"count": 4, "first": "T-9999", "last": "B-10002"}'::jsonb, 'and so does its entry in the books');
+-- the prefix is changed back on the same day: the last receipt is of the series that was used last
+set local session_replication_role = replica;
+update public.counter_receipts r set finalized_at = r.finalized_at + interval '10 minutes' where r.workspace_id = pg_temp.u(101) and r.number = 'T-10001';
+select is(public.counter_receipt_range(array(select r.id from public.counter_receipts r where r.workspace_id = pg_temp.u(101) and r.state = 'finalized')),
+          '{"count": 4, "first": "T-9999", "last": "T-10001"}'::jsonb, 'a series that goes on after another one has the last receipt');
+update public.counter_receipts r set finalized_at = r.finalized_at - interval '10 minutes' where r.workspace_id = pg_temp.u(101) and r.number = 'T-10001';
+set local session_replication_role = origin;
 
 -- three corrections of one day, each an entry of its own in the VAT of the till
 update public.number_sequences set prefix = 'C-', next_value = 9999 where workspace_id = pg_temp.u(101) and journal = 'receipt';

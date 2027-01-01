@@ -7,7 +7,8 @@
 --   * number_sequence_format fills a number up to the digits of its series and never shortens it: after 9999 comes 10000. A series
 --     narrowed to fewer digits than its counter has goes on in the same way. No number that was issued changes.
 --   * document_number_key puts numbers in the order of their series, where their text would put 10000 before 9999. Whatever names a
---     first or a last number, or lists the numbers of a day, asks it.
+--     first or a last number, or lists the numbers of a day, asks it. A day of a till that is not closed yet has no number: the VAT
+--     return and the books call it by the receipt issued first, by the time, as before.
 --   * The close of a day and its entry in the books name the first and the last receipt as the series counts them
 --     (counter_receipt_range).
 --   * The label of an order without a number of its own is filled up in the same way.
@@ -46,15 +47,16 @@ $function$;
 revoke execute on function public.document_number_key(text) from public, anon, authenticated;
 
 -- How many receipts p_receipts are, the first and the last of them. Two tills that sell at the same moment get their numbers one
--- after the other, whoever began first, so the number decides and not the time. Only another prefix is another series: series stand
--- in the order they began.
+-- after the other, whoever began first, so the number decides and not the time. Only another prefix is another series: the first is of
+-- the series that began first, the last of the one that was used last.
 create function public.counter_receipt_range(p_receipts uuid[]) returns jsonb language sql stable set search_path to 'public' as $function$
   select jsonb_build_object('count', count(*),
                             'first', (array_agg(r.number order by r.began, r.key collate "C"))[1],
-                            'last', (array_agg(r.number order by r.began desc, r.key collate "C" desc))[1])
+                            'last', (array_agg(r.number order by r.ended desc, r.key collate "C" desc))[1])
     from (select x.number, public.document_number_key(x.number) as key,
-                 min(x.finalized_at) over (partition by regexp_replace(x.number, '[0-9]+', '#', 'g')) as began
-            from public.counter_receipts x where x.id = any (p_receipts)) r;
+                 min(x.finalized_at) over series as began, max(x.finalized_at) over series as ended
+            from public.counter_receipts x where x.id = any (p_receipts)
+          window series as (partition by regexp_replace(x.number, '[0-9]+', '#', 'g'))) r;
 $function$;
 revoke execute on function public.counter_receipt_range(uuid[]) from public, anon, authenticated;
 
