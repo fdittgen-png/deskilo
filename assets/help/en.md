@@ -2514,6 +2514,7 @@ You want to know what the app sends when something goes wrong, or to stop it.
 - It says which app version, platform and kind of error, where in the app it happened, and the name the program itself gives the part that failed. It never carries what you typed, the error's own text, an e-mail address, a person's name or a key.
 - A refusal the app expects, such as a place that is already taken, is no error and is not sent.
 - Each person sends at most a set number of reports an hour, a report has a size limit, and the installation deletes reports after a set number of days. The operator sets all three.
+- A message that cannot name the cause ends with a **number for support**. Give it when you ask for help: the failure is found by it in this device's log, or in the server's log when the server failed. The number says nothing about you.
 - Off, nothing leaves the device: the error stays in this device's own log. An assistant connected to your account never sends a report.
 - Where a business turns on **Form timings**, the same switch also lets the app send how long each form took to show and what it waited for: the form's address pattern, the names of what it loaded and how long each part took. Never an id, a typed value, an e-mail address or a name; the installation cleans them again before keeping them. Off, no timing leaves the device.
 

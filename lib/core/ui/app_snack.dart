@@ -16,13 +16,14 @@ import 'kit/kit_metrics.dart';
 import 'me_kit/me_tokens.dart';
 
 /// The colours of a notice, the mark before its message, and its width where
-/// it does not take the window's; without one, a notice has the theme's
+/// it does not take the window's, and a line under the message; without one, a notice has the theme's
 /// default look.
 typedef _Look = ({
   Color background,
   Color foreground,
   Widget? leading,
   double? width,
+  String? detail,
 });
 
 /// Semantic snackbars (#209): every `showSnackBar` call site goes through
@@ -92,11 +93,11 @@ abstract final class AppSnack {
         foreground: scheme.onError,
         leading: null,
         width: null,
+        detail: detail,
       ),
       replace: replace,
       actions: [?action],
       wayOut: wayOut,
-      detail: detail,
     );
     if (wayOut?.ofPage ?? false) _goesWithPage(context, notice);
   }
@@ -127,6 +128,7 @@ abstract final class AppSnack {
         foreground: foreground,
         leading: _ScaleInCheck(color: foreground),
         width: narrow ? _narrowOn(context) : null,
+        detail: null,
       ),
       replace: replace,
       actions: [?secondaryAction, ?action],
@@ -163,7 +165,6 @@ abstract final class AppSnack {
     required bool replace,
     List<SnackBarAction> actions = const [],
     RefusalAction? wayOut,
-    String? detail,
   }) {
     assert(actions.isEmpty || wayOut == null, 'a way out is the only button of its notice');
     final messenger = ScaffoldMessenger.of(context);
@@ -179,13 +180,7 @@ abstract final class AppSnack {
     // refusal with its way out persists: there is something left to do.
     final assisted = actions.isNotEmpty && MediaQuery.accessibleNavigationOf(context);
     final waits = wayOut != null;
-    final said = detail == null
-        ? _content(text, look)
-        : Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [_content(text, look), _content(detail, look)],
-          );
+    final said = _content(text, look);
     // what the bar's one slot cannot hold, or cannot wrap, stands with the sentence
     final buttons = waits ? [_button(context, wayOut, look?.foreground)] : [if (actions.length > 1) ...actions];
     final width = look?.width ?? (Theme.of(context).extension<MeTokens>() == null ? null : _narrowOn(context));
@@ -269,6 +264,13 @@ abstract final class AppSnack {
   static Widget _content(String text, _Look? look) {
     if (look == null) return Text(text);
     final message = Text(text, style: TextStyle(color: look.foreground));
+    if (look.detail case final detail?) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [message, Text(detail, style: TextStyle(color: look.foreground))],
+      );
+    }
     final leading = look.leading;
     if (leading == null) return message;
     return Row(children: [leading, const SizedBox(width: 12), Expanded(child: message)]);
