@@ -5,7 +5,7 @@
 import { assert, assertEquals } from "jsr:@std/assert@1";
 import { fail, INTERNAL_ERROR, ok, refuse, refuseDb } from "./respond.ts";
 import { describeError, logLine, redactFields, requestIdOf, scrub } from "./log.ts";
-import { guard } from "./serve.ts";
+import { failureNumber, guard, guardJob, type JobDb } from "./serve.ts";
 
 const quietly = async <T>(run: () => Promise<T> | T): Promise<{ result: T; lines: string[] }> => {
   const lines: string[] = [];
@@ -169,4 +169,73 @@ Deno.test("#4412 a database client's error is described by its code and message"
     message: "permission denied",
   });
   assertEquals(describeError({ message: "no rows" }).type, "object");
+});
+
+const REQUEST = "3F2504e0-4f89-41d3-9a0c-0305e82c3301";
+/** A request as the scheduler sends it, with an id of its own. */
+const scheduled = (id = REQUEST) => new Request("http://x/job", { method: "POST", headers: { "x-request-id": id } });
+/** The service role of a test: what it was asked, and what it answers. */
+const keeping = (answer: () => { error: unknown } = () => ({ error: null })) => {
+  const asked: unknown[] = [];
+  const service = (): JobDb => ({
+    rpc: (fn, args) => {
+      asked.push([fn, args]);
+      return Promise.resolve(answer());
+    },
+  });
+  return { asked, service };
+};
+
+Deno.test("a failed run of a scheduled job is kept with the number of its log line, and with nothing of the error", async () => {
+  for (const fails of ["throws", "answers"]) {
+    const { asked, service } = keeping();
+    const { result, lines } = await quietly(() =>
+      guardJob("poll", service, (_, began) => {
+        began("deskilo-settlement-poll");
+        if (fails === "throws") throw new Error("the row of ada@example.test");
+        return Promise.resolve(refuse("claim_failed", 500));
+      })(scheduled())
+    );
+    assertEquals(result.status, 500);
+    assertEquals(asked, [["scheduled_job_failed_v1", { p_job: "deskilo-settlement-poll", p_number: "3f2504e0" }]]);
+    const line = lines.map((l) => JSON.parse(l)).find((l) => JSON.stringify(l).includes("scheduled_job_failed"));
+    assert(JSON.stringify(line).includes(REQUEST), "the number is the beginning of the id in the log");
+    assert(!JSON.stringify(line).includes("ada"));
+  }
+});
+
+Deno.test("a run that worked, a refusal and a call that is no run of a job keep nothing", async () => {
+  const { asked, service } = keeping();
+  const run = (status: number, job?: string) =>
+    guardJob("poll", service, (_, began) => {
+      if (job) began(job);
+      return Promise.resolve(ok({}, status));
+    })(scheduled());
+  await quietly(async () => {
+    await run(200, "deskilo-settlement-poll");
+    await run(401, "deskilo-settlement-poll");
+    await run(500);
+  });
+  assertEquals(asked, []);
+});
+
+Deno.test("a failure that cannot be kept changes nothing of the answer and is said in the log", async () => {
+  for (
+    const answer of [() => ({ error: { code: "08006" } }), (): { error: unknown } => {
+      throw new Error("no database");
+    }]
+  ) {
+    const { result, lines } = await quietly(() =>
+      guardJob("poll", keeping(answer).service, (_, began) => {
+        began("deskilo-settlement-poll");
+        return Promise.resolve(refuse("claim_failed", 500));
+      })(scheduled())
+    );
+    assertEquals([result.status, await result.json()], [500, { error: "claim_failed" }]);
+    assert(lines.some((l) => l.includes("job_failure_not_kept")));
+  }
+});
+
+Deno.test("only a drawn id gives a number", () => {
+  assertEquals([failureNumber(REQUEST), failureNumber("nightly-run"), failureNumber("")], ["3f2504e0", null, null]);
 });

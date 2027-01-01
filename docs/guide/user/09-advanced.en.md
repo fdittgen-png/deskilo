@@ -360,6 +360,7 @@ You run the installation and want to see what went wrong in the apps signed in t
 **Good to know**
 
 - A report is headed by the name the program gives the part that failed; an older app sends none, and then the kind of error stands there. Below are the kind of error and where in the app it happened, the app version, the platform, the time and its code. It never carries what a person typed, an e-mail address, a person's name or a key.
+- **Find a number** shows the report of the number a person read out to you. The same fault within an hour sends one report and keeps its number. A number without a report: the person switched reports off, uses an older app, or the report is no longer kept. If a server function failed, its log has the line too: the request id there begins with the number.
 - Only the installation's operator reads them; the businesses on the installation never see them.
 - In the settings, **Error reports per person and hour**, **Largest error report** and **Error reports kept for** set how many arrive, how large and for how long. Each person can switch reports off on their device.
 
@@ -410,6 +411,7 @@ Your server does part of the work by itself, at set times: payment reminders, in
 | **Late** | No run began for twice the time between two runs. | One job alone: a long run may still be going, look again an hour later. Several jobs: the scheduler stands still, restart the database in its dashboard. |
 | **failed and undid everything** | The last run broke off, and nothing it had begun was kept. | The next run tries again. If that one fails too, read the log of the database at the time shown (Supabase dashboard, Logs, Postgres): the full error stands there. |
 | **stuck** | The job did all the rest. It tries these records again at every run. | Tap the job: each record shows its kind, the reason and an id to copy. Tell the business what has to be put right. If the reason points to the log, look there at the time of the last run. |
+| **Its server function last failed on** | The scheduler handed the work over, and the function on your server answered with a failure. | The next run tries again. If the time moves on with every run, open the log of the server functions (Supabase dashboard, Edge Functions, Logs) and look for the number: the request id of the line begins with it. |
 | **Not set up on this server** | The job calls a function of your server, and the address of that function or its secret is missing. This is no fault while nobody uses it. | To use it, follow [the steps for operators](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation). |
 
 3. To switch the scheduler on: Supabase dashboard, Database, Extensions, pg_cron. Every Supabase project has it. On a Postgres server of your own, pg_cron has to be installed and started with the server first. The next runs then do what is due, so reminders and invoices that waited go out.

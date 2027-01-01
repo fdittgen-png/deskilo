@@ -21,7 +21,7 @@ import { sameSecret } from "../_shared/same_secret.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { describeError, logLine } from "../_shared/log.ts";
 import { ok, refuse } from "../_shared/respond.ts";
-import { guard } from "../_shared/serve.ts";
+import { type Began, guardJob, notScheduled } from "../_shared/serve.ts";
 
 const FN = "maintenance";
 
@@ -212,9 +212,16 @@ const JOBS: Record<
   "old-records-files": removeOldRecordsFiles,
 };
 
+/** The name in the scheduler of each of them. */
+const SCHEDULED: Record<string, string> = {
+  "invoice-originals-sweep": "deskilo-invoice-originals-sweep",
+  "old-records-files": "deskilo-old-records",
+};
+
 export async function handle(
   req: Request,
   deps: Deps = defaultDeps,
+  began: Began = notScheduled,
 ): Promise<Response> {
   if (req.method !== "POST") return refuse("method_not_allowed", 405);
   const delegated = refuseDelegated(req);
@@ -232,13 +239,14 @@ export async function handle(
   const job = String(body.job ?? "");
   const run = Object.hasOwn(JOBS, job) ? JOBS[job] : undefined;
   if (!run) return refuse("unknown_job", 400);
+  const requestId = began(SCHEDULED[job]);
   const service = deps.service();
   const startedAt = new Date(deps.now()).toISOString();
   let result: (JobResult & { lease?: string }) | null;
   try {
     result = await run(service);
   } catch (e) {
-    logLine("error", FN, "job_failed", { job, error: describeError(e) });
+    logLine("error", FN, "job_failed", { job, error: describeError(e) }, requestId);
     return refuse("job_failed", 500, undefined, { job });
   }
   if (!result) return ok({ job, skipped: "leased" });
@@ -260,6 +268,6 @@ export async function handle(
 }
 
 /** The function as it is served: whatever [handle] throws is the envelope (#4412). */
-export const serve = (deps: Deps = defaultDeps) => guard(FN, (req) => handle(req, deps));
+export const serve = (deps: Deps = defaultDeps) => guardJob(FN, deps.service, (req, began) => handle(req, deps, began));
 
 if (import.meta.main) Deno.serve(serve());

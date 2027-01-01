@@ -145,8 +145,9 @@ abstract interface class InstanceRepository {
 
   /// #4416 — the newest error reports the apps sent, older than [before]
   /// when given; for the installation's operator only (the server refuses
-  /// anyone else). A server without them answers none.
-  Future<List<InstanceTraceReport>> traceReports({DateTime? before});
+  /// anyone else). With [number] only the reports a person was shown that
+  /// number for. A server without them answers none.
+  Future<List<InstanceTraceReport>> traceReports({DateTime? before, String? number});
 
   /// #4731 — the forms' timings sent since [since]: every form, the slowest first, and the longest tasks; for the
   /// installation's operator only. A server without them answers none.

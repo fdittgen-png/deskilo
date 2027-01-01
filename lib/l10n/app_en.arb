@@ -41175,6 +41175,18 @@
       }
     }
   },
+  "instanceErrorReportFind": "Find a number",
+  "@instanceErrorReportFind": {
+    "description": "Error reports: label of the search for the number a person was shown with a failure."
+  },
+  "instanceErrorReportFindHint": "Eight letters and digits, as the person read them out.",
+  "@instanceErrorReportFindHint": {
+    "description": "Error reports: under that search, what such a number looks like."
+  },
+  "instanceErrorReportNoneOfNumber": "No error report carries this number.",
+  "@instanceErrorReportNoneOfNumber": {
+    "description": "Error reports: the search for a number found nothing."
+  },
   "instanceErrorReportStack": "Stack, redacted by the app",
   "@instanceErrorReportStack": {
     "description": "#4416 Instance console: heading of a report's stack"
@@ -41621,6 +41633,24 @@
   "instanceJobReasonServerRestarted": "The database was restarted during the run.",
   "@instanceJobReasonServerRestarted": {
     "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is server_restarted."
+  },
+  "instanceJobServiceFailed": "Its server function last failed on {when}.",
+  "@instanceJobServiceFailed": {
+    "description": "Diagnostics, Jobs: the server function that does the work of the job answered with a failure. when: date and time.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobServiceNumber": "Number in the server's log: {reference}",
+  "@instanceJobServiceNumber": {
+    "description": "Diagnostics, Jobs: the number of that failure. The placeholder reference is eight letters and digits as they are.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
   },
   "instanceJobStuck": "{count, plural, one{{count} stuck since {when}} other{{count} stuck, the first since {when}}}",
   "@instanceJobStuck": {

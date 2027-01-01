@@ -120,6 +120,17 @@ void main() {
     expect(supportNumberOf(appFailureFrom(error)), once);
   });
 
+  test('the same fault within the hour keeps its number, so the one report that is sent is found by it', () {
+    final stack = StackTrace.current;
+    for (var i = 0; i < 2; i++) {
+      logger.log(TraceLevel.error, 'form', 'try $i', error: StateError('try $i'), stackTrace: stack);
+    }
+    logger.log(TraceLevel.error, 'another form', 'failed', error: StateError('x'), stackTrace: stack);
+    final [other, second, first] = [for (final e in logger.entries) e.number];
+    expect(second, first);
+    expect(other, isNot(first));
+  });
+
   test('only the id of a request is taken from an answer, and a line that is no failure has no number', () {
     for (final id in ['Dana Example', 'DANA-1', 7, null]) {
       expect(serverFailureNumber(_functionFailed(id)), isNull);

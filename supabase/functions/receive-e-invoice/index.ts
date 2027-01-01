@@ -24,7 +24,7 @@ import { logLine } from "../_shared/log.ts";
 import { ok, refuse } from "../_shared/respond.ts";
 import { type Resolver, resolveHost, safeFetch } from "../_shared/safe_fetch.ts";
 import { sameSecret } from "../_shared/same_secret.ts";
-import { guard } from "../_shared/serve.ts";
+import { type Began, guardJob, notScheduled } from "../_shared/serve.ts";
 import { CALL_TIMEOUT_MS } from "./platform.ts";
 import { type Claim, type Db, errorKind, FN, Round, RUN_BUDGET_MS } from "./round.ts";
 
@@ -61,13 +61,14 @@ function mayReceive(req: Request, secret: string | undefined, serviceKey: string
 }
 
 /** One run over the businesses that are due. */
-export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Response> {
+export async function handle(req: Request, deps: Deps = defaultDeps, began: Began = notScheduled): Promise<Response> {
   if (req.method !== "POST") return refuse("method_not_allowed", 405);
   const delegated = refuseDelegated(req);
   if (delegated) return delegated;
   if (!mayReceive(req, deps.env("EINVOICE_RECEIVE_SECRET"), deps.env("SUPABASE_SERVICE_ROLE_KEY"))) {
     return refuse("not allowed", 401);
   }
+  const requestId = began("deskilo-einvoice-receive");
   const db = deps.service();
   const platformFetch = safeFetch(deps.fetch, deps.resolve);
   const started = deps.now();
@@ -77,7 +78,7 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   while (!spent()) {
     const claimed = await db.rpc("einvoice_receive_claim_v1", { p_run: run, p_lease_seconds: LEASE_SECONDS });
     if (claimed.error) {
-      logLine("error", FN, "claim_failed", { kind: errorKind(claimed.error) });
+      logLine("error", FN, "claim_failed", { kind: errorKind(claimed.error) }, requestId);
       return refuse("claim_failed", 500, undefined, { read });
     }
     const claim = ((claimed.data ?? []) as Claim[])[0];
@@ -104,6 +105,6 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
 }
 
 /** The function as it is served: whatever [handle] throws is the envelope. */
-export const serve = (deps: Deps = defaultDeps) => guard(FN, (req) => handle(req, deps));
+export const serve = (deps: Deps = defaultDeps) => guardJob(FN, deps.service, (req, began) => handle(req, deps, began));
 
 if (import.meta.main) Deno.serve(serve());

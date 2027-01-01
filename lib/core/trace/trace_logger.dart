@@ -175,6 +175,20 @@ class TraceLogger {
   /// Completes when all file writes issued so far have settled.
   Future<void> flush() => _io;
 
+  /// The numbers of the running hour, by what tells two faults apart.
+  final Map<String, ({String number, DateTime at})> _numbers = {};
+
+  /// The number of [error]. A [fault] that comes again within the hour keeps its first number: only its first report goes
+  /// to the installation, and that one has to be found whichever time the person reads the number out. A server function
+  /// that failed again names its own, which stands in its log.
+  String? _numberOf(Object error, String fault) {
+    final now = DateTime.now();
+    _numbers.removeWhere((_, given) => now.difference(given.at) >= const Duration(hours: 1));
+    final number = giveSupportNumber(error, server: serverNumberOf(error) ?? _numbers[fault]?.number);
+    if (number != null) _numbers.putIfAbsent(fault, () => (number: number, at: now));
+    return number;
+  }
+
   /// Records an entry. Never throws; file persistence is fire-and-forget.
   /// [source] is the program's own name for what failed ([TraceEntry.source]).
   void log(
@@ -198,7 +212,7 @@ class TraceLogger {
       source: source,
       number: error == null || level.index < TraceLevel.warn.index
           ? null
-          : giveSupportNumber(error, server: serverNumberOf(error)),
+          : _numberOf(error, '$area|${error.runtimeType}|${errorCodeOf(error)}|$stackTrace'),
     );
     _buffer.add(entry);
     if (_buffer.length > capacity) {

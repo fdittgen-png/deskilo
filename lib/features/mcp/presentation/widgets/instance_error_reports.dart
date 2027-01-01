@@ -14,7 +14,9 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/help_row.dart';
+import '../../../../core/ui/kit/search_field.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/instance_trace_report.dart';
 import '../../../workspace/providers/instance_providers.dart';
 
@@ -54,6 +56,15 @@ class _ErrorReportsListState extends ConsumerState<InstanceErrorReportsList> {
   /// The pages read so far, each by the instant its reports are older than.
   final _pages = <DateTime?>[null];
 
+  /// The number that is looked for, once it is whole; null shows every report.
+  String? _number;
+
+  /// What is typed, as the numbers are written; a part of a number looks for nothing.
+  void _look(String typed) {
+    final number = typed.trim().toLowerCase();
+    setState(() => _number = RegExp(r'^[a-z0-9]{8}$').hasMatch(number) ? number : null);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -63,7 +74,25 @@ class _ErrorReportsListState extends ConsumerState<InstanceErrorReportsList> {
         style: Theme.of(context).textTheme.titleMedium,
       ),
       const SizedBox(height: AppSpacing.sm),
+      AppSearchField(
+        fieldKey: const ValueKey('instance-error-reports-number'),
+        label: l10n.instanceErrorReportFind,
+        helper: l10n.instanceErrorReportFindHint,
+        onChanged: _look,
+      ),
+      const SizedBox(height: AppSpacing.sm),
+      if (_number case final number?) _OfNumber(number: number) else ..._all(l10n),
     ];
+    return ListView(
+      shrinkWrap: true,
+      padding: AppSpacing.lgAll,
+      children: children,
+    );
+  }
+
+  /// Every report, a page at a time, or why a page is not there.
+  List<Widget> _all(AppLocalizations l10n) {
+    final children = <Widget>[];
     List<InstanceTraceReport>? last;
     for (final before in _pages) {
       final provider = instanceTraceReportsProvider(before);
@@ -102,11 +131,28 @@ class _ErrorReportsListState extends ConsumerState<InstanceErrorReportsList> {
         ),
       );
     }
-    return ListView(
-      shrinkWrap: true,
-      padding: AppSpacing.lgAll,
-      children: children,
-    );
+    return children;
+  }
+}
+
+/// The reports of one number, or that there is none.
+class _OfNumber extends ConsumerWidget {
+  const _OfNumber({required this.number});
+
+  final String number;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provider = instanceTraceReportsOfNumberProvider(number);
+    return switch (ref.watch(provider)) {
+      AsyncData(:final value) when value.isEmpty => Text(
+        context.l10n.instanceErrorReportNoneOfNumber,
+        key: const ValueKey('instance-error-reports-none-of-number'),
+      ),
+      AsyncData(:final value) => Column(children: [for (final r in value) _ReportTile(report: r)]),
+      AsyncError(:final error) => ReadFailureBanner(error: error, onRetry: () => ref.invalidate(provider)),
+      _ => const LoadingView(),
+    };
   }
 }
 
@@ -138,6 +184,7 @@ class _ReportTile extends StatelessWidget {
           Text(facts),
           if (r.failureCode case final code?)
             Text(l10n.instanceErrorReportCode(code)),
+          if (r.supportNumber case final number?) Text(l10n.failureSupportNumber(number)),
         ],
       ),
       expandedCrossAxisAlignment: CrossAxisAlignment.start,

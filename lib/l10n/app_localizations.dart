@@ -46376,6 +46376,24 @@ abstract class AppLocalizations {
   /// **'{version} · {platform} · {time}'**
   String instanceErrorReportFacts(String version, String platform, String time);
 
+  /// Error reports: label of the search for the number a person was shown with a failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a number'**
+  String get instanceErrorReportFind;
+
+  /// Error reports: under that search, what such a number looks like.
+  ///
+  /// In en, this message translates to:
+  /// **'Eight letters and digits, as the person read them out.'**
+  String get instanceErrorReportFindHint;
+
+  /// Error reports: the search for a number found nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No error report carries this number.'**
+  String get instanceErrorReportNoneOfNumber;
+
   /// #4416 Instance console: heading of a report's stack
   ///
   /// In en, this message translates to:
@@ -46969,6 +46987,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The database was restarted during the run.'**
   String get instanceJobReasonServerRestarted;
+
+  /// Diagnostics, Jobs: the server function that does the work of the job answered with a failure. when: date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Its server function last failed on {when}.'**
+  String instanceJobServiceFailed(String when);
+
+  /// Diagnostics, Jobs: the number of that failure. The placeholder reference is eight letters and digits as they are.
+  ///
+  /// In en, this message translates to:
+  /// **'Number in the server\'s log: {reference}'**
+  String instanceJobServiceNumber(String reference);
 
   /// Diagnostics, Jobs: how many records the job cannot do, and since when the first of them. when: date and time.
   ///

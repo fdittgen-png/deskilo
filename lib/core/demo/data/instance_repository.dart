@@ -52,9 +52,9 @@ class FakeInstanceRepository implements InstanceRepository {
   final traceReportRows = <InstanceTraceReport>[];
 
   @override
-  Future<List<InstanceTraceReport>> traceReports({DateTime? before}) async => [
+  Future<List<InstanceTraceReport>> traceReports({DateTime? before, String? number}) async => [
     for (final r in traceReportRows)
-      if (before == null || r.reportedAt.isBefore(before)) r,
+      if ((before == null || r.reportedAt.isBefore(before)) && (number == null || r.supportNumber == number)) r,
   ].take(traceReportsPageSize).toList();
 
   /// #4731 — what the installation answers for the forms' timings.

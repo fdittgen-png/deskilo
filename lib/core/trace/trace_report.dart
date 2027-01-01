@@ -22,6 +22,7 @@ class TraceReport {
     required this.failureCode,
     required this.stack,
     this.source,
+    this.number,
   });
 
   /// A random id this device keeps; data only, the budget is the person's.
@@ -37,6 +38,9 @@ class TraceReport {
   /// The provider or the server function that failed, or null where the
   /// program has no name for it.
   final String? source;
+
+  /// The number the person was shown with the failure: drawn, so it says nothing of anybody.
+  final String? number;
 
   /// The redacted stack, cut to the installation's size cap.
   final String stack;
@@ -73,6 +77,9 @@ const _codeLimit = 80;
 /// sentence, an address or an id with its dashes is none.
 final _sourceName = RegExp(r'^[A-Za-z0-9_.]{1,80}$');
 
+/// What a number for support looks like; the installation checks the same.
+final _supportNumber = RegExp(r'^[a-z0-9]{8}$');
+
 /// [entry] as a report, or null when it is no error. The stack is scrubbed by
 /// the trace's redactor and cut so the whole report fits [maxBytes]. A source
 /// that does not look like a name is left out.
@@ -93,7 +100,11 @@ TraceReport? traceReportOf(
     final name? when _sourceName.hasMatch(name) => name,
     _ => null,
   };
-  final fixed = utf8.encode('$appVersion$platform$type${code ?? ''}${source ?? ''}').length;
+  final number = switch (entry.number) {
+    final drawn? when _supportNumber.hasMatch(drawn) => drawn,
+    _ => null,
+  };
+  final fixed = utf8.encode('$appVersion$platform$type${code ?? ''}${source ?? ''}${number ?? ''}').length;
   final stack = _fitBytes(redactTraceLine(entry.stack ?? ''), maxBytes - fixed);
   return TraceReport(
     deviceId: deviceId,
@@ -103,6 +114,7 @@ TraceReport? traceReportOf(
     failureType: type,
     failureCode: code,
     source: source,
+    number: number,
     stack: stack,
   );
 }

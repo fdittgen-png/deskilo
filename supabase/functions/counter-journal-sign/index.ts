@@ -21,7 +21,7 @@ import { refuseDelegated } from "../_shared/delegated.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 import { ok, refuse } from "../_shared/respond.ts";
 import { sameSecret } from "../_shared/same_secret.ts";
-import { guard } from "../_shared/serve.ts";
+import { type Began, guardJob, notScheduled } from "../_shared/serve.ts";
 
 const FN = "counter-journal-sign";
 
@@ -161,6 +161,7 @@ async function markTried(db: Db, entry: Waiting): Promise<void> {
 export async function handle(
   req: Request,
   deps: Deps = defaultDeps,
+  began: Began = notScheduled,
 ): Promise<Response> {
   if (req.method !== "POST") return refuse("method_not_allowed", 405);
   const delegated = refuseDelegated(req);
@@ -174,6 +175,7 @@ export async function handle(
   ) {
     return refuse("not allowed", 401);
   }
+  const requestId = began("deskilo-counter-journal-sign");
   const db = deps.service();
   const started = deps.now();
   const keys = new Map<string, SigningKey | null>();
@@ -187,7 +189,7 @@ export async function handle(
     if (waiting.error) {
       logLine("error", FN, "read_failed", {
         error: describeError(waiting.error),
-      });
+      }, requestId);
       return refuse("read_failed", 500, undefined, { signed });
     }
     // the database leaves out the businesses this run could not sign for: one never holds the others back
@@ -238,6 +240,6 @@ export async function handle(
 
 /** The function as it is served: whatever [handle] throws is the envelope (#4412). */
 export const serve = (deps: Deps = defaultDeps) =>
-  guard(FN, (req) => handle(req, deps));
+  guardJob(FN, deps.service, (req, began) => handle(req, deps, began));
 
 if (import.meta.main) Deno.serve(serve());

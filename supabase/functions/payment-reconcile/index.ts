@@ -45,7 +45,7 @@ import { clearReadableAgain } from "./unread_messages.ts";
 import { keepReport } from "../_shared/payment_adjustments.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 import { ok, refuse } from "../_shared/respond.ts";
-import { guard } from "../_shared/serve.ts";
+import { type Began, guardJob, notScheduled } from "../_shared/serve.ts";
 import { PROVIDER_CALL_TIMEOUT_MS } from "../_shared/limits.ts";
 
 const FN = "payment-reconcile";
@@ -296,6 +296,7 @@ export async function reconcileBusiness(
 export async function handle(
   req: Request,
   deps: Deps = defaultDeps,
+  began: Began = notScheduled,
 ): Promise<Response> {
   if (req.method !== "POST") return refuse("method_not_allowed", 405);
   const delegated = refuseDelegated(req);
@@ -309,12 +310,13 @@ export async function handle(
   ) {
     return refuse("not allowed", 401);
   }
+  const requestId = began("deskilo-payment-reconcile");
   const service = deps.service();
   const started = deps.now();
   // The run's marker is the database's clock, never this function's.
   const begun = await service.rpc("payment_reconciliation_begin_v1", {});
   if (begun.error || typeof begun.data !== "string") {
-    logLine("error", FN, "begin_failed", { error: begun.error ? describeError(begun.error) : "no marker" });
+    logLine("error", FN, "begin_failed", { error: begun.error ? describeError(begun.error) : "no marker" }, requestId);
     return refuse("begin_failed", 500);
   }
   const runStarted = begun.data;
@@ -328,7 +330,7 @@ export async function handle(
       p_with_adjustments: true,
     });
     if (claimed.error) {
-      logLine("error", FN, "claim_failed", { error: describeError(claimed.error) });
+      logLine("error", FN, "claim_failed", { error: describeError(claimed.error) }, requestId);
       return refuse("claim_failed", 500, undefined, { runs });
     }
     const one = ((claimed.data ?? []) as Claim[])[0];
@@ -366,6 +368,6 @@ export async function handle(
 }
 
 /** The function as it is served: whatever [handle] throws is the envelope (#4412). */
-export const serve = (deps: Deps = defaultDeps) => guard(FN, (req) => handle(req, deps));
+export const serve = (deps: Deps = defaultDeps) => guardJob(FN, deps.service, (req, began) => handle(req, deps, began));
 
 if (import.meta.main) Deno.serve(serve());

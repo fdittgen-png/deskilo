@@ -6,5 +6,8 @@
   "instanceErrorReportsOlder": "Ältere Berichte",
   "instanceErrorReportFacts": "{version} · {platform} · {time}",
   "instanceErrorReportCode": "Code {code}",
-  "instanceErrorReportStack": "Stack, von der App geschwärzt"
+  "instanceErrorReportStack": "Stack, von der App geschwärzt",
+  "instanceErrorReportFind": "Nummer suchen",
+  "instanceErrorReportFindHint": "Acht Buchstaben und Ziffern, wie die Person sie vorgelesen hat.",
+  "instanceErrorReportNoneOfNumber": "Kein Fehlerbericht trägt diese Nummer."
 }

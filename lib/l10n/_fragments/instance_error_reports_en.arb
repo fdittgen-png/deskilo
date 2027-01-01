@@ -43,5 +43,17 @@
   "instanceErrorReportStack": "Stack, redacted by the app",
   "@instanceErrorReportStack": {
     "description": "#4416 Instance console: heading of a report's stack"
+  },
+  "instanceErrorReportFind": "Find a number",
+  "@instanceErrorReportFind": {
+    "description": "Error reports: label of the search for the number a person was shown with a failure."
+  },
+  "instanceErrorReportFindHint": "Eight letters and digits, as the person read them out.",
+  "@instanceErrorReportFindHint": {
+    "description": "Error reports: under that search, what such a number looks like."
+  },
+  "instanceErrorReportNoneOfNumber": "No error report carries this number.",
+  "@instanceErrorReportNoneOfNumber": {
+    "description": "Error reports: the search for a number found nothing."
   }
 }

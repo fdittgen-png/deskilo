@@ -65,6 +65,8 @@ class InstallationJob {
     this.lastSuccess,
     this.failedAt,
     this.failedReason,
+    this.serviceFailedAt,
+    this.serviceNumber,
     this.done,
     this.doneSince,
     this.found = 0,
@@ -82,6 +84,8 @@ class InstallationJob {
     lastSuccess: r.dateTimeOrNull('last_success'),
     failedAt: r.dateTimeOrNull('failed_at'),
     failedReason: r.stringOrNull('failed_reason'),
+    serviceFailedAt: r.dateTimeOrNull('service_failed_at'),
+    serviceNumber: r.stringOrNull('service_number'),
     done: r.intOrNull('done'),
     doneSince: r.dateTimeOrNull('done_since'),
     found: r.intOrNull('found') ?? 0,
@@ -106,6 +110,11 @@ class InstallationJob {
   /// When a run last failed as a whole, and a word for why; also of a job that has run well since.
   final DateTime? failedAt;
   final String? failedReason;
+
+  /// When the server function that does this job last failed, and the number its line in the log is found by. The
+  /// scheduler only hands the work over, so it calls such a run done.
+  final DateTime? serviceFailedAt;
+  final String? serviceNumber;
 
   /// How many records it did since [doneSince]; null for a job that keeps no count.
   final int? done;

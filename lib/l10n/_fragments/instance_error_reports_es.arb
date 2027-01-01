@@ -6,5 +6,8 @@
   "instanceErrorReportsOlder": "Informes anteriores",
   "instanceErrorReportFacts": "{version} · {platform} · {time}",
   "instanceErrorReportCode": "Código {code}",
-  "instanceErrorReportStack": "Pila, ocultada por la app"
+  "instanceErrorReportStack": "Pila, ocultada por la app",
+  "instanceErrorReportFind": "Buscar un número",
+  "instanceErrorReportFindHint": "Ocho letras y cifras, tal como las leyó la persona.",
+  "instanceErrorReportNoneOfNumber": "Ningún informe de error lleva este número."
 }

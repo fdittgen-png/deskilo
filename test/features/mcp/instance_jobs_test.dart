@@ -115,6 +115,19 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a job whose server function failed says when and under which number, and another says nothing of it', (tester) async {
+    const number = '3f2504e0';
+    await _open(tester, _Server()
+      ..jobsNow = InstallationJobs(scheduler: true, historySince: _dayBefore, jobs: [
+        InstallationJob(name: 'settlement-poll', state: JobState.fine, lastRun: _morning, lastSuccess: _morning,
+            serviceFailedAt: _morning, serviceNumber: number),
+        InstallationJob(name: 'session-offers', state: JobState.fine, lastRun: _morning, lastSuccess: _morning),
+      ]));
+    expect(_words(tester, 'settlement-poll'), contains(en.instanceJobServiceNumber(number)));
+    expect(_words(tester, 'settlement-poll'), contains(en.instanceJobServiceFailed('').split('  ').first.replaceAll('.', '').trim()));
+    expect(_words(tester, 'session-offers'), isNot(contains('server function')));
+  });
+
   testWidgets('no stuck day, or a server that does not say it: no word of it', (tester) async {
     for (final stuck in [const <StuckBusiness>[], null]) {
       await _open(tester, _Server()..jobsNow = _all()..stuck = stuck);

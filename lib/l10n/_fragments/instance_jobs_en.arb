@@ -550,5 +550,23 @@
         "type": "String"
       }
     }
+  },
+  "instanceJobServiceFailed": "Its server function last failed on {when}.",
+  "@instanceJobServiceFailed": {
+    "description": "Diagnostics, Jobs: the server function that does the work of the job answered with a failure. when: date and time.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobServiceNumber": "Number in the server's log: {reference}",
+  "@instanceJobServiceNumber": {
+    "description": "Diagnostics, Jobs: the number of that failure. The placeholder reference is eight letters and digits as they are.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
   }
 }

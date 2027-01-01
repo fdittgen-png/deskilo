@@ -6,5 +6,8 @@
   "instanceErrorReportsOlder": "Segnalazioni precedenti",
   "instanceErrorReportFacts": "{version} · {platform} · {time}",
   "instanceErrorReportCode": "Codice {code}",
-  "instanceErrorReportStack": "Stack, oscurato dall'app"
+  "instanceErrorReportStack": "Stack, oscurato dall'app",
+  "instanceErrorReportFind": "Cercare un numero",
+  "instanceErrorReportFindHint": "Otto lettere e cifre, come la persona le ha lette.",
+  "instanceErrorReportNoneOfNumber": "Nessuna segnalazione di errore porta questo numero."
 }

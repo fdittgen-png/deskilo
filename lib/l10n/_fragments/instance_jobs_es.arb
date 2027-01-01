@@ -106,5 +106,7 @@
   "instanceDoctorJobsOffTitle": "{count, plural, one{{count} tarea de la base de datos está desactivada} other{{count} tareas de la base de datos están desactivadas}}",
   "instanceDoctorJobsOffDetail": "{names}. Actívela de nuevo en el planificador, salvo que sea intencionado.",
   "instanceDoctorJobsMissingTitle": "{count, plural, one{{count} tarea de la base de datos no está programada} other{{count} tareas de la base de datos no están programadas}}",
-  "instanceDoctorJobsMissingDetail": "{names}. La ayuda de Diagnóstico, Tareas tiene la línea que programa lo que falta."
+  "instanceDoctorJobsMissingDetail": "{names}. La ayuda de Diagnóstico, Tareas tiene la línea que programa lo que falta.",
+  "instanceJobServiceFailed": "Su función del servidor falló por última vez el {when}.",
+  "instanceJobServiceNumber": "Número en el registro del servidor: {reference}"
 }

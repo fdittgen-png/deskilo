@@ -28,7 +28,7 @@ import { sameSecret } from "../_shared/same_secret.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { describeError, logLine } from "../_shared/log.ts";
 import { ok, refuse } from "../_shared/respond.ts";
-import { guard } from "../_shared/serve.ts";
+import { type Began, guardJob, notScheduled } from "../_shared/serve.ts";
 import { PROVIDER_CALL_TIMEOUT_MS } from "../_shared/limits.ts";
 
 const FN = "settlement-poll";
@@ -92,13 +92,14 @@ export function resultOf(r: ScanResult): Row {
 
 type Claim = { workspace_id: string; backfilled: boolean; continuation: string | null; lease_token: string; api_key: string };
 
-export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Response> {
+export async function handle(req: Request, deps: Deps = defaultDeps, began: Began = notScheduled): Promise<Response> {
   if (req.method !== "POST") return refuse("method_not_allowed", 405);
   const delegated = refuseDelegated(req);
   if (delegated) return delegated;
   if (!mayPoll(req, deps.env("SETTLEMENT_POLL_SECRET"), deps.env("SUPABASE_SERVICE_ROLE_KEY"))) {
     return refuse("not allowed", 401);
   }
+  const requestId = began("deskilo-settlement-poll");
   const service = deps.service();
   const started = deps.now();
   const runStarted = new Date(started).toISOString();
@@ -110,7 +111,7 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
       p_run_started: runStarted,
     });
     if (claimed.error) {
-      logLine("error", FN, "claim_failed", { error: describeError(claimed.error) });
+      logLine("error", FN, "claim_failed", { error: describeError(claimed.error) }, requestId);
       return refuse("claim_failed", 500, undefined, { read });
     }
     const one = ((claimed.data ?? []) as Claim[])[0];
@@ -146,6 +147,6 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
 }
 
 /** The function as it is served: whatever [handle] throws is the envelope (#4412). */
-export const serve = (deps: Deps = defaultDeps) => guard(FN, (req) => handle(req, deps));
+export const serve = (deps: Deps = defaultDeps) => guardJob(FN, deps.service, (req, began) => handle(req, deps, began));
 
 if (import.meta.main) Deno.serve(serve());

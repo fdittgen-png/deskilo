@@ -37,6 +37,12 @@ final instanceTraceReportsProvider = FutureProvider.autoDispose
       name: 'instanceTraceReportsProvider',
     );
 
+/// The error reports of one number for support, for the installation's operator.
+final instanceTraceReportsOfNumberProvider = FutureProvider.autoDispose.family<List<InstanceTraceReport>, String>(
+  (ref, number) => ref.watch(instanceRepositoryProvider).traceReports(number: number),
+  name: 'instanceTraceReportsOfNumberProvider',
+);
+
 /// #4731 — the forms' timings of the last [hours] hours, for the installation's operator.
 final instanceTimingOverviewProvider = FutureProvider.autoDispose.family<TimingOverview, int>(
   (ref, hours) => ref

@@ -106,5 +106,7 @@
   "instanceDoctorJobsOffTitle": "{count, plural, one{{count} Auftrag der Datenbank ist ausgeschaltet} other{{count} Aufträge der Datenbank sind ausgeschaltet}}",
   "instanceDoctorJobsOffDetail": "{names}. Schalten Sie ihn im Zeitplaner wieder ein, außer es ist gewollt.",
   "instanceDoctorJobsMissingTitle": "{count, plural, one{{count} Auftrag der Datenbank ist nicht eingeplant} other{{count} Aufträge der Datenbank sind nicht eingeplant}}",
-  "instanceDoctorJobsMissingDetail": "{names}. Die Hilfe unter Diagnose, Aufträge hat die Zeile, die das Fehlende einplant."
+  "instanceDoctorJobsMissingDetail": "{names}. Die Hilfe unter Diagnose, Aufträge hat die Zeile, die das Fehlende einplant.",
+  "instanceJobServiceFailed": "Die Serverfunktion dieses Auftrags ist zuletzt am {when} fehlgeschlagen.",
+  "instanceJobServiceNumber": "Nummer im Protokoll des Servers: {reference}"
 }

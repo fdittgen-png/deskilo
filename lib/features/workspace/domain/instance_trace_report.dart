@@ -20,6 +20,7 @@ class InstanceTraceReport {
     this.schemaVersion,
     this.failureCode,
     this.source,
+    this.supportNumber,
   });
 
   /// One row of the installation's answer.
@@ -34,6 +35,7 @@ class InstanceTraceReport {
       failureType: r.string('failure_type'),
       failureCode: r.stringOrNull('failure_code'),
       source: r.stringOrNull('source'),
+      supportNumber: r.stringOrNull('support_number'),
       stack: r.stringOr('stack'),
     );
   }
@@ -51,6 +53,9 @@ class InstanceTraceReport {
   /// The program's own name for what failed (`myStatementProvider`), or null:
   /// an older app sends none, and an older installation keeps none.
   final String? source;
+
+  /// The number the person was shown, or null: an older app sends none.
+  final String? supportNumber;
 
   /// Redacted by the app before it was sent.
   final String stack;

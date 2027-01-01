@@ -106,5 +106,7 @@
   "instanceDoctorJobsOffTitle": "{count, plural, one{{count} attività del database è disattivata} other{{count} attività del database sono disattivate}}",
   "instanceDoctorJobsOffDetail": "{names}. La riattivi nel pianificatore, a meno che sia voluto.",
   "instanceDoctorJobsMissingTitle": "{count, plural, one{{count} attività del database non è pianificata} other{{count} attività del database non sono pianificate}}",
-  "instanceDoctorJobsMissingDetail": "{names}. L'aiuto di Diagnostica, Attività ha la riga che pianifica ciò che manca."
+  "instanceDoctorJobsMissingDetail": "{names}. L'aiuto di Diagnostica, Attività ha la riga che pianifica ciò che manca.",
+  "instanceJobServiceFailed": "La sua funzione del server non è riuscita l'ultima volta il {when}.",
+  "instanceJobServiceNumber": "Numero nel registro del server: {reference}"
 }

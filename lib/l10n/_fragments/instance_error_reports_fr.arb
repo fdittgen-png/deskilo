@@ -6,5 +6,8 @@
   "instanceErrorReportsOlder": "Rapports plus anciens",
   "instanceErrorReportFacts": "{version} · {platform} · {time}",
   "instanceErrorReportCode": "Code {code}",
-  "instanceErrorReportStack": "Pile, masquée par l'application"
+  "instanceErrorReportStack": "Pile, masquée par l'application",
+  "instanceErrorReportFind": "Chercher un numéro",
+  "instanceErrorReportFindHint": "Huit lettres et chiffres, tels que la personne les a lus.",
+  "instanceErrorReportNoneOfNumber": "Aucun rapport d'erreur ne porte ce numéro."
 }

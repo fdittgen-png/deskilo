@@ -69,7 +69,7 @@ class SupabaseInstanceRepository implements InstanceRepository {
   );
 
   @override
-  Future<List<InstanceTraceReport>> traceReports({DateTime? before}) => _call(
+  Future<List<InstanceTraceReport>> traceReports({DateTime? before, String? number}) => _call(
     'instance_trace_reports_v1',
     (j) => [
       for (final row in (j as List?) ?? const [])
@@ -79,6 +79,8 @@ class SupabaseInstanceRepository implements InstanceRepository {
     params: {
       'p_limit': traceReportsPageSize,
       'p_before': before?.toUtc().toIso8601String(),
+      // named only when asked for: a server of the last release knows the list without it
+      'p_number': ?number,
     },
   );
 

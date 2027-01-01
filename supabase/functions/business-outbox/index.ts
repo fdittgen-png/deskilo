@@ -19,7 +19,7 @@ import { describeError, logLine } from "../_shared/log.ts";
 import { ok, refuse, refuseDb } from "../_shared/respond.ts";
 import { safeFetch } from "../_shared/safe_fetch.ts";
 import { sameSecret } from "../_shared/same_secret.ts";
-import { guard } from "../_shared/serve.ts";
+import { type Began, guardJob, notScheduled } from "../_shared/serve.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 
 const FN = "business-outbox";
@@ -125,7 +125,7 @@ async function sendOne(db: Db, deps: Deps, eventId: string | null = null): Promi
 }
 
 /** Sends what is due, [WORKERS] at a time, until nothing is or the run's time is spent. */
-async function sendDue(deps: Deps): Promise<Response> {
+async function sendDue(deps: Deps, requestId?: string): Promise<Response> {
   const db = deps.service();
   const started = deps.now();
   const sent: Record<string, number> = {};
@@ -140,7 +140,7 @@ async function sendDue(deps: Deps): Promise<Response> {
       } catch (error) {
         // this worker stops, the others go on; the lease gives the message back
         failures++;
-        logLine("error", FN, "not_sent", { error: describeError(error) });
+        logLine("error", FN, "not_sent", { error: describeError(error) }, requestId);
         return;
       }
     }
@@ -193,7 +193,11 @@ async function accept(person: Db, deps: Deps, input: Row): Promise<Response> {
 }
 
 /** The job's run, or one step of a person. */
-export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Response> {
+export async function handle(
+  req: Request,
+  deps: Deps = defaultDeps,
+  began: Began = notScheduled,
+): Promise<Response> {
   if (req.method === "OPTIONS") return preflight();
   if (req.method !== "POST") return refuse("method_not_allowed", 405);
   const delegated = refuseDelegated(req);
@@ -204,7 +208,7 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   const secret = deps.env("BUSINESS_OUTBOX_SECRET");
   const serviceKey = deps.env("SUPABASE_SERVICE_ROLE_KEY");
   if ((secret && given && sameSecret(given, secret)) || (serviceKey && bearer && sameSecret(bearer, serviceKey))) {
-    return await sendDue(deps);
+    return await sendDue(deps, began("deskilo-business-outbox"));
   }
   if (!bearer) return refuse("not allowed", 401);
   const raw = await readBoundedBytes(req, MAX_REQUEST_BYTES);
@@ -220,6 +224,6 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
 }
 
 /** The function as it is served: whatever [handle] throws is the envelope of an error. */
-export const serve = (deps: Deps = defaultDeps) => guard(FN, (req) => handle(req, deps));
+export const serve = (deps: Deps = defaultDeps) => guardJob(FN, deps.service, (req, began) => handle(req, deps, began));
 
 if (import.meta.main) Deno.serve(serve());

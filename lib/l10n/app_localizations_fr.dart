@@ -31276,6 +31276,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get instanceErrorReportFind => 'Chercher un numéro';
+
+  @override
+  String get instanceErrorReportFindHint =>
+      'Huit lettres et chiffres, tels que la personne les a lus.';
+
+  @override
+  String get instanceErrorReportNoneOfNumber =>
+      'Aucun rapport d\'erreur ne porte ce numéro.';
+
+  @override
   String get instanceErrorReportStack => 'Pile, masquée par l\'application';
 
   @override
@@ -31666,6 +31677,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get instanceJobReasonServerRestarted =>
       'La base de données a redémarré pendant l\'exécution.';
+
+  @override
+  String instanceJobServiceFailed(String when) {
+    return 'Sa fonction serveur a échoué pour la dernière fois le $when.';
+  }
+
+  @override
+  String instanceJobServiceNumber(String reference) {
+    return 'Numéro dans le journal du serveur : $reference';
+  }
 
   @override
   String instanceJobStuck(int count, String when) {

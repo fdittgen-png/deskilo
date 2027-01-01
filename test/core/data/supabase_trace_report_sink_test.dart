@@ -15,9 +15,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// One installation: knows the name or not, or refuses with [refusal].
 class _Host {
-  _Host({required this.knowsName, this.refusal});
+  _Host({required this.knowsName, this.knowsNumber = false, this.refusal});
 
-  final bool knowsName;
+  final bool knowsName, knowsNumber;
   final String? refusal;
 
   /// The arguments of every call that arrived.
@@ -29,7 +29,8 @@ class _Host {
     httpClient: MockClient((r) async {
       final body = (jsonDecode(r.body) as Map).cast<String, Object?>();
       calls.add(body);
-      final code = !knowsName && body.containsKey('p_source')
+      final code =
+          (!knowsName && body.containsKey('p_source')) || (!knowsNumber && body.containsKey('p_number'))
           ? PgCode.pgrstFunctionNotFound
           : refusal;
       return http.Response(
@@ -43,8 +44,9 @@ class _Host {
   );
 }
 
-/// A report named [source].
-TraceReport _report(String? source) => TraceReport(
+/// A report named [source], with the [number] the person was shown.
+TraceReport _report(String? source, {String? number}) => TraceReport(
+  number: number,
   deviceId: 'device-0123456789',
   appVersion: '3.0.0',
   schemaVersion: 1432,
@@ -87,6 +89,32 @@ void main() {
       'p_failure_code',
       'p_stack',
     });
+  });
+
+  test('the number goes with the report, with or without a name', () async {
+    final host = _Host(knowsName: true, knowsNumber: true);
+    final sink = SupabaseTraceReportSink(host.client);
+    await sink.submit(_report('myLedgerProvider', number: 'k7m2p9xa'));
+    await sink.submit(_report(null, number: '3f2504e0'));
+    expect(host.calls.map((c) => (c['p_source'], c['p_number'])), [('myLedgerProvider', 'k7m2p9xa'), (null, '3f2504e0')]);
+  });
+
+  test('an installation that knows names and no numbers keeps the name, and is asked once', () async {
+    final host = _Host(knowsName: true);
+    final sink = SupabaseTraceReportSink(host.client);
+    for (final number in ['k7m2p9xa', '3f2504e0']) {
+      expect(await sink.submit(_report('myLedgerProvider', number: number)), TraceReportAnswer.stored);
+    }
+    expect(host.calls.map((c) => c['p_number']), ['k7m2p9xa', null, null]);
+    expect(host.calls.map((c) => c['p_source']), everyElement('myLedgerProvider'));
+  });
+
+  test('an installation that knows neither still gets the report', () async {
+    final host = _Host(knowsName: false);
+    final sink = SupabaseTraceReportSink(host.client);
+    expect(await sink.submit(_report('myLedgerProvider', number: 'k7m2p9xa')), TraceReportAnswer.stored);
+    expect(host.calls.last.keys, isNot(contains('p_source')));
+    expect(host.calls.last.keys, isNot(contains('p_number')));
   });
 
   test('a report without a name is the call every installation knows', () async {

@@ -68,7 +68,7 @@ select is((select count(*)::int from pg_proc where proname = 'submit_trace_repor
 select is(pg_temp.send(1, 'device-big-01', 'aReading', repeat('x', 16384)), 'too_large', 'the size cap holds');
 select is(pg_temp.send(-1, 'device-mcp-01', 'aReading'), 'ERR DKN01', 'an assistant''s session sends nothing');
 select ok(not has_function_privilege('anon',
-  'public.submit_trace_report_v1(text, text, integer, text, text, text, text, text)', 'execute'),
+  'public.submit_trace_report_v1(text, text, integer, text, text, text, text, text, text)', 'execute'),
   'nobody signed out may call it');
 insert into public.setting_values (scope, key, value) values ('platform', 'trace.reports_per_hour', '1');
 select is(pg_temp.send(3, 'device-hour-1', 'aReading') || ', ' || pg_temp.send(3, 'device-hour-2', 'another'),

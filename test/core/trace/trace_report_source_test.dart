@@ -63,7 +63,23 @@ TraceEntry _named(String? source, {String? stack}) => TraceEntry(
   stack: stack,
 );
 
+/// The report of an error recorded with [number].
+TraceReport _numbered(String? number) => traceReportOf(
+  TraceEntry(ts: DateTime.utc(2027), level: TraceLevel.error, area: 'form', message: 'failed', errorType: 'StateError', number: number),
+  deviceId: 'device-0123456789',
+  appVersion: '3.0.0',
+  schemaVersion: 1,
+  platform: 'web',
+  maxBytes: 16384,
+)!;
+
 void main() {
+  test('a report carries the number the person was shown, and a word of another shape is left out', () {
+    expect(_numbered('k7m2p9xa').number, 'k7m2p9xa');
+    expect(_numbered('ada@example.test').number, isNull);
+    expect(_numbered(null).number, isNull);
+  });
+
   late TraceLogger trace;
   late _Sink sink;
   late TraceReporter reporter;

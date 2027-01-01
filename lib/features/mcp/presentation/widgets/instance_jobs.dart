@@ -166,6 +166,10 @@ class _JobRow extends StatelessWidget {
         JobState.stuck || JobState.fine || JobState.unknown => null,
       },
       if (job.stuckSince case final since? when job.stuck > 0) l10n.instanceJobStuck(job.stuck, format.dateTime(since)),
+      if (job.serviceFailedAt case final failed?) ...[
+        l10n.instanceJobServiceFailed(format.dateTime(failed)),
+        if (job.serviceNumber case final number?) l10n.instanceJobServiceNumber(number),
+      ],
       if (job.lastRun case final run?) l10n.instanceJobLastRun(format.dateTime(run)),
       if (job.lastSuccess case final success? when success != job.lastRun) l10n.instanceJobLastSuccess(format.dateTime(success)),
       if (job.doneSince case final since? when (job.done ?? 0) > 0) l10n.instanceJobDone(job.done!, format.dateTime(since)),

@@ -9,13 +9,16 @@ import '../trace/trace_report.dart';
 import 'released_call.dart';
 
 /// Sends error reports to one installation. An installation that has not taken
-/// the update knows no name of what failed: it gets the report without it.
+/// the update knows no number, or no name of what failed either: it gets the report without what it does not know.
 class SupabaseTraceReportSink implements TraceReportSink {
   SupabaseTraceReportSink(this._client);
 
   static const _function = 'submit_trace_report_v1';
 
   final SupabaseClient _client;
+
+  /// Set once the installation refused the number, so it is asked only once.
+  bool _takesNoNumber = false;
 
   /// Set once the installation refused the name, so it is asked only once.
   bool _takesNoName = false;
@@ -31,7 +34,21 @@ class SupabaseTraceReportSink implements TraceReportSink {
       'p_failure_code': report.failureCode,
       'p_stack': report.stack,
     };
-    final source = report.source;
+    final number = report.number;
+    if (number == null || _takesNoNumber) return _submitNamed(released, report.source);
+    return callOrReleased(
+      _client,
+      function: '$_function with p_number',
+      call: () => _send({...released, 'p_source': ?report.source, 'p_number': number}),
+      released: () {
+        _takesNoNumber = true;
+        return _submitNamed(released, report.source);
+      },
+    );
+  }
+
+  /// The report without a number: with the name of what failed where the installation takes one.
+  Future<TraceReportAnswer> _submitNamed(Map<String, Object?> released, String? source) async {
     // A report without a name is the call every installation knows.
     if (source == null || _takesNoName) return _send(released);
     return callOrReleased(
