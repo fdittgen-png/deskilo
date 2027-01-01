@@ -6,8 +6,21 @@
 // (ABRECHNUNGSKREIS) is a column of the receipt header instead of a file of its own.
 import 'dsfinvk_version.dart';
 
-/// How a column is written: text in double quotes, a whole number, an amount with two decimals, or a local date-time.
-enum DsfinvkKind { text, integer, amount, dateTime }
+/// How a column is written: text in double quotes, a number with [decimals] (whole, an amount, a quantity or the price of
+/// one unit), or a local date-time.
+enum DsfinvkKind {
+  text(null),
+  integer(0),
+  amount(2),
+  quantity(3),
+  unitPrice(5),
+  dateTime(null);
+
+  const DsfinvkKind(this.decimals);
+
+  /// The decimals of a number: its values are whole numbers of the last one (cents, thousandths). Null for no number.
+  final int? decimals;
+}
 
 /// A column of a table.
 typedef DsfinvkColumn = ({String name, DsfinvkKind kind});
@@ -18,6 +31,8 @@ typedef DsfinvkTable = ({String file, String name, List<DsfinvkColumn> columns})
 DsfinvkColumn _t(String name) => (name: name, kind: DsfinvkKind.text);
 DsfinvkColumn _i(String name) => (name: name, kind: DsfinvkKind.integer);
 DsfinvkColumn _a(String name) => (name: name, kind: DsfinvkKind.amount);
+DsfinvkColumn _q(String name) => (name: name, kind: DsfinvkKind.quantity);
+DsfinvkColumn _p(String name) => (name: name, kind: DsfinvkKind.unitPrice);
 DsfinvkColumn _d(String name) => (name: name, kind: DsfinvkKind.dateTime);
 
 /// The key every table starts with: the till, when its close was made, and the close's number.
@@ -43,8 +58,8 @@ List<DsfinvkTable> dsfinvkTables(DsfinvkVersion v) {
     ]),
     (file: 'lines.csv', name: 'Bonpos', columns: [
       ..._bon(v), _t('POS_ZEILE'), _t('GUTSCHEIN_NR'), _t('ARTIKELTEXT'), _t('POS_TERMINAL_ID'), _t('GV_TYP'), _t('GV_NAME'),
-      _t('INHAUS'), _t('P_STORNO'), _t('AGENTUR_ID'), _t('ART_NR'), _t('GTIN'), _t('WARENGR_ID'), _t('WARENGR'), _a('MENGE'),
-      _a('FAKTOR'), _t('EINHEIT'), _a('STK_BR'), if (!v24) _t('TA_NR'),
+      _t('INHAUS'), _t('P_STORNO'), _t('AGENTUR_ID'), _t('ART_NR'), _t('GTIN'), _t('WARENGR_ID'), _t('WARENGR'), _q('MENGE'),
+      _q('FAKTOR'), _t('EINHEIT'), _p('STK_BR'), if (!v24) _t('TA_NR'),
     ]),
     (file: 'lines_vat.csv', name: 'Bonpos_USt', columns: [
       ..._bon(v), _t('POS_ZEILE'), _i('UST_SCHLUESSEL'), _a('POS_BRUTTO'), _a('POS_NETTO'), _a('POS_UST'),

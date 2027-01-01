@@ -8,6 +8,8 @@
 // (Forderungsaufloesung) without a VAT split (key 5, not taxable), negative and citing the original where it gives a payment
 // back (the server stores it above zero: the minus is taken here, once); cash paid in or out and a refund are transfers
 // (AVTransfer), in positive and out negative. The TSE values are taken as the TSE returned them.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+
 import '../counter_receipt_tse.dart';
 import 'dsfinvk_period.dart';
 
@@ -33,8 +35,11 @@ const Map<int, ({String rate, String name})> dsfinvkVatKeys = {
   7: (rate: '0.00', name: 'UmsatzsteuerNichtErmittelbar'),
 };
 
-/// One line of a receipt or transfer.
-typedef DsfinvkPos = ({int no, String text, String type, String quantity, String unit, int vatKey, int grossMinor, int netMinor, int taxMinor});
+/// One line of a receipt or transfer; the quantity of a correction is negative.
+typedef DsfinvkPos = ({int no, String text, String type, ExactQuantity quantity, String unit, int vatKey, int grossMinor, int netMinor, int taxMinor});
+
+/// The quantity of a payment or a transfer.
+final ExactQuantity _one = ExactQuantity.parse('1');
 
 /// A payment of a receipt or transfer: `Bar` or `Unbar`.
 typedef DsfinvkPay = ({String type, int amountMinor});
@@ -87,6 +92,12 @@ class DsfinvkBon {
 
   /// The TSE's place in the period's list (Stamm_TSE), from 1; null without a signature.
   final int? tseId;
+}
+
+/// A frozen quantity, negative on a correction ([sign] -1); one where the line froze none.
+ExactQuantity _quantity(String text, int sign) {
+  final quantity = ExactQuantity.tryParse(text).value ?? _one;
+  return sign < 0 ? -quantity : quantity;
 }
 
 /// The business day of an instant, on the business's clock [wall].
@@ -144,7 +155,7 @@ class _Filing {
       final back = r.corrects.isNotEmpty;
       final paid = back ? -r.totalMinor : r.totalMinor;
       return file((tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: paid, tse: r.tse),
-          [(no: 1, text: 'Forderungsauflösung', type: 'Forderungsaufloesung', quantity: '1', unit: '', vatKey: 5,
+          [(no: 1, text: 'Forderungsauflösung', type: 'Forderungsaufloesung', quantity: _one, unit: '', vatKey: 5,
             grossMinor: paid, netMinor: paid, taxMinor: 0)],
           _payments(r.tenders, back ? -1 : 1),
           reference: back ? (type: 'Transaktion', name: r.corrects) : r.invoice.isEmpty ? null : (type: 'ExterneRechnung', name: r.invoice));
@@ -153,7 +164,7 @@ class _Filing {
     return file((tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: sign * r.totalMinor, tse: r.tse),
         [
           for (final (i, l) in r.lines.indexed)
-            (no: i + 1, text: l.label, type: 'Umsatz', quantity: l.quantity, unit: l.unit, vatKey: _vatKey(l.vatPercent),
+            (no: i + 1, text: l.label, type: 'Umsatz', quantity: _quantity(l.quantity, sign), unit: l.unit, vatKey: _vatKey(l.vatPercent),
              grossMinor: sign * l.grossMinor, netMinor: sign * l.netMinor, taxMinor: sign * l.taxMinor),
         ],
         _payments(r.tenders, sign),
@@ -164,7 +175,7 @@ class _Filing {
   DsfinvkBon movement(DsfinvkMovement m) {
     final signed = m.kind == 'paid_in' ? m.amountMinor : -m.amountMinor;
     return file((tillId: m.tillId, at: m.at, id: m.id, number: m.id, type: 'AVTransfer', grossMinor: signed, tse: m.tse),
-        [(no: 1, text: m.reason, type: m.kind == 'paid_in' ? 'Einzahlung' : 'Auszahlung', quantity: '1', unit: '', vatKey: 5,
+        [(no: 1, text: m.reason, type: m.kind == 'paid_in' ? 'Einzahlung' : 'Auszahlung', quantity: _one, unit: '', vatKey: 5,
           grossMinor: signed, netMinor: signed, taxMinor: 0)],
         [(type: m.tender == 'cash' ? 'Bar' : 'Unbar', amountMinor: signed)]);
   }
