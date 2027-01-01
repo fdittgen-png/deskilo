@@ -40,6 +40,17 @@ List<String> _column(String csv, String name) {
 
 int _cents(String amount) => (num.parse(amount) * 100).round();
 
+/// Every line of [folder]: its quantity times its price is what `lines_vat.csv` has for it, within half a cent.
+void _expectLinesAddUp(Map<String, String> files, String folder) {
+  final lines = files['$folder/lines.csv']!;
+  final gross = _column(files['$folder/lines_vat.csv']!, 'POS_BRUTTO').map(num.parse).toList();
+  final prices = _column(lines, 'STK_BR').map(num.parse).toList();
+  for (final (i, quantity) in _column(lines, 'MENGE').map(num.parse).indexed) {
+    expect(quantity * prices[i], closeTo(gross[i], 0.005), reason: '$folder, line ${i + 1}');
+    expect(prices[i], greaterThanOrEqualTo(0), reason: '$folder, line ${i + 1}: the minus is in the quantity');
+  }
+}
+
 void main() {
   setUpAll(() => WorkspaceTime.install('Europe/Berlin'));
   tearDownAll(WorkspaceTime.reset);
@@ -131,6 +142,45 @@ void main() {
     expect(_column(tx, 'TSE_VORGANGSDATEN'), contains('"Beleg^0.00_0.00_0.00_0.00_30.00^30.00:Bar"'));
   });
 
+  test('a line says how many were sold and the price of one, with its discount; a return has the minus in the quantity', () {
+    for (final (year, folder) in [('2026', 'dsfinvk_2.4'), ('2029', 'dsfinvk_3.0')]) {
+      final ham = demoDsfinvkLine('Schinken', 249, 7, quantity: '0.125', unit: 'kg');
+      final files = _files(_export(demoDsfinvkWeek(from: '$year-12-01', to: '$year-12-07', receipts: [
+        demoDsfinvkReceipt((id: 's1', kind: 'sale', number: 'K-00021', at: '$year-12-01T09:00:00Z'), [
+          demoDsfinvkLine('Brot', 238, 7),
+          demoDsfinvkLine('Kaffee', 750, 19, quantity: '3'),
+          ham,
+          demoDsfinvkLine('Tasse mit 10 % Rabatt', 1800, 19, quantity: '2'), // 2 x 10.00 less 10 %
+          demoDsfinvkLine('Pfand zurück', -25, 19),
+          demoDsfinvkLine('Probe', 0, 19),
+        ], [('cash', 3012)]),
+        demoDsfinvkReceipt((id: 's2', kind: 'correction', number: 'K-00022', at: '$year-12-01T09:30:00Z'),
+            [ham, demoDsfinvkLine('Probe', 0, 19)], [], corrects: 'K-00021'),
+      ])));
+      final lines = files['$folder/lines.csv']!;
+      final ids = _column(lines, 'BON_ID');
+      List<(String, String)> sold(String id) => [
+        for (final (i, quantity) in _column(lines, 'MENGE').indexed)
+          if (ids[i] == '"$id"') (quantity, _column(lines, 'STK_BR')[i]),
+      ];
+      expect(sold('s1'), [('1.000', '2.38000'), ('3.000', '2.50000'), ('0.125', '19.92000'), ('2.000', '9.00000'),
+        ('-1.000', '0.25000'), ('1.000', '0.00000')], reason: folder);
+      expect(sold('s2'), [('-0.125', '19.92000'), ('-1.000', '0.00000')], reason: '$folder: given back at the price it was sold');
+      expect(_column(lines, 'FAKTOR').toSet(), {'1.000'});
+      final index = files['$folder/index.xml']!;
+      for (final (column, decimals) in [('MENGE', 3), ('FAKTOR', 3), ('STK_BR', 5)]) {
+        expect(index, contains('<Name>$column</Name><Numeric><Accuracy>$decimals</Accuracy></Numeric>'));
+      }
+      _expectLinesAddUp(files, folder);
+    }
+  });
+
+  test('quantity times price is the amount of the line within half a cent, for every line of the week', () {
+    final files = _files(_export(demoDsfinvkWeek()));
+    _expectLinesAddUp(files, 'dsfinvk_2.4');
+    expect(_column(files['dsfinvk_2.4/lines.csv']!, 'STK_BR'), contains('0.39667'), reason: '3 for 1.19: the price does not divide evenly');
+  });
+
   test('a payment of an invoice given back: negative once, citing the payment; the two add up to zero', () {
     final files = _files(_export(demoDsfinvkWeek(from: '2026-12-08', to: '2026-12-09', receipts: [
       demoDsfinvkReceipt((id: 'p1', kind: 'payment', number: 'K-00011', at: '2026-12-08T10:00:00Z'), [], [('cash', 1000), ('card', 2000)], invoice: 'R-2026-0009'),
@@ -160,7 +210,8 @@ void main() {
   });
 
   test('amounts and times are written as the description says', () {
-    expect([dsfinvkAmount(-1190), dsfinvkAmount(5), dsfinvkAmount(300000)], ['-11.90', '0.05', '3000.00']);
+    expect([dsfinvkNumber(-1190, 2), dsfinvkNumber(5, 2), dsfinvkNumber(300000, 2)], ['-11.90', '0.05', '3000.00']);
+    expect([dsfinvkNumber(-125, 3), dsfinvkNumber(1, 5), dsfinvkNumber(1992000, 5)], ['-0.125', '0.00001', '19.92000']);
     expect(dsfinvkDateTime(DateTime(2029, 1, 1, 0, 30, 5)), '2029-01-01T00:30:05');
   });
 }
