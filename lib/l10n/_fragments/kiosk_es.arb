@@ -102,5 +102,10 @@
     }
   },
   "kioskBlockedContactHint": "Ocupado por {name} — puede escribirle desde la aplicación en su teléfono.",
-  "nfcConfigSectionCheckIn": "Registro con tarjeta"
+  "nfcConfigSectionCheckIn": "Registro con tarjeta",
+  "kioskStillThereTitle": "¿Sigue ahí?",
+  "kioskStillThereBody": "Este formulario se cierra en {seconds, plural, one{{seconds} segundo} other{{seconds} segundos}}. Lo que se eligió en él se pierde.",
+  "kioskStillThereYes": "Sigo aquí",
+  "kioskStillThereMore": "Necesito más tiempo",
+  "spaceActTimeMoved": "La hora elegida ya ha pasado. Esta es la siguiente posible."
 }
