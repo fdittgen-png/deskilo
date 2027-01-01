@@ -40,4 +40,4 @@ returns jsonb language sql stable set search_path to 'public' as $function$
 $function$;
 revoke execute on function public.bank_line_facts(uuid, uuid) from public, anon;
 
-select public.set_deskilo_schema_version(1594);
+select public.set_deskilo_schema_version(1591);

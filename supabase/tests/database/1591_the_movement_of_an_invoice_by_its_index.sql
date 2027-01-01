@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- An accounting file of 300 paid invoices beside as many bank movements: every invoice has the facts of the movement that paid it,
--- alone or together with others, and the file is there in a second or two. Before 1594 it took about 40. What the facts are in each
+-- alone or together with others, and the file is there in a second or two. Before 1591 it took about 40. What the facts are in each
 -- case (several movements, a refund in parts, a stale line) is tested in 330, 977 and 1377.
 begin;
 select plan(5);

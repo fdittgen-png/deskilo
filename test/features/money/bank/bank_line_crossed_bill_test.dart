@@ -2,7 +2,7 @@
 //
 // The bank pays a bill in full although the supplier's credit note had lowered it: over the Demo's own purchases, what the
 // movement is offered, what it pays and what the supplier owes afterwards, and the review that says so at phone and desk
-// width. The bill of 120.00, its note of 36.00 and the payments are those of pgTAP 1592.
+// width. The bill of 120.00, its note of 36.00 and the payments are those of pgTAP 1590.
 import 'package:deskilo/core/demo/data/bank_line_ends.dart';
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
