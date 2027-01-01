@@ -19,6 +19,7 @@ import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
+import '../../../../core/ui/kit/record_card_parts.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/counterpart.dart' show CounterpartSide;
 import '../../domain/purchase_order.dart';
@@ -34,11 +35,6 @@ const String _ordersPath = '/money/purchase-orders';
 
 /// Where an order opens: `/money/purchase-orders/order/<id>`.
 const String _orderPath = '/money/purchase-orders/order';
-
-/// The most a card gives its total and state, so the reference and the
-/// supplier keep the rest of a phone's width.
-// content-fit: a total and a state word beside the card's title
-const double _cardStateWidth = 160;
 
 /// The orders table (cards on a phone), with the open order beside it on a
 /// large window.
@@ -148,21 +144,21 @@ class _OrdersTable extends StatelessWidget {
         RecordColumn(
           id: 'number',
           label: l.invoiceRegisterNumber,
-          // a draft names its day, its lines and its total here
-          flex: 4,
+          kind: RecordColumnKind.documentNumber,
+          flex: 2,
           hideable: false,
           sortKey: (o) => o.reference,
           sortsAsWritten: true,
-          cell: (context, o) => Text(
-            purchaseOrderHeading(l, format, o),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+          // a draft has no number yet and says so; its total and its lines stand in their own columns and on its page
+          cell: (_, o) => Text(
+            purchaseOrderNumberText(l, o),
             key: ValueKey('purchase-order-number-${o.reference}'),
           ),
         ),
         RecordColumn(
           id: 'supplier',
           label: l.purchaseOrderSupplier,
+          rank: 0,
           flex: 4,
           sortKey: (o) => o.supplierName,
           cell: (_, o) => Text(o.supplierName, overflow: TextOverflow.ellipsis),
@@ -170,6 +166,8 @@ class _OrdersTable extends StatelessWidget {
         RecordColumn(
           id: 'state',
           label: l.invoicingColStatus,
+          kind: RecordColumnKind.state,
+          rank: 0,
           staysBeside: false,
           flex: 3,
           sortKey: (o) => o.state.index,
@@ -182,6 +180,8 @@ class _OrdersTable extends StatelessWidget {
         RecordColumn(
           id: 'expected',
           label: l.purchaseOrderExpected,
+          kind: RecordColumnKind.date,
+          rank: 1,
           staysBeside: false,
           flex: 3,
           sortKey: (o) => o.expectedDay ?? DateTime(0),
@@ -193,7 +193,8 @@ class _OrdersTable extends StatelessWidget {
         RecordColumn(
           id: 'total',
           label: l.purchasesTotal,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 3,
           sortKey: (o) => o.totalCents,
           cell: (_, o) => Text(total(o)),
@@ -203,41 +204,26 @@ class _OrdersTable extends StatelessWidget {
       // expected, the total and, under it, the state in its chip.
       cardBuilder: (context, o) => ListTile(
         key: ValueKey('purchase-order-${o.reference}'),
-        title: Text(purchaseOrderHeading(l, format, o)),
+        // a draft has no number: its day, its lines and its total tell it from another
+        title: RecordCardLine([for (final part in purchaseOrderHeading(l, format, o).split(' · ')) CardPart.figure(part)]),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              [
-                o.supplierName,
-                if (o.expectedDay case final day?) dates.format(day),
-              ].join(' · '),
-            ),
+            RecordCardLine([
+              CardPart.words(o.supplierName),
+              if (o.expectedDay case final day?) CardPart.figure(dates.format(day)),
+            ]),
             // how much came of a closed order takes a line of its own
-            if (o.state == PurchaseOrderState.closed) purchaseOrderStateChip(l, o, format: format),
+            if (o.state == PurchaseOrderState.closed)
+              WholeOnCard(child: purchaseOrderStateChip(l, o, format: format)),
             if (remoteOrderOf(remote, o.id, draft: o.state == PurchaseOrderState.draft) case final sent?) RemoteOrderChip(order: sent),
           ],
         ),
-        // A state this app does not know is said with the server's text,
-        // which may be long: the chip keeps to its share and is cut there.
-        trailing: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: _cardStateWidth),
-          // with large text both together are higher than the card: they shrink to it
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerEnd,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: _cardStateWidth),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(total(o)),
-                  if (o.state != PurchaseOrderState.closed) purchaseOrderStateChip(l, o, format: format),
-                ],
-              ),
-            ),
-          ),
+        trailing: RecordCardEnd(
+          children: [
+            Text(total(o)),
+            if (o.state != PurchaseOrderState.closed) purchaseOrderStateChip(l, o, format: format),
+          ],
         ),
       ),
     );

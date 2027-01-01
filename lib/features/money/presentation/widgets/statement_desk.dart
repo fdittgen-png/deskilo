@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -223,76 +224,65 @@ class _StatementDeskState extends State<StatementDesk> {
           BillInvoiceCard(settlement: settlement, money: money.formatMinor),
         ...widget.cards,
     ];
-    return LayoutBuilder(
-      builder: (context, constraints) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        // The figures and the cards give way to the table: at most half
-        // the height, scrolled when they need more.
-        ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: constraints.maxHeight / 2),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (i, w) in top.indexed) ...[
-                  if (i > 0) const SizedBox(height: dashboardGap),
-                  w,
-                ],
-              ],
-            ),
+    final above = Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: dashboardGap,
+        children: top,
+      ),
+    );
+    if (!drawn) {
+      return ListView(
+        children: [
+          above,
+          Text(
+            l.statementDeskNoMovements,
+            key: const ValueKey('statement-desk-no-movements'),
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
+        ],
+      );
+    }
+    return RecordsTable<StatementLine>(
+      key: const ValueKey('statement-desk-lines'),
+      tableId: 'statement-lines',
+      // The figures and the cards scroll away with the lines.
+      above: above,
+      rows: shown,
+      keyOf: (line) => line.id,
+      searchText: (line) => line.label,
+      onOpen: (line) => _choose(line.kind),
+      cardBuilder: (context, line) => ListTile(
+        title: Text(line.label),
+        trailing: Text(money.formatMinor(line.cents)),
+      ),
+      empty: const SizedBox.shrink(),
+      amountOf: (line) =>
+          (currency: widget.currencyCode, minor: line.cents),
+      amountColumn: 'amount',
+      formatAmount: (code, minor) =>
+          appFormatOf(context).moneyIn(code).formatMinor(minor),
+      columns: [
+        RecordColumn(
+          id: 'line',
+          label: l.statementDeskColLine,
+          flex: 3,
+          hideable: false,
+          sortKey: (line) => line.kind.index,
+          cell: (_, line) => Text(line.label),
         ),
-        const SizedBox(height: dashboardGap * 2),
-        Expanded(
-          child: !drawn
-              ? Center(
-                  child: Text(
-                    l.statementDeskNoMovements,
-                    key: const ValueKey('statement-desk-no-movements'),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                )
-              : RecordsTable<StatementLine>(
-            key: const ValueKey('statement-desk-lines'),
-            tableId: 'statement-lines',
-            rows: shown,
-            keyOf: (line) => line.id,
-            searchText: (line) => line.label,
-            onOpen: (line) => _choose(line.kind),
-            cardBuilder: (context, line) => ListTile(
-              title: Text(line.label),
-              trailing: Text(money.formatMinor(line.cents)),
-            ),
-            empty: const SizedBox.shrink(),
-            amountOf: (line) =>
-                (currency: widget.currencyCode, minor: line.cents),
-            amountColumn: 'amount',
-            formatAmount: (code, minor) =>
-                appFormatOf(context).moneyIn(code).formatMinor(minor),
-            columns: [
-              RecordColumn(
-                id: 'line',
-                label: l.statementDeskColLine,
-                flex: 3,
-                hideable: false,
-                sortKey: (line) => line.kind.index,
-                cell: (_, line) => Text(line.label),
-              ),
-              RecordColumn(
-                id: 'amount',
-                label: l.financesColumnAmount,
-                flex: 2,
-                numeric: true,
-                sortKey: (line) => line.cents,
-                cell: (_, line) => Text(money.formatMinor(line.cents)),
-              ),
-            ],
-          ),
+        RecordColumn(
+          id: 'amount',
+          label: l.financesColumnAmount,
+          kind: RecordColumnKind.number,
+          rank: 0,
+          flex: 2,
+          sortKey: (line) => line.cents,
+          cell: (_, line) => Text(money.formatMinor(line.cents)),
         ),
       ],
-    ),
     );
   }
 }

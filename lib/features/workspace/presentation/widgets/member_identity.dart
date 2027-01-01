@@ -30,10 +30,13 @@ Widget memberStatusChip(AppLocalizations l10n, Member member) => StatusChip(
   tone: _memberStatusTone(member.status),
 );
 
+/// The radius of the avatar in a table's row.
+const double _rowAvatar = 12;
+
 /// The avatar of [member], named [name], at [radius]: their photo when their account has one, else their initial
 /// (the workspace's one member avatar, [MemberAvatarByMember]).
 class MemberIdentityAvatar extends StatelessWidget {
-  const MemberIdentityAvatar({super.key, required this.member, required this.name, this.radius = 12});
+  const MemberIdentityAvatar({super.key, required this.member, required this.name, this.radius = _rowAvatar});
 
   final Member member;
   final String name;
@@ -46,25 +49,17 @@ class MemberIdentityAvatar extends StatelessWidget {
       : MemberAvatarByMember(memberId: member.id, name: name, radius: radius);
 }
 
-/// Avatar, name and worded state in one row: the person cell of the members table.
-class MemberIdentityRow extends StatelessWidget {
-  const MemberIdentityRow({super.key, required this.member, required this.name, required this.l10n});
-
-  final Member member;
-  final String name;
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    key: ValueKey('member-identity-${member.id}'),
-    spacing: AppSpacing.sm,
-    children: [
-      MemberIdentityAvatar(member: member, name: name),
-      Flexible(child: Text(name, overflow: TextOverflow.ellipsis)),
-      // A device or a company says what it is, so it is never read as a person.
-      if (memberPartyLabel(l10n, partyOf(member)) case final party?)
-        Text(party, key: ValueKey('member-party-${member.id}'), style: Theme.of(context).textTheme.bodySmall),
-      memberStatusChip(l10n, member),
-    ],
-  );
-}
+/// Avatar, name and worded state in one row: the person cell of the members table. The table measures its parts: the
+/// name gives way, the avatar and the words of the party and the state do not.
+Widget memberIdentityCell(BuildContext context, AppLocalizations l10n, Member member, String name) => Row(
+  key: ValueKey('member-identity-${member.id}'),
+  spacing: AppSpacing.sm,
+  children: [
+    SizedBox(width: 2 * _rowAvatar, child: MemberIdentityAvatar(member: member, name: name)),
+    Flexible(child: Text(name, overflow: TextOverflow.ellipsis)),
+    // A device or a company says what it is, so it is never read as a person.
+    if (memberPartyLabel(l10n, partyOf(member)) case final party?)
+      Text(party, key: ValueKey('member-party-${member.id}'), style: Theme.of(context).textTheme.bodySmall),
+    memberStatusChip(l10n, member),
+  ],
+);

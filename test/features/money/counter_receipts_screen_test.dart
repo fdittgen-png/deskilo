@@ -20,6 +20,7 @@ import '../../helpers/demo_counter_day.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/no_hanging_sales.dart';
 import '../../helpers/pump_app.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 final _en = AppLocalizationsEn();
 
@@ -48,13 +49,15 @@ Future<void> _open(WidgetTester tester, CounterBookPort port, Size size, {String
   await tester.pump(const Duration(milliseconds: 200));
 }
 
-/// What scrolls the receipts themselves: the list of the table, not the filter bar above it.
+/// What scrolls the receipts themselves: the rows of the table or its cards, not the filter bar above them.
 Finder _receiptList() => find.descendant(
-  of: find.descendant(of: find.byKey(const ValueKey('counter-receipts')), matching: find.byType(ListView)),
+  of: find.descendant(of: find.byKey(const ValueKey('counter-receipts')), matching: find.byWidgetPredicate((w) => w is ScrollView)),
   matching: find.byType(Scrollable),
 ).first;
 
 void main() {
+  // the table measures its columns: in the test font every letter is a square
+  setUpAll(loadRealFonts);
   for (final (language, piece) in const [('en', '1 piece'), ('de', '1 Stück'), ('fr', '1 pièce')]) {
     testWidgets('a receipt shared in $language says a piece in words and the hour as its page does', (tester) async {
       final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20, clock: () => DateTime.utc(2026, 5, 13, 8));

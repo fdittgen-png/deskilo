@@ -194,6 +194,8 @@ class _Profiles extends ConsumerWidget {
         RecordColumn(
           id: 'consultant',
           label: l10n.datevConsultantNumber,
+          kind: RecordColumnKind.documentNumber,
+          rank: 1,
           flex: 2,
           sortKey: (p) => p.settings.consultantNumber,
           sortsAsWritten: true,
@@ -202,6 +204,8 @@ class _Profiles extends ConsumerWidget {
         RecordColumn(
           id: 'client',
           label: l10n.datevClientNumber,
+          kind: RecordColumnKind.documentNumber,
+          rank: 2,
           flex: 2,
           sortKey: (p) => p.settings.clientNumber,
           sortsAsWritten: true,
@@ -210,6 +214,8 @@ class _Profiles extends ConsumerWidget {
         RecordColumn(
           id: 'state',
           label: l10n.masterListState,
+          kind: RecordColumnKind.state,
+          rank: 0,
           staysBeside: false,
           cell: (_, p) => Text(p.retired ? l10n.expenseCategoryRetiredMark : ''),
         ),

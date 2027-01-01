@@ -1,6 +1,7 @@
 {
   "purchasesKindWithdrawal": "Retrait d'une facture",
   "billStateWithdrawn": "Retirée : remplacée par une facture",
+  "billStateWithdrawnShort": "Retirée",
   "billStateWithdrawnFor": "Retirée : remplacée par la facture {reference}",
   "purchaseWithdrawnAbout": "La facture du fournisseur a pris la place de celle que l'application avait écrite. Plus rien n'est dû pour celle-ci.",
   "purchaseWithdrawnAboutOn": "Le {day}, la facture du fournisseur a pris la place de celle que l'application avait écrite. Plus rien n'est dû pour celle-ci.",

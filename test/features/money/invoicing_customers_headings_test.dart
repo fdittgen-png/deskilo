@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/screens/demo_journeys.dart' show pumpDemo;
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 final _header = find.byWidgetPredicate((w) => w.runtimeType.toString().startsWith('RecordsHeader<'));
 
@@ -26,6 +27,9 @@ bool _whole(RenderParagraph paragraph) {
 }
 
 void main() {
+  // the table measures its values: in the app's font, as at a desk
+  setUpAll(loadRealFonts);
+
   for (final locale in const [Locale('en'), Locale('de')]) {
     for (final scale in const [1.0, 2.0]) {
       for (final width in const [390.0, 834.0, 1024.0, 1440.0]) {

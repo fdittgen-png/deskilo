@@ -39,7 +39,7 @@ const demoSessionRooms = <String, List<SessionRoom>>{
   'ws-1': [
     // #4690 -- the class room is the studio office of the plan's second floor, as a whole (an office, never a seat)
     SessionRoom(
-      id: 'demo-room-studio',
+      id: 'demo-class-room-studio',
       name: 'Studio Lumière',
       kind: 'Studio',
       capacity: 14,
@@ -251,13 +251,13 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today, {DateTime
   final from = DateTime(today.year, today.month);
   final tuesday = DateTime(today.year, today.month, today.day - today.weekday + DateTime.tuesday);
   TimetableEntry yoga(String id, int weekday, int startMinute, int minutes, {DateTime? only}) => TimetableEntry(id: id,
-      serviceId: demoStudioClassId, practitionerId: 'demo-practitioner-ines', roomId: 'demo-room-studio',
+      serviceId: demoStudioClassId, practitionerId: 'demo-practitioner-ines', roomId: 'demo-class-room-studio',
       weekday: weekday, startMinute: startMinute, durationMinutes: minutes, capacity: 12, validFrom: only ?? from,
       validUntil: only);
   TimetableEntry weekly(String service, int weekday, int startMinute, int places) => TimetableEntry(
       id: '${service.replaceFirst('demo-service', 'demo-timetable')}-$weekday', serviceId: service,
       practitionerId: service == demoPilatesId ? 'demo-practitioner-tom' : 'demo-practitioner-ines',
-      roomId: service == demoPilatesId ? 'demo-room-cabin' : 'demo-room-studio',
+      roomId: service == demoPilatesId ? 'demo-room-cabin' : 'demo-class-room-studio',
       weekday: weekday, startMinute: startMinute, durationMinutes: 60, capacity: places, validFrom: from);
   const mon = DateTime.monday, tue = DateTime.tuesday, thu = DateTime.thursday, fri = DateTime.friday;
   const sat = DateTime.saturday;

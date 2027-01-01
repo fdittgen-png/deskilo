@@ -96,6 +96,8 @@ class _ApplicationsState extends ConsumerState<WorkspaceApplicationsScreen> {
                       RecordColumn(
                         id: 'state',
                         label: l10n.masterListState,
+                        kind: RecordColumnKind.state,
+                        rank: 0,
                         flex: 2,
                         sortKey: (a) => applicationStatusLabel(l10n, a),
                         cell: (_, a) => Text(applicationStatusLabel(l10n, a)),
@@ -103,6 +105,8 @@ class _ApplicationsState extends ConsumerState<WorkspaceApplicationsScreen> {
                       RecordColumn(
                         id: 'date',
                         label: l10n.applicationsColumnDate,
+                        kind: RecordColumnKind.date,
+                        rank: 1,
                         staysBeside: false,
                         sortKey: (a) => a.createdAt,
                         cell: (_, a) => Text(date(a)),

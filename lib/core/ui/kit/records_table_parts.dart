@@ -14,14 +14,17 @@ import '../../l10n/context_l10n.dart';
 import '../../shortcuts/app_shortcuts.dart';
 import '../../theme/app_spacing.dart';
 import 'records_table_cells.dart';
+import 'records_table_fit.dart';
 import 'records_table_model.dart';
 import 'row_menu.dart';
 
 /// The header: a label per column (a sort control where it sorts), the
-/// box that selects what is shown, and room for the row's actions.
+/// box that selects what is shown, and room for the row's actions. A label
+/// stands on the edge its values stand on; the arrow of the sort order keeps
+/// its place on the inner side, so it moves no label when it shows.
 class RecordsHeader<T> extends StatelessWidget {
   const RecordsHeader({
-    required this.columns,
+    required this.fit,
     required this.query,
     required this.onSort,
     required this.shown,
@@ -30,17 +33,14 @@ class RecordsHeader<T> extends StatelessWidget {
     required this.selectable,
     required this.actionsWidth,
     this.dense = false,
-    this.mins = const {},
     super.key,
   });
 
   /// Whether the rows under it are a mouse's short rows.
   final bool dense;
 
-  /// The narrowest width of each column (#4035).
-  final Map<String, double> mins;
-
-  final List<RecordColumn<T>> columns;
+  /// The columns drawn and the width of each.
+  final RecordFit<T> fit;
   final RecordsQuery query;
   final ValueChanged<String> onSort;
   final int shown;
@@ -57,7 +57,11 @@ class RecordsHeader<T> extends StatelessWidget {
       color: theme.colorScheme.onSurfaceVariant,
     );
     Widget label(RecordColumn<T> c) {
-      final text = Text(c.label.toUpperCase(), style: style);
+      final text = Text(
+        c.label.toUpperCase(),
+        style: style,
+        textAlign: c.atEnd ? TextAlign.end : null,
+      );
       if (c.sortKey == null) return text;
       final on = query.sortColumn == c.id;
       return TextButton.icon(
@@ -65,12 +69,16 @@ class RecordsHeader<T> extends StatelessWidget {
         style: TextButton.styleFrom(
           foregroundColor: theme.colorScheme.onSurfaceVariant,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+          minimumSize: const Size.square(kMinInteractiveDimension),
+          alignment: c.atEnd
+              ? AlignmentDirectional.centerEnd
+              : AlignmentDirectional.centerStart,
         ),
         onPressed: () => onSort(c.id),
-        iconAlignment: IconAlignment.end,
+        iconAlignment: c.atEnd ? IconAlignment.start : IconAlignment.end,
         icon: Icon(
           on && !query.ascending ? Icons.arrow_downward : Icons.arrow_upward,
-          size: AppSpacing.md,
+          size: RecordHeadMetrics.arrow,
           color: on ? null : Colors.transparent,
         ),
         label: Tooltip(message: l10n.recordsSortBy(c.label), child: text),
@@ -81,9 +89,9 @@ class RecordsHeader<T> extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       child: recordCells(
-        columns,
-        [for (final c in columns) label(c)],
-        mins: mins,
+        fit,
+        [for (final c in fit.columns) label(c)],
+        heading: true,
         leading: selectable
             ? Checkbox(
                 key: const ValueKey('records-select-shown'),
@@ -103,26 +111,25 @@ class RecordsHeader<T> extends StatelessWidget {
 }
 
 /// One row: its tick, its cells, its first action (always there for a finger,
-/// with a mouse while the row is hovered or focused) and every action behind ⋯ (also on the secondary click and a long press).
+/// with a mouse while the row is hovered or focused) and every action behind ⋯ (also on the secondary click and a long
+/// press). What the row has no room for (a column that was left out, a name that is cut) stands at the head of that menu,
+/// so a finger and the keyboard reach it as a pointer does.
 class RecordRow<T> extends StatefulWidget {
   const RecordRow({
     required this.row,
-    required this.columns,
+    required this.fit,
     required this.actions,
     required this.onOpen,
     required this.selected,
     required this.onTick,
     required this.focused,
     required this.minHeight,
+    required this.actionsWidth,
     required this.selectable,
     this.name,
     this.menuKey,
-    this.mins = const {},
     super.key,
   });
-
-  /// The narrowest width of each column (#4035).
-  final Map<String, double> mins;
 
   /// How the row is called, so that its menu says whose actions it holds.
   final String? name;
@@ -132,13 +139,18 @@ class RecordRow<T> extends StatefulWidget {
   final GlobalKey<RowMenuState>? menuKey;
 
   final T row;
-  final List<RecordColumn<T>> columns;
+
+  /// The columns drawn and the width of each.
+  final RecordFit<T> fit;
   final List<RecordAction<T>> actions;
   final VoidCallback onOpen;
   final bool selected;
   final ValueChanged<bool> onTick;
   final bool focused;
   final double minHeight;
+
+  /// The room of the row's controls, the same in every row and in the header ([recordActionsWidth]).
+  final double actionsWidth;
   final bool selectable;
 
   @override
@@ -149,6 +161,27 @@ class _RecordRowState<T> extends State<RecordRow<T>> {
   final _ownMenu = GlobalKey<RowMenuState>();
   GlobalKey<RowMenuState> get _menu => widget.menuKey ?? _ownMenu;
   bool _hover = false;
+
+  /// What the row says, read once for its columns and its record: a pointer over it or the arrows coming to it read
+  /// nothing again.
+  ({List<Widget> cells, List<RowFact> facts})? _said;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _said = null;
+  }
+
+  @override
+  void didUpdateWidget(RecordRow<T> old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.fit, widget.fit) || !identical(old.row, widget.row)) _said = null;
+  }
+
+  ({List<Widget> cells, List<RowFact> facts}) _read(BuildContext context) {
+    final cells = [for (final c in widget.fit.columns) c.cell(context, widget.row)];
+    return (cells: cells, facts: _facts(context, cells));
+  }
 
   /// The row's actions in the kit's one menu (#3611): the ⋯ button, a
   /// secondary click, a long press, the context-menu key and Shift+F10.
@@ -164,10 +197,33 @@ class _RecordRowState<T> extends State<RecordRow<T>> {
       ),
   ];
 
+  /// What the row says and does not show, of its [cells]: the texts that are cut and the columns without room, less
+  /// those that say nothing here.
+  List<RowFact> _facts(BuildContext context, List<Widget> cells) => [
+    for (final (i, c) in widget.fit.columns.indexed)
+      if (widget.fit.cuts(i, cells[i])) _fact(c, cells[i]),
+    for (final c in widget.fit.left)
+      if (c.cell(context, widget.row) case final cell when !widget.fit.isBlank(cell))
+        // a control of the list goes with its column: it is used in the menu then
+        _fact(c, cell, inWords: widget.fit.reads(cell)),
+  ];
+
+  /// The words of [cell] take the lines they need; a sign without words, and a cell of which not all is said [inWords],
+  /// stand as they are.
+  static RowFact _fact<T>(RecordColumn<T> c, Widget cell, {bool inWords = true}) => RowFact(
+    id: c.id,
+    label: c.label,
+    value: switch (inWords ? recordWords(cell) : null) {
+      final words? when words.isNotEmpty => Text(words),
+      _ => cell,
+    },
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final (:cells, :facts) = _said ??= _read(context);
     final first = widget.actions.where((a) => a.inRow).firstOrNull;
     // With a mouse the row is short, and so are its controls (#3605: every
     // row action is also reached by the keyboard and the menu).
@@ -189,6 +245,7 @@ class _RecordRowState<T> extends State<RecordRow<T>> {
       child: RowMenu(
         key: _menu,
         actions: _rowActions,
+        facts: facts,
         keyPrefix: 'records-action',
         button: RowMenuButton.none,
         // #3891 — the table is one Tab stop and the arrows walk its rows
@@ -209,9 +266,8 @@ class _RecordRowState<T> extends State<RecordRow<T>> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                 child: recordCells(
-                  widget.columns,
-                  [for (final c in widget.columns) c.cell(context, widget.row)],
-                  mins: widget.mins,
+                  widget.fit,
+                  cells,
                   lineHeight: widget.minHeight,
                   leading: widget.selectable
                       ? Checkbox(
@@ -221,37 +277,38 @@ class _RecordRowState<T> extends State<RecordRow<T>> {
                           onChanged: (v) => widget.onTick(v ?? false),
                         )
                       : null,
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (showFirst && first.unavailable == null)
-                        IconButton(
-                          style: buttonStyle,
-                          tooltip: first.label,
-                          icon: Icon(first.icon),
-                          onPressed: () => first.onRun(widget.row),
-                        )
-                      else
-                        SizedBox(width: side),
-                      if (widget.actions.isNotEmpty)
-                        Builder(
-                          builder: (anchor) => IconButton(
-                            key: const ValueKey('records-action-more'),
+                  trailing: SizedBox(
+                    width: widget.actionsWidth,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        if (showFirst && first.unavailable == null)
+                          IconButton(
                             style: buttonStyle,
-                            tooltip: switch (widget.name) {
-                              final name? when name.isNotEmpty =>
-                                l10n.recordsMoreActionsFor(name),
-                              _ => l10n.recordsMoreActions,
-                            },
-                            icon: const Icon(Icons.more_horiz),
-                            onPressed: () => unawaited(
-                              _menu.currentState?.open(anchor: anchor),
+                            tooltip: first.label,
+                            icon: Icon(first.icon),
+                            onPressed: () => first.onRun(widget.row),
+                          ),
+                        if (widget.actions.isNotEmpty || facts.isNotEmpty)
+                          Builder(
+                            builder: (anchor) => IconButton(
+                              key: const ValueKey('records-action-more'),
+                              style: buttonStyle,
+                              tooltip: switch (widget.name) {
+                                _ when widget.actions.isEmpty =>
+                                  MaterialLocalizations.of(context).moreButtonTooltip,
+                                final name? when name.isNotEmpty =>
+                                  l10n.recordsMoreActionsFor(name),
+                                _ => l10n.recordsMoreActions,
+                              },
+                              icon: const Icon(Icons.more_horiz),
+                              onPressed: () => unawaited(
+                                _menu.currentState?.open(anchor: anchor),
+                              ),
                             ),
                           ),
-                        )
-                      else
-                        SizedBox(width: side),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -274,68 +331,22 @@ VisualDensity _rowDensity(double side) {
   return VisualDensity(horizontal: step, vertical: step);
 }
 
-/// The width a row's actions take beside the cells: two controls as high
-/// as the row.
-double recordActionsWidth(double rowHeight) => 2 * rowHeight;
+/// The width a row's controls take beside the cells: its menu and, where the
+/// rows show their [first] action, that one, each as wide as the row is high.
+double recordActionsWidth(double rowHeight, {bool first = true}) =>
+    (first ? 2 : 1) * rowHeight;
 
-/// A row as a card, on a phone: its [words], which open it, its own [act]
-/// under them, and its tick beside them where rows are selected.
-class RowAsCard extends StatelessWidget {
-  const RowAsCard({
-    required this.rowKey,
-    required this.words,
-    required this.act,
-    required this.onOpen,
-    required this.selected,
-    required this.onTick,
-    super.key,
+/// The colour a table lies on: that of the nearest opaque surface around it. What stays while rows pass under it is
+/// painted in it.
+Color recordsGround(BuildContext context) {
+  Color? found;
+  context.visitAncestorElements((e) {
+    if (e.widget case Material(:final color?, :final type) when type != MaterialType.transparency && color.a == 1) {
+      found = color;
+    }
+    return found == null;
   });
-
-  final String rowKey;
-  final Widget words;
-  final Widget? act;
-  final VoidCallback onOpen;
-  final bool selected;
-
-  /// Null in a table whose rows are not selected.
-  final ValueChanged<bool>? onTick;
-
-  @override
-  Widget build(BuildContext context) {
-    final tick = onTick;
-    // The card's words name its tap; its tick is a visible box beside it.
-    final tap = MergeSemantics(
-      child: InkWell(
-        key: ValueKey('records-card-$rowKey'),
-        onTap: onOpen,
-        // parity: records-card-tick
-        onLongPress: tick == null ? null : () => tick(!selected),
-        child: words,
-      ),
-    );
-    final card = switch (act) {
-      null => tap,
-      final act => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          tap,
-          Align(alignment: AlignmentDirectional.centerEnd, child: act),
-        ],
-      ),
-    };
-    if (tick == null) return card;
-    return Row(
-      children: [
-        Checkbox(
-          key: ValueKey('records-card-tick-$rowKey'),
-          semanticLabel: context.l10n.recordsSelectRow,
-          value: selected,
-          onChanged: (v) => tick(v ?? false),
-        ),
-        Expanded(child: card),
-      ],
-    );
-  }
+  return found ?? Theme.of(context).scaffoldBackgroundColor;
 }
 
 /// The keys a table answers to: / filters, ↑ ↓ move, Enter opens, Space

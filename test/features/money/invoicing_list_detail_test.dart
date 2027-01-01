@@ -99,8 +99,8 @@ void main() {
   testWidgets('Escape goes to the list\'s address and the list keeps its '
       'filter and its search', (tester) async {
     final (router, id) = await _pump(tester, const Size(1440, 900));
-    // A chip other than the default and back, and a filter text.
-    await tester.tap(_k('records-chip-overdue'));
+    // The chip off and on again, and a filter text.
+    await tester.tap(_k('records-chip-open'));
     await tester.pumpAndSettle();
     await tester.tap(_k('records-chip-open'));
     await tester.pumpAndSettle();
@@ -135,8 +135,8 @@ void main() {
     tester,
   ) async {
     final (router, id) = await _pump(tester, const Size(1440, 900));
-    // The Paid filter: the open invoice is not in the list.
-    await tester.tap(_k('records-chip-paid'));
+    // A search for another one: the open invoice is not in the list.
+    await tester.enterText(_k('records-filter'), 'no such invoice');
     await tester.pumpAndSettle();
     expect(_k('records-row-$id'), findsNothing);
     router.go('/invoices/$id');

@@ -113,5 +113,33 @@
         "type": "int"
       }
     }
+  },
+  "invoicingStateSettled": "Settled",
+  "@invoicingStateSettled": {
+    "description": "The state of an invoice settled by payment and credit, in a table: one word; the amounts stand beside it"
+  },
+  "invoicingStateSettledOf": "{paid} paid, {credited} credited",
+  "@invoicingStateSettledOf": {
+    "description": "Beside the state Settled of an invoice: what was paid and what was credited",
+    "placeholders": {
+      "paid": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      },
+      "credited": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "invoicingStateOpenOf": "{amount} open",
+  "@invoicingStateOpenOf": {
+    "description": "Beside the state Partly paid of an invoice: what is still open of it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
   }
 }

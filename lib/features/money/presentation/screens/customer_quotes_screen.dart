@@ -25,6 +25,7 @@ import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/record_card_parts.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/order_next_step.dart';
@@ -207,6 +208,7 @@ class _QuotesTable extends StatelessWidget {
         RecordColumn(
           id: 'number',
           label: l10n.invoiceRegisterNumber,
+          kind: RecordColumnKind.documentNumber,
           flex: 2,
           hideable: false,
           sortKey: (q) => q.reference ?? '',
@@ -216,6 +218,7 @@ class _QuotesTable extends StatelessWidget {
         RecordColumn(
           id: 'customer',
           label: l10n.invoicingColCustomer,
+          rank: 0,
           flex: 4,
           sortKey: customer,
           cell: (_, q) => Text(customer(q), overflow: TextOverflow.ellipsis),
@@ -223,6 +226,8 @@ class _QuotesTable extends StatelessWidget {
         RecordColumn(
           id: 'state',
           label: l10n.invoicingColStatus,
+          kind: RecordColumnKind.state,
+          rank: 0,
           flex: 3,
           sortKey: (q) => q.status.index,
           cell: (_, q) => Align(
@@ -233,6 +238,8 @@ class _QuotesTable extends StatelessWidget {
         RecordColumn(
           id: 'valid-until',
           label: l10n.quoteFieldValidUntil,
+          kind: RecordColumnKind.date,
+          rank: 1,
           staysBeside: false,
           flex: 3,
           sortKey: (q) => q.shown?.validUntil ?? DateTime(0),
@@ -241,7 +248,8 @@ class _QuotesTable extends StatelessWidget {
         RecordColumn(
           id: 'total',
           label: l10n.invoiceRegisterTotal,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 3,
           sortKey: (q) => q.saidTotals?.totalCents ?? 0,
           cell: (_, q) => Text(amount(q)),
@@ -250,14 +258,15 @@ class _QuotesTable extends StatelessWidget {
       cardBuilder: (context, q) {
         // Its number and its customer name the card (#4996: a draft has its number too). The state
         // is said once, in its chip under the amount, as the row says it.
-        final head = [?q.reference, if (customer(q).isNotEmpty) customer(q)];
+        final head = [
+          if (q.reference case final number?) CardPart.figure(number),
+          if (customer(q).isNotEmpty) CardPart.words(customer(q)),
+        ];
         return ListTile(
           key: ValueKey('quote-row-${q.id}'),
-          title: Text(head.isEmpty ? l10n.reportDocQuote : head.join(' · ')),
-          subtitle: until(q).isEmpty ? null : Text(l10n.quoteValidUntil(until(q))),
-          trailing: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
+          title: RecordCardLine(head.isEmpty ? [CardPart.words(l10n.reportDocQuote)] : head),
+          subtitle: until(q).isEmpty ? null : RecordCardLine([CardPart.figure(l10n.quoteValidUntil(until(q)))]),
+          trailing: RecordCardEnd(
             children: [
               if (amount(q).isNotEmpty) Text(amount(q)),
               quoteRowChip(l10n, q),

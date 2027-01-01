@@ -45,6 +45,7 @@ class TillBoardsTable extends StatelessWidget {
         RecordColumn(
           id: 'till',
           label: l10n.devicePairingTillPick,
+          rank: 1,
           flex: 2,
           sortKey: (b) => b.tillName,
           cell: (_, b) => Text(b.tillName, overflow: TextOverflow.ellipsis),
@@ -52,6 +53,7 @@ class TillBoardsTable extends StatelessWidget {
         RecordColumn(
           id: 'purpose',
           label: l10n.devicePairingPurpose,
+          rank: 3,
           flex: 2,
           sortKey: (b) => b.purpose.wire,
           cell: (_, b) => Text(_purpose(l10n, b), overflow: TextOverflow.ellipsis),
@@ -59,6 +61,8 @@ class TillBoardsTable extends StatelessWidget {
         RecordColumn(
           id: 'status',
           label: l10n.devicesColStatus,
+          kind: RecordColumnKind.state,
+          rank: 0,
           flex: 2,
           sortKey: (b) => b.status.name,
           cell: (_, b) => Text(_status(l10n, b), overflow: TextOverflow.ellipsis),
@@ -66,6 +70,8 @@ class TillBoardsTable extends StatelessWidget {
         RecordColumn(
           id: 'contact',
           label: l10n.devicesColContact,
+          kind: RecordColumnKind.date,
+          rank: 2,
           flex: 2,
           sortKey: (b) => b.lastSeen?.millisecondsSinceEpoch ?? 0,
           cell: (context, b) => Text(_contact(context, b), overflow: TextOverflow.ellipsis),

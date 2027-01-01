@@ -42,6 +42,7 @@ class ReportedPaymentsTable extends ConsumerWidget {
         RecordColumn(
           id: 'reported',
           label: l10n.payRecordColReported,
+          kind: RecordColumnKind.date,
           flex: 2,
           hideable: false,
           sortKey: _lastReportOf,
@@ -50,6 +51,7 @@ class ReportedPaymentsTable extends ConsumerWidget {
         RecordColumn(
           id: 'customer',
           label: l10n.invoicingColCustomer,
+          rank: 0,
           flex: 3,
           sortKey: nameOf,
           cell: (_, p) => Text(nameOf(p), overflow: TextOverflow.ellipsis),
@@ -57,6 +59,7 @@ class ReportedPaymentsTable extends ConsumerWidget {
         RecordColumn(
           id: 'reference',
           label: l10n.dataReportColumnReference,
+          rank: 3,
           flex: 3,
           staysBeside: false,
           cell: (_, p) => Text(p.reference, overflow: TextOverflow.ellipsis),
@@ -64,16 +67,18 @@ class ReportedPaymentsTable extends ConsumerWidget {
         RecordColumn(
           id: 'paid',
           label: l10n.payRecordColPaid,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 2,
-          numeric: true,
           sortKey: (p) => p.paidCents,
           cell: (_, p) => Text(format.money(p.paidCents, currency: p.currency)),
         ),
         RecordColumn(
           id: 'left',
           label: l10n.payRecordColLeft,
+          kind: RecordColumnKind.number,
+          rank: 1,
           flex: 2,
-          numeric: true,
           // an amount nobody reported leaves the rest unknown: said, never shown as a zero
           cell: (_, p) => Text(switch (p.remainder.leftCents) {
             null => l10n.payRecordLeftNotKnown,
@@ -83,8 +88,9 @@ class ReportedPaymentsTable extends ConsumerWidget {
         RecordColumn(
           id: 'waiting',
           label: l10n.payRecordColWaiting,
+          kind: RecordColumnKind.number,
+          rank: 2,
           flex: 2,
-          numeric: true,
           sortKey: (p) => p.waiting.length,
           cell: (_, p) => Text('${p.waiting.length}'),
         ),

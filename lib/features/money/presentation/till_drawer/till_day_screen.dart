@@ -205,6 +205,8 @@ class _Closes extends ConsumerWidget {
                   RecordColumn(
                     id: 'number',
                     label: l10n.invoiceRegisterNumber,
+                    kind: RecordColumnKind.documentNumber,
+                    rank: 0,
                     cell: (context, r) => Text(r.number, key: ValueKey('day-row-${r.id}')),
                     sortKey: (r) => r.number,
                     sortsAsWritten: true,
@@ -212,6 +214,8 @@ class _Closes extends ConsumerWidget {
                   RecordColumn(
                     id: 'day',
                     label: l10n.calendarDay,
+                    kind: RecordColumnKind.date,
+                    rank: 1,
                     flex: 2,
                     cell: (context, r) => Text(format.isoDay(r.businessDate)),
                     sortKey: (r) => r.businessDate,

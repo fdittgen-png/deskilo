@@ -503,8 +503,6 @@
 
       "lib/features/money/presentation/widgets/invoice_detail_sections.dart": 1,
 
-      "lib/features/money/presentation/widgets/statement_desk.dart": 1,
-
       "lib/features/profile/presentation/widgets/backend_how_to.dart": 1,
 
       "lib/features/reservations/presentation/widgets/place_feedback_bar.dart": 1,

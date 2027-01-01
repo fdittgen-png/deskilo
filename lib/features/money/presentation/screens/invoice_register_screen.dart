@@ -29,6 +29,7 @@ import '../invoice_actions.dart' show workspaceIsEu;
 import '../invoice_status.dart';
 import '../period_label.dart';
 import '../widgets/invoice_detail_sheet.dart';
+import '../widgets/invoice_integrity_check.dart';
 import '../widgets/invoice_register_rows.dart';
 
 /// The REGISTER: every invoice on one line — number, date, name, amount,
@@ -178,19 +179,24 @@ class _InvoiceRegisterScreenState
                     ..invalidate(invoiceMatchesProvider)
                     ..invalidate(invoiceRemindersProvider),
                 ) ??
-                _table(
-              context,
-              invoices: _visible(invoices, canIssue),
-              view: (
-                all: invoices,
-                matches: matches,
-                reminders: reminders,
-                dateFormat: dateFormat,
-                showMemberNames: showMemberNames,
-                canIssue: canIssue,
-                canExport: canExport,
-              ),
-            ),
+                InvoiceIntegrityCheck(
+                  invoiceIds: [for (final i in _visible(invoices, canIssue)) i.id],
+                  builder: (context, integrity, unverified) => _table(
+                    context,
+                    above: integrity,
+                    invoices: _visible(invoices, canIssue),
+                    view: (
+                      all: invoices,
+                      matches: matches,
+                      reminders: reminders,
+                      dateFormat: dateFormat,
+                      showMemberNames: showMemberNames,
+                      canIssue: canIssue,
+                      canExport: canExport,
+                      unverified: unverified,
+                    ),
+                  ),
+                ),
           ),
         ),
       ]),
@@ -242,6 +248,7 @@ class _InvoiceRegisterScreenState
 
   Widget _table(
     BuildContext context, {
+    required Widget above,
     required List<Invoice> invoices,
     required InvoiceRegisterView view,
   }) {
@@ -258,6 +265,7 @@ class _InvoiceRegisterScreenState
     // one total per currency, never one sum across them.
     return RecordsTable<Invoice>(
           tableId: 'invoice-register',
+          above: invoices.isEmpty ? null : above,
           rows: invoices,
           keyOf: (i) => i.id,
           initialQuery: const RecordsQuery(

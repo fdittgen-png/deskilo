@@ -156,6 +156,8 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
                 RecordColumn(
                   id: 'price',
                   label: l10n.guestPassPrice,
+                  kind: RecordColumnKind.number,
+                  rank: 0,
                   flex: 2,
                   sortKey: (o) => o.priceCents,
                   cell: (_, o) => Text(_price(l10n, o, currency)),

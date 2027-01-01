@@ -13,5 +13,8 @@
   "creditStoryToPayBack": "{amount} zurückzuzahlen",
   "creditStoryPaidBack": "{amount} zurückgezahlt",
   "creditStoryPayBackWaits": "{amount} zurückzuzahlen, wartet auf die zweite Freigabe",
-  "invoicingCreditNoteCount": "{count, plural, one{1 Gutschrift} other{{count} Gutschriften}}"
+  "invoicingCreditNoteCount": "{count, plural, one{1 Gutschrift} other{{count} Gutschriften}}",
+  "invoicingStateSettled": "Ausgeglichen",
+  "invoicingStateSettledOf": "{paid} bezahlt, {credited} gutgeschrieben",
+  "invoicingStateOpenOf": "{amount} offen"
 }

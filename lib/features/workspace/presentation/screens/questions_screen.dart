@@ -124,11 +124,12 @@ class _QuestionsScreenState extends ConsumerState<QuestionsScreen> {
           RecordColumn(
             id: 'type',
             label: l10n.questionEditorType,
+            rank: 1,
             flex: 2,
             sortKey: (f) => questionTypeLabel(l10n, f.type),
             cell: (_, f) => Text(questionTypeLabel(l10n, f.type)),
           ),
-          RecordColumn(id: 'state', label: l10n.masterListState, staysBeside: false, cell: (_, f) => Text(state(f))),
+          RecordColumn(id: 'state', label: l10n.masterListState, kind: RecordColumnKind.state, rank: 0, staysBeside: false, cell: (_, f) => Text(state(f))),
         ],
         cardBuilder: (context, f) => RecordCard<WorkspaceField>(
           key: QuestionsScreen.rowKeyFor(f.key),

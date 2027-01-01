@@ -98,6 +98,7 @@ class _DeskBookingsTableState extends ConsumerState<DeskBookingsTable> {
         ? const <String, BookingPrice>{}
         : ref.watch(bookingPricesProvider(period)).value ??
               const <String, BookingPrice>{}; // empty-ok: no price is shown until the read answers, and none when it is refused
+    final waiting = ref.watch(waitingBookingIdsProvider);
     String amount(String code, int minor) =>
         format.moneyIn(code).formatMinor(minor);
     return RecordsTable<Reservation>(
@@ -133,6 +134,7 @@ class _DeskBookingsTableState extends ConsumerState<DeskBookingsTable> {
         RecordColumn(
           id: 'place',
           label: l10n.calendarDeskColumnPlace,
+          rank: 3,
           flex: 3,
           sortKey: _place,
           cell: (_, r) => Text(_place(r), overflow: TextOverflow.ellipsis),
@@ -140,6 +142,8 @@ class _DeskBookingsTableState extends ConsumerState<DeskBookingsTable> {
         RecordColumn(
           id: 'from',
           label: l10n.calendarDeskColumnFrom,
+          kind: RecordColumnKind.date,
+          rank: 1,
           flex: 3,
           sortKey: (r) => r.startsAt,
           cell: (_, r) => Text(format.dateTime(r.startsAt)),
@@ -147,6 +151,8 @@ class _DeskBookingsTableState extends ConsumerState<DeskBookingsTable> {
         RecordColumn(
           id: 'to',
           label: l10n.calendarDeskColumnTo,
+          kind: RecordColumnKind.date,
+          rank: 2,
           flex: 3,
           sortKey: (r) => r.endsAt,
           cell: (_, r) => Text(format.dateTime(r.endsAt)),
@@ -154,22 +160,20 @@ class _DeskBookingsTableState extends ConsumerState<DeskBookingsTable> {
         RecordColumn(
           id: 'state',
           label: l10n.calendarDeskColumnState,
+          kind: RecordColumnKind.state,
+          rank: 0,
           flex: 2,
           sortKey: (r) => r.status.index,
-          cell: (_, r) => Consumer(
-            builder: (_, ref, _) => Text(
-              myReservationStatusWords(
-                l10n,
-                r.status,
-                waiting: ref.watch(waitingBookingIdsProvider).contains(r.id),
-              ),
-            ),
+          cell: (_, r) => Text(
+            myReservationStatusWords(l10n, r.status, waiting: waiting.contains(r.id)),
           ),
         ),
         if (period != null)
           RecordColumn(
             id: 'price',
             label: l10n.calendarDeskColumnPrice,
+            kind: RecordColumnKind.number,
+            rank: 0,
             flex: 3,
             sortKey: (r) => switch (prices[r.id]) {
               final p? => p.kind.index * 100000000 + (p.amountCents ?? 0),

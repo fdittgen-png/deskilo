@@ -240,7 +240,12 @@ void main() {
     );
     expect(_inAppBar(find.byKey(const ValueKey('members-more'))), findsOneWidget);
     expect(_inAppBar(find.widgetWithText(FilledButton, 'Invite a member')), findsOneWidget);
-    final cells = find.byType(MemberIdentityRow);
+    final cells = find.byWidgetPredicate(
+      (w) => switch (w.key) {
+        ValueKey<String>(:final value) => value.startsWith('member-identity-'),
+        _ => false,
+      },
+    );
     expect(cells, findsWidgets);
     final cell = cells.first;
     final row = tester.getRect(cell);

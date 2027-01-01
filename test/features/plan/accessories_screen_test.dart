@@ -16,6 +16,7 @@ import '../../helpers/demo_money.dart';
 import '../../helpers/fake_accessory_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/accessories_screen.dart' show pumpAccessories, useTallViewport;
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 
 
@@ -46,6 +47,9 @@ Future<void> pumpSettingsAs(
 }
 
 void main() {
+  // the table measures its values: in the app's font, as on a screen
+  setUpAll(loadRealFonts);
+
   for (final (regime, hint) in [('vat_registered', 'Price, VAT included'), ('exempt', null)]) {
     testWidgets('the supplement says ${hint ?? 'only its name'}: $regime', (tester) async {
       final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: const {'accessorySupplements': true});

@@ -132,6 +132,8 @@ class SuppliersDesk extends ConsumerWidget {
         RecordColumn(
           id: 'number',
           label: l.suppliersFieldNumber,
+          kind: RecordColumnKind.documentNumber,
+          rank: 1,
           staysBeside: false,
           flex: 2,
           sortKey: (s) => s.number,
@@ -149,7 +151,8 @@ class SuppliersDesk extends ConsumerWidget {
         RecordColumn(
           id: 'open',
           label: l.invoicingColOpen,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 3,
           // One line per currency, never one sum across them.
           cell: (_, s) => Column(
@@ -167,6 +170,8 @@ class SuppliersDesk extends ConsumerWidget {
         RecordColumn(
           id: 'last',
           label: l.suppliersLastPurchase,
+          kind: RecordColumnKind.date,
+          rank: 2,
           staysBeside: false,
           flex: 2,
           sortKey: (s) => standings[s.id]?.lastBillOn ?? DateTime(0),

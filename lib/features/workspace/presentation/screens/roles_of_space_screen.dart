@@ -153,8 +153,8 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
             sortKey: (r) => r.nameIn(locale),
             cell: (_, r) => Text(r.nameIn(locale), key: RolesOfSpaceScreen.rowKeyFor(r.key), overflow: TextOverflow.ellipsis),
           ),
-          RecordColumn(id: 'may', label: l10n.rolesOfSpaceColumnMay, flex: 5, cell: (_, r) => Text(may(r))),
-          RecordColumn(id: 'state', label: l10n.masterListState, staysBeside: false, cell: (_, r) => Text(state(r))),
+          RecordColumn(id: 'may', label: l10n.rolesOfSpaceColumnMay, rank: 1, flex: 5, cell: (_, r) => Text(may(r))),
+          RecordColumn(id: 'state', label: l10n.masterListState, kind: RecordColumnKind.state, rank: 0, staysBeside: false, cell: (_, r) => Text(state(r))),
         ],
         cardBuilder: (context, r) => RecordCard<WorkspaceRole>(
           key: RolesOfSpaceScreen.rowKeyFor(r.key),
