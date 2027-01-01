@@ -104,7 +104,7 @@ class _BankEntryUndoState extends State<_BankEntryUndo> with BankReviewSending<_
     final l10n = context.l10n;
     final amount = appFormatOf(context).moneyIn(widget.line.currency).formatMinor(widget.entry.amountCents);
     return TaskChoice(
-      title: l10n.bankEntryUndoTitle(amount, bankEntryName(l10n, widget.entry)),
+      title: l10n.bankEntryUndoTitle(amount, bankEntryName(l10n, widget.entry, moneyIn: widget.line.isMoneyIn)),
       content: Column(
         key: const ValueKey('bank-entry-undo'),
         crossAxisAlignment: CrossAxisAlignment.stretch,

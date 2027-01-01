@@ -3529,7 +3529,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 9. Zinsen oder anderer Geldeingang, der keine Rechnung bezahlt: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung**. Tippen Sie unter **Zinsen oder anderer Ertrag** auf die Schaltfläche mit dem Betrag, zum Beispiel **4,20 € buchen als Zinsen oder anderer Ertrag**. Ein Ertrag mit Mehrwertsteuer braucht eine Rechnung: **Rechnungen öffnen** führt Sie dorthin.
 10. Eine Bewegung wie eine frühere: Darunter steht *Wie beim letzten Mal*, mit dem Tag und dem, was sie damals war, und eine Schaltfläche, die dasselbe noch einmal tut, zum Beispiel **18,90 € buchen als Bankspesen**. Ein Druck genügt, und ohne ihn wird nichts gebucht. Kosten werden so ohne Umsatzsteuer gebucht. Eine Kategorie, die nicht mehr verwendet wird, wird nur genannt: Wählen Sie eine andere.
 11. Eine Bewegung, die Sie noch nicht erklären können: Tippen Sie darauf, dann auf **Keine Rechnung** und **Beiseitelegen**. Bei **Was es ist** steht schon **Zu klären**. Schreiben Sie in die **Notiz**, was Sie herausfinden müssen, und tippen Sie auf **Beiseitelegen**. Die Bewegung bleibt zu tun und steht mit ihrer Notiz oben in der Liste. Sobald Sie wissen, was sie ist, tippen Sie darauf und entscheiden wie bei jeder anderen.
-12. Eine Steuer, ein Übertrag zwischen eigenen Konten oder eine private Bewegung: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung** und **Beiseitelegen**. Wählen Sie bei **Was es ist** **Steuer**, **Übertrag zwischen eigenen Konten**, **Privat** oder **Sonstiges**, fügen Sie eine **Notiz** hinzu (nötig bei **Sonstiges**) und tippen Sie auf **Beiseitelegen**. Eine Notiz, die Sie einen Schritt vorher geschrieben haben, steht schon da.
+12. Eine Steuer, ein Übertrag zwischen eigenen Konten oder eine private Bewegung: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung** und **Beiseitelegen**. Wählen Sie bei **Was es ist** **Steuer**, **Übertrag zwischen eigenen Konten**, **Privat** oder **Sonstiges**, fügen Sie eine **Notiz** hinzu (nötig bei **Sonstiges**) und tippen Sie auf **Beiseitelegen**. Eine Notiz, die Sie einen Schritt vorher geschrieben haben, steht schon da. Eigenes Geld, das Sie in den Betrieb eingelegt oder ihm entnommen haben, legen Sie nicht beiseite, sondern buchen es: siehe [Eigenes Geld eingelegt oder entnommen](help:user.money.bank.own).
 13. Geldeingang, den ein Kunde bereits gemeldet und Sie angenommen haben: Tippen Sie auf die Bewegung. Unter **Vom Kunden gemeldete Zahlungen** steht die Zahlung desselben Betrags zuerst, mit dem Tag, an dem der Kunde bezahlt haben will, und der Zahl der beglichenen Rechnungen; ist sie die einzige, ist sie schon gewählt. Tippen Sie auf **Bestätigen**.
 14. Geldausgang, der eine erstattete Gutschrift zurückbezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Gutschrift unter **Erstattungen auf Gutschriften** und tippen Sie auf die Schaltfläche, die den Betrag nennt. Eine in mehreren Teilen erstattete Gutschrift steht für jeden Teil einmal in der Liste: Jede Bewegung bezahlt einen Teil zurück, und DesKilo zeigt, was noch zu erstatten ist.
 15. Ein Übertrag zwischen eigenen Konten: Tippen Sie auf die Bewegung, die ein Konto verlassen hat. **Ein Übertrag zwischen eigenen Konten?** schlägt die Bewegungen Ihrer anderen Konten über denselben Betrag innerhalb der Tage des Zuordnungsfensters vor, die Überweisungen der Bank zuerst, die erste gewählt. Tippen Sie auf **Paaren** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
@@ -3610,6 +3610,30 @@ Die Bank Ihres Kartengeräts zahlt die Kartenumsätze einige Tage später aus, o
 - **Haben Sie eine solche Zahlung früher als „Zinsen oder anderer Ertrag“ gebucht?** Dann zählt der Verkauf doppelt. Machen Sie diese Buchung zuerst rückgängig: Tippen Sie auf die Bewegung und dann auf das Symbol zum Rückgängigmachen neben der Buchung. Danach wählen Sie hier die Tage.
 - Hat die Bank einen Tag nach zehn Tagen noch nicht bezahlt, nennt ihn **Geht der Zeitraum auf?**. Die Zahl der Tage, und wie weit zurück Tage angeboten werden, lässt sich in den Einstellungen des Arbeitsbereichs ändern.
 - Dafür brauchen Sie **Rechnungen ausstellen & Zahlungen zuordnen**. Ordnen zwei Personen dieselbe Bewegung gleichzeitig zu, wird sie nur einmal bezahlt.
+
+### Eigenes Geld eingelegt oder entnommen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie legen eigenes Geld in den Betrieb ein oder nehmen welches für sich heraus. Das ist kein Ertrag und keine Kosten. Hier gebucht steht es in Ihren Büchern, und das Bankkonto in der Datei für die Buchhaltung endet beim Saldo, den Ihre Bank nennt.
+
+**Schritte**
+
+1. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf die Bewegung.
+2. Tippen Sie auf **Keine Rechnung**. Bei einem Geldeingang tippen Sie auf **Eigenes Geld eingelegt**, bei einem Geldausgang auf **Eigenes Geld entnommen**.
+3. Lesen Sie, auf welches Konto es in den Büchern geht. Ist noch keines gewählt, sagt es die Seite. Tippen Sie auf **Konten vervollständigen**, legen Sie das vorgeschlagene Konto an oder wählen Sie ein anderes neben **Eigenes Geld des Inhabers**, und gehen Sie zurück.
+4. Fügen Sie eine **Notiz** hinzu, wenn Sie möchten, und tippen Sie auf die Schaltfläche mit dem Betrag, zum Beispiel **5.000,00 € buchen als Eigenes Geld eingelegt**.
+
+**Gut zu wissen**
+
+- Das Ergebnis und die Umsatzsteuererklärung ändern sich nicht. Die Zahlen des Betriebs nennen es neben Erträgen und Kosten und zählen es in keinem von beiden.
+- Das vorgeschlagene Konto hängt von Ihrem Land ab und von der **Rechtsform** unter [Rechtliche Identität & E-Rechnung](app:/legal-identity). Es ist ein Vorschlag: Fragen Sie Ihren Steuerberater. Nichts geht auf ein Konto, das niemand gewählt hat. Solange keines gewählt ist, wird eine Datei für die Buchhaltung, die eigenes Geld enthält, nicht erstellt und nennt den Grund.
+- Eine Bewegung, die Sie früher als **Privat** beiseitegelegt haben, bleibt, wie sie ist, und steht nicht in den Büchern. Soll sie hinein, tippen Sie darauf und buchen Sie sie als eigenes Geld. Keine andere Bewegung ändert sich.
+- Zum Zurücknehmen tippen Sie auf die Bewegung, dann auf das Symbol zum Rückgängigmachen neben der Buchung, und sagen, warum. In einem abgeschlossenen Zeitraum der Bücher wird nichts gebucht und nichts zurückgenommen. Ein Geldeingang erfordert **Rechnungen ausstellen & Zahlungen zuordnen**, ein Geldausgang **Zahlungen an Mitglieder erfassen**.
+
+> **Achtung** Geld, das von einem Bankkonto des Betriebs auf ein anderes geht, ist kein eigenes Geld. Tippen Sie auf die ausgehende Bewegung und paaren Sie die beiden: siehe [Bankbewegungen zuordnen](help:user.money.bank.lines).
+
+**Siehe auch:** [Die Buchhaltung](help:user.invoicing.chart-of-accounts) · [Bankbewegungen zuordnen](help:user.money.bank.lines)
 
 ### Katalog der Mitgliedschaften und Karten
 

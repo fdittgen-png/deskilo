@@ -97,6 +97,13 @@ final bankLastTimeProvider = FutureProvider.autoDispose.family<Map<String, BankL
   name: 'bankLastTimeProvider',
 );
 
+/// The account of the books a movement booked as own money goes to: read anew each time its page opens.
+final bankOwnMoneyAccountProvider = FutureProvider.autoDispose.family<BankOwnAccount, String>(
+  (ref, lineId) => ref.watch(bankStatementRepositoryProvider).fetchOwnMoneyAccount(lineId),
+  retry: (_, _) => null,
+  name: 'bankOwnMoneyAccountProvider',
+);
+
 /// What the invented name of each supplier of a business is made from while the app is being filmed, by the name the bank
 /// writes. Suppliers that cannot be read, as by whoever may not see them, leave each movement its own invented name.
 final recordedSupplierPartiesProvider = FutureProvider.autoDispose.family<Map<String, String>, String>((ref, workspaceId) async {

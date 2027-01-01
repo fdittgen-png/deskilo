@@ -17,5 +17,10 @@
   "refusalBankFeeNeeded": "Die Zahlungen oder der Ertrag dieser Bewegung brauchen diese Gebühr: Machen Sie zuerst eine davon rückgängig. Nichts wurde geändert.",
   "bankLastTime": "Wie beim letzten Mal ({day}): {what}",
   "bankLastTimeRetired": "Beim letzten Mal ({day}): {what}. Diese Kategorie wird nicht mehr verwendet: Wählen Sie eine andere.",
-  "bankLastTimeSetAside": "{amount} beiseitelegen als {what}"
+  "bankLastTimeSetAside": "{amount} beiseitelegen als {what}",
+  "bankOwnMoneyBody": "Geld, das der Inhaber oder ein Gesellschafter in den Betrieb einlegt oder ihm entnimmt, ist kein Ertrag und keine Kosten. Es zählt in keinem Ergebnis und in keiner Mehrwertsteuererklärung.",
+  "bankOwnMoneyAccount": "In den Büchern geht es auf das Konto {account}.",
+  "bankOwnMoneyNoAccount": "In den Büchern ist dafür noch kein Konto gewählt. Sie können es jetzt buchen; eine Datei für die Buchhaltung, die es enthält, wartet, bis jemand eines wählt.",
+  "bankOwnMoneyWasPrivate": "Diese Bewegung wurde als privat beiseitegelegt: Sie steht nicht in den Büchern. Hier gebucht steht sie darin. Keine andere Bewegung ändert sich.",
+  "helpTopicOwnMoney": "Eigenes Geld eingelegt oder entnommen"
 }

@@ -49,7 +49,7 @@ String bankLineStatusLabel(
 }) => [
   _standing(l10n, line, names: names, money: money, date: date),
   if (money != null && !_isBookedAlone(line))
-    for (final e in line.booked.entries) '${bankEntryName(l10n, e)} ${money(e.amountCents)}',
+    for (final e in line.booked.entries) '${bankEntryName(l10n, e, moneyIn: line.isMoneyIn)} ${money(e.amountCents)}',
 ].join(' · ');
 
 /// Where [line] stands, without what else was booked from it.
@@ -82,7 +82,7 @@ String _standing(
       BankLineStatus.recorded => l10n.bankLineRecorded,
       BankLineStatus.pending => l10n.bankLinePending(_oneInvoice(line)),
       BankLineStatus.matched || BankLineStatus.reconciled when _isBookedAlone(line) =>
-        l10n.bankLineBookedAs([for (final e in line.booked.entries) bankEntryName(l10n, e)].join(', ')),
+        l10n.bankLineBookedAs([for (final e in line.booked.entries) bankEntryName(l10n, e, moneyIn: line.isMoneyIn)].join(', ')),
       BankLineStatus.matched => l10n.bankLineMatched(_oneInvoice(line)),
       // BK1 (#5204) -- the refund paid on a credit note.
       BankLineStatus.reconciled when line.isRefund => _refundLabel(l10n, line, money: money, date: date),
@@ -107,16 +107,25 @@ bool _carriesNoInvoice(StoredBankLine line) => line.supplierMoney.refunds.isNotE
 bool _isBookedAlone(StoredBankLine line) =>
     line.booked.entries.isNotEmpty && line.payments.isEmpty && line.allocations.isEmpty && line.invoiceId == null;
 
-/// What [entry] was booked as: the name of its category in the reader's language, or interest and other income.
-String bankEntryName(AppLocalizations l10n, BankLineEntry entry) => entry.kind == BankEntryKind.income
-    ? l10n.bankEntryIncome
-    : _filedName(l10n, id: entry.categoryId, code: entry.categoryCode, filed: entry.category);
+/// What [entry] of a movement was booked as: the name of its category in the reader's language, interest and other
+/// income, or own money put in ([moneyIn]) or taken out.
+String bankEntryName(AppLocalizations l10n, BankLineEntry entry, {required bool moneyIn}) => switch (entry.kind) {
+  BankEntryKind.income => l10n.bankEntryIncome,
+  BankEntryKind.own => bankOwnMoneyName(l10n, moneyIn: moneyIn),
+  BankEntryKind.cost ||
+  BankEntryKind.fee => _filedName(l10n, id: entry.categoryId, code: entry.categoryCode, filed: entry.category),
+};
 
-/// What an equal movement ended as last time: the category of its cost, interest and other income, or the kind it was set
-/// aside as.
-String bankLastTimeName(AppLocalizations l10n, BankLastTime last) => switch (last) {
+/// The owner's own money: put in with money in, taken out with money out.
+String bankOwnMoneyName(AppLocalizations l10n, {required bool moneyIn}) =>
+    moneyIn ? l10n.acctKindOwnMoneyIn : l10n.acctKindOwnMoneyOut;
+
+/// What an equal movement ended as last time: the category of its cost, interest and other income, own money that came in
+/// ([moneyIn]) or went out as this one does, or the kind it was set aside as.
+String bankLastTimeName(AppLocalizations l10n, BankLastTime last, {required bool moneyIn}) => switch (last) {
   BankLastTime(:final setAside?) => bankSetAsideKindLabel(l10n, setAside),
   BankLastTime(kind: BankEntryKind.income) => l10n.bankEntryIncome,
+  BankLastTime(kind: BankEntryKind.own) => bankOwnMoneyName(l10n, moneyIn: moneyIn),
   _ => _filedName(l10n, id: last.categoryId, code: last.categoryCode, filed: last.category),
 };
 
@@ -191,7 +200,7 @@ String _tillDepositLabel(
     for (final d in line.tillMoney.deposits) l10n.bankTillDeposit(d.till, date(d.day)),
     for (final d in line.tillMoney.cards.days) bankCardDayName(l10n, d, date),
   ],
-  for (final e in line.booked.entries) bankEntryName(l10n, e),
+  for (final e in line.booked.entries) bankEntryName(l10n, e, moneyIn: line.isMoneyIn),
   if (line.leftBesideTillCents > 0 && money != null)
     l10n.bankLineLeftToMap(money(line.leftBesideTillCents), money(line.amountCents)),
 ].join(' · ');

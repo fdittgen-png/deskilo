@@ -46,11 +46,13 @@ PostingBook _book([List<String> more = const []]) {
   );
 }
 
-/// An entry of [cents] with [tax] of deductible tax, taking [undoes] back.
-BankEntryToPost _entry(int cents, {int tax = 0, bool income = false, bool charge = true, String? undoes}) => (
+/// An entry of [cents] with [tax] of deductible tax, taking [undoes] back; [own] is money of the owner that came in, or
+/// went out.
+BankEntryToPost _entry(int cents, {int tax = 0, bool income = false, bool charge = true, String? undoes, bool? own}) => (
   id: undoes == null ? '11111111-aaaa' : '22222222-bbbb',
   undoesId: undoes,
   isIncome: income,
+  ownMoneyIn: own,
   isBankCharge: charge,
   day: DateTime(2026, 11, 14),
   amountCents: cents,
@@ -89,6 +91,28 @@ void main() {
   test('interest is other income where the book maps it, else revenue', () {
     expect(_lines(_entry(1240, income: true), _book()), ['bank 1240/0', 'revenue 0/1240']);
     expect(_lines(_entry(1240, income: true), _book(['other_income'])), ['bank 1240/0', 'other_income 0/1240']);
+  });
+
+  test('own money stands between the bank and the own account, whichever way it went, and undone the reverse', () {
+    final book = _book(['own_money']);
+    expect(_lines(_entry(500000, own: true), book), ['bank 500000/0', 'own_money 0/500000']);
+    expect(_lines(_entry(80000, own: false), book), ['own_money 80000/0', 'bank 0/80000']);
+    expect(_lines(_entry(80000, own: false, undoes: '11111111-aaaa'), book), ['own_money 0/80000', 'bank 80000/0']);
+    final posted = bankEntryPostingsOf(
+      entries: [_entry(1, own: true), _entry(1, own: false)],
+      book: book,
+      groupOf: (_) => 'standard',
+    );
+    expect(posted.map((p) => p.kind), [PostingKind.ownMoneyIn, PostingKind.ownMoneyOut]);
+  });
+
+  test('own money has an account for each way where the book maps them, and none is guessed', () {
+    final both = _book(['own_money:in', 'own_money:out']);
+    expect(_lines(_entry(1, own: true), both), ['bank 1/0', 'own_money:in 0/1']);
+    expect(_lines(_entry(1, own: false), both), ['own_money:out 1/0', 'bank 0/1']);
+    final none = _book(['other_income']);
+    bankEntryPostingsOf(entries: [_entry(1, own: true)], book: none, groupOf: (_) => 'standard');
+    expect([for (final b in none.blockers) (b.block, b.subject)], [(PostingBlock.unmappedRole, 'own_money')]);
   });
 
   test('an entry without a reference of the bank and its undoing carry the same number', () {

@@ -489,6 +489,8 @@
   "acctKindExpense": "Ausgabe",
   "acctKindMemberReceipt": "Beleg eines Mitglieds",
   "acctKindOther": "Andere Buchung",
+  "acctKindOwnMoneyIn": "Eigenes Geld eingelegt",
+  "acctKindOwnMoneyOut": "Eigenes Geld entnommen",
   "acctKindReceipt": "Zahlungseingang",
   "acctKindReimbursement": "Erstattung an ein Mitglied",
   "acctKindSupplierBill": "Lieferantenrechnung",
@@ -1914,6 +1916,10 @@
   },
   "bankOutRefundsHeading": "Erstattungen auf Gutschriften",
   "bankOutUndoPayment": "Eine Zahlung rückgängig machen",
+  "bankOwnMoneyAccount": "In den Büchern geht es auf das Konto {account}.",
+  "bankOwnMoneyBody": "Geld, das der Inhaber oder ein Gesellschafter in den Betrieb einlegt oder ihm entnimmt, ist kein Ertrag und keine Kosten. Es zählt in keinem Ergebnis und in keiner Mehrwertsteuererklärung.",
+  "bankOwnMoneyNoAccount": "In den Büchern ist dafür noch kein Konto gewählt. Sie können es jetzt buchen; eine Datei für die Buchhaltung, die es enthält, wartet, bis jemand eines wählt.",
+  "bankOwnMoneyWasPrivate": "Diese Bewegung wurde als privat beiseitegelegt: Sie steht nicht in den Büchern. Hier gebucht steht sie darin. Keine andere Bewegung ändert sich.",
   "bankPageBack": "Zurück zu den Auszügen",
   "bankPageChoose": "Importieren Sie eine Datei oder wählen Sie einen Auszug: Seine Bewegungen erscheinen hier zur Zuordnung.",
   "bankPageLoadHint": "Wählen Sie die Datei, die Ihre Bank erstellt (OFX, QFX, camt, MT940, CODA, CFONB, QIF oder CSV), oder ziehen Sie sie auf diese Seite. Sie sehen, was gelesen wurde, bevor etwas importiert wird.",
@@ -2468,7 +2474,7 @@
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankInflowsDefinition": "Was auf dem Konto eingegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate.",
+  "biBankInflowsDefinition": "Was auf dem Konto eingegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate und ohne eigenes Geld des Inhabers.",
   "@biBankInflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -2480,7 +2486,7 @@
   "@biBankNoStatements": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankOutflowsDefinition": "Was vom Konto abgegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate.",
+  "biBankOutflowsDefinition": "Was vom Konto abgegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate und ohne eigenes Geld des Inhabers.",
   "@biBankOutflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -2488,6 +2494,7 @@
   "@biBankOutflowsTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankOwnMoneyApart": "{amount} eigenes Geld des Inhabers, hier nicht gezählt.",
   "biBankOwnTransferApart": "{amount} zwischen eigenen Konten übertragen, hier nicht gezählt.",
   "biBankOwnTransfers": "Eine Überweisung zwischen zwei eigenen Konten des Bereichs erscheint in beiden.",
   "@biBankOwnTransfers": {
@@ -5016,6 +5023,8 @@
   "bookProblemUnmapped": "Ordnen Sie diese Konten zu, bevor eine lokale Buchführung beginnt: {roles}.",
   "bookQualifierCashDeposit": "zur Bank gebrachtes Bargeld",
   "bookQualifierOther": "andere Zahlungsarten",
+  "bookQualifierOwnMoneyIn": "eingelegt",
+  "bookQualifierOwnMoneyOut": "entnommen",
   "bookQualifierRefusedSale": "Bargeld eines abgelehnten Verkaufs",
   "bookQualifierSupplierBill": "aus der Kasse bezahlter Einkauf",
   "bookReportAuxiliary": "Saldenliste der Personenkonten",
@@ -5047,6 +5056,7 @@
   "bookRoleFixedAssets": "Anlagevermögen (Ausstattung)",
   "bookRoleMappedUnreadable": "Einem Konto zugeordnet, das diese Version der App nicht lesen kann.",
   "bookRoleOtherIncome": "Übrige Erträge",
+  "bookRoleOwnMoney": "Eigenes Geld des Inhabers",
   "bookRolePrepayments": "Aktive Rechnungsabgrenzung",
   "bookRolePurchasesGoods": "Wareneinkauf zum Weiterverkauf",
   "bookRoleRevenue": "Erlöse",
@@ -14593,6 +14603,7 @@
   "helpTopicEnvironments": "Umgebungen",
   "helpTopicInstances": "Instanzen",
   "helpTopicLegalIdentity": "Rechtliche Identität",
+  "helpTopicOwnMoney": "Eigenes Geld eingelegt oder entnommen",
   "helpTopicReadiness": "Bereitschaftsprüfung",
   "helpTopicReportEditor": "Berichtseditor",
   "helpTopicReportedPayments": "Erstattungen, Rückbuchungen und Gebühren",

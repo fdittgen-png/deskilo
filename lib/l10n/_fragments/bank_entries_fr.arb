@@ -17,5 +17,10 @@
   "refusalBankFeeNeeded": "Les paiements ou le produit de ce mouvement ont besoin de ces frais : annulez d’abord l’un d’eux. Rien n’a été modifié.",
   "bankLastTime": "Comme la dernière fois ({day}) : {what}",
   "bankLastTimeRetired": "La dernière fois ({day}) : {what}. Cette catégorie n’est plus utilisée : choisissez-en une autre.",
-  "bankLastTimeSetAside": "Mettre {amount} de côté : {what}"
+  "bankLastTimeSetAside": "Mettre {amount} de côté : {what}",
+  "bankOwnMoneyBody": "L’argent que l’exploitant ou un associé apporte à l’entreprise ou en retire n’est ni un produit ni une charge. Il ne compte ni dans le résultat ni dans la déclaration de TVA.",
+  "bankOwnMoneyAccount": "Dans la comptabilité, il va au compte {account}.",
+  "bankOwnMoneyNoAccount": "Aucun compte n’est encore choisi pour lui dans la comptabilité. Vous pouvez le comptabiliser maintenant ; un fichier pour le comptable qui le contient attend que quelqu’un en choisisse un.",
+  "bankOwnMoneyWasPrivate": "Ce mouvement a été mis de côté comme privé : la comptabilité ne le contient pas. Comptabilisé ici, il y entre. Aucun autre mouvement ne change.",
+  "helpTopicOwnMoney": "Apport ou prélèvement personnel"
 }

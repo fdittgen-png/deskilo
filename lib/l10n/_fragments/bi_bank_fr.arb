@@ -27,11 +27,11 @@
   "@biBankUnallocatedTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankInflowsDefinition": "Ce qui est entré sur le compte : chaque ligne des relevés importés comptabilisée dans la période, doublons exclus.",
+  "biBankInflowsDefinition": "Ce qui est entré sur le compte : chaque ligne des relevés importés comptabilisée dans la période, doublons et argent personnel de l'exploitant exclus.",
   "@biBankInflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankOutflowsDefinition": "Ce qui est sorti du compte : chaque ligne des relevés importés comptabilisée dans la période, doublons exclus.",
+  "biBankOutflowsDefinition": "Ce qui est sorti du compte : chaque ligne des relevés importés comptabilisée dans la période, doublons et argent personnel de l'exploitant exclus.",
   "@biBankOutflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -128,5 +128,6 @@
   "biBankAccountsAdded": "{count, plural, one{{count} compte} other{{count} comptes}}, virements internes exclus",
   "biBankAccountsAddedIn": "{amount} : {count, plural, one{{count} compte} other{{count} comptes}}, virements internes exclus",
   "biBankOwnTransferApart": "{amount} déplacés entre comptes propres, non comptés ici.",
+  "biBankOwnMoneyApart": "{amount} d'argent personnel de l'exploitant, non comptés ici.",
   "biBankPartialSum": "Partiel : certains jours n'ont pas de relevé"
 }

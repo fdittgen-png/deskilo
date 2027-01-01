@@ -452,9 +452,9 @@ begin
         || case when pay.reference <> '' then jsonb_build_object('bank_reference', pay.reference) else '{}'::jsonb end);
     end loop;
 
-    -- ── a cost or an income booked from a movement, and its taking-back ──
+    -- ── a cost, an income or own money booked from a movement, and its taking-back ──
     for pay in
-      select e.id, e.direction, e.entry_day as paid_on, e.net_cents, e.deductible_cents, bl.currency, bl.reference, c.code,
+      select e.id, e.direction, bl.amount_cents > 0 as money_in, e.entry_day as paid_on, e.net_cents, e.deductible_cents, bl.currency, bl.reference, c.code,
              -- without a reference of the bank the start of the entry's id, the same for the row that takes it back
              coalesce(nullif(bl.reference, ''), left(coalesce(e.undoes_entry_id, e.id)::text, 8)) as number,
              case when e.undoes_entry_id is null then e.amount_cents else -e.amount_cents end as amount,
@@ -467,7 +467,14 @@ begin
        where e.workspace_id = p_workspace_id and e.entry_day between p_from and p_to
        order by e.entry_day, e.created_datetime, e.undoes_entry_id is not null, e.id
     loop
-      if pay.direction = 'income' then
+      if pay.direction = 'own' then
+        -- the bank against the account of the owner, no income and no cost
+        v_lines := case when pay.money_in
+          then public.posting_line(p_issuer_site_id, 'bank', null, pay.paid_on, pay.amount, true)
+            || public.posting_line(p_issuer_site_id, 'own_money', 'in', pay.paid_on, pay.amount, false)
+          else public.posting_line(p_issuer_site_id, 'own_money', 'out', pay.paid_on, pay.amount, true)
+            || public.posting_line(p_issuer_site_id, 'bank', null, pay.paid_on, pay.amount, false) end;
+      elsif pay.direction = 'income' then
         v_lines := public.posting_line(p_issuer_site_id, 'bank', null, pay.paid_on, pay.amount, true)
           || public.posting_line(p_issuer_site_id,
                public.posting_goods_role(p_issuer_site_id, 'other_income', 'revenue', null, pay.paid_on), null, pay.paid_on, pay.amount, false);
@@ -480,7 +487,8 @@ begin
           || public.posting_line(p_issuer_site_id, 'vat_input', pay.grp, pay.paid_on, pay.vat, true)
           || public.posting_line(p_issuer_site_id, 'bank', null, pay.paid_on, pay.amount, false);
       end if;
-      v_postings := array_append(v_postings, (public.posting_entry('bank', case when pay.direction = 'income' then 'bank_income' else 'bank_cost' end,
+      v_postings := array_append(v_postings, (public.posting_entry('bank', case when pay.direction = 'own' then case when pay.money_in then 'own_money_in' else 'own_money_out' end
+          when pay.direction = 'income' then 'bank_income' else 'bank_cost' end,
         pay.paid_on, pay.id, pay.number, pay.currency, v_lines) -> 0)
         || jsonb_build_object('value_date', pay.paid_on)
         || case when pay.reference <> '' then jsonb_build_object('bank_reference', pay.reference) else '{}'::jsonb end);
