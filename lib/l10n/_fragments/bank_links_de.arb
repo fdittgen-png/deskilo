@@ -9,5 +9,8 @@
   "bankDetachTitle": "Von der gemeldeten Zahlung lösen?",
   "bankDetachBody": "Die Buchung ist wieder offen. Die vom Kunden gemeldete Zahlung bleibt, wie sie ist, und behält die Rechnungen, die sie beglichen hat. Der Grund bleibt erfasst.",
   "bankDetachConfirm": "Lösen",
-  "bankUndoRefundBody": "Die Buchung ist wieder offen. Die Erstattung der Gutschrift bleibt erfasst. Der Abgleich und der Grund der Rücknahme bleiben erfasst."
+  "bankUndoRefundBody": "Die Buchung ist wieder offen. Die Erstattung der Gutschrift bleibt erfasst. Der Abgleich und der Grund der Rücknahme bleiben erfasst.",
+  "bankOutCrossedHeading": "Rechnungen, die eine Gutschrift verringert hat",
+  "bankOutCrossedFacts": "{what} · Gutschrift über {credited}, {amount} offen",
+  "bankOutCrossedOwes": "Bezahlt {paid}, auch das, was die Gutschrift abgezogen hat. Der Lieferant schuldet Ihnen dann {owed}."
 }

@@ -4846,6 +4846,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String bankOutCrossedFacts(String what, String credited, String amount) {
+    return '$what · credit note of $credited, $amount left';
+  }
+
+  @override
+  String get bankOutCrossedHeading => 'Bills a credit note lowered';
+
+  @override
+  String bankOutCrossedOwes(String paid, String owed) {
+    return 'Pays $paid, with what the credit note took off. The supplier then owes you $owed.';
+  }
+
+  @override
   String bankOutEquation(String due, String paid, String left) {
     return '$due due, $paid paid, $left still due';
   }

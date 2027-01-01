@@ -113,6 +113,7 @@ import 'till_items_wiring.dart';
 final List<Override> featureSheetsFromApp = [
   startPageMenuFromApp,
   goodsLeaveFromApp,
+  goodsPlaceReadingApp,
   memberTimeDecidersFromApp,
   projectPlacesFromApp,
   deviceErasureFromApp,

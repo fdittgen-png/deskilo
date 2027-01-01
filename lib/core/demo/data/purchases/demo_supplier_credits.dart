@@ -336,6 +336,71 @@ class DemoSupplierCredits {
     return _b.settled[command.requestId] = next;
   }
 
+  /// What notes settle of [o] and can become a debt of the supplier again, the newest first: not a note of which the supplier
+  /// owes a part already, and not the withdrawal of a bill that an invoice replaced.
+  List<SettlementAllocation> givable(PurchaseObligation o) => [
+    for (final a in o.allocations.reversed)
+      if (a.isCredit && !a.isReversal && !a.reversed && (a.supplierCreditId != null || _freshNoteOf(a) != null)) a,
+  ];
+
+  /// The id of the applied note that made the settlement [a] and owes nothing beside it, or null.
+  String? _freshNoteOf(SettlementAllocation a) => [
+    for (final d in _b.held)
+      if (demoCreditAllocationId(d.summary.id) == a.id &&
+          d.summary.withdrawal == null &&
+          !_b.owedCredits.any((c) => c.noteId == d.summary.id))
+        d.summary.id,
+  ].firstOrNull;
+
+  /// Gives [cents] of the notes on the open payable [obligationId] at [revision] back, the newest first: the supplier owes them
+  /// and the payable remains due for as much. Then it is paid with [pay]; once that is refused nothing was given back.
+  Future<T> givingBack<T>(String obligationId, int revision, int cents, Future<T> Function() pay) async {
+    final at = _b.row(obligationId);
+    final o = at < 0 ? null : _b.payables[at].obligation;
+    if (o == null || o.state != ObligationState.open) throw demoRefused(DkCode.dkd01, 'this payable is not open');
+    if (o.revision != revision) throw demoRefused(DkCode.dk409, 'stale revision', {'revision': o.revision});
+    var (now, over) = (o, cents);
+    final owing = <String>{};
+    for (final a in givable(o)) {
+      if (over <= 0) break;
+      final back = min(over, a.amountCents);
+      over -= back;
+      final note = a.supplierCreditId == null ? _freshNoteOf(a) : null;
+      SettlementAllocation part(String id, int amount, {bool reversed = false}) => SettlementAllocation(
+        id: id,
+        isReversal: false,
+        isCredit: true,
+        amountCents: amount,
+        method: a.method,
+        reference: a.reference,
+        paidOn: a.paidOn,
+        reversed: reversed,
+        supplierCreditId: a.supplierCreditId,
+      );
+      final gone = part('${a.id}-back-${now.allocations.length}', a.amountCents, reversed: true);
+      now = demoRestate(
+        now,
+        paid: now.paidCents - back,
+        allocations: [
+          for (final x in demoReversed(now, a, '')) if (x.id == a.id) gone else x,
+          if (a.amountCents > back) part(a.id, a.amountCents - back),
+        ],
+      );
+      if (note != null) {
+        owing.add(note);
+        _b.owedCredits.add((id: 'demo-owed-$note', noteId: note, amountCents: back, day: demoDayOf(_b.clock())));
+      }
+    }
+    _b.store(at, now);
+    try {
+      return await pay();
+    } on Object {
+      _b.store(_b.row(obligationId), o);
+      _b.owedCredits.removeWhere((c) => owing.contains(c.noteId));
+      rethrow;
+    }
+  }
+
   /// What the suppliers owe: what is not used up first, the newest first.
   List<SupplierCredit> list() {
     final all = [

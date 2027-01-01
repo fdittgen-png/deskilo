@@ -35,6 +35,19 @@ String counterQuantityText(int units) {
   return fraction.isEmpty ? '$whole' : '$whole.$fraction';
 }
 
+/// What was taken back already of a line of a correction, in the unit of the line (#5918).
+class CounterGoodsBack {
+  const CounterGoodsBack({required this.lineId, required this.quantity});
+
+  factory CounterGoodsBack.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'counter_goods_taken_back_v1');
+    return CounterGoodsBack(lineId: r.string('line_id'), quantity: counterQuantityText(counterQuantityUnits(r.stringOr('quantity', '0'))));
+  }
+
+  final String lineId;
+  final String quantity;
+}
+
 /// A line of a receipt as it was frozen.
 class CounterBookLine {
   const CounterBookLine({

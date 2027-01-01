@@ -122,7 +122,7 @@ class SupabaseCounterBook implements CounterBookPort {
         tillOf[s['id'] as String] = s['till_id'] as String;
       }
     }
-    final returned = await _returned(workspaceId, ids);
+    final returned = await _returned(workspaceId, [for (final r in all) if (r['kind'] == 'correction') r['id'] as String]);
     final linesOf = <String, List<CounterBookLine>>{};
     for (final l in lines) {
       (linesOf[l['receipt_id'] as String] ??= []).add(CounterBookLine.fromJson(l));
@@ -146,34 +146,21 @@ class SupabaseCounterBook implements CounterBookPort {
           refundedMinor: refundedOf[r['id']] ?? 0,
           returned: {
             for (final l in linesOf[r['id']] ?? const <CounterBookLine>[])
-              if (returned.containsKey(l.id)) l.id: counterQuantityText(returned[l.id]!),
+              l.id: ?returned[l.id],
           },
         ),
     ]);
   }
 
-  /// The goods already taken back per correction line, in millionths. A reader who may not read the stock sees none:
-  /// the return command bounds what is taken back again on the server.
-  Future<Map<String, int>> _returned(String workspaceId, List<String> receiptIds) async {
+  /// The goods already taken back per line of the [corrections], in the unit of the line. The server adds them up (#5918): a
+  /// movement of the stock counts a box as its pieces and a composed item as its parts. A reader who may not see the stock is
+  /// told none, and the return command bounds what is taken back again on the server.
+  Future<Map<String, String>> _returned(String workspaceId, List<String> corrections) async {
+    if (corrections.isEmpty) return const {};
     try {
-      final rows = await fetchAllIn(
-        table: 'stock_movements',
-        ids: receiptIds,
-        build: (chunk) => _client
-            .from('stock_movements')
-            .select('id, counter_line_id, quantity:entered_quantity::text')
-            .eq('workspace_id', workspaceId)
-            .eq('reason', 'return_in')
-            .inFilter('counter_receipt_id', chunk)
-            .order('id', ascending: true),
-      );
-      final out = <String, int>{};
-      for (final m in rows) {
-        final line = m['counter_line_id'] as String?;
-        if (line == null) continue;
-        out[line] = (out[line] ?? 0) + counterQuantityUnits('${m['quantity'] ?? '0'}');
-      }
-      return out;
+      final rows = await _client.rpc<Object?>('counter_goods_taken_back_v1', params: {'p_workspace_id': workspaceId, 'p_correction_ids': corrections});
+      final back = [for (final row in rows is List ? rows : const <Object?>[]) CounterGoodsBack.fromJson(row)];
+      return {for (final b in back) b.lineId: b.quantity};
     } on Object catch (e, stack) {
       TraceLogger.instance.warn('money', 'the goods taken back are not readable here', error: e, stackTrace: stack);
       // empty-ok: only the 'left to take back' hint is lost; the server bounds every return again
