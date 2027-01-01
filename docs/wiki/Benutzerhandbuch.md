@@ -11758,6 +11758,7 @@ Ihr Server erledigt einen Teil der Arbeit von selbst, zu festen Zeiten: Zahlungs
 - Die Seite nennt keinen Betrieb und keine Person, nur Kennungen. Der Server verweigert sie allen außer seinem Betreiber.
 - Ohne Zeitplaner geschieht ein Teil der Arbeit, wenn jemand die Finanzen öffnet; beim Auftrag steht dann **Geschieht, wenn jemand die Finanzen öffnet**. Die anderen warten.
 - **Dateien gefunden, nichts gelöscht** ist kein Fehler: Das Aufräumen meldet nur die Dateien, die zu keiner Rechnung gehören.
+- **Zahlungsmeldungen von Stripe für einen Betrieb** oder von einem anderen Anbieter: Ein Kunde hat bezahlt oder Geld zurückbekommen, und der Zugang dieses Betriebs zum Anbieter fehlt. Der Anbieter wiederholt eine solche Meldung etwa drei Tage lang, Mollie etwa einen. Sagen Sie dem Betrieb, dass er seinen Zugang neu eintragen und beim Anbieter nachsehen soll, was älter ist. Die Zeile verschwindet danach innerhalb einer Stunde.
 - Ein Auftrag mit einem technischen Namen statt eines Satzes kommt von einem Server, der neuer ist als Ihre App. Aktualisieren Sie die App.
 - Die Prüfung des Servers meldet dasselbe: **Sicherheitsprüfung starten** in der App oder `dart run tool/instance.dart doctor` in einem Terminal.
 

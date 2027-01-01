@@ -26,13 +26,15 @@
 import { chosenDateStop } from "../_shared/chosen_date.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { captureIdOf, disputedCaptures, isDisputeEvent, processesEvents, REFUND_EVENTS, relatedOrderOf, reversalReason } from "./event_rules.ts";
-import { carriesSignature, lacksAccess, type PaypalConfig, paypalConfig, PaypalUnanswered, verifyMessage, withEnvironment } from "./account.ts";
+import { carriesSignature, paypalConfig, PaypalUnanswered, verifyMessage } from "./account.ts";
+import { lacksAccess, type PaypalConfig, withEnvironment } from "../_shared/paypal_access.ts";
 import { AdjustmentsUnread, keepReport, type KeptPayment, readJson, readOver } from "../_shared/payment_adjustments.ts";
 import { paypalDispute, paypalRefund, readPaypalAdjustments } from "../_shared/paypal_adjustments.ts";
 import { tookLate } from "../_shared/late_payment.ts";
 import { intentIdOf, provisionalIntent } from "../_shared/provisional_intent.ts";
 import { paypalApi } from "../_shared/providers.ts";
 import { describeError, logLine } from "../_shared/log.ts";
+import { markMessages } from "../_shared/unread_messages.ts";
 
 const FN = "paypal-webhook";
 
@@ -199,6 +201,7 @@ export async function handleReversal(event: Row, headers: Headers, deps: Reversa
       const cfg = await paypalConfig(deps.admin, payment.workspace_id, deps.env);
       if (lacksAccess(cfg)) {
         logLine("info", FN, "not_configured_for_workspace", { detail: payment.workspace_id });
+        await markMessages(FN, deps.admin, payment.workspace_id, "paypal", true);
         return respond("not_configured", 503);
       }
       const { token, status } = await verifyMessage(cfg, headers, event, deps.fetch);

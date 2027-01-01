@@ -20,9 +20,10 @@
 // against a live account.
 import { chosenDateStop } from "../_shared/chosen_date.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
-import { installationAccess, ownAccess, secretMissing } from "./access.ts";
+import { installationAccess, ownAccess, secretMissing } from "../_shared/stripe_access.ts";
 import { tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
+import { markMessages } from "../_shared/unread_messages.ts";
 
 const FN = "stripe-webhook";
 
@@ -147,6 +148,7 @@ export async function handlePayout(
   }
   if (!key) {
     logLine("info", FN, "payout_no_api_key_for_the_workspace");
+    await markMessages(FN, admin, workspaceId, "stripe", true);
     return new Response("not_configured", { status: 503 });
   }
   let transactions: string[] | null = [];

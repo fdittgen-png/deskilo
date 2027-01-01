@@ -74,6 +74,10 @@ final _kinds = <String, String Function(AppLocalizations)>{
   'step': (l10n) => l10n.instanceJobKindStep,
   'transmission': (l10n) => l10n.instanceJobKindTransmission,
   'file': (l10n) => l10n.instanceJobKindFile,
+  'stripe_messages': (l10n) => l10n.instanceJobKindPaymentMessages('Stripe'),
+  'mollie_messages': (l10n) => l10n.instanceJobKindPaymentMessages('Mollie'),
+  'wero_messages': (l10n) => l10n.instanceJobKindPaymentMessages('Wero'),
+  'paypal_messages': (l10n) => l10n.instanceJobKindPaymentMessages('PayPal'),
 };
 
 /// The reasons, by the word of the server.
@@ -88,4 +92,5 @@ final _reasons = <String, String Function(AppLocalizations)>{
   'not_started': (l10n) => l10n.instanceJobReasonNotStarted,
   'cut_off': (l10n) => l10n.instanceJobReasonCutOff,
   'met_another_run': (l10n) => l10n.instanceJobReasonMetAnotherRun,
+  'payment_access_missing': (l10n) => l10n.instanceJobReasonPaymentAccessMissing,
 };

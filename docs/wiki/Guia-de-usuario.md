@@ -11758,6 +11758,7 @@ Su servidor hace una parte del trabajo por sí mismo, a horas fijas: recordatori
 - La página no nombra ninguna empresa ni persona, solo identificadores. El servidor la niega a todos menos a su operador.
 - Sin planificador, una parte del trabajo se hace cuando alguien abre Finanzas; la tarea dice entonces **Se hace cuando alguien abre Finanzas**. Las demás esperan.
 - **archivos encontrados, nada eliminado** no es un fallo: la limpieza solo informa de los archivos que no pertenecen a ninguna factura.
+- **Mensajes de pago de Stripe para una empresa**, o de otro proveedor: un cliente pagó o recibió una devolución, y falta el acceso de esa empresa al proveedor. El proveedor repite ese mensaje durante unos tres días, Mollie durante cerca de uno. Diga a la empresa que introduzca de nuevo su acceso y que consulte con el proveedor lo que sea anterior. La línea desaparece en la hora siguiente.
 - Una tarea con un nombre técnico en lugar de una frase viene de un servidor más nuevo que su aplicación. Actualice la aplicación.
 - La comprobación del servidor informa de lo mismo: **Ejecutar la comprobación de seguridad** en la aplicación, o `dart run tool/instance.dart doctor` en un terminal.
 

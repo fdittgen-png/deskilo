@@ -182,7 +182,7 @@ Deno.test("a credential lookup failure is a 500 and a payout with no key comes a
     credentials: { data: [{ workspace_id: "ws-1", config: { webhook_secret: SECRET } }], error: null },
   });
   assertEquals((await run(noKey, payoutEvent(), () => Promise.resolve(page([])))).status, 503);
-  assertEquals(noKey.calls, []);
+  assertEquals(noKey.calls.length, 1, "the operator is told, and nothing else is written");
   const malformed = fakeAdmin({});
   assertEquals((await run(malformed, payoutEvent("payout.paid", { amount: "x" }), () => Promise.resolve(page([])))).status, 200);
   assertEquals(malformed.calls, []);

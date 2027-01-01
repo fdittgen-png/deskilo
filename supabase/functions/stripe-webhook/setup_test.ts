@@ -73,6 +73,7 @@ Deno.test("without an access a payment, a refund, a dispute and a payout come ag
   const paying = books([ours], early), paidOut = books([ours]);
   const back = [refundEvent, disputeEvent, payoutEvent];
   assertEquals([await answers(paying, [paidEvent]), await answers(paidOut, back)], [[503], [503, 503, 503]]);
+  assertEquals([paying.unread, paidOut.unread], [["ws-1 stripe"], ["ws-1 stripe"]], "the operator is told, once for three messages");
   ours.config.secret_key = ACCESS.secret_key;
   assertEquals([await answers(paying, [paidEvent]), await answers(paidOut, back)], [[503], [503, 503, 503]], "no signing secret");
   ours.config.webhook_secret = "whsec_changed";
@@ -94,6 +95,7 @@ Deno.test("signed, but the key is missing or refused: the payment stands, its fe
     const paying = books([ours], early), paidOut = books([ours]);
     assertEquals(await send(paying, paidEvent), key ? 500 : 503);
     assertEquals([paying.rows[0].status, names(paying)], ["captured", ["settle_online_payment"]]);
+    assertEquals(paying.unread, key ? [] : ["ws-1 stripe"], "a key Stripe refuses is no missing one");
     assertEquals([await answers(paidOut, [refundEvent, disputeEvent, payoutEvent]), paidOut.rpcCalls], [[...expected], []]);
   }
 });
@@ -106,7 +108,7 @@ Deno.test("a known payment that the key does not find is of another account of S
 Deno.test("another business is set up: the refund of a payment whose own business is not comes again", async () => {
   // the access of ws-1 was removed; the payment is known by its number
   const f = books([OTHER]);
-  assertEquals([await send(f, refundEvent), f.rpcCalls], [503, []]);
+  assertEquals([await send(f, refundEvent), f.rpcCalls, f.unread], [503, [], ["ws-1 stripe"]]);
   // it stands without its signing secret, so a message of any payment may be for it
   const half = books([OTHER, { workspace_id: "ws-1", config: { secret_key: "sk_live_1" } }], early);
   assertEquals([await answers(half, [refundEvent, payoutEvent]), half.rpcCalls], [[503, 503], []]);
@@ -177,6 +179,7 @@ Deno.test("a payment is reported only by the access of its own business: another
   for (const [config, env, answer] of cases) {
     const f = books([signer, { workspace_id: "ws-1", config }]);
     assertEquals([await answers(f, [refundEvent, disputeEvent], { env }), f.rpcCalls, f.rows[0].status], [[answer, answer], [], "captured"], JSON.stringify([config, env]));
+    assertEquals(f.unread, answer === 503 ? ["ws-1 stripe"] : [], "a message somebody else signed says nothing of a missing access");
   }
 });
 

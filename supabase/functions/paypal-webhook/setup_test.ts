@@ -74,6 +74,7 @@ Deno.test("without an access a payment, a refund and a dispute come again; with 
   const paying = books([ours], early), paidOut = books([ours]);
   const all = async () => [await send(paying, paidEvent), await send(paidOut, refundEvent, [refund]), await send(paidOut, disputeEvent, [refund], [dispute])];
   assertEquals(await all(), ["503 not_configured", "503 not_configured", "503 not_configured"]);
+  assertEquals([paying.unread, paidOut.unread], [["ws-1 paypal"], ["ws-1 paypal"]], "the operator is told, once for three messages");
   // each part of it is needed
   for (const part of ["client_id", "secret", "webhook_id"]) {
     Object.assign(ours.config, ACCESS);

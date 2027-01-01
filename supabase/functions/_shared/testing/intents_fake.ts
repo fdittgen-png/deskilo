@@ -17,6 +17,8 @@ export type IntentsFake = {
   rows: Row[];
   rpcCalls: Array<{ name: string; args: Row }>;
   reads: number;
+  /** The businesses and providers whose messages are marked as not readable, once each, as "workspace provider". */
+  unread: string[];
   /** Every record kept, as "kind number state amount currency". */
   kept: () => string[];
   // deno-lint-ignore no-explicit-any
@@ -70,6 +72,7 @@ export function intentsFake(opts: {
     rows: opts.rows,
     rpcCalls: [],
     reads: 0,
+    unread: [],
     kept: () => [...records].map(([key, r]) => `${key} ${r.state} ${r.money}`),
     admin: null,
   };
@@ -147,6 +150,11 @@ export function intentsFake(opts: {
       if (name === "payment_late_note_v1") return Promise.resolve({ data: false, error: null });
       // asked before every use of a provider's key: refused while the business stands on a chosen date
       if (name === "refuse_payment_provider_v1") return Promise.resolve({ data: null, error: rests(args.p_workspace_id) ? { code: "DKT05" } : null });
+      if (name === "payment_messages_unread_v1") {
+        const mark = `${args.p_workspace_id} ${args.p_provider}`;
+        fake.unread = [...fake.unread.filter((m) => m !== mark), ...(args.p_unread ? [mark] : [])];
+        return Promise.resolve({ data: true, error: null });
+      }
       fake.rpcCalls.push({ name, args });
       const message = opts.rpcErrors?.[name];
       return Promise.resolve({

@@ -11758,6 +11758,7 @@ Votre serveur fait une partie du travail de lui-même, à heures fixes : rappels
 - La page ne nomme ni entreprise ni personne, seulement des identifiants. Le serveur la refuse à tous sauf à son opérateur.
 - Sans planificateur, une partie du travail se fait quand quelqu'un ouvre les Finances ; la tâche indique alors **Se fait quand quelqu'un ouvre les Finances**. Les autres attendent.
 - **fichiers trouvés, rien de supprimé** n'est pas une erreur : le nettoyage signale seulement les fichiers qui n'appartiennent à aucune facture.
+- **Messages de paiement de Stripe pour une entreprise**, ou d'un autre prestataire : un client a payé ou a été remboursé, et l'accès de cette entreprise au prestataire manque. Le prestataire répète un tel message pendant environ trois jours, Mollie pendant environ un jour. Dites à l'entreprise de saisir de nouveau son accès et de vérifier chez le prestataire ce qui est plus ancien. La ligne disparaît dans l'heure qui suit.
 - Une tâche avec un nom technique au lieu d'une phrase vient d'un serveur plus récent que votre application. Mettez l'application à jour.
 - Le contrôle du serveur signale la même chose : **Lancer le contrôle de sécurité** dans l'application, ou `dart run tool/instance.dart doctor` dans un terminal.
 

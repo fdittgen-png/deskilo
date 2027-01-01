@@ -38,6 +38,7 @@ import { allowsTestPayments } from "../_shared/test_payments.ts";
 import { attachOrder, INTENT_KEY, intentIdOf, provisionalIntent } from "../_shared/provisional_intent.ts";
 import { type LateKind, tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
+import { markMessages } from "../_shared/unread_messages.ts";
 import { guard } from "../_shared/serve.ts";
 
 const FN = "mollie-webhook";
@@ -165,6 +166,7 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   if (!key) {
     // Nothing was read: Mollie sends it again, and once the key is back it is booked.
     logLine("info", FN, "not_configured_for_workspace", { workspace_id: intent.workspace_id });
+    await markMessages(FN, admin, intent.workspace_id, settleProvider, true);
     return respond("not_configured", 503);
   }
   // With a chosen date a live key asks nobody; the provider sends its message again, and in real time it is taken.

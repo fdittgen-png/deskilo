@@ -55,6 +55,7 @@ for (const [provider, method] of [["mollie", null], ["wero", "wero"]] as const) 
       assertEquals(await report(f, method, refunded), { status: 503, text: "not_configured", asked: 0 });
     }
     assertEquals([f.rpcCalls, f.rows[0].status], [[], "created"]);
+    assertEquals(f.unread, [`ws-1 ${provider}`], "the operator is told once");
 
     stored.api_key = "live_ofanotheraccount";
     assertEquals((await report(f, method)).status, 500, "a key Mollie refuses");
