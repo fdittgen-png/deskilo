@@ -5051,7 +5051,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankPayerBody =>
-      'Il denaro è registrato come pagamento di questo cliente, ancora senza fattura. Attende poi in Fatture, Da fare, dove viene assegnato a una o più fatture.';
+      'Il denaro è registrato come pagamento di questo cliente, ancora senza fattura. Figura come credito nella pagina del cliente. Appena il cliente ha una fattura aperta, Fatture, Da fare, le chiede di abbinarlo.';
 
   @override
   String get bankPayerConfirm => 'Registra il pagamento';
@@ -52831,6 +52831,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get publicHolidaysSheetTitle => 'Giorni festivi';
+
+  @override
+  String get publicHolidaysYearAfter => 'Anno successivo';
+
+  @override
+  String get publicHolidaysYearBefore => 'Anno precedente';
 
   @override
   String get publicPageFactsHelp =>

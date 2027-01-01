@@ -71,6 +71,14 @@
   "@publicHolidaysSheetTitle": {
     "description": "#1274 the preview sheet's title"
   },
+  "publicHolidaysYearBefore": "Previous year",
+  "@publicHolidaysYearBefore": {
+    "description": "the arrow beside the year of the public holidays that goes to the year before"
+  },
+  "publicHolidaysYearAfter": "Next year",
+  "@publicHolidaysYearAfter": {
+    "description": "the arrow beside the year of the public holidays that goes to the next year"
+  },
   "publicHolidaysPreviewNone": "No public holidays for this year.",
   "@publicHolidaysPreviewNone": {
     "description": "#1274 the preview came back empty"

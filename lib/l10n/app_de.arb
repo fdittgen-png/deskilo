@@ -1968,7 +1968,7 @@
   "bankPairElse": "Anders entscheiden",
   "bankPairLine": "{account} · {day}",
   "bankPairTitle": "Ein Übertrag zwischen eigenen Konten?",
-  "bankPayerBody": "Das Geld wird als Zahlung dieses Kunden erfasst, noch ohne Rechnung. Es wartet dann in Rechnungen unter Zu tun, wo es einer oder mehreren Rechnungen zugeordnet wird.",
+  "bankPayerBody": "Das Geld wird als Zahlung dieses Kunden erfasst, noch ohne Rechnung. Es steht als Guthaben auf der Seite des Kunden. Sobald der Kunde eine offene Rechnung hat, fordert Sie Rechnungen unter Zu tun auf, es zuzuordnen.",
   "bankPayerConfirm": "Zahlung erfassen",
   "bankPayerRequired": "Wählen Sie den Kunden.",
   "bankPayerSearch": "Kunden suchen",
@@ -25471,6 +25471,8 @@
   "@publicHolidaysSheetTitle": {
     "description": "#1274 the preview sheet's title"
   },
+  "publicHolidaysYearAfter": "Nächstes Jahr",
+  "publicHolidaysYearBefore": "Vorheriges Jahr",
   "publicPageFactsHelp": "Wählen Sie nur Angaben, die Sie bestätigen können. Bei nicht ausgewählten Einträgen werden keine Informationen veröffentlicht.",
   "publicPageFieldAccessibility": "Barrierefreiheit",
   "publicPageFieldAmenities": "Ausstattung",

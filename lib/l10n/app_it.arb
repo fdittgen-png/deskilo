@@ -1968,7 +1968,7 @@
   "bankPairElse": "Decidere diversamente",
   "bankPairLine": "{account} · {day}",
   "bankPairTitle": "Un giroconto tra i Suoi conti?",
-  "bankPayerBody": "Il denaro è registrato come pagamento di questo cliente, ancora senza fattura. Attende poi in Fatture, Da fare, dove viene assegnato a una o più fatture.",
+  "bankPayerBody": "Il denaro è registrato come pagamento di questo cliente, ancora senza fattura. Figura come credito nella pagina del cliente. Appena il cliente ha una fattura aperta, Fatture, Da fare, le chiede di abbinarlo.",
   "bankPayerConfirm": "Registra il pagamento",
   "bankPayerRequired": "Scegli il cliente.",
   "bankPayerSearch": "Cerca un cliente",
@@ -25471,6 +25471,8 @@
   "@publicHolidaysSheetTitle": {
     "description": "#1274 the preview sheet's title"
   },
+  "publicHolidaysYearAfter": "Anno successivo",
+  "publicHolidaysYearBefore": "Anno precedente",
   "publicPageFactsHelp": "Selezioni solo informazioni che può confermare. Una voce non selezionata indica che non viene pubblicata alcuna informazione al riguardo.",
   "publicPageFieldAccessibility": "Accessibilità",
   "publicPageFieldAmenities": "Dotazioni",

@@ -381,6 +381,9 @@ employee_bank_revisions.changed_by, employment_terms.changed_by, stock_repacks.m
 guest_passes.sold_by, guest_passes.revoked_by, session_practitioner_accounts.linked_by | who did it then
 session_teacher_placements.placed_by, invoice_transmissions.requested_by, invoice_transmissions.resolved_by | who did it then
 session_withdrawal_notices.account_id, session_withdrawal_steps.account_id | the proof of a withdrawal
+services.value_changes, suppliers.value_changes, supplier_contacts.value_changes, workspace_whatsapp_groups.value_changes | who changed a value last
+invoice_match_history.image | the match as it stood before, whole
+purchase_requests.result, provenance_envelopes.issuer | the answer and the origin as they were given
 moved_people.old_user_id, moved_people.new_user_id, moved_people_places.old_user_id | who the people were
 moved_rows_waiting.old_user_id, moved_rows_waiting.record | who the people were
 $keeps$, '\n') line, regexp_split_to_table(split_part(line, ' | ', 1), ',') name where btrim(line) <> '';
