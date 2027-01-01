@@ -73,7 +73,7 @@ class FakeEventRepository implements EventRepository {
   final decisions = <EventDecision>[];
 
   /// The requests for more half days, by the id each was sent under.
-  final _quotaRequests = DemoAnsweredRequests();
+  final _quotaRequests = DemoAnsweredRequests<String>();
 
   /// #3291 — what the space's other stores do once an event is decided,
   /// the effects respond_to_event applies (0101); none for the suite.

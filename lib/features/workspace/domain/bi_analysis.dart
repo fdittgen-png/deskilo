@@ -10,7 +10,8 @@
 // never a zero; a projection is an ESTIMATE, labelled as one, and is only
 // made from complete periods and only when there are enough of them. The
 // run-rate of the running period is offered only for additive measures
-// (hours or money accumulate; a ratio does not).
+// (hours or money accumulate; a ratio does not), and never judges the period:
+// what accumulates is compared with the same days of an earlier period.
 //
 // Pure Dart.
 library;
@@ -39,7 +40,7 @@ enum BiStanding {
 
 /// One period of a series.
 class BiSeriesPoint {
-  const BiSeriesPoint({required this.period, this.value, this.standing = BiStanding.whole});
+  const BiSeriesPoint({required this.period, this.value, this.standing = BiStanding.whole, this.sameDays});
 
   final BiPeriod period;
 
@@ -48,6 +49,9 @@ class BiSeriesPoint {
 
   /// Whether the period is over, and recorded as a whole.
   final BiStanding standing;
+
+  /// For a period that is over: its figure until the day that is now; null when the data does not say it.
+  final BiSameDays? sameDays;
 
   /// The period is not over, or only partly recorded: its figure will
   /// still change, or does not cover the whole period.
@@ -106,6 +110,7 @@ enum BiDirection { up, down, flat, unknown }
 
 /// How [now] changed from [then] — the same arithmetic as [changeOf], for
 /// two plain values. A missing or partial side is undefined, never zero.
+@visibleForTesting
 BiChange changeBetween(num? now, num? then, KpiAggregation aggregation) {
   if (now == null || then == null) return const BiChange();
   return switch (aggregation) {
@@ -177,47 +182,52 @@ List<BiComparisonBar> comparisonBars(BiSeries series) {
   ];
 }
 
-/// What a period's figure is judged by: a finished figure, or, for a running period, its pace (an additive figure,
-/// [runRateOf]) or its figure so far (a ratio), which is then [provisional] (#4935: the dashboard and the overview
-/// tile judge it alike). A period that is over and not recorded as a whole is judged by nothing: a pace is for a period
-/// that still runs, and half a figure is no change. A figure of what falls due in the period ([KpiDateBasis.occurrenceDue]) is known whole from
-/// the first day: it does not accumulate, so its value is judged as it stands.
-({num? basis, bool provisional, BiRunRate? rate}) biBasis(
-  BiSeriesPoint current, {
-  required DateTime from,
-  required DateTime to,
-  required DateTime now,
-  required KpiAggregation aggregation,
-  required KpiDateBasis dateBasis,
-}) {
-  if (dateBasis == KpiDateBasis.occurrenceDue) return (basis: current.value, provisional: false, rate: null);
-  final rate = runRateOf(current, from: from, to: to, now: now, aggregation: aggregation);
-  final running = current.standing == BiStanding.running;
-  final basis = switch (current.standing) {
-    BiStanding.whole => current.value,
-    BiStanding.running => aggregation == KpiAggregation.sum ? rate?.projected : current.value,
-    BiStanding.incomplete => null,
-  };
-  return (basis: basis, provisional: running && basis != null, rate: rate);
+/// What the present period is held against in an earlier one.
+enum BiAgainst {
+  /// The whole figure of the earlier period: both are over, or the figure does not accumulate (a ratio, a balance, what
+  /// falls due in the period and is known from its first day).
+  whole,
+
+  /// The figure of the earlier period until the day that is now, for an amount that accumulates while its period runs.
+  sameDays,
+
+  /// Nothing: how much of the earlier period belongs to these days is not known, or says nothing because most of it fell on
+  /// a few days ([BiSameDays.onFewDays]). The earlier amount is named, without a change.
+  nothing,
 }
 
-/// #4935 -- how the current period of [series] compares with the period before it, judged by [biBasis]; null when
-/// the previous period is missing or unfinished (a gap is never a zero).
-({BiChange change, bool provisional})? biChangeVsPrevious(
-  BiSeries series, {
-  required DateTime from,
-  required DateTime to,
-  required DateTime now,
+/// How a figure compares with the one of an earlier period.
+typedef BiCompared = ({BiChange change, BiAgainst against, bool provisional});
+
+/// How [current] compares with [past] (the dashboard, its report and the tile of the overview judge alike, #4935); null when
+/// [past] is missing or unfinished: a gap is never a zero.
+///
+/// What accumulates is never held against a whole period while its own runs: on the 13th the month so far is a part, and a
+/// part against a whole is always a fall. It is compared with the same days, and with nothing where those say nothing. A
+/// period that is over and not recorded as a whole is judged by nothing either: half a figure is no change.
+BiCompared? biCompared(
+  BiSeriesPoint current,
+  BiSeriesPoint? past, {
   required KpiAggregation aggregation,
   required KpiDateBasis dateBasis,
 }) {
-  if (series.isEmpty) return null;
-  final past = series.previous;
   if (past == null || !past.complete) return null;
-  final (:basis, :provisional, rate: _) =
-      biBasis(series.current, from: from, to: to, now: now, aggregation: aggregation, dateBasis: dateBasis);
-  final change = changeBetween(basis, past.value, aggregation);
-  return change.undefined ? null : (change: change, provisional: provisional);
+  BiCompared against(num? then, {bool provisional = false}) =>
+      (change: changeBetween(current.value, then, aggregation), against: BiAgainst.whole, provisional: provisional);
+  if (dateBasis == KpiDateBasis.occurrenceDue) return against(past.value);
+  return switch (current.standing) {
+    BiStanding.whole => against(past.value),
+    BiStanding.incomplete => (change: const BiChange(), against: BiAgainst.whole, provisional: false),
+    BiStanding.running when aggregation != KpiAggregation.sum => against(past.value, provisional: true),
+    BiStanding.running => switch (past.sameDays) {
+      BiSameDays(:final value, onFewDays: false) => (
+        change: changeBetween(current.value, value, aggregation),
+        against: BiAgainst.sameDays,
+        provisional: true,
+      ),
+      _ => (change: const BiChange(), against: BiAgainst.nothing, provisional: false),
+    },
+  };
 }
 
 /// Where an additive figure of the RUNNING period is heading at its
@@ -239,7 +249,6 @@ class BiRunRate {
 /// when it does not apply: the measure is a ratio, the period is over or
 /// has not started, too little of it has passed (under [minElapsed]) to say
 /// anything, or the figure is unknown.
-@visibleForTesting
 BiRunRate? runRateOf(
   BiSeriesPoint point, {
   required DateTime from,

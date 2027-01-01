@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
+import '../../../../core/settings/settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -27,6 +28,10 @@ import '../../domain/member.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
+import 'settings_editor.dart';
+
+/// The settings of the registry that belong to the shared tablet.
+const _kioskSettingsPrefix = 'kiosk.';
 
 /// The kiosk's greeting for a space called [workspaceName].
 typedef SetupKioskGreetingBuilder = Widget Function({
@@ -204,6 +209,13 @@ class _SetupKioskStepState extends ConsumerState<SetupKioskStep> {
               subtitle: Text(l10n.nfcConfigEnableDesc),
               value: badgesOn,
               onChanged: busy ? null : (v) => _badges(value: v),
+            ),
+            SettingsEditor(
+              scope: SettingScope.workspace,
+              workspaceId: widget.workspace.id,
+              keyPrefix: _kioskSettingsPrefix,
+              canEdit: true,
+              held: ref.watch(myPermissionsProvider),
             ),
           ],
         );

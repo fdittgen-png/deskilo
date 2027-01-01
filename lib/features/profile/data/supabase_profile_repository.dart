@@ -211,11 +211,13 @@ class SupabaseProfileRepository implements ProfileRepository {
     required String workspaceId,
     required String kind,
     required String note,
+    required String requestId,
   }) async {
     final told = await _client.rpc<Object?>('record_privacy_incident', params: {
       'p_workspace_id': workspaceId,
       'p_kind': kind,
       'p_note': note,
+      'p_request_id': requestId,
     });
     return (told as num?)?.toInt() ?? 0;
   }

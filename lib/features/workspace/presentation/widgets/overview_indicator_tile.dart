@@ -9,13 +9,11 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/settings/active_settings.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../domain/bi_analysis.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_result.dart';
-import '../../domain/bi_sales_from.dart';
 import '../../domain/kpi_contract.dart';
 import '../../providers/bi_providers.dart';
 import 'bi_comparison_label.dart';
@@ -95,37 +93,36 @@ extension on OverviewIndicatorTile {
     final series = ref.watch(biModuleSeriesProvider(workspaceId, module.id, result.period, length)).value;
     if (series == null) return null;
     final points = [for (final p in series.points) if (p.complete) p.value else null];
-    final interval = biInterval(result.period);
-    final compared = biChangeVsPrevious(
-      series,
-      from: interval.from,
-      to: interval.to,
-      now: ref.read(clockProvider).now(),
-      aggregation: module.aggregation,
-      dateBasis: kpiDefinitionOf(module.id)!.dateBasis,
-    );
-    if (compared == null) return (direction: null, words: null, points: points);
+    final past = series.isEmpty ? null : series.previous;
+    final compared = past == null
+        ? null
+        : biCompared(
+            series.current,
+            past,
+            aggregation: module.aggregation,
+            dateBasis: kpiDefinitionOf(module.id)!.dateBasis,
+          );
+    final named = compared?.against == BiAgainst.nothing;
+    if (past == null || compared == null || (compared.change.undefined && !named)) {
+      return (direction: null, words: null, points: points);
+    }
     final l10n = context.l10n;
     final locale = Localizations.localeOf(context).toString();
-    final words = biChangeLabel(
-      compared.change,
+    String amount(num? v) => view.value(v, locale, result.currency);
+    final words = biComparisonLabel(
+      biChangeLabel(compared.change, l10n, locale, format: amount),
       l10n,
-      locale,
-      format: (v) => view.value(v, locale, result.currency),
+      against: compared.against,
+      past: amount(past.value),
+      grain: grain,
     );
-    final direction = switch (directionOf(compared.change)) {
-      BiDirection.up => KpiTrendDirection.up,
-      BiDirection.down => KpiTrendDirection.down,
-      BiDirection.flat || BiDirection.unknown => KpiTrendDirection.flat,
-    };
-    final said = biComparisonLabel(words, l10n, provisional: compared.provisional);
-    // while the month runs its pace is an estimate: it says which sales it is drawn from
-    final from = compared.provisional ? biSalesFrom(module.id, result.total.current) : null;
-    final drawn = switch (from) {
-      BiSalesFrom.invoices => l10n.biPaceInvoicesOnly(said),
-      BiSalesFrom.invoicesAndTill => l10n.biPaceWithTill(said),
-      null => said,
-    };
-    return (direction: direction, words: drawn, points: points);
+    final direction = named
+        ? null
+        : switch (directionOf(compared.change)) {
+            BiDirection.up => KpiTrendDirection.up,
+            BiDirection.down => KpiTrendDirection.down,
+            BiDirection.flat || BiDirection.unknown => KpiTrendDirection.flat,
+          };
+    return (direction: direction, words: words, points: points);
   }
 }

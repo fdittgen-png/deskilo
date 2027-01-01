@@ -33,23 +33,5 @@
         "type": "String"
       }
     }
-  },
-  "biPaceInvoicesOnly": "{change} (invoices only)",
-  "@biPaceInvoicesOnly": {
-    "description": "On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded",
-    "placeholders": {
-      "change": {
-        "type": "String"
-      }
-    }
-  },
-  "biPaceWithTill": "{change} (invoices and till)",
-  "@biPaceWithTill": {
-    "description": "On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded",
-    "placeholders": {
-      "change": {
-        "type": "String"
-      }
-    }
   }
 }

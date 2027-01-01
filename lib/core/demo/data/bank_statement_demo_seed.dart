@@ -45,6 +45,10 @@ const _demoRentAndChargesCents = 222000 + 15000;
 /// BK1 (#5213) -- made-up: a customer's one transfer for three invoices, declared in Me and accepted.
 const _demoDeclaredCents = 36000;
 
+/// Made-up: two payments by PayPal the owner recorded on their days, and what PayPal paid out of them.
+const _demoPaypalCents = (first: 7820, second: 6000);
+const _demoPaypalPayoutCents = 13563;
+
 /// The demo space's last statement: two open invoices paid with their printed references (QR, RF), a third with its
 /// number in the text, one transfer whose
 /// payer gave neither, a reimbursement and a supplier's bill going out and that transfer coming back (#5286), the card
@@ -70,9 +74,7 @@ FakeBankStatementRepository seedDemoBankStatements(
   BankLine line(
     int n,
     int cents, {
-    String reference = '',
-    String text = '',
-    String payer = '',
+    String reference = '', String text = '', String payer = '',
     BankLineKind? kind,
   }) => BankLine(
     position: n,
@@ -137,6 +139,7 @@ FakeBankStatementRepository seedDemoBankStatements(
     if (pair.length == 2)
       line(11, -(pair[0].remainingCents + pair[1].remainingCents), text: 'Two invoices', payer: pair[0].supplier),
     _demoCardPayout(day, currency),
+    line(17, _demoPaypalPayoutCents, text: 'PAYPAL TRANSFER', payer: 'PayPal Europe', kind: BankLineKind.transfer),
     _demoToSavings(day, currency), // #5285 -- the other side is _demoSavingsStatement
     // BK1 (#5204) -- the refund paid on a credit note, when the space refunded one.
     if (_refunded(money, currency) case final r?)
@@ -153,6 +156,7 @@ FakeBankStatementRepository seedDemoBankStatements(
     ),
     currency: currency,
   ));
+  repo.recordedPayments.addAll(_demoRecordedByHand(day));
   repo.payouts.add((
     payout: PayoutCandidate(
       id: 'demo-payout-1',
@@ -521,4 +525,27 @@ FakeBankStatementRepository seedCityBankStatement(
     '$city-demo-statement.xml',
   );
   return bank;
+}
+
+/// The two payments the owner recorded by hand, [day] being the day of the movement that pays them out.
+List<RecordedPayment> _demoRecordedByHand(DateTime day) {
+  DateTime before(int days) => DateTime.utc(day.year, day.month, day.day - days);
+  return [
+    RecordedPayment(
+      id: 'demo-recorded-1',
+      cents: _demoPaypalCents.first,
+      paidOn: before(4),
+      payer: 'Studio Lumen',
+      method: PaymentMethod.paypal.wireName,
+      invoiceNumbers: const ['DEMO-034'],
+    ),
+    RecordedPayment(
+      id: 'demo-recorded-2',
+      cents: _demoPaypalCents.second,
+      paidOn: before(3),
+      payer: 'Atelier Nord',
+      method: PaymentMethod.paypal.wireName,
+      invoiceNumbers: const ['DEMO-035'],
+    ),
+  ];
 }

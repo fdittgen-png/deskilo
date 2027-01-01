@@ -8,6 +8,7 @@
 // is off.
 import 'dart:async';
 
+import 'package:deskilo/core/backend/open_requests.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
@@ -77,14 +78,40 @@ class _HeldIssuance implements StandaloneIssuance {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 
   @override
-  Future<CommandOutcome<({StandaloneSaved basis, PreviewedDocument document})>> check({
+  Future<CommandOutcome<CheckedDraft>> check({
     required String workspaceId,
     required StandaloneDraft draft,
+    required FirstSave<StandaloneDraft, CheckedDraft> first,
   }) async {
-    final outcome = await issuance.check(workspaceId: workspaceId, draft: draft);
+    final outcome = await issuance.check(workspaceId: workspaceId, draft: draft, first: first);
     await answered;
     return outcome;
   }
+}
+
+/// Saves as the Demo does and keeps what it saved; while [loses] the draft is there and the answer does not come.
+class _LostDrafts implements StandaloneInvoiceCommands {
+  _LostDrafts(this.commands);
+
+  final StandaloneInvoiceCommands commands;
+  final ids = <String?>[];
+  final saved = <StandaloneSaved>[];
+  bool loses = true;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+
+  @override
+  Future<StandaloneSaved> saveDraft({required String workspaceId, required StandaloneDraft draft}) async {
+    ids.add(draft.requestId);
+    saved.add(await commands.saveDraft(workspaceId: workspaceId, draft: draft));
+    if (loses) throw TimeoutException('the answer is lost');
+    return saved.last;
+  }
+
+  @override
+  Future<PreviewedDocument> preview({required String workspaceId, required String draftId, required int revision}) =>
+      commands.preview(workspaceId: workspaceId, draftId: draftId, revision: revision);
 }
 
 /// A server too slow for the first issue: it stops and undoes everything. It saves and previews as the Demo does.
@@ -255,6 +282,37 @@ void main() {
       expect(sent, hasLength(2));
       expect(sent.last, sent.first);
       expect(find.textContaining('invoice inv-'), findsOneWidget);
+    });
+  }
+
+  for (final edits in [false, true]) {
+    testWidgets('checked again after a lost answer${edits ? ' and a correction' : ''} there is one draft', (tester) async {
+      late final _LostDrafts drafts;
+      await open(
+        tester,
+        const Size(1440, 2400),
+        extra: [
+          standaloneIssuanceProvider.overrideWith(
+            (ref) => StandaloneIssuance(
+              drafts = _LostDrafts(ref.watch(standaloneInvoiceCommandsProvider)),
+              ref.watch(invoiceQueriesProvider),
+            ),
+          ),
+        ],
+      );
+      await chooseCustomer(tester);
+      await fillLine(tester, quantity: '1.5');
+      await tapVisible(tester, 'standalone-check');
+      expect(find.textContaining('it is recorded only once'), findsOneWidget);
+      expect(find.byKey(const ValueKey('standalone-preview')), findsNothing);
+      drafts.loses = false;
+      if (edits) await tester.enterText(await reveal(tester, 'standalone-line-0-quantity'), '2');
+      await tapVisible(tester, 'standalone-check');
+      expect(await reveal(tester, 'standalone-preview'), findsOneWidget);
+      expect({for (final s in drafts.saved) s.draftId}, hasLength(1));
+      expect(drafts.ids.take(2).toSet(), hasLength(1), reason: 'the first draft is asked for again');
+      expect(drafts.saved, hasLength(edits ? 3 : 2), reason: 'a correction is written on the draft that is there');
+      expect(drafts.saved.last.revision > drafts.saved.first.revision, edits);
     });
   }
 

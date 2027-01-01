@@ -14,12 +14,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/backend/open_requests_provider.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/status_colors.dart';
+import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -30,6 +32,7 @@ import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../application/usage_record_delete.dart';
 import '../../domain/usage_record.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/usage_providers.dart';
@@ -275,19 +278,20 @@ class UsageRecordCard extends ConsumerWidget {
 
   Future<void> _remove(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
-    try {
-      await ref.read(memberAccountCommandsProvider).requestUsageRecordDelete(record.id);
-      invalidateUsage(ref);
-      if (!context.mounted) return;
-      AppSnack.success(
-          context, l10n.usageDeleteSubmitted);
-    } on Object catch (error, stack) {
-      TraceLogger.instance.error('money', 'usage record delete failed',
-          error: error, stackTrace: stack);
-      if (!context.mounted) return;
-      AppSnack.error(
-          context, l10n.workspaceGenericError);
-    }
+    final asked = await runGuarded(
+      context,
+      domain: 'money',
+      message: 'usage record delete failed',
+      errorText: l10n.workspaceGenericError,
+      action: () => askUsageRecordDelete(
+        ref.read(memberAccountCommandsProvider),
+        ref.read(openRequestsProvider),
+        record.id,
+      ),
+    );
+    if (!asked) return;
+    invalidateUsage(ref);
+    if (context.mounted) AppSnack.success(context, l10n.usageDeleteSubmitted);
   }
 }
 

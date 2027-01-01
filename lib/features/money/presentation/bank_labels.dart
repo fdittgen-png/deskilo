@@ -11,6 +11,7 @@ import '../domain/bank/csv_statement.dart';
 import '../domain/expense_category.dart';
 import 'customer_name_text.dart';
 import 'expense_category_names.dart';
+import 'payment_method_labels.dart';
 
 /// The words of a movement's kind (#5067), in the preview and, since #5205, on the stored line.
 String bankLineKindLabel(AppLocalizations l10n, BankLineKind kind) => switch (kind) {
@@ -100,7 +101,7 @@ String _standing(
       ),
     };
 
-/// Whether [line] brought cash of a till or a supplier's refund.
+/// Whether [line] brought money that is in the books already, or a supplier's refund.
 bool _carriesNoInvoice(StoredBankLine line) => line.supplierMoney.refunds.isNotEmpty || line.tillMoney.carries;
 
 /// Whether [line] carries a cost or an income and nothing else.
@@ -172,7 +173,7 @@ String _supplierRefundLabel(AppLocalizations l10n, StoredBankLine line, String F
     l10n.bankLineLeftToMap(money(line.supplierMoney.leftCents), money(line.amountCents)),
 ].join(' · ');
 
-/// The cash of a till or the supplier's refund that [line] brought.
+/// The money that is in the books already, or the supplier's refund, that [line] brought.
 String _carriedLabel(
   AppLocalizations l10n,
   StoredBankLine line, {
@@ -186,7 +187,18 @@ String _carriedLabel(
 String bankCardDayName(AppLocalizations l10n, TillCardDay day, String Function(DateTime day) date) =>
     day.till.isEmpty ? l10n.bankTillCardsDayOnly(date(day.day)) : l10n.bankTillCardsDay(day.till, date(day.day));
 
-/// Money of a till: the closings whose cash it is and the days of card sales it paid, what is still free of the movement, and the income booked beside it.
+/// The payment [payment] as the page of a payout names it: who paid, how and when, and the invoices it paid.
+String bankRecordedPaymentName(AppLocalizations l10n, RecordedPayment payment, String Function(DateTime day) date) => [
+  payment.payer,
+  ?paymentMethodLabelOf(l10n, payment.method),
+  date(payment.paidOn),
+  ...payment.invoiceNumbers,
+].where((part) => part.isNotEmpty).join(' · ');
+
+/// The bill [bill] by its supplier and the number the supplier gave it.
+String bankFeeBillName(FeeBill bill) => [bill.supplier, bill.reference].where((part) => part.isNotEmpty).join(' ');
+
+/// Money in the books already: the closings whose cash it is, the days of card sales and the payments it paid, what is still free of the movement, and the income booked beside it.
 String _tillDepositLabel(
   AppLocalizations l10n,
   StoredBankLine line, {
@@ -200,6 +212,7 @@ String _tillDepositLabel(
     for (final d in line.tillMoney.deposits) l10n.bankTillDeposit(d.till, date(d.day)),
     for (final d in line.tillMoney.cards.days) bankCardDayName(l10n, d, date),
   ],
+  if (line.tillMoney.recorded.payments.length case final count when count > 0) l10n.bankServicePayoutLine(count),
   for (final e in line.booked.entries) bankEntryName(l10n, e, moneyIn: line.isMoneyIn),
   if (line.leftBesideTillCents > 0 && money != null)
     l10n.bankLineLeftToMap(money(line.leftBesideTillCents), money(line.amountCents)),

@@ -2307,6 +2307,21 @@
       }
     }
   },
+  "bankServicePayoutBody": "Choisissez les paiements contenus dans ce versement. Ils restent tels que vous les avez enregistrés, et rien n’est compté deux fois comme produit.",
+  "bankServicePayoutCharge": "Frais du service de paiement",
+  "bankServicePayoutFee": "Le service de paiement a retenu {amount} de frais : les comptabiliser en dépense",
+  "bankServicePayoutFeeInBill": "Ils sont déjà enregistrés : {bill}, {day}, {amount}",
+  "bankServicePayoutFeeTwice": "Il manque {amount}. Une facture de frais bancaires payée est déjà enregistrée. S’agit-il de ces frais ?",
+  "bankServicePayoutFits": "Suggestion : ces paiements correspondent au montant, moins des frais",
+  "bankServicePayoutLine": "{count, plural, one{Versement de {count} paiement enregistré} other{Versement de {count} paiements enregistrés}}",
+  "bankServicePayoutMatch": "Affecter ces paiements",
+  "bankServicePayoutMatched": "Le versement est affecté à ses paiements.",
+  "bankServicePayoutOver": "Le versement dépasse ces paiements de {amount}. Choisissez-en un autre, ou annulez et comptabilisez le mouvement autrement.",
+  "bankServicePayoutReturned": "Un paiement revenu",
+  "bankServicePayoutTakeBackBill": "Si vous annulez, le mouvement est de nouveau ouvert. Les paiements et la facture restent tels quels. L’annulation reste enregistrée.",
+  "bankServicePayoutTakeBackBody": "Si vous annulez, le mouvement est de nouveau ouvert et les frais sont retirés. Les paiements restent enregistrés. L’annulation reste enregistrée.",
+  "bankServicePayoutTakenBack": "Annulé. Le mouvement est de nouveau ouvert.",
+  "bankServicePayoutTitle": "Versement de paiements déjà enregistrés",
   "bankSetAsideAction": "Mettre de côté",
   "bankSetAsideBody": "Un mouvement mis de côté n'a pas besoin d'être rapproché ; un mouvement à éclaircir reste à traiter. Rien n'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.",
   "bankSetAsideKindBankFee": "Frais bancaires",
@@ -2672,8 +2687,8 @@
   "@biCashOutflowsTitle": {
     "description": "#2582 purchase analytics"
   },
-  "biChangeAtPace": "{change} à ce rythme",
   "biChangePoints": "{value} pts",
+  "biChangeSameDays": "{change} aux mêmes jours",
   "biChangeVsPrevious": "{change} vs période précédente",
   "biChangeVsYearAgo": "{change} vs l'an dernier",
   "biCollectionCentre": "de ce qui a été facturé",
@@ -3681,6 +3696,7 @@
   "@biKindYearAgo": {
     "description": "Business analytics dashboard: biKindYearAgo"
   },
+  "biLastMonthWas": "Mois dernier {value}",
   "biNarrativeDown": "Plus bas que {label} ({change}).",
   "@biNarrativeDown": {
     "description": "Business analytics dashboard: biNarrativeDown",
@@ -3720,15 +3736,7 @@
   },
   "biNoSameWeek": "L'année précédente n'a pas de semaine 53 : il n'y a pas de même semaine à comparer.",
   "biNotOffered": "non proposé par les analyses affichées",
-  "biOnPace": "au rythme actuel",
-  "@biOnPace": {
-    "description": "Business analytics dashboard: biOnPace"
-  },
   "biOpenSource": "Ouvrir la source",
-  "biPaceInvoicesOnly": "{change} (factures seulement)",
-  "biPaceVsPrevious": "À ce rythme {change} vs période précédente",
-  "biPaceVsYearAgo": "À ce rythme {change} vs l'an dernier",
-  "biPaceWithTill": "{change} (factures et caisse)",
   "biPastBasis": "Recalculé à partir des données disponibles aujourd’hui, et non des seules données connues à l’époque.",
   "biPdfEstimateNote": "Les lignes en pointillés et les zones ombrées sont des estimations tirées des périodes passées, pas des mesures.",
   "@biPdfEstimateNote": {
@@ -3751,6 +3759,7 @@
   "@biPdfTitle": {
     "description": "Business analytics dashboard: biPdfTitle"
   },
+  "biPreviousPeriodWas": "Période précédente {value}",
   "biPrintColBasis": "Composé de",
   "@biPrintColBasis": {
     "description": "#2581 analytical report print layout and exports"
@@ -3973,7 +3982,7 @@
   "@biProjectionTitle": {
     "description": "Business analytics dashboard: biProjectionTitle"
   },
-  "biProvisionalNote": "Provisoire : la période n'est pas terminée, cette variation est une estimation.",
+  "biProvisionalNote": "Provisoire : la période n'est pas terminée, cette variation peut encore bouger.",
   "@biProvisionalNote": {
     "description": "Business analytics dashboard: biProvisionalNote"
   },
@@ -4155,6 +4164,8 @@
   "biSalesTillCurrency": "Un ticket de la caisse est dans une autre devise ; des montants de devises différentes ne s’additionnent pas, aucun n’est donc affiché.",
   "biSalesTillLines": "Les lignes d’un ticket de la caisse manquent ou ne donnent pas son total. Le montant vendu hors taxe ne peut pas y être lu, aucun montant n’est donc affiché.",
   "biSalesWithTill": "Les ventes comprises sont les factures et les ventes à la caisse, moins les corrections. Une facture payée à la caisse compte une seule fois, comme facture.",
+  "biSameDaysVsPrevious": "{change} vs les mêmes jours de la période précédente",
+  "biSameDaysVsYearAgo": "{change} vs les mêmes jours l'an dernier",
   "biSeatCentre": "du temps total des places",
   "@biSeatCentre": {
     "description": "Business analytics dashboard: biSeatCentre"
@@ -4318,6 +4329,7 @@
   "biViewsMine": "Mes vues",
   "biViewsTeam": "Vues de l’équipe",
   "biWeek": "Semaine {week}, {year} ({from} – {to})",
+  "biYearAgoWas": "L'an dernier {value}",
   "billAccessorySupplements": "Suppléments d'accessoires",
   "billBalanceIncomplete": "Un document du mois est en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ce solde.",
   "@billBalanceIncomplete": {
@@ -11624,6 +11636,7 @@
   "exportSheetNameAssetValuationBatches": "Évaluations d'actifs",
   "exportSheetNameAssetValuationRows": "Lignes d'évaluation",
   "exportSheetNameBankLineEntries": "Frais et produits bancaires",
+  "exportSheetNameBankLineRecordedParts": "Paiements saisis et versements",
   "exportSheetNameBookAccounts": "Plan comptable",
   "exportSheetNameBookMappings": "Correspondances de comptes",
   "exportSheetNameBookProfiles": "Profils comptables",
@@ -14680,6 +14693,7 @@
   "helpTopicInstances": "Instances",
   "helpTopicLegalIdentity": "Identité légale",
   "helpTopicOwnMoney": "Apport ou prélèvement personnel",
+  "helpTopicPayouts": "Versement d’un service de paiement",
   "helpTopicReadiness": "recevabilité",
   "helpTopicReportEditor": "éditeur de rapports",
   "helpTopicReportedPayments": "Remboursements, contestations et frais",
@@ -27523,6 +27537,12 @@
   "refusalReceivingIncomplete": "L’accès à votre plateforme n’est pas complet. Remplissez tous les champs et enregistrez.",
   "refusalReceivingNotReady": "Les factures des fournisseurs ne peuvent pas encore être reçues. Vérifiez l’accès à votre plateforme et enregistrez-le à nouveau.",
   "refusalReceivingProvider": "Seule une plateforme française peut vous apporter les factures de vos fournisseurs. Choisissez-la comme canal et enregistrez.",
+  "refusalRecordedPaymentsBill": "Cette facture ne contient plus ces frais : elle a changé, ou un autre versement l’utilise. Vérifiez la liste et choisissez de nouveau.",
+  "refusalRecordedPaymentsChanged": "L’un de ces paiements a changé entre-temps, ou un autre mouvement le contient. Vérifiez la liste et choisissez de nouveau.",
+  "refusalRecordedPaymentsDifference": "Le versement est inférieur à ces paiements. Indiquez que la différence correspond aux frais, ou choisissez d’autres paiements.",
+  "refusalRecordedPaymentsNone": "Choisissez au moins un paiement.",
+  "refusalRecordedPaymentsNothing": "Ce mouvement ne contient plus de paiements enregistrés. Quelqu’un les a peut-être déjà annulés.",
+  "refusalRecordedPaymentsTooMuch": "Le versement dépasse ces paiements. Choisissez-en un autre, ou comptabilisez le mouvement autrement.",
   "refusalRequestOfAnother": "Cette demande a été envoyée par quelqu’un d’autre. Rien n’a été modifié ; recommencez-la vous-même.",
   "refusalRestBusy": "Le serveur est occupé. Rien n’a été changé. Réessayez dans un instant.",
   "refusalRestHalfDone": "Quelque chose dans cette entreprise n’est pas terminé et doit d’abord se terminer.",
@@ -30844,6 +30864,7 @@
     "description": "never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation"
   },
   "searchWordsSettingBankCardDaysUnpaid": "terminal de paiement, tpe, carte bancaire",
+  "searchWordsSettingBankPayoutFeePercent": "versement, service de paiement, frais, Stripe, PayPal",
   "searchWordsSettingBookingCheckInLeewayMinutes": "arriver en avance, arrivée, trop tôt",
   "searchWordsSettingBusinessFirstGoal": "premier objectif, mise en place, démarrer, par où commencer",
   "searchWordsSettingCalendarHours": "horaires, ouverture, début de journée",
@@ -30861,6 +30882,8 @@
   "searchWordsSettingInstanceLinks": "autre serveur, adresse du serveur, connecter, invitation, message",
   "searchWordsSettingInstanceMoveRest": "déménagement, autre serveur, dernière copie, repos",
   "searchWordsSettingInstanceOldRecords": "anciennes données, supprimer après le déménagement, entreprise partie",
+  "searchWordsSettingKioskFormPatience": "tablette se verrouille, formulaire disparaît, inactif, toujours là",
+  "searchWordsSettingKpiFewDays": "comparaison, pourcentage, mois précédent, chiffres, vue d'ensemble",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franc suisse, livre sterling, dollar, monnaie",
   "searchWordsSettingMenuMemberFirstActivity": "accueil, page de départ, première page",
   "searchWordsSettingMenuStaffFirstActivity": "accueil, page de départ, première page",
@@ -32688,6 +32711,7 @@
   "settingHintBankImportMaxBytes": "Un fichier plus grand est refusé en entier avant d'être lu.",
   "settingHintBankImportMaxLines": "Un relevé qui en contient davantage est refusé en entier ; scindez-le par période à la banque.",
   "settingHintBankMatchWindowDays": "Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d'après le seul montant et le payeur. Un versement d'un prestataire est proposé quand son jour prévu est à autant de jours du paiement. Une personne confirme toujours.",
+  "settingHintBankPayoutFeePercent": "Un versement d’un service de paiement est rapproché des paiements saisis à la main quand la différence ne dépasse pas cette part. Vous pouvez toujours choisir les paiements vous-même.",
   "settingHintBiBatchMaxRequests": "Le plus grand nombre de chiffres qu'une page de rapport peut demander en une seule lecture. Une page qui en demande plus est scindée en plusieurs lectures ; un lot au-delà est refusé en entier.",
   "@settingHintBiBatchMaxRequests": {
     "description": "#2578 BI settings"
@@ -32816,10 +32840,13 @@
   "settingHintInstanceMoveRestMinutes": "Une entreprise qui déménage vers un autre serveur se repose ce temps avant sa dernière copie. Un envoi de fichier permis avant le repos peut encore finir pendant ce temps.",
   "settingHintInstanceNewBusinesses": "Si ce serveur accepte de nouvelles entreprises. L'exploitant du serveur le modifie sous Diagnostic.",
   "settingHintInstanceOldRecordsDays": "Quand une entreprise est partie sur un autre serveur, ses données restent ici, fermées. Après ces jours, son propriétaire est invité à dire si elles peuvent être supprimées. Sans un oui, elles restent.",
+  "settingHintKioskFormAnswerSeconds": "Temps pendant lequel la question attend une réponse. Ensuite le formulaire se ferme avec tout ce qui y a été choisi. Avec un lecteur d’écran, elle attend aussi longtemps que le formulaire est resté sans toucher.",
+  "settingHintKioskFormQuietSeconds": "Temps sans toucher après lequel un formulaire ouvert sur la tablette partagée demande s’il y a encore quelqu’un.",
   "settingHintKpiCapacityRangeDays": "Fixée par la plateforme : la période la plus longue qu’un indicateur de capacité peut couvrir. Elle borne la requête.",
   "@settingHintKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintKpiFewDays": "Quand plus de la moitié d'un mois est facturée ou encaissée sur ce nombre de jours, le mois en cours est affiché avec le montant du mois précédent, sans pourcentage.",
   "settingHintKpiFinanceRangeMonths": "Fixée par la plateforme : les mois au-delà du premier qu’un indicateur financier peut couvrir (23 signifie 24 mois en tout). Elle borne la requête.",
   "@settingHintKpiFinanceRangeMonths": {
     "description": "#2487 settings: Setting hint."
@@ -33107,6 +33134,7 @@
   "settingLabelBankImportMaxBytes": "Taille maximale d'un relevé bancaire",
   "settingLabelBankImportMaxLines": "Mouvements par relevé bancaire",
   "settingLabelBankMatchWindowDays": "Un paiement sans référence est comparé aux factures des derniers",
+  "settingLabelBankPayoutFeePercent": "Frais maximaux pour proposer un versement",
   "settingLabelBiBatchMaxRequests": "Chiffres par lecture de rapport",
   "@settingLabelBiBatchMaxRequests": {
     "description": "#2578 BI settings"
@@ -33235,10 +33263,13 @@
   "settingLabelInstanceMoveRestMinutes": "Minutes de repos d’une entreprise avant sa dernière copie",
   "settingLabelInstanceNewBusinesses": "Nouvelles entreprises sur ce serveur",
   "settingLabelInstanceOldRecordsDays": "Jours avant de demander au propriétaire ce que deviennent les anciennes données",
+  "settingLabelKioskFormAnswerSeconds": "Borne : se ferme après la question",
+  "settingLabelKioskFormQuietSeconds": "Borne : demande après",
   "settingLabelKpiCapacityRangeDays": "Période de l’indicateur de capacité",
   "@settingLabelKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelKpiFewDays": "Jours sur lesquels tombe la plus grande partie d'un mois",
   "settingLabelKpiFinanceRangeMonths": "Période de l’indicateur financier",
   "@settingLabelKpiFinanceRangeMonths": {
     "description": "#2487 settings: Setting label."

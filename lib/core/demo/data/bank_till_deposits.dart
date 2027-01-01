@@ -30,7 +30,13 @@ mixin DemoBankTillDeposits on DemoBankLineEnds, DemoBankLineReceipts, DemoBankSu
     final free = line.isMoneyIn && line.status == BankLineStatus.open && receiptsOf(line).isEmpty;
     final left = free ? leftOnLine(line) : 0;
     if (left <= 0 || line.supplierMoney.refunds.isNotEmpty || line.currency != tillCurrency() || !mayUnmatch()) {
-      return line.copyWith(tillMoney: BankTillMoney(deposits: line.tillMoney.deposits, cards: line.tillMoney.cards));
+      return line.copyWith(
+        tillMoney: BankTillMoney(
+          deposits: line.tillMoney.deposits,
+          cards: line.tillMoney.cards,
+          recorded: line.tillMoney.recorded,
+        ),
+      );
     }
     final open = [for (final d in tillCash()) if (_onItsWay(d) case final cents when cents > 0) (sent: d, left: cents)];
     final same = open.where((o) => o.left == left).length;
@@ -43,6 +49,7 @@ mixin DemoBankTillDeposits on DemoBankLineEnds, DemoBankLineReceipts, DemoBankSu
       supplierMoney: line.tillMoney.carries ? const BankSupplierMoney() : null,
       tillMoney: BankTillMoney(
         cards: line.tillMoney.cards,
+        recorded: line.tillMoney.recorded,
         deposits: line.tillMoney.deposits,
         candidates: [
           for (final o in open)

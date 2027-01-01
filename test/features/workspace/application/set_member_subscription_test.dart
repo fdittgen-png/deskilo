@@ -3,6 +3,7 @@
 // #1449 A4 — the same share writes nothing; no subscription with
 // pay-as-you-go is refused; 0 and 1-100 are written otherwise; a server
 // refusal propagates.
+import 'package:deskilo/core/backend/open_requests.dart';
 import 'package:deskilo/features/workspace/application/set_member_subscription.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/overage_policy.dart';
@@ -19,7 +20,7 @@ Member _member(
 class _Refusing extends FakeWorkspaceRepository {
   _Refusing() : super.withWorkspace();
   @override
-  Future<void> updateMemberSubscription(String memberId, int pct) async =>
+  Future<void> updateMemberSubscription(String memberId, int pct, {String? requestId}) async =>
       throw StateError('refused');
 }
 
@@ -62,7 +63,7 @@ void main() {
     'unchanged and refused choices write nothing; a permitted one is written',
     () async {
       final repo = FakeWorkspaceRepository.withWorkspace();
-      final command = MemberSubscriptions(repo);
+      final command = MemberSubscriptions(repo, OpenRequests());
       final before = repo.myMember.subscriptionPct;
       expect(
         await command.set(_member(repo, pct: before), before),
@@ -84,7 +85,7 @@ void main() {
   test('a server refusal propagates', () async {
     final repo = _Refusing();
     await expectLater(
-      MemberSubscriptions(repo).set(_member(repo), 30),
+      MemberSubscriptions(repo, OpenRequests()).set(_member(repo), 30),
       throwsStateError,
     );
   });

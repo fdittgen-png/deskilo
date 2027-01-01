@@ -153,6 +153,7 @@
   "user.money.bank.accounts": "Conti bancari",
   "user.money.bank.lines": "Assegnare i movimenti bancari",
   "user.money.bank.cards": "Vendite con carta della cassa",
+  "user.money.bank.payouts": "Accredito di un servizio di pagamento",
   "user.money.bank.own": "Denaro proprio versato o prelevato",
   "user.money.use.catalogue": "Catalogo di abbonamenti e carnet",
   "user.money.expense.categories": "Categorie di spesa",

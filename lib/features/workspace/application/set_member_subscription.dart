@@ -9,6 +9,8 @@
 // the server enforces the same pair (0 with pay-as-you-go) itself.
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/backend/open_requests.dart';
+import '../../../core/backend/open_requests_provider.dart';
 import '../domain/member.dart';
 import '../domain/overage_policy.dart';
 import '../domain/workspace_repository.dart';
@@ -53,15 +55,19 @@ int? customShare(String text) {
 }
 
 class MemberSubscriptions {
-  const MemberSubscriptions(this._workspaces);
+  const MemberSubscriptions(this._workspaces, this._requests);
   final WorkspaceRepository _workspaces;
+  final OpenRequests _requests;
 
   /// Sets [member]'s share to [pct] when the rule allows; a server refusal
-  /// propagates, so no success is reported.
-  Future<SubscriptionChange> set(Member member, int pct) async {
+  /// propagates, so no success is reported. Asked again because the answer
+  /// did not come, it is the same request; [requestId] is the one of a caller
+  /// that keeps its own.
+  Future<SubscriptionChange> set(Member member, int pct, {String? requestId}) async {
     final change = subscriptionChange(member, pct);
     if (change != SubscriptionChange.saved) return change;
-    await _workspaces.updateMemberSubscription(member.id, pct);
+    Future<void> write(String id) => _workspaces.updateMemberSubscription(member.id, pct, requestId: id);
+    await (requestId == null ? _requests.send(('share', member.id, pct), write) : write(requestId));
     return change;
   }
 }
@@ -69,4 +75,4 @@ class MemberSubscriptions {
 /// #1449 A4 — a member's subscription share, and whether it may be set.
 @riverpod
 MemberSubscriptions memberSubscriptions(Ref ref) =>
-    MemberSubscriptions(ref.watch(workspaceRepositoryProvider));
+    MemberSubscriptions(ref.watch(workspaceRepositoryProvider), ref.watch(openRequestsProvider));

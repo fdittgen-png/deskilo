@@ -14,6 +14,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import '../../parties/joined_records.dart';
+import 'demo_answered_requests.dart';
 import 'demo_feature_gate.dart';
 import 'demo_workspace_domain.dart';
 import 'fake_workspace_state.dart';
@@ -253,7 +254,7 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
     ...extraMyMemberships,
   ];
   @override
-  Future<void> updateMemberSubscription(String memberId, int pct) async {
+  Future<void> updateMemberSubscription(String memberId, int pct, {String? requestId}) async {
     if (pct < 0 || pct > 100) throw StateError('pct out of range');
     if (myMember.id == memberId) {
       myMember = myMember.copyWith(subscriptionPct: pct);
@@ -464,9 +465,16 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
     String workspaceId, {
     required String memberId,
     required bool makeAdmin,
+    required String requestId,
   }) async {
-    lastRoleChange = (workspaceId, memberId, makeAdmin);
+    final asked = (workspaceId, memberId, makeAdmin);
+    if (_roleChanges.answerTo(requestId, asked) != null) return;
+    lastRoleChange = asked;
+    _roleChanges.keep(requestId, asked, memberId);
   }
+
+  /// The role changes asked for, by the request of each.
+  final _roleChanges = DemoAnsweredRequests<String>();
 
   @override
   Future<NewMemberDefaults> fetchNewMemberDefaults(String workspaceId) async =>

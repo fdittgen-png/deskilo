@@ -153,6 +153,7 @@
   "user.money.bank.accounts": "Cuentas bancarias",
   "user.money.bank.lines": "Asignar los movimientos bancarios",
   "user.money.bank.cards": "Ventas con tarjeta de la caja",
+  "user.money.bank.payouts": "Abono de un servicio de pago",
   "user.money.bank.own": "Dinero propio aportado o retirado",
   "user.money.use.catalogue": "Catálogo de abonos y bonos",
   "user.money.expense.categories": "Categorías de gastos",

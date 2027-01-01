@@ -107,5 +107,9 @@
   "kioskStillThereBody": "Dieses Formular schließt sich in {seconds, plural, one{{seconds} Sekunde} other{{seconds} Sekunden}}. Was darin gewählt wurde, ist dann weg.",
   "kioskStillThereYes": "Ich bin noch da",
   "kioskStillThereMore": "Ich brauche mehr Zeit",
-  "spaceActTimeMoved": "Die gewählte Zeit ist vorbei. Das ist die nächste mögliche."
+  "spaceActTimeMoved": "Die gewählte Zeit ist vorbei. Das ist die nächste mögliche.",
+  "settingLabelKioskFormQuietSeconds": "Kiosk: fragt nach",
+  "settingHintKioskFormQuietSeconds": "Zeit ohne Berührung, nach der ein offenes Formular am gemeinsamen Tablet fragt, ob noch jemand da ist.",
+  "settingLabelKioskFormAnswerSeconds": "Kiosk: schließt nach der Frage",
+  "settingHintKioskFormAnswerSeconds": "Zeit, die die Frage auf eine Antwort wartet. Danach schließt sich das Formular mit allem, was darin gewählt wurde. Mit einem Screenreader wartet sie so lange, wie das Formular ruhig war."
 }

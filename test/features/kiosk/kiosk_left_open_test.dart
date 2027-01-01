@@ -5,6 +5,8 @@
 import 'dart:async';
 import 'dart:ui' show Tristate;
 
+import 'package:deskilo/core/settings/active_settings.dart';
+import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/kiosk/domain/form_patience.dart';
@@ -42,6 +44,23 @@ final _en = AppLocalizationsEn();
 final _question = find.byType(StillThere);
 final _badge = find.byKey(const ValueKey('kiosk-badge-field'));
 final _reserve = find.byKey(const ValueKey('kiosk-reserve'));
+
+/// The two times of the shared tablet as the business set them.
+SettingsSet _patience({required int quiet, required int answer}) {
+  final values = {'kiosk.form_quiet_seconds': quiet, 'kiosk.form_answer_seconds': answer};
+  return SettingsSet({
+    for (final key in values.keys)
+      key: SettingDefinition(
+        key: key,
+        type: SettingType.duration,
+        defaultValue: 1,
+        unit: 'seconds',
+        group: 'booking',
+        scopes: {SettingScope.workspace},
+        editPermission: 'workspaceSettings',
+      ),
+  }, values);
+}
 
 DateTime _at(int hour, [int minute = 0]) =>
     WorkspaceTime.at(kTestNow.year, kTestNow.month, kTestNow.day, hour, minute);
@@ -145,6 +164,29 @@ void main() {
       await _open(tester);
       expect(tester.widget<EditableText>(find.descendant(of: _badge, matching: find.byType(EditableText))).controller.text, '');
       expect(tester.widget<ChoiceChip>(_reserve).selected, isFalse);
+    });
+
+    testWidgets('it waits as long as the business set', (tester) async {
+      await pumpKiosk(tester, clock: _Clock(_at(10)), extra: [
+        activeSettingsProvider.overrideWithValue(_patience(quiet: 120, answer: 30)),
+      ]);
+      await _open(tester);
+      await _wait(tester, const Duration(seconds: 119));
+      expect(_question, findsNothing);
+      await _wait(tester, const Duration(seconds: 2));
+      expect(find.text(_en.kioskStillThereBody(30)), findsOneWidget);
+      await _leave(tester, 29);
+      expect(_question, findsOneWidget);
+      await _leave(tester, 1);
+      await _wait(tester, Duration.zero);
+      expect(_badge, findsNothing);
+    });
+
+    test('each time has its default while the settings are not read and on a server that does not know them', () {
+      for (final settings in [null, SettingsSet.defaults(const [])]) {
+        final patience = FormPatience.of(settings);
+        expect((patience.quiet, patience.answer), (const Duration(seconds: 60), const Duration(seconds: 15)));
+      }
     });
 
     testWidgets('a touch and a key start the count again', (tester) async {

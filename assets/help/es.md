@@ -3535,12 +3535,13 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 13. Un cobro que un cliente ya declaró y usted aceptó: toque el movimiento. En **Pagos declarados por el cliente** aparece primero el pago del mismo importe, con el día en que dice haber pagado y cuántas facturas saldó; si es el único, ya está elegido. Toque **Confirmar**.
 14. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque el botón que indica el importe. Una rectificativa reembolsada en varias partes aparece una vez por cada parte: cada movimiento reembolsa una parte, y DesKilo muestra lo que queda por reembolsar.
 15. Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. **¿Una transferencia entre sus propias cuentas?** propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque **Emparejarlos**, o **Decidir de otro modo** para pasar a las demás opciones.
-16. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones.
+16. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones. Cuando el texto del movimiento nombra una factura abierta, esa factura aparece primero; la devolución está entonces en **No es una factura**, **Un pago devuelto**.
 17. Dinero recibido que un proveedor le devuelve: toque el movimiento. **¿Le devuelve dinero un proveedor?** muestra lo que sus proveedores aún deben por sus abonos, primero las de quien paga, cada una con su importe: *Reembolso de Fibre Nord, abono GS-7*. Toque la que se devuelve y el movimiento queda conciliado, o **Decidir de otro modo** para pasar a las demás opciones. En una ventana ancha, los mismos abonos aparecen junto al movimiento, encima de las facturas.
 18. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
 19. Dinero salido por una factura que es correcta y está pagada: regístrela desde el movimiento con **Registrar la factura del proveedor**, o abra el movimiento desde el que se registró, y toque **La factura es correcta y está pagada · 793,43 €**. La factura queda aprobada y el movimiento conciliado con ella. El botón aparece cuando usted puede aprobar esa factura y la factura tiene su fecha, la moneda del movimiento y exactamente el importe que queda de él. Si no, DesKilo dice por qué, por ejemplo *La factura es 10,00 € más alta.* o *A la espera de: Marc, para aprobar la factura*. Si alguien modifica la factura entretanto, no se aprueba nada y usted ve la factura como está ahora.
 20. Efectivo de una caja que alguien llevó al banco: toque el movimiento. **¿Efectivo de una caja?** muestra los cierres de las cajas cuyo efectivo aún no ha llegado, cada uno con su caja, su día y su importe. El que encaja lleva **Sugerencia: el importe y el día coinciden**; tóquelo, o toque otro. Si ninguno destaca, toque **No es una factura** y **Ha llegado efectivo de una caja** para verlos todos. Un movimiento puede traer el efectivo de varios cierres, y un cierre puede llegar en varios movimientos. Lo que queda del movimiento solo se puede registrar con **Registrar el resto como ingreso**. Toque de nuevo el movimiento y **Deshacer la conciliación con la caja** para anularlo.
 21. Lo que el banco pagó por las ventas con tarjeta de la caja: toque el movimiento, elija los días que paga y toque **Marcar estos días como pagados**. Todo el camino, con la comisión del banco y un resto por llegar, está en [Ventas con tarjeta de la caja](help:user.money.bank.cards).
+22. Lo que un servicio de pago como PayPal abonó por pagos que registró usted mismo: toque el movimiento, compruebe los pagos que contiene, indique que la parte que falta es la comisión y toque **Asignar estos pagos**. Todo el camino está en [Abono de un servicio de pago](help:user.money.bank.payouts).
 
 Una comisión bancaria, con la categoría ya elegida:
 
@@ -3612,6 +3613,31 @@ El banco de su terminal paga las ventas con tarjeta unos días después, a menud
 - **¿Registró antes un pago así como «Intereses u otro ingreso»?** Entonces la venta cuenta dos veces. Deshaga primero ese registro: toque el movimiento y después el símbolo de deshacer junto al registro. Luego elija aquí los días.
 - Cuando el banco no ha pagado un día al cabo de diez días, **¿Cuadra el periodo?** lo indica. En los ajustes del espacio se puede cambiar ese número de días y hasta cuándo atrás se ofrecen.
 - Hace falta el permiso **Emitir facturas y conciliar pagos**. Si dos personas asignan el mismo movimiento a la vez, solo se paga una vez.
+
+### Abono de un servicio de pago
+
+**Público:** Administrador/a · Propietario
+
+Sus clientes pagan con PayPal, con tarjeta o con otro servicio, y usted registra cada pago en su día. Días después el servicio abona varios juntos, menos su comisión. Los pagos ya cuentan, y aquí solo indica cuáles contiene este abono. Así nada cuenta dos veces como ingreso, y la comisión es un gasto.
+
+**Pasos**
+
+1. Registre cada pago el día en que pagó el cliente, con su forma de pago, por ejemplo **PayPal**: vea [Conciliar un pago recibido](help:user.invoicing.payments).
+2. Abra [Extractos bancarios](app:/money/bank) y toque el abono. Si una sola elección de pagos coincide con su importe menos una pequeña comisión, **Abono de pagos ya registrados** se abre solo con esos pagos elegidos. Si no, toque **No es una factura** y después **Abono de pagos ya registrados**. En una ventana ancha, los pagos que coinciden están junto al movimiento.
+3. Marque los pagos que contiene este abono. Debajo figuran lo que ha elegido y lo que llegó.
+4. Si llegó menos, marque **El servicio de pago se quedó 2,57 € como comisión: registrarla como gasto**.
+5. Toque **Asignar estos pagos**.
+
+**Conviene saber**
+
+- Un ejemplo: se pagaron 78,20 € y 60,00 € con PayPal, y PayPal abona 135,63 €. Elija los dos pagos y la comisión de 2,57 €. Las facturas siguen pagadas, sus ingresos siguen como estaban y la comisión figura en **Comisiones bancarias**.
+- **La factura del servicio ya está registrada.** Cuando una factura pagada de comisiones bancarias puede contener esta comisión, DesKilo pregunta qué es cierto: registrarla ahora, o **Ya está registrada** con la factura. Indicada en la factura, la comisión no se registra una segunda vez.
+- Si llegó más que los pagos elegidos, elija otro. DesKilo nunca registra la diferencia por su cuenta.
+- Se proponen pagos hasta una comisión del 10 por ciento. **Comisión máxima para proponer un abono**, en los ajustes del espacio, lo cambia. Siempre puede elegir los pagos usted mismo.
+- El efectivo no está en la lista, ni un pago que ya trajo otro movimiento. Para un servicio conectado a DesKilo use **Ha llegado una liquidación de un proveedor**: su informe nombra los pagos.
+- **Para retirarlo**, toque de nuevo el movimiento, indique un motivo y toque **Retirar**. El movimiento vuelve a estar abierto y se quita la comisión registrada con él; los pagos y una factura se quedan. No es posible dentro de un periodo cerrado de la contabilidad.
+- **¿Registró antes un abono así como «Intereses u otro ingreso»?** Entonces cuenta dos veces. Deshaga primero ese registro: toque el movimiento y después el símbolo de deshacer junto al registro. Luego elija aquí los pagos.
+- Hace falta el permiso **Emitir facturas y conciliar pagos**.
 
 ### Dinero propio aportado o retirado
 
@@ -7664,7 +7690,7 @@ Usted quiere una tableta junto a la puerta donde la gente registre su llegada co
 - En modo quiosco la tableta solo muestra el plano. Para salir hay que reiniciar la tableta. Para que la cuenta vuelva a ser un miembro normal, use **Dispositivo quiosco** en **Ajustes** del dispositivo o **Revertir quiosco a miembro** en **Miembros y planes**.
 - La hoja que se abre nombra la regla que sigue. En un día de cierre, el quiosco dice de entrada **El espacio está cerrado hoy**.
 - La credencial es la confirmación: identifica al miembro, ejecuta la acción y la pantalla se despeja para la siguiente persona. Un asiento ocupado por otra persona muestra quién lo ocupa y le remite a la app.
-- Nadie encuentra lo que eligió la persona anterior. Tras un minuto sin tocarla, la hoja abierta pregunta **¿Sigue ahí?** y se cierra 15 segundos después; **Necesito más tiempo** la mantiene abierta más rato. La reserva empieza a la hora que es, por mucho que la hoja lleve abierta, y tras una credencial no reconocida todo lo elegido sigue ahí.
+- Nadie encuentra lo que eligió la persona anterior. Tras un minuto sin tocarla, la hoja abierta pregunta **¿Sigue ahí?** y se cierra 15 segundos después (ambos tiempos se ajustan en el paso [Quiosco y tarjetas](app:/setup/step/kiosk) de la configuración); **Necesito más tiempo** la mantiene abierta más rato. La reserva empieza a la hora que es, por mucho que la hoja lleve abierta, y tras una credencial no reconocida todo lo elegido sigue ahí.
 - Donde la empresa decide sobre los espacios enteros, una planta reservada en la tableta espera esa decisión, como en la app. La tableta muestra entonces **Reservado. La empresa aún debe decidirlo.**
 - Las credenciales tienen sus propias funciones, **Credenciales RFID / NFC** y las credenciales QR, ambas bajo **Modo quiosco**.
 - Aquí no se puede mostrar una tableta de pared: el quiosco solo se inicia en un dispositivo marcado como tal.

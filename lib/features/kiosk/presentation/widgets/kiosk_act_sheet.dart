@@ -8,6 +8,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/nfc/nfc_uid_reader.dart';
 import '../../../../core/scan/badge_capture.dart';
 import '../../../../core/scan/qr_scan_widget.dart';
+import '../../../../core/settings/active_settings.dart';
 import '../../../../core/settings/booking_windows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -20,6 +21,7 @@ import '../../../reservations/domain/booking_gate.dart';
 import '../../../reservations/domain/space_act.dart';
 import '../../../reservations/presentation/widgets/space_act_form.dart';
 import '../../../workspace/domain/booking_granularity.dart';
+import '../../domain/form_patience.dart';
 import '../../domain/kiosk_act.dart';
 import 'left_alone.dart';
 
@@ -190,6 +192,7 @@ class _KioskActSheetState extends ConsumerState<_KioskActSheet> {
 
   @override
   Widget build(BuildContext context) => LeftAlone(
+    patience: FormPatience.of(ref.watch(activeSettingsProvider)),
     paused: _acting,
     onLeft: _close,
     child: SingleChildScrollView(

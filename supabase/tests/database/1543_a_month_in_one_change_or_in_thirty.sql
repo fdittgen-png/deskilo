@@ -183,7 +183,7 @@ select is(pg_temp.runs(1, '2019-03-05T10:00'), 'through', 'a day long before the
 do $do$
 declare p record; v text;
 begin
-  for p in select f.proname as name, pg_get_function_identity_arguments(f.oid) as args from pg_proc f where f.pronamespace = 'public'::regnamespace and f.prorettype = 'jsonb'::regtype and f.pronargs - f.pronargdefaults = 3 and f.proname like 'kpi\_%' order by 1 loop
+  for p in select f.proname as name, pg_get_function_identity_arguments(f.oid) as args from pg_proc f where f.pronamespace = 'public'::regnamespace and f.prorettype = 'jsonb'::regtype and f.pronargs - f.pronargdefaults = 3 and f.proname like 'kpi\_%' and has_function_privilege('authenticated', f.oid, 'execute') order by 1 loop
     if p.args = 'p_workspace_id uuid, p_from text, p_to text' then
       v := pg_temp.as_(1, format('select public.%I(%L, ''2019-01'', ''2019-03'')::text', p.name, pg_temp.u(101))); insert into early values (p.name, v);
     end if;

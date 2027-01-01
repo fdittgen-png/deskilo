@@ -83,6 +83,7 @@ class DemoFinanceKpiRepository implements FinanceKpiRepository {
       }
     }
 
+    final sameDays = _sameDays(workspaceId, fromMonth, toMonth, byId);
     final partial = toMonth.compareTo(_month(WorkspaceTime.wall(now))) >= 0;
     return FinanceSummaryKpi(
       fromMonth: fromMonth,
@@ -91,6 +92,7 @@ class DemoFinanceKpiRepository implements FinanceKpiRepository {
       invoicedMinor: invoiced,
       creditNotesMinor: creditNotes,
       collectedMinor: collected, till: money.till()?.kpi(fromMonth, toMonth),
+      sameDays: sameDays,
       invoices: invoices,
       matches: matches,
       quality: {
@@ -99,6 +101,55 @@ class DemoFinanceKpiRepository implements FinanceKpiRepository {
       },
       reasons: [if (mixed) 'currency_mix', if (partial) 'period_not_over'],
       computedAt: now,
+    );
+  }
+
+  /// Months that are over, until the day and hour that is now, by the rule of `kpi_same_days`: one such period or one
+  /// year earlier, and null for any other. The sums of the strongest days hold as many as the setting says.
+  FinanceSameDaysKpi? _sameDays(String workspaceId, String fromMonth, String toMonth, Map<String, Invoice> byId) {
+    final wall = WorkspaceTime.wall(now);
+    int monthsOf(String month) => int.parse(month.substring(0, 4)) * 12 + int.parse(month.substring(5)) - 1;
+    final (first, last, present) = (monthsOf(fromMonth), monthsOf(toMonth), wall.year * 12 + wall.month - 1);
+    if (last >= present) return null;
+    final months = last - first + 1;
+    final back = months * ((present - last) / months).ceil();
+    if (back != months && back != 12) return null;
+    final lastDay = DateTime(wall.year, wall.month - back + 1, 0).day;
+    final day = wall.day < lastDay ? wall.day : lastDay;
+    final until = DateTime(wall.year, wall.month - back, day, wall.hour, wall.minute);
+    final invoiced = [
+      for (final (invoice: i, month: _) in invoicedIn(
+        money.invoices.where((i) => i.workspaceId == workspaceId),
+        from: fromMonth,
+        to: toMonth,
+      ))
+        (minor: i.totalCents, on: WorkspaceTime.wall(i.issuedAt)),
+    ];
+    final collected = [
+      for (final m in money.invoiceMatchesStore.values)
+        if (m.paymentLedgerId != null && byId[m.invoiceId]?.workspaceId == workspaceId)
+          if (WorkspaceTime.wall(m.matchedAt) case final on
+              when _month(on).compareTo(fromMonth) >= 0 && _month(on).compareTo(toMonth) <= 0)
+            (minor: m.paidCents, on: on),
+    ];
+    int soFar(Iterable<({int minor, DateTime on})> of) =>
+        of.where((x) => x.on.isBefore(until)).fold(0, (sum, x) => sum + x.minor);
+    int fewDays(Iterable<({int minor, DateTime on})> of) {
+      final byDay = <DateTime, int>{};
+      for (final x in of) {
+        byDay.update(DateTime(x.on.year, x.on.month, x.on.day), (sum) => sum + x.minor, ifAbsent: () => x.minor);
+      }
+      final strongest = byDay.values.toList()..sort((a, b) => b.compareTo(a));
+      return strongest.take(SettingDefaults.kpiFewDays).fold(0, (sum, v) => sum + v);
+    }
+
+    final issued = invoiced.where((x) => x.minor > 0);
+    return (
+      invoicedMinor: soFar(issued),
+      creditNotesMinor: -soFar(invoiced.where((x) => x.minor < 0)),
+      collectedMinor: soFar(collected),
+      fewDaysInvoicedMinor: fewDays(issued),
+      fewDaysCollectedMinor: fewDays(collected),
     );
   }
 }

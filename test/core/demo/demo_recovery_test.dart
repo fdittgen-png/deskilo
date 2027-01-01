@@ -75,9 +75,9 @@ void main() {
     expect(due, greaterThan(0));
     expect(invoiceBalanceOf(invoice, match, all: money.invoices).remainingCents, due);
     money.dunningHolds[id] = 'Dispute';
-    await expectLater(money.invoiceCommands.remindInvoice(id), throwsStateError);
+    await expectLater(money.invoiceCommands.remindInvoice(id, requestId: 'remind-1'), throwsStateError);
     money.dunningHolds.remove(id);
-    await money.invoiceCommands.remindInvoice(id);
+    await money.invoiceCommands.remindInvoice(id, requestId: 'remind-2');
     final payment = money.ledger.singleWhere((e) => e.id == match.paymentLedgerId);
     money.ledger.add(payment.copyWith(id: 'last-transfer', amountCents: due));
     await money.invoiceCommands.matchInvoice(
@@ -86,7 +86,7 @@ void main() {
       resolution: MatchResolution.exact,
     );
     expect(money.invoiceMatchesStore[id]!.paidCents, invoice.totalCents);
-    await expectLater(money.invoiceCommands.remindInvoice(id), throwsStateError);
+    await expectLater(money.invoiceCommands.remindInvoice(id, requestId: 'remind-3'), throwsStateError);
     final history = await money.invoiceQueries.fetchReminderEvidence(id);
     expect(history.single.collectibleCents, due);
   });

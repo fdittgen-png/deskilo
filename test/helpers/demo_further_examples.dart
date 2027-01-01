@@ -61,7 +61,7 @@ _Said _recordOf(DemoRecovery example) {
     (demoFirstSpaceId, '/events', _) => [
       '$named (€100.80) could not be checked at Mollie',
     ],
-    (demoFirstSpaceId, '/money/accounting', _) => ['Bank lines to match', '22'],
+    (demoFirstSpaceId, '/money/accounting', _) => ['Bank lines to match', '23'],
     (demoFirstSpaceId, '/money/purchases/approvals', _) => [
       named,
       'Telecom service',

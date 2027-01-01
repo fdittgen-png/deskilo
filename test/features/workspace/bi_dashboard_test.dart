@@ -138,7 +138,7 @@ void main() {
     final chip = _key('bi-delta-previous');
     expect(chip, findsOneWidget);
     expect(
-      find.descendant(of: chip, matching: find.textContaining(RegExp(r'^At this pace .+ vs previous period$'))),
+      find.descendant(of: chip, matching: find.text('+5.0 pp vs previous period')),
       findsOneWidget,
     );
     expect(find.textContaining('≈'), findsNothing);

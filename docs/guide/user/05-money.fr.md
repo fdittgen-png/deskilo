@@ -993,12 +993,13 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 13. Un encaissement déjà déclaré par un client, et que vous avez accepté : touchez le mouvement. Sous **Paiements déclarés par le client**, le paiement du même montant apparaît en premier, avec le jour où il dit avoir payé et le nombre de factures qu'il a réglées ; il est déjà choisi s'il est le seul. Touchez **Confirmer**.
 14. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez le bouton qui nomme le montant. Un avoir remboursé en plusieurs parts figure une fois pour chaque part : chaque mouvement rembourse une part, et DesKilo montre ce qui reste à rembourser.
 15. Un virement entre vos propres comptes : touchez le mouvement qui a quitté un compte. **Un virement entre vos propres comptes ?** propose les mouvements de vos autres comptes du même montant dans les jours de la fenêtre de rapprochement, les virements de la banque d'abord, le premier choisi. Touchez **Les apparier**, ou **Décider autrement** pour passer aux autres choix.
-16. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix.
+16. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix. Quand le libellé du mouvement nomme une facture ouverte, cette facture vient d'abord ; le retour se trouve alors sous **Pas une facture**, **Un paiement revenu**.
 17. Argent reçu qu'un fournisseur vous rembourse : touchez le mouvement. **Un fournisseur vous rembourse ?** liste ce que vos fournisseurs doivent encore à la suite de leurs avoirs, ceux du payeur d'abord, chacun avec son montant : *Remboursement de Fibre Nord, avoir GS-7*. Touchez celui qui est remboursé et le mouvement est rapproché, ou **Décider autrement** pour passer aux autres choix. Dans une fenêtre large, les mêmes avoirs figurent à côté du mouvement, au-dessus des factures.
 18. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](app:/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
 19. Argent sorti pour une facture juste et payée : enregistrez-la depuis le mouvement avec **Saisir la facture du fournisseur**, ou ouvrez le mouvement depuis lequel elle a été saisie, puis touchez **La facture est juste et payée · 793,43 €**. La facture est approuvée et le mouvement en est rapproché. Le bouton est là quand vous pouvez approuver cette facture et que la facture a sa date, la devise du mouvement et exactement le montant qui en reste. Sinon, DesKilo dit pourquoi, par exemple *La facture est plus élevée de 10,00 €.* ou *En attente de : Marc, pour approuver la facture*. Si quelqu'un modifie la facture entre-temps, rien n'est approuvé et vous voyez la facture telle qu'elle est maintenant.
 20. Des espèces d'une caisse que quelqu'un a déposées à la banque : touchez le mouvement. **Des espèces d'une caisse ?** liste les clôtures des caisses dont les espèces ne sont pas encore arrivées, chacune avec sa caisse, son jour et son montant. Celle qui convient porte **Suggestion : le montant et le jour correspondent** ; touchez-la, ou une autre. Si aucune ne se détache, touchez **Pas une facture** et **Des espèces d'une caisse sont arrivées** pour les voir toutes. Un mouvement peut apporter les espèces de plusieurs clôtures, et une clôture peut arriver en plusieurs mouvements. Ce qui reste du mouvement ne peut être enregistré qu'avec **Enregistrer le reste en produit**. Touchez de nouveau le mouvement, puis **Annuler le rapprochement avec la caisse** pour revenir en arrière.
 21. Ce que la banque a versé pour les ventes par carte de la caisse : touchez le mouvement, choisissez les jours qu'il paie et touchez **Marquer ces jours comme payés**. Tout le chemin, avec les frais de la banque et un reste à venir, est décrit sous [Ventes par carte de la caisse](help:user.money.bank.cards).
+22. Ce qu'un service de paiement comme PayPal a versé pour des paiements que vous avez enregistrés vous-même : touchez le mouvement, vérifiez les paiements qu'il contient, dites que la partie manquante correspond aux frais et touchez **Affecter ces paiements**. Tout le chemin est décrit sous [Versement d'un service de paiement](help:user.money.bank.payouts).
 
 Des frais bancaires, la catégorie est déjà choisie :
 
@@ -1071,6 +1072,32 @@ La banque de votre terminal verse les ventes par carte quelques jours plus tard,
 - **Avez-vous déjà comptabilisé un tel versement en « Intérêts ou autre produit » ?** Alors la vente compte deux fois. Annulez d'abord cette écriture : touchez le mouvement, puis le symbole d'annulation à côté de l'écriture. Choisissez ensuite les jours ici.
 - Quand la banque n'a pas payé un jour au bout de dix jours, **La période est-elle juste ?** le signale. Les paramètres de l'espace permettent de changer ce nombre de jours, et jusqu'où remontent les jours proposés.
 - Il faut le droit **Émettre les factures et rapprocher les paiements**. Si deux personnes affectent le même mouvement en même temps, il n'est payé qu'une fois.
+
+<!-- anchor: user.money.bank.payouts -->
+### Versement d'un service de paiement
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vos clients paient par PayPal, par carte ou avec un autre service, et vous enregistrez chaque paiement à son jour. Quelques jours plus tard, le service en verse plusieurs ensemble, moins ses frais. Les paiements comptent déjà, et ici vous dites seulement lesquels ce versement contient. Ainsi rien ne compte deux fois comme produit, et les frais sont une charge.
+
+**Étapes**
+
+1. Enregistrez chaque paiement le jour où le client a payé, avec son moyen de paiement, par exemple **PayPal** : voir [Rapprocher un paiement reçu](help:user.invoicing.payments).
+2. Ouvrez [Relevés bancaires](app:/money/bank) et touchez le versement. Si un seul choix de paiements correspond à son montant moins de petits frais, **Versement de paiements déjà enregistrés** s'ouvre de lui-même avec ces paiements choisis. Sinon, touchez **Pas une facture**, puis **Versement de paiements déjà enregistrés**. Dans une fenêtre large, les paiements qui conviennent se trouvent à côté du mouvement.
+3. Cochez les paiements que ce versement contient. En dessous figurent ce que vous avez choisi et ce qui est arrivé.
+4. S'il est arrivé moins, cochez **Le service de paiement a retenu 2,57 € de frais : les comptabiliser en dépense**.
+5. Touchez **Affecter ces paiements**.
+
+**Bon à savoir**
+
+- Un exemple : 78,20 € et 60,00 € ont été payés par PayPal, et PayPal verse 135,63 €. Choisissez les deux paiements et les frais de 2,57 €. Les factures restent payées, vos produits restent tels quels, et les frais figurent sous **Frais bancaires**.
+- **La facture du service est déjà enregistrée.** Quand une facture de frais bancaires payée peut contenir ces frais, DesKilo demande ce qui est vrai : les comptabiliser maintenant, ou **Ils sont déjà enregistrés** avec la facture. Désignés dans la facture, les frais ne sont pas comptabilisés une deuxième fois.
+- S'il est arrivé plus que les paiements choisis, choisissez-en un autre. DesKilo ne comptabilise jamais la différence de lui-même.
+- Des paiements sont proposés jusqu'à 10 pour cent de frais. **Frais maximaux pour proposer un versement**, dans les paramètres de l'espace, change cette limite. Vous pouvez toujours choisir les paiements vous-même.
+- Les espèces ne figurent pas dans la liste, ni un paiement qu'un autre mouvement a déjà apporté. Pour un service connecté à DesKilo, utilisez **Un versement d'un prestataire est arrivé** : son rapport nomme les paiements.
+- **Pour annuler**, touchez de nouveau le mouvement, indiquez une raison et touchez **Annuler cette affectation**. Le mouvement est de nouveau ouvert et les frais comptabilisés avec lui sont retirés ; les paiements et une facture restent. Ce n'est pas possible dans une période close de la comptabilité.
+- **Avez-vous déjà comptabilisé un tel versement en « Intérêts ou autre produit » ?** Alors il compte deux fois. Annulez d'abord cette écriture : touchez le mouvement, puis le symbole d'annulation à côté de l'écriture. Choisissez ensuite les paiements ici.
+- Il faut le droit **Émettre les factures et rapprocher les paiements**.
 
 <!-- anchor: user.money.bank.own -->
 ### Apport ou prélèvement personnel

@@ -39,6 +39,7 @@
   "exportSheetNamePurchaseLines": "Líneas de compra",
   "exportSheetNamePurchaseSupplierCredits": "Adeudado por proveedores",
   "exportSheetNameCounterGoodsShort": "Mercancía por contar",
+  "exportSheetNameBankLineRecordedParts": "Pagos registrados en abonos",
   "exportSheetNameTillCardMatches": "Cobros con tarjeta en el banco",
   "exportSheetNameTillDepositMatches": "Dinero de la caja en el banco",
   "exportSheetNameSmallBusinessTillTold": "Límites superados por la caja",

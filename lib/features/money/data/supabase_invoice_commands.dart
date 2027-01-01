@@ -88,20 +88,10 @@ class SupabaseInvoiceCommands implements InvoiceCommands {
   }
 
   @override
-  Future<void> voidInvoice(String invoiceId) async {
-    await _client
-        .rpc<dynamic>(
-          'request_invoice_void',
-          params: {'p_invoice_id': invoiceId},
-        )
-        .then(applyOrPendingVoid);
-  }
-
-  @override
-  Future<void> remindInvoice(String invoiceId) async {
+  Future<void> remindInvoice(String invoiceId, {required String requestId}) async {
     await _client.rpc<void>(
       'record_invoice_reminder',
-      params: {'p_invoice_id': invoiceId},
+      params: {'p_invoice_id': invoiceId, 'p_request_id': requestId},
     );
   }
 

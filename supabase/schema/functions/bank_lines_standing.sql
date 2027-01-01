@@ -39,6 +39,9 @@ AS $function$
     select c.line_id, 'deposit', c.amount_cents, false
       from public.till_card_matches c join moved m on m.id = c.line_id
     union all
+    select r.line_id, 'deposit', r.amount_cents, false
+      from public.bank_line_recorded_parts r join moved m on m.id = r.line_id
+    union all
     -- the entries that stand: an income of money in, a cost of money out and own money take their amount, a fee gives it
     select e.line_id, 'entry', case when e.direction = 'own' or (e.direction = 'income') = (m.amount_cents > 0) then e.amount_cents else -e.amount_cents end, false
       from public.bank_line_entries e join moved m on m.id = e.line_id

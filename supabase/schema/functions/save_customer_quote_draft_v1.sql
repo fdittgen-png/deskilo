@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.save_customer_quote_draft_v1(p_workspace_id uuid, p_quote_id uuid, p_expected_version integer, p_subject uuid, p_issued_on date, p_valid_until date, p_buyer_reference text, p_purchase_order text, p_notes text, p_lines jsonb, p_header jsonb DEFAULT NULL::jsonb)
+CREATE OR REPLACE FUNCTION public.save_customer_quote_draft_v1(p_workspace_id uuid, p_quote_id uuid, p_expected_version integer, p_subject uuid, p_issued_on date, p_valid_until date, p_buyer_reference text, p_purchase_order text, p_notes text, p_lines jsonb, p_header jsonb DEFAULT NULL::jsonb, p_request_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -18,8 +18,15 @@ declare
   v_default integer;
   v_max integer;
   v_chk text[];
+  v_answer jsonb;
 begin
   v_actor := public.customer_quote_actor(p_workspace_id);
+  -- a new quote sent again under its id is the quote of the first time; a saved one has its version
+  if p_request_id is not null and p_quote_id is null then
+    v_answer := public.command_request_begin(p_workspace_id, p_request_id, 'customer_quote_draft',
+      md5(jsonb_build_array(auth.uid(), p_subject, p_issued_on, p_valid_until, p_buyer_reference, p_purchase_order, p_notes, p_lines, p_header)::text));
+    if v_answer is not null then return v_answer; end if;
+  end if;
   perform public.standalone_invoice_subject(p_workspace_id, p_subject);
   v_lines := public.customer_quote_lines_clean(p_lines);
   v_header := public.document_vat_id_clean(p_workspace_id, p_subject, public.customer_quote_header_clean(p_workspace_id, p_header));
@@ -107,7 +114,11 @@ begin
       draft_version = draft_version + 1
      where id = v_rev.id returning * into v_rev;
   end if;
-  return jsonb_build_object('quote_id', v_q.id, 'revision', v_rev.revision, 'version', v_rev.draft_version,
-                            'missing', to_jsonb(public.document_lines_missing(p_workspace_id, v_rev.lines)));
+  v_answer := jsonb_build_object('quote_id', v_q.id, 'revision', v_rev.revision, 'version', v_rev.draft_version,
+                                 'missing', to_jsonb(public.document_lines_missing(p_workspace_id, v_rev.lines)));
+  if p_request_id is not null and p_quote_id is null then
+    perform public.command_request_end(p_workspace_id, p_request_id, v_answer);
+  end if;
+  return v_answer;
 end
 $function$

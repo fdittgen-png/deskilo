@@ -11,6 +11,7 @@ import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_split_proposal.dart';
 import 'bank_invoice_list.dart';
+import 'bank_recorded_payments_page.dart' show bankProposedPayments;
 import 'bank_split_review.dart' show bankDeclaredChoice;
 import 'bank_spread_parts.dart' show bankSetNames;
 import 'bank_supplier_refund_dialog.dart';
@@ -27,7 +28,7 @@ class BankCandidatesPane extends StatelessWidget {
   final List<OpenInvoice> open;
 
   /// Opens the review with what was pressed, or with [ends] the ends that are no invoice; null while a decision is sent.
-  final void Function({String? proposed, SupplierRefund? credit, TillDeposit? deposit, bool ends, bool cards})? onDecide;
+  final void Function({String? proposed, SupplierRefund? credit, TillDeposit? deposit, bool ends, bool cards, bool recorded})? onDecide;
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +65,16 @@ class BankCandidatesPane extends StatelessWidget {
             subtitle: Text(l10n.bankTillCardsFits),
             trailing: Text(money(item.line.leftBesideTillCents)),
             onTap: decide == null ? null : () => decide(cards: true),
+          ),
+        // The payments recorded by hand that a payment service pays out with it; any other choice waits among the ends.
+        if (bankProposedPayments(item) case final payments when payments.isNotEmpty)
+          ListTile(
+            key: const ValueKey('bank-recorded-suggested'),
+            leading: const Icon(Icons.payments_outlined),
+            title: Text(l10n.bankServicePayoutTitle),
+            subtitle: Text(l10n.bankServicePayoutLine(payments.length)),
+            trailing: Text(money(item.line.amountCents)),
+            onTap: decide == null ? null : () => decide(recorded: true),
           ),
         // Money in that pays no invoice: a customer's payment, a payout, set aside.
         if (item.line.status == BankLineStatus.open)

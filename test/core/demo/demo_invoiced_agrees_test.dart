@@ -26,6 +26,7 @@ import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/register_period.dart';
 import 'package:deskilo/features/money/presentation/invoicing/receivables_adapter.dart';
 import 'package:deskilo/features/workspace/domain/bi_result.dart';
+import 'package:deskilo/features/workspace/domain/kpi_contract.dart' show FinanceSameDaysKpi;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -184,6 +185,68 @@ void main() {
       // three invoices: 108.00, 1,800.00 and 15.00
       DemoSpaceKey.freelancer: 192300,
     });
+  });
+
+  // The documents and the answers of supabase/tests/database/1584_the_same_days.sql, which the server gives.
+  test('until the day that is now: the same days of an earlier month, as the server says them', () async {
+    final money = DemoMoney()
+      ..invoices.addAll([
+        _document('a', 10000, DateTime.utc(2026, 2, 2, 15)),
+        _document('b', 20000, DateTime.utc(2026, 2, 10, 15)),
+        _document('c', 4000, DateTime.utc(2026, 3, 1, 15), period: '2026-02'),
+        _document('d', 6000, DateTime.utc(2026, 2, 28, 4, 30)),
+        _document('e', 5000, DateTime.utc(2026, 2, 28, 16)),
+        _document('credit', -2000, DateTime.utc(2026, 2, 12, 15), creditOf: 'b'),
+        _document('year', 50000, DateTime.utc(2025, 3, 15, 15)),
+        _document('october', 3000, DateTime.utc(2025, 10, 1, 15)),
+        _document('december', 7000, DateTime.utc(2025, 12, 31, 16)),
+      ]);
+    for (final (invoice, cents, at) in [('a', 10000, DateTime(2026, 2, 3, 10)), ('b', 3000, DateTime(2026, 2, 28, 12))]) {
+      money.invoiceMatchesStore[invoice] = InvoiceMatch(
+        invoiceId: invoice,
+        paidCents: cents,
+        resolution: 'exact',
+        paymentLedgerId: 'p-$invoice',
+        matchedAt: at,
+      );
+    }
+    final finance = DemoFinanceKpiRepository(
+      money: money,
+      workspaces: FakeWorkspaceRepository.withWorkspace(),
+      now: DateTime(2026, 3, 31, 10),
+    );
+    Future<FinanceSameDaysKpi?> days(String from, [String? to]) async =>
+        (await finance.summary('ws-1', fromMonth: from, toMonth: to ?? from)).sameDays;
+    expect(await days('2026-02'), (
+      invoicedMinor: 36000,
+      creditNotesMinor: 2000,
+      collectedMinor: 10000,
+      fewDaysInvoicedMinor: 36000,
+      fewDaysCollectedMinor: 13000,
+    ));
+    expect((await days('2025-03'))?.invoicedMinor, 50000);
+    expect((await days('2025-10', '2025-12'))?.invoicedMinor, 3000);
+    for (final (from, to) in [('2026-03', '2026-03'), ('2026-02', '2026-03'), ('2026-01', '2026-01'), ('2025-04', '2025-04')]) {
+      expect(await days(from, to), isNull, reason: '$from to $to');
+    }
+  });
+
+  test('a business that invoices once a month is not said to have fallen by the 13th', () async {
+    final notCompared = <String>{};
+    for (final key in DemoSpaceKey.values) {
+      final space = open(key);
+      final april = await DemoFinanceKpiRepository(
+        money: space.money,
+        workspaces: space.workspaces,
+        now: _now,
+      ).summary(key.id, fromMonth: '2026-04', toMonth: '2026-04');
+      final days = biFinanceSameDays(april, 'finance.invoiced')!;
+      if (days.onFewDays) notCompared.add(key.label);
+    }
+    // its 11,583.80 of April were invoiced at the end of the month
+    expect(notCompared, contains(DemoSpaceKey.practice.label));
+    // this one invoices all through the month: 132.00 by the 13th of April
+    expect(notCompared, isNot(contains(DemoSpaceKey.studio.label)));
   });
 
   group('two months beside each other, a document of each kind', () {

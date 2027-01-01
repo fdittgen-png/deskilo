@@ -6,14 +6,27 @@
 // Pure Dart.
 library;
 
+import '../../../core/settings/setting_defaults.g.dart';
+import '../../../core/settings/settings.dart';
+
+const _quietKey = 'kiosk.form_quiet_seconds';
+const _answerKey = 'kiosk.form_answer_seconds';
+
 /// The time without a touch after which the form asks, and the time it then waits for an answer.
 class FormPatience {
   const FormPatience({
-    this.quiet = const Duration(seconds: 60),
-    this.answer = const Duration(seconds: 15),
+    this.quiet = const Duration(seconds: SettingDefaults.kioskFormQuietSeconds),
+    this.answer = const Duration(seconds: SettingDefaults.kioskFormAnswerSeconds),
   });
 
-  /// What a shared tablet uses.
+  /// What the business set; each time has its default while [settings] are not read and on a server that does not know it.
+  factory FormPatience.of(SettingsSet? settings) {
+    Duration? set(String key) =>
+        settings != null && settings.definitions.containsKey(key) ? settings.read<Duration>(key) : null;
+    return FormPatience(quiet: set(_quietKey) ?? defaults.quiet, answer: set(_answerKey) ?? defaults.answer);
+  }
+
+  /// What a shared tablet uses when the business set nothing.
   static const defaults = FormPatience();
 
   /// How much longer the count runs for somebody who asks for more time.

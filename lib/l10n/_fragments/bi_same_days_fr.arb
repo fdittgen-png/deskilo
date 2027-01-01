@@ -1,0 +1,11 @@
+{
+  "biSameDaysVsPrevious": "{change} vs les mêmes jours de la période précédente",
+  "biSameDaysVsYearAgo": "{change} vs les mêmes jours l'an dernier",
+  "biChangeSameDays": "{change} aux mêmes jours",
+  "biLastMonthWas": "Mois dernier {value}",
+  "biPreviousPeriodWas": "Période précédente {value}",
+  "biYearAgoWas": "L'an dernier {value}",
+  "settingLabelKpiFewDays": "Jours sur lesquels tombe la plus grande partie d'un mois",
+  "settingHintKpiFewDays": "Quand plus de la moitié d'un mois est facturée ou encaissée sur ce nombre de jours, le mois en cours est affiché avec le montant du mois précédent, sans pourcentage.",
+  "searchWordsSettingKpiFewDays": "comparaison, pourcentage, mois précédent, chiffres, vue d'ensemble"
+}

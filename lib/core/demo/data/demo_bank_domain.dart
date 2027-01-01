@@ -4,5 +4,6 @@
 // suppliers speak, exported once.
 export 'package:deskilo/features/money/domain/bank/bank_records.dart';
 export 'package:deskilo/features/money/domain/expense_category.dart';
+export 'package:deskilo/features/money/domain/payment_method.dart';
 export 'package:deskilo/features/money/domain/posting_rules_bank_entries.dart';
 export 'package:deskilo/features/money/domain/vat_input.dart' show vatInputSplit;

@@ -395,6 +395,7 @@ void main() {
         'helpTopicTwoRecords': l10n.helpTopicTwoRecords,
         'helpTopicAlreadyHere': l10n.helpTopicAlreadyHere,
         'helpTopicOwnMoney': l10n.helpTopicOwnMoney,
+        'helpTopicPayouts': l10n.helpTopicPayouts,
         'helpTopicSupplierTold': l10n.helpTopicSupplierTold,
         'helpTopicCardSales': l10n.helpTopicCardSales,
         'helpTopicReportedPayments': l10n.helpTopicReportedPayments,

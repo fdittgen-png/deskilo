@@ -14,6 +14,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/backend/open_requests_provider.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
@@ -193,6 +194,7 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
       final result = await shareQueuedReminder(
         line: line,
         repository: ref.read(invoiceCommandsProvider),
+        requests: ref.read(openRequestsProvider),
         share: ref.read(fileSharerProvider),
         letter: letter,
       );
@@ -266,6 +268,7 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
         await recordQueuedReminder(
           line: line,
           repository: ref.read(invoiceCommandsProvider),
+          requests: ref.read(openRequestsProvider),
         ),
       );
       ref.invalidate(invoiceRemindersProvider);

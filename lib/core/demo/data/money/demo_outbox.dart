@@ -300,7 +300,7 @@ class DemoOutbox {
     if (level != (money.invoiceReminders[invoiceId]?.length ?? 0) + 1) {
       throw const ReminderMailLevelChanged();
     }
-    await money.invoiceCommands.remindInvoice(invoiceId);
+    await money.invoiceCommands.remindInvoice(invoiceId, requestId: attemptId);
     final record = _record(DemoMailKind.reminder, letter, (
       attemptId: attemptId,
       invoiceId: invoiceId,

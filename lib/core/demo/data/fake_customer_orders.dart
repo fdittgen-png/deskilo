@@ -9,12 +9,14 @@
 // Atelier du Marché's telephone order is seeded beside the space's orders (demo_space_orders.dart).
 // #4623 -- an accepted quote becomes one order (fromQuote, [quoteOf]); a confirmed order is invoiced once, its quote
 // converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
+import 'dart:convert';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 
 import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
+import 'demo_answered_requests.dart';
 import 'demo_document_charges.dart';
 import 'demo_document_dates.dart';
 import 'demo_document_handover.dart';
@@ -724,6 +726,24 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     int? expectedVersion,
   }) async {
     _check('saveDraft', write: true);
+    final request = orderId == null ? input.requestId : null;
+    final content = (workspaceId, jsonEncode(input.toWire()));
+    if (request != null) {
+      if (_madeBy.answerTo(request, content) case final had?) return had;
+    }
+    final saved = await _saveDraft(workspaceId, input, orderId: orderId, expectedVersion: expectedVersion);
+    return request == null ? saved : _madeBy.keep(request, content, saved);
+  }
+
+  /// The new orders, by the request that made each.
+  final _madeBy = DemoAnsweredRequests<OrderSaved>();
+
+  Future<OrderSaved> _saveDraft(
+    String workspaceId,
+    OrderDraftInput input, {
+    String? orderId,
+    int? expectedVersion,
+  }) async {
     final on = input.orderedOn ?? _today;
     final wanted = input.requestedOn;
     _checkRequestedOn(on, wanted);

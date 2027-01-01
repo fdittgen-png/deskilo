@@ -31,12 +31,13 @@ import 'bank_invoice_list.dart' show BankMovementFacts;
 import 'bank_last_time.dart';
 import 'bank_line_close_dialogs.dart';
 import 'bank_own_money.dart';
+import 'bank_recorded_payments_page.dart';
 import 'bank_review_sending.dart';
 import 'bank_till_cards_page.dart';
 
-/// Where a movement goes on from its ends: a customer's payment, a provider's payout, cash of a till, a supplier's bill, the invoices
-/// of the business, or set aside.
-enum BankEnd { payment, payout, tillDeposit, recordBill, invoices, setAside }
+/// Where a movement goes on from its ends: a customer's payment, a provider's payout, a payment out that came back, cash of
+/// a till, a supplier's bill, the invoices of the business, or set aside.
+enum BankEnd { payment, payout, returned, tillDeposit, recordBill, invoices, setAside }
 
 /// The [end] chosen; for a movement set aside also what it is.
 typedef BankEndChoice = ({BankEnd end, BankSetAsideChoice? aside});
@@ -213,6 +214,10 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
   Future<void> _tillCards() =>
       _over((page) => showBankTillCards(context, line: _line, commands: widget.commands.tillDeposits.cards, page: page));
 
+  /// Opens the payments recorded by hand over this page.
+  Future<void> _recorded() =>
+      _over((page) => showBankRecordedPayments(context, line: _line, commands: widget.commands.tillDeposits.recorded, page: page));
+
   /// Opens the page of own money over this one, with the note as it reads now.
   Future<void> _ownMoney() => _over(
     (page) => showBankOwnMoney(
@@ -375,6 +380,10 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
           if (_isWhole && _line.isMoneyIn) end('bank-match-as-payment', l10n.bankMatchAsPayment, () => _leave(BankEnd.payment)),
           if (_isWhole && _line.isMoneyIn && _line.payoutCandidates.isNotEmpty)
             end('bank-match-as-payout', l10n.bankMatchAsPayout, () => _leave(BankEnd.payout)),
+          if (_isWhole && _line.tillMoney.recorded.candidates.isNotEmpty)
+            end('bank-match-as-recorded', l10n.bankServicePayoutTitle, () => unawaited(_recorded())),
+          if (_isWhole && _line.returnCandidates.isNotEmpty)
+            end('bank-match-as-return', l10n.bankServicePayoutReturned, () => _leave(BankEnd.returned)),
           if (cards) end('bank-match-as-till-cards', l10n.bankTillCardsTitle, () => unawaited(_tillCards())),
           if (_isWhole && _line.tillMoney.candidates.isNotEmpty)
             end('bank-match-as-till-deposit', l10n.bankMatchAsTillDeposit, () => _leave(BankEnd.tillDeposit)),

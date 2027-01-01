@@ -5504,6 +5504,72 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bankServicePayoutBody =>
+      'Elija los pagos que contiene este abono. Quedan como los registró y nada se cuenta dos veces como ingreso.';
+
+  @override
+  String get bankServicePayoutCharge => 'Comisión del servicio de pago';
+
+  @override
+  String bankServicePayoutFee(String amount) {
+    return 'El servicio de pago se quedó $amount como comisión: registrarla como gasto';
+  }
+
+  @override
+  String bankServicePayoutFeeInBill(String bill, String day, String amount) {
+    return 'Ya está registrada: $bill, $day, $amount';
+  }
+
+  @override
+  String bankServicePayoutFeeTwice(String amount) {
+    return 'Faltan $amount. Ya hay registrada una factura pagada de comisiones bancarias. ¿Es esta comisión?';
+  }
+
+  @override
+  String get bankServicePayoutFits =>
+      'Sugerencia: estos pagos coinciden con el importe, menos una comisión';
+
+  @override
+  String bankServicePayoutLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Abono de $count pagos registrados',
+      one: 'Abono de 1 pago registrado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankServicePayoutMatch => 'Asignar estos pagos';
+
+  @override
+  String get bankServicePayoutMatched => 'El abono está asignado a sus pagos.';
+
+  @override
+  String bankServicePayoutOver(String amount) {
+    return 'El abono supera estos pagos en $amount. Elija otro, o cancele y registre el movimiento de otra manera.';
+  }
+
+  @override
+  String get bankServicePayoutReturned => 'Un pago devuelto';
+
+  @override
+  String get bankServicePayoutTakeBackBill =>
+      'Si lo retira, el movimiento vuelve a estar abierto. Los pagos y la factura quedan como están. La retirada queda registrada.';
+
+  @override
+  String get bankServicePayoutTakeBackBody =>
+      'Si lo retira, el movimiento vuelve a estar abierto y se quita la comisión. Los pagos siguen registrados. La retirada queda registrada.';
+
+  @override
+  String get bankServicePayoutTakenBack =>
+      'Retirado. El movimiento vuelve a estar abierto.';
+
+  @override
+  String get bankServicePayoutTitle => 'Abono de pagos ya registrados';
+
+  @override
   String get bankSetAsideAction => 'Apartar';
 
   @override
@@ -6159,13 +6225,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biCashOutflowsTitle => 'Pagado (registrado)';
 
   @override
-  String biChangeAtPace(String change) {
-    return '$change a este ritmo';
+  String biChangePoints(String value) {
+    return '$value p. p.';
   }
 
   @override
-  String biChangePoints(String value) {
-    return '$value p. p.';
+  String biChangeSameDays(String change) {
+    return '$change en los mismos días';
   }
 
   @override
@@ -7475,6 +7541,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biKindYearAgo => 'Mismo periodo del año pasado';
 
   @override
+  String biLastMonthWas(String value) {
+    return 'Mes pasado $value';
+  }
+
+  @override
   String biNarrativeDown(String label, String change) {
     return 'Más bajo que $label ($change).';
   }
@@ -7500,30 +7571,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biNotOffered => 'no lo ofrecen los análisis mostrados';
 
   @override
-  String get biOnPace => 'al ritmo actual';
-
-  @override
   String get biOpenSource => 'Abrir la fuente';
-
-  @override
-  String biPaceInvoicesOnly(String change) {
-    return '$change (solo facturas)';
-  }
-
-  @override
-  String biPaceVsPrevious(String change) {
-    return 'A este ritmo $change vs periodo anterior';
-  }
-
-  @override
-  String biPaceVsYearAgo(String change) {
-    return 'A este ritmo $change vs año pasado';
-  }
-
-  @override
-  String biPaceWithTill(String change) {
-    return '$change (facturas y caja)';
-  }
 
   @override
   String get biPastBasis =>
@@ -7543,6 +7591,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biPdfTitle => 'Análisis de actividad';
+
+  @override
+  String biPreviousPeriodWas(String value) {
+    return 'Periodo anterior $value';
+  }
 
   @override
   String get biPrintColBasis => 'Compuesto de';
@@ -7800,7 +7853,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biProvisionalNote =>
-      'Provisional: el periodo no ha terminado, este cambio es una estimación.';
+      'Provisional: el periodo no ha terminado, este cambio todavía puede variar.';
 
   @override
   String get biPurchasesApDefinition =>
@@ -8083,6 +8136,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get biSalesWithTill =>
       'Las ventas que contiene son las facturas y las ventas en la caja, menos las correcciones. Una factura pagada en la caja cuenta una vez, como factura.';
+
+  @override
+  String biSameDaysVsPrevious(String change) {
+    return '$change vs los mismos días del periodo anterior';
+  }
+
+  @override
+  String biSameDaysVsYearAgo(String change) {
+    return '$change vs los mismos días del año pasado';
+  }
 
   @override
   String get biSeatCentre => 'del tiempo total de puestos';
@@ -8613,6 +8676,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String biWeek(String week, String year, String from, String to) {
     return 'Semana $week, $year ($from – $to)';
+  }
+
+  @override
+  String biYearAgoWas(String value) {
+    return 'Año pasado $value';
   }
 
   @override
@@ -23272,6 +23340,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportSheetNameBankLineEntries => 'Gastos e ingresos bancarios';
 
   @override
+  String get exportSheetNameBankLineRecordedParts =>
+      'Pagos registrados en abonos';
+
+  @override
   String get exportSheetNameBookAccounts => 'Plan de cuentas';
 
   @override
@@ -29380,6 +29452,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpTopicOwnMoney => 'Dinero propio aportado o retirado';
+
+  @override
+  String get helpTopicPayouts => 'Abono de un servicio de pago';
 
   @override
   String get helpTopicReadiness => 'admisibilidad';
@@ -57377,6 +57452,29 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solo una plataforma francesa puede traerle las facturas de sus proveedores. Elíjala como canal y guarde.';
 
   @override
+  String get refusalRecordedPaymentsBill =>
+      'Esta factura ya no contiene la comisión: ha cambiado o la usa otro abono. Revise la lista y elija de nuevo.';
+
+  @override
+  String get refusalRecordedPaymentsChanged =>
+      'Uno de estos pagos ha cambiado entretanto, o lo contiene otro movimiento. Revise la lista y elija de nuevo.';
+
+  @override
+  String get refusalRecordedPaymentsDifference =>
+      'El abono es menor que estos pagos. Indique que la diferencia es la comisión, o elija otros pagos.';
+
+  @override
+  String get refusalRecordedPaymentsNone => 'Elija al menos un pago.';
+
+  @override
+  String get refusalRecordedPaymentsNothing =>
+      'Este movimiento ya no contiene pagos registrados. Quizá alguien ya los retiró.';
+
+  @override
+  String get refusalRecordedPaymentsTooMuch =>
+      'El abono supera estos pagos. Elija otro o registre el movimiento de otra manera.';
+
+  @override
   String get refusalRequestOfAnother =>
       'Esta solicitud la envió otra persona. No se ha cambiado nada; iníciela de nuevo usted.';
 
@@ -62625,6 +62723,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'datáfono, tpv, terminal de tarjetas';
 
   @override
+  String get searchWordsSettingBankPayoutFeePercent =>
+      'abono, servicio de pago, comisión, Stripe, PayPal';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
       'llegar antes, llegar temprano';
 
@@ -62691,6 +62793,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get searchWordsSettingInstanceOldRecords =>
       'datos antiguos, borrar tras la mudanza, empresa trasladada';
+
+  @override
+  String get searchWordsSettingKioskFormPatience =>
+      'la tableta se bloquea, el formulario desaparece, inactivo, sigues ahí';
+
+  @override
+  String get searchWordsSettingKpiFewDays =>
+      'comparación, porcentaje, mes anterior, cifras, resumen';
 
   @override
   String get searchWordsSettingLocaleDefaultCurrency =>
@@ -66814,6 +66924,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuántos días antes de un pago puede haberse emitido su factura para proponerla solo por el importe y el pagador. Una liquidación de un proveedor se propone cuando su día previsto dista como mucho esos días del pago. Siempre confirma una persona.';
 
   @override
+  String get settingHintBankPayoutFeePercent =>
+      'Un abono de un servicio de pago se propone para los pagos registrados a mano cuando la diferencia no supera esta parte. Siempre puede elegir los pagos usted mismo.';
+
+  @override
   String get settingHintBiBatchMaxRequests =>
       'El mayor número de cifras que una página de informe puede pedir en una sola lectura. Una página que necesita más se divide en varias lecturas; un lote mayor se rechaza entero.';
 
@@ -67110,8 +67224,20 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuando un negocio se ha trasladado a otro servidor, sus datos se quedan aquí, cerrados. Pasados estos días se pregunta a su propietario si se pueden borrar. Sin un sí, se quedan.';
 
   @override
+  String get settingHintKioskFormAnswerSeconds =>
+      'Tiempo que la pregunta espera una respuesta. Después el formulario se cierra con todo lo elegido. Con un lector de pantalla espera tanto como el formulario estuvo sin tocar.';
+
+  @override
+  String get settingHintKioskFormQuietSeconds =>
+      'Tiempo sin tocar la pantalla tras el que un formulario abierto en la tableta compartida pregunta si sigue ahí alguien.';
+
+  @override
   String get settingHintKpiCapacityRangeDays =>
       'Fijado por la plataforma: el periodo más largo que puede abarcar un indicador de capacidad. Acota la consulta.';
+
+  @override
+  String get settingHintKpiFewDays =>
+      'Cuando más de la mitad de un mes se factura o se cobra en este número de días, el mes en curso se muestra junto al importe del mes anterior, sin porcentaje.';
 
   @override
   String get settingHintKpiFinanceRangeMonths =>
@@ -67705,6 +67831,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un pago sin referencia se compara con facturas de los últimos';
 
   @override
+  String get settingLabelBankPayoutFeePercent =>
+      'Comisión máxima para proponer un abono';
+
+  @override
   String get settingLabelBiBatchMaxRequests => 'Cifras por lectura de informe';
 
   @override
@@ -67977,8 +68107,19 @@ class AppLocalizationsEs extends AppLocalizations {
       'Días hasta preguntar al propietario por los datos antiguos';
 
   @override
+  String get settingLabelKioskFormAnswerSeconds =>
+      'Quiosco: se cierra tras la pregunta';
+
+  @override
+  String get settingLabelKioskFormQuietSeconds => 'Quiosco: pregunta tras';
+
+  @override
   String get settingLabelKpiCapacityRangeDays =>
       'Periodo del indicador de capacidad';
+
+  @override
+  String get settingLabelKpiFewDays =>
+      'Días en los que cae la mayor parte de un mes';
 
   @override
   String get settingLabelKpiFinanceRangeMonths =>

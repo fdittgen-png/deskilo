@@ -421,7 +421,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
           : totalsByCurrency(added, amountOf),
       sums: [
         for (final c in widget.columns)
-          if (c.sumOf case final sumOf?) (id: c.id, label: c.label, totals: totalsByCurrency(added, sumOf)),
+          for (final sum in c.sums) (id: sum.id, label: sum.label, totals: totalsByCurrency(added, sum.of)),
       ],
       scope: scope,
       totalOf: of?.label,

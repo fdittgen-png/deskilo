@@ -72,10 +72,12 @@ BiSeriesPoint _point(BiBatchEntry e, BiModule module, BiPeriod period, String cu
     null => windowedMeasure(_financeOf(e) ?? e.figure, module.id, currency: currency),
   };
   if (measure == null) return BiSeriesPoint(period: period);
+  final finance = _financeOf(e);
   return BiSeriesPoint(
     period: period,
     value: measure.value(module.aggregation),
     standing: _standingOf(period, measure, now),
+    sameDays: finance == null ? null : biFinanceSameDays(finance, module.id),
   );
 }
 

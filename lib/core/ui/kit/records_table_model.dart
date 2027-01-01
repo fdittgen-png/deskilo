@@ -53,7 +53,7 @@ class RecordColumn<T> {
     this.flex = 1,
     this.sortKey,
     this.sortsAsWritten = false,
-    this.sumOf,
+    this.sums = const [],
     this.hideable = true,
     this.shownAtFirst = true,
     this.staysBeside = true,
@@ -89,9 +89,9 @@ class RecordColumn<T> {
   /// `A_1` and `a1` stay apart from `AB1` as they always did.
   final bool sortsAsWritten;
 
-  /// What a row adds to this column's own sum in the footer, which stands there under the column's name, beside the total
-  /// of the table and per currency like it; null: the column is not summed.
-  final RecordAmount? Function(T row)? sumOf;
+  /// The sums of this column in the footer, each under its own name, beside the total of the table and per currency like
+  /// it; empty: the column is not summed. A column whose amounts go both ways has one for each.
+  final List<RecordColumnSum<T>> sums;
 
   /// Whether the person may hide it (the first column may not).
   final bool hideable;
@@ -330,6 +330,9 @@ Map<String, int> chipCounts<T>(
 
 /// What a total adds up: the rows shown, or the selection.
 enum TotalScope { shown, selection }
+
+/// One sum of a column: its name in the footer, and what a row adds to it (null: nothing).
+typedef RecordColumnSum<T> = ({String id, String label, RecordAmount? Function(T row) of});
 
 /// The sum of one column over the rows a total adds up, per currency, under the name of the column.
 typedef RecordSum = ({String id, String label, Map<String, int> totals});

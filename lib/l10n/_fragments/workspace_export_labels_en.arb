@@ -159,6 +159,10 @@
   "@exportSheetNameCounterGoodsShort": {
     "description": "exportSheetName: the label for case 'counter_goods_short'."
   },
+  "exportSheetNameBankLineRecordedParts": "Recorded payments in payouts",
+  "@exportSheetNameBankLineRecordedParts": {
+    "description": "exportSheetName: the label for case 'bank_line_recorded_parts'."
+  },
   "exportSheetNameTillCardMatches": "Card takings at the bank",
   "@exportSheetNameTillCardMatches": {
     "description": "exportSheetName: the label for case 'till_card_matches'."

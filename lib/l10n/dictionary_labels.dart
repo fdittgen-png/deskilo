@@ -227,6 +227,7 @@ extension DictionaryLabels on AppLocalizations {
     'till_bill_payments' => exportSheetNameTillBillPayments,
     'small_business_till_told' => exportSheetNameSmallBusinessTillTold,
     'bank_line_entries' => exportSheetNameBankLineEntries,
+    'bank_line_recorded_parts' => exportSheetNameBankLineRecordedParts,
     'purchase_orders' => exportSheetNamePurchaseOrders,
     'purchase_order_lines' => exportSheetNamePurchaseOrderLines,
     'purchase_order_sends' => exportSheetNamePurchaseOrderSends,

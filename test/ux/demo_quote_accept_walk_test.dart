@@ -4,6 +4,7 @@
 // opened and its acceptance recorded. The answer is kept and the page shows the quote accepted; no part fails, also
 // when the page under the open panel is built again (the window changes size) before the answer is recorded.
 import 'package:deskilo/app/router.dart';
+import 'package:deskilo/core/backend/open_requests.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
@@ -43,7 +44,11 @@ const _lines = [
 Future<String> _sendOwnersQuote(WidgetTester tester, ProviderContainer container) async {
   final commands = container.read(customerQuoteCommandProvider);
   final saved = await tester.runAsync(
-    () => commands.saveDraft('ws-1', input: const QuoteDraftInput(subjectId: 'demo-customer-nordlicht', lines: _lines)),
+    () => commands.saveDraft(
+      'ws-1',
+      input: const QuoteDraftInput(subjectId: 'demo-customer-nordlicht', lines: _lines),
+      first: FirstSave((input) => input.content),
+    ),
   );
   final made = (saved! as CommandDone<QuoteSaved>).value;
   final sent = await tester.runAsync(

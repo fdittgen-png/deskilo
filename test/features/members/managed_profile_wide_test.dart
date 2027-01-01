@@ -54,6 +54,10 @@ class _Held extends FakeWorkspaceRepository {
   Completer<void>? identity;
   Completer<void>? making;
   Exception? refusal;
+
+  /// While true the member is made and the answer does not come.
+  bool loses = false;
+  final ids = <String>[];
   int made = 0;
   int changed = 0;
 
@@ -70,10 +74,14 @@ class _Held extends FakeWorkspaceRepository {
     PersonalInfo identity, {
     ManagedAccess access = ManagedAccess.unnarrowed,
     int share = 0,
+    required String requestId,
   }) async {
     made++;
+    ids.add(requestId);
     await making?.future;
-    return super.createManagedMember(workspaceId, identity, access: access);
+    final id = await super.createManagedMember(workspaceId, identity, access: access, requestId: requestId);
+    if (loses) throw TimeoutException('the answer is lost');
+    return id;
   }
 
   @override
@@ -331,6 +339,39 @@ void main() {
     expect(held.made, 1);
     expect(find.textContaining('at /member/'), findsOneWidget);
   });
+
+  for (final reopens in [false, true]) {
+    testWidgets('saved again after a lost answer${reopens ? ' in the form opened anew' : ''} the member is there once', (
+      tester,
+    ) async {
+      final held = _Held()..loses = true;
+      await open(tester, repository: held);
+      final before = held.otherMembers.length;
+      await tester.enterText(_field('last-name'), 'Vogt');
+      await revealSave(tester);
+      await tester.tap(_field('save'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('it is recorded only once'), findsOneWidget);
+      held.loses = false;
+      if (reopens) {
+        final router = GoRouter.of(tester.element(find.byType(ManagedProfileScreen)))..go('/member/none');
+        await tester.pumpAndSettle();
+        expect(find.byType(ManagedProfileScreen), findsNothing);
+        router.go('/new');
+        await tester.pumpAndSettle();
+        await tester.enterText(_field('last-name'), 'Vogt');
+      }
+      // the message lies over the button until it goes
+      ScaffoldMessenger.of(tester.element(find.byType(ManagedProfileScreen))).clearSnackBars();
+      await revealSave(tester);
+      await tester.tap(_field('save'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('at /member/managed-'), findsOneWidget);
+      expect(held.ids, hasLength(2));
+      expect(held.ids.toSet(), hasLength(1));
+      expect(held.otherMembers, hasLength(before + 1));
+    });
+  }
 
   testWidgets('country, region and address of a stored member are saved as they were after a resize', (tester) async {
     const abroad = PersonalInfo(firstName: 'Ann', lastName: 'Lee', street: '1 Main St', postalCode: '10001', city: 'New York', subdivision: 'NY', countryCode: 'US');

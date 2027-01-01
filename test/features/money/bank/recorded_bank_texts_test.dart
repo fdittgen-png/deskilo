@@ -202,7 +202,7 @@ void main() {
       await tester.pumpAndSettle();
       _expectNothingReal(tester, 'the decision on ${l.id}');
       // the first dialog of a transfer and of a return offers a way on: what comes behind it is covered as well
-      for (final key in ['bank-pair-else', 'bank-return-else', 'bank-out-record-bill']) {
+      for (final key in ['bank-pair-else', 'bank-not-invoice', 'bank-match-as-return', 'bank-return-else', 'bank-out-record-bill']) {
         final on = find.byKey(ValueKey(key));
         if (on.evaluate().isEmpty) continue;
         await tester.tap(on);
@@ -218,6 +218,15 @@ void main() {
       await statement(tester, recording: false);
       await tester.tap(find.byKey(ValueKey('bank-line-tile-$id')));
       await tester.pumpAndSettle();
+      if (id == 'l5') {
+        // its text names an open invoice, which comes first: the return stands among the other ends
+        expect(find.byKey(ValueKey(key)), findsNothing);
+        for (final way in ['bank-not-invoice', 'bank-match-as-return']) {
+          await tester.ensureVisible(find.byKey(ValueKey(way)));
+          await tester.tap(find.byKey(ValueKey(way)));
+          await tester.pumpAndSettle();
+        }
+      }
       expect(find.descendant(of: find.byKey(ValueKey(key)), matching: find.textContaining(real)), findsOneWidget);
     });
   }
