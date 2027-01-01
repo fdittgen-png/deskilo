@@ -9357,7 +9357,7 @@ routine public.set_visibility_if_unchanged_network_v1(p_field text, p_audience t
 routine public.set_workspace_branding(p_workspace_id uuid, p_branding jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0cd51b66dc83
 routine public.set_workspace_clock_v1(p_workspace_id uuid, p_local timestamp without time zone, p_revision bigint, p_runs boolean, p_which text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a123d48a8b8c
 routine public.set_workspace_code(p_workspace_id uuid, p_code text) -> text | function | definer | volatile | exec:authenticated,service_role | body:bfcc859f8e78
-routine public.set_workspace_environment(p_workspace_id uuid, p_environment text) -> void | function | definer | volatile | exec:authenticated,service_role | body:0a12a357a7b2
+routine public.set_workspace_environment(p_workspace_id uuid, p_environment text) -> void | function | definer | volatile | exec:authenticated,service_role | body:604819ab2876
 routine public.set_workspace_favorite(p_workspace uuid, p_on boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:87f5a80238f3
 routine public.set_workspace_favorite_ref_v1(p_ref text, p_on boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6ed984ae109d
 routine public.set_workspace_field(p_workspace_id uuid, p_key text, p_type text, p_labels jsonb, p_required boolean, p_personal_data boolean, p_visibility text, p_contexts text[], p_group_key text, p_sort_order integer, p_validation jsonb, p_active boolean) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:3dc20704dbfe
@@ -10109,7 +10109,7 @@ routine public.workspace_readiness(p_workspace_id uuid) -> jsonb | function | de
 routine public.workspace_recorded_payments_v1(p_workspace_id uuid, p_from date, p_to date, p_after jsonb, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:528d86e0739d
 routine public.workspace_roles_export(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:28a091daecbb
 routine public.workspace_roles_import(p_workspace_id uuid, p_roles jsonb, p_mode text) -> jsonb | function | definer | volatile | exec:service_role | body:0050b6d6fccb
-routine public.workspace_setup_status(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7a41c70429fa
+routine public.workspace_setup_status(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0efb832cb921
 routine public.workspace_sites_needing_house(p_workspace_id uuid) -> integer | function | definer | stable | exec:service_role | body:66bd39d939fe
 routine public.workspace_status(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:66e1877099de
 routine public.workspace_tariff_vat_percent(p_workspace_id uuid) -> numeric | function | definer | stable | exec:service_role | body:ab949ad4f71b

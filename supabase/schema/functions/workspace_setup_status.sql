@@ -96,7 +96,11 @@ begin
     'public_page', exists (select 1 from public.workspace_public_pages where workspace_id = p_workspace_id),
     'legal_identity', not exists (select 1 from jsonb_array_elements(v_sections) s
                                    where s->>'section' = 'legal_identity' and s->>'state' <> 'ready'),
-    'vat', exists (select 1 from public.vat_rates where workspace_id = p_workspace_id),
+    -- a rate in force, or the confirmed answer that the business charges no VAT
+    'vat', exists (select 1 from public.vat_rates r where r.workspace_id = p_workspace_id and r.active
+                      and r.valid_from <= public.workspace_today(p_workspace_id)
+                      and (r.valid_to is null or r.valid_to > public.workspace_today(p_workspace_id)))
+           or (w.vat_regime <> 'vat_registered' and w.vat_regime_confirmed_at is not null),
     'numbering', exists (select 1 from public.number_sequences where workspace_id = p_workspace_id),
     'documents', w.invoice_pdf_template is not null and w.invoice_pdf_template::text not in ('{}', 'null', '""'),
     'einvoicing', exists (select 1 from jsonb_array_elements(v_local) l
