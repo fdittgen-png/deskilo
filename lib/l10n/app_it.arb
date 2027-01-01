@@ -11772,6 +11772,7 @@
   "failureNothingSaved": "Non è stato salvato nulla.",
   "failureServerNoAnswer": "Il server non ha risposto. Non sappiamo se il salvataggio è avvenuto. Controlli prima di riprovare.",
   "failureServerTooSlow": "Il server è stato troppo lento e si è fermato. Non è stato salvato nulla. Riprovi.",
+  "failureSupportNumber": "Numero per l'assistenza: {number}",
   "favoriteKeptOnDeviceRefused": "Salvato solo su questo dispositivo: il Suo account non può salvare questo posto.",
   "favoriteKeptOnDeviceUnreachable": "Salvato solo su questo dispositivo: non è stato possibile raggiungere il Suo account. Riprovi più tardi.",
   "featureAccessorySupplements": "Supplementi accessori",

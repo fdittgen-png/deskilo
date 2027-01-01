@@ -23765,6 +23765,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'El servidor ha tardado demasiado y se ha detenido. No se ha guardado nada. Inténtelo de nuevo.';
 
   @override
+  String failureSupportNumber(String number) {
+    return 'Número para el soporte: $number';
+  }
+
+  @override
   String get favoriteKeptOnDeviceRefused =>
       'Guardado solo en este dispositivo: su cuenta no puede guardar este lugar.';
 

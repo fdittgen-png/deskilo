@@ -74,13 +74,14 @@ abstract final class AppSnack {
   static BuildContext pageOf(BuildContext context) =>
       Navigator.maybeOf(context, rootNavigator: true)?.context ?? context;
 
-  /// A failure or refusal; [wayOut] is what the person can do about it.
+  /// A failure or refusal; [wayOut] is what the person can do about it, [detail] a line under the sentence.
   static void error(
     BuildContext context,
     String text, {
     bool replace = false,
     SnackBarAction? action,
     RefusalAction? wayOut,
+    String? detail,
   }) {
     final scheme = Theme.of(context).colorScheme;
     final notice = _show(
@@ -95,6 +96,7 @@ abstract final class AppSnack {
       replace: replace,
       actions: [?action],
       wayOut: wayOut,
+      detail: detail,
     );
     if (wayOut?.ofPage ?? false) _goesWithPage(context, notice);
   }
@@ -161,6 +163,7 @@ abstract final class AppSnack {
     required bool replace,
     List<SnackBarAction> actions = const [],
     RefusalAction? wayOut,
+    String? detail,
   }) {
     assert(actions.isEmpty || wayOut == null, 'a way out is the only button of its notice');
     final messenger = ScaffoldMessenger.of(context);
@@ -176,7 +179,13 @@ abstract final class AppSnack {
     // refusal with its way out persists: there is something left to do.
     final assisted = actions.isNotEmpty && MediaQuery.accessibleNavigationOf(context);
     final waits = wayOut != null;
-    final said = _content(text, look);
+    final said = detail == null
+        ? _content(text, look)
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [_content(text, look), _content(detail, look)],
+          );
     // what the bar's one slot cannot hold, or cannot wrap, stands with the sentence
     final buttons = waits ? [_button(context, wayOut, look?.foreground)] : [if (actions.length > 1) ...actions];
     final width = look?.width ?? (Theme.of(context).extension<MeTokens>() == null ? null : _narrowOn(context));

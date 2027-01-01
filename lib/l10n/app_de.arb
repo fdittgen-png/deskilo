@@ -11772,6 +11772,7 @@
   "failureNothingSaved": "Es wurde nichts gespeichert.",
   "failureServerNoAnswer": "Der Server hat nicht geantwortet. Wir wissen nicht, ob gespeichert wurde. Sehen Sie nach, bevor Sie es noch einmal versuchen.",
   "failureServerTooSlow": "Der Server war zu langsam und hat abgebrochen. Es wurde nichts gespeichert. Versuchen Sie es noch einmal.",
+  "failureSupportNumber": "Nummer für den Support: {number}",
   "favoriteKeptOnDeviceRefused": "Nur auf diesem Gerät gespeichert: Ihr Konto kann diesen Ort nicht speichern.",
   "favoriteKeptOnDeviceUnreachable": "Nur auf diesem Gerät gespeichert: Ihr Konto war nicht erreichbar. Versuchen Sie es später erneut.",
   "featureAccessorySupplements": "Zubehör-Aufpreise",

@@ -23885,6 +23885,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le serveur a été trop lent et s\'est arrêté. Rien n\'a été enregistré. Réessayez.';
 
   @override
+  String failureSupportNumber(String number) {
+    return 'Numéro pour l\'assistance : $number';
+  }
+
+  @override
   String get favoriteKeptOnDeviceRefused =>
       'Gardé sur cet appareil uniquement : votre compte ne peut pas enregistrer ce lieu.';
 

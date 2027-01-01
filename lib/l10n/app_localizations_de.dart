@@ -23852,6 +23852,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Server war zu langsam und hat abgebrochen. Es wurde nichts gespeichert. Versuchen Sie es noch einmal.';
 
   @override
+  String failureSupportNumber(String number) {
+    return 'Nummer für den Support: $number';
+  }
+
+  @override
   String get favoriteKeptOnDeviceRefused =>
       'Nur auf diesem Gerät gespeichert: Ihr Konto kann diesen Ort nicht speichern.';
 

@@ -23617,6 +23617,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The server was too slow and stopped. Nothing was saved. Try again.';
 
   @override
+  String failureSupportNumber(String number) {
+    return 'Number for support: $number';
+  }
+
+  @override
   String get favoriteKeptOnDeviceRefused =>
       'Kept on this device only: your account cannot save this place.';
 

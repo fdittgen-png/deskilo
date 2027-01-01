@@ -35525,6 +35525,12 @@ abstract class AppLocalizations {
   /// **'The server was too slow and stopped. Nothing was saved. Try again.'**
   String get failureServerTooSlow;
 
+  /// The number a failure is found by in the log, under or after the sentence of what happened. The number is eight letters and digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Number for support: {number}'**
+  String failureSupportNumber(String number);
+
   /// Shown as a text in personal space card (me).
   ///
   /// In en, this message translates to:
