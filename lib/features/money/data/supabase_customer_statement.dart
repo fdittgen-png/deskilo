@@ -6,7 +6,9 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/time/business_day.dart';
 import '../domain/customer_statement.dart';
+import 'workspace_timezone_read.dart';
 
 class SupabaseCustomerStatementReader implements CustomerStatementReader {
   SupabaseCustomerStatementReader(this._client);
@@ -18,16 +20,18 @@ class SupabaseCustomerStatementReader implements CustomerStatementReader {
     String workspaceId,
     String memberId,
     DateTime asOf,
-  ) async => CustomerStatement.fromJson(
-    await _client.rpc<Object?>(
+  ) async {
+    final raw = await _client.rpc<Object?>(
       'customer_statement_v1',
       params: {
         'p_workspace_id': workspaceId,
         'p_member_id': memberId,
         'p_as_of': isoDay(asOf),
       },
-    ),
-  );
+    );
+    final timezone = await workspaceTimezone(_client, workspaceId);
+    return CustomerStatement.fromJson(raw, clock: (moment) => onBusinessClock(moment, timezone));
+  }
 
   @override
   Future<CustomerStatementPeriod> period(

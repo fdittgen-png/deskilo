@@ -291,10 +291,6 @@ void main() {
       1,
       "the documented fallback to the device's day while the workspace has no calendar yet",
     ),
-    'packages/deskilo_invoice_model/lib/src/invoice.dart': (
-      2,
-      "issuedAt and voidedAt in the device's zone, whose dates papers and exports then print: #5827 takes them away",
-    ),
   };
 
   test('.toLocal() below presentation is pinned with its reason and only falls (#4322)', () {
@@ -322,6 +318,28 @@ void main() {
     for (final MapEntry(key: path, value: (_, why)) in belowPresentation.entries) {
       expect(why.trim(), isNotEmpty, reason: path);
     }
+  });
+
+  // A paper, an e-invoice and an export name the day of the business: the reader of an invoice is given the clock of the
+  // business that issued it, and a package that writes a document has no zone of its own to turn a moment by.
+  test('no package that holds an invoice or writes a document reads the zone of the device', () {
+    final writes = RegExp(
+      r'^packages/deskilo_(invoice_model|accounting_interchange|money_kernel|vat_declaration|tax_reference|xlsx|document_\w+|jurisdiction_\w+)/lib/',
+    );
+    final files = filesUnder(['packages']).where((f) => writes.hasMatch(f.path)).toList();
+    for (final package in ['deskilo_invoice_model', 'deskilo_accounting_interchange', 'deskilo_document_pdf', 'deskilo_jurisdiction_es']) {
+      expect(files.where((f) => f.path.startsWith('packages/$package/')), isNotEmpty, reason: '$package is read');
+    }
+    final toLocal = RegExp(r'\.toLocal\(\)');
+    expect(
+      [
+        for (final f in files)
+          if (codeLines(f).any(toLocal.hasMatch)) f.path,
+      ],
+      isEmpty,
+      reason: "`.toLocal()` makes the day of a document the device's: take the clock of the business from the caller, as "
+          '`Invoice.fromRow` does',
+    );
   });
 
   test('the constructor forms DateFormat( and NumberFormat( in presentation and packages only fall (#4322)', () {

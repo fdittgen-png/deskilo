@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_error.dart';
+import '../../../core/time/business_day.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/billing_rules.dart';
 import '../domain/command_receipt.dart';
@@ -47,7 +48,16 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
           .order('issued_at', ascending: false)
           .order('id', ascending: true),
     );
-    return rows.map(Invoice.fromRow).toList();
+    if (rows.isEmpty) return const [];
+    final clock = await _clockOf(workspaceId);
+    return [for (final row in rows) Invoice.fromRow(row, clock: clock)];
+  }
+
+  /// The clock the invoices of this business are read on. Read with the invoices and never kept: the day of an invoice
+  /// is that of the business it is read for, whichever business was open before. A failed read fails the invoices.
+  Future<DateTime Function(DateTime)> _clockOf(String workspaceId) async {
+    final timezone = await workspaceTimezone(_client, workspaceId);
+    return (DateTime moment) => onBusinessClock(moment, timezone);
   }
 
   @override
@@ -59,7 +69,7 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
           .eq('workspace_id', workspaceId)
           .eq('id', invoiceId)
           .maybeSingle();
-      return row == null ? null : Invoice.fromRow(row);
+      return row == null ? null : Invoice.fromRow(row, clock: await _clockOf(workspaceId));
     } on Object catch (e, st) {
       // an address whose last part is no id at all names no invoice
       if (serverErrorCode(e) == PgCode.invalidTextRepresentation) return null;

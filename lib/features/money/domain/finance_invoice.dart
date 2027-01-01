@@ -7,6 +7,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/backend/operation_context.dart' show WorkspaceTarget;
+import '../../../core/time/business_day.dart';
 
 /// Where one of MY invoices stands (the 0067/0068 lifecycle, as the server
 /// derives it).
@@ -295,12 +296,13 @@ class FinanceInvoice {
 
   factory FinanceInvoice.fromJson(Map<String, dynamic> j) {
     final r = JsonReader(j, context: 'finance_invoice');
+    final timezone = r.stringOrNull('workspace_timezone');
     return FinanceInvoice(
       id: r.string('id'),
       workspaceId: r.string('workspace_id'),
       workspaceName: r.stringOr('workspace_name'),
       number: r.stringOr('number'),
-      issuedAt: r.dateTime('issued_at'),
+      issuedAt: onBusinessClock(r.dateTime('issued_at'), timezone),
       dueOn: r.dateTimeOrNull('due_on'),
       totalCents: r.intOrNull('total_cents') ?? 0,
       paidCents: r.intOrNull('paid_cents') ?? 0,
@@ -310,7 +312,7 @@ class FinanceInvoice {
       state: FinanceState.fromWire(r.json['state']),
       reminderCount: r.intOrNull('reminder_count') ?? 0,
       lastReminderAt: r.dateTimeOrNull('last_reminder_at'),
-      timezone: r.stringOrNull('workspace_timezone'),
+      timezone: timezone,
       stillDueCents: r.intOrNull('still_due_cents'),
       awaitingCents: r.intOrNull('awaiting_cents'),
       period: r.stringOrNull('period'),

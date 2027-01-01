@@ -38,6 +38,8 @@ Future<FakeReservationRepository> pumpKiosk(
   // #3620 — the pocket guards walk the kiosk tablet in both orientations.
   Size? size,
   FakeReservationRepository? repo,
+  // #5852 — a clock that goes on while the tablet stands
+  Clock? clock,
   // the door check-in's port, or any other provider a suite answers itself
   List<Override> extra = const [],
 }) async {
@@ -77,7 +79,7 @@ Future<FakeReservationRepository> pumpKiosk(
         nfc: nfc,
         qrScan: qrScan,
         realtime: realtime,
-        clock: kioskClock,
+        clock: clock ?? kioskClock,
       ) + extra,
       child: const DeskiloApp(),
     ),

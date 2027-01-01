@@ -12,6 +12,7 @@ import 'package:deskilo/core/settings/booking_windows.dart';
 import 'package:deskilo/core/settings/directory_windows.dart';
 import 'package:deskilo/core/settings/setting_defaults.g.dart';
 import 'package:deskilo/core/settings/settings.dart';
+import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/members/domain/directory_status.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/reservations/domain/booking_intent.dart';
@@ -151,6 +152,20 @@ void main() {
       final w = BookingWindows.fromSettings(_settings({'booking.walk_up_window_minutes': 90}));
       final short = walkUpWindow(BookingGranularity.minutes15, now, windows: w);
       expect(short.end.difference(short.start), const Duration(minutes: 90));
+    });
+
+    test('ends at the midnight of the business, on a night with a clock change too', () {
+      addTearDown(WorkspaceTime.reset);
+      for (final (zone, lastMinutes, midnight) in [
+        // Sunday 25 October 2026 has 25 hours in Paris, Sunday 28 March 2027 has 23, 1 November 2026 has 25 in New York
+        ('Europe/Paris', DateTime.utc(2026, 10, 25, 22, 50), DateTime.utc(2026, 10, 25, 23)),
+        ('Europe/Paris', DateTime.utc(2027, 3, 28, 21, 50), DateTime.utc(2027, 3, 28, 22)),
+        ('America/New_York', DateTime.utc(2026, 11, 2, 4, 50), DateTime.utc(2026, 11, 2, 5)),
+      ]) {
+        WorkspaceTime.install(zone);
+        final window = walkUpWindow(BookingGranularity.minutes15, lastMinutes);
+        expect(window.end.isAtSameMomentAs(midnight), isTrue, reason: '$zone: ${window.end}');
+      }
     });
   });
 

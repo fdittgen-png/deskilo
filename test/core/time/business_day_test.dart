@@ -57,6 +57,33 @@ void main() {
     expect(sunday.nextBoundary, DateTime.utc(2027, 3, 28, 22));
   });
 
+  test('a moment on the clock of a business stays that moment and reads as the business\'s day and hour', () {
+    for (final (zone, day, hour) in [('Europe/Zurich', 12, 0), ('America/Los_Angeles', 11, 15)]) {
+      final there = onBusinessClock(lateEvening, zone);
+      expect(there.isAtSameMomentAs(lateEvening), isTrue, reason: zone);
+      expect((there.year, there.month, there.day, there.hour, there.minute), (2026, 11, day, hour, 30), reason: zone);
+    }
+    // read in UTC when the zone is not known, never on the device's clock
+    for (final zone in [null, '', 'Mars/Olympus']) {
+      final there = onBusinessClock(lateEvening, zone);
+      expect((there.isUtc, there.day, there.hour), (true, 11, 23), reason: '$zone');
+    }
+  });
+
+  test('a calendar day begins at the first moment it has for the business, and stays that day', () {
+    for (final (zone, day, moment, hour) in [
+      ('Europe/Zurich', DateTime(2026, 11, 11), DateTime.utc(2026, 11, 10, 23), 0),
+      ('America/Los_Angeles', DateTime(2026, 11, 11), DateTime.utc(2026, 11, 11, 8), 0),
+      // the clock goes from midnight to one there: the day has no midnight
+      ('Asia/Beirut', DateTime(2026, 3, 29), DateTime.utc(2026, 3, 28, 22), 1),
+      (null, DateTime(2026, 11, 11), DateTime.utc(2026, 11, 11), 0),
+    ]) {
+      final start = startOfBusinessDay(day, zone);
+      expect(start.isAtSameMomentAs(moment), isTrue, reason: '$zone: $start');
+      expect((start.year, start.month, start.day, start.hour), (day.year, day.month, day.day, hour), reason: '$zone');
+    }
+  });
+
   test('a missing or unknown zone is an unknown day, never the device\'s',
       () {
     expect(businessTodayAt(lateEvening, null), isA<UnknownBusinessDay>());

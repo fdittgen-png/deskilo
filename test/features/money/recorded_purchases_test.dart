@@ -166,7 +166,7 @@ class _Receivables extends Fake implements BusinessReceivablesRepository {
             'state': 'to_collect',
           },
         ],
-      });
+      }, clock: (at) => at);
 }
 
 /// What a business owes, to one supplier.

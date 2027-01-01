@@ -16,7 +16,7 @@ String _termOf(Object? parties) => Invoice.fromRow({
   'currency': 'EUR',
   'signature': 'f',
   'parties': parties,
-}).deliveryTerm;
+}, clock: (at) => at).deliveryTerm;
 
 void main() {
   test('an invoice reads the term its parties keep, exactly as entered', () {

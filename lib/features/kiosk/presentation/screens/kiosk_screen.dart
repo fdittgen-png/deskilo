@@ -55,6 +55,9 @@ import '../widgets/kiosk_success_card.dart';
 /// scanner (they act as keyboards) or entered manually. The badge is sent
 /// straight to the stateless kiosk_act RPC and never stored, so the
 /// member is "signed out" the moment the operation finishes.
+/// What a badge did: the plan, who acted and whether the booking waits for a decision of the business.
+typedef _Done = (KioskActPlan, KioskIdentity, bool waits);
+
 class KioskScreen extends ConsumerStatefulWidget {
   const KioskScreen({super.key});
 
@@ -127,21 +130,19 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
       );
       return;
     }
-    final request = await _askForBadge(title);
-    if (request == null || !mounted) return;
-    // The sheet's dispose stopped BOTH readers (NFC session + camera).
-
-    final done = await _perform(
-      workspace.id,
-      request,
-      title: title,
-      seatId: seatId,
-      levelId: levelId,
+    final done = await _askForBadge(
+      title,
+      act: (request) => _perform(
+        workspace.id,
+        request,
+        title: title,
+        seatId: seatId,
+        levelId: levelId,
+      ),
     );
-    if (done == null) return;
-    final (plan, identity, waits) = done;
+    if (done == null || !mounted) return;
+    final (request, (plan, identity, waits)) = done;
     final booksWindow = plan.booksWindow;
-    if (!mounted) return;
     invalidateBookingData(ref);
 
     // The receipt: who, what, where, until when — self-dismissing, so
@@ -173,52 +174,47 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
     ));
   }
 
-  /// The one sheet of the flow: action, window and badge (#814 -- the gate
+  /// The one sheet of the flow: action, window and badge, which [act] acts on (#814 -- the gate
   /// the app's surfaces ask, asked at the wall too).
-  Future<KioskActRequest?> _askForBadge(String title) async {
+  Future<(KioskActRequest, _Done)?> _askForBadge(
+    String title, {
+    required Future<(_Done?, String? refused)> Function(KioskActRequest request) act,
+  }) {
     final l10n = context.l10n;
-    // #814 — the gate the app's surfaces ask, asked at the wall too.
-    final gate = bookingGateOf(ref);
     final granularity = ref.read(bookingGranularityProvider).value ??
         BookingGranularity.flexible;
     return showKioskActSheet(
       context,
       targetName: title,
       granularity: granularity,
-      now: ref.read(clockProvider).now(),
-      reader: ref.read(nfcUidReaderProvider),
-      nfcEnabled: ref
-          .read(enabledFeaturesSyncProvider)
-          .contains(WorkspaceFeature.nfcBadges),
-      // Camera QR scanning (K3): the wall tablet reads the printed
-      // badge with its camera — the injectable zxing seam keeps tests
-      // camera-free.
-      scanBuilder:
-          qrScanSupported ? ref.read(qrScanWidgetBuilderProvider) : null,
-      explainNoCamera: !qrScanSupported,
-      refusalOf: gate == null
-          ? null
-          : (choice) => gate.refusalFor(
-                start: choice.start,
-                end: choice.end,
-                walkUp: choice.action == SpaceAction.checkIn ||
-                    choice.checkInNow,
-              ),
-      refusalTextOf: gate == null
-          ? null
-          : (refusal) => bookingRefusalText(
-                l10n,
-                refusal,
-                policies: gate.policies,
-                stepMinutes: granularity.stepMinutes,
-              ),
+      act: act,
+      badge: (
+        reader: ref.read(nfcUidReaderProvider),
+        nfcEnabled: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.nfcBadges),
+        // Camera QR scanning (K3): the wall tablet reads the printed
+        // badge with its camera — the injectable zxing seam keeps tests
+        // camera-free.
+        scanBuilder: qrScanSupported ? ref.read(qrScanWidgetBuilderProvider) : null,
+        explainNoCamera: !qrScanSupported,
+      ),
+      // #814 — the gate the app's surfaces ask, asked at the wall too;
+      // #5852 — at the time it is, however long the sheet has been open.
+      refusalOf: (choice) => bookingGateOf(ref)?.refusalFor(
+            start: choice.start,
+            end: choice.end,
+            walkUp: choice.action == SpaceAction.checkIn || choice.checkInNow,
+          ),
+      refusalTextOf: (refusal) => bookingRefusalText(
+            l10n,
+            refusal,
+            policies: ref.read(bookingPoliciesProvider).requireValue,
+            stepMinutes: granularity.stepMinutes,
+          ),
     );
   }
 
-  /// Identifies the badge and acts in one go; the plan it carried out, who
-  /// acted and whether the booking waits for a decision of the business, or
-  /// null once the refusal has been told on the wall.
-  Future<(KioskActPlan, KioskIdentity, bool waits)?> _perform(
+  /// Identifies the badge and acts in one go: what it did, or the refusal in words.
+  Future<(_Done?, String? refused)> _perform(
     String workspaceId,
     KioskActRequest request, {
     required String title,
@@ -257,7 +253,7 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
       debugPrint('kiosk act failed: $e\n$st');
       TraceLogger.instance
           .error('kiosk', 'kiosk act failed', error: e, stackTrace: st);
-      if (!mounted) return null;
+      if (!mounted) return (null, null);
       // #430: bookingErrorText is THE mapper; kiosk cases stay.
       var message = switch (e is ReservationRefused ? e.refusal.kind : null) {
         ReservationRefusalKind.badgeRejected => l10n.kioskBadgeRejected,
@@ -279,10 +275,9 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
               '${l10n.kioskBlockedContactHint(holder)}';
         }
       }
-      AppSnack.error(context, message, replace: true);
-      return null;
+      return (null, message);
     }
-    return (plan, identity, answer.pending);
+    return ((plan, identity, answer.pending), null);
   }
 
   /// The member whose reservation blocks the requested window on the
