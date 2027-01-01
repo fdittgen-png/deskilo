@@ -1,6 +1,6 @@
 # Session skills: after a restart, start here
 
-This page is the one to open after a restart. It holds the line to type in each session and says which skill does what. How the sessions work together is in the [delivery pipeline](Delivery-Pipeline). To start such a team in another repository, use the [first prompt for a team of agents](Agent-Team-Prompt).
+This page is the one to open after a restart. It holds the line to type in each session and says which skill does what. How the sessions work together is in the [delivery pipeline](Delivery-Pipeline). To start such a team in another repository, use the [first prompt for a team of agents](Agent-Team-Prompt). To work without the Mac, from the Claude app, or to come back from there: [Two ways of working](Two-Ways-of-Working).
 
 ## After a restart: one line per window
 
@@ -81,4 +81,4 @@ A session loads a skill by itself when the work matches. Typing its name with a 
 
 The skills are in the repository under `.claude/skills`, the start script in `tool/factory/lane/session_start.sh`. A change goes through an ordinary item and the merge queue. The handoff notes are on the development machine and are not public.
 
-This page is kept in `docs/wiki/Session-Skills.md` and mirrored to the wiki.
+This page is kept in `docs/wiki/Session-Skills.md` and copied to the wiki after each merge.

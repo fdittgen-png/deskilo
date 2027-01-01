@@ -4,6 +4,7 @@ This page is the operating manual for how DesKilo's parallel development session
 
 - To start such a team for another repository: [the first prompt for a team of agents](Agent-Team-Prompt).
 - To bring this team back after a restart: [Session skills](Session-Skills).
+- The other way to run a team, from the Claude app with cloud machines instead of the Mac, and how to change over: [Two ways of working](Two-Ways-of-Working).
 - The general method: [AI project architecture](AI-Project-Architecture). The required checks: [CI and automation](CI-and-Automation).
 
 ## The roles
