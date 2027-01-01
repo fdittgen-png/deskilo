@@ -135,6 +135,11 @@ enum PostingKind {
   bankCost('bank_cost'),
   bankIncome('bank_income'),
 
+  /// The owner's own money, put into the business or taken out of it: the
+  /// bank against [BookRole.ownMoney], no income and no cost.
+  ownMoneyIn('own_money_in'),
+  ownMoneyOut('own_money_out'),
+
   /// The till: the sales of a closed day, a correction of a sale, the money
   /// given back for one outside a counted drawer, and an invoice paid at the
   /// till whose payment was taken back there, on both of its days.

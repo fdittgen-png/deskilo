@@ -56,6 +56,8 @@ const _kindLabels = {
   PostingKind.acquisitionTax: 'Autoliquidation TVA',
   PostingKind.bankCost: "Charge d'un mouvement bancaire",
   PostingKind.bankIncome: "Produit d'un mouvement bancaire",
+  PostingKind.ownMoneyIn: "Apport de l'exploitant ou d'un associé",
+  PostingKind.ownMoneyOut: "Prélèvement de l'exploitant ou d'un associé",
   PostingKind.tillDay: 'Journée de caisse',
   PostingKind.tillCorrection: 'Correction de caisse',
   PostingKind.tillRefund: 'Remboursement de caisse',

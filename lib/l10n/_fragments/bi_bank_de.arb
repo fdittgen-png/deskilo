@@ -27,11 +27,11 @@
   "@biBankUnallocatedTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankInflowsDefinition": "Was auf dem Konto eingegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate.",
+  "biBankInflowsDefinition": "Was auf dem Konto eingegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate und ohne eigenes Geld des Inhabers.",
   "@biBankInflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankOutflowsDefinition": "Was vom Konto abgegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate.",
+  "biBankOutflowsDefinition": "Was vom Konto abgegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate und ohne eigenes Geld des Inhabers.",
   "@biBankOutflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -128,5 +128,6 @@
   "biBankAccountsAdded": "{count, plural, one{{count} Konto} other{{count} Konten}}, eigene Überträge ausgelassen",
   "biBankAccountsAddedIn": "{amount}: {count, plural, one{{count} Konto} other{{count} Konten}}, eigene Überträge ausgelassen",
   "biBankOwnTransferApart": "{amount} zwischen eigenen Konten übertragen, hier nicht gezählt.",
+  "biBankOwnMoneyApart": "{amount} eigenes Geld des Inhabers, hier nicht gezählt.",
   "biBankPartialSum": "Unvollständig: für einige Tage fehlt ein Kontoauszug"
 }
