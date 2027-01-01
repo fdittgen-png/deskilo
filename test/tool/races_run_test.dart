@@ -4,8 +4,8 @@
 // side on copies of the database. The first test pins that none is missing from
 // its list; the others run it over harmless scripts of the same names and pin
 // that a red one is named, fails the run, and reaches the right row of the
-// quality report. The check of sizes takes minutes: it runs in the night, or
-// when somebody names it.
+// quality report. The check of sizes and the upgrade that breaks take minutes:
+// they run in the night, or when somebody names them.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -21,8 +21,11 @@ List<String> _listed() => [
     m[0]!,
 ];
 
-/// The script that only the nightly run starts by itself.
-const _nightly = 'scripts/take_on_volume_check.sh';
+/// The scripts that only the nightly run starts by itself, in their order.
+const _nightly = [
+  'scripts/take_on_volume_check.sh',
+  'scripts/broken_upgrade_check.sh',
+];
 
 /// Runs the runner with [names] in a folder where every script only says which
 /// database it was given; the one called [red] fails. [event] is what started
@@ -49,7 +52,7 @@ Future<({StandInRun run, String outputs, List<String> order})> _races({
       "TWO='${two.map((f) => 'scripts/$f').join(' ')}'",
     ),
   );
-  for (final f in [..._listed(), _nightly]) {
+  for (final f in [..._listed(), ..._nightly]) {
     File('${tree.path}/$f').writeAsStringSync(
       'echo "start $f" >> order; trap \'echo "end $f" >> order\' EXIT; '
       'for d in "\$@"; do mkdir "in_use_\${d##*/}" || exit 9; done; '
@@ -152,28 +155,31 @@ void main() {
     }
   });
 
-  test('the check of sizes runs in the night, or when it is named', () async {
-    expect(File(_nightly).existsSync(), isTrue);
-    final said = '::group::${_nightly.split('/').last}: success';
+  test('what measures its time runs in the night, or when it is named', () async {
+    String said(String f) => '::group::${f.split('/').last}: success';
     final (run: byDay, outputs: _, order: _) = await _races();
-    expect(byDay.output, isNot(contains(said)));
     final (run: byNight, :outputs, :order) = await _races(event: 'schedule');
     expect(byNight.exitCode, 0, reason: byNight.output);
-    expect(byNight.output, contains(said));
+    for (final f in _nightly) {
+      expect(File(f).existsSync(), isTrue, reason: f);
+      expect(byDay.output, isNot(contains(said(f))));
+      expect(byNight.output, contains(said(f)));
+    }
     expect(
       '::group::'.allMatches(byNight.output),
-      hasLength(_listed().length + 1),
+      hasLength(_listed().length + _nightly.length),
     );
     expect(outputs, startsWith('concurrency=success\n'));
-    // it measures how long a call takes, and another script at work would be in the measure
-    expect(order.sublist(order.length - 2), [
-      'start $_nightly',
-      'end $_nightly',
+    // they measure how long something takes, and another script at work would be in the measure
+    expect(order.sublist(order.length - 2 * _nightly.length), [
+      for (final f in _nightly) ...['start $f', 'end $f'],
     ]);
-    final (run: named, outputs: _, order: _) = await _races(
-      names: [_nightly.split('/').last],
-    );
-    expect(named.output, contains(said));
+    for (final f in _nightly) {
+      final (run: named, outputs: _, order: _) = await _races(
+        names: [f.split('/').last],
+      );
+      expect(named.output, contains(said(f)));
+    }
   });
 
   test('named scripts run alone and say nothing for the report', () async {
