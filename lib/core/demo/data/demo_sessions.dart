@@ -132,8 +132,7 @@ String Function(String memberId) _demoNames(Ref ref) => (id) => ref.read(memberN
 List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? Function(Ref ref) zone,
     Future<String> Function(Ref ref, String workspaceId) keptTreatment, DemoRoomRates roomRates) => [
   practitionerEngagementReaderProvider.overrideWith(
-    (ref) => InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements),
-  ),
+    (ref) => InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements)),
   // what the freelance teachers among them earn
   demoSessionFeesOverride(money),
   // the sessions waiting for their engagement, over the same engagements the practitioners' sheets change
@@ -141,9 +140,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
     (ref) => InMemorySessionEngagements(
       engagements: ref.watch(practitionerEngagementReaderProvider),
       sessions: demoEngagementSessions(demoDateOf(money(ref).clock())),
-      now: money(ref).clock,
-    ),
-  ),
+      now: money(ref).clock)),
   sessionResourceRepositoryProvider.overrideWith((ref) => _demoSessionResources(ref, money(ref))),
   samePersonPortProvider.overrideWith(
     (ref) => DemoSamePerson(
