@@ -30,6 +30,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/country_lookup.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/ready_made_templates.dart';
 import '../../helpers/screens/onboarding_flow.dart';
 
 Future<FakeWorkspaceRepository> pump(
@@ -78,6 +79,15 @@ Future<void> pressCreate(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Presses [button], which makes the business, and waits for the answer: a dialog then says what is still to be done.
+Future<void> sends(WidgetTester tester, Finder button) async {
+  await tester.ensureVisible(button);
+  await tester.tap(button);
+  for (var i = 0; i < 5; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
 const intent = CreationIntent(
   requestId: '6b1d3f0e-0000-4000-8000-000000000001',
   name: 'Kraftwerk',
@@ -114,12 +124,35 @@ Future<FakeWorkspaceRepository> reload(WidgetTester tester, InMemoryCreationDraf
   return pump(tester, drafts: drafts);
 }
 
-/// #1660 — a library that could not be read.
+/// #1660 — a library that could not be read, or the one that [answers].
 class _NoTemplates extends FakeWorkspaceRepository {
+  Future<List<WorkspaceTemplate>>? answers;
+
   @override
   Future<List<WorkspaceTemplate>> fetchWorkspaceTemplates() async =>
-      throw Exception('offline');
+      await (answers ?? (throw Exception('offline')));
 }
+
+/// The start of a business of services from the template 'tpl-own' of its owner, kept with what the server answered.
+InMemoryCreationDraftStore keptOwnStart(CreationFailure failure) => InMemoryCreationDraftStore(CreationDraft(
+  userId: 'user-1',
+  savedAt: kTestNow,
+  failure: failure,
+  intent: const CreationIntent(
+    requestId: '6b1d3f0e-0000-4000-8000-000000000002',
+    name: 'Second studio',
+    countryCode: 'FR',
+    currencyCode: 'EUR',
+    timezone: 'Europe/Paris',
+    shape: CreationShape.test,
+    templateId: 'tpl-own',
+    start: BusinessStartDraft(kind: KnownBusinessKind.service),
+    language: 'en',
+  ),
+).encode());
+
+final _unreadStart = find.byKey(const ValueKey('onboarding-confirm-start-unread'));
+final _chosenStart = find.byKey(const ValueKey('onboarding-confirm-template'));
 
 void main() {
   group('the pure contract', () {
@@ -469,5 +502,59 @@ void main() {
     expect(_nothingMade, findsOneWidget, reason: 'the entries come back free to change');
     expect(_pending, findsNothing);
     expect(_withoutTemplate, findsNothing);
+  });
+
+  // The list of the configurations is what asks a business of services where it starts: unread, it says nothing of the start
+  // that was chosen from it.
+  for (final (what, library) in [
+    ('cannot be read', _NoTemplates.new),
+    ('has not come yet', () => _NoTemplates()..answers = Completer<List<WorkspaceTemplate>>().future),
+  ]) {
+    testWidgets('after a refusal and a restart, the chosen template is sent while the list $what', (tester) async {
+      final repo = await pump(tester, drafts: keptOwnStart(CreationFailure.nothingMade), workspace: library());
+      expect(_nothingMade, findsOneWidget);
+      expect(_unreadStart, findsOneWidget, reason: 'the page says that the start stands, and that its name is not read');
+      expect(_withoutTemplate, findsOneWidget);
+      await sends(tester, find.byKey(const ValueKey('onboarding-create')));
+      expect(repo.createRequests.map((r) => r.templateId), ['tpl-own']);
+    });
+
+    testWidgets('only the person gives the template up while the list $what', (tester) async {
+      final drafts = keptOwnStart(CreationFailure.nothingMade);
+      final repo = await pump(tester, drafts: drafts, workspace: library());
+      await tapKey(tester, 'onboarding-create-without-template');
+      expect(repo.createRequests.map((r) => r.templateId), [null]);
+      expect(drafts.value, isNull, reason: 'confirmed, so forgotten');
+    });
+
+    testWidgets('a creation that may have been made is repeated with its template while the list $what', (tester) async {
+      final repo = await pump(tester, drafts: keptOwnStart(CreationFailure.open), workspace: library());
+      expect(_pending, findsOneWidget);
+      expect(_withoutTemplate, findsNothing);
+      await sends(tester, find.text('Retry as sent'));
+      expect(repo.createRequests.map((r) => r.templateId), ['tpl-own']);
+    });
+  }
+
+  testWidgets('the list is read again from the last page, and the chosen template stands there by its name', (tester) async {
+    final library = _NoTemplates();
+    await pump(tester, drafts: keptOwnStart(CreationFailure.nothingMade), workspace: library);
+    expect(_chosenStart, findsNothing);
+    library.answers = Future.value([readyMade('service'), const WorkspaceTemplate(id: 'tpl-own', key: 'own', name: 'My studio')]);
+    await tapKey(tester, 'inline-banner-action');
+    expect(_unreadStart, findsNothing);
+    expect(find.descendant(of: _chosenStart, matching: find.text('My studio')), findsOneWidget);
+  });
+
+  testWidgets('the empty start is chosen on the page of the starts while the list cannot be read', (tester) async {
+    final repo = await pump(tester, drafts: keptOwnStart(CreationFailure.nothingMade), workspace: _NoTemplates());
+    await tapKey(tester, 'onboarding-change-plan');
+    await tapKey(tester, 'template-empty');
+    expect(find.byKey(const ValueKey('onboarding-template-picker')), findsOneWidget, reason: 'the page stays under the person');
+    await tapKey(tester, 'wizard-next');
+    expect(_unreadStart, findsNothing);
+    expect(_withoutTemplate, findsNothing);
+    await pressCreate(tester);
+    expect(repo.createRequests.map((r) => r.templateId), [null]);
   });
 }

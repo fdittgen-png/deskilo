@@ -131,9 +131,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   /// The stored configurations; null while they are not read, and when they cannot be.
   List<WorkspaceTemplate>? get _templates => ref.read(workspaceTemplatesProvider).value;
 
-  /// The screens for what was said so far.
-  List<OnboardingScreenId> get _screens => onboardingScreensOf(_start, _place,
-      hosted: _hosted, readyMade: readyMadeFor(_templates, _start.kind).isNotEmpty);
+  /// The screens for what was said so far. While the configurations are not read, a start chosen from them stands.
+  List<OnboardingScreenId> get _screens => onboardingScreensOf(_start, _place, hosted: _hosted,
+      readyMade: _templates == null ? (_templateId ?? _sent?.templateId) != null : readyMadeFor(_templates, _start.kind).isNotEmpty);
 
   /// The template that is sent: none where the start is not asked, whatever was chosen before.
   String? get _plannedTemplate => _screens.contains(OnboardingScreenId.plan) ? _templateId : null;
