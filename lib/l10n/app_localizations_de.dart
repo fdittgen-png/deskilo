@@ -31640,7 +31640,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String instanceJobServiceFailed(String when) {
-    return 'Die Serverfunktion dieser Aufgabe ist zuletzt am $when fehlgeschlagen.';
+    return 'Die Serverfunktion dieses Auftrags ist zuletzt am $when fehlgeschlagen.';
   }
 
   @override

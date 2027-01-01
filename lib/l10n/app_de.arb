@@ -15352,7 +15352,7 @@
   "instanceJobReasonRefused": "Eine Regel der App lässt es nicht zu.",
   "instanceJobReasonRemoveFailed": "Der Dateispeicher hat nicht geantwortet.",
   "instanceJobReasonServerRestarted": "Die Datenbank wurde während des Laufs neu gestartet.",
-  "instanceJobServiceFailed": "Die Serverfunktion dieser Aufgabe ist zuletzt am {when} fehlgeschlagen.",
+  "instanceJobServiceFailed": "Die Serverfunktion dieses Auftrags ist zuletzt am {when} fehlgeschlagen.",
   "instanceJobServiceNumber": "Nummer im Protokoll des Servers: {reference}",
   "instanceJobStuck": "{count, plural, one{{count} hängt seit {when}} other{{count} hängen, der erste seit {when}}}",
   "instanceJobStuckMore": "{shown, plural, one{Der erste {shown} steht hier.} other{Die ersten {shown} stehen hier.}}",

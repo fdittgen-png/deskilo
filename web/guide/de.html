@@ -8464,6 +8464,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <h4 class="lbl lbl-know">Gut zu wissen</h4>
 <ul>
 <li>Über einem Bericht steht der Name, den das Programm dem fehlgeschlagenen Teil gibt; eine ältere App sendet keinen, dann steht dort die Art des Fehlers. Darunter stehen die Art des Fehlers und die Stelle in der App, die App-Version, die Plattform, die Zeit und sein Code. Er enthält nie, was eine Person eingegeben hat, eine E-Mail-Adresse, den Namen einer Person oder einen Schlüssel.</li>
+<li><strong>Nummer suchen</strong> zeigt den Bericht zu der Nummer, die Ihnen jemand vorgelesen hat. Derselbe Fehler innerhalb einer Stunde sendet einen Bericht und behält seine Nummer. Gibt es keinen Bericht, hat die Person die Berichte ausgeschaltet, nutzt eine ältere App, oder der Bericht wird nicht mehr aufbewahrt. Hat eine Serverfunktion versagt, steht die Zeile auch in deren Protokoll: Die Kennung der Anfrage beginnt dort mit der Nummer.</li>
 <li>Nur der Betreiber der Installation liest sie; die Unternehmen der Installation sehen sie nie.</li>
 <li>In den Einstellungen legen <strong>Fehlerberichte pro Person und Stunde</strong>, <strong>Größter Fehlerbericht</strong> und <strong>Fehlerberichte aufbewahren für</strong> fest, wie viele ankommen, wie groß und wie lange. Jede Person kann Berichte auf ihrem Gerät ausschalten.</li>
 </ul>
@@ -8530,6 +8531,11 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <td><strong>hängt</strong> oder <strong>hängen</strong></td>
 <td>Alles andere hat der Auftrag erledigt. Diese Einträge versucht er bei jedem Lauf erneut.</td>
 <td>Tippen Sie auf den Auftrag: Jeder Eintrag zeigt seine Art, den Grund und eine Kennung zum Kopieren. Sagen Sie dem Betrieb, was zu berichtigen ist. Verweist der Grund auf das Protokoll, sehen Sie dort zur Zeit des letzten Laufs nach.</td>
+</tr>
+<tr>
+<td><strong>Die Serverfunktion dieses Auftrags ist zuletzt am … fehlgeschlagen</strong></td>
+<td>Der Zeitplaner hat die Arbeit übergeben, und die Funktion auf Ihrem Server hat mit einem Fehler geantwortet.</td>
+<td>Der nächste Lauf versucht es erneut. Rückt die Zeit mit jedem Lauf weiter, öffnen Sie das Protokoll der Serverfunktionen (Supabase-Dashboard, Edge Functions, Logs) und suchen Sie die Nummer: Die Kennung der Anfrage beginnt mit ihr.</td>
 </tr>
 <tr>
 <td><strong>Auf diesem Server nicht eingerichtet</strong></td>

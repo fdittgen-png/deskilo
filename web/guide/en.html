@@ -8464,6 +8464,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>A report is headed by the name the program gives the part that failed; an older app sends none, and then the kind of error stands there. Below are the kind of error and where in the app it happened, the app version, the platform, the time and its code. It never carries what a person typed, an e-mail address, a person's name or a key.</li>
+<li><strong>Find a number</strong> shows the report of the number a person read out to you. The same fault within an hour sends one report and keeps its number. A number without a report: the person switched reports off, uses an older app, or the report is no longer kept. If a server function failed, its log has the line too: the request id there begins with the number.</li>
 <li>Only the installation's operator reads them; the businesses on the installation never see them.</li>
 <li>In the settings, <strong>Error reports per person and hour</strong>, <strong>Largest error report</strong> and <strong>Error reports kept for</strong> set how many arrive, how large and for how long. Each person can switch reports off on their device.</li>
 </ul>
@@ -8530,6 +8531,11 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <td><strong>stuck</strong></td>
 <td>The job did all the rest. It tries these records again at every run.</td>
 <td>Tap the job: each record shows its kind, the reason and an id to copy. Tell the business what has to be put right. If the reason points to the log, look there at the time of the last run.</td>
+</tr>
+<tr>
+<td><strong>Its server function last failed on</strong></td>
+<td>The scheduler handed the work over, and the function on your server answered with a failure.</td>
+<td>The next run tries again. If the time moves on with every run, open the log of the server functions (Supabase dashboard, Edge Functions, Logs) and look for the number: the request id of the line begins with it.</td>
 </tr>
 <tr>
 <td><strong>Not set up on this server</strong></td>

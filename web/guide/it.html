@@ -8464,6 +8464,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Una segnalazione ha come titolo il nome che il programma dà alla parte che non ha funzionato; un'app precedente non ne invia, e allora al suo posto c'è il tipo di errore. Sotto ci sono il tipo di errore e il punto dell'app, la versione dell'app, la piattaforma, l'ora e il suo codice. Non contiene mai ciò che una persona ha digitato, un indirizzo e-mail, il nome di una persona o una chiave.</li>
+<li><strong>Cercare un numero</strong> mostra la segnalazione del numero che una persona Le ha letto. Lo stesso errore entro un'ora invia una sola segnalazione e mantiene il suo numero. Se non c'è una segnalazione, la persona le ha disattivate, usa un'app precedente, oppure la segnalazione non è più conservata. Se una funzione del server non è riuscita, la riga è anche nel suo registro: l'identificativo della richiesta vi comincia con il numero.</li>
 <li>Solo l'operatore dell'installazione le legge; le aziende dell'installazione non le vedono mai.</li>
 <li>Nelle impostazioni, <strong>Segnalazioni di errore per persona e ora</strong>, <strong>Dimensione massima di una segnalazione di errore</strong> e <strong>Conservare le segnalazioni di errore per</strong> stabiliscono quante ne arrivano, quanto grandi e per quanto tempo. Ogni persona può disattivare le segnalazioni sul proprio dispositivo.</li>
 </ul>
@@ -8530,6 +8531,11 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <td><strong>bloccato</strong> o <strong>bloccati</strong></td>
 <td>L'attività ha fatto tutto il resto. Riprova questi elementi a ogni esecuzione.</td>
 <td>Tocchi l'attività: ogni elemento mostra il tipo, il motivo e un identificativo da copiare. Dica all'azienda che cosa va corretto. Se il motivo rimanda al registro, guardi lì all'ora dell'ultima esecuzione.</td>
+</tr>
+<tr>
+<td><strong>La sua funzione del server non è riuscita l'ultima volta il</strong></td>
+<td>Il pianificatore ha consegnato il lavoro e la funzione del Suo server ha risposto con un errore.</td>
+<td>L'esecuzione successiva riprova. Se l'ora avanza a ogni esecuzione, apra il registro delle funzioni del server (pannello di Supabase, Edge Functions, Logs) e cerchi il numero: l'identificativo della richiesta comincia con esso.</td>
 </tr>
 <tr>
 <td><strong>Non configurata su questo server</strong></td>
