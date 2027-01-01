@@ -20,7 +20,9 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 /// The business of the statement: its days read as they do without one.
 const _workspace = Workspace(id: 'ws-1', name: 'Space', countryCode: 'US', currencyCode: 'EUR', timezone: 'America/New_York', inviteCode: 'x');
@@ -115,7 +117,7 @@ class BankEntriesPage {
   }
 
   /// Shows the movements on a page of [size], with text [scale] times as large and in [locale], to a person of these
-  /// rights; [panes] as at the desk.
+  /// rights; [panes] as at the desk. [router] puts the page into a router, [more] overrides what the app knows beside it.
   Future<void> pump(
     WidgetTester tester, {
     Size size = const Size(1200, 1600),
@@ -125,12 +127,28 @@ class BankEntriesPage {
     bool canRecordBill = true,
     bool panes = false,
     Locale? locale,
+    List<Override> more = const [],
+    GoRouter Function(Widget home)? router,
   }) async {
     tester.view
       ..physicalSize = size
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final statement = (await bank.fetchStatements('ws-1')).single;
+    final home = Scaffold(
+      body: BankLinesView(
+        workspaceId: 'ws-1',
+        statement: statement,
+        canMatch: canMatch,
+        canReconcile: canReconcile,
+        canRecordBill: canRecordBill,
+        panes: panes,
+      ),
+    );
+    Widget scaled(BuildContext context, Widget? child) => MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
+      child: child!,
+    );
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -143,26 +161,23 @@ class BankEntriesPage {
           memberNamesProvider.overrideWith((ref) async => const {}),
           expenseCategoriesProvider.overrideWith((ref, _) async => categories),
           vatRatesProvider.overrideWith((ref) async => const []),
+          ...more,
         ],
-        child: MaterialApp(
-          locale: locale,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
-            child: child!,
-          ),
-          home: Scaffold(
-            body: BankLinesView(
-              workspaceId: 'ws-1',
-              statement: statement,
-              canMatch: canMatch,
-              canReconcile: canReconcile,
-              canRecordBill: canRecordBill,
-              panes: panes,
-            ),
-          ),
-        ),
+        child: router == null
+            ? MaterialApp(
+                locale: locale,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                builder: scaled,
+                home: home,
+              )
+            : MaterialApp.router(
+                locale: locale,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                builder: scaled,
+                routerConfig: router(home),
+              ),
       ),
     );
     await tester.pumpAndSettle();

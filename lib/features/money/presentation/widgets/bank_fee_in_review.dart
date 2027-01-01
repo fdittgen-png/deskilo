@@ -177,7 +177,7 @@ mixin BankReviewFee<W extends ConsumerStatefulWidget> on ConsumerState<W>, BankR
   /// The fees that stand on the movement, for the sentence the page says at the end.
   List<String> bookedFees() => [
     for (final e in line.booked.entries)
-      if (e.kind == BankEntryKind.fee) '${bankEntryName(context.l10n, e)} ${_amount(e.amountCents)}',
+      if (e.kind == BankEntryKind.fee) '${bankEntryName(context.l10n, e, moneyIn: true)} ${_amount(e.amountCents)}',
   ];
 
   /// Under the invoices: the fee that stands with its way back, and the tick for the difference with its category.
@@ -188,7 +188,7 @@ mixin BankReviewFee<W extends ConsumerStatefulWidget> on ConsumerState<W>, BankR
     return [
       for (final e in line.booked.entries)
         if (e.kind == BankEntryKind.fee)
-          Text('${bankEntryName(l10n, e)} · ${_amount(e.amountCents)}', key: ValueKey('bank-review-fee-${e.id}')),
+          Text('${bankEntryName(l10n, e, moneyIn: true)} · ${_amount(e.amountCents)}', key: ValueKey('bank-review-fee-${e.id}')),
       if (idle != null)
         Align(
           alignment: AlignmentDirectional.centerStart,

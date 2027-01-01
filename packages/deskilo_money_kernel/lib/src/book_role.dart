@@ -53,6 +53,12 @@ enum BookRole {
   cardReceipts('card_receipts', AccountType.asset),
   cashDifference('cash_difference', AccountType.expense),
 
+  /// The owner's own money in the business: capital, or what the business
+  /// owes its partners, by the legal form. A book may keep one account for
+  /// what is put in (qualifier `in`) and one for what is taken out (`out`).
+  /// Only a movement booked as own money needs it.
+  ownMoney('own_money', AccountType.equity),
+
   /// A reason of cash put into or taken out of the drawer, always with the reason's code as its qualifier: an owner's
   /// withdrawal is equity, a purchase a cost. Never required: unmapped, the money waits on [clearing].
   cashReason('cash_reason', AccountType.equity);
@@ -60,12 +66,16 @@ enum BookRole {
   const BookRole(this.wire, this.type);
   final String wire;
 
-  /// The only account type this role may book to; for [cashReason] the usual one ([takes] says what fits).
+  /// The only account type this role may book to; for [cashReason] and [ownMoney] the usual one ([takes] says what fits).
   final AccountType type;
 
   /// Whether an account of [given] type fits this role. The money of a cash reason goes anywhere but to revenue: it is no
-  /// sale.
-  bool takes(AccountType given) => this == cashReason ? given != AccountType.income : given == type;
+  /// sale. Own money is no result either way: it goes to capital or to a debt.
+  bool takes(AccountType given) => switch (this) {
+    cashReason => given != AccountType.income,
+    ownMoney => given == AccountType.equity || given == AccountType.liability,
+    _ => given == type,
+  };
 
   /// The roles that stand by themselves; [cashReason] is only ever mapped for one reason.
   static final List<BookRole> standing = List.unmodifiable(values.where((r) => r != cashReason));

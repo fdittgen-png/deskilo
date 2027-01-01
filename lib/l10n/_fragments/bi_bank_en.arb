@@ -27,11 +27,11 @@
   "@biBankUnallocatedTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankInflowsDefinition": "What entered the account: every line of the imported statements booked in the period, duplicates left out.",
+  "biBankInflowsDefinition": "What entered the account: every line of the imported statements booked in the period, duplicates and the owner's own money left out.",
   "@biBankInflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankOutflowsDefinition": "What left the account: every line of the imported statements booked in the period, duplicates left out.",
+  "biBankOutflowsDefinition": "What left the account: every line of the imported statements booked in the period, duplicates and the owner's own money left out.",
   "@biBankOutflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -152,6 +152,16 @@
     "placeholders": {
       "amount": {
         "type": "String"
+      }
+    }
+  },
+  "biBankOwnMoneyApart": "{amount} of the owner's own money, not counted here.",
+  "@biBankOwnMoneyApart": {
+    "description": "Analytics, under what entered or left an account: the owner's own money put in or taken out, which the figure leaves out; the amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "CHF 5,000.00"
       }
     }
   },

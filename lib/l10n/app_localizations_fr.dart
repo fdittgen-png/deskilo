@@ -960,6 +960,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get acctKindOther => 'Autre écriture';
 
   @override
+  String get acctKindOwnMoneyIn => 'Apport personnel';
+
+  @override
+  String get acctKindOwnMoneyOut => 'Prélèvement personnel';
+
+  @override
   String get acctKindReceipt => 'Encaissement';
 
   @override
@@ -4808,6 +4814,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankOutUndoPayment => 'Annuler un paiement';
 
   @override
+  String bankOwnMoneyAccount(String account) {
+    return 'Dans la comptabilité, il va au compte $account.';
+  }
+
+  @override
+  String get bankOwnMoneyBody =>
+      'L’argent que l’exploitant ou un associé apporte à l’entreprise ou en retire n’est ni un produit ni une charge. Il ne compte ni dans le résultat ni dans la déclaration de TVA.';
+
+  @override
+  String get bankOwnMoneyNoAccount =>
+      'Aucun compte n’est encore choisi pour lui dans la comptabilité. Vous pouvez le comptabiliser maintenant ; un fichier pour le comptable qui le contient attend que quelqu’un en choisisse un.';
+
+  @override
+  String get bankOwnMoneyWasPrivate =>
+      'Ce mouvement a été mis de côté comme privé : la comptabilité ne le contient pas. Comptabilisé ici, il y entre. Aucun autre mouvement ne change.';
+
+  @override
   String get bankPageBack => 'Retour aux relevés';
 
   @override
@@ -5813,7 +5836,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biBankInflowsDefinition =>
-      'Ce qui est entré sur le compte : chaque ligne des relevés importés comptabilisée dans la période, doublons exclus.';
+      'Ce qui est entré sur le compte : chaque ligne des relevés importés comptabilisée dans la période, doublons et argent personnel de l\'exploitant exclus.';
 
   @override
   String get biBankInflowsTitle => 'Entrées en banque';
@@ -5823,10 +5846,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biBankOutflowsDefinition =>
-      'Ce qui est sorti du compte : chaque ligne des relevés importés comptabilisée dans la période, doublons exclus.';
+      'Ce qui est sorti du compte : chaque ligne des relevés importés comptabilisée dans la période, doublons et argent personnel de l\'exploitant exclus.';
 
   @override
   String get biBankOutflowsTitle => 'Sorties de banque';
+
+  @override
+  String biBankOwnMoneyApart(String amount) {
+    return '$amount d\'argent personnel de l\'exploitant, non comptés ici.';
+  }
 
   @override
   String biBankOwnTransferApart(String amount) {
@@ -10223,6 +10251,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookQualifierOther => 'autres moyens de paiement';
 
   @override
+  String get bookQualifierOwnMoneyIn => 'apporté';
+
+  @override
+  String get bookQualifierOwnMoneyOut => 'prélevé';
+
+  @override
   String get bookQualifierRefusedSale => 'espèces d\'une vente refusée';
 
   @override
@@ -10318,6 +10352,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bookRoleOtherIncome => 'Autres produits';
+
+  @override
+  String get bookRoleOwnMoney => 'Argent personnel de l\'exploitant';
 
   @override
   String get bookRolePrepayments => 'Charges constatées d\'avance';
@@ -29046,6 +29083,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpTopicLegalIdentity => 'Identité légale';
+
+  @override
+  String get helpTopicOwnMoney => 'Apport ou prélèvement personnel';
 
   @override
   String get helpTopicReadiness => 'recevabilité';

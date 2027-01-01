@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.bank_line_entries_json(p_line_id uuid)
  SET search_path TO 'public'
 AS $function$
   select coalesce(jsonb_agg(jsonb_build_object(
-           'id', e.id, 'kind', case when e.direction = 'income' then 'income' when l.amount_cents > 0 then 'fee' else 'cost' end,
+           'id', e.id, 'kind', case when e.direction in ('income', 'own') then e.direction when l.amount_cents > 0 then 'fee' else 'cost' end,
            'category_id', e.category_id, 'category_code', c.code, 'category', e.category,
            'amount_cents', e.amount_cents, 'vat_percent', e.vat_percent, 'tax_cents', e.tax_cents,
            'deductible_cents', e.deductible_cents, 'day', e.entry_day, 'note', e.note,

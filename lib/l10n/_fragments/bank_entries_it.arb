@@ -17,5 +17,10 @@
   "refusalBankFeeNeeded": "I pagamenti o il ricavo di questo movimento richiedono questa commissione: ne annulli prima uno. Nulla è stato modificato.",
   "bankLastTime": "Come l’ultima volta ({day}): {what}",
   "bankLastTimeRetired": "L’ultima volta ({day}): {what}. Questa categoria non è più in uso: ne scelga un’altra.",
-  "bankLastTimeSetAside": "Mettere da parte {amount} come {what}"
+  "bankLastTimeSetAside": "Mettere da parte {amount} come {what}",
+  "bankOwnMoneyBody": "Il denaro che il titolare o un socio versa nell’attività o ne preleva non è né un ricavo né un costo. Non conta in nessun risultato e in nessuna dichiarazione IVA.",
+  "bankOwnMoneyAccount": "Nella contabilità va sul conto {account}.",
+  "bankOwnMoneyNoAccount": "Nella contabilità non è ancora scelto un conto per questo denaro. Può registrarlo ora; un file per il commercialista che lo contiene attende finché qualcuno ne sceglie uno.",
+  "bankOwnMoneyWasPrivate": "Questo movimento è stato messo da parte come privato: non è nella contabilità. Registrato qui, vi entra. Nessun altro movimento cambia.",
+  "helpTopicOwnMoney": "Denaro proprio versato o prelevato"
 }

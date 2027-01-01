@@ -153,6 +153,7 @@
   "user.money.bank.accounts": "Comptes bancaires",
   "user.money.bank.lines": "Affecter les mouvements bancaires",
   "user.money.bank.cards": "Ventes par carte de la caisse",
+  "user.money.bank.own": "Apport ou prélèvement personnel",
   "user.money.use.catalogue": "Catalogue des abonnements et carnets",
   "user.money.expense.categories": "Catégories de dépenses",
   "user.money.service.categories": "Catégories de services",

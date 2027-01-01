@@ -6,6 +6,6 @@ CREATE OR REPLACE FUNCTION public.bank_line_booked_cents(l bank_statement_lines)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select coalesce(sum(case when (e.direction = 'income') = (l.amount_cents > 0) then e.amount_cents else -e.amount_cents end), 0)::bigint
+  select coalesce(sum(case when e.direction = 'own' or (e.direction = 'income') = (l.amount_cents > 0) then e.amount_cents else -e.amount_cents end), 0)::bigint
     from public.bank_line_entries_of(l.id) e;
 $function$
