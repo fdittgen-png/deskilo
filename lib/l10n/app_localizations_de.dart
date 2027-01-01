@@ -31268,6 +31268,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get instanceJobKindPass => 'Karte für Kurse';
 
   @override
+  String instanceJobKindPaymentMessages(String provider) {
+    return 'Zahlungsmeldungen von $provider für einen Betrieb';
+  }
+
+  @override
   String get instanceJobKindPerson => 'Konto';
 
   @override
@@ -31480,6 +31485,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get instanceJobReasonOther =>
       'Der Fehler steht im Protokoll der Datenbank.';
+
+  @override
+  String get instanceJobReasonPaymentAccessMissing =>
+      'Der Zugang zum Zahlungsanbieter fehlt, niemand kann seine Meldungen über Zahlungen und Erstattungen lesen. Tragen Sie ihn neu ein.';
 
   @override
   String get instanceJobReasonRefused =>

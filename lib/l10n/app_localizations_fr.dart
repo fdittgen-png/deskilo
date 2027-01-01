@@ -31306,6 +31306,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get instanceJobKindPass => 'Carte de cours';
 
   @override
+  String instanceJobKindPaymentMessages(String provider) {
+    return 'Messages de paiement de $provider pour une entreprise';
+  }
+
+  @override
   String get instanceJobKindPerson => 'Compte';
 
   @override
@@ -31520,6 +31525,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get instanceJobReasonOther =>
       'L\'erreur figure dans le journal de la base de données.';
+
+  @override
+  String get instanceJobReasonPaymentAccessMissing =>
+      'L\'accès au prestataire de paiement manque : personne ne peut lire ses messages sur les paiements et les remboursements. Saisissez-le de nouveau.';
 
   @override
   String get instanceJobReasonRefused =>

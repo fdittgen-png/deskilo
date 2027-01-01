@@ -11758,7 +11758,6 @@ Your server does part of the work by itself, at set times: payment reminders, in
 - The page names no business and no person, only ids. The server refuses it to everybody but its operator.
 - Without a scheduler, some of the work is done when somebody opens Finances; the job then says **Done when somebody opens Finances**. The others wait.
 - **files found, nothing removed** is no fault: the clean-up only reports the files that belong to no invoice.
-- **Payment messages from Stripe for a business**, or from another provider: a customer paid or got money back, and the access of that business to the provider is missing. The provider repeats such a message for about three days, Mollie for about one. Tell the business to enter its access again, and to look up at the provider what came before. The line goes within the hour after that.
 - A job with a technical name instead of a sentence comes from a server that is newer than your app. Update the app.
 - The check of the server reports the same: **Run the security check** in the app, or `dart run tool/instance.dart doctor` in a terminal.
 

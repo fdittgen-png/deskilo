@@ -30951,6 +30951,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get instanceJobKindPass => 'Pass for classes';
 
   @override
+  String instanceJobKindPaymentMessages(String provider) {
+    return 'Payment messages from $provider for a business';
+  }
+
+  @override
   String get instanceJobKindPerson => 'Account';
 
   @override
@@ -31158,6 +31163,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instanceJobReasonOther => 'The log of the database has the error.';
+
+  @override
+  String get instanceJobReasonPaymentAccessMissing =>
+      'The access to the payment provider is missing, so nobody can read its messages about payments and refunds. Enter it again.';
 
   @override
   String get instanceJobReasonRefused => 'A rule of the app does not allow it.';

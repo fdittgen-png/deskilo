@@ -11758,7 +11758,6 @@ Il Suo server fa da solo una parte del lavoro, a orari fissi: solleciti di pagam
 - La pagina non nomina nessuna azienda e nessuna persona, solo identificativi. Il server la rifiuta a tutti tranne che al suo operatore.
 - Senza pianificatore, una parte del lavoro si fa quando qualcuno apre Finanze; l'attività dice allora **Si fa quando qualcuno apre Finanze**. Le altre aspettano.
 - **file trovati, nulla rimosso** non è un errore: la pulizia segnala soltanto i file che non appartengono a nessuna fattura.
-- **Messaggi di pagamento di Stripe per un'azienda**, o di un altro fornitore: un cliente ha pagato o ha ricevuto un rimborso, e manca l'accesso di quell'azienda al fornitore. Il fornitore ripete un tale messaggio per circa tre giorni, Mollie per circa uno. Dica all'azienda di inserire di nuovo il suo accesso e di verificare presso il fornitore ciò che è più vecchio. La riga sparisce entro l'ora successiva.
 - Un'attività con un nome tecnico invece di una frase viene da un server più recente della Sua app. Aggiorni l'app.
 - Il controllo del server segnala le stesse cose: **Avvia il controllo di sicurezza** nell'app, oppure `dart run tool/instance.dart doctor` in un terminale.
 

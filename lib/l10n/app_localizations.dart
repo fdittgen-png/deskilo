@@ -46436,6 +46436,12 @@ abstract class AppLocalizations {
   /// **'Pass for classes'**
   String get instanceJobKindPass;
 
+  /// Diagnostics, Jobs, one stuck record: messages of a payment provider for one business that nobody can read, because the access is missing. The placeholder is the name of the provider, a brand such as Stripe or PayPal.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment messages from {provider} for a business'**
+  String instanceJobKindPaymentMessages(String provider);
+
   /// Diagnostics, Jobs, one stuck record: the kind of record person.
   ///
   /// In en, this message translates to:
@@ -46771,6 +46777,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The log of the database has the error.'**
   String get instanceJobReasonOther;
+
+  /// Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is payment_access_missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The access to the payment provider is missing, so nobody can read its messages about payments and refunds. Enter it again.'**
+  String get instanceJobReasonPaymentAccessMissing;
 
   /// Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is refused.
   ///

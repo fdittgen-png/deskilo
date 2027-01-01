@@ -31156,6 +31156,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get instanceJobKindPass => 'Bono de clases';
 
   @override
+  String instanceJobKindPaymentMessages(String provider) {
+    return 'Mensajes de pago de $provider para una empresa';
+  }
+
+  @override
   String get instanceJobKindPerson => 'Cuenta';
 
   @override
@@ -31368,6 +31373,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get instanceJobReasonOther =>
       'El error está en el registro de la base de datos.';
+
+  @override
+  String get instanceJobReasonPaymentAccessMissing =>
+      'Falta el acceso al proveedor de pagos: nadie puede leer sus mensajes sobre pagos y reembolsos. Introdúzcalo de nuevo.';
 
   @override
   String get instanceJobReasonRefused =>
