@@ -81,8 +81,11 @@ if [ "$(asql -d postgres -At -c "select count(*) from pg_database where datname 
 fi
 OWNER="$(asql -d postgres -At -c "select pg_get_userbyid(datdba) from pg_database where datname = 'postgres'")"
 drop_ours
-# copy_of SOURCE NEW: Postgres copies only a database nobody is connected to, and every call here ends its session.
-copy_of() { asql -d postgres -q -v ON_ERROR_STOP=1 -c "create database $2 template $1 owner $OWNER" || fail "could not copy $1 to $2"; }
+# copy_of SOURCE NEW: Postgres copies only a database nobody is connected to, and a session that has just ended may still be there.
+copy_of() {
+  asql -d postgres -q -At -c "select count(pg_terminate_backend(pid)) from pg_stat_activity where datname = '$1'" >/dev/null
+  asql -d postgres -q -v ON_ERROR_STOP=1 -c "create database $2 template $1 owner $OWNER" || fail "could not copy $1 to $2"
+}
 
 # ---------------------------------------------------------------- the migrations
 version_of() { local n="${1##*/}"; n="${n%%_*}"; echo "$((10#$n))"; }
@@ -197,7 +200,7 @@ psq "$SERVER" -q -v ON_ERROR_STOP=1 < supabase/restore/seed.sql > "$OUT/seed.log
 asql -d "$SERVER" -q -v ON_ERROR_STOP=1 -v n="$BOOKINGS" <<'SQL' || fail "could not write the bookings"
 set session_replication_role = replica;
 insert into public.reservations
-select (jsonb_populate_record(r, jsonb_build_object('id', gen_random_uuid(), 'starts_at', t, 'ends_at', t + interval '1 hour'))).*
+select (jsonb_populate_record(null::public.reservations, to_jsonb(r) || jsonb_build_object('id', gen_random_uuid(), 'starts_at', t, 'ends_at', t + interval '1 hour'))).*
   from (select r.* from public.reservations r join public.workspaces w on w.id = r.workspace_id where w.name = 'Restore A' order by r.starts_at limit 1) r
  cross join lateral (select date_trunc('year', now()) - interval '1 year' - g * interval '1 hour' as t from generate_series(1, :n) g) x;
 SQL
