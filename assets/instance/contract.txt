@@ -5915,7 +5915,7 @@ routine public.bank_line_refund_core(p_actor uuid, p_line_id uuid, p_invoice_id 
 routine public.bank_line_refunded_cents(p_line_id uuid) -> bigint | function | definer | stable | exec:service_role | body:8df6412c78d8
 routine public.bank_line_returnable(l bank_statement_lines) -> boolean | function | invoker | stable | exec:service_role | body:90e8699acdfd
 routine public.bank_line_status(l bank_statement_lines) -> text | function | definer | stable | exec:service_role | body:d1022608fbfb
-routine public.bank_line_supplier_money(l bank_statement_lines, p_matches boolean, p_reads boolean, p_opens_bills boolean) -> jsonb | function | definer | stable | exec:service_role | body:9be0e4d5c598
+routine public.bank_line_supplier_money(l bank_statement_lines, p_matches boolean, p_reads boolean, p_opens_bills boolean) -> jsonb | function | definer | stable | exec:service_role | body:3bb7f1685eb9
 routine public.bank_line_take_back(p_ws uuid, p_me uuid, p_line_id uuid, p_ledger_id uuid, p_reason text, p_request_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:0dc0ff073566
 routine public.bank_line_take_back_idle(p_ws uuid, p_me uuid, p_line_id uuid, p_payments uuid[], p_reason text, p_request_id uuid) -> void | function | definer | volatile | exec:service_role | body:1d1fac48648a
 routine public.bank_line_text_key(p_text text) -> text | function | invoker | immutable | exec:service_role | body:72791610f3f7
@@ -8135,6 +8135,7 @@ routine public.party_links_v1(p_workspace_id uuid, p_kind text) -> jsonb | funct
 routine public.passes_ending_on(p_workspace_id uuid, p_today date) -> TABLE(entitlement_id uuid, member_id uuid, pass text, sessions_left integer, valid_until date) | function | definer | stable | exec:service_role | body:82fe885a5382
 routine public.passes_ending_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e67458ba8e34
 routine public.pay_bill_from_bank_line_v1(p_line_id uuid, p_obligation_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3d918f161358
+routine public.pay_credited_bill_from_bank_line_v1(p_line_id uuid, p_obligation_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:32e7d52b5c61
 routine public.payment_adjustment_asked_for() -> interval | function | invoker | immutable | exec:service_role | body:c7d5aad33ee9
 routine public.payment_adjustment_choices_v1(p_intent_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2b9e9099da8b
 routine public.payment_adjustment_holds(p_state text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:323c59e2aa99
@@ -8400,6 +8401,7 @@ routine public.purchase_lines_goods_vat() -> trigger | function | definer | vola
 routine public.purchase_lines_guard() -> trigger | function | definer | volatile | exec:service_role | body:4027b9abb41d
 routine public.purchase_lines_keep_variants(p_was jsonb, p_lines jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:83deb4c550b0
 routine public.purchase_needs_other_payer(p_ob purchase_obligations, p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:17ab3bbff477
+routine public.purchase_notes_to_give_back(p_obligation_id uuid) -> TABLE(allocation_id uuid, credit_document_id uuid, supplier_credit_id uuid, amount_cents bigint, place bigint) | function | definer | stable | exec:service_role | body:c3b648d9df4f
 routine public.purchase_obligation_credit_link() -> trigger | function | definer | volatile | exec:service_role | body:72014b7ada91
 routine public.purchase_obligation_invoice(p_ob purchase_obligations) -> jsonb | function | definer | stable | exec:service_role | body:1b9672ee6aa2
 routine public.purchase_obligation_json(p_ob purchase_obligations) -> jsonb | function | definer | stable | exec:service_role | body:bd21c682ca75
@@ -9738,7 +9740,7 @@ routine public.system_column_names() -> text[] | function | invoker | immutable 
 routine public.system_columns_stamp() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:2b7e86221cdb
 routine public.tables_open_at_rest() -> TABLE(table_name text, reason text) | function | invoker | immutable | exec:service_role | body:8eefb86bdbc6
 routine public.tables_with_business_elsewhere() -> text[] | function | invoker | immutable | exec:service_role | body:600f4c013973
-routine public.take_back_supplier_credit_note_v1(p_workspace_id uuid, p_credit_id uuid, p_revision integer, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a7c9b0d22db5
+routine public.take_back_supplier_credit_note_v1(p_workspace_id uuid, p_credit_id uuid, p_revision integer, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6faeab981d66
 routine public.take_bank_line_payment_v1(p_line_id uuid, p_member_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:27488b5df9f8
 routine public.take_counterpart_v1(p_workspace_id uuid, p_id uuid, p_digest text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4102849cb0b2
 routine public.take_invoice_payment_v1(p_workspace_id uuid, p_invoice_id uuid, p_amount_cents integer, p_method text, p_paid_on date, p_note text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:82ae10c807aa
