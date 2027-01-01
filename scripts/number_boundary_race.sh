@@ -9,10 +9,12 @@
 #   (B) another business uses the same prefix: it waits for nobody, and has an F-10000 too;
 #   (P) two invoices at once after the turn of the period: the new period begins at 1, still filled up to four digits;
 #   (T) two tills sell at once: the close of the day and its entry in the books name T-9999 first and T-10000 last.
-# pgTAP 1570 holds the same one after the other. Fresh ids per run; invoices cannot be deleted, so its rows stay.
+# pgTAP 1570 holds the same one after the other. Fresh ids per run and the businesses named by it; invoices cannot be
+# deleted, so its rows stay.
 set -euo pipefail
 url=${1:?usage: number_boundary_race.sh DATABASE_URL}
 uid() { uuidgen | tr 'A-Z' 'a-z'; }
+RUN="$$"
 ws=$(uid); other=$(uid); owner=$(uid); customer=$(uid); other_customer=$(uid)
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
@@ -22,7 +24,7 @@ psql "$url" -X -q -v ON_ERROR_STOP=1 <<SQL
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 values ('$owner', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '$owner@number-boundary.test', '', now(), now(), now());
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, vat_id, legal_id, street, city, postal_code, feature_flags)
-select w, 'Number boundary', 'FR', 'EUR', 'Europe/Paris', '$owner', 'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
+select w, 'Number boundary $RUN', 'FR', 'EUR', 'Europe/Paris', '$owner', 'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
        '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true}'
   from unnest(array['$ws', '$other']::uuid[]) w;
 update public.workspaces set vat_regime_confirmed_at = now() where id in ('$ws', '$other');

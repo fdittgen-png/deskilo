@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Document numbers stand in the order their series issued them: digits count by their value, so 10000 comes after 9999, and a
+// new period after the one before. The order is total and the same as that of the database.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:test/test.dart';
 

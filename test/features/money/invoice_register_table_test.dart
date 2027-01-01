@@ -134,7 +134,7 @@ void main() {
     }
     await _pump(tester, money);
     await tester.tap(_k('records-sort-number'));
-    await tester.pumpAndSettle();
+    await tester.pump();
     double rowOf(int i) => tester.getTopLeft(_k('records-row-${money.invoices[i].id}')).dy;
     expect(rowOf(1), lessThan(rowOf(0)), reason: '9999 before 10000');
     expect(rowOf(0), lessThan(rowOf(2)), reason: '10000 before 10001');

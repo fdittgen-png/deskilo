@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A series never shortens a number: one that has used all its digits gets one more, and the series says so beforehand, from the
+// last tenth of its numbers on.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:test/test.dart';
 
