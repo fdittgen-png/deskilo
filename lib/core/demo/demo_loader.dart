@@ -130,7 +130,8 @@ class LookGate extends ConsumerWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => _PartGate(load: () => _loadForLook(ref), builder: () => look.buildLookWorkspace(child));
+  Widget build(BuildContext context, WidgetRef ref) =>
+      _PartGate(load: () => _loadForLook(ref), builder: () => look.buildLookWorkspace(child));
 }
 
 class _PartGate extends ConsumerStatefulWidget {

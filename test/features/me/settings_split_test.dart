@@ -4,6 +4,7 @@
 // Settings keep the way there, the badge and PIN of the membership, and
 // the per-space override named as the exception it is.
 import 'package:deskilo/core/demo/data/personal_preferences_repository.dart';
+import 'package:deskilo/core/looking_around/look_providers.dart';
 import 'package:deskilo/features/profile/domain/personal_preferences.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,6 +23,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(router.state.uri.toString(), '/me?tab=me');
     expect(find.byKey(const ValueKey('settings-photo')), findsOneWidget);
+  });
+
+  testWidgets('a visitor to an example business has no account: no way to Me, and nothing to sign out of', (tester) async {
+    final router = await pumpMeApp(tester, extraOverrides: [oldMe(), lookingAroundProvider.overrideWithValue(true)]);
+    await pushTo(tester, router, '/settings');
+    expect(find.byKey(const ValueKey('settings-help-action')), findsOneWidget);
+    for (final key in ['settings-space-back-to-me', 'settings-open-me', 'settings-about-section-auth-sign-out']) {
+      expect(find.byKey(ValueKey(key), skipOffstage: false), findsNothing, reason: key);
+    }
   });
 
   testWidgets('a per-space override is shown as the exception', (tester) async {

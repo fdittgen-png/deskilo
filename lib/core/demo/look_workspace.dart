@@ -68,7 +68,12 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
   @override
   void initState() {
     super.initState();
-    _own = (zone: WorkspaceTime.installedName, hours: WorkHours.current, currency: WorkspaceCurrency.code, words: Lexicon.installed);
+    _own = (
+      zone: WorkspaceTime.installedName,
+      hours: WorkHours.current,
+      currency: WorkspaceCurrency.code,
+      words: Lexicon.installed,
+    );
   }
 
   @override
