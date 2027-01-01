@@ -494,4 +494,4 @@ $function$;
 revoke execute on function public.session_change_set_publish(uuid, uuid, int, uuid) from public, anon;
 grant execute on function public.session_change_set_publish(uuid, uuid, int, uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1570);
+select public.set_deskilo_schema_version(1576);

@@ -111,7 +111,7 @@ grant execute on all functions in schema pg_temp to authenticated;
 
 do $setup$ begin delete from public.push_config; perform pg_temp.at('07:00'); end $setup$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'begun1570-' || n || '@example.test',
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'begun1576-' || n || '@example.test',
        '', now(), now(), now() from generate_series(1, 3) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags) values
   (pg_temp.u(101), 'Studio begun', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
