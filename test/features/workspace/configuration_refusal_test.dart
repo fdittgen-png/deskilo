@@ -124,6 +124,28 @@ void main() {
       );
     });
 
+    test('#5862 -- what was sold at a rate of another country arrives without it, and is named', () {
+      final priced = <String, Object?>{
+        'workspace': {'currency_code': 'EUR', 'country_code': 'FR'},
+        'tables': {
+          'accessories': [
+            {'name': 'Monitor', 'price_cents': 300, 'vat_rate': 'TVA 20 %'},
+            {'name': 'Lamp', 'price_cents': 100},
+          ],
+        },
+      };
+      final r = fenceDemoConfiguration(priced, currency: 'EUR', country: 'DE');
+      expect([for (final x in r.refused) (x.entity, x.code, x.name, x.field)], [
+        ('accessories', ConfigurationRefusalCode.vatRate, 'Monitor', 'vat_rate'),
+      ]);
+      expect((r.configuration['tables']! as Map)['accessories'], [
+        {'name': 'Monitor', 'price_cents': 300},
+        {'name': 'Lamp', 'price_cents': 100},
+      ]);
+      final here = fenceDemoConfiguration(priced, currency: 'EUR', country: 'FR');
+      expect(here.refused, isEmpty, reason: 'in its own country the rate is the same one');
+    });
+
     test('a file that states neither is taken whole', () {
       final r = fenceDemoConfiguration(
         {'tables': file['tables']},

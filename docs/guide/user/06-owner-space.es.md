@@ -2303,6 +2303,8 @@ Usted quiere usar una configuración preparada sin perder lo que tiene. Una vist
 
 - Lo que usted creó con el mismo nombre queda como está, y la vista previa lo nombra.
 - Cuando cambió el nombre o quitó algo que trajo una versión anterior, la vista previa lo nombra en «Renombrado o quitado aquí». Marque esa parte y llega de nuevo, junto a lo que ya tiene.
+- Una función que usted usa no se desactiva nunca. Lo que la configuración tiene activado se activa.
+- Encima del botón, la app dice lo que no llega: los precios en otra moneda y los tipos de IVA de otro país. Las cosas en sí llegan; elija después su tipo de IVA.
 - Lo que llega sin precio queda desactivado hasta que usted fije uno. Después, **No aplicado** nombra lo que no llegó, y **Aún por hacer aquí** lo que queda por hacer.
 - Cuando hay una versión más nueva, la tarjeta lo dice y nombra la versión que usted usa. **Ver las novedades** abre la misma vista previa: nada se actualiza solo. Un lugar que tiene otro nombre en la versión nueva llega junto al antiguo.
 

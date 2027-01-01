@@ -129,6 +129,10 @@
   "@tillOfflineReasonClock": {
     "description": "#4373 why the server refused an offline sale: Clock"
   },
+  "tillOfflineReasonPass": "It holds a pass, and nobody was named to hold it.",
+  "@tillOfflineReasonPass": {
+    "description": "#5649 why the server refused an offline sale: it holds a pass, which needs a named customer; stands inside tillOfflineReportRefused"
+  },
   "tillOfflineReasonOther": "The till rules refused it.",
   "@tillOfflineReasonOther": {
     "description": "#4373 why the server refused an offline sale: Other"

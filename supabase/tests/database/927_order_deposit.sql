@@ -5,7 +5,7 @@
 -- is not known, nothing changes. What the issuer misses is kept on the payment, and a command makes the deposit later, once.
 -- A payment taken back credits its deposit in full. Rolled back.
 begin;
-select plan(66);
+select plan(67);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00568110' || lpad(n::text, 4, '0'))::uuid;
@@ -201,6 +201,22 @@ select is((select jsonb_agg(x - 'invoice_id' - 'number' - 'asked_on') from jsonb
 select is(pg_temp.pay(current_setting('dep.a'), 90001, 502), 'ERR DKC18 90000', 'what a deposit used still counts against the total');
 do $$ begin perform set_config('dep.f1', pg_temp.final_invoice(current_setting('dep.a'), 601), false); end $$;
 select is((select total_cents from public.invoices where id = current_setting('dep.f1')::uuid), 90000, 'the final invoice leaves 900.00 to pay');
+-- the customer reads German: the next deposit and the invoice that takes it off are German, line and paper (1585)
+do $$ begin
+  insert into public.member_preference_overrides (member_id, preferences) values (current_setting('dep.customer')::uuid, '{"preferred_locale": "de"}');
+  update public.members set status = status where id = current_setting('dep.customer')::uuid;
+  perform set_config('dep.g', pg_temp.new_order(jsonb_build_array(pg_temp.line('100'))), false);
+  perform set_config('dep.gl', pg_temp.paid(current_setting('dep.g'), 5000, 503)::text, false);
+  perform set_config('dep.gf', pg_temp.final_invoice(current_setting('dep.g'), 603), false);
+end $$;
+select is((select string_agg(i.document_language || ': ' || (i.lines -> -1 ->> 'label'), ' | ' order by i.total_cents, i.number) from public.invoices i
+            where i.id in (current_setting('dep.gf')::uuid, (select d.invoice_id from public.customer_quote_deposits d where d.payment_ledger_id = current_setting('dep.gl')::uuid))),
+  (select 'de: Anzahlung: Auftrag ' || o.reference || ' | de: Abzüglich Anzahlungsrechnung Nr. ' || i.number from public.customer_orders o, public.customer_quote_deposits d
+     join public.invoices i on i.id = d.invoice_id where o.id = current_setting('dep.g')::uuid and d.payment_ledger_id = current_setting('dep.gl')::uuid), 'an order of a customer who reads German: both lines are German');
+do $$ begin
+  delete from public.member_preference_overrides where member_id = current_setting('dep.customer')::uuid;
+  update public.members set status = status where id = current_setting('dep.customer')::uuid;
+end $$;
 
 -- ── three payments use the total up ──
 do $$ begin

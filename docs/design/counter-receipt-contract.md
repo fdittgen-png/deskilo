@@ -63,6 +63,7 @@ Corrections and money back, each its own command: `counter_receipt_correct_v1(ws
 | DKL06 | tenders | plain text: `tenders_missing`, `tender_kind`, `tender_amount`, `tender_sum`, `tender_open`, `tender_state`, `refund_part`, `cash_given` |
 | DKL07 | goods cannot be sold or taken back | plain text: `goods_off`, `from_place`, `to_place` |
 | DKL08 | a correction, refund or return beyond what is left | JSON `{line?, reason: "line_unknown" \| "quantity" \| "beyond_original" \| "amount_beyond" \| "empty" \| "refund_beyond" \| "return_beyond" \| "already_back", left?}` |
+| DKO07 | a pass cannot go to this customer; a draft is refused for `holder_left` before any money is taken | JSON `{reason}` |
 | DKL09 | the versioned reader met a version it does not know | none |
 | DKL10 | the draft's revision moved | none |
 | DKL11 | a card authorization is unknown, already settled, or does not wait for a reconciliation | none |
@@ -119,7 +120,7 @@ A sale is **refused** (`state: "refused"`, recorded, listed for the owner; its c
 | `price` | a line's price of one base unit (`unit_price` divided by `base_quantity`, however it is written) differs from the item's current price by more than `counter.offline_price_tolerance_percent` |
 | `item` | an item of a line is not active any more, or a line names no item |
 | `cash` | `cash_given_minor` is below the total |
-| `refused:<code>` | the sale command refused it (DKL/DKG code of §3) |
+| `refused:<code>` | the sale command refused it (DKL/DKG code of §3, or `refused:DKO07`: a line is a pass and the sale names nobody to hold it) |
 
 A sale already received (same `request_id`, same content) answers its first result with `replayed: true` and is never recorded twice; the same `request_id` with other content, or a `seq` already holding another request, is refused for the whole call (DKL16). A `seq` missing between recorded ones of a device is **reported** in `gaps`, never filled; a late sale carrying a missing `seq` is accepted into it.
 

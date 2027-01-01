@@ -47,7 +47,7 @@ begin
     perform public.refuse('DKQ06', jsonb_build_object('field', 'amount', 'below', v_below),
                           'a deposit is above zero and below the total');
   end if;
-  select w.currency_code, nullif(w.default_locale, '') into v_currency, v_lang
+  select w.currency_code, public.document_language_for(w.id, p_quote.subject_member_id) into v_currency, v_lang
     from public.workspaces w where w.id = p_quote.workspace_id;
   v_digits := public.currency_minor_digits(v_currency);
   v_label := public.deposit_document_label(public.quote_deposit_subject(p_quote.reference, p_percent, v_lang), v_lang,

@@ -177,7 +177,8 @@ Future<void> tillSettle(WidgetTester tester) async {
   }
 }
 
-/// Opens the till at [size] with [lines] lines in its basket; with [scan] it has the scan field.
+/// Opens the till at [size] with [lines] lines in its basket; with [scan] it has the scan field. [passes] are the keys that
+/// hand a pass to the customer, [customers] the people a sale can name.
 Future<TillAtPrices> openTillOnAPhone(
   WidgetTester tester, {
   required Size size,
@@ -186,6 +187,8 @@ Future<TillAtPrices> openTillOnAPhone(
   int lines = 0,
   bool scan = false,
   Locale locale = const Locale('en'),
+  List<TillKey> passes = const [],
+  List<TillCustomer> customers = const [],
 }) async {
   await loadRealFonts();
   final store = DemoTillLayouts(items: {for (final g in tillGoods) g.id});
@@ -218,7 +221,8 @@ Future<TillAtPrices> openTillOnAPhone(
       tillSessionsEnabledProvider.overrideWithValue(true),
       tillLayoutPortProvider.overrideWithValue(store),
       tillLayoutsOnProvider.overrideWithValue(true),
-      tillPassKeysProvider.overrideWith((ref, workspaceId) => const []),
+      tillPassKeysProvider.overrideWith((ref, workspaceId) => passes),
+      tillCustomersProvider.overrideWith((ref, workspaceId) => AsyncData(customers)),
     ],
   );
   await tillSettle(tester);

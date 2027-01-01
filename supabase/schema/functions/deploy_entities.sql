@@ -20,8 +20,8 @@ begin
   perform public.require_feature(p_to, 'deployments');
   perform set_config('deskilo.deploying', p_from::text || ':' || p_to::text, true);
   v_preview := public.preview_deployment(p_from, p_to, p_entities);
-  v_before := public.export_entities(p_to, p_entities);
-  v_snapshot := public.export_entities(p_from, p_entities);
+  v_before := public.deployment_state(p_to, p_entities);
+  v_snapshot := public.deployment_state(p_from, p_entities);
   v_refused := public.import_workspace_configuration(p_to, v_snapshot - 'tables' || jsonb_build_object('plan_follows', 'floor_plan' = any (p_entities)) || jsonb_build_object('tables', (v_snapshot->'tables') - 'floor_plan'), 'mirror')->'refused';
   if 'floor_plan' = any (p_entities) then
     v_jobs := public.merge_floor_plan(p_to, v_snapshot->'tables'->'floor_plan')->'copy_jobs';

@@ -73,7 +73,8 @@ select set_config('t.new', pg_temp.as_owner('select to_jsonb(public.create_works
 select is(pg_temp.out_of(pg_temp.as_owner(format('select public.import_workspace_configuration(%L, ''{"workspace": {"vat_regime": "exempt", "default_locale": "fr"}}'', ''merge'')', current_setting('t.new')))), null, 'nothing is named in a business that said neither');
 select is(pg_temp.says(current_setting('t.new')::uuid), 'exempt open fr', 'and both are taken');
 select is(left(pg_temp.as_owner(format('select public.import_workspace_configuration(%L, ''{"workspace": {"default_locale": "pt"}}'', ''merge'')', current_setting('t.de'))) #>> '{}', 9), 'ERR DKX08', 'a language the app does not know is refused, not kept in silence');
-select is(pg_temp.as_owner(format('select public.import_workspace_configuration(%L, ''{"workspace": {"vat_regime": "exempt", "default_locale": "fr"}}'', ''mirror'')->''workspace''->''vat_regime''', current_setting('t.de'))) #>> '{}', 'exempt', 'a deployment still writes what the other side has');
+do $$ begin perform pg_temp.as_owner(format('select public.import_workspace_configuration(%L, ''{"workspace": {"vat_regime": "exempt", "default_locale": "fr"}}'', ''mirror'')', current_setting('t.de'))); end $$;
+select is((select vat_regime from public.workspaces where id = current_setting('t.de')::uuid), 'exempt', 'a deployment still writes what the other side has');
 
 -- ── the preview names the holidays, for the part that has them ──
 select set_config('t.es', pg_temp.makes('ready_studio', 'ES')::text, true);

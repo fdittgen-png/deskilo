@@ -124,6 +124,9 @@ class DemoUseCatalogue implements UseCatalogueRepository {
         throw demoTillRefused(DkCode.dko07, 'a session product is sold to the person who will hold it',
             reason: 'holder_required');
       }
+      if (business?.hasLeft(holder) ?? false) {
+        throw demoTillRefused(DkCode.dko07, 'a pass is not sold to somebody who left', reason: 'holder_left');
+      }
       final units = l.units;
       if (units == null || units < 1) {
         throw demoTillRefused(DkCode.dko07, 'a session product is sold whole', reason: 'whole_units');

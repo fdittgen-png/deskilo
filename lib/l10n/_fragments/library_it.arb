@@ -40,6 +40,7 @@
   "libraryStateMatching": "Già uguale",
   "libraryStateAttention": "Richiede attenzione",
   "libraryReasonFeeSchedule": "La sua scala di commissioni verrebbe sostituita per intero.",
+  "libraryApplyFailed": "Non è stato possibile applicarlo, e la sua attività resta com'era. Scelga meno parti o riprovi più tardi.",
   "libraryApplyChanges": "{count, plural, =0{Niente selezionato} one{Applica 1 modifica} other{Applica {count} modifiche}}",
   "libraryConfirmSensitive": "Questo modifica: {groups}. Applicare?",
   "libraryAppliedChanges": "{count, plural, one{1 modifica applicata.} other{{count} modifiche applicate.}}",

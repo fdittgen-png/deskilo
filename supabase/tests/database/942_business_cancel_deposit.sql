@@ -92,6 +92,8 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
 select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n = 1, 'active', '2026-01-01' from generate_series(1, 5) n;
 update public.profiles set display_name = 'Person ' || right(id::text, 1), street = '1 rue X', postal_code = '75001',
        city = 'Paris', country_code = 'FR' where id in (select pg_temp.u(n) from generate_series(2, 5) n);
+-- the business writes French; Dora reads German, and her papers are German (1585)
+update public.profiles set preferred_locale = 'de' where id = pg_temp.u(4);
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from)
 values (pg_temp.u(601), pg_temp.u(101), 'Normal 20 %', 20, 'S', true, true, '2000-01-01') on conflict do nothing;
 -- a massage of an hour at 60.00, a quarter of it as a deposit, 15 minutes kept after, every 30 minutes
@@ -156,8 +158,8 @@ select is((select format('%s|%s|%s|%s|%s|%s', d.outcome, c.total_cents, i.total_
                          i.lines -> 0 ->> 'label', i.vat_totals -> 0 ->> 'category')
              from public.session_deposits d join public.invoices c on c.id = d.credit_note_id
              join public.invoices i on i.id = d.compensation_invoice_id where d.id = (pg_temp.dep('12:00', 4)).id),
-          'returned|-1500|-1200|t|Indemnité d''annulation par le prestataire (arrhes) : Massage|O',
-          'her arrhes are returned and the compensation is credited apart, outside the scope of VAT');
+          'returned|-1500|-1200|t|' || public.arrhes_compensation_line_label('Massage', 'de') || '|O',
+          'her arrhes are returned and the compensation is credited apart, outside the scope of VAT, in the language of her paper');
 select is((select concat_ws(' ', a.lines #>> '{0,commercial,sells}', coalesce(i.lines #>> '{0,commercial,sells}', '-'))
              from public.session_deposits d join public.invoices a on a.id = d.invoice_id
              join public.invoices i on i.id = d.compensation_invoice_id where d.id = (pg_temp.dep('12:00', 4)).id),

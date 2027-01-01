@@ -36,6 +36,7 @@ String tillProblemText(AppLocalizations l10n, Object problem) {
     final line = problem.line;
     return line == null ? l10n.tillNeedsConnectionSale : l10n.tillNeedsConnectionLine(line);
   }
+  if (problem is TillPassHolderLeft) return l10n.refusalSessionSaleHolderLeft;
   if (problem is TillCardDeclined) return l10n.counterSaleCardDeclined;
   if (problem is TillOfflineNoPrice) return l10n.tillOfflineNoPrice;
   if (problem is OfflineStoreWriteFailed) return l10n.tillOfflineWriteFailed;
@@ -67,5 +68,6 @@ String tillOfflineReasonText(AppLocalizations l10n, OfflineSaleReason reason, {b
   OfflineSaleReason.beforeSession => l10n.tillOfflineReasonBeforeSession,
   OfflineSaleReason.clock when dated => l10n.tillOfflineReasonDateSetBack,
   OfflineSaleReason.clock => l10n.tillOfflineReasonClock,
+  OfflineSaleReason.pass => l10n.tillOfflineReasonPass,
   OfflineSaleReason.unknown => l10n.tillOfflineReasonOther,
 };

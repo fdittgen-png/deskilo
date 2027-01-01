@@ -66,6 +66,33 @@ bool _keyed(Object? rows) =>
   ],
 );
 
+/// Takes the tax rates of another country off what was sold at them in [tables]: the things arrive, each is named.
+List<ConfigurationRefusal> _withoutRates(Map<String, Object?> tables) {
+  final refused = <ConfigurationRefusal>[];
+  for (final entity in const ['packages', 'credit_products', 'accessories', 'services']) {
+    final rows = tables[entity];
+    if (rows is! List) continue;
+    final kept = <Object?>[];
+    for (final r in rows) {
+      if (r is! Map || !_holds(r['vat_rate'])) {
+        kept.add(r);
+        continue;
+      }
+      kept.add(Map<String, Object?>.of(r.cast<String, Object?>())..remove('vat_rate'));
+      refused.add(
+        ConfigurationRefusal(
+          entity: entity,
+          code: ConfigurationRefusalCode.vatRate,
+          name: '${r['name'] ?? ''}',
+          field: 'vat_rate',
+        ),
+      );
+    }
+    tables[entity] = kept;
+  }
+  return refused;
+}
+
 /// Takes the amounts off the rules of approval in [tables], and says whether one had any.
 bool _withoutThresholds(Map<String, Object?> tables) {
   final policies = tables['validation_policies'];
@@ -149,6 +176,7 @@ fenceDemoConfiguration(
       ),
     );
   }
+  if (otherCountry) rowsRefused.addAll(_withoutRates(tables));
   // a day on which another country is closed is none here
   if (otherCountry && _holds(tables.remove('closure_days'))) {
     refused.add(

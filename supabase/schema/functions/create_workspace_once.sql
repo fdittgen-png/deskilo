@@ -47,12 +47,16 @@ begin
   -- the target — they own the row just inserted — and that the template
   -- is readable.
   if p_template_id is not null then
+    -- until it stands, it takes the functions of the template as they are, and so does its test business
+    perform set_config('deskilo.being_made', (select string_agg(w.id::text, ' ') from public.workspaces s join public.workspaces w
+      on w.id = s.id or w.pair_id = s.pair_id where s.id = v_id), true);
     perform public.apply_workspace_template(v_id, p_template_id);
     -- 0284: the twin is the same space; it gets the same template.
     perform public.apply_workspace_template(t.id, p_template_id)
        from public.workspaces s join public.workspaces t
          on t.pair_id = s.pair_id and t.id <> s.id
       where s.id = v_id and s.pair_id is not null;
+    perform set_config('deskilo.being_made', '', true);
   end if;
   -- 0284: created as a pair, it is shown as one.
   if p_with_twin then

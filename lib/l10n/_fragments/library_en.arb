@@ -124,6 +124,10 @@
   "@libraryReasonFeeSchedule": {
     "description": "Template apply preview (#1280): libraryReasonFeeSchedule"
   },
+  "libraryApplyFailed": "It could not be applied, and your business stays as it was. Choose fewer parts, or try again later.",
+  "@libraryApplyFailed": {
+    "description": "Shown when applying a saved configuration was refused; nothing was written"
+  },
   "libraryApplyChanges": "{count, plural, =0{Nothing selected} one{Apply 1 change} other{Apply {count} changes}}",
   "@libraryApplyChanges": {
     "description": "Template apply preview (#1280): libraryApplyChanges",

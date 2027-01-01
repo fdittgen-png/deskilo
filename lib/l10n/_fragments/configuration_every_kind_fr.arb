@@ -6,6 +6,8 @@
   "configurationRowClash": "{part} : « {name} » reste tel quel. Cette entreprise a le sien sous ce nom.",
   "configurationRowChangedHere": "{part} : « {name} » a été modifié ici. Ceci reste tel quel : {fields}.",
   "configurationRowKeptHere": "{part} : ce que cette entreprise a indiqué elle-même reste tel quel.",
+  "configurationRowCurrency": "{part} : « {name} » n'est pas repris. Son prix est dans une autre devise.",
+  "configurationRowUnlinked": "{part} : « {name} » n'est pas repris. Ce à quoi il se rapporte n'existe pas ici.",
   "configurationRowOther": "{part} : « {name} » est à vérifier.",
   "configurationPreviewStays": "Ce que cette entreprise a sous le même nom reste tel quel. Vous lisez ensuite ce qui n'est pas arrivé.",
   "configurationStillToDo": "Encore à faire ici",
