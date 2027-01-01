@@ -347,7 +347,7 @@ void main() {
     testWidgets('a pending read shows no form, and the late identity is the '
         'one that gets edited', (tester) async {
       final workspace = _GatedIdentity();
-      await workspace.createManagedMember('ws-1', stored);
+      await workspace.createManagedMember('ws-1', stored, requestId: 'made-1');
       await openEdit(tester, workspace, 'Anne DUPONT');
 
       // In flight: nothing to type into, nothing to save. Before the fix
@@ -381,7 +381,7 @@ void main() {
     testWidgets('a transport failure says so and offers the read again, '
         'instead of reading as an empty identity', (tester) async {
       final workspace = _GatedIdentity()..failWith = Exception('offline');
-      await workspace.createManagedMember('ws-1', stored);
+      await workspace.createManagedMember('ws-1', stored, requestId: 'made-2');
       await openEdit(tester, workspace, 'Anne DUPONT');
       workspace.gate.complete();
       await tester.pumpAndSettle();
@@ -406,7 +406,7 @@ void main() {
       final workspace = _GatedIdentity()
         ..failWith = const PostgrestException(
             message: 'not allowed to read this profile', code: DkCode.dkn01);
-      await workspace.createManagedMember('ws-1', stored);
+      await workspace.createManagedMember('ws-1', stored, requestId: 'made-3');
       await openEdit(tester, workspace, 'Anne DUPONT');
       workspace.gate.complete();
       await tester.pumpAndSettle();
@@ -422,7 +422,7 @@ void main() {
       (tester) async {
     final workspace = FakeWorkspaceRepository.withWorkspace();
     final id = await workspace.createManagedMember(
-        'ws-1', const PersonalInfo(firstName: 'Anne', lastName: 'Dupont'));
+        'ws-1', const PersonalInfo(firstName: 'Anne', lastName: 'Dupont'), requestId: 'made-4');
     final code = await workspace.createInvitation('ws-1',
         isAdmin: false, memberId: id);
     expect(workspace.mintedInvitations.single.memberId, id);

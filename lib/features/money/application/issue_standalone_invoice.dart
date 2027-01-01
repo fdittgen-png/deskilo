@@ -10,6 +10,8 @@
 // never writes; a change of the selected workspace or account since does not
 // move it. The request id makes a resend safe too: the server answers the
 // invoice of the first attempt, never a second one.
+import '../../../core/backend/open_requests.dart';
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/server_error.dart';
@@ -39,6 +41,9 @@ final class StandaloneIssueAttempt {
   final String requestId;
 }
 
+/// A saved draft and the document the server would freeze of it.
+typedef CheckedDraft = ({StandaloneSaved basis, PreviewedDocument document});
+
 class StandaloneIssuance {
   const StandaloneIssuance(this._commands, this._queries);
 
@@ -46,15 +51,30 @@ class StandaloneIssuance {
   final InvoiceQueries _queries;
 
   /// Saves [draft] and asks what issuing it would freeze: the saved draft and the server's own preview, or a refusal in the server's
-  /// words, or not reached. Nothing is issued.
-  Future<CommandOutcome<({StandaloneSaved basis, PreviewedDocument document})>> check({
+  /// words, or not reached. Nothing is issued. A new draft is made once however often [first] has to ask for it.
+  Future<CommandOutcome<CheckedDraft>> check({
     required String workspaceId,
     required StandaloneDraft draft,
-  }) => runCommand(() async {
+    required FirstSave<StandaloneDraft, CheckedDraft> first,
+  }) => runCommand(
+    () => draft.draftId != null
+        ? _saveAndPreview(workspaceId, draft)
+        : first.save(
+            draft,
+            make: (draft, requestId) => _saveAndPreview(workspaceId, draft.madeBy(requestId)),
+            change: (draft, made) => _saveAndPreview(workspaceId, draft.on(made.basis)),
+          ),
+    what: 'standalone invoice check failed',
+  );
+
+  /// The draft is there once it is saved: a preview that stopped leaves the request open, which finds that draft again.
+  Future<CheckedDraft> _saveAndPreview(String workspaceId, StandaloneDraft draft) async {
     final saved = await _commands.saveDraft(workspaceId: workspaceId, draft: draft);
-    final preview = await _commands.preview(workspaceId: workspaceId, draftId: saved.draftId, revision: saved.revision);
+    final preview = await afterFirstWrite(
+      () => _commands.preview(workspaceId: workspaceId, draftId: saved.draftId, revision: saved.revision),
+    );
     return (basis: saved, document: preview);
-  }, what: 'standalone invoice check failed');
+  }
 
   /// Sends [attempt] once: the invoice, a refusal in the server's words, or
   /// not reached (a decoding or transport error), which is never a reason to

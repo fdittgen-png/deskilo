@@ -235,11 +235,11 @@ mixin SupabaseMembership on SupabaseWorkspaceRows, SupabaseManagedIdentity
   }
 
   @override
-  Future<MemberTermAnswer> requestMemberShare(String memberId, int pct) async =>
+  Future<MemberTermAnswer> requestMemberShare(String memberId, int pct, {required String requestId}) async =>
       MemberTermAnswer.fromJson(
         await client.rpc<Object?>(
           'request_subscription_change',
-          params: {'p_member_id': memberId, 'p_pct': pct},
+          params: {'p_member_id': memberId, 'p_pct': pct, 'p_request_id': requestId},
         ),
       );
 
@@ -308,11 +308,11 @@ mixin SupabaseMembership on SupabaseWorkspaceRows, SupabaseManagedIdentity
   }
 
   @override
-  Future<void> updateMemberSubscription(String memberId, int pct) async {
+  Future<void> updateMemberSubscription(String memberId, int pct, {required String requestId}) async {
     // #982 — through the subscription_change policy.
     final answer = await client.rpc<dynamic>(
       'request_subscription_change',
-      params: {'p_member_id': memberId, 'p_pct': pct},
+      params: {'p_member_id': memberId, 'p_pct': pct, 'p_request_id': requestId},
     );
     applyOrPendingVoid(answer);
   }
@@ -452,6 +452,7 @@ mixin SupabaseMembership on SupabaseWorkspaceRows, SupabaseManagedIdentity
     String workspaceId, {
     required String memberId,
     required bool makeAdmin,
+    required String requestId,
   }) async {
     await client.rpc<dynamic>(
       'request_role_change',
@@ -459,6 +460,7 @@ mixin SupabaseMembership on SupabaseWorkspaceRows, SupabaseManagedIdentity
         'p_workspace_id': workspaceId,
         'p_target_member_id': memberId,
         'p_make_admin': makeAdmin,
+        'p_request_id': requestId,
       },
     );
   }

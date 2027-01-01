@@ -3,13 +3,14 @@
 // #4746 — the admin commands on one member, over the workspace's repository.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/backend/open_requests_provider.dart';
 import '../application/member_admin_commands.dart';
 import '../domain/member.dart';
 import '../domain/member_actions.dart';
 import 'workspace_providers.dart';
 
 final memberAdminCommandsProvider = Provider<MemberAdminCommands>(
-  (ref) => MemberAdminCommands(ref.watch(workspaceRepositoryProvider)),
+  (ref) => MemberAdminCommands(ref.watch(workspaceRepositoryProvider), ref.watch(openRequestsProvider)),
 );
 
 /// What decides on the actions offered for one member, gathered here for every surface: a page watches it and follows a

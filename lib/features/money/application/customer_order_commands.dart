@@ -3,7 +3,10 @@
 // #4623 (SO1b) -- the one door for what an issuer does to a sales order. The
 // server decides everything (who may, the revision, what is missing); the
 // answer is a closed outcome the screen words. A write is never retried here: a
-// lost answer is [CommandUnreached] and the screen reads the order again.
+// lost answer is [CommandUnreached] and the screen reads the order again; a new
+// order, which has no page to read yet, is asked for by its request at the next
+// save ([FirstSave]).
+import '../../../core/backend/open_requests.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -25,14 +28,23 @@ class CustomerOrderCommands {
     }
   }
 
-  /// Creates an order ([orderId] null) or edits its working draft at [expectedVersion].
+  /// Creates an order ([orderId] null), once however often [first] has to ask for it, or edits its working draft at
+  /// [expectedVersion].
   Future<CommandOutcome<OrderSaved>> saveDraft(
     String workspaceId, {
     required OrderDraftInput input,
+    required FirstSave<OrderDraftInput, OrderSaved> first,
     String? orderId,
     int? expectedVersion,
   }) => runCommand(
-    () => _repository.saveDraft(workspaceId, input: input, orderId: orderId, expectedVersion: expectedVersion),
+    () => orderId == null
+        ? first.save(
+            input,
+            make: (input, requestId) => _repository.saveDraft(workspaceId, input: input.madeBy(requestId)),
+            change: (input, made) =>
+                _repository.saveDraft(workspaceId, input: input, orderId: made.orderId, expectedVersion: made.version),
+          )
+        : _repository.saveDraft(workspaceId, input: input, orderId: orderId, expectedVersion: expectedVersion),
     what: 'order draft not saved',
   );
 

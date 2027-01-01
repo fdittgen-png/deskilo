@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/backend/open_requests.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/goods_abroad.dart' show GoodsHomeVatSaid;
 import '../../domain/standalone_invoice.dart' show DocumentTerms;
@@ -41,6 +42,9 @@ class QuoteEditorForm extends ChangeNotifier {
   /// What was said about the home VAT of the quote's goods, as the server last answered.
   List<GoodsHomeVatSaid> goodsSaid = const [];
   String? quoteId;
+
+  /// The save that makes a new quote, asked for again by its request while its answer is missing.
+  final firstSave = FirstSave<QuoteDraftInput, QuoteSaved>((input) => input.content);
   int? version;
   int? revision;
   bool loaded = false;

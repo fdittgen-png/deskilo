@@ -11,6 +11,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
 import '../bank_unmatch_in.dart' show demoRecordMatchPayment;
+import '../demo_answered_requests.dart';
 import '../demo_money.dart';
 import 'demo_invoice_payment.dart';
 import 'demo_issuing.dart';
@@ -177,7 +178,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
     return receipts[key] = id;
   }
 
-  @override
+  /// What the Demo's command under a request id does to the invoice.
   Future<void> voidInvoice(String invoiceId) async {
     final i = _m.invoices.indexWhere((inv) => inv.id == invoiceId);
     if (i < 0) throw StateError('unknown invoice');
@@ -210,7 +211,8 @@ class DemoInvoiceCommands implements InvoiceCommands {
   }
 
   @override
-  Future<void> remindInvoice(String invoiceId) async {
+  Future<void> remindInvoice(String invoiceId, {required String requestId}) async {
+    if (_reminded.answerTo(requestId, invoiceId) != null) return;
     final invoice = _m.invoices.where((i) => i.id == invoiceId).firstOrNull;
     if (invoice == null) throw StateError('unknown invoice');
     if (invoice.isVoided) throw const PostgrestException(message: 'invoice is voided', code: DkCode.dki03);
@@ -227,7 +229,11 @@ class DemoInvoiceCommands implements InvoiceCommands {
     final history = _m.invoiceReminders.putIfAbsent(invoiceId, () => []);
     _m.reminderAmounts[(invoiceId, history.length)] = (cents: due, currency: invoice.currency);
     history.add(_m.clock());
+    _reminded.keep(requestId, invoiceId, invoiceId);
   }
+
+  /// The reminders recorded, by the request of each.
+  final _reminded = DemoAnsweredRequests<String>();
 
   @override
   Future<String> settleInvoices({

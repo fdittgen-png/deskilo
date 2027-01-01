@@ -6,6 +6,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/codes/dk_code.dart';
 import '../domain/customer_quote.dart';
 import 'quote_refusals.dart';
@@ -55,15 +56,9 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
             'p_workspace_id': workspaceId,
             'p_quote_id': quoteId,
             'p_expected_version': expectedVersion,
-            'p_subject': input.subjectId,
-            'p_issued_on': input.issuedOn == null ? null : isoDay(input.issuedOn!),
-            'p_valid_until': input.validUntil == null ? null : isoDay(input.validUntil!),
-            'p_buyer_reference': input.buyerReference,
-            'p_purchase_order': input.purchaseOrder,
-            'p_notes': input.notes,
-            'p_lines': [for (final l in input.lines) l.toDatedWire()],
-            // named only when the save states a header: the server keeps the stored one otherwise
-            if (input.header case final header?) 'p_header': header.toWire(),
+            ...input.toWire(),
+            // only a new quote is made by a request; one that is there is found by its id and its version
+            if (quoteId == null) 'p_request_id': ?input.requestId,
           },
         ),
       ),
@@ -71,15 +66,17 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
     // #4712 -- the terms the quote names, on the draft just saved (1114)
     final terms = input.terms;
     if (terms != null) {
-      await asQuoteRefusal(
-        () => _client.rpc<Object?>(
-          setDocumentPaymentTermsRpc,
-          params: {
-            'p_workspace_id': workspaceId,
-            'p_document': 'quote',
-            'p_document_id': saved.quoteId,
-            'p_profile_id': terms.profileId,
-          },
+      await afterFirstWrite(
+        () => asQuoteRefusal(
+          () => _client.rpc<Object?>(
+            setDocumentPaymentTermsRpc,
+            params: {
+              'p_workspace_id': workspaceId,
+              'p_document': 'quote',
+              'p_document_id': saved.quoteId,
+              'p_profile_id': terms.profileId,
+            },
+          ),
         ),
       );
     }

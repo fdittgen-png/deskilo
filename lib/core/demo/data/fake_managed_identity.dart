@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/workspace/domain/managed_identity_repository.dart';
 
+import 'demo_answered_requests.dart';
 import 'demo_feature_gate.dart';
 import 'demo_workspace_domain.dart';
 import 'fake_member_terms.dart';
@@ -20,16 +21,22 @@ mixin FakeManagedIdentity on FakeWorkspaceState, FakeMemberTerms
     PersonalInfo identity, {
     ManagedAccess access = ManagedAccess.unnarrowed,
     int share = 0,
+    required String requestId,
   }) async {
     demoRequireFeature(this, WorkspaceFeature.managedProfiles,
         workspaceId: workspaceId, right: WorkspacePermission.manageMembers);
     if (access.narrowed) demoRequireFeature(this, WorkspaceFeature.managedProfileAccess, workspaceId: workspaceId);
+    final content = (workspaceId, identity.normalized().toDb(), access.toJson(), share);
+    if (_madeBy.answerTo(requestId, content) case final had?) return had;
     final id = 'managed-${nextManagedId++}';
     addManagedMember(id, workspaceId, identity, access: access);
     // a plan picked is asked for as any later change of plan
-    if (share > 0) await requestMemberShare(id, share);
-    return id;
+    if (share > 0) await requestMemberShare(id, share, requestId: requestId);
+    return _madeBy.keep(requestId, content, id);
   }
+
+  /// The people without an account, by the request that made each.
+  final _madeBy = DemoAnsweredRequests<String>();
 
   /// Puts the customer [id] among the members under the fields of the billing record, [wire], named as the server names
   /// them; the courtesy, a free text there, is left out.

@@ -3,8 +3,10 @@
 // #3587 R1-f -- the reminders shared by hand: grouped by level, most late
 // first; a share records its level only if it left; a dismissed sheet records
 // nothing and the line stays in the queue.
+import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:deskilo/core/backend/open_requests.dart';
 import 'package:deskilo/core/share/file_sharer.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
@@ -41,10 +43,12 @@ Receivable _r(
 
 class _Commands implements InvoiceCommands {
   final List<String> reminded = [];
+  final List<String> ids = [];
   Exception? failWith;
 
   @override
-  Future<void> remindInvoice(String invoiceId) async {
+  Future<void> remindInvoice(String invoiceId, {required String requestId}) async {
+    ids.add(requestId);
     final failure = failWith;
     if (failure != null) throw failure;
     reminded.add(invoiceId);
@@ -104,10 +108,12 @@ void main() {
 
   group('sharing one line', () {
     late _Commands commands;
+    late OpenRequests requests;
     late ReminderQueue queue;
 
     setUp(() {
       commands = _Commands();
+      requests = OpenRequests();
       queue = reminderQueueOf(
         [_r('a'), _r('b', dueInDays: -1)],
         _today,
@@ -124,6 +130,7 @@ void main() {
         await shareQueuedReminder(
           line: line,
           repository: commands,
+          requests: requests,
           share: _sharing(outcome, log: shares),
           letter: _letter,
         ),
@@ -152,6 +159,7 @@ void main() {
       final r = await shareQueuedReminder(
         line: queue.next!,
         repository: commands,
+        requests: requests,
         share: ({required bytes, required fileName, required mimeType, text}) =>
             throw StateError('no share sheet'),
         letter: _letter,
@@ -163,7 +171,7 @@ void main() {
     test('shared, then the record failed: "shared, not recorded"; Record '
         'records it without sharing it again', () async {
       shares.clear();
-      commands.failWith = Exception('offline');
+      commands.failWith = const SocketException('offline');
       var after = await share(FileShareOutcome.sent);
       expect(after.handled['a'], ReminderHandled.sharedNotRecorded);
       expect(after.shared, isEmpty);
@@ -180,9 +188,10 @@ void main() {
       final line = after.lines.first;
       after = after.withResult(
         line.invoiceId,
-        await recordQueuedReminder(line: line, repository: commands),
+        await recordQueuedReminder(line: line, repository: commands, requests: requests),
       );
       expect(commands.reminded, ['a']);
+      expect(commands.ids.toSet(), hasLength(1), reason: 'the same reminder is asked for again, not a second one');
       expect(shares, hasLength(1), reason: 'recorded, not shared twice');
       expect(after.shared.map((l) => l.invoiceId), ['a']);
     });
@@ -195,6 +204,7 @@ void main() {
         await shareQueuedReminder(
           line: line,
           repository: commands,
+          requests: requests,
           share: _sharing(FileShareOutcome.sent),
           letter: _letter,
         ),

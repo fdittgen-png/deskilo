@@ -73,8 +73,9 @@ abstract interface class MemberAccountCommands {
   Future<String> requestUsageCorrection(String recordId, {String reason});
 
   /// #833 — an admin removing a record; the member concerned validates
-  /// it when a rule says so. Returns the event id.
-  Future<String> requestUsageRecordDelete(String recordId, {String reason});
+  /// it when a rule says so. Returns the event id, the first one again for
+  /// the same [requestId].
+  Future<String> requestUsageRecordDelete(String recordId, {String reason, required String requestId});
 }
 
 /// #5143 — one service charge as the person entered it. [period] is

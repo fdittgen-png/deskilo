@@ -12245,6 +12245,7 @@ const Set<String> uiCommandMessages = {
   'twin creation failed',
   'unblock failed',
   'undo backend switch failed',
+  'usage record delete failed',
   'valuation confirm failed',
   'valuation stage failed',
   'vat declaration generate failed',

@@ -8,6 +8,8 @@
 // the root session.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/backend/open_requests.dart';
+import '../../../core/backend/open_requests_provider.dart';
 import '../../../core/data/server_error.dart';
 import '../domain/profile_repository.dart';
 import '../domain/rights_request.dart';
@@ -35,9 +37,10 @@ final workspaceRightsRequestsProvider = FutureProvider.autoDispose
 
 /// The commands of the privacy admin's screen.
 class PrivacyAdminCommands {
-  PrivacyAdminCommands(this._repository, this._refresh);
+  PrivacyAdminCommands(this._repository, this._requests, this._refresh);
 
   final ProfileRepository _repository;
+  final OpenRequests _requests;
 
   /// Reloads the list once a command changed it.
   final void Function(String workspaceId) _refresh;
@@ -96,21 +99,27 @@ class PrivacyAdminCommands {
     return updated;
   }
 
-  /// Records a privacy incident; returns how many people it told.
+  /// Records a privacy incident; returns how many people it told. While its answer is out, the same words again are the
+  /// same incident.
   Future<int> recordIncident({
     required String workspaceId,
     required String kind,
     required String note,
-  }) => _repository.recordPrivacyIncident(
-    workspaceId: workspaceId,
-    kind: kind,
-    note: note,
+  }) => _requests.send(
+    ('privacy incident', workspaceId, kind, note),
+    (requestId) => _repository.recordPrivacyIncident(
+      workspaceId: workspaceId,
+      kind: kind,
+      note: note,
+      requestId: requestId,
+    ),
   );
 }
 
 final privacyAdminCommandsProvider = Provider<PrivacyAdminCommands>((ref) {
   return PrivacyAdminCommands(
     ref.watch(memberProfileRepositoryProvider),
+    ref.watch(openRequestsProvider),
     (workspaceId) => ref.invalidate(workspaceRightsRequestsProvider(workspaceId)),
   );
 });

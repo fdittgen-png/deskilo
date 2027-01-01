@@ -59,4 +59,4 @@ final class MemberSubscriptionsProvider
 }
 
 String _$memberSubscriptionsHash() =>
-    r'755e6c3fcfaceebd065711b8a4c0508356b10ea6';
+    r'dc0d776b8b8d34a7a8aa4145c68f603a9d5bba99';

@@ -146,6 +146,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     final outcome = await commands.saveDraft(
       workspaceId,
       input: input,
+      first: _form.firstSave,
       orderId: _form.orderId,
       expectedVersion: _form.version,
     );
@@ -185,6 +186,8 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         return true;
       case CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)):
         _say(_form.doc.refusalText(l10n, refusal.missing, () => orderRefusalText(l10n, refusal, format: appFormatOf(context))), busy: true);
+      case CommandUnreached(nothingDone: false) when _form.orderId == null:
+        _say(l10n.requestUnanswered, busy: true); // no page yet to see where it stands: it is sent again from here
       case _:
         _say(l10n.orderUnreached, busy: true);
     }

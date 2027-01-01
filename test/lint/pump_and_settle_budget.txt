@@ -102,6 +102,8 @@
 # review {"path":"test/core/ui/kit/records_table_place_test.dart","before":0,"after":12,"invariant":"#5831 the place in a list, its keyboard and its selection stay when rows become cards and back: the table is scrolled, longer amounts arrive and go, the window narrows, a menu opens and closes by keyboard, each settled once before the record in view is read","cost":"5 tests, one settle for each step of a person"}
 # review {"path":"test/features/money/invoice_register_table_test.dart","before":11,"after":12,"invariant":"#5831 what remains to pay beside the total follows the selection","cost":"one settle for the tick"}
 # review {"path":"test/app/entry_intents_flow_test.dart","before":12,"after":14,"invariant":"the address the sign-in in front of the app hands over is opened, waits through the consent page and is reached","cost":"two settles in one test, under 1 s locally"}
+# review {"path":"test/features/members/managed_profile_wide_test.dart","before":0,"after":13,"invariant":"a member saved again after a lost answer is made once, in the same form and in one opened anew: each way out, way back and save settles before the members are counted","cost":"two tests of about 1 s; the form is opened a second time through the router"}
+# review {"path":"test/features/workspace/member_roles_card_test.dart","before":18,"after":19,"invariant":"the Administrator role asked for again after a lost answer is one request","cost":"one settle for the choice, in a helper the test calls three times"}
 19 test/app/desk_members/members_desk_test.dart
 14 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -154,6 +156,7 @@
 12 test/features/me/visibility_card_test.dart
 13 test/features/members/directory_screen_test.dart
 24 test/features/members/managed_profile_test.dart
+13 test/features/members/managed_profile_wide_test.dart
 28 test/features/members/member_page_test.dart
 59 test/features/members/members_screen_test.dart
 10 test/features/money/account_activity_test.dart
@@ -253,7 +256,7 @@
 14 test/features/workspace/member_join_validation_test.dart
 32 test/features/workspace/member_note_flow_test.dart
 13 test/features/workspace/member_notes_test.dart
-18 test/features/workspace/member_roles_card_test.dart
+19 test/features/workspace/member_roles_card_test.dart
 18 test/features/workspace/my_badge_test.dart
 36 test/features/workspace/onboarding_flow_test.dart
 16 test/features/workspace/onboarding_handoff_test.dart

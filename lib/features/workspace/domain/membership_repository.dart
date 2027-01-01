@@ -39,8 +39,9 @@ abstract class MembershipRepository {
   /// #3858 — the immediate share command: in force from this month's first
   /// day when nothing from it on is invoiced, else from the first day after
   /// the last invoiced month (it then waits for that day). The answer says
-  /// the date; a held change answers pending.
-  Future<MemberTermAnswer> requestMemberShare(String memberId, int pct);
+  /// the date; a held change answers pending. The same [requestId] gets the
+  /// first answer again.
+  Future<MemberTermAnswer> requestMemberShare(String memberId, int pct, {required String requestId});
 
   /// #3858 — schedules the share [pct] for [on], a month's first day after
   /// the last invoiced month; otherwise [MemberTermDateRefused] names the
@@ -67,8 +68,9 @@ abstract class MembershipRepository {
   Future<List<Member>> fetchMyMembers();
 
   /// Owner-only (RLS-enforced): set the subscription percentage (1–100,
-  /// ADR 0008) / change membership status.
-  Future<void> updateMemberSubscription(String memberId, int pct);
+  /// ADR 0008) / change membership status. The same [requestId] gets the
+  /// first answer again.
+  Future<void> updateMemberSubscription(String memberId, int pct, {required String requestId});
 
   /// Changes the status of [memberId], or asks for it where a validator decides. The same [requestId] gets the first answer
   /// again, also after a lost one; without an id each call is a request of its own.
@@ -189,11 +191,13 @@ abstract class MembershipRepository {
   /// Owner-only: request a role change — promote a member to admin
   /// (make_admin true) or demote an admin to a regular member. Routed
   /// through the validation quorum (0035): returns the pending event id;
-  /// the flag flips only once validators confirm.
+  /// the flag flips only once validators confirm. The same [requestId] asks
+  /// once.
   Future<void> requestRoleChange(
     String workspaceId, {
     required String memberId,
     required bool makeAdmin,
+    required String requestId,
   });
 
   /// Owner-only (workspaces_update RLS): replace the per-locale custom

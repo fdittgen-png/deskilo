@@ -50,7 +50,7 @@ void main() {
     await fixture.workspaces.updateMemberStatus(id, MemberStatus.paused);
     expect(person(id).status, MemberStatus.paused);
     await fixture.workspaces.updateMemberStatus(id, MemberStatus.active);
-    await fixture.workspaces.requestMemberShare(id, 40);
+    await fixture.workspaces.requestMemberShare(id, 40, requestId: 'share-1');
 
     open(DemoPersona.member);
     final other = ordinary().id;

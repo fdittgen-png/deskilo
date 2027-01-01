@@ -12,6 +12,8 @@ import 'package:deskilo/core/validation/pending_validation.dart' show PendingVal
 
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../ids/request_id.dart';
+import 'demo_answered_requests.dart';
 import 'demo_feature_gate.dart';
 import 'demo_member_terms_domain.dart';
 import 'demo_workspace_domain.dart' show WorkspacePermission;
@@ -202,8 +204,8 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
 
   /// Changes a share as the server does with the same request: it waits where the business has it confirmed.
   @override
-  Future<void> updateMemberSubscription(String memberId, int pct) async {
-    final answer = await requestMemberShare(memberId, pct);
+  Future<void> updateMemberSubscription(String memberId, int pct, {String? requestId}) async {
+    final answer = await requestMemberShare(memberId, pct, requestId: requestId ?? newRequestId());
     if (answer.state == MemberTermState.pending) throw PendingValidationException('share-$memberId');
   }
 
@@ -248,8 +250,16 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
   /// Asks for the share [pct] for [memberId]: it waits where the business has
   /// a rule for changes of plan, else it holds as [applyMemberShare] says.
   @override
-  Future<MemberTermAnswer> requestMemberShare(String memberId, int pct) async {
+  Future<MemberTermAnswer> requestMemberShare(String memberId, int pct, {required String requestId}) async {
     demoRequireRight(this, WorkspacePermission.manageMembers);
+    final had = _sharesAsked.answerTo(requestId, (memberId, pct));
+    return had ?? _sharesAsked.keep(requestId, (memberId, pct), await _askShare(memberId, pct));
+  }
+
+  /// The shares asked for, by the request of each.
+  final _sharesAsked = DemoAnsweredRequests<MemberTermAnswer>();
+
+  Future<MemberTermAnswer> _askShare(String memberId, int pct) async {
     final before = [myMember, ...otherMembers]
         .where((m) => m.id == memberId)
         .firstOrNull
@@ -269,7 +279,7 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
   ) async {
     var waiting = 0;
     for (final id in people) {
-      final answer = await requestMemberShare(id, pct);
+      final answer = await requestMemberShare(id, pct, requestId: newRequestId());
       if (answer.state == MemberTermState.pending) waiting++;
     }
     return (changed: people.length - waiting, waiting: waiting);
