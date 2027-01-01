@@ -6,7 +6,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:test/test.dart';
 
 void main() {
-  // the list pgTAP 1570 sorts by document_number_key
+  // the list pgTAP 1574 sorts by document_number_key
   const ordered = [
     'F-2026-9999',
     'F-2026-10000',

@@ -9,7 +9,7 @@
 #   (B) another business uses the same prefix: it waits for nobody, and has an F-10000 too;
 #   (P) two invoices at once after the turn of the period: the new period begins at 1, still filled up to four digits;
 #   (T) two tills sell at once: the close of the day and its entry in the books name T-9999 first and T-10000 last.
-# pgTAP 1570 holds the same one after the other. Fresh ids per run and the businesses named by it; invoices cannot be
+# pgTAP 1574 holds the same one after the other. Fresh ids per run and the businesses named by it; invoices cannot be
 # deleted, so its rows stay.
 set -euo pipefail
 url=${1:?usage: number_boundary_race.sh DATABASE_URL}

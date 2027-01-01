@@ -427,4 +427,4 @@ begin
 end
 $do$;
 
-select public.set_deskilo_schema_version(1570);
+select public.set_deskilo_schema_version(1574);

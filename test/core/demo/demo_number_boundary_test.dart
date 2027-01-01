@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Demo past the number 9999, as the server counts (pgTAP 1570): 10000 is issued whole, each series for itself and a new
+// The Demo past the number 9999, as the server counts (pgTAP 1574): 10000 is issued whole, each series for itself and a new
 // year from 1 again; the close of a day names the first and the last receipt as their series counted them, whichever of two
 // tills was closed first.
 import 'package:deskilo/core/demo/data/demo_money.dart';
