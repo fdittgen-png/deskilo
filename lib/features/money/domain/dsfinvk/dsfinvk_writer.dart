@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4370, #4934 -- one version's files of a DSFinV-K export: each table of the version as CSV (UTF-8, comma, CRLF, a
-// header row, text in double quotes, amounts with a decimal point and two decimals, local date-times without an
-// offset) and the index.xml that describes them. The same rows give the same bytes: nothing here reads a clock.
+// header row, text in double quotes, numbers with a decimal point and the decimals of their column, local date-times
+// without an offset) and the index.xml that describes them. The same rows give the same bytes: nothing here reads a clock.
+//
+// #5855 -- a line's quantity (MENGE) has three decimals and its price of one unit with VAT (STK_BR) five (DSFinV-K 2.4,
+// 3.1.1; the published changes of 3.0 leave both alone). A discount on the line is in the price; what is given back has
+// the minus in the quantity and a price above zero (4.2.4, 4.2.5).
 import 'dart:convert';
 
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show hhmmss, isoDay, twoDigits;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, hhmmss, isoDay;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../counter_receipt_tse.dart';
@@ -17,19 +21,36 @@ import 'dsfinvk_version.dart';
 /// A local date-time as the export writes it (`2026-12-03T15:13:22`).
 String dsfinvkDateTime(DateTime wall) => '${isoDay(wall)}T${hhmmss(wall)}';
 
+/// [value] units of the last of [decimals] decimals as a number: -1250 with two is `-12.50`.
+String _decimal(int value, int decimals) {
+  final digits = value.abs().toString().padLeft(decimals + 1, '0');
+  final point = digits.length - decimals;
+  return '${value < 0 ? '-' : ''}${digits.substring(0, point)}.${digits.substring(point)}';
+}
+
 /// An amount of minor units with two decimals (`-12.50`).
 @visibleForTesting
-String dsfinvkAmount(int minor) {
-  final sign = minor < 0 ? '-' : '';
-  final a = minor.abs();
-  return '$sign${a ~/ 100}.${twoDigits(a % 100)}';
+String dsfinvkAmount(int minor) => _decimal(minor, 2);
+
+/// What was sold on a line as the export writes it: the quantity in thousandths, and the price of one unit in
+/// hundred-thousandths, so that the two multiplied are [grossMinor]. Money given back is a negative quantity at the
+/// price it was charged.
+({int quantity, int price}) _soldAt(ExactQuantity quantity, int grossMinor) {
+  BigInt nearest(BigInt n, BigInt d) => (n * BigInt.two + d) ~/ (d * BigInt.two);
+  final thousandths = nearest(quantity.micro.abs(), BigInt.from(1000));
+  final sold = thousandths == BigInt.zero ? BigInt.one : thousandths;
+  final minus = grossMinor == 0 ? quantity.isNegative : grossMinor < 0;
+  return (
+    quantity: minus ? -sold.toInt() : sold.toInt(),
+    price: nearest(BigInt.from(grossMinor.abs()) * BigInt.from(1000000), sold).toInt(),
+  );
 }
 
 String _cell(Object? value, DsfinvkKind kind) {
   if (value == null) return '';
   final text = switch (value) {
     final DateTime d => dsfinvkDateTime(d),
-    final int minor when kind == DsfinvkKind.amount => dsfinvkAmount(minor),
+    final int number when (kind.decimals ?? 0) > 0 => _decimal(number, kind.decimals!),
     _ => '$value',
   };
   return kind == DsfinvkKind.text ? '"${text.replaceAll('"', '""')}"' : text;
@@ -62,7 +83,8 @@ String _index(DsfinvkVersion v, String business) {
       final kind = switch (c.kind) {
         DsfinvkKind.text => '<AlphaNumeric/>',
         DsfinvkKind.integer => '<Numeric/>',
-        DsfinvkKind.amount => '<Numeric><Accuracy>2</Accuracy></Numeric>',
+        DsfinvkKind.amount || DsfinvkKind.quantity || DsfinvkKind.unitPrice =>
+          '<Numeric><Accuracy>${c.kind.decimals}</Accuracy></Numeric>',
         DsfinvkKind.dateTime => '<Date><Format>YYYY-MM-DD"T"hh:mm:ss</Format></Date>',
       };
       b.write('        <VariableColumn><Name>${c.name}</Name>$kind</VariableColumn>\r\n');
@@ -118,9 +140,10 @@ void _receiptRows(_Part part, DsfinvkBon b, Map<String, Object?> key) {
   final byKey = <int, _Sum>{};
   for (final l in b.lines) {
     byKey[l.vatKey] = _plus(byKey[l.vatKey], l);
+    final sold = _soldAt(l.quantity, l.grossMinor);
     part
       ..add('lines.csv', {...key, 'POS_ZEILE': '${l.no}', 'ARTIKELTEXT': l.text, 'GV_TYP': l.type, 'INHAUS': '0', 'P_STORNO': '0',
-        'MENGE': (num.tryParse(l.quantity) ?? 1) * 100 ~/ 1, 'FAKTOR': 100, 'EINHEIT': l.unit, 'STK_BR': l.grossMinor,
+        'MENGE': sold.quantity, 'FAKTOR': 1000, 'EINHEIT': l.unit, 'STK_BR': sold.price,
         if (!part.v24) 'TA_NR': '${b.tse?.number ?? ''}'})
       ..add('lines_vat.csv', {...key, 'POS_ZEILE': '${l.no}', 'UST_SCHLUESSEL': l.vatKey, 'POS_BRUTTO': l.grossMinor,
         'POS_NETTO': l.netMinor, 'POS_UST': l.taxMinor});

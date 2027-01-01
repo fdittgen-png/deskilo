@@ -92,6 +92,8 @@ DSFinV-K (BMF-Bekanntmachung vom 30. Oktober 2026 zur Version 3.0).
 - **Steuerexport** (Kassenseite → Steuerexport): für einen Zeitraum von höchstens einem Jahr schreibt die Anwendung
   die Kassendaten im Format der DSFinV-K als eine ZIP-Datei: Stammdaten, Belege mit Positionen, Zahlarten,
   Steuersätzen und TSE-Transaktionen, Ein- und Auszahlungen, Erstattungen und Tagesabschlüsse, mit `index.xml`.
+- Jede **Position** nennt die Menge mit drei und den Preis einer Einheit inkl. USt mit fünf Nachkommastellen; ein Rabatt
+  auf die Position ist im Preis enthalten. Bei einer Rücknahme trägt die Menge das Minus, nicht der Preis.
 - Die **Version** jedes Datensatzes richtet sich nach seinem **Aufzeichnungsdatum**, nicht nach dem Exportdatum:
   bis zum 31. Dezember 2028 DSFinV-K 2.4, danach 3.0. Die freiwillige frühere Anwendung von 3.0 für Aufzeichnungen
   des Jahres 2028 wird nicht genutzt. Ein Zeitraum über diesen Tag hinweg ergibt einen Ordner je Version.
@@ -116,6 +118,7 @@ DSFinV-K (BMF-Bekanntmachung vom 30. Oktober 2026 zur Version 3.0).
 | #5016 | Zahlung einer Rechnung an der Kasse als Forderungsauflösung signiert |
 | #4934 | Zurückgebuchte Zahlung einer Rechnung signiert, in der DSFinV-K negativ und mit Verweis auf die Zahlung |
 | #4370, #4934 | DSFinV-K-Export nach Aufzeichnungsdatum (2.4 und 3.0), Exportprotokoll, Mitteilungsbogen |
+| #5855 | DSFinV-K-Export: Menge und Preis je Einheit statt des Betrags der ganzen Position |
 
 ## 10. Offene Punkte (nicht durchgeführt)
 

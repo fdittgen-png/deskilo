@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4370 -- the Demo's German shop week for the DSFinV-K export, as the server reads it: 1 to 7 December 2026 in
-// Leipzig, a sale, a mixed payment, the correction of a sale and its cash refund, a payment of an invoice, a sale
-// during a TSE outage, cash paid in and out, four day closes, and the TSE replaced on the 4th. Its export is the
-// byte-identical golden of test/features/money/dsfinvk_export_test.dart. Plain data: the Demo's port
+// Leipzig, a sale, cake by weight with a mixed payment, the correction of a sale and its cash refund, a payment of an
+// invoice, three rolls sold during a TSE outage, cash paid in and out, four day closes, and the TSE replaced on the 4th.
+// Its export is the byte-identical golden of test/features/money/dsfinvk_export_test.dart. Plain data: the Demo's port
 // (demo_tse_connection.dart) reads it.
 import 'package:meta/meta.dart' show visibleForTesting;
 
@@ -25,16 +25,16 @@ Map<String, Object?> _tse(int n, String at, String serial, String process) => {
   ].join(';'),
 };
 
-/// A frozen line of [gross] at [vat] percent, its net and tax derived.
+/// A frozen line of [gross] at [vat] percent, its net and tax derived; [quantity] of [unit] were sold for it.
 @visibleForTesting
-Map<String, Object?> demoDsfinvkLine(String label, int gross, int vat) {
+Map<String, Object?> demoDsfinvkLine(String label, int gross, int vat, {String quantity = '1', String unit = 'Stück'}) {
   final net = (gross * 100 / (100 + vat)).round();
   return {
     'label': label,
     'vat_percent': vat,
     'commercial': {
-      'quantity': '1',
-      'unit': {'label': 'Stück'},
+      'quantity': quantity,
+      'unit': {'label': unit},
       'amounts': {'gross_minor': '$gross', 'net_minor': '$net', 'tax_minor': '${gross - net}'},
     },
   };
@@ -83,13 +83,13 @@ List<Map<String, Object?>> _receipts() => [
   ),
   demoDsfinvkReceipt(
     (id: 'r2', kind: 'sale', number: 'K-00002', at: '2026-12-02T09:00:00Z'),
-    [demoDsfinvkLine('Torte', 1190, 7)],
+    [demoDsfinvkLine('Torte', 1190, 7, quantity: '0.625', unit: 'kg')],
     [('cash', 190), ('card', 1000)],
     tse: _tse(2, '2026-12-02T09:00:00Z', 'tss-a', 'Beleg^11.90'),
   ),
   demoDsfinvkReceipt(
     (id: 'r3', kind: 'correction', number: 'K-00003', at: '2026-12-02T09:05:00Z'),
-    [demoDsfinvkLine('Torte', 1190, 7)],
+    [demoDsfinvkLine('Torte', 1190, 7, quantity: '0.625', unit: 'kg')],
     [],
     tse: _tse(3, '2026-12-02T09:05:00Z', 'tss-a', 'Beleg^-11.90'),
     corrects: 'K-00002',
@@ -103,7 +103,7 @@ List<Map<String, Object?>> _receipts() => [
   ),
   demoDsfinvkReceipt(
     (id: 'r5', kind: 'sale', number: 'K-00005', at: '2026-12-05T11:00:00Z'),
-    [demoDsfinvkLine('Brötchen', 119, 7)],
+    [demoDsfinvkLine('Brötchen', 119, 7, quantity: '3')],
     [('cash', 119)],
     tse: {'state': 'failed', 'failure': 'unreachable', 'tss_serial_number': ''},
   ),
