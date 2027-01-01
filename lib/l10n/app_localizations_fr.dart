@@ -44588,6 +44588,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderDocName => 'Commande client';
 
   @override
+  String get orderEditNoDraft =>
+      'Cette commande n\'a pas de brouillon à modifier. Sa page montre ce qui peut être changé maintenant.';
+
+  @override
   String get orderEditTitle => 'Modifier la commande';
 
   @override
@@ -54195,6 +54199,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quoteEditDraft => 'Modifier le brouillon';
 
   @override
+  String get quoteEditNoDraft =>
+      'Ce devis n\'a pas de brouillon à modifier. Sa page montre ce qui peut être changé maintenant.';
+
+  @override
   String get quoteEditTitle => 'Modifier le devis';
 
   @override
@@ -54323,6 +54331,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quoteOpenOrder => 'Ouvrir la commande';
+
+  @override
+  String get quoteOpenQuote => 'Ouvrir le devis';
 
   @override
   String quoteOrderLine(String value) {

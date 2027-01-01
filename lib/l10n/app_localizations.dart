@@ -67116,6 +67116,12 @@ abstract class AppLocalizations {
   /// **'Sales order'**
   String get orderDocName;
 
+  /// the editor of an order without a draft (#5837)
+  ///
+  /// In en, this message translates to:
+  /// **'This order has no draft to edit. Its page shows what can be changed now.'**
+  String get orderEditNoDraft;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -81517,6 +81523,12 @@ abstract class AppLocalizations {
   /// **'Edit the draft'**
   String get quoteEditDraft;
 
+  /// the editor of a quote without a draft (#5837)
+  ///
+  /// In en, this message translates to:
+  /// **'This quote has no draft to edit. Its page shows what can be changed now.'**
+  String get quoteEditNoDraft;
+
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
   /// In en, this message translates to:
@@ -81726,6 +81738,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the order'**
   String get quoteOpenOrder;
+
+  /// leads from the editor of a quote without a draft to the page of the quote (#5837)
+  ///
+  /// In en, this message translates to:
+  /// **'Open the quote'**
+  String get quoteOpenQuote;
 
   /// customer quotes (#4166)
   ///

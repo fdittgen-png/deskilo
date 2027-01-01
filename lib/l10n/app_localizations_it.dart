@@ -44477,6 +44477,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderDocName => 'Ordine cliente';
 
   @override
+  String get orderEditNoDraft =>
+      'Questo ordine non ha una bozza da modificare. La sua pagina mostra che cosa si può cambiare ora.';
+
+  @override
   String get orderEditTitle => 'Modifica l\'ordine';
 
   @override
@@ -54050,6 +54054,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get quoteEditDraft => 'Modifica la bozza';
 
   @override
+  String get quoteEditNoDraft =>
+      'Questo preventivo non ha una bozza da modificare. La sua pagina mostra che cosa si può cambiare ora.';
+
+  @override
   String get quoteEditTitle => 'Modificare il preventivo';
 
   @override
@@ -54178,6 +54186,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get quoteOpenOrder => 'Aprire l\'ordine';
+
+  @override
+  String get quoteOpenQuote => 'Aprire il preventivo';
 
   @override
   String quoteOrderLine(String value) {

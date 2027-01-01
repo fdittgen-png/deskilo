@@ -22374,6 +22374,7 @@
     }
   },
   "orderDocName": "Commande client",
+  "orderEditNoDraft": "Cette commande n'a pas de brouillon à modifier. Sa page montre ce qui peut être changé maintenant.",
   "orderEditTitle": "Modifier la commande",
   "orderEventAmended": "Modification {revision} ouverte",
   "orderEventCancelled": "Annulée",
@@ -26581,6 +26582,7 @@
   "quoteDiscardDraft": "Supprimer le brouillon",
   "quoteDraftSaved": "Brouillon enregistré.",
   "quoteEditDraft": "Modifier le brouillon",
+  "quoteEditNoDraft": "Ce devis n'a pas de brouillon à modifier. Sa page montre ce qui peut être changé maintenant.",
   "quoteEditTitle": "Modifier le devis",
   "quoteExpiredRefusal": "L'offre avait expiré : elle ne peut plus être acceptée.",
   "quoteFeatureOff": "Les devis sont désactivés dans cette activité.",
@@ -26625,6 +26627,7 @@
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteOpenQuote": "Ouvrir le devis",
   "quoteOrderLine": "Numéro de commande : {value}",
   "quotePageTitle": "Devis {number}",
   "quoteRecordAnswer": "Enregistrer la réponse",

@@ -44542,6 +44542,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderDocName => 'Kundenauftrag';
 
   @override
+  String get orderEditNoDraft =>
+      'Zu diesem Auftrag gibt es keinen Entwurf. Auf seiner Seite steht, was sich jetzt ändern lässt.';
+
+  @override
   String get orderEditTitle => 'Auftrag bearbeiten';
 
   @override
@@ -54134,6 +54138,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quoteEditDraft => 'Entwurf bearbeiten';
 
   @override
+  String get quoteEditNoDraft =>
+      'Zu diesem Angebot gibt es keinen Entwurf. Auf seiner Seite steht, was sich jetzt ändern lässt.';
+
+  @override
   String get quoteEditTitle => 'Angebot bearbeiten';
 
   @override
@@ -54262,6 +54270,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quoteOpenOrder => 'Auftrag öffnen';
+
+  @override
+  String get quoteOpenQuote => 'Angebot öffnen';
 
   @override
   String quoteOrderLine(String value) {

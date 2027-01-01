@@ -22374,6 +22374,7 @@
     }
   },
   "orderDocName": "Ordine cliente",
+  "orderEditNoDraft": "Questo ordine non ha una bozza da modificare. La sua pagina mostra che cosa si può cambiare ora.",
   "orderEditTitle": "Modifica l'ordine",
   "orderEventAmended": "Modifica {revision} aperta",
   "orderEventCancelled": "Annullato",
@@ -26581,6 +26582,7 @@
   "quoteDiscardDraft": "Scarta la bozza",
   "quoteDraftSaved": "Bozza salvata.",
   "quoteEditDraft": "Modifica la bozza",
+  "quoteEditNoDraft": "Questo preventivo non ha una bozza da modificare. La sua pagina mostra che cosa si può cambiare ora.",
   "quoteEditTitle": "Modificare il preventivo",
   "quoteExpiredRefusal": "L'offerta era scaduta: non può più essere accettata.",
   "quoteFeatureOff": "I preventivi sono disattivati in questa attività.",
@@ -26625,6 +26627,7 @@
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteOpenQuote": "Aprire il preventivo",
   "quoteOrderLine": "Numero d'ordine: {value}",
   "quotePageTitle": "Preventivo {number}",
   "quoteRecordAnswer": "Registrare la risposta",

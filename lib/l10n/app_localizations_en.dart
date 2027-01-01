@@ -44110,6 +44110,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderDocName => 'Sales order';
 
   @override
+  String get orderEditNoDraft =>
+      'This order has no draft to edit. Its page shows what can be changed now.';
+
+  @override
   String get orderEditTitle => 'Edit the order';
 
   @override
@@ -53610,6 +53614,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quoteEditDraft => 'Edit the draft';
 
   @override
+  String get quoteEditNoDraft =>
+      'This quote has no draft to edit. Its page shows what can be changed now.';
+
+  @override
   String get quoteEditTitle => 'Edit the quote';
 
   @override
@@ -53737,6 +53745,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quoteOpenOrder => 'Open the order';
+
+  @override
+  String get quoteOpenQuote => 'Open the quote';
 
   @override
   String quoteOrderLine(String value) {

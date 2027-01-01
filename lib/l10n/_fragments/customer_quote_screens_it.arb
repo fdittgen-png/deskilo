@@ -20,6 +20,8 @@
   "quoteFieldNotes": "Note per il cliente",
   "quoteTotal": "Totale",
   "quoteNewTitle": "Nuovo preventivo",
+  "quoteEditNoDraft": "Questo preventivo non ha una bozza da modificare. La sua pagina mostra che cosa si può cambiare ora.",
+  "quoteOpenQuote": "Aprire il preventivo",
   "quoteEditTitle": "Modificare il preventivo",
   "quoteAmountsOnSend": "Gli importi vengono calcolati all'invio del preventivo, in base alle impostazioni fiscali proprie.",
   "quoteSaveDraft": "Salva bozza",
