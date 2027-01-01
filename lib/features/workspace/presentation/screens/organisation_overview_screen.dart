@@ -218,6 +218,7 @@ class _OverviewBody extends ConsumerWidget {
                 RecordColumn(
                   id: 'house',
                   label: l10n.organisationOverviewHouse,
+                  rank: 0,
                   flex: 3,
                   sortKey: (h) => h.name,
                   cell: (_, h) => Text(
@@ -229,6 +230,7 @@ class _OverviewBody extends ConsumerWidget {
                 RecordColumn(
                   id: 'country',
                   label: l10n.organisationOverviewCountry,
+                  rank: 4,
                   flex: 2,
                   cell: (_, h) =>
                       Text(localizedCountryName(l10n, h.countryCode)),
@@ -236,14 +238,16 @@ class _OverviewBody extends ConsumerWidget {
                 RecordColumn(
                   id: 'currency',
                   label: l10n.organisationOverviewCurrency,
+                  rank: 3,
                   flex: 2,
                   cell: (_, h) => Text(h.currencyCode),
                 ),
                 RecordColumn(
                   id: 'invoiced',
                   label: l10n.biFinanceInvoiced,
+                  kind: RecordColumnKind.number,
+                  rank: 0,
                   flex: 2,
-                  numeric: true,
                   cell: (_, h) => h.withheld == null
                       ? amount(h, figureText(h, h.invoiced))
                       : Text(
@@ -254,15 +258,17 @@ class _OverviewBody extends ConsumerWidget {
                 RecordColumn(
                   id: 'collected',
                   label: l10n.biFinanceCollected,
+                  kind: RecordColumnKind.number,
+                  rank: 2,
                   flex: 2,
-                  numeric: true,
                   cell: (_, h) => amount(h, figureText(h, h.collected)),
                 ),
                 RecordColumn(
                   id: 'overdue',
                   label: l10n.overviewOverdueTitle,
+                  kind: RecordColumnKind.number,
+                  rank: 1,
                   flex: 2,
-                  numeric: true,
                   cell: (_, h) => amount(h, overdue(h)),
                 ),
               ],

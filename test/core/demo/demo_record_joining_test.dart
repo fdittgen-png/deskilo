@@ -5,7 +5,9 @@
 import 'package:deskilo/app/record_joining/record_joining_providers.dart';
 import 'package:deskilo/core/demo/data/demo_record_joinings.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
+import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
+import 'package:deskilo/core/demo/seed/demo_two_records_seed.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/parties/record_joining.dart';
 import 'package:deskilo/core/time/clock.dart';
@@ -32,17 +34,19 @@ void main() {
           ...c.lines,
       ].length;
 
-  /// Opens the Demo's reference business and names two of its customers that can be joined.
+  /// Opens the Demo's reference business with the second record of Margaux Delorme, and names two of its customers that
+  /// can be joined: the one that goes has classes ahead.
   Future<(String, String, RecordJoinPreview)> pair() async {
     look = await DemoVisit().startOver();
     addTearDown(look.dispose);
     ws = (await look.read(currentWorkspaceProvider.future))!.id;
+    (look.read(billingCustomerRepositoryProvider) as FakeBillingCustomerRepository).seed(ws, demoDelormeAgain);
     customers = await look.read(billingCustomerRepositoryProvider).fetch(ws);
     final joinings = look.read(recordJoiningsProvider);
     for (final a in customers) {
       for (final b in customers.where((b) => b.subjectId != a.subjectId)) {
         final seen = await joinings.preview(ws, one: a.subjectId, other: b.subjectId);
-        if (seen.oneStays.refused.isNotEmpty) continue;
+        if (seen.oneStays.refused.isNotEmpty || (seen.oneStays.effect.moves['bookings'] ?? 0) == 0) continue;
         // whoever opens the page of the record that goes finds the classes it starts with
         await look.read(sessionBookingPortProvider).bookingsOf(ws, b.subjectId);
         return (a.subjectId, b.subjectId, await joinings.preview(ws, one: a.subjectId, other: b.subjectId));

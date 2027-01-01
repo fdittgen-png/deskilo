@@ -11,18 +11,22 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'demo_persona.dart';
+import 'demo_link.dart';
 import 'demo_session.dart';
+import 'demo_viewpoints.dart';
 import 'presentation/demo_workspace.dart';
 
 /// The Demo environment around [child].
 Widget buildDemoWorkspace(Widget child) => DemoWorkspace(child: child);
 
-/// Builds the session's fixture, looking through [persona] when one is
-/// named (#2872), before anything is committed.
-void startDemoSession(WidgetRef ref, DemoPersona? persona) {
-  ref.read(demoSessionControllerProvider);
-  if (persona != null) {
-    ref.read(demoSessionControllerProvider.notifier).viewAs(persona);
-  }
+/// Builds the session's fixture before anything is committed, looking through the person [link] names (#2872), or through
+/// one who belongs to the business it names where that person does not.
+void startDemoSession(WidgetRef ref, DemoLink? link) {
+  final session = ref.read(demoSessionControllerProvider);
+  final asked = link?.persona ?? session.persona;
+  final who = switch (link?.workspaceId) {
+    final id? => session.fixture.whoOpens(id, asked),
+    null => asked,
+  };
+  ref.read(demoSessionControllerProvider.notifier).viewAs(who);
 }

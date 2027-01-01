@@ -34,7 +34,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
   /// names its buyers: a test fake only, every Demo space names them (#3674,
   /// #4833: the fixture check refuses a space that does not).
   ({String name, String address}) _buyerOf(String memberId) =>
-      _m.invoiceQueries.buyers.of?.call(memberId) ??
+      _m.invoiceQueries.buyers.named(memberId) ??
       (
         name: memberId == 'member-1' ? 'Flo' : 'Ana',
         address: '1 Rue Test, 34120 Pézenas',

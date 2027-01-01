@@ -13,5 +13,8 @@
   "creditStoryToPayBack": "{amount} da rimborsare",
   "creditStoryPaidBack": "{amount} rimborsati",
   "creditStoryPayBackWaits": "{amount} da rimborsare, in attesa della seconda approvazione",
-  "invoicingCreditNoteCount": "{count, plural, one{1 nota di credito} other{{count} note di credito}}"
+  "invoicingCreditNoteCount": "{count, plural, one{1 nota di credito} other{{count} note di credito}}",
+  "invoicingStateSettled": "Saldata",
+  "invoicingStateSettledOf": "{paid} pagati, {credited} accreditati",
+  "invoicingStateOpenOf": "{amount} da pagare"
 }

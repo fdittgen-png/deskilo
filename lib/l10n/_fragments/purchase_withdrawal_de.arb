@@ -1,6 +1,7 @@
 {
   "purchasesKindWithdrawal": "Rücknahme einer Rechnung",
   "billStateWithdrawn": "Zurückgezogen: durch eine Rechnung ersetzt",
+  "billStateWithdrawnShort": "Zurückgezogen",
   "billStateWithdrawnFor": "Zurückgezogen: durch Rechnung {reference} ersetzt",
   "purchaseWithdrawnAbout": "Die Rechnung des Lieferanten ist an die Stelle der Rechnung getreten, die die App geschrieben hat. Für diese ist nichts mehr zu zahlen.",
   "purchaseWithdrawnAboutOn": "Am {day} ist die Rechnung des Lieferanten an die Stelle der Rechnung getreten, die die App geschrieben hat. Für diese ist nichts mehr zu zahlen.",

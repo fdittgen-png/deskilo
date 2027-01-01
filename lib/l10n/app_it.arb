@@ -4472,6 +4472,7 @@
   "billStateSupplierOwes": "il fornitore deve {amount}",
   "billStateWithdrawn": "Ritirata: sostituita da una fattura",
   "billStateWithdrawnFor": "Ritirata: sostituita dalla fattura {reference}",
+  "billStateWithdrawnShort": "Ritirata",
   "billSubscription": "Abbonamento {pct}",
   "billSubscriptionMonth": "Abbonamento {month} {pct}",
   "@billSubscriptionMonth": {
@@ -8201,7 +8202,7 @@
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
   "demoExampleConsultancy": "Seguire il lavoro di una consulenza",
-  "demoExampleConsultancyWho": "Come membro di una consulenza",
+  "demoExampleConsultancyWho": "Come titolare di uno studio di consulenza",
   "demoExampleCoworking": "Prenotare una scrivania per domani",
   "demoExampleCoworkingWho": "Come membro di uno spazio di coworking",
   "demoExamplePersonal": "Le sue prenotazioni e fatture, in ogni spazio",
@@ -8209,11 +8210,12 @@
   "demoExamplePilates": "Vedere quanto rende e quanto costa una sala a noleggio",
   "demoExamplePilatesWho": "Come contabile di un insegnante di pilates",
   "demoExamplePractice": "Vedere gli appuntamenti del giorno",
-  "demoExamplePracticeWho": "Come titolare di uno studio medico",
+  "demoExamplePracticeWho": "Come titolare di uno studio professionale",
   "demoExampleShop": "Trovare e contare le scorte",
-  "demoExampleShopWho": "Come membro di un negozio di alimentari",
+  "demoExampleShopWho": "Come titolare di un negozio di alimentari",
   "demoExampleStudio": "Pianificare i corsi della settimana",
   "demoExampleStudioWho": "Come titolare di uno studio",
+  "demoExamplesByTask": "Altri esempi, per compito",
   "demoExamplesTitle": "Oppure inizi con un esempio",
   "demoNameApplesCrate": "Mele, cassetta",
   "@demoNameApplesCrate": {
@@ -16039,10 +16041,15 @@
   "@invoiceHoldTitle": {
     "description": "#1913 dunning holds: invoiceHoldTitle"
   },
+  "invoiceIntegrityAllBefore": "{count, plural, one{1 fattura, emessa prima dei controlli di integrità} other{Tutte le {count} fatture sono state emesse prima dei controlli di integrità}}",
+  "invoiceIntegrityAllVerified": "{count, plural, one{Integrità verificata: 1 fattura} other{Integrità verificata: tutte le {count} fatture}}",
   "invoiceIntegrityAltered": "Modificata dopo l'emissione",
   "@invoiceIntegrityAltered": {
     "description": "#955/#956 audit follow-ups: invoiceIntegrityAltered"
   },
+  "invoiceIntegrityCheckRest": "Verifica le altre",
+  "invoiceIntegrityChecking": "Verifica dell’integrità delle fatture in corso…",
+  "invoiceIntegrityOfAll": "{count, plural, one{Integrità verificata: {verified} di 1 fattura} other{Integrità verificata: {verified} di {count} fatture}}",
   "invoiceIntegrityUnverifiable": "Emessa prima dei controlli di integrità",
   "@invoiceIntegrityUnverifiable": {
     "description": "#955/#956 audit follow-ups: invoiceIntegrityUnverifiable"
@@ -17387,6 +17394,9 @@
   "@invoicingSourceTransmissions": {
     "description": "#3587 a source name: the e-invoice transmission statuses"
   },
+  "invoicingStateOpenOf": "{amount} da pagare",
+  "invoicingStateSettled": "Saldata",
+  "invoicingStateSettledOf": "{paid} pagati, {credited} accreditati",
   "invoicingStatusAwaitingCustomer": "In attesa della conferma del cliente",
   "@invoicingStatusAwaitingCustomer": {
     "description": "#3587 status"
@@ -27121,7 +27131,7 @@
   "recordsSelected": "{count, plural, one{1 selezionato} other{{count} selezionati}}",
   "recordsShowAll": "Mostra tutto",
   "recordsShown": "{count, plural, one{1 mostrato} other{{count} mostrati}}",
-  "recordsShownFiltered": "{count, plural, one{{shown} di {count} mostrato} other{{shown} di {count} mostrati}} · filtro: {filter} ·",
+  "recordsShownFiltered": "{count, plural, one{{shown} di {count} mostrato} other{{shown} di {count} mostrati}} · filtro: {filter}",
   "recordsSortBy": "Ordina per {column}",
   "recordsTotalOfSelection": "Totale della selezione",
   "recordsTotalOfShown": "Totale delle righe mostrate",
@@ -31726,7 +31736,6 @@
   "sessionPlannerBookedQuestion": "Qualcuno ha prenotato questa lezione. Che ne è della prenotazione?",
   "sessionPlannerBookedTitle": "Le lezioni prenotate",
   "sessionPlannerCancelDate": "Annulla questa data",
-  "sessionPlannerCancelled": "Annullata",
   "sessionPlannerChangeCancelled": "{service} del {date}: annullato",
   "sessionPlannerChangeCopied": "Copiata: {service}, {date} {time}",
   "sessionPlannerChangeEntry": "Modificato: {service}, {day} {time}",

@@ -87,6 +87,8 @@ class AccessoriesScreen extends ConsumerWidget {
           RecordColumn(
             id: 'supplement',
             label: l10n.accessoriesSupplement,
+            kind: RecordColumnKind.number,
+            rank: 1,
             flex: 3,
             sortKey: (a) => a.supplementCents,
             cell: (context, a) => Text(supplement(a)),
@@ -94,6 +96,8 @@ class AccessoriesScreen extends ConsumerWidget {
           RecordColumn(
             id: 'state',
             label: l10n.accessoriesActive,
+            kind: RecordColumnKind.state,
+            rank: 0,
             flex: 2,
             sortKey: (a) => a.active ? 0 : 1,
             cell: (context, a) => _state(l10n, a),

@@ -162,11 +162,7 @@ class DemoDepositOutcomes {
   String? _indemnity(DemoDeposit d) {
     final deposit = _money.invoices.where((i) => i.id == d.invoiceId).firstOrNull;
     if (deposit == null || deposit.lines.isEmpty) return null;
-    final language = _money.standaloneInvoiceCommands.business?.workspaces
-            .where((w) => w.id == d.workspaceId)
-            .firstOrNull
-            ?.defaultLocale ??
-        '';
+    final language = _money.standaloneInvoiceCommands.deposits.languageOf(d.workspaceId, d.memberId);
     final line = deposit.lines.first;
     final facts = line.commercial is CommercialLineV1 ? line.commercial! as CommercialLineV1 : null;
     final Invoice indemnity = deposit.copyWith(
@@ -227,13 +223,13 @@ class DemoDepositOutcomes {
     final commands = _money.standaloneInvoiceCommands;
     final today = demoDateOf(_money.clock());
     final day = demoDateOf(startsAt);
-    final business = commands.business?.workspaces.where((w) => w.id == d.workspaceId).firstOrNull;
     final saved = await commands.saveDraft(
       workspaceId: d.workspaceId,
       draft: StandaloneDraft(subjectMemberId: d.memberId, serviceDate: day.isBefore(today) ? day : today, dueOn: today,
           lines: [
             StandaloneLine(
-              description: remainderLineLabel(d.service.name, d.number, language: business?.defaultLocale ?? ''),
+              description: remainderLineLabel(d.service.name, d.number,
+                  language: commands.deposits.languageOf(d.workspaceId, d.memberId)),
               quantity: '1',
               unitCode: lineUnitPiece,
               unitLabel: 'pc',

@@ -45,7 +45,7 @@ void main() {
       (p) => p.id == 'demo-practitioner-ines',
     );
     final studio = demoSessionRooms['ws-1']!.singleWhere(
-      (r) => r.id == 'demo-room-studio',
+      (r) => r.id == 'demo-class-room-studio',
     );
     expect(ines.serviceIds, contains(demoStudioClassId));
     final yoga = [for (final e in reference) if (e.serviceId == demoStudioClassId) e];

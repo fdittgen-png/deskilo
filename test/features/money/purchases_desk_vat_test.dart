@@ -8,6 +8,8 @@ import 'package:deskilo/features/money/presentation/screens/purchases_desk.dart'
 import 'package:deskilo/features/money/presentation/widgets/purchase_tax_sheet.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,12 +18,15 @@ import 'package:go_router/go_router.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/replacing_overrides.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 import 'purchase_tax_kit.dart';
 import 'supplier_bill_vat_fixture.dart';
 
 void main() {
   late FakePurchaseRepository purchases;
 
+  // the table measures its values: in the app's font everything of a bill has its room at 1440 px
+  setUpAll(loadRealFonts);
   setUp(() {
     purchases = purchasesWithoutDocument()
       ..held.addAll([
@@ -37,6 +42,7 @@ void main() {
     bool mayState = true,
     bool chargesVat = true,
     double textScale = 1,
+    List<Supplier> suppliers = const [],
   }) async {
     final router = GoRouter(
       routes: [
@@ -57,7 +63,7 @@ void main() {
       overrides: replacingOverrides(standardTestOverrides(), [
         ...purchaseTaxOverrides(purchases, purchases.taxes, mayState: mayState, chargesVat: chargesVat),
         payablesProvider.overrideWith((ref, ws) async => const []),
-        suppliersProvider.overrideWith((ref, ws) async => const []),
+        suppliersProvider.overrideWith((ref, ws) async => suppliers),
       ]),
     );
     await tester.pumpAndSettle();
@@ -109,6 +115,7 @@ void main() {
     expect(
       find.descendant(
         of: mark,
+        matchRoot: true,
         matching: find.byTooltip('VAT to deduct not stated. Somebody who approves expenses can state it.'),
       ),
       findsOneWidget,
@@ -143,6 +150,43 @@ void main() {
     await open(tester);
     expect(mark, findsOneWidget);
     expect(find.byKey(const ValueKey('records-action-more')), findsNothing);
+  });
+
+  testWidgets('a long supplier beside the mark is cut, and the pointer and the menu of the row say it whole with the mark', (tester) async {
+    const name = 'Papierhaus am Marktplatz GmbH & Co. KG, Zweigstelle Hamburg-Altona';
+    final d = purchases.held.first;
+    purchases.held[0] = PurchaseDetail(
+      summary: PurchaseSummary(
+        id: 'OUT',
+        kind: PurchaseKind.bill,
+        state: PurchaseState.approved,
+        category: '',
+        reference: 'OUT',
+        currency: 'EUR',
+        supplierId: 's-1',
+        grossCents: d.grossCents,
+        originalDate: DateTime(2026, 5, 4),
+      ),
+      revision: 1,
+      lines: d.lines,
+      sources: const [],
+    );
+    await open(
+      tester,
+      size: const Size(700, 900),
+      mayState: false,
+      suppliers: const [Supplier(id: 's-1', number: '1', name: name)],
+    );
+    expect(mark, findsOneWidget);
+    final said = '$name · ${AppLocalizationsEn().purchaseTaxMissing}';
+    expect(find.byTooltip(said), findsOneWidget);
+    final row = find.byKey(const ValueKey('records-row-OUT'));
+    await tester.tap(find.descendant(of: row, matching: find.byKey(const ValueKey('records-action-more'))));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('records-action-fact-supplier')), matching: find.text(said)),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the mark stays in a narrower window, where the VAT column gives way', (tester) async {

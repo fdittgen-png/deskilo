@@ -24,6 +24,14 @@ class DemoBuyers {
   /// only: every Demo space names its buyers, #4833).
   ({String name, String address}) Function(String memberId)? of;
 
+  /// The buyer a customer on the business's own list of customers is, by the name and the address of that record; null
+  /// for anybody who has none.
+  ({String name, String address})? Function(String subjectId)? customer;
+
+  /// Who an invoice of [subjectId] is made out to: the customer the business bills, else the member; null in a test fake
+  /// that names nobody.
+  ({String name, String address})? named(String subjectId) => customer?.call(subjectId) ?? of?.call(subjectId);
+
   /// #4833 -- the business an issued document comes from and the person who
   /// issued it, read at issue; null: the test fake's own space and member.
   DemoSeller Function()? seller;

@@ -29,6 +29,8 @@ done
 echo "== refs: ready, blocked, numbers in use, int"
 refs=$(git ls-remote origin 'refs/ready/*' 'refs/blocked/*' 'refs/migby/*' 'refs/mighold/*' 'refs/heads/int/*' 'refs/heads/milestone/*' 2>&1)
 echo "${refs:-none}" | awk '{print substr($1,1,10), $2}'
+echo "== what can start now, in the order of #3542 (contradictions in the queue: issue_queue.py)"
+python3 "$T/issue_queue.py" --next 2>&1
 echo "== last lines of the queue"
 grep -E 'MERGED|BLOCKED|RED|RELEASED|FAIL' "$L/merge_queue.log" 2>/dev/null | tail -8 | cut -c1-170
 echo "== worktrees (state, branch)"

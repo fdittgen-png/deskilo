@@ -29,19 +29,19 @@ import '../../providers/money_providers.dart';
 import 'guest_pass_invoice_line.dart';
 import 'guest_pass_revoke.dart';
 
-/// A date column: read whole, so never narrower than [widest] (#4035).
+/// A column of dates.
 RecordColumn<GuestPassRecord> _dateColumn(
   String id,
   String label,
   Comparable<Object?> Function(GuestPassRecord) sortKey,
   String Function(GuestPassRecord) show,
-  String widest,
 ) => RecordColumn(
   id: id,
   label: label,
+  kind: RecordColumnKind.date,
+  rank: 2,
   flex: 2,
   sortKey: sortKey,
-  sample: widest,
   cell: (_, p) => Text(show(p)),
 );
 
@@ -76,7 +76,6 @@ class GuestPassRecords extends ConsumerWidget {
     int used(GuestPassRecord p) => p.usedAt(now, dayOf);
     String day(DateTime instant) => dates.format(dayOf(instant));
     String lastDay(GuestPassRecord p) => dates.format(p.lastDay(dayOf));
-    final widest = day(DateTime(2026, 12, 28)); // a date's column is as wide
     final offerNames = {for (final o in offers) o.id: o.name};
     final rows = read.value ?? const <GuestPassRecord>[]; // empty-ok: the table shows loading or failed while it is not read
     String holder(GuestPassRecord p) => names[p.memberId] ?? '';
@@ -156,6 +155,7 @@ class GuestPassRecords extends ConsumerWidget {
         RecordColumn(
           id: 'pass',
           label: l10n.guestPassChoose,
+          rank: 3,
           flex: 2,
           cell: (_, p) => Text(
             offerNames[p.offerId] ?? '',
@@ -163,25 +163,29 @@ class GuestPassRecords extends ConsumerWidget {
           ),
         ),
         _dateColumn('from', l10n.guestPassFrom, (p) => p.startsAt,
-            (p) => day(p.startsAt), widest),
-        _dateColumn('to', l10n.guestPassTo, (p) => p.endsAt, lastDay, widest),
+            (p) => day(p.startsAt)),
+        _dateColumn('to', l10n.guestPassTo, (p) => p.endsAt, lastDay),
         RecordColumn(
           id: 'used',
           label: l10n.guestPassUsed,
+          kind: RecordColumnKind.number,
+          rank: 4,
           flex: 2,
           cell: (_, p) => Text(l10n.noteRefFilterCount(used(p), p.units)),
         ),
         RecordColumn(
           id: 'state',
           label: l10n.guestPassState,
+          rank: 1,
           flex: 2,
           sortKey: (p) => p.revoked ? (uncorrected(p) ? 2 : 1) : 0,
-          cell: (_, p) => _PassState(pass: p, invoice: invoiceOf(p)),
+          cell: (context, p) => _passState(context, p, invoiceOf(p)),
         ),
         RecordColumn(
           id: 'price',
           label: l10n.servicesPrice,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 2,
           sortKey: (p) => p.amountCents,
           cell: (_, p) => Text(currency.formatMinor(p.amountCents)),
@@ -221,34 +225,25 @@ List<Widget> _revokedWords(
 ];
 
 /// The State cell: a revoked pass's chip and where its invoice stands.
-class _PassState extends StatelessWidget {
-  const _PassState({required this.pass, required this.invoice});
-
-  final GuestPassRecord pass;
-  final PassInvoice invoice;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!pass.revoked) return const SizedBox.shrink();
-    final l10n = context.l10n;
-    final line = passInvoiceWords(l10n, invoice);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        StatusChip(
-          key: ValueKey('guest-pass-revoked-${pass.id}'),
-          label: l10n.guestPassRevoked,
-          tone: StatusTone.neutral,
+Widget _passState(BuildContext context, GuestPassRecord pass, PassInvoice invoice) {
+  if (!pass.revoked) return const SizedBox.shrink();
+  final l10n = context.l10n;
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      StatusChip(
+        key: ValueKey('guest-pass-revoked-${pass.id}'),
+        label: l10n.guestPassRevoked,
+        tone: StatusTone.neutral,
+      ),
+      if (passInvoiceWords(l10n, invoice) case final line?)
+        Text(
+          line,
+          key: ValueKey('guest-pass-invoice-${pass.id}'),
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.bodySmall,
         ),
-        if (line != null)
-          Text(
-            line,
-            key: ValueKey('guest-pass-invoice-${pass.id}'),
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-      ],
-    );
-  }
+    ],
+  );
 }

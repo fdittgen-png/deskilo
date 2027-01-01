@@ -755,7 +755,7 @@ Future<Set<String>> _tableRowsProblems(
   for (final stop in stops) {
     final c = stop.context;
     if (c == null || !c.mounted) continue;
-    if (c.widget.key != const ValueKey('records-rows')) continue;
+    if (c.widget.key != const ValueKey('records-keys')) continue;
     stop.requestFocus();
     await tester.pump();
     Key? last;

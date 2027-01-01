@@ -1,6 +1,7 @@
 {
   "purchasesKindWithdrawal": "Ritiro di una fattura",
   "billStateWithdrawn": "Ritirata: sostituita da una fattura",
+  "billStateWithdrawnShort": "Ritirata",
   "billStateWithdrawnFor": "Ritirata: sostituita dalla fattura {reference}",
   "purchaseWithdrawnAbout": "La fattura del fornitore ha preso il posto di quella scritta dall'app. Per quest'ultima non è più dovuto nulla.",
   "purchaseWithdrawnAboutOn": "Il {day} la fattura del fornitore ha preso il posto di quella scritta dall'app. Per quest'ultima non è più dovuto nulla.",

@@ -8,7 +8,11 @@ class FakeMcpOnboardingRepository implements McpOnboardingRepository {
     this.status = const ConsentStatus(eligibility: 'not_requested'),
     this.published = const McpEndpointInfo(source: McpEndpointSource.unknown),
     this.inbox = InstanceNotices.empty,
+    this.now,
   });
+
+  /// The day of the visit a permission is counted from; without it a permission ends on one fixed day.
+  final DateTime? now;
 
   ConsentStatus status;
   McpEndpointInfo published;
@@ -95,7 +99,7 @@ class FakeMcpOnboardingRepository implements McpOnboardingRepository {
   }) async {
     calls.add('grantEligibility:$subjectId:$days:$reason');
     if (grantError case final e?) throw e;
-    return DateTime.utc(2026, 11, 2);
+    return now?.add(Duration(days: days)) ?? DateTime.utc(2026, 11, 2);
   }
 
   @override

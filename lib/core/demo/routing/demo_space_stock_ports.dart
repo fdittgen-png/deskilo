@@ -37,7 +37,6 @@ DemoSupplyOf? demoSupplyOf(Ref ref, DemoFixture fixture) {
       if (!buys && !may.contains(WorkspacePermission.viewStock) && !may.contains(WorkspacePermission.manageStock)) {
         throw const OrderRefusal(OrderRefusalKind.notAllowed);
       }
-      await kit.seeded;
       return kit.supply.of(orderId, needs, promised: promised, buys: buys);
     };
   }
@@ -66,30 +65,16 @@ SalesContributionReader demoContributionOf(Ref ref, DemoFixture fixture) {
             supply: kit.supply,
             articles: kit.reorder.articles,
             buysFrom: kit.config.buysFrom,
-            seeded: kit.seeded,
             maySee: maySee,
           ),
   );
-}
-
-/// What a figure over the open business's money waits for: opening its stock writes the sales and credits it is seeded
-/// with, and a business may open on its overview, before any page read the stock. Null where a business keeps none.
-Future<void>? demoStockSeeded(Ref ref) {
-  if (demoOpenSpace(ref) case DemoSpaceKey.home || DemoSpaceKey.shop) {
-    final stock = ref.watch(stockQueriesProvider);
-    return stock is DemoStockQueries ? stock.ready : null;
-  }
-  return null;
 }
 
 /// #4161 — the reference business keeps a small shop stock, and so does the shop (#4365): each its own goods ledger in
 /// memory, made when first read and kept for the session, whoever the visitor looks as; its deliveries put away and its
 /// cycle counts are parts of that same kit.
 List<Override> demoStockPortOverrides(DemoStocks stocks) => [
-  stockQueriesProvider.overrideWith(
-    (ref) =>
-        DemoStockQueries(stocks.of(ref).ledger, ready: stocks.of(ref).seeded),
-  ),
+  stockQueriesProvider.overrideWith((ref) => DemoStockQueries(stocks.of(ref).ledger)),
   // #4169 — and edits its units, codes and places in memory.
   stockConfigCommandsProvider.overrideWith((ref) => stocks.of(ref).config),
   itemsOnSaleProvider.overrideWith((ref) => stocks.of(ref).onSale),
@@ -159,7 +144,7 @@ List<Override> demoStockTraceOverrides(
   // #4520 the stock from the ledger
   tillStockPortProvider.overrideWith(
     (ref) => DemoTillStock(stocks.of(ref).ledger, stocks.of(ref).itemGroups,
-        ready: stocks.of(ref).seeded, enoughFor: stocks.of(ref).compositions.enoughFor),
+        enoughFor: stocks.of(ref).compositions.enoughFor),
   ),
   stockTraceChainReaderProvider.overrideWith(
     (ref) => DemoStockTraceChain(

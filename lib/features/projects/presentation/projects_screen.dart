@@ -231,6 +231,7 @@ class _ProjectsTable extends StatelessWidget {
         RecordColumn(
           id: 'customer',
           label: l10n.invoicingColCustomer,
+          rank: 0,
           flex: 4,
           sortKey: customer,
           cell: (_, p) => Text(customer(p), overflow: TextOverflow.ellipsis),
@@ -238,6 +239,7 @@ class _ProjectsTable extends StatelessWidget {
         RecordColumn(
           id: 'category',
           label: l10n.servicesCategory,
+          rank: 2,
           flex: 3,
           sortKey: (p) => p.category,
           cell: (_, p) => Text(p.category, overflow: TextOverflow.ellipsis),
@@ -245,6 +247,8 @@ class _ProjectsTable extends StatelessWidget {
         RecordColumn(
           id: 'period',
           label: l10n.projectsColPeriod,
+          kind: RecordColumnKind.date,
+          rank: 1,
           staysBeside: false,
           flex: 3,
           sortKey: (p) => p.starts,

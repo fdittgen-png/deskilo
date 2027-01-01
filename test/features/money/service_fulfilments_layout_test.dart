@@ -455,12 +455,12 @@ void main() {
     expect(at('records-filter'), greaterThan(at('engagement-new')));
     expect(at('records-chip-ordered'), greaterThan(at('records-filter')));
     expect(
-      at('records-chip-cancelled'),
+      at('records-chip-started'),
       greaterThan(at('records-chip-ordered')),
     );
     expect(
       at('records-sort-what'),
-      greaterThan(at('records-chip-cancelled')),
+      greaterThan(at('records-chip-started')),
       reason: '$order',
     );
   });

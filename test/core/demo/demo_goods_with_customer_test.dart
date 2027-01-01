@@ -4,7 +4,6 @@
 // what is back is on the shelf again, invoicing again takes nothing twice, and a corrected return leads to the same list.
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_reversals.dart';
-import 'package:deskilo/core/demo/data/money/demo_goods_delivery.dart' show DemoGoodsDelivery;
 import 'package:deskilo/core/demo/data/money/demo_standalone_invoice_commands.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
@@ -37,16 +36,9 @@ void main() {
     addTearDown(container.dispose);
     await container.read(currentWorkspaceProvider.future);
     container.read(activeWorkspaceIdProvider.notifier).activate(demoFirstSpaceId);
-    // what the seed delivers is done before anyone looks at the invoices
-    await (container.read(goodsDeliveryPortProvider) as DemoGoodsDelivery).seeded;
     commands = container.read(standaloneInvoiceCommandsProvider) as DemoStandaloneInvoiceCommands;
     ledger = commands.goods! as DemoStockLedger;
-    await untilReal(
-      () async => (await container.read(invoiceQueriesProvider).fetchInvoices(demoFirstSpaceId)).any((i) => i.creditOfInvoiceId != null),
-      what: 'the seeded invoices',
-    );
-    // the seed's credit note brings its metres back a moment after it is written
-    await untilReal(() async => shelf() == '1969', what: 'the seeded goods');
+    expect(shelf(), '1969', reason: 'what the seed delivered and took back is done when the Demo opens');
   });
 
   GoodsWithCustomerPort port() => container.read(goodsWithCustomerPortProvider);

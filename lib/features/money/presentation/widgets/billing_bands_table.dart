@@ -12,7 +12,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/records_in_section.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/fee_band.dart';
 
@@ -86,70 +85,69 @@ class BillingBandsTable extends StatelessWidget {
     ];
     final format = appFormatOf(context);
     String range(BandRow b) => l10n.billingBandRange(format.ratePercent(b.from), format.ratePercent(b.to));
-    return RecordsInSection(
-      rows: rows.length,
-      table: RecordsTable<BandRow>(
-        tableId: 'billing-bands',
-        rows: rows,
-        keyOf: (b) => '${b.index}',
-        nameOf: range,
-        searchText: range,
-        onOpen: (b) => onOpen(b.index),
-        empty: const SizedBox.shrink(),
-        initialQuery: const RecordsQuery(sortColumn: 'range'),
-        rowActions: (b) => [
-          if (b.index < bands.length - 1) // #194 the last band ends at 100 % and stays
-            RecordAction(
-              id: 'remove',
-              label: l10n.billingRemoveBand,
-              icon: Icons.delete_outline,
-              destructive: true,
-              onRun: (b) => onRemove(b.index),
-            ),
-        ],
-        cardBuilder: (context, b) => ListTile(
-          key: ValueKey('billing-band-${b.index}'),
-          contentPadding: EdgeInsets.zero,
-          leading: b.draft.problems.isEmpty ? null : const Icon(Icons.error_outline),
-          title: Text(range(b)),
-          subtitle: Text(overage ? l10n.billingBandSummary(amount(b.draft.feeCents), amount(b.draft.overageCents)) : amount(b.draft.feeCents)),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => onOpen(b.index),
-        ),
-        columns: [
-          RecordColumn(
-            id: 'range',
-            label: l10n.billingBandUsage,
-            flex: 3,
-            hideable: false,
-            sortKey: (b) => b.index,
-            cell: (context, b) => Row(
-              key: ValueKey('billing-band-${b.index}'),
-              children: [
-                if (b.draft.problems.isNotEmpty) ...[
-                  Icon(Icons.error_outline, size: 18, color: Theme.of(context).colorScheme.error),
-                  const SizedBox(width: AppSpacing.xs),
-                ],
-                Flexible(child: Text(range(b), overflow: TextOverflow.ellipsis)),
-              ],
-            ),
+    return RecordsTable<BandRow>(
+      tableId: 'billing-bands',
+      rows: rows,
+      keyOf: (b) => '${b.index}',
+      nameOf: range,
+      searchText: range,
+      onOpen: (b) => onOpen(b.index),
+      empty: const SizedBox.shrink(),
+      initialQuery: const RecordsQuery(sortColumn: 'range'),
+      rowActions: (b) => [
+        if (b.index < bands.length - 1) // #194 the last band ends at 100 % and stays
+          RecordAction(
+            id: 'remove',
+            label: l10n.billingRemoveBand,
+            icon: Icons.delete_outline,
+            destructive: true,
+            onRun: (b) => onRemove(b.index),
           ),
-          RecordColumn(
-            id: 'fee',
-            label: l10n.billingBandFee,
-            flex: 4,
-            numeric: true,
-            cell: (_, b) => Text(amount(b.draft.feeCents), overflow: TextOverflow.ellipsis),
-          ),
-          if (overage) RecordColumn(
-            id: 'overage',
-            label: l10n.billingBandOverage,
-            flex: 4,
-            numeric: true,
-            cell: (_, b) => Text(amount(b.draft.overageCents), overflow: TextOverflow.ellipsis),
-          ),
-        ],
+      ],
+      cardBuilder: (context, b) => ListTile(
+        key: ValueKey('billing-band-${b.index}'),
+        contentPadding: EdgeInsets.zero,
+        leading: b.draft.problems.isEmpty ? null : const Icon(Icons.error_outline),
+        title: Text(range(b)),
+        subtitle: Text(overage ? l10n.billingBandSummary(amount(b.draft.feeCents), amount(b.draft.overageCents)) : amount(b.draft.feeCents)),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => onOpen(b.index),
       ),
+      columns: [
+        RecordColumn(
+          id: 'range',
+          label: l10n.billingBandUsage,
+          flex: 3,
+          hideable: false,
+          sortKey: (b) => b.index,
+          cell: (context, b) => Row(
+            key: ValueKey('billing-band-${b.index}'),
+            children: [
+              if (b.draft.problems.isNotEmpty) ...[
+                Icon(Icons.error_outline, size: 18, color: Theme.of(context).colorScheme.error),
+                const SizedBox(width: AppSpacing.xs),
+              ],
+              Flexible(child: Text(range(b), overflow: TextOverflow.ellipsis)),
+            ],
+          ),
+        ),
+        RecordColumn(
+          id: 'fee',
+          label: l10n.billingBandFee,
+          flex: 4,
+          kind: RecordColumnKind.number,
+          rank: 0,
+          cell: (_, b) => Text(amount(b.draft.feeCents), overflow: TextOverflow.ellipsis),
+        ),
+        if (overage) RecordColumn(
+          id: 'overage',
+          label: l10n.billingBandOverage,
+          flex: 4,
+          kind: RecordColumnKind.number,
+          rank: 1,
+          cell: (_, b) => Text(amount(b.draft.overageCents), overflow: TextOverflow.ellipsis),
+        ),
+      ],
     );
   }
 }

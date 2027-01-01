@@ -6,6 +6,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import '../../time/calendar_days.dart';
 import '../data/demo_money.dart';
 import '../data/fake_customer_quotes.dart';
+import '../data/quotes/demo_quote_records.dart' show DemoQuote;
 import '../data/quotes/demo_quotes_domain.dart';
 
 /// Who accepted the quote.
@@ -21,17 +22,11 @@ const _fitOut = StandaloneLine(
   unitPrice: '3114.00',
 );
 
-/// [quotes] of [workspaceId], whose money is [money], with one more: accepted, and its deposit of 30 % asked and paid
-/// at the first read of the quotes.
-FakeCustomerQuoteRepository seedDepositQuote(
-  FakeCustomerQuoteRepository quotes,
-  DemoMoney money,
-  String workspaceId,
-  DateTime now,
-) {
+/// [quotes] of [workspaceId] with one more, accepted: its deposit is asked and paid by [payDemoQuoteDeposit].
+FakeCustomerQuoteRepository seedDepositQuote(FakeCustomerQuoteRepository quotes, String workspaceId, DateTime now) {
   final today = DateTime(now.year, now.month, now.day);
   final index = quotes.of(workspaceId).length;
-  quotes
+  return quotes
     ..seedSent(
       workspaceId,
       subjectId: _customer,
@@ -39,26 +34,34 @@ FakeCustomerQuoteRepository seedDepositQuote(
       issuedOn: addCalendarDays(today, -10),
       validUntil: addCalendarDays(today, 20),
     )
-    ..seedAccepted(workspaceId, index, decidedOn: addCalendarDays(today, -2))
-    ..onFirstRead = () => quotes.deposits.beforeTheVisit(() async {
-      final quoteId = quotes.of(workspaceId).elementAt(index).id;
-      final prepared = await quotes.deposits.prepare(
-        workspaceId,
-        quoteId,
-        ask: const DepositShare(30),
-        dueOn: addCalendarDays(today, 14),
-      );
-      final issued = await quotes.deposits.issue(
-        workspaceId,
-        quoteId,
-        draftRevision: prepared.draftRevision,
-        requestId: 'demo-seed-quote-deposit',
-      );
-      await money.invoiceCommands.matchInvoice(
-        invoiceId: issued.invoiceId,
-        paymentLedgerId: money.seedPayment(_customer, prepared.acceptedTotalCents),
-        resolution: MatchResolution.exact,
-      );
-    });
-  return quotes;
+    ..seedAccepted(workspaceId, index, decidedOn: addCalendarDays(today, -2));
 }
+
+bool _isFitOut(DemoQuote quote) => quote.revisions.last.lines.any((l) => l.description == _fitOut.description);
+
+/// Issues the deposit invoice of 30 % of that quote among [quotes] into [money], and records that it was paid.
+Future<void> payDemoQuoteDeposit(
+  FakeCustomerQuoteRepository quotes,
+  DemoMoney money,
+  String workspaceId,
+  DateTime now,
+) => quotes.deposits.beforeTheVisit(() async {
+  final quoteId = quotes.of(workspaceId).firstWhere(_isFitOut).id;
+  final prepared = await quotes.deposits.prepare(
+    workspaceId,
+    quoteId,
+    ask: const DepositShare(30),
+    dueOn: addCalendarDays(DateTime(now.year, now.month, now.day), 14),
+  );
+  final issued = await quotes.deposits.issue(
+    workspaceId,
+    quoteId,
+    draftRevision: prepared.draftRevision,
+    requestId: 'demo-seed-quote-deposit',
+  );
+  await money.invoiceCommands.matchInvoice(
+    invoiceId: issued.invoiceId,
+    paymentLedgerId: money.seedPayment(_customer, prepared.acceptedTotalCents),
+    resolution: MatchResolution.exact,
+  );
+});
