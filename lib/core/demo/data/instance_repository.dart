@@ -9,7 +9,6 @@ import '../../codes/dk_code.dart';
 import '../../links/demo_moved_business.dart';
 import '../../settings/setting_defaults.g.dart';
 import 'demo_installation_jobs.dart';
-import 'demo_shown_businesses.dart';
 
 /// #1829 — in-memory instance owner and delegates for tests and Demo
 /// (where nobody is named: the visitor is not a Deskilo account).
@@ -197,9 +196,13 @@ class FakeInstanceRepository implements InstanceRepository {
   Future<void> wakeBusiness(String id) async =>
       resting = [for (final business in resting ?? const <BusinessAtRest>[]) if (business.id != id) business];
 
+  /// How long ago the two examples of the Demo's server were shown.
+  static const _openFor = Duration(days: 12);
+  static const _waitingFor = Duration(days: 2);
+
   /// What visitors of the Demo's server may look at: in a village in Denmark the smithy is open, the inn waits for the mill, and
   /// the mill rests and could be shown. Null: a server that does not know it yet.
-  late ShownBusinesses? examples = demoShownBusinesses(_today);
+  late ShownBusinesses? examples = _demoExamples(_today, openFor: _openFor, waitingFor: _waitingFor);
 
   @override
   Future<ShownBusinesses?> shownBusinesses() async => examples;
@@ -221,7 +224,14 @@ class FakeInstanceRepository implements InstanceRepository {
       shown: [
         // whoever waited for it alone is open now
         for (final b in before.shown) b.withoutWaitingFor(business.name),
-        ShownBusiness(id: id, name: business.name, scenario: scenario, since: _today, open: true, owner: demoExampleOwner),
+        ShownBusiness(
+          id: id,
+          name: business.name,
+          scenario: scenario,
+          since: _today,
+          open: true,
+          owner: _exampleOwner,
+        ),
       ],
       couldBe: [for (final b in before.couldBe) if (b.id != id) b],
     );
@@ -255,4 +265,56 @@ class FakeInstanceRepository implements InstanceRepository {
       tables: before.tables,
     );
   }
+}
+
+/// Whose eyes visitors of the Demo's examples look with.
+const _exampleOwner = 'Mette Holm';
+
+/// The Demo's examples on [today]: one village with three businesses, one of each kind the page tells apart.
+ShownBusinesses _demoExamples(DateTime today, {required Duration openFor, required Duration waitingFor}) {
+  const village = LookScenario(
+    key: 'village-by-the-fjord',
+    names: {
+      'en': 'A village by the fjord',
+      'de': 'Ein Dorf am Fjord',
+      'fr': 'Un village au bord du fjord',
+      'es': 'Un pueblo junto al fiordo',
+      'it': 'Un villaggio sul fiordo',
+    },
+    firstDay: '2026-01-01',
+    lastDay: '2026-06-30',
+    businesses: ['Smedjen', 'Kroen', 'Møllen'],
+  );
+  String dayBefore(int days) =>
+      DateTime(today.year, today.month, today.day - days).toIso8601String().split('T').first;
+  return ShownBusinesses(
+    scenarios: const [village],
+    shown: [
+      ShownBusiness(
+        id: '7a1c4e90-3d52-4b8f-a6e1-08c5d2f79b34',
+        name: 'Smedjen',
+        scenario: village.key,
+        since: today.subtract(openFor),
+        open: true,
+        owner: _exampleOwner,
+        member: 'Jonas Lund',
+      ),
+      ShownBusiness(
+        id: 'c25f0b6d-91e7-4f3a-8d04-5b7e6a1c92f8',
+        name: 'Kroen',
+        scenario: village.key,
+        since: today.subtract(waitingFor),
+        open: false,
+        owner: 'Karen Dahl',
+        waitsFor: const ['Møllen'],
+      ),
+    ],
+    couldBe: [
+      ShownBusinesses.showable('e8b36d17-6c04-4a95-b2f0-4d9a7c31e560', 'Møllen', const [village]),
+    ],
+    days: [
+      (day: dayBefore(1), visitors: 14, visits: 17),
+      (day: dayBefore(2), visitors: 1, visits: 1),
+    ],
+  );
 }

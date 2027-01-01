@@ -13,22 +13,22 @@ import '../data/server_error.dart';
 String? shownBusinessRefusalText(AppLocalizations l10n, Object error) {
   if (serverErrorCode(error) != DkCode.dkr37) return null;
   final told = _told(serverErrorDetails(error) ?? '');
-  return switch (told['reason']) {
-    'scenario' => _fileText(l10n, told['part']),
-    'unknown_business' => l10n.refusalRestUnknown,
-    'not_a_test' => l10n.refusalLookNotATest,
-    'not_at_rest' => l10n.refusalLookNotAtRest,
-    'not_in_scenario' => l10n.refusalLookNotInScenario,
-    'real_person' => _realPersonText(l10n, told['left']),
-    'other_server' => l10n.refusalLookOtherServer,
-    'nobody_lends' => l10n.refusalLookNobodyLends,
-    'runs_the_server' => l10n.refusalLookRunsTheServer,
+  return switch (told) {
+    {'reason': 'scenario', 'part': final String part} => _fileText(l10n, part),
+    {'reason': 'unknown_business'} => l10n.refusalRestUnknown,
+    {'reason': 'not_a_test'} => l10n.refusalLookNotATest,
+    {'reason': 'not_at_rest'} => l10n.refusalLookNotAtRest,
+    {'reason': 'not_in_scenario'} => l10n.refusalLookNotInScenario,
+    {'reason': 'real_person', 'left': final List<Object?> left} => _realPersonText(l10n, left),
+    {'reason': 'other_server'} => l10n.refusalLookOtherServer,
+    {'reason': 'nobody_lends'} => l10n.refusalLookNobodyLends,
+    {'reason': 'runs_the_server'} => l10n.refusalLookRunsTheServer,
     _ => null,
   };
 }
 
 /// What is wrong with the file of a scenario, by the [part] the server names; a part this app does not know is the whole file.
-String _fileText(AppLocalizations l10n, Object? part) => switch (part) {
+String _fileText(AppLocalizations l10n, String part) => switch (part) {
   'key' => l10n.refusalLookFileKey,
   'country' => l10n.refusalLookFileCountry,
   'currency' => l10n.refusalLookFileCurrency,
@@ -43,9 +43,9 @@ String _fileText(AppLocalizations l10n, Object? part) => switch (part) {
 };
 
 /// How many entries hold an address of a real person, and in which tables: that is where the operator has to look.
-String _realPersonText(AppLocalizations l10n, Object? left) {
+String _realPersonText(AppLocalizations l10n, List<Object?> left) {
   final tables = [
-    for (final entry in left is List ? left : const <Object?>[])
+    for (final entry in left)
       if (entry case {'table': final String table, 'count': final num count}) (table: table, count: count.toInt()),
   ];
   return l10n.refusalLookRealPerson(

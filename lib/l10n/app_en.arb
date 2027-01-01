@@ -93516,7 +93516,7 @@
   },
   "shownBusinessDays": "{first} to {last} · {shown} of {all} shown",
   "@shownBusinessDays": {
-    "description": "the first and the last day of a scenario and how many of its businesses are shown",
+    "description": "The first and the last day of a scenario and, as a figure, how many of its businesses are shown; no noun to agree with. [not a count: shown, all]",
     "placeholders": {
       "first": {
         "type": "String"

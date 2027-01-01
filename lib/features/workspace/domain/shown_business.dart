@@ -10,23 +10,28 @@ import 'package:meta/meta.dart';
 /// The ending of the files a scenario is read from.
 const lookScenarioExtension = 'json';
 
+/// The largest file that is read: what the server keeps, with room for line breaks and indents.
+const lookScenarioMaxBytes = 500000;
+
+/// The language every scenario has its words in.
+const _always = 'en';
+
 /// The object in the [text] of a file, or null when the file holds none; what it has to say is the server's to check.
 Map<String, Object?>? lookScenarioIn(String text) {
   try {
     final file = jsonDecode(text);
     return file is Map<String, Object?> ? file : null;
-  } on FormatException {
+  } on FormatException { // trace-exempt: the page says that the file is no scenario
     return null;
   }
 }
 
-/// What holds a group of made-up businesses together: its words, its country and the days it runs through.
+/// What holds a group of made-up businesses together: its words and the days it runs through.
 @immutable
 class LookScenario {
   const LookScenario({
     required this.key,
     required this.names,
-    required this.country,
     required this.firstDay,
     required this.lastDay,
     required this.businesses,
@@ -38,7 +43,6 @@ class LookScenario {
     return LookScenario(
       key: r.string('key'),
       names: {for (final MapEntry(:key, :value) in r.objectOrEmpty('name').entries) key: '$value'},
-      country: r.string('country'),
       firstDay: r.string('first_day'),
       lastDay: r.string('last_day'),
       businesses: r.objects('businesses', (b) => b.string('name')),
@@ -49,7 +53,6 @@ class LookScenario {
 
   /// Its name by language; English is always there.
   final Map<String, String> names;
-  final String country;
 
   /// The first and the last day, as `yyyy-mm-dd`.
   final String firstDay;
@@ -59,7 +62,7 @@ class LookScenario {
   final List<String> businesses;
 
   /// Its name in [language], in English where it has none.
-  String nameIn(String language) => names[language] ?? names['en'] ?? key;
+  String nameIn(String language) => names[language] ?? names[_always] ?? key;
 }
 
 /// A business visitors may look at, or that waits for others to be shown too.

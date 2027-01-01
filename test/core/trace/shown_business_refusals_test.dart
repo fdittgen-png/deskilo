@@ -35,7 +35,7 @@ void main() {
     test('each has its own sentence in $language', () {
       final l10n = lookupAppLocalizations(Locale(language));
       final said = {
-        for (final reason in reasons) knownRefusalText(l10n, _refused('{"reason": "$reason"}')),
+        for (final reason in reasons) knownRefusalText(l10n, _refused('{"reason": "$reason", "left": []}')),
         for (final part in parts) knownRefusalText(l10n, _refused('{"reason": "scenario", "part": "$part"}')),
       };
       expect(said, isNot(contains(null)));

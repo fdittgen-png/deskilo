@@ -72111,7 +72111,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get shownBusinessFileType => 'Scenario';
+  String get shownBusinessFileType => 'File di scenario';
 
   @override
   String shownBusinessHidden(String business) {

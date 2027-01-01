@@ -134,7 +134,7 @@ void main() {
     await _open(tester, _Server(), size: const Size(320, 640), textScale: 2);
     final two = [
       for (final key in ['one', 'two'])
-        LookScenario(key: key, names: {'en': 'Scenario $key'}, country: 'DK', firstDay: '', lastDay: '', businesses: const []),
+        LookScenario(key: key, names: {'en': 'Scenario $key'}, firstDay: '', lastDay: '', businesses: const []),
     ];
     final answer = showShowBusiness(tester.element(find.byType(ShownBusinessesSection)), 'Møllen', two);
     await tester.pumpAndSettle();
@@ -227,15 +227,13 @@ void main() {
   });
 
   test('the answer of the server is read as it is sent', () {
-    final now = ShownBusinesses.fromJson({
-      'scenarios': [jsonDecode(File(_island).readAsStringSync())],
-      'shown': [
-        {'business_id': _inn, 'name': 'Fyrets Gæstehus', 'scenario': 'island-harbour', 'since': '2027-01-02T09:00:00Z', 'open': false,
-          'owner': 'Ida', 'member': null, 'waits_for': ['Kajens Bageri']},
-      ],
-      'could_be': [{'business_id': _mill, 'name': 'Kajens Bageri'}, {'business_id': _smithy, 'name': 'Elsewhere'}],
-      'days': [{'day': '2027-01-03', 'visitors': 2, 'visits': 5}],
-    });
+    final answer = jsonDecode('''
+      {"scenarios": [${File(_island).readAsStringSync()}],
+       "shown": [{"business_id": "$_inn", "name": "Fyrets Gæstehus", "scenario": "island-harbour", "since": "2027-01-02T09:00:00Z",
+                  "open": false, "owner": "Ida", "member": null, "waits_for": ["Kajens Bageri"]}],
+       "could_be": [{"business_id": "$_mill", "name": "Kajens Bageri"}, {"business_id": "$_smithy", "name": "Elsewhere"}],
+       "days": [{"day": "2027-01-03", "visitors": 2, "visits": 5}]}''');
+    final now = ShownBusinesses.fromJson(answer);
     expect((now.scenarios.single.businesses.length, now.scenarios.single.nameIn('pt')), (4, 'An island harbour'));
     expect((now.shown.single.open, now.shown.single.member), (false, null));
     expect(now.shown.single.waitsFor, ['Kajens Bageri']);

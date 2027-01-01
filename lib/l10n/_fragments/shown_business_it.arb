@@ -5,7 +5,7 @@
   "shownBusinessOpenList": "Mostra gli esempi",
   "shownBusinessNoScenario": "Non c’è ancora uno scenario. Uno scenario è un file che nomina le aziende inventate e dice che cosa fanno.",
   "shownBusinessLoad": "Carica uno scenario",
-  "shownBusinessFileType": "Scenario",
+  "shownBusinessFileType": "File di scenario",
   "shownBusinessLoaded": "Lo scenario è caricato.",
   "shownBusinessDays": "Dal {first} al {last} · {shown} di {all} mostrate",
   "shownBusinessEyesBoth": "I visitatori vedono ciò che {owner} vede come proprietario, o {member} come membro.",

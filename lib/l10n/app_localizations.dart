@@ -107701,7 +107701,7 @@ abstract class AppLocalizations {
   /// **'No other test business is at rest. Put a test business to rest first, then show it here.'**
   String get shownBusinessCouldBeNone;
 
-  /// the first and the last day of a scenario and how many of its businesses are shown
+  /// The first and the last day of a scenario and, as a figure, how many of its businesses are shown; no noun to agree with. [not a count: shown, all]
   ///
   /// In en, this message translates to:
   /// **'{first} to {last} · {shown} of {all} shown'**

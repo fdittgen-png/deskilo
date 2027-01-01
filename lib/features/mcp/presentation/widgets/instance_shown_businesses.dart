@@ -2,13 +2,13 @@
 //
 // The examples for visitors, on the operator's Diagnostics page below the businesses at rest: the scenarios with what is shown of
 // each, what could be shown, how many came, and the way to load a scenario. The server tells it only after the second factor.
-import 'dart:convert';
-
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
+import '../../../../core/files/picked_file_read.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -47,15 +47,22 @@ class ShownBusinessesSection extends ConsumerWidget {
     problem == null ? AppSnack.success(context, done) : AppSnack.error(context, problem);
   }
 
-  /// Lets the operator choose the file of a scenario and keeps it.
-  Future<void> _load(BuildContext context, WidgetRef ref) async {
+  /// What the file of a scenario is picked or dropped as.
+  static XTypeGroup _files(AppLocalizations l10n) =>
+      XTypeGroup(label: l10n.shownBusinessFileType, extensions: const [lookScenarioExtension], mimeTypes: const ['application/json']);
+
+  /// Lets the operator choose the file of a scenario.
+  Future<void> _pick(BuildContext context, WidgetRef ref) async {
+    final picked = await ref.read(filePickerProvider)(_files(context.l10n));
+    if (picked != null && context.mounted) await _load(context, ref, picked);
+  }
+
+  /// Keeps the scenario of [picked], or says why not.
+  Future<void> _load(BuildContext context, WidgetRef ref, XFile picked) async {
     final l10n = context.l10n;
-    final picked = await ref.read(filePickerProvider)(
-      XTypeGroup(label: l10n.shownBusinessFileType, extensions: const [lookScenarioExtension], mimeTypes: const ['application/json']),
-    );
-    if (picked == null) return;
-    final file = lookScenarioIn(utf8.decode(await picked.readAsBytes(), allowMalformed: true));
-    if (!context.mounted) return;
+    final text = await contentOrSay(context, readPickedText(picked, maxBytes: lookScenarioMaxBytes));
+    if (text == null || !context.mounted) return;
+    final file = lookScenarioIn(text);
     if (file == null) return AppSnack.error(context, l10n.refusalLookFileFormat);
     await _act(context, ref, () => ref.read(saveLookScenarioProvider)(file), l10n.shownBusinessLoaded);
   }
@@ -93,7 +100,7 @@ class ShownBusinessesSection extends ConsumerWidget {
                 Row(
                   children: [
                     Flexible(child: SectionHeading(l10n.shownBusinessTitle, padding: EdgeInsets.zero)),
-                    HelpDot(l10n.shownBusinessTitle, anchor: HelpAnchor.advancedVisitors),
+                    HelpDot(l10n.shownBusinessTitle, anchor: HelpAnchor.advancedVisitors, key: const ValueKey('shown-businesses-help')),
                   ],
                 ),
                 Text(l10n.shownBusinessText),
@@ -124,10 +131,14 @@ class ShownBusinessesSection extends ConsumerWidget {
           shown: [for (final b in now.shown) if (b.scenario == scenario.key) b],
           onHide: (business) => _hide(context, ref, business),
         ),
-      OutlinedButton(
-        key: const ValueKey('shown-business-load'),
-        onPressed: () => _load(context, ref),
-        child: Text(l10n.shownBusinessLoad),
+      FileDropZone(
+        typeGroup: _files(l10n),
+        onFile: (file) => _load(context, ref, file),
+        child: OutlinedButton(
+          key: const ValueKey('shown-business-load'),
+          onPressed: () => _pick(context, ref),
+          child: Text(l10n.shownBusinessLoad),
+        ),
       ),
       if (now.scenarios.isNotEmpty) ...[
         const SizedBox(height: AppSpacing.md),
@@ -263,6 +274,7 @@ Future<String?> showShowBusiness(BuildContext context, String name, List<LookSce
             Text(l10n.shownBusinessWhich),
             StatefulBuilder(
               builder: (context, again) => AppRadioRows<String>(
+                key: const ValueKey('shown-business-scenarios'),
                 rows: [
                   for (final s in scenarios)
                     AppRadioRow(value: s.key, key: ValueKey('shown-business-in-${s.key}'), title: Text(_nameOf(context, s))),

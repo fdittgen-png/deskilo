@@ -34702,7 +34702,7 @@
   "shownBusinessDays": "Dal {first} al {last} · {shown} di {all} mostrate",
   "shownBusinessEyesBoth": "I visitatori vedono ciò che {owner} vede come proprietario, o {member} come membro.",
   "shownBusinessEyesOwner": "I visitatori vedono ciò che {owner} vede come proprietario.",
-  "shownBusinessFileType": "Scenario",
+  "shownBusinessFileType": "File di scenario",
   "shownBusinessHidden": "I visitatori non vedono più {business}. L’azienda resta a riposo.",
   "shownBusinessHide": "Togli",
   "shownBusinessLoad": "Carica uno scenario",
