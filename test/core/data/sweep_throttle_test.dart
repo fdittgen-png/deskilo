@@ -47,6 +47,17 @@ void main() {
     expect(sweeps, 3);
   });
 
+  test('nothing is swept where the person waits to be let in, and it is once they are in', () async {
+    var waiting = true;
+    throttle = SweepThrottle(clock: clock, interval: () => const Duration(seconds: 60), waits: (id) => waiting && id == 'ws-a');
+    await throttle.run('ws-a', sweep);
+    await throttle.run('ws-b', sweep);
+    expect(sweeps, 1);
+    waiting = false;
+    await throttle.run('ws-a', sweep);
+    expect(sweeps, 2);
+  });
+
   test('a failed sweep is retried by the next read', () async {
     await expectLater(
       throttle.run('ws-a', () async => throw StateError('offline (test)')),

@@ -55,7 +55,7 @@ final class ReservationRepositoryProvider
 }
 
 String _$reservationRepositoryHash() =>
-    r'b4935c03584a724a413560dee0ea0f9880e3a6d1';
+    r'4a4b2b32c0009cf1b09d22cb4c8af62784c5d5ba';
 
 /// #1855 — where a booking intent is valid: this account on this server.
 /// Read at use, never captured: a later login or server switch reads its

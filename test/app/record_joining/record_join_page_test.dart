@@ -2,11 +2,15 @@
 //
 // Joining two records of one person: choosing the other record, both side by side, the reasons against it with what can be
 // done, and a retry that joins once.
+import 'dart:async';
+
 import 'package:deskilo/app/record_joining/record_join_compare.dart';
 import 'package:deskilo/app/record_joining/record_join_words.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/parties/record_joining.dart';
+import 'package:deskilo/features/money/domain/billing_customer.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
@@ -29,6 +33,16 @@ Future<void> _compare(WidgetTester tester) async {
 bool _mayJoin(WidgetTester tester) => tester.widget<FilledButton>(_join).onPressed != null;
 
 void main() {
+  testWidgets('the button to join comes once the roles above it are all read, so it does not move under the finger', (tester) async {
+    final customers = Completer<List<BillingParty>>();
+    await JoinKit().pump(tester, overrides: [billingCustomersWithOneTimeProvider('ws-1').overrideWith((ref) => customers.future)]);
+    expect(find.byKey(const ValueKey('person-roles')), findsOneWidget);
+    expect(_open, findsNothing);
+    customers.complete(const []);
+    await tester.pumpAndSettle();
+    expect(_open, findsOneWidget);
+  });
+
   testWidgets('two records that differ are shown side by side, and joining sends the revision that was read', (tester) async {
     final kit = JoinKit();
     await kit.pump(tester);

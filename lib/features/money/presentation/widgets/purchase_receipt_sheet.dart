@@ -282,6 +282,7 @@ class _PurchaseReceiptSheetState extends ConsumerState<_PurchaseReceiptSheet> {
         label: l10n.purchasesDescription,
         maxLength: TextLimits.purchaseLineDescription,
       ),
+      const FormGap(),
       AppTextField(
         key: ValueKey('receipt-gross-${l.id}'),
         controller: _fields['gross-${l.id}'],

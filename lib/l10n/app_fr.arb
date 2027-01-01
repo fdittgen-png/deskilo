@@ -27704,7 +27704,7 @@
     "description": "a session refusal: the practitioner chosen does not give the service"
   },
   "refusalSessionNoteNotAssigned": "Cette séance est celle d'un autre intervenant.",
-  "refusalSessionNothingToTake": "Rien de ce que cette personne détient ne paie cette séance.",
+  "refusalSessionNothingToTake": "Aucune carte ni aucun abonnement valable ne paie cette séance.",
   "refusalSessionOfferExpired": "La place qui vous était réservée est passée à la personne suivante.",
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"

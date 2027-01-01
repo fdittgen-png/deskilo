@@ -136,6 +136,7 @@ class _RegisterDialogState extends ConsumerState<_RegisterDialog> {
                         if (_name.text.isEmpty && v != null) _name.text = v.description;
                       }),
                     ),
+                    const FormGap(),
                     AppTextField(
                       key: const ValueKey('equipment-name'),
                       controller: _name,

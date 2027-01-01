@@ -133,6 +133,18 @@ void main() {
     expect(one.reversals.single.quantity.text, '3');
   });
 
+  test('what was written about the goods is read for the returns of a movement and for its own', () async {
+    final h = _with((r) => http.Response(
+      jsonEncode([{'movement_id': 'mv-9', 'note': 'seal intact'}]), 200,
+      headers: {'content-type': 'application/json', 'content-range': '0-0/1'}, //
+    ));
+    expect(await h.port.notes(_ws, 'mv-1'), {'mv-9': 'seal intact'});
+    final asked = h.sent.single.url.queryParameters;
+    expect(h.sent.single.url.path, endsWith('/stock_reversals'));
+    expect(asked['workspace_id'], 'eq.$_ws', reason: 'another business is never asked for');
+    expect(asked['or'], '(movement_id.eq.mv-1,source_movement_id.eq.mv-1)');
+  });
+
   test('the counts are read with their state, difference and staleness', () async {
     final h = _with(
       (r) => _json(200, [

@@ -30,6 +30,21 @@ class SupabaseStockReversals implements StockReversals {
     };
   }
 
+  @override
+  Future<Map<String, String>> notes(String workspaceId, String movementId) async {
+    final rows = await StockRpc(_client).rows('stock_reversals', () => _client
+        .from('stock_reversals')
+        .select('movement_id, note')
+        .eq('workspace_id', workspaceId)
+        .or('movement_id.eq.$movementId,source_movement_id.eq.$movementId')
+        .neq('note', '')
+        .order('movement_id', ascending: true));
+    return {
+      for (final raw in rows)
+        if (JsonReader.of(raw, context: 'stock_reversals') case final r) r.string('movement_id'): r.string('note'),
+    };
+  }
+
   Map<String, StockReversible> _reversible(JsonReader r) => {
     r.string('movement_id'): StockReversible(
       movementId: r.string('movement_id'),

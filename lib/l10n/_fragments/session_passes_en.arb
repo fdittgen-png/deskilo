@@ -7,7 +7,7 @@
   "@featureSessionPassesDesc": {
     "description": "#3633 what the feature does"
   },
-  "refusalSessionNothingToTake": "Nothing this person holds pays for this session.",
+  "refusalSessionNothingToTake": "There is no valid pass or membership for this session.",
   "@refusalSessionNothingToTake": {
     "description": "#3633 the words of a session entitlement's refusal (1074)"
   },
