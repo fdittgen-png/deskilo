@@ -3,6 +3,7 @@
 // A change of the timetable and the classes of the day it is made on, in the planner's forecast and in the Demo: the day of
 // pgTAP 1576. It is Wednesday 12 March 2031, eight in the evening in Paris. A class that has begun stays as it was, with its
 // people; one to come is not moved to an hour that is over, and none is made for one; one date alone is refused.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/time/work_hours.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_change_sets.dart';
@@ -59,8 +60,9 @@ class _Studio {
       location: () => _paris,
       entries: {_ws: entries},
       booked: booked,
-      now: () => now,
-    )..isCourse = (_, id) async => id == 'course';
+    )
+      ..now = (() => now)
+      ..isCourse = (_, id) async => id == 'course';
     sets = InMemorySessionChangeSets(timetable);
     plan = TimetableSessionPlan(
       timetable: timetable,
@@ -145,7 +147,7 @@ TimetableEntryDraft Function(TimetableEntryDraft) _to({String? at, int? weekday}
 
 Matcher _refused(String detail, [String? hint = 'item:1']) => throwsA(
   isA<PostgrestException>()
-      .having((e) => e.code, 'code', 'DKO01')
+      .having((e) => e.code, 'code', DkCode.dko01)
       .having((e) => e.details, 'details', detail)
       .having((e) => e.hint, 'hint', hint),
 );

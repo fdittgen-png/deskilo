@@ -154,48 +154,59 @@ _Changed _withDate(
 ) {
   if (usual == null) return (ahead: ahead, staying: const []);
   final on = change.recurrenceDate, at = DateStand.of(usual, on, change.change);
+  bool isIt(PlannedSession session) => session.entryId == change.entryId && session.recurrenceDate == on;
+  final startsAt = classInstantOf(at, facts.calendar);
   // calling a date off is judged by no hour; for any other change the class is still to come, now and then
-  final over = change.change is! DateCancelled && _isOver(classInstantOf(at, facts.calendar), facts);
-  final staying = <ClassStays>[];
+  final off = change.change is DateCancelled, over = !off && _isOver(startsAt, facts);
+  StaysReason? left(PlannedSession session) => off ? null : _leftBy(session, startsAt, facts);
   // given back to the timetable, a date has nothing of its own; a change that says nothing of it leaves what it has
   final own = change.change == null ? const DateOwn() : change.change?.own;
-  final leaders = own == null ? null : own.leaders ?? _leadersOf(usual, change.entryId, facts);
-  final places = own == null ? null : own.capacity ?? usual.capacity;
-  bool isIt(PlannedSession session) => session.entryId == change.entryId && session.recurrenceDate == on;
-  // other places and other people beside the teacher reach who booked too
-  bool stays(PlannedSession session) =>
-      _stays(session, change) &&
-      dateTouchesPeople(change.change, entry: usual, recurrenceDate: on, now: standOf(session, facts.calendar));
-  StaysReason? left(PlannedSession session) => switch (change.change) {
-    DateCancelled() => null,
-    _ when _isOver(session.startsAt, facts) => StaysReason.hasBegun,
-    _ => over ? StaysReason.hourOver : null,
-  };
-  for (final (:session, position: _) in ahead) {
-    if (isIt(session) && left(session) != null) staying.add(_staying(session, left(session)!));
-  }
-  // a date of another day, moved to an hour that is over
-  if (over && !ahead.any((known) => isIt(known.session))) {
-    final startsAt = classInstantOf(at, facts.calendar);
-    staying.add((sessionId: null, serviceId: usual.serviceId, startsAt: startsAt, reason: StaysReason.hourOver));
-  }
-  final next = <ClassAhead>[
-    for (final known in ahead)
-      if (isIt(known.session) && left(known.session) == null && !stays(known.session))
-        (
-          session: change.change is DateCancelled
-              ? _off(known.session)
-              : _placed(known.session, at, facts, capacity: places, leaders: leaders),
-          position: position,
-        )
-      else
-        known,
-    // a date brought into these days from a week that is not read
-    if (change.change is DateMoved && !over && !ahead.any((known) => isIt(known.session)))
-      (session: _made(change, usual, on, at, position, facts), position: position),
-  ];
-  return (ahead: next, staying: staying);
+  PlannedSession changed(PlannedSession session) => off
+      ? _off(session)
+      : _placed(
+          session,
+          at,
+          facts,
+          capacity: own == null ? null : own.capacity ?? usual.capacity,
+          leaders: own == null ? null : own.leaders ?? _leadersOf(usual, change.entryId, facts),
+        );
+  final known = [for (final (:session, position: _) in ahead) if (isIt(session)) session];
+  return (
+    ahead: [
+      for (final one in ahead)
+        if (isIt(one.session) && left(one.session) == null && !_dateStays(one.session, change, usual, facts))
+          (session: changed(one.session), position: position)
+        else
+          one,
+      // a date brought into these days from a week that is not read
+      if (change.change is DateMoved && !over && known.isEmpty)
+        (session: _made(change, usual, on, at, position, facts), position: position),
+    ],
+    staying: [
+      for (final session in known)
+        if (left(session) case final reason?) _staying(session, reason),
+      // a date of another day, moved to an hour that is over
+      if (over && known.isEmpty)
+        (sessionId: null, serviceId: usual.serviceId, startsAt: startsAt, reason: StaysReason.hourOver),
+    ],
+  );
 }
+
+/// Why [session] does not go to where it would begin at [startsAt]; null where it does.
+StaysReason? _leftBy(PlannedSession session, DateTime startsAt, PlanFacts facts) {
+  if (_isOver(session.startsAt, facts)) return StaysReason.hasBegun;
+  return _isOver(startsAt, facts) ? StaysReason.hourOver : null;
+}
+
+/// Whether [session] stays for who booked it: other places and other people beside the teacher reach them too.
+bool _dateStays(PlannedSession session, DatePlanned change, TimetableEntryDraft usual, PlanFacts facts) =>
+    _stays(session, change) &&
+    dateTouchesPeople(
+      change.change,
+      entry: usual,
+      recurrenceDate: change.recurrenceDate,
+      now: standOf(session, facts.calendar),
+    );
 
 _Changed _withEntry(
   List<ClassAhead> ahead,
@@ -204,64 +215,27 @@ _Changed _withEntry(
   TimetableEntryDraft? Function(DateTime on) before,
   PlanFacts facts,
 ) {
-  final id = change.entryId, first = change.from ?? facts.today;
+  final id = change.entryId;
   final after = id == null
       ? beginningAt(change.entry, location: facts.calendar.location, now: facts.now)
       : change.entry;
-  // a change that says nothing of the course leaves it as it is
-  final course = after.course ?? facts.entries[id]?.course;
-  bool isOne(PlannedSession session) =>
-      id != null && session.entryId == id && !(session.recurrenceDate?.isBefore(first) ?? true);
-  final begun = {
-    for (final (:session, position: _) in ahead)
-      if (isOne(session) && !session.state.isOff && _isOver(session.startsAt, facts)) session.recurrenceDate!,
-  };
-  final dates = [
-    if (!after.retired)
-      for (final on in _datesOf(after, facts, from: first, sessions: course?.occurrences))
-        if (course == null || !courseHasGiven(after, on, begun)) on,
+  final ofOne = [
+    for (final known in ahead)
+      if (_isOfEntry(known.session, change, facts)) known,
   ];
-  // what a date had of its own it keeps; the one the change was made on keeps only its places
-  PlannedSession placed(PlannedSession session, DateTime on) {
-    final usual = before(on), begins = on == change.from;
-    final at = DateStand.of(after, on, usual == null || begins ? null : _ownOf(session, usual, on, facts));
-    return _placed(
-      session,
-      at,
-      facts,
-      length: Duration(minutes: after.durationMinutes),
-      capacity: session.capacity == usual?.capacity ? after.capacity : session.capacity,
-      leaders: after.leaders,
-    );
-  }
-
+  final dates = _givenDates(after, change, ofOne, facts);
   final next = <ClassAhead>[], met = <DateTime>{}, staying = <ClassStays>[];
   for (final known in ahead) {
-    final session = known.session, on = session.recurrenceDate;
-    if (on == null || !isOne(session)) {
+    final on = known.session.recurrenceDate;
+    if (on == null || !_isOfEntry(known.session, change, facts)) {
       next.add(known);
       continue;
     }
-    final then = dates.contains(on) ? placed(session, on) : null;
-    if (_isOver(session.startsAt, facts)) {
-      if (!session.state.isOff && (then == null || _differs(session, then))) {
-        staying.add(_staying(session, StaysReason.hasBegun));
-      }
-      next.add(known);
-      met.add(on);
-    } else if (then != null && _isOver(then.startsAt, facts)) {
-      if (!session.state.isOff) staying.add(_staying(session, StaysReason.hourOver));
-      next.add(known);
-      met.add(on);
-    } else if (_stays(session, change)) {
-      next.add(known);
-      met.add(on);
-    } else if (then != null) {
-      next.add((session: then, position: position));
-      met.add(on);
-    } else {
-      next.add((session: _off(session), position: position));
-    }
+    final then = dates.contains(on) ? _followed(known.session, on, after, before(on), change, facts) : null;
+    final one = _carried(known, then, change, position, facts);
+    next.add(one.ahead);
+    if (one.met) met.add(on);
+    staying.addAll([?one.stays]);
   }
   for (final on in dates.where((date) => !met.contains(date))) {
     final session = _made(change, after, on, DateStand.of(after, on, null), position, facts);
@@ -269,6 +243,65 @@ _Changed _withEntry(
   }
   if (id == null) staying.addAll(_neverMade(change.entry, facts));
   return (ahead: next, staying: staying);
+}
+
+/// Whether [session] is a date of the class that [change] changes, from its first day on.
+bool _isOfEntry(PlannedSession session, EntryPlanned change, PlanFacts facts) =>
+    change.entryId != null &&
+    session.entryId == change.entryId &&
+    !(session.recurrenceDate?.isBefore(change.from ?? facts.today) ?? true);
+
+/// The dates in sight that the class is given on [after] the [change]; [known] are those it has now. A course gives none in
+/// a week whose session has begun already.
+List<DateTime> _givenDates(TimetableEntryDraft after, EntryPlanned change, List<ClassAhead> known, PlanFacts facts) {
+  if (after.retired) return const [];
+  // a change that says nothing of the course leaves it as it is
+  final course = after.course ?? facts.entries[change.entryId]?.course;
+  final dates = _datesOf(after, facts, from: change.from ?? facts.today, sessions: course?.occurrences);
+  if (course == null) return dates;
+  final begun = {
+    for (final (:session, position: _) in known)
+      if (!session.state.isOff && _isOver(session.startsAt, facts)) session.recurrenceDate!,
+  };
+  return [for (final on in dates) if (!courseHasGiven(after, on, begun)) on];
+}
+
+/// [session] on its date [on] as the class is [after] the [change]: what it had of its own beside the [usual] class it
+/// keeps; the one the change was made on keeps only its places.
+PlannedSession _followed(
+  PlannedSession session,
+  DateTime on,
+  TimetableEntryDraft after,
+  TimetableEntryDraft? usual,
+  EntryPlanned change,
+  PlanFacts facts,
+) =>
+    _placed(
+      session,
+      DateStand.of(after, on, usual == null || on == change.from ? null : _ownOf(session, usual, on, facts)),
+      facts,
+      length: Duration(minutes: after.durationMinutes),
+      capacity: session.capacity == usual?.capacity ? after.capacity : session.capacity,
+      leaders: after.leaders,
+    );
+
+/// What becomes of one class the timetable has: as the change makes it ([then]; null for one it gives no more), or as it
+/// is, [stays] saying why where the timetable would have it otherwise. [met] is a date that needs no new class.
+({ClassAhead ahead, bool met, ClassStays? stays}) _carried(
+  ClassAhead known,
+  PlannedSession? then,
+  EntryPlanned change,
+  int position,
+  PlanFacts facts,
+) {
+  final session = known.session;
+  final reason = _leftBy(session, then?.startsAt ?? session.startsAt, facts);
+  if (reason != null) {
+    final named = !session.state.isOff && (then == null || reason == StaysReason.hourOver || _differs(session, then));
+    return (ahead: known, met: true, stays: named ? _staying(session, reason) : null);
+  }
+  if (_stays(session, change)) return (ahead: known, met: true, stays: null);
+  return (ahead: (session: then ?? _off(session), position: position), met: then != null, stays: null);
 }
 
 /// The class of today that the new [entry] does not get, its hour being over.

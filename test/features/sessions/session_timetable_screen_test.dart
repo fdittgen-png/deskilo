@@ -108,10 +108,9 @@ Future<(InMemorySessionTimetable, List<String>)> _pump(
   final timetable = InMemorySessionTimetable(
     today: () => now == null ? DateTime(2026, 3, 2) : DateTime(now.year, now.month, now.day),
     location: () => now == null ? tz.UTC : workspaceLocationOf('Europe/Paris'),
-    now: now == null ? null : () => now,
     entries: {'ws-1': entries?.call(ids) ?? const []},
     booked: booked,
-  );
+  )..now = now == null ? null : () => now;
   await tester.pumpWidget(
     ProviderScope(
       overrides: [

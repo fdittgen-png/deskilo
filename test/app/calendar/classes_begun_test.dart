@@ -70,8 +70,9 @@ Future<_Studio> _pump(
     entries: {
       _ws: [yoga, pilates],
     },
-    now: () => _now,
-  )..maxLeaders = (_) => 1;
+  )
+    ..now = (() => _now)
+    ..maxLeaders = (_) => 1;
   final drafts = InMemorySessionChangeSets(timetable);
   final plan = TimetableSessionPlan(
     timetable: timetable,

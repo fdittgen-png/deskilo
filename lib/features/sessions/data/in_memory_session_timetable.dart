@@ -35,7 +35,7 @@ typedef _Stand = ({String practitionerId, String? roomId});
 
 class InMemorySessionTimetable implements SessionTimetableRepository {
   /// [today] is the business's day the sessions are made from; [location] its zone; [entries] those each business starts
-  /// with (the Demo's), by business. [now] is the instant a class is judged by; without it none has begun.
+  /// with (the Demo's), by business.
   InMemorySessionTimetable({
     required this.today,
     required this.location,
@@ -43,12 +43,9 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     this.productWeeksAhead = 8,
     Map<String, Set<DateTime>> booked = const {},
     Map<String, Map<DateTime, DateChange>> dates = const {},
-    DateTime Function()? now,
   }) : _entries = {
          for (final e in entries.entries) e.key: [...e.value],
        },
-       _begun = InMemoryBegunClasses(location: location, now: now),
-       _now = now,
        booked = {for (final e in booked.entries) e.key: {...e.value}} {
     for (final e in dates.entries) {
       _dates[e.key] = {...e.value};
@@ -83,8 +80,9 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
   final DateTime Function() today;
   final tz.Location Function() location;
 
-  final DateTime Function()? _now;
-  final InMemoryBegunClasses _begun;
+  /// The instant a class is judged by; without it none has begun.
+  DateTime Function()? now;
+  late final _begun = InMemoryBegunClasses(location: location, now: () => now?.call());
 
   /// The dates of [entryId] that stay as they were whatever the entry says by now; null for one no class was made on.
   Map<DateTime, StandingDate?> standingOf(String entryId) => _begun.of(entryId);
@@ -276,6 +274,26 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     );
   }
 
+  /// #3636 -- one session is copied into one date once (1095)
+  static void _refuseCopiedTwice(List<TimetableEntry> all, TimetableEntryDraft draft) {
+    if (draft.copiedFrom == null ||
+        !all.any((e) => !e.retired && e.copiedFrom == draft.copiedFrom && e.validFrom == draft.validFrom)) {
+      return;
+    }
+    throw PostgrestException(
+      message: 'this session was already copied into that date',
+      code: DkCode.dko01,
+      details: 'already_copied',
+      hint: isoDay(draft.validFrom),
+    );
+  }
+
+  /// The new entry [draft] as it begins: a course whose first hour is over, a week later.
+  TimetableEntryDraft _beginning(TimetableEntryDraft draft) => switch (now?.call()) {
+    final now? => beginningAt(draft, location: location(), now: now),
+    null => draft,
+  };
+
   @override
   Future<TimetableSaved> saveEntry(
     String workspaceId,
@@ -289,16 +307,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     final all = _entries.putIfAbsent(workspaceId, () => []);
     final at = id == null ? -1 : all.indexWhere((e) => e.id == id);
     final before = at >= 0 ? all[at] : null;
-    // #3636 -- one session is copied into one date once (1095)
-    if (id == null && draft.copiedFrom != null &&
-        all.any((e) => !e.retired && e.copiedFrom == draft.copiedFrom && e.validFrom == draft.validFrom)) {
-      throw PostgrestException(
-        message: 'this session was already copied into that date',
-        code: DkCode.dko01,
-        details: 'already_copied',
-        hint: isoDay(draft.validFrom),
-      );
-    }
+    if (id == null) _refuseCopiedTwice(all, draft);
     if (before != null && before.revision != expectedRevision) {
       throw PostgrestException(
         message: 'the entry changed',
@@ -316,8 +325,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     final entryId = before?.id ?? '$workspaceId-entry-${_next++}';
     final leaders = await _leadersOf(workspaceId, draft, before);
     _refuseElsewhere(workspaceId, draft, before);
-    final now = _now?.call();
-    final begins = before != null || now == null ? draft : beginningAt(draft, location: location(), now: now);
+    final begins = before == null ? _beginning(draft) : draft;
     final entry = timetableEntryOf(begins, id: entryId, before: before, held: held, course: course, leaders: leaders);
     if (at >= 0) {
       all[at] = entry;

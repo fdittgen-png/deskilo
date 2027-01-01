@@ -26,7 +26,6 @@ class DemoClassTimetable extends InMemorySessionTimetable {
     required super.entries,
     required super.booked,
     required super.dates,
-    required super.now,
   });
 
   /// Told after a date changed, so that whoever booked it is told at once.
@@ -127,8 +126,7 @@ class DemoClassWeek {
     entries: demoSessionTimetable(_today, now: clock()),
     booked: demoSessionBooked(_today),
     dates: demoSessionDateChanges(_today),
-    now: clock,
-  );
+  )..now = clock;
 
   Future<String> _serviceName(String ws, String id) async =>
       (await money.commercialTerms.fetchServices(ws, includeInactive: true))

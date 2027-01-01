@@ -35,7 +35,7 @@ class InMemoryBegunClasses {
   final tz.Location Function() _location;
 
   /// The instant it is; null where no class ever begins.
-  final DateTime Function()? _now;
+  final DateTime? Function() _now;
 
   /// The dates that are not what their entry says, by entry and recurrence date; null for a date none was made on.
   final Map<String, Map<DateTime, StandingDate?>> _standing = {};
@@ -45,8 +45,8 @@ class InMemoryBegunClasses {
   /// The date [on] of [entryId] follows its entry again.
   void release(String entryId, DateTime on) => _standing[entryId]?.remove(on);
 
-  bool _isOver(DateTime? startsAt) => switch (_now) {
-    final now? when startsAt != null => !startsAt.isAfter(now()),
+  bool _isOver(DateTime? startsAt) => switch (_now()) {
+    final now? when startsAt != null => !startsAt.isAfter(now),
     _ => false,
   };
 
@@ -74,23 +74,11 @@ class InMemoryBegunClasses {
     required Map<DateTime, DateChange> changes,
     required DateTime until,
   }) {
-    final now = _now?.call();
+    final now = _now();
     if (now == null) return const [];
-    final location = _location(), wall = tz.TZDateTime.from(now, location);
+    final wall = tz.TZDateTime.from(now, _location());
     final today = DateTime(wall.year, wall.month, wall.day);
-    Set<DateTime> datesOf(TimetableEntry? entry) => {
-      if (entry != null && !entry.retired)
-        for (final o in occurrencesOf(
-          entry.draft,
-          location: location,
-          // the days just behind are drawn from the entry too, and stay as they were given
-          from: DateTime(today.year, today.month, today.day - DateTime.daysPerWeek),
-          until: until,
-          courseSize: entry.course?.occurrences,
-        ))
-          o.recurrenceDate,
-    };
-    final held = of(after.id), dates = datesOf(before), next = datesOf(after);
+    final held = of(after.id), dates = _datesOf(before, today, until), next = _datesOf(after, today, until);
     StandingDate? standsOn(DateTime on) => held.containsKey(on)
         ? held[on]
         : (before != null && dates.contains(on) ? (entry: before, change: changes[on]) : null);
@@ -100,38 +88,59 @@ class InMemoryBegunClasses {
         if (_isOver(_startOf(on, standsOn(on)))) on,
     ];
     final standing = _standing[after.id] = {}, staying = <ClassStays>[];
-    void name(DateTime on, StandingDate? kept, DateTime startsAt, StaysReason reason) {
-      if (on.isBefore(today)) return;
-      staying.add((
-        sessionId: kept == null ? null : '${after.id}@${isoDay(on)}',
-        serviceId: (kept?.entry ?? after).serviceId,
-        startsAt: startsAt,
-        reason: reason,
-      ));
-    }
-
     for (final on in all) {
-      final stands = standsOn(on), startsAt = _startOf(on, stands);
+      final stands = standsOn(on);
       final then = next.contains(on) && !(after.course != null && courseHasGiven(after.draft, on, begun))
           ? (entry: after, change: changes[on])
           : null;
-      final thenAt = _startOf(on, then);
-      if (startsAt != null && _isOver(startsAt)) {
-        standing[on] = stands;
-        if (then == null || _differs(on, stands!, then)) name(on, stands, startsAt, StaysReason.hasBegun);
-      } else if (then == null) {
+      final reason = _heldBy(on, stands, then);
+      if (reason != null) {
+        standing[on] = _startOf(on, stands) == null ? null : stands;
+        if (!on.isBefore(today)) staying.addAll([?_named(after, on, stands, then, reason, isNew: before == null)]);
+      } else if (then == null && next.contains(on)) {
         // the course had its session of that week on another day
-        if (next.contains(on)) standing[on] = null;
-      } else if (thenAt != null && _isOver(thenAt)) {
-        standing[on] = startsAt == null ? null : stands;
-        if (startsAt != null) {
-          name(on, stands, startsAt, StaysReason.hourOver);
-        } else if (before == null) {
-          name(on, null, thenAt, StaysReason.hourOver);
-        }
+        standing[on] = null;
       }
     }
     return staying;
+  }
+
+  /// The dates [entry] is given on up to [until]. The days just behind [today] are drawn from it too, and stay as they were
+  /// given.
+  Set<DateTime> _datesOf(TimetableEntry? entry, DateTime today, DateTime until) => {
+    if (entry != null && !entry.retired)
+      for (final o in occurrencesOf(
+        entry.draft,
+        location: _location(),
+        from: DateTime(today.year, today.month, today.day - DateTime.daysPerWeek),
+        until: until,
+        courseSize: entry.course?.occurrences,
+      ))
+        o.recurrenceDate,
+  };
+
+  /// Why the class of [on] does not follow from [stands] to [then]; null where it does.
+  StaysReason? _heldBy(DateTime on, StandingDate? stands, StandingDate? then) {
+    if (_isOver(_startOf(on, stands))) return StaysReason.hasBegun;
+    return _isOver(_startOf(on, then)) ? StaysReason.hourOver : null;
+  }
+
+  /// The class of [on] that stays as it [stands] for [reason]; null where the timetable says nothing else of it, and where
+  /// none was made, unless the entry [after] is new.
+  ClassStays? _named(TimetableEntry after, DateTime on, StandingDate? stands, StandingDate? then, StaysReason reason,
+      {required bool isNew}) {
+    final startsAt = _startOf(on, stands);
+    if (startsAt == null) {
+      final never = isNew ? _startOf(on, then) : null;
+      return never == null ? null : (sessionId: null, serviceId: after.serviceId, startsAt: never, reason: reason);
+    }
+    if (reason == StaysReason.hasBegun && then != null && !_differs(on, stands!, then)) return null;
+    return (
+      sessionId: '${after.id}@${isoDay(on)}',
+      serviceId: stands!.entry.serviceId,
+      startsAt: startsAt,
+      reason: reason,
+    );
   }
 
   static bool _differs(DateTime on, StandingDate a, StandingDate b) {

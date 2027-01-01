@@ -137,8 +137,11 @@ class _Review extends ConsumerWidget {
     // empty-ok: the review opens on a draft that was read, and closes with its last change
     final changes = ref.watch(sessionPlanDraftProvider(workspaceId)).value?.changes ?? const <PlanChange>[];
     final touching = changesTouchingBooked(published, changes, facts);
-    final today = ref.watch(classesOfTodayProvider(workspaceId)).value ?? const []; // empty-ok: the server answers it after
-    final staying = classesStaying(today, changes, factsOfToday(facts, ref.read(clockProvider).now()));
+    final staying = switch (ref.watch(classesOfTodayProvider(workspaceId))) {
+      AsyncData(value: final today) => classesStaying(today, changes, factsOfToday(facts, ref.read(clockProvider).now())),
+      // while today is not read nothing is said here: the server names the classes that stay once it has published
+      _ => const <int, List<ClassStays>>{},
+    };
     return TaskChoice(
       title: l10n.sessionPlannerDraftCount(changes.length),
       content: Column(
@@ -227,7 +230,7 @@ Future<bool> leavesClassesOfToday(
     domain: 'sessions',
     message: 'the classes of today could not be read before publishing',
     read: () => ref.read(classesOfTodayProvider(workspaceId).future),
-    fallback: (_) => const [],
+    fallback: (_) => const [], // empty-ok: the server names the classes that stay in its answer
   );
   return classesStaying(today, changes, factsOfToday(facts, now)).isNotEmpty;
 }
