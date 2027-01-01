@@ -44,7 +44,13 @@ class StockReorderOrderList extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (final g in list.groups)
-            _GroupCard(workspaceId: workspaceId, group: g, mayBuy: mayBuy),
+            // each supplier's card holds the request of its own draft, wherever it stands after the next reading
+            _GroupCard(
+              key: ValueKey('stock-reorder-of-${g.supplierId}'),
+              workspaceId: workspaceId,
+              group: g,
+              mayBuy: mayBuy,
+            ),
           for (final w in list.onItsWay)
             ListTile(
               key: ValueKey('stock-on-its-way-${w.pointId}'),
@@ -81,7 +87,7 @@ class StockReorderOrderList extends ConsumerWidget {
 
 /// One supplier's lines, and the button that makes a draft order of them for whoever may buy.
 class _GroupCard extends ConsumerStatefulWidget {
-  const _GroupCard({required this.workspaceId, required this.group, required this.mayBuy});
+  const _GroupCard({super.key, required this.workspaceId, required this.group, required this.mayBuy});
 
   final String workspaceId;
   final ReplenishmentGroup group;

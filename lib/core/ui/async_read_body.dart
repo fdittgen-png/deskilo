@@ -86,6 +86,7 @@ class AsyncReadBody<T> extends StatelessWidget {
     required this.data,
     this.refusal,
     this.retryKey,
+    this.failureKey,
     this.isEmpty,
   }) : _fills = true;
 
@@ -98,6 +99,7 @@ class AsyncReadBody<T> extends StatelessWidget {
     required this.data,
     this.refusal,
     this.retryKey,
+    this.failureKey,
     this.isEmpty,
   }) : _fills = false;
 
@@ -115,6 +117,10 @@ class AsyncReadBody<T> extends StatelessWidget {
   /// The Try again button's key, for a page that names its own retry.
   final Key? retryKey;
 
+  /// The key of the failure, for a page that names it. The page's own content keeps its place in the tree beside it, with
+  /// everything typed into it.
+  final Key? failureKey;
+
   /// Whether an answer says "nothing there". When given, a refresh that
   /// failed over such an answer shows the failure alone: "nothing yet" is
   /// not repeated under a read that failed.
@@ -125,7 +131,7 @@ class AsyncReadBody<T> extends StatelessWidget {
   Widget _failure() {
     final error = value.error!;
     final words = refusal?.call(error);
-    return switch (retryKey) {
+    final banner = switch (retryKey) {
       final key? => ReadFailureBanner(
         error: error,
         onRetry: onRetry,
@@ -134,6 +140,7 @@ class AsyncReadBody<T> extends StatelessWidget {
       ),
       null => ReadFailureBanner(error: error, onRetry: onRetry, refusal: words),
     };
+    return failureKey == null ? banner : KeyedSubtree(key: failureKey, child: banner);
   }
 
   @override
