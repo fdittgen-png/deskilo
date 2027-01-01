@@ -13122,6 +13122,7 @@ En este capítulo:
 - Su identidad legal y las preguntas que conviene llevar a su gestor
 - Facturación manual o automática, recordatorios y el IVA a grandes rasgos
 - Las decisiones de dinero que no tienen vuelta atrás, y cómo ensayarlas sin riesgo
+- Un mes real del primer al último día, y cómo volver a su sistema anterior
 
 ### Decida primero: si los miembros pagan y quién emite las facturas
 
@@ -13513,6 +13514,80 @@ Ensaya una vez toda la rutina del dinero, sin nada real en juego.
 Un primer mes que ya ha visto y una lista de preguntas resueltas antes de que cuesten algo.
 
 **Véase también:** [Los dos entornos](help:user.advanced.environments) · [Exportaciones contables](help:user.invoicing.accounting-export)
+
+### Un mes real, del primer al último día
+
+**Público:** Propietario · Administrador/a de facturación
+
+Lleva su negocio con DesKilo durante un mes entero y quiere saber qué hacer cada día. No necesita saber de contabilidad. Lo que su propio negocio tiene que hacer se lo dice su gestor.
+
+Las páginas del banco, de las compras y de las existencias aparecen cuando sus funciones están activadas: véase [Funciones](help:user.features.switch). Ensaye primero el mes en un espacio de prueba, como en [un ensayo seguro](help:setup.money.dry-run).
+
+#### Antes del primer día
+
+Una factura ya no cambia una vez emitida. Por eso esto va primero:
+
+1. Introduzca la dirección y el número de IVA de su negocio en [Identidad legal y facturación electrónica](app:/legal-identity).
+2. Si cobra IVA, prepare sus tipos: véase [Fijar los tipos](help:user.money.vat.rates).
+3. Abra sus artículos uno por uno y mire el tipo de IVA de cada uno. Un artículo nuevo empieza con el tipo del último que creó. Si fue un libro con un tipo reducido, la taza que cree después empieza también con el tipo reducido.
+4. Añada su cuenta bancaria: véase [Cuentas bancarias](help:user.money.bank.accounts).
+5. Mire el **Próximo número** de sus facturas en [Series de numeración](app:/settings/number-sequences). La página no tiene un campo para otro número inicial. Si antes hacía facturas con otro programa, introduzca un **Prefijo** que nunca haya usado allí. Así ningún número existe dos veces.
+6. Si lleva la contabilidad aquí: indique su forma jurídica y su número de registro en [Identidad legal y facturación electrónica](app:/legal-identity), porque el archivo contable necesita ambos. Después abra [Contabilidad](app:/money/accounting/chart), añada una cuenta para las comisiones de su banco (627000 en Francia) y elíjala para **Comisiones bancarias** en **Tipos de asiento**. Sin ella quedan entre todos los demás gastos.
+
+#### Cada día
+
+- *Vende algo.* Haga la factura el mismo día. Si son mercancías, elija el artículo en **Vendido de las existencias**: así salen de las existencias con la factura. Véase [Una factura de cliente sin mes](help:user.money.invoices.standalone).
+- *Un cliente paga con tarjeta* y su proveedor de pagos no está conectado a DesKilo. Deje la factura abierta hasta que el dinero del proveedor esté en su extracto bancario. Allí salda la factura y contabiliza la comisión del proveedor en un solo paso. Si antes toca **Pago recibido** en la factura, la comisión no se contabiliza con ella.
+- *Llegan mercancías.* Registre la entrega en su pedido y después la factura del proveedor. Véase [Registrar una entrega](help:user.money.purchases.delivery).
+- *Vuelven mercancías.* Abra la factura, toque **Más** y luego **Emitir una factura rectificativa**, e indique adónde van las mercancías. Véase [Facturas rectificativas](help:user.money.invoices.credit-note).
+
+#### Cada semana
+
+1. Descargue de su banco el archivo con sus movimientos. Abra [Extractos bancarios](app:/money/bank) y toque **Importar un extracto**.
+2. Recorra los movimientos hasta que cada uno tenga su sitio. El dinero que entra paga una factura abierta; el que sale, la factura de un proveedor. Todo lo demás está en **No es una factura**, por ejemplo las comisiones bancarias. Véase [Asignar los movimientos bancarios](help:user.money.bank.lines). El dinero propio que aportó o retiró también está ahí: véase [Dinero propio aportado o retirado](help:user.money.bank.own).
+3. Si un proveedor de pagos se quedó con su comisión, elija las facturas que paga ese dinero. Marque después la línea que indica la comisión, por ejemplo **El banco retuvo una comisión de 2,59 €**.
+4. Si no sabe qué es un movimiento, apártelo como **Por aclarar** y pregunte.
+5. Abra [Facturación](app:/invoices) y mire **Abiertas**. Recuerde el pago a quien se retrasa: véase [Compartir los recordatorios](help:user.invoicing.reminders).
+6. Mire **Por pagar** en [Compras](app:/money/purchases) y pague en su banco lo que vence. El pago figura en su próximo extracto, y allí lo asigna a la factura.
+
+> **Atención** Un movimiento apartado no está en los libros. Vale para todos los tipos, también para **Privado**. Su gestor tiene que saberlo.
+
+#### Al final del mes
+
+1. Importe el último extracto. El **Saldo final** que DesKilo muestra antes de importar tiene que ser el que indica su banco.
+2. Lea lo que los clientes le deben todavía y lo que usted debe todavía a los proveedores. Compare ambas cosas con sus papeles.
+3. Cuente sus existencias y compárelas con [el valor de las existencias](help:user.money.stock.value). Si una cifra no es correcta, corríjala con un recuento: véase [Devoluciones, correcciones y recuentos](help:user.money.stock.reversals).
+4. Deje que DesKilo compruebe el mes: véase [¿Cuadra el periodo?](help:user.money.accounting.period-check).
+5. Abra [Declaración de IVA](app:/vat-declarations), elija el mes y toque **Preparar**. Lea el IVA de sus ventas, el IVA que se deduce y el importe por pagar, y compárelos con sus facturas y las de sus proveedores. DesKilo no envía nada a la administración tributaria.
+6. Abra [Contabilidad](app:/money/accounting/chart), vaya a **Diarios y exportación** y cree el archivo contable. Contiene el año hasta ahora, no solo el mes. La primera vez, la página le hace algunas preguntas: véase [La contabilidad](help:user.invoicing.chart-of-accounts).
+
+*Solo en Francia:* el archivo contable se llama FEC. El IVA de los bienes cuenta el día de la entrega; el de los servicios, el día en que paga el cliente, salvo que usted haya elegido otra cosa. Por eso el IVA de un mes puede ser distinto del de sus facturas: véase [Bienes y servicios en Francia](help:user.money.vat.due-goods).
+
+#### Qué recibe su gestor
+
+- El archivo contable.
+- Sus facturas y las de sus proveedores. Una factura de proveedor que usted ha tecleado contiene las cifras y no el papel: entregue también el papel o el PDF.
+- Los extractos bancarios: **Descargar el archivo original** está al lado de cada uno.
+- La lista de los movimientos que apartó. Está en el **Informe de conciliación bancaria**, que se abre desde cada extracto.
+
+Hay una cosa que DesKilo no contabiliza; lo hace su gestor: las comisiones que se quedó un proveedor de pagos, cuando usted apartó su liquidación.
+
+Pregunte a su gestor cada cuánto quiere recibir todo esto y si falta algo.
+
+#### Si vuelve a su sistema anterior
+
+1. Elija el último día con DesKilo, mejor el último día de un mes. El sistema anterior sigue desde el día siguiente. Pregunte a su gestor si ese día conviene.
+2. Desactive lo que funciona solo: **Emitir automáticamente** en el [Calendario de facturación](help:user.money.billing.schedule) y [Recordatorios automáticos](help:user.money.reminders.automatic).
+3. Termine el mes como se describe arriba, con el archivo contable.
+4. En el [Registro de facturas](app:/invoice-register), toque **Exportación contable** y guarde el **Archivo del ejercicio (zip)**. Contiene sus facturas en PDF, su lista y los informes sobre sus extractos bancarios.
+5. Guarde sus demás datos con **Exportar datos (Excel)**: véase [Exportar los datos](help:user.workspace.export.excel). Las facturas de proveedores que tecleó están ahí en cifras. Descargue también los archivos del banco.
+6. Introduzca en el sistema anterior lo que los clientes le deben todavía y lo que usted debe todavía, cada importe con el número que ya tiene.
+
+Las facturas emitidas se quedan en DesKilo y conservan su número. No las haga otra vez en el sistema anterior: su cliente tendría dos facturas por una sola venta. Si una de ellas está mal, corríjala en DesKilo con una factura rectificativa.
+
+> **Atención** El archivo del ejercicio y el archivo contable contienen un solo año: el último con una factura o una venta en la caja. Guarde ambos antes de la primera factura de un año nuevo.
+
+**Véase también:** [Qué entregar a su gestor](help:setup.reports.accountant) · [Lo que no tiene vuelta atrás](help:setup.money.permanent) · [Exportaciones contables](help:user.invoicing.accounting-export)
 
 ## Avisar a las personas
 

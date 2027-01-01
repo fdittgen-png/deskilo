@@ -416,6 +416,31 @@ void main() {
     expect(find.byKey(const ValueKey('purchase-match-ok')), findsOneWidget);
     expect(find.byKey(const ValueKey('purchase-match-bill-b8')), findsOneWidget, reason: 'the bill awaiting approval is linked');
   });
+
+  testWidgets('the quantities of the comparison carry the word of their unit in the language of the reader', (tester) async {
+    final f = await sentDemoOrder(10, unit: 'piece', unitPriceCents: 500);
+    await deliver(f, '1');
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          purchaseOrderRepositoryProvider.overrideWithValue(f.orders),
+          enabledFeatureKeysProvider.overrideWithValue({purchaseOrdersKey}),
+        ],
+        child: MaterialApp(
+          locale: const Locale('fr'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: PurchaseBillEntryMatch(workspaceId: 'ws-1', orderId: (await theOrder(f)).id, currency: 'EUR', proposed: [_line(10, 5000, unit: 'piece')]),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('10 pièces'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'\b1 pièce\b')), findsOneWidget);
+    expect(find.textContaining(RegExp(r'\bpiece\b')), findsNothing);
+  });
 }
 
 class _CountingOrders extends FakePurchaseOrderRepository {

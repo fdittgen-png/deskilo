@@ -64,13 +64,19 @@ export default {
 ```
 
 To see what the app does when the server fails, a step asks for it: `const away = await seller.meet(/rpc\/save$/, { status:
-503 })` refuses that call, `{ late: 30000 }` answers it 30 seconds late, and `await away.over()` ends it. Only these calls
-are no fault of the step (`journeys/trouble.mjs`).
+503 })` refuses that call, `{ late: 30000 }` answers it 30 seconds late, `{ lost: true }` lets the server do its work and breaks the
+connection before the answer, and `await away.over()` ends it. Only these calls are no fault of the step (`journeys/trouble.mjs`).
 
 - `measure` starts from the front door of the app, so `fill` opens the page of the form first. Take it before the step
   that saves the form, and use the same function in both.
 - `t(key, {name: value})` gives the English words of the app (`lib/l10n/app_en.arb`).
 - A control that cannot be found has no accessible name. That is a fault of the app: file it, add no test id.
+- A journey with `language: 'fr'` is walked in the French app: `t` gives its French words, amounts are read as it writes them
+  (1 330,80 €), and `own(t, 'save')` of `ways.mjs` is the word Flutter brings itself.
+- `chooseDay(person, t, '2027-02-01')` of `ways.mjs` puts the business at a day on its settings page and waits until it is
+  there. From then on `invoiceNumber(1, t)`, `nameColumns` and `clock(undefined, t.day)` go by that day. A journey without it
+  is at the real day.
+- A long journey keeps its pieces in a folder of its own beside `journeys/`, as `french/` does: every file in `journeys/` is walked.
 - `t` also fills in a plural: `t('deskCustomersSessionsLeft', { name: 'Pass', left: 9 })`.
 - A button that asks for a file gets one with `app.upload(t('takeOnChoose'), 'items.csv', text, { under: t('takeOnKindItems') })`:
   a table as text. `under` names the heading of the card whose button is meant, where several cards have the same one.

@@ -5,7 +5,9 @@
 // comes before a task is set-up and counts for nothing: the business, the goods, two of which come from a file of the old
 // system, and a first order at the supplier, on which the prices are typed once.
 import { fixedWords } from '../guard.mjs';
-import { addCustomer, addItem, addSupplier, createBusiness, open, registerForVat, signIn } from '../ways.mjs';
+import {
+  addCustomer, addItem, addSupplier, approveBill, createBusiness, open, orderItem, registerForVat, signIn, startOrder,
+} from '../ways.mjs';
 
 const SUPPLIER = 'Verrerie Bellevue';
 const CUSTOMER = 'Table Saint-Paul';
@@ -22,19 +24,6 @@ const BILL = 10080;
 // Sold: 3 × 8.00 = 24.00, 2 × 19.20 = 38.40, 1 × 25.00 = 25.00. 87.40 before VAT, VAT 17.48, together 104.88.
 const NET = 8740;
 const INVOICE = 10488;
-
-/** Opens the form of a new purchase order and picks the supplier. */
-async function startOrder(app, t) {
-  await app.tap(t('purchaseOrderNew'));
-  await app.choose(t('purchaseOrderSupplier'), SUPPLIER);
-}
-
-/** Adds [quantity] of the item [name] as the line at place [nth] of the open purchase order. */
-async function orderItem(app, t, nth, { name }, quantity) {
-  if (nth > 0) await app.tap(t('purchaseOrderAddLine'));
-  await app.choose(t('purchaseOrderItem'), name, { nth: -1 });
-  await app.fill(t('purchasesQuantity'), quantity, { nth: -1 });
-}
 
 /**
  * Brings [items] from a file: from the empty list of the items to the same list with them in it. An item is {old, name,
@@ -75,7 +64,7 @@ async function openShop(owner, t) {
   for (const item of GOODS.filter((item) => !item.old)) await addItem(owner, t, item);
   await owner.step('starts the first order', async (app) => {
     await open(app, [t('navPurchasesGroup')], t('purchaseOrdersTitle'));
-    await startOrder(app, t);
+    await startOrder(app, t, SUPPLIER);
   });
   for (const [i, item] of GOODS.entries()) {
     await owner.step('orders "' + item.name + '" at ' + item.cost, async (app) => {
@@ -94,7 +83,7 @@ async function openShop(owner, t) {
 async function buy(owner, t) {
   await owner.step('goes back to the orders', (app) => open(app, [t('navPurchasesGroup')], t('purchaseOrdersTitle')));
   await owner.task('I bought these three items from them.', async () => {
-    await owner.step('starts an order', (app) => startOrder(app, t));
+    await owner.step('starts an order', (app) => startOrder(app, t, SUPPLIER));
     for (const [i, item] of GOODS.entries()) {
       await owner.step('orders "' + item.name + '"', (app) => orderItem(app, t, i, item, item.again));
     }
@@ -121,15 +110,7 @@ async function buy(owner, t) {
       await app.see(t('purchasesSubmitAction'));
     });
     await owner.expectAmount(t('purchasesTotal') + ':', BILL);
-    await owner.step('sends the bill for approval', async (app) => {
-      await app.tap(t('purchasesSubmitAction'));
-      await app.see(t('purchasesStatePending'));
-    });
-    // Nobody else can decide here, so the person who typed the bill may, and the button says so.
-    await owner.step('approves the bill alone', async (app) => {
-      await app.tap(t('decideAloneAction', { action: t('purchasesApproveAction') }));
-      await app.see(t('purchasesStateApproved'));
-    });
+    await approveBill(owner, t);
     await owner.step('records that it is paid', async (app) => {
       await app.tap(t('purchasesPayAction'));
       await app.see(t('purchasesPayTitle'));

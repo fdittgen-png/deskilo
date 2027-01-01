@@ -12,6 +12,7 @@ In this chapter:
 - Your legal identity, and the questions to bring to your accountant
 - Manual or automatic invoicing, reminders, and VAT in outline
 - The money decisions that cannot be taken back, and how to rehearse safely
+- A real month from the first day to the last, and how to go back to your old system
 
 <!-- anchor: setup.money.decide -->
 ### Decide first: do members pay, and who issues the invoices
@@ -417,3 +418,84 @@ You rehearse the whole money routine once, with nothing real at stake.
 A first month you have already seen, and a list of questions answered before they cost anything.
 
 **See also:** [The two environments](help:user.advanced.environments) · [Accounting exports](help:user.invoicing.accounting-export)
+
+<!-- anchor: setup.money.real-month -->
+### A real month, from the first day to the last
+
+**Audience:** Owner · Billing administrator
+
+You run your business with DesKilo for a whole month and want to know what to do on which day. You need no bookkeeping for it. What your own business has to do, your accountant tells you.
+
+The pages for the bank, for purchases and for stock are there once their features are on: see [Features](help:user.features.switch). Try the month first in a test space, as in [a safe dry run](help:setup.money.dry-run).
+
+<!-- anchor: setup.money.real-month.before -->
+#### Before the first day
+
+An invoice never changes once it is issued. So these things come first:
+
+1. Enter the address and the VAT number of your business in [Legal identity & e-invoicing](app:/legal-identity).
+2. If you charge VAT, set up your rates: see [Setting the rates](help:user.money.vat.rates).
+3. Open your items one by one and look at the VAT rate of each. A new item begins with the rate of the item you made last. If that was a book with a low rate, the mug after it begins with the low rate too.
+4. Add your bank account: see [Bank accounts](help:user.money.bank.accounts).
+5. Look at **Next number** for your invoices in [Number sequences](app:/settings/number-sequences). The page has no field for another starting number. If you wrote invoices with another program before, enter a **Prefix** you never used there. Then no number exists twice.
+6. If you keep the books here: state your legal form and your registration number in [Legal identity & e-invoicing](app:/legal-identity), because the accounting file needs both. Then open [Books](app:/money/accounting/chart), add an account for the charges of your bank (627000 in France) and choose it for **Bank charges** under **Entry kinds**. Without it they stand among all other costs.
+
+<!-- anchor: setup.money.real-month.day -->
+#### Each day
+
+- *You sell something.* Write the invoice the same day. For goods, choose the item under **Sold from stock**: they then leave the stock with the invoice. See [A customer invoice without a month](help:user.money.invoices.standalone).
+- *A customer pays by card*, and your payment provider is not connected to DesKilo. Leave the invoice open until the provider's money is on your bank statement. There you pay the invoice and book the provider's fee in one step. If you tap **Payment received** on the invoice before that, the fee is not booked with it.
+- *Goods arrive.* Record the delivery on its order, then the supplier's bill. See [Record a delivery](help:user.money.purchases.delivery).
+- *Goods come back.* Open the invoice, tap **More**, then **Issue a credit note**, and say where the goods go. See [Credit notes](help:user.money.invoices.credit-note).
+
+<!-- anchor: setup.money.real-month.week -->
+#### Each week
+
+1. Download the file with your movements from your bank. Open [Bank statements](app:/money/bank) and tap **Import a statement**.
+2. Go through the movements until each one has its place. Money in pays an open invoice, money out pays an open bill. Everything else is under **Not an invoice**, bank charges for example. See [Map the bank movements](help:user.money.bank.lines). Your own money that you put in or took out is there too: see [Own money put in or taken out](help:user.money.bank.own).
+3. If a payment provider kept its fee, choose the invoices the money is for. Then tick the line that names the fee, such as **The bank kept a fee of €2.59**.
+4. If you do not know what a movement is, set it aside as **To clarify** and ask.
+5. Open [Invoicing](app:/invoices) and look at **Open**. Remind whoever is late: see [Share the reminders](help:user.invoicing.reminders).
+6. Look at **To pay** in [Purchases](app:/money/purchases) and pay at your bank what is due. The payment is on your next statement, and there you match it to the bill.
+
+> **Careful** A movement that is set aside is not in the books. That is so for every kind, also for **Private**. Your accountant has to know about it.
+
+<!-- anchor: setup.money.real-month.end -->
+#### At the end of the month
+
+1. Import the last statement. The **Closing balance** DesKilo shows before the import must be the one your bank names.
+2. Read what customers still owe you, and what you still owe suppliers. Compare both with your papers.
+3. Count your stock and compare it with [the stock value](help:user.money.stock.value). If a figure is wrong, put it right with a count: see [Returns, corrections and counts](help:user.money.stock.reversals).
+4. Let DesKilo check the month: see [Does the period add up?](help:user.money.accounting.period-check).
+5. Open [VAT declaration](app:/vat-declarations), choose the month and tap **Prepare**. Read the VAT on your sales, the VAT to deduct and the amount to pay, and compare them with your invoices and bills. DesKilo sends nothing to the tax office.
+6. Open [Books](app:/money/accounting/chart), go to **Journals and export** and make the accounting file. It holds the year so far, not the month alone. The first time, the page asks you a few things: see [The books](help:user.invoicing.chart-of-accounts).
+
+*Only in France:* the accounting file is called FEC. VAT on goods counts on the day of delivery, VAT on services on the day the customer pays, unless you chose otherwise. So the VAT of a month can differ from the VAT on its invoices: see [Goods and services in France](help:user.money.vat.due-goods).
+
+<!-- anchor: setup.money.real-month.accountant -->
+#### What your accountant gets
+
+- The accounting file.
+- Your invoices and the bills of your suppliers. A bill you typed holds the figures and not the paper, so hand over the paper or the PDF too.
+- The bank statements: **Download the original file** stands beside each one.
+- The list of the movements you set aside. It stands in the **Bank reconciliation report**, which you open from each statement.
+
+One thing DesKilo does not book, so your accountant does: the fees a payment provider kept, when you set its payout aside.
+
+Ask your accountant how often they want all this, and whether anything is missing.
+
+<!-- anchor: setup.money.real-month.back -->
+#### If you go back to your old system
+
+1. Choose the last day with DesKilo, best the last day of a month. The old system goes on from the day after. Ask your accountant whether the day suits.
+2. Switch off what runs by itself: **Issue automatically** in the [Invoice schedule](help:user.money.billing.schedule) and [Automatic reminders](help:user.money.reminders.automatic).
+3. Finish the month as described above, with the accounting file.
+4. In the [Invoice register](app:/invoice-register), tap **Accounting export** and save the **Year archive (zip)**. It holds your invoices as PDF, their list and the reports on your bank statements.
+5. Save your other data with **Export data (Excel)**: see [Export the data](help:user.workspace.export.excel). Bills you typed are in it as figures. Download the bank's files too.
+6. Enter in the old system what customers still owe you and what you still owe, each with the number it already has.
+
+The invoices you issued stay in DesKilo and keep their numbers. Do not write them again in the old system: your customer would have two invoices for one sale. If one of them is wrong, correct it in DesKilo with a credit note.
+
+> **Careful** The year archive and the accounting file hold one year: the latest one with an invoice or a sale at the till. Save both before the first invoice of a new year.
+
+**See also:** [What you hand your accountant](help:setup.reports.accountant) · [What cannot be undone](help:setup.money.permanent) · [Accounting exports](help:user.invoicing.accounting-export)

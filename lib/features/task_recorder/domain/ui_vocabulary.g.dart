@@ -9224,6 +9224,7 @@ const List<String> uiKeyPatterns = [
   'book-period-{}',
   'book-report-{}',
   'book-role-account-{}',
+  'book-role-open-{}',
   'book-role-required-{}',
   'book-role-{}',
   'book-suggested-{}-{}',

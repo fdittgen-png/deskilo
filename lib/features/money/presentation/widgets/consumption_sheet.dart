@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/failure/problem_report.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -28,6 +27,7 @@ import '../../domain/price_negotiation.dart';
 import '../../domain/service_item.dart';
 import '../../providers/charge_bill_providers.dart';
 import '../../providers/money_providers.dart';
+import '../unanswered_request_text.dart';
 import 'month_stepper.dart';
 
 /// Records consumed services onto the monthly bill (#129, ADR 0008): pick an ACTIVE service and a quantity (1–999);
@@ -208,7 +208,7 @@ class _ConsumptionFormState extends ConsumerState<_ConsumptionForm> {
           if (mounted) setState(() => _answered[service.id] = applies);
           return l10n.consumptionRefusedPrice(widget.currency.formatMinor(applies));
         }
-        return guardedFailureText(l10n, e, otherwise: causeUnknown(l10n, l10n.kitCommitFailed));
+        return requestFailureText(l10n, e);
       },
     );
     if (problem != null) return problem;

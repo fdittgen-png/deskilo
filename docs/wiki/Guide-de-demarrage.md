@@ -1578,6 +1578,7 @@ Dans ce chapitre :
 - Votre identité légale, et les questions à poser à votre expert-comptable
 - Facturation manuelle ou automatique, relances, et la TVA en résumé
 - Les décisions financières irréversibles, et comment répéter sans risque
+- Un vrai mois du premier au dernier jour, et comment revenir à votre ancien système
 
 <!-- anchor: setup.money.decide -->
 ### D'abord décider : les membres paient-ils, et qui émet les factures
@@ -1983,6 +1984,87 @@ Vous répétez une fois toute la routine financière, sans rien risquer de réel
 Un premier mois que vous avez déjà vu, et une liste de questions réglées avant qu'elles ne coûtent quoi que ce soit.
 
 **Voir aussi:** [Les deux environnements](Guide-utilisateur#un-espace-a-deux-côtés) · [Exports comptables](Guide-utilisateur#exports-comptables)
+
+<!-- anchor: setup.money.real-month -->
+### Un vrai mois, du premier au dernier jour
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous gérez votre entreprise avec DesKilo pendant un mois entier et voulez savoir quoi faire quel jour. Aucune connaissance en comptabilité n'est nécessaire. Ce que votre entreprise doit faire de son côté, votre expert-comptable vous le dit.
+
+Les pages pour la banque, les achats et le stock sont là une fois leurs fonctions activées : voir [Fonctionnalités](Guide-utilisateur#un-interrupteur-de-fonctionnalité). Essayez d'abord le mois dans un espace de test, comme dans [une répétition sans risque](#une-répétition-sans-risque-dans-un-espace-de-test).
+
+<!-- anchor: setup.money.real-month.before -->
+#### Avant le premier jour
+
+Une facture ne change plus une fois émise. Ces points passent donc en premier :
+
+1. Saisissez l'adresse et le numéro de TVA de votre entreprise dans [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+2. Si vous facturez la TVA, préparez vos taux : voir [Définir les taux](Guide-utilisateur#définir-les-taux).
+3. Ouvrez vos articles un par un et regardez le taux de TVA de chacun. Un nouvel article commence avec le taux du dernier article créé. Si c'était un livre à taux réduit, la tasse créée ensuite commence elle aussi avec le taux réduit.
+4. Ajoutez votre compte bancaire : voir [Comptes bancaires](Guide-utilisateur#comptes-bancaires).
+5. Regardez **Prochain numéro** pour vos factures dans [Séquences de numérotation](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences). La page n'a pas de champ pour un autre numéro de départ. Si vous avez déjà fait des factures avec un autre logiciel, saisissez un **Préfixe** que vous n'y avez jamais utilisé. Ainsi, aucun numéro n'existe deux fois.
+6. Si vous tenez les comptes ici : indiquez votre forme juridique et votre numéro d'immatriculation dans [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity), car le fichier comptable a besoin des deux. Ouvrez ensuite [Comptabilité](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart), ajoutez un compte pour les frais de votre banque (627000 en France) et choisissez-le pour **Frais bancaires** sous **Types d’écriture**. Sans lui, ils se trouvent parmi toutes les autres charges.
+
+<!-- anchor: setup.money.real-month.day -->
+#### Chaque jour
+
+- *Vous vendez quelque chose.* Faites la facture le jour même. Pour des marchandises, choisissez l'article sous **Vendu depuis le stock** : elles sortent alors du stock avec la facture. Voir [Une facture client sans mois](Guide-utilisateur#une-facture-client-sans-mois).
+- *Un client paie par carte*, et votre prestataire de paiement n'est pas connecté à DesKilo. Laissez la facture ouverte jusqu'à ce que l'argent du prestataire soit sur votre relevé bancaire. Là, vous réglez la facture et comptabilisez les frais du prestataire en une seule fois. Si vous touchez **Paiement reçu** sur la facture avant cela, les frais ne sont pas comptabilisés avec elle.
+- *Des marchandises arrivent.* Enregistrez la livraison sur sa commande, puis la facture du fournisseur. Voir [Enregistrer une livraison](Guide-utilisateur#enregistrer-une-livraison).
+- *Des marchandises reviennent.* Ouvrez la facture, touchez **Plus**, puis **Émettre un avoir**, et dites où vont les marchandises. Voir [Avoirs](Guide-utilisateur#avoirs).
+
+<!-- anchor: setup.money.real-month.week -->
+#### Chaque semaine
+
+1. Téléchargez auprès de votre banque le fichier de vos mouvements. Ouvrez [Relevés bancaires](https://fdittgen-png.github.io/deskilo/#/money/bank) et touchez **Importer un relevé**.
+2. Parcourez les mouvements jusqu'à ce que chacun ait sa place. L'argent reçu règle une facture ouverte, l'argent sorti règle une facture de fournisseur. Tout le reste se trouve sous **Pas une facture**, par exemple les frais bancaires. Voir [Affecter les mouvements bancaires](Guide-utilisateur#affecter-les-mouvements-bancaires). Votre propre argent, apporté ou retiré, s'y trouve aussi : voir [Apport ou prélèvement personnel](Guide-utilisateur#apport-ou-prélèvement-personnel).
+3. Si un prestataire de paiement a gardé ses frais, choisissez les factures que cet argent règle. Cochez ensuite la ligne qui nomme les frais, par exemple **La banque a retenu des frais de 2,59 €**.
+4. Si vous ne savez pas ce qu'est un mouvement, mettez-le de côté comme **À éclaircir** et renseignez-vous.
+5. Ouvrez [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices) et regardez **Ouvertes**. Relancez qui est en retard : voir [Partager les relances](Guide-utilisateur#partager-les-relances).
+6. Regardez **À payer** dans [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases) et payez auprès de votre banque ce qui est dû. Le paiement figure sur votre prochain relevé, et vous l'y rapprochez de la facture.
+
+> **Attention** Un mouvement mis de côté n'est pas dans les livres. C'est vrai pour chaque sorte, aussi pour **Privé**. Votre expert-comptable doit le savoir.
+
+<!-- anchor: setup.money.real-month.end -->
+#### À la fin du mois
+
+1. Importez le dernier relevé. Le **Solde final** que DesKilo affiche avant l'import doit être celui qu'indique votre banque.
+2. Lisez ce que les clients vous doivent encore, et ce que vous devez encore aux fournisseurs. Comparez les deux avec vos papiers.
+3. Comptez votre stock et comparez-le avec [la valeur du stock](Guide-utilisateur#valeur-du-stock-et-origine-des-marchandises). Si un chiffre est faux, corrigez-le par un comptage : voir [Retours, corrections et comptages](Guide-utilisateur#retours-corrections-et-comptages).
+4. Laissez DesKilo vérifier le mois : voir [La période est-elle juste ?](Guide-utilisateur#la-période-est-elle-juste).
+5. Ouvrez [Déclaration de TVA](https://fdittgen-png.github.io/deskilo/#/vat-declarations), choisissez le mois et touchez **Préparer**. Lisez la TVA sur vos ventes, la TVA à déduire et le montant à payer, et comparez-les avec vos factures et celles de vos fournisseurs. DesKilo n'envoie rien à l'administration fiscale.
+6. Ouvrez [Comptabilité](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart), allez à **Journaux et export** et créez le fichier comptable. Il contient l'année jusqu'ici, pas seulement le mois. La première fois, la page vous pose quelques questions : voir [La comptabilité](Guide-utilisateur#la-comptabilité).
+
+*Seulement en France :* le fichier comptable s'appelle FEC. La TVA sur les biens compte au jour de la livraison, la TVA sur les services au jour où le client paie, sauf si vous avez choisi autrement. La TVA d'un mois peut donc différer de celle de ses factures : voir [Biens et services en France](Guide-utilisateur#biens-et-services-en-france).
+
+<!-- anchor: setup.money.real-month.accountant -->
+#### Ce que reçoit votre expert-comptable
+
+- Le fichier comptable.
+- Vos factures et celles de vos fournisseurs. Une facture de fournisseur que vous avez saisie contient les chiffres et non le papier : remettez aussi le papier ou le PDF.
+- Les relevés bancaires : **Télécharger le fichier d'origine** se trouve à côté de chacun.
+- La liste des mouvements mis de côté. Elle figure dans le **Rapport de rapprochement bancaire**, que vous ouvrez depuis chaque relevé.
+
+Il y a une chose que DesKilo ne comptabilise pas ; votre expert-comptable s'en charge : les frais gardés par un prestataire de paiement, quand vous avez mis son versement de côté.
+
+Demandez à votre expert-comptable à quel rythme il souhaite recevoir tout cela, et s'il manque quelque chose.
+
+<!-- anchor: setup.money.real-month.back -->
+#### Si vous revenez à votre ancien système
+
+1. Choisissez le dernier jour avec DesKilo, de préférence le dernier jour d'un mois. L'ancien système reprend le lendemain. Demandez à votre expert-comptable si ce jour convient.
+2. Désactivez ce qui part tout seul : **Émettre automatiquement** dans le [Calendrier de facturation](Guide-utilisateur#calendrier-de-facturation), et [Relances automatiques](Guide-utilisateur#relances-automatiques).
+3. Terminez le mois comme décrit plus haut, avec le fichier comptable.
+4. Dans le [Registre des factures](https://fdittgen-png.github.io/deskilo/#/invoice-register), touchez **Export comptable** et enregistrez l'**Archive de l'exercice (zip)**. Elle contient vos factures en PDF, leur liste et les rapports sur vos relevés bancaires.
+5. Enregistrez vos autres données avec **Exporter les données (Excel)** : voir [Exporter les données](Guide-utilisateur#exporter-les-données-excel). Les factures de fournisseurs que vous avez saisies y sont en chiffres. Téléchargez aussi les fichiers de la banque.
+6. Saisissez dans l'ancien système ce que les clients vous doivent encore et ce que vous devez encore, chaque montant avec le numéro qu'il porte déjà.
+
+Les factures émises restent dans DesKilo et gardent leur numéro. Ne les refaites pas dans l'ancien système : votre client aurait deux factures pour une seule vente. Si l'une d'elles est fausse, corrigez-la dans DesKilo par un avoir.
+
+> **Attention** L'archive de l'exercice et le fichier comptable contiennent une seule année : la dernière qui a une facture ou une vente en caisse. Enregistrez les deux avant la première facture d'une nouvelle année.
+
+**Voir aussi:** [Ce que vous remettez à votre expert-comptable](#ce-que-vous-remettez-à-votre-expert-comptable) · [Ce qui ne se défait pas](#ce-qui-ne-se-défait-pas) · [Exports comptables](Guide-utilisateur#exports-comptables)
 
 <!-- anchor: setup.notify.overview -->
 ## Informer les gens

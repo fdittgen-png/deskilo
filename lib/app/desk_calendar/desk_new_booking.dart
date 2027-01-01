@@ -209,6 +209,7 @@ Future<bool> _book(
         error: e, stackTrace: st);
     if (context.mounted) {
       await showBookingRecoverySheet(context, ref, e.intent, spaceName: seat.name);
+      if (context.mounted) invalidateBookingData(ref);
     }
     return false;
   } on Object catch (e, st) {
@@ -221,6 +222,8 @@ Future<bool> _book(
         replace: true,
         wayOut: bookingWayOut(l10n, e),
       );
+      // refused: somebody may have been faster, so what the page shows is read again
+      invalidateBookingData(ref);
     }
     return false;
   }
