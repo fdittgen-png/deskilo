@@ -91,7 +91,7 @@ List<Object?> _gobd(Invoice invoice) => gobdTables(
   ),
 ).first.rows.single.sublist(8, 11);
 
-int _audited(Invoice invoice) => buildAuditEvents(invoices: [invoice], matches: const {}).single.amountCents;
+int _audited(Invoice invoice) => buildAuditEvents(invoices: [invoice], matches: const {}, timezone: 'Europe/Berlin').single.amountCents;
 
 void main() {
   final customers = madeUpFecAccounts.customers;

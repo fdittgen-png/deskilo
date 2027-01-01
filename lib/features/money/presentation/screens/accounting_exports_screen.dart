@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/ui/inline_banner.dart';
@@ -197,7 +198,7 @@ class _WithWrongFiles extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // a book that could not be read hides nothing: its files are named as if there were none
-    final profiles = ref.watch(bookProfilesProvider).value ?? const [];
+    final profiles = ref.watch(bookProfilesProvider).settled ?? const [];
     final wrong = misstatedExports(
       exports,
       issuedIn: issuedIn,
