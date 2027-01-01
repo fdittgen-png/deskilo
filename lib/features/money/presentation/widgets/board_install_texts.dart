@@ -64,6 +64,8 @@ String firmwarePackageRefusalText(AppLocalizations l10n, FirmwarePackageRefused 
   FirmwarePackageProblem.imageChanged => l10n.boardInstallRefusedImageChanged,
   FirmwarePackageProblem.imageMissing => l10n.boardInstallRefusedImageMissing(refused.detail),
   FirmwarePackageProblem.duplicateName => l10n.boardInstallRefusedDuplicateName(refused.detail),
+  FirmwarePackageProblem.badHeader => l10n.boardInstallRefusedBadHeader,
+  FirmwarePackageProblem.badPartitionTable => l10n.boardInstallRefusedBadTable,
 };
 
 /// Why the settings are not written; null for a problem the form cannot have (it offers three networks and the board's
@@ -88,11 +90,8 @@ String boardInstallFailureText(
   FirmwarePackageRefused() => firmwarePackageRefusalText(l10n, error),
   BoardInstallOverlap() when action == BoardAction.install => l10n.boardInstallOverlap,
   BoardInstallOverlap() => l10n.boardSetupKeptOverlap,
-  BoardWriteRefused(problem: BoardWriteProblem.modelNotConfirmed) => l10n.boardSetupModelNotConfirmed,
-  BoardWriteRefused(problem: BoardWriteProblem.versionUnknown) => l10n.boardSetupVersionUnknown,
-  BoardWriteRefused(problem: BoardWriteProblem.notNewer, :final detail) => l10n.boardSetupNotNewer(detail),
-  BoardWriteRefused(problem: BoardWriteProblem.notSame, :final detail) => l10n.boardSetupNotSame(detail),
-  BoardWriteRefused(problem: BoardWriteProblem.backupFailed) || BoardBackupUnreadable() => l10n.boardSetupBackupFailed,
+  BoardWriteRefused() => _boardWriteRefusedText(l10n, error),
+  BoardBackupUnreadable() => l10n.boardSetupBackupFailed,
   BoardNotReady() => _boardNotReadyText(l10n, error, waits ?? ReadyWaits()),
   EspNoAnswer() => l10n.boardInstallNoAnswer,
   EspRefused() => l10n.boardInstallBoardRefused,
@@ -104,6 +103,20 @@ String boardInstallFailureText(
   UsbSerialRefused(problem: UsbSerialProblem.gone) => l10n.boardInstallPortGone,
   UsbSerialRefused(problem: UsbSerialProblem.timedOut) => l10n.boardInstallNoAnswer,
   _ => l10n.boardInstallFailed,
+};
+
+/// #5127, #5257 -- why a write did not begin.
+String _boardWriteRefusedText(AppLocalizations l10n, BoardWriteRefused refused) => switch (refused.problem) {
+  BoardWriteProblem.modelNotConfirmed => l10n.boardSetupModelNotConfirmed,
+  BoardWriteProblem.versionUnknown => l10n.boardSetupVersionUnknown,
+  BoardWriteProblem.notNewer => l10n.boardSetupNotNewer(refused.detail),
+  BoardWriteProblem.notSame => l10n.boardSetupNotSame(refused.detail),
+  BoardWriteProblem.backupFailed => l10n.boardSetupBackupFailed,
+  BoardWriteProblem.flashSize => l10n.boardSetupFlashSize,
+  BoardWriteProblem.flashMode => l10n.boardSetupFlashMode,
+  BoardWriteProblem.layoutChanged => l10n.boardSetupLayoutChanged,
+  BoardWriteProblem.salesKept => l10n.boardSetupSalesKept,
+  BoardWriteProblem.eraseNotConfirmed => l10n.boardSetupEraseNotConfirmed,
 };
 
 /// #5127 -- why the board written is not taken for ready.

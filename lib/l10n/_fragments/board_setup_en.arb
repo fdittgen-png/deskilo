@@ -260,5 +260,45 @@
         "type": "int"
       }
     }
+  },
+  "boardSetupFlashSize": "This package is built for another memory size than this board has. Nothing was written.",
+  "@boardSetupFlashSize": {
+    "description": "#5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written"
+  },
+  "boardSetupFlashMode": "This package reads the memory in another way than this board model does. Nothing was written.",
+  "@boardSetupFlashMode": {
+    "description": "#5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written"
+  },
+  "boardSetupLayoutChanged": "This package divides the board's memory differently from what is on the board, so it can only be installed. Nothing was written.",
+  "@boardSetupLayoutChanged": {
+    "description": "#5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written"
+  },
+  "boardSetupInstallInstead": "Install instead",
+  "@boardSetupInstallInstead": {
+    "description": "#5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written"
+  },
+  "boardSetupSalesKept": "The board still keeps a payment or sales it has not settled, and installing would lose them. Nothing was written. Settle them in Devices first.",
+  "@boardSetupSalesKept": {
+    "description": "#5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written"
+  },
+  "boardSetupEraseNotConfirmed": "The board keeps what it holds. Nothing was written.",
+  "@boardSetupEraseNotConfirmed": {
+    "description": "#5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written"
+  },
+  "boardSetupEraseTitle": "Remove what this board holds?",
+  "@boardSetupEraseTitle": {
+    "description": "#5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written"
+  },
+  "boardSetupEraseIdentity": "This removes the board's identity and any payment it still keeps. Settle it in Devices first. Afterwards you connect the board as a new one.",
+  "@boardSetupEraseIdentity": {
+    "description": "#5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written"
+  },
+  "boardSetupEraseUnknown": "The app cannot read what this board holds. It may keep an identity, or a payment or sales not settled, and installing removes them. Settle the board in Devices first if it is one of yours.",
+  "@boardSetupEraseUnknown": {
+    "description": "#5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written"
+  },
+  "boardSetupEraseConfirm": "Install and remove",
+  "@boardSetupEraseConfirm": {
+    "description": "#5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written"
   }
 }

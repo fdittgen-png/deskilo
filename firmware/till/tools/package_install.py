@@ -7,6 +7,9 @@ The app downloads `install.json` with the web app, refuses a package whose profi
 each image's SHA-256 before it writes a byte, and has the board compute the MD5 of what it wrote. Where each image goes
 is what the build says (its flasher_args.json), never a number of our own.
 
+#5257 -- it also names the flash the images are built for (its size and the mode it is read in, as the build's flasher
+writes them) and the ESP-IDF that built them: the app compares the flash with the board's before it writes.
+
     package_install.py --build build-ideaspark --version 1.5.0 --commit <40 hex> --out dist/ideaspark_st7789_v1
 
 A package holds the images and `install.json` only: no key, no Wi-Fi setting, no secret.
@@ -22,6 +25,8 @@ PROFILES = {
 CHIPS = ("esp32", "esp32p4")
 COMMIT = re.compile(r"^[0-9a-f]{40}$")
 VERSION = re.compile(r"^\d{1,4}\.\d{1,4}\.\d{1,4}$")
+FLASH_SIZE = re.compile(r"^\d{1,3}MB$")
+FLASH_MODES = ("qio", "qout", "dio", "dout")
 FORMAT = 1
 
 
@@ -42,6 +47,29 @@ def build_chip(sdkconfig_h):
     if chip not in CHIPS:
         raise Refused("the build is for a chip the app does not flash: %s" % chip)
     return chip
+
+
+def build_flash(flasher_args, sdkconfig_h):
+    """The flash the build is for: its size (4MB) and mode (dio), refused where the flasher and the configuration differ."""
+    settings = flasher_args.get("flash_settings") or {}
+    out = {}
+    for field, key in (("flash_size", "CONFIG_ESPTOOLPY_FLASHSIZE"), ("flash_mode", "CONFIG_ESPTOOLPY_FLASHMODE")):
+        m = re.search(r'^#define %s "([A-Za-z0-9]+)"$' % key, sdkconfig_h, re.M)
+        said, meant = settings.get(field), m.group(1) if m else None
+        # the configuration names a mode the flasher writes as another for the first start (qio as dio): the flasher's counts
+        if not said or meant is None or (field == "flash_size" and said != meant):
+            raise Refused("the build's %s is not one: its flasher says %s, its configuration %s" % (field, said, meant))
+        out[field] = said
+    if not FLASH_SIZE.match(out["flash_size"]) or out["flash_mode"] not in FLASH_MODES:
+        raise Refused("the build is for a flash the app does not know: %s, %s" % (out["flash_size"], out["flash_mode"]))
+    return out
+
+
+def build_idf(sdkconfig_h):
+    m = re.search(r'^#define CONFIG_IDF_INIT_VERSION "(\d+\.\d+\.\d+)[^"]*"$', sdkconfig_h, re.M)
+    if not m:
+        raise Refused("the build does not say which ESP-IDF made it")
+    return m.group(1)
 
 
 def images(flasher_args):
@@ -69,6 +97,7 @@ def package(build, version, commit, out):
     named = (args.get("extra_esptool_args") or {}).get("chip", chip)
     if named != chip:
         raise Refused("the build's flasher names %s, its configuration %s" % (named, chip))
+    flash, idf = build_flash(args, sdk), build_idf(sdk)
     entries, end = [], 0
     for off, rel in images(args):
         with open(os.path.join(build, rel), "rb") as f:
@@ -81,6 +110,7 @@ def package(build, version, commit, out):
     if len({e["file"] for e in entries}) != len(entries):
         raise Refused("two images share a file name")
     manifest = {"format": FORMAT, "profile": profile, "chip": chip, "version": version, "commit": commit,
+                "flash_size": flash["flash_size"], "flash_mode": flash["flash_mode"], "idf_version": idf,
                 "images": entries}
     os.makedirs(out, exist_ok=True)
     for (_, rel), e in zip(images(args), entries):

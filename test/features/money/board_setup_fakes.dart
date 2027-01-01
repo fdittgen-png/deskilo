@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:deskilo/core/devices/board_readiness.dart';
 import 'package:deskilo/core/devices/board_setup.dart';
 import 'package:deskilo/core/devices/device_code.dart';
+import 'package:deskilo/core/devices/esp_rom/board_held.dart';
 import 'package:deskilo/core/devices/esp_rom/board_install.dart';
 import 'package:deskilo/core/devices/esp_rom/board_install_journal.dart';
 import 'package:deskilo/core/devices/esp_rom/esp_rom_loader.dart';
@@ -26,7 +27,7 @@ const writeSteps = [
 ];
 
 class FakeInstaller implements BoardInstaller {
-  FakeInstaller({this.error, this.steps = writeSteps, this.holdAt, this.ask = false, this.left});
+  FakeInstaller({this.error, this.steps = writeSteps, this.holdAt, this.ask = false, this.held, this.left});
 
   final Object? error;
   final List<BoardInstallStep> steps;
@@ -37,6 +38,9 @@ class FakeInstaller implements BoardInstaller {
 
   /// Whether the model question is asked (a chip several models share).
   final bool ask;
+
+  /// #5257 -- what the board holds, when the question whether it may go is asked.
+  final BoardHeld? held;
 
   /// The write that stopped on the port.
   BoardInstallRecord? left;
@@ -64,9 +68,13 @@ class FakeInstaller implements BoardInstaller {
     calls.add((port, job));
     events.chip?.call(fakeChip);
     if (ask) {
-      final named = await events.confirmModel([BoardProfile.e32r40t, BoardProfile.ideaspark, BoardProfile.e32r28t], fakeChip);
+      final named = await events.ask.model([BoardProfile.e32r40t, BoardProfile.ideaspark, BoardProfile.e32r28t], fakeChip);
       answers.add(named);
       if (named == null) throw const BoardWriteRefused(BoardWriteProblem.modelNotConfirmed);
+    }
+    if (held case final held?) {
+      if (await events.ask.payment(held.boardId ?? '') ?? false) throw const BoardWriteRefused(BoardWriteProblem.salesKept);
+      if (!await events.ask.erase(held)) throw const BoardWriteRefused(BoardWriteProblem.eraseNotConfirmed);
     }
     await _tell(events);
     left = null;

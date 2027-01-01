@@ -9,6 +9,10 @@
 // several models share the chip, the person says which one this board is before anything is written. The whole flash is
 // read back into a file on this device first. Each image is written, read back and compared before the next, and the
 // journal keeps each step, so an interrupted write resumes after its last verified one on the same board.
+// #5257 -- the package must be built for the flash the chip says it has, and an update or a repair for the layout the
+// board has: its images go where the board's own table puts them. An install may lay a board out anew, which loses what
+// it holds of its own: a payment or sales not settled refuse it, an identity (or a board that cannot be read) is asked
+// about first, a board never written is not.
 import 'dart:typed_data';
 
 import 'package:meta/meta.dart' show visibleForTesting;
@@ -18,11 +22,13 @@ import '../../trace/trace_logger.dart';
 import '../board_flash.dart';
 import '../device_code.dart' show BoardProfile;
 import 'board_backup.dart';
+import 'board_held.dart';
 import 'board_install_journal.dart';
 import 'board_settings.dart';
 import 'esp_chip_info.dart';
 import 'esp_rom_loader.dart';
 import 'firmware_package.dart';
+import 'partition_table.dart';
 
 /// Where an install is: on the board's loader, then (board_readiness.dart) waiting for the board it started.
 enum BoardInstallStep {
@@ -64,6 +70,21 @@ enum BoardWriteProblem {
 
   /// The backup could not be kept on this device.
   backupFailed,
+
+  /// #5257 -- the board's flash is not the size the package was built for (or does not say its size).
+  flashSize,
+
+  /// #5257 -- the package was built for another way to read the flash than this model's.
+  flashMode,
+
+  /// #5257 -- the board's flash is laid out otherwise than the package's: only an install can write it.
+  layoutChanged,
+
+  /// #5257 -- an install would lose a payment or sales the board has not settled.
+  salesKept,
+
+  /// #5257 -- an install would lose what the board holds, and the person did not say yes.
+  eraseNotConfirmed,
 }
 
 class BoardWriteRefused implements TypedRefusal {
@@ -90,6 +111,23 @@ typedef BoardInstallJob = ({
 
 /// Asks the person which of [models] the board with [chip] is; null when they do not say.
 typedef BoardModelQuestion = Future<BoardProfile?> Function(List<BoardProfile> models, EspChipInfo chip);
+
+/// #5257 -- asks the person whether an install may lose what the board holds ([held]: its identity, or what cannot be
+/// read); true only for a yes.
+typedef BoardEraseQuestion = Future<bool> Function(BoardHeld held);
+
+/// #5257 -- whether the server shows a payment the board [boardId] has not settled; null when it is not known here.
+typedef BoardPaymentLookup = Future<bool?> Function(String boardId);
+
+/// #5257 -- what a write asks as it goes: the person, and the server.
+typedef BoardWriteQuestions = ({BoardModelQuestion model, BoardEraseQuestion erase, BoardPaymentLookup payment});
+
+/// Nobody to ask and nothing known, for an action that writes nothing: every answer stops a write.
+final BoardWriteQuestions noBoardQuestions = (
+  model: (_, _) async => null,
+  erase: (_) async => false,
+  payment: (_) async => null,
+);
 
 /// What a write tells as it goes.
 class BoardWriteEvents {
@@ -120,7 +158,7 @@ Future<BoardInstallRecord> writeBoard(
   EspSerial serial,
   BoardInstallJob job, {
   required BoardWriteSite site,
-  required BoardModelQuestion confirmModel,
+  required BoardWriteQuestions ask,
   BoardWriteEvents events = const BoardWriteEvents(),
   int? backupBytes,
 }) async {
@@ -133,7 +171,7 @@ Future<BoardInstallRecord> writeBoard(
     step(BoardInstallStep.checking);
     final chip = await loader.chipInfo();
     events.chip?.call(chip);
-    await _confirmModel(job, chip, confirmModel);
+    await _confirmModel(job, chip, ask.model);
     final settings = job.action.keepsSettings ? null : job.settings;
     final images = [
       ...job.package.imagesFor(boardProfile: job.boardProfile, boardChip: loader.chip, files: job.files),
@@ -141,6 +179,8 @@ Future<BoardInstallRecord> writeBoard(
     ];
     final profile = BoardProfile.values.firstWhere((p) => p.key == job.boardProfile);
     final flash = boardFlashOf(profile);
+    final table = job.package.tableIn(job.files);
+    await _flashHolds(loader, job.package, flash, table);
     _noOverlap(images, flash.kept(keepSettings: job.action.keepsSettings));
     final installed = await journal.installed(chip.mac);
     _versionHolds(job, job.knownVersion ?? installed?.version);
@@ -158,6 +198,13 @@ Future<BoardInstallRecord> writeBoard(
         revision: job.action.keepsSettings ? null : job.settings?.revision,
       );
     }
+    await _layoutHolds(loader, job, table, ask, (
+      read: switch (record.backup) {
+        final kept? when await backups.has(kept) => await backups.read(kept),
+        _ => null,
+      },
+      boardId: record.boardId,
+    ));
     await loader.changeBaudRate(_baud);
 
     if (record.backup == null || !await backups.has(record.backup!)) {
@@ -201,6 +248,49 @@ Future<void> _confirmModel(BoardInstallJob job, EspChipInfo chip, BoardModelQues
   final named = await confirmModel(models, chip);
   if (named == null) throw const BoardWriteRefused(BoardWriteProblem.modelNotConfirmed);
   if (named.key != job.boardProfile) throw FirmwarePackageRefused(FirmwarePackageProblem.otherBoard, named.key);
+}
+
+/// #5257 -- the package is built for this board's flash: its size as the chip says it, its mode as the model has it, and
+/// a table that leaves the board's own parts where this app keeps its hands off.
+Future<void> _flashHolds(EspRomLoader loader, FirmwarePackage package, BoardFlash flash, PartitionTable table) async {
+  final size = await loader.flashSize();
+  if (size != package.flashSize || size != flash.size) {
+    throw BoardWriteRefused(BoardWriteProblem.flashSize, '${size ?? 'unknown'}, built for ${package.flashSize}');
+  }
+  if (package.flashMode != flash.mode) throw BoardWriteRefused(BoardWriteProblem.flashMode, package.flashMode);
+  for (final (name, region) in [('nvs', flash.settings), ('attempts', flash.attempts), ('journal', flash.journal)]) {
+    final part = table.named(name);
+    if (part == null || part.offset != region.offset || part.size != region.size) {
+      throw FirmwarePackageRefused(FirmwarePackageProblem.badPartitionTable, name);
+    }
+  }
+}
+
+/// #5257 -- the board is laid out as the package: an update or a repair goes no further otherwise, and an install only
+/// once nothing unsettled is lost and the person agreed to lose the rest. [before] is what an earlier try of this write
+/// read back, when it got that far: a table it was cut off on is taken from there.
+Future<void> _layoutHolds(
+  EspRomLoader loader,
+  BoardInstallJob job,
+  PartitionTable table,
+  BoardWriteQuestions ask,
+  ({Uint8List? read, String? boardId}) before,
+) async {
+  var board = await loader.boardTable();
+  if (board.layout != BoardLayout.known) {
+    if (before.read case final read? when read.length >= partitionTableOffset + partitionTableSize) {
+      board = boardTableIn(Uint8List.sublistView(read, partitionTableOffset, partitionTableOffset + partitionTableSize));
+    }
+  }
+  if (board.table?.same(table) ?? false) return;
+  if (job.action.keepsSettings) throw BoardWriteRefused(BoardWriteProblem.layoutChanged, board.layout.name);
+  final held = await loader.held(board);
+  final id = held.boardId ?? before.boardId;
+  final owed = id != null && (await ask.payment(id) ?? false);
+  if (held.payment || held.sales || owed) throw const BoardWriteRefused(BoardWriteProblem.salesKept);
+  if ((held.identity || held.unknown) && !await ask.erase(held)) {
+    throw const BoardWriteRefused(BoardWriteProblem.eraseNotConfirmed);
+  }
 }
 
 /// An update needs a newer package than the board's; a repair the same one, when the board's is known.

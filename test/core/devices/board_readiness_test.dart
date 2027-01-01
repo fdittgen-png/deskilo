@@ -17,6 +17,7 @@ import 'package:deskilo/core/devices/board_readiness.dart';
 import 'package:deskilo/core/devices/board_ready_waits.dart';
 import 'package:deskilo/core/devices/board_setup.dart';
 import 'package:deskilo/core/devices/data/firmware_package_json.dart';
+import 'package:deskilo/core/devices/device_code.dart' show BoardProfile;
 import 'package:deskilo/core/devices/esp_rom/board_install.dart';
 import 'package:deskilo/core/devices/esp_rom/board_install_journal.dart';
 import 'package:deskilo/core/devices/esp_rom/board_settings.dart';
@@ -25,6 +26,7 @@ import 'package:deskilo/core/devices/usb_link_host.dart';
 import 'package:deskilo/core/devices/usb_recovery_waits.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/board_flash_doubles.dart';
 import '../../helpers/board_install_doubles.dart';
 import '../../helpers/real_async.dart';
 import 'fake_esp32.dart';
@@ -36,8 +38,9 @@ const _helloEvery = Duration(milliseconds: 15);
 const _p4 = 'elecrow_p4_101_v1';
 const _a = 'a2fa6c72-0000-4000-8000-00000000000a', _b = 'a2fa6c72-0000-4000-8000-00000000000b';
 
-final _image = Uint8List.fromList(List.generate(8192, (i) => (i * 13) & 0xff));
-final _files = {'deskilo_till.bin': _image};
+final _image = programImage(8192, 1);
+final _table = partitionTableImage(partitionsOf(BoardProfile.crowpanelP4));
+final _files = {'partition-table.bin': _table, 'deskilo_till.bin': _image};
 
 BoardInstallJob _job({BoardAction action = BoardAction.install, String? knownVersion}) => (
   action: action,
@@ -47,7 +50,9 @@ BoardInstallJob _job({BoardAction action = BoardAction.install, String? knownVer
       'profile': _p4,
       'chip': 'esp32p4',
       'version': '1.5.0',
+      ...p4FlashFields,
       'images': [
+        {'offset': 0x8000, 'file': 'partition-table.bin', 'size': _table.length, 'sha256': sha256.convert(_table).toString()},
         {'offset': 0x20000, 'file': 'deskilo_till.bin', 'size': _image.length, 'sha256': sha256.convert(_image).toString()},
       ],
     }),
@@ -135,7 +140,11 @@ void main() {
   });
 
   BoardSetupEvents events(List<BoardInstallStep> steps) =>
-      BoardSetupEvents(step: steps.add, confirmModel: (models, chip) async => fail('the P4 is the only model of its chip'));
+      BoardSetupEvents(step: steps.add, ask: (
+        model: (models, chip) async => fail('the P4 is the only model of its chip'),
+        erase: (held) async => fail('a board never written holds nothing'),
+        payment: (id) async => null,
+      ));
 
   test('done once the same board says hello, where it stands, and ready on the use and settings written', () async {
     final host = newHost();

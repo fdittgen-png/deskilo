@@ -42,5 +42,15 @@
   "devicesReadyState": "Sein Stand bei der Installation",
   "devicesReadyReady": "Sein erster Bildschirm gezeigt",
   "devicesReadyBackupDays": "Tage, die eine zurückgelassene Sicherung aufbewahrt wird",
-  "devicesReadyInvalid": "Eine ganze Zahl von {min} bis {max}."
+  "devicesReadyInvalid": "Eine ganze Zahl von {min} bis {max}.",
+  "boardSetupFlashSize": "Dieses Paket ist für eine andere Speichergröße gebaut, als dieses Terminal hat. Nichts wurde geschrieben.",
+  "boardSetupFlashMode": "Dieses Paket liest den Speicher anders, als dieses Terminalmodell es tut. Nichts wurde geschrieben.",
+  "boardSetupLayoutChanged": "Dieses Paket teilt den Speicher anders auf, als er auf dem Terminal aufgeteilt ist, und kann daher nur installiert werden. Nichts wurde geschrieben.",
+  "boardSetupInstallInstead": "Stattdessen installieren",
+  "boardSetupSalesKept": "Das Terminal bewahrt noch eine Zahlung oder Verkäufe auf, die nicht abgeschlossen sind, und eine Installation würde sie löschen. Nichts wurde geschrieben. Schließen Sie sie zuerst unter Geräte ab.",
+  "boardSetupEraseNotConfirmed": "Das Terminal behält, was es enthält. Nichts wurde geschrieben.",
+  "boardSetupEraseTitle": "Löschen, was dieses Terminal enthält?",
+  "boardSetupEraseIdentity": "Dies entfernt die Identität des Terminals und jede Zahlung, die es noch aufbewahrt. Schließen Sie diese zuerst unter Geräte ab. Danach verbinden Sie das Terminal wie ein neues.",
+  "boardSetupEraseUnknown": "Die App kann nicht lesen, was dieses Terminal enthält. Es kann eine Identität oder eine nicht abgeschlossene Zahlung oder nicht abgeschlossene Verkäufe aufbewahren, und eine Installation löscht sie. Gehört das Terminal Ihnen, schließen Sie diese zuerst unter Geräte ab.",
+  "boardSetupEraseConfirm": "Installieren und löschen"
 }

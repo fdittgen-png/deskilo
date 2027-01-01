@@ -42,5 +42,15 @@
   "devicesReadyState": "A che punto è con l'installazione",
   "devicesReadyReady": "La sua prima schermata mostrata",
   "devicesReadyBackupDays": "Giorni di conservazione di un backup rimasto",
-  "devicesReadyInvalid": "Un numero intero da {min} a {max}."
+  "devicesReadyInvalid": "Un numero intero da {min} a {max}.",
+  "boardSetupFlashSize": "Questo pacchetto è costruito per una dimensione di memoria diversa da quella di questo terminale. Non è stato scritto nulla.",
+  "boardSetupFlashMode": "Questo pacchetto legge la memoria in un modo diverso da questo modello di terminale. Non è stato scritto nulla.",
+  "boardSetupLayoutChanged": "Questo pacchetto suddivide la memoria in modo diverso da quello presente sul terminale, quindi si può solo installare. Non è stato scritto nulla.",
+  "boardSetupInstallInstead": "Installa invece",
+  "boardSetupSalesKept": "Il terminale conserva ancora un pagamento o vendite non saldati, e l'installazione li farebbe perdere. Non è stato scritto nulla. Li saldi prima in Dispositivi.",
+  "boardSetupEraseNotConfirmed": "Il terminale conserva ciò che contiene. Non è stato scritto nulla.",
+  "boardSetupEraseTitle": "Rimuovere ciò che questo terminale contiene?",
+  "boardSetupEraseIdentity": "Questo rimuove l'identità del terminale e qualsiasi pagamento che conserva ancora. Lo saldi prima in Dispositivi. Poi colleghi il terminale come se fosse nuovo.",
+  "boardSetupEraseUnknown": "L'app non riesce a leggere ciò che questo terminale contiene. Può conservare un'identità, un pagamento o vendite non saldati, e l'installazione li rimuove. Se il terminale è suo, li saldi prima in Dispositivi.",
+  "boardSetupEraseConfirm": "Installa e rimuovi"
 }

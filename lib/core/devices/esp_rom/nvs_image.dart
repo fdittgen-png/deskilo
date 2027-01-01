@@ -10,8 +10,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:meta/meta.dart' show visibleForTesting;
-
 const int _page = 4096, _entry = 32, _maxEntries = 126, _firstEntry = 64, _bitmap = 32;
 const int _active = 0xFFFFFFFE, _full = 0xFFFFFFFC, _version2 = 0xFE;
 const int _typeU8 = 0x01, _typeString = 0x21, _chunkAny = 0xFF;
@@ -126,7 +124,6 @@ final List<int> _table = List.generate(256, (n) {
   return c;
 });
 
-@visibleForTesting
 /// The CRC the partition's checks use: zlib's crc32 seeded with 0xFFFFFFFF, as ESP-IDF's generator computes it.
 int nvsCrc32(List<int> data) {
   // zlib.crc32(data, 0xFFFFFFFF) runs the standard CRC-32 from a register of 0

@@ -2,6 +2,8 @@
 //
 // #5127 -- several board models are built on the same chip: before anything is written, the person says which one is
 // plugged in, as printed on it. Closing the question is no answer, and nothing is written.
+// #5257 -- the other question before a write: an install that lays the board's memory out anew removes its identity, or
+// what the app cannot read; closing it keeps the board as it is.
 import 'package:flutter/material.dart';
 
 import '../../../../core/devices/device_code.dart' show BoardProfile;
@@ -49,4 +51,33 @@ Future<BoardProfile?> askBoardModel(
       ],
     ),
   );
+}
+
+/// #5257 -- asks whether an install may remove what the board holds: its identity, or ([unknown]) what the app cannot
+/// read. True only for a yes.
+Future<bool> askBoardErase(BuildContext context, {required bool unknown}) async {
+  final l10n = context.l10n;
+  final yes = await showAppDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      key: const ValueKey('board-erase-question'),
+      title: Text(l10n.boardSetupEraseTitle),
+      content: SingleChildScrollView(
+        child: Text(unknown ? l10n.boardSetupEraseUnknown : l10n.boardSetupEraseIdentity),
+      ),
+      actions: [
+        TextButton(
+          key: const ValueKey('board-erase-cancel'),
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+        ),
+        FilledButton(
+          key: const ValueKey('board-erase-confirm'),
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(l10n.boardSetupEraseConfirm),
+        ),
+      ],
+    ),
+  );
+  return yes ?? false;
 }

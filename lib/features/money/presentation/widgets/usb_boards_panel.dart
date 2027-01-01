@@ -225,12 +225,16 @@ class _Panel extends StatelessWidget {
   };
 
   /// #4466 -- installing is a task: a side panel at the desk, a sheet on a phone. #5127: updating and repairing too.
-  Future<void> _write(BuildContext context, String path, BoardAction action) => showTask<void>(
-    context,
-    size: TaskSize.standard,
-    sessionKey: ('board-${action.name}', path),
-    builder: (_) => BoardInstallTask(path: path, action: action),
-  );
+  /// #5257: one that closes with another action (Install in place of an update the board cannot take) opens that.
+  Future<void> _write(BuildContext context, String path, BoardAction action) async {
+    final next = await showTask<BoardAction>(
+      context,
+      size: TaskSize.standard,
+      sessionKey: ('board-${action.name}', path),
+      builder: (_) => BoardInstallTask(path: path, action: action),
+    );
+    if (next != null && context.mounted) await _write(context, path, next);
+  }
 
   /// #5127 -- configuring the board on [path] for the business [workspaceId].
   Future<void> _configure(BuildContext context, String path, String workspaceId) => showTask<void>(

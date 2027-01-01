@@ -21,9 +21,9 @@ import 'usb_link_host.dart';
 
 /// What an action tells as it goes, and the question it may ask.
 class BoardSetupEvents extends BoardWriteEvents {
-  const BoardSetupEvents({super.step, super.progress, super.chip, required this.confirmModel});
+  const BoardSetupEvents({super.step, super.progress, super.chip, required this.ask});
 
-  final BoardModelQuestion confirmModel;
+  final BoardWriteQuestions ask;
 }
 
 /// The actions on a port, as the screen uses them.
@@ -144,7 +144,7 @@ class BoardSetup implements BoardInstaller {
             opened.serial,
             job,
             site: (port: port, journal: journal, backups: backups, now: now),
-            confirmModel: events.confirmModel,
+            ask: events.ask,
             events: events,
             backupBytes: backupBytes,
           );

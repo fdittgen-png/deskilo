@@ -9785,6 +9785,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Another app is using this port. Close it (a serial monitor, another installer) and try again.';
 
   @override
+  String get boardInstallRefusedBadHeader =>
+      'An image of this package is no program for the board. Nothing was written: get the package again.';
+
+  @override
+  String get boardInstallRefusedBadTable =>
+      'The way this package divides the board\'s memory does not fit the board. Nothing was written: get the package again.';
+
+  @override
   String boardInstallRefusedDuplicateName(String file) {
     return 'Two of the files chosen are named $file. Nothing was written: choose the package\'s files once each.';
   }
@@ -10042,8 +10050,41 @@ class AppLocalizationsEn extends AppLocalizations {
       'This board is not connected to your business yet: connect it with its QR code first.';
 
   @override
+  String get boardSetupEraseConfirm => 'Install and remove';
+
+  @override
+  String get boardSetupEraseIdentity =>
+      'This removes the board\'s identity and any payment it still keeps. Settle it in Devices first. Afterwards you connect the board as a new one.';
+
+  @override
+  String get boardSetupEraseNotConfirmed =>
+      'The board keeps what it holds. Nothing was written.';
+
+  @override
+  String get boardSetupEraseTitle => 'Remove what this board holds?';
+
+  @override
+  String get boardSetupEraseUnknown =>
+      'The app cannot read what this board holds. It may keep an identity, or a payment or sales not settled, and installing removes them. Settle the board in Devices first if it is one of yours.';
+
+  @override
+  String get boardSetupFlashMode =>
+      'This package reads the memory in another way than this board model does. Nothing was written.';
+
+  @override
+  String get boardSetupFlashSize =>
+      'This package is built for another memory size than this board has. Nothing was written.';
+
+  @override
+  String get boardSetupInstallInstead => 'Install instead';
+
+  @override
   String get boardSetupKeptOverlap =>
       'This package would write over the board\'s settings, identity or unsettled sales. Nothing was written.';
+
+  @override
+  String get boardSetupLayoutChanged =>
+      'This package divides the board\'s memory differently from what is on the board, so it can only be installed. Nothing was written.';
 
   @override
   String boardSetupModelBody(String chip) {
@@ -10124,6 +10165,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boardSetupResume => 'Resume';
+
+  @override
+  String get boardSetupSalesKept =>
+      'The board still keeps a payment or sales it has not settled, and installing would lose them. Nothing was written. Settle them in Devices first.';
 
   @override
   String get boardSetupStartAgain => 'Start again';

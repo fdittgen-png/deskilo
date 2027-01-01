@@ -7,7 +7,13 @@
 // A port the person did not allow (Android) says so on its row; a board answering without the link is told to update.
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
+import 'package:deskilo/core/devices/board_ready_waits.dart';
+import 'package:deskilo/core/devices/esp_rom/board_install.dart';
+import 'package:deskilo/core/devices/esp_rom/board_install_journal.dart';
+import 'package:deskilo/core/devices/esp_rom/esp_rom_loader.dart';
+import 'package:deskilo/core/devices/esp_rom/firmware_package.dart';
 import 'package:deskilo/core/devices/usb_link_frame.dart';
 import 'package:deskilo/core/devices/usb_link_host.dart';
 import 'package:deskilo/core/devices/usb_serial.dart';
@@ -71,6 +77,7 @@ class _Ports implements UsbSerialPorts {
 
 Future<_Ports> _pump(
   WidgetTester tester, {
+  FakeInstaller? installer,
   bool available = true,
   bool opens = true,
   bool installs = false,
@@ -81,7 +88,23 @@ Future<_Ports> _pump(
     tester,
     const Scaffold(body: UsbBoardsPanel()),
     overrides: [
-      if (installs) boardInstallerProvider.overrideWithValue(FakeInstaller()),
+      if (installs) boardInstallerProvider.overrideWithValue(installer ?? FakeInstaller()),
+      readyWaitsStoreProvider.overrideWithValue(InMemoryReadyWaitsStore()),
+      if (installer != null)
+        boardPackageProvider.overrideWithValue(
+          () async => (
+            package: const FirmwarePackage(
+              profile: 'ideaspark_st7789_v1',
+              chip: EspChip.esp32,
+              version: '1.6.0',
+              flashSize: 4 * 1024 * 1024,
+              flashMode: 'dio',
+              idfVersion: '5.5.6',
+              images: [],
+            ),
+            files: const <String, Uint8List>{},
+          ),
+        ),
       usbLinkHostProvider.overrideWithValue(
         UsbLinkHost(
           ports: available ? ports : null,
@@ -195,4 +218,36 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('devices-usb-stop-$_path')));
     await tester.runAsync(() => untilReal(() => ports.port.closed, what: 'the port closing'));
   });
+
+  testWidgets(
+    '#5257 an update the board cannot take closes, and Install opens in its place',
+    (tester) async {
+      tester.view.physicalSize = const Size(900, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await _pump(
+        tester,
+        installs: true,
+        installer: FakeInstaller(
+          error: const BoardWriteRefused(BoardWriteProblem.layoutChanged),
+        ),
+      );
+      Future<void> tap(String key) async {
+        await tester.ensureVisible(find.byKey(ValueKey(key)));
+        await tester.tap(find.byKey(ValueKey(key)));
+        await tester.pumpAndSettle();
+      }
+
+      BoardAction shown() => tester
+          .widget<BoardInstallTask>(find.byType(BoardInstallTask))
+          .action;
+
+      await tap('devices-usb-update-$_path');
+      expect(shown(), BoardAction.update);
+      await tap('board-install-pick');
+      await tap('board-install-start');
+      await tap('board-install-instead');
+      expect(shown(), BoardAction.install);
+    },
+  );
 }

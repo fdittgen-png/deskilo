@@ -42,5 +42,15 @@
   "devicesReadyState": "En qué punto está con la instalación",
   "devicesReadyReady": "Su primera pantalla mostrada",
   "devicesReadyBackupDays": "Días que se guarda una copia de seguridad abandonada",
-  "devicesReadyInvalid": "Un número entero de {min} a {max}."
+  "devicesReadyInvalid": "Un número entero de {min} a {max}.",
+  "boardSetupFlashSize": "Este paquete está hecho para otro tamaño de memoria que el de este terminal. No se ha escrito nada.",
+  "boardSetupFlashMode": "Este paquete lee la memoria de otra forma que este modelo de terminal. No se ha escrito nada.",
+  "boardSetupLayoutChanged": "Este paquete reparte la memoria de otra forma que la que tiene el terminal, así que solo se puede instalar. No se ha escrito nada.",
+  "boardSetupInstallInstead": "Instalar en su lugar",
+  "boardSetupSalesKept": "El terminal aún guarda un pago o ventas sin liquidar, y al instalar se perderían. No se ha escrito nada. Liquídelos primero en Dispositivos.",
+  "boardSetupEraseNotConfirmed": "El terminal conserva lo que contiene. No se ha escrito nada.",
+  "boardSetupEraseTitle": "¿Eliminar lo que contiene este terminal?",
+  "boardSetupEraseIdentity": "Esto elimina la identidad del terminal y cualquier pago que aún guarde. Liquídelo primero en Dispositivos. Después conecta el terminal como si fuera nuevo.",
+  "boardSetupEraseUnknown": "La aplicación no puede leer lo que contiene este terminal. Puede guardar una identidad, o un pago o ventas sin liquidar, y al instalar se eliminan. Si el terminal es suyo, liquídelos primero en Dispositivos.",
+  "boardSetupEraseConfirm": "Instalar y eliminar"
 }

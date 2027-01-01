@@ -9860,6 +9860,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un\'altra app sta usando questa porta. La chiuda (un monitor seriale, un altro programma di installazione) e riprovi.';
 
   @override
+  String get boardInstallRefusedBadHeader =>
+      'Un\'immagine di questo pacchetto non è un programma per il terminale. Non è stato scritto nulla: riprenda il pacchetto.';
+
+  @override
+  String get boardInstallRefusedBadTable =>
+      'Il modo in cui questo pacchetto suddivide la memoria non è adatto al terminale. Non è stato scritto nulla: riprenda il pacchetto.';
+
+  @override
   String boardInstallRefusedDuplicateName(String file) {
     return 'Due dei file scelti si chiamano $file. Non è stato scritto nulla: scelga ogni file del pacchetto una sola volta.';
   }
@@ -10117,8 +10125,42 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo terminale non è ancora collegato alla Sua attività: lo colleghi prima con il suo codice QR.';
 
   @override
+  String get boardSetupEraseConfirm => 'Installa e rimuovi';
+
+  @override
+  String get boardSetupEraseIdentity =>
+      'Questo rimuove l\'identità del terminale e qualsiasi pagamento che conserva ancora. Lo saldi prima in Dispositivi. Poi colleghi il terminale come se fosse nuovo.';
+
+  @override
+  String get boardSetupEraseNotConfirmed =>
+      'Il terminale conserva ciò che contiene. Non è stato scritto nulla.';
+
+  @override
+  String get boardSetupEraseTitle =>
+      'Rimuovere ciò che questo terminale contiene?';
+
+  @override
+  String get boardSetupEraseUnknown =>
+      'L\'app non riesce a leggere ciò che questo terminale contiene. Può conservare un\'identità, un pagamento o vendite non saldati, e l\'installazione li rimuove. Se il terminale è suo, li saldi prima in Dispositivi.';
+
+  @override
+  String get boardSetupFlashMode =>
+      'Questo pacchetto legge la memoria in un modo diverso da questo modello di terminale. Non è stato scritto nulla.';
+
+  @override
+  String get boardSetupFlashSize =>
+      'Questo pacchetto è costruito per una dimensione di memoria diversa da quella di questo terminale. Non è stato scritto nulla.';
+
+  @override
+  String get boardSetupInstallInstead => 'Installa invece';
+
+  @override
   String get boardSetupKeptOverlap =>
       'Questo pacchetto sovrascriverebbe le impostazioni, l\'identità o le vendite non saldate del terminale. Non è stato scritto nulla.';
+
+  @override
+  String get boardSetupLayoutChanged =>
+      'Questo pacchetto suddivide la memoria in modo diverso da quello presente sul terminale, quindi si può solo installare. Non è stato scritto nulla.';
 
   @override
   String boardSetupModelBody(String chip) {
@@ -10199,6 +10241,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get boardSetupResume => 'Riprendi';
+
+  @override
+  String get boardSetupSalesKept =>
+      'Il terminale conserva ancora un pagamento o vendite non saldati, e l\'installazione li farebbe perdere. Non è stato scritto nulla. Li saldi prima in Dispositivi.';
 
   @override
   String get boardSetupStartAgain => 'Ricomincia';

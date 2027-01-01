@@ -101,7 +101,7 @@ with open(broken, "w") as f:
 check(pr.main(args(image(1000), tempfile.mkdtemp(dir=tmp), partitions=broken)) == 1, "a table with one update slot refuses packaging")
 with open(os.path.join(here, "..", "partitions_p4.csv")) as f:
     p4 = min(pr.update_slots(f.read()))
-check(p4 == 0x400000 and slot == 0x180000, "the slots are read from each board's own table (4 MB on the P4, 1.5 MB here)")
+check(p4 == 0x400000 and slot == 0x1A0000, "the slots are read from each board's own table (4 MB on the P4, 1664 KB here)")
 
 # release_identity_test
 release_cfg = os.path.join(tmp, "release-sdkconfig.h")

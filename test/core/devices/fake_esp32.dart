@@ -3,6 +3,7 @@
 // #4466 -- a fake ESP32 ROM loader that keeps a flash of its own, for the flasher's tests.
 // #5127 -- it answers registers (its eFuses: revision and MAC address), reads its flash back, and can be cut off at a
 // command, as a cable pulled out.
+// #5257 -- its flash chip answers its id through the SPI controller's registers, as the chip's own.
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -47,6 +48,21 @@ class FakeEsp32 implements EspSerial {
     0x3ff5a000 + 4 * 5: 1 << 20,
     0x3ff66000 + 0x7c: 1 << 31,
   };
+
+  /// #5257 -- what its flash chip answers when asked for its id: maker, type, size (4 MB, or the P4's 16).
+  late int flashId = p4 ? 0x1840ef : 0x1640ef;
+
+  void _writeReg(int at, int value) {
+    final (base, usr2, w0) = p4 ? (0x5008d000, 0x20, 0x58) : (0x3ff42000, 0x24, 0x80);
+    regs[at] = value;
+    if (at == base && value == 1 << 18) {
+      regs[base] = 0;
+      if ((regs[base + usr2] ?? 0) & 0xff == 0x9f) regs[base + w0] = flashId;
+    }
+  }
+
+  /// #5257 -- puts [bytes] in the flash at [offset], as something written before.
+  void holds(int offset, Uint8List bytes) => flash.setRange(offset, offset + bytes.length, bytes);
 
   /// #5127 -- set by a test: the board stops answering when it is sent this command for the [cutAfter]+1th time, as a
   /// cable pulled out.
@@ -124,6 +140,8 @@ class FakeEsp32 implements EspSerial {
       case EspOp.readReg:
         final at = d.getUint32(0, Endian.little);
         value = at == 0x40001000 ? chipMagic : regs[at] ?? 0;
+      case EspOp.writeReg:
+        _writeReg(d.getUint32(0, Endian.little), d.getUint32(4, Endian.little));
       case EspOp.readFlashSlow:
         final at = d.getUint32(0, Endian.little);
         final size = d.getUint32(4, Endian.little);

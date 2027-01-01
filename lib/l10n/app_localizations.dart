@@ -14094,6 +14094,18 @@ abstract class AppLocalizations {
   /// **'Another app is using this port. Close it (a serial monitor, another installer) and try again.'**
   String get boardInstallPortInUse;
 
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'An image of this package is no program for the board. Nothing was written: get the package again.'**
+  String get boardInstallRefusedBadHeader;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'The way this package divides the board\'s memory does not fit the board. Nothing was written: get the package again.'**
+  String get boardInstallRefusedBadTable;
+
   /// A board package was refused: two picked files share one name (the name)
   ///
   /// In en, this message translates to:
@@ -14442,11 +14454,65 @@ abstract class AppLocalizations {
   /// **'This board is not connected to your business yet: connect it with its QR code first.'**
   String get boardSetupConfigureUnknown;
 
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'Install and remove'**
+  String get boardSetupEraseConfirm;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the board\'s identity and any payment it still keeps. Settle it in Devices first. Afterwards you connect the board as a new one.'**
+  String get boardSetupEraseIdentity;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'The board keeps what it holds. Nothing was written.'**
+  String get boardSetupEraseNotConfirmed;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'Remove what this board holds?'**
+  String get boardSetupEraseTitle;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'The app cannot read what this board holds. It may keep an identity, or a payment or sales not settled, and installing removes them. Settle the board in Devices first if it is one of yours.'**
+  String get boardSetupEraseUnknown;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'This package reads the memory in another way than this board model does. Nothing was written.'**
+  String get boardSetupFlashMode;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'This package is built for another memory size than this board has. Nothing was written.'**
+  String get boardSetupFlashSize;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'Install instead'**
+  String get boardSetupInstallInstead;
+
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///
   /// In en, this message translates to:
   /// **'This package would write over the board\'s settings, identity or unsettled sales. Nothing was written.'**
   String get boardSetupKeptOverlap;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'This package divides the board\'s memory differently from what is on the board, so it can only be installed. Nothing was written.'**
+  String get boardSetupLayoutChanged;
 
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///
@@ -14531,6 +14597,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resume'**
   String get boardSetupResume;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'The board still keeps a payment or sales it has not settled, and installing would lose them. Nothing was written. Settle them in Devices first.'**
+  String get boardSetupSalesKept;
 
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///

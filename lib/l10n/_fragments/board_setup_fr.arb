@@ -42,5 +42,15 @@
   "devicesReadyState": "Où il en est avec l'installation",
   "devicesReadyReady": "Son premier écran affiché",
   "devicesReadyBackupDays": "Jours de conservation d'une sauvegarde laissée",
-  "devicesReadyInvalid": "Un nombre entier de {min} à {max}."
+  "devicesReadyInvalid": "Un nombre entier de {min} à {max}.",
+  "boardSetupFlashSize": "Ce paquet est construit pour une autre taille de mémoire que celle de ce terminal. Rien n'a été écrit.",
+  "boardSetupFlashMode": "Ce paquet lit la mémoire autrement que ce modèle de terminal. Rien n'a été écrit.",
+  "boardSetupLayoutChanged": "Ce paquet répartit la mémoire autrement que ce qui est sur le terminal : il ne peut qu'être installé. Rien n'a été écrit.",
+  "boardSetupInstallInstead": "Installer à la place",
+  "boardSetupSalesKept": "Le terminal conserve encore un paiement ou des ventes non réglés, qu'une installation ferait perdre. Rien n'a été écrit. Réglez-les d'abord dans Appareils.",
+  "boardSetupEraseNotConfirmed": "Le terminal garde ce qu'il contient. Rien n'a été écrit.",
+  "boardSetupEraseTitle": "Supprimer ce que contient ce terminal ?",
+  "boardSetupEraseIdentity": "Cela supprime l'identité du terminal et tout paiement qu'il conserve encore. Réglez-le d'abord dans Appareils. Ensuite, vous connectez le terminal comme un nouveau.",
+  "boardSetupEraseUnknown": "L'application ne peut pas lire ce que contient ce terminal. Il peut conserver une identité, un paiement ou des ventes non réglés, qu'une installation supprime. S'il est à vous, réglez-les d'abord dans Appareils.",
+  "boardSetupEraseConfirm": "Installer et supprimer"
 }

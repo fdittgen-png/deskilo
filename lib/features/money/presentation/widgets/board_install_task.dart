@@ -9,6 +9,8 @@
 // #5127 -- the same task updates and repairs a board (its package and model only), says the backup taken first and
 // what becomes of it, shows the chip read, asks which model a shared chip is, names each wait after the restart, and
 // offers to resume a write that stopped on this port.
+// #5257 -- an update or a repair whose package lays the board's memory out anew offers Install in its place (the task
+// closes with that answer and the panel opens it); an install that would remove what the board holds asks first.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -124,6 +126,12 @@ class _BoardInstallTaskState extends ConsumerState<BoardInstallTask> {
                   onPressed: form.busy ? null : () => form.startAgain(installer),
                   child: Text(l10n.boardSetupStartAgain),
                 ),
+              if (form.installInstead)
+                TextButton(
+                  key: const ValueKey('board-install-instead'),
+                  onPressed: () => Navigator.of(context).pop(BoardAction.install),
+                  child: Text(l10n.boardSetupInstallInstead),
+                ),
               FilledButton(
                 key: const ValueKey('board-install-start'),
                 onPressed: form.busy || form.done || (install && target == null) || installer == null
@@ -133,7 +141,11 @@ class _BoardInstallTaskState extends ConsumerState<BoardInstallTask> {
                         installer,
                         language,
                         knownVersion: ref.read(usbLinkHostProvider).boards[widget.path]?.hello?.firmware,
-                        confirmModel: (models, chip) => askBoardModel(context, models, chip, named: form.model),
+                        ask: (
+                          model: (models, chip) => askBoardModel(context, models, chip, named: form.model),
+                          erase: (held) => askBoardErase(context, unknown: held.unknown),
+                          payment: ref.read(boardPaymentProvider),
+                        ),
                       ),
                 child: Text(switch (widget.action) {
                   _ when form.unfinished != null => l10n.boardSetupResume,

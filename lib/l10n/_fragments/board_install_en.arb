@@ -226,5 +226,13 @@
         "type": "String"
       }
     }
+  },
+  "boardInstallRefusedBadHeader": "An image of this package is no program for the board. Nothing was written: get the package again.",
+  "@boardInstallRefusedBadHeader": {
+    "description": "#5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written"
+  },
+  "boardInstallRefusedBadTable": "The way this package divides the board's memory does not fit the board. Nothing was written: get the package again.",
+  "@boardInstallRefusedBadTable": {
+    "description": "#5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written"
   }
 }

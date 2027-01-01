@@ -72,4 +72,27 @@ void main() {
     await expectLater(loader.connect(attempts: 2), throwsA(isA<EspNoAnswer>()));
     await loader.close();
   });
+
+  group('#5257 the size the flash chip says', () {
+    test('is asked through the chip\'s own registers, which are left as they were', () async {
+      for (final (board, size, usr) in [
+        (FakeEsp32(), 4 * 1024 * 1024, 0x3ff4201c),
+        (FakeEsp32(p4: true), 16 * 1024 * 1024, 0x5008d018),
+      ]) {
+        board.regs[usr] = 0x1234;
+        final loader = EspRomLoader(board);
+        await loader.connect();
+        expect(await loader.flashSize(), size);
+        expect(board.regs[usr], 0x1234);
+        await loader.close();
+      }
+    });
+
+    test('by the makers\' own codes, and none for a code not known', () {
+      const mb = 1024 * 1024;
+      for (final (code, size) in [(0x14, mb), (0x16, 4 * mb), (0x18, 16 * mb), (0x20, 64 * mb), (0x36, 4 * mb), (0x00, null), (0xff, null)]) {
+        expect(espFlashBytes(code << 16 | 0x40ef), size, reason: code.toRadixString(16));
+      }
+    });
+  });
 }
