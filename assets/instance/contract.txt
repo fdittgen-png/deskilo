@@ -6412,7 +6412,8 @@ routine public.counter_denominations_total(p_denominations jsonb) -> bigint | fu
 routine public.counter_discount_approve_v1(p_workspace_id uuid, p_receipt_id uuid, p_expected_revision integer, p_item_id uuid, p_discount_percent text, p_approver_member_id uuid, p_pin text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6a2138c24283
 routine public.counter_discount_approvers_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fffb07c5c6f8
 routine public.counter_dsfinvk_exporter(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:9c7de494ed36
-routine public.counter_dsfinvk_period_v1(p_workspace_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7067ea669322
+routine public.counter_dsfinvk_filed_under(p_workspace_id uuid, p_session_id uuid, p_receipt_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:0adda3e84ff1
+routine public.counter_dsfinvk_period_v1(p_workspace_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3fbe2b7809b9
 routine public.counter_dsfinvk_record_v1(p_workspace_id uuid, p_from date, p_to date, p_versions text[], p_sha256 text, p_bytes bigint, p_files integer, p_provider_export boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:130885f5cd8e
 routine public.counter_dsfinvk_transfer_tse(p_workspace_id uuid, p_request_id uuid) -> jsonb | function | invoker | stable | exec:service_role | body:c409e1ae6df9
 routine public.counter_evidence_record_v1(p_workspace_id uuid, p_till_id uuid, p_kind text, p_reference text, p_release text, p_valid_until date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:166f6e77d027

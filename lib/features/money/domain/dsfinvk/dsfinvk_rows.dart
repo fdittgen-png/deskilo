@@ -3,11 +3,13 @@
 // #4370 -- the records of a period as DSFinV-K rows, before they are written in a version's columns. Each record is
 // filed under its till's close of its business day (Kassenabschluss): the till's client at the TSE names the till
 // (Z_KASSE_ID, else the till's id), the day close its number and time; a record of a day not closed is filed under
-// close 0 and counted apart. A sale and a correction are receipts (Beleg) of turnover (Umsatz), a correction's
+// close 0 and counted apart. A day can have a close for each site: a record goes under the one its till session was
+// counted in, else under the one of its till's site, else under the one of the whole business. A sale and a correction are receipts (Beleg) of turnover (Umsatz), a correction's
 // amounts negative and citing the original; a payment of an invoice is a receipt settling a receivable
 // (Forderungsaufloesung) without a VAT split (key 5, not taxable), negative and citing the original where it gives a payment
 // back (the server stores it above zero: the minus is taken here, once); cash paid in or out and a refund are transfers
 // (AVTransfer), in positive and out negative. The TSE values are taken as the TSE returned them.
+import 'package:collection/collection.dart' show IterableExtension;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 
 import '../counter_receipt_tse.dart';
@@ -108,26 +110,34 @@ DateTime _day(DateTime instant, DateTime Function(DateTime) wall) {
 
 DateTime? _tseTime(String iso) => iso.isEmpty ? null : DateTime.tryParse(iso)?.toUtc();
 
-/// What files a record: the business's clock, the closes by day, the till's client and the TSEs by serial.
+/// What files a record: the business's clock, the closes of each day, the till's client and the TSEs by serial.
 class _Filing {
   _Filing(this.p, this.wall)
     : _clientOf = {for (final c in p.clients) c.tillId: c.client},
-      _closes = {for (final c in p.closes) c.businessDate: c},
       _serials = [for (final u in p.units) u.serial];
 
   final DsfinvkPeriod p;
   final DateTime Function(DateTime) wall;
   final Map<String, String> _clientOf;
-  final Map<DateTime, DsfinvkClose> _closes;
+  late final Map<DateTime, List<DsfinvkClose>> _closes = p.closes.groupListsBy((c) => c.businessDate);
   final List<String> _serials;
+
+  /// The close of [day] that [under] belongs to; the last one of the day where the server does not say.
+  DsfinvkClose? _closeOf(DateTime day, DsfinvkFiledUnder? under) {
+    final closes = _closes[day];
+    if (closes == null || under == null) return closes?.last;
+    return closes.firstWhereOrNull((c) => c.number == under.number) ??
+        closes.firstWhereOrNull((c) => c.site == under.site) ??
+        closes.firstWhereOrNull((c) => c.site.isEmpty);
+  }
 
   int? _tseId(CounterReceiptTse? tse) => tse == null || tse.tssSerial.isEmpty ? null : _serials.indexOf(tse.tssSerial) + 1;
 
   /// [head] filed under its till's close of its day.
-  DsfinvkBon file(({String tillId, DateTime at, String id, String number, String type, int grossMinor, CounterReceiptTse? tse}) head,
+  DsfinvkBon file(({String tillId, DateTime at, String id, String number, String type, int grossMinor, CounterReceiptTse? tse, DsfinvkFiledUnder? under}) head,
       List<DsfinvkPos> lines, List<DsfinvkPay> payments, {({String type, String name})? reference}) {
     final day = _day(head.at, wall);
-    final close = _closes[day];
+    final close = _closeOf(day, head.under);
     final tse = head.tse;
     return DsfinvkBon(
       till: _clientOf[head.tillId] ?? (head.tillId.isEmpty ? '-' : head.tillId),
@@ -154,14 +164,14 @@ class _Filing {
     if (r.kind == 'payment') {
       final back = r.corrects.isNotEmpty;
       final paid = back ? -r.totalMinor : r.totalMinor;
-      return file((tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: paid, tse: r.tse),
+      return file((tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: paid, tse: r.tse, under: r.filedUnder),
           [(no: 1, text: 'Forderungsauflösung', type: 'Forderungsaufloesung', quantity: _one, unit: '', vatKey: 5,
             grossMinor: paid, netMinor: paid, taxMinor: 0)],
           _payments(r.tenders, back ? -1 : 1),
           reference: back ? (type: 'Transaktion', name: r.corrects) : r.invoice.isEmpty ? null : (type: 'ExterneRechnung', name: r.invoice));
     }
     final sign = r.kind == 'correction' ? -1 : 1;
-    return file((tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: sign * r.totalMinor, tse: r.tse),
+    return file((tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: sign * r.totalMinor, tse: r.tse, under: r.filedUnder),
         [
           for (final (i, l) in r.lines.indexed)
             (no: i + 1, text: l.label, type: 'Umsatz', quantity: _quantity(l.quantity, sign), unit: l.unit, vatKey: _vatKey(l.vatPercent),
@@ -174,7 +184,7 @@ class _Filing {
   /// Cash paid in (positive), paid out or refunded (negative): a transfer, not taxable.
   DsfinvkBon movement(DsfinvkMovement m) {
     final signed = m.kind == 'paid_in' ? m.amountMinor : -m.amountMinor;
-    return file((tillId: m.tillId, at: m.at, id: m.id, number: m.id, type: 'AVTransfer', grossMinor: signed, tse: m.tse),
+    return file((tillId: m.tillId, at: m.at, id: m.id, number: m.id, type: 'AVTransfer', grossMinor: signed, tse: m.tse, under: m.filedUnder),
         [(no: 1, text: m.reason, type: m.kind == 'paid_in' ? 'Einzahlung' : 'Auszahlung', quantity: _one, unit: '', vatKey: 5,
           grossMinor: signed, netMinor: signed, taxMinor: 0)],
         [(type: m.tender == 'cash' ? 'Bar' : 'Unbar', amountMinor: signed)]);
