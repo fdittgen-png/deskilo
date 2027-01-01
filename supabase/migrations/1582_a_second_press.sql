@@ -44,7 +44,7 @@ declare
     $n$'project_create'\1, 'customer_order_draft'\1, 'customer_quote_draft'\1, 'standalone_invoice_draft'\1, 'create_managed_member'\1, 'record_invoice_reminder'\1, 'request_role_change'\1, 'request_subscription_change'\1, 'request_usage_record_delete'\1, 'record_privacy_incident'\1$n$);
 begin
   if v_new is null or v_new = v_def then
-    raise exception '1581: the list of the kept commands is not found' using errcode = 'P0001';
+    raise exception '1582: the list of the kept commands is not found' using errcode = 'P0001';
   end if;
   alter table public.command_request drop constraint command_request_command_check;
   execute 'alter table public.command_request add constraint command_request_command_check ' || v_new;
@@ -371,4 +371,4 @@ begin$n$],
 revoke execute on function public.record_privacy_incident(uuid, text, text, uuid) from public, anon;
 grant execute on function public.record_privacy_incident(uuid, text, text, uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1581);
+select public.set_deskilo_schema_version(1582);
