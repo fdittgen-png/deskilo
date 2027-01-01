@@ -71495,7 +71495,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'billRejected': 'Facture refusée',
       'holdReleased': 'Facture débloquée',
       'creditApplied': 'Avoir appliqué',
-      'creditTakenBack': 'Avoir annulé',
       'billWithdrawn': 'Pièce retirée au profit de la facture',
       'claimOffset': 'Propre remboursement compensé',
       'claimPaid': 'Propre remboursement payé',

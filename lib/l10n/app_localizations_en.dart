@@ -70661,7 +70661,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'billRejected': 'Bill rejected',
       'holdReleased': 'Held bill released',
       'creditApplied': 'Credit note applied',
-      'creditTakenBack': 'Credit note taken back',
       'billWithdrawn': 'Bill withdrawn for the invoice',
       'claimOffset': 'Own reimbursement offset',
       'claimPaid': 'Own reimbursement paid',

@@ -14,6 +14,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/business_calendar.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_providers.dart';
@@ -152,7 +153,7 @@ class PurchaseSoleHistory extends ConsumerWidget {
             dense: true,
             title: Text(
               l10n.decideHistoryLine(
-                l10n.soleDecisionWhat(SoleDecisionKind.nameOf(h.what)),
+                l10n.soleDecisionLabel(SoleDecisionKind.nameOf(h.what)),
                 format.moneyIn(h.currency).formatMinor(h.amountCents),
               ),
             ),

@@ -71167,7 +71167,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'billRejected': 'Factura rechazada',
       'holdReleased': 'Factura retenida liberada',
       'creditApplied': 'Nota de crédito aplicada',
-      'creditTakenBack': 'Nota de crédito anulada',
       'billWithdrawn': 'Documento retirado en favor de la factura',
       'claimOffset': 'Reembolso propio compensado',
       'claimPaid': 'Reembolso propio pagado',

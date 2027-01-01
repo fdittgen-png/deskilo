@@ -71370,7 +71370,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'billRejected': 'Rechnung abgelehnt',
       'holdReleased': 'Gesperrte Rechnung freigegeben',
       'creditApplied': 'Gutschrift angewendet',
-      'creditTakenBack': 'Gutschrift zurückgenommen',
       'billWithdrawn': 'Beleg für die Rechnung zurückgezogen',
       'claimOffset': 'Eigene Erstattung verrechnet',
       'claimPaid': 'Eigene Erstattung bezahlt',

@@ -76,6 +76,7 @@ Future<void> _takeBack(BuildContext context, String workspaceId, PurchaseDetail 
 }
 
 /// Asks for the reason why an applied credit note is taken back, and takes it back; closes with true once that is done.
+@visibleForTesting
 class TakeBackCreditNoteDialog extends ConsumerStatefulWidget {
   const TakeBackCreditNoteDialog({required this.workspaceId, required this.detail, super.key});
 
