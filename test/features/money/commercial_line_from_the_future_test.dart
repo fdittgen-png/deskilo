@@ -119,7 +119,7 @@ EInvoiceInput _input(Invoice invoice) => EInvoiceInput(
 );
 
 void main() {
-  final invoice = Invoice.fromRow(_row);
+  final invoice = Invoice.fromRow(_row, clock: (at) => at);
   final [known, newer, unknownSupply] = invoice.lines;
 
   test('the app reads the row: the known line exactly, the others as raw facts it cannot use', () {

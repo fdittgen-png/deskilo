@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/invoice_day_files.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/my_finances_screen.dart' show invoice;
 
@@ -77,7 +78,7 @@ void main() {
     for (final row in [a, b]) {
       final lines = _lines(ownFinanceCsv(all.inWorkspace(row.networkId)));
       expect(lines, hasLength(2));
-      expect(lines.last, endsWith(',"${row.installationId}","ws-Same"'));
+      expect(lines.last, endsWith(',"${row.installationId}","ws-Same",2026-09-01'));
       expect(lines.last, contains(row.installationId == 'A' ? '100.00' : '30.00'));
     }
     expect(all.merge(all).invoices, hasLength(2), reason: 'same verified sources deduplicate');
@@ -113,7 +114,7 @@ void main() {
         rows.first,
         'number,workspace,issued_at,due_on,state,currency,total,paid,'
         'remaining,reminders,invoice_id,record,source,paid_at,payment_id,'
-        'description,installation_id,workspace_id',
+        'description,installation_id,workspace_id,issued_on',
       );
       expect(rows, hasLength(5));
       // Same issue day: the id breaks the tie.
@@ -128,6 +129,20 @@ void main() {
       expect(rows[3], contains(',"JPY",1200,0,1200,'));
       expect(rows[4], contains(',paid,"KWD",1.234,0.000,0.000,'));
       expect(rows.where((r) => r.contains('total')), hasLength(1));
+    });
+
+    // The moment is told in UTC; the day beside it is the one the invoice itself names, by which the year of a file is chosen.
+    test('the day of issue is the day of the business', () {
+      for (final c in invoiceDayCases) {
+        final mine = FinanceInvoice.fromJson({
+          'id': 'i', 'workspace_id': c.business, 'number': 'INV-1', 'currency': 'EUR', 'state': 'open',
+          'issued_at': c.issuedAt, 'workspace_timezone': c.zone,
+        });
+        final [head, row] = _lines(ownFinanceCsv(FinanceOverview(invoices: [mine])));
+        final cells = Map.fromIterables(head.split(','), row.split(','));
+        expect(cells['issued_on'], c.day, reason: c.zone);
+        expect(cells['issued_at'], DateTime.parse(c.issuedAt).toIso8601String(), reason: 'the moment stays');
+      }
     });
 
     test('text cells cannot start a formula or break a row', () {

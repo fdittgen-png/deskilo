@@ -24,6 +24,7 @@ import '../../../core/files/file_names.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/locale/report_language.dart';
+import '../../../core/time/calendar_days.dart';
 import '../../../core/trace/timings/timing_hooks.dart' show traceTask;
 import '../../../core/trace/trace_logger.dart';
 import '../../../l10n/app_localizations.dart';
@@ -96,12 +97,8 @@ InvoicePdfTemplate invoicePdfTemplateFor(WidgetRef ref) =>
 /// invoice from before 0331 keeps the date its document always printed.
 DateTime invoiceDueAt(WidgetRef ref, Invoice invoice) =>
     invoice.dueOn ??
-    invoice.issuedAt.add(
-      Duration(
-        // #3742 — the business's own rules, read: never the defaults.
-        days: ref.read(dunningRulesProvider).requireValue.firstAfterDays,
-      ),
-    );
+    // #3742 — the business's own rules, read: never the defaults.
+    addCalendarDays(invoice.issuedOn, ref.read(dunningRulesProvider).requireValue.firstAfterDays);
 
 /// The words the document of [invoice] is written in.
 Future<AppLocalizations> invoiceWordsOf(WidgetRef ref, Invoice invoice) =>

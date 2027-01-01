@@ -74,11 +74,25 @@ final class UnknownBusinessDay extends BusinessToday {
 /// date-only. When the business's zone is not known the UTC date is read: never the device's, so
 /// the same record reads the same day on every device (#4322).
 DateTime businessDateOf(DateTime instant, String? timezone) {
-  final known = businessTodayAt(instant, timezone).date;
-  if (known != null) return known;
-  final utc = instant.toUtc();
-  return DateTime(utc.year, utc.month, utc.day);
+  final there = onBusinessClock(instant, timezone);
+  return DateTime(there.year, there.month, there.day);
 }
+
+/// [instant] on the clock of the business in [timezone] (an IANA name): the same moment, which compares and sorts as
+/// before, but whose year, month, day and hour are the business's wherever it is read. When the business's zone is not
+/// known it reads in UTC, as [businessDateOf]: never on the device's clock.
+tz.TZDateTime onBusinessClock(DateTime instant, String? timezone) => tz.TZDateTime.from(
+  instant,
+  switch (businessTodayAt(instant, timezone)) {
+    KnownBusinessDay(timezone: final known) => workspaceLocationOf(known),
+    UnknownBusinessDay() => tz.UTC,
+  },
+);
+
+/// The moment the calendar day [day] begins at for the business in [timezone], on its clock: a day has no zone, so its year,
+/// month and day are taken as they are read. A day of the business can then stand in order with what happened to it.
+tz.TZDateTime startOfBusinessDay(DateTime day, String? timezone) =>
+    tz.TZDateTime(onBusinessClock(day, timezone).location, day.year, day.month, day.day);
 
 /// The business day at [now] in [timezone] (an IANA name).
 BusinessToday businessTodayAt(DateTime now, String? timezone) {

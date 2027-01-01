@@ -5,6 +5,7 @@
 // e-mail is told once it left; a day ahead stands with its own day; the
 // amounts say that they include the tax where they do.
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
+import 'package:deskilo/core/time/business_day.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/events/providers/decidable_requests_provider.dart';
 import 'package:deskilo/features/money/application/unassigned_money.dart';
@@ -19,9 +20,11 @@ import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/test_workspace_context.dart' show testReadyWorkspaceContext;
 
 final _issued = Invoice(
   id: 'i-1',
@@ -45,13 +48,13 @@ final _issued = Invoice(
   dueOn: DateTime(2027, 1, 5),
 );
 
-InvoiceMailSend _send(ReminderMailState state, int day) => InvoiceMailSend(
+InvoiceMailSend _send(ReminderMailState state, int day, {DateTime? at}) => InvoiceMailSend(
   id: 's-$day',
   invoiceId: 'i-1',
   kind: InvoiceMailKind.first,
   state: state,
   recipient: 'ana@customer.test',
-  finishedAt: DateTime(2026, 12, day, 10),
+  finishedAt: at ?? DateTime(2026, 12, day, 10),
 );
 
 const _reachable = InvoiceMailView(available: true, recipient: 'ana@customer.test');
@@ -66,6 +69,7 @@ Future<void> _pump(
   bool mailOn = true,
   bool paid = false,
   DateTime? now,
+  Override? business,
   Size size = const Size(390, 2400),
   double textScale = 1,
 }) async {
@@ -74,6 +78,7 @@ Future<void> _pump(
     tester,
     InvoicePage(invoiceId: shown.id),
     overrides: [
+      ?business,
       clockProvider.overrideWithValue(FixedClock(now ?? DateTime(2026, 12, 23, 12))), realClockProvider.overrideWithValue(FixedClock(now ?? DateTime(2026, 12, 23, 12))),
       enabledFeatureKeysProvider.overrideWithValue({if (mailOn) invoiceEmailKey}),
       workspaceMembersProvider.overrideWith(
@@ -171,6 +176,23 @@ void main() {
     expect(first.dy, lessThan(last.dy));
     expect(_story('Dec 22'), findsOneWidget);
     expect(_story('Dec 23'), findsNothing, reason: 'the refused one never left');
+  });
+
+  // An e-mail and a cancellation of one day have an hour each: they are told in the order they happened, and with the day of
+  // the business, on a device in any zone. Both happen here in the first hour of 22 December in Paris.
+  testWidgets('an e-mail of the day it was cancelled is told in its order', (tester) async {
+    for (final (mailed, before) in [(DateTime.utc(2026, 12, 21, 23, 10), true), (DateTime.utc(2026, 12, 21, 23, 50), false)]) {
+      await tester.pumpWidget(const SizedBox());
+      await _pump(
+        tester,
+        invoice: _issued.copyWith(voidedAt: onBusinessClock(DateTime.utc(2026, 12, 21, 23, 30), 'Europe/Paris')),
+        mail: InvoiceMailView(available: true, sends: [_send(ReminderMailState.accepted, 22, at: mailed)]),
+        business: testReadyWorkspaceContext(),
+      );
+      final cancelled = _story('Cancelled as issued by mistake · not replaced yet');
+      expect(tester.getTopLeft(_story('Sent by e-mail')).dy < tester.getTopLeft(cancelled).dy, before, reason: '$mailed');
+      expect(_story('Dec 22'), findsNWidgets(2), reason: 'both have the day of the business');
+    }
   });
 
   testWidgets('an e-mail nobody confirmed is neither sent nor unsent', (tester) async {

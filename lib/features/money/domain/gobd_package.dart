@@ -22,8 +22,9 @@ import 'audit_trail.dart';
 import 'gobd_dtd.dart';
 import 'gobd_tables.dart';
 
-/// How a column is typed in the index.
-enum GobdType { text, amount, number, percent, date }
+/// How a column is typed in the index. A [date] is the day a moment falls on in the business's calendar; a [day] is a
+/// calendar day already, which no clock may move.
+enum GobdType { text, amount, number, percent, date, day }
 
 /// One described column; the key columns of a table come first.
 class GobdColumn {
@@ -145,6 +146,7 @@ String _cell(Object? value, GobdType type, DateTime Function(DateTime) dayOf, St
     GobdType.number => '$value',
     GobdType.percent => _rate(value as double),
     GobdType.date => _day(dayOf(value as DateTime)),
+    GobdType.day => _day(value as DateTime),
   };
 }
 
@@ -177,7 +179,7 @@ String _type(GobdType type, String currency) => switch (type) {
   GobdType.amount => '<Numeric><Accuracy>${Currencies.minorDigits(currency)}</Accuracy></Numeric>',
   GobdType.percent => '<Numeric><Accuracy>2</Accuracy></Numeric>',
   GobdType.number => '<Numeric/>',
-  GobdType.date => '<Date><Format>$_d</Format></Date>',
+  GobdType.date || GobdType.day => '<Date><Format>$_d</Format></Date>',
 };
 
 /// The index of [tables] in the Beschreibungsstandard, valid against the

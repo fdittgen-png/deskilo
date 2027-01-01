@@ -203,7 +203,7 @@ Map<String, String Function()> _files() => {
     workspaceName: 'Pézenas "Lab"',
   ),
   'audit_trail.csv': () => buildAuditTrailCsv(
-    events: buildAuditEvents(invoices: _invoices, matches: _matches),
+    events: buildAuditEvents(invoices: _invoices, matches: _matches, timezone: 'Europe/Paris'),
     generatedAt: DateTime.utc(2026, 5, 1, 9),
     workspaceName: 'Pézenas Lab',
     currencyCode: 'EUR',

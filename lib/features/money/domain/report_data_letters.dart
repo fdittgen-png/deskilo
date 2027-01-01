@@ -13,6 +13,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
+import '../../../core/time/calendar_days.dart';
 import '../../../core/time/workspace_time.dart';
 import '../../events/domain/workspace_event.dart';
 import 'fee_band.dart';
@@ -395,7 +396,7 @@ Map<String, Object?> reminderReportData(
   final dateFormat = DateFormat.yMMMd(strings.documentDateLocale);
   final now = facts.now;
   final workspace = facts.workspace;
-  final daysOpen = now.difference(invoice.issuedAt).inDays;
+  final daysOpen = calendarDaysBetween(invoice.issuedAt, now);
   return <String, Object?>{
     'workspace': invoice.workspaceName,
     'workspace_address': invoiceSellerAddress(strings, invoice, workspace),

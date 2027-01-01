@@ -26,7 +26,7 @@ Invoice _invoice(String id, List<(String, String, String, String)> ways, {String
           {'label': 'Mugs', 'amount_cents': cents, 'commercial': {'schema_version': 1, 'version': 1, 'supply': 'goods', 'line_id': 'l-$to', 'tax_facts': {
             'free_of_vat': {'kind': kind, 'from': from, 'to': to, 'sender': sender, 'delivered_on': day}}}},
       ],
-    });
+    }, clock: (at) => at);
 
 /// A paper as a person writes it down.
 GoodsProofEntry _paper(GoodsProofKind kind, String issuer, {String reference = 'R-1', DateTime? on}) =>

@@ -62,14 +62,18 @@ class StatementLine {
     this.allocations = const [],
   });
 
-  factory StatementLine.fromJson(JsonReader r) => StatementLine(
+  /// [clock] puts the moment of issue on the clock of the business: the paper names the day the invoice itself names.
+  factory StatementLine.fromJson(JsonReader r, {required DateTime Function(DateTime moment) clock}) => StatementLine(
     invoiceId: r.string('invoice_id'),
     number: r.stringOr('number'),
     totalCents: r.integer('total_cents'),
     stillDueCents: r.integer('still_due_cents'),
     state: StatementLineState.of(r.stringOr('state')),
     credited: r.boolOr('credited', fallback: false),
-    issuedAt: DateTime.tryParse(r.stringOr('issued_at')),
+    issuedAt: switch (DateTime.tryParse(r.stringOr('issued_at'))) {
+      final at? => clock(at),
+      null => null,
+    },
     dueOn: DateTime.tryParse(r.stringOr('due_on')),
     allocations: r.objects('allocations', StatementAllocation.fromJson),
   );
@@ -124,12 +128,12 @@ class StatementCurrency {
     this.credits = const [],
   });
 
-  factory StatementCurrency.fromJson(JsonReader r) => StatementCurrency(
+  factory StatementCurrency.fromJson(JsonReader r, {required DateTime Function(DateTime moment) clock}) => StatementCurrency(
     currency: r.string('currency'),
     stillDueCents: r.integer('still_due_cents'),
     unappliedCents: r.integer('unapplied_cents'),
     balanceCents: r.integer('balance_cents'),
-    lines: r.objects('invoices', StatementLine.fromJson),
+    lines: r.objects('invoices', (line) => StatementLine.fromJson(line, clock: clock)),
     credits: r.objects('credits', StatementCredit.fromJson),
   );
 
@@ -156,12 +160,12 @@ class CustomerStatement {
     this.currencies = const [],
   });
 
-  factory CustomerStatement.fromJson(Object? raw) {
+  factory CustomerStatement.fromJson(Object? raw, {required DateTime Function(DateTime moment) clock}) {
     final r = JsonReader.of(raw, context: 'customer statement');
     return CustomerStatement(
       memberId: r.string('member_id'),
       asOf: DateTime.parse(r.string('as_of')),
-      currencies: r.objects('currencies', StatementCurrency.fromJson),
+      currencies: r.objects('currencies', (one) => StatementCurrency.fromJson(one, clock: clock)),
     );
   }
 
