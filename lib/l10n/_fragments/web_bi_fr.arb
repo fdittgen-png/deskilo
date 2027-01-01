@@ -108,7 +108,7 @@
   "biFinancePartial": "La période n’est pas terminée : ces chiffres vont encore changer.",
   "biFinanceInvoicedZero": "Mesuré : rien n’a été facturé.",
   "biFinanceCollectedZero": "Mesuré : rien n’a été encaissé.",
-  "biFinanceInvoicedDefinition": "Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées) ; totaux positifs seulement.",
+  "biFinanceInvoicedDefinition": "Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées), chacune dans son mois de facturation ou, si elle n’en a pas, dans le mois de son émission ; un avoir compte dans le mois de son émission ; totaux positifs seulement.",
   "biFinanceCollectedDefinition": "Paiements rapprochés de factures, selon le mois du rapprochement à l’heure de l’espace.",
   "biFinanceNotProfit": "Pas un bénéfice : aucun coût n’entre dans ce chiffre, et les deux chiffres ne se soustraient pas.",
   "biFinanceSameAsReport": "Les mêmes règles que le rapport d’état de l’espace, calculées une fois sur le serveur.",

@@ -7069,7 +7069,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen); nur positive Summen.';
+      'Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen), jede in ihrem Abrechnungsmonat oder, wenn sie keinen hat, im Monat der Ausstellung; eine Gutschrift zählt im Monat ihrer Ausstellung; nur positive Summen.';
 
   @override
   String get biFinanceInvoicedZero => 'Gemessen: Es wurde nichts fakturiert.';

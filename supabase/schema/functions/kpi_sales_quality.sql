@@ -52,10 +52,8 @@ begin
     from public.kpi_sales_lines(p_workspace_id, p_from, p_to) s;
 
   v_mixed := exists (
-    select 1 from public.invoices i
-     where i.workspace_id = p_workspace_id and i.voided_at is null
-       and i.kind <> 'settlement' and i.period between p_from and p_to
-       and upper(coalesce(i.currency, v_currency)) <> v_currency);
+    select 1 from public.invoiced_in(p_workspace_id, p_from, p_to) i
+     where upper(coalesce(i.currency, v_currency)) <> v_currency);
   -- ... and the rooms' costs, which the margin reads.
   v_mixed := v_mixed or (v_rooms_on and exists (
     select 1 from public.room_rentals r

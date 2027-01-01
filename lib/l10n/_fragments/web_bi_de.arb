@@ -108,7 +108,7 @@
   "biFinancePartial": "Der Zeitraum ist nicht abgeschlossen: Diese Zahlen ändern sich noch.",
   "biFinanceInvoicedZero": "Gemessen: Es wurde nichts fakturiert.",
   "biFinanceCollectedZero": "Gemessen: Es wurde nichts eingenommen.",
-  "biFinanceInvoicedDefinition": "Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen); nur positive Summen.",
+  "biFinanceInvoicedDefinition": "Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen), jede in ihrem Abrechnungsmonat oder, wenn sie keinen hat, im Monat der Ausstellung; eine Gutschrift zählt im Monat ihrer Ausstellung; nur positive Summen.",
   "biFinanceCollectedDefinition": "Rechnungen zugeordnete Zahlungen, nach dem Monat der Zuordnung in der Zeit des Arbeitsbereichs.",
   "biFinanceNotProfit": "Kein Gewinn: Diese Zahl enthält keine Kosten, und die beiden Zahlen werden nicht voneinander abgezogen.",
   "biFinanceSameAsReport": "Dieselben Regeln wie der Statusbericht des Arbeitsbereichs, einmal auf dem Server berechnet.",

@@ -7072,7 +7072,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées) ; totaux positifs seulement.';
+      'Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées), chacune dans son mois de facturation ou, si elle n’en a pas, dans le mois de son émission ; un avoir compte dans le mois de son émission ; totaux positifs seulement.';
 
   @override
   String get biFinanceInvoicedZero => 'Mesuré : rien n’a été facturé.';

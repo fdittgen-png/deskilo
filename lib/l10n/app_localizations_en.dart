@@ -6990,7 +6990,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted); positive totals only.';
+      'Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted), each in its billing month or, if it has none, in the month it was issued; a credit note counts in the month it was issued; positive totals only.';
 
   @override
   String get biFinanceInvoicedZero => 'Measured: nothing was invoiced.';

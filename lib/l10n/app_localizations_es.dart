@@ -7045,7 +7045,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas); solo totales positivos.';
+      'Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas), cada una en su mes de facturación o, si no tiene, en el mes en que se emitió; un abono cuenta en el mes en que se emitió; solo totales positivos.';
 
   @override
   String get biFinanceInvoicedZero => 'Medido: no se facturó nada.';

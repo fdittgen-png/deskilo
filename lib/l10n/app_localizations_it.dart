@@ -7056,7 +7056,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Fatture di questi mesi, escluse quelle annullate e i raggruppamenti (un raggruppamento riunisce fatture già contate); solo totali positivi.';
+      'Fatture di questi mesi, escluse quelle annullate e i raggruppamenti (un raggruppamento riunisce fatture già contate), ciascuna nel suo mese di fatturazione o, se non ne ha, nel mese di emissione; una nota di credito conta nel mese di emissione; solo totali positivi.';
 
   @override
   String get biFinanceInvoicedZero => 'Misurato: non è stato fatturato nulla.';

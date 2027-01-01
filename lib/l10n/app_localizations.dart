@@ -10167,7 +10167,7 @@ abstract class AppLocalizations {
   /// #1924 finance KPI / #1923 analyses picker
   ///
   /// In en, this message translates to:
-  /// **'Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted); positive totals only.'**
+  /// **'Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted), each in its billing month or, if it has none, in the month it was issued; a credit note counts in the month it was issued; positive totals only.'**
   String get biFinanceInvoicedDefinition;
 
   /// #1924 finance KPI / #1923 analyses picker

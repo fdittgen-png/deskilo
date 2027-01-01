@@ -4,6 +4,7 @@
 // what is owed and in which state (the owed card), the month's two figures,
 // "To do", and one line per customer. Pure functions; money is never added
 // across currencies.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/text/collation.dart';
@@ -72,9 +73,10 @@ typedef MonthFigures = ({Tally invoiced, Tally received});
 /// An invoice's own payment lines are netted at issue and carry no date.
 typedef ReceivedPayment = ({String currency, int minor, DateTime on});
 
-/// [today]'s calendar month: invoiced = every invoice issued in it, at its
-/// total (not a draft, a cancelled invoice, a source regrouped into a
-/// settlement — the settlement carries it), a credit note below zero, so what
+/// [today]'s calendar month: invoiced = every invoice that counts in it
+/// ([Receivable.countedMonth], the rule of every other figure), at its total:
+/// not a draft, a cancelled invoice or a settlement, whose invoices count
+/// each in their own month; a credit note below zero, so what
 /// was given back is not counted as invoiced; received = every
 /// payment of [received] dated in it, partial payments included. Per
 /// currency, never summed across currencies.
@@ -84,19 +86,10 @@ MonthFigures monthOf(
   Iterable<ReceivedPayment> received = const [],
 }) {
   bool inMonth(DateTime d) => d.year == today.year && d.month == today.month;
+  final month = yearMonth(today.year, today.month);
   var invoiced = Tally.empty;
   for (final r in invoices) {
-    final counts = switch (r.stage) {
-      ReceivableStage.open ||
-      ReceivableStage.partlyPaid ||
-      ReceivableStage.paid ||
-      ReceivableStage.credited ||
-      ReceivableStage.refundOwed ||
-      ReceivableStage.takenOff ||
-      ReceivableStage.refunded => true,
-      ReceivableStage.draft || ReceivableStage.cancelled || ReceivableStage.regrouped => false,
-    };
-    if (counts && inMonth(r.issuedOn)) {
+    if (r.countedMonth == month) {
       invoiced = invoiced.plus(r.currency, r.totalMinor);
     }
   }

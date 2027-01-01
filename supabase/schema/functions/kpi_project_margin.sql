@@ -33,7 +33,7 @@ begin
   ), document as (
     -- a voided invoice was no sale: neither it nor its credit notes count. One in a collective invoice stays the project's sale
     select n.project, i.currency, coalesce(public.kpi_invoice_net(c.vat_totals), c.total_cents) as net,
-           coalesce(to_date(nullif(c.period, ''), 'YYYY-MM'), (c.issued_at at time zone (v_scope ->> 'timezone'))::date) as day
+           to_date(public.invoice_month(c.period, c.credit_of_invoice_id, c.issued_at, v_scope ->> 'timezone'), 'YYYY-MM') as day
       from named n
       join public.invoices i on i.workspace_id = p_workspace_id and i.id = n.invoice
        and i.voided_at is null

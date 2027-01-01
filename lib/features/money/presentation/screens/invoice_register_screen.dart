@@ -20,8 +20,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/accounting_view.dart';
-import '../../domain/export_reach.dart' show ExportWindow;
-import '../../domain/register_csv.dart';
+import '../../domain/export_reach.dart' show ExportWindow;import '../../domain/register_csv.dart';
 import '../../domain/register_period.dart';
 import '../../providers/money_providers.dart';
 import '../accounting_export.dart';
@@ -180,7 +179,7 @@ class _InvoiceRegisterScreenState
                 ) ??
                 _table(
               context,
-              invoices: _visible(invoices, canIssue),
+              invoices: _shown(invoices, canIssue),
               view: (
                 all: invoices,
                 matches: matches,
@@ -228,6 +227,17 @@ class _InvoiceRegisterScreenState
       ),
     ),
   );
+
+  /// What the table shows of [invoices]: opened on months, as a figure does,
+  /// the invoices that make the figure of these months, whose sum it is.
+  /// The accounting export goes by the day of issue instead ([_visible]).
+  List<Invoice> _shown(List<Invoice> invoices, bool canIssue) => switch (_period) {
+    final period? when period.wholeMonths => [
+      for (final i in period.listed(invoices))
+        if (_year == null || i.issuedAt.year == _year) i,
+    ],
+    _ => _visible(invoices, canIssue),
+  };
 
   /// What this reader may see, narrowed to the picked year. Erroneous
   /// documents stay with the people who correct them; a member's register

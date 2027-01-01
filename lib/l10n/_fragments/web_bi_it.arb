@@ -108,7 +108,7 @@
   "biFinancePartial": "Il periodo non è concluso: queste cifre cambieranno ancora.",
   "biFinanceInvoicedZero": "Misurato: non è stato fatturato nulla.",
   "biFinanceCollectedZero": "Misurato: non è stato incassato nulla.",
-  "biFinanceInvoicedDefinition": "Fatture di questi mesi, escluse quelle annullate e i raggruppamenti (un raggruppamento riunisce fatture già contate); solo totali positivi.",
+  "biFinanceInvoicedDefinition": "Fatture di questi mesi, escluse quelle annullate e i raggruppamenti (un raggruppamento riunisce fatture già contate), ciascuna nel suo mese di fatturazione o, se non ne ha, nel mese di emissione; una nota di credito conta nel mese di emissione; solo totali positivi.",
   "biFinanceCollectedDefinition": "Pagamenti abbinati a fatture, secondo il mese dell’abbinamento nell’ora dello spazio.",
   "biFinanceNotProfit": "Non è un utile: questa cifra non comprende costi e le due cifre non si sottraggono tra loro.",
   "biFinanceSameAsReport": "Le stesse regole del rapporto di stato dello spazio, calcolate una volta sul server.",

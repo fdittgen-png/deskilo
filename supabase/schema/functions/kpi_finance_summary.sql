@@ -50,9 +50,7 @@ begin
          bool_or(upper(coalesce(i.currency, v_currency)) <> upper(v_currency)),
          case when public.workspace_was_dated(p_workspace_id) then max(i.issued_at) else max(i.modified_datetime) end
     into v_invoiced, v_credit_notes, v_invoices, v_mixed, v_last
-    from public.invoices i
-   where i.workspace_id = p_workspace_id and i.voided_at is null
-     and i.kind <> 'settlement' and i.period between p_from and p_to;
+    from public.invoiced_in(p_workspace_id, p_from, p_to) i;
 
   select coalesce(sum(mp.amount_cents), 0), count(*),
          coalesce(v_mixed, false)
