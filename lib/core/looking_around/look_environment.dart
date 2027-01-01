@@ -101,7 +101,8 @@ class _LookControlsState extends State<LookControls> {
               ),
             ),
           ),
-          Expanded(child: widget.child),
+          // a page silences what was drawn before it, for who hears the screen: in a container of its own it leaves the line alone
+          Expanded(child: Semantics(container: true, child: widget.child)),
         ],
       ),
     );
@@ -149,17 +150,12 @@ class _LookControlsState extends State<LookControls> {
       children: [
         Flexible(child: what),
         Flexible(child: choice),
-        // above the Navigator there is no Overlay for a tooltip, so the word is said by Semantics
-        Semantics(
-          label: l10n.lookLeave,
-          button: true,
-          excludeSemantics: true,
-          child: TextButton(
-            key: LookControls.leaveKey,
-            style: TextButton.styleFrom(minimumSize: const Size.square(kMinInteractiveDimension), padding: EdgeInsets.zero),
-            onPressed: env.onLeave,
-            child: const Icon(Icons.logout),
-          ),
+        TextButton(
+          key: LookControls.leaveKey,
+          style: TextButton.styleFrom(minimumSize: const Size.square(kMinInteractiveDimension), padding: EdgeInsets.zero),
+          onPressed: env.onLeave,
+          // above the Navigator there is no Overlay for a tooltip, so the icon says the word itself
+          child: Icon(Icons.logout, semanticLabel: l10n.lookLeave),
         ),
       ],
     );

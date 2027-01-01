@@ -106,6 +106,14 @@ void main() {
     expect(find.byKey(const ValueKey('look-nothing-kept')), findsNothing);
   });
 
+  testWidgets('who hears the screen of a telephone leaves by a button with a name', (tester) async {
+    await pump(tester, sampleVisit(), width: 390, scale: 1, language: 'en');
+    expect(
+      tester.getSemantics(find.byKey(LookControls.leaveKey)),
+      isSemantics(label: 'Leave the example', isButton: true, hasTapAction: true),
+    );
+  });
+
   for (final language in ['en', 'de', 'fr', 'es', 'it']) {
     testWidgets('a telephone holds the line in $language, with large letters too', (tester) async {
       for (final (width, scale) in [(320.0, 2.0), (390.0, 1.0)]) {
