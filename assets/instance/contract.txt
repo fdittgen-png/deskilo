@@ -6447,6 +6447,7 @@ routine public.counter_goods_parts(p_workspace_id uuid, p_item_id uuid, p_varian
 routine public.counter_goods_plan(p_workspace_id uuid, p_receipt_id uuid, p_till_id uuid, p_lines jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:d06709a399da
 routine public.counter_goods_return_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7335a5dfbba8
 routine public.counter_goods_short_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3e9be18463d4
+routine public.counter_goods_taken_back_v1(p_workspace_id uuid, p_correction_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:afff877ac135
 routine public.counter_hanging_receipts_v1(p_workspace_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:fc0a13883ffa
 routine public.counter_invoice_given_back(p_workspace_id uuid, p_invoice_id uuid) -> bigint | function | definer | stable | exec:service_role | body:d035e8159570
 routine public.counter_invoice_part_confirm(p_event_id uuid, p_member_id uuid) -> void | function | definer | volatile | exec:service_role | body:99ac3b609757
