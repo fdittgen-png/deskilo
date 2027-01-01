@@ -8137,7 +8137,7 @@ routine public.payment_invoice_capacity_v1(p_workspace_id uuid, p_payment_ledger
 routine public.payment_late_note_v1(p_provider text, p_number text, p_kind text, p_intent uuid, p_workspace uuid) -> boolean | function | definer | volatile | exec:service_role | body:521ff9205ec5
 routine public.payment_left_cents(p_ledger_id uuid) -> bigint | function | invoker | stable | exec:service_role | body:a6ff7b8b207b
 routine public.payment_messages_unread_list_v1() -> TABLE(workspace_id uuid, provider text) | function | definer | volatile | exec:service_role | body:b5aecfb38867
-routine public.payment_messages_unread_v1(p_workspace_id uuid, p_provider text, p_unread boolean) -> boolean | function | definer | volatile | exec:service_role | body:7e1fe75f2bea
+routine public.payment_messages_unread_v1(p_workspace_id uuid, p_provider text, p_unread boolean) -> boolean | function | definer | volatile | exec:service_role | body:4af3f4ec1586
 routine public.payment_method_ids() -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:16d70e114520
 routine public.payment_open_lifetime(p_provider text) -> interval | function | invoker | immutable | exec:service_role | body:2aa434e6b827
 routine public.payment_open_lifetime_mollie() -> interval | function | invoker | immutable | exec:service_role | body:30d4790a530b
