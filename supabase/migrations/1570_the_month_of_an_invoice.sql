@@ -10,6 +10,8 @@
 --     credit note of one: there is nothing left to take off. A settlement does not count, for the invoices it carries do.
 --   * The figures asked for "period between", and a standalone invoice has no period: neither it nor any credit note was in one of them.
 --     The finance summary, the sales, the customers, the costs, the projects and the status of the workspace ask these two now.
+--   * The finance summary and the status still answer with the two parts, what was invoiced and what was credited; a page takes the
+--     one off the other. The page over the houses of an organisation has one amount for each house, so it is taken off here.
 --   * Nothing is written into the period of an invoice: an issued invoice does not change. Who asks whether a month was already invoiced
 --     for a member still asks the billing month alone.
 
@@ -201,6 +203,16 @@ begin
   v_def := pg_temp.anchor_replace(v_def, $a$coalesce((select sum(total_cents) from public.invoices i where i.member_id = m.id and i.voided_at is null and i.kind <> 'settlement' and i.period between p_from and p_to), 0),$a$,
     $a$coalesce(v_of_member -> m.id::text, '0'::jsonb),$a$);
   if v_def is null then raise exception 'workspace_status: an anchor is not there once' using errcode = 'DKN02'; end if;
+  execute v_def;
+end $do$;
+
+do $do$
+declare
+  v_def text := pg_get_functiondef('public.organisation_overview_v1(uuid, text, text)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $a$'minor', to_jsonb((v_fin->>'invoiced_minor')::bigint),$a$,
+    $a$'minor', to_jsonb((v_fin->>'invoiced_minor')::bigint - (v_fin->>'credit_notes_minor')::bigint),$a$);
+  if v_def is null then raise exception 'organisation_overview_v1: an anchor is not there once' using errcode = 'DKN02'; end if;
   execute v_def;
 end $do$;
 
