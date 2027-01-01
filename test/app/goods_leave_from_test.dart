@@ -2,6 +2,8 @@
 //
 // The delivery sheet names the one place the business sells from, as the server reads its setting; two places with the code,
 // or none, are never guessed.
+import 'dart:async';
+
 import 'package:deskilo/app/goods_leave_from.dart';
 import 'package:deskilo/core/settings/settings.dart' show SettingsSet;
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
@@ -103,5 +105,28 @@ void main() {
     expect(await _leaveFrom('', const [_shop]), 'Site B › Shop', reason: 'without a word it is MAIN, as the server reads it');
     expect(await _leaveFrom('MAIN', const [_shop, _store]), isNull);
     expect(await _leaveFrom('BACK', const [_shop, _store]), isNull);
+  });
+
+  test('the place is being read until the business, its settings and its places have answered, or one was refused', () async {
+    Future<(bool, bool)> reading(Future<List<SettingPlace>> Function() places) async {
+      final container = ProviderContainer(
+        retry: (_, _) => null,
+        overrides: [
+          goodsPlaceReadingApp,
+          currentWorkspaceProvider.overrideWith((ref) async => _ws),
+          settingPlacesProvider.overrideWith((ref, _) => places()),
+          currentSettingsProvider.overrideWith((ref) async => SettingsSet(const {}, {settingKeyInvoiceSalePlace: 'MAIN'})),
+        ],
+      );
+      addTearDown(container.dispose);
+      container.listen(goodsPlaceReadingProvider, (_, _) {});
+      final first = container.read(goodsPlaceReadingProvider);
+      await pumpEventQueue();
+      return (first, container.read(goodsPlaceReadingProvider));
+    }
+
+    expect(await reading(() async => const [_shop]), (true, false));
+    expect(await reading(() => Completer<List<SettingPlace>>().future), (true, true));
+    expect(await reading(() async => throw StateError('no answer')), (true, false));
   });
 }

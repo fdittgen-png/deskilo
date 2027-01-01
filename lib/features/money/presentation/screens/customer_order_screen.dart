@@ -250,15 +250,16 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
   List<RecordPageAction> _actions(String workspaceId, CustomerOrder order, {required bool rests}) {
     final l10n = context.l10n;
     final deliveriesOn = MoneyViewData.gates(ref).goodsDeliveryOn;
+    final atOnce = orderAtOnce(ref, order, deliveriesOn: deliveriesOn);
     RecordPageAction act(SalesStep step, String key, VoidCallback onPressed) => RecordPageAction(
       key: ValueKey(key),
       label: orderStepLabel(l10n, order, step, deliveriesOn: deliveriesOn),
       beside: true,
-      onPressed: rests && step.writes ? null : onPressed,
+      // nothing is pressed while a button may still come or go beside it
+      onPressed: (rests || atOnce.reading) && step.writes ? null : onPressed,
     );
-    final offer = orderAtOnce(ref, order, deliveriesOn: deliveriesOn);
     return [
-      for (final step in orderSteps(order, deliveriesOn: deliveriesOn, allAtOnce: offer != null).reversed)
+      for (final step in orderSteps(order, deliveriesOn: deliveriesOn, allAtOnce: atOnce.takesPlace).reversed)
         // an order from another server is confirmed back to that server, on its own card
         if (step != SalesStep.confirm || !remoteSaleOpen(ref, workspaceId, order.id)) switch (step) {
           SalesStep.edit => act(step, 'order-edit', () => context.go(Routes.moneyOrderEdit(order.id))),
@@ -266,7 +267,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
           SalesStep.allAtOnce => act(
             step,
             'order-all-at-once',
-            () => unawaited(_allAtOnce(workspaceId, order, offer!)),
+            () => unawaited(_allAtOnce(workspaceId, order, atOnce.offer!)),
           ),
           SalesStep.deliver => act(step, 'order-deliver', () => unawaited(showOrderDeliverySheet(context, workspaceId: workspaceId, order: order))),
           SalesStep.openInvoice => act(
