@@ -951,6 +951,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindOther => 'Other entry';
 
   @override
+  String get acctKindOwnMoneyIn => 'Own money put in';
+
+  @override
+  String get acctKindOwnMoneyOut => 'Own money taken out';
+
+  @override
   String get acctKindReceipt => 'Payment received';
 
   @override
@@ -4743,6 +4749,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankOutUndoPayment => 'Undo a payment';
 
   @override
+  String bankOwnMoneyAccount(String account) {
+    return 'In the books it goes to the account $account.';
+  }
+
+  @override
+  String get bankOwnMoneyBody =>
+      'Money the owner or a partner puts into the business or takes out of it is no income and no cost. It counts in no result and in no VAT return.';
+
+  @override
+  String get bankOwnMoneyNoAccount =>
+      'No account is chosen for it in the books yet. You can book it now; a file for the accountant that holds it waits until somebody chooses one.';
+
+  @override
+  String get bankOwnMoneyWasPrivate =>
+      'This movement was set aside as private: the books do not hold it. Booked here, they do. No other movement changes.';
+
+  @override
   String get bankPageBack => 'Back to the statements';
 
   @override
@@ -5741,7 +5764,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biBankInflowsDefinition =>
-      'What entered the account: every line of the imported statements booked in the period, duplicates left out.';
+      'What entered the account: every line of the imported statements booked in the period, duplicates and the owner\'s own money left out.';
 
   @override
   String get biBankInflowsTitle => 'Into the bank';
@@ -5751,10 +5774,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biBankOutflowsDefinition =>
-      'What left the account: every line of the imported statements booked in the period, duplicates left out.';
+      'What left the account: every line of the imported statements booked in the period, duplicates and the owner\'s own money left out.';
 
   @override
   String get biBankOutflowsTitle => 'Out of the bank';
+
+  @override
+  String biBankOwnMoneyApart(String amount) {
+    return '$amount of the owner\'s own money, not counted here.';
+  }
 
   @override
   String biBankOwnTransferApart(String amount) {
@@ -10116,6 +10144,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookQualifierOther => 'other ways of paying';
 
   @override
+  String get bookQualifierOwnMoneyIn => 'put in';
+
+  @override
+  String get bookQualifierOwnMoneyOut => 'taken out';
+
+  @override
   String get bookQualifierRefusedSale => 'cash of a refused sale';
 
   @override
@@ -10211,6 +10245,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookRoleOtherIncome => 'Other income';
+
+  @override
+  String get bookRoleOwnMoney => 'Own money of the owner';
 
   @override
   String get bookRolePrepayments => 'Prepaid expenses';
@@ -28733,6 +28770,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpTopicLegalIdentity => 'Legal identity';
+
+  @override
+  String get helpTopicOwnMoney => 'Own money put in or taken out';
 
   @override
   String get helpTopicReadiness => 'readiness gate';

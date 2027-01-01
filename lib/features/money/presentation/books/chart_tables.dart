@@ -178,6 +178,7 @@ class ChartEntries extends ConsumerWidget {
     required this.accounts,
     required this.mappings,
     required this.today,
+    required this.start,
     required this.suggested,
   });
 
@@ -185,7 +186,13 @@ class ChartEntries extends ConsumerWidget {
   final List<BookAccount> accounts;
   final List<BookMapping> mappings;
   final DateTime today;
+
+  /// The first day of the books.
+  final DateTime start;
   final List<SuggestedAccount> suggested;
+
+  /// The ways own money goes: the books write each line with its own, so each can have an account.
+  static const _ownMoneyWays = ['in', 'out'];
 
   /// Every role, each followed by the rate groups the site maps or the suggested chart proposes.
   List<BookKind> _kinds() => [
@@ -193,6 +200,7 @@ class ChartEntries extends ConsumerWidget {
       // a cash reason has its account as one reason, never as all of them
       if (role != BookRole.cashReason) (role: role, qualifier: null),
       for (final q in {
+        if (role == BookRole.ownMoney) ..._ownMoneyWays,
         for (final m in mappings)
           if (m.issuerSiteId == siteId && m.role == role && m.qualifier != null) m.qualifier!,
         for (final s in suggested)
@@ -221,7 +229,7 @@ class ChartEntries extends ConsumerWidget {
 
   void _change(BuildContext context, BookKind k) {
     if (!_readable(k)) return;
-    unawaited(BookMappingTask(issuerSiteId: siteId, kind: k, accounts: accounts, mappings: mappings, today: today).open(context));
+    unawaited(BookMappingTask(issuerSiteId: siteId, kind: k, accounts: accounts, mappings: mappings, today: today, start: start).open(context));
   }
 
   /// The name of the kind [k], with the mark of one the books need.

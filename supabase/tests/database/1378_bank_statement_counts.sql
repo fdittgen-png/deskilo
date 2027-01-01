@@ -7,7 +7,7 @@
 -- A step says where its movement stands, what is left of it and how many movements are to do in all. A way that only one of
 -- the two knows turns the first step of that way red, with both answers beside it.
 begin;
-select plan(63);
+select plan(69);
 
 create temp table kept (k text primary key, v uuid not null);
 grant select on kept to authenticated;
@@ -115,7 +115,7 @@ create function pg_temp.todo() returns text language sql as $t$
     from asked a full join listed l on l.id = a.id
 $t$;
 -- The bank figures as they were worked out before they were read from sums: kpi_bank_movements of 1377 word for word, which
--- asks bank_line_status and bank_line_left_cents for every movement.
+-- asks bank_line_status and bank_line_left_cents for every movement, and bank_line_entries_of for the own money it carries.
 create function pg_temp.figures_one_by_one(p_workspace_id uuid, p_from text, p_to text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -165,16 +165,19 @@ begin
            public.bank_line_status(l) as status,
            exists (select 1 from public.bank_line_closures c
                     where c.id = l.closure_id and c.ending = 'set_aside' and c.kind = 'own_transfer') as own_transfer,
-           least(public.bank_line_left_cents(l), abs(l.amount_cents)) as left_cents
+           least(public.bank_line_left_cents(l), abs(l.amount_cents)) as left_cents,
+           least((select coalesce(sum(e.amount_cents), 0)::bigint from public.bank_line_entries_of(l.id) e where e.direction = 'own'), abs(l.amount_cents)) as own_money
       from public.bank_statement_lines l
      where l.workspace_id = p_workspace_id and l.booking_date between v_start and v_cut
   ), per_month as (
     select x.account, x.currency, x.month,
-           coalesce(sum(x.amount) filter (where x.amount > 0), 0) as in_c,
-           coalesce(-sum(x.amount) filter (where x.amount < 0), 0) as out_c,
+           coalesce(sum(x.amount - x.own_money) filter (where x.amount > 0), 0) as in_c,
+           coalesce(-sum(x.amount + x.own_money) filter (where x.amount < 0), 0) as out_c,
+           coalesce(sum(x.own_money) filter (where x.amount > 0), 0) as om_in,
+           coalesce(sum(x.own_money) filter (where x.amount < 0), 0) as om_out,
            coalesce(sum(x.left_cents) filter (where x.amount > 0 and x.status in ('open', 'review', 'recorded', 'pending')), 0) as un_in,
            coalesce(sum(x.left_cents) filter (where x.amount < 0 and x.status in ('open', 'review')), 0) as un_out,
-           coalesce(sum(x.amount - x.left_cents) filter (where x.amount > 0 and x.status = 'recorded'), 0) as rec_in,
+           coalesce(sum(x.amount - x.left_cents - x.own_money) filter (where x.amount > 0 and x.status = 'recorded'), 0) as rec_in,
            coalesce(sum(x.amount) filter (where x.amount > 0 and x.status = 'set_aside'), 0) as sa_in,
            coalesce(-sum(x.amount) filter (where x.amount < 0 and x.status = 'set_aside'), 0) as sa_out,
            coalesce(sum(x.amount) filter (where x.amount > 0 and x.status = 'set_aside' and x.own_transfer), 0) as own_in,
@@ -186,7 +189,7 @@ begin
   ), per_account as (
     select m.account, m.currency, sum(m.in_c) as in_c, sum(m.out_c) as out_c, sum(m.un_in) as un_in,
            sum(m.un_out) as un_out, sum(m.rec_in) as rec_in, sum(m.sa_in) as sa_in, sum(m.sa_out) as sa_out,
-           sum(m.own_in) as own_in, sum(m.own_out) as own_out,
+           sum(m.own_in) as own_in, sum(m.own_out) as own_out, sum(m.om_in) as om_in, sum(m.om_out) as om_out,
            sum(m.n) as n
       from per_month m
      group by 1, 2
@@ -196,7 +199,7 @@ begin
            coalesce(a.in_c, 0) as in_c, coalesce(a.out_c, 0) as out_c, coalesce(a.un_in, 0) as un_in,
            coalesce(a.un_out, 0) as un_out, coalesce(a.rec_in, 0) as rec_in, coalesce(a.sa_in, 0) as sa_in,
            coalesce(a.sa_out, 0) as sa_out, coalesce(a.n, 0) as n,
-           coalesce(a.own_in, 0) as own_in, coalesce(a.own_out, 0) as own_out
+           coalesce(a.own_in, 0) as own_in, coalesce(a.own_out, 0) as own_out, coalesce(a.om_in, 0) as om_in, coalesce(a.om_out, 0) as om_out
       from covered c
       full join per_account a on a.account = c.account and a.currency = c.currency
      -- an account none of whose statements reaches into the months is not part of the answer
@@ -210,6 +213,7 @@ begin
            'recorded_in_minor', a.rec_in::text,
            'set_aside_in_minor', a.sa_in::text, 'set_aside_out_minor', a.sa_out::text,
            'own_transfer_in_minor', a.own_in::text, 'own_transfer_out_minor', a.own_out::text,
+           'own_money_in_minor', a.om_in::text, 'own_money_out_minor', a.om_out::text,
            'lines', a.n) order by a.account, a.currency), '[]'::jsonb),
          coalesce(bool_or(not a.covers), false),
          (select coalesce(jsonb_agg(jsonb_build_object(
@@ -347,6 +351,11 @@ select is(pg_temp.step('fee', 'select public.unallocate_bank_line_v1({fee}, {A6}
 select is(pg_temp.step('fee', 'select public.unallocate_bank_line_v1({fee}, {A3}, ''wrong'', {new})'), 'open 10000, 19', 'the other too, the fee stands');
 select is(pg_temp.step('fee', 'select public.unbook_bank_line_v1({fee}, ''wrong'', {new})'), 'open 9700, 19', 'and the fee too');
 
+select is(pg_temp.step('interest', 'select public.book_bank_line_v1({interest}, null, null, '''', {new}, null, true)'), 'matched 0, 18', 'booked as own money put in');
+select is(pg_temp.step('interest', 'select public.unbook_bank_line_v1({interest}, ''wrong'', {new})'), 'open 1240, 19', 'undone');
+select is(pg_temp.step('several', 'select public.unallocate_bank_line_v1({several}, {B3}, ''wrong'', {new})'), 'recorded 2500, 20', 'a customer paid the most of a movement');
+select is(pg_temp.step('several', 'select public.book_bank_line_v1({several}, null, null, '''', {new}, null, true)'), 'matched 0, 19', 'and the rest is own money');
+
 -- ── a match that waits for its validation ──
 insert into public.validation_policies (workspace_id, event_type) values (pg_temp.v('ws'), 'invoice_payment');
 select is(pg_temp.give('waits', 'A4:3000,B4:2000'), 'pending 0, 18', 'both parts wait: nothing is to do here');
@@ -370,6 +379,8 @@ select is(pg_temp.step('note', 'select public.reconcile_bank_line_refund_v1({not
 select is(pg_temp.step('note', 'select public.unreconcile_bank_line_refund_v1({note}, ''wrong'', {new})'), 'open 6000, 19', 'undone');
 select is(pg_temp.step('cost', 'select public.book_bank_line_v1({cost}, {cat}, null, '''', {new})'), 'reconciled 0, 18', 'booked as a cost');
 select is(pg_temp.step('cost', 'select public.unbook_bank_line_v1({cost}, ''wrong'', {new})'), 'open 1890, 19', 'the cost is undone');
+select is(pg_temp.step('cost', 'select public.book_bank_line_v1({cost}, null, null, '''', {new}, null, true)'), 'reconciled 0, 18', 'booked as own money taken out');
+select is(pg_temp.step('cost', 'select public.unbook_bank_line_v1({cost}, ''wrong'', {new})'), 'open 1890, 19', 'undone');
 
 -- ── closed without a payment ──
 select is(pg_temp.step('aside', 'select public.set_aside_bank_line_v1({aside}, ''to_clarify'', ''ask the bank'', {new})'), 'open 700, 19', 'to clarify stays to do');
@@ -402,7 +413,7 @@ select is(pg_temp.step('aside', 'select public.set_aside_bank_line_v1({aside}, '
 select is(pg_temp.step('chf_own', 'select public.reopen_bank_line_v1({chf_own}, ''wrong'', {new})'), 'open 1200, 20', 'the one in francs is reopened');
 select is((select string_agg(concat_ws(' ', x ->> 'currency', x ->> 'accounts', x ->> 'in_minor', x ->> 'out_minor'), ', ' order by x ->> 'currency')
              from jsonb_array_elements(public.kpi_bank_movements(pg_temp.v('ws'), '2026-08', '2026-10') -> 'currencies') x),
-  'CHF 1 3000 1700, EUR 2 67240 31290', 'each currency has its own sum, and the figures compared above are not empty');
+  'CHF 1 3000 1700, EUR 2 64740 31290', 'each currency has its own sum, without the 25.00 of own money, and the figures compared above are not empty');
 
 -- ── who may ask ──
 select ok(not has_function_privilege(r, 'public.bank_statement_counts(uuid)', 'execute'), r || ' cannot ask for the counts of any business') from unnest(array['anon', 'authenticated']) r;

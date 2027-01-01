@@ -126,5 +126,31 @@
         "type": "String"
       }
     }
+  },
+  "bankOwnMoneyBody": "Money the owner or a partner puts into the business or takes out of it is no income and no cost. It counts in no result and in no VAT return.",
+  "@bankOwnMoneyBody": {
+    "description": "Bank page, on the page that books a movement as the owner's own money: what that means for the figures."
+  },
+  "bankOwnMoneyAccount": "In the books it goes to the account {account}.",
+  "@bankOwnMoneyAccount": {
+    "description": "Bank page: the account of the books the owner's own money goes to, number and name.",
+    "placeholders": {
+      "account": {
+        "type": "String",
+        "example": "108000 Compte de l'exploitant"
+      }
+    }
+  },
+  "bankOwnMoneyNoAccount": "No account is chosen for it in the books yet. You can book it now; a file for the accountant that holds it waits until somebody chooses one.",
+  "@bankOwnMoneyNoAccount": {
+    "description": "Bank page: nobody chose the account of the owner's own money yet; nothing is posted to a guessed one."
+  },
+  "bankOwnMoneyWasPrivate": "This movement was set aside as private: the books do not hold it. Booked here, they do. No other movement changes.",
+  "@bankOwnMoneyWasPrivate": {
+    "description": "Bank page: a movement set aside as Private earlier may be booked as own money, that one alone."
+  },
+  "helpTopicOwnMoney": "Own money put in or taken out",
+  "@helpTopicOwnMoney": {
+    "description": "Help topic: the page that books a movement of the bank as money the owner put into the business or took out of it."
   }
 }

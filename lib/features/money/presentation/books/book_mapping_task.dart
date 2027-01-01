@@ -35,10 +35,15 @@ class BookMappingTask extends ConsumerStatefulWidget {
     required this.accounts,
     required this.mappings,
     required this.today,
+    required this.start,
   });
 
   /// The business's day: what a change holds from unless the person picks another.
   final DateTime today;
+
+  /// The first day of the books: what the first account of an entry kind holds from, because what it is asked for is as a
+  /// rule older than today.
+  final DateTime start;
   final String issuerSiteId;
   final BookKind kind;
   final List<BookAccount> accounts;
@@ -61,7 +66,15 @@ class _BookMappingTaskState extends ConsumerState<BookMappingTask> {
   late BookAccount? _account = _fitting
       .where((a) => a.id == bookMappingInForce(widget.mappings, widget.issuerSiteId, widget.kind, _today)?.accountId)
       .firstOrNull;
-  late DateTime? _from = _today;
+  late DateTime? _from = _isFirst ? widget.start : _today;
+
+  /// Whether nothing of this kind could go to an account so far: no version of it, nor of its role as a whole.
+  bool get _isFirst => !widget.mappings.any(
+    (m) =>
+        m.issuerSiteId == widget.issuerSiteId &&
+        m.role == widget.kind.role &&
+        (m.qualifier == null || m.qualifier == widget.kind.qualifier),
+  );
 
   String _accountText(String accountId) =>
       widget.accounts.where((a) => a.id == accountId).map((a) => '${a.code} · ${a.name}').firstOrNull ?? '';

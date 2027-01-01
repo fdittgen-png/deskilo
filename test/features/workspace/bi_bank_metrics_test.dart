@@ -232,19 +232,20 @@ void main() {
       currency: 'EUR',
       periods: [(from: DateTime.utc(2026, 3), to: DateTime.utc(2026, 3, 31))],
       lines: [
-        (booking: march, amount: 50000, left: 0, status: 'matched', ownTransfer: false),
-        (booking: march, amount: 12000, left: 12000, status: 'open', ownTransfer: false),
-        (booking: march, amount: -8000, left: 0, status: 'reconciled', ownTransfer: false),
-        (booking: march, amount: -1200, left: 1200, status: 'open', ownTransfer: false),
-        (booking: march, amount: -8000, left: 8000, status: 'duplicate', ownTransfer: false),
-        (booking: march, amount: 4000, left: 0, status: 'recorded', ownTransfer: false),
-        (booking: march, amount: -500, left: 500, status: 'set_aside', ownTransfer: false),
+        (booking: march, amount: 50000, left: 0, status: 'matched', ownTransfer: false, ownMoney: 0),
+        (booking: march, amount: 12000, left: 12000, status: 'open', ownTransfer: false, ownMoney: 0),
+        (booking: march, amount: -8000, left: 0, status: 'reconciled', ownTransfer: false, ownMoney: 0),
+        (booking: march, amount: -1200, left: 1200, status: 'open', ownTransfer: false, ownMoney: 0),
+        (booking: march, amount: -8000, left: 8000, status: 'duplicate', ownTransfer: false, ownMoney: 0),
+        (booking: march, amount: 4000, left: 0, status: 'recorded', ownTransfer: false, ownMoney: 0),
+        (booking: march, amount: -500, left: 500, status: 'set_aside', ownTransfer: false, ownMoney: 0),
         (
           booking: DateTime.utc(2026, 4, 2),
           amount: 3000,
           left: 3000,
           status: 'review',
           ownTransfer: false,
+          ownMoney: 0,
         ),
       ],
       start: DateTime.utc(2026, 3),
@@ -256,5 +257,47 @@ void main() {
     );
     expect((a.recordedInMinor, a.setAsideOutMinor, a.lines), (4000, 500, 6));
     expect(a.coversPeriod, isTrue);
+  });
+
+  test('the owner\'s own money is in no figure and is named beside it, as the server and the Demo read it', () {
+    final day = DateTime.utc(2026, 3, 15);
+    final a = bankAccountOf(
+      account: 'FR7630006000011234567890189',
+      currency: 'EUR',
+      periods: [(from: DateTime.utc(2026, 3), to: DateTime.utc(2026, 3, 31))],
+      lines: [
+        (booking: day, amount: 500000, left: 0, status: 'matched', ownTransfer: false, ownMoney: 500000),
+        (booking: day, amount: -80000, left: 0, status: 'reconciled', ownTransfer: false, ownMoney: 80000),
+        // one customer paid 20.00 of these 100.00, the owner put in the rest
+        (booking: day, amount: 10000, left: 0, status: 'recorded', ownTransfer: false, ownMoney: 8000),
+        (booking: day, amount: 62000, left: 0, status: 'matched', ownTransfer: false, ownMoney: 0),
+      ],
+      start: DateTime.utc(2026, 3),
+      end: DateTime.utc(2026, 3, 31),
+    );
+    expect((a.inMinor, a.outMinor, a.ownMoneyInMinor, a.ownMoneyOutMinor), (64000, 0, 508000, 80000));
+    expect((a.recordedInMinor, a.unexplainedMinor, a.lines), (2000, 0, 4));
+
+    final served = bankMovementsFromJson(
+      _row([
+        {..._account(), 'own_money_in_minor': '500000', 'own_money_out_minor': '80000'},
+      ]),
+    ).accounts.single;
+    expect((served.inMinor, served.ownMoneyInMinor, served.ownMoneyOutMinor), (62000, 500000, 80000));
+    final older = bankMovementsFromJson(_row([_account()])).accounts.single;
+    expect((older.ownMoneyInMinor, older.ownMoneyOutMinor), (0, 0));
+  });
+
+  test('a card says its own money apart, in on what came in and out on what went out', () async {
+    final l10n = await AppLocalizations.delegate.load(const Locale('en'));
+    final k = bankMovementsFromJson(
+      _row([
+        {..._account(), 'own_money_in_minor': '500000', 'own_money_out_minor': '80000'},
+      ]),
+    );
+    List<String> said(String id) => biModuleViews[id]!.counted(bankMeasure(k, id), l10n, 'en');
+    expect(said(bankInflowsKpiId), contains("€5,000.00 of the owner's own money, not counted here."));
+    expect(said(bankOutflowsKpiId), contains("€800.00 of the owner's own money, not counted here."));
+    expect(said(bankUnallocatedKpiId).join(), isNot(contains('own money')));
   });
 }

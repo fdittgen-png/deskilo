@@ -44,21 +44,32 @@ begin
                                    and s.currency = c.currency
                                    and d.day::date between s.period_from and s.period_to)) as covers
       from cover c
+  ), owned as materialized (
+    -- the own money that stands on a movement
+    select e.line_id, sum(e.amount_cents)::bigint as cents
+      from public.bank_line_entries e
+     where e.workspace_id = p_workspace_id and e.direction = 'own' and e.undoes_entry_id is null
+       and not exists (select 1 from public.bank_line_entries u where u.undoes_entry_id = e.id)
+     group by e.line_id
   ), lines as (
     select l.account, l.currency, to_char(l.booking_date, 'YYYY-MM') as month, l.amount_cents::bigint as amount,
            x.status,
            exists (select 1 from public.bank_line_closures c
                     where c.id = l.closure_id and c.ending = 'set_aside' and c.kind = 'own_transfer') as own_transfer,
-           least(x.left_cents, abs(l.amount_cents)) as left_cents
+           least(x.left_cents, abs(l.amount_cents)) as left_cents,
+           least(coalesce(o.cents, 0), abs(l.amount_cents)) as own_cents
       from public.bank_lines_standing(p_workspace_id, v_start, v_cut) x
       join public.bank_statement_lines l on l.id = x.line_id
+      left join owned o on o.line_id = l.id
   ), per_month as (
     select x.account, x.currency, x.month,
-           coalesce(sum(x.amount) filter (where x.amount > 0), 0) as in_c,
-           coalesce(-sum(x.amount) filter (where x.amount < 0), 0) as out_c,
+           coalesce(sum(x.amount - x.own_cents) filter (where x.amount > 0), 0) as in_c,
+           coalesce(-sum(x.amount + x.own_cents) filter (where x.amount < 0), 0) as out_c,
+           coalesce(sum(x.own_cents) filter (where x.amount > 0), 0) as om_in,
+           coalesce(sum(x.own_cents) filter (where x.amount < 0), 0) as om_out,
            coalesce(sum(x.left_cents) filter (where x.amount > 0 and x.status in ('open', 'review', 'recorded', 'pending')), 0) as un_in,
            coalesce(sum(x.left_cents) filter (where x.amount < 0 and x.status in ('open', 'review')), 0) as un_out,
-           coalesce(sum(x.amount - x.left_cents) filter (where x.amount > 0 and x.status = 'recorded'), 0) as rec_in,
+           coalesce(sum(x.amount - x.left_cents - x.own_cents) filter (where x.amount > 0 and x.status = 'recorded'), 0) as rec_in,
            coalesce(sum(x.amount) filter (where x.amount > 0 and x.status = 'set_aside'), 0) as sa_in,
            coalesce(-sum(x.amount) filter (where x.amount < 0 and x.status = 'set_aside'), 0) as sa_out,
            coalesce(sum(x.amount) filter (where x.amount > 0 and x.status = 'set_aside' and x.own_transfer), 0) as own_in,
@@ -70,7 +81,7 @@ begin
   ), per_account as (
     select m.account, m.currency, sum(m.in_c) as in_c, sum(m.out_c) as out_c, sum(m.un_in) as un_in,
            sum(m.un_out) as un_out, sum(m.rec_in) as rec_in, sum(m.sa_in) as sa_in, sum(m.sa_out) as sa_out,
-           sum(m.own_in) as own_in, sum(m.own_out) as own_out,
+           sum(m.own_in) as own_in, sum(m.own_out) as own_out, sum(m.om_in) as om_in, sum(m.om_out) as om_out,
            sum(m.n) as n
       from per_month m
      group by 1, 2
@@ -80,7 +91,8 @@ begin
            coalesce(a.in_c, 0) as in_c, coalesce(a.out_c, 0) as out_c, coalesce(a.un_in, 0) as un_in,
            coalesce(a.un_out, 0) as un_out, coalesce(a.rec_in, 0) as rec_in, coalesce(a.sa_in, 0) as sa_in,
            coalesce(a.sa_out, 0) as sa_out, coalesce(a.n, 0) as n,
-           coalesce(a.own_in, 0) as own_in, coalesce(a.own_out, 0) as own_out
+           coalesce(a.own_in, 0) as own_in, coalesce(a.own_out, 0) as own_out,
+           coalesce(a.om_in, 0) as om_in, coalesce(a.om_out, 0) as om_out
       from covered c
       full join per_account a on a.account = c.account and a.currency = c.currency
      -- an account none of whose statements reaches into the months is not part of the answer
@@ -94,6 +106,7 @@ begin
            'recorded_in_minor', a.rec_in::text,
            'set_aside_in_minor', a.sa_in::text, 'set_aside_out_minor', a.sa_out::text,
            'own_transfer_in_minor', a.own_in::text, 'own_transfer_out_minor', a.own_out::text,
+           'own_money_in_minor', a.om_in::text, 'own_money_out_minor', a.om_out::text,
            'lines', a.n) order by a.account, a.currency), '[]'::jsonb),
          coalesce(bool_or(not a.covers), false),
          (select coalesce(jsonb_agg(jsonb_build_object(

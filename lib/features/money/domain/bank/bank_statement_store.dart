@@ -174,6 +174,15 @@ abstract interface class BankStatementRepository {
     int? feeCents,
   });
 
+  /// Books what is left of a movement as the owner's own money: put in with
+  /// money in, taken out with money out, no income and no cost. A movement set
+  /// aside as private may become that too. The same [requestId] again changes
+  /// nothing.
+  Future<BankLineStatus?> bookOwnMoney(String lineId, {required String note, required String requestId});
+
+  /// The account the books keep the owner's own money of the movement on.
+  Future<BankOwnAccount> fetchOwnMoneyAccount(String lineId);
+
   /// Takes the entry [entryId] (null: the only one) back for [reason]. The same
   /// [requestId] again changes nothing.
   Future<BankLineStatus?> unbookLine(
