@@ -31,5 +31,21 @@
   "supplierCreditNoteStateApplied": "Angewendet",
   "supplierCreditNoteStateWaiting": "Noch nicht angewendet",
   "supplierCreditNoteStateWithdrawn": "Zurückgezogen",
-  "supplierCreditNoteOpenDraft": "Entwurf der Gutschrift öffnen"
+  "supplierCreditNoteOpenDraft": "Entwurf der Gutschrift öffnen",
+  "supplierCreditNoteFor": "Wofür ist die Gutschrift?",
+  "supplierCreditNoteForGoods": "Ware, die zurückgeht",
+  "supplierCreditNoteForPrice": "Den Preis",
+  "supplierCreditNotePriceAmount": "Betrag ohne MwSt.",
+  "supplierCreditNotePriceHint": "Es geht keine Ware zurück",
+  "supplierCreditNoteStockLess": "Die Ware am Lager ist {amount} weniger wert.",
+  "supplierCreditNoteSoldLess": "Die seither verkaufte oder verbrauchte Ware hat {amount} weniger gekostet.",
+  "supplierCreditNoteStockAtOrder": "Der Wert des Lagers bleibt: Die Ware ist mit dem Preis der Bestellung gezählt.",
+  "supplierCreditNoteStockSame": "Der Wert des Lagers ändert sich nicht.",
+  "supplierCreditNoteTakeBack": "Gutschrift zurücknehmen",
+  "supplierCreditNoteTakeBackNote": "Rechnung, Lager und Buchhaltung stehen danach wieder wie vor der Gutschrift.",
+  "supplierCreditNoteTakeBackReason": "Warum wird sie zurückgenommen?",
+  "supplierCreditNoteTakeBackRefused": "Die Gutschrift wurde nicht zurückgenommen. Nichts wurde geändert.",
+  "supplierCreditNoteTakenBack": "Gutschrift zurückgenommen",
+  "refusalSupplierCreditNoteUsed": "Ein Teil dieser Gutschrift hat bereits eine andere Rechnung beglichen, oder der Lieferant hat ihn zurückgezahlt. Machen Sie das zuerst rückgängig. Nichts wurde geändert.",
+  "refusalSupplierCreditNoteClosedPeriod": "Diese Gutschrift liegt in einem abgeschlossenen Buchungszeitraum und bleibt deshalb bestehen. Nur der Inhaber kann den Zeitraum wieder öffnen."
 }

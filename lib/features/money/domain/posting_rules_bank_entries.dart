@@ -1,13 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The postings of what was booked from a movement of the bank without a bill
-// or an invoice: a cost, the fee the bank kept, an income.
+// or an invoice: a cost, the fee the bank kept, an income, own money.
 //
 //   * cost and fee: Dr the cost and its deductible tax / Cr bank. The charges
 //     of the bank go to `fees:bank` where the book maps it, every other cost
 //     and an unmapped book to `expenses`.
 //   * income: Dr bank / Cr `other_income` where the book maps it, else
 //     `revenue`.
+//   * the owner's own money: Dr bank / Cr `own_money` where it came in, the
+//     reverse where it went out; with the qualifier `in` or `out` where the
+//     book has an account for each. It is no result, and no other account
+//     stands in for one nobody chose.
 //   * an entry that takes another one back books the reverse on its day.
 //
 // The server engine (`compute_postings`) is held to this unit: pgTAP
@@ -17,11 +21,13 @@ import 'posting_rules.dart';
 
 /// One entry of a movement of the bank, as the books read it. [undoesId] names
 /// the entry this one takes back; [isBankCharge] says that its category is the
-/// built-in one of the bank's charges.
+/// built-in one of the bank's charges; [ownMoneyIn] says of the owner's own
+/// money whether the movement brought it in, null for a cost or an income.
 typedef BankEntryToPost = ({
   String id,
   String? undoesId,
   bool isIncome,
+  bool? ownMoneyIn,
   bool isBankCharge,
   DateTime day,
   int amountCents,
@@ -62,16 +68,26 @@ Posting _entry(BankEntryToPost e, PostingBook book, String Function(num percent)
   final costRole = e.isBankCharge
       ? book.goodsRole(BookRole.fees, BookRole.expenses, e.day, qualifier: 'bank')
       : BookRole.expenses;
+  final own = e.ownMoneyIn;
   final group = e.deductibleCents == 0 || e.vatPercent == null ? '' : groupOf(e.vatPercent!);
   return Posting(
     journal: PostingJournal.bank,
     date: e.day,
-    kind: e.isIncome ? PostingKind.bankIncome : PostingKind.bankCost,
+    kind: switch (own) {
+      true => PostingKind.ownMoneyIn,
+      false => PostingKind.ownMoneyOut,
+      null => e.isIncome ? PostingKind.bankIncome : PostingKind.bankCost,
+    },
     documentId: e.id,
     documentNumber: _numberOf(e),
     valueDate: e.day,
     bankReference: e.reference,
-    lines: e.isIncome
+    lines: own != null
+        ? [
+            ?line(own ? BookRole.bank : BookRole.ownMoney, e.amountCents, debitSide: true, qualifier: own ? null : 'out'),
+            ?line(own ? BookRole.ownMoney : BookRole.bank, e.amountCents, debitSide: false, qualifier: own ? 'in' : null),
+          ]
+        : e.isIncome
         ? [
             ?line(BookRole.bank, e.amountCents, debitSide: true),
             ?line(

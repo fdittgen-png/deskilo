@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../time/clock.dart';
+import '../data/demo_credited_goods.dart';
 import '../data/demo_customer_item_codes.dart';
 import '../data/demo_item_compositions.dart';
 import '../data/demo_item_example.dart';
@@ -39,6 +40,9 @@ import '../data/money/demo_delivery_store.dart';
 import '../data/money/demo_goods_delivery.dart' show DemoGoodsDelivery, demoGoodsDeliveryOf;
 import '../data/money/demo_goods_going_again.dart' show DemoGoodsGoingAgain;
 import '../data/money/demo_goods_with_customer.dart';
+import '../data/purchase_order_repository.dart' show FakePurchaseOrderRepository;
+import '../data/purchase_repository.dart' show FakePurchaseRepository;
+import '../data/purchases/demo_purchase_tax.dart' show demoInputVatOn;
 import '../demo_fixture.dart';
 import '../demo_plan_places.dart';
 import '../demo_space_orders.dart'
@@ -208,6 +212,7 @@ class DemoStock {
     );
     units = DemoStockHandlingUnits(ledger);
     receiving = DemoStockReceivingCommands(id, orders, config, ledger, tags: tags);
+    _creditsLowerGoods(fixture.stores.at(key).buying.purchases, orders, money);
     cycleCounts = DemoStockCycleCounts(id, ledger, reversals, registry, tags, () => viewer.permissions, orders.now);
     ledger.expiryOf = (expiry = DemoStockExpiry(
       now,
@@ -235,6 +240,19 @@ class DemoStock {
               money.onConsumedGoods = (c) => unawaited(take(c));
             });
     demoGoodsDeliveryOf(money, () => ledger, now).seeded = seeded;
+  }
+
+  /// Lets the page of a supplier's credit note in [purchases] say what the credited price did to the goods of [orders].
+  void _creditsLowerGoods(FakePurchaseRepository purchases, FakePurchaseOrderRepository orders, DemoMoney money) {
+    purchases.booksClosedOn = (day) => money.booksClosedOn?.call(day) ?? false;
+    purchases.creditedGoodsOf = (noteId) => demoCreditedGoods(
+      noteId,
+      receiving: receiving,
+      ledger: ledger,
+      orders: orders,
+      purchases: purchases,
+      deductsVat: demoInputVatOn(money),
+    );
   }
 
   /// Writes the switches of the item [saved] into the catalogue of [money].

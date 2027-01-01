@@ -4,7 +4,8 @@
 // space's own purchase lines naming an item and its sales, by the server's
 // rules (0675): a line costs its net plus the tax that cannot be recovered,
 // one unit's cost is the average of every purchase of the item up to the
-// period's end (the Demo keeps the default method), a supplier is compared
+// period's end (the Demo keeps the default method), less what credit notes
+// for the price took off its bill by then; a supplier is compared
 // by what its units cost above the lowest unit price paid for the item (no
 // supplier margin: no sale names the purchase it consumed). A Demo purchase
 // line names its item by id or not at all, so none is unresolved. The
@@ -187,9 +188,32 @@ class DemoItemKpiRepository implements ItemKpiRepository {
                   inRange: inRange(_month(dated)),
                   qty: l.quantity,
                   stocked: _stocked(item, l),
-                  cost: _cost(l),
+                  cost: _cost(l) - _priceCredit(d, l, toMonth),
                 ),
   ];
+
+  /// The part of the line [l] of the bill [d] in what credit notes up to [toMonth] took off the price of its item. The lines
+  /// before it take theirs first, so that the parts add up to the credit.
+  int _priceCredit(PurchaseDetail d, PurchaseLine l, String toMonth) {
+    if (d.summary.kind != PurchaseKind.bill) return 0;
+    var credited = 0;
+    for (final n in purchases.documents) {
+      if (n.originalDocumentId != d.summary.id) continue;
+      if (!n.summary.isCreditNote || n.summary.state != PurchaseState.approved) continue;
+      final dated = n.summary.originalDate ?? n.summary.receivedOn;
+      if (dated == null || _month(dated).compareTo(toMonth) > 0) continue;
+      for (final x in n.lines) {
+        if (x.priceOnly && x.serviceId == l.serviceId) credited += _cost(x);
+      }
+    }
+    if (credited == 0) return 0;
+    final alike = d.lines.where((x) => x.serviceId == l.serviceId);
+    final billed = alike.fold(0, (s, x) => s + _cost(x));
+    if (billed == 0) return 0;
+    final before = alike.takeWhile((x) => x.lineNo != l.lineNo).fold(0, (s, x) => s + _cost(x));
+    int part(int cost) => (credited * cost / billed).round();
+    return part(before + _cost(l)) - part(before);
+  }
 
   /// The quantity of the line [l] in the unit the stock keeps [item] in; null when its unit does not convert.
   double? _stocked(String item, PurchaseLine l) {

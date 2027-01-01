@@ -966,6 +966,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get acctKindOther => 'Altra scrittura';
 
   @override
+  String get acctKindOwnMoneyIn => 'Denaro proprio versato';
+
+  @override
+  String get acctKindOwnMoneyOut => 'Denaro proprio prelevato';
+
+  @override
   String get acctKindReceipt => 'Incasso';
 
   @override
@@ -4972,6 +4978,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankOutUndoPayment => 'Annullare un pagamento';
 
   @override
+  String bankOwnMoneyAccount(String account) {
+    return 'Nella contabilità va sul conto $account.';
+  }
+
+  @override
+  String get bankOwnMoneyBody =>
+      'Il denaro che il titolare o un socio versa nell’attività o ne preleva non è né un ricavo né un costo. Non conta in nessun risultato e in nessuna dichiarazione IVA.';
+
+  @override
+  String get bankOwnMoneyNoAccount =>
+      'Nella contabilità non è ancora scelto un conto per questo denaro. Può registrarlo ora; un file per il commercialista che lo contiene attende finché qualcuno ne sceglie uno.';
+
+  @override
+  String get bankOwnMoneyWasPrivate =>
+      'Questo movimento è stato messo da parte come privato: non è nella contabilità. Registrato qui, vi entra. Nessun altro movimento cambia.';
+
+  @override
   String get bankPageBack => 'Torna agli estratti';
 
   @override
@@ -5977,7 +6000,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biBankInflowsDefinition =>
-      'Ciò che è entrato sul conto: ogni riga degli estratti importati contabilizzata nel periodo, duplicati esclusi.';
+      'Ciò che è entrato sul conto: ogni riga degli estratti importati contabilizzata nel periodo, esclusi i duplicati e il denaro proprio del titolare.';
 
   @override
   String get biBankInflowsTitle => 'Entrate in banca';
@@ -5988,10 +6011,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biBankOutflowsDefinition =>
-      'Ciò che è uscito dal conto: ogni riga degli estratti importati contabilizzata nel periodo, duplicati esclusi.';
+      'Ciò che è uscito dal conto: ogni riga degli estratti importati contabilizzata nel periodo, esclusi i duplicati e il denaro proprio del titolare.';
 
   @override
   String get biBankOutflowsTitle => 'Uscite dalla banca';
+
+  @override
+  String biBankOwnMoneyApart(String amount) {
+    return '$amount di denaro proprio del titolare, non contati qui.';
+  }
 
   @override
   String biBankOwnTransferApart(String amount) {
@@ -10515,6 +10543,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookQualifierOther => 'altri modi di pagamento';
 
   @override
+  String get bookQualifierOwnMoneyIn => 'versato';
+
+  @override
+  String get bookQualifierOwnMoneyOut => 'prelevato';
+
+  @override
   String get bookQualifierRefusedSale => 'contante di una vendita rifiutata';
 
   @override
@@ -10610,6 +10644,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bookRoleOtherIncome => 'Altri proventi';
+
+  @override
+  String get bookRoleOwnMoney => 'Denaro proprio del titolare';
 
   @override
   String get bookRolePrepayments => 'Risconti attivi';
@@ -29339,6 +29376,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpTopicLegalIdentity => 'Identità legale';
+
+  @override
+  String get helpTopicOwnMoney => 'Denaro proprio versato o prelevato';
 
   @override
   String get helpTopicReadiness => 'ammissibilità';
@@ -58360,6 +58400,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo contatto del fornitore non può essere salvato: controllare nome, ruolo ed e-mail, oppure chiedere al titolare di ripristinare un ruolo ritirato.';
 
   @override
+  String get refusalSupplierCreditNoteClosedPeriod =>
+      'Questa nota di credito ha la data di un periodo contabile chiuso, quindi resta. Solo il proprietario può riaprire il periodo.';
+
+  @override
+  String get refusalSupplierCreditNoteUsed =>
+      'Una parte di questa nota di credito ha già pagato un\'altra fattura, o il fornitore l\'ha rimborsata. Annulli prima questa operazione. Nulla è stato modificato.';
+
+  @override
   String get refusalSupplierCreditUsedUp =>
       'Di questa nota di credito non resta nulla: una fattura o un altro movimento l\'ha utilizzata nel frattempo. Nulla è stato modificato.';
 
@@ -77151,9 +77199,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteFor => 'Per che cosa è la nota di credito?';
+
+  @override
   String supplierCreditNoteForBill(String reference) {
     return 'Per la fattura $reference';
   }
+
+  @override
+  String get supplierCreditNoteForGoods => 'Merce restituita';
+
+  @override
+  String get supplierCreditNoteForPrice => 'Il prezzo';
 
   @override
   String get supplierCreditNoteHint =>
@@ -77197,6 +77254,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supplierCreditNotePaidBills => 'Fatture pagate';
 
   @override
+  String get supplierCreditNotePriceAmount => 'Importo senza IVA';
+
+  @override
+  String get supplierCreditNotePriceHint => 'Nessuna merce viene restituita';
+
+  @override
   String get supplierCreditNoteQuantity => 'Quantità stornata';
 
   @override
@@ -77210,6 +77273,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supplierCreditNoteSaveApply => 'Salva e applica';
 
   @override
+  String supplierCreditNoteSoldLess(String amount) {
+    return 'La merce venduta o usata nel frattempo è costata $amount in meno.';
+  }
+
+  @override
   String get supplierCreditNoteStateApplied => 'Applicata';
 
   @override
@@ -77219,9 +77287,39 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supplierCreditNoteStateWithdrawn => 'Ritirata';
 
   @override
+  String get supplierCreditNoteStockAtOrder =>
+      'Il valore del magazzino non cambia: la merce è contata al prezzo dell\'ordine.';
+
+  @override
+  String supplierCreditNoteStockLess(String amount) {
+    return 'La merce in magazzino vale $amount in meno.';
+  }
+
+  @override
+  String get supplierCreditNoteStockSame =>
+      'Il valore del magazzino non cambia.';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'Il fornitore Le dovrà $amount';
   }
+
+  @override
+  String get supplierCreditNoteTakeBack => 'Annulla la nota di credito';
+
+  @override
+  String get supplierCreditNoteTakeBackNote =>
+      'La fattura, il magazzino e la contabilità tornano com\'erano prima della nota di credito.';
+
+  @override
+  String get supplierCreditNoteTakeBackReason => 'Perché viene annullata?';
+
+  @override
+  String get supplierCreditNoteTakeBackRefused =>
+      'La nota di credito non è stata annullata. Nulla è stato modificato.';
+
+  @override
+  String get supplierCreditNoteTakenBack => 'Nota di credito annullata';
 
   @override
   String get supplierCreditNoteTitle => 'Nota di credito di un fornitore';

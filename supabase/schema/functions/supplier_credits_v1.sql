@@ -21,7 +21,8 @@ begin
     into v_rows
     from public.purchase_supplier_credits c
     join public.suppliers s on s.id = c.supplier_id
-   where c.workspace_id = p_workspace_id;
+   where c.workspace_id = p_workspace_id
+     and exists (select 1 from public.purchase_documents d where d.id = c.credit_document_id and d.state = 'approved');
   return jsonb_build_object('rows', v_rows);
 end;
 $function$

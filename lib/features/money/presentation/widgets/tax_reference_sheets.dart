@@ -20,6 +20,7 @@ import '../../../../core/vat/threshold_effects.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/tax_reference_commands.dart';
 import '../../domain/einvoice_mandates.dart';
+import 'tax_reference_account_value.dart';
 import 'tax_reference_code_fields.dart';
 import 'tax_reference_component_fields.dart';
 import 'tax_reference_gate_fields.dart';
@@ -211,13 +212,7 @@ class _VersionForm {
             excludeGroups: _groupList('exclude_groups'),
             categories: _groupList('categories'),
           ),
-        TaxDomain.accountMap => AccountMapValue(
-            format: choice['format']!,
-            role: fields.text('role'),
-            account: fields.text('account'),
-            taxCode: fields.text('tax_code'),
-            label: fields.text('label'),
-          ),
+        TaxDomain.accountMap => accountMapValueOf(fields, choice['format']!, from?.value),
         TaxDomain.euMember => EuMemberValue(aliasOf: fields.text('alias_of')),
         TaxDomain.mention => ExemptionTextValue(
             regime: fields.text('regime'), text: fields.text('text')),

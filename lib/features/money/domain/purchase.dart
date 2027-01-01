@@ -265,6 +265,7 @@ class PurchaseDetail {
     this.correctedBill,
     this.creditNotes = const [],
     this.creditNoteRule,
+    this.creditedGoods,
   });
 
   factory PurchaseDetail.fromJson(Object? raw) {
@@ -288,6 +289,7 @@ class PurchaseDetail {
       correctedBill: r.objectOrNull('original_document') == null ? null : CorrectedBill.fromJson(r.raw('original_document')),
       creditNotes: [for (final n in r.listOrAbsent('credit_notes')) BillCreditNote.fromJson(n)],
       creditNoteRule: r.objectOrNull('credit_note_rule') == null ? null : CreditNoteRule.fromJson(r.raw('credit_note_rule')),
+      creditedGoods: creditedGoodsFromJson(r.objectOrNull('credit_goods')),
     );
   }
 
@@ -316,6 +318,9 @@ class PurchaseDetail {
 
   /// On an approved bill, who may apply a note for it; null for a person who may record none.
   final CreditNoteRule? creditNoteRule;
+
+  /// On an applied credit note for a price, what became of the value of its goods.
+  final CreditedGoods? creditedGoods;
 
   /// What the books take from the document beside its lines.
   final PurchaseBooking booking;
@@ -361,7 +366,7 @@ class PurchaseDetail {
 }
 
 /// The purchase documents of a workspace and their commands.
-abstract interface class PurchaseRepository implements ToPayReads {
+abstract interface class PurchaseRepository implements ToPayReads, SupplierCreditNoteWrites {
   /// Newest first; the server shows a member their own and a manager all.
   Future<List<PurchaseSummary>> fetchPurchases(String workspaceId);
 
@@ -420,16 +425,6 @@ abstract interface class PurchaseRepository implements ToPayReads {
     required String reason,
     required String requestId,
   });
-
-  /// Applies a drafted credit note to the bill it names (another person than
-  /// the one who captured it), also when that bill is held or paid: what is
-  /// above the rest of the bill is owed by the supplier. Returns the new state.
-  Future<PurchaseState> applyCreditNote(
-    String workspaceId,
-    String purchaseId,
-    int revision,
-    String requestId,
-  );
 
   /// Settles a part of an open payable with what its supplier owes, and
   /// returns the payable as it now stands. [reverseAllocation] gives it back.

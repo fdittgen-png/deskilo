@@ -1652,6 +1652,18 @@ abstract class AppLocalizations {
   /// **'Other entry'**
   String get acctKindOther;
 
+  /// Accounting and the bank page: money the owner put into the business, as the kind of its posting and as what a movement of the bank is booked as.
+  ///
+  /// In en, this message translates to:
+  /// **'Own money put in'**
+  String get acctKindOwnMoneyIn;
+
+  /// Accounting and the bank page: money the owner took out of the business, as the kind of its posting and as what a movement of the bank is booked as.
+  ///
+  /// In en, this message translates to:
+  /// **'Own money taken out'**
+  String get acctKindOwnMoneyOut;
+
   /// #2370 Transfers list: the kind of document event a line carried.
   ///
   /// In en, this message translates to:
@@ -7058,6 +7070,30 @@ abstract class AppLocalizations {
   /// **'Undo a payment'**
   String get bankOutUndoPayment;
 
+  /// Bank page: the account of the books the owner's own money goes to, number and name.
+  ///
+  /// In en, this message translates to:
+  /// **'In the books it goes to the account {account}.'**
+  String bankOwnMoneyAccount(String account);
+
+  /// Bank page, on the page that books a movement as the owner's own money: what that means for the figures.
+  ///
+  /// In en, this message translates to:
+  /// **'Money the owner or a partner puts into the business or takes out of it is no income and no cost. It counts in no result and in no VAT return.'**
+  String get bankOwnMoneyBody;
+
+  /// Bank page: nobody chose the account of the owner's own money yet; nothing is posted to a guessed one.
+  ///
+  /// In en, this message translates to:
+  /// **'No account is chosen for it in the books yet. You can book it now; a file for the accountant that holds it waits until somebody chooses one.'**
+  String get bankOwnMoneyNoAccount;
+
+  /// Bank page: a movement set aside as Private earlier may be booked as own money, that one alone.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement was set aside as private: the books do not hold it. Booked here, they do. No other movement changes.'**
+  String get bankOwnMoneyWasPrivate;
+
   /// #5136 Tooltip of the button that closes the movements of a statement and returns to the list of statements.
   ///
   /// In en, this message translates to:
@@ -8447,7 +8483,7 @@ abstract class AppLocalizations {
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
-  /// **'What entered the account: every line of the imported statements booked in the period, duplicates left out.'**
+  /// **'What entered the account: every line of the imported statements booked in the period, duplicates and the owner\'s own money left out.'**
   String get biBankInflowsDefinition;
 
   /// #5206 bank figures on the analytics page
@@ -8465,7 +8501,7 @@ abstract class AppLocalizations {
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
-  /// **'What left the account: every line of the imported statements booked in the period, duplicates left out.'**
+  /// **'What left the account: every line of the imported statements booked in the period, duplicates and the owner\'s own money left out.'**
   String get biBankOutflowsDefinition;
 
   /// #5206 bank figures on the analytics page
@@ -8473,6 +8509,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Out of the bank'**
   String get biBankOutflowsTitle;
+
+  /// Analytics, under what entered or left an account: the owner's own money put in or taken out, which the figure leaves out; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of the owner\'s own money, not counted here.'**
+  String biBankOwnMoneyApart(String amount);
 
   /// What went between own accounts, left out of the figure; the amount arrives formatted
   ///
@@ -15018,6 +15060,18 @@ abstract class AppLocalizations {
   /// **'other ways of paying'**
   String get bookQualifierOther;
 
+  /// Accounting: after the role of the owner's own money, as in "Own money of the owner · put in".
+  ///
+  /// In en, this message translates to:
+  /// **'put in'**
+  String get bookQualifierOwnMoneyIn;
+
+  /// Accounting: after the role of the owner's own money, as in "Own money of the owner · taken out".
+  ///
+  /// In en, this message translates to:
+  /// **'taken out'**
+  String get bookQualifierOwnMoneyOut;
+
   /// Accounting: after the role of money in transit: cash in the drawer of a sale made offline and refused afterwards.
   ///
   /// In en, this message translates to:
@@ -15203,6 +15257,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other income'**
   String get bookRoleOtherIncome;
+
+  /// Accounting: the role of the account of what the owner puts into the business or takes out of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Own money of the owner'**
+  String get bookRoleOwnMoney;
 
   /// #2573 posting role of a purchase line that is not an operating cost
   ///
@@ -43838,6 +43898,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Legal identity'**
   String get helpTopicLegalIdentity;
+
+  /// Help topic: the page that books a movement of the bank as money the owner put into the business or took out of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Own money put in or taken out'**
+  String get helpTopicOwnMoney;
 
   /// Shown as the topic of a help symbol in e invoice sheet (money).
   ///
@@ -86980,6 +87046,18 @@ abstract class AppLocalizations {
   /// **'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.'**
   String get refusalSupplierContact;
 
+  /// Refuses to take back a credit note dated in a closed period.
+  ///
+  /// In en, this message translates to:
+  /// **'This credit note is dated in a closed period of the books, so it stays. Only the owner can reopen the period.'**
+  String get refusalSupplierCreditNoteClosedPeriod;
+
+  /// Refuses to take back a credit note of which something was used.
+  ///
+  /// In en, this message translates to:
+  /// **'A part of this credit note already paid another bill, or the supplier paid it back. Undo that first. Nothing was changed.'**
+  String get refusalSupplierCreditNoteUsed;
+
   /// Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left.
   ///
   /// In en, this message translates to:
@@ -115239,11 +115317,29 @@ abstract class AppLocalizations {
   /// **'This is before the date of the bill, {date}.'**
   String supplierCreditNoteDateBefore(String date);
 
+  /// Over the choice on one line of a credit note between goods and price.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the credit for?'**
+  String get supplierCreditNoteFor;
+
   /// The bill a credit note corrects.
   ///
   /// In en, this message translates to:
   /// **'For bill {reference}'**
   String supplierCreditNoteForBill(String reference);
+
+  /// Choice on one line of a credit note: a quantity goes back to the supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods that go back'**
+  String get supplierCreditNoteForGoods;
+
+  /// Choice on one line of a credit note: the supplier lowers the price and the goods stay.
+  ///
+  /// In en, this message translates to:
+  /// **'The price'**
+  String get supplierCreditNoteForPrice;
 
   /// Under the entry of a supplier's credit note in Add purchase.
   ///
@@ -115317,6 +115413,18 @@ abstract class AppLocalizations {
   /// **'Paid bills'**
   String get supplierCreditNotePaidBills;
 
+  /// Field of one line of a credit note for the price.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount before VAT'**
+  String get supplierCreditNotePriceAmount;
+
+  /// Under the amount field of a credit for the price, and on its line on the page of the credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'No goods go back'**
+  String get supplierCreditNotePriceHint;
+
   /// Field of one line of a credit note.
   ///
   /// In en, this message translates to:
@@ -115341,6 +115449,12 @@ abstract class AppLocalizations {
   /// **'Save and apply'**
   String get supplierCreditNoteSaveApply;
 
+  /// On an applied credit note for the price: its part for the goods that left the stock; the amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods sold or used since cost {amount} less.'**
+  String supplierCreditNoteSoldLess(String amount);
+
   /// State of a credit note listed on its bill: set against it.
   ///
   /// In en, this message translates to:
@@ -115359,11 +115473,59 @@ abstract class AppLocalizations {
   /// **'Withdrawn'**
   String get supplierCreditNoteStateWithdrawn;
 
+  /// On an applied credit note that only takes back what the bill charged above the order.
+  ///
+  /// In en, this message translates to:
+  /// **'The value of the stock stays: the goods are counted at the price of the order.'**
+  String get supplierCreditNoteStockAtOrder;
+
+  /// On an applied credit note for the price: what the goods still there lost in value, before VAT; the amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods in stock are worth {amount} less.'**
+  String supplierCreditNoteStockLess(String amount);
+
+  /// On an applied credit note for the price whose goods were not put into stock.
+  ///
+  /// In en, this message translates to:
+  /// **'The value of the stock does not change.'**
+  String get supplierCreditNoteStockSame;
+
   /// Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.
   ///
   /// In en, this message translates to:
   /// **'The supplier then owes you {amount}'**
   String supplierCreditNoteSupplierOwes(String amount);
+
+  /// Button on an applied credit note, and title of its dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the credit note back'**
+  String get supplierCreditNoteTakeBack;
+
+  /// In the dialog that takes a credit note back.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill, the stock and the books go back to what they were before the credit note.'**
+  String get supplierCreditNoteTakeBackNote;
+
+  /// Field of the dialog that takes a credit note back.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is it taken back?'**
+  String get supplierCreditNoteTakeBackReason;
+
+  /// The server refused to take a credit note back.
+  ///
+  /// In en, this message translates to:
+  /// **'The credit note was not taken back. Nothing was changed.'**
+  String get supplierCreditNoteTakeBackRefused;
+
+  /// Said once a credit note was taken back.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note taken back'**
+  String get supplierCreditNoteTakenBack;
 
   /// Title of the form that records a supplier's credit note, and its entry in Add purchase.
   ///

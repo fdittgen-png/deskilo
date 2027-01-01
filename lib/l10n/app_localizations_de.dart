@@ -966,6 +966,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctKindOther => 'Andere Buchung';
 
   @override
+  String get acctKindOwnMoneyIn => 'Eigenes Geld eingelegt';
+
+  @override
+  String get acctKindOwnMoneyOut => 'Eigenes Geld entnommen';
+
+  @override
   String get acctKindReceipt => 'Zahlungseingang';
 
   @override
@@ -4987,6 +4993,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankOutUndoPayment => 'Eine Zahlung rückgängig machen';
 
   @override
+  String bankOwnMoneyAccount(String account) {
+    return 'In den Büchern geht es auf das Konto $account.';
+  }
+
+  @override
+  String get bankOwnMoneyBody =>
+      'Geld, das der Inhaber oder ein Gesellschafter in den Betrieb einlegt oder ihm entnimmt, ist kein Ertrag und keine Kosten. Es zählt in keinem Ergebnis und in keiner Mehrwertsteuererklärung.';
+
+  @override
+  String get bankOwnMoneyNoAccount =>
+      'In den Büchern ist dafür noch kein Konto gewählt. Sie können es jetzt buchen; eine Datei für die Buchhaltung, die es enthält, wartet, bis jemand eines wählt.';
+
+  @override
+  String get bankOwnMoneyWasPrivate =>
+      'Diese Bewegung wurde als privat beiseitegelegt: Sie steht nicht in den Büchern. Hier gebucht steht sie darin. Keine andere Bewegung ändert sich.';
+
+  @override
   String get bankPageBack => 'Zurück zu den Auszügen';
 
   @override
@@ -5992,7 +6015,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biBankInflowsDefinition =>
-      'Was auf dem Konto eingegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate.';
+      'Was auf dem Konto eingegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate und ohne eigenes Geld des Inhabers.';
 
   @override
   String get biBankInflowsTitle => 'Eingänge auf der Bank';
@@ -6002,10 +6025,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biBankOutflowsDefinition =>
-      'Was vom Konto abgegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate.';
+      'Was vom Konto abgegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate und ohne eigenes Geld des Inhabers.';
 
   @override
   String get biBankOutflowsTitle => 'Ausgänge von der Bank';
+
+  @override
+  String biBankOwnMoneyApart(String amount) {
+    return '$amount eigenes Geld des Inhabers, hier nicht gezählt.';
+  }
 
   @override
   String biBankOwnTransferApart(String amount) {
@@ -10544,6 +10572,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookQualifierOther => 'andere Zahlungsarten';
 
   @override
+  String get bookQualifierOwnMoneyIn => 'eingelegt';
+
+  @override
+  String get bookQualifierOwnMoneyOut => 'entnommen';
+
+  @override
   String get bookQualifierRefusedSale => 'Bargeld eines abgelehnten Verkaufs';
 
   @override
@@ -10639,6 +10673,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bookRoleOtherIncome => 'Übrige Erträge';
+
+  @override
+  String get bookRoleOwnMoney => 'Eigenes Geld des Inhabers';
 
   @override
   String get bookRolePrepayments => 'Aktive Rechnungsabgrenzung';
@@ -29400,6 +29437,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpTopicLegalIdentity => 'Rechtliche Identität';
+
+  @override
+  String get helpTopicOwnMoney => 'Eigenes Geld eingelegt oder entnommen';
 
   @override
   String get helpTopicReadiness => 'Bereitschaftsprüfung';
@@ -58453,6 +58493,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Lieferantenkontakt kann nicht gespeichert werden: Prüfen Sie Name, Rolle und E-Mail, oder bitten Sie den Inhaber, eine stillgelegte Rolle wieder zu aktivieren.';
 
   @override
+  String get refusalSupplierCreditNoteClosedPeriod =>
+      'Diese Gutschrift liegt in einem abgeschlossenen Buchungszeitraum und bleibt deshalb bestehen. Nur der Inhaber kann den Zeitraum wieder öffnen.';
+
+  @override
+  String get refusalSupplierCreditNoteUsed =>
+      'Ein Teil dieser Gutschrift hat bereits eine andere Rechnung beglichen, oder der Lieferant hat ihn zurückgezahlt. Machen Sie das zuerst rückgängig. Nichts wurde geändert.';
+
+  @override
   String get refusalSupplierCreditUsedUp =>
       'Von dieser Gutschrift ist nichts mehr übrig: Eine Rechnung oder eine andere Bewegung hat sie inzwischen aufgebraucht. Nichts wurde geändert.';
 
@@ -77276,9 +77324,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteFor => 'Wofür ist die Gutschrift?';
+
+  @override
   String supplierCreditNoteForBill(String reference) {
     return 'Zur Rechnung $reference';
   }
+
+  @override
+  String get supplierCreditNoteForGoods => 'Ware, die zurückgeht';
+
+  @override
+  String get supplierCreditNoteForPrice => 'Den Preis';
 
   @override
   String get supplierCreditNoteHint =>
@@ -77321,6 +77378,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supplierCreditNotePaidBills => 'Bezahlte Rechnungen';
 
   @override
+  String get supplierCreditNotePriceAmount => 'Betrag ohne MwSt.';
+
+  @override
+  String get supplierCreditNotePriceHint => 'Es geht keine Ware zurück';
+
+  @override
   String get supplierCreditNoteQuantity => 'Zurückgenommene Menge';
 
   @override
@@ -77334,6 +77397,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supplierCreditNoteSaveApply => 'Speichern und anwenden';
 
   @override
+  String supplierCreditNoteSoldLess(String amount) {
+    return 'Die seither verkaufte oder verbrauchte Ware hat $amount weniger gekostet.';
+  }
+
+  @override
   String get supplierCreditNoteStateApplied => 'Angewendet';
 
   @override
@@ -77343,9 +77411,40 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supplierCreditNoteStateWithdrawn => 'Zurückgezogen';
 
   @override
+  String get supplierCreditNoteStockAtOrder =>
+      'Der Wert des Lagers bleibt: Die Ware ist mit dem Preis der Bestellung gezählt.';
+
+  @override
+  String supplierCreditNoteStockLess(String amount) {
+    return 'Die Ware am Lager ist $amount weniger wert.';
+  }
+
+  @override
+  String get supplierCreditNoteStockSame =>
+      'Der Wert des Lagers ändert sich nicht.';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'Der Lieferant schuldet Ihnen danach $amount';
   }
+
+  @override
+  String get supplierCreditNoteTakeBack => 'Gutschrift zurücknehmen';
+
+  @override
+  String get supplierCreditNoteTakeBackNote =>
+      'Rechnung, Lager und Buchhaltung stehen danach wieder wie vor der Gutschrift.';
+
+  @override
+  String get supplierCreditNoteTakeBackReason =>
+      'Warum wird sie zurückgenommen?';
+
+  @override
+  String get supplierCreditNoteTakeBackRefused =>
+      'Die Gutschrift wurde nicht zurückgenommen. Nichts wurde geändert.';
+
+  @override
+  String get supplierCreditNoteTakenBack => 'Gutschrift zurückgenommen';
 
   @override
   String get supplierCreditNoteTitle => 'Gutschrift eines Lieferanten';

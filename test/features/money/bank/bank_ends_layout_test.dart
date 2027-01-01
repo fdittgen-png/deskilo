@@ -13,7 +13,7 @@ import '../../../ux/experience_guards.dart' show loadRealFonts;
 import 'bank_entries_page.dart';
 
 /// The movements of the statement, by their place in it.
-const _charge = 2, _income = 3, _payout = 4, _bookedCharge = 5;
+const _charge = 2, _income = 3, _payout = 4, _bookedCharge = 5, _private = 7;
 
 /// What the person does to get to a step.
 typedef _Way = Future<void> Function(WidgetTester tester, BankEntriesPage page, {required bool panes});
@@ -59,6 +59,21 @@ final List<_Case> _cases = [
       await page.press(tester, 'bank-match-set-aside');
     },
     shows: ['bank-set-aside-kind', 'bank-set-aside-note', 'bank-set-aside-confirm'],
+    opens: true,
+  ),
+  (
+    name: 'own money put in, while the books have no account for it',
+    way: (tester, page, {required panes}) async {
+      await _endsOfMoneyIn(tester, page, _income, panes: panes);
+      await page.press(tester, 'bank-match-own-money');
+    },
+    shows: ['bank-own-no-account', 'bank-own-note', 'bank-own-cancel', 'bank-own-book'],
+    opens: true,
+  ),
+  (
+    name: 'own money taken out, set aside as private before',
+    way: (tester, page, {required panes}) => page.open(tester, _private),
+    shows: ['bank-own-was-private', 'bank-own-no-account', 'bank-own-note', 'bank-own-reopen', 'bank-own-book'],
     opens: true,
   ),
   (
@@ -117,7 +132,7 @@ extension on BankEntriesPage {
 }
 
 /// The statement: a charge of last month that was booked, the same again, interest, a card payout for two invoices, a
-/// booked charge of another kind, and a movement put to clarify.
+/// booked charge of another kind, a movement put to clarify, and one set aside as private. No account is chosen for own money.
 Future<BankEntriesPage> _statement() async {
   final page = await BankEntriesPage.of(const [
     (cents: -1890, month: 9, iban: '', text: 'Account charge'),
@@ -126,7 +141,9 @@ Future<BankEntriesPage> _statement() async {
     (cents: 24500, month: 10, iban: '', text: 'Cards'),
     (cents: -700, month: 10, iban: '', text: 'Card terminal'),
     (cents: 4200, month: 10, iban: '', text: 'Transfer without a name'),
+    (cents: -80000, month: 10, iban: '', text: 'To the owner'),
   ]);
+  page.bank.ownMoneyAccount = ({required isMoneyIn, required day}) async => const BankOwnAccount(asked: true);
   page
     ..addInvoice('A1', 16000)
     ..addInvoice('B1', 9000);
@@ -134,6 +151,7 @@ Future<BankEntriesPage> _statement() async {
   await page.book(_bookedCharge, note: 'The terminal of the week of the fair, as the provider says');
   await page.bank.setAside(
     (await page.line(6)).id, kind: BankSetAsideKind.toClarify, note: 'Asked the bank on Monday', requestId: 'wait');
+  await page.bank.setAside((await page.line(_private)).id, kind: BankSetAsideKind.private, note: '', requestId: 'private');
   return page;
 }
 
