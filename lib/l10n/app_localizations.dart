@@ -32188,6 +32188,12 @@ abstract class AppLocalizations {
   /// **'Your profile: name, contact details, address, birthday, numbers and photo'**
   String get erasureStoreProfile;
 
+  /// #5908 the connection dropped after the request may have gone out: whether the server carried it out is unknown. Shown for anything a person pressed, saving or not
+  ///
+  /// In en, this message translates to:
+  /// **'The connection was lost before an answer came. If you were saving something, look whether it is there before you try again.'**
+  String get errorConnectionLost;
+
   /// #1241 a request that never reached the server — the attempt was not made, which is a different thing from a failure
   ///
   /// In en, this message translates to:

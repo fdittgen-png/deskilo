@@ -279,7 +279,9 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
     NotSentReason.changedMeanwhile => l10n.refusalChangedMeanwhile,
     null =>
       serverAnswerText(l10n, refusal) ??
-          (isTransientNetworkFailure(refusal) ? l10n.errorOffline : knownRefusalText(l10n, refusal) ?? l10n.purchaseOrderSendAgain),
+          connectionLostText(l10n, refusal) ??
+          knownRefusalText(l10n, refusal) ??
+          l10n.purchaseOrderSendAgain,
   };
 
   /// Saves the order as it is typed and keeps what is to be remembered of it until it is sent; null when it was refused, which is

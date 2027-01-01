@@ -94,9 +94,9 @@ Future<bool> runGuarded(
     if (errorText != null && context.mounted) {
       // #1241 — "Something went wrong. Please try again." is the wrong
       // sentence for a dropped connection. It reads as a fault in the
-      // app, it does not say the attempt never reached the server, and
-      // it does not tell the reader the one thing they can act on:
-      // there is no network, and nothing was sent.
+      // app, and it does not tell the reader the one thing they can act on:
+      // there is no network and nothing was sent, or (#5908) the answer
+      // went missing and what they did may stand.
       //
       // This is the single point every guarded action passes through,
       // so one check covers the whole app. There is no write queue yet
@@ -111,9 +111,9 @@ Future<bool> runGuarded(
         context,
         // a server that stopped names itself: the details of its answer may read like a lost connection
         serverAnswerText(l10n, e) ??
-            (isTransientNetworkFailure(e)
-                ? l10n.errorOffline
-                : knownRefusalText(l10n, e, filming: _filmed(context)) ?? errorText),
+            connectionLostText(l10n, e) ??
+            knownRefusalText(l10n, e, filming: _filmed(context)) ??
+            errorText,
         // a lost connection may read like a refusal: nothing was refused, so there is no way out to offer
         wayOut: isTransientNetworkFailure(e) ? null : refusalLinkOf(l10n, e),
       );
@@ -148,8 +148,7 @@ String guardedFailureText(
   if (unready != null) return unready(l10n);
   final answer = serverAnswerText(l10n, error);
   if (answer != null) return answer;
-  if (isTransientNetworkFailure(error)) return l10n.errorOffline;
-  return knownRefusalText(l10n, error) ?? otherwise;
+  return connectionLostText(l10n, error) ?? knownRefusalText(l10n, error) ?? otherwise;
 }
 
 /// #5136 -- a form sheet's [submit], which can no longer leave the form

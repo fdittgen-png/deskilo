@@ -3,7 +3,6 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/refusal_action.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/server_answer_text.dart';
-import '../../../core/trace/trace_logger.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/booking_policies.dart';
 import '../domain/booking_gate.dart';
@@ -27,11 +26,10 @@ String bookingErrorText(
   // a server that was too slow or went away: a booking the server answered is a refusal by its type, so its cause is read
   final answer = serverAnswerText(l10n, error is ReservationRefused ? error.cause ?? error : error);
   if (answer != null) return answer;
-  // #1241 — a dropped connection is not "something went wrong": the
-  // request never reached the server, and the booking was not made.
-  if (isTransientNetworkFailure(error)) {
-    return l10n.errorOffline;
-  }
+  // #1241 — a dropped connection is not "something went wrong": the request never reached the server, and the booking was
+  // not made, or only the answer went missing, and it may stand (#5908).
+  final lost = connectionLostText(l10n, error);
+  if (lost != null) return lost;
   if (error is! ReservationRefused) return fallback;
   final words = _refusalWords(l10n, error.refusal, stepMinutes);
   if (words != null) return words;

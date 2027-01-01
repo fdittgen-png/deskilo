@@ -10828,6 +10828,7 @@
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
+  "errorConnectionLost": "La connessione si è interrotta prima della risposta. Se stava salvando qualcosa, controlli se c'è già prima di riprovare.",
   "errorOffline": "Nessuna connessione: non è stato inviato nulla. Riprovi quando è di nuovo online.",
   "eventAccept": "Accetta",
   "eventActionApproved": "approvato",
