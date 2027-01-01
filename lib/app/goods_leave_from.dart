@@ -2,11 +2,12 @@
 //
 // The place the goods of a delivery leave from, as the delivery sheet names it: the money feature reads neither the settings
 // nor the places of the workspace itself.
-import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncValue, AsyncValueExtensions, Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../features/money/domain/all_at_once.dart' show PlaceStock;
-import '../features/money/providers/goods_delivery_providers.dart' show goodsInStockProvider, goodsLeaveFromProvider;
+import '../features/money/providers/goods_delivery_providers.dart'
+    show goodsInStockProvider, goodsLeaveFromProvider, goodsPlaceReadingProvider;
 import '../features/stock/domain/stock_page.dart' show StockCursor;
 import '../features/stock/providers/stock_providers.dart' show stockQueriesProvider;
 import '../features/workspace/domain/setting_place.dart';
@@ -27,6 +28,16 @@ SettingPlace? _salePlace(Ref ref) {
 
 /// Names that place by its path.
 final Override goodsLeaveFromApp = goodsLeaveFromProvider.overrideWith((ref) => _salePlace(ref)?.path);
+
+/// Whether that place is not known because the business, its settings or its places are still being read.
+final Override goodsPlaceReadingApp = goodsPlaceReadingProvider.overrideWith((ref) {
+  // #4414 kept: a place that cannot be read offers the single steps, and the page says the failure where it reads it
+  bool unread(AsyncValue<Object?> read) => read.value == null && read.isLoading && !read.hasError;
+  final workspace = ref.watch(currentWorkspaceProvider);
+  if (unread(workspace) || unread(ref.watch(currentSettingsProvider))) return true;
+  final id = workspace.value?.id;
+  return id != null && unread(ref.watch(settingPlacesProvider(id)));
+});
 
 /// How many rows of the stock one read asks for: the most the server gives, so that an item takes one read.
 const _stockRowsAsked = 200;

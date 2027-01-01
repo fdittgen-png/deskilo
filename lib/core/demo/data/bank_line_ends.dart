@@ -66,22 +66,44 @@ class DemoPurchaseBankBills
 
   @override
   List<BillCandidate> openBills(String currency) => [
-    for (final row in _purchases.payables)
-      if (row.obligation case final o
-          when o.creditorKind == CreditorKind.supplier &&
-              o.state == ObligationState.open &&
-              o.currency == currency &&
-              o.remainingCents > 0)
-        BillCandidate(
-          obligationId: o.id,
-          revision: o.revision,
-          supplier: o.creditorName ?? '',
-          reference: row.purchase.reference,
-          dueOn: o.dueOn,
-          amountCents: o.amountCents,
-          remainingCents: o.remainingCents,
-        ),
+    for (final row in _open(currency))
+      if (row.obligation.remainingCents > 0) _candidate(row),
   ];
+
+  @override
+  List<BillCandidate> creditedBills(String currency) => [
+    for (final row in _open(currency))
+      if (_purchases.creditedCents(row.obligation) case final cents when cents > 0)
+        _candidate(row, creditedCents: cents),
+  ];
+
+  @override
+  Future<T> givingBack<T>(BillCandidate bill, int cents, Future<T> Function(BillCandidate) pay) =>
+      _purchases.givingBackCredit(
+        bill.obligationId,
+        bill.revision,
+        cents,
+        () => pay(_candidate(_purchases.payables.firstWhere((r) => r.obligation.id == bill.obligationId))),
+      );
+
+  /// The open payables to suppliers in [currency].
+  Iterable<PayableRow> _open(String currency) => _purchases.payables.where(
+    (r) =>
+        r.obligation.creditorKind == CreditorKind.supplier &&
+        r.obligation.state == ObligationState.open &&
+        r.obligation.currency == currency,
+  );
+
+  BillCandidate _candidate(PayableRow row, {int creditedCents = 0}) => BillCandidate(
+    obligationId: row.obligation.id,
+    revision: row.obligation.revision,
+    supplier: row.obligation.creditorName ?? '',
+    reference: row.purchase.reference,
+    dueOn: row.obligation.dueOn,
+    amountCents: row.obligation.amountCents,
+    remainingCents: row.obligation.remainingCents,
+    creditedCents: creditedCents,
+  );
 
   @override
   List<({FeeBill bill, Set<String> allocations})> feeBills(String currency) => [
@@ -300,15 +322,21 @@ mixin DemoBankLineEnds implements BankStatementRepository {
     if (line.isMoneyIn || line.status != BankLineStatus.open || line.leftCents <= 0) {
       throw _demoBankRefusal(DkCode.dkb01, 'this movement is not open money out');
     }
-    // #5202 -- the least of what is left of the line and what remains of the bill.
-    final cents = line.leftCents < bill.remainingCents ? line.leftCents : bill.remainingCents;
-    final allocation = await (bills ?? (throw _demoBankRefusal(DkCode.dkb02, 'unknown bill'))).pay(
-      bill,
+    // #5202 -- the least of what is left of the line and what remains of the bill, with what its credit notes give back.
+    final cents = line.leftCents < bill.payableCents ? line.leftCents : bill.payableCents;
+    final over = cents - bill.remainingCents;
+    final from = bills ?? (throw _demoBankRefusal(DkCode.dkb02, 'unknown bill'));
+    Future<String> pay(BillCandidate due) => from.pay(
+      due,
       cents: cents,
       paidOn: line.valueDate,
       requestId: requestId,
       reference: line.reference.isNotEmpty ? line.reference : line.remittance,
     );
+    final allocation = await switch (from) {
+      final DemoBankSupplierMoney m when bill.creditedCents > 0 && over > 0 => m.givingBack(bill, over, pay),
+      _ => pay(bill),
+    };
     _billPaid[requestId] = (lineId: lineId, allocationId: allocation, bill: bill, cents: cents);
     return mapPart(
       lineId,

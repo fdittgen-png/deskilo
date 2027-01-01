@@ -23,6 +23,7 @@ class BillCandidate {
     this.reference = '',
     this.dueOn,
     this.ibanMatches = false,
+    this.creditedCents = 0,
   });
 
   factory BillCandidate.fromJson(Object? json) {
@@ -37,6 +38,7 @@ class BillCandidate {
       amountCents: r.integer('amount_cents'),
       remainingCents: r.integer('remaining_cents'),
       ibanMatches: r.boolOr('iban_matches', fallback: false),
+      creditedCents: r.intOrNull('credited_cents') ?? 0,
     );
   }
 
@@ -55,6 +57,26 @@ class BillCandidate {
 
   /// The supplier's current IBAN is the one the movement went to.
   final bool ibanMatches;
+
+  /// What credit notes took off the bill and the supplier owes again when the movement pays it all the same; 0 for a bill
+  /// that is paid as it stands.
+  final int creditedCents;
+
+  /// The most a movement can pay of it.
+  int get payableCents => remainingCents + creditedCents;
+
+  /// This bill with its supplier called [name].
+  BillCandidate called(String name) => BillCandidate(
+    obligationId: obligationId,
+    revision: revision,
+    supplier: name,
+    reference: reference,
+    dueOn: dueOn,
+    amountCents: amountCents,
+    remainingCents: remainingCents,
+    ibanMatches: ibanMatches,
+    creditedCents: creditedCents,
+  );
 }
 
 /// Why a bill is suggested for a movement out.

@@ -5,6 +5,9 @@
 // answers what its test says, and the release check reads only released apps; this reads the app as it stands: the
 // columns of each `from('t')` chain (select, order, filters, insert, update) against the data dictionary and what the
 // migrations of the tree add to it.
+//
+// #5918 -- and every column it reads may be read by somebody signed in: the list of receipts compared two columns of the
+// stock that exist and are closed, so the server refused the question each time and a hint was missing for everyone.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -60,7 +63,70 @@ void main() {
     },
   );
 
+  test('every column the app reads may be read by somebody signed in (#5918)', () {
+    final tree = migrationColumns(migrations, system: system);
+    final dictionary = dictionaryColumns(
+      File('docs/database/columns.csv').readAsStringSync(),
+    );
+    final contract = extractTree(Directory.current.path);
+    final grants = File('assets/instance/grants.txt').readAsLinesSync();
+    expect(grants.where((l) => l.startsWith('stock_movements.')), isNotEmpty);
+    expect(
+      closedColumns(
+        {for (final t in contract.tables.values) t.name: t.reads},
+        grants: grants,
+        known: {
+          for (final t in contract.tables.keys)
+            t: {...?dictionary[t], ...?tree.columns[t]},
+        },
+      ),
+      isEmpty,
+      reason:
+          'the server refuses the whole question for a column that is closed: read it through a function that checks '
+          'who asks, or open the column in a migration when everybody who sees the row may see it',
+    );
+  });
+
   group('the check can fail, and names what failed', () {
+    List<String> closed(String source) {
+      final c = ConsumerContract();
+      extractInto(c, 'lib/planted.dart', source);
+      return closedColumns(
+        {for (final t in c.tables.values) t.name: t.reads},
+        grants: const [
+          '# a comment',
+          'moves.id authenticated select',
+          'moves.cost authenticated insert',
+          'rooms authenticated select',
+        ],
+        known: const {
+          'moves': {'id', 'cost'},
+          'rooms': {'id', 'name'},
+        },
+      );
+    }
+
+    test('a closed column is found where it is selected, compared or ordered by, and so is a question for all', () {
+      const closedCost = 'lib/planted.dart:1: moves.cost may not be read by somebody signed in';
+      expect(closed("f(c) => c.from('moves').select('id, cost');"), [closedCost]);
+      expect(closed("f(c) => c.from('moves').select('id').eq('cost', 1);"), [closedCost]);
+      expect(closed("f(c) => c.from('moves').select('id').order('cost');"), [closedCost]);
+      const closedAll = 'lib/planted.dart:1: moves.* may not be read by somebody signed in';
+      expect(closed("f(c) => c.from('moves').select();"), [closedAll]);
+      expect(closed("f(c) => c.from('moves').select('*');"), [closedAll]);
+    });
+
+    test('an open table, an open column, a column that is only written and a computed field pass', () {
+      expect(
+        closed(
+          "f(c) => c.from('rooms').select();\n"
+          "g(c) => c.from('moves').select('id, worth').eq('id', 1);\n"
+          "h(c) => c.from('moves').insert({'cost': 1});",
+        ),
+        isEmpty,
+      );
+    });
+
     final dictionary = dictionaryColumns(
       'schema,object,kind,position,column,type\n'
       'public,session_bookings,table,1,id,uuid\n'
