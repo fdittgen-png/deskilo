@@ -293,9 +293,9 @@ recorded below from the first runs that carried it.
 
 `docs/ci/master-ruleset.json` demands, for `master`: a pull request
 (without an approval), the three checks `analyze · l10n gate · test ·
-coverage`, `quality · database` and `quality · report` (branches need not
-be up to date), no force push and no deletion. The repository administrator
-may bypass them. Why the second and third check are there: on 2026-09-20
+coverage`, `quality · database` and `quality · report` (run with the newest
+master in the branch), no force push and no deletion. The repository
+administrator may bypass them. Why the second and third check are there: on 2026-09-20
 pull requests #1569, #1571, #1573 and #1574 merged with both red, one cause,
 while the one check required then was green.
 
