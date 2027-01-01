@@ -63,7 +63,6 @@ enum DeploymentEntity {
   sessionSettings('session_settings'),
   priceRules('price_rules'),
   spaceRental('space_rental'),
-  numberSequences('number_sequences'),
 
   /// An entity this app does not name.
   unknown('');
