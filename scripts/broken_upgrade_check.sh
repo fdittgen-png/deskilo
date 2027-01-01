@@ -136,7 +136,8 @@ same() { diff "$WORK/$1" "$WORK/$2" > "$OUT/$2.diff" || { cut -c1-300 "$OUT/$2.d
 
 # Every record that a backup carries, one per line: its table, its id, and a digest of what stands in it without the system
 # columns. A table without a business is mostly a list the migrations write themselves, each time under new ids and at another
-# moment: there the rest counts, as in scripts/upgrade_equivalence.sql. What belongs to the installation (scripts/recovery/authority.py) is another one in each by right.
+# moment: there the rest counts, as in scripts/upgrade_equivalence.sql. Nor does the number of a counter in them: what a broken
+# migration took of a counter does not come back, so the next one is higher. What belongs to the installation (scripts/recovery/authority.py) is another one in each by right.
 records() {
   { printf "create temp table stays (name text);\n"
     PYTHONPATH="$HERE/recovery" python3 -B -c "from authority import EXCLUDED
@@ -146,7 +147,7 @@ select format('select %L || '' '' || %s || '' '' || md5((to_jsonb(r) - %L::text[
               c.relname, case when o.owned then 'r.id' else '''-''' end,
               public.system_column_names() || array(
                 select a.attname::text from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped and not o.owned
-                   and a.atttypid in ('uuid'::regtype, 'timestamptz'::regtype, 'timestamp'::regtype)), c.relname)
+                   and (a.attidentity <> '' or a.atttypid in ('uuid'::regtype, 'timestamptz'::regtype, 'timestamp'::regtype))), c.relname)
   from pg_class c
  cross join lateral (select count(*) = 2 as owned from pg_attribute a
                       where a.attrelid = c.oid and a.attname in ('id', 'workspace_id') and not a.attisdropped) o
