@@ -58,6 +58,10 @@ class Stripe(http.server.BaseHTTPRequestHandler):
         sid = self.path.rsplit('/', 1)[-1]
         if self.path.startswith('/v1/checkout/sessions/') and sid in sessions:
             return self._json(200, sessions[sid])
+        # the fee of a payment, asked for once it is settled: no balance transaction is reported yet
+        intent = urllib.parse.urlparse(self.path).path.rsplit('/', 1)[-1]
+        if self.path.startswith('/v1/payment_intents/') and intent.removeprefix('pi_') in sessions:
+            return self._json(200, {'id': intent, 'object': 'payment_intent', 'latest_charge': {'balance_transaction': None}})
         self._json(404, {'error': {'message': f'No such checkout.session: {sid}'}})
 
     def log_message(self, *a):
