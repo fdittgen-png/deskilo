@@ -133,6 +133,17 @@ while :; do
     while [ -e "$S/autopilot_incomplete" ]; do sleep 30; done
     log "batch $N: autopilot_incomplete is removed; checking again"; continue
   fi
+  # 1 Jan 2027 (owner): a green batch is merged only when those checks ran with the newest master in it. 10: it took master
+  # in, so its head moved (the milestone follows at the top of the loop) and the checks run again.
+  tm=$(bash "$S/take_master.sh" "$N" 2>&1); rc=$?; [ -z "$tm" ] || log "batch $N: $tm"
+  case $rc in
+    0) ;;
+    10) git fetch -q origin; [ "$(git rev-parse "origin/int/v3-r$N")" = "$head" ] || continue ;;
+    *) was=$(git ls-remote origin "refs/heads/int/v3-r$N" "refs/heads/int/v3-r$((N+1))" refs/heads/master)
+       log "batch $N PR #$PR is green and waits (take_master exit $rc): the Lead merges master in"
+       while [ "$(git ls-remote origin "refs/heads/int/v3-r$N" "refs/heads/int/v3-r$((N+1))" refs/heads/master)" = "$was" ]; do sleep 90; done
+       continue ;;
+  esac
   # The squash commit text is the curated PR body, not GitHub's default (every commit message):
   # a reverted item's own "Closes #N" rode in through its commit text and closed its issue anyway.
   bf="$S/autopilot_squash_body_r$N.md"; gh pr view "$PR" --json body --jq .body > "$bf" 2>/dev/null

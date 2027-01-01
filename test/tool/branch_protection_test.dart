@@ -90,12 +90,12 @@ void main() {
       expect('MISSING'.allMatches(r.out), hasLength(1));
     });
 
-    test('strict mode switched on is drift; stronger or further rules are not', () {
-      final strict = _committed();
-      _parameters(strict, 'required_status_checks')['strict_required_status_checks_policy'] = true;
-      final drift = run(['verify'], files: {'rules.json': jsonEncode(strict)});
+    test('strict mode switched off is drift; stronger or further rules are not', () {
+      final loose = _committed();
+      _parameters(loose, 'required_status_checks')['strict_required_status_checks_policy'] = false;
+      final drift = run(['verify'], files: {'rules.json': jsonEncode(loose)});
       expect(drift.code, 1, reason: drift.out);
-      expect(drift.out, contains('strict_required_status_checks_policy is not false'));
+      expect(drift.out, contains('strict_required_status_checks_policy is not true'));
 
       final more = _committed();
       _parameters(more, 'pull_request')
