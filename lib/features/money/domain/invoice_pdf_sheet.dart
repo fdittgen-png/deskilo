@@ -100,17 +100,16 @@ class InvoiceSheet {
   String get issuedByLine => strings.issuedByLine(invoice.issuerName);
   String get replacesLine => strings.replacesLine(invoice.replacesNumber);
 
-  int get chargesCents => invoice.lines
-      .where((l) => l.amountCents > 0)
-      .fold(0, (sum, l) => sum + l.amountCents);
-  int get paymentsCents => invoice.lines
-      .where((l) => l.amountCents < 0)
-      .fold(0, (sum, l) => sum + l.amountCents);
+  /// The lines that sell something or give it back: each prints its rate.
+  late final List<InvoiceLine> supplies = invoice.bookedLines.supplies;
+
+  int get chargesCents => invoice.chargesCents;
+  int get paymentsCents => invoice.takenOffCents;
   // The VAT contained in the charges (0072). Prices are VAT-inclusive, so
   // the breakdown EXPLAINS the total rather than adding to it — which is
   // why the net sits above the charges line, not beside it.
   List<InvoiceVatTotal> get vatTotals =>
-      invoice.vatTotals.where((t) => t.vatCents > 0).toList();
+      invoice.vatTotals.where((t) => t.vatCents != 0).toList();
   bool get showVat => vatTotals.isNotEmpty;
 
   /// The per-line rate column: VAT documents only (a sales-tax line quotes a net price).

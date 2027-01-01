@@ -782,6 +782,18 @@
   "@accountingExportsTitle": {
     "description": "#3616 the export history page title (short: the top bar holds it)"
   },
+  "accountingExportsWrong": "Files made before {day} count a deposit or a cancelled rental that an invoice takes off as a payment, and a month with payments only as a sale taken back. Export these again and tell your accountant: {files}",
+  "@accountingExportsWrong": {
+    "description": "Above the log of the files for the accountant: the files of the past that state an invoice wrongly. files is a list of periods with the format and the day of each file.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      }
+    }
+  },
   "accountingJournalBank": "Bank",
   "@accountingJournalBank": {
     "description": "#3470 business journals"

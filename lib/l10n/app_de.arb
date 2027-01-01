@@ -391,6 +391,7 @@
   "accountingExportsFingerprint": "Prüfsumme",
   "accountingExportsRows": "Zeilen",
   "accountingExportsTitle": "Exporte",
+  "accountingExportsWrong": "Dateien von vor dem {day} zählen eine Anzahlung oder eine stornierte Vermietung, die eine Rechnung abzieht, als Zahlung, und einen Monat nur mit Zahlungen als zurückgenommenen Verkauf. Exportieren Sie diese erneut und sagen Sie es Ihrer Buchhaltung: {files}",
   "accountingJournalBank": "Bank",
   "accountingJournalCharacter": "Kein Zeilenumbruch, Tabulator oder | hier: Die Exporte trennen ihre Felder damit.",
   "accountingJournalCode": "Code",

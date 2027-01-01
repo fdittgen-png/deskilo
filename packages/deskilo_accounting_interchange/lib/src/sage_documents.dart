@@ -171,12 +171,10 @@ class _Document {
     _sales(rows, blockers, groupOf);
     // #2365 — the payments an invoice itself netted were money in on its
     // date. A receipt carries no tax (T9): the tax was the invoice's.
-    if (!invoice.reversesSale) {
-      for (final line in invoice.lines.where((l) => l.isMoneyIn)) {
-        rows.add(
-          _row('SR', accounts.bank, 'Payment ${invoice.number}', -line.amountCents),
-        );
-      }
+    for (final line in invoice.moneyIn) {
+      rows.add(
+        _row('SR', accounts.bank, 'Payment ${invoice.number}', -line.amountCents),
+      );
     }
     // A PENDING match is a settlement still awaiting validation (0067):
     // money the workspace has not agreed it received.
@@ -211,13 +209,14 @@ class _Document {
 
   /// #2359 — one SI per rate line, each with its own code; a credit note
   /// is an SC with POSITIVE amounts (a negative SI moves the debtor the
-  /// wrong way). The split is the document's own frozen breakdown.
+  /// wrong way). The split is the document's own frozen breakdown, without
+  /// a rate that a deposit took off whole (#5850).
   void _sales(
     List<SageRow> rows,
     Set<SageBlocker> blockers,
     String Function(InvoiceVatTotal) groupOf,
   ) {
-    int amount(int cents) => invoice.reversesSale ? cents.abs() : cents;
+    int amount(int cents) => invoice.reversesSale ? -cents : cents;
     final parts = invoice.vatTotals.isEmpty
         ? [(net: invoice.netCents, tax: invoice.vatCents, group: '', category: 'O')]
         : [
@@ -230,6 +229,7 @@ class _Document {
               ),
           ];
     for (final p in parts) {
+      if (p.net == 0 && p.tax == 0) continue;
       final code = accounts.codeOf(
         p.group,
         p.category,

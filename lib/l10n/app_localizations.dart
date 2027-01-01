@@ -1070,6 +1070,12 @@ abstract class AppLocalizations {
   /// **'Exports'**
   String get accountingExportsTitle;
 
+  /// Above the log of the files for the accountant: the files of the past that state an invoice wrongly. files is a list of periods with the format and the day of each file.
+  ///
+  /// In en, this message translates to:
+  /// **'Files made before {day} count a deposit or a cancelled rental that an invoice takes off as a payment, and a month with payments only as a sale taken back. Export these again and tell your accountant: {files}'**
+  String accountingExportsWrong(String day, String files);
+
   /// #3470 business journals
   ///
   /// In en, this message translates to:

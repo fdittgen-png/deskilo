@@ -585,6 +585,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get accountingExportsTitle => 'Exportaciones';
 
   @override
+  String accountingExportsWrong(String day, String files) {
+    return 'Los archivos hechos antes del $day cuentan como pago el anticipo o el alquiler anulado que descuenta una factura, y como venta devuelta un mes que solo tiene pagos. Expórtelos de nuevo y avise a su contable: $files';
+  }
+
+  @override
   String get accountingJournalBank => 'Banco';
 
   @override

@@ -391,6 +391,7 @@
   "accountingExportsFingerprint": "Impronta",
   "accountingExportsRows": "Righe",
   "accountingExportsTitle": "Esportazioni",
+  "accountingExportsWrong": "I file creati prima del {day} contano come pagamento l'acconto o il noleggio annullato che una fattura detrae, e come vendita ripresa un mese con soli pagamenti. Li esporti di nuovo e avvisi il suo commercialista: {files}",
   "accountingJournalBank": "Banca",
   "accountingJournalCharacter": "Niente a capo, tabulazioni né | qui: le esportazioni separano i loro campi con essi.",
   "accountingJournalCode": "Codice",

@@ -16,19 +16,16 @@ import 'package:deskilo/core/i18n/money_format.dart';
 import 'package:deskilo/core/jurisdiction/installed_invoice_rules.dart';
 import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
 import 'package:deskilo/core/time/clock.dart';
-import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/application/channel_einvoice_xml.dart';
-import 'package:deskilo/features/money/domain/accountant_csv.dart';
-import 'package:deskilo/features/money/domain/accounting_journals.dart';
 import 'package:deskilo/features/money/domain/report_data.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xml/xml.dart';
 
 import '../features/money/support/datev_collective.dart';
+import '../helpers/made_up_books.dart';
 import '../helpers/made_up_documents.dart';
 
 /// How many documents each rule is asked of.
@@ -288,41 +285,6 @@ void main() {
   });
 }
 
-final _deposit = _asKnown(
-  5850,
-  'a deposit that is taken off is held for a payment',
-  (d) => d.takesDepositOff,
-);
-final _depositBack = _asKnown(
-  5850,
-  'the export stops at a credit note that gives a deposit back',
-  (d) => d.givenBack.keys.any((i) => d.lines[i] is TakenOff),
-);
-final _rental = _asKnown(
-  5850,
-  'a cancelled rental that gives VAT back is not taken off the charges',
-  (d) => d.givesRentalBack,
-);
-final _onlyMoney = _asKnown(
-  5850,
-  'the payments of a month without charges are no money on the bank account',
-  (d) => d.chargesNothing && d.takesOff(MadeUpCredit.payment),
-);
-final _onlyCredits = _asKnown(
-  5850,
-  'a month without charges takes a sale back that never was',
-  (d) => d.chargesNothing,
-);
-final _owed = _asKnown(
-  5850,
-  'a month that owes the member states what it owes as its gross',
-  (d) => d.isMonth && d.invoice.totalCents < 0,
-);
-final _givenBackAsMoney = _asKnown(
-  5850,
-  'a credit note prints what it gives back as payments',
-  (d) => d.partCreditNote != null,
-);
 final _netted = _asKnown(
   5853,
   'GrossTotal is without the money that a month took off',
@@ -359,30 +321,13 @@ _Known _asKnown(int issue, String what, bool Function(MadeUpDocument) of) =>
 
 /// What is broken today, by the rule that finds it.
 final _known = <_Rule, List<_Known>>{
-  _modelAddsUp: [_deposit, _rental],
-  _paperAddsUp: [_deposit, _rental, _givenBackAsMoney],
-  _accountantFileAddsUp: [_deposit, _rental, _owed],
-  _accountantFileComesToZero: [_deposit],
-  _fecBalances: [_deposit, _rental],
-  _fecBank: [_deposit, _onlyMoney],
-  _fecIsTheDocument: [_deposit, _rental, _onlyCredits],
-  _fecComesToZero: [_deposit],
-  _datevBank: [_deposit, _onlyMoney],
-  _datevIsTheDocument: [_deposit, _rental, _onlyCredits],
-  _datevAddsNoVat: [_deposit, _rental, _onlyCredits, _withoutVat],
-  _datevComesToZero: [_deposit],
-  _sageBank: [_deposit, _onlyMoney],
-  _safTGross: [_depositBack, _netted],
-  _safTHasItsLines: [_deposit, _rental, _creditNote],
-  _safTBalances: [_deposit, _rental],
+  _datevAddsNoVat: [_withoutVat],
+  _safTGross: [_netted],
+  _safTHasItsLines: [_creditNote],
   _safTNamesTheCreditNote: [_creditNote],
-  _safTSaysWhyNoVat: [_depositBack, _withoutVatInSafT],
+  _safTSaysWhyNoVat: [_withoutVatInSafT],
   _safTNamesItsMaker: [_maker],
-  _safTBank: [_deposit, _onlyMoney],
-  _safTIsTheDocument: [_deposit, _rental, _onlyCredits],
-  _safTLedgerComesToZero: [_deposit],
   _safTDocumentsComeToZero: [_wholeCreditNote],
-  _ciiStates: [_rental],
 };
 
 final _made =
@@ -536,36 +481,9 @@ String? _paperAddsUp(MadeUpDocument document) => _first([
         ],
 ]);
 
-/// The rows of the accountant's file over [invoices], each cell under the name of its column.
-Map<String, Map<String, String>> _accountantRows(
-  List<Invoice> invoices,
-  Map<String, InvoiceMatch> matches,
-) {
-  final cell = RegExp(r'(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))');
-  final rows = [
-    for (final line in const LineSplitter().convert(
-      buildAccountantCsv(
-        invoices: invoices,
-        matches: matches,
-        generatedAt: DateTime(2027),
-        workspaceName: 'Test Business',
-      ),
-    ))
-      if (!line.startsWith('#') && line.isNotEmpty)
-        [
-          for (final m in cell.allMatches(line))
-            m.group(1)?.replaceAll('""', '"') ?? m.group(2) ?? '',
-        ],
-  ];
-  return {
-    for (final row in rows.skip(1))
-      row.first: Map.fromIterables(rows.first, row),
-  };
-}
-
 String? _accountantFileAddsUp(MadeUpDocument document) {
-  final rows = _accountantRows(document.issued, document.matches);
-  int minor(String text) => _minor(text, document.home.digits);
+  final rows = accountantRowsOf(document.issued, document.matches);
+  int minor(String text) => minorOf(text, document.home.digits);
   return _first([
     for (final invoice in document.issued)
       if (rows[invoice.number]! case final row) ...[
@@ -619,7 +537,7 @@ String? _modelComesToZero(MadeUpDocument document) => _first([
 ]);
 
 String? _accountantFileComesToZero(MadeUpDocument document) {
-  final rows = _accountantRows([
+  final rows = accountantRowsOf([
     document.invoice,
     document.wholeCreditNote,
   ], const {}).values;
@@ -629,93 +547,18 @@ String? _accountantFileComesToZero(MadeUpDocument document) {
         'the $column',
         rows.fold<int>(
           0,
-          (sum, row) => sum + _minor(row[column]!, document.home.digits),
+          (sum, row) => sum + minorOf(row[column]!, document.home.digits),
         ),
         0,
       ),
   ]);
 }
 
-/// The rows of the tax reference that [country] can use. An account is looked up for every line of every document, and each
-/// time in all rows of the set it is asked of.
-TaxReferenceSet _referenceOf(String country) => TaxReferenceSet([
-  for (final row in ActiveTaxReference.current.rows)
-    if (row.country == country || row.country == taxReferenceAnyCountry) row,
-], origin: ActiveTaxReference.current.origin);
-
-/// Decimal text in the smallest unit of a currency with [digits]: '-12.5' is -1250.
-int _minor(String text, int digits) {
-  final [whole, ...part] = text
-      .replaceFirst('-', '')
-      .replaceFirst(',', '.')
-      .split('.');
-  final minor = int.parse(
-    '$whole${(part.firstOrNull ?? '').padRight(digits, '0')}',
-  );
-  return text.startsWith('-') ? -minor : minor;
-}
-
 // ── the FEC ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-final _fecAccounts = FecAccounts(
-  reference: _referenceOf('FR'),
-  chartCountry: 'FR',
-  journals: accountingJournalsOf(const {}),
-);
-
-/// What stands in the FEC: the entry, the account and the amount, a debit above zero.
-Iterable<({String entry, String account, int cents})> _fecRows(
-  MadeUpDocument document,
-  List<Invoice> invoices,
-  Map<String, InvoiceMatch> matches,
-) => [
-  for (final line
-      in const LineSplitter()
-          .convert(
-            buildFecFile(
-              FecRequest(
-                currency: document.home.currency,
-                invoices: invoices,
-                matches: matches,
-                company: document.seller,
-                accounts: _fecAccounts,
-                lineText: (line) => line.label,
-                reference: ActiveTaxReference.current,
-                dayOf: WorkspaceTime.dateOf,
-              ),
-            ),
-          )
-          .skip(1))
-    if (line.split('\t') case final cells)
-      (
-        entry: cells[fecColumns.indexOf('EcritureNum')],
-        account: cells[fecColumns.indexOf('CompteNum')],
-        cents:
-            _minor(cells[fecColumns.indexOf('Debit')], 2) -
-            _minor(cells[fecColumns.indexOf('Credit')], 2),
-      ),
-];
-
-/// The sum of [cents] of [rows] by [key].
-Map<K, int> _sums<T, K>(
-  Iterable<T> rows,
-  K Function(T) key,
-  int Function(T) cents,
-) {
-  final sums = <K, int>{};
-  for (final row in rows) {
-    sums.update(
-      key(row),
-      (sum) => sum + cents(row),
-      ifAbsent: () => cents(row),
-    );
-  }
-  return sums;
-}
-
 String? _fecBalances(MadeUpDocument document) => _first([
-  for (final MapEntry(key: entry, value: cents) in _sums(
-    _fecRows(document, document.issued, document.matches),
+  for (final MapEntry(key: entry, value: cents) in sumsOf(
+    fecRowsOf(document, document.issued, document.matches),
     (r) => r.entry,
     (r) => r.cents,
   ).entries)
@@ -739,11 +582,11 @@ String? _isTheDocument(
 ]);
 
 String? _fecIsTheDocument(MadeUpDocument document) {
-  final rows = _fecRows(document, document.issued, document.matches);
+  final rows = fecRowsOf(document, document.issued, document.matches);
   int on(Invoice invoice, bool Function(String account) of) => rows
       .where(
         (r) =>
-            r.entry == '${_fecAccounts.journals.sales.code}-${invoice.number}',
+            r.entry == '${madeUpFecAccounts.journals.sales.code}-${invoice.number}',
       )
       .where((r) => of(r.account))
       .fold<int>(0, (sum, r) => sum + r.cents);
@@ -751,8 +594,8 @@ String? _fecIsTheDocument(MadeUpDocument document) {
     for (final invoice in document.issued)
       _isTheDocument(
         invoice,
-        customer: on(invoice, (a) => a == _fecAccounts.customers),
-        revenue: on(invoice, (a) => a == _fecAccounts.revenue),
+        customer: on(invoice, (a) => a == madeUpFecAccounts.customers),
+        revenue: on(invoice, (a) => a == madeUpFecAccounts.revenue),
         vat: on(invoice, (a) => a.startsWith('445')),
       ),
   ]);
@@ -760,18 +603,18 @@ String? _fecIsTheDocument(MadeUpDocument document) {
 
 String? _fecBank(MadeUpDocument document) => _same(
   'the money on the bank account',
-  _sums(
-        _fecRows(document, document.issued, document.matches),
+  sumsOf(
+        fecRowsOf(document, document.issued, document.matches),
         (r) => r.account,
         (r) => r.cents,
-      )[_fecAccounts.bank] ??
+      )[madeUpFecAccounts.bank] ??
       0,
   document.received,
 );
 
 String? _fecComesToZero(MadeUpDocument document) => _first([
-  for (final MapEntry(key: account, value: cents) in _sums(
-    _fecRows(document, [document.invoice, document.wholeCreditNote], const {}),
+  for (final MapEntry(key: account, value: cents) in sumsOf(
+    fecRowsOf(document, [document.invoice, document.wholeCreditNote], const {}),
     (r) => r.account,
     (r) => r.cents,
   ).entries)
@@ -779,11 +622,6 @@ String? _fecComesToZero(MadeUpDocument document) => _first([
 ]);
 
 // ── DATEV ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
-
-final _datevAccounts = DatevAccounts(
-  reference: _referenceOf('DE'),
-  chartCountry: 'DE',
-);
 
 /// Whether every reason for no VAT is one that #5853 names an account for. A German chart has none for a sale that is zero-rated or
 /// outside the scope of VAT, so an export that stops there is right.
@@ -793,59 +631,28 @@ bool _datevTakes(MadeUpDocument document) =>
           line.vatPercent > 0 || !const {'Z', 'O'}.contains(line.vatCategory),
     );
 
-/// The bookings of [invoices] and [matches].
-List<DatevBooking> _datevBookings(
-  MadeUpDocument document,
-  List<Invoice> invoices,
-  Map<String, InvoiceMatch> matches,
-) => datevWriterOf(
-  DatevRequest(
-    currency: document.home.currency,
-    invoices: invoices,
-    matches: matches,
-    accounts: _datevAccounts,
-    from: DateTime(2026),
-    to: DateTime(2026, 12, 31),
-    generatedAt: DateTime(2027),
-    consultantNumber: '1001',
-    clientNumber: '1',
-    detail: datevCollective,
-    dayOf: WorkspaceTime.dateOf,
-  ),
-).bookings;
-
 final _datevKept = Expando<List<DatevBooking>>();
 
 /// The bookings of all that was issued.
 List<DatevBooking> _datevOfIssued(MadeUpDocument document) =>
-    _datevKept[document] ??= _datevBookings(
+    _datevKept[document] ??= datevBookingsOf(
       document,
       document.issued,
       document.matches,
-    );
-
-/// What [bookings] put on [account].
-int _datevOn(String account, Iterable<DatevBooking> bookings) =>
-    bookings.fold<int>(
-      0,
-      (sum, b) =>
-          sum +
-          (b.debit == account ? b.cents : 0) -
-          (b.credit == account ? b.cents : 0),
     );
 
 /// The bookings that sell or take a sale back: no money and nothing given up.
 Iterable<DatevBooking> _datevSales(Iterable<DatevBooking> bookings) =>
     bookings.where(
       (b) => ![
-        _datevAccounts.bank,
-        _datevAccounts.writeOff,
+        madeUpDatevAccounts.bank,
+        madeUpDatevAccounts.writeOff,
       ].any((account) => b.debit == account || b.credit == account),
     );
 
 String? _datevBank(MadeUpDocument document) => _same(
   'the money on the bank account',
-  _datevOn(_datevAccounts.bank, _datevOfIssued(document)),
+  datevOn(madeUpDatevAccounts.bank, _datevOfIssued(document)),
   document.received,
 );
 
@@ -855,7 +662,7 @@ String? _datevIsTheDocument(MadeUpDocument document) {
     for (final invoice in document.issued)
       _same(
         '${invoice.number}: what its bookings sell',
-        _datevOn(
+        datevOn(
           datevCollective.debtors['customer']!,
           sales.where((b) => b.documentRef == invoice.number),
         ),
@@ -868,11 +675,11 @@ String? _datevAddsNoVat(MadeUpDocument document) {
   final sales = _datevSales(_datevOfIssued(document));
   return _first([
     for (final percent in document.home.rates)
-      if (_datevAccounts.revenueAt(percent) case final account)
+      if (madeUpDatevAccounts.revenueAt(percent) case final account)
         for (final invoice in document.issued)
           _same(
             '${invoice.number}: what is on account $account, which adds $percent %,',
-            -_datevOn(
+            -datevOn(
               account,
               sales.where((b) => b.documentRef == invoice.number),
             ),
@@ -884,7 +691,7 @@ String? _datevAddsNoVat(MadeUpDocument document) {
 }
 
 String? _datevComesToZero(MadeUpDocument document) {
-  final bookings = _datevBookings(document, [
+  final bookings = datevBookingsOf(document, [
     document.invoice,
     document.wholeCreditNote,
   ], const {});
@@ -892,33 +699,17 @@ String? _datevComesToZero(MadeUpDocument document) {
     for (final account in {
       for (final b in bookings) ...[b.debit, b.credit],
     })
-      _same('what is left on account $account', _datevOn(account, bookings), 0),
+      _same('what is left on account $account', datevOn(account, bookings), 0),
   ]);
 }
 
 // ── Sage ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-final _sageReference = _referenceOf('GB');
-final _sageAccounts = SageAccounts(reference: _sageReference);
-
-SageAuditTrail _sage(MadeUpDocument document) => sageRowsOfInvoices(
-  invoices: document.issued,
-  matches: document.matches,
-  accounts: _sageAccounts,
-  customers: const SageCustomers(
-    memberNumbers: {'customer': 'C1'},
-    sellerCountry: 'GB',
-  ),
-  baseCurrency: document.home.currency,
-  groupOf: (total) =>
-      _sageReference.groupOfRate('GB', total.percent, total.category),
-);
-
 /// Whether Sage has a code for every line: it has none for goods to another member state.
-bool _sageTakes(MadeUpDocument document) => _sage(document).blockers.isEmpty;
+bool _sageTakes(MadeUpDocument document) => sageOf(document).blockers.isEmpty;
 
 String? _sageStates(MadeUpDocument document) {
-  final rows = _sage(document).rows;
+  final rows = sageOf(document).rows;
   int stated(Invoice invoice, int Function(SageRow) minor) => rows
       .where((r) => r.reference == invoice.number)
       .fold<int>(
@@ -947,92 +738,36 @@ String? _sageStates(MadeUpDocument document) {
 
 String? _sageBank(MadeUpDocument document) => _same(
   'the money on the bank account',
-  _sage(document).rows
-      .where((r) => r.nominal == _sageAccounts.bank)
+  sageOf(document).rows
+      .where((r) => r.nominal == madeUpSageAccounts.bank)
       .fold<int>(0, (sum, r) => sum + (r.type == 'SP' ? -1 : 1) * r.netMinor),
   document.received,
 );
 
 // ── SAF-T ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-const _safTAccounts = SafTLedgerAccounts(
-  customers: '411',
-  revenue: '706',
-  bank: '512',
-  vat: '4457',
-  writeOff: '654',
-);
-
-XmlDocument _safT(
-  MadeUpDocument document,
-  List<Invoice> invoices,
-  Map<String, InvoiceMatch> matches,
-) => XmlDocument.parse(
-  buildSafTFile(
-    SafTRequest(
-      invoices: invoices,
-      matches: matches,
-      company: document.seller,
-      currency: document.home.currency,
-      softwareVersion: '1',
-      createdAt: DateTime(2027),
-      lineText: (line) => line.label,
-      profile: document.home == MadeUpHome.portugal
-          ? SafTProfile.portugal
-          : SafTProfile.generic,
-      ledgerAccounts: _safTAccounts,
-      reference: ActiveTaxReference.current,
-    ),
-  ),
-);
-
 final _safTKept = Expando<XmlDocument>();
 
 /// The file over all that was issued.
 XmlDocument _safTOfIssued(MadeUpDocument document) =>
-    _safTKept[document] ??= _safT(document, document.issued, document.matches);
-
-/// The text of the first [name] in [node].
-String _text(XmlNode node, String name) =>
-    node.findAllElements(name).first.innerText;
-
-/// The amounts of every [name] in [node].
-int _all(XmlNode node, String name) => node
-    .findAllElements(name)
-    .fold<int>(0, (sum, e) => sum + _minor(e.innerText, 2));
-
-/// What a line, a transaction or an invoice of the file puts on [account], a debit above zero.
-int _safTOn(String account, Iterable<XmlElement> lines) => lines
-    .where((line) => _text(line, 'AccountID') == account)
-    .fold<int>(
-      0,
-      (sum, line) =>
-          sum + _all(line, 'DebitAmount') - _all(line, 'CreditAmount'),
-    );
-
-Iterable<XmlElement> _safTLedgerLines(XmlDocument file) => [
-  for (final ledger in file.findAllElements('GeneralLedgerEntries')) ...[
-    ...ledger.findAllElements('DebitLine'),
-    ...ledger.findAllElements('CreditLine'),
-  ],
-];
+    _safTKept[document] ??= safTOf(document, document.issued, document.matches);
 
 String? _safTBalances(MadeUpDocument document) => _first([
   for (final entry in _safTOfIssued(document).findAllElements('Transaction'))
     _same(
-      'the credit of entry ${_text(entry, 'TransactionID')}',
-      _all(entry, 'CreditAmount'),
-      _all(entry, 'DebitAmount'),
+      'the credit of entry ${textOf(entry, 'TransactionID')}',
+      amountOf(entry, 'CreditAmount'),
+      amountOf(entry, 'DebitAmount'),
     ),
 ]);
 
 String? _safTIsTheDocument(MadeUpDocument document) {
   final entries = {
     for (final e in _safTOfIssued(document).findAllElements('Transaction'))
-      _text(e, 'TransactionID'): e,
+      textOf(e, 'TransactionID'): e,
   };
   int on(Invoice invoice, String account) => switch (entries[invoice.number]) {
-    final entry? => _safTOn(account, [
+    final entry? => safTOn(account, [
       ...entry.findAllElements('DebitLine'),
       ...entry.findAllElements('CreditLine'),
     ]),
@@ -1042,16 +777,16 @@ String? _safTIsTheDocument(MadeUpDocument document) {
     for (final invoice in document.issued)
       _isTheDocument(
         invoice,
-        customer: on(invoice, _safTAccounts.customers),
-        revenue: on(invoice, _safTAccounts.revenue),
-        vat: on(invoice, _safTAccounts.vat),
+        customer: on(invoice, madeUpSafTAccounts.customers),
+        revenue: on(invoice, madeUpSafTAccounts.revenue),
+        vat: on(invoice, madeUpSafTAccounts.vat),
       ),
   ]);
 }
 
 String? _safTBank(MadeUpDocument document) => _same(
   'the money on the bank account',
-  _safTOn(_safTAccounts.bank, _safTLedgerLines(_safTOfIssued(document))),
+  safTOn(madeUpSafTAccounts.bank, safTLedgerLines(_safTOfIssued(document))),
   document.received,
 );
 
@@ -1061,7 +796,7 @@ int _safTLines(XmlElement invoice) => invoice
     .fold<int>(
       0,
       (sum, line) =>
-          sum + _all(line, 'CreditAmount') - _all(line, 'DebitAmount'),
+          sum + amountOf(line, 'CreditAmount') - amountOf(line, 'DebitAmount'),
     );
 
 /// The first problem that [look] finds in a document of the SAF-T file.
@@ -1071,7 +806,7 @@ String? _inSafT(
 ) {
   final file = _safTOfIssued(document);
   final byNumber = {
-    for (final e in file.findAllElements('Invoice')) _text(e, 'InvoiceNo'): e,
+    for (final e in file.findAllElements('Invoice')) textOf(e, 'InvoiceNo'): e,
   };
   return _first([
     for (final invoice in document.issued)
@@ -1084,7 +819,7 @@ String? _safTGross(MadeUpDocument document) =>
     _inSafT(document, (invoice, stated) {
       String? same(String what, String name, int due) => _same(
         '${invoice.number}: its $what',
-        invoice.isCreditNote ? _all(stated, name).abs() : _all(stated, name),
+        invoice.isCreditNote ? amountOf(stated, name).abs() : amountOf(stated, name),
         invoice.isCreditNote ? due.abs() : due,
       );
       return _first([
@@ -1106,7 +841,7 @@ String? _safTHasItsLines(MadeUpDocument document) => _inSafT(
 String? _safTNamesTheCreditNote(MadeUpDocument document) => _inSafT(
   document,
   (invoice, stated) =>
-      invoice.creditOfInvoiceId != null && _text(stated, 'InvoiceType') == 'FT'
+      invoice.creditOfInvoiceId != null && textOf(stated, 'InvoiceType') == 'FT'
       ? '${invoice.number}: a credit note says that it is an invoice (FT)'
       : null,
 );
@@ -1123,7 +858,7 @@ String _whyNoVat(XmlElement line) => [
 
 Iterable<String> _saidWithoutVat(XmlElement stated) => [
   for (final line in stated.findAllElements('Line'))
-    if (_minor(_text(line, 'TaxPercentage'), 2) == 0) _whyNoVat(line),
+    if (minorOf(textOf(line, 'TaxPercentage'), 2) == 0) _whyNoVat(line),
 ];
 
 /// What the file of a business in [home] says of a line without VAT, by the category of the line. Zero-rated is left out: not
@@ -1174,19 +909,19 @@ String? _safTSaysWhyNoVat(MadeUpDocument document) => _inSafT(document, (
 
 String? _safTNamesItsMaker(MadeUpDocument document) {
   final file = _safTOfIssued(document);
-  return _text(file, 'ProductCompanyTaxID') == _text(file, 'CompanyID')
+  return textOf(file, 'ProductCompanyTaxID') == textOf(file, 'CompanyID')
       ? 'the business is named as the maker of the program'
       : null;
 }
 
 XmlDocument _safTOfBoth(MadeUpDocument document) =>
-    _safT(document, [document.invoice, document.wholeCreditNote], const {});
+    safTOf(document, [document.invoice, document.wholeCreditNote], const {});
 
 String? _safTLedgerComesToZero(MadeUpDocument document) {
-  final lines = _safTLedgerLines(_safTOfBoth(document));
+  final lines = safTLedgerLines(_safTOfBoth(document));
   return _first([
-    for (final account in {for (final line in lines) _text(line, 'AccountID')})
-      _same('what is left on account $account', _safTOn(account, lines), 0),
+    for (final account in {for (final line in lines) textOf(line, 'AccountID')})
+      _same('what is left on account $account', safTOn(account, lines), 0),
   ]);
 }
 
@@ -1245,7 +980,7 @@ bool _leavesAsEInvoice(MadeUpDocument document) =>
 _Stated _ublTotals(MadeUpDocument document, Invoice invoice) {
   final file = XmlDocument.parse(buildInvoiceUbl(_input(document, invoice)))
       .rootElement;
-  int minor(String text) => _minor(text, document.home.digits);
+  int minor(String text) => minorOf(text, document.home.digits);
   int amount(XmlElement of, String name) =>
       of.findElements(name).fold<int>(0, (sum, e) => sum + minor(e.innerText));
   final totals = file.findElements('cac:LegalMonetaryTotal').single;
@@ -1253,7 +988,7 @@ _Stated _ublTotals(MadeUpDocument document, Invoice invoice) {
   return (
     givesBack: _givesBack(
       file.name.local == 'CreditNote',
-      _text(
+      textOf(
         file,
         file.name.local == 'CreditNote'
             ? 'cbc:CreditNoteTypeCode'
@@ -1277,7 +1012,7 @@ _Stated _ublTotals(MadeUpDocument document, Invoice invoice) {
       for (final part in tax.findElements('cac:TaxSubtotal'))
         if (part.findElements('cac:TaxCategory').single case final category)
           _rate(
-            _text(category, 'cbc:ID'),
+            textOf(category, 'cbc:ID'),
             category.findElements('cbc:Percent').firstOrNull?.innerText,
           ): (
             amount(part, 'cbc:TaxableAmount'),
@@ -1290,7 +1025,7 @@ _Stated _ublTotals(MadeUpDocument document, Invoice invoice) {
 _Stated _ciiTotals(MadeUpDocument document, Invoice invoice) {
   final file = XmlDocument.parse(buildInvoiceCii(_input(document, invoice)))
       .rootElement;
-  int minor(String text) => _minor(text, document.home.digits);
+  int minor(String text) => minorOf(text, document.home.digits);
   int amount(XmlElement of, String name) =>
       of.findElements(name).fold<int>(0, (sum, e) => sum + minor(e.innerText));
   final settlement = file
@@ -1302,7 +1037,7 @@ _Stated _ciiTotals(MadeUpDocument document, Invoice invoice) {
   return (
     givesBack: _givesBack(
       null,
-      _text(
+      textOf(
         file.findAllElements('rsm:ExchangedDocument').single,
         'ram:TypeCode',
       ),
@@ -1318,7 +1053,7 @@ _Stated _ciiTotals(MadeUpDocument document, Invoice invoice) {
     rates: {
       for (final part in settlement.findElements('ram:ApplicableTradeTax'))
         _rate(
-          _text(part, 'ram:CategoryCode'),
+          textOf(part, 'ram:CategoryCode'),
           part.findElements('ram:RateApplicablePercent').firstOrNull?.innerText,
         ): (
           amount(part, 'ram:BasisAmount'),

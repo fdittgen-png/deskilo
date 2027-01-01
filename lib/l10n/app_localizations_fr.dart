@@ -585,6 +585,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountingExportsTitle => 'Exports';
 
   @override
+  String accountingExportsWrong(String day, String files) {
+    return 'Les fichiers faits avant le $day comptent comme un paiement l’acompte ou la location annulée qu’une facture déduit, et comme une vente reprise un mois qui n’a que des paiements. Exportez-les à nouveau et prévenez votre comptable : $files';
+  }
+
+  @override
   String get accountingJournalBank => 'Banque';
 
   @override

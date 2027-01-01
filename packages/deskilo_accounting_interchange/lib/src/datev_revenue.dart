@@ -7,7 +7,6 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
-import 'document_booking.dart';
 
 /// The automatic revenue account of the rate [percent] in [reference]'s
 /// German [chart]: [base] for the standard rate and wherever the chart names
@@ -83,36 +82,21 @@ typedef DatevRevenueTarget = ({String account, String taxKey});
 /// One part of a document's sale: [cents] on [account] with [taxKey].
 typedef DatevRevenuePart = ({String account, String taxKey, int cents});
 
-/// #2365 — [cents] of [invoice] per revenue account and BU-Schlüssel of its
-/// rates: the positions of the document's sign summed per target, the last
-/// target taking what the sum leaves so the parts add up to [cents]. One
-/// target, one part: the document as before.
+/// #2365 — what [invoice] charges per revenue account and BU-Schlüssel of its
+/// rates: its positions summed per target, each rate less the deposit taken
+/// off it (#5850). The parts add up to `chargesCents` and are below zero on a
+/// credit note; a target that comes to nothing is left out.
 List<DatevRevenuePart> datevRevenueParts(
   Invoice invoice,
-  int cents,
   DatevRevenueTarget Function(double percent) targetAt,
 ) {
   final parts = <DatevRevenueTarget, int>{};
-  for (final line in invoice.lines) {
-    // A credit note's positions are negative, an invoice's charges positive.
-    final ofSign = invoice.reversesSale
-        ? line.amountCents < 0
-        : line.amountCents > 0;
-    if (!ofSign) continue;
+  for (final line in invoice.bookedLines.supplies) {
     final target = targetAt(line.vatPercent);
-    parts[target] = (parts[target] ?? 0) + line.amountCents.abs();
+    parts[target] = (parts[target] ?? 0) + line.amountCents;
   }
-  if (parts.length <= 1) {
-    final only = parts.keys.firstOrNull ?? targetAt(0);
-    return [(account: only.account, taxKey: only.taxKey, cents: cents)];
-  }
-  final out = <DatevRevenuePart>[];
-  var left = cents;
-  for (final (k, MapEntry(key: target, value: part))
-      in parts.entries.indexed) {
-    final take = k == parts.length - 1 ? left : part;
-    out.add((account: target.account, taxKey: target.taxKey, cents: take));
-    left -= take;
-  }
-  return out;
+  return [
+    for (final MapEntry(key: target, value: cents) in parts.entries)
+      if (cents != 0) (account: target.account, taxKey: target.taxKey, cents: cents),
+  ];
 }
