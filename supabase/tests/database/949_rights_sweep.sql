@@ -2,10 +2,20 @@
 -- utc-date-file: every date is a filler value or the start of a filler record; no call under test compares it with the business's day
 --
 -- Every function a signed-in person may execute and that names a workspace,
--- asked by two people who have no business there: a stranger, who runs a
--- workspace of their own, and a person who left, who was an administrator and
--- whose row stays as history. The functions come from the catalogue, so one
--- added next year without a check fails here on the day it is added.
+-- asked by people who have no business there: a stranger, who runs a
+-- workspace of their own, a person who left, who was an administrator and
+-- whose row stays as history, and three whose access is narrower than a
+-- member's or has ended (#5180): who may see one customer's bills, the same
+-- after that right was withdrawn, and a teacher whose engagement ended and who
+-- left. The functions come from the catalogue, so one added next year without a
+-- check fails here on the day it is added.
+--
+-- A function that names no workspace but takes some other id is asked too. What
+-- it says of a real row of the workspace is held against what it tells the
+-- owner: `hidden` when that is not the same.
+--
+-- And every table a signed-in person may read at all is read by the same people,
+-- and by a member without any right: what is not on a closed list is a fault.
 --
 -- Each function is called three times, because a check can hide behind an
 -- argument: with typed nulls; with a plausible value for every argument (an id
@@ -20,6 +30,8 @@
 --   refused   it said that this person may not
 --   empty     it ran and returned nothing: null, false, zero or an empty list
 --   other     every call stopped on an argument, before the right was asked
+--   hidden    it ran and returned nothing, or stopped on an argument, where the
+--             owner gets an answer (only of functions that name no workspace)
 --
 -- `answered` fails unless the function is a public reader, listed with its
 -- reason; `broken` always fails; `other` is a list that only shrinks.
@@ -30,7 +42,7 @@
 -- says what was closed, not who asked for it; the helper chains of
 -- 957_helper_rights.sql say the rest.
 begin;
-select plan(16);
+select plan(27);
 
 -- A function under test may raise a notice of its own, whose context would name it.
 set local client_min_messages = error;
@@ -51,7 +63,61 @@ insert into public_reader values
    'a guest asks to visit a workspace that admits guests: the request is their own record, and a host decides'),
   ('revoke_mcp_workspace_scope(text,uuid)', 'both', 'withdraws the caller''s own consents, and answers how many there were'),
   ('session_weeks_ahead(uuid)', 'both', 'the built-in planning horizon; row-level security hides the workspace''s own setting'),
-  ('submit_rights_request(uuid,text,text,uuid)', 'left', 'a person who left keeps the right to ask for their data, its correction or its erasure');
+  ('submit_rights_request(uuid,text,text,uuid)', 'left', 'a person who left keeps the right to ask for their data, its correction or its erasure'),
+  -- these name no workspace
+  ('desk_room_visible(uuid)', 'both', 'whether a room let to others hides the place: a part of the policies, which ask for the membership beside it'),
+  ('room_visible(uuid)', 'both', 'the same of the room itself: true for a room of the business''s own, and nothing of whose it is'),
+  ('level_visible(uuid)', 'both', 'the same of a level of the plan'),
+  ('field_answer_is_personal(uuid)', 'both', 'true for any member named: it reads nothing'),
+  ('file_change_allowed(text,text,uuid)', 'both', 'true for a name in no business''s folder: the policies of each bucket decide beside it'),
+  ('mark_instance_notice_read(uuid)', 'both', 'marks the caller''s own notices, and says how many there were'),
+  ('mcp_confirm_action(uuid,boolean)', 'both', 'answers only for the caller''s own confirmations: any other is not found'),
+  ('mcp_get_action_confirmation(uuid)', 'both', 'reads only the caller''s own confirmations: any other is not found'),
+  ('mcp_usage_summary_mine(uuid)', 'both', 'the caller''s own use of assistants, and the day it is counted from'),
+  ('message_mentions_within(text,uuid[])', 'both', 'rewrites the text it is given, and reads nothing'),
+  ('reservation_request_digest(uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,boolean)', 'both',
+   'a check sum of its arguments: it reads nothing'),
+  ('visible_account(uuid)', 'both', 'the public card of an account, with the fields its owner shows to the one who asks');
+
+-- What a person outside the workspace sees of its tables. Each line is a row of their own, or the row their right names;
+-- a fault here is counted, not named, for the reason above.
+create temp table own_rows (who text, tbl text, reason text not null check (length(reason) > 20), primary key (who, tbl)) on commit drop;
+insert into own_rows values
+  ('left', 'members', 'their own membership, with its state'),
+  ('left', 'member_term_changes', 'the end of their own membership'),
+  ('left', 'session_entitlements', 'the passes and trials they hold themselves'),
+  ('teacher_left', 'members', 'their own membership, with its state'),
+  ('teacher_left', 'member_term_changes', 'the end of their own membership'),
+  ('teacher_left', 'session_entitlements', 'the passes and trials they hold themselves'),
+  ('teacher_left', 'events', 'the event of their own leaving'),
+  ('payer', 'invoices', 'the one bill of the customer they pay for'),
+  ('payer', 'billing_access_grants', 'the right they were given themselves'),
+  ('payer_ended', 'billing_access_grants', 'the right they had, and when it was withdrawn');
+
+-- What a member without any right sees of them: what the business offers and where, and the rules a booking keeps to. People
+-- are named there by `members` alone; of `reservations` a member sees when a place is taken. Anything else, an amount, a
+-- customer, a supplier, a document, a message of others, is a fault. A new table a member may read joins the list with
+-- the change that makes it readable.
+create temp table of_members (tbl text primary key, kind text not null check (kind in ('offer', 'place', 'rule', 'people'))) on commit drop;
+insert into of_members values
+  ('accessories', 'offer'), ('credit_products', 'offer'), ('fee_bands', 'offer'), ('guest_pass_offers', 'offer'), ('packages', 'offer'),
+  ('plans', 'offer'), ('services', 'offer'), ('session_course_series', 'offer'), ('session_entitlement_products', 'offer'),
+  ('till_categories', 'offer'), ('vat_rates', 'offer'),
+  ('desks', 'place'), ('levels', 'place'), ('offices', 'place'), ('seats', 'place'), ('session_room_kinds', 'place'), ('session_rooms', 'place'),
+  ('sites', 'place'), ('workspaces', 'place'),
+  ('closure_days', 'rule'), ('counter_cash_reasons', 'rule'), ('expense_categories', 'rule'), ('number_sequences', 'rule'),
+  ('unit_conversions', 'rule'), ('validation_policies', 'rule'), ('workspace_role_members', 'rule'), ('workspace_roles', 'rule'),
+  ('workspace_units', 'rule'),
+  ('members', 'people'), ('reservations', 'people'), ('session_entitlements', 'people');
+
+-- Tables of no workspace: what the app itself brings, the same for everybody, and the caller's own.
+create temp table of_everybody (tbl text primary key) on commit drop;
+insert into of_everybody values
+  ('business_kinds'), ('installation_identity'), ('session_variants'), ('stock_reasons'),
+  ('cash_denominations'), ('counter_country_operations'), ('currency_reference'), ('deskilo_schema_version'),
+  ('exchange_rate_sources'), ('feature_registry_entries'), ('label_formats'), ('licence_plans'), ('privacy_notices'),
+  ('setting_definitions'), ('stock_location_kinds'), ('stock_units'), ('tax_reference'), ('template_field_entries'),
+  ('workspace_templates'), ('profiles');
 
 -- Every call to these stopped on an argument first. Some do so on purpose: they
 -- answer "no such booking" to a wrong id and to a person without the right alike,
@@ -217,16 +283,22 @@ $fill$;
 
 create temp table seed_ids (tbl text, id uuid) on commit drop;
 create temp table asked (who text primary key, claims text) on commit drop;
-create temp table outcome (fn text, who text, result text, code text, message text) on commit drop;
+create temp table outcome (named boolean, fn text, who text, result text, code text, message text) on commit drop;
 
 do $seed$
 declare
   u_host uuid := gen_random_uuid();
   u_stranger uuid := gen_random_uuid();
   u_left uuid := gen_random_uuid();
+  u_payer uuid := gen_random_uuid();
+  u_payer_ended uuid := gen_random_uuid();
+  u_teacher uuid := gen_random_uuid();
+  u_member uuid := gen_random_uuid();
   ws uuid; ws_own uuid; m_host uuid; v_id uuid; u record;
+  m_customer uuid; m_teacher uuid;
 begin
-  for u in select * from (values (u_host, 'host'), (u_stranger, 'stranger'), (u_left, 'left')) v(id, who) loop
+  for u in select * from (values (u_host, 'host'), (u_stranger, 'stranger'), (u_left, 'left'), (u_payer, 'payer'),
+                                 (u_payer_ended, 'payer_ended'), (u_teacher, 'teacher_left'), (u_member, 'member')) v(id, who) loop
     insert into auth.users (id, instance_id, aud, role, email, encrypted_password,
                             email_confirmed_at, created_at, updated_at)
     values (u.id, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
@@ -269,9 +341,28 @@ begin
    where id = ws;
   perform pg_temp.fill(ws, m_host);
 
+  insert into public.members (workspace_id, user_id, is_owner, is_admin) values (ws, u_member, false, false);
+  -- a customer without an account, whose bills somebody else may see; for one of the two that right was withdrawn
+  insert into public.members (workspace_id, user_id, is_admin, status, origin, subscription_pct, overage_policy)
+  values (ws, null, false, 'customer', 'delegated', 0, 'blocked') returning id into m_customer;
+  insert into public.billing_parties (member_id, workspace_id, company) values (m_customer, ws, 'Client');
+  insert into public.invoices (workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency,
+                               member_name, workspace_name, issuer_name, signature, issued_at, kind, source, service_date, due_on)
+  values (ws, m_customer, m_host, 'R-C1', 'C', '[]'::jsonb, 1000, 'EUR', 'Client', 'Rights host', 'R', 'sig', now(), 'full', 'standalone',
+          date '2026-09-01', date '2026-09-30');
+  insert into public.billing_access_grants (workspace_id, financial_subject_id, request_id, inviter_user_id, principal_user_id, accepted_at, revoked_at, revoked_by_user_id)
+  values (ws, m_customer, gen_random_uuid(), u_host, u_payer, now(), null, null),
+         (ws, m_customer, gen_random_uuid(), u_host, u_payer_ended, now(), now(), u_host);
+  insert into public.members (workspace_id, user_id, is_owner, is_admin) values (ws, u_teacher, false, false) returning id into m_teacher;
+  insert into public.session_practitioners (workspace_id, display_name, member_id) values (ws, 'Teacher', m_teacher) returning id into v_id;
+  insert into public.session_practitioner_engagements (workspace_id, practitioner_id, kind, valid_from, valid_until)
+  values (ws, v_id, 'contractor', date '2026-01-01', date '2026-09-30');
+
   -- The person leaves by the command itself, so the row is what leaving really
   -- leaves behind.
   perform set_config('request.jwt.claims', (select claims from asked where who = 'left'), true);
+  perform public.leave_workspace(ws);
+  perform set_config('request.jwt.claims', (select claims from asked where who = 'teacher_left'), true);
   perform public.leave_workspace(ws);
   perform set_config('request.jwt.claims', '', true);
   perform set_config('deskilo.rights.ws', ws::text, true);
@@ -410,9 +501,9 @@ $$;
 do $sweep$
 declare
   f record; a record; v_who record; v_pass int; v_args text; v_null boolean; r record;
-  v_best text; v_code text; v_message text;
+  v_best text; v_code text; v_message text; v_named boolean; v_owner jsonb;
   -- broken above refused: that one of the three calls was refused does not open what another was stopped at
-  c_rank constant text[] := array['other', 'empty', 'refused', 'broken', 'answered'];
+  c_rank constant text[] := array['other', 'empty', 'hidden', 'refused', 'broken', 'answered'];
 begin
   for f in
     select p.oid, p.proname, p.proisstrict, p.prorettype = 'void'::regtype as is_void,
@@ -428,12 +519,12 @@ begin
        and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')
   loop
     -- a workspace id is a uuid whose argument says so
-    if not exists (select 1 from unnest(f.names, f.types) x(name, typ)
-                    where x.typ in ('uuid'::regtype, 'uuid[]'::regtype)
-                      and x.name ~ '^ws$|(^|_)(work)?spaces?(_ids?)?$|(^|_)business(_id)?$') then
-      continue;
-    end if;
-    for v_who in select * from asked where who <> 'host' loop
+    v_named := exists (select 1 from unnest(f.names, f.types) x(name, typ)
+                        where x.typ in ('uuid'::regtype, 'uuid[]'::regtype)
+                          and x.name ~ '^ws$|(^|_)(work)?spaces?(_ids?)?$|(^|_)business(_id)?$');
+    continue when not exists (select 1 from unnest(f.types) x(typ) where x.typ in ('uuid'::regtype, 'uuid[]'::regtype));
+    v_owner := '{}';
+    for v_who in select * from asked where who <> 'member' and (who <> 'host' or not v_named) order by who <> 'host', who loop
       v_best := null; v_code := null; v_message := null;
       for v_pass in 1..3 loop
         v_args := ''; v_null := false;
@@ -455,49 +546,114 @@ begin
         -- a strict function given a null is never entered: that says nothing
         continue when v_null and f.proisstrict;
         select * into r from pg_temp.ask(v_who.claims, format('public.%I(%s)', f.proname, substr(v_args, 3)), f.is_void);
+        if v_who.who = 'host' then
+          v_owner := v_owner || jsonb_build_object(v_pass::text, concat_ws(' ', r.result, r.code, r.message));
+        elsif not v_named and r.result in ('other', 'empty')
+              and v_owner ->> v_pass::text is distinct from concat_ws(' ', r.result, r.code, r.message) then
+          r.result := 'hidden';
+        end if;
         if v_best is null or array_position(c_rank, r.result) > array_position(c_rank, v_best) then
           v_best := r.result; v_code := r.code; v_message := r.message;
         end if;
         exit when v_best = 'answered';
       end loop;
-      insert into outcome values (f.fn, v_who.who, coalesce(v_best, 'other'), v_code, v_message);
+      insert into outcome values (v_named, f.fn, v_who.who, coalesce(v_best, 'other'), v_code, v_message);
     end loop;
   end loop;
 end;
 $sweep$;
 
+delete from outcome where who = 'host';
+
+-- The tables. A row counts as the workspace's by its workspace_id; a table without one is counted whole.
+create temp table seen (who text, tbl text, ofws boolean, n bigint) on commit drop;
+do $tables$
+declare
+  t record; w record; v_n bigint;
+begin
+  for t in
+    select c.relname, case when c.relname = 'workspaces' then 'id' else (select a.attname from pg_attribute a
+             where a.attrelid = c.oid and a.attname = 'workspace_id' and not a.attisdropped) end as ws_column
+      from pg_class c
+     where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'v', 'm', 'p')
+       and has_any_column_privilege('authenticated', c.oid, 'select')
+  loop
+    for w in select * from asked loop
+      begin
+        perform set_config('request.jwt.claims', w.claims, true);
+        set local role authenticated;
+        execute format('select count(*) from public.%I', t.relname)
+                || case when t.ws_column is null then '' else format(' where %I = %L', t.ws_column, current_setting('deskilo.rights.ws')) end into v_n;
+        reset role;
+      exception when others then
+        reset role;
+        v_n := null;
+      end;
+      insert into seen values (w.who, t.relname, t.ws_column is not null, v_n);
+    end loop;
+  end loop;
+end;
+$tables$;
+
 -- The controls first: without them, every number below is also true of a sweep
 -- that asked nothing.
 select is((select string_agg(o.who || ' ' || o.result, ', ' order by o.who) from outcome o
             where o.fn like 'zz\_rights\_open\_reader(%'),
-  'left answered, stranger answered', 'a reader without a check is found, for both callers');
+  'left answered, payer answered, payer_ended answered, stranger answered, teacher_left answered', 'a reader without a check is found, for every caller');
 select is((select string_agg(o.who || ' ' || o.result, ', ' order by o.who) from outcome o
             where o.fn like 'zz\_rights\_open\_writer(%'),
-  'left answered, stranger answered', 'a writer without a check is found although it returns nothing');
+  'left answered, payer answered, payer_ended answered, stranger answered, teacher_left answered', 'a writer without a check is found although it returns nothing');
 select is((select string_agg(o.who || ' ' || o.result, ', ' order by o.who) from outcome o
             where o.fn like 'zz\_rights\_closed(%'),
-  'left refused, stranger refused', 'a function that asks for the right after a reason is seen to refuse');
+  'left refused, payer refused, payer_ended refused, stranger refused, teacher_left refused', 'a function that asks for the right after a reason is seen to refuse');
 select is((select string_agg(o.who || ' ' || o.result, ', ' order by o.who) from outcome o
             where o.fn like 'zz\_rights\_broken(%'),
-  'left broken, stranger broken', 'a function stopped at a helper its callers may not call is not taken for one that refuses');
+  'left broken, payer broken, payer_ended broken, stranger broken, teacher_left broken', 'a function stopped at a helper its callers may not call is not taken for one that refuses');
 delete from outcome where fn like 'zz\_rights\_%';
 
-select cmp_ok((select count(distinct fn)::int from outcome), '>=', 600, 'the sweep asked at least 600 functions');
+select cmp_ok((select count(distinct fn)::int from outcome where named), '>=', 600, 'the sweep asked at least 600 functions');
+select cmp_ok((select count(distinct fn)::int from outcome where not named), '>=', 300, 'and at least 300 that name no workspace but take an id');
 
 select is((select count(distinct o.fn)::int from outcome o
             where o.who = 'stranger' and o.result = 'answered'
               and not exists (select 1 from public_reader p where p.fn = o.fn and p.who = 'both')),
   0, 'functions that answered a stranger and are no public reader (report them privately; do not write a name anywhere public)');
 select is((select count(distinct o.fn)::int from outcome o
-            where o.who = 'left' and o.result = 'answered'
+            where o.who in ('left', 'teacher_left') and o.result = 'answered'
               and not exists (select 1 from public_reader p where p.fn = o.fn)),
   0, 'functions that answered a person who left and are no public reader (report them privately; do not write a name anywhere public)');
+select is((select count(distinct o.fn)::int from outcome o
+            where o.who in ('payer', 'payer_ended') and o.result = 'answered'
+              and not exists (select 1 from public_reader p where p.fn = o.fn and p.who = 'both')),
+  0, 'functions that answered who may see one customer''s bills, or might once, and are no public reader (report them privately; do not write a name anywhere public)');
 select is((select string_agg(distinct o.message, '; ' order by o.message) from outcome o where o.result = 'broken'),
   null, 'no function stops at something signed-in people have no right to (what was closed is named; open it, or go through a door that checks)');
 select is((select count(distinct o.fn)::int from outcome o
-            where o.result = 'other' and not exists (select 1 from stops_on_argument s where s.fn = o.fn)),
+            where o.named and o.result = 'other' and not exists (select 1 from stops_on_argument s where s.fn = o.fn)),
   0, 'functions that joined the list of those that stop on an argument (ask for the right first, or give the argument in `given`)');
 select cmp_ok((select count(*)::int from stops_on_argument), '<=', 21, 'the list of functions that stop on an argument only shrinks');
+
+-- A function that names no workspace is asked with the ids this fixture could make. Where it tells everybody the same as the
+-- owner, no row of it was there to hide: this number says how many, and it only shrinks, by filling the row in.
+select cmp_ok((select count(distinct o.fn)::int from outcome o where not o.named and o.who = 'stranger' and o.result in ('other', 'empty')), '<=', 132,
+  'functions that take an id and were asked for a row the fixture does not have only become fewer');
+
+-- The tables, the controls first here too.
+select cmp_ok((select count(*)::int from seen where who = 'host' and ofws and n > 0), '>=', 110, 'the owner reads rows of at least 110 tables of the workspace');
+select is((select string_agg(who || ' ' || n, ', ' order by who) from seen where tbl = 'invoices' and who not in ('host', 'left')),
+  'member 0, payer 1, payer_ended 0, stranger 0, teacher_left 0', 'who pays for a customer reads that customer''s bill, one whose right was withdrawn none, nor does a plain member');
+select is((select count(*)::int from seen where n is null), 0, 'every table that may be read at all answers each of them');
+select is((select count(*)::int from seen s where s.ofws and s.n > 0 and s.who not in ('host', 'member')
+              and not exists (select 1 from own_rows o where o.who = s.who and o.tbl = s.tbl)),
+  0, 'tables of the workspace that show a row to somebody outside it that is not their own (report them privately; do not write a name anywhere public)');
+select is((select count(*)::int from seen s where s.ofws and s.n > 0 and s.who = 'member' and not exists (select 1 from of_members o where o.tbl = s.tbl)),
+  0, 'tables that show a member without any right more than the offer, the places and the rules (a right is missing, or the list: say which kind it is)');
+select is((select count(distinct s.tbl)::int from seen s where not s.ofws and s.n > 0 and s.who not in ('host', 'member')
+              and not exists (select 1 from of_everybody o where o.tbl = s.tbl)),
+  0, 'tables without a workspace that show a row to a stranger and are not the app''s own (report them privately; do not write a name anywhere public)');
+select is((select count(*)::int from seen s where s.who not in ('host', 'member') and s.tbl = 'profiles' and s.n > 1), 0, 'and of the accounts each sees only their own');
+select is((select count(*)::int from (select tbl from own_rows union all select tbl from of_members union all select tbl from of_everybody) l
+            where to_regclass('public.' || l.tbl) is null), 0, 'every table listed exists');
 
 -- A list that names what is gone would excuse a later function of the same name.
 select is((select count(*)::int from public_reader p where to_regprocedure('public.' || p.fn) is null),
