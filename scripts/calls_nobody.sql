@@ -1,0 +1,13 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+--
+-- A database that is made for a test or a walk calls no server of anybody.
+--
+-- The migrations write the address of the functions of the reference installation into push_config, and
+-- `dart run tool/instance.dart install` or `push` replaces it on a real server. A database that is made by replaying the
+-- migrations alone would keep it, and its triggers and jobs would call that installation at each booking and message.
+-- So every place that replays them runs this file directly after: without the row the server code sends nothing and says
+-- that no address is set. A test that needs an address sets one that ends in .test or .example.
+--
+-- test/lint/test_database_calls_nobody_test.dart fails for a place that leaves it out. Never run it on a server in use:
+-- its notices would stop.
+delete from public.push_config;
