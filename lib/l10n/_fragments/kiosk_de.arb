@@ -102,5 +102,10 @@
     }
   },
   "kioskBlockedContactHint": "Belegt von {name} — Sie können der Person über die App auf Ihrem Handy schreiben.",
-  "nfcConfigSectionCheckIn": "Badge-Check-in"
+  "nfcConfigSectionCheckIn": "Badge-Check-in",
+  "kioskStillThereTitle": "Sind Sie noch da?",
+  "kioskStillThereBody": "Dieses Formular schließt sich in {seconds, plural, one{{seconds} Sekunde} other{{seconds} Sekunden}}. Was darin gewählt wurde, ist dann weg.",
+  "kioskStillThereYes": "Ich bin noch da",
+  "kioskStillThereMore": "Ich brauche mehr Zeit",
+  "spaceActTimeMoved": "Die gewählte Zeit ist vorbei. Das ist die nächste mögliche."
 }

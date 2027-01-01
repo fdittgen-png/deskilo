@@ -19,7 +19,6 @@
     "lib/features/reservations/presentation/widgets/space_act_form.dart::showAppTimePicker>inline": 1,
     "lib/features/reservations/presentation/widgets/space_act_sheet.dart::showAppSheet>_SpaceActSheet": 1,
     "lib/features/reservations/presentation/widgets/space_rent_out.dart::showTask>inline": 1,
-    "lib/features/reservations/presentation/widgets/space_scan.dart::showAppSheet>_SpaceSheet": 1,
     "lib/features/reservations/presentation/widgets/week_grid_cell_sheet.dart::showAppSheet>_WeekGridCellSheet": 1
   },
   "excluded": {

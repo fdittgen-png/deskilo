@@ -35205,6 +35205,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kioskSigninWhereSwitch => 'Switch';
 
   @override
+  String kioskStillThereBody(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconds',
+      one: '$seconds second',
+    );
+    return 'This form closes in $_temp0. What was chosen in it is then gone.';
+  }
+
+  @override
+  String get kioskStillThereMore => 'I need more time';
+
+  @override
+  String get kioskStillThereTitle => 'Are you still there?';
+
+  @override
+  String get kioskStillThereYes => 'I\'m still here';
+
+  @override
   String get kioskTapHint => 'Tap a seat to check in';
 
   @override
@@ -70715,6 +70735,10 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get spaceActTimeMoved =>
+      'The time chosen has passed. This is the next one possible.';
 
   @override
   String get spaceAlreadyCheckedInHere =>
