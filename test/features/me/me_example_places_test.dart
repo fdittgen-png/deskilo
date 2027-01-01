@@ -4,6 +4,8 @@
 // they are never counted among mine, and where they cannot be read nothing is missing.
 import 'dart:async';
 
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/demo_loader.dart' show loadLookLibrary;
 import 'package:deskilo/core/looking_around/data/look_door.dart';
 import 'package:deskilo/core/looking_around/data/look_scenario.dart';
@@ -114,6 +116,11 @@ void main() {
     return ProviderScope.containerOf(tester.element(find.byType(PersonalSpacesView)));
   }
 
+  Future<void> tapOn(WidgetTester tester, Finder what) async {
+    await tester.tap(what);
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('they stand under my places and say what they are; my places are counted without them', (tester) async {
     await pump(tester);
     expect(find.text('Example businesses'), findsOneWidget);
@@ -126,27 +133,23 @@ void main() {
   testWidgets('each opens through the eyes it lends, and the visit leads back here', (tester) async {
     final person = await pump(tester);
     expect(find.byKey(MeExamplePlaces.openKey(sampleForge, LookSight.member)), findsNothing);
-    await tester.tap(find.byKey(MeExamplePlaces.openKey(sampleMill, LookSight.member)));
-    await tester.pumpAndSettle();
+    await tapOn(tester, find.byKey(MeExamplePlaces.openKey(sampleMill, LookSight.member)));
     final visit = person.read(lookVisitProvider)!;
     expect((visit.business.id, visit.sight, visit.from), (sampleMill, LookSight.member, LookFrom.places));
-    await tester.tap(find.byKey(MeExamplePlaces.openKey(sampleForge, LookSight.owner)));
-    await tester.pumpAndSettle();
+    await tapOn(tester, find.byKey(MeExamplePlaces.openKey(sampleForge, LookSight.owner)));
     expect(person.read(lookVisitProvider)!.business.id, sampleForge);
   });
 
   testWidgets('a visit that is not given says why at its business, and may be asked for again', (tester) async {
-    door.refuses = const PostgrestException(message: 'no', code: 'DKR38', details: '{"reason" : "visits_used"}');
+    door.refuses = const PostgrestException(message: 'no', code: DkCode.dkr38, details: '{"reason" : "visits_used"}');
     final person = await pump(tester);
     final open = find.byKey(MeExamplePlaces.openKey(sampleMill, LookSight.owner));
-    await tester.tap(open);
-    await tester.pumpAndSettle();
+    await tapOn(tester, open);
     expect(find.descendant(of: find.byKey(MeExamplePlaces.placeKey(sampleMill)), matching: _key('me-example-refused')), findsOneWidget);
     expect(find.text('No more visits today. Come back tomorrow.'), findsOneWidget);
     expect(person.read(lookVisitProvider), isNull);
     door.refuses = null;
-    await tester.tap(open);
-    await tester.pumpAndSettle();
+    await tapOn(tester, open);
     expect(_key('me-example-refused'), findsNothing);
     expect(person.read(lookVisitProvider), isNotNull);
   });
@@ -157,22 +160,18 @@ void main() {
     await tester.pumpAndSettle();
     expect((find.text('Mill').evaluate().length, find.text('Forge').evaluate().length), (0, 1));
     expect(_key('my-spaces-no-match-discover'), findsOneWidget, reason: 'none of mine has the name, and the way to Discover stays');
-    await tester.tap(_key('my-spaces-search-clear'));
-    await tester.pumpAndSettle();
+    await tapOn(tester, _key('my-spaces-search-clear'));
     if (_key('my-spaces-filter-active').evaluate().isEmpty) {
-      await tester.tap(_key('me-choice-menu')); // the views stand behind the chosen one where not all have room
-      await tester.pumpAndSettle();
+      await tapOn(tester, _key('me-choice-menu')); // the views stand behind the chosen one where not all have room
     }
-    await tester.tap(_key('my-spaces-filter-active'));
-    await tester.pumpAndSettle();
+    await tapOn(tester, _key('my-spaces-filter-active'));
     expect(_key('me-examples'), findsNothing);
   });
 
   testWidgets('folded away they stay away', (tester) async {
     final prefs = InMemorySpacePrefsStore();
     await pump(tester, prefs: prefs);
-    await tester.tap(_key('me-group-${MeExamplePlaces.groupId}'));
-    await tester.pumpAndSettle();
+    await tapOn(tester, _key('me-group-${MeExamplePlaces.groupId}'));
     await tester.pumpWidget(const SizedBox());
     await pump(tester, prefs: prefs);
     expect((find.text('Mill').evaluate().length, find.text('Example businesses').evaluate().length), (0, 1));
@@ -223,7 +222,7 @@ void main() {
   testWidgets('a server that shows none, or does not answer, leaves the page as it is', (tester) async {
     for (final offer in [
       () async => const LookOffer(scenarios: []),
-      () async => throw const PostgrestException(message: 'no such function', code: 'PGRST202'),
+      () async => throw const PostgrestException(message: 'no such function', code: PgCode.pgrstFunctionNotFound),
     ]) {
       await pump(tester, offer: offer);
       expect(_key('me-examples'), findsNothing);

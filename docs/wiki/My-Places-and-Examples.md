@@ -70,7 +70,7 @@ From then on it stands in two places: on the public page `/look` for people with
 | The entries in Me: their place, the search, a refused visit, five languages on a narrow telephone | `test/features/me/me_example_places_test.dart` |
 | The list is read with the person's own sign-in | `test/core/looking_around/look_places_test.dart` |
 | A visit begins, changes business, ends and is left | `test/core/looking_around/look_workspace_test.dart`, `look_visit_test.dart` |
-| **Back** after a visit | `test/app/open_pages_test.dart` |
+| **Back** after a visit | `test/app/visit_history_test.dart` |
 | What the server lets a visitor read, and that nothing can be written | the database test `looking_around` in `supabase/tests/database` |
 
 Where it was decided: [#5760](https://github.com/fdittgen-png/deskilo/issues/5760).
