@@ -87,10 +87,20 @@ answers: six tries, 30 seconds apart. If its records, its screen or its input fa
 board goes back to the image it came from. `package_release.py --production` refuses an image built with the
 development switch.
 
+**The layout of a 4 MB board** (`partitions.csv`, #5257): two update slots of 1,664 KB, then the payment not yet
+answered (`attempts`) and the journal of sales. A network update writes one slot and cannot move these lines. The app
+compares a package's partition table, memory size and read mode with the board before an update or a repair: a package
+of another layout only installs, and an install asks before it removes an identity and is refused while a payment or
+sales are not settled. Every image must leave 64 KB of its slot free (`tools/package_release.py`).
+
+**The way back over the cable**: before a write the app reads the whole memory into an encrypted backup. It stays until
+the board has shown that it works (its first screen on a USB link, or the version written in `enrollment.status` over
+Wi-Fi); until then Restore in Settings › Devices writes it back.
+
 ## Build, test and flash
 
-ESP-IDF **v5.3.1** and the components in `dependencies.lock` (LVGL 8.3.11) for the three ESP32 boards; ESP-IDF
-**v5.5.6** and `dependencies.lock.esp32p4` for the CrowPanel P4.
+ESP-IDF **v5.5.6** for every board, with the components in `dependencies.lock` (LVGL 8.3.11) for the three ESP32 boards
+and in `dependencies.lock.esp32p4` for the CrowPanel P4.
 
 ```bash
 . ~/esp/esp-idf/export.sh
@@ -100,7 +110,7 @@ idf.py -B build-ideaspark -D SDKCONFIG=sdkconfig.ideaspark \
   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.ideaspark" build
 idf.py -B build-e32r28t -D SDKCONFIG=sdkconfig.e32r28t \
   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.e32r28t" build   # E32R28T (2.8 in)
-# CrowPanel P4 (10.1 in), with ESP-IDF v5.5.6's export.sh:
+# CrowPanel P4 (10.1 in):
 idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4 \
   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.crowpanel-p4" set-target esp32p4 build
 bash test/host/run.sh       # payment, board, pairing code, calibration, shared SPI bus, server address and text rules on the host
@@ -138,7 +148,7 @@ changing it in the app needs no new flash. When the app chooses another use, the
 
 The firmware version shown in the pairing code is ESP-IDF's: `git describe` of the source, with `-dirty` when the
 tree had changes. The CI workflow `.github/workflows/till-firmware.yml` runs the host tests, builds the three ESP32
-images and, in a job of its own on the P4's ESP-IDF, the CrowPanel image, and keeps them as artifacts for 30 days.
+images and, in a job of its own, the CrowPanel image, and keeps them as artifacts for 30 days.
 It runs on a change to any repository file those checks read, and only then: the fixtures and tools outside this folder
 are in its trigger paths, which `test/tool/firmware_change_classifier_test.dart` derives from the scripts and holds.
 On the E32R40T and E32R28T the panel and the touch share one SPI bus through `main/shared_spi.c`: the panel holds the bus

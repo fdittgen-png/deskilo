@@ -1,6 +1,6 @@
 dependencies:
-  # #4675 -- the ESP32 boards build on the pinned v5.3.1; the ESP32-P4 board (MIPI-DSI, esp_hosted) on a pinned v5.5
-  idf: ">=5.3.1,<5.6"
+  # #5257 -- one ESP-IDF for every board: the one the ESP32-P4 board needs (MIPI-DSI, esp_hosted; #4675)
+  idf: "==5.5.6"
   lvgl/lvgl: "8.3.11"
   # #4675 -- the Elecrow CrowPanel Advance 10.1 in: its panel, its touch and its Wi-Fi through the ESP32-C6, the versions
   # of Elecrow's V1.2 board support; none of them is fetched for the ESP32 boards
