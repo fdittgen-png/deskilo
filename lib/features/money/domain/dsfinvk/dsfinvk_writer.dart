@@ -9,7 +9,7 @@
 // the minus in the quantity and a price above zero (4.2.4, 4.2.5).
 import 'dart:convert';
 
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, hhmmss, isoDay;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, exactQuantityScale, hhmmss, isoDay;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../counter_receipt_tse.dart';
@@ -22,35 +22,32 @@ import 'dsfinvk_version.dart';
 String dsfinvkDateTime(DateTime wall) => '${isoDay(wall)}T${hhmmss(wall)}';
 
 /// [value] units of the last of [decimals] decimals as a number: -1250 with two is `-12.50`.
-String _decimal(int value, int decimals) {
+@visibleForTesting
+String dsfinvkNumber(int value, int decimals) {
   final digits = value.abs().toString().padLeft(decimals + 1, '0');
   final point = digits.length - decimals;
   return '${value < 0 ? '-' : ''}${digits.substring(0, point)}.${digits.substring(point)}';
 }
 
-/// An amount of minor units with two decimals (`-12.50`).
-@visibleForTesting
-String dsfinvkAmount(int minor) => _decimal(minor, 2);
-
-/// What was sold on a line as the export writes it: the quantity in thousandths, and the price of one unit in
-/// hundred-thousandths, so that the two multiplied are [grossMinor]. Money given back is a negative quantity at the
+/// What was sold on a line as the export writes it, each number in units of the last decimal of its column: the quantity,
+/// and the price of one unit, so that the two multiplied are [grossMinor]. Money given back is a negative quantity at the
 /// price it was charged.
 ({int quantity, int price}) _soldAt(ExactQuantity quantity, int grossMinor) {
+  BigInt tens(int power) => BigInt.from(10).pow(power);
   BigInt nearest(BigInt n, BigInt d) => (n * BigInt.two + d) ~/ (d * BigInt.two);
-  final thousandths = nearest(quantity.micro.abs(), BigInt.from(1000));
-  final sold = thousandths == BigInt.zero ? BigInt.one : thousandths;
+  final inQuantity = DsfinvkKind.quantity.decimals!;
+  final rounded = nearest(quantity.micro.abs(), tens(exactQuantityScale - inQuantity));
+  final sold = rounded == BigInt.zero ? BigInt.one : rounded;
   final minus = grossMinor == 0 ? quantity.isNegative : grossMinor < 0;
-  return (
-    quantity: minus ? -sold.toInt() : sold.toInt(),
-    price: nearest(BigInt.from(grossMinor.abs()) * BigInt.from(1000000), sold).toInt(),
-  );
+  final gross = BigInt.from(grossMinor.abs()) * tens(DsfinvkKind.unitPrice.decimals! - DsfinvkKind.amount.decimals!);
+  return (quantity: minus ? -sold.toInt() : sold.toInt(), price: nearest(gross * tens(inQuantity), sold).toInt());
 }
 
 String _cell(Object? value, DsfinvkKind kind) {
   if (value == null) return '';
   final text = switch (value) {
     final DateTime d => dsfinvkDateTime(d),
-    final int number when (kind.decimals ?? 0) > 0 => _decimal(number, kind.decimals!),
+    final int number when (kind.decimals ?? 0) > 0 => dsfinvkNumber(number, kind.decimals!),
     _ => '$value',
   };
   return kind == DsfinvkKind.text ? '"${text.replaceAll('"', '""')}"' : text;

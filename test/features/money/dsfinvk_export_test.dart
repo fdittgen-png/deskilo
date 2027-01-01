@@ -210,7 +210,8 @@ void main() {
   });
 
   test('amounts and times are written as the description says', () {
-    expect([dsfinvkAmount(-1190), dsfinvkAmount(5), dsfinvkAmount(300000)], ['-11.90', '0.05', '3000.00']);
+    expect([dsfinvkNumber(-1190, 2), dsfinvkNumber(5, 2), dsfinvkNumber(300000, 2)], ['-11.90', '0.05', '3000.00']);
+    expect([dsfinvkNumber(-125, 3), dsfinvkNumber(1, 5), dsfinvkNumber(1992000, 5)], ['-0.125', '0.00001', '19.92000']);
     expect(dsfinvkDateTime(DateTime(2029, 1, 1, 0, 30, 5)), '2029-01-01T00:30:05');
   });
 }
