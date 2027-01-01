@@ -3,14 +3,20 @@
 // The app of a visit: a container of its own, whose calls leave as the visitor's and whose settings stay out of the person's; and the
 // way back to the page the visitor came from.
 import 'package:deskilo/app/router.dart';
+import 'package:deskilo/core/backend/business_date_gate.dart';
 import 'package:deskilo/core/backend/context_client_providers.dart';
 import 'package:deskilo/core/demo/look_workspace.dart';
+import 'package:deskilo/core/i18n/workspace_currency.dart';
+import 'package:deskilo/core/l10n/lexicon.dart';
 import 'package:deskilo/core/looking_around/data/look_door.dart';
 import 'package:deskilo/core/looking_around/data/look_scenario.dart';
 import 'package:deskilo/core/looking_around/data/look_visit.dart';
 import 'package:deskilo/core/looking_around/look_environment.dart';
 import 'package:deskilo/core/looking_around/look_providers.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/time/work_hours.dart';
+import 'package:deskilo/core/time/workspace_time.dart';
+import 'package:deskilo/features/workspace/providers/workspace_clock_providers.dart' show clockHeaderProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -128,5 +134,60 @@ void main() {
     LookEnvironment.maybeOf(tester.element(find.byKey(const Key('app'))))!.onLeave();
     await tester.pumpAndSettle();
     expect(find.text('own ${Routes.meSpaces}'), findsOneWidget);
+  });
+
+  testWidgets('what the example told the app about its zone, hours and money goes with the visit', (tester) async {
+    void install(String zone, int opens, String currency) {
+      WorkspaceTime.install(zone);
+      WorkHours.install(
+        WorkHours(startMinutes: opens, halfBoundaryMinutes: 720, endMinutes: 1200, halfDayHours: 4, fullDayHours: 8),
+      );
+      WorkspaceCurrency.install(currency);
+    }
+
+    addTearDown(WorkspaceTime.reset);
+    addTearDown(WorkHours.reset);
+    addTearDown(WorkspaceCurrency.reset);
+    addTearDown(Lexicon.reset);
+    install('Europe/Paris', 540, 'EUR');
+    await enter(tester, from: LookFrom.places);
+    install('Atlantic/Azores', 360, 'JPY');
+    Lexicon.install({
+      'en': {'desk': 'berth'},
+    });
+    LookEnvironment.maybeOf(tester.element(find.byKey(const Key('app'))))!.onLeave();
+    await tester.pumpAndSettle();
+    expect((WorkspaceTime.installedName, WorkHours.current.startMinutes, WorkspaceCurrency.code), ('Europe/Paris', 540, 'EUR'));
+    expect(Lexicon.current, isEmpty);
+  });
+
+  testWidgets('another visit that begins after the visitor has left takes nothing away', (tester) async {
+    final (person, visits) = await enter(tester);
+    visits.ended('visit-1', LookEnd.over);
+    final again = visits.again();
+    visits.leave();
+    await again;
+    expect(person.read(lookVisitProvider), isNull);
+  });
+
+  testWidgets('a visit asked for by somebody who has gone on to something else does not begin', (tester) async {
+    final (person, visits) = await enter(tester);
+    visits.leave();
+    final scenario = sampleScenario();
+    await visits.enter(scenario, scenario.businesses.first, LookSight.owner, still: () => false);
+    expect(person.read(lookVisitProvider), isNull);
+  });
+
+  testWidgets('the dates the person\'s own calls are checked against outlive the visit', (tester) async {
+    Future<int> read(String business) async => 7;
+    businessDateGate.know({sampleMill}, read);
+    addTearDown(() => businessDateGate.know(const {}, null));
+    await enter(tester);
+    app(tester).read(clockHeaderProvider);
+    LookEnvironment.maybeOf(tester.element(find.byKey(const Key('app'))))!.onLeave();
+    await tester.pumpAndSettle();
+    final headers = <String, String>{};
+    await businessDateGate.hold('POST', Uri.parse('https://one.example/rest/v1/rpc/book_v1'), headers, body: () => '{"p_workspace_id":"$sampleMill"}');
+    expect(headers[clockHeader], '$sampleMill:7');
   });
 }

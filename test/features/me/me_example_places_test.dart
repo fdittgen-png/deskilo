@@ -2,11 +2,15 @@
 //
 // Invariant: the made-up businesses a server shows stand under my places, each with a way in through its owner's eyes or a member's;
 // they are never counted among mine, and where they cannot be read nothing is missing.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/demo_loader.dart' show loadLookLibrary;
 import 'package:deskilo/core/looking_around/data/look_door.dart';
 import 'package:deskilo/core/looking_around/data/look_scenario.dart';
 import 'package:deskilo/core/looking_around/data/look_visit.dart';
 import 'package:deskilo/core/looking_around/look_providers.dart';
+import 'package:deskilo/core/storage/space_prefs_store.dart';
+import 'package:deskilo/core/ui/kit/progress_mark.dart';
 import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
 import 'package:deskilo/features/me/presentation/me_example_places.dart';
 import 'package:deskilo/features/me/presentation/personal_spaces_view.dart';
@@ -14,6 +18,7 @@ import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../core/looking_around/look_samples.dart';
@@ -30,6 +35,9 @@ Finder _key(String key) => find.byKey(ValueKey(key));
 class _Door implements LookDoor {
   /// Why no visit begins; null while one does.
   Object? refuses;
+
+  /// What it waits for before it answers.
+  Completer<void>? waits;
   int begun = 0;
 
   @override
@@ -37,6 +45,7 @@ class _Door implements LookDoor {
 
   @override
   Future<({String id, DateTime endsAt})> enter() async {
+    await waits?.future;
     if (refuses case final why?) throw why;
     return (id: 'visit-${++begun}', endsAt: DateTime.utc(2099));
   }
@@ -49,6 +58,7 @@ void main() {
   final door = _Door();
   setUp(() => door
     ..refuses = null
+    ..waits = null
     ..begun = 0);
 
   /// My places on their own, with one of mine unless [none]; [offer] is what the server shows.
@@ -59,12 +69,15 @@ void main() {
     Size size = const Size(1200, 1600),
     double? textScale,
     Locale locale = const Locale('en'),
+    SpacePrefsStore? prefs,
+    GoRouter? router,
   }) async {
     final workspaces = none ? FakeWorkspaceRepository() : twoSpaces(serverDefault: null);
     if (!none) workspaces.workspaces[0] = workspaces.workspaces[0].copyWith(networkId: '$_home:$_mine');
     await pumpApp(
       tester,
-      const PersonalSpacesView(),
+      router == null ? const PersonalSpacesView() : null,
+      router: router,
       overrides: replacingOverrides(
         standardTestOverrides(
           workspace: workspaces,
@@ -89,6 +102,7 @@ void main() {
         [
           personalShellEnabledProvider.overrideWithValue(true),
           lookDoorProvider.overrideWithValue(door),
+          if (prefs != null) spacePrefsStoreProvider.overrideWithValue(prefs),
           lookPlacesProvider.overrideWith((_) => offer == null ? Future.value(LookOffer.fromJson(sampleOffer())) : offer()),
         ],
       ),
@@ -142,7 +156,7 @@ void main() {
     await tester.enterText(_key('my-spaces-search'), 'forg');
     await tester.pumpAndSettle();
     expect((find.text('Mill').evaluate().length, find.text('Forge').evaluate().length), (0, 1));
-    expect(_key('my-spaces-no-match'), findsNothing);
+    expect(_key('my-spaces-no-match-discover'), findsOneWidget, reason: 'none of mine has the name, and the way to Discover stays');
     await tester.tap(_key('my-spaces-search-clear'));
     await tester.pumpAndSettle();
     if (_key('my-spaces-filter-active').evaluate().isEmpty) {
@@ -155,10 +169,49 @@ void main() {
   });
 
   testWidgets('folded away they stay away', (tester) async {
-    await pump(tester);
+    final prefs = InMemorySpacePrefsStore();
+    await pump(tester, prefs: prefs);
     await tester.tap(_key('me-group-${MeExamplePlaces.groupId}'));
     await tester.pumpAndSettle();
+    await tester.pumpWidget(const SizedBox());
+    await pump(tester, prefs: prefs);
     expect((find.text('Mill').evaluate().length, find.text('Example businesses').evaluate().length), (0, 1));
+  });
+
+  testWidgets('the search finds a name however its letters are written', (tester) async {
+    expect(examplePlaces(LookOffer.fromJson(sampleOffer()), query: ' MÍLL ').single.business.name, 'Mill');
+  });
+
+  testWidgets('each way in says for the ear which business it opens', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pump(tester);
+    for (final said in ['Mill, Look as owner', 'Mill, Look as member', 'Forge, Look as owner']) {
+      expect(find.semantics.byLabel(said), findsOne, reason: said);
+    }
+    semantics.dispose();
+  });
+
+  testWidgets('while a visit begins its business shows it, and who goes elsewhere meanwhile stays there', (tester) async {
+    final router = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => const Scaffold(body: PersonalSpacesView())),
+        GoRoute(path: '/elsewhere', builder: (_, _) => const Text('elsewhere')),
+      ],
+    );
+    addTearDown(router.dispose);
+    final person = await pump(tester, router: router);
+    final waits = door.waits = Completer<void>();
+    await tester.tap(find.byKey(MeExamplePlaces.openKey(sampleMill, LookSight.owner)));
+    await tester.pump();
+    Finder mark(String id) => find.descendant(of: find.byKey(MeExamplePlaces.placeKey(id)), matching: find.byType(ProgressMark));
+    expect((mark(sampleMill).evaluate().length, mark(sampleForge).evaluate().length), (1, 0));
+    unawaited(router.push('/elsewhere')); // the places stay alive behind it, as behind another tab of Me
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    waits.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('elsewhere'), findsOneWidget);
+    expect((door.begun, person.read(lookVisitProvider)), (1, null));
   });
 
   testWidgets('somebody without a place finds them too', (tester) async {

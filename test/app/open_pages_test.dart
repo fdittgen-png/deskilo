@@ -112,4 +112,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(_on(router), '/');
   });
+
+  testWidgets('a page of a visit, met with the browser\'s Back after it was left, opens no page of the person\'s own business', (tester) async {
+    final visit = _pages(), own = _pages();
+    addTearDown(visit.dispose);
+    addTearDown(own.dispose);
+    await tester.pumpWidget(MaterialApp.router(routerConfig: openPagesConfig(visit, looking: true)));
+    visit.go('/next');
+    await tester.pumpAndSettle();
+    final left = openPagesConfig(visit, looking: true).routeInformationParser!.restoreRouteInformation(visit.routerDelegate.currentConfiguration)!;
+    await tester.pumpWidget(MaterialApp.router(key: UniqueKey(), routerConfig: openPagesConfig(own, afterLook: () => '/wide')));
+    await tester.pumpAndSettle();
+    await own.routeInformationProvider.didPushRouteInformation(RouteInformation(uri: left.uri, state: left.state));
+    await tester.pumpAndSettle();
+    expect(_on(own), '/wide');
+    final mine = openPagesConfig(own).routeInformationParser!.restoreRouteInformation(own.routerDelegate.currentConfiguration)!;
+    own.go('/next');
+    await tester.pumpAndSettle();
+    await own.routeInformationProvider.didPushRouteInformation(RouteInformation(uri: mine.uri, state: mine.state));
+    await tester.pumpAndSettle();
+    expect(_on(own), '/wide', reason: 'a page of their own opens as ever');
+  });
 }

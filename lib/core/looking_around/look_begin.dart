@@ -14,18 +14,22 @@ export 'data/look_scenario.dart' show LookBusiness, LookOffer, LookScenario, Loo
 export 'data/look_visit.dart' show LookFrom;
 
 /// Begins a visit at [business] of [scenario] with [sight], in the app that [ref] belongs to; [from] is where the visitor comes back to.
-/// Null when it began, else why it did not, in words.
+/// Nothing begins once [still] says no: whoever asked went on to something else. Null when it began, else why it did not, in words.
 Future<String?> beginLook(
   WidgetRef ref,
   LookScenario scenario,
   LookBusiness business,
   LookSight sight, {
   LookFrom from = LookFrom.page,
+  bool Function()? still,
 }) async {
-  final l10n = ref.context.l10n;
+  final context = ref.context;
+  final l10n = context.l10n;
+  bool wanted() => context.mounted && (still?.call() ?? true);
   try {
     await loadLookLibrary();
-    await ref.read(lookVisitProvider.notifier).enter(scenario, business, sight, from: from);
+    if (!wanted()) return null;
+    await ref.read(lookVisitProvider.notifier).enter(scenario, business, sight, from: from, still: wanted);
     return null;
   } on Object catch (e, st) {
     TraceLogger.instance.warn('look', 'a visit did not begin', error: e, stackTrace: st);

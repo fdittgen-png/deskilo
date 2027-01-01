@@ -2,6 +2,9 @@
 //
 // The line above every page of a visit, where the app mounts it: in `MaterialApp.builder`, above the Navigator, where no popup has a
 // place to go.
+import 'dart:async';
+
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/looking_around/data/look_scenario.dart';
 import 'package:deskilo/core/looking_around/data/look_visit.dart';
 import 'package:deskilo/core/looking_around/look_environment.dart';
@@ -11,15 +14,18 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import 'look_samples.dart';
 
 void main() {
   final looked = <(LookBusiness?, LookSight?)>[];
   var left = 0, again = 0;
+  Future<void> Function()? begins;
   setUp(() {
     looked.clear();
     left = again = 0;
+    begins = null;
   });
 
   Future<void> pump(WidgetTester tester, LookVisit? visit, {double width = 1000, double scale = 1, String language = 'en', Widget? page}) async {
@@ -45,7 +51,10 @@ void main() {
             : LookEnvironment(
                 visit: visit,
                 onLook: ({business, sight}) => looked.add((business, sight)),
-                onAgain: () async => again++,
+                onAgain: () async {
+                  again++;
+                  await begins?.call();
+                },
                 onLeave: () => left++,
                 child: app,
               ),
@@ -124,4 +133,19 @@ void main() {
       }
     });
   }
+
+  testWidgets('beginning again is asked once, and a refusal is said', (tester) async {
+    final answer = Completer<void>();
+    begins = () => answer.future;
+    await pump(tester, sampleVisit().endedBy(LookEnd.over));
+    await tester.tap(find.byKey(LookControls.againKey));
+    await tester.pump();
+    await tester.tap(find.byKey(LookControls.againKey), warnIfMissed: false);
+    expect(again, 1);
+    answer.completeError(const PostgrestException(message: 'no', code: DkCode.dkr38, details: '{"reason" : "visits_used"}'));
+    await tester.pumpAndSettle();
+    expect(find.text('No more visits today. Come back tomorrow.'), findsOneWidget);
+    await tester.tap(find.byKey(LookControls.againKey));
+    expect(again, 2, reason: 'and it can be tried once more');
+  });
 }

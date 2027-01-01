@@ -3,6 +3,7 @@
 // Two made-up businesses as the server answers them, for the tests of a visit.
 import 'package:deskilo/core/looking_around/data/look_scenario.dart';
 import 'package:deskilo/core/looking_around/data/look_visit.dart';
+import 'package:deskilo/core/looking_around/look_providers.dart';
 
 const sampleMill = '00000000-0000-4000-8000-0000000000a1';
 const sampleForge = '00000000-0000-4000-8000-0000000000a2';
@@ -55,3 +56,9 @@ LookVisit sampleVisit({LookSight sight = LookSight.owner, DateTime? endsAt}) => 
   business: sampleScenario().businesses.first,
   sight: sight,
 );
+
+/// An app in which [sampleVisit] goes on.
+class SampleVisitGoesOn extends LookVisits {
+  @override
+  LookVisit? build() => sampleVisit();
+}

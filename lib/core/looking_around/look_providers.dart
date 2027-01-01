@@ -55,10 +55,17 @@ class LookVisits extends Notifier<LookVisit?> {
   @override
   LookVisit? build() => LookVisit.fromTab(readLookTab(), ref.read(realClockProvider).now());
 
-  /// Begins a visit at [business] of [scenario], with [sight]; leaving it leads back to [from].
-  Future<void> enter(LookScenario scenario, LookBusiness business, LookSight sight, {LookFrom from = LookFrom.page}) async {
+  /// Begins a visit at [business] of [scenario], with [sight]; leaving it leads back to [from]. Where [still] says no by the time the
+  /// server answers, whoever asked has gone elsewhere, and nothing takes their page away.
+  Future<void> enter(
+    LookScenario scenario,
+    LookBusiness business,
+    LookSight sight, {
+    LookFrom from = LookFrom.page,
+    bool Function()? still,
+  }) async {
     final begun = await ref.read(lookDoorProvider).enter();
-    if (!ref.mounted) return;
+    if (!ref.mounted || !(still?.call() ?? true)) return;
     _keep(LookVisit(id: begun.id, endsAt: begun.endsAt, scenario: scenario, business: business, sight: sight, from: from));
   }
 
@@ -69,18 +76,18 @@ class LookVisits extends Notifier<LookVisit?> {
     _keep(now.at(business ?? now.business, sight: sight));
   }
 
-  /// Begins again where a visit ended.
+  /// Begins again where a visit ended, unless it was left meanwhile.
   Future<void> again() async {
     final before = state;
-    if (before != null) await enter(before.scenario, before.business, before.sight, from: before.from);
+    if (before == null) return;
+    await enter(before.scenario, before.business, before.sight, from: before.from, still: () => identical(state, before));
   }
 
   /// The server says that the visit [id] goes no further.
   void ended(String id, LookEnd why) {
     final now = state;
     if (now == null || now.id != id || now.ended != null) return;
-    writeLookTab(null);
-    state = now.endedBy(why);
+    _keep(now.endedBy(why));
   }
 
   /// Back to the app as it was.

@@ -31,7 +31,15 @@ void main() {
     final back = LookVisit.fromTab(kept, now);
     expect(back?.header, '$sampleMill/member/visit-1');
     expect(back?.scenario.businesses, hasLength(2));
-    expect(LookVisit.fromTab(kept, now.add(const Duration(minutes: 2))), isNull);
+    expect(back?.ended, isNull);
+  });
+
+  test('a visit that ended stays in the tab as one that ended: its address must not open the same page of somebody\'s own business', () {
+    final short = sampleVisit(sight: LookSight.member, endsAt: now.add(const Duration(minutes: 1)));
+    final slept = LookVisit.fromTab(short.toTab(), now.add(const Duration(minutes: 2)));
+    expect((slept?.ended, slept?.sight, slept?.fromReload), (LookEnd.over, LookSight.member, true));
+    final closed = LookVisit.fromTab(short.endedBy(LookEnd.closed).toTab(), now);
+    expect(closed?.ended, LookEnd.closed, reason: 'the business was taken away, and no other visit is offered');
   });
 
   test('where it was begun is kept over a reload, by another business, by other eyes and by its end', () {

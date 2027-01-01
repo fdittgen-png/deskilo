@@ -172,6 +172,7 @@ select is(pg_temp.look_list(), 'nothing', 'so the page does not name it yet');
 select is(pg_temp.look_show('Forge'), '{"open": true, "shown": true}', 'with Forge shown too');
 select is(pg_temp.look_list(), 'valley: Mill member+owner, Forge member+owner', 'both open, in the order of the file, each with who lends their sight');
 select is(pg_temp.look_call_of(null, 'POST', '/rpc/look_scenarios_v1', 'select public.look_scenarios_v1()::text'), 'ERR 42501', 'without the header nobody without an account reads the list');
+select is(pg_temp.look_as(6, $q$select jsonb_array_length(public.look_scenarios_v1() -> 'scenarios')::text$q$), '1', 'who is signed in reads it with their own sign-in');
 
 do $$ begin
   perform set_config('look.visit', pg_temp.look_call_of('door', 'POST', '/rpc/look_enter_v1', 'select public.look_enter_v1() ->> ''visit''', true), true);

@@ -57,7 +57,8 @@ class LookVisit {
   final LookSight sight;
   final LookFrom from;
 
-  /// Why the visit goes no further; null while it goes on.
+  /// Why the visit goes no further; null while it goes on. One that ended stays until the visitor leaves it or begins again: its pages
+  /// have the addresses of the app's own, and without it a reload would show the person's own business there.
   final LookEnd? ended;
 
   /// Whether the visit was going on before the page was loaded, so that the browser's address is one of its pages.
@@ -90,16 +91,16 @@ class LookVisit {
     'business': business.id,
     'sight': sight.name,
     'from': from.name,
+    'ended': ?ended?.name,
     'scenario': scenario.raw,
   });
 
-  /// The visit a tab kept in [text]; null when it is over at [now] or cannot be read.
+  /// The visit a tab kept in [text], ended where its time is over at [now]; null when it cannot be read.
   static LookVisit? fromTab(String? text, DateTime now) {
     if (text == null) return null;
     try {
       final kept = jsonDecode(text) as Map<String, Object?>;
       final endsAt = DateTime.parse(kept['ends_at']! as String);
-      if (!endsAt.isAfter(now)) return null;
       final scenario = LookScenario.fromJson(kept['scenario']);
       final business = scenario.businesses.firstWhere((b) => b.id == kept['business']);
       final sight = LookSight.of(kept['sight'] as String?);
@@ -111,6 +112,7 @@ class LookVisit {
         business: business,
         sight: sight,
         from: LookFrom.of(kept['from']),
+        ended: LookEnd.values.where((end) => end.name == kept['ended']).firstOrNull ?? (endsAt.isAfter(now) ? null : LookEnd.over),
         fromReload: true,
       );
     } on Object catch (e, st) {

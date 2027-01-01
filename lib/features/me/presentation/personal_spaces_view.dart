@@ -306,7 +306,7 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
           hint: l10n.meNoSpaceBody,
           button: MeWaysToAPlace(keys: 'my-spaces', onCreate: _create),
         )
-      else if (rows.isEmpty && elsewhere.every((server) => server.spaces.isEmpty) && !showVisits && examples.isEmpty)
+      else if (rows.isEmpty && elsewhere.every((server) => server.spaces.isEmpty) && !showVisits)
         MeNothing(
           key: const ValueKey('my-spaces-no-match'),
           icon: Icons.search_off_rounded,

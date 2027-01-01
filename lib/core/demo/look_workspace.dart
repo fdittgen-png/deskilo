@@ -18,7 +18,8 @@ import '../backend/context_client_providers.dart';
 import '../backend/context_clients.dart';
 import '../badge/app_badge.dart';
 import '../cache/read_retry.dart';
-import '../locale/locale_controller.dart';
+import '../i18n/workspace_currency.dart';
+import '../l10n/lexicon.dart';
 import '../looking_around/data/look_client.dart';
 import '../looking_around/data/look_visit.dart';
 import '../looking_around/look_environment.dart';
@@ -30,6 +31,8 @@ import '../notifications/notification_taps.dart';
 import '../push/push_providers.dart';
 import '../realtime/realtime_providers.dart';
 import '../realtime/realtime_sync.dart' show SilentRealtimeSync;
+import '../time/work_hours.dart';
+import '../time/workspace_time.dart';
 import '../trace/trace_provider_observer.dart';
 import 'data/device_prefs.dart' show DemoDevicePrefs;
 import 'data/look_server.dart';
@@ -56,6 +59,16 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
   final _device = DemoDevicePrefs();
   final _preferences = FakePersonalPreferencesRepository();
 
+  /// What the app is told about the business that is open, as it was before the visit: Me and a record's own page read it, and there no
+  /// page of a business puts it right again.
+  late final ({String? zone, WorkHours hours, String currency}) _own;
+
+  @override
+  void initState() {
+    super.initState();
+    _own = (zone: WorkspaceTime.installedName, hours: WorkHours.current, currency: WorkspaceCurrency.code);
+  }
+
   @override
   void dispose() {
     _container?.dispose();
@@ -68,7 +81,9 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
     final opens = _opensAt(before, visit, existing);
     existing?.dispose();
     _of = visit;
-    _device.locale.adopt(ref.read(localeControllerProvider).value?.languageCode);
+    final shown = ownAppearance(ref);
+    _device.locale.adopt(shown.language);
+    _device.theme.adopt(shown.theme);
     final edges = DemoOutwardEdges();
     return _container = ProviderContainer(
       observers: const [TraceProviderObserver()],
@@ -130,6 +145,10 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
   Future<void> _leave(LookFrom from) async {
     final router = ref.read(routerProvider);
     ref.read(lookVisitProvider.notifier).leave();
+    WorkspaceTime.install(_own.zone);
+    WorkHours.install(_own.hours);
+    WorkspaceCurrency.install(_own.currency);
+    Lexicon.reset();
     // the router takes an address only once its tree is mounted again
     await WidgetsBinding.instance.endOfFrame;
     router.go(switch (from) {

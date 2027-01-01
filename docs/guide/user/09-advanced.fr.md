@@ -449,7 +449,7 @@ Qui pense à utiliser DesKilo veut voir une entreprise au travail avant d’ouvr
 - Sous **Visiteurs**, vous lisez combien sont venus chacun des derniers jours. Le serveur ne garde aucune adresse.
 - Dans les paramètres, **Visites des exemples par jour**, **Visites des exemples par visiteur et par jour**, **Minutes que dure une visite des exemples** et **Appels de visiteurs traités en même temps** gardent le serveur rapide pour vos entreprises. Avec 0 visite par jour, personne n’entre. **Les moteurs de recherche peuvent lister les exemples** est désactivé tant que vous ne l’activez pas.
 - Une personne qui gère le serveur ne peut pas être le propriétaire ou le membre dont les visiteurs empruntent le regard.
-- Qui est connecté à votre serveur trouve aussi les exemples dans son espace, sous [Mes lieux](app:/me/spaces).
+- Qui est connecté à votre serveur trouve aussi les exemples dans Moi, sous [Mes lieux](app:/me/spaces).
 
 **Voir aussi:** [Diagnostic](help:user.advanced.diagnostics)
 

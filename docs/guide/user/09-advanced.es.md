@@ -449,7 +449,7 @@ Quien piensa en usar DesKilo quiere ver una empresa en marcha antes de abrir una
 - En **Visitantes** lee cuántos vinieron cada uno de los últimos días. El servidor no guarda ninguna dirección.
 - En los ajustes, **Visitas de los ejemplos por día**, **Visitas de los ejemplos por visitante y día**, **Minutos que dura una visita de los ejemplos** y **Llamadas de visitantes atendidas a la vez** mantienen el servidor rápido para sus empresas. Con 0 visitas por día no entra nadie. **Los buscadores pueden mostrar los ejemplos** está desactivado hasta que usted lo active.
 - Quien lleva el servidor no puede ser el propietario ni el miembro con cuyos ojos miran los visitantes.
-- Quien ha iniciado sesión en su servidor encuentra los ejemplos también en su espacio, en [Mis lugares](app:/me/spaces).
+- Quien ha iniciado sesión en su servidor encuentra los ejemplos también en Yo, en [Mis lugares](app:/me/spaces).
 
 **Véase también:** [Diagnóstico](help:user.advanced.diagnostics)
 

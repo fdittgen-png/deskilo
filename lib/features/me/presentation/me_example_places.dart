@@ -7,11 +7,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/looking_around/look_begin.dart';
+import '../../../core/text/collation.dart' show foldForSearch;
+import '../../../core/ui/kit/progress_mark.dart';
 import '../../../core/ui/me_kit/me_columns.dart';
 import '../../../core/ui/me_kit/me_entry.dart';
 import '../../../core/ui/me_kit/me_tokens.dart';
@@ -24,11 +27,11 @@ typedef ExamplePlace = ({LookScenario scenario, LookBusiness business});
 
 /// The businesses of [offer] whose name has the words of [query] in it, in the order the server gives.
 List<ExamplePlace> examplePlaces(LookOffer? offer, {String query = ''}) {
-  final words = query.trim().toLowerCase();
+  final words = foldForSearch(query.trim());
   return [
     for (final scenario in offer?.scenarios ?? const <LookScenario>[])
       for (final business in scenario.businesses)
-        if (business.sights.isNotEmpty && business.name.toLowerCase().contains(words)) (scenario: scenario, business: business),
+        if (business.sights.isNotEmpty && foldForSearch(business.name).contains(words)) (scenario: scenario, business: business),
   ];
 }
 
@@ -63,7 +66,15 @@ class _MeExamplePlacesState extends ConsumerState<MeExamplePlaces> {
       _entering = place.business.id;
       _refused = null;
     });
-    final why = await beginLook(ref, place.scenario, place.business, sight, from: LookFrom.places);
+    final router = GoRouter.maybeOf(context), here = router?.state.uri;
+    final why = await beginLook(
+      ref,
+      place.scenario,
+      place.business,
+      sight,
+      from: LookFrom.places,
+      still: () => router?.state.uri == here, // another tab of Me keeps this one alive
+    );
     if (!mounted) return;
     setState(() {
       _entering = null;
@@ -101,10 +112,12 @@ class _MeExamplePlacesState extends ConsumerState<MeExamplePlaces> {
     final (:scenario, :business) = place;
     final day = ref.watch(personalFormatProvider).dates(DateShape.date).format(business.today);
     final first = business.sights.containsKey(LookSight.owner) ? LookSight.owner : LookSight.member;
+    final words = first == LookSight.owner ? l10n.lookAsOwner : l10n.lookAsMember;
     VoidCallback? go(LookSight sight) => _entering == null ? () => unawaited(_open(place, sight)) : null;
     return MeEntry(
       key: MeExamplePlaces.placeKey(business.id),
       title: business.name,
+      corner: _entering == business.id ? const ProgressMark() : null,
       hue: tokens.sourceHueOf(business.id),
       face: BusinessFace(id: business.id, name: business.name, here: false),
       lines: [
@@ -112,6 +125,7 @@ class _MeExamplePlacesState extends ConsumerState<MeExamplePlaces> {
         if (first == LookSight.owner && business.sights.containsKey(LookSight.member))
           MeLineAct(
             l10n.lookAsMember,
+            said: l10n.lookWhere(business.name, l10n.lookAsMember),
             key: MeExamplePlaces.openKey(business.id, LookSight.member),
             onPressed: go(LookSight.member),
           ),
@@ -124,7 +138,7 @@ class _MeExamplePlacesState extends ConsumerState<MeExamplePlaces> {
       button: FilledButton.tonal(
         key: MeExamplePlaces.openKey(business.id, first),
         onPressed: go(first),
-        child: Text(first == LookSight.owner ? l10n.lookAsOwner : l10n.lookAsMember),
+        child: Text(words, semanticsLabel: l10n.lookWhere(business.name, words)),
       ),
       buttonOpens: true,
       onTap: go(first),

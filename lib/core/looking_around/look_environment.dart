@@ -3,6 +3,8 @@
 // What a page finds out about a visit to the made-up businesses, and the slim line above every page of one. The line says that this is
 // an example to look at, which day it stands on, in which business and with whose eyes the visitor is, and how to leave. It is mounted
 // from the app's own `builder`, above the Navigator: a choice unfolds in the line itself, never in a popup.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,6 +14,8 @@ import '../i18n/format_controller.dart';
 import '../l10n/context_l10n.dart';
 import '../theme/app_spacing.dart';
 import '../time/clock.dart';
+import '../trace/refusal_text.dart';
+import '../trace/trace_logger.dart';
 import '../ui/adaptive/window_class.dart';
 import '../ui/app_snack.dart';
 import 'data/look_scenario.dart';
@@ -69,10 +73,35 @@ class LookControls extends StatefulWidget {
 class _LookControlsState extends State<LookControls> {
   bool _unfolded = false;
 
+  /// Another visit begins where this one ended.
+  bool _beginning = false;
+
+  /// Why it did not.
+  String? _refused;
+
   void _look(LookEnvironment env, {LookBusiness? business, LookSight? sight}) {
     setState(() => _unfolded = false);
     AppSnack.clear(context); // what was said in the business before belongs to it
     env.onLook(business: business, sight: sight);
+  }
+
+  Future<void> _again(LookEnvironment env, AppLocalizations l10n) async {
+    setState(() {
+      _beginning = true;
+      _refused = null;
+    });
+    String? refused;
+    try {
+      await env.onAgain();
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('look', 'another visit did not begin', error: e, stackTrace: st);
+      refused = knownRefusalText(l10n, e) ?? l10n.lookEnterFailed;
+    }
+    if (!mounted) return;
+    setState(() {
+      _beginning = false;
+      _refused = refused;
+    });
   }
 
   @override
@@ -216,7 +245,13 @@ class _LookControlsState extends State<LookControls> {
             LookEnd.over => l10n.lookEndedOver,
             LookEnd.closed => l10n.lookEndedClosed,
           }, key: const ValueKey('look-ended')),
-          if (why == LookEnd.over) TextButton(key: LookControls.againKey, onPressed: env.onAgain, child: Text(l10n.lookAgain)),
+          if (_refused case final refused?) Text(refused, key: const ValueKey('look-again-refused')),
+          if (why == LookEnd.over)
+            TextButton(
+              key: LookControls.againKey,
+              onPressed: _beginning ? null : () => unawaited(_again(env, l10n)),
+              child: Text(l10n.lookAgain),
+            ),
           TextButton(key: LookControls.leaveKey, onPressed: env.onLeave, child: Text(l10n.lookLeave)),
         ],
       ),
