@@ -3,4 +3,4 @@
 # the version on issued invoices (DKV01) and the business's own day stand as they were. New are the rate that comes back, the
 # default remembered by its row, what stays in use while a business is made, one save after the other, and a code (DKN02) for
 # the two refusals that had none: no app reads their words. pgTAP 169, 257, 700, 975, 993 and 1404 run it.
-set_vat_rates@1570
+set_vat_rates@1573
