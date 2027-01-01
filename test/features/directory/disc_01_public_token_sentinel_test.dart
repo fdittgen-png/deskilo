@@ -276,6 +276,7 @@ void main() {
     final signedIn = _Network();
     await _discover(await _signedIn(signedIn));
 
-    expect(signedIn.carried(), anonymous.carried());
+    // the sources are asked side by side, so which of them is first is not fixed
+    expect(signedIn.carried(), unorderedEquals(anonymous.carried()));
   });
 }
