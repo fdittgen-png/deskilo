@@ -9,7 +9,6 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../features/money/domain/bank/bank_file.dart';
 import '../../../features/money/domain/bank/bank_match.dart';
 import '../../../features/money/domain/bank/bank_statement.dart';
-import '../../../features/money/domain/payment_method.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import 'bank_line_ends.dart';
@@ -75,9 +74,7 @@ FakeBankStatementRepository seedDemoBankStatements(
   BankLine line(
     int n,
     int cents, {
-    String reference = '',
-    String text = '',
-    String payer = '',
+    String reference = '', String text = '', String payer = '',
     BankLineKind? kind,
   }) => BankLine(
     position: n,
@@ -159,25 +156,7 @@ FakeBankStatementRepository seedDemoBankStatements(
     ),
     currency: currency,
   ));
-  DateTime before(int days) => DateTime.utc(day.year, day.month, day.day - days);
-  repo.recordedPayments.addAll([
-    RecordedPayment(
-      id: 'demo-recorded-1',
-      cents: _demoPaypalCents.first,
-      paidOn: before(4),
-      payer: 'Studio Lumen',
-      method: PaymentMethod.paypal.wireName,
-      invoiceNumbers: const ['DEMO-034'],
-    ),
-    RecordedPayment(
-      id: 'demo-recorded-2',
-      cents: _demoPaypalCents.second,
-      paidOn: before(3),
-      payer: 'Atelier Nord',
-      method: PaymentMethod.paypal.wireName,
-      invoiceNumbers: const ['DEMO-035'],
-    ),
-  ]);
+  repo.recordedPayments.addAll(_demoRecordedByHand(day));
   repo.payouts.add((
     payout: PayoutCandidate(
       id: 'demo-payout-1',
@@ -546,4 +525,27 @@ FakeBankStatementRepository seedCityBankStatement(
     '$city-demo-statement.xml',
   );
   return bank;
+}
+
+/// The two payments the owner recorded by hand, [day] being the day of the movement that pays them out.
+List<RecordedPayment> _demoRecordedByHand(DateTime day) {
+  DateTime before(int days) => DateTime.utc(day.year, day.month, day.day - days);
+  return [
+    RecordedPayment(
+      id: 'demo-recorded-1',
+      cents: _demoPaypalCents.first,
+      paidOn: before(4),
+      payer: 'Studio Lumen',
+      method: PaymentMethod.paypal.wireName,
+      invoiceNumbers: const ['DEMO-034'],
+    ),
+    RecordedPayment(
+      id: 'demo-recorded-2',
+      cents: _demoPaypalCents.second,
+      paidOn: before(3),
+      payer: 'Atelier Nord',
+      method: PaymentMethod.paypal.wireName,
+      invoiceNumbers: const ['DEMO-035'],
+    ),
+  ];
 }

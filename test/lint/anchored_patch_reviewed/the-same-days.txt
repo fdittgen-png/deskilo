@@ -1,0 +1,5 @@
+# 1584 gives kpi_finance_summary a new, small body: the function itself, with every patch at an anchor it carries, goes on unchanged
+# as kpi_finance_months (alter function ... rename), and the new one calls it first and adds kpi_same_days to its answer. Checked
+# against supabase/schema/functions: kpi_finance_months is the kpi_finance_summary of before, byte for byte but for the name. pgTAP
+# 1584_the_same_days runs both, and 138, 235, 436 and 1575 the earlier rules and refusals.
+kpi_finance_summary@1584

@@ -40,12 +40,13 @@ typedef FinanceSameDaysKpi = ({
 /// older server, and when an amount could not travel exactly.
 FinanceSameDaysKpi? financeSameDaysFrom(JsonReader r) {
   if (r.raw('same_days') case final Map<String, Object?> days) {
+    final d = JsonReader(days, context: 'same_days');
     return switch ((
-      exactMinor(days['invoiced_minor']),
-      exactMinor(days['credit_notes_minor']),
-      exactMinor(days['collected_minor']),
-      exactMinor(days['few_days_invoiced_minor']),
-      exactMinor(days['few_days_collected_minor']),
+      exactMinor(d.raw('invoiced_minor')),
+      exactMinor(d.raw('credit_notes_minor')),
+      exactMinor(d.raw('collected_minor')),
+      exactMinor(d.raw('few_days_invoiced_minor')),
+      exactMinor(d.raw('few_days_collected_minor')),
     )) {
       (final invoiced?, final credited?, final collected?, final fewInvoiced?, final fewCollected?) => (
         invoicedMinor: invoiced,

@@ -11,8 +11,6 @@ import 'take_on_setting_words.dart';
 /// The everyday words that lead to the setting [key], or null where its name and its hint are all there is.
 String? settingWords(AppLocalizations l10n, String key) => switch (key) {
   'business.first_goal' => l10n.searchWordsSettingBusinessFirstGoal,
-  'kpi.few_days' => l10n.searchWordsSettingKpiFewDays,
-  'bank.payout_fee_percent' => l10n.searchWordsSettingBankPayoutFeePercent,
   'bank.card_days_offered' || 'bank.card_days_unpaid' => l10n.searchWordsSettingBankCardDaysUnpaid,
   'booking.check_in_leeway_minutes' => l10n.searchWordsSettingBookingCheckInLeewayMinutes,
   'calendar.hours' => l10n.searchWordsSettingCalendarHours,
@@ -62,6 +60,13 @@ String? _settingWordsFromS(AppLocalizations l10n, String key) => switch (key) {
   'stock.price_rounding' => l10n.searchWordsSettingStockPriceRounding,
   'project.member_time_review' => l10n.searchWordsSettingProjectMemberTimeReview,
   'stock.weighed_goods' => l10n.searchWordsSettingStockWeighedGoods,
+  _ => _settingWordsOfProposals(l10n, key),
+};
+
+/// The everyday words of the settings that say up to where the app proposes or compares something by itself.
+String? _settingWordsOfProposals(AppLocalizations l10n, String key) => switch (key) {
+  'bank.payout_fee_percent' => l10n.searchWordsSettingBankPayoutFeePercent,
+  'kpi.few_days' => l10n.searchWordsSettingKpiFewDays,
   _ => takeOnSettingWords(l10n, key),
 };
 

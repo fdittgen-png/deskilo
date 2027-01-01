@@ -1,0 +1,8 @@
+# 1582 restates two functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the schema replayed up to
+# 1581), which carry every patch at an anchor before. request_invoice_issue: its whole body went on into invoice_issue_asked,
+# renamed by pg_temp.rewrite from the live definition, so no patch of it is lost; what stands under the old name only chooses
+# between the command that keeps its answer and that body. save_customer_order_draft_v1: the one call of
+# save_customer_order_draft_core with the same arguments in the same order, and the answer kept around it. pgTAP
+# 1582_a_second_press runs both, and the earlier tests of issuing and of orders the earlier rules.
+request_invoice_issue@1582
+save_customer_order_draft_v1@1582

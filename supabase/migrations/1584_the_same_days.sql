@@ -8,11 +8,6 @@
 -- months earlier. Where most of it falls on a few days of the month such a comparison only says whether those days have been; for
 -- this the answer holds the sum of the strongest days, and how many they are is a setting. The figures themselves do not change.
 
--- the text p_def with p_old replaced by p_new; null unless p_old stands in it exactly once
-create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text) returns text language sql as $fn$
-  select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
-$fn$;
-
 -- BEGIN GENERATED SEED (dart run tool/build_settings_seed.dart)
 insert into public.setting_definitions
   (key, type, default_value, min_value, max_value, unit, group_key, scopes,
@@ -71,15 +66,29 @@ revoke execute on function public.kpi_same_days(uuid, text, text, text) from pub
 comment on function public.kpi_same_days(uuid, text, text, text) is
   'For the finance summary of months that are over: what was invoiced and collected in them until the present day and hour, one such period or one year earlier; and the sum of the days on which most was. Nothing for other months.';
 
-do $do$
+-- The summary itself stays what it is, under a name of its own: it checks who asks and which months, and is called first. What the
+-- app reads adds the same days to its answer.
+alter function public.kpi_finance_summary(uuid, text, text) rename to kpi_finance_months;
+revoke execute on function public.kpi_finance_months(uuid, text, text) from public, anon, authenticated, service_role;
+comment on function public.kpi_finance_months(uuid, text, text) is
+  'What was invoiced, credited and collected in the asked months, for who may read the finances. Called by kpi_finance_summary.';
+create function public.kpi_finance_summary(p_workspace_id uuid, p_from text, p_to text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 declare
-  v_def text := pg_get_functiondef('public.kpi_finance_summary(uuid, text, text)'::regprocedure);
+  -- whoever may not read them, or nobody, is refused there
+  v_months jsonb := public.kpi_finance_months(p_workspace_id, p_from, p_to);
 begin
-  v_def := pg_temp.anchor_replace(v_def, $a$public.kpi_till_figures(p_workspace_id, v_start, v_end, v_currency);$a$,
-    $a$public.kpi_till_figures(p_workspace_id, v_start, v_end, v_currency)
-    || public.kpi_same_days(p_workspace_id, p_from, p_to, v_tz);$a$);
-  if v_def is null then raise exception 'kpi_finance_summary: an anchor is not there once' using errcode = 'DKN02'; end if;
-  execute v_def;
-end $do$;
+  if auth.uid() is null then return v_months; end if;
+  return v_months || public.kpi_same_days(p_workspace_id, p_from, p_to, v_months ->> 'timezone');
+end
+$function$;
+revoke execute on function public.kpi_finance_summary(uuid, text, text) from public, anon;
+grant execute on function public.kpi_finance_summary(uuid, text, text) to authenticated;
+comment on function public.kpi_finance_summary(uuid, text, text) is
+  'The finance summary of the asked months (kpi_finance_months), and for months that are over what was in them until the same day and hour.';
 
 select public.set_deskilo_schema_version(1584);

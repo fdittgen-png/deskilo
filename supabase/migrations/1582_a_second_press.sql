@@ -103,6 +103,8 @@ begin
   return v_answer;
 end;
 $$;
+revoke execute on function public.save_customer_order_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, jsonb, jsonb, jsonb, uuid) from public, anon;
+grant execute on function public.save_customer_order_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, jsonb, jsonb, jsonb, uuid) to authenticated;
 
 -- ── a new quote ─────────────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.rewrite('public.save_customer_quote_draft_v1(uuid, uuid, integer, uuid, date, date, text, text, text, jsonb, jsonb)', array[

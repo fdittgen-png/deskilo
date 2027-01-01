@@ -18,6 +18,8 @@ library;
 
 import 'dart:math' as math;
 
+import 'package:meta/meta.dart';
+
 import 'bi_query.dart';
 import 'bi_result.dart';
 import 'kpi_contract.dart';
@@ -108,6 +110,7 @@ enum BiDirection { up, down, flat, unknown }
 
 /// How [now] changed from [then] — the same arithmetic as [changeOf], for
 /// two plain values. A missing or partial side is undefined, never zero.
+@visibleForTesting
 BiChange changeBetween(num? now, num? then, KpiAggregation aggregation) {
   if (now == null || then == null) return const BiChange();
   return switch (aggregation) {

@@ -7820,19 +7820,19 @@ abstract class AppLocalizations {
   /// **'Fee of the payment service'**
   String get bankServicePayoutCharge;
 
-  /// A tick or a choice: the missing amount is booked as the fee of the payment service.
+  /// A tick or a choice: the missing amount is booked as the fee of the payment service. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'The payment service kept {amount} as its fee: book it as a cost'**
   String bankServicePayoutFee(String amount);
 
-  /// A choice: the fee is in this bill already. bill is the supplier and the number, day the date of the bill, amount what is left of it.
+  /// A choice: the fee is in this bill already. bill is the supplier and the number, day the date of the bill, amount what is left of it. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'It is already recorded: {bill}, {day}, {amount}'**
   String bankServicePayoutFeeInBill(String bill, String day, String amount);
 
-  /// Above two or more choices, where a bill for bank charges was already entered that may be the same fee.
+  /// Above two or more choices, where a bill for bank charges was already entered that may be the same fee. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'{amount} are missing. A paid bill for bank charges is already recorded. Is it this fee?'**
@@ -7862,7 +7862,7 @@ abstract class AppLocalizations {
   /// **'The payout is assigned to its payments.'**
   String get bankServicePayoutMatched;
 
-  /// Below the sum: the movement brought more than the chosen payments.
+  /// Below the sum: the movement brought more than the chosen payments. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'The payout is {amount} more than these payments. Choose a further one, or cancel and book the movement another way.'**

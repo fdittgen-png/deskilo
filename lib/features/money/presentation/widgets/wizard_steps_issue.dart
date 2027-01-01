@@ -10,6 +10,7 @@ import '../../../../core/backend/sent_requests.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -373,7 +374,7 @@ class _WizardRemindStepState extends ConsumerState<WizardRemindStep> {
           repository: ref.read(invoiceCommandsProvider),
           requests: ref.read(openRequestsProvider),
           invoiceId: item.invoice.id,
-          already: ref.read(invoiceRemindersProvider).value?[item.invoice.id]?.count ?? 0,
+          already: ref.read(invoiceRemindersProvider).settled?[item.invoice.id]?.count ?? 0,
         ),
       );
       if (ok) done++;

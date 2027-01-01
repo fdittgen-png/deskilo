@@ -383,8 +383,7 @@ class FinanceSummaryKpi {
     required this.reasons,
     required this.computedAt,
     this.lastChangeAt,
-    this.till,
-    this.sameDays,
+    this.till, this.sameDays,
   });
 
   /// What the till sold and took in; null for a business that never sold at one, and from an older server.
@@ -393,9 +392,7 @@ class FinanceSummaryKpi {
   /// Of months that are over, what was there until the day that is now; null for other months, and from an older server.
   final FinanceSameDaysKpi? sameDays;
 
-  final String fromMonth;
-  final String toMonth;
-  final String currency;
+  final String fromMonth, toMonth, currency;
 
   /// Null when the amount could not travel exactly.
   final int? invoicedMinor;

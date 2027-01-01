@@ -2,7 +2,6 @@
 //
 // Payouts of a payment service that hold payments recorded by hand on the Demo's bank, with the rules and the refusals of
 // match_bank_line_recorded_v1 and unmatch_bank_line_recorded_v1.
-import 'package:deskilo/features/money/domain/payment_method.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../codes/dk_code.dart';

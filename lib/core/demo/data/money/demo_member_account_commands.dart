@@ -3,7 +3,6 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/member_account_commands.dart';
 import 'package:deskilo/features/money/domain/payment_claims.dart';
-import 'package:deskilo/features/money/domain/payment_method.dart';
 import 'package:deskilo/features/money/domain/payment_provider.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -11,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../demo_answered_requests.dart';
+import '../demo_bank_domain.dart' show PaymentMethod;
 import '../demo_money.dart';
 import '../purchases/demo_purchase_rules.dart' show demoRefused;
 import '../workspace_repository.dart';
