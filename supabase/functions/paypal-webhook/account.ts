@@ -19,6 +19,10 @@ export const withEnvironment = (stored: Record<string, string>, env: (name: stri
   webhook_id: stored.webhook_id ?? env("PAYPAL_WEBHOOK_ID") ?? "",
 });
 
+/** Whether [cfg] lacks a part without which PayPal cannot be asked about a
+ * message, so that nobody can say whose it is or whether it is genuine. */
+export const lacksAccess = (cfg: PaypalConfig): boolean => !cfg.webhook_id || !cfg.client_id || !cfg.secret;
+
 /** The configuration of the business [workspaceId]; a failed read throws. */
 export const paypalConfig = async (
   admin: SupabaseClient,
@@ -67,11 +71,16 @@ export function carriesSignature(headers: Headers, now: number): boolean {
 /** PayPal did not answer a question about an account. [refused]: it will answer
  * the same next time, for instance to a secret that was changed. */
 export class PaypalUnanswered extends Error {
-  constructor(what: string, readonly status: number) {
+  constructor(readonly what: "oauth" | "verify", readonly status: number) {
     super(`paypal ${what} ${status}`);
   }
   get refused(): boolean {
     return this.status >= 400 && this.status < 500 && this.status !== 408 && this.status !== 429;
+  }
+  /** Whether PayPal refused the account itself: its access is to be repaired,
+   * and until then its messages cannot be read. */
+  get accessRefused(): boolean {
+    return this.what === "oauth" && this.refused;
   }
 }
 
