@@ -6,6 +6,7 @@
 // server's own, typed out here rather than read from the enum, so a renamed
 // value is caught.
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:deskilo/features/money/data/supabase_bank_statement_repository.dart';
 import 'package:deskilo/features/money/data/supabase_invoice_commands.dart';
@@ -70,6 +71,19 @@ void main() {
     );
     expect(bodies.single['p_resolution'], 'under_accepted');
     expect(status, BankLineStatus.matched);
+  });
+
+  test('own money is booked with every parameter the function has no default for', () async {
+    final (client, bodies) = _client('book_bank_line_v1', '{"status":"explained"}');
+    await SupabaseBankStatementRepository(client).bookOwnMoney('line-1', note: 'n', requestId: 'r');
+    final head = File('supabase/schema/functions/book_bank_line_v1.sql').readAsLinesSync().firstWhere((l) => l.startsWith('CREATE'));
+    final needed = {
+      for (final p in head.substring(head.indexOf('(') + 1, head.lastIndexOf(')')).split(', '))
+        if (!p.contains(' DEFAULT ')) p.split(' ').first,
+    };
+    expect(needed, contains('p_category_id'));
+    expect(bodies.single.keys, containsAll(needed));
+    expect(bodies.single['p_own_money'], isTrue);
   });
 
   test('a status this build does not know is not a refusal: the match stands and the list is read again', () async {

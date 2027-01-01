@@ -958,6 +958,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get acctKindOther => 'Altra scrittura';
 
   @override
+  String get acctKindOwnMoneyIn => 'Denaro proprio versato';
+
+  @override
+  String get acctKindOwnMoneyOut => 'Denaro proprio prelevato';
+
+  @override
   String get acctKindReceipt => 'Incasso';
 
   @override
@@ -4792,6 +4798,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankOutUndoPayment => 'Annullare un pagamento';
 
   @override
+  String bankOwnMoneyAccount(String account) {
+    return 'Nella contabilità va sul conto $account.';
+  }
+
+  @override
+  String get bankOwnMoneyBody =>
+      'Il denaro che il titolare o un socio versa nell’attività o ne preleva non è né un ricavo né un costo. Non conta in nessun risultato e in nessuna dichiarazione IVA.';
+
+  @override
+  String get bankOwnMoneyNoAccount =>
+      'Nella contabilità non è ancora scelto un conto per questo denaro. Può registrarlo ora; un file per il commercialista che lo contiene attende finché qualcuno ne sceglie uno.';
+
+  @override
+  String get bankOwnMoneyWasPrivate =>
+      'Questo movimento è stato messo da parte come privato: non è nella contabilità. Registrato qui, vi entra. Nessun altro movimento cambia.';
+
+  @override
   String get bankPageBack => 'Torna agli estratti';
 
   @override
@@ -5797,7 +5820,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biBankInflowsDefinition =>
-      'Ciò che è entrato sul conto: ogni riga degli estratti importati contabilizzata nel periodo, duplicati esclusi.';
+      'Ciò che è entrato sul conto: ogni riga degli estratti importati contabilizzata nel periodo, esclusi i duplicati e il denaro proprio del titolare.';
 
   @override
   String get biBankInflowsTitle => 'Entrate in banca';
@@ -5808,10 +5831,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biBankOutflowsDefinition =>
-      'Ciò che è uscito dal conto: ogni riga degli estratti importati contabilizzata nel periodo, duplicati esclusi.';
+      'Ciò che è uscito dal conto: ogni riga degli estratti importati contabilizzata nel periodo, esclusi i duplicati e il denaro proprio del titolare.';
 
   @override
   String get biBankOutflowsTitle => 'Uscite dalla banca';
+
+  @override
+  String biBankOwnMoneyApart(String amount) {
+    return '$amount di denaro proprio del titolare, non contati qui.';
+  }
 
   @override
   String biBankOwnTransferApart(String amount) {
@@ -10191,6 +10219,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookQualifierOther => 'altri modi di pagamento';
 
   @override
+  String get bookQualifierOwnMoneyIn => 'versato';
+
+  @override
+  String get bookQualifierOwnMoneyOut => 'prelevato';
+
+  @override
   String get bookQualifierRefusedSale => 'contante di una vendita rifiutata';
 
   @override
@@ -10286,6 +10320,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bookRoleOtherIncome => 'Altri proventi';
+
+  @override
+  String get bookRoleOwnMoney => 'Denaro proprio del titolare';
 
   @override
   String get bookRolePrepayments => 'Risconti attivi';
@@ -28975,6 +29012,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpTopicLegalIdentity => 'Identità legale';
+
+  @override
+  String get helpTopicOwnMoney => 'Denaro proprio versato o prelevato';
 
   @override
   String get helpTopicReadiness => 'ammissibilità';

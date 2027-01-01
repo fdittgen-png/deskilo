@@ -130,6 +130,7 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
                       currency: workspace.currencyCode,
                       name: site.name,
                       homeCountry: workspace.countryCode.toUpperCase(),
+                      legalForm: InvoiceLegal.fromJson(workspace.invoiceLegal).legalFormCode,
                     ),
                     accounts: c.accounts,
                     mappings: c.mappings,
@@ -162,6 +163,7 @@ class _Steps extends ConsumerWidget {
     String currency,
     String name,
     String homeCountry,
+    String legalForm,
   })
   scope;
   final List<BookAccount> accounts;
@@ -196,6 +198,8 @@ class _Steps extends ConsumerWidget {
       issuerSiteId: scope.siteId,
       countryCode: scope.country,
       regime: vatRegimeFromWire(scope.vatRegime),
+      // a form is one of the business's own country: the chart of another names its forms otherwise
+      legalForm: scope.country.toUpperCase() == scope.homeCountry ? scope.legalForm : '',
     );
     final missing = missingSuggested(suggested, own, mappings);
     final current = ([

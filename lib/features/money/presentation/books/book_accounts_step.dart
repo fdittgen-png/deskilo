@@ -126,6 +126,7 @@ class _BookAccountsStepState extends ConsumerState<BookAccountsStep> {
                   accounts: widget.accounts,
                   mappings: widget.mappings,
                   today: widget.today,
+                  start: widget.start,
                   suggested: widget.suggested,
                 ),
               ],

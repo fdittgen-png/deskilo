@@ -52,6 +52,7 @@ List<String> _accountLines(
         ),
       if (leftOut(a) && _ownTransfer(a, moduleId) != 0)
         l10n.biBankOwnTransferApart(biMoneyCell(_ownTransfer(a, moduleId), locale, a.currency)),
+      ?_ownMoneyApart(a, moduleId, l10n, locale),
       if (moduleId == bankOutflowsKpiId &&
           a.setAsideOutMinor != (leftOut(a) ? a.ownTransferOutMinor : 0))
         l10n.biBankSetAsideApart(
@@ -67,6 +68,16 @@ int _ownTransfer(BankAccountMovements a, String moduleId) => switch (moduleId) {
   bankOutflowsKpiId => a.ownTransferOutMinor,
   _ => 0,
 };
+
+/// The owner's own money put in or taken out of [a], which the figure [moduleId] leaves out; null when there is none.
+String? _ownMoneyApart(BankAccountMovements a, String moduleId, AppLocalizations l10n, String locale) {
+  final minor = switch (moduleId) {
+    bankInflowsKpiId => a.ownMoneyInMinor,
+    bankOutflowsKpiId => a.ownMoneyOutMinor,
+    _ => 0,
+  };
+  return minor == 0 ? null : l10n.biBankOwnMoneyApart(biMoneyCell(minor, locale, a.currency));
+}
 
 /// What changes the meaning of a bank figure: the amounts of two currencies, which make no one figure; the days without a
 /// statement; and that several accounts are added without the transfers between them.

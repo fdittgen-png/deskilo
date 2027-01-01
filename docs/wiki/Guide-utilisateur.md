@@ -3687,7 +3687,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 9. Des intérêts, ou un autre encaissement qui ne paie aucune facture : touchez le mouvement, puis **Pas une facture**. Sous **Intérêts ou autre produit**, touchez le bouton qui indique le montant, par exemple **Comptabiliser 4,20 € en Intérêts ou autre produit**. Un produit avec TVA demande une facture : **Ouvrir Factures** vous y mène.
 10. Un mouvement semblable à un précédent : en dessous figure *Comme la dernière fois*, avec le jour et ce qu'il était alors, et un bouton qui refait la même chose, par exemple **Comptabiliser 18,90 € en Frais bancaires**. Une seule pression suffit, et rien n'est comptabilisé sans elle. Une charge est ainsi comptabilisée sans TVA. Une catégorie qui n'est plus utilisée est seulement nommée : choisissez-en une autre.
 11. Un mouvement que vous ne pouvez pas encore expliquer : touchez-le, puis **Pas une facture** et **Mettre de côté**. **Ce que c'est** indique déjà **À éclaircir**. Écrivez dans la **Remarque** ce que vous devez trouver et touchez **Mettre de côté**. Le mouvement reste à faire et figure avec sa remarque en haut de la liste. Quand vous savez ce que c'est, touchez-le et décidez comme pour tout autre.
-12. Un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Pas une facture** et **Mettre de côté**. Sous **Ce que c'est**, choisissez **Impôt ou taxe**, **Virement entre comptes propres**, **Privé** ou **Autre**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**. La remarque saisie à l'étape précédente est déjà là.
+12. Un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Pas une facture** et **Mettre de côté**. Sous **Ce que c'est**, choisissez **Impôt ou taxe**, **Virement entre comptes propres**, **Privé** ou **Autre**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**. La remarque saisie à l'étape précédente est déjà là. Votre propre argent, apporté à l'entreprise ou retiré, n'est pas mis de côté mais comptabilisé : voir [Apport ou prélèvement personnel](#apport-ou-prélèvement-personnel).
 13. Un encaissement déjà déclaré par un client, et que vous avez accepté : touchez le mouvement. Sous **Paiements déclarés par le client**, le paiement du même montant apparaît en premier, avec le jour où il dit avoir payé et le nombre de factures qu'il a réglées ; il est déjà choisi s'il est le seul. Touchez **Confirmer**.
 14. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez le bouton qui nomme le montant. Un avoir remboursé en plusieurs parts figure une fois pour chaque part : chaque mouvement rembourse une part, et DesKilo montre ce qui reste à rembourser.
 15. Un virement entre vos propres comptes : touchez le mouvement qui a quitté un compte. **Un virement entre vos propres comptes ?** propose les mouvements de vos autres comptes du même montant dans les jours de la fenêtre de rapprochement, les virements de la banque d'abord, le premier choisi. Touchez **Les apparier**, ou **Décider autrement** pour passer aux autres choix.
@@ -3769,6 +3769,31 @@ La banque de votre terminal verse les ventes par carte quelques jours plus tard,
 - **Avez-vous déjà comptabilisé un tel versement en « Intérêts ou autre produit » ?** Alors la vente compte deux fois. Annulez d'abord cette écriture : touchez le mouvement, puis le symbole d'annulation à côté de l'écriture. Choisissez ensuite les jours ici.
 - Quand la banque n'a pas payé un jour au bout de dix jours, **La période est-elle juste ?** le signale. Les paramètres de l'espace permettent de changer ce nombre de jours, et jusqu'où remontent les jours proposés.
 - Il faut le droit **Émettre les factures et rapprocher les paiements**. Si deux personnes affectent le même mouvement en même temps, il n'est payé qu'une fois.
+
+<!-- anchor: user.money.bank.own -->
+### Apport ou prélèvement personnel
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous mettez votre propre argent dans l'entreprise, ou vous en retirez pour vous. Ce n'est ni un produit ni une charge. Comptabilisé ici, il figure dans vos livres, et le compte bancaire du fichier comptable finit au solde que donne votre banque.
+
+**Étapes**
+
+1. Ouvrez [Relevés bancaires](https://fdittgen-png.github.io/deskilo/#/money/bank) et touchez le mouvement.
+2. Touchez **Pas une facture**. Pour de l'argent reçu, touchez **Apport personnel**. Pour de l'argent sorti, touchez **Prélèvement personnel**.
+3. Lisez à quel compte il va dans la comptabilité. Si aucun n'est encore choisi, la page le dit. Touchez **Compléter les comptes**, ajoutez le compte proposé ou choisissez-en un autre à côté de **Argent personnel de l'exploitant**, puis revenez.
+4. Ajoutez une **Remarque** si vous voulez, et touchez le bouton qui donne le montant, par exemple **Comptabiliser 5 000,00 € en Apport personnel**.
+
+**Bon à savoir**
+
+- Le résultat et la déclaration de TVA ne changent pas. Les chiffres de l'entreprise le nomment à côté des produits et des charges, et ne le comptent dans aucun des deux.
+- Le compte proposé dépend de votre pays et de la **Forme juridique** dans [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity). C'est une proposition : demandez à votre expert-comptable. Rien ne va à un compte que personne n'a choisi. Tant qu'aucun n'est choisi, un fichier pour le comptable qui contient cet argent n'est pas créé et dit pourquoi.
+- Un mouvement que vous avez mis de côté comme **Privé** auparavant reste tel quel et n'est pas dans les livres. Pour l'y mettre, touchez-le et comptabilisez-le comme apport ou prélèvement. Aucun autre mouvement ne change.
+- Pour revenir en arrière, touchez le mouvement, puis le symbole d'annulation à côté de l'écriture, et dites pourquoi. Dans une période close des livres, rien n'est comptabilisé ni annulé. L'argent reçu demande **Émettre les factures et rapprocher les paiements**, l'argent sorti **Enregistrer les paiements aux membres**.
+
+> **Attention** L'argent qui passe d'un compte bancaire de l'entreprise à un autre n'est ni un apport ni un prélèvement. Touchez le mouvement sorti et appariez les deux : voir [Affecter les mouvements bancaires](#affecter-les-mouvements-bancaires).
+
+**Voir aussi:** [La comptabilité](#la-comptabilité) · [Affecter les mouvements bancaires](#affecter-les-mouvements-bancaires)
 
 <!-- anchor: user.money.use.catalogue -->
 ### Catalogue des abonnements et carnets

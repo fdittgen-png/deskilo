@@ -489,6 +489,8 @@
   "acctKindExpense": "Spesa",
   "acctKindMemberReceipt": "Giustificativo di un membro",
   "acctKindOther": "Altra scrittura",
+  "acctKindOwnMoneyIn": "Denaro proprio versato",
+  "acctKindOwnMoneyOut": "Denaro proprio prelevato",
   "acctKindReceipt": "Incasso",
   "acctKindReimbursement": "Rimborso a un membro",
   "acctKindSupplierBill": "Fattura fornitore",
@@ -1914,6 +1916,10 @@
   },
   "bankOutRefundsHeading": "Rimborsi su note di credito",
   "bankOutUndoPayment": "Annullare un pagamento",
+  "bankOwnMoneyAccount": "Nella contabilità va sul conto {account}.",
+  "bankOwnMoneyBody": "Il denaro che il titolare o un socio versa nell’attività o ne preleva non è né un ricavo né un costo. Non conta in nessun risultato e in nessuna dichiarazione IVA.",
+  "bankOwnMoneyNoAccount": "Nella contabilità non è ancora scelto un conto per questo denaro. Può registrarlo ora; un file per il commercialista che lo contiene attende finché qualcuno ne sceglie uno.",
+  "bankOwnMoneyWasPrivate": "Questo movimento è stato messo da parte come privato: non è nella contabilità. Registrato qui, vi entra. Nessun altro movimento cambia.",
   "bankPageBack": "Torna agli estratti",
   "bankPageChoose": "Importi un file o scelga un estratto: i suoi movimenti compaiono qui per essere assegnati.",
   "bankPageLoadHint": "Scelga il file prodotto dalla Sua banca (OFX, QFX, camt, MT940, CODA, CFONB, QIF o CSV) oppure lo trascini su questa pagina. Vede ciò che è stato letto prima che venga importato qualcosa.",
@@ -2468,7 +2474,7 @@
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankInflowsDefinition": "Ciò che è entrato sul conto: ogni riga degli estratti importati contabilizzata nel periodo, duplicati esclusi.",
+  "biBankInflowsDefinition": "Ciò che è entrato sul conto: ogni riga degli estratti importati contabilizzata nel periodo, esclusi i duplicati e il denaro proprio del titolare.",
   "@biBankInflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -2480,7 +2486,7 @@
   "@biBankNoStatements": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankOutflowsDefinition": "Ciò che è uscito dal conto: ogni riga degli estratti importati contabilizzata nel periodo, duplicati esclusi.",
+  "biBankOutflowsDefinition": "Ciò che è uscito dal conto: ogni riga degli estratti importati contabilizzata nel periodo, esclusi i duplicati e il denaro proprio del titolare.",
   "@biBankOutflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -2488,6 +2494,7 @@
   "@biBankOutflowsTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankOwnMoneyApart": "{amount} di denaro proprio del titolare, non contati qui.",
   "biBankOwnTransferApart": "{amount} spostati tra conti propri, non contati qui.",
   "biBankOwnTransfers": "Un bonifico tra due conti propri dello spazio compare in entrambi.",
   "@biBankOwnTransfers": {
@@ -5016,6 +5023,8 @@
   "bookProblemUnmapped": "Associ questi conti prima di avviare un libro locale: {roles}.",
   "bookQualifierCashDeposit": "contante portato in banca",
   "bookQualifierOther": "altri modi di pagamento",
+  "bookQualifierOwnMoneyIn": "versato",
+  "bookQualifierOwnMoneyOut": "prelevato",
   "bookQualifierRefusedSale": "contante di una vendita rifiutata",
   "bookQualifierSupplierBill": "acquisto pagato dalla cassa",
   "bookReportAuxiliary": "Bilancio ausiliario",
@@ -5047,6 +5056,7 @@
   "bookRoleFixedAssets": "Immobilizzazioni (attrezzature)",
   "bookRoleMappedUnreadable": "Associato a un conto che questa versione dell'app non può leggere.",
   "bookRoleOtherIncome": "Altri proventi",
+  "bookRoleOwnMoney": "Denaro proprio del titolare",
   "bookRolePrepayments": "Risconti attivi",
   "bookRolePurchasesGoods": "Acquisto di merci per la rivendita",
   "bookRoleRevenue": "Ricavi",
@@ -14600,6 +14610,7 @@
   "helpTopicEnvironments": "Ambienti",
   "helpTopicInstances": "Istanze",
   "helpTopicLegalIdentity": "Identità legale",
+  "helpTopicOwnMoney": "Denaro proprio versato o prelevato",
   "helpTopicReadiness": "ammissibilità",
   "helpTopicReportEditor": "editor dei report",
   "helpTopicReportedPayments": "Rimborsi, contestazioni e commissioni",

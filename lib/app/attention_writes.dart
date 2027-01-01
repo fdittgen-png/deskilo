@@ -72,7 +72,7 @@ const attentionWrites = <String, Set<String>>{
   },
   // a statement read in, and what became of a movement
   'bankLines': {
-    'allocate_bank_line_v1', 'attach_bank_line_payment_v1', 'bank_statement_lines', 'bank_statements',
+    'allocate_bank_line_v1', 'attach_bank_line_payment_v1', 'bank_statement_lines', 'bank_statements', 'book_bank_line_v1',
     'decide_workspace_application', 'decline_event_v1', 'import_bank_statement_v1', 'import_bank_statement_v2',
     'link_bank_line_payout_v1', 'match_bank_line_till_cards_v1', 'match_bank_line_v1', 'move_payment_credit_v1', 'pair_bank_lines_v1',
     'pay_bill_from_bank_line_v1', 'reconcile_bank_line_out_v1', 'reconcile_bank_line_refund_part_v1',

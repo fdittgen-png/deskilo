@@ -18,7 +18,7 @@ import '../../time/calendar_days.dart';
 import '../../time/workspace_time.dart';
 import '../../vat/retention.dart';
 import '../../vat/tax_reference_active.dart';
-import 'demo_bank_domain.dart' show bankEntryPostingsOf;
+import 'demo_bank_domain.dart' show BankOwnAccount, bankEntryPostingsOf;
 import 'demo_money.dart';
 import 'money/demo_book_matches.dart' show demoBooksOf;
 import 'purchase_exchange_rates.dart';
@@ -107,6 +107,28 @@ class FakeBookProfileRepository implements BookProfileRepository {
         if (m.workspaceId == workspaceId) m,
     ],
   );
+
+  /// The account the owner's own money goes to on [day] in the books of the site [siteId], by the rules of
+  /// own_money_account_v1: none is asked for where another system keeps the books, none is named while nobody chose one.
+  Future<BankOwnAccount> ownMoneyAccount(
+    String workspaceId,
+    String? siteId, {
+    required bool isMoneyIn,
+    required DateTime day,
+  }) async {
+    final inForce = [
+      for (final p in await fetchBookProfiles(workspaceId))
+        if (p.issuerSiteId == siteId && !p.effectiveFrom.isAfter(day)) p,
+    ]..sort((a, b) => b.effectiveFrom.compareTo(a.effectiveFrom));
+    if (siteId == null || inForce.firstOrNull?.authority == BookAuthority.externalBook) {
+      return const BankOwnAccount(asked: false);
+    }
+    final (:accounts, :mappings) = await fetchBookChart(workspaceId);
+    final code = PostingBook(accounts: accounts, mappings: mappings, issuerSiteId: siteId)
+        .code(BookRole.ownMoney, day, qualifier: isMoneyIn ? 'in' : 'out');
+    final account = accounts.where((a) => a.issuerSiteId == siteId && a.code == code).firstOrNull;
+    return BankOwnAccount(asked: true, code: account?.code ?? '', name: account?.name ?? '');
+  }
 
   @override
   Future<BookAccount?> saveBookAccount(BookAccount a) async {

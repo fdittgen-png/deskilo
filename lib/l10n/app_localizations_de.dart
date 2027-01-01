@@ -958,6 +958,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get acctKindOther => 'Andere Buchung';
 
   @override
+  String get acctKindOwnMoneyIn => 'Eigenes Geld eingelegt';
+
+  @override
+  String get acctKindOwnMoneyOut => 'Eigenes Geld entnommen';
+
+  @override
   String get acctKindReceipt => 'Zahlungseingang';
 
   @override
@@ -4807,6 +4813,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankOutUndoPayment => 'Eine Zahlung rückgängig machen';
 
   @override
+  String bankOwnMoneyAccount(String account) {
+    return 'In den Büchern geht es auf das Konto $account.';
+  }
+
+  @override
+  String get bankOwnMoneyBody =>
+      'Geld, das der Inhaber oder ein Gesellschafter in den Betrieb einlegt oder ihm entnimmt, ist kein Ertrag und keine Kosten. Es zählt in keinem Ergebnis und in keiner Mehrwertsteuererklärung.';
+
+  @override
+  String get bankOwnMoneyNoAccount =>
+      'In den Büchern ist dafür noch kein Konto gewählt. Sie können es jetzt buchen; eine Datei für die Buchhaltung, die es enthält, wartet, bis jemand eines wählt.';
+
+  @override
+  String get bankOwnMoneyWasPrivate =>
+      'Diese Bewegung wurde als privat beiseitegelegt: Sie steht nicht in den Büchern. Hier gebucht steht sie darin. Keine andere Bewegung ändert sich.';
+
+  @override
   String get bankPageBack => 'Zurück zu den Auszügen';
 
   @override
@@ -5812,7 +5835,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biBankInflowsDefinition =>
-      'Was auf dem Konto eingegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate.';
+      'Was auf dem Konto eingegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate und ohne eigenes Geld des Inhabers.';
 
   @override
   String get biBankInflowsTitle => 'Eingänge auf der Bank';
@@ -5822,10 +5845,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get biBankOutflowsDefinition =>
-      'Was vom Konto abgegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate.';
+      'Was vom Konto abgegangen ist: jede im Zeitraum gebuchte Zeile der importierten Kontoauszüge, ohne Duplikate und ohne eigenes Geld des Inhabers.';
 
   @override
   String get biBankOutflowsTitle => 'Ausgänge von der Bank';
+
+  @override
+  String biBankOwnMoneyApart(String amount) {
+    return '$amount eigenes Geld des Inhabers, hier nicht gezählt.';
+  }
 
   @override
   String biBankOwnTransferApart(String amount) {
@@ -10219,6 +10247,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookQualifierOther => 'andere Zahlungsarten';
 
   @override
+  String get bookQualifierOwnMoneyIn => 'eingelegt';
+
+  @override
+  String get bookQualifierOwnMoneyOut => 'entnommen';
+
+  @override
   String get bookQualifierRefusedSale => 'Bargeld eines abgelehnten Verkaufs';
 
   @override
@@ -10314,6 +10348,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bookRoleOtherIncome => 'Übrige Erträge';
+
+  @override
+  String get bookRoleOwnMoney => 'Eigenes Geld des Inhabers';
 
   @override
   String get bookRolePrepayments => 'Aktive Rechnungsabgrenzung';
@@ -29035,6 +29072,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpTopicLegalIdentity => 'Rechtliche Identität';
+
+  @override
+  String get helpTopicOwnMoney => 'Eigenes Geld eingelegt oder entnommen';
 
   @override
   String get helpTopicReadiness => 'Bereitschaftsprüfung';

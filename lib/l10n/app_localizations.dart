@@ -1640,6 +1640,18 @@ abstract class AppLocalizations {
   /// **'Other entry'**
   String get acctKindOther;
 
+  /// Accounting and the bank page: money the owner put into the business, as the kind of its posting and as what a movement of the bank is booked as.
+  ///
+  /// In en, this message translates to:
+  /// **'Own money put in'**
+  String get acctKindOwnMoneyIn;
+
+  /// Accounting and the bank page: money the owner took out of the business, as the kind of its posting and as what a movement of the bank is booked as.
+  ///
+  /// In en, this message translates to:
+  /// **'Own money taken out'**
+  String get acctKindOwnMoneyOut;
+
   /// #2370 Transfers list: the kind of document event a line carried.
   ///
   /// In en, this message translates to:
@@ -6855,6 +6867,30 @@ abstract class AppLocalizations {
   /// **'Undo a payment'**
   String get bankOutUndoPayment;
 
+  /// Bank page: the account of the books the owner's own money goes to, number and name.
+  ///
+  /// In en, this message translates to:
+  /// **'In the books it goes to the account {account}.'**
+  String bankOwnMoneyAccount(String account);
+
+  /// Bank page, on the page that books a movement as the owner's own money: what that means for the figures.
+  ///
+  /// In en, this message translates to:
+  /// **'Money the owner or a partner puts into the business or takes out of it is no income and no cost. It counts in no result and in no VAT return.'**
+  String get bankOwnMoneyBody;
+
+  /// Bank page: nobody chose the account of the owner's own money yet; nothing is posted to a guessed one.
+  ///
+  /// In en, this message translates to:
+  /// **'No account is chosen for it in the books yet. You can book it now; a file for the accountant that holds it waits until somebody chooses one.'**
+  String get bankOwnMoneyNoAccount;
+
+  /// Bank page: a movement set aside as Private earlier may be booked as own money, that one alone.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement was set aside as private: the books do not hold it. Booked here, they do. No other movement changes.'**
+  String get bankOwnMoneyWasPrivate;
+
   /// #5136 Tooltip of the button that closes the movements of a statement and returns to the list of statements.
   ///
   /// In en, this message translates to:
@@ -8244,7 +8280,7 @@ abstract class AppLocalizations {
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
-  /// **'What entered the account: every line of the imported statements booked in the period, duplicates left out.'**
+  /// **'What entered the account: every line of the imported statements booked in the period, duplicates and the owner\'s own money left out.'**
   String get biBankInflowsDefinition;
 
   /// #5206 bank figures on the analytics page
@@ -8262,7 +8298,7 @@ abstract class AppLocalizations {
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
-  /// **'What left the account: every line of the imported statements booked in the period, duplicates left out.'**
+  /// **'What left the account: every line of the imported statements booked in the period, duplicates and the owner\'s own money left out.'**
   String get biBankOutflowsDefinition;
 
   /// #5206 bank figures on the analytics page
@@ -8270,6 +8306,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Out of the bank'**
   String get biBankOutflowsTitle;
+
+  /// Analytics, under what entered or left an account: the owner's own money put in or taken out, which the figure leaves out; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of the owner\'s own money, not counted here.'**
+  String biBankOwnMoneyApart(String amount);
 
   /// What went between own accounts, left out of the figure; the amount arrives formatted
   ///
@@ -14803,6 +14845,18 @@ abstract class AppLocalizations {
   /// **'other ways of paying'**
   String get bookQualifierOther;
 
+  /// Accounting: after the role of the owner's own money, as in "Own money of the owner · put in".
+  ///
+  /// In en, this message translates to:
+  /// **'put in'**
+  String get bookQualifierOwnMoneyIn;
+
+  /// Accounting: after the role of the owner's own money, as in "Own money of the owner · taken out".
+  ///
+  /// In en, this message translates to:
+  /// **'taken out'**
+  String get bookQualifierOwnMoneyOut;
+
   /// Accounting: after the role of money in transit: cash in the drawer of a sale made offline and refused afterwards.
   ///
   /// In en, this message translates to:
@@ -14988,6 +15042,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other income'**
   String get bookRoleOtherIncome;
+
+  /// Accounting: the role of the account of what the owner puts into the business or takes out of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Own money of the owner'**
+  String get bookRoleOwnMoney;
 
   /// #2573 posting role of a purchase line that is not an operating cost
   ///
@@ -43648,6 +43708,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Legal identity'**
   String get helpTopicLegalIdentity;
+
+  /// Help topic: the page that books a movement of the bank as money the owner put into the business or took out of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Own money put in or taken out'**
+  String get helpTopicOwnMoney;
 
   /// Shown as the topic of a help symbol in e invoice sheet (money).
   ///

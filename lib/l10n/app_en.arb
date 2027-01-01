@@ -1281,6 +1281,14 @@
   "@acctKindOther": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
   },
+  "acctKindOwnMoneyIn": "Own money put in",
+  "@acctKindOwnMoneyIn": {
+    "description": "Accounting and the bank page: money the owner put into the business, as the kind of its posting and as what a movement of the bank is booked as."
+  },
+  "acctKindOwnMoneyOut": "Own money taken out",
+  "@acctKindOwnMoneyOut": {
+    "description": "Accounting and the bank page: money the owner took out of the business, as the kind of its posting and as what a movement of the bank is booked as."
+  },
   "acctKindReceipt": "Payment received",
   "@acctKindReceipt": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
@@ -6299,6 +6307,28 @@
   "@bankOutUndoPayment": {
     "description": "#5202 Money-out dialog action on a debit partly mapped: undo one of its payments."
   },
+  "bankOwnMoneyAccount": "In the books it goes to the account {account}.",
+  "@bankOwnMoneyAccount": {
+    "description": "Bank page: the account of the books the owner's own money goes to, number and name.",
+    "placeholders": {
+      "account": {
+        "type": "String",
+        "example": "108000 Compte de l'exploitant"
+      }
+    }
+  },
+  "bankOwnMoneyBody": "Money the owner or a partner puts into the business or takes out of it is no income and no cost. It counts in no result and in no VAT return.",
+  "@bankOwnMoneyBody": {
+    "description": "Bank page, on the page that books a movement as the owner's own money: what that means for the figures."
+  },
+  "bankOwnMoneyNoAccount": "No account is chosen for it in the books yet. You can book it now; a file for the accountant that holds it waits until somebody chooses one.",
+  "@bankOwnMoneyNoAccount": {
+    "description": "Bank page: nobody chose the account of the owner's own money yet; nothing is posted to a guessed one."
+  },
+  "bankOwnMoneyWasPrivate": "This movement was set aside as private: the books do not hold it. Booked here, they do. No other movement changes.",
+  "@bankOwnMoneyWasPrivate": {
+    "description": "Bank page: a movement set aside as Private earlier may be booked as own money, that one alone."
+  },
   "bankPageBack": "Back to the statements",
   "@bankPageBack": {
     "description": "#5136 Tooltip of the button that closes the movements of a statement and returns to the list of statements."
@@ -7625,7 +7655,7 @@
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankInflowsDefinition": "What entered the account: every line of the imported statements booked in the period, duplicates left out.",
+  "biBankInflowsDefinition": "What entered the account: every line of the imported statements booked in the period, duplicates and the owner's own money left out.",
   "@biBankInflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -7637,13 +7667,23 @@
   "@biBankNoStatements": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankOutflowsDefinition": "What left the account: every line of the imported statements booked in the period, duplicates left out.",
+  "biBankOutflowsDefinition": "What left the account: every line of the imported statements booked in the period, duplicates and the owner's own money left out.",
   "@biBankOutflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
   "biBankOutflowsTitle": "Out of the bank",
   "@biBankOutflowsTitle": {
     "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOwnMoneyApart": "{amount} of the owner's own money, not counted here.",
+  "@biBankOwnMoneyApart": {
+    "description": "Analytics, under what entered or left an account: the owner's own money put in or taken out, which the figure leaves out; the amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "CHF 5,000.00"
+      }
+    }
   },
   "biBankOwnTransferApart": "{amount} moved between own accounts, not counted here.",
   "@biBankOwnTransferApart": {
@@ -13477,6 +13517,14 @@
   "@bookQualifierOther": {
     "description": "Accounting: after a role, as in \"Card receipts on their way · other ways of paying\"."
   },
+  "bookQualifierOwnMoneyIn": "put in",
+  "@bookQualifierOwnMoneyIn": {
+    "description": "Accounting: after the role of the owner's own money, as in \"Own money of the owner · put in\"."
+  },
+  "bookQualifierOwnMoneyOut": "taken out",
+  "@bookQualifierOwnMoneyOut": {
+    "description": "Accounting: after the role of the owner's own money, as in \"Own money of the owner · taken out\"."
+  },
   "bookQualifierRefusedSale": "cash of a refused sale",
   "@bookQualifierRefusedSale": {
     "description": "Accounting: after the role of money in transit: cash in the drawer of a sale made offline and refused afterwards."
@@ -13605,6 +13653,10 @@
   "bookRoleOtherIncome": "Other income",
   "@bookRoleOtherIncome": {
     "description": "Accounting: the booking role of an income without an invoice, such as the interest of the bank."
+  },
+  "bookRoleOwnMoney": "Own money of the owner",
+  "@bookRoleOwnMoney": {
+    "description": "Accounting: the role of the account of what the owner puts into the business or takes out of it."
   },
   "bookRolePrepayments": "Prepaid expenses",
   "@bookRolePrepayments": {
@@ -38521,6 +38573,10 @@
   "helpTopicLegalIdentity": "Legal identity",
   "@helpTopicLegalIdentity": {
     "description": "Shown as the topic of a help symbol in legal identity screen (money), and 3 other places."
+  },
+  "helpTopicOwnMoney": "Own money put in or taken out",
+  "@helpTopicOwnMoney": {
+    "description": "Help topic: the page that books a movement of the bank as money the owner put into the business or took out of it."
   },
   "helpTopicReadiness": "readiness gate",
   "@helpTopicReadiness": {
