@@ -6280,6 +6280,7 @@
   "classMoveWhich": "Quale data invece?",
   "classMoved": "Spostata a {when}.",
   "classNeedsConsent": "Serve il consenso dello spazio e del docente in Il mio spazio → Scopri → Corsi.",
+  "classNoneHourOver": "Nessuna lezione {day}: le {time} sono passate.",
   "classNotGiven": "Non applicato, perché la sala è occupata in quel momento:",
   "classNotGivenTitle": "Alcune date non sono state modificate",
   "classNotPublished": "Non ancora pubblicato",
@@ -6293,6 +6294,8 @@
   "classPricesUnread": "Non è stato possibile leggere i prezzi delle lezioni.",
   "classPublishInMe": "Pubblica in Il mio spazio",
   "classRequiresPass": "È necessario un pass valido",
+  "classStaysBegun": "La lezione di {day} alle {time} è iniziata e resta com’è.",
+  "classStaysHourOver": "La lezione di {day} alle {time} resta com’è: il suo nuovo orario è passato.",
   "classTeacherConsent": "Offri i miei corsi a tutti gli account Deskilo",
   "classWeekly": "Ogni settimana da {day}",
   "classWorkspacePublic": "Consenti corsi pubblici per utenti registrati",
@@ -27478,6 +27481,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClassBegun": "Questa lezione è iniziata. Resta com’è.",
   "refusalSessionClientName": "Un nuovo cliente deve avere un nome.",
   "refusalSessionClosedDay": "L'attività è chiusa quel giorno.",
   "refusalSessionCompensation": "Un indennizzo è concesso solo su una caparra pagata, al massimo il suo importo, da chi emette le fatture.",
@@ -27523,6 +27527,7 @@
   "refusalSessionGiveBackRevoked": "Questa tessera è stata revocata: non vi si può restituire alcuna sessione.",
   "refusalSessionGiveBackUpcoming": "Questa prenotazione è ancora da venire: la annulli invece, il che restituisce la sua sessione.",
   "refusalSessionGuestPurchaseOff": "Questa attività vende i suoi abbonamenti solo ai suoi clienti.",
+  "refusalSessionHourOver": "Quell’orario è passato. Scegline uno ancora da venire.",
   "refusalSessionLeadTeacher": "Un corso è guidato da un insegnante. Metta un insegnante al primo posto.",
   "refusalSessionLeaderActivity": "Uno degli insegnanti non insegna in questa attività. Lo nomini organizzatore, oppure lo aggiunga all’attività.",
   "refusalSessionLeaderAppointment": "Un appuntamento è dato da una sola persona.",

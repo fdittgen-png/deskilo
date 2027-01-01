@@ -12,6 +12,7 @@ import 'package:meta/meta.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../core/time/wall_instant.dart';
+import 'class_stays.dart';
 import 'first_class.dart';
 import 'session_leaders.dart';
 import 'timetable_course.dart';
@@ -387,6 +388,34 @@ List<TimetableOccurrence> occurrencesOf(
   return out;
 }
 
+/// [draft] as a new entry begins at [now]: a course whose first hour is over begins a week later, its sessions being
+/// counted from the first it gives. Anything else begins as it says.
+TimetableEntryDraft beginningAt(TimetableEntryDraft draft, {required tz.Location location, required DateTime now}) {
+  if (draft.course == null) return draft;
+  final wall = tz.TZDateTime.from(now, location), today = DateTime(wall.year, wall.month, wall.day);
+  final over = occurrencesOf(
+    draft,
+    location: location,
+    from: today,
+    until: today,
+  ).where((o) => !o.startsAt.isAfter(now)).firstOrNull?.recurrenceDate;
+  if (over == null) return draft;
+  final next = DateTime(over.year, over.month, over.day + DateTime.daysPerWeek);
+  final isFirst = DateTime(over.year, over.month, over.day - DateTime.daysPerWeek).isBefore(_dateOnly(draft.validFrom));
+  return !isFirst || (draft.validUntil?.isBefore(next) ?? false) ? draft : draft.copyWith(validFrom: next);
+}
+
+/// Whether the course [draft], counted from its first day, has its session of the week of [date] already: one of [given],
+/// given on another weekday before the course came to this one.
+bool courseHasGiven(TimetableEntryDraft draft, DateTime date, Iterable<DateTime> given) {
+  int week(DateTime day) =>
+      DateTime.utc(day.year, day.month, day.day)
+          .difference(DateTime.utc(draft.validFrom.year, draft.validFrom.month, draft.validFrom.day))
+          .inDays ~/
+      DateTime.daysPerWeek;
+  return given.any((day) => day != date && !day.isBefore(_dateOnly(draft.validFrom)) && week(day) == week(date));
+}
+
 /// The instant of [minute] past midnight on [day] in [location], by [policy] when the clock skips or repeats it.
 (DateTime, WallNote?) _wallInstant(
   tz.Location location,
@@ -433,6 +462,7 @@ class TimetableSaved {
     this.cancelled = 0,
     this.affected = 0,
     this.skipped = const [],
+    this.staying = const [],
   });
 
   factory TimetableSaved.fromJson(Map<String, Object?> json) {
@@ -448,6 +478,7 @@ class TimetableSaved {
       changed: sessions.intOrNull('changed') ?? 0,
       cancelled: sessions.intOrNull('cancelled') ?? 0,
       affected: sessions.list('affected').length,
+      staying: classesStayingIn(sessions),
       // #4690 -- the occurrences the run did not make: their room's place is booked then
       skipped: [
         for (final s in sessions.list('skipped'))
@@ -467,6 +498,9 @@ class TimetableSaved {
 
   /// #4690 -- the days whose session was not made because a booking holds the room's place then.
   final List<DateTime> skipped;
+
+  /// The classes that stay as they are, having begun or their new hour being over.
+  final List<ClassStays> staying;
 }
 
 /// The port the timetable's screens use. A refusal is the server's (DKO01, DKO02, DKO05, DKO06, DKN01).

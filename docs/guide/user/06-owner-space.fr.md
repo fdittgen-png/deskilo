@@ -893,6 +893,7 @@ Une semaine n'est pas comme les autres : un enseignant est absent, une salle est
 
 - Qui a réservé la date que vous déplacez suit le cours et en est informé une fois, sauf si les **Avis de séance** sont désactivés. Sous **Vérifier**, vous pouvez choisir autrement : **Garder le cours tel quel**, **Le déplacer avec les personnes inscrites** ou **L’annuler pour les personnes inscrites**, ce qui rend ce qui a payé leur place. Une modification pour chaque semaine laisse telles quelles les dates déjà réservées.
 - **Publier** applique toutes les modifications ou aucune : si l'une ne convient plus, le brouillon reste et la nomme. Ensuite, une liste nomme les cours réservés qui ont été gardés, déplacés ou annulés, et chaque date qui n'a pas été modifiée parce que sa salle est prise.
+- Un cours qui a commencé reste tel quel, avec ses personnes et ce qui a payé leur place, et aucun cours n'est mis à une heure passée : **Vérifier** le nomme, avec son jour et son heure, avant que vous ne publiiez.
 - **Copier la semaine dernière** ajoute chaque cours de la semaine précédente que l'emploi du temps ne ramène pas de lui-même. Un cours déjà copié n'est pas copié de nouveau.
 - **Par projet** donne à chaque projet une ligne avec son travail daté ; un appui ouvre le projet. C'est proposé à qui émet des factures depuis les Ventes.
 

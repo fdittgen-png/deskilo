@@ -6280,6 +6280,7 @@
   "classMoveWhich": "Quelle date à la place ?",
   "classMoved": "Déplacé au {when}.",
   "classNeedsConsent": "Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.",
+  "classNoneHourOver": "Pas de cours le {day} : {time} est passé.",
   "classNotGiven": "Non appliqué, car la salle est prise à ce moment :",
   "classNotGivenTitle": "Certaines dates n’ont pas été modifiées",
   "classNotPublished": "Pas encore publié",
@@ -6293,6 +6294,8 @@
   "classPricesUnread": "Les prix des cours n’ont pas pu être lus.",
   "classPublishInMe": "Publier dans Mon espace",
   "classRequiresPass": "Pass valide requis",
+  "classStaysBegun": "Le cours du {day} à {time} a commencé et reste tel quel.",
+  "classStaysHourOver": "Le cours du {day} à {time} reste tel quel : sa nouvelle heure est passée.",
   "classTeacherConsent": "Ouvrir mes cours à tous les comptes Deskilo",
   "classWeekly": "Chaque semaine à partir de {day}",
   "classWorkspacePublic": "Autoriser les cours ouverts aux utilisateurs inscrits",
@@ -27478,6 +27481,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClassBegun": "Ce cours a commencé. Il reste tel quel.",
   "refusalSessionClientName": "Un nouveau client doit avoir un nom.",
   "refusalSessionClosedDay": "L'entreprise est fermée ce jour-là.",
   "refusalSessionCompensation": "Une indemnité n'est accordée que sur des arrhes payées, au plus leur montant, par une personne qui émet les factures.",
@@ -27523,6 +27527,7 @@
   "refusalSessionGiveBackRevoked": "Cette carte a été retirée : aucune séance ne peut y être rendue.",
   "refusalSessionGiveBackUpcoming": "Cette réservation est à venir : veuillez plutôt l'annuler, ce qui rend sa séance.",
   "refusalSessionGuestPurchaseOff": "Cet établissement ne vend ses abonnements qu’à ses clients.",
+  "refusalSessionHourOver": "Cette heure est passée. Choisissez une heure à venir.",
   "refusalSessionLeadTeacher": "Un cours est mené par un enseignant. Placez un enseignant en premier.",
   "refusalSessionLeaderActivity": "L’un des enseignants n’enseigne pas dans cette activité. Nommez-le organisateur, ou ajoutez-le à l’activité.",
   "refusalSessionLeaderAppointment": "Un rendez-vous est donné par une seule personne.",

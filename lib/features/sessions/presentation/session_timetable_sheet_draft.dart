@@ -235,6 +235,20 @@ class TimetableSheetDraft {
   /// The practitioners as the server has them, without what the sheet offers beside them.
   List<SessionPractitioner>? asRead;
 
+  /// What [build] makes for [day], one of the days chosen.
+  TimetableEntryDraft buildOn(int day, FormControllers fields) {
+    final built = build(fields);
+    return built.copyWith(
+      slot: (
+        weekday: day,
+        startMinute: built.startMinute,
+        durationMinutes: built.durationMinutes,
+        practitionerId: built.practitionerId,
+        roomId: built.roomId,
+      ),
+    );
+  }
+
   TimetableEntryDraft build(FormControllers fields) => TimetableEntryDraft(
     serviceId: serviceId,
     practitionerId: practitionerId,

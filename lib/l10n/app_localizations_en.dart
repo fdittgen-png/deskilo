@@ -12903,6 +12903,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.';
 
   @override
+  String classNoneHourOver(String day, String time) {
+    return 'No class on $day: $time is over.';
+  }
+
+  @override
   String get classNotGiven =>
       'Not carried out, because the room is taken then:';
 
@@ -12949,6 +12954,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classRequiresPass => 'Requires a valid pass';
+
+  @override
+  String classStaysBegun(String day, String time) {
+    return 'The class on $day at $time has begun and stays as it is.';
+  }
+
+  @override
+  String classStaysHourOver(String day, String time) {
+    return 'The class on $day at $time stays as it is: its new hour is over.';
+  }
 
   @override
   String get classTeacherConsent =>
@@ -56509,6 +56524,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This booking cannot be cancelled here.';
 
   @override
+  String get refusalSessionClassBegun =>
+      'This class has begun. It stays as it is.';
+
+  @override
   String get refusalSessionClientName => 'A new client needs a name.';
 
   @override
@@ -56689,6 +56708,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionGuestPurchaseOff =>
       'This business sells its passes to its clients only.';
+
+  @override
+  String get refusalSessionHourOver =>
+      'That hour is over. Choose one still to come.';
 
   @override
   String get refusalSessionLeadTeacher =>

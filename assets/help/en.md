@@ -6529,6 +6529,7 @@ One week is not like the others: a teacher is away, a room is taken, a class is 
 
 - Who booked the date you move comes along and is told once, unless **Session notices** are off. In **Review** you can choose otherwise: **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**, which gives back what paid for their place. A change for every week leaves the dates somebody booked as they are.
 - **Publish** applies every change or none: if one no longer fits, the draft stays and names it. Afterwards a list names the booked classes that were kept, moved or cancelled, and each date that was not changed because its room is taken.
+- A class that has begun stays as it is, with its people and what paid for them, and no class is put at an hour that is over: **Review** names it, with its day and hour, before you publish.
 - **Copy last week** adds each class of the week before that the timetable does not bring back by itself. A class already copied is not copied again.
 - **By project** gives each project a row with its dated work; a tap opens the project. It is offered to who issues invoices from Sales.
 

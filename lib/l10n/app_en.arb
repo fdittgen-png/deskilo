@@ -17041,6 +17041,18 @@
   "@classNeedsConsent": {
     "description": "#4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs."
   },
+  "classNoneHourOver": "No class on {day}: {time} is over.",
+  "@classNoneHourOver": {
+    "description": "Before a new weekly class or course is saved or published: today gets none, its hour being over",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "classNotGiven": "Not carried out, because the room is taken then:",
   "@classNotGiven": {
     "description": "calendar: after publishing: the dates the server could not change"
@@ -17113,6 +17125,30 @@
   "classRequiresPass": "Requires a valid pass",
   "@classRequiresPass": {
     "description": "#4993 beside the price of a class: a valid pass is needed to book it."
+  },
+  "classStaysBegun": "The class on {day} at {time} has begun and stays as it is.",
+  "@classStaysBegun": {
+    "description": "Before a change of the timetable is saved or published: a class that has begun is not changed by it. day is a date with its weekday, time the hour the class began",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "classStaysHourOver": "The class on {day} at {time} stays as it is: its new hour is over.",
+  "@classStaysHourOver": {
+    "description": "Before a change of the timetable is saved or published: a class still to come whose new hour is over already keeps the one it has",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "classTeacherConsent": "Allow my classes to be offered to all Deskilo accounts",
   "@classTeacherConsent": {
@@ -75082,6 +75118,10 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClassBegun": "This class has begun. It stays as it is.",
+  "@refusalSessionClassBegun": {
+    "description": "A refusal of the timetable: one date of a class cannot change any more, the class having begun"
+  },
   "refusalSessionClientName": "A new client needs a name.",
   "@refusalSessionClientName": {
     "description": "#3635 #4356 refusal: a new client without a name"
@@ -75267,6 +75307,10 @@
   "refusalSessionGuestPurchaseOff": "This business sells its passes to its clients only.",
   "@refusalSessionGuestPurchaseOff": {
     "description": "A purchase refused: the business does not sell passes to people who are not its clients."
+  },
+  "refusalSessionHourOver": "That hour is over. Choose one still to come.",
+  "@refusalSessionHourOver": {
+    "description": "A refusal of the timetable: one date of a class cannot be moved, or given back to its weekly hour, when that hour is over"
   },
   "refusalSessionLeadTeacher": "A class is led by a teacher. Put a teacher first.",
   "@refusalSessionLeadTeacher": {

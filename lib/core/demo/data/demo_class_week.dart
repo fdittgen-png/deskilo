@@ -26,6 +26,7 @@ class DemoClassTimetable extends InMemorySessionTimetable {
     required super.entries,
     required super.booked,
     required super.dates,
+    required super.now,
   });
 
   /// Told after a date changed, so that whoever booked it is told at once.
@@ -59,6 +60,7 @@ class DemoCountedPlan extends TimetableSessionPlan {
     required super.serviceName,
     required super.dateChanges,
     required super.bookedDates,
+    required super.standing,
     required this.placesTaken,
     required this.givenBy,
   });
@@ -125,6 +127,7 @@ class DemoClassWeek {
     entries: demoSessionTimetable(_today, now: clock()),
     booked: demoSessionBooked(_today),
     dates: demoSessionDateChanges(_today),
+    now: clock,
   );
 
   Future<String> _serviceName(String ws, String id) async =>
@@ -145,6 +148,7 @@ class DemoClassWeek {
     },
     dateChanges: _changesOf,
     bookedDates: (id) => {...?timetable.booked[id]},
+    standing: timetable.standingOf,
     placesTaken: (id) => book.sessionOf(id)?.taken,
     givenBy: _gaveIt,
   );
@@ -155,6 +159,7 @@ class DemoClassWeek {
     location: () => zone,
     serviceName: _serviceName,
     dateChanges: (id) => _changesOf(id, calledOff: false),
+    standing: timetable.standingOf,
   );
 
   /// The classes as they are given, read without their bookings: for whoever asks only what takes a room.
@@ -163,6 +168,7 @@ class DemoClassWeek {
     location: () => zone,
     serviceName: _serviceName,
     dateChanges: _changesOf,
+    standing: timetable.standingOf,
   );
 
   /// The entries of the timetable that go on, each with the name of its service.

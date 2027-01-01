@@ -7,7 +7,9 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/work_hours.dart';
+import 'package:deskilo/core/time/workspace_calendar.dart' show workspaceLocationOf;
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -60,13 +62,15 @@ TimetableEntry _entry(
 );
 
 /// The page on Monday 2 March 2026. [classes] are offered; Ana gives them all, Ben the first one only; Studio 1 holds 14
-/// people and the cabin one. [entries] makes the timetable from the classes' ids.
+/// people and the cabin one. [entries] makes the timetable from the classes' ids. With [now] the classes are those of the
+/// business's clock at that instant.
 Future<(InMemorySessionTimetable, List<String>)> _pump(
   WidgetTester tester, {
   Size size = const Size(1440, 1000),
   List<String> classes = const ['Yoga', 'Pilates'],
   List<TimetableEntry> Function(List<String> ids)? entries,
   Map<String, Set<DateTime>> booked = const {},
+  DateTime? now,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -102,15 +106,24 @@ Future<(InMemorySessionTimetable, List<String>)> _pump(
     },
   );
   final timetable = InMemorySessionTimetable(
-    today: () => DateTime(2026, 3, 2),
-    location: () => tz.UTC,
+    today: () => now == null ? DateTime(2026, 3, 2) : DateTime(now.year, now.month, now.day),
+    location: () => now == null ? tz.UTC : workspaceLocationOf('Europe/Paris'),
+    now: now == null ? null : () => now,
     entries: {'ws-1': entries?.call(ids) ?? const []},
     booked: booked,
   );
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(money: money, sessionResources: resources, sessionTimetable: timetable),
+        ...standardTestOverrides(money: money, sessionResources: resources, sessionTimetable: timetable, clock: now == null ? null : FixedClock(now)),
+        if (now != null)
+          sessionPlanReaderProvider.overrideWithValue(TimetableSessionPlan(
+            timetable: timetable,
+            location: () => workspaceLocationOf('Europe/Paris'),
+            serviceName: (_, id) async => id,
+            dateChanges: timetable.dateChangesOf,
+            standing: timetable.standingOf,
+          )),
         enabledFeaturesSyncProvider.overrideWithValue(
           WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy),
         ),
@@ -443,6 +456,50 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+  });
+
+  // Wednesday 13 May 2026, half past one in the afternoon in Paris
+  final afternoon = DateTime.utc(2026, 5, 13, 11, 30);
+  const begun = 'The class on Wed, May 13 at 08:00 has begun and stays as it is.';
+
+  for (final size in const [Size(390, 844), Size(1440, 1000)]) {
+    testWidgets('at ${size.width.toInt()} the form says before saving that the class of this morning stays', (tester) async {
+      final (timetable, _) = await _pump(
+        tester,
+        size: size,
+        now: afternoon,
+        entries: (ids) => [_entry('yoga', ids.first, 3, 480)],
+      );
+      for (var day = 1; size.width < 600 && day < DateTime.wednesday; day++) {
+        await press(tester, find.byTooltip('Next'));
+      }
+      await press(tester, boardEntry('Yoga'));
+      expect(find.text(begun), findsNothing, reason: 'nothing is changed yet');
+      await tester.enterText(_key('session-timetable-capacity'), '10');
+      await tester.pumpAndSettle();
+      expect(find.text(begun), findsOneWidget);
+      await _tap(tester, _key('session-timetable-save'));
+      expect((await _stored(timetable, 'yoga')).capacity, 10);
+      expect(timetable.standingOf('yoga')[DateTime(2026, 5, 13)]?.entry.capacity, 12);
+    });
+  }
+
+  testWidgets('a class carried by hand on the day it was given says that today\'s stays', (tester) async {
+    final (timetable, _) = await _pump(tester, now: afternoon, entries: (ids) => [_entry('yoga', ids.first, 3, 480)]);
+    await carry(tester, boardEntry('Yoga'), Offset(0, _hour(tester)));
+    expect((await _stored(timetable, 'yoga')).startMinute, 540);
+    expect(find.text(begun), findsOneWidget);
+  });
+
+  testWidgets('a new class on the week for an hour of today that is over says that today has none', (tester) async {
+    final (_, ids) = await _pump(tester, now: afternoon);
+    await pressBoardTool(tester, 'new');
+    await _choose(tester, ids.last);
+    await _tap(tester, _key('session-timetable-day-3'));
+    expect(find.textContaining('No class on Wed, May 13'), findsOneWidget);
+    await _tap(tester, _key('session-timetable-day-4'));
+    await _tap(tester, _key('session-timetable-day-3'));
+    expect(find.textContaining('No class on Wed, May 13'), findsNothing);
   });
 
   testWidgets('the weeks ahead are changed from the page', (tester) async {

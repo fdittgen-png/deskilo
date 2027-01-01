@@ -204,6 +204,7 @@ void main() {
         from: DateTime(2026, 3, 9),
         last: DateTime(2026, 3, 15),
         today: DateTime(2026, 3, 9),
+        now: DateTime.utc(2026, 3, 9),
         calendar: WorkspaceCalendar(
           timezone: 'Europe/Paris',
           openWeekdays: const [1, 2, 3, 4, 5],

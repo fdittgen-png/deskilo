@@ -6280,6 +6280,7 @@
   "classMoveWhich": "¿Qué fecha en su lugar?",
   "classMoved": "Cambiada a {when}.",
   "classNeedsConsent": "Se requiere permiso del espacio y del docente en Mi espacio → Descubrir → Clases.",
+  "classNoneHourOver": "Sin clase el {day}: las {time} ya han pasado.",
   "classNotGiven": "No aplicado, porque la sala está ocupada entonces:",
   "classNotGivenTitle": "Algunas fechas no se cambiaron",
   "classNotPublished": "Aún sin publicar",
@@ -6293,6 +6294,8 @@
   "classPricesUnread": "No se han podido leer los precios de las clases.",
   "classPublishInMe": "Publicar en Mi espacio",
   "classRequiresPass": "Se necesita un pase válido",
+  "classStaysBegun": "La clase del {day} a las {time} ha empezado y se queda como está.",
+  "classStaysHourOver": "La clase del {day} a las {time} se queda como está: su nueva hora ya ha pasado.",
   "classTeacherConsent": "Ofrecer mis clases a todas las cuentas de Deskilo",
   "classWeekly": "Cada semana desde {day}",
   "classWorkspacePublic": "Permitir clases públicas para usuarios registrados",
@@ -27478,6 +27481,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClassBegun": "Esta clase ha empezado. Se queda como está.",
   "refusalSessionClientName": "Un nuevo cliente necesita un nombre.",
   "refusalSessionClosedDay": "La empresa está cerrada ese día.",
   "refusalSessionCompensation": "Solo se concede una indemnización sobre arras pagadas, como máximo su importe, por alguien que emite facturas.",
@@ -27523,6 +27527,7 @@
   "refusalSessionGiveBackRevoked": "Este bono se ha retirado: no se puede devolver ninguna sesión en él.",
   "refusalSessionGiveBackUpcoming": "Esta reserva aún no ha tenido lugar: cancélela en su lugar, lo que devuelve su sesión.",
   "refusalSessionGuestPurchaseOff": "Este negocio solo vende sus bonos a sus clientes.",
+  "refusalSessionHourOver": "Esa hora ya ha pasado. Elija una que esté por llegar.",
   "refusalSessionLeadTeacher": "Una clase la dirige un docente. Ponga a un docente en primer lugar.",
   "refusalSessionLeaderActivity": "Uno de los docentes no imparte en esta actividad. Nómbrelo organizador, o añádalo a la actividad.",
   "refusalSessionLeaderAppointment": "Una cita la da una sola persona.",

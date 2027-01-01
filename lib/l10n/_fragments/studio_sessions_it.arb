@@ -78,6 +78,8 @@
   "refusalSessionCourseSeriesRequired": "Un corso ha bisogno del titolo e del numero di sessioni.",
   "refusalSessionSharedRoomPending": "Questa sala è condivisa con i posti prenotabili: non può ancora ospitare sessioni dell'orario.",
   "refusalSessionNotARecurrence": "Questa voce non ha sessioni quel giorno.",
+  "refusalSessionClassBegun": "Questa lezione è iniziata. Resta com’è.",
+  "refusalSessionHourOver": "Quell’orario è passato. Scegline uno ancora da venire.",
   "refusalSessionClosedDay": "L'attività è chiusa quel giorno.",
   "refusalSessionAlreadyCopied": "Questa lezione è già stata copiata in quel giorno.",
   "refusalSessionBookingNotOpen": "La prenotazione di questa sessione non è ancora aperta: riprovi più vicino al giorno.",

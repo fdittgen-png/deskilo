@@ -21,6 +21,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/providers/business_day_provider.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
+import '../../workspace/providers/operation_context_providers.dart' show readyWorkspaceContextProvider;
 import '../application/session_timetable_commands.dart';
 import '../domain/session_leader_refusal.dart';
 import '../domain/session_timetable.dart';
@@ -28,6 +29,7 @@ import '../domain/timetable_field_refusal.dart';
 import '../providers/class_whatsapp_place.dart';
 import '../providers/session_course_providers.dart' show sessionCoursesProvider;
 import '../providers/session_providers.dart';
+import 'class_stays_words.dart';
 import 'session_timetable_booked_note.dart';
 import 'session_timetable_course_fields.dart';
 import 'session_timetable_fields.dart';
@@ -74,6 +76,11 @@ abstract final class TimetableEditor {
           context,
           context.l10n.sessionTimetableSkipped(saved.skipped.length, saved.skipped.map(date.format).join(', ')),
         );
+      }
+      // a class that has begun, or whose new hour is over, stays: said also where a hand saved at once
+      if (ref.read(readyWorkspaceContextProvider)?.calendar case final calendar? when saved.staying.isNotEmpty) {
+        final l10n = context.l10n, format = businessClockFormatOf(context);
+        AppSnack.info(context, [for (final one in saved.staying) classStaysWords(l10n, format, calendar, one)].join(' '));
       }
     }
   }
@@ -279,6 +286,14 @@ abstract final class TimetableEditor {
             fields: fields,
             days: days,
             refresh: refresh,
+          ),
+          ListenableBuilder(
+            listenable: Listenable.merge([fields['entryDuration'], fields['entryCapacity']]),
+            builder: (_, _) => TimetableStaysNote(
+              workspaceId: workspaceId,
+              held: held,
+              drafts: [for (final day in draft.weekdays) draft.buildOn(day, fields)],
+            ),
           ),
         ],
       ),

@@ -6280,6 +6280,7 @@
   "classMoveWhich": "Auf welchen Termin wechseln?",
   "classMoved": "Verlegt auf {when}.",
   "classNeedsConsent": "Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.",
+  "classNoneHourOver": "Kein Kurs am {day}: {time} ist vorbei.",
   "classNotGiven": "Nicht umgesetzt, weil der Raum dann belegt ist:",
   "classNotGivenTitle": "Einige Termine wurden nicht geändert",
   "classNotPublished": "Noch nicht veröffentlicht",
@@ -6293,6 +6294,8 @@
   "classPricesUnread": "Die Preise der Kurse konnten nicht gelesen werden.",
   "classPublishInMe": "In Mein Bereich veröffentlichen",
   "classRequiresPass": "Gültiger Pass erforderlich",
+  "classStaysBegun": "Der Kurs am {day} um {time} hat begonnen und bleibt, wie er ist.",
+  "classStaysHourOver": "Der Kurs am {day} um {time} bleibt, wie er ist: Seine neue Uhrzeit ist vorbei.",
   "classTeacherConsent": "Meine Kurse für alle Deskilo-Konten freigeben",
   "classWeekly": "Jede Woche ab {day}",
   "classWorkspacePublic": "Öffentliche Kurse für registrierte Nutzer erlauben",
@@ -27478,6 +27481,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClassBegun": "Dieser Kurs hat begonnen. Er bleibt, wie er ist.",
   "refusalSessionClientName": "Ein neuer Kunde braucht einen Namen.",
   "refusalSessionClosedDay": "Das Unternehmen ist an diesem Tag geschlossen.",
   "refusalSessionCompensation": "Eine Entschädigung wird nur auf bezahlte Arrhes gewährt, höchstens in ihrer Höhe, von jemandem, der Rechnungen ausstellt.",
@@ -27523,6 +27527,7 @@
   "refusalSessionGiveBackRevoked": "Diese Karte wurde entzogen: Es kann kein Termin darauf zurückgegeben werden.",
   "refusalSessionGiveBackUpcoming": "Diese Buchung steht noch bevor: Bitte stornieren Sie sie stattdessen, dann wird ihr Termin zurückgegeben.",
   "refusalSessionGuestPurchaseOff": "Dieses Unternehmen verkauft seine Karten nur an seine Kunden.",
+  "refusalSessionHourOver": "Diese Uhrzeit ist vorbei. Wählen Sie eine, die noch kommt.",
   "refusalSessionLeadTeacher": "Einen Kurs leitet eine Lehrperson. Setzen Sie eine Lehrperson an die erste Stelle.",
   "refusalSessionLeaderActivity": "Eine der Lehrpersonen unterrichtet nicht in dieser Aktivität. Nennen Sie sie als Organisierende, oder fügen Sie sie der Aktivität hinzu.",
   "refusalSessionLeaderAppointment": "Einen Einzeltermin gibt eine einzige Person.",

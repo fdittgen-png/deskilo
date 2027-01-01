@@ -7,6 +7,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, clockFromMinutes, isoDay;
 import 'package:meta/meta.dart';
 
+import 'class_stays.dart';
 import 'session_leaders.dart';
 import 'session_timetable.dart';
 
@@ -252,7 +253,8 @@ typedef KeptSession = ({String sessionId, DateTime startsAt, String serviceId});
 typedef DateNotGiven = ({String serviceId, DateTime day});
 
 /// What a publication did: how many changes it applied, the booked sessions it kept as they were, moved with their
-/// people and called off for them (1167), each in the order they start, and the dates it could not make so.
+/// people and called off for them (1167), each in the order they start, the dates it could not make so, and the classes
+/// that stay because they have begun or their new hour is over.
 @immutable
 class PlanPublished {
   const PlanPublished({
@@ -261,6 +263,7 @@ class PlanPublished {
     this.moved = const [],
     this.calledOff = const [],
     this.notGiven = const [],
+    this.staying = const [],
     this.notified = true,
   });
 
@@ -281,6 +284,7 @@ class PlanPublished {
         for (final date in r.list('not_given').map((d) => JsonReader.of(d, context: 'session_change_set_publish.not_given')))
           (serviceId: date.string('service_id'), day: DateTime.parse(date.string('day'))),
       ],
+      staying: classesStayingIn(r),
       notified: r.boolOr('notified', fallback: true),
     );
   }
@@ -290,6 +294,7 @@ class PlanPublished {
   final List<KeptSession> moved;
   final List<KeptSession> calledOff;
   final List<DateNotGiven> notGiven;
+  final List<ClassStays> staying;
 
   /// #3636 -- whether the people moved or called off were told: not while the session notices are off (13 Dec).
   final bool notified;
