@@ -311,7 +311,7 @@ void main() {
       ),
     ]);
     final tile = tester.widget<ListTile>(find.byType(ListTile));
-    expect((tile.title! as Text).data, allOf(startsWith('Accept the expense of Flo'), contains('24.50')));
+    expect((tile.title! as Text).data, 'Accept the expense of €24.50 from Flo?');
     final about = tester.widget<Text>(
       find.descendant(of: find.byType(AttentionAbout), matching: find.byType(Text)),
     );
