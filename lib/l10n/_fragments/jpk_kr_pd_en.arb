@@ -162,7 +162,7 @@
   },
   "jpkKrPdGapTooLong": "{field}{subject} is longer than {limit} characters",
   "@jpkKrPdGapTooLong": {
-    "description": "#3485 jpkKrPdGap: the label for case 'tooLong'.",
+    "description": "#3485 jpkKrPdGap: the label for case 'tooLong'; a limit above one [not a count: limit]",
     "placeholders": {
       "field": {
         "type": "String"

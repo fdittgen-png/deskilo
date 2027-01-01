@@ -242,7 +242,10 @@ class _StartButton extends StatelessWidget {
               if (t == null || !context.mounted) return;
               _keep(context, t);
             },
-            child: Text(editor.at?.format(context) ?? none),
+            child: Text(switch (editor.at) {
+              final at? => appFormatOf(context).timeOfDay(at.hour * 60 + at.minute),
+              null => none,
+            }),
           ),
         ),
         if (editor.at != null && editor.knowsTeam)

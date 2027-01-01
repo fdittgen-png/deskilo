@@ -20,6 +20,7 @@ final stoppedOutsideAttentionSources = [
     features: const [WorkspaceFeature.counterReceipts],
     permissions: const {WorkspacePermission.issueInvoices},
     route: (_) => Routes.tillReceipts,
+    kind: AttentionKind.moneyIn,
   ),
   _stopped(
     StoppedSource.tillSignatures,
@@ -28,6 +29,7 @@ final stoppedOutsideAttentionSources = [
     permissions: const {WorkspacePermission.issueInvoices},
     // what the sweep left is swept again where a till session is closed; another one is signed when its sale goes on
     route: (row) => row.what == StoppedKind.left ? Routes.tillDrawer : Routes.tillReceipts,
+    kind: AttentionKind.moneyIn,
   ),
   _stopped(
     StoppedSource.invoiceMails,
@@ -35,6 +37,7 @@ final stoppedOutsideAttentionSources = [
     features: const [WorkspaceFeature.invoicing],
     permissions: const {WorkspacePermission.issueInvoices},
     route: (row) => Routes.invoice(row.target),
+    kind: AttentionKind.moneyIn,
   ),
   _stopped(
     StoppedSource.orderMails,
@@ -42,6 +45,7 @@ final stoppedOutsideAttentionSources = [
     features: const [WorkspaceFeature.purchaseOrders],
     permissions: const {WorkspacePermission.managePurchases},
     route: (row) => Routes.purchaseOrder(row.target),
+    kind: AttentionKind.money,
   ),
   _stopped(
     StoppedSource.classNotices,
@@ -57,6 +61,7 @@ final stoppedOutsideAttentionSources = [
     features: const [WorkspaceFeature.accountingConnectors, WorkspaceFeature.moneyTab],
     permissions: const {WorkspacePermission.manageBilling, WorkspacePermission.viewFinances},
     route: (_) => Routes.moneyAccounting,
+    kind: AttentionKind.month,
   ),
   _stopped(
     StoppedSource.accountingUnclear,
@@ -64,6 +69,7 @@ final stoppedOutsideAttentionSources = [
     features: const [WorkspaceFeature.accountingConnectors, WorkspaceFeature.moneyTab],
     permissions: const {WorkspacePermission.manageBilling, WorkspacePermission.viewFinances},
     route: (_) => Routes.moneyAccounting,
+    kind: AttentionKind.month,
   ),
   _stopped(
     StoppedSource.passNotices,
@@ -86,14 +92,16 @@ final stoppedOutsideAttentionSources = [
   _refusedStatusesAttention,
 ];
 
-/// The source [source], open with every one of [features] on: a line for each row the server gives, opening [route].
+/// The source [source], open with every one of [features] on: a line of [kind] for each row the server gives, opening [route].
+/// What a customer pays or was billed is money that comes in, an order to a supplier money that leaves, and the documents of
+/// the accounting are the paperwork of the month.
 AttentionSource _stopped(
   StoppedSource source, {
   required AttentionAction action,
   required List<WorkspaceFeature> features,
   required Set<WorkspacePermission> permissions,
   required String Function(StoppedOutside row) route,
-  AttentionKind kind = AttentionKind.money,
+  required AttentionKind kind,
 }) => AttentionSource(
   id: source.name,
   feature: features.first,

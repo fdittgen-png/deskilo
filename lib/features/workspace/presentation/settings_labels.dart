@@ -400,35 +400,36 @@ String settingGroupLabel(AppLocalizations l10n, String group) => switch (Setting
       SettingGroup.unknown => group,
     };
 
-/// The name of each unit a setting is counted in; an unknown unit is shown as the server wrote it.
-final Map<String, String Function(AppLocalizations)> _unitLabels = {
-  'seconds': (l) => l.settingUnitSeconds,
-  'milliseconds': (l) => l.settingUnitMilliseconds, 'ms': (l) => l.settingUnitMs, // #4731 trace.timing_min_ms
-  'minutes': (l) => l.settingUnitMinutes,
-  'hours': (l) => l.settingUnitHours,
-  'days': (l) => l.settingUnitDays,
-  'months': (l) => l.settingUnitMonths,
-  'quarters': (l) => l.settingUnitQuarters,
-  'years': (l) => l.settingUnitYears,
-  'currency units': (l) => l.settingUnitCurrencyUnits,
-  'rows': (l) => l.settingUnitRows,
-  'place code': (l) => l.settingUnitPlaceCode,
-  'requests': (l) => l.settingUnitRequests,
-  'attempts': (l) => l.settingUnitAttempts,
-  'per hour': (l) => l.settingUnitPerHour,
-  'per day': (l) => l.settingUnitPerDay,
-  'entries': (l) => l.settingUnitEntries,
-  'characters': (l) => l.settingUnitCharacters,
-  'pages': (l) => l.settingUnitPages,
-  'cards': (l) => l.settingUnitCards,
-  'tags': (l) => l.settingUnitTags,
-  'cells': (l) => l.settingUnitCells, 'spans': (l) => l.settingUnitSpans, // #4731 trace.timings_batch_max
-  'bytes': (l) => l.settingUnitBytes, 'percent': (l) => l.settingUnitPercent, // #4968
-  'url': (l) => l.settingUnitUrl,
-  'url template': (l) => l.settingUnitUrlTemplate,
+/// The name of each unit a setting is counted in, in the number of its count; an unknown unit is shown as the server wrote it.
+final Map<String, String Function(AppLocalizations, num count)> _unitLabels = {
+  'seconds': (l, n) => l.settingUnitSeconds(n),
+  'milliseconds': (l, _) => l.settingUnitMilliseconds, 'ms': (l, n) => l.settingUnitMs(n), // #4731 trace.timing_min_ms
+  'minutes': (l, n) => l.settingUnitMinutes(n),
+  'hours': (l, n) => l.settingUnitHours(n),
+  'days': (l, n) => l.settingUnitDays(n),
+  'months': (l, n) => l.settingUnitMonths(n),
+  'quarters': (l, n) => l.settingUnitQuarters(n),
+  'years': (l, n) => l.settingUnitYears(n),
+  'currency units': (l, n) => l.settingUnitCurrencyUnits(n),
+  'rows': (l, n) => l.settingUnitRows(n),
+  'place code': (l, _) => l.settingUnitPlaceCode,
+  'requests': (l, n) => l.settingUnitRequests(n),
+  'attempts': (l, n) => l.settingUnitAttempts(n),
+  'per hour': (l, _) => l.settingUnitPerHour,
+  'per day': (l, _) => l.settingUnitPerDay,
+  'entries': (l, n) => l.settingUnitEntries(n),
+  'characters': (l, n) => l.settingUnitCharacters(n),
+  'pages': (l, n) => l.settingUnitPages(n),
+  'cards': (l, n) => l.settingUnitCards(n),
+  'tags': (l, n) => l.settingUnitTags(n),
+  'cells': (l, n) => l.settingUnitCells(n), 'spans': (l, n) => l.settingUnitSpans(n), // #4731 trace.timings_batch_max
+  'bytes': (l, n) => l.settingUnitBytes(n), 'percent': (l, _) => l.settingUnitPercent, // #4968
+  'url': (l, _) => l.settingUnitUrl,
+  'url template': (l, _) => l.settingUnitUrlTemplate,
 };
 
-String settingUnitLabel(AppLocalizations l10n, String unit) => _unitLabels[unit]?.call(l10n) ?? unit;
+/// How [unit] reads behind the number [count] ("1 day", "14 days"); with no number to stand behind, as for several.
+String settingUnitLabel(AppLocalizations l10n, String unit, [num? count]) => _unitLabels[unit]?.call(l10n, count ?? 2) ?? unit;
 
 String settingProblemLabel(AppLocalizations l10n, SettingProblem p) => switch (p) {
       SettingProblem.notANumber => l10n.settingProblemNotANumber,
@@ -449,11 +450,11 @@ String settingOriginLabel(AppLocalizations l10n, SettingOrigin o) => switch (o) 
 /// "Between 1 and 365 days", "At least 1 day"... for a numeric definition.
 String? settingRangeLabel(AppLocalizations l10n, SettingDefinition d) {
   if (d.type != SettingType.integer && d.type != SettingType.duration) return null;
-  final unit = settingUnitLabel(l10n, d.shownUnit);
+  String unit(num bound) => settingUnitLabel(l10n, d.shownUnit, bound);
   final min = d.min, max = d.max;
-  if (min != null && max != null) return l10n.settingRange('$min', '$max', unit);
-  if (min != null) return l10n.settingMinOnly('$min', unit);
-  if (max != null) return l10n.settingMaxOnly('$max', unit);
+  if (min != null && max != null) return l10n.settingRange('$min', '$max', unit(max));
+  if (min != null) return l10n.settingMinOnly('$min', unit(min));
+  if (max != null) return l10n.settingMaxOnly('$max', unit(max));
   return null;
 }
 

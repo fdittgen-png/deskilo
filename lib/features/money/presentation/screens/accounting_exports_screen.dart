@@ -26,6 +26,7 @@ import '../../providers/book_period_providers.dart';
 import '../../providers/book_profile_providers.dart';
 import '../../providers/money_providers.dart';
 import '../accounting_export.dart';
+import '../widgets/accounting_export_sheet.dart' show accountingFormatNameOf;
 
 /// `/money/accounting/exports`.
 class AccountingExportsScreen extends ConsumerWidget {
@@ -53,6 +54,7 @@ class AccountingExportsScreen extends ConsumerWidget {
     final names = ref.watch(memberLabelsProvider);
     final format = appFormatOf(context);
     final dates = format.dates(DateShape.date);
+    String formatOf(BookExport e) => accountingFormatNameOf(l, e.formatId);
     String period(BookExport e) =>
         '${dates.format(e.from)} – ${dates.format(e.to)}';
     Future<void> again(BookExport e) => exportAccountingFile(
@@ -82,7 +84,7 @@ class AccountingExportsScreen extends ConsumerWidget {
       body: _WithWrongFiles(
         exports: read?.value?.exports ?? const <BookExport>[], // empty-ok: the table below shows loading or failed
         issuedIn: (e) => _issuedIn(invoices.value ?? const [], e.from, e.to), // empty-ok: named when the invoices are read
-        nameOf: (e) => '${period(e)} (${e.formatId.toUpperCase()}, ${dates.format(e.exportedAt)})',
+        nameOf: (e) => '${period(e)} (${formatOf(e)}, ${dates.format(e.exportedAt)})',
         child: RecordsTable<BookExport>(
           tableId: 'accounting-exports',
           rows: read?.value?.exports ?? const <BookExport>[], // empty-ok: the table shows loading or failed while it is not read
@@ -97,8 +99,8 @@ class AccountingExportsScreen extends ConsumerWidget {
               : () => ref.invalidate(bookPeriodsProvider(workspaceId)),
           keyOf: (e) => e.id,
           // the same period may have been exported again: the day tells the files apart
-          nameOf: (e) => '${period(e)}, ${e.formatId.toUpperCase()}, ${dates.format(e.exportedAt)}',
-          searchText: (e) => e.formatId,
+          nameOf: (e) => '${period(e)}, ${formatOf(e)}, ${dates.format(e.exportedAt)}',
+          searchText: formatOf,
           onOpen: (_) {},
           empty: Center(child: Text(l.bookPeriodsNoExports)),
           initialQuery: const RecordsQuery(sortColumn: 'when', ascending: false),
@@ -122,8 +124,8 @@ class AccountingExportsScreen extends ConsumerWidget {
               id: 'format',
               label: l.taxRefFormat,
               flex: 2,
-              sortKey: (e) => e.formatId,
-              cell: (_, e) => Text(e.formatId.toUpperCase()),
+              sortKey: formatOf,
+              cell: (_, e) => Text(formatOf(e)),
             ),
             RecordColumn(
               id: 'who',
@@ -172,7 +174,7 @@ class AccountingExportsScreen extends ConsumerWidget {
           ],
           cardBuilder: (context, e) => ListTile(
             title: Text(period(e)),
-            subtitle: Text(e.formatId.toUpperCase()),
+            subtitle: Text(formatOf(e)),
             trailing: Text(dates.format(e.exportedAt)),
           ),
         ),

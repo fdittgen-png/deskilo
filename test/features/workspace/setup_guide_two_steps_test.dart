@@ -135,7 +135,8 @@ void main() {
       expect(find.text('Send your first invoice'), findsOneWidget);
       expect(find.textContaining('of 2 done'), findsOneWidget);
       expect(find.text('0 of 2 done'), findsOneWidget);
-      expect(find.text('Setup guide'), findsOneWidget);
+      // a page of its own is called as the menu calls it; on a wide window the list is a pane with its own heading
+      expect(find.text(size.width < 840 ? 'Configure workspace' : 'Setup guide'), findsOneWidget);
       // on a wide window the step's own page stands beside the card
       expect(_key('setup-guide-next-legal_identity'), size.width < 840 ? findsOneWidget : findsNothing);
       expect(_key('setup-step-payment_methods'), findsOneWidget);
@@ -299,7 +300,7 @@ void main() {
     _router(tester).go('/setup/step/online_payments');
     await tester.pumpAndSettle();
     expect(find.textContaining('Waits for: '), findsOneWidget);
-    expect(find.text('Setup guide'), findsNothing);
+    expect(find.text('Configure workspace'), findsNothing);
     _router(tester).go('/setup/step/legal_identity');
     await tester.pumpAndSettle();
     expect(find.textContaining('Waits for: '), findsNothing);

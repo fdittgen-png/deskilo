@@ -189,7 +189,7 @@ class _TransferLines extends StatelessWidget {
         if (!line.inTransit.isZero)
           Text(
             key: ValueKey('stock-transfer-line-${line.id}'),
-            context.l10n.stockTransferLine(line.itemName, line.inTransit.text, line.unit, line.loaded.text),
+            context.l10n.stockTransferLine(line.itemName, stockQuantityShown(context, line.inTransit, line.unit), appFormatOf(context).shownQuantity(line.loaded)),
           ),
     ],
   );

@@ -1,6 +1,6 @@
 {
   "biSalesKindTitle": "Umsatz nach Art",
-  "biSalesKindBasis": "{gross} inkl. MwSt., {lines} Positionen auf {invoices} Rechnungen",
+  "biSalesKindBasis": "{gross} inkl. MwSt., {lines, plural, one{{lines} Position} other{{lines} Positionen}} auf {invoices, plural, one{{invoices} Rechnung} other{{invoices} Rechnungen}}",
   "biSalesKindDefinition": "Was die Rechnungen des Zeitraums verkauft haben, netto, nach Art der Position. Zahlungen und Erstattungen auf einer Rechnung sind kein Umsatz; eine Gutschrift wird abgezogen. Maßgeblich ist der Monat der Rechnung.",
   "biSalesKindSubscription": "Abonnements",
   "biSalesKindOverage": "Zusätzliche Halbtage",

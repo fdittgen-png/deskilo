@@ -23,12 +23,18 @@
       }
     }
   },
-  "operatorRecordsSize": "Last copy: {rows} records, {files} files.",
+  "operatorRecordsSize": "Last copy: {count, plural, one{{rows} record} other{{rows} records}}, {fileCount, plural, one{{files} file} other{{files} files}}.",
   "@operatorRecordsSize": {
-    "description": "Size of the last copy",
+    "description": "Size of the last copy; count and fileCount are the numbers for the plurals, rows and files their texts",
     "placeholders": {
+      "count": {
+        "type": "int"
+      },
       "rows": {
         "type": "String"
+      },
+      "fileCount": {
+        "type": "int"
       },
       "files": {
         "type": "String"
@@ -62,19 +68,25 @@
       }
     }
   },
-  "operatorRecordsRuns": "The records are being deleted: {rows} are gone.",
+  "operatorRecordsRuns": "The records are being deleted: {count, plural, one{{rows} is gone} other{{rows} are gone}}.",
   "@operatorRecordsRuns": {
-    "description": "The deletion runs",
+    "description": "The deletion runs; count is the number for the plural, rows its text",
     "placeholders": {
+      "count": {
+        "type": "int"
+      },
       "rows": {
         "type": "String"
       }
     }
   },
-  "operatorRecordsFiles": "All {rows} records are gone. The files are being deleted.",
+  "operatorRecordsFiles": "{count, plural, one{The record is gone.} other{All {rows} records are gone.}} The files are being deleted.",
   "@operatorRecordsFiles": {
-    "description": "The records are gone, the files go",
+    "description": "The records are gone, the files go; count is the number for the plural, rows its text",
     "placeholders": {
+      "count": {
+        "type": "int"
+      },
       "rows": {
         "type": "String"
       }

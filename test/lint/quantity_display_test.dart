@@ -35,7 +35,7 @@ void main() {
       total(perFile),
       lessThanOrEqualTo(_ceiling),
       reason: ratchetMessage(
-        rule: 'quantities (#4424): show AppFormat.quantity(q, unit: u), send q.text',
+        rule: 'quantities (#4424): show AppFormat.quantity(q), send q.text',
         kind: _quantityText.name,
         ceiling: _ceiling,
         actual: total(perFile),

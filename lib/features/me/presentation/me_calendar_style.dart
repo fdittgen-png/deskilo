@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../../core/calendar/calendar_item.dart' show CalendarGroup;
 import '../../../core/calendar/class_role.dart';
 import '../../../core/i18n/app_format.dart';
+import '../../../core/i18n/period_words.dart';
 import '../../../core/i18n/site_time_text.dart';
 import '../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../l10n/app_localizations.dart';
@@ -103,11 +104,16 @@ String meCalendarTimeOf(AppLocalizations l10n, AppFormat format, MeCalendarItem 
 
 /// What a date is called on the calendar: a request or a decision by what it is about, any other by its title, or by its
 /// kind when it has none.
-String meCalendarTitleOf(AppLocalizations l10n, MeCalendarItem item) => item.kind.onRequest
-    ? _requestWords(l10n, item)
-    : item.title.isEmpty
-    ? meCalendarItemKind(l10n, item)
-    : item.title;
+String meCalendarTitleOf(AppLocalizations l10n, MeCalendarItem item) {
+  if (item.kind.onRequest) return _requestWords(l10n, item);
+  final title = item.kind.received ? _documentTitle(l10n, item) : item.title;
+  return title.isEmpty ? meCalendarItemKind(l10n, item) : title;
+}
+
+/// The title of a document the person received: the month it covers in words. A sale whose title is only its day is called
+/// by its number, because the date stands in the calendar already.
+String _documentTitle(AppLocalizations l10n, MeCalendarItem item) =>
+    isoDayText.hasMatch(item.title) ? item.number ?? '' : monthInWords(l10n.localeName, item.title) ?? item.title;
 
 /// A request or a decision in words: what it is about and how it stands. What this app has no word for is called by its
 /// kind; a title the server may send with it is never shown, because it was made of codes once.

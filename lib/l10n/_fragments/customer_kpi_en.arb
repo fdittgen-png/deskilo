@@ -3,7 +3,7 @@
   "@biCustomerPaymentTitle": {
     "description": "#3294 customer analytics"
   },
-  "biCustomerPaymentBasis": "{onTime} of {settled} settled invoices paid by their due date",
+  "biCustomerPaymentBasis": "{onTime} of {settled, plural, one{{settled} settled invoice} other{{settled} settled invoices}} paid by the due date",
   "@biCustomerPaymentBasis": {
     "description": "#3294 customer analytics",
     "placeholders": {
@@ -11,7 +11,7 @@
         "type": "String"
       },
       "settled": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -85,18 +85,18 @@
   "@biCustomerDunningTitle": {
     "description": "#3294 customer analytics"
   },
-  "biCustomerDunningBasis": "{reminders} reminders on {reminded} of {due} invoices falling due",
+  "biCustomerDunningBasis": "{reminders, plural, one{{reminders} reminder} other{{reminders} reminders}} on {reminded} of {due, plural, one{{due} invoice} other{{due} invoices}} falling due",
   "@biCustomerDunningBasis": {
     "description": "#3294 customer analytics",
     "placeholders": {
       "reminders": {
-        "type": "String"
+        "type": "int"
       },
       "reminded": {
         "type": "String"
       },
       "due": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -104,7 +104,7 @@
   "@biCustomerDunningDefinition": {
     "description": "#3294 customer analytics"
   },
-  "biCustomerPaidAfterReminder": "{paid} of {reminded} reminded invoices were paid after their first reminder: a sequence in time, not proof that the reminder caused the payment.",
+  "biCustomerPaidAfterReminder": "{paid} of {reminded, plural, one{{reminded} reminded invoice} other{{reminded} reminded invoices}} paid after the first reminder: a sequence in time, not proof that the reminder caused the payment.",
   "@biCustomerPaidAfterReminder": {
     "description": "#3294 customer analytics",
     "placeholders": {
@@ -112,7 +112,7 @@
         "type": "String"
       },
       "reminded": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -177,15 +177,15 @@
       }
     }
   },
-  "biCustomerConcentrationOpen": "The {top} largest of {debtors} debtors owe {topOpen} of the {open} owed today, whenever they were invoiced.",
+  "biCustomerConcentrationOpen": "{top, plural, one{The largest} other{The {top} largest}} of {debtors, plural, one{{debtors} debtor} other{{debtors} debtors}} {top, plural, one{owes} other{owe}} {topOpen} of the {open} owed today, whenever they were invoiced.",
   "@biCustomerConcentrationOpen": {
     "description": "#3294 customer analytics",
     "placeholders": {
       "top": {
-        "type": "String"
+        "type": "int"
       },
       "debtors": {
-        "type": "String"
+        "type": "int"
       },
       "topOpen": {
         "type": "String"

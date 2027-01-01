@@ -79,7 +79,7 @@ class BiCompareBars extends StatelessWidget {
     required this.kindLabel,
     required this.changeLabel,
     required this.direction,
-    required this.partialLabel,
+    required this.standingLabel,
     required this.noDataLabel,
   });
 
@@ -91,7 +91,9 @@ class BiCompareBars extends StatelessWidget {
   /// The change from [bar] to the current period, or null for the current.
   final String? Function(BiComparisonBar bar) changeLabel;
   final BiDirection Function(BiComparisonBar bar) direction;
-  final String partialLabel;
+
+  /// What stands beside a figure that is not final; null beside one that is.
+  final String? Function(BiStanding standing) standingLabel;
   final String noDataLabel;
 
   @override
@@ -115,7 +117,7 @@ class BiCompareBars extends StatelessWidget {
                 kindLabel(bar.kind),
                 periodLabel(bar.period),
                 if (bar.value == null) noDataLabel else format(bar.value!),
-                if (bar.partial) partialLabel,
+                ?standingLabel(bar.standing),
                 ?changeLabel(bar),
               ].join(', '),
               child: Column(
@@ -132,7 +134,7 @@ class BiCompareBars extends StatelessWidget {
                       Text(
                         bar.value == null
                             ? noDataLabel
-                            : '${format(bar.value!)}${bar.partial ? ' · $partialLabel' : ''}',
+                            : [format(bar.value!), ?standingLabel(bar.standing)].join(' · '),
                         key: ValueKey('bi-compare-${bar.kind.name}'),
                       ),
                       if (changeLabel(bar) case final c?)

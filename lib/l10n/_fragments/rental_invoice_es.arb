@@ -1,5 +1,5 @@
 {
-  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} medio día} other{{count} medios días}}",
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{quantity} medio día} other{{quantity} medios días}}",
   "rentalLineHint": "Esta línea viene del alquiler y no se puede cambiar aquí.",
   "rentalLinesTakenOff": "{count, plural, one{El alquiler se ha quitado del documento: pertenece al cliente anterior.} other{Se han quitado {count} alquileres del documento: pertenecen al cliente anterior.}}",
   "standaloneFieldRental": "este alquiler no es de este cliente. Quite la línea",

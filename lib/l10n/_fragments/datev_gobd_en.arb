@@ -33,7 +33,7 @@
   },
   "datevProblemAccountLength": "account {account} does not have {length} digits",
   "@datevProblemAccountLength": {
-    "description": "DATEV export (#2375): an account does not have the declared length",
+    "description": "DATEV export (#2375): an account does not have the declared length; the declared length of an account, four or more [not a count: length]",
     "placeholders": {
       "account": {
         "type": "String"

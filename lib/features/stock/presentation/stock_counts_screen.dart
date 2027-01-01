@@ -47,6 +47,7 @@ import '../providers/stock_providers.dart';
 import 'goods_to_count_panel.dart';
 import 'stock_config_text.dart';
 import 'stock_move_sheets.dart' show StockPickField;
+import 'stock_place_text.dart';
 import 'stock_quantity_field.dart';
 import 'stock_read_failed.dart';
 import 'stock_sheet_opener.dart';
@@ -228,17 +229,16 @@ class _CountView {
   Widget line(BuildContext context) {
     final unit = item?.unit ?? '';
     final difference = count.difference;
-    final fmt = appFormatOf(context);
     // the quantities in the member's format (1,5 in French), the difference with its sign
-    final sign = difference > ExactQuantity.zero ? '+${fmt.shownQuantity(difference)}' : fmt.shownQuantity(difference);
+    final sign = difference > ExactQuantity.zero ? '+' : '';
     return Text(
       key: ValueKey('stock-count-${count.countId}'),
       context.l10n.stockCountsLine(
         item?.name ?? count.itemId,
         place == null ? count.locationId : place!.code,
-        fmt.shownQuantity(count.observed, unit: unit),
-        fmt.shownQuantity(count.baseline, unit: unit),
-        '$sign $unit',
+        stockQuantityShown(context, count.observed, unit),
+        stockQuantityShown(context, count.baseline, unit),
+        '$sign${stockQuantityShown(context, difference, unit)}',
       ),
     );
   }
@@ -451,7 +451,7 @@ class _CountDraft {
         fieldKey: 'observed',
         // #5061 -- the unit is named once an item is chosen
         label: switch (chosen) {
-          final c? => l10n.stockCountsObserved(c.unit),
+          final c? => l10n.stockCountsObserved(stockUnitWord(l10n, c.unit)),
           null => l10n.stockCycleLineCounted,
         },
       ),

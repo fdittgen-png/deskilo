@@ -3,7 +3,7 @@
   "compareDifferences": "Differenze",
   "compareAll": "Tutte le impostazioni",
   "compareSearch": "Cerca un'impostazione",
-  "compareCount": "{shown} di {total} impostazioni",
+  "compareCount": "{shown} di {total, plural, one{{total} impostazione} other{{total} impostazioni}}",
   "compareNothing": "Nessuna impostazione è diversa.",
   "compareCurrencies": "Valute diverse: non confrontabile",
   "compareYes": "Sì",

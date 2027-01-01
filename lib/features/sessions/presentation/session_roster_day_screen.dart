@@ -29,7 +29,7 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../core/ui/calendar/period_button.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/page_title.dart';
+import '../../../core/ui/kit/page_bar.dart';
 import '../../workspace/providers/business_date_provider.dart';
 import '../../workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider;
@@ -118,8 +118,9 @@ class _SessionRosterDayScreenState
       ref.watch(clockProvider).now(),
     );
     return Scaffold(
-      appBar: AppBar(
-        title: PageTitle(l10n.sessionRosterTitle),
+      appBar: pageBar(
+        context,
+        title: l10n.sessionRosterTitle,
         actions: [
           const AppointmentForClientButton(), // #4356
           HelpDot(l10n.sessionRosterTitle, anchor: HelpAnchor.sessionRoster),
@@ -202,6 +203,7 @@ class _SessionRosterDayScreenState
           mine: mine,
           selected: beside ? widget.sessionId : null,
           onOpen: beside ? _openBeside : null,
+          onShowAll: () => _show(_offset, false),
         ),
         // the reader's own time away in the week shown, and the people who are away in it
         MyAbsences(

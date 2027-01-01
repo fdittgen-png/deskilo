@@ -76,7 +76,7 @@
   "tillLotFirstToExpire": "El primero en caducar (elegido por el stock)",
   "tillLotExpires": "Consumir antes del {date}",
   "tillLotExpired": "Caducado ({date}): no se vende",
-  "tillLotOnHand": "{quantity} {unit} en existencia",
+  "tillLotOnHand": "{quantity} en existencia",
   "tillLotNone": "{item} no tiene lote que elegir: se vende tal cual.",
   "tillReturnOffline": "No se devuelve un envase mientras la caja está sin conexión.",
   "tillReturnNoDeposit": "El último artículo no lleva envase que devolver.",

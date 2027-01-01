@@ -14,10 +14,12 @@ import '../../../core/i18n/stock_quantity_text.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/presentation/standalone/line_unit_text.dart' show lineUnitName;
+import '../../money/presentation/widgets/purchase_labels.dart' show quantityTextInUnit;
 
 
 import '../domain/stock_config.dart';
 import '../domain/stock_page.dart';
+import '../domain/stock_scan_session.dart' show ScanLine;
 import '../domain/stock_vocabularies.dart';
 import '../providers/stock_providers.dart';
 
@@ -67,6 +69,10 @@ String stockUnitWord(AppLocalizations l10n, String code) => lineUnitName(l10n, c
 /// [quantity] in [unit] as every page of the stock shows it: the number in the reader's format, then [stockQuantityText].
 String stockQuantityShown(BuildContext context, ExactQuantity quantity, String unit) =>
     stockQuantityText(context.l10n, quantity, appFormatOf(context).shownQuantity(quantity), unit, word: stockUnitWord(context.l10n, unit));
+
+/// What a scan counted last: the item and how much of it is counted, with its unit.
+String stockScanSaid(BuildContext context, ScanLine line) =>
+    context.l10n.stockScanLast(line.itemName, quantityTextInUnit(context.l10n, appFormatOf(context), line.shownQuantity, line.unit));
 
 /// The address of each place of [workspaceId] by its id, with the business's separator; empty while
 /// the places load or when they could not be read (the screens then show the code they were given).

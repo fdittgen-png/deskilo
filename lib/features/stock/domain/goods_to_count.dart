@@ -4,6 +4,8 @@
 // not record is listed here until somebody counts the article at that place.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+import 'optional_code_read.dart';
+
 /// Why the stock could not record the goods of a paid sale.
 enum GoodsToCountReason {
   notEnough('not_enough'),
@@ -84,8 +86,8 @@ class GoodsToCount {
       soldAt: r.dateTimeOrNull('sold_at'),
       variantId: r.stringOrNull('variant_id'),
       lotId: r.stringOrNull('lot_id'),
-      lotCode: r.stringOrNull('lot_code'),
-      piece: r.stringOrNull('piece'),
+      lotCode: r.codeOrNull('lot_code'),
+      piece: r.codeOrNull('piece'),
       locationId: r.stringOrNull('location_id'),
       locationName: r.stringOrNull('location_name'),
       broughtBack: r.stringOr('direction') == 'back',

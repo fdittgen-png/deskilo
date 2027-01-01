@@ -31,6 +31,7 @@ import 'till_print_panel.dart';
 import 'till_selection.dart';
 import 'till_session.dart';
 import 'till_text.dart';
+import 'widgets/purchase_labels.dart';
 
 export 'till_discount_approval_dialog.dart' show askTillDiscountApproval;
 export 'till_lot_choice.dart' show chooseTillLot;
@@ -248,7 +249,7 @@ class _Line extends StatelessWidget {
   Widget _subtitle(AppLocalizations l10n, AppFormat format) {
     final text = Text(
       [
-        format.quantityText(line.quantity, unit: line.unit), // #4818 the locale's decimal separator, never a raw point
+        quantityTextInUnit(l10n, format, line.quantity, line.unit), // #4818 the locale's decimal separator, never a raw point
         if (line.askedMinor case final asked?) l10n.tillAskedLine(money.formatMinor(asked)),
         if (line.askedMinor case final asked? when priced != null && priced!.grossMinor != asked) l10n.tillAskedRounded(money.formatMinor(priced!.grossMinor)),
         if (line.ageConfirmed != null) l10n.tillAgeConfirmedLine('${line.ageConfirmed}'),

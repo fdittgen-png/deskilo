@@ -166,7 +166,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('payment-fetch-settlements')));
     await tester.pumpAndSettle();
-    expect(find.text('1 payouts recorded'), findsOneWidget);
+    expect(find.text('1 payout recorded'), findsOneWidget);
   });
 
   testWidgets('#3510 the settlement reports waiting for review are listed '

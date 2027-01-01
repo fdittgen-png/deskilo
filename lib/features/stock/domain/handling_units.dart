@@ -7,6 +7,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'exact_quantity_read.dart';
+import 'optional_code_read.dart';
 
 /// What a unit is.
 enum HandlingUnitKind {
@@ -72,7 +73,7 @@ class HandlingUnit {
     return HandlingUnit(
       id: r.string('id'),
       code: r.string('code'),
-      labelCode: r.stringOrNull('label_code'),
+      labelCode: r.codeOrNull('label_code'),
       kind: HandlingUnitKind.of(r.stringOrNull('kind')),
       state: HandlingUnitState.of(r.stringOrNull('state')),
       locationId: r.string('location_id'),

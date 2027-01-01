@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -180,7 +181,7 @@ class InvoiceCreditNoteSheet {
     final missing = choices.problems(withGoods: _hasGoods);
     return {
       for (final l in lines)
-        l.lineId: ?creditQuantityError(l10n, l, _fields[l.lineId].text),
+        l.lineId: ?creditQuantityError(l10n, appFormatOf(_navigator.context), l, _fields[l.lineId].text),
       if (missing.contains(CreditNoteChoiceProblem.reason))
         creditReasonField: l10n.tillDrawerEntryReasonMissing,
       if (missing.contains(CreditNoteChoiceProblem.note))
@@ -436,7 +437,7 @@ class InvoiceCreditNoteSheet {
         if (byId[a.lineId] case final l?)
           l10n.labelWithValue(
             invoiceLineText(words, l.line, period: invoice.period),
-            creditQuantityWithUnit(l10n, l, a.quantity),
+            creditQuantityWithUnit(l10n, appFormatOf(context), l, a.quantity),
           ),
     ];
   }

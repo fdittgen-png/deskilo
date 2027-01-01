@@ -77,7 +77,7 @@ Future<void> walkKessler(WidgetTester tester, Size size) async {
   }
   // the training engagement: done before its invoice, its history whole
   await open('engagements', '/money/engagements');
-  expect(_text('3 day · Training day') || _text('Training day'), isTrue);
+  expect(_text('3 days · Training day') || _text('Training day'), isTrue);
   expect(_text('Done'), isTrue);
   await tester.tap(find.textContaining('Training day').first);
   await _settle(tester);

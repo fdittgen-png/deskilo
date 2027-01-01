@@ -4,6 +4,15 @@
   "@closedPageNotOpen": {
     "description": "#4866 the notice on a person's start page after they asked for a page their role does not open"
   },
+  "closedPageInMenu": "In a wide window {page} has no page of its own: the menu lists what it holds.",
+  "@closedPageInMenu": {
+    "description": "The notice after somebody asked in a wide window for a page that only a narrower one has, because the menu beside the page lists the same places; page is its name.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
   "closedPageFunctionOffIn": "{function} is switched off in {business}.",
   "@closedPageFunctionOffIn": {
     "description": "the notice on a person's start page after they asked for a page whose function the business switched off",

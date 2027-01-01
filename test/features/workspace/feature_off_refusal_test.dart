@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A refusal because a function is switched off names the function; who may change functions gets the way to it, everybody
-// else reads whom to ask.
+// else reads whom to ask. What is said belongs to the page it was asked on: it waits there and is on no other page.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/core/trace/guarded.dart';
@@ -70,6 +71,16 @@ void main() {
     await tester.tap(find.text(en.closedPageSwitchOn));
     await tester.pumpAndSettle();
     expect(find.byType(FeaturesScreen), findsOneWidget);
+  });
+
+  testWidgets('it waits on the page it was asked on and goes with it', (tester) async {
+    await _writeWhileOff(tester, owner: true);
+    final said = find.text(en.refusalFunctionOff(featureName(en, WorkspaceFeature.memberNotifications)));
+    await tester.pump(const Duration(minutes: 1));
+    expect(said, findsOneWidget);
+    ProviderScope.containerOf(tester.element(find.byType(DeskiloApp))).read(routerProvider).go('/members');
+    await tester.pumpAndSettle();
+    expect(said, findsNothing);
   });
 
   testWidgets('a member reads whom to ask, without a button that would refuse them', (tester) async {

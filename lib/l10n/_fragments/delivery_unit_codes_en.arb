@@ -70,7 +70,7 @@
   },
   "goodsDeliverUnitCodeLong": "Code {place} is longer than {max} characters.",
   "@goodsDeliverUnitCodeLong": {
-    "description": "a code is longer than may be; place is its number in the list",
+    "description": "a code is longer than may be; place is its number in the list; a limit above one [not a count: max]",
     "placeholders": {
       "place": {
         "type": "String"

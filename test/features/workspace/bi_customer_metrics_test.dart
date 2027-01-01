@@ -561,7 +561,7 @@ void main() {
     expect(value('customers.credit_and_writeoff'), '€7.20');
     expect(value('customers.concentration'), '100.0%');
     expect(
-      find.text('1 of 2 settled invoices paid by their due date'),
+      find.text('1 of 2 settled invoices paid by the due date'),
       findsOneWidget,
     );
     expect(

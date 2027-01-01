@@ -6,34 +6,31 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/invoice_line_text.dart';
 import '../report_strings_l10n.dart';
-import '../standalone/line_unit_text.dart';
+import '../widgets/purchase_labels.dart';
 
 final _quantityChars = [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))];
 
 /// [quantity] of [line] with its unit.
-String creditQuantityWithUnit(AppLocalizations l10n, CreditableLine line, String quantity) {
-  final c = line.line.commercial! as CommercialLineV1;
-  final unit = lineUnitName(
-    l10n,
-    code: c.unit.code,
-    label: c.unit.label.isEmpty ? null : c.unit.label,
-  );
-  return '$quantity $unit';
+String creditQuantityWithUnit(AppLocalizations l10n, AppFormat format, CreditableLine line, String quantity) {
+  final unit = (line.line.commercial! as CommercialLineV1).unit;
+  return quantityTextInUnit(l10n, format, quantity, unit.label.isEmpty ? unit.code : unit.label);
 }
 
 /// What is left of [line], with its unit.
-String _leftText(AppLocalizations l10n, CreditableLine line) => creditQuantityWithUnit(l10n, line, line.left.text);
+String _leftText(AppLocalizations l10n, AppFormat format, CreditableLine line) => creditQuantityWithUnit(l10n, format, line, line.left.text);
 
 /// What is wrong with the quantity [text] typed for [line]; null when it can be sent.
-String? creditQuantityError(AppLocalizations l10n, CreditableLine line, String text) =>
+String? creditQuantityError(AppLocalizations l10n, AppFormat format, CreditableLine line, String text) =>
     switch (creditQuantityProblem(line, text)) {
       CreditQuantityProblem.malformed || CreditQuantityProblem.notPositive => l10n.invoiceCreditNoteQuantityInvalid,
-      CreditQuantityProblem.overLeft => l10n.invoiceCreditNoteAtMost(_leftText(l10n, line)),
+      CreditQuantityProblem.overLeft => l10n.invoiceCreditNoteAtMost(_leftText(l10n, format, line)),
       null => null,
     };
 
@@ -85,7 +82,7 @@ class CreditNoteLineFields extends StatelessWidget {
             fieldKey: l.lineId,
             label: l10n.invoiceCreditNoteLineLabel(
               invoiceLineText(words, l.line, period: invoice.period),
-              _leftText(l10n, l),
+              _leftText(l10n, appFormatOf(context), l),
             ),
             helper: grouped.contains(l.lineId) ? l10n.invoiceCreditNoteTogether : null,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),

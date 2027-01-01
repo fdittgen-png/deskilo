@@ -8,7 +8,7 @@
   "@settingGroupKpi": {
     "description": "#2487 settings: Settings group title."
   },
-  "settingUnitMonths": "mois",
+  "settingUnitMonths": "{count, plural, =0{mois} one{mois} other{mois}}",
   "@settingUnitMonths": {
     "description": "#2487 settings: Unit."
   },
@@ -80,7 +80,7 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
-  "settingUnitYears": "années",
+  "settingUnitYears": "{count, plural, =0{année} one{année} other{années}}",
   "@settingUnitYears": {
     "description": "#2571 retention settings"
   },
@@ -100,7 +100,7 @@
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingUnitCurrencyUnits": "unités monétaires",
+  "settingUnitCurrencyUnits": "{count, plural, =0{unité monétaire} one{unité monétaire} other{unités monétaires}}",
   "@settingUnitCurrencyUnits": {
     "description": "#2574 maker-checker settings"
   },
@@ -113,7 +113,7 @@
     "description": "#2576 valuation settings"
   },
   "settingUnitPlaceCode": "code d’emplacement",
-  "settingUnitRows": "lignes",
+  "settingUnitRows": "{count, plural, =0{ligne} one{ligne} other{lignes}}",
   "@settingUnitRows": {
     "description": "#2576 valuation settings"
   },
@@ -125,7 +125,7 @@
   "@settingHintBiBatchMaxRequests": {
     "description": "#2578 BI settings"
   },
-  "settingUnitRequests": "requêtes",
+  "settingUnitRequests": "{count, plural, =0{requête} one{requête} other{requêtes}}",
   "@settingUnitRequests": {
     "description": "#2578 BI settings"
   },
@@ -153,15 +153,15 @@
   "@settingHintBiReportMaxBytes": {
     "description": "#2579 report limits"
   },
-  "settingUnitPages": "pages",
+  "settingUnitPages": "{count, plural, =0{page} one{page} other{pages}}",
   "@settingUnitPages": {
     "description": "#2579 report limits"
   },
-  "settingUnitCards": "cartes",
+  "settingUnitCards": "{count, plural, =0{carte} one{carte} other{cartes}}",
   "@settingUnitCards": {
     "description": "#2579 report limits"
   },
-  "settingUnitBytes": "octets",
+  "settingUnitBytes": "{count, plural, =0{octet} one{octet} other{octets}}",
   "@settingUnitBytes": {
     "description": "#2579 report limits"
   }

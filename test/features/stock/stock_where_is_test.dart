@@ -154,7 +154,7 @@ void main() {
         expect(find.textContaining('-54'), findsNothing);
         expect(find.text('MAIN-SHELF-A · Shelf A'), findsOneWidget, reason: 'a shelf by its whole address, as the stock list shows it');
         expect(find.text(_en.purchasesSupplier), findsOneWidget, reason: 'a place outside by the app\'s word, not its code');
-        expect(find.textContaining('36 piece'), findsOneWidget);
+        expect(find.textContaining('36 pieces'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
 

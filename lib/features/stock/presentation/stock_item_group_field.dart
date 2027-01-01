@@ -4,6 +4,7 @@
 // says whether its value comes from the group.
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
@@ -36,11 +37,9 @@ class StockItemGroupField extends StatelessWidget {
       );
     }
     final refused = FormErrorsScope.maybeOf(context)?.errors[StockItemUsesDraft.groupField];
-    final others = [
-      for (final o in group.others)
-        // a factor is one number: its first half speaks for both
-        if (!o.parameter.endsWith('_factor_den')) l10n.labelWithValue(itemGroupParamLabel(l10n, o.parameter), itemGroupValueText(l10n, o.parameter, o.value)),
-    ];
+    final format = appFormatOf(context);
+    final values = {for (final o in group.others) o.parameter: o.value};
+    final others = [for (final p in values.keys) ?itemGroupSettingText(l10n, format, p, (p) => values[p])];
     final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

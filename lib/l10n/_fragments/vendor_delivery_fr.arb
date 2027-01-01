@@ -1,11 +1,11 @@
 {
   "biVendorDeliveryTitle": "Fournisseurs qui livrent à temps",
-  "biVendorDeliveryBasis": "{onTime} commandes reçues sur {completed} sont arrivées à la date prévue",
+  "biVendorDeliveryBasis": "{onTime} sur {completed, plural, one{{completed} commande reçue} other{{completed} commandes reçues}} à la date prévue",
   "biVendorDeliveryDefinition": "Les commandes envoyées dans la période. Une commande reçue est à temps quand sa dernière réception est à la date prévue ou avant. Une commande sans date prévue, ou encore attendue, n'est ni à temps ni en retard.",
   "biVendorDeliveryLead": "Jours entre l'envoi et la dernière réception : médiane {median}, 90e centile {p90}",
   "biVendorDeliveryDelay": "Par rapport à la date prévue (négatif = en avance) : médiane {median}, 90e centile {p90}",
   "biVendorDeliveryCohortLine": "{count, plural, one{{cohort} : {count} commande} other{{cohort} : {count} commandes}}",
-  "biVendorDeliveryLine": "{name} : {onTime} à temps, {late} en retard, sur {orders} commandes",
+  "biVendorDeliveryLine": "{name} : {onTime} à temps, {late} en retard, sur {orders, plural, one{{orders} commande} other{{orders} commandes}}",
   "biVendorDeliveryOnTime": "Reçue à temps",
   "biVendorDeliveryLate": "Reçue en retard",
   "biVendorDeliveryUnknownExpected": "Reçue, sans date prévue",

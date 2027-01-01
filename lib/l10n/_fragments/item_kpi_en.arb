@@ -35,15 +35,15 @@
   "@biItemPricesTitle": {
     "description": "#3294 step 4 items on purchase lines"
   },
-  "biItemPricesBasis": "{lines} purchase lines of {items} items",
+  "biItemPricesBasis": "{lines, plural, one{{lines} purchase line} other{{lines} purchase lines}} of {items, plural, one{{items} item} other{{items} items}}",
   "@biItemPricesBasis": {
     "description": "#3294 step 4 items on purchase lines",
     "placeholders": {
       "lines": {
-        "type": "String"
+        "type": "int"
       },
       "items": {
-        "type": "String"
+        "type": "int"
       }
     }
   },

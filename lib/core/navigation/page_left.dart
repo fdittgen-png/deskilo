@@ -6,6 +6,7 @@
 // page looks the same from inside. The router's history tells them apart: a
 // page under a record still stands in it, a page left does not.
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:go_router/go_router.dart';
 
 /// Calls [onLeft] when the page around [child] leaves the router's history
@@ -60,6 +61,37 @@ class _PageLeftState extends State<PageLeft> {
     if (page == null || delegate == null) return false;
     return _holds(delegate.currentConfiguration.matches, page);
   }
+}
+
+/// Calls [onLeft] once, when [router] shows a page at another address than the one it shows after this frame; another
+/// query is the same page. Answers how to stop waiting for that.
+VoidCallback whenAddressLeft(GoRouter router, VoidCallback onLeft) {
+  final delegate = router.routerDelegate;
+  String? shown() => delegate.currentConfiguration.isEmpty ? null : router.state.uri.path;
+  String? page;
+  var waiting = true;
+  late final VoidCallback look;
+  void stop() {
+    waiting = false;
+    delegate.removeListener(look);
+  }
+
+  // The router tells of a page while it is being built, and may redirect at once: the address is read after the frame.
+  look = () => SchedulerBinding.instance
+    ..addPostFrameCallback((_) {
+      if (!waiting) return;
+      final now = shown();
+      if (page == null || now == null) {
+        page = now;
+      } else if (now != page) {
+        stop();
+        onLeft();
+      }
+    })
+    ..ensureVisualUpdate();
+  delegate.addListener(look);
+  look();
+  return stop;
 }
 
 /// Whether [page] is one of [matches], in the branches they hold, or in what

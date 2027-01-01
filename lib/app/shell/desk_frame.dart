@@ -18,6 +18,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/ui/kit/page_title.dart';
 import '../../features/events/providers/event_providers.dart';
+import '../../features/sessions/domain/studio_pages.dart' show studioPagesShown;
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_classes.dart';
 import '../route_ownership.dart' show RouteOwnership, currentRouteOf;
@@ -128,17 +129,19 @@ ShellTabs shellTabsAt(
 }
 
 /// #3605 — where [path] sits in the business's navigation, as the desk's
-/// breadcrumb and the window's title name it, and the tabs as the desk offers
-/// them. A tab whose place is not a destination here (the overview of a
-/// business with places) keeps the title its bar gave it. Needs the router
+/// breadcrumb, the window's title and the phone's bar name it, and the tabs as
+/// the desk offers them: the entry of the menu that owns it, as the menu of
+/// this window lists it. A tab with no entry here (the overview of a member
+/// whose menu does not offer it) keeps its own name. [query] is the one of the
+/// page at [path]; null reads it from the page shown now. Needs the router
 /// above [context] (InheritedGoRouter).
 ({List<DeskCrumb> crumbs, ShellTabs tabs}) deskPlaceOf(
   BuildContext context,
   WidgetRef ref,
   GoRouter router,
-  String path,
-) {
-  final l10n = context.l10n;
+  String path, {
+  Map<String, String>? query,
+}) {
   final tabs = shellTabsAt(context, ref, router, path);
   final tabTitles = tabs.tabTitles;
   final branch = tabs.currentIndex;
@@ -146,19 +149,23 @@ ShellTabs shellTabsAt(
   final crumbs = ShellMenu.of(
     context,
     ref,
-    permanent: true,
+    permanent: deskShownAt(context, path, inBusiness: true),
     tabs: tabs,
-  ).ownerOf(path, query: _queryAt(router, path)).crumbs;
+  ).ownerOf(path, query: query ?? _queryAt(router, path)).crumbs;
   // #4060 — a conversation is a page outside the tabs whose place is
   // Messages, even where that entry is folded into the calendar hub: its
   // crumb says so, and the person's name follows it.
-  final tabTitle = path == '/workspace-overview'
-      ? l10n.overviewTitle
-      : branch >= 0
-      ? tabTitles[branch]
-      : placeOf(path) == 'drawer-tab-${ShellBranch.messages}'
-      ? tabTitles[ShellBranch.messages]
-      : null;
+  final tabTitle =
+      shellBranchPageName(
+        path,
+        context.l10n,
+        studio: studioPagesShown(ref.watch(enabledFeaturesSyncProvider), ref.watch(myPermissionsProvider)),
+      ) ??
+      (branch >= 0
+          ? tabTitles[branch]
+          : placeOf(path) == 'drawer-tab-${ShellBranch.messages}'
+          ? tabTitles[ShellBranch.messages]
+          : null);
   return (
     crumbs: crumbs.isEmpty && tabTitle != null
         ? <DeskCrumb>[(label: tabTitle, entry: null)]

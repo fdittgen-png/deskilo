@@ -7,6 +7,8 @@
 // resolvers implement it.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, JsonShapeException;
 
+import 'optional_code_read.dart';
+
 /// What a code names.
 enum ScannedKind {
   place,
@@ -166,7 +168,7 @@ class StockCodeResolution {
       variantLabel: v?.stringOrNull('label'),
       unit: unit,
       lotId: l?.stringOrNull('id'),
-      lotCode: l?.stringOrNull('code'),
+      lotCode: l?.codeOrNull('code'),
       tagBound: t?.boolOr('bound', fallback: false) ?? false,
       tagOwnerKind: t?.stringOrNull('owner_kind'),
       knownProduct: r.boolOr('known_product', fallback: false),

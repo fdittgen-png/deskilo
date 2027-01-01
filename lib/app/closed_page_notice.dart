@@ -3,9 +3,9 @@
 // #4866 — a page closed to the person (a function switched off, a right not
 // held) lands on their own start page, and they are told why there. The
 // router's redirects hold the reason ([ClosedPageNotices.hold]); the host
-// below says it once the page they landed on is drawn. Nothing else reads
-// it: the landing page's title and highlighted entry follow the route on
-// screen (route_ownership.dart).
+// below says it once the page they landed on is drawn, for as long as they are
+// on that page. Nothing else reads it: the landing page's title and highlighted
+// entry follow the route on screen (route_ownership.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -40,6 +40,7 @@ String closedPageText(
   required bool askOwner,
 }) {
   final feature = closed.feature;
+  if (closed.reason == RouteRefusal.cashInMenu) return l10n.closedPageInMenu(l10n.hubCashTitle);
   if (closed.reason == RouteRefusal.notOpen || feature == null) {
     return l10n.closedPageNotOpen;
   }
@@ -136,6 +137,7 @@ class _ClosedPageNoticeHostState extends ConsumerState<ClosedPageNoticeHost> {
         askOwner: facts?.askOwner ?? false,
       ),
       replace: true,
+      ofPage: true,
       wayOut: feature == null || !facts!.may
           ? null
           : RefusalAction.open(

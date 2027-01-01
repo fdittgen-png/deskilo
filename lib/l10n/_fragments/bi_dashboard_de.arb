@@ -17,6 +17,10 @@
   "@biRunningLabel": {
     "description": "Business analytics dashboard: biRunningLabel"
   },
+  "biIncompleteLabel": "unvollständig",
+  "@biIncompleteLabel": {
+    "description": "Business analytics: stands beside the figure of a period that is over but was not recorded as a whole, where \"running\" stands beside one that is not over"
+  },
   "biNoDataLabel": "keine Daten",
   "@biNoDataLabel": {
     "description": "Business analytics dashboard: biNoDataLabel"

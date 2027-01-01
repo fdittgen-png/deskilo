@@ -14,6 +14,7 @@ import '../../../core/ui/app_snack.dart';
 import '../domain/counter_till.dart';
 import 'till_session.dart';
 import 'till_text.dart';
+import 'widgets/purchase_labels.dart';
 
 /// The lot of line [index] chosen through [port] and set on [session]; nothing when the seller goes back.
 Future<void> chooseTillLot(BuildContext context, TillLotsPort? port, TillSession session, int index) async {
@@ -57,7 +58,7 @@ Future<void> chooseTillLot(BuildContext context, TillLotsPort? port, TillSession
               title: Text(lot.code),
               subtitle: Text([
                 if (lot.expiresOn case final d? when lot.expired) l10n.tillLotExpired(format.date(d)) else if (lot.expiresOn case final d?) l10n.tillLotExpires(format.date(d)),
-                l10n.tillLotOnHand(switch (ExactQuantity.tryParse(lot.quantity).value) { final q? => format.shownQuantity(q), null => lot.quantity }, line.unit),
+                l10n.tillLotOnHand(switch (ExactQuantity.tryParse(lot.quantity).value) { final q? => quantityWithUnit(l10n, q, line.unit, shown: format.shownQuantity(q)), null => lot.quantity }),
               ].join(' · ')),
               onTap: lot.expired ? null : () => Navigator.of(sheet).pop((lot,)),
             ),

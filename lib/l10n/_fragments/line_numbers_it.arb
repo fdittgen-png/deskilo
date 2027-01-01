@@ -2,7 +2,7 @@
   "lineMore": "Altro su questa riga",
   "lineMoreSet": "Altro su questa riga. Indicato: {what}",
   "lineLess": "Chiudere i dettagli di questa riga",
-  "lineBaseQuantity": "Il prezzo vale per {quantity} unità",
+  "lineBaseQuantity": "Il prezzo vale per {count, plural, one{{quantity} unità} other{{quantity} unità}}",
   "lineMoreParts": "Consegna parziale",
   "lineNumberLabel": "N. riga",
   "@lineNumberLabel": {

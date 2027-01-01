@@ -8,7 +8,7 @@
   "@settingGroupKpi": {
     "description": "#2487 settings: Settings group title."
   },
-  "settingUnitMonths": "meses",
+  "settingUnitMonths": "{count, plural, one{mes} other{meses}}",
   "@settingUnitMonths": {
     "description": "#2487 settings: Unit."
   },
@@ -80,7 +80,7 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
-  "settingUnitYears": "años",
+  "settingUnitYears": "{count, plural, one{año} other{años}}",
   "@settingUnitYears": {
     "description": "#2571 retention settings"
   },
@@ -100,7 +100,7 @@
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingUnitCurrencyUnits": "unidades monetarias",
+  "settingUnitCurrencyUnits": "{count, plural, one{unidad monetaria} other{unidades monetarias}}",
   "@settingUnitCurrencyUnits": {
     "description": "#2574 maker-checker settings"
   },
@@ -113,7 +113,7 @@
     "description": "#2576 valuation settings"
   },
   "settingUnitPlaceCode": "código de ubicación",
-  "settingUnitRows": "filas",
+  "settingUnitRows": "{count, plural, one{fila} other{filas}}",
   "@settingUnitRows": {
     "description": "#2576 valuation settings"
   },
@@ -125,7 +125,7 @@
   "@settingHintBiBatchMaxRequests": {
     "description": "#2578 BI settings"
   },
-  "settingUnitRequests": "consultas",
+  "settingUnitRequests": "{count, plural, one{consulta} other{consultas}}",
   "@settingUnitRequests": {
     "description": "#2578 BI settings"
   },
@@ -153,15 +153,15 @@
   "@settingHintBiReportMaxBytes": {
     "description": "#2579 report limits"
   },
-  "settingUnitPages": "páginas",
+  "settingUnitPages": "{count, plural, one{página} other{páginas}}",
   "@settingUnitPages": {
     "description": "#2579 report limits"
   },
-  "settingUnitCards": "tarjetas",
+  "settingUnitCards": "{count, plural, one{tarjeta} other{tarjetas}}",
   "@settingUnitCards": {
     "description": "#2579 report limits"
   },
-  "settingUnitBytes": "bytes",
+  "settingUnitBytes": "{count, plural, one{byte} other{bytes}}",
   "@settingUnitBytes": {
     "description": "#2579 report limits"
   }
