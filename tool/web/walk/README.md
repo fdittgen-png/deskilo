@@ -5,6 +5,7 @@ hand. It never runs against another server than this machine: it makes accounts 
 
 ```
 supabase start                                       # the local database, with every migration
+docker exec -i supabase_db_deskilo psql -U postgres < scripts/calls_nobody.sql   # it sends nothing to a real server
 flutter build web --release --no-web-resources-cdn   # the app; it takes its server from the browser's storage
 npm ci --prefix tool/web                             # Playwright, at the pinned version
 npx --prefix tool/web playwright install chromium    # or BROWSER_EXECUTABLE=<a Chrome that is installed>

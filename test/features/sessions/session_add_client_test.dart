@@ -116,6 +116,7 @@ Future<_Stage> _pump(
   int passes = 0,
   Set<WorkspacePermission>? held,
   FakeCourses? courses,
+  List<RosterWaiting> waiting = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -133,6 +134,7 @@ Future<_Stage> _pump(
         practitioner: 'Ana',
         capacity: capacity,
         places: const [],
+        waiting: waiting,
       ),
     ],
     mine: const {_yin},
@@ -254,6 +256,25 @@ void main() {
     await _choose(tester);
     expect(_now(tester), 'Nothing pays for this class: Camille Roux cannot be booked without a pass.');
     expect(_submit, findsNothing);
+  });
+
+  testWidgets('the place that a full class holds for the client is given to them, and to nobody who still waits (#5759)', (tester) async {
+    RosterWaiting camille({int? position, DateTime? until}) =>
+        RosterWaiting(bookingId: 'w1', memberId: 'camille', person: 'Camille Roux', position: position, offeredUntil: until);
+    final s = await _pump(tester, capacity: 0, waiting: [camille(until: kTestNow.add(const Duration(minutes: 30)))]);
+    await _choose(tester);
+    expect(_now(tester), startsWith('Books Camille Roux for'));
+    await _tap(tester, _submit);
+    expect(find.text('Camille Roux is booked.'), findsOneWidget);
+    expect(s.places.single.person, 'Camille Roux');
+  });
+
+  testWidgets('who still waits for a place of a full class is not given one (#5759)', (tester) async {
+    await _pump(tester, capacity: 0, waiting: const [
+      RosterWaiting(bookingId: 'w1', memberId: 'camille', person: 'Camille Roux', position: 1),
+    ]);
+    await _choose(tester);
+    expect(_now(tester), 'The class is full: Camille Roux goes on the waiting list');
   });
 
   testWidgets('a full class puts the client on its waiting list, and says the position', (tester) async {

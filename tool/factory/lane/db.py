@@ -33,6 +33,9 @@ WORK = HERE + '/pg/work.mjs'
 FILE_LIMIT = float(os.environ.get('DB_FILE_LIMIT', 610))
 CACHE = os.environ.get('DB_CACHE', os.path.expanduser('~/.claude/cache/pg'))
 KEEP = 4
+# Run after the migrations wherever they are replayed: takes out the address of a real installation they leave behind.
+# A branch from before it has no such file.
+NOBODY = 'scripts/calls_nobody.sql'
 # One file that takes three minutes here and reads code, not data. It runs here when a new migration names the table it is about
 # (28 Dec: it was left to CI always, and a red there cost an item a whole round), else in CI.
 SLOW = {'264_authorization_reads_no_mutable_profile.sql'}
@@ -51,6 +54,11 @@ def git(*args):
 def node(*args):
     r = run('node', WORK, *args)
     return r.returncode, '\n'.join(l for l in (r.stdout + r.stderr).splitlines() if 'Error writing file' not in l).strip()
+
+
+def replay(data, tree, names, empty=False):
+    """Runs the migrations named in the file names on the database data, on a new one when empty is set, then NOBODY."""
+    return node('build', data, tree, names, 'platform' if empty else '', *([NOBODY] if os.path.exists(NOBODY) else []))
 
 
 def number(name):
@@ -101,7 +109,7 @@ def base_of(ref):
             subprocess.run(['tar', 'xf', tmp + '/a.tar', '-C', tmp], check=True)
             files = sorted(os.listdir(tmp + '/supabase/migrations'), key=number)
             open(tmp + '/list', 'w').write('\n'.join(f for f in files if f.endswith('.sql')))
-            code, said = node('build', tmp + '/data', tmp + '/supabase/migrations', tmp + '/list', 'platform')
+            code, said = replay(tmp + '/data', tmp + '/supabase/migrations', tmp + '/list', empty=True)
             if code: print(f'db: the base {ref} does not build here; no verdict\n' + said); return None
             shutil.move(tmp + '/data', home)
         for old in sorted((d for d in glob.glob(CACHE + '/*-*') if os.path.isdir(d)), key=os.path.getmtime)[:-KEEP]: shutil.rmtree(old, ignore_errors=True)
@@ -147,8 +155,9 @@ def processes():
 
 
 def platform_hash():
-    """The files that stand in for the hosted platform, as one hash: a change of them makes a new database and a new proof."""
-    return hashlib.sha1(b''.join(open(HERE + '/pg/' + f, 'rb').read() for f in ('platform.sql', 'work.mjs', *(os.path.relpath(p, HERE + '/pg') for p in sorted(glob.glob(HERE + '/pg/extension/*')))))).hexdigest()
+    """The files that stand in for the hosted platform and NOBODY, as one hash: a change of them makes a new database and a new proof."""
+    stand_ins = [HERE + '/pg/platform.sql', HERE + '/pg/work.mjs', *sorted(glob.glob(HERE + '/pg/extension/*'))]
+    return hashlib.sha1(b''.join(open(f, 'rb').read() for f in stand_ins + [NOBODY] * os.path.exists(NOBODY))).hexdigest()
 
 
 def fingerprint(files):
@@ -315,13 +324,13 @@ def main():
         data = tmp + '/data'
         if whole:
             open(tmp + '/list', 'w').write('\n'.join(sorted((f for f in os.listdir('supabase/migrations') if f.endswith('.sql')), key=number)))
-            code, said = node('build', data, 'supabase/migrations', tmp + '/list', 'platform')
+            code, said = replay(data, 'supabase/migrations', tmp + '/list', empty=True)
         else:
             base = base_of(fork)
             if base is None: return 75
             clone(base, data); code, said = 0, ''
             if new:
-                open(tmp + '/list', 'w').write('\n'.join(new)); code, said = node('build', data, 'supabase/migrations', tmp + '/list')
+                open(tmp + '/list', 'w').write('\n'.join(new)); code, said = replay(data, 'supabase/migrations', tmp + '/list')
         if code: print(said or 'db: the migrations did not run; no verdict'); return 1 if said.startswith('RED') else 75
         print(f"db: {'every migration' if whole else 'int and ' + (', '.join(new) or 'no new migration')} replayed in {time.time() - start:.0f} s")
         differ = snapshots(data, tmp, write)
