@@ -98,7 +98,7 @@ void main() {
     await tester.scrollUntilVisible(
       older,
       400,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: find.descendant(of: find.byType(InstanceErrorReportsList), matching: find.byType(Scrollable)).first,
     );
     await tester.tap(older);
     await tester.pumpAndSettle();

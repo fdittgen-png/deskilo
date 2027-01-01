@@ -2366,6 +2366,7 @@ constraint maintenance_runs.maintenance_runs_job_check CHECK ((job ~ '^[a-z][a-z
 constraint maintenance_runs.maintenance_runs_pkey PRIMARY KEY (id)
 constraint maintenance_runs.maintenance_runs_repeats_check CHECK ((repeats >= 0))
 constraint maintenance_runs.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint maintenance_state.maintenance_state_failure_number_check CHECK ((failure_number ~ '^[a-z0-9]{8}$'::text))
 constraint maintenance_state.maintenance_state_handed_whole CHECK (((handed_created_at IS NULL) = (handed_name IS NULL)))
 constraint maintenance_state.maintenance_state_job_check CHECK ((job ~ '^[a-z][a-z0-9-]*$'::text))
 constraint maintenance_state.maintenance_state_pkey PRIMARY KEY (job)
@@ -5315,6 +5316,7 @@ constraint trace_reports.trace_reports_pkey PRIMARY KEY (id)
 constraint trace_reports.trace_reports_platform_check CHECK (((char_length(platform) >= 1) AND (char_length(platform) <= 40)))
 constraint trace_reports.trace_reports_schema_version_check CHECK ((schema_version >= 0))
 constraint trace_reports.trace_reports_source_check CHECK ((source ~ '^[A-Za-z0-9_.]{1,80}$'::text))
+constraint trace_reports.trace_reports_support_number_check CHECK ((support_number ~ '^[a-z0-9]{8}$'::text))
 constraint trace_timings.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint trace_timings.trace_timings_app_version_check CHECK (((char_length(app_version) >= 1) AND (char_length(app_version) <= 40)))
 constraint trace_timings.trace_timings_device_id_check CHECK ((device_id ~ '^[A-Za-z0-9_-]{8,64}$'::text))
@@ -7160,7 +7162,7 @@ routine public.instance_capacity_set_v1(p_limit integer, p_new_businesses text) 
 routine public.instance_capacity_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0545dc52c87e
 routine public.instance_grant_database_admin(p_target uuid, p_can_provision boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4421fcc6f12a
 routine public.instance_grant_mcp_eligibility(p_subject uuid, p_reason text, p_days integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0f7183059de9
-routine public.instance_jobs_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dcaa5205cef9
+routine public.instance_jobs_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ab4d61d30e72
 routine public.instance_linked_servers() -> text[] | function | definer | stable | exec:service_role | body:cc3e8593c7a2
 routine public.instance_linked_servers_set_v1(p_origins text[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:696cba32b460
 routine public.instance_linked_servers_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e80f088e18c6
@@ -7184,7 +7186,7 @@ routine public.instance_set_mcp_endpoint(p_url text) -> jsonb | function | defin
 routine public.instance_set_mcp_loopback_clients(p_enabled boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a9abc223f17d
 routine public.instance_set_mcp_runtime(p_enabled boolean, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:00484ee8582c
 routine public.instance_settled_statuses_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:334e77a91021
-routine public.instance_trace_reports_v1(p_limit integer, p_before timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:976c6994dbb2
+routine public.instance_trace_reports_v1(p_limit integer, p_before timestamp with time zone, p_number text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a2ad8af31feb
 routine public.instance_trace_timings_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_route text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dedc2ec9777b
 routine public.interworkspace_accept(p_row interworkspace_orders, p_me uuid, p_version integer, p_request_id uuid, p_automatic boolean) -> jsonb | function | definer | volatile | exec:service_role | body:ea596c27c881
 routine public.interworkspace_agree(p_order interworkspace_orders, p_sales jsonb, p_purchase jsonb) -> boolean | function | definer | stable | exec:service_role | body:d1b3f7d5b83d
@@ -8902,6 +8904,7 @@ routine public.save_workspace_public_page(p_workspace uuid, p_document jsonb, p_
 routine public.save_workspace_settings(p_workspace_id uuid, p_expected_modified timestamp with time zone, p_settings jsonb) -> jsonb | function | invoker | volatile | exec:authenticated,service_role | body:5a33659f3d52
 routine public.schedule_member_pause(p_member_id uuid, p_from date, p_to date, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7e87bbf8003d
 routine public.schedule_member_share_change(p_member_id uuid, p_pct integer, p_effective_on date, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7daa1245c0c6
+routine public.scheduled_job_failed_v1(p_job text, p_number text) -> boolean | function | definer | volatile | exec:service_role | body:ebea969a5e31
 routine public.scheduled_jobs() -> TABLE(job text, schedule text, command text, records text[], secret text, by_app boolean) | function | invoker | immutable | exec:service_role | body:d5b64f5e3274
 routine public.scor_reference_of(p_text text) -> text | function | invoker | immutable | exec:service_role | body:acef6676d347
 routine public.search_available_accounts(p_query text, p_before uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:cef76d2a7586
@@ -9706,7 +9709,7 @@ routine public.submit_expense(p_workspace_id uuid, p_amount_cents integer, p_cat
 routine public.submit_expense_once(p_workspace_id uuid, p_amount_cents integer, p_category text, p_request_id uuid, p_description text, p_supply jsonb, p_vat jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:837e40dd5f71
 routine public.submit_purchase_v1(p_workspace_id uuid, p_purchase_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:efb2da9b4176
 routine public.submit_rights_request(p_workspace_id uuid, p_kind text, p_details text, p_client_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:66612c7a0034
-routine public.submit_trace_report_v1(p_device_id text, p_app_version text, p_schema_version integer, p_platform text, p_failure_type text, p_failure_code text, p_stack text, p_source text) -> text | function | definer | volatile | exec:authenticated,service_role | body:da3560cd8223
+routine public.submit_trace_report_v1(p_device_id text, p_app_version text, p_schema_version integer, p_platform text, p_failure_type text, p_failure_code text, p_stack text, p_source text, p_number text) -> text | function | definer | volatile | exec:authenticated,service_role | body:19cbdda0fd3d
 routine public.submit_trace_timings_v1(p_space_id uuid, p_meta jsonb, p_rows jsonb) -> text | function | definer | volatile | exec:authenticated,service_role | body:acda8fe5ac8a
 routine public.supplier_backfill(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:fea258b2c4f8
 routine public.supplier_balances_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7ea99246303e
