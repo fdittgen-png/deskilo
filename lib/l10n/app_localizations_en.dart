@@ -583,6 +583,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountingExportsTitle => 'Exports';
 
   @override
+  String accountingExportsWrong(String day, String files) {
+    return 'Files made before $day count a deposit or a cancelled rental that an invoice takes off as a payment, and a month with payments only as a sale taken back. Export these again and tell your accountant: $files';
+  }
+
+  @override
   String get accountingJournalBank => 'Bank';
 
   @override

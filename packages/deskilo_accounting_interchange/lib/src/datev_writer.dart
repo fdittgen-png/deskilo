@@ -319,16 +319,8 @@ class DatevWriter {
   /// #936 — a credit note is a sale reversed: the accounts swap and the
   /// amount is positive, as a Buchungsstapel wants it.
   void _bookCreditNote(Invoice invoice) {
-    for (final (:account, :taxKey, :cents) in datevRevenueParts(
-      invoice,
-      -invoice.totalCents,
-      accounts.revenueTargetAt,
-    )) {
-      _bookSale(invoice, cents, (
-        account,
-        _customer(invoice.memberId),
-      ), 'Gutschrift ${invoice.number}', taxKey);
-    }
+    _bookParts(invoice, 'Gutschrift ${invoice.number}');
+    _bookNetted(invoice);
     _bookRefund(invoice, matches[invoice.id]);
   }
 
@@ -345,36 +337,37 @@ class DatevWriter {
     // euro anybody paid mid-month, and the 120 that actually arrived was
     // booked nowhere at all — so the bank was short too, and the VAT
     // base under it. The FEC has always split these; this did not.
-    final charges = invoice.chargesCents;
-    if (charges == 0) return;
-    // One booking per revenue account and BU-Schlüssel (datev_revenue.dart).
-    final customer = _customer(invoice.memberId);
-    for (final (:account, :taxKey, :cents) in datevRevenueParts(
-      invoice,
-      charges,
-      accounts.revenueTargetAt,
-    )) {
-      _bookSale(invoice, cents, (
-        customer,
-        account,
-      ), 'Rechnung ${invoice.number}', taxKey);
-    }
-    // The credits the document itself carries: money in, receivable
-    // cleared, on the invoice's own date. The FEC's BQ journal books
-    // exactly these.
-    for (final line in invoice.lines) {
-      if (!line.isMoneyIn) continue;
-      _bookOn(invoice, -line.amountCents, (
-        accounts.bank,
-        customer,
-      ), 'Zahlung ${invoice.number}');
-    }
+    // #5850 -- a month that charged nothing still books the payments it took
+    // off, and a deposit taken off is none of them: it lowers the charges.
+    _bookParts(invoice, 'Rechnung ${invoice.number}');
+    _bookNetted(invoice);
     // #4269 -- a negative total that still charges something leaves the member
     // a credit: its refund is money out, never a settlement.
     if (invoice.totalCents < 0) {
       _bookRefund(invoice, matches[invoice.id]);
     } else {
       _bookSettlement(invoice, matches[invoice.id]);
+    }
+  }
+
+  /// One booking per revenue account and BU-Schlüssel (datev_revenue.dart):
+  /// the customer against the account, the other way round for what is given
+  /// back.
+  void _bookParts(Invoice invoice, String text) {
+    final customer = _customer(invoice.memberId);
+    for (final (:account, :taxKey, :cents) in datevRevenueParts(invoice, accounts.revenueTargetAt)) {
+      _bookSale(invoice, cents.abs(), cents > 0 ? (customer, account) : (account, customer), text, taxKey);
+    }
+  }
+
+  /// The credits the document itself carries: money in, receivable cleared,
+  /// on the invoice's own date. The FEC's BQ journal books exactly these.
+  void _bookNetted(Invoice invoice) {
+    for (final line in invoice.moneyIn) {
+      _bookOn(invoice, -line.amountCents, (
+        accounts.bank,
+        _customer(invoice.memberId),
+      ), 'Zahlung ${invoice.number}');
     }
   }
 

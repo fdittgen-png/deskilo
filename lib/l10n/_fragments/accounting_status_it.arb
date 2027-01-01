@@ -21,5 +21,6 @@
   "accountingStatusDue": "Da fare",
   "accountingStatusReference": "Riferimento",
   "accountingStatusToFile": "Da presentare",
-  "accountingStatusToMatch": "Da riconciliare"
+  "accountingStatusToMatch": "Da riconciliare",
+  "accountingExportsWrong": "I file creati prima del {day} contano come pagamento l'acconto o il noleggio annullato che una fattura detrae, e come vendita ripresa un mese con soli pagamenti. Li esporti di nuovo e avvisi il suo commercialista: {files}"
 }

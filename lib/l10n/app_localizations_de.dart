@@ -586,6 +586,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get accountingExportsTitle => 'Exporte';
 
   @override
+  String accountingExportsWrong(String day, String files) {
+    return 'Dateien von vor dem $day zählen eine Anzahlung oder eine stornierte Vermietung, die eine Rechnung abzieht, als Zahlung, und einen Monat nur mit Zahlungen als zurückgenommenen Verkauf. Exportieren Sie diese erneut und sagen Sie es Ihrer Buchhaltung: $files';
+  }
+
+  @override
   String get accountingJournalBank => 'Bank';
 
   @override

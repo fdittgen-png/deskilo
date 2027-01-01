@@ -63,67 +63,40 @@ class SafTLedgerTransaction {
 /// The sales journal. An invoice debits the customers at what it charges
 /// and credits revenue net of tax with the VAT beside it, one pair per
 /// rate. A credit note (#2365) is the same sale reversed: revenue and VAT
-/// debited, the customers credited the sum, every amount positive.
+/// debited, the customers credited the sum, every amount positive. A month
+/// that charged nothing has no entry here, only its money (#5850).
 List<SafTLedgerTransaction> safTSalesTransactions(
   Iterable<Invoice> invoices,
   SafTLedgerAccounts accounts,
 ) => [
   for (final invoice in invoices)
-    if (invoice.reversesSale)
-      _creditNote(invoice, accounts)
-    else
+    if (_salesLines(invoice, accounts) case final lines when lines.isNotEmpty)
       SafTLedgerTransaction(
         id: invoice.number,
         date: invoice.issuedAt,
         description: invoice.title,
-        lines: [
-          SafTLedgerLine(
-            accounts.customers,
-            invoice.chargesCents,
-            0,
-            invoice.number,
-          ),
-          if (invoice.vatTotals.isEmpty)
-            SafTLedgerLine(
-              accounts.revenue,
-              0,
-              invoice.chargesCents,
-              invoice.number,
-            )
-          else
-            for (final total in invoice.vatTotals) ...[
-              SafTLedgerLine(
-                accounts.revenue,
-                0,
-                total.netCents,
-                invoice.number,
-              ),
-              if (total.vatCents > 0)
-                SafTLedgerLine(accounts.vat, 0, total.vatCents, invoice.number),
-            ],
-        ],
+        lines: lines,
       ),
 ];
 
-SafTLedgerTransaction _creditNote(Invoice invoice, SafTLedgerAccounts a) {
-  final debits = <SafTLedgerLine>[
+/// What [invoice] charges on the customers, and its revenue and VAT beside it, the lines of zero left out. A credit note
+/// names the customers last.
+List<SafTLedgerLine> _salesLines(Invoice invoice, SafTLedgerAccounts a) {
+  List<SafTLedgerLine> credit(String account, int cents) => [
+    if (cents > 0) SafTLedgerLine(account, 0, cents, invoice.number),
+    if (cents < 0) SafTLedgerLine(account, -cents, 0, invoice.number),
+  ];
+  final customer = credit(a.customers, -invoice.chargesCents);
+  final sold = [
     if (invoice.vatTotals.isEmpty)
-      SafTLedgerLine(a.revenue, -invoice.totalCents, 0, invoice.number)
+      ...credit(a.revenue, invoice.chargesCents)
     else
       for (final total in invoice.vatTotals) ...[
-        if (total.netCents != 0)
-          SafTLedgerLine(a.revenue, total.netCents.abs(), 0, invoice.number),
-        if (total.vatCents != 0)
-          SafTLedgerLine(a.vat, total.vatCents.abs(), 0, invoice.number),
+        ...credit(a.revenue, total.netCents),
+        ...credit(a.vat, total.vatCents),
       ],
   ];
-  final sum = debits.fold(0, (s, l) => s + l.debit);
-  return SafTLedgerTransaction(
-    id: invoice.number,
-    date: invoice.issuedAt,
-    description: invoice.title,
-    lines: [...debits, SafTLedgerLine(a.customers, 0, sum, invoice.number)],
-  );
+  return invoice.reversesSale ? [...sold, ...customer] : [...customer, ...sold];
 }
 
 /// The money the invoices themselves netted (#2365): each credit line that
@@ -134,22 +107,21 @@ List<SafTLedgerTransaction> safTNettedReceipts(
   SafTLedgerAccounts accounts,
 ) => [
   for (final invoice in invoices)
-    if (!invoice.reversesSale)
-      for (final (i, line) in invoice.lines.where((l) => l.isMoneyIn).indexed)
-        SafTLedgerTransaction(
-          id: '${invoice.number}-C${i + 1}',
-          date: invoice.issuedAt,
-          description: 'Payment ${invoice.number}',
-          lines: [
-            SafTLedgerLine(accounts.bank, -line.amountCents, 0, invoice.number),
-            SafTLedgerLine(
-              accounts.customers,
-              0,
-              -line.amountCents,
-              invoice.number,
-            ),
-          ],
-        ),
+    for (final (i, line) in invoice.moneyIn.indexed)
+      SafTLedgerTransaction(
+        id: '${invoice.number}-C${i + 1}',
+        date: invoice.issuedAt,
+        description: 'Payment ${invoice.number}',
+        lines: [
+          SafTLedgerLine(accounts.bank, -line.amountCents, 0, invoice.number),
+          SafTLedgerLine(
+            accounts.customers,
+            0,
+            -line.amountCents,
+            invoice.number,
+          ),
+        ],
+      ),
 ];
 
 /// The bank journal's settlements. Dated when the money MOVED (0070), not

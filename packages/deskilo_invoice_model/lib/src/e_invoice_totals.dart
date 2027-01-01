@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
-import 'commercial_deposit.dart';
 import 'goods_free_of_vat.dart';
 import 'invoice.dart';
 import 'invoice_line_cash.dart';
@@ -23,12 +22,10 @@ class EInvoiceTotals {
     required this.category,
     required this.exemptionCode,
     required this.exemptionText,
-    required this.charges,
     required this.chargesCents,
     required this.breakdown,
     required this.netCents,
     required this.taxCents,
-    required this.prepaidCents,
     required this.supplies,
     required this.supplyBreakdown,
     required this.moneyCents,
@@ -46,25 +43,18 @@ class EInvoiceTotals {
   String exemptionCodeOf(InvoiceVatTotal total) => total.category == uncl5305UnionGoods ? vatexUnionGoods : exemptionCode;
   final String exemptionText;
 
-  /// The positive positions — what is charged — and the lines that take a
-  /// deposit off them; on a credit note its [supplies].
-  final List<InvoiceLine> charges;
+  /// The gross of the [supplies]: what the document charges.
   final int chargesCents;
   final List<InvoiceVatTotal> breakdown;
   final int netCents;
   final int taxCents;
 
-  /// The credits already on the document, as a positive amount; a deposit
-  /// taken off is none, its line is among the [charges]. On a credit note
-  /// only what is money, [moneyCents].
-  final int prepaidCents;
-
   /// #1919 — the lines that are SUPPLIES or their reversals, in document
   /// order: charges (positive) and negative lines that name a VAT rate
   /// (an avoir gives back the VAT of what it cancels, 0156), on a credit
   /// note also those without a rate that are no money
-  /// ([InvoiceStatedLines.statedLines]). The UBL renders exactly these as
-  /// lines; CII keeps [charges]/[prepaidCents] on an invoice.
+  /// ([InvoiceStatedLines.statedLines]). UBL and CII render exactly these as
+  /// lines.
   final List<InvoiceLine> supplies;
 
   /// The VAT breakdown of [supplies] only: the issued breakdown when the
@@ -89,9 +79,6 @@ String sellerTaxRegistrationOf(InvoiceParty seller) =>
     ? seller.legalId.replaceAll(' ', '')
     : '';
 
-/// Whether [line] takes money off without taking a deposit off.
-bool _isCredit(InvoiceLine line) => line.amountCents < 0 && !line.takesBack;
-
 /// The figures of [invoice] as every structured document states them, from its lines and its issued VAT breakdown.
 EInvoiceTotals eInvoiceTotalsOf({
   required Invoice invoice,
@@ -106,9 +93,6 @@ EInvoiceTotals eInvoiceTotalsOf({
       : regime.taxCategoryCode;
   final credit = invoice.isCreditNote;
   final (:supplies, :money) = invoice.statedLines;
-  final charges = credit
-      ? supplies
-      : invoice.lines.where((l) => l.amountCents > 0 || l.takesBack).toList(growable: false);
   final supplyBreakdown = invoice.vatTotals.isNotEmpty
       ? invoice.vatTotals
       : vatTotalsOf([
@@ -116,7 +100,6 @@ EInvoiceTotals eInvoiceTotalsOf({
             (amountCents: line.amountCents, vatPercent: line.vatPercent),
         ], zeroCategory: category, reference: reference, unratedReversals: credit);
   final breakdown = credit ? supplyBreakdown : vatBreakdownOf(invoice, zeroCategory: category, reference: reference);
-  final moneyCents = -money.fold(0, (sum, l) => sum + l.amountCents);
   return EInvoiceTotals(
     regime: regime,
     category: category,
@@ -129,16 +112,12 @@ EInvoiceTotals eInvoiceTotalsOf({
       reference: reference,
       rules: rules,
     ),
-    charges: charges,
-    chargesCents: charges.fold(0, (sum, l) => sum + l.amountCents),
+    chargesCents: supplies.fold(0, (sum, l) => sum + l.amountCents),
     breakdown: breakdown,
     netCents: breakdown.fold(0, (sum, t) => sum + t.netCents),
     taxCents: breakdown.fold(0, (sum, t) => sum + t.vatCents),
-    prepaidCents: credit
-        ? moneyCents
-        : -invoice.lines.where(_isCredit).fold(0, (sum, l) => sum + l.amountCents),
     supplies: supplies,
     supplyBreakdown: supplyBreakdown,
-    moneyCents: moneyCents,
+    moneyCents: -money.fold(0, (sum, l) => sum + l.amountCents),
   );
 }

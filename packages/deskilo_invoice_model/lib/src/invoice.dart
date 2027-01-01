@@ -6,6 +6,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'commercial_line_snapshot.dart';
 import 'invoice_clauses.dart';
 import 'invoice_kind.dart';
+import 'invoice_line_cash.dart';
 import 'invoice_line_snapshot.dart';
 import 'invoice_maturity.dart';
 import 'line_track.dart';
@@ -328,11 +329,11 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     @Default(SystemColumns.none) SystemColumns system,
   }) = _Invoice;
 
-  /// Sum of the positive positions — the gross the invoice charges before
-  /// its month's payments are netted off.
-  int get chargesCents => lines
-      .where((line) => line.amountCents > 0)
-      .fold(0, (sum, line) => sum + line.amountCents);
+  /// The gross the document charges, before its month's payments are netted
+  /// off: what it sells, less the deposit it takes off and the rentals it
+  /// gives back with their VAT (#5850). Below zero on a credit note. It is
+  /// always [netCents] and [vatCents] together.
+  int get chargesCents => bookedLines.supplies.fold(0, (sum, line) => sum + line.amountCents);
 
   /// The tax contained in those charges. 0 when no VAT applies.
   int get vatCents => vatTotals.fold(0, (sum, total) => sum + total.vatCents);

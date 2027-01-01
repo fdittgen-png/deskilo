@@ -392,6 +392,7 @@
   "accountingExportsFormatOther": "Otro formato",
   "accountingExportsRows": "Filas",
   "accountingExportsTitle": "Exportaciones",
+  "accountingExportsWrong": "Los archivos hechos antes del {day} cuentan como pago el anticipo o el alquiler anulado que descuenta una factura, y como venta devuelta un mes que solo tiene pagos. Expórtelos de nuevo y avise a su contable: {files}",
   "accountingJournalBank": "Banco",
   "accountingJournalCharacter": "Sin saltos de línea, tabuladores ni | aquí: las exportaciones separan sus campos con ellos.",
   "accountingJournalCode": "Código",
