@@ -395,6 +395,9 @@ void main() {
         await _tap(tester, 'item-group-save');
         expect((await w.groups('ws-1')).map((g) => g.name), contains('Gift baskets'));
         final id = (await w.groups('ws-1')).firstWhere((g) => g.name == 'Gift baskets').id;
+        // its place in the list follows its random id, so it can stand under the bar at the bottom
+        await tester.ensureVisible(find.byKey(ValueKey('item-group-$id')));
+        await _frames(tester);
         await tester.tap(find.byKey(ValueKey('item-group-$id')));
         await _frames(tester);
         await _tap(tester, 'item-group-delete');
