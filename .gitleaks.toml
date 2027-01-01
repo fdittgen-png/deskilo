@@ -80,3 +80,10 @@ targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['''^firmware/till/test/host/prov_setup_test\.c$''']
 regexes = ['''^sb_publishable_0123456789abcdefABCDEF$''']
+
+[[allowlists]]
+description = "Names of the app's own texts in the generated word list. The scanner reads a file in pieces; where a piece ends inside a name that follows a linkedInvoice name, the fourteen letters left look like a LinkedIn client id, so it came and went with the length of the list"
+targetRules = ["linkedin-client-id"]
+condition = "AND"
+paths = ['''^lib/features/task_recorder/domain/ui_vocabulary\.g\.dart$''']
+regexes = ['''^linked(Invoice|Order)[A-Za-z]{1,3}$''']
