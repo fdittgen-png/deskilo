@@ -38,6 +38,14 @@ class _Hold {
 
 final Map<Object, _Hold> _held = {};
 
+/// Whether a dialog, a sheet, a picker or a menu lies over the page, or is about to.
+final ValueNotifier<bool> modalOpen = ValueNotifier(false);
+
+void _release(Object identity) {
+  _held.remove(identity);
+  modalOpen.value = _held.isNotEmpty;
+}
+
 /// Opens what [open] shows, once per identity: [id] when given, else the
 /// [context] it is asked from with its [kind]. While that identity is held, a
 /// request runs nothing and hears null once the held modal has closed, as if it
@@ -53,16 +61,17 @@ Future<T?> openModal<T>(
   final held = _held[identity];
   if (held != null) return held.closed().then((_) => null);
   final hold = _held[identity] = _Hold();
+  modalOpen.value = true;
   final Future<T?> opened;
   try {
     hold.answer = opened = open();
   } finally {
     // an opener that throws before it returns holds nothing: its failure is the caller's
-    if (hold.answer == null) _held.remove(identity);
+    if (hold.answer == null) _release(identity);
   }
   // Freed before the caller hears the answer, so it may open the same modal
   // again at once. The caller still sees a failure through its own future.
-  unawaited(opened.then<void>((_) => _held.remove(identity), onError: (Object _) => _held.remove(identity)));
+  unawaited(opened.then<void>((_) => _release(identity), onError: (Object _) => _release(identity)));
   return opened;
 }
 

@@ -5,6 +5,7 @@
 // on the member's next invoice, and never a section of the next bill.
 // (The SQL side is pinned by pgTAP 191.)
 import 'package:deskilo/core/demo/data/fixture_clock.dart';
+import 'package:deskilo/core/demo/data/money/demo_invoice_action_commands.dart';
 import 'package:deskilo/features/money/domain/bill_sections.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -21,7 +22,7 @@ void main() {
     final before = await money.accountQueries.fetchMemberAccount('member-1');
     expect(before.refundsDueCents, 8000, reason: 'the refund is still owed');
 
-    await money.invoiceCommands.settleCreditInvoice(credit.id, note: 'transfer');
+    await FakeInvoiceActionCommands(money).settleCreditInvoice(credit.id, requestId: 'refund', note: 'transfer');
 
     final refund = money.ledger.last;
     expect(refund.category, LedgerCategory.refund);

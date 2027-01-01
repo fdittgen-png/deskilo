@@ -35735,6 +35735,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Acomptes payés après la fin de leur réservation';
 
   @override
+  String get laterPartLoading => 'Chargement de cette partie de DesKilo…';
+
+  @override
+  String laterPartShare(String percent) {
+    return 'Chargement de cette partie de DesKilo… $percent';
+  }
+
+  @override
   String get leaseActivate => 'Activer le bail';
 
   @override
@@ -53972,11 +53980,27 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quotaRequestOnTop => 'Ce que vous envoyez maintenant s’y ajoute.';
+
+  @override
   String get quotaRequestPending =>
       'Demande envoyée — en attente de validation.';
 
   @override
   String get quotaRequestTitle => 'Demander des demi-journées supplémentaires';
+
+  @override
+  String quotaRequestWaiting(int halfDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      halfDays,
+      locale: localeName,
+      other:
+          'Vous avez déjà demandé $halfDays demi-journées supplémentaires pour ce mois ; elles attendent la validation.',
+      one:
+          'Vous avez déjà demandé $halfDays demi-journée supplémentaire pour ce mois ; elle attend la validation.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get quoteAmend => 'Modifier';
@@ -57933,6 +57957,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce contact de fournisseur ne peut pas être enregistré : vérifiez son nom, son rôle et son e-mail, ou demandez au propriétaire de rétablir un rôle retiré.';
 
   @override
+  String get refusalSupplierCreditNoteClosedPeriod =>
+      'Cet avoir est daté d\'une période comptable clôturée : il reste donc en place. Seul le propriétaire peut rouvrir la période.';
+
+  @override
+  String get refusalSupplierCreditNoteUsed =>
+      'Une partie de cet avoir a déjà réglé une autre facture, ou le fournisseur l\'a remboursée. Annulez d\'abord cette opération. Rien n\'a été modifié.';
+
+  @override
   String get refusalSupplierCreditUsedUp =>
       'Il ne reste rien de cet avoir : une facture ou un autre mouvement l\'a utilisé entre-temps. Rien n\'a été modifié.';
 
@@ -59984,6 +60016,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get requestAccept => 'Accepter';
 
   @override
+  String get requestApprovedMeanwhile =>
+      'Votre demande était bien arrivée et elle est déjà validée.';
+
+  @override
   String get requestBlock => 'Bloquer';
 
   @override
@@ -60031,6 +60067,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get requestIgnore => 'Ignorer';
 
   @override
+  String get requestNoLongerStands =>
+      'Votre demande était bien arrivée, mais elle ne tient plus : elle a été refusée ou elle est terminée. La renvoyer crée une nouvelle demande.';
+
+  @override
   String get requestPersonAway =>
       'La personne concernée n\'est pas active pour le moment. La demande attend son retour, ou d\'être retirée par la personne qui l\'a faite.';
 
@@ -60044,8 +60084,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get requestStandsUnread =>
+      'Votre demande est enregistrée. Impossible de lire si elle est encore en attente.';
+
+  @override
   String get requestSubjectLeft =>
       'La personne concernée n\'a pas été consultée : elle était déjà partie.';
+
+  @override
+  String get requestUnanswered =>
+      'La réponse n’est pas arrivée : votre demande est peut-être déjà enregistrée. Renvoyez-la telle quelle : elle n’est enregistrée qu’une fois.';
 
   @override
   String get requestWithdraw => 'Retirer';
@@ -61606,6 +61654,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scheduleDaily => 'quotidienne';
+
+  @override
+  String scheduleDetailRefused(String detail) {
+    String _temp0 = intl.Intl.selectLogic(detail, {
+      'vat': 'La dépense récurrente est enregistrée, mais sa TVA n’a pas été prise en compte. Corrigez la TVA ou n’en choisissez aucune, puis renvoyez-la : elle n’est pas enregistrée deux fois.',
+      'other': 'La dépense récurrente est enregistrée, mais son fournisseur n’a pas été pris en compte. Choisissez un autre fournisseur ou aucun, puis renvoyez-la : elle n’est pas enregistrée deux fois.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get scheduleEndsOn => 'Jusqu\'au (facultatif)';
@@ -66777,7 +66834,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintPresenceResyncAfterAwayMinutes =>
-      'Minutes pendant lesquelles l\'application doit être restée hors de vue (en arrière-plan, onglet masqué, borne en veille) avant de relire tout ce qu\'elle affiche à son retour. Changer de fenêtre ne relit jamais ; une connexion en direct perdue relit toujours.';
+      'Minutes pendant lesquelles l\'application doit être restée hors de vue (en arrière-plan, onglet masqué, borne en veille) avant de relire tout ce qu\'elle affiche à son retour. Changer de fenêtre ne relit jamais ; une connexion en direct perdue relit toujours. Une liste sans mise à jour en direct, comme les commandes d\'achat ou les mouvements bancaires, est aussi relue quand on ouvre sa page et qu\'elle est plus ancienne.';
 
   @override
   String get settingHintPrivacyMemberSelfService =>
@@ -76607,9 +76664,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteFor => 'Pour quoi est cet avoir ?';
+
+  @override
   String supplierCreditNoteForBill(String reference) {
     return 'Pour la facture $reference';
   }
+
+  @override
+  String get supplierCreditNoteForGoods => 'Des articles retournés';
+
+  @override
+  String get supplierCreditNoteForPrice => 'Le prix';
 
   @override
   String get supplierCreditNoteHint =>
@@ -76652,6 +76718,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supplierCreditNotePaidBills => 'Factures payées';
 
   @override
+  String get supplierCreditNotePriceAmount => 'Montant hors TVA';
+
+  @override
+  String get supplierCreditNotePriceHint => 'Aucun article n\'est retourné';
+
+  @override
   String get supplierCreditNoteQuantity => 'Quantité reprise';
 
   @override
@@ -76665,6 +76737,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supplierCreditNoteSaveApply => 'Enregistrer et imputer';
 
   @override
+  String supplierCreditNoteSoldLess(String amount) {
+    return 'Les articles vendus ou utilisés depuis ont coûté $amount de moins.';
+  }
+
+  @override
   String get supplierCreditNoteStateApplied => 'Imputé';
 
   @override
@@ -76674,9 +76751,38 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supplierCreditNoteStateWithdrawn => 'Retiré';
 
   @override
+  String get supplierCreditNoteStockAtOrder =>
+      'La valeur du stock ne change pas : les articles y sont comptés au prix de la commande.';
+
+  @override
+  String supplierCreditNoteStockLess(String amount) {
+    return 'Les articles en stock valent $amount de moins.';
+  }
+
+  @override
+  String get supplierCreditNoteStockSame => 'La valeur du stock ne change pas.';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'Le fournisseur vous devra $amount';
   }
+
+  @override
+  String get supplierCreditNoteTakeBack => 'Annuler cet avoir';
+
+  @override
+  String get supplierCreditNoteTakeBackNote =>
+      'La facture, le stock et les comptes reviennent à ce qu\'ils étaient avant l\'avoir.';
+
+  @override
+  String get supplierCreditNoteTakeBackReason => 'Pourquoi l\'annule-t-on ?';
+
+  @override
+  String get supplierCreditNoteTakeBackRefused =>
+      'L\'avoir n\'a pas été annulé. Rien n\'a été modifié.';
+
+  @override
+  String get supplierCreditNoteTakenBack => 'Avoir annulé';
 
   @override
   String get supplierCreditNoteTitle => 'Avoir d\'un fournisseur';

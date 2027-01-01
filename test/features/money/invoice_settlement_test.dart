@@ -79,7 +79,7 @@ void main() {
             'lines': const <dynamic>[],
           },
         ],
-      ));
+      ), clock: (at) => at);
 
       expect(invoice.kind, InvoiceKind.settlement);
       expect(invoice.settles, hasLength(2));
@@ -94,14 +94,14 @@ void main() {
     });
 
     test('a settled invoice knows what now carries its balance', () {
-      final invoice = Invoice.fromRow(invoiceRow(settledBy: 'i-settlement'));
+      final invoice = Invoice.fromRow(invoiceRow(settledBy: 'i-settlement'), clock: (at) => at);
       expect(invoice.settledByInvoiceId, 'i-settlement');
       // And it is NOT voided: the document stands exactly as issued.
       expect(invoice.isVoided, isFalse);
     });
 
     test('an ordinary invoice carries neither', () {
-      final invoice = Invoice.fromRow(invoiceRow());
+      final invoice = Invoice.fromRow(invoiceRow(), clock: (at) => at);
       expect(invoice.settledByInvoiceId, isNull);
       expect(invoice.settles, isEmpty);
     });
@@ -110,7 +110,7 @@ void main() {
       final row = invoiceRow()
         ..remove('settled_by_invoice_id')
         ..remove('settles');
-      final invoice = Invoice.fromRow(row);
+      final invoice = Invoice.fromRow(row, clock: (at) => at);
       expect(invoice.settledByInvoiceId, isNull);
       expect(invoice.settles, isEmpty);
     });

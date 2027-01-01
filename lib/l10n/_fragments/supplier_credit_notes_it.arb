@@ -31,5 +31,21 @@
   "supplierCreditNoteStateApplied": "Applicata",
   "supplierCreditNoteStateWaiting": "Non ancora applicata",
   "supplierCreditNoteStateWithdrawn": "Ritirata",
-  "supplierCreditNoteOpenDraft": "Apri la bozza della nota di credito"
+  "supplierCreditNoteOpenDraft": "Apri la bozza della nota di credito",
+  "supplierCreditNoteFor": "Per che cosa è la nota di credito?",
+  "supplierCreditNoteForGoods": "Merce restituita",
+  "supplierCreditNoteForPrice": "Il prezzo",
+  "supplierCreditNotePriceAmount": "Importo senza IVA",
+  "supplierCreditNotePriceHint": "Nessuna merce viene restituita",
+  "supplierCreditNoteStockLess": "La merce in magazzino vale {amount} in meno.",
+  "supplierCreditNoteSoldLess": "La merce venduta o usata nel frattempo è costata {amount} in meno.",
+  "supplierCreditNoteStockAtOrder": "Il valore del magazzino non cambia: la merce è contata al prezzo dell'ordine.",
+  "supplierCreditNoteStockSame": "Il valore del magazzino non cambia.",
+  "supplierCreditNoteTakeBack": "Annulla la nota di credito",
+  "supplierCreditNoteTakeBackNote": "La fattura, il magazzino e la contabilità tornano com'erano prima della nota di credito.",
+  "supplierCreditNoteTakeBackReason": "Perché viene annullata?",
+  "supplierCreditNoteTakeBackRefused": "La nota di credito non è stata annullata. Nulla è stato modificato.",
+  "supplierCreditNoteTakenBack": "Nota di credito annullata",
+  "refusalSupplierCreditNoteUsed": "Una parte di questa nota di credito ha già pagato un'altra fattura, o il fornitore l'ha rimborsata. Annulli prima questa operazione. Nulla è stato modificato.",
+  "refusalSupplierCreditNoteClosedPeriod": "Questa nota di credito ha la data di un periodo contabile chiuso, quindi resta. Solo il proprietario può riaprire il periodo."
 }

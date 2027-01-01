@@ -47,7 +47,7 @@ final class EntryIntentsProvider
   }
 }
 
-String _$entryIntentsHash() => r'876dfb20eb2d24c1ff8c07a6333fe49c79bace0a';
+String _$entryIntentsHash() => r'f66f5d1eeb23a03b7c8770069c46754d3d960b00';
 
 /// The current continuation, or null. Kept alive: the router reads it on
 /// every redirect and the value must not vanish between two.

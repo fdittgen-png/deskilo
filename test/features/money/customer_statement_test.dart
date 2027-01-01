@@ -17,7 +17,7 @@ void main() {
       'still_due_cents': 17760,
       'state': 'partly_paid',
       'credited': true,
-    }, context: 'statement line'));
+    }, context: 'statement line'), clock: (at) => at);
     expect((line.stillDueCents, line.credited), (17760, true));
   });
 
@@ -62,7 +62,7 @@ void main() {
           ],
         },
       ],
-    });
+    }, clock: (at) => at);
     final eur = s.currencies.single;
     expect(s.asOf, DateTime(2026, 10));
     expect(eur.balanceCents, 6500);

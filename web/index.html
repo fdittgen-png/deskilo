@@ -45,7 +45,13 @@
       text-align: center; }
     #boot-status-spinner { width: 32px; height: 32px; border-radius: 50%; border: 3px solid #f3d3c4;
       border-top-color: #C2410C; animation: boot-spin 0.9s linear infinite; }
+    #boot-status p { margin: 0; }
+    #boot-status-bar { width: min(280px, 100%); height: 8px; accent-color: #C2410C; }
+    #boot-status [hidden] { display: none; }
     #boot-status[data-state="failed"] #boot-status-spinner { display: none; }
+    /* The app is there: nothing to see any more, but a click on its way to "Try again" still ends here. */
+    #boot-status[data-state="gone"] { background: transparent; }
+    #boot-status[data-state="gone"] > * { visibility: hidden; }
     #boot-status-retry { font: inherit; padding: 10px 20px; min-height: 48px; border: 0; border-radius: 24px;
       background: #C2410C; color: #ffffff; cursor: pointer; }
     #boot-status-retry:focus-visible { outline: 3px solid #1f1f1f; outline-offset: 2px; }
@@ -61,17 +67,12 @@
   <div id="boot-status">
     <div id="boot-status-spinner" aria-hidden="true"></div>
     <p id="boot-status-text" role="status" aria-live="polite">Opening DesKilo…</p>
+    <progress id="boot-status-bar" max="100" aria-labelledby="boot-status-text" hidden></progress>
+    <p id="boot-status-progress" aria-hidden="true" hidden></p>
     <button id="boot-status-retry" type="button" hidden>Try again</button>
   </div>
   <script src="boot_status.js"></script>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <!-- Made from web/flutter_bootstrap.js: Flutter's loader, started when what it needs has arrived. -->
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

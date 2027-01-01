@@ -132,10 +132,9 @@ extension ArchiveAccountingExports on AccountingExportRun {
     final events = buildAuditEvents(
       invoices: yearInvoices,
       matches: matches,
+      timezone: workspace.timezone,
       ledger: ledger,
-      exports: exports,
-      decidedAlone: alone,
-      memberNames: memberNames,
+      acts: (exports: exports, decidedAlone: alone, memberNames: memberNames),
     );
     files.addAll(
       await readableHandover(vouchers: vouchers, auditEvents: events),
@@ -201,10 +200,9 @@ extension ArchiveAccountingExports on AccountingExportRun {
             buildAuditEvents(
               invoices: exported,
               matches: matches,
+              timezone: workspace.timezone,
               ledger: ledger,
-              exports: exports,
-              decidedAlone: alone,
-              memberNames: memberNames,
+              acts: (exports: exports, decidedAlone: alone, memberNames: memberNames),
             ),
           ),
           named('audit trail'),

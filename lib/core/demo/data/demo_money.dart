@@ -26,6 +26,7 @@ import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import '../seed/demo_studio_activities.dart' show demoStudioYogaCategory, demoStudioYogaCategoryId;
 import '../seed/demo_studio_course.dart' show demoStudioCoursePriceMinor, demoStudioCourseServiceId;
+import 'demo_answered_requests.dart';
 import 'demo_bank_domain.dart' show BankEntryToPost;
 import 'demo_feature_gate.dart';
 import 'event_repository.dart';
@@ -419,6 +420,10 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
 
   /// The requests that wait for a second person: workspace and request id, and the event that decides.
   final pendingReceipts = <String, String>{};
+
+  /// What each payout was asked with, by its workspace and request id: the
+  /// same id with other content is refused.
+  final refundRequests = DemoAnsweredRequests();
 
   /// When true, matches land PENDING (a validation policy exists).
   bool matchPolicyConfigured = false;

@@ -457,6 +457,7 @@ Future<Map<String, String>> _bundle({required bool local}) async {
         events: buildAuditEvents(
           invoices: b.invoices,
           matches: b.matches,
+          timezone: 'Europe/Paris',
           ledger: b.ledger,
         ),
         generatedAt: _generatedAt,
@@ -595,6 +596,7 @@ final Map<String, Future<String> Function()> _files = {
       events: buildAuditEvents(
         invoices: b.invoices,
         matches: b.matches,
+        timezone: 'Europe/Paris',
         ledger: b.ledger,
       ),
       generatedAt: _generatedAt,

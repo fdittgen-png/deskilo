@@ -119,7 +119,7 @@ void main() {
           'vat_cents': 0,
         },
       ],
-    });
+    }, clock: (at) => at);
     final data = invoiceReportData(
       const ReportStrings(),
       invoice,

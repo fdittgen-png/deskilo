@@ -186,7 +186,12 @@ class FakePurchaseRepository extends DemoPurchaseBook
     var d = _reads.detail(workspaceId, purchaseId);
     // who reads only their own documents is told of no other one
     if (ownOnlyFor?.call() == null) d = demoWithNoteLinks(this, d, rule: await creditNoteRuleOf(workspaceId, d));
-    return demoWithObligations(d, [for (final o in d.obligations) await obligationFor(workspaceId, o)]);
+    final applied = d.summary.isCreditNote && d.summary.state == PurchaseState.approved;
+    return demoWithObligations(
+      d,
+      [for (final o in d.obligations) await obligationFor(workspaceId, o)],
+      creditedGoods: applied ? await creditedGoodsOf?.call(purchaseId) : null,
+    );
   }
 
   @override
@@ -324,6 +329,28 @@ class FakePurchaseRepository extends DemoPurchaseBook
     );
   }
 
+  /// Takes the applied note [purchaseId] back; refused in the order of `take_back_supplier_credit_note_v1`.
+  @override
+  Future<PurchaseState> takeBackCreditNote(
+    String workspaceId,
+    String purchaseId,
+    int revision, {
+    required String reason,
+    required String requestId,
+  }) async {
+    requireDemoDecisionAccess(workspaceId);
+    if (reason.trim().isEmpty) throw demoFieldRefused('reason', 'missing', 'state why the credit note is taken back');
+    if (requests[requestId] == purchaseId) return PurchaseState.cancelled;
+    final note = _credits.appliedNote(purchaseId, revision);
+    return decideOwn(
+      workspaceId,
+      creditStep(note),
+      message: 'another person must take back a credit note you captured',
+      record: () => recordOf(note, SoleDecisionKind.creditTakenBack),
+      act: () => _credits.takeBack(note, reason.trim(), requestId),
+    );
+  }
+
   /// Uses what a supplier owes, by the rule on who pays a bill they approved; recorded when it was decided alone.
   @override
   Future<PurchaseObligation> useSupplierCredit(String workspaceId, SupplierCreditCommand command) async {
@@ -417,13 +444,17 @@ class FakePurchaseRepository extends DemoPurchaseBook
     store(0, demoHeld(o, expectedCents));
   }
 
-  /// #4964 -- the bills [billOrders] files under [orderId], as the comparison with that order reads them.
+  /// #4964 -- the bills [billOrders] files under [orderId], as the comparison with that order reads them, each with what the
+  /// notes applied to it took off its prices.
   List<MatchBill> orderBills(Map<String, String> billOrders, String orderId) => [
     for (final d in held)
-      if (billOrders[d.summary.id] == orderId) _matchBill(d),
+      if (billOrders[d.summary.id] == orderId)
+        _matchBill(d, priceCredits: [
+          for (final n in demoNotesOf(this, d.summary.id)) ...n.lines.where((l) => l.priceOnly),
+        ]),
   ];
 
-  static MatchBill _matchBill(PurchaseDetail d) => MatchBill(
+  static MatchBill _matchBill(PurchaseDetail d, {List<PurchaseLine> priceCredits = const []}) => MatchBill(
     id: d.summary.id,
     reference: d.summary.reference,
     approved: d.summary.state == PurchaseState.approved,
@@ -433,17 +464,17 @@ class FakePurchaseRepository extends DemoPurchaseBook
     stateWire: d.summary.stateWire.isEmpty ? d.summary.state.name : d.summary.stateWire,
     grossCents: d.summary.grossCents,
     currency: d.summary.currency,
-    lines: [
-      for (final l in d.lines)
-        MatchBillLine(
-          serviceId: l.serviceId,
-          description: l.description,
-          quantity: orderQuantityOf(l.quantity),
-          unit: l.unit,
-          netCents: lineNetCents(netCents: l.netCents, grossCents: l.grossCents, taxCents: l.taxCents),
-          advance: l.purpose == PurchasePurpose.prepayment || l.purpose == PurchasePurpose.deposit,
-        ),
-    ],
+    lines: [for (final l in d.lines) _matchLine(l)],
+    priceCredits: [for (final l in priceCredits) _matchLine(l)],
+  );
+
+  static MatchBillLine _matchLine(PurchaseLine l) => MatchBillLine(
+    serviceId: l.serviceId,
+    description: l.description,
+    quantity: orderQuantityOf(l.quantity),
+    unit: l.unit,
+    netCents: lineNetCents(netCents: l.netCents, grossCents: l.grossCents, taxCents: l.taxCents),
+    advance: l.purpose == PurchasePurpose.prepayment || l.purpose == PurchasePurpose.deposit,
   );
 
   /// The draft's category alone, as `set_purchase_category_v1` changes it: refused with DKX01 for a category the

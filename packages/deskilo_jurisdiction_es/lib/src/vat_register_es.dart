@@ -71,18 +71,23 @@ List<RegisterDocument> registerDocuments(
   required DateTime to,
 }) => [
   for (final i in invoices)
-    if (!i.voided && !i.periodDay.isBefore(from) && i.periodDay.isBefore(to)) i,
+    if (!i.voided && i.standsIn(from, to)) i,
 ].._sortByDay();
 
 extension on List<RegisterDocument> {
   /// Sorts by the day of issue. The receipts of one day keep the order they came in, which is that of their numbers; a sort by
-  /// the day alone may mix them.
+  /// the day alone may mix them. They have a day and no hour: they stand before the invoices of that day, which follow each
+  /// other as they were issued.
   void _sortByDay() {
     if (every((d) => d.receipts == null)) return sort((a, b) => a.issuedAt.compareTo(b.issuedAt));
     final place = {for (final (i, d) in indexed) d: i};
     sort((a, b) {
-      final byDay = a.issuedAt.compareTo(b.issuedAt);
-      return byDay != 0 ? byDay : place[a]!.compareTo(place[b]!);
+      final byDay = a.issuedOn.compareTo(b.issuedOn);
+      if (byDay != 0) return byDay;
+      final aTill = a.receipts != null, bTill = b.receipts != null;
+      if (aTill != bTill) return aTill ? -1 : 1;
+      final byMoment = aTill ? 0 : a.issuedAt.compareTo(b.issuedAt);
+      return byMoment != 0 ? byMoment : place[a]!.compareTo(place[b]!);
     });
   }
 }

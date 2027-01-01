@@ -19,33 +19,29 @@ declare
   v_unresolved int; v_ambiguous int; v_cost_unresolved int;
   v_quality text[] := '{}'; v_reasons text[] := '{}';
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not public.kpi_readable(p_workspace_id, 'items.unit_prices')
-     or not public.kpi_readable(p_workspace_id, 'items.product_margin') then
-    raise exception 'not allowed to read the item figures of this workspace'
-      using errcode = '42501';
+  if auth.uid() is null or not public.kpi_readable(p_workspace_id, 'items.unit_prices')
+     or not public.kpi_readable(p_workspace_id, 'items.product_margin') or public.mcp_is_delegated() then
+    raise exception 'not allowed to read the item figures of this workspace' using errcode = 'DKN01';
   end if;
   if not public.feature_effective(p_workspace_id, 'purchaseAnalytics') then
-    raise exception 'the purchase figures are not enabled for this workspace'
-      using errcode = '42501';
+    raise exception 'the purchase figures are not enabled for this workspace' using errcode = 'DKN01';
   end if;
   if p_from is null or p_to is null
      or p_from !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' or p_to !~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
      or p_from > p_to
-     or to_date(p_to, 'YYYY-MM') > to_date(p_from, 'YYYY-MM') + interval '23 months' then
-    raise exception 'the KPI months must be YYYY-MM, from <= to, at most 24 months'
-      using errcode = '22023';
+     or to_date(p_to, 'YYYY-MM') > to_date(p_from, 'YYYY-MM') + make_interval(months => 23) then
+    raise exception 'the KPI months must be YYYY-MM, from <= to, at most 24 months' using errcode = 'DKN02';
   end if;
 
   select w.currency_code, coalesce(nullif(w.timezone, ''), 'UTC') into v_currency, v_tz
     from public.workspaces w where w.id = p_workspace_id;
   if v_currency is null or btrim(v_currency) = '' then
-    raise exception 'the workspace has no currency' using errcode = '22023';
+    raise exception 'the workspace has no currency' using errcode = 'DKN02';
   end if;
   v_currency := upper(v_currency);
   v_now_month := to_char(public.business_now(p_workspace_id) at time zone v_tz, 'YYYY-MM');
   v_start := to_date(p_from, 'YYYY-MM');
-  v_cut := (to_date(p_to, 'YYYY-MM') + interval '1 month')::date - 1;
+  v_cut := (to_date(p_to, 'YYYY-MM') + make_interval(months => 1))::date - 1;
   v_method := coalesce(public.setting_value(p_workspace_id, 'purchase.item_cost_method') #>> '{}', 'average');
   if v_method not in ('average', 'last') then v_method := 'average'; end if;
 
@@ -70,7 +66,9 @@ begin
            case when l.service_id is not null then nullif(btrim(l.unit), '') end as bought_in,
            case when l.net_cents is null then l.gross_cents
                 when l.nonrecoverable_tax_cents is null then l.net_cents + l.tax_cents
-                else l.net_cents + l.nonrecoverable_tax_cents end::bigint as cost
+                else l.net_cents + l.nonrecoverable_tax_cents end::bigint
+             -- a price that was credited is not what the item cost
+             - case when d.kind = 'bill' and l.service_id is not null then public.purchase_line_price_credit(l.id, v_cut, v_tz) else 0 end as cost
       from public.purchase_lines l
       join public.purchase_documents d on d.id = l.purchase_id and d.workspace_id = l.workspace_id
      where l.workspace_id = p_workspace_id and d.state = 'approved'

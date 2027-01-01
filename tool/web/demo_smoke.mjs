@@ -101,8 +101,10 @@ export const lineOf = (build, {space, business, persona, to}, width, seconds, re
   [reason ? 'FAULT' : 'ok', build, `${space} (${business})`, persona, to, width, seconds.toFixed(1) + ' s', ...(reason ? [reason] : [])].join(' | ');
 
 /// Whether a failed [request] of the page [site] is a fault: only one of the
-/// app's own address, and not one the page itself took back.
-export const isOwnFault = (site, url, error) => new URL(url).origin === new URL(site).origin && error !== 'net::ERR_ABORTED';
+/// app's own address, and not one the page itself took back or that only asked
+/// the browser whether it kept a file (web/boot_status.js), which goes to no host.
+export const isOwnFault = (site, url, error) =>
+  new URL(url).origin === new URL(site).origin && !['net::ERR_ABORTED', 'net::ERR_CACHE_MISS'].includes(error);
 
 /// What a static host answers for [path] (relative to the site) when [has]
 /// says which files the build in [folder] has: the file to send, or with

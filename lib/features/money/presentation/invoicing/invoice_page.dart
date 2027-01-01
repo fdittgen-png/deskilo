@@ -236,7 +236,7 @@ class InvoicePage extends ConsumerWidget {
                     receivable: r,
                     today: today,
                     heldReason: heldReason,
-                    cancelledOn: lifecycle == InvoiceLifecycle.erroneous
+                    cancelledAt: lifecycle == InvoiceLifecycle.erroneous
                         ? invoice.voidedAt
                         : null,
                     replacedBy: replacement?.number,

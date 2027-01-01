@@ -20,6 +20,7 @@ import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
 import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
+import 'package:deskilo/features/money/domain/expense_schedule_draft.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter/gestures.dart';
@@ -192,11 +193,14 @@ void main() {
     final before = await journey.fixture.money.expenses.fetchExpenseSchedules('ws-1');
 
     await journey.fixture.money.expenses.createExpenseSchedule(
-      workspaceId: 'ws-1',
-      title: 'Coffee',
-      amountCents: 4500,
-      startsOn: journey.fixture.seededAt,
-      unit: ScheduleUnit.month,
+      'ws-1',
+      ExpenseScheduleDraft(
+        title: 'Coffee',
+        amountCents: 4500,
+        startsOn: journey.fixture.seededAt,
+        unit: ScheduleUnit.month,
+      ),
+      requestId: 'coffee',
     );
 
     final after = await journey.fixture.money.expenses.fetchExpenseSchedules('ws-1');

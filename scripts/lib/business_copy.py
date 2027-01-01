@@ -8,6 +8,7 @@ says about a failure is never repeated: it names the server and may name values.
 import base64
 import contextlib
 import hashlib
+import itertools
 import json
 import os
 from pathlib import Path
@@ -188,29 +189,30 @@ def parts_of(rule, columns):
 class Database:
     """One database, reached by the address of the environment or by a command that runs psql beside it."""
 
-    def __init__(self, command=None):
-        self.env = {k: v for k, v in os.environ.items() if k not in (ADDRESS, 'BUSINESS_MOVE_SERVICE_KEY', 'PGHOSTADDR', 'PGSERVICE', 'PGOPTIONS')}
+    def __init__(self, command=None, variable=ADDRESS):
+        self.variable = variable
+        self.env = {k: v for k, v in os.environ.items() if k not in (variable, 'BUSINESS_MOVE_SERVICE_KEY', 'PGHOSTADDR', 'PGSERVICE', 'PGOPTIONS')}
         if command:
             if '://' in command or re.search(r'(password|host|hostaddr)\s*=', command, re.I):
-                raise CannotLook(f'--psql is for a command, not for an address; the address goes into {ADDRESS}')
+                raise CannotLook(f'--psql is for a command, not for an address; the address goes into {variable}')
             self.psql = shlex.split(command)
             return
         self.psql = ['psql']
-        self._address(os.environ.get(ADDRESS, ''))
+        self._address(os.environ.get(variable, ''))
 
     def _address(self, address):
         """Hands the parts of the address to psql. An address that is wrong is not repeated."""
         if not address:
-            raise CannotLook(f'no database: its address is read from {ADDRESS}')
+            raise CannotLook(f'no database: its address is read from {self.variable}')
         try:
             parts = urlsplit(address)
             known = {'PGHOST': parts.hostname, 'PGPORT': str(parts.port or 5432), 'PGUSER': parts.username, 'PGPASSWORD': parts.password,
                      'PGDATABASE': parts.path.lstrip('/')}
             more = dict(parse_qsl(parts.query))
         except ValueError:
-            raise CannotLook(f'{ADDRESS} is not an address of a database') from None
+            raise CannotLook(f'{self.variable} is not an address of a database') from None
         if parts.scheme not in ('postgres', 'postgresql') or not parts.hostname or set(more) - {'sslmode', 'sslrootcert', 'connect_timeout'}:
-            raise CannotLook(f'{ADDRESS} is not an address of a database, or it has a setting this script does not know')
+            raise CannotLook(f'{self.variable} is not an address of a database, or it has a setting this script does not know')
         self.env.update({k: unquote(v) for k, v in known.items() if v})
         self.env.update({'PG' + k.upper(): v for k, v in more.items()})
 
@@ -297,17 +299,24 @@ class Talk:
         self.child, self.ended, self.asked = child, ended, 0
 
     def _send(self, parts):
-        """Writes [parts] one after the other. A session that is gone is noticed by the one who waits for the answer."""
-        with contextlib.suppress(OSError):
+        """Writes [parts], text or bytes, one after the other. When no more can come, because the session is gone or a part cannot be
+        read, the session is ended: psql would wait for the rest, and with it the one who waits for the answer."""
+        try:
             for part in parts:
-                self.child.stdin.write(part.encode())
+                self.child.stdin.write(part if isinstance(part, bytes) else part.encode())
             self.child.stdin.flush()
+        except (OSError, ValueError):
+            self.child.kill()
 
     def lines(self, *parts):
         """Sends SQL and gives its answer line by line, as bytes. The answer has to be read to its end."""
+        return self.stream(parts)
+
+    def stream(self, parts):
+        """The same for [parts] that come one by one and need not fit into memory together."""
         self.asked += 1
         mark = f'\\@done {self.asked}'
-        writer = threading.Thread(target=self._send, args=([*parts, f"\n\\echo '\\{mark}'\n"],), daemon=True)
+        writer = threading.Thread(target=self._send, args=(itertools.chain(parts, [f"\n\\echo '\\{mark}'\n"]),), daemon=True)
         writer.start()
         while (line := self.child.stdout.readline()) != f'{mark}\n'.encode():
             if not line:
@@ -373,6 +382,23 @@ def new_folder(path):
         if target.exists():
             print(f'::warning::{target} could not be removed: delete it by hand, it holds personal data')
         raise
+
+
+def exit_of(name, work):
+    """Does the [work] of the script [name] and turns its end into the exit: 0 or what it returns, 1 for a no, 2 when it could not look."""
+    try:
+        return work() or 0
+    except Refused as e:
+        for line in e.args:
+            print(f'::error::{name}: {plain(line)}')
+        return 1
+    except CannotLook as e:
+        print(f'::error::{name}: could not do it: {plain(e)}')
+    except Interrupted:
+        print(f'::error::{name}: stopped')
+    except Exception as e:  # the text of an unknown error may hold a value of the business
+        print(f'::error::{name}: could not do it: {type(e).__name__}')
+    return 2
 
 
 def fingerprint(value):

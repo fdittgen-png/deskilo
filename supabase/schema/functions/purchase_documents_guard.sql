@@ -15,7 +15,12 @@ begin
     if o is distinct from n
        and not (old.state = 'approved' and old.original_date is null
                 and coalesce(current_setting('deskilo.purchase_tax', true), '') = old.id::text
-                and o - 'original_date' = n - 'original_date') then
+                and o - 'original_date' = n - 'original_date')
+       -- an applied credit note is taken back by its command alone, which says who and why
+       and not (old.state = 'approved' and new.state = 'cancelled' and old.kind = 'credit_note'
+                and coalesce(current_setting('deskilo.purchase_take_back', true), '') = old.id::text
+                and o - array['state', 'decided_by_member_id', 'decided_at', 'decision_reason']
+                  = n - array['state', 'decided_by_member_id', 'decided_at', 'decision_reason']) then
       raise exception 'a decided purchase is frozen, correct it with a linked reversal'
         using errcode = 'DKD01', detail = jsonb_build_object('state', old.state)::text;
     end if;
