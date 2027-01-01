@@ -17,13 +17,14 @@ import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../data/demo_money.dart';
 import '../data/demo_session_clients.dart' show demoDeskCustomers;
 import '../data/demo_sessions.dart' show DemoSessionBooking, demoSessionRefusal;
-import '../demo_clock.dart' show demoAt, demoDateOf;
+import '../demo_clock.dart' show demoAt, demoClockAt, demoDateOf;
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import '../demo_space_rentals.dart' show demoStudioRates;
 import 'demo_appointment_deposits.dart';
 import 'demo_class_bookings.dart';
 import 'demo_course_features.dart';
+import 'demo_practice_sessions_seed.dart';
 import 'demo_session_facts.dart';
 import 'demo_space_seed.dart' show DemoSpace;
 import 'demo_studio_activities.dart';
@@ -54,12 +55,13 @@ const demoSessionRooms = <String, List<SessionRoom>>{
     SessionRoom(id: demoTreatmentRoomId, name: 'Treatment room', kind: 'Treatment'),
     demoStudioLanguageRoom,
   ],
+  demoPracticeSpaceId: demoPracticeRooms,
 };
 
-/// The practitioners of the reference business.
-const demoSessionPractitioners = <String, List<SessionPractitioner>>{
+/// The practitioners of the Demo's businesses that give classes and appointments.
+final demoSessionPractitioners = <String, List<SessionPractitioner>>{
   'ws-1': [
-    SessionPractitioner(
+    const SessionPractitioner(
       id: 'demo-practitioner-ines',
       displayName: 'Inès Morel',
       publicLines: 'Yoga et respiration, depuis dix ans.',
@@ -75,7 +77,7 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
         (weekday: DateTime.saturday, startMinute: 9 * 60, endMinute: 14 * 60),
       ],
     ),
-    SessionPractitioner(
+    const SessionPractitioner(
       id: 'demo-practitioner-tom',
       displayName: 'Tom Vidal',
       serviceIds: {demoPilatesId, demoBarreId, demoStretchingId},
@@ -89,7 +91,7 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
       ],
     ),
     // #3637 -- Léa gives the massage as an appointment, Monday to Saturday from 10:00 to 17:00, and is named on the picker
-    SessionPractitioner(
+    const SessionPractitioner(
       id: 'demo-practitioner-lea',
       displayName: 'Léa Garnier',
       publicConsent: true,
@@ -107,7 +109,7 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
   // Dalia gives both classes: in the evening on Monday, Wednesday and Friday, at noon on Tuesday and Thursday, and on
   // Saturday morning (where the moved Friday class goes); #5348 -- and private lessons on Wednesday mornings
   demoStudioSpaceId: [
-    SessionPractitioner(
+    const SessionPractitioner(
       id: 'demo-studio-dalia',
       displayName: 'Dalia Okafor',
       linkedToMember: true,
@@ -129,7 +131,7 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
     ),
     // #4352 -- Emil teaches the mat class on Thursday evenings as an independent contractor; #5348 -- and gives
     // massages and private lessons on Wednesday mornings
-    SessionPractitioner(
+    const SessionPractitioner(
       id: 'demo-studio-emil',
       displayName: 'Emil Brandt',
       // a member too, so that he reserves the Treatment room himself; his contract still names his own studio
@@ -145,6 +147,7 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
     demoStudioOrganiser,
     demoStudioTutor,
   ],
+  demoPracticeSpaceId: demoPracticeAdvisers,
 };
 
 /// #4352 -- Studio Brighton's engagements: Dalia an employee for the classes since January and an independent
@@ -236,7 +239,7 @@ Map<String, List<HeldSession>> demoEngagementSessions(DateTime today) {
           practitionerName: practitioners[id == 'brighton-emil-lesson' ? 'demo-studio-dalia' : practitionerId]!,
           serviceId: serviceId,
           serviceName: names[serviceId]!,
-          startsAt: demoAt(wednesday.year, wednesday.month, wednesday.day, hour),
+          startsAt: _atBrighton(wednesday, hour),
         ),
     ],
   };
@@ -284,6 +287,7 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today, {DateTime
       demoStudioCourseEntry(today),
       demoStudioFrenchEntry(today),
     ],
+    demoPracticeSpaceId: [demoPracticeQuestionsEntry(today)],
   };
 }
 
@@ -390,6 +394,7 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
     ),
     ...demoStudioActivityPasses,
   ],
+  demoPracticeSpaceId: const [demoPracticePass],
 };
 
 /// #3635 -- the rosters of the reference business on [now]'s day: a class under way whose roster holds each state once
@@ -674,7 +679,7 @@ typedef _Held = ({String sessionId, String practitionerId, String? room, DateTim
 /// who gives it (by name, then id) less what their appointments occupy, buffers included, on the service's step, with a
 /// room of its kind free, inside the booking window; one per start for anyone. Booking one makes a session of one and
 /// the booking in it, held while a deposit is paid; a time no longer free is refused with the next free times. #5348 --
-/// the desk hands one to another practitioner at the same time, as 1252 does; Studio Brighton starts with three of them.
+/// the desk hands one to another practitioner at the same time, as 1252 does. A business starts with those [bookBefore] took.
 class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
   DemoAppointments(this._money, this._book);
 
@@ -706,29 +711,20 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
     return {for (final h in _held) if (h.practitionerId == practitionerId) h.memberId};
   }
 
-  /// Studio Brighton's appointments, booked once, the first time its services are read.
-  Future<void>? _brighton;
-
   Future<List<DemoAppt>> _services(String ws) async {
     await deposits.follow();
-    final all = await demoAppointmentServices(_money, ws);
-    if (ws == demoStudioSpaceId) await (_brighton ??= _seedBrighton(all));
-    return all;
+    return demoAppointmentServices(_money, ws);
   }
 
-  /// #5348 -- Studio Brighton's next Wednesday ([demoBrightonAppointmentsBooked]), all for Ellie Hughes: the desk is
-  /// refused handing Emil's massage to Dalia (she does not give it), and hands her his lesson at 10:00, between her two.
-  Future<void> _seedBrighton(List<DemoAppt> services) async {
-    final today = demoDateOf(_money.clock());
-    final wednesday = DateTime(today.year, today.month, today.day + 1 + (DateTime.wednesday - today.weekday - 1) % 7);
-    for (final (id, serviceId, practitionerId, hour) in demoBrightonAppointmentsBooked) {
-      final s = services.where((x) => x.id == serviceId).firstOrNull;
-      if (s == null) continue;
-      await _place(demoStudioSpaceId, id, s, (
-        practitionerId: practitionerId,
-        startsAt: demoAt(wednesday.year, wednesday.month, wednesday.day, hour),
-        memberId: demoBrightonCustomerId,
-      ));
+  /// Books the [appointments] people have in the business [ws] when the Demo starts: before anybody looks, so that the
+  /// first page finds them. Each has to be free then; one whose time is over is left out.
+  Future<void> bookBefore(String ws, Iterable<DemoAppointmentBooked> appointments) async {
+    final services = await _services(ws);
+    for (final a in appointments) {
+      final s = services.where((x) => x.id == a.serviceId).firstOrNull;
+      final startsAt = demoClockAt(a.day, a.minute, zone: _book.zone);
+      if (s == null || startsAt.isBefore(_money.clock())) continue;
+      await _place(ws, a.id, s, (practitionerId: a.practitionerId, startsAt: startsAt, memberId: a.memberId));
     }
   }
 
@@ -760,7 +756,7 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
         [for (final h in p.hours) if (h.weekday == day.weekday) (span: h, under: null)];
     for (final (span: h, :under) in worked) {
       for (var m = h.startMinute; m + s.minutes <= h.endMinute; m += s.step) {
-        final start = demoAt(day.year, day.month, day.day, m ~/ 60, m % 60);
+        final start = demoClockAt(day, m, zone: _book.zone);
         if (!start.isBefore(now) && !start.isAfter(latest)) yield (at: start, under: under);
       }
     }
@@ -1035,8 +1031,9 @@ RoomHireRules demoHireRules(String currency, String zone) => (
   return (first: first, second: DateTime(first.year, first.month, first.day + DateTime.daysPerWeek));
 }
 
-DateTime _hiredAt(DateTime day, int hour) =>
-    tz.TZDateTime(workspaceLocationOf(demoStudioZone), day.year, day.month, day.day, hour).toUtc();
+/// The moment the clocks of Studio Brighton show [hour] on [day].
+DateTime _atBrighton(DateTime day, int hour) =>
+    demoClockAt(day, hour * 60, zone: workspaceLocationOf(demoStudioZone));
 
 /// The rooms Emil hired last month, seen on the day of [now].
 List<KeptRoomReservation> demoStudioHiredRooms(DateTime now) {
@@ -1048,8 +1045,8 @@ List<KeptRoomReservation> demoStudioHiredRooms(DateTime now) {
       reservationId: id,
       state: RoomReservationState.reserved,
       purpose: RoomPurpose.ownWork,
-      startsAt: _hiredAt(day, from),
-      endsAt: _hiredAt(day, until),
+      startsAt: _atBrighton(day, from),
+      endsAt: _atBrighton(day, until),
       practitionerId: _emilsId,
       practitioner: 'Emil Brandt',
       madeBy: RoomActor(name: byStudio ? 'Ada' : 'Emil Brandt', business: byStudio),
@@ -1087,9 +1084,9 @@ RoomHireStore demoStudioHire(DateTime now) {
     customers: {_emilsId: demoStudioEmilMemberId, demoStudioTutorId: demoStudioTutorMemberId},
   )
     ..prices.addAll({
-      _treatmentHired: [hourly(3, demoTreatmentRoomId, _hiredAt(days.first, 9))],
-      _studioHired: [hourly(2, demoStudioARoomId, _hiredAt(days.second, 10), byStudio: true)],
-      'demo-room-reservation-emil': [hourly(3, demoTreatmentRoomId, _hiredAt(saturday, 9))],
+      _treatmentHired: [hourly(3, demoTreatmentRoomId, _atBrighton(days.first, 9))],
+      _studioHired: [hourly(2, demoStudioARoomId, _atBrighton(days.second, 10), byStudio: true)],
+      'demo-room-reservation-emil': [hourly(3, demoTreatmentRoomId, _atBrighton(saturday, 9))],
     });
   for (final id in const [_treatmentHired, _studioHired]) {
     store.charges[id] = RoomHireCharge(

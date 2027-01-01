@@ -179,7 +179,7 @@
   "demoExampleCoworking": "Reservar un escritorio para mañana",
   "demoExampleCoworkingWho": "Como miembro de un espacio de coworking",
   "demoExampleShop": "Encontrar y contar el stock",
-  "demoExampleShopWho": "Como miembro de una tienda de comestibles",
+  "demoExampleShopWho": "Como propietario de una tienda de comestibles",
   "demoExampleStudio": "Planificar las clases de la semana",
   "demoExampleStudioWho": "Como propietario de un estudio",
   "demoExamplePilates": "Ver lo que ingresa y cuesta una sala alquilada",
@@ -187,9 +187,10 @@
   "demoExamplePractice": "Ver las citas del día",
   "demoExamplePracticeWho": "Como propietario de una consulta",
   "demoExampleConsultancy": "Seguir el trabajo de una consultoría",
-  "demoExampleConsultancyWho": "Como miembro de una consultoría",
+  "demoExampleConsultancyWho": "Como propietario de una consultoría",
   "demoExamplePersonal": "Sus propias reservas y facturas, en cada espacio",
   "demoExamplePersonalWho": "Como miembro de varios negocios",
+  "demoExamplesByTask": "Más ejemplos, por tarea",
   "demoSessionResetAsk": "¿Devolver la demo a su inicio? Lo que hizo aquí se perderá.",
   "demoEntryPreparing": "Abriendo la demo…"
 }

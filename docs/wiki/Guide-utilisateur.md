@@ -221,7 +221,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**.
 2. Lisez la note, puis touchez **Commencer**.
-3. Touchez **Voir en tant que** dans la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un administrateur**, **Un membre** ou **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Les quatre se déplient dans la bande, l’actuel marqué.
+3. Touchez **Voir en tant que** dans la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un administrateur**, **Un membre** ou **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Les quatre se déplient dans la bande, chaque personne avec son nom, l’actuel marqué.
 4. Touchez **Réinitialiser la démo** et confirmez pour tout remettre comme au départ : ce que vous y avez fait est perdu.
 5. Touchez **Quitter la démo** quand vous avez terminé.
 
@@ -231,6 +231,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 - La bande porte la mention **Démo** et reste au-dessus de chaque écran : vous ne pouvez donc pas la confondre avec un espace réel.
 - Voir le même écran en tant que propriétaire, administrateur et membre est le moyen le plus rapide de comprendre ce que chaque rôle peut faire.
+- Une même personne n’a pas partout le même rôle : le membre dont vous prenez la place dans Atelier du Marché est propriétaire de l’épicerie. La bande dit ce qu’elle est dans l’entreprise que vous regardez, et nomme Atelier du Marché quand elle n’en fait pas partie.
 - La démo reste sur cet appareil. La quitter ne crée pas de compte.
 - **Découvrir** dans Moi liste l'espace de démonstration, ses deux voisins inventés Le Quai Numérique et La Fabrique des Halles, et les autres lieux de la démo. Lisez une page et ses **Formules et tarifs**, demandez à rejoindre ou **Envoyer un message** aux hôtes : c'est la démo qui répond, et personne de réel ne reçoit quoi que ce soit. En propriétaire ou en administrateur, **Messages** contient une demande de visite d'une inconnue, à laquelle répondre.
 

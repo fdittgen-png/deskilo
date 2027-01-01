@@ -222,7 +222,7 @@ class DemoQuoteDeposits implements QuoteDepositPort {
       throw QuoteDepositRefusal(QuoteDepositRefusalKind.amount, belowCents: below);
     }
     final deposits = _commands.deposits;
-    final language = deposits.languageOf(workspaceId);
+    final language = deposits.languageOf(workspaceId, q.subjectId);
     final label = depositLineLabel(
       quoteDepositSubject(q.reference ?? '', percent: switch (ask) {
         DepositShare(:final percent) => percent,

@@ -55,7 +55,7 @@ class DemoSetupCard extends ConsumerWidget {
           Text(
             l10n.demoSetupCardWhere(
               space.name,
-              DemoControls.personaLabel(l10n, env.persona),
+              DemoControls.personaLabel(l10n, env.viewpointOf(env.persona, space.id)),
             ),
           ),
           const SizedBox(height: AppSpacing.sm),

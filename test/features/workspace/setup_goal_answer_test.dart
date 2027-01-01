@@ -85,6 +85,7 @@ void main() {
         };
       }
     }
-    expect(said, {'practice': 'no_service', 'twin': 'no_price'});
+    // every business a visitor opens is set up and has reached its goal
+    expect(said, {'twin': 'no_price'});
   });
 }

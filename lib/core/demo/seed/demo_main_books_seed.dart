@@ -95,8 +95,6 @@ FakeBookProfileRepository demoMainBooks(
     from: profile.effectiveFrom,
   );
   // The bills are here only now, so the returns of the past quarters are prepared again: they deduct them.
-  fixture.money.vatDeclarations.clear();
-  fixture.money.vatDeclared.clear();
-  seedDemoVatDeclarations(fixture.money, fixture.seededAt);
+  renewDemoVatDeclarations(fixture.money, fixture.seededAt);
   return books;
 }

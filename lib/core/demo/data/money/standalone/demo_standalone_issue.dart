@@ -96,7 +96,7 @@ class DemoStandaloneIssue {
   ) {
     final (:id, :number, :lines, :took, :totalCents, :frozen, :term) = settled;
     final buyer =
-        _m.invoiceQueries.buyers.of?.call(draft.subjectMemberId) ??
+        _m.invoiceQueries.buyers.named(draft.subjectMemberId) ??
         (name: draft.subjectMemberId, address: '');
     final locale = _b.frozenLocale(workspaceId, draft.subjectMemberId);
     final seller = demoIssuerOf(_m); // #4833 the space's own row and the person acting

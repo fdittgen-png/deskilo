@@ -120,16 +120,19 @@ class FakeInstanceRepository implements InstanceRepository {
   Future<LinkedServers?> setLinkedServers(List<String> servers) async =>
       linked = LinkedServers(ownAddress: linked?.ownAddress, servers: [...{...servers}]..sort());
 
-  /// What rests on the Demo's server; null stands for a server that does not say it yet.
-  List<BusinessAtRest>? resting = [
+  /// How long the business at rest has rested when the Demo starts.
+  static const _resting = Duration(days: 3);
+
+  /// What rests on the Demo's server, since some days before the visit; null stands for a server that does not say it yet.
+  late List<BusinessAtRest>? resting = [
     BusinessAtRest(
       id: '5b1e0c52-8f0a-4f6e-9a35-3d1f0f6a7c11',
       name: 'Atelier Nordlicht',
-      since: DateTime.utc(2026, 12, 1, 9),
+      since: _today.subtract(_resting),
       reason: RestReason.movingAway,
       note: 'Last copy on Friday',
       rightsUsed: 1,
-      rightLastAt: DateTime.utc(2026, 12, 3, 15),
+      rightLastAt: _today.subtract(const Duration(hours: 18)),
     ),
   ];
 
@@ -154,6 +157,9 @@ class FakeInstanceRepository implements InstanceRepository {
       files: 37,
     ),
   ];
+
+  /// The hour a business is put to rest at: that of the visit, and one fixed day where none was given.
+  DateTime get _today => _now ?? DateTime.utc(2026, 12, 4, 9);
 
   /// The hour of the visit; a day long past where none was given.
   DateTime get _visit => _now ?? DateTime.utc(2025, 12, 31);
@@ -182,7 +188,7 @@ class FakeInstanceRepository implements InstanceRepository {
     final look = (await lookAtBusiness(id))!;
     resting = [
       ...?resting,
-      BusinessAtRest(id: look.id, name: look.name, since: DateTime.utc(2026, 12, 4, 9), reason: reason, note: note),
+      BusinessAtRest(id: look.id, name: look.name, since: _today, reason: reason, note: note),
     ];
   }
 

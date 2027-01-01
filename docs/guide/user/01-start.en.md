@@ -160,7 +160,7 @@ You want to look around before you commit to anything. The demo is a made-up spa
 
 1. On the sign-in screen, tap **Explore the demo workspace**.
 2. Read the note, then tap **Start exploring**.
-3. Tap **View as** in the strip at the top to choose who you look through: **The owner**, **An administrator**, **A member** or **The kiosk tablet**, the wall tablet members check in at. The four unfold in the strip, the current one marked.
+3. Tap **View as** in the strip at the top to choose who you look through: **The owner**, **An administrator**, **A member** or **The kiosk tablet**, the wall tablet members check in at. The four unfold in the strip, each person by name, the current one marked.
 4. Tap **Reset the demo** and confirm to put everything back as it started: what you did there is lost.
 5. Tap **Leave the demo** when you are done.
 
@@ -170,6 +170,7 @@ You want to look around before you commit to anything. The demo is a made-up spa
 
 - The strip is marked **Demo** and stays above every screen, so you cannot mistake it for a real space.
 - Seeing the same screen as the owner, an administrator and a member is the quickest way to learn what each role can do.
+- The same person has a different role in each business: the member you look through in Atelier du Marché owns the grocery shop. The strip says what they are in the business you are looking at, and names Atelier du Marché when they do not belong to it.
 - The demo stays on this device. Leaving it does not create an account.
 - **Discover** in Me lists the demo space, its two invented neighbours Le Quai Numérique and La Fabrique des Halles, and the demo's other places. Read a page and its **Plans and prices**, ask to join or **Send a message** to the hosts: the demo answers, and nobody real receives anything. As the owner or an administrator, **Messages** holds a stranger's visit request to answer.
 

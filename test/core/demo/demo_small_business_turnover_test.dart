@@ -4,7 +4,6 @@
 import 'package:deskilo/core/demo/data/money/demo_small_business_turnover.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
-import 'package:deskilo/core/demo/routing/demo_space_till_ports.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -13,9 +12,11 @@ void main() {
     final money = fixture.space(DemoSpaceKey.home).money;
     final year = money.clock().year;
     final ask = (workspaceId: DemoSpaceKey.home.id, country: 'FR', currency: 'EUR', year: year);
+    final till = money.till;
+    money.till = () => null;
     final invoicesAlone = await DemoSmallBusinessTurnover.of(money).read(ask);
 
-    DemoTills.on(fixture).join(DemoSpaceKey.home, money);
+    money.till = till;
     final soldNet = [
       for (final t in money.till()!.taxPoints)
         if (t.on.year == year) t.grossCents - t.vatCents,

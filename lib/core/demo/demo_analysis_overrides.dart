@@ -43,7 +43,7 @@ import 'demo_fixture.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart' show demoRentalCharges;
 import 'demo_space_stores.dart';
-import 'routing/demo_space_stock_ports.dart' show demoGoodsToReorder, demoStockSeeded, demoStockWorthOf;
+import 'routing/demo_space_stock_ports.dart' show demoGoodsToReorder, demoStockWorthOf;
 import 'routing/demo_space_till_ports.dart' show demoCounterSales;
 import 'seed/demo_course_features.dart'
     show deskCustomersPortProvider, sessionAnalysisPortProvider, sessionBookingPortProvider;
@@ -109,7 +109,6 @@ List<Override> _analysisOverrides(
         timezoneOf: timezoneOf,
         features: () => ref.read(enabledFeaturesSyncProvider),
         now: now,
-        ready: demoStockSeeded(ref),
       ),
     ),
     costAllocationRepositoryProvider.overrideWith(

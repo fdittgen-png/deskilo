@@ -47,11 +47,15 @@ class _Business {
 
   static String led(Iterable<SessionLeader> l) => l.length < 2 ? '' : l.map((x) => '${x.practitionerId}:${x.role.wire}').join(',');
 
+  /// An appointment has no roster: the person who has it is the only one.
+  bool _isAppointment(String id) => week.book.sessionOf(id)?.appointment ?? false;
+
   /// The course is booked whole under its own dates; its evenings are compared apart.
   Future<List<PlannedSession>> planned() async {
     final courses = {for (final e in await week.timetable.entries(key.id)) if (e.course != null) e.id};
     return [
-      for (final s in await week.plan.sessions(key.id, from: now, to: to)) if (!courses.contains(s.entryId)) s,
+      for (final s in await week.plan.sessions(key.id, from: now, to: to))
+        if (!courses.contains(s.entryId) && !_isAppointment(s.id)) s,
     ];
   }
 
@@ -63,7 +67,7 @@ class _Business {
 
   Future<Map<String, _Said>> classes() async => {
     for (final s in await week.book.upcoming(key.id, from: now, to: to))
-      if (s.courseSeriesId == null)
+      if (s.courseSeriesId == null && !s.appointment)
         s.id: (wall: wall(s.startsAt), room: s.roomName, teacher: s.practitionerId, leaders: led(s.leaders),
             places: s.capacity, booked: s.taken > 0),
   };
