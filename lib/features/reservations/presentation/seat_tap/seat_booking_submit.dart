@@ -153,6 +153,7 @@ Future<void> submitSeatBooking(
       e.intent,
       spaceName: seat.name,
     );
+    if (context.mounted) invalidateBookingData(ref);
     return;
   } on Object catch (e, st) {
     recorded?.resolveWith(bookingErrorObservation(e));
@@ -181,6 +182,8 @@ Future<void> submitSeatBooking(
       replace: true,
       wayOut: bookingWayOut(l10n, e),
     );
+    // refused: somebody may have been faster, so what the page shows is read again
+    invalidateBookingData(ref);
     return;
   }
   if (!context.mounted) return;

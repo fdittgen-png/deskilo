@@ -181,6 +181,7 @@ class ChartEntries extends ConsumerWidget {
     required this.today,
     required this.start,
     required this.suggested,
+    this.without = const [],
   });
 
   final String siteId;
@@ -192,8 +193,15 @@ class ChartEntries extends ConsumerWidget {
   final DateTime start;
   final List<SuggestedAccount> suggested;
 
-  /// The ways own money goes: the books write each line with its own, so each can have an account.
-  static const _ownMoneyWays = ['in', 'out'];
+  /// The kinds the year holds entries of without an account, as they are written: they stand first and are marked.
+  final List<String> without;
+
+  /// What the books write beside a kind on lines of their own, so each can have an account: the ways own money goes, and
+  /// the charges of the bank, which are booked with all other costs until they have one.
+  static const _own = {
+    BookRole.ownMoney: ['in', 'out'],
+    BookRole.fees: ['bank'],
+  };
 
   /// Every role, each followed by the rate groups the site maps or the suggested chart proposes.
   List<BookKind> _kinds() => [
@@ -201,7 +209,7 @@ class ChartEntries extends ConsumerWidget {
       // a cash reason has its account as one reason, never as all of them
       if (role != BookRole.cashReason) (role: role, qualifier: null),
       for (final q in {
-        if (role == BookRole.ownMoney) ..._ownMoneyWays,
+        ...?_own[role],
         for (final m in mappings)
           if (m.issuerSiteId == siteId && m.role == role && m.qualifier != null) m.qualifier!,
         for (final s in suggested)
@@ -212,6 +220,8 @@ class ChartEntries extends ConsumerWidget {
   ];
 
   static String _wire(BookKind k) => k.qualifier == null ? k.role.wire : '${k.role.wire}:${k.qualifier}';
+
+  bool _isWithout(BookKind k) => without.contains(_wire(k));
 
   BookMapping? _current(BookKind k) => bookMappingInForce(mappings, siteId, k, today);
 
@@ -242,7 +252,10 @@ class ChartEntries extends ConsumerWidget {
           child: Text(bookKindLabel(l10n, k.role, k.qualifier, reasons: reasons), overflow: TextOverflow.ellipsis),
         ),
       ),
-      if (k.qualifier == null && bookRoleRequired(k.role)) ...[
+      if (_isWithout(k)) ...[
+        const SizedBox(width: AppSpacing.sm),
+        StatusChip(label: l10n.booksStepOpen, tone: StatusTone.warn, key: ValueKey('book-role-open-${_wire(k)}')),
+      ] else if (k.qualifier == null && bookRoleRequired(k.role)) ...[
         const SizedBox(width: AppSpacing.sm),
         StatusChip(label: l10n.bookMappingRequired, tone: StatusTone.info, key: ValueKey('book-role-required-${k.role.wire}')),
       ],
@@ -262,9 +275,10 @@ class ChartEntries extends ConsumerWidget {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final reasons = bookCashReasons(ref, mappings);
+    final kinds = _kinds();
     return RecordsTable<BookKind>(
       tableId: 'book-entry-kinds',
-      rows: _kinds(),
+      rows: [...kinds.where(_isWithout), ...kinds.where((k) => !_isWithout(k))],
       keyOf: _wire,
       searchText: (k) => bookKindLabel(l10n, k.role, k.qualifier, reasons: reasons),
       onOpen: (k) => _change(context, k),

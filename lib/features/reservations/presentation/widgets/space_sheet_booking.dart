@@ -90,6 +90,8 @@ class SpaceSheetBooking {
         replace: true,
         wayOut: bookingWayOut(l10n, e),
       );
+      // refused: somebody may have been faster, so what the page shows is read again
+      invalidateBookingData(ref);
       return;
     }
     if (!context.mounted) return;
@@ -144,6 +146,8 @@ class SpaceSheetBooking {
         replace: true,
         wayOut: bookingWayOut(l10n, e),
       );
+      // refused: somebody may have been faster, so what the page shows is read again
+      invalidateBookingData(ref);
       return;
     }
     if (!context.mounted) return;
@@ -295,6 +299,8 @@ class SpaceSheetBooking {
         replace: true,
         wayOut: bookingWayOut(l10n, e),
       );
+      // refused: somebody may have been faster, so what the page shows is read again
+      invalidateBookingData(ref);
       return;
     }
     if (!context.mounted) return;

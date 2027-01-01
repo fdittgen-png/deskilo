@@ -109,12 +109,13 @@ export function failureReport(journey, reason, pages) {
 }
 
 /**
- * The words of the app: [arb] is its English file, and the answer is t(key, {name: value}), with the placeholders, the
+ * The words of the app: [arb] is its file for [language], English unless said, and the answer is t(key, {name: value}), with the placeholders, the
  * plural and the words that change with a choice ("kind, select") filled in. Without values the words stay as they are
- * written.
+ * written. The answer carries its language, for the words that are not in that file (own in ways.mjs).
  */
-export function wordsFrom(arb) {
-  return (key, values = {}) => {
+export function wordsFrom(arb, language = 'en') {
+  const one = (n) => n === 1 || (language === 'fr' && n === 0); // in French nothing takes the form for one
+  const words = (key, values = {}) => {
     if (typeof arb[key] !== 'string') throw new Error('the app has no words "' + key + '"');
     const names = Object.entries(values);
     if (!names.length) return arb[key];
@@ -122,7 +123,7 @@ export function wordsFrom(arb) {
       if (!(name in values)) return all;
       const said = Object.fromEntries([...forms.matchAll(/(=\d+|\w+)\{((?:[^{}]|\{\w+\})*)\}/g)].map((m) => [m[1], m[2]]));
       const n = Number(values[name]);
-      return said['=' + n] ?? (n === 1 ? said.one : undefined) ?? said.other;
+      return said['=' + n] ?? (one(n) ? said.one : undefined) ?? said.other;
     });
     // each choice may hold a plural of its own, so by now its words have no braces but those of the placeholders
     const chosen = plural.replace(/\{(\w+), select,((?:\s*\w+\{(?:[^{}]|\{\w+\})*\})+)\s*\}/g, (all, name, forms) => {
@@ -132,6 +133,7 @@ export function wordsFrom(arb) {
     });
     return names.reduce((s, [k, v]) => s.replaceAll('{' + k + '}', v), chosen);
   };
+  return Object.assign(words, { language });
 }
 
 /** The first words of [words] that no value changes: "open of" in "open of {total} · due {date}". */

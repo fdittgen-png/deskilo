@@ -5,7 +5,7 @@
 // invoice, typed by hand, has two VAT rates and is corrected too.
 import { fixedWords } from '../guard.mjs';
 import {
-  addCustomer, addItem, addSupplier, createBusiness, creditInvoice, invoiceNumber, MORE, open, priceBeforeVat, registerForVat,
+  addCustomer, addItem, addSupplier, approveBill, createBusiness, creditInvoice, invoiceNumber, MORE, open, priceBeforeVat, registerForVat,
   signIn, typeCredit, typeItem,
 } from '../ways.mjs';
 
@@ -200,15 +200,7 @@ async function recordBill(buyer, t) {
     await app.see(t('purchasesSubmitAction'));
   });
   await buyer.expectAmount(t('purchasesTotal') + ':', INVOICE);
-  await buyer.step('sends the bill for approval', async (app) => {
-    await app.tap(t('purchasesSubmitAction'));
-    await app.see(t('purchasesStatePending'));
-  });
-  // Nobody else can decide here, so the person who typed the bill may, and the button says so.
-  await buyer.step('approves the bill alone', async (app) => {
-    await app.tap(t('decideAloneAction', { action: t('purchasesApproveAction') }));
-    await app.see(t('purchasesStateApproved'));
-  });
+  await approveBill(buyer, t);
 }
 
 export default {
