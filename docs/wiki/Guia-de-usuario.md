@@ -5128,7 +5128,7 @@ Viene de otro programa y quiere tener aquí sus clientes, sus proveedores y sus 
 
 Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Todo lo relativo a artículos y existencias se alcanza allí, y solo allí se configura. Sus páginas de cada día están directamente bajo su nombre; **Informes** reúne el valor de las existencias y el informe de caducidad, y **Configuración** las ubicaciones, las unidades de manipulación, los grupos de artículos y los ajustes de existencias.
 
-- **Existencias** muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta. La página tiene dos pestañas, **En existencias** y **Movimientos**. **Movimientos** es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.
+- **Existencias** muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta. Las entregas de un artículo sin código de lote cuentan juntas en su ubicación. La página tiene dos pestañas, **En existencias** y **Movimientos**. **Movimientos** es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.
 - **Traslados** muestra la mercancía que está en camino entre dos sedes; desde allí mueve mercancía, recibe lo que llegó y retira mercancía.
 - **Artículos** es el registro de artículos: los ajustes de existencias de cada uno, sus variantes y sus artículos de proveedor.
 - **Ubicaciones** reúne los sitios, zonas, estantes y cajones con sus direcciones.
@@ -5986,7 +5986,7 @@ Emite y reclama las facturas de todo el espacio y quiere saber por dónde empeza
 
 1. Abra [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Lea **Por cobrar**: lo que está **Vencido** y lo que está **Aún no vencido**.
-3. Avance por **Pendiente**: cada entrada se abre con **Ver**, hasta que dice **Todo está al día.**
+3. Avance por **Pendiente**: cada entrada tiene un botón que abre su trabajo, hasta que dice **Todo está al día.**
 4. Debajo, lea los clientes y sus facturas; pulse **Nueva** para una sola factura y **Más** para las demás herramientas.
 
 **Conviene saber**
@@ -10449,7 +10449,7 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 
 1. Abra [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Lea **Por cobrar**: lo que está **Vencido**, lo que está **Aún no vencido**, y las cifras **Facturado en** y **Cobrado en** de este mes.
-3. Avance por **Pendiente**: cada entrada dice qué hacer y para cuántos, y se abre con **Ver**. Cuando no queda nada, dice **Todo está al día.**
+3. Avance por **Pendiente**: cada entrada dice qué hacer y para cuántos, y tiene un botón que la abre. Cuando no queda nada, dice **Todo está al día.**
 4. Debajo, elija **Abiertas**, **Vencidas**, **Por confirmar**, **Pagadas** o **Facturas rectificativas**, y lea la lista por **Clientes** o por **Facturas**. **Buscar** encuentra un cliente o un número.
 5. Pulse **Nueva** para una sola factura, y **Más** para **Facturas pagadas y cerradas**, **Mis propias facturas**, **Registro de facturas**, **Plantilla PDF de factura** y **Cómo funciona la facturación**.
 
@@ -10487,7 +10487,7 @@ El mes que acaba de terminar tiene clientes por facturar, y los factura de una v
 
 **Pasos**
 
-1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), busque **Facturar** y el mes en **Pendiente**, y pulse **Ver**.
+1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), busque **Facturar** y el mes en **Pendiente**, y pulse el botón de ese mes, por ejemplo **Revisar abril de 2027**.
 2. Lea la lista: cada cliente con algo por facturar está marcado, con su importe. **Todos** marca o desmarca todos a la vez.
 3. Un cliente marcado **Hay que completarlo** dice lo que falta. Pulse **Completar**, complételo y vuelva: el cliente se lee de nuevo.
 4. Pulse **Emitir** con el número y el importe.
@@ -10778,7 +10778,7 @@ En su espacio los recordatorios se comparten a mano, y algunos están pendientes
 
 **Pasos**
 
-1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), busque **Compartir recordatorios a mano** en **Pendiente** y pulse **Ver**.
+1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), busque **Compartir recordatorios a mano** en **Pendiente** y pulse **Compartir recordatorios**.
 2. Cada línea nombra al cliente, el importe y el retraso, con su nivel (Recordatorio 1, …). **Vista previa** muestra la carta.
 3. Pulse **Compartir** en una línea y envíe la carta como prefiera; el botón bajo la lista comparte la siguiente.
 4. Si el cliente tiene dirección de correo, **Enviar por correo** la envía; un botón al final envía por correo cada línea que tiene dirección.
@@ -10817,7 +10817,7 @@ Un pago ya está en la cuenta del cliente, por ejemplo desde el extracto bancari
 
 **Pasos**
 
-1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), busque **Conciliar pagos** en **Pendiente** y pulse **Ver**, y después **Conciliar** en el cliente.
+1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), busque **Conciliar pagos** en **Pendiente** y pulse **Conciliar pagos**, y después **Conciliar** en el cliente.
 2. **Pagos por conciliar** muestra cada pago recibido con las facturas que puede pagar; **Mismo importe** marca la que coincide.
 3. Pulse esa factura para conciliarla, o **Asignar a facturas** para repartir un pago entre varias.
 4. En **Asignar a facturas**, marque las facturas y compruebe los importes; la más antigua se paga primero. Pulse **Asignar a facturas** para confirmar.
@@ -10853,7 +10853,7 @@ La empresa debe dinero a un cliente por una nota de crédito, y usted registra q
 
 **Pasos**
 
-1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), busque **Pagar reembolsos** en **Pendiente** y pulse **Ver**.
+1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), busque **Pagar reembolsos** en **Pendiente** y pulse **Pagar reembolsos**.
 2. Pulse el cliente y después la nota de crédito: indica **Reembolso pendiente** y **La empresa debe este reembolso**.
 3. Pulse **Devolver**, compruebe el importe, el día y la forma, y pulse **Devolver**. [Devolver el importe de una rectificativa](#devolver-el-importe-de-una-rectificativa) explica el formulario.
 

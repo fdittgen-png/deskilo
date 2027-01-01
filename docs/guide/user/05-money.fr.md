@@ -2428,7 +2428,7 @@ Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fourni
 
 Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qui touche aux articles et au stock s'y trouve, et ne se règle que là. Ses pages de tous les jours sont directement sous son nom ; **Rapports** réunit la valeur du stock et le rapport de péremption, et **Paramétrage** les emplacements, les unités de manutention, les groupes d'articles et les réglages du stock.
 
-- **Stock** montre ce qui est en stock par article, variante, lot et emplacement, avec la quantité exacte. La page a deux onglets, **En stock** et **Mouvements**. **Mouvements** est le journal de chaque mouvement ; ouvrez-en un pour voir ce qui a bougé, tel que stocké et tel que saisi.
+- **Stock** montre ce qui est en stock par article, variante, lot et emplacement, avec la quantité exacte. Les livraisons d'un article sans code de lot comptent ensemble à leur emplacement. La page a deux onglets, **En stock** et **Mouvements**. **Mouvements** est le journal de chaque mouvement ; ouvrez-en un pour voir ce qui a bougé, tel que stocké et tel que saisi.
 - **Transferts** montre les marchandises en route entre deux sites ; c'est là que vous déplacez des marchandises, réceptionnez ce qui est arrivé et sortez des marchandises.
 - **Articles** est le registre des articles : les réglages de stock de chacun, ses variantes et ses articles fournisseur.
 - **Emplacements** réunit les sites, zones, étagères et bacs avec leurs adresses.
@@ -3286,7 +3286,7 @@ Vous émettez et relancez les factures de tout l'espace et voulez savoir par où
 
 1. Ouvrez [Facturation](app:/invoices).
 2. Lisez **À recevoir** : ce qui est **En retard** et ce qui est **Pas encore échu**.
-3. Avancez dans **À faire** : chaque entrée s'ouvre avec **Voir**, jusqu'à ce qu'elle indique **Tout est à jour.**
+3. Avancez dans **À faire** : chaque entrée a un bouton qui ouvre son travail, jusqu'à ce qu'elle indique **Tout est à jour.**
 4. En dessous, lisez les clients et leurs factures ; touchez **Nouvelle** pour une seule facture et **Plus** pour les autres outils.
 
 **Bon à savoir**

@@ -2428,7 +2428,7 @@ Viene de otro programa y quiere tener aquí sus clientes, sus proveedores y sus 
 
 Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Todo lo relativo a artículos y existencias se alcanza allí, y solo allí se configura. Sus páginas de cada día están directamente bajo su nombre; **Informes** reúne el valor de las existencias y el informe de caducidad, y **Configuración** las ubicaciones, las unidades de manipulación, los grupos de artículos y los ajustes de existencias.
 
-- **Existencias** muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta. La página tiene dos pestañas, **En existencias** y **Movimientos**. **Movimientos** es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.
+- **Existencias** muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta. Las entregas de un artículo sin código de lote cuentan juntas en su ubicación. La página tiene dos pestañas, **En existencias** y **Movimientos**. **Movimientos** es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.
 - **Traslados** muestra la mercancía que está en camino entre dos sedes; desde allí mueve mercancía, recibe lo que llegó y retira mercancía.
 - **Artículos** es el registro de artículos: los ajustes de existencias de cada uno, sus variantes y sus artículos de proveedor.
 - **Ubicaciones** reúne los sitios, zonas, estantes y cajones con sus direcciones.
@@ -3286,7 +3286,7 @@ Emite y reclama las facturas de todo el espacio y quiere saber por dónde empeza
 
 1. Abra [Facturación](app:/invoices).
 2. Lea **Por cobrar**: lo que está **Vencido** y lo que está **Aún no vencido**.
-3. Avance por **Pendiente**: cada entrada se abre con **Ver**, hasta que dice **Todo está al día.**
+3. Avance por **Pendiente**: cada entrada tiene un botón que abre su trabajo, hasta que dice **Todo está al día.**
 4. Debajo, lea los clientes y sus facturas; pulse **Nueva** para una sola factura y **Más** para las demás herramientas.
 
 **Conviene saber**
