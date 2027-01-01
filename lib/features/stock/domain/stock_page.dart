@@ -6,6 +6,7 @@
 // unknown valuation stays unknown (null), never zero.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'optional_code_read.dart';
 import 'stock_vocabularies.dart' show StockCause;
 
 /// A position in a walk, as the server wrote it: sent back unchanged.
@@ -68,7 +69,7 @@ class StockOnHandRow {
       itemId: r.string('item_id'),
       itemName: r.stringOr('item_name'),
       lotId: r.stringOrNull('lot_id'),
-      lotCode: r.stringOrNull('lot_code'),
+      lotCode: r.codeOrNull('lot_code'),
       locationId: r.string('location_id'),
       locationCode: r.string('location_code'),
       locationName: r.stringOr('location_name'),
@@ -157,7 +158,7 @@ class StockMovementRow {
       itemId: r.string('item_id'),
       itemName: r.stringOr('item_name'),
       lotId: r.stringOrNull('lot_id'),
-      lotCode: r.stringOrNull('lot_code'),
+      lotCode: r.codeOrNull('lot_code'),
       fromLocationId: r.string('from_location_id'),
       fromLocationCode: r.string('from_location_code'),
       toLocationId: r.string('to_location_id'),

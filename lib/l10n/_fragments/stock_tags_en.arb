@@ -223,8 +223,13 @@
   "@settingHintStockTagReadUnitAsQuantity": {
     "description": "#4364 setting label/hint"
   },
-  "settingUnitTags": "tags",
+  "settingUnitTags": "{count, plural, one{tag} other{tags}}",
   "@settingUnitTags": {
-    "description": "#4364 setting unit"
+    "description": "#4364 setting unit; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   }
 }

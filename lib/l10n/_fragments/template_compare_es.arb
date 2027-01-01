@@ -3,7 +3,7 @@
   "compareDifferences": "Diferencias",
   "compareAll": "Todos los ajustes",
   "compareSearch": "Buscar un ajuste",
-  "compareCount": "{shown} de {total} ajustes",
+  "compareCount": "{shown} de {total, plural, one{{total} ajuste} other{{total} ajustes}}",
   "compareNothing": "Ningún ajuste difiere.",
   "compareCurrencies": "Monedas distintas: no comparable",
   "compareYes": "Sí",

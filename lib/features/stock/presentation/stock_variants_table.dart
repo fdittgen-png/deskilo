@@ -14,6 +14,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/lines_pasted.dart';
 import '../../../l10n/app_localizations.dart';
 import 'stock_dimensions_sheet.dart';
+import 'stock_place_text.dart' show stockUnitWord;
 import 'stock_variants_draft.dart';
 
 /// The values and the combinations of [draft].
@@ -225,7 +226,7 @@ class _StockVariantsTableState extends State<StockVariantsTable> {
                 for (final c in r.further)
                   InputChip(
                     key: ValueKey('stock-variant-$i-further-${c.code}'),
-                    label: Text(c.unit == null ? c.code : '${c.code} (${c.unit})'),
+                    label: Text(c.unit == null ? c.code : '${c.code} (${stockUnitWord(l10n, c.unit!)})'),
                     deleteButtonTooltipMessage: l10n.stockEditRemove,
                     onDeleted: () {
                       setState(() => r.further.remove(c));

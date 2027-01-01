@@ -73,12 +73,12 @@
       }
     }
   },
-  "stockExpiryCut": "The report is cut at {rows} rows: narrow the date, the place or the group.",
+  "stockExpiryCut": "The report is cut at {rows, plural, one{{rows} row} other{{rows} rows}}: narrow the date, the place or the group.",
   "@stockExpiryCut": {
     "description": "#4431 the expiry report",
     "placeholders": {
       "rows": {
-        "type": "String"
+        "type": "int"
       }
     }
   },

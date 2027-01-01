@@ -50,6 +50,24 @@
       }
     }
   },
+  "stockReorderGroupLineNeeded": "{item}: {quantity} for {site} ({needed} needed)",
+  "@stockReorderGroupLineNeeded": {
+    "description": "Reorder page: a line of what to order, in the unit it is bought in, for an item whose stock is counted in another unit; needed is what the stock lacks, in the stock's unit; both arrive formatted, with their unit",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      },
+      "site": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "String"
+      }
+    }
+  },
   "stockReorderDraftHelp": "A draft order is made with your supplier's prices, quantities and lead time: nothing is ordered or sent until you confirm it.",
   "@stockReorderDraftHelp": {
     "description": "#4294 reorder: a label or a message"

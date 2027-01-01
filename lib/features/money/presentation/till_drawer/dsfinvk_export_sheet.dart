@@ -99,7 +99,7 @@ class _Export extends ChangeNotifier {
         final recorded = await port.record(workspaceId, (from: from, to: to, versions: archive.versions, sha256: archive.sha256,
             bytes: archive.bytes.length, files: archive.files, providerExport: provider != null));
         words = [
-          l10n.dsfinvkExported(archive.versions.map((v) => v.id).join(' + '), '${archive.files}', archive.sha256.substring(0, 16)),
+          l10n.dsfinvkExported(archive.versions.map((v) => v.id).join(' + '), archive.files, archive.sha256.substring(0, 16)),
           if (archive.unclosed > 0) l10n.dsfinvkUnclosed(archive.unclosed),
           if (recorded.repeated) l10n.dsfinvkRepeated,
         ].join('\n');

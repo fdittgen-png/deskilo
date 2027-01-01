@@ -73,12 +73,12 @@
       }
     }
   },
-  "stockExpiryCut": "Il rapporto è tagliato a {rows} righe: restringa la data, il luogo o il gruppo.",
+  "stockExpiryCut": "Il rapporto è tagliato a {rows, plural, one{{rows} riga} other{{rows} righe}}: restringa la data, il luogo o il gruppo.",
   "@stockExpiryCut": {
     "description": "#4431 the expiry report",
     "placeholders": {
       "rows": {
-        "type": "String"
+        "type": "int"
       }
     }
   },

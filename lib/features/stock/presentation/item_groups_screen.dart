@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
@@ -112,7 +113,8 @@ class _GroupList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    String facts(ItemGroup g) => [l10n.stockCyclePlanItemsCount(g.items), itemGroupSummary(l10n, g)].where((t) => t.isNotEmpty).join(' · ');
+    final format = appFormatOf(context);
+    String facts(ItemGroup g) => [l10n.stockCyclePlanItemsCount(g.items), itemGroupSummary(l10n, format, g)].where((t) => t.isNotEmpty).join(' · ');
     Widget name(ItemGroup g) => Row(
       children: [
         if (g.parentId != null) const SizedBox(width: AppSpacing.lg),
@@ -125,7 +127,7 @@ class _GroupList extends ConsumerWidget {
       tableId: 'stock-item-groups',
       rows: groups,
       keyOf: (g) => g.id,
-      searchText: (g) => '${g.name} ${itemGroupSummary(l10n, g)}',
+      searchText: (g) => '${g.name} ${itemGroupSummary(l10n, format, g)}',
       onOpen: (g) {
         if (mayManage) unawaited(open(context, ref, workspaceId, groups, g));
       },
@@ -133,7 +135,7 @@ class _GroupList extends ConsumerWidget {
       columns: [
         RecordColumn(id: 'name', label: l10n.itemGroupName, flex: 2, cell: (context, g) => name(g), sortKey: (g) => g.name),
         RecordColumn(id: 'items', label: l10n.stockItemsTitle, numeric: true, cell: (context, g) => Text(l10n.stockCyclePlanItemsCount(g.items)), sortKey: (g) => g.items),
-        RecordColumn(id: 'settings', label: l10n.stockColSettings, flex: 3, cell: (context, g) => Text(itemGroupSummary(l10n, g), overflow: TextOverflow.ellipsis)),
+        RecordColumn(id: 'settings', label: l10n.stockColSettings, flex: 3, cell: (context, g) => Text(itemGroupSummary(l10n, format, g), overflow: TextOverflow.ellipsis)),
       ],
       cardBuilder: (context, g) => ListTile(
         key: ValueKey('item-group-${g.id}'),

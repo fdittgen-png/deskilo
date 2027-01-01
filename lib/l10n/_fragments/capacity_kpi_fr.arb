@@ -11,12 +11,15 @@
   "@capacityKpiTitle": {
     "description": "#1918 capacity KPI"
   },
-  "capacityKpiRatio": "{reserved} sur {offered} heures-places réservées",
+  "capacityKpiRatio": "{reserved} sur {count, plural, =0{{offered} heure-place réservée} one{{offered} heure-place réservée} other{{offered} heures-places réservées}}",
   "@capacityKpiRatio": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the offered hours for the plural, the texts arrive formatted",
     "placeholders": {
       "reserved": {
         "type": "String"
+      },
+      "count": {
+        "type": "num"
       },
       "offered": {
         "type": "String"
@@ -35,42 +38,54 @@
   "@capacityKpiDefinition": {
     "description": "#1918 capacity KPI"
   },
-  "capacityKpiPhysical": "Capacité physique : {hours} heures-places",
+  "capacityKpiPhysical": "Capacité physique : {count, plural, =0{{hours} heure-place} one{{hours} heure-place} other{{hours} heures-places}}",
   "@capacityKpiPhysical": {
-    "description": "#1918 capacity KPI",
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "capacityKpiOutside": "Réservé hors des heures offertes : {hours} heures-places, hors du ratio",
-  "@capacityKpiOutside": {
-    "description": "#1918 capacity KPI",
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "capacityKpiOverlap": "Réservé deux fois en même temps : {hours} heures-places, comptées une fois",
-  "@capacityKpiOverlap": {
-    "description": "#1918 capacity KPI",
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
-  "capacityKpiRooms": "Salles sans place : {count}, {reserved} sur {offered} heures-salles réservées",
-  "@capacityKpiRooms": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the number for the plural, hours its text",
     "placeholders": {
       "count": {
+        "type": "num"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "capacityKpiOutside": "Réservé hors des heures offertes : {count, plural, =0{{hours} heure-place} one{{hours} heure-place} other{{hours} heures-places}}, hors du ratio",
+  "@capacityKpiOutside": {
+    "description": "#1918 capacity KPI; count is the number for the plural, hours its text",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "capacityKpiOverlap": "Réservé deux fois en même temps : {count, plural, =0{{hours} heure-place, comptée une fois} one{{hours} heure-place, comptée une fois} other{{hours} heures-places, comptées une fois}}",
+  "@capacityKpiOverlap": {
+    "description": "#1918 capacity KPI; count is the number for the plural, hours its text",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "capacityKpiRooms": "Salles sans place : {rooms}, {reserved} sur {count, plural, =0{{offered} heure-salle réservée} one{{offered} heure-salle réservée} other{{offered} heures-salles réservées}}",
+  "@capacityKpiRooms": {
+    "description": "#1918 capacity KPI; count is the offered hours for the plural, the texts arrive formatted",
+    "placeholders": {
+      "rooms": {
         "type": "String"
       },
       "reserved": {
         "type": "String"
+      },
+      "count": {
+        "type": "num"
       },
       "offered": {
         "type": "String"

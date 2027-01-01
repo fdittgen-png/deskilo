@@ -90,7 +90,7 @@
   },
   "orderDeliverLinesLeft": "Deliver · {left} of {ordered} lines left",
   "@orderDeliverLinesLeft": {
-    "description": "button of an order whose goods lie in different units: how many lines are left of how many",
+    "description": "button of an order whose goods lie in different units: how many lines are left of how many; lines are counted only where their units differ, so there are two or more [not a count: ordered]",
     "placeholders": {
       "left": {
         "type": "String"
@@ -114,7 +114,7 @@
   },
   "orderStandLinesDelivered": "{delivered} of {ordered} lines delivered",
   "@orderStandLinesDelivered": {
-    "description": "where an order stands when its goods lie in different units: lines delivered of lines ordered",
+    "description": "where an order stands when its goods lie in different units: lines delivered of lines ordered; lines are counted only where their units differ, so there are two or more [not a count: ordered]",
     "placeholders": {
       "delivered": {
         "type": "String"
@@ -187,7 +187,7 @@
   },
   "salesLinesStillToDeliver": "{left} of {ordered} lines still to deliver",
   "@salesLinesStillToDeliver": {
-    "description": "the check of an invoice made from a quote or an order, its goods in different units: how many of the lines have not left yet",
+    "description": "the check of an invoice made from a quote or an order, its goods in different units: how many of the lines have not left yet; lines are counted only where their units differ, so there are two or more [not a count: ordered]",
     "placeholders": {
       "left": {
         "type": "String"

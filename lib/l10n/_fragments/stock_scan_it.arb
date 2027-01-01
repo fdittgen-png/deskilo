@@ -1,6 +1,6 @@
 {
   "stockScanPlacing": "Sistemazione in {place}",
-  "stockScanLast": "{item}: {quantity} {unit}",
+  "stockScanLast": "{item}: {quantity}",
   "stockScanUnknown": "Codice {code} sconosciuto: aggiungerlo a un articolo?",
   "stockScanUnknownAdd": "Apri gli articoli",
   "stockScanRefusedPlace": "{place} non può ricevere merce.",

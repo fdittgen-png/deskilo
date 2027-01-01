@@ -1,6 +1,6 @@
 {
   "biSalesKindTitle": "Ventes par nature",
-  "biSalesKindBasis": "{gross} TTC, {lines} lignes sur {invoices} factures",
+  "biSalesKindBasis": "{gross} TTC, {lines, plural, one{{lines} ligne} other{{lines} lignes}} sur {invoices, plural, one{{invoices} facture} other{{invoices} factures}}",
   "biSalesKindDefinition": "Ce que les factures de la période ont vendu, hors TVA, par nature de ligne. Les paiements et remboursements portés sur une facture ne sont pas des ventes ; un avoir se déduit. Le mois est celui de la facture.",
   "biSalesKindSubscription": "Abonnements",
   "biSalesKindOverage": "Demi-journées supplémentaires",

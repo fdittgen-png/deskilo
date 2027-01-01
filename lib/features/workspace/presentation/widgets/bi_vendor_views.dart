@@ -4,6 +4,8 @@
 // share paid on time, the days a bill takes to arrive, what the period
 // cannot know, the rows of the table by name (a supplier, a category, a
 // cohort), and how each is computed.
+import 'dart:math' show min;
+
 import 'package:intl/intl.dart';
 
 import '../../../../l10n/app_localizations.dart';
@@ -68,9 +70,10 @@ final vendorModuleViews = <String, BiModuleView>{
         ? ''
         : switch (_kpi(m)) {
             final k? => l10n.biVendorSpendBasis(
-              '${k.documents}',
-              '${k.supplierCount}',
-              '${k.topCount}',
+              k.documents,
+              k.supplierCount,
+              // never more of the largest than there are suppliers
+              min(k.topCount, k.supplierCount),
               biMoneyCell(k.topCostMinor, locale, k.currency),
             ),
             null => '',
@@ -112,7 +115,7 @@ final vendorModuleViews = <String, BiModuleView>{
     basis: (m, l10n, locale) => switch (_kpi(m)) {
       final k? => l10n.biVendorPunctualityBasis(
         '${k.onTimeCount}',
-        '${k.completedCount}',
+        k.completedCount,
       ),
       null => '',
     },
@@ -159,7 +162,8 @@ final vendorModuleViews = <String, BiModuleView>{
     value: _days,
     basis: (m, l10n, locale) => switch (_kpi(m)) {
       final k? => l10n.biVendorLagBasis(
-        '${k.lagDocuments}',
+        k.lagDocuments,
+        k.lagMedianDays ?? 0,
         '${k.lagMedianDays ?? '—'}',
         '${k.lagP90Days ?? '—'}',
       ),
@@ -175,7 +179,7 @@ final vendorModuleViews = <String, BiModuleView>{
     basis: (m, l10n, locale) => switch (_kpi(m)) {
       final k? => l10n.biVendorDeliveryBasis(
         '${k.deliveryOnTimeCount}',
-        '${k.deliveryCompletedCount}',
+        k.deliveryCompletedCount,
       ),
       null => '',
     },
@@ -205,7 +209,7 @@ final vendorModuleViews = <String, BiModuleView>{
             v.name,
             '${v.onTime}',
             '${v.late}',
-            '${v.orders}',
+            v.orders,
           ),
       ],
       null => const [],

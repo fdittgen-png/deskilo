@@ -201,7 +201,7 @@ void main() {
     await open(owner: false);
     expect(find.byKey(const ValueKey('book-period-demo-period-last-year')), findsOneWidget);
     expect(find.byKey(const ValueKey('book-export-demo-export-last-year')), findsOneWidget);
-    expect(find.textContaining('FEC'), findsOneWidget);
+    expect(find.textContaining('FEC (France'), findsOneWidget, reason: 'by the name the person chose the format by');
     expect(find.byKey(const ValueKey('book-period-close')), findsNothing);
     expect(find.byKey(const ValueKey('book-period-reopen-demo-period-last-year')), findsNothing);
 

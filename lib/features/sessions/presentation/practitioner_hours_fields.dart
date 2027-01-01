@@ -355,11 +355,11 @@ class _SpanRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final material = MaterialLocalizations.of(context);
+    final format = appFormatOf(context);
     // #4804 -- a span may end at midnight, the end of the day, which no clock time names
     String clock(int minute) => minute >= _endOfDay
         ? l10n.sessionHoursEndOfDay
-        : material.formatTimeOfDay(TimeOfDay(hour: minute ~/ 60, minute: minute % 60));
+        : format.timeOfDay(minute);
     Future<int?> pick(int minute) async {
       final shown = minute >= _endOfDay ? _endOfDay - 1 : minute;
       final picked = await showAppTimePicker(
@@ -387,7 +387,7 @@ class _SpanRow extends StatelessWidget {
                   Expanded(child: lead),
                   IconButton(
                     key: ValueKey('$keyPrefix-remove'),
-                    tooltip: material.deleteButtonTooltip,
+                    tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
                     icon: const Icon(Icons.delete_outline),
                     onPressed: onRemove,
                   ),

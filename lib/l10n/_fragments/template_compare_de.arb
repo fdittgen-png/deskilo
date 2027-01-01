@@ -3,7 +3,7 @@
   "compareDifferences": "Unterschiede",
   "compareAll": "Alle Einstellungen",
   "compareSearch": "Einstellung suchen",
-  "compareCount": "{shown} von {total} Einstellungen",
+  "compareCount": "{shown} von {total, plural, one{{total} Einstellung} other{{total} Einstellungen}}",
   "compareNothing": "Keine Einstellung unterscheidet sich.",
   "compareCurrencies": "Verschiedene Währungen: nicht vergleichbar",
   "compareYes": "Ja",

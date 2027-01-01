@@ -179,11 +179,12 @@ List<Attention> attentionOfTodos(
       ),
 ];
 
-/// Money on its way or owed back ranks as money; the paperwork as the month.
+/// What the customers still owe or have paid ranks as money that comes in, what is owed back to them as money that leaves;
+/// the paperwork as the month.
 AttentionKind _rankOf(TodoKind kind) => switch (kind) {
   TodoKind.shareReminders ||
   TodoKind.confirmPayments ||
-  TodoKind.matchPayments ||
+  TodoKind.matchPayments => AttentionKind.moneyIn,
   TodoKind.payOutRefunds => AttentionKind.money,
   TodoKind.invoiceTheMonth ||
   TodoKind.notIssued ||

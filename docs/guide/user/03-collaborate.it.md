@@ -148,7 +148,7 @@ Vuole un unico posto che risponda: oggi c'è qualcosa che ha bisogno di me?
 **Passaggi**
 
 1. Apra [Cosa ti aspetta](app:/attention) dal menu. Nella panoramica, **Da fare** mostra le prime cinque righe e dice quante attività sono («5 di 6 attività mostrate»); «Vedi tutte (6)» apre l'elenco intero.
-2. Legga il riepilogo in alto («3 cose la aspettano»), poi le righe sotto i loro titoli: **Denaro che esce**, **Una persona che aspetta**, **Lavoro che aspetta**, **Un mese che si chiude**, **Configurazione che non fa ciò che dice** e, per ultimo, **Per lei**. Ogni titolo indica quante righe ha. I ritardi più costosi vengono per primi, e sotto un titolo viene prima ciò che è scaduto o aspetta da più tempo.
+2. Legga il riepilogo in alto («3 cose la aspettano»), poi le righe sotto i loro titoli: **Denaro che esce**, **Denaro che entra**, **Una persona che aspetta**, **Lavoro che aspetta**, **Un mese che si chiude**, **Configurazione che non fa ciò che dice** e, per ultimo, **Per lei**. Ogni titolo indica quante righe ha. I ritardi più costosi vengono per primi, e sotto un titolo viene prima ciò che è scaduto o aspetta da più tempo.
 3. Tocchi una riga per occuparsene: apre la schermata in cui si fa il lavoro.
 
 **Da sapere**

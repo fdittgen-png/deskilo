@@ -36,19 +36,19 @@
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
-  "settingUnitSeconds": "secondes",
+  "settingUnitSeconds": "{count, plural, =0{seconde} one{seconde} other{secondes}}",
   "@settingUnitSeconds": {
     "description": "#2484 settings: Unit."
   },
-  "settingUnitMinutes": "minutes",
+  "settingUnitMinutes": "{count, plural, =0{minute} one{minute} other{minutes}}",
   "@settingUnitMinutes": {
     "description": "#2484 settings: Unit."
   },
-  "settingUnitHours": "heures",
+  "settingUnitHours": "{count, plural, =0{heure} one{heure} other{heures}}",
   "@settingUnitHours": {
     "description": "#2484 settings: Unit."
   },
-  "settingUnitDays": "jours",
+  "settingUnitDays": "{count, plural, =0{jour} one{jour} other{jours}}",
   "@settingUnitDays": {
     "description": "#2484 settings: Unit."
   },

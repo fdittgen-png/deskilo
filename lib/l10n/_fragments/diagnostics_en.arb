@@ -39,13 +39,23 @@
   "@settingHintTraceTimingsBatchMax": {
     "description": "#4731 Platform setting trace.timings_batch_max: what it decides, under its name"
   },
-  "settingUnitSpans": "spans",
+  "settingUnitSpans": "{count, plural, one{span} other{spans}}",
   "@settingUnitSpans": {
-    "description": "#4731 Platform setting unit: the timed spans of a form, counted in one sending (trace.timings_batch_max)."
+    "description": "#4731 Platform setting unit: the timed spans of a form, counted in one sending (trace.timings_batch_max).; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitMs": "milliseconds",
+  "settingUnitMs": "{count, plural, one{millisecond} other{milliseconds}}",
   "@settingUnitMs": {
-    "description": "#4731 Platform setting unit: milliseconds, written out (trace.timing_min_ms)."
+    "description": "#4731 Platform setting unit: milliseconds, written out (trace.timing_min_ms).; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
   "diagnosticsTitle": "Diagnostics",
   "@diagnosticsTitle": {

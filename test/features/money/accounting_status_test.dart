@@ -169,6 +169,7 @@ void main() {
     expect(_figure(tester, 'periods'), _dates.format(DateTime(2026, 3, 31)));
     // The export history lists the newest first: the tile is its first row.
     expect(_figure(tester, 'export'), _dates.format(DateTime(2026, 5, 9)));
+    expect(find.textContaining('FEC (France'), findsOneWidget, reason: 'the file by the name its format was chosen by');
   });
 
   testWidgets('the bank tile adds what every statement still waits for', (

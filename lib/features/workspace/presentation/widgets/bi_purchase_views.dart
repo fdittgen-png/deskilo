@@ -3,7 +3,6 @@
 // #2582 — the purchase and cost cards of the analytics page: what each
 // figure is, what it leaves out, and how it is computed.
 import 'package:flutter/widgets.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/i18n/app_format.dart' show DateShape;
 import '../../../../core/time/workspace_time.dart';
@@ -13,12 +12,9 @@ import '../../domain/cost_allocation_rules.dart';
 import '../../domain/kpi_purchases.dart';
 import 'bi_module_section.dart';
 import 'bi_notes.dart';
+import 'bi_overview_views.dart' show biCountCell;
 import 'cost_allocation_editor.dart';
 import 'cost_allocation_lines_dialog.dart';
-
-// #2582 — a count of documents, in no currency.
-String _countCell(num? v, String locale, String? currency) =>
-    v == null ? '—' : NumberFormat.decimalPattern(locale).format(v);
 
 PurchaseSummaryKpi? _purchase(BiMeasure m) => m.detail as PurchaseSummaryKpi?;
 
@@ -33,7 +29,7 @@ BiModuleView _purchaseView(
   List<String> Function(AppLocalizations l10n)? method,
 }) => BiModuleView(
   title: title,
-  value: count ? _countCell : biMoneyCell,
+  value: count ? biCountCell : biMoneyCell,
   basis: (m, l10n, locale) => switch (_purchase(m)) {
     final k? when basis != null && !m.unknown => basis(k, l10n, locale),
     _ => '',

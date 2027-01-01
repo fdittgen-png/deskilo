@@ -185,6 +185,7 @@ moneyTab:
   menu goes: drawer-stock-groups
   menu goes: drawer-stock-settings
   menu goes: drawer-cash-in-out
+  menu goes: drawer-bank-statements
   menu goes: drawer-accounting
   menu goes: drawer-vat-declarations
   menu goes: drawer-accounting-export
@@ -277,6 +278,7 @@ moneyTab:
   search goes: page:drawer-stock-groups
   search goes: page:drawer-stock-settings
   search goes: page:drawer-cash-in-out
+  search goes: page:drawer-bank-statements
   search goes: page:drawer-accounting
   search goes: page:drawer-vat-declarations
   search goes: page:drawer-accounting-export
@@ -531,6 +533,7 @@ invoicing:
   menu goes: drawer-billing-customers
   menu goes: drawer-invoice-register
   menu goes: drawer-cash-in-out
+  menu goes: drawer-bank-statements
   menu goes: drawer-vat-declarations
   menu goes: drawer-accounting-export
   menu goes: drawer-vat
@@ -570,6 +573,7 @@ invoicing:
   search goes: page:drawer-billing-customers
   search goes: page:drawer-invoice-register
   search goes: page:drawer-cash-in-out
+  search goes: page:drawer-bank-statements
   search goes: page:drawer-vat-declarations
   search goes: page:drawer-accounting-export
   search goes: page:drawer-vat
@@ -959,7 +963,9 @@ accountingConnectors:
 bankImport:
   page closes: /money/bank -> /money
   page closes: /money/bank-accounts -> /money
+  menu goes: drawer-bank-statements
   settings goes: master-data-bankAccounts
+  search goes: page:drawer-bank-statements
 planDecor:
   (nothing seen)
 mtdSubmission:

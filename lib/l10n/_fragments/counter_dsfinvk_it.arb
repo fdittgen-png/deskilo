@@ -32,7 +32,7 @@
       }
     }
   },
-  "dsfinvkExported": "Esportato in DSFinV-K {versions}: {files} file, impronta {sha}",
+  "dsfinvkExported": "Esportato in DSFinV-K {versions}: {files, plural, one{{files} file} other{{files} file}}, impronta {sha}",
   "@dsfinvkExported": {
     "description": "#4370 the DSFinV-K export sheet: what was written",
     "placeholders": {
@@ -40,7 +40,7 @@
         "type": "String"
       },
       "files": {
-        "type": "String"
+        "type": "int"
       },
       "sha": {
         "type": "String"

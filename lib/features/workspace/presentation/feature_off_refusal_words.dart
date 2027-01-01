@@ -50,6 +50,6 @@ abstract final class FeatureOffRefusal {
     final facts = off == null ? null : _reader?.call(off);
     return facts == null || !facts.may
         ? null
-        : RefusalAction.open(l10n.closedPageSwitchOn, FeaturesScreen.locationOf(facts.toSwitchOn));
+        : RefusalAction.open(l10n.closedPageSwitchOn, FeaturesScreen.locationOf(facts.toSwitchOn), ofPage: true);
   }
 }
