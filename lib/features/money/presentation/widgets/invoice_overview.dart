@@ -46,12 +46,13 @@ class InvoiceExposure {
 
   bool get isEmpty => open.isEmpty && unverified.isEmpty;
 
-  /// Days until (positive) or past (negative) the term of [invoice].
-  int daysToTerm(Invoice invoice, DateTime now) => invoiceDue(
+  /// Days until (positive) or past (negative) the term of [invoice], on
+  /// [today]: the present day of the business, as the invoice has its day.
+  int daysToTerm(Invoice invoice, DateTime today) => invoiceDue(
     dueOn: invoice.dueOn,
     issuedAt: invoice.issuedAt,
     termDays: termDays,
-    now: now,
+    now: today,
   ).daysToTerm;
 
   static InvoiceExposure of({
@@ -122,7 +123,7 @@ InvoiceExposure? watchExposure(WidgetRef ref, String memberId, String currency) 
     invoices: invoices.where((i) => records.contains(i.memberId)),
     matches: matches,
     rules: rules,
-    now: ref.watch(clockProvider).now(),
+    now: ref.watch(invoicingBusinessProvider).dayOf(ref.watch(clockProvider).now()),
     fallbackCurrency: currency,
   );
 }

@@ -14,7 +14,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/time/clock.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../../profile/domain/personal_info.dart';
@@ -159,7 +158,7 @@ Future<Invoice?> proformaForMonth(
     workspaceId: workspace.id,
     memberId: memberId,
     number: number,
-    issuedAt: ref.read(clockProvider).now(),
+    issuedAt: paperNowOf(ref),
     period: period,
     title: period,
     lines: preview.lines,

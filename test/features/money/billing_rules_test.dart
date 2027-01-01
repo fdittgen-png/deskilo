@@ -143,9 +143,9 @@ void main() {
             'signature': 'abc',
             ...extra,
           };
-      expect(Invoice.fromRow(row({'kind': 'subscription'})).kind,
+      expect(Invoice.fromRow(row({'kind': 'subscription'}), clock: (at) => at).kind,
           InvoiceKind.subscription);
-      expect(Invoice.fromRow(row(const {})).kind, InvoiceKind.full);
+      expect(Invoice.fromRow(row(const {}), clock: (at) => at).kind, InvoiceKind.full);
     });
   });
 }
