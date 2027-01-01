@@ -10,6 +10,7 @@ import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { stripeFeeOf } from "../_shared/provider_settlement.ts";
 import { attachOrder, INTENT_KEY, intentIdOf, provisionalIntent } from "../_shared/provisional_intent.ts";
+import { stripeApi } from "../_shared/stripe_adjustments.ts";
 import { handlePayout, isPayoutEvent } from "./payout.ts";
 import { handleReversal, ignoresTestEvent, isReversalEvent } from "./reversal.ts";
 import { tookLate } from "../_shared/late_payment.ts";
@@ -98,7 +99,7 @@ async function stripeBalanceTransaction(
   paymentIntent: string,
 ): Promise<unknown> {
   const res = await (deps.fetch ?? fetch)(
-    `https://api.stripe.com/v1/payment_intents/${encodeURIComponent(paymentIntent)}` +
+    `${stripeApi(deps.env)}/v1/payment_intents/${encodeURIComponent(paymentIntent)}` +
       "?expand[]=latest_charge.balance_transaction",
     { headers: { Authorization: `Bearer ${key}` } },
   );
