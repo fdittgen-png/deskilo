@@ -89,6 +89,7 @@ const Set<String> uiKeys = {
   'accounting-export-uncertified',
   'accounting-exports',
   'accounting-exports-new',
+  'accounting-exports-wrong',
   'accounting-hub',
   'accounting-hub-button',
   'accounting-hub-einvoice',

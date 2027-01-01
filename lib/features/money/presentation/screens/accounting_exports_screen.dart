@@ -208,7 +208,7 @@ class _WithWrongFiles extends ConsumerWidget {
       children: [
         if (wrong.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0),
+            padding: const EdgeInsets.only(left: AppSpacing.lg, top: AppSpacing.sm, right: AppSpacing.lg),
             child: InlineBanner(
               key: const ValueKey('accounting-exports-wrong'),
               icon: Icons.report_outlined,
