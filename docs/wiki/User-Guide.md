@@ -3297,6 +3297,7 @@ A supplier takes back part of a bill, for example goods you rejected, and you wa
 **Good to know**
 
 - **You may not apply it yourself?** Then only **Save draft** is there, and the form says who can apply it. That person opens the draft in **Purchases** and taps **Apply to its bill**. Recording needs **Capture supplier bills**, applying needs **Approve expenses**.
+- **Did the supplier only lower the price?** At that line, choose **The price** under **What is the credit for?** and enter the **Amount before VAT**: no goods go back, and the page of the credit note says whether the goods in stock are worth less.
 - **A bill on hold** is released by itself once what it still charges agrees with the goods you accepted.
 - **A paid bill** stays paid: the supplier owes you what the credit note takes back. When the money arrives, choose the credit note at that movement: see [Map the bank movements](#map-the-bank-movements).
 - **The bill and its credit notes name each other.** The bill lists them under **Credit notes of this bill**, each as **Applied**, **Not applied yet** or **Withdrawn**; the credit note names the bill it corrects. Tap one to open it. While a draft already takes back all the rejected goods, the order shows **Open the draft credit note** instead.
@@ -6672,7 +6673,7 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Practitioners**: see [Practitioners](#practitioners).
 
-**Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences).
+**Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences). When a series has used nearly all its digits, its card says from which number on they are one digit longer.
 
 **Retention policies** and **Data stores**, when the business keeps its privacy records (see [Privacy records](#privacy-records)).
 
@@ -10398,6 +10399,7 @@ You open Invoicing and see what you are owed, what to do next and every customer
 
 - A customer with rentals up to today that are on no invoice has an entry of their own under **To do**: their name, the number of rentals, the amount and **Invoice**. The button opens a new invoice with these rentals; the customer's page shows the same line. Later dates of a repeated rental wait until their day has come.
 - An invoice that was not issued by itself has an entry under **To do**; planned expenses and runs that did not go through have a second one. **Show the reasons** opens the list: the customer, the month, the reason and one button. **Open customer** leads to the missing address; back in the list, tap **Issue**. The line goes once the invoice is there. See [Invoice schedule](#invoice-schedule).
+- **Invoiced in** counts the same invoices as the overview, the business analytics and the register, and takes the credit notes issued in the month off: an invoice counts in its billing month and, without one, in the month it was issued. The register opened from a figure lists the invoices behind it.
 - A credit note the business owes is never counted as owed to you: it waits in **Pay out refunds**.
 - Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.
 - Your own invoices are in your finances, under **My own invoices**.
@@ -11238,6 +11240,8 @@ You look at how the workspace performs.
 **Good to know**
 
 - You only see analyses you are allowed to read.
+- Invoiced is everything the business invoiced, the same amount on every page. An invoice counts in its billing month; one without a billing month, such as a single invoice or that of an order, in the month it was issued. A credit note is taken off in the month it was issued, and the line under the figure names it; a month that only gave back is below zero. A cancelled invoice and its credit note do not count.
+- Figures of past months can change with this rule: before, some pages left out an invoice without a billing month.
 - Collected is payments matched to invoices. It is not a profit: no costs are in the figure.
 - What you sold at the till stands on a line of its own under **Invoiced**, with corrections taken off, and what the till took in under **Collected**. Neither is added to the figure. An invoice paid at the till is in **Collected** and not in the line.
 - The current period is partial; its figures still change.
@@ -11447,11 +11451,12 @@ You want one look at what the space invoiced and collected, and a complete file 
 **Steps**
 
 1. Open [Workspace status](https://fdittgen-png.github.io/deskilo/#/money/status). Pick the months in **From** and **To**.
-2. Read **Invoiced**, **Credit notes**, **Payments matched**, **Payments received**, **Expenses reimbursed**, **Expenses shared out** and **Credits granted**; **Net** sums it up. Tap the printer to **Print the status**.
+2. Read **Invoiced**, **Credit notes taken off**, **Payments matched**, **Payments received**, **Expenses reimbursed**, **Expenses shared out** and **Credits granted**; **Net** sums it up. Tap the printer to **Print the status**.
 3. For the yearly file, choose **Year archive (zip)** in the invoice exports.
 
 **Good to know**
 
+- **Invoiced** is what every other page says for these months: the credit notes are taken off already, and stand beside it.
 - **Net** is neither a profit nor a bank balance. Matched and received payments overlap, so do not add them together.
 - The status appears when the **Workspace status** feature is on.
 - A test space produces files marked DEV: they are not the real books.

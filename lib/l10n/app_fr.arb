@@ -3591,8 +3591,8 @@
   "biFinanceComputed": "Calculé le {date}",
   "biFinanceCurrencyMix": "Cette période contient des montants dans une autre devise ; des devises différentes ne s’additionnent pas, aucun montant n’est donc affiché.",
   "biFinanceInvoiced": "Facturé",
-  "biFinanceInvoicedBasis": "{count, plural, one{Sur {count} facture ; avoirs {credit}, montrés à part} other{Sur {count} factures ; avoirs {credit}, montrés à part}}",
-  "biFinanceInvoicedDefinition": "Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées) ; totaux positifs seulement.",
+  "biFinanceInvoicedBasis": "{count, plural, one{Sur {count} facture ; avoirs {credit}, déduits} other{Sur {count} factures ; avoirs {credit}, déduits}}",
+  "biFinanceInvoicedDefinition": "Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées), chacune dans son mois de facturation ou, si elle n’en a pas, dans le mois de son émission ; les avoirs sont déduits dans le mois de leur émission.",
   "biFinanceInvoicedZero": "Mesuré : rien n’a été facturé.",
   "biFinanceLastChange": "Dernière modification de la source : {date}",
   "biFinanceNotExact": "Un montant est trop grand pour être affiché exactement ; il n’est donc pas affiché.",
@@ -6594,6 +6594,8 @@
   "configurationLeftFeature": "Cette entreprise n'utilise pas la fonction concernée, donc ce n'est pas arrivé :",
   "configurationLeftKeptHere": "Cette entreprise l'a indiqué elle-même, et le garde :",
   "configurationLeftNotCarried": "Une configuration ne transporte pas ceci, donc cela reste tel quel :",
+  "configurationLeftNumberDate": "Les numéros attribués ici montrent davantage de la date que la configuration, l’un d’eux pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à ces séries ; d’ici là, rien n’est repris :",
+  "configurationLeftNumberPair": "Dans la configuration, ces numéros recommencent plus souvent qu’ils n’affichent leur date, l’un d’eux pourrait donc revenir deux fois. Rien n’est repris :",
   "configurationLeftOther": "Ceci n'est pas arrivé.",
   "configurationLeftPermission": "Vous ne pouvez pas modifier ceci, donc cela reste tel quel :",
   "configurationLeftPrice": "La configuration n'indique pas de prix ; donnez-en un ici :",
@@ -6613,6 +6615,8 @@
   "configurationRowChangedHere": "{part} : « {name} » a été modifié ici. Ceci reste tel quel : {fields}.",
   "configurationRowClash": "{part} : « {name} » reste tel quel. Cette entreprise a le sien sous ce nom.",
   "configurationRowKeptHere": "{part} : ce que cette entreprise a indiqué elle-même reste tel quel.",
+  "configurationRowNumberDate": "{part}, {name} : les numéros attribués ici montrent davantage de la date que la configuration, un numéro pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à cette série ; d’ici là, ce groupe n’est pas appliqué.",
+  "configurationRowNumberPair": "{part}, {name} : dans la configuration, les numéros recommencent plus souvent qu’ils n’affichent leur date, un numéro pourrait donc revenir deux fois. Ce groupe n’est pas appliqué.",
   "configurationRowOther": "{part} : « {name} » est à vérifier.",
   "configurationStillToDo": "Encore à faire ici",
   "configureWorkspaceTitle": "Configurer l’espace",
@@ -22096,6 +22100,7 @@
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
   },
+  "numberSequenceLonger": "À partir de {number}, les numéros ont un chiffre de plus.",
   "numberSequenceNext": "Prochain numéro",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
@@ -22200,6 +22205,7 @@
   "onboardingKindsUnread": "Les genres d'activité n'ont pas pu être lus.",
   "onboardingMoreKinds": "Nous faisons aussi …",
   "onboardingNoVat": "Vous ne facturez pas la TVA",
+  "onboardingNothingMade": "Rien n’a été créé. Votre saisie est conservée. Vous pouvez la modifier et réessayer.",
   "onboardingOrdersProjects": "Devis, commandes, projets",
   "onboardingPlansLoading": "Chargement des plans…",
   "onboardingRateBecomesUsual": "{rate} devient votre taux habituel.",
@@ -26522,8 +26528,10 @@
   "quotaRequestButton": "Demander des demi-journées",
   "quotaRequestCountLabel": "Nombre de demi-journées",
   "quotaRequestExplainer": "Vos réservations sont plafonnées par votre abonnement. Les demi-journées supplémentaires pour {period} s'appliquent une fois validées.",
+  "quotaRequestOnTop": "Ce que vous envoyez maintenant s’y ajoute.",
   "quotaRequestPending": "Demande envoyée — en attente de validation.",
   "quotaRequestTitle": "Demander des demi-journées supplémentaires",
+  "quotaRequestWaiting": "{halfDays, plural, one{Vous avez déjà demandé {halfDays} demi-journée supplémentaire pour ce mois ; elle attend la validation.} other{Vous avez déjà demandé {halfDays} demi-journées supplémentaires pour ce mois ; elles attendent la validation.}}",
   "quoteAmend": "Modifier",
   "quoteAmountsOnSend": "Les montants sont calculés à l'envoi du devis, d'après vos propres réglages fiscaux.",
   "quoteAnswerAccepted": "Le client a accepté",
@@ -27728,6 +27736,8 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditNoteClosedPeriod": "Cet avoir est daté d'une période comptable clôturée : il reste donc en place. Seul le propriétaire peut rouvrir la période.",
+  "refusalSupplierCreditNoteUsed": "Une partie de cet avoir a déjà réglé une autre facture, ou le fournisseur l'a remboursée. Annulez d'abord cette opération. Rien n'a été modifié.",
   "refusalSupplierCreditUsedUp": "Il ne reste rien de cet avoir : une facture ou un autre mouvement l'a utilisé entre-temps. Rien n'a été modifié.",
   "refusalSupplierReferenceTaken": "Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.",
   "refusalSupplierRefundClosedPeriod": "Ce mouvement est daté dans une période comptable clôturée : il ne peut pas être rapproché de l'avoir. Rien n'a été modifié ; seul le propriétaire peut rouvrir la période.",
@@ -28864,7 +28874,7 @@
   "@reportFieldMeaningStatusFrom": {
     "description": "#966 report guide: meaning of status_from"
   },
-  "reportFieldMeaningStatusInvoiced": "Ce que l'espace a facturé",
+  "reportFieldMeaningStatusInvoiced": "Ce que l'espace a facturé, avoirs déduits",
   "@reportFieldMeaningStatusInvoiced": {
     "description": "#966 report guide: meaning of status_invoiced"
   },
@@ -29452,6 +29462,7 @@
   "reportsColumnName": "Rapport",
   "reportsTools": "Outils",
   "requestAccept": "Accepter",
+  "requestApprovedMeanwhile": "Votre demande était bien arrivée et elle est déjà validée.",
   "requestBlock": "Bloquer",
   "requestDecideFailed": "Votre décision n'a pas pu être enregistrée. Réessayez.",
   "requestDecideYourself": "Décider vous-même",
@@ -29463,10 +29474,13 @@
   "requestFigureShare": "{figure} du temps plein",
   "requestFiguresFrom": "{figures}, à partir du {date}",
   "requestIgnore": "Ignorer",
+  "requestNoLongerStands": "Votre demande était bien arrivée, mais elle ne tient plus : elle a été refusée ou elle est terminée. La renvoyer crée une nouvelle demande.",
   "requestPersonAway": "La personne concernée n'est pas active pour le moment. La demande attend son retour, ou d'être retirée par la personne qui l'a faite.",
   "requestRuleStuck": "Avec sa règle, personne ne peut la faire aboutir pour le moment.",
   "requestSince": "En attente depuis : {when}",
+  "requestStandsUnread": "Votre demande est enregistrée. Impossible de lire si elle est encore en attente.",
   "requestSubjectLeft": "La personne concernée n'a pas été consultée : elle était déjà partie.",
+  "requestUnanswered": "La réponse n’est pas arrivée : votre demande est peut-être déjà enregistrée. Renvoyez-la telle quelle : elle n’est enregistrée qu’une fois.",
   "requestWithdraw": "Retirer",
   "requestWithdrawBody": "Rien ne change, et plus personne n'est sollicité. Vous pourrez refaire la demande plus tard.",
   "requestWithdrawFailed": "La demande n'a pas pu être retirée. Réessayez.",
@@ -30467,6 +30481,7 @@
   "scheduleBusinessSupplierMissing": "Un contrat que l'entreprise paie a besoin de son fournisseur.",
   "scheduleCancel": "Terminer cette programmation",
   "scheduleDaily": "quotidienne",
+  "scheduleDetailRefused": "{detail, select, vat{La dépense récurrente est enregistrée, mais sa TVA n’a pas été prise en compte. Corrigez la TVA ou n’en choisissez aucune, puis renvoyez-la : elle n’est pas enregistrée deux fois.} other{La dépense récurrente est enregistrée, mais son fournisseur n’a pas été pris en compte. Choisissez un autre fournisseur ou aucun, puis renvoyez-la : elle n’est pas enregistrée deux fois.}}",
   "scheduleEndsOn": "Jusqu'au (facultatif)",
   "scheduleEveryDays": "{count, plural, =0{tous les {count} jours} one{tous les jours} other{tous les {count} jours}}",
   "scheduleEveryLabel": "Tous les",
@@ -32760,7 +32775,7 @@
   "@settingHintPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingHintPresenceResyncAfterAwayMinutes": "Minutes pendant lesquelles l'application doit être restée hors de vue (en arrière-plan, onglet masqué, borne en veille) avant de relire tout ce qu'elle affiche à son retour. Changer de fenêtre ne relit jamais ; une connexion en direct perdue relit toujours.",
+  "settingHintPresenceResyncAfterAwayMinutes": "Minutes pendant lesquelles l'application doit être restée hors de vue (en arrière-plan, onglet masqué, borne en veille) avant de relire tout ce qu'elle affiche à son retour. Changer de fenêtre ne relit jamais ; une connexion en direct perdue relit toujours. Une liste sans mise à jour en direct, comme les commandes d'achat ou les mouvements bancaires, est aussi relue quand on ouvre sa page et qu'elle est plus ancienne.",
   "settingHintPrivacyMemberSelfService": "true : un membre peut exporter et effacer ses données depuis l’application. false : il dépose une demande de droits, traitée par l’administrateur des données personnelles. Les propriétaires et l’administrateur des données personnelles ne sont jamais bloqués, et le dépôt d’une demande reste toujours ouvert.",
   "settingHintProjectMemberTimeReview": "Activé, le temps qu’un membre saisit sur un projet ne compte qu’après l’accord d’une personne habilitée. Désactivé, il compte tout de suite.",
   "settingHintPurchaseItemCostMethod": "La moyenne : tous les achats approuvés de l’article jusqu’à la fin de la période, pondérés par leurs unités. Le dernier achat : le plus récent daté d’ici là. Aucune pièce n’est modifiée, seulement les marges.",
@@ -35267,7 +35282,7 @@
   "@statusAwaiting": {
     "description": "#934 workspace status / repartition wizard: statusAwaiting"
   },
-  "statusCreditNotes": "Avoirs",
+  "statusCreditNotes": "Avoirs déduits",
   "@statusCreditNotes": {
     "description": "#934 workspace status / repartition wizard: statusCreditNotes"
   },
@@ -35291,7 +35306,7 @@
   "@statusNet": {
     "description": "#934 workspace status / repartition wizard: statusNet"
   },
-  "statusNetExplanation": "Ce sous-total correspond aux montants facturés moins les avoirs, remboursements et crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés.",
+  "statusNetExplanation": "Ce sous-total est le montant facturé, avoirs déjà déduits, moins les remboursements et les crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés.",
   "statusPaymentsMatched": "Paiements lettrés",
   "@statusPaymentsMatched": {
     "description": "#934 workspace status / repartition wizard: statusPaymentsMatched"
@@ -37467,7 +37482,10 @@
   "supplierCreditNoteCorrects": "Corrige la facture {reference}",
   "supplierCreditNoteDate": "Date de l'avoir",
   "supplierCreditNoteDateBefore": "C'est avant la date de la facture, {date}.",
+  "supplierCreditNoteFor": "Pour quoi est cet avoir ?",
   "supplierCreditNoteForBill": "Pour la facture {reference}",
+  "supplierCreditNoteForGoods": "Des articles retournés",
+  "supplierCreditNoteForPrice": "Le prix",
   "supplierCreditNoteHint": "Le fournisseur annule une partie d'une facture",
   "supplierCreditNoteLines": "Ce qui est repris",
   "supplierCreditNoteListed": "Avoirs de cette facture",
@@ -37480,14 +37498,25 @@
   "supplierCreditNoteOpenDraft": "Ouvrir le brouillon de l'avoir",
   "supplierCreditNoteOtherBill": "Choisir une autre facture",
   "supplierCreditNotePaidBills": "Factures payées",
+  "supplierCreditNotePriceAmount": "Montant hors TVA",
+  "supplierCreditNotePriceHint": "Aucun article n'est retourné",
   "supplierCreditNoteQuantity": "Quantité reprise",
   "supplierCreditNoteRecord": "Enregistrer l'avoir",
   "supplierCreditNoteRefused": "L'avoir n'a pas été enregistré. Vos saisies sont toujours là ; réessayez.",
   "supplierCreditNoteSaveApply": "Enregistrer et imputer",
+  "supplierCreditNoteSoldLess": "Les articles vendus ou utilisés depuis ont coûté {amount} de moins.",
   "supplierCreditNoteStateApplied": "Imputé",
   "supplierCreditNoteStateWaiting": "Pas encore imputé",
   "supplierCreditNoteStateWithdrawn": "Retiré",
+  "supplierCreditNoteStockAtOrder": "La valeur du stock ne change pas : les articles y sont comptés au prix de la commande.",
+  "supplierCreditNoteStockLess": "Les articles en stock valent {amount} de moins.",
+  "supplierCreditNoteStockSame": "La valeur du stock ne change pas.",
   "supplierCreditNoteSupplierOwes": "Le fournisseur vous devra {amount}",
+  "supplierCreditNoteTakeBack": "Annuler cet avoir",
+  "supplierCreditNoteTakeBackNote": "La facture, le stock et les comptes reviennent à ce qu'ils étaient avant l'avoir.",
+  "supplierCreditNoteTakeBackReason": "Pourquoi l'annule-t-on ?",
+  "supplierCreditNoteTakeBackRefused": "L'avoir n'a pas été annulé. Rien n'a été modifié.",
+  "supplierCreditNoteTakenBack": "Avoir annulé",
   "supplierCreditNoteTitle": "Avoir d'un fournisseur",
   "supplierCreditNoteUnreadable": "Saisissez un nombre, par exemple 5",
   "supplierCreditNoteWaits": "L'avoir est enregistré comme brouillon. Une autre personne qui approuve les dépenses doit l'imputer.",

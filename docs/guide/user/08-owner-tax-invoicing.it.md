@@ -1147,6 +1147,7 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 
 - Un cliente con affitti fino a oggi che non sono su nessuna fattura ha una propria voce sotto **Da fare**: il nome, il numero di affitti, l’importo e **Fattura**. Il pulsante apre una nuova fattura con questi affitti; la pagina del cliente mostra la stessa riga. Le date successive di un affitto ripetuto aspettano che arrivi il loro giorno.
 - Una fattura che non è stata emessa da sola ha una voce sotto **Da fare**; le spese previste e le esecuzioni non riuscite ne hanno una seconda. **Mostra i motivi** apre l’elenco: il cliente, il mese, il motivo e un pulsante. **Apri cliente** porta all’indirizzo mancante; tornato nell’elenco, tocchi **Emetti**. La riga scompare appena la fattura esiste. Veda [Calendario di fatturazione](help:user.money.billing.schedule).
+- **Fatturato a** conta le stesse fatture della panoramica, dell’analisi dell’attività e del registro, e toglie le note di credito emesse nel mese: una fattura conta nel suo mese di fatturazione e, se non ne ha, nel mese di emissione. Il registro aperto da una cifra elenca le fatture che la compongono.
 - Una nota di credito che l'attività deve non conta mai in ciò che le è dovuto: attende in **Pagare i rimborsi**.
 - Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**. Una fattura è in ritardo dal giorno dopo la scadenza: solo allora conta i giorni di ritardo e solo allora viene proposto un sollecito.
 - Le sue fatture sono nelle sue finanze, in **Le mie fatture**.
@@ -1987,6 +1988,8 @@ Guarda come funziona lo spazio.
 **Da sapere**
 
 - Vede solo le analisi che ha il permesso di leggere.
+- Fatturato è tutto ciò che l’attività ha fatturato, lo stesso importo in ogni pagina. Una fattura conta nel suo mese di fatturazione; una senza mese di fatturazione, come una fattura singola o quella di un ordine, nel mese di emissione. Una nota di credito è detratta nel mese di emissione, e la riga sotto la cifra la nomina; un mese in cui si è solo accreditato è sotto lo zero. Una fattura annullata e la sua nota di credito non contano.
+- Le cifre dei mesi passati possono cambiare con questa regola: prima, alcune pagine tralasciavano una fattura senza mese di fatturazione.
 - Incassato sono i pagamenti abbinati alle fatture. Non è un utile: nelle cifre non ci sono costi.
 - Ciò che Lei ha venduto alla cassa sta su una riga a parte sotto **Fatturato**, tolte le correzioni, e ciò che la cassa ha incassato sotto **Incassato**. Nessuno dei due è aggiunto alla cifra. Una fattura pagata alla cassa è in **Incassato** e non nella riga.
 - Il periodo in corso è parziale; le sue cifre cambiano ancora.

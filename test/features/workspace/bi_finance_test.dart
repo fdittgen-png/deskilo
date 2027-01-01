@@ -54,8 +54,8 @@ Map<String, dynamic> _row({
   'computed_at': '2026-03-15T10:00:00Z',
 };
 
-/// March 2026: invoiced 1 234,56, collected 987,65; February: invoiced
-/// 1 000,00, collected 0 (measured).
+/// March 2026: invoiced 1 234,56 and 150,00 of it credited, collected 987,65; February: invoiced
+/// 1 000,00 and 150,00 of it credited, collected 0 (measured).
 class _Finance implements FinanceKpiRepository {
   final calls = <(String, String)>[];
   String comparedCurrency = 'EUR';
@@ -220,6 +220,17 @@ void main() {
       expect(mixed.quality, isNot(contains(KpiQuality.knownZero)));
     });
 
+    test('the credit notes are taken off; a month that only took back is below zero, and nothing is invented', () {
+      num? invoiced(Map<String, dynamic> row) =>
+          financeMeasure(financeSummaryFromJson(row), 'finance.invoiced').value(KpiAggregation.sum);
+      expect(invoiced(_row()), 108456);
+      expect(invoiced(_row(invoiced: '0', credit: '1000')), -1000);
+      expect(invoiced(_row(credit: null)), isNull, reason: 'one part is not known, so the amount is not');
+      final even = financeMeasure(financeSummaryFromJson(_row(invoiced: '15000')), 'finance.invoiced');
+      expect(even.value(KpiAggregation.sum), 0);
+      expect(even.quality, {KpiQuality.knownZero});
+    });
+
     test('a period is read as its whole months', () {
       expect(biMonths(const BiPeriod(BiGrain.month, 2026, 3)), (
         from: '2026-03',
@@ -249,14 +260,15 @@ void main() {
       'what they are not', (tester) async {
     final finance = await _pump(tester);
     await _open(tester, '/bi');
-    expect(_in(tester, 'finance.invoiced', 'bi-value'), '€1,234.56');
+    expect(_in(tester, 'finance.invoiced', 'bi-value'), '€1,084.56');
     expect(_in(tester, 'finance.collected', 'bi-value'), '€987.65');
     expect(finance.calls, [
       ('2026-03', '2026-03'),
     ], reason: 'both cards read one summary');
     expect(
-      find.textContaining('credit notes €150.00, shown apart'),
+      find.textContaining('credit notes €150.00, taken off'),
       findsOneWidget,
+      reason: 'what was taken off is named',
     );
     expect(find.textContaining('not over'), findsNothing);
     expect(
@@ -275,7 +287,7 @@ void main() {
       till: {'till_sales_minor': '82134', 'till_corrections_minor': '500', 'till_sales': 20, 'till_received_minor': '81000'},
     );
     await _open(tester, '/bi');
-    expect(_in(tester, 'finance.invoiced', 'bi-value'), '€1,234.56');
+    expect(_in(tester, 'finance.invoiced', 'bi-value'), '€1,084.56');
     expect(_in(tester, 'finance.collected', 'bi-value'), '€987.65');
     expect(
       find.textContaining('Sales at the till, not in this figure: €821.34 from 20 sales, with corrections of €5.00 taken off'),
@@ -308,7 +320,7 @@ void main() {
     await _open(tester, '/bi?cmp=previous');
     expect(
       _in(tester, 'finance.invoiced', 'bi-compared'),
-      'February 2026: €1,000.00 (+€234.56 (+23.5%))',
+      'February 2026: €850.00 (+€234.56 (+27.6%))',
     );
     expect(
       _in(tester, 'finance.collected', 'bi-compared'),
@@ -393,7 +405,7 @@ void main() {
     addTearDown(live.dispose);
     final finance = await _pump(tester, live: live);
     await _open(tester, '/bi?cards=finance.invoiced');
-    expect(_in(tester, 'finance.invoiced', 'bi-value'), '€1,234.56');
+    expect(_in(tester, 'finance.invoiced', 'bi-value'), '€1,084.56');
     final asked = finance.calls.length;
 
     // The server now refuses this reader, and the reader's rights change

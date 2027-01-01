@@ -231,6 +231,13 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
           ),
         ),
+      // Beforehand, so that nobody takes the longer number for a mistake.
+      if (_draft.longerFrom case final from?)
+        Padding(
+          key: ValueKey('number-sequence-longer-${_draft.journal}'),
+          padding: const EdgeInsets.only(top: AppSpacing.xs),
+          child: Text(l10n.numberSequenceLonger('$from'), style: theme.textTheme.bodySmall),
+        ),
       // #2356 — a credit note draws from its own series only once
       // the series was saved; until then it takes an invoice number.
       if (_creditNoteUnsaved)

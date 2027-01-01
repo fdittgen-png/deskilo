@@ -2517,6 +2517,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li><strong>¿No puede aplicarlo usted?</strong> Entonces solo está <strong>Guardar borrador</strong>, y el formulario dice quién puede aplicarlo. Esa persona abre el borrador en <strong>Compras</strong> y toca <strong>Aplicar a su factura</strong>. Registrarlo requiere <strong>Registrar facturas de proveedor</strong>, aplicarlo requiere <strong>Aprobar gastos</strong>.</li>
+<li><strong>¿El proveedor solo ha bajado el precio?</strong> En esa línea, elija <strong>El precio</strong> en <strong>¿Por qué es el abono?</strong> e introduzca el <strong>Importe sin IVA</strong>: no se devuelve ningún artículo, y la página del abono dice si los artículos en stock valen menos.</li>
 <li><strong>Una factura retenida</strong> se libera sola en cuanto lo que todavía cobra coincide con la mercancía aceptada.</li>
 <li><strong>Una factura pagada</strong> sigue pagada: el proveedor le debe lo que el abono devuelve. Cuando llegue el dinero, elija el abono en ese movimiento: véase <a href="#user.money.bank.lines">Asignar los movimientos bancarios</a>.</li>
 <li><strong>La factura y sus abonos se nombran entre sí.</strong> La factura los muestra en <strong>Abonos de esta factura</strong>, cada uno como <strong>Aplicado</strong>, <strong>Aún no aplicado</strong> o <strong>Retirado</strong>; el abono nombra la factura que corrige. Toque uno para abrirlo. Mientras un borrador ya devuelva toda la mercancía rechazada, el pedido muestra en su lugar <strong>Abrir el borrador del abono</strong>.</li>
@@ -4953,7 +4954,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4>Organización</h4>
 <p><strong>Sedes</strong>: las direcciones de la empresa y las plantas de cada una.</p>
 <p><strong>Profesionales</strong>: véase <a href="#user.sessions.practitioners">Profesionales</a>.</p>
-<p><strong>Series de numeración</strong>: cómo numera cada diario sus documentos (prefijo, fecha, dígitos, reinicio del contador), cuando la función <strong>Series de numeración</strong> está activa y tiene <strong>Gestionar tarifas y reglas de facturación</strong>. La tarjeta abre <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/number-sequences">Series de numeración</a>.</p>
+<p><strong>Series de numeración</strong>: cómo numera cada diario sus documentos (prefijo, fecha, dígitos, reinicio del contador), cuando la función <strong>Series de numeración</strong> está activa y tiene <strong>Gestionar tarifas y reglas de facturación</strong>. La tarjeta abre <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/number-sequences">Series de numeración</a>. Cuando una serie ha usado casi todos sus dígitos, su tarjeta dice a partir de qué número tienen uno más.</p>
 <p><strong>Políticas de conservación</strong> y <strong>Almacenes de datos</strong>, cuando la empresa lleva sus registros de privacidad (consulte <a href="#user.workspace.settings.privacy-records">Registros de privacidad</a>).</p>
 </div></article><article class="section no-media" id="user.sessions.rooms" data-roles="admin owner"><header><h3>Salas de sesiones <a class="permalink" href="#user.sessions.rooms" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrador/a</span><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Lleva las salas donde se dan sus sesiones: su tipo y cuántas personas caben en cada una.</p>
 <h4 class="lbl lbl-steps">Pasos</h4>
@@ -7544,6 +7545,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ul>
 <li>Un cliente con alquileres hasta hoy que no están en ninguna factura tiene su propia entrada en <strong>Pendiente</strong>: su nombre, el número de alquileres, el importe y <strong>Facturar</strong>. El botón abre una factura nueva con esos alquileres; la página del cliente muestra la misma línea. Las fechas posteriores de un alquiler repetido esperan hasta que llega su día.</li>
 <li>Una factura que no se emitió por sí sola tiene una entrada en <strong>Pendiente</strong>; los gastos previstos y las ejecuciones que no se completaron tienen otra. <strong>Ver los motivos</strong> abre la lista: el cliente, el mes, el motivo y un botón. <strong>Abrir cliente</strong> lleva a la dirección que falta; de vuelta en la lista, pulse <strong>Emitir</strong>. La línea desaparece en cuanto existe la factura. Consulte <a href="#calendario-de-facturaci%C3%B3n">Calendario de facturación</a>.</li>
+<li><strong>Facturado en</strong> cuenta las mismas facturas que el resumen, el análisis del negocio y el registro, y descuenta las notas de crédito emitidas en el mes: una factura cuenta en su mes de facturación y, si no tiene, en el mes en que se emitió. El registro abierto desde una cifra muestra las facturas que la forman.</li>
 <li>Una nota de crédito que la empresa debe nunca cuenta como lo que le deben: espera en <strong>Pagar reembolsos</strong>.</li>
 <li>Cada estado es una palabra además de un color: <strong>Vence hoy</strong>, <strong>Pago recibido · por conciliar</strong>, <strong>Esperando la confirmación del cliente</strong>, <strong>En pausa</strong>. Una factura está en retraso a partir del día siguiente a su vencimiento: solo entonces cuenta los días de retraso y se ofrece un recordatorio.</li>
 <li>Sus propias facturas están en sus finanzas, en <strong>Mis propias facturas</strong>.</li>
@@ -8115,6 +8117,8 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Solo ve los análisis que tiene permiso para leer.</li>
+<li>Facturado es todo lo que la empresa ha facturado, el mismo importe en cada página. Una factura cuenta en su mes de facturación; una sin mes de facturación, como una factura suelta o la de un pedido, en el mes en que se emitió. Un abono se descuenta en el mes en que se emitió, y la línea bajo la cifra lo nombra; un mes en el que solo se abonó queda por debajo de cero. Una factura anulada y su abono no cuentan.</li>
+<li>Las cifras de meses pasados pueden cambiar con esta regla: antes, algunas páginas dejaban fuera una factura sin mes de facturación.</li>
 <li>Cobrado son los pagos conciliados con facturas. No es un beneficio: en la cifra no entra ningún coste.</li>
 <li>Lo que usted vendió en caja está en una línea propia bajo <strong>Facturado</strong>, con las correcciones descontadas, y lo que la caja cobró, bajo <strong>Cobrado</strong>. Ninguno de los dos se suma a la cifra. Una factura pagada en caja está en <strong>Cobrado</strong> y no en la línea.</li>
 <li>El periodo actual es parcial; sus cifras todavía cambian.</li>
@@ -8261,11 +8265,12 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-steps">Pasos</h4>
 <ol>
 <li>Abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/status">Situación del espacio</a>. Elija los meses en <strong>Desde</strong> y <strong>Hasta</strong>.</li>
-<li>Lea <strong>Facturado</strong>, <strong>Abonos</strong>, <strong>Pagos conciliados</strong>, <strong>Pagos recibidos</strong>, <strong>Gastos reembolsados</strong>, <strong>Gastos repartidos</strong> y <strong>Créditos concedidos</strong>; <strong>Neto</strong> lo resume. Pulse la impresora para <strong>Imprimir la situación</strong>.</li>
+<li>Lea <strong>Facturado</strong>, <strong>Abonos descontados</strong>, <strong>Pagos conciliados</strong>, <strong>Pagos recibidos</strong>, <strong>Gastos reembolsados</strong>, <strong>Gastos repartidos</strong> y <strong>Créditos concedidos</strong>; <strong>Neto</strong> lo resume. Pulse la impresora para <strong>Imprimir la situación</strong>.</li>
 <li>Para el archivo anual, elija <strong>Archivo del ejercicio (zip)</strong> en las exportaciones de facturas.</li>
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
+<li><strong>Facturado</strong> es lo que dice también cualquier otra página para estos meses: los abonos ya están descontados y aparecen al lado.</li>
 <li><strong>Neto</strong> no es un beneficio ni un saldo bancario. Los pagos conciliados y los recibidos se solapan, así que no los sume.</li>
 <li>La situación aparece cuando la función <strong>Situación del espacio</strong> está activada.</li>
 <li>Un espacio de prueba produce archivos marcados DEV: no son la contabilidad real.</li>

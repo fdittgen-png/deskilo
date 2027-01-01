@@ -180,8 +180,8 @@ final _readers = <String, _Reader>{
   'session_walk_in_v1': RosterAnswer.fromJson,
   // invoices and payments
   'apply_payment_to_invoices': PaymentApplied.fromJson,
-  'business_receivables_page_v1': ReceivablesPage.fromJson,
-  'customer_statement_v1': CustomerStatement.fromJson,
+  'business_receivables_page_v1': (a) => ReceivablesPage.fromJson(a, clock: (at) => at),
+  'customer_statement_v1': (a) => CustomerStatement.fromJson(a, clock: (at) => at),
   'invoice_email_state_v1': InvoiceMailView.fromJson,
   'issue_standalone_invoice_v1': StandaloneIssued.fromJson,
   'member_account': (a) => MemberAccount.fromJson(_row(a)),

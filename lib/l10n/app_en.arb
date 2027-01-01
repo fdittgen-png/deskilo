@@ -9288,7 +9288,7 @@
   "@biFinanceInvoiced": {
     "description": "#1924 finance KPI / #1923 analyses picker"
   },
-  "biFinanceInvoicedBasis": "{count, plural, one{From 1 invoice; credit notes {credit}, shown apart} other{From {count} invoices; credit notes {credit}, shown apart}}",
+  "biFinanceInvoicedBasis": "{count, plural, one{From 1 invoice; credit notes {credit}, taken off} other{From {count} invoices; credit notes {credit}, taken off}}",
   "@biFinanceInvoicedBasis": {
     "description": "#1924 finance KPI / #1923 analyses picker",
     "placeholders": {
@@ -9300,7 +9300,7 @@
       }
     }
   },
-  "biFinanceInvoicedDefinition": "Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted); positive totals only.",
+  "biFinanceInvoicedDefinition": "Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted), each in its billing month or, if it has none, in the month it was issued; credit notes are taken off in the month they were issued.",
   "@biFinanceInvoicedDefinition": {
     "description": "#1924 finance KPI / #1923 analyses picker"
   },
@@ -17995,6 +17995,14 @@
   "@configurationLeftNotCarried": {
     "description": "Reason over the rows left out"
   },
+  "configurationLeftNumberDate": "Numbers issued here show more of the date than the configuration does, so one could come twice. Give these series another prefix here first; until then nothing is taken in:",
+  "@configurationLeftNumberDate": {
+    "description": "Reason over the number series that keep a configuration from being taken in"
+  },
+  "configurationLeftNumberPair": "In the configuration these numbers start again more often than they show their date, so one could come twice. Nothing is taken in:",
+  "@configurationLeftNumberPair": {
+    "description": "Reason over the number series that keep a configuration from being taken in"
+  },
   "configurationLeftOther": "This did not arrive.",
   "@configurationLeftOther": {
     "description": "Reason over rows left out with a code this app does not know"
@@ -18136,6 +18144,30 @@
     "description": "Preview: what the business said itself stays",
     "placeholders": {
       "part": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowNumberDate": "{part}, {name}: numbers issued here show more of the date than the configuration does, so a number could come twice. Give this series another prefix here first; until then this group is not applied.",
+  "@configurationRowNumberDate": {
+    "description": "A number series of a configuration that cannot be taken in: numbers issued here carry more of the date",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowNumberPair": "{part}, {name}: in the configuration the numbers start again more often than they show their date, so a number could come twice. This group is not applied.",
+  "@configurationRowNumberPair": {
+    "description": "A number series of a configuration that cannot be taken in: it starts again more often than it shows its date",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
         "type": "String"
       }
     }
@@ -57892,6 +57924,15 @@
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
   },
+  "numberSequenceLonger": "From {number} on, numbers are one digit longer.",
+  "@numberSequenceLonger": {
+    "description": "Under the next number of a series once nine tenths of the numbers with its digits are used; number is the first longer one and arrives formatted, such as 10000",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "numberSequenceNext": "Next number",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
@@ -58233,6 +58274,10 @@
   "onboardingNoVat": "You charge no VAT",
   "@onboardingNoVat": {
     "description": "On the last screen of the creation"
+  },
+  "onboardingNothingMade": "Nothing was created. Your entries are kept. You can change them and try again.",
+  "@onboardingNothingMade": {
+    "description": "Said on the last page of making a workspace after the server refused it: nothing exists, and every entry may be changed."
   },
   "onboardingOrdersProjects": "Quotes, orders, projects",
   "@onboardingOrdersProjects": {
@@ -71355,6 +71400,10 @@
       }
     }
   },
+  "quotaRequestOnTop": "What you send now comes on top.",
+  "@quotaRequestOnTop": {
+    "description": "In the request sheet, after what already waits (quotaRequestWaiting): the next request adds to it"
+  },
   "quotaRequestPending": "Request sent — waiting for validation.",
   "@quotaRequestPending": {
     "description": "Snackbar after a quota-extension request was submitted"
@@ -71362,6 +71411,15 @@
   "quotaRequestTitle": "Request extra half-days",
   "@quotaRequestTitle": {
     "description": "Title of the quota-extension request sheet"
+  },
+  "quotaRequestWaiting": "{halfDays, plural, one{You already asked for 1 extra half-day in this month, and it waits for validation.} other{You already asked for {halfDays} extra half-days in this month, and they wait for validation.}}",
+  "@quotaRequestWaiting": {
+    "description": "In the request sheet, above the number: what the person already asked for in the month and nobody decided yet",
+    "placeholders": {
+      "halfDays": {
+        "type": "int"
+      }
+    }
   },
   "quoteAmend": "Amend",
   "@quoteAmend": {
@@ -75971,6 +76029,14 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditNoteClosedPeriod": "This credit note is dated in a closed period of the books, so it stays. Only the owner can reopen the period.",
+  "@refusalSupplierCreditNoteClosedPeriod": {
+    "description": "Refuses to take back a credit note dated in a closed period."
+  },
+  "refusalSupplierCreditNoteUsed": "A part of this credit note already paid another bill, or the supplier paid it back. Undo that first. Nothing was changed.",
+  "@refusalSupplierCreditNoteUsed": {
+    "description": "Refuses to take back a credit note of which something was used."
+  },
   "refusalSupplierCreditUsedUp": "Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.",
   "@refusalSupplierCreditUsedUp": {
     "description": "Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left."
@@ -77747,7 +77813,7 @@
   "@reportFieldMeaningStatusFrom": {
     "description": "#966 report guide: meaning of status_from"
   },
-  "reportFieldMeaningStatusInvoiced": "What the workspace invoiced",
+  "reportFieldMeaningStatusInvoiced": "What the workspace invoiced, credit notes taken off",
   "@reportFieldMeaningStatusInvoiced": {
     "description": "#966 report guide: meaning of status_invoiced"
   },
@@ -78481,6 +78547,10 @@
   "@requestAccept": {
     "description": "Shown as a text in message requests card (directory)."
   },
+  "requestApprovedMeanwhile": "Your request had arrived and is already approved.",
+  "@requestApprovedMeanwhile": {
+    "description": "In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it had been filed and was approved meanwhile"
+  },
   "requestBlock": "Block",
   "@requestBlock": {
     "description": "Shown as a text in message requests card (directory)."
@@ -78561,6 +78631,10 @@
   "@requestIgnore": {
     "description": "Shown as a text in message requests card (directory)."
   },
+  "requestNoLongerStands": "Your request had arrived and no longer stands: it was declined or has ended. Sending it again makes a new request.",
+  "@requestNoLongerStands": {
+    "description": "In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it had been filed and was declined, ran out or was ended meanwhile; what is sent next is a new request"
+  },
   "requestPersonAway": "The person it is about is not active at the moment. It waits until they are, or until whoever asked takes it back.",
   "@requestPersonAway": {
     "description": "Under a waiting request about a person with an account who is paused or has left"
@@ -78578,9 +78652,17 @@
       }
     }
   },
+  "requestStandsUnread": "Your request is recorded. Whether it still waits could not be read.",
+  "@requestStandsUnread": {
+    "description": "In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it is filed, and what became of it could not be read"
+  },
   "requestSubjectLeft": "The person it is about was not asked: they had left.",
   "@requestSubjectLeft": {
     "description": "Under the decisions of a request: the person it is about had left the workspace and was not asked"
+  },
+  "requestUnanswered": "The answer did not arrive, so your request may already be recorded. Send it again as it is: it is recorded only once.",
+  "@requestUnanswered": {
+    "description": "In the form of a request (a recurring expense, more half days) whose answer was lost: it may stand, and sending it again files it once"
   },
   "requestWithdraw": "Withdraw",
   "@requestWithdraw": {
@@ -80666,6 +80748,15 @@
   "scheduleDaily": "daily",
   "@scheduleDaily": {
     "description": "Shown as a text in expense schedule sheet (money)."
+  },
+  "scheduleDetailRefused": "{detail, select, vat{The recurring expense is recorded, but its VAT was not taken. Correct the VAT or choose none, and send it again: it is not recorded twice.} other{The recurring expense is recorded, but its supplier was not taken. Choose another supplier or none, and send it again: it is not recorded twice.}}",
+  "@scheduleDetailRefused": {
+    "description": "Above the entries of a recurring expense that is recorded while its VAT (vat) or its supplier (supplier) was refused; the reason is said apart",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
   },
   "scheduleEndsOn": "Until (optional)",
   "@scheduleEndsOn": {
@@ -87251,7 +87342,7 @@
   "@settingHintPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingHintPresenceResyncAfterAwayMinutes": "Minutes the app must have been out of sight (in the background, a hidden tab, a sleeping kiosk) before it re-reads everything it shows when it comes back. Switching windows never re-reads; a lost live connection always does.",
+  "settingHintPresenceResyncAfterAwayMinutes": "Minutes the app must have been out of sight (in the background, a hidden tab, a sleeping kiosk) before it re-reads everything it shows when it comes back. Switching windows never re-reads; a lost live connection always does. A list without live updates, such as the purchase orders or the bank movements, is also read again when you open its page and it is older than this.",
   "@settingHintPresenceResyncAfterAwayMinutes": {
     "description": "#3098 settings: Setting hint."
   },
@@ -94227,7 +94318,7 @@
   "@statusAwaiting": {
     "description": "#934 workspace status / repartition wizard: statusAwaiting"
   },
-  "statusCreditNotes": "Credit notes",
+  "statusCreditNotes": "Credit notes taken off",
   "@statusCreditNotes": {
     "description": "#934 workspace status / repartition wizard: statusCreditNotes"
   },
@@ -94251,7 +94342,7 @@
   "@statusNet": {
     "description": "#934 workspace status / repartition wizard: statusNet"
   },
-  "statusNetExplanation": "This subtotal is invoiced amounts less credit notes, reimbursements and credits. It is neither profit nor a bank balance. Matched and received payments overlap and must not be added together.",
+  "statusNetExplanation": "This subtotal is what was invoiced, credit notes already taken off, less reimbursements and credits. It is neither profit nor a bank balance. Matched and received payments overlap and must not be added together.",
   "@statusNetExplanation": {
     "description": "Shown as the line under a title in workspace status screen (money)."
   },
@@ -99619,6 +99710,10 @@
       }
     }
   },
+  "supplierCreditNoteFor": "What is the credit for?",
+  "@supplierCreditNoteFor": {
+    "description": "Over the choice on one line of a credit note between goods and price."
+  },
   "supplierCreditNoteForBill": "For bill {reference}",
   "@supplierCreditNoteForBill": {
     "description": "The bill a credit note corrects.",
@@ -99627,6 +99722,14 @@
         "type": "String"
       }
     }
+  },
+  "supplierCreditNoteForGoods": "Goods that go back",
+  "@supplierCreditNoteForGoods": {
+    "description": "Choice on one line of a credit note: a quantity goes back to the supplier."
+  },
+  "supplierCreditNoteForPrice": "The price",
+  "@supplierCreditNoteForPrice": {
+    "description": "Choice on one line of a credit note: the supplier lowers the price and the goods stay."
   },
   "supplierCreditNoteHint": "The supplier takes back part of a bill",
   "@supplierCreditNoteHint": {
@@ -99676,6 +99779,14 @@
   "@supplierCreditNotePaidBills": {
     "description": "Heading over the paid bills a credit note can name."
   },
+  "supplierCreditNotePriceAmount": "Amount before VAT",
+  "@supplierCreditNotePriceAmount": {
+    "description": "Field of one line of a credit note for the price."
+  },
+  "supplierCreditNotePriceHint": "No goods go back",
+  "@supplierCreditNotePriceHint": {
+    "description": "Under the amount field of a credit for the price, and on its line on the page of the credit note."
+  },
   "supplierCreditNoteQuantity": "Quantity taken back",
   "@supplierCreditNoteQuantity": {
     "description": "Field of one line of a credit note."
@@ -99692,6 +99803,15 @@
   "@supplierCreditNoteSaveApply": {
     "description": "Button: saves the credit note and sets it against its bill."
   },
+  "supplierCreditNoteSoldLess": "The goods sold or used since cost {amount} less.",
+  "@supplierCreditNoteSoldLess": {
+    "description": "On an applied credit note for the price: its part for the goods that left the stock; the amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "supplierCreditNoteStateApplied": "Applied",
   "@supplierCreditNoteStateApplied": {
     "description": "State of a credit note listed on its bill: set against it."
@@ -99704,6 +99824,23 @@
   "@supplierCreditNoteStateWithdrawn": {
     "description": "State of a credit note listed on its bill: given up."
   },
+  "supplierCreditNoteStockAtOrder": "The value of the stock stays: the goods are counted at the price of the order.",
+  "@supplierCreditNoteStockAtOrder": {
+    "description": "On an applied credit note that only takes back what the bill charged above the order."
+  },
+  "supplierCreditNoteStockLess": "The goods in stock are worth {amount} less.",
+  "@supplierCreditNoteStockLess": {
+    "description": "On an applied credit note for the price: what the goods still there lost in value, before VAT; the amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteStockSame": "The value of the stock does not change.",
+  "@supplierCreditNoteStockSame": {
+    "description": "On an applied credit note for the price whose goods were not put into stock."
+  },
   "supplierCreditNoteSupplierOwes": "The supplier then owes you {amount}",
   "@supplierCreditNoteSupplierOwes": {
     "description": "Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.",
@@ -99712,6 +99849,26 @@
         "type": "String"
       }
     }
+  },
+  "supplierCreditNoteTakeBack": "Take the credit note back",
+  "@supplierCreditNoteTakeBack": {
+    "description": "Button on an applied credit note, and title of its dialog."
+  },
+  "supplierCreditNoteTakeBackNote": "The bill, the stock and the books go back to what they were before the credit note.",
+  "@supplierCreditNoteTakeBackNote": {
+    "description": "In the dialog that takes a credit note back."
+  },
+  "supplierCreditNoteTakeBackReason": "Why is it taken back?",
+  "@supplierCreditNoteTakeBackReason": {
+    "description": "Field of the dialog that takes a credit note back."
+  },
+  "supplierCreditNoteTakeBackRefused": "The credit note was not taken back. Nothing was changed.",
+  "@supplierCreditNoteTakeBackRefused": {
+    "description": "The server refused to take a credit note back."
+  },
+  "supplierCreditNoteTakenBack": "Credit note taken back",
+  "@supplierCreditNoteTakenBack": {
+    "description": "Said once a credit note was taken back."
   },
   "supplierCreditNoteTitle": "Credit note of a supplier",
   "@supplierCreditNoteTitle": {

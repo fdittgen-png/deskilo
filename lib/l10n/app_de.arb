@@ -3591,8 +3591,8 @@
   "biFinanceComputed": "Berechnet am {date}",
   "biFinanceCurrencyMix": "Dieser Zeitraum enthält Beträge in einer anderen Währung; verschiedene Währungen werden nicht addiert, daher wird kein Betrag gezeigt.",
   "biFinanceInvoiced": "Fakturiert",
-  "biFinanceInvoicedBasis": "{count, plural, one{Aus 1 Rechnung; Gutschriften {credit}, gesondert ausgewiesen} other{Aus {count} Rechnungen; Gutschriften {credit}, gesondert ausgewiesen}}",
-  "biFinanceInvoicedDefinition": "Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen); nur positive Summen.",
+  "biFinanceInvoicedBasis": "{count, plural, one{Aus 1 Rechnung; Gutschriften {credit}, abgezogen} other{Aus {count} Rechnungen; Gutschriften {credit}, abgezogen}}",
+  "biFinanceInvoicedDefinition": "Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen), jede in ihrem Abrechnungsmonat oder, wenn sie keinen hat, im Monat der Ausstellung; Gutschriften werden im Monat ihrer Ausstellung abgezogen.",
   "biFinanceInvoicedZero": "Gemessen: Es wurde nichts fakturiert.",
   "biFinanceLastChange": "Letzte Änderung der Quelle: {date}",
   "biFinanceNotExact": "Ein Betrag ist zu groß, um exakt angezeigt zu werden, und wird daher nicht gezeigt.",
@@ -6594,6 +6594,8 @@
   "configurationLeftFeature": "Dieses Unternehmen nutzt nicht, wozu das gehört, deshalb ist es nicht angekommen:",
   "configurationLeftKeptHere": "Das hat dieses Unternehmen selbst angegeben, und es behält es:",
   "configurationLeftNotCarried": "Eine Konfiguration trägt das nicht, deshalb bleibt es, wie es ist:",
+  "configurationLeftNumberDate": "Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine könnte also doppelt vorkommen. Geben Sie diesen Serien hier zuerst ein anderes Präfix; bis dahin wird nichts übernommen:",
+  "configurationLeftNumberPair": "In der Konfiguration beginnen diese Nummern öfter neu, als sie ihr Datum zeigen, eine könnte also doppelt vorkommen. Es wird nichts übernommen:",
   "configurationLeftOther": "Das ist nicht angekommen.",
   "configurationLeftPermission": "Das dürfen Sie nicht ändern, deshalb bleibt es, wie es ist:",
   "configurationLeftPrice": "Die Konfiguration nennt keinen Preis; geben Sie hier einen an:",
@@ -6613,6 +6615,8 @@
   "configurationRowChangedHere": "{part}: „{name}“ wurde hier geändert. Das bleibt, wie es ist: {fields}.",
   "configurationRowClash": "{part}: „{name}“ bleibt, wie es ist. Dieses Unternehmen hat etwas Eigenes mit diesem Namen.",
   "configurationRowKeptHere": "{part}: Was dieses Unternehmen selbst angegeben hat, bleibt, wie es ist.",
+  "configurationRowNumberDate": "{part}, {name}: Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine Nummer könnte also doppelt vorkommen. Geben Sie dieser Serie hier zuerst ein anderes Präfix; bis dahin wird diese Gruppe nicht angewendet.",
+  "configurationRowNumberPair": "{part}, {name}: In der Konfiguration beginnen die Nummern öfter neu, als sie ihr Datum zeigen, eine Nummer könnte also doppelt vorkommen. Diese Gruppe wird nicht angewendet.",
   "configurationRowOther": "{part}: „{name}“ bitte ansehen.",
   "configurationStillToDo": "Hier noch zu tun",
   "configureWorkspaceTitle": "Bereich konfigurieren",
@@ -22096,6 +22100,7 @@
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
   },
+  "numberSequenceLonger": "Ab {number} haben die Nummern eine Stelle mehr.",
   "numberSequenceNext": "Nächste Nummer",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
@@ -22200,6 +22205,7 @@
   "onboardingKindsUnread": "Die Arten von Unternehmen konnten nicht gelesen werden.",
   "onboardingMoreKinds": "Wir machen auch …",
   "onboardingNoVat": "Sie berechnen keine Umsatzsteuer",
+  "onboardingNothingMade": "Es wurde nichts erstellt. Die Eingaben bleiben erhalten. Sie können sie ändern und es erneut versuchen.",
   "onboardingOrdersProjects": "Angebote, Aufträge, Projekte",
   "onboardingPlansLoading": "Pläne werden geladen…",
   "onboardingRateBecomesUsual": "{rate} wird Ihr üblicher Satz.",
@@ -26522,8 +26528,10 @@
   "quotaRequestButton": "Zusätzliche halbe Tage beantragen",
   "quotaRequestCountLabel": "Anzahl halber Tage",
   "quotaRequestExplainer": "Ihre Reservierungen sind durch Ihr Abo begrenzt. Zusätzliche halbe Tage für {period} gelten nach der Freigabe.",
+  "quotaRequestOnTop": "Was Sie jetzt senden, kommt hinzu.",
   "quotaRequestPending": "Antrag gesendet — wartet auf Freigabe.",
   "quotaRequestTitle": "Zusätzliche halbe Tage beantragen",
+  "quotaRequestWaiting": "{halfDays, plural, one{Sie haben für diesen Monat schon 1 zusätzlichen halben Tag beantragt, er wartet auf Freigabe.} other{Sie haben für diesen Monat schon {halfDays} zusätzliche halbe Tage beantragt, sie warten auf Freigabe.}}",
   "quoteAmend": "Ändern",
   "quoteAmountsOnSend": "Die Beträge werden beim Senden des Angebots aus Ihren eigenen Steuereinstellungen berechnet.",
   "quoteAnswerAccepted": "Der Kunde hat angenommen",
@@ -27728,6 +27736,8 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditNoteClosedPeriod": "Diese Gutschrift liegt in einem abgeschlossenen Buchungszeitraum und bleibt deshalb bestehen. Nur der Inhaber kann den Zeitraum wieder öffnen.",
+  "refusalSupplierCreditNoteUsed": "Ein Teil dieser Gutschrift hat bereits eine andere Rechnung beglichen, oder der Lieferant hat ihn zurückgezahlt. Machen Sie das zuerst rückgängig. Nichts wurde geändert.",
   "refusalSupplierCreditUsedUp": "Von dieser Gutschrift ist nichts mehr übrig: Eine Rechnung oder eine andere Bewegung hat sie inzwischen aufgebraucht. Nichts wurde geändert.",
   "refusalSupplierReferenceTaken": "Diese Rechnungsnummer ist für diesen Lieferanten bereits erfasst, auch wenn jene Rechnung storniert oder gutgeschrieben wurde.",
   "refusalSupplierRefundClosedPeriod": "Diese Bewegung liegt in einem abgeschlossenen Buchungszeitraum und kann der Gutschrift nicht zugeordnet werden. Nichts wurde geändert; nur der Inhaber kann den Zeitraum wieder öffnen.",
@@ -28864,7 +28874,7 @@
   "@reportFieldMeaningStatusFrom": {
     "description": "#966 report guide: meaning of status_from"
   },
-  "reportFieldMeaningStatusInvoiced": "Was der Raum in Rechnung stellte",
+  "reportFieldMeaningStatusInvoiced": "Was der Raum in Rechnung stellte, Gutschriften abgezogen",
   "@reportFieldMeaningStatusInvoiced": {
     "description": "#966 report guide: meaning of status_invoiced"
   },
@@ -29452,6 +29462,7 @@
   "reportsColumnName": "Bericht",
   "reportsTools": "Werkzeuge",
   "requestAccept": "Annehmen",
+  "requestApprovedMeanwhile": "Ihre Anfrage war angekommen und ist schon freigegeben.",
   "requestBlock": "Blockieren",
   "requestDecideFailed": "Ihre Entscheidung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
   "requestDecideYourself": "Selbst entscheiden",
@@ -29463,10 +29474,13 @@
   "requestFigureShare": "{figure} der Vollzeit",
   "requestFiguresFrom": "{figures}, ab {date}",
   "requestIgnore": "Ignorieren",
+  "requestNoLongerStands": "Ihre Anfrage war angekommen, gilt aber nicht mehr: Sie wurde abgelehnt oder ist beendet. Wenn Sie sie erneut senden, ist es eine neue Anfrage.",
   "requestPersonAway": "Die betroffene Person ist im Moment nicht aktiv. Die Anfrage wartet, bis sich das ändert oder bis sie zurückgenommen wird.",
   "requestRuleStuck": "Nach ihrer Regel kann sie im Moment niemand abschließen.",
   "requestSince": "Wartet seit: {when}",
+  "requestStandsUnread": "Ihre Anfrage ist erfasst. Ob sie noch wartet, konnte nicht gelesen werden.",
   "requestSubjectLeft": "Die betroffene Person wurde nicht gefragt: Sie war bereits ausgetreten.",
+  "requestUnanswered": "Die Antwort ist nicht angekommen, Ihre Anfrage kann also schon erfasst sein. Senden Sie sie unverändert erneut: Sie wird nur einmal erfasst.",
   "requestWithdraw": "Zurückziehen",
   "requestWithdrawBody": "Es ändert sich nichts, und niemand wird mehr gefragt. Sie können später erneut anfragen.",
   "requestWithdrawFailed": "Die Anfrage konnte nicht zurückgezogen werden. Versuchen Sie es erneut.",
@@ -30467,6 +30481,7 @@
   "scheduleBusinessSupplierMissing": "Ein Vertrag, den das Unternehmen zahlt, braucht seinen Lieferanten.",
   "scheduleCancel": "Diesen Plan beenden",
   "scheduleDaily": "täglich",
+  "scheduleDetailRefused": "{detail, select, vat{Die wiederkehrende Ausgabe ist erfasst, ihre Umsatzsteuer wurde aber nicht übernommen. Berichtigen Sie die Umsatzsteuer oder wählen Sie keine und senden Sie die Ausgabe erneut: Sie wird nicht doppelt erfasst.} other{Die wiederkehrende Ausgabe ist erfasst, ihr Lieferant wurde aber nicht übernommen. Wählen Sie einen anderen Lieferanten oder keinen und senden Sie die Ausgabe erneut: Sie wird nicht doppelt erfasst.}}",
   "scheduleEndsOn": "Bis (optional)",
   "scheduleEveryDays": "{count, plural, one{jeden Tag} other{alle {count} Tage}}",
   "scheduleEveryLabel": "Alle",
@@ -32760,7 +32775,7 @@
   "@settingHintPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingHintPresenceResyncAfterAwayMinutes": "Minuten, die die App außer Sicht gewesen sein muss (im Hintergrund, verdeckter Tab, schlafendes Kiosk-Gerät), bevor sie beim Zurückkehren alles neu lädt, was sie zeigt. Ein Fensterwechsel lädt nie neu; eine verlorene Live-Verbindung immer.",
+  "settingHintPresenceResyncAfterAwayMinutes": "Minuten, die die App außer Sicht gewesen sein muss (im Hintergrund, verdeckter Tab, schlafendes Kiosk-Gerät), bevor sie beim Zurückkehren alles neu lädt, was sie zeigt. Ein Fensterwechsel lädt nie neu; eine verlorene Live-Verbindung immer. Eine Liste ohne Live-Aktualisierung, etwa die Bestellungen oder die Bankbewegungen, wird auch neu geladen, wenn man ihre Seite öffnet und sie älter ist.",
   "settingHintPrivacyMemberSelfService": "true: Ein Mitglied kann seine Daten in der App selbst exportieren und löschen. false: Es stellt eine Betroffenenanfrage, die der oder die Verantwortliche für personenbezogene Daten bearbeitet. Inhaber:innen und diese Rolle werden nie blockiert, und eine Anfrage kann immer gestellt werden.",
   "settingHintProjectMemberTimeReview": "Eingeschaltet zählt die Zeit, die ein Mitglied auf einem Projekt erfasst, erst, wenn jemand Berechtigtes sie annimmt. Ausgeschaltet zählt sie sofort.",
   "settingHintPurchaseItemCostMethod": "Der Durchschnitt: jeder genehmigte Einkauf des Artikels bis zum Ende des Zeitraums, nach Stückzahl gewichtet. Der letzte Einkauf: der jüngste bis dahin. Es ändert keinen Beleg, nur die Margen.",
@@ -35267,7 +35282,7 @@
   "@statusAwaiting": {
     "description": "#934 workspace status / repartition wizard: statusAwaiting"
   },
-  "statusCreditNotes": "Gutschriften",
+  "statusCreditNotes": "Abgezogene Gutschriften",
   "@statusCreditNotes": {
     "description": "#934 workspace status / repartition wizard: statusCreditNotes"
   },
@@ -35291,7 +35306,7 @@
   "@statusNet": {
     "description": "#934 workspace status / repartition wizard: statusNet"
   },
-  "statusNetExplanation": "Diese Zwischensumme entspricht Rechnungsbeträgen abzüglich Gutschriften, Erstattungen und Guthaben. Sie ist weder Gewinn noch Bankguthaben. Zugeordnete und eingegangene Zahlungen überschneiden sich und dürfen nicht addiert werden.",
+  "statusNetExplanation": "Diese Zwischensumme ist der fakturierte Betrag, von dem die Gutschriften schon abgezogen sind, abzüglich Erstattungen und Guthaben. Sie ist weder Gewinn noch Bankguthaben. Zugeordnete und eingegangene Zahlungen überschneiden sich und dürfen nicht addiert werden.",
   "statusPaymentsMatched": "Zugeordnete Zahlungen",
   "@statusPaymentsMatched": {
     "description": "#934 workspace status / repartition wizard: statusPaymentsMatched"
@@ -37467,7 +37482,10 @@
   "supplierCreditNoteCorrects": "Korrigiert die Rechnung {reference}",
   "supplierCreditNoteDate": "Datum der Gutschrift",
   "supplierCreditNoteDateBefore": "Das ist vor dem Datum der Rechnung, {date}.",
+  "supplierCreditNoteFor": "Wofür ist die Gutschrift?",
   "supplierCreditNoteForBill": "Zur Rechnung {reference}",
+  "supplierCreditNoteForGoods": "Ware, die zurückgeht",
+  "supplierCreditNoteForPrice": "Den Preis",
   "supplierCreditNoteHint": "Der Lieferant nimmt einen Teil einer Rechnung zurück",
   "supplierCreditNoteLines": "Was zurückgenommen wird",
   "supplierCreditNoteListed": "Gutschriften zu dieser Rechnung",
@@ -37480,14 +37498,25 @@
   "supplierCreditNoteOpenDraft": "Entwurf der Gutschrift öffnen",
   "supplierCreditNoteOtherBill": "Andere Rechnung wählen",
   "supplierCreditNotePaidBills": "Bezahlte Rechnungen",
+  "supplierCreditNotePriceAmount": "Betrag ohne MwSt.",
+  "supplierCreditNotePriceHint": "Es geht keine Ware zurück",
   "supplierCreditNoteQuantity": "Zurückgenommene Menge",
   "supplierCreditNoteRecord": "Gutschrift erfassen",
   "supplierCreditNoteRefused": "Die Gutschrift wurde nicht gespeichert. Ihre Eingaben sind noch da; versuchen Sie es erneut.",
   "supplierCreditNoteSaveApply": "Speichern und anwenden",
+  "supplierCreditNoteSoldLess": "Die seither verkaufte oder verbrauchte Ware hat {amount} weniger gekostet.",
   "supplierCreditNoteStateApplied": "Angewendet",
   "supplierCreditNoteStateWaiting": "Noch nicht angewendet",
   "supplierCreditNoteStateWithdrawn": "Zurückgezogen",
+  "supplierCreditNoteStockAtOrder": "Der Wert des Lagers bleibt: Die Ware ist mit dem Preis der Bestellung gezählt.",
+  "supplierCreditNoteStockLess": "Die Ware am Lager ist {amount} weniger wert.",
+  "supplierCreditNoteStockSame": "Der Wert des Lagers ändert sich nicht.",
   "supplierCreditNoteSupplierOwes": "Der Lieferant schuldet Ihnen danach {amount}",
+  "supplierCreditNoteTakeBack": "Gutschrift zurücknehmen",
+  "supplierCreditNoteTakeBackNote": "Rechnung, Lager und Buchhaltung stehen danach wieder wie vor der Gutschrift.",
+  "supplierCreditNoteTakeBackReason": "Warum wird sie zurückgenommen?",
+  "supplierCreditNoteTakeBackRefused": "Die Gutschrift wurde nicht zurückgenommen. Nichts wurde geändert.",
+  "supplierCreditNoteTakenBack": "Gutschrift zurückgenommen",
   "supplierCreditNoteTitle": "Gutschrift eines Lieferanten",
   "supplierCreditNoteUnreadable": "Geben Sie eine Zahl ein, zum Beispiel 5",
   "supplierCreditNoteWaits": "Sie wird als Entwurf gespeichert. Eine andere Person, die Ausgaben genehmigt, muss sie anwenden.",

@@ -240,6 +240,14 @@ class PurchaseCommands {
     );
   }
 
+  /// Takes the applied credit note [credit] back for a [reason] under [requestId] (the same id retries the same step); null,
+  /// nothing sent, for any other document. A refusal propagates.
+  Future<PurchaseState?> takeBackCredit(String workspaceId, PurchaseDetail credit, {required String reason, required String requestId}) async {
+    final s = credit.summary;
+    if (s.kind != PurchaseKind.creditNote || s.state != PurchaseState.approved || s.withdrawal != null) return null;
+    return _repository.takeBackCreditNote(workspaceId, s.id, credit.revision, reason: reason, requestId: requestId);
+  }
+
   /// Offsets [amountCents] of [claim] against an open invoice of the same
   /// member that still owes at least that much; null, nothing sent, when the
   /// amount cannot be.

@@ -3591,8 +3591,8 @@
   "biFinanceComputed": "Calculado el {date}",
   "biFinanceCurrencyMix": "Este periodo contiene importes en otra moneda; monedas distintas no se suman, así que no se muestra ninguno.",
   "biFinanceInvoiced": "Facturado",
-  "biFinanceInvoicedBasis": "{count, plural, one{De 1 factura; abonos {credit}, mostrados aparte} other{De {count} facturas; abonos {credit}, mostrados aparte}}",
-  "biFinanceInvoicedDefinition": "Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas); solo totales positivos.",
+  "biFinanceInvoicedBasis": "{count, plural, one{De 1 factura; abonos {credit}, descontados} other{De {count} facturas; abonos {credit}, descontados}}",
+  "biFinanceInvoicedDefinition": "Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas), cada una en su mes de facturación o, si no tiene, en el mes en que se emitió; los abonos se descuentan en el mes en que se emitieron.",
   "biFinanceInvoicedZero": "Medido: no se facturó nada.",
   "biFinanceLastChange": "Último cambio en la fuente: {date}",
   "biFinanceNotExact": "Un importe es demasiado grande para mostrarlo con exactitud, así que no se muestra.",
@@ -6594,6 +6594,8 @@
   "configurationLeftFeature": "Este negocio no usa la función a la que pertenece, por eso no llegó:",
   "configurationLeftKeptHere": "Este negocio lo indicó y lo conserva:",
   "configurationLeftNotCarried": "Una configuración no lleva esto, por eso queda como está:",
+  "configurationLeftNumberDate": "Los números emitidos aquí muestran más de la fecha que la configuración, así que uno podría repetirse. Dé antes otro prefijo a estas series aquí; hasta entonces no se incorpora nada:",
+  "configurationLeftNumberPair": "En la configuración estos números vuelven a empezar más a menudo de lo que muestran su fecha, así que uno podría repetirse. No se incorpora nada:",
   "configurationLeftOther": "Esto no llegó.",
   "configurationLeftPermission": "No puede cambiar esto, por eso queda como está:",
   "configurationLeftPrice": "La configuración no indica precio; ponga uno aquí:",
@@ -6613,6 +6615,8 @@
   "configurationRowChangedHere": "{part}: «{name}» se cambió aquí. Esto queda como está: {fields}.",
   "configurationRowClash": "{part}: «{name}» queda como está. Este negocio tiene lo suyo con este nombre.",
   "configurationRowKeptHere": "{part}: lo que este negocio indicó queda como está.",
+  "configurationRowNumberDate": "{part}, {name}: los números emitidos aquí muestran más de la fecha que la configuración, así que un número podría repetirse. Dé antes otro prefijo a esta serie aquí; hasta entonces este grupo no se aplica.",
+  "configurationRowNumberPair": "{part}, {name}: en la configuración los números vuelven a empezar más a menudo de lo que muestran su fecha, así que un número podría repetirse. Este grupo no se aplica.",
   "configurationRowOther": "{part}: «{name}» necesita una revisión.",
   "configurationStillToDo": "Aún por hacer aquí",
   "configureWorkspaceTitle": "Configurar el espacio",
@@ -22096,6 +22100,7 @@
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
   },
+  "numberSequenceLonger": "A partir de {number}, los números tienen un dígito más.",
   "numberSequenceNext": "Próximo número",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
@@ -22200,6 +22205,7 @@
   "onboardingKindsUnread": "No se pudieron leer los tipos de negocio.",
   "onboardingMoreKinds": "También hacemos …",
   "onboardingNoVat": "No cobra IVA",
+  "onboardingNothingMade": "No se ha creado nada. Sus datos se conservan. Puede cambiarlos y volver a intentarlo.",
   "onboardingOrdersProjects": "Presupuestos, pedidos, proyectos",
   "onboardingPlansLoading": "Cargando los planos…",
   "onboardingRateBecomesUsual": "{rate} pasa a ser su tipo habitual.",
@@ -26522,8 +26528,10 @@
   "quotaRequestButton": "Solicitar medias jornadas extra",
   "quotaRequestCountLabel": "Número de medias jornadas",
   "quotaRequestExplainer": "Sus reservas están limitadas por su suscripción. Las medias jornadas extra para {period} se aplican una vez validadas.",
+  "quotaRequestOnTop": "Lo que envíe ahora se suma.",
   "quotaRequestPending": "Solicitud enviada — pendiente de validación.",
   "quotaRequestTitle": "Solicitar medias jornadas extra",
+  "quotaRequestWaiting": "{halfDays, plural, one{Ya ha solicitado 1 media jornada extra para este mes y está pendiente de validación.} other{Ya ha solicitado {halfDays} medias jornadas extra para este mes y están pendientes de validación.}}",
   "quoteAmend": "Modificar",
   "quoteAmountsOnSend": "Los importes se calculan al enviar el presupuesto, según su propia configuración fiscal.",
   "quoteAnswerAccepted": "El cliente aceptó",
@@ -27728,6 +27736,8 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditNoteClosedPeriod": "Este abono tiene fecha de un periodo contable cerrado, por lo que se mantiene. Solo el propietario puede reabrir el periodo.",
+  "refusalSupplierCreditNoteUsed": "Una parte de este abono ya pagó otra factura, o el proveedor la devolvió. Deshaga eso primero. No se cambió nada.",
   "refusalSupplierCreditUsedUp": "No queda nada de este abono: una factura u otro movimiento lo ha utilizado entretanto. No se cambió nada.",
   "refusalSupplierReferenceTaken": "Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.",
   "refusalSupplierRefundClosedPeriod": "Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con el abono. No se cambió nada; solo el propietario puede reabrir el periodo.",
@@ -28864,7 +28874,7 @@
   "@reportFieldMeaningStatusFrom": {
     "description": "#966 report guide: meaning of status_from"
   },
-  "reportFieldMeaningStatusInvoiced": "Lo que el espacio facturó",
+  "reportFieldMeaningStatusInvoiced": "Lo que el espacio facturó, con los abonos descontados",
   "@reportFieldMeaningStatusInvoiced": {
     "description": "#966 report guide: meaning of status_invoiced"
   },
@@ -29452,6 +29462,7 @@
   "reportsColumnName": "Informe",
   "reportsTools": "Herramientas",
   "requestAccept": "Aceptar",
+  "requestApprovedMeanwhile": "Su solicitud había llegado y ya está aprobada.",
   "requestBlock": "Bloquear",
   "requestDecideFailed": "No se ha podido guardar su decisión. Inténtelo de nuevo.",
   "requestDecideYourself": "Decidirlo usted mismo",
@@ -29463,10 +29474,13 @@
   "requestFigureShare": "{figure} de la jornada completa",
   "requestFiguresFrom": "{figures}, desde el {date}",
   "requestIgnore": "Ignorar",
+  "requestNoLongerStands": "Su solicitud había llegado, pero ya no está vigente: fue rechazada o ha terminado. Si la envía de nuevo, será una solicitud nueva.",
   "requestPersonAway": "La persona a la que se refiere no está activa por el momento. La solicitud espera hasta que lo esté o hasta que la retire quien la hizo.",
   "requestRuleStuck": "Con su regla, nadie puede completarla por el momento.",
   "requestSince": "En espera desde: {when}",
+  "requestStandsUnread": "Su solicitud está registrada. No se ha podido leer si sigue pendiente.",
   "requestSubjectLeft": "No se preguntó a la persona a la que se refiere: ya se había ido.",
+  "requestUnanswered": "La respuesta no ha llegado: puede que su solicitud ya esté registrada. Envíela de nuevo tal como está: se registra una sola vez.",
   "requestWithdraw": "Retirar",
   "requestWithdrawBody": "No cambia nada y ya no se pregunta a nadie. Podrá volver a solicitarlo más adelante.",
   "requestWithdrawFailed": "No se ha podido retirar la solicitud. Inténtelo de nuevo.",
@@ -30467,6 +30481,7 @@
   "scheduleBusinessSupplierMissing": "Un contrato que paga la empresa necesita su proveedor.",
   "scheduleCancel": "Terminar esta programación",
   "scheduleDaily": "diaria",
+  "scheduleDetailRefused": "{detail, select, vat{El gasto recurrente está registrado, pero no se ha aceptado su IVA. Corrija el IVA o no elija ninguno y envíelo de nuevo: no se registra dos veces.} other{El gasto recurrente está registrado, pero no se ha aceptado su proveedor. Elija otro proveedor o ninguno y envíelo de nuevo: no se registra dos veces.}}",
   "scheduleEndsOn": "Hasta (opcional)",
   "scheduleEveryDays": "{count, plural, one{cada día} other{cada {count} días}}",
   "scheduleEveryLabel": "Cada",
@@ -32760,7 +32775,7 @@
   "@settingHintPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingHintPresenceResyncAfterAwayMinutes": "Minutos que la aplicación debe haber estado fuera de la vista (en segundo plano, una pestaña oculta, un quiosco en reposo) antes de volver a leer todo lo que muestra al regresar. Cambiar de ventana nunca vuelve a leer; una conexión en directo perdida siempre lo hace.",
+  "settingHintPresenceResyncAfterAwayMinutes": "Minutos que la aplicación debe haber estado fuera de la vista (en segundo plano, una pestaña oculta, un quiosco en reposo) antes de volver a leer todo lo que muestra al regresar. Cambiar de ventana nunca vuelve a leer; una conexión en directo perdida siempre lo hace. Una lista sin actualización en directo, como los pedidos de compra o los movimientos bancarios, también se vuelve a leer al abrir su página si es más antigua.",
   "settingHintPrivacyMemberSelfService": "true: un miembro puede exportar y borrar sus datos desde la aplicación. false: presenta una solicitud de derechos, que gestiona el administrador de datos personales. Los propietarios y el administrador de datos personales nunca quedan bloqueados, y presentar una solicitud siempre está abierto.",
   "settingHintProjectMemberTimeReview": "Activado, el tiempo que un miembro anota en un proyecto cuenta solo cuando alguien autorizado lo acepta. Desactivado, cuenta enseguida.",
   "settingHintPurchaseItemCostMethod": "La media: todas las compras aprobadas del artículo hasta el final del periodo, ponderadas por sus unidades. La última compra: la más reciente fechada hasta entonces. No cambia ningún documento, solo los márgenes.",
@@ -35267,7 +35282,7 @@
   "@statusAwaiting": {
     "description": "#934 workspace status / repartition wizard: statusAwaiting"
   },
-  "statusCreditNotes": "Abonos",
+  "statusCreditNotes": "Abonos descontados",
   "@statusCreditNotes": {
     "description": "#934 workspace status / repartition wizard: statusCreditNotes"
   },
@@ -35291,7 +35306,7 @@
   "@statusNet": {
     "description": "#934 workspace status / repartition wizard: statusNet"
   },
-  "statusNetExplanation": "Este subtotal son importes facturados menos abonos, reembolsos y créditos. No es un beneficio ni un saldo bancario. Los pagos conciliados y recibidos se solapan y no deben sumarse.",
+  "statusNetExplanation": "Este subtotal es lo facturado, con los abonos ya descontados, menos reembolsos y créditos. No es un beneficio ni un saldo bancario. Los pagos conciliados y recibidos se solapan y no deben sumarse.",
   "statusPaymentsMatched": "Pagos conciliados",
   "@statusPaymentsMatched": {
     "description": "#934 workspace status / repartition wizard: statusPaymentsMatched"
@@ -37467,7 +37482,10 @@
   "supplierCreditNoteCorrects": "Corrige la factura {reference}",
   "supplierCreditNoteDate": "Fecha del abono",
   "supplierCreditNoteDateBefore": "Es anterior a la fecha de la factura, {date}.",
+  "supplierCreditNoteFor": "¿Por qué es el abono?",
   "supplierCreditNoteForBill": "Para la factura {reference}",
+  "supplierCreditNoteForGoods": "Artículos que se devuelven",
+  "supplierCreditNoteForPrice": "El precio",
   "supplierCreditNoteHint": "El proveedor anula parte de una factura",
   "supplierCreditNoteLines": "Lo que se devuelve",
   "supplierCreditNoteListed": "Abonos de esta factura",
@@ -37480,14 +37498,25 @@
   "supplierCreditNoteOpenDraft": "Abrir el borrador del abono",
   "supplierCreditNoteOtherBill": "Elegir otra factura",
   "supplierCreditNotePaidBills": "Facturas pagadas",
+  "supplierCreditNotePriceAmount": "Importe sin IVA",
+  "supplierCreditNotePriceHint": "No se devuelve ningún artículo",
   "supplierCreditNoteQuantity": "Cantidad devuelta",
   "supplierCreditNoteRecord": "Registrar el abono",
   "supplierCreditNoteRefused": "El abono no se guardó. Sus datos siguen aquí; inténtelo de nuevo.",
   "supplierCreditNoteSaveApply": "Guardar y aplicar",
+  "supplierCreditNoteSoldLess": "Los artículos vendidos o usados desde entonces costaron {amount} menos.",
   "supplierCreditNoteStateApplied": "Aplicado",
   "supplierCreditNoteStateWaiting": "Aún no aplicado",
   "supplierCreditNoteStateWithdrawn": "Retirado",
+  "supplierCreditNoteStockAtOrder": "El valor del stock no cambia: los artículos se cuentan al precio del pedido.",
+  "supplierCreditNoteStockLess": "Los artículos en stock valen {amount} menos.",
+  "supplierCreditNoteStockSame": "El valor del stock no cambia.",
   "supplierCreditNoteSupplierOwes": "El proveedor le deberá {amount}",
+  "supplierCreditNoteTakeBack": "Anular el abono",
+  "supplierCreditNoteTakeBackNote": "La factura, el stock y la contabilidad vuelven a como estaban antes del abono.",
+  "supplierCreditNoteTakeBackReason": "¿Por qué se anula?",
+  "supplierCreditNoteTakeBackRefused": "El abono no se anuló. No se cambió nada.",
+  "supplierCreditNoteTakenBack": "Abono anulado",
   "supplierCreditNoteTitle": "Abono de un proveedor",
   "supplierCreditNoteUnreadable": "Introduzca un número, por ejemplo 5",
   "supplierCreditNoteWaits": "Se guarda como borrador. Otra persona que apruebe gastos debe aplicarlo.",

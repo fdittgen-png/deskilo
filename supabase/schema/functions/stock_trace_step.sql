@@ -26,7 +26,7 @@ AS $function$
       case when (m.counter_receipt_id is not null or m.invoice_id is not null) and not public.has_permission(p_workspace_id, 'viewFinances')
            then jsonb_build_object('kind', case when m.counter_receipt_id is not null then 'counter_receipt' else 'invoice' end, 'state', 'unavailable') end,
       (select jsonb_build_object('kind', 'delivery', 'id', r.id, 'order_id', o.id,
-                                 'label', coalesce(nullif(o.reference, ''), o.year || '-' || lpad(o.number::text, 4, '0')),
+                                 'label', coalesce(nullif(o.reference, ''), o.year || '-' || lpad(o.number::text, greatest(4, length(o.number::text)), '0')),
                                  'supplier', s.name, 'received_on', r.received_on)
          from public.purchase_order_receipt_lines rl
          join public.purchase_order_receipts r on r.id = rl.receipt_id

@@ -3155,6 +3155,7 @@ Ein Lieferant nimmt einen Teil einer Rechnung zurück, zum Beispiel für abgeleh
 **Gut zu wissen**
 
 - **Sie dürfen sie nicht selbst anwenden?** Dann gibt es nur **Entwurf speichern**, und das Formular sagt, wer sie anwenden kann. Diese Person öffnet den Entwurf in **Einkäufe** und tippt auf **Auf die Rechnung anwenden**. Erfassen braucht **Lieferantenrechnungen erfassen**, Anwenden braucht **Ausgaben genehmigen**.
+- **Hat der Lieferant nur den Preis gesenkt?** Wählen Sie bei dieser Zeile unter **Wofür ist die Gutschrift?** die Antwort **Den Preis** und geben Sie den **Betrag ohne MwSt.** ein: Es geht keine Ware zurück, und die Seite der Gutschrift sagt, ob die Ware am Lager weniger wert ist.
 - **Eine gesperrte Rechnung** wird von selbst frei, sobald das, was sie noch berechnet, zur angenommenen Ware passt.
 - **Eine bezahlte Rechnung** bleibt bezahlt: Der Lieferant schuldet Ihnen, was die Gutschrift zurücknimmt. Kommt das Geld, wählen Sie bei dieser Bewegung die Gutschrift: siehe [Bankbewegungen zuordnen](help:user.money.bank.lines).
 - **Rechnung und Gutschriften nennen einander.** Die Rechnung führt sie unter **Gutschriften zu dieser Rechnung** auf, jede als **Angewendet**, **Noch nicht angewendet** oder **Zurückgezogen**; die Gutschrift nennt die Rechnung, die sie korrigiert. Tippen Sie darauf, um sie zu öffnen. Solange ein Entwurf schon alle abgelehnte Ware zurücknimmt, zeigt die Bestellung stattdessen **Entwurf der Gutschrift öffnen**.
@@ -6376,7 +6377,7 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Fachkräfte**: siehe [Fachkräfte](help:user.sessions.practitioners).
 
-**Nummernkreise**: wie jedes Journal seine Belege nummeriert (Präfix, Datum, Stellen, Neustart des Zählers), wenn die Funktion **Nummernkreise** eingeschaltet ist und Sie **Tarife und Abrechnungsregeln verwalten** dürfen. Die Karte öffnet [Nummernkreise](app:/settings/number-sequences).
+**Nummernkreise**: wie jedes Journal seine Belege nummeriert (Präfix, Datum, Stellen, Neustart des Zählers), wenn die Funktion **Nummernkreise** eingeschaltet ist und Sie **Tarife und Abrechnungsregeln verwalten** dürfen. Die Karte öffnet [Nummernkreise](app:/settings/number-sequences). Hat ein Nummernkreis seine Stellen fast aufgebraucht, sagt seine Karte, ab welcher Nummer es eine Stelle mehr ist.
 
 **Aufbewahrungsrichtlinien** und **Datenspeicher**, wenn das Unternehmen seine Datenschutzverzeichnisse führt (siehe [Datenschutzverzeichnisse](help:user.workspace.settings.privacy-records)).
 
@@ -9920,6 +9921,7 @@ Sie öffnen die Rechnungsstellung und sehen, was Ihnen geschuldet wird, was als 
 
 - Ein Kunde mit Vermietungen bis heute, die auf keiner Rechnung stehen, hat unter **Zu tun** einen eigenen Eintrag: Name, Anzahl der Vermietungen, Betrag und **Abrechnen**. Die Schaltfläche öffnet eine neue Rechnung mit diesen Vermietungen; die Seite des Kunden zeigt dieselbe Zeile. Spätere Termine einer wiederholten Vermietung warten, bis ihr Tag gekommen ist.
 - Eine Rechnung, die nicht von selbst ausgestellt wurde, hat einen Eintrag unter **Zu tun**; geplante Ausgaben und Läufe, die nicht durchgelaufen sind, haben einen zweiten. **Gründe anzeigen** öffnet die Liste: der Kunde, der Monat, der Grund und eine Schaltfläche. **Kunde öffnen** führt zur fehlenden Adresse; zurück in der Liste tippen Sie auf **Ausstellen**. Die Zeile verschwindet, sobald die Rechnung da ist. Siehe [Rechnungsplan](help:user.money.billing.schedule).
+- **Berechnet im** zählt dieselben Rechnungen wie die Übersicht, die Geschäftsanalyse und das Rechnungsregister und zieht die im Monat ausgestellten Gutschriften ab: Eine Rechnung zählt in ihrem Abrechnungsmonat und, wenn sie keinen hat, im Monat der Ausstellung. Das aus einer Zahl geöffnete Register listet die Rechnungen dahinter.
 - Eine Gutschrift, die der Betrieb schuldet, zählt nie zu dem, was Ihnen geschuldet wird: Sie wartet in **Erstattungen auszahlen**.
 - Jeder Status ist ein Wort und eine Farbe: **Heute fällig**, **Zahlung eingegangen · zuzuordnen**, **Wartet auf die Bestätigung des Kunden**, **Angehalten**. Eine Rechnung ist ab dem Tag nach ihrer Fälligkeit überfällig: Erst dann zählt sie die Tage, und erst dann wird eine Mahnung angeboten.
 - Ihre eigenen Rechnungen finden Sie in Ihren Finanzen unter **Meine eigenen Rechnungen**.
@@ -10690,6 +10692,8 @@ Sie sehen sich an, wie der Workspace abschneidet.
 **Gut zu wissen**
 
 - Sie sehen nur Analysen, die Sie lesen dürfen.
+- Fakturiert ist alles, was der Betrieb in Rechnung gestellt hat, auf jeder Seite derselbe Betrag. Eine Rechnung zählt in ihrem Abrechnungsmonat; eine ohne Abrechnungsmonat, etwa eine einzelne Rechnung oder die eines Auftrags, im Monat der Ausstellung. Eine Gutschrift wird im Monat ihrer Ausstellung abgezogen, und die Zeile unter der Zahl nennt sie; ein Monat, in dem nur gutgeschrieben wurde, liegt unter null. Eine stornierte Rechnung und ihre Gutschrift zählen nicht.
+- Zahlen vergangener Monate können sich durch diese Regel ändern: Bisher ließen einige Seiten eine Rechnung ohne Abrechnungsmonat weg.
 - Eingenommen sind Zahlungen, die Rechnungen zugeordnet sind. Es ist kein Gewinn: Es sind keine Kosten in der Zahl.
 - Was Sie an der Kasse verkauft haben, steht in einer eigenen Zeile unter **Fakturiert**, Korrekturen abgezogen; was die Kasse eingenommen hat, unter **Eingenommen**. Beides ist in der Zahl darüber nicht enthalten. Eine an der Kasse bezahlte Rechnung steht unter **Eingenommen** und nicht in der Zeile.
 - Der laufende Zeitraum ist unvollständig; seine Zahlen ändern sich noch.
@@ -10890,11 +10894,12 @@ Sie möchten auf einen Blick sehen, was der Space in Rechnung gestellt und einge
 **Schritte**
 
 1. Öffnen Sie die [Lage des Arbeitsbereichs](app:/money/status). Wählen Sie die Monate bei **Von** und **Bis**.
-2. Lesen Sie **Fakturiert**, **Gutschriften**, **Zugeordnete Zahlungen**, **Eingegangene Zahlungen**, **Erstattete Ausgaben**, **Umgelegte Ausgaben** und **Gewährte Gutschriften**; **Netto** fasst es zusammen. Tippen Sie auf den Drucker, um die **Lage drucken**.
+2. Lesen Sie **In Rechnung gestellt**, **Abgezogene Gutschriften**, **Zugeordnete Zahlungen**, **Eingegangene Zahlungen**, **Erstattete Ausgaben**, **Umgelegte Ausgaben** und **Gewährte Gutschriften**; **Netto** fasst es zusammen. Tippen Sie auf den Drucker, um die **Lage drucken**.
 3. Wählen Sie für die Jahresdatei in den Rechnungsexporten **Jahresarchiv (zip)**.
 
 **Gut zu wissen**
 
+- **In Rechnung gestellt** ist, was auch jede andere Seite für diese Monate sagt: Die Gutschriften sind schon abgezogen und stehen daneben.
 - **Netto** ist weder ein Gewinn noch ein Kontostand. Zugeordnete und eingegangene Zahlungen überschneiden sich, addieren Sie sie also nicht.
 - Die Lage erscheint, wenn die Funktion **Lage des Arbeitsbereichs** eingeschaltet ist.
 - Ein Test-Space erzeugt mit DEV gekennzeichnete Dateien: Sie sind nicht die echten Bücher.

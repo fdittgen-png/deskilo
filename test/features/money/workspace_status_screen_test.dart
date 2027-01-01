@@ -5,10 +5,12 @@ import 'dart:async';
 
 import 'package:deskilo/app/system_date_wiring.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/ui/kit/dashboard_grid.dart';
 import 'package:deskilo/core/ui/with_business_time.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/workspace_status.dart';
 import 'package:deskilo/features/money/presentation/screens/workspace_status_screen.dart';
+import 'package:deskilo/features/money/presentation/status_report_data.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_clock.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -20,6 +22,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/test_workspace_context.dart';
 
 /// The time of the business: the real one until its date is known.
 class _Moved implements Clock {
@@ -43,17 +46,26 @@ void main() {
         ],
       );
     await tester.pumpWidget(ProviderScope(
-      overrides: standardTestOverrides(money: money, workspace: FakeWorkspaceRepository.withWorkspace()),
+      overrides: [
+        ...standardTestOverrides(money: money, workspace: FakeWorkspaceRepository.withWorkspace()),
+        testReadyWorkspaceContext(),
+      ],
       child: const MaterialApp(home: WorkspaceStatusScreen()),
     ));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('status-invoiced')), findsOneWidget);
-    expect(find.textContaining('1,850'), findsWidgets);
+    // what was invoiced, the credit notes taken off as on every other page; they are named beside it
+    String figure(String key) => tester.widget<KpiTile>(find.byKey(ValueKey(key))).figure;
+    expect((figure('status-invoiced'), figure('status-credit-notes')), ('€1,730.00', '-€120.00'));
     // net = 185000 − 12000 − 8640 − 0 = 164360
     expect(find.textContaining('1,643.60'), findsOneWidget);
     expect(find.byKey(const ValueKey('status-member-m1')), findsOneWidget);
     expect(find.text('Ma Petite Entreprise'), findsOneWidget);
     expect(find.byKey(const ValueKey('status-print')), findsOneWidget);
+    // the printed report says the amounts of the page
+    final page = tester.element(find.byType(WorkspaceStatusScreen));
+    final printed = workspaceStatusReportData(page, page as WidgetRef, money.status!);
+    expect((printed['status_invoiced'], printed['status_net']), ('€1,730.00', '€1,643.60'));
+    expect((printed['lines']! as List<Map<String, Object?>>).first['amount'], '€1,730.00');
   });
 
   testWidgets('opened before the date of the test business is known, it offers the months of that date', (tester) async {

@@ -1147,6 +1147,7 @@ You open Invoicing and see what you are owed, what to do next and every customer
 
 - A customer with rentals up to today that are on no invoice has an entry of their own under **To do**: their name, the number of rentals, the amount and **Invoice**. The button opens a new invoice with these rentals; the customer's page shows the same line. Later dates of a repeated rental wait until their day has come.
 - An invoice that was not issued by itself has an entry under **To do**; planned expenses and runs that did not go through have a second one. **Show the reasons** opens the list: the customer, the month, the reason and one button. **Open customer** leads to the missing address; back in the list, tap **Issue**. The line goes once the invoice is there. See [Invoice schedule](help:user.money.billing.schedule).
+- **Invoiced in** counts the same invoices as the overview, the business analytics and the register, and takes the credit notes issued in the month off: an invoice counts in its billing month and, without one, in the month it was issued. The register opened from a figure lists the invoices behind it.
 - A credit note the business owes is never counted as owed to you: it waits in **Pay out refunds**.
 - Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.
 - Your own invoices are in your finances, under **My own invoices**.
@@ -1987,6 +1988,8 @@ You look at how the workspace performs.
 **Good to know**
 
 - You only see analyses you are allowed to read.
+- Invoiced is everything the business invoiced, the same amount on every page. An invoice counts in its billing month; one without a billing month, such as a single invoice or that of an order, in the month it was issued. A credit note is taken off in the month it was issued, and the line under the figure names it; a month that only gave back is below zero. A cancelled invoice and its credit note do not count.
+- Figures of past months can change with this rule: before, some pages left out an invoice without a billing month.
 - Collected is payments matched to invoices. It is not a profit: no costs are in the figure.
 - What you sold at the till stands on a line of its own under **Invoiced**, with corrections taken off, and what the till took in under **Collected**. Neither is added to the figure. An invoice paid at the till is in **Collected** and not in the line.
 - The current period is partial; its figures still change.

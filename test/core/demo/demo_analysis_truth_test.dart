@@ -73,7 +73,7 @@ import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/overview_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/session_rows_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceKind;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceDay, InvoiceKind;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -637,11 +637,14 @@ void main() {
       expect(k.acquisitionsMinor, acquisitions);
       expect(k.acquisitionsMinor, greaterThan(0));
       expect(k.contributionMinor, k.netSalesMinor! - k.operatingCostsMinor!);
-      // the sales are the invoices of the month and what the till sold in it, net
+      // the sales are the invoices for the month, those for no month and the credit notes issued in it, and what the
+      // till sold in it, net
       final money = fixture.space(DemoSpaceKey.home).money;
       final invoiced = [
         for (final i in money.invoices)
-          if (!i.isVoided && i.kind != InvoiceKind.settlement && i.period == month) i.netCents,
+          if (!i.isVoided && i.kind != InvoiceKind.settlement)
+            if (((i.creditOfInvoiceId == null ? i.period : null) ?? yearMonth(i.issuedOn.year, i.issuedOn.month)) == month)
+              i.netCents,
       ].fold<int>(0, (a, net) => a + net);
       final till = [
         for (final r in money.till()!.soldNet)

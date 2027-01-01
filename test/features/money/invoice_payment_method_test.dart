@@ -40,7 +40,7 @@ Map<String, dynamic> _row(String? method) => {
 /// What the invoice with [method] prints, in the language of [l10n].
 Map<String, Object?> _printed(AppLocalizations l10n, String? method) => invoiceReportData(
   reportStringsOf(l10n, formatLocale: null),
-  Invoice.fromRow(_row(method)),
+  Invoice.fromRow(_row(method), clock: (at) => at),
   reference: const TaxReferenceSet([]),
   proforma: false,
   copy: false,
@@ -65,8 +65,8 @@ void main() {
 
   test('without a method, or with a word this app does not know, everything prints as before', () {
     final l10n = lookupAppLocalizations(const Locale('en'));
-    expect(Invoice.fromRow(_row(null)).paymentMethod, '');
-    expect(Invoice.fromRow(_row('barter')).paymentMethod, 'barter', reason: 'the raw word is kept');
+    expect(Invoice.fromRow(_row(null), clock: (at) => at).paymentMethod, '');
+    expect(Invoice.fromRow(_row('barter'), clock: (at) => at).paymentMethod, 'barter', reason: 'the raw word is kept');
     expect(_printed(l10n, 'barter'), _printed(l10n, null));
   });
 

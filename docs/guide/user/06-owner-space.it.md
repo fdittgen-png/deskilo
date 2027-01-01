@@ -730,7 +730,7 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Professionisti**: vedi [Professionisti](help:user.sessions.practitioners).
 
-**Serie di numerazione**: come ogni registro numera i suoi documenti (prefisso, data, cifre, azzeramento del contatore), quando la funzione **Serie di numerazione** è attiva e ha **Gestire tariffe e regole di fatturazione**. La scheda apre [Serie di numerazione](app:/settings/number-sequences).
+**Serie di numerazione**: come ogni registro numera i suoi documenti (prefisso, data, cifre, azzeramento del contatore), quando la funzione **Serie di numerazione** è attiva e ha **Gestire tariffe e regole di fatturazione**. La scheda apre [Serie di numerazione](app:/settings/number-sequences). Quando una serie ha quasi esaurito le sue cifre, la sua scheda dice da quale numero in poi ne hanno una in più.
 
 **Politiche di conservazione** e **Archivi di dati**, quando l’attività tiene i propri registri della privacy (vedi [Registri della privacy](help:user.workspace.settings.privacy-records)).
 

@@ -85,7 +85,7 @@ String _printed(
       'seller': {'name': 'W', 'country': country, 'vat_regime': regime},
       'buyer': {'name': 'B', 'country': country},
     },
-  });
+  }, clock: (at) => at);
   final data = invoiceReportData(
     const ReportStrings(),
     invoice,

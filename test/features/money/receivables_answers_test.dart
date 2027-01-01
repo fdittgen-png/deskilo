@@ -5,6 +5,7 @@
 // customer and its order, and two currencies never summed anywhere.
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:flutter_test/flutter_test.dart';
 
 /// The business's calendar day the tests are read on.
@@ -29,6 +30,7 @@ Receivable _r({
   bool rejected = false,
   bool dueSet = true,
   int? dueLevel,
+  String? counted,
 }) => Receivable(
   invoiceId: id,
   customerId: customer,
@@ -48,7 +50,14 @@ Receivable _r({
   eInvoiceRejected: rejected,
   dueDateSet: dueSet,
   reminderDueLevel: dueLevel,
+  countedMonth: counted ?? _countedMonth(stage, issued ?? DateTime(2026, 10)),
 );
+
+/// The month a document issued on [day] counts in: none for a draft, a cancelled one and a source of a settlement here.
+String? _countedMonth(ReceivableStage stage, DateTime day) => switch (stage) {
+  ReceivableStage.draft || ReceivableStage.cancelled || ReceivableStage.regrouped => null,
+  _ => yearMonth(day.year, day.month),
+};
 
 void main() {
   group('owed', () {
@@ -167,6 +176,19 @@ void main() {
     expect(
       invoiced([invoice, _r(id: 'c', total: -53600, open: 0, stage: ReceivableStage.cancelled, issued: inMonth)]),
       528600,
+    );
+  });
+
+  test('the month: a document counts in its counted month, whatever its stage and the day it was issued', () {
+    expect(
+      invoiced([
+        // the bill of November, issued in December, and one of October, issued in November
+        _r(id: 'a', total: 12000, issued: DateTime(2026, 12), counted: '2026-11'),
+        _r(id: 'b', total: 99900, issued: inMonth, counted: '2026-10'),
+        // regrouped into a settlement: it still is what was invoiced
+        _r(id: 'c', total: 3000, stage: ReceivableStage.regrouped, issued: inMonth, counted: '2026-11'),
+      ]),
+      15000,
     );
   });
 

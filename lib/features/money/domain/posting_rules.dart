@@ -84,7 +84,7 @@ int comparePostings(Posting a, Posting b) {
   if (byDate != 0) return byDate;
   final byJournal = a.journal.index.compareTo(b.journal.index);
   if (byJournal != 0) return byJournal;
-  return a.documentNumber.compareTo(b.documentNumber);
+  return compareDocumentNumbers(a.documentNumber, b.documentNumber);
 }
 
 /// The untaxed credits netted on [i] (#2542): a payment the member made
@@ -102,7 +102,7 @@ List<Posting> _document(
   String Function(InvoiceVatTotal) groupOf, {
   required TaxWaiting waiting,
 }) {
-  final day = i.issuedAt;
+  final day = i.issuedOn;
   final parts = salePartsOf(i, groupOf);
   final gross = _gross(parts);
   final paid = _netted(i, 'payment').fold<int>(0, (s, l) => s - l.amountCents);

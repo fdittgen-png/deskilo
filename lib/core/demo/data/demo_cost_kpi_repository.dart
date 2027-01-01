@@ -30,6 +30,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/money/domain/asset_valuation.dart';
+import '../../../features/money/domain/invoiced_months.dart';
 import '../../../features/money/domain/purchase.dart';
 import '../../../features/money/domain/workspace_asset.dart';
 import '../../../features/workspace/domain/kpi_contract.dart';
@@ -270,16 +271,12 @@ class DemoCostKpiRepository implements CostKpiRepository {
   ) {
     var net = 0;
     var mixed = false;
-    for (final i in sources.invoices()) {
-      final period = i.period;
-      if (i.workspaceId != workspaceId ||
-          i.isVoided ||
-          i.kind == InvoiceKind.settlement ||
-          period == null ||
-          period.compareTo(fromMonth) < 0 ||
-          period.compareTo(toMonth) > 0) {
-        continue;
-      }
+    final counted = invoicedIn(
+      sources.invoices().where((i) => i.workspaceId == workspaceId),
+      from: fromMonth,
+      to: toMonth,
+    );
+    for (final (invoice: i, month: _) in counted) {
       net += i.netCents;
       if (i.currency.isNotEmpty && i.currency.toUpperCase() != currency) {
         mixed = true;

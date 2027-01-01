@@ -180,7 +180,7 @@ class _InvoiceRegisterScreenState
                 ) ??
                 _table(
               context,
-              invoices: _visible(invoices, canIssue),
+              invoices: _shown(invoices, canIssue),
               view: (
                 all: invoices,
                 matches: matches,
@@ -228,6 +228,17 @@ class _InvoiceRegisterScreenState
       ),
     ),
   );
+
+  /// What the table shows of [invoices]: opened on months, as a figure does,
+  /// the invoices that make the figure of these months, whose sum it is.
+  /// The accounting export goes by the day of issue instead ([_visible]).
+  List<Invoice> _shown(List<Invoice> invoices, bool canIssue) => switch (_period) {
+    final period? when period.wholeMonths => [
+      for (final i in period.listed(invoices))
+        if (_year == null || i.issuedAt.year == _year) i,
+    ],
+    _ => _visible(invoices, canIssue),
+  };
 
   /// What this reader may see, narrowed to the picked year. Erroneous
   /// documents stay with the people who correct them; a member's register

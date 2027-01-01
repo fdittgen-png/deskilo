@@ -182,7 +182,7 @@ String buildAccountantCsv({
   final ordered = [...invoices]
     ..sort((a, b) {
       final byDate = a.issuedAt.compareTo(b.issuedAt);
-      return byDate != 0 ? byDate : a.number.compareTo(b.number);
+      return byDate != 0 ? byDate : compareDocumentNumbers(a.number, b.number);
     });
   final rows = ordered.where((i) => i.kind != InvoiceKind.settlement);
 

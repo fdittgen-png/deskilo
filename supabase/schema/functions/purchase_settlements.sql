@@ -25,6 +25,7 @@ AS $function$
           select live.credit_document_id, live.* from live where live.credit_document_id is not null and live.supplier_credit_id is null
           union all
           select c.credit_document_id, c.id, c.amount_cents, coalesce(c.happened_at, c.created_datetime), null, null, null, (coalesce(c.happened_at, c.created_datetime) at time zone ws.tz)::date
-            from ws join public.purchase_supplier_credits c on c.workspace_id = p_workspace_id) x
+            from ws join public.purchase_supplier_credits c on c.workspace_id = p_workspace_id
+              join public.purchase_documents n on n.id = c.credit_document_id and n.state = 'approved') x
    where p_purchase_id is null or x.doc = p_purchase_id;
 $function$

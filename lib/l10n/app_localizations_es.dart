@@ -7037,15 +7037,15 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'De $count facturas; abonos $credit, mostrados aparte',
-      one: 'De 1 factura; abonos $credit, mostrados aparte',
+      other: 'De $count facturas; abonos $credit, descontados',
+      one: 'De 1 factura; abonos $credit, descontados',
     );
     return '$_temp0';
   }
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas); solo totales positivos.';
+      'Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas), cada una en su mes de facturación o, si no tiene, en el mes en que se emitió; los abonos se descuentan en el mes en que se emitieron.';
 
   @override
   String get biFinanceInvoicedZero => 'Medido: no se facturó nada.';
@@ -13720,6 +13720,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una configuración no lleva esto, por eso queda como está:';
 
   @override
+  String get configurationLeftNumberDate =>
+      'Los números emitidos aquí muestran más de la fecha que la configuración, así que uno podría repetirse. Dé antes otro prefijo a estas series aquí; hasta entonces no se incorpora nada:';
+
+  @override
+  String get configurationLeftNumberPair =>
+      'En la configuración estos números vuelven a empezar más a menudo de lo que muestran su fecha, así que uno podría repetirse. No se incorpora nada:';
+
+  @override
   String get configurationLeftOther => 'Esto no llegó.';
 
   @override
@@ -13800,6 +13808,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String configurationRowKeptHere(String part) {
     return '$part: lo que este negocio indicó queda como está.';
+  }
+
+  @override
+  String configurationRowNumberDate(String part, String name) {
+    return '$part, $name: los números emitidos aquí muestran más de la fecha que la configuración, así que un número podría repetirse. Dé antes otro prefijo a esta serie aquí; hasta entonces este grupo no se aplica.';
+  }
+
+  @override
+  String configurationRowNumberPair(String part, String name) {
+    return '$part, $name: en la configuración los números vuelven a empezar más a menudo de lo que muestran su fecha, así que un número podría repetirse. Este grupo no se aplica.';
   }
 
   @override
@@ -43608,6 +43626,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get numberSequenceJournalVatDeclaration => 'Declaraciones de IVA';
 
   @override
+  String numberSequenceLonger(String number) {
+    return 'A partir de $number, los números tienen un dígito más.';
+  }
+
+  @override
   String get numberSequenceNext => 'Próximo número';
 
   @override
@@ -43863,6 +43886,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboardingNoVat => 'No cobra IVA';
+
+  @override
+  String get onboardingNothingMade =>
+      'No se ha creado nada. Sus datos se conservan. Puede cambiarlos y volver a intentarlo.';
 
   @override
   String get onboardingOrdersProjects => 'Presupuestos, pedidos, proyectos';
@@ -53750,11 +53777,26 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get quotaRequestOnTop => 'Lo que envíe ahora se suma.';
+
+  @override
   String get quotaRequestPending =>
       'Solicitud enviada — pendiente de validación.';
 
   @override
   String get quotaRequestTitle => 'Solicitar medias jornadas extra';
+
+  @override
+  String quotaRequestWaiting(int halfDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      halfDays,
+      locale: localeName,
+      other:
+          'Ya ha solicitado $halfDays medias jornadas extra para este mes y están pendientes de validación.',
+      one: 'Ya ha solicitado 1 media jornada extra para este mes y está pendiente de validación.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get quoteAmend => 'Modificar';
@@ -57709,6 +57751,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se puede guardar este contacto de proveedor: compruebe su nombre, su rol y su correo electrónico, o pida al propietario que recupere un rol retirado.';
 
   @override
+  String get refusalSupplierCreditNoteClosedPeriod =>
+      'Este abono tiene fecha de un periodo contable cerrado, por lo que se mantiene. Solo el propietario puede reabrir el periodo.';
+
+  @override
+  String get refusalSupplierCreditNoteUsed =>
+      'Una parte de este abono ya pagó otra factura, o el proveedor la devolvió. Deshaga eso primero. No se cambió nada.';
+
+  @override
   String get refusalSupplierCreditUsedUp =>
       'No queda nada de este abono: una factura u otro movimiento lo ha utilizado entretanto. No se cambió nada.';
 
@@ -59202,7 +59252,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'El primer día del periodo de situación';
 
   @override
-  String get reportFieldMeaningStatusInvoiced => 'Lo que el espacio facturó';
+  String get reportFieldMeaningStatusInvoiced =>
+      'Lo que el espacio facturó, con los abonos descontados';
 
   @override
   String get reportFieldMeaningStatusMembers =>
@@ -59750,6 +59801,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get requestAccept => 'Aceptar';
 
   @override
+  String get requestApprovedMeanwhile =>
+      'Su solicitud había llegado y ya está aprobada.';
+
+  @override
   String get requestBlock => 'Bloquear';
 
   @override
@@ -59797,6 +59852,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get requestIgnore => 'Ignorar';
 
   @override
+  String get requestNoLongerStands =>
+      'Su solicitud había llegado, pero ya no está vigente: fue rechazada o ha terminado. Si la envía de nuevo, será una solicitud nueva.';
+
+  @override
   String get requestPersonAway =>
       'La persona a la que se refiere no está activa por el momento. La solicitud espera hasta que lo esté o hasta que la retire quien la hizo.';
 
@@ -59810,8 +59869,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get requestStandsUnread =>
+      'Su solicitud está registrada. No se ha podido leer si sigue pendiente.';
+
+  @override
   String get requestSubjectLeft =>
       'No se preguntó a la persona a la que se refiere: ya se había ido.';
+
+  @override
+  String get requestUnanswered =>
+      'La respuesta no ha llegado: puede que su solicitud ya esté registrada. Envíela de nuevo tal como está: se registra una sola vez.';
 
   @override
   String get requestWithdraw => 'Retirar';
@@ -61367,6 +61434,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scheduleDaily => 'diaria';
+
+  @override
+  String scheduleDetailRefused(String detail) {
+    String _temp0 = intl.Intl.selectLogic(detail, {
+      'vat': 'El gasto recurrente está registrado, pero no se ha aceptado su IVA. Corrija el IVA o no elija ninguno y envíelo de nuevo: no se registra dos veces.',
+      'other': 'El gasto recurrente está registrado, pero no se ha aceptado su proveedor. Elija otro proveedor o ninguno y envíelo de nuevo: no se registra dos veces.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get scheduleEndsOn => 'Hasta (opcional)';
@@ -66505,7 +66581,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintPresenceResyncAfterAwayMinutes =>
-      'Minutos que la aplicación debe haber estado fuera de la vista (en segundo plano, una pestaña oculta, un quiosco en reposo) antes de volver a leer todo lo que muestra al regresar. Cambiar de ventana nunca vuelve a leer; una conexión en directo perdida siempre lo hace.';
+      'Minutos que la aplicación debe haber estado fuera de la vista (en segundo plano, una pestaña oculta, un quiosco en reposo) antes de volver a leer todo lo que muestra al regresar. Cambiar de ventana nunca vuelve a leer; una conexión en directo perdida siempre lo hace. Una lista sin actualización en directo, como los pedidos de compra o los movimientos bancarios, también se vuelve a leer al abrir su página si es más antigua.';
 
   @override
   String get settingHintPrivacyMemberSelfService =>
@@ -72280,7 +72356,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statusAwaiting => 'Pendiente';
 
   @override
-  String get statusCreditNotes => 'Abonos';
+  String get statusCreditNotes => 'Abonos descontados';
 
   @override
   String get statusCredits => 'Créditos concedidos';
@@ -72299,7 +72375,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get statusNetExplanation =>
-      'Este subtotal son importes facturados menos abonos, reembolsos y créditos. No es un beneficio ni un saldo bancario. Los pagos conciliados y recibidos se solapan y no deben sumarse.';
+      'Este subtotal es lo facturado, con los abonos ya descontados, menos reembolsos y créditos. No es un beneficio ni un saldo bancario. Los pagos conciliados y recibidos se solapan y no deben sumarse.';
 
   @override
   String get statusPaymentsMatched => 'Pagos conciliados';
@@ -76295,9 +76371,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteFor => '¿Por qué es el abono?';
+
+  @override
   String supplierCreditNoteForBill(String reference) {
     return 'Para la factura $reference';
   }
+
+  @override
+  String get supplierCreditNoteForGoods => 'Artículos que se devuelven';
+
+  @override
+  String get supplierCreditNoteForPrice => 'El precio';
 
   @override
   String get supplierCreditNoteHint =>
@@ -76340,6 +76425,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supplierCreditNotePaidBills => 'Facturas pagadas';
 
   @override
+  String get supplierCreditNotePriceAmount => 'Importe sin IVA';
+
+  @override
+  String get supplierCreditNotePriceHint => 'No se devuelve ningún artículo';
+
+  @override
   String get supplierCreditNoteQuantity => 'Cantidad devuelta';
 
   @override
@@ -76353,6 +76444,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supplierCreditNoteSaveApply => 'Guardar y aplicar';
 
   @override
+  String supplierCreditNoteSoldLess(String amount) {
+    return 'Los artículos vendidos o usados desde entonces costaron $amount menos.';
+  }
+
+  @override
   String get supplierCreditNoteStateApplied => 'Aplicado';
 
   @override
@@ -76362,9 +76458,38 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supplierCreditNoteStateWithdrawn => 'Retirado';
 
   @override
+  String get supplierCreditNoteStockAtOrder =>
+      'El valor del stock no cambia: los artículos se cuentan al precio del pedido.';
+
+  @override
+  String supplierCreditNoteStockLess(String amount) {
+    return 'Los artículos en stock valen $amount menos.';
+  }
+
+  @override
+  String get supplierCreditNoteStockSame => 'El valor del stock no cambia.';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'El proveedor le deberá $amount';
   }
+
+  @override
+  String get supplierCreditNoteTakeBack => 'Anular el abono';
+
+  @override
+  String get supplierCreditNoteTakeBackNote =>
+      'La factura, el stock y la contabilidad vuelven a como estaban antes del abono.';
+
+  @override
+  String get supplierCreditNoteTakeBackReason => '¿Por qué se anula?';
+
+  @override
+  String get supplierCreditNoteTakeBackRefused =>
+      'El abono no se anuló. No se cambió nada.';
+
+  @override
+  String get supplierCreditNoteTakenBack => 'Abono anulado';
 
   @override
   String get supplierCreditNoteTitle => 'Abono de un proveedor';

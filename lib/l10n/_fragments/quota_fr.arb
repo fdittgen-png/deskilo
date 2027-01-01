@@ -14,6 +14,8 @@
   "quotaRequestExplainer": "Vos réservations sont plafonnées par votre abonnement. Les demi-journées supplémentaires pour {period} s'appliquent une fois validées.",
   "quotaRequestCountLabel": "Nombre de demi-journées",
   "quotaRequestPending": "Demande envoyée — en attente de validation.",
+  "quotaRequestWaiting": "{halfDays, plural, one{Vous avez déjà demandé {halfDays} demi-journée supplémentaire pour ce mois ; elle attend la validation.} other{Vous avez déjà demandé {halfDays} demi-journées supplémentaires pour ce mois ; elles attendent la validation.}}",
+  "quotaRequestOnTop": "Ce que vous envoyez maintenant s’y ajoute.",
   "memberReservationLimitTooltip": "Limite de réservations",
   "memberReservationLimitLabel": "Limite de réservations",
   "memberReservationLimitExplainer": "Combien de réservations ouvertes ce membre peut détenir en même temps.",

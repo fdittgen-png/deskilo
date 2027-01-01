@@ -2517,6 +2517,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li><strong>Non può applicarla Lei?</strong> Allora c'è solo <strong>Salva bozza</strong>, e il modulo dice chi può applicarla. Quella persona apre la bozza in <strong>Acquisti</strong> e tocca <strong>Applica alla sua fattura</strong>. Registrarla richiede <strong>Registrare le fatture dei fornitori</strong>, applicarla richiede <strong>Approvare le spese</strong>.</li>
+<li><strong>Il fornitore ha solo abbassato il prezzo?</strong> Su quella riga, scelga <strong>Il prezzo</strong> sotto <strong>Per che cosa è la nota di credito?</strong> e inserisca l'<strong>Importo senza IVA</strong>: nessuna merce viene restituita, e la pagina della nota di credito dice se la merce in magazzino vale meno.</li>
 <li><strong>Una fattura bloccata</strong> si sblocca da sola appena ciò che addebita ancora corrisponde alla merce accettata.</li>
 <li><strong>Una fattura pagata</strong> resta pagata: il fornitore Le deve ciò che la nota di credito storna. Quando arriva il denaro, scelga la nota di credito su quel movimento: veda <a href="#user.money.bank.lines">Assegnare i movimenti bancari</a>.</li>
 <li><strong>La fattura e le sue note di credito si nominano a vicenda.</strong> La fattura le elenca sotto <strong>Note di credito di questa fattura</strong>, ciascuna come <strong>Applicata</strong>, <strong>Non ancora applicata</strong> o <strong>Ritirata</strong>; la nota di credito nomina la fattura che corregge. Ne tocchi una per aprirla. Finché una bozza storna già tutta la merce rifiutata, l'ordine mostra invece <strong>Apri la bozza della nota di credito</strong>.</li>
@@ -4953,7 +4954,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4>Organizzazione</h4>
 <p><strong>Sedi</strong>: gli indirizzi dell’attività e i piani di ciascuno.</p>
 <p><strong>Professionisti</strong>: vedi <a href="#user.sessions.practitioners">Professionisti</a>.</p>
-<p><strong>Serie di numerazione</strong>: come ogni registro numera i suoi documenti (prefisso, data, cifre, azzeramento del contatore), quando la funzione <strong>Serie di numerazione</strong> è attiva e ha <strong>Gestire tariffe e regole di fatturazione</strong>. La scheda apre <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/number-sequences">Serie di numerazione</a>.</p>
+<p><strong>Serie di numerazione</strong>: come ogni registro numera i suoi documenti (prefisso, data, cifre, azzeramento del contatore), quando la funzione <strong>Serie di numerazione</strong> è attiva e ha <strong>Gestire tariffe e regole di fatturazione</strong>. La scheda apre <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/number-sequences">Serie di numerazione</a>. Quando una serie ha quasi esaurito le sue cifre, la sua scheda dice da quale numero in poi ne hanno una in più.</p>
 <p><strong>Politiche di conservazione</strong> e <strong>Archivi di dati</strong>, quando l’attività tiene i propri registri della privacy (vedi <a href="#user.workspace.settings.privacy-records">Registri della privacy</a>).</p>
 </div></article><article class="section no-media" id="user.sessions.rooms" data-roles="admin owner"><header><h3>Sale delle sessioni <a class="permalink" href="#user.sessions.rooms" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Amministratore</span><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Tiene le sale in cui si svolgono le sessioni: il loro tipo e quante persone accoglie ciascuna.</p>
 <h4 class="lbl lbl-steps">Passaggi</h4>
@@ -7544,6 +7545,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <ul>
 <li>Un cliente con affitti fino a oggi che non sono su nessuna fattura ha una propria voce sotto <strong>Da fare</strong>: il nome, il numero di affitti, l’importo e <strong>Fattura</strong>. Il pulsante apre una nuova fattura con questi affitti; la pagina del cliente mostra la stessa riga. Le date successive di un affitto ripetuto aspettano che arrivi il loro giorno.</li>
 <li>Una fattura che non è stata emessa da sola ha una voce sotto <strong>Da fare</strong>; le spese previste e le esecuzioni non riuscite ne hanno una seconda. <strong>Mostra i motivi</strong> apre l’elenco: il cliente, il mese, il motivo e un pulsante. <strong>Apri cliente</strong> porta all’indirizzo mancante; tornato nell’elenco, tocchi <strong>Emetti</strong>. La riga scompare appena la fattura esiste. Veda <a href="#user.money.billing.schedule">Calendario di fatturazione</a>.</li>
+<li><strong>Fatturato a</strong> conta le stesse fatture della panoramica, dell’analisi dell’attività e del registro, e toglie le note di credito emesse nel mese: una fattura conta nel suo mese di fatturazione e, se non ne ha, nel mese di emissione. Il registro aperto da una cifra elenca le fatture che la compongono.</li>
 <li>Una nota di credito che l'attività deve non conta mai in ciò che le è dovuto: attende in <strong>Pagare i rimborsi</strong>.</li>
 <li>Ogni stato è una parola oltre che un colore: <strong>Scade oggi</strong>, <strong>Pagamento ricevuto · da abbinare</strong>, <strong>In attesa della conferma del cliente</strong>, <strong>Sospesa</strong>. Una fattura è in ritardo dal giorno dopo la scadenza: solo allora conta i giorni di ritardo e solo allora viene proposto un sollecito.</li>
 <li>Le sue fatture sono nelle sue finanze, in <strong>Le mie fatture</strong>.</li>
@@ -8115,6 +8117,8 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Vede solo le analisi che ha il permesso di leggere.</li>
+<li>Fatturato è tutto ciò che l’attività ha fatturato, lo stesso importo in ogni pagina. Una fattura conta nel suo mese di fatturazione; una senza mese di fatturazione, come una fattura singola o quella di un ordine, nel mese di emissione. Una nota di credito è detratta nel mese di emissione, e la riga sotto la cifra la nomina; un mese in cui si è solo accreditato è sotto lo zero. Una fattura annullata e la sua nota di credito non contano.</li>
+<li>Le cifre dei mesi passati possono cambiare con questa regola: prima, alcune pagine tralasciavano una fattura senza mese di fatturazione.</li>
 <li>Incassato sono i pagamenti abbinati alle fatture. Non è un utile: nelle cifre non ci sono costi.</li>
 <li>Ciò che Lei ha venduto alla cassa sta su una riga a parte sotto <strong>Fatturato</strong>, tolte le correzioni, e ciò che la cassa ha incassato sotto <strong>Incassato</strong>. Nessuno dei due è aggiunto alla cifra. Una fattura pagata alla cassa è in <strong>Incassato</strong> e non nella riga.</li>
 <li>Il periodo in corso è parziale; le sue cifre cambiano ancora.</li>
@@ -8261,11 +8265,12 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
 <li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/status">Situazione dello spazio</a>. Scelga i mesi in <strong>Dal</strong> e <strong>Al</strong>.</li>
-<li>Legga <strong>Fatturato</strong>, <strong>Note di credito</strong>, <strong>Pagamenti abbinati</strong>, <strong>Pagamenti ricevuti</strong>, <strong>Spese rimborsate</strong>, <strong>Spese ripartite</strong> e <strong>Crediti concessi</strong>; <strong>Netto</strong> li riassume. Tocchi la stampante per <strong>Stampa la situazione</strong>.</li>
+<li>Legga <strong>Fatturato</strong>, <strong>Note di credito detratte</strong>, <strong>Pagamenti abbinati</strong>, <strong>Pagamenti ricevuti</strong>, <strong>Spese rimborsate</strong>, <strong>Spese ripartite</strong> e <strong>Crediti concessi</strong>; <strong>Netto</strong> li riassume. Tocchi la stampante per <strong>Stampa la situazione</strong>.</li>
 <li>Per il file annuale, scelga <strong>Archivio dell'esercizio (zip)</strong> nelle esportazioni delle fatture.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
+<li><strong>Fatturato</strong> è ciò che dice anche ogni altra pagina per questi mesi: le note di credito sono già detratte e stanno accanto.</li>
 <li><strong>Netto</strong> non è né un utile né un saldo bancario. I pagamenti abbinati e quelli ricevuti si sovrappongono, quindi non li sommi.</li>
 <li>La situazione compare quando la funzione <strong>Situazione dello spazio</strong> è attiva.</li>
 <li>Uno spazio di prova produce file contrassegnati DEV: non sono la contabilità reale.</li>

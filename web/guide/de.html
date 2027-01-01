@@ -2517,6 +2517,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <h4 class="lbl lbl-know">Gut zu wissen</h4>
 <ul>
 <li><strong>Sie dürfen sie nicht selbst anwenden?</strong> Dann gibt es nur <strong>Entwurf speichern</strong>, und das Formular sagt, wer sie anwenden kann. Diese Person öffnet den Entwurf in <strong>Einkäufe</strong> und tippt auf <strong>Auf die Rechnung anwenden</strong>. Erfassen braucht <strong>Lieferantenrechnungen erfassen</strong>, Anwenden braucht <strong>Ausgaben genehmigen</strong>.</li>
+<li><strong>Hat der Lieferant nur den Preis gesenkt?</strong> Wählen Sie bei dieser Zeile unter <strong>Wofür ist die Gutschrift?</strong> die Antwort <strong>Den Preis</strong> und geben Sie den <strong>Betrag ohne MwSt.</strong> ein: Es geht keine Ware zurück, und die Seite der Gutschrift sagt, ob die Ware am Lager weniger wert ist.</li>
 <li><strong>Eine gesperrte Rechnung</strong> wird von selbst frei, sobald das, was sie noch berechnet, zur angenommenen Ware passt.</li>
 <li><strong>Eine bezahlte Rechnung</strong> bleibt bezahlt: Der Lieferant schuldet Ihnen, was die Gutschrift zurücknimmt. Kommt das Geld, wählen Sie bei dieser Bewegung die Gutschrift: siehe <a href="#user.money.bank.lines">Bankbewegungen zuordnen</a>.</li>
 <li><strong>Rechnung und Gutschriften nennen einander.</strong> Die Rechnung führt sie unter <strong>Gutschriften zu dieser Rechnung</strong> auf, jede als <strong>Angewendet</strong>, <strong>Noch nicht angewendet</strong> oder <strong>Zurückgezogen</strong>; die Gutschrift nennt die Rechnung, die sie korrigiert. Tippen Sie darauf, um sie zu öffnen. Solange ein Entwurf schon alle abgelehnte Ware zurücknimmt, zeigt die Bestellung stattdessen <strong>Entwurf der Gutschrift öffnen</strong>.</li>
@@ -4953,7 +4954,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <h4>Organisation</h4>
 <p><strong>Standorte</strong>: die Adressen des Unternehmens und die Ebenen an jeder.</p>
 <p><strong>Fachkräfte</strong>: siehe <a href="#fachkr%C3%A4fte">Fachkräfte</a>.</p>
-<p><strong>Nummernkreise</strong>: wie jedes Journal seine Belege nummeriert (Präfix, Datum, Stellen, Neustart des Zählers), wenn die Funktion <strong>Nummernkreise</strong> eingeschaltet ist und Sie <strong>Tarife und Abrechnungsregeln verwalten</strong> dürfen. Die Karte öffnet <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/number-sequences">Nummernkreise</a>.</p>
+<p><strong>Nummernkreise</strong>: wie jedes Journal seine Belege nummeriert (Präfix, Datum, Stellen, Neustart des Zählers), wenn die Funktion <strong>Nummernkreise</strong> eingeschaltet ist und Sie <strong>Tarife und Abrechnungsregeln verwalten</strong> dürfen. Die Karte öffnet <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/number-sequences">Nummernkreise</a>. Hat ein Nummernkreis seine Stellen fast aufgebraucht, sagt seine Karte, ab welcher Nummer es eine Stelle mehr ist.</p>
 <p><strong>Aufbewahrungsrichtlinien</strong> und <strong>Datenspeicher</strong>, wenn das Unternehmen seine Datenschutzverzeichnisse führt (siehe <a href="#user.workspace.settings.privacy-records">Datenschutzverzeichnisse</a>).</p>
 </div></article><article class="section no-media" id="user.sessions.rooms" data-roles="admin owner"><header><h3>Kursräume <a class="permalink" href="#user.sessions.rooms" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrator:in</span><span class="role role-owner">Inhaber</span></div></header><div class="body"><p>Sie führen die Räume, in denen Ihre Sitzungen stattfinden: ihre Art und wie viele Personen jeder fasst.</p>
 <h4 class="lbl lbl-steps">Schritte</h4>
@@ -7544,6 +7545,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <ul>
 <li>Ein Kunde mit Vermietungen bis heute, die auf keiner Rechnung stehen, hat unter <strong>Zu tun</strong> einen eigenen Eintrag: Name, Anzahl der Vermietungen, Betrag und <strong>Abrechnen</strong>. Die Schaltfläche öffnet eine neue Rechnung mit diesen Vermietungen; die Seite des Kunden zeigt dieselbe Zeile. Spätere Termine einer wiederholten Vermietung warten, bis ihr Tag gekommen ist.</li>
 <li>Eine Rechnung, die nicht von selbst ausgestellt wurde, hat einen Eintrag unter <strong>Zu tun</strong>; geplante Ausgaben und Läufe, die nicht durchgelaufen sind, haben einen zweiten. <strong>Gründe anzeigen</strong> öffnet die Liste: der Kunde, der Monat, der Grund und eine Schaltfläche. <strong>Kunde öffnen</strong> führt zur fehlenden Adresse; zurück in der Liste tippen Sie auf <strong>Ausstellen</strong>. Die Zeile verschwindet, sobald die Rechnung da ist. Siehe <a href="#user.money.billing.schedule">Rechnungsplan</a>.</li>
+<li><strong>Berechnet im</strong> zählt dieselben Rechnungen wie die Übersicht, die Geschäftsanalyse und das Rechnungsregister und zieht die im Monat ausgestellten Gutschriften ab: Eine Rechnung zählt in ihrem Abrechnungsmonat und, wenn sie keinen hat, im Monat der Ausstellung. Das aus einer Zahl geöffnete Register listet die Rechnungen dahinter.</li>
 <li>Eine Gutschrift, die der Betrieb schuldet, zählt nie zu dem, was Ihnen geschuldet wird: Sie wartet in <strong>Erstattungen auszahlen</strong>.</li>
 <li>Jeder Status ist ein Wort und eine Farbe: <strong>Heute fällig</strong>, <strong>Zahlung eingegangen · zuzuordnen</strong>, <strong>Wartet auf die Bestätigung des Kunden</strong>, <strong>Angehalten</strong>. Eine Rechnung ist ab dem Tag nach ihrer Fälligkeit überfällig: Erst dann zählt sie die Tage, und erst dann wird eine Mahnung angeboten.</li>
 <li>Ihre eigenen Rechnungen finden Sie in Ihren Finanzen unter <strong>Meine eigenen Rechnungen</strong>.</li>
@@ -8115,6 +8117,8 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <h4 class="lbl lbl-know">Gut zu wissen</h4>
 <ul>
 <li>Sie sehen nur Analysen, die Sie lesen dürfen.</li>
+<li>Fakturiert ist alles, was der Betrieb in Rechnung gestellt hat, auf jeder Seite derselbe Betrag. Eine Rechnung zählt in ihrem Abrechnungsmonat; eine ohne Abrechnungsmonat, etwa eine einzelne Rechnung oder die eines Auftrags, im Monat der Ausstellung. Eine Gutschrift wird im Monat ihrer Ausstellung abgezogen, und die Zeile unter der Zahl nennt sie; ein Monat, in dem nur gutgeschrieben wurde, liegt unter null. Eine stornierte Rechnung und ihre Gutschrift zählen nicht.</li>
+<li>Zahlen vergangener Monate können sich durch diese Regel ändern: Bisher ließen einige Seiten eine Rechnung ohne Abrechnungsmonat weg.</li>
 <li>Eingenommen sind Zahlungen, die Rechnungen zugeordnet sind. Es ist kein Gewinn: Es sind keine Kosten in der Zahl.</li>
 <li>Was Sie an der Kasse verkauft haben, steht in einer eigenen Zeile unter <strong>Fakturiert</strong>, Korrekturen abgezogen; was die Kasse eingenommen hat, unter <strong>Eingenommen</strong>. Beides ist in der Zahl darüber nicht enthalten. Eine an der Kasse bezahlte Rechnung steht unter <strong>Eingenommen</strong> und nicht in der Zeile.</li>
 <li>Der laufende Zeitraum ist unvollständig; seine Zahlen ändern sich noch.</li>
@@ -8261,11 +8265,12 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <h4 class="lbl lbl-steps">Schritte</h4>
 <ol>
 <li>Öffnen Sie die <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/status">Lage des Arbeitsbereichs</a>. Wählen Sie die Monate bei <strong>Von</strong> und <strong>Bis</strong>.</li>
-<li>Lesen Sie <strong>Fakturiert</strong>, <strong>Gutschriften</strong>, <strong>Zugeordnete Zahlungen</strong>, <strong>Eingegangene Zahlungen</strong>, <strong>Erstattete Ausgaben</strong>, <strong>Umgelegte Ausgaben</strong> und <strong>Gewährte Gutschriften</strong>; <strong>Netto</strong> fasst es zusammen. Tippen Sie auf den Drucker, um die <strong>Lage drucken</strong>.</li>
+<li>Lesen Sie <strong>In Rechnung gestellt</strong>, <strong>Abgezogene Gutschriften</strong>, <strong>Zugeordnete Zahlungen</strong>, <strong>Eingegangene Zahlungen</strong>, <strong>Erstattete Ausgaben</strong>, <strong>Umgelegte Ausgaben</strong> und <strong>Gewährte Gutschriften</strong>; <strong>Netto</strong> fasst es zusammen. Tippen Sie auf den Drucker, um die <strong>Lage drucken</strong>.</li>
 <li>Wählen Sie für die Jahresdatei in den Rechnungsexporten <strong>Jahresarchiv (zip)</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Gut zu wissen</h4>
 <ul>
+<li><strong>In Rechnung gestellt</strong> ist, was auch jede andere Seite für diese Monate sagt: Die Gutschriften sind schon abgezogen und stehen daneben.</li>
 <li><strong>Netto</strong> ist weder ein Gewinn noch ein Kontostand. Zugeordnete und eingegangene Zahlungen überschneiden sich, addieren Sie sie also nicht.</li>
 <li>Die Lage erscheint, wenn die Funktion <strong>Lage des Arbeitsbereichs</strong> eingeschaltet ist.</li>
 <li>Ein Test-Space erzeugt mit DEV gekennzeichnete Dateien: Sie sind nicht die echten Bücher.</li>

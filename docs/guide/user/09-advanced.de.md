@@ -141,11 +141,12 @@ Sie möchten auf einen Blick sehen, was der Space in Rechnung gestellt und einge
 **Schritte**
 
 1. Öffnen Sie die [Lage des Arbeitsbereichs](app:/money/status). Wählen Sie die Monate bei **Von** und **Bis**.
-2. Lesen Sie **Fakturiert**, **Gutschriften**, **Zugeordnete Zahlungen**, **Eingegangene Zahlungen**, **Erstattete Ausgaben**, **Umgelegte Ausgaben** und **Gewährte Gutschriften**; **Netto** fasst es zusammen. Tippen Sie auf den Drucker, um die **Lage drucken**.
+2. Lesen Sie **In Rechnung gestellt**, **Abgezogene Gutschriften**, **Zugeordnete Zahlungen**, **Eingegangene Zahlungen**, **Erstattete Ausgaben**, **Umgelegte Ausgaben** und **Gewährte Gutschriften**; **Netto** fasst es zusammen. Tippen Sie auf den Drucker, um die **Lage drucken**.
 3. Wählen Sie für die Jahresdatei in den Rechnungsexporten **Jahresarchiv (zip)**.
 
 **Gut zu wissen**
 
+- **In Rechnung gestellt** ist, was auch jede andere Seite für diese Monate sagt: Die Gutschriften sind schon abgezogen und stehen daneben.
 - **Netto** ist weder ein Gewinn noch ein Kontostand. Zugeordnete und eingegangene Zahlungen überschneiden sich, addieren Sie sie also nicht.
 - Die Lage erscheint, wenn die Funktion **Lage des Arbeitsbereichs** eingeschaltet ist.
 - Ein Test-Space erzeugt mit DEV gekennzeichnete Dateien: Sie sind nicht die echten Bücher.

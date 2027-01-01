@@ -125,7 +125,7 @@ void main() {
   test('the owner decides their own request on the test side, and nobody else does', () async {
     await enter(demoTwinSpaceId);
     final events = container.read(eventRepositoryProvider);
-    final id = await events.requestQuotaExtension(demoTwinSpaceId, period: '2026-05', halfDays: 1);
+    final id = await events.requestQuotaExtension(demoTwinSpaceId, requestId: 'half-days-1', period: '2026-05', halfDays: 1);
     final waits = (await events.fetchDecisionOverview(demoTwinSpaceId)).requests[id]!;
     expect((waits.alone, waits.testSide, waits.waits.who.isNotEmpty), (true, true, true));
     await events.respond(id, accept: true);
@@ -134,14 +134,14 @@ void main() {
     expect((entry.payload['event_id'], entry.payload['test_side']), (id, true));
 
     fixture.becomePersona(DemoPersona.member);
-    final own = await events.requestQuotaExtension(demoTwinSpaceId, period: '2026-05', halfDays: 2);
+    final own = await events.requestQuotaExtension(demoTwinSpaceId, requestId: 'half-days-2', period: '2026-05', halfDays: 2);
     await expectLater(events.respond(own, accept: true), throwsA(anything), reason: 'a member waits for somebody else');
   });
 
   test('on the live side the owner\'s own request waits', () async {
     await enter('ws-1');
     final events = container.read(eventRepositoryProvider);
-    final id = await events.requestQuotaExtension('ws-1', period: '2026-05', halfDays: 1);
+    final id = await events.requestQuotaExtension('ws-1', requestId: 'half-days-3', period: '2026-05', halfDays: 1);
     final waits = (await events.fetchDecisionOverview('ws-1')).requests[id]!;
     expect((waits.alone, waits.testSide), (false, false));
     await expectLater(events.respond(id, accept: true), throwsA(anything));

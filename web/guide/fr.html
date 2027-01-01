@@ -2517,6 +2517,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li><strong>Vous ne pouvez pas l'imputer vous-même ?</strong> Alors seul <strong>Enregistrer le brouillon</strong> est là, et le formulaire dit qui peut l'imputer. Cette personne ouvre le brouillon dans <strong>Achats</strong> et touche <strong>Appliquer à sa facture</strong>. Enregistrer l'avoir demande <strong>Saisir les factures fournisseur</strong>, l'imputer demande <strong>Approuver les dépenses</strong>.</li>
+<li><strong>Le fournisseur a seulement baissé le prix ?</strong> Sur cette ligne, choisissez <strong>Le prix</strong> sous <strong>Pour quoi est cet avoir ?</strong> et saisissez le <strong>Montant hors TVA</strong> : aucun article n'est retourné, et la page de l'avoir dit si les articles en stock valent moins.</li>
 <li><strong>Une facture bloquée</strong> se débloque d'elle-même dès que ce qu'elle facture encore correspond aux marchandises acceptées.</li>
 <li><strong>Une facture payée</strong> reste payée : le fournisseur vous doit ce que l'avoir reprend. Quand l'argent arrive, choisissez l'avoir sur ce mouvement : voir <a href="#user.money.bank.lines">Affecter les mouvements bancaires</a>.</li>
 <li><strong>La facture et ses avoirs se nomment l'un l'autre.</strong> La facture les liste sous <strong>Avoirs de cette facture</strong>, chacun comme <strong>Imputé</strong>, <strong>Pas encore imputé</strong> ou <strong>Retiré</strong> ; l'avoir nomme la facture qu'il corrige. Touchez l'un pour l'ouvrir. Tant qu'un brouillon reprend déjà toutes les marchandises refusées, la commande montre <strong>Ouvrir le brouillon de l'avoir</strong> à la place.</li>
@@ -4953,7 +4954,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4>Organisation</h4>
 <p><strong>Sites</strong> : les adresses de l’entreprise et les niveaux de chacune.</p>
 <p><strong>Intervenants</strong> : voir <a href="#user.sessions.practitioners">Intervenants</a>.</p>
-<p><strong>Séquences de numérotation</strong> : comment chaque journal numérote ses documents (préfixe, date, chiffres, remise à zéro du compteur), quand la fonction <strong>Séquences de numérotation</strong> est active et que vous avez <strong>Gérer les tarifs et règles de facturation</strong>. La carte ouvre <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/number-sequences">Séquences de numérotation</a>.</p>
+<p><strong>Séquences de numérotation</strong> : comment chaque journal numérote ses documents (préfixe, date, chiffres, remise à zéro du compteur), quand la fonction <strong>Séquences de numérotation</strong> est active et que vous avez <strong>Gérer les tarifs et règles de facturation</strong>. La carte ouvre <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/number-sequences">Séquences de numérotation</a>. Quand une série a presque épuisé ses chiffres, sa carte dit à partir de quel numéro il y en a un de plus.</p>
 <p><strong>Politiques de conservation</strong> et <strong>Stockages de données</strong>, quand l’entreprise tient ses registres de confidentialité (voir <a href="#registres-de-confidentialit%C3%A9">Registres de confidentialité</a>).</p>
 </div></article><article class="section no-media" id="user.sessions.rooms" data-roles="admin owner"><header><h3>Salles des séances <a class="permalink" href="#user.sessions.rooms" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrateur·rice</span><span class="role role-owner">Propriétaire</span></div></header><div class="body"><p>Vous tenez les salles où se donnent vos séances : leur type et le nombre de personnes que chacune accueille.</p>
 <h4 class="lbl lbl-steps">Étapes</h4>
@@ -7544,6 +7545,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <ul>
 <li>Un client dont des locations jusqu’à aujourd’hui ne sont sur aucune facture a sa propre entrée sous <strong>À faire</strong> : son nom, le nombre de locations, le montant et <strong>Facturer</strong>. Le bouton ouvre une nouvelle facture avec ces locations ; la page du client montre la même ligne. Les dates suivantes d’une location répétée attendent que leur jour soit venu.</li>
 <li>Une facture qui n’a pas été émise d’elle-même a une entrée sous <strong>À faire</strong> ; les dépenses prévues et les passages qui n’ont pas abouti en ont une seconde. <strong>Voir les raisons</strong> ouvre la liste : le client, le mois, la raison et un bouton. <strong>Ouvrir le client</strong> mène à l’adresse manquante ; de retour dans la liste, touchez <strong>Émettre</strong>. La ligne disparaît dès que la facture existe. Voir <a href="#user.money.billing.schedule">Calendrier de facturation</a>.</li>
+<li><strong>Facturé en</strong> compte les mêmes factures que la vue d’ensemble, l’analyse de l’activité et le registre, et déduit les avoirs émis dans le mois : une facture compte dans son mois de facturation et, si elle n’en a pas, dans le mois de son émission. Le registre ouvert depuis un chiffre montre les factures qui le composent.</li>
 <li>Un avoir que l'entreprise doit n'est jamais compté dans ce qu'on vous doit : il attend dans <strong>Rembourser les avoirs</strong>.</li>
 <li>Chaque statut est un mot autant qu'une couleur : <strong>Échéance aujourd’hui</strong>, <strong>Paiement reçu · à rapprocher</strong>, <strong>En attente de la confirmation du client</strong>, <strong>Suspendue</strong>. Une facture est en retard à partir du lendemain de son échéance : c’est seulement alors qu’elle compte les jours de retard et qu’une relance est proposée.</li>
 <li>Vos propres factures sont dans vos finances, sous <strong>Mes propres factures</strong>.</li>
@@ -8115,6 +8117,8 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>Vous ne voyez que les analyses que vous avez le droit de lire.</li>
+<li>« Facturé » est tout ce que l’entreprise a facturé, le même montant sur chaque page. Une facture compte dans son mois de facturation ; une facture sans mois de facturation, comme une facture isolée ou celle d’une commande, dans le mois de son émission. Un avoir est déduit dans le mois de son émission, et la ligne sous le chiffre le nomme ; un mois où l’on a seulement émis des avoirs est en dessous de zéro. Une facture annulée et son avoir ne comptent pas.</li>
+<li>Les chiffres des mois passés peuvent changer avec cette règle : auparavant, certaines pages laissaient de côté une facture sans mois de facturation.</li>
 <li>« Encaissé » désigne les paiements rapprochés des factures. Ce n'est pas un bénéfice : aucun coût n'entre dans le chiffre.</li>
 <li>Ce que vous avez vendu à la caisse figure sur une ligne à part sous <strong>Facturé</strong>, corrections déduites, et ce que la caisse a encaissé sous <strong>Encaissé</strong>. Ni l’un ni l’autre n’est ajouté au chiffre. Une facture payée à la caisse est dans <strong>Encaissé</strong> et pas dans la ligne.</li>
 <li>La période en cours est partielle ; ses chiffres changent encore.</li>
@@ -8261,11 +8265,12 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
 <li>Ouvrez <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/status">Situation de l'espace</a>. Choisissez les mois dans <strong>Du</strong> et <strong>Au</strong>.</li>
-<li>Lisez <strong>Facturé</strong>, <strong>Avoirs</strong>, <strong>Paiements lettrés</strong>, <strong>Paiements reçus</strong>, <strong>Dépenses remboursées</strong>, <strong>Dépenses réparties</strong> et <strong>Crédits accordés</strong> ; <strong>Net</strong> fait la synthèse. Touchez l'imprimante pour <strong>Imprimer la situation</strong>.</li>
+<li>Lisez <strong>Facturé</strong>, <strong>Avoirs déduits</strong>, <strong>Paiements lettrés</strong>, <strong>Paiements reçus</strong>, <strong>Dépenses remboursées</strong>, <strong>Dépenses réparties</strong> et <strong>Crédits accordés</strong> ; <strong>Net</strong> fait la synthèse. Touchez l'imprimante pour <strong>Imprimer la situation</strong>.</li>
 <li>Pour le fichier annuel, choisissez <strong>Archive de l'exercice (zip)</strong> dans les exports de factures.</li>
 </ol>
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
+<li><strong>Facturé</strong> est ce que dit aussi chaque autre page pour ces mois : les avoirs sont déjà déduits et figurent à côté.</li>
 <li><strong>Net</strong> n'est ni un bénéfice ni un solde bancaire. Les paiements lettrés et les paiements reçus se recoupent : ne les additionnez pas.</li>
 <li>La situation apparaît lorsque la fonctionnalité <strong>Situation de l'espace</strong> est activée.</li>
 <li>Un espace de test produit des fichiers marqués DEV : ce ne sont pas les vrais livres.</li>

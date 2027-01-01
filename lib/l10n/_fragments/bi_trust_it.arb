@@ -37,5 +37,5 @@
       }
     }
   },
-  "statusNetExplanation": "Questo subtotale è costituito dagli importi fatturati meno note di credito, rimborsi e crediti. Non è un utile né un saldo bancario. I pagamenti abbinati e ricevuti si sovrappongono e non devono essere sommati."
+  "statusNetExplanation": "Questo subtotale è quanto è stato fatturato, con le note di credito già detratte, meno rimborsi e crediti. Non è un utile né un saldo bancario. I pagamenti abbinati e ricevuti si sovrappongono e non devono essere sommati."
 }

@@ -64,7 +64,7 @@ clear_sample_data | same | sets what is given; a repeat sets the same | supabase
 close_customer_order_rest_v1 | request | the request id is kept on the row and answered again under a lock | supabase/tests/database/1486_refused_goods_again.sql
 close_purchase_order_rest_v1 | request | the first answer is given again from purchase_requests | supabase/tests/database/1486_refused_goods_again.sql
 confirm_customer_order_v1 | state | the document is locked and its state refuses the repeat | supabase/tests/database/717_sales_orders.sql
-confirm_expense_occurrence | check | an occurrence already handled is refused, by a check without a lock: two at once are open | supabase/tests/database/1010_a_write_sent_twice.sql
+confirm_expense_occurrence | state | the occurrence is locked before its state is read, and one already handled is refused | scripts/money_twice_race.sh
 convert_customer_quote_v1 | request | the first answer is given again from financial_command_receipts, through issue_standalone_invoice_v1 | supabase/tests/database/480_customer_quotes.sql
 convert_to_series | state | the exclusion constraint of the seat refuses the second series; the first booking is replaced by it | -
 counter_board_receipt_draft_v1 | request | the first answer is given again from purchase_requests, through counter_receipt_draft_v1 | -
@@ -89,7 +89,7 @@ counter_tender_resolve_v1 | request | the first answer is given again from purch
 counter_tse_correction_begin_v1 | request | the first answer is given again from purchase_requests, through counter_receipt_correct_v1 | -
 counter_tse_transfer_begin_v1 | request | the first answer is given again from purchase_requests, through counter_refund_v1 | -
 create_business_v1 | request | the request id is unique in workspace_creation_requests, through create_workspace_once | -
-create_expense_schedule | none | a second agreement; both approved pay twice each month | -
+create_expense_schedule | request | the first answer is given again from command_request; an app that sends no id is refused while the same agreement waits | supabase/tests/database/1570_money_twice.sql
 create_invoice | state | the business is locked; one invoice for a member, month and kind, by a unique key | supabase/tests/database/1010_a_write_sent_twice.sql
 create_invoice_receipted_v1 | request | the first answer is given again from financial_command_receipts | supabase/tests/database/209_invoice_create_settle_receipts.sql
 create_invoice_replacement_v1 | request | the first answer is given again from financial_command_receipts | supabase/tests/database/210_invoice_replacement_receipts.sql
@@ -238,8 +238,8 @@ request_member_status_change | request | the first answer is given again from co
 request_payment_term_profile_change | same | the request before it expires, so one waits | supabase/tests/database/1010_a_write_sent_twice.sql
 request_payment_terms_change | same | the request before it expires, so one waits | supabase/tests/database/1010_a_write_sent_twice.sql
 request_public_workspace_profile | state | an existing member is refused; one membership for a person, by a unique key | -
-request_quota_extension | none | a second request; both approved give the half days twice | -
-request_refund | none | a part paid back is paid back again while something is due | -
+request_quota_extension | request | the first answer is given again from command_request; an app that sends no id is refused while the same request waits | supabase/tests/database/1570_money_twice.sql
+request_refund | request | the request id is unique in financial_command_receipts, through request_refund_v1; an app that sends no id pays a part each time | supabase/tests/database/1570_money_twice.sql
 request_refund_v1 | request | the request id is unique in financial_command_receipts, through financial_subject_command_v1 | scripts/invoice_twice_race.sh
 request_reservation_deletion | same | the request before it expires, so one waits | supabase/tests/database/1010_a_write_sent_twice.sql
 request_role_change | none | a second request; its approval is refused or changes nothing | -
@@ -334,7 +334,7 @@ set_order_ship_dates_v1 | same | sets what is given; a repeat sets the same | -
 set_payment_credentials | same | writes no money, only a notice or a record in the events | -
 set_purchase_category_v1 | request | the first answer is given again from purchase_requests | -
 set_workspace_role | same | writes no money, only a notice or a record in the events | supabase/tests/database/51_custom_roles.sql
-settle_credit_invoice | none | a part paid back is paid back again while something is due | -
+settle_credit_invoice | request | the first answer is given again from command_request; a caller that sends no id pays a part each time | supabase/tests/database/1570_money_twice.sql
 settle_invoices | state | the business is locked; an invoice already settled is refused | -
 settle_invoices_v1 | request | the first answer is given again from financial_command_receipts | supabase/tests/database/209_invoice_create_settle_receipts.sql
 settle_lease_charges_v1 | request | the first answer is given again from purchase_requests | -
@@ -374,6 +374,7 @@ sweep_day_end | job | the run closes what is over; what is closed is not found a
 sweep_expense_schedules | job | the run of the day; each invoice, period or occurrence has its own unique key | supabase/tests/database/1365_recurring_cost_dates.sql
 sweep_payment_reminders | job | the invoice is locked; a level already sent is not sent again | supabase/tests/database/120_reminder_evidence.sql
 sweep_pending_events | job | the run closes what is over; what is closed is not found again | -
+take_back_supplier_credit_note_v1 | request | the first answer is given again from purchase_requests | supabase/tests/database/1571_credit_for_the_price.sql
 take_bank_line_payment_v1 | request | the request id is unique in bank_line_customer_payments | supabase/tests/database/475_definer_member_readers.sql
 take_counterpart_v1 | request | the request id is kept on the change of the linked order and answered again | supabase/tests/database/1418_partner_order_changes.sql
 take_invoice_payment_v1 | request | the first answer is given again from purchase_requests | supabase/tests/database/1491_answers_invoices.sql

@@ -2,7 +2,7 @@
 //
 // The sales at the till an accounting export leaves out: which periods its files cover, and the same words in the folder
 // for the accountant.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice, InvoiceDay;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,7 +13,6 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
-import '../../../core/time/workspace_time.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
@@ -101,12 +100,16 @@ class SalesReportMonth extends ConsumerStatefulWidget {
     required this.workspaceId,
     required this.invoices,
     required this.onMonth,
+    this.month,
     this.lastTillSale,
     super.key,
   });
 
   final String workspaceId;
   final List<Invoice> invoices;
+
+  /// The month chosen before, where the page that makes the file still holds it: the field shows what the file is of.
+  final DateTime? month;
 
   /// The last day the till sold on, for a business without an invoice.
   final DateTime? lastTillSale;
@@ -120,7 +123,7 @@ class SalesReportMonth extends ConsumerStatefulWidget {
 
 /// Holds the month chosen; none is the latest.
 class _SalesReportMonthState extends ConsumerState<SalesReportMonth> {
-  DateTime? _month;
+  late DateTime? _month = widget.month;
 
   /// Shows [month] and tells the page.
   void _choose(DateTime? month) {
@@ -178,8 +181,7 @@ class _SalesReportMonthState extends ConsumerState<SalesReportMonth> {
 /// The days of the month [chosen] for the French sales report; where the business has nothing to report yet, the month of
 /// the latest of [invoices], or of the till's [lastTillSale] without one. An export has one of the three.
 ({DateTime from, DateTime to}) salesReportMonth(DateTime? chosen, List<Invoice> invoices, {DateTime? lastTillSale}) {
-  final issued = latestOf(invoices.map((i) => i.issuedAt));
-  final day = chosen ?? (issued == null ? lastTillSale! : WorkspaceTime.dateOf(issued));
+  final day = chosen ?? latestOf(invoices.map((i) => i.issuedOn)) ?? lastTillSale!;
   return (from: DateTime(day.year, day.month), to: DateTime(day.year, day.month + 1, 0));
 }
 

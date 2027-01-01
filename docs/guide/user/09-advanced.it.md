@@ -141,11 +141,12 @@ Vuole un colpo d'occhio su ciò che lo spazio ha fatturato e incassato, e un fil
 **Passaggi**
 
 1. Apra [Situazione dello spazio](app:/money/status). Scelga i mesi in **Dal** e **Al**.
-2. Legga **Fatturato**, **Note di credito**, **Pagamenti abbinati**, **Pagamenti ricevuti**, **Spese rimborsate**, **Spese ripartite** e **Crediti concessi**; **Netto** li riassume. Tocchi la stampante per **Stampa la situazione**.
+2. Legga **Fatturato**, **Note di credito detratte**, **Pagamenti abbinati**, **Pagamenti ricevuti**, **Spese rimborsate**, **Spese ripartite** e **Crediti concessi**; **Netto** li riassume. Tocchi la stampante per **Stampa la situazione**.
 3. Per il file annuale, scelga **Archivio dell'esercizio (zip)** nelle esportazioni delle fatture.
 
 **Da sapere**
 
+- **Fatturato** è ciò che dice anche ogni altra pagina per questi mesi: le note di credito sono già detratte e stanno accanto.
 - **Netto** non è né un utile né un saldo bancario. I pagamenti abbinati e quelli ricevuti si sovrappongono, quindi non li sommi.
 - La situazione compare quando la funzione **Situazione dello spazio** è attiva.
 - Uno spazio di prova produce file contrassegnati DEV: non sono la contabilità reale.

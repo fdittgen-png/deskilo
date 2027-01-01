@@ -74,6 +74,9 @@ abstract final class LeaveGuards {
     }).whenComplete(() => _asking = null);
   }
 
+  /// Whether a form on screen holds work that is not saved.
+  static bool get holdUnsaved => _dirty.isNotEmpty;
+
   /// The guards on screen that hold unsaved work.
   static Iterable<_UnsavedChangesGuardState> get _dirty =>
       _onScreen.where((g) => g.mounted && g._active && !g._released && g.widget.isDirty());

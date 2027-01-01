@@ -2,6 +2,7 @@
 //
 // What the review of a movement proposes: which invoices it pays, why each
 // one fits, what else can be added, and what a movement out paid.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show compareDocumentNumbers;
 import 'package:meta/meta.dart';
 
 import '../../../../core/text/collation.dart';
@@ -128,7 +129,7 @@ List<OpenInvoice> _exactSet(List<OpenInvoice> named, List<OpenInvoice> others, i
 List<OpenInvoice> _oldestFirst(Iterable<OpenInvoice> invoices) => invoices.toList()
   ..sort((a, b) {
     final day = a.issuedAt.compareTo(b.issuedAt);
-    return day != 0 ? day : a.number.compareTo(b.number);
+    return day != 0 ? day : compareDocumentNumbers(a.number, b.number);
   });
 
 /// The invoices of one customer in a list.

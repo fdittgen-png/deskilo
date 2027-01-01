@@ -3,6 +3,7 @@
 // The shared table sorts a text as a reader expects: Élodie under E, small and capital letters alike. Codes keep the order of
 // their characters, numbers and dates theirs; a name is folded once for a sort, however long the list is.
 import 'package:deskilo/core/ui/kit/records_table_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -33,6 +34,13 @@ void main() {
     const codes = ['a2', 'B1', 'A_1', 'AB1', '0012', '12', '100'];
     expect(_sorted(codes, (c) => c, sortsAsWritten: true), [...codes]..sort());
     expect(_sorted(codes, (c) => c, sortsAsWritten: true), ['0012', '100', '12', 'AB1', 'A_1', 'B1', 'a2']);
+  });
+
+  test('document numbers stand in the order of their series, both ways', () {
+    const numbers = ['INV-2027-0001', 'INV-2026-10000', 'CN-2026-0007', 'INV-2026-9999'];
+    const ordered = ['CN-2026-0007', 'INV-2026-9999', 'INV-2026-10000', 'INV-2027-0001'];
+    expect(_sorted(numbers, DocumentNumber.new), ordered);
+    expect(_sorted(numbers, DocumentNumber.new, ascending: false), ordered.reversed);
   });
 
   test('numbers and dates are sorted as such, and equal rows keep their order', () {

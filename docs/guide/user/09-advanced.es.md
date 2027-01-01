@@ -141,11 +141,12 @@ Quiere ver de un vistazo lo que el espacio ha facturado y cobrado, y un archivo 
 **Pasos**
 
 1. Abra [Situación del espacio](app:/money/status). Elija los meses en **Desde** y **Hasta**.
-2. Lea **Facturado**, **Abonos**, **Pagos conciliados**, **Pagos recibidos**, **Gastos reembolsados**, **Gastos repartidos** y **Créditos concedidos**; **Neto** lo resume. Pulse la impresora para **Imprimir la situación**.
+2. Lea **Facturado**, **Abonos descontados**, **Pagos conciliados**, **Pagos recibidos**, **Gastos reembolsados**, **Gastos repartidos** y **Créditos concedidos**; **Neto** lo resume. Pulse la impresora para **Imprimir la situación**.
 3. Para el archivo anual, elija **Archivo del ejercicio (zip)** en las exportaciones de facturas.
 
 **Conviene saber**
 
+- **Facturado** es lo que dice también cualquier otra página para estos meses: los abonos ya están descontados y aparecen al lado.
 - **Neto** no es un beneficio ni un saldo bancario. Los pagos conciliados y los recibidos se solapan, así que no los sume.
 - La situación aparece cuando la función **Situación del espacio** está activada.
 - Un espacio de prueba produce archivos marcados DEV: no son la contabilidad real.

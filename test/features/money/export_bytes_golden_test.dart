@@ -70,10 +70,17 @@ Invoice _invoice({
   vatTotals: vat,
 );
 
-final _invoices = [
+/// The number of the first invoice; a test below gives it one digit more.
+var _first = 'INV-2026-0001';
+
+/// What the files are made of: [_usual], unless a test gives others.
+List<Invoice>? _given;
+List<Invoice> get _invoices => _given ?? _usual;
+
+List<Invoice> get _usual => [
   _invoice(
     id: 'i1',
-    number: 'INV-2026-0001',
+    number: _first,
     issuedAt: DateTime.utc(2026, 3, 4, 10),
     title: 'Coworking "March"\nsecond line; part',
     memberName: 'Müller, Ana "AM"',
@@ -110,7 +117,7 @@ final _invoices = [
     issuedAt: DateTime.utc(2026, 3, 20, 15, 30),
     title: 'Credit note',
     memberName: 'Müller, Ana "AM"',
-    replacesNumber: 'INV-2026-0001',
+    replacesNumber: _first,
     lines: const [
       InvoiceLine(label: 'Desk', amountCents: -3000, vatPercent: 20),
     ],
@@ -203,7 +210,7 @@ Map<String, String Function()> _files() => {
     workspaceName: 'Pézenas "Lab"',
   ),
   'audit_trail.csv': () => buildAuditTrailCsv(
-    events: buildAuditEvents(invoices: _invoices, matches: _matches),
+    events: buildAuditEvents(invoices: _invoices, matches: _matches, timezone: 'Europe/Paris'),
     generatedAt: DateTime.utc(2026, 5, 1, 9),
     workspaceName: 'Pézenas Lab',
     currencyCode: 'EUR',
@@ -255,6 +262,42 @@ void main() {
           ..writeAsBytesSync(bytes);
       }
       expect(bytes, file.readAsBytesSync());
+    });
+
+    test('$name takes a number of five digits as it is', () {
+      const longer = 'INV-2026-10001';
+      final before = build();
+      final short = _first;
+      addTearDown(() => _first = short);
+      _first = longer;
+      // a payment reference is made of the number, with check digits of its own
+      String withoutReference(String text) => text.replaceAll(RegExp(r'RF\d{2}INV\d+'), 'RF');
+      expect(withoutReference(build()), withoutReference(before.replaceAll(short, longer)));
+      expect(build(), contains(longer));
+    });
+  }
+
+  // the two that put the documents in an order of their own; the others keep the order they are given
+  for (final name in ['accountant.csv', 'vat_report.csv']) {
+    test('$name writes the invoices of one moment in the order of their numbers: 10000 after 9999', () {
+      addTearDown(() => _given = null);
+      final one = _usual.first;
+      _given = [
+        for (final (id, number) in [('a', 'INV-2026-10001'), ('b', 'INV-2026-9999'), ('c', 'INV-2026-10000')])
+          _invoice(
+            id: id,
+            number: number,
+            issuedAt: one.issuedAt,
+            title: one.title,
+            memberName: one.memberName,
+            lines: one.lines,
+            vat: one.vatTotals,
+          ),
+      ];
+      final file = _files()[name]!();
+      final places = [for (final number in ['INV-2026-9999', 'INV-2026-10000', 'INV-2026-10001']) file.indexOf(number)];
+      expect(places, everyElement(isNonNegative));
+      expect(places, [...places]..sort(), reason: 'the places of the three numbers in the file');
     });
   }
 }

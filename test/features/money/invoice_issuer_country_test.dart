@@ -66,7 +66,7 @@ Invoice _fromSwissSite({String sellerCountry = 'CH'}) => Invoice.fromRow({
         {'percent': 8.1, 'category': 'S', 'gross_cents': 12000, 'net_cents': 11101, 'vat_cents': 899},
       ],
       'legal_snapshot': {'seller_country': 'CH'},
-    });
+    }, clock: (at) => at);
 
 Workspace _business(String country) => FakeWorkspaceRepository.withWorkspace().workspaces.single.copyWith(
       countryCode: country,

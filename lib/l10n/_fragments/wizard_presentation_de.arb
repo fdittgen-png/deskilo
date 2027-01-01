@@ -6,5 +6,6 @@
   "wizardStepOpen": "jetzt geöffnet",
   "wizardSubmitting": "Wird gesendet",
   "onboardingUnconfirmed": "Das Ergebnis konnte nicht bestätigt werden. Die Eingaben bleiben erhalten. Erneut versuchen prüft dieselbe Anfrage.",
+  "onboardingNothingMade": "Es wurde nichts erstellt. Die Eingaben bleiben erhalten. Sie können sie ändern und es erneut versuchen.",
   "onboardingDiscardDraft": "Die Eingaben gehen verloren. Eine bereits gesendete Anfrage wird dadurch nicht storniert."
 }

@@ -147,7 +147,7 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
       'site_name': '', 'site_address': '', 'usage_sites': '',
       'pending_payments_total': '', 'pending_expenses_total': '',
       'status_from': '2026-07', 'status_to': '2026-09',
-      'status_invoiced': '1 850,00 €', 'status_credit_notes': '120,00 €',
+      'status_invoiced': '1 730,00 €', 'status_credit_notes': '120,00 €',
       'status_payments': '1 600,00 €', 'status_reimbursed': '86,40 €',
       'status_repartitioned': '240,00 €', 'status_credits': '0,00 €',
       'status_net': '1 643,60 €',

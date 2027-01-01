@@ -9,6 +9,7 @@
 import 'dart:async';
 
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/core/ui/adaptive/window_class.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
@@ -315,6 +316,14 @@ void main() {
       findsOneWidget,
     );
     expect(_confirmEnabled(tester), isTrue);
+  });
+
+  // The day an invoice is due is a calendar day: the zone of the business, here west of the device, moves no day of it.
+  testWidgets('the row names the day the invoice is due', (tester) async {
+    WorkspaceTime.install('America/Los_Angeles');
+    addTearDown(WorkspaceTime.reset);
+    await open(tester);
+    expect(find.descendant(of: _key('assign-payment-row-older'), matching: find.textContaining('Apr 10, 2026')), findsOneWidget);
   });
 
   testWidgets('a partly used payment reads received, already assigned, left '

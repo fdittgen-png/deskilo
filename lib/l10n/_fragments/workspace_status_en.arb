@@ -40,7 +40,7 @@
   "@statusInvoiced": {
     "description": "#934 workspace status / repartition wizard: statusInvoiced"
   },
-  "statusCreditNotes": "Credit notes",
+  "statusCreditNotes": "Credit notes taken off",
   "@statusCreditNotes": {
     "description": "#934 workspace status / repartition wizard: statusCreditNotes"
   },

@@ -43,6 +43,10 @@
   "@onboardingUnconfirmed": {
     "description": "Shown as the text in onboarding screen (workspace)."
   },
+  "onboardingNothingMade": "Nothing was created. Your entries are kept. You can change them and try again.",
+  "@onboardingNothingMade": {
+    "description": "Said on the last page of making a workspace after the server refused it: nothing exists, and every entry may be changed."
+  },
   "onboardingDiscardDraft": "Your entries will be lost. This does not cancel a request already sent.",
   "@onboardingDiscardDraft": {
     "description": "Shown as the text in onboarding screen (workspace)."

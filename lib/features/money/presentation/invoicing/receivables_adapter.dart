@@ -11,6 +11,7 @@ import '../../../../core/parties/joined_records.dart';
 import '../../application/receivables.dart';
 import '../../domain/dunning.dart';
 import '../../domain/einvoice_gateway.dart';
+import '../../domain/invoiced_months.dart';
 import '../invoice_journey.dart';
 import '../invoice_status.dart';
 
@@ -74,16 +75,18 @@ class ReceivablesReader {
   /// The receivables of [invoices] (every issued document of the workspace).
   List<Receivable> read(Iterable<Invoice> invoices) {
     final numbers = {for (final i in invoices) i.id: i.number};
+    final months = {for (final i in countedInvoices(invoices)) i.id: countedMonthOf(i)};
     return [
       for (final invoice in invoices)
         // an invoice of nothing asks nothing of anybody; a credit note of zero still tells what was given back
-        if (invoice.totalCents != 0 || invoice.isCreditNote) _receivableOf(invoice, numbers, invoices),
+        if (invoice.totalCents != 0 || invoice.isCreditNote) _receivableOf(invoice, numbers, months[invoice.id], invoices),
     ];
   }
 
   Receivable _receivableOf(
     Invoice invoice,
     Map<String, String> numbers,
+    String? countedMonth,
     Iterable<Invoice> all,
   ) {
     final match = matches[invoice.id];
@@ -120,9 +123,11 @@ class ReceivablesReader {
       currency: invoice.currency,
       totalMinor: invoice.totalCents,
       creditsInvoice: invoice.creditOfInvoiceId != null,
+      countedMonth: countedMonth,
       openMinor: owed.abs(),
       issuedOn: dayOf(invoice.issuedAt),
-      dueOn: dayOf(journey.dueOn),
+      // a calendar day already: no clock may move it
+      dueOn: DateTime(journey.dueOn.year, journey.dueOn.month, journey.dueOn.day),
       dueDateSet: invoice.dueOn != null,
       stage: stage,
       paymentDeclared: declared,
