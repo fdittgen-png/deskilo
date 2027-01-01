@@ -14,8 +14,13 @@
     "association",
     "coworking"
   ],
+  "regional": {
+    "country_code": "FR",
+    "currency_code": "EUR",
+    "timezone": "Europe/Paris",
+    "locale": "fr"
+  },
   "entities": [
-    "identity",
     "tariffs",
     "credit_products",
     "floor_plan",
@@ -44,8 +49,6 @@
   },
   "configuration": {
     "workspace": {
-      "default_locale": "fr",
-      "vat_regime": "not_subject",
       "booking_rules": {
         "granularity": "half_day",
         "open_weekdays": [

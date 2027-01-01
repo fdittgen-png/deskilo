@@ -95,8 +95,11 @@ begin
     v_imported := public.import_workspace_configuration(p_workspace_id,
       jsonb_build_object('workspace', v_ws || coalesce(
         (select jsonb_build_object('currency_code', o.currency_code, 'country_code', o.country_code)
-           from public.workspaces o where o.id = v_tpl.owner_workspace_id), '{}'::jsonb),
-        'tables', v_tables, 'plan_follows', 'floor_plan' = any (v_selected)), 'merge');
+           from public.workspaces o where o.id = v_tpl.owner_workspace_id),
+        -- one that belongs to nobody says in which region it is right
+        case when v_tpl.owner_workspace_id is null then jsonb_strip_nulls(jsonb_build_object(
+          'currency_code', v_tpl.regional->>'currency_code', 'country_code', v_tpl.regional->>'country_code')) end, '{}'::jsonb),
+        'tables', v_tables, 'holidays_here', v_snapshot->'holidays_here', 'plan_follows', 'floor_plan' = any (v_selected)), 'merge');
     perform set_config('deskilo.choice_source', '', true);
   end if;
 
@@ -121,7 +124,8 @@ begin
          || jsonb_build_object('applied_entities', to_jsonb(v_selected),
                                'compatibility', v_compat->>'status',
                                'validation_blocked', public.template_blocked_validations(v_snapshot->'tables', v_selected),
-                               'refused', coalesce(v_imported->'refused', '[]'::jsonb),
+                               'refused', case when 'closure_days' = any (v_selected) then v_snapshot->'refused' else '[]'::jsonb end
+                                 || coalesce(v_imported->'refused', '[]'::jsonb),
                                'reason', v_compat->'reason');
   -- kept with the application: a business created from a configuration is told only its id
   update public.workspace_template_applications set result = v_answer where id = v_applied;

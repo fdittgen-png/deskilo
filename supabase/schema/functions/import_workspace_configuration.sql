@@ -23,6 +23,17 @@ begin
   if jsonb_typeof(v_ws) <> 'object' or jsonb_typeof(v_t) <> 'object' then
     raise exception 'malformed configuration' using errcode = 'DKN02', detail = 'configuration';
   end if;
+  -- what this business said itself stays when a configuration is merged into it
+  if p_mode = 'merge' then
+    for v_row in select to_jsonb(k) from unnest(array['tax_exemption_reason', 'vat_regime', 'default_locale']) k
+                  where public.configuration_identity_kept(p_workspace_id, v_ws, k) loop
+      if v_row #>> '{}' <> 'tax_exemption_reason' and coalesce(v_ws->>(v_row #>> '{}'), '') <> '' then
+        v_fence := jsonb_set(v_fence, '{refused}', (v_fence->'refused') || jsonb_build_object('entity', 'identity', 'code', 'kept_here',
+          'field', v_row #>> '{}', 'reason', 'this business said it itself, and keeps it'));
+      end if;
+      v_ws := v_ws - (v_row #>> '{}');
+    end loop;
+  end if;
 
   -- VAT rates first: everything else references them by label. Upsert by
   -- (label, percent); rates the file does not name are switched off,

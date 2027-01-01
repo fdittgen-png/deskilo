@@ -49,6 +49,14 @@ begin
         end if;
         continue;
       end if;
+      -- and so do its place in VAT and its language
+      if p_mode = 'merge' and public.configuration_identity_kept(p_to, v_src_ws, v_k) then
+        if v_k <> 'tax_exemption_reason' and coalesce(v_after #>> '{}', '') <> '' then
+          v_items := v_items || jsonb_build_object('scope', 'workspace', 'op', 'change', 'key', v_k,
+            'before', v_dst->'workspace'->v_k, 'after', v_dst->'workspace'->v_k, 'attention', true, 'reason', 'kept_here');
+        end if;
+        continue;
+      end if;
       if v_k = 'lexicon' then
         v_after := public.imported_lexicon(v_dst->'workspace'->'lexicon', v_after, p_mode);
       end if;
