@@ -34,7 +34,10 @@ webMcpConfirmedWrites = {
   'request_invoice_void': (
     check: _invoiceCheck,
     write: (ref, input) =>
-        _onInvoice(ref, input, (id) => ref.read(invoiceCommandsProvider).voidInvoice(id)),
+        _onInvoice(ref, input, (id) => ref.read(invoiceActionCommandsProvider).voidInvoice(
+          id,
+          requestId: _requestId(input),
+        )),
   ),
   'request_refund': (
     check: _invoiceCheck,
@@ -261,7 +264,7 @@ Future<Map<String, Object?>> _memberShare(
     // The members screen's own rule decides whether the share may be set.
     final change = await ref
         .read(memberSubscriptionsProvider)
-        .set(before, input['pct']! as int);
+        .set(before, input['pct']! as int, requestId: _requestId(input));
     if (change != SubscriptionChange.saved) {
       throw WebMcpRefused(
         'validation_error',

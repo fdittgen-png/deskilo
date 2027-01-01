@@ -363,8 +363,8 @@ class _RemindersInvoiceCommands extends DemoInvoiceCommands {
   final _Reminders _o;
 
   @override
-  Future<void> remindInvoice(String invoiceId) async {
+  Future<void> remindInvoice(String invoiceId, {required String requestId}) async {
     _o.reminded.add(invoiceId);
-    return super.remindInvoice(invoiceId);
+    return super.remindInvoice(invoiceId, requestId: requestId);
   }
 }

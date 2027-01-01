@@ -10,6 +10,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/backend/open_requests_provider.dart';
 import '../../../core/failure/outcome_or_throw.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
@@ -286,9 +287,13 @@ Future<void> remindInvoice(
       // The ORDER is the decision, so it lives in the command (#1532):
       // the letter goes out, and the level is recorded only if it did.
       final outcome = await sendReminder(
-        repository: ref.read(invoiceCommandsProvider),
+        record: () => recordReminder(
+          repository: ref.read(invoiceCommandsProvider),
+          requests: ref.read(openRequestsProvider),
+          invoiceId: invoice.id,
+          already: sent,
+        ),
         share: ref.read(fileSharerProvider),
-        invoiceId: invoice.id,
         level: level,
         bytes: Uint8List.fromList(pdf.bytes),
         fileName: pdf.fileName,

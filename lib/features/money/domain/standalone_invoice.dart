@@ -5,6 +5,8 @@
 // what the server answers (a saved revision, a preview, an issued invoice).
 // Nothing here computes an amount or a rate: the server does, and the
 // preview is its own answer.
+import 'dart:convert';
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'credit_note_check.dart';
@@ -38,7 +40,12 @@ class StandaloneDraft {
     this.purchaseOrder = '',
     this.terms,
     this.paymentMethod = '',
+    this.requestId,
   });
+
+  /// The request a new draft is made by: sent again after a lost answer, it makes the draft one time. Null for a save of
+  /// a draft that is there.
+  final String? requestId;
 
   /// Null until the first save; with [revision], the saved state this edits.
   final String? draftId;
@@ -60,6 +67,39 @@ class StandaloneDraft {
   final String paymentMethod;
 
   List<Map<String, Object?>> linesWire() => [for (final l in lines) l.toWire()];
+
+  /// What a save sends of the draft itself: everything but the terms, which are written on the draft saved.
+  Map<String, Object?> toWire() => {
+    'p_subject': subjectMemberId,
+    'p_service_date': serviceDay,
+    'p_due_on': dueDay,
+    'p_buyer_reference': buyerReference,
+    'p_purchase_order': purchaseOrder,
+    'p_lines': linesWire(),
+  };
+
+  /// What the draft says, as one comparable text.
+  String get content => jsonEncode({...toWire(), 'terms': terms?.profileId});
+
+  /// The same draft, made by the request [id].
+  StandaloneDraft madeBy(String id) => _copy(requestId: id);
+
+  /// The same entries, to be written on the draft [saved].
+  StandaloneDraft on(StandaloneSaved saved) => _copy(draftId: saved.draftId, revision: saved.revision);
+
+  StandaloneDraft _copy({String? draftId, int? revision, String? requestId}) => StandaloneDraft(
+    subjectMemberId: subjectMemberId,
+    serviceDate: serviceDate,
+    dueOn: dueOn,
+    lines: lines,
+    draftId: draftId,
+    revision: revision,
+    buyerReference: buyerReference,
+    purchaseOrder: purchaseOrder,
+    terms: terms,
+    paymentMethod: paymentMethod,
+    requestId: requestId,
+  );
 
   String get serviceDay => isoDay(serviceDate);
   String get dueDay => isoDay(dueOn);

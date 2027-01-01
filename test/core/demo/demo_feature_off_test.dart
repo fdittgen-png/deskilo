@@ -43,9 +43,9 @@ typedef _Act = Future<Object?> Function(FakeWorkspaceRepository space);
 
 /// What the server refuses while the function is off, by function.
 final Map<WorkspaceFeature, Map<String, _Act>> _refused = {
-  WorkspaceFeature.managedProfiles: {'create_managed_member': (s) => s.createManagedMember('ws-1', _someone)},
+  WorkspaceFeature.managedProfiles: {'create_managed_member': (s) => s.createManagedMember('ws-1', _someone, requestId: 'r-1')},
   WorkspaceFeature.managedProfileAccess: {
-    'create_managed_member with names': (s) => s.createManagedMember('ws-1', _someone, access: _named),
+    'create_managed_member with names': (s) => s.createManagedMember('ws-1', _someone, access: _named, requestId: 'r-2'),
     'set_managed_access': (s) => s.setManagedAccess('member-2', _named).then((_) => null),
   },
   WorkspaceFeature.coOwner: {

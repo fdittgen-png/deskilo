@@ -12,6 +12,7 @@ import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
 
+import '../../../core/backend/open_requests.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/share/file_sharer.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -273,6 +274,7 @@ typedef ReminderLetter = ({Uint8List bytes, String fileName, String message});
 Future<ReminderHandled> shareQueuedReminder({
   required QueuedReminder line,
   required InvoiceCommands repository,
+  required OpenRequests requests,
   required FileSharer share,
   required ReminderLetter letter,
 }) async {
@@ -294,9 +296,13 @@ Future<ReminderHandled> shareQueuedReminder({
   }
 
   final outcome = await sendReminder(
-    repository: repository,
+    record: () => recordReminder(
+      repository: repository,
+      requests: requests,
+      invoiceId: line.invoiceId,
+      already: line.receivable.remindersSent,
+    ),
     share: tracked,
-    invoiceId: line.invoiceId,
     level: line.level,
     bytes: letter.bytes,
     fileName: letter.fileName,
@@ -317,9 +323,15 @@ Future<ReminderHandled> shareQueuedReminder({
 Future<ReminderHandled> recordQueuedReminder({
   required QueuedReminder line,
   required InvoiceCommands repository,
+  required OpenRequests requests,
 }) async {
   try {
-    await repository.remindInvoice(line.invoiceId);
+    await recordReminder(
+      repository: repository,
+      requests: requests,
+      invoiceId: line.invoiceId,
+      already: line.receivable.remindersSent,
+    );
     return ReminderHandled.shared;
   } on Object catch (e, st) {
     TraceLogger.instance.log(TraceLevel.debug, 'money', 'reminder_queue: Object handled', error: e, stackTrace: st);

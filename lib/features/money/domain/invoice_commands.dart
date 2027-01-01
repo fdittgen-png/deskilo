@@ -106,13 +106,10 @@ abstract interface class InvoiceCommands {
   /// exception.
   Future<String> issueInvoiceWithReceipt(InvoiceIssueCommand command);
 
-  /// Tags an invoice erroneous (RPC `void_invoice`, 0061) — the sole
-  /// one-way change the server permits on an issued invoice.
-  Future<void> voidInvoice(String invoiceId);
-
   /// Records a payment reminder (RPC `record_invoice_reminder`, 0066)
-  /// — collection metadata beside the immutable document.
-  Future<void> remindInvoice(String invoiceId);
+  /// — collection metadata beside the immutable document. The same
+  /// [requestId] records one.
+  Future<void> remindInvoice(String invoiceId, {required String requestId});
 
   /// #804 — regroups [invoiceIds] into ONE invoice the member pays.
   /// The sources stay in the archive and stop being separately owed.

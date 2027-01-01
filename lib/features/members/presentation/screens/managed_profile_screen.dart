@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/backend/open_requests_provider.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
@@ -91,6 +92,14 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
     return record == null ? null : () => context.pushReplacement(record);
   }
 
+  /// Makes the person, once: while the answer is out, the same form sent again, or filled anew, is the same person.
+  Future<String> _make(String workspaceId, PersonalInfo info, int share) => ref.read(openRequestsProvider).send(
+    ('managed member', workspaceId, info.normalized().toDb(), share),
+    (requestId) => ref
+        .read(workspaceRepositoryProvider)
+        .createManagedMember(workspaceId, info, share: share, requestId: requestId),
+  );
+
   Future<void> _save(PersonalInfo info) async {
     // a second press before the button is drawn disabled would send the form twice
     if (_saving) return;
@@ -112,11 +121,7 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
           l10n.workspaceGenericError,
       action: () async {
         if (editing == null) {
-          createdId = await repository.createManagedMember(
-            workspace.id,
-            info,
-            share: share,
-          );
+          createdId = await _make(workspace.id, info, share);
         } else {
           await repository.updateManagedIdentity(editing, info);
         }

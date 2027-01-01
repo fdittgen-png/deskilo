@@ -11,6 +11,7 @@ import '../data/app_failure_from.dart';
 import '../failure/action_stopped.dart';
 import '../failure/app_failure.dart';
 import '../failure/problem_report.dart';
+import '../failure/request_unanswered.dart';
 import '../l10n/context_l10n.dart';
 import '../observe/task_observer.dart';
 import '../privacy/recording_providers.dart';
@@ -260,7 +261,7 @@ void _traceCaught(
 }
 
 /// What an action that could not start because something it reads was not
-/// there says, or null for any other failure.
+/// there says, or one whose answer did not come; null for any other failure.
 String Function(AppLocalizations l10n)? _notReadyText(Object error) =>
     switch (error) {
       BusinessDateUnknown() => (l10n) => l10n.systemDateUnread,
@@ -268,5 +269,7 @@ String Function(AppLocalizations l10n)? _notReadyText(Object error) =>
       ReferencedInvoiceUnknown() => (l10n) => l10n.invoiceCreditNoteCitedUnknown,
       // #4162 -- a line an e-invoice format cannot state yet: said, never generic
       CommercialOutputBlocked() => (l10n) => l10n.einvoiceCommercialLinesNotYet,
+      // it may be recorded, and is sent again under its own id
+      RequestUnanswered() => (l10n) => l10n.requestUnanswered,
       _ => null,
     };

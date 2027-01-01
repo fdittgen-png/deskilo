@@ -116,6 +116,7 @@ class _AccountCommands implements MemberAccountCommands {
   Future<String> requestUsageRecordDelete(
     String recordId, {
     String reason = '',
+    required String requestId,
   }) => throw UnimplementedError();
 }
 

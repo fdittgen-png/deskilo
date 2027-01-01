@@ -4,6 +4,7 @@
 // first, then members, a search in a long list, "New customer" last, and under
 // it the buyer with address and VAT number. No row is blank, and a read that
 // failed is said, never shown as "no customers".
+import 'package:deskilo/core/backend/open_requests.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
@@ -89,6 +90,7 @@ void main() {
             StandaloneLine(description: 'Consulting', quantity: '1', unitCode: 'hour', unitLabel: 'hour', unitPrice: '80'),
           ],
         ),
+        first: FirstSave((draft) => draft.content),
       );
       if (kept case CommandDone(:final value)) basis = value.basis;
       await container.read(memberNamesProvider.future);

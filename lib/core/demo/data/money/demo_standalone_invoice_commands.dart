@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:convert';
+import '../demo_answered_requests.dart';
 import 'standalone/demo_standalone_book.dart';
 import 'standalone/demo_standalone_credit.dart';
 import 'standalone/demo_standalone_domain.dart';
@@ -29,7 +31,18 @@ class DemoStandaloneInvoiceCommands extends DemoStandaloneBook
   Future<StandaloneSaved> saveDraft({
     required String workspaceId,
     required StandaloneDraft draft,
-  }) async => _drafts.save(draft);
+  }) async {
+    final id = draft.draftId == null ? draft.requestId : null;
+    final content = (workspaceId, jsonEncode(draft.toWire()));
+    if (id != null) {
+      if (_madeBy.answerTo(id, content) case final had?) return had;
+    }
+    final saved = _drafts.save(draft);
+    return id == null ? saved : _madeBy.keep(id, content, saved);
+  }
+
+  /// The new drafts, by the request that made each.
+  final _madeBy = DemoAnsweredRequests<StandaloneSaved>();
 
   /// The drafts for [memberId] that were not issued, by id.
   List<String> draftsOf(String memberId) => _drafts.of(memberId);

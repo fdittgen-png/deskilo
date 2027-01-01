@@ -11,6 +11,7 @@ import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:deskilo/features/profile/domain/profile_repository.dart';
 import 'package:deskilo/features/profile/domain/rights_request.dart';
 
+import 'demo_answered_requests.dart';
 import 'fixture_clock.dart';
 
 /// In-memory [ProfileRepository] for widget/unit tests (#223).
@@ -281,15 +282,21 @@ class FakeProfileRepository implements ProfileRepository {
     required String workspaceId,
     required String kind,
     required String note,
+    required String requestId,
   }) async {
     if (failing) throw StateError('not allowed to record a privacy incident');
+    final content = (workspaceId, kind, note);
+    if (_incidents.answerTo(requestId, content) case final told?) return told;
     if (!privacyIncidentKinds.contains(kind)) throw StateError('unknown incident kind');
     if (note.length > 1000) {
       throw StateError('the note is limited to 1000 characters');
     }
     privacyIncidents.add((kind: kind, note: note.trim()));
-    return privacyHolders;
+    return _incidents.keep(requestId, content, privacyHolders);
   }
+
+  /// How many people each incident told, by the request of each.
+  final _incidents = DemoAnsweredRequests<int>();
 
   @override
   Future<List<RightsRequest>> fetchMyRightsRequests() async =>

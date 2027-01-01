@@ -10,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
-import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_choice_controls.dart';
@@ -22,8 +21,7 @@ import '../screens/money_view_data.dart';
 import '../widgets/billing_party_fields.dart';
 
 /// What an order's editor holds of a one-time customer: whether the switch is on, whether the seller set it, the
-/// party's fields and the problems shown under them, and one request id per party content, so a save sent again after
-/// a lost answer makes the customer once.
+/// party's fields and the problems shown under them.
 class OrderOneTimeCustomer {
   /// Whether the order's customer is entered on the order.
   bool on = false;
@@ -35,7 +33,6 @@ class OrderOneTimeCustomer {
 
   /// The problems shown under the fields, by field key.
   FieldErrors errors = const {};
-  final Map<String, String> _requests = {};
 
   /// The business's own country, where a new one-time customer starts; read when the fields are first asked for.
   String homeCountry = '';
@@ -82,10 +79,6 @@ class OrderOneTimeCustomer {
     errors = party.problems(l10n);
     return errors.isEmpty ? party.read() : null;
   }
-
-  /// The request id of a save that sends [draft]: the same content keeps its id, other content is another request.
-  String requestIdFor(BillingPartyDraft draft) =>
-      _requests.putIfAbsent(draft.toWire().entries.map((e) => '${e.key}=${e.value}').join('\u001f'), newRequestId);
 
   /// Releases the fields.
   void dispose() {

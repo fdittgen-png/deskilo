@@ -10,6 +10,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../demo_answered_requests.dart';
 import '../demo_money.dart';
 import '../purchases/demo_purchase_rules.dart' show demoRefused;
 import '../workspace_repository.dart';
@@ -345,12 +346,17 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
   Future<String> requestUsageRecordDelete(
     String recordId, {
     String reason = '',
+    required String requestId,
   }) async {
+    if (_deletesAsked.answerTo(requestId, (recordId, reason)) case final had?) return had;
     if (!_m.usagePolicyConfigured) {
       _m.usageRecords.removeWhere((r) => r.id == recordId);
     }
-    return 'usage-delete-event';
+    return _deletesAsked.keep(requestId, (recordId, reason), 'usage-delete-event');
   }
+
+  /// The removals asked for, by the request of each.
+  final _deletesAsked = DemoAnsweredRequests<String>();
 
   double _vatPercentOf(String vatRateId) => vatRateId.isEmpty
       ? _m.defaultVatPercent

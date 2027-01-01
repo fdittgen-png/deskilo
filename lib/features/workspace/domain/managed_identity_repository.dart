@@ -14,12 +14,14 @@ abstract class ManagedIdentityRepository {
   /// [identity]. Returns the member id. #914 — [access] states who may
   /// administer it; the default is every owner and admin. [share] is the
   /// plan chosen for them, in percent; 0 is no plan. It is asked for as any
-  /// later change of plan, so it may wait for a decision.
+  /// later change of plan, so it may wait for a decision. The same [requestId] makes one person: sent again it answers
+  /// the id of the first.
   Future<String> createManagedMember(
     String workspaceId,
     PersonalInfo identity, {
     ManagedAccess access,
     int share,
+    required String requestId,
   });
 
   /// #915 — the identity behind the rule (RPC `managed_identity_of`):

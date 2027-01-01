@@ -14,6 +14,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/backend/open_requests_provider.dart';
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/ids/request_id.dart';
@@ -427,7 +428,10 @@ class _Commands implements MemberChangeCommands {
   Future<MemberTermAnswer> setShare(Member member, int pct, {DateTime? on}) {
     final repository = _ref.read(workspaceRepositoryProvider);
     return on == null
-        ? repository.requestMemberShare(member.id, pct)
+        ? _ref.read(openRequestsProvider).send(
+            ('share', member.id, pct),
+            (requestId) => repository.requestMemberShare(member.id, pct, requestId: requestId),
+          )
         : repository.scheduleMemberShare(member.id, pct, on, newRequestId());
   }
 
