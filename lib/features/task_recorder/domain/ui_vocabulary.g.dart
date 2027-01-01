@@ -4222,6 +4222,7 @@ const Set<String> uiKeys = {
   'list-detail-grip',
   'list-detail-list',
   'list-detail-pane',
+  'listed-businesses',
   'local-readiness',
   'lock-confirm-body',
   'lock-confirm-cancel',
