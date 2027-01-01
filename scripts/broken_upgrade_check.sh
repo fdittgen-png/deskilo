@@ -132,14 +132,28 @@ whole() { definitions "$1" "$WORK/$2.defs"; rows "$1" "$WORK/$2.rows"; cat "$WOR
 # same A B WORDS: both prints are the same text, or the difference is the report.
 same() { diff "$WORK/$1" "$WORK/$2" > "$OUT/$2.diff" || { cut -c1-300 "$OUT/$2.diff" | head -30; fail "$3"; }; }
 
-# The ids of every table that has them, one per line: what one installation holds and another does not.
-ids() {
-  asql -d "$1" -At -q -v ON_ERROR_STOP=1 > "$2.raw" <<'SQL' || fail "could not read the ids of $1"
-select format('select %L || '' '' || id from public.%I', c.relname, c.relname)
-  from pg_class c join pg_attribute a on a.attrelid = c.oid and a.attname = 'id' and not a.attisdropped
- where c.relnamespace = 'public'::regnamespace and c.relkind = 'r' order by 1 \gexec
+# Every record that a backup carries, one per line: its table, its id, and a digest of what stands in it without the moment it
+# was written. A table without a business is a list the migrations write themselves, each time under new ids: there the
+# content alone counts. What belongs to the installation (scripts/recovery/authority.py) is another one in each by right.
+records() {
+  { printf "create temp table stays (name text);\n"
+    PYTHONPATH="$HERE/recovery" python3 -B -c "from authority import EXCLUDED
+for name in EXCLUDED: print(f\"insert into stays values ('{name.replace('_', chr(92) + '_').replace('*', '%')}');\")" || echo 'select 1 / 0;'
+    cat <<'SQL'
+select format('select %L || '' '' || %s || '' '' || md5((to_jsonb(r) - %L::text[])::text) from public.%I r',
+              c.relname, case when o.owned then 'r.id' else '''-''' end,
+              array(select a.attname from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped
+                       and (a.attname in ('created_at', 'updated_at', 'modified_at', 'system_created_at', 'system_modified_at')
+                            or not o.owned and a.attname = 'id')), c.relname)
+  from pg_class c
+ cross join lateral (select count(*) = 2 as owned from pg_attribute a
+                      where a.attrelid = c.oid and a.attname in ('id', 'workspace_id') and not a.attisdropped) o
+ where c.relnamespace = 'public'::regnamespace and c.relkind = 'r' and not exists (select 1 from stays s where c.relname like s.name)
+ order by c.relname \gexec
 SQL
+  } | asql -d "$1" -At -q -v ON_ERROR_STOP=1 > "$2.raw" || fail "could not read the records of $1"
   LC_ALL=C sort "$2.raw" > "$2"; rm -f "$2.raw"
+  [ "$(grep -c '' "$2")" -gt "$BOOKINGS" ] || fail "$1 printed only $(grep -c '' "$2") records"
 }
 
 # What disagrees in the books of every business, asked as its owner; nothing means that they agree.
@@ -234,7 +248,8 @@ say "a file that keeps its first half is found"
 
 tried=0
 previous="$((10#$BASELINE))"
-stop="$(files 0 "$latest" | while read -r f; do [ "$(version_of "$f")" -ge "$((10#$BREAK_AT))" ] && { echo "$f"; break; }; done)"
+stop=''
+for f in $(files "$((10#$BREAK_AT - 1))" "$latest"); do stop="$f"; break; done
 [ -n "$stop" ] || fail "there is no migration from $BREAK_AT on"
 for f in $(files "$previous" "$(version_of "$stop")"); do
   broken "$SERVER" "$f"; whole "$SERVER" after
@@ -277,7 +292,7 @@ ends() {
   definitions "$1" "$WORK/$3.defs"
   same straight.defs "$3.defs" "$2: not the same installation as after an upgrade that was never broken"
   sound "$1" "$2"
-  ids "$1" "$WORK/$3.ids"
+  records "$1" "$WORK/$3.records"
 }
 
 echo "--- go on: the same migration again, then the next ones"
@@ -320,14 +335,20 @@ backup in "$WORK/old" "$LATE"
 
 # ---------------------------------------------------------------- what is lost
 echo "--- what is lost"
-LC_ALL=C comm -23 "$WORK/on.ids" "$WORK/old.ids" > "$OUT/lost-old.txt"
-LC_ALL=C comm -23 "$WORK/on.ids" "$WORK/late.ids" > "$OUT/lost-late.txt"
-say "from the old backup: $(cut -d' ' -f1 "$OUT/lost-old.txt" | sort | uniq -c | awk '{printf "%s %s, ", $1, $2}' | sed 's/, $//')"
+# missing PRINT: what the server that went on holds and this one does not, and the other way round.
+missing() {
+  LC_ALL=C comm -23 "$WORK/on.records" "$WORK/$1.records" > "$OUT/lost-$1.txt"
+  LC_ALL=C comm -13 "$WORK/on.records" "$WORK/$1.records" > "$OUT/other-$1.txt"
+  [ ! -s "$OUT/other-$1.txt" ] || { head -20 "$OUT/other-$1.txt"; fail "$1: $(grep -c '' "$OUT/other-$1.txt") records read otherwise than on the server that went on"; }
+}
+kinds() { cut -d' ' -f1 "$1" | LC_ALL=C sort | uniq -c | awk '{ printf "%s%s %s", (NR > 1 ? ", " : ""), $1, $2 }'; }
+missing old; missing late
+say "from the old backup: $(kinds "$OUT/lost-old.txt"), of $(grep -c '' "$WORK/on.records") records"
 say "from the late backup: $(grep -c '' "$OUT/lost-late.txt") records"
-expected='ledger_entries 00000000-0000-4000-8000-0000000b0099
-reservations 00000000-0000-4000-8000-0000000b0002
-reservations 00000000-0000-4000-8000-0000000b0003'
-[ "$(cat "$OUT/lost-old.txt")" = "$expected" ] || { head -20 "$OUT/lost-old.txt"; fail "the old backup lost something else than what came after it"; }
+# Two bookings and a payment came after the backup; each booking has its Event and its place in the history with it.
+[ "$(kinds "$OUT/lost-old.txt")" = '2 events, 1 ledger_entries, 2 reservation_target_history, 2 reservations' ] \
+  && [ "$(grep -cE ' 00000000-0000-4000-8000-0000000b00(02|03|99) ' "$OUT/lost-old.txt")" = 3 ] \
+  || { head -20 "$OUT/lost-old.txt"; fail "the old backup lost something else than what came after it"; }
 [ ! -s "$OUT/lost-late.txt" ] || { head -20 "$OUT/lost-late.txt"; fail "the late backup lost something"; }
 
 echo "--- how long it took on this machine"
