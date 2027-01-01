@@ -3,19 +3,26 @@
 // What goods put away from an order cost in the Demo, by the rule of the server (stock_lot_vat): goods taken in at the
 // price of their order cost that price and the VAT the business cannot deduct. The approved bills of the order say how
 // much of their amount before VAT that is; without one, the rate on the order does where the business deducts no VAT.
-// The answer is worked out at each reading, so a bill that is withdrawn or credited in full leaves nothing behind.
+// A credit note for the price of the goods lowers that price as far as it goes below the one of the order
+// (demo_price_credits.dart), and the VAT is that of the price that is left. The answer is worked out at each reading, so a
+// bill that is withdrawn or credited in full, and a credit note taken back, leave nothing behind.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'demo_price_credits.dart';
 import 'purchases/demo_purchases_domain.dart';
 
-/// Goods put away at the price of the order [orderId]: the item, what that price makes for them, and of their order line
+/// Goods put away at the price of the order [orderId]: the item and its lot where it is kept by lots, their [quantity], what
+/// that price makes for them in the money of the business and, as [orderMinor], in that of the order, and of their order line
 /// the [unit], its [unitPriceMinor] and the rate.
 typedef DemoOrderGoods = ({
   String movementId,
   String orderId,
   int lineNo,
   String itemId,
+  String? lotId,
+  ExactQuantity quantity,
   int netMinor,
+  int orderMinor,
   String unit,
   int unitPriceMinor,
   double? ratePercent,
@@ -55,8 +62,57 @@ class DemoGoodsCost {
     final mine = goods.where((g) => g.movementId == movementId).firstOrNull;
     if (mine == null) return null;
     final vat = _vat(mine);
-    return (totalMinor: mine.netMinor + vat, vatMinor: vat);
+    return (totalMinor: _net0(mine) + vat, vatMinor: vat);
   }
+
+  /// What the credit note [noteId] did to the goods of its order: how much less those on hand are worth and those gone cost,
+  /// [onHand] being the part of some goods still there, and how much of it only took back what the bill charged above the
+  /// order. Null for a note that corrects no price of an item.
+  CreditedGoods? creditedGoodsOf(String noteId, double Function(DemoOrderGoods goods) onHand) {
+    final note = documents.where((d) => d.summary.id == noteId && d.summary.kind == PurchaseKind.creditNote).firstOrNull;
+    final items = {for (final l in note?.lines ?? const <PurchaseLine>[]) if (l.priceOnly) ?l.serviceId};
+    if (note == null || items.isEmpty) return null;
+    var (here, all, above) = (0.0, 0.0, 0.0);
+    for (final item in items) {
+      final mine = [for (final g in goods) if (g.itemId == item && g.orderId == orderOf[note.originalDocumentId]) g];
+      if (mine.isEmpty) continue;
+      final credits = _credits(mine.first);
+      final whole = credits.fold(BigInt.zero, (s, c) => s + c.lowers);
+      final own = credits.where((c) => c.noteId == noteId).firstOrNull;
+      if (own == null) continue;
+      final share = whole == BigInt.zero ? 0.0 : own.lowers / whole;
+      final lowered = mine.fold(0, (s, g) => s - _priceChange(g));
+      above += own.aboveOrderCents;
+      all += lowered * share;
+      here += mine.fold(0.0, (s, g) => s - _priceChange(g) * onHand(g)) * share;
+    }
+    return (onHandMinor: here.round(), goneMinor: all.round() - here.round(), aboveOrderCents: above.round());
+  }
+
+  /// The goods of the item and the order of [g], the earliest first.
+  Iterable<DemoOrderGoods> _alike(DemoOrderGoods g) => goods.where((o) => o.orderId == g.orderId && o.itemId == g.itemId);
+
+  /// The credits of the price of the goods of [g].
+  List<DemoPriceCredit> _credits(DemoOrderGoods g) => demoPriceCredits(
+    _alike(g).toList(),
+    bills: documents.where((d) => d.summary.kind == PurchaseKind.bill && orderOf[d.summary.id] == g.orderId),
+    documents: documents,
+    ofNet: _alike(g).every(_beforeVat),
+  );
+
+  /// How much credit notes changed what [mine] cost before VAT: below zero, or nothing. The goods before them take theirs
+  /// first, so that the parts of several lots add up to the credit.
+  int _priceChange(DemoOrderGoods mine) {
+    final credits = _credits(mine);
+    if (credits.isEmpty) return 0;
+    final lowers = credits.fold(BigInt.zero, (s, c) => s + c.lowers);
+    final before = _alike(mine).takeWhile((g) => g.movementId != mine.movementId).fold(0, (sum, g) => sum + g.netMinor);
+    int part(int net) => _rounded(BigInt.from(net) * lowers, credits.first.base).toInt();
+    return part(before) - part(before + mine.netMinor);
+  }
+
+  /// What [g] cost before VAT once their price was credited.
+  int _net0(DemoOrderGoods g) => g.netMinor + _priceChange(g);
 
   /// The VAT inside the cost of [mine]. The goods before them take theirs first, so that the parts of several lots add up
   /// to the VAT of the bill.
@@ -75,9 +131,9 @@ class DemoGoodsCost {
         .takeWhile((g) => g.movementId != mine.movementId)
         .where((g) => g.orderId == mine.orderId && g.itemId == mine.itemId)
         .where((g) => (billed.net > 0 || g.lineNo == mine.lineNo) && _beforeVat(g))
-        .fold(0, (sum, g) => sum + g.netMinor);
+        .fold(0, (sum, g) => sum + _net0(g));
     int part(int net) => _rounded(BigInt.from(net) * BigInt.from(told.$1), BigInt.from(told.$2)).toInt();
-    return part(before + mine.netMinor) - part(before);
+    return part(before + _net0(mine)) - part(before);
   }
 
   /// Whether the price of [g] is one before VAT. A business that deducts none is asked for no rate and enters what it pays,
@@ -92,24 +148,43 @@ class DemoGoodsCost {
             (_net(l) / l.quantity).round() == g.unitPriceMinor,
       );
 
-  /// What the bills of the order of [g] say about its item: the VAT that cannot be deducted, and the amount before VAT.
-  ({int vat, int net}) _billed(DemoOrderGoods g) => _papers(g).fold(
-    (vat: 0, net: 0),
-    (sum, l) => (vat: sum.vat + l.taxCents! - (l.recoverableTaxCents ?? 0), net: sum.net + _net(l)),
-  );
+  /// What the bills of the order of [g], less what was credited of their price, say about its item: the VAT that cannot be
+  /// deducted, and the amount before VAT.
+  ({int vat, int net}) _billed(DemoOrderGoods g) {
+    ({int vat, int net}) sum(Iterable<PurchaseLine> lines) => lines.fold(
+      (vat: 0, net: 0),
+      (sum, l) => (vat: sum.vat + l.taxCents! - (l.recoverableTaxCents ?? 0), net: sum.net + _net(l)),
+    );
+    final papers = sum(_papers(g));
+    if (papers.net == 0) return papers;
+    final bills = {for (final d in _billsOf(g)) if (d.lines.any((l) => _speaks(l, g))) d.summary.id};
+    final credited = sum([
+      for (final n in documents)
+        if (n.summary.kind == PurchaseKind.creditNote && bills.contains(n.originalDocumentId))
+          for (final l in n.lines)
+            if (l.priceOnly && _speaks(l, g)) l,
+    ]);
+    return (vat: papers.vat - credited.vat, net: papers.net - credited.net);
+  }
 
-  /// The lines of the bills of the order of [g] that say something about its item. An advance, and a line that does not say
-  /// what can be deducted, tell nothing.
+  /// The bills of the order of [g] that were not credited in full.
+  Iterable<PurchaseDetail> _billsOf(DemoOrderGoods g) =>
+      documents.where((d) => d.summary.kind == PurchaseKind.bill && orderOf[d.summary.id] == g.orderId && !_creditedInFull(d));
+
+  /// The lines of the bills of the order of [g] that say something about its item.
   Iterable<PurchaseLine> _papers(DemoOrderGoods g) => [
-    for (final d in documents)
-      if (d.summary.kind == PurchaseKind.bill && orderOf[d.summary.id] == g.orderId && !_creditedInFull(d))
-        for (final l in d.lines)
-          if (l.serviceId == g.itemId &&
-              l.taxCents != null &&
-              !_advances.contains(l.purpose) &&
-              (l.taxCents == 0 || l.recoverableTaxCents != null))
-            l,
+    for (final d in _billsOf(g))
+      for (final l in d.lines)
+        if (_speaks(l, g)) l,
   ];
+
+  /// Whether [l] says something about the item of [g]. An advance, and a line that does not say what can be deducted, tell
+  /// nothing.
+  static bool _speaks(PurchaseLine l, DemoOrderGoods g) =>
+      l.serviceId == g.itemId &&
+      l.taxCents != null &&
+      !_advances.contains(l.purpose) &&
+      (l.taxCents == 0 || l.recoverableTaxCents != null);
 
   /// The amount of [l] before VAT.
   int _net(PurchaseLine l) => l.netCents ?? l.grossCents - (l.taxCents ?? 0);

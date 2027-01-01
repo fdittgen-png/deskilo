@@ -31,6 +31,26 @@ typedef CreditedLine = ({String description, ExactQuantity quantity, String unit
 /// stated names no [netCents].
 typedef CreditedPrice = ({String description, String unit, int? netCents, int grossCents});
 
+/// What an applied note for the price did to the value of its goods, in the money of the business: how much less those on hand
+/// are worth and those gone cost, and how much only took back what the bill charged above the order, whose price the goods have.
+typedef CreditedGoods = ({int onHandMinor, int goneMinor, int aboveOrderCents});
+
+/// Reads `credit_goods`; null for a note that corrects no price, and for a reader who does not see what goods cost.
+CreditedGoods? creditedGoodsFromJson(JsonReader? r) => r == null
+    ? null
+    : (onHandMinor: r.integer('on_hand_minor'), goneMinor: r.integer('gone_minor'), aboveOrderCents: r.integer('above_order_cents'));
+
+/// Sets the credit notes of suppliers against their bills, and takes one back.
+abstract interface class SupplierCreditNoteWrites {
+  /// Applies a drafted credit note to the bill it names (another person than the one who captured it), also when that bill is
+  /// held or paid: what is above the rest of the bill is owed by the supplier. Returns the new state.
+  Future<PurchaseState> applyCreditNote(String workspaceId, String purchaseId, int revision, String requestId);
+
+  /// Takes the applied note [purchaseId] back for a [reason]: its bill owes the amount again, and goods, VAT and books stand as
+  /// before it. Refused once a part of what the supplier owes from it was used. Returns the new state.
+  Future<PurchaseState> takeBackCreditNote(String workspaceId, String purchaseId, int revision, {required String reason, required String requestId});
+}
+
 /// One credit note of a bill, as the page of the bill lists it.
 class BillCreditNote {
   const BillCreditNote({

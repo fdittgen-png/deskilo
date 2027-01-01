@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../time/clock.dart';
+import '../data/demo_credited_goods.dart';
 import '../data/demo_customer_item_codes.dart';
 import '../data/demo_item_compositions.dart';
 import '../data/demo_item_example.dart';
@@ -39,6 +40,7 @@ import '../data/money/demo_delivery_store.dart';
 import '../data/money/demo_goods_delivery.dart' show DemoGoodsDelivery, demoGoodsDeliveryOf;
 import '../data/money/demo_goods_going_again.dart' show DemoGoodsGoingAgain;
 import '../data/money/demo_goods_with_customer.dart';
+import '../data/purchases/demo_purchase_tax.dart' show demoInputVatOn;
 import '../demo_fixture.dart';
 import '../demo_plan_places.dart';
 import '../demo_space_orders.dart'
@@ -208,6 +210,15 @@ class DemoStock {
     );
     units = DemoStockHandlingUnits(ledger);
     receiving = DemoStockReceivingCommands(id, orders, config, ledger, tags: tags);
+    final purchases = fixture.stores.at(key).buying.purchases;
+    purchases.creditedGoodsOf = (noteId) => demoCreditedGoods(
+      noteId,
+      receiving: receiving,
+      ledger: ledger,
+      orders: orders,
+      purchases: purchases,
+      deductsVat: demoInputVatOn(money),
+    );
     cycleCounts = DemoStockCycleCounts(id, ledger, reversals, registry, tags, () => viewer.permissions, orders.now);
     ledger.expiryOf = (expiry = DemoStockExpiry(
       now,

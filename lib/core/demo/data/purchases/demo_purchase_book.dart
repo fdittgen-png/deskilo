@@ -82,6 +82,9 @@ abstract class DemoPurchaseBook {
   /// amount.
   void Function(String actorId, Map<String, Object?> payload)? onHoldEnded;
 
+  /// What the applied credit note of a price did to the goods of its order; null (a space without a stock) says nothing.
+  Future<CreditedGoods?> Function(String noteId)? creditedGoodsOf;
+
   /// The VAT rate of each claim's receipt (the demo states what the server would have read from the lines).
   final Map<String, double> claimRates = {};
 
