@@ -279,7 +279,7 @@ class BankImportCommands {
     required BillCandidate bill,
     required String requestId,
   }) async {
-    if (line.isMoneyIn || line.status != BankLineStatus.open || line.leftCents <= 0 || bill.remainingCents <= 0) {
+    if (line.isMoneyIn || line.status != BankLineStatus.open || line.leftCents <= 0 || bill.payableCents <= 0) {
       return null;
     }
     return _repository.payBill(line.id, bill: bill, requestId: requestId);

@@ -5895,6 +5895,7 @@ Map<String, _Getter> _part8() => {
   'bankCsvDuplicateColumn': (l) => l.bankCsvDuplicateColumn,
   'bankFormatCamt052': (l) => l.bankFormatCamt052,
   'bankLineKindCheque': (l) => l.bankLineKindCheque,
+  'bankOutCrossedHeading': (l) => l.bankOutCrossedHeading,
   'bankPayerBody': (l) => l.bankPayerBody,
   'bankReconIdentityAmbiguous': (l) => l.bankReconIdentityAmbiguous,
   'bankReviewBack': (l) => l.bankReviewBack,

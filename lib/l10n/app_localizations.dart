@@ -6944,6 +6944,24 @@ abstract class AppLocalizations {
   /// **'Confirm {amount} refund for {number}'**
   String bankOutConfirmRefund(String amount, String number);
 
+  /// One such bill: its number and due date, what its credit notes took off, and what remains of it.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · credit note of {credited}, {amount} left'**
+  String bankOutCrossedFacts(String what, String credited, String amount);
+
+  /// Bank line review, money out: heading over bills a supplier's credit note lowered and the movement pays in full all the same.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills a credit note lowered'**
+  String get bankOutCrossedHeading;
+
+  /// Said once such a bill is chosen: what the movement pays, and what the supplier owes the business afterwards.
+  ///
+  /// In en, this message translates to:
+  /// **'Pays {paid}, with what the credit note took off. The supplier then owes you {owed}.'**
+  String bankOutCrossedOwes(String paid, String owed);
+
   /// What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.
   ///
   /// In en, this message translates to:

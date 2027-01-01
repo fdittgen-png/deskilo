@@ -4909,6 +4909,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String bankOutCrossedFacts(String what, String credited, String amount) {
+    return '$what · Gutschrift über $credited, $amount offen';
+  }
+
+  @override
+  String get bankOutCrossedHeading =>
+      'Rechnungen, die eine Gutschrift verringert hat';
+
+  @override
+  String bankOutCrossedOwes(String paid, String owed) {
+    return 'Bezahlt $paid, auch das, was die Gutschrift abgezogen hat. Der Lieferant schuldet Ihnen dann $owed.';
+  }
+
+  @override
   String bankOutEquation(String due, String paid, String left) {
     return '$due fällig, $paid bezahlt, $left noch fällig';
   }

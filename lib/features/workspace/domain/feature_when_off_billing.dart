@@ -221,7 +221,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
       'match_bank_line_recorded_v1', 'match_bank_line_supplier_credit_v1', 'match_bank_line_till_cards_v1', 'match_bank_line_till_deposit_v1',
       'match_bank_line_v1',
       'move_payment_credit_v1', 'pair_bank_lines_v1',
-      'pay_bill_from_bank_line_v1', 'reconcile_bank_line_out_v1', 'reconcile_bank_line_refund_part_v1',
+      'pay_bill_from_bank_line_v1', 'pay_credited_bill_from_bank_line_v1', 'reconcile_bank_line_out_v1', 'reconcile_bank_line_refund_part_v1',
       'reopen_bank_line_v1', 'return_bank_line_out_v1', 'reverse_bank_line_bill_payment_v1', 'review_bank_line_v1',
       'save_bank_account_v1', 'set_aside_bank_line_v1', 'take_bank_line_payment_v1', 'unallocate_bank_line_v1',
       'unbook_bank_line_v1', 'unmatch_bank_line_in_v1', 'unmatch_bank_line_recorded_v1',
