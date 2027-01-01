@@ -24,7 +24,8 @@ class TableInvalidation {
 const kResyncSignal = '*';
 
 
-/// All tables with a live mapping — the resync sweep iterates these.
+/// What a resync reads again at once: the tables the live feed reports on.
+/// What no feed reports on goes by its age instead (#5851, old_reads.dart).
 const mappedTables = [
   'reservations',
   'members',

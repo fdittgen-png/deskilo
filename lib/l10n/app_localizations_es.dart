@@ -66522,7 +66522,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintPresenceResyncAfterAwayMinutes =>
-      'Minutos que la aplicación debe haber estado fuera de la vista (en segundo plano, una pestaña oculta, un quiosco en reposo) antes de volver a leer todo lo que muestra al regresar. Cambiar de ventana nunca vuelve a leer; una conexión en directo perdida siempre lo hace.';
+      'Minutos que la aplicación debe haber estado fuera de la vista (en segundo plano, una pestaña oculta, un quiosco en reposo) antes de volver a leer todo lo que muestra al regresar. Cambiar de ventana nunca vuelve a leer; una conexión en directo perdida siempre lo hace. Una lista sin actualización en directo, como los pedidos de compra o los movimientos bancarios, también se vuelve a leer al abrir su página si es más antigua.';
 
   @override
   String get settingHintPrivacyMemberSelfService =>
