@@ -307,11 +307,11 @@ void main() {
         subject: 'expense',
         action: AttentionAction.decide,
         waitingSince: _now,
-        about: (memberId: 'member-2', amountMinor: 2450, on: null, what: ''),
+        about: (memberId: 'member-1', amountMinor: 2450, on: null, what: ''),
       ),
     ]);
     final tile = tester.widget<ListTile>(find.byType(ListTile));
-    expect((tile.title! as Text).data, allOf(startsWith('Accept the expense of '), contains('24.50')));
+    expect((tile.title! as Text).data, allOf(startsWith('Accept the expense of Flo'), contains('24.50')));
     final about = tester.widget<Text>(
       find.descendant(of: find.byType(AttentionAbout), matching: find.byType(Text)),
     );
