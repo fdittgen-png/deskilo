@@ -400,6 +400,7 @@ export async function approveBill(person, t) {
 /** Says in the details of the last line that its price is before VAT; a line that was not opened yet has them closed. */
 export async function priceBeforeVat(app, t) {
   await app.tap(t('lineMore'), { nth: -1 });
+  await app.idle(); // until the details are open the last switch on the page is the one of the line above
   await app.set(t('standaloneInvoiceLineGross'), false, { nth: -1 });
 }
 
@@ -495,7 +496,8 @@ export async function invoiceByQuote(person, t, { customer, lines, total }) {
  * words of [why], else that it was the wrong item. What follows is the check of its amounts.
  */
 export async function typeCredit(app, t, { text, quantity, why }) {
-  await app.tap(own(t, 'more'), { nth: -1 }); // the list of invoices beside it has one of its own, further up
+  // the list beside it has a "More" of its own, and since #5831 one in every row
+  await app.tap(own(t, 'more'), { beside: t('invoicePageTitle', { number: '' }) });
   await app.tap(t('invoiceCreditNoteAction'));
   await app.fill(t('invoiceCreditNoteLineLabel', { line: text, left: '' }).trim(), quantity); // "Ergonomic chair: up to 6 piece"
   await app.choose(t('creditReasonLabel'), t(why ? 'creditReasonOther' : 'creditReasonWrongItem'));
