@@ -7661,6 +7661,7 @@ You want a tablet by the door where people check in with a badge.
 - In kiosk mode the tablet only shows the plan. To leave it you restart the tablet. To make the account a normal member again, use **Kiosk device** under **Settings** on the device or **Revert kiosk to member** in **Members & plans**.
 - The sheet that opens names the rule it follows. On a closed day the kiosk says **The workspace is closed today** up front.
 - The badge is the confirmation: it identifies the member, carries out the action and the screen clears for the next person. A seat held by someone else shows who holds it and points you to the app.
+- Nobody finds the choices of the person before. After a minute without a touch the open sheet asks **Are you still there?** and closes 15 seconds later; **I need more time** keeps it open longer. It books from the time that is on the clock, however long it has been open, and after a badge that was not recognized everything chosen is still there.
 - Where the business decides about whole spaces, a level booked at the tablet waits for that decision, as in the app. The tablet then says **Booked. The business still decides about it.**
 - Badges come with their own features, **RFID / NFC badges** and QR badges, both under **Kiosk mode**.
 - A wall tablet cannot be shown here: the kiosk only starts on a device marked as one.

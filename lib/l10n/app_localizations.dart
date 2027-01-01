@@ -53228,6 +53228,30 @@ abstract class AppLocalizations {
   /// **'Switch'**
   String get kioskSigninWhereSwitch;
 
+  /// #5852 - what happens without an answer, counted down
+  ///
+  /// In en, this message translates to:
+  /// **'This form closes in {seconds, plural, one{{seconds} second} other{{seconds} seconds}}. What was chosen in it is then gone.'**
+  String kioskStillThereBody(int seconds);
+
+  /// #5852 - answers the question: the form stays, and the count is longer from now on
+  ///
+  /// In en, this message translates to:
+  /// **'I need more time'**
+  String get kioskStillThereMore;
+
+  /// #5852 - on a shared tablet, over a form nobody has touched for a while
+  ///
+  /// In en, this message translates to:
+  /// **'Are you still there?'**
+  String get kioskStillThereTitle;
+
+  /// #5852 - answers the question: the form stays and the count starts again
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m still here'**
+  String get kioskStillThereYes;
+
   /// Header hint on the kiosk plan view
   ///
   /// In en, this message translates to:
@@ -107264,6 +107288,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} billWithdrawn{Bill withdrawn for the invoice} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} tillRefund{Money given back at the till} cashDifference{Till closed with a difference} other{Decided}}'**
   String soleDecisionWhat(String what);
+
+  /// #5852 - over the time of a booking form that was open for so long that the time chosen had passed
+  ///
+  /// In en, this message translates to:
+  /// **'The time chosen has passed. This is the next one possible.'**
+  String get spaceActTimeMoved;
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.
   ///

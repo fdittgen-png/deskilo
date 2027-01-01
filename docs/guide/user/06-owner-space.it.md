@@ -2045,6 +2045,7 @@ Vuole un tablet vicino alla porta dove le persone fanno il check-in con un badge
 - In modalità chiosco il tablet mostra solo la piantina. Per uscirne si riavvia il tablet. Per far tornare l'account un normale membro, usi **Dispositivo chiosco** sotto **Impostazioni** sul dispositivo oppure **Riporta il chiosco a membro** in **Membri e piani**.
 - La scheda che si apre indica la regola che segue. In un giorno di chiusura il chiosco mostra subito *Lo spazio è chiuso oggi*.
 - Il badge è la conferma: identifica il membro, esegue l'azione e la schermata si svuota per la persona successiva. Un posto occupato da un'altra persona mostra chi lo occupa e rimanda all'app.
+- Nessuno trova le scelte della persona di prima. Dopo un minuto senza tocchi la scheda aperta chiede **È ancora lì?** e si chiude 15 secondi dopo; **Mi serve più tempo** la tiene aperta più a lungo. La prenotazione parte dall'ora che è, anche se la scheda è aperta da molto, e dopo un badge non riconosciuto tutto ciò che si era scelto è ancora lì.
 - Dove l'azienda decide sugli spazi interi, un piano prenotato sul tablet attende questa decisione, come nell'app. Il tablet mostra allora **Prenotato. L'azienda deve ancora decidere.**
 - I badge hanno le proprie funzionalità, **Badge RFID / NFC** e i badge QR, entrambe sotto **Modalità chiosco**.
 - Un tablet a muro non può essere mostrato qui: il chiosco si avvia solo su un dispositivo contrassegnato come tale.
