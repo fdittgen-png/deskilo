@@ -193,15 +193,13 @@ run_files "$FIRST" 0 "$((10#$BASELINE))" first
 clock "a new installation of version $BASELINE"
 copy_of "$FIRST" "$SERVER"
 psq "$SERVER" -q -v ON_ERROR_STOP=1 < supabase/restore/seed.sql > "$OUT/seed.log" 2>&1 || { tail -5 "$OUT/seed.log"; fail "the seed does not fit version $BASELINE"; }
-# An hour each, back from last year, so that no two meet. Their events are as many.
+# An hour each, back from last year, so that no two meet: one that is there, at other hours.
 asql -d "$SERVER" -q -v ON_ERROR_STOP=1 -v n="$BOOKINGS" <<'SQL' || fail "could not write the bookings"
 set session_replication_role = replica;
-insert into public.reservations (workspace_id, seat_id, member_id, starts_at, ends_at)
-select w.id, s.id, m.id, t, t + interval '1 hour'
-  from public.workspaces w join lateral (select id from public.seats where workspace_id = w.id limit 1) s on true
-  join lateral (select id from public.members where workspace_id = w.id limit 1) m on true
-  cross join lateral (select date_trunc('year', now()) - interval '1 year' - g * interval '1 hour' as t from generate_series(1, :n) g) x
- where w.name = 'Restore A';
+insert into public.reservations
+select (jsonb_populate_record(r, jsonb_build_object('id', gen_random_uuid(), 'starts_at', t, 'ends_at', t + interval '1 hour'))).*
+  from (select r.* from public.reservations r join public.workspaces w on w.id = r.workspace_id where w.name = 'Restore A' order by r.starts_at limit 1) r
+ cross join lateral (select date_trunc('year', now()) - interval '1 year' - g * interval '1 hour' as t from generate_series(1, :n) g) x;
 SQL
 sound "$SERVER" "the server before the upgrade"
 last=$SECONDS
