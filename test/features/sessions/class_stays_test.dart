@@ -55,7 +55,7 @@ class _Studio {
   _Studio(List<TimetableEntry> entries, {String at = '20:00', Map<String, Set<DateTime>> booked = const {}})
     : now = tz.TZDateTime(_paris, 2031, 3, 12, 0, _minute(at)) {
     timetable = InMemorySessionTimetable(
-      today: () => _d(),
+      today: _d,
       location: () => _paris,
       entries: {_ws: entries},
       booked: booked,

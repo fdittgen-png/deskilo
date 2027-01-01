@@ -7,7 +7,6 @@ import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart' show workspaceLocationOf;
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
-import 'package:deskilo/features/sessions/providers/session_plan_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
