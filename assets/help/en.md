@@ -662,6 +662,7 @@ When your goal is reached, a card says so, for example **Your first quote is sen
 - Once the goal is reached, its heading goes. The steps under **Later** stay for whenever you need them.
 - Opening a step does not finish it. What you save does.
 - Below the list, **What your business does** changes the functions you use, and **Check and go live** shows what is ready, what is still open and what is public. **Advanced settings** is folded under them.
+- **Go live** under **Check and go live** makes a test business real after one question. Only its owner or a co-owner can do it. In a pair, it takes you to the real side, where you choose what to copy. See [what is necessary](help:setup.before.necessary).
 - On a phone, a bar at the foot leads back to the guide and on to the next step. In a wide window, the list stays beside the page of the step.
 - When you choose the country, in **Name, country and time zone** or for a further business, one sentence says whether invoices, e-invoices and the VAT return are ready there. **More** opens the details.
 - The online Setup Guide is documentation, not a separate configuration form.
@@ -10816,7 +10817,7 @@ You want a place to try things out without touching the real bookings and invoic
 
 - The test side is called **Test — for trying things out**. The real side is **Real — the invoices are owed**.
 - Every document printed on the test side carries a watermark, so it cannot be mistaken for a real one.
-- **Create its twin** only appears when the **Environment pairs** feature is on, and only to the owner. Deploying between the sides belongs to the holders of the deploy permissions.
+- **Create its twin** only appears when the **Environment pairs** feature is on, and only to the owner or a co-owner. Deploying between the sides belongs to the holders of the deploy permissions.
 - Members, bookings, invoices and payments are never copied between the sides.
 
 **See also:** [Enter a side](help:user.advanced.enter-environment) · [A test space](help:user.advanced.test-space)
@@ -10855,7 +10856,7 @@ You are about to change prices, rules or the plan and want to see the effect fir
 
 **Good to know**
 
-- The **Workspace type** switch in [Settings](app:/settings) (under **Governance**) says which kind a space is. Only owners see it.
+- The **Workspace type** switch in [Settings](app:/settings) (under **Governance**) says which kind a space is. Only the owner and co-owners see it.
 - Declaring a space real asks **Declare this workspace real?** — the banner goes away and documents lose their watermark. Invoices already issued keep the watermark they had.
 - Declare it real only when the invoices leaving the space are really owed.
 - **Decide as the second person (test side)**: on a test side that was never live, its owner takes the decisions that wait for a second person: a request, a supplier bill, a payment, a claim, a credit note. The page names who would decide on the live side, and the history says it was decided alone on the test side. A space that was live keeps asking its second person, also after it was switched to test.
@@ -11099,7 +11100,7 @@ You decide which services a workspace offers to assistants.
 1. Open [Assistant access](app:/settings/assistants).
 2. Switch **Offer assistant services** on.
 3. Under **Records an assistant may act on**, choose **Own records only** or **Workspace-wide**.
-4. Tick the operations, in groups: **Own bookings and account**, **Financial requests**, **Membership requests**, **Validations**, **Classes, appointments and clients**.
+4. Tick the operations, in groups: **Own bookings and account**, **Finances**, **Membership requests**, **Validations**, **Setting up the space**, **Classes, appointments and clients**.
 5. Tap **Save**.
 
 **Good to know**
@@ -11789,6 +11790,12 @@ You want a picture of the whole before you choose anything. DesKilo groups its f
 The setup guide stays in the menu under **Workspace setup** > **Configure workspace**. It names the first goal of your business and the steps before it, at most two, with a line such as "1 of 2 done". Only these are needed to begin. What can wait stands under **Later**, what is finished under **Done**. Once the goal is reached, its heading goes. **Check and go live** shows what is ready and what is still open. See [the first goal of each kind of business](help:user.start.questionnaire).
 
 The guide also says whether that first booking or invoice is really possible. A sentence such as **You can take your first booking.** means that DesKilo has just checked it. Otherwise the guide names the one thing that is missing, for example **Every class is full.**, with the button to the page where you put it right. **Could not be checked** means that nobody knows at the moment, so it is not a yes: tap **Try again**. The same line stands on the overview and under **Check and go live**.
+
+When everything that is needed is done, **Check and go live** has the button **Go live**. A test business without a real side becomes the real one itself: DesKilo asks **Declare this workspace real?** and, after your yes, the page says **This business is live.** Only the owner or a co-owner can do this.
+
+- Sample data has to go first. While there is some, the page says so and has **Clear sample data** in the place of the button.
+- A business that ever had a chosen date stays a test business. Begin for real in a new one.
+- In a pair, the test side stays a test. **Go live** takes you to the real side, where you choose under [Deployment](app:/deployment) what to copy. If **Deployments** is off there, tap **Switch it on** first.
 
 You want to know the shortest road to a space people can book. The app keeps a readiness list called **Setting up this space** and, on the Reserve screen, tells owners **Before anyone can book here** what is missing.
 
@@ -13872,7 +13879,9 @@ The app lets an assistant such as Claude or ChatGPT act for a member through a p
 | The member | Each member | Asks once for approval and chooses this workspace. |
 | A request with impact | The member, on their device | Confirms the exact request, which still follows your validation rules. |
 
-A member's assistant works on that member's own records: find and describe free places, favourites and ratings, book, change or cancel one's own reservation, ask to delete a started booking, check in and out, read one's statement and invoices, and list and answer the validations one is asked for. A few requests (invoice issue, invoice void, refund, member status change, subscription share) are for staff only: they need staff rights, the person's confirmation in the app, and then your validation rules. It has no operation that configures a space: it cannot switch a feature on, set a tariff, change a role or build a plan. It cannot set your space up for you, and it acts only within what you expose.
+A member's assistant works on that member's own records: find and describe free places, favourites and ratings, book, change or cancel one's own reservation, ask to delete a started booking, check in and out, read one's statement and invoices, and list and answer the validations one is asked for. A few requests (invoice issue, invoice void, refund, member status change, subscription share) are for staff only: they need staff rights, the person's confirmation in the app, and then your validation rules.
+
+An assistant can also help to set up your space, for a person who may change these settings. It says how far the setup is, explains a step and proposes changes: the levels and additions under **What your business does**, the time zone, language and address, the opening hours and closure days, the members' everyday rights, an invitation, a new membership plan, the numbering of documents and the bank account. Nothing changes before that person confirms the exact change in the app. For this, under [What assistants may do](help:user.advanced.assistants-policy), tick what it may help with below **Setting up the space** and, for a membership plan or the bank account, below **Finances**, and choose **Workspace-wide**. An assistant cannot create a business, enter the legal identity or the VAT rates, set prices, services or the timetable, give any other right or draw the plan, and it never takes a password or a key. It acts only within what you expose.
 
 **Good to know**
 

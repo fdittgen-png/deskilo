@@ -21,5 +21,6 @@
   "accountingStatusDue": "À faire",
   "accountingStatusReference": "Référence",
   "accountingStatusToFile": "À déposer",
-  "accountingStatusToMatch": "À rapprocher"
+  "accountingStatusToMatch": "À rapprocher",
+  "accountingExportsWrong": "Les fichiers faits avant le {day} comptent comme un paiement l’acompte ou la location annulée qu’une facture déduit, et comme une vente reprise un mois qui n’a que des paiements. Exportez-les à nouveau et prévenez votre comptable : {files}"
 }

@@ -249,7 +249,7 @@ Map<String, Object?> _lineData(ReportStrings strings, Invoice invoice,
     'pct': line.kind == 'subscription' ? line.label : '',
     'month': monthNameOf(strings.localeName, invoice.period),
     'amount': currency.formatMinor(quoted),
-    'negative': line.amountCents < 0,
+    'negative': quoted < 0,
     // #480 — quantity, unit price and per-line VAT so a template can print
     // the statutory line detail.
     // #4162 -- a commercial line states its exact quantity, unit and price.
@@ -338,11 +338,7 @@ Map<String, Object?> invoiceReportData(
     'replaces': invoice.replacesNumber, ...invoiceDeliveryTermData(invoice),
     ...documentTotalData(invoice.currency, currency, invoice.totalCents),
     'charges': currency.formatMinor(invoice.chargesCents),
-    'payments': currency.formatMinor(
-      invoice.lines
-          .where((l) => l.amountCents < 0)
-          .fold(0, (sum, l) => sum + l.amountCents),
-    ),
+    'payments': currency.formatMinor(invoice.takenOffCents),
     // #480 — total HT / total TVA beside the TTC the bands always had.
     'net_total': currency.formatMinor(invoice.netCents),
     'vat_total': currency.formatMinor(invoice.vatCents),

@@ -692,6 +692,7 @@ Quand votre objectif est atteint, une carte le dit, par exemple **Votre premier 
 - Une fois l’objectif atteint, son titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
 - Ouvrir une étape ne la termine pas. Ce que vous enregistrez, si.
 - Sous la liste, **Ce que fait votre entreprise** change les fonctionnalités que vous utilisez, et **Vérifier et ouvrir** montre ce qui est prêt, ce qui reste à faire et ce qui est public. **Réglages avancés** se trouve replié en dessous.
+- **Ouvrir**, sous **Vérifier et ouvrir**, rend réelle une entreprise de test après une seule question. Seul son propriétaire ou un copropriétaire peut le faire. Dans une paire, le bouton vous mène au côté réel, où vous choisissez ce qui est copié. Voir [ce qui est nécessaire](Guide-de-demarrage#ce-qui-est-nécessaire-et-ce-qui-est-facultatif).
 - Sur un téléphone, une barre en bas ramène au guide et mène à l’étape suivante. Dans une fenêtre large, la liste reste à côté de la page de l’étape.
 - Quand vous choisissez le pays, dans **Nom, pays et fuseau horaire** ou pour une autre entreprise, une phrase dit si les factures, les factures électroniques et la déclaration de TVA y sont prêtes. **Plus** ouvre les détails.
 - Le guide de mise en place en ligne est une documentation, pas un formulaire de configuration séparé.
@@ -11369,7 +11370,7 @@ Vous voulez un endroit pour essayer des choses sans toucher aux vraies réservat
 
 - Le côté test s'appelle **Test — pour essayer**. Le côté réel s'appelle **Réel — les factures sont dues**.
 - Tout document imprimé du côté test porte un filigrane, pour qu'on ne le prenne pas pour un vrai.
-- **Créer son jumeau** n'apparaît que lorsque la fonctionnalité **Paires d'environnements** est activée, et seulement pour le propriétaire. Le déploiement entre les côtés revient aux titulaires des droits de déploiement.
+- **Créer son jumeau** n'apparaît que lorsque la fonctionnalité **Paires d'environnements** est activée, et seulement pour le propriétaire ou un copropriétaire. Le déploiement entre les côtés revient aux titulaires des droits de déploiement.
 - Les membres, les réservations, les factures et les paiements ne sont jamais copiés d'un côté à l'autre.
 
 **Voir aussi:** [Entrer d'un côté](#entrer-côté-réel-ou-côté-test) · [Un espace de test](#à-quoi-sert-un-espace-de-test)
@@ -11410,7 +11411,7 @@ Vous allez changer des prix, des règles ou le plan et vous voulez d'abord voir 
 
 **Bon à savoir**
 
-- L'interrupteur **Type d’espace** dans [Réglages](https://fdittgen-png.github.io/deskilo/#/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls les propriétaires le voient.
+- L'interrupteur **Type d’espace** dans [Réglages](https://fdittgen-png.github.io/deskilo/#/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls le propriétaire et les copropriétaires le voient.
 - Déclarer un espace réel demande **Déclarer cet espace réel ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
 - Ne déclarez l'espace réel que lorsque les factures qui quittent l'espace sont vraiment dues.
 - **Décider comme deuxième personne (côté test)** : sur un côté test qui n'a jamais été réel, son propriétaire prend les décisions qui attendent une deuxième personne : une demande, une facture de fournisseur, un paiement, une créance, un avoir. La page nomme qui déciderait du côté réel, et l'historique indique que la décision a été prise seul du côté test. Un espace qui a été réel continue de demander à sa deuxième personne, même après son passage en test.
@@ -11665,7 +11666,7 @@ Vous décidez quels services un espace propose aux assistants.
 1. Ouvrez [Accès des assistants](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Activez **Proposer les services d'assistant**.
 3. Sous **Données sur lesquelles un assistant peut agir**, choisissez **Ses propres données** ou **Tout l'espace**.
-4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Demandes financières**, **Demandes d'adhésion**, **Validations**, **Cours, rendez-vous et clients**.
+4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Finances**, **Demandes d'adhésion**, **Validations**, **Mise en place de l'espace**, **Cours, rendez-vous et clients**.
 5. Touchez **Enregistrer**.
 
 **Bon à savoir**

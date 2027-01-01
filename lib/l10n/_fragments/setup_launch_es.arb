@@ -63,7 +63,7 @@
   "@setupLaunchGoLiveTitle": {
     "description": "#2876 setup launch: setupLaunchGoLiveTitle"
   },
-  "setupLaunchGoLiveBody": "Su configuración se copia a su empresa real, donde los miembros la ven de inmediato. Las reservas, facturas y pagos hechos allí son reales y no se pueden deshacer. En la siguiente pantalla elige qué copiar.",
+  "setupLaunchGoLiveBody": "Su configuración se copia a su empresa real, donde los miembros la ven de inmediato. Las reservas, facturas y pagos hechos allí son reales y no se pueden deshacer. Allí elige qué copiar.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -83,5 +83,17 @@
   "@setupLaunchCannot": {
     "description": "#2876 setup launch: setupLaunchCannot"
   },
-  "setupLaunchOpenLower": "Abrir solo con {milestone}"
+  "setupLaunchOpenLower": "Abrir solo con {milestone}",
+  "setupLaunchOwnerOnly": "Solo el propietario o un copropietario puede abrir esta empresa.",
+  "@setupLaunchOwnerOnly": {
+    "description": "Check and go live, in the place of the button: the person may configure the business but does not own it"
+  },
+  "setupLaunchRealSideNotOpen": "Esta empresa de prueba tiene un lado real al que usted no tiene acceso. Solo quien pertenece a los dos lados puede abrir.",
+  "@setupLaunchRealSideNotOpen": {
+    "description": "Check and go live of a test business in a pair, in the place of the button: the person is not in its real side"
+  },
+  "refusalSampleData": "Esta empresa todavía contiene datos de ejemplo. Bórrelos primero y después podrá abrir.",
+  "@refusalSampleData": {
+    "description": "Check and go live, above the button that clears the sample data; also why declaring the business real was refused"
+  }
 }

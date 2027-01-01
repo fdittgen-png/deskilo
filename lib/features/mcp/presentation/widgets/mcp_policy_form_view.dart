@@ -141,18 +141,12 @@ class McpPolicyFormView extends ConsumerWidget {
         if (mcpOperationGroup(op) == group) op,
     ];
     if (ops.isEmpty) return const [];
-    final title = switch (group) {
-      McpOperationGroups.own => l10n.mcpGroupOwn,
-      McpOperationGroups.financial => l10n.mcpGroupFinancial,
-      McpOperationGroups.membership => l10n.mcpGroupMembership,
-      McpOperationGroups.validations => l10n.mcpGroupValidations,
-      McpOperationGroups.setup => l10n.mcpGroupSetup,
-      McpOperationGroups.sessions => l10n.mcpGroupSessions,
-      _ => l10n.mcpGroupOther,
-    };
     return [
       const SizedBox(height: AppSpacing.md),
-      Text(title, style: Theme.of(context).textTheme.titleSmall),
+      Text(
+        mcpOperationGroupLabel(l10n, group),
+        style: Theme.of(context).textTheme.titleSmall,
+      ),
       for (final op in ops)
         CheckboxListTile(
           key: ValueKey('mcp-policy-op-$op'),

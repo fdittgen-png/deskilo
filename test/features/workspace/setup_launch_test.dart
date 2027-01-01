@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/launch_page.dart';
 import '../../helpers/mock_providers.dart';
 
 SetupStatus _status({required bool placesDone, bool operator = false}) =>
@@ -90,7 +91,6 @@ Future<List<String>> _pump(
       GoRoute(path: '/', builder: (_, _) => const SetupLaunchScreen()),
       target('/editor'),
       target('/workspace-settings'),
-      target('/deployment'),
     ],
   );
   await tester.pumpWidget(
@@ -220,29 +220,27 @@ void main() {
     expect(pushed, ['/editor']);
   });
 
-  testWidgets('ready: Go live asks first; cancelling changes nothing, '
-      'confirming opens the deployment', (tester) async {
-    final pushed = await _pump(
-      tester,
-      _status(placesDone: true),
-      testSpace: true,
-    );
+  testWidgets('one test business where all is done: Go live asks first, cancelling writes nothing, confirming makes '
+      'the business real', (tester) async {
+    final workspaces = oneTestBusiness();
+    await openLaunchPage(tester, workspaces: workspaces);
     final goLive = find.byKey(const ValueKey('setup-launch-go-live'));
-    expect(goLive, findsOneWidget);
+    await tester.tap(goLive);
+    await tester.pumpAndSettle();
+    expect(find.text('Declare this workspace real?'), findsOneWidget);
+    await tester.tap(find.text(l10n.commonCancel));
+    await tester.pumpAndSettle();
+    expect(workspaces.lastEnvironment, isNull);
+    expect(placeOf(tester), '/setup/launch');
 
     await tester.tap(goLive);
     await tester.pumpAndSettle();
-    expect(find.text(l10n.setupLaunchGoLiveBody), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('setup-launch-confirm-no')));
+    await tester.tap(find.text('Declare it real'));
     await tester.pumpAndSettle();
-    expect(pushed, isEmpty);
-    expect(find.byType(SetupLaunchScreen), findsOneWidget);
-
-    await tester.tap(goLive);
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('setup-launch-confirm-yes')));
-    await tester.pumpAndSettle();
-    expect(pushed, ['/deployment']);
+    expect(workspaces.workspaces.single.environment, 'prod');
+    expect(placeOf(tester), '/setup/launch');
+    expect(find.text('This business is live.'), findsOneWidget);
+    expect(goLive, findsNothing);
   });
 
   testWidgets('a real business with an open step is live: the banner says so '

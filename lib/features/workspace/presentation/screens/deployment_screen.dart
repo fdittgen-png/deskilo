@@ -75,12 +75,10 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
     });
   }
 
-  Workspace? _twinOf(Workspace workspace) => (ref
-              .watch(myWorkspacesProvider)
-              .value ??
-          const <Workspace>[])
-      .where((w) => w.pairId == workspace.pairId && w.id != workspace.id)
-      .firstOrNull;
+  Workspace? _twinOf(Workspace workspace) {
+    final mine = ref.watch(myWorkspacesProvider).value;
+    return mine == null ? null : otherSideOf(workspace, mine);
+  }
 
   void _toggle(String key, bool on) {
     // #1449 — the tick rule is application/deploy_configuration.dart's:

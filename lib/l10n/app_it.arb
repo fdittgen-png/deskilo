@@ -392,6 +392,7 @@
   "accountingExportsFormatOther": "Un altro formato",
   "accountingExportsRows": "Righe",
   "accountingExportsTitle": "Esportazioni",
+  "accountingExportsWrong": "I file creati prima del {day} contano come pagamento l'acconto o il noleggio annullato che una fattura detrae, e come vendita ripresa un mese con soli pagamenti. Li esporti di nuovo e avvisi il suo commercialista: {files}",
   "accountingJournalBank": "Banca",
   "accountingJournalCharacter": "Niente a capo, tabulazioni né | qui: le esportazioni separano i loro campi con essi.",
   "accountingJournalCode": "Codice",
@@ -27534,6 +27535,10 @@
   "refusalSaleTseFinal": "Questa vendita è già firmata. La concluda prima, poi restituisca il denaro con una correzione.",
   "refusalSaleTseUnsigned": "Il modulo di sicurezza (TSE) non ha firmato questa vendita. Riprovi tra un momento; se resta non disponibile, faccia controllare la configurazione della cassa.",
   "refusalSaleZero": "In questa vendita non c’è nulla da pagare, quindi non ha scontrino. Un carnet o un pass gratuito per le lezioni si consegna dalla pagina della persona.",
+  "refusalSampleData": "Questa attività contiene ancora dati di esempio. Li cancelli prima, poi potrà aprire.",
+  "@refusalSampleData": {
+    "description": "Check and go live, above the button that clears the sample data; also why declaring the business real was refused"
+  },
   "refusalServerTakesNoBusiness": "Questo server al momento non accetta nuove aziende. Chieda al suo gestore o usi un altro server.",
   "refusalServiceCategory": "Questa categoria di servizi non può essere usata: scegliere una che l’attività offre, oppure chiedere al titolare di ripristinarla.",
   "@refusalServiceCategory": {
@@ -34135,7 +34140,7 @@
   "@setupLaunchGoLive": {
     "description": "#2876 setup launch: setupLaunchGoLive"
   },
-  "setupLaunchGoLiveBody": "La Sua configurazione viene copiata nella Sua attività reale, dove i membri la vedono subito. Prenotazioni, fatture e pagamenti fatti lì sono reali e non si possono annullare. Nella schermata successiva sceglie cosa copiare.",
+  "setupLaunchGoLiveBody": "La Sua configurazione viene copiata nella Sua attività reale, dove i membri la vedono subito. Prenotazioni, fatture e pagamenti fatti lì sono reali e non si possono annullare. Lì sceglie cosa copiare.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -34168,6 +34173,10 @@
   "@setupLaunchOperator": {
     "description": "#2876 setup launch: setupLaunchOperator"
   },
+  "setupLaunchOwnerOnly": "Solo il proprietario o un comproprietario può aprire questa attività.",
+  "@setupLaunchOwnerOnly": {
+    "description": "Check and go live, in the place of the button: the person may configure the business but does not own it"
+  },
   "setupLaunchPublicOff": "Nulla della Sua attività è ancora pubblico.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
@@ -34175,6 +34184,10 @@
   "setupLaunchPublicOn": "La Sua pagina pubblica è visibile a tutti.",
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
+  },
+  "setupLaunchRealSideNotOpen": "Questa attività di prova ha un lato reale a cui Lei non ha accesso. Solo chi appartiene a entrambi i lati può aprire.",
+  "@setupLaunchRealSideNotOpen": {
+    "description": "Check and go live of a test business in a pair, in the place of the button: the person is not in its real side"
   },
   "setupLaunchReport": "Copi il rapporto di preparazione",
   "@setupLaunchReport": {
@@ -34184,7 +34197,7 @@
   "@setupLaunchReportTitle": {
     "description": "#2876 setup launch: setupLaunchReportTitle"
   },
-  "setupLaunchTitle": "Verifichi e apra",
+  "setupLaunchTitle": "Controlla e apri",
   "@setupLaunchTitle": {
     "description": "#2876 setup launch: setupLaunchTitle"
   },

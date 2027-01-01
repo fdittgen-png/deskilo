@@ -234,6 +234,12 @@ The setup guide stays in the menu under **Workspace setup** > **Configure worksp
 
 The guide also says whether that first booking or invoice is really possible. A sentence such as **You can take your first booking.** means that DesKilo has just checked it. Otherwise the guide names the one thing that is missing, for example **Every class is full.**, with the button to the page where you put it right. **Could not be checked** means that nobody knows at the moment, so it is not a yes: tap **Try again**. The same line stands on the overview and under **Check and go live**.
 
+When everything that is needed is done, **Check and go live** has the button **Go live**. A test business without a real side becomes the real one itself: DesKilo asks **Declare this workspace real?** and, after your yes, the page says **This business is live.** Only the owner or a co-owner can do this.
+
+- Sample data has to go first. While there is some, the page says so and has **Clear sample data** in the place of the button.
+- A business that ever had a chosen date stays a test business. Begin for real in a new one.
+- In a pair, the test side stays a test. **Go live** takes you to the real side, where you choose under [Deployment](https://fdittgen-png.github.io/deskilo/#/deployment) what to copy. If **Deployments** is off there, tap **Switch it on** first.
+
 You want to know the shortest road to a space people can book. The app keeps a readiness list called **Setting up this space** and, on the Reserve screen, tells owners **Before anyone can book here** what is missing.
 
 *What must be there before the first booking*
@@ -2385,7 +2391,9 @@ The app lets an assistant such as Claude or ChatGPT act for a member through a p
 | The member | Each member | Asks once for approval and chooses this workspace. |
 | A request with impact | The member, on their device | Confirms the exact request, which still follows your validation rules. |
 
-A member's assistant works on that member's own records: find and describe free places, favourites and ratings, book, change or cancel one's own reservation, ask to delete a started booking, check in and out, read one's statement and invoices, and list and answer the validations one is asked for. A few requests (invoice issue, invoice void, refund, member status change, subscription share) are for staff only: they need staff rights, the person's confirmation in the app, and then your validation rules. It has no operation that configures a space: it cannot switch a feature on, set a tariff, change a role or build a plan. It cannot set your space up for you, and it acts only within what you expose.
+A member's assistant works on that member's own records: find and describe free places, favourites and ratings, book, change or cancel one's own reservation, ask to delete a started booking, check in and out, read one's statement and invoices, and list and answer the validations one is asked for. A few requests (invoice issue, invoice void, refund, member status change, subscription share) are for staff only: they need staff rights, the person's confirmation in the app, and then your validation rules.
+
+An assistant can also help to set up your space, for a person who may change these settings. It says how far the setup is, explains a step and proposes changes: the levels and additions under **What your business does**, the time zone, language and address, the opening hours and closure days, the members' everyday rights, an invitation, a new membership plan, the numbering of documents and the bank account. Nothing changes before that person confirms the exact change in the app. For this, under [What assistants may do](User-Guide#what-assistants-may-do-in-a-workspace), tick what it may help with below **Setting up the space** and, for a membership plan or the bank account, below **Finances**, and choose **Workspace-wide**. An assistant cannot create a business, enter the legal identity or the VAT rates, set prices, services or the timetable, give any other right or draw the plan, and it never takes a password or a key. It acts only within what you expose.
 
 **Good to know**
 

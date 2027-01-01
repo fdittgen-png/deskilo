@@ -1076,6 +1076,12 @@ abstract class AppLocalizations {
   /// **'Exports'**
   String get accountingExportsTitle;
 
+  /// Above the log of the files for the accountant: the files of the past that state an invoice wrongly. files is a list of periods with the format and the day of each file.
+  ///
+  /// In en, this message translates to:
+  /// **'Files made before {day} count a deposit or a cancelled rental that an invoice takes off as a payment, and a month with payments only as a sale taken back. Export these again and tell your accountant: {files}'**
+  String accountingExportsWrong(String day, String files);
+
   /// #3470 business journals
   ///
   /// In en, this message translates to:
@@ -85846,6 +85852,12 @@ abstract class AppLocalizations {
   /// **'There is nothing to pay on this sale, so it gets no receipt. A free carnet or class pass is handed out from the person’s page.'**
   String get refusalSaleZero;
 
+  /// Check and go live, above the button that clears the sample data; also why declaring the business real was refused
+  ///
+  /// In en, this message translates to:
+  /// **'This business still holds sample data. Clear it first, then it can go live.'**
+  String get refusalSampleData;
+
   /// the server refused a new business because it is full or its operator closed it; also the sentence the first step of creating a business shows instead of its form
   ///
   /// In en, this message translates to:
@@ -104608,7 +104620,7 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchGoLiveBody
   ///
   /// In en, this message translates to:
-  /// **'Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.'**
+  /// **'Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. There you choose what to copy.'**
   String get setupLaunchGoLiveBody;
 
   /// #2876 setup launch: setupLaunchGoLiveConfirm
@@ -104677,6 +104689,12 @@ abstract class AppLocalizations {
   /// **'Only your operator can do these:'**
   String get setupLaunchOperator;
 
+  /// Check and go live, in the place of the button: the person may configure the business but does not own it
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner or a co-owner of this business can take it live.'**
+  String get setupLaunchOwnerOnly;
+
   /// #2876 setup launch: setupLaunchPublicOff
   ///
   /// In en, this message translates to:
@@ -104688,6 +104706,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your public page is visible to everyone.'**
   String get setupLaunchPublicOn;
+
+  /// Check and go live of a test business in a pair, in the place of the button: the person is not in its real side
+  ///
+  /// In en, this message translates to:
+  /// **'This test business has a real side that is not open to you. Only somebody who belongs to both sides can go live.'**
+  String get setupLaunchRealSideNotOpen;
 
   /// #2876 setup launch: setupLaunchReport
   ///

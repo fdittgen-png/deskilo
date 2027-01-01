@@ -33,7 +33,7 @@ Sie möchten einen Ort zum Ausprobieren, ohne die echten Buchungen und Rechnunge
 
 - Die Testseite heißt **Test — zum Ausprobieren**. Die echte Seite heißt **Echt — die Rechnungen sind geschuldet**.
 - Jedes auf der Testseite gedruckte Dokument trägt ein Wasserzeichen, damit es nicht mit einem echten verwechselt wird.
-- **Zwilling anlegen** erscheint nur, wenn die Funktion **Umgebungspaare** eingeschaltet ist, und nur für den Inhaber. Das Ausspielen zwischen den Seiten liegt bei den Inhabern der Deploy-Berechtigungen.
+- **Zwilling anlegen** erscheint nur, wenn die Funktion **Umgebungspaare** eingeschaltet ist, und nur für Inhaber oder Mitinhaber. Das Ausspielen zwischen den Seiten liegt bei den Inhabern der Deploy-Berechtigungen.
 - Mitglieder, Buchungen, Rechnungen und Zahlungen werden nie zwischen den Seiten kopiert.
 
 **Siehe auch:** [Eine Seite betreten](help:user.advanced.enter-environment) · [Ein Testspace](help:user.advanced.test-space)
@@ -74,7 +74,7 @@ Sie wollen Preise, Regeln oder den Plan ändern und zuerst die Wirkung sehen. Tu
 
 **Gut zu wissen**
 
-- Der Schalter **Art des Space** in den [Einstellungen](app:/settings) (unter **Governance**) sagt, welche Art ein Space ist. Nur Inhaber sehen ihn.
+- Der Schalter **Art des Space** in den [Einstellungen](app:/settings) (unter **Governance**) sagt, welche Art ein Space ist. Nur Inhaber und Mitinhaber sehen ihn.
 - Wenn Sie einen Space für echt erklären, fragt die App **Diesen Space für echt erklären?** — das Banner verschwindet und Dokumente verlieren ihr Wasserzeichen. Bereits ausgestellte Rechnungen behalten das Wasserzeichen, das sie hatten.
 - Erklären Sie einen Space nur dann für echt, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind.
 - **Als zweite Person entscheiden (Testseite)**: Auf einer Testseite, die nie echt war, trifft ihr Inhaber die Entscheidungen, die sonst auf eine zweite Person warten: eine Anfrage, eine Lieferantenrechnung, eine Zahlung, eine Forderung, eine Gutschrift. Die Seite nennt, wer auf der echten Seite entscheiden würde, und der Verlauf hält fest, dass allein auf der Testseite entschieden wurde. Ein Space, der einmal echt war, fragt weiter seine zweite Person, auch nachdem er auf Test umgestellt wurde.
@@ -329,7 +329,7 @@ Sie entscheiden, welche Dienste ein Workspace Assistenten anbietet.
 1. Öffnen Sie den [Assistentenzugriff](app:/settings/assistants).
 2. Schalten Sie **Assistentendienste anbieten** ein.
 3. Wählen Sie unter **Daten, auf die ein Assistent zugreifen darf** **Nur eigene Daten** oder **Ganzer Arbeitsbereich**.
-4. Haken Sie die Vorgänge an, in Gruppen: **Eigene Buchungen und Konto**, **Finanzanfragen**, **Mitgliedschaftsanfragen**, **Freigaben**, **Kurse, Termine und Kunden**.
+4. Haken Sie die Vorgänge an, in Gruppen: **Eigene Buchungen und Konto**, **Finanzen**, **Mitgliedschaftsanfragen**, **Freigaben**, **Einrichtung des Raums**, **Kurse, Termine und Kunden**.
 5. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**

@@ -59,16 +59,6 @@ String _accountantCsvText(String? value) =>
 String _inertPreamble(String value) =>
     value.replaceAll(RegExp(r'[\x00-\x1F\x7F,;"]+'), ' ').trim();
 
-/// #1640 — the gross a row states. An invoice states what it charges
-/// (its positive lines, before the month's payments are netted off); a
-/// credit note gives money back, so it states the sum of its lines,
-/// negative, beside its negative net and VAT rather than a 0.00 that
-/// contradicts them.
-int accountantGrossCents(Invoice invoice) => invoice.isCreditNote
-    ? invoice.lines.fold(0, (sum, line) => sum + line.amountCents)
-    : invoice.chargesCents;
-
-
 /// #2378 — the key of one tax a total is made of, which names its column:
 /// the scheme of a Canadian tax (`GST`, `HST`, `QST`, `PST`), the level of
 /// a US sales tax (`state_tax`, every other level `local_tax`), and for a
@@ -230,7 +220,9 @@ String buildAccountantCsv({
       // #1077 — the document's own currency decides the grain.
       _amountText(invoice.netCents, invoice.currency),
       _amountText(invoice.vatCents, invoice.currency),
-      _amountText(accountantGrossCents(invoice), invoice.currency),
+      // #1640, #5850 — what the document charges, below zero on a credit
+      // note: always the net and the VAT beside it, without the payments.
+      _amountText(invoice.chargesCents, invoice.currency),
       // Which rates, so a reader can see at a glance that a period mixes
       // them — the single most common surprise in a coworking ledger.
       _accountantCsvText([

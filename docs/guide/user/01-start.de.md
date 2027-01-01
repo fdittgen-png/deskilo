@@ -631,6 +631,7 @@ Ist Ihr Ziel erreicht, sagt es eine Karte, zum Beispiel **Ihr erstes Angebot ist
 - Ist das Ziel erreicht, verschwindet seine Überschrift. Die Schritte unter **Später** bleiben, bis Sie sie brauchen.
 - Einen Schritt zu öffnen, erledigt ihn nicht. Das tut erst, was Sie speichern.
 - Unter der Liste ändert **Was Ihr Unternehmen tut** die Funktionen, die Sie nutzen, und **Prüfen und live gehen** zeigt, was bereit ist, was noch offen ist und was öffentlich ist. Darunter sind **Erweiterte Einstellungen** zugeklappt.
+- **Live gehen** unter **Prüfen und live gehen** macht aus einem Testunternehmen nach einer Frage ein echtes. Das können nur Inhaber oder Mitinhaber. In einem Paar bringt es Sie auf die echte Seite; dort wählen Sie, was kopiert wird. Siehe [was nötig ist](help:setup.before.necessary).
 - Auf dem Telefon führt eine Leiste am unteren Rand zurück zum Assistenten und weiter zum nächsten Schritt. In einem breiten Fenster bleibt die Liste neben der Seite des Schritts stehen.
 - Wenn Sie das Land wählen, in **Name, Land und Zeitzone** oder für ein weiteres Unternehmen, sagt ein Satz, ob Rechnungen, E-Rechnungen und die Umsatzsteuererklärung dort bereit sind. **Mehr** öffnet die Einzelheiten.
 - Die Online-Einrichtungsanleitung ist Dokumentation, kein eigenes Konfigurationsformular.

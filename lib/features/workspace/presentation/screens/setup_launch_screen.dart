@@ -4,8 +4,7 @@
 // its evidence; every answer by group with a Change link; what is public; what
 // only the operator can do, to forward; and going live: a real business is live
 // and reads what is still open, a test one goes live only when everything is
-// ready, the steps that stop it named, and confirmed with its consequences
-// before the deployment screen copies anything to the real business.
+// ready, the steps that stop it named (how it goes live: go_live_act.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,20 +18,22 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/dictionary_labels.dart';
+import '../../domain/go_live_way.dart';
 import '../../domain/launch_review.dart';
 import '../../domain/setup_status.dart';
 import '../../domain/setup_step_id.dart';
 import '../../domain/workspace.dart';
 import '../../providers/business_kind_providers.dart';
+import '../../providers/go_live_providers.dart';
 import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../launch_report.dart';
 import '../setup_step_values.dart';
 import '../setup_step_words.dart';
 import '../widgets/feature_missing_needs.dart';
+import '../widgets/go_live_act.dart';
 import '../widgets/setup_goal_answer_line.dart';
 
 class SetupLaunchScreen extends ConsumerWidget {
@@ -231,9 +232,9 @@ class _GoalBecause extends StatelessWidget {
   }
 }
 
-/// Going live: the open steps when some are left, the button when a test
-/// business can go live, and for a real business that it is live.
-class _GoLive extends StatelessWidget {
+/// Going live: the open steps when some are left, the way live of a test business that can go live, and for a real one
+/// that it is live, with the way to take over what its test side holds.
+class _GoLive extends ConsumerWidget {
   const _GoLive({
     required this.workspace,
     required this.review,
@@ -253,98 +254,49 @@ class _GoLive extends StatelessWidget {
     return nothingToName ? l10n.setupLaunchIsLive : l10n.setupLaunchLiveOpen;
   }
 
-  /// The banner with the open steps and their way to fix them, or the button.
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    if (!review.canGoLive) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          InlineBanner(
-            key: const ValueKey('setup-launch-blocked'),
-            icon: workspace.isDevelopment ? Icons.block : Icons.info_outline,
-            severity: InlineBannerSeverity.info,
-            text: _standing(l10n),
-          ),
-          for (final s in review.blockers)
-            _AnswerTile(
-              step: s,
-              actionLabel: l10n.setupLaunchFix,
-              keyPrefix: 'setup-launch-fix',
-              open: open,
-            ),
-          // #3076 — the owner may open at the nearest milestone reached: the
-          // same opening, after the same confirmation, never the default.
-          if (workspace.isDevelopment && review.openableBelowGoal != null)
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: OutlinedButton.icon(
-                key: const ValueKey('setup-launch-open-lower'),
-                icon: const Icon(Icons.rocket_launch_outlined),
-                label: Text(
-                  l10n.setupLaunchOpenLower(
-                    l10n.setupMilestoneName(
-                      review.openableBelowGoal!.status.milestone,
-                    ),
-                  ),
-                ),
-                onPressed: () async {
-                  if (await _confirmGoLive(context, l10n)) {
-                    await open('/deployment');
-                  }
-                },
-              ),
-            ),
-        ],
-      );
+  Widget build(BuildContext context, WidgetRef ref) {
+    // One that stays a test business is not told what to finish first: it would go live after none of it.
+    if (workspace.isDevelopment) {
+      if (ref.watch(goLiveWayProvider) case NotLiveByThisPerson(why: NoWayLive.staysTest && final why)) {
+        return NoWayLiveLine(why);
+      }
+      if (review.canGoLive) return GoLiveAct(workspace: workspace);
     }
-    // A real business with nothing left is live already.
-    if (!workspace.isDevelopment) {
-      return Text(
-        l10n.setupLaunchIsLive,
-        key: const ValueKey('setup-launch-state'),
-      );
-    }
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: FilledButton.icon(
-        key: const ValueKey('setup-launch-go-live'),
-        icon: const Icon(Icons.rocket_launch),
-        label: Text(l10n.setupLaunchGoLive),
-        onPressed: () async {
-          if (await _confirmGoLive(context, l10n)) await open('/deployment');
-        },
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // A real business with nothing left is live already.
+        if (review.canGoLive)
+          Text(context.l10n.setupLaunchIsLive, key: const ValueKey('setup-launch-state'))
+        else
+          ..._open(context.l10n),
+        TakeOverFromTestSide(workspace: workspace, open: open),
+      ],
     );
   }
-}
 
-Future<bool> _confirmGoLive(
-  BuildContext context,
-  AppLocalizations l10n,
-) async =>
-    await showAppDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        key: const ValueKey('setup-launch-confirm'),
-        title: Text(l10n.setupLaunchGoLiveTitle),
-        content: Text(l10n.setupLaunchGoLiveBody),
-        actions: [
-          TextButton(
-            key: const ValueKey('setup-launch-confirm-no'),
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            key: const ValueKey('setup-launch-confirm-yes'),
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.setupLaunchGoLiveConfirm),
-          ),
-        ],
+  /// The banner with the open steps and their way to fix them.
+  List<Widget> _open(AppLocalizations l10n) => [
+    InlineBanner(
+      key: const ValueKey('setup-launch-blocked'),
+      icon: workspace.isDevelopment ? Icons.block : Icons.info_outline,
+      severity: InlineBannerSeverity.info,
+      text: _standing(l10n),
+    ),
+    for (final s in review.blockers)
+      _AnswerTile(
+        step: s,
+        actionLabel: l10n.setupLaunchFix,
+        keyPrefix: 'setup-launch-fix',
+        open: open,
       ),
-    ) ??
-    false;
+    // #3076 — the owner may open at the nearest milestone reached: the
+    // same opening, after the same confirmation, never the default.
+    if (review.openableBelowGoal case final reached? when workspace.isDevelopment)
+      GoLiveAct(workspace: workspace, onlyWith: l10n.setupMilestoneName(reached.status.milestone)),
+  ];
+}
 
 class _MilestoneTile extends StatelessWidget {
   const _MilestoneTile({required this.milestone});

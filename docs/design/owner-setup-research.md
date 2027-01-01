@@ -561,3 +561,7 @@ operator_pilot evidence for any capability. Maturity in code: no feature is `sta
   event's subject.
 - The MCP assistant's invoice, void, refund, member-status and subscription requests are staff-only
   (`mcp_contract.ts`).
+- An assistant can help to set a space up since the survey: the MCP contract has setup operations (the levels, time
+  zone and address, hours and closure days, member rights, an invitation, numbering, a plan, the bank account). Each
+  proposes a change that a person who may make it confirms in the app (ADR 0047 §8). §5.5 and finding 5 say the
+  opposite and hold no longer.

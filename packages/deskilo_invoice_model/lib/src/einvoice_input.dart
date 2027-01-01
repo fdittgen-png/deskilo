@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
-
 import 'commercial_deposit.dart';
 import 'invoice.dart';
+import 'invoice_line_cash.dart';
 import 'invoice_line_commercial.dart';
 import 'invoice_structured_line.dart';
 import 'national_invoice_rules.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'payment_reference_rules.dart';
 /// What every invoice-document builder (UBL, CII, FatturaPA) renders from:
 /// the invoice with its SNAPSHOT parties, the localized position wording and
@@ -84,8 +84,7 @@ class PrecedingInvoice {
     number: original.number,
     issuedAt: original.issuedAt,
     lineIds: [
-      for (final line in original.lines)
-        if (line.amountCents > 0 || line.takesBack) line.commercialLineId ?? '',
+      for (final line in original.statedLines.supplies) line.commercialLineId ?? '',
     ],
   );
 
@@ -96,8 +95,7 @@ class PrecedingInvoice {
   final DateTime issuedAt;
 
   /// #4162 -- the commercial line ids of the invoice's stated lines, in the
-  /// order its structured invoice numbers them (BT-126: its positive lines
-  /// and those that take a deposit off);
+  /// order its structured invoice numbers them (BT-126);
   /// '' for a legacy line.
   final List<String> lineIds;
 }

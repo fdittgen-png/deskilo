@@ -164,7 +164,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       perms: perms, features: features,
       facts: (
         canAdminister: canAdminister,
-        isOwner: myMember?.isOwner ?? false,
+        declaresKind: ref.watch(mayDeclareEnvironmentProvider),
         hasTwin: ref.watch(currentWorkspaceProvider).value?.pairId.isNotEmpty ?? false,
         masterData: widget.masterDataOpens?.call(features, perms) ?? false,
         members: widget.membersEntry?.call(l10n, features, perms),

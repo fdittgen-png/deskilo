@@ -348,7 +348,7 @@ AccountantHandoff buildAccountantHandoff({
     try {
       final net = add(t.netMinor, invoice.netCents);
       final vat = add(t.vatMinor, invoice.vatCents);
-      final gross = add(t.grossMinor, accountantGrossCents(invoice));
+      final gross = add(t.grossMinor, invoice.chargesCents);
       t
         ..count += 1
         ..netMinor = net

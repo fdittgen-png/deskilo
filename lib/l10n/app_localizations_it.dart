@@ -587,6 +587,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountingExportsTitle => 'Esportazioni';
 
   @override
+  String accountingExportsWrong(String day, String files) {
+    return 'I file creati prima del $day contano come pagamento l\'acconto o il noleggio annullato che una fattura detrae, e come vendita ripresa un mese con soli pagamenti. Li esporti di nuovo e avvisi il suo commercialista: $files';
+  }
+
+  @override
   String get accountingJournalBank => 'Banca';
 
   @override
@@ -57474,6 +57479,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'In questa vendita non c’è nulla da pagare, quindi non ha scontrino. Un carnet o un pass gratuito per le lezioni si consegna dalla pagina della persona.';
 
   @override
+  String get refusalSampleData =>
+      'Questa attività contiene ancora dati di esempio. Li cancelli prima, poi potrà aprire.';
+
+  @override
   String get refusalServerTakesNoBusiness =>
       'Questo server al momento non accetta nuove aziende. Chieda al suo gestore o usi un altro server.';
 
@@ -70111,7 +70120,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupLaunchGoLiveBody =>
-      'La Sua configurazione viene copiata nella Sua attività reale, dove i membri la vedono subito. Prenotazioni, fatture e pagamenti fatti lì sono reali e non si possono annullare. Nella schermata successiva sceglie cosa copiare.';
+      'La Sua configurazione viene copiata nella Sua attività reale, dove i membri la vedono subito. Prenotazioni, fatture e pagamenti fatti lì sono reali e non si possono annullare. Lì sceglie cosa copiare.';
 
   @override
   String get setupLaunchGoLiveConfirm => 'Continui verso la distribuzione';
@@ -70149,6 +70158,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get setupLaunchOperator => 'Solo il Suo operatore può farlo:';
 
   @override
+  String get setupLaunchOwnerOnly =>
+      'Solo il proprietario o un comproprietario può aprire questa attività.';
+
+  @override
   String get setupLaunchPublicOff =>
       'Nulla della Sua attività è ancora pubblico.';
 
@@ -70157,13 +70170,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'La Sua pagina pubblica è visibile a tutti.';
 
   @override
+  String get setupLaunchRealSideNotOpen =>
+      'Questa attività di prova ha un lato reale a cui Lei non ha accesso. Solo chi appartiene a entrambi i lati può aprire.';
+
+  @override
   String get setupLaunchReport => 'Copi il rapporto di preparazione';
 
   @override
   String get setupLaunchReportTitle => 'Rapporto di preparazione';
 
   @override
-  String get setupLaunchTitle => 'Verifichi e apra';
+  String get setupLaunchTitle => 'Controlla e apri';
 
   @override
   String get setupLevelNameAssistantOff => 'Spento';

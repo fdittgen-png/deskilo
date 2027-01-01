@@ -583,6 +583,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountingExportsTitle => 'Exports';
 
   @override
+  String accountingExportsWrong(String day, String files) {
+    return 'Files made before $day count a deposit or a cancelled rental that an invoice takes off as a payment, and a month with payments only as a sale taken back. Export these again and tell your accountant: $files';
+  }
+
+  @override
   String get accountingJournalBank => 'Bank';
 
   @override
@@ -57018,6 +57023,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'There is nothing to pay on this sale, so it gets no receipt. A free carnet or class pass is handed out from the person’s page.';
 
   @override
+  String get refusalSampleData =>
+      'This business still holds sample data. Clear it first, then it can go live.';
+
+  @override
   String get refusalServerTakesNoBusiness =>
       'This server takes no new businesses at the moment. Ask its operator, or use another server.';
 
@@ -69516,7 +69525,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupLaunchGoLiveBody =>
-      'Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.';
+      'Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. There you choose what to copy.';
 
   @override
   String get setupLaunchGoLiveConfirm => 'Continue to the deployment';
@@ -69554,11 +69563,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupLaunchOperator => 'Only your operator can do these:';
 
   @override
+  String get setupLaunchOwnerOnly =>
+      'Only the owner or a co-owner of this business can take it live.';
+
+  @override
   String get setupLaunchPublicOff =>
       'Nothing about your business is public yet.';
 
   @override
   String get setupLaunchPublicOn => 'Your public page is visible to everyone.';
+
+  @override
+  String get setupLaunchRealSideNotOpen =>
+      'This test business has a real side that is not open to you. Only somebody who belongs to both sides can go live.';
 
   @override
   String get setupLaunchReport => 'Copy the readiness report';

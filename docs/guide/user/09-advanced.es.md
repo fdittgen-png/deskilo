@@ -33,7 +33,7 @@ Quiere un lugar donde probar cosas sin tocar las reservas y facturas reales. Un 
 
 - La cara de prueba se llama **Prueba — para ensayar**. La cara real es **Real — las facturas se deben**.
 - Todo documento impreso en la cara de prueba lleva una marca de agua, para que no pueda confundirse con uno real.
-- **Crear su gemelo** solo aparece cuando la función **Pares de entornos** está activada, y solo para el propietario. El despliegue entre los lados corresponde a quienes tienen los permisos de despliegue.
+- **Crear su gemelo** solo aparece cuando la función **Pares de entornos** está activada, y solo para el propietario o un copropietario. El despliegue entre los lados corresponde a quienes tienen los permisos de despliegue.
 - Los miembros, las reservas, las facturas y los pagos nunca se copian entre las caras.
 
 **Véase también:** [Entre en una cara](help:user.advanced.enter-environment) · [Un espacio de prueba](help:user.advanced.test-space)
@@ -74,7 +74,7 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 
 **Conviene saber**
 
-- El interruptor **Tipo de espacio** en [Ajustes](app:/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven los propietarios.
+- El interruptor **Tipo de espacio** en [Ajustes](app:/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven el propietario y los copropietarios.
 - Declarar real un espacio plantea **¿Declarar real este espacio?**: el banner desaparece y los documentos pierden su marca de agua. Las facturas ya emitidas conservan la marca de agua que tenían.
 - Declárelo real solo cuando las facturas que salen del espacio se deban realmente.
 - **Decidir como segunda persona (lado de prueba)**: en un lado de prueba que nunca fue real, su propietario toma las decisiones que esperan a una segunda persona: una solicitud, una factura de proveedor, un pago, un crédito, un abono. La página dice quién decidiría en el lado real, y el historial indica que se decidió en solitario en el lado de prueba. Un espacio que fue real sigue pidiendo a su segunda persona, también después de pasarlo a prueba.
@@ -329,7 +329,7 @@ Usted decide qué servicios ofrece un espacio a los asistentes.
 1. Abra [Acceso de asistentes](app:/settings/assistants).
 2. Active **Ofrecer servicios de asistente**.
 3. Bajo **Registros sobre los que puede actuar un asistente**, elija **Solo registros propios** o **Todo el espacio**.
-4. Marque las operaciones, por grupos: **Reservas y cuenta propias**, **Solicitudes financieras**, **Solicitudes de membresía**, **Validaciones**, **Clases, citas y clientes**.
+4. Marque las operaciones, por grupos: **Reservas y cuenta propias**, **Finanzas**, **Solicitudes de membresía**, **Validaciones**, **Configuración del espacio**, **Clases, citas y clientes**.
 5. Pulse **Guardar**.
 
 **Conviene saber**

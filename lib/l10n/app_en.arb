@@ -786,6 +786,18 @@
   "@accountingExportsTitle": {
     "description": "#3616 the export history page title (short: the top bar holds it)"
   },
+  "accountingExportsWrong": "Files made before {day} count a deposit or a cancelled rental that an invoice takes off as a payment, and a month with payments only as a sale taken back. Export these again and tell your accountant: {files}",
+  "@accountingExportsWrong": {
+    "description": "Above the log of the files for the accountant: the files of the past that state an invoice wrongly. files is a list of periods with the format and the day of each file.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      }
+    }
+  },
   "accountingJournalBank": "Bank",
   "@accountingJournalBank": {
     "description": "#3470 business journals"
@@ -75577,6 +75589,10 @@
   "@refusalSaleZero": {
     "description": "Refusal: the total of the basket is zero."
   },
+  "refusalSampleData": "This business still holds sample data. Clear it first, then it can go live.",
+  "@refusalSampleData": {
+    "description": "Check and go live, above the button that clears the sample data; also why declaring the business real was refused"
+  },
   "refusalServerTakesNoBusiness": "This server takes no new businesses at the moment. Ask its operator, or use another server.",
   "@refusalServerTakesNoBusiness": {
     "description": "the server refused a new business because it is full or its operator closed it; also the sentence the first step of creating a business shows instead of its form"
@@ -91084,7 +91100,7 @@
   "@setupLaunchGoLive": {
     "description": "#2876 setup launch: setupLaunchGoLive"
   },
-  "setupLaunchGoLiveBody": "Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.",
+  "setupLaunchGoLiveBody": "Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. There you choose what to copy.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -91137,6 +91153,10 @@
   "@setupLaunchOperator": {
     "description": "#2876 setup launch: setupLaunchOperator"
   },
+  "setupLaunchOwnerOnly": "Only the owner or a co-owner of this business can take it live.",
+  "@setupLaunchOwnerOnly": {
+    "description": "Check and go live, in the place of the button: the person may configure the business but does not own it"
+  },
   "setupLaunchPublicOff": "Nothing about your business is public yet.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
@@ -91144,6 +91164,10 @@
   "setupLaunchPublicOn": "Your public page is visible to everyone.",
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
+  },
+  "setupLaunchRealSideNotOpen": "This test business has a real side that is not open to you. Only somebody who belongs to both sides can go live.",
+  "@setupLaunchRealSideNotOpen": {
+    "description": "Check and go live of a test business in a pair, in the place of the button: the person is not in its real side"
   },
   "setupLaunchReport": "Copy the readiness report",
   "@setupLaunchReport": {

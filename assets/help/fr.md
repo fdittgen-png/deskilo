@@ -662,6 +662,7 @@ Quand votre objectif est atteint, une carte le dit, par exemple **Votre premier 
 - Une fois l’objectif atteint, son titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
 - Ouvrir une étape ne la termine pas. Ce que vous enregistrez, si.
 - Sous la liste, **Ce que fait votre entreprise** change les fonctionnalités que vous utilisez, et **Vérifier et ouvrir** montre ce qui est prêt, ce qui reste à faire et ce qui est public. **Réglages avancés** se trouve replié en dessous.
+- **Ouvrir**, sous **Vérifier et ouvrir**, rend réelle une entreprise de test après une seule question. Seul son propriétaire ou un copropriétaire peut le faire. Dans une paire, le bouton vous mène au côté réel, où vous choisissez ce qui est copié. Voir [ce qui est nécessaire](help:setup.before.necessary).
 - Sur un téléphone, une barre en bas ramène au guide et mène à l’étape suivante. Dans une fenêtre large, la liste reste à côté de la page de l’étape.
 - Quand vous choisissez le pays, dans **Nom, pays et fuseau horaire** ou pour une autre entreprise, une phrase dit si les factures, les factures électroniques et la déclaration de TVA y sont prêtes. **Plus** ouvre les détails.
 - Le guide de mise en place en ligne est une documentation, pas un formulaire de configuration séparé.
@@ -10816,7 +10817,7 @@ Vous voulez un endroit pour essayer des choses sans toucher aux vraies réservat
 
 - Le côté test s'appelle **Test — pour essayer**. Le côté réel s'appelle **Réel — les factures sont dues**.
 - Tout document imprimé du côté test porte un filigrane, pour qu'on ne le prenne pas pour un vrai.
-- **Créer son jumeau** n'apparaît que lorsque la fonctionnalité **Paires d'environnements** est activée, et seulement pour le propriétaire. Le déploiement entre les côtés revient aux titulaires des droits de déploiement.
+- **Créer son jumeau** n'apparaît que lorsque la fonctionnalité **Paires d'environnements** est activée, et seulement pour le propriétaire ou un copropriétaire. Le déploiement entre les côtés revient aux titulaires des droits de déploiement.
 - Les membres, les réservations, les factures et les paiements ne sont jamais copiés d'un côté à l'autre.
 
 **Voir aussi:** [Entrer d'un côté](help:user.advanced.enter-environment) · [Un espace de test](help:user.advanced.test-space)
@@ -10855,7 +10856,7 @@ Vous allez changer des prix, des règles ou le plan et vous voulez d'abord voir 
 
 **Bon à savoir**
 
-- L'interrupteur **Type d’espace** dans [Réglages](app:/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls les propriétaires le voient.
+- L'interrupteur **Type d’espace** dans [Réglages](app:/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls le propriétaire et les copropriétaires le voient.
 - Déclarer un espace réel demande **Déclarer cet espace réel ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
 - Ne déclarez l'espace réel que lorsque les factures qui quittent l'espace sont vraiment dues.
 - **Décider comme deuxième personne (côté test)** : sur un côté test qui n'a jamais été réel, son propriétaire prend les décisions qui attendent une deuxième personne : une demande, une facture de fournisseur, un paiement, une créance, un avoir. La page nomme qui déciderait du côté réel, et l'historique indique que la décision a été prise seul du côté test. Un espace qui a été réel continue de demander à sa deuxième personne, même après son passage en test.
@@ -11099,7 +11100,7 @@ Vous décidez quels services un espace propose aux assistants.
 1. Ouvrez [Accès des assistants](app:/settings/assistants).
 2. Activez **Proposer les services d'assistant**.
 3. Sous **Données sur lesquelles un assistant peut agir**, choisissez **Ses propres données** ou **Tout l'espace**.
-4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Demandes financières**, **Demandes d'adhésion**, **Validations**, **Cours, rendez-vous et clients**.
+4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Finances**, **Demandes d'adhésion**, **Validations**, **Mise en place de l'espace**, **Cours, rendez-vous et clients**.
 5. Touchez **Enregistrer**.
 
 **Bon à savoir**
@@ -11789,6 +11790,12 @@ Vous voulez une vue d’ensemble avant de choisir quoi que ce soit. DesKilo regr
 Le guide de mise en place reste dans le menu, sous **Configurer l’espace** > **Configurer l’espace**. Il nomme le premier objectif de votre entreprise et les étapes qui le précèdent, deux au plus, avec une ligne comme « 1 sur 2 fait ». Elles seules sont nécessaires pour commencer. Ce qui peut attendre se trouve sous **Plus tard**, ce qui est terminé sous **Fait**. Une fois l’objectif atteint, son titre disparaît. **Vérifier et ouvrir** montre ce qui est prêt et ce qui reste à faire. Voir [le premier objectif de chaque genre d’activité](help:user.start.questionnaire).
 
 Le guide dit aussi si cette première réservation ou facture est vraiment possible. Une phrase comme **Vous pouvez prendre votre première réservation.** signifie que DesKilo vient de le vérifier. Sinon, le guide nomme la seule chose qui manque, par exemple **Tous les cours sont complets.**, avec le bouton vers la page où vous y remédiez. **Impossible de vérifier** signifie que personne ne le sait pour le moment ; ce n’est donc pas un oui : touchez **Réessayer**. La même phrase se trouve dans l’aperçu et sous **Vérifier et ouvrir**.
+
+Quand tout ce qui est nécessaire est fait, **Vérifier et ouvrir** affiche le bouton **Ouvrir**. Une entreprise de test sans côté réel devient elle-même l’entreprise réelle : DesKilo demande **Déclarer cet espace réel ?** et, après votre accord, la page dit **Cette entreprise est ouverte.** Seul le propriétaire ou un copropriétaire peut le faire.
+
+- Les données d’exemple doivent partir d’abord. Tant qu’il y en a, la page le dit et propose **Effacer les données d'exemple** à la place du bouton.
+- Une entreprise qui a eu une date choisie reste une entreprise de test. Commencez pour de vrai avec une nouvelle.
+- Dans une paire, le côté test reste un test. **Ouvrir** vous mène au côté réel, où vous choisissez dans [Déploiement](app:/deployment) ce qui est copié. Si **Déploiements** y est désactivé, touchez d’abord **Activer**.
 
 Vous voulez connaître le chemin le plus court vers un espace que l’on peut réserver. L’application tient une liste de préparation, **Mise en place de cet espace**, et, sur l’écran Réserver, dit aux propriétaires ce qui manque : *Avant que quiconque puisse réserver ici*.
 
@@ -13872,7 +13879,9 @@ L'app permet à un assistant tel que Claude ou ChatGPT d'agir pour un membre gr�
 | Le membre | Chaque membre | Demande une fois son approbation et choisit cet espace. |
 | Une demande à conséquences | Le membre, sur son appareil | Confirme la demande exacte, qui suit encore vos règles de validation. |
 
-L'assistant d'un membre travaille sur les propres données de ce membre : trouver et décrire des places libres, favoris et notes, réserver, modifier ou annuler sa propre réservation, demander la suppression d'une réservation commencée, s'enregistrer et se désenregistrer, lire son relevé et ses factures, et lister et traiter les validations qu'on lui demande. Quelques demandes (émission de facture, annulation de facture, remboursement, changement de statut d'un membre, part d'abonnement) sont réservées au personnel : elles exigent des droits de personnel, la confirmation de la personne dans l'app, puis vos règles de validation. Il n'a aucune opération qui configure un espace : il ne peut ni activer une fonction, ni fixer un tarif, ni changer un rôle, ni construire un plan. Il ne peut pas configurer votre espace à votre place, et il n'agit que dans ce que vous exposez.
+L'assistant d'un membre travaille sur les propres données de ce membre : trouver et décrire des places libres, favoris et notes, réserver, modifier ou annuler sa propre réservation, demander la suppression d'une réservation commencée, s'enregistrer et se désenregistrer, lire son relevé et ses factures, et lister et traiter les validations qu'on lui demande. Quelques demandes (émission de facture, annulation de facture, remboursement, changement de statut d'un membre, part d'abonnement) sont réservées au personnel : elles exigent des droits de personnel, la confirmation de la personne dans l'app, puis vos règles de validation.
+
+Un assistant peut aussi aider à configurer votre espace, pour une personne qui a le droit de modifier ces réglages. Il dit où en est la mise en place, explique une étape et propose des changements : les niveaux et les ajouts sous **Ce que fait votre entreprise**, le fuseau horaire, la langue et l'adresse, les heures d'ouverture et les jours de fermeture, les droits courants des membres, une invitation, une nouvelle formule d'abonnement, la numérotation des documents et le compte bancaire. Rien ne change avant que cette personne ait confirmé ce changement précis dans l'app. Pour cela, dans [Ce que les assistants peuvent faire](help:user.advanced.assistants-policy), cochez ce pour quoi il peut aider sous **Mise en place de l'espace** et, pour une formule d'abonnement ou le compte bancaire, sous **Finances**, puis choisissez **Tout l'espace**. Un assistant ne peut pas créer une entreprise, saisir l'identité légale ou les taux de TVA, fixer les prix, les services ou l'horaire des cours, accorder un autre droit ni dessiner le plan, et il n'accepte jamais de mot de passe ni de clé. Il n'agit que dans ce que vous exposez.
 
 **Bon à savoir**
 
