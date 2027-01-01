@@ -39,6 +39,13 @@ final lookingAroundProvider = Provider<bool>((ref) => false);
 /// The scenarios this server shows, read when its page opens.
 final lookOfferProvider = FutureProvider.autoDispose<LookOffer>((ref) => ref.watch(lookDoorProvider).offer(), name: 'lookOfferProvider');
 
+/// The same scenarios for somebody who is signed in, among their places: asked with their own sign-in, which takes no place from the
+/// visitors. The Demo and a visit show none.
+final lookPlacesProvider = FutureProvider.autoDispose<LookOffer>(
+  (ref) => LookPlaces(ref.watch(personalClientProvider)).offer(),
+  name: 'lookPlacesProvider',
+);
+
 /// The visit that goes on; null: the app is the person's own.
 final lookVisitProvider = NotifierProvider<LookVisits, LookVisit?>(LookVisits.new);
 
@@ -48,11 +55,11 @@ class LookVisits extends Notifier<LookVisit?> {
   @override
   LookVisit? build() => LookVisit.fromTab(readLookTab(), ref.read(realClockProvider).now());
 
-  /// Begins a visit at [business] of [scenario], with [sight].
-  Future<void> enter(LookScenario scenario, LookBusiness business, LookSight sight) async {
+  /// Begins a visit at [business] of [scenario], with [sight]; leaving it leads back to [from].
+  Future<void> enter(LookScenario scenario, LookBusiness business, LookSight sight, {LookFrom from = LookFrom.page}) async {
     final begun = await ref.read(lookDoorProvider).enter();
     if (!ref.mounted) return;
-    _keep(LookVisit(id: begun.id, endsAt: begun.endsAt, scenario: scenario, business: business, sight: sight));
+    _keep(LookVisit(id: begun.id, endsAt: begun.endsAt, scenario: scenario, business: business, sight: sight, from: from));
   }
 
   /// Goes on at another [business], or with another [sight], without leaving.
@@ -65,7 +72,7 @@ class LookVisits extends Notifier<LookVisit?> {
   /// Begins again where a visit ended.
   Future<void> again() async {
     final before = state;
-    if (before != null) await enter(before.scenario, before.business, before.sight);
+    if (before != null) await enter(before.scenario, before.business, before.sight, from: before.from);
   }
 
   /// The server says that the visit [id] goes no further.

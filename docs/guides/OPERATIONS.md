@@ -412,6 +412,7 @@ The whole file stays under 200,000 characters, and each text under 600.
 - `instance.look_visits_per_day` at 0 lets nobody in and leaves everything else as it is. `instance.look_visits_per_visitor`,
   `instance.look_visit_minutes` and `instance.look_calls_at_once` keep visitors from being felt by the other businesses.
 - The list "Visitors" counts visitors and visits by day. No address is kept.
+- Whoever is signed in to your server finds the same examples in Me, below "My places". Such a visit counts like any other.
 - `database_authority_audit` holds who loaded a scenario, and who showed or took away which business.
 
 ## Moving a business to another server

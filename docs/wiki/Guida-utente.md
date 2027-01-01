@@ -398,6 +398,7 @@ In Io trova cinque pagine: **Oggi**, **Calendario**, **I miei posti**, **Messagg
 - Se fa parte di più attività, **La aspetta** nomina anche ciascuna di quelle in cui qualcosa La aspetta: quante cose ci sono da decidere e da quando. **Apri** porta all'elenco di quell'attività. Un'attività di prova è indicata come tale e viene per ultima.
 - Il numero accanto a un posto conta ciò che La aspetta lì. Un posto in cui la sua richiesta è ancora aperta mostra **Richiesta inviata · in attesa di risposta** invece del suo ruolo.
 - Un posto che si trova su un altro server sta sotto il nome di quel server e si apre lì, con l'account che ha su quel server.
+- **Aziende di esempio** sta sotto i Suoi posti quando il server a cui ha effettuato l’accesso ne mostra. Prema **Vedere come proprietario** o **Vedere come membro** per guardarne una. Lì non si può cambiare nulla, e uscendo torna ai Suoi posti.
 - Un’azienda sta in un quadrato con gli angoli arrotondati, una persona in un cerchio. Un’azienda su un altro server mostra solo le prime lettere del suo nome, mai la sua immagine (veda [Icona dell’azienda](#icona-dellazienda)).
 
 **Vedi anche:** [Tenere in ordine i propri posti](#tenere-in-ordine-i-propri-posti) · [Profili: un account, più spazi](#profili-un-account-più-spazi)
@@ -11814,6 +11815,7 @@ Chi pensa di usare DesKilo vuole vedere un’azienda al lavoro prima di aprire u
 - In **Visitatori** legge quanti sono venuti in ciascuno degli ultimi giorni. Il server non conserva alcun loro indirizzo.
 - Nelle impostazioni, **Visite degli esempi al giorno**, **Visite degli esempi per visitatore e giorno**, **Minuti che dura una visita degli esempi** e **Chiamate di visitatori servite nello stesso momento** mantengono il server veloce per le sue aziende. Con 0 visite al giorno non entra nessuno. **I motori di ricerca possono elencare gli esempi** è spento finché non lo accende.
 - Chi gestisce il server non può essere il proprietario o il membro con i cui occhi guardano i visitatori.
+- Chi ha effettuato l’accesso al suo server trova gli esempi anche nel proprio spazio, in [I miei posti](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 
 **Vedi anche:** [Diagnostica](#diagnostica)
 

@@ -449,6 +449,7 @@ Wer überlegt, DesKilo zu nutzen, möchte einen Betrieb bei der Arbeit sehen, be
 - Unter **Besucher** lesen Sie, wie viele an jedem der letzten Tage kamen. Der Server behält keine Adresse von ihnen.
 - In den Einstellungen halten **Besuche der Beispiele je Tag**, **Besuche der Beispiele je Besucher und Tag**, **Minuten, die ein Besuch der Beispiele dauert** und **Abrufe von Besuchern, die zugleich beantwortet werden** den Server für Ihre Betriebe schnell. Bei 0 Besuchen je Tag kommt niemand hinein. **Suchmaschinen dürfen die Beispiele aufführen** ist aus, bis Sie es einschalten.
 - Wer den Server betreibt, kann nicht der Inhaber oder das Mitglied sein, durch dessen Augen Besucher sehen.
+- Wer auf Ihrem Server angemeldet ist, findet die Beispiele auch im Bereich Ich, unter [Meine Orte](app:/me/spaces).
 
 **Siehe auch:** [Diagnose](help:user.advanced.diagnostics)
 

@@ -14,6 +14,15 @@ abstract interface class LookDoor {
   Future<({String id, DateTime endsAt})> enter();
 }
 
+/// What the server of somebody who is signed in shows, asked by themself.
+class LookPlaces {
+  const LookPlaces(this._client);
+
+  final SupabaseClient _client;
+
+  Future<LookOffer> offer() async => LookOffer.fromJson(await _client.rpc<Object?>('look_scenarios_v1'));
+}
+
 /// The door of the server the app talks to.
 class SupabaseLookDoor implements LookDoor {
   const SupabaseLookDoor(this._client);

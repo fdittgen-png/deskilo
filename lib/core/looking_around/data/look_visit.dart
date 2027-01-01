@@ -24,6 +24,18 @@ enum LookEnd {
   closed,
 }
 
+/// Where a visit was begun, and where leaving it leads back to.
+enum LookFrom {
+  /// The public page of the scenarios.
+  page,
+
+  /// The places of somebody who is signed in, among which the examples stand.
+  places;
+
+  /// What a tab kept as [wire]; the public page for anything else.
+  static LookFrom of(Object? wire) => values.where((f) => f.name == wire).firstOrNull ?? page;
+}
+
 /// Where a visitor stands: a business of a scenario, and whose sight they have.
 @immutable
 class LookVisit {
@@ -33,6 +45,7 @@ class LookVisit {
     required this.scenario,
     required this.business,
     required this.sight,
+    this.from = LookFrom.page,
     this.ended,
     this.fromReload = false,
   });
@@ -42,6 +55,7 @@ class LookVisit {
   final LookScenario scenario;
   final LookBusiness business;
   final LookSight sight;
+  final LookFrom from;
 
   /// Why the visit goes no further; null while it goes on.
   final LookEnd? ended;
@@ -62,11 +76,12 @@ class LookVisit {
     scenario: scenario,
     business: business,
     sight: business.sights.containsKey(sight ?? this.sight) ? sight ?? this.sight : business.sights.keys.first,
+    from: from,
   );
 
   /// The same visit, which goes no further because of [why].
   LookVisit endedBy(LookEnd why) =>
-      LookVisit(id: id, endsAt: endsAt, scenario: scenario, business: business, sight: sight, ended: why);
+      LookVisit(id: id, endsAt: endsAt, scenario: scenario, business: business, sight: sight, from: from, ended: why);
 
   /// The visit as the browser tab keeps it over a reload.
   String toTab() => jsonEncode({
@@ -74,6 +89,7 @@ class LookVisit {
     'ends_at': endsAt.toIso8601String(),
     'business': business.id,
     'sight': sight.name,
+    'from': from.name,
     'scenario': scenario.raw,
   });
 
@@ -94,6 +110,7 @@ class LookVisit {
         scenario: scenario,
         business: business,
         sight: sight,
+        from: LookFrom.of(kept['from']),
         fromReload: true,
       );
     } on Object catch (e, st) {

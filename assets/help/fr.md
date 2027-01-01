@@ -377,6 +377,7 @@ Moi compte cinq pages : **Aujourd'hui**, **Agenda**, **Mes lieux**, **Messages**
 - Si vous faites partie de plusieurs entreprises, **Vous attend** nomme aussi chacune de celles où quelque chose vous attend : combien de choses à décider et depuis quand. **Ouvrir** mène à la liste de cette entreprise. Une entreprise de test est signalée comme telle et vient en dernier.
 - Le nombre à côté d'un lieu compte ce qui vous y attend. Un lieu où votre demande est encore ouverte affiche **Demande envoyée · en attente de réponse** à la place de votre rôle.
 - Un lieu hébergé sur un autre serveur figure sous le nom de ce serveur et s'ouvre là-bas, avec le compte que vous y avez.
+- **Entreprises d’exemple** figure sous vos lieux quand le serveur où vous êtes connecté en montre. Appuyez sur **Voir comme propriétaire** ou **Voir comme membre** pour regarder dans l’une d’elles. Rien ne peut y être changé, et en partant vous revenez à vos lieux.
 - Une entreprise figure dans un carré aux coins arrondis, une personne dans un cercle. Une entreprise d’un autre serveur ne montre que les premières lettres de son nom, jamais son image (voir [Icône de l’entreprise](help:user.workspace.settings.branding)).
 
 **Voir aussi:** [Mettre de l'ordre dans vos lieux](help:user.me.organise) · [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
@@ -11243,6 +11244,7 @@ Qui pense à utiliser DesKilo veut voir une entreprise au travail avant d’ouvr
 - Sous **Visiteurs**, vous lisez combien sont venus chacun des derniers jours. Le serveur ne garde aucune adresse.
 - Dans les paramètres, **Visites des exemples par jour**, **Visites des exemples par visiteur et par jour**, **Minutes que dure une visite des exemples** et **Appels de visiteurs traités en même temps** gardent le serveur rapide pour vos entreprises. Avec 0 visite par jour, personne n’entre. **Les moteurs de recherche peuvent lister les exemples** est désactivé tant que vous ne l’activez pas.
 - Une personne qui gère le serveur ne peut pas être le propriétaire ou le membre dont les visiteurs empruntent le regard.
+- Qui est connecté à votre serveur trouve aussi les exemples dans son espace, sous [Mes lieux](app:/me/spaces).
 
 **Voir aussi:** [Diagnostic](help:user.advanced.diagnostics)
 

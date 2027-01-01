@@ -398,6 +398,7 @@ Usted quiere ver en un solo sitio qué viene después, qué le espera y qué deb
 - Si pertenece a varios negocios, **Le espera** nombra también cada uno en el que algo le espera: cuántas cosas hay por decidir y desde cuándo. **Abrir** lleva a la lista de ese negocio. Un negocio de prueba lo indica y va al final.
 - El número junto a un lugar cuenta lo que le espera allí. Un lugar donde su solicitud sigue abierta muestra **Solicitud enviada · esperando respuesta** en vez de su rol.
 - Un lugar que está en otro servidor aparece bajo el nombre de ese servidor y se abre allí, con la cuenta que usted tiene en él.
+- **Empresas de ejemplo** aparece debajo de sus lugares cuando el servidor en el que ha iniciado sesión muestra algunas. Pulse **Ver como propietario** o **Ver como miembro** para mirar una. Allí no se puede cambiar nada, y al salir vuelve a sus lugares.
 - Una empresa aparece en un cuadrado de esquinas redondeadas, una persona en un círculo. Una empresa de otro servidor muestra solo las primeras letras de su nombre, nunca su imagen (véase [Icono de la empresa](#icono-de-la-empresa)).
 
 **Véase también:** [Mantener sus lugares en orden](#mantener-sus-lugares-en-orden) · [Perfiles: una cuenta, varios espacios](#perfiles-una-cuenta-varios-espacios)
@@ -11814,6 +11815,7 @@ Quien piensa en usar DesKilo quiere ver una empresa en marcha antes de abrir una
 - En **Visitantes** lee cuántos vinieron cada uno de los últimos días. El servidor no guarda ninguna dirección.
 - En los ajustes, **Visitas de los ejemplos por día**, **Visitas de los ejemplos por visitante y día**, **Minutos que dura una visita de los ejemplos** y **Llamadas de visitantes atendidas a la vez** mantienen el servidor rápido para sus empresas. Con 0 visitas por día no entra nadie. **Los buscadores pueden mostrar los ejemplos** está desactivado hasta que usted lo active.
 - Quien lleva el servidor no puede ser el propietario ni el miembro con cuyos ojos miran los visitantes.
+- Quien ha iniciado sesión en su servidor encuentra los ejemplos también en su espacio, en [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 
 **Véase también:** [Diagnóstico](#diagnóstico)
 

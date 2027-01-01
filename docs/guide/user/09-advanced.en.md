@@ -449,6 +449,7 @@ Whoever thinks about using DesKilo wants to see a business at work before openin
 - Under **Visitors** you read how many came on each of the last days. The server keeps no address of them.
 - In the settings, **Visits of the examples per day**, **Visits of the examples per visitor and day**, **Minutes a visit of the examples lasts** and **Calls of visitors answered at the same time** keep the server quick for your businesses. With 0 visits per day nobody gets in. **Search engines may list the examples** is off until you switch it on.
 - Whoever runs the server cannot be the owner or the member visitors look through.
+- Whoever is signed in to your server finds the examples in Me too, under [My places](app:/me/spaces).
 
 **See also:** [Diagnostics](help:user.advanced.diagnostics)
 

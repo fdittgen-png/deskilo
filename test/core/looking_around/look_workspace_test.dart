@@ -35,11 +35,11 @@ void main() {
   final said = <String?>[];
   late GoRouter router;
 
-  Future<(ProviderContainer, LookVisits)> enter(WidgetTester tester, {int status = 200, String body = '[]'}) async {
+  Future<(ProviderContainer, LookVisits)> enter(WidgetTester tester, {int status = 200, String body = '[]', LookFrom from = LookFrom.page}) async {
     said.clear();
     router = GoRouter(
       routes: [
-        for (final at in ['/', Routes.look]) GoRoute(path: at, builder: (_, _) => Text('own $at', textDirection: TextDirection.ltr)),
+        for (final at in ['/', Routes.look, Routes.meSpaces]) GoRoute(path: at, builder: (_, _) => Text('own $at', textDirection: TextDirection.ltr)),
       ],
     );
     addTearDown(router.dispose);
@@ -59,7 +59,7 @@ void main() {
     addTearDown(person.dispose);
     final visits = person.read(lookVisitProvider.notifier);
     final scenario = sampleScenario();
-    await visits.enter(scenario, scenario.businesses.first, LookSight.owner);
+    await visits.enter(scenario, scenario.businesses.first, LookSight.owner, from: from);
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: person,
@@ -119,5 +119,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(person.read(lookVisitProvider), isNull);
     expect(find.text('own ${Routes.look}'), findsOneWidget);
+  });
+
+  testWidgets('a visit begun among the places of somebody who is signed in leads back there, from another business too', (tester) async {
+    await enter(tester, from: LookFrom.places);
+    LookEnvironment.maybeOf(tester.element(find.byKey(const Key('app'))))!.onLook(business: sampleScenario().businesses.last);
+    await tester.pump();
+    LookEnvironment.maybeOf(tester.element(find.byKey(const Key('app'))))!.onLeave();
+    await tester.pumpAndSettle();
+    expect(find.text('own ${Routes.meSpaces}'), findsOneWidget);
   });
 }

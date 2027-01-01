@@ -147,7 +147,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/auth', RouteClass.publicEntry, measure: PageMeasure.reading),
   // #3235 — the demo entry: public, for a signed-in person too.
   RouteRule('/demo', RouteClass.publicEntry),
-  RouteRule('/look', RouteClass.publicEntry),
+  RouteRule('/look', RouteClass.publicEntry, measure: PageMeasure.reading),
   RouteRule('/help', RouteClass.publicEntry),
   RouteRule('/privacy', RouteClass.publicEntry, measure: PageMeasure.reading),
   // #4057 — the same two pages opened from a business's sidebar: a business's

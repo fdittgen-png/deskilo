@@ -126,13 +126,16 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
     return router.routerDelegate.currentConfiguration.isEmpty ? Uri.parse(kHomeAddress) : router.state.uri;
   }
 
-  /// Back to the page of the scenarios, in the app the visitor came from.
-  Future<void> _leave() async {
+  /// Back to where the visit was begun, in the app the visitor came from.
+  Future<void> _leave(LookFrom from) async {
     final router = ref.read(routerProvider);
     ref.read(lookVisitProvider.notifier).leave();
     // the router takes an address only once its tree is mounted again
     await WidgetsBinding.instance.endOfFrame;
-    router.go(Routes.look);
+    router.go(switch (from) {
+      LookFrom.page => Routes.look,
+      LookFrom.places => Routes.meSpaces,
+    });
   }
 
   @override
@@ -146,7 +149,7 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
         visit: visit,
         onLook: visits.look,
         onAgain: visits.again,
-        onLeave: () => unawaited(_leave()),
+        onLeave: () => unawaited(_leave(visit.from)),
         child: widget.child,
       ),
     );

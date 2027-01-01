@@ -1,5 +1,9 @@
 {
   "@@locale": "en",
+  "meExamplesTitle": "Example businesses",
+  "@meExamplesTitle": {
+    "description": "Heading on My places in Me: the made-up businesses this server shows to everybody."
+  },
   "lookTitle": "Look around in example businesses",
   "@lookTitle": {
     "description": "Title of the public page that lists the made-up businesses anybody may look at without an account"

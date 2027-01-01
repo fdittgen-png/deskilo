@@ -34,6 +34,20 @@ void main() {
     expect(LookVisit.fromTab(kept, now.add(const Duration(minutes: 2))), isNull);
   });
 
+  test('where it was begun is kept over a reload, by another business, by other eyes and by its end', () {
+    final here = LookVisit(
+      id: 'visit-1',
+      endsAt: DateTime.utc(2099),
+      scenario: sampleScenario(),
+      business: sampleScenario().businesses.first,
+      sight: LookSight.owner,
+      from: LookFrom.places,
+    );
+    final all = [LookVisit.fromTab(here.toTab(), now), here.at(here.scenario.businesses.last), here.endedBy(LookEnd.over)];
+    expect([for (final visit in all) visit?.from], everyElement(LookFrom.places));
+    expect(LookFrom.of('elsewhere'), LookFrom.page);
+  });
+
   test('what is no visit opens none', () {
     for (final text in [null, '', 'x', '[]', '{}', '{"visit":"a","ends_at":"2099-01-01T00:00:00Z"}']) {
       expect(LookVisit.fromTab(text, now), isNull, reason: '$text');

@@ -398,6 +398,7 @@ Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet 
 - Gehören Sie zu mehreren Betrieben, nennt **Wartet auf Sie** auch jeden Betrieb, in dem etwas auf Sie wartet: wie viel zu entscheiden ist und seit wann. **Öffnen** führt zur Liste dieses Betriebs. Ein Testbetrieb ist so benannt und steht zuletzt.
 - Die Zahl bei einem Ort zählt, was dort auf Sie wartet. Ein Ort, an dem Ihre Anfrage noch offen ist, zeigt **Anfrage gesendet · wartet auf eine Antwort** statt Ihrer Rolle.
 - Ein Ort auf einem anderen Server steht unter dem Namen dieses Servers und öffnet sich auf ihm, mit Ihrem dortigen Konto.
+- **Beispielbetriebe** steht unter Ihren Orten, wenn der Server, auf dem Sie angemeldet sind, welche zeigt. Drücken Sie auf **Als Inhaber ansehen** oder **Als Mitglied ansehen**, um sich in einem umzusehen. Dort lässt sich nichts ändern, und beim Verlassen kommen Sie zu Ihren Orten zurück.
 - Ein Betrieb steht in einem Quadrat mit runden Ecken, eine Person in einem Kreis. Ein Betrieb auf einem anderen Server zeigt nur die ersten Buchstaben seines Namens, nie sein Bild (siehe [Symbol des Betriebs](#symbol-des-betriebs)).
 
 **Siehe auch:** [Ihre Orte ordnen](#ihre-orte-ordnen) · [Profile: ein Konto, mehrere Spaces](#profile-ein-konto-mehrere-spaces)
@@ -11814,6 +11815,7 @@ Wer überlegt, DesKilo zu nutzen, möchte einen Betrieb bei der Arbeit sehen, be
 - Unter **Besucher** lesen Sie, wie viele an jedem der letzten Tage kamen. Der Server behält keine Adresse von ihnen.
 - In den Einstellungen halten **Besuche der Beispiele je Tag**, **Besuche der Beispiele je Besucher und Tag**, **Minuten, die ein Besuch der Beispiele dauert** und **Abrufe von Besuchern, die zugleich beantwortet werden** den Server für Ihre Betriebe schnell. Bei 0 Besuchen je Tag kommt niemand hinein. **Suchmaschinen dürfen die Beispiele aufführen** ist aus, bis Sie es einschalten.
 - Wer den Server betreibt, kann nicht der Inhaber oder das Mitglied sein, durch dessen Augen Besucher sehen.
+- Wer auf Ihrem Server angemeldet ist, findet die Beispiele auch im Bereich Ich, unter [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 
 **Siehe auch:** [Diagnose](#diagnose)
 

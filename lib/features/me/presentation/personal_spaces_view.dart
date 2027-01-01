@@ -8,7 +8,8 @@
 // The houses of an organisation stand first, under its name and in its order. The other places stand in the person's groups
 // (Favorites, their own, Other), each in the sort they chose; a place is carried onto a group, or sent there with "Move to
 // group…", and both are the same command. Groups, order and sort are kept on this device and survive a restart. Last come the
-// places on the servers this device is linked to, each entered on its own server. The search and the views narrow what was
+// places on the servers this device is linked to, each entered on its own server, and the made-up businesses this server shows
+// to everybody (me_example_places.dart). The search and the views narrow what was
 // loaded only.
 //
 // Managing this server's businesses (default, home site, environments, the platform's tools) stays on its own page, one tap
@@ -20,6 +21,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/looking_around/look_providers.dart';
 import '../../../core/navigation/feature_sheets.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/storage/space_prefs_store.dart';
@@ -53,6 +55,7 @@ import '../providers/me_providers.dart';
 import '../providers/space_prefs_provider.dart';
 import 'create_host_sheet.dart';
 import 'linked_spaces_section.dart';
+import 'me_example_places.dart';
 import 'me_place.dart';
 import 'me_places_group.dart';
 import 'me_shell.dart' show MeTab;
@@ -289,6 +292,9 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
     final rows = personalSpaceRows(loaded, local, prefs: prefs, query: _query, filter: _filter);
     final showVisits = _filter.showsVisits && visits.isNotEmpty;
     final elsewhere = linkedPlaces(linked, query: _query, filter: _filter);
+    // empty-ok: an example is nobody's place, so one that could not be read is not missing among theirs
+    final offer = _filter == PersonalSpaceFilter.all ? ref.watch(lookPlacesProvider).value : null;
+    final examples = examplePlaces(offer, query: _query);
     final lines = [
       if (nothing && unread)
         const SizedBox.shrink()
@@ -300,7 +306,7 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
           hint: l10n.meNoSpaceBody,
           button: MeWaysToAPlace(keys: 'my-spaces', onCreate: _create),
         )
-      else if (rows.isEmpty && elsewhere.every((server) => server.spaces.isEmpty) && !showVisits)
+      else if (rows.isEmpty && elsewhere.every((server) => server.spaces.isEmpty) && !showVisits && examples.isEmpty)
         MeNothing(
           key: const ValueKey('my-spaces-no-match'),
           icon: Icons.search_off_rounded,
@@ -326,6 +332,7 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
       ..._groups(rows, personalSpaceRows(loaded, local, prefs: prefs), prefs),
       if (elsewhere.isNotEmpty) LinkedSpacesSection(servers: elsewhere, beside: _beside),
       if (showVisits) const MyVisitsSection(),
+      if (examples.isNotEmpty) MeExamplePlaces(places: examples, beside: _beside),
     ];
     return ListView.builder(
       key: const ValueKey('my-spaces-list'),

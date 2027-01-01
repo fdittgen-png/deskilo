@@ -398,6 +398,7 @@ Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Di
 - If you belong to several businesses, **Needs you** also names each one in which something waits for you: how many things there are to decide and since when. **Open** takes you to that business's own list. A test business says so and comes last.
 - The number at a place counts what waits for you there. A place where your request is still open says **Request sent · waiting for an answer** instead of your role.
 - A place that lives on another server stands under the name of that server and opens there, with your account on it.
+- **Example businesses** stands below your places when the server you are signed in to shows some. Press **Look as owner** or **Look as member** to look around in one. Nothing can be changed there, and leaving brings you back to your places.
 - A business stands in a square with round corners, a person in a circle. A business on another server shows only the first letters of its name, never its picture (see [Icon of the business](#icon-of-the-business)).
 
 **See also:** [Keep your places in order](#keep-your-places-in-order) · [Profiles: one account, several spaces](#profiles-one-account-several-spaces)
@@ -11814,6 +11815,7 @@ Whoever thinks about using DesKilo wants to see a business at work before openin
 - Under **Visitors** you read how many came on each of the last days. The server keeps no address of them.
 - In the settings, **Visits of the examples per day**, **Visits of the examples per visitor and day**, **Minutes a visit of the examples lasts** and **Calls of visitors answered at the same time** keep the server quick for your businesses. With 0 visits per day nobody gets in. **Search engines may list the examples** is off until you switch it on.
 - Whoever runs the server cannot be the owner or the member visitors look through.
+- Whoever is signed in to your server finds the examples in Me too, under [My places](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 
 **See also:** [Diagnostics](#diagnostics)
 

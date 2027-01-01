@@ -5,16 +5,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/demo/demo_loader.dart' show loadLookLibrary;
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/looking_around/data/look_scenario.dart';
+import '../../core/looking_around/look_begin.dart';
 import '../../core/looking_around/look_providers.dart';
 import '../../core/looking_around/look_tab.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/trace/refusal_text.dart';
-import '../../core/trace/trace_logger.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/kit/kit_card.dart';
 import '../../core/ui/kit/page_back_button.dart';
@@ -60,17 +58,12 @@ class _LookPageState extends ConsumerState<LookPage> {
       _entering = LookPage.inKey(business.id, sight);
       _refused = null;
     });
-    try {
-      await loadLookLibrary();
-      await ref.read(lookVisitProvider.notifier).enter(scenario, business, sight);
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn('look', 'a visit did not begin', error: e, stackTrace: st);
-      if (!mounted) return;
-      final why = knownRefusalText(context.l10n, e) ?? context.l10n.lookEnterFailed;
-      setState(() => _refused = (business: business.id, why: why));
-    } finally {
-      if (mounted) setState(() => _entering = null);
-    }
+    final why = await beginLook(ref, scenario, business, sight);
+    if (!mounted) return;
+    setState(() {
+      _entering = null;
+      if (why != null) _refused = (business: business.id, why: why);
+    });
   }
 
   @override

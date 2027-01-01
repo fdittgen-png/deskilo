@@ -60550,6 +60550,12 @@ abstract class AppLocalizations {
   /// **'End your invoice access at {name}?'**
   String meEndBillingTitle(String name);
 
+  /// Heading on My places in Me: the made-up businesses this server shows to everybody.
+  ///
+  /// In en, this message translates to:
+  /// **'Example businesses'**
+  String get meExamplesTitle;
+
   /// The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)
   ///
   /// In en, this message translates to:

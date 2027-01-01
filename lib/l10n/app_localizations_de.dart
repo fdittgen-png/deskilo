@@ -40525,6 +40525,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get meExamplesTitle => 'Beispielbetriebe';
+
+  @override
   String get meFinanceGlanceOwed => 'Zu zahlen:';
 
   @override

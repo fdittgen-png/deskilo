@@ -40118,6 +40118,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get meExamplesTitle => 'Example businesses';
+
+  @override
   String get meFinanceGlanceOwed => 'To pay:';
 
   @override
