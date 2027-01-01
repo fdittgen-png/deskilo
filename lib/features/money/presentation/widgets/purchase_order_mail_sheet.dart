@@ -69,12 +69,14 @@ class PurchaseOrderMailSheet {
             autofillHints: const [AutofillHints.email],
             maxLength: TextLimits.mailSenderEmail,
           ),
+          const FormGap(),
           AppTextField(
             key: const ValueKey('purchase-order-mail-name'),
             controller: fields['name'],
             label: l10n.purchaseOrderMailSenderName,
             maxLength: TextLimits.mailSenderName,
           ),
+          const FormGap(),
           AppTextField(
             key: const ValueKey('purchase-order-mail-key'),
             controller: fields['key'],

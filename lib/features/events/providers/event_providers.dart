@@ -57,6 +57,7 @@ EventRepository eventRepository(Ref ref) => SupabaseEventRepository(
       sweeps: SweepThrottle(
         clock: ref.watch(realClockProvider),
         interval: () => ref.read(_inboxSweepIntervalProvider),
+        waits: (id) => ref.read(waitsToBeLetInProvider(id)),
       ),
     );
 

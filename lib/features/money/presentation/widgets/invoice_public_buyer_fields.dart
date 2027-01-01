@@ -41,6 +41,7 @@ class InvoicePublicBuyerFields extends StatelessWidget {
             label: l10n.invoicePurchaseOrder,
             helper: l10n.invoicePurchaseOrderHint,
           ),
+          const FormGap(),
           AppTextField(
             key: const ValueKey('invoice-form-buyer-reference'),
             controller: buyerReference,

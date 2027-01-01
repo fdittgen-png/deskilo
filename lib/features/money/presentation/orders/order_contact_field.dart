@@ -253,6 +253,7 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
               enabled: !widget.locked,
               onChanged: (_) => _typedNow(),
             ),
+            const FormGap(),
             AppTextField(
               key: const ValueKey('order-contact-email'),
               controller: _email,
@@ -262,6 +263,7 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
               enabled: !widget.locked,
               onChanged: (_) => _typedNow(),
             ),
+            const FormGap(),
             AppTextField(
               key: const ValueKey('order-contact-phone'),
               controller: _phone,

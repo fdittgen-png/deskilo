@@ -58043,7 +58043,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalSessionNothingToTake =>
-      'Niente di ciò che questa persona possiede paga questa sessione.';
+      'Non c\'è alcun carnet o abbonamento valido per questa sessione.';
 
   @override
   String get refusalSessionOfferExpired =>

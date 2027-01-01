@@ -186,6 +186,10 @@ abstract interface class StockReversals {
   /// What each movement allows to be reversed.
   Future<Map<String, StockReversible>> reversible(String workspaceId, List<String> movementIds);
 
+  /// What was written about the goods, as their condition, by the movement that each return wrote: of the returns of
+  /// [movementId], and of the one that [movementId] itself is. A return without words is left out.
+  Future<Map<String, String>> notes(String workspaceId, String movementId);
+
   /// Makes (or answers again) one logical return, dated [occurredAt]; without it, now.
   Future<StockReturnResult> makeReturn(
     String workspaceId,
