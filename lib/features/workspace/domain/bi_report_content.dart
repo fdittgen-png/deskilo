@@ -74,12 +74,13 @@ class BiDashboardContent {
     required this.compositions,
     required this.notes,
     required this.format,
+    required this.counts,
     required this.periodLabel,
     required this.shortLabel,
     required this.kindLabel,
     required this.projectedLabel,
     required this.noDataLabel,
-    required this.partialLabel,
+    required this.standingLabel,
     required this.noComparisonLabel,
     required this.evolutionTitle,
     required this.compareTitle,
@@ -110,12 +111,17 @@ class BiDashboardContent {
   final String projectionBasis;
   final String? projectionNext;
   final String Function(num value) format;
+
+  /// Whether the figure counts things, so that the axis of its evolution says whole numbers.
+  final bool counts;
   final String Function(BiPeriod period) periodLabel;
   final String Function(BiPeriod period) shortLabel;
   final String Function(BiBarKind kind) kindLabel;
   final String projectedLabel;
   final String noDataLabel;
-  final String partialLabel;
+
+  /// What stands beside a figure that is not final ("running", "incomplete"); null beside one that is.
+  final String? Function(BiStanding standing) standingLabel;
   final String noComparisonLabel;
   final String evolutionTitle;
   final String compareTitle;

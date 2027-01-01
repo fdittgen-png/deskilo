@@ -70,10 +70,6 @@
   "@vatDeclTitle": {
     "description": "Title of the periodic VAT declaration screen/PDF (#534)"
   },
-  "vatDeclScreenTitle": "Preparazione della dichiarazione IVA",
-  "@vatDeclScreenTitle": {
-    "description": "Title of the VAT return screen: the app prepares the return, the owner files it (#2357)"
-  },
   "vatDeclPeriod": "Periodo",
   "@vatDeclPeriod": {
     "description": "Filing-period label"

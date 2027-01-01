@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3076 — the check page offers to open at the nearest milestone reached
-// when the goal is not: the same opening after the same confirmation, never
+// when the goal is not: the same way live after the same question, never
 // the default, absent when nothing is reached or when the goal is.
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/features/workspace/domain/launch_review.dart';
@@ -13,8 +13,8 @@ import 'package:deskilo/l10n/dictionary_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../helpers/launch_page.dart';
 import '../../helpers/mock_providers.dart';
 
 /// Goal = invoice; `bookable` is reached or not, `invoice` never is.
@@ -53,25 +53,11 @@ SetupStatus _status({required bool bookableReached}) => SetupStatus.fromJson({
   ],
 });
 
-Future<List<String>> _pump(
+Future<void> _pump(
   WidgetTester tester,
   SetupStatus status, {
   bool testSpace = true,
 }) async {
-  final pushed = <String>[];
-  final router = GoRouter(
-    routes: [
-      GoRoute(path: '/', builder: (_, _) => const SetupLaunchScreen()),
-      for (final path in ['/editor', '/money/sales', '/deployment'])
-        GoRoute(
-          path: path,
-          builder: (_, _) {
-            pushed.add(path);
-            return const Scaffold();
-          },
-        ),
-    ],
-  );
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -85,15 +71,14 @@ Future<List<String>> _pump(
                     .copyWith(environment: 'dev'),
           ),
       ],
-      child: MaterialApp.router(
-        routerConfig: router,
+      child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        home: SetupLaunchScreen(),
       ),
     ),
   );
   await tester.pumpAndSettle();
-  return pushed;
 }
 
 void main() {
@@ -115,8 +100,9 @@ void main() {
   });
 
   testWidgets('goal not reached, a lower milestone reached: the action names '
-      'it, asks first, and opens the same deployment', (tester) async {
-    final pushed = await _pump(tester, _status(bookableReached: true));
+      'it, asks first, and takes the one business live as Go live does', (tester) async {
+    final workspaces = oneTestBusiness();
+    await openLaunchPage(tester, workspaces: workspaces, status: _status(bookableReached: true));
     expect(lower, findsOneWidget);
     expect(
       find.text(l10n.setupLaunchOpenLower(l10n.setupMilestoneName('bookable'))),
@@ -126,15 +112,17 @@ void main() {
 
     await tester.tap(lower);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('setup-launch-confirm-no')));
+    await tester.tap(find.text(l10n.commonCancel));
     await tester.pumpAndSettle();
-    expect(pushed, isEmpty);
+    expect(workspaces.lastEnvironment, isNull);
 
     await tester.tap(lower);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('setup-launch-confirm-yes')));
+    await tester.tap(find.text(l10n.environmentProdConfirmAction));
     await tester.pumpAndSettle();
-    expect(pushed, ['/deployment']);
+    expect(workspaces.workspaces.single.environment, 'prod');
+    expect(find.text(l10n.setupLaunchLiveOpen), findsOneWidget);
+    expect(lower, findsNothing);
   });
 
   testWidgets('nothing reached: no such action', (tester) async {

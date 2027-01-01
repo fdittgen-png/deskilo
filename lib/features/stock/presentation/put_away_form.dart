@@ -20,6 +20,7 @@ import 'purchase_order_putaway.dart';
 import 'put_away_line.dart';
 import 'put_away_outcome.dart';
 import 'put_away_tags.dart';
+import 'stock_place_text.dart' show stockUnitWord;
 import 'stock_quantity_field.dart';
 import 'stock_scan_bar.dart';
 import 'stock_scan_hint.dart';
@@ -146,7 +147,7 @@ extension PutAwayForm on PutAwayDraft {
         controller: p.qty,
         focusNode: p.focus,
         fieldKey: 'putaway-$n-qty',
-        label: l10n.stockPutAwayQuantity(p.unit ?? (p.line.unit.isEmpty ? item.inventoryUnit : p.line.unit)),
+        label: l10n.stockPutAwayQuantity(stockUnitWord(l10n, p.unit ?? (p.line.unit.isEmpty ? item.inventoryUnit : p.line.unit))),
         helper: followsDelivery ? l10n.stockPutAwayAll : null,
       ),
       if (!this.context.perUnit.contains(n) && putAwayUnits(item, p.line.unit, receive: this.context.receive[n]).length > 1)

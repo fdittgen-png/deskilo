@@ -4,7 +4,6 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/widgets.dart';
 
-import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../domain/stock_reorder.dart';
 import 'stock_place_text.dart';
@@ -18,10 +17,10 @@ List<String> stockFiguresLines(
   required StockOutlook outlook,
 }) {
   final l10n = context.l10n;
-  final format = appFormatOf(context);
+  // the three figures are in the item's inventory unit, and each says so: an order is written in the unit it is bought in
   final held = stockQuantityShown(context, onHand, unit);
-  final onOrder = format.shownQuantity(outlook.onOrder);
-  final promised = format.shownQuantity(outlook.promised);
+  final onOrder = stockQuantityShown(context, outlook.onOrder, unit);
+  final promised = stockQuantityShown(context, outlook.promised, unit);
   return [
     if (outlook.allPlaces)
       l10n.stockReorderFiguresAllPlaces(held, onOrder, promised)

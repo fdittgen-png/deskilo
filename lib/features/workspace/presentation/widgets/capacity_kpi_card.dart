@@ -222,7 +222,7 @@ String capacityKpiRatioLine(
   final hours = _hours(locale);
   final reserved = hours.format(kpi.reservedSeatHours);
   final offered = hours.format(kpi.offeredSeatHours);
-  return l10n.capacityKpiRatio(reserved, offered);
+  return l10n.capacityKpiRatio(reserved, kpi.offeredSeatHours, offered);
 }
 
 /// What the figure cannot know or does not count, shown beside it.
@@ -269,17 +269,19 @@ List<String> capacityKpiDetails(
       '${format.wallTime(computedWall)}';
   return <String>[
     l10n.capacityKpiDefinition,
-    l10n.capacityKpiPhysical(hours.format(kpi.physicalSeatHours)),
+    l10n.capacityKpiPhysical(kpi.physicalSeatHours, hours.format(kpi.physicalSeatHours)),
     if (kpi.reservedOutsideOfferedSeatHours > 0)
       l10n.capacityKpiOutside(
+            kpi.reservedOutsideOfferedSeatHours,
             hours.format(kpi.reservedOutsideOfferedSeatHours),
           ),
     if (kpi.overlappingSeatHours > 0)
-      l10n.capacityKpiOverlap(hours.format(kpi.overlappingSeatHours)),
+      l10n.capacityKpiOverlap(kpi.overlappingSeatHours, hours.format(kpi.overlappingSeatHours)),
     if (kpi.roomsWithoutSeats > 0)
       l10n.capacityKpiRooms(
             '${kpi.roomsWithoutSeats}',
             hours.format(kpi.reservedRoomHours),
+            kpi.offeredRoomHours,
             hours.format(kpi.offeredRoomHours),
           ),
     if (kpi.reasons.contains('rooms_current_structure'))

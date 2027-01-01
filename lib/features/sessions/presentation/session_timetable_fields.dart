@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
 import '../../../core/state/keeps_shown_people.dart';
@@ -441,7 +442,7 @@ class _StartTimeField extends StatelessWidget {
             labelText: context.l10n.sessionTimetableStartTime,
             suffixIcon: const Icon(Icons.schedule_outlined),
           ),
-          child: Text(MaterialLocalizations.of(context).formatTimeOfDay(now)),
+          child: Text(appFormatOf(context).timeOfDay(draft.startMinute)),
         ),
       ),
     );

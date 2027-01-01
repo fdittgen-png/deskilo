@@ -7,5 +7,5 @@
   "settingHintPersonalMessageDirectoryPageSize": "Wie viele Spaces, Personen oder Gruppen die neue Unterhaltung auf einmal anzeigt; die nächsten kommen mit Mehr anzeigen.",
   "settingLabelPersonalMessageDirectoryQueryLength": "Längste Verzeichnissuche",
   "settingHintPersonalMessageDirectoryQueryLength": "Der längste Text, nach dem das Verzeichnis der neuen Unterhaltung sucht. Eine längere Suche wird abgelehnt, nie gekürzt.",
-  "settingUnitCharacters": "Zeichen"
+  "settingUnitCharacters": "{count, plural, one{Zeichen} other{Zeichen}}"
 }

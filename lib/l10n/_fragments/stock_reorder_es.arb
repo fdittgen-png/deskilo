@@ -7,6 +7,7 @@
   "stockReorderToOrderTitle": "Qué pedir",
   "stockReorderToOrderEmpty": "No hay nada que pedir.",
   "stockReorderGroupLine": "{item}: {quantity} para {site}",
+  "stockReorderGroupLineNeeded": "{item}: {quantity} para {site} (se necesitan {needed})",
   "stockReorderDraftHelp": "Se crea un borrador de pedido con los precios, las cantidades y el plazo de su proveedor: nada se pide ni se envía hasta que lo confirme.",
   "stockReorderCreateDraft": "Crear borrador de pedido",
   "stockReorderDraftCreated": "Borrador de pedido {number} creado. No se pidió ni se envió nada.",

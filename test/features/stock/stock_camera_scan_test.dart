@@ -91,7 +91,7 @@ void main() {
         camera.onCode!('4006381333931');
         await _frames(tester);
         expect(find.text(_en.stockCameraCount(1)), findsOneWidget);
-        expect(tester.widget<Text>(find.byKey(const ValueKey('stock-camera-last'))).data, _en.stockScanLast('Mugs', '1', 'piece'));
+        expect(tester.widget<Text>(find.byKey(const ValueKey('stock-camera-last'))).data, _en.stockScanLast('Mugs', '1 piece'));
         camera.onCode!('4006381333931');
         await _frames(tester);
         expect(find.text(_en.stockCameraCount(1)), findsOneWidget, reason: 'the same label in the next frame is not a second read');
@@ -114,7 +114,7 @@ void main() {
         final (camera, _) = await _open(tester, size);
         camera.onCode!('01040063813339311725123110LOT42');
         await _frames(tester);
-        expect(tester.widget<Text>(find.byKey(const ValueKey('stock-camera-last'))).data, _en.stockScanLast('Mugs', '1', 'piece'));
+        expect(tester.widget<Text>(find.byKey(const ValueKey('stock-camera-last'))).data, _en.stockScanLast('Mugs', '1 piece'));
       });
 
       testWidgets('a camera that cannot start says so, with what to do', (tester) async {

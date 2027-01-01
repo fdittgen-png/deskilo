@@ -19,6 +19,7 @@ import '../domain/handling_units.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_page.dart';
 import 'stock_config_text.dart';
+import 'stock_place_text.dart';
 import 'stock_quantity_field.dart';
 
 String unitKindText(AppLocalizations l10n, HandlingUnitKind kind) => switch (kind) {
@@ -227,7 +228,7 @@ Future<void> showRepackSheet(
           key: const ValueKey('stock-unit-repack-item'),
           label: l10n.stockUnitRepackItem,
           value: line,
-          items: [for (final l in lines) (l, '${l.itemName} · ${appFormatOf(context).shownQuantity(l.quantity)} ${l.unit}')],
+          items: [for (final l in lines) (l, '${l.itemName} · ${stockQuantityShown(context, l.quantity, l.unit)}')],
           onChanged: (v) {
             line = v;
             refresh();

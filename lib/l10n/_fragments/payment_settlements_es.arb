@@ -1,6 +1,6 @@
 {
   "payConfigSettlementsFetch": "Obtener los pagos",
-  "payConfigSettlementsFetched": "{count} pagos registrados",
+  "payConfigSettlementsFetched": "{count, plural, one{{count} pago registrado} other{{count} pagos registrados}}",
   "payConfigSettlementsReviewTitle": "Liquidaciones por revisar",
   "payConfigSettlementCostsChanged": "{settlement}: el proveedor cambió sus costes después de registrarse. No se contabilizó nada del nuevo informe.",
   "payConfigSettlementAmountChanged": "{settlement}: el proveedor cambió su importe después de registrarse. No se contabilizó nada del nuevo informe.",

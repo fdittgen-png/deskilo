@@ -7,6 +7,10 @@
   "@itemGroupSaleFactor": {
     "description": "#4479 what one sale unit makes of the inventory unit"
   },
+  "itemGroupSaleFactorName": "Unidades de inventario por unidad vendida",
+  "@itemGroupSaleFactorName": {
+    "description": "The name of a factor before its value in a list of settings (\"Inventory units per purchase unit: 12\")"
+  },
   "itemGroupSalePrice": "Precio de una al vender",
   "@itemGroupSalePrice": {
     "description": "#4479 the price of one sale unit"

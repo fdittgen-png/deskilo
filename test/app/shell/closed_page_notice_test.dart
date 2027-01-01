@@ -3,8 +3,12 @@
 // #4866 — a page closed to the person lands on their OWN start page (the
 // first of their main activities, as their menu leads with it) and says why
 // there: the role does not open it, or the business switched it off. The
-// landing page then owns the title and the highlighted entry (#4821). Through
-// the whole app at the desk (1440), as the owner's manual test did.
+// landing page then owns the title and the highlighted entry (#4821). The
+// notice belongs to that landing page: it stands there until the person closes
+// it or goes on, and is on no other page. Through the whole app at the desk
+// (1440), as the owner's manual test did, and on a phone.
+import 'dart:async';
+
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/closed_page_notice.dart';
 import 'package:deskilo/app/route_access.dart';
@@ -18,6 +22,7 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_roles_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -184,6 +189,98 @@ void main() {
     }
   });
 
+  for (final width in const [390.0, 820.0, 1280.0]) {
+    testWidgets('at ${width.round()} the notice stays on the page it appeared on and goes when the person leaves it', (
+      tester,
+    ) async {
+      final router = await _pump(tester, off: {WorkspaceFeature.roleManagement}, width: width);
+      await _open(tester, router, '/roles');
+      expect(find.text(_rolesOff), findsOneWidget);
+      // The same page at another query, and a sheet over it, are still that page.
+      await _open(tester, router, '/workspace-overview?from=2026-12');
+      expect(find.text(_rolesOff), findsOneWidget);
+      final over = router.routerDelegate.navigatorKey.currentContext!;
+      unawaited(showDialog<void>(context: over, builder: (_) => const AlertDialog(title: Text('over the page'))));
+      await _settle(tester);
+      expect(find.text(_rolesOff), findsOneWidget);
+      router.routerDelegate.navigatorKey.currentState!.pop();
+      await _settle(tester);
+      expect(find.text(_rolesOff), findsOneWidget);
+
+      await _open(tester, router, '/members');
+      expect(find.text(_rolesOff), findsNothing, reason: 'it says nothing about this page');
+      await _open(tester, router, '/workspace-overview');
+      expect(find.text(_rolesOff), findsNothing, reason: 'nor does it come back');
+    });
+  }
+
+  testWidgets('a page pushed over it takes it away as well, and another closed page says its own', (tester) async {
+    final router = await _pump(tester, off: {WorkspaceFeature.roleManagement, WorkspaceFeature.multiSite}, width: 390);
+    await _open(tester, router, '/roles');
+    unawaited(router.push('/members'));
+    await _settle(tester);
+    expect(find.text(_rolesOff), findsNothing);
+    await _open(tester, router, '/roles');
+    expect(find.text(_rolesOff), findsOneWidget);
+    await _open(tester, router, '/settings/sites');
+    expect(find.text(_rolesOff), findsNothing);
+    expect(find.textContaining('is switched off'), findsOneWidget);
+    expect(find.text(_switchOn), findsOneWidget);
+  });
+
+  testWidgets('the sentence without a way out goes with its page too', (tester) async {
+    final router = await _pump(tester, permissions: _member);
+    await _open(tester, router, '/roles');
+    expect(find.text(_notOpen), findsOneWidget);
+    await _open(tester, router, '/calendar');
+    expect(find.text(_notOpen), findsNothing);
+  });
+
+  testWidgets('with a screen reader the notice waits, and its way out and its close are named and work', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(accessibleNavigation: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final semantics = tester.ensureSemantics();
+    final router = await _pump(tester, off: {WorkspaceFeature.roleManagement}, width: 390);
+    await _open(tester, router, '/roles');
+    await tester.pump(const Duration(minutes: 2));
+    expect(find.text(_rolesOff), findsOneWidget);
+    expect(find.descendant(of: find.byType(SnackBar), matching: find.byTooltip('Close')), findsOneWidget);
+    final way = tester.getSemantics(find.text(_switchOn));
+    expect(way, isSemantics(label: _switchOn, isButton: true, hasTapAction: true));
+    way.owner!.performAction(way.id, SemanticsAction.tap);
+    await _settle(tester);
+    expect(currentRouteOf(router).path, '/features');
+    expect(find.text(_rolesOff), findsNothing);
+    semantics.dispose();
+  });
+
+  for (final width in [390.0, 1440.0]) {
+    testWidgets('at twice the text size and ${width.round()} the page keeps its name, and the notice its sentence, way out and close', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final semantics = tester.ensureSemantics();
+      final router = await _pump(tester, off: {WorkspaceFeature.roleManagement}, width: width);
+      await _open(tester, router, '/roles');
+      final title = _windowTitle(tester).split(' — ').first;
+      final window = Offset.zero & tester.view.physicalSize;
+      for (final (what, part) in [
+        ('the name of the page', find.text(title).hitTestable().first),
+        ('the sentence', find.text(_rolesOff)),
+        ('the way out', find.text(_switchOn)),
+        ('the close', find.descendant(of: find.byType(SnackBar), matching: find.byTooltip('Close'))),
+      ]) {
+        expect(part, findsOneWidget, reason: what);
+        final at = tester.getRect(part);
+        expect(window.contains(at.topLeft) && at.right <= window.right && at.bottom <= window.bottom, isTrue, reason: '$what stands at $at');
+        expect(tester.getSemantics(part).label.isNotEmpty || tester.getSemantics(part).tooltip.isNotEmpty, isTrue, reason: '$what is read out');
+      }
+      await tester.tap(find.text(_switchOn));
+      await _settle(tester);
+      expect(currentRouteOf(router).path, '/features');
+      semantics.dispose();
+    });
+  }
+
   testWidgets('a member reads who can switch it on, without a button',
       (tester) async {
     final router = await _pump(
@@ -242,6 +339,20 @@ void main() {
       expect(button.right, lessThanOrEqualTo(width));
     });
   }
+
+  test('five languages say that the menu of a wide window has what the page holds', () {
+    for (final (code, said) in [
+      ('en', 'In a wide window Cash has no page of its own: the menu lists what it holds.'),
+      ('de', 'In einem breiten Fenster hat „Geld“ keine eigene Seite: Das Menü führt auf, was dazugehört.'),
+      ('fr', 'Dans une fenêtre large, « Trésorerie » n’a pas de page à part : le menu liste ce qui en fait partie.'),
+      ('es', 'En una ventana ancha, «Tesorería» no tiene una página propia: el menú muestra lo que contiene.'),
+      ('it', 'In una finestra larga «Cassa» non ha una pagina propria: il menu elenca ciò che contiene.'),
+    ]) {
+      const elsewhere = (reason: RouteRefusal.cashInMenu, feature: null);
+      final l10n = lookupAppLocalizations(Locale(code));
+      expect(closedPageText(l10n, elsewhere, business: 'Atelier', askOwner: false).replaceAll('\u00a0', ' '), said);
+    }
+  });
 
   test('five languages name the function and the business, and say who can', () {
     const closed = (reason: RouteRefusal.switchedOff, feature: WorkspaceFeature.vatManagement);

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The lines of a supplier's credit note: what of each line of the bill is taken back, as a card on a phone and as a table
-// on a wide form, with the total and what is owed afterwards.
+// The lines of a supplier's credit note: what of each line of the bill is taken back, goods or part of their price, as a card
+// on a phone and as a table on a wide form, with the total and what is owed afterwards.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,6 +14,7 @@ import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
@@ -22,9 +23,13 @@ import 'purchase_labels.dart';
 /// Why what stands on a line cannot be taken back.
 enum CreditLineProblem { unreadable, tooMuch }
 
+/// What the credit of a line with a quantity is for: goods that go back, or their price while the goods stay.
+enum CreditedFor { goods, price }
+
 /// One line of the bill, with the quantity or amount a person takes back of it.
 class CreditNoteLineEntry {
-  /// Starts with what the bill charged beyond the accepted goods; empty where that is nothing.
+  /// Starts with what the bill charged beyond the accepted goods, or above the price of the order where every piece was
+  /// accepted; empty where that is nothing.
   CreditNoteLineEntry(this.of)
     : text = TextEditingController(
         text: of.start.isZero
@@ -32,13 +37,29 @@ class CreditNoteLineEntry {
             : of.byAmount
             ? centsToMajor(of.centsOf(of.start))
             : of.start.text,
-      );
+      ),
+      price = TextEditingController(text: of.startNetCents > 0 ? centsToMajor(of.startNetCents) : ''),
+      creditedFor = ValueNotifier(of.start.isZero && of.startNetCents > 0 ? CreditedFor.price : CreditedFor.goods);
 
   final CreditableLine of;
+
+  /// The quantity that goes back, or the amount of a line without one.
   final TextEditingController text;
 
+  /// The amount off the price, before VAT.
+  final TextEditingController price;
+
+  /// Which of the two holds, for a line with a quantity.
+  final ValueNotifier<CreditedFor> creditedFor;
+
+  /// Tells of every change to the entry.
+  late final Listenable changes = Listenable.merge([text, price, creditedFor]);
+
+  /// Whether the entry is an amount off the price of goods that stay.
+  bool get ofPrice => !of.byAmount && creditedFor.value == CreditedFor.price;
+
   /// Whether earlier notes left nothing of the line.
-  bool get exhausted => of.byAmount ? of.leftCents <= 0 : of.left.isZero;
+  bool get exhausted => of.leftCents <= 0 || (!of.byAmount && of.left.isZero);
 
   /// The quantity typed; null when it cannot be read.
   ExactQuantity? get _quantity {
@@ -47,19 +68,19 @@ class CreditNoteLineEntry {
     return read == null || read < 0 ? null : ExactQuantity.tryParse(read.toString()).value;
   }
 
-  /// The cents typed for a line without a quantity; null when they cannot be read.
+  /// The cents typed for the price, or for a line without a quantity; null when they cannot be read.
   int? _cents(AppFormat format, String currency) {
-    if (text.text.trim().isEmpty) return 0;
-    return format.readAmount(text.text, currency: currency, allowNegative: false).minor;
+    final typed = (ofPrice ? price : text).text;
+    return typed.trim().isEmpty ? 0 : format.readAmount(typed, currency: currency, allowNegative: false).minor;
   }
 
   /// What is wrong with the entry; null for nothing, an empty one included.
   CreditLineProblem? problem(AppFormat format, String currency) {
     if (exhausted) return null;
-    if (of.byAmount) {
+    if (of.byAmount || ofPrice) {
       final cents = _cents(format, currency);
       if (cents == null || cents < 0) return CreditLineProblem.unreadable;
-      return cents > of.leftCents ? CreditLineProblem.tooMuch : null;
+      return cents > (ofPrice ? of.leftNetCents : of.leftCents) ? CreditLineProblem.tooMuch : null;
     }
     final quantity = _quantity;
     if (quantity == null) return CreditLineProblem.unreadable;
@@ -69,12 +90,20 @@ class CreditNoteLineEntry {
   /// The line as the note states it; null when nothing is taken back of it, or the entry is refused.
   PurchaseLineDraft? draft(AppFormat format, String currency) {
     if (exhausted || problem(format, currency) != null) return null;
-    final line = of.byAmount ? of.draftOfAmount(_cents(format, currency)!) : of.draftOf(_quantity!);
+    final line = ofPrice
+        ? of.draftOfPrice(_cents(format, currency)!)
+        : of.byAmount
+        ? of.draftOfAmount(_cents(format, currency)!)
+        : of.draftOf(_quantity!);
     return line.grossCents > 0 ? line : null;
   }
 
-  /// Lets go of the field.
-  void dispose() => text.dispose();
+  /// Lets go of the fields.
+  void dispose() {
+    text.dispose();
+    price.dispose();
+    creditedFor.dispose();
+  }
 }
 
 /// What is owed once a note of [noteCents] is applied to a bill that still owes [owedCents]: by the bill, or by the supplier
@@ -108,7 +137,7 @@ class SupplierCreditNoteLines extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: Listenable.merge([for (final l in lines) l.text]),
+    listenable: Listenable.merge([for (final l in lines) l.changes]),
     builder: (context, _) {
       final l10n = context.l10n;
       final format = appFormatOf(context);
@@ -164,20 +193,66 @@ class SupplierCreditNoteLines extends StatelessWidget {
     );
   }
 
-  /// The field of the line [entry], or that nothing of it is left.
-  Widget _field(BuildContext context, AppFormat format, CreditNoteLineEntry entry, int i) {
+  /// What the credit of the line [entry] is for, over its field; that nothing of the line is left where that is so.
+  Widget _entry(BuildContext context, AppFormat format, CreditNoteLineEntry entry, int i) {
     final l10n = context.l10n;
     if (entry.exhausted) return Text(l10n.supplierCreditNoteNothingLeft, key: ValueKey('credit-note-done-$i'));
+    if (entry.of.byAmount) return _field(context, format, entry, i);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.sm,
+      children: [
+        Text(l10n.supplierCreditNoteFor, style: Theme.of(context).textTheme.labelMedium),
+        AppChoiceChips<CreditedFor>(
+          key: ValueKey('credit-note-for-$i'),
+          choices: [
+            AppChoice(
+              value: CreditedFor.goods,
+              label: l10n.supplierCreditNoteForGoods,
+              key: ValueKey('credit-note-for-goods-$i'),
+            ),
+            AppChoice(
+              value: CreditedFor.price,
+              label: l10n.supplierCreditNoteForPrice,
+              key: ValueKey('credit-note-for-price-$i'),
+            ),
+          ],
+          selected: entry.creditedFor.value,
+          onSelected: (chosen) => entry.creditedFor.value = chosen,
+        ),
+        _field(context, format, entry, i),
+      ],
+    );
+  }
+
+  /// The field of the line [entry]: a quantity, or an amount.
+  Widget _field(BuildContext context, AppFormat format, CreditNoteLineEntry entry, int i) {
+    final l10n = context.l10n;
     final money = format.moneyIn(currency);
     final error = switch (entry.problem(format, currency)) {
       null => null,
       CreditLineProblem.unreadable => l10n.supplierCreditNoteUnreadable,
       CreditLineProblem.tooMuch => l10n.supplierCreditNoteAtMost(
-        entry.of.byAmount
+        entry.ofPrice
+            ? money.formatMinor(entry.of.leftNetCents)
+            : entry.of.byAmount
             ? money.formatMinor(entry.of.leftCents)
             : purchaseQuantityInUnit(l10n, format, entry.of.left, entry.of.line.unit),
       ),
     };
+    if (entry.ofPrice) {
+      return AppAmountField(
+        key: ValueKey('credit-note-price-$i'),
+        controller: entry.price,
+        // a VAT nobody stated cannot be left out of the amount
+        label: entry.of.line.taxCents == null ? l10n.supplierCreditNoteAmount : l10n.supplierCreditNotePriceAmount,
+        currency: currency,
+        allowNegative: false,
+        helper: l10n.supplierCreditNotePriceHint,
+        textInputAction: TextInputAction.next,
+        error: error,
+      );
+    }
     final key = ValueKey('credit-note-take-$i');
     if (entry.of.byAmount) {
       return AppAmountField(
@@ -214,7 +289,7 @@ class SupplierCreditNoteLines extends StatelessWidget {
     spacing: AppSpacing.md,
     children: [
       Expanded(flex: 3, child: _what(context, format, entry)),
-      Expanded(flex: 2, child: _field(context, format, entry, i)),
+      Expanded(flex: 2, child: _entry(context, format, entry, i)),
       Expanded(child: _comesTo(format, entry, i)),
     ],
   );
@@ -228,7 +303,7 @@ class SupplierCreditNoteLines extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.sm,
-        children: [_what(context, format, entry), _field(context, format, entry, i), _comesTo(format, entry, i)],
+        children: [_what(context, format, entry), _entry(context, format, entry, i), _comesTo(format, entry, i)],
       ),
     ),
   );

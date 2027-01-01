@@ -30,6 +30,7 @@ import '../providers/till_printer_providers.dart';
 import '../providers/till_providers.dart';
 import 'invoice_documents.dart' show developmentMark;
 import 'till_web_print.dart';
+import 'widgets/purchase_labels.dart';
 
 /// The frozen rate as a person reads it in the language (`20 %`, `5,5 %`); a rate that is not a number is shown as written.
 String _rate(AppFormat format, CounterReceiptTax tax) {
@@ -50,7 +51,7 @@ List<String> _counterReceiptLines(AppLocalizations l10n, AppFormat format, Count
     if (corrects != null) l10n.tillReceiptCorrects(corrects.number),
     ?counterReceiptPaymentText(l10n, doc),
     for (final l in doc.lines) ...[
-      l10n.tillReceiptLine(l.returned ? l10n.tillReturnedLabel(l.label) : l.label, l.quantity, l.unit, money.formatMinor(l.grossMinor)),
+      l10n.tillReceiptLine(l.returned ? l10n.tillReturnedLabel(l.label) : l.label, quantityTextInUnit(l10n, format, l.quantity, l.unit), money.formatMinor(l.grossMinor)),
       if (l.ageChecked != null) l10n.tillReceiptAgeChecked('${l.ageChecked}'),
     ],
     for (final t in doc.taxBreakdown) l10n.tillReceiptTaxLine(_rate(format, t), money.formatMinor(t.taxMinor), money.formatMinor(t.netMinor)),

@@ -10,6 +10,7 @@ import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/counterpart.dart';
+import '../widgets/purchase_labels.dart';
 import 'counterpart_change_words.dart';
 
 /// The current terms of [proposal]; nothing in it is typed.
@@ -92,7 +93,7 @@ class _Line extends StatelessWidget {
             Text(line.description),
             Text(
               context.l10n.counterpartLineTimes(
-                format.quantityText('${line.quantity}', unit: line.unit),
+                quantityTextInUnit(context.l10n, format, '${line.quantity}', line.unit),
                 line.priced ? counterpartPriceText(context.l10n, money, line) : context.l10n.counterpartPriceOpen,
               ),
               style: Theme.of(context).textTheme.bodySmall,

@@ -12,6 +12,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/kit/kit_card.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/presentation/widgets/purchase_labels.dart' show quantityTextInUnit;
 import '../domain/goods_to_count.dart';
 import '../providers/goods_to_count_providers.dart';
 
@@ -84,7 +85,7 @@ class _Goods extends StatelessWidget {
     final format = appFormatOf(context);
     final small = Theme.of(context).textTheme.bodySmall;
     final g = goods;
-    final quantity = '${g.quantity} ${g.unit}'.trim();
+    final quantity = quantityTextInUnit(l10n, format, g.quantity, g.unit);
     final place = g.locationName ?? l10n.goodsToCountNoPlace;
     final soldAt = g.soldAt;
     final count = onCount;

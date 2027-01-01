@@ -26,6 +26,7 @@ import '../providers/goods_with_customer_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import 'goods_back_seam.dart';
 import 'standalone/standalone_invoice_screen.dart';
+import 'widgets/purchase_labels.dart';
 
 /// The invoice editor over the draft that invoices kept goods again.
 final _draftPage = PageSpec<Map<String, Object?>>(
@@ -39,8 +40,8 @@ String goodsAmount(BuildContext context, GoodsWithCustomer goods) => amountOfGoo
 
 /// [quantity], exact decimal text, with its [unit] where it has one, as the person writes numbers.
 String amountOfGoods(BuildContext context, String quantity, String unit) {
-  final shown = appFormatOf(context).shownQuantity(ExactQuantity.parse(quantity));
-  return unit.isEmpty ? shown : '$shown $unit';
+  final exact = ExactQuantity.parse(quantity);
+  return quantityWithUnit(context.l10n, exact, unit, shown: appFormatOf(context).shownQuantity(exact));
 }
 
 /// The goods [customerId] keeps of cancelled invoices, one entry for each line.

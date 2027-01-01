@@ -692,6 +692,7 @@ Ist Ihr Ziel erreicht, sagt es eine Karte, zum Beispiel **Ihr erstes Angebot ist
 - Ist das Ziel erreicht, verschwindet seine Überschrift. Die Schritte unter **Später** bleiben, bis Sie sie brauchen.
 - Einen Schritt zu öffnen, erledigt ihn nicht. Das tut erst, was Sie speichern.
 - Unter der Liste ändert **Was Ihr Unternehmen tut** die Funktionen, die Sie nutzen, und **Prüfen und live gehen** zeigt, was bereit ist, was noch offen ist und was öffentlich ist. Darunter sind **Erweiterte Einstellungen** zugeklappt.
+- **Live gehen** unter **Prüfen und live gehen** macht aus einem Testunternehmen nach einer Frage ein echtes. Das können nur Inhaber oder Mitinhaber. In einem Paar bringt es Sie auf die echte Seite; dort wählen Sie, was kopiert wird. Siehe [was nötig ist](Einrichtungsanleitung#was-nötig-ist-und-was-optional).
 - Auf dem Telefon führt eine Leiste am unteren Rand zurück zum Assistenten und weiter zum nächsten Schritt. In einem breiten Fenster bleibt die Liste neben der Seite des Schritts stehen.
 - Wenn Sie das Land wählen, in **Name, Land und Zeitzone** oder für ein weiteres Unternehmen, sagt ein Satz, ob Rechnungen, E-Rechnungen und die Umsatzsteuererklärung dort bereit sind. **Mehr** öffnet die Einzelheiten.
 - Die Online-Einrichtungsanleitung ist Dokumentation, kein eigenes Konfigurationsformular.
@@ -1510,7 +1511,7 @@ Sie möchten einen Ort, der antwortet: Braucht mich heute etwas?
 **Schritte**
 
 1. Öffnen Sie [Was auf Sie wartet](https://fdittgen-png.github.io/deskilo/#/attention) über das Menü. In der Übersicht zeigt **Zu erledigen** die ersten fünf Zeilen und sagt, wie viele Aufgaben das sind („5 von 6 Aufgaben“); „Alle 6 ansehen“ öffnet die ganze Liste.
-2. Lesen Sie die Zusammenfassung oben („3 Sachen warten auf Sie“), dann die Zeilen unter ihren Überschriften: **Geld, das abfließt**, **Eine Person wartet**, **Arbeit, die wartet**, **Ein Monat, der schließt**, **Einrichtung, die nicht tut, was sie sagt** und zuletzt **Für Sie**. Jede Überschrift zeigt, wie viele Zeilen sie hat. Die teuersten Verzögerungen kommen zuerst, und unter einer Überschrift kommt zuerst, was überfällig ist oder am längsten wartet.
+2. Lesen Sie die Zusammenfassung oben („3 Sachen warten auf Sie“), dann die Zeilen unter ihren Überschriften: **Geld, das abfließt**, **Geld, das hereinkommt**, **Eine Person wartet**, **Arbeit, die wartet**, **Ein Monat, der schließt**, **Einrichtung, die nicht tut, was sie sagt** und zuletzt **Für Sie**. Jede Überschrift zeigt, wie viele Zeilen sie hat. Die teuersten Verzögerungen kommen zuerst, und unter einer Überschrift kommt zuerst, was überfällig ist oder am längsten wartet.
 3. Tippen Sie auf eine Zeile, um sie zu erledigen: Sie öffnet den Bildschirm, auf dem die Arbeit getan wird.
 
 **Gut zu wissen**
@@ -2692,7 +2693,7 @@ Sie leiten eine Gemeinschaft und möchten DesKilo selbst hosten.
 
 - Der Test sagt Ihnen, was nicht stimmt: nicht erreichbare Adresse, abgelehnter Schlüssel oder fehlende Tabellen.
 - Mitglieder treten demselben Server bei, indem sie den QR-Code auf diesem Bildschirm scannen.
-- Die Betreiberseite, Umgebungen und Bereitstellung, steht im Kapitel für Fortgeschrittene.
+- Die Betreiberseite, Umgebungen und Ausrollung, steht im Kapitel für Fortgeschrittene.
 
 **Siehe auch:** [Ihr eigener Server](#ihr-eigener-server)
 
@@ -3297,6 +3298,7 @@ Ein Lieferant nimmt einen Teil einer Rechnung zurück, zum Beispiel für abgeleh
 **Gut zu wissen**
 
 - **Sie dürfen sie nicht selbst anwenden?** Dann gibt es nur **Entwurf speichern**, und das Formular sagt, wer sie anwenden kann. Diese Person öffnet den Entwurf in **Einkäufe** und tippt auf **Auf die Rechnung anwenden**. Erfassen braucht **Lieferantenrechnungen erfassen**, Anwenden braucht **Ausgaben genehmigen**.
+- **Hat der Lieferant nur den Preis gesenkt?** Wählen Sie bei dieser Zeile unter **Wofür ist die Gutschrift?** die Antwort **Den Preis** und geben Sie den **Betrag ohne MwSt.** ein: Es geht keine Ware zurück, und die Seite der Gutschrift sagt, ob die Ware am Lager weniger wert ist.
 - **Eine gesperrte Rechnung** wird von selbst frei, sobald das, was sie noch berechnet, zur angenommenen Ware passt.
 - **Eine bezahlte Rechnung** bleibt bezahlt: Der Lieferant schuldet Ihnen, was die Gutschrift zurücknimmt. Kommt das Geld, wählen Sie bei dieser Bewegung die Gutschrift: siehe [Bankbewegungen zuordnen](#bankbewegungen-zuordnen).
 - **Rechnung und Gutschriften nennen einander.** Die Rechnung führt sie unter **Gutschriften zu dieser Rechnung** auf, jede als **Angewendet**, **Noch nicht angewendet** oder **Zurückgezogen**; die Gutschrift nennt die Rechnung, die sie korrigiert. Tippen Sie darauf, um sie zu öffnen. Solange ein Entwurf schon alle abgelehnte Ware zurücknimmt, zeigt die Bestellung stattdessen **Entwurf der Gutschrift öffnen**.
@@ -3686,7 +3688,7 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 9. Zinsen oder anderer Geldeingang, der keine Rechnung bezahlt: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung**. Tippen Sie unter **Zinsen oder anderer Ertrag** auf die Schaltfläche mit dem Betrag, zum Beispiel **4,20 € buchen als Zinsen oder anderer Ertrag**. Ein Ertrag mit Mehrwertsteuer braucht eine Rechnung: **Rechnungen öffnen** führt Sie dorthin.
 10. Eine Bewegung wie eine frühere: Darunter steht *Wie beim letzten Mal*, mit dem Tag und dem, was sie damals war, und eine Schaltfläche, die dasselbe noch einmal tut, zum Beispiel **18,90 € buchen als Bankspesen**. Ein Druck genügt, und ohne ihn wird nichts gebucht. Kosten werden so ohne Umsatzsteuer gebucht. Eine Kategorie, die nicht mehr verwendet wird, wird nur genannt: Wählen Sie eine andere.
 11. Eine Bewegung, die Sie noch nicht erklären können: Tippen Sie darauf, dann auf **Keine Rechnung** und **Beiseitelegen**. Bei **Was es ist** steht schon **Zu klären**. Schreiben Sie in die **Notiz**, was Sie herausfinden müssen, und tippen Sie auf **Beiseitelegen**. Die Bewegung bleibt zu tun und steht mit ihrer Notiz oben in der Liste. Sobald Sie wissen, was sie ist, tippen Sie darauf und entscheiden wie bei jeder anderen.
-12. Eine Steuer, ein Übertrag zwischen eigenen Konten oder eine private Bewegung: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung** und **Beiseitelegen**. Wählen Sie bei **Was es ist** **Steuer**, **Übertrag zwischen eigenen Konten**, **Privat** oder **Sonstiges**, fügen Sie eine **Notiz** hinzu (nötig bei **Sonstiges**) und tippen Sie auf **Beiseitelegen**. Eine Notiz, die Sie einen Schritt vorher geschrieben haben, steht schon da.
+12. Eine Steuer, ein Übertrag zwischen eigenen Konten oder eine private Bewegung: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung** und **Beiseitelegen**. Wählen Sie bei **Was es ist** **Steuer**, **Übertrag zwischen eigenen Konten**, **Privat** oder **Sonstiges**, fügen Sie eine **Notiz** hinzu (nötig bei **Sonstiges**) und tippen Sie auf **Beiseitelegen**. Eine Notiz, die Sie einen Schritt vorher geschrieben haben, steht schon da. Eigenes Geld, das Sie in den Betrieb eingelegt oder ihm entnommen haben, legen Sie nicht beiseite, sondern buchen es: siehe [Eigenes Geld eingelegt oder entnommen](#eigenes-geld-eingelegt-oder-entnommen).
 13. Geldeingang, den ein Kunde bereits gemeldet und Sie angenommen haben: Tippen Sie auf die Bewegung. Unter **Vom Kunden gemeldete Zahlungen** steht die Zahlung desselben Betrags zuerst, mit dem Tag, an dem der Kunde bezahlt haben will, und der Zahl der beglichenen Rechnungen; ist sie die einzige, ist sie schon gewählt. Tippen Sie auf **Bestätigen**.
 14. Geldausgang, der eine erstattete Gutschrift zurückbezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Gutschrift unter **Erstattungen auf Gutschriften** und tippen Sie auf die Schaltfläche, die den Betrag nennt. Eine in mehreren Teilen erstattete Gutschrift steht für jeden Teil einmal in der Liste: Jede Bewegung bezahlt einen Teil zurück, und DesKilo zeigt, was noch zu erstatten ist.
 15. Ein Übertrag zwischen eigenen Konten: Tippen Sie auf die Bewegung, die ein Konto verlassen hat. **Ein Übertrag zwischen eigenen Konten?** schlägt die Bewegungen Ihrer anderen Konten über denselben Betrag innerhalb der Tage des Zuordnungsfensters vor, die Überweisungen der Bank zuerst, die erste gewählt. Tippen Sie auf **Paaren** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
@@ -3768,6 +3770,31 @@ Die Bank Ihres Kartengeräts zahlt die Kartenumsätze einige Tage später aus, o
 - **Haben Sie eine solche Zahlung früher als „Zinsen oder anderer Ertrag“ gebucht?** Dann zählt der Verkauf doppelt. Machen Sie diese Buchung zuerst rückgängig: Tippen Sie auf die Bewegung und dann auf das Symbol zum Rückgängigmachen neben der Buchung. Danach wählen Sie hier die Tage.
 - Hat die Bank einen Tag nach zehn Tagen noch nicht bezahlt, nennt ihn **Geht der Zeitraum auf?**. Die Zahl der Tage, und wie weit zurück Tage angeboten werden, lässt sich in den Einstellungen des Arbeitsbereichs ändern.
 - Dafür brauchen Sie **Rechnungen ausstellen & Zahlungen zuordnen**. Ordnen zwei Personen dieselbe Bewegung gleichzeitig zu, wird sie nur einmal bezahlt.
+
+<!-- anchor: user.money.bank.own -->
+### Eigenes Geld eingelegt oder entnommen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie legen eigenes Geld in den Betrieb ein oder nehmen welches für sich heraus. Das ist kein Ertrag und keine Kosten. Hier gebucht steht es in Ihren Büchern, und das Bankkonto in der Datei für die Buchhaltung endet beim Saldo, den Ihre Bank nennt.
+
+**Schritte**
+
+1. Öffnen Sie [Kontoauszüge](https://fdittgen-png.github.io/deskilo/#/money/bank) und tippen Sie auf die Bewegung.
+2. Tippen Sie auf **Keine Rechnung**. Bei einem Geldeingang tippen Sie auf **Eigenes Geld eingelegt**, bei einem Geldausgang auf **Eigenes Geld entnommen**.
+3. Lesen Sie, auf welches Konto es in den Büchern geht. Ist noch keines gewählt, sagt es die Seite. Tippen Sie auf **Konten vervollständigen**, legen Sie das vorgeschlagene Konto an oder wählen Sie ein anderes neben **Eigenes Geld des Inhabers**, und gehen Sie zurück.
+4. Fügen Sie eine **Notiz** hinzu, wenn Sie möchten, und tippen Sie auf die Schaltfläche mit dem Betrag, zum Beispiel **5.000,00 € buchen als Eigenes Geld eingelegt**.
+
+**Gut zu wissen**
+
+- Das Ergebnis und die Umsatzsteuererklärung ändern sich nicht. Die Zahlen des Betriebs nennen es neben Erträgen und Kosten und zählen es in keinem von beiden.
+- Das vorgeschlagene Konto hängt von Ihrem Land ab und von der **Rechtsform** unter [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity). Es ist ein Vorschlag: Fragen Sie Ihren Steuerberater. Nichts geht auf ein Konto, das niemand gewählt hat. Solange keines gewählt ist, wird eine Datei für die Buchhaltung, die eigenes Geld enthält, nicht erstellt und nennt den Grund.
+- Eine Bewegung, die Sie früher als **Privat** beiseitegelegt haben, bleibt, wie sie ist, und steht nicht in den Büchern. Soll sie hinein, tippen Sie darauf und buchen Sie sie als eigenes Geld. Keine andere Bewegung ändert sich.
+- Zum Zurücknehmen tippen Sie auf die Bewegung, dann auf das Symbol zum Rückgängigmachen neben der Buchung, und sagen, warum. In einem abgeschlossenen Zeitraum der Bücher wird nichts gebucht und nichts zurückgenommen. Ein Geldeingang erfordert **Rechnungen ausstellen & Zahlungen zuordnen**, ein Geldausgang **Zahlungen an Mitglieder erfassen**.
+
+> **Achtung** Geld, das von einem Bankkonto des Betriebs auf ein anderes geht, ist kein eigenes Geld. Tippen Sie auf die ausgehende Bewegung und paaren Sie die beiden: siehe [Bankbewegungen zuordnen](#bankbewegungen-zuordnen).
+
+**Siehe auch:** [Die Buchhaltung](#die-buchhaltung) · [Bankbewegungen zuordnen](#bankbewegungen-zuordnen)
 
 <!-- anchor: user.money.use.catalogue -->
 ### Katalog der Mitgliedschaften und Karten
@@ -11339,7 +11366,7 @@ Sie möchten einen Ort zum Ausprobieren, ohne die echten Buchungen und Rechnunge
 
 - Die Testseite heißt **Test — zum Ausprobieren**. Die echte Seite heißt **Echt — die Rechnungen sind geschuldet**.
 - Jedes auf der Testseite gedruckte Dokument trägt ein Wasserzeichen, damit es nicht mit einem echten verwechselt wird.
-- **Zwilling anlegen** erscheint nur, wenn die Funktion **Umgebungspaare** eingeschaltet ist, und nur für den Inhaber. Das Ausspielen zwischen den Seiten liegt bei den Inhabern der Deploy-Berechtigungen.
+- **Zwilling anlegen** erscheint nur, wenn die Funktion **Umgebungspaare** eingeschaltet ist, und nur für Inhaber oder Mitinhaber. Das Ausspielen zwischen den Seiten liegt bei den Inhabern der Deploy-Berechtigungen.
 - Mitglieder, Buchungen, Rechnungen und Zahlungen werden nie zwischen den Seiten kopiert.
 
 **Siehe auch:** [Eine Seite betreten](#die-echte-oder-die-testseite-betreten) · [Ein Testspace](#wofür-ein-testspace-da-ist)
@@ -11380,7 +11407,7 @@ Sie wollen Preise, Regeln oder den Plan ändern und zuerst die Wirkung sehen. Tu
 
 **Gut zu wissen**
 
-- Der Schalter **Art des Space** in den [Einstellungen](https://fdittgen-png.github.io/deskilo/#/settings) (unter **Governance**) sagt, welche Art ein Space ist. Nur Inhaber sehen ihn.
+- Der Schalter **Art des Space** in den [Einstellungen](https://fdittgen-png.github.io/deskilo/#/settings) (unter **Governance**) sagt, welche Art ein Space ist. Nur Inhaber und Mitinhaber sehen ihn.
 - Wenn Sie einen Space für echt erklären, fragt die App **Diesen Space für echt erklären?** — das Banner verschwindet und Dokumente verlieren ihr Wasserzeichen. Bereits ausgestellte Rechnungen behalten das Wasserzeichen, das sie hatten.
 - Erklären Sie einen Space nur dann für echt, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind.
 - **Als zweite Person entscheiden (Testseite)**: Auf einer Testseite, die nie echt war, trifft ihr Inhaber die Entscheidungen, die sonst auf eine zweite Person warten: eine Anfrage, eine Lieferantenrechnung, eine Zahlung, eine Forderung, eine Gutschrift. Die Seite nennt, wer auf der echten Seite entscheiden würde, und der Verlauf hält fest, dass allein auf der Testseite entschieden wurde. Ein Space, der einmal echt war, fragt weiter seine zweite Person, auch nachdem er auf Test umgestellt wurde.
@@ -11634,7 +11661,7 @@ Sie entscheiden, welche Dienste ein Workspace Assistenten anbietet.
 1. Öffnen Sie den [Assistentenzugriff](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Schalten Sie **Assistentendienste anbieten** ein.
 3. Wählen Sie unter **Daten, auf die ein Assistent zugreifen darf** **Nur eigene Daten** oder **Ganzer Arbeitsbereich**.
-4. Haken Sie die Vorgänge an, in Gruppen: **Eigene Buchungen und Konto**, **Finanzanfragen**, **Mitgliedschaftsanfragen**, **Freigaben**, **Kurse, Termine und Kunden**.
+4. Haken Sie die Vorgänge an, in Gruppen: **Eigene Buchungen und Konto**, **Finanzen**, **Mitgliedschaftsanfragen**, **Freigaben**, **Einrichtung des Raums**, **Kurse, Termine und Kunden**.
 5. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**

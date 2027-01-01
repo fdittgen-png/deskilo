@@ -82,7 +82,7 @@ void main() {
       await _tap(tester, 'dsfinvk-export');
       expect(saved, hasLength(1));
       expect(port.recorded, 1);
-      expect(_said(tester), startsWith(_en.dsfinvkExported('2.4', '18', '').split(',').first));
+      expect(_said(tester), startsWith(_en.dsfinvkExported('2.4', 18, '').split(',').first));
       expect(_said(tester), isNot(contains(_en.dsfinvkRepeated)));
       await _tap(tester, 'dsfinvk-export');
       expect(saved.last, saved.first, reason: 'the same period, the same bytes');

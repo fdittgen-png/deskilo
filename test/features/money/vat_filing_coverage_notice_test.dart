@@ -54,6 +54,14 @@ void main() {
     }
   });
 
+  testWidgets('the page says that the app prepares the return and the business files it', (tester) async {
+    await _pump(tester, 'FR');
+    expect(
+      tester.widget<InlineBanner>(find.byKey(const ValueKey('vat-decl-period-note'))).text,
+      startsWith('DesKilo prepares the return; the business files it itself.'),
+    );
+  });
+
   testWidgets('an Irish space reads that it fills in its return itself, and where', (tester) async {
     await _pump(tester, 'IE');
     expect(_text(tester), allOf(contains('the form of Ireland'), contains("the tax office's own site")));

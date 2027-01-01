@@ -6,6 +6,8 @@
 // mistaken for "nothing happened".
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'optional_code_read.dart';
+
 /// What a step's document is.
 enum TraceDocumentKind { delivery, counterReceipt, invoice, event, other }
 
@@ -172,8 +174,8 @@ class TraceChain {
     final piece = r.objectOrNull('piece');
     return TraceChain(
       subject: r.string('subject'),
-      lotCode: r.objectOrNull('lot')?.stringOrNull('code'),
-      pieceTag: piece?.stringOrNull('tag'),
+      lotCode: r.objectOrNull('lot')?.codeOrNull('code'),
+      pieceTag: piece?.codeOrNull('tag'),
       piecePlace: piece?.objectOrNull('place')?.stringOrNull('code'),
       steps: [for (final s in r.list('steps')) TraceStep.fromJson(s)],
       truncated: r.boolOr('truncated', fallback: false),

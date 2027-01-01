@@ -19,6 +19,7 @@ import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/core/trace/guarded.dart';
 import 'package:deskilo/core/trace/refusal_text.dart';
+import 'package:deskilo/core/trace/sample_data_refusals.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -238,6 +239,7 @@ void main() {
         ...permissionRefusalSubstrings,
         ...sessionRefusalSubstrings,
         ...privacySelfServiceOffSubstrings,
+        sampleDataStaysTest,
       ])
         if (!postgresOwn.contains(s) && !sql.contains(s)) s,
     ];

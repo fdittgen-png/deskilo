@@ -18,7 +18,7 @@
   },
   "templateExportTooMany": "At most {max} templates per workbook. Narrow the search first.",
   "@templateExportTooMany": {
-    "description": "#1661 template_workbook",
+    "description": "#1661 template_workbook; a limit above one [not a count: max]",
     "placeholders": {
       "max": {
         "type": "String"

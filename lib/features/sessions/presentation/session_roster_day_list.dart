@@ -30,6 +30,7 @@ class RosterDayList extends ConsumerWidget {
     required this.mine,
     this.selected,
     this.onOpen,
+    required this.onShowAll,
   });
 
   final String workspaceId;
@@ -42,6 +43,9 @@ class RosterDayList extends ConsumerWidget {
   final String? selected;
   final ValueChanged<String>? onOpen;
 
+  /// Shows everybody's classes of the day, from a day on which the reader gives none.
+  final VoidCallback onShowAll;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final key = (workspaceId: workspaceId, day: day, mine: mine);
@@ -51,10 +55,7 @@ class RosterDayList extends ConsumerWidget {
       value: ref.watch(rosterDayProvider(key)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
       onRetry: () => ref.invalidate(rosterDayProvider(key)),
       data: (sessions) => sessions.isEmpty
-          ? Text(
-              context.l10n.sessionRosterNone,
-              key: const ValueKey('roster-none'),
-            )
+          ? _NoneThatDay(workspaceId: workspaceId, day: day, mine: mine, onShowAll: onShowAll)
           : Column(
               children: [
                 for (final s in sessions)
@@ -70,6 +71,40 @@ class RosterDayList extends ConsumerWidget {
                   ),
               ],
             ),
+    );
+  }
+}
+
+/// A day without a session in the list: nobody gives a class, or only the reader gives none, and then how many others
+/// there are, with the way to them. While the others are not known the sentence says no more than what is, and a read of
+/// them that failed is said, with "Try again".
+class _NoneThatDay extends ConsumerWidget {
+  const _NoneThatDay({required this.workspaceId, required this.day, required this.mine, required this.onShowAll});
+
+  final String workspaceId;
+  final DateTime day;
+  final bool mine;
+  final VoidCallback onShowAll;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final all = rosterDayProvider((workspaceId: workspaceId, day: day, mine: false));
+    final read = mine ? ref.watch(all) : null;
+    final others = mine ? read?.value?.length : 0;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(others == 0 ? l10n.sessionRosterNone : l10n.sessionRosterNoneMine, key: const ValueKey('roster-none')),
+        if (others != null && others > 0)
+          TextButton(
+            key: const ValueKey('roster-show-others'),
+            onPressed: onShowAll,
+            child: Text(l10n.sessionRosterShowOthers(others)),
+          ),
+        if (read case AsyncValue(hasError: true, isLoading: false, :final error?))
+          ReadFailureBanner(error: error, onRetry: () => ref.invalidate(all)),
+      ],
     );
   }
 }

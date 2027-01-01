@@ -37,9 +37,12 @@ import 'bill_words.dart';
 import 'document_policies.dart';
 
 /// Now, on the clock of the open business: a paper is dated with the business's day, whatever the device's is. Read when
-/// the paper is made and never kept, so neither another business's zone nor the date a test business was set to stays.
-DateTime paperNowOf(WidgetRef ref) =>
-    onBusinessClock(ref.read(clockProvider).now(), ref.read(currentWorkspaceProvider).value?.timezone);
+/// the paper is made and never kept, so neither another business's zone nor the date a test business was set to stays. A
+/// business that could not be read again keeps its zone; the one left while another opens does not lend its own.
+DateTime paperNowOf(WidgetRef ref) => onBusinessClock(
+      ref.read(clockProvider).now(),
+      ref.read(currentWorkspaceProvider).shownRead(keep: true).value?.timezone,
+    );
 
 /// The agreement's facts of [memberId] as they stand now, for a preview; throws while one of its reads has not answered.
 AgreementFacts agreementFactsOf(WidgetRef ref, String memberId) =>

@@ -1058,6 +1058,12 @@ abstract class AppLocalizations {
   /// **'Fingerprint'**
   String get accountingExportsFingerprint;
 
+  /// The format of a file in the log of exports that this app no longer offers
+  ///
+  /// In en, this message translates to:
+  /// **'Another format'**
+  String get accountingExportsFormatOther;
+
   /// #3616 export history column: the rows in the file
   ///
   /// In en, this message translates to:
@@ -1069,6 +1075,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exports'**
   String get accountingExportsTitle;
+
+  /// Above the log of the files for the accountant: the files of the past that state an invoice wrongly. files is a list of periods with the format and the day of each file.
+  ///
+  /// In en, this message translates to:
+  /// **'Files made before {day} count a deposit or a cancelled rental that an invoice takes off as a payment, and a month with payments only as a sale taken back. Export these again and tell your accountant: {files}'**
+  String accountingExportsWrong(String day, String files);
 
   /// #3470 business journals
   ///
@@ -1639,6 +1651,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other entry'**
   String get acctKindOther;
+
+  /// Accounting and the bank page: money the owner put into the business, as the kind of its posting and as what a movement of the bank is booked as.
+  ///
+  /// In en, this message translates to:
+  /// **'Own money put in'**
+  String get acctKindOwnMoneyIn;
+
+  /// Accounting and the bank page: money the owner took out of the business, as the kind of its posting and as what a movement of the bank is booked as.
+  ///
+  /// In en, this message translates to:
+  /// **'Own money taken out'**
+  String get acctKindOwnMoneyOut;
 
   /// #2370 Transfers list: the kind of document event a line carried.
   ///
@@ -3161,7 +3185,7 @@ abstract class AppLocalizations {
   /// **'Assign to invoices'**
   String get assignPaymentAction;
 
-  /// #3671: assign a payment to invoices (assignPaymentActionFor)
+  /// #3671: assign a payment to invoices (assignPaymentActionFor); an amount of money [not a count: amount]
   ///
   /// In en, this message translates to:
   /// **'Assign {amount} to invoices'**
@@ -3725,6 +3749,191 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Approve or reject 1 stock count} other{Approve or reject {count} stock counts}}'**
   String attentionApproveStockCounts(int count);
 
+  /// What needs you: the question a waiting decision asks. Somebody asks to be away.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve the absence of {who}?'**
+  String attentionAskAbsence(String who);
+
+  /// What needs you: the question a waiting decision asks. A bill above the rent the contract expects; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept a bill {amount} above the agreed rent?'**
+  String attentionAskCommitmentVariance(String amount);
+
+  /// What needs you: the question a waiting decision asks. An expense somebody paid for the business; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the expense of {amount} from {who}?'**
+  String attentionAskExpense(String who, String amount);
+
+  /// What needs you: the question a waiting decision asks. An expense the members share; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Share an expense of {amount} among the members?'**
+  String attentionAskExpenseRepartition(String amount);
+
+  /// What needs you: the question a waiting decision asks. An expense that comes back every month or so; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the recurring expense of {amount} from {who}?'**
+  String attentionAskExpenseSchedule(String who, String amount);
+
+  /// What needs you: the question a waiting decision asks. An invoice to send out.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue the invoice to {who}?'**
+  String attentionAskInvoiceIssue(String who);
+
+  /// What needs you: the question a waiting decision asks. A payment that was matched to an invoice; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign the payment of {amount} to the invoice to {who}?'**
+  String attentionAskInvoicePayment(String who, String amount);
+
+  /// What needs you: the question a waiting decision asks. An invoice to cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the invoice to {who}?'**
+  String attentionAskInvoiceVoid(String who);
+
+  /// What needs you: the question a waiting decision asks. The rest of an invoice paid in part, to be given up; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Give up the {amount} {who} still owes on an invoice?'**
+  String attentionAskInvoiceWriteoff(String who, String amount);
+
+  /// What needs you: the question a waiting decision asks. Somebody checked in to a class after its attendance was closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Was {who} at the class?'**
+  String attentionAskLateCheckIn(String who);
+
+  /// What needs you: the question a waiting decision asks. The notice of a lease, or another rent; premises is the name of the place.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the lease of {premises} as asked?'**
+  String attentionAskLease(String premises);
+
+  /// What needs you: the question a waiting decision asks. The rights of the roles.
+  ///
+  /// In en, this message translates to:
+  /// **'Change what the roles may do?'**
+  String get attentionAskMatrix;
+
+  /// What needs you: the question a waiting decision asks. Somebody who asks to join the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Let {who} join?'**
+  String attentionAskMemberJoin(String who);
+
+  /// What needs you: the question a waiting decision asks. A membership to pause, end or take up again.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the membership of {who}?'**
+  String attentionAskMemberStatus(String who);
+
+  /// What needs you: the question a waiting decision asks. A payment somebody recorded; mine is yes when the reader is who is said to have paid; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{mine, select, yes{Have you paid {amount}?} other{Has {who} paid {amount}?}}'**
+  String attentionAskPayment(String mine, String who, String amount);
+
+  /// What needs you: the question a waiting decision asks. Other payment conditions for a member.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the payment conditions for {who}?'**
+  String attentionAskPaymentTerms(String who);
+
+  /// What needs you: the question a waiting decision asks. Prices of their own for a member.
+  ///
+  /// In en, this message translates to:
+  /// **'Give {who} the prices proposed?'**
+  String attentionAskPriceNegotiation(String who);
+
+  /// What needs you: the question a waiting decision asks. Time somebody recorded on a project.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the time {who} recorded on a project?'**
+  String attentionAskProjectTime(String who);
+
+  /// What needs you: the question a waiting decision asks. Half-days beyond the subscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Give {who} the extra half-days asked for?'**
+  String attentionAskQuota(String who);
+
+  /// What needs you: the question a waiting decision asks. Money to pay back to a customer; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount} back to {who}?'**
+  String attentionAskRefund(String who, String amount);
+
+  /// What needs you: the question a waiting decision asks. A booking made for somebody by another person; mine is yes when it was made for the reader.
+  ///
+  /// In en, this message translates to:
+  /// **'{mine, select, yes{Accept the booking made for you?} other{Accept the booking made for {who}?}}'**
+  String attentionAskReservation(String mine, String who);
+
+  /// What needs you: the question a waiting decision asks. A booking that has begun or is over, to be cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the past booking of {who}?'**
+  String attentionAskReservationDelete(String who);
+
+  /// What needs you: the question a waiting decision asks. Another role for a member.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the role of {who}?'**
+  String attentionAskRoleChange(String who);
+
+  /// What needs you: the question a waiting decision asks. Somebody who gives sessions asks for a room.
+  ///
+  /// In en, this message translates to:
+  /// **'Give {who} the room asked for?'**
+  String attentionAskRoom(String who);
+
+  /// What needs you: the question a waiting decision asks. A service somebody used, to be put on their bill; mine is yes when it goes on the reader's own; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{mine, select, yes{Do you accept {amount} for {service}?} other{Charge {who} {amount} for {service}?}}'**
+  String attentionAskServiceCharge(
+    String mine,
+    String who,
+    String amount,
+    String service,
+  );
+
+  /// What needs you: the question a waiting decision asks. The booking of a whole office, desk or floor.
+  ///
+  /// In en, this message translates to:
+  /// **'Let {who} book a whole space?'**
+  String attentionAskSpaceReservation(String who);
+
+  /// What needs you: the question a waiting decision asks. Another subscription for a member.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the subscription of {who}?'**
+  String attentionAskSubscription(String who);
+
+  /// What needs you: the question a waiting decision asks. Somebody who gives a session asks not to give it.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a substitute for {who}?'**
+  String attentionAskSubstitute(String who);
+
+  /// What needs you: the question a waiting decision asks. Somebody who left earlier than the record says and asks to be billed less time.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill {who} the shorter time asked for?'**
+  String attentionAskUsageCorrection(String who);
+
+  /// What needs you: the question a waiting decision asks. The record of the time somebody used a place; mine is yes when it is the reader's own.
+  ///
+  /// In en, this message translates to:
+  /// **'{mine, select, yes{Remove the usage record about you?} other{Remove the usage record of {who}?}}'**
+  String attentionAskUsageRecordDelete(String mine, String who);
+
   /// What needs you: the line for bookings this device sent whose answer it never read; the tap opens the booking hub, which asks the server
   ///
   /// In en, this message translates to:
@@ -3826,6 +4035,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Money that leaves'**
   String get attentionKindMoney;
+
+  /// What needs you: heading of the payments to confirm, reminders to share, bank movements to match and other money customers owe or have paid
+  ///
+  /// In en, this message translates to:
+  /// **'Money that comes in'**
+  String get attentionKindMoneyIn;
 
   /// What needs you: the heading of the lines about a month that closes (members to invoice)
   ///
@@ -6855,6 +7070,30 @@ abstract class AppLocalizations {
   /// **'Undo a payment'**
   String get bankOutUndoPayment;
 
+  /// Bank page: the account of the books the owner's own money goes to, number and name.
+  ///
+  /// In en, this message translates to:
+  /// **'In the books it goes to the account {account}.'**
+  String bankOwnMoneyAccount(String account);
+
+  /// Bank page, on the page that books a movement as the owner's own money: what that means for the figures.
+  ///
+  /// In en, this message translates to:
+  /// **'Money the owner or a partner puts into the business or takes out of it is no income and no cost. It counts in no result and in no VAT return.'**
+  String get bankOwnMoneyBody;
+
+  /// Bank page: nobody chose the account of the owner's own money yet; nothing is posted to a guessed one.
+  ///
+  /// In en, this message translates to:
+  /// **'No account is chosen for it in the books yet. You can book it now; a file for the accountant that holds it waits until somebody chooses one.'**
+  String get bankOwnMoneyNoAccount;
+
+  /// Bank page: a movement set aside as Private earlier may be booked as own money, that one alone.
+  ///
+  /// In en, this message translates to:
+  /// **'This movement was set aside as private: the books do not hold it. Booked here, they do. No other movement changes.'**
+  String get bankOwnMoneyWasPrivate;
+
   /// #5136 Tooltip of the button that closes the movements of a statement and returns to the list of statements.
   ///
   /// In en, this message translates to:
@@ -8244,7 +8483,7 @@ abstract class AppLocalizations {
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
-  /// **'What entered the account: every line of the imported statements booked in the period, duplicates left out.'**
+  /// **'What entered the account: every line of the imported statements booked in the period, duplicates and the owner\'s own money left out.'**
   String get biBankInflowsDefinition;
 
   /// #5206 bank figures on the analytics page
@@ -8262,7 +8501,7 @@ abstract class AppLocalizations {
   /// #5206 bank figures on the analytics page
   ///
   /// In en, this message translates to:
-  /// **'What left the account: every line of the imported statements booked in the period, duplicates left out.'**
+  /// **'What left the account: every line of the imported statements booked in the period, duplicates and the owner\'s own money left out.'**
   String get biBankOutflowsDefinition;
 
   /// #5206 bank figures on the analytics page
@@ -8270,6 +8509,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Out of the bank'**
   String get biBankOutflowsTitle;
+
+  /// Analytics, under what entered or left an account: the owner's own money put in or taken out, which the figure leaves out; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of the owner\'s own money, not counted here.'**
+  String biBankOwnMoneyApart(String amount);
 
   /// What went between own accounts, left out of the figure; the amount arrives formatted
   ///
@@ -8825,10 +9070,10 @@ abstract class AppLocalizations {
   /// #3294 customer analytics
   ///
   /// In en, this message translates to:
-  /// **'The {top} largest of {debtors} debtors owe {topOpen} of the {open} owed today, whenever they were invoiced.'**
+  /// **'{top, plural, one{The largest} other{The {top} largest}} of {debtors, plural, one{{debtors} debtor} other{{debtors} debtors}} {top, plural, one{owes} other{owe}} {topOpen} of the {open} owed today, whenever they were invoiced.'**
   String biCustomerConcentrationOpen(
-    String top,
-    String debtors,
+    int top,
+    int debtors,
     String topOpen,
     String open,
   );
@@ -8877,8 +9122,8 @@ abstract class AppLocalizations {
   /// #3294 customer analytics
   ///
   /// In en, this message translates to:
-  /// **'{reminders} reminders on {reminded} of {due} invoices falling due'**
-  String biCustomerDunningBasis(String reminders, String reminded, String due);
+  /// **'{reminders, plural, one{{reminders} reminder} other{{reminders} reminders}} on {reminded} of {due, plural, one{{due} invoice} other{{due} invoices}} falling due'**
+  String biCustomerDunningBasis(int reminders, String reminded, int due);
 
   /// #3294 customer analytics
   ///
@@ -8925,14 +9170,14 @@ abstract class AppLocalizations {
   /// #3294 customer analytics
   ///
   /// In en, this message translates to:
-  /// **'{paid} of {reminded} reminded invoices were paid after their first reminder: a sequence in time, not proof that the reminder caused the payment.'**
-  String biCustomerPaidAfterReminder(String paid, String reminded);
+  /// **'{paid} of {reminded, plural, one{{reminded} reminded invoice} other{{reminded} reminded invoices}} paid after the first reminder: a sequence in time, not proof that the reminder caused the payment.'**
+  String biCustomerPaidAfterReminder(String paid, int reminded);
 
   /// #3294 customer analytics
   ///
   /// In en, this message translates to:
-  /// **'{onTime} of {settled} settled invoices paid by their due date'**
-  String biCustomerPaymentBasis(String onTime, String settled);
+  /// **'{onTime} of {settled, plural, one{{settled} settled invoice} other{{settled} settled invoices}} paid by the due date'**
+  String biCustomerPaymentBasis(String onTime, int settled);
 
   /// #3294 customer analytics
   ///
@@ -10278,6 +10523,12 @@ abstract class AppLocalizations {
   /// **'The server now defines this figure differently from what this version of the app knows: update the app to see it.'**
   String get biIncompatible;
 
+  /// Business analytics: stands beside the figure of a period that is over but was not recorded as a whole, where "running" stands beside one that is not over
+  ///
+  /// In en, this message translates to:
+  /// **'incomplete'**
+  String get biIncompleteLabel;
+
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
@@ -10299,8 +10550,8 @@ abstract class AppLocalizations {
   /// #3294 step 4 items on purchase lines
   ///
   /// In en, this message translates to:
-  /// **'{lines} purchase lines of {items} items'**
-  String biItemPricesBasis(String lines, String items);
+  /// **'{lines, plural, one{{lines} purchase line} other{{lines} purchase lines}} of {items, plural, one{{items} item} other{{items} items}}'**
+  String biItemPricesBasis(int lines, int items);
 
   /// #3294 step 4 items on purchase lines
   ///
@@ -11121,8 +11372,8 @@ abstract class AppLocalizations {
   /// #3294 step 3 sales analytics
   ///
   /// In en, this message translates to:
-  /// **'{gross} with VAT, {lines} lines on {invoices} invoices'**
-  String biSalesKindBasis(String gross, String lines, String invoices);
+  /// **'{gross} with VAT, {lines, plural, one{{lines} line} other{{lines} lines}} on {invoices, plural, one{{invoices} invoice} other{{invoices} invoices}}'**
+  String biSalesKindBasis(String gross, int lines, int invoices);
 
   /// #3294 step 3 sales analytics
   ///
@@ -11285,17 +11536,17 @@ abstract class AppLocalizations {
   /// **'Free during opening hours'**
   String get biSeatFree;
 
-  /// Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).
+  /// Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text
   ///
   /// In en, this message translates to:
-  /// **'{hours} blocked seat-hours'**
-  String biSeatHoursBlocked(String hours);
+  /// **'{count, plural, one{{hours} blocked seat-hour} other{{hours} blocked seat-hours}}'**
+  String biSeatHoursBlocked(num count, String hours);
 
-  /// Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).
+  /// Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text
   ///
   /// In en, this message translates to:
-  /// **'{hours} unreserved seat-hours'**
-  String biSeatHoursFree(String hours);
+  /// **'{count, plural, one{{hours} unreserved seat-hour} other{{hours} unreserved seat-hours}}'**
+  String biSeatHoursFree(num count, String hours);
 
   /// Business analytics dashboard: biSeatReserved
   ///
@@ -11324,8 +11575,8 @@ abstract class AppLocalizations {
   /// The two sides of attendance
   ///
   /// In en, this message translates to:
-  /// **'{came} of {marked} people came'**
-  String biSessionsCame(String came, String marked);
+  /// **'{came} of {marked, plural, one{{marked} person} other{{marked} people}} came'**
+  String biSessionsCame(String came, num marked);
 
   /// Under the figures cut by teacher
   ///
@@ -11408,8 +11659,8 @@ abstract class AppLocalizations {
   /// The two sides of the fill rate
   ///
   /// In en, this message translates to:
-  /// **'{taken} of {offered} places taken'**
-  String biSessionsPlacesTaken(String taken, String offered);
+  /// **'{taken} of {offered, plural, one{{offered} place} other{{offered} places}} taken'**
+  String biSessionsPlacesTaken(String taken, num offered);
 
   /// Under the figures cut by teacher
   ///
@@ -11564,8 +11815,8 @@ abstract class AppLocalizations {
   /// #3294 step 5 vendor delivery analytics
   ///
   /// In en, this message translates to:
-  /// **'{onTime} of {completed} received orders arrived by the expected date'**
-  String biVendorDeliveryBasis(String onTime, String completed);
+  /// **'{onTime} of {completed, plural, one{{completed} received order} other{{completed} received orders}} arrived by the expected date'**
+  String biVendorDeliveryBasis(String onTime, int completed);
 
   /// #3294 step 5 vendor delivery analytics
   ///
@@ -11600,12 +11851,12 @@ abstract class AppLocalizations {
   /// #3294 step 5 vendor delivery analytics
   ///
   /// In en, this message translates to:
-  /// **'{name}: {onTime} on time, {late} late, of {orders} orders'**
+  /// **'{name}: {onTime} on time, {late} late, of {orders, plural, one{{orders} order} other{{orders} orders}}'**
   String biVendorDeliveryLine(
     String name,
     String onTime,
     String late,
-    String orders,
+    int orders,
   );
 
   /// #3294 step 5 vendor delivery analytics
@@ -11650,11 +11901,11 @@ abstract class AppLocalizations {
   /// **'Received, no expected date'**
   String get biVendorDeliveryUnknownExpected;
 
-  /// #3294 step 2 vendor analytics
+  /// #3294 step 2 vendor analytics; days is the median for the plural, median its text or a dash
   ///
   /// In en, this message translates to:
-  /// **'{documents} bills; median {median} days, 90th percentile {p90}'**
-  String biVendorLagBasis(String documents, String median, String p90);
+  /// **'{documents, plural, one{{documents} bill} other{{documents} bills}}; median {days, plural, one{{median} day} other{{median} days}}, 90th percentile {p90}'**
+  String biVendorLagBasis(int documents, int days, String median, String p90);
 
   /// #3294 step 2 vendor analytics
   ///
@@ -11689,8 +11940,8 @@ abstract class AppLocalizations {
   /// #3294 step 2 vendor analytics
   ///
   /// In en, this message translates to:
-  /// **'{onTime} of {settled} settled bills paid by their due date'**
-  String biVendorPunctualityBasis(String onTime, String settled);
+  /// **'{onTime} of {settled, plural, one{{settled} settled bill} other{{settled} settled bills}} paid by the due date'**
+  String biVendorPunctualityBasis(String onTime, int settled);
 
   /// #3294 step 2 vendor analytics
   ///
@@ -11718,11 +11969,11 @@ abstract class AppLocalizations {
   /// #3294 step 2 vendor analytics
   ///
   /// In en, this message translates to:
-  /// **'{documents} documents from {suppliers} suppliers; the {top} largest: {topCost}'**
+  /// **'{documents, plural, one{{documents} document} other{{documents} documents}} from {suppliers, plural, one{{suppliers} supplier} other{{suppliers} suppliers}}; {top, plural, one{the largest} other{the {top} largest}}: {topCost}'**
   String biVendorSpendBasis(
-    String documents,
-    String suppliers,
-    String top,
+    int documents,
+    int suppliers,
+    int top,
     String topCost,
   );
 
@@ -14803,6 +15054,18 @@ abstract class AppLocalizations {
   /// **'other ways of paying'**
   String get bookQualifierOther;
 
+  /// Accounting: after the role of the owner's own money, as in "Own money of the owner · put in".
+  ///
+  /// In en, this message translates to:
+  /// **'put in'**
+  String get bookQualifierOwnMoneyIn;
+
+  /// Accounting: after the role of the owner's own money, as in "Own money of the owner · taken out".
+  ///
+  /// In en, this message translates to:
+  /// **'taken out'**
+  String get bookQualifierOwnMoneyOut;
+
   /// Accounting: after the role of money in transit: cash in the drawer of a sale made offline and refused afterwards.
   ///
   /// In en, this message translates to:
@@ -14988,6 +15251,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other income'**
   String get bookRoleOtherIncome;
+
+  /// Accounting: the role of the account of what the owner puts into the business or takes out of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Own money of the owner'**
+  String get bookRoleOwnMoney;
 
   /// #2573 posting role of a purchase line that is not an operating cost
   ///
@@ -17717,35 +17986,40 @@ abstract class AppLocalizations {
   /// **'This period lies before the workspace’s history began on {date}; there is nothing recorded to count.'**
   String capacityKpiNotRecorded(String date);
 
-  /// #1918 capacity KPI
+  /// #1918 capacity KPI; count is the number for the plural, hours its text
   ///
   /// In en, this message translates to:
-  /// **'Reserved outside the offered hours: {hours} seat-hours, not in the ratio'**
-  String capacityKpiOutside(String hours);
+  /// **'Reserved outside the offered hours: {count, plural, one{{hours} seat-hour} other{{hours} seat-hours}}, not in the ratio'**
+  String capacityKpiOutside(num count, String hours);
 
-  /// #1918 capacity KPI
+  /// #1918 capacity KPI; count is the number for the plural, hours its text
   ///
   /// In en, this message translates to:
-  /// **'Claimed twice at the same time: {hours} seat-hours, counted once'**
-  String capacityKpiOverlap(String hours);
+  /// **'Claimed twice at the same time: {count, plural, one{{hours} seat-hour} other{{hours} seat-hours}}, counted once'**
+  String capacityKpiOverlap(num count, String hours);
 
-  /// #1918 capacity KPI
+  /// #1918 capacity KPI; count is the number for the plural, hours its text
   ///
   /// In en, this message translates to:
-  /// **'Physical capacity: {hours} seat-hours'**
-  String capacityKpiPhysical(String hours);
+  /// **'Physical capacity: {count, plural, one{{hours} seat-hour} other{{hours} seat-hours}}'**
+  String capacityKpiPhysical(num count, String hours);
 
-  /// #1918 capacity KPI
+  /// #1918 capacity KPI; count is the offered hours for the plural, the texts arrive formatted
   ///
   /// In en, this message translates to:
-  /// **'{reserved} of {offered} seat-hours reserved'**
-  String capacityKpiRatio(String reserved, String offered);
+  /// **'{reserved} of {count, plural, one{{offered} seat-hour} other{{offered} seat-hours}} reserved'**
+  String capacityKpiRatio(String reserved, num count, String offered);
 
-  /// #1918 capacity KPI
+  /// #1918 capacity KPI; count is the offered hours for the plural, the texts arrive formatted
   ///
   /// In en, this message translates to:
-  /// **'Rooms without seats: {count}, {reserved} of {offered} room-hours reserved'**
-  String capacityKpiRooms(String count, String reserved, String offered);
+  /// **'Rooms without seats: {rooms}, {reserved} of {count, plural, one{{offered} room-hour} other{{offered} room-hours}} reserved'**
+  String capacityKpiRooms(
+    String rooms,
+    String reserved,
+    num count,
+    String offered,
+  );
 
   /// #1920 capacity KPI history
   ///
@@ -19385,6 +19659,12 @@ abstract class AppLocalizations {
   /// **'{function} is switched off in {business}. Ask the owner.'**
   String closedPageFunctionOffInAskOwner(String function, String business);
 
+  /// The notice after somebody asked in a wide window for a page that only a narrower one has, because the menu beside the page lists the same places; page is its name.
+  ///
+  /// In en, this message translates to:
+  /// **'In a wide window {page} has no page of its own: the menu lists what it holds.'**
+  String closedPageInMenu(String page);
+
   /// #4866 the notice on a person's start page after they asked for a page their role does not open
   ///
   /// In en, this message translates to:
@@ -19729,8 +20009,8 @@ abstract class AppLocalizations {
   /// #1660 template_compare
   ///
   /// In en, this message translates to:
-  /// **'{shown} of {total} settings'**
-  String compareCount(String shown, String total);
+  /// **'{shown} of {total, plural, one{{total} setting} other{{total} settings}}'**
+  String compareCount(String shown, int total);
 
   /// #1660 template_compare
   ///
@@ -24415,7 +24695,7 @@ abstract class AppLocalizations {
   /// **'Saved for the profile, so the next export needs no number typed again.'**
   String get datevKeepProfileHint;
 
-  /// DATEV export (#2375): an account does not have the declared length
+  /// DATEV export (#2375): an account does not have the declared length; the declared length of an account, four or more [not a count: length]
   ///
   /// In en, this message translates to:
   /// **'account {account} does not have {length} digits'**
@@ -25450,6 +25730,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tariffs'**
   String get deployEntityTariffs;
+
+  /// A part of the configuration this app has no name for: the server is newer than the app
+  ///
+  /// In en, this message translates to:
+  /// **'Another part of the configuration'**
+  String get deployEntityUnknown;
 
   /// #988/#990 deployments: deployEntityValidationRules
   ///
@@ -28089,8 +28375,8 @@ abstract class AppLocalizations {
   /// #4370 the DSFinV-K export sheet: what was written
   ///
   /// In en, this message translates to:
-  /// **'Exported in DSFinV-K {versions}: {files} files, fingerprint {sha}'**
-  String dsfinvkExported(String versions, String files, String sha);
+  /// **'Exported in DSFinV-K {versions}: {files, plural, one{{files} file} other{{files} files}}, fingerprint {sha}'**
+  String dsfinvkExported(String versions, int files, String sha);
 
   /// #4370 the DSFinV-K export sheet: the first day of the period
   ///
@@ -31290,17 +31576,17 @@ abstract class AppLocalizations {
   /// **'You\'ve used all your days this month. Ask an admin for more or request extra half-days.'**
   String get entitlementBlockedFull;
 
-  /// Remaining days within the monthly cap; value already formatted (may be fractional)
+  /// Remaining days within the monthly cap; value already formatted (may be fractional); days is the number for the plural, the texts arrive formatted (half days count)
   ///
   /// In en, this message translates to:
-  /// **'{left} days left'**
-  String entitlementDaysLeft(String left);
+  /// **'{days, plural, one{{left} day left} other{{left} days left}}'**
+  String entitlementDaysLeft(num days, String left);
 
-  /// Usage headline; both values are already formatted as day counts (may be fractional, e.g. 3.5)
+  /// Usage headline; both values are already formatted as day counts (may be fractional, e.g. 3.5); days is the number for the plural, the texts arrive formatted (half days count)
   ///
   /// In en, this message translates to:
-  /// **'{used} of {total} days used'**
-  String entitlementDaysUsed(String used, String total);
+  /// **'{used} of {days, plural, one{{total} day} other{{total} days}} used'**
+  String entitlementDaysUsed(String used, num days, String total);
 
   /// Footer of the usage card for a package member who has used their whole cap
   ///
@@ -38862,7 +39148,7 @@ abstract class AppLocalizations {
   /// **'Drop one file at a time.'**
   String get fileDropSeveral;
 
-  /// Refusal of a dropped file of another kind than the place takes (#3623).
+  /// Refusal of a dropped file of another kind than the place takes (#3623); the kinds of files the place takes, by name [not a count: kinds]
   ///
   /// In en, this message translates to:
   /// **'This place takes {kinds} files. Drop another file, or use the button.'**
@@ -40999,8 +41285,8 @@ abstract class AppLocalizations {
   /// Under a line kept piece by piece: how many of its pieces were scanned
   ///
   /// In en, this message translates to:
-  /// **'{named} of {needed} pieces scanned'**
-  String goodsDeliverPieces(String named, String needed);
+  /// **'{named} of {needed, plural, one{{needed} piece} other{{needed} pieces}} scanned'**
+  String goodsDeliverPieces(String named, int needed);
 
   /// Problem of a line kept piece by piece whose pieces are not all scanned
   ///
@@ -41092,7 +41378,7 @@ abstract class AppLocalizations {
   /// **'Code {place} is empty.'**
   String goodsDeliverUnitCodeEmpty(String place);
 
-  /// a code is longer than may be; place is its number in the list
+  /// a code is longer than may be; place is its number in the list; a limit above one [not a count: max]
   ///
   /// In en, this message translates to:
   /// **'Code {place} is longer than {max} characters.'**
@@ -43607,6 +43893,12 @@ abstract class AppLocalizations {
   /// **'Legal identity'**
   String get helpTopicLegalIdentity;
 
+  /// Help topic: the page that books a movement of the bank as money the owner put into the business or took out of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Own money put in or taken out'**
+  String get helpTopicOwnMoney;
+
   /// Shown as the topic of a help symbol in e invoice sheet (money).
   ///
   /// In en, this message translates to:
@@ -45284,11 +45576,11 @@ abstract class AppLocalizations {
   /// #4327 Detail: {overdue} waiting longer than a period, {waiting} waiting, {live} live relationships, {capacity} delivered per period; the setting name stays as written.
   ///
   /// In en, this message translates to:
-  /// **'{overdue} of {waiting} waiting facts are older than one refresh period; {live} relationships are live and one period delivers {capacity}.\n        Fix: raise federation.fact_drain_batch (or lengthen the refresh period) so that batch x period / 60 exceeds the live relationships.'**
+  /// **'{overdue} of {waiting, plural, one{{waiting} waiting fact is} other{{waiting} waiting facts are}} older than one refresh period; {live, plural, one{{live} relationship is} other{{live} relationships are}} live and one period delivers {capacity}.\n        Fix: raise federation.fact_drain_batch (or lengthen the refresh period) so that batch x period / 60 exceeds the live relationships.'**
   String instanceDoctorFactBacklogDetail(
     String overdue,
-    String waiting,
-    String live,
+    int waiting,
+    int live,
     String capacity,
   );
 
@@ -51422,6 +51714,12 @@ abstract class AppLocalizations {
   /// **'Factor: how many inventory units one purchase unit holds (12, 0.5 or 1/3)'**
   String get itemGroupPurchaseFactor;
 
+  /// The name of a factor before its value in a list of settings ("Inventory units per purchase unit: 12")
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory units per purchase unit'**
+  String get itemGroupPurchaseFactorName;
+
   /// #4361 G12 proposals: the purchase unit a group proposes to a new item
   ///
   /// In en, this message translates to:
@@ -51500,6 +51798,12 @@ abstract class AppLocalizations {
   /// **'One received unit makes (of the inventory unit)'**
   String get itemGroupReceiveFactor;
 
+  /// The name of a factor before its value in a list of settings ("Inventory units per purchase unit: 12")
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory units per received unit'**
+  String get itemGroupReceiveFactorName;
+
   /// #4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveUnit)
   ///
   /// In en, this message translates to:
@@ -51571,6 +51875,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What one of it makes of the inventory unit (sale)'**
   String get itemGroupSaleFactor;
+
+  /// The name of a factor before its value in a list of settings ("Inventory units per purchase unit: 12")
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory units per unit sold'**
+  String get itemGroupSaleFactorName;
 
   /// #4479 the price of one sale unit
   ///
@@ -52628,7 +52938,7 @@ abstract class AppLocalizations {
   /// **'the income-tax year is invalid'**
   String get jpkKrPdGapTaxYear;
 
-  /// #3485 jpkKrPdGap: the label for case 'tooLong'.
+  /// #3485 jpkKrPdGap: the label for case 'tooLong'; a limit above one [not a count: limit]
   ///
   /// In en, this message translates to:
   /// **'{field}{subject} is longer than {limit} characters'**
@@ -55644,11 +55954,11 @@ abstract class AppLocalizations {
   /// **'Choose a variant'**
   String get lineAskVariant;
 
-  /// Under a line whose price is not for one unit but for several (the quantity arrives formatted).
+  /// Under a line whose price is not for one unit but for several (the quantity arrives formatted).; count is the number for the plural, quantity its text
   ///
   /// In en, this message translates to:
-  /// **'The price is for {quantity} units'**
-  String lineBaseQuantity(String quantity);
+  /// **'The price is for {count, plural, one{{quantity} unit} other{{quantity} units}}'**
+  String lineBaseQuantity(num count, String quantity);
 
   /// #5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now
   ///
@@ -66678,11 +66988,11 @@ abstract class AppLocalizations {
   /// **'A file could not be deleted yet. The server tries again by itself.'**
   String get operatorRecordsFileLeft;
 
-  /// The records are gone, the files go
+  /// The records are gone, the files go; count is the number for the plural, rows its text
   ///
   /// In en, this message translates to:
-  /// **'All {rows} records are gone. The files are being deleted.'**
-  String operatorRecordsFiles(String rows);
+  /// **'{count, plural, one{The record is gone.} other{All {rows} records are gone.}} The files are being deleted.'**
+  String operatorRecordsFiles(int count, String rows);
 
   /// Where the business is now and since when
   ///
@@ -66696,17 +67006,22 @@ abstract class AppLocalizations {
   /// **'The owner was not asked. Please try again.'**
   String get operatorRecordsNotAsked;
 
-  /// The deletion runs
+  /// The deletion runs; count is the number for the plural, rows its text
   ///
   /// In en, this message translates to:
-  /// **'The records are being deleted: {rows} are gone.'**
-  String operatorRecordsRuns(String rows);
+  /// **'The records are being deleted: {count, plural, one{{rows} is gone} other{{rows} are gone}}.'**
+  String operatorRecordsRuns(int count, String rows);
 
-  /// Size of the last copy
+  /// Size of the last copy; count and fileCount are the numbers for the plurals, rows and files their texts
   ///
   /// In en, this message translates to:
-  /// **'Last copy: {rows} records, {files} files.'**
-  String operatorRecordsSize(String rows, String files);
+  /// **'Last copy: {count, plural, one{{rows} record} other{{rows} records}}, {fileCount, plural, one{{files} file} other{{files} files}}.'**
+  String operatorRecordsSize(
+    int count,
+    String rows,
+    int fileCount,
+    String files,
+  );
 
   /// An unexpected error, with its code
   ///
@@ -66930,7 +67245,7 @@ abstract class AppLocalizations {
   /// **'Deliver · {left} of {ordered} left'**
   String orderDeliverLeft(String left, String ordered);
 
-  /// button of an order whose goods lie in different units: how many lines are left of how many
+  /// button of an order whose goods lie in different units: how many lines are left of how many; lines are counted only where their units differ, so there are two or more [not a count: ordered]
   ///
   /// In en, this message translates to:
   /// **'Deliver · {left} of {ordered} lines left'**
@@ -67115,6 +67430,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sales order'**
   String get orderDocName;
+
+  /// the editor of an order without a draft (#5837)
+  ///
+  /// In en, this message translates to:
+  /// **'This order has no draft to edit. Its page shows what can be changed now.'**
+  String get orderEditNoDraft;
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -67764,7 +68085,7 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get orderStandDone;
 
-  /// where an order stands when its goods lie in different units: lines delivered of lines ordered
+  /// where an order stands when its goods lie in different units: lines delivered of lines ordered; lines are counted only where their units differ, so there are two or more [not a count: ordered]
   ///
   /// In en, this message translates to:
   /// **'{delivered} of {ordered} lines delivered'**
@@ -69287,6 +69608,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{View the list} other{View all {count}}}'**
   String overviewAttentionAll(int count);
 
+  /// The same button once every task is shown: it leaves the first ones only.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get overviewAttentionFewer;
+
+  /// The button of the Overview that shows the tasks left out in place, where the list has no page of its own; count is how many they are.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show {count} more} other{Show {count} more}}'**
+  String overviewAttentionMore(int count);
+
   /// Overview, above the first lines of what needs the person, while some are left out: how many tasks are shown of how many
   ///
   /// In en, this message translates to:
@@ -70327,8 +70660,8 @@ abstract class AppLocalizations {
   /// #3504 on-demand settlements of a payment provider
   ///
   /// In en, this message translates to:
-  /// **'{count} payouts recorded'**
-  String payConfigSettlementsFetched(String count);
+  /// **'{count, plural, one{{count} payout recorded} other{{count} payouts recorded}}'**
+  String payConfigSettlementsFetched(int count);
 
   /// #3510 settlement reports refused and kept for review
   ///
@@ -81517,6 +81850,12 @@ abstract class AppLocalizations {
   /// **'Edit the draft'**
   String get quoteEditDraft;
 
+  /// the editor of a quote without a draft (#5837)
+  ///
+  /// In en, this message translates to:
+  /// **'This quote has no draft to edit. Its page shows what can be changed now.'**
+  String get quoteEditNoDraft;
+
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
   /// In en, this message translates to:
@@ -81726,6 +82065,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the order'**
   String get quoteOpenOrder;
+
+  /// leads from the editor of a quote without a draft to the page of the quote (#5837)
+  ///
+  /// In en, this message translates to:
+  /// **'Open the quote'**
+  String get quoteOpenQuote;
 
   /// customer quotes (#4166)
   ///
@@ -85453,6 +85798,12 @@ abstract class AppLocalizations {
   /// **'There is nothing to pay on this sale, so it gets no receipt. A free carnet or class pass is handed out from the person’s page.'**
   String get refusalSaleZero;
 
+  /// Check and go live, above the button that clears the sample data; also why declaring the business real was refused
+  ///
+  /// In en, this message translates to:
+  /// **'This business still holds sample data. Clear it first, then it can go live.'**
+  String get refusalSampleData;
+
   /// the server refused a new business because it is full or its operator closed it; also the sentence the first step of creating a business shows instead of its form
   ///
   /// In en, this message translates to:
@@ -86640,6 +86991,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.'**
   String get refusalSupplierContact;
+
+  /// Refuses to take back a credit note dated in a closed period.
+  ///
+  /// In en, this message translates to:
+  /// **'This credit note is dated in a closed period of the books, so it stays. Only the owner can reopen the period.'**
+  String get refusalSupplierCreditNoteClosedPeriod;
+
+  /// Refuses to take back a credit note of which something was used.
+  ///
+  /// In en, this message translates to:
+  /// **'A part of this credit note already paid another bill, or the supplier paid it back. Undo that first. Nothing was changed.'**
+  String get refusalSupplierCreditNoteUsed;
 
   /// Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left.
   ///
@@ -92051,7 +92414,7 @@ abstract class AppLocalizations {
   /// **'Go on editing'**
   String get salesGoOnEditing;
 
-  /// the check of an invoice made from a quote or an order, its goods in different units: how many of the lines have not left yet
+  /// the check of an invoice made from a quote or an order, its goods in different units: how many of the lines have not left yet; lines are counted only where their units differ, so there are two or more [not a count: ordered]
   ///
   /// In en, this message translates to:
   /// **'{left} of {ordered} lines still to deliver'**
@@ -94149,7 +94512,7 @@ abstract class AppLocalizations {
   /// **'Leave blank if it is not time-based.'**
   String get servicesDurationHint;
 
-  /// #3552 the duration field's error: the allowed range
+  /// #3552 the duration field's error: the allowed range; a limit above one [not a count: max]
   ///
   /// In en, this message translates to:
   /// **'Between {min} and {max} minutes.'**
@@ -97745,6 +98108,12 @@ abstract class AppLocalizations {
   /// **'No class on this day.'**
   String get sessionRosterNone;
 
+  /// The roster of a day, narrowed to the classes the reader gives, when others give classes that day or that is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'You give no class on this day.'**
+  String get sessionRosterNoneMine;
+
   /// #5254 the roster: a place whose command waits on the device
   ///
   /// In en, this message translates to:
@@ -97804,6 +98173,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send again'**
   String get sessionRosterSendAgain;
+
+  /// The button under that sentence: shows the classes the others give that day, and says how many they are.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show {count} other class} other{Show {count} other classes}}'**
+  String sessionRosterShowOthers(int count);
 
   /// the name a screen reader says for a class of the roster: its service, its start and how many places are booked
   ///
@@ -98626,7 +99001,7 @@ abstract class AppLocalizations {
   /// **'Duration in minutes'**
   String get sessionTimetableDuration;
 
-  /// #3631 the timetable: sessionTimetableDurationRange
+  /// #3631 the timetable: sessionTimetableDurationRange; a limit above one [not a count: max]
   ///
   /// In en, this message translates to:
   /// **'From {min} to {max} minutes.'**
@@ -98770,7 +99145,7 @@ abstract class AppLocalizations {
   /// **'Weeks ahead'**
   String get sessionTimetableWeeksLabel;
 
-  /// #3631 the timetable: sessionTimetableWeeksRange
+  /// #3631 the timetable: sessionTimetableWeeksRange; a limit above one [not a count: max]
   ///
   /// In en, this message translates to:
   /// **'From {min} to {max} weeks.'**
@@ -102178,59 +102553,59 @@ abstract class AppLocalizations {
   /// **'The owner of the business can switch it on, or a person with the right “{right}”.'**
   String settingSwitchedOffWho(String right);
 
-  /// #2485 settings: Unit.
+  /// #2485 settings: Unit.; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'attempts'**
-  String get settingUnitAttempts;
+  /// **'{count, plural, one{attempt} other{attempts}}'**
+  String settingUnitAttempts(num count);
 
-  /// #2579 report limits
+  /// #2579 report limits; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'bytes'**
-  String get settingUnitBytes;
+  /// **'{count, plural, one{byte} other{bytes}}'**
+  String settingUnitBytes(num count);
 
-  /// #2579 report limits
+  /// #2579 report limits; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'cards'**
-  String get settingUnitCards;
+  /// **'{count, plural, one{card} other{cards}}'**
+  String settingUnitCards(num count);
 
-  /// #4448 the unit of counter.layout_max_cells: grid cells of a till layout
+  /// #4448 the unit of counter.layout_max_cells: grid cells of a till layout; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'cells'**
-  String get settingUnitCells;
+  /// **'{count, plural, one{cell} other{cells}}'**
+  String settingUnitCells(num count);
 
-  /// #2472 personal directory: Unit of a setting counted in characters.
+  /// #2472 personal directory: Unit of a setting counted in characters.; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'characters'**
-  String get settingUnitCharacters;
+  /// **'{count, plural, one{character} other{characters}}'**
+  String settingUnitCharacters(num count);
 
-  /// #2574 maker-checker settings
+  /// #2574 maker-checker settings; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'currency units'**
-  String get settingUnitCurrencyUnits;
+  /// **'{count, plural, one{currency unit} other{currency units}}'**
+  String settingUnitCurrencyUnits(num count);
 
-  /// #2484 settings: Unit.
+  /// #2484 settings: Unit.; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'days'**
-  String get settingUnitDays;
+  /// **'{count, plural, one{day} other{days}}'**
+  String settingUnitDays(num count);
 
-  /// #2486 settings: Unit.
+  /// #2486 settings: Unit.; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'entries'**
-  String get settingUnitEntries;
+  /// **'{count, plural, one{entry} other{entries}}'**
+  String settingUnitEntries(num count);
 
-  /// #2484 settings: Unit.
+  /// #2484 settings: Unit.; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'hours'**
-  String get settingUnitHours;
+  /// **'{count, plural, one{hour} other{hours}}'**
+  String settingUnitHours(num count);
 
   /// #2578 settings: unit of a duration in milliseconds.
   ///
@@ -102238,29 +102613,29 @@ abstract class AppLocalizations {
   /// **'ms'**
   String get settingUnitMilliseconds;
 
-  /// #2484 settings: Unit.
+  /// #2484 settings: Unit.; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'minutes'**
-  String get settingUnitMinutes;
+  /// **'{count, plural, one{minute} other{minutes}}'**
+  String settingUnitMinutes(num count);
 
-  /// #2487 settings: Unit.
+  /// #2487 settings: Unit.; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'months'**
-  String get settingUnitMonths;
+  /// **'{count, plural, one{month} other{months}}'**
+  String settingUnitMonths(num count);
 
-  /// #4731 Platform setting unit: milliseconds, written out (trace.timing_min_ms).
+  /// #4731 Platform setting unit: milliseconds, written out (trace.timing_min_ms).; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'milliseconds'**
-  String get settingUnitMs;
+  /// **'{count, plural, one{millisecond} other{milliseconds}}'**
+  String settingUnitMs(num count);
 
-  /// #2579 report limits
+  /// #2579 report limits; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'pages'**
-  String get settingUnitPages;
+  /// **'{count, plural, one{page} other{pages}}'**
+  String settingUnitPages(num count);
 
   /// #2485 settings: Unit.
   ///
@@ -102286,41 +102661,41 @@ abstract class AppLocalizations {
   /// **'place code'**
   String get settingUnitPlaceCode;
 
-  /// #2578 settings: unit of a count of quarters.
+  /// #2578 settings: unit of a count of quarters.; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'quarters'**
-  String get settingUnitQuarters;
+  /// **'{count, plural, one{quarter} other{quarters}}'**
+  String settingUnitQuarters(num count);
 
-  /// #2578 BI settings
+  /// #2578 BI settings; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'requests'**
-  String get settingUnitRequests;
+  /// **'{count, plural, one{request} other{requests}}'**
+  String settingUnitRequests(num count);
 
-  /// #2576 valuation settings
+  /// #2576 valuation settings; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'rows'**
-  String get settingUnitRows;
+  /// **'{count, plural, one{row} other{rows}}'**
+  String settingUnitRows(num count);
 
-  /// #2484 settings: Unit.
+  /// #2484 settings: Unit.; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'seconds'**
-  String get settingUnitSeconds;
+  /// **'{count, plural, one{second} other{seconds}}'**
+  String settingUnitSeconds(num count);
 
-  /// #4731 Platform setting unit: the timed spans of a form, counted in one sending (trace.timings_batch_max).
+  /// #4731 Platform setting unit: the timed spans of a form, counted in one sending (trace.timings_batch_max).; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'spans'**
-  String get settingUnitSpans;
+  /// **'{count, plural, one{span} other{spans}}'**
+  String settingUnitSpans(num count);
 
-  /// #4364 setting unit
+  /// #4364 setting unit; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'tags'**
-  String get settingUnitTags;
+  /// **'{count, plural, one{tag} other{tags}}'**
+  String settingUnitTags(num count);
 
   /// #2488 Unit suffix of a URL setting.
   ///
@@ -102334,11 +102709,11 @@ abstract class AppLocalizations {
   /// **'address template'**
   String get settingUnitUrlTemplate;
 
-  /// #2571 retention settings
+  /// #2571 retention settings; count is the number the unit stands behind
   ///
   /// In en, this message translates to:
-  /// **'years'**
-  String get settingUnitYears;
+  /// **'{count, plural, one{year} other{years}}'**
+  String settingUnitYears(num count);
 
   /// button in the sheet of one setting: puts the standard value into the field
   ///
@@ -103705,8 +104080,8 @@ abstract class AppLocalizations {
   /// #2875 setup grow steps: setupGrowRemindersFirst
   ///
   /// In en, this message translates to:
-  /// **'Reminder 1: once the {days} days to pay have passed.'**
-  String setupGrowRemindersFirst(String days);
+  /// **'Reminder 1: {days, plural, one{once the {days} day to pay has passed} other{once the {days} days to pay have passed}}.'**
+  String setupGrowRemindersFirst(int days);
 
   /// #2875 setup grow steps: setupGrowRemindersManual
   ///
@@ -103717,8 +104092,8 @@ abstract class AppLocalizations {
   /// #2875 setup grow steps: setupGrowRemindersNext
   ///
   /// In en, this message translates to:
-  /// **'Reminder {level}: {days} days after the previous one.'**
-  String setupGrowRemindersNext(String level, String days);
+  /// **'Reminder {level}: {days, plural, one{{days} day} other{{days} days}} after the previous one.'**
+  String setupGrowRemindersNext(String level, int days);
 
   /// #2875 setup grow steps: setupGrowRemindersNoTerms
   ///
@@ -104179,7 +104554,7 @@ abstract class AppLocalizations {
   /// #2876 setup launch: setupLaunchGoLiveBody
   ///
   /// In en, this message translates to:
-  /// **'Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.'**
+  /// **'Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. There you choose what to copy.'**
   String get setupLaunchGoLiveBody;
 
   /// #2876 setup launch: setupLaunchGoLiveConfirm
@@ -104248,6 +104623,12 @@ abstract class AppLocalizations {
   /// **'Only your operator can do these:'**
   String get setupLaunchOperator;
 
+  /// Check and go live, in the place of the button: the person may configure the business but does not own it
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner or a co-owner of this business can take it live.'**
+  String get setupLaunchOwnerOnly;
+
   /// #2876 setup launch: setupLaunchPublicOff
   ///
   /// In en, this message translates to:
@@ -104259,6 +104640,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your public page is visible to everyone.'**
   String get setupLaunchPublicOn;
+
+  /// Check and go live of a test business in a pair, in the place of the button: the person is not in its real side
+  ///
+  /// In en, this message translates to:
+  /// **'This test business has a real side that is not open to you. Only somebody who belongs to both sides can go live.'**
+  String get setupLaunchRealSideNotOpen;
 
   /// #2876 setup launch: setupLaunchReport
   ///
@@ -108614,11 +109001,11 @@ abstract class AppLocalizations {
   /// **'{rate} · the business’s usual rate'**
   String standaloneRateUsual(String rate);
 
-  /// #5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)
+  /// #5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days); {count} only picks the word, {quantity} is the number, already formatted
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} day} other{{count} days}}'**
-  String standaloneUnitDaysCount(num count);
+  /// **'{count, plural, one{{quantity} day} other{{quantity} days}}'**
+  String standaloneUnitDaysCount(num count, String quantity);
 
   /// Unit of a line sold at one price for the whole
   ///
@@ -108626,17 +109013,17 @@ abstract class AppLocalizations {
   /// **'flat rate'**
   String get standaloneUnitFlatRate;
 
-  /// A line's quantity in flat rates, as a person reads it and as the document prints it
+  /// A line's quantity in flat rates, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} flat rate} other{{count} flat rates}}'**
-  String standaloneUnitFlatRatesCount(num count);
+  /// **'{count, plural, one{{quantity} flat rate} other{{quantity} flat rates}}'**
+  String standaloneUnitFlatRatesCount(num count, String quantity);
 
-  /// A line's quantity in half days, as a person reads it and as the document prints it
+  /// A line's quantity in half days, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} half day} other{{count} half days}}'**
-  String standaloneUnitHalfDaysCount(num count);
+  /// **'{count, plural, one{{quantity} half day} other{{quantity} half days}}'**
+  String standaloneUnitHalfDaysCount(num count, String quantity);
 
   /// #4165 standalone invoice composer: standaloneUnitHour
   ///
@@ -108644,11 +109031,11 @@ abstract class AppLocalizations {
   /// **'hour'**
   String get standaloneUnitHour;
 
-  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours); {count} only picks the word, {quantity} is the number, already formatted
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
-  String standaloneUnitHoursCount(num count);
+  /// **'{count, plural, one{{quantity} hour} other{{quantity} hours}}'**
+  String standaloneUnitHoursCount(num count, String quantity);
 
   /// #4165 standalone invoice composer: standaloneUnitJob
   ///
@@ -108656,17 +109043,17 @@ abstract class AppLocalizations {
   /// **'job'**
   String get standaloneUnitJob;
 
-  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours); {count} only picks the word, {quantity} is the number, already formatted
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} job} other{{count} jobs}}'**
-  String standaloneUnitJobsCount(num count);
+  /// **'{count, plural, one{{quantity} job} other{{quantity} jobs}}'**
+  String standaloneUnitJobsCount(num count, String quantity);
 
-  /// A line's quantity in months, as a person reads it and as the document prints it
+  /// A line's quantity in months, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} month} other{{count} months}}'**
-  String standaloneUnitMonthsCount(num count);
+  /// **'{count, plural, one{{quantity} month} other{{quantity} months}}'**
+  String standaloneUnitMonthsCount(num count, String quantity);
 
   /// #4165 standalone invoice composer: standaloneUnitPiece
   ///
@@ -108674,23 +109061,23 @@ abstract class AppLocalizations {
   /// **'piece'**
   String get standaloneUnitPiece;
 
-  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours); {count} only picks the word, {quantity} is the number, already formatted
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} piece} other{{count} pieces}}'**
-  String standaloneUnitPiecesCount(num count);
+  /// **'{count, plural, one{{quantity} piece} other{{quantity} pieces}}'**
+  String standaloneUnitPiecesCount(num count, String quantity);
 
-  /// A line's quantity in weeks, as a person reads it and as the document prints it
+  /// A line's quantity in weeks, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} week} other{{count} weeks}}'**
-  String standaloneUnitWeeksCount(num count);
+  /// **'{count, plural, one{{quantity} week} other{{quantity} weeks}}'**
+  String standaloneUnitWeeksCount(num count, String quantity);
 
-  /// A line's quantity in years, as a person reads it and as the document prints it
+  /// A line's quantity in years, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} year} other{{count} years}}'**
-  String standaloneUnitYearsCount(num count);
+  /// **'{count, plural, one{{quantity} year} other{{quantity} years}}'**
+  String standaloneUnitYearsCount(num count, String quantity);
 
   /// #5222 Note under the across-months tile when open invoices remain and the credit on account covers them exactly.
   ///
@@ -109949,8 +110336,8 @@ abstract class AppLocalizations {
   /// #4431 the expiry report
   ///
   /// In en, this message translates to:
-  /// **'The report is cut at {rows} rows: narrow the date, the place or the group.'**
-  String stockExpiryCut(String rows);
+  /// **'The report is cut at {rows, plural, one{{rows} row} other{{rows} rows}}: narrow the date, the place or the group.'**
+  String stockExpiryCut(int rows);
 
   /// #4431 the expiry report
   ///
@@ -111904,7 +112291,7 @@ abstract class AppLocalizations {
   /// **'An item cannot be made of itself, and this component is or contains the item. Choose another one.'**
   String get stockReasonCompositionInsideItself;
 
-  /// why a component was refused: levels is the largest number of levels, told by the server
+  /// why a component was refused: levels is the largest number of levels, told by the server; a limit above one [not a count: levels]
   ///
   /// In en, this message translates to:
   /// **'Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.'**
@@ -112676,6 +113063,17 @@ abstract class AppLocalizations {
   /// **'{item}: {quantity} for {site}'**
   String stockReorderGroupLine(String item, String quantity, String site);
 
+  /// Reorder page: a line of what to order, in the unit it is bought in, for an item whose stock is counted in another unit; needed is what the stock lacks, in the stock's unit; both arrive formatted, with their unit
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: {quantity} for {site} ({needed} needed)'**
+  String stockReorderGroupLineNeeded(
+    String item,
+    String quantity,
+    String site,
+    String needed,
+  );
+
   /// Reorder page: a quantity with its unit that stands in draft purchase orders
   ///
   /// In en, this message translates to:
@@ -112892,11 +113290,11 @@ abstract class AppLocalizations {
   /// **'Choose a supplier.'**
   String get stockRequiredSupplier;
 
-  /// The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again. quantity arrives formatted.
+  /// The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again. quantity arrives formatted.; quantity arrives with its unit
   ///
   /// In en, this message translates to:
-  /// **'Your customer accepted the rest: at most {quantity} {unit} can be sent again. If you take more back, do it in a return of its own with “The matter is closed”.'**
-  String stockReversalAgainAccepted(String quantity, String unit);
+  /// **'Your customer accepted the rest: at most {quantity} can be sent again. If you take more back, do it in a return of its own with “The matter is closed”.'**
+  String stockReversalAgainAccepted(String quantity);
 
   /// The form in which goods a customer returned are taken back: the buyer accepted all that is left, so nobody is asked whether the goods are sent again.
   ///
@@ -113024,11 +113422,11 @@ abstract class AppLocalizations {
   /// **'Choose a day from {first} to today: the goods left on {first}.'**
   String stockReversalDayRange(String first);
 
-  /// #4172 stock returns and counts screens
+  /// #4172 stock returns and counts screens; quantity arrives with its unit
   ///
   /// In en, this message translates to:
-  /// **'{kind}: {quantity} {unit}'**
-  String stockReversalEntry(String kind, String quantity, String unit);
+  /// **'{kind}: {quantity}'**
+  String stockReversalEntry(String kind, String quantity);
 
   /// #4172 stock returns and counts screens
   ///
@@ -113072,11 +113470,11 @@ abstract class AppLocalizations {
   /// **'Whether a credit exists for this movement is not shown here: the money is corrected apart.'**
   String get stockReversalMoneyUnavailable;
 
-  /// #4172 stock returns and counts screens
+  /// #4172 stock returns and counts screens; quantity arrives with its unit
   ///
   /// In en, this message translates to:
-  /// **'At most {quantity} {unit} can still be reversed.'**
-  String stockReversalMoreThanRemains(String quantity, String unit);
+  /// **'At most {quantity} can still be reversed.'**
+  String stockReversalMoreThanRemains(String quantity);
 
   /// #4172 stock returns and counts screens
   ///
@@ -113090,11 +113488,11 @@ abstract class AppLocalizations {
   /// **'Note (optional)'**
   String get stockReversalNote;
 
-  /// #4172 stock returns and counts screens
+  /// #4172 stock returns and counts screens; quantity arrives with its unit
   ///
   /// In en, this message translates to:
-  /// **'Can still be reversed: {quantity} {unit} · already reversed: {reversed}'**
-  String stockReversalRemaining(String quantity, String unit, String reversed);
+  /// **'Can still be reversed: {quantity} · already reversed: {reversed}'**
+  String stockReversalRemaining(String quantity, String reversed);
 
   /// #4172 stock returns and counts screens
   ///
@@ -113102,14 +113500,13 @@ abstract class AppLocalizations {
   /// **'Returns and corrections'**
   String get stockReversalSection;
 
-  /// #4172 stock returns and counts screens
+  /// #4172 stock returns and counts screens; quantity arrives with its unit
   ///
   /// In en, this message translates to:
-  /// **'{item}: {quantity} {unit}, {from} → {to}'**
+  /// **'{item}: {quantity}, {from} → {to}'**
   String stockReversalSource(
     String item,
     String quantity,
-    String unit,
     String from,
     String to,
   );
@@ -113192,11 +113589,11 @@ abstract class AppLocalizations {
   /// **'Enter a whole number of milliseconds within the allowed range.'**
   String get stockScanIntervalInvalid;
 
-  /// #4359 G10 scanner: stockScanLast
+  /// #4359 G10 scanner: stockScanLast; quantity arrives with its unit
   ///
   /// In en, this message translates to:
-  /// **'{item}: {quantity} {unit}'**
-  String stockScanLast(String item, String quantity, String unit);
+  /// **'{item}: {quantity}'**
+  String stockScanLast(String item, String quantity);
 
   /// #4363 G14: stockScanNfc
   ///
@@ -113690,16 +114087,11 @@ abstract class AppLocalizations {
   /// **'Only the first matches are shown.'**
   String get stockTrackFindTruncated;
 
-  /// #4170 transfers and take-out: a label or message
+  /// #4170 transfers and take-out: a label or message; left arrives with its unit
   ///
   /// In en, this message translates to:
-  /// **'{item}: {left} {unit} on the way of {loaded}'**
-  String stockTransferLine(
-    String item,
-    String left,
-    String unit,
-    String loaded,
-  );
+  /// **'{item}: {left} on the way of {loaded}'**
+  String stockTransferLine(String item, String left, String loaded);
 
   /// #4170 transfers and take-out: a label or message
   ///
@@ -114163,7 +114555,7 @@ abstract class AppLocalizations {
   /// **'Ticked: {ticked} of {all}. Only the ticked combinations are made.'**
   String stockVariantsTicked(String ticked, String all);
 
-  /// Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have; both numbers arrive formatted, and the first is always above the second
+  /// Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have; both numbers arrive formatted, and the first is always above the second; said only above the limit, which is above one [not a count: combinations]
   ///
   /// In en, this message translates to:
   /// **'These would be {combinations} combinations. An item can have {max} at most. Choose fewer values, or make two items, for example one for each cloth.'**
@@ -114871,11 +115263,29 @@ abstract class AppLocalizations {
   /// **'This is before the date of the bill, {date}.'**
   String supplierCreditNoteDateBefore(String date);
 
+  /// Over the choice on one line of a credit note between goods and price.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the credit for?'**
+  String get supplierCreditNoteFor;
+
   /// The bill a credit note corrects.
   ///
   /// In en, this message translates to:
   /// **'For bill {reference}'**
   String supplierCreditNoteForBill(String reference);
+
+  /// Choice on one line of a credit note: a quantity goes back to the supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods that go back'**
+  String get supplierCreditNoteForGoods;
+
+  /// Choice on one line of a credit note: the supplier lowers the price and the goods stay.
+  ///
+  /// In en, this message translates to:
+  /// **'The price'**
+  String get supplierCreditNoteForPrice;
 
   /// Under the entry of a supplier's credit note in Add purchase.
   ///
@@ -114949,6 +115359,18 @@ abstract class AppLocalizations {
   /// **'Paid bills'**
   String get supplierCreditNotePaidBills;
 
+  /// Field of one line of a credit note for the price.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount before VAT'**
+  String get supplierCreditNotePriceAmount;
+
+  /// Under the amount field of a credit for the price, and on its line on the page of the credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'No goods go back'**
+  String get supplierCreditNotePriceHint;
+
   /// Field of one line of a credit note.
   ///
   /// In en, this message translates to:
@@ -114973,6 +115395,12 @@ abstract class AppLocalizations {
   /// **'Save and apply'**
   String get supplierCreditNoteSaveApply;
 
+  /// On an applied credit note for the price: its part for the goods that left the stock; the amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods sold or used since cost {amount} less.'**
+  String supplierCreditNoteSoldLess(String amount);
+
   /// State of a credit note listed on its bill: set against it.
   ///
   /// In en, this message translates to:
@@ -114991,11 +115419,59 @@ abstract class AppLocalizations {
   /// **'Withdrawn'**
   String get supplierCreditNoteStateWithdrawn;
 
+  /// On an applied credit note that only takes back what the bill charged above the order.
+  ///
+  /// In en, this message translates to:
+  /// **'The value of the stock stays: the goods are counted at the price of the order.'**
+  String get supplierCreditNoteStockAtOrder;
+
+  /// On an applied credit note for the price: what the goods still there lost in value, before VAT; the amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods in stock are worth {amount} less.'**
+  String supplierCreditNoteStockLess(String amount);
+
+  /// On an applied credit note for the price whose goods were not put into stock.
+  ///
+  /// In en, this message translates to:
+  /// **'The value of the stock does not change.'**
+  String get supplierCreditNoteStockSame;
+
   /// Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.
   ///
   /// In en, this message translates to:
   /// **'The supplier then owes you {amount}'**
   String supplierCreditNoteSupplierOwes(String amount);
+
+  /// Button on an applied credit note, and title of its dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the credit note back'**
+  String get supplierCreditNoteTakeBack;
+
+  /// In the dialog that takes a credit note back.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill, the stock and the books go back to what they were before the credit note.'**
+  String get supplierCreditNoteTakeBackNote;
+
+  /// Field of the dialog that takes a credit note back.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is it taken back?'**
+  String get supplierCreditNoteTakeBackReason;
+
+  /// The server refused to take a credit note back.
+  ///
+  /// In en, this message translates to:
+  /// **'The credit note was not taken back. Nothing was changed.'**
+  String get supplierCreditNoteTakeBackRefused;
+
+  /// Said once a credit note was taken back.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note taken back'**
+  String get supplierCreditNoteTakenBack;
 
   /// Title of the form that records a supplier's credit note, and its entry in Add purchase.
   ///
@@ -116521,7 +116997,7 @@ abstract class AppLocalizations {
   /// **'The file has more lines than are taken at once. Split it.'**
   String get takeOnFileTooMany;
 
-  /// the server refuses a file with too many lines and names how many it takes
+  /// the server refuses a file with too many lines and names how many it takes; said only above the limit, which is above one [not a count: rows]
   ///
   /// In en, this message translates to:
   /// **'The file has {rows} lines, and at most {max} are taken at once. Split it into several files.'**
@@ -120527,7 +121003,7 @@ abstract class AppLocalizations {
   /// **'Export these results ({count})'**
   String templateExportResults(String count);
 
-  /// #1661 template_workbook
+  /// #1661 template_workbook; a limit above one [not a count: max]
   ///
   /// In en, this message translates to:
   /// **'At most {max} templates per workbook. Narrow the search first.'**
@@ -120851,13 +121327,13 @@ abstract class AppLocalizations {
   /// **'No, do not sell'**
   String get tillAgeNo;
 
-  /// #4366 the till
+  /// #4366 the till; the age the law asks for, far above one [not a count: age]
   ///
   /// In en, this message translates to:
   /// **'This item is for customers aged {age} or over. Is the customer at least {age}?'**
   String tillAgeQuestion(String age);
 
-  /// #4366 the till
+  /// #4366 the till; the age the law asks for, far above one [not a count: age]
   ///
   /// In en, this message translates to:
   /// **'Yes, {age} or over'**
@@ -123327,11 +123803,11 @@ abstract class AppLocalizations {
   /// **'{item} has no lot to choose: it is sold as it is.'**
   String tillLotNone(String item);
 
-  /// #4366 what is on hand of a lot; quantity arrives formatted in the reader's number format
+  /// #4366 what is on hand of a lot; quantity arrives formatted in the reader's number format; quantity arrives with its unit
   ///
   /// In en, this message translates to:
-  /// **'{quantity} {unit} on hand'**
-  String tillLotOnHand(String quantity, String unit);
+  /// **'{quantity} on hand'**
+  String tillLotOnHand(String quantity);
 
   /// #4939 a line an offline sale cannot carry as it is
   ///
@@ -124207,16 +124683,11 @@ abstract class AppLocalizations {
   /// **'Issued under: {specification} ({version})'**
   String tillReceiptIssuedUnder(String specification, String version);
 
-  /// #4184 the counter receipt document; quantity and amount arrive formatted
+  /// #4184 the counter receipt document; quantity and amount arrive formatted; quantity arrives with its unit
   ///
   /// In en, this message translates to:
-  /// **'{label}: {quantity} {unit}  {amount}'**
-  String tillReceiptLine(
-    String label,
-    String quantity,
-    String unit,
-    String amount,
-  );
+  /// **'{label}: {quantity}  {amount}'**
+  String tillReceiptLine(String label, String quantity, String amount);
 
   /// #4366 the till
   ///
@@ -127362,10 +127833,10 @@ abstract class AppLocalizations {
   /// **'Monthly'**
   String get vatDeclPeriodMonth;
 
-  /// #2357 VAT period locks: vatDeclPeriodNote
+  /// First line of the VAT declaration page: the app prepares the return, the business files it (#2357); then the length of a filing period and where it is set
   ///
   /// In en, this message translates to:
-  /// **'Filing period: {period}. Change it under Legal identity & e-invoicing.'**
+  /// **'DesKilo prepares the return; the business files it itself. Filing period: {period}. Change it under Legal identity & e-invoicing.'**
   String vatDeclPeriodNote(String period);
 
   /// #2357 VAT period locks: vatDeclPeriodQuarter
@@ -127397,12 +127868,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Declarations exist only under the VAT-registered regime — configure it under VAT settings.'**
   String get vatDeclRegimeGate;
-
-  /// Title of the VAT return screen: the app prepares the return, the owner files it (#2357)
-  ///
-  /// In en, this message translates to:
-  /// **'Preparation of the VAT return'**
-  String get vatDeclScreenTitle;
 
   /// Seller identity line on the declaration PDF
   ///

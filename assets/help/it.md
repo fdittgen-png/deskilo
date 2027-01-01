@@ -662,6 +662,7 @@ Quando il Suo obiettivo è raggiunto, una scheda lo dice, per esempio **Il Suo p
 - Raggiunto l'obiettivo, il suo titolo scompare. I passi sotto **Più tardi** restano per quando Le serviranno.
 - Aprire un passo non lo conclude. Lo conclude ciò che salva.
 - Sotto l'elenco, **Che cosa fa la Sua attività** cambia le funzioni che usa e **Controlla e apri** mostra che cosa è pronto, che cosa resta da fare e che cosa è pubblico. **Impostazioni avanzate** è chiuso più in basso.
+- **Aprire**, sotto **Controlla e apri**, rende reale un’attività di prova dopo una sola domanda. Può farlo solo il proprietario o un comproprietario. In una coppia La porta al lato reale, dove sceglie che cosa copiare. Veda [che cosa è necessario](help:setup.before.necessary).
 - Su un telefono, una barra in basso riporta alla guida e porta al passo successivo. In una finestra larga, l'elenco resta accanto alla pagina del passo.
 - Quando sceglie il paese, in **Nome, paese e fuso orario** o per un'altra attività, una frase dice se le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte lì. **Altro** apre i dettagli.
 - La guida di avvio online è documentazione, non un modulo di configurazione separato.
@@ -1447,7 +1448,7 @@ Vuole un unico posto che risponda: oggi c'è qualcosa che ha bisogno di me?
 **Passaggi**
 
 1. Apra [Cosa ti aspetta](app:/attention) dal menu. Nella panoramica, **Da fare** mostra le prime cinque righe e dice quante attività sono («5 di 6 attività mostrate»); «Vedi tutte (6)» apre l'elenco intero.
-2. Legga il riepilogo in alto («3 cose la aspettano»), poi le righe sotto i loro titoli: **Denaro che esce**, **Una persona che aspetta**, **Lavoro che aspetta**, **Un mese che si chiude**, **Configurazione che non fa ciò che dice** e, per ultimo, **Per lei**. Ogni titolo indica quante righe ha. I ritardi più costosi vengono per primi, e sotto un titolo viene prima ciò che è scaduto o aspetta da più tempo.
+2. Legga il riepilogo in alto («3 cose la aspettano»), poi le righe sotto i loro titoli: **Denaro che esce**, **Denaro che entra**, **Una persona che aspetta**, **Lavoro che aspetta**, **Un mese che si chiude**, **Configurazione che non fa ciò che dice** e, per ultimo, **Per lei**. Ogni titolo indica quante righe ha. I ritardi più costosi vengono per primi, e sotto un titolo viene prima ciò che è scaduto o aspetta da più tempo.
 3. Tocchi una riga per occuparsene: apre la schermata in cui si fa il lavoro.
 
 **Da sapere**
@@ -3155,6 +3156,7 @@ Un fornitore storna una parte di una fattura, per esempio per merce che Lei ha r
 **Da sapere**
 
 - **Non può applicarla Lei?** Allora c'è solo **Salva bozza**, e il modulo dice chi può applicarla. Quella persona apre la bozza in **Acquisti** e tocca **Applica alla sua fattura**. Registrarla richiede **Registrare le fatture dei fornitori**, applicarla richiede **Approvare le spese**.
+- **Il fornitore ha solo abbassato il prezzo?** Su quella riga, scelga **Il prezzo** sotto **Per che cosa è la nota di credito?** e inserisca l'**Importo senza IVA**: nessuna merce viene restituita, e la pagina della nota di credito dice se la merce in magazzino vale meno.
 - **Una fattura bloccata** si sblocca da sola appena ciò che addebita ancora corrisponde alla merce accettata.
 - **Una fattura pagata** resta pagata: il fornitore Le deve ciò che la nota di credito storna. Quando arriva il denaro, scelga la nota di credito su quel movimento: veda [Assegnare i movimenti bancari](help:user.money.bank.lines).
 - **La fattura e le sue note di credito si nominano a vicenda.** La fattura le elenca sotto **Note di credito di questa fattura**, ciascuna come **Applicata**, **Non ancora applicata** o **Ritirata**; la nota di credito nomina la fattura che corregge. Ne tocchi una per aprirla. Finché una bozza storna già tutta la merce rifiutata, l'ordine mostra invece **Apri la bozza della nota di credito**.
@@ -3528,7 +3530,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 9. Interessi, o altro denaro in entrata che non paga una fattura: tocchi il movimento, poi **Non è una fattura**. Sotto **Interessi o altro ricavo** tocchi il pulsante che indica l'importo, per esempio **Registrare 4,20 € come Interessi o altro ricavo**. Un ricavo con IVA richiede una fattura: **Apri Fatture** La porta lì.
 10. Un movimento come uno precedente: sotto compare *Come l’ultima volta*, con il giorno e ciò che era allora, e un pulsante che fa la stessa cosa, per esempio **Registrare 18,90 € come Spese bancarie**. Basta toccarlo una volta, e senza quel tocco non si registra nulla. Un costo è registrato così senza IVA. Una categoria non più in uso è solo nominata: ne scelga un'altra.
 11. Un movimento che non sa ancora spiegare: lo tocchi, poi **Non è una fattura** e **Metti da parte**. In **Che cos'è** è già indicato **Da chiarire**. Scriva nella **Nota** che cosa deve scoprire e tocchi **Metti da parte**. Il movimento resta da fare e sta con la sua nota in cima all'elenco. Quando sa che cos'è, lo tocchi e decida come per ogni altro.
-12. Un'imposta, un giroconto tra conti propri o un movimento privato: tocchi il movimento, poi **Non è una fattura** e **Metti da parte**. In **Che cos'è** scelga **Imposta**, **Giroconto tra conti propri**, **Privato** o **Altro**, aggiunga una **Nota** (necessaria per **Altro**) e tocchi **Metti da parte**. La nota scritta un passo prima è già lì.
+12. Un'imposta, un giroconto tra conti propri o un movimento privato: tocchi il movimento, poi **Non è una fattura** e **Metti da parte**. In **Che cos'è** scelga **Imposta**, **Giroconto tra conti propri**, **Privato** o **Altro**, aggiunga una **Nota** (necessaria per **Altro**) e tocchi **Metti da parte**. La nota scritta un passo prima è già lì. Il denaro proprio che ha versato nell'attività o ne ha prelevato non si mette da parte, si registra: vedere [Denaro proprio versato o prelevato](help:user.money.bank.own).
 13. Un incasso che un cliente ha già dichiarato e che avete accettato: toccate il movimento. In **Pagamenti dichiarati dal cliente** il pagamento dello stesso importo compare per primo, con il giorno in cui dice di aver pagato e quante fatture ha saldato; se è l'unico, è già scelto. Toccate **Confermi**.
 14. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate il pulsante che indica l'importo. Una nota di credito rimborsata in più parti compare una volta per ogni parte: ogni movimento rimborsa una parte, e DesKilo mostra quanto resta da rimborsare.
 15. Un giroconto tra i vostri conti: toccate il movimento che ha lasciato un conto. **Un giroconto tra i Suoi conti?** propone i movimenti degli altri conti dello stesso importo entro i giorni della finestra di abbinamento, prima i bonifici della banca, il primo scelto. Toccate **Abbinarli**, oppure **Decidere diversamente** per passare alle altre scelte.
@@ -3609,6 +3611,30 @@ La banca del Suo terminale paga le vendite con carta qualche giorno dopo, spesso
 - **Ha registrato prima un pagamento simile come «Interessi o altro ricavo»?** Allora la vendita conta due volte. Annulli prima quella registrazione: tocchi il movimento, poi il simbolo di annullamento accanto alla registrazione. Poi scelga qui i giorni.
 - Quando la banca non ha pagato un giorno dopo dieci giorni, **Il periodo quadra?** lo segnala. Nelle impostazioni dello spazio si possono cambiare questo numero di giorni e fino a quando indietro vengono proposti.
 - Serve il permesso **Emettere fatture e riconciliare pagamenti**. Se due persone assegnano lo stesso movimento nello stesso momento, viene pagato una volta sola.
+
+### Denaro proprio versato o prelevato
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei mette denaro proprio nell'attività o ne preleva per sé. Non è né un ricavo né un costo. Registrato qui, sta nei Suoi libri, e il conto bancario del file contabile finisce al saldo che indica la Sua banca.
+
+**Passaggi**
+
+1. Apra [Estratti conto](app:/money/bank) e tocchi il movimento.
+2. Tocchi **Non è una fattura**. Per denaro in entrata tocchi **Denaro proprio versato**. Per denaro in uscita tocchi **Denaro proprio prelevato**.
+3. Legga su quale conto va nella contabilità. Se non ne è ancora scelto uno, la pagina lo dice. Tocchi **Completare i conti**, aggiunga il conto proposto o ne scelga un altro accanto a **Denaro proprio del titolare**, e torni indietro.
+4. Aggiunga una **Nota** se vuole e tocchi il pulsante che indica l'importo, per esempio **Registrare 5.000,00 € come Denaro proprio versato**.
+
+**Da sapere**
+
+- Il risultato e la dichiarazione IVA non cambiano. Le cifre dell'attività lo nominano accanto a ricavi e costi e non lo contano in nessuno dei due.
+- Il conto proposto dipende dal Suo paese e dalla **Forma giuridica** in [Identità legale e fatturazione elettronica](app:/legal-identity). È una proposta: chieda al Suo commercialista. Nulla va su un conto che nessuno ha scelto. Finché non ne è scelto uno, un file per il commercialista che contiene denaro proprio non viene creato e dice perché.
+- Un movimento che ha messo da parte come **Privato** in precedenza resta com'è e non sta nei libri. Per averlo lì, lo tocchi e lo registri come denaro proprio. Nessun altro movimento cambia.
+- Per tornare indietro, tocchi il movimento, poi il simbolo di annullamento accanto alla registrazione, e dica perché. In un periodo chiuso dei libri non si registra e non si annulla nulla. Il denaro in entrata richiede **Emettere fatture e riconciliare pagamenti**, quello in uscita **Registrare i pagamenti ai soci**.
+
+> **Attenzione** Il denaro che passa da un conto bancario dell'attività a un altro non è denaro proprio. Tocchi il movimento in uscita e abbini i due: vedere [Assegnare i movimenti bancari](help:user.money.bank.lines).
+
+**Vedi anche:** [La contabilità](help:user.invoicing.chart-of-accounts) · [Assegnare i movimenti bancari](help:user.money.bank.lines)
 
 ### Catalogo di abbonamenti e carnet
 
@@ -10787,7 +10813,7 @@ Vuole un posto dove provare senza toccare le prenotazioni e le fatture reali. Un
 
 - Il lato di prova si chiama **Prova — per esercitarsi**. Il lato reale è **Reale — le fatture sono dovute**.
 - Ogni documento stampato sul lato di prova porta una filigrana, così non può essere scambiato per uno reale.
-- **Crea il suo gemello** compare solo quando la funzione **Coppie di ambienti** è attiva, e solo per il proprietario. Il rilascio tra i due lati spetta a chi ha i permessi di rilascio.
+- **Crea il suo gemello** compare solo quando la funzione **Coppie di ambienti** è attiva, e solo per il proprietario o un comproprietario. Il rilascio tra i due lati spetta a chi ha i permessi di rilascio.
 - Membri, prenotazioni, fatture e pagamenti non vengono mai copiati tra i lati.
 
 **Vedi anche:** [Entrare in un lato](help:user.advanced.enter-environment) · [Uno spazio di prova](help:user.advanced.test-space)
@@ -10826,7 +10852,7 @@ Sta per cambiare prezzi, regole o la piantina e vuole vedere prima l'effetto. Lo
 
 **Da sapere**
 
-- L'interruttore **Tipo di spazio** in [Impostazioni](app:/settings) (sotto **Governance**) indica di che tipo è uno spazio. Lo vedono solo i proprietari.
+- L'interruttore **Tipo di spazio** in [Impostazioni](app:/settings) (sotto **Governance**) indica di che tipo è uno spazio. Lo vedono solo il proprietario e i comproprietari.
 - Dichiarare reale uno spazio fa comparire **Dichiarare reale questo spazio?** — il banner scompare e i documenti perdono la filigrana. Le fatture già emesse conservano la filigrana che avevano.
 - Lo dichiari reale solo quando le fatture che escono dallo spazio sono davvero dovute.
 - **Decidere come seconda persona (lato di prova)**: su un lato di prova che non è mai stato reale, il suo proprietario prende le decisioni che attendono una seconda persona: una richiesta, una fattura fornitore, un pagamento, un credito, una nota di credito. La pagina dice chi deciderebbe sul lato reale, e la cronologia riporta che si è deciso da soli sul lato di prova. Uno spazio che è stato reale continua a chiedere alla sua seconda persona, anche dopo il passaggio a prova.
@@ -11069,7 +11095,7 @@ Decide quali servizi uno spazio offre agli assistenti.
 1. Apra [Accesso degli assistenti](app:/settings/assistants).
 2. Attivi **Offri i servizi per assistenti**.
 3. Sotto **Dati su cui un assistente può agire**, scelga **Solo i propri dati** o **Tutto lo spazio**.
-4. Spunti le operazioni, per gruppi: **Prenotazioni e conto personali**, **Richieste finanziarie**, **Richieste di iscrizione**, **Convalide**, **Corsi, appuntamenti e clienti**.
+4. Spunti le operazioni, per gruppi: **Prenotazioni e conto personali**, **Finanze**, **Richieste di iscrizione**, **Convalide**, **Configurazione dello spazio**, **Corsi, appuntamenti e clienti**.
 5. Tocchi **Salva**.
 
 **Da sapere**
@@ -11759,6 +11785,12 @@ Vuole avere un quadro d’insieme prima di scegliere qualsiasi cosa. DesKilo rag
 La guida alla configurazione resta nel menu, sotto **Configurare lo spazio** > **Configurare lo spazio**. Indica il primo obiettivo della Sua attività e i passi che lo precedono, al massimo due, con una riga come «1 di 2 fatti». Solo questi servono per cominciare. Ciò che può aspettare si trova sotto **Più tardi**, ciò che è concluso sotto **Fatto**. Raggiunto l’obiettivo, il suo titolo scompare. **Controlla e apri** mostra che cosa è pronto e che cosa resta da fare. Veda [il primo obiettivo di ogni tipo di attività](help:user.start.questionnaire).
 
 La guida dice anche se quella prima prenotazione o fattura è davvero possibile. Una frase come **Può ricevere la Sua prima prenotazione.** significa che DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
+
+Quando tutto il necessario è fatto, **Controlla e apri** ha il pulsante **Aprire**. Un’attività di prova senza lato reale diventa essa stessa quella reale: DesKilo chiede **Dichiarare reale questo spazio?** e, dopo il Suo sì, la pagina dice **Questa attività è aperta.** Può farlo solo il proprietario o un comproprietario.
+
+- I dati di esempio devono sparire prima. Finché ce ne sono, la pagina lo dice e ha **Cancella i dati di esempio** al posto del pulsante.
+- Un’attività che ha avuto una volta una data scelta resta di prova. Inizi davvero con una nuova.
+- In una coppia, il lato di prova resta di prova. **Aprire** La porta al lato reale, dove sceglie in [Distribuzione](app:/deployment) che cosa copiare. Se **Distribuzioni** è disattivata lì, tocchi prima **Attivare**.
 
 Vuole conoscere la strada più breve verso uno spazio prenotabile. L’app tiene un elenco di preparazione chiamato **Configurazione di questo spazio** e, nella schermata Prenota, indica ai proprietari che cosa manca con «Prima che qualcuno possa prenotare qui».
 
@@ -13842,7 +13874,9 @@ L'app consente a un assistente come Claude o ChatGPT di agire per un membro tram
 | Il membro | Ogni membro | Chiede una volta l'approvazione e sceglie questo spazio. |
 | Una richiesta con effetti | Il membro, sul proprio dispositivo | Conferma la richiesta esatta, che segue comunque le Sue regole di convalida. |
 
-L'assistente di un membro lavora sui dati di quel membro: trovare e descrivere i posti liberi, preferiti e valutazioni, prenotare, modificare o annullare la propria prenotazione, chiedere di eliminare una prenotazione iniziata, fare check-in e check-out, leggere il proprio estratto conto e le proprie fatture, elencare e risolvere le convalide richieste. Alcune richieste (emissione di fattura, annullamento di fattura, rimborso, cambio di stato di un membro, quota di abbonamento) sono riservate al personale: richiedono i diritti del personale, la conferma della persona nell'app e poi le Sue regole di convalida. Non esiste alcuna operazione che configuri uno spazio: non può attivare una funzione, impostare una tariffa, cambiare un ruolo né costruire una planimetria. Non può configurare lo spazio al posto Suo e agisce solo entro ciò che Lei espone.
+L'assistente di un membro lavora sui dati di quel membro: trovare e descrivere i posti liberi, preferiti e valutazioni, prenotare, modificare o annullare la propria prenotazione, chiedere di eliminare una prenotazione iniziata, fare check-in e check-out, leggere il proprio estratto conto e le proprie fatture, elencare e risolvere le convalide richieste. Alcune richieste (emissione di fattura, annullamento di fattura, rimborso, cambio di stato di un membro, quota di abbonamento) sono riservate al personale: richiedono i diritti del personale, la conferma della persona nell'app e poi le Sue regole di convalida.
+
+Un assistente può anche aiutare a configurare il Suo spazio, per una persona che può modificare queste impostazioni. Dice a che punto è la configurazione, spiega un passo e propone modifiche: i livelli e le aggiunte sotto **Che cosa fa la Sua attività**, il fuso orario, la lingua e l'indirizzo, gli orari di apertura e i giorni di chiusura, i diritti quotidiani dei membri, un invito, un nuovo piano di abbonamento, la numerazione dei documenti e il conto bancario. Nulla cambia prima che quella persona confermi nell'app proprio quella modifica. Per questo, in [Che cosa possono fare gli assistenti](help:user.advanced.assistants-policy), spunti ciò in cui può aiutare sotto **Configurazione dello spazio** e, per un piano di abbonamento o il conto bancario, sotto **Finanze**, e scelga **Tutto lo spazio**. Un assistente non può creare un'attività, inserire l'identità legale o le aliquote IVA, stabilire prezzi, servizi o l'orario dei corsi, concedere un altro diritto né disegnare la planimetria, e non accetta mai una password o una chiave. Agisce solo entro ciò che Lei espone.
 
 **Da sapere**
 

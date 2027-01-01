@@ -59,7 +59,7 @@
   "@biSessionsWaitingCounted": {
     "description": "How the waiting list is counted"
   },
-  "biSessionsPlacesTaken": "{taken} of {offered} places taken",
+  "biSessionsPlacesTaken": "{taken} of {offered, plural, one{{offered} place} other{{offered} places}} taken",
   "@biSessionsPlacesTaken": {
     "description": "The two sides of the fill rate",
     "placeholders": {
@@ -67,11 +67,11 @@
         "type": "String"
       },
       "offered": {
-        "type": "String"
+        "type": "num"
       }
     }
   },
-  "biSessionsCame": "{came} of {marked} people came",
+  "biSessionsCame": "{came} of {marked, plural, one{{marked} person} other{{marked} people}} came",
   "@biSessionsCame": {
     "description": "The two sides of attendance",
     "placeholders": {
@@ -79,7 +79,7 @@
         "type": "String"
       },
       "marked": {
-        "type": "String"
+        "type": "num"
       }
     }
   },

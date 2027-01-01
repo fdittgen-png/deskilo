@@ -245,7 +245,7 @@ class _ProviderCardState extends ConsumerState<_ProviderCard> {
       return;
     }
     if (!mounted) return;
-    AppSnack.success(context, l10n.payConfigSettlementsFetched('${result?.imported ?? 0}'));
+    AppSnack.success(context, l10n.payConfigSettlementsFetched(result?.imported ?? 0));
     // #3510: what the fetch refused is read with the rest of the reviews.
     ref.invalidate(settlementReviewListProvider(workspace.id));
   }

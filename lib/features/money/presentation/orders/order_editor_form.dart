@@ -69,14 +69,15 @@ class OrderEditorForm extends ChangeNotifier {
 
   void changed() => notifyListeners();
 
-  /// Takes the working draft of [order] into the form (once), without telling anyone: it runs while the screen builds.
+  /// Takes the working draft of [order] into the form (once), without telling anyone: it runs while the screen builds. An
+  /// order without a draft leaves the form waiting for one (#5837).
   void load(CustomerOrder order) {
+    final draft = order.draft;
+    if (draft == null) return;
     loaded = true;
     // what was saved stands, also an order saved for no project
     proposal.decided();
     savedProjectTitle = order.projectTitle;
-    final draft = order.draft;
-    if (draft == null) return;
     doc
       ..subject = order.subjectId
       ..startDate = draft.orderedOn

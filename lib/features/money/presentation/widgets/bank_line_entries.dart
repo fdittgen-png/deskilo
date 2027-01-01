@@ -112,7 +112,7 @@ class BankEntryRows extends StatelessWidget {
           ListTile(
             key: ValueKey('bank-entry-${e.id}'),
             contentPadding: EdgeInsets.zero,
-            title: Text('${bankEntryName(l10n, e)} · ${money.formatMinor(e.amountCents)}'),
+            title: Text('${bankEntryName(l10n, e, moneyIn: line.isMoneyIn)} · ${money.formatMinor(e.amountCents)}'),
             subtitle: Text(
               [
                 format.dates(DateShape.date).format(e.day),
@@ -126,7 +126,7 @@ class BankEntryRows extends StatelessWidget {
                 ? null
                 : IconButton(
                     key: ValueKey('bank-entry-undo-${e.id}'),
-                    tooltip: l10n.bankEntryUndoTooltip(bankEntryName(l10n, e)),
+                    tooltip: l10n.bankEntryUndoTooltip(bankEntryName(l10n, e, moneyIn: line.isMoneyIn)),
                     icon: const Icon(Icons.undo),
                     onPressed: () => _undo(context, e, undoing!),
                   ),

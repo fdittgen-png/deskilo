@@ -7,9 +7,12 @@
 // a source (the condition stays on the list after its notice is read), or a
 // notice only. A source registered without a row, a row naming no source, or
 // a new event type nobody classified fails here, so the list cannot quietly
-// fall behind the features that make work.
+// fall behind the features that make work. Every decision has a question that
+// says what is decided.
 import 'dart:io';
 
+import 'package:deskilo/app/attention_decision_words.dart';
+import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
 import 'package:deskilo/features/workspace/providers/attention_sources.dart';
@@ -262,6 +265,23 @@ void main() {
       expect(value.reason, isNotNull, reason: key);
       expect(value.reason!.trim(), isNotEmpty, reason: key);
     }
+  });
+
+  test('every decision asks a question that says what is decided, and nothing '
+      'else does', () {
+    const facts = (who: 'Ann', mine: false, amount: '1', what: 'Coffee');
+    expect(
+      {
+        for (final type in EventType.values)
+          if (decisionQuestion(englishL10n, type, facts) != null) type,
+      },
+      {
+        for (final MapEntry(:key, :value) in _eventTypes.entries)
+          if (value is _Decision) key,
+      },
+      reason: 'a decision without a question reads "Decide: Payment"; add '
+          'it to attention_decision_words.dart',
+    );
   });
 
   test('every event type is classified, and a condition names a registered '

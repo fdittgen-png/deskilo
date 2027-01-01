@@ -356,7 +356,7 @@ class DemoTillSale {
       itemId: itemId,
       name: name,
       quantity: '1',
-      unit: 'pc',
+      unit: 'piece',
     );
     final d = await draft(workspaceId, requestId: id, lines: [line]);
     await finalize(

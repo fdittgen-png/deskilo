@@ -210,11 +210,12 @@ class BiDashboardView extends StatelessWidget {
           series: c.series,
           forecast: c.forecast,
           format: c.format,
+          counts: c.counts,
           periodLabel: c.periodLabel,
           shortLabel: c.shortLabel,
           projectedLabel: c.projectedLabel,
           noDataLabel: c.noDataLabel,
-          partialLabel: c.partialLabel,
+          standingLabel: c.standingLabel,
         ),
         Padding(
           padding: const EdgeInsets.only(top: AppSpacing.xs),
@@ -243,7 +244,7 @@ class BiDashboardView extends StatelessWidget {
               c.bars.firstWhere((b) => b.bar == bar).change,
           direction: (bar) =>
               c.bars.firstWhere((b) => b.bar == bar).direction,
-          partialLabel: c.partialLabel,
+          standingLabel: c.standingLabel,
           noDataLabel: c.noDataLabel,
         ),
         for (final comp in c.compositions) ...[

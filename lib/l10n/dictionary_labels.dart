@@ -753,4 +753,10 @@ extension DictionaryLabels on AppLocalizations {
     'counterpartyCode' => jpkKrPdFieldCounterpartyCode,
     _ => field,
   };
+
+  /// What was decided alone, for the [kind] of the decision; a kind nobody listed here has its words in one message.
+  String soleDecisionLabel(String kind) => switch (kind) {
+    'creditTakenBack' => supplierCreditNoteTakenBack,
+    _ => soleDecisionWhat(kind),
+  };
 }

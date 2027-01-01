@@ -149,6 +149,10 @@
   "@deployEntityFeatures": {
     "description": "#988/#990 deployments: deployEntityFeatures"
   },
+  "deployEntityUnknown": "Otra parte de la configuración",
+  "@deployEntityUnknown": {
+    "description": "A part of the configuration this app has no name for: the server is newer than the app"
+  },
   "helpTopicDeployment": "Desplegar",
   "helpTopicEnvironments": "Entornos",
   "deployEntityFieldDefinitions": "Las preguntas del espacio",

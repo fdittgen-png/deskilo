@@ -19,6 +19,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import 'bi_analysis.dart';
+import 'bi_axis.dart';
 import 'bi_report_content.dart';
 import 'bi_report_definition.dart';
 import 'bi_report_print.dart';
@@ -132,17 +133,11 @@ List<pw.Widget> _section(BiDashboardContent c) => [
 pw.Widget _evolution(BiDashboardContent c) {
   final points = c.series.points;
   final fc = c.forecast?.points ?? const <BiForecastPoint>[];
-  final values = <double>[
-    for (final p in points)
-      if (p.value != null) p.value!.toDouble(),
-    for (final f in fc) ...[f.low, f.high],
-  ];
-  if (values.isEmpty) {
+  final axis = BiAxis.of(c.series, c.forecast, whole: c.counts);
+  if (axis == null) {
     return PdfText(c.noDataLabel, style: const pw.TextStyle(fontSize: 9));
   }
-  final lo = math.min(0.0, values.reduce(math.min));
-  var hi = values.reduce(math.max);
-  if (hi <= lo) hi = lo + 1;
+  final (lo, hi) = (axis.low, axis.high);
   final count = points.length + fc.length;
   const height = 120.0;
   final labels = [
@@ -274,7 +269,7 @@ List<pw.Widget> _bars(BiDashboardContent c) {
             PdfText(
               '${c.kindLabel(b.bar.kind)} · ${c.periodLabel(b.bar.period)} — '
               '${b.bar.value == null ? c.noDataLabel : c.format(b.bar.value!)}'
-              '${b.bar.partial ? ' · ${c.partialLabel}' : ''}'
+              '${switch (c.standingLabel(b.bar.standing)) { final said? => ' · $said', null => '' }}'
               '${b.change == null ? '' : '  (${b.change})'}',
               style: const pw.TextStyle(fontSize: 9),
             ),

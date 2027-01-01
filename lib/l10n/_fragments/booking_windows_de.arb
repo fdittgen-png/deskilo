@@ -88,7 +88,7 @@
   "@settingHintPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingUnitEntries": "Einträge",
+  "settingUnitEntries": "{count, plural, one{Eintrag} other{Einträge}}",
   "@settingUnitEntries": {
     "description": "#2486 settings: Unit."
   }

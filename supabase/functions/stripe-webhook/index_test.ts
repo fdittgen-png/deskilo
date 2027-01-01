@@ -25,7 +25,7 @@ function fakeAdmin(opts: {
       const result = table === "payment_intents"
         ? opts.intent ?? { data: { workspace_id: "ws-1" }, error: null }
         : opts.credentials ??
-          { data: { config: { webhook_secret: SECRET } }, error: null };
+          { data: { config: { webhook_secret: SECRET, secret_key: "sk_test_1" } }, error: null };
       const chain = {
         select: () => chain,
         eq: () => chain,
@@ -59,7 +59,8 @@ async function call(
   fake: ReturnType<typeof fakeAdmin>,
   event: Record<string, unknown>,
   env: Record<string, string> = {},
-  fetchFn?: typeof fetch,
+  // Stripe has no fee of the payment yet, unless a test says other
+  fetchFn: typeof fetch = () => Promise.resolve(stripeIntent(null)),
 ) {
   const body = JSON.stringify(event);
   const req = new Request("http://x/stripe-webhook", {
@@ -117,7 +118,7 @@ Deno.test("a credential lookup failure is a 500, never the env fallback", async 
 
 Deno.test("a deliberately absent workspace secret may use the installation's", async () => {
   const fake = fakeAdmin({ credentials: { data: null, error: null } });
-  const res = await call(fake, paid(), { STRIPE_WEBHOOK_SECRET: SECRET });
+  const res = await call(fake, paid(), { STRIPE_WEBHOOK_SECRET: SECRET, STRIPE_SECRET_KEY: "sk_test_1" });
   assertEquals(res.status, 200);
   assertEquals(fake.rpcCalls, ["settle_online_payment"]);
 });
@@ -162,7 +163,7 @@ Deno.test("every v1 signature is tried: valid first or last, both settle", async
     const fake = fakeAdmin({});
     const req = new Request("http://x", { method: "POST", body, headers: { "stripe-signature": header } });
     // deno-lint-ignore no-explicit-any
-    const res = await handle(req, { admin: () => fake.admin as any, env: () => undefined, nowS: () => NOW });
+    const res = await handle(req, { admin: () => fake.admin as any, env: () => undefined, nowS: () => NOW, fetch: () => Promise.resolve(stripeIntent(null)) });
     assertEquals([res.status, fake.rpcCalls], [200, ["settle_online_payment"]], header);
   }
 });
@@ -190,9 +191,6 @@ Deno.test("the answers before verification all carry one body", async () => {
 // #2380 -- what Stripe kept of a paid payment is recorded once, read from the
 // balance transaction of the payment intent's latest charge (the issue's
 // fixture: gross 120.00, fee 3.78, net 116.22).
-const withKey = {
-  credentials: { data: { config: { webhook_secret: SECRET, secret_key: "sk_test_1" } }, error: null },
-};
 const balanceTransaction = {
   id: "txn_1", object: "balance_transaction", amount: 12000, fee: 378, net: 11622, currency: "eur",
 };
@@ -200,7 +198,7 @@ const stripeIntent = (bt: unknown) =>
   new Response(JSON.stringify({ id: "pi_1", latest_charge: { id: "ch_1", balance_transaction: bt } }), { status: 200 });
 
 Deno.test("a paid session records the fee and net Stripe kept, once", async () => {
-  const fake = fakeAdmin(withKey);
+  const fake = fakeAdmin({});
   const urls: string[] = [];
   const headers: string[] = [];
   const fetchFn: typeof fetch = (input, init) => {
@@ -215,14 +213,14 @@ Deno.test("a paid session records the fee and net Stripe kept, once", async () =
 });
 
 Deno.test("a payment Stripe has no balance transaction for yet records nothing and is acknowledged", async () => {
-  const fake = fakeAdmin(withKey);
+  const fake = fakeAdmin({});
   const res = await call(fake, paid(), {}, () => Promise.resolve(stripeIntent(null)));
   assertEquals(res.status, 200);
   assertEquals(fake.rpcCalls, ["settle_online_payment"]);
 });
 
 Deno.test("a failed Stripe read is a 500 after the settlement, so Stripe redelivers", async () => {
-  const fake = fakeAdmin(withKey);
+  const fake = fakeAdmin({});
   const res = await call(fake, paid(), {}, () => Promise.resolve(new Response("{}", { status: 503 })));
   assertEquals(res.status, 500);
   assertEquals(res.text, "fee_read_failed");
@@ -231,7 +229,7 @@ Deno.test("a failed Stripe read is a 500 after the settlement, so Stripe redeliv
 
 for (const status of [403, 404]) {
   Deno.test(`a ${status} on the fee read (a key Stripe refuses) is logged and answered 2xx: no endless retries`, async () => {
-    const fake = fakeAdmin(withKey);
+    const fake = fakeAdmin({});
     const res = await call(fake, paid(), {}, () => Promise.resolve(new Response("{}", { status })));
     assertEquals(res.status, 200);
     assertEquals(fake.rpcCalls, ["settle_online_payment"]);
@@ -239,30 +237,30 @@ for (const status of [403, 404]) {
 }
 
 Deno.test("a 429 on the fee read is transient: 500, Stripe redelivers", async () => {
-  const fake = fakeAdmin(withKey);
+  const fake = fakeAdmin({});
   const res = await call(fake, paid(), {}, () => Promise.resolve(new Response("{}", { status: 429 })));
   assertEquals(res.status, 500);
 });
 
 Deno.test("a network failure on the fee read is transient: 500", async () => {
-  const fake = fakeAdmin(withKey);
+  const fake = fakeAdmin({});
   const res = await call(fake, paid(), {}, () => Promise.reject(new Error("socket")));
   assertEquals(res.status, 500);
   assertEquals(res.text, "fee_read_failed");
 });
 
 Deno.test("a fee the database refuses is a 500, never an ok", async () => {
-  const fake = fakeAdmin({ ...withKey, rpc: { record_provider_fee_v1: { data: null, error: { message: "the provider reported another fee" } } } });
+  const fake = fakeAdmin({ rpc: { record_provider_fee_v1: { data: null, error: { message: "the provider reported another fee" } } } });
   const res = await call(fake, paid(), {}, () => Promise.resolve(stripeIntent(balanceTransaction)));
   assertEquals(res.status, 500);
   assertEquals(res.text, "fee_record_failed");
 });
 
-Deno.test("with no Stripe key the settlement stands and no fee is read", async () => {
-  const fake = fakeAdmin({});
+Deno.test("with no Stripe key the settlement stands, no fee is read and Stripe sends it again", async () => {
+  const fake = fakeAdmin({ credentials: { data: { config: { webhook_secret: SECRET } }, error: null } });
   let called = false;
   const res = await call(fake, paid(), {}, () => { called = true; return Promise.resolve(stripeIntent(balanceTransaction)); });
-  assertEquals(res.status, 200);
+  assertEquals(res.status, 503);
   assertEquals(called, false);
   assertEquals(fake.rpcCalls, ["settle_online_payment"]);
 });
@@ -298,7 +296,8 @@ Deno.test("a payout event signed by a workspace's secret is recorded, not looked
 Deno.test("a payout event nobody's secret signed is acknowledged, not retried", async () => {
   const admin = {
     from: () => {
-      const chain = { select: () => chain, eq: () => Promise.resolve({ data: [], error: null }) };
+      const others = [{ workspace_id: "ws-1", config: { webhook_secret: "whsec_other", secret_key: "sk_t" } }];
+      const chain = { select: () => chain, eq: () => Promise.resolve({ data: others, error: null }) };
       return chain;
     },
     rpc: () => Promise.resolve({ data: null, error: null }),

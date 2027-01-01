@@ -631,6 +631,7 @@ Quand votre objectif est atteint, une carte le dit, par exemple **Votre premier 
 - Une fois l’objectif atteint, son titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
 - Ouvrir une étape ne la termine pas. Ce que vous enregistrez, si.
 - Sous la liste, **Ce que fait votre entreprise** change les fonctionnalités que vous utilisez, et **Vérifier et ouvrir** montre ce qui est prêt, ce qui reste à faire et ce qui est public. **Réglages avancés** se trouve replié en dessous.
+- **Ouvrir**, sous **Vérifier et ouvrir**, rend réelle une entreprise de test après une seule question. Seul son propriétaire ou un copropriétaire peut le faire. Dans une paire, le bouton vous mène au côté réel, où vous choisissez ce qui est copié. Voir [ce qui est nécessaire](help:setup.before.necessary).
 - Sur un téléphone, une barre en bas ramène au guide et mène à l’étape suivante. Dans une fenêtre large, la liste reste à côté de la page de l’étape.
 - Quand vous choisissez le pays, dans **Nom, pays et fuseau horaire** ou pour une autre entreprise, une phrase dit si les factures, les factures électroniques et la déclaration de TVA y sont prêtes. **Plus** ouvre les détails.
 - Le guide de mise en place en ligne est une documentation, pas un formulaire de configuration séparé.

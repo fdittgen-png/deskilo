@@ -194,10 +194,10 @@ pw.Table(
                       pw.Padding(
                         padding: const pw.EdgeInsets.symmetric(
                             vertical: 5, horizontal: 8),
-                        // A credit line is money moving, not a supply: it
-                        // carries no rate to print.
+                        // A line of money carries no rate to print; what is
+                        // sold or given back does.
                         child: PdfText(
-                            line.amountCents > 0
+                            sheet.supplies.contains(line)
                                 ? ratePercent(line.vatPercent)
                                 : '',
                             textAlign: pw.TextAlign.right,

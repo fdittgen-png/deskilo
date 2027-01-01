@@ -3,6 +3,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/exact_quantity_read.dart';
+import '../domain/optional_code_read.dart';
 import '../domain/stock_operations.dart';
 import 'stock_rpc.dart';
 
@@ -184,7 +185,7 @@ class SupabaseStockOperations implements StockOperations {
 
   StockLotProposal _lot(JsonReader r) => StockLotProposal(
     lotId: r.stringOrNull('lot_id'),
-    lotCode: r.stringOrNull('lot_code'),
+    lotCode: r.codeOrNull('lot_code'),
     expiresOn: r.stringOrNull('expires_on'),
     expired: r.boolOr('expired', fallback: false),
     available: r.exactQuantity('available'),

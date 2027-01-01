@@ -3,18 +3,18 @@
   "@biVendorSpendTitle": {
     "description": "#3294 step 2 vendor analytics"
   },
-  "biVendorSpendBasis": "{documents} documents from {suppliers} suppliers; the {top} largest: {topCost}",
+  "biVendorSpendBasis": "{documents, plural, one{{documents} document} other{{documents} documents}} from {suppliers, plural, one{{suppliers} supplier} other{{suppliers} suppliers}}; {top, plural, one{the largest} other{the {top} largest}}: {topCost}",
   "@biVendorSpendBasis": {
     "description": "#3294 step 2 vendor analytics",
     "placeholders": {
       "documents": {
-        "type": "String"
+        "type": "int"
       },
       "suppliers": {
-        "type": "String"
+        "type": "int"
       },
       "top": {
-        "type": "String"
+        "type": "int"
       },
       "topCost": {
         "type": "String"
@@ -67,7 +67,7 @@
   "@biVendorPunctualityTitle": {
     "description": "#3294 step 2 vendor analytics"
   },
-  "biVendorPunctualityBasis": "{onTime} of {settled} settled bills paid by their due date",
+  "biVendorPunctualityBasis": "{onTime} of {settled, plural, one{{settled} settled bill} other{{settled} settled bills}} paid by the due date",
   "@biVendorPunctualityBasis": {
     "description": "#3294 step 2 vendor analytics",
     "placeholders": {
@@ -75,7 +75,7 @@
         "type": "String"
       },
       "settled": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -163,12 +163,15 @@
   "@biVendorLagTitle": {
     "description": "#3294 step 2 vendor analytics"
   },
-  "biVendorLagBasis": "{documents} bills; median {median} days, 90th percentile {p90}",
+  "biVendorLagBasis": "{documents, plural, one{{documents} bill} other{{documents} bills}}; median {days, plural, one{{median} day} other{{median} days}}, 90th percentile {p90}",
   "@biVendorLagBasis": {
-    "description": "#3294 step 2 vendor analytics",
+    "description": "#3294 step 2 vendor analytics; days is the median for the plural, median its text or a dash",
     "placeholders": {
       "documents": {
-        "type": "String"
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
       },
       "median": {
         "type": "String"

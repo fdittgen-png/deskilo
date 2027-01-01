@@ -634,6 +634,26 @@
   "@acctKindBankIncome": {
     "description": "Accounting: the posting kind of an income booked from a movement of the bank, without an invoice."
   },
+  "acctKindOwnMoneyIn": "Own money put in",
+  "@acctKindOwnMoneyIn": {
+    "description": "Accounting and the bank page: money the owner put into the business, as the kind of its posting and as what a movement of the bank is booked as."
+  },
+  "acctKindOwnMoneyOut": "Own money taken out",
+  "@acctKindOwnMoneyOut": {
+    "description": "Accounting and the bank page: money the owner took out of the business, as the kind of its posting and as what a movement of the bank is booked as."
+  },
+  "bookRoleOwnMoney": "Own money of the owner",
+  "@bookRoleOwnMoney": {
+    "description": "Accounting: the role of the account of what the owner puts into the business or takes out of it."
+  },
+  "bookQualifierOwnMoneyIn": "put in",
+  "@bookQualifierOwnMoneyIn": {
+    "description": "Accounting: after the role of the owner's own money, as in \"Own money of the owner · put in\"."
+  },
+  "bookQualifierOwnMoneyOut": "taken out",
+  "@bookQualifierOwnMoneyOut": {
+    "description": "Accounting: after the role of the owner's own money, as in \"Own money of the owner · taken out\"."
+  },
   "bookRoleCash": "Cash in the till",
   "@bookRoleCash": {
     "description": "Accounting: the role of the account of the cash in the drawer of the till."

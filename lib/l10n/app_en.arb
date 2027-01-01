@@ -774,6 +774,10 @@
   "@accountingExportsFingerprint": {
     "description": "#3616 export history column: the start of the file's sha256"
   },
+  "accountingExportsFormatOther": "Another format",
+  "@accountingExportsFormatOther": {
+    "description": "The format of a file in the log of exports that this app no longer offers"
+  },
   "accountingExportsRows": "Rows",
   "@accountingExportsRows": {
     "description": "#3616 export history column: the rows in the file"
@@ -781,6 +785,18 @@
   "accountingExportsTitle": "Exports",
   "@accountingExportsTitle": {
     "description": "#3616 the export history page title (short: the top bar holds it)"
+  },
+  "accountingExportsWrong": "Files made before {day} count a deposit or a cancelled rental that an invoice takes off as a payment, and a month with payments only as a sale taken back. Export these again and tell your accountant: {files}",
+  "@accountingExportsWrong": {
+    "description": "Above the log of the files for the accountant: the files of the past that state an invoice wrongly. files is a list of periods with the format and the day of each file.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      }
+    }
   },
   "accountingJournalBank": "Bank",
   "@accountingJournalBank": {
@@ -1280,6 +1296,14 @@
   "acctKindOther": "Other entry",
   "@acctKindOther": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
+  },
+  "acctKindOwnMoneyIn": "Own money put in",
+  "@acctKindOwnMoneyIn": {
+    "description": "Accounting and the bank page: money the owner put into the business, as the kind of its posting and as what a movement of the bank is booked as."
+  },
+  "acctKindOwnMoneyOut": "Own money taken out",
+  "@acctKindOwnMoneyOut": {
+    "description": "Accounting and the bank page: money the owner took out of the business, as the kind of its posting and as what a movement of the bank is booked as."
   },
   "acctKindReceipt": "Payment received",
   "@acctKindReceipt": {
@@ -2659,7 +2683,7 @@
   },
   "assignPaymentActionFor": "Assign {amount} to invoices",
   "@assignPaymentActionFor": {
-    "description": "#3671: assign a payment to invoices (assignPaymentActionFor)",
+    "description": "#3671: assign a payment to invoices (assignPaymentActionFor); an amount of money [not a count: amount]",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -3160,6 +3184,307 @@
       }
     }
   },
+  "attentionAskAbsence": "Approve the absence of {who}?",
+  "@attentionAskAbsence": {
+    "description": "What needs you: the question a waiting decision asks. Somebody asks to be away.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskCommitmentVariance": "Accept a bill {amount} above the agreed rent?",
+  "@attentionAskCommitmentVariance": {
+    "description": "What needs you: the question a waiting decision asks. A bill above the rent the contract expects; the amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskExpense": "Accept the expense of {amount} from {who}?",
+  "@attentionAskExpense": {
+    "description": "What needs you: the question a waiting decision asks. An expense somebody paid for the business; the amount arrives formatted.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskExpenseRepartition": "Share an expense of {amount} among the members?",
+  "@attentionAskExpenseRepartition": {
+    "description": "What needs you: the question a waiting decision asks. An expense the members share; the amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskExpenseSchedule": "Accept the recurring expense of {amount} from {who}?",
+  "@attentionAskExpenseSchedule": {
+    "description": "What needs you: the question a waiting decision asks. An expense that comes back every month or so; the amount arrives formatted.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskInvoiceIssue": "Issue the invoice to {who}?",
+  "@attentionAskInvoiceIssue": {
+    "description": "What needs you: the question a waiting decision asks. An invoice to send out.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskInvoicePayment": "Assign the payment of {amount} to the invoice to {who}?",
+  "@attentionAskInvoicePayment": {
+    "description": "What needs you: the question a waiting decision asks. A payment that was matched to an invoice; the amount arrives formatted.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskInvoiceVoid": "Cancel the invoice to {who}?",
+  "@attentionAskInvoiceVoid": {
+    "description": "What needs you: the question a waiting decision asks. An invoice to cancel.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskInvoiceWriteoff": "Give up the {amount} {who} still owes on an invoice?",
+  "@attentionAskInvoiceWriteoff": {
+    "description": "What needs you: the question a waiting decision asks. The rest of an invoice paid in part, to be given up; the amount arrives formatted.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskLateCheckIn": "Was {who} at the class?",
+  "@attentionAskLateCheckIn": {
+    "description": "What needs you: the question a waiting decision asks. Somebody checked in to a class after its attendance was closed.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskLease": "Change the lease of {premises} as asked?",
+  "@attentionAskLease": {
+    "description": "What needs you: the question a waiting decision asks. The notice of a lease, or another rent; premises is the name of the place.",
+    "placeholders": {
+      "premises": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskMatrix": "Change what the roles may do?",
+  "@attentionAskMatrix": {
+    "description": "What needs you: the question a waiting decision asks. The rights of the roles."
+  },
+  "attentionAskMemberJoin": "Let {who} join?",
+  "@attentionAskMemberJoin": {
+    "description": "What needs you: the question a waiting decision asks. Somebody who asks to join the business.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskMemberStatus": "Change the membership of {who}?",
+  "@attentionAskMemberStatus": {
+    "description": "What needs you: the question a waiting decision asks. A membership to pause, end or take up again.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskPayment": "{mine, select, yes{Have you paid {amount}?} other{Has {who} paid {amount}?}}",
+  "@attentionAskPayment": {
+    "description": "What needs you: the question a waiting decision asks. A payment somebody recorded; mine is yes when the reader is who is said to have paid; the amount arrives formatted.",
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskPaymentTerms": "Change the payment conditions for {who}?",
+  "@attentionAskPaymentTerms": {
+    "description": "What needs you: the question a waiting decision asks. Other payment conditions for a member.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskPriceNegotiation": "Give {who} the prices proposed?",
+  "@attentionAskPriceNegotiation": {
+    "description": "What needs you: the question a waiting decision asks. Prices of their own for a member.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskProjectTime": "Accept the time {who} recorded on a project?",
+  "@attentionAskProjectTime": {
+    "description": "What needs you: the question a waiting decision asks. Time somebody recorded on a project.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskQuota": "Give {who} the extra half-days asked for?",
+  "@attentionAskQuota": {
+    "description": "What needs you: the question a waiting decision asks. Half-days beyond the subscription.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskRefund": "Pay {amount} back to {who}?",
+  "@attentionAskRefund": {
+    "description": "What needs you: the question a waiting decision asks. Money to pay back to a customer; the amount arrives formatted.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskReservation": "{mine, select, yes{Accept the booking made for you?} other{Accept the booking made for {who}?}}",
+  "@attentionAskReservation": {
+    "description": "What needs you: the question a waiting decision asks. A booking made for somebody by another person; mine is yes when it was made for the reader.",
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskReservationDelete": "Cancel the past booking of {who}?",
+  "@attentionAskReservationDelete": {
+    "description": "What needs you: the question a waiting decision asks. A booking that has begun or is over, to be cancelled.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskRoleChange": "Change the role of {who}?",
+  "@attentionAskRoleChange": {
+    "description": "What needs you: the question a waiting decision asks. Another role for a member.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskRoom": "Give {who} the room asked for?",
+  "@attentionAskRoom": {
+    "description": "What needs you: the question a waiting decision asks. Somebody who gives sessions asks for a room.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskServiceCharge": "{mine, select, yes{Do you accept {amount} for {service}?} other{Charge {who} {amount} for {service}?}}",
+  "@attentionAskServiceCharge": {
+    "description": "What needs you: the question a waiting decision asks. A service somebody used, to be put on their bill; mine is yes when it goes on the reader's own; the amount arrives formatted.",
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskSpaceReservation": "Let {who} book a whole space?",
+  "@attentionAskSpaceReservation": {
+    "description": "What needs you: the question a waiting decision asks. The booking of a whole office, desk or floor.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskSubscription": "Change the subscription of {who}?",
+  "@attentionAskSubscription": {
+    "description": "What needs you: the question a waiting decision asks. Another subscription for a member.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskSubstitute": "Find a substitute for {who}?",
+  "@attentionAskSubstitute": {
+    "description": "What needs you: the question a waiting decision asks. Somebody who gives a session asks not to give it.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskUsageCorrection": "Bill {who} the shorter time asked for?",
+  "@attentionAskUsageCorrection": {
+    "description": "What needs you: the question a waiting decision asks. Somebody who left earlier than the record says and asks to be billed less time.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskUsageRecordDelete": "{mine, select, yes{Remove the usage record about you?} other{Remove the usage record of {who}?}}",
+  "@attentionAskUsageRecordDelete": {
+    "description": "What needs you: the question a waiting decision asks. The record of the time somebody used a place; mine is yes when it is the reader's own.",
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
   "attentionCheckLostBookings": "{count, plural, one{Check 1 booking of yours still without an answer} other{Check {count} bookings of yours still without an answer}}",
   "@attentionCheckLostBookings": {
     "description": "What needs you: the line for bookings this device sent whose answer it never read; the tap opens the booking hub, which asks the server",
@@ -3285,6 +3610,10 @@
   "attentionKindMoney": "Money that leaves",
   "@attentionKindMoney": {
     "description": "What needs you: the heading of the lines about money that leaves (payments to confirm, reminders, refunds)"
+  },
+  "attentionKindMoneyIn": "Money that comes in",
+  "@attentionKindMoneyIn": {
+    "description": "What needs you: heading of the payments to confirm, reminders to share, bank movements to match and other money customers owe or have paid"
   },
   "attentionKindMonth": "A month that closes",
   "@attentionKindMonth": {
@@ -6299,6 +6628,28 @@
   "@bankOutUndoPayment": {
     "description": "#5202 Money-out dialog action on a debit partly mapped: undo one of its payments."
   },
+  "bankOwnMoneyAccount": "In the books it goes to the account {account}.",
+  "@bankOwnMoneyAccount": {
+    "description": "Bank page: the account of the books the owner's own money goes to, number and name.",
+    "placeholders": {
+      "account": {
+        "type": "String",
+        "example": "108000 Compte de l'exploitant"
+      }
+    }
+  },
+  "bankOwnMoneyBody": "Money the owner or a partner puts into the business or takes out of it is no income and no cost. It counts in no result and in no VAT return.",
+  "@bankOwnMoneyBody": {
+    "description": "Bank page, on the page that books a movement as the owner's own money: what that means for the figures."
+  },
+  "bankOwnMoneyNoAccount": "No account is chosen for it in the books yet. You can book it now; a file for the accountant that holds it waits until somebody chooses one.",
+  "@bankOwnMoneyNoAccount": {
+    "description": "Bank page: nobody chose the account of the owner's own money yet; nothing is posted to a guessed one."
+  },
+  "bankOwnMoneyWasPrivate": "This movement was set aside as private: the books do not hold it. Booked here, they do. No other movement changes.",
+  "@bankOwnMoneyWasPrivate": {
+    "description": "Bank page: a movement set aside as Private earlier may be booked as own money, that one alone."
+  },
   "bankPageBack": "Back to the statements",
   "@bankPageBack": {
     "description": "#5136 Tooltip of the button that closes the movements of a statement and returns to the list of statements."
@@ -7625,7 +7976,7 @@
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankInflowsDefinition": "What entered the account: every line of the imported statements booked in the period, duplicates left out.",
+  "biBankInflowsDefinition": "What entered the account: every line of the imported statements booked in the period, duplicates and the owner's own money left out.",
   "@biBankInflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -7637,13 +7988,23 @@
   "@biBankNoStatements": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankOutflowsDefinition": "What left the account: every line of the imported statements booked in the period, duplicates left out.",
+  "biBankOutflowsDefinition": "What left the account: every line of the imported statements booked in the period, duplicates and the owner's own money left out.",
   "@biBankOutflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
   "biBankOutflowsTitle": "Out of the bank",
   "@biBankOutflowsTitle": {
     "description": "#5206 bank figures on the analytics page"
+  },
+  "biBankOwnMoneyApart": "{amount} of the owner's own money, not counted here.",
+  "@biBankOwnMoneyApart": {
+    "description": "Analytics, under what entered or left an account: the owner's own money put in or taken out, which the figure leaves out; the amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "CHF 5,000.00"
+      }
+    }
   },
   "biBankOwnTransferApart": "{amount} moved between own accounts, not counted here.",
   "@biBankOwnTransferApart": {
@@ -8169,15 +8530,15 @@
   "@biCustomerConcentrationDefinition": {
     "description": "#3294 customer analytics"
   },
-  "biCustomerConcentrationOpen": "The {top} largest of {debtors} debtors owe {topOpen} of the {open} owed today, whenever they were invoiced.",
+  "biCustomerConcentrationOpen": "{top, plural, one{The largest} other{The {top} largest}} of {debtors, plural, one{{debtors} debtor} other{{debtors} debtors}} {top, plural, one{owes} other{owe}} {topOpen} of the {open} owed today, whenever they were invoiced.",
   "@biCustomerConcentrationOpen": {
     "description": "#3294 customer analytics",
     "placeholders": {
       "top": {
-        "type": "String"
+        "type": "int"
       },
       "debtors": {
-        "type": "String"
+        "type": "int"
       },
       "topOpen": {
         "type": "String"
@@ -8244,18 +8605,18 @@
       }
     }
   },
-  "biCustomerDunningBasis": "{reminders} reminders on {reminded} of {due} invoices falling due",
+  "biCustomerDunningBasis": "{reminders, plural, one{{reminders} reminder} other{{reminders} reminders}} on {reminded} of {due, plural, one{{due} invoice} other{{due} invoices}} falling due",
   "@biCustomerDunningBasis": {
     "description": "#3294 customer analytics",
     "placeholders": {
       "reminders": {
-        "type": "String"
+        "type": "int"
       },
       "reminded": {
         "type": "String"
       },
       "due": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -8292,7 +8653,7 @@
   "@biCustomerNothingToShare": {
     "description": "#3294 customer analytics"
   },
-  "biCustomerPaidAfterReminder": "{paid} of {reminded} reminded invoices were paid after their first reminder: a sequence in time, not proof that the reminder caused the payment.",
+  "biCustomerPaidAfterReminder": "{paid} of {reminded, plural, one{{reminded} reminded invoice} other{{reminded} reminded invoices}} paid after the first reminder: a sequence in time, not proof that the reminder caused the payment.",
   "@biCustomerPaidAfterReminder": {
     "description": "#3294 customer analytics",
     "placeholders": {
@@ -8300,11 +8661,11 @@
         "type": "String"
       },
       "reminded": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
-  "biCustomerPaymentBasis": "{onTime} of {settled} settled invoices paid by their due date",
+  "biCustomerPaymentBasis": "{onTime} of {settled, plural, one{{settled} settled invoice} other{{settled} settled invoices}} paid by the due date",
   "@biCustomerPaymentBasis": {
     "description": "#3294 customer analytics",
     "placeholders": {
@@ -8312,7 +8673,7 @@
         "type": "String"
       },
       "settled": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -9397,6 +9758,10 @@
   "@biIncompatible": {
     "description": "#2578 a batched figure answered for another version, unit, date basis or coverage of its metric"
   },
+  "biIncompleteLabel": "incomplete",
+  "@biIncompleteLabel": {
+    "description": "Business analytics: stands beside the figure of a period that is over but was not recorded as a whole, where \"running\" stands beside one that is not over"
+  },
   "biInvalidAddress": "This address asks for an analysis that does not exist; nothing was read.",
   "@biInvalidAddress": {
     "description": "#1923 B Web-BI toolbar and module section"
@@ -9409,15 +9774,15 @@
   "@biItemMethodLast": {
     "description": "#3294 step 4 items on purchase lines"
   },
-  "biItemPricesBasis": "{lines} purchase lines of {items} items",
+  "biItemPricesBasis": "{lines, plural, one{{lines} purchase line} other{{lines} purchase lines}} of {items, plural, one{{items} item} other{{items} items}}",
   "@biItemPricesBasis": {
     "description": "#3294 step 4 items on purchase lines",
     "placeholders": {
       "lines": {
-        "type": "String"
+        "type": "int"
       },
       "items": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -10145,7 +10510,7 @@
   "@biSalesKindAdjustment": {
     "description": "#3294 step 3 sales analytics"
   },
-  "biSalesKindBasis": "{gross} with VAT, {lines} lines on {invoices} invoices",
+  "biSalesKindBasis": "{gross} with VAT, {lines, plural, one{{lines} line} other{{lines} lines}} on {invoices, plural, one{{invoices} invoice} other{{invoices} invoices}}",
   "@biSalesKindBasis": {
     "description": "#3294 step 3 sales analytics",
     "placeholders": {
@@ -10153,10 +10518,10 @@
         "type": "String"
       },
       "lines": {
-        "type": "String"
+        "type": "int"
       },
       "invoices": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -10302,19 +10667,25 @@
   "@biSeatFree": {
     "description": "Business analytics dashboard: biSeatFree"
   },
-  "biSeatHoursBlocked": "{hours} blocked seat-hours",
+  "biSeatHoursBlocked": "{count, plural, one{{hours} blocked seat-hour} other{{hours} blocked seat-hours}}",
   "@biSeatHoursBlocked": {
-    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).",
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
     }
   },
-  "biSeatHoursFree": "{hours} unreserved seat-hours",
+  "biSeatHoursFree": "{count, plural, one{{hours} unreserved seat-hour} other{{hours} unreserved seat-hours}}",
   "@biSeatHoursFree": {
-    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).",
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
@@ -10336,7 +10707,7 @@
   "@biSessionsAttendanceOpen": {
     "description": "Beside a figure on attendance"
   },
-  "biSessionsCame": "{came} of {marked} people came",
+  "biSessionsCame": "{came} of {marked, plural, one{{marked} person} other{{marked} people}} came",
   "@biSessionsCame": {
     "description": "The two sides of attendance",
     "placeholders": {
@@ -10344,7 +10715,7 @@
         "type": "String"
       },
       "marked": {
-        "type": "String"
+        "type": "num"
       }
     }
   },
@@ -10405,7 +10776,7 @@
   "@biSessionsOthers": {
     "description": "The row of the teachers whose figures are not shown one by one"
   },
-  "biSessionsPlacesTaken": "{taken} of {offered} places taken",
+  "biSessionsPlacesTaken": "{taken} of {offered, plural, one{{offered} place} other{{offered} places}} taken",
   "@biSessionsPlacesTaken": {
     "description": "The two sides of the fill rate",
     "placeholders": {
@@ -10413,7 +10784,7 @@
         "type": "String"
       },
       "offered": {
-        "type": "String"
+        "type": "num"
       }
     }
   },
@@ -10552,7 +10923,7 @@
       }
     }
   },
-  "biVendorDeliveryBasis": "{onTime} of {completed} received orders arrived by the expected date",
+  "biVendorDeliveryBasis": "{onTime} of {completed, plural, one{{completed} received order} other{{completed} received orders}} arrived by the expected date",
   "@biVendorDeliveryBasis": {
     "description": "#3294 step 5 vendor delivery analytics",
     "placeholders": {
@@ -10560,7 +10931,7 @@
         "type": "String"
       },
       "completed": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -10608,7 +10979,7 @@
       }
     }
   },
-  "biVendorDeliveryLine": "{name}: {onTime} on time, {late} late, of {orders} orders",
+  "biVendorDeliveryLine": "{name}: {onTime} on time, {late} late, of {orders, plural, one{{orders} order} other{{orders} orders}}",
   "@biVendorDeliveryLine": {
     "description": "#3294 step 5 vendor delivery analytics",
     "placeholders": {
@@ -10622,7 +10993,7 @@
         "type": "String"
       },
       "orders": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -10654,12 +11025,15 @@
   "@biVendorDeliveryUnknownExpected": {
     "description": "#3294 step 5 vendor delivery analytics"
   },
-  "biVendorLagBasis": "{documents} bills; median {median} days, 90th percentile {p90}",
+  "biVendorLagBasis": "{documents, plural, one{{documents} bill} other{{documents} bills}}; median {days, plural, one{{median} day} other{{median} days}}, 90th percentile {p90}",
   "@biVendorLagBasis": {
-    "description": "#3294 step 2 vendor analytics",
+    "description": "#3294 step 2 vendor analytics; days is the median for the plural, median its text or a dash",
     "placeholders": {
       "documents": {
-        "type": "String"
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
       },
       "median": {
         "type": "String"
@@ -10694,7 +11068,7 @@
   "@biVendorNothingToMeasure": {
     "description": "#3294 step 2 vendor analytics"
   },
-  "biVendorPunctualityBasis": "{onTime} of {settled} settled bills paid by their due date",
+  "biVendorPunctualityBasis": "{onTime} of {settled, plural, one{{settled} settled bill} other{{settled} settled bills}} paid by the due date",
   "@biVendorPunctualityBasis": {
     "description": "#3294 step 2 vendor analytics",
     "placeholders": {
@@ -10702,7 +11076,7 @@
         "type": "String"
       },
       "settled": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -10732,18 +11106,18 @@
   "@biVendorPunctualityTitle": {
     "description": "#3294 step 2 vendor analytics"
   },
-  "biVendorSpendBasis": "{documents} documents from {suppliers} suppliers; the {top} largest: {topCost}",
+  "biVendorSpendBasis": "{documents, plural, one{{documents} document} other{{documents} documents}} from {suppliers, plural, one{{suppliers} supplier} other{{suppliers} suppliers}}; {top, plural, one{the largest} other{the {top} largest}}: {topCost}",
   "@biVendorSpendBasis": {
     "description": "#3294 step 2 vendor analytics",
     "placeholders": {
       "documents": {
-        "type": "String"
+        "type": "int"
       },
       "suppliers": {
-        "type": "String"
+        "type": "int"
       },
       "top": {
-        "type": "String"
+        "type": "int"
       },
       "topCost": {
         "type": "String"
@@ -13477,6 +13851,14 @@
   "@bookQualifierOther": {
     "description": "Accounting: after a role, as in \"Card receipts on their way · other ways of paying\"."
   },
+  "bookQualifierOwnMoneyIn": "put in",
+  "@bookQualifierOwnMoneyIn": {
+    "description": "Accounting: after the role of the owner's own money, as in \"Own money of the owner · put in\"."
+  },
+  "bookQualifierOwnMoneyOut": "taken out",
+  "@bookQualifierOwnMoneyOut": {
+    "description": "Accounting: after the role of the owner's own money, as in \"Own money of the owner · taken out\"."
+  },
   "bookQualifierRefusedSale": "cash of a refused sale",
   "@bookQualifierRefusedSale": {
     "description": "Accounting: after the role of money in transit: cash in the drawer of a sale made offline and refused afterwards."
@@ -13605,6 +13987,10 @@
   "bookRoleOtherIncome": "Other income",
   "@bookRoleOtherIncome": {
     "description": "Accounting: the booking role of an income without an invoice, such as the interest of the bank."
+  },
+  "bookRoleOwnMoney": "Own money of the owner",
+  "@bookRoleOwnMoney": {
+    "description": "Accounting: the role of the account of what the owner puts into the business or takes out of it."
   },
   "bookRolePrepayments": "Prepaid expenses",
   "@bookRolePrepayments": {
@@ -15990,54 +16376,69 @@
       }
     }
   },
-  "capacityKpiOutside": "Reserved outside the offered hours: {hours} seat-hours, not in the ratio",
+  "capacityKpiOutside": "Reserved outside the offered hours: {count, plural, one{{hours} seat-hour} other{{hours} seat-hours}}, not in the ratio",
   "@capacityKpiOutside": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
     }
   },
-  "capacityKpiOverlap": "Claimed twice at the same time: {hours} seat-hours, counted once",
+  "capacityKpiOverlap": "Claimed twice at the same time: {count, plural, one{{hours} seat-hour} other{{hours} seat-hours}}, counted once",
   "@capacityKpiOverlap": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
     }
   },
-  "capacityKpiPhysical": "Physical capacity: {hours} seat-hours",
+  "capacityKpiPhysical": "Physical capacity: {count, plural, one{{hours} seat-hour} other{{hours} seat-hours}}",
   "@capacityKpiPhysical": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
     }
   },
-  "capacityKpiRatio": "{reserved} of {offered} seat-hours reserved",
+  "capacityKpiRatio": "{reserved} of {count, plural, one{{offered} seat-hour} other{{offered} seat-hours}} reserved",
   "@capacityKpiRatio": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the offered hours for the plural, the texts arrive formatted",
     "placeholders": {
       "reserved": {
         "type": "String"
+      },
+      "count": {
+        "type": "num"
       },
       "offered": {
         "type": "String"
       }
     }
   },
-  "capacityKpiRooms": "Rooms without seats: {count}, {reserved} of {offered} room-hours reserved",
+  "capacityKpiRooms": "Rooms without seats: {rooms}, {reserved} of {count, plural, one{{offered} room-hour} other{{offered} room-hours}} reserved",
   "@capacityKpiRooms": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the offered hours for the plural, the texts arrive formatted",
     "placeholders": {
-      "count": {
+      "rooms": {
         "type": "String"
       },
       "reserved": {
         "type": "String"
+      },
+      "count": {
+        "type": "num"
       },
       "offered": {
         "type": "String"
@@ -17488,6 +17889,15 @@
       }
     }
   },
+  "closedPageInMenu": "In a wide window {page} has no page of its own: the menu lists what it holds.",
+  "@closedPageInMenu": {
+    "description": "The notice after somebody asked in a wide window for a page that only a narrower one has, because the menu beside the page lists the same places; page is its name.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
   "closedPageNotOpen": "This page isn't open to you.",
   "@closedPageNotOpen": {
     "description": "#4866 the notice on a person's start page after they asked for a page their role does not open"
@@ -17788,7 +18198,7 @@
   "@compareAll": {
     "description": "#1660 template_compare"
   },
-  "compareCount": "{shown} of {total} settings",
+  "compareCount": "{shown} of {total, plural, one{{total} setting} other{{total} settings}}",
   "@compareCount": {
     "description": "#1660 template_compare",
     "placeholders": {
@@ -17796,7 +18206,7 @@
         "type": "String"
       },
       "total": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -22196,7 +22606,7 @@
   },
   "datevProblemAccountLength": "account {account} does not have {length} digits",
   "@datevProblemAccountLength": {
-    "description": "DATEV export (#2375): an account does not have the declared length",
+    "description": "DATEV export (#2375): an account does not have the declared length; the declared length of an account, four or more [not a count: length]",
     "placeholders": {
       "account": {
         "type": "String"
@@ -23093,6 +23503,10 @@
   "deployEntityTariffs": "Tariffs",
   "@deployEntityTariffs": {
     "description": "#988/#990 deployments: deployEntityTariffs"
+  },
+  "deployEntityUnknown": "Another part of the configuration",
+  "@deployEntityUnknown": {
+    "description": "A part of the configuration this app has no name for: the server is newer than the app"
   },
   "deployEntityValidationRules": "Validation rules",
   "@deployEntityValidationRules": {
@@ -25396,7 +25810,7 @@
   "@dsfinvkCloseTills": {
     "description": "#4370 the DSFinV-K export sheet: refused while a till session of the period is open"
   },
-  "dsfinvkExported": "Exported in DSFinV-K {versions}: {files} files, fingerprint {sha}",
+  "dsfinvkExported": "Exported in DSFinV-K {versions}: {files, plural, one{{files} file} other{{files} files}}, fingerprint {sha}",
   "@dsfinvkExported": {
     "description": "#4370 the DSFinV-K export sheet: what was written",
     "placeholders": {
@@ -25404,7 +25818,7 @@
         "type": "String"
       },
       "files": {
-        "type": "String"
+        "type": "int"
       },
       "sha": {
         "type": "String"
@@ -27910,21 +28324,27 @@
   "@entitlementBlockedFull": {
     "description": "Footer of the usage card for a blocked member who has used their whole cap"
   },
-  "entitlementDaysLeft": "{left} days left",
+  "entitlementDaysLeft": "{days, plural, one{{left} day left} other{{left} days left}}",
   "@entitlementDaysLeft": {
-    "description": "Remaining days within the monthly cap; value already formatted (may be fractional)",
+    "description": "Remaining days within the monthly cap; value already formatted (may be fractional); days is the number for the plural, the texts arrive formatted (half days count)",
     "placeholders": {
+      "days": {
+        "type": "num"
+      },
       "left": {
         "type": "String"
       }
     }
   },
-  "entitlementDaysUsed": "{used} of {total} days used",
+  "entitlementDaysUsed": "{used} of {days, plural, one{{total} day} other{{total} days}} used",
   "@entitlementDaysUsed": {
-    "description": "Usage headline; both values are already formatted as day counts (may be fractional, e.g. 3.5)",
+    "description": "Usage headline; both values are already formatted as day counts (may be fractional, e.g. 3.5); days is the number for the plural, the texts arrive formatted (half days count)",
     "placeholders": {
       "used": {
         "type": "String"
+      },
+      "days": {
+        "type": "num"
       },
       "total": {
         "type": "String"
@@ -34078,7 +34498,7 @@
   },
   "fileDropWrongKind": "This place takes {kinds} files. Drop another file, or use the button.",
   "@fileDropWrongKind": {
-    "description": "Refusal of a dropped file of another kind than the place takes (#3623).",
+    "description": "Refusal of a dropped file of another kind than the place takes (#3623); the kinds of files the place takes, by name [not a count: kinds]",
     "placeholders": {
       "kinds": {
         "type": "String"
@@ -36153,7 +36573,7 @@
       }
     }
   },
-  "goodsDeliverPieces": "{named} of {needed} pieces scanned",
+  "goodsDeliverPieces": "{named} of {needed, plural, one{{needed} piece} other{{needed} pieces}} scanned",
   "@goodsDeliverPieces": {
     "description": "Under a line kept piece by piece: how many of its pieces were scanned",
     "placeholders": {
@@ -36161,7 +36581,7 @@
         "type": "String"
       },
       "needed": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -36260,7 +36680,7 @@
   },
   "goodsDeliverUnitCodeLong": "Code {place} is longer than {max} characters.",
   "@goodsDeliverUnitCodeLong": {
-    "description": "a code is longer than may be; place is its number in the list",
+    "description": "a code is longer than may be; place is its number in the list; a limit above one [not a count: max]",
     "placeholders": {
       "place": {
         "type": "String"
@@ -38454,6 +38874,10 @@
   "@helpTopicLegalIdentity": {
     "description": "Shown as the topic of a help symbol in legal identity screen (money), and 3 other places."
   },
+  "helpTopicOwnMoney": "Own money put in or taken out",
+  "@helpTopicOwnMoney": {
+    "description": "Help topic: the page that books a movement of the bank as money the owner put into the business or took out of it."
+  },
   "helpTopicReadiness": "readiness gate",
   "@helpTopicReadiness": {
     "description": "Shown as the topic of a help symbol in e invoice sheet (money)."
@@ -39849,7 +40273,7 @@
   "@instanceDoctorAuthReauthOffTitle": {
     "description": "#3904 Doctor warning: changing a password does not ask the person to sign in again."
   },
-  "instanceDoctorFactBacklogDetail": "{overdue} of {waiting} waiting facts are older than one refresh period; {live} relationships are live and one period delivers {capacity}.\n        Fix: raise federation.fact_drain_batch (or lengthen the refresh period) so that batch x period / 60 exceeds the live relationships.",
+  "instanceDoctorFactBacklogDetail": "{overdue} of {waiting, plural, one{{waiting} waiting fact is} other{{waiting} waiting facts are}} older than one refresh period; {live, plural, one{{live} relationship is} other{{live} relationships are}} live and one period delivers {capacity}.\n        Fix: raise federation.fact_drain_batch (or lengthen the refresh period) so that batch x period / 60 exceeds the live relationships.",
   "@instanceDoctorFactBacklogDetail": {
     "description": "#4327 Detail: {overdue} waiting longer than a period, {waiting} waiting, {live} live relationships, {capacity} delivered per period; the setting name stays as written.",
     "placeholders": {
@@ -39857,10 +40281,10 @@
         "type": "String"
       },
       "waiting": {
-        "type": "String"
+        "type": "int"
       },
       "live": {
-        "type": "String"
+        "type": "int"
       },
       "capacity": {
         "type": "String"
@@ -45245,6 +45669,10 @@
   "@itemGroupPurchaseFactor": {
     "description": "#4361 G12 proposals: the factor of the proposed purchase unit, one number or a fraction"
   },
+  "itemGroupPurchaseFactorName": "Inventory units per purchase unit",
+  "@itemGroupPurchaseFactorName": {
+    "description": "The name of a factor before its value in a list of settings (\"Inventory units per purchase unit: 12\")"
+  },
   "itemGroupPurchaseUnit": "Default purchase unit",
   "@itemGroupPurchaseUnit": {
     "description": "#4361 G12 proposals: the purchase unit a group proposes to a new item"
@@ -45296,6 +45724,10 @@
   "itemGroupReceiveFactor": "One received unit makes (of the inventory unit)",
   "@itemGroupReceiveFactor": {
     "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
+  },
+  "itemGroupReceiveFactorName": "Inventory units per received unit",
+  "@itemGroupReceiveFactorName": {
+    "description": "The name of a factor before its value in a list of settings (\"Inventory units per purchase unit: 12\")"
   },
   "itemGroupReceiveUnit": "Unit goods are received in",
   "@itemGroupReceiveUnit": {
@@ -45380,6 +45812,10 @@
   "itemGroupSaleFactor": "What one of it makes of the inventory unit (sale)",
   "@itemGroupSaleFactor": {
     "description": "#4479 what one sale unit makes of the inventory unit"
+  },
+  "itemGroupSaleFactorName": "Inventory units per unit sold",
+  "@itemGroupSaleFactorName": {
+    "description": "The name of a factor before its value in a list of settings (\"Inventory units per purchase unit: 12\")"
   },
   "itemGroupSalePrice": "Price of one when sold",
   "@itemGroupSalePrice": {
@@ -46457,7 +46893,7 @@
   },
   "jpkKrPdGapTooLong": "{field}{subject} is longer than {limit} characters",
   "@jpkKrPdGapTooLong": {
-    "description": "#3485 jpkKrPdGap: the label for case 'tooLong'.",
+    "description": "#3485 jpkKrPdGap: the label for case 'tooLong'; a limit above one [not a count: limit]",
     "placeholders": {
       "field": {
         "type": "String"
@@ -49069,10 +49505,13 @@
   "@lineAskVariant": {
     "description": "under an empty variant"
   },
-  "lineBaseQuantity": "The price is for {quantity} units",
+  "lineBaseQuantity": "The price is for {count, plural, one{{quantity} unit} other{{quantity} units}}",
   "@lineBaseQuantity": {
-    "description": "Under a line whose price is not for one unit but for several (the quantity arrives formatted).",
+    "description": "Under a line whose price is not for one unit but for several (the quantity arrives formatted).; count is the number for the plural, quantity its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "quantity": {
         "type": "String"
       }
@@ -58484,10 +58923,13 @@
   "@operatorRecordsFileLeft": {
     "description": "A file could not be deleted yet"
   },
-  "operatorRecordsFiles": "All {rows} records are gone. The files are being deleted.",
+  "operatorRecordsFiles": "{count, plural, one{The record is gone.} other{All {rows} records are gone.}} The files are being deleted.",
   "@operatorRecordsFiles": {
-    "description": "The records are gone, the files go",
+    "description": "The records are gone, the files go; count is the number for the plural, rows its text",
     "placeholders": {
+      "count": {
+        "type": "int"
+      },
       "rows": {
         "type": "String"
       }
@@ -58509,21 +58951,30 @@
   "@operatorRecordsNotAsked": {
     "description": "The question could not be sent"
   },
-  "operatorRecordsRuns": "The records are being deleted: {rows} are gone.",
+  "operatorRecordsRuns": "The records are being deleted: {count, plural, one{{rows} is gone} other{{rows} are gone}}.",
   "@operatorRecordsRuns": {
-    "description": "The deletion runs",
+    "description": "The deletion runs; count is the number for the plural, rows its text",
     "placeholders": {
+      "count": {
+        "type": "int"
+      },
       "rows": {
         "type": "String"
       }
     }
   },
-  "operatorRecordsSize": "Last copy: {rows} records, {files} files.",
+  "operatorRecordsSize": "Last copy: {count, plural, one{{rows} record} other{{rows} records}}, {fileCount, plural, one{{files} file} other{{files} files}}.",
   "@operatorRecordsSize": {
-    "description": "Size of the last copy",
+    "description": "Size of the last copy; count and fileCount are the numbers for the plurals, rows and files their texts",
     "placeholders": {
+      "count": {
+        "type": "int"
+      },
       "rows": {
         "type": "String"
+      },
+      "fileCount": {
+        "type": "int"
       },
       "files": {
         "type": "String"
@@ -58759,7 +59210,7 @@
   },
   "orderDeliverLinesLeft": "Deliver · {left} of {ordered} lines left",
   "@orderDeliverLinesLeft": {
-    "description": "button of an order whose goods lie in different units: how many lines are left of how many",
+    "description": "button of an order whose goods lie in different units: how many lines are left of how many; lines are counted only where their units differ, so there are two or more [not a count: ordered]",
     "placeholders": {
       "left": {
         "type": "String"
@@ -58972,6 +59423,10 @@
   "orderDocName": "Sales order",
   "@orderDocName": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderEditNoDraft": "This order has no draft to edit. Its page shows what can be changed now.",
+  "@orderEditNoDraft": {
+    "description": "the editor of an order without a draft (#5837)"
   },
   "orderEditTitle": "Edit the order",
   "@orderEditTitle": {
@@ -59590,7 +60045,7 @@
   },
   "orderStandLinesDelivered": "{delivered} of {ordered} lines delivered",
   "@orderStandLinesDelivered": {
-    "description": "where an order stands when its goods lie in different units: lines delivered of lines ordered",
+    "description": "where an order stands when its goods lie in different units: lines delivered of lines ordered; lines are counted only where their units differ, so there are two or more [not a count: ordered]",
     "placeholders": {
       "delivered": {
         "type": "String"
@@ -61000,6 +61455,19 @@
       }
     }
   },
+  "overviewAttentionFewer": "Show fewer",
+  "@overviewAttentionFewer": {
+    "description": "The same button once every task is shown: it leaves the first ones only."
+  },
+  "overviewAttentionMore": "{count, plural, one{Show {count} more} other{Show {count} more}}",
+  "@overviewAttentionMore": {
+    "description": "The button of the Overview that shows the tasks left out in place, where the list has no page of its own; count is how many they are.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "overviewAttentionShown": "Showing {shown, plural, one{{shown}} other{{shown}}} of {count, plural, one{{count} task} other{{count} tasks}}",
   "@overviewAttentionShown": {
     "description": "Overview, above the first lines of what needs the person, while some are left out: how many tasks are shown of how many",
@@ -61995,12 +62463,12 @@
   "@payConfigSettlementsFetch": {
     "description": "#3504 on-demand settlements of a payment provider"
   },
-  "payConfigSettlementsFetched": "{count} payouts recorded",
+  "payConfigSettlementsFetched": "{count, plural, one{{count} payout recorded} other{{count} payouts recorded}}",
   "@payConfigSettlementsFetched": {
     "description": "#3504 on-demand settlements of a payment provider",
     "placeholders": {
       "count": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -71626,6 +72094,10 @@
   "@quoteEditDraft": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
   },
+  "quoteEditNoDraft": "This quote has no draft to edit. Its page shows what can be changed now.",
+  "@quoteEditNoDraft": {
+    "description": "the editor of a quote without a draft (#5837)"
+  },
   "quoteEditTitle": "Edit the quote",
   "@quoteEditTitle": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
@@ -71809,6 +72281,10 @@
   "quoteOpenOrder": "Open the order",
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
+  "quoteOpenQuote": "Open the quote",
+  "@quoteOpenQuote": {
+    "description": "leads from the editor of a quote without a draft to the page of the quote (#5837)"
   },
   "quoteOrderLine": "Order number: {value}",
   "@quoteOrderLine": {
@@ -75032,6 +75508,10 @@
   "@refusalSaleZero": {
     "description": "Refusal: the total of the basket is zero."
   },
+  "refusalSampleData": "This business still holds sample data. Clear it first, then it can go live.",
+  "@refusalSampleData": {
+    "description": "Check and go live, above the button that clears the sample data; also why declaring the business real was refused"
+  },
   "refusalServerTakesNoBusiness": "This server takes no new businesses at the moment. Ask its operator, or use another server.",
   "@refusalServerTakesNoBusiness": {
     "description": "the server refused a new business because it is full or its operator closed it; also the sentence the first step of creating a business shows instead of its form"
@@ -75960,6 +76440,14 @@
   "refusalSupplierContact": "This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.",
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
+  },
+  "refusalSupplierCreditNoteClosedPeriod": "This credit note is dated in a closed period of the books, so it stays. Only the owner can reopen the period.",
+  "@refusalSupplierCreditNoteClosedPeriod": {
+    "description": "Refuses to take back a credit note dated in a closed period."
+  },
+  "refusalSupplierCreditNoteUsed": "A part of this credit note already paid another bill, or the supplier paid it back. Undo that first. Nothing was changed.",
+  "@refusalSupplierCreditNoteUsed": {
+    "description": "Refuses to take back a credit note of which something was used."
   },
   "refusalSupplierCreditUsedUp": "Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.",
   "@refusalSupplierCreditUsedUp": {
@@ -80502,7 +80990,7 @@
   },
   "salesLinesStillToDeliver": "{left} of {ordered} lines still to deliver",
   "@salesLinesStillToDeliver": {
-    "description": "the check of an invoice made from a quote or an order, its goods in different units: how many of the lines have not left yet",
+    "description": "the check of an invoice made from a quote or an order, its goods in different units: how many of the lines have not left yet; lines are counted only where their units differ, so there are two or more [not a count: ordered]",
     "placeholders": {
       "left": {
         "type": "String"
@@ -82140,7 +82628,7 @@
   },
   "servicesDurationRange": "Between {min} and {max} minutes.",
   "@servicesDurationRange": {
-    "description": "#3552 the duration field's error: the allowed range",
+    "description": "#3552 the duration field's error: the allowed range; a limit above one [not a count: max]",
     "placeholders": {
       "min": {
         "type": "String"
@@ -85563,6 +86051,10 @@
   "@sessionRosterNone": {
     "description": "#3635 the roster: a day without a session"
   },
+  "sessionRosterNoneMine": "You give no class on this day.",
+  "@sessionRosterNoneMine": {
+    "description": "The roster of a day, narrowed to the classes the reader gives, when others give classes that day or that is not known."
+  },
   "sessionRosterNotSent": "Not sent yet",
   "@sessionRosterNotSent": {
     "description": "#5254 the roster: a place whose command waits on the device"
@@ -85622,6 +86114,15 @@
   "sessionRosterSendAgain": "Send again",
   "@sessionRosterSendAgain": {
     "description": "#3635 the roster: send a command again"
+  },
+  "sessionRosterShowOthers": "{count, plural, one{Show {count} other class} other{Show {count} other classes}}",
+  "@sessionRosterShowOthers": {
+    "description": "The button under that sentence: shows the classes the others give that day, and says how many they are.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} of {capacity, plural, one{{capacity} place} other{{capacity} places}}",
   "@sessionRosterSpoken": {
@@ -86261,7 +86762,7 @@
   },
   "sessionTimetableDurationRange": "From {min} to {max} minutes.",
   "@sessionTimetableDurationRange": {
-    "description": "#3631 the timetable: sessionTimetableDurationRange",
+    "description": "#3631 the timetable: sessionTimetableDurationRange; a limit above one [not a count: max]",
     "placeholders": {
       "min": {
         "type": "String"
@@ -86406,7 +86907,7 @@
   },
   "sessionTimetableWeeksRange": "From {min} to {max} weeks.",
   "@sessionTimetableWeeksRange": {
-    "description": "#3631 the timetable: sessionTimetableWeeksRange",
+    "description": "#3631 the timetable: sessionTimetableWeeksRange; a limit above one [not a count: max]",
     "placeholders": {
       "min": {
         "type": "String"
@@ -88752,61 +89253,126 @@
       }
     }
   },
-  "settingUnitAttempts": "attempts",
+  "settingUnitAttempts": "{count, plural, one{attempt} other{attempts}}",
   "@settingUnitAttempts": {
-    "description": "#2485 settings: Unit."
+    "description": "#2485 settings: Unit.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitBytes": "bytes",
+  "settingUnitBytes": "{count, plural, one{byte} other{bytes}}",
   "@settingUnitBytes": {
-    "description": "#2579 report limits"
+    "description": "#2579 report limits; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitCards": "cards",
+  "settingUnitCards": "{count, plural, one{card} other{cards}}",
   "@settingUnitCards": {
-    "description": "#2579 report limits"
+    "description": "#2579 report limits; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitCells": "cells",
+  "settingUnitCells": "{count, plural, one{cell} other{cells}}",
   "@settingUnitCells": {
-    "description": "#4448 the unit of counter.layout_max_cells: grid cells of a till layout"
+    "description": "#4448 the unit of counter.layout_max_cells: grid cells of a till layout; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitCharacters": "characters",
+  "settingUnitCharacters": "{count, plural, one{character} other{characters}}",
   "@settingUnitCharacters": {
-    "description": "#2472 personal directory: Unit of a setting counted in characters."
+    "description": "#2472 personal directory: Unit of a setting counted in characters.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitCurrencyUnits": "currency units",
+  "settingUnitCurrencyUnits": "{count, plural, one{currency unit} other{currency units}}",
   "@settingUnitCurrencyUnits": {
-    "description": "#2574 maker-checker settings"
+    "description": "#2574 maker-checker settings; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitDays": "days",
+  "settingUnitDays": "{count, plural, one{day} other{days}}",
   "@settingUnitDays": {
-    "description": "#2484 settings: Unit."
+    "description": "#2484 settings: Unit.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitEntries": "entries",
+  "settingUnitEntries": "{count, plural, one{entry} other{entries}}",
   "@settingUnitEntries": {
-    "description": "#2486 settings: Unit."
+    "description": "#2486 settings: Unit.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitHours": "hours",
+  "settingUnitHours": "{count, plural, one{hour} other{hours}}",
   "@settingUnitHours": {
-    "description": "#2484 settings: Unit."
+    "description": "#2484 settings: Unit.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
   "settingUnitMilliseconds": "ms",
   "@settingUnitMilliseconds": {
     "description": "#2578 settings: unit of a duration in milliseconds."
   },
-  "settingUnitMinutes": "minutes",
+  "settingUnitMinutes": "{count, plural, one{minute} other{minutes}}",
   "@settingUnitMinutes": {
-    "description": "#2484 settings: Unit."
+    "description": "#2484 settings: Unit.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitMonths": "months",
+  "settingUnitMonths": "{count, plural, one{month} other{months}}",
   "@settingUnitMonths": {
-    "description": "#2487 settings: Unit."
+    "description": "#2487 settings: Unit.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitMs": "milliseconds",
+  "settingUnitMs": "{count, plural, one{millisecond} other{milliseconds}}",
   "@settingUnitMs": {
-    "description": "#4731 Platform setting unit: milliseconds, written out (trace.timing_min_ms)."
+    "description": "#4731 Platform setting unit: milliseconds, written out (trace.timing_min_ms).; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitPages": "pages",
+  "settingUnitPages": "{count, plural, one{page} other{pages}}",
   "@settingUnitPages": {
-    "description": "#2579 report limits"
+    "description": "#2579 report limits; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
   "settingUnitPerDay": "per day",
   "@settingUnitPerDay": {
@@ -88824,29 +89390,59 @@
   "@settingUnitPlaceCode": {
     "description": "#4433 the unit of the selling place setting: a place is named by its code"
   },
-  "settingUnitQuarters": "quarters",
+  "settingUnitQuarters": "{count, plural, one{quarter} other{quarters}}",
   "@settingUnitQuarters": {
-    "description": "#2578 settings: unit of a count of quarters."
+    "description": "#2578 settings: unit of a count of quarters.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitRequests": "requests",
+  "settingUnitRequests": "{count, plural, one{request} other{requests}}",
   "@settingUnitRequests": {
-    "description": "#2578 BI settings"
+    "description": "#2578 BI settings; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitRows": "rows",
+  "settingUnitRows": "{count, plural, one{row} other{rows}}",
   "@settingUnitRows": {
-    "description": "#2576 valuation settings"
+    "description": "#2576 valuation settings; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitSeconds": "seconds",
+  "settingUnitSeconds": "{count, plural, one{second} other{seconds}}",
   "@settingUnitSeconds": {
-    "description": "#2484 settings: Unit."
+    "description": "#2484 settings: Unit.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitSpans": "spans",
+  "settingUnitSpans": "{count, plural, one{span} other{spans}}",
   "@settingUnitSpans": {
-    "description": "#4731 Platform setting unit: the timed spans of a form, counted in one sending (trace.timings_batch_max)."
+    "description": "#4731 Platform setting unit: the timed spans of a form, counted in one sending (trace.timings_batch_max).; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitTags": "tags",
+  "settingUnitTags": "{count, plural, one{tag} other{tags}}",
   "@settingUnitTags": {
-    "description": "#4364 setting unit"
+    "description": "#4364 setting unit; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
   "settingUnitUrl": "address",
   "@settingUnitUrl": {
@@ -88856,9 +89452,14 @@
   "@settingUnitUrlTemplate": {
     "description": "#2488 Unit suffix of a URL template setting."
   },
-  "settingUnitYears": "years",
+  "settingUnitYears": "{count, plural, one{year} other{years}}",
   "@settingUnitYears": {
-    "description": "#2571 retention settings"
+    "description": "#2571 retention settings; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
   "settingUseStandard": "Use the standard value",
   "@settingUseStandard": {
@@ -90025,12 +90626,12 @@
   "@setupGrowRemindersAuto": {
     "description": "#2875 setup grow steps: setupGrowRemindersAuto"
   },
-  "setupGrowRemindersFirst": "Reminder 1: once the {days} days to pay have passed.",
+  "setupGrowRemindersFirst": "Reminder 1: {days, plural, one{once the {days} day to pay has passed} other{once the {days} days to pay have passed}}.",
   "@setupGrowRemindersFirst": {
     "description": "#2875 setup grow steps: setupGrowRemindersFirst",
     "placeholders": {
       "days": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -90038,7 +90639,7 @@
   "@setupGrowRemindersManual": {
     "description": "#2875 setup grow steps: setupGrowRemindersManual"
   },
-  "setupGrowRemindersNext": "Reminder {level}: {days} days after the previous one.",
+  "setupGrowRemindersNext": "Reminder {level}: {days, plural, one{{days} day} other{{days} days}} after the previous one.",
   "@setupGrowRemindersNext": {
     "description": "#2875 setup grow steps: setupGrowRemindersNext",
     "placeholders": {
@@ -90046,7 +90647,7 @@
         "type": "String"
       },
       "days": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -90410,7 +91011,7 @@
   "@setupLaunchGoLive": {
     "description": "#2876 setup launch: setupLaunchGoLive"
   },
-  "setupLaunchGoLiveBody": "Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. On the next screen you choose what to copy.",
+  "setupLaunchGoLiveBody": "Your configuration is copied to your real business, where members see it at once. Bookings, invoices and payments made there are real and cannot be taken back. There you choose what to copy.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -90463,6 +91064,10 @@
   "@setupLaunchOperator": {
     "description": "#2876 setup launch: setupLaunchOperator"
   },
+  "setupLaunchOwnerOnly": "Only the owner or a co-owner of this business can take it live.",
+  "@setupLaunchOwnerOnly": {
+    "description": "Check and go live, in the place of the button: the person may configure the business but does not own it"
+  },
   "setupLaunchPublicOff": "Nothing about your business is public yet.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
@@ -90470,6 +91075,10 @@
   "setupLaunchPublicOn": "Your public page is visible to everyone.",
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
+  },
+  "setupLaunchRealSideNotOpen": "This test business has a real side that is not open to you. Only somebody who belongs to both sides can go live.",
+  "@setupLaunchRealSideNotOpen": {
+    "description": "Check and go live of a test business in a pair, in the place of the button: the person is not in its real side"
   },
   "setupLaunchReport": "Copy the readiness report",
   "@setupLaunchReport": {
@@ -94075,13 +94684,15 @@
       }
     }
   },
-  "standaloneUnitDaysCount": "{count, plural, one{{count} day} other{{count} days}}",
+  "standaloneUnitDaysCount": "{count, plural, one{{quantity} day} other{{quantity} days}}",
   "@standaloneUnitDaysCount": {
-    "description": "#5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)",
+    "description": "#5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days); {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
@@ -94089,23 +94700,27 @@
   "@standaloneUnitFlatRate": {
     "description": "Unit of a line sold at one price for the whole"
   },
-  "standaloneUnitFlatRatesCount": "{count, plural, one{{count} flat rate} other{{count} flat rates}}",
+  "standaloneUnitFlatRatesCount": "{count, plural, one{{quantity} flat rate} other{{quantity} flat rates}}",
   "@standaloneUnitFlatRatesCount": {
-    "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
+    "description": "A line's quantity in flat rates, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
-  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} half day} other{{count} half days}}",
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{quantity} half day} other{{quantity} half days}}",
   "@standaloneUnitHalfDaysCount": {
-    "description": "A line's quantity in half days, as a person reads it and as the document prints it",
+    "description": "A line's quantity in half days, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
@@ -94113,13 +94728,15 @@
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
-  "standaloneUnitHoursCount": "{count, plural, one{{count} hour} other{{count} hours}}",
+  "standaloneUnitHoursCount": "{count, plural, one{{quantity} hour} other{{quantity} hours}}",
   "@standaloneUnitHoursCount": {
-    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours); {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
@@ -94127,23 +94744,27 @@
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
-  "standaloneUnitJobsCount": "{count, plural, one{{count} job} other{{count} jobs}}",
+  "standaloneUnitJobsCount": "{count, plural, one{{quantity} job} other{{quantity} jobs}}",
   "@standaloneUnitJobsCount": {
-    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours); {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
-  "standaloneUnitMonthsCount": "{count, plural, one{{count} month} other{{count} months}}",
+  "standaloneUnitMonthsCount": "{count, plural, one{{quantity} month} other{{quantity} months}}",
   "@standaloneUnitMonthsCount": {
-    "description": "A line's quantity in months, as a person reads it and as the document prints it",
+    "description": "A line's quantity in months, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
@@ -94151,33 +94772,39 @@
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
-  "standaloneUnitPiecesCount": "{count, plural, one{{count} piece} other{{count} pieces}}",
+  "standaloneUnitPiecesCount": "{count, plural, one{{quantity} piece} other{{quantity} pieces}}",
   "@standaloneUnitPiecesCount": {
-    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours); {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
-  "standaloneUnitWeeksCount": "{count, plural, one{{count} week} other{{count} weeks}}",
+  "standaloneUnitWeeksCount": "{count, plural, one{{quantity} week} other{{quantity} weeks}}",
   "@standaloneUnitWeeksCount": {
-    "description": "A line's quantity in weeks, as a person reads it and as the document prints it",
+    "description": "A line's quantity in weeks, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
-  "standaloneUnitYearsCount": "{count, plural, one{{count} year} other{{count} years}}",
+  "standaloneUnitYearsCount": "{count, plural, one{{quantity} year} other{{quantity} years}}",
   "@standaloneUnitYearsCount": {
-    "description": "A line's quantity in years, as a person reads it and as the document prints it",
+    "description": "A line's quantity in years, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
-        "type": "num",
-        "format": "decimalPattern"
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
       }
     }
   },
@@ -95228,12 +95855,12 @@
   "@stockExpiryAny": {
     "description": "#4431 the expiry report"
   },
-  "stockExpiryCut": "The report is cut at {rows} rows: narrow the date, the place or the group.",
+  "stockExpiryCut": "The report is cut at {rows, plural, one{{rows} row} other{{rows} rows}}: narrow the date, the place or the group.",
   "@stockExpiryCut": {
     "description": "#4431 the expiry report",
     "placeholders": {
       "rows": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -97094,7 +97721,7 @@
   },
   "stockReasonCompositionLevels": "Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.",
   "@stockReasonCompositionLevels": {
-    "description": "why a component was refused: levels is the largest number of levels, told by the server",
+    "description": "why a component was refused: levels is the largest number of levels, told by the server; a limit above one [not a count: levels]",
     "placeholders": {
       "levels": {
         "type": "String"
@@ -97670,6 +98297,24 @@
       }
     }
   },
+  "stockReorderGroupLineNeeded": "{item}: {quantity} for {site} ({needed} needed)",
+  "@stockReorderGroupLineNeeded": {
+    "description": "Reorder page: a line of what to order, in the unit it is bought in, for an item whose stock is counted in another unit; needed is what the stock lacks, in the stock's unit; both arrive formatted, with their unit",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      },
+      "site": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "String"
+      }
+    }
+  },
   "stockReorderInDrafts": "{drafted} in draft orders",
   "@stockReorderInDrafts": {
     "description": "Reorder page: a quantity with its unit that stands in draft purchase orders",
@@ -97863,14 +98508,11 @@
   "@stockRequiredSupplier": {
     "description": "#4402 the supplier article sheet: said under the supplier when none is chosen yet (the app's own check)"
   },
-  "stockReversalAgainAccepted": "Your customer accepted the rest: at most {quantity} {unit} can be sent again. If you take more back, do it in a return of its own with “The matter is closed”.",
+  "stockReversalAgainAccepted": "Your customer accepted the rest: at most {quantity} can be sent again. If you take more back, do it in a return of its own with “The matter is closed”.",
   "@stockReversalAgainAccepted": {
-    "description": "The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again. quantity arrives formatted.",
+    "description": "The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again. quantity arrives formatted.; quantity arrives with its unit",
     "placeholders": {
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       }
     }
@@ -97965,17 +98607,14 @@
       }
     }
   },
-  "stockReversalEntry": "{kind}: {quantity} {unit}",
+  "stockReversalEntry": "{kind}: {quantity}",
   "@stockReversalEntry": {
-    "description": "#4172 stock returns and counts screens",
+    "description": "#4172 stock returns and counts screens; quantity arrives with its unit",
     "placeholders": {
       "kind": {
         "type": "String"
       },
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       }
     }
@@ -98008,14 +98647,11 @@
   "@stockReversalMoneyUnavailable": {
     "description": "#4172 stock returns and counts screens"
   },
-  "stockReversalMoreThanRemains": "At most {quantity} {unit} can still be reversed.",
+  "stockReversalMoreThanRemains": "At most {quantity} can still be reversed.",
   "@stockReversalMoreThanRemains": {
-    "description": "#4172 stock returns and counts screens",
+    "description": "#4172 stock returns and counts screens; quantity arrives with its unit",
     "placeholders": {
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       }
     }
@@ -98028,14 +98664,11 @@
   "@stockReversalNote": {
     "description": "#4172 stock returns and counts screens"
   },
-  "stockReversalRemaining": "Can still be reversed: {quantity} {unit} · already reversed: {reversed}",
+  "stockReversalRemaining": "Can still be reversed: {quantity} · already reversed: {reversed}",
   "@stockReversalRemaining": {
-    "description": "#4172 stock returns and counts screens",
+    "description": "#4172 stock returns and counts screens; quantity arrives with its unit",
     "placeholders": {
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       },
       "reversed": {
@@ -98047,17 +98680,14 @@
   "@stockReversalSection": {
     "description": "#4172 stock returns and counts screens"
   },
-  "stockReversalSource": "{item}: {quantity} {unit}, {from} → {to}",
+  "stockReversalSource": "{item}: {quantity}, {from} → {to}",
   "@stockReversalSource": {
-    "description": "#4172 stock returns and counts screens",
+    "description": "#4172 stock returns and counts screens; quantity arrives with its unit",
     "placeholders": {
       "item": {
         "type": "String"
       },
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       },
       "from": {
@@ -98125,17 +98755,14 @@
   "@stockScanIntervalInvalid": {
     "description": "#4359 G10: the interval is not within the range"
   },
-  "stockScanLast": "{item}: {quantity} {unit}",
+  "stockScanLast": "{item}: {quantity}",
   "@stockScanLast": {
-    "description": "#4359 G10 scanner: stockScanLast",
+    "description": "#4359 G10 scanner: stockScanLast; quantity arrives with its unit",
     "placeholders": {
       "item": {
         "type": "String"
       },
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       }
     }
@@ -98595,17 +99222,14 @@
   "@stockTrackFindTruncated": {
     "description": "#4436 G21 find by track ID"
   },
-  "stockTransferLine": "{item}: {left} {unit} on the way of {loaded}",
+  "stockTransferLine": "{item}: {left} on the way of {loaded}",
   "@stockTransferLine": {
-    "description": "#4170 transfers and take-out: a label or message",
+    "description": "#4170 transfers and take-out: a label or message; left arrives with its unit",
     "placeholders": {
       "item": {
         "type": "String"
       },
       "left": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       },
       "loaded": {
@@ -99042,7 +99666,7 @@
   },
   "stockVariantsTooMany": "These would be {combinations} combinations. An item can have {max} at most. Choose fewer values, or make two items, for example one for each cloth.",
   "@stockVariantsTooMany": {
-    "description": "Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have; both numbers arrive formatted, and the first is always above the second",
+    "description": "Said in the form of an item before anything is sent, when the chosen sizes and colours have more combinations than an item can have; both numbers arrive formatted, and the first is always above the second; said only above the limit, which is above one [not a count: combinations]",
     "placeholders": {
       "combinations": {
         "type": "String"
@@ -99638,6 +100262,10 @@
       }
     }
   },
+  "supplierCreditNoteFor": "What is the credit for?",
+  "@supplierCreditNoteFor": {
+    "description": "Over the choice on one line of a credit note between goods and price."
+  },
   "supplierCreditNoteForBill": "For bill {reference}",
   "@supplierCreditNoteForBill": {
     "description": "The bill a credit note corrects.",
@@ -99646,6 +100274,14 @@
         "type": "String"
       }
     }
+  },
+  "supplierCreditNoteForGoods": "Goods that go back",
+  "@supplierCreditNoteForGoods": {
+    "description": "Choice on one line of a credit note: a quantity goes back to the supplier."
+  },
+  "supplierCreditNoteForPrice": "The price",
+  "@supplierCreditNoteForPrice": {
+    "description": "Choice on one line of a credit note: the supplier lowers the price and the goods stay."
   },
   "supplierCreditNoteHint": "The supplier takes back part of a bill",
   "@supplierCreditNoteHint": {
@@ -99695,6 +100331,14 @@
   "@supplierCreditNotePaidBills": {
     "description": "Heading over the paid bills a credit note can name."
   },
+  "supplierCreditNotePriceAmount": "Amount before VAT",
+  "@supplierCreditNotePriceAmount": {
+    "description": "Field of one line of a credit note for the price."
+  },
+  "supplierCreditNotePriceHint": "No goods go back",
+  "@supplierCreditNotePriceHint": {
+    "description": "Under the amount field of a credit for the price, and on its line on the page of the credit note."
+  },
   "supplierCreditNoteQuantity": "Quantity taken back",
   "@supplierCreditNoteQuantity": {
     "description": "Field of one line of a credit note."
@@ -99711,6 +100355,15 @@
   "@supplierCreditNoteSaveApply": {
     "description": "Button: saves the credit note and sets it against its bill."
   },
+  "supplierCreditNoteSoldLess": "The goods sold or used since cost {amount} less.",
+  "@supplierCreditNoteSoldLess": {
+    "description": "On an applied credit note for the price: its part for the goods that left the stock; the amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "supplierCreditNoteStateApplied": "Applied",
   "@supplierCreditNoteStateApplied": {
     "description": "State of a credit note listed on its bill: set against it."
@@ -99723,6 +100376,23 @@
   "@supplierCreditNoteStateWithdrawn": {
     "description": "State of a credit note listed on its bill: given up."
   },
+  "supplierCreditNoteStockAtOrder": "The value of the stock stays: the goods are counted at the price of the order.",
+  "@supplierCreditNoteStockAtOrder": {
+    "description": "On an applied credit note that only takes back what the bill charged above the order."
+  },
+  "supplierCreditNoteStockLess": "The goods in stock are worth {amount} less.",
+  "@supplierCreditNoteStockLess": {
+    "description": "On an applied credit note for the price: what the goods still there lost in value, before VAT; the amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteStockSame": "The value of the stock does not change.",
+  "@supplierCreditNoteStockSame": {
+    "description": "On an applied credit note for the price whose goods were not put into stock."
+  },
   "supplierCreditNoteSupplierOwes": "The supplier then owes you {amount}",
   "@supplierCreditNoteSupplierOwes": {
     "description": "Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.",
@@ -99731,6 +100401,26 @@
         "type": "String"
       }
     }
+  },
+  "supplierCreditNoteTakeBack": "Take the credit note back",
+  "@supplierCreditNoteTakeBack": {
+    "description": "Button on an applied credit note, and title of its dialog."
+  },
+  "supplierCreditNoteTakeBackNote": "The bill, the stock and the books go back to what they were before the credit note.",
+  "@supplierCreditNoteTakeBackNote": {
+    "description": "In the dialog that takes a credit note back."
+  },
+  "supplierCreditNoteTakeBackReason": "Why is it taken back?",
+  "@supplierCreditNoteTakeBackReason": {
+    "description": "Field of the dialog that takes a credit note back."
+  },
+  "supplierCreditNoteTakeBackRefused": "The credit note was not taken back. Nothing was changed.",
+  "@supplierCreditNoteTakeBackRefused": {
+    "description": "The server refused to take a credit note back."
+  },
+  "supplierCreditNoteTakenBack": "Credit note taken back",
+  "@supplierCreditNoteTakenBack": {
+    "description": "Said once a credit note was taken back."
   },
   "supplierCreditNoteTitle": "Credit note of a supplier",
   "@supplierCreditNoteTitle": {
@@ -101153,7 +101843,7 @@
   },
   "takeOnFileTooManyOf": "The file has {rows} lines, and at most {max} are taken at once. Split it into several files.",
   "@takeOnFileTooManyOf": {
-    "description": "the server refuses a file with too many lines and names how many it takes",
+    "description": "the server refuses a file with too many lines and names how many it takes; said only above the limit, which is above one [not a count: rows]",
     "placeholders": {
       "rows": {
         "type": "String"
@@ -104363,7 +105053,7 @@
   },
   "templateExportTooMany": "At most {max} templates per workbook. Narrow the search first.",
   "@templateExportTooMany": {
-    "description": "#1661 template_workbook",
+    "description": "#1661 template_workbook; a limit above one [not a count: max]",
     "placeholders": {
       "max": {
         "type": "String"
@@ -104714,7 +105404,7 @@
   },
   "tillAgeQuestion": "This item is for customers aged {age} or over. Is the customer at least {age}?",
   "@tillAgeQuestion": {
-    "description": "#4366 the till",
+    "description": "#4366 the till; the age the law asks for, far above one [not a count: age]",
     "placeholders": {
       "age": {
         "type": "String"
@@ -104723,7 +105413,7 @@
   },
   "tillAgeYes": "Yes, {age} or over",
   "@tillAgeYes": {
-    "description": "#4366 the till",
+    "description": "#4366 the till; the age the law asks for, far above one [not a count: age]",
     "placeholders": {
       "age": {
         "type": "String"
@@ -106867,14 +107557,11 @@
       }
     }
   },
-  "tillLotOnHand": "{quantity} {unit} on hand",
+  "tillLotOnHand": "{quantity} on hand",
   "@tillLotOnHand": {
-    "description": "#4366 what is on hand of a lot; quantity arrives formatted in the reader's number format",
+    "description": "#4366 what is on hand of a lot; quantity arrives formatted in the reader's number format; quantity arrives with its unit",
     "placeholders": {
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       }
     }
@@ -107655,17 +108342,14 @@
       }
     }
   },
-  "tillReceiptLine": "{label}: {quantity} {unit}  {amount}",
+  "tillReceiptLine": "{label}: {quantity}  {amount}",
   "@tillReceiptLine": {
-    "description": "#4184 the counter receipt document; quantity and amount arrive formatted",
+    "description": "#4184 the counter receipt document; quantity and amount arrive formatted; quantity arrives with its unit",
     "placeholders": {
       "label": {
         "type": "String"
       },
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       },
       "amount": {
@@ -110310,9 +110994,9 @@
   "@vatDeclPeriodMonth": {
     "description": "#2357 VAT period locks: vatDeclPeriodMonth"
   },
-  "vatDeclPeriodNote": "Filing period: {period}. Change it under Legal identity & e-invoicing.",
+  "vatDeclPeriodNote": "DesKilo prepares the return; the business files it itself. Filing period: {period}. Change it under Legal identity & e-invoicing.",
   "@vatDeclPeriodNote": {
-    "description": "#2357 VAT period locks: vatDeclPeriodNote",
+    "description": "First line of the VAT declaration page: the app prepares the return, the business files it (#2357); then the length of a filing period and where it is set",
     "placeholders": {
       "period": {
         "type": "String"
@@ -110338,10 +111022,6 @@
   "vatDeclRegimeGate": "Declarations exist only under the VAT-registered regime — configure it under VAT settings.",
   "@vatDeclRegimeGate": {
     "description": "Gate banner when the workspace is not vat_registered"
-  },
-  "vatDeclScreenTitle": "Preparation of the VAT return",
-  "@vatDeclScreenTitle": {
-    "description": "Title of the VAT return screen: the app prepares the return, the owner files it (#2357)"
   },
   "vatDeclSeller": "Seller",
   "@vatDeclSeller": {

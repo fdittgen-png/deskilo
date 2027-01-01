@@ -72,6 +72,19 @@
   "@sessionRosterNone": {
     "description": "#3635 the roster: a day without a session"
   },
+  "sessionRosterNoneMine": "You give no class on this day.",
+  "@sessionRosterNoneMine": {
+    "description": "The roster of a day, narrowed to the classes the reader gives, when others give classes that day or that is not known."
+  },
+  "sessionRosterShowOthers": "{count, plural, one{Show {count} other class} other{Show {count} other classes}}",
+  "@sessionRosterShowOthers": {
+    "description": "The button under that sentence: shows the classes the others give that day, and says how many they are.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "sessionRosterCounts": "{attended, plural, one{{attended} here} other{{attended} here}} · {booked, plural, one{{booked} booked} other{{booked} booked}} of {capacity, plural, one{{capacity} place} other{{capacity} places}}",
   "@sessionRosterCounts": {
     "description": "#3635 the roster: how many came and are booked in a session",

@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/bi_analysis.dart';
+import '../../domain/bi_axis.dart';
 import '../../domain/bi_query.dart';
 
 export 'bi_compare_bars.dart';
@@ -31,16 +32,20 @@ class BiEvolutionChart extends StatefulWidget {
     required this.series,
     required this.forecast,
     required this.format,
+    required this.counts,
     required this.periodLabel,
     required this.shortLabel,
     required this.projectedLabel,
     required this.noDataLabel,
-    required this.partialLabel,
+    required this.standingLabel,
   });
 
   final BiSeries series;
   final BiForecast? forecast;
   final String Function(num value) format;
+
+  /// Whether the figure counts things: the axis then says whole numbers.
+  final bool counts;
 
   /// "October 2026".
   final String Function(BiPeriod period) periodLabel;
@@ -54,8 +59,8 @@ class BiEvolutionChart extends StatefulWidget {
   /// "no data" — the readout of a gap.
   final String noDataLabel;
 
-  /// "running" — the readout of a period that is not over.
-  final String partialLabel;
+  /// "running", "incomplete" — the readout of a figure that is not final; null for one that is.
+  final String? Function(BiStanding standing) standingLabel;
 
   @override
   State<BiEvolutionChart> createState() => _BiEvolutionChartState();
@@ -64,23 +69,19 @@ class BiEvolutionChart extends StatefulWidget {
 class _BiEvolutionChartState extends State<BiEvolutionChart> {
   int? _selected;
 
-  List<({BiPeriod period, num? value, bool partial, bool projected})> get _all =>
+  List<({BiPeriod period, num? value, BiStanding standing, bool projected})> get _all =>
       [
         for (final p in widget.series.points)
-          (period: p.period, value: p.value, partial: p.partial, projected: false),
+          (period: p.period, value: p.value, standing: p.standing, projected: false),
         for (final f in widget.forecast?.points ?? const <BiForecastPoint>[])
-          (period: f.period, value: f.value, partial: false, projected: true),
+          (period: f.period, value: f.value, standing: BiStanding.whole, projected: true),
       ];
 
   String _readout(int i) {
     final p = _all[i];
     final what = p.value == null ? widget.noDataLabel : widget.format(p.value!);
-    final tag = p.projected
-        ? ' · ${widget.projectedLabel}'
-        : p.partial
-        ? ' · ${widget.partialLabel}'
-        : '';
-    return context.l10n.labelWithValue(widget.periodLabel(p.period), '$what$tag');
+    final tag = p.projected ? widget.projectedLabel : widget.standingLabel(p.standing);
+    return context.l10n.labelWithValue(widget.periodLabel(p.period), [what, ?tag].join(' · '));
   }
 
   @override
@@ -124,6 +125,7 @@ class _BiEvolutionChartState extends State<BiEvolutionChart> {
                       currentIndex: current,
                       selected: shown,
                       forecast: widget.forecast,
+                      axis: BiAxis.of(widget.series, widget.forecast, whole: widget.counts, headroom: 0.08),
                       historyLength: widget.series.points.length,
                       format: widget.format,
                       shortLabel: widget.shortLabel,
@@ -161,6 +163,7 @@ class _EvolutionPainter extends CustomPainter {
     required this.currentIndex,
     required this.selected,
     required this.forecast,
+    required this.axis,
     required this.historyLength,
     required this.format,
     required this.shortLabel,
@@ -172,11 +175,14 @@ class _EvolutionPainter extends CustomPainter {
     required this.surface,
   });
 
-  final List<({BiPeriod period, num? value, bool partial, bool projected})>
+  final List<({BiPeriod period, num? value, BiStanding standing, bool projected})>
   points;
   final int currentIndex;
   final int selected;
   final BiForecast? forecast;
+
+  /// The upright axis; null where no point is known.
+  final BiAxis? axis;
   final int historyLength;
   final String Function(num) format;
   final String Function(BiPeriod) shortLabel;
@@ -189,17 +195,9 @@ class _EvolutionPainter extends CustomPainter {
     const right = _BiEvolutionChartState._right;
     const top = 8.0, bottom = 22.0;
     final plot = Rect.fromLTRB(left, top, size.width - right, size.height - bottom);
-    final values = <double>[
-      for (final p in points)
-        if (p.value != null) p.value!.toDouble(),
-      for (final f in forecast?.points ?? const <BiForecastPoint>[]) ...[f.low, f.high],
-    ];
-    if (values.isEmpty || points.length < 2) return;
-    final lo = math.min(0.0, values.reduce(math.min));
-    var hi = values.reduce(math.max);
-    if (hi <= lo) hi = lo + 1;
-    final pad = (hi - lo) * 0.08;
-    hi += pad;
+    final axis = this.axis;
+    if (axis == null || points.length < 2) return;
+    final (lo, hi) = (axis.low, axis.high);
     double x(int i) => plot.left + plot.width * i / (points.length - 1);
     double y(double v) => plot.bottom - plot.height * (v - lo) / (hi - lo);
 
@@ -207,8 +205,7 @@ class _EvolutionPainter extends CustomPainter {
       ..color = grid.withValues(alpha: 0.6)
       ..strokeWidth = 1;
     final tp = TextPainter(textDirection: TextDirection.ltr, maxLines: 1);
-    for (var t = 0; t <= 2; t++) {
-      final v = lo + (hi - lo) * t / 2;
+    for (final v in axis.ticks) {
       final py = y(v);
       canvas.drawLine(Offset(plot.left, py), Offset(plot.right, py), gridPaint);
       tp
@@ -287,7 +284,7 @@ class _EvolutionPainter extends CustomPainter {
       final v = points[i].value;
       if (v == null) continue;
       final o = Offset(x(i), y(v.toDouble()));
-      final hollow = points[i].partial;
+      final hollow = points[i].standing != BiStanding.whole;
       canvas.drawCircle(o, i == currentIndex ? 5.5 : 3.5, Paint()..color = hollow ? surface : line);
       if (hollow) {
         canvas.drawCircle(

@@ -8,17 +8,14 @@
       }
     }
   },
-  "stockScanLast": "{item}: {quantity} {unit}",
+  "stockScanLast": "{item}: {quantity}",
   "@stockScanLast": {
-    "description": "#4359 G10 scanner: stockScanLast",
+    "description": "#4359 G10 scanner: stockScanLast; quantity arrives with its unit",
     "placeholders": {
       "item": {
         "type": "String"
       },
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       }
     }

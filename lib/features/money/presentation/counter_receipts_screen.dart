@@ -32,6 +32,7 @@ import '../providers/counter_hanging_providers.dart';
 import '../providers/till_drawer_providers.dart' show tillDrawerProvider;
 import 'counter_receipt_acts.dart';
 import 'counter_receipt_view.dart' show showCounterReceiptSheet;
+import 'widgets/purchase_labels.dart';
 
 class CounterReceiptsScreen extends ConsumerWidget {
   const CounterReceiptsScreen({super.key, required this.workspaceId});
@@ -230,16 +231,17 @@ class _Lines extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final money = appFormatOf(context).moneyIn(receipt.currency);
+    final format = appFormatOf(context);
+    final money = format.moneyIn(receipt.currency);
     final small = Theme.of(context).textTheme.bodySmall;
     final r = receipt;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final line in r.lines) ...[
-          Text('${line.quantity} ${line.unit} ${line.label} · ${money.formatMinor(line.grossMinor)}'),
+          Text('${quantityTextInUnit(l10n, format, line.quantity, line.unit)} ${line.label} · ${money.formatMinor(line.grossMinor)}'),
           if (r.isSale && r.finalized && book.leftOf(line) != line.quantity)
-            Text(l10n.counterSaleLeft('${book.leftOf(line)} ${line.unit}'.trim()), style: small),
+            Text(l10n.counterSaleLeft(quantityTextInUnit(l10n, format, book.leftOf(line), line.unit)), style: small),
         ],
       ],
     );

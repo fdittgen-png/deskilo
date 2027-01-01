@@ -631,6 +631,7 @@ When your goal is reached, a card says so, for example **Your first quote is sen
 - Once the goal is reached, its heading goes. The steps under **Later** stay for whenever you need them.
 - Opening a step does not finish it. What you save does.
 - Below the list, **What your business does** changes the functions you use, and **Check and go live** shows what is ready, what is still open and what is public. **Advanced settings** is folded under them.
+- **Go live** under **Check and go live** makes a test business real after one question. Only its owner or a co-owner can do it. In a pair, it takes you to the real side, where you choose what to copy. See [what is necessary](help:setup.before.necessary).
 - On a phone, a bar at the foot leads back to the guide and on to the next step. In a wide window, the list stays beside the page of the step.
 - When you choose the country, in **Name, country and time zone** or for a further business, one sentence says whether invoices, e-invoices and the VAT return are ready there. **More** opens the details.
 - The online Setup Guide is documentation, not a separate configuration form.

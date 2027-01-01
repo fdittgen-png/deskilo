@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/money_format.dart';
+import '../../../core/i18n/period_words.dart';
 import '../../../core/i18n/rate_format.dart';
 import 'period_label.dart';
 
@@ -189,11 +190,9 @@ String Function(InvoiceLine line) invoiceLineTextOfBooks(
 String invoicePeriodText(ReportStrings strings, Invoice invoice, DateFormat dateFormat) {
   final label = invoicePeriodLabelOf(strings.documentDateLocale, invoice);
   // a sale freezes its day as a plain ISO date; any other title stays as written
-  final day = _isoDate.hasMatch(label) ? DateTime.tryParse(label) : null;
+  final day = isoDayText.hasMatch(label) ? DateTime.tryParse(label) : null;
   return day == null ? label : strings.onDate(dateFormat.format(day));
 }
-
-final _isoDate = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
 /// The quantity of [line] with its unit in its number ("2 days"); a unit the
 /// business named itself stays as named.

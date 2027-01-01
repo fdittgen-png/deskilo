@@ -61,7 +61,7 @@ void main() {
       expect(find.byKey(const ValueKey('stock-scan-place')), findsOneWidget);
       await _scan(tester, '4006381333931');
       await _scan(tester, 'MUG-CARTON');
-      expect(find.text(_en.stockScanLast('Mugs', '13', 'piece')), findsOneWidget, reason: 'a piece and a carton of twelve');
+      expect(find.text(_en.stockScanLast('Mugs', '13 pieces')), findsOneWidget, reason: 'a piece and a carton of twelve');
       final before = (await container.read(stockQueriesProvider).movementsPage(demoFirstSpaceId)).rows.length;
       await tester.ensureVisible(find.byKey(const ValueKey('stock-move-submit')));
       await tester.tap(find.byKey(const ValueKey('stock-move-submit')));

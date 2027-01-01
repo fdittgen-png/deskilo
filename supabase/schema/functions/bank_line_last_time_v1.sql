@@ -17,7 +17,7 @@ begin
              public.bank_line_text_key(concat_ws(' ', l.counterparty_name, l.remittance)) as key,
              e.direction as ended_as, null::text as kind, e.category_id, e.category, e.created_datetime as at
         from public.bank_line_entries e join public.bank_statement_lines l on l.id = e.line_id
-       where e.workspace_id = v_ws and e.undoes_entry_id is null and (e.direction = 'income') = (l.amount_cents > 0)
+       where e.workspace_id = v_ws and e.undoes_entry_id is null and (e.direction = 'own' or (e.direction = 'income') = (l.amount_cents > 0))
          and not exists (select 1 from public.bank_line_entries u where u.undoes_entry_id = e.id)
       union all
       select l.id, l.amount_cents > 0, l.counterparty_iban, l.value_date,

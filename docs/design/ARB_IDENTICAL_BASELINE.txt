@@ -300,7 +300,6 @@ es rolesTitle
 es sessionStarterBallet
 es sessionStarterPiano
 es sessionVariantNameCoaching
-es settingUnitBytes
 es standaloneInvoicePreviewTotal
 es supplierLookupProviderVies
 es suppliersBankIban
@@ -515,8 +514,6 @@ fr sessionStarterPiano
 fr sessionStarterRelaxation
 fr sessionVariantNameCoaching
 fr settingChoiceCalendarDensityCompact
-fr settingUnitMinutes
-fr settingUnitPages
 fr settingsSectionAdministration
 fr setupAdditionCarnets
 fr setupAdditionStock

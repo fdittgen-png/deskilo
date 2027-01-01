@@ -77,11 +77,15 @@ void main() {
           currency: 'EUR',
           sales: 3,
           salesMinor: 12855,
-          notClosed: [(day: DateTime(2026, 11, 28), till: 'Front counter', totalMinor: 1055)],
+          notClosed: [
+            (day: DateTime(2026, 11, 28), till: 'Front counter', totalMinor: 1055),
+            (day: DateTime(2026, 11, 29), till: '', totalMinor: 2000),
+          ],
         );
       await show(tester, _november(tillMinor: 9255), width: width);
       expect(find.textContaining('92.55 of this return was sold at the till'), findsOneWidget);
       expect(find.textContaining('Front counter: not closed'), findsOneWidget);
+      expect(find.textContaining('2026, Till: not closed'), findsOneWidget, reason: 'the only till of a business may have no name');
       expect(find.textContaining('10.55, is in here and not yet in the books'), findsOneWidget);
       expect(find.byKey(const ValueKey('till-take-in')), findsNothing);
       expect(tester.takeException(), isNull);

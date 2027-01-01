@@ -5,10 +5,12 @@ import 'match_resolution.dart';
 
 /// #2365 — which negative lines are money that ARRIVED. A ledger expense
 /// credit is booked once, in the purchases journal, and a goodwill
-/// adjustment is no cash at all: neither may reach the bank account.
+/// adjustment is no cash at all: neither may reach the bank account. #5850:
+/// nor may a deposit that is taken off, which was received for its own
+/// invoice, nor a line with VAT, which gives something sold back.
 extension InvoiceLineCash on InvoiceLine {
   bool get isMoneyIn =>
-      amountCents < 0 && kind != 'expense' && kind != 'adjustment';
+      amountCents < 0 && vatPercent == 0 && !takesBack && kind != 'expense' && kind != 'adjustment';
 }
 
 /// Which negative lines are money and no supply given back, for a document that gives something back.
@@ -54,6 +56,27 @@ extension InvoiceStatedLines on Invoice {
       ],
     );
   }
+
+  /// The same for the papers and the books. They also take a credit note whose lines all say nothing of what they are, as
+  /// those of the first documents: it gives back what it holds. A structured document refuses such a one.
+  ({List<InvoiceLine> supplies, List<InvoiceLine> money}) get bookedLines {
+    final stated = statedLines;
+    if (!isCreditNote || stated.supplies.isNotEmpty) return stated;
+    bool isMoney(InvoiceLine line) => line.kind.isNotEmpty && line.isMoneyOnCreditNote;
+    return (
+      supplies: [
+        for (final line in stated.money)
+          if (!isMoney(line)) line,
+      ],
+      money: stated.money.where(isMoney).toList(growable: false),
+    );
+  }
+
+  /// The sum of the money lines, zero or below: what the document takes off its charges without giving a sale back.
+  int get takenOffCents => bookedLines.money.fold(0, (sum, line) => sum + line.amountCents);
+
+  /// The money that had arrived when the document was made and that it takes off.
+  List<InvoiceLine> get moneyIn => bookedLines.money.where((line) => line.isMoneyIn).toList(growable: false);
 
   /// Whether the issued breakdown counts the lines without a rate that give a supply back: its amount at 0 % is their sum
   /// with the charges at 0 %. A document without a breakdown contradicts nothing.

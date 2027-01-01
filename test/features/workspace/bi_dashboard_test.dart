@@ -230,7 +230,7 @@ void main() {
         BiSeriesPoint(
           period: end.shift(i - (values.length - 1)),
           value: v,
-          partial: i == values.length - 1,
+          standing: i == values.length - 1 ? BiStanding.running : BiStanding.whole,
         ),
     ]);
     final forecast = forecastOf(series, aggregation: KpiAggregation.sum);
@@ -253,12 +253,13 @@ void main() {
       projectionBasis: 'A straight line through the last 10 complete periods.',
       projectionNext: 'November 2026: 210 € · Estimate',
       format: format,
+      counts: false,
       periodLabel: (p) => '${p.index}/${p.year}',
       shortLabel: (p) => '${p.index}',
       kindLabel: (k) => k.name,
       projectedLabel: 'Estimate',
       noDataLabel: 'no data',
-      partialLabel: 'running',
+      standingLabel: (standing) => standing == BiStanding.running ? 'running' : null,
       noComparisonLabel: 'No comparison yet',
       evolutionTitle: 'Evolution',
       compareTitle: 'Compared with the past',

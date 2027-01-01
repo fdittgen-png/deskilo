@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../../app/page_opening.dart';
 import '../../../core/failure/problem_report.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/trace/refusal_action.dart';
@@ -297,7 +298,7 @@ ExportFix? eReportingFixOf(List<FrUnresolved> unresolved) => _first([
 /// file; null for a journal that can be written.
 FormatRefusal? journalRefusalOf(BuildContext context, GenericJournal? journal) {
   final l10n = context.l10n;
-  final day = MaterialLocalizations.of(context).formatMediumDate;
+  final day = appFormatOf(context).calendarDay;
   final why = switch (journal) {
     JournalNeedsLocalBook() => l10n.journalNeedsLocalBook,
     JournalBlocked(:final roles, :final documents) => [

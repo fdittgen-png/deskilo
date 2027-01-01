@@ -17,5 +17,10 @@
   "refusalBankFeeNeeded": "Los pagos o el ingreso de este movimiento necesitan esta comisión: deshaga primero uno de ellos. No se cambió nada.",
   "bankLastTime": "Como la última vez ({day}): {what}",
   "bankLastTimeRetired": "La última vez ({day}): {what}. Esta categoría ya no se usa: elija otra.",
-  "bankLastTimeSetAside": "Apartar {amount} como {what}"
+  "bankLastTimeSetAside": "Apartar {amount} como {what}",
+  "bankOwnMoneyBody": "El dinero que el titular o un socio aporta al negocio o retira de él no es un ingreso ni un gasto. No cuenta en ningún resultado ni en ninguna declaración de IVA.",
+  "bankOwnMoneyAccount": "En la contabilidad va a la cuenta {account}.",
+  "bankOwnMoneyNoAccount": "En la contabilidad aún no hay ninguna cuenta elegida para él. Puede contabilizarlo ahora; un archivo para el contable que lo contenga espera hasta que alguien elija una.",
+  "bankOwnMoneyWasPrivate": "Este movimiento se apartó como privado: no está en la contabilidad. Contabilizado aquí, sí lo está. Ningún otro movimiento cambia.",
+  "helpTopicOwnMoney": "Dinero propio aportado o retirado"
 }

@@ -692,6 +692,7 @@ When your goal is reached, a card says so, for example **Your first quote is sen
 - Once the goal is reached, its heading goes. The steps under **Later** stay for whenever you need them.
 - Opening a step does not finish it. What you save does.
 - Below the list, **What your business does** changes the functions you use, and **Check and go live** shows what is ready, what is still open and what is public. **Advanced settings** is folded under them.
+- **Go live** under **Check and go live** makes a test business real after one question. Only its owner or a co-owner can do it. In a pair, it takes you to the real side, where you choose what to copy. See [what is necessary](Setup-Guide#what-is-necessary-and-what-is-optional).
 - On a phone, a bar at the foot leads back to the guide and on to the next step. In a wide window, the list stays beside the page of the step.
 - When you choose the country, in **Name, country and time zone** or for a further business, one sentence says whether invoices, e-invoices and the VAT return are ready there. **More** opens the details.
 - The online Setup Guide is documentation, not a separate configuration form.
@@ -1510,7 +1511,7 @@ You want one place that answers: does anything need me today?
 **Steps**
 
 1. Open [What needs you](https://fdittgen-png.github.io/deskilo/#/attention) from the menu. On the Overview, **Needs attention** shows the first five lines, says how many tasks that is (“Showing 5 of 6 tasks”), and “View all 6” opens the whole list.
-2. Read the summary at the top ("3 things wait for you"), then the lines under their headings: **Money that leaves**, **A person waiting**, **Work that waits**, **A month that closes**, **Setup not doing what it says** and, last, **Yours**. Each heading shows how many lines it has. The most costly delays come first, and under a heading what is overdue or has waited longest comes first.
+2. Read the summary at the top ("3 things wait for you"), then the lines under their headings: **Money that leaves**, **Money that comes in**, **A person waiting**, **Work that waits**, **A month that closes**, **Setup not doing what it says** and, last, **Yours**. Each heading shows how many lines it has. The most costly delays come first, and under a heading what is overdue or has waited longest comes first.
 3. Tap a line to deal with it: it opens the screen where the work is done.
 
 **Good to know**
@@ -3297,6 +3298,7 @@ A supplier takes back part of a bill, for example goods you rejected, and you wa
 **Good to know**
 
 - **You may not apply it yourself?** Then only **Save draft** is there, and the form says who can apply it. That person opens the draft in **Purchases** and taps **Apply to its bill**. Recording needs **Capture supplier bills**, applying needs **Approve expenses**.
+- **Did the supplier only lower the price?** At that line, choose **The price** under **What is the credit for?** and enter the **Amount before VAT**: no goods go back, and the page of the credit note says whether the goods in stock are worth less.
 - **A bill on hold** is released by itself once what it still charges agrees with the goods you accepted.
 - **A paid bill** stays paid: the supplier owes you what the credit note takes back. When the money arrives, choose the credit note at that movement: see [Map the bank movements](#map-the-bank-movements).
 - **The bill and its credit notes name each other.** The bill lists them under **Credit notes of this bill**, each as **Applied**, **Not applied yet** or **Withdrawn**; the credit note names the bill it corrects. Tap one to open it. While a draft already takes back all the rejected goods, the order shows **Open the draft credit note** instead.
@@ -3686,7 +3688,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 9. Interest, or other money in that pays no invoice: tap the movement, then **Not an invoice**. Under **Interest or other income** tap the button that names the amount, such as **Book €4.20 as Interest or other income**. An income with VAT needs an invoice: **Open Invoices** takes you there.
 10. A movement like an earlier one: below it stands *As last time*, with the day and what it was then, and a button that does the same again, such as **Book €18.90 as Bank charges**. One press is enough, and nothing is booked without it. A cost is booked this way without VAT. A category that is no longer in use is only named: choose another one.
 11. A movement you cannot explain yet: tap it, then **Not an invoice** and **Set aside**. **What it is** already says **To clarify**. Write in the **Note** what you have to find out and tap **Set aside**. The movement stays to do and stands with its note at the top of the list. When you know what it is, tap it and decide it like any other.
-12. A tax, a transfer between own accounts or a private movement: tap the movement, then **Not an invoice** and **Set aside**. Under **What it is** choose **Tax**, **Transfer between own accounts**, **Private** or **Other**, add a **Note** (needed for **Other**) and tap **Set aside**. A note you typed one step before is already there.
+12. A tax, a transfer between own accounts or a private movement: tap the movement, then **Not an invoice** and **Set aside**. Under **What it is** choose **Tax**, **Transfer between own accounts**, **Private** or **Other**, add a **Note** (needed for **Other**) and tap **Set aside**. A note you typed one step before is already there. Your own money that you put into the business or took out of it is not set aside but booked: see [Own money put in or taken out](#own-money-put-in-or-taken-out).
 13. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
 14. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap the button that names the amount. A credit note paid back in several parts is listed once for each part: every movement pays back one part, and DesKilo shows what is still to pay back.
 15. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
@@ -3768,6 +3770,31 @@ The bank of your card terminal pays the card sales some days later, several days
 - **Did you book such a payment as "Interest or other income" before?** Then the sale counts twice. Undo that booking first: tap the movement, then the undo symbol beside the entry. After that choose the days here.
 - When the bank has not paid a day after ten days, **Does the period add up?** names it. Your workspace settings can change the number of days, and how far back days are offered.
 - It needs **Issue invoices & match payments**. If two people match the same movement at the same time, it is only paid once.
+
+<!-- anchor: user.money.bank.own -->
+### Own money put in or taken out
+
+**Audience:** Administrator · Owner
+
+You put your own money into the business, or take some of it for yourself. That is no income and no cost. Booked here, it stands in your books, and the bank account in the accounting file ends at the balance your bank names.
+
+**Steps**
+
+1. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap the movement.
+2. Tap **Not an invoice**. For money that came in, tap **Own money put in**. For money that left, tap **Own money taken out**.
+3. Read which account it goes to in the books. When none is chosen yet, the page says so. Tap **Complete the accounts**, add the suggested account or choose another one beside **Own money of the owner**, and go back.
+4. Add a **Note** if you like, and tap the button that names the amount, such as **Book €5,000.00 as Own money put in**.
+
+**Good to know**
+
+- It changes no result and no VAT return. The figures of the business name it beside income and costs and count it in neither.
+- The suggested account depends on your country and on the **Legal form** in [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity). It is a suggestion: ask your accountant. Nothing goes to an account nobody chose. Until one is chosen, a file for the accountant that holds own money is not made and says why.
+- A movement you set aside as **Private** before stays as it is and is not in the books. To have it there, tap it and book it as own money. No other movement changes.
+- To take it back, tap the movement, then the undo symbol beside the entry, and say why. Inside a closed period of the books nothing is booked and nothing is taken back. Money in needs **Issue invoices & match payments**, money out needs **Record payments to members**.
+
+> **Careful** Money that goes from one bank account of the business to another is not own money. Tap the movement that left and pair the two: see [Map the bank movements](#map-the-bank-movements).
+
+**See also:** [The books](#the-books) · [Map the bank movements](#map-the-bank-movements)
 
 <!-- anchor: user.money.use.catalogue -->
 ### Passes and memberships catalogue
@@ -11339,7 +11366,7 @@ You want a place to try things out without touching the real bookings and invoic
 
 - The test side is called **Test — for trying things out**. The real side is **Real — the invoices are owed**.
 - Every document printed on the test side carries a watermark, so it cannot be mistaken for a real one.
-- **Create its twin** only appears when the **Environment pairs** feature is on, and only to the owner. Deploying between the sides belongs to the holders of the deploy permissions.
+- **Create its twin** only appears when the **Environment pairs** feature is on, and only to the owner or a co-owner. Deploying between the sides belongs to the holders of the deploy permissions.
 - Members, bookings, invoices and payments are never copied between the sides.
 
 **See also:** [Enter a side](#enter-the-real-side-or-the-test-side) · [A test space](#what-a-test-space-is-for)
@@ -11380,7 +11407,7 @@ You are about to change prices, rules or the plan and want to see the effect fir
 
 **Good to know**
 
-- The **Workspace type** switch in [Settings](https://fdittgen-png.github.io/deskilo/#/settings) (under **Governance**) says which kind a space is. Only owners see it.
+- The **Workspace type** switch in [Settings](https://fdittgen-png.github.io/deskilo/#/settings) (under **Governance**) says which kind a space is. Only the owner and co-owners see it.
 - Declaring a space real asks **Declare this workspace real?** — the banner goes away and documents lose their watermark. Invoices already issued keep the watermark they had.
 - Declare it real only when the invoices leaving the space are really owed.
 - **Decide as the second person (test side)**: on a test side that was never live, its owner takes the decisions that wait for a second person: a request, a supplier bill, a payment, a claim, a credit note. The page names who would decide on the live side, and the history says it was decided alone on the test side. A space that was live keeps asking its second person, also after it was switched to test.
@@ -11634,7 +11661,7 @@ You decide which services a workspace offers to assistants.
 1. Open [Assistant access](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Switch **Offer assistant services** on.
 3. Under **Records an assistant may act on**, choose **Own records only** or **Workspace-wide**.
-4. Tick the operations, in groups: **Own bookings and account**, **Financial requests**, **Membership requests**, **Validations**, **Classes, appointments and clients**.
+4. Tick the operations, in groups: **Own bookings and account**, **Finances**, **Membership requests**, **Validations**, **Setting up the space**, **Classes, appointments and clients**.
 5. Tap **Save**.
 
 **Good to know**

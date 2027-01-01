@@ -234,6 +234,12 @@ Der Einrichtungsassistent bleibt im Menü unter **Workspace einrichten** > **Ber
 
 Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich ist. Ein Satz wie **Sie können die erste Buchung annehmen.** heißt: DesKilo hat es gerade geprüft. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
 
+Ist alles Nötige erledigt, hat **Prüfen und live gehen** die Schaltfläche **Live gehen**. Ein Testunternehmen ohne echte Seite wird selbst zum echten: DesKilo fragt **Diesen Space für echt erklären?**, und nach Ihrem Ja steht auf der Seite **Dieses Unternehmen ist live.** Das können nur Inhaber oder Mitinhaber.
+
+- Beispieldaten müssen vorher weg. Solange es welche gibt, sagt die Seite das und hat an der Stelle der Schaltfläche **Beispieldaten löschen**.
+- Ein Unternehmen, das einmal ein gewähltes Datum hatte, bleibt ein Testunternehmen. Beginnen Sie mit einem neuen richtig.
+- In einem Paar bleibt die Testseite ein Test. **Live gehen** bringt Sie auf die echte Seite; dort wählen Sie unter [Ausrollung](https://fdittgen-png.github.io/deskilo/#/deployment), was kopiert wird. Ist **Ausrollungen** dort ausgeschaltet, tippen Sie zuerst auf **Einschalten**.
+
 Sie möchten den kürzesten Weg zu einem Space, den man buchen kann. Die App führt eine Bereitschaftsliste namens **Einrichtung dieses Workspace** und sagt Inhabern auf dem Bildschirm Reservieren unter *Bevor hier jemand buchen kann*, was noch fehlt.
 
 *Was vor der ersten Buchung da sein muss*
@@ -2385,7 +2391,9 @@ Die App lässt einen Assistenten wie Claude oder ChatGPT über ein Protokoll nam
 | Das Mitglied | Jedes Mitglied | Bittet einmal um Genehmigung und wählt diesen Workspace. |
 | Eine Anfrage mit Auswirkung | Das Mitglied, auf seinem Gerät | Bestätigt die genaue Anfrage, die weiterhin Ihren Validierungsregeln folgt. |
 
-Der Assistent eines Mitglieds arbeitet mit den eigenen Datensätzen dieses Mitglieds: freie Plätze finden und beschreiben, Favoriten und Bewertungen, die eigene Reservierung buchen, ändern oder stornieren, das Löschen einer begonnenen Buchung beantragen, ein- und auschecken, den eigenen Kontoauszug und die Rechnungen lesen sowie die Validierungen auflisten und beantworten, um die man gebeten wird. Einige Anfragen (Rechnung ausstellen, Rechnung stornieren, Erstattung, Statusänderung eines Mitglieds, Abo-Anteil) sind nur für Mitarbeitende: Sie brauchen Mitarbeiterrechte, die Bestätigung der Person in der App und danach Ihre Validierungsregeln. Es gibt keine Operation, die einen Space konfiguriert: Ein Assistent kann keine Funktion einschalten, keinen Tarif festlegen, keine Rolle ändern und keinen Plan zeichnen. Er kann Ihren Space nicht für Sie einrichten und handelt nur im Rahmen dessen, was Sie freigeben.
+Der Assistent eines Mitglieds arbeitet mit den eigenen Datensätzen dieses Mitglieds: freie Plätze finden und beschreiben, Favoriten und Bewertungen, die eigene Reservierung buchen, ändern oder stornieren, das Löschen einer begonnenen Buchung beantragen, ein- und auschecken, den eigenen Kontoauszug und die Rechnungen lesen sowie die Validierungen auflisten und beantworten, um die man gebeten wird. Einige Anfragen (Rechnung ausstellen, Rechnung stornieren, Erstattung, Statusänderung eines Mitglieds, Abo-Anteil) sind nur für Mitarbeitende: Sie brauchen Mitarbeiterrechte, die Bestätigung der Person in der App und danach Ihre Validierungsregeln.
+
+Ein Assistent hilft auch beim Einrichten Ihres Space, für eine Person, die diese Einstellungen ändern darf. Er sagt, wie weit die Einrichtung ist, erklärt einen Schritt und schlägt Änderungen vor: die Stufen und Ergänzungen unter **Was Ihr Unternehmen tut**, Zeitzone, Sprache und Adresse, Öffnungszeiten und Schließtage, die alltäglichen Rechte der Mitglieder, eine Einladung, ein neues Abo-Modell, die Nummerierung der Belege und das Bankkonto. Nichts ändert sich, bevor diese Person genau diese Änderung in der App bestätigt. Haken Sie dafür unter [Was Assistenten dürfen](Benutzerhandbuch#was-assistenten-in-einem-workspace-dürfen) an, wobei er helfen darf: unter **Einrichtung des Raums** und, für ein Abo-Modell oder das Bankkonto, unter **Finanzen**. Wählen Sie dort auch **Ganzer Arbeitsbereich**. Ein Assistent kann kein Unternehmen anlegen, weder die rechtliche Identität noch die Umsatzsteuersätze eintragen, keine Preise, Leistungen oder Kurszeiten festlegen, kein anderes Recht geben und keinen Plan zeichnen; ein Passwort oder einen Schlüssel nimmt er nie an. Er handelt nur im Rahmen dessen, was Sie freigeben.
 
 **Gut zu wissen**
 
@@ -2817,7 +2825,7 @@ Sie wechseln von der Probe in den echten Space, und Sie tun es nicht allein: Fü
 
 *Die Checkliste für den Start*
 
-1. Entscheiden Sie, ob Sie Ihren Test-Space als Probeseite behalten oder den echten Space anlegen. Hat der Space zwei Seiten, stellen Sie von der Testseite auf die echte bereit. Siehe [Zwischen den beiden Seiten bereitstellen](Benutzerhandbuch#zwischen-den-beiden-seiten-ausrollen).
+1. Entscheiden Sie, ob Sie Ihren Test-Space als Probeseite behalten oder den echten Space anlegen. Hat der Space zwei Seiten, rollen Sie von der Testseite auf die echte aus. Siehe [Zwischen den beiden Seiten bereitstellen](Benutzerhandbuch#zwischen-den-beiden-seiten-ausrollen).
 2. Legen Sie stattdessen den echten Space an, wiederholen Sie, was funktioniert hat: dasselbe Land, dieselbe Währung und Zeitzone, denselben Plan, dieselben Regeln, Tarife und Rollen. Eine Vorlage, eine Konfigurationsübertragung oder ein Deployment zwischen den beiden Seiten übernimmt das meiste. Siehe [Export, Import und Konfiguration](Benutzerhandbuch#den-space-exportieren-xml).
 3. Tragen Sie Ihre rechtliche Identität im echten Space neu ein. Eine Vorlage übernimmt sie nie; ein Deployment zwischen den beiden Seiten übernimmt sie, aber nie Zugangsdaten. Prüfen Sie sie in jedem Fall.
 4. Erklären Sie den Space erst dann für echt, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind. Siehe [Die echte oder die Testseite betreten](Benutzerhandbuch#die-echte-oder-die-testseite-betreten).
@@ -2912,7 +2920,7 @@ Die gesamte Einrichtung auf einer Seite. *Umkehrbar* sagt Ihnen, ob Sie Ihre Mei
 | 10. Einladungsnachricht | Workspace-Einstellungen | 10 Minuten | Ja |
 | 11. Test der Benachrichtigungen | Nachrichten, Anfragen | 20 Minuten | Ja |
 | 12. Probe-Rechnung auf der Testseite | Rechnungsstellung | 1 Stunde | Nur auf der Testseite |
-| 13. Echter Space oder Bereitstellung | [Ich](https://fdittgen-png.github.io/deskilo/#/me) | 1 Stunde | Vorsicht: Echt heißt, Rechnungen sind geschuldet |
+| 13. Echter Space oder Ausrollung | [Ich](https://fdittgen-png.github.io/deskilo/#/me) | 1 Stunde | Vorsicht: Echt heißt, Rechnungen sind geschuldet |
 | 14. Die ersten fünf einladen | Workspace-Einstellungen | 10 Minuten | Ja |
 
 **Siehe auch:** [Die Reihenfolge, der Sie folgen](#die-reihenfolge-der-sie-folgen)

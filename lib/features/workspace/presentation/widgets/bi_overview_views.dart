@@ -16,15 +16,16 @@ import 'bi_tile_face.dart';
 
 OverviewFigure? _figure(BiMeasure m) => m.detail as OverviewFigure?;
 
-/// A bare count in the reader's own digits; a dash when it is unknown.
-String overviewCountCell(num? v, String locale, String? currency) =>
-    v == null ? '—' : NumberFormat.decimalPattern(locale).format(v);
+/// A count in the reader's own digits: a whole number, also where it is an estimate, since half a booking is no booking; a
+/// dash when it is unknown.
+String biCountCell(num? v, String locale, String? currency) =>
+    v == null ? '—' : NumberFormat.decimalPattern(locale).format(v.round());
 
 /// "14 of 48": the places taken of those the classes have; null while they are unknown.
 String? _classPlacesOf(BiMeasure m, AppLocalizations l10n, String locale) => switch (_figure(m)) {
   OverviewFigure(:final value?, :final places?) when !m.unknown => l10n.overviewClassPlacesOf(
-    overviewCountCell(value, locale, null),
-    overviewCountCell(places, locale, null),
+    biCountCell(value, locale, null),
+    biCountCell(places, locale, null),
   ),
   _ => null,
 };
@@ -47,7 +48,7 @@ final overviewModuleViews = <String, BiModuleView>{
   ...firstFigureViews,
   'people.active_memberships_current': BiModuleView(
     title: (l10n) => l10n.overviewActiveMemberships,
-    value: overviewCountCell,
+    value: biCountCell,
     basis: (m, l10n, locale) => '',
     note: (m, l10n, locale) => m.reasons.contains('current_state') ? l10n.overviewCurrentState : null,
     counted: (m, l10n, locale) => const [],
@@ -67,7 +68,7 @@ final overviewModuleViews = <String, BiModuleView>{
   ),
   classPlacesKpiId: BiModuleView(
     title: (l10n) => l10n.overviewClassPlacesTitle,
-    value: overviewCountCell,
+    value: biCountCell,
     basis: (m, l10n, locale) => _classPlacesOf(m, l10n, locale) ?? '',
     note: (m, l10n, locale) => null,
     counted: (m, l10n, locale) => const [],
@@ -84,7 +85,7 @@ final overviewModuleViews = <String, BiModuleView>{
   ),
   passesEndingKpiId: BiModuleView(
     title: (l10n) => l10n.overviewPassesEnding,
-    value: overviewCountCell,
+    value: biCountCell,
     basis: (m, l10n, locale) => _passRule(m, l10n) ?? '',
     note: (m, l10n, locale) => null,
     counted: (m, l10n, locale) => const [],
@@ -96,7 +97,7 @@ final overviewModuleViews = <String, BiModuleView>{
   ),
   'operations.pending_actions_current': BiModuleView(
     title: (l10n) => l10n.overviewPendingActions,
-    value: overviewCountCell,
+    value: biCountCell,
     basis: (m, l10n, locale) => '',
     note: (m, l10n, locale) => m.reasons.contains('current_state') ? l10n.overviewCurrentState : null,
     counted: (m, l10n, locale) => const [],

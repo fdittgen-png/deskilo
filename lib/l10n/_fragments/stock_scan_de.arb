@@ -1,6 +1,6 @@
 {
   "stockScanPlacing": "Einlagern in {place}",
-  "stockScanLast": "{item}: {quantity} {unit}",
+  "stockScanLast": "{item}: {quantity}",
   "stockScanUnknown": "Unbekannter Code {code} — einem Artikel zuordnen?",
   "stockScanUnknownAdd": "Artikel öffnen",
   "stockScanRefusedPlace": "{place} kann keine Ware aufnehmen.",

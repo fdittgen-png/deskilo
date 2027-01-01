@@ -4,6 +4,8 @@
 // the period cannot know, the rows of the table by name (a cohort, a
 // reminder level, a month, a customer or only its rank), and how each is
 // computed.
+import 'dart:math' show min;
+
 import 'package:intl/intl.dart';
 
 import '../../../../l10n/app_localizations.dart';
@@ -11,11 +13,9 @@ import '../../domain/bi_result.dart';
 import '../../domain/kpi_customers.dart';
 import 'bi_module_section.dart';
 import 'bi_notes.dart';
+import 'bi_overview_views.dart' show biCountCell;
 
 CustomerQualityKpi? _kpi(BiMeasure m) => m.detail as CustomerQualityKpi?;
-
-String _count(num? v, String locale, String? currency) =>
-    v == null ? '—' : NumberFormat.decimalPattern(locale).format(v);
 
 /// What changes the meaning of a customer figure, the weightiest first.
 List<String> _meaning(BiMeasure m, AppLocalizations l10n) => biMeaning(
@@ -55,7 +55,7 @@ final customerModuleViews = <String, BiModuleView>{
     basis: (m, l10n, locale) => switch (_kpi(m)) {
       final k? => l10n.biCustomerPaymentBasis(
         '${k.onTimeCount}',
-        '${k.completedCount}',
+        k.completedCount,
       ),
       null => '',
     },
@@ -92,12 +92,12 @@ final customerModuleViews = <String, BiModuleView>{
   ),
   'customers.dunning_load': BiModuleView(
     title: (l10n) => l10n.biCustomerDunningTitle,
-    value: _count,
+    value: biCountCell,
     basis: (m, l10n, locale) => switch (_kpi(m)?.dunning) {
       final d? => l10n.biCustomerDunningBasis(
-        '${d.reminders}',
+        d.reminders,
         '${d.remindedInvoices}',
-        '${d.dueInvoices}',
+        d.dueInvoices,
       ),
       null => '',
     },
@@ -109,7 +109,7 @@ final customerModuleViews = <String, BiModuleView>{
         if (k.dunning case final d? when d.remindedInvoices > 0)
           l10n.biCustomerPaidAfterReminder(
             '${d.paidAfterReminder}',
-            '${d.remindedInvoices}',
+            d.remindedInvoices,
           ),
       ],
       null => const [],
@@ -163,8 +163,9 @@ final customerModuleViews = <String, BiModuleView>{
         l10n.biCustomerConcentrationDefinition,
         if (!m.unknown) ...[
           l10n.biCustomerConcentrationOpen(
-            '${k.topCount}',
-            '${k.debtorCount}',
+            // never more of the largest than there are debtors
+            min(k.topCount, k.debtorCount),
+            k.debtorCount,
             biMoneyCell(k.topOpenMinor, format.locale, k.currency),
             biMoneyCell(k.openMinor, format.locale, k.currency),
           ),

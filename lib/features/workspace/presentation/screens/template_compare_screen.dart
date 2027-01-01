@@ -170,7 +170,7 @@ class _TemplateCompareScreenState extends ConsumerState<TemplateCompareScreen> {
                       Text(
                         l10n.compareCount(
                               '${shown.length}',
-                              '${rows.length}',
+                              rows.length,
                             ),
                         key: const ValueKey('compare-count'),
                         style: Theme.of(context).textTheme.bodySmall,

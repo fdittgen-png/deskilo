@@ -234,6 +234,12 @@ La guía de configuración sigue en el menú, en **Configurar el espacio** > **C
 
 La guía dice también si esa primera reserva o factura es realmente posible. Una frase como **Ya puede recibir su primera reserva.** significa que DesKilo acaba de comprobarlo. Si no, la guía nombra lo único que falta, por ejemplo **Todas las clases están completas.**, con el botón a la página donde lo resuelve. **No se pudo comprobar** significa que nadie lo sabe por ahora, así que no es un sí: toque **Reintentar**. La misma frase está en el resumen y en **Revisar y abrir**.
 
+Cuando todo lo necesario está hecho, **Revisar y abrir** tiene el botón **Abrir**. Una empresa de prueba sin lado real se convierte ella misma en la real: DesKilo pregunta **¿Declarar real este espacio?** y, tras su sí, la página dice **Esta empresa está abierta.** Solo puede hacerlo el propietario o un copropietario.
+
+- Los datos de ejemplo tienen que irse antes. Mientras los haya, la página lo dice y tiene **Borrar los datos de ejemplo** en lugar del botón.
+- Una empresa que tuvo alguna vez una fecha elegida sigue siendo de prueba. Empiece de verdad con una nueva.
+- En una pareja, el lado de prueba sigue siendo de prueba. **Abrir** le lleva al lado real, donde elige en [Despliegue](https://fdittgen-png.github.io/deskilo/#/deployment) qué copiar. Si **Despliegues** está desactivado allí, toque antes **Activar**.
+
 Usted quiere conocer el camino más corto hacia un espacio que se pueda reservar. La aplicación mantiene una lista de preparación llamada **Configuración de este espacio** y, en la pantalla Reservar, dice a los propietarios **Antes de que alguien pueda reservar aquí** qué falta.
 
 *Lo que debe existir antes de la primera reserva*
@@ -2385,7 +2391,9 @@ La aplicación permite que un asistente como Claude o ChatGPT actúe en nombre d
 | El miembro | Cada miembro | Pide la aprobación una vez y elige este espacio. |
 | Una solicitud con efectos | El miembro, en su dispositivo | Confirma la solicitud exacta, que además sigue sus reglas de validación. |
 
-El asistente de un miembro trabaja sobre los registros de ese miembro: encontrar y describir puestos libres, favoritos y valoraciones, reservar, modificar o cancelar su propia reserva, pedir que se borre una reserva ya iniciada, registrar la entrada y la salida, leer su extracto y sus facturas, y enumerar y responder las validaciones que se le piden. Unas pocas solicitudes (emisión de factura, anulación de factura, reembolso, cambio de estado de un miembro, parte de la suscripción) son solo para el personal: exigen derechos de personal, la confirmación de la persona en la aplicación y, después, sus reglas de validación. No tiene ninguna operación que configure un espacio: no puede activar una función, fijar una tarifa, cambiar un rol ni construir un plano. No puede configurar su espacio por usted, y actúa únicamente dentro de lo que usted expone.
+El asistente de un miembro trabaja sobre los registros de ese miembro: encontrar y describir puestos libres, favoritos y valoraciones, reservar, modificar o cancelar su propia reserva, pedir que se borre una reserva ya iniciada, registrar la entrada y la salida, leer su extracto y sus facturas, y enumerar y responder las validaciones que se le piden. Unas pocas solicitudes (emisión de factura, anulación de factura, reembolso, cambio de estado de un miembro, parte de la suscripción) son solo para el personal: exigen derechos de personal, la confirmación de la persona en la aplicación y, después, sus reglas de validación.
+
+Un asistente también puede ayudar a configurar su espacio, para una persona que puede cambiar estos ajustes. Dice en qué punto está la configuración, explica un paso y propone cambios: los niveles y complementos de **Lo que hace su empresa**, la zona horaria, el idioma y la dirección, los horarios de apertura y los días de cierre, los derechos habituales de los miembros, una invitación, un nuevo plan de membresía, la numeración de los documentos y la cuenta bancaria. Nada cambia antes de que esa persona confirme ese cambio exacto en la aplicación. Para ello, en [Qué pueden hacer los asistentes](Guia-de-usuario#qué-pueden-hacer-los-asistentes-en-un-espacio), marque aquello en lo que puede ayudar bajo **Configuración del espacio** y, para un plan de membresía o la cuenta bancaria, bajo **Finanzas**, y elija **Todo el espacio**. Un asistente no puede crear una empresa, introducir la identidad legal ni los tipos de IVA, fijar precios, servicios ni el horario de clases, conceder otro derecho ni dibujar el plano, y nunca acepta una contraseña ni una clave. Actúa únicamente dentro de lo que usted expone.
 
 **Conviene saber**
 

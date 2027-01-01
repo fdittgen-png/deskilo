@@ -293,11 +293,11 @@ void main() {
     );
     final k = bankMovementsOver('2026-05', '2026-05', [
       account('Main', [
-        (booking: day, amount: 40500, left: 0, status: 'matched', ownTransfer: false),
-        (booking: day, amount: -12000, left: 0, status: 'set_aside', ownTransfer: false),
-        (booking: day, amount: -20000, left: 0, status: 'set_aside', ownTransfer: true),
+        (booking: day, amount: 40500, left: 0, status: 'matched', ownTransfer: false, ownMoney: 0),
+        (booking: day, amount: -12000, left: 0, status: 'set_aside', ownTransfer: false, ownMoney: 0),
+        (booking: day, amount: -20000, left: 0, status: 'set_aside', ownTransfer: true, ownMoney: 0),
       ]),
-      account('Savings', [(booking: day, amount: 20000, left: 0, status: 'set_aside', ownTransfer: true)]),
+      account('Savings', [(booking: day, amount: 20000, left: 0, status: 'set_aside', ownTransfer: true, ownMoney: 0)]),
     ], DateTime.utc(2026, 6, 2));
     expect((k.single!.inMinor, k.single!.outMinor), (40500, 12000));
   });

@@ -192,8 +192,8 @@ The finish step produces, from the answers:
 4. **Questions for your accountant**: legal form, VAT regime, numbering, exemption wording, e-invoicing — the
    facts the wizard could not decide for the owner.
 5. **A brief for an assistant** (optional): a plain-text summary of the choices and the open questions, to paste
-   into any assistant the owner trusts. DesKilo's own assistant (MCP) acts as a member and cannot configure a
-   space, so the wizard does not pretend otherwise; the Setup Guide says what an assistant is good for here
+   into any assistant the owner trusts. An assistant connected to DesKilo (MCP) also proposes parts of the setup,
+   and a person confirms each one in the app (ADR 0047 §8); the Setup Guide says what an assistant is good for here
    (drafting texts, explaining a report) and that every legal sentence is checked with an accountant.
 
 ## 10. Where it lives

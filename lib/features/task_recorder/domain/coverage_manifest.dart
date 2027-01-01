@@ -187,7 +187,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/settings/old-records', ProtectedSurface.secrets, title: 'oldRecordsTitle'),
   RouteCoverage.excluded('/payment-config', ProtectedSurface.payment, title: 'payConfigTitle'),
   RouteCoverage.excluded('/billing', ProtectedSurface.payment, title: 'billingTitle'),
-  RouteCoverage.excluded('/invoices', ProtectedSurface.payment, title: 'myInvoicesTitle'),
+  RouteCoverage.excluded('/invoices', ProtectedSurface.payment, title: 'featureInvoicing'),
   // #3607, #3614 — an open invoice's and a customer's address: the same payment surface.
   RouteCoverage.excluded('/invoices/:id', ProtectedSurface.payment, record: RecordKind.invoice),
   RouteCoverage.excluded('/invoices/customer/:id', ProtectedSurface.payment, record: RecordKind.customer),
@@ -309,7 +309,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage(
     '/setup',
     CoverageStatus.planned,
-    owner: '#1884', title: 'setupGuideTitle',
+    owner: '#1884', title: 'configureWorkspaceTitle',
   ),
   RouteCoverage(
     '/setup/levels',
@@ -338,7 +338,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/payment-methods', ProtectedSurface.payment, title: 'paymentInstructionsTitle'),
   RouteCoverage.excluded('/legal-identity', ProtectedSurface.identity, title: 'legalIdentityTitle'),
   RouteCoverage.excluded('/deployment', ProtectedSurface.secrets, title: 'deploymentTitle'),
-  RouteCoverage.excluded('/vat-declarations', ProtectedSurface.payment, title: 'vatDeclScreenTitle'),
+  RouteCoverage.excluded('/vat-declarations', ProtectedSurface.payment, title: 'vatDeclTitle'),
   RouteCoverage.excluded('/vat-declarations/:id', ProtectedSurface.payment, record: RecordKind.vatReturn),
   RouteCoverage.excluded('/vat', ProtectedSurface.payment, title: 'vatRatesTile'),
   RouteCoverage('/services', CoverageStatus.planned, owner: '#1884', title: 'servicesTitle'),

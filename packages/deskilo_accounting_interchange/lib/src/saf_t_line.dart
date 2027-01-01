@@ -15,17 +15,20 @@ class SafTLine {
       currency: currency,
     );
     final net = line.authoritativeNetCents;
-    final legacy = legacyStatedQuantity(line.quantity, net);
+    final legacy = legacyStatedQuantity(line.quantity, net.abs());
     return SafTLine._(
-      netCents: net,
-      vatCents: line.amountCents - net,
-      quantity: exact?.quantity ?? '${legacy.quantity}',
+      givesBack: net < 0,
+      netCents: net.abs(),
+      vatCents: (line.amountCents - net).abs(),
+      // the side of the amount says what is taken off, the quantity has no sign
+      quantity: exact?.quantity.replaceFirst('-', '') ?? '${legacy.quantity}',
       unitOfMeasure: exact?.unitCode ?? 'UN',
       unitPrice: exact?.unitPrice ?? minorToText(legacy.unitCents, currency),
     );
   }
 
   const SafTLine._({
+    required this.givesBack,
     required this.netCents,
     required this.vatCents,
     required this.quantity,
@@ -33,7 +36,11 @@ class SafTLine {
     required this.unitPrice,
   });
 
-  /// The line's tax-exclusive amount (`CreditAmount`).
+  /// Whether the line takes something off the document, a deposit or a cancelled rental (#5850): its amount is then a
+  /// `DebitAmount`.
+  final bool givesBack;
+
+  /// The line's tax-exclusive amount (`CreditAmount` or `DebitAmount`), above zero.
   final int netCents;
 
   /// The line's tax (`TaxAmount`).

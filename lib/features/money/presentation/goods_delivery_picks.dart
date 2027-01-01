@@ -159,7 +159,7 @@ class DeliveryPickFields {
       if (line.named)
         Text(l10n.goodsDeliverLineNamed, key: ValueKey('goods-deliver-named-$lineId'))
       else if (line.byPiece && needed != null)
-        Text(l10n.goodsDeliverPieces('${mine.length}', '$needed'), key: ValueKey('goods-deliver-pieces-$lineId'))
+        Text(l10n.goodsDeliverPieces('${mine.length}', needed), key: ValueKey('goods-deliver-pieces-$lineId'))
       else if (!line.byPiece && mine.isEmpty)
         Text(l10n.goodsDeliverLotsByExpiry, key: ValueKey('goods-deliver-expiry-$lineId')),
       for (final pick in mine)

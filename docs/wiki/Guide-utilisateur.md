@@ -692,6 +692,7 @@ Quand votre objectif est atteint, une carte le dit, par exemple **Votre premier 
 - Une fois l’objectif atteint, son titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
 - Ouvrir une étape ne la termine pas. Ce que vous enregistrez, si.
 - Sous la liste, **Ce que fait votre entreprise** change les fonctionnalités que vous utilisez, et **Vérifier et ouvrir** montre ce qui est prêt, ce qui reste à faire et ce qui est public. **Réglages avancés** se trouve replié en dessous.
+- **Ouvrir**, sous **Vérifier et ouvrir**, rend réelle une entreprise de test après une seule question. Seul son propriétaire ou un copropriétaire peut le faire. Dans une paire, le bouton vous mène au côté réel, où vous choisissez ce qui est copié. Voir [ce qui est nécessaire](Guide-de-demarrage#ce-qui-est-nécessaire-et-ce-qui-est-facultatif).
 - Sur un téléphone, une barre en bas ramène au guide et mène à l’étape suivante. Dans une fenêtre large, la liste reste à côté de la page de l’étape.
 - Quand vous choisissez le pays, dans **Nom, pays et fuseau horaire** ou pour une autre entreprise, une phrase dit si les factures, les factures électroniques et la déclaration de TVA y sont prêtes. **Plus** ouvre les détails.
 - Le guide de mise en place en ligne est une documentation, pas un formulaire de configuration séparé.
@@ -1510,7 +1511,7 @@ Vous voulez un seul endroit qui répond : quelque chose a-t-il besoin de moi auj
 **Étapes**
 
 1. Ouvrez [Ce qui vous attend](https://fdittgen-png.github.io/deskilo/#/attention) depuis le menu. Sur la vue d'ensemble, **À traiter** montre les cinq premières lignes et dit combien de tâches cela fait (« 5 tâches affichées sur 6 ») ; « Voir les 6 » ouvre la liste entière.
-2. Lisez le résumé en haut (« 3 choses vous attendent »), puis les lignes sous leurs titres : **L’argent qui sort**, **Une personne qui attend**, **Le travail qui attend**, **Un mois qui se clôt**, **Une configuration qui ne fait pas ce qu’elle dit** et, en dernier, **Pour vous**. Chaque titre indique combien de lignes il compte. Les retards les plus coûteux viennent d'abord, et sous un titre ce qui est en retard ou attend depuis le plus longtemps vient en premier.
+2. Lisez le résumé en haut (« 3 choses vous attendent »), puis les lignes sous leurs titres : **L’argent qui sort**, **L’argent qui rentre**, **Une personne qui attend**, **Le travail qui attend**, **Un mois qui se clôt**, **Une configuration qui ne fait pas ce qu’elle dit** et, en dernier, **Pour vous**. Chaque titre indique combien de lignes il compte. Les retards les plus coûteux viennent d'abord, et sous un titre ce qui est en retard ou attend depuis le plus longtemps vient en premier.
 3. Touchez une ligne pour la traiter : elle ouvre l'écran où le travail se fait.
 
 **Bon à savoir**
@@ -3297,6 +3298,7 @@ Un fournisseur reprend une partie d'une facture, par exemple des marchandises qu
 **Bon à savoir**
 
 - **Vous ne pouvez pas l'imputer vous-même ?** Alors seul **Enregistrer le brouillon** est là, et le formulaire dit qui peut l'imputer. Cette personne ouvre le brouillon dans **Achats** et touche **Appliquer à sa facture**. Enregistrer l'avoir demande **Saisir les factures fournisseur**, l'imputer demande **Approuver les dépenses**.
+- **Le fournisseur a seulement baissé le prix ?** Sur cette ligne, choisissez **Le prix** sous **Pour quoi est cet avoir ?** et saisissez le **Montant hors TVA** : aucun article n'est retourné, et la page de l'avoir dit si les articles en stock valent moins.
 - **Une facture bloquée** se débloque d'elle-même dès que ce qu'elle facture encore correspond aux marchandises acceptées.
 - **Une facture payée** reste payée : le fournisseur vous doit ce que l'avoir reprend. Quand l'argent arrive, choisissez l'avoir sur ce mouvement : voir [Affecter les mouvements bancaires](#affecter-les-mouvements-bancaires).
 - **La facture et ses avoirs se nomment l'un l'autre.** La facture les liste sous **Avoirs de cette facture**, chacun comme **Imputé**, **Pas encore imputé** ou **Retiré** ; l'avoir nomme la facture qu'il corrige. Touchez l'un pour l'ouvrir. Tant qu'un brouillon reprend déjà toutes les marchandises refusées, la commande montre **Ouvrir le brouillon de l'avoir** à la place.
@@ -3686,7 +3688,7 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 9. Des intérêts, ou un autre encaissement qui ne paie aucune facture : touchez le mouvement, puis **Pas une facture**. Sous **Intérêts ou autre produit**, touchez le bouton qui indique le montant, par exemple **Comptabiliser 4,20 € en Intérêts ou autre produit**. Un produit avec TVA demande une facture : **Ouvrir Factures** vous y mène.
 10. Un mouvement semblable à un précédent : en dessous figure *Comme la dernière fois*, avec le jour et ce qu'il était alors, et un bouton qui refait la même chose, par exemple **Comptabiliser 18,90 € en Frais bancaires**. Une seule pression suffit, et rien n'est comptabilisé sans elle. Une charge est ainsi comptabilisée sans TVA. Une catégorie qui n'est plus utilisée est seulement nommée : choisissez-en une autre.
 11. Un mouvement que vous ne pouvez pas encore expliquer : touchez-le, puis **Pas une facture** et **Mettre de côté**. **Ce que c'est** indique déjà **À éclaircir**. Écrivez dans la **Remarque** ce que vous devez trouver et touchez **Mettre de côté**. Le mouvement reste à faire et figure avec sa remarque en haut de la liste. Quand vous savez ce que c'est, touchez-le et décidez comme pour tout autre.
-12. Un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Pas une facture** et **Mettre de côté**. Sous **Ce que c'est**, choisissez **Impôt ou taxe**, **Virement entre comptes propres**, **Privé** ou **Autre**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**. La remarque saisie à l'étape précédente est déjà là.
+12. Un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Pas une facture** et **Mettre de côté**. Sous **Ce que c'est**, choisissez **Impôt ou taxe**, **Virement entre comptes propres**, **Privé** ou **Autre**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**. La remarque saisie à l'étape précédente est déjà là. Votre propre argent, apporté à l'entreprise ou retiré, n'est pas mis de côté mais comptabilisé : voir [Apport ou prélèvement personnel](#apport-ou-prélèvement-personnel).
 13. Un encaissement déjà déclaré par un client, et que vous avez accepté : touchez le mouvement. Sous **Paiements déclarés par le client**, le paiement du même montant apparaît en premier, avec le jour où il dit avoir payé et le nombre de factures qu'il a réglées ; il est déjà choisi s'il est le seul. Touchez **Confirmer**.
 14. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez le bouton qui nomme le montant. Un avoir remboursé en plusieurs parts figure une fois pour chaque part : chaque mouvement rembourse une part, et DesKilo montre ce qui reste à rembourser.
 15. Un virement entre vos propres comptes : touchez le mouvement qui a quitté un compte. **Un virement entre vos propres comptes ?** propose les mouvements de vos autres comptes du même montant dans les jours de la fenêtre de rapprochement, les virements de la banque d'abord, le premier choisi. Touchez **Les apparier**, ou **Décider autrement** pour passer aux autres choix.
@@ -3768,6 +3770,31 @@ La banque de votre terminal verse les ventes par carte quelques jours plus tard,
 - **Avez-vous déjà comptabilisé un tel versement en « Intérêts ou autre produit » ?** Alors la vente compte deux fois. Annulez d'abord cette écriture : touchez le mouvement, puis le symbole d'annulation à côté de l'écriture. Choisissez ensuite les jours ici.
 - Quand la banque n'a pas payé un jour au bout de dix jours, **La période est-elle juste ?** le signale. Les paramètres de l'espace permettent de changer ce nombre de jours, et jusqu'où remontent les jours proposés.
 - Il faut le droit **Émettre les factures et rapprocher les paiements**. Si deux personnes affectent le même mouvement en même temps, il n'est payé qu'une fois.
+
+<!-- anchor: user.money.bank.own -->
+### Apport ou prélèvement personnel
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous mettez votre propre argent dans l'entreprise, ou vous en retirez pour vous. Ce n'est ni un produit ni une charge. Comptabilisé ici, il figure dans vos livres, et le compte bancaire du fichier comptable finit au solde que donne votre banque.
+
+**Étapes**
+
+1. Ouvrez [Relevés bancaires](https://fdittgen-png.github.io/deskilo/#/money/bank) et touchez le mouvement.
+2. Touchez **Pas une facture**. Pour de l'argent reçu, touchez **Apport personnel**. Pour de l'argent sorti, touchez **Prélèvement personnel**.
+3. Lisez à quel compte il va dans la comptabilité. Si aucun n'est encore choisi, la page le dit. Touchez **Compléter les comptes**, ajoutez le compte proposé ou choisissez-en un autre à côté de **Argent personnel de l'exploitant**, puis revenez.
+4. Ajoutez une **Remarque** si vous voulez, et touchez le bouton qui donne le montant, par exemple **Comptabiliser 5 000,00 € en Apport personnel**.
+
+**Bon à savoir**
+
+- Le résultat et la déclaration de TVA ne changent pas. Les chiffres de l'entreprise le nomment à côté des produits et des charges, et ne le comptent dans aucun des deux.
+- Le compte proposé dépend de votre pays et de la **Forme juridique** dans [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity). C'est une proposition : demandez à votre expert-comptable. Rien ne va à un compte que personne n'a choisi. Tant qu'aucun n'est choisi, un fichier pour le comptable qui contient cet argent n'est pas créé et dit pourquoi.
+- Un mouvement que vous avez mis de côté comme **Privé** auparavant reste tel quel et n'est pas dans les livres. Pour l'y mettre, touchez-le et comptabilisez-le comme apport ou prélèvement. Aucun autre mouvement ne change.
+- Pour revenir en arrière, touchez le mouvement, puis le symbole d'annulation à côté de l'écriture, et dites pourquoi. Dans une période close des livres, rien n'est comptabilisé ni annulé. L'argent reçu demande **Émettre les factures et rapprocher les paiements**, l'argent sorti **Enregistrer les paiements aux membres**.
+
+> **Attention** L'argent qui passe d'un compte bancaire de l'entreprise à un autre n'est ni un apport ni un prélèvement. Touchez le mouvement sorti et appariez les deux : voir [Affecter les mouvements bancaires](#affecter-les-mouvements-bancaires).
+
+**Voir aussi:** [La comptabilité](#la-comptabilité) · [Affecter les mouvements bancaires](#affecter-les-mouvements-bancaires)
 
 <!-- anchor: user.money.use.catalogue -->
 ### Catalogue des abonnements et carnets
@@ -11339,7 +11366,7 @@ Vous voulez un endroit pour essayer des choses sans toucher aux vraies réservat
 
 - Le côté test s'appelle **Test — pour essayer**. Le côté réel s'appelle **Réel — les factures sont dues**.
 - Tout document imprimé du côté test porte un filigrane, pour qu'on ne le prenne pas pour un vrai.
-- **Créer son jumeau** n'apparaît que lorsque la fonctionnalité **Paires d'environnements** est activée, et seulement pour le propriétaire. Le déploiement entre les côtés revient aux titulaires des droits de déploiement.
+- **Créer son jumeau** n'apparaît que lorsque la fonctionnalité **Paires d'environnements** est activée, et seulement pour le propriétaire ou un copropriétaire. Le déploiement entre les côtés revient aux titulaires des droits de déploiement.
 - Les membres, les réservations, les factures et les paiements ne sont jamais copiés d'un côté à l'autre.
 
 **Voir aussi:** [Entrer d'un côté](#entrer-côté-réel-ou-côté-test) · [Un espace de test](#à-quoi-sert-un-espace-de-test)
@@ -11380,7 +11407,7 @@ Vous allez changer des prix, des règles ou le plan et vous voulez d'abord voir 
 
 **Bon à savoir**
 
-- L'interrupteur **Type d’espace** dans [Réglages](https://fdittgen-png.github.io/deskilo/#/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls les propriétaires le voient.
+- L'interrupteur **Type d’espace** dans [Réglages](https://fdittgen-png.github.io/deskilo/#/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls le propriétaire et les copropriétaires le voient.
 - Déclarer un espace réel demande **Déclarer cet espace réel ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
 - Ne déclarez l'espace réel que lorsque les factures qui quittent l'espace sont vraiment dues.
 - **Décider comme deuxième personne (côté test)** : sur un côté test qui n'a jamais été réel, son propriétaire prend les décisions qui attendent une deuxième personne : une demande, une facture de fournisseur, un paiement, une créance, un avoir. La page nomme qui déciderait du côté réel, et l'historique indique que la décision a été prise seul du côté test. Un espace qui a été réel continue de demander à sa deuxième personne, même après son passage en test.
@@ -11634,7 +11661,7 @@ Vous décidez quels services un espace propose aux assistants.
 1. Ouvrez [Accès des assistants](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Activez **Proposer les services d'assistant**.
 3. Sous **Données sur lesquelles un assistant peut agir**, choisissez **Ses propres données** ou **Tout l'espace**.
-4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Demandes financières**, **Demandes d'adhésion**, **Validations**, **Cours, rendez-vous et clients**.
+4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Finances**, **Demandes d'adhésion**, **Validations**, **Mise en place de l'espace**, **Cours, rendez-vous et clients**.
 5. Touchez **Enregistrer**.
 
 **Bon à savoir**

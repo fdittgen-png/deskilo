@@ -8,6 +8,7 @@
   "accountingExportsBy": "Hecho por",
   "accountingExportsRows": "Filas",
   "accountingExportsFingerprint": "Huella",
+  "accountingExportsFormatOther": "Otro formato",
   "accountingExportsAgain": "Exportar de nuevo este periodo",
   "bankChooseMovement": "Elija a la izquierda un movimiento de entrada: aquí se listan sus facturas abiertas.",
   "vatReturnChooseBox": "Elija una casilla: sus documentos se listan aquí.",
@@ -20,5 +21,6 @@
   "accountingStatusDue": "Pendiente",
   "accountingStatusReference": "Referencia",
   "accountingStatusToFile": "Por presentar",
-  "accountingStatusToMatch": "Por conciliar"
+  "accountingStatusToMatch": "Por conciliar",
+  "accountingExportsWrong": "Los archivos hechos antes del {day} cuentan como pago el anticipo o el alquiler anulado que descuenta una factura, y como venta devuelta un mes que solo tiene pagos. Expórtelos de nuevo y avise a su contable: {files}"
 }
