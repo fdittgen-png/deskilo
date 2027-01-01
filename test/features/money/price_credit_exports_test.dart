@@ -3,7 +3,7 @@
 // A supplier's credit note for the price alone names no quantity, and none of the files of the accountant needs one: 5.00
 // before VAT at 5.5 % lowers the purchases by 5.00 and the deductible VAT by 0.28, the supplier is owed 5.28 less, and the
 // entry balances in the FEC, the DATEV batch, the SAF-T and the journal CSV. The bill is that of
-// 1570_credit_for_the_price.sql: five books at 13.00.
+// 1571_credit_for_the_price.sql: five books at 13.00.
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/accounting_journals.dart';

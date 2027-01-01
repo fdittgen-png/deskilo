@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// A supplier's credit note for the price alone counts in the Demo as on the server (1570_credit_for_the_price.sql, whose
+// A supplier's credit note for the price alone counts in the Demo as on the server (1571_credit_for_the_price.sql, whose
 // figures these are): five books at 12.00 on the order, billed at 13.00 or at 12.00, and 5.00 before VAT credited. No goods
 // go back, the amount is in the goods there and the goods gone once, and taking the note back brings all of it back.
 import 'dart:convert';

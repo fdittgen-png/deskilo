@@ -873,4 +873,4 @@ revoke execute on function public.purchase_credit_goods_json(uuid) from public, 
 revoke execute on function public.take_back_supplier_credit_note_v1(uuid, uuid, integer, text, uuid) from public, anon;
 grant execute on function public.take_back_supplier_credit_note_v1(uuid, uuid, integer, text, uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1570);
+select public.set_deskilo_schema_version(1571);
