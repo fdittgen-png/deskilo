@@ -3,7 +3,7 @@
 -- after leaving, or where a business switched classes off; the server says when a check-in opens; the businesses are named with
 -- what Me shows and nothing else; without a person every read refuses. Rolled back.
 begin;
-select plan(44);
+select plan(45);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$ select ('00000000-0000-4000-8000-00001352' || lpad(n::text, 4, '0'))::uuid $$;
 create function pg_temp.at(d int, h int) returns timestamptz language sql stable as $$ select date_trunc('day', now() at time zone 'UTC') at time zone 'UTC' + make_interval(days => d, hours => h) $$;
@@ -11,6 +11,9 @@ create function pg_temp.act(n int, p_extra jsonb default '{}') returns void lang
   select set_config('request.jwt.claims', case when n is null then '' else (jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated') || p_extra)::text end, true) $$;
 create function pg_temp.said(p_sql text) returns text language plpgsql as $$ begin execute p_sql; return 'done'; exception when others then return sqlstate; end $$;
 create function pg_temp.stands(n int, p_status text) returns void language sql security definer as $$ update public.members set status = p_status where id = pg_temp.u(n) $$;
+create function pg_temp.begins_soon(n int) returns void language sql security definer as $$
+  update public.sessions s set starts_at = public.business_now(s.workspace_id) + interval '5 minutes', ends_at = public.business_now(s.workspace_id) + interval '65 minutes'
+   where s.id = (select b.session_id from public.session_bookings b where b.id = pg_temp.u(n)) $$;
 
 -- 1 Dana, 2 Milo, 3 who runs the businesses. 101 Kontor Süd (places), 102 Studio Nord (classes; Dana leaves it later), 103 Altbau (she leaves it at once),
 -- 104 Hof (switches its classes off), 105 Garten (Dana is a guest of one class there)
@@ -84,6 +87,17 @@ select lives_ok($$select public.cancel_reservation(pg_temp.u(703))$$, 'she calls
 select is(pg_temp.in_calendar(), 'Kontor Süd, Studio Nord, Kontor Süd, Garten (not a member)', 'and it leaves her calendar');
 
 select is(pg_temp.said($$select public.check_in_my_class_v1(pg_temp.u(921), pg_temp.u(752))$$), 'DKO14', 'a class is checked in to by its booking alone, when it is time');
+-- the class is moved to begin in five minutes, and everything is taken back afterwards
+create function pg_temp.checked_in_twice() returns text language plpgsql as $$
+declare v_first jsonb; v_again jsonb;
+begin
+  perform pg_temp.begins_soon(752);
+  v_first := public.check_in_my_class_v1(pg_temp.u(928), pg_temp.u(752));
+  v_again := public.check_in_my_class_v1(pg_temp.u(928), pg_temp.u(752));
+  raise exception using errcode = 'ZZ001', message = concat_ws(' ', v_first ->> 'state', v_first ->> 'replayed', v_again ->> 'state', v_again ->> 'replayed');
+exception when sqlstate 'ZZ001' then return sqlerrm;
+end $$;
+select is(pg_temp.checked_in_twice(), 'attended false attended true', 'a check-in sent twice is done once, and the first answer comes again');
 select public.leave_workspace(pg_temp.u(102));
 select is(pg_temp.said($$select public.check_in_my_class_v1(pg_temp.u(925), pg_temp.u(752))$$), 'DKO14', 'who left checks in at the door');
 select is(pg_temp.said($$select public.cancel_my_class_v1(pg_temp.u(922), pg_temp.u(752))$$), 'done', 'and calls off the class that still stands there');

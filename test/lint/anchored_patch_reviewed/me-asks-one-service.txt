@@ -3,3 +3,7 @@
 # business, rented places; against it the change is when the check-in opens: asked of reservation_check_in_opens_at, which the
 # list of bookings asks too, instead of worked out here with four variables. pgTAP 23, 107, 161, 198, 405 and 1590 run it.
 check_in_reservation@1590
+# restates my_reservations_page_v1 (0561, patched by 1408) as the guard before me_bookings_page, which carries the whole read: the
+# window, the page, the order, the place and its name, and "rented" of 1408; against the snapshot it starts from the person's
+# memberships, and adds the clock, the membership, the check-in and the open decision. pgTAP 265 and 1590 run it.
+my_reservations_page_v1@1590
