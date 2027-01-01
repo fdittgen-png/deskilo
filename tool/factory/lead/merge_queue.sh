@@ -44,13 +44,15 @@ new_run() { # $1 workflow file, $2 branch -> the id of its newest run, or nothin
 }
 TRAINS=$S/trains.tsv; touch "$TRAINS"; TRAIN_MAX=${TRAIN_MAX:-5}; TW=$S/train-wt
 train_of() { grep -F "=$1" "$TRAINS" | awk -F'\t' '$4!="void"' | awk -F'\t' '$4=="green"{g=$0} {l=$0} END{if (g!="") print g; else if (l!="") print l}'; }   # 19 Dec: a green row wins (spec stack)   # the newest live train holding this sha (14 Dec: a void row written after a stacked green one hid it)
+# gh prints no log with colours in it unless it is told to (since version 2.108); an older one does not know the option.
+RAW=$(gh api --help 2>/dev/null | grep -o -e '--allow-escape-sequences' | head -1)
 # ── Judge against int's red set: an item whose failures are ALL already failing on int's tip added
 # no red, so it counts as green; only NEW failure ids block. int's set is measured once per int revision.
 failing_ids() { # $1 run id → sorted unique failure ids: "test/x_test.dart: name", "db:<file>", or "job:<name>"
   local id=$1 j n ids
   gh run view "$id" --json jobs --jq '.jobs[]|select(.conclusion=="failure")|select(.name|test("report|aggregate|l10n gate")|not)|"\(.databaseId)\t\(.name)"' 2>/dev/null |
   while IFS=$'\t' read -r j n; do
-    local jl leaks; jl=$(gh api "repos/fdittgen-png/deskilo/actions/jobs/$j/logs" 2>/dev/null | sed 's/^[^ ]* //')
+    local jl leaks; jl=$(gh api "repos/fdittgen-png/deskilo/actions/jobs/$j/logs" $RAW 2>/dev/null | sed 's/^[^ ]* //')
     # 18 Dec (lane C): a test file the job reports as "BUNDLE LEAK: <file> (red in bundle …, green alone)" has the
     # lone run as its verdict: none of its bundled failures count (planner_projects/list_detail_route were counted)
     leaks=$(echo "$jl" | sed -nE 's#^BUNDLE LEAK: ([^ ]+_test\.dart) .*#\1#p' | sort -u)
@@ -310,7 +312,7 @@ infra_failure() { # $1 run id → 0 when a failed job died in setup before any t
   for j in $(gh run view "$1" --json jobs --jq '.jobs[]|select(.conclusion=="failure")|.databaseId' 2>/dev/null); do
     # Lines in the cyan ANSI colour are the step scripts GitHub prints before running them; the database job
     # prints its own retry loop, which names these very errors, so every red db-preview counted as infra.
-    gh api "repos/{owner}/{repo}/actions/jobs/$j/logs" 2>/dev/null | grep -v $'\e\\[36;1m' | grep -qE "failed to set up container networking|address already in use|pg_prove could not be installed|failed to start docker container|The runner has received a shutdown signal|lost communication with the server|Could not resolve host|Unable to download artifact|rate limit exceeded|No space left on device" && return 0
+    gh api "repos/{owner}/{repo}/actions/jobs/$j/logs" $RAW 2>/dev/null | grep -v $'\e\\[36;1m' | grep -qE "failed to set up container networking|address already in use|pg_prove could not be installed|failed to start docker container|The runner has received a shutdown signal|lost communication with the server|Could not resolve host|Unable to download artifact|rate limit exceeded|No space left on device" && return 0
   done
   return 1
 }

@@ -10,6 +10,8 @@ S=${LEAD_TOOLS:-$HOME/.claude/lead-tools}
 N=${1:?batch}
 cd "${FACTORY_ROOT:-$HOME/orgcowrk}" || exit 2
 log() { echo "$(date '+%H:%M') $*"; }
+# gh prints no log with colours in it unless it is told to (since version 2.108); an older one does not know the option.
+RAW=$(gh api --help 2>/dev/null | grep -o -e '--allow-escape-sequences' | head -1)
 # 25 Dec: reads a job's log and says which words of a runner fault stand in it, and in which line; exit 1 when none do.
 # The job's own printed script (colour mark 36;1m, and the "Run" line above it) is left out: "quality · database" prints a
 # grep for these very words, so every red of that job counted as a fault of the runner and ran again.
@@ -108,7 +110,7 @@ while :; do
     # --log-failed misses the Docker start error; read each failed job's own log through the API
     found=""; while IFS=$'\t' read -r j name; do
       [ -n "$j" ] || continue
-      hit=$(gh api "repos/{owner}/{repo}/actions/jobs/$j/logs" 2>/dev/null | runner_fault) && { found="$hit of the log of '$name' (job $j)"; break; }
+      hit=$(gh api "repos/{owner}/{repo}/actions/jobs/$j/logs" $RAW 2>/dev/null | runner_fault) && { found="$hit of the log of '$name' (job $j)"; break; }
     done < <([ -n "$run" ] && gh run view "$run" --json jobs --jq '.jobs[]|select(.conclusion=="failure")|"\(.databaseId)\t\(.name)"' 2>/dev/null)
     if [ -n "$found" ]; then
       touch "$S/autopilot_rerun_r$N"; gh run rerun "$run" --failed && {
