@@ -5011,6 +5011,7 @@ const Set<String> uiKeys = {
   'onboarding-confirm',
   'onboarding-confirm-groups',
   'onboarding-confirm-kind',
+  'onboarding-confirm-start-unread',
   'onboarding-confirm-template',
   'onboarding-confirm-vat',
   'onboarding-create',
