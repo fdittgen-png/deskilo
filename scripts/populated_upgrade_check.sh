@@ -118,6 +118,8 @@ done
 marker() { psq -At -c "select version from public.deskilo_schema_version" 2>/dev/null; }
 [ "$(marker)" = "$((10#$BASELINE))" ] || fail "after $before migrations the marker reads '$(marker)', not $((10#$BASELINE))"
 say "$before migrations installed, marker $((10#$BASELINE))"
+# The row was written by now and no later migration writes it again.
+apply scripts/calls_nobody.sql
 
 apply "$SEED"
 say "archive seeded: 3 invoices, 2 postings, 1 match, 3 captured intents"

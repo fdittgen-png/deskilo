@@ -162,6 +162,8 @@ The `quality · database` job has a **40-minute timeout**. It uses the [local-st
 
 The normal stack starts once. `supabase start` replays the migrations from an empty database and publishes its database URL to the following checks. Supabase images are pulled from **GHCR authenticated as the workflow job**, which grants `packages: read`; registry authentication failures are reported rather than falling back to an anonymous image quota.
 
+A database that is made for a test or a walk calls no server. The migrations leave the address of the reference installation's functions in `push_config`; whoever replays them runs `scripts/calls_nobody.sql` directly after, which empties the row. The composite action does it for every stack it starts, and so do the upgrade checks, the recovery drill and `db.py`. A test that needs an address sets one that ends in `.test` or `.example`. `test/lint/test_database_calls_nobody_test.dart` names a place that replays the migrations and leaves the step out.
+
 The work runs as five parallel jobs, each on a replayed stack of its own: the disciplines (`quality · database`), the scripts that need two real sessions, side by side (`quality · database races`: Concurrency, Conditional writes and MCP races, and with them the check of Posted documents), the instance lifecycle (`quality · database lifecycle`), the populated upgrade (`quality · database archive`) and the physical topology (`quality · database topology`).
 
 | Discipline / step | Evidence it supplies |
