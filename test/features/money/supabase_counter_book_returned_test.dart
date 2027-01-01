@@ -4,6 +4,7 @@
 // in the unit of the line, and a server that does not answer costs the hint and never the list.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/data/supabase_counter_book.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -93,7 +94,7 @@ void main() {
   test('nobody may be told, or the server does not know the question: the list stands and offers the whole quantity', () async {
     for (final answer in [
       _answer(const <Object?>[]),
-      _answer({'code': 'PGRST202', 'message': 'no such function'}, 404),
+      _answer({'code': PgCode.pgrstFunctionNotFound, 'message': 'no such function'}, 404),
     ]) {
       final read = await _read(answer);
       final correction = read.book.byId('k-1')!;

@@ -12,15 +12,15 @@
 create function public.counter_goods_taken_back_v1(p_workspace_id uuid, p_correction_ids uuid[]) returns jsonb
 language plpgsql stable security definer set search_path = public as $fn$
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or not public.is_member_of(p_workspace_id)
-     or not (public.has_permission(p_workspace_id, 'issueInvoices') or public.has_permission(p_workspace_id, 'viewFinances')) then
+  -- the readers of the receipts, as the policy of counter_receipts names them
+  if public.mcp_is_delegated() or p_workspace_id not in (select public.workspaces_permitting(array['issueInvoices', 'viewFinances'])) then
     raise exception 'not allowed to read the receipts' using errcode = 'DKN01';
   end if;
   if cardinality(coalesce(p_correction_ids, array[]::uuid[])) > 500 then
     raise exception 'at most 500 corrections at once' using errcode = 'DKL02';
   end if;
   if not public.feature_effective(p_workspace_id, 'counterReceipts') or not public.feature_effective(p_workspace_id, 'stockManagement')
-     or not (public.has_permission(p_workspace_id, 'viewStock') or public.has_permission(p_workspace_id, 'manageStock')) then
+     or p_workspace_id not in (select public.workspaces_permitting(array['viewStock', 'manageStock'])) then
     return '[]'::jsonb;
   end if;
   return coalesce((
