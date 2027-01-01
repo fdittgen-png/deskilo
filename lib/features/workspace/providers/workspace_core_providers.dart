@@ -66,12 +66,8 @@ WorkspaceRepository workspaceListRepository(Ref ref) =>
 @Riverpod(keepAlive: true)
 ConnectedWorkspaceReader connectedWorkspaceReader(Ref ref) {
   final listing = ref.watch(businessListingProvider);
-  return (client) async {
-    final answered = listing?.call(client.rest.url, () => client.auth.currentUser?.id);
-    final listed = await SupabaseWorkspaceRepository(client).fetchMyWorkspaces();
-    answered?.call(listed);
-    return listed;
-  };
+  return (client) => readListed(listing, SupabaseWorkspaceRepository(client).fetchMyWorkspaces,
+      server: client.rest.url, account: () => client.auth.currentUser?.id);
 }
 
 @Riverpod(keepAlive: true)
@@ -79,10 +75,8 @@ Future<List<Workspace>> myWorkspaces(Ref ref) async {
   final signedIn = ref.watch(authStateProvider).value != null;
   if (!signedIn) return const [];
   final auth = ref.watch(authRepositoryProvider);
-  final answered = ref.watch(businessListingProvider)?.call('', () => auth.currentUserId);
-  final listed = await ref.watch(workspaceListRepositoryProvider).fetchMyWorkspaces();
-  answered?.call(listed);
-  return listed;
+  return readListed(ref.watch(businessListingProvider), ref.watch(workspaceListRepositoryProvider).fetchMyWorkspaces,
+      server: '', account: () => auth.currentUserId);
 }
 
 /// #1654 — the signed-in account, for scoping a per-account device

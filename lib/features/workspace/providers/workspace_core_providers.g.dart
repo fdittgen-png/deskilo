@@ -192,7 +192,7 @@ final class ConnectedWorkspaceReaderProvider
 }
 
 String _$connectedWorkspaceReaderHash() =>
-    r'e92688cf0727128bc8c4c3b7720a6e2a0d5a97ce';
+    r'3da8b865e88cc38c8dc6b5a1b116f572b3ea22a2';
 
 @ProviderFor(myWorkspaces)
 final myWorkspacesProvider = MyWorkspacesProvider._();
@@ -231,7 +231,7 @@ final class MyWorkspacesProvider
   }
 }
 
-String _$myWorkspacesHash() => r'87ae59cce3072b5ebf57f264f05d1fb488a110c1';
+String _$myWorkspacesHash() => r'604800c06bfecf058af6d6ac9cc2c57cd25f9e0c';
 
 /// #1654 — the signed-in account, for scoping a per-account device
 /// preference (the Get started dismissal); null while signed out. Read

@@ -15,3 +15,16 @@ typedef BusinessListing = BusinessesListed Function(String server, String? Funct
 
 /// The [BusinessListing] of the app; null where nobody asks.
 final businessListingProvider = Provider<BusinessListing?>((_) => null, name: 'businessListingProvider');
+
+/// Reads the list of one server with [read] and tells [listing] the answer; a read that fails tells nothing.
+Future<List<Workspace>> readListed(
+  BusinessListing? listing,
+  Future<List<Workspace>> Function() read, {
+  required String server,
+  required String? Function() account,
+}) async {
+  final answered = listing?.call(server, account);
+  final listed = await read();
+  answered?.call(listed);
+  return listed;
+}
