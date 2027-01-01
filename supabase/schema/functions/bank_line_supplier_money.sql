@@ -36,6 +36,19 @@ AS $function$
        and d.source_bank_line_id is null
        and (d.state in ('draft', 'pending') or (d.state = 'approved' and o.state = 'held'))
        and public.bank_line_names_supplier(l, d.supplier_id)
+  ), crossed as (
+    -- bills a credit note lowered and the movement pays in full all the same
+    select o.id, o.revision, o.due_on, o.amount_cents, o.creditor_supplier_id as supplier_id, coalesce(d.original_reference, '') as reference,
+           r.remaining_cents, g.credited_cents, r.remaining_cents + g.credited_cents = line.left_cents as exact
+      from line, public.purchase_obligations o
+      left join public.purchase_documents d on d.id = o.purchase_id
+     cross join lateral (select coalesce(sum(x.amount_cents), 0)::bigint as credited_cents from public.purchase_notes_to_give_back(o.id) x) g
+     cross join lateral (select o.amount_cents - coalesce(sum(a.amount_cents), 0)::bigint as remaining_cents
+                           from public.purchase_settlement_allocations a where a.obligation_id = o.id) r
+     where p_matches and not line.money_in and line.open and line.left_cents > 0
+       and o.workspace_id = l.workspace_id and o.creditor_kind = 'supplier' and o.state = 'open' and o.currency = l.currency
+       and exists (select 1 from public.purchase_settlement_allocations a where a.obligation_id = o.id and a.kind = 'credit')
+       and g.credited_cents > 0 and line.left_cents > r.remaining_cents
   )
   select jsonb_build_object(
     'supplier_refunds', case when p_reads then coalesce((
@@ -50,6 +63,12 @@ AS $function$
                          order by c.payer desc, c.left_cents = line.left_cents desc, c.created_datetime, c.id)
           from credits c join public.suppliers su on su.id = c.supplier_id join public.purchase_documents d on d.id = c.credit_document_id
          where c.payer or c.left_cents = line.left_cents or exists (select 1 from carried)), '[]'::jsonb),
+    'crossed_bills', coalesce((
+        select jsonb_agg(jsonb_build_object('id', x.id, 'revision', x.revision, 'supplier', su.name, 'reference', x.reference, 'due_on', x.due_on,
+                         'amount_cents', x.amount_cents, 'remaining_cents', x.remaining_cents, 'credited_cents', x.credited_cents)
+                         order by x.exact desc, x.due_on nulls last, x.id)
+          from crossed x join public.suppliers su on su.id = x.supplier_id
+         where x.exact or public.bank_line_names_supplier(l, x.supplier_id)), '[]'::jsonb),
     'waiting_bills', coalesce((
         select jsonb_agg(jsonb_build_object('purchase_id', w.id, 'supplier', su.name, 'reference', w.original_reference,
                          'amount_cents', w.amount_cents, 'state', w.state, 'hold_reason', w.hold_reason) order by w.state <> 'held', w.original_date, w.id)

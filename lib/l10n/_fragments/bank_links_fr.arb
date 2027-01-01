@@ -9,5 +9,8 @@
   "bankDetachTitle": "Détacher du paiement déclaré ?",
   "bankDetachBody": "Le mouvement redevient ouvert. Le paiement déclaré par le client reste tel quel et garde les factures qu'il a réglées. La raison du détachement reste enregistrée.",
   "bankDetachConfirm": "Détacher",
-  "bankUndoRefundBody": "Le mouvement redevient ouvert. Le remboursement de l'avoir reste enregistré. Le rapprochement et la raison de son annulation restent enregistrés."
+  "bankUndoRefundBody": "Le mouvement redevient ouvert. Le remboursement de l'avoir reste enregistré. Le rapprochement et la raison de son annulation restent enregistrés.",
+  "bankOutCrossedHeading": "Factures réduites par un avoir",
+  "bankOutCrossedFacts": "{what} · avoir de {credited}, reste {amount}",
+  "bankOutCrossedOwes": "Règle {paid}, y compris ce que l'avoir avait déduit. Le fournisseur vous doit alors {owed}."
 }

@@ -4910,6 +4910,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bankOutCrossedFacts(String what, String credited, String amount) {
+    return '$what · avoir de $credited, reste $amount';
+  }
+
+  @override
+  String get bankOutCrossedHeading => 'Factures réduites par un avoir';
+
+  @override
+  String bankOutCrossedOwes(String paid, String owed) {
+    return 'Règle $paid, y compris ce que l\'avoir avait déduit. Le fournisseur vous doit alors $owed.';
+  }
+
+  @override
   String bankOutEquation(String due, String paid, String left) {
     return '$due dû, $paid payé, $left encore dû';
   }

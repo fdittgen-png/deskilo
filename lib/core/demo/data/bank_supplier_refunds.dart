@@ -22,6 +22,13 @@ abstract interface class DemoBankSupplierMoney {
   /// The bills in [currency] that wait: held, for their approval, or drafts.
   List<WaitingBill> waitingBills(String currency);
 
+  /// The open bills in [currency] that credit notes lowered, each with what they took off.
+  List<BillCandidate> creditedBills(String currency);
+
+  /// Makes the supplier of [bill] owe [cents] of its notes, so that the bill takes as much more, and pays it as it stands
+  /// then with [pay]; a refused payment leaves the notes where they were.
+  Future<T> givingBack<T>(BillCandidate bill, int cents, Future<T> Function(BillCandidate) pay);
+
   /// Records that the movement [lineId] paid back [cents] of [creditId].
   void refund(String lineId, String creditId, int cents);
 
@@ -59,14 +66,19 @@ mixin DemoBankSupplierRefunds
   bool _names(StoredBankLine line, String supplier) =>
       BankBillProposal.of(line).supplierAmong([(id: supplier, name: supplier)]) != null;
 
-  /// The bills of the payee of [line], money out, that wait and are of its amount.
+  /// The bills of the payee of [line], money out, that wait and are of its amount, and the bills a credit note lowered that it pays
+  /// all the same.
   BankSupplierMoney _waitingFor(StoredBankLine line, DemoBankSupplierMoney money) {
     final left = _left(line);
-    if (!mayOpenBills() || left <= 0) return const BankSupplierMoney();
+    if (left <= 0) return const BankSupplierMoney();
     return BankSupplierMoney(
       waitingBills: [
-        for (final b in money.waitingBills(line.currency))
+        for (final b in mayOpenBills() ? money.waitingBills(line.currency) : const <WaitingBill>[])
           if (b.amountCents == left && _names(line, b.supplier)) b,
+      ],
+      crossedBills: [
+        for (final b in money.creditedBills(line.currency))
+          if (left > b.remainingCents && (left == b.payableCents || _names(line, b.supplier))) b,
       ],
     );
   }

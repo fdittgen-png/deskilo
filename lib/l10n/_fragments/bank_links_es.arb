@@ -9,5 +9,8 @@
   "bankDetachTitle": "¿Separar del pago declarado?",
   "bankDetachBody": "El movimiento vuelve a estar abierto. El pago declarado por el cliente queda como está y conserva las facturas que saldó. El motivo queda registrado.",
   "bankDetachConfirm": "Separar",
-  "bankUndoRefundBody": "El movimiento vuelve a estar abierto. El reembolso de la factura rectificativa sigue registrado. La conciliación y el motivo de deshacerla quedan registrados."
+  "bankUndoRefundBody": "El movimiento vuelve a estar abierto. El reembolso de la factura rectificativa sigue registrado. La conciliación y el motivo de deshacerla quedan registrados.",
+  "bankOutCrossedHeading": "Facturas reducidas por un abono",
+  "bankOutCrossedFacts": "{what} · abono de {credited}, quedan {amount}",
+  "bankOutCrossedOwes": "Paga {paid}, también lo que el abono había descontado. El proveedor le debe entonces {owed}."
 }
