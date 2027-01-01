@@ -62795,6 +62795,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'datos antiguos, borrar tras la mudanza, empresa trasladada';
 
   @override
+  String get searchWordsSettingKioskFormPatience =>
+      'la tableta se bloquea, el formulario desaparece, inactivo, sigues ahí';
+
+  @override
   String get searchWordsSettingKpiFewDays =>
       'comparación, porcentaje, mes anterior, cifras, resumen';
 
@@ -67220,6 +67224,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuando un negocio se ha trasladado a otro servidor, sus datos se quedan aquí, cerrados. Pasados estos días se pregunta a su propietario si se pueden borrar. Sin un sí, se quedan.';
 
   @override
+  String get settingHintKioskFormAnswerSeconds =>
+      'Tiempo que la pregunta espera una respuesta. Después el formulario se cierra con todo lo elegido. Con un lector de pantalla espera tanto como el formulario estuvo sin tocar.';
+
+  @override
+  String get settingHintKioskFormQuietSeconds =>
+      'Tiempo sin tocar la pantalla tras el que un formulario abierto en la tableta compartida pregunta si sigue ahí alguien.';
+
+  @override
   String get settingHintKpiCapacityRangeDays =>
       'Fijado por la plataforma: el periodo más largo que puede abarcar un indicador de capacidad. Acota la consulta.';
 
@@ -68093,6 +68105,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelInstanceOldRecordsDays =>
       'Días hasta preguntar al propietario por los datos antiguos';
+
+  @override
+  String get settingLabelKioskFormAnswerSeconds =>
+      'Quiosco: se cierra tras la pregunta';
+
+  @override
+  String get settingLabelKioskFormQuietSeconds => 'Quiosco: pregunta tras';
 
   @override
   String get settingLabelKpiCapacityRangeDays =>

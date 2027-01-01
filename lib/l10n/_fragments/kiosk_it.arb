@@ -107,5 +107,9 @@
   "kioskStillThereBody": "Questo modulo si chiude tra {seconds, plural, one{{seconds} secondo} other{{seconds} secondi}}. Quanto scelto va perso.",
   "kioskStillThereYes": "Sono ancora qui",
   "kioskStillThereMore": "Mi serve più tempo",
-  "spaceActTimeMoved": "L'orario scelto è passato. Questo è il prossimo possibile."
+  "spaceActTimeMoved": "L'orario scelto è passato. Questo è il prossimo possibile.",
+  "settingLabelKioskFormQuietSeconds": "Chiosco: chiede dopo",
+  "settingHintKioskFormQuietSeconds": "Tempo senza tocchi dopo il quale un modulo aperto sul tablet condiviso chiede se c’è ancora qualcuno.",
+  "settingLabelKioskFormAnswerSeconds": "Chiosco: si chiude dopo la domanda",
+  "settingHintKioskFormAnswerSeconds": "Tempo in cui la domanda attende una risposta. Poi il modulo si chiude con tutto ciò che vi era stato scelto. Con uno screen reader attende quanto il modulo è rimasto senza tocchi."
 }

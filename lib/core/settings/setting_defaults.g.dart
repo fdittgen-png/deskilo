@@ -184,6 +184,10 @@ abstract final class SettingDefaults {
   static const String instanceNewBusinesses = 'open';
   /// `instance.old_records_days`
   static const int instanceOldRecordsDays = 30;
+  /// `kiosk.form_answer_seconds`
+  static const int kioskFormAnswerSeconds = 15;
+  /// `kiosk.form_quiet_seconds`
+  static const int kioskFormQuietSeconds = 60;
   /// `kpi.capacity_range_days`
   static const int kpiCapacityRangeDays = 400;
   /// `kpi.few_days`

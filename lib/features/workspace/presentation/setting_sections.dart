@@ -103,6 +103,7 @@ const _sectionOfPrefix = {
   'retention': SettingSection.money,
   'booking': SettingSection.bookings,
   'calendar': SettingSection.bookings,
+  'kiosk': SettingSection.bookings,
   'sessions': SettingSection.sessions,
   'counter': SettingSection.till,
   'stock': SettingSection.goods,

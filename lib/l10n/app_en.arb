@@ -82224,6 +82224,10 @@
   "@searchWordsSettingInstanceOldRecords": {
     "description": "Everyday words that lead to the setting instance.old_records_days"
   },
+  "searchWordsSettingKioskFormPatience": "tablet locks, form disappears, idle, still there",
+  "@searchWordsSettingKioskFormPatience": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the settings of how long an open form on the shared tablet waits; words a person would type, not a translation"
+  },
   "searchWordsSettingKpiFewDays": "comparison, percentage, previous month, figures, overview",
   "@searchWordsSettingKpiFewDays": {
     "description": "Other words people type to find that setting, separated by commas."
@@ -87984,6 +87988,14 @@
   "@settingHintInstanceOldRecordsDays": {
     "description": "Setting of the installation instance.old_records_days: what it decides"
   },
+  "settingHintKioskFormAnswerSeconds": "Time the question waits for an answer. Then the form closes with everything chosen in it. With a screen reader it waits as long as the form was quiet.",
+  "@settingHintKioskFormAnswerSeconds": {
+    "description": "Explains the setting 'Kiosk: closes after the question'."
+  },
+  "settingHintKioskFormQuietSeconds": "Time without a touch after which an open form on the shared tablet asks whether somebody is still there.",
+  "@settingHintKioskFormQuietSeconds": {
+    "description": "Explains the setting 'Kiosk: asks after'."
+  },
   "settingHintKpiCapacityRangeDays": "Fixed by the platform: the longest period one capacity figure may cover. It bounds the query.",
   "@settingHintKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting hint."
@@ -88887,6 +88899,14 @@
   "settingLabelInstanceOldRecordsDays": "Days until the owner is asked about the old records",
   "@settingLabelInstanceOldRecordsDays": {
     "description": "Setting of the installation instance.old_records_days: its name"
+  },
+  "settingLabelKioskFormAnswerSeconds": "Kiosk: closes after the question",
+  "@settingLabelKioskFormAnswerSeconds": {
+    "description": "Name of a setting of the shared tablet (kiosk): how long the question whether somebody is still there waits before the form closes. The value, such as 15 seconds, stands beside it."
+  },
+  "settingLabelKioskFormQuietSeconds": "Kiosk: asks after",
+  "@settingLabelKioskFormQuietSeconds": {
+    "description": "Name of a setting of the shared tablet (kiosk): the time without a touch after which an open booking form asks whether somebody is still there. The value, such as 60 seconds, stands beside it."
   },
   "settingLabelKpiCapacityRangeDays": "Capacity figure range",
   "@settingLabelKpiCapacityRangeDays": {

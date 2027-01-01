@@ -30882,6 +30882,7 @@
   "searchWordsSettingInstanceLinks": "autre serveur, adresse du serveur, connecter, invitation, message",
   "searchWordsSettingInstanceMoveRest": "déménagement, autre serveur, dernière copie, repos",
   "searchWordsSettingInstanceOldRecords": "anciennes données, supprimer après le déménagement, entreprise partie",
+  "searchWordsSettingKioskFormPatience": "tablette se verrouille, formulaire disparaît, inactif, toujours là",
   "searchWordsSettingKpiFewDays": "comparaison, pourcentage, mois précédent, chiffres, vue d'ensemble",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franc suisse, livre sterling, dollar, monnaie",
   "searchWordsSettingMenuMemberFirstActivity": "accueil, page de départ, première page",
@@ -32839,6 +32840,8 @@
   "settingHintInstanceMoveRestMinutes": "Une entreprise qui déménage vers un autre serveur se repose ce temps avant sa dernière copie. Un envoi de fichier permis avant le repos peut encore finir pendant ce temps.",
   "settingHintInstanceNewBusinesses": "Si ce serveur accepte de nouvelles entreprises. L'exploitant du serveur le modifie sous Diagnostic.",
   "settingHintInstanceOldRecordsDays": "Quand une entreprise est partie sur un autre serveur, ses données restent ici, fermées. Après ces jours, son propriétaire est invité à dire si elles peuvent être supprimées. Sans un oui, elles restent.",
+  "settingHintKioskFormAnswerSeconds": "Temps pendant lequel la question attend une réponse. Ensuite le formulaire se ferme avec tout ce qui y a été choisi. Avec un lecteur d’écran, elle attend aussi longtemps que le formulaire est resté sans toucher.",
+  "settingHintKioskFormQuietSeconds": "Temps sans toucher après lequel un formulaire ouvert sur la tablette partagée demande s’il y a encore quelqu’un.",
   "settingHintKpiCapacityRangeDays": "Fixée par la plateforme : la période la plus longue qu’un indicateur de capacité peut couvrir. Elle borne la requête.",
   "@settingHintKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting hint."
@@ -33260,6 +33263,8 @@
   "settingLabelInstanceMoveRestMinutes": "Minutes de repos d’une entreprise avant sa dernière copie",
   "settingLabelInstanceNewBusinesses": "Nouvelles entreprises sur ce serveur",
   "settingLabelInstanceOldRecordsDays": "Jours avant de demander au propriétaire ce que deviennent les anciennes données",
+  "settingLabelKioskFormAnswerSeconds": "Borne : se ferme après la question",
+  "settingLabelKioskFormQuietSeconds": "Borne : demande après",
   "settingLabelKpiCapacityRangeDays": "Période de l’indicateur de capacité",
   "@settingLabelKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting label."

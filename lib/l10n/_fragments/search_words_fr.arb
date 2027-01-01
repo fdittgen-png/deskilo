@@ -19,6 +19,7 @@
   "searchWordsSettingStockPriceRounding": "arrondir, centimes",
   "searchWordsSettingPurchaseItemCostMethod": "coût moyen, prix de revient, bénéfice",
   "searchWordsSettingBookingCheckInLeewayMinutes": "arriver en avance, arrivée, trop tôt",
+  "searchWordsSettingKioskFormPatience": "tablette se verrouille, formulaire disparaît, inactif, toujours là",
   "searchWordsSettingCalendarHours": "horaires, ouverture, début de journée",
   "searchWordsSettingCalendarWeekdays": "week-end, samedi, dimanche",
   "searchWordsSettingSessionsCancelDeadlineHours": "se désinscrire, désistement",

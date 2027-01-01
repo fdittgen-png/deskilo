@@ -79,6 +79,10 @@
   "@searchWordsSettingBookingCheckInLeewayMinutes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Check-in opens before the start\"; words a person would type, not a translation"
   },
+  "searchWordsSettingKioskFormPatience": "tablet locks, form disappears, idle, still there",
+  "@searchWordsSettingKioskFormPatience": {
+    "description": "never shown: everyday words, separated by commas, that lead the search to the settings of how long an open form on the shared tablet waits; words a person would type, not a translation"
+  },
   "searchWordsSettingCalendarHours": "opening hours, day starts",
   "@searchWordsSettingCalendarHours": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Hours shown\"; words a person would type, not a translation"

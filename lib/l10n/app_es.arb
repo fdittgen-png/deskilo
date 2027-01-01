@@ -30882,6 +30882,7 @@
   "searchWordsSettingInstanceLinks": "otro servidor, dirección del servidor, conectar, invitación, mensaje",
   "searchWordsSettingInstanceMoveRest": "mudanza, otro servidor, última copia, reposo",
   "searchWordsSettingInstanceOldRecords": "datos antiguos, borrar tras la mudanza, empresa trasladada",
+  "searchWordsSettingKioskFormPatience": "la tableta se bloquea, el formulario desaparece, inactivo, sigues ahí",
   "searchWordsSettingKpiFewDays": "comparación, porcentaje, mes anterior, cifras, resumen",
   "searchWordsSettingLocaleDefaultCurrency": "euro, dólar, libra, divisa",
   "searchWordsSettingMenuMemberFirstActivity": "página de inicio, pantalla inicial, portada",
@@ -32839,6 +32840,8 @@
   "settingHintInstanceMoveRestMinutes": "Una empresa que se muda a otro servidor reposa este tiempo antes de su última copia. Una subida permitida antes del reposo aún puede terminar en ese tiempo.",
   "settingHintInstanceNewBusinesses": "Si este servidor admite nuevas empresas. El operador del servidor lo cambia en Diagnóstico.",
   "settingHintInstanceOldRecordsDays": "Cuando un negocio se ha trasladado a otro servidor, sus datos se quedan aquí, cerrados. Pasados estos días se pregunta a su propietario si se pueden borrar. Sin un sí, se quedan.",
+  "settingHintKioskFormAnswerSeconds": "Tiempo que la pregunta espera una respuesta. Después el formulario se cierra con todo lo elegido. Con un lector de pantalla espera tanto como el formulario estuvo sin tocar.",
+  "settingHintKioskFormQuietSeconds": "Tiempo sin tocar la pantalla tras el que un formulario abierto en la tableta compartida pregunta si sigue ahí alguien.",
   "settingHintKpiCapacityRangeDays": "Fijado por la plataforma: el periodo más largo que puede abarcar un indicador de capacidad. Acota la consulta.",
   "@settingHintKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting hint."
@@ -33260,6 +33263,8 @@
   "settingLabelInstanceMoveRestMinutes": "Minutos que reposa una empresa antes de su última copia",
   "settingLabelInstanceNewBusinesses": "Nuevas empresas en este servidor",
   "settingLabelInstanceOldRecordsDays": "Días hasta preguntar al propietario por los datos antiguos",
+  "settingLabelKioskFormAnswerSeconds": "Quiosco: se cierra tras la pregunta",
+  "settingLabelKioskFormQuietSeconds": "Quiosco: pregunta tras",
   "settingLabelKpiCapacityRangeDays": "Periodo del indicador de capacidad",
   "@settingLabelKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting label."

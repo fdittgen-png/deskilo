@@ -329,6 +329,30 @@ h(c) => c.from('t').upsert({'e': 1}, onConflict: 'k1, k2');''');
       );
     });
 
+    test('additive may rename a function away that it creates again under its name', () {
+      const renamed = 'alter function public.fn_a(int) rename to fn_a_inner;\n';
+      const again = 'create function public.fn_a(p_x int) returns int as \$\$ select 1 \$\$ language sql;';
+      expect(run('-- apps: additive', '$renamed$again', old), isEmpty);
+      expect(run('-- apps: additive', renamed, old).single, contains('drops or renames'));
+    });
+
+    test('additive may write a function again from its own text with a defaulted parameter, and only then', () {
+      const helper = 'do \$h\$ begin v_def := pg_get_functiondef(p_function);\n'
+          "  if p_drop then execute 'drop function ' || p_function; end if;\n"
+          '  execute v_def; end \$h\$;\n';
+      String call(String after) => "select pg_temp.rewrite('public.fn_a(integer)', array[\n"
+          '  [\$o\$p_x integer)\$o\$, \$n\$$after)\$n\$],\n'
+          '  [\$o\$select 1\$o\$, \$n\$select 2\$n\$]], true);';
+      expect(run('-- apps: additive', helper + call('p_x integer, p_y uuid DEFAULT NULL::uuid')), isEmpty);
+      expect(run('-- apps: additive', helper + call('p_x integer, p_y uuid')).single, contains('fn_a'));
+      expect(run('-- apps: additive', helper + call('p_y uuid DEFAULT NULL::uuid')).single, contains('fn_a'));
+      expect(
+        run('-- apps: additive', "do \$h\$ begin execute 'drop function ' || v_name; end \$h\$;").single,
+        contains('drops or renames'),
+        reason: 'dropped and not written again',
+      );
+    });
+
     test('additive that removes a default an old call omits fails', () {
       const defaulted =
           'create function public.fn_a(p_x int default 1) returns int as \$\$ select 1 \$\$ language sql;';

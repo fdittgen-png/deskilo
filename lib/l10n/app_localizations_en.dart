@@ -62384,6 +62384,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'old data, delete after a move, moved business';
 
   @override
+  String get searchWordsSettingKioskFormPatience =>
+      'tablet locks, form disappears, idle, still there';
+
+  @override
   String get searchWordsSettingKpiFewDays =>
       'comparison, percentage, previous month, figures, overview';
 
@@ -66781,6 +66785,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'After a business has moved to another server, its records stay here, closed. After these days its owner is asked whether they may be deleted. Without a yes they stay.';
 
   @override
+  String get settingHintKioskFormAnswerSeconds =>
+      'Time the question waits for an answer. Then the form closes with everything chosen in it. With a screen reader it waits as long as the form was quiet.';
+
+  @override
+  String get settingHintKioskFormQuietSeconds =>
+      'Time without a touch after which an open form on the shared tablet asks whether somebody is still there.';
+
+  @override
   String get settingHintKpiCapacityRangeDays =>
       'Fixed by the platform: the longest period one capacity figure may cover. It bounds the query.';
 
@@ -67638,6 +67650,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelInstanceOldRecordsDays =>
       'Days until the owner is asked about the old records';
+
+  @override
+  String get settingLabelKioskFormAnswerSeconds =>
+      'Kiosk: closes after the question';
+
+  @override
+  String get settingLabelKioskFormQuietSeconds => 'Kiosk: asks after';
 
   @override
   String get settingLabelKpiCapacityRangeDays => 'Capacity figure range';

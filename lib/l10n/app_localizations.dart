@@ -93848,6 +93848,12 @@ abstract class AppLocalizations {
   /// **'old data, delete after a move, moved business'**
   String get searchWordsSettingInstanceOldRecords;
 
+  /// never shown: everyday words, separated by commas, that lead the search to the settings of how long an open form on the shared tablet waits; words a person would type, not a translation
+  ///
+  /// In en, this message translates to:
+  /// **'tablet locks, form disappears, idle, still there'**
+  String get searchWordsSettingKioskFormPatience;
+
   /// Other words people type to find that setting, separated by commas.
   ///
   /// In en, this message translates to:
@@ -100537,6 +100543,18 @@ abstract class AppLocalizations {
   /// **'After a business has moved to another server, its records stay here, closed. After these days its owner is asked whether they may be deleted. Without a yes they stay.'**
   String get settingHintInstanceOldRecordsDays;
 
+  /// Explains the setting 'Kiosk: closes after the question'.
+  ///
+  /// In en, this message translates to:
+  /// **'Time the question waits for an answer. Then the form closes with everything chosen in it. With a screen reader it waits as long as the form was quiet.'**
+  String get settingHintKioskFormAnswerSeconds;
+
+  /// Explains the setting 'Kiosk: asks after'.
+  ///
+  /// In en, this message translates to:
+  /// **'Time without a touch after which an open form on the shared tablet asks whether somebody is still there.'**
+  String get settingHintKioskFormQuietSeconds;
+
   /// #2487 settings: Setting hint.
   ///
   /// In en, this message translates to:
@@ -101892,6 +101910,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days until the owner is asked about the old records'**
   String get settingLabelInstanceOldRecordsDays;
+
+  /// Name of a setting of the shared tablet (kiosk): how long the question whether somebody is still there waits before the form closes. The value, such as 15 seconds, stands beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'Kiosk: closes after the question'**
+  String get settingLabelKioskFormAnswerSeconds;
+
+  /// Name of a setting of the shared tablet (kiosk): the time without a touch after which an open booking form asks whether somebody is still there. The value, such as 60 seconds, stands beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'Kiosk: asks after'**
+  String get settingLabelKioskFormQuietSeconds;
 
   /// #2487 settings: Setting label.
   ///
