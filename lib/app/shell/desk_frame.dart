@@ -18,6 +18,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/ui/kit/page_title.dart';
 import '../../features/events/providers/event_providers.dart';
+import '../../features/sessions/domain/studio_pages.dart' show studioPagesShown;
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_classes.dart';
 import '../route_ownership.dart' show RouteOwnership, currentRouteOf;
@@ -155,7 +156,11 @@ ShellTabs shellTabsAt(
   // Messages, even where that entry is folded into the calendar hub: its
   // crumb says so, and the person's name follows it.
   final tabTitle =
-      shellBranchPageName(path, context.l10n) ??
+      shellBranchPageName(
+        path,
+        context.l10n,
+        studio: studioPagesShown(ref.watch(enabledFeaturesSyncProvider), ref.watch(myPermissionsProvider)),
+      ) ??
       (branch >= 0
           ? tabTitles[branch]
           : placeOf(path) == 'drawer-tab-${ShellBranch.messages}'

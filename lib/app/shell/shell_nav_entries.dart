@@ -28,11 +28,7 @@ extension NavTableEntries on DrawerEntries {
         DrawerEntry(
           'drawer-nav-${nav.id}',
           shellPageNavIcon(nav) ?? shellBranchIcon(nav.branch),
-          // #4836 — where the studio's group shows too, the member's row
-          // says what it does, so the two rows do not read the same.
-          nav.id == 'classes' && studioPagesShown(features, permissions)
-              ? l10n.navBookClass
-              : shellPageNavLabel(nav, l10n) ?? tabTitles[nav.branch],
+          shellPageNavLabel(nav, l10n, studio: studioPagesShown(features, permissions)) ?? tabTitles[nav.branch],
           () => go(nav.location!, push: false),
           // #3603 — a page placed in the tab selects it here too; never a page that only shares the tab's branch.
           selected:

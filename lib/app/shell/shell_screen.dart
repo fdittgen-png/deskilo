@@ -10,6 +10,7 @@ import '../../core/motion/motion.dart';
 import '../../features/events/providers/attention_providers.dart';
 import '../../features/events/providers/event_providers.dart';
 import '../../features/money/presentation/widgets/new_invoice_choice.dart';
+import '../../features/sessions/domain/studio_pages.dart' show studioPagesShown;
 import '../../features/workspace/providers/conversation_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'desk_frame.dart';
@@ -174,6 +175,7 @@ class ShellScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final tabTitles = shellTabTitles(context, l10n);
     final newInvoice = center == ShellCenterAction.newInvoice;
+    final studio = studioPagesShown(ref.watch(enabledFeaturesSyncProvider), ref.watch(myPermissionsProvider));
     void openNav(ShellNav nav) => nav.location != null
         ? context.go(nav.location!)
         : navigationShell.goBranch(
@@ -191,7 +193,7 @@ class ShellScreen extends ConsumerWidget {
               onDestinationSelected: (position) => openNav(navs[position]),
               destinations: [
                 for (final nav in navs)
-                  if (shellPageNavLabel(nav, l10n) case final label?)
+                  if (shellPageNavLabel(nav, l10n, studio: studio) case final label?)
                     ShellDestination(
                       icon: Icon(shellPageNavIcon(nav) ?? shellBranchIcon(nav.branch)),
                       selectedIcon: Icon(

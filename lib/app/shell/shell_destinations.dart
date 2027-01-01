@@ -146,10 +146,10 @@ const _overview = ShellNav('overview', ShellBranch.messages, location: Routes.wo
 const _classes = ShellNav('classes', ShellBranch.messages, location: Routes.sessionBooking);
 
 /// The name of the page at [path] that shares a tab's branch, also for somebody whose menu does not offer it; null for
-/// a tab's own page.
-String? shellBranchPageName(String path, AppLocalizations l10n) {
+/// a tab's own page. [studio]: see [shellPageNavLabel].
+String? shellBranchPageName(String path, AppLocalizations l10n, {required bool studio}) {
   for (final page in const [_overview, _classes]) {
-    if (page.location == path) return shellPageNavLabel(page, l10n);
+    if (page.location == path) return shellPageNavLabel(page, l10n, studio: studio);
   }
   return null;
 }
@@ -172,11 +172,13 @@ IconData? shellPageNavIcon(ShellNav nav, {bool selected = false}) =>
       _ => null,
     };
 
-/// A destination that is a page of its own rather than a branch: its label.
-String? shellPageNavLabel(ShellNav nav, AppLocalizations l10n) =>
+/// A destination that is a page of its own rather than a branch: its label, in the menu and in the bottom bar. [studio]:
+/// the studio's pages show too (studioPagesShown). #4836 — the member's entry then says what it does, as its page does,
+/// so that it does not read like the studio's own list of classes.
+String? shellPageNavLabel(ShellNav nav, AppLocalizations l10n, {required bool studio}) =>
     switch (nav.id) {
       'overview' => l10n.overviewTitle,
-      'classes' => l10n.sessionBookingTitle,
+      'classes' => studio ? l10n.navBookClass : l10n.sessionBookingTitle,
       // it opens the studio's customers, and is called as their page is
       'directory' when !nav.isTab => l10n.deskCustomersTitle,
       _ => null,

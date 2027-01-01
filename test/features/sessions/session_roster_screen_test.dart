@@ -7,7 +7,8 @@
 // #4691 -- the day said without a time, someone who gives no class opened on all of them, and at the desk the day's list
 // beside the chosen session's people, a check-in one click in that pane.
 // A day on which the reader gives no class says that, and how many others there are with the way to them; it says that
-// there is no class only where nobody gives one.
+// there is no class only where nobody gives one. Where the classes of the others could not be read, it says so and asks
+// again.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -41,7 +42,24 @@ const _phone = Size(390, 844);
 DateTime _yogaStart(List<SessionRoster> sessions) => sessions.firstWhere((s) => s.sessionId == _yoga).startsAt;
 const _tablet = Size(1024, 1366);
 
-Future<InMemorySessionRoster> _pump(
+/// The classes of everybody cannot be read while [down]; the reader's own can.
+class _OthersUnread extends InMemorySessionRoster {
+  _OthersUnread({required super.sessions, required super.mine, required super.now, required this.down});
+
+  bool down;
+
+  @override
+  Future<List<RosterDaySession>> day(
+    String workspaceId, {
+    required DateTime from,
+    required DateTime to,
+    bool mine = true,
+  }) async => !mine && down
+      ? throw StateError('offline') // an Error is not tried again by itself, so the failure stands at once
+      : await super.day(workspaceId, from: from, to: to, mine: mine);
+}
+
+Future<_OthersUnread> _pump(
   WidgetTester tester, {
   Size size = _tablet,
   String route = Routes.sessionRoster,
@@ -49,13 +67,15 @@ Future<InMemorySessionRoster> _pump(
   String? kind,
   Set<String>? mine,
   bool givesOtherDay = false,
+  bool othersUnread = false,
   String language = 'en',
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final seed = demoSessionRosters(kTestNow);
-  final roster = InMemorySessionRoster(
+  final roster = _OthersUnread(
+    down: othersUnread,
     sessions: [
       // [givesOtherDay]: the reader gives one class two days earlier; the classes of today are the two of others
       for (final s in seed.sessions.where((s) => !givesOtherDay || {_yoga, _barre, _pilates}.contains(s.sessionId)))
@@ -315,6 +335,17 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('the others that could not be read are said, and read again on request', (tester) async {
+    final roster = await _pump(tester, size: _phone, givesOtherDay: true, othersUnread: true);
+    expect(_text(tester, 'roster-none'), 'You give no class on this day.');
+    expect(_key('roster-show-others'), findsNothing);
+    expect(_key('read-failure'), findsOneWidget);
+    roster.down = false;
+    await _tap(tester, find.text('Try again'));
+    expect(_key('read-failure'), findsNothing);
+    expect(find.text('Show 2 other classes'), findsOneWidget);
+  });
 
   for (final (language, none, others) in const [
     ('de', 'Sie geben an diesem Tag keinen Kurs.', '2 andere Kurse zeigen'),

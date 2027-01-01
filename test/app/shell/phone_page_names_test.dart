@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// On a phone the name in the bar, and the window's title with it, is the name
-// of the menu entry that owns the page. The walk takes its pages from the menu
-// itself, for each person and business below: an entry added to the menu is
-// walked the day it is added, and a page whose bar says something else fails
-// here with both names. Two entries that open one page are named below, with
+// The name in a page's bar, and the window's title with it, is the name of the
+// menu entry that owns the page: in a phone's menu, in its bottom bar, and in
+// the sidebar of the desk, which has entries a phone does not. The walk takes
+// its pages from the menu itself, for each person and business below: an entry
+// added to the menu is walked the day it is added, and a page whose bar says
+// something else fails here with both names. Two entries that open one page are named below, with
 // the one the page is called by; a page is never called by its branch.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/route_ownership.dart';
 import 'package:deskilo/app/router.dart';
+import 'package:deskilo/app/shell/shell_bottom_bar.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
 import 'package:deskilo/app/shell/shell_drawer_entry.dart';
 import 'package:deskilo/app/shell/shell_drawer_tiles.dart';
@@ -42,13 +44,23 @@ const _pageOf = {
       'drawer-nav-messages', // the events are listed among the alerts
 };
 
+/// The entries whose page opens a part of itself beside its list at the desk: the window then names that part.
+const _stepBeside = {
+  'drawer-setup-guide', // the steps of the setup
+};
+
+/// Whether the window is a desk: the menu stands beside the page.
+bool _wide(WidgetTester tester) => tester.view.physicalSize.width >= 1280;
+
 Future<GoRouter> _pump(
   WidgetTester tester, {
   Set<WorkspaceFeature> off = const {},
   Set<WorkspacePermission>? permissions,
   String language = 'en',
+  Size size = const Size(390, 844),
+  bool drawer = true,
 }) async {
-  tester.view.physicalSize = const Size(390, 844);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   final features = effectiveFeatures(
@@ -72,7 +84,7 @@ Future<GoRouter> _pump(
         enabledFeaturesSyncProvider.overrideWithValue(features),
         if (permissions != null)
           myPermissionsProvider.overrideWithValue(permissions),
-        webShellProvider.overrideWithValue(true),
+        webShellProvider.overrideWithValue(drawer),
         localeStoreProvider.overrideWithValue(
           InMemoryLocaleStore()..languageCode = language,
         ),
@@ -94,22 +106,24 @@ Future<void> _settle(WidgetTester tester) async {
   while (tester.takeException() != null) {}
 }
 
-/// Every entry of the menu, read from the drawer the phone opens: its first
-/// level, then each module's pages and folds.
+/// Every entry of the menu, read from the drawer the phone opens, or from the
+/// desk's sidebar: its first level, then each module's pages and folds.
 Future<Map<String, DrawerEntry>> _menu(WidgetTester tester) async {
-  tester
-      .state<ScaffoldState>(
-        find
-            .descendant(
-              of: find.byType(ShellScreen),
-              matching: find.byType(Scaffold),
-            )
-            .first,
-      )
-      .openDrawer();
+  if (find.byType(ShellDrawer).evaluate().isEmpty) {
+    tester
+        .state<ScaffoldState>(
+          find
+              .descendant(
+                of: find.byType(ShellScreen),
+                matching: find.byType(Scaffold),
+              )
+              .first,
+        )
+        .openDrawer();
+  }
   await _settle(tester);
   Finder drawn(Type type) => find.descendant(
-    of: _k('shell-drawer'),
+    of: find.byType(ShellDrawer),
     matching: find.byType(type, skipOffstage: false),
   );
   return {
@@ -130,6 +144,29 @@ String? _barName(WidgetTester tester) {
   final title = find.descendant(of: bar, matching: find.byType(PageTitle));
   if (title.evaluate().isNotEmpty) return tester.widget<PageTitle>(title.first).text;
   return pageNameOf((bars.last.widget as AppBar).title);
+}
+
+/// Presses every destination of a phone's bottom bar, each from [home] since some open a page without the bar, and
+/// returns those whose page says another name in its bar or in the window's title.
+Future<List<String>> _misnamedInBottomBar(WidgetTester tester, GoRouter router, String home) async {
+  final wrong = <String>[];
+  Future<ShellBottomBar> bar() async {
+    router.go(home);
+    await _settle(tester);
+    return tester.widget<ShellBottomBar>(find.byType(ShellBottomBar));
+  }
+
+  final names = [for (final d in (await bar()).destinations) d.label];
+  expect(names.length, greaterThan(2));
+  for (final (i, name) in names.indexed) {
+    (await bar()).onDestinationSelected(i);
+    await _settle(tester);
+    final (shown, window) = (_barName(tester), _windowPlace(tester));
+    if (shown != name || window != name) {
+      wrong.add('the bottom bar says "$name", ${currentRouteOf(router)} says "$shown" and its window "$window"');
+    }
+  }
+  return wrong;
 }
 
 /// The window's title without the business and the app: the place it names.
@@ -157,7 +194,9 @@ Future<List<String>> _misnamed(
     menu[key]!.onTap();
     await _settle(tester);
     final (bar, window) = (_barName(tester), _windowPlace(tester));
-    if (bar != owner || window != owner) {
+    if (_stepBeside.contains(key) && _wide(tester)) continue;
+    // at the desk the breadcrumb names the page, and most pages have no bar of their own
+    if ((bar != owner && !(bar == null && _wide(tester))) || window != owner) {
       wrong.add(
         '$key: the menu says "$owner", ${currentRouteOf(router)} says "$bar" and its window "$window"',
       );
@@ -219,4 +258,39 @@ void main() {
       expect(wrong, isEmpty, reason: wrong.join('\n'));
     });
   }
+
+  testWidgets('at the desk, where the menu has entries a phone does not', (tester) async {
+    final router = await _pump(tester, size: const Size(1280, 900));
+    final wrong = await _misnamed(tester, router, '/workspace-overview');
+    expect(wrong, isEmpty, reason: wrong.join('\n'));
+  });
+
+  for (final (who, home, off, permissions) in [
+    ('the owner of a studio', '/workspace-overview', {WorkspaceFeature.placeBooking}, null),
+    (
+      'a member of a studio',
+      '/money',
+      {WorkspaceFeature.placeBooking},
+      {
+        WorkspacePermission.makeReservations,
+        WorkspacePermission.useMessages,
+        WorkspacePermission.viewCalendar,
+        WorkspacePermission.viewMyMoney,
+      },
+    ),
+  ]) {
+    testWidgets('in the bottom bar of a phone, for $who', (tester) async {
+      final router = await _pump(tester, off: off, permissions: permissions, drawer: false);
+      final wrong = await _misnamedInBottomBar(tester, router, home);
+      expect(wrong, isEmpty, reason: wrong.join('\n'));
+    });
+  }
+
+  testWidgets('a page the menu of this person has no entry for gives the window its own name', (tester) async {
+    final router = await _pump(tester, permissions: {WorkspacePermission.viewMyMoney});
+    router.go('/invoices');
+    await _settle(tester);
+    expect(_barName(tester), 'My invoices');
+    expect(_windowPlace(tester), 'My invoices');
+  });
 }

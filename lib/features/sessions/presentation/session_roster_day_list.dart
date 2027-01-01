@@ -76,7 +76,8 @@ class RosterDayList extends ConsumerWidget {
 }
 
 /// A day without a session in the list: nobody gives a class, or only the reader gives none, and then how many others
-/// there are, with the way to them. While the others are not known the sentence says no more than what is.
+/// there are, with the way to them. While the others are not known the sentence says no more than what is, and a read of
+/// them that failed is said, with "Try again".
 class _NoneThatDay extends ConsumerWidget {
   const _NoneThatDay({required this.workspaceId, required this.day, required this.mine, required this.onShowAll});
 
@@ -88,7 +89,9 @@ class _NoneThatDay extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final others = mine ? ref.watch(rosterDayProvider((workspaceId: workspaceId, day: day, mine: false))).value?.length : 0;
+    final all = rosterDayProvider((workspaceId: workspaceId, day: day, mine: false));
+    final read = mine ? ref.watch(all) : null;
+    final others = mine ? read?.value?.length : 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -99,6 +102,8 @@ class _NoneThatDay extends ConsumerWidget {
             onPressed: onShowAll,
             child: Text(l10n.sessionRosterShowOthers(others)),
           ),
+        if (read case AsyncValue(hasError: true, isLoading: false, :final error?))
+          ReadFailureBanner(error: error, onRetry: () => ref.invalidate(all)),
       ],
     );
   }
