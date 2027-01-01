@@ -4888,6 +4888,19 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String bankOutCrossedFacts(String what, String credited, String amount) {
+    return '$what · abono de $credited, quedan $amount';
+  }
+
+  @override
+  String get bankOutCrossedHeading => 'Facturas reducidas por un abono';
+
+  @override
+  String bankOutCrossedOwes(String paid, String owed) {
+    return 'Paga $paid, también lo que el abono había descontado. El proveedor le debe entonces $owed.';
+  }
+
+  @override
   String bankOutEquation(String due, String paid, String left) {
     return '$due por pagar, $paid pagado, $left aún por pagar';
   }
@@ -66037,6 +66050,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionRosterViaMe => 'Registrado desde la app';
+
+  @override
+  String get sessionRosterWaitingNoNumber => 'Espera una plaza';
+
+  @override
+  String sessionRosterWaitingOffered(String when) {
+    return 'Tiene reservada una plaza libre hasta el $when. Avise a esta persona si no usa la aplicación.';
+  }
+
+  @override
+  String sessionRosterWaitingPosition(int position) {
+    return 'Número $position en la lista';
+  }
+
+  @override
+  String get sessionRosterWaitingTitle => 'Lista de espera';
 
   @override
   String get sessionRowsCourse => 'Curso';

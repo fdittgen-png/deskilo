@@ -51,6 +51,9 @@ class RefundPurchases implements DemoBankBills, DemoBankSupplierMoney {
   List<BillCandidate> openBills(String currency) => const [];
 
   @override
+  List<BillCandidate> creditedBills(String currency) => const [];
+
+  @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 

@@ -503,9 +503,15 @@ class DemoSessionRoster extends InMemorySessionRoster {
     super.badgeHolder,
     super.payments,
     super.tellsMoney,
+    this.nameOf = _noName,
   });
 
   final DemoSessionBooking book;
+
+  /// The name of a member who waits.
+  final String Function(String memberId) nameOf;
+
+  static String _noName(String memberId) => '';
 
   /// Every class with its places, for a reader who cannot wait: before the first walk, the ones the Demo starts with.
   @override
@@ -537,7 +543,8 @@ class DemoSessionRoster extends InMemorySessionRoster {
   @override
   Future<SessionRoster> roster(String workspaceId, String sessionId) async {
     await book.refresh();
-    return super.roster(workspaceId, sessionId);
+    final roster = await super.roster(workspaceId, sessionId);
+    return roster.withPlaces(roster.places, waiting: book.waitingOn(sessionId, nameOf: nameOf));
   }
 }
 

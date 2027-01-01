@@ -100,7 +100,8 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
   /// One request id per choice: the same choice sent again is booked once.
   final _requestIds = <String, String>{};
 
-  /// `p:` a recorded payment, `b:` a bill, `r:` a refund, `e:` what a contract expects: one choice across the lists.
+  /// `p:` a recorded payment, `b:` a bill, `c:` a bill a credit note lowered, `r:` a refund, `e:` what a contract expects: one
+  /// choice across the lists.
   late String? _id = _firstChoice();
 
   @override
@@ -122,7 +123,12 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
     return alone ? 'p:${_line.outgoingCandidates.single.id}' : null;
   }
 
-  BillCandidate? get _bill => _line.billCandidates.where((b) => 'b:${b.obligationId}' == _id).firstOrNull;
+  BillCandidate? get _bill =>
+      _line.billCandidates.where((b) => 'b:${b.obligationId}' == _id).firstOrNull ??
+      _crossed.where((b) => 'c:${b.obligationId}' == _id).firstOrNull;
+
+  /// The bills a credit note lowered and the movement pays all the same.
+  List<BillCandidate> get _crossed => _line.supplierMoney.crossedBills;
   RefundCandidate? get _refund => _line.refundCandidates.where((r) => _refundChoice(r) == _id).firstOrNull;
   OutgoingCandidate? get _payment => _line.outgoingCandidates.where((p) => 'p:${p.id}' == _id).firstOrNull;
   ExpectedOccurrence? get _expectedChoice => _expected.where((e) => 'e:${e.id}' == _id).firstOrNull;
@@ -131,8 +137,8 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
   List<ExpectedOccurrence> get _expected =>
       widget.canRecordBill && _line.lineBill == null ? _line.expectedCandidates : const [];
 
-  /// What the movement pays of [bill]: what is left of the movement, never more than the bill owes.
-  int _paidOf(BillCandidate bill) => math.min(_line.leftCents, bill.remainingCents);
+  /// What the movement pays of [bill]: what is left of the movement, never more than the bill takes.
+  int _paidOf(BillCandidate bill) => math.min(_line.leftCents, bill.payableCents);
 
   /// How [bill] is called: its number, else its supplier.
   String _nameOf(BillCandidate bill) => bill.reference.isEmpty ? bill.supplier : bill.reference;
@@ -197,7 +203,7 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
     final bill = _bill;
     if (bill == null) return l10n.bankLineReconciled;
     if (waits) return l10n.bankLineAllocatedPending('${_nameOf(bill)}, ${_amount(_paidOf(bill))}');
-    final due = bill.remainingCents - _paidOf(bill);
+    final due = math.max(bill.remainingCents - _paidOf(bill), 0);
     return due > 0 ? l10n.bankReviewPays(_nameOf(bill), _amount(due)) : l10n.bankReviewSettles(_nameOf(bill));
   }
 
@@ -299,8 +305,12 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
   List<Widget> _chosenFacts() {
     final l10n = context.l10n;
     final (String title, String facts) = switch ((_bill, _refund)) {
+      (final bill?, _) when bill.creditedCents > 0 => (
+        _headOf(bill),
+        l10n.bankOutCrossedOwes(_amount(_paidOf(bill)), _amount(_paidOf(bill) - bill.remainingCents)),
+      ),
       (final bill?, _) => (
-        [bill.supplier, if (bill.reference.isNotEmpty) bill.reference].join(' · '),
+        _headOf(bill),
         l10n.bankOutEquation(
           _amount(bill.remainingCents),
           _amount(_paidOf(bill)),
@@ -318,6 +328,9 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
     ];
   }
 
+  /// The supplier of [bill] and its number.
+  String _headOf(BillCandidate bill) => [bill.supplier, if (bill.reference.isNotEmpty) bill.reference].join(' · ');
+
   /// The day of [refund]; for a part of a credit note also what stays to pay back.
   String _refundFacts(RefundCandidate refund) => switch (refund.leftCents) {
     final left? when left > 0 => context.l10n.bankOutRefundPart(_amount(refund.amountCents), _day(refund.refundedOn), _amount(left)),
@@ -332,7 +345,7 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
       billCandidates: _line.billCandidates,
       refundCandidates: _line.refundCandidates,
     );
-    if (outgoingCandidates.isEmpty && billCandidates.isEmpty && refundCandidates.isEmpty && _expected.isEmpty) {
+    if (outgoingCandidates.isEmpty && billCandidates.isEmpty && refundCandidates.isEmpty && _crossed.isEmpty && _expected.isEmpty) {
       if (_line.supplierMoney.waitingBills.isNotEmpty) return const [];
       return [Text(l10n.bankOutNone, key: const ValueKey('bank-out-none'))];
     }
@@ -351,7 +364,7 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (outgoingCandidates.isNotEmpty && (bills.isNotEmpty || refundCandidates.isNotEmpty))
+            if (outgoingCandidates.isNotEmpty && (bills.isNotEmpty || _crossed.isNotEmpty || refundCandidates.isNotEmpty))
               Text(l10n.bankOutPaymentsHeading, style: style),
             for (final c in outgoingCandidates)
               RadioRow<String>(
@@ -368,6 +381,14 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
                 title: Text('${b.supplier} · ${_amount(b.amountCents)}'),
                 subtitle: Text(_billFacts(b)),
               ),
+            if (_crossed.isNotEmpty) Text(l10n.bankOutCrossedHeading, style: style),
+            for (final b in _crossed)
+              RadioRow<String>(
+                key: ValueKey('bank-out-crossed-${b.obligationId}'),
+                value: 'c:${b.obligationId}',
+                title: Text('${b.supplier} · ${_amount(b.amountCents)}'),
+                subtitle: Text(l10n.bankOutCrossedFacts(_whatOf(b), _amount(b.creditedCents), _amount(b.remainingCents))),
+              ),
             if (refundCandidates.isNotEmpty) Text(l10n.bankOutRefundsHeading, style: style),
             for (final r in refundCandidates)
               RadioRow<String>(
@@ -382,6 +403,15 @@ class _BankOutReviewState extends State<_BankOutReview> with BankReviewSending<_
       ),
     ];
   }
+
+  /// The number of [bill] and when it is due; its supplier's words when it has neither.
+  String _whatOf(BillCandidate bill) => switch ([
+    if (bill.reference.isNotEmpty) bill.reference,
+    if (bill.dueOn != null) context.l10n.bankOutBillDue(_day(bill.dueOn)),
+  ]) {
+    [] => bill.supplier,
+    final facts => facts.join(' · '),
+  };
 
   /// The number of [bill], when it is due, why it is proposed, and what it owes.
   String _billFacts(BillCandidate bill) {

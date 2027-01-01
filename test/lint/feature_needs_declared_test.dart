@@ -18,6 +18,7 @@ const Map<String, String> _asksForBoth = {
       'booking for somebody else, and moving between levels, are two parts of booking a place',
   'business_first_run': 'each number asks for the function of its own job; without one it is nought',
   'calendar_items': 'each kind of entry of the calendar is shown with its own function',
+  'counter_goods_taken_back_v1': 'receipts are written without the stock; then no goods come back and the answer is empty',
   'create_invoice': 'taxes, the check of a VAT number and the series of numbers are parts of an invoice',
   'remote_order_placed':
       'an order from another server is taken only with sales orders; without them the connection still sends the own orders',

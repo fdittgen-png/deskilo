@@ -25,6 +25,9 @@ final goodsDeliveryPortProvider = Provider<GoodsDeliveryPort>(
 /// The composition root (lib/app) wires the business's setting and places behind it.
 final goodsLeaveFromProvider = Provider.autoDispose<String?>((ref) => null);
 
+/// Whether that place is still being read, and is null for that alone. The composition root (lib/app) wires it.
+final goodsPlaceReadingProvider = Provider.autoDispose<bool>((ref) => false);
+
 /// What lies of the item asked for at that place, a row per lot and variant. Null while the place is not known; a person who
 /// may not see the stock gets the server's refusal. Either way nobody is told that there is enough.
 /// The composition root (lib/app) wires the stock's own figures behind it.

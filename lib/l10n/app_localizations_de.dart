@@ -4909,6 +4909,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String bankOutCrossedFacts(String what, String credited, String amount) {
+    return '$what · Gutschrift über $credited, $amount offen';
+  }
+
+  @override
+  String get bankOutCrossedHeading =>
+      'Rechnungen, die eine Gutschrift verringert hat';
+
+  @override
+  String bankOutCrossedOwes(String paid, String owed) {
+    return 'Bezahlt $paid, auch das, was die Gutschrift abgezogen hat. Der Lieferant schuldet Ihnen dann $owed.';
+  }
+
+  @override
   String bankOutEquation(String due, String paid, String left) {
     return '$due fällig, $paid bezahlt, $left noch fällig';
   }
@@ -66251,6 +66265,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRosterViaMe => 'Über die App eingecheckt';
+
+  @override
+  String get sessionRosterWaitingNoNumber => 'Wartet auf einen Platz';
+
+  @override
+  String sessionRosterWaitingOffered(String when) {
+    return 'Ein frei gewordener Platz ist bis $when für diese Person reserviert. Sagen Sie ihr Bescheid, wenn sie die App nicht nutzt.';
+  }
+
+  @override
+  String sessionRosterWaitingPosition(int position) {
+    return 'Nummer $position auf der Warteliste';
+  }
+
+  @override
+  String get sessionRosterWaitingTitle => 'Warteliste';
 
   @override
   String get sessionRowsCourse => 'Kursreihe';

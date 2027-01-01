@@ -156,3 +156,26 @@ List<String> unknownColumns(
   }
   return problems;
 }
+
+/// #5918 -- what the app reads and no one signed in may: each column of [reads] (table -> column -> where, `*` for a question
+/// for all of them) that the list of rights ([grants], the lines of `assets/instance/grants.txt`) opens neither with its table
+/// nor by itself. The server refuses the whole question for one such column. [known] are the columns of a table: a computed
+/// field is a function with a right of its own, so a name that is no column is left to [unknownColumns].
+List<String> closedColumns(
+  Map<String, Map<String, String>> reads, {
+  required Iterable<String> grants,
+  required Map<String, Set<String>> known,
+}) {
+  final open = {
+    for (final line in grants)
+      if (line.endsWith(' select')) line.split(' ').first,
+  };
+  return [
+    for (final MapEntry(key: table, value: columns) in reads.entries)
+      if (!open.contains(table))
+        for (final MapEntry(key: column, value: site) in columns.entries)
+          if (!open.contains('$table.$column') &&
+              (column == '*' || (known[table]?.contains(column) ?? false)))
+            '$site: $table.$column may not be read by somebody signed in',
+  ];
+}

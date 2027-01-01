@@ -9,8 +9,8 @@
 // says "not sent yet" (and offers nothing else until it is sent), and a check-in delivered after the close says "needs
 // review" until someone has seen it. #5253 -- the session's logistical note stands above its people. A booked place
 // still to come may be cancelled for the business by whoever manages the bookings or the services. The session's way to
-// join and its requests waiting for a decision stand under the note. The courses given up and still owed stand below the
-// people.
+// join and its requests waiting for a decision stand under the note. Who waits for a place stands below the people, and the
+// courses given up and still owed below them.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -41,6 +41,7 @@ import 'business_cancel_sheet.dart';
 import 'roster_command_notice.dart';
 import 'roster_course_owed.dart';
 import 'roster_place_payment.dart';
+import 'roster_waiting_list.dart';
 import 'session_add_client_sheet.dart';
 import 'session_join_requests_panel.dart';
 import 'session_leader_words.dart';
@@ -199,7 +200,12 @@ class _Places extends ConsumerWidget {
               key: const ValueKey('roster-add-client'),
               icon: const Icon(Icons.person_add_alt_outlined),
               label: Text(l10n.sessionAddClientAction),
-              onPressed: () => showAddClientSheet(context, workspaceId: workspaceId, sessionId: roster.sessionId),
+              onPressed: () => showAddClientSheet(
+                context,
+                workspaceId: workspaceId,
+                sessionId: roster.sessionId,
+                heldFor: roster.heldFor,
+              ),
             ),
           ),
         if (roster.places.isEmpty)
@@ -219,6 +225,7 @@ class _Places extends ConsumerWidget {
               sessionId: roster.sessionId,
               queued: queued[p.bookingId],
             ),
+        RosterWaitingList(roster: roster),
         RosterCourseOwed(roster: roster, workspaceId: workspaceId),
       ],
     );

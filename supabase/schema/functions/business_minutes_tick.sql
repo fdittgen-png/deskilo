@@ -13,9 +13,10 @@ declare
   v_real timestamptz := date_trunc('minute', clock_timestamp()); -- real time: a clock that stands still is worked for as often as any other
   v_n integer := 0;
 begin
-  for v in select w.workspace_id from public.workspace_clocks w where w.chosen_at is not null and w.arrived and not public.business_at_rest(w.workspace_id) order by w.workspace_id loop
+  for v in select w.workspace_id from public.workspace_clocks w where w.chosen_at is not null and w.arrived and not public.business_at_rest(w.workspace_id) 
+            order by md5(w.workspace_id::text || v_real) loop -- another order each minute: a run waits for its first one, so none is left out time after time
     begin
-      perform public.workspace_clock_hold(v.workspace_id);
+      continue when not public.workspace_clock_hold_next(v.workspace_id); -- the next run makes up its minutes
       select * into c from public.workspace_clocks w where w.workspace_id = v.workspace_id for update;
       -- on the way to a later day the days are run first, each with its minutes
       continue when c.chosen_at is null or not c.arrived;

@@ -4910,6 +4910,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bankOutCrossedFacts(String what, String credited, String amount) {
+    return '$what · avoir de $credited, reste $amount';
+  }
+
+  @override
+  String get bankOutCrossedHeading => 'Factures réduites par un avoir';
+
+  @override
+  String bankOutCrossedOwes(String paid, String owed) {
+    return 'Règle $paid, y compris ce que l\'avoir avait déduit. Le fournisseur vous doit alors $owed.';
+  }
+
+  @override
   String bankOutEquation(String due, String paid, String left) {
     return '$due dû, $paid payé, $left encore dû';
   }
@@ -66347,6 +66360,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRosterViaMe => 'Pointé depuis l\'app';
+
+  @override
+  String get sessionRosterWaitingNoNumber => 'Attend une place';
+
+  @override
+  String sessionRosterWaitingOffered(String when) {
+    return 'Une place libérée lui est réservée jusqu\'au $when. Prévenez cette personne si elle n\'utilise pas l\'app.';
+  }
+
+  @override
+  String sessionRosterWaitingPosition(int position) {
+    return 'Numéro $position sur la liste';
+  }
+
+  @override
+  String get sessionRosterWaitingTitle => 'Liste d\'attente';
 
   @override
   String get sessionRowsCourse => 'Stage';

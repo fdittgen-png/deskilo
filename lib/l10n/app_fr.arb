@@ -1897,6 +1897,9 @@
       }
     }
   },
+  "bankOutCrossedFacts": "{what} · avoir de {credited}, reste {amount}",
+  "bankOutCrossedHeading": "Factures réduites par un avoir",
+  "bankOutCrossedOwes": "Règle {paid}, y compris ce que l'avoir avait déduit. Le fournisseur vous doit alors {owed}.",
   "bankOutEquation": "{due} dû, {paid} payé, {left} encore dû",
   "@bankOutEquation": {
     "description": "What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.",
@@ -32245,6 +32248,10 @@
   "sessionRosterUndo": "Annuler",
   "sessionRosterViaDoor": "Pointé à l'accueil",
   "sessionRosterViaMe": "Pointé depuis l'app",
+  "sessionRosterWaitingNoNumber": "Attend une place",
+  "sessionRosterWaitingOffered": "Une place libérée lui est réservée jusqu'au {when}. Prévenez cette personne si elle n'utilise pas l'app.",
+  "sessionRosterWaitingPosition": "Numéro {position} sur la liste",
+  "sessionRosterWaitingTitle": "Liste d'attente",
   "sessionRowsCourse": "Stage",
   "@sessionRowsCourse": {
     "description": "What was sold: a place in a course of several dates"
