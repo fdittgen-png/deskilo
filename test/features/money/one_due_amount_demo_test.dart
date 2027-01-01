@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/data/money/demo_customer_statement.dart';
 import 'package:deskilo/core/demo/data/money/demo_payment_apply.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/ids/request_id.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/business_receivables.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -76,7 +77,7 @@ class _Books {
   }
 
   Future<void> payOut(String id) =>
-      money.invoiceCommands.settleCreditInvoice(id);
+      FakeInvoiceActionCommands(money).settleCreditInvoice(id, requestId: newRequestId());
 
   /// The customer's statement: each document with what is left of it, "credited" where credit notes cover it, and the
   /// balance; then the balance of the account, which counts what is owed to the customer.

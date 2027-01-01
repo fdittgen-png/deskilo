@@ -13,7 +13,8 @@ declare
   v_event_id uuid;
   v_note text;
 begin
-  select * into v_o from public.expense_occurrences where id = p_occurrence_id;
+  -- held before its state is read: of two confirmations at once the second reads what the first made of it
+  select * into v_o from public.expense_occurrences where id = p_occurrence_id for update;
   if v_o.id is null then raise exception 'unknown occurrence'; end if;
   select * into v_s from public.expense_schedules where id = v_o.schedule_id;
   if v_s.origin = 'workspace_contract' then
@@ -23,7 +24,7 @@ begin
     where id = v_o.member_id and user_id = auth.uid() and status = 'active';
   if v_actor.id is null then raise exception 'only the member who scheduled it'; end if;
   if v_o.status not in ('awaiting_member', 'rejected') then
-    raise exception 'occurrence already handled';
+    raise exception 'occurrence already handled' using errcode = 'DKD01';
   end if;
   if p_amount_cents is null or p_amount_cents <= 0 then
     raise exception 'amount must be positive';
