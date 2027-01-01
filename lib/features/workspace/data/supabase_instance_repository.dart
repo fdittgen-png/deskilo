@@ -157,6 +157,21 @@ class SupabaseInstanceRepository implements InstanceRepository {
   Future<void> askOldRecords(String id) => _client.rpc<Object?>('operator_old_records_ask_v1', params: {'p_business': id});
 
   @override
+  Future<ShownBusinesses?> shownBusinesses() => _call('operator_shown_businesses_v1', ShownBusinesses.fromJson, null);
+
+  // the three acts are called without the way out for a server that lacks them: the page then has no button for them
+  @override
+  Future<void> saveLookScenario(Map<String, Object?> file) =>
+      _client.rpc<Object?>('operator_save_look_scenario_v1', params: {'p_file': file});
+
+  @override
+  Future<void> showBusiness(String id, String scenario) =>
+      _client.rpc<Object?>('operator_show_business_v1', params: {'p_workspace_id': id, 'p_scenario': scenario});
+
+  @override
+  Future<void> hideBusiness(String id) => _client.rpc<Object?>('operator_hide_business_v1', params: {'p_workspace_id': id});
+
+  @override
   Future<String> movePass() async =>
       JsonReader.of(await _client.rpc<Object?>('operator_move_pass_v1'), context: 'operator_move_pass_v1').string('pass');
 

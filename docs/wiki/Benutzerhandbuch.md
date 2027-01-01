@@ -11743,7 +11743,7 @@ Sie betreiben die Installation und möchten an einer Stelle sehen, was in den Ap
 2. **Fehler** listet die Fehlerberichte, die neuesten zuerst, wie unter Fehlerberichte.
 3. **Leistung** listet die im gewählten Zeitraum (letzter Tag, letzte Woche oder letzte zwei Wochen) geöffneten Formulare, die langsamsten zuerst: wie oft jedes geöffnet wurde, wie lange es meist zum Anzeigen brauchte und wie lange die langsamen Öffnungen dauerten.
 4. Tippen Sie auf ein Formular, um zu sehen, wo seine Zeit blieb: die geladenen Daten, die Serveraufrufe, Aufgaben wie ein PDF und die langsamen Bilder, jeweils mit Summe, langsamem Fall und längstem Wert, dann die längsten Wartezeiten des Formulars.
-5. **Betriebe** zeigt, wie voll der Server ist: wie viele Betriebe er hat und wie viele er aufnimmt, die Größe der Datenbank, die Personen mit einem Konto und die größten Tabellen. **Grenze ändern** legt die Zahl fest und schließt oder öffnet den Server mit **Neue Betriebe aufnehmen**. Dafür brauchen Sie Ihren zweiten Faktor. Darunter nennt **Andere Server, mit denen dieser Server arbeitet** die Server, mit deren Unternehmen sich die hiesigen verbinden dürfen: **Server hinzufügen** und **Server entfernen** ändern die Liste.
+5. **Betriebe** zeigt, wie voll der Server ist: wie viele Betriebe er hat und wie viele er aufnimmt, die Größe der Datenbank, die Personen mit einem Konto und die größten Tabellen. **Grenze ändern** legt die Zahl fest und schließt oder öffnet den Server mit **Neue Betriebe aufnehmen**. Dafür brauchen Sie Ihren zweiten Faktor. Darunter nennt **Andere Server, mit denen dieser Server arbeitet** die Server, mit deren Unternehmen sich die hiesigen verbinden dürfen: **Server hinzufügen** und **Server entfernen** ändern die Liste. **Beispiele für Besucher** lässt jeden sich in erfundenen Betrieben umsehen: [Besuchern erfundene Betriebe zeigen](#besuchern-erfundene-betriebe-zeigen).
 6. **Aufträge** zeigt, was der Server von selbst erledigt, wann jeder Auftrag zuletzt lief und was hängt: [Die Aufträge der Installation](#die-aufträge-der-installation).
 
 **Gut zu wissen**
@@ -11790,6 +11790,32 @@ Ihr Server erledigt einen Teil der Arbeit von selbst, zu festen Zeiten: Zahlungs
 - Die Prüfung des Servers meldet dasselbe: **Sicherheitsprüfung starten** in der App oder `dart run tool/instance.dart doctor` in einem Terminal.
 
 **Siehe auch:** [Diagnose](#diagnose) · [Wer macht was](Einrichtungsanleitung#wer-was-tut)
+
+<!-- anchor: user.advanced.visitors -->
+### Besuchern erfundene Betriebe zeigen
+
+**Zielgruppe:** Betreiber:in
+
+Wer überlegt, DesKilo zu nutzen, möchte einen Betrieb bei der Arbeit sehen, bevor er ein Konto eröffnet. Sie können jeden in erfundenen Betrieben auf Ihrem Server umsehen lassen. Besucher sehen jede Seite, als Inhaber oder als Mitglied, und können nichts ändern.
+
+**Schritte**
+
+1. Legen Sie die Betriebe als Testbetriebe an, nur mit erfundenen Personen. Jede E-Mail-Adresse darin muss auf `.example`, `.test` oder `.invalid` enden oder auf `example.com`, `example.net` oder `example.org`. Einen Betrieb mit einer anderen Adresse lehnt der Server ab und sagt, wo sie steht.
+2. Schreiben Sie die Datei des Szenarios. Sie nennt die Betriebe, sagt in bis zu fünf Sprachen, was jeder tut, und enthält das Land, die Währung, die Zeitzone und die Tage. Beginnen Sie mit [diesem Beispiel](https://github.com/fdittgen-png/deskilo/blob/master/docs/examples/island-harbour.scenario.json); [die Schritte für Betreiber](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#examples-for-visitors) erklären jede Zeile (auf Englisch).
+3. Öffnen Sie **Diagnose**, dann **Betriebe**. Drücken Sie unter **Beispiele für Besucher** auf **Szenario laden** und wählen Sie die Datei.
+4. Legen Sie unter **In Ruhe** jeden Betrieb zur Ruhe, mit **Ein anderer Grund**. Er muss so heißen wie in der Datei.
+5. Drücken Sie unter **Könnten gezeigt werden** bei dem Betrieb auf **Besuchern zeigen**, lesen Sie, was das bedeutet, und bestätigen Sie.
+6. Sehen Sie sich den Eintrag des Betriebs an. **Für Besucher offen seit** und ein Tag: Besucher kommen hinein. **Noch geschlossen**: Er hat mit einem Betrieb zu tun, der nicht gezeigt wird, und eine Rechnung würde ihn nennen. Zeigen Sie auch die dort genannten Betriebe.
+
+**Gut zu wissen**
+
+- **Wegnehmen** schließt einen Betrieb sofort, auch für Besucher, die gerade darin sind. Er ruht weiter, und Sie können ihn wieder zeigen.
+- Um in einem Betrieb etwas zu ändern, wecken Sie ihn unter **In Ruhe**. Damit ist er den Besuchern weggenommen. Legen Sie ihn danach wieder zur Ruhe und zeigen Sie ihn neu.
+- Unter **Besucher** lesen Sie, wie viele an jedem der letzten Tage kamen. Der Server behält keine Adresse von ihnen.
+- In den Einstellungen halten **Besuche der Beispiele je Tag**, **Besuche der Beispiele je Besucher und Tag**, **Minuten, die ein Besuch der Beispiele dauert** und **Abrufe von Besuchern, die zugleich beantwortet werden** den Server für Ihre Betriebe schnell. Bei 0 Besuchen je Tag kommt niemand hinein. **Suchmaschinen dürfen die Beispiele aufführen** ist aus, bis Sie es einschalten.
+- Wer den Server betreibt, kann nicht der Inhaber oder das Mitglied sein, durch dessen Augen Besucher sehen.
+
+**Siehe auch:** [Diagnose](#diagnose)
 
 <!-- anchor: user.advanced.recorder -->
 ### Der Aufgabenrekorder und geführte Touren

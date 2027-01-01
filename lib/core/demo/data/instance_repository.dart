@@ -9,6 +9,7 @@ import '../../codes/dk_code.dart';
 import '../../links/demo_moved_business.dart';
 import '../../settings/setting_defaults.g.dart';
 import 'demo_installation_jobs.dart';
+import 'demo_shown_businesses.dart';
 
 /// #1829 — in-memory instance owner and delegates for tests and Demo
 /// (where nobody is named: the visitor is not a Deskilo account).
@@ -195,6 +196,46 @@ class FakeInstanceRepository implements InstanceRepository {
   @override
   Future<void> wakeBusiness(String id) async =>
       resting = [for (final business in resting ?? const <BusinessAtRest>[]) if (business.id != id) business];
+
+  /// What visitors of the Demo's server may look at: in a village in Denmark the smithy is open, the inn waits for the mill, and
+  /// the mill rests and could be shown. Null: a server that does not know it yet.
+  late ShownBusinesses? examples = demoShownBusinesses(_today);
+
+  @override
+  Future<ShownBusinesses?> shownBusinesses() async => examples;
+
+  @override
+  Future<void> saveLookScenario(Map<String, Object?> file) async {
+    final before = examples!;
+    final scenario = LookScenario.fromJson(file);
+    examples = before.changed(
+      scenarios: [scenario, for (final s in before.scenarios) if (s.key != scenario.key) s],
+    );
+  }
+
+  @override
+  Future<void> showBusiness(String id, String scenario) async {
+    final before = examples!;
+    final business = before.couldBe.firstWhere((b) => b.id == id);
+    examples = before.changed(
+      shown: [
+        // whoever waited for it alone is open now
+        for (final b in before.shown) b.withoutWaitingFor(business.name),
+        ShownBusiness(id: id, name: business.name, scenario: scenario, since: _today, open: true, owner: demoExampleOwner),
+      ],
+      couldBe: [for (final b in before.couldBe) if (b.id != id) b],
+    );
+  }
+
+  @override
+  Future<void> hideBusiness(String id) async {
+    final before = examples!;
+    final business = before.shown.firstWhere((b) => b.id == id);
+    examples = before.changed(
+      shown: [for (final b in before.shown) if (b.id != id) b],
+      couldBe: [...before.couldBe, ShownBusinesses.showable(id, business.name, before.scenarios)],
+    );
+  }
 
   @override
   Future<String> movePass() async => '5f0c' * 10;

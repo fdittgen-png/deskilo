@@ -17232,6 +17232,18 @@ abstract class AppLocalizations {
   /// **'Show what is at rest'**
   String get businessRestShow;
 
+  /// reason: visitors may look at the business
+  ///
+  /// In en, this message translates to:
+  /// **'Visitors look at it as an example'**
+  String get businessRestShown;
+
+  /// what waking a shown business means
+  ///
+  /// In en, this message translates to:
+  /// **'Waking it takes it away from the visitors.'**
+  String get businessRestShownWhy;
+
   /// since when a business rests
   ///
   /// In en, this message translates to:
@@ -85474,6 +85486,114 @@ abstract class AppLocalizations {
   /// **'These are more servers than the list holds. Take out those you no longer need.'**
   String get refusalLinkedServersTooMany;
 
+  /// what is wrong with the file of a scenario: the list of businesses
+  ///
+  /// In en, this message translates to:
+  /// **'The list “businesses” needs 1 to 200 businesses.'**
+  String get refusalLookFileBusinesses;
+
+  /// what is wrong with the file of a scenario: the country
+  ///
+  /// In en, this message translates to:
+  /// **'The server does not know the country under “country”. It takes two letters, such as FR.'**
+  String get refusalLookFileCountry;
+
+  /// what is wrong with the file of a scenario: the currency
+  ///
+  /// In en, this message translates to:
+  /// **'The server does not know the currency under “currency”. It takes three letters, such as EUR.'**
+  String get refusalLookFileCurrency;
+
+  /// what is wrong with the file of a scenario: the first and the last day
+  ///
+  /// In en, this message translates to:
+  /// **'The days under “first_day” and “last_day” are missing, unreadable or the wrong way round. A day is written like 2027-01-31.'**
+  String get refusalLookFileDays;
+
+  /// what is wrong with the file of a scenario: the file is no scenario at all
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a scenario.'**
+  String get refusalLookFileFormat;
+
+  /// what is wrong with the file of a scenario: its short name
+  ///
+  /// In en, this message translates to:
+  /// **'The scenario needs a short name under “key”: small letters, digits and hyphens, at most 40.'**
+  String get refusalLookFileKey;
+
+  /// what is wrong with the file of a scenario: the language
+  ///
+  /// In en, this message translates to:
+  /// **'The language under “language” takes two small letters, such as fr.'**
+  String get refusalLookFileLanguage;
+
+  /// what is wrong with the file of a scenario: the names of the businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Every business in the list needs a name, and no two may have the same.'**
+  String get refusalLookFileNames;
+
+  /// what is wrong with the file of a scenario: a business that is shown would vanish from the scenario
+  ///
+  /// In en, this message translates to:
+  /// **'A business that visitors see now is not in this file. Take it away first, or add it to the file.'**
+  String get refusalLookFileShownMissing;
+
+  /// what is wrong with the file of a scenario: the texts by language
+  ///
+  /// In en, this message translates to:
+  /// **'The texts under “name” and “about” need English, only the five languages of the app, and at most 600 characters each.'**
+  String get refusalLookFileWords;
+
+  /// what is wrong with the file of a scenario: the time zone
+  ///
+  /// In en, this message translates to:
+  /// **'The server does not know the time zone under “time_zone”. It is written like Europe/Paris.'**
+  String get refusalLookFileZone;
+
+  /// refusal of showing a business, nobody_lends: no active owner with an account
+  ///
+  /// In en, this message translates to:
+  /// **'This business has no active owner with an account. Visitors look through the eyes of an owner.'**
+  String get refusalLookNobodyLends;
+
+  /// refusal of showing a business, not_a_test: only a test business is shown
+  ///
+  /// In en, this message translates to:
+  /// **'Only a test business can be shown, and only one that belongs to no real business.'**
+  String get refusalLookNotATest;
+
+  /// refusal of showing a business, not_at_rest: a business is put to rest before it is shown
+  ///
+  /// In en, this message translates to:
+  /// **'This business is not at rest. Put it to rest first, then show it.'**
+  String get refusalLookNotAtRest;
+
+  /// refusal of showing a business, not_in_scenario: the file names no such business
+  ///
+  /// In en, this message translates to:
+  /// **'The scenario names no business with this name, country and currency.'**
+  String get refusalLookNotInScenario;
+
+  /// refusal of showing a business, other_server: the business is connected with another server
+  ///
+  /// In en, this message translates to:
+  /// **'This business is connected with a business on another server, which visitors cannot be shown.'**
+  String get refusalLookOtherServer;
+
+  /// refusal of showing a business, real_person: addresses outside the domains for examples, with the tables that hold them
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} entry holds an e-mail address} other{{count} entries hold e-mail addresses}} that may belong to a real person. Every address has to end in .example, .test or .invalid, or in example.com, example.net or example.org. Found in: {places}'**
+  String refusalLookRealPerson(int count, String places);
+
+  /// refusal of showing a business, runs_the_server: a person of the business runs the server
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody who runs this server is the owner or a member of this business. Visitors never look through their eyes.'**
+  String get refusalLookRunsTheServer;
+
   /// #4170 a sale refused for what the main store holds
   ///
   /// In en, this message translates to:
@@ -93842,6 +93962,12 @@ abstract class AppLocalizations {
   /// **'other server, server address, connect, invitation, message'**
   String get searchWordsSettingInstanceLinks;
 
+  /// Everyday words that lead to the settings of the examples for visitors
+  ///
+  /// In en, this message translates to:
+  /// **'examples, visitors, look around, demo, search engines'**
+  String get searchWordsSettingInstanceLook;
+
   /// Everyday words that lead to the setting instance.move_rest_minutes
   ///
   /// In en, this message translates to:
@@ -100525,6 +100651,36 @@ abstract class AppLocalizations {
   /// **'Businesses here can connect only with businesses on these servers. The server\'s operator changes the list.'**
   String get settingHintInstanceLinkedServers;
 
+  /// Setting of the installation instance.look_calls_at_once: what it decides
+  ///
+  /// In en, this message translates to:
+  /// **'A low number keeps the server quick for the businesses on it. Visitors wait a little longer then.'**
+  String get settingHintInstanceLookCallsAtOnce;
+
+  /// Setting of the installation instance.look_in_search_engines: what it decides
+  ///
+  /// In en, this message translates to:
+  /// **'When off, search engines are asked to leave the pages of the examples out.'**
+  String get settingHintInstanceLookInSearchEngines;
+
+  /// Setting of the installation instance.look_visit_minutes: what it decides
+  ///
+  /// In en, this message translates to:
+  /// **'After that the visitor has to begin a new visit.'**
+  String get settingHintInstanceLookVisitMinutes;
+
+  /// Setting of the installation instance.look_visits_per_day: what it decides
+  ///
+  /// In en, this message translates to:
+  /// **'All visitors together. With 0 nobody gets in, and everything stays as it is set up.'**
+  String get settingHintInstanceLookVisitsPerDay;
+
+  /// Setting of the installation instance.look_visits_per_visitor: what it decides
+  ///
+  /// In en, this message translates to:
+  /// **'How often one internet address may begin a visit in a day. Everybody in one office may share one address.'**
+  String get settingHintInstanceLookVisitsPerVisitor;
+
   /// Setting of the installation instance.max_businesses: what it decides and where it is changed
   ///
   /// In en, this message translates to:
@@ -101892,6 +102048,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other servers this server works with'**
   String get settingLabelInstanceLinkedServers;
+
+  /// Setting of the installation instance.look_calls_at_once: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Calls of visitors answered at the same time'**
+  String get settingLabelInstanceLookCallsAtOnce;
+
+  /// Setting of the installation instance.look_in_search_engines: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Search engines may list the examples'**
+  String get settingLabelInstanceLookInSearchEngines;
+
+  /// Setting of the installation instance.look_visit_minutes: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes a visit of the examples lasts'**
+  String get settingLabelInstanceLookVisitMinutes;
+
+  /// Setting of the installation instance.look_visits_per_day: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Visits of the examples per day'**
+  String get settingLabelInstanceLookVisitsPerDay;
+
+  /// Setting of the installation instance.look_visits_per_visitor: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Visits of the examples per visitor and day'**
+  String get settingLabelInstanceLookVisitsPerVisitor;
 
   /// Setting of the installation instance.max_businesses: its name
   ///
@@ -107472,6 +107658,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show a week'**
   String get shortcutViewWeek;
+
+  /// asked before a business is shown to everybody
+  ///
+  /// In en, this message translates to:
+  /// **'Anybody can then read everything in {business}, without an account: its people, bookings, invoices and accounts. Show only made-up data.'**
+  String shownBusinessAsk(String business);
+
+  /// heading of how many visitors came
+  ///
+  /// In en, this message translates to:
+  /// **'Visitors'**
+  String get shownBusinessCame;
+
+  /// how many visitors came on a day and how often they began a visit
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {visitors, plural, one{{visitors} visitor} other{{visitors} visitors}}, {visits, plural, one{{visits} visit} other{{visits} visits}}'**
+  String shownBusinessCameDay(String date, int visitors, int visits);
+
+  /// nobody has looked around in the examples yet
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has looked around yet.'**
+  String get shownBusinessCameNobody;
+
+  /// why a shown business is not open yet, when none of its own partners is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Still closed: a business it deals with is still closed, or somebody visitors look through runs this server.'**
+  String get shownBusinessClosed;
+
+  /// heading of the test businesses at rest that could be shown
+  ///
+  /// In en, this message translates to:
+  /// **'Could be shown'**
+  String get shownBusinessCouldBe;
+
+  /// no test business is at rest
+  ///
+  /// In en, this message translates to:
+  /// **'No other test business is at rest. Put a test business to rest first, then show it here.'**
+  String get shownBusinessCouldBeNone;
+
+  /// the first and the last day of a scenario and how many of its businesses are shown
+  ///
+  /// In en, this message translates to:
+  /// **'{first} to {last} · {shown} of {all} shown'**
+  String shownBusinessDays(String first, String last, int shown, int all);
+
+  /// whose sight visitors borrow: an owner and a member
+  ///
+  /// In en, this message translates to:
+  /// **'Visitors see what {owner} sees as the owner, or {member} as a member.'**
+  String shownBusinessEyesBoth(String owner, String member);
+
+  /// whose sight visitors borrow: only an owner, there is no member with an account
+  ///
+  /// In en, this message translates to:
+  /// **'Visitors see what {owner} sees as the owner.'**
+  String shownBusinessEyesOwner(String owner);
+
+  /// the kind of file the picker offers
+  ///
+  /// In en, this message translates to:
+  /// **'Scenario'**
+  String get shownBusinessFileType;
+
+  /// said after a business was taken away from the visitors
+  ///
+  /// In en, this message translates to:
+  /// **'Visitors no longer see {business}. It stays at rest.'**
+  String shownBusinessHidden(String business);
+
+  /// the button that takes a business away from the visitors
+  ///
+  /// In en, this message translates to:
+  /// **'Take away'**
+  String get shownBusinessHide;
+
+  /// the button that loads the file of a scenario
+  ///
+  /// In en, this message translates to:
+  /// **'Load a scenario'**
+  String get shownBusinessLoad;
+
+  /// said after the file of a scenario was kept
+  ///
+  /// In en, this message translates to:
+  /// **'The scenario is loaded.'**
+  String get shownBusinessLoaded;
+
+  /// no file of a scenario was loaded yet
+  ///
+  /// In en, this message translates to:
+  /// **'There is no scenario yet. A scenario is a file that names the made-up businesses and says what they do.'**
+  String get shownBusinessNoScenario;
+
+  /// a business at rest that no scenario names
+  ///
+  /// In en, this message translates to:
+  /// **'No scenario names it.'**
+  String get shownBusinessNotNamed;
+
+  /// a shown business is open for visitors since a day
+  ///
+  /// In en, this message translates to:
+  /// **'Open to visitors since {date}'**
+  String shownBusinessOpen(String date);
+
+  /// the button that asks for the second factor and then shows the examples
+  ///
+  /// In en, this message translates to:
+  /// **'Show the examples'**
+  String get shownBusinessOpenList;
+
+  /// the button that shows a business to visitors
+  ///
+  /// In en, this message translates to:
+  /// **'Show to visitors'**
+  String get shownBusinessShow;
+
+  /// said after a business was marked as an example for visitors
+  ///
+  /// In en, this message translates to:
+  /// **'{business} is now an example for visitors.'**
+  String shownBusinessShownNow(String business);
+
+  /// what the examples for visitors are
+  ///
+  /// In en, this message translates to:
+  /// **'Made-up businesses that anybody may look at on the public page, without an account. Visitors can change nothing.'**
+  String get shownBusinessText;
+
+  /// heading of the examples for visitors on the page of the operator
+  ///
+  /// In en, this message translates to:
+  /// **'Examples for visitors'**
+  String get shownBusinessTitle;
+
+  /// why a shown business is not open yet: others it deals with are not shown
+  ///
+  /// In en, this message translates to:
+  /// **'Still closed: it deals with businesses that are not shown. Show these too: {names}'**
+  String shownBusinessWaits(String names);
+
+  /// asked when more than one scenario names the business
+  ///
+  /// In en, this message translates to:
+  /// **'In which scenario?'**
+  String get shownBusinessWhich;
 
   /// #945 sites: siteDelete
   ///
