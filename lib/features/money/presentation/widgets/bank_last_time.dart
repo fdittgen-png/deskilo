@@ -29,7 +29,7 @@ class BankLastTimeOffer extends StatelessWidget {
     if (!last.canRepeat && !last.isRetired) return const SizedBox.shrink();
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final (day, what) = (format.dates(DateShape.date).format(last.day), bankLastTimeName(l10n, last));
+    final (day, what) = (format.dates(DateShape.date).format(last.day), bankLastTimeName(l10n, last, moneyIn: line.isMoneyIn));
     if (last.isRetired) return Text(l10n.bankLastTimeRetired(day, what));
     final amount = format.moneyIn(line.currency).formatMinor(line.amountCents.abs());
     final said = l10n.bankLastTime(day, what);

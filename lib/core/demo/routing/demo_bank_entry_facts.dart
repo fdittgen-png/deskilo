@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What the Demo's bank asks its space before it books a cost: the categories, the rates and the limit of a decision
-// taken alone. Read at each booking, so a changed setting counts at once.
+// What the Demo's bank asks its space before it books a cost or own money: the categories, the rates, the limit of a
+// decision taken alone and the account of own money. Read at each booking, so a changed setting counts at once.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../features/money/providers/book_profile_providers.dart';
 import '../data/bank_statement_repository.dart';
-import '../data/demo_bank_domain.dart' show TillCardDay, TillDeposit;
+import '../data/demo_bank_domain.dart' show BankOwnAccount, TillCardDay, TillDeposit;
+import '../data/demo_own_money_account.dart';
 import '../data/purchase_repository.dart';
 import '../data/purchases/demo_purchase_tax.dart' show demoInputVatOn;
 import '../demo_fixture.dart';
@@ -31,7 +33,17 @@ FakeBankStatementRepository demoBankWithEntries(
         for (final r in await ref.read(vatRatesProvider.future))
           if (r.active) (id: r.id, percent: r.percent, deductiblePct: 100.0),
     ])
-    ..requireCostAlone = ((cents) => purchases.requireCostAlone(open(), cents));
+    ..requireCostAlone = ((cents) => purchases.requireCostAlone(open(), cents))
+    ..ownMoneyAccount = ({required isMoneyIn, required day}) async =>
+        ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.accountingBook)
+        ? demoOwnMoneyAccount(
+            ref.read(bookProfileRepositoryProvider),
+            workspaceId: open(),
+            siteId: (await ref.read(sitesProvider.future)).where((s) => s.isDefault).firstOrNull?.id,
+            isMoneyIn: isMoneyIn,
+            day: day,
+          )
+        : const BankOwnAccount(asked: false);
 }
 
 /// The bank of the open space among [banks], offering what its tills among [tills] sent to it.

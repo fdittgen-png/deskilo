@@ -302,6 +302,16 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
   });
 
   @override
+  Future<BankLineStatus?> bookOwnMoney(String lineId, {required String note, required String requestId}) => _status(
+    'book_bank_line_v1',
+    {'p_line_id': lineId, 'p_note': note, 'p_request_id': requestId, 'p_own_money': true},
+  );
+
+  @override
+  Future<BankOwnAccount> fetchOwnMoneyAccount(String lineId) async =>
+      BankOwnAccount.fromJson(await _client.rpc<Object?>('own_money_account_v1', params: {'p_line_id': lineId}));
+
+  @override
   Future<BankLineStatus?> unbookLine(
     String lineId, {
     required String reason,
