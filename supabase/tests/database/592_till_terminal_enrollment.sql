@@ -5,9 +5,10 @@
 -- request or a second board is refused, a wrong board or proof spends an attempt until the code is used up, and an
 -- expired or withdrawn code connects nothing. The owner approves with the board's fingerprint only; a new approval of
 -- the same board revokes the earlier one; a revoked board is told so. No client role reads a code, a secret or a hash,
--- and the board's functions are the service role's alone. Rolled back.
+-- and the board's functions are the service role's alone. A board says which firmware it runs each time it asks where it
+-- stands (#5257): the list shows that one; a board that names none, or proves nothing, changes nothing. Rolled back.
 begin;
-select plan(33);
+select plan(38);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -119,6 +120,19 @@ select ok(pg_temp.run_as(pg_temp.u(1), format('select public.till_terminals_v1(%
   'the owner''s list carries no hash');
 select is(pg_temp.run_as(pg_temp.u(2), format('select public.till_terminals_v1(%L)::text', pg_temp.u(101))), 'ERR DKN01',
   'a cashier, who may not open the settings, reads no list');
+
+-- #5257: the firmware the board runs now, not the one it was connected with
+create or replace function pg_temp.shown_firmware() returns text language sql as $f$
+  select pg_temp.run_as(pg_temp.u(1), format('select public.till_terminals_v1(%L) -> 0 ->> %L', pg_temp.u(101), 'firmware'))
+$f$;
+select is(pg_temp.shown_firmware(), '1.0.3', 'the owner reads the firmware the board was connected with');
+select is(public.till_terminal_status_v1(pg_temp.u(501), pg_temp.secret(1), '1.6.0') ->> 'status', 'paired', 'the board names a newer one');
+select is(pg_temp.shown_firmware(), '1.6.0', 'and the owner reads that');
+select is(public.till_terminal_status_v1(pg_temp.u(501), pg_temp.secret(1)) ->> 'status'
+          || ' ' || (public.till_terminal_status_v1(pg_temp.u(501), pg_temp.secret(2), '9.9.9') ->> 'reason')
+          || ' ' || (public.till_terminal_status_v1(pg_temp.u(501), pg_temp.secret(1), 'two words') ->> 'reason'),
+  'paired pair_proof_invalid pair_proof_invalid', 'a board that names none is answered; another secret and a name that is none are refused');
+select is(pg_temp.shown_firmware(), '1.6.0', 'and none of them changes it');
 
 -- a code withdrawn, expired or used up connects nothing; a new approval of the same board revokes the earlier one
 select set_config('t.c2', pg_temp.code_for(1, 501, 5), false);

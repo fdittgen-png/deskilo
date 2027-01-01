@@ -53,7 +53,7 @@ class _Run extends ChangeNotifier {
             step = s;
             notifyListeners();
           },
-          confirmModel: (_, _) async => null,
+          ask: noBoardQuestions,
         ),
       );
     } on Object catch (e, st) {

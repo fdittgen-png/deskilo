@@ -16,9 +16,11 @@ import 'package:deskilo/core/devices/connected_boards_provider.dart';
 import 'package:deskilo/core/devices/data/usb_link_hello.dart';
 import 'package:deskilo/core/devices/device_board.dart';
 import 'package:deskilo/core/devices/device_code.dart';
+import 'package:deskilo/core/devices/esp_rom/board_backup.dart';
 import 'package:deskilo/core/devices/esp_rom/board_install.dart';
 import 'package:deskilo/core/devices/esp_rom/board_install_journal.dart';
 import 'package:deskilo/core/devices/esp_rom/esp_rom_loader.dart';
+import 'package:deskilo/core/devices/esp_rom/firmware_package.dart';
 import 'package:deskilo/core/devices/pairing_waits.dart';
 import 'package:deskilo/core/devices/usb_link_host.dart';
 import 'package:deskilo/core/devices/usb_recovery_waits.dart';
@@ -34,6 +36,7 @@ import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/board_flash_doubles.dart';
 import '../../helpers/fake_file_drop.dart';
 import '../../helpers/plan_places.dart';
 import '../../helpers/pump_app.dart';
@@ -52,6 +55,7 @@ Map<String, Uint8List> _package() => {
       'profile': 'ideaspark_st7789_v1',
       'chip': 'esp32',
       'version': '1.5.0',
+      ...flashFields,
       'images': [
         {'offset': 0x20000, 'file': 'deskilo_till.bin', 'size': _image.length, 'sha256': sha256.convert(_image).toString()},
       ],
@@ -106,6 +110,25 @@ const _paired = TillBoard(
   status: TillBoardStatus.paired,
 );
 
+/// The same board with a payment it has not settled.
+final _owing = TillBoard(
+  id: 'b1',
+  tillId: 't1',
+  tillName: 'Front counter',
+  deviceId: _id.toUpperCase(),
+  profile: BoardProfile.crowpanelP4,
+  fingerprint: 'AB12-CD34',
+  firmware: '1.5.0',
+  status: TillBoardStatus.paired,
+  pending: TillBoardPending(
+    requestId: 'c3fa6c72-0000-4000-8000-00000000000a',
+    receiptId: 'd4fa6c72-0000-4000-8000-00000000000a',
+    amountMinor: '450',
+    currency: 'EUR',
+    since: DateTime(2026, 12, 18),
+  ),
+);
+
 const _sizes = [Size(390, 2400), Size(1440, 1600)];
 
 Future<void> _tap(WidgetTester tester, String key) async {
@@ -122,14 +145,16 @@ void main() {
       Future<FakeInstaller> pump(
         WidgetTester tester, {
         BoardAction action = BoardAction.install,
+        BoardInstallRecord? kept,
         FakeInstaller? installer,
         UsbLinkBoardHello? hello,
         ReadyWaits? waits,
+        List<TillBoard> boards = const [_paired],
       }) async {
         final fake = installer ?? FakeInstaller();
         await pumpApp(
           tester,
-          Scaffold(body: BoardInstallTask(path: _path, action: action)),
+          Scaffold(body: BoardInstallTask(path: _path, action: action, kept: kept)),
           size: size,
           overrides: [
             boardInstallTargetProvider.overrideWithValue(_target),
@@ -139,6 +164,8 @@ void main() {
             ),
             usbLinkHostProvider.overrideWithValue(_Host(hello)),
             readyWaitsStoreProvider.overrideWithValue(InMemoryReadyWaitsStore(waits)),
+            deviceScopeProvider.overrideWithValue((workspaceId: 'ws-1', owner: true)),
+            tillBoardPortProvider.overrideWithValue(_Boards(boards)),
           ],
         );
         await tester.pumpAndSettle();
@@ -300,13 +327,113 @@ void main() {
         (const BoardWriteRefused(BoardWriteProblem.notNewer, '1.5.0'), _en.boardSetupNotNewer('1.5.0')),
         (const BoardWriteRefused(BoardWriteProblem.versionUnknown), _en.boardSetupVersionUnknown),
         (const BoardInstallOverlap(0x326000), _en.boardSetupKeptOverlap),
+        (const BoardWriteRefused(BoardWriteProblem.flashSize), _en.boardSetupFlashSize),
+        (const BoardWriteRefused(BoardWriteProblem.flashMode), _en.boardSetupFlashMode),
+        (const FirmwarePackageRefused(FirmwarePackageProblem.badHeader), _en.boardInstallRefusedBadHeader),
+        (const FirmwarePackageRefused(FirmwarePackageProblem.badPartitionTable), _en.boardInstallRefusedBadTable),
       ]) {
         testWidgets('an update refused ($error) says why', (tester) async {
           await pump(tester, action: BoardAction.update, installer: FakeInstaller(error: error));
           await start(tester, network: false);
           expect(_text(tester, 'board-install-failure'), said);
+          expect(find.byKey(const ValueKey('board-install-instead')), findsNothing);
         });
       }
+
+      testWidgets('#5257 an update of a board laid out otherwise says so and offers Install', (tester) async {
+        await pump(
+          tester,
+          action: BoardAction.update,
+          installer: FakeInstaller(error: const BoardWriteRefused(BoardWriteProblem.layoutChanged)),
+        );
+        await start(tester, network: false);
+        expect(_text(tester, 'board-install-failure'), _en.boardSetupLayoutChanged);
+        expect(find.byKey(const ValueKey('board-install-instead')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      group('#5257 an install that would remove what the board holds', () {
+        const held = (identity: true, payment: false, sales: false, unknown: false, boardId: _id);
+
+        testWidgets('askBoardErase asks first: a no leaves the board as it is, a yes installs', (tester) async {
+          await pump(tester, installer: FakeInstaller(held: held));
+          await start(tester, asked: true);
+          expect(find.text(_en.boardSetupEraseIdentity), findsOneWidget);
+          await answer(tester, 'board-erase-cancel');
+          expect(_text(tester, 'board-install-failure'), _en.boardSetupEraseNotConfirmed);
+
+          await tester.ensureVisible(find.byKey(const ValueKey('board-install-start')));
+          await tester.tap(find.byKey(const ValueKey('board-install-start')));
+          for (var i = 0; i < 4; i++) {
+            await tester.pump(const Duration(milliseconds: 300));
+          }
+          await answer(tester, 'board-erase-confirm');
+          expect(_text(tester, 'board-install-step'), _en.boardInstallStepDone);
+          expect(tester.takeException(), isNull);
+        });
+
+        testWidgets('says when it cannot read what the board holds', (tester) async {
+          await pump(
+            tester,
+            installer: FakeInstaller(held: (identity: false, payment: false, sales: false, unknown: true, boardId: null)),
+          );
+          await start(tester, asked: true);
+          expect(find.text(_en.boardSetupEraseUnknown), findsOneWidget);
+          expect(tester.takeException(), isNull);
+          await answer(tester, 'board-erase-cancel');
+        });
+
+        testWidgets('is refused while the business shows a payment of this board not settled', (tester) async {
+          await pump(tester, installer: FakeInstaller(held: held), boards: [_owing]);
+          await start(tester);
+          expect(find.byKey(const ValueKey('board-erase-question')), findsNothing);
+          expect(_text(tester, 'board-install-failure'), _en.boardSetupSalesKept);
+        });
+      });
+
+      group('#5257 Restore', () {
+        final kept = BoardInstallRecord(
+          port: _path,
+          action: BoardAction.update,
+          profile: 'ideaspark_st7789_v1',
+          version: '1.6.0',
+          mac: fakeChip.mac,
+          backup: 'held.bin',
+          backupAt: DateTime(2026, 12, 18, 9),
+        );
+
+        testWidgets('asks for no package, says what it puts back, and ends', (tester) async {
+          final installer = await pump(tester, action: BoardAction.restore, kept: kept);
+          expect(find.textContaining('1.6.0'), findsOneWidget);
+          expect(find.byKey(const ValueKey('board-install-pick')), findsNothing);
+          expect(find.text(_en.suppliersRestore), findsWidgets);
+          await _tap(tester, 'board-install-start');
+          expect(installer.restored, [(_path, kept)]);
+          expect(installer.calls, isEmpty);
+          expect(_text(tester, 'board-install-step'), _en.boardSetupStepDoneRestored);
+          expect(find.byKey(const ValueKey('board-install-proof-note')), findsNothing);
+          expect(tester.takeException(), isNull);
+        });
+
+        for (final (error, said) in [
+          (const BoardWriteRefused(BoardWriteProblem.laterSales), _en.boardSetupLaterSales),
+          (const BoardWriteRefused(BoardWriteProblem.otherBoard), _en.boardSetupBackupOtherBoard),
+          (const BoardBackupUnreadable(), _en.boardSetupBackupGone),
+        ]) {
+          testWidgets('refused ($error) says why', (tester) async {
+            await pump(tester, action: BoardAction.restore, kept: kept, installer: FakeInstaller(error: error));
+            await _tap(tester, 'board-install-start');
+            expect(_text(tester, 'board-install-failure'), said);
+            expect(tester.takeException(), isNull);
+          });
+        }
+
+        testWidgets('an update of a board on Wi-Fi says that the way back is kept', (tester) async {
+          await pump(tester, action: BoardAction.update);
+          await start(tester, network: false);
+          expect(_text(tester, 'board-install-proof-note'), _en.boardSetupProofNote);
+        });
+      });
 
       testWidgets('a repair writes the same package again, and a package of another version is said', (tester) async {
         final installer = await pump(

@@ -19,6 +19,7 @@ import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/board_flash_doubles.dart';
 import '../../helpers/fake_file_drop.dart';
 import '../../helpers/pump_app.dart';
 import 'board_setup_fakes.dart';
@@ -36,6 +37,7 @@ Map<String, Uint8List> _package() => {
       'profile': 'ideaspark_st7789_v1',
       'chip': 'esp32',
       'version': '1.5.0',
+      ...flashFields,
       'images': [
         {'offset': 0x20000, 'file': 'deskilo_till.bin', 'size': _image.length, 'sha256': sha256.convert(_image).toString()},
       ],

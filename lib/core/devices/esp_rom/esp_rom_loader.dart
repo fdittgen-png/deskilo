@@ -8,6 +8,8 @@
 // #5127 -- it also reads the board's flash back whole (the backup taken before a write), reads any register (the chip's
 // revision and its MAC address, esp_chip_info.dart), and writes and checks one image at a time, so an install can
 // resume after its last image read back.
+// #5257 -- it asks the flash chip itself for its size, through the chip's own SPI registers: a package built for another
+// size is refused before a byte is written.
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -43,7 +45,7 @@ typedef EspImage = ({int offset, Uint8List bytes});
 /// The loader's commands (esptool's numbers).
 @visibleForTesting
 abstract final class EspOp {
-  static const flashBegin = 0x02, flashData = 0x03, flashEnd = 0x04, sync = 0x08, readReg = 0x0a;
+  static const flashBegin = 0x02, flashData = 0x03, flashEnd = 0x04, sync = 0x08, writeReg = 0x09, readReg = 0x0a;
   static const spiSetParams = 0x0b, spiAttach = 0x0d, changeBaudRate = 0x0f, spiFlashMd5 = 0x13, securityInfo = 0x14;
 
   /// #5127 -- the ROM's own flash read: at most [_espReadBlock] bytes an answer.
@@ -88,6 +90,18 @@ class EspVerifyFailed implements TypedRefusal {
 const int _esp32Magic = 0x00f01d83;
 const int _chipDetectReg = 0x40001000;
 const int _esp32p4ChipId = 18;
+
+/// #5257 -- where each chip's SPI controller of the flash is, and its registers from there (esptool's numbers).
+typedef _SpiRegs = ({int base, int usr, int usr2, int misoLength, int w0});
+
+const Map<EspChip, _SpiRegs> _spi = {
+  EspChip.esp32: (base: 0x3ff42000, usr: 0x1c, usr2: 0x24, misoLength: 0x2c, w0: 0x80),
+  EspChip.esp32p4: (base: 0x5008d000, usr: 0x18, usr2: 0x20, misoLength: 0x28, w0: 0x58),
+};
+
+/// The flash's own command that reads its id, and the bits of it that are asked: maker, type, size.
+const int _flashIdCommand = 0x9f, _flashIdBits = 24;
+const int _spiCommand = 1 << 31, _spiAnswer = 1 << 28, _spiRun = 1 << 18, _spiCommandLength = 7 << 28;
 
 /// How long a command's answer is waited for, and the steps of the reset into download mode (esptool's timings).
 const _answerTime = Duration(seconds: 3);
@@ -276,6 +290,30 @@ class EspRomLoader {
     return out;
   }
 
+  /// #5257 -- writes [value] to the 32-bit register at [address].
+  Future<void> writeReg(int address, int value) => command(EspOp.writeReg, _words([address, value, 0xffffffff, 0]));
+
+  /// #5257 -- the size of the board's flash in bytes, as the flash chip says it; null when it names none this app knows
+  /// (or the chip's registers are not known).
+  Future<int?> flashSize() async {
+    final regs = _spi[_chip];
+    if (regs == null) return null;
+    final usr = await readReg(regs.base + regs.usr), usr2 = await readReg(regs.base + regs.usr2);
+    await writeReg(regs.base + regs.misoLength, _flashIdBits - 1);
+    await writeReg(regs.base + regs.usr, _spiCommand | _spiAnswer);
+    await writeReg(regs.base + regs.usr2, _spiCommandLength | _flashIdCommand);
+    await writeReg(regs.base + regs.w0, 0);
+    await writeReg(regs.base, _spiRun);
+    for (var i = 0; await readReg(regs.base) & _spiRun != 0; i++) {
+      if (i >= _spiTries) return null;
+    }
+    final id = await readReg(regs.base + regs.w0);
+    // the controller is left as it was: the ROM writes the flash through it
+    await writeReg(regs.base + regs.usr, usr);
+    await writeReg(regs.base + regs.usr2, usr2);
+    return espFlashBytes(id);
+  }
+
   /// The MD5 (lower-case hex) the board computes of [size] bytes of its flash from [offset].
   Future<String> flashMd5(int offset, int size) async {
     final answer = await command(EspOp.spiFlashMd5, _words([offset, size, 0, 0]), timeout: Duration(seconds: 5 + size ~/ (256 * 1024)));
@@ -290,6 +328,20 @@ class EspRomLoader {
     await serial.setSignals(dtr: false, rts: false);
   }
 }
+
+/// How often the flash's answer is looked for.
+const _spiTries = 10;
+
+/// #5257 -- the flash size in bytes an id names in its third byte; null for one not known.
+@visibleForTesting
+int? espFlashBytes(int id) => switch (id >> 16 & 0xff) {
+  // most makers write the size as a power of two
+  final n && >= 0x14 && <= 0x1c => 1 << n,
+  // the larger parts, and Adesto's
+  final n && >= 0x20 && <= 0x22 => 1 << (n - 6),
+  final n && >= 0x34 && <= 0x3a => 1 << (n - 0x20),
+  _ => null,
+};
 
 /// The checksum the loader asks of a block: 0xEF folded with every byte by XOR.
 @visibleForTesting

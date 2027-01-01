@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4466 -- install.json read into a [FirmwarePackage]: format 1 only, a known chip, and every image a plain file name at a
-// 4 KiB sector. Anything else is unreadable, never half read.
+// 4 KiB sector. Anything else is unreadable, never half read. #5257: a package that does not say the flash it was built
+// for (an older one) is unreadable too.
 import 'dart:convert';
 
 import '../esp_rom/esp_rom_loader.dart';
@@ -20,6 +21,9 @@ FirmwarePackage readFirmwarePackage(String json) {
     'profile': final String profile,
     'chip': final String chipName,
     'version': final String version,
+    'flash_size': final String flashSize,
+    'flash_mode': final String flashMode,
+    'idf_version': final String idfVersion,
     'images': final List<Object?> rows,
   }) {
     final chip = switch (chipName) {
@@ -27,13 +31,28 @@ FirmwarePackage readFirmwarePackage(String json) {
       'esp32p4' => EspChip.esp32p4,
       _ => null,
     };
+    final size = _flashBytes(flashSize);
     final images = [for (final row in rows) ?_image(row)];
-    if (chip != null && images.isNotEmpty && images.length == rows.length) {
-      return FirmwarePackage(profile: profile, chip: chip, version: version, images: images);
+    if (chip != null && size != null && images.isNotEmpty && images.length == rows.length) {
+      return FirmwarePackage(
+        profile: profile,
+        chip: chip,
+        version: version,
+        flashSize: size,
+        flashMode: flashMode,
+        idfVersion: idfVersion,
+        images: images,
+      );
     }
   }
   throw const FirmwarePackageRefused(FirmwarePackageProblem.unreadable);
 }
+
+/// #5257 -- a flash size as esptool writes it (4MB, 16MB) in bytes; null for anything else.
+int? _flashBytes(String text) => switch (RegExp(r'^(\d{1,3})MB$').firstMatch(text)?.group(1)) {
+  final mebibytes? => int.parse(mebibytes) * 1024 * 1024,
+  null => null,
+};
 
 FirmwarePackageImage? _image(Object? row) {
   if (row

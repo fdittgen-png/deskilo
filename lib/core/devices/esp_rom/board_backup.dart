@@ -4,7 +4,7 @@
 // the board held can be written back by hand if the write goes wrong. A backup that cannot be kept stops the write
 // before it begins. It holds the board's settings and identity (its sign-in, its Wi-Fi passwords), so it is kept
 // encrypted (AES-256-GCM, with a key kept in this computer's secure storage), in a file only this user can read, and
-// deleted once the board is ready, when its install is given up, or after the retention this device keeps
+// deleted once the board has shown that it works, when the board is forgotten, or after the retention this device keeps
 // (board_ready_waits.dart). A backup whose key is missing or another is unreadable: refused, never read as it lies.
 // Neither its bytes nor its place on disk are traced.
 import 'dart:convert';

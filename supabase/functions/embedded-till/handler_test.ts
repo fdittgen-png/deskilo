@@ -129,6 +129,9 @@ Deno.test("a status reaches the status function, the database's refusal comes ba
   const res = await handle(post({ action: "enrollment.status", device_id: DEVICE, secret: HASH }), d.deps);
   assertEquals([res.status, await res.json()], [200, { ok: false, reason: "device_revoked" }]);
   assertEquals(d.calls[0], { fn: "till_terminal_status_v1", args: { p_device_id: DEVICE, p_secret: HASH } });
+  // #5257: a board that names the firmware it runs has it passed on
+  await handle(post({ action: "enrollment.status", device_id: DEVICE, secret: HASH, firmware: "1.6.0" }), d.deps);
+  assertEquals(d.calls[1].args, { p_device_id: DEVICE, p_secret: HASH, p_firmware: "1.6.0" });
 });
 
 Deno.test("a price tag reads its one item through the tag function, with its own proof only (#4472)", async () => {
@@ -176,6 +179,8 @@ Deno.test("what is not a board's request is refused before the database", async 
     [post({ ...claim, firmware: "with space" }), 400, "pair_proof_invalid"],
     [post({ ...claim, claim_request_id: 7 }), 400, "pair_proof_invalid"],
     [post({ action: "enrollment.status", device_id: DEVICE, secret: "short" }), 400, "pair_proof_invalid"],
+    [post({ action: "enrollment.status", device_id: DEVICE, secret: HASH, firmware: "two words" }), 400, "pair_proof_invalid"],
+    [post({ action: "enrollment.status", device_id: DEVICE, secret: HASH, firmware: null }), 400, "pair_proof_invalid"],
     [post({ action: "tag.read", device_id: "not-a-uuid", secret: HASH }), 400, "pair_proof_invalid"],
     [post({ action: "seat.read", device_id: DEVICE, secret: "short" }), 400, "pair_proof_invalid"],
     [post({ action: "kiosk.read", device_id: "not-a-uuid", secret: HASH }), 400, "pair_proof_invalid"],

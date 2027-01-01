@@ -52,12 +52,10 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  IDF_TAG: v5.3.1
-  IDF_COMMIT: c8fc5f643b7a7b0d3b182d3df610844e3dc9bd74
-  # #4675 -- the ESP32-P4 board (MIPI-DSI panel, Wi-Fi through its ESP32-C6) builds on its own pinned ESP-IDF: Elecrow's
-  # board support needs v5.4.2 or later, and the three ESP32 boards stay on v5.3.1
-  IDF_P4_TAG: v5.5.6
-  IDF_P4_COMMIT: 880a203ae603d08a94d06aa01e0d6761958e5e9e
+  # #5257 -- one ESP-IDF for every board: the version the ESP32-P4 board needs (#4675: its MIPI-DSI panel and its Wi-Fi
+  # through an ESP32-C6, from Elecrow's board support)
+  IDF_TAG: v5.5.6
+  IDF_COMMIT: 880a203ae603d08a94d06aa01e0d6761958e5e9e
 
 jobs:
   firmware:
@@ -201,8 +199,8 @@ jobs:
             firmware/till/install/
             firmware/till/third_party/
 
-  # #4675 -- the Elecrow CrowPanel Advance 10.1 in (ESP32-P4): its image on the P4's own pinned ESP-IDF. Its components are
-  # locked in dependencies.lock.esp32p4, solved on that ESP-IDF; a run without the file writes it and keeps it with the
+  # #4675 -- the Elecrow CrowPanel Advance 10.1 in (ESP32-P4): its image on the same pinned ESP-IDF. Its components are
+  # locked in dependencies.lock.esp32p4; a run without the file writes it and keeps it with the
   # image, to be committed.
   crowpanel-p4:
     name: till · firmware · CrowPanel P4
@@ -229,11 +227,11 @@ jobs:
         with:
           sha: ${{ steps.source.outputs.sha }}
           leg: till-p4
-      - name: Install the P4's pinned ESP-IDF
+      - name: Install the pinned ESP-IDF
         run: |
           set -euo pipefail
-          git clone --depth 1 --branch "$IDF_P4_TAG" --recursive --shallow-submodules https://github.com/espressif/esp-idf.git "$RUNNER_TEMP/esp-idf"
-          test "$(git -C "$RUNNER_TEMP/esp-idf" rev-parse HEAD)" = "$IDF_P4_COMMIT"
+          git clone --depth 1 --branch "$IDF_TAG" --recursive --shallow-submodules https://github.com/espressif/esp-idf.git "$RUNNER_TEMP/esp-idf"
+          test "$(git -C "$RUNNER_TEMP/esp-idf" rev-parse HEAD)" = "$IDF_COMMIT"
           IDF_TOOLS_PATH="$RUNNER_TEMP/idf-tools" "$RUNNER_TEMP/esp-idf/install.sh" esp32p4
       - name: Build the CrowPanel P4 image
         run: |

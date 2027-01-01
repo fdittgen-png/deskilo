@@ -5,6 +5,9 @@
 // restarted only once everything compared; the chip's revision and MAC address are read; when models share a chip the
 // person names this board's before any write; an update or a repair keeps the identity, the settings and the unsettled
 // sales; an install interrupted at any step resumes from its last verified one (made-up values only).
+// #5257 -- the app's own places are those of the files the firmware is built with; a package for another flash or
+// another layout is refused before a byte is written; an install that lays a board out anew never loses a payment or
+// sales not settled, and loses an identity only once the person said so.
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -12,15 +15,18 @@ import 'package:crypto/crypto.dart' show sha256;
 import 'package:deskilo/core/devices/board_flash.dart';
 import 'package:deskilo/core/devices/data/firmware_package_json.dart';
 import 'package:deskilo/core/devices/device_code.dart';
+import 'package:deskilo/core/devices/esp_rom/board_held.dart';
 import 'package:deskilo/core/devices/esp_rom/board_install.dart';
 import 'package:deskilo/core/devices/esp_rom/board_install_journal.dart';
 import 'package:deskilo/core/devices/esp_rom/board_settings.dart';
 import 'package:deskilo/core/devices/esp_rom/esp_chip_info.dart';
 import 'package:deskilo/core/devices/esp_rom/esp_rom_loader.dart';
 import 'package:deskilo/core/devices/esp_rom/firmware_package.dart';
+import 'package:deskilo/core/devices/esp_rom/partition_table.dart';
 import 'package:deskilo/core/devices/usb_serial_refusal.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/board_flash_doubles.dart';
 import '../../helpers/board_install_doubles.dart';
 import 'fake_esp32.dart';
 
@@ -30,24 +36,34 @@ const _port = '/dev/cu.usbserial-0001';
 const _ideaspark = 'ideaspark_st7789_v1';
 const _offsets = {'bootloader.bin': 0x1000, 'partition-table.bin': 0x8000, 'deskilo_till.bin': 0x20000};
 
-/// The package's files, each image made from [seed] so another version holds other bytes.
-Map<String, Uint8List> _files([int seed = 0]) => {
-  'bootloader.bin': _bytes(5000, 1 + seed),
-  'partition-table.bin': _bytes(3072, 2 + seed),
-  'deskilo_till.bin': _bytes(40000, 3 + seed),
+/// The package's files, each program made from [seed] so another version holds other bytes.
+Map<String, Uint8List> _files([int seed = 0, String profile = _ideaspark]) => {
+  'bootloader.bin': programImage(5000, 1 + seed),
+  'partition-table.bin': partitionTableImage(partitionsOf(BoardProfile.values.firstWhere((p) => p.key == profile))),
+  'deskilo_till.bin': programImage(40000, 3 + seed),
+  'extra.bin': _bytes(64, 5),
 };
 
-FirmwarePackage _package({String profile = _ideaspark, String chip = 'esp32', String version = '1.5.0', int tableAt = 0x8000, int seed = 0}) =>
+/// [extraAt] adds an image the board has no use for there; [flash] is what install.json says of the flash.
+FirmwarePackage _package({
+  String profile = _ideaspark,
+  String chip = 'esp32',
+  String version = '1.5.0',
+  int? extraAt,
+  Map<String, String> flash = flashFields,
+  int seed = 0,
+}) =>
     readFirmwarePackage(
       jsonEncode({
         'format': 1,
         'profile': profile,
         'chip': chip,
         'version': version,
+        ...flash,
         'images': [
-          for (final MapEntry(key: f, value: b) in _files(seed).entries)
-            {
-              'offset': f == 'partition-table.bin' ? tableAt : _offsets[f],
+          for (final MapEntry(key: f, value: b) in _files(seed, profile).entries)
+            if ({..._offsets, 'extra.bin': ?extraAt}[f] case final offset?) {
+              'offset': offset,
               'file': f,
               'size': b.length,
               'sha256': sha256.convert(b).toString(),
@@ -75,7 +91,7 @@ BoardInstallJob _job({
 }) => (
   action: action,
   package: package ?? _package(seed: seed),
-  files: _files(seed),
+  files: _files(seed, profile),
   boardProfile: profile,
   settings: settings,
   knownVersion: knownVersion,
@@ -89,12 +105,18 @@ void main() {
   late InMemoryBoardBackups backups;
   late List<(List<BoardProfile>, EspChipInfo)> asked;
   BoardProfile? answer = BoardProfile.ideaspark;
+  late List<BoardHeld> erases;
+  late Map<String, bool> owed;
+  var mayErase = false;
 
   setUp(() {
     journal = InMemoryBoardInstallJournal();
     backups = InMemoryBoardBackups();
     asked = [];
     answer = BoardProfile.ideaspark;
+    erases = [];
+    owed = {};
+    mayErase = false;
   });
 
   Future<BoardInstallRecord> write(FakeEsp32 board, BoardInstallJob job, {List<BoardInstallStep>? steps, List<EspChipInfo>? chips}) =>
@@ -102,10 +124,17 @@ void main() {
         board,
         job,
         site: (port: _port, journal: journal, backups: backups, now: () => DateTime(2026, 12, 18, 9, 30, 5)),
-        confirmModel: (models, chip) async {
-          asked.add((models, chip));
-          return answer;
-        },
+        ask: (
+          model: (models, chip) async {
+            asked.add((models, chip));
+            return answer;
+          },
+          erase: (held) async {
+            erases.add(held);
+            return mayErase;
+          },
+          payment: (id) async => owed[id] == true ? (since: DateTime.utc(2026, 12, 18)) : null,
+        ),
         events: BoardWriteEvents(step: steps?.add, chip: chips?.add),
         backupBytes: _backupBytes,
       );
@@ -117,7 +146,7 @@ void main() {
     final chips = <EspChipInfo>[];
     final record = await write(board, _job(), steps: steps, chips: chips);
 
-    for (final MapEntry(key: f, value: b) in _files().entries) {
+    for (final MapEntry(key: f, value: b) in _files().entries.where((e) => _offsets.containsKey(e.key))) {
       expect(board.flash.sublist(_offsets[f]!, _offsets[f]! + b.length), b, reason: f);
     }
     expect(board.flash.sublist(boardSettingsOffset, boardSettingsOffset + boardSettingsSize), _settings.image().bytes);
@@ -148,7 +177,7 @@ void main() {
     final chips = <EspChipInfo>[];
     await write(
       board,
-      _job(package: _package(profile: 'elecrow_p4_101_v1', chip: 'esp32p4'), profile: 'elecrow_p4_101_v1', settings: null),
+      _job(package: _package(profile: 'elecrow_p4_101_v1', chip: 'esp32p4', flash: p4FlashFields), profile: 'elecrow_p4_101_v1', settings: null),
       chips: chips,
     );
     expect(chips.single, (chip: EspChip.esp32p4, major: 1, minor: 2, mac: 'c0:de:78:90:ab:cd'));
@@ -199,7 +228,7 @@ void main() {
 
   test('settings that would overwrite an image of the package are refused before a write', () async {
     final board = FakeEsp32();
-    await expectLater(write(board, _job(package: _package(tableAt: 0x9000))), throwsA(isA<BoardInstallOverlap>()));
+    await expectLater(write(board, _job(package: _package(extraAt: 0x9000))), throwsA(isA<BoardInstallOverlap>()));
     expect(board.ops, isNot(contains(EspOp.flashBegin)));
   });
 
@@ -228,8 +257,8 @@ void main() {
 
   group('an update and a repair', () {
     FakeEsp32 installed() {
-      final board = FakeEsp32();
       final flash = boardFlashOf(BoardProfile.ideaspark);
+      final board = FakeEsp32()..holds(0x8000, _files()['partition-table.bin']!);
       // the board's settings, identity and unsettled payment, and its journal
       board.flash.fillRange(boardSettingsOffset, boardSettingsOffset + 64, 0x51);
       board.flash.fillRange(flash.attempts.offset, flash.attempts.offset + 64, 0x52);
@@ -300,7 +329,7 @@ void main() {
       final board = installed();
       final journalAt = boardFlashOf(BoardProfile.ideaspark).journal.offset;
       await expectLater(
-        write(board, _job(action: BoardAction.repair, package: _package(tableAt: journalAt))),
+        write(board, _job(action: BoardAction.repair, package: _package(extraAt: journalAt))),
         throwsA(isA<BoardInstallOverlap>()),
       );
       kept(board);
@@ -330,10 +359,10 @@ void main() {
         ..cutAfter = 2;
       await interrupted(board);
       expect(journal.open[_port]!.backup, isNotNull);
-      final reads = board.count(EspOp.readFlashSlow);
       board.plugBackIn();
-      await write(board, _job());
-      expect(board.count(EspOp.readFlashSlow), reads);
+      final steps = <BoardInstallStep>[];
+      await write(board, _job(), steps: steps);
+      expect(steps, isNot(contains(BoardInstallStep.backingUp)));
       expect(board.restarts, 1);
     });
 
@@ -349,7 +378,7 @@ void main() {
       // only the settings and the firmware were written in the second try
       expect(board.count(EspOp.flashBegin) - begun, 2);
       expect(board.restarts, 1);
-      for (final MapEntry(key: f, value: b) in _files().entries) {
+      for (final MapEntry(key: f, value: b) in _files().entries.where((e) => _offsets.containsKey(e.key))) {
         expect(board.flash.sublist(_offsets[f]!, _offsets[f]! + b.length), b, reason: f);
       }
     });
@@ -386,6 +415,171 @@ void main() {
       expect(other.count(EspOp.readFlashSlow), greaterThan(0));
       expect(other.count(EspOp.flashBegin), 4);
       expect(journal.open[_port]!.mac, '24:0a:01:02:03:04');
+    });
+  });
+
+  Matcher refused(BoardWriteProblem problem) =>
+      throwsA(isA<BoardWriteRefused>().having((e) => e.problem, 'problem', problem));
+
+  /// Nothing was written, erased or restarted.
+  void untouched(FakeEsp32 board) {
+    expect(board.ops, isNot(contains(EspOp.flashBegin)));
+    expect(board.restarts, 0);
+  }
+
+  group('#5257 the layout', () {
+    test('the app knows each board\'s own parts as the files its firmware is built with lay them out', () {
+      for (final profile in BoardProfile.values) {
+        final parts = partitionsOf(profile);
+        final flash = boardFlashOf(profile);
+        for (final (name, region) in [('nvs', flash.settings), ('attempts', flash.attempts), ('journal', flash.journal)]) {
+          final part = parts.singleWhere((p) => p.name == name);
+          expect((offset: part.offset, size: part.size), region, reason: '${profile.key} $name');
+        }
+        final table = PartitionTable.read(partitionTableImage(parts))!;
+        expect(table.entries, parts, reason: profile.key);
+        expect(table.fits(flash.size), isTrue, reason: profile.key);
+        final slots = parts.where((p) => p.type == 0).toList();
+        expect(slots, hasLength(2), reason: profile.key);
+        expect(slots.first.size, slots.last.size, reason: 'an update goes into either slot');
+      }
+    });
+
+    /// A board of before the slots grew, holding [attempts] where its layout keeps them.
+    FakeEsp32 older({Uint8List? attempts}) {
+      final board = FakeEsp32()..holds(0x8000, partitionTableImage(oldPartitions));
+      if (attempts != null) board.holds(0x320000, attempts);
+      return board;
+    }
+
+    test('an update and a repair are refused on a board laid out otherwise, before a byte is written', () async {
+      for (final job in [
+        _job(action: BoardAction.update, knownVersion: '1.4.0'),
+        _job(action: BoardAction.repair, knownVersion: '1.5.0'),
+      ]) {
+        final board = older(attempts: boardAttempts(payment: true));
+        await expectLater(write(board, job), refused(BoardWriteProblem.layoutChanged));
+        untouched(board);
+        expect(backups.kept, isEmpty);
+      }
+    });
+
+    test('an install asks before it removes the board\'s identity, and a no leaves the board as it is', () async {
+      final board = older(attempts: boardAttempts(payment: false));
+      await expectLater(write(board, _job()), refused(BoardWriteProblem.eraseNotConfirmed));
+      untouched(board);
+      expect(erases.single, (identity: true, payment: false, sales: false, unknown: false, boardId: attemptsBoardId));
+
+      mayErase = true;
+      await write(board, _job());
+      expect(board.restarts, 1);
+      expect(PartitionTable.read(board.flash.sublist(0x8000, 0x8c00))!.entries, partitionsOf(BoardProfile.ideaspark));
+    });
+
+    test('a payment the board keeps in the older layout is never lost to an install', () async {
+      mayErase = true;
+      final board = older(attempts: boardAttempts(payment: true));
+      await expectLater(write(board, _job()), refused(BoardWriteProblem.salesKept));
+      untouched(board);
+      expect(erases, isEmpty);
+      expect(board.flash.sublist(0x320000, 0x326000), boardAttempts(payment: true));
+    });
+
+    test('a payment the server still shows refuses the install, by the id the board names itself', () async {
+      mayErase = true;
+      owed = {attemptsBoardId: true};
+      final board = older(attempts: boardAttempts(payment: false));
+      await expectLater(write(board, _job()), refused(BoardWriteProblem.salesKept));
+      untouched(board);
+    });
+
+    test('anything in the sales journal refuses the install', () async {
+      mayErase = true;
+      final board = older(attempts: boardAttempts(payment: false))..flash[0x326000 + 0x50000] = 0x01;
+      await expectLater(write(board, _job()), refused(BoardWriteProblem.salesKept));
+      untouched(board);
+    });
+
+    test('a board that cannot be read is asked about as unknown, never taken for empty', () async {
+      // its own part damaged, then its table
+      final part = boardAttempts(payment: true)..[70] ^= 0xff;
+      for (final board in [older(attempts: part), FakeEsp32()..holds(0x8000, Uint8List(64))]) {
+        erases.clear();
+        await expectLater(write(board, _job()), refused(BoardWriteProblem.eraseNotConfirmed));
+        expect(erases.single.unknown, isTrue);
+        untouched(board);
+      }
+    });
+
+    test('a board never written, and one with another maker\'s program, are installed without a question', () async {
+      final other = [for (final p in oldPartitions) if (p.name != 'attempts' && p.name != 'journal') p];
+      for (final board in [FakeEsp32(), FakeEsp32()..holds(0x8000, partitionTableImage(other))]) {
+        await write(board, _job());
+        expect(board.restarts, 1);
+      }
+      expect(erases, isEmpty);
+    });
+
+    test('an install cut off while it wrote the new layout resumes, and still knows what the board held', () async {
+      mayErase = true;
+      final board = older(attempts: boardAttempts(payment: false))
+        ..cutAt = EspOp.flashData
+        ..cutAfter = 5;
+      await expectLater(write(board, _job()), throwsA(isA<UsbSerialRefused>()));
+      // the sector of the table is erased, nothing is written there yet
+      expect(board.flash.sublist(0x8000, 0x8c00), everyElement(0xff));
+      board.plugBackIn();
+      await write(board, _job());
+      expect(erases, hasLength(2));
+      expect(erases.last.boardId, attemptsBoardId);
+      expect(board.restarts, 1);
+    });
+  });
+
+  group('#5257 the flash the package is built for', () {
+    test('a flash of another size than the package\'s is refused, and one that does not say its size', () async {
+      for (final id in [0x1840ef, 0x1740ef, 0xffffff, 0]) {
+        final board = FakeEsp32()..flashId = id;
+        await expectLater(write(board, _job()), refused(BoardWriteProblem.flashSize), reason: id.toRadixString(16));
+        untouched(board);
+      }
+      final board = FakeEsp32();
+      await expectLater(
+        write(board, _job(package: _package(flash: p4FlashFields))),
+        refused(BoardWriteProblem.flashSize),
+      );
+      untouched(board);
+    });
+
+    test('a package that reads the flash in another mode than the model is refused', () async {
+      final board = FakeEsp32();
+      await expectLater(
+        write(board, _job(package: _package(flash: {...flashFields, 'flash_mode': 'qio'}))),
+        refused(BoardWriteProblem.flashMode),
+      );
+      untouched(board);
+    });
+
+    test('a package laid out otherwise than this app knows the model is refused', () async {
+      final board = FakeEsp32();
+      final files = {..._files(), 'partition-table.bin': partitionTableImage(oldPartitions)};
+      final package = FirmwarePackage(
+        profile: _ideaspark,
+        chip: EspChip.esp32,
+        version: '1.5.0',
+        flashSize: 4 * 1024 * 1024,
+        flashMode: 'dio',
+        idfVersion: '5.5.6',
+        images: [
+          for (final MapEntry(key: f, value: at) in _offsets.entries)
+            (offset: at, file: f, size: files[f]!.length, sha256: sha256.convert(files[f]!).toString()),
+        ],
+      );
+      await expectLater(
+        write(board, (action: BoardAction.install, package: package, files: files, boardProfile: _ideaspark, settings: _settings, knownVersion: null)),
+        throwsA(isA<FirmwarePackageRefused>().having((e) => e.problem, 'problem', FirmwarePackageProblem.badPartitionTable)),
+      );
+      untouched(board);
     });
   });
 

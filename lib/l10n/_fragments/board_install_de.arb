@@ -53,5 +53,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "boardInstallRefusedBadHeader": "Ein Abbild dieses Pakets ist kein Programm für das Terminal. Nichts wurde geschrieben: Laden Sie das Paket erneut.",
+  "boardInstallRefusedBadTable": "Dieses Paket teilt den Speicher so auf, dass es nicht auf das Terminal passt. Nichts wurde geschrieben: Laden Sie das Paket erneut."
 }

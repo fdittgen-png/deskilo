@@ -13,6 +13,8 @@ import 'package:deskilo/core/devices/esp_rom/firmware_package.dart';
 import 'package:file_selector/file_selector.dart' show XFile;
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/board_flash_doubles.dart';
+
 final _image = Uint8List.fromList(List.generate(4096, (i) => i & 0xff));
 
 Uint8List _index({int? size}) => utf8.encode(
@@ -21,6 +23,7 @@ Uint8List _index({int? size}) => utf8.encode(
     'profile': 'ideaspark_st7789_v1',
     'chip': 'esp32',
     'version': '1.5.0',
+    ...flashFields,
     'images': [
       {
         'offset': 0x20000,

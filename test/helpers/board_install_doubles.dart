@@ -10,7 +10,10 @@ import 'package:deskilo/core/devices/esp_rom/board_install_journal.dart';
 /// The journal in memory.
 class InMemoryBoardInstallJournal implements BoardInstallJournal {
   final open = <String, BoardInstallRecord>{};
+  final unproven = <String, BoardInstallRecord>{};
   final done = <String, BoardInstalled>{};
+
+  BoardInstalls get _all => (open: open, kept: unproven, done: done);
 
   @override
   Future<BoardInstallRecord?> unfinished(String port) async => open[port];
@@ -22,13 +25,19 @@ class InMemoryBoardInstallJournal implements BoardInstallJournal {
   Future<void> keep(BoardInstallRecord record) async => open[record.port] = record;
 
   @override
-  Future<void> finish(BoardInstallRecord record) async {
-    open.remove(record.port);
-    done[record.mac] = (version: record.version, boardId: record.boardId);
-  }
+  Future<void> finish(BoardInstallRecord record, {bool unproven = false}) async => _all.finish(record, unproven: unproven);
 
   @override
-  Future<void> drop(String port) async => open.remove(port);
+  Future<void> drop(String port) async => _all.drop(port);
+
+  @override
+  Future<List<BoardInstallRecord>> kept() async => [...unproven.values];
+
+  @override
+  Future<void> settle(String mac) async => unproven.remove(mac);
+
+  @override
+  Future<void> restored(BoardInstallRecord record) async => _all.restored(record);
 
   @override
   Future<BoardInstalled?> installed(String mac) async => done[mac];

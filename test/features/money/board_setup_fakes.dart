@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:deskilo/core/devices/board_readiness.dart';
 import 'package:deskilo/core/devices/board_setup.dart';
 import 'package:deskilo/core/devices/device_code.dart';
+import 'package:deskilo/core/devices/esp_rom/board_held.dart';
 import 'package:deskilo/core/devices/esp_rom/board_install.dart';
 import 'package:deskilo/core/devices/esp_rom/board_install_journal.dart';
 import 'package:deskilo/core/devices/esp_rom/esp_rom_loader.dart';
@@ -26,7 +27,7 @@ const writeSteps = [
 ];
 
 class FakeInstaller implements BoardInstaller {
-  FakeInstaller({this.error, this.steps = writeSteps, this.holdAt, this.ask = false, this.left});
+  FakeInstaller({this.error, this.steps = writeSteps, this.holdAt, this.ask = false, this.held, this.left});
 
   final Object? error;
   final List<BoardInstallStep> steps;
@@ -37,6 +38,9 @@ class FakeInstaller implements BoardInstaller {
 
   /// Whether the model question is asked (a chip several models share).
   final bool ask;
+
+  /// #5257 -- what the board holds, when the question whether it may go is asked.
+  final BoardHeld? held;
 
   /// The write that stopped on the port.
   BoardInstallRecord? left;
@@ -64,9 +68,13 @@ class FakeInstaller implements BoardInstaller {
     calls.add((port, job));
     events.chip?.call(fakeChip);
     if (ask) {
-      final named = await events.confirmModel([BoardProfile.e32r40t, BoardProfile.ideaspark, BoardProfile.e32r28t], fakeChip);
+      final named = await events.ask.model([BoardProfile.e32r40t, BoardProfile.ideaspark, BoardProfile.e32r28t], fakeChip);
       answers.add(named);
       if (named == null) throw const BoardWriteRefused(BoardWriteProblem.modelNotConfirmed);
+    }
+    if (held case final held?) {
+      if (await events.ask.payment(held.boardId ?? '') case (since: final DateTime _)) throw const BoardWriteRefused(BoardWriteProblem.salesKept);
+      if (!await events.ask.erase(held)) throw const BoardWriteRefused(BoardWriteProblem.eraseNotConfirmed);
     }
     await _tell(events);
     left = null;
@@ -85,6 +93,35 @@ class FakeInstaller implements BoardInstaller {
   Future<void> drop(String port) async {
     dropped.add(port);
     left = null;
+  }
+
+  /// #5257 -- the boards not proven yet, which of them were said to work, what the server said of its boards, and the
+  /// restores asked.
+  List<BoardInstallRecord> unproven = [];
+  final worked = <String>[];
+  final heard = <BoardSeen>[];
+  final restored = <(String, BoardInstallRecord)>[];
+
+  @override
+  Future<List<BoardInstallRecord>> kept() async => [...unproven];
+
+  @override
+  Future<void> works(BoardInstallRecord kept) async {
+    worked.add(kept.mac);
+    unproven = [for (final k in unproven) if (k.mac != kept.mac) k];
+  }
+
+  @override
+  Future<bool> seen(Iterable<BoardSeen> boards) async {
+    heard.addAll(boards);
+    return false;
+  }
+
+  @override
+  Future<void> restore(String port, BoardInstallRecord kept, BoardSetupEvents events) async {
+    restored.add((port, kept));
+    await _tell(events);
+    unproven = [];
   }
 
   @override

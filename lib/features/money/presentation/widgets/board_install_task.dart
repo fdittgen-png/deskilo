@@ -9,12 +9,16 @@
 // #5127 -- the same task updates and repairs a board (its package and model only), says the backup taken first and
 // what becomes of it, shows the chip read, asks which model a shared chip is, names each wait after the restart, and
 // offers to resume a write that stopped on this port.
+// #5257 -- an update or a repair whose package lays the board's memory out anew offers Install in its place (the task
+// closes with that answer and the panel opens it); an install that would remove what the board holds asks first. With a
+// board's backup ([BoardInstallTask.kept]) it puts back what the board held, and asks for nothing else.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/devices/board_ready_waits.dart';
+import '../../../../core/devices/board_setup.dart';
 import '../../../../core/devices/device_code.dart' show BoardProfile;
 import '../../../../core/devices/esp_rom/board_install.dart';
 import '../../../../core/devices/esp_rom/board_install_journal.dart';
@@ -22,6 +26,8 @@ import '../../../../core/devices/esp_rom/board_settings.dart';
 import '../../../../core/devices/esp_rom/firmware_package.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
+import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -40,10 +46,13 @@ const _revisionSpace = 1000000000;
 
 /// The install task for the board at the port [path]; #5127: or its update or repair, per [action].
 class BoardInstallTask extends ConsumerStatefulWidget {
-  const BoardInstallTask({super.key, required this.path, this.action = BoardAction.install});
+  const BoardInstallTask({super.key, required this.path, this.action = BoardAction.install, this.kept});
 
   final String path;
   final BoardAction action;
+
+  /// #5257 -- the write a restore undoes, with the backup it took; null for every other action.
+  final BoardInstallRecord? kept;
 
   @override
   ConsumerState<BoardInstallTask> createState() => _BoardInstallTaskState();
@@ -81,6 +90,7 @@ class _BoardInstallTaskState extends ConsumerState<BoardInstallTask> {
     final language = form.language ?? (_languages(l10n).containsKey(appLanguage) ? appLanguage : 'en');
     final install = widget.action == BoardAction.install;
     final waits = ref.watch(readyWaitsProvider).value;
+    final kept = widget.kept;
     return PopScope(
       // a board half written is not left behind by a stray Back: the install runs to its end or its refusal
       canPop: !form.busy,
@@ -88,15 +98,17 @@ class _BoardInstallTaskState extends ConsumerState<BoardInstallTask> {
         title: _actionLabel(l10n, widget.action),
         children: [
           Row(children: [
-            Expanded(child: Text(_intro(l10n))),
+            Expanded(child: Text(_intro(context))),
             HelpDot(l10n.boardInstallOpen, anchor: HelpAnchor.settingsDevicesInstall),
           ]),
-          const FormGap.small(),
-          Text(l10n.boardSetupBackupNote, key: const ValueKey('board-install-backup-note')),
-          const FormGap(),
-          ..._packageFields(context),
-          const FormGap(),
-          ..._boardFields(context, language, install: install),
+          if (kept == null) ...[
+            const FormGap.small(),
+            Text(l10n.boardSetupBackupNote, key: const ValueKey('board-install-backup-note')),
+            const FormGap(),
+            ..._packageFields(context),
+            const FormGap(),
+            ..._boardFields(context, language, install: install),
+          ],
           if (install) ...[
             const FormGap.large(),
             ..._networkFields(context),
@@ -109,46 +121,80 @@ class _BoardInstallTaskState extends ConsumerState<BoardInstallTask> {
           const FormGap(),
           if (form.chip case final chip?) Text(boardChipText(l10n, chip), key: const ValueKey('board-install-chip')),
           ..._status(context, waits),
-          if (form.unfinished != null && !form.busy) ...[
-            const FormGap(),
-            Text(l10n.boardSetupUnfinished, key: const ValueKey('board-install-unfinished')),
-          ],
+          if (kept == null) ..._notes(l10n),
           const FormGap(),
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: AppSpacing.sm,
-            children: [
-              if (form.unfinished != null && installer != null)
-                TextButton(
-                  key: const ValueKey('board-install-start-again'),
-                  onPressed: form.busy ? null : () => form.startAgain(installer),
-                  child: Text(l10n.boardSetupStartAgain),
-                ),
-              FilledButton(
-                key: const ValueKey('board-install-start'),
-                onPressed: form.busy || form.done || (install && target == null) || installer == null
-                    ? null
-                    : () => form.install(
-                        target,
-                        installer,
-                        language,
-                        knownVersion: ref.read(usbLinkHostProvider).boards[widget.path]?.hello?.firmware,
-                        confirmModel: (models, chip) => askBoardModel(context, models, chip, named: form.model),
-                      ),
-                child: Text(switch (widget.action) {
-                  _ when form.unfinished != null => l10n.boardSetupResume,
-                  BoardAction.install || BoardAction.configure => l10n.boardInstallStart,
-                  final action => _actionLabel(l10n, action),
-                }),
-              ),
-            ],
-          ),
+          _actions(l10n, installer, target, language),
         ],
       ),
     );
   }
 
-  String _intro(AppLocalizations l10n) => switch (widget.action) {
+  /// A write that stopped on this port is resumed here (a restore is not: it begins again).
+  bool get _resumes => widget.kept == null && _form.unfinished != null;
+
+  /// What a write leaves to know: what the board held stays kept until it works, and that an earlier write stopped.
+  List<Widget> _notes(AppLocalizations l10n) => [
+    if (_form.done && !_form.followed) ...[
+      const FormGap.small(),
+      Text(l10n.boardSetupProofNote, key: const ValueKey('board-install-proof-note')),
+    ],
+    if (_resumes && !_form.busy) ...[
+      const FormGap(),
+      Text(l10n.boardSetupUnfinished, key: const ValueKey('board-install-unfinished')),
+    ],
+  ];
+
+  Widget _actions(AppLocalizations l10n, BoardInstaller? installer, BoardInstallTarget? target, String language) {
+    final form = _form;
+    return Wrap(
+      alignment: WrapAlignment.end,
+      spacing: AppSpacing.sm,
+      children: [
+        if (_resumes && installer != null)
+          TextButton(
+            key: const ValueKey('board-install-start-again'),
+            onPressed: form.busy ? null : () => form.startAgain(installer),
+            child: Text(l10n.boardSetupStartAgain),
+          ),
+        if (form.installInstead)
+          TextButton(
+            key: const ValueKey('board-install-instead'),
+            onPressed: () => Navigator.of(context).pop(BoardAction.install),
+            child: Text(l10n.boardSetupInstallInstead),
+          ),
+        FilledButton(
+          key: const ValueKey('board-install-start'),
+          onPressed: form.busy || form.done || (widget.action == BoardAction.install && target == null) || installer == null
+              ? null
+              : () => _start(installer, target, language),
+          child: Text(switch (widget.action) {
+            _ when _resumes => l10n.boardSetupResume,
+            BoardAction.install || BoardAction.configure => l10n.boardInstallStart,
+            final action => _actionLabel(l10n, action),
+          }),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _start(BoardInstaller installer, BoardInstallTarget? target, String language) {
+    final BoardWriteQuestions ask = (
+      model: (models, chip) => askBoardModel(context, models, chip, named: _form.model),
+      erase: (held) => askBoardErase(context, unknown: held.unknown),
+      payment: ref.read(boardPaymentProvider),
+    );
+    if (widget.kept case final kept?) return _form.restore(installer, kept, ask);
+    final known = ref.read(usbLinkHostProvider).boards[widget.path]?.hello?.firmware;
+    return _form.install(target, installer, language, knownVersion: known, ask: ask);
+  }
+
+  String _intro(BuildContext context) => _introOf(context.l10n, switch (widget.kept?.backupAt) {
+    final at? => businessClockFormatOf(context).datesAndTime(DateShape.date, at),
+    null => '—',
+  });
+
+  String _introOf(AppLocalizations l10n, String when) => switch (widget.action) {
+    BoardAction.restore => l10n.boardSetupRestoreIntro(widget.path, widget.kept?.version ?? '—', when),
     BoardAction.update => l10n.boardSetupUpdateIntro(widget.path),
     BoardAction.repair => l10n.boardSetupRepairIntro(widget.path),
     BoardAction.install || BoardAction.configure => l10n.boardInstallIntro(widget.path),
@@ -288,5 +334,6 @@ Map<String, String> _languages(AppLocalizations l10n) => {
 String _actionLabel(AppLocalizations l10n, BoardAction action) => switch (action) {
   BoardAction.update => l10n.boardSetupUpdate,
   BoardAction.repair => l10n.boardSetupRepair,
+  BoardAction.restore => l10n.suppliersRestore,
   BoardAction.install || BoardAction.configure => l10n.boardInstallOpen,
 };

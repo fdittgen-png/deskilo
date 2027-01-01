@@ -6,7 +6,7 @@
 // migration 0984); this function only shapes what reaches them.
 //
 //   POST { action: "enrollment.claim", code, device_id, secret_hash, firmware, protocol, claim_request_id }
-//   POST { action: "enrollment.status", device_id, secret }
+//   POST { action: "enrollment.status", device_id, secret, firmware? }
 //   POST { action: "enrollment.offer", device_id, secret, nonce, firmware, protocol, claim_request_id }
 //        #4734 -- a board without a keypad claims the code its owner was given for it with its secret and the value its
 //        QR shows now (till_terminal_claim_offered_v1, migration 1128); it asks within a budget of its own as well.
@@ -283,9 +283,13 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
     }
     case "enrollment.status": {
       const device = str(body.device_id), secret = str(body.secret);
-      if (!UUID.test(device) || !HEX64.test(secret)) return refused("pair_proof_invalid", 400);
+      // #5257 -- the firmware the board runs now; one of an older firmware names none, and nothing is passed for it
+      const named = body.firmware !== undefined, firmware = str(body.firmware);
+      if (!UUID.test(device) || !HEX64.test(secret) || (named && !FIRMWARE.test(firmware))) {
+        return refused("pair_proof_invalid", 400);
+      }
       fn = "till_terminal_status_v1";
-      args = { p_device_id: device, p_secret: secret };
+      args = { p_device_id: device, p_secret: secret, ...(named ? { p_firmware: firmware } : {}) };
       break;
     }
     case "tag.read": {

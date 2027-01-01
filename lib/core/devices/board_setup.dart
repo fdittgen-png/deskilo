@@ -5,6 +5,9 @@
 // (board_readiness.dart); Configure only waits for the board to come up on its new use. A write that stopped resumes
 // from the journal: a board already restarted is only waited for again. A board without the USB link (one on Wi-Fi) is
 // finished once restarted: its cable carries no hello, and it is followed in Devices once it connects.
+// #5257 -- the backup of a board stays until the board has shown that it works: ready on its cable with what was
+// written, heard by the server with the firmware written, or the person says so. Until then Restore puts back what it
+// held.
 import 'dart:async';
 
 import 'package:meta/meta.dart' show visibleForTesting;
@@ -16,15 +19,19 @@ import 'device_code.dart' show BoardNetworkSetup, BoardProfile;
 import 'esp_rom/board_backup.dart';
 import 'esp_rom/board_install.dart';
 import 'esp_rom/board_install_journal.dart';
+import 'esp_rom/board_restore.dart';
 import 'esp_rom/esp_rom_loader.dart' show EspSerial;
 import 'usb_link_host.dart';
 
 /// What an action tells as it goes, and the question it may ask.
 class BoardSetupEvents extends BoardWriteEvents {
-  const BoardSetupEvents({super.step, super.progress, super.chip, required this.confirmModel});
+  const BoardSetupEvents({super.step, super.progress, super.chip, required this.ask});
 
-  final BoardModelQuestion confirmModel;
+  final BoardWriteQuestions ask;
 }
+
+/// #5257 -- a board as the server last heard it.
+typedef BoardSeen = ({String boardId, String firmware, DateTime? at});
 
 /// The actions on a port, as the screen uses them.
 abstract interface class BoardInstaller {
@@ -36,6 +43,19 @@ abstract interface class BoardInstaller {
 
   /// Installs, updates or repairs the board on [port] with [job], resuming its unfinished write.
   Future<void> run(String port, BoardInstallJob job, BoardSetupEvents events);
+
+  /// #5257 -- the boards written from here that have not shown yet that they work, each with its backup.
+  Future<List<BoardInstallRecord>> kept();
+
+  /// #5257 -- the board of [kept] works: its backup is deleted.
+  Future<void> works(BoardInstallRecord kept);
+
+  /// #5257 -- what the server knows of the business's boards: one it heard since its restart, with the firmware
+  /// written, works. Whether any did.
+  Future<bool> seen(Iterable<BoardSeen> boards);
+
+  /// #5257 -- puts back what the board on [port] held before the write of [kept].
+  Future<void> restore(String port, BoardInstallRecord kept, BoardSetupEvents events);
 
   /// The board [boardId] is forgotten on this device: an unfinished write of it is given up and its backup deleted.
   Future<void> forgetBoard(String boardId);
@@ -81,24 +101,69 @@ class BoardSetup implements BoardInstaller {
   @override
   Future<BoardInstallRecord?> unfinished(String port) => journal.unfinished(port);
 
-  /// The backup of [port]'s unfinished write is deleted with it.
+  /// #5257 -- its backup stays: the board may hold half of it.
   @override
-  Future<void> drop(String port) async {
-    if ((await journal.unfinished(port))?.backup case final backup?) await backups.remove(backup);
-    await journal.drop(port);
-  }
+  Future<void> drop(String port) => journal.drop(port);
 
   @override
   Future<void> forgetBoard(String boardId) async {
-    for (final record in await journal.unfinishedAll()) {
-      if (record.boardId == boardId) await drop(record.port);
+    for (final record in [...await journal.unfinishedAll(), ...await journal.kept()]) {
+      if (record.boardId != boardId) continue;
+      if (record.backup case final backup?) await backups.remove(backup);
+      await journal.drop(record.port);
+      await journal.settle(record.mac);
     }
   }
 
-  /// The board is ready: its write is no longer resumed, and its backup is deleted.
-  Future<void> _finish(BoardInstallRecord record) async {
-    if (record.backup case final backup?) await backups.remove(backup);
-    await journal.finish(record);
+  /// The write is over, and no longer resumed. Its backup is deleted once the board works, kept while it is [unproven];
+  /// an older one of the same board goes either way.
+  Future<void> _finish(BoardInstallRecord record, {bool unproven = false}) async {
+    final older = [for (final k in await journal.kept()) if (k.mac == record.mac) k.backup];
+    for (final backup in {...older, if (!unproven) record.backup}) {
+      if (backup != null && !(unproven && backup == record.backup)) await backups.remove(backup);
+    }
+    await journal.finish(record, unproven: unproven);
+  }
+
+  @override
+  Future<List<BoardInstallRecord>> kept() async {
+    final at = now(), retention = (await waits()).backupRetention;
+    return [
+      for (final k in [...await journal.unfinishedAll(), ...await journal.kept()])
+        if (k.backup != null && (k.backupAt == null || at.difference(k.backupAt!) <= retention)) k,
+    ];
+  }
+
+  @override
+  Future<void> works(BoardInstallRecord kept) => _finish(kept);
+
+  @override
+  Future<bool> seen(Iterable<BoardSeen> boards) async {
+    var any = false;
+    for (final k in await journal.kept()) {
+      final since = k.restartedAt;
+      if (since == null || k.boardId == null) continue;
+      if (boards.any((b) => b.boardId.toLowerCase() == k.boardId!.toLowerCase() && b.firmware == k.version && (b.at?.isAfter(since) ?? false))) {
+        await works(k);
+        any = true;
+      }
+    }
+    return any;
+  }
+
+  @override
+  Future<void> restore(String port, BoardInstallRecord kept, BoardSetupEvents events) async {
+    await _lent(port, BoardProfile.values.where((p) => p.key == kept.profile).firstOrNull, (serial) => restoreBoard(
+      serial,
+      kept,
+      site: (port: port, journal: journal, backups: backups, now: now),
+      payment: events.ask.payment,
+      events: events,
+    ));
+    // the board holds what the backup held
+    if (kept.backup case final backup?) await backups.remove(backup);
+    await journal.restored(kept);
+    events.step?.call(BoardInstallStep.done);
   }
 
   @override
@@ -120,7 +185,8 @@ class BoardSetup implements BoardInstaller {
       await journal.keep(record);
     }
     if (profile.networkSetup != BoardNetworkSetup.usbHost) {
-      await _finish(record);
+      // #5257 -- its cable says nothing: the server, or the person, says that it works
+      await _finish(record, unproven: true);
       events.step?.call(BoardInstallStep.done);
       return;
     }
@@ -137,17 +203,21 @@ class BoardSetup implements BoardInstaller {
 
   /// Writes [job] on [port], lent by the host meanwhile; the board written is taken on its link port as it starts.
   Future<BoardInstallRecord> _write(String port, BoardInstallJob job, BoardSetupEvents events, BoardProfile profile) =>
+      _lent(port, profile, (serial) => writeBoard(
+        serial,
+        job,
+        site: (port: port, journal: journal, backups: backups, now: now),
+        ask: events.ask,
+        events: events,
+        backupBytes: backupBytes,
+      ));
+
+  /// Runs [action] on [port], lent by the host for that time; the board is taken on its link port as it starts.
+  Future<T> _lent<T>(String port, BoardProfile? profile, Future<T> Function(EspSerial serial) action) =>
       host.lend(port, () async {
         final opened = open(port);
         try {
-          return await writeBoard(
-            opened.serial,
-            job,
-            site: (port: port, journal: journal, backups: backups, now: now),
-            confirmModel: events.confirmModel,
-            events: events,
-            backupBytes: backupBytes,
-          );
+          return await action(opened.serial);
         } finally {
           await opened.close();
         }

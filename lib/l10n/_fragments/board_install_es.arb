@@ -53,5 +53,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "boardInstallRefusedBadHeader": "Una imagen de este paquete no es un programa para el terminal. No se ha escrito nada: vuelva a obtener el paquete.",
+  "boardInstallRefusedBadTable": "La forma en que este paquete reparte la memoria no encaja en el terminal. No se ha escrito nada: vuelva a obtener el paquete."
 }

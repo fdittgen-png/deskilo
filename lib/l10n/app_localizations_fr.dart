@@ -9897,6 +9897,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une autre application utilise ce port. Fermez-la (un moniteur série, un autre installateur) et réessayez.';
 
   @override
+  String get boardInstallRefusedBadHeader =>
+      'Une image de ce paquet n\'est pas un programme pour le terminal. Rien n\'a été écrit : reprenez le paquet.';
+
+  @override
+  String get boardInstallRefusedBadTable =>
+      'La façon dont ce paquet répartit la mémoire ne convient pas au terminal. Rien n\'a été écrit : reprenez le paquet.';
+
+  @override
   String boardInstallRefusedDuplicateName(String file) {
     return 'Deux des fichiers choisis s\'appellent $file. Rien n\'a été écrit : choisissez chaque fichier du paquet une seule fois.';
   }
@@ -10123,8 +10131,24 @@ class AppLocalizationsFr extends AppLocalizations {
       'La sauvegarde du terminal n\'a pas pu être conservée sur cet appareil : rien n\'a été écrit. Libérez de l\'espace et réessayez.';
 
   @override
+  String get boardSetupBackupGone =>
+      'La sauvegarde de ce terminal ne peut plus être lue sur cet appareil : sa clé ou son fichier manque. Rien n\'a été écrit.';
+
+  @override
+  String boardSetupBackupKept(String version, String when) {
+    return 'Ce que ce terminal contenait avant l\'écriture de la version $version ($when) est conservé jusqu\'à ce qu\'il ait montré qu\'il fonctionne.';
+  }
+
+  @override
   String get boardSetupBackupNote =>
-      'Avant d\'écrire, l\'application lit toute la mémoire du terminal dans une sauvegarde sur cet appareil. La sauvegarde contient l\'identifiant de connexion du terminal et ses réglages Wi-Fi : elle est conservée chiffrée et supprimée dès que le terminal est prêt.';
+      'Avant d\'écrire, l\'application lit toute la mémoire du terminal dans une sauvegarde sur cet appareil. La sauvegarde contient l\'identifiant de connexion du terminal et ses réglages Wi-Fi : elle est conservée chiffrée et supprimée dès que le terminal a montré qu\'il fonctionne.';
+
+  @override
+  String get boardSetupBackupOtherBoard =>
+      'La sauvegarde vient d\'un autre terminal que celui qui est sur ce port. Rien n\'a été écrit.';
+
+  @override
+  String get boardSetupBoardWorks => 'Le terminal fonctionne';
 
   @override
   String boardSetupChip(String chip, String revision, String mac) {
@@ -10154,8 +10178,45 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce terminal n\'est pas encore relié à votre entreprise : reliez-le d\'abord avec son code QR.';
 
   @override
+  String get boardSetupEraseConfirm => 'Installer et supprimer';
+
+  @override
+  String get boardSetupEraseIdentity =>
+      'Cela supprime l\'identité du terminal et tout paiement qu\'il conserve encore. Réglez-le d\'abord dans Appareils. Ensuite, vous connectez le terminal comme un nouveau.';
+
+  @override
+  String get boardSetupEraseNotConfirmed =>
+      'Le terminal garde ce qu\'il contient. Rien n\'a été écrit.';
+
+  @override
+  String get boardSetupEraseTitle => 'Supprimer ce que contient ce terminal ?';
+
+  @override
+  String get boardSetupEraseUnknown =>
+      'L\'application ne peut pas lire ce que contient ce terminal. Il peut conserver une identité, un paiement ou des ventes non réglés, qu\'une installation supprime. S\'il est à vous, réglez-les d\'abord dans Appareils.';
+
+  @override
+  String get boardSetupFlashMode =>
+      'Ce paquet lit la mémoire autrement que ce modèle de terminal. Rien n\'a été écrit.';
+
+  @override
+  String get boardSetupFlashSize =>
+      'Ce paquet est construit pour une autre taille de mémoire que celle de ce terminal. Rien n\'a été écrit.';
+
+  @override
+  String get boardSetupInstallInstead => 'Installer à la place';
+
+  @override
   String get boardSetupKeptOverlap =>
       'Ce paquet écraserait les réglages, l\'identité ou les ventes non réglées du terminal. Rien n\'a été écrit.';
+
+  @override
+  String get boardSetupLaterSales =>
+      'Le terminal a pris un paiement ou des ventes après cette sauvegarde, qu\'une restauration ferait perdre. Rien n\'a été écrit. Réglez-les d\'abord dans Appareils.';
+
+  @override
+  String get boardSetupLayoutChanged =>
+      'Ce paquet répartit la mémoire autrement que ce qui est sur le terminal : il ne peut qu\'être installé. Rien n\'a été écrit.';
 
   @override
   String boardSetupModelBody(String chip) {
@@ -10227,6 +10288,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get boardSetupProofNote =>
+      'Ce que le terminal contenait avant est conservé jusqu\'à ce qu\'il se connecte avec le nouveau micrologiciel, ou jusqu\'à ce que vous touchiez Le terminal fonctionne à côté de son port.';
+
+  @override
   String get boardSetupRepair => 'Réparer';
 
   @override
@@ -10235,7 +10300,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String boardSetupRestoreIntro(String port, String version, String when) {
+    return 'Remet ce que le terminal sur $port contenait avant l\'écriture de la version $version ($when) : son micrologiciel, ses réglages et son identité. Ce qu\'il contient maintenant est remplacé.';
+  }
+
+  @override
   String get boardSetupResume => 'Reprendre';
+
+  @override
+  String get boardSetupSalesKept =>
+      'Le terminal conserve encore un paiement ou des ventes non réglés, qu\'une installation ferait perdre. Rien n\'a été écrit. Réglez-les d\'abord dans Appareils.';
 
   @override
   String get boardSetupStartAgain => 'Recommencer';
@@ -10248,6 +10322,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get boardSetupStepDoneReady =>
       'Terminé : le terminal est prêt et affiche son premier écran.';
+
+  @override
+  String get boardSetupStepDoneRestored =>
+      'Terminé : le terminal a redémarré sur ce qu\'il contenait avant.';
 
   @override
   String get boardSetupStepDoneWifi =>
@@ -10292,7 +10370,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get boardSetupUnfinished =>
-      'Une écriture sur ce port s\'est arrêtée avant que le terminal soit prêt. Reprendre continue après sa dernière étape vérifiée ; Recommencer repart du début et supprime sa sauvegarde.';
+      'Une écriture sur ce port s\'est arrêtée avant que le terminal soit prêt. Reprendre continue après sa dernière étape vérifiée ; Recommencer repart du début. Dans les deux cas, ce que le terminal contenait avant reste dans sa sauvegarde.';
 
   @override
   String get boardSetupUpdate => 'Mettre à jour';
@@ -18638,7 +18716,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get devicesReadyHint =>
-      'Combien de temps cet appareil attend, en secondes, chaque signe d\'un terminal qu\'il a écrit, et combien de jours une sauvegarde laissée par une installation jamais terminée est conservée.';
+      'Combien de temps cet appareil attend, en secondes, chaque signe d\'un terminal qu\'il a écrit, et combien de jours il conserve la sauvegarde d\'un terminal qui n\'a pas encore montré qu\'il fonctionne.';
 
   @override
   String devicesReadyInvalid(int min, int max) {

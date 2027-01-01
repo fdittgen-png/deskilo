@@ -51,7 +51,7 @@ lease, never from the board's request.
 | Board sends | The edge function calls | Notes |
 |---|---|---|
 | `enrollment.claim` (code, device, secret hash, firmware, protocol) | `till_terminal_claim_v1` | the board proves itself with its owner's code |
-| `enrollment.status` | `till_terminal_status_v1` | then with its secret |
+| `enrollment.status` (device, secret, firmware) | `till_terminal_status_v1` | then with its secret; the firmware it runs now is kept (a board that names none keeps the one it was connected with) |
 | `operator.request` / `operator.authorize` | the lease functions | a cashier attaches themselves; their token is kept sealed |
 | `command` `readiness` | `counter_readiness_v1` | country and feature blockers |
 | `command` `catalogue` | `counter_board_catalogue_v1` | the till's items and its published layout (`till_layouts.layout`) |

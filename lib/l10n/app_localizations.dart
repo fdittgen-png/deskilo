@@ -14094,6 +14094,18 @@ abstract class AppLocalizations {
   /// **'Another app is using this port. Close it (a serial monitor, another installer) and try again.'**
   String get boardInstallPortInUse;
 
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'An image of this package is no program for the board. Nothing was written: get the package again.'**
+  String get boardInstallRefusedBadHeader;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'The way this package divides the board\'s memory does not fit the board. Nothing was written: get the package again.'**
+  String get boardInstallRefusedBadTable;
+
   /// A board package was refused: two picked files share one name (the name)
   ///
   /// In en, this message translates to:
@@ -14394,11 +14406,35 @@ abstract class AppLocalizations {
   /// **'The backup of the board could not be kept on this device, so nothing was written. Free some space and try again.'**
   String get boardSetupBackupFailed;
 
+  /// #5257 Settings › Devices: what a board held before its last write, kept until it works, and put back
+  ///
+  /// In en, this message translates to:
+  /// **'The backup of this board can no longer be read on this device: its key or its file is gone. Nothing was written.'**
+  String get boardSetupBackupGone;
+
+  /// #5257 Settings › Devices: what a board held before its last write, kept until it works, and put back
+  ///
+  /// In en, this message translates to:
+  /// **'What this board held before version {version} was written ({when}) is kept until the board has shown that it works.'**
+  String boardSetupBackupKept(String version, String when);
+
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///
   /// In en, this message translates to:
-  /// **'Before writing, the app reads the board\'s whole memory into a backup on this device. The backup holds the board\'s sign-in and its Wi-Fi settings: it is kept encrypted and deleted once the board is ready.'**
+  /// **'Before writing, the app reads the board\'s whole memory into a backup on this device. The backup holds the board\'s sign-in and its Wi-Fi settings: it is kept encrypted and deleted once the board has shown that it works.'**
   String get boardSetupBackupNote;
+
+  /// #5257 Settings › Devices: what a board held before its last write, kept until it works, and put back
+  ///
+  /// In en, this message translates to:
+  /// **'The backup was taken from another board than the one on this port. Nothing was written.'**
+  String get boardSetupBackupOtherBoard;
+
+  /// #5257 Settings › Devices: what a board held before its last write, kept until it works, and put back
+  ///
+  /// In en, this message translates to:
+  /// **'The board works'**
+  String get boardSetupBoardWorks;
 
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///
@@ -14442,11 +14478,71 @@ abstract class AppLocalizations {
   /// **'This board is not connected to your business yet: connect it with its QR code first.'**
   String get boardSetupConfigureUnknown;
 
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'Install and remove'**
+  String get boardSetupEraseConfirm;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the board\'s identity and any payment it still keeps. Settle it in Devices first. Afterwards you connect the board as a new one.'**
+  String get boardSetupEraseIdentity;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'The board keeps what it holds. Nothing was written.'**
+  String get boardSetupEraseNotConfirmed;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'Remove what this board holds?'**
+  String get boardSetupEraseTitle;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'The app cannot read what this board holds. It may keep an identity, or a payment or sales not settled, and installing removes them. Settle the board in Devices first if it is one of yours.'**
+  String get boardSetupEraseUnknown;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'This package reads the memory in another way than this board model does. Nothing was written.'**
+  String get boardSetupFlashMode;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'This package is built for another memory size than this board has. Nothing was written.'**
+  String get boardSetupFlashSize;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'Install instead'**
+  String get boardSetupInstallInstead;
+
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///
   /// In en, this message translates to:
   /// **'This package would write over the board\'s settings, identity or unsettled sales. Nothing was written.'**
   String get boardSetupKeptOverlap;
+
+  /// #5257 Settings › Devices: what a board held before its last write, kept until it works, and put back
+  ///
+  /// In en, this message translates to:
+  /// **'The board took a payment or sales after this backup, and restoring would lose them. Nothing was written. Settle them in Devices first.'**
+  String get boardSetupLaterSales;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'This package divides the board\'s memory differently from what is on the board, so it can only be installed. Nothing was written.'**
+  String get boardSetupLayoutChanged;
 
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///
@@ -14514,6 +14610,12 @@ abstract class AppLocalizations {
   /// **'The board is ready, but on another use ({use}) than the one chosen.'**
   String boardSetupOtherRole(String use);
 
+  /// #5257 Settings › Devices: what a board held before its last write, kept until it works, and put back
+  ///
+  /// In en, this message translates to:
+  /// **'What the board held before is kept until it connects with the new firmware, or until you tap The board works beside its port.'**
+  String get boardSetupProofNote;
+
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///
   /// In en, this message translates to:
@@ -14526,11 +14628,23 @@ abstract class AppLocalizations {
   /// **'Writes the same firmware again on the board plugged into {port}, after it failed to start or to pass its check. It keeps its settings, its identity and any sale it has not settled.'**
   String boardSetupRepairIntro(String port);
 
+  /// #5257 Settings › Devices: what a board held before its last write, kept until it works, and put back
+  ///
+  /// In en, this message translates to:
+  /// **'Puts back what the board on {port} held before version {version} was written ({when}): its firmware, its settings and its identity. What it holds now goes.'**
+  String boardSetupRestoreIntro(String port, String version, String when);
+
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///
   /// In en, this message translates to:
   /// **'Resume'**
   String get boardSetupResume;
+
+  /// #5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written
+  ///
+  /// In en, this message translates to:
+  /// **'The board still keeps a payment or sales it has not settled, and installing would lose them. Nothing was written. Settle them in Devices first.'**
+  String get boardSetupSalesKept;
 
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///
@@ -14549,6 +14663,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done: the board is ready and shows its first screen.'**
   String get boardSetupStepDoneReady;
+
+  /// #5257 Settings › Devices: what a board held before its last write, kept until it works, and put back
+  ///
+  /// In en, this message translates to:
+  /// **'Done: the board restarted on what it held before.'**
+  String get boardSetupStepDoneRestored;
 
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///
@@ -14583,7 +14703,7 @@ abstract class AppLocalizations {
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
   ///
   /// In en, this message translates to:
-  /// **'A write on this port stopped before the board was ready. Resume continues after its last checked step; Start again begins anew and deletes its backup.'**
+  /// **'A write on this port stopped before the board was ready. Resume continues after its last checked step; Start again begins anew. Either way, what the board held before stays in its backup.'**
   String get boardSetupUnfinished;
 
   /// #5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable
@@ -27170,7 +27290,7 @@ abstract class AppLocalizations {
   /// #5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept
   ///
   /// In en, this message translates to:
-  /// **'How long this device waits, in seconds, for each sign of a board it wrote, and how many days a backup left by an install that never finished is kept.'**
+  /// **'How long this device waits, in seconds, for each sign of a board it wrote, and how many days it keeps the backup of a board that has not shown yet that it works.'**
   String get devicesReadyHint;
 
   /// #5127 Settings › Devices › Waits: the bounds of a wait or of the days a backup is kept. The numbers are not counts: they are the ends of a range, read as values; the sentence has no noun to agree with. [not a count: min, max]
