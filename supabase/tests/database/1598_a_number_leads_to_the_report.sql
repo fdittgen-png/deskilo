@@ -3,7 +3,7 @@
 -- that sends no number is served as before. The failed run of a scheduled job that a server function does keeps its time
 -- and the number of its log line, for as long as error reports are kept. Rolled back.
 begin;
-select plan(24);
+select plan(25);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001598' || lpad(n::text, 4, '0'))::uuid;
@@ -78,6 +78,8 @@ select is((select count(*)::int from pg_proc where pronamespace = 'public'::regn
 select is(pg_temp.job('deskilo-settlement-poll'), 'false -', 'a job whose server function never failed has no number');
 select ok(public.scheduled_job_failed_v1('deskilo-settlement-poll', '3f2504e0'), 'a failed run is kept');
 select is(pg_temp.job('deskilo-settlement-poll'), 'true 3f2504e0', 'the operator reads its time and number');
+select is((select public.scheduled_job_failed_v1('deskilo-settlement-poll', '3f2504e0')::text || ' '
+             || (select count(*) from public.maintenance_state where job = 'settlement-poll')), 'true 1', 'said twice, it is one failed run');
 select ok(public.scheduled_job_failed_v1('deskilo-settlement-poll', 'a long word'), 'a run without a drawn number is kept too');
 select is(pg_temp.job('deskilo-settlement-poll'), 'true -', 'and takes the place of the one before, without a number');
 select ok(not public.scheduled_job_failed_v1('deskilo-of-nobody', '3f2504e0'), 'a job that is not scheduled is not kept');

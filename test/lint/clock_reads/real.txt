@@ -132,7 +132,6 @@ identity_status_on_binding | 1
 identity_status_reissue | 5
 import_closure_days_v2 | 4
 instance_grant_mcp_eligibility | 2
-instance_jobs_v1 | 1
 instance_mcp_overview | 2
 instance_notify_operators | 1
 instance_probe_mcp_endpoint | 2
@@ -304,7 +303,6 @@ setup_step_acknowledge | 1
 share_party_link_hours_v1 | 1
 start_space_inquiry_v1 | 2
 stock_count_task_ends_notice | 1
-submit_trace_report_v1 | 2
 submit_trace_timings_v1 | 1
 supplier_contact_retire_v1 | 1
 supplier_contact_role_retire_v1 | 1
