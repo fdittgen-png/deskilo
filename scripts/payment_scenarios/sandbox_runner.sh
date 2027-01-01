@@ -44,7 +44,8 @@ python3 scripts/payment_scenarios/sandbox_gateway.py "$GATEWAY_PORT" "$STUB_PORT
 STUB_PID=$!
 SUPABASE_URL="$API_URL" SUPABASE_SERVICE_ROLE_KEY="$SERVICE_KEY" DESKILO_ALLOW_TEST_PAYMENTS=true \
 DENO_SERVE_ADDRESS="tcp:127.0.0.1:$WEBHOOK_PORT" \
-  deno run --allow-net --allow-env --allow-read --allow-import \
+  deno run --lock=supabase/functions/deno.lock --frozen \
+    --allow-net --allow-env --allow-read --allow-import \
   supabase/functions/stripe-webhook/index.ts > "$WORK/webhook.log" 2>&1 &
 WEBHOOK_PID=$!
 trap 'kill $STUB_PID $FN_PID $WEBHOOK_PID 2>/dev/null; rm -rf "$WORK"' EXIT

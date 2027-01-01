@@ -16,7 +16,7 @@ const _owner = 'lib/core/demo/';
 void main() {
   test('only the Demo reads its session provider', () {
     final readers = <String>[];
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       final path = file.path.replaceAll(r'\', '/');
       if (path.startsWith(_owner)) continue;
       if (file.readAsStringSync().contains('demoSessionControllerProvider')) {

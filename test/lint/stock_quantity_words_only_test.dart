@@ -24,7 +24,7 @@ void main() {
   });
 
   test('every quantity with its unit is said by stockQuantityText', () {
-    final files = {for (final f in handWrittenDartFiles('lib')) if (!f.path.contains('/l10n/')) f.path.replaceAll(r'\', '/'): f.readAsStringSync()};
+    final files = {for (final f in appAndPackageFiles()) if (!f.path.contains('/l10n/')) f.path.replaceAll(r'\', '/'): f.readAsStringSync()};
     expect(files.keys, contains(_home), reason: 'the guard reads the sources');
     expect(bareQuantityFiles(files), isEmpty, reason: 'use stockQuantityShown (stock_place_text.dart) or stockQuantityText');
   });

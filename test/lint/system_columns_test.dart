@@ -22,8 +22,6 @@ const _columns = [
   'modified_by_user',
 ];
 
-Iterable<File> _dartFiles(String dir) => handWrittenDartFiles(dir);
-
 void main() {
   test('0183 carries the stamp trigger, the helper and the sweep', () {
     final sql = File('supabase/migrations/0183_system_columns.sql')
@@ -77,7 +75,7 @@ void main() {
 
   test('the client never writes a system column — the server owns them', () {
     final offenders = <String>[];
-    for (final file in _dartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       if (file.path.endsWith('core/data/system_columns.dart')) continue;
       final lines = file.readAsLinesSync();
       for (var i = 0; i < lines.length; i++) {
@@ -117,7 +115,7 @@ void main() {
       'AccountGroupInfo',
     };
     final missing = <String>{};
-    for (final file in _dartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       final text = file.readAsStringSync();
       for (final m in idRead.allMatches(text)) {
         final base = (m.start - 900).clamp(0, m.start);

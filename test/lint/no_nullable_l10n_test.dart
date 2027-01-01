@@ -13,7 +13,7 @@ void main() {
   test('no nullable l10n lookup', () {
     final nullable = RegExp(r'\bl10n\?\.|AppLocalizations\.of\(');
     final hits = scanLines(
-      handWrittenDartFiles('lib')
+      appAndPackageFiles()
           .where((f) => !f.path.endsWith('core/l10n/context_l10n.dart')),
       nullable.hasMatch,
     ).where((h) => !RegExp(r':\d+: ///').hasMatch(h)).toList();

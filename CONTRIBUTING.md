@@ -84,7 +84,7 @@ Feature-first: `lib/features/<name>/{data,domain,presentation,providers}` with a
 
 ## Security and privacy
 
-The repository has no `SECURITY.md` yet. Do not publish exploit details in a public issue; ask the maintainer for a private channel through the GitHub profile of the repository owner. The threat model is in [`docs/security/THREAT_MODEL.md`](docs/security/THREAT_MODEL.md) and the data handling in [`PRIVACY.md`](PRIVACY.md).
+How to report a weakness in private, and what happens then, is in [`SECURITY.md`](SECURITY.md). Do not publish exploit details in a public issue. The threat model is in [`docs/security/THREAT_MODEL.md`](docs/security/THREAT_MODEL.md) and the data handling in [`PRIVACY.md`](PRIVACY.md).
 
 ## Conduct
 

@@ -13,13 +13,13 @@
 <rect x="40" y="212" width="1120" height="86" rx="14" fill="#ffffff" stroke="#d8e0de" stroke-width="1.5"/>
 <text x="60" y="248" font-size="17" fill="#1b2236" text-anchor="start" font-weight="700">State and models</text>
 <text x="60" y="272" font-size="13" fill="#5a6277" text-anchor="start">Riverpod 3, freezed</text>
-<text x="320" y="248" font-size="14" fill="#1b2236" text-anchor="start">flutter_riverpod · riverpod_annotation · freezed_annotation · json_annotation</text>
+<text x="320" y="248" font-size="14" fill="#1b2236" text-anchor="start">flutter_riverpod · riverpod_annotation · freezed_annotation</text>
 <text x="320" y="274" font-size="14" fill="#1b2236" text-anchor="start">intl · five ARB languages · timezone · meta</text>
 <line x1="600" y1="300" x2="600" y2="324" stroke="#0f766e" stroke-width="2" marker-end="url(#ar)"/>
 <rect x="40" y="324" width="1120" height="86" rx="14" fill="#ffffff" stroke="#d8e0de" stroke-width="1.5"/>
 <text x="60" y="360" font-size="17" fill="#1b2236" text-anchor="start" font-weight="700">Data and documents</text>
 <text x="60" y="384" font-size="13" fill="#5a6277" text-anchor="start">one repository per feature</text>
-<text x="320" y="360" font-size="14" fill="#1b2236" text-anchor="start">supabase_flutter · dio · http · hive · shared_preferences · flutter_secure_storage</text>
+<text x="320" y="360" font-size="14" fill="#1b2236" text-anchor="start">supabase_flutter · dio · http · shared_preferences · flutter_secure_storage</text>
 <text x="320" y="386" font-size="14" fill="#1b2236" text-anchor="start">pdf · liquify · xml · archive · crypto · path_provider · deskilo_push</text>
 <line x1="600" y1="412" x2="600" y2="436" stroke="#0f766e" stroke-width="2" marker-end="url(#ar)"/>
 <rect x="40" y="436" width="1120" height="86" rx="14" fill="#0f766e" fill-opacity="0.12" stroke="#0f766e" stroke-width="2"/>
@@ -31,6 +31,6 @@
 <rect x="40" y="548" width="1120" height="86" rx="14" fill="#ffffff" stroke="#d8e0de" stroke-width="1.5"/>
 <text x="60" y="584" font-size="17" fill="#1b2236" text-anchor="start" font-weight="700">Tooling</text>
 <text x="60" y="608" font-size="13" fill="#5a6277" text-anchor="start">build and verify</text>
-<text x="320" y="584" font-size="14" fill="#1b2236" text-anchor="start">build_runner · freezed · json_serializable · riverpod_generator · riverpod_lint</text>
-<text x="320" y="610" font-size="14" fill="#1b2236" text-anchor="start">mocktail · lint gates in test/lint · tool/*.dart generators</text>
+<text x="320" y="584" font-size="14" fill="#1b2236" text-anchor="start">build_runner · freezed · riverpod_generator · riverpod_lint</text>
+<text x="320" y="610" font-size="14" fill="#1b2236" text-anchor="start">lint gates in test/lint · tool/*.dart generators</text>
 </g></svg>

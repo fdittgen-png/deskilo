@@ -134,8 +134,8 @@ class BoardToolbar<T> extends StatelessWidget {
     );
   }
 
-  /// The days shown; a tap picks others from a month. A name with too little room stands on two lines, in smaller letters
-  /// only where that is not enough, and is never cut.
+  /// The days shown; a tap picks others where the host picks a day. A name with too little room stands on two lines, in
+  /// smaller letters only where that is not enough, and is never cut.
   Widget _days(BuildContext context, BoardWords words) {
     final month = controller.period == BoardPeriod.month, styles = Theme.of(context).textTheme;
     final style = styles.titleMedium;
@@ -154,11 +154,14 @@ class BoardToolbar<T> extends StatelessWidget {
       ],
     );
     const room = EdgeInsets.symmetric(horizontal: 12, vertical: 4);
-    return controller.repeats
+    final pickDay = BoardScope.pickDayOf(context);
+    return controller.repeats || pickDay == null
         ? Padding(padding: room, child: days)
         : TextButton(
             style: TextButton.styleFrom(padding: room),
-            onPressed: () => _pick(context),
+            onPressed: () async {
+              if (await pickDay(context, controller.anchor) case final picked?) controller.goTo(picked);
+            },
             child: days,
           );
   }
@@ -224,17 +227,6 @@ class BoardToolbar<T> extends StatelessWidget {
     BoardForm.resources => look.rows?.sign ?? Icons.view_timeline_outlined,
     BoardForm.list => Icons.view_agenda_outlined,
   };
-
-  Future<void> _pick(BuildContext context) async {
-    final anchor = controller.anchor;
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: DateTime(anchor.year, anchor.month, anchor.dayOfMonth),
-      firstDate: DateTime(anchor.year - 10),
-      lastDate: DateTime(anchor.year + 10, 12, 31),
-    );
-    if (picked != null) controller.goTo(Day.fromDate(picked));
-  }
 }
 
 /// One of the choices of the menu a narrow line has for them. The first takes the focus: the arrows walk the menu from there,

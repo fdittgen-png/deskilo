@@ -2,9 +2,12 @@
 //
 // The one place that puts the failure of a read into words: every banner, sheet and message that says why something
 // could not be read takes its icon and its text here.
+import 'dart:async' show DeferredLoadException;
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../browser/page_reload.dart';
 import '../cache/read_failure.dart';
 
 /// The icon and the text for the read that failed with [error].
@@ -14,6 +17,8 @@ import '../cache/read_failure.dart';
 /// its own.
 ({IconData icon, String text}) readFailureWords(AppLocalizations l10n, Object error) =>
     switch (classifyReadFailure(error)) {
+      // a part of the web app that did not arrive because the browser is offline
+      _ when error is DeferredLoadException && !pageIsOnline() => (icon: Icons.cloud_off_outlined, text: l10n.readStateOffline),
       _ when readTookTooLong(error) => (icon: Icons.hourglass_disabled_outlined, text: l10n.readStateTooLong),
       ReadFailure.transient => (icon: Icons.cloud_off_outlined, text: l10n.readStateOffline),
       ReadFailure.denied => (icon: Icons.lock_outline, text: l10n.readStateDenied),

@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'lint_sources.dart';
 
 void main() {
-  final files = handWrittenDartFiles('lib').toList();
+  final files = appAndPackageFiles().toList();
 
   test('sheets open through showAppSheet', () {
     final direct = RegExp(r'\bshowModalBottomSheet\s*(<|\()');

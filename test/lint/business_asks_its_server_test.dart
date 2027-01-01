@@ -117,7 +117,7 @@ Map<String, List<String>> _waysHome(Map<String, String> sources) {
 void main() {
   test('a provider of a business or a member asks the server of the business', () {
     final sources = {
-      for (final file in handWrittenDartFiles('lib'))
+      for (final file in appAndPackageFiles())
         if (!file.path.contains('/demo/')) file.path: file.readAsStringSync(),
     };
     final ways = _waysHome(sources);

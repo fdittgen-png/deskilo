@@ -25,7 +25,7 @@
 // Sessions" (`payment_intent` filter) -- field names as documented, not
 // verified against a live account.
 import { chosenDateStop } from "../_shared/chosen_date.ts";
-import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { toMajor } from "../_shared/money.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
 import { tookLate } from "../_shared/late_payment.ts";

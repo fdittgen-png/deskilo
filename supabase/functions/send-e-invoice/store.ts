@@ -7,7 +7,7 @@
 // records nothing) are exercised without a database. The Supabase
 // implementation below is a thin mapping onto the 0689 RPCs.
 
-import { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { describeError, logLine } from "../_shared/log.ts";
 import { toBase64 } from "../_shared/platform_client.ts";
 

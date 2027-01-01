@@ -78,7 +78,7 @@ void main() {
     );
     final offenders = <String>[];
     final used = <String>{};
-    for (final f in filesWithExtension('lib', '.dart', recursive: true)) {
+    for (final f in appAndPackageFiles()) {
       final src = _withNames(f.readAsStringSync());
       for (final m in call.allMatches(src)) {
         final table = m.group(1)!;

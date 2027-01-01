@@ -35706,6 +35706,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Anzahlungen, die nach dem Ende ihrer Reservierung bezahlt wurden';
 
   @override
+  String get laterPartLoading => 'Dieser Teil von DesKilo wird geladen …';
+
+  @override
+  String laterPartShare(String percent) {
+    return 'Dieser Teil von DesKilo wird geladen … $percent';
+  }
+
+  @override
   String get leaseActivate => 'Mietvertrag aktivieren';
 
   @override

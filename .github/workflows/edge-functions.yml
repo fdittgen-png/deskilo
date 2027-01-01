@@ -64,12 +64,15 @@ jobs:
       # resolves every import and every identifier; a deleted binding
       # with a use left behind fails here instead of at 3 a.m. on a real
       # invoice send.
+      #
+      # #5874 -- with the lock file, here and in the tests below: every library in the version that was read and
+      # tested, never the newest one of the day. An import that is not in it stops here.
       - name: Typecheck every function
         run: |
           failed=0
           for fn in supabase/functions/*/index.ts; do
             echo "::group::$fn"
-            if ! deno check --allow-import "$fn"; then failed=1; fi
+            if ! deno check --lock=supabase/functions/deno.lock --frozen --allow-import "$fn"; then failed=1; fi
             echo "::endgroup::"
           done
           if [ "$failed" -ne 0 ]; then
@@ -108,7 +111,7 @@ jobs:
             echo "::error::the MCP endpoint's tests are required and none were found"
             exit 1
           fi
-          deno test -A $tests 2>&1 | tee deno-test.log
+          deno test -A --lock=supabase/functions/deno.lock --frozen $tests 2>&1 | tee deno-test.log
           grep -Eq '^ok \| [1-9][0-9]* passed \| 0 failed' deno-test.log || {
             echo "::error::deno reported no executed test"
             exit 1

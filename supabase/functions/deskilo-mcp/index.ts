@@ -40,8 +40,8 @@
 // write asks for a native confirmation in the app instead of elicitation.
 
 import { env as readEnv } from "../_shared/config.ts";
-import { Server } from "npm:@modelcontextprotocol/sdk@1.30.1/server/index.js";
-import { WebStandardStreamableHTTPServerTransport } from "npm:@modelcontextprotocol/sdk@1.30.1/server/webStandardStreamableHttp.js";
+import { Server } from "npm:@modelcontextprotocol/sdk@1.32.3/server/index.js";
+import { WebStandardStreamableHTTPServerTransport } from "npm:@modelcontextprotocol/sdk@1.32.3/server/webStandardStreamableHttp.js";
 import {
   CallToolRequestSchema,
   GetPromptRequestSchema,
@@ -50,8 +50,8 @@ import {
   ListResourceTemplatesRequestSchema,
   ListToolsRequestSchema,
   ReadResourceRequestSchema,
-} from "npm:@modelcontextprotocol/sdk@1.30.1/types.js";
-import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
+} from "npm:@modelcontextprotocol/sdk@1.32.3/types.js";
+import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { readBoundedText } from "../_shared/body.ts";
 import { delegatedClient } from "../_shared/delegated.ts";
 import { logLine } from "../_shared/log.ts";
@@ -74,7 +74,7 @@ import {
 export const LIMITS = { inputBytes: 64 * 1024, outputBytes: 256 * 1024, deadlineMs: 15_000 };
 
 /** #2393 — the SDK version these handlers and their tests were written against. */
-export const SDK_VERSION = "1.30.1";
+export const SDK_VERSION = "1.32.3";
 
 /** #2393 — the first protocol version whose clients read structuredContent. */
 const STRUCTURED_SINCE = "2025-06-18";

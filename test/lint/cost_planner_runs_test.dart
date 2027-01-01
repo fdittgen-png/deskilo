@@ -44,7 +44,7 @@ void main() {
     expect(out, contains('api docs: 4 cases passed'));
   });
 
-  test('#5218 the app page says it is opening until the first frame', () {
+  test('the app page says how far its start is until the first frame, and why it failed', () {
     final node = Process.runSync('node', ['--version']);
     if (node.exitCode != 0) {
       markTestSkipped('node is not on PATH');
@@ -53,16 +53,16 @@ void main() {
     final r = Process.runSync('node', ['tool/web/boot_status_test.mjs']);
     final out = '${r.stdout}${r.stderr}'.trim();
     expect(r.exitCode, 0, reason: out);
-    expect(out, contains('boot status: 10 cases passed'));
+    expect(out, contains('boot status: 30 cases passed'));
   });
 
   // The scripts that lay out the published web builds, each with the number of
   // cases it has today: one that no longer runs is seen.
   for (final (script, cases) in const [
-    ('versioned_build_test.mjs', 7),
+    ('versioned_build_test.mjs', 12),
     ('build_layout_test.mjs', 4),
     ('earlier_builds_test.mjs', 10),
-    ('demo_smoke_test.mjs', 13),
+    ('demo_smoke_test.mjs', 15),
     ('versioned_entry_test.mjs', 3),
     ('site_builder_test.mjs', 13),
     ('site_smoke_test.mjs', 7),
@@ -95,5 +95,15 @@ void main() {
     // At least as many as today: a new case needs no change here, one that no longer runs is seen.
     final passed = RegExp(r'browser walk: (\d+) cases passed').firstMatch(out)?.group(1);
     expect(int.parse(passed ?? '0'), greaterThanOrEqualTo(43), reason: out);
+  });
+
+  test('the Obscura tools take only the pinned release and serve only the build', () {
+    final node = Process.runSync('node', ['--version']);
+    if (node.exitCode != 0) {
+      markTestSkipped('node is not on PATH');
+      return;
+    }
+    final r = Process.runSync('node', ['tool/web/obscura/obscura_test.mjs']);
+    expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}'.trim());
   });
 }

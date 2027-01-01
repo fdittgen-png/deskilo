@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Demo runs in its own root container (DemoWorkspace), so a seam the app wires in main.dart reaches no Demo screen
-// unless the Demo wires it too. A seam main wires is in the Demo's container, or the Demo overrides its provider with
+// The Demo runs in its own root container (DemoWorkspace), so a seam the app wires in whole_app.dart reaches no Demo
+// screen unless the Demo wires it too. A seam the app wires is in the Demo's container, or the Demo overrides its provider with
 // a Demo adapter, or it stands below with the reason the Demo keeps the provider's own default. Settings › Devices
 // once listed no board in the Demo for want of `deviceScopeFromApp`.
 import 'dart:io';
@@ -40,7 +40,7 @@ Map<String, String?> _definedSeams() {
   final mayDefine = RegExp(r'From[A-Z]\w*\s*=');
   final definition = RegExp(r'\b([a-z]\w*From[A-Z]\w*)\s*=(?:\s*(\w+Provider)\s*\.override)?');
   final out = <String, String?>{};
-  for (final f in handWrittenDartFiles('lib')) {
+  for (final f in appAndPackageFiles()) {
     final text = f.readAsStringSync();
     if (!text.contains(mayDefine)) continue;
     for (final m in definition.allMatches(text)) {
@@ -56,10 +56,10 @@ String _demoCode() => [
 ].join('\n');
 
 void main() {
-  final main = File('lib/main.dart').readAsStringSync();
+  final app = File('lib/app/whole_app.dart').readAsStringSync();
   final defined = _definedSeams();
   final demo = _demoCode();
-  final seams = {for (final m in _seamName.allMatches(main)) m.group(1)!}
+  final seams = {for (final m in _seamName.allMatches(app)) m.group(1)!}
     ..retainWhere(defined.containsKey);
 
   /// Whether the Demo overrides [provider] itself (a Demo adapter in place of the app's).
@@ -67,12 +67,12 @@ void main() {
       provider != null &&
       RegExp('\\b$provider\\b(\\([^)]*\\))?\\s*\\.override').hasMatch(demo);
 
-  test('main wires seams (the scan finds them)', () {
+  test('the app wires seams (the scan finds them)', () {
     expect(seams, contains('deviceScopeFromApp'));
     expect(seams.length, greaterThan(20));
   });
 
-  test('every seam main wires reaches the Demo, or the Demo keeps the default for a stated reason', () {
+  test('every seam the app wires reaches the Demo, or the Demo keeps the default for a stated reason', () {
     final missing = [
       for (final seam in seams.toList()..sort())
         if (!RegExp('\\b$seam\\b').hasMatch(demo) &&

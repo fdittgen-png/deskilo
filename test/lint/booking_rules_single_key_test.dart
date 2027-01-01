@@ -11,7 +11,7 @@ import 'lint_sources.dart';
 void main() {
   test('no client writes the whole booking_rules object', () {
     final hits = scanLines(
-      handWrittenDartFiles('lib'),
+      appAndPackageFiles(),
       (line) => line.contains("'booking_rules': rules") ||
           line.contains("update({'booking_rules'"),
     );

@@ -46,3 +46,5 @@ lib/features/workspace/presentation/widgets/cost_allocation_rule_form.dart: 2
 lib/features/workspace/presentation/widgets/holiday_import_sheet.dart: 1
 lib/features/workspace/presentation/widgets/public_holidays_sheet.dart: 1
 lib/features/workspace/presentation/widgets/setup_hours_step.dart: 1
+packages/deskilo_invoice_model/lib/src/vat_declaration_period.dart: 6
+packages/deskilo_invoice_model/lib/src/vat_rate.dart: 1

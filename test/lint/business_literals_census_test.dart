@@ -95,7 +95,7 @@ void main() {
   });
 
   test('the census only falls: no file gains a literal, and a fall is written down', () {
-    final actual = census(handWrittenDartFiles('lib'));
+    final actual = census(appAndPackageFiles());
     if (_write) {
       final keys = actual.keys.toList()..sort();
       File(_baselinePath).writeAsStringSync([

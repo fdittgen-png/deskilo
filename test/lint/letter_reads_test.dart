@@ -78,7 +78,7 @@ Future<void> printIt(WidgetRef ref) async {
 
   test('every file that draws a letter reads the template first', () {
     final sources = {
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         f.path.replaceAll(r'\', '/'): f.readAsStringSync(),
     };
     expect(

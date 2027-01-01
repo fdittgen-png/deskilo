@@ -168,11 +168,12 @@ export const CAPABILITIES = [
   {
     "id": "recovery.database_restore",
     "status": "shipped",
-    "outcome": "A dump of the public and auth schemas restores into a fresh database with equal counts and a clean reconciliation.",
+    "outcome": "An operator writes the rows and the accounts of an installation to a folder, and brings them into a new installation with equal counts and a clean reconciliation.",
     "features": [],
-    "prerequisites": "Someone responsible for taking and keeping the dumps, per the operations guide.",
-    "limitations": "The default CI drill restores public and auth database schemas and checks counts, tenant separation and reconciliation, including deliberate damage. It does not restore Storage objects or prove the Auth service configuration; the separate application rehearsal is recovery.storage_auth.",
+    "prerequisites": "Someone responsible for taking and keeping the backups, per the operations guide. The way back needs an installation without a business, made by the migrations of the same version.",
+    "limitations": "The default CI drill calls scripts/backup.py out and in, and checks counts, tenant separation and reconciliation, including deliberate damage. The backup holds no files of Storage, no secrets of the Vault and no sessions, and the drill does not prove the Auth service configuration; the separate application rehearsal is recovery.storage_auth.",
     "evidence": [
+      "unit:gated",
       "local_integration:gated"
     ]
   },

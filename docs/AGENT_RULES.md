@@ -50,6 +50,7 @@ Read the first row and the row of your change, not the whole file.
 - No third-party tracking, no GPL dependencies (ADR 0009). FCM is the push transport (ADR 0011).
 - A comment states the invariant the code keeps, not the ticket that asked for it: the issue number goes in the commit message, where blame finds it. A reader should learn what a condition means without opening the tracker. New code follows this from the merge of this rule; existing comments are not swept.
 - A public top-level declaration in `lib/` has a reader outside its file; otherwise it is `_private`, or `@visibleForTesting` when tests read it (`test/lint/public_surface_test.dart`, #2384). Nothing in `lib/` is dead or read only by tests (`test/lint/dead_code_test.dart`, #2383), and every file of `lib/` is reached from `lib/main.dart` or named with who reads it (`test/lint/unreached_files_test.dart`, #5161). `dart run tool/dead_code.dart [--surface|--reach]` lists the findings.
+- A lint test that walks `lib/` walks the packages too (`appAndPackageFiles` in `test/lint/lint_sources.dart`, or `packageLibRoots` in `tool/lib_roots.dart`), or stands in the list of `test/lint/rules_read_packages_test.dart` with the reason why no package can have what it looks for. A package in `pubspec.yaml` is imported, or named with what runs it (`test/lint/declared_packages_test.dart`, #5858).
 
 ## No hardcoded values — every configurable value has a UI point (#2476)
 
@@ -273,7 +274,7 @@ signal that the later one must take the next number.
 - Producer + consumer ship together — never merge the reader half of a feature without the writer.
 - If a fix adds an affordance (button, banner), a test must tap it.
 - Structural widget tests only — no platform-baselined golden PNGs.
-- Fakes over mocks for the service layer; `mocktail` only for widget-level callbacks.
+- Fakes over mocks: a callback is a closure that notes what it was called with; no mocking package is installed.
 - **Every nested surface is reached, excluded or held as debt (#5219, UX-01).** A task, sheet, dialog, choice menu or
   picker opened over a page is found in the syntax tree of lib (`tool/nested_surfaces/scan.dart`); a test reaches it by
   naming the widget it builds or the public function that opens it. The rest is debt in
@@ -525,6 +526,11 @@ server inherits the environment the SESSION was started with, so a restart is re
 The `--exclude-tool dart_format --exclude-tool dart_fix` flags in that file are a **no-op**:
 both tools were removed upstream and are absent from 1.1.1's fourteen. They are kept as a
 statement of intent should a future build reinstate them; they enforce nothing today.
+
+**Obscura** (`obscura`) is a small headless browser with an MCP server, for looking at the web app without Chrome or
+Edge: read, press, type, take a picture. It fetches its pinned release at the first start and needs `node` only. The app
+runs in it through `tool/web/obscura/serve.mjs`, not from a deployed address; how, and what stays on Playwright's
+Chromium, is in `tool/web/obscura/README.md`. A picture from it is never evidence for a gate.
 
 **Supabase.** The tracked allow-list holds read-only tools only (`list_migrations`,
 `list_tables`, `get_advisors`, …). `execute_sql`, `apply_migration` and

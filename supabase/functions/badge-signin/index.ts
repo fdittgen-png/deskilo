@@ -25,7 +25,7 @@
 // attempt log, which nothing outside the service role can read.
 
 import { env as readEnv, KEYS } from "../_shared/config.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { describeError, logLine } from "../_shared/log.ts";
 import { guard } from "../_shared/serve.ts";
 import { handle } from "./handler.ts";

@@ -30,7 +30,7 @@ List<int> undirectedOrders(String source) {
 void main() {
   test('every order of a server read names its direction', () {
     final hits = [
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         for (final line in undirectedOrders(f.readAsStringSync()))
           '${f.path}:$line',
     ];

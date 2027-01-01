@@ -11,6 +11,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../tool/lib_roots.dart';
 import 'lint_sources.dart';
 
 /// The one file that may call the framework's date pickers.
@@ -20,13 +21,15 @@ final _frameworkPicker = RegExp(r'\bshow(?:DateRange|Date)Picker\(');
 
 /// A Monday written into presentation: `weekday - 1` offsets and
 /// `DateTime.monday`.
-final _mondayArithmetic = RegExp(r'\.weekday\s*-\s*1\b|\bDateTime\.monday\b');
+/// What a board of a package starts its weeks on where its host does not say (`firstWeekday = DateTime.monday`) is no such
+/// Monday, because no board of the app may leave it to that (the last test here).
+final _mondayArithmetic = RegExp(r'\.weekday\s*-\s*1\b|(?<!firstWeekday = )\bDateTime\.monday\b');
 
 /// A weekday initial cut from a name: `substring(0, 1)` beside a weekday.
 final _substringInitial = RegExp(r'weekday\w*\W.*\.substring\(0,\s*1\)', caseSensitive: false);
 
 Iterable<File> _presentation() =>
-    handWrittenDartFilesIn(['lib/features', 'lib/core/ui']);
+    handWrittenDartFilesIn(['lib/features', 'lib/core/ui', ...packageLibRoots()]);
 
 List<String> _hits(RegExp pattern, {String? except}) {
   final found = <String>[];
@@ -72,5 +75,16 @@ void main() {
           'WeekdayHeaderRow): a first letter is not one code unit everywhere '
           'and two days share it (#3648)',
     );
+  });
+
+  // #5858 -- the chart of a project said nothing, and began every reader's week on Monday
+  test('every board of the app is told where the week starts', () {
+    final board = RegExp(r'\bBoardController(?:\.everyWeek)?\((?!\s*\{)');
+    final silent = [
+      for (final f in handWrittenDartFiles('lib'))
+        for (final (code, m) in board.allMatches(f.readAsStringSync()).map((m) => (m.input, m)))
+          if (!code.substring(m.end, code.indexOf(';', m.end)).contains('firstWeekday:')) f.path,
+    ];
+    expect(silent, isEmpty, reason: 'hand it the week of the business (BoardOptions.firstWeekday) or of the reader (weekStartOf)');
   });
 }

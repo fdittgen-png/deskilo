@@ -9141,6 +9141,7 @@ Map<String, _Getter> _part12() => {
   'kioskGateReject': (l) => l.kioskGateReject,
   'languageNamePL': (l) => l.languageNamePL,
   'languageNamePT': (l) => l.languageNamePT,
+  'laterPartLoading': (l) => l.laterPartLoading,
   'leaseCommitmentMatched': (l) => l.leaseCommitmentMatched,
   'leaseMatchReverse': (l) => l.leaseMatchReverse,
   'leaseSettleDue': (l) => l.leaseSettleDue,

@@ -696,7 +696,7 @@ Deno.test("#2393 the SDK is the version the conformance tests ran against, in ev
   const versions = [...source.matchAll(/npm:@modelcontextprotocol\/sdk@([0-9.]+)\//g)].map((m) => m[1]);
   assert(versions.length >= 3);
   for (const v of versions) assertEquals(v, SDK_VERSION, "bump SDK_VERSION only after the conformance run");
-  assertEquals(SDK_VERSION, "1.30.1");
+  assertEquals(SDK_VERSION, "1.32.3");
 });
 
 Deno.test("#2393 tools/list matches the reviewed golden: names, titles, annotations, schema digests", async () => {
@@ -713,7 +713,7 @@ Deno.test("#2393 tools/list matches the reviewed golden: names, titles, annotati
   }
   const golden = JSON.parse(await Deno.readTextFile(goldenUrl));
   assertEquals(current, golden,
-    "a contract change reached tools/list: review it, then UPDATE_GOLDEN=1 deno test --allow-all supabase/functions/deskilo-mcp/index_test.ts");
+    "a contract change reached tools/list: review it, then UPDATE_GOLDEN=1 deno test --allow-all --lock=supabase/functions/deno.lock --frozen supabase/functions/deskilo-mcp/index_test.ts");
 });
 
 const PLACE_RENDER = JSON.stringify({

@@ -17,7 +17,7 @@
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { REFUSED_CODE } from "../_shared/webhook_guard.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { CORS, preflight } from "../_shared/cors.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 import { ok, refuse } from "../_shared/respond.ts";

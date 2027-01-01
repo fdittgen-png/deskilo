@@ -17,12 +17,13 @@
 
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../tool/lib_roots.dart';
 import 'lint_sources.dart';
 
 void main() {
   test('Platform.isX only inside core/ seams', () {
     final violations = scanLines(
-      handWrittenDartFilesIn(['lib/features', 'lib/app']),
+      handWrittenDartFilesIn(['lib/features', 'lib/app', ...packageLibRoots()]),
       (line) => line.contains('Platform.is'),
     );
     expect(

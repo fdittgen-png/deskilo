@@ -18219,6 +18219,8 @@
   "lateDepositSettled": "Vermerkt",
   "lateDepositsIntro": "Diese Termine wurden nicht gehalten: Das Geld bleibt ein Guthaben der Kundin oder des Kunden, bis Sie angeben, ob es erstattet wurde oder als Guthaben bleibt.",
   "lateDepositsTitle": "Anzahlungen, die nach dem Ende ihrer Reservierung bezahlt wurden",
+  "laterPartLoading": "Dieser Teil von DesKilo wird geladen …",
+  "laterPartShare": "Dieser Teil von DesKilo wird geladen … {percent}",
   "leaseActivate": "Mietvertrag aktivieren",
   "leaseAdd": "Mietvertrag hinzufügen",
   "@leaseAdd": {

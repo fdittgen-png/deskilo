@@ -35343,6 +35343,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lateDepositsTitle => 'Deposits paid after their hold ended';
 
   @override
+  String get laterPartLoading => 'Loading this part of DesKilo…';
+
+  @override
+  String laterPartShare(String percent) {
+    return 'Loading this part of DesKilo… $percent';
+  }
+
+  @override
   String get leaseActivate => 'Activate lease';
 
   @override

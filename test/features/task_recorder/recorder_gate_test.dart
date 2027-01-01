@@ -6,7 +6,6 @@
 // and that a device without a recording fetches nothing at the start.
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io' show File;
 
 import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/session/session_source.dart';
@@ -31,6 +30,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/first_download.dart';
 import '../../helpers/memory_recorder_log_backend.dart';
 import '../../helpers/pump_app.dart';
 import 'fixtures/guide_player_app.dart';
@@ -65,59 +65,6 @@ const _light = {
   'packages/deskilo_task_guide_ui/lib/window_observer.dart':
       'the navigator says when a window opens',
 };
-
-/// The imports, exports and parts of a file that are loaded with it; those
-/// behind `deferred as` are not.
-final _directive = RegExp(
-  r'''^(?:import|export|part)\s+(?!of\b)([^;]*);''',
-  multiLine: true,
-);
-
-/// The file `uri` names in `from`, or null for one outside this repository.
-String? _fileOf(String from, String uri) {
-  for (final (prefix, folder) in const [
-    ('package:deskilo/', 'lib/'),
-    ('package:deskilo_task_recording/', 'packages/deskilo_task_recording/lib/'),
-    ('package:deskilo_task_guide_ui/', 'packages/deskilo_task_guide_ui/lib/'),
-  ]) {
-    if (uri.startsWith(prefix)) return '$folder${uri.substring(prefix.length)}';
-  }
-  if (uri.contains(':')) return null;
-  return Uri.parse(from).resolve(uri).path;
-}
-
-/// Every file reached from `start` with the first download, each with the
-/// file that led to it.
-Map<String, String?> _firstDownload(String start) {
-  final cameFrom = <String, String?>{start: null};
-  final open = [start];
-  while (open.isNotEmpty) {
-    final path = open.removeLast();
-    final file = File(path);
-    if (!file.existsSync()) continue;
-    for (final directive in _directive.allMatches(file.readAsStringSync())) {
-      final words = directive.group(1)!;
-      if (words.contains(' deferred as ')) continue;
-      // Every branch of a conditional import counts: one of them is the web's.
-      for (final uri in RegExp("'([^']+)'").allMatches(words)) {
-        final next = _fileOf(path, uri.group(1)!);
-        if (next == null || cameFrom.containsKey(next)) continue;
-        cameFrom[next] = path;
-        open.add(next);
-      }
-    }
-  }
-  return cameFrom;
-}
-
-/// The way from the start of the app to `path`, one file under the other.
-String _wayTo(Map<String, String?> cameFrom, String path) {
-  final way = <String>[];
-  for (String? at = path; at != null; at = cameFrom[at]) {
-    way.insert(0, at);
-  }
-  return way.join('\n    -> ');
-}
 
 /// Whether `path` belongs to the recorder or to one of its two packages.
 bool _ofRecorder(String path) =>
@@ -161,8 +108,8 @@ class _Account extends Notifier<String?> {
 final _accountProvider = NotifierProvider<_Account, String?>(_Account.new);
 
 void main() {
-  test('the first download holds of the recorder only its light files', () {
-    final reached = _firstDownload('lib/main.dart');
+  test('the first download of the app holds of the recorder only its light files', () {
+    final reached = firstDownload('lib/app/whole_app.dart');
     expect(reached, contains('lib/app/app.dart'), reason: 'the way is followed');
     final heavy = [
       for (final path in reached.keys)
@@ -171,7 +118,7 @@ void main() {
     expect(
       heavy,
       isEmpty,
-      reason: heavy.map((path) => _wayTo(reached, path)).take(3).join('\n\n'),
+      reason: heavy.map((path) => wayTo(reached, path)).take(3).join('\n\n'),
     );
     expect(
       _light.keys.where((path) => !reached.containsKey(path)),

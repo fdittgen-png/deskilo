@@ -34,7 +34,7 @@ final _read = RegExp(r'\.\s*(?:read|watch)\(\s*fileSaverProvider\s*\)');
 void main() {
   test('the files reading the untyped local save only shrink', () {
     final naming = [
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         if (!_allowed.contains(f.path) &&
             scanLines([f], (line) => line.contains(_seam)).isNotEmpty)
           f.path,
@@ -60,7 +60,7 @@ void main() {
       'desktop, only fall', () {
     var reads = 0;
     final where = <String>[];
-    for (final f in handWrittenDartFiles('lib')) {
+    for (final f in appAndPackageFiles()) {
       if (_allowed.contains(f.path) || f.path.startsWith('lib/core/files/')) {
         continue;
       }

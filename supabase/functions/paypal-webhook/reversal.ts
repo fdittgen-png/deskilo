@@ -21,7 +21,7 @@
 // says, so a report that was missed heals with the next one. What PayPal refuses
 // for good leaves what the event itself says; a passing failure is a 5xx.
 import { chosenDateStop } from "../_shared/chosen_date.ts";
-import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { captureIdOf, disputedCaptures, isDisputeEvent, processesEvents, REFUND_EVENTS, relatedOrderOf, reversalReason } from "./event_rules.ts";
 import { carriesSignature, type PaypalConfig, paypalConfig, PaypalUnanswered, verifyMessage, withEnvironment } from "./account.ts";
 import { AdjustmentsUnread, keepReport, type KeptPayment, readJson, readOver } from "../_shared/payment_adjustments.ts";

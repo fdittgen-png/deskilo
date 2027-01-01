@@ -18219,6 +18219,8 @@
   "lateDepositSettled": "Annotato",
   "lateDepositsIntro": "Questi appuntamenti non sono stati mantenuti: il denaro resta un credito del cliente finché non indica se è stato rimborsato o resta come credito.",
   "lateDepositsTitle": "Acconti pagati dopo la fine della prenotazione",
+  "laterPartLoading": "Caricamento di questa parte di DesKilo…",
+  "laterPartShare": "Caricamento di questa parte di DesKilo… {percent}",
   "leaseActivate": "Attiva il contratto",
   "leaseAdd": "Aggiungi un contratto",
   "@leaseAdd": {

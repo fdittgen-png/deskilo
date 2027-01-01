@@ -20,7 +20,7 @@ import { ok, refuse, refuseDb } from "../_shared/respond.ts";
 import { safeFetch } from "../_shared/safe_fetch.ts";
 import { sameSecret } from "../_shared/same_secret.ts";
 import { guard } from "../_shared/serve.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 
 const FN = "business-outbox";
 

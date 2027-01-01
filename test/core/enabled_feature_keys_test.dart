@@ -29,6 +29,7 @@ void main() {
       WorkspaceFeature.accountingConnectors.dbKey,
     );
     expect(accountingPeriodsKey, WorkspaceFeature.accountingPeriods.dbKey);
+    expect(demoModeKey, WorkspaceFeature.demoMode.dbKey);
   });
 
   test('unwired, a question is answered with the registry default', () {
@@ -44,6 +45,13 @@ void main() {
     expect(
       featureOn(null, accountingBookKey, byDefault: false),
       defaults.contains(WorkspaceFeature.accountingBook),
+    );
+  });
+
+  test('before anybody is signed in, the Demo is offered as the registry says for no business', () {
+    expect(
+      featureOn(null, demoModeKey, byDefault: true),
+      effectiveFeatures(resolveEnabledFeatures(platformFeaturesOnByDefault)).contains(WorkspaceFeature.demoMode),
     );
   });
 

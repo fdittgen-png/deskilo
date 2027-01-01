@@ -11,7 +11,7 @@
 //
 // This ratchet counts what is left: `== 'x'`, `!= 'x'`, `case 'x':` and
 // `'x' =>` on a snake-case literal, in code lines (comments skipped) of every
-// file under a `presentation/` or `application/` directory of lib/.
+// file under a `presentation/` or `application/` directory of lib/, and of a package that draws.
 //
 //  * a file listed in `wire_literal_compare_budget.txt` may not exceed its
 //    count;
@@ -28,6 +28,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../tool/lib_roots.dart';
 import 'literal_ratchet.dart';
 
 const _budgetFile = 'test/lint/wire_literal_compare_budget.txt';
@@ -45,9 +46,16 @@ const _allowed = <String, String>{
   'join': "the invitation link's URI host",
 };
 
+/// #5858 -- the packages that draw on a screen, which take Flutter for it. The others hold what `domain/` holds in lib/: the
+/// decoders and the values themselves, which this rule does not count there either.
+final _drawing = [
+  for (final root in packageLibRoots())
+    if (File('$root/../pubspec.yaml').readAsStringSync().contains(RegExp(r'^  flutter:$', multiLine: true))) root,
+];
+
 bool _inScope(String path) {
   final p = path.replaceAll('\\', '/');
-  return (p.contains('/presentation/') || p.contains('/application/')) &&
+  return (p.startsWith('packages/') || p.contains('/presentation/') || p.contains('/application/')) &&
       !p.endsWith('.g.dart') &&
       !p.endsWith('.freezed.dart');
 }
@@ -66,7 +74,7 @@ int countWireCompares(Iterable<String> lines) {
 
 Map<String, int> _measure() {
   final out = <String, int>{};
-  for (final f in filesUnder(['lib'])) {
+  for (final f in filesUnder(['lib', ..._drawing])) {
     if (!_inScope(f.path)) continue;
     final n = countWireCompares(codeLines(f));
     if (n > 0) out[f.path] = n;
@@ -120,6 +128,11 @@ void main() {
       ]),
       4,
     );
+  });
+
+  test('the packages that draw are found by what they take', () {
+    expect(_drawing, contains('packages/schedule_board/lib'));
+    expect(_drawing, isNot(contains('packages/deskilo_invoice_model/lib')));
   });
 
   test('wire-literal comparisons: nothing grows, a fall is recorded', () {

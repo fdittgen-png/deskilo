@@ -26,7 +26,7 @@ const _unexplainedBudget = 5;
 void main() {
   final ignore = RegExp(r'//\s*ignore(_for_file)?:');
   final hits = scanLines(
-    handWrittenDartFiles('lib'),
+    appAndPackageFiles(),
     ignore.hasMatch,
     skipComments: false,
   );

@@ -398,7 +398,7 @@ void f(l10n, r) {
 
   test('the last branch of a list of refusals says that the cause is not known', () {
     final found = <String, int>{};
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       final source = file.readAsStringSync();
       if (!source.contains(_refusalType)) continue;
       final path = file.path.replaceAll('\\', '/');

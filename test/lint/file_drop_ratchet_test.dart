@@ -21,7 +21,7 @@ void main() {
   test('every picker caller takes a dropped file too, or is on the shrinking '
       'list', () {
     final without = <String>{};
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       final path = file.path.replaceAll(r'\', '/');
       if (path == 'lib/core/files/file_picker.dart') continue;
       final text = file.readAsStringSync();

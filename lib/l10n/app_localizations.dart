@@ -53408,6 +53408,18 @@ abstract class AppLocalizations {
   /// **'Deposits paid after their hold ended'**
   String get lateDepositsTitle;
 
+  /// #5830 A part of the web app that is fetched when it is opened: it is on its way.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading this part of DesKilo…'**
+  String get laterPartLoading;
+
+  /// #5830 The same, with how much of it has arrived, in the percent form of the language (42%, 42 %).
+  ///
+  /// In en, this message translates to:
+  /// **'Loading this part of DesKilo… {percent}'**
+  String laterPartShare(String percent);
+
   /// Recording and showing a premises lease: "Activate lease"
   ///
   /// In en, this message translates to:

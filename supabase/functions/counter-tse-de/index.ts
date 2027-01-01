@@ -3,7 +3,7 @@
 // #4369 (CS7, slice 2) -- the German till's TSE endpoint. The cashier's own access token asks for the sale's
 // transaction (their rights, checked by the database); the service role reads the business's fiskaly secrets and
 // records what the TSE answered.
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { guard } from "../_shared/serve.ts";
 import { type AsCashier, handle } from "./handler.ts";

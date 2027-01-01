@@ -27,6 +27,14 @@ const _machineMoney =
     'a machine file: the point-decimal, locale-independent money/tax text of '
     'a versioned export, identical whoever clicks Export';
 
+const _englishPaper =
+    'the English words a paper falls back to where its caller hands it none; the app hands it the words and the '
+    'formats of its language';
+
+const _formName =
+    'the name of a line in the catalogue of a VAT return without a form of its own, in the English every country '
+    'without one gets';
+
 /// Every file that may hold a kind, with its pinned count.
 const _allowed = <String, Map<String, Allowed>>{
   'toStringAsFixed(': {
@@ -63,6 +71,41 @@ const _allowed = <String, Map<String, Allowed>>{
       2,
       'a star average with one decimal; a rating is not a rate or an amount',
     ),
+    'packages/deskilo_accounting_interchange/lib/src/saf_t_writer.dart': (1, _machineMoney),
+    'packages/deskilo_invoice_model/lib/src/vat_rate.dart': (
+      1,
+      'the plain text of a rate too small or too large for toString, read back by the exact parser, not a display',
+    ),
+    'packages/deskilo_invoice_model/lib/src/report_strings.dart': (2, _englishPaper),
+    'packages/deskilo_jurisdiction_ch/lib/src/ech0217_writer.dart': (
+      1,
+      'a machine file: the Swiss VAT return (eCH-0217) states the rate with two decimals',
+    ),
+    'packages/deskilo_jurisdiction_es/lib/src/vat_register_es_sii.dart': (
+      1,
+      'a machine file: the Spanish VAT register (SII) states the rate with two decimals',
+    ),
+    'packages/deskilo_jurisdiction_es/lib/src/verifactu_xml.dart': (
+      1,
+      'a machine file: VERI*FACTU states the rate with two decimals',
+    ),
+    'packages/deskilo_jurisdiction_it/lib/src/it_registers.dart': (
+      1,
+      'a machine file: the Italian register of the takings states the rate with two decimals',
+    ),
+    'packages/deskilo_jurisdiction_it/lib/src/fatturapa_text.dart': (
+      1,
+      'a machine file: the RateType of the FatturaPA has two decimals',
+    ),
+    'packages/deskilo_money_kernel/lib/src/number_text.dart': (
+      2,
+      'the canonical text of a rate that the machine files share (`percentText`); a screen has AppFormat.ratePercent',
+    ),
+    'packages/deskilo_vat_declaration/lib/src/vat_form_catalogue.dart': (1, _formName),
+    'packages/deskilo_xlsx/lib/src/xlsx.dart': (
+      2,
+      'a machine file: the number of a cell and the width of its column; Excel shows it in the format of its reader',
+    ),
   },
   'a rate built with a literal %': {
     'lib/core/documents/deposit_wording.dart': (
@@ -98,6 +141,21 @@ const _allowed = <String, Map<String, Allowed>>{
     'lib/features/directory/data/supabase_public_discovery_repository.dart': (
       1,
       'a machine key: the SQL LIKE wildcard of a search',
+    ),
+    'packages/deskilo_accounting_interchange/lib/src/saf_t_writer.dart': (1, _machineMoney),
+    'packages/deskilo_accounting_interchange/lib/src/fec_writer.dart': (
+      1,
+      'a machine file: the label of a line of the FEC, in the French of a French journal',
+    ),
+    'packages/deskilo_document_model/lib/layout_units.dart': (
+      1,
+      'a machine file: the unit of a length in a stored layout',
+    ),
+    'packages/deskilo_invoice_model/lib/src/report_strings.dart': (1, _englishPaper),
+    'packages/deskilo_vat_declaration/lib/src/vat_form_catalogue.dart': (1, _formName),
+    'packages/deskilo_xlsx/lib/src/xlsx_number.dart': (
+      1,
+      'the text of a cell somebody filled in, handed to the importer that reads it, not a display',
     ),
   },
   'a raw ISO day in displayed text': {},
@@ -244,7 +302,7 @@ void main() {
   });
 
   final files = [
-    for (final f in handWrittenDartFiles('lib'))
+    for (final f in appAndPackageFiles())
       if (!_boundary.contains(f.path.replaceAll(r'\', '/'))) File(f.path),
   ];
   final counted = countLiterals(files, _kinds);

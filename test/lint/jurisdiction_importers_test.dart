@@ -8,7 +8,7 @@
 // RATCHET over comment-free source, matched on the whole joined code (a URI
 // split over lines, a conditional import, a country added tomorrow all count;
 // only the contract and the standards packages are exempt): the files outside
-// the composition that still import a country add-on may only fall. Today's
+// the composition, those of the other packages included (#5858), that still import a country add-on may only fall. Today's
 // three are checklist items of #3429 (the GB MTD boxes, the Italian stamp duty
 // and register).
 import 'dart:io';
@@ -61,10 +61,10 @@ void main() {
 
   test('only the compositions import a country add-on; the rest only falls', () {
     final found = <String>{
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         if (!f.uri.pathSegments.last.startsWith('installed_') &&
             _countryAddOn.hasMatch(_codeOf(f.path)))
-          f.path.replaceFirst(RegExp(r'^.*?(?=lib/)'), ''),
+          f.path,
     };
     expect(
       found.difference(_importers.keys.toSet()),
