@@ -6,7 +6,9 @@
 // a later read sweeps again. Counted over HTTP on the real repository.
 import 'dart:async';
 
+import 'package:deskilo/core/backend/operation_context.dart';
 import 'package:deskilo/core/demo/data/stores.dart';
+import 'package:deskilo/features/reservations/data/context_reservation_repository.dart';
 import 'package:deskilo/features/reservations/data/supabase_reservation_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -15,11 +17,20 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 const _json = {'content-type': 'application/json'};
 
+/// The context of the one business, as far as a window read asks for it.
+class _HereAndNow extends Fake implements WorkspaceContext {
+  @override
+  WorkspaceTarget get target => WorkspaceTarget.local(installationId: 'here', workspaceId: 'ws-a');
+
+  @override
+  String get cacheNamespace => 'here:ws-a:ada';
+}
+
 void main() {
   late int sweeps;
   late Completer<void> gate;
 
-  SupabaseReservationRepository repo() {
+  SupabaseClient server() {
     final client = SupabaseClient(
       'https://reservations.example',
       'anon',
@@ -39,7 +50,21 @@ void main() {
       authOptions: const AuthClientOptions(autoRefreshToken: false),
     );
     addTearDown(client.dispose);
-    return SupabaseReservationRepository(client, InMemoryCacheStore());
+    return client;
+  }
+
+  SupabaseReservationRepository repo() => SupabaseReservationRepository(server(), InMemoryCacheStore());
+
+  /// The repository as the app builds it: each window read goes through the client of its workspace.
+  ContextReservationRepository ofTheApp({bool Function(String)? waits}) {
+    final client = server();
+    return ContextReservationRepository(
+      client,
+      InMemoryCacheStore(),
+      context: () async => _HereAndNow(),
+      clientFor: (_) => client,
+      waits: waits,
+    );
   }
 
   setUp(() {
@@ -61,6 +86,18 @@ void main() {
     await pumpEventQueue();
     gate.complete();
     await Future.wait(reads);
+    expect(sweeps, 1);
+  });
+
+  test('the reads of the app share one sweep too, and whoever waits to be let in sweeps nothing (#5759)', () async {
+    gate.complete();
+    final day = DateTime.utc(2026, 10, 31);
+    Future<void> reads(SupabaseReservationRepository r) => Future.wait([
+      for (var i = 0; i < 4; i++) r.fetchWindow('ws-a', from: day.add(Duration(days: i)), to: day.add(Duration(days: i + 1))),
+    ]);
+    await reads(ofTheApp());
+    expect(sweeps, 1);
+    await reads(ofTheApp(waits: (id) => id == 'ws-a'));
     expect(sweeps, 1);
   });
 

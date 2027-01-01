@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/active_settings.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/report_editor/bi_report_commands.dart';
 import '../../application/report_editor/bi_report_editor.dart';
@@ -88,6 +89,7 @@ class _ReportProperties extends ConsumerWidget {
           maxLength: BiSavedView.maxName,
           onChanged: editor.rename,
         ),
+        const FormGap(),
         BiSyncedField(
           key: ValueKey('bi-prop-page-title-${page.id}'),
           value: page.title,
@@ -151,6 +153,7 @@ class _VisualProperties extends ConsumerWidget {
           onChanged: (t) =>
               bind((v) => biSetStyle(v, 'title', t.trim()), merge: 'title-$id'),
         ),
+        const FormGap(),
         BiSyncedField(
           key: ValueKey('bi-prop-description-$id'),
           value: visual.style.description ?? '',
@@ -161,6 +164,7 @@ class _VisualProperties extends ConsumerWidget {
             merge: 'description-$id',
           ),
         ),
+        const FormGap(),
         if (visual.type == BiVisualType.text)
           BiSyncedField(
             key: ValueKey('bi-prop-text-$id'),

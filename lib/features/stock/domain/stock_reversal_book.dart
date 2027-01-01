@@ -50,6 +50,14 @@ class StockReversalBook {
   /// Each logical return: its content and what it answered.
   final Map<String, ({String digest, StockReturnResult result})> _returns = {};
 
+  /// What was written about the goods of each movement that a return wrote.
+  final Map<String, String> _notes = {};
+
+  /// The words of the returns of [movementId], and of the return that it is itself, by the movement each wrote.
+  Map<String, String> notesOf(String movementId) => {
+    for (final id in [movementId, for (final e in _bySource[movementId] ?? const <StockReversalEntry>[]) e.movementId]) id: ?_notes[id],
+  };
+
   ExactQuantity _reversed(String movementId) => [
     for (final e in _bySource[movementId] ?? const <StockReversalEntry>[]) e.quantity,
   ].fold(ExactQuantity.zero, (a, b) => a + b);
@@ -172,6 +180,7 @@ class StockReversalBook {
         ),
       );
       movementIds.add(row.id);
+      if (p.line.note.trim() case final note when note.isNotEmpty) _notes[row.id] = note;
       (_bySource[p.source.id] ??= []).add(
         StockReversalEntry(returnId: returnId, lineId: p.line.lineId, kind: kind.wire, quantity: p.quantity, movementId: row.id, again: p.line.again),
       );

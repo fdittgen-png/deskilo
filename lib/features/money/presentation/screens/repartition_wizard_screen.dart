@@ -230,6 +230,7 @@ class _State extends ConsumerState<RepartitionWizardScreen> {
       label: l10n.repartitionTitleLabel,
       onChanged: (_) => setState(() {}),
     ),
+    const FormGap(),
     AppTextField(
       key: const ValueKey('wizard-amount'),
       fieldKey: 'amount',

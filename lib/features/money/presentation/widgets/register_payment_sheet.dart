@@ -381,6 +381,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                     onChanged: (v) =>
                         setState(() => _method = v ?? PaymentMethod.other),
                   ),
+                  const FormGap(),
                   AppDateField(
                     key: const ValueKey('register-payment-date'),
                     label: l10n.registerPaymentDate,
@@ -393,6 +394,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                       _tellAnswer();
                     },
                   ),
+                  const FormGap(),
                   AppTextField(
                     key: const ValueKey('register-payment-note'),
                     controller: _note,
