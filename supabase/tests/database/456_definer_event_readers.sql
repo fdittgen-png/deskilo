@@ -40,6 +40,8 @@ insert into listed (sig, reason) values
    'callable by the service role only'),
   ('bank_lines_standing(uuid,date,date)',
    'callable by the service role only: says of a movement that a match on it waits, nothing of the event'),
+  ('request_not_waiting(uuid,text,uuid,jsonb)',
+   'callable by nobody but the functions of the server: refuses what the caller asks for a second time while the first still waits, with its id only'),
   ('clear_sample_data(uuid,uuid)',
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on (deletes the sample batch)'),
   ('create_expense_schedule(uuid,text,integer,date,text,integer,integer,date,text,uuid)',
