@@ -8,6 +8,7 @@ import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/screens/purchases_desk.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,6 +36,7 @@ Future<void> _open(
   required Future<List<Supplier>> Function() suppliers,
   List<PurchaseSummary>? docs,
   List<PayableRow> payables = const [],
+  Locale locale = const Locale('en'),
 }) async {
   final router = GoRouter(
     routes: [
@@ -52,7 +54,7 @@ Future<void> _open(
     null,
     router: router,
     size: size,
-    locale: const Locale('en'),
+    locale: locale,
     overrides: [
       ...standardTestOverrides(),
       purchasesProvider.overrideWith((ref, ws) async => docs ?? _docs),
@@ -104,6 +106,24 @@ PayableRow _owes(PurchaseSummary doc, int left, {bool held = false}) => PayableR
 );
 
 void main() {
+  const withdrawn = {'en': 'Withdrawn', 'de': 'Zurückgezogen', 'fr': 'Retirée', 'es': 'Anulada', 'it': 'Ritirata'};
+  for (final MapEntry(key: language, value: word) in withdrawn.entries) {
+    testWidgets('$language: a withdrawn bill says so in one word, the first of the sentence on its page', (tester) async {
+      const by = PurchaseWithdrawal(id: 'w', billId: 'p', invoiceId: 'i', invoiceReference: 'RE-9');
+      await _open(
+        tester,
+        _desk,
+        suppliers: _read,
+        docs: [_bare('p', PurchaseState.approved).withWithdrawal(by)],
+        locale: Locale(language),
+      );
+      await tester.pumpAndSettle();
+      final l10n = lookupAppLocalizations(Locale(language));
+      expect(find.descendant(of: find.byKey(const ValueKey('records-row-p')), matching: find.text(word)), findsOneWidget);
+      expect(l10n.billStateWithdrawn, startsWith(word));
+    });
+  }
+
   for (final (label, size) in [('desk', _desk), ('phone', _phone)]) {
     testWidgets('$label: the list says where each bill stands, in the words of its page', (tester) async {
       final paid = _bare('p', PurchaseState.approved), held = _bare('h', PurchaseState.approved);

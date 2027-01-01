@@ -92,14 +92,15 @@ class DemoSessionController extends _$DemoSessionController {
   ///
   /// The new fixture is seeded at the same instant as the first one, so
   /// "today" means the same day it meant when the visitor arrived and the
-  /// bookings they were looking at come back where they were.
-  void reset() {
+  /// bookings they were looking at come back where they were. The visitor
+  /// looks through [persona] again, whoever this session started as.
+  void reset([DemoPersona persona = initialDemoPersona]) {
     final seededAt = state.fixture.seededAt;
     _nameInShownLanguage();
     state = DemoSession(
-      fixture: DemoFixture.build(now: seededAt),
+      fixture: DemoFixture.build(now: seededAt)..becomePersona(persona),
       generation: state.generation + 1,
-      persona: initialDemoPersona,
+      persona: persona,
     );
   }
 

@@ -270,11 +270,20 @@ class _Closes extends StatelessWidget {
         RecordColumn(
           id: 'period',
           label: l10n.invoiceRegisterPeriodColumn,
+          kind: RecordColumnKind.date,
+          rank: 0,
           flex: 2,
           cell: (context, c) => Text(_periodName(context, c.period), key: ValueKey('journal-close-${c.period}')),
           sortKey: (c) => c.period,
         ),
-        RecordColumn(id: 'state', label: l10n.invoiceRegisterStatus, flex: 2, cell: (context, c) => _Signed(close: c)),
+        RecordColumn(
+          id: 'state',
+          label: l10n.invoiceRegisterStatus,
+          kind: RecordColumnKind.state,
+          rank: 0,
+          flex: 2,
+          cell: (_, c) => _signedChip(l10n, c),
+        ),
         RecordColumn(id: 'archive', label: l10n.myReservationsColumnActions, flex: 2, cell: (context, c) => save(c)),
       ],
       cardBuilder: (context, c) => KitCard(
@@ -286,7 +295,7 @@ class _Closes extends StatelessWidget {
                 children: [
                   Text(_periodName(context, c.period), key: ValueKey('journal-close-${c.period}'), style: Theme.of(context).textTheme.titleSmall),
                   const FormGap.small(),
-                  _Signed(close: c),
+                  _signedChip(l10n, c),
                 ],
               ),
             ),
@@ -299,23 +308,13 @@ class _Closes extends StatelessWidget {
 }
 
 /// Whether a closed period is signed, as a worded chip.
-class _Signed extends StatelessWidget {
-  const _Signed({required this.close});
-
-  final TillPeriodClose close;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: StatusChip(
-        label: close.signed ? l10n.tillJournalSigned : l10n.tillJournalWaitsSignature,
-        tone: close.signed ? StatusTone.ok : StatusTone.warn,
-      ),
-    );
-  }
-}
+Widget _signedChip(AppLocalizations l10n, TillPeriodClose close) => Align(
+  alignment: AlignmentDirectional.centerStart,
+  child: StatusChip(
+    label: close.signed ? l10n.tillJournalSigned : l10n.tillJournalWaitsSignature,
+    tone: close.signed ? StatusTone.ok : StatusTone.warn,
+  ),
+);
 
 /// #4820 -- a period as a reader names it: a month (`2026-04`) as "April 2026" in their format, a year as it is.
 String _periodName(BuildContext context, String period) {

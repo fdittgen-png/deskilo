@@ -22,7 +22,6 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
-import '../../../../core/ui/kit/records_in_section.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/billing_party_link.dart';
@@ -144,39 +143,35 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
         // none made: the sentence alone, never an empty table's height
         data: (all) => all.isEmpty
             ? Text(l10n.businessLinkCodesEmpty, key: const ValueKey('customer-link-codes-empty'))
-            : RecordsInSection(
-          // a card on a phone holds two lines and its buttons: one row's room more
-          rows: all.length + 1,
-          table: RecordsTable<BillingPartyLinkCode>(
-            tableId: 'customer-link-codes',
-            rows: all,
-            keyOf: (c) => c.id,
-            nameOf: (c) => l10n.businessLinkCodeMadeOn(date(c.createdAt)),
-            searchText: state,
-            onOpen: (_) {},
-            empty: Center(child: Text(l10n.businessLinkCodesEmpty, key: const ValueKey('customer-link-codes-empty'))),
-            columns: [
-              RecordColumn(
-                id: 'made',
-                label: l10n.customerLinksColumnCode,
-                flex: 2,
-                hideable: false,
-                sortKey: (c) => c.createdAt,
-                cell: (_, c) => Text(l10n.businessLinkCodeMadeOn(date(c.createdAt))),
+            : RecordsTable<BillingPartyLinkCode>(
+                tableId: 'customer-link-codes',
+                rows: all,
+                keyOf: (c) => c.id,
+                nameOf: (c) => l10n.businessLinkCodeMadeOn(date(c.createdAt)),
+                searchText: state,
+                onOpen: (_) {},
+                empty: Center(child: Text(l10n.businessLinkCodesEmpty, key: const ValueKey('customer-link-codes-empty'))),
+                columns: [
+                  RecordColumn(
+                    id: 'made',
+                    label: l10n.customerLinksColumnCode,
+                    flex: 2,
+                    hideable: false,
+                    sortKey: (c) => c.createdAt,
+                    cell: (_, c) => Text(l10n.businessLinkCodeMadeOn(date(c.createdAt))),
+                  ),
+                  RecordColumn(id: 'state', label: l10n.masterListState, flex: 3, cell: (_, c) => Text(state(c))),
+                ],
+                rowActions: actions,
+                cardBuilder: (context, c) => RecordCard<BillingPartyLinkCode>(
+                  key: ValueKey('customer-link-code-${c.id}'),
+                  row: c,
+                  title: l10n.businessLinkCodeMadeOn(date(c.createdAt)),
+                  subtitle: state(c),
+                  actions: actions(c),
+                  keyOf: (a) => ValueKey('customer-link-code-${a.id}-${c.id}'),
+                ),
               ),
-              RecordColumn(id: 'state', label: l10n.masterListState, flex: 3, cell: (_, c) => Text(state(c))),
-            ],
-            rowActions: actions,
-            cardBuilder: (context, c) => RecordCard<BillingPartyLinkCode>(
-              key: ValueKey('customer-link-code-${c.id}'),
-              row: c,
-              title: l10n.businessLinkCodeMadeOn(date(c.createdAt)),
-              subtitle: state(c),
-              actions: actions(c),
-              keyOf: (a) => ValueKey('customer-link-code-${a.id}-${c.id}'),
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -200,8 +195,7 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
               onRetry: () => ref.invalidate(askedBillingPartyLinksProvider(workspaceId)),
               data: (all) => all.isEmpty
                   ? Text(l10n.businessLinksAskedEmpty, key: const ValueKey('customer-links-empty'))
-                  // a card on a phone holds the request, its state and its buttons: one row's room more
-                  : RecordsInSection(rows: all.length + 1, table: _asked(context, workspaceId, all)),
+                  : _asked(context, workspaceId, all),
             ),
           ),
           const Divider(),
@@ -270,6 +264,8 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
         RecordColumn(
           id: 'asked',
           label: l10n.customerLinksColumnAsked,
+          kind: RecordColumnKind.date,
+          rank: 1,
           flex: 2,
           staysBeside: false,
           sortKey: (link) => link.requestedAt,

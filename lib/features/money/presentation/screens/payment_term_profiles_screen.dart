@@ -370,10 +370,11 @@ class _Profiles extends ConsumerWidget {
         RecordColumn(
           id: 'terms',
           label: l10n.paymentTermsFieldTerms,
+          rank: 1,
           flex: 5,
           cell: (_, p) => Text(paymentTermProfileSummary(l10n, format, p)),
         ),
-        RecordColumn(id: 'state', label: l10n.masterListState, flex: 2, staysBeside: false, cell: (_, p) => Text(state(p))),
+        RecordColumn(id: 'state', label: l10n.masterListState, kind: RecordColumnKind.state, rank: 0, flex: 2, staysBeside: false, cell: (_, p) => Text(state(p))),
       ],
       rowActions: actions,
       cardBuilder: (context, p) => RecordCard<PaymentTermProfile>(

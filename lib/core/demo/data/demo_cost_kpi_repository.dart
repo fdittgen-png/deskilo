@@ -84,12 +84,7 @@ class DemoCostKpiRepository implements CostKpiRepository {
     required this.features,
     required this.now,
     this.timezoneOf,
-    this.ready,
   });
-
-  /// What the space's stock still writes into its money and its till; the
-  /// figures wait for it.
-  final Future<void>? ready;
 
   final DemoCostSources sources;
 
@@ -127,7 +122,6 @@ class DemoCostKpiRepository implements CostKpiRepository {
     required String fromMonth,
     required String toMonth,
   }) async {
-    await ready;
     final currency = currencyOf(workspaceId).trim().toUpperCase();
     if (currency.isEmpty) {
       throw const KpiUnavailable('the workspace has no currency');

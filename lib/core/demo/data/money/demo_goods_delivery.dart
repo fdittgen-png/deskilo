@@ -202,8 +202,6 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     });
   }
 
-  /// What the Demo's seed still delivers; whoever says what is left waits for it.
-  Future<void> seeded = Future.value();
   final Map<String, DeliveryMade> _requests = {};
 
   /// The order an invoice was made of, whose deliveries are the invoice's too. Unset, an invoice has its own only.
@@ -572,12 +570,6 @@ DemoStandaloneInvoiceCommands demoDeliveringCommands(
 
 /// Whether an invoice takes the goods out itself: only while deliveries of their own are not [on].
 bool Function() demoGoodsLeaveWithInvoice({required bool on}) => () => !on;
-
-/// What the seed still delivers through the open business's port, as [ref] reads it; null for a port of a test.
-Future<void>? demoDeliveriesSeeded(Ref ref) => switch (ref.watch(goodsDeliveryPortProvider)) {
-  DemoGoodsDelivery(:final seeded) => seeded,
-  _ => null,
-};
 
 /// The deliveries port of the open business: its money and the goods ledger it sells from.
 Override demoGoodsDeliveryPort(DemoMoney Function(Ref ref) money, DemoInvoiceGoods Function(Ref ref) goods) =>

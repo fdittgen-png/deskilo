@@ -34,6 +34,7 @@ void main() {
     final tally = BulkTally.of(await tags.resolveCodes(_ws, read));
     expect([tally.pieces, tally.lines.single.itemName, tally.unknown], [5, 'Gift basket', ['NOT-A-TAG']]);
 
+    await cycle.seed();
     final task = (await cycle.tasks(_ws)).single;
     final before = await cycle.task(_ws, task.taskId);
     final basket = before.lines.where((l) => l.itemId == 'demo-item-basket');

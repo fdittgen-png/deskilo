@@ -133,6 +133,7 @@ class _CostList extends ConsumerWidget {
               RecordColumn(
                 id: 'supplier',
                 label: l10n.purchaseOrderSupplier,
+                rank: 1,
                 flex: 3,
                 sortKey: supplierOf,
                 cell: (_, c) => Text(supplierOf(c), overflow: TextOverflow.ellipsis),
@@ -148,6 +149,8 @@ class _CostList extends ConsumerWidget {
               RecordColumn(
                 id: 'amount',
                 label: l10n.moneyAmountLabel,
+                kind: RecordColumnKind.number,
+                rank: 0,
                 flex: 3,
                 sortKey: (c) => c.next.amountCents,
                 cell: (_, c) => Text(recurringPriceText(l10n, format, c.next), overflow: TextOverflow.ellipsis),
@@ -155,6 +158,8 @@ class _CostList extends ConsumerWidget {
               RecordColumn(
                 id: 'next',
                 label: l10n.recurringCostColNext,
+                kind: RecordColumnKind.date,
+                rank: 2,
                 flex: 2,
                 sortKey: (c) => c.nextDue ?? DateTime(9999),
                 cell: (_, c) => Text(c.nextDue == null ? '' : dates.format(c.nextDue!)),
@@ -162,6 +167,7 @@ class _CostList extends ConsumerWidget {
               RecordColumn(
                 id: 'state',
                 label: l10n.invoicingColStatus,
+                rank: 0,
                 flex: 2,
                 staysBeside: false,
                 cell: (_, c) => Text(recurringStateText(l10n, format, c), overflow: TextOverflow.ellipsis),

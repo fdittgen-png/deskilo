@@ -106,7 +106,8 @@ void main() {
   test('the seeded invoices and their credit notes keep what they had', () async {
     final (:fixture, :commands) = await visit(now: _after);
     for (final key in [DemoSpaceKey.home, DemoSpaceKey.freelancer, DemoSpaceKey.shop]) {
-      final seeded = fixture.space(key).money.invoices;
+      // the deposit invoice of the paid order is issued like one of the visit, and froze its day then
+      final seeded = fixture.space(key).money.invoices.where((i) => !i.isDepositInvoice);
       expect(seeded.where((i) => _frozen(i) != (all: null, goods: null)).map((i) => i.number), isEmpty, reason: key.name);
     }
     final before = commands.money.invoices.firstWhere((i) => i.creditOfInvoiceId != null && i.source == 'standalone');

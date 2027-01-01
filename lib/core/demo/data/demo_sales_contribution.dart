@@ -20,7 +20,6 @@ typedef DemoContributionStock = ({
   DemoOrderSupply supply,
   Future<List<DemoArticle>> Function() articles,
   bool Function(String supplierId) buysFrom,
-  Future<void> seeded,
   bool Function() maySee,
 });
 
@@ -37,7 +36,6 @@ class DemoSalesContribution implements SalesContributionReader {
     final stock = _stock;
     if (stock == null) return null;
     if (!stock.maySee()) throw const OrderRefusal(OrderRefusalKind.notAllowed);
-    await stock.seeded;
     final CustomerOrder? order;
     final List<StandaloneLine> lines;
     if (source == SalesContributionSource.quote) {

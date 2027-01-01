@@ -19,7 +19,6 @@ import '../../core/state/settled_value.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/kit/page_bar.dart';
-import '../../core/ui/kit/records_in_section.dart';
 import '../../core/ui/kit/records_table.dart';
 import '../../core/ui/view_toggle.dart';
 import '../../features/money/domain/space_rental.dart';
@@ -170,7 +169,7 @@ class _RateCards extends ConsumerWidget {
           String pricesOf(RentablePlace p) => _pricesText(l10n, money, p, all, fallbacks, hired.practitioners);
           void open(RentablePlace p) => unawaited(rateCardOf(p, all, fallbacks, hired.practitioners, workspaceId: workspaceId, currency: currency).open(context));
           final rows = [...places, ...hired.rooms];
-          return RecordsInSection(rows: rows.length, maxRows: _shownRows, table: RecordsTable<RentablePlace>(
+          return RecordsTable<RentablePlace>(
             tableId: 'space-rental',
             rows: rows,
             keyOf: (p) => p.place.id,
@@ -201,15 +200,12 @@ class _RateCards extends ConsumerWidget {
                 cell: (_, p) => _PricesCell(pricesOf(p), overflow: TextOverflow.ellipsis),
               ),
             ],
-          ));
+          );
         },
       ),
     );
   }
 }
-
-/// How many places show before the table scrolls its own rows.
-const _shownRows = 12;
 
 /// The prices of a place, or a dash where it has none, read out as the words that say so.
 class _PricesCell extends StatelessWidget {

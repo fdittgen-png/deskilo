@@ -238,6 +238,8 @@ class _Records<T> extends ConsumerWidget {
         RecordColumn(
           id: 'state',
           label: l10n.masterListState,
+          kind: RecordColumnKind.state,
+          rank: 0,
           staysBeside: false,
           cell: (_, r) => Text(retired(r) ? l10n.expenseCategoryRetiredMark : ''),
         ),

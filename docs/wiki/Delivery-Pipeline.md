@@ -39,6 +39,7 @@ flowchart LR
 ### 1. The queue
 
 - The body of one queue issue is the only plan. Each package in it says: the outcome, the facts checked in the code (file and line), what to read first, the steps, what is decided, when it is done, when to stop, and which files and contracts it writes. Two packages that write the same ones never run side by side.
+- What can start now is not read from the plan: `python3 tool/factory/lane/issue_queue.py --next` lists the packages without an open blocker, in the order of the queue, with who has begun which. `--why` and a number names what a package waits for. Without an option the same script says where a brief, the blockers on GitHub and the queue contradict each other: a package that comes after another one and is not blocked by it, a brief with a gap, an open package that the queue does not list and a closed one that it still does, a path that is gone, two packages that could start now and write the same file. `--fix` sets the missing blockers and changes nothing else. Whoever writes a new package runs it once.
 - Fixes come before features, and the branch that closes an issue goes before the one that only prepares it. An item is a whole issue or area, never a slice of one, unless a migration or a decision splits it.
 - Before a package is planned, its issue is compared with the code. What is already done is closed with the evidence.
 - A new finding becomes a step of an open package. A new issue is opened only with the Coordinator's agreement, so that the count of open issues falls.

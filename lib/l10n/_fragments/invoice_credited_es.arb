@@ -13,5 +13,8 @@
   "creditStoryToPayBack": "{amount} por devolver",
   "creditStoryPaidBack": "{amount} devueltos",
   "creditStoryPayBackWaits": "{amount} por devolver, a la espera de la segunda aprobación",
-  "invoicingCreditNoteCount": "{count, plural, one{1 rectificativa} other{{count} rectificativas}}"
+  "invoicingCreditNoteCount": "{count, plural, one{1 rectificativa} other{{count} rectificativas}}",
+  "invoicingStateSettled": "Saldada",
+  "invoicingStateSettledOf": "{paid} pagados, {credited} acreditados",
+  "invoicingStateOpenOf": "{amount} pendiente"
 }

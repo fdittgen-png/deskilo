@@ -34,7 +34,8 @@ void main() {
       await tapDeposit(tester, 'quote-convert');
       await tapDeposit(tester, 'quote-convert-check');
       const card = 'quote-convert-document';
-      final deduction = inDeposit(card, 'Less deposit invoice no. ${business.quote.deposit!.number}');
+      // the French business writes its paper in French, whoever prepares it
+      final deduction = inDeposit(card, "Moins facture d'acompte n° ${business.quote.deposit!.number}");
       expect(deduction, findsOneWidget);
       expect(
         tester.getTopLeft(deduction).dy,

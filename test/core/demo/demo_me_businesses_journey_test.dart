@@ -36,11 +36,13 @@ void main() {
     final money = fixture.space(DemoSpaceKey.home).money;
     final expected = <String, int>{};
     for (final i in money.invoices) {
-      if (i.isVoided || i.settledByInvoiceId != null || i.totalCents <= 0) continue;
+      if (i.isVoided || i.settledByInvoiceId != null) continue;
       // a rest that was given up is owed no more
       if (money.invoiceMatchesStore[i.id]?.writeoffAt != null) continue;
-      final owed = i.totalCents - (money.invoiceMatchesStore[i.id]?.paidCents ?? 0);
-      if (owed > 0) expected[i.currency] = (expected[i.currency] ?? 0) + owed;
+      // what was given back of a credit note makes it smaller, as what was paid of an invoice does
+      final settled = money.invoiceMatchesStore[i.id]?.paidCents ?? 0;
+      final owed = i.totalCents < 0 ? i.totalCents + settled : i.totalCents - settled;
+      if (owed != 0) expected[i.currency] = (expected[i.currency] ?? 0) + owed;
     }
     expect(expected, isNotEmpty);
     final byCurrency = {

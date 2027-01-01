@@ -108,6 +108,8 @@ class AccountingExportsScreen extends ConsumerWidget {
             RecordColumn(
               id: 'when',
               label: l.numberSequenceDatePart,
+              kind: RecordColumnKind.date,
+              rank: 1,
               flex: 2,
               sortKey: (e) => e.exportedAt,
               cell: (_, e) => Text(dates.format(e.exportedAt)),
@@ -115,6 +117,7 @@ class AccountingExportsScreen extends ConsumerWidget {
             RecordColumn(
               id: 'period',
               label: l.vatDeclPeriod,
+              kind: RecordColumnKind.date,
               flex: 3,
               hideable: false,
               sortKey: (e) => e.from,
@@ -123,6 +126,7 @@ class AccountingExportsScreen extends ConsumerWidget {
             RecordColumn(
               id: 'format',
               label: l.taxRefFormat,
+              rank: 2,
               flex: 2,
               sortKey: formatOf,
               cell: (_, e) => Text(formatOf(e)),
@@ -130,6 +134,7 @@ class AccountingExportsScreen extends ConsumerWidget {
             RecordColumn(
               id: 'who',
               label: l.accountingExportsBy,
+              rank: 0,
               flex: 3,
               cell: (_, e) => Text(
                 names[e.exportedByMemberId] ?? '',
@@ -139,7 +144,8 @@ class AccountingExportsScreen extends ConsumerWidget {
             RecordColumn(
               id: 'rows',
               label: l.accountingExportsRows,
-              numeric: true,
+              kind: RecordColumnKind.number,
+              rank: 3,
               flex: 2,
               sortKey: (e) => e.rowCount,
               cell: (_, e) => Text(format.number(e.rowCount)),
@@ -147,6 +153,8 @@ class AccountingExportsScreen extends ConsumerWidget {
             RecordColumn(
               id: 'fingerprint',
               label: l.accountingExportsFingerprint,
+              kind: RecordColumnKind.documentNumber,
+              rank: 4,
               flex: 3,
               // The first characters of the file's sha256: what the log
               // proves, and what a file of a closed period repeats.

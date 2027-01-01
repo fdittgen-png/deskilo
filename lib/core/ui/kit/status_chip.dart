@@ -53,11 +53,17 @@ class StatusChip extends StatelessWidget {
     this.whole = false,
   });
 
+  /// The room at each end of the label.
+  static const double inset = 9;
+
   final String label;
   final StatusTone tone;
 
   /// #3773 — never cut: the label wraps instead of ending in an ellipsis.
   final bool whole;
+
+  /// How the label is written: what measures a chip measures this.
+  static TextStyle? styleIn(ThemeData theme) => theme.textTheme.labelMedium;
 
   @override
   Widget build(BuildContext context) {
@@ -73,12 +79,12 @@ class StatusChip extends StatelessWidget {
         borderRadius: AppRadius.xxlAll,
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
+        padding: const EdgeInsets.symmetric(horizontal: inset, vertical: 2),
         child: Text(
           label,
           maxLines: whole ? null : 1,
           overflow: whole ? null : TextOverflow.ellipsis,
-          style: theme.textTheme.labelMedium?.copyWith(color: foreground),
+          style: styleIn(theme)?.copyWith(color: foreground),
         ),
       ),
     );

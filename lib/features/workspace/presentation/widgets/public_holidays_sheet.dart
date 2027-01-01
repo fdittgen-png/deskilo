@@ -81,7 +81,7 @@ class _PublicHolidaysSheetState extends ConsumerState<_PublicHolidaysSheet> {
       setState(() => _preview = preview);
     } on Object catch (e, st) {
       if (noHolidayList(e)) {
-        if (mounted) setState(() => _noList = true);
+        _noList = true; // drawn with the end of the wait, below
         return;
       }
       debugPrint('preview public holidays failed: $e\n$st');

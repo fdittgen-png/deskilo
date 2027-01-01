@@ -69,6 +69,7 @@ class MyCreditsTable extends ConsumerWidget {
         RecordColumn(
           id: 'on',
           label: l.purchasesPayDate,
+          kind: RecordColumnKind.date,
           flex: 2,
           hideable: false,
           sortKey: (e) => e.on,
@@ -77,6 +78,7 @@ class MyCreditsTable extends ConsumerWidget {
         RecordColumn(
           id: 'what',
           label: l.statementDeskColLine,
+          rank: 1,
           flex: 4,
           sortKey: (e) => _creditLabel(l, e),
           cell: (_, e) =>
@@ -85,6 +87,8 @@ class MyCreditsTable extends ConsumerWidget {
         RecordColumn(
           id: 'period',
           label: l.invoiceRegisterPeriodColumn,
+          kind: RecordColumnKind.date,
+          rank: 2,
           flex: 2,
           sortKey: (e) => e.period,
           cell: (_, e) => Text(e.period),
@@ -92,8 +96,9 @@ class MyCreditsTable extends ConsumerWidget {
         RecordColumn(
           id: 'amount',
           label: l.financesColumnAmount,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 2,
-          numeric: true,
           sortKey: (e) => e.amountCents,
           cell: (_, e) => Text(money.formatMinor(e.amountCents)),
         ),

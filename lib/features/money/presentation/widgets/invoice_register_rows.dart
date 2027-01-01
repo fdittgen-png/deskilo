@@ -3,8 +3,8 @@
 // #4858 — the invoice register's rows: its columns at the desk and its card on
 // a phone. The number comes first, as on every invoice; Period holds the month
 // an invoice covers and nothing else; a date reads as the invoice sheet says
-// it; a status is never cut; and the card carries the number and the
-// integrity mark the desk row shows.
+// it; a status is never cut; and the card carries the number, and the mark of
+// an invoice whose integrity is not verified, as the desk row does.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
@@ -14,11 +14,12 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/kit/record_card_parts.dart';
 import '../../../../core/ui/kit/records_table_model.dart';
 import '../../../../core/ui/kit/two_line_row.dart';
 import '../invoice_status.dart';
 import '../period_label.dart';
-import 'invoice_integrity_chip.dart';
+import 'invoice_integrity_check.dart';
 import 'invoice_remaining_column.dart';
 
 /// What the register's table reads beside the invoices.
@@ -30,6 +31,9 @@ typedef InvoiceRegisterView = ({
   bool showMemberNames,
   bool canIssue,
   bool canExport,
+
+  /// The invoices whose integrity is not verified, by id ([InvoiceIntegrityCheck]).
+  Map<String, InvoiceIntegrity> unverified,
 });
 
 /// The name that means something to THIS reader: an issuer scans members, a
@@ -46,26 +50,23 @@ List<RecordColumn<Invoice>> invoiceRegisterColumns(
   final l10n = context.l10n;
   final format = appFormatOf(context);
   final muted = Theme.of(context).colorScheme.onSurfaceVariant;
-  final longestNumber = view.all.fold(
-    '',
-    (widest, i) => i.number.length > widest.length ? i.number : widest,
-  );
   return [
     RecordColumn(
       id: 'number',
       label: l10n.invoiceRegisterNumber,
+      kind: RecordColumnKind.documentNumber,
       flex: 2,
       hideable: false,
       sortKey: (i) => DocumentNumber(i.number),
-      sample: longestNumber.isEmpty ? null : longestNumber, // read whole
       cell: (_, i) => Text(i.number, key: ValueKey('invoice-number-${i.id}')),
     ),
     RecordColumn(
       id: 'date',
       label: l10n.numberSequenceDatePart,
+      kind: RecordColumnKind.date,
+      rank: 1,
       flex: 2,
       sortKey: (i) => i.issuedAt,
-      sample: view.dateFormat.format(DateTime(2026, 12, 28)), // read whole
       cell: (_, i) => Text(view.dateFormat.format(i.issuedAt)),
     ),
     if (view.showMemberNames)
@@ -80,6 +81,7 @@ List<RecordColumn<Invoice>> invoiceRegisterColumns(
     RecordColumn(
       id: 'period',
       label: l10n.invoiceRegisterPeriodColumn,
+      rank: 3,
       flex: 2,
       // Below a desk the number, date, amount and status keep the room.
       shownFrom: WindowClass.expanded,
@@ -92,7 +94,8 @@ List<RecordColumn<Invoice>> invoiceRegisterColumns(
     RecordColumn(
       id: 'amount',
       label: l10n.invoiceRegisterAmount,
-      numeric: true,
+      kind: RecordColumnKind.number,
+      rank: 0,
       flex: 2,
       sortKey: (i) => i.totalCents,
       cell: (_, i) =>
@@ -102,6 +105,7 @@ List<RecordColumn<Invoice>> invoiceRegisterColumns(
     RecordColumn(
       id: 'status',
       label: l10n.invoiceRegisterStatus,
+      kind: RecordColumnKind.state,
       flex: 3,
       // What the register is scanned for: never the column that gives way.
       hideable: false,
@@ -111,19 +115,28 @@ List<RecordColumn<Invoice>> invoiceRegisterColumns(
         whole: true,
       ),
     ),
-    // #956 — the fingerprint, checked on demand.
-    RecordColumn(
-      id: 'integrity',
-      label: l10n.invoiceRegisterIntegrity,
-      flex: 3,
-      shownFrom: WindowClass.expanded,
-      cell: (_, i) => InvoiceIntegrityChip(invoiceId: i.id),
-    ),
+    // Only while an invoice has something to say here: what is true of every one stands above the list.
+    if (view.unverified.isNotEmpty)
+      RecordColumn(
+        id: 'integrity',
+        label: l10n.invoiceRegisterIntegrity,
+        kind: RecordColumnKind.state,
+        rank: 1,
+        flex: 3,
+        cell: (_, i) => Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: switch (view.unverified[i.id]) {
+            final mark? => invoiceIntegrityMark(l10n, i.id, mark),
+            null => const SizedBox.shrink(),
+          },
+        ),
+      ),
   ];
 }
 
 /// An invoice as a card, on a phone: who, the number and the date (and the
-/// month it covers), the amount, then its status and its integrity mark.
+/// month it covers), the amount, then its status, and that its integrity is
+/// not verified.
 Widget invoiceRegisterCard(
   BuildContext context,
   Invoice i,
@@ -131,14 +144,14 @@ Widget invoiceRegisterCard(
 ) {
   final month = invoiceMonth(context, i);
   final caption = [
-    if (view.showMemberNames) i.number,
-    view.dateFormat.format(i.issuedAt),
-    ?month,
-  ].join(' · ');
+    if (view.showMemberNames) CardPart.figure(i.number),
+    CardPart.figure(view.dateFormat.format(i.issuedAt)),
+    if (month != null) CardPart.figure(month),
+  ];
   return Card(
     child: TwoLineRow(
       title: _nameOf(i, view),
-      caption: Text(caption),
+      caption: RecordCardLine(caption),
       amount: appFormatOf(context).moneyIn(i.currency).formatMinor(i.totalCents),
       onTap: null, // the table's card opens the invoice
       trailing: Wrap(
@@ -147,11 +160,14 @@ Widget invoiceRegisterCard(
         spacing: AppSpacing.sm,
         runSpacing: AppSpacing.xs,
         children: [
-          InvoiceIntegrityChip(invoiceId: i.id),
-          invoiceStatusChip(
-            context,
-            invoiceLifecycleOf(i, view.matches[i.id], all: view.all, matches: view.matches),
-            whole: true,
+          if (view.unverified[i.id] case final mark?)
+            WholeOnCard(child: invoiceIntegrityMark(context.l10n, i.id, mark)),
+          WholeOnCard(
+            child: invoiceStatusChip(
+              context,
+              invoiceLifecycleOf(i, view.matches[i.id], all: view.all, matches: view.matches),
+              whole: true,
+            ),
           ),
         ],
       ),

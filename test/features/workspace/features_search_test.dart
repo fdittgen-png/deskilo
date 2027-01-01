@@ -112,7 +112,9 @@ void main() {
       ).start.flags,
     };
     await _pump(tester, flags: flags, kind: KnownBusinessKind.studio);
-    expect(find.text('Changed 0'), findsOneWidget);
+    // the table offers no filter that has nothing behind it; the next test sees it with one
+    expect(find.byKey(const ValueKey('records-filter')), findsOneWidget);
+    expect(find.textContaining('Changed'), findsNothing);
 
     await _pump(tester, flags: flags, kind: KnownBusinessKind.studio, size: _phone);
     // the list writes the number only when there is one

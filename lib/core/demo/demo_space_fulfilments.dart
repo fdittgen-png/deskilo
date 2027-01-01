@@ -3,18 +3,24 @@
 // #4178 -- the engagements of the services ordered, one store per Demo space, built
 // when first read and kept for the session: over the space's own quotes and invoices
 // (it reads them and changes none). Kessler Conseil's training engagement is done
-// before its invoice.
+// before its invoice (demo_space_finish.dart).
 import 'data/fake_service_fulfilments.dart';
 import 'data/money/demo_invoice_standing.dart' show demoPaidAnswer;
 import 'demo_fixture.dart';
 import 'demo_spaces.dart';
-import 'seed/demo_freelancer_seed.dart';
 
 final _made = Expando<Map<DemoSpaceKey, FakeServiceFulfilmentRepository>>('demo engagements');
 
+/// The stores made so far in [fixture]. The space of [key] is whole first: it records its engagements itself, once,
+/// whoever asks for them before the space.
+Map<DemoSpaceKey, FakeServiceFulfilmentRepository> _madeWith(DemoFixture fixture, DemoSpaceKey key) {
+  fixture.space(key);
+  return _made[fixture] ??= {};
+}
+
 /// The engagements of [key]'s space in [fixture]'s session.
 FakeServiceFulfilmentRepository demoServiceFulfilments(DemoFixture fixture, DemoSpaceKey key) =>
-    (_made[fixture] ??= {}).putIfAbsent(key, () {
+    _madeWith(fixture, key).putIfAbsent(key, () {
       final stores = fixture.stores.at(key);
       return FakeServiceFulfilmentRepository(
         workspaceId: key.id,
@@ -28,8 +34,5 @@ FakeServiceFulfilmentRepository demoServiceFulfilments(DemoFixture fixture, Demo
         hasCustomer: (id) => stores.billingCustomers.of(key.id).any((p) => p.subjectId == id),
         actor: () => fixture.actor.memberId,
         clock: () => fixture.seededAt,
-        seed: key == DemoSpaceKey.freelancer
-            ? (r) => seedFreelancerEngagement(r, stores.customerQuotes)
-            : null,
       );
     });
