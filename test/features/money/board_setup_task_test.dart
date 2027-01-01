@@ -355,7 +355,7 @@ void main() {
       group('#5257 an install that would remove what the board holds', () {
         const held = (identity: true, payment: false, sales: false, unknown: false, boardId: _id);
 
-        testWidgets('asks first: a no leaves the board as it is, a yes installs', (tester) async {
+        testWidgets('askBoardErase asks first: a no leaves the board as it is, a yes installs', (tester) async {
           await pump(tester, installer: FakeInstaller(held: held));
           await start(tester, asked: true);
           expect(find.text(_en.boardSetupEraseIdentity), findsOneWidget);
@@ -406,7 +406,7 @@ void main() {
           final installer = await pump(tester, action: BoardAction.restore, kept: kept);
           expect(find.textContaining('1.6.0'), findsOneWidget);
           expect(find.byKey(const ValueKey('board-install-pick')), findsNothing);
-          expect(find.text(_en.boardSetupRestore), findsWidgets);
+          expect(find.text(_en.suppliersRestore), findsWidgets);
           await _tap(tester, 'board-install-start');
           expect(installer.restored, [(_path, kept)]);
           expect(installer.calls, isEmpty);

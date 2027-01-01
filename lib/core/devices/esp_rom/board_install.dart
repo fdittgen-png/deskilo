@@ -247,7 +247,7 @@ Future<BoardInstallRecord> writeBoard(
 
     step(BoardInstallStep.restarting);
     await loader.hardReset();
-    record = record!.copyWith(restarted: true, restartedAt: now());
+    record = record!.copyWith(restartedAt: now());
     await journal.keep(record);
     return record;
   } finally {

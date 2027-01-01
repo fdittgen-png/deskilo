@@ -53,7 +53,6 @@
   "boardSetupEraseIdentity": "Dies entfernt die Identität des Terminals und jede Zahlung, die es noch aufbewahrt. Schließen Sie diese zuerst unter Geräte ab. Danach verbinden Sie das Terminal wie ein neues.",
   "boardSetupEraseUnknown": "Die App kann nicht lesen, was dieses Terminal enthält. Es kann eine Identität oder eine nicht abgeschlossene Zahlung oder nicht abgeschlossene Verkäufe aufbewahren, und eine Installation löscht sie. Gehört das Terminal Ihnen, schließen Sie diese zuerst unter Geräte ab.",
   "boardSetupEraseConfirm": "Installieren und löschen",
-  "boardSetupRestore": "Wiederherstellen",
   "boardSetupBoardWorks": "Das Terminal funktioniert",
   "boardSetupBackupKept": "Was dieses Terminal enthielt, bevor Version {version} geschrieben wurde ({when}), bleibt aufbewahrt, bis das Terminal gezeigt hat, dass es funktioniert.",
   "boardSetupRestoreIntro": "Stellt wieder her, was das Terminal an {port} enthielt, bevor Version {version} geschrieben wurde ({when}): seine Firmware, seine Einstellungen und seine Identität. Was es jetzt enthält, wird ersetzt.",

@@ -10264,9 +10264,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get boardSetupRestore => 'Ripristina';
-
-  @override
   String boardSetupRestoreIntro(String port, String version, String when) {
     return 'Rimette ciò che il terminale su $port conteneva prima della scrittura della versione $version ($when): il suo firmware, le sue impostazioni e la sua identità. Ciò che contiene ora viene sostituito.';
   }

@@ -49,8 +49,7 @@ class UsbBoardsPanel extends ConsumerWidget {
     final host = ref.watch(usbLinkHostProvider);
     if (!host.available) return const SizedBox.shrink();
     final installer = ref.watch(boardInstallerProvider);
-    ref.watch(boardProofProvider);
-    final kept = ref.watch(keptBoardsProvider).value ?? const [];
+    final kept = ref.watch(keptBoardsProvider).value ?? const []; // empty-ok: unread, no Restore is offered; the ports stay
     return ListenableBuilder(
       listenable: host,
       builder: (context, _) => _Panel(
@@ -58,15 +57,11 @@ class UsbBoardsPanel extends ConsumerWidget {
         installable: installer != null,
         workspaceId: workspaceId,
         kept: kept,
-        changed: () => ref.invalidate(keptBoardsProvider),
-        works: (board) async {
-          await installer?.works(board);
-          if (ref.context.mounted) ref.invalidate(keptBoardsProvider);
-        },
-        forget: (id) async {
+        changed: () => ref.read(keptBoardsProvider.notifier).again(),
+        works: (board) => ref.read(keptBoardsProvider.notifier).works(board),
+        forget: (id) {
           host.forget(id);
-          await installer?.forgetBoard(id);
-          if (ref.context.mounted) ref.invalidate(keptBoardsProvider);
+          return ref.read(keptBoardsProvider.notifier).forget(id);
         },
       ),
     );
@@ -216,7 +211,7 @@ class _Panel extends StatelessWidget {
                   TextButton(
                     key: ValueKey('devices-usb-restore-$path'),
                     onPressed: () => _write(context, path, BoardAction.restore, kept: before),
-                    child: Text(l10n.boardSetupRestore),
+                    child: Text(l10n.suppliersRestore),
                   ),
                 ],
                 if (installable) ...[

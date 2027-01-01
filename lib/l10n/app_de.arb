@@ -4902,7 +4902,6 @@
   "boardSetupProofNote": "Was das Terminal vorher enthielt, bleibt aufbewahrt, bis es sich mit der neuen Firmware verbindet oder bis Sie neben seinem Anschluss auf Das Terminal funktioniert tippen.",
   "boardSetupRepair": "Reparieren",
   "boardSetupRepairIntro": "Schreibt dieselbe Firmware erneut auf das Terminal an {port}, nachdem es nicht gestartet ist oder seine Prüfung nicht bestanden hat. Es behält seine Einstellungen, seine Identität und jeden nicht abgeschlossenen Verkauf.",
-  "boardSetupRestore": "Wiederherstellen",
   "boardSetupRestoreIntro": "Stellt wieder her, was das Terminal an {port} enthielt, bevor Version {version} geschrieben wurde ({when}): seine Firmware, seine Einstellungen und seine Identität. Was es jetzt enthält, wird ersetzt.",
   "boardSetupResume": "Fortsetzen",
   "boardSetupSalesKept": "Das Terminal bewahrt noch eine Zahlung oder Verkäufe auf, die nicht abgeschlossen sind, und eine Installation würde sie löschen. Nichts wurde geschrieben. Schließen Sie sie zuerst unter Geräte ab.",

@@ -14631,12 +14631,6 @@ abstract class AppLocalizations {
   /// #5257 Settings › Devices: what a board held before its last write, kept until it works, and put back
   ///
   /// In en, this message translates to:
-  /// **'Restore'**
-  String get boardSetupRestore;
-
-  /// #5257 Settings › Devices: what a board held before its last write, kept until it works, and put back
-  ///
-  /// In en, this message translates to:
   /// **'Puts back what the board on {port} held before version {version} was written ({when}): its firmware, its settings and its identity. What it holds now goes.'**
   String boardSetupRestoreIntro(String port, String version, String when);
 

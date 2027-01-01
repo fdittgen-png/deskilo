@@ -43,23 +43,44 @@ final boardPaymentProvider = Provider<BoardPaymentLookup>((ref) {
 });
 
 /// #5257 -- the boards written on this device that have not shown yet that they work, each with its backup; read again
-/// once a task on a board ends.
-final keptBoardsProvider = FutureProvider.autoDispose<List<BoardInstallRecord>>(
-  (ref) async => await ref.watch(boardInstallerProvider)?.kept() ?? const [],
+/// once the server said which of them it heard.
+final keptBoardsProvider = AsyncNotifierProvider.autoDispose<KeptBoards, List<BoardInstallRecord>>(
+  KeptBoards.new,
   retry: (_, _) => null,
   name: 'keptBoardsProvider',
 );
 
+class KeptBoards extends AsyncNotifier<List<BoardInstallRecord>> {
+  @override
+  Future<List<BoardInstallRecord>> build() async {
+    ref.watch(_boardProofProvider);
+    return await ref.watch(boardInstallerProvider)?.kept() ?? const [];
+  }
+
+  /// The person says that [board] works.
+  Future<void> works(BoardInstallRecord board) => _then(ref.read(boardInstallerProvider)?.works(board));
+
+  /// The board [boardId] is forgotten on this device.
+  Future<void> forget(String boardId) => _then(ref.read(boardInstallerProvider)?.forgetBoard(boardId));
+
+  /// A task on a board ended: they are read again.
+  void again() => ref.invalidateSelf();
+
+  Future<void> _then(Future<void>? change) async {
+    await change;
+    if (ref.mounted) ref.invalidateSelf();
+  }
+}
+
 /// #5257 -- tells the installer what the server heard of the business's boards: one heard with the firmware written
-/// works, and its backup goes. Watched while the boards on this device are shown.
-final boardProofProvider = FutureProvider.autoDispose<void>((ref) async {
+/// works, and its backup goes.
+final _boardProofProvider = FutureProvider.autoDispose<void>((ref) async {
   final installer = ref.watch(boardInstallerProvider);
   final workspaceId = ref.watch(deviceScopeProvider.select((s) => s.workspaceId));
   if (installer == null || workspaceId == null) return;
   final boards = await ref.watch(connectedTillBoardsProvider(workspaceId).future);
-  final any = await installer.seen([for (final b in boards) (boardId: b.deviceId, firmware: b.firmware, at: b.lastSeen)]);
-  if (any) ref.invalidate(keptBoardsProvider);
-}, retry: (_, _) => null, name: 'boardProofProvider');
+  await installer.seen([for (final b in boards) (boardId: b.deviceId, firmware: b.firmware, at: b.lastSeen)]);
+}, retry: (_, _) => null, name: '_boardProofProvider');
 
 /// The files the person picks as a package, not yet read; empty when nothing is picked.
 @visibleForTesting

@@ -4902,7 +4902,6 @@
   "boardSetupProofNote": "Ce que le terminal contenait avant est conservé jusqu'à ce qu'il se connecte avec le nouveau micrologiciel, ou jusqu'à ce que vous touchiez Le terminal fonctionne à côté de son port.",
   "boardSetupRepair": "Réparer",
   "boardSetupRepairIntro": "Réécrit le même micrologiciel sur le terminal branché sur {port}, après un démarrage ou une vérification échoués. Il garde ses réglages, son identité et toute vente non réglée.",
-  "boardSetupRestore": "Restaurer",
   "boardSetupRestoreIntro": "Remet ce que le terminal sur {port} contenait avant l'écriture de la version {version} ({when}) : son micrologiciel, ses réglages et son identité. Ce qu'il contient maintenant est remplacé.",
   "boardSetupResume": "Reprendre",
   "boardSetupSalesKept": "Le terminal conserve encore un paiement ou des ventes non réglés, qu'une installation ferait perdre. Rien n'a été écrit. Réglez-les d'abord dans Appareils.",

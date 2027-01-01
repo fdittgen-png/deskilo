@@ -10432,7 +10432,6 @@ Map<String, _Getter> _part14() => {
   'boardCashierTitle': (l) => l.boardCashierTitle,
   'boardInstallVerifyFailed': (l) => l.boardInstallVerifyFailed,
   'boardSetupBackupNote': (l) => l.boardSetupBackupNote,
-  'boardSetupRestore': (l) => l.boardSetupRestore,
   'bookAuthorityPre': (l) => l.bookAuthorityPre,
   'bookMappingHistory': (l) => l.bookMappingHistory,
   'bookPeriodsRefused': (l) => l.bookPeriodsRefused,

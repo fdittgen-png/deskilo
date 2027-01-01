@@ -301,10 +301,6 @@
   "@boardSetupEraseConfirm": {
     "description": "#5257 Settings › Devices: a firmware package checked against the board on this computer's cable before it is written"
   },
-  "boardSetupRestore": "Restore",
-  "@boardSetupRestore": {
-    "description": "#5257 Settings › Devices: what a board held before its last write, kept until it works, and put back"
-  },
   "boardSetupBoardWorks": "The board works",
   "@boardSetupBoardWorks": {
     "description": "#5257 Settings › Devices: what a board held before its last write, kept until it works, and put back"

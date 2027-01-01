@@ -121,46 +121,59 @@ class _BoardInstallTaskState extends ConsumerState<BoardInstallTask> {
           const FormGap(),
           if (form.chip case final chip?) Text(boardChipText(l10n, chip), key: const ValueKey('board-install-chip')),
           ..._status(context, waits),
-          if (kept == null && form.done && !form.followed) ...[
-            const FormGap.small(),
-            Text(l10n.boardSetupProofNote, key: const ValueKey('board-install-proof-note')),
-          ],
-          if (kept == null && form.unfinished != null && !form.busy) ...[
-            const FormGap(),
-            Text(l10n.boardSetupUnfinished, key: const ValueKey('board-install-unfinished')),
-          ],
+          if (kept == null) ..._notes(l10n),
           const FormGap(),
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: AppSpacing.sm,
-            children: [
-              if (kept == null && form.unfinished != null && installer != null)
-                TextButton(
-                  key: const ValueKey('board-install-start-again'),
-                  onPressed: form.busy ? null : () => form.startAgain(installer),
-                  child: Text(l10n.boardSetupStartAgain),
-                ),
-              if (form.installInstead)
-                TextButton(
-                  key: const ValueKey('board-install-instead'),
-                  onPressed: () => Navigator.of(context).pop(BoardAction.install),
-                  child: Text(l10n.boardSetupInstallInstead),
-                ),
-              FilledButton(
-                key: const ValueKey('board-install-start'),
-                onPressed: form.busy || form.done || (install && target == null) || installer == null
-                    ? null
-                    : () => _start(installer, target, language),
-                child: Text(switch (widget.action) {
-                  _ when kept == null && form.unfinished != null => l10n.boardSetupResume,
-                  BoardAction.install || BoardAction.configure => l10n.boardInstallStart,
-                  final action => _actionLabel(l10n, action),
-                }),
-              ),
-            ],
-          ),
+          _actions(l10n, installer, target, language),
         ],
       ),
+    );
+  }
+
+  /// A write that stopped on this port is resumed here (a restore is not: it begins again).
+  bool get _resumes => widget.kept == null && _form.unfinished != null;
+
+  /// What a write leaves to know: what the board held stays kept until it works, and that an earlier write stopped.
+  List<Widget> _notes(AppLocalizations l10n) => [
+    if (_form.done && !_form.followed) ...[
+      const FormGap.small(),
+      Text(l10n.boardSetupProofNote, key: const ValueKey('board-install-proof-note')),
+    ],
+    if (_resumes && !_form.busy) ...[
+      const FormGap(),
+      Text(l10n.boardSetupUnfinished, key: const ValueKey('board-install-unfinished')),
+    ],
+  ];
+
+  Widget _actions(AppLocalizations l10n, BoardInstaller? installer, BoardInstallTarget? target, String language) {
+    final form = _form;
+    return Wrap(
+      alignment: WrapAlignment.end,
+      spacing: AppSpacing.sm,
+      children: [
+        if (_resumes && installer != null)
+          TextButton(
+            key: const ValueKey('board-install-start-again'),
+            onPressed: form.busy ? null : () => form.startAgain(installer),
+            child: Text(l10n.boardSetupStartAgain),
+          ),
+        if (form.installInstead)
+          TextButton(
+            key: const ValueKey('board-install-instead'),
+            onPressed: () => Navigator.of(context).pop(BoardAction.install),
+            child: Text(l10n.boardSetupInstallInstead),
+          ),
+        FilledButton(
+          key: const ValueKey('board-install-start'),
+          onPressed: form.busy || form.done || (widget.action == BoardAction.install && target == null) || installer == null
+              ? null
+              : () => _start(installer, target, language),
+          child: Text(switch (widget.action) {
+            _ when _resumes => l10n.boardSetupResume,
+            BoardAction.install || BoardAction.configure => l10n.boardInstallStart,
+            final action => _actionLabel(l10n, action),
+          }),
+        ),
+      ],
     );
   }
 
@@ -321,6 +334,6 @@ Map<String, String> _languages(AppLocalizations l10n) => {
 String _actionLabel(AppLocalizations l10n, BoardAction action) => switch (action) {
   BoardAction.update => l10n.boardSetupUpdate,
   BoardAction.repair => l10n.boardSetupRepair,
-  BoardAction.restore => l10n.boardSetupRestore,
+  BoardAction.restore => l10n.suppliersRestore,
   BoardAction.install || BoardAction.configure => l10n.boardInstallOpen,
 };

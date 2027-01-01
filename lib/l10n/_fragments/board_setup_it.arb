@@ -53,7 +53,6 @@
   "boardSetupEraseIdentity": "Questo rimuove l'identità del terminale e qualsiasi pagamento che conserva ancora. Lo saldi prima in Dispositivi. Poi colleghi il terminale come se fosse nuovo.",
   "boardSetupEraseUnknown": "L'app non riesce a leggere ciò che questo terminale contiene. Può conservare un'identità, un pagamento o vendite non saldati, e l'installazione li rimuove. Se il terminale è suo, li saldi prima in Dispositivi.",
   "boardSetupEraseConfirm": "Installa e rimuovi",
-  "boardSetupRestore": "Ripristina",
   "boardSetupBoardWorks": "Il terminale funziona",
   "boardSetupBackupKept": "Ciò che questo terminale conteneva prima della scrittura della versione {version} ({when}) è conservato finché non ha mostrato di funzionare.",
   "boardSetupRestoreIntro": "Rimette ciò che il terminale su {port} conteneva prima della scrittura della versione {version} ({when}): il suo firmware, le sue impostazioni e la sua identità. Ciò che contiene ora viene sostituito.",

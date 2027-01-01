@@ -4902,7 +4902,6 @@
   "boardSetupProofNote": "Lo que el terminal contenía antes se conserva hasta que se conecte con el nuevo firmware o hasta que toque El terminal funciona junto a su puerto.",
   "boardSetupRepair": "Reparar",
   "boardSetupRepairIntro": "Vuelve a escribir el mismo firmware en el terminal conectado a {port}, tras un arranque o una comprobación fallidos. Conserva sus ajustes, su identidad y cualquier venta no liquidada.",
-  "boardSetupRestore": "Restaurar",
   "boardSetupRestoreIntro": "Devuelve lo que el terminal en {port} contenía antes de escribir la versión {version} ({when}): su firmware, sus ajustes y su identidad. Lo que contiene ahora se sustituye.",
   "boardSetupResume": "Reanudar",
   "boardSetupSalesKept": "El terminal aún guarda un pago o ventas sin liquidar, y al instalar se perderían. No se ha escrito nada. Liquídelos primero en Dispositivos.",

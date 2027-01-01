@@ -14386,7 +14386,6 @@ const Set<String> uiLabelKeys = {
   'boardSetupOtherRevision',
   'boardSetupProofNote',
   'boardSetupRepair',
-  'boardSetupRestore',
   'boardSetupResume',
   'boardSetupSalesKept',
   'boardSetupStartAgain',

@@ -10188,9 +10188,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get boardSetupRestore => 'Restore';
-
-  @override
   String boardSetupRestoreIntro(String port, String version, String when) {
     return 'Puts back what the board on $port held before version $version was written ($when): its firmware, its settings and its identity. What it holds now goes.';
   }

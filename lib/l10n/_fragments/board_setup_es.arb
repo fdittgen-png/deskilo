@@ -53,7 +53,6 @@
   "boardSetupEraseIdentity": "Esto elimina la identidad del terminal y cualquier pago que aún guarde. Liquídelo primero en Dispositivos. Después conecta el terminal como si fuera nuevo.",
   "boardSetupEraseUnknown": "La aplicación no puede leer lo que contiene este terminal. Puede guardar una identidad, o un pago o ventas sin liquidar, y al instalar se eliminan. Si el terminal es suyo, liquídelos primero en Dispositivos.",
   "boardSetupEraseConfirm": "Instalar y eliminar",
-  "boardSetupRestore": "Restaurar",
   "boardSetupBoardWorks": "El terminal funciona",
   "boardSetupBackupKept": "Lo que este terminal contenía antes de escribir la versión {version} ({when}) se conserva hasta que haya demostrado que funciona.",
   "boardSetupRestoreIntro": "Devuelve lo que el terminal en {port} contenía antes de escribir la versión {version} ({when}): su firmware, sus ajustes y su identidad. Lo que contiene ahora se sustituye.",

@@ -93,11 +93,11 @@ class BoardInstallRecord {
   bool sameWrite({required BoardAction action, required String profile, required String version, required String mac}) =>
       this.action == action && this.profile == profile && this.version == version && this.mac == mac;
 
+  /// This record with what is given in its place; a [restartedAt] also says that the board was restarted.
   BoardInstallRecord copyWith({
     String? backup,
     DateTime? backupAt,
     Set<int>? verified,
-    bool? restarted,
     DateTime? restartedAt,
     String? boardId,
     String? replaces,
@@ -109,7 +109,7 @@ class BoardInstallRecord {
     mac: mac,
     backup: backup ?? this.backup,
     verified: verified ?? this.verified,
-    restarted: restarted ?? this.restarted,
+    restarted: restarted || restartedAt != null,
     boardId: boardId ?? this.boardId,
     revision: revision,
     replaces: replaces ?? this.replaces,
