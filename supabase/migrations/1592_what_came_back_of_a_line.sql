@@ -52,4 +52,4 @@ $fn$;
 revoke execute on function public.counter_goods_taken_back_v1(uuid, uuid[]) from public, anon;
 grant execute on function public.counter_goods_taken_back_v1(uuid, uuid[]) to authenticated;
 
-select public.set_deskilo_schema_version(1594);
+select public.set_deskilo_schema_version(1592);
