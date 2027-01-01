@@ -17,7 +17,7 @@ const _step = 'calls_nobody.sql';
 final _replays = [
   RegExp(r'\bsupabase\s+(start|db\s+(start|reset))\b'),
   RegExp(r'''\[\s*['"](start|db)['"]\s*,\s*['"](--workdir|start|reset)['"]'''),
-  RegExp(r'\bfor\s+\w+\s+in\s[^;|]*supabase/migrations/[^;|]*(;\s*do\b|$)'),
+  RegExp(r'\bfor\s+\w+\s+in\s[^;|]*supabase/migrations/[^;|]*(;\s*do\b|\.sql\s*$)'),
   RegExp(r'supabase/migrations/[^|]*\|[^|]*\bpsql\b|\bpsql\b.*supabase/migrations/'),
   RegExp(r'\.installSchema\('),
   RegExp(r'''\bnode\(\s*['"]build['"]'''),
