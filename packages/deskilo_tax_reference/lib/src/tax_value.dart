@@ -87,13 +87,7 @@ sealed class TaxValue {
           excludeGroups: r.strings('exclude_groups'),
           categories: r.strings('categories'),
         ),
-      TaxDomain.accountMap => AccountMapValue(
-          format: r.string('format'),
-          role: r.string('role'),
-          account: r.stringOr('account'),
-          taxCode: r.stringOr('tax_code'),
-          label: r.stringOr('label'),
-        ),
+      TaxDomain.accountMap => AccountMapValue._read(r),
       TaxDomain.salesTax => SalesTaxValue(
           state: r.string('state'),
           components: r.objects('components', SalesTaxComponent.fromReader),
@@ -445,7 +439,20 @@ class AccountMapValue extends TaxValue {
     this.account = '',
     this.taxCode = '',
     this.label = '',
+    this.legalForms = const [],
+    this.accountType = '',
   });
+
+  AccountMapValue._read(JsonReader r)
+      : this(
+          format: r.string('format'),
+          role: r.string('role'),
+          account: r.stringOr('account'),
+          taxCode: r.stringOr('tax_code'),
+          label: r.stringOr('label'),
+          legalForms: r.raw('legal_forms') == null ? const [] : r.strings('legal_forms'),
+          accountType: r.stringOr('account_type'),
+        );
 
   final String format;
   final String role;
@@ -459,6 +466,14 @@ class AccountMapValue extends TaxValue {
   /// The account's name in the chart's own language.
   final String label;
 
+  /// The legal forms whose businesses use this account, by their code; empty
+  /// where every business does.
+  final List<String> legalForms;
+
+  /// The type of the account (`equity`, `liability`) where the role takes more
+  /// than one; empty where the role says it.
+  final String accountType;
+
   @override
   TaxDomain get domain => TaxDomain.accountMap;
 
@@ -469,6 +484,8 @@ class AccountMapValue extends TaxValue {
         if (account.isNotEmpty) 'account': account,
         if (taxCode.isNotEmpty) 'tax_code': taxCode,
         if (label.isNotEmpty) 'label': label,
+        if (legalForms.isNotEmpty) 'legal_forms': legalForms,
+        if (accountType.isNotEmpty) 'account_type': accountType,
       };
 }
 

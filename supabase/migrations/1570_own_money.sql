@@ -216,4 +216,39 @@ $n$);
 end
 $patch$;
 
+-- ── the account suggested for it ─────────────────────────────────────────
+-- Which account it is depends on the legal form: a sole trader has a private account in the equity, a company owes its
+-- partner what they put in. A row of the suggested chart may therefore name the forms it is for, and the type of its account
+-- where the role takes more than one. Every row below is a suggestion nobody confirmed: it becomes an account of the books when
+-- a person adds it there.
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.tax_reference_valid(text,jsonb)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $a$array['format', 'role', 'account', 'tax_code', 'label'])) then return false; end if;
+$a$, $n$array['format', 'role', 'account', 'tax_code', 'label', 'legal_forms', 'account_type'])) then return false; end if;
+      if p_value ? 'legal_forms' and (jsonb_typeof(p_value -> 'legal_forms') <> 'array'
+         or jsonb_path_exists(p_value, '$.legal_forms[*] ? (@.type() != "string" || @ == "")')) then return false; end if;
+      if p_value ? 'account_type' and coalesce(p_value ->> 'account_type', '') <> all (array['asset', 'liability', 'equity', 'income', 'expense']) then return false; end if;
+$n$);
+  execute v_def;
+end
+$patch$;
+revoke execute on function public.tax_reference_valid(text, jsonb) from public, anon, authenticated;
+
+-- BEGIN GENERATED SEED (dart run tool/build_tax_reference_seed.dart)
+insert into public.tax_reference
+  (domain, country, key, valid_from, value, source, confirmed)
+values
+('account_map', 'CH', 'coa/40-own_money', '1900-01-01', '{"format":"coa","role":"own_money","account":"2850","label":"Privat","legal_forms":["sole"]}'::jsonb, 'Schweizer Kontenrahmen KMU, 2850 Privat, of the equity of a sole proprietorship: the suggested chart names an account for the owner''s own money; not yet confirmed by an accountant', false),
+('account_map', 'DE', 'coa/40-own_money_in', '1900-01-01', '{"format":"coa","role":"own_money:in","account":"1890","label":"Privateinlagen","legal_forms":["ek","gbr","ohg"]}'::jsonb, 'DATEV SKR03 2020, 1890 Privateinlagen, of the private accounts of a sole trader and of a partner who is fully liable: the suggested chart names an account for the owner''s own money; not yet confirmed by an accountant', false),
+('account_map', 'DE', 'coa/41-own_money_out', '1900-01-01', '{"format":"coa","role":"own_money:out","account":"1800","label":"Privatentnahmen allgemein","legal_forms":["ek","gbr","ohg"]}'::jsonb, 'DATEV SKR03 2020, 1800 Privatentnahmen allgemein, of the private accounts of a sole trader and of a partner who is fully liable: the suggested chart names an account for the owner''s own money; not yet confirmed by an accountant', false),
+('account_map', 'DE', 'coa/42-own_money', '1900-01-01', '{"format":"coa","role":"own_money","account":"0730","label":"Verbindlichkeiten gegenüber Gesellschaftern","legal_forms":["gmbh","ug"],"account_type":"liability"}'::jsonb, 'DATEV SKR03 2020, 0730 Verbindlichkeiten gegenüber Gesellschaftern: what a partner of a company puts in without raising its capital is owed to them: the suggested chart names an account for the owner''s own money; not yet confirmed by an accountant', false),
+('account_map', 'ES', 'coa/40-own_money', '1900-01-01', '{"format":"coa","role":"own_money","account":"550","label":"Titular de la explotación","legal_forms":["autonomo"]}'::jsonb, 'PGC, Real Decreto 1514/2007, 550 Titular de la explotación, as a commentary of the chart describes it: the suggested chart names an account for the owner''s own money; not yet confirmed by an accountant', false),
+('account_map', 'ES', 'coa/41-own_money_company', '1900-01-01', '{"format":"coa","role":"own_money","account":"551","label":"Cuenta corriente con socios y administradores","legal_forms":["sl","sa"],"account_type":"liability"}'::jsonb, 'PGC, Real Decreto 1514/2007, 551 Cuenta corriente con socios y administradores, as a commentary of the chart describes it: the suggested chart names an account for the owner''s own money; not yet confirmed by an accountant', false),
+('account_map', 'FR', 'coa/40-own_money', '1900-01-01', '{"format":"coa","role":"own_money","account":"108000","label":"Compte de l''exploitant","legal_forms":["ei"]}'::jsonb, 'Plan comptable général 2025 (ANC), 108 Compte de l''exploitant: the suggested chart names an account for the owner''s own money; not yet confirmed by an accountant', false),
+('account_map', 'FR', 'coa/41-own_money_company', '1900-01-01', '{"format":"coa","role":"own_money","account":"455000","label":"Associés - Comptes courants","legal_forms":["eurl","sarl","sas","sasu","sa","snc","sci"],"account_type":"liability"}'::jsonb, 'Plan comptable général 2025 (ANC), 455 Associés - Comptes courants: what a partner of a company puts in without raising its capital is owed to them: the suggested chart names an account for the owner''s own money; not yet confirmed by an accountant', false)
+on conflict (domain, country, key, valid_from) do nothing;
+-- END GENERATED SEED
+
 select public.set_deskilo_schema_version(1570);

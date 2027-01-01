@@ -5,7 +5,7 @@
 -- the bank do not. Undoing, no account chosen, one account for both ways or one each, a closed period, the statement imported
 -- again, a movement set aside as "Private" before, and a transfer between two own accounts of the same amount beside it.
 begin;
-select plan(77);
+select plan(85);
 
 create or replace function pg_temp.v(p_key text) returns text language sql as $v$ select current_setting('om.' || p_key) $v$;
 create or replace function pg_temp.keep(p_key text, p_value text) returns void language sql as $k$ select set_config('om.' || p_key, p_value, false) $k$;
@@ -273,6 +273,20 @@ select is(pg_temp.own('biller', 'old') ->> 'refused', 'DKB08', 'own money of a c
 select is((select count(*)::int from public.bank_line_entries where line_id = pg_temp.v('line_old')::uuid), 0, 'and nothing was written');
 select is(pg_temp.ask('owner', format('select public.close_book_period_v1(%L, %L, %L)', pg_temp.v('ws'), pg_temp.v('day')::date, pg_temp.v('day')::date + 1)) ->> 'refused', null, 'the period of the entry is closed');
 select is(pg_temp.unbook('biller', 'put') ->> 'refused', 'DKB06', 'an entry in it is not undone');
+
+-- ── the account suggested for it ──
+select ok(public.tax_reference_valid('account_map', '{"format":"coa","role":"own_money","account":"9","legal_forms":["ei"],"account_type":"liability"}'),
+  'a suggested account may name the legal forms it is for and its type');
+select ok(public.tax_reference_valid('account_map', '{"format":"coa","role":"bank","account":"9"}'), 'and need not');
+select ok(not public.tax_reference_valid('account_map', '{"format":"coa","role":"own_money","account":"9","legal_forms":"ei"}'), 'the forms are a list');
+select ok(not public.tax_reference_valid('account_map', '{"format":"coa","role":"own_money","account":"9","legal_forms":[1]}'), 'of codes');
+select ok(not public.tax_reference_valid('account_map', '{"format":"coa","role":"own_money","account":"9","legal_forms":[""]}'), 'none of them empty');
+select ok(not public.tax_reference_valid('account_map', '{"format":"coa","role":"own_money","account":"9","account_type":"debt"}'), 'the type is one of an account');
+select is((select count(*)::int from public.tax_reference where domain = 'account_map' and value ->> 'role' like 'own_money%'
+    and (confirmed or not value ? 'legal_forms' or not public.tax_reference_valid('account_map', value))), 0,
+  'every suggestion for own money names its forms, and nobody confirmed it');
+select is((select count(*)::int from public.book_mappings where role like 'own_money%' and workspace_id not in (select pg_temp.v('ws')::uuid)), 0,
+  'and none of them became an account of a business by itself');
 
 -- ── who may call it ──
 select ok(not has_function_privilege('anon', 'public.book_bank_line_v1(uuid, uuid, uuid, text, uuid, bigint, boolean)', 'execute'), 'booking is not anon''s');

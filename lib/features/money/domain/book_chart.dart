@@ -280,18 +280,21 @@ const _taxRoles = {BookRole.vatOutput, BookRole.vatInput, BookRole.vatPending};
 /// The country's suggested chart (the tax reference's `coa` rows, #671) as
 /// unsaved drafts for one issuer, each with the role it is proposed for:
 /// saved only when someone asks for it, then reviewed and re-pointed like
-/// any other. No tax account where no VAT is charged.
+/// any other. No tax account where no VAT is charged, and no account of
+/// another legal form than [legalForm]: while that is not known, an account
+/// that depends on it is not suggested.
 List<SuggestedAccount> suggestedAccounts({
   required String workspaceId,
   required String issuerSiteId,
   required String countryCode,
   required VatRegime regime,
+  String legalForm = '',
 }) {
   final charging = regime == VatRegime.vatRegistered;
   return [
     for (final r in ActiveTaxReference.current.chartOf(countryCode))
       if (_suggestedRole(r.role) case (final role, final qualifier)
-          when charging || !_taxRoles.contains(role))
+          when (charging || !_taxRoles.contains(role)) && (r.legalForms.isEmpty || r.legalForms.contains(legalForm)))
         (
           account: BookAccount(
             id: '',
@@ -299,7 +302,7 @@ List<SuggestedAccount> suggestedAccounts({
             issuerSiteId: issuerSiteId,
             code: r.account,
             name: r.label,
-            type: role.type,
+            type: AccountType.values.asNameMap()[r.accountType] ?? role.type,
             isPosting: true,
             origin: AccountOrigin.suggested,
             revision: 0,
