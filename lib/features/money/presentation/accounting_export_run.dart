@@ -180,10 +180,7 @@ class AccountingExportRun {
   words = reportStringsOf(await l10nForLanguage(businessDocumentLocale(ref).language), formatLocale: null);
   // The books of one business are never written with another one's names and rules.
   if (!context.mounted || !stillTheSelectedSpace) return;
-  company = switch (invoices.lastOrNull) {
-    final last? => sellerOf(last, workspace),
-    null => workspaceParty(workspace),
-  };
+  company = exportingCompany(invoices, workspace);
   country = workspace.countryCode.toUpperCase();
   // Read once, before the sheet: every format and step states this reference.
   if (refusedForMissingReference()) return;

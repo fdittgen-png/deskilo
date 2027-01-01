@@ -67,6 +67,7 @@ String bookKindLabel(
   Iterable<CashReason> reasons = const [],
 }) {
   if (qualifier == null) return bookRoleLabel(l10n, role);
+  if ((role, qualifier) == (BookRole.fees, 'bank')) return l10n.expenseCategoryBankCharges; // no provider keeps these
   final group = VatGroup.values.where((g) => g.wire == qualifier).firstOrNull;
   final words = group == null ? tillQualifierLabel(l10n, role, qualifier, reasons: reasons) ?? qualifier : vatGroupName(l10n, group);
   return '${bookRoleLabel(l10n, role)} · $words';

@@ -71,19 +71,7 @@ extension GermanAccountingExports on AccountingExportRun {
       domain: 'money',
       message: 'DATEV export failed',
       action: () async {
-        // Unreadable periods count as open: a Stapel is never made final
-        // by mistake.
-        var periods = const BookPeriodsOverview();
-        try {
-          periods = await ref.read(bookPeriodsProvider(workspace.id).future);
-        } on Exception catch (e, st) {
-          TraceLogger.instance.warn(
-            'money',
-            'book periods unreadable for DATEV',
-            error: e,
-            stackTrace: st,
-          );
-        }
+        final periods = await ref.read(exportPeriodsProvider(workspace.id).future);
         // #3884 -- books this build cannot read in full are refused before
         // any file is built: a package without them is incomplete.
         final later = await _laterPayments();

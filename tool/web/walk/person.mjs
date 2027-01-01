@@ -96,10 +96,11 @@ export class Person {
 
   /**
    * Has the server fail this person on purpose: every call to [path], a regular expression, is answered [late] ms after
-   * the server has done its work, or refused with [status] and never reaches it. It ends with over(), which fails when
-   * no such call was made: then the step has shown nothing.
+   * the server has done its work, or refused with [status] and never reaches it, or its answer is [lost]: the server did
+   * the work, and the connection breaks. It ends with over(), which fails when no such call was made: then the step has
+   * shown nothing.
    */
-  async meet(path, { late = 0, status } = {}) {
+  async meet(path, { late = 0, status, lost = false } = {}) {
     let met = 0;
     const which = (url) => url.href.startsWith(this.api) && path.test(url.pathname);
     const answer = async (route) => {
@@ -115,6 +116,7 @@ export class Person {
         });
       }
       const real = await route.fetch();
+      if (lost) return route.abort('connectionreset');
       await new Promise((done) => { setTimeout(done, late); });
       return route.fulfill({ response: real }).catch(() => {}); // the page may be gone by now
     };

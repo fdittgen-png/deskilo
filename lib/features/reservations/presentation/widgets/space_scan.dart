@@ -320,6 +320,8 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
         ),
         replace: true,
       );
+      // refused: somebody may have been faster, so what the page shows is read again
+      invalidateBookingData(ref);
       return;
     }
     if (!mounted) return;
