@@ -57486,6 +57486,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bei diesem Verkauf ist nichts zu zahlen, deshalb gibt es keinen Beleg. Eine kostenlose Karte oder einen kostenlosen Kurspass geben Sie auf der Seite der Person aus.';
 
   @override
+  String get refusalSampleData =>
+      'In diesem Unternehmen sind noch Beispieldaten. Löschen Sie diese zuerst, dann kann es live gehen.';
+
+  @override
   String get refusalServerTakesNoBusiness =>
       'Dieser Server nimmt im Moment keine neuen Betriebe auf. Fragen Sie den Betreiber oder nutzen Sie einen anderen Server.';
 
@@ -70109,10 +70113,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupLaunchGoLiveBody =>
-      'Ihre Konfiguration wird in Ihr echtes Unternehmen kopiert, wo Mitglieder sie sofort sehen. Buchungen, Rechnungen und Zahlungen dort sind echt und lassen sich nicht zurücknehmen. Im nächsten Schritt wählen Sie, was kopiert wird.';
+      'Ihre Konfiguration wird in Ihr echtes Unternehmen kopiert, wo Mitglieder sie sofort sehen. Buchungen, Rechnungen und Zahlungen dort sind echt und lassen sich nicht zurücknehmen. Dort wählen Sie, was kopiert wird.';
 
   @override
-  String get setupLaunchGoLiveConfirm => 'Weiter zur Bereitstellung';
+  String get setupLaunchGoLiveConfirm => 'Weiter zur Ausrollung';
 
   @override
   String get setupLaunchGoLiveTitle => 'Live gehen?';
@@ -70147,12 +70151,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupLaunchOperator => 'Nur Ihr Betreiber kann das tun:';
 
   @override
+  String get setupLaunchOwnerOnly =>
+      'Nur Inhaber oder Mitinhaber können mit diesem Unternehmen live gehen.';
+
+  @override
   String get setupLaunchPublicOff =>
       'Noch ist nichts von Ihrem Unternehmen öffentlich.';
 
   @override
   String get setupLaunchPublicOn =>
       'Ihre öffentliche Seite ist für alle sichtbar.';
+
+  @override
+  String get setupLaunchRealSideNotOpen =>
+      'Zu diesem Testunternehmen gehört eine echte Seite, auf die Sie keinen Zugriff haben. Live gehen kann nur, wer zu beiden Seiten gehört.';
 
   @override
   String get setupLaunchReport => 'Bereitschaftsbericht kopieren';

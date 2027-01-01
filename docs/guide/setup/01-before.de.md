@@ -52,6 +52,12 @@ Der Einrichtungsassistent bleibt im Menü unter **Workspace einrichten** > **Ber
 
 Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich ist. Ein Satz wie **Sie können die erste Buchung annehmen.** heißt: DesKilo hat es gerade geprüft. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
 
+Ist alles Nötige erledigt, hat **Prüfen und live gehen** die Schaltfläche **Live gehen**. Ein Testunternehmen ohne echte Seite wird selbst zum echten: DesKilo fragt **Diesen Space für echt erklären?**, und nach Ihrem Ja steht auf der Seite **Dieses Unternehmen ist live.** Das können nur Inhaber oder Mitinhaber.
+
+- Beispieldaten müssen vorher weg. Solange es welche gibt, sagt die Seite das und hat an der Stelle der Schaltfläche **Beispieldaten löschen**.
+- Ein Unternehmen, das einmal ein gewähltes Datum hatte, bleibt ein Testunternehmen. Beginnen Sie mit einem neuen richtig.
+- In einem Paar bleibt die Testseite ein Test. **Live gehen** bringt Sie auf die echte Seite; dort wählen Sie unter [Ausrollung](app:/deployment), was kopiert wird. Ist **Ausrollungen** dort ausgeschaltet, tippen Sie zuerst auf **Einschalten**.
+
 Sie möchten den kürzesten Weg zu einem Space, den man buchen kann. Die App führt eine Bereitschaftsliste namens **Einrichtung dieses Workspace** und sagt Inhabern auf dem Bildschirm Reservieren unter *Bevor hier jemand buchen kann*, was noch fehlt.
 
 *Was vor der ersten Buchung da sein muss*

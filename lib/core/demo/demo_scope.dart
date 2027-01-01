@@ -181,6 +181,7 @@ import 'demo_house_reveal.dart';
 import 'demo_organisation_overview.dart';
 import 'demo_receipt_printer_overrides.dart';
 import 'demo_space_goods_abroad.dart' show demoViesRepository;
+import 'demo_space_ids.dart' show demoFirstSpaceId;
 import 'demo_space_pick.dart';
 import 'demo_space_quotes.dart' show demoSeedsSentQuote;
 import 'demo_space_routing.dart';
@@ -281,6 +282,10 @@ List<Override> _serverOnlyOverrides(DemoFixture fixture) => [
   // from its space, and a fill answers it.
   sampleDataRepositoryProvider.overrideWithValue(
     DemoSampleDataRepository(
+      businesses: {
+        demoFirstSpaceId,
+        for (final listing in fixture.listings) listing.id,
+      },
       since: fixture.seededAt,
       counts: () => {
         'members': fixture.workspaces.otherMembers.length + 1,

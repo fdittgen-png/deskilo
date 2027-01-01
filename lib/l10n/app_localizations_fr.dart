@@ -57570,6 +57570,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Il n’y a rien à payer sur cette vente, elle n’a donc pas de ticket. Un carnet ou un pass de cours gratuit se remet depuis la page de la personne.';
 
   @override
+  String get refusalSampleData =>
+      'Cette entreprise contient encore des données d’exemple. Effacez-les d’abord, vous pourrez ensuite ouvrir.';
+
+  @override
   String get refusalServerTakesNoBusiness =>
       'Ce serveur n\'accepte pas de nouvelle entreprise pour le moment. Demandez à son exploitant ou utilisez un autre serveur.';
 
@@ -70263,7 +70267,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupLaunchGoLiveBody =>
-      'Votre configuration est copiée dans votre entreprise réelle, où les membres la voient aussitôt. Les réservations, factures et paiements qui y sont faits sont réels et ne peuvent pas être annulés. À l’écran suivant, vous choisissez ce qui est copié.';
+      'Votre configuration est copiée dans votre entreprise réelle, où les membres la voient aussitôt. Les réservations, factures et paiements qui y sont faits sont réels et ne peuvent pas être annulés. Vous y choisissez ce qui est copié.';
 
   @override
   String get setupLaunchGoLiveConfirm => 'Continuer vers le déploiement';
@@ -70302,11 +70306,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupLaunchOperator => 'Seul votre opérateur peut faire ceci :';
 
   @override
+  String get setupLaunchOwnerOnly =>
+      'Seul le propriétaire ou un copropriétaire peut ouvrir cette entreprise.';
+
+  @override
   String get setupLaunchPublicOff =>
       'Rien de votre entreprise n’est encore public.';
 
   @override
   String get setupLaunchPublicOn => 'Votre page publique est visible par tous.';
+
+  @override
+  String get setupLaunchRealSideNotOpen =>
+      'Cette entreprise de test a un côté réel qui ne vous est pas accessible. Seule une personne qui appartient aux deux côtés peut ouvrir.';
 
   @override
   String get setupLaunchReport => 'Copier le rapport de préparation';

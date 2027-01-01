@@ -32,7 +32,7 @@ const McpOperationSpec mcpOpExplainSetupStep = McpOperationSpec(
   scope: McpScope.workspace, mutation: McpMutation.read, idempotent: false, nativeConfirmation: false,
   fields: {
     'workspace_id': McpField(McpFieldType.uuid, required: true),
-    'step': McpField(McpFieldType.enum_, values: ['basics', 'hours', 'places', 'member_rights', 'invite', 'pricing', 'services', 'payment_methods', 'online_payments', 'approvals', 'new_members', 'notifications', 'limits', 'kiosk', 'purchases', 'lease', 'assets', 'look', 'public_page', 'legal_identity', 'vat', 'numbering', 'documents', 'einvoicing', 'accounting', 'reminders', 'first_booking', 'recovery', 'assistant']),
+    'step': McpField(McpFieldType.enum_, values: ['basics', 'hours', 'places', 'member_rights', 'invite', 'pricing', 'services', 'session_services', 'session_practitioners', 'session_rooms', 'session_timetable', 'session_passes', 'session_rules', 'shared_roles', 'shared_room', 'space_rental', 'payment_methods', 'online_payments', 'approvals', 'new_members', 'notifications', 'limits', 'kiosk', 'purchases', 'lease', 'assets', 'look', 'public_page', 'client_records', 'employees', 'legal_identity', 'vat', 'numbering', 'documents', 'einvoicing', 'accounting', 'reminders', 'first_booking', 'recovery', 'assistant']),
   },
   output: ['steps', 'step', 'group', 'milestone', 'route', 'required', 'depends_on', 'unlocks', 'feature', 'actor', 'estimate_minutes', 'takes_credentials', 'state', 'reason', 'blocked_by', 'manual', 'assistant'], group: 'setup',
 );

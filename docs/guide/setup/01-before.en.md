@@ -52,6 +52,12 @@ The setup guide stays in the menu under **Workspace setup** > **Configure worksp
 
 The guide also says whether that first booking or invoice is really possible. A sentence such as **You can take your first booking.** means that DesKilo has just checked it. Otherwise the guide names the one thing that is missing, for example **Every class is full.**, with the button to the page where you put it right. **Could not be checked** means that nobody knows at the moment, so it is not a yes: tap **Try again**. The same line stands on the overview and under **Check and go live**.
 
+When everything that is needed is done, **Check and go live** has the button **Go live**. A test business without a real side becomes the real one itself: DesKilo asks **Declare this workspace real?** and, after your yes, the page says **This business is live.** Only the owner or a co-owner can do this.
+
+- Sample data has to go first. While there is some, the page says so and has **Clear sample data** in the place of the button.
+- A business that ever had a chosen date stays a test business. Begin for real in a new one.
+- In a pair, the test side stays a test. **Go live** takes you to the real side, where you choose under [Deployment](app:/deployment) what to copy. If **Deployments** is off there, tap **Switch it on** first.
+
 You want to know the shortest road to a space people can book. The app keeps a readiness list called **Setting up this space** and, on the Reserve screen, tells owners **Before anyone can book here** what is missing.
 
 *What must be there before the first booking*
