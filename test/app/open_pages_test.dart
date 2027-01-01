@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:deskilo/app/open_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemChannels;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -123,9 +124,16 @@ void main() {
     final left = openPagesConfig(visit, looking: true).routeInformationParser!.restoreRouteInformation(visit.routerDelegate.currentConfiguration)!;
     await tester.pumpWidget(MaterialApp.router(key: UniqueKey(), routerConfig: openPagesConfig(own, afterLook: () => '/wide')));
     await tester.pumpAndSettle();
+    final told = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.navigation, (call) async {
+      if (call.method == 'routeInformationUpdated') told.add(call.arguments);
+      return null;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.navigation, null));
     await own.routeInformationProvider.didPushRouteInformation(RouteInformation(uri: left.uri, state: left.state));
     await tester.pumpAndSettle();
     expect(_on(own), '/wide');
+    expect((told.single! as Map)['replace'], isTrue, reason: 'else the next Back would meet the same page of the visit again');
     final mine = openPagesConfig(own).routeInformationParser!.restoreRouteInformation(own.routerDelegate.currentConfiguration)!;
     own.go('/next');
     await tester.pumpAndSettle();

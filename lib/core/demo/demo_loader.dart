@@ -19,6 +19,8 @@ import '../browser/page_reload.dart';
 import '../l10n/app_language.dart';
 import '../l10n/context_l10n.dart';
 import '../locale/locale_controller.dart';
+import '../theme/theme_controller.dart';
+import '../trace/trace_logger.dart';
 import 'demo_link.dart';
 import 'demo_runtime.dart' deferred as runtime;
 import 'look_runtime.dart' deferred as look;
@@ -109,14 +111,26 @@ class DemoGate extends ConsumerWidget {
       _PartGate(load: ref.read(demoLibraryLoaderProvider), builder: () => runtime.buildDemoWorkspace(child));
 }
 
+/// Fetches the library of a visit, and what was chosen on this device: the visit begins in the language and the theme of the person's own
+/// app, which after a reload has not been on the screen yet.
+Future<void> _loadForLook(WidgetRef ref) async {
+  final chosen = [ref.read(localeControllerProvider.future), ref.read(themeControllerProvider.future)];
+  await loadLookLibrary();
+  try {
+    await Future.wait(chosen);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('look', 'what was chosen on this device was not read', error: e, stackTrace: st);
+  }
+}
+
 /// The visit's environment around [child], once its library is fetched; the same way in as [DemoGate].
-class LookGate extends StatelessWidget {
+class LookGate extends ConsumerWidget {
   const LookGate({required this.child, super.key});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => _PartGate(load: loadLookLibrary, builder: () => look.buildLookWorkspace(child));
+  Widget build(BuildContext context, WidgetRef ref) => _PartGate(load: () => _loadForLook(ref), builder: () => look.buildLookWorkspace(child));
 }
 
 class _PartGate extends ConsumerStatefulWidget {

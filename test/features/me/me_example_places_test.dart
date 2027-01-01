@@ -34,7 +34,7 @@ Finder _key(String key) => find.byKey(ValueKey(key));
 
 class _Door implements LookDoor {
   /// Why no visit begins; null while one does.
-  Object? refuses;
+  PostgrestException? refuses;
 
   /// What it waits for before it answers.
   Completer<void>? waits;

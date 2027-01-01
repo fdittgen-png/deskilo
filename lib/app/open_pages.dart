@@ -38,7 +38,7 @@ RouterConfig<RouteMatchList> openPagesConfig(
   String Function()? afterLook,
 }) => RouterConfig(
   routeInformationProvider: router.routeInformationProvider,
-  routeInformationParser: _OpenPagesParser(router, onRead, looking, afterLook),
+  routeInformationParser: _OpenPagesParser(router, onRead, looking: looking, afterLook: afterLook),
   routerDelegate: router.routerDelegate,
   backButtonDispatcher: router.backButtonDispatcher,
 );
@@ -56,7 +56,7 @@ RouterConfig<RouteMatchList> openPagesConfig(
 /// as ever, and what the app wants asked again goes through `reaskRedirect`.
 class _OpenPagesParser extends RouteInformationParser<RouteMatchList> {
   /// The parser for the pages of one router.
-  _OpenPagesParser(this._router, this._onRead, this._looking, this._afterLook);
+  _OpenPagesParser(this._router, this._onRead, {required this.looking, this.afterLook});
 
   final GoRouter _router;
 
@@ -65,18 +65,18 @@ class _OpenPagesParser extends RouteInformationParser<RouteMatchList> {
   final ValueChanged<RouteInformation>? _onRead;
 
   /// Whether the pages are those of a visit.
-  final bool _looking;
+  final bool looking;
 
   /// Where a page of a visit leads once the visit is left.
-  final String Function()? _afterLook;
+  final String Function()? afterLook;
 
   /// What the browser keeps with the address of a page of a visit.
   static const _lookMark = 'look';
 
   /// [asked], or the way out of a visit that was left.
   RouteInformation _ofThisApp(RouteInformation asked) => switch (asked.state) {
-    final Map<Object?, Object?> kept when !_looking && kept[_lookMark] == true =>
-      RouteInformation(uri: Uri.parse(_afterLook?.call() ?? Routes.look)),
+    final Map<Object?, Object?> kept when !looking && kept[_lookMark] == true =>
+      RouteInformation(uri: Uri.parse(afterLook?.call() ?? Routes.look)),
     _ => asked,
   };
 
@@ -91,6 +91,9 @@ class _OpenPagesParser extends RouteInformationParser<RouteMatchList> {
       return SynchronousFuture(open);
     }
     final asked = _ofThisApp(routeInformation);
+    final inside = _router.routerDelegate.navigatorKey.currentContext;
+    // the way out takes the place of the visit's page, or Back would end on it for ever
+    if (!identical(asked, routeInformation) && inside != null) Router.neglect(inside, () {});
     _onRead?.call(asked);
     return _router.routeInformationParser
         .parseRouteInformationWithDependencies(asked, context)
@@ -105,7 +108,7 @@ class _OpenPagesParser extends RouteInformationParser<RouteMatchList> {
     );
     if (report == null) return null;
     return _OpenPagesReport(switch (report.state) {
-      final Map<Object?, Object?> kept when _looking =>
+      final Map<Object?, Object?> kept when looking =>
         RouteInformation(uri: report.uri, state: {...kept, _lookMark: true}),
       _ => report,
     });

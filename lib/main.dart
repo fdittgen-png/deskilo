@@ -16,7 +16,6 @@ import 'core/files/file_saver.dart';
 import 'core/l10n/app_language.dart' show fetchFirstLanguage;
 import 'core/locale/locale_controller.dart' show languageChosenHere;
 import 'core/looking_around/look_going_on.dart';
-import 'core/navigation/routes.dart';
 import 'core/navigation/view_focus_after_frame.dart';
 import 'core/notifications/browser_notification_service.dart';
 import 'core/notifications/deferred_notification_service.dart';
@@ -97,7 +96,7 @@ Future<void> main() async {
   // once [aPageIsShown].
   Future<void> startApp({bool aPageIsShown = false}) async {
     final asked = platformOpeningRoute();
-    final looking = lookVisitGoesOn(atDoor: asked.path == Routes.look);
+    final looking = lookVisitGoesOn(asked);
     final signIn = kIsWeb &&
         opensOnSignIn(
           asked,

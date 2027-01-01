@@ -41,11 +41,21 @@ void main() {
   final said = <String?>[];
   late GoRouter router;
 
+  /// The pages of the person's own app that were on the screen.
+  final shown = <String>{};
+
   Future<(ProviderContainer, LookVisits)> enter(WidgetTester tester, {int status = 200, String body = '[]', LookFrom from = LookFrom.page}) async {
     said.clear();
+    shown.clear();
     router = GoRouter(
       routes: [
-        for (final at in ['/', Routes.look, Routes.meSpaces]) GoRoute(path: at, builder: (_, _) => Text('own $at', textDirection: TextDirection.ltr)),
+        for (final at in ['/', Routes.look, Routes.meSpaces]) GoRoute(
+            path: at,
+            builder: (_, _) {
+              shown.add(at);
+              return Text('own $at', textDirection: TextDirection.ltr);
+            },
+          ),
       ],
     );
     addTearDown(router.dispose);
@@ -125,6 +135,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(person.read(lookVisitProvider), isNull);
     expect(find.text('own ${Routes.look}'), findsOneWidget);
+    expect(shown, isNot(contains('/')), reason: 'no page of their own opens on the way there');
   });
 
   testWidgets('a visit begun among the places of somebody who is signed in leads back there, from another business too', (tester) async {
@@ -150,6 +161,9 @@ void main() {
     addTearDown(WorkspaceCurrency.reset);
     addTearDown(Lexicon.reset);
     install('Europe/Paris', 540, 'EUR');
+    Lexicon.install({
+      'en': {'desk': 'seat'},
+    });
     await enter(tester, from: LookFrom.places);
     install('Atlantic/Azores', 360, 'JPY');
     Lexicon.install({
@@ -158,7 +172,7 @@ void main() {
     LookEnvironment.maybeOf(tester.element(find.byKey(const Key('app'))))!.onLeave();
     await tester.pumpAndSettle();
     expect((WorkspaceTime.installedName, WorkHours.current.startMinutes, WorkspaceCurrency.code), ('Europe/Paris', 540, 'EUR'));
-    expect(Lexicon.current, isEmpty);
+    expect(Lexicon.term('en', 'desk'), 'seat');
   });
 
   testWidgets('another visit that begins after the visitor has left takes nothing away', (tester) async {

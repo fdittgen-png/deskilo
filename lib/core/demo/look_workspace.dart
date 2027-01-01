@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/app_seams.dart';
 import '../../app/looking_around/look_seams.dart';
 import '../../app/opening_route.dart';
+import '../../app/route_ownership.dart' show currentPatternOf;
 import '../../app/router.dart';
 import '../../app/trace_reporting_wiring.dart';
 import '../backend/connected_installation_providers.dart';
@@ -33,6 +34,7 @@ import '../realtime/realtime_providers.dart';
 import '../realtime/realtime_sync.dart' show SilentRealtimeSync;
 import '../time/work_hours.dart';
 import '../time/workspace_time.dart';
+import '../trace/trace_place.dart';
 import '../trace/trace_provider_observer.dart';
 import 'data/device_prefs.dart' show DemoDevicePrefs;
 import 'data/look_server.dart';
@@ -61,12 +63,12 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
 
   /// What the app is told about the business that is open, as it was before the visit: Me and a record's own page read it, and there no
   /// page of a business puts it right again.
-  late final ({String? zone, WorkHours hours, String currency}) _own;
+  late final ({String? zone, WorkHours hours, String currency, LexiconWords words}) _own;
 
   @override
   void initState() {
     super.initState();
-    _own = (zone: WorkspaceTime.installedName, hours: WorkHours.current, currency: WorkspaceCurrency.code);
+    _own = (zone: WorkspaceTime.installedName, hours: WorkHours.current, currency: WorkspaceCurrency.code, words: Lexicon.installed);
   }
 
   @override
@@ -81,9 +83,11 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
     final opens = _opensAt(before, visit, existing);
     existing?.dispose();
     _of = visit;
-    final shown = ownAppearance(ref);
-    _device.locale.adopt(shown.language);
-    _device.theme.adopt(shown.theme);
+    if (before == null) {
+      final shown = ownAppearance(ref);
+      _device.locale.adopt(shown.language);
+      _device.theme.adopt(shown.theme);
+    }
     final edges = DemoOutwardEdges();
     return _container = ProviderContainer(
       observers: const [TraceProviderObserver()],
@@ -143,18 +147,25 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
 
   /// Back to where the visit was begun, in the app the visitor came from.
   Future<void> _leave(LookFrom from) async {
+    final to = switch (from) {
+      LookFrom.page => Routes.look,
+      LookFrom.places => Routes.meSpaces,
+    };
     final router = ref.read(routerProvider);
+    // After a reload the person's own app was never on the screen. Told before it is, it opens there, instead of opening a page of their
+    // own first.
+    final unseen = router.routerDelegate.currentConfiguration.isEmpty;
+    if (unseen) router.go(to);
     ref.read(lookVisitProvider.notifier).leave();
     WorkspaceTime.install(_own.zone);
     WorkHours.install(_own.hours);
     WorkspaceCurrency.install(_own.currency);
-    Lexicon.reset();
+    Lexicon.putBack(_own.words);
+    TracePlace.pattern = () => currentPatternOf(router);
+    if (unseen) return;
     // the router takes an address only once its tree is mounted again
     await WidgetsBinding.instance.endOfFrame;
-    router.go(switch (from) {
-      LookFrom.page => Routes.look,
-      LookFrom.places => Routes.meSpaces,
-    });
+    router.go(to);
   }
 
   @override
