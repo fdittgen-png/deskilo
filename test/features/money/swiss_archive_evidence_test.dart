@@ -155,14 +155,19 @@ void main() {
     final events = buildAuditEvents(
       invoices: const [],
       matches: const {},
-      exports: await commands.exportLog('ws', 2026),
-      memberNames: const {'m-owner': 'Flo Owner'},
+      timezone: 'Europe/Zurich',
+      acts: (
+        exports: await commands.exportLog('ws', 2026),
+        decidedAlone: const [],
+        memberNames: const {'m-owner': 'Flo Owner'},
+      ),
     );
     expect(
-      [for (final e in events) (e.kind, e.reference, e.actor, e.at)],
+      [for (final e in events) (e.kind, e.reference, e.actor, e.time)],
       [
-        ('export', 'ch_kmu', 'Flo Owner', DateTime.utc(2027, 1, 5, 9, 7)),
-        ('archive', 'bundle', 'Flo Owner', DateTime.utc(2027, 1, 5, 9, 7)),
+        // seven past nine in UTC, on the clock of the business
+        ('export', 'ch_kmu', 'Flo Owner', '2027-01-05T10:07:00.000'),
+        ('archive', 'bundle', 'Flo Owner', '2027-01-05T10:07:00.000'),
       ],
     );
     expect(events.last.description, 'sha256 ${sha256.convert([1, 2, 3])}');

@@ -54,7 +54,7 @@ Invoice _invoice([_Kind kind = _Kind.sale]) => Invoice.fromRow({
         },
     },
   ],
-});
+}, clock: (at) => at);
 
 /// The deliveries of the invoice, kept as the server keeps them.
 class _Deliveries implements GoodsDeliveryPort {

@@ -80,7 +80,7 @@ class ItRegisters extends RegisterContribution {
     if (kind != 'itCorrispettivi') return null;
     final takings = [
       for (final d in context.documents)
-        if (d.receipts != null && !d.periodDay.isBefore(context.from) && d.periodDay.isBefore(context.to)) d,
+        if (d.receipts != null && d.standsIn(context.from, context.to)) d,
     ];
     if (takings.isEmpty) return null;
     return GeneratedArtifact(

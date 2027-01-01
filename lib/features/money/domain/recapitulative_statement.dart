@@ -85,9 +85,9 @@ Iterable<({RecapitulativeKind kind, DateTime on, int cents})> _amountsOf(Invoice
   final services = invoice.vatTotals
       .where((t) => t.category == uncl5305ReverseCharge)
       .fold(0, (sum, t) => sum + t.netCents) - _buildingsAbroad(invoice);
-  if (services != 0) yield (kind: RecapitulativeKind.services, on: invoice.issuedAt, cents: services);
+  if (services != 0) yield (kind: RecapitulativeKind.services, on: invoice.issuedOn, cents: services);
   for (final line in invoice.lines.where((l) => l.sellsInsideUnion && l.authoritativeNetCents != 0)) {
-    final on = invoice.isCreditNote ? invoice.issuedAt : line.goodsFreeOfVat?.day ?? invoice.issuedAt;
+    final on = invoice.isCreditNote ? invoice.issuedOn : line.goodsFreeOfVat?.day ?? invoice.issuedOn;
     yield (kind: RecapitulativeKind.goods, on: on, cents: line.authoritativeNetCents);
   }
 }
