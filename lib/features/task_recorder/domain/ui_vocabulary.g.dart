@@ -12361,6 +12361,7 @@ const Set<String> uiRoutes = {
   '/settings/public-page',
   '/auth',
   '/demo',
+  '/look',
   '/help',
   '/privacy',
   '/business-privacy',
