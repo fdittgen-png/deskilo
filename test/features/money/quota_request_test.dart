@@ -66,6 +66,7 @@ void main() {
     await pumpMoney(tester, events: events);
     await events.requestQuotaExtension(
       'ws-1',
+      requestId: 'half-days',
       period: '2026-07',
       halfDays: 4,
     );
@@ -77,6 +78,7 @@ void main() {
     final events = FakeEventRepository()..respondingMemberId = 'member-1';
     await events.requestQuotaExtension(
       'ws-1',
+      requestId: 'half-days',
       period: '2026-07',
       halfDays: 4,
     );

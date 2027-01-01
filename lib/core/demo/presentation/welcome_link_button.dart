@@ -4,8 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../features/workspace/domain/workspace_feature.dart';
-import '../../../features/workspace/providers/workspace_providers.dart';
+import '../../features/enabled_feature_keys.dart';
 import '../../l10n/context_l10n.dart';
 import '../../links/link_launcher.dart';
 
@@ -24,9 +23,7 @@ class WelcomeLinkButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!ref
-        .watch(enabledFeaturesSyncProvider)
-        .contains(WorkspaceFeature.demoMode)) {
+    if (!featureOn(ref.watch(enabledFeatureKeysProvider), demoModeKey, byDefault: true)) {
       return const SizedBox.shrink();
     }
     return TextButton.icon(

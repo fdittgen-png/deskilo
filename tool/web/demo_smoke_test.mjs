@@ -71,11 +71,12 @@ test('the line of a load names build, business, person, page, width, seconds and
     'FAULT | 0123456789 | shop (The shop) | member | /money | 390 | 60.0 s | no page');
 });
 
-test('only a failed request of the own address is a fault, and none the page took back', () => {
+test('only a failed request of the own address is a fault, none the page took back and none that asked only the browser', () => {
   const site = 'http://127.0.0.1:80/deskilo/';
   assert.equal(isOwnFault(site, 'http://127.0.0.1:80/deskilo/a.js', 'net::ERR_FAILED'), true);
   assert.equal(isOwnFault(site, 'https://fonts.example/a.woff2', 'net::ERR_FAILED'), false);
   assert.equal(isOwnFault(site, 'http://127.0.0.1:80/deskilo/a.js', 'net::ERR_ABORTED'), false);
+  assert.equal(isOwnFault(site, 'http://127.0.0.1:80/deskilo/a.js', 'net::ERR_CACHE_MISS'), false);
 });
 
 const folder = `b/${'1'.repeat(40)}/`;

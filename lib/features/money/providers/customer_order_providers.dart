@@ -201,10 +201,18 @@ class _OrderHistoryWalk extends AsyncNotifier<OrderHistoryShown> {
   /// The order, and the business that holds it.
   final ({String workspaceId, String orderId}) key;
 
+  /// Read again, it goes back as far as the person had asked, so that they keep their place.
   @override
   Future<OrderHistoryShown> build() async {
-    final page = await ref.watch(customerOrderRepositoryProvider).history(key.workspaceId, key.orderId);
-    return OrderHistoryShown(events: page.events, next: page.next);
+    final orders = ref.watch(customerOrderRepositoryProvider);
+    final shown = state.value?.events.length ?? 0;
+    var page = await orders.history(key.workspaceId, key.orderId);
+    final events = [...page.events];
+    while (events.length < shown && page.next != null) {
+      page = await orders.history(key.workspaceId, key.orderId, before: page.next);
+      events.addAll(page.events);
+    }
+    return OrderHistoryShown(events: events, next: page.next);
   }
 
   /// Reads the page before the events shown and adds it below them. Asked again after a failure it asks the same page;

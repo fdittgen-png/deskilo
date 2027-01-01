@@ -35706,6 +35706,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Anzahlungen, die nach dem Ende ihrer Reservierung bezahlt wurden';
 
   @override
+  String get laterPartLoading => 'Dieser Teil von DesKilo wird geladen …';
+
+  @override
+  String laterPartShare(String percent) {
+    return 'Dieser Teil von DesKilo wird geladen … $percent';
+  }
+
+  @override
   String get leaseActivate => 'Mietvertrag aktivieren';
 
   @override
@@ -53909,10 +53917,25 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get quotaRequestOnTop => 'Was Sie jetzt senden, kommt hinzu.';
+
+  @override
   String get quotaRequestPending => 'Antrag gesendet — wartet auf Freigabe.';
 
   @override
   String get quotaRequestTitle => 'Zusätzliche halbe Tage beantragen';
+
+  @override
+  String quotaRequestWaiting(int halfDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      halfDays,
+      locale: localeName,
+      other:
+          'Sie haben für diesen Monat schon $halfDays zusätzliche halbe Tage beantragt, sie warten auf Freigabe.',
+      one: 'Sie haben für diesen Monat schon 1 zusätzlichen halben Tag beantragt, er wartet auf Freigabe.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get quoteAmend => 'Ändern';
@@ -59924,6 +59947,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get requestAccept => 'Annehmen';
 
   @override
+  String get requestApprovedMeanwhile =>
+      'Ihre Anfrage war angekommen und ist schon freigegeben.';
+
+  @override
   String get requestBlock => 'Blockieren';
 
   @override
@@ -59971,6 +59998,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get requestIgnore => 'Ignorieren';
 
   @override
+  String get requestNoLongerStands =>
+      'Ihre Anfrage war angekommen, gilt aber nicht mehr: Sie wurde abgelehnt oder ist beendet. Wenn Sie sie erneut senden, ist es eine neue Anfrage.';
+
+  @override
   String get requestPersonAway =>
       'Die betroffene Person ist im Moment nicht aktiv. Die Anfrage wartet, bis sich das ändert oder bis sie zurückgenommen wird.';
 
@@ -59984,8 +60015,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get requestStandsUnread =>
+      'Ihre Anfrage ist erfasst. Ob sie noch wartet, konnte nicht gelesen werden.';
+
+  @override
   String get requestSubjectLeft =>
       'Die betroffene Person wurde nicht gefragt: Sie war bereits ausgetreten.';
+
+  @override
+  String get requestUnanswered =>
+      'Die Antwort ist nicht angekommen, Ihre Anfrage kann also schon erfasst sein. Senden Sie sie unverändert erneut: Sie wird nur einmal erfasst.';
 
   @override
   String get requestWithdraw => 'Zurückziehen';
@@ -61544,6 +61583,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scheduleDaily => 'täglich';
+
+  @override
+  String scheduleDetailRefused(String detail) {
+    String _temp0 = intl.Intl.selectLogic(detail, {
+      'vat': 'Die wiederkehrende Ausgabe ist erfasst, ihre Umsatzsteuer wurde aber nicht übernommen. Berichtigen Sie die Umsatzsteuer oder wählen Sie keine und senden Sie die Ausgabe erneut: Sie wird nicht doppelt erfasst.',
+      'other': 'Die wiederkehrende Ausgabe ist erfasst, ihr Lieferant wurde aber nicht übernommen. Wählen Sie einen anderen Lieferanten oder keinen und senden Sie die Ausgabe erneut: Sie wird nicht doppelt erfasst.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get scheduleEndsOn => 'Bis (optional)';
@@ -66701,7 +66749,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingHintPresenceResyncAfterAwayMinutes =>
-      'Minuten, die die App außer Sicht gewesen sein muss (im Hintergrund, verdeckter Tab, schlafendes Kiosk-Gerät), bevor sie beim Zurückkehren alles neu lädt, was sie zeigt. Ein Fensterwechsel lädt nie neu; eine verlorene Live-Verbindung immer.';
+      'Minuten, die die App außer Sicht gewesen sein muss (im Hintergrund, verdeckter Tab, schlafendes Kiosk-Gerät), bevor sie beim Zurückkehren alles neu lädt, was sie zeigt. Ein Fensterwechsel lädt nie neu; eine verlorene Live-Verbindung immer. Eine Liste ohne Live-Aktualisierung, etwa die Bestellungen oder die Bankbewegungen, wird auch neu geladen, wenn man ihre Seite öffnet und sie älter ist.';
 
   @override
   String get settingHintPrivacyMemberSelfService =>

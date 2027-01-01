@@ -51,16 +51,10 @@ class _Expenses implements ExpenseRepository {
   ) => throw UnimplementedError();
 
   @override
-  Future<String> createExpenseSchedule({
-    required String workspaceId,
-    required String title,
-    required int amountCents,
-    required DateTime startsOn,
-    required ScheduleUnit unit,
-    int every = 1,
-    int? repeatCount,
-    DateTime? endsOn,
-    String description = '',
+  Future<String> createExpenseSchedule(
+    String workspaceId,
+    ExpenseScheduleDraft draft, {
+    required String requestId,
   }) => throw UnimplementedError();
 
   @override

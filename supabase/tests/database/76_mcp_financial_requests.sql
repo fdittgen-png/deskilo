@@ -16,7 +16,7 @@ end
 $g$;
 create trigger zz_test_google_identity after insert on auth.users
   for each row execute function public.test_google_identity();
-select plan(10);
+select plan(12);
 
 create function pg_temp.act_as(p_user uuid, p_client text default null) returns void language plpgsql as $$
 begin
@@ -131,6 +131,14 @@ select is((select concat_ws(': ', r->>'status', r->'data'->>'reason')
 select is((select concat_ws(': ', r->>'status', r->'data'->>'reason')
              from pg_temp.refund('00000000-0000-4000-8000-0000000289c1', '00000000-0000-4000-8000-00000000f103') r),
   'conflict: not a credit note', 'and so is an invoice that is no credit note');
+-- a refund that is paid out is kept under the request id it came with, so the same id never pays out a second time
+insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution)
+select i.workspace_id, i.id, 10000, 'exact' from public.invoices i where i.id = '00000000-0000-4000-8000-0000000289c1';
+select is((select r->>'status' from pg_temp.refund('00000000-0000-4000-8000-0000000289c2', '00000000-0000-4000-8000-00000000f104') r),
+  'completed', 'once the invoice was paid its credit note is paid back');
+select is((select concat_ws(' ', r.command_kind, r.state, r.subject_invoice_id, (select sum(p.amount_cents) from public.credit_note_refunds p where p.invoice_id = r.subject_invoice_id))
+             from public.financial_command_receipts r where r.request_id = '00000000-0000-4000-8000-00000000f104'),
+  'refund applied 00000000-0000-4000-8000-0000000289c2 3000', 'and kept under the request id it came with');
 
 select * from finish();
 rollback;
