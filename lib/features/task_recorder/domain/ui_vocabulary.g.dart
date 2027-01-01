@@ -7423,6 +7423,7 @@ const Set<String> uiKeys = {
   'statement-desk-used',
   'statement-lines',
   'statement-pdf-button',
+  'status-credit-notes',
   'status-doc',
   'status-filter-bar',
   'status-from',

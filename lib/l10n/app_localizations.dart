@@ -10161,13 +10161,13 @@ abstract class AppLocalizations {
   /// #1924 finance KPI / #1923 analyses picker
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{From 1 invoice; credit notes {credit}, shown apart} other{From {count} invoices; credit notes {credit}, shown apart}}'**
+  /// **'{count, plural, one{From 1 invoice; credit notes {credit}, taken off} other{From {count} invoices; credit notes {credit}, taken off}}'**
   String biFinanceInvoicedBasis(int count, String credit);
 
   /// #1924 finance KPI / #1923 analyses picker
   ///
   /// In en, this message translates to:
-  /// **'Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted), each in its billing month or, if it has none, in the month it was issued; a credit note counts in the month it was issued; positive totals only.'**
+  /// **'Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted), each in its billing month or, if it has none, in the month it was issued; credit notes are taken off in the month they were issued.'**
   String get biFinanceInvoicedDefinition;
 
   /// #1924 finance KPI / #1923 analyses picker
@@ -88940,7 +88940,7 @@ abstract class AppLocalizations {
   /// #966 report guide: meaning of status_invoiced
   ///
   /// In en, this message translates to:
-  /// **'What the workspace invoiced'**
+  /// **'What the workspace invoiced, credit notes taken off'**
   String get reportFieldMeaningStatusInvoiced;
 
   /// #966 report guide: meaning of status_members
@@ -108701,7 +108701,7 @@ abstract class AppLocalizations {
   /// #934 workspace status / repartition wizard: statusCreditNotes
   ///
   /// In en, this message translates to:
-  /// **'Credit notes'**
+  /// **'Credit notes taken off'**
   String get statusCreditNotes;
 
   /// #934 workspace status / repartition wizard: statusCredits
@@ -108737,7 +108737,7 @@ abstract class AppLocalizations {
   /// Shown as the line under a title in workspace status screen (money).
   ///
   /// In en, this message translates to:
-  /// **'This subtotal is invoiced amounts less credit notes, reimbursements and credits. It is neither profit nor a bank balance. Matched and received payments overlap and must not be added together.'**
+  /// **'This subtotal is what was invoiced, credit notes already taken off, less reimbursements and credits. It is neither profit nor a bank balance. Matched and received payments overlap and must not be added together.'**
   String get statusNetExplanation;
 
   /// #934 workspace status / repartition wizard: statusPaymentsMatched

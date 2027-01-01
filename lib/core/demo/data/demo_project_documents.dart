@@ -166,7 +166,7 @@ class DemoProjectBooks {
   }
 
   /// The day [i] counts on: the first of the month it counts in ([countedMonthOf]).
-  String _invoiceDay(Invoice i) => '${countedMonthOf(i, wall: (at) => DateTime.parse(dayOf(at)))}-01';
+  String _invoiceDay(Invoice i) => '${countedMonthOf(i)}-01';
 
   /// The date of the bill [b]: its own, else the day it came.
   String _billDay(PurchaseSummary b) => switch (b.originalDate) {

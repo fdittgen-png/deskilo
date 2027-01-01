@@ -3591,8 +3591,8 @@
   "biFinanceComputed": "Calculado el {date}",
   "biFinanceCurrencyMix": "Este periodo contiene importes en otra moneda; monedas distintas no se suman, así que no se muestra ninguno.",
   "biFinanceInvoiced": "Facturado",
-  "biFinanceInvoicedBasis": "{count, plural, one{De 1 factura; abonos {credit}, mostrados aparte} other{De {count} facturas; abonos {credit}, mostrados aparte}}",
-  "biFinanceInvoicedDefinition": "Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas), cada una en su mes de facturación o, si no tiene, en el mes en que se emitió; un abono cuenta en el mes en que se emitió; solo totales positivos.",
+  "biFinanceInvoicedBasis": "{count, plural, one{De 1 factura; abonos {credit}, descontados} other{De {count} facturas; abonos {credit}, descontados}}",
+  "biFinanceInvoicedDefinition": "Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas), cada una en su mes de facturación o, si no tiene, en el mes en que se emitió; los abonos se descuentan en el mes en que se emitieron.",
   "biFinanceInvoicedZero": "Medido: no se facturó nada.",
   "biFinanceLastChange": "Último cambio en la fuente: {date}",
   "biFinanceNotExact": "Un importe es demasiado grande para mostrarlo con exactitud, así que no se muestra.",
@@ -28859,7 +28859,7 @@
   "@reportFieldMeaningStatusFrom": {
     "description": "#966 report guide: meaning of status_from"
   },
-  "reportFieldMeaningStatusInvoiced": "Lo que el espacio facturó",
+  "reportFieldMeaningStatusInvoiced": "Lo que el espacio facturó, con los abonos descontados",
   "@reportFieldMeaningStatusInvoiced": {
     "description": "#966 report guide: meaning of status_invoiced"
   },
@@ -35262,7 +35262,7 @@
   "@statusAwaiting": {
     "description": "#934 workspace status / repartition wizard: statusAwaiting"
   },
-  "statusCreditNotes": "Abonos",
+  "statusCreditNotes": "Abonos descontados",
   "@statusCreditNotes": {
     "description": "#934 workspace status / repartition wizard: statusCreditNotes"
   },
@@ -35286,7 +35286,7 @@
   "@statusNet": {
     "description": "#934 workspace status / repartition wizard: statusNet"
   },
-  "statusNetExplanation": "Este subtotal son importes facturados menos abonos, reembolsos y créditos. No es un beneficio ni un saldo bancario. Los pagos conciliados y recibidos se solapan y no deben sumarse.",
+  "statusNetExplanation": "Este subtotal es lo facturado, con los abonos ya descontados, menos reembolsos y créditos. No es un beneficio ni un saldo bancario. Los pagos conciliados y recibidos se solapan y no deben sumarse.",
   "statusPaymentsMatched": "Pagos conciliados",
   "@statusPaymentsMatched": {
     "description": "#934 workspace status / repartition wizard: statusPaymentsMatched"

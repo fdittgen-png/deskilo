@@ -7060,16 +7060,15 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Aus $count Rechnungen; Gutschriften $credit, gesondert ausgewiesen',
-      one: 'Aus 1 Rechnung; Gutschriften $credit, gesondert ausgewiesen',
+      other: 'Aus $count Rechnungen; Gutschriften $credit, abgezogen',
+      one: 'Aus 1 Rechnung; Gutschriften $credit, abgezogen',
     );
     return '$_temp0';
   }
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen), jede in ihrem Abrechnungsmonat oder, wenn sie keinen hat, im Monat der Ausstellung; eine Gutschrift zählt im Monat ihrer Ausstellung; nur positive Summen.';
+      'Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen), jede in ihrem Abrechnungsmonat oder, wenn sie keinen hat, im Monat der Ausstellung; Gutschriften werden im Monat ihrer Ausstellung abgezogen.';
 
   @override
   String get biFinanceInvoicedZero => 'Gemessen: Es wurde nichts fakturiert.';
@@ -59375,7 +59374,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportFieldMeaningStatusInvoiced =>
-      'Was der Raum in Rechnung stellte';
+      'Was der Raum in Rechnung stellte, Gutschriften abgezogen';
 
   @override
   String get reportFieldMeaningStatusMembers =>
@@ -72468,7 +72467,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get statusAwaiting => 'Offen';
 
   @override
-  String get statusCreditNotes => 'Gutschriften';
+  String get statusCreditNotes => 'Abgezogene Gutschriften';
 
   @override
   String get statusCredits => 'Gewährte Gutschriften';
@@ -72487,7 +72486,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get statusNetExplanation =>
-      'Diese Zwischensumme entspricht Rechnungsbeträgen abzüglich Gutschriften, Erstattungen und Guthaben. Sie ist weder Gewinn noch Bankguthaben. Zugeordnete und eingegangene Zahlungen überschneiden sich und dürfen nicht addiert werden.';
+      'Diese Zwischensumme ist der fakturierte Betrag, von dem die Gutschriften schon abgezogen sind, abzüglich Erstattungen und Guthaben. Sie ist weder Gewinn noch Bankguthaben. Zugeordnete und eingegangene Zahlungen überschneiden sich und dürfen nicht addiert werden.';
 
   @override
   String get statusPaymentsMatched => 'Zugeordnete Zahlungen';

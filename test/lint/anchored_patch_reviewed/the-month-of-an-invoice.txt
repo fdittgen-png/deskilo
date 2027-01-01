@@ -1,0 +1,5 @@
+# Restates workspace_status (0167, patched since by 0180, 0235, 0735 and 0745 among others) from its snapshot
+# (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries every one of those patches. Compared line by
+# line: what was invoiced, credited, by kind and of each member comes from one reading of invoiced_in, a month runs from 01 to 12,
+# and the refusal of a period has the code DKN02. pgTAP 1570 runs it; 138, 401 and 591 keep their answers.
+workspace_status@1570

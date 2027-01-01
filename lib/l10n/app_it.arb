@@ -3591,8 +3591,8 @@
   "biFinanceComputed": "Calcolato il {date}",
   "biFinanceCurrencyMix": "Questo periodo contiene importi in un’altra valuta; valute diverse non si sommano, quindi non se ne mostra nessuno.",
   "biFinanceInvoiced": "Fatturato",
-  "biFinanceInvoicedBasis": "{count, plural, one{Da 1 fattura; note di credito {credit}, mostrate a parte} other{Da {count} fatture; note di credito {credit}, mostrate a parte}}",
-  "biFinanceInvoicedDefinition": "Fatture di questi mesi, escluse quelle annullate e i raggruppamenti (un raggruppamento riunisce fatture già contate), ciascuna nel suo mese di fatturazione o, se non ne ha, nel mese di emissione; una nota di credito conta nel mese di emissione; solo totali positivi.",
+  "biFinanceInvoicedBasis": "{count, plural, one{Da 1 fattura; note di credito {credit}, detratte} other{Da {count} fatture; note di credito {credit}, detratte}}",
+  "biFinanceInvoicedDefinition": "Fatture di questi mesi, escluse quelle annullate e i raggruppamenti (un raggruppamento riunisce fatture già contate), ciascuna nel suo mese di fatturazione o, se non ne ha, nel mese di emissione; le note di credito sono detratte nel mese di emissione.",
   "biFinanceInvoicedZero": "Misurato: non è stato fatturato nulla.",
   "biFinanceLastChange": "Ultima modifica della fonte: {date}",
   "biFinanceNotExact": "Un importo è troppo grande per essere mostrato con esattezza, quindi non viene mostrato.",
@@ -28859,7 +28859,7 @@
   "@reportFieldMeaningStatusFrom": {
     "description": "#966 report guide: meaning of status_from"
   },
-  "reportFieldMeaningStatusInvoiced": "Quanto lo spazio ha fatturato",
+  "reportFieldMeaningStatusInvoiced": "Quanto lo spazio ha fatturato, note di credito detratte",
   "@reportFieldMeaningStatusInvoiced": {
     "description": "#966 report guide: meaning of status_invoiced"
   },
@@ -35262,7 +35262,7 @@
   "@statusAwaiting": {
     "description": "#934 workspace status / repartition wizard: statusAwaiting"
   },
-  "statusCreditNotes": "Note di credito",
+  "statusCreditNotes": "Note di credito detratte",
   "@statusCreditNotes": {
     "description": "#934 workspace status / repartition wizard: statusCreditNotes"
   },
@@ -35286,7 +35286,7 @@
   "@statusNet": {
     "description": "#934 workspace status / repartition wizard: statusNet"
   },
-  "statusNetExplanation": "Questo subtotale è costituito dagli importi fatturati meno note di credito, rimborsi e crediti. Non è un utile né un saldo bancario. I pagamenti abbinati e ricevuti si sovrappongono e non devono essere sommati.",
+  "statusNetExplanation": "Questo subtotale è quanto è stato fatturato, con le note di credito già detratte, meno rimborsi e crediti. Non è un utile né un saldo bancario. I pagamenti abbinati e ricevuti si sovrappongono e non devono essere sommati.",
   "statusPaymentsMatched": "Pagamenti abbinati",
   "@statusPaymentsMatched": {
     "description": "#934 workspace status / repartition wizard: statusPaymentsMatched"

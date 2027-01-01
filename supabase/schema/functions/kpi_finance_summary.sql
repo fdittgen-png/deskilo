@@ -48,7 +48,7 @@ begin
          coalesce(-sum(i.total_cents) filter (where i.total_cents < 0), 0),
          count(*) filter (where i.total_cents > 0),
          bool_or(upper(coalesce(i.currency, v_currency)) <> upper(v_currency)),
-         case when public.workspace_was_dated(p_workspace_id) then max(i.issued_at) else max(i.modified_datetime) end
+         case when public.workspace_was_dated(p_workspace_id) then max(i.issued_at) else max(i.last_change_at) end
     into v_invoiced, v_credit_notes, v_invoices, v_mixed, v_last
     from public.invoiced_in(p_workspace_id, p_from, p_to) i;
 

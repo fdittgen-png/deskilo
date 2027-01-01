@@ -11238,7 +11238,8 @@ Observa cómo rinde el espacio.
 **Conviene saber**
 
 - Solo ve los análisis que tiene permiso para leer.
-- Facturado es todo lo que la empresa ha facturado. Una factura cuenta en su mes de facturación; una sin mes de facturación, como una factura suelta o la de un pedido, en el mes en que se emitió. Una nota de crédito cuenta en el mes en que se emitió y aparece junto a la cifra. Una factura anulada y su nota de crédito no cuentan.
+- Facturado es todo lo que la empresa ha facturado, el mismo importe en cada página. Una factura cuenta en su mes de facturación; una sin mes de facturación, como una factura suelta o la de un pedido, en el mes en que se emitió. Un abono se descuenta en el mes en que se emitió, y la línea bajo la cifra lo nombra; un mes en el que solo se abonó queda por debajo de cero. Una factura anulada y su abono no cuentan.
+- Las cifras de meses pasados pueden cambiar con esta regla: antes, algunas páginas dejaban fuera una factura sin mes de facturación.
 - Cobrado son los pagos conciliados con facturas. No es un beneficio: en la cifra no entra ningún coste.
 - Lo que usted vendió en caja está en una línea propia bajo **Facturado**, con las correcciones descontadas, y lo que la caja cobró, bajo **Cobrado**. Ninguno de los dos se suma a la cifra. Una factura pagada en caja está en **Cobrado** y no en la línea.
 - El periodo actual es parcial; sus cifras todavía cambian.
@@ -11448,11 +11449,12 @@ Quiere ver de un vistazo lo que el espacio ha facturado y cobrado, y un archivo 
 **Pasos**
 
 1. Abra [Situación del espacio](https://fdittgen-png.github.io/deskilo/#/money/status). Elija los meses en **Desde** y **Hasta**.
-2. Lea **Facturado**, **Abonos**, **Pagos conciliados**, **Pagos recibidos**, **Gastos reembolsados**, **Gastos repartidos** y **Créditos concedidos**; **Neto** lo resume. Pulse la impresora para **Imprimir la situación**.
+2. Lea **Facturado**, **Abonos descontados**, **Pagos conciliados**, **Pagos recibidos**, **Gastos reembolsados**, **Gastos repartidos** y **Créditos concedidos**; **Neto** lo resume. Pulse la impresora para **Imprimir la situación**.
 3. Para el archivo anual, elija **Archivo del ejercicio (zip)** en las exportaciones de facturas.
 
 **Conviene saber**
 
+- **Facturado** es lo que dice también cualquier otra página para estos meses: los abonos ya están descontados y aparecen al lado.
 - **Neto** no es un beneficio ni un saldo bancario. Los pagos conciliados y los recibidos se solapan, así que no los sume.
 - La situación aparece cuando la función **Situación del espacio** está activada.
 - Un espacio de prueba produce archivos marcados DEV: no son la contabilidad real.

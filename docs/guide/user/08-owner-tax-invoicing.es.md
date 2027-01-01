@@ -1988,7 +1988,8 @@ Observa cómo rinde el espacio.
 **Conviene saber**
 
 - Solo ve los análisis que tiene permiso para leer.
-- Facturado es todo lo que la empresa ha facturado. Una factura cuenta en su mes de facturación; una sin mes de facturación, como una factura suelta o la de un pedido, en el mes en que se emitió. Una nota de crédito cuenta en el mes en que se emitió y aparece junto a la cifra. Una factura anulada y su nota de crédito no cuentan.
+- Facturado es todo lo que la empresa ha facturado, el mismo importe en cada página. Una factura cuenta en su mes de facturación; una sin mes de facturación, como una factura suelta o la de un pedido, en el mes en que se emitió. Un abono se descuenta en el mes en que se emitió, y la línea bajo la cifra lo nombra; un mes en el que solo se abonó queda por debajo de cero. Una factura anulada y su abono no cuentan.
+- Las cifras de meses pasados pueden cambiar con esta regla: antes, algunas páginas dejaban fuera una factura sin mes de facturación.
 - Cobrado son los pagos conciliados con facturas. No es un beneficio: en la cifra no entra ningún coste.
 - Lo que usted vendió en caja está en una línea propia bajo **Facturado**, con las correcciones descontadas, y lo que la caja cobró, bajo **Cobrado**. Ninguno de los dos se suma a la cifra. Una factura pagada en caja está en **Cobrado** y no en la línea.
 - El periodo actual es parcial; sus cifras todavía cambian.

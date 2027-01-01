@@ -36,23 +36,25 @@ comment on function public.invoice_month(text, uuid, timestamptz, text) is
   'The month (YYYY-MM) an invoice counts in: its billing month, else the month it was issued in the zone given; a credit note always in the month it was issued.';
 
 create or replace function public.invoiced_in(p_workspace_id uuid, p_from text, p_to text)
- RETURNS TABLE(id uuid, month text, member_id uuid, kind text, total_cents integer, currency text, lines jsonb, vat_totals jsonb, issued_at timestamptz, modified_datetime timestamptz)
+ RETURNS TABLE(id uuid, month text, member_id uuid, kind text, total_cents integer, currency text, lines jsonb, vat_totals jsonb, issued_at timestamptz, last_change_at timestamptz)
  LANGUAGE sql
  STABLE
 AS $function$
   -- What the figures read of an invoice comes with it, so that none of them looks for the invoice a second time.
   -- The two halves of invoice_month, each found through an index: by the billing month, and by the moment of issue
-  select i.id, i.period, i.member_id, i.kind, i.total_cents, i.currency, i.lines, i.vat_totals, i.issued_at, i.modified_datetime
+  select i.id, i.period, i.member_id, i.kind, i.total_cents, i.currency, i.lines, i.vat_totals, i.issued_at,
+         i.modified_datetime -- real time: when a figure last changed is evidence
     from public.invoices i
    where i.workspace_id = p_workspace_id and i.voided_at is null and i.kind <> 'settlement'
      and i.credit_of_invoice_id is null and i.period between p_from and p_to
   union all
   select i.id, public.invoice_month(i.period, i.credit_of_invoice_id, i.issued_at, coalesce(nullif(w.timezone, ''), 'UTC')),
-         i.member_id, i.kind, i.total_cents, i.currency, i.lines, i.vat_totals, i.issued_at, i.modified_datetime
+         i.member_id, i.kind, i.total_cents, i.currency, i.lines, i.vat_totals, i.issued_at,
+         i.modified_datetime -- real time: as above
     from public.workspaces w
     join public.invoices i on i.workspace_id = w.id
      and i.issued_at >= to_date(p_from, 'YYYY-MM')::timestamp at time zone coalesce(nullif(w.timezone, ''), 'UTC')
-     and i.issued_at < (to_date(p_to, 'YYYY-MM') + interval '1 month') at time zone coalesce(nullif(w.timezone, ''), 'UTC')
+     and i.issued_at < (to_date(p_to, 'YYYY-MM') + make_interval(months => 1)) at time zone coalesce(nullif(w.timezone, ''), 'UTC')
    where w.id = p_workspace_id and i.voided_at is null and i.kind <> 'settlement'
      and (i.credit_of_invoice_id is not null or i.period is null or i.period = '')
      and not exists (select 1 from public.invoices o where o.id = i.credit_of_invoice_id and o.voided_at is not null)
@@ -73,6 +75,7 @@ begin
    where i.workspace_id = p_workspace_id and i.voided_at is null
      and i.kind <> 'settlement' and i.period between p_from and p_to;$a$,
     $a$from public.invoiced_in(p_workspace_id, p_from, p_to) i;$a$);
+  v_def := pg_temp.anchor_replace(v_def, $a$max(i.modified_datetime)$a$, $a$max(i.last_change_at)$a$);
   if v_def is null then raise exception 'kpi_finance_summary: an anchor is not there once' using errcode = 'DKN02'; end if;
   execute v_def;
 end $do$;
@@ -165,17 +168,22 @@ begin
   execute v_def;
 end $do$;
 
-do $do$
-declare
-  v_def text := pg_get_functiondef('public.workspace_status(uuid, text, text)'::regprocedure);
+-- The status is written whole: three readings of the invoices become one, and every other line is as it was.
+-- restates 0167
+create or replace function public.workspace_status(p_workspace_id uuid, p_from text, p_to text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare v_out jsonb; v_currency text; v_invoiced jsonb; v_of_member jsonb;
 begin
-  v_def := pg_temp.anchor_replace(v_def, $a$declare v_out jsonb; v_currency text;$a$,
-    $a$declare v_out jsonb; v_currency text; v_invoiced jsonb; v_of_member jsonb;$a$);
-  v_def := pg_temp.anchor_replace(v_def, $a$if p_from !~ '^[0-9]{4}-[0-9]{2}$' or p_to !~ '^[0-9]{4}-[0-9]{2}$' or$a$,
-    $a$if p_from !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' or p_to !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' or$a$);
-  v_def := pg_temp.anchor_replace(v_def, $a$  select jsonb_build_object(
-    'from', p_from,$a$,
-    $a$  -- read once: the invoices of the months, their kinds, and what each member was invoiced
+  if not public.has_permission(p_workspace_id, 'viewFinances') then raise exception 'admins only' using errcode = 'DKN01'; end if;
+  if p_from !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' or p_to !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' or p_from > p_to then
+    raise exception 'periods must be YYYY-MM, from <= to' using errcode = 'DKN02', detail = 'period';
+  end if;
+  select currency_code into v_currency from public.workspaces where id = p_workspace_id;
+  -- read once: the invoices of the months, their kinds, and what each member was invoiced
   with counted as (
     select i.member_id, i.kind, i.total_cents from public.invoiced_in(p_workspace_id, p_from, p_to) i
   )
@@ -187,24 +195,50 @@ begin
             from (select c.member_id, sum(c.total_cents) as total from counted c where c.member_id is not null group by c.member_id) k)
     into v_invoiced, v_of_member;
   select jsonb_build_object(
-    'from', p_from,$a$);
-  v_def := pg_temp.anchor_replace(v_def, $a$      'invoiced_cents', coalesce((select sum(total_cents) from public.invoices i
-         where i.workspace_id = p_workspace_id and i.voided_at is null and i.kind <> 'settlement'
-           and i.period between p_from and p_to and i.total_cents > 0), 0),
-      'credit_notes_cents', coalesce((select -sum(total_cents) from public.invoices i
-         where i.workspace_id = p_workspace_id and i.voided_at is null and i.kind <> 'settlement'
-           and i.period between p_from and p_to and i.total_cents < 0), 0),
-      'by_kind', coalesce((select jsonb_object_agg(k, t) from (select i.kind k, sum(i.total_cents) t from public.invoices i
-         where i.workspace_id = p_workspace_id and i.voided_at is null and i.kind <> 'settlement'
-           and i.period between p_from and p_to group by i.kind) q), '{}'::jsonb),$a$,
-    $a$      'invoiced_cents', v_invoiced -> 'invoiced',
+    'from', p_from, 'to', p_to, 'currency', v_currency,
+    'revenue', jsonb_build_object(
+      'invoiced_cents', v_invoiced -> 'invoiced',
       'credit_notes_cents', v_invoiced -> 'credited',
-      'by_kind', coalesce(nullif(v_invoiced -> 'by_kind', 'null'::jsonb), '{}'::jsonb),$a$);
-  v_def := pg_temp.anchor_replace(v_def, $a$coalesce((select sum(total_cents) from public.invoices i where i.member_id = m.id and i.voided_at is null and i.kind <> 'settlement' and i.period between p_from and p_to), 0),$a$,
-    $a$coalesce(v_of_member -> m.id::text, '0'::jsonb),$a$);
-  if v_def is null then raise exception 'workspace_status: an anchor is not there once' using errcode = 'DKN02'; end if;
-  execute v_def;
-end $do$;
+      'by_kind', coalesce(nullif(v_invoiced -> 'by_kind', 'null'::jsonb), '{}'::jsonb),
+      'repartition_charges_cents', coalesce((select sum(amount_cents) from public.ledger_entries l
+         where l.workspace_id = p_workspace_id and l.kind = 'charge' and l.category = 'adjustment'
+           and l.period between p_from and p_to
+           and exists (select 1 from public.expense_repartitions r where r.event_id = l.event_id)), 0)),
+    'payments', jsonb_build_object(
+      'matched_cents', coalesce((select sum(mp.amount_cents) from public.invoice_match_payments mp
+         where mp.workspace_id = p_workspace_id
+           and to_char(mp.matched_at at time zone coalesce((select timezone from public.workspaces where id = p_workspace_id), 'UTC'), 'YYYY-MM') between p_from and p_to), 0),
+      'received_cents', coalesce((select sum(amount_cents) from public.ledger_entries l
+         where l.workspace_id = p_workspace_id and l.kind = 'credit' and l.category = 'payment'
+           and l.period between p_from and p_to), 0)),
+    'expenses', jsonb_build_object(
+      'reimbursed_cents', coalesce((select sum(amount_cents) from public.ledger_entries l
+         where l.workspace_id = p_workspace_id and l.kind = 'credit' and l.category = 'expense'
+           and l.period between p_from and p_to), 0),
+      'repartitioned_cents', coalesce((select sum(amount_cents) from public.expense_repartitions r
+         where r.workspace_id = p_workspace_id and r.status = 'confirmed' and r.period between p_from and p_to), 0),
+      'awaiting_cents', coalesce((select sum(o.amount_cents) from public.expense_occurrences o
+         where o.workspace_id = p_workspace_id and o.status in ('awaiting_member','pending_validation')
+           and to_char(o.due_on, 'YYYY-MM') between p_from and p_to), 0),
+      'credits_granted_cents', coalesce((select sum(amount_cents) from public.ledger_entries l
+         where l.workspace_id = p_workspace_id and l.kind = 'credit' and l.category = 'adjustment'
+           and l.period between p_from and p_to), 0)),
+    'members', coalesce((select jsonb_agg(jsonb_build_object(
+        'member_id', m.id, 'member_number', m.member_number,
+        'name', coalesce(nullif(m.managed_name, ''), nullif(public.profile_full_name(p), ''), p.display_name, ''),
+        'subscription_pct', coalesce(m.subscription_pct, 100),
+        'invoiced_cents', coalesce(v_of_member -> m.id::text, '0'::jsonb),
+        'paid_cents', coalesce((select sum(amount_cents) from public.ledger_entries l where l.member_id = m.id and l.kind = 'credit' and l.category = 'payment' and l.period between p_from and p_to), 0),
+        'reimbursed_cents', coalesce((select sum(amount_cents) from public.ledger_entries l where l.member_id = m.id and l.kind = 'credit' and l.category = 'expense' and l.period between p_from and p_to), 0),
+        'credits_cents', coalesce((select sum(amount_cents) from public.ledger_entries l where l.member_id = m.id and l.kind = 'credit' and l.category = 'adjustment' and l.period between p_from and p_to), 0),
+        'charged_cents', coalesce((select sum(amount_cents) from public.ledger_entries l where l.member_id = m.id and l.kind = 'charge' and l.period between p_from and p_to), 0)
+      ) order by m.member_number)
+      from public.members m left join public.profiles p on p.id = m.user_id
+      where m.workspace_id = p_workspace_id and m.status = 'active' and not m.is_kiosk), '[]'::jsonb)
+  ) into v_out;
+  return v_out;
+end;
+$function$;
 
 do $do$
 declare

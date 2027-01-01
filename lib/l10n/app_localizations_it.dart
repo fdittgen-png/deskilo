@@ -7048,15 +7048,15 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Da $count fatture; note di credito $credit, mostrate a parte',
-      one: 'Da 1 fattura; note di credito $credit, mostrate a parte',
+      other: 'Da $count fatture; note di credito $credit, detratte',
+      one: 'Da 1 fattura; note di credito $credit, detratte',
     );
     return '$_temp0';
   }
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Fatture di questi mesi, escluse quelle annullate e i raggruppamenti (un raggruppamento riunisce fatture già contate), ciascuna nel suo mese di fatturazione o, se non ne ha, nel mese di emissione; una nota di credito conta nel mese di emissione; solo totali positivi.';
+      'Fatture di questi mesi, escluse quelle annullate e i raggruppamenti (un raggruppamento riunisce fatture già contate), ciascuna nel suo mese di fatturazione o, se non ne ha, nel mese di emissione; le note di credito sono detratte nel mese di emissione.';
 
   @override
   String get biFinanceInvoicedZero => 'Misurato: non è stato fatturato nulla.';
@@ -59276,7 +59276,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportFieldMeaningStatusInvoiced =>
-      'Quanto lo spazio ha fatturato';
+      'Quanto lo spazio ha fatturato, note di credito detratte';
 
   @override
   String get reportFieldMeaningStatusMembers =>
@@ -72358,7 +72358,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get statusAwaiting => 'In attesa';
 
   @override
-  String get statusCreditNotes => 'Note di credito';
+  String get statusCreditNotes => 'Note di credito detratte';
 
   @override
   String get statusCredits => 'Crediti concessi';
@@ -72377,7 +72377,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get statusNetExplanation =>
-      'Questo subtotale è costituito dagli importi fatturati meno note di credito, rimborsi e crediti. Non è un utile né un saldo bancario. I pagamenti abbinati e ricevuti si sovrappongono e non devono essere sommati.';
+      'Questo subtotale è quanto è stato fatturato, con le note di credito già detratte, meno rimborsi e crediti. Non è un utile né un saldo bancario. I pagamenti abbinati e ricevuti si sovrappongono e non devono essere sommati.';
 
   @override
   String get statusPaymentsMatched => 'Pagamenti abbinati';

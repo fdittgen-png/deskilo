@@ -189,8 +189,8 @@ class _StatusBody extends StatelessWidget {
           key: const ValueKey('status-grid'),
           minTileWidth: kpiTileMinWidth,
           children: [
-            tile(l10n.statusInvoiced, status.invoicedCents, key: const ValueKey('status-invoiced')),
-            tile(l10n.statusCreditNotes, status.creditNotesCents, negative: true),
+            tile(l10n.statusInvoiced, status.invoicedLessCreditsCents, key: const ValueKey('status-invoiced')),
+            tile(l10n.statusCreditNotes, status.creditNotesCents, negative: true, key: const ValueKey('status-credit-notes')),
             tile(l10n.statusPaymentsMatched, status.paymentsMatchedCents),
             tile(l10n.statusPaymentsReceived, status.paymentsReceivedCents),
             tile(l10n.statusReimbursed, status.reimbursedCents, negative: true),

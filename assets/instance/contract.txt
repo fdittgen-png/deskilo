@@ -7355,7 +7355,7 @@ routine public.invoice_transmission_ends_notice() -> trigger | function | define
 routine public.invoice_transmissions_sync_phase() -> trigger | function | invoker | volatile | exec:service_role | body:3f7ae01ba028
 routine public.invoice_void_frees_rentals() -> trigger | function | definer | volatile | exec:service_role | body:61574c3ab8c7
 routine public.invoice_writeoff_waiting_refused(p_invoice_id uuid) -> void | function | definer | stable | exec:service_role | body:ca177c2705b2
-routine public.invoiced_in(p_workspace_id uuid, p_from text, p_to text) -> TABLE(id uuid, month text, member_id uuid, kind text, total_cents integer, currency text, lines jsonb, vat_totals jsonb, issued_at timestamp with time zone, modified_datetime timestamp with time zone) | function | invoker | stable | exec: | body:cbd885534490
+routine public.invoiced_in(p_workspace_id uuid, p_from text, p_to text) -> TABLE(id uuid, month text, member_id uuid, kind text, total_cents integer, currency text, lines jsonb, vat_totals jsonb, issued_at timestamp with time zone, last_change_at timestamp with time zone) | function | invoker | stable | exec: | body:a7103f11f6e5
 routine public.invoices_collected_approved() -> trigger | function | definer | volatile | exec:service_role | body:69988d1b2224
 routine public.invoices_collected_by(p_invoice_id uuid) -> SETOF uuid | function | definer | stable | exec:service_role | body:f7df64d52ae4
 routine public.invoices_collected_follow() -> trigger | function | definer | volatile | exec:service_role | body:a131efe632db
@@ -7472,7 +7472,7 @@ routine public.kpi_cost_allocation_lines(p_workspace_id uuid, p_from text, p_to 
 routine public.kpi_costs_summary(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6a7533cdd849
 routine public.kpi_counter_today(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:221a32f30b78
 routine public.kpi_customer_quality(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3290034b4f8d
-routine public.kpi_finance_summary(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:407e4ff6da82
+routine public.kpi_finance_summary(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:214f50b2f64b
 routine public.kpi_invoice_net(p_vat_totals jsonb) -> bigint | function | invoker | immutable | exec:service_role | body:c48dbdb9b8d1
 routine public.kpi_item_margins(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6d6d3f716359
 routine public.kpi_memberships_current(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b2fba2756afc
@@ -10095,7 +10095,7 @@ routine public.workspace_roles_export(p_workspace_id uuid) -> jsonb | function |
 routine public.workspace_roles_import(p_workspace_id uuid, p_roles jsonb, p_mode text) -> jsonb | function | definer | volatile | exec:service_role | body:0050b6d6fccb
 routine public.workspace_setup_status(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7a41c70429fa
 routine public.workspace_sites_needing_house(p_workspace_id uuid) -> integer | function | definer | stable | exec:service_role | body:66bd39d939fe
-routine public.workspace_status(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1de99ffacc0f
+routine public.workspace_status(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:66e1877099de
 routine public.workspace_tariff_vat_percent(p_workspace_id uuid) -> numeric | function | definer | stable | exec:service_role | body:ab949ad4f71b
 routine public.workspace_tariff_vat_percent(p_workspace_id uuid, p_date date) -> numeric | function | definer | stable | exec:service_role | body:7fcabe234314
 routine public.workspace_taxes_land(p_workspace_id uuid, p_on date) -> boolean | function | definer | stable | exec:service_role | body:df7a28c6f29d

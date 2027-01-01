@@ -361,7 +361,7 @@
   "@biFinanceCollected": {
     "description": "#1924 finance KPI / #1923 analyses picker"
   },
-  "biFinanceInvoicedBasis": "{count, plural, one{From 1 invoice; credit notes {credit}, shown apart} other{From {count} invoices; credit notes {credit}, shown apart}}",
+  "biFinanceInvoicedBasis": "{count, plural, one{From 1 invoice; credit notes {credit}, taken off} other{From {count} invoices; credit notes {credit}, taken off}}",
   "@biFinanceInvoicedBasis": {
     "description": "#1924 finance KPI / #1923 analyses picker",
     "placeholders": {
@@ -402,7 +402,7 @@
   "@biFinanceCollectedZero": {
     "description": "#1924 finance KPI / #1923 analyses picker"
   },
-  "biFinanceInvoicedDefinition": "Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted), each in its billing month or, if it has none, in the month it was issued; a credit note counts in the month it was issued; positive totals only.",
+  "biFinanceInvoicedDefinition": "Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted), each in its billing month or, if it has none, in the month it was issued; credit notes are taken off in the month they were issued.",
   "@biFinanceInvoicedDefinition": {
     "description": "#1924 finance KPI / #1923 analyses picker"
   },

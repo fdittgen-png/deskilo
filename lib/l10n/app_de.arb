@@ -3591,8 +3591,8 @@
   "biFinanceComputed": "Berechnet am {date}",
   "biFinanceCurrencyMix": "Dieser Zeitraum enthält Beträge in einer anderen Währung; verschiedene Währungen werden nicht addiert, daher wird kein Betrag gezeigt.",
   "biFinanceInvoiced": "Fakturiert",
-  "biFinanceInvoicedBasis": "{count, plural, one{Aus 1 Rechnung; Gutschriften {credit}, gesondert ausgewiesen} other{Aus {count} Rechnungen; Gutschriften {credit}, gesondert ausgewiesen}}",
-  "biFinanceInvoicedDefinition": "Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen), jede in ihrem Abrechnungsmonat oder, wenn sie keinen hat, im Monat der Ausstellung; eine Gutschrift zählt im Monat ihrer Ausstellung; nur positive Summen.",
+  "biFinanceInvoicedBasis": "{count, plural, one{Aus 1 Rechnung; Gutschriften {credit}, abgezogen} other{Aus {count} Rechnungen; Gutschriften {credit}, abgezogen}}",
+  "biFinanceInvoicedDefinition": "Rechnungen dieser Monate, ohne stornierte und Sammelabrechnungen (eine Sammelabrechnung fasst bereits gezählte Rechnungen zusammen), jede in ihrem Abrechnungsmonat oder, wenn sie keinen hat, im Monat der Ausstellung; Gutschriften werden im Monat ihrer Ausstellung abgezogen.",
   "biFinanceInvoicedZero": "Gemessen: Es wurde nichts fakturiert.",
   "biFinanceLastChange": "Letzte Änderung der Quelle: {date}",
   "biFinanceNotExact": "Ein Betrag ist zu groß, um exakt angezeigt zu werden, und wird daher nicht gezeigt.",
@@ -28859,7 +28859,7 @@
   "@reportFieldMeaningStatusFrom": {
     "description": "#966 report guide: meaning of status_from"
   },
-  "reportFieldMeaningStatusInvoiced": "Was der Raum in Rechnung stellte",
+  "reportFieldMeaningStatusInvoiced": "Was der Raum in Rechnung stellte, Gutschriften abgezogen",
   "@reportFieldMeaningStatusInvoiced": {
     "description": "#966 report guide: meaning of status_invoiced"
   },
@@ -35262,7 +35262,7 @@
   "@statusAwaiting": {
     "description": "#934 workspace status / repartition wizard: statusAwaiting"
   },
-  "statusCreditNotes": "Gutschriften",
+  "statusCreditNotes": "Abgezogene Gutschriften",
   "@statusCreditNotes": {
     "description": "#934 workspace status / repartition wizard: statusCreditNotes"
   },
@@ -35286,7 +35286,7 @@
   "@statusNet": {
     "description": "#934 workspace status / repartition wizard: statusNet"
   },
-  "statusNetExplanation": "Diese Zwischensumme entspricht Rechnungsbeträgen abzüglich Gutschriften, Erstattungen und Guthaben. Sie ist weder Gewinn noch Bankguthaben. Zugeordnete und eingegangene Zahlungen überschneiden sich und dürfen nicht addiert werden.",
+  "statusNetExplanation": "Diese Zwischensumme ist der fakturierte Betrag, von dem die Gutschriften schon abgezogen sind, abzüglich Erstattungen und Guthaben. Sie ist weder Gewinn noch Bankguthaben. Zugeordnete und eingegangene Zahlungen überschneiden sich und dürfen nicht addiert werden.",
   "statusPaymentsMatched": "Zugeordnete Zahlungen",
   "@statusPaymentsMatched": {
     "description": "#934 workspace status / repartition wizard: statusPaymentsMatched"

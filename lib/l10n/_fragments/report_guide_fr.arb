@@ -385,7 +385,7 @@
   "@reportFieldMeaningStatusTo": {
     "description": "#966 report guide: meaning of status_to"
   },
-  "reportFieldMeaningStatusInvoiced": "Ce que l'espace a facturé",
+  "reportFieldMeaningStatusInvoiced": "Ce que l'espace a facturé, avoirs déduits",
   "@reportFieldMeaningStatusInvoiced": {
     "description": "#966 report guide: meaning of status_invoiced"
   },

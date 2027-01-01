@@ -11238,7 +11238,8 @@ Vous regardez comment l'espace se porte.
 **Bon à savoir**
 
 - Vous ne voyez que les analyses que vous avez le droit de lire.
-- « Facturé » est tout ce que l’entreprise a facturé. Une facture compte dans son mois de facturation ; une facture sans mois de facturation, comme une facture isolée ou celle d’une commande, dans le mois de son émission. Un avoir compte dans le mois de son émission et figure à côté du chiffre. Une facture annulée et son avoir ne comptent pas.
+- « Facturé » est tout ce que l’entreprise a facturé, le même montant sur chaque page. Une facture compte dans son mois de facturation ; une facture sans mois de facturation, comme une facture isolée ou celle d’une commande, dans le mois de son émission. Un avoir est déduit dans le mois de son émission, et la ligne sous le chiffre le nomme ; un mois où l’on a seulement émis des avoirs est en dessous de zéro. Une facture annulée et son avoir ne comptent pas.
+- Les chiffres des mois passés peuvent changer avec cette règle : auparavant, certaines pages laissaient de côté une facture sans mois de facturation.
 - « Encaissé » désigne les paiements rapprochés des factures. Ce n'est pas un bénéfice : aucun coût n'entre dans le chiffre.
 - Ce que vous avez vendu à la caisse figure sur une ligne à part sous **Facturé**, corrections déduites, et ce que la caisse a encaissé sous **Encaissé**. Ni l’un ni l’autre n’est ajouté au chiffre. Une facture payée à la caisse est dans **Encaissé** et pas dans la ligne.
 - La période en cours est partielle ; ses chiffres changent encore.
@@ -11448,11 +11449,12 @@ Vous voulez un coup d'œil sur ce que l'espace a facturé et encaissé, et un fi
 **Étapes**
 
 1. Ouvrez [Situation de l'espace](https://fdittgen-png.github.io/deskilo/#/money/status). Choisissez les mois dans **Du** et **Au**.
-2. Lisez **Facturé**, **Avoirs**, **Paiements lettrés**, **Paiements reçus**, **Dépenses remboursées**, **Dépenses réparties** et **Crédits accordés** ; **Net** fait la synthèse. Touchez l'imprimante pour **Imprimer la situation**.
+2. Lisez **Facturé**, **Avoirs déduits**, **Paiements lettrés**, **Paiements reçus**, **Dépenses remboursées**, **Dépenses réparties** et **Crédits accordés** ; **Net** fait la synthèse. Touchez l'imprimante pour **Imprimer la situation**.
 3. Pour le fichier annuel, choisissez **Archive de l'exercice (zip)** dans les exports de factures.
 
 **Bon à savoir**
 
+- **Facturé** est ce que dit aussi chaque autre page pour ces mois : les avoirs sont déjà déduits et figurent à côté.
 - **Net** n'est ni un bénéfice ni un solde bancaire. Les paiements lettrés et les paiements reçus se recoupent : ne les additionnez pas.
 - La situation apparaît lorsque la fonctionnalité **Situation de l'espace** est activée.
 - Un espace de test produit des fichiers marqués DEV : ce ne sont pas les vrais livres.

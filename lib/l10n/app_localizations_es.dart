@@ -7037,15 +7037,15 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'De $count facturas; abonos $credit, mostrados aparte',
-      one: 'De 1 factura; abonos $credit, mostrados aparte',
+      other: 'De $count facturas; abonos $credit, descontados',
+      one: 'De 1 factura; abonos $credit, descontados',
     );
     return '$_temp0';
   }
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas), cada una en su mes de facturación o, si no tiene, en el mes en que se emitió; un abono cuenta en el mes en que se emitió; solo totales positivos.';
+      'Facturas de estos meses, sin las anuladas ni las liquidaciones (una liquidación agrupa facturas ya contadas), cada una en su mes de facturación o, si no tiene, en el mes en que se emitió; los abonos se descuentan en el mes en que se emitieron.';
 
   @override
   String get biFinanceInvoicedZero => 'Medido: no se facturó nada.';
@@ -59179,7 +59179,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'El primer día del periodo de situación';
 
   @override
-  String get reportFieldMeaningStatusInvoiced => 'Lo que el espacio facturó';
+  String get reportFieldMeaningStatusInvoiced =>
+      'Lo que el espacio facturó, con los abonos descontados';
 
   @override
   String get reportFieldMeaningStatusMembers =>
@@ -72257,7 +72258,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statusAwaiting => 'Pendiente';
 
   @override
-  String get statusCreditNotes => 'Abonos';
+  String get statusCreditNotes => 'Abonos descontados';
 
   @override
   String get statusCredits => 'Créditos concedidos';
@@ -72276,7 +72277,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get statusNetExplanation =>
-      'Este subtotal son importes facturados menos abonos, reembolsos y créditos. No es un beneficio ni un saldo bancario. Los pagos conciliados y recibidos se solapan y no deben sumarse.';
+      'Este subtotal es lo facturado, con los abonos ya descontados, menos reembolsos y créditos. No es un beneficio ni un saldo bancario. Los pagos conciliados y recibidos se solapan y no deben sumarse.';
 
   @override
   String get statusPaymentsMatched => 'Pagos conciliados';

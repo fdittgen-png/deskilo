@@ -10,7 +10,7 @@ declare v_out jsonb; v_currency text; v_invoiced jsonb; v_of_member jsonb;
 begin
   if not public.has_permission(p_workspace_id, 'viewFinances') then raise exception 'admins only' using errcode = 'DKN01'; end if;
   if p_from !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' or p_to !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' or p_from > p_to then
-    raise exception 'periods must be YYYY-MM, from <= to';
+    raise exception 'periods must be YYYY-MM, from <= to' using errcode = 'DKN02', detail = 'period';
   end if;
   select currency_code into v_currency from public.workspaces where id = p_workspace_id;
   -- read once: the invoices of the months, their kinds, and what each member was invoiced

@@ -180,7 +180,7 @@ select ok(not has_function_privilege('authenticated', 'public.invoiced_in(uuid, 
 do $$ begin perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(2), 'role', 'authenticated')::text, true); end $$;
 select throws_ok(format('select public.workspace_status(%L, ''2025-05'', ''2025-05'')', pg_temp.u(10)), 'DKN01', null, 'a member still reads no status');
 do $$ begin perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated')::text, true); end $$;
-select throws_ok(format('select public.workspace_status(%L, ''2025-13'', ''2025-13'')', pg_temp.u(10)), null, null, 'a month that does not exist is refused');
+select throws_ok(format('select public.workspace_status(%L, ''2025-13'', ''2025-13'')', pg_temp.u(10)), 'DKN02', null, 'a month that does not exist is refused');
 
 select * from finish();
 rollback;

@@ -666,6 +666,9 @@ const _overPatchCeiling = <String, int>{
   // classes, asked and refused the same way; 1443 the hours and the margin of the projects, for the same app, which has
   // to see a missing right as the refusal of the batch.
   'bi_query_batch_v1': 7,
+  // 1570 has it ask which invoices count, with one word of its patch. The batch and the apps in use know its refusals by
+  // 42501, which a restatement may not raise, as for the batch above.
+  'kpi_finance_summary': 3,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'create_sample_data': 3,
   'delete_plan_object': 3,

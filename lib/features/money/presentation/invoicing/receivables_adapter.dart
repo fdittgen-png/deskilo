@@ -75,7 +75,7 @@ class ReceivablesReader {
   /// The receivables of [invoices] (every issued document of the workspace).
   List<Receivable> read(Iterable<Invoice> invoices) {
     final numbers = {for (final i in invoices) i.id: i.number};
-    final months = {for (final i in countedInvoices(invoices)) i.id: countedMonthOf(i, wall: dayOf)};
+    final months = {for (final i in countedInvoices(invoices)) i.id: countedMonthOf(i)};
     return [
       for (final invoice in invoices)
         // an invoice of nothing asks nothing of anybody; a credit note of zero still tells what was given back

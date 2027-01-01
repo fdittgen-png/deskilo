@@ -6982,15 +6982,15 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'From $count invoices; credit notes $credit, shown apart',
-      one: 'From 1 invoice; credit notes $credit, shown apart',
+      other: 'From $count invoices; credit notes $credit, taken off',
+      one: 'From 1 invoice; credit notes $credit, taken off',
     );
     return '$_temp0';
   }
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted), each in its billing month or, if it has none, in the month it was issued; a credit note counts in the month it was issued; positive totals only.';
+      'Invoices of these months, voided ones and settlements left out (a settlement regroups invoices already counted), each in its billing month or, if it has none, in the month it was issued; credit notes are taken off in the month they were issued.';
 
   @override
   String get biFinanceInvoicedZero => 'Measured: nothing was invoiced.';
@@ -58808,7 +58808,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportFieldMeaningStatusFrom => 'The status period\'s first day';
 
   @override
-  String get reportFieldMeaningStatusInvoiced => 'What the workspace invoiced';
+  String get reportFieldMeaningStatusInvoiced =>
+      'What the workspace invoiced, credit notes taken off';
 
   @override
   String get reportFieldMeaningStatusMembers =>
@@ -71741,7 +71742,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusAwaiting => 'Awaiting';
 
   @override
-  String get statusCreditNotes => 'Credit notes';
+  String get statusCreditNotes => 'Credit notes taken off';
 
   @override
   String get statusCredits => 'Credits granted';
@@ -71760,7 +71761,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statusNetExplanation =>
-      'This subtotal is invoiced amounts less credit notes, reimbursements and credits. It is neither profit nor a bank balance. Matched and received payments overlap and must not be added together.';
+      'This subtotal is what was invoiced, credit notes already taken off, less reimbursements and credits. It is neither profit nor a bank balance. Matched and received payments overlap and must not be added together.';
 
   @override
   String get statusPaymentsMatched => 'Payments matched';

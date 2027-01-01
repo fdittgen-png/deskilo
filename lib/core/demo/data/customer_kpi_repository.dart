@@ -76,7 +76,7 @@ class DemoCustomerKpiRepository implements CustomerKpiRepository {
     to.day,
   ).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
 
-  /// The month [i] counts in, on the clock of the business.
+  /// The month [i] counts in.
   static String _month(Invoice i) => countedMonthOf(i);
 
   /// The net from the frozen VAT breakdown; null without one: a missing

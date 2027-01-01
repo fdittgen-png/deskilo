@@ -11238,7 +11238,8 @@ Guarda come funziona lo spazio.
 **Da sapere**
 
 - Vede solo le analisi che ha il permesso di leggere.
-- Fatturato è tutto ciò che l’attività ha fatturato. Una fattura conta nel suo mese di fatturazione; una senza mese di fatturazione, come una fattura singola o quella di un ordine, nel mese di emissione. Una nota di credito conta nel mese di emissione e sta accanto alla cifra. Una fattura annullata e la sua nota di credito non contano.
+- Fatturato è tutto ciò che l’attività ha fatturato, lo stesso importo in ogni pagina. Una fattura conta nel suo mese di fatturazione; una senza mese di fatturazione, come una fattura singola o quella di un ordine, nel mese di emissione. Una nota di credito è detratta nel mese di emissione, e la riga sotto la cifra la nomina; un mese in cui si è solo accreditato è sotto lo zero. Una fattura annullata e la sua nota di credito non contano.
+- Le cifre dei mesi passati possono cambiare con questa regola: prima, alcune pagine tralasciavano una fattura senza mese di fatturazione.
 - Incassato sono i pagamenti abbinati alle fatture. Non è un utile: nelle cifre non ci sono costi.
 - Ciò che Lei ha venduto alla cassa sta su una riga a parte sotto **Fatturato**, tolte le correzioni, e ciò che la cassa ha incassato sotto **Incassato**. Nessuno dei due è aggiunto alla cifra. Una fattura pagata alla cassa è in **Incassato** e non nella riga.
 - Il periodo in corso è parziale; le sue cifre cambiano ancora.
@@ -11448,11 +11449,12 @@ Vuole un colpo d'occhio su ciò che lo spazio ha fatturato e incassato, e un fil
 **Passaggi**
 
 1. Apra [Situazione dello spazio](https://fdittgen-png.github.io/deskilo/#/money/status). Scelga i mesi in **Dal** e **Al**.
-2. Legga **Fatturato**, **Note di credito**, **Pagamenti abbinati**, **Pagamenti ricevuti**, **Spese rimborsate**, **Spese ripartite** e **Crediti concessi**; **Netto** li riassume. Tocchi la stampante per **Stampa la situazione**.
+2. Legga **Fatturato**, **Note di credito detratte**, **Pagamenti abbinati**, **Pagamenti ricevuti**, **Spese rimborsate**, **Spese ripartite** e **Crediti concessi**; **Netto** li riassume. Tocchi la stampante per **Stampa la situazione**.
 3. Per il file annuale, scelga **Archivio dell'esercizio (zip)** nelle esportazioni delle fatture.
 
 **Da sapere**
 
+- **Fatturato** è ciò che dice anche ogni altra pagina per questi mesi: le note di credito sono già detratte e stanno accanto.
 - **Netto** non è né un utile né un saldo bancario. I pagamenti abbinati e quelli ricevuti si sovrappongono, quindi non li sommi.
 - La situazione compare quando la funzione **Situazione dello spazio** è attiva.
 - Uno spazio di prova produce file contrassegnati DEV: non sono la contabilità reale.

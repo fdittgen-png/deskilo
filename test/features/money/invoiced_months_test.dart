@@ -2,6 +2,7 @@
 //
 // The month an invoice counts in, and which invoices count at all: the rule
 // the pages and the Demo share with the server.
+import 'package:deskilo/core/time/business_day.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/invoiced_months.dart';
 import 'package:deskilo/features/money/domain/register_period.dart';
@@ -40,17 +41,15 @@ Invoice _invoice(
   voidedAt: voided ? DateTime.utc(2026, 5, 20) : null,
 );
 
-/// The clock of a business four hours behind UTC.
-DateTime _behind(DateTime at) => at.toUtc().subtract(const Duration(hours: 4));
+/// 23:30 on the last of May in New York, when it is June already in Paris and in UTC.
+DateTime _lastOfMay(String zone) => onBusinessClock(DateTime.utc(2026, 6, 1, 3, 30), zone);
 
 void main() {
   test('the billing month, else the month of issue on the clock of the business', () {
     expect(countedMonthOf(_invoice('a', period: '2026-04')), '2026-04');
-    // 23:30 on the last of May in the business is June in UTC
-    final late = DateTime.utc(2026, 6, 1, 3, 30);
-    expect(countedMonthOf(_invoice('b', issued: late), wall: _behind), '2026-05');
-    expect(countedMonthOf(_invoice('c', period: '', issued: late), wall: _behind), '2026-05');
-    expect(countedMonthOf(_invoice('d', issued: late), wall: (at) => at.toUtc()), '2026-06');
+    expect(countedMonthOf(_invoice('b', issued: _lastOfMay('America/New_York'))), '2026-05');
+    expect(countedMonthOf(_invoice('c', period: '', issued: _lastOfMay('America/New_York'))), '2026-05');
+    expect(countedMonthOf(_invoice('d', issued: _lastOfMay('Europe/Paris'))), '2026-06');
   });
 
   test('a credit note counts in the month it was issued, whatever month its invoice is for', () {
@@ -75,13 +74,10 @@ void main() {
       reminders: const {},
       rules: DunningRules.defaults,
       now: DateTime.utc(2026, 6, 15),
-      dayOf: (at) {
-        final wall = _behind(at);
-        return DateTime(wall.year, wall.month, wall.day);
-      },
+      dayOf: (at) => businessDateOf(at, 'America/New_York'),
     ).read([
       _invoice('billed', period: '2026-04'),
-      _invoice('single', issued: DateTime.utc(2026, 6, 1, 3, 30)),
+      _invoice('single', issued: _lastOfMay('America/New_York')),
       _invoice('void', voided: true),
       _invoice('of-void', creditOf: 'void', cents: -10000),
     ]);

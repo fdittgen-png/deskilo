@@ -11238,7 +11238,8 @@ Sie sehen sich an, wie der Workspace abschneidet.
 **Gut zu wissen**
 
 - Sie sehen nur Analysen, die Sie lesen dürfen.
-- Fakturiert ist alles, was der Betrieb in Rechnung gestellt hat. Eine Rechnung zählt in ihrem Abrechnungsmonat; eine ohne Abrechnungsmonat, etwa eine einzelne Rechnung oder die eines Auftrags, im Monat der Ausstellung. Eine Gutschrift zählt im Monat ihrer Ausstellung und steht neben der Zahl. Eine stornierte Rechnung und ihre Gutschrift zählen nicht.
+- Fakturiert ist alles, was der Betrieb in Rechnung gestellt hat, auf jeder Seite derselbe Betrag. Eine Rechnung zählt in ihrem Abrechnungsmonat; eine ohne Abrechnungsmonat, etwa eine einzelne Rechnung oder die eines Auftrags, im Monat der Ausstellung. Eine Gutschrift wird im Monat ihrer Ausstellung abgezogen, und die Zeile unter der Zahl nennt sie; ein Monat, in dem nur gutgeschrieben wurde, liegt unter null. Eine stornierte Rechnung und ihre Gutschrift zählen nicht.
+- Zahlen vergangener Monate können sich durch diese Regel ändern: Bisher ließen einige Seiten eine Rechnung ohne Abrechnungsmonat weg.
 - Eingenommen sind Zahlungen, die Rechnungen zugeordnet sind. Es ist kein Gewinn: Es sind keine Kosten in der Zahl.
 - Was Sie an der Kasse verkauft haben, steht in einer eigenen Zeile unter **Fakturiert**, Korrekturen abgezogen; was die Kasse eingenommen hat, unter **Eingenommen**. Beides ist in der Zahl darüber nicht enthalten. Eine an der Kasse bezahlte Rechnung steht unter **Eingenommen** und nicht in der Zeile.
 - Der laufende Zeitraum ist unvollständig; seine Zahlen ändern sich noch.
@@ -11448,11 +11449,12 @@ Sie möchten auf einen Blick sehen, was der Space in Rechnung gestellt und einge
 **Schritte**
 
 1. Öffnen Sie die [Lage des Arbeitsbereichs](https://fdittgen-png.github.io/deskilo/#/money/status). Wählen Sie die Monate bei **Von** und **Bis**.
-2. Lesen Sie **Fakturiert**, **Gutschriften**, **Zugeordnete Zahlungen**, **Eingegangene Zahlungen**, **Erstattete Ausgaben**, **Umgelegte Ausgaben** und **Gewährte Gutschriften**; **Netto** fasst es zusammen. Tippen Sie auf den Drucker, um die **Lage drucken**.
+2. Lesen Sie **In Rechnung gestellt**, **Abgezogene Gutschriften**, **Zugeordnete Zahlungen**, **Eingegangene Zahlungen**, **Erstattete Ausgaben**, **Umgelegte Ausgaben** und **Gewährte Gutschriften**; **Netto** fasst es zusammen. Tippen Sie auf den Drucker, um die **Lage drucken**.
 3. Wählen Sie für die Jahresdatei in den Rechnungsexporten **Jahresarchiv (zip)**.
 
 **Gut zu wissen**
 
+- **In Rechnung gestellt** ist, was auch jede andere Seite für diese Monate sagt: Die Gutschriften sind schon abgezogen und stehen daneben.
 - **Netto** ist weder ein Gewinn noch ein Kontostand. Zugeordnete und eingegangene Zahlungen überschneiden sich, addieren Sie sie also nicht.
 - Die Lage erscheint, wenn die Funktion **Lage des Arbeitsbereichs** eingeschaltet ist.
 - Ein Test-Space erzeugt mit DEV gekennzeichnete Dateien: Sie sind nicht die echten Bücher.

@@ -7064,15 +7064,15 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Sur $count factures ; avoirs $credit, montrés à part',
-      one: 'Sur $count facture ; avoirs $credit, montrés à part',
+      other: 'Sur $count factures ; avoirs $credit, déduits',
+      one: 'Sur $count facture ; avoirs $credit, déduits',
     );
     return '$_temp0';
   }
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées), chacune dans son mois de facturation ou, si elle n’en a pas, dans le mois de son émission ; un avoir compte dans le mois de son émission ; totaux positifs seulement.';
+      'Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées), chacune dans son mois de facturation ou, si elle n’en a pas, dans le mois de son émission ; les avoirs sont déduits dans le mois de leur émission.';
 
   @override
   String get biFinanceInvoicedZero => 'Mesuré : rien n’a été facturé.';
@@ -59436,7 +59436,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le premier jour de la période de situation';
 
   @override
-  String get reportFieldMeaningStatusInvoiced => 'Ce que l\'espace a facturé';
+  String get reportFieldMeaningStatusInvoiced =>
+      'Ce que l\'espace a facturé, avoirs déduits';
 
   @override
   String get reportFieldMeaningStatusMembers =>
@@ -72582,7 +72583,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statusAwaiting => 'En attente';
 
   @override
-  String get statusCreditNotes => 'Avoirs';
+  String get statusCreditNotes => 'Avoirs déduits';
 
   @override
   String get statusCredits => 'Crédits accordés';
@@ -72601,7 +72602,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statusNetExplanation =>
-      'Ce sous-total correspond aux montants facturés moins les avoirs, remboursements et crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés.';
+      'Ce sous-total est le montant facturé, avoirs déjà déduits, moins les remboursements et les crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés.';
 
   @override
   String get statusPaymentsMatched => 'Paiements lettrés';

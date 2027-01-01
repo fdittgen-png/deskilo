@@ -34,6 +34,10 @@ class WorkspaceStatus {
 
   /// The negative ones, as a positive amount.
   final int creditNotesCents;
+
+  /// What was invoiced, the credit notes taken off: the amount every page calls
+  /// "Invoiced". Below zero over months that only took back.
+  int get invoicedLessCreditsCents => invoicedCents - creditNotesCents;
   final Map<String, int> byKind;
 
   /// Shares of repartitioned costs charged back to members.
@@ -58,7 +62,7 @@ class WorkspaceStatus {
   /// workspace gave back (reimbursements, credits). Repartition shares
   /// are money recovered, so they are not an expense here.
   int get netCents =>
-      invoicedCents - creditNotesCents - reimbursedCents - creditsGrantedCents;
+      invoicedLessCreditsCents - reimbursedCents - creditsGrantedCents;
 
   /// Whether a member row came without a name.
   bool get hasUnnamedMember => members.any((m) => m.name.trim().isEmpty);

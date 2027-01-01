@@ -1988,7 +1988,8 @@ Vous regardez comment l'espace se porte.
 **Bon à savoir**
 
 - Vous ne voyez que les analyses que vous avez le droit de lire.
-- « Facturé » est tout ce que l’entreprise a facturé. Une facture compte dans son mois de facturation ; une facture sans mois de facturation, comme une facture isolée ou celle d’une commande, dans le mois de son émission. Un avoir compte dans le mois de son émission et figure à côté du chiffre. Une facture annulée et son avoir ne comptent pas.
+- « Facturé » est tout ce que l’entreprise a facturé, le même montant sur chaque page. Une facture compte dans son mois de facturation ; une facture sans mois de facturation, comme une facture isolée ou celle d’une commande, dans le mois de son émission. Un avoir est déduit dans le mois de son émission, et la ligne sous le chiffre le nomme ; un mois où l’on a seulement émis des avoirs est en dessous de zéro. Une facture annulée et son avoir ne comptent pas.
+- Les chiffres des mois passés peuvent changer avec cette règle : auparavant, certaines pages laissaient de côté une facture sans mois de facturation.
 - « Encaissé » désigne les paiements rapprochés des factures. Ce n'est pas un bénéfice : aucun coût n'entre dans le chiffre.
 - Ce que vous avez vendu à la caisse figure sur une ligne à part sous **Facturé**, corrections déduites, et ce que la caisse a encaissé sous **Encaissé**. Ni l’un ni l’autre n’est ajouté au chiffre. Une facture payée à la caisse est dans **Encaissé** et pas dans la ligne.
 - La période en cours est partielle ; ses chiffres changent encore.

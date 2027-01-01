@@ -141,11 +141,12 @@ Vous voulez un coup d'œil sur ce que l'espace a facturé et encaissé, et un fi
 **Étapes**
 
 1. Ouvrez [Situation de l'espace](app:/money/status). Choisissez les mois dans **Du** et **Au**.
-2. Lisez **Facturé**, **Avoirs**, **Paiements lettrés**, **Paiements reçus**, **Dépenses remboursées**, **Dépenses réparties** et **Crédits accordés** ; **Net** fait la synthèse. Touchez l'imprimante pour **Imprimer la situation**.
+2. Lisez **Facturé**, **Avoirs déduits**, **Paiements lettrés**, **Paiements reçus**, **Dépenses remboursées**, **Dépenses réparties** et **Crédits accordés** ; **Net** fait la synthèse. Touchez l'imprimante pour **Imprimer la situation**.
 3. Pour le fichier annuel, choisissez **Archive de l'exercice (zip)** dans les exports de factures.
 
 **Bon à savoir**
 
+- **Facturé** est ce que dit aussi chaque autre page pour ces mois : les avoirs sont déjà déduits et figurent à côté.
 - **Net** n'est ni un bénéfice ni un solde bancaire. Les paiements lettrés et les paiements reçus se recoupent : ne les additionnez pas.
 - La situation apparaît lorsque la fonctionnalité **Situation de l'espace** est activée.
 - Un espace de test produit des fichiers marqués DEV : ce ne sont pas les vrais livres.

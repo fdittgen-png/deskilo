@@ -11238,7 +11238,8 @@ You look at how the workspace performs.
 **Good to know**
 
 - You only see analyses you are allowed to read.
-- Invoiced is everything the business invoiced. An invoice counts in its billing month; one without a billing month, such as a single invoice or that of an order, in the month it was issued. A credit note counts in the month it was issued and stands beside the figure. A cancelled invoice and its credit note do not count.
+- Invoiced is everything the business invoiced, the same amount on every page. An invoice counts in its billing month; one without a billing month, such as a single invoice or that of an order, in the month it was issued. A credit note is taken off in the month it was issued, and the line under the figure names it; a month that only gave back is below zero. A cancelled invoice and its credit note do not count.
+- Figures of past months can change with this rule: before, some pages left out an invoice without a billing month.
 - Collected is payments matched to invoices. It is not a profit: no costs are in the figure.
 - What you sold at the till stands on a line of its own under **Invoiced**, with corrections taken off, and what the till took in under **Collected**. Neither is added to the figure. An invoice paid at the till is in **Collected** and not in the line.
 - The current period is partial; its figures still change.
@@ -11448,11 +11449,12 @@ You want one look at what the space invoiced and collected, and a complete file 
 **Steps**
 
 1. Open [Workspace status](https://fdittgen-png.github.io/deskilo/#/money/status). Pick the months in **From** and **To**.
-2. Read **Invoiced**, **Credit notes**, **Payments matched**, **Payments received**, **Expenses reimbursed**, **Expenses shared out** and **Credits granted**; **Net** sums it up. Tap the printer to **Print the status**.
+2. Read **Invoiced**, **Credit notes taken off**, **Payments matched**, **Payments received**, **Expenses reimbursed**, **Expenses shared out** and **Credits granted**; **Net** sums it up. Tap the printer to **Print the status**.
 3. For the yearly file, choose **Year archive (zip)** in the invoice exports.
 
 **Good to know**
 
+- **Invoiced** is what every other page says for these months: the credit notes are taken off already, and stand beside it.
 - **Net** is neither a profit nor a bank balance. Matched and received payments overlap, so do not add them together.
 - The status appears when the **Workspace status** feature is on.
 - A test space produces files marked DEV: they are not the real books.
