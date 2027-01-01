@@ -19,7 +19,7 @@ create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new 
   select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
 $fn$;
 -- a function written again with each pair of p_changes (old, new) replaced once
-create or replace function pg_temp.patch(p_function regprocedure, p_changes text[]) returns void language plpgsql as $fn$
+create or replace function pg_temp.change_in(p_function regprocedure, p_changes text[]) returns void language plpgsql as $fn$
 declare v_def text := pg_get_functiondef(p_function); i int;
 begin
   for i in 1 .. array_length(p_changes, 1) loop
@@ -56,7 +56,7 @@ comment on function public.configuration_identity_kept(uuid, jsonb, text) is
   'Whether a merged configuration leaves this key of the business as it is: the confirmed place in VAT with its exemption reason, and the chosen language.';
 
 -- ── the holidays ──
-select pg_temp.patch('public.template_snapshot(public.workspace_templates, uuid)', array[
+select pg_temp.change_in('public.template_snapshot(public.workspace_templates, uuid)', array[
   [$o$  v_days jsonb;
 begin$o$, $n$  v_days jsonb;
   v_refused jsonb := '[]'::jsonb;
@@ -90,7 +90,7 @@ end;$o$, $n$    'tables', v_tables,
     'refused', v_refused);
 end;$n$]]);
 
-select pg_temp.patch('public.configuration_source_fence(uuid, jsonb)', array[
+select pg_temp.change_in('public.configuration_source_fence(uuid, jsonb)', array[
   [$o$  v_present boolean;
 begin$o$, $n$  v_present boolean;
   v_here jsonb;
@@ -111,7 +111,7 @@ begin$n$],
   -- a validation threshold is an amount: in another currency each policy$n$]]);
 
 -- ── the preview, the apply and the import ──
-select pg_temp.patch('public.configuration_change_set(uuid, jsonb, text[], text)', array[
+select pg_temp.change_in('public.configuration_change_set(uuid, jsonb, text[], text)', array[
   [$o$      if v_k = 'lexicon' then
         v_after$o$, $n$      -- and so do its place in VAT and its language
       if p_mode = 'merge' and public.configuration_identity_kept(p_to, v_src_ws, v_k) then
@@ -124,7 +124,7 @@ select pg_temp.patch('public.configuration_change_set(uuid, jsonb, text[], text)
       if v_k = 'lexicon' then
         v_after$n$]]);
 
-select pg_temp.patch('public.preview_workspace_template(uuid, uuid, text[])', array[
+select pg_temp.change_in('public.preview_workspace_template(uuid, uuid, text[])', array[
   [$o$  v_head jsonb;
 begin$o$, $n$  v_head jsonb;
   v_snapshot jsonb;
@@ -138,7 +138,7 @@ begin$n$],
     'groups',$n$],
   [$o$p_workspace_id, public.template_snapshot(v_tpl, p_workspace_id),$o$, $n$p_workspace_id, v_snapshot,$n$]]);
 
-select pg_temp.patch('public.apply_workspace_template(uuid, uuid, text[])', array[
+select pg_temp.change_in('public.apply_workspace_template(uuid, uuid, text[])', array[
   [$o$           from public.workspaces o where o.id = v_tpl.owner_workspace_id), '{}'::jsonb),
         'tables', v_tables,$o$, $n$           from public.workspaces o where o.id = v_tpl.owner_workspace_id),
         -- one that belongs to nobody says in which region it is right
@@ -149,7 +149,7 @@ select pg_temp.patch('public.apply_workspace_template(uuid, uuid, text[])', arra
    $n$                               'refused', case when 'closure_days' = any (v_selected) then v_snapshot->'refused' else '[]'::jsonb end
                                  || coalesce(v_imported->'refused', '[]'::jsonb),$n$]]);
 
-select pg_temp.patch('public.import_workspace_configuration(uuid, jsonb, text)', array[
+select pg_temp.change_in('public.import_workspace_configuration(uuid, jsonb, text)', array[
   [$o$    raise exception 'malformed configuration' using errcode = 'DKN02', detail = 'configuration';
   end if;
 
@@ -170,7 +170,7 @@ select pg_temp.patch('public.import_workspace_configuration(uuid, jsonb, text)',
   -- VAT rates first$n$]]);
 
 -- ── the fees of a business without places ──
-select pg_temp.patch('public.create_business_v1(uuid, text, text, text, text, text, boolean, uuid, jsonb, jsonb, jsonb, jsonb)', array[
+select pg_temp.change_in('public.create_business_v1(uuid, text, text, text, text, text, boolean, uuid, jsonb, jsonb, jsonb, jsonb)', array[
   [$o$    -- the owner says how much; a template brings its own. Written here because the money of the business may be off.
     if p_template_id is null and not public.feature_effective(v_ws, 'placeBooking') then$o$,
    $n$    -- the owner says how much, unless a template brought its own: one that holds none, or whose fees are in another

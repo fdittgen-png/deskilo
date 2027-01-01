@@ -140,7 +140,7 @@ void main() {
       'cash_entries': [at('dresden', 'T-0002', {'id': 'c1', 'kind': 'paid_in', 'amount_minor': 500, 'reason': 'Wechselgeld', 'at': '${day}T08:00:00Z'})],
     };
     Map<String, String> filed(List<Map<String, Object?>> closes, [Map<String, Object?> with_ = const {}]) => {
-      for (final b in dsfinvkBons(DsfinvkPeriod.fromJson({...demoDsfinvkWeek(from: day, to: day), ...records, ...with_, 'day_closes': closes}), WorkspaceTime.wall))
+      for (final b in dsfinvkBons(DsfinvkPeriod.fromJson({...demoDsfinvkWeek(to: day), ...records, ...with_, 'day_closes': closes}), WorkspaceTime.wall))
         b.id: b.closeNo,
     };
     const ofLeipzig = ['1', '4', 'f1'];
@@ -149,7 +149,7 @@ void main() {
         {for (final id in ofLeipzig) id: leipzig, for (final id in ofDresden) id: dresden};
 
     expect(filed([close('T-0001', 'leipzig'), close('T-0002', 'dresden')]), each('1', '2'));
-    final files = _files(_export({...demoDsfinvkWeek(from: day, to: day), ...records, 'day_closes': [close('T-0001', 'leipzig'), close('T-0002', 'dresden')]}));
+    final files = _files(_export({...demoDsfinvkWeek(to: day), ...records, 'day_closes': [close('T-0001', 'leipzig'), close('T-0002', 'dresden')]}));
     for (final table in ['transactions', 'lines', 'datapayment']) {
       final csv = files['dsfinvk_2.4/$table.csv']!;
       expect(Map.fromIterables(_column(csv, 'BON_ID'), _column(csv, 'Z_NR')),
@@ -168,7 +168,7 @@ void main() {
         reason: 'counted in the close of another day: the close of its site on the day it was recorded');
     final silent = {
       for (final MapEntry(:key, :value) in records.entries)
-        key: [for (final r in value) {...r as Map<String, Object?>}..remove('site_id')..remove('day_close')],
+        key: [for (final r in value) {...r}..remove('site_id')..remove('day_close')],
     };
     expect(filed([close('T-0001', 'leipzig'), close('T-0002', 'dresden')], silent), each('2', '2'),
         reason: 'a server that does not say it: the last close of the day, as before');
