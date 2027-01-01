@@ -20,6 +20,10 @@
   "@ordersNewSales": {
     "description": "the menu New and the search, where a purchase order stands beside it: starts a new order of a customer"
   },
+  "orderEditNoDraft": "This order has no draft to edit. Its page shows what can be changed now.",
+  "@orderEditNoDraft": {
+    "description": "the editor of an order without a draft (#5837)"
+  },
   "orderEditTitle": "Edit the order",
   "@orderEditTitle": {
     "description": "sales orders: the orders list, editor and page (#4623)"

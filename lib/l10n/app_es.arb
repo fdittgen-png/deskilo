@@ -22450,6 +22450,7 @@
     }
   },
   "orderDocName": "Pedido de cliente",
+  "orderEditNoDraft": "Este pedido no tiene ningún borrador que editar. Su página muestra qué se puede cambiar ahora.",
   "orderEditTitle": "Editar el pedido",
   "orderEventAmended": "Cambio {revision} abierto",
   "orderEventCancelled": "Cancelado",
@@ -26659,6 +26660,7 @@
   "quoteDiscardDraft": "Descartar el borrador",
   "quoteDraftSaved": "Borrador guardado.",
   "quoteEditDraft": "Editar el borrador",
+  "quoteEditNoDraft": "Este presupuesto no tiene ningún borrador que editar. Su página muestra qué se puede cambiar ahora.",
   "quoteEditTitle": "Editar el presupuesto",
   "quoteExpiredRefusal": "La oferta había caducado: ya no puede aceptarse.",
   "quoteFeatureOff": "Los presupuestos están desactivados en este negocio.",
@@ -26703,6 +26705,7 @@
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteOpenQuote": "Abrir el presupuesto",
   "quoteOrderLine": "Número de pedido: {value}",
   "quotePageTitle": "Presupuesto {number}",
   "quoteRecordAnswer": "Registrar la respuesta",

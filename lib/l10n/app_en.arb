@@ -59356,6 +59356,10 @@
   "@orderDocName": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "orderEditNoDraft": "This order has no draft to edit. Its page shows what can be changed now.",
+  "@orderEditNoDraft": {
+    "description": "the editor of an order without a draft (#5837)"
+  },
   "orderEditTitle": "Edit the order",
   "@orderEditTitle": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -72022,6 +72026,10 @@
   "@quoteEditDraft": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
   },
+  "quoteEditNoDraft": "This quote has no draft to edit. Its page shows what can be changed now.",
+  "@quoteEditNoDraft": {
+    "description": "the editor of a quote without a draft (#5837)"
+  },
   "quoteEditTitle": "Edit the quote",
   "@quoteEditTitle": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
@@ -72205,6 +72213,10 @@
   "quoteOpenOrder": "Open the order",
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
+  "quoteOpenQuote": "Open the quote",
+  "@quoteOpenQuote": {
+    "description": "leads from the editor of a quote without a draft to the page of the quote (#5837)"
   },
   "quoteOrderLine": "Order number: {value}",
   "@quoteOrderLine": {

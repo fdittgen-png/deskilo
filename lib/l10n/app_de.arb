@@ -22450,6 +22450,7 @@
     }
   },
   "orderDocName": "Kundenauftrag",
+  "orderEditNoDraft": "Zu diesem Auftrag gibt es keinen Entwurf. Auf seiner Seite steht, was sich jetzt ändern lässt.",
   "orderEditTitle": "Auftrag bearbeiten",
   "orderEventAmended": "Änderung {revision} begonnen",
   "orderEventCancelled": "Storniert",
@@ -26659,6 +26660,7 @@
   "quoteDiscardDraft": "Entwurf verwerfen",
   "quoteDraftSaved": "Entwurf gespeichert.",
   "quoteEditDraft": "Entwurf bearbeiten",
+  "quoteEditNoDraft": "Zu diesem Angebot gibt es keinen Entwurf. Auf seiner Seite steht, was sich jetzt ändern lässt.",
   "quoteEditTitle": "Angebot bearbeiten",
   "quoteExpiredRefusal": "Das Angebot war abgelaufen: es kann nicht mehr angenommen werden.",
   "quoteFeatureOff": "Angebote sind in diesem Unternehmen ausgeschaltet.",
@@ -26703,6 +26705,7 @@
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteOpenQuote": "Angebot öffnen",
   "quoteOrderLine": "Bestellnummer: {value}",
   "quotePageTitle": "Angebot {number}",
   "quoteRecordAnswer": "Antwort festhalten",

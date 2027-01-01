@@ -44845,6 +44845,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderDocName => 'Pedido de cliente';
 
   @override
+  String get orderEditNoDraft =>
+      'Este pedido no tiene ningún borrador que editar. Su página muestra qué se puede cambiar ahora.';
+
+  @override
   String get orderEditTitle => 'Editar el pedido';
 
   @override
@@ -54421,6 +54425,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quoteEditDraft => 'Editar el borrador';
 
   @override
+  String get quoteEditNoDraft =>
+      'Este presupuesto no tiene ningún borrador que editar. Su página muestra qué se puede cambiar ahora.';
+
+  @override
   String get quoteEditTitle => 'Editar el presupuesto';
 
   @override
@@ -54549,6 +54557,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quoteOpenOrder => 'Abrir el pedido';
+
+  @override
+  String get quoteOpenQuote => 'Abrir el presupuesto';
 
   @override
   String quoteOrderLine(String value) {

@@ -5,6 +5,7 @@
   "ordersEmpty": "Ancora nessun ordine. Prenda il primo da un cliente fatturato.",
   "ordersNew": "Nuovo ordine",
   "ordersNewSales": "Nuovo ordine cliente",
+  "orderEditNoDraft": "Questo ordine non ha una bozza da modificare. La sua pagina mostra che cosa si può cambiare ora.",
   "orderEditTitle": "Modifica l'ordine",
   "orderDocName": "Ordine cliente",
   "orderPageTitle": "Ordine {number}",

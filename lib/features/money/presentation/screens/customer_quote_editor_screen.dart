@@ -46,6 +46,7 @@ import '../standalone/document_lines_room.dart';
 import '../standalone/line_asks.dart';
 import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
+import '../standalone/no_draft_to_edit.dart';
 import '../standalone/numbered_lines.dart';
 import '../standalone/start_customer.dart';
 import '../widgets/delivery_term_field.dart' show DeliveryTermStops;
@@ -234,7 +235,8 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     final id = MoneyViewData.gates(ref).workspace?.id;
     final read = id == null || _isNew || _form.loaded
         ? null
-        : ref.watch(customerQuoteProvider((workspaceId: id, quoteId: widget.quoteId)));
+        // #5837 -- a quote that is being read again is waited for: the one before Amend has no draft yet
+        : ref.watch(customerQuoteProvider((workspaceId: id, quoteId: widget.quoteId))).unwrapPrevious();
     // The working draft is taken before the page under it is built, so the
     // bar's actions and the fields say the same quote from the first frame.
     // #4414 kept: a guard on the draft taken, the failure is drawn below
@@ -242,7 +244,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
       _form
         ..load(read.requireValue)
         ..markClean(context);
-      if (widget.showMissing) _form.doc.leadToMissingOnceBuilt();
+      if (_form.loaded && widget.showMissing) _form.doc.leadToMissingOnceBuilt();
     }
     Widget body;
     if (id == null) {
@@ -254,12 +256,19 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
         onRetry: () => ref.invalidate(
           customerQuoteProvider((workspaceId: id, quoteId: widget.quoteId)),
         ),
-        // the working draft is read once; edits are the form's from here on
-        data: (quote) => _body(context, id, quote),
+        data: (_) => NoDraftToEdit(
+          key: const ValueKey('quote-no-draft'),
+          says: l10n.quoteEditNoDraft,
+          keyPrefix: 'quote',
+          openLabel: l10n.quoteOpenQuote,
+          address: Routes.moneyQuote(widget.quoteId),
+        ),
       );
     } else {
-      body = _body(context, id, null);
+      // the working draft is read once; edits are the form's from here on
+      body = _body(context, id);
     }
+    final ready = _isNew || _form.loaded;
     // #4817 -- leaving with edits never saved asks first (Close, Back, a menu entry): the quote page's own Send would
     // otherwise send the draft as it was last saved
     // #4795 -- a long task: the form in its column, what the lines come to beside it at the desk
@@ -278,7 +287,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
             final quoteId? => Routes.moneyQuote(quoteId),
             null => Routes.moneyQuotes,
           },
-          summary: _summary(),
+          summary: ready ? _summary() : null,
           form: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -291,7 +300,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
                   onChoose: (customer) => _startFor(id, customer),
                 ),
               Expanded(child: body),
-              if (id != null) ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
+              if (id != null && ready) ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
             ],
           ),
         ),
@@ -348,17 +357,8 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     );
   }
 
-  Widget _body(BuildContext context, String workspaceId, CustomerQuote? quote) {
-    if (quote != null && !_form.loaded) {
-      _form
-        ..load(quote)
-        ..markClean(context);
-    }
-    return ListenableBuilder(
-      listenable: _form,
-      builder: (context, _) => _fields(context, workspaceId),
-    );
-  }
+  Widget _body(BuildContext context, String workspaceId) =>
+      ListenableBuilder(listenable: _form, builder: (context, _) => _fields(context, workspaceId));
 
   Widget _fields(BuildContext context, String workspaceId) {
     final l10n = context.l10n;
