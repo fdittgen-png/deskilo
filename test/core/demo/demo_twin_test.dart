@@ -148,7 +148,7 @@ void main() {
     await enter(demoTwinSpaceId);
     final events = container.read(eventRepositoryProvider);
     expect(events, same(fixture.twin.events));
-    final id = await events.requestQuotaExtension(demoTwinSpaceId, period: '2026-05', halfDays: 2);
+    final id = await events.requestQuotaExtension(demoTwinSpaceId, requestId: 'half-days-1', period: '2026-05', halfDays: 2);
     final filed = (await events.fetchEvent(id))!;
     expect(filed.createdAt, fixture.seededAt, reason: 'the session clock, not the suite\'s');
     expect(filed.actorMemberId, DemoPersona.member.memberId);
@@ -156,7 +156,7 @@ void main() {
         reason: 'nobody approves their own request (respond_to_event)');
 
     fixture.becomePersona(DemoPersona.owner);
-    final own = await events.requestQuotaExtension(demoTwinSpaceId, period: '2026-05', halfDays: 1);
+    final own = await events.requestQuotaExtension(demoTwinSpaceId, requestId: 'half-days-2', period: '2026-05', halfDays: 1);
     await events.respond(id, accept: true);
     expect((await events.fetchEvent(id))?.status.name, 'confirmed', reason: 'the owner decides it');
 

@@ -12,7 +12,6 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../codes/dk_code.dart';
 import '../bank_unmatch_in.dart' show demoRecordMatchPayment;
 import '../demo_money.dart';
-import 'demo_credit_note_refund.dart';
 import 'demo_invoice_payment.dart';
 import 'demo_issuing.dart';
 import 'demo_payment_apply.dart';
@@ -228,13 +227,6 @@ class DemoInvoiceCommands implements InvoiceCommands {
     final history = _m.invoiceReminders.putIfAbsent(invoiceId, () => []);
     _m.reminderAmounts[(invoiceId, history.length)] = (cents: due, currency: invoice.currency);
     history.add(_m.clock());
-  }
-
-  @override
-  Future<void> settleCreditInvoice(String invoiceId, {String note = ''}) async {
-    final invoice = _m.invoices.where((i) => i.id == invoiceId).firstOrNull;
-    if (invoice == null) throw StateError('unknown invoice');
-    demoRefundPay(_m, invoice, text: note);
   }
 
   @override
