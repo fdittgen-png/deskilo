@@ -211,6 +211,8 @@ copy_of "$TEMPLATE" "$FIRST"
 last=$SECONDS
 run_files "$FIRST" 0 "$((10#$BASELINE))" first
 clock "a new installation of version $BASELINE"
+# Every server below is a copy of this one, and no later migration writes the row again.
+psq "$FIRST" -q -v ON_ERROR_STOP=1 < "$HERE/calls_nobody.sql" || fail "the address of a real installation stayed"
 copy_of "$FIRST" "$SERVER"
 psq "$SERVER" -q -v ON_ERROR_STOP=1 < supabase/restore/seed.sql > "$OUT/seed.log" 2>&1 || { tail -5 "$OUT/seed.log"; fail "the seed does not fit version $BASELINE"; }
 # An hour each, back from last year, so that no two meet: one that is there, at other hours.

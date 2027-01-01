@@ -66,6 +66,7 @@ void main() {
         'scripts/recovery/runtime.py',
         'scripts/populated_upgrade_check.sh',
         'scripts/upgrade_equivalence_check.sh',
+        'scripts/broken_upgrade_check.sh',
         'tool/factory/lane/db.py',
         ..._others.keys,
       ]),
