@@ -14,6 +14,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonShapeEx
 import '../cache/read_failure.dart';
 import '../codes/pg_code.dart';
 import '../failure/app_failure.dart';
+import '../failure/request_unanswered.dart';
 import '../trace/trace_logger.dart';
 import '../validation/pending_validation.dart';
 import 'server_error.dart';
@@ -39,6 +40,7 @@ final _httpStatus = RegExp(r'^\d{3}$');
 /// - Anything else: [Defect].
 AppFailure appFailureFrom(Object error) {
   if (error is AppFailure) return error;
+  if (error is RequestUnanswered) return appFailureFrom(error.cause);
   if (error is TypedRefusal) return Refusal(cause: error);
   if (error is JsonShapeException || error is CachedReadInvalid) {
     return Unreadable(error);

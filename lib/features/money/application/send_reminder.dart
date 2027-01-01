@@ -15,6 +15,7 @@
 // nothing checks.
 import 'dart:typed_data';
 
+import '../../../core/backend/open_requests.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/share/file_sharer.dart';
@@ -31,7 +32,19 @@ final class _ReminderNotSent implements TypedRefusal {
 bool isReminderNotSent(CommandOutcome<int> outcome) =>
     outcome is CommandRefused<int> && outcome.refusal.cause is _ReminderNotSent;
 
-/// Shares [bytes] as [fileName], then records the reminder on [invoiceId]
+/// Records a reminder on [invoiceId], which had [already] of them when the person asked: while its answer is out, asking
+/// again is the same reminder. Once the list shows it, the next is the level after it.
+Future<void> recordReminder({
+  required InvoiceCommands repository,
+  required OpenRequests requests,
+  required String invoiceId,
+  required int already,
+}) => requests.send(
+  ('reminder', invoiceId, already),
+  (requestId) => repository.remindInvoice(invoiceId, requestId: requestId),
+);
+
+/// Shares [bytes] as [fileName], then records the reminder with [record]
 /// if it went: done with the level THIS letter carried, refused with
 /// the person's own "not sent" ([isReminderNotSent]) when the share sheet
 /// was closed, or refused / not
@@ -42,29 +55,24 @@ bool isReminderNotSent(CommandOutcome<int> outcome) =>
 /// ladder that never advances at all. That trade is the open question on
 /// #1532 and is pinned by a test so changing it is a decision.
 Future<CommandOutcome<int>> sendReminder({
-  required InvoiceCommands repository,
+  required Future<void> Function() record,
   required FileSharer share,
-  required String invoiceId,
   required int level,
   required Uint8List bytes,
   required String fileName,
   required String message,
 }) => runCommand(
-  () => _shareThenRecord(repository, share, invoiceId, level, (
-    bytes: bytes,
-    fileName: fileName,
-    message: message,
-  )),
+  () async {
+    await _shareLetter(share, (bytes: bytes, fileName: fileName, message: message));
+    await record();
+    return level;
+  },
   what: 'reminder not sent',
 );
 
-/// The order itself: the letter goes out, and the level is recorded only
-/// if it did.
-Future<int> _shareThenRecord(
-  InvoiceCommands repository,
+/// Shares the letter, or throws that it did not leave: nothing is recorded then.
+Future<void> _shareLetter(
   FileSharer share,
-  String invoiceId,
-  int level,
   ({Uint8List bytes, String fileName, String message}) letter,
 ) async {
   final outcome = await share(
@@ -74,6 +82,4 @@ Future<int> _shareThenRecord(
     text: letter.message,
   );
   if (outcome == FileShareOutcome.dismissed) throw const _ReminderNotSent();
-  await repository.remindInvoice(invoiceId);
-  return level;
 }

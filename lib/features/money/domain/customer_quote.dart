@@ -5,6 +5,8 @@
 // issuer's recorded decision and the one conversion into an invoice. Nothing
 // here computes an amount: a draft has no total, a sent revision carries the
 // totals the real issuer froze, and expiry is the server's derived answer.
+import 'dart:convert';
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
@@ -296,10 +298,15 @@ class QuoteDraftInput {
     this.notes = '',
     this.terms,
     this.header,
+    this.requestId,
   });
 
   final String subjectId;
   final List<StandaloneLine> lines;
+
+  /// The request a new quote is made by: sent again after a lost answer, it makes the quote one time. Null for a save of
+  /// a quote that is there.
+  final String? requestId;
 
   /// Null: the business's today, and the end its own default validity gives.
   final DateTime? issuedOn;
@@ -313,6 +320,36 @@ class QuoteDraftInput {
 
   /// The header the save names; null: nothing is sent and the server keeps the stored one.
   final QuoteHeader? header;
+
+  /// What a save sends of the quote itself: everything but the terms, which are written on the quote saved.
+  Map<String, Object?> toWire() => {
+    'p_subject': subjectId,
+    'p_issued_on': issuedOn == null ? null : isoDay(issuedOn!),
+    'p_valid_until': validUntil == null ? null : isoDay(validUntil!),
+    'p_buyer_reference': buyerReference,
+    'p_purchase_order': purchaseOrder,
+    'p_notes': notes,
+    'p_lines': [for (final l in lines) l.toDatedWire()],
+    // named only when the save states a header: the server keeps the stored one otherwise
+    if (header case final header?) 'p_header': header.toWire(),
+  };
+
+  /// What the quote says, as one comparable text.
+  String get content => jsonEncode({...toWire(), 'terms': terms?.profileId});
+
+  /// The same quote, made by the request [id].
+  QuoteDraftInput madeBy(String id) => QuoteDraftInput(
+    subjectId: subjectId,
+    lines: lines,
+    issuedOn: issuedOn,
+    validUntil: validUntil,
+    buyerReference: buyerReference,
+    purchaseOrder: purchaseOrder,
+    notes: notes,
+    terms: terms,
+    header: header,
+    requestId: id,
+  );
 }
 
 /// A saved or amended draft: its quote, revision and the version to edit next.

@@ -64,10 +64,10 @@ void main() {
   test('a person the desk adds is sent with the chosen share, else none',
       () async {
     final f = _wire('m-9');
-    await f.repository.createManagedMember('ws-1', PersonalInfo.empty);
+    await f.repository.createManagedMember('ws-1', PersonalInfo.empty, requestId: 'r-1');
     expect((f.sent['create_managed_member']! as Map)['p_share'], 0);
     await f.repository
-        .createManagedMember('ws-1', PersonalInfo.empty, share: 50);
+        .createManagedMember('ws-1', PersonalInfo.empty, share: 50, requestId: 'r-2');
     expect((f.sent['create_managed_member']! as Map)['p_share'], 50);
   });
 }

@@ -5,8 +5,10 @@
 // recorded only if the share left, a closed sheet that says so and keeps the
 // line, and a result page of what was shared; no rule of the experience breaks
 // at 320 and 390 px.
+import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:deskilo/core/backend/open_requests_provider.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/share/file_sharer.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
@@ -29,6 +31,10 @@ Finder _key(String k) => find.byKey(ValueKey(k));
 class _Repo extends DemoMoney {
   Exception? failRecord;
 
+  /// Whether the reminder is on the invoice although [failRecord] is all that came back.
+  bool recordsAnyway = false;
+  final ids = <String>[];
+
   @override
   DemoInvoiceCommands get invoiceCommands => _invoiceCommands;
   late final _invoiceCommands = _RepoInvoiceCommands(this);
@@ -39,10 +45,11 @@ class _RepoInvoiceCommands extends DemoInvoiceCommands {
   final _Repo _o;
 
   @override
-  Future<void> remindInvoice(String invoiceId) async {
+  Future<void> remindInvoice(String invoiceId, {required String requestId}) async {
+    _o.ids.add(requestId);
     final failure = _o.failRecord;
+    if (failure == null || _o.recordsAnyway) await super.remindInvoice(invoiceId, requestId: requestId);
     if (failure != null) throw failure;
-    return super.remindInvoice(invoiceId);
   }
 }
 
@@ -239,6 +246,34 @@ void main() {
     expect(repo.invoiceReminders[ids.last]?.length ?? 0, 1);
     expect(_key('reminder-queue-share-${ids.last}'), findsNothing);
   });
+
+  for (final reopens in [false, true]) {
+    testWidgets('a reminder whose answer was lost is recorded once${reopens ? ', also from the queue opened anew' : ''}', (
+      tester,
+    ) async {
+      repo
+        ..failRecord = TimeoutException('the answer is lost')
+        ..recordsAnyway = true;
+      // what the reminders of the queue are counted from was read before
+      await pump(tester);
+      final container = ProviderScope.containerOf(tester.element(find.byType(ReminderQueueScreen)));
+      await tapReal(tester, _key('reminder-queue-next'));
+      expect(repo.invoiceReminders[ids.last], hasLength(1));
+      repo.failRecord = null;
+      if (reopens) {
+        await recordQueuedReminder(
+          line: queue().lines.first,
+          repository: repo.invoiceCommands,
+          requests: container.read(openRequestsProvider),
+        );
+      } else {
+        await tapReal(tester, _key('reminder-queue-record-${ids.last}'));
+      }
+      expect(repo.ids, hasLength(2));
+      expect(repo.ids.toSet(), hasLength(1));
+      expect(repo.invoiceReminders[ids.last], hasLength(1), reason: 'the level is raised once');
+    });
+  }
 
   testWidgets('a letter that left but was not recorded cannot be shared '
       'again through Preview', (tester) async {

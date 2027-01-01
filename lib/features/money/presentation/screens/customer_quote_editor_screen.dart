@@ -138,6 +138,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     final outcome = await commands.saveDraft(
       workspaceId,
       input: input,
+      first: _form.firstSave,
       quoteId: _form.quoteId,
       expectedVersion: _form.version,
     );
@@ -166,6 +167,8 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
         return true;
       case CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)):
         _form.refused(_form.doc.refusalText(l10n, refusal.missing, () => quoteRefusalText(l10n, refusal)), quoteMissingFacts(refusal));
+      case CommandUnreached(nothingDone: false) when _form.quoteId == null:
+        _form.refused(l10n.requestUnanswered, const []); // no page yet to see where it stands: it is sent again from here
       case _:
         _form.refused(l10n.quoteUnreached, const []);
     }

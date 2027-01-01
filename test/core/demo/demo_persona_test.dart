@@ -226,10 +226,12 @@ void main() {
     int share(String id) => space.workspaces.otherMembers
         .singleWhere((m) => m.id == id)
         .subscriptionPct;
+    var made = 0;
     Future<String> create() => space.workspaces.createManagedMember(
       'ws-1',
       const PersonalInfo(firstName: 'Nino', lastName: 'Bosco'),
       share: 50,
+      requestId: 'made-${made++}',
     );
     expect(share(await create()), 50, reason: 'without a rule it holds at once');
 
@@ -260,6 +262,7 @@ void main() {
     final id = await session().fixture.workspaces.createManagedMember(
           'ws-1',
           const PersonalInfo(firstName: 'Nino', lastName: 'Bosco'),
+          requestId: 'made-1',
         );
 
     controller().viewAs(DemoPersona.member);

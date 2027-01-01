@@ -49,7 +49,7 @@ class DemoExpenses implements ExpenseRepository {
   final _contractRequests = <String, String>{};
 
   /// The recurring expenses people set up, by the request that made each.
-  final _scheduleRequests = DemoAnsweredRequests();
+  final _scheduleRequests = DemoAnsweredRequests<String>();
 
   @override
   Future<String> distributeExpense({

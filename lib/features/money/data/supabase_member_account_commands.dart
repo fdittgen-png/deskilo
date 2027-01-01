@@ -203,10 +203,11 @@ class SupabaseMemberAccountCommands implements MemberAccountCommands {
   Future<String> requestUsageRecordDelete(
     String recordId, {
     String reason = '',
+    required String requestId,
   }) async {
     final id = await _client.rpc<dynamic>(
       'request_usage_record_delete',
-      params: {'p_record_id': recordId, 'p_reason': reason},
+      params: {'p_record_id': recordId, 'p_reason': reason, 'p_request_id': requestId},
     );
     return id as String;
   }

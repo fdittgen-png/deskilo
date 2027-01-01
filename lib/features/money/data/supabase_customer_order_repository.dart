@@ -6,6 +6,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/app_failure_from.dart';
@@ -114,16 +115,9 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
           'p_workspace_id': workspaceId,
           'p_order_id': orderId,
           'p_expected_version': expectedVersion,
-          'p_subject': input.subjectId,
-          'p_ordered_on': input.orderedOn == null ? null : isoDay(input.orderedOn!),
-          'p_requested_on': input.requestedOn == null ? null : isoDay(input.requestedOn!),
-          'p_buyer_reference': input.buyerReference,
-          'p_notes': input.notes,
-          'p_lines': [for (final l in input.lines) l.toDatedWire()],
-          'p_header': input.header?.toWire(),
-          // a customer met once: sent only then, so every other save stays the call an older server answers
-          if (input.oneTimeParty case final party?) 'p_one_time_party': party.toWire(),
-          if (input.oneTimeParty != null) 'p_request_id': input.requestId,
+          ...input.toWire(),
+          // only a new order is made by a request; one that is there is found by its id and its version
+          if (orderId == null) 'p_request_id': ?input.requestId,
         },
       ),
       ),
@@ -131,15 +125,17 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
     // #4712 -- the terms the order names, on the draft just saved (1122)
     final terms = input.terms;
     if (terms != null) {
-      await _asRefusal(
-        () => _client.rpc<Object?>(
-          setDocumentPaymentTermsRpc,
-          params: {
-            'p_workspace_id': workspaceId,
-            'p_document': 'order',
-            'p_document_id': saved.orderId,
-            'p_profile_id': terms.profileId,
-          },
+      await afterFirstWrite(
+        () => _asRefusal(
+          () => _client.rpc<Object?>(
+            setDocumentPaymentTermsRpc,
+            params: {
+              'p_workspace_id': workspaceId,
+              'p_document': 'order',
+              'p_document_id': saved.orderId,
+              'p_profile_id': terms.profileId,
+            },
+          ),
         ),
       );
     }

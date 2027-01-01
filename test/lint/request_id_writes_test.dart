@@ -39,9 +39,6 @@ const _filedTables = [
 /// row): it cannot file twice.
 const _refusedByState = 'a second call is refused by its state';
 
-/// A second call files a second row; nothing refuses it yet.
-const _toDo = 'to do';
-
 const _withoutRequestId = <String, String>{
   'admin_create_reservation_for': _refusedByState, // the place is taken by the first reservation
   'confirm_expense_occurrence': _refusedByState, // an occurrence already handled is refused
@@ -50,19 +47,12 @@ const _withoutRequestId = <String, String>{
   'join_workspace': _refusedByState, // an existing member is refused
   'kiosk_act': _refusedByState, // a seat already checked in is refused
   'propose_price_negotiation': _refusedByState, // a proposal already awaiting validation is refused
-  'record_invoice_reminder': _toDo,
-  'record_privacy_incident': _toDo,
   'request_house_membership': _refusedByState, // a request already asking is refused
-  'request_invoice_issue': _toDo,
-  'request_invoice_void': _toDo,
   'request_invoice_writeoff': _refusedByState, // an invoice already cancelled or mapped is refused
   'request_payment_term_profile_change': _refusedByState, // the request before it expires, so one waits
   'request_payment_terms_change': _refusedByState, // the request before it expires, so one waits
   'request_reservation_deletion': _refusedByState, // the request before it expires, so one waits
-  'request_role_change': _toDo,
-  'request_subscription_change': _toDo,
   'request_usage_correction': _refusedByState, // a correction already requested is refused
-  'request_usage_record_delete': _toDo,
   'respond_to_event': _refusedByState, // an event already decided is refused
   'supplier_party_link_v1': _refusedByState, // a link that stands changes nothing
   'supplier_party_unlink_v1': _refusedByState, // a supplier without a link changes nothing
@@ -158,7 +148,7 @@ void main() {
 
   test('each listed function says why', () {
     for (final MapEntry(key: name, value: reason) in _withoutRequestId.entries) {
-      expect([_refusedByState, _toDo], contains(reason), reason: name);
+      expect(reason, _refusedByState, reason: name);
     }
   });
 

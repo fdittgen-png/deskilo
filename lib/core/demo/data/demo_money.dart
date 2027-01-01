@@ -423,7 +423,7 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
 
   /// What each payout was asked with, by its workspace and request id: the
   /// same id with other content is refused.
-  final refundRequests = DemoAnsweredRequests();
+  final refundRequests = DemoAnsweredRequests<String>();
 
   /// When true, matches land PENDING (a validation policy exists).
   bool matchPolicyConfigured = false;

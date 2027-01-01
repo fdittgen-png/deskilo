@@ -334,7 +334,7 @@ void main() {
     events.events.add(part);
     final balance = demoInvoiceBalance(books.money, books.of('a'));
     expect((balance.paid, balance.waiting, balance.toCollect), (4000, 2000, 4000));
-    await expectLater(books.money.invoiceCommands.remindInvoice('a'), throwsStateError);
+    await expectLater(books.money.invoiceCommands.remindInvoice('a', requestId: 'remind-1'), throwsStateError);
     await expectLater(
       events.requestInvoiceWriteoff('a'),
       throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dki17)),
@@ -344,7 +344,7 @@ void main() {
     events.events
       ..clear()
       ..add(part.copyWith(status: EventStatus.rejected));
-    await books.money.invoiceCommands.remindInvoice('a');
+    await books.money.invoiceCommands.remindInvoice('a', requestId: 'remind-2');
     expect(await events.requestInvoiceWriteoff('a'), isNotEmpty);
   });
 }

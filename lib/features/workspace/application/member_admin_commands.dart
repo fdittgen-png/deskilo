@@ -4,6 +4,7 @@
 // mean: pause or resume, kiosk on or off, the whole-level grant flipped, admin
 // asked for or taken away, the home site set (the default site stored as none).
 // The member admin actions call these; none reaches the repository itself.
+import '../../../core/backend/open_requests.dart';
 import '../../../core/failure/app_failure.dart' show CommandOutcome, CommandRefused;
 import '../../../core/ids/request_id.dart';
 import '../domain/badge_repository.dart';
@@ -25,9 +26,10 @@ class EndMembershipAttempt {
 }
 
 class MemberAdminCommands {
-  const MemberAdminCommands(this._members);
+  const MemberAdminCommands(this._members, this._requests);
 
   final WorkspaceRepository _members;
+  final OpenRequests _requests;
 
   Future<void> setOveragePolicy(Member member, OveragePolicy policy) =>
       _members.updateMemberOveragePolicy(member.id, policy);
@@ -60,13 +62,17 @@ class MemberAdminCommands {
   Future<void> activateCoOwner(Member member) =>
       _members.activateCoOwner(member.id);
 
-  /// An admin is asked to step down, anyone else to become one (0035).
-  Future<void> requestAdminToggle(String workspaceId, Member member) =>
-      _members.requestRoleChange(
-        workspaceId,
-        memberId: member.id,
-        makeAdmin: !member.isAdmin,
-      );
+  /// An admin is asked to step down, anyone else to become one (0035); once,
+  /// also when it is asked again because the answer did not come.
+  Future<void> requestAdminToggle(String workspaceId, Member member) => _requests.send(
+    ('role change', workspaceId, member.id, !member.isAdmin),
+    (requestId) => _members.requestRoleChange(
+      workspaceId,
+      memberId: member.id,
+      makeAdmin: !member.isAdmin,
+      requestId: requestId,
+    ),
+  );
 
   Future<void> setReservationLimit(Member member, int? limit) =>
       _members.setMemberReservationLimit(member.id, limit);

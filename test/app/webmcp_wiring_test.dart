@@ -24,6 +24,8 @@ import 'package:deskilo/core/webmcp/webmcp_tools.g.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
+import 'package:deskilo/features/money/domain/credit_note_goods.dart';
+import 'package:deskilo/features/money/domain/goods_with_customer.dart';
 import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
 import 'package:deskilo/features/money/domain/invoice_queries.dart';
@@ -110,15 +112,10 @@ class _Feedback implements PlaceFeedbackRepository {
 }
 
 class _Invoices implements InvoiceCommands {
-  final voided = <String>[];
-
   final issued = <InvoiceIssueCommand>[];
 
   /// What the server answers instead of issuing, while set.
   PostgrestException? answer;
-
-  @override
-  Future<void> voidInvoice(String invoiceId) async => voided.add(invoiceId);
 
   @override
   Future<String> issueInvoiceWithReceipt(InvoiceIssueCommand command) async {
@@ -132,6 +129,18 @@ class _Invoices implements InvoiceCommands {
 }
 
 class _Unused implements InvoiceQueries, InvoiceActionCommands {
+  /// The voids asked for: the invoice and the request.
+  final voided = <(String, String)>[];
+
+  @override
+  Future<void> voidInvoice(
+    String invoiceId, {
+    required String requestId,
+    String reason = '',
+    GoodsAnswers? goods,
+    CreditGoodsAnswers? creditGoods,
+  }) async => voided.add((invoiceId, requestId));
+
   /// The payouts asked for: the credit note, the request and the note.
   final refunds = <(String, String, String)>[];
 
@@ -828,7 +837,7 @@ void main() {
     expect((refused['error']! as Map)['code'], 'forbidden');
     expect(refused['status'], 'denied');
     expect(c.read(webMcpConfirmationsProvider), isNull);
-    expect(invoiceCommands.voided, isEmpty);
+    expect(invoiceActions.voided, isEmpty);
   });
 
   test('a confirmed void runs the invoice screen call once', () async {
@@ -842,7 +851,7 @@ void main() {
       (await call('deskilo_request_invoice_void', input))['status'],
       'requires_confirmation',
     );
-    expect(invoiceCommands.voided, isEmpty);
+    expect(invoiceActions.voided, isEmpty);
     final request = c.read(webMcpConfirmationsProvider)!;
     c
         .read(webMcpConfirmationsProvider.notifier)
@@ -850,7 +859,7 @@ void main() {
     final done = await call('deskilo_request_invoice_void', input);
     expect(done['ok'], isTrue, reason: '$done');
     await call('deskilo_request_invoice_void', input);
-    expect(invoiceCommands.voided, ['i2']);
+    expect(invoiceActions.voided, [('i2', 'req-void-2')]);
     expect(
       _keys(done['output']).difference(_outputs()['request_invoice_void']!),
       isEmpty,
