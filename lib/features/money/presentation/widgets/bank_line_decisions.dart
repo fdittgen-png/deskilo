@@ -37,6 +37,7 @@ import 'bank_line_entries.dart';
 import 'bank_line_return_dialog.dart';
 import 'bank_out_expected.dart' show recordExpectedBill;
 import 'bank_out_review.dart';
+import 'bank_own_money.dart' show opensAgainFromPrivate;
 import 'bank_payer_dialog.dart';
 import 'bank_recorded_dialog.dart';
 import 'bank_review_sending.dart';
@@ -337,8 +338,9 @@ Future<Future<void> Function()?> _askRecorded(BuildContext context, BankLineAsk 
   };
 }
 
-/// #5136 L9 -- a payout's arrival or a movement set aside is reopened with a reason.
+/// #5136 L9 -- a payout's arrival or a movement set aside is reopened with a reason; a private one may become own money.
 Future<Future<void> Function()?> _askReopen(BuildContext context, BankLineAsk ask) async {
+  if (!await opensAgainFromPrivate(context, ask.line, commands: ask.commands.ownMoney, page: ask.page) || !context.mounted) return null;
   final undo = await showBankUndoDialog(context, ask: const BankUndoAsk(reopen: true));
   if (undo == null) return null;
   final requestId = newRequestId();
@@ -370,9 +372,7 @@ Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask, 
     return recordExpectedBill(context, workspaceId, BankBillProposal.of(line), expected);
   }
   // A bill that waits: released, approved or completed on its own page, then the movements are read again.
-  if (answer.waiting case final bill?) {
-    return _openBill(context, ask, bill.purchaseId);
-  }
+  if (answer.waiting case final bill?) return _openBill(context, ask, bill.purchaseId);
   switch (answer.next) {
     case BankOutNext.recordBill:
       return _recordBill(context, ask);

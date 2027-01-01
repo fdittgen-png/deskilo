@@ -491,6 +491,8 @@
   "acctKindExpense": "Gasto",
   "acctKindMemberReceipt": "Justificante de un miembro",
   "acctKindOther": "Otro asiento",
+  "acctKindOwnMoneyIn": "Dinero propio aportado",
+  "acctKindOwnMoneyOut": "Dinero propio retirado",
   "acctKindReceipt": "Cobro",
   "acctKindReimbursement": "Devolución a un miembro",
   "acctKindSupplierBill": "Factura de proveedor",
@@ -1947,6 +1949,10 @@
   },
   "bankOutRefundsHeading": "Reembolsos de facturas rectificativas",
   "bankOutUndoPayment": "Deshacer un pago",
+  "bankOwnMoneyAccount": "En la contabilidad va a la cuenta {account}.",
+  "bankOwnMoneyBody": "El dinero que el titular o un socio aporta al negocio o retira de él no es un ingreso ni un gasto. No cuenta en ningún resultado ni en ninguna declaración de IVA.",
+  "bankOwnMoneyNoAccount": "En la contabilidad aún no hay ninguna cuenta elegida para él. Puede contabilizarlo ahora; un archivo para el contable que lo contenga espera hasta que alguien elija una.",
+  "bankOwnMoneyWasPrivate": "Este movimiento se apartó como privado: no está en la contabilidad. Contabilizado aquí, sí lo está. Ningún otro movimiento cambia.",
   "bankPageBack": "Volver a los extractos",
   "bankPageChoose": "Importe un archivo o elija un extracto: sus movimientos aparecen aquí para asignarlos.",
   "bankPageLoadHint": "Elija el archivo que genera su banco (OFX, QFX, camt, MT940, CODA, CFONB, QIF o CSV) o suéltelo en esta página. Verá lo que se ha leído antes de que se importe nada.",
@@ -2501,7 +2507,7 @@
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankInflowsDefinition": "Lo que entró en la cuenta: cada línea de los extractos importados contabilizada en el periodo, sin los duplicados.",
+  "biBankInflowsDefinition": "Lo que entró en la cuenta: cada línea de los extractos importados contabilizada en el periodo, sin los duplicados ni el dinero propio del titular.",
   "@biBankInflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -2513,7 +2519,7 @@
   "@biBankNoStatements": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankOutflowsDefinition": "Lo que salió de la cuenta: cada línea de los extractos importados contabilizada en el periodo, sin los duplicados.",
+  "biBankOutflowsDefinition": "Lo que salió de la cuenta: cada línea de los extractos importados contabilizada en el periodo, sin los duplicados ni el dinero propio del titular.",
   "@biBankOutflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -2521,6 +2527,7 @@
   "@biBankOutflowsTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankOwnMoneyApart": "{amount} de dinero propio del titular, no contados aquí.",
   "biBankOwnTransferApart": "{amount} movidos entre cuentas propias, no contados aquí.",
   "biBankOwnTransfers": "Una transferencia entre dos cuentas propias del espacio aparece en ambas.",
   "@biBankOwnTransfers": {
@@ -5061,6 +5068,8 @@
   "bookProblemUnmapped": "Asigne estas cuentas antes de iniciar un libro local: {roles}.",
   "bookQualifierCashDeposit": "efectivo llevado al banco",
   "bookQualifierOther": "otras formas de pago",
+  "bookQualifierOwnMoneyIn": "aportado",
+  "bookQualifierOwnMoneyOut": "retirado",
   "bookQualifierRefusedSale": "efectivo de una venta rechazada",
   "bookQualifierSupplierBill": "compra pagada con la caja",
   "bookReportAuxiliary": "Balance auxiliar",
@@ -5092,6 +5101,7 @@
   "bookRoleFixedAssets": "Inmovilizado (equipos)",
   "bookRoleMappedUnreadable": "Asignado a una cuenta que esta versión de la aplicación no puede leer.",
   "bookRoleOtherIncome": "Otros ingresos",
+  "bookRoleOwnMoney": "Dinero propio del titular",
   "bookRolePrepayments": "Gastos anticipados",
   "bookRolePurchasesGoods": "Compra de mercancías para reventa",
   "bookRoleRevenue": "Ingresos",
@@ -14658,6 +14668,7 @@
   "helpTopicEnvironments": "Entornos",
   "helpTopicInstances": "Instancias",
   "helpTopicLegalIdentity": "Identidad legal",
+  "helpTopicOwnMoney": "Dinero propio aportado o retirado",
   "helpTopicReadiness": "admisibilidad",
   "helpTopicReportEditor": "editor de informes",
   "helpTopicReportedPayments": "Devoluciones, reclamaciones y comisiones",
@@ -27815,6 +27826,8 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditNoteClosedPeriod": "Este abono tiene fecha de un periodo contable cerrado, por lo que se mantiene. Solo el propietario puede reabrir el periodo.",
+  "refusalSupplierCreditNoteUsed": "Una parte de este abono ya pagó otra factura, o el proveedor la devolvió. Deshaga eso primero. No se cambió nada.",
   "refusalSupplierCreditUsedUp": "No queda nada de este abono: una factura u otro movimiento lo ha utilizado entretanto. No se cambió nada.",
   "refusalSupplierReferenceTaken": "Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.",
   "refusalSupplierRefundClosedPeriod": "Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con el abono. No se cambió nada; solo el propietario puede reabrir el periodo.",
@@ -37532,7 +37545,10 @@
   "supplierCreditNoteCorrects": "Corrige la factura {reference}",
   "supplierCreditNoteDate": "Fecha del abono",
   "supplierCreditNoteDateBefore": "Es anterior a la fecha de la factura, {date}.",
+  "supplierCreditNoteFor": "¿Por qué es el abono?",
   "supplierCreditNoteForBill": "Para la factura {reference}",
+  "supplierCreditNoteForGoods": "Artículos que se devuelven",
+  "supplierCreditNoteForPrice": "El precio",
   "supplierCreditNoteHint": "El proveedor anula parte de una factura",
   "supplierCreditNoteLines": "Lo que se devuelve",
   "supplierCreditNoteListed": "Abonos de esta factura",
@@ -37545,14 +37561,25 @@
   "supplierCreditNoteOpenDraft": "Abrir el borrador del abono",
   "supplierCreditNoteOtherBill": "Elegir otra factura",
   "supplierCreditNotePaidBills": "Facturas pagadas",
+  "supplierCreditNotePriceAmount": "Importe sin IVA",
+  "supplierCreditNotePriceHint": "No se devuelve ningún artículo",
   "supplierCreditNoteQuantity": "Cantidad devuelta",
   "supplierCreditNoteRecord": "Registrar el abono",
   "supplierCreditNoteRefused": "El abono no se guardó. Sus datos siguen aquí; inténtelo de nuevo.",
   "supplierCreditNoteSaveApply": "Guardar y aplicar",
+  "supplierCreditNoteSoldLess": "Los artículos vendidos o usados desde entonces costaron {amount} menos.",
   "supplierCreditNoteStateApplied": "Aplicado",
   "supplierCreditNoteStateWaiting": "Aún no aplicado",
   "supplierCreditNoteStateWithdrawn": "Retirado",
+  "supplierCreditNoteStockAtOrder": "El valor del stock no cambia: los artículos se cuentan al precio del pedido.",
+  "supplierCreditNoteStockLess": "Los artículos en stock valen {amount} menos.",
+  "supplierCreditNoteStockSame": "El valor del stock no cambia.",
   "supplierCreditNoteSupplierOwes": "El proveedor le deberá {amount}",
+  "supplierCreditNoteTakeBack": "Anular el abono",
+  "supplierCreditNoteTakeBackNote": "La factura, el stock y la contabilidad vuelven a como estaban antes del abono.",
+  "supplierCreditNoteTakeBackReason": "¿Por qué se anula?",
+  "supplierCreditNoteTakeBackRefused": "El abono no se anuló. No se cambió nada.",
+  "supplierCreditNoteTakenBack": "Abono anulado",
   "supplierCreditNoteTitle": "Abono de un proveedor",
   "supplierCreditNoteUnreadable": "Introduzca un número, por ejemplo 5",
   "supplierCreditNoteWaits": "Se guarda como borrador. Otra persona que apruebe gastos debe aplicarlo.",

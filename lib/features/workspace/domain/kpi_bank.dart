@@ -15,7 +15,9 @@
 //     payment recorded without its invoice are counted and reported apart;
 //   * a line is unexplained while it is open or to review, for what is left
 //     of it (money out partly mapped to payments counts the rest);
-//   * a transfer between two own accounts is in both accounts' own amounts.
+//   * a transfer between two own accounts is in both accounts' own amounts;
+//   * the owner's own money, put in or taken out, is no movement of the
+//     business: it stands beside the figures and in none of them.
 //
 // Pure Dart: no Flutter, no l10n.
 library;
@@ -114,6 +116,8 @@ class BankAccountMovements {
     required this.lines,
     this.ownTransferInMinor = 0,
     this.ownTransferOutMinor = 0,
+    this.ownMoneyInMinor = 0,
+    this.ownMoneyOutMinor = 0,
   });
 
   final String account;
@@ -142,6 +146,10 @@ class BankAccountMovements {
   /// Of the lines set aside, those that only moved between own accounts.
   final int ownTransferInMinor;
   final int ownTransferOutMinor;
+
+  /// The owner's own money put in and taken out; [inMinor] and [outMinor] are without it.
+  final int ownMoneyInMinor;
+  final int ownMoneyOutMinor;
 
   /// What nobody has explained yet, in and out together.
   int get unexplainedMinor => unexplainedInMinor + unexplainedOutMinor;
@@ -256,6 +264,9 @@ BankAccountMovements? _accountFromJson(Object? raw) {
     // a server that does not add the accounts does not send these two
     exactMinor(r.raw('own_transfer_in_minor') ?? 0),
     exactMinor(r.raw('own_transfer_out_minor') ?? 0),
+    // nor does a server without own money these
+    exactMinor(r.raw('own_money_in_minor') ?? 0),
+    exactMinor(r.raw('own_money_out_minor') ?? 0),
   ];
   if (amounts.contains(null)) return null;
   final a = amounts.cast<int>();
@@ -274,6 +285,8 @@ BankAccountMovements? _accountFromJson(Object? raw) {
     setAsideOutMinor: a[6],
     ownTransferInMinor: a[7],
     ownTransferOutMinor: a[8],
+    ownMoneyInMinor: a[9],
+    ownMoneyOutMinor: a[10],
     lines: lines,
   );
 }
@@ -325,14 +338,16 @@ BankMovementsKpi bankMovementsFromJson(Map<String, Object?> json) {
 }
 
 /// One statement line as the figures read it: its booking day, its signed
-/// amount, what is left of it once its payments are deducted, and
-/// its status by the server's name (`bank_line_status`).
+/// amount, what is left of it once its payments are deducted, what of it is
+/// the owner's own money, and its status by the server's name
+/// (`bank_line_status`).
 typedef BankLineFigure = ({
   DateTime booking,
   int amount,
   int left,
   String status,
   bool ownTransfer,
+  int ownMoney,
 });
 
 /// Whether every day of [start, end] lies in one of [periods].
@@ -380,7 +395,9 @@ BankAccountMovements bankAccountOf({
   required DateTime end,
 }) {
   final covers = _covers(periods, start, end);
-  var (inC, outC, unIn, unOut, recIn, asideIn, asideOut, n) = (
+  var (inC, outC, unIn, unOut, recIn, asideIn, asideOut, ownIn, ownOut, n) = (
+    0,
+    0,
     0,
     0,
     0,
@@ -399,13 +416,15 @@ BankAccountMovements bankAccountOf({
     final open = l.status == 'open' || l.status == 'review';
     final aside = l.status == 'set_aside';
     if (l.amount > 0) {
-      inC += l.amount;
+      inC += l.amount - l.ownMoney;
+      ownIn += l.ownMoney;
       // what is free of a movement spread over several customers is recorded for nobody
       if (open || l.status == 'recorded' || l.status == 'pending') unIn += l.left;
-      if (l.status == 'recorded') recIn += l.amount - l.left;
+      if (l.status == 'recorded') recIn += l.amount - l.left - l.ownMoney;
       if (aside) asideIn += l.amount;
     } else {
-      outC -= l.amount;
+      outC -= l.amount + l.ownMoney;
+      ownOut += l.ownMoney;
       if (open) unOut += l.left;
       if (aside) asideOut -= l.amount;
     }
@@ -428,6 +447,8 @@ BankAccountMovements bankAccountOf({
     setAsideOutMinor: asideOut,
     ownTransferInMinor: own.inMinor,
     ownTransferOutMinor: own.outMinor,
+    ownMoneyInMinor: ownIn,
+    ownMoneyOutMinor: ownOut,
     lines: n,
   );
 }

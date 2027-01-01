@@ -49,7 +49,8 @@ begin
         'id', n.id, 'reference', n.original_reference, 'date', n.original_date, 'state', n.state,
         'gross_cents', (select coalesce(sum(l.gross_cents), 0)::bigint from public.purchase_lines l where l.purchase_id = n.id),
         'lines', coalesce((select jsonb_agg(jsonb_build_object('description', l.description, 'quantity', l.quantity,
-                                                               'unit', l.unit, 'gross_cents', l.gross_cents) order by l.line_no)
+                                                               'unit', l.unit, 'gross_cents', l.gross_cents, 'net_cents', l.net_cents,
+                                                               'price_only', l.price_only) order by l.line_no)
                              from public.purchase_lines l where l.purchase_id = n.id), '[]'::jsonb))
         order by n.original_date nulls last, n.created_datetime, n.id)
         from public.purchase_documents n
@@ -73,7 +74,7 @@ begin
         'nonrecoverable_tax_cents', l.nonrecoverable_tax_cents,
         'recognition_kind', l.recognition_kind,
         'cost_site_id', l.cost_site_id, 'resource_kind', l.resource_kind,
-        'resource_id', l.resource_id, 'place_name', public.purchase_place_name(l), 'is_service', l.is_service)
+        'resource_id', l.resource_id, 'place_name', public.purchase_place_name(l), 'is_service', l.is_service, 'price_only', l.price_only)
         order by l.line_no)
         from public.purchase_lines l where l.purchase_id = d.id), '[]'::jsonb),
     'sources', coalesce((select jsonb_agg(jsonb_build_object(
@@ -93,7 +94,9 @@ begin
           left join public.suppliers s on s.workspace_id = w.id and s.id = d.supplier_id
          cross join lateral public.vat_tax_point_policy_on(public.purchase_tax_country(d.supplier_snapshot, s.country_code, w.country_code), public.business_country_day(w.id)) p
          where w.id = d.workspace_id and p.standard = 'receipt'),
-    'credit_applied', d.kind = 'credit_note' and exists (
+    'credit_goods', case when v_wide and d.kind = 'credit_note' and public.stock_sees_cost(p_workspace_id) then public.purchase_credit_goods_json(d.id) end,
+    -- a note that was taken back is applied no more
+    'credit_applied', d.kind = 'credit_note' and d.state = 'approved' and exists (
         select 1 from public.purchase_settlement_allocations a where a.workspace_id = d.workspace_id and a.credit_document_id = d.id
         union all
         select 1 from public.purchase_supplier_credits c where c.workspace_id = d.workspace_id and c.credit_document_id = d.id),

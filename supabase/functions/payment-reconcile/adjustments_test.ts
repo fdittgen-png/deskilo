@@ -93,6 +93,40 @@ Deno.test("PayPal: a refunded capture is money that came: settled, its refund an
   }
 });
 
+Deno.test("while the access is missing a payment is named and left; with it set again the payment is settled with its refund and its dispute, whose messages nobody could read", async () => {
+  const cases: Array<[string, Row, Record<string, Row>, string[]]> = [
+    ["stripe", STRIPE, {
+      ...stripePaid({ amount_refunded: 2000, disputed: true }),
+      "/v1/refunds": { data: [stripeRefund("re_1", 2000)] },
+      "/v1/disputes": { data: [{ id: "dp_1", status: "needs_response", amount: 8000, currency: "eur" }] },
+    }, ["refund re_1 done 2000 EUR", "dispute dp_1 open 8000 EUR"]],
+    ["mollie", MOLLIE, {
+      ...molliePaid({ amountRefunded: eur("20.00"), amountChargedBack: eur("80.00") }),
+      "/v2/payments/ORD-1/refunds": { _embedded: { refunds: [{ id: "re_1", status: "refunded", amount: eur("20.00") }] } },
+      "/v2/payments/ORD-1/chargebacks": { _embedded: { chargebacks: [{ id: "chb_1", amount: eur("80.00") }] } },
+    }, ["refund re_1 done 2000 EUR", "dispute chb_1 open 8000 EUR"]],
+    ["paypal", PAYPAL, {
+      ...paypalOrder("PARTIALLY_REFUNDED", [{ id: "REF-1", status: "COMPLETED", amount: pay("20.00") }]),
+      "/v1/customer/disputes": { items: [{ dispute_id: "PP-D-1" }] },
+      "/v1/customer/disputes/PP-D-1": { dispute_id: "PP-D-1", status: "OPEN", dispute_amount: pay("80.00") },
+    }, ["refund REF-1 done 2000 EUR", "dispute PP-D-1 open 8000 EUR"]],
+  ];
+  for (const [provider, access, pages, kept] of cases) {
+    const without = await run(intent(provider), {}, pages);
+    assertEquals([without.status, without.asked, without.result.unreadable], ["created", [], [{ intent: "i-1", reason: "not_configured" }]], provider);
+    const again = await run(intent(provider), access, pages);
+    assertEquals([again.f.kept(), again.status, again.result.settled], [kept, "reversed", 1], provider);
+  }
+});
+
+Deno.test("a payment with one dispute still open: a refund whose message was missed is found with it", async () => {
+  const { f, asked } = await run(intent("stripe", { status: "reversed", capture_id: "pi_1" }), STRIPE, {
+    "/v1/refunds": { data: [stripeRefund("re_missed", 2000)] },
+    "/v1/disputes": { data: [{ id: "dp_1", status: "needs_response", amount: 8000, currency: "eur" }] },
+  });
+  assertEquals([f.kept(), asked], [["refund re_missed done 2000 EUR", "dispute dp_1 open 8000 EUR"], ["/v1/refunds", "/v1/disputes"]]);
+});
+
 Deno.test("lists that are refused for good: the sums are kept without a number, and the payment is settled", async () => {
   const { f, status } = await run(intent("stripe"), STRIPE, stripePaid({ amount_refunded: 5000, disputed: true }));
   assertEquals([f.kept(), status], [["dispute - open ?", "refund - done ?"], "reversed"]);

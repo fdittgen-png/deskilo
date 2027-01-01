@@ -3298,6 +3298,7 @@ Un proveedor devuelve parte de una factura, por ejemplo por mercancía que usted
 **Conviene saber**
 
 - **¿No puede aplicarlo usted?** Entonces solo está **Guardar borrador**, y el formulario dice quién puede aplicarlo. Esa persona abre el borrador en **Compras** y toca **Aplicar a su factura**. Registrarlo requiere **Registrar facturas de proveedor**, aplicarlo requiere **Aprobar gastos**.
+- **¿El proveedor solo ha bajado el precio?** En esa línea, elija **El precio** en **¿Por qué es el abono?** e introduzca el **Importe sin IVA**: no se devuelve ningún artículo, y la página del abono dice si los artículos en stock valen menos.
 - **Una factura retenida** se libera sola en cuanto lo que todavía cobra coincide con la mercancía aceptada.
 - **Una factura pagada** sigue pagada: el proveedor le debe lo que el abono devuelve. Cuando llegue el dinero, elija el abono en ese movimiento: véase [Asignar los movimientos bancarios](#asignar-los-movimientos-bancarios).
 - **La factura y sus abonos se nombran entre sí.** La factura los muestra en **Abonos de esta factura**, cada uno como **Aplicado**, **Aún no aplicado** o **Retirado**; el abono nombra la factura que corrige. Toque uno para abrirlo. Mientras un borrador ya devuelva toda la mercancía rechazada, el pedido muestra en su lugar **Abrir el borrador del abono**.
@@ -3687,7 +3688,7 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 9. Intereses u otro dinero recibido que no paga ninguna factura: toque el movimiento y luego **No es una factura**. En **Intereses u otro ingreso** toque el botón que indica el importe, por ejemplo **Contabilizar 4,20 € como Intereses u otro ingreso**. Un ingreso con IVA necesita una factura: **Abrir Facturas** le lleva allí.
 10. Un movimiento como otro anterior: debajo aparece *Como la última vez*, con el día y lo que fue entonces, y un botón que hace lo mismo, por ejemplo **Contabilizar 18,90 € como Comisiones bancarias**. Basta con tocarlo una vez, y sin ello no se contabiliza nada. Un gasto se contabiliza así sin IVA. Una categoría que ya no se usa solo se nombra: elija otra.
 11. Un movimiento que aún no puede explicar: tóquelo, luego **No es una factura** y **Apartar**. En **Qué es** ya figura **Por aclarar**. Escriba en la **Nota** lo que tiene que averiguar y toque **Apartar**. El movimiento sigue pendiente y aparece con su nota al principio de la lista. Cuando sepa qué es, tóquelo y decídalo como cualquier otro.
-12. Un impuesto, un traspaso entre cuentas propias o un movimiento privado: toque el movimiento, luego **No es una factura** y **Apartar**. En **Qué es** elija **Impuesto**, **Traspaso entre cuentas propias**, **Privado** u **Otro**, añada una **Nota** (necesaria para **Otro**) y toque **Apartar**. La nota que escribió un paso antes ya está ahí.
+12. Un impuesto, un traspaso entre cuentas propias o un movimiento privado: toque el movimiento, luego **No es una factura** y **Apartar**. En **Qué es** elija **Impuesto**, **Traspaso entre cuentas propias**, **Privado** u **Otro**, añada una **Nota** (necesaria para **Otro**) y toque **Apartar**. La nota que escribió un paso antes ya está ahí. El dinero propio que aportó al negocio o retiró de él no se aparta, se contabiliza: véase [Dinero propio aportado o retirado](#dinero-propio-aportado-o-retirado).
 13. Un cobro que un cliente ya declaró y usted aceptó: toque el movimiento. En **Pagos declarados por el cliente** aparece primero el pago del mismo importe, con el día en que dice haber pagado y cuántas facturas saldó; si es el único, ya está elegido. Toque **Confirmar**.
 14. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque el botón que indica el importe. Una rectificativa reembolsada en varias partes aparece una vez por cada parte: cada movimiento reembolsa una parte, y DesKilo muestra lo que queda por reembolsar.
 15. Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. **¿Una transferencia entre sus propias cuentas?** propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque **Emparejarlos**, o **Decidir de otro modo** para pasar a las demás opciones.
@@ -3769,6 +3770,31 @@ El banco de su terminal paga las ventas con tarjeta unos días después, a menud
 - **¿Registró antes un pago así como «Intereses u otro ingreso»?** Entonces la venta cuenta dos veces. Deshaga primero ese registro: toque el movimiento y después el símbolo de deshacer junto al registro. Luego elija aquí los días.
 - Cuando el banco no ha pagado un día al cabo de diez días, **¿Cuadra el periodo?** lo indica. En los ajustes del espacio se puede cambiar ese número de días y hasta cuándo atrás se ofrecen.
 - Hace falta el permiso **Emitir facturas y conciliar pagos**. Si dos personas asignan el mismo movimiento a la vez, solo se paga una vez.
+
+<!-- anchor: user.money.bank.own -->
+### Dinero propio aportado o retirado
+
+**Público:** Administrador/a · Propietario
+
+Usted pone dinero propio en el negocio o retira algo para usted. No es un ingreso ni un gasto. Contabilizado aquí, figura en sus libros, y la cuenta bancaria del archivo contable termina en el saldo que indica su banco.
+
+**Pasos**
+
+1. Abra [Extractos bancarios](https://fdittgen-png.github.io/deskilo/#/money/bank) y toque el movimiento.
+2. Toque **No es una factura**. Si el dinero entró, toque **Dinero propio aportado**. Si salió, toque **Dinero propio retirado**.
+3. Lea a qué cuenta va en la contabilidad. Si aún no hay ninguna elegida, la página lo dice. Toque **Completar las cuentas**, añada la cuenta propuesta o elija otra junto a **Dinero propio del titular**, y vuelva.
+4. Añada una **Nota** si quiere y toque el botón que indica el importe, por ejemplo **Contabilizar 5.000,00 € como Dinero propio aportado**.
+
+**Conviene saber**
+
+- El resultado y la declaración de IVA no cambian. Las cifras del negocio lo nombran junto a los ingresos y los gastos, y no lo cuentan en ninguno de los dos.
+- La cuenta propuesta depende de su país y de la **Forma jurídica** en [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity). Es una propuesta: pregunte a su gestor. Nada va a una cuenta que nadie eligió. Mientras no haya ninguna elegida, un archivo para el contable que contenga dinero propio no se crea y dice por qué.
+- Un movimiento que apartó antes como **Privado** sigue como está y no figura en los libros. Para que figure, tóquelo y contabilícelo como dinero propio. Ningún otro movimiento cambia.
+- Para deshacerlo, toque el movimiento, luego el símbolo de deshacer junto al apunte, y diga por qué. En un período cerrado de los libros no se contabiliza ni se deshace nada. El dinero que entra requiere **Emitir facturas y conciliar pagos**; el que sale, **Registrar pagos a miembros**.
+
+> **Atención** El dinero que pasa de una cuenta bancaria del negocio a otra no es dinero propio. Toque el movimiento que salió y empareje los dos: véase [Asignar los movimientos bancarios](#asignar-los-movimientos-bancarios).
+
+**Véase también:** [La contabilidad](#la-contabilidad) · [Asignar los movimientos bancarios](#asignar-los-movimientos-bancarios)
 
 <!-- anchor: user.money.use.catalogue -->
 ### Catálogo de abonos y bonos

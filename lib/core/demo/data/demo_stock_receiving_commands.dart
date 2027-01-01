@@ -175,21 +175,20 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
     final counted = each == null
         ? row.inventoryQuantity
         : row.inventoryQuantity.scaled(each.den, each.num, round: true).value;
-    final net = counted == null
-        ? null
-        : demoOrderPriceMinor(
-            counted,
-            line.unitPriceCents,
-            rate: said.sourceRate,
-            vatInPrice: line.priceGross ? line.vatRatePercent ?? 0 : 0,
-          );
+    if (counted == null) return;
+    final vatInPrice = line.priceGross ? line.vatRatePercent ?? 0.0 : 0.0;
+    final net = demoOrderPriceMinor(counted, line.unitPriceCents, rate: said.sourceRate, vatInPrice: vatInPrice);
     if (net == null) return;
     atOrderPrice.add((
       movementId: movementId,
       orderId: order.id,
       lineNo: row.lineNo,
       itemId: row.itemId,
+      // the ledger keeps a lot only where one was named
+      lotId: (part.lotCode ?? '').isEmpty ? null : row.lotId,
+      quantity: counted,
       netMinor: net,
+      orderMinor: demoOrderPriceMinor(counted, line.unitPriceCents, vatInPrice: vatInPrice)!,
       unit: line.unit.isEmpty ? row.enteredUnit : line.unit,
       unitPriceMinor: line.unitPriceCents,
       ratePercent: line.vatRatePercent,

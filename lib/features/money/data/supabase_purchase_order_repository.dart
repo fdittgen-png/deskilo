@@ -8,7 +8,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/server_error.dart' show serverErrorCode;
 import '../../../core/data/server_names.dart';
+import '../domain/purchase_match.dart';
 import '../domain/purchase_order.dart';
 import '../domain/purchase_order_receipt.dart';
 
@@ -303,10 +305,40 @@ class SupabasePurchaseOrderRepository implements PurchaseOrderRepository {
         .eq('workspace_id', workspaceId)
         .eq('purchase_order_id', orderId)
         .order('id', ascending: true));
+    final credits = await _priceCredits(workspaceId, [for (final b in bills) b['id'] as String]);
     return OrderBills(
       order: PurchaseOrder.fromJson(order),
       receipts: await _receipts(workspaceId, orderId),
-      bills: [for (final b in bills) MatchBill.fromJson(b)],
+      bills: [for (final b in bills) MatchBill.fromJson(b, priceCredits: credits[b['id']] ?? const [])],
     );
+  }
+
+  /// What the applied credit notes took off the prices of [bills], by bill. A note names its bill and never the order. A
+  /// server from before 1571 has no credit of a price.
+  Future<Map<String, List<MatchBillLine>>> _priceCredits(String workspaceId, List<String> bills) async {
+    final rows = await fetchAllIn(
+      table: ServerTable.purchaseDocuments,
+      ids: bills,
+      build: (chunk) => _client
+          .from(ServerTable.purchaseDocuments)
+          .select(
+            'id, original_document_id, '
+            'purchase_lines!inner(line_no, description, service_id, quantity, unit, gross_cents, net_cents, tax_cents, recognition_kind)',
+          )
+          .eq('workspace_id', workspaceId)
+          .eq('kind', 'credit_note')
+          .eq('state', 'approved')
+          .eq('purchase_lines.price_only', true)
+          .inFilter('original_document_id', chunk)
+          .order('id', ascending: true),
+    ).onError<Object>(
+      (e, st) => serverErrorCode(e) == PgCode.undefinedColumn ? const [] : Error.throwWithStackTrace(e, st),
+    );
+    final out = <String, List<MatchBillLine>>{};
+    for (final row in rows) {
+      final r = JsonReader.of(row, context: 'credit note of an order');
+      out.putIfAbsent(r.string('original_document_id'), () => []).addAll(r.objects('purchase_lines', MatchBillLine.fromJson));
+    }
+    return out;
   }
 }

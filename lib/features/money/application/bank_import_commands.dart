@@ -21,6 +21,7 @@ import '../domain/bank/bank_records.dart';
 import '../domain/bank/bank_statement.dart';
 import '../domain/bank/bank_statement_fit.dart';
 import '../domain/bank/csv_statement.dart';
+import 'bank_own_money_commands.dart';
 import 'bank_request_ids.dart';
 import 'bank_till_deposit_commands.dart';
 
@@ -213,9 +214,7 @@ class BankImportCommands {
     // #5136 L3 -- a customer's payment with no invoice is taken back the same way; BK1 (#5213) a line attached
     // to a declared payment is detached.
     final undoable = line.status == BankLineStatus.matched || line.isCustomerPayment || line.declaredPayment != null;
-    if (!undoable || !line.isMoneyIn || why.isEmpty) {
-      return null;
-    }
+    if (!undoable || !line.isMoneyIn || why.isEmpty) return null;
     return _repository.unmatchIn(
       line.id,
       reason: _cut(why, BankColumnWidths.unreconcileReason),
@@ -381,6 +380,7 @@ class BankImportCommands {
       _repository.unmatchSupplierCredit(line.id, reason: reason, requestId: requestId);
 
   BankTillDepositCommands get tillDeposits => BankTillDepositCommands(_repository);
+  BankOwnMoneyCommands get ownMoney => BankOwnMoneyCommands(_repository);
 
   /// #5285 -- [line], open or set aside alone as a transfer between own
   /// accounts, and [other], one of the lines proposed for it, are the two

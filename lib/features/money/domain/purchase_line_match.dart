@@ -8,6 +8,9 @@
 // The variance, its tolerance and the hold stay #4968's (varianceHeld, purchase_variance_hold): this is the
 // drill-down beneath them, never a second rule.
 //
+// A credit note for the price of goods that stay changes what its bill charges and not how much: the billed quantity stands,
+// and its amount comes off the price.
+//
 // A bill line is allocated to the order line of the same catalogue item, else to the free-text line of the same
 // description; its unit is converted to the order line's exactly, by one defined step, or it is not compared. A
 // line the order does not have (a service, freight, another charge), an advance, a bill to no order and a bill in
@@ -109,10 +112,11 @@ class MatchBill {
     this.stateWire = '',
     this.grossCents = 0,
     this.currency = '',
+    this.priceCredits = const [],
   });
 
-  /// A `purchase_documents` row with its `purchase_lines`.
-  factory MatchBill.fromJson(Object? raw) {
+  /// A `purchase_documents` row with its `purchase_lines`, and what the credit notes applied to it took off its prices.
+  factory MatchBill.fromJson(Object? raw, {List<MatchBillLine> priceCredits = const []}) {
     final r = JsonReader.of(raw, context: 'order bill');
     final state = r.stringOr('state');
     return MatchBill(
@@ -126,6 +130,7 @@ class MatchBill {
       grossCents: r.objects('purchase_lines', (l) => l.integer('gross_cents')).fold(0, (sum, c) => sum + c),
       currency: r.stringOr('currency'),
       lines: r.objects('purchase_lines', MatchBillLine.fromJson),
+      priceCredits: priceCredits,
     );
   }
 
@@ -148,6 +153,9 @@ class MatchBill {
   final String stateWire;
   final int grossCents;
   final String currency;
+
+  /// What the credit notes applied to this bill took off its prices: amounts, without a quantity.
+  final List<MatchBillLine> priceCredits;
 }
 
 /// An order, its deliveries and every bill charging it: what the comparison of one of them reads.
@@ -324,7 +332,10 @@ List<_LinePart>? _leftToCharge(OrderBills of, {UnitStep? unitStep}) {
     acceptedCents: acceptedGross ?? of.order.acceptedCents,
     billedBeforeCents: of.bills
         .where((b) => b.approved && !b.credit)
-        .fold(0, (s, b) => b.lines.fold(s, (t, l) => t + (withVat ? l.grossCents : l.netCents))),
+        .fold(0, (s, b) {
+          int charged(List<MatchBillLine> lines) => lines.fold(0, (t, l) => t + (withVat ? l.grossCents : l.netCents));
+          return s + charged(b.lines) - charged(b.priceCredits);
+        }),
   );
   var over = amounts.fold(0, (s, n) => s + n) - left;
   final out = <_LinePart>[];
@@ -377,7 +388,7 @@ PurchaseLineDraft _billLine(PurchaseOrderLine l, double quantity, LineAmounts am
 
 /// Compares the bill [billId] (its lines [proposed], in [billCurrency]) with its order of [bills]: the order's
 /// other approved bills count as billed before (a credit note takes its quantity off), its other pending bills as
-/// pending elsewhere. [returned] is what went back to the supplier of each order line (by its number).
+/// pending elsewhere, and what was credited of its prices comes off the lines it charges. [returned] is what went back to the supplier of each order line (by its number).
 BillComparison compareBill({
   required OrderBills? of,
   required String billCurrency,
@@ -401,6 +412,12 @@ BillComparison compareBill({
     }
     final was = charged[a.line!.lineNo];
     charged[a.line!.lineNo] = (q: (was?.q ?? ExactQuantity.zero) + a.quantity, net: (was?.net ?? 0) + l.netCents, gross: (was?.gross ?? 0) + l.grossCents, parts: (was?.parts ?? 0) + 1);
+  }
+  for (final credited in of.bills.where((b) => b.id == billId).expand((b) => b.priceCredits)) {
+    final no = _allocate(credited, lines, unitStep: unitStep).line?.lineNo;
+    final was = charged[no];
+    if (was == null) continue;
+    charged[no!] = (q: was.q, net: was.net - credited.netCents, gross: was.gross - credited.grossCents, parts: was.parts + 1);
   }
   return BillComparison(
     lines: [

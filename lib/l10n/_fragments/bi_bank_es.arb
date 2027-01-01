@@ -27,11 +27,11 @@
   "@biBankUnallocatedTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankInflowsDefinition": "Lo que entró en la cuenta: cada línea de los extractos importados contabilizada en el periodo, sin los duplicados.",
+  "biBankInflowsDefinition": "Lo que entró en la cuenta: cada línea de los extractos importados contabilizada en el periodo, sin los duplicados ni el dinero propio del titular.",
   "@biBankInflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankOutflowsDefinition": "Lo que salió de la cuenta: cada línea de los extractos importados contabilizada en el periodo, sin los duplicados.",
+  "biBankOutflowsDefinition": "Lo que salió de la cuenta: cada línea de los extractos importados contabilizada en el periodo, sin los duplicados ni el dinero propio del titular.",
   "@biBankOutflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -128,5 +128,6 @@
   "biBankAccountsAdded": "{count, plural, one{{count} cuenta} other{{count} cuentas}}, traspasos propios excluidos",
   "biBankAccountsAddedIn": "{amount}: {count, plural, one{{count} cuenta} other{{count} cuentas}}, traspasos propios excluidos",
   "biBankOwnTransferApart": "{amount} movidos entre cuentas propias, no contados aquí.",
+  "biBankOwnMoneyApart": "{amount} de dinero propio del titular, no contados aquí.",
   "biBankPartialSum": "Parcial: algunos días no tienen extracto"
 }

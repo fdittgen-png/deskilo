@@ -959,6 +959,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindOther => 'Other entry';
 
   @override
+  String get acctKindOwnMoneyIn => 'Own money put in';
+
+  @override
+  String get acctKindOwnMoneyOut => 'Own money taken out';
+
+  @override
   String get acctKindReceipt => 'Payment received';
 
   @override
@@ -4923,6 +4929,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankOutUndoPayment => 'Undo a payment';
 
   @override
+  String bankOwnMoneyAccount(String account) {
+    return 'In the books it goes to the account $account.';
+  }
+
+  @override
+  String get bankOwnMoneyBody =>
+      'Money the owner or a partner puts into the business or takes out of it is no income and no cost. It counts in no result and in no VAT return.';
+
+  @override
+  String get bankOwnMoneyNoAccount =>
+      'No account is chosen for it in the books yet. You can book it now; a file for the accountant that holds it waits until somebody chooses one.';
+
+  @override
+  String get bankOwnMoneyWasPrivate =>
+      'This movement was set aside as private: the books do not hold it. Booked here, they do. No other movement changes.';
+
+  @override
   String get bankPageBack => 'Back to the statements';
 
   @override
@@ -5921,7 +5944,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biBankInflowsDefinition =>
-      'What entered the account: every line of the imported statements booked in the period, duplicates left out.';
+      'What entered the account: every line of the imported statements booked in the period, duplicates and the owner\'s own money left out.';
 
   @override
   String get biBankInflowsTitle => 'Into the bank';
@@ -5931,10 +5954,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biBankOutflowsDefinition =>
-      'What left the account: every line of the imported statements booked in the period, duplicates left out.';
+      'What left the account: every line of the imported statements booked in the period, duplicates and the owner\'s own money left out.';
 
   @override
   String get biBankOutflowsTitle => 'Out of the bank';
+
+  @override
+  String biBankOwnMoneyApart(String amount) {
+    return '$amount of the owner\'s own money, not counted here.';
+  }
 
   @override
   String biBankOwnTransferApart(String amount) {
@@ -10437,6 +10465,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookQualifierOther => 'other ways of paying';
 
   @override
+  String get bookQualifierOwnMoneyIn => 'put in';
+
+  @override
+  String get bookQualifierOwnMoneyOut => 'taken out';
+
+  @override
   String get bookQualifierRefusedSale => 'cash of a refused sale';
 
   @override
@@ -10532,6 +10566,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookRoleOtherIncome => 'Other income';
+
+  @override
+  String get bookRoleOwnMoney => 'Own money of the owner';
 
   @override
   String get bookRolePrepayments => 'Prepaid expenses';
@@ -29109,6 +29146,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpTopicLegalIdentity => 'Legal identity';
+
+  @override
+  String get helpTopicOwnMoney => 'Own money put in or taken out';
 
   @override
   String get helpTopicReadiness => 'readiness gate';
@@ -57844,6 +57884,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.';
 
   @override
+  String get refusalSupplierCreditNoteClosedPeriod =>
+      'This credit note is dated in a closed period of the books, so it stays. Only the owner can reopen the period.';
+
+  @override
+  String get refusalSupplierCreditNoteUsed =>
+      'A part of this credit note already paid another bill, or the supplier paid it back. Undo that first. Nothing was changed.';
+
+  @override
   String get refusalSupplierCreditUsedUp =>
       'Nothing is left of this credit note: a bill or another movement used it meanwhile. Nothing was changed.';
 
@@ -76443,9 +76491,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteFor => 'What is the credit for?';
+
+  @override
   String supplierCreditNoteForBill(String reference) {
     return 'For bill $reference';
   }
+
+  @override
+  String get supplierCreditNoteForGoods => 'Goods that go back';
+
+  @override
+  String get supplierCreditNoteForPrice => 'The price';
 
   @override
   String get supplierCreditNoteHint => 'The supplier takes back part of a bill';
@@ -76487,6 +76544,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierCreditNotePaidBills => 'Paid bills';
 
   @override
+  String get supplierCreditNotePriceAmount => 'Amount before VAT';
+
+  @override
+  String get supplierCreditNotePriceHint => 'No goods go back';
+
+  @override
   String get supplierCreditNoteQuantity => 'Quantity taken back';
 
   @override
@@ -76500,6 +76563,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierCreditNoteSaveApply => 'Save and apply';
 
   @override
+  String supplierCreditNoteSoldLess(String amount) {
+    return 'The goods sold or used since cost $amount less.';
+  }
+
+  @override
   String get supplierCreditNoteStateApplied => 'Applied';
 
   @override
@@ -76509,9 +76577,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierCreditNoteStateWithdrawn => 'Withdrawn';
 
   @override
+  String get supplierCreditNoteStockAtOrder =>
+      'The value of the stock stays: the goods are counted at the price of the order.';
+
+  @override
+  String supplierCreditNoteStockLess(String amount) {
+    return 'The goods in stock are worth $amount less.';
+  }
+
+  @override
+  String get supplierCreditNoteStockSame =>
+      'The value of the stock does not change.';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'The supplier then owes you $amount';
   }
+
+  @override
+  String get supplierCreditNoteTakeBack => 'Take the credit note back';
+
+  @override
+  String get supplierCreditNoteTakeBackNote =>
+      'The bill, the stock and the books go back to what they were before the credit note.';
+
+  @override
+  String get supplierCreditNoteTakeBackReason => 'Why is it taken back?';
+
+  @override
+  String get supplierCreditNoteTakeBackRefused =>
+      'The credit note was not taken back. Nothing was changed.';
+
+  @override
+  String get supplierCreditNoteTakenBack => 'Credit note taken back';
 
   @override
   String get supplierCreditNoteTitle => 'Credit note of a supplier';

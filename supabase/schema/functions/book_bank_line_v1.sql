@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.book_bank_line_v1(p_line_id uuid, p_category_id uuid, p_vat_rate_id uuid, p_note text, p_request_id uuid, p_fee_cents bigint DEFAULT NULL::bigint)
+CREATE OR REPLACE FUNCTION public.book_bank_line_v1(p_line_id uuid, p_category_id uuid, p_vat_rate_id uuid, p_note text, p_request_id uuid, p_fee_cents bigint DEFAULT NULL::bigint, p_own_money boolean DEFAULT false)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -14,6 +14,7 @@ declare
   v_done public.purchase_requests;
   v_digest text;
   v_note text := btrim(coalesce(p_note, ''));
+  v_own boolean := coalesce(p_own_money, false);
   v_cost boolean;
   v_amount bigint;
   v_costs bigint;
@@ -31,8 +32,9 @@ begin
   if p_request_id is null then
     raise exception 'a request id is required' using errcode = 'DKB02';
   end if;
-  v_digest := md5(jsonb_build_object('line_id', p_line_id, 'category_id', p_category_id, 'vat_rate_id', p_vat_rate_id,
-                                     'note', v_note, 'fee_cents', p_fee_cents)::text);
+  v_digest := md5((jsonb_build_object('line_id', p_line_id, 'category_id', p_category_id, 'vat_rate_id', p_vat_rate_id,
+                                      'note', v_note, 'fee_cents', p_fee_cents)
+                    || case when v_own then '{"own_money": true}'::jsonb else '{}'::jsonb end)::text);
   select * into v_line from public.bank_statement_lines where id = p_line_id for update;
   v_done := public.request_stored(v_ws, p_request_id);
   if v_done.id is not null then
@@ -43,6 +45,16 @@ begin
   end if;
   if char_length(v_note) > 300 then
     raise exception 'a note has at most 300 characters' using errcode = 'DKB02';
+  end if;
+  if v_own and (p_category_id is not null or p_vat_rate_id is not null or p_fee_cents is not null) then
+    raise exception 'own money is no cost and no income: it has no category, no VAT and no fee' using errcode = 'DKB02';
+  end if;
+  -- A movement set aside as "Private" takes this end in one step; the record of the old one stays.
+  if v_own and v_line.state = 'set_aside' and v_line.paired_line_id is null and exists (
+       select 1 from public.bank_line_closures c where c.id = v_line.closure_id and c.ending = 'set_aside' and c.kind = 'private') then
+    insert into public.bank_line_reopenings (workspace_id, line_id, closure_id, reason, request_id, actor_member_id)
+    values (v_ws, v_line.id, v_line.closure_id, coalesce(nullif(v_note, ''), 'booked as own money'), p_request_id, v_me);
+    update public.bank_statement_lines set state = 'open', closure_id = null where id = v_line.id returning * into v_line;
   end if;
   if v_line.state in ('review', 'duplicate') then
     raise exception 'this movement is to review, or a duplicate: nothing is booked from it' using errcode = 'DKB02';
@@ -71,9 +83,9 @@ begin
     v_cost := true;
     v_amount := p_fee_cents;
   else
-    v_cost := v_line.amount_cents < 0;
+    v_cost := v_line.amount_cents < 0 and not v_own;
     v_amount := public.bank_line_left_cents(v_line);
-    if v_amount <= 0 or (v_cost and v_line.invoice_id is not null) then
+    if v_amount <= 0 or (v_line.amount_cents < 0 and v_line.invoice_id is not null) then
       raise exception 'nothing is left of this movement' using errcode = 'DKB01';
     end if;
   end if;
@@ -109,7 +121,7 @@ begin
 
   insert into public.bank_line_entries (workspace_id, line_id, direction, amount_cents, category_id, category, vat_rate_id,
     vat_percent, net_cents, tax_cents, deductible_cents, entry_day, note, request_id, actor_member_id)
-  values (v_ws, v_line.id, case when v_cost then 'cost' else 'income' end, v_amount, v_category_id, v_category, p_vat_rate_id, (v_vat ->> 'percent')::numeric, v_net, v_amount - v_net,
+  values (v_ws, v_line.id, case when v_own then 'own' when v_cost then 'cost' else 'income' end, v_amount, v_category_id, v_category, p_vat_rate_id, (v_vat ->> 'percent')::numeric, v_net, v_amount - v_net,
     v_deductible, v_line.value_date, v_note, p_request_id, v_me)
   returning id into v_entry;
   return public.request_finish(v_ws, p_request_id, 'book_bank_line_v1', v_digest, jsonb_build_object(

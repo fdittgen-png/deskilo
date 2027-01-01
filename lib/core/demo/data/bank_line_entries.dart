@@ -34,6 +34,10 @@ mixin DemoBankLineEntries implements BankStatementRepository {
   /// The rates an entry may be booked with, wired by the space: none while the business does not deduct input tax.
   Future<List<DemoEntryRate>> Function() entryRates = () async => const [];
 
+  /// The account of the books own money goes to on a day, wired by the space: none is needed while it keeps no books.
+  Future<BankOwnAccount> Function({required bool isMoneyIn, required DateTime day}) ownMoneyAccount =
+      ({required isMoneyIn, required day}) async => const BankOwnAccount(asked: false);
+
   /// Refuses a cost of so many cents that a second person must approve, wired by the space.
   Future<void> Function(int cents) requireCostAlone = (_) async {};
 
@@ -58,11 +62,15 @@ mixin DemoBankLineEntries implements BankStatementRepository {
     return done?.status;
   }
 
-  /// Refuses a movement that has another end, or waits for a decision.
-  void _requireBookable(StoredBankLine line) {
+  /// Refuses a movement that has another end, or waits for a decision; one set aside as private alone may become
+  /// [ownMoney].
+  void _requireBookable(StoredBankLine line, {bool ownMoney = false}) {
     switch (line.status) {
       case BankLineStatus.review || BankLineStatus.duplicate:
         demoBankRefuse(DkCode.dkb02, 'this movement is to review, or a duplicate: nothing is booked from it');
+      case BankLineStatus.setAside
+          when ownMoney && line.setAside?.kind == BankSetAsideKind.private && line.pairedLine == null:
+        break;
       case BankLineStatus.payout || BankLineStatus.setAside:
         demoBankRefuse(DkCode.dkb01, 'this movement was decided meanwhile: reopen it first');
       case BankLineStatus.pending:
@@ -72,6 +80,23 @@ mixin DemoBankLineEntries implements BankStatementRepository {
     }
     if (line.supplierMoney.refunds.isNotEmpty) {
       demoBankRefuse(DkCode.dkb01, 'this movement carries the refund of a supplier: undo that first');
+    }
+  }
+
+  /// [line] no longer set aside, as own money is booked from it.
+  StoredBankLine _asOpen(StoredBankLine line) => line.status == BankLineStatus.setAside
+      ? line.copyWith(status: BankLineStatus.open, end: (payout: null, setAside: null))
+      : line;
+
+  /// Refuses a note longer than the server keeps.
+  void _requireShort(String note) {
+    if (note.length > 300) demoBankRefuse(DkCode.dkb02, 'a note has at most 300 characters');
+  }
+
+  /// Refuses a movement of a period of the books that is closed.
+  void _requireOpenBooks(StoredBankLine line) {
+    if (demoBooksClosedOn(line.valueDate, booksClosedThrough)) {
+      demoBankRefuse(DkCode.dkb08, 'this movement is dated inside a closed period of the books');
     }
   }
 
@@ -102,12 +127,10 @@ mixin DemoBankLineEntries implements BankStatementRepository {
     final said = note.trim();
     final content = 'book $lineId $categoryId $vatRateId $feeCents $said';
     if (_done(requestId, content) case final status?) return status;
-    if (said.length > 300) demoBankRefuse(DkCode.dkb02, 'a note has at most 300 characters');
+    _requireShort(said);
     _requireBookable(line);
     final amount = _amountToBook(line, feeCents);
-    if (demoBooksClosedOn(line.valueDate, booksClosedThrough)) {
-      demoBankRefuse(DkCode.dkb08, 'this movement is dated inside a closed period of the books');
-    }
+    _requireOpenBooks(line);
     final isCost = feeCents != null || !line.isMoneyIn;
     ExpenseCategory? category;
     DemoEntryRate? rate;
@@ -117,7 +140,7 @@ mixin DemoBankLineEntries implements BankStatementRepository {
       rate = vatRateId == null ? null : (await entryRates()).where((r) => r.id == vatRateId).firstOrNull;
       if (vatRateId != null && rate == null) demoBankRefuse(DkCode.dkv02, 'this rate is not in use');
       final costs = line.booked.entries
-          .where((e) => e.kind != BankEntryKind.income)
+          .where((e) => e.kind == BankEntryKind.cost || e.kind == BankEntryKind.fee)
           .fold<int>(0, (sum, e) => sum + e.amountCents);
       await requireCostAlone(costs + amount);
     } else {
@@ -141,6 +164,37 @@ mixin DemoBankLineEntries implements BankStatementRepository {
     _post(line, entry, split?.deductibleCents ?? 0);
     changeLine(lineId, (l) => l.copyWith(booked: l.booked.plus(entry)));
     return _answer(requestId, content, lineId);
+  }
+
+  @override
+  Future<BankLineStatus?> bookOwnMoney(String lineId, {required String note, required String requestId}) async {
+    final asked = _mine(lineId);
+    final said = note.trim();
+    final content = 'own $lineId $said';
+    if (_done(requestId, content) case final status?) return status;
+    _requireShort(said);
+    _requireBookable(asked, ownMoney: true);
+    final line = _asOpen(asked);
+    final amount = _amountToBook(line, null);
+    _requireOpenBooks(line);
+    final entry = BankLineEntry(
+      id: newId('entry'),
+      kind: BankEntryKind.own,
+      amountCents: amount,
+      day: line.valueDate,
+      note: said,
+      by: customerName(actingMemberId()),
+    );
+    _post(line, entry, 0);
+    changeLine(lineId, (l) => _asOpen(l).copyWith(booked: l.booked.plus(entry)));
+    return _answer(requestId, content, lineId);
+  }
+
+  @override
+  Future<BankOwnAccount> fetchOwnMoneyAccount(String lineId) async {
+    final line = allLines.where((l) => l.id == lineId).firstOrNull;
+    if (line == null) demoBankRefuse(DkCode.dkn01, 'you may not do this for the bank statements');
+    return ownMoneyAccount(isMoneyIn: line.isMoneyIn, day: line.valueDate);
   }
 
   /// Books what [lineId] is under [category], as a Demo space holds it from its start.
@@ -167,6 +221,7 @@ mixin DemoBankLineEntries implements BankStatementRepository {
         id: undoneBy ?? entry.id,
         undoesId: undoneBy == null ? null : entry.id,
         isIncome: entry.kind == BankEntryKind.income,
+        ownMoneyIn: entry.kind == BankEntryKind.own ? line.isMoneyIn : null,
         isBankCharge: entry.categoryCode == BuiltInExpenseCategory.bankCharges,
         day: entry.day,
         amountCents: entry.amountCents,
@@ -249,7 +304,7 @@ mixin DemoBankLineEntries implements BankStatementRepository {
     return last;
   }
 
-  /// What [line] ended as without a bill or an invoice: its cost or income, or the kind it was set aside as.
+  /// What [line] ended as without a bill or an invoice: its cost, income or own money, or the kind it was set aside as.
   ({BankLineEntry? entry, BankSetAsideKind? aside})? _endOf(StoredBankLine line) {
     final entry = line.booked.entries.where((e) => e.kind != BankEntryKind.fee).lastOrNull;
     if (entry != null) return (entry: entry, aside: null);

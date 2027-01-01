@@ -8,7 +8,9 @@
 // A payout event names no checkout session, so the workspace is the one whose
 // OWN webhook secret signed it (the same per-workspace secrets as a payment's
 // event, tried in turn; an event only the installation's secret signs belongs
-// to no workspace and is acknowledged unread). The payout's balance
+// to no workspace and is acknowledged unread). While a signing secret or the key
+// is missing the payout cannot be read, and Stripe sends it again; a secret and a
+// key count together, both stored by the workspace. Its balance
 // transactions are read with that workspace's key; their ids are the
 // `provider_transaction_id` recorded with each payment's fee.
 //
@@ -18,6 +20,7 @@
 // against a live account.
 import { chosenDateStop } from "../_shared/chosen_date.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
+import { installationAccess, ownAccess, secretMissing } from "./access.ts";
 import { tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 
@@ -53,9 +56,10 @@ function dayOf(epochSeconds: unknown): string | null {
     : null;
 }
 
-/** The ids of every balance transaction the payout carried. A refused key
- * (4xx but 429) is permanent: null, the payout stays unrecorded. Throws on a
- * transient failure so Stripe redelivers. */
+/** The ids of every balance transaction the payout carried. A key that may not
+ * read them (4xx but 401 and 429) is permanent: null, the payout stays
+ * unrecorded. Throws on a transient failure, and on a key Stripe does not know
+ * (401), which is to be replaced, so Stripe redelivers. */
 async function carriedTransactions(
   deps: PayoutDeps,
   key: string,
@@ -67,7 +71,7 @@ async function carriedTransactions(
     const url = `https://api.stripe.com/v1/balance_transactions?payout=${encodeURIComponent(payoutId)}&limit=100` +
       (after ? `&starting_after=${encodeURIComponent(after)}` : "");
     const res = await deps.fetch(url, { headers: { Authorization: `Bearer ${key}` } });
-    if (res.status >= 400 && res.status < 500 && res.status !== 429) {
+    if (res.status >= 400 && res.status < 500 && res.status !== 401 && res.status !== 429) {
       logLine("error", FN, "payout_read_refused", { status: res.status });
       return null;
     }
@@ -104,11 +108,10 @@ export async function handlePayout(
   // Stripe account (a dev/test twin, one company's spaces) share its secret, and
   // a payout cannot be attributed to either of them by the signature alone.
   const signed: Array<{ workspaceId: string; key: string }> = [];
-  for (const row of (data ?? []) as Array<{ workspace_id: string; config: Row | null }>) {
-    const config = (row.config ?? {}) as Record<string, string>;
-    if (config.webhook_secret && (await verify(config.webhook_secret))) {
-      signed.push({ workspaceId: row.workspace_id, key: config.secret_key ?? "" });
-    }
+  const businesses = (data ?? []) as Array<{ workspace_id: string; config: Row | null }>;
+  for (const row of businesses) {
+    const { secret, key } = ownAccess(row.config);
+    if (secret && (await verify(secret))) signed.push({ workspaceId: row.workspace_id, key });
   }
   if (signed.length > 1) {
     logLine("error", FN, "payout_signed_by_several", { workspaces: signed.length });
@@ -117,6 +120,11 @@ export async function handlePayout(
   const workspaceId = signed[0]?.workspaceId ?? "";
   const key = signed[0]?.key ?? "";
   if (!workspaceId) {
+    const installation = installationAccess(deps.env).secret;
+    if (secretMissing(businesses, deps.env) && !(installation && (await verify(installation)))) {
+      logLine("info", FN, "payout_no_signing_secret_for_a_workspace");
+      return new Response("not_configured", { status: 503 });
+    }
     // Not signed by any workspace's own secret: another account's event, or
     // the installation's secret, which names no workspace. Never an error for
     // Stripe to retry; nothing is recorded.
@@ -138,8 +146,8 @@ export async function handlePayout(
     return new Response("ok", { status: 200 });
   }
   if (!key) {
-    logLine("info", FN, "payout_no_api_key_for_the_workspace_ignoring");
-    return new Response("ok", { status: 200 });
+    logLine("info", FN, "payout_no_api_key_for_the_workspace");
+    return new Response("not_configured", { status: 503 });
   }
   let transactions: string[] | null = [];
   try {

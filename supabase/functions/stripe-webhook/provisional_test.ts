@@ -26,7 +26,7 @@ const waiting = (orderId = "pending:3917") => [{
 const fake = (opts: Partial<Parameters<typeof intentsFake>[0]> = {}) =>
   intentsFake({
     rows: waiting(),
-    credentials: { webhook_secret: SECRET },
+    credentials: { webhook_secret: SECRET, secret_key: "sk_live_1" },
     ...opts,
   });
 
@@ -88,6 +88,8 @@ async function call(
     admin: () => f.admin,
     env: () => undefined,
     nowS: () => NOW,
+    // Stripe has no fee of the payment yet
+    fetch: () => Promise.resolve(Response.json({ id: "pi_1", latest_charge: { balance_transaction: null } })),
   });
   return res.status;
 }
@@ -183,7 +185,7 @@ Deno.test("#4126: an attempt the reconciliation ended for want of an order is st
   // still the provisional id, and nothing filters the attach by status.
   const f = intentsFake({
     rows: [{ id: INTENT, provider: "stripe", order_id: "pending:3917", workspace_id: "ws-1", status: "failed" }],
-    credentials: { webhook_secret: SECRET },
+    credentials: { webhook_secret: SECRET, secret_key: "sk_live_1" },
   });
   assertEquals(await call(f), 200);
   assertEquals(f.rows[0].order_id, "cs_late");
