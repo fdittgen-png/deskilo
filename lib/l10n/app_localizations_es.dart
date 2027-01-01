@@ -53735,11 +53735,26 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get quotaRequestOnTop => 'Lo que envíe ahora se suma.';
+
+  @override
   String get quotaRequestPending =>
       'Solicitud enviada — pendiente de validación.';
 
   @override
   String get quotaRequestTitle => 'Solicitar medias jornadas extra';
+
+  @override
+  String quotaRequestWaiting(int halfDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      halfDays,
+      locale: localeName,
+      other:
+          'Ya ha solicitado $halfDays medias jornadas extra para este mes y están pendientes de validación.',
+      one: 'Ya ha solicitado 1 media jornada extra para este mes y está pendiente de validación.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get quoteAmend => 'Modificar';
@@ -59727,6 +59742,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get requestAccept => 'Aceptar';
 
   @override
+  String get requestApprovedMeanwhile =>
+      'Su solicitud había llegado y ya está aprobada.';
+
+  @override
   String get requestBlock => 'Bloquear';
 
   @override
@@ -59774,6 +59793,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get requestIgnore => 'Ignorar';
 
   @override
+  String get requestNoLongerStands =>
+      'Su solicitud había llegado, pero ya no está vigente: fue rechazada o ha terminado. Si la envía de nuevo, será una solicitud nueva.';
+
+  @override
   String get requestPersonAway =>
       'La persona a la que se refiere no está activa por el momento. La solicitud espera hasta que lo esté o hasta que la retire quien la hizo.';
 
@@ -59787,8 +59810,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get requestStandsUnread =>
+      'Su solicitud está registrada. No se ha podido leer si sigue pendiente.';
+
+  @override
   String get requestSubjectLeft =>
       'No se preguntó a la persona a la que se refiere: ya se había ido.';
+
+  @override
+  String get requestUnanswered =>
+      'La respuesta no ha llegado: puede que su solicitud ya esté registrada. Envíela de nuevo tal como está: se registra una sola vez.';
 
   @override
   String get requestWithdraw => 'Retirar';
@@ -61344,6 +61375,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scheduleDaily => 'diaria';
+
+  @override
+  String scheduleDetailRefused(String detail) {
+    String _temp0 = intl.Intl.selectLogic(detail, {
+      'vat': 'El gasto recurrente está registrado, pero no se ha aceptado su IVA. Corrija el IVA o no elija ninguno y envíelo de nuevo: no se registra dos veces.',
+      'other': 'El gasto recurrente está registrado, pero no se ha aceptado su proveedor. Elija otro proveedor o ninguno y envíelo de nuevo: no se registra dos veces.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get scheduleEndsOn => 'Hasta (opcional)';
@@ -66482,7 +66522,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintPresenceResyncAfterAwayMinutes =>
-      'Minutos que la aplicación debe haber estado fuera de la vista (en segundo plano, una pestaña oculta, un quiosco en reposo) antes de volver a leer todo lo que muestra al regresar. Cambiar de ventana nunca vuelve a leer; una conexión en directo perdida siempre lo hace.';
+      'Minutos que la aplicación debe haber estado fuera de la vista (en segundo plano, una pestaña oculta, un quiosco en reposo) antes de volver a leer todo lo que muestra al regresar. Cambiar de ventana nunca vuelve a leer; una conexión en directo perdida siempre lo hace. Una lista sin actualización en directo, como los pedidos de compra o los movimientos bancarios, también se vuelve a leer al abrir su página si es más antigua.';
 
   @override
   String get settingHintPrivacyMemberSelfService =>

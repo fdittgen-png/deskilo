@@ -7,6 +7,7 @@
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/schedule_expense.dart';
 import 'package:deskilo/features/money/domain/expense_schedule.dart';
+import 'package:deskilo/features/money/domain/expense_schedule_draft.dart';
 import 'package:deskilo/features/money/domain/schedule_cadence.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -76,21 +77,24 @@ void main() {
   test('the command refuses an out-of-bounds cadence and writes nothing', () async {
     final money = DemoMoney();
     final command = ExpenseSchedules(DemoExpenses(money));
-    Future<bool> schedule(int every, int? count) => command.schedule(
-      workspaceId: 'ws-1',
-      title: 'Internet',
-      amountCents: 3999,
-      startsOn: DateTime(2026, 1, 31),
-      unit: ScheduleUnit.month,
-      every: every,
-      repeatCount: count,
+    Future<ScheduleSent> schedule(int every, int? count) => command.schedule(
+      'ws-1',
+      ExpenseScheduleDraft(
+        title: 'Internet',
+        amountCents: 3999,
+        startsOn: DateTime(2026, 1, 31),
+        unit: ScheduleUnit.month,
+        every: every,
+        repeatCount: count,
+      ),
+      requestId: 'internet',
     );
-    expect(await schedule(0, null), isFalse);
-    expect(await schedule(366, null), isFalse);
-    expect(await schedule(1, 0), isFalse);
-    expect(await schedule(1, 501), isFalse);
+    expect(await schedule(0, null), isA<ScheduleIncomplete>());
+    expect(await schedule(366, null), isA<ScheduleIncomplete>());
+    expect(await schedule(1, 0), isA<ScheduleIncomplete>());
+    expect(await schedule(1, 501), isA<ScheduleIncomplete>());
     expect(money.createdSchedules, isEmpty);
-    expect(await schedule(1, 3), isTrue);
+    expect(await schedule(1, 3), isA<ScheduleRecorded>());
     expect(money.createdSchedules.single.repeatCount, 3);
   });
 

@@ -150,7 +150,8 @@ class GoodsAbroadFormNotice extends ConsumerWidget {
         ),
       );
     }
-    final known = read.settled;
+    // read again, the fields stay: what was read is of this customer and this way of the handover (#5851)
+    final known = read.value;
     if (known == null) return const SizedBox.shrink();
     final answer = _saved(ref) ?? known.facts.ofForm(
       goodsGoing(lines, handover: handover, mode: mode, addresses: known.addresses, facts: known.facts),

@@ -53393,10 +53393,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quotaRequestOnTop => 'What you send now comes on top.';
+
+  @override
   String get quotaRequestPending => 'Request sent — waiting for validation.';
 
   @override
   String get quotaRequestTitle => 'Request extra half-days';
+
+  @override
+  String quotaRequestWaiting(int halfDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      halfDays,
+      locale: localeName,
+      other:
+          'You already asked for $halfDays extra half-days in this month, and they wait for validation.',
+      one: 'You already asked for 1 extra half-day in this month, and it waits for validation.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get quoteAmend => 'Amend';
@@ -59349,6 +59364,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestAccept => 'Accept';
 
   @override
+  String get requestApprovedMeanwhile =>
+      'Your request had arrived and is already approved.';
+
+  @override
   String get requestBlock => 'Block';
 
   @override
@@ -59396,6 +59415,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestIgnore => 'Ignore';
 
   @override
+  String get requestNoLongerStands =>
+      'Your request had arrived and no longer stands: it was declined or has ended. Sending it again makes a new request.';
+
+  @override
   String get requestPersonAway =>
       'The person it is about is not active at the moment. It waits until they are, or until whoever asked takes it back.';
 
@@ -59409,8 +59432,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get requestStandsUnread =>
+      'Your request is recorded. Whether it still waits could not be read.';
+
+  @override
   String get requestSubjectLeft =>
       'The person it is about was not asked: they had left.';
+
+  @override
+  String get requestUnanswered =>
+      'The answer did not arrive, so your request may already be recorded. Send it again as it is: it is recorded only once.';
 
   @override
   String get requestWithdraw => 'Withdraw';
@@ -60952,6 +60983,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleDaily => 'daily';
+
+  @override
+  String scheduleDetailRefused(String detail) {
+    String _temp0 = intl.Intl.selectLogic(detail, {
+      'vat': 'The recurring expense is recorded, but its VAT was not taken. Correct the VAT or choose none, and send it again: it is not recorded twice.',
+      'other': 'The recurring expense is recorded, but its supplier was not taken. Choose another supplier or none, and send it again: it is not recorded twice.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get scheduleEndsOn => 'Until (optional)';
@@ -66047,7 +66087,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintPresenceResyncAfterAwayMinutes =>
-      'Minutes the app must have been out of sight (in the background, a hidden tab, a sleeping kiosk) before it re-reads everything it shows when it comes back. Switching windows never re-reads; a lost live connection always does.';
+      'Minutes the app must have been out of sight (in the background, a hidden tab, a sleeping kiosk) before it re-reads everything it shows when it comes back. Switching windows never re-reads; a lost live connection always does. A list without live updates, such as the purchase orders or the bank movements, is also read again when you open its page and it is older than this.';
 
   @override
   String get settingHintPrivacyMemberSelfService =>

@@ -9,19 +9,25 @@
 // drift against itself. Anything not listed still refetches on the next
 // natural invalidation; a new cached provider is declared by its feature.
 import 'package:flutter/foundation.dart' show visibleForTesting;
-import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_riverpod/misc.dart' show Override, ProviderOrFamily;
 
 import '../core/realtime/invalidation_map.dart';
 import '../core/realtime/invalidation_registry.dart';
+import '../core/realtime/realtime_sync.dart' show realtimeTables;
 import '../core/realtime/realtime_wiring.dart';
 import '../features/calendar/providers/realtime_invalidations.dart';
 import '../features/events/providers/realtime_invalidations.dart';
 import '../features/me/providers/realtime_invalidations.dart';
+import '../features/members/providers/client_record_providers.dart' show clientRecordProvider, clientRecordsOfProvider;
 import '../features/members/providers/realtime_invalidations.dart';
 import '../features/money/providers/billing_customer_providers.dart';
+import '../features/money/providers/book_profile_providers.dart' show bookChartProvider;
 import '../features/money/providers/customer_address_providers.dart';
 import '../features/money/providers/customer_contact_providers.dart';
 import '../features/money/providers/customer_vat_number_providers.dart';
+import '../features/money/providers/invoice_book_providers.dart' show invoiceMatchesProvider;
+import '../features/money/providers/money_catalogue_providers.dart' show vatRatesProvider;
+import '../features/money/providers/period_check_providers.dart' show periodCheckChangeProvider;
 import '../features/money/providers/realtime_invalidations.dart';
 import '../features/plan/providers/floor_plan_providers.dart';
 import '../features/plan/providers/realtime_invalidations.dart';
@@ -80,6 +86,23 @@ final InvalidationRegistry realtimeInvalidationRegistry = InvalidationRegistry([
   ...takeOnInvalidations,
   ...workspaceInvalidations,
 ]);
+
+/// #5851 -- read again only when somebody asks, or saves: the server writes down who reads a client's records, and a finished
+/// check of a period runs again at this sign.
+@visibleForTesting
+final Set<ProviderOrFamily> readsOnlyWhenAsked = {clientRecordsOfProvider, clientRecordProvider, periodCheckChangeProvider};
+
+/// #5851 -- the reads of the tables no feed reports on: they are as new as their last reading, so they go by their age.
+final Set<ProviderOrFamily> readsWithoutFeed = {
+  for (final table in realtimeInvalidationRegistry.tables) ...invalidationFor(table).providers,
+}.difference({
+  for (final table in [...realtimeTables, ...mappedTables, kResyncSignal]) ...invalidationFor(table).providers,
+  ...readsOnlyWhenAsked,
+});
+
+/// #5851 -- those of [readsWithoutFeed] that the pages of the invoices, the payments, the VAT and the books work their figures
+/// out from.
+final Set<ProviderOrFamily> steadyReads = {invoiceMatchesProvider, vatRatesProvider, bookChartProvider};
 
 /// What [table] invalidates on the single active-workspace channel, which
 /// today applies every scope; a target-narrowed lookup is

@@ -14,6 +14,9 @@ abstract final class AppDurations {
   /// A burst of realtime changes: one refresh after it settles.
   static const Duration realtimeDebounce = Duration(milliseconds: 300);
 
+  /// A page that opens: what it holds from before is read again once the page it replaces has slid away.
+  static const Duration pageSettled = Duration(milliseconds: 400);
+
   /// Editing a setup step: its draft is saved once the person pauses.
   static const Duration draftAutosave = Duration(milliseconds: 800);
 

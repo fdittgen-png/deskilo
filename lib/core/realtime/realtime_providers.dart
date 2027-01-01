@@ -10,6 +10,7 @@ import '../trace/trace_logger.dart';
 import '../ui/app_durations.dart';
 import 'invalidation_map.dart';
 import 'invalidation_registry.dart' show InvalidationScope;
+import 'old_reads.dart';
 import 'realtime_sync.dart';
 import 'realtime_wiring.dart';
 import 'resume_resync.dart';
@@ -154,7 +155,11 @@ class RealtimeInvalidator extends _$RealtimeInvalidator {
     final entries = tables.contains(kResyncSignal)
         ? [...mappedTables, kResyncSignal].map(lookupHere)
         : tables.map(lookupHere);
-    unawaited(_applyAll(entries.toList(growable: false), _generation));
+    final applied = _applyAll(entries.toList(growable: false), _generation);
+    if (!tables.contains(kResyncSignal)) return;
+    unawaited(applied.then((_) {
+      if (ref.mounted) ref.read(oldReadsProvider).cameBack(); // #5851 -- what the feed never reports on
+    }));
   }
 
   /// #2019 — batches that actually invalidated (tests).
