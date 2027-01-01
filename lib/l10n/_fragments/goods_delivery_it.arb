@@ -416,5 +416,6 @@
   "goodsBackAction": "Riprendere la merce",
   "goodsBackWhich": "Quale merce torna indietro?",
   "goodsBackNothing": "Tutto di questa consegna è già tornato.",
+  "goodsLineCredited": "{quantity} accreditati prima della consegna",
   "goodsLineAgain": "{quantity} sono tornati e vengono inviati di nuovo"
 }

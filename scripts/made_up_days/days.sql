@@ -78,8 +78,7 @@ create function pg_temp.line_of(p_supply text, p_pieces int, p_cents int) return
     'unit', '{"code": "piece", "label": "pc"}'::jsonb)))
 $f$;
 
--- the steps: each says what it did, or null when there was nothing to do. Goods are credited before the first delivery or after the last, and not
--- delivered after a credit note: in between the server brings too much back (#5910)
+-- the steps: each says what it did, or null when there was nothing to do
 create function pg_temp.sells(i int) returns text language plpgsql as $f$
 declare c text := pg_temp.one_of('Ana', 'Ben', 'B at A'); s text := pg_temp.one_of('goods', 'goods', 'general'); p int := pg_temp.between(1, 6); u int; k text := 'S' || i;
 begin
@@ -92,7 +91,7 @@ end $f$;
 create function pg_temp.delivers(i int) returns text language plpgsql as $f$
 declare s sale; f record; n int;
 begin
-  select * into s from sale where supply = 'goods' and credited = 0 and sent - back + credited / unit < pieces order by random() limit 1;
+  select * into s from sale where supply = 'goods' and sent - back + credited / unit < pieces order by random() limit 1;
   select * into f from pg_temp.fullest();
   if s.k is null or f.pieces < 1 then return null; end if;
   n := least(f.pieces, pg_temp.between(1, s.pieces - s.sent + s.back - s.credited / s.unit));
@@ -121,7 +120,7 @@ end $f$;
 create function pg_temp.credits(i int) returns text language plpgsql as $f$
 declare s sale; n int; b int; v record;
 begin
-  select * into s from sale where credited < gross and (supply <> 'goods' or sent in (0, pieces)) order by random() limit 1;
+  select * into s from sale where credited < gross order by random() limit 1;
   if s.k is null then return null; end if;
   n := pg_temp.between(1, s.pieces - s.credited / s.unit);
   select id, lines #>> '{0,commercial,line_id}' as line into v from public.invoices where id::text = pg_temp.id(s.k);

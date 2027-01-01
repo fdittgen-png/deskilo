@@ -181,7 +181,9 @@ void _deliverOrders(
     ..onDelivered = orders.noteDelivered
     ..onTracked = orders.noteTracked
     ..onShipped = () async => orders.onShipped?.call(key.id);
-  orders.deliveredOf = port.takenOf;
+  orders
+    ..deliveredOf = port.takenOf
+    ..creditedAhead = port.creditedAhead;
 }
 
 /// #4623 SO5 -- the deliveries of [key]'s space deliver from its orders; in the reference space a part of the

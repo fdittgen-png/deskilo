@@ -436,6 +436,19 @@ The buyer reads when the seller ships and what is on its way. Nothing of it wait
 
 pgTAP 1004, 1418, 1419 and 1442 run these rules; `scripts/linked_order_race.sh` runs what two processes do at the same moment.
 
+### Goods credited before they left
+
+An order, or an invoice whose goods leave with deliveries of their own, can be credited while a part of it has not left.
+
+| Rule | Where |
+|---|---|
+| The pieces a credit note credits are taken in this order: those the customer returned already, those that lie here to be sent again, those that never left, and last those the customer has. Only the last come back into the stock, in whole pieces | `invoice_line_goods`, `goods_again_credit`, `invoice_credit_goods_return` |
+| What was credited before it left is not left to deliver: left is ordered, less delivered, less credited before it left. It holds for the invoice, its order, late orders, the backlog and what the stock still promises. More is refused with what is left (DKJ03) | `goods_credited_ahead`, `deliver_goods_v1`, `order_goods_left`, `customer_order_delivery`, `customer_order_late` |
+| A credit note whose customer keeps the goods takes nothing off what is left to deliver; a credit note marked void gives its pieces back to it | `invoice_line_credited` |
+| The page of the invoice and of the order, and the delivery note, name the pieces credited before they left | `goods_delivery_facts_v1` (`credited`), `GoodsDeliverySection`, `deliveryNoteReportData` |
+
+pgTAP 1589 runs these rules; the made-up days (`docs/testing/MADE_UP_DAYS.md`) credit partly delivered goods between every other step.
+
 ### Refused goods that are sent again
 
 Goods the customer refused can be sent again on the order they left on, without a second invoice and without a credit note.
@@ -449,7 +462,7 @@ Goods the customer refused can be sent again on the order they left on, without 
 | A return answered with yes is not corrected any more once its order is closed or cancelled: the goods would be with the customer, and nobody would invoice them. Any other return is corrected as before | `goods_again_check` (DKQ16), `goods_again_movements` |
 | Delivered is what left less what came back to be sent again. What is left to deliver, late orders, what the order still needs, and what a rest closes at follow from it | `goods_delivered`, `order_goods_left` |
 | A line whose pieces the document names goes again whole or not at all (DKJ04); the delivery names the pieces the customer has | `goods_again_check`, `goods_delivery_tracking` |
-| A credit note over such goods takes them off what is open first, and only then brings goods back. A credit note marked void opens them again | `goods_again_credit`, `invoice_credit_goods_return`, `goods_again_credited` |
+| A credit note over such goods takes them off what is open first, then what never left, and only then brings goods back. A credit note marked void opens them again | `goods_again_credit`, `invoice_credit_goods_return`, `goods_again_credited` |
 | The invoice stands. The goods it counts are those the customer has; goods that came back and left again count once | `sales_contribution_left` |
 | A linked buyer is told per delivered line how much of what came back is sent again (`again` beside `taken_back`). Its line then has that much open again, never more than it refused, and a complete order is partly received again | `interworkspace_tell_shipment`, `interworkspace_replaced_settle` |
 | What the buyer accepted and refused stays as it was entered. What is open of a purchase line is what was ordered, less accepted and refused, plus the refused goods for which others come | `purchase_order_lines.replaced_quantity`, `purchase_order_arrival_state` |

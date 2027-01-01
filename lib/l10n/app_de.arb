@@ -14086,6 +14086,7 @@
     "description": "Goods of a cancelled invoice: goodsInvoiceAgain"
   },
   "goodsLineAgain": "{quantity} kamen zurück und werden noch einmal geliefert",
+  "goodsLineCredited": "{quantity} vor der Lieferung gutgeschrieben",
   "goodsLineDone": "Vollständig geliefert",
   "@goodsLineDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"

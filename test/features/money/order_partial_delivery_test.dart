@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/presentation/goods_delivery_section.dart';
 import 'package:deskilo/features/money/presentation/goods_delivery_sheet.dart';
 import 'package:deskilo/features/money/presentation/orders/order_backlog_view.dart';
+import 'package:deskilo/features/money/presentation/orders/order_delivery_sheet.dart';
 import 'package:deskilo/features/money/presentation/orders/partial_delivery_field.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_groups_screen.dart';
@@ -379,6 +380,36 @@ void main() {
     await tester.pumpAndSettle();
     expect((_field(tester, 'l1').readOnly, _field(tester, 'l1').controller.text), (true, '5'));
     expect(find.textContaining(_en.goodsLineWhole(_en.partialDeliverySourceUnknown('region'))), findsWidgets);
+  });
+
+  testWidgets('what was credited before it left is no more to deliver in the sheet of an order', (tester) async {
+    OrderDelivery answered(String? credited) => OrderDelivery.fromJson(JsonReader.of({
+      'state': 'partial',
+      'lines': [
+        {'line_id': 'l1', 'ordered': '6', 'delivered': '2', 'left': '1', 'credited': ?credited, 'allowed': true},
+      ],
+    }))!;
+    expect(answered(null).lines.single.credited, isNull, reason: 'a server that does not say it');
+    final orders = _orders(_customers());
+    final order = await orders.orderById(_ws, 'order-1');
+    final credited = CustomerOrder(
+      id: order.id, subjectId: order.subjectId, reference: order.reference, status: OrderStatus.invoiced,
+      revisions: order.revisions, delivery: answered('3'), //
+    );
+    await pumpApp(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          onPressed: () => showOrderDeliverySheet(context, workspaceId: _ws, order: credited),
+          child: const Text('open'),
+        ),
+      ),
+      size: const Size(390, 844),
+      overrides: [...standardTestOverrides(), goodsDeliveryPortProvider.overrideWithValue(_Port())],
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(_field(tester, 'l1').controller.text, '1');
   });
 
   testWidgets('the list filters the orders delivered in part and shows what is left to deliver', (tester) async {

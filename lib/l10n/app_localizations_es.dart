@@ -27868,6 +27868,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String goodsLineCredited(String quantity) {
+    return '$quantity abonados antes de la entrega';
+  }
+
+  @override
   String get goodsLineDone => 'Entregado por completo';
 
   @override
