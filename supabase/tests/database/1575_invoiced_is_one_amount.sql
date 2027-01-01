@@ -16,14 +16,14 @@ begin;
 select plan(40);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
-  select ('00000000-0000-4000-8000-1570' || lpad(n::text, 8, '0'))::uuid;
+  select ('00000000-0000-4000-8000-1575' || lpad(n::text, 8, '0'))::uuid;
 $$;
 create function pg_temp.flags() returns jsonb language sql immutable as $$
   select jsonb_object_agg(f, true) from unnest(array['moneyTab', 'invoicing', 'workspaceStatus', 'workspaceOverview', 'purchases', 'purchaseAnalytics',
     'supplyExpenses', 'inputVat', 'standaloneInvoicing', 'billingCustomers', 'salesOrders', 'spaceRental', 'multiSite', 'organisation']) f;
 $$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(i), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'u' || i || '@invoiced-1570.test', '', now(), now(), now()
+select pg_temp.u(i), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'u' || i || '@invoiced-1575.test', '', now(), now(), now()
   from generate_series(1, 3) i;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags) values
   (pg_temp.u(10), 'One amount', 'FR', 'EUR', 'America/New_York', pg_temp.u(1), 'dev',
