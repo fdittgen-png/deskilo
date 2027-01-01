@@ -95,6 +95,7 @@ import 'device_erasure_wiring.dart';
 import 'goods_leave_from.dart';
 import 'item_customer_codes.dart';
 import 'lease_places_wiring.dart';
+import 'left_business_wiring.dart';
 import 'member_time_deciders.dart';
 import 'needed_functions.dart';
 import 'place_page/place_uses_wiring.dart';
@@ -116,6 +117,7 @@ final List<Override> featureSheetsFromApp = [
   memberTimeDecidersFromApp,
   projectPlacesFromApp,
   deviceErasureFromApp,
+  leftBusinessFromApp,
   goodsInStockApp,
   itemCustomerCodesFromApp,
   documentCodesFromStock,

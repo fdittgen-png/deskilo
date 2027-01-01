@@ -29,6 +29,7 @@ import '../domain/workspace_overview.dart';
 import '../domain/workspace_permission.dart';
 import '../domain/workspace_repository.dart';
 import 'active_workspace_providers.dart';
+import 'business_listing_seam.dart';
 import 'operation_context_providers.dart';
 import 'workspace_host_providers.dart';
 import 'workspace_roles_providers.dart';
@@ -63,14 +64,25 @@ WorkspaceRepository workspaceListRepository(Ref ref) =>
 /// #2562 -- how the workspaces of a connected installation are read, given
 /// that installation's own pinned client.
 @Riverpod(keepAlive: true)
-ConnectedWorkspaceReader connectedWorkspaceReader(Ref ref) =>
-    (client) => SupabaseWorkspaceRepository(client).fetchMyWorkspaces();
+ConnectedWorkspaceReader connectedWorkspaceReader(Ref ref) {
+  final listing = ref.watch(businessListingProvider);
+  return (client) async {
+    final answered = listing?.call(client.rest.url, () => client.auth.currentUser?.id);
+    final listed = await SupabaseWorkspaceRepository(client).fetchMyWorkspaces();
+    answered?.call(listed);
+    return listed;
+  };
+}
 
 @Riverpod(keepAlive: true)
 Future<List<Workspace>> myWorkspaces(Ref ref) async {
   final signedIn = ref.watch(authStateProvider).value != null;
   if (!signedIn) return const [];
-  return ref.watch(workspaceListRepositoryProvider).fetchMyWorkspaces();
+  final auth = ref.watch(authRepositoryProvider);
+  final answered = ref.watch(businessListingProvider)?.call('', () => auth.currentUserId);
+  final listed = await ref.watch(workspaceListRepositoryProvider).fetchMyWorkspaces();
+  answered?.call(listed);
+  return listed;
 }
 
 /// #1654 — the signed-in account, for scoping a per-account device
