@@ -14,8 +14,12 @@ select plan(7);
 
 create temp table listed (sig text primary key, tables text not null, reason text not null check (length(reason) > 0));
 insert into listed (sig, tables, reason) values
+  ('me_bookings_page(uuid,timestamp with time zone,timestamp with time zone,uuid,text,timestamp with time zone,uuid)', 'desks,levels,offices,reservations,seats',
+      'the bookings of the person it is given, for my_reservations_page_v1 and the certified apps; no client may call it'),
   ('me_calendar_page(uuid,timestamp with time zone,timestamp with time zone,timestamp with time zone,text,integer)', 'reservations',
    'one person''s own bookings across the businesses they belong to (#4735): their own rows, never another member''s; no client calls it, only me_calendar_v1 (the caller) and the feed (its address''s person)'),
+  ('my_booking_invoice_v1(uuid)', 'reservations',
+      'the invoice of a booking of the person who asks, and of no other'),
   ('use_catalogue_put_credit_use(member_credit_uses)', 'reservations',
    'writes: mirrors a carnet use into the catalogue (#4718), returns nothing, callable by the service role only'),
   ('use_catalogue_rebalance(uuid,timestamp with time zone,uuid)', 'reservations',
@@ -263,9 +267,10 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
+-- 104: the bookings of the person who asks, and the invoice one of them stands on (#5547)
 -- 102: a configuration names the charging stations of its plan that stand here already (#5862)
 -- 101: goods sent abroad ask for the postal code of the place they leave from, and only server functions read it
-select ok((select count(*) from listed) = 102, 'the list holds 102 reasoned exceptions');
+select ok((select count(*) from listed) = 104, 'the list holds 104 reasoned exceptions');
 
 select * from finish();
 rollback;

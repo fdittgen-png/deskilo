@@ -1,0 +1,5 @@
+# restates check_in_reservation (0119) from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed
+# schema), which carries every patch since: the switch for booking for others, the codes of the refusals, the clock of a test
+# business, rented places; against it the change is when the check-in opens: asked of reservation_check_in_opens_at, which the
+# list of bookings asks too, instead of worked out here with four variables. pgTAP 23, 107, 161, 198, 405 and 1590 run it.
+check_in_reservation@1590

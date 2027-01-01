@@ -24,19 +24,17 @@ begin
        and (mine.id is null or g.financial_subject_id <> all (public.member_records(mine.id)))
   ),
   items as (
-    select 'booking'::text as kind, r.id, r.workspace_id, true as member, r.starts_at as at, r.ends_at as until,
+    select 'booking'::text as kind, r.id, r.workspace_id, own.status in ('active', 'paused') as member, r.starts_at as at, r.ends_at as until,
            coalesce(r.space_label, '') as title, r.status as state, null::integer as amount_minor, null::text as currency,
            null::text as number
-      from public.reservations r join mine on mine.id = r.member_id
+      from public.me_own_members(p_me) own join public.reservations r on r.member_id = own.id
      where r.status <> 'cancelled' and r.starts_at < p_to and r.ends_at > p_from
     union all
-    select 'class', b.id, s.workspace_id, mine.id is not null, s.starts_at, s.ends_at, coalesce(sv.name, ''), b.state, null, null, null
-      from public.session_bookings b left join mine on mine.id = b.member_id
-      left join public.class_guest_keys g on g.member_id=b.member_id and g.account_id=p_me
-        and g.member_id=public.class_guest_of(g.workspace_id,p_me)
+    select 'class', b.id, s.workspace_id, own.status in ('active', 'paused'), s.starts_at, s.ends_at, coalesce(sv.name, ''), b.state, null, null, null
+      from public.me_class_members(p_me) own join public.session_bookings b on b.member_id = own.id
       join public.sessions s on s.id = b.session_id
       left join public.services sv on sv.id = s.service_id
-     where (mine.id is not null or g.account_id is not null) and b.state <> 'cancelled' and s.state <> 'cancelled' and s.starts_at < p_to and s.ends_at > p_from
+     where b.state <> 'cancelled' and s.state <> 'cancelled' and s.starts_at < p_to and s.ends_at > p_from
     union all
     select 'request', e.id, e.workspace_id, true, e.created_at, null, '', e.status, null, null, null
       from public.events e join mine on mine.id = e.actor_member_id

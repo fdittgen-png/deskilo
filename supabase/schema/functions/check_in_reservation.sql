@@ -9,10 +9,6 @@ AS $function$
 declare
   v_res public.reservations;
   v_own boolean;
-  v_rules jsonb;
-  v_tz text;
-  v_gran text;
-  v_leeway interval;
 begin
   select r.* into v_res from public.reservations r
     where r.id = p_reservation_id for update;
@@ -36,21 +32,8 @@ begin
 
   if v_res.status <> 'reserved' then raise exception 'not in reserved state' using errcode = 'DKK36'; end if;
 
-  -- Presence window (0077 → #573). Day-based and hours granularity: the
-  -- slot IS the working day, so any same-workspace-day arrival counts
-  -- as presence. Minute grids: the leeway widens to one grid step.
-  select w.booking_rules, w.timezone into v_rules, v_tz
-    from public.workspaces w where w.id = v_res.workspace_id;
-  v_gran := v_rules->>'granularity';
-  v_leeway := make_interval(mins => (public.setting_value(v_res.workspace_id, 'booking.check_in_leeway_minutes') #>> '{}')::int);
-  if v_gran in ('minutes_5','minutes_15','minutes_30','minutes_60') then
-    v_leeway := greatest(v_leeway,
-      make_interval(mins => split_part(v_gran, '_', 2)::int));
-  end if;
-  if public.business_now(v_res.workspace_id) < v_res.starts_at - v_leeway
-     and not (v_gran in ('half_day','full_day','hours')
-              and (v_res.starts_at at time zone v_tz)::date
-                  = (public.business_now(v_res.workspace_id) at time zone v_tz)::date) then
+  -- Presence window (0077 → #573): one rule for the list of bookings and for the door.
+  if public.business_now(v_res.workspace_id) < public.reservation_check_in_opens_at(v_res.workspace_id, v_res.starts_at) then
     raise exception 'check-in window not open yet' using errcode = 'DKK17';
   end if;
   if public.business_now(v_res.workspace_id) >= v_res.ends_at then

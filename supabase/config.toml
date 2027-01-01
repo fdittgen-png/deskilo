@@ -96,6 +96,9 @@ verify_jwt = false
 [functions.business-outbox]
 verify_jwt = true
 
+[functions.me-api]
+verify_jwt = false
+
 [functions.me-calendar-feed]
 verify_jwt = false
 

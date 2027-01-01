@@ -115,10 +115,10 @@ insert into public.reservations (id, workspace_id, seat_id, office_id, member_id
 
 -- ── who may read ─────────────────────────────────────────────────────────
 select pg_temp.nobody();
-select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-03-01T00:00Z', '2031-04-01T00:00Z')$$), '42501',
+select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-03-01T00:00Z', '2031-04-01T00:00Z')$$), 'DKN01',
   'S1 nobody signed in: refused');
 select pg_temp.act_as(pg_temp.u(1), 'claude-test');
-select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-03-01T00:00Z', '2031-04-01T00:00Z')$$), '42501',
+select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-03-01T00:00Z', '2031-04-01T00:00Z')$$), 'DKN01',
   'S2 a delegated assistant token: refused, like an anonymous caller');
 select ok(has_function_privilege('authenticated', 'public.my_reservations_page_v1(timestamptz, timestamptz, uuid, text, timestamptz, uuid)', 'execute'),
   'S3 authenticated callers may execute it');
@@ -149,10 +149,11 @@ select is(pg_temp.ids(pg_temp.page('2031-03-01T00:00Z', '2031-04-01T00:00Z')), '
 
 -- ── the item ─────────────────────────────────────────────────────────────
 select pg_temp.act_as(pg_temp.u(1));
-select is((select e - 'starts_at' - 'ends_at' from jsonb_array_elements(current_setting('t.all')::jsonb -> 'items') e where e ->> 'id' = pg_temp.r(5)::text),
+select is((select e - 'starts_at' - 'ends_at' - 'check_in_opens_at' from jsonb_array_elements(current_setting('t.all')::jsonb -> 'items') e where e ->> 'id' = pg_temp.r(5)::text),
   jsonb_build_object('id', pg_temp.r(5), 'workspace_id', '00000000-0000-4000-8000-00002553c002', 'workspace_name', 'Two',
     'place_kind', 'office', 'place_id', '00000000-0000-4000-8000-00002553f002', 'place_label', 'Besprechungsraum',
-    'status', 'reserved', 'checked_in_at', null, 'checked_out_at', null, 'rented', false),
+    'status', 'reserved', 'checked_in_at', null, 'checked_out_at', null, 'rented', false,
+    'timezone', 'Europe/Berlin', 'member', true, 'can_check_in', false, 'decision_pending', false),
   'S14 a whole-room booking names its room, workspace and status and whether it is rented, nothing else');
 select is((select e ->> 'place_kind' || '/' || (e ->> 'place_label') || '/' || (e ->> 'status')
   from jsonb_array_elements(current_setting('t.all')::jsonb -> 'items') e where e ->> 'id' = pg_temp.r(10)::text),
@@ -193,13 +194,13 @@ select is(pg_temp.ids(pg_temp.page('2031-03-01T00:00Z', '2031-04-01T00:00Z', '00
   'S30 a workspace filter still pages by the platform size');
 
 -- ── validation ───────────────────────────────────────────────────────────
-select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-03-01T00:00Z', '2031-04-01T00:00Z', null, 'asc', '2031-03-03T08:00Z', null)$$), '22023',
+select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-03-01T00:00Z', '2031-04-01T00:00Z', null, 'asc', '2031-03-03T08:00Z', null)$$), 'DKN02',
   'S31 half a cursor is refused');
-select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-03-01T00:00Z', '2031-04-01T00:00Z', null, 'sideways')$$), '22023',
+select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-03-01T00:00Z', '2031-04-01T00:00Z', null, 'sideways')$$), 'DKN02',
   'S32 a direction other than asc or desc is refused');
-select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-04-01T00:00Z', '2031-03-01T00:00Z')$$), '22023',
+select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-04-01T00:00Z', '2031-03-01T00:00Z')$$), 'DKN02',
   'S33 a window ending before it starts is refused');
-select is(pg_temp.sqlstate_of($$select pg_temp.page(null, '2031-03-01T00:00Z')$$), '22023',
+select is(pg_temp.sqlstate_of($$select pg_temp.page(null, '2031-03-01T00:00Z')$$), 'DKN02',
   'S34 a window without a start is refused');
 
 -- ── the default window and the ceiling ───────────────────────────────────
@@ -208,12 +209,12 @@ select is(pg_temp.ids(pg_temp.page('2031-03-01T00:00Z', null, '00000000-0000-400
 insert into public.setting_values (scope, workspace_id, key, value, note) values ('platform', null, 'personal.reservation_window_days', '10'::jsonb, 'short default');
 select is(pg_temp.ids(pg_temp.page('2031-03-01T00:00Z', null, '00000000-0000-4000-8000-00002553c001', 'desc')), 'b004,b003,b002',
   'S36 the platform default window is read with no workspace: 10 days end before 03-31');
-select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-03-01T00:00Z', '2032-04-10T00:00Z')$$), '22023',
+select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-03-01T00:00Z', '2032-04-10T00:00Z')$$), 'DKN02',
   'S37 more than the 400-day ceiling is refused whole');
 select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-03-01T00:00Z', '2032-04-04T00:00Z')$$), '',
   'S38 exactly 400 days is allowed');
 insert into public.setting_values (scope, workspace_id, key, value, note) values ('platform', null, 'personal.reservation_max_window_days', '60'::jsonb, 'short ceiling');
-select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-03-01T00:00Z', '2031-05-01T00:00Z')$$), '22023',
+select is(pg_temp.sqlstate_of($$select pg_temp.page('2031-03-01T00:00Z', '2031-05-01T00:00Z')$$), 'DKN02',
   'S39 the platform ceiling is read with no workspace: 61 days refused');
 select is(pg_temp.ids(pg_temp.page('2031-03-01T00:00Z', '2031-04-29T00:00Z', '00000000-0000-4000-8000-00002553c001', 'desc')), 'b008,b007,b004',
   'S40 59 days pass and reach 04-02');
