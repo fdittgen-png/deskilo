@@ -44,7 +44,7 @@ const attentionWrites = <String, Set<String>>{
     'apply_supplier_credit_note_v1', 'decide_purchase_v1', 'link_purchase_to_order_v1', 'project_work_v1',
     'purchase_documents', 'qualify_purchase_tax_v1', 'save_purchase_draft_v1', 'session_fee_statement_confirm_v1',
     'session_fee_statement_link_invoice_v1', 'set_purchase_category_v1', 'submit_purchase_v1',
-    'take_over_einvoice_v1',
+    'take_back_supplier_credit_note_v1', 'take_over_einvoice_v1',
   },
   // a report fetched or handled
   'settlementReviews': {
@@ -58,7 +58,7 @@ const attentionWrites = <String, Set<String>>{
     'link_purchase_to_order_v1', 'match_einvoice', 'project_work_v1', 'purchase_documents', 'purchase_sources',
     'qualify_purchase_tax_v1', 'reject_einvoice', 'resolve_supplier_review', 'save_purchase_draft_v1',
     'session_fee_statement_confirm_v1', 'session_fee_statement_link_invoice_v1', 'set_purchase_category_v1',
-    'submit_purchase_v1', 'take_over_einvoice_v1',
+    'submit_purchase_v1', 'take_back_supplier_credit_note_v1', 'take_over_einvoice_v1',
   },
   // an invoice that arrived, was matched, refused or taken over
   'eInvoiceInbox': {
@@ -68,7 +68,7 @@ const attentionWrites = <String, Set<String>>{
     'match_einvoice', 'project_work_v1', 'purchase_documents', 'purchase_sources', 'qualify_purchase_tax_v1',
     'reject_einvoice', 'resolve_supplier_review', 'save_purchase_draft_v1', 'session_fee_statement_confirm_v1',
     'session_fee_statement_link_invoice_v1', 'set_purchase_category_v1', 'submit_purchase_v1',
-    'take_over_einvoice_v1',
+    'take_back_supplier_credit_note_v1', 'take_over_einvoice_v1',
   },
   // a statement read in, and what became of a movement
   'bankLines': {

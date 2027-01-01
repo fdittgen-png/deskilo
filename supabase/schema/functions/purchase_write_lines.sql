@@ -21,6 +21,7 @@ declare
   v_rsite uuid;
   v_item uuid;
   v_qty numeric;
+  v_price boolean;
 begin
   if p_lines is null or jsonb_typeof(p_lines) <> 'array'
      or jsonb_array_length(p_lines) not between 1 and 200 then
@@ -76,13 +77,21 @@ begin
     -- #3294 step 4 -- the item the line bought: a catalogue entry of this
     -- space, with how many of it; an item without a quantity is refused.
     v_item := nullif(e ->> 'service_id', '')::uuid;
-    v_qty := coalesce(nullif(e ->> 'quantity', '')::numeric, 1);
+    -- a line for the price alone names the goods it corrects and an amount, and no pieces of them
+    v_price := coalesce((e ->> 'price_only')::boolean, false);
+    if v_price and not exists (select 1 from public.purchase_documents d where d.id = p_purchase_id and d.kind = 'credit_note') then
+      perform public.refuse('DKG11', '{"field": "price_only", "reason": "not_a_credit_note"}'::jsonb, 'only a credit note corrects a price alone');
+    end if;
+    if v_price and v_gross = 0 then
+      perform public.refuse('DKG11', '{"field": "gross", "reason": "not_positive"}'::jsonb, 'a price is corrected by an amount above zero');
+    end if;
+    v_qty := case when v_price then 0 else coalesce(nullif(e ->> 'quantity', '')::numeric, 1) end;
     if v_item is not null then
       if not exists (select 1 from public.services s
                       where s.id = v_item and s.workspace_id = p_workspace_id) then
         perform public.refuse('DKN04', '{"field": "item", "reason": "unknown"}'::jsonb, 'unknown item');
       end if;
-      if nullif(e ->> 'quantity', '') is null or v_qty <= 0 then
+      if not v_price and (nullif(e ->> 'quantity', '') is null or v_qty <= 0) then
         perform public.refuse('DKG11', '{"field": "quantity", "reason": "not_positive"}'::jsonb, 'an item is bought in a quantity above zero');
       end if;
     end if;
@@ -97,14 +106,14 @@ begin
       (workspace_id, purchase_id, line_no, description, quantity, unit, gross_cents,
        net_cents, tax_cents, tax_rate_percent, recoverable_tax_cents,
        nonrecoverable_tax_cents, tax_component_keys, supply, recognition_kind,
-       cost_site_id, resource_kind, resource_id, service_id, is_service)
+       cost_site_id, resource_kind, resource_id, service_id, is_service, price_only)
     values
       (p_workspace_id, p_purchase_id, n, left(coalesce(e ->> 'description', ''), 500),
        v_qty, left(coalesce(e ->> 'unit', ''), 20),
        v_gross, v_net, v_tax, nullif(e ->> 'tax_rate_percent', '')::numeric, v_rec,
        case when v_rec is null then null else v_tax - v_rec end,
        coalesce(array(select jsonb_array_elements_text(e -> 'tax_component_keys')), '{}'),
-       e -> 'supply', v_kind, v_site, v_rkind, v_rid, v_item, coalesce((e ->> 'is_service')::boolean, false));
+       e -> 'supply', v_kind, v_site, v_rkind, v_rid, v_item, coalesce((e ->> 'is_service')::boolean, false), v_price);
   end loop;
 end;
 $function$

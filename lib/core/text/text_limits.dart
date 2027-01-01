@@ -128,7 +128,8 @@ abstract final class TextLimits {
   /// The description of a purchase line (purchase_lines.description).
   static const int purchaseLineDescription = 500;
 
-  /// The reason a purchase is rejected (decide_purchase_v1).
+  /// The reason a purchase is rejected, or an applied credit note taken back (decide_purchase_v1,
+  /// take_back_supplier_credit_note_v1).
   static const int purchaseRejectReason = 300;
 
   /// The reason a payment allocation is reversed (reverse_purchase_allocation_v1).

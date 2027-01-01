@@ -13,7 +13,10 @@ DemoOrderGoods _lot(String id, int net, {double? rate, int each = 635}) => (
   orderId: 'order',
   lineNo: 1,
   itemId: 'coffee',
+  lotId: null,
+  quantity: ExactQuantity.parse('$net').scaled(1, each, round: true).value!,
   netMinor: net,
+  orderMinor: net,
   unit: 'piece',
   unitPriceMinor: each,
   ratePercent: rate,
@@ -56,6 +59,7 @@ List<int?> _costs(List<DemoOrderGoods> goods, List<PurchaseDetail> documents, {b
     documents: documents,
     orderOf: {for (final d in documents) d.summary.id: 'order'},
     deductsVat: deductsVat,
+    sentBack: (_) => ExactQuantity.zero,
   );
   return [for (final g in goods) cost.of(g.movementId)?.totalMinor];
 }

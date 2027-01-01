@@ -31,6 +31,7 @@ import 'purchase_new_account.dart';
 import 'purchase_recurring_offer.dart';
 import 'purchase_status_chips.dart';
 import 'purchase_withdrawal_links.dart';
+import 'supplier_credit_note_applied.dart';
 import 'supplier_credit_note_links.dart';
 import 'supplier_credit_note_opener.dart';
 
@@ -157,6 +158,7 @@ class PurchaseDetailView extends ConsumerWidget {
                 l10n.purchasesTaxNotStated,
               // #2573 — what it is for and where its cost belongs.
               purchasePurposeLabel(l10n, line.purpose),
+              if (line.priceOnly) l10n.supplierCreditNotePriceHint,
               if (line.placeName.isNotEmpty) line.placeName,
             ].join(' · '),
           ),
@@ -200,6 +202,7 @@ class PurchaseDetailView extends ConsumerWidget {
       if (s.kind == PurchaseKind.bill)
         for (final o in detail.obligations)
           PurchaseClaimSteps(workspaceId: workspaceId, claim: o, canPay: canPay, canRelease: canDecide, onCredit: onCredit),
+      SupplierCreditNoteApplied(workspaceId: workspaceId, detail: detail, canDecide: canDecide),
       SupplierCreditNoteLinks(workspaceId: workspaceId, detail: detail, canDecide: canDecide),
       PurchaseLineMatchSection(workspaceId: workspaceId, bill: s, canCapture: canCapture, canDecide: canDecide), // #4964
       PurchaseBankLinesSection(workspaceId: workspaceId, purchaseId: purchaseId), // #5201

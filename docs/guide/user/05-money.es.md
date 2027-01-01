@@ -599,6 +599,7 @@ Un proveedor devuelve parte de una factura, por ejemplo por mercancía que usted
 **Conviene saber**
 
 - **¿No puede aplicarlo usted?** Entonces solo está **Guardar borrador**, y el formulario dice quién puede aplicarlo. Esa persona abre el borrador en **Compras** y toca **Aplicar a su factura**. Registrarlo requiere **Registrar facturas de proveedor**, aplicarlo requiere **Aprobar gastos**.
+- **¿El proveedor solo ha bajado el precio?** En esa línea, elija **El precio** en **¿Por qué es el abono?** e introduzca el **Importe sin IVA**: no se devuelve ningún artículo, y la página del abono dice si los artículos en stock valen menos.
 - **Una factura retenida** se libera sola en cuanto lo que todavía cobra coincide con la mercancía aceptada.
 - **Una factura pagada** sigue pagada: el proveedor le debe lo que el abono devuelve. Cuando llegue el dinero, elija el abono en ese movimiento: véase [Asignar los movimientos bancarios](help:user.money.bank.lines).
 - **La factura y sus abonos se nombran entre sí.** La factura los muestra en **Abonos de esta factura**, cada uno como **Aplicado**, **Aún no aplicado** o **Retirado**; el abono nombra la factura que corrige. Toque uno para abrirlo. Mientras un borrador ya devuelva toda la mercancía rechazada, el pedido muestra en su lugar **Abrir el borrador del abono**.
