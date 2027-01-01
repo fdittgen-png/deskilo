@@ -6,6 +6,9 @@
 // remains to pay of the invoices is added as their own rows show it.
 import 'package:deskilo/core/ui/kit/records_table.dart';
 import 'package:deskilo/core/ui/kit/records_table_footer.dart';
+import 'package:deskilo/features/money/application/receivables_answers.dart';
+import 'package:deskilo/features/money/domain/dunning.dart';
+import 'package:deskilo/features/money/presentation/invoicing/receivables_adapter.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_remaining_column.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -96,6 +99,51 @@ void main() {
       for (final i in all) i.id: tester.widget<Text>(_k('invoice-remaining-${i.id}')).data,
     };
     expect(shown.values, ['€100.00', 'CHF\u00a0166.00', '€0.00', '€0.00'], reason: '$shown');
-    expect(totalsByCurrency(all, column.sumOf!), {'EUR': 10000, 'CHF': 16600});
+    final [owed, back] = column.sums;
+    expect((owed.label, back.label), ('Owed to you', 'You owe'), reason: 'the first is named as page Invoices names it');
+    expect(totalsByCurrency(all, owed.of), {'EUR': 10000, 'CHF': 16600});
+    expect(totalsByCurrency(all, back.of), isEmpty, reason: 'nothing was paid, so nothing is given back');
+  });
+
+  testWidgets('a credit note with money to give back is a sum of its own, and the first one is "Owed to you" of page Invoices', (tester) async {
+    final money = DemoMoney();
+    for (final member in ['member-1', 'member-2']) {
+      await money.invoiceCommands.createInvoice(workspaceId: 'ws-1', memberId: member, period: kTestPeriod);
+    }
+    final paid = money.invoices[1];
+    final note = paid.copyWith(id: 'note', number: 'AV-1', creditOfInvoiceId: paid.id, lines: const [], totalCents: -paid.totalCents);
+    final all = [...money.invoices, note];
+    final matches = {
+      paid.id: InvoiceMatch(
+        invoiceId: paid.id,
+        paidCents: paid.totalCents,
+        resolution: MatchResolution.exact.wire,
+        matchedAt: kTestNow,
+      ),
+    };
+    late RecordColumn<Invoice> column;
+    late RecordColumn<Invoice> own;
+    await pumpApp(
+      tester,
+      Builder(
+        builder: (context) {
+          column = invoiceRemainingColumn(context, all: all, matches: matches);
+          own = invoiceRemainingColumn(context, all: all, matches: matches, forCustomer: true);
+          return const SizedBox();
+        },
+      ),
+    );
+    final [owed, back] = column.sums;
+    final receivables = ReceivablesReader(
+      matches: matches,
+      reminders: const {},
+      rules: DunningRules.defaults,
+      now: kTestNow,
+      dayOf: (at) => DateTime(at.year, at.month, at.day),
+    ).read(all);
+    final page = owedOf(receivables, kTestNow).single;
+    expect(totalsByCurrency(all, owed.of), {page.currency: page.totalMinor});
+    expect(totalsByCurrency(all, back.of), {page.currency: paid.totalCents});
+    expect([for (final s in own.sums) s.label], ['Remaining to pay', 'Owed to you'], reason: 'the customer reads the same sums from the other side');
   });
 }

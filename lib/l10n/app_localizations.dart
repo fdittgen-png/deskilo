@@ -8822,17 +8822,17 @@ abstract class AppLocalizations {
   /// **'Paid out (recorded)'**
   String get biCashOutflowsTitle;
 
-  /// An estimated change beside the period it is compared with, or in brackets inside a sentence: "+12 % at this pace". The change arrives already formatted.
-  ///
-  /// In en, this message translates to:
-  /// **'{change} at this pace'**
-  String biChangeAtPace(String change);
-
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
   /// **'{value} pp'**
   String biChangePoints(String value);
+
+  /// A change beside the name of an earlier period: only the same days of it are compared.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} on the same days'**
+  String biChangeSameDays(String change);
 
   /// #3767 A chip on a dashboard figure: the change against the previous period, e.g. "+12 % vs previous period". The change arrives already formatted.
   ///
@@ -10721,6 +10721,12 @@ abstract class AppLocalizations {
   /// **'Same period last year'**
   String get biKindYearAgo;
 
+  /// The amount of the month before, where a comparison with the running month would say nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month {value}'**
+  String biLastMonthWas(String value);
+
   /// Business analytics dashboard: biNarrativeDown
   ///
   /// In en, this message translates to:
@@ -10757,41 +10763,11 @@ abstract class AppLocalizations {
   /// **'not offered by the analyses shown'**
   String get biNotOffered;
 
-  /// Business analytics dashboard: biOnPace
-  ///
-  /// In en, this message translates to:
-  /// **'on pace'**
-  String get biOnPace;
-
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
   /// **'Open the source'**
   String get biOpenSource;
-
-  /// On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded
-  ///
-  /// In en, this message translates to:
-  /// **'{change} (invoices only)'**
-  String biPaceInvoicesOnly(String change);
-
-  /// A comparison while the period is still running: the change the period is heading for against the previous one, e.g. "At this pace +12 % vs previous period". The change arrives already formatted.
-  ///
-  /// In en, this message translates to:
-  /// **'At this pace {change} vs previous period'**
-  String biPaceVsPrevious(String change);
-
-  /// A comparison while the period is still running: the change the period is heading for against the same period last year. The change arrives already formatted.
-  ///
-  /// In en, this message translates to:
-  /// **'At this pace {change} vs last year'**
-  String biPaceVsYearAgo(String change);
-
-  /// On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded
-  ///
-  /// In en, this message translates to:
-  /// **'{change} (invoices and till)'**
-  String biPaceWithTill(String change);
 
   /// Shown as a text in capacity evidence (workspace).
   ///
@@ -10822,6 +10798,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Business analytics'**
   String get biPdfTitle;
+
+  /// The same for a quarter or a year.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous period {value}'**
+  String biPreviousPeriodWas(String value);
 
   /// #2581 analytical report print layout and exports
   ///
@@ -11210,7 +11192,7 @@ abstract class AppLocalizations {
   /// Business analytics dashboard: biProvisionalNote
   ///
   /// In en, this message translates to:
-  /// **'Provisional: the period is not over, so this change is an estimate.'**
+  /// **'Provisional: the period is not over, so this change will still move.'**
   String get biProvisionalNote;
 
   /// #2582 purchase analytics
@@ -11607,6 +11589,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The sales in it are the invoices and the sales at the till, less corrections. An invoice paid at the till counts once, as the invoice.'**
   String get biSalesWithTill;
+
+  /// A change of a figure of a period that still runs, against the same days of the period before.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} vs the same days of the previous period'**
+  String biSameDaysVsPrevious(String change);
+
+  /// The same against the same days one year earlier.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} vs the same days last year'**
+  String biSameDaysVsYearAgo(String change);
 
   /// Business analytics dashboard: biSeatCentre
   ///
@@ -12276,6 +12270,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Week {week}, {year} ({from} – {to})'**
   String biWeek(String week, String year, String from, String to);
+
+  /// The amount of the same period one year earlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year {value}'**
+  String biYearAgoWas(String value);
 
   /// Bill line for priced seat accessories charged per booked half-day (#170), shown only when the amount is non-zero; the amount renders trailing
   ///
@@ -93848,6 +93848,12 @@ abstract class AppLocalizations {
   /// **'old data, delete after a move, moved business'**
   String get searchWordsSettingInstanceOldRecords;
 
+  /// Other words people type to find that setting, separated by commas.
+  ///
+  /// In en, this message translates to:
+  /// **'comparison, percentage, previous month, figures, overview'**
+  String get searchWordsSettingKpiFewDays;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Default currency"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -100537,6 +100543,12 @@ abstract class AppLocalizations {
   /// **'Fixed by the platform: the longest period one capacity figure may cover. It bounds the query.'**
   String get settingHintKpiCapacityRangeDays;
 
+  /// Explains that setting.
+  ///
+  /// In en, this message translates to:
+  /// **'When more than half of a month is invoiced or received on this many days, the running month is shown beside the amount of the month before, without a percentage.'**
+  String get settingHintKpiFewDays;
+
   /// #2487 settings: Setting hint.
   ///
   /// In en, this message translates to:
@@ -101886,6 +101898,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Capacity figure range'**
   String get settingLabelKpiCapacityRangeDays;
+
+  /// Name of the setting: on how many days most of a month may fall before a running month is no longer compared in percent.
+  ///
+  /// In en, this message translates to:
+  /// **'Days on which most of a month may fall'**
+  String get settingLabelKpiFewDays;
 
   /// #2487 settings: Setting label.
   ///

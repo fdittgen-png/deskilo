@@ -2687,8 +2687,8 @@
   "@biCashOutflowsTitle": {
     "description": "#2582 purchase analytics"
   },
-  "biChangeAtPace": "{change} a este ritmo",
   "biChangePoints": "{value} p. p.",
+  "biChangeSameDays": "{change} en los mismos días",
   "biChangeVsPrevious": "{change} vs periodo anterior",
   "biChangeVsYearAgo": "{change} vs año pasado",
   "biCollectionCentre": "de lo facturado",
@@ -3696,6 +3696,7 @@
   "@biKindYearAgo": {
     "description": "Business analytics dashboard: biKindYearAgo"
   },
+  "biLastMonthWas": "Mes pasado {value}",
   "biNarrativeDown": "Más bajo que {label} ({change}).",
   "@biNarrativeDown": {
     "description": "Business analytics dashboard: biNarrativeDown",
@@ -3735,15 +3736,7 @@
   },
   "biNoSameWeek": "El año anterior no tiene semana 53: no hay una misma semana con la que comparar.",
   "biNotOffered": "no lo ofrecen los análisis mostrados",
-  "biOnPace": "al ritmo actual",
-  "@biOnPace": {
-    "description": "Business analytics dashboard: biOnPace"
-  },
   "biOpenSource": "Abrir la fuente",
-  "biPaceInvoicesOnly": "{change} (solo facturas)",
-  "biPaceVsPrevious": "A este ritmo {change} vs periodo anterior",
-  "biPaceVsYearAgo": "A este ritmo {change} vs año pasado",
-  "biPaceWithTill": "{change} (facturas y caja)",
   "biPastBasis": "Recalculado con los datos disponibles hoy, no con los conocidos entonces.",
   "biPdfEstimateNote": "Las líneas discontinuas y las bandas sombreadas son estimaciones de periodos pasados, no mediciones.",
   "@biPdfEstimateNote": {
@@ -3766,6 +3759,7 @@
   "@biPdfTitle": {
     "description": "Business analytics dashboard: biPdfTitle"
   },
+  "biPreviousPeriodWas": "Periodo anterior {value}",
   "biPrintColBasis": "Compuesto de",
   "@biPrintColBasis": {
     "description": "#2581 analytical report print layout and exports"
@@ -3988,7 +3982,7 @@
   "@biProjectionTitle": {
     "description": "Business analytics dashboard: biProjectionTitle"
   },
-  "biProvisionalNote": "Provisional: el periodo no ha terminado, este cambio es una estimación.",
+  "biProvisionalNote": "Provisional: el periodo no ha terminado, este cambio todavía puede variar.",
   "@biProvisionalNote": {
     "description": "Business analytics dashboard: biProvisionalNote"
   },
@@ -4170,6 +4164,8 @@
   "biSalesTillCurrency": "Un recibo de la caja está en otra moneda; los importes en monedas distintas no se suman, así que no se muestra ninguno.",
   "biSalesTillLines": "Las líneas de un recibo de la caja faltan o no suman su total. No se puede leer lo vendido sin impuestos, así que no se muestra ningún importe.",
   "biSalesWithTill": "Las ventas que contiene son las facturas y las ventas en la caja, menos las correcciones. Una factura pagada en la caja cuenta una vez, como factura.",
+  "biSameDaysVsPrevious": "{change} vs los mismos días del periodo anterior",
+  "biSameDaysVsYearAgo": "{change} vs los mismos días del año pasado",
   "biSeatCentre": "del tiempo total de puestos",
   "@biSeatCentre": {
     "description": "Business analytics dashboard: biSeatCentre"
@@ -4333,6 +4329,7 @@
   "biViewsMine": "Mis vistas",
   "biViewsTeam": "Vistas del equipo",
   "biWeek": "Semana {week}, {year} ({from} – {to})",
+  "biYearAgoWas": "Año pasado {value}",
   "billAccessorySupplements": "Suplementos de accesorios",
   "billBalanceIncomplete": "Un documento de este mes está pendiente de verificación: lo que queda por pagar en él no está incluido en este saldo.",
   "@billBalanceIncomplete": {
@@ -30885,6 +30882,7 @@
   "searchWordsSettingInstanceLinks": "otro servidor, dirección del servidor, conectar, invitación, mensaje",
   "searchWordsSettingInstanceMoveRest": "mudanza, otro servidor, última copia, reposo",
   "searchWordsSettingInstanceOldRecords": "datos antiguos, borrar tras la mudanza, empresa trasladada",
+  "searchWordsSettingKpiFewDays": "comparación, porcentaje, mes anterior, cifras, resumen",
   "searchWordsSettingLocaleDefaultCurrency": "euro, dólar, libra, divisa",
   "searchWordsSettingMenuMemberFirstActivity": "página de inicio, pantalla inicial, portada",
   "searchWordsSettingMenuStaffFirstActivity": "página de inicio, pantalla inicial, portada",
@@ -32845,6 +32843,7 @@
   "@settingHintKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintKpiFewDays": "Cuando más de la mitad de un mes se factura o se cobra en este número de días, el mes en curso se muestra junto al importe del mes anterior, sin porcentaje.",
   "settingHintKpiFinanceRangeMonths": "Fijado por la plataforma: los meses posteriores al primero que puede abarcar un indicador financiero (23 significa 24 meses en total). Acota la consulta.",
   "@settingHintKpiFinanceRangeMonths": {
     "description": "#2487 settings: Setting hint."
@@ -33265,6 +33264,7 @@
   "@settingLabelKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelKpiFewDays": "Días en los que cae la mayor parte de un mes",
   "settingLabelKpiFinanceRangeMonths": "Periodo del indicador financiero",
   "@settingLabelKpiFinanceRangeMonths": {
     "description": "#2487 settings: Setting label."

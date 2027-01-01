@@ -361,6 +361,7 @@ class MyInvoicesTable extends ConsumerWidget {
           context,
           all: invoicesAsync.requireValue,
           matches: matches,
+          forCustomer: true,
         ),
       ],
     );

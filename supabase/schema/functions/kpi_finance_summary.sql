@@ -83,6 +83,7 @@ begin
     'quality', to_jsonb(v_quality),
     'reasons', to_jsonb(v_reasons),
     'last_change_at', v_last,
-    'computed_at', public.business_now(p_workspace_id)) || public.kpi_till_figures(p_workspace_id, v_start, v_end, v_currency);
+    'computed_at', public.business_now(p_workspace_id)) || public.kpi_till_figures(p_workspace_id, v_start, v_end, v_currency)
+    || public.kpi_same_days(p_workspace_id, p_from, p_to, v_tz);
 end
 $function$

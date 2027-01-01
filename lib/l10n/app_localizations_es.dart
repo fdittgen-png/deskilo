@@ -6225,13 +6225,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biCashOutflowsTitle => 'Pagado (registrado)';
 
   @override
-  String biChangeAtPace(String change) {
-    return '$change a este ritmo';
+  String biChangePoints(String value) {
+    return '$value p. p.';
   }
 
   @override
-  String biChangePoints(String value) {
-    return '$value p. p.';
+  String biChangeSameDays(String change) {
+    return '$change en los mismos días';
   }
 
   @override
@@ -7541,6 +7541,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biKindYearAgo => 'Mismo periodo del año pasado';
 
   @override
+  String biLastMonthWas(String value) {
+    return 'Mes pasado $value';
+  }
+
+  @override
   String biNarrativeDown(String label, String change) {
     return 'Más bajo que $label ($change).';
   }
@@ -7566,30 +7571,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biNotOffered => 'no lo ofrecen los análisis mostrados';
 
   @override
-  String get biOnPace => 'al ritmo actual';
-
-  @override
   String get biOpenSource => 'Abrir la fuente';
-
-  @override
-  String biPaceInvoicesOnly(String change) {
-    return '$change (solo facturas)';
-  }
-
-  @override
-  String biPaceVsPrevious(String change) {
-    return 'A este ritmo $change vs periodo anterior';
-  }
-
-  @override
-  String biPaceVsYearAgo(String change) {
-    return 'A este ritmo $change vs año pasado';
-  }
-
-  @override
-  String biPaceWithTill(String change) {
-    return '$change (facturas y caja)';
-  }
 
   @override
   String get biPastBasis =>
@@ -7609,6 +7591,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biPdfTitle => 'Análisis de actividad';
+
+  @override
+  String biPreviousPeriodWas(String value) {
+    return 'Periodo anterior $value';
+  }
 
   @override
   String get biPrintColBasis => 'Compuesto de';
@@ -7866,7 +7853,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biProvisionalNote =>
-      'Provisional: el periodo no ha terminado, este cambio es una estimación.';
+      'Provisional: el periodo no ha terminado, este cambio todavía puede variar.';
 
   @override
   String get biPurchasesApDefinition =>
@@ -8149,6 +8136,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get biSalesWithTill =>
       'Las ventas que contiene son las facturas y las ventas en la caja, menos las correcciones. Una factura pagada en la caja cuenta una vez, como factura.';
+
+  @override
+  String biSameDaysVsPrevious(String change) {
+    return '$change vs los mismos días del periodo anterior';
+  }
+
+  @override
+  String biSameDaysVsYearAgo(String change) {
+    return '$change vs los mismos días del año pasado';
+  }
 
   @override
   String get biSeatCentre => 'del tiempo total de puestos';
@@ -8679,6 +8676,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String biWeek(String week, String year, String from, String to) {
     return 'Semana $week, $year ($from – $to)';
+  }
+
+  @override
+  String biYearAgoWas(String value) {
+    return 'Año pasado $value';
   }
 
   @override
@@ -62793,6 +62795,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'datos antiguos, borrar tras la mudanza, empresa trasladada';
 
   @override
+  String get searchWordsSettingKpiFewDays =>
+      'comparación, porcentaje, mes anterior, cifras, resumen';
+
+  @override
   String get searchWordsSettingLocaleDefaultCurrency =>
       'euro, dólar, libra, divisa';
 
@@ -67218,6 +67224,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Fijado por la plataforma: el periodo más largo que puede abarcar un indicador de capacidad. Acota la consulta.';
 
   @override
+  String get settingHintKpiFewDays =>
+      'Cuando más de la mitad de un mes se factura o se cobra en este número de días, el mes en curso se muestra junto al importe del mes anterior, sin porcentaje.';
+
+  @override
   String get settingHintKpiFinanceRangeMonths =>
       'Fijado por la plataforma: los meses posteriores al primero que puede abarcar un indicador financiero (23 significa 24 meses en total). Acota la consulta.';
 
@@ -68087,6 +68097,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelKpiCapacityRangeDays =>
       'Periodo del indicador de capacidad';
+
+  @override
+  String get settingLabelKpiFewDays =>
+      'Días en los que cae la mayor parte de un mes';
 
   @override
   String get settingLabelKpiFinanceRangeMonths =>

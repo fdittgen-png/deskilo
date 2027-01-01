@@ -155,6 +155,14 @@ class DemoBiExportRepository implements BiExportRepository {
       'till_sales': till.sales,
       'till_received_minor': '${till.receivedMinor}',
     },
+    if (k.sameDays case final days?)
+      'same_days': {
+        'invoiced_minor': '${days.invoicedMinor}',
+        'credit_notes_minor': '${days.creditNotesMinor}',
+        'collected_minor': '${days.collectedMinor}',
+        'few_days_invoiced_minor': '${days.fewDaysInvoicedMinor}',
+        'few_days_collected_minor': '${days.fewDaysCollectedMinor}',
+      },
     'quality': _quality(k.quality),
     'reasons': k.reasons,
     'computed_at': k.computedAt.toUtc().toIso8601String(),

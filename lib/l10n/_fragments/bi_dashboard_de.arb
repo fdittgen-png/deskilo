@@ -177,18 +177,11 @@
   "@biShareByLevel": {
     "description": "Business analytics dashboard: biShareByLevel"
   },
-  "biProvisionalNote": "Vorläufig: Die Periode ist noch nicht vorbei, diese Veränderung ist eine Schätzung.",
+  "biProvisionalNote": "Vorläufig: Die Periode ist noch nicht vorbei, diese Veränderung bewegt sich noch.",
   "@biProvisionalNote": {
     "description": "Business analytics dashboard: biProvisionalNote"
   },
-  "biOnPace": "im aktuellen Tempo",
-  "@biOnPace": {
-    "description": "Business analytics dashboard: biOnPace"
-  },
   "biChangeVsPrevious": "{change} gg. Vorperiode",
   "biChangeVsYearAgo": "{change} gg. Vorjahr",
-  "biPaceVsPrevious": "Bei diesem Tempo {change} gg. Vorperiode",
-  "biPaceVsYearAgo": "Bei diesem Tempo {change} gg. Vorjahr",
-  "biChangeAtPace": "{change} bei diesem Tempo",
   "biHowCounted": "So wird gezählt"
 }

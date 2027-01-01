@@ -186,6 +186,8 @@ abstract final class SettingDefaults {
   static const int instanceOldRecordsDays = 30;
   /// `kpi.capacity_range_days`
   static const int kpiCapacityRangeDays = 400;
+  /// `kpi.few_days`
+  static const int kpiFewDays = 3;
   /// `kpi.finance_range_months`
   static const int kpiFinanceRangeMonths = 23;
   /// `locale.default_country`

@@ -6177,13 +6177,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biCashOutflowsTitle => 'Paid out (recorded)';
 
   @override
-  String biChangeAtPace(String change) {
-    return '$change at this pace';
+  String biChangePoints(String value) {
+    return '$value pp';
   }
 
   @override
-  String biChangePoints(String value) {
-    return '$value pp';
+  String biChangeSameDays(String change) {
+    return '$change on the same days';
   }
 
   @override
@@ -7487,6 +7487,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biKindYearAgo => 'Same period last year';
 
   @override
+  String biLastMonthWas(String value) {
+    return 'Last month $value';
+  }
+
+  @override
   String biNarrativeDown(String label, String change) {
     return 'Lower than $label ($change).';
   }
@@ -7512,30 +7517,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biNotOffered => 'not offered by the analyses shown';
 
   @override
-  String get biOnPace => 'on pace';
-
-  @override
   String get biOpenSource => 'Open the source';
-
-  @override
-  String biPaceInvoicesOnly(String change) {
-    return '$change (invoices only)';
-  }
-
-  @override
-  String biPaceVsPrevious(String change) {
-    return 'At this pace $change vs previous period';
-  }
-
-  @override
-  String biPaceVsYearAgo(String change) {
-    return 'At this pace $change vs last year';
-  }
-
-  @override
-  String biPaceWithTill(String change) {
-    return '$change (invoices and till)';
-  }
 
   @override
   String get biPastBasis =>
@@ -7555,6 +7537,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biPdfTitle => 'Business analytics';
+
+  @override
+  String biPreviousPeriodWas(String value) {
+    return 'Previous period $value';
+  }
 
   @override
   String get biPrintColBasis => 'Made of';
@@ -7813,7 +7800,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biProvisionalNote =>
-      'Provisional: the period is not over, so this change is an estimate.';
+      'Provisional: the period is not over, so this change will still move.';
 
   @override
   String get biPurchasesApDefinition =>
@@ -8094,6 +8081,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get biSalesWithTill =>
       'The sales in it are the invoices and the sales at the till, less corrections. An invoice paid at the till counts once, as the invoice.';
+
+  @override
+  String biSameDaysVsPrevious(String change) {
+    return '$change vs the same days of the previous period';
+  }
+
+  @override
+  String biSameDaysVsYearAgo(String change) {
+    return '$change vs the same days last year';
+  }
 
   @override
   String get biSeatCentre => 'of all seat time';
@@ -8622,6 +8619,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String biWeek(String week, String year, String from, String to) {
     return 'Week $week, $year ($from – $to)';
+  }
+
+  @override
+  String biYearAgoWas(String value) {
+    return 'Last year $value';
   }
 
   @override
@@ -62382,6 +62384,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'old data, delete after a move, moved business';
 
   @override
+  String get searchWordsSettingKpiFewDays =>
+      'comparison, percentage, previous month, figures, overview';
+
+  @override
   String get searchWordsSettingLocaleDefaultCurrency => 'euro, pound, dollar';
 
   @override
@@ -66779,6 +66785,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fixed by the platform: the longest period one capacity figure may cover. It bounds the query.';
 
   @override
+  String get settingHintKpiFewDays =>
+      'When more than half of a month is invoiced or received on this many days, the running month is shown beside the amount of the month before, without a percentage.';
+
+  @override
   String get settingHintKpiFinanceRangeMonths =>
       'Fixed by the platform: the months beyond the first that one finance figure may span (23 means 24 months in all). It bounds the query.';
 
@@ -67631,6 +67641,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelKpiCapacityRangeDays => 'Capacity figure range';
+
+  @override
+  String get settingLabelKpiFewDays => 'Days on which most of a month may fall';
 
   @override
   String get settingLabelKpiFinanceRangeMonths => 'Finance figure range';

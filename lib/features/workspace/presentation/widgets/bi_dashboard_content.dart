@@ -94,13 +94,7 @@ class _DashboardBuilder {
     required this.from,
     required this.to,
     required this.now,
-  }) : agg = module.aggregation {
-    // What the present is judged by (biBasis, shared with the overview's tiles).
-    final judged = biBasis(series.current, from: from, to: to, now: now, aggregation: agg, dateBasis: _dateBasis);
-    rate = judged.rate;
-    basis = judged.basis;
-    provisional = judged.provisional;
-  }
+  }) : agg = module.aggregation;
 
   static const _need = 4;
 
@@ -118,9 +112,12 @@ class _DashboardBuilder {
   final DateTime to;
   final DateTime now;
   final KpiAggregation agg;
-  late final BiRunRate? rate;
-  late final num? basis;
-  late final bool provisional;
+
+  /// Where the running period is heading, as an estimate beside the figure. None where most of the period before fell on a
+  /// few days: then a share of the days gone by is no share of the amount.
+  late final BiRunRate? rate = (series.previous?.sameDays?.onFewDays ?? false) || _dateBasis == KpiDateBasis.occurrenceDue
+      ? null
+      : runRateOf(series.current, from: from, to: to, now: now, aggregation: agg);
 
   String format(num v) => view.value(v, locale, result.currency);
   String periodLabel(BiPeriod p) => biPeriodLabel(p, l10n, locale);
@@ -132,15 +129,22 @@ class _DashboardBuilder {
     BiBarKind.yearAgo => l10n.biKindYearAgo,
   };
 
-  /// The change without the period it is against, which stands beside it: an
-  /// estimate says so.
-  String judgedText(BiChange c) =>
-      provisional ? l10n.biChangeAtPace(changeText(c)) : changeText(c);
+  /// The change without the period it is against, which stands beside it: of the same days it says so.
+  String judgedText(BiCompared c) =>
+      c.against == BiAgainst.sameDays ? l10n.biChangeSameDays(changeText(c.change)) : changeText(c.change);
 
-  BiChange against(BiSeriesPoint? past) =>
-      past == null || !past.complete
-      ? const BiChange()
-      : changeBetween(basis, past.value, agg);
+  /// The present against [past]; null when there is nothing to compare with.
+  BiCompared? against(BiSeriesPoint? past) =>
+      biCompared(series.current, past, aggregation: agg, dateBasis: _dateBasis);
+
+  /// The two earlier periods the present is held against, where they are there.
+  late final List<({BiBarKind kind, BiSeriesPoint past, BiCompared compared})> _comparisons = [
+    for (final (kind, past) in [
+      (BiBarKind.previous, series.previous),
+      (BiBarKind.yearAgo, series.yearAgo),
+    ])
+      if (against(past) case final compared?) (kind: kind, past: past!, compared: compared),
+  ];
 
   late final percent = NumberFormat.decimalPercentPattern(
     locale: locale,
@@ -151,36 +155,27 @@ class _DashboardBuilder {
       '${NumberFormat.decimalPatternDigits(locale: locale, decimalDigits: 1).format(v)} h';
 
   List<BiChipContent> chips() => [
-    for (final (kind, past) in [
-      (BiBarKind.previous, series.previous),
-      (BiBarKind.yearAgo, series.yearAgo),
-    ])
-      if (past != null && past.complete)
-        BiChipContent(
-          kind: kind,
-          direction: directionOf(against(past)),
-          label: biComparisonLabel(
-            changeText(against(past)),
-            l10n,
-            provisional: provisional,
-            yearAgo: kind == BiBarKind.yearAgo,
-          ),
+    for (final (:kind, :past, :compared) in _comparisons)
+      BiChipContent(
+        kind: kind,
+        direction: directionOf(compared.change),
+        label: biComparisonLabel(
+          changeText(compared.change),
+          l10n,
+          against: compared.against,
+          past: format(past.value!),
+          grain: result.period.grain,
+          yearAgo: kind == BiBarKind.yearAgo,
         ),
+      ),
   ];
 
   String? narrative() {
-    final lead = [
-      for (final (kind, past) in [
-        (BiBarKind.previous, series.previous),
-        (BiBarKind.yearAgo, series.yearAgo),
-      ])
-        if (past != null && past.complete && !against(past).undefined)
-          (kind, against(past)),
-    ].firstOrNull;
+    final lead = _comparisons.where((c) => !c.compared.change.undefined).firstOrNull;
     if (lead == null) return null;
-    final label = kindLabel(lead.$1).toLowerCase();
-    final words = judgedText(lead.$2);
-    return switch (directionOf(lead.$2)) {
+    final label = kindLabel(lead.kind).toLowerCase();
+    final words = judgedText(lead.compared);
+    return switch (directionOf(lead.compared.change)) {
       BiDirection.up => l10n.biNarrativeUp(label, words),
       BiDirection.down => l10n.biNarrativeDown(label, words),
       _ => l10n.biNarrativeFlat(label),
@@ -189,24 +184,10 @@ class _DashboardBuilder {
 
   List<BiBarContent> bars() => [
     for (final bar in comparisonBars(series))
-      BiBarContent(
-        bar: bar,
-        change: bar.kind == BiBarKind.current || bar.partial
-            ? null
-            : (() {
-                final c = against(
-                  BiSeriesPoint(period: bar.period, value: bar.value),
-                );
-                return c.undefined
-                    ? null
-                    : judgedText(c);
-              })(),
-        direction: bar.kind == BiBarKind.current || bar.partial
-            ? BiDirection.unknown
-            : directionOf(
-                against(BiSeriesPoint(period: bar.period, value: bar.value)),
-              ),
-      ),
+      if (_comparisons.where((c) => c.kind == bar.kind && !c.compared.change.undefined).firstOrNull?.compared case final compared?)
+        BiBarContent(bar: bar, change: judgedText(compared), direction: directionOf(compared.change))
+      else
+        BiBarContent(bar: bar, change: null, direction: BiDirection.unknown),
   ];
 
   List<BiCompositionContent> compositions() {
@@ -342,7 +323,7 @@ class _DashboardBuilder {
           if (line != _whyNone) line,
       ],
       narrative: narrative(),
-      provisionalNote: chipList.isNotEmpty && provisional
+      provisionalNote: _comparisons.any((c) => c.compared.provisional)
           ? l10n.biProvisionalNote
           : null,
       runRate: rate == null ? null : _drawnFrom(l10n.biRunRate(format(rate.projected))),

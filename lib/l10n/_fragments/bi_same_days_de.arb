@@ -1,0 +1,11 @@
+{
+  "biSameDaysVsPrevious": "{change} gg. dieselben Tage der Vorperiode",
+  "biSameDaysVsYearAgo": "{change} gg. dieselben Tage im Vorjahr",
+  "biChangeSameDays": "{change} an denselben Tagen",
+  "biLastMonthWas": "Letzter Monat {value}",
+  "biPreviousPeriodWas": "Vorperiode {value}",
+  "biYearAgoWas": "Vorjahr {value}",
+  "settingLabelKpiFewDays": "Tage, auf die der größte Teil eines Monats fällt",
+  "settingHintKpiFewDays": "Wird mehr als die Hälfte eines Monats an so vielen Tagen berechnet oder eingenommen, steht beim laufenden Monat der Betrag des Vormonats, ohne Prozentangabe.",
+  "searchWordsSettingKpiFewDays": "Vergleich, Prozent, Vormonat, Kennzahlen, Übersicht"
+}

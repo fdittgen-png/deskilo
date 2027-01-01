@@ -8284,20 +8284,20 @@
   "@biCashOutflowsTitle": {
     "description": "#2582 purchase analytics"
   },
-  "biChangeAtPace": "{change} at this pace",
-  "@biChangeAtPace": {
-    "description": "An estimated change beside the period it is compared with, or in brackets inside a sentence: \"+12 % at this pace\". The change arrives already formatted.",
-    "placeholders": {
-      "change": {
-        "type": "String"
-      }
-    }
-  },
   "biChangePoints": "{value} pp",
   "@biChangePoints": {
     "description": "#1923 B Web-BI toolbar and module section",
     "placeholders": {
       "value": {
+        "type": "String"
+      }
+    }
+  },
+  "biChangeSameDays": "{change} on the same days",
+  "@biChangeSameDays": {
+    "description": "A change beside the name of an earlier period: only the same days of it are compared.",
+    "placeholders": {
+      "change": {
         "type": "String"
       }
     }
@@ -9955,6 +9955,15 @@
   "@biKindYearAgo": {
     "description": "Business analytics dashboard: biKindYearAgo"
   },
+  "biLastMonthWas": "Last month {value}",
+  "@biLastMonthWas": {
+    "description": "The amount of the month before, where a comparison with the running month would say nothing.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "biNarrativeDown": "Lower than {label} ({change}).",
   "@biNarrativeDown": {
     "description": "Business analytics dashboard: biNarrativeDown",
@@ -10000,49 +10009,9 @@
   "@biNotOffered": {
     "description": "#1923 B Web-BI toolbar and module section"
   },
-  "biOnPace": "on pace",
-  "@biOnPace": {
-    "description": "Business analytics dashboard: biOnPace"
-  },
   "biOpenSource": "Open the source",
   "@biOpenSource": {
     "description": "#1923 B Web-BI toolbar and module section"
-  },
-  "biPaceInvoicesOnly": "{change} (invoices only)",
-  "@biPaceInvoicesOnly": {
-    "description": "On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded",
-    "placeholders": {
-      "change": {
-        "type": "String"
-      }
-    }
-  },
-  "biPaceVsPrevious": "At this pace {change} vs previous period",
-  "@biPaceVsPrevious": {
-    "description": "A comparison while the period is still running: the change the period is heading for against the previous one, e.g. \"At this pace +12 % vs previous period\". The change arrives already formatted.",
-    "placeholders": {
-      "change": {
-        "type": "String"
-      }
-    }
-  },
-  "biPaceVsYearAgo": "At this pace {change} vs last year",
-  "@biPaceVsYearAgo": {
-    "description": "A comparison while the period is still running: the change the period is heading for against the same period last year. The change arrives already formatted.",
-    "placeholders": {
-      "change": {
-        "type": "String"
-      }
-    }
-  },
-  "biPaceWithTill": "{change} (invoices and till)",
-  "@biPaceWithTill": {
-    "description": "On an overview tile, behind a comparison that is an estimate while the month runs; change is that comparison, already worded",
-    "placeholders": {
-      "change": {
-        "type": "String"
-      }
-    }
   },
   "biPastBasis": "Recomputed from records available now, not a snapshot of what was known then.",
   "@biPastBasis": {
@@ -10068,6 +10037,15 @@
   "biPdfTitle": "Business analytics",
   "@biPdfTitle": {
     "description": "Business analytics dashboard: biPdfTitle"
+  },
+  "biPreviousPeriodWas": "Previous period {value}",
+  "@biPreviousPeriodWas": {
+    "description": "The same for a quarter or a year.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   },
   "biPrintColBasis": "Made of",
   "@biPrintColBasis": {
@@ -10385,7 +10363,7 @@
   "@biProjectionTitle": {
     "description": "Business analytics dashboard: biProjectionTitle"
   },
-  "biProvisionalNote": "Provisional: the period is not over, so this change is an estimate.",
+  "biProvisionalNote": "Provisional: the period is not over, so this change will still move.",
   "@biProvisionalNote": {
     "description": "Business analytics dashboard: biProvisionalNote"
   },
@@ -10745,6 +10723,24 @@
   "biSalesWithTill": "The sales in it are the invoices and the sales at the till, less corrections. An invoice paid at the till counts once, as the invoice.",
   "@biSalesWithTill": {
     "description": "Under how the sales less costs are counted on the analysis page: which sales are in the figure, for a business that sells at a till"
+  },
+  "biSameDaysVsPrevious": "{change} vs the same days of the previous period",
+  "@biSameDaysVsPrevious": {
+    "description": "A change of a figure of a period that still runs, against the same days of the period before.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "biSameDaysVsYearAgo": "{change} vs the same days last year",
+  "@biSameDaysVsYearAgo": {
+    "description": "The same against the same days one year earlier.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
   },
   "biSeatCentre": "of all seat time",
   "@biSeatCentre": {
@@ -11395,6 +11391,15 @@
         "type": "String"
       },
       "to": {
+        "type": "String"
+      }
+    }
+  },
+  "biYearAgoWas": "Last year {value}",
+  "@biYearAgoWas": {
+    "description": "The amount of the same period one year earlier.",
+    "placeholders": {
+      "value": {
         "type": "String"
       }
     }
@@ -82219,6 +82224,10 @@
   "@searchWordsSettingInstanceOldRecords": {
     "description": "Everyday words that lead to the setting instance.old_records_days"
   },
+  "searchWordsSettingKpiFewDays": "comparison, percentage, previous month, figures, overview",
+  "@searchWordsSettingKpiFewDays": {
+    "description": "Other words people type to find that setting, separated by commas."
+  },
   "searchWordsSettingLocaleDefaultCurrency": "euro, pound, dollar",
   "@searchWordsSettingLocaleDefaultCurrency": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Default currency\"; words a person would type, not a translation"
@@ -87979,6 +87988,10 @@
   "@settingHintKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintKpiFewDays": "When more than half of a month is invoiced or received on this many days, the running month is shown beside the amount of the month before, without a percentage.",
+  "@settingHintKpiFewDays": {
+    "description": "Explains that setting."
+  },
   "settingHintKpiFinanceRangeMonths": "Fixed by the platform: the months beyond the first that one finance figure may span (23 means 24 months in all). It bounds the query.",
   "@settingHintKpiFinanceRangeMonths": {
     "description": "#2487 settings: Setting hint."
@@ -88878,6 +88891,10 @@
   "settingLabelKpiCapacityRangeDays": "Capacity figure range",
   "@settingLabelKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting label."
+  },
+  "settingLabelKpiFewDays": "Days on which most of a month may fall",
+  "@settingLabelKpiFewDays": {
+    "description": "Name of the setting: on how many days most of a month may fall before a running month is no longer compared in percent."
   },
   "settingLabelKpiFinanceRangeMonths": "Finance figure range",
   "@settingLabelKpiFinanceRangeMonths": {

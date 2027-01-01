@@ -197,44 +197,13 @@
   "@biShareByLevel": {
     "description": "Business analytics dashboard: biShareByLevel"
   },
-  "biProvisionalNote": "Provisional: the period is not over, so this change is an estimate.",
+  "biProvisionalNote": "Provisional: the period is not over, so this change will still move.",
   "@biProvisionalNote": {
     "description": "Business analytics dashboard: biProvisionalNote"
-  },
-  "biOnPace": "on pace",
-  "@biOnPace": {
-    "description": "Business analytics dashboard: biOnPace"
   },
   "biChangeVsPrevious": "{change} vs previous period",
   "@biChangeVsPrevious": {
     "description": "#3767 A chip on a dashboard figure: the change against the previous period, e.g. \"+12 % vs previous period\". The change arrives already formatted.",
-    "placeholders": {
-      "change": {
-        "type": "String"
-      }
-    }
-  },
-  "biPaceVsPrevious": "At this pace {change} vs previous period",
-  "@biPaceVsPrevious": {
-    "description": "A comparison while the period is still running: the change the period is heading for against the previous one, e.g. \"At this pace +12 % vs previous period\". The change arrives already formatted.",
-    "placeholders": {
-      "change": {
-        "type": "String"
-      }
-    }
-  },
-  "biPaceVsYearAgo": "At this pace {change} vs last year",
-  "@biPaceVsYearAgo": {
-    "description": "A comparison while the period is still running: the change the period is heading for against the same period last year. The change arrives already formatted.",
-    "placeholders": {
-      "change": {
-        "type": "String"
-      }
-    }
-  },
-  "biChangeAtPace": "{change} at this pace",
-  "@biChangeAtPace": {
-    "description": "An estimated change beside the period it is compared with, or in brackets inside a sentence: \"+12 % at this pace\". The change arrives already formatted.",
     "placeholders": {
       "change": {
         "type": "String"

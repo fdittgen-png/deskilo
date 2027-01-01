@@ -821,6 +821,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'the_same_days',
+    row: (
+      key: 'kpi.few_days',
+      type: 'int',
+      defaultValue: 3,
+      min: 1,
+      max: 10,
+      unit: 'days',
+      group: 'kpi',
+      scopes: ['platform', 'workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'decided 1 Jan 2027: the day of the monthly run, and two more',
+      note: 'When more than half of a month falls on this many days or fewer, a running month is shown beside the amount of the month before, without a percentage.',
+    ),
+  ),
+  (
     since: 'readiness_range_settings',
     row: (
       key: 'kpi.finance_range_months',

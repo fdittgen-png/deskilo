@@ -23,10 +23,12 @@ import 'kpi_descriptor.dart';
 import 'kpi_finance_till.dart';
 import 'kpi_overview.dart';
 import 'kpi_purchases.dart';
+import 'kpi_same_days.dart';
 
 export 'kpi_descriptor.dart';
 export 'kpi_finance_till.dart' show FinanceTillKpi;
 export 'kpi_refusals.dart';
+export 'kpi_same_days.dart' show BiSameDays, FinanceSameDaysKpi;
 
 /// #1921 — what a KPI discloses, and so who may read it.
 enum KpiDisclosure {
@@ -382,10 +384,14 @@ class FinanceSummaryKpi {
     required this.computedAt,
     this.lastChangeAt,
     this.till,
+    this.sameDays,
   });
 
   /// What the till sold and took in; null for a business that never sold at one, and from an older server.
   final FinanceTillKpi? till;
+
+  /// Of months that are over, what was there until the day that is now; null for other months, and from an older server.
+  final FinanceSameDaysKpi? sameDays;
 
   final String fromMonth;
   final String toMonth;
@@ -450,6 +456,7 @@ FinanceSummaryKpi financeSummaryFromJson(Map<String, dynamic> json) {
     creditNotesMinor: credit,
     collectedMinor: collected,
     till: financeTillFrom(JsonReader(json, context: 'kpi_finance_summary')),
+    sameDays: financeSameDaysFrom(JsonReader(json, context: 'kpi_finance_summary')),
     invoices: _count(json['invoices']),
     matches: _count(json['matches']),
     quality: {

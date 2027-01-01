@@ -18,6 +18,7 @@ String tillCashSettingLabel(
   'counter.refund_second_person_limit_minor' => l10n.settingLabelCounterRefundSecondPersonLimit,
   'counter.difference_second_person' => l10n.settingLabelCounterDifferenceSecondPerson,
   'counter.difference_second_person_limit_minor' => l10n.settingLabelCounterDifferenceSecondPersonLimit,
+  'kpi.few_days' => l10n.settingLabelKpiFewDays,
   'security.till_approval_minutes' => l10n.settingLabelSecurityTillApprovalMinutes,
   _ => rest(l10n, key),
 };
@@ -36,6 +37,7 @@ String? tillCashSettingHint(
   'counter.refund_second_person_limit_minor' => l10n.settingHintCounterRefundSecondPersonLimit,
   'counter.difference_second_person' => l10n.settingHintCounterDifferenceSecondPerson,
   'counter.difference_second_person_limit_minor' => l10n.settingHintCounterDifferenceSecondPersonLimit,
+  'kpi.few_days' => l10n.settingHintKpiFewDays,
   'security.till_approval_minutes' => l10n.settingHintSecurityTillApprovalMinutes,
   _ => rest(l10n, key),
 };
