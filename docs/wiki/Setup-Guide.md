@@ -234,6 +234,12 @@ The setup guide stays in the menu under **Workspace setup** > **Configure worksp
 
 The guide also says whether that first booking or invoice is really possible. A sentence such as **You can take your first booking.** means that DesKilo has just checked it. Otherwise the guide names the one thing that is missing, for example **Every class is full.**, with the button to the page where you put it right. **Could not be checked** means that nobody knows at the moment, so it is not a yes: tap **Try again**. The same line stands on the overview and under **Check and go live**.
 
+When everything that is needed is done, **Check and go live** has the button **Go live**. A test business without a real side becomes the real one itself: DesKilo asks **Declare this workspace real?** and, after your yes, the page says **This business is live.** Only the owner or a co-owner can do this.
+
+- Sample data has to go first. While there is some, the page says so and has **Clear sample data** in the place of the button.
+- A business that ever had a chosen date stays a test business. Begin for real in a new one.
+- In a pair, the test side stays a test. **Go live** takes you to the real side, where you choose under [Deployment](https://fdittgen-png.github.io/deskilo/#/deployment) what to copy. If **Deployments** is off there, tap **Switch it on** first.
+
 You want to know the shortest road to a space people can book. The app keeps a readiness list called **Setting up this space** and, on the Reserve screen, tells owners **Before anyone can book here** what is missing.
 
 *What must be there before the first booking*
@@ -301,7 +307,7 @@ You want a head start without being locked into someone else's choices. Where pl
 | Template | What it sets up |
 |---|---|
 | A tiny space | Two levels, four desks, eight seats, nothing else: enough to book, scan and browse from the first minute. |
-| Association de coworking (France) | Half days 7:00–13:00 and 13:00–19:00, Monday to Friday, public holidays, 50 % and 100 % memberships, two prepaid books of half-days (10 and 20), board roles (treasurer, secretary, room steward), a calendar for validations, and two floors ready to book. It also sets the workspace language to French and the VAT regime to *not subject to VAT*; only three words are renamed (Place, Étage, Réservations). The template's name is French in every app language. |
+| Association de coworking (France) | Half days 7:00–13:00 and 13:00–19:00, Monday to Friday, public holidays, 50 % and 100 % memberships, two prepaid books of half-days (10 and 20), board roles (treasurer, secretary, room steward), a calendar for validations, and two floors ready to book. Only three words are renamed (Place, Étage, Réservations). You say the language and the VAT status yourself. It is proposed in France; elsewhere it stands under **Show all**, and its prices in euros stay out where you count in another currency. The template's name is French in every app language. |
 | Yoga and movement studio | One room, three classes, a beginners' course, private lessons, a trial class and a pass for ten classes. |
 | Practice with appointments | One treatment room, a first and a follow-up appointment, a longer one, one by video, and a series of six treatments. |
 | Hair salon | Two chairs and five appointments from a haircut to colour, open from Tuesday to Saturday. |
@@ -316,6 +322,8 @@ You want a head start without being locked into someone else's choices. Where pl
 - Applying a template to a space that already has tariffs replaces its fee bands: use it on a new space.
 - The six configurations for a kind of business are written in the language in which you create the workspace. You can rename everything afterwards.
 - They state no price and no person. What has no price stays switched off until you set one, and at the end of the creation you read what is left to do: your prices, and who gives the classes or takes the appointments.
+- Every configuration works in every country. Where the app has no public holidays for yours, it says so at the end and leads you to the opening days; the closing days of another country are left out and named.
+- Used in a business that exists, a configuration changes neither its confirmed VAT status nor its language.
 - You can also take one later, in the [library of your workspace](User-Guide#workspace-library). What you already have under the same name stays as it is, with its price.
 - When a newer version of what you took is there, the library says so. Nothing is updated by itself.
 
@@ -562,7 +570,7 @@ You want the space to be shut on holidays without anyone booking them by mistake
 
 **Good to know**
 
-- Built-in holiday lists exist for France and Germany. For other countries switch on *Public holidays* and *Import public holidays* (open data, needs a connection). Nothing is created before you confirm.
+- Built-in holiday lists exist for France and Germany. For other countries the app says so and leads you on: to the import where *Import public holidays* is switched on (open data, needs a connection), otherwise you add the days one by one. Nothing is created before you confirm.
 - A booking on a closure day is refused, and the plan shows the day as closed with its reason.
 - A day that is closed already stays as it is: adding it again says so, and **Add public holidays** says how many days it created and how many were there. Everybody reads the names of the public holidays in their own language.
 - Months that are already invoiced are skipped, so add closure days before the month closes.
@@ -1570,6 +1578,7 @@ In this chapter:
 - Your legal identity, and the questions to bring to your accountant
 - Manual or automatic invoicing, reminders, and VAT in outline
 - The money decisions that cannot be taken back, and how to rehearse safely
+- A real month from the first day to the last, and how to go back to your old system
 
 <!-- anchor: setup.money.decide -->
 ### Decide first: do members pay, and who issues the invoices
@@ -1975,6 +1984,87 @@ You rehearse the whole money routine once, with nothing real at stake.
 A first month you have already seen, and a list of questions answered before they cost anything.
 
 **See also:** [The two environments](User-Guide#a-space-has-two-sides) · [Accounting exports](User-Guide#accounting-exports)
+
+<!-- anchor: setup.money.real-month -->
+### A real month, from the first day to the last
+
+**Audience:** Owner · Billing administrator
+
+You run your business with DesKilo for a whole month and want to know what to do on which day. You need no bookkeeping for it. What your own business has to do, your accountant tells you.
+
+The pages for the bank, for purchases and for stock are there once their features are on: see [Features](User-Guide#a-feature-switch). Try the month first in a test space, as in [a safe dry run](#a-safe-dry-run-in-a-test-space).
+
+<!-- anchor: setup.money.real-month.before -->
+#### Before the first day
+
+An invoice never changes once it is issued. So these things come first:
+
+1. Enter the address and the VAT number of your business in [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+2. If you charge VAT, set up your rates: see [Setting the rates](User-Guide#setting-the-rates).
+3. Open your items one by one and look at the VAT rate of each. A new item begins with the rate of the item you made last. If that was a book with a low rate, the mug after it begins with the low rate too.
+4. Add your bank account: see [Bank accounts](User-Guide#bank-accounts).
+5. Look at **Next number** for your invoices in [Number sequences](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences). The page has no field for another starting number. If you wrote invoices with another program before, enter a **Prefix** you never used there. Then no number exists twice.
+6. If you keep the books here: state your legal form and your registration number in [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity), because the accounting file needs both. Then open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart), add an account for the charges of your bank (627000 in France) and choose it for **Bank charges** under **Entry kinds**. Without it they stand among all other costs.
+
+<!-- anchor: setup.money.real-month.day -->
+#### Each day
+
+- *You sell something.* Write the invoice the same day. For goods, choose the item under **Sold from stock**: they then leave the stock with the invoice. See [A customer invoice without a month](User-Guide#a-customer-invoice-without-a-month).
+- *A customer pays by card*, and your payment provider is not connected to DesKilo. Leave the invoice open until the provider's money is on your bank statement. There you pay the invoice and book the provider's fee in one step. If you tap **Payment received** on the invoice before that, the fee is not booked with it.
+- *Goods arrive.* Record the delivery on its order, then the supplier's bill. See [Record a delivery](User-Guide#record-a-delivery).
+- *Goods come back.* Open the invoice, tap **More**, then **Issue a credit note**, and say where the goods go. See [Credit notes](User-Guide#credit-notes).
+
+<!-- anchor: setup.money.real-month.week -->
+#### Each week
+
+1. Download the file with your movements from your bank. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap **Import a statement**.
+2. Go through the movements until each one has its place. Money in pays an open invoice, money out pays an open bill. Everything else is under **Not an invoice**, bank charges for example. See [Map the bank movements](User-Guide#map-the-bank-movements). Your own money that you put in or took out is there too: see [Own money put in or taken out](User-Guide#own-money-put-in-or-taken-out).
+3. If a payment provider kept its fee, choose the invoices the money is for. Then tick the line that names the fee, such as **The bank kept a fee of €2.59**.
+4. If you do not know what a movement is, set it aside as **To clarify** and ask.
+5. Open [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices) and look at **Open**. Remind whoever is late: see [Share the reminders](User-Guide#share-the-reminders).
+6. Look at **To pay** in [Purchases](https://fdittgen-png.github.io/deskilo/#/money/purchases) and pay at your bank what is due. The payment is on your next statement, and there you match it to the bill.
+
+> **Careful** A movement that is set aside is not in the books. That is so for every kind, also for **Private**. Your accountant has to know about it.
+
+<!-- anchor: setup.money.real-month.end -->
+#### At the end of the month
+
+1. Import the last statement. The **Closing balance** DesKilo shows before the import must be the one your bank names.
+2. Read what customers still owe you, and what you still owe suppliers. Compare both with your papers.
+3. Count your stock and compare it with [the stock value](User-Guide#stock-value-and-where-goods-came-from). If a figure is wrong, put it right with a count: see [Returns, corrections and counts](User-Guide#returns-corrections-and-counts).
+4. Let DesKilo check the month: see [Does the period add up?](User-Guide#does-the-period-add-up).
+5. Open [VAT declaration](https://fdittgen-png.github.io/deskilo/#/vat-declarations), choose the month and tap **Prepare**. Read the VAT on your sales, the VAT to deduct and the amount to pay, and compare them with your invoices and bills. DesKilo sends nothing to the tax office.
+6. Open [Books](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart), go to **Journals and export** and make the accounting file. It holds the year so far, not the month alone. The first time, the page asks you a few things: see [The books](User-Guide#the-books).
+
+*Only in France:* the accounting file is called FEC. VAT on goods counts on the day of delivery, VAT on services on the day the customer pays, unless you chose otherwise. So the VAT of a month can differ from the VAT on its invoices: see [Goods and services in France](User-Guide#goods-and-services-in-france).
+
+<!-- anchor: setup.money.real-month.accountant -->
+#### What your accountant gets
+
+- The accounting file.
+- Your invoices and the bills of your suppliers. A bill you typed holds the figures and not the paper, so hand over the paper or the PDF too.
+- The bank statements: **Download the original file** stands beside each one.
+- The list of the movements you set aside. It stands in the **Bank reconciliation report**, which you open from each statement.
+
+One thing DesKilo does not book, so your accountant does: the fees a payment provider kept, when you set its payout aside.
+
+Ask your accountant how often they want all this, and whether anything is missing.
+
+<!-- anchor: setup.money.real-month.back -->
+#### If you go back to your old system
+
+1. Choose the last day with DesKilo, best the last day of a month. The old system goes on from the day after. Ask your accountant whether the day suits.
+2. Switch off what runs by itself: **Issue automatically** in the [Invoice schedule](User-Guide#invoice-schedule) and [Automatic reminders](User-Guide#automatic-reminders).
+3. Finish the month as described above, with the accounting file.
+4. In the [Invoice register](https://fdittgen-png.github.io/deskilo/#/invoice-register), tap **Accounting export** and save the **Year archive (zip)**. It holds your invoices as PDF, their list and the reports on your bank statements.
+5. Save your other data with **Export data (Excel)**: see [Export the data](User-Guide#export-the-data-excel). Bills you typed are in it as figures. Download the bank's files too.
+6. Enter in the old system what customers still owe you and what you still owe, each with the number it already has.
+
+The invoices you issued stay in DesKilo and keep their numbers. Do not write them again in the old system: your customer would have two invoices for one sale. If one of them is wrong, correct it in DesKilo with a credit note.
+
+> **Careful** The year archive and the accounting file hold one year: the latest one with an invoice or a sale at the till. Save both before the first invoice of a new year.
+
+**See also:** [What you hand your accountant](#what-you-hand-your-accountant) · [What cannot be undone](#what-cannot-be-undone) · [Accounting exports](User-Guide#accounting-exports)
 
 <!-- anchor: setup.notify.overview -->
 ## Tell people
@@ -2385,7 +2475,9 @@ The app lets an assistant such as Claude or ChatGPT act for a member through a p
 | The member | Each member | Asks once for approval and chooses this workspace. |
 | A request with impact | The member, on their device | Confirms the exact request, which still follows your validation rules. |
 
-A member's assistant works on that member's own records: find and describe free places, favourites and ratings, book, change or cancel one's own reservation, ask to delete a started booking, check in and out, read one's statement and invoices, and list and answer the validations one is asked for. A few requests (invoice issue, invoice void, refund, member status change, subscription share) are for staff only: they need staff rights, the person's confirmation in the app, and then your validation rules. It has no operation that configures a space: it cannot switch a feature on, set a tariff, change a role or build a plan. It cannot set your space up for you, and it acts only within what you expose.
+A member's assistant works on that member's own records: find and describe free places, favourites and ratings, book, change or cancel one's own reservation, ask to delete a started booking, check in and out, read one's statement and invoices, and list and answer the validations one is asked for. A few requests (invoice issue, invoice void, refund, member status change, subscription share) are for staff only: they need staff rights, the person's confirmation in the app, and then your validation rules.
+
+An assistant can also help to set up your space, for a person who may change these settings. It says how far the setup is, explains a step and proposes changes: the levels and additions under **What your business does**, the time zone, language and address, the opening hours and closure days, the members' everyday rights, an invitation, a new membership plan, the numbering of documents and the bank account. Nothing changes before that person confirms the exact change in the app. For this, under [What assistants may do](User-Guide#what-assistants-may-do-in-a-workspace), tick what it may help with below **Setting up the space** and, for a membership plan or the bank account, below **Finances**, and choose **Workspace-wide**. An assistant cannot create a business, enter the legal identity or the VAT rates, set prices, services or the timetable, give any other right or draw the plan, and it never takes a password or a key. It acts only within what you expose.
 
 **Good to know**
 

@@ -11,9 +11,11 @@ import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -22,6 +24,15 @@ void main() {
     expect({for (final c in cases) (c.link.workspaceId, c.link.to, c.link.record)}, hasLength(cases.length));
     for (final c in cases) {
       expect(demoLinkRoutes, contains(c.link.to));
+    }
+  });
+
+  test('an example calls the goods what the Demo calls them, in the language of the page', () {
+    for (final (language, beans, mugs) in const [('en', 'Coffee beans', 'Mugs'), ('de', 'Kaffeebohnen', 'Tassen')]) {
+      final said = {for (final c in demoRecoveryCases(lookupAppLocalizations(Locale(language)))) c.link.record: c.context};
+      expect(said[DemoRecord.receipt], startsWith('$beans · '));
+      expect(said[DemoRecord.supplierBill], startsWith('$beans · '));
+      expect(said[DemoRecord.dispatch], startsWith('Chiara Rossi · $mugs · '));
     }
   });
 
@@ -64,9 +75,9 @@ void main() {
     expect(due, greaterThan(0));
     expect(invoiceBalanceOf(invoice, match, all: money.invoices).remainingCents, due);
     money.dunningHolds[id] = 'Dispute';
-    await expectLater(money.invoiceCommands.remindInvoice(id), throwsStateError);
+    await expectLater(money.invoiceCommands.remindInvoice(id, requestId: 'remind-1'), throwsStateError);
     money.dunningHolds.remove(id);
-    await money.invoiceCommands.remindInvoice(id);
+    await money.invoiceCommands.remindInvoice(id, requestId: 'remind-2');
     final payment = money.ledger.singleWhere((e) => e.id == match.paymentLedgerId);
     money.ledger.add(payment.copyWith(id: 'last-transfer', amountCents: due));
     await money.invoiceCommands.matchInvoice(
@@ -75,7 +86,7 @@ void main() {
       resolution: MatchResolution.exact,
     );
     expect(money.invoiceMatchesStore[id]!.paidCents, invoice.totalCents);
-    await expectLater(money.invoiceCommands.remindInvoice(id), throwsStateError);
+    await expectLater(money.invoiceCommands.remindInvoice(id, requestId: 'remind-3'), throwsStateError);
     final history = await money.invoiceQueries.fetchReminderEvidence(id);
     expect(history.single.collectibleCents, due);
   });

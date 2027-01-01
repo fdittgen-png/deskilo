@@ -166,6 +166,7 @@ class _TermDialogState extends ConsumerState<_TermDialog> {
                 decimal: true,
               ),
             ),
+            const FormGap(),
             AppDropdownField<int>(
               key: const ValueKey('term-every'),
               value: _every,

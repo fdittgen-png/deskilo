@@ -54,7 +54,7 @@
   },
   "servicesDurationRange": "Between {min} and {max} minutes.",
   "@servicesDurationRange": {
-    "description": "#3552 the duration field's error: the allowed range",
+    "description": "#3552 the duration field's error: the allowed range; a limit above one [not a count: max]",
     "placeholders": {
       "min": {
         "type": "String"

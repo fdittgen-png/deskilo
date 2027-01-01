@@ -63,5 +63,5 @@
   "settingHintStockTagReadMaxTags": "Quante etichette diverse conserva una lettura di massa prima di non accettarne altre. La stessa etichetta letta più volte conta una volta.",
   "settingLabelStockTagReadUnitAsQuantity": "Un pezzo letto in uno spostamento conta come uno del suo articolo",
   "settingHintStockTagReadUnitAsQuantity": "In uno spostamento di massa, l'etichetta su un pezzo di un articolo non tracciato pezzo per pezzo viene aggiunta come quantità 1 di quell'articolo. Disattivato: tale etichetta viene esclusa ed elencata.",
-  "settingUnitTags": "etichette"
+  "settingUnitTags": "{count, plural, one{etichetta} other{etichette}}"
 }

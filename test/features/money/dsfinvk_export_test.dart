@@ -40,6 +40,17 @@ List<String> _column(String csv, String name) {
 
 int _cents(String amount) => (num.parse(amount) * 100).round();
 
+/// Every line of [folder]: its quantity times its price is what `lines_vat.csv` has for it, within half a cent.
+void _expectLinesAddUp(Map<String, String> files, String folder) {
+  final lines = files['$folder/lines.csv']!;
+  final gross = _column(files['$folder/lines_vat.csv']!, 'POS_BRUTTO').map(num.parse).toList();
+  final prices = _column(lines, 'STK_BR').map(num.parse).toList();
+  for (final (i, quantity) in _column(lines, 'MENGE').map(num.parse).indexed) {
+    expect(quantity * prices[i], closeTo(gross[i], 0.005), reason: '$folder, line ${i + 1}');
+    expect(prices[i], greaterThanOrEqualTo(0), reason: '$folder, line ${i + 1}: the minus is in the quantity');
+  }
+}
+
 void main() {
   setUpAll(() => WorkspaceTime.install('Europe/Berlin'));
   tearDownAll(WorkspaceTime.reset);
@@ -87,6 +98,82 @@ void main() {
     expect(files['dsfinvk_3.0/index.xml'], contains('<Comment>DSFinV-K 3.0</Comment>'));
   });
 
+  test('the receipt and the day close after number 9999 are numbered 10000, as a number of 2.4 and as the text of 3.0', () {
+    for (final (folder, day, receipts, closes) in [
+      ('dsfinvk_2.4', '2028-12-04', ['9999', '10000'], ['10000']),
+      ('dsfinvk_3.0', '2029-01-04', ['"K-9999"', '"K-10000"'], ['"10000"']),
+    ]) {
+      final files = _files(_export({
+        ...demoDsfinvkWeek(from: day, to: day, receipts: [
+          for (final (n, number) in ['K-9999', 'K-10000'].indexed)
+            demoDsfinvkReceipt((id: 'n$n', kind: 'sale', number: number, at: '${day}T1$n:00:00Z'), [demoDsfinvkLine('Sekt', 1190, 19)], [('cash', 1190)]),
+        ]),
+        'cash_entries': const <Object?>[],
+        'refunds': const <Object?>[],
+        'day_closes': [
+          {'number': 'T-10000', 'business_date': day, 'closed_at': '${day}T19:00:00Z'},
+        ],
+      }));
+      expect(_column(files['$folder/transactions.csv']!, 'BON_NR'), receipts, reason: folder);
+      expect(_column(files['$folder/cashpointclosing.csv']!, 'Z_NR'), closes, reason: folder);
+    }
+  });
+
+  test('each site closes its own day: every record under the close it was counted in, one of a site not closed yet under none', () {
+    const day = '2026-12-01';
+    Map<String, Object?> close(String number, String site) =>
+        {'number': number, 'business_date': day, 'closed_at': '${day}T19:00:00Z', 'site_key': site};
+    Map<String, Object?> at(String site, String counted, Map<String, Object?> record) =>
+        {...record, 'till_id': 'till-$site', 'site_id': site, 'day_close': counted};
+    Map<String, Object?> sale(String id) =>
+        demoDsfinvkReceipt((id: id, kind: 'sale', number: 'K-$id', at: '${day}T09:00:00Z'), [demoDsfinvkLine('Sekt', 1190, 19)], [('cash', 1190)]);
+    final refund = {'id': 'f1', 'receipt': 'K-4', 'kind': 'card', 'amount_minor': 1190, 'at': '${day}T11:00:00Z'};
+    final records = {
+      'receipts': [
+        at('leipzig', 'T-0001', sale('1')),
+        at('dresden', 'T-0002', sale('2')),
+        at('dresden', 'T-0002', demoDsfinvkReceipt((id: '3', kind: 'payment', number: 'K-3', at: '${day}T10:00:00Z'), [], [('cash', 3000)], invoice: 'R-1')),
+        // a correction has no till session: the server names the site and the close of the receipt it corrects
+        {...at('leipzig', 'T-0001', demoDsfinvkReceipt((id: '4', kind: 'correction', number: 'K-4', at: '${day}T10:30:00Z'), [demoDsfinvkLine('Sekt', 1190, 19)], [], corrects: 'K-1')), 'till_id': null},
+      ],
+      'refunds': [{...at('leipzig', 'T-0001', refund), 'till_id': null}],
+      'cash_entries': [at('dresden', 'T-0002', {'id': 'c1', 'kind': 'paid_in', 'amount_minor': 500, 'reason': 'Wechselgeld', 'at': '${day}T08:00:00Z'})],
+    };
+    Map<String, String> filed(List<Map<String, Object?>> closes, [Map<String, Object?> with_ = const {}]) => {
+      for (final b in dsfinvkBons(DsfinvkPeriod.fromJson({...demoDsfinvkWeek(to: day), ...records, ...with_, 'day_closes': closes}), WorkspaceTime.wall))
+        b.id: b.closeNo,
+    };
+    const ofLeipzig = ['1', '4', 'f1'];
+    const ofDresden = ['2', '3', 'c1'];
+    Map<String, String> each(String leipzig, String dresden) =>
+        {for (final id in ofLeipzig) id: leipzig, for (final id in ofDresden) id: dresden};
+
+    expect(filed([close('T-0001', 'leipzig'), close('T-0002', 'dresden')]), each('1', '2'));
+    final files = _files(_export({...demoDsfinvkWeek(to: day), ...records, 'day_closes': [close('T-0001', 'leipzig'), close('T-0002', 'dresden')]}));
+    for (final table in ['transactions', 'lines', 'datapayment']) {
+      final csv = files['dsfinvk_2.4/$table.csv']!;
+      expect(Map.fromIterables(_column(csv, 'BON_ID'), _column(csv, 'Z_NR')),
+          {for (final MapEntry(:key, :value) in each('1', '2').entries) if (table != 'datapayment' || key != '4') '"$key"': value}, reason: table);
+    }
+    final totals = files['dsfinvk_2.4/payment.csv']!;
+    final cash = [for (final (i, type) in _column(totals, 'ZAHLART_TYP').indexed) if (type == '"Bar"') (_column(totals, 'Z_NR')[i], _cents(_column(totals, 'Z_ZAHLART_BETRAG')[i]))];
+    expect(cash, unorderedEquals([('1', 1190), ('2', 1190 + 3000 + 500)]));
+
+    expect(filed([close('T-0001', 'leipzig')]), each('1', '0'), reason: 'Dresden is not closed yet');
+    expect(filed([close('T-0001', '')]), each('1', '1'), reason: 'one close for the whole business');
+    expect(filed([close('T-0001', 'leipzig'), close('T-0002', '')]), each('1', '2'), reason: 'Leipzig by itself, then the rest');
+    expect(filed([close('T-0001', 'leipzig'), close('T-0002', 'berlin')]), each('1', '2'),
+        reason: 'the till has moved to another site since: it stays under the close it was counted in');
+    expect(filed([close('T-0005', 'leipzig'), close('T-0006', 'dresden')]), each('5', '6'),
+        reason: 'counted in the close of another day: the close of its site on the day it was recorded');
+    final silent = {
+      for (final MapEntry(:key, :value) in records.entries)
+        key: [for (final r in value) {...r}..remove('site_id')..remove('day_close')],
+    };
+    expect(filed([close('T-0001', 'leipzig'), close('T-0002', 'dresden')], silent), each('2', '2'),
+        reason: 'a server that does not say it: the last close of the day, as before');
+  });
+
   test('a TSE replaced in the week: both serials listed, each transaction naming its own', () {
     final files = _files(_export(demoDsfinvkWeek()));
     final tse = files['dsfinvk_2.4/tse.csv']!;
@@ -131,6 +218,45 @@ void main() {
     expect(_column(tx, 'TSE_VORGANGSDATEN'), contains('"Beleg^0.00_0.00_0.00_0.00_30.00^30.00:Bar"'));
   });
 
+  test('a line says how many were sold and the price of one, with its discount; a return has the minus in the quantity', () {
+    for (final (year, folder) in [('2026', 'dsfinvk_2.4'), ('2029', 'dsfinvk_3.0')]) {
+      final ham = demoDsfinvkLine('Schinken', 249, 7, quantity: '0.125', unit: 'kg');
+      final files = _files(_export(demoDsfinvkWeek(from: '$year-12-01', to: '$year-12-07', receipts: [
+        demoDsfinvkReceipt((id: 's1', kind: 'sale', number: 'K-00021', at: '$year-12-01T09:00:00Z'), [
+          demoDsfinvkLine('Brot', 238, 7),
+          demoDsfinvkLine('Kaffee', 750, 19, quantity: '3'),
+          ham,
+          demoDsfinvkLine('Tasse mit 10 % Rabatt', 1800, 19, quantity: '2'), // 2 x 10.00 less 10 %
+          demoDsfinvkLine('Pfand zurück', -25, 19),
+          demoDsfinvkLine('Probe', 0, 19),
+        ], [('cash', 3012)]),
+        demoDsfinvkReceipt((id: 's2', kind: 'correction', number: 'K-00022', at: '$year-12-01T09:30:00Z'),
+            [ham, demoDsfinvkLine('Probe', 0, 19)], [], corrects: 'K-00021'),
+      ])));
+      final lines = files['$folder/lines.csv']!;
+      final ids = _column(lines, 'BON_ID');
+      List<(String, String)> sold(String id) => [
+        for (final (i, quantity) in _column(lines, 'MENGE').indexed)
+          if (ids[i] == '"$id"') (quantity, _column(lines, 'STK_BR')[i]),
+      ];
+      expect(sold('s1'), [('1.000', '2.38000'), ('3.000', '2.50000'), ('0.125', '19.92000'), ('2.000', '9.00000'),
+        ('-1.000', '0.25000'), ('1.000', '0.00000')], reason: folder);
+      expect(sold('s2'), [('-0.125', '19.92000'), ('-1.000', '0.00000')], reason: '$folder: given back at the price it was sold');
+      expect(_column(lines, 'FAKTOR').toSet(), {'1.000'});
+      final index = files['$folder/index.xml']!;
+      for (final (column, decimals) in [('MENGE', 3), ('FAKTOR', 3), ('STK_BR', 5)]) {
+        expect(index, contains('<Name>$column</Name><Numeric><Accuracy>$decimals</Accuracy></Numeric>'));
+      }
+      _expectLinesAddUp(files, folder);
+    }
+  });
+
+  test('quantity times price is the amount of the line within half a cent, for every line of the week', () {
+    final files = _files(_export(demoDsfinvkWeek()));
+    _expectLinesAddUp(files, 'dsfinvk_2.4');
+    expect(_column(files['dsfinvk_2.4/lines.csv']!, 'STK_BR'), contains('0.39667'), reason: '3 for 1.19: the price does not divide evenly');
+  });
+
   test('a payment of an invoice given back: negative once, citing the payment; the two add up to zero', () {
     final files = _files(_export(demoDsfinvkWeek(from: '2026-12-08', to: '2026-12-09', receipts: [
       demoDsfinvkReceipt((id: 'p1', kind: 'payment', number: 'K-00011', at: '2026-12-08T10:00:00Z'), [], [('cash', 1000), ('card', 2000)], invoice: 'R-2026-0009'),
@@ -160,7 +286,8 @@ void main() {
   });
 
   test('amounts and times are written as the description says', () {
-    expect([dsfinvkAmount(-1190), dsfinvkAmount(5), dsfinvkAmount(300000)], ['-11.90', '0.05', '3000.00']);
+    expect([dsfinvkNumber(-1190, 2), dsfinvkNumber(5, 2), dsfinvkNumber(300000, 2)], ['-11.90', '0.05', '3000.00']);
+    expect([dsfinvkNumber(-125, 3), dsfinvkNumber(1, 5), dsfinvkNumber(1992000, 5)], ['-0.125', '0.00001', '19.92000']);
     expect(dsfinvkDateTime(DateTime(2029, 1, 1, 0, 30, 5)), '2029-01-01T00:30:05');
   });
 }

@@ -26,7 +26,7 @@ import 'start_plan_card.dart';
 ///
 /// No feature flag: at creation there is no workspace yet to hold one. The server decides which plans are readable.
 class TemplatePicker extends ConsumerStatefulWidget {
-  const TemplatePicker({super.key, required this.selectedId, required this.onChanged, this.kind, this.places = true});
+  const TemplatePicker({super.key, required this.selectedId, required this.onChanged, this.kind, this.country, this.places = true});
 
   /// The chosen template, null for the empty plan.
   final String? selectedId;
@@ -34,6 +34,9 @@ class TemplatePicker extends ConsumerStatefulWidget {
 
   /// What the business is: the ready-made configurations for it stand first, the rest behind "all".
   final KnownBusinessKind? kind;
+
+  /// Where the business is: a configuration made for another country is not proposed, only found behind "all".
+  final String? country;
 
   /// Whether the business books places, so that starting empty means an empty plan.
   final bool places;
@@ -68,9 +71,11 @@ class _TemplatePickerState extends ConsumerState<TemplatePicker> {
     final l10n = context.l10n;
     final read = ref.watch(workspaceTemplatesProvider);
     final every = TemplatePicker.ordered(l10n, read.value ?? const []);
-    final suited = readyMadeFor(every, widget.kind);
+    final suited = readyMadeFor(every, widget.kind, country: widget.country);
     final plans = [...suited, for (final t in every) if (!suited.contains(t)) t];
-    final first = suited.isEmpty ? TemplatePicker.firstPlans : suited.length;
+    // Where the ready-made one is for another country the empty start stands alone, not beside whatever comes first.
+    final elsewhere = suited.isEmpty && readyMadeFor(every, widget.kind).isNotEmpty;
+    final first = elsewhere ? 0 : suited.isEmpty ? TemplatePicker.firstPlans : suited.length;
     // A plan chosen among the later ones stays in sight when the person comes back to this step.
     final all = _all || plans.indexWhere((t) => t.id == widget.selectedId) >= first;
     return Column(

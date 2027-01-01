@@ -160,7 +160,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**.
 2. Lisez la note, puis touchez **Commencer**.
-3. Touchez **Voir en tant que** dans la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un administrateur**, **Un membre** ou **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Les quatre se déplient dans la bande, l’actuel marqué.
+3. Touchez **Voir en tant que** dans la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un administrateur**, **Un membre** ou **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Les quatre se déplient dans la bande, chaque personne avec son nom, l’actuel marqué.
 4. Touchez **Réinitialiser la démo** et confirmez pour tout remettre comme au départ : ce que vous y avez fait est perdu.
 5. Touchez **Quitter la démo** quand vous avez terminé.
 
@@ -170,6 +170,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 - La bande porte la mention **Démo** et reste au-dessus de chaque écran : vous ne pouvez donc pas la confondre avec un espace réel.
 - Voir le même écran en tant que propriétaire, administrateur et membre est le moyen le plus rapide de comprendre ce que chaque rôle peut faire.
+- Une même personne n’a pas partout le même rôle : le membre dont vous prenez la place dans Atelier du Marché est propriétaire de l’épicerie. La bande dit ce qu’elle est dans l’entreprise que vous regardez, et nomme Atelier du Marché quand elle n’en fait pas partie.
 - La démo reste sur cet appareil. La quitter ne crée pas de compte.
 - **Découvrir** dans Moi liste l'espace de démonstration, ses deux voisins inventés Le Quai Numérique et La Fabrique des Halles, et les autres lieux de la démo. Lisez une page et ses **Formules et tarifs**, demandez à rejoindre ou **Envoyer un message** aux hôtes : c'est la démo qui répond, et personne de réel ne reçoit quoi que ce soit. En propriétaire ou en administrateur, **Messages** contient une demande de visite d'une inconnue, à laquelle répondre.
 
@@ -631,6 +632,7 @@ Quand votre objectif est atteint, une carte le dit, par exemple **Votre premier 
 - Une fois l’objectif atteint, son titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
 - Ouvrir une étape ne la termine pas. Ce que vous enregistrez, si.
 - Sous la liste, **Ce que fait votre entreprise** change les fonctionnalités que vous utilisez, et **Vérifier et ouvrir** montre ce qui est prêt, ce qui reste à faire et ce qui est public. **Réglages avancés** se trouve replié en dessous.
+- **Ouvrir**, sous **Vérifier et ouvrir**, rend réelle une entreprise de test après une seule question. Seul son propriétaire ou un copropriétaire peut le faire. Dans une paire, le bouton vous mène au côté réel, où vous choisissez ce qui est copié. Voir [ce qui est nécessaire](help:setup.before.necessary).
 - Sur un téléphone, une barre en bas ramène au guide et mène à l’étape suivante. Dans une fenêtre large, la liste reste à côté de la page de l’étape.
 - Quand vous choisissez le pays, dans **Nom, pays et fuseau horaire** ou pour une autre entreprise, une phrase dit si les factures, les factures électroniques et la déclaration de TVA y sont prêtes. **Plus** ouvre les détails.
 - Le guide de mise en place en ligne est une documentation, pas un formulaire de configuration séparé.

@@ -2,6 +2,7 @@
 //
 // A fixed set of classes for the tests of the pages that book them: two weeks of Yoga flow, Pilates and Barre by the
 // number of the day, and one class joined on request, whatever the Demo's timetable says.
+import 'package:deskilo/core/calendar/calendar_item.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/seed/demo_class_bookings.dart';
@@ -26,8 +27,48 @@ DemoSessionBooking classBook(DateTime Function() now, {int Function(String servi
 
 /// That book, for a test that answers one of its acts another way.
 class ClassBook extends DemoSessionBooking {
-  ClassBook(super.now, {int Function(String serviceId)? priceOf}) : super(priceOf: priceOf, held: _held) {
+  ClassBook(super.now, {int Function(String serviceId)? priceOf}) : super(priceOf: priceOf) {
     _putClasses(this, priceOf);
+  }
+
+  /// Who has their classes already.
+  final _have = <String>{};
+
+  /// Gives [memberId] each state once, the first time they are asked about.
+  void _gives(String memberId) {
+    if (!_have.add(memberId)) return;
+    for (final h in _held) {
+      had(memberId, h);
+    }
+  }
+
+  @override
+  List<CalendarItem> calendarOf(String memberId) {
+    _gives(memberId);
+    return super.calendarOf(memberId);
+  }
+
+  @override
+  List<MySessionItem> mineOf(String memberId, {required String workspaceId, required String workspaceName}) {
+    _gives(memberId);
+    return super.mineOf(memberId, workspaceId: workspaceId, workspaceName: workspaceName);
+  }
+
+  @override
+  Future<List<MySessionBooking>> bookingsOf(String workspaceId, String memberId) {
+    _gives(memberId);
+    return super.bookingsOf(workspaceId, memberId);
+  }
+
+  @override
+  Future<SessionBookingAnswer> book(
+    String workspaceId, {
+    required String requestId,
+    required String sessionId,
+    required String memberId,
+  }) {
+    _gives(memberId);
+    return super.book(workspaceId, requestId: requestId, sessionId: sessionId, memberId: memberId);
   }
 }
 

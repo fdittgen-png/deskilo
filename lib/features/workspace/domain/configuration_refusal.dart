@@ -16,6 +16,12 @@ enum ConfigurationRefusalCode {
   /// This business said it itself, and keeps it.
   keptHere('kept_here'),
 
+  /// Numbers were issued here with more of the date than the configuration has: one could come twice.
+  numberDate('number_date'),
+
+  /// The number series would start again more often than it shows its date: a number could come twice.
+  numberPair('number_pair'),
+
   /// This installation does not know it.
   unknownHere('unknown_here'),
 
@@ -49,6 +55,12 @@ enum ConfigurationRefusalCode {
   /// It arrives once a second person has agreed.
   waits('waits'),
 
+  /// The app knows no public holidays for this country.
+  holidays('holidays'),
+
+  /// The closing days are those of another country.
+  holidaysElsewhere('holidays_elsewhere'),
+
   /// A code of a newer server: told in one general sentence.
   unknown('');
 
@@ -72,6 +84,7 @@ class ConfigurationRefusal {
     this.target = '',
     this.name = '',
     this.field = '',
+    this.group = '',
   });
 
   final String entity;
@@ -81,8 +94,17 @@ class ConfigurationRefusal {
   final String name;
   final String field;
 
-  /// Whether the row arrived and only waits for something said here, such as its price or a yes: nothing was refused then.
-  bool get isToDo => code == ConfigurationRefusalCode.price || code == ConfigurationRefusalCode.waits;
+  /// The part of a saved configuration a person ticks that it belongs to, as the preview names it; empty elsewhere.
+  final String group;
+
+  /// Whether it only waits for something said here, such as a price, a yes or the closing days: nothing went wrong then.
+  bool get isToDo => switch (code) {
+    ConfigurationRefusalCode.price ||
+    ConfigurationRefusalCode.waits ||
+    ConfigurationRefusalCode.holidays ||
+    ConfigurationRefusalCode.holidaysElsewhere => true,
+    _ => false,
+  };
 
   /// Whether it says which two currencies or countries differ, which has a sentence of its own.
   bool get statesBothSides => source.isNotEmpty && target.isNotEmpty;
@@ -97,6 +119,7 @@ class ConfigurationRefusal {
       target: r.stringOr('target'),
       name: r.stringOr('name'),
       field: r.stringOr('field'),
+      group: r.stringOr('group'),
     );
   }
 
@@ -142,10 +165,11 @@ class ConfigurationRefusal {
       other.source == source &&
       other.target == target &&
       other.name == name &&
-      other.field == field;
+      other.field == field &&
+      other.group == group;
 
   @override
-  int get hashCode => Object.hash(entity, code, source, target, name, field);
+  int get hashCode => Object.hash(entity, code, source, target, name, field, group);
 
   @override
   String toString() => 'ConfigurationRefusal($entity, ${code.name}, $source → $target, $name, $field)';

@@ -183,10 +183,42 @@ class FecWriter {
     }
   }
 
-  /// #936 — a credit note is a sale reversed, and it was absent: its
-  /// lines are negative, so the "charges" in [bookSale] were zero and the
-  /// invoice was skipped. Booked as revenue debited / customer credited,
-  /// lettered with the invoice it corrects when it names one.
+  /// The rates of [invoice] that hold an amount: a deposit can take all off one (#5850).
+  List<InvoiceVatTotal> slicesOf(Invoice invoice) => _breakdown(
+    invoice,
+    vatRegimeFromWire(invoice.sellerParty?.vatRegime ?? company.vatRegime).taxCategoryCode,
+  ).where((s) => s.netCents != 0 || s.vatCents != 0).toList(growable: false);
+
+  /// One line of the sales entry [number]: [credit] on [account], a debit
+  /// where it is below zero.
+  void writeSale(
+    Invoice invoice,
+    ({String account, String label, String auxNumber, String auxLabel}) on,
+    int credit, {
+    required String number,
+    required String label,
+    required String letter,
+  }) => write(
+    journal: journals.sales.code, journalLabel: journals.sales.label,
+    number: number, date: invoice.issuedAt,
+    account: on.account, accountLabel: on.label,
+    auxNumber: on.auxNumber, auxLabel: on.auxLabel,
+    pieceRef: invoice.number, pieceDate: invoice.issuedAt,
+    label: label, debitCents: credit < 0 ? -credit : 0, creditCents: credit > 0 ? credit : 0,
+    letter: letter, validDate: invoice.issuedAt,
+  );
+
+  /// The revenue account of a sales entry.
+  ({String account, String label, String auxNumber, String auxLabel}) get revenue =>
+      (account: accounts.revenue, label: revenueLabel, auxNumber: '', auxLabel: '');
+
+  /// The account of the customer of [invoice].
+  ({String account, String label, String auxNumber, String auxLabel}) customerOf(Invoice invoice) =>
+      (account: accounts.customers, label: customersLabel, auxNumber: invoice.memberId, auxLabel: invoice.memberName);
+
+  /// #936 — a credit note is a sale reversed: booked as revenue debited /
+  /// customer credited, lettered with the invoice it corrects when it
+  /// names one.
   void bookCreditNote(Invoice invoice) {
     final entry = '${journals.sales.code}-${invoice.number}';
     final label = 'Avoir ${invoice.number}'
@@ -194,129 +226,35 @@ class FecWriter {
     final letter = invoice.replacesNumber.isEmpty
         ? invoice.number
         : invoice.replacesNumber;
-    final total = -invoice.totalCents;
-    final zeroCategory =
-        vatRegimeFromWire(invoice.sellerParty?.vatRegime ?? company.vatRegime)
-            .taxCategoryCode;
-    // The breakdown is built from what an invoice CHARGES; a credit note
-    // charges nothing, so it comes back empty and the whole note is one
-    // revenue reversal. When it does carry slices (mixed documents),
-    // each slice is reversed on its own.
-    final slices = _breakdown(invoice, zeroCategory)
-        .where((s) => s.netCents != 0 || s.vatCents != 0)
-        .toList();
-    final waiting = waitingOf(invoice, [
-      for (final s in slices)
-        if (s.vatCents < 0) s.vatCents,
-    ].fold(0, (a, b) => a + b));
-    if (slices.isEmpty) {
-      write(
-        journal: journals.sales.code, journalLabel: journals.sales.label,
-        number: entry, date: invoice.issuedAt,
-        account: accounts.revenue, accountLabel: revenueLabel,
-        auxNumber: '', auxLabel: '',
-        pieceRef: invoice.number, pieceDate: invoice.issuedAt,
-        label: label, debitCents: total, creditCents: 0,
-        letter: letter, validDate: invoice.issuedAt,
-      );
+    final given = invoice.chargesCents;
+    // Each rate is reversed on its own. A credit note of the first documents
+    // says none: the whole note is one revenue reversal.
+    final slices = slicesOf(invoice);
+    final waiting = waitingOf(invoice, slices.fold(0, (sum, s) => sum + s.vatCents));
+    if (slices.isEmpty && given != 0) {
+      writeSale(invoice, revenue, given, number: entry, label: label, letter: letter);
     }
     for (final slice in slices) {
-      write(
-        journal: journals.sales.code, journalLabel: journals.sales.label,
-        number: entry, date: invoice.issuedAt,
-        account: accounts.revenue, accountLabel: revenueLabel,
-        auxNumber: '', auxLabel: '',
-        pieceRef: invoice.number, pieceDate: invoice.issuedAt,
-        label: label, debitCents: -slice.netCents, creditCents: 0,
-        letter: letter, validDate: invoice.issuedAt,
-      );
-      if (slice.vatCents < 0) {
+      if (slice.netCents != 0) {
+        writeSale(invoice, revenue, slice.netCents, number: entry, label: label, letter: letter);
+      }
+      if (slice.vatCents != 0) {
         writeTax(invoice, slice, waiting, number: entry, label: label, letter: letter);
       }
     }
-    write(
-      journal: journals.sales.code, journalLabel: journals.sales.label,
-      number: entry, date: invoice.issuedAt,
-      account: accounts.customers, accountLabel: customersLabel,
-      auxNumber: invoice.memberId, auxLabel: invoice.memberName,
-      pieceRef: invoice.number, pieceDate: invoice.issuedAt,
-      label: label, debitCents: 0, creditCents: total,
-      letter: letter, validDate: invoice.issuedAt,
-    );
+    if (given != 0) {
+      writeSale(invoice, customerOf(invoice), -given, number: entry, label: label, letter: letter);
+    }
     if (waiting.goods || waiting.rest) releaseVat(invoice, label, waiting);
+    bookCredits(invoice);
     bookFecRefund(write, invoice, matches[invoice.id], accounts, customersLabel, bankLabel);
   }
 
   /// An invoice: the receivable, its revenue and VAT rate by rate, the
-  /// credits it netted and the payment that settled the rest.
+  /// credits it netted and the payment that settled the rest. #5850 -- a
+  /// month that charged nothing has only the last two.
   void bookSale(Invoice invoice) {
-    final charges = invoice.lines
-        .where((line) => line.amountCents > 0)
-        .fold(0, (sum, line) => sum + line.amountCents);
-    if (charges == 0) return;
-    final entry = '${journals.sales.code}-${invoice.number}';
-    final label = 'Facture ${invoice.number}'
-        '${invoice.period == null ? '' : ' ${invoice.period}'}';
-    // The receivable…
-    write(
-      journal: journals.sales.code,
-      journalLabel: journals.sales.label,
-      number: entry,
-      date: invoice.issuedAt,
-      account: accounts.customers,
-      accountLabel: customersLabel,
-      auxNumber: invoice.memberId,
-      auxLabel: invoice.memberName,
-      pieceRef: invoice.number,
-      pieceDate: invoice.issuedAt,
-      label: label,
-      debitCents: charges,
-      creditCents: 0,
-      letter: invoice.number,
-      validDate: invoice.issuedAt,
-    );
-    // …and what earned it, rate by rate: the revenue is what was sold
-    // net, the VAT is money collected for the state.
-    final zeroCategory =
-        vatRegimeFromWire(invoice.sellerParty?.vatRegime ?? company.vatRegime)
-            .taxCategoryCode;
-    final breakdown = _breakdown(invoice, zeroCategory);
-    final manyRates = breakdown.length > 1;
-    final waiting = waitingOf(invoice, [
-      for (final total in breakdown)
-        if (total.vatCents > 0) total.vatCents,
-    ].fold(0, (a, b) => a + b));
-    for (final total in breakdown) {
-      // With several rates the entry label says which one, so a human
-      // reading the journal can tell the lines apart: '20' or '5,5', as
-      // a rate reads in a French journal.
-      final rateLabel = manyRates || total.percent > 0
-          ? '$label ${percentText(total.percent, decimalSeparator: ',')} %'
-          : label;
-      write(
-        journal: journals.sales.code,
-        journalLabel: journals.sales.label,
-        number: entry,
-        date: invoice.issuedAt,
-        account: accounts.revenue,
-        accountLabel: revenueLabel,
-        auxNumber: '',
-        auxLabel: '',
-        pieceRef: invoice.number,
-        pieceDate: invoice.issuedAt,
-        label: rateLabel,
-        debitCents: 0,
-        creditCents: total.netCents,
-        letter: invoice.number,
-        validDate: invoice.issuedAt,
-      );
-      if (total.vatCents > 0) {
-        writeTax(invoice, total, waiting, number: entry, label: rateLabel, letter: invoice.number);
-      }
-    }
-
-    if (waiting.goods || waiting.rest) releaseVat(invoice, label, waiting);
-
+    bookCharges(invoice);
     bookCredits(invoice);
     final match = matches[invoice.id];
     bookFecSettlement(write, invoice, match, accounts, customersLabel, bankLabel);
@@ -326,10 +264,44 @@ class FecWriter {
     bookFecWriteOff(write, invoice, match, accounts, customersLabel, dayOf);
   }
 
+  /// What [invoice] charges, as one entry of the sales journal.
+  void bookCharges(Invoice invoice) {
+    final charges = invoice.chargesCents;
+    final breakdown = slicesOf(invoice);
+    if (charges == 0 && breakdown.isEmpty) return;
+    final entry = '${journals.sales.code}-${invoice.number}';
+    final label = 'Facture ${invoice.number}'
+        '${invoice.period == null ? '' : ' ${invoice.period}'}';
+    // The receivable…
+    if (charges != 0) {
+      writeSale(invoice, customerOf(invoice), -charges, number: entry, label: label, letter: invoice.number);
+    }
+    // …and what earned it, rate by rate: the revenue is what was sold
+    // net, the VAT is money collected for the state.
+    final manyRates = breakdown.length > 1;
+    final waiting = waitingOf(invoice, breakdown.fold(0, (sum, s) => sum + s.vatCents));
+    for (final total in breakdown) {
+      // With several rates the entry label says which one, so a human
+      // reading the journal can tell the lines apart: '20' or '5,5', as
+      // a rate reads in a French journal.
+      final rateLabel = manyRates || total.percent > 0
+          ? '$label ${percentText(total.percent, decimalSeparator: ',')} %'
+          : label;
+      if (total.netCents != 0) {
+        writeSale(invoice, revenue, total.netCents, number: entry, label: rateLabel, letter: invoice.number);
+      }
+      if (total.vatCents != 0) {
+        writeTax(invoice, total, waiting, number: entry, label: rateLabel, letter: invoice.number);
+      }
+    }
+
+    if (waiting.goods || waiting.rest) releaseVat(invoice, label, waiting);
+  }
+
   void bookCredits(Invoice invoice) {
     // The credits the invoice netted: money that had already arrived.
     var creditOrdinal = 0;
-    for (final line in invoice.lines.where((l) => l.isMoneyIn)) {
+    for (final line in invoice.moneyIn) {
       // The invoice's lines are frozen, so the ordinal is stable.
       creditOrdinal++;
       final cashEntry = '${journals.bank.code}-${invoice.number}-C$creditOrdinal';

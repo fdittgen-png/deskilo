@@ -10,6 +10,7 @@
 // on #3614): never a "send selected" call. #4492 (M1) — the customers view
 // is the same records table (invoicing_customers_table.dart), under the same
 // switch.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/app_format.dart';
@@ -132,21 +133,27 @@ class _DeskTable extends StatelessWidget {
         RecordColumn(
           id: 'number',
           label: l.invoicingColInvoice,
+          kind: RecordColumnKind.documentNumber,
+          rank: 0,
           flex: 3,
-          sortKey: (r) => r.number,
-          sortsAsWritten: true,
+          sortKey: (r) => DocumentNumber(r.number),
           cell: (_, r) => Text(r.number, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
           id: 'status',
           label: l.invoicingColStatus,
+          kind: RecordColumnKind.state,
+          rank: 0,
           flex: 4,
           sortKey: (r) => invoiceStatusOf(r, today).kind.index,
           cell: (_, r) => invoiceStateCell(l, format, r, today),
         ),
+        ...invoiceStateBeside(l, format, today, rows: receivables, invoiceOf: (r) => r),
         RecordColumn(
           id: 'due',
           label: l.invoicingColDue,
+          kind: RecordColumnKind.date,
+          rank: 1,
           flex: 2,
           sortKey: (r) => r.dueOn ?? r.issuedOn,
           cell: (_, r) => Text(
@@ -161,7 +168,8 @@ class _DeskTable extends StatelessWidget {
         RecordColumn(
           id: 'amount',
           label: l.invoiceRegisterAmount,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 2,
           flex: 3,
           staysBeside: false,
           shownFrom: WindowClass.expanded,
@@ -171,7 +179,8 @@ class _DeskTable extends StatelessWidget {
         RecordColumn(
           id: 'open',
           label: l.invoicingColOpen,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 3,
           sortKey: (r) => r.signedOpenMinor,
           // #4959 -- an amount not known is said, never shown as 0.

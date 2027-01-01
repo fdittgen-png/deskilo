@@ -46,8 +46,8 @@ final salesModuleViews = <String, BiModuleView>{
         : switch (_kpi(m)) {
             final k? => l10n.biSalesKindBasis(
               biMoneyCell(k.grossMinor, locale, k.currency),
-              '${k.lines}',
-              '${k.invoices}',
+              k.lines,
+              k.invoices,
             ),
             null => '',
           },

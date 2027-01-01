@@ -70,10 +70,6 @@
   "@vatDeclTitle": {
     "description": "Title of the periodic VAT declaration screen/PDF (#534)"
   },
-  "vatDeclScreenTitle": "Vorbereitung der Umsatzsteuer-Voranmeldung",
-  "@vatDeclScreenTitle": {
-    "description": "Title of the VAT return screen: the app prepares the return, the owner files it (#2357)"
-  },
   "vatDeclPeriod": "Zeitraum",
   "@vatDeclPeriod": {
     "description": "Filing-period label"
@@ -330,6 +326,11 @@
   "schedulePaysSupplier": "zahlt an {supplier}",
   "scheduleMissingFields": "Name und Betrag sind nötig.",
   "schedulePending": "Geplant — wartet auf die Bestätigung der Validierer.",
+  "requestUnanswered": "Die Antwort ist nicht angekommen, Ihre Anfrage kann also schon erfasst sein. Senden Sie sie unverändert erneut: Sie wird nur einmal erfasst.",
+  "requestApprovedMeanwhile": "Ihre Anfrage war angekommen und ist schon freigegeben.",
+  "requestNoLongerStands": "Ihre Anfrage war angekommen, gilt aber nicht mehr: Sie wurde abgelehnt oder ist beendet. Wenn Sie sie erneut senden, ist es eine neue Anfrage.",
+  "requestStandsUnread": "Ihre Anfrage ist erfasst. Ob sie noch wartet, konnte nicht gelesen werden.",
+  "scheduleDetailRefused": "{detail, select, vat{Die wiederkehrende Ausgabe ist erfasst, ihre Umsatzsteuer wurde aber nicht übernommen. Berichtigen Sie die Umsatzsteuer oder wählen Sie keine und senden Sie die Ausgabe erneut: Sie wird nicht doppelt erfasst.} other{Die wiederkehrende Ausgabe ist erfasst, ihr Lieferant wurde aber nicht übernommen. Wählen Sie einen anderen Lieferanten oder keinen und senden Sie die Ausgabe erneut: Sie wird nicht doppelt erfasst.}}",
   "scheduleStatusPending": "Wartet auf Validierung",
   "scheduleStatusActive": "Aktiv",
   "scheduleStatusRejected": "Abgelehnt",

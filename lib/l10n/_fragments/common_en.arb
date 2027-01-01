@@ -68,6 +68,10 @@
   "@tabMoney": {
     "description": "Bottom-navigation label for the ledger/statements tab"
   },
+  "errorConnectionLost": "The connection was lost before an answer came. If you were saving something, look whether it is there before you try again.",
+  "@errorConnectionLost": {
+    "description": "#5908 the connection dropped after the request may have gone out: whether the server carried it out is unknown. Shown for anything a person pressed, saving or not"
+  },
   "errorOffline": "No connection — nothing was sent. Try again when you are back online.",
   "@errorOffline": {
     "description": "#1241 a request that never reached the server — the attempt was not made, which is a different thing from a failure"

@@ -730,7 +730,7 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Fachkräfte**: siehe [Fachkräfte](help:user.sessions.practitioners).
 
-**Nummernkreise**: wie jedes Journal seine Belege nummeriert (Präfix, Datum, Stellen, Neustart des Zählers), wenn die Funktion **Nummernkreise** eingeschaltet ist und Sie **Tarife und Abrechnungsregeln verwalten** dürfen. Die Karte öffnet [Nummernkreise](app:/settings/number-sequences).
+**Nummernkreise**: wie jedes Journal seine Belege nummeriert (Präfix, Datum, Stellen, Neustart des Zählers), wenn die Funktion **Nummernkreise** eingeschaltet ist und Sie **Tarife und Abrechnungsregeln verwalten** dürfen. Die Karte öffnet [Nummernkreise](app:/settings/number-sequences). Hat ein Nummernkreis seine Stellen fast aufgebraucht, sagt seine Karte, ab welcher Nummer es eine Stelle mehr ist.
 
 **Aufbewahrungsrichtlinien** und **Datenspeicher**, wenn das Unternehmen seine Datenschutzverzeichnisse führt (siehe [Datenschutzverzeichnisse](help:user.workspace.settings.privacy-records)).
 
@@ -893,6 +893,7 @@ Eine Woche ist nicht wie die anderen: Eine Lehrkraft fehlt, ein Raum ist belegt,
 
 - Wer den Termin gebucht hat, den Sie verlegen, zieht mit um und wird einmal informiert, außer die **Hinweise zu Einheiten** sind ausgeschaltet. Unter **Prüfen** können Sie es anders wählen: **Kurs unverändert lassen**, **Mit den Gebuchten verlegen** oder **Für die Gebuchten absagen**, was zurückgibt, womit der Platz bezahlt wurde. Eine Änderung für jede Woche lässt gebuchte Termine, wie sie sind.
 - **Veröffentlichen** wendet alle Änderungen an oder keine: Passt eine nicht mehr, bleibt der Entwurf und nennt sie. Danach nennt eine Liste die gebuchten Kurse, die geblieben, verlegt oder abgesagt sind, und jeden Termin, der nicht geändert wurde, weil sein Raum belegt ist.
+- Ein Kurs, der begonnen hat, bleibt, wie er ist, mit seinen Personen und dem, womit sie bezahlt haben, und kein Kurs kommt auf eine Uhrzeit, die vorbei ist: **Prüfen** nennt ihn mit Tag und Uhrzeit, bevor Sie veröffentlichen.
 - **Letzte Woche kopieren** fügt jeden Kurs der Vorwoche hinzu, den der Stundenplan nicht von selbst wiederbringt. Ein schon kopierter Kurs wird nicht noch einmal kopiert.
 - **Nach Projekt** gibt jedem Projekt eine Zeile mit seiner datierten Arbeit; ein Tippen öffnet das Projekt. Angeboten wird es, wer Rechnungen im Verkauf ausstellt.
 
@@ -2045,6 +2046,7 @@ Sie möchten ein Tablet an der Tür, an dem sich Menschen mit einem Badge einche
 - Im Kiosk-Modus zeigt das Tablet nur den Plan. Um ihn zu verlassen, starten Sie das Tablet neu. Um das Konto wieder zu einem normalen Mitglied zu machen, nutzen Sie **Kiosk-Gerät** unter **Einstellungen** auf dem Gerät oder **Kiosk zu Mitglied zurücksetzen** in **Mitglieder & Tarife**.
 - Das Blatt, das sich öffnet, nennt die Regel, der es folgt. An einem Schließtag sagt der Kiosk gleich zu Beginn „Der Workspace ist heute geschlossen“.
 - Das Badge ist die Bestätigung: Es identifiziert das Mitglied, führt die Aktion aus, und der Bildschirm leert sich für die nächste Person. Ein Platz, den jemand anderes hält, zeigt, wer ihn hält, und verweist Sie auf die App.
+- Niemand findet die Auswahl der Person davor. Nach einer Minute ohne Berührung fragt das offene Blatt **Sind Sie noch da?** und schließt sich 15 Sekunden später (beide Zeiten legen Sie im Schritt [Kiosk und Ausweise](app:/setup/step/kiosk) der Einrichtung fest); **Ich brauche mehr Zeit** lässt es länger offen. Gebucht wird ab der Uhrzeit, die es gerade ist, auch wenn das Blatt schon lange offen war, und nach einem nicht erkannten Badge ist alles Gewählte noch da.
 - Wo das Unternehmen über ganze Räume und Etagen entscheidet, wartet eine am Tablet gebuchte Etage auf diese Entscheidung, wie in der App. Das Tablet sagt dann **Gebucht. Das Unternehmen entscheidet noch darüber.**
 - Badges haben ihre eigenen Funktionen, **RFID-/NFC-Badges** und QR-Badges, beide unter **Kiosk-Modus**.
 - Ein Wand-Tablet lässt sich hier nicht zeigen: Der Kiosk startet nur auf einem Gerät, das als solches markiert ist.
@@ -2301,6 +2303,8 @@ Sie möchten eine vorbereitete Konfiguration nutzen, ohne zu verlieren, was Sie 
 
 - Was Sie selbst unter demselben Namen angelegt haben, bleibt, wie es ist, und die Vorschau nennt es.
 - Haben Sie etwas umbenannt oder entfernt, das eine frühere Version mitgebracht hat, nennt die Vorschau es unter „Hier umbenannt oder entfernt“. Kreuzen Sie diesen Teil an, kommt es noch einmal hinzu, neben dem, was Sie haben.
+- Eine Funktion, die Sie nutzen, wird nie ausgeschaltet. Was in der Konfiguration eingeschaltet ist, kommt hinzu.
+- Über der Schaltfläche sagt die App, was nicht mitkommt: Preise in einer anderen Währung und Steuersätze eines anderen Landes. Die Dinge selbst kommen an; wählen Sie danach ihren Steuersatz.
 - Was ohne Preis ankommt, bleibt ausgeschaltet, bis Sie einen festlegen. Danach nennt **Nicht übernommen**, was nicht angekommen ist, und **Hier noch zu tun**, was noch offen ist.
 - Ist eine neuere Version da, sagt es die Karte und nennt die Version, die Sie verwenden. **Neuerungen ansehen** öffnet dieselbe Vorschau: Nichts wird von selbst aktualisiert. Ein Platz, der in der neuen Version anders heißt, kommt neben dem alten hinzu.
 

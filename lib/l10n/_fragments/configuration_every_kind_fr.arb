@@ -6,6 +6,8 @@
   "configurationRowClash": "{part} : « {name} » reste tel quel. Cette entreprise a le sien sous ce nom.",
   "configurationRowChangedHere": "{part} : « {name} » a été modifié ici. Ceci reste tel quel : {fields}.",
   "configurationRowKeptHere": "{part} : ce que cette entreprise a indiqué elle-même reste tel quel.",
+  "configurationRowCurrency": "{part} : « {name} » n'est pas repris. Son prix est dans une autre devise.",
+  "configurationRowUnlinked": "{part} : « {name} » n'est pas repris. Ce à quoi il se rapporte n'existe pas ici.",
   "configurationRowOther": "{part} : « {name} » est à vérifier.",
   "configurationPreviewStays": "Ce que cette entreprise a sous le même nom reste tel quel. Vous lisez ensuite ce qui n'est pas arrivé.",
   "configurationStillToDo": "Encore à faire ici",
@@ -25,5 +27,11 @@
   "configurationNamesAPerson": "{part}, {field} : un texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le à cet endroit, puis enregistrez à nouveau.",
   "configurationNamesAPersonHere": "{field} : ce texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le ci-dessus, puis enregistrez à nouveau.",
   "localSlotClassTeacher": "Qui enseigne : {names}",
-  "localSlotPrices": "Vos prix, si vous ne comptez pas en {currency} : {names}"
+  "localSlotPrices": "Vos prix, si vous ne comptez pas en {currency} : {names}",
+  "configurationRowNumberDate": "{part}, {name} : les numéros attribués ici montrent davantage de la date que la configuration, un numéro pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à cette série ; d’ici là, ce groupe n’est pas appliqué.",
+  "configurationRowNumberPair": "{part}, {name} : dans la configuration, les numéros recommencent plus souvent qu’ils n’affichent leur date, un numéro pourrait donc revenir deux fois. Ce groupe n’est pas appliqué.",
+  "configurationLeftNumberDate": "Les numéros attribués ici montrent davantage de la date que la configuration, l’un d’eux pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à ces séries ; d’ici là, rien n’est repris :",
+  "configurationLeftNumberPair": "Dans la configuration, ces numéros recommencent plus souvent qu’ils n’affichent leur date, l’un d’eux pourrait donc revenir deux fois. Rien n’est repris :",
+  "configurationLeftHolidays": "L'application ne connaît pas encore les jours fériés de ce pays. Ajoutez vos jours de fermeture ici :",
+  "configurationLeftHolidaysElsewhere": "Les jours de fermeture d'un autre pays ont été laissés de côté. Ajoutez les vôtres ici :"
 }

@@ -96,8 +96,16 @@
 # review {"path":"test/features/members/directory_screen_test.dart","before":12,"after":13,"invariant":"WhatsApp from a row of the directory shows the sheet first; the opened sheet settles once before its text is read","cost":"one settle in one test, under 1 s locally"}
 # review {"path":"test/features/members/member_page_test.dart","before":22,"after":28,"invariant":"WhatsApp from the page of a member and from the short profile shows the sheet first, asks the server for the number and says so where there is none; with the function off the short profile has no such button; each opened or closed page or sheet settles once before it is read","cost":"three tests, about 1 s locally"}
 # review {"path":"test/app/entry_intents_flow_test.dart","before":11,"after":12,"invariant":"the QR code of a WhatsApp group, opened signed out, waits through the real sign-in and lands on the page of the group","cost":"one settle for the redirect to the sign-in; the file runs in ten seconds"}
+# review {"path":"test/core/ui/kit/records_measured_columns_test.dart","before":0,"after":14,"invariant":"#5831 a records table measures what it shows, whatever a person does next: twelve amounts at three widths and two text sizes, a scroll to the longest value, new rows under a selection, a sort and a focus, a tick and a sort that measure nothing again; each step settles once before a width or a line is read","cost":"13 tests in 13 s locally"}
+# review {"path":"test/core/ui/kit/records_table_room_test.dart","before":0,"after":18,"invariant":"#5831 what a records table had no room for is reached by the pointer, a finger and the context-menu key, and there is one scroll: the menu is opened and closed, the page is scrolled and the arrows walk the rows, each settled once before the menu, the header or the row is read","cost":"21 tests in 15 s locally"}
+# review {"path":"test/core/ui/kit/records_table_room_test.dart","before":18,"after":19,"invariant":"#5831 a name cut beside a control of the list is read in the menu of its row, as any cut name","cost":"one settle for the menu opened"}
+# review {"path":"test/core/ui/kit/records_table_place_test.dart","before":0,"after":12,"invariant":"#5831 the place in a list, its keyboard and its selection stay when rows become cards and back: the table is scrolled, longer amounts arrive and go, the window narrows, a menu opens and closes by keyboard, each settled once before the record in view is read","cost":"5 tests, one settle for each step of a person"}
+# review {"path":"test/features/money/invoice_register_table_test.dart","before":11,"after":12,"invariant":"#5831 what remains to pay beside the total follows the selection","cost":"one settle for the tick"}
+# review {"path":"test/app/entry_intents_flow_test.dart","before":12,"after":14,"invariant":"the address the sign-in in front of the app hands over is opened, waits through the consent page and is reached","cost":"two settles in one test, under 1 s locally"}
+# review {"path":"test/features/members/managed_profile_wide_test.dart","before":0,"after":13,"invariant":"a member saved again after a lost answer is made once, in the same form and in one opened anew: each way out, way back and save settles before the members are counted","cost":"two tests of about 1 s; the form is opened a second time through the router"}
+# review {"path":"test/features/workspace/member_roles_card_test.dart","before":18,"after":19,"invariant":"the Administrator role asked for again after a lost answer is one request","cost":"one settle for the choice, in a helper the test calls three times"}
 19 test/app/desk_members/members_desk_test.dart
-12 test/app/entry_intents_flow_test.dart
+14 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
 13 test/app/shell/nav_levels_renderings_test.dart
 10 test/app/shell/shell_bar_drag_test.dart
@@ -110,6 +118,9 @@
 19 test/core/ui/adaptive/long_task_page_test.dart
 19 test/core/ui/adaptive/task_surface_test.dart
 10 test/core/ui/canvas_controls_test.dart
+14 test/core/ui/kit/records_measured_columns_test.dart
+12 test/core/ui/kit/records_table_place_test.dart
+19 test/core/ui/kit/records_table_room_test.dart
 27 test/core/ui/kit/records_table_test.dart
 12 test/core/ui/me_kit/me_menu_test.dart
 11 test/core/ui/open_modal_test.dart
@@ -145,6 +156,7 @@
 12 test/features/me/visibility_card_test.dart
 13 test/features/members/directory_screen_test.dart
 24 test/features/members/managed_profile_test.dart
+13 test/features/members/managed_profile_wide_test.dart
 28 test/features/members/member_page_test.dart
 59 test/features/members/members_screen_test.dart
 10 test/features/money/account_activity_test.dart
@@ -170,7 +182,7 @@
 12 test/features/money/guest_passes_screen_test.dart
 15 test/features/money/invoice_groups_screen_test.dart
 11 test/features/money/invoice_journey_test.dart
-11 test/features/money/invoice_register_table_test.dart
+12 test/features/money/invoice_register_table_test.dart
 21 test/features/money/invoice_register_test.dart
 11 test/features/money/invoice_template_test.dart
 80 test/features/money/invoices_test.dart
@@ -244,7 +256,7 @@
 14 test/features/workspace/member_join_validation_test.dart
 32 test/features/workspace/member_note_flow_test.dart
 13 test/features/workspace/member_notes_test.dart
-18 test/features/workspace/member_roles_card_test.dart
+19 test/features/workspace/member_roles_card_test.dart
 18 test/features/workspace/my_badge_test.dart
 36 test/features/workspace/onboarding_flow_test.dart
 16 test/features/workspace/onboarding_handoff_test.dart

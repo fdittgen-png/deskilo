@@ -316,7 +316,7 @@ class _MembersView {
       hideable: false,
       sortKey: (m) => names[m.id] ?? '',
       // #4795 -- the person: the account's avatar, the name and the state as a word, in one cell
-      cell: (_, m) => MemberIdentityRow(member: m, name: names[m.id] ?? '', l10n: _l),
+      cell: (context, m) => memberIdentityCell(context, _l, m, names[m.id] ?? ''),
     ),
     if (rights.seesEmail)
       RecordColumn(
@@ -325,6 +325,7 @@ class _MembersView {
         shownAtFirst: false,
         staysBeside: false,
         label: _l.membersColEmail,
+        rank: 7,
         flex: 3,
         sortKey: (m) => emails[m.id] ?? '',
         cell: (_, m) =>
@@ -334,6 +335,7 @@ class _MembersView {
       id: 'plan',
       staysBeside: false,
       label: _l.membersColPlan,
+      rank: 3,
       flex: 2,
       sortKey: (m) => m.subscriptionPct,
       cell: (_, m) => Text(
@@ -347,8 +349,9 @@ class _MembersView {
         id: 'fee',
         staysBeside: false,
         label: _l.membersColPlanFee,
+        kind: RecordColumnKind.number,
+        rank: 2,
         flex: 2,
-        numeric: true,
         cell: (_, m) => Text(m.isKiosk ? '' : _fee(m)),
       ),
     // #3858 — the lowest priority: drawn only where a desktop table has the
@@ -358,6 +361,7 @@ class _MembersView {
       staysBeside: false,
       shownFrom: WindowClass.large,
       label: _l.membersColNextChange,
+      rank: 6,
       flex: 2,
       cell: (_, m) => Text(switch (nextTermEntry(m.id, terms)) {
         final e? => memberTermNext(_l, _format, e),
@@ -367,6 +371,7 @@ class _MembersView {
     RecordColumn(
       id: 'roles',
       label: _l.rolesTitle,
+      rank: 5,
       flex: 3,
       staysBeside: false,
       sortKey: (m) => _rolesOf(m).join(' '),
@@ -379,8 +384,9 @@ class _MembersView {
       RecordColumn(
         id: 'open',
         label: _l.invoicingColOpen,
+        kind: RecordColumnKind.number,
+        rank: 0,
         flex: 2,
-        numeric: true,
         // One line per currency, never one sum across them.
         cell: (_, m) => Column(
           crossAxisAlignment: CrossAxisAlignment.end,
@@ -394,6 +400,8 @@ class _MembersView {
       id: 'visit',
       staysBeside: false,
       label: _l.membersColLastVisit,
+      kind: RecordColumnKind.date,
+      rank: 4,
       flex: 2,
       sortKey: (m) =>
           lastVisitOf(m.id, visits.reservations ?? const [], now) ??

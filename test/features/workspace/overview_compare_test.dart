@@ -46,8 +46,9 @@ String _month(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}';
 final _thisMonth = _month(kTestNow);
 final _lastMonth = _month(DateTime(kTestNow.year, kTestNow.month - 1));
 
-/// One month's invoicing: its currency and amount, or no answer at all.
-typedef _Booked = ({String currency, int invoicedMinor})?;
+/// One month's invoicing: its currency and amount, for a month that is over what of it was invoiced until this day and
+/// whether most of it fell on a few days; or no answer at all.
+typedef _Booked = ({String currency, int invoicedMinor, int? sameDaysMinor, bool onFewDays})?;
 
 /// The invoiced and collected figures per month; a month mapped to null is
 /// one the server could not answer.
@@ -78,6 +79,14 @@ class _Finance implements FinanceKpiRepository {
       'quality': const <String>[],
       'reasons': const <String>[],
       'computed_at': '2026-05-02T10:00:00Z',
+      if (booked.sameDaysMinor case final days?)
+        'same_days': {
+          'invoiced_minor': '$days',
+          'credit_notes_minor': '0',
+          'collected_minor': '${days ~/ 2}',
+          'few_days_invoiced_minor': '${booked.onFewDays ? booked.invoicedMinor : 0}',
+          'few_days_collected_minor': '0',
+        },
     });
   }
 }
@@ -161,23 +170,24 @@ Finder _in(String id, Finder f) => find.descendant(of: _tile(id), matching: f);
 
 /// The words of [id]'s comparison, or null when the tile compares nothing.
 String? _change(WidgetTester tester, String id) {
-  final suffix = AppLocalizationsEn().biChangeVsPrevious('');
+  final l10n = AppLocalizationsEn();
+  final said = [l10n.biChangeVsPrevious(''), l10n.biSameDaysVsPrevious(''), l10n.biLastMonthWas('')];
   final words = _in(
     id,
     find.byWidgetPredicate(
-      (w) => w is Text && (w.data?.contains(suffix) ?? false),
+      (w) => w is Text && said.any((words) => w.data?.contains(words) ?? false),
     ),
   );
   if (words.evaluate().isEmpty) return null;
   return tester.widget<Text>(words).data;
 }
 
-/// This month in CHF; the month before in [lastCurrency] (or unanswered).
-_Finance _swiss({String? lastCurrency = 'CHF'}) => _Finance({
-  _thisMonth: (currency: 'CHF', invoicedMinor: 60000),
+/// This month in CHF; the month before in [lastCurrency] (or unanswered), half of it until this day.
+_Finance _swiss({String? lastCurrency = 'CHF', int? sameDays = 50000, bool onFewDays = false}) => _Finance({
+  _thisMonth: (currency: 'CHF', invoicedMinor: 60000, sameDaysMinor: null, onFewDays: false),
   _lastMonth: lastCurrency == null
       ? null
-      : (currency: lastCurrency, invoicedMinor: 100000),
+      : (currency: lastCurrency, invoicedMinor: 100000, sameDaysMinor: sameDays, onFewDays: onFewDays),
 });
 
 void main() {
@@ -215,14 +225,23 @@ void main() {
     });
   });
 
-  testWidgets('while the month runs an accumulating figure is worded as an estimate', (
-    tester,
-  ) async {
+  testWidgets('while the month runs it is compared with the same days of the month before', (tester) async {
     await _pump(tester, _swiss());
-    expect(_change(tester, _invoiced), startsWith('At this pace '));
-    expect(_change(tester, _invoiced), endsWith('(invoices only)'), reason: 'the till is not in what is drawn on');
-    expect(_change(tester, _payables), isNot(contains('invoices only')));
-    expect(find.textContaining('≈'), findsNothing);
+    // 600 francs by now, against the 500 of these days of April, whose whole was 1,000
+    expect(_change(tester, _invoiced), allOf(contains('100.00'), endsWith(' vs the same days of the previous period')));
+    expect(_change(tester, _payables), endsWith(' vs previous period'), reason: 'a balance does not add up day by day');
+    expect(find.textContaining('At this pace'), findsNothing);
+  });
+
+  testWidgets('most of a month on a few days, or a server that does not say the days: the month before is named, without a '
+      'percentage or an arrow', (tester) async {
+    for (final finance in [_swiss(sameDays: 0, onFewDays: true), _swiss(sameDays: null)]) {
+      await _pump(tester, finance);
+      expect(_change(tester, _invoiced), matches(RegExp(r'^Last month CHF.?1,000\.00$')));
+      expect(_in(_invoiced, find.textContaining('%')), findsNothing);
+      expect(_in(_invoiced, find.byType(KpiTrendMark)), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('a month the server could not answer shows no change, never a '

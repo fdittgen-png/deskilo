@@ -182,6 +182,8 @@ class _SpaceActSheetState extends ConsumerState<_SpaceActSheet> {
         ),
         replace: true,
       );
+      // refused: somebody may have been faster, so what the page shows is read again
+      invalidateBookingData(ref);
       return;
     }
     if (!mounted) return;
@@ -343,7 +345,7 @@ class _SpaceActSheetState extends ConsumerState<_SpaceActSheet> {
           SpaceActForm(
             granularity: _granularity,
             windows: ref.watch(bookingWindowsProvider),
-            now: now,
+            clock: ref.watch(clockProvider),
             // #1135 — already sitting here? Then the move is to leave.
             // Opening on "Check in" put the member one tap from a
             // request that could not succeed.

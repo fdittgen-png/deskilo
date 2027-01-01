@@ -34,6 +34,8 @@ abstract final class SettingDefaults {
   static const int bankImportMaxLines = 5000;
   /// `bank.match_window_days`
   static const int bankMatchWindowDays = 60;
+  /// `bank.payout_fee_percent`
+  static const int bankPayoutFeePercent = 10;
   /// `bi.batch_max_requests`
   static const int biBatchMaxRequests = 60;
   /// `bi.batch_time_budget_ms`
@@ -182,8 +184,14 @@ abstract final class SettingDefaults {
   static const String instanceNewBusinesses = 'open';
   /// `instance.old_records_days`
   static const int instanceOldRecordsDays = 30;
+  /// `kiosk.form_answer_seconds`
+  static const int kioskFormAnswerSeconds = 15;
+  /// `kiosk.form_quiet_seconds`
+  static const int kioskFormQuietSeconds = 60;
   /// `kpi.capacity_range_days`
   static const int kpiCapacityRangeDays = 400;
+  /// `kpi.few_days`
+  static const int kpiFewDays = 3;
   /// `kpi.finance_range_months`
   static const int kpiFinanceRangeMonths = 23;
   /// `locale.default_country`

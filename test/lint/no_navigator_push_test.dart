@@ -18,7 +18,7 @@ void main() {
       r'Navigator\.(of\([^)]*\)\s*\.)?push(Replacement|AndRemoveUntil)?\b',
     );
     final hits = scanLines(
-      handWrittenDartFiles('lib')
+      appAndPackageFiles()
           .where((f) => !f.path.endsWith('core/navigation/page_spec.dart')),
       push.hasMatch,
     );

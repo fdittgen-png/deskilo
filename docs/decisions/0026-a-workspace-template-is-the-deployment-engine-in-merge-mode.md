@@ -40,6 +40,10 @@ entities, applied through the same writers in merge mode.**
    - **closure days and documents** are added when absent;
    - **validation policies** are updated by event type;
    - the target **keeps its own default VAT rate**;
+   - **functions** only come on: what is on and works in the template is
+     switched on, and one that is off there, or that it does not name, stays
+     as it is (1588, #5862). A business that is being made, and the other
+     side of a deployment, take them as an exact copy;
    - the **floor plan** merges by name, and the stripped plan carries no
      prices, so a matching desk keeps its own.
 
@@ -67,7 +71,8 @@ entities, applied through the same writers in merge mode.**
      identical on every live pair, except that number series are now
      keyed by journal instead of reported as removed and re-added;
    - `preview_workspace_template` with `manageConfiguration` on the
-     target and a readable template.
+     target and a readable template. The comparison itself asks no right to
+     export; `preview_deployment` asks it on the side that is written (1588).
 
    In merge mode the change-set reports only what the writer will do, so
    a second application previews as `matching` throughout.

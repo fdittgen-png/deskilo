@@ -51,6 +51,30 @@
       }
     }
   },
+  "configurationRowCurrency": "{part}: “{name}” is left out. It is priced in another currency.",
+  "@configurationRowCurrency": {
+    "description": "Preview: a row stays out because its price is in another currency",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowUnlinked": "{part}: “{name}” is left out. What it refers to is not here.",
+  "@configurationRowUnlinked": {
+    "description": "Preview: a row stays out because what it refers to is not here",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "configurationRowOther": "{part}: “{name}” needs a look.",
   "@configurationRowOther": {
     "description": "Preview: a row needs a look for a reason this app does not know",
@@ -164,5 +188,45 @@
         "type": "String"
       }
     }
+  },
+  "configurationRowNumberDate": "{part}, {name}: numbers issued here show more of the date than the configuration does, so a number could come twice. Give this series another prefix here first; until then this group is not applied.",
+  "@configurationRowNumberDate": {
+    "description": "A number series of a configuration that cannot be taken in: numbers issued here carry more of the date",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowNumberPair": "{part}, {name}: in the configuration the numbers start again more often than they show their date, so a number could come twice. This group is not applied.",
+  "@configurationRowNumberPair": {
+    "description": "A number series of a configuration that cannot be taken in: it starts again more often than it shows its date",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationLeftNumberDate": "Numbers issued here show more of the date than the configuration does, so one could come twice. Give these series another prefix here first; until then nothing is taken in:",
+  "@configurationLeftNumberDate": {
+    "description": "Reason over the number series that keep a configuration from being taken in"
+  },
+  "configurationLeftNumberPair": "In the configuration these numbers start again more often than they show their date, so one could come twice. Nothing is taken in:",
+  "@configurationLeftNumberPair": {
+    "description": "Reason over the number series that keep a configuration from being taken in"
+  },
+  "configurationLeftHolidays": "The app has no public holidays for this country yet. Add your closing days here:",
+  "@configurationLeftHolidays": {
+    "description": "Reason over the closing days when the app has no public holidays for the country of the business"
+  },
+  "configurationLeftHolidaysElsewhere": "The closing days of another country were left out. Add yours here:",
+  "@configurationLeftHolidaysElsewhere": {
+    "description": "Reason over the closing days of a configuration that comes from another country"
   }
 }

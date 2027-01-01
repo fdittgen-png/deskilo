@@ -3,7 +3,8 @@
 // The Overview shows the first five lines of What needs you, says how many of
 // all the tasks they are, and a button opens the whole list; the numbers count
 // the lines of work, as the menu entry and the list's summary do. While the decision surface is off the list has
-// no page, so the Overview offers no way to it.
+// no page: a button then shows the others in place and leaves them out again, with the mouse, the keyboard and a
+// screen reader, in every language and width.
 import 'package:deskilo/features/workspace/domain/attention.dart';
 import 'package:deskilo/features/workspace/domain/kpi_overview.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -15,6 +16,8 @@ import 'package:deskilo/features/workspace/providers/overview_kpi_providers.dart
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -65,6 +68,7 @@ Future<List<String>> _pump(WidgetTester tester, {
   int? pendingInSpace,
   List<Attention> Function()? lines,
   double width = 400,
+  String language = 'en',
 }) async {
   tester.view.physicalSize = Size(width, 2000);
   tester.view.devicePixelRatio = 1;
@@ -105,6 +109,7 @@ Future<List<String>> _pump(WidgetTester tester, {
       child: MaterialApp.router(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale(language),
         routerConfig: router,
       ),
     ),
@@ -170,12 +175,93 @@ void main() {
     expect(find.text('View all 6'), findsOneWidget);
   });
 
-  testWidgets('with the decision surface off the list has no page: no button', (
-    tester,
-  ) async {
-    await _pump(tester, surface: false);
-    expect(find.byKey(const ValueKey('overview-attention-0')), findsOneWidget);
-    expect(find.byKey(AttentionPreview.allKey), findsNothing);
+  group('with the decision surface off the list has no page', () {
+    const more = ValueKey('overview-attention-more');
+    Finder line(int i) => find.byKey(ValueKey('overview-attention-$i'));
+
+    testWidgets('no button leads to it, and none is offered while nothing is left out', (tester) async {
+      await _pump(tester, surface: false, lines: () => _tasks(5));
+      expect(line(4), findsOneWidget);
+      expect(find.byKey(AttentionPreview.allKey), findsNothing);
+      expect(find.byKey(more), findsNothing);
+    });
+
+    testWidgets('the others are shown in place and left out again', (tester) async {
+      await _pump(tester, surface: false, lines: () => _tasks(8));
+      expect(find.text('Showing 5 of 8 tasks'), findsOneWidget);
+      expect(line(5), findsNothing);
+      expect(find.byKey(AttentionPreview.allKey), findsNothing);
+      await tester.tap(find.text('Show 3 more'));
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 8; i++) {
+        expect(line(i), findsOneWidget);
+      }
+      expect(find.byKey(AttentionPreview.shownKey), findsNothing, reason: 'nothing is left out');
+      await tester.tap(find.text('Show fewer'));
+      await tester.pumpAndSettle();
+      expect(line(5), findsNothing);
+      expect(find.text('Showing 5 of 8 tasks'), findsOneWidget);
+    });
+
+    testWidgets('the keyboard works the button, which keeps the focus', (tester) async {
+      await _pump(tester, surface: false, lines: () => _tasks(8));
+      bool focused() => Focus.of(tester.element(find.descendant(of: find.byKey(more), matching: find.byType(Text)))).hasPrimaryFocus;
+      for (var i = 0; i < 60 && !focused(); i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+      }
+      expect(focused(), isTrue, reason: 'Tab comes to it');
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(line(7), findsOneWidget);
+      expect(focused(), isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pumpAndSettle();
+      expect(line(5), findsNothing);
+    });
+
+    testWidgets('a screen reader hears one button, whether it is open, and works it', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await _pump(tester, surface: false, lines: () => _tasks(8));
+      SemanticsNode button() => tester.getSemantics(find.byKey(more));
+      expect(
+        button(),
+        matchesSemantics(
+          label: 'Show 3 more',
+          isButton: true,
+          isFocusable: true,
+          hasEnabledState: true,
+          isEnabled: true,
+          hasExpandedState: true,
+          hasTapAction: true,
+          hasFocusAction: true,
+        ),
+      );
+      button().owner!.performAction(button().id, SemanticsAction.tap);
+      await tester.pumpAndSettle();
+      expect(line(7), findsOneWidget);
+      expect(button(), isSemantics(label: 'Show fewer', isButton: true, isExpanded: true, hasTapAction: true));
+      semantics.dispose();
+    });
+
+    for (final (language, others, fewer) in const [
+      ('en', 'Show 3 more', 'Show fewer'),
+      ('de', '3 weitere zeigen', 'Weniger zeigen'),
+      ('fr', 'Voir les 3 autres', 'En voir moins'),
+      ('es', 'Ver 3 más', 'Ver menos'),
+      ('it', 'Mostra altre 3', 'Mostra meno'),
+    ]) {
+      testWidgets('in $language, at 390, 820 and 1280', (tester) async {
+        for (final width in const [390.0, 820.0, 1280.0]) {
+          await _pump(tester, surface: false, width: width, language: language, lines: () => _tasks(8));
+          await tester.tap(find.text(others));
+          await tester.pumpAndSettle();
+          expect(find.text(fewer), findsOneWidget, reason: '$width');
+          expect(tester.takeException(), isNull, reason: '$width');
+          await tester.pumpWidget(const SizedBox());
+        }
+      });
+    }
   });
 
   testWidgets('nothing waits in the space while work waits on the person: no sentence says nothing waits', (

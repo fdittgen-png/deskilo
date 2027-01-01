@@ -54,11 +54,16 @@ BillCreditNote _listed(PurchaseDetail n) => BillCreditNote(
   withdrawn: const {PurchaseState.rejected, PurchaseState.cancelled}.contains(n.summary.state),
   lines: [
     for (final l in n.lines)
-      (
-        description: l.description,
-        quantity: ExactQuantity.tryParse(l.quantity.toString()).value ?? ExactQuantity.zero,
-        unit: l.unit,
-        grossCents: l.grossCents,
-      ),
+      if (!l.priceOnly)
+        (
+          description: l.description,
+          quantity: ExactQuantity.tryParse(l.quantity.toString()).value ?? ExactQuantity.zero,
+          unit: l.unit,
+          grossCents: l.grossCents,
+        ),
+  ],
+  prices: [
+    for (final l in n.lines)
+      if (l.priceOnly) (description: l.description, unit: l.unit, netCents: l.netCents, grossCents: l.grossCents),
   ],
 );

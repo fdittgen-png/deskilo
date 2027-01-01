@@ -73,12 +73,12 @@
       }
     }
   },
-  "stockExpiryCut": "Der Bericht ist bei {rows} Zeilen abgeschnitten: Datum, Lagerplatz oder Gruppe eingrenzen.",
+  "stockExpiryCut": "Der Bericht ist bei {rows, plural, one{{rows} Zeile} other{{rows} Zeilen}} abgeschnitten: Datum, Lagerplatz oder Gruppe eingrenzen.",
   "@stockExpiryCut": {
     "description": "#4431 the expiry report",
     "placeholders": {
       "rows": {
-        "type": "String"
+        "type": "int"
       }
     }
   },

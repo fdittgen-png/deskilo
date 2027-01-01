@@ -24,8 +24,8 @@ import '../../../../core/state/settled_value.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
-import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
+import '../../../../core/ui/kit/record_card_parts.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
@@ -58,7 +58,12 @@ String _categoryText(AppLocalizations l, PurchaseSummary doc) => switch (doc.pur
 
 /// Where the document of [r] stands, in the words of its page.
 Widget _stateMark(AppLocalizations l, _Row r) =>
-    BillStateMark(kind: r.state.kind, text: billStateWord(l, r.state, doc: r.doc), maxLines: 1);
+    billStateMark(kind: r.state.kind, text: billStateWord(l, r.state, doc: r.doc), maxLines: 1);
+
+/// The same in a row of the table, in one short word: what took the place of a withdrawn bill is said on its page.
+Widget _stateCell(AppLocalizations l, _Row r) => r.state.kind == BillStateKind.withdrawn
+    ? billStateMark(kind: r.state.kind, text: l.billStateWithdrawnShort, maxLines: 1)
+    : _stateMark(l, r);
 
 /// How the suppliers' list was read, which says why a name may be missing
 /// (#4067).
@@ -171,62 +176,64 @@ class _PurchasesDeskState extends ConsumerState<PurchasesDesk> {
           state: billStateOf(d, claims[d.id]),
         ),
     ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (widget.doors.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(
-              left: AppSpacing.md,
-              top: AppSpacing.md,
-              right: AppSpacing.md,
-            ),
-            child: Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
-              children: widget.doors,
-            ),
-          ),
-        // The table's own filters are chips of one choice; a category is chosen beside them, so both apply.
-        PurchaseCategoryFilter(
-          workspaceId: workspaceId,
-          value: _category,
-          // recorder-key-exempt: a data callback; the filter's dropdown is keyed.
-          onChanged: (c) => setState(() => _category = c),
-          padding: const EdgeInsets.only(left: AppSpacing.md, top: AppSpacing.md, right: AppSpacing.md),
-        ),
-        Expanded(
-          child: _PurchasesTable(
-            workspaceId: workspaceId,
-            asksVat: ref.watch(businessChargesVatProvider),
-            mayStateVat: ref.watch(purchaseApprovalAccessProvider(workspaceId)),
-            rows: rows,
-            suppliersRead: switch (supplierRead) {
-              AsyncData() => _SuppliersRead.read,
-              AsyncError() => _SuppliersRead.failed, // #4414 kept: a column's state
-              _ => _SuppliersRead.loading,
-            },
-            state: switch (purchases) {
-              AsyncData() => RecordsState.ready,
-              AsyncError() => RecordsState.failed,
-              _ => RecordsState.loading,
-            },
-            error: purchases.error,
-            onRetry: () => ref.invalidate(purchasesProvider(workspaceId)),
-            today: ref
-                .watch(invoicingBusinessProvider)
-                .dayOf(ref.watch(clockProvider).now()),
-            onOpen: (id) => openRecord(context, purchaseDocPath, id),
-          ),
-        ),
-      ],
+    return _PurchasesTable(
+      workspaceId: workspaceId,
+      above: _above(),
+      asksVat: ref.watch(businessChargesVatProvider),
+      mayStateVat: ref.watch(purchaseApprovalAccessProvider(workspaceId)),
+      rows: rows,
+      suppliersRead: switch (supplierRead) {
+        AsyncData() => _SuppliersRead.read,
+        AsyncError() => _SuppliersRead.failed, // #4414 kept: a column's state
+        _ => _SuppliersRead.loading,
+      },
+      state: switch (purchases) {
+        AsyncData() => RecordsState.ready,
+        AsyncError() => RecordsState.failed,
+        _ => RecordsState.loading,
+      },
+      error: purchases.error,
+      onRetry: () => ref.invalidate(purchasesProvider(workspaceId)),
+      today: ref
+          .watch(invoicingBusinessProvider)
+          .dayOf(ref.watch(clockProvider).now()),
+      onOpen: (id) => openRecord(context, purchaseDocPath, id),
     );
   }
+
+  /// The other doors of the purchases page and the choice of a category; they scroll away with the rows.
+  Widget _above() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      if (widget.doors.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(
+            left: AppSpacing.md,
+            top: AppSpacing.md,
+            right: AppSpacing.md,
+          ),
+          child: Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: widget.doors,
+          ),
+        ),
+      // The table's own filters are chips of one choice; a category is chosen beside them, so both apply.
+      PurchaseCategoryFilter(
+        workspaceId: workspaceId,
+        value: _category,
+        // recorder-key-exempt: a data callback; the filter's dropdown is keyed.
+        onChanged: (c) => setState(() => _category = c),
+        padding: const EdgeInsets.only(left: AppSpacing.md, top: AppSpacing.md, right: AppSpacing.md),
+      ),
+    ],
+  );
 }
 
 class _PurchasesTable extends StatelessWidget {
   const _PurchasesTable({
     required this.workspaceId,
+    required this.above,
     required this.asksVat,
     required this.mayStateVat,
     required this.rows,
@@ -239,6 +246,9 @@ class _PurchasesTable extends StatelessWidget {
   });
 
   final String workspaceId;
+
+  /// What stands above the records and scrolls away with them.
+  final Widget above;
 
   /// Whether the business charges VAT, so that a bill without its VAT is marked.
   final bool asksVat;
@@ -261,14 +271,15 @@ class _PurchasesTable extends StatelessWidget {
   bool _vatMissing(_Row r) => asksVat && r.doc.taxMissing;
 
   /// The [supplier] of [r], with the mark of a missing VAT after it.
-  Widget _marked(_Row r, Widget supplier) => !_vatMissing(r)
+  Widget _marked(AppLocalizations l, _Row r, Widget supplier) => !_vatMissing(r)
       ? supplier
       : Row(
           mainAxisSize: MainAxisSize.min,
           spacing: AppSpacing.xs,
           children: [
             Flexible(child: supplier),
-            PurchaseVatMissingMark(
+            purchaseVatMissingMark(
+              l,
               key: ValueKey('purchase-vat-missing-${r.doc.id}'),
               approved: r.doc.state == PurchaseState.approved,
             ),
@@ -306,10 +317,10 @@ class _PurchasesTable extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (_categoryText(l, r.doc) case final said when said.isNotEmpty) Text(said),
-          _stateMark(l, r),
+          WholeOnCard(child: _stateMark(l, r)),
         ],
       ),
-      trailing: Text(amount),
+      trailing: RecordCardEnd(children: [Text(amount)]),
     );
   }
 
@@ -318,12 +329,11 @@ class _PurchasesTable extends StatelessWidget {
     final l = context.l10n;
     final format = appFormatOf(context);
     final dates = format.dates(DateShape.date);
-    // Net and VAT from a large window; below it the gross says the amount.
-    final wide = WindowClass.of(context).index >= WindowClass.large.index;
     String figure(_Row r, int? minor) =>
         minor == null ? '' : format.moneyIn(r.doc.currency).formatMinor(minor);
     return RecordsTable<_Row>(
       tableId: 'purchases',
+      above: above,
       rows: rows,
       state: state,
       error: error,
@@ -350,6 +360,8 @@ class _PurchasesTable extends StatelessWidget {
         RecordColumn(
           id: 'date',
           label: l.numberSequenceDatePart,
+          kind: RecordColumnKind.date,
+          rank: 3,
           flex: 3,
           sortKey: (r) => r.doc.dated ?? DateTime(0),
           cell: (_, r) =>
@@ -362,11 +374,12 @@ class _PurchasesTable extends StatelessWidget {
           hideable: false,
           sortKey: (r) => r.supplier,
           // the one column that is always there, in a narrow window and beside an open bill too, so the mark never goes with it
-          cell: (context, r) => _marked(r, _supplierText(context, l, r, suppliersRead)),
+          cell: (context, r) => _marked(l, r, _supplierText(context, l, r, suppliersRead)),
         ),
         RecordColumn(
           id: 'category',
           label: l.servicesCategory,
+          rank: 4,
           staysBeside: false,
           flex: 3,
           sortKey: (r) => _categoryText(l, r.doc),
@@ -375,14 +388,18 @@ class _PurchasesTable extends StatelessWidget {
         RecordColumn(
           id: 'state',
           label: l.billStateColumn,
+          kind: RecordColumnKind.state,
+          rank: 0,
           staysBeside: false,
           flex: 4,
           sortKey: (r) => billStateWord(l, r.state, doc: r.doc),
-          cell: (_, r) => _stateMark(l, r),
+          cell: (_, r) => _stateCell(l, r),
         ),
         RecordColumn(
           id: 'number',
           label: l.invoiceRegisterNumber,
+          kind: RecordColumnKind.documentNumber,
+          rank: 0,
           staysBeside: false,
           flex: 3,
           cell: (_, r) => Text(
@@ -392,28 +409,30 @@ class _PurchasesTable extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
         ),
-        if (wide)
-          RecordColumn(
-            id: 'net',
-            label: l.purchaseOrderSummaryNet,
-            staysBeside: false,
-            numeric: true,
-            flex: 3,
-            cell: (_, r) => Text(figure(r, r.doc.netCents)),
-          ),
-        if (wide)
-          RecordColumn(
-            id: 'vat',
-            label: l.vatTitle,
-            staysBeside: false,
-            numeric: true,
-            flex: 3,
-            cell: (_, r) => Text(figure(r, r.doc.taxCents)),
-          ),
+        // The first to go: the gross says the amount.
+        RecordColumn(
+          id: 'net',
+          label: l.purchaseOrderSummaryNet,
+          kind: RecordColumnKind.number,
+          rank: 6,
+          staysBeside: false,
+          flex: 3,
+          cell: (_, r) => Text(figure(r, r.doc.netCents)),
+        ),
+        RecordColumn(
+          id: 'vat',
+          label: l.vatTitle,
+          kind: RecordColumnKind.number,
+          rank: 7,
+          staysBeside: false,
+          flex: 3,
+          cell: (_, r) => Text(figure(r, r.doc.taxCents)),
+        ),
         RecordColumn(
           id: 'gross',
           label: l.purchasesTotal,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 3,
           sortKey: (r) => r.doc.grossCents,
           cell: (_, r) => Text(figure(r, r.doc.grossCents)),
@@ -421,7 +440,8 @@ class _PurchasesTable extends StatelessWidget {
         RecordColumn(
           id: 'open',
           label: l.invoicingColOpen,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 2,
           flex: 3,
           sortKey: (r) => r.open ?? -1,
           cell: (_, r) => Text(figure(r, r.open)),
@@ -429,6 +449,7 @@ class _PurchasesTable extends StatelessWidget {
         RecordColumn(
           id: 'receipt',
           label: l.purchasesReceiptColumn,
+          rank: 5,
           staysBeside: false,
           flex: 3,
           cell: (_, r) => r.doc.receipts == 0

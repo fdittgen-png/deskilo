@@ -416,7 +416,7 @@ class _VatDeclarationsScreenState
 
     return Scaffold(
       appBar: pageBar(context,
-        title: l10n.vatDeclScreenTitle,
+        title: l10n.vatDeclTitle,
         leading: BackButton(key: const ValueKey('vat-declarations-back-button'), onPressed: () => context.go('/money')),
       ),
       body: regime != VatRegime.vatRegistered

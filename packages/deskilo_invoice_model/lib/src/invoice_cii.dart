@@ -120,8 +120,7 @@ class _CiiWriter {
       context();
       document();
       builder.element('rsm:SupplyChainTradeTransaction', nest: () {
-        for (final (i, line)
-            in (statesCredit ? totals.supplies : totals.charges).indexed) {
+        for (final (i, line) in totals.supplies.indexed) {
           tradeLine(i, line);
         }
         agreement();
@@ -478,8 +477,8 @@ class _CiiWriter {
       // note, the gross it credits.
       money('GrandTotalAmount',
           statesCredit ? sign * invoice.totalCents : totals.chargesCents);
-      if (!statesCredit && totals.prepaidCents > 0) {
-        money('TotalPrepaidAmount', totals.prepaidCents);
+      if (!statesCredit && totals.moneyCents > 0) {
+        money('TotalPrepaidAmount', totals.moneyCents);
       }
       // The solde — what is left to pay (or to give back).
       money('DuePayableAmount', sign * invoice.totalCents);

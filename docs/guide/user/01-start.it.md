@@ -160,7 +160,7 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 
 1. Nella schermata di accesso, tocchi **Esplora lo spazio dimostrativo**.
 2. Legga la nota, poi tocchi **Inizia**.
-3. Tocchi **Vedi come** nella barra in alto per scegliere con quali occhi guardare: **Proprietario**, **Amministratore**, **Membro** o **Il tablet del chiosco**, il tablet a parete dove i membri registrano l'arrivo. I quattro si aprono nella barra, con quello attuale segnato.
+3. Tocchi **Vedi come** nella barra in alto per scegliere con quali occhi guardare: **Proprietario**, **Amministratore**, **Membro** o **Il tablet del chiosco**, il tablet a parete dove i membri registrano l'arrivo. I quattro si aprono nella barra, ogni persona con il suo nome e quello attuale segnato.
 4. Tocchi **Reimposta la demo** e confermi per rimettere tutto come all'inizio: quello che ha fatto lì va perso.
 5. Tocchi **Esci dalla demo** quando ha finito.
 
@@ -170,6 +170,7 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 
 - La barra è contrassegnata da **Demo** e resta sopra ogni schermata, così non può scambiarla per uno spazio reale.
 - Vedere la stessa schermata come proprietario, amministratore e membro è il modo più rapido per capire che cosa può fare ciascun ruolo.
+- La stessa persona non ha ovunque lo stesso ruolo: il membro con i cui occhi vede Atelier du Marché è proprietario del negozio di alimentari. La barra dice che cosa è nell'attività che sta guardando, e nomina Atelier du Marché quando non ne fa parte.
 - La demo resta su questo dispositivo. Uscirne non crea un account.
 - **Scopri** in Io elenca lo spazio dimostrativo, i suoi due vicini inventati Le Quai Numérique e La Fabrique des Halles, e gli altri luoghi della demo. Legga una pagina e i suoi **Piani e prezzi**, chieda di aderire o scriva ai gestori con **Invia un messaggio**: risponde la demo e nessuna persona reale riceve nulla. Come proprietario o amministratore, in **Messaggi** trova la richiesta di visita di una sconosciuta a cui rispondere.
 
@@ -631,6 +632,7 @@ Quando il Suo obiettivo è raggiunto, una scheda lo dice, per esempio **Il Suo p
 - Raggiunto l'obiettivo, il suo titolo scompare. I passi sotto **Più tardi** restano per quando Le serviranno.
 - Aprire un passo non lo conclude. Lo conclude ciò che salva.
 - Sotto l'elenco, **Che cosa fa la Sua attività** cambia le funzioni che usa e **Controlla e apri** mostra che cosa è pronto, che cosa resta da fare e che cosa è pubblico. **Impostazioni avanzate** è chiuso più in basso.
+- **Aprire**, sotto **Controlla e apri**, rende reale un’attività di prova dopo una sola domanda. Può farlo solo il proprietario o un comproprietario. In una coppia La porta al lato reale, dove sceglie che cosa copiare. Veda [che cosa è necessario](help:setup.before.necessary).
 - Su un telefono, una barra in basso riporta alla guida e porta al passo successivo. In una finestra larga, l'elenco resta accanto alla pagina del passo.
 - Quando sceglie il paese, in **Nome, paese e fuso orario** o per un'altra attività, una frase dice se le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte lì. **Altro** apre i dettagli.
 - La guida di avvio online è documentazione, non un modulo di configurazione separato.

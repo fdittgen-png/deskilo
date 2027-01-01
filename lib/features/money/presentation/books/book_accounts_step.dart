@@ -29,6 +29,7 @@ class BookAccountsStep extends ConsumerStatefulWidget {
     required this.mappings,
     required this.suggested,
     required this.missing,
+    this.without = const [],
     required this.today,
     required this.start,
     required this.leftOut,
@@ -40,6 +41,9 @@ class BookAccountsStep extends ConsumerStatefulWidget {
   final List<BookMapping> mappings;
   final List<SuggestedAccount> suggested;
   final List<SuggestedAccount> missing;
+
+  /// The entry kinds of this year that have no account yet, as they are written: no accounting file is made before.
+  final List<String> without;
 
   /// The business's day.
   final DateTime today;
@@ -54,9 +58,29 @@ class BookAccountsStep extends ConsumerStatefulWidget {
   ConsumerState<BookAccountsStep> createState() => _BookAccountsStepState();
 }
 
-class _BookAccountsStepState extends ConsumerState<BookAccountsStep> {
+class _BookAccountsStepState extends ConsumerState<BookAccountsStep> with SingleTickerProviderStateMixin {
+  late final _tabs = TabController(length: 2, vsync: this, initialIndex: _chosenByKind ? 1 : 0);
   var _saving = false;
   String? _refusal;
+
+  /// Whether an entry kind waits for an account that no suggestion names: it is then chosen in the second tab, while a
+  /// suggested account is taken over from the first.
+  bool get _chosenByKind => widget.without.any(
+    (wire) => !widget.missing.any((s) => wire == s.role.wire || wire == '${s.role.wire}:${s.qualifier}'),
+  );
+
+  @override
+  void didUpdateWidget(BookAccountsStep old) {
+    super.didUpdateWidget(old);
+    // what the year lacks is read after the page
+    if (old.without.isEmpty && _chosenByKind) _tabs.index = 1;
+  }
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
+  }
 
   /// The accounts in use apply from the start of the year as well.
   Future<void> _apply() async {
@@ -86,53 +110,54 @@ class _BookAccountsStepState extends ConsumerState<BookAccountsStep> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    return DefaultTabController(
-      length: 2,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (widget.leftOut case final left?)
-            InlineBanner(
-              key: const ValueKey('books-left-out'),
-              icon: Icons.event_busy_outlined,
-              severity: InlineBannerSeverity.info,
-              text: _refusal ?? l10n.booksLeftOut(left.count, format.date(left.before)),
-              actionLabel: l10n.booksApplyFrom(format.date(widget.start)),
-              actionKey: const ValueKey('books-apply-from'),
-              onAction: () => unawaited(_apply()),
-            ),
-          AppTabBar(
-            key: const ValueKey('book-chart-tabs'),
-            tabs: [
-              AppTab(l10n.bookChartTabAccounts, key: const ValueKey('book-chart-tab-accounts')),
-              AppTab(l10n.bookChartTabEntries, key: const ValueKey('book-chart-tab-entries')),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (widget.leftOut case final left?)
+          InlineBanner(
+            key: const ValueKey('books-left-out'),
+            icon: Icons.event_busy_outlined,
+            severity: InlineBannerSeverity.info,
+            text: _refusal ?? l10n.booksLeftOut(left.count, format.date(left.before)),
+            actionLabel: l10n.booksApplyFrom(format.date(widget.start)),
+            actionKey: const ValueKey('books-apply-from'),
+            onAction: () => unawaited(_apply()),
+          ),
+        AppTabBar(
+          key: const ValueKey('book-chart-tabs'),
+          controller: _tabs,
+          tabs: [
+            AppTab(l10n.bookChartTabAccounts, key: const ValueKey('book-chart-tab-accounts')),
+            AppTab(l10n.bookChartTabEntries, key: const ValueKey('book-chart-tab-entries')),
+          ],
+        ),
+        Expanded(
+          child: TabBarView(
+            controller: _tabs,
+            children: [
+              ChartAccounts(
+                workspaceId: widget.workspaceId,
+                siteId: widget.siteId,
+                accounts: widget.accounts,
+                mappings: widget.mappings,
+                today: widget.today,
+                start: widget.start,
+                suggested: widget.suggested,
+                missing: widget.missing,
+              ),
+              ChartEntries(
+                siteId: widget.siteId,
+                accounts: widget.accounts,
+                mappings: widget.mappings,
+                today: widget.today,
+                start: widget.start,
+                suggested: widget.suggested,
+                without: widget.without,
+              ),
             ],
           ),
-          Expanded(
-            child: TabBarView(
-              children: [
-                ChartAccounts(
-                  workspaceId: widget.workspaceId,
-                  siteId: widget.siteId,
-                  accounts: widget.accounts,
-                  mappings: widget.mappings,
-                  today: widget.today,
-                  start: widget.start,
-                  suggested: widget.suggested,
-                  missing: widget.missing,
-                ),
-                ChartEntries(
-                  siteId: widget.siteId,
-                  accounts: widget.accounts,
-                  mappings: widget.mappings,
-                  today: widget.today,
-                  suggested: widget.suggested,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

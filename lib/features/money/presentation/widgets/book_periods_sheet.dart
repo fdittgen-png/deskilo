@@ -21,6 +21,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../domain/book_period_days.dart';
 import '../../providers/book_period_providers.dart';
 import '../../providers/business_day_provider.dart';
+import 'accounting_export_sheet.dart' show accountingFormatNameOf;
 import 'premises_lease_dialogs.dart';
 
 Future<void> showBookPeriodsSheet(
@@ -168,7 +169,7 @@ class BookPeriodsView extends ConsumerWidget {
                   contentPadding: EdgeInsets.zero,
                   title: Text(
                     l10n.bookPeriodsExportLine(
-                      e.formatId.toUpperCase(),
+                      accountingFormatNameOf(l10n, e.formatId),
                       appFormatOf(context).dates(DateShape.date).format(e.from),
                       appFormatOf(context).dates(DateShape.date).format(e.to),
                     ),

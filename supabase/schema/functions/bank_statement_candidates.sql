@@ -35,6 +35,7 @@ AS $function$
      where le.kind = 'credit' and le.category = 'payment' and le.event_id is not null
        and exists (select 1 from asking a where a.declares and a.amount_cents = le.amount_cents)
        and not exists (select 1 from public.bank_statement_lines o where o.payment_ledger_id = le.id)
+       and not public.payment_in_payout(le.id)
        and not exists (select 1 from public.ledger_credit_moves mv where mv.from_credit_id = le.id or mv.reversal_ledger_id = le.id)
   ), declared as (
     -- the nearest day first

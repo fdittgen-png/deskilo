@@ -19,9 +19,10 @@ AS $function$
     select m.received_on, m.created_datetime, -- real time: the order in which they were written
            m.original_match_id is not null, m.id, m.line_id, m.amount_cents,
            'till_cards', 'card_receipts', null,
-           coalesce((select min(c.number collate "C") from public.counter_till_sessions s
+           coalesce((select c.number from public.counter_till_sessions s
                        join public.counter_day_closes c on c.workspace_id = s.workspace_id and c.id = s.day_close_id
-                      where s.workspace_id = m.workspace_id and s.till_id = m.till_id and c.business_date = m.day), m.day::text), m.day, m.till_id
+                      where s.workspace_id = m.workspace_id and s.till_id = m.till_id and c.business_date = m.day
+                      order by public.document_number_key(c.number) collate "C" limit 1), m.day::text), m.day, m.till_id
       from public.till_card_matches m
      where m.workspace_id = p_workspace_id and m.received_on between p_from and p_to
   )

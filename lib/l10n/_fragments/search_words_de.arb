@@ -19,6 +19,7 @@
   "searchWordsSettingStockPriceRounding": "aufrunden, abrunden, cent, glatter preis",
   "searchWordsSettingPurchaseItemCostMethod": "durchschnittspreis, einkaufspreis, gewinn",
   "searchWordsSettingBookingCheckInLeewayMinutes": "früher kommen, zu früh, ankommen",
+  "searchWordsSettingKioskFormPatience": "tablet sperrt, formular verschwindet, untätig, noch da",
   "searchWordsSettingCalendarHours": "öffnungszeiten, tagesbeginn, uhrzeit",
   "searchWordsSettingCalendarWeekdays": "wochenende, samstag, sonntag",
   "searchWordsSettingSessionsCancelDeadlineHours": "absagen, abmelden, stornofrist",

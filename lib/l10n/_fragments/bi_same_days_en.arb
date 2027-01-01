@@ -1,0 +1,68 @@
+{
+  "biSameDaysVsPrevious": "{change} vs the same days of the previous period",
+  "@biSameDaysVsPrevious": {
+    "description": "A change of a figure of a period that still runs, against the same days of the period before.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "biSameDaysVsYearAgo": "{change} vs the same days last year",
+  "@biSameDaysVsYearAgo": {
+    "description": "The same against the same days one year earlier.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "biChangeSameDays": "{change} on the same days",
+  "@biChangeSameDays": {
+    "description": "A change beside the name of an earlier period: only the same days of it are compared.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "biLastMonthWas": "Last month {value}",
+  "@biLastMonthWas": {
+    "description": "The amount of the month before, where a comparison with the running month would say nothing.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "biPreviousPeriodWas": "Previous period {value}",
+  "@biPreviousPeriodWas": {
+    "description": "The same for a quarter or a year.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "biYearAgoWas": "Last year {value}",
+  "@biYearAgoWas": {
+    "description": "The amount of the same period one year earlier.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "settingLabelKpiFewDays": "Days on which most of a month may fall",
+  "@settingLabelKpiFewDays": {
+    "description": "Name of the setting: on how many days most of a month may fall before a running month is no longer compared in percent."
+  },
+  "settingHintKpiFewDays": "When more than half of a month is invoiced or received on this many days, the running month is shown beside the amount of the month before, without a percentage.",
+  "@settingHintKpiFewDays": {
+    "description": "Explains that setting."
+  },
+  "searchWordsSettingKpiFewDays": "comparison, percentage, previous month, figures, overview",
+  "@searchWordsSettingKpiFewDays": {
+    "description": "Other words people type to find that setting, separated by commas."
+  }
+}

@@ -9,6 +9,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../features/workspace/providers/workspace_core_providers.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../i18n/app_format.dart';
 import '../../i18n/format_controller.dart';
@@ -18,6 +19,7 @@ import '../../time/clock.dart';
 import '../../ui/adaptive/window_class.dart';
 import '../../ui/app_snack.dart';
 import '../demo_persona.dart';
+import '../demo_post.dart';
 
 /// What a widget inside the Demo environment can find out about it.
 ///
@@ -34,10 +36,16 @@ class DemoEnvironment extends InheritedWidget {
     required this.onLeave,
     required super.child,
     this.returnsToWorkspace = false,
+    this.viewpointOf = _asAtFirst,
     super.key,
   });
 
   final DemoPersona persona;
+
+  /// How a persona is called while a business is open.
+  final DemoViewpoint Function(DemoPersona persona, String? workspaceId) viewpointOf;
+
+  static DemoViewpoint _asAtFirst(DemoPersona persona, String? _) => (post: demoFirstPost(persona), at: null);
   final VoidCallback onReset;
   final ValueChanged<DemoPersona> onViewAs;
   final VoidCallback onLeave;
@@ -64,7 +72,7 @@ class DemoEnvironment extends InheritedWidget {
 /// a bar above it would have no theme and no translations. Being above the
 /// Navigator it has no Overlay: a choice or a question unfolds in the bar
 /// itself (#4832), never in a popup.
-class DemoControls extends StatefulWidget {
+class DemoControls extends ConsumerStatefulWidget {
   const DemoControls({required this.child, super.key});
 
   static const Key resetKey = Key('demo-reset');
@@ -81,15 +89,25 @@ class DemoControls extends StatefulWidget {
 
   final Widget child;
 
-  /// The persona's own name, in the reader's language.
-  static String personaLabel(AppLocalizations l10n, DemoPersona persona) {
-    final words = l10n;
-    return switch (persona) {
-      DemoPersona.member => words.demoPersonaMember,
-      DemoPersona.admin => words.demoPersonaAdmin,
-      DemoPersona.kiosk => words.demoPersonaKiosk,
-      DemoPersona.owner => words.demoPersonaOwner,
+  /// What a person is in a business, in the reader's language; with [DemoViewpoint.at] also in which one.
+  static String personaLabel(AppLocalizations l10n, DemoViewpoint viewpoint) {
+    final post = switch (viewpoint.post) {
+      DemoPost.member => l10n.demoPersonaMember,
+      DemoPost.admin => l10n.demoPersonaAdmin,
+      DemoPost.kiosk => l10n.demoPersonaKiosk,
+      DemoPost.owner => l10n.demoPersonaOwner,
     };
+    return switch (viewpoint.at) {
+      final at? => '$post · $at',
+      null => post,
+    };
+  }
+
+  /// [persona] in the choice of viewpoints: who they are, and what [viewpoint] makes them. Two people may be the same
+  /// thing in a business, so the name tells them apart; the tablet at the door is nobody.
+  static String choiceLabel(AppLocalizations l10n, DemoPersona persona, DemoViewpoint viewpoint) {
+    final what = personaLabel(l10n, viewpoint);
+    return persona == DemoPersona.kiosk ? what : '${persona.person.name} · $what';
   }
 
   /// Looks through [persona]. What was said to the previous one goes first
@@ -113,14 +131,21 @@ class DemoControls extends StatefulWidget {
   }
 
   @override
-  State<DemoControls> createState() => _DemoControlsState();
+  ConsumerState<DemoControls> createState() => _DemoControlsState();
 }
 
 /// What is unfolded in the bar: nothing, the viewpoints, or the reset question.
 enum _Unfolded { none, viewpoints, reset }
 
-class _DemoControlsState extends State<DemoControls> {
+/// More lines than the longest viewpoint takes at the largest text on the narrowest phone.
+const _labelLines = 9;
+
+class _DemoControlsState extends ConsumerState<DemoControls> {
   _Unfolded _unfolded = _Unfolded.none;
+
+  /// What [persona] is while the business now open is.
+  DemoViewpoint _viewpointOf(DemoEnvironment env, DemoPersona persona) =>
+      env.viewpointOf(persona, ref.watch(currentWorkspaceProvider.select((w) => w.value?.id)));
 
   void _toggle(_Unfolded what) => setState(() => _unfolded = _unfolded == what ? _Unfolded.none : what);
 
@@ -130,9 +155,13 @@ class _DemoControlsState extends State<DemoControls> {
     if (env == null) return widget.child;
     final scheme = Theme.of(context).colorScheme;
     return Column(
+      // the bar is as wide as the window: beside it there is no page whose look would show
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // the strongest tint of the page's own surface: dark in the dark look, and every word and action of the bar is
+        // measured against it (contrast_audit.dart)
         Material(
-          color: scheme.secondaryContainer,
+          color: scheme.surfaceContainerHighest,
           child: SafeArea(
             bottom: false,
             child: Padding(
@@ -189,11 +218,11 @@ class _DemoControlsState extends State<DemoControls> {
           key: const ValueKey('demo-bar-date'),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.onSecondaryContainer),
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.onSurface),
         ),
       ),
     );
-    final who = DemoControls.personaLabel(l10n, env.persona);
+    final who = DemoControls.personaLabel(l10n, _viewpointOf(env, env.persona));
     // #4832 -- "View as" and the current viewpoint; a tap unfolds all four in the bar. On a phone the name alone,
     // with "View as" said to a screen reader.
     final viewAs = Semantics(
@@ -241,24 +270,35 @@ class _DemoControlsState extends State<DemoControls> {
     );
   }
 
-  /// #4832 -- every viewpoint, the current one marked.
+  /// #4832 -- every viewpoint, the current one marked. Each is said whole, over as many lines as it needs; with large text
+  /// on a small screen the choice scrolls within half the window, and the page below stays.
   Widget _viewpoints(BuildContext context, DemoEnvironment env) {
     final l10n = context.l10n;
-    return Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.xs,
-      children: [
-        for (final p in DemoControls.personas)
-          ChoiceChip(
-            key: DemoControls.viewAsOption(p),
-            label: Text(DemoControls.personaLabel(l10n, p)),
-            selected: p == env.persona,
-            onSelected: (_) {
-              setState(() => _unfolded = _Unfolded.none);
-              if (p != env.persona) DemoControls.viewAs(context, env, p);
-            },
-          ),
-      ],
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height / 2),
+      child: SingleChildScrollView(
+        child: Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.xs,
+          children: [
+            for (final p in DemoControls.personas)
+              ChoiceChip(
+                key: DemoControls.viewAsOption(p),
+                // a chip holds its words to one line unless it is told otherwise
+                label: Text(
+                  DemoControls.choiceLabel(l10n, p, _viewpointOf(env, p)),
+                  softWrap: true,
+                  maxLines: _labelLines,
+                ),
+                selected: p == env.persona,
+                onSelected: (_) {
+                  setState(() => _unfolded = _Unfolded.none);
+                  if (p != env.persona) DemoControls.viewAs(context, env, p);
+                },
+              ),
+          ],
+        ),
+      ),
     );
   }
 

@@ -5,6 +5,7 @@
 import 'package:deskilo/app/calendar/business_calendar_page.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/domain/session_room_reservations.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
@@ -20,8 +21,8 @@ import '../fake_calendar_repository.dart';
 import '../mock_providers.dart';
 
 /// Shows `/calendar[query]` at [size] in a business with [flags], or in [workspace] as the test made it, as somebody who
-/// administers it or a plain member; what its classes are made of, and another [format] of dates, only where a test brings
-/// them.
+/// administers it or a plain member; what its classes are made of, another [format] of dates and another [clock], only where a
+/// test brings them.
 Future<({FakeCalendarRepository calendar, FakeWorkspaceRepository workspace})> pumpBusinessCalendar(
   WidgetTester tester, {
   FakeCalendarRepository? calendar,
@@ -35,6 +36,7 @@ Future<({FakeCalendarRepository calendar, FakeWorkspaceRepository workspace})> p
   SessionTimetableRepository? sessionTimetable,
   SessionRoomReservationPort? sessionRoomReservations,
   AppFormat? format,
+  Clock? clock,
   List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size;
@@ -69,6 +71,7 @@ Future<({FakeCalendarRepository calendar, FakeWorkspaceRepository workspace})> p
           sessionTimetable: sessionTimetable,
           sessionRoomReservations: sessionRoomReservations,
           pinFormats: format == null,
+          clock: clock,
         ),
         if (format != null) ...[
           appFormatProvider.overrideWithValue(format),

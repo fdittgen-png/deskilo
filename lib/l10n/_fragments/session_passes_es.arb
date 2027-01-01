@@ -1,7 +1,7 @@
 {
   "featureSessionPassesTitle": "Bonos de sesiones",
   "featureSessionPassesDesc": "Lo que paga una sesión: bonos, pruebas, sesiones sueltas y membresías que tiene una persona, consumidos por la reserva en el orden que fija el negocio; un bono puede congelarse para unas fechas.",
-  "refusalSessionNothingToTake": "Nada de lo que tiene esta persona paga esta sesión.",
+  "refusalSessionNothingToTake": "No hay ningún bono ni membresía válidos para esta sesión.",
   "refusalSessionFreezeOverlap": "Estas fechas se solapan con una congelación del mismo bono.",
   "refusalSessionFreezePast": "Una congelación empieza hoy o más tarde.",
   "refusalSessionFreezeRefused": "Este bono no se puede congelar para estas fechas.",
@@ -43,6 +43,7 @@
   "@refusalSessionSaleHolder": {
     "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
   },
+  "refusalSessionSaleHolderLeft": "Un bono no se vende a una persona que se ha dado de baja: no puede reservar nada con él. Quítelo de la venta o elija otro cliente.",
   "refusalSessionSaleWhole": "Un bono se vende entero: uno o varios, nunca una parte.",
   "@refusalSessionSaleWhole": {
     "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"

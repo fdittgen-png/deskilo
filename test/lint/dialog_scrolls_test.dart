@@ -10,7 +10,7 @@ import 'lint_sources.dart';
 void main() {
   test('every AlertDialog with a Column as content is scrollable', () {
     final offenders = <String>[];
-    for (final f in filesWithExtension('lib', '.dart', recursive: true)) {
+    for (final f in appAndPackageFiles()) {
       final lines = f.readAsLinesSync();
       for (var i = 0; i < lines.length; i++) {
         if (!lines[i].contains('content: Column(')) continue;

@@ -3,6 +3,8 @@
 // #3627 — the Invoices face at the desk: my invoices as a records table, the
 // total per currency under it; the phone keeps its list. #4856 -- the Payments
 // face shows what is owed and how to pay it beside its table.
+import 'package:deskilo/core/time/business_day.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/money_face.dart';
 import 'package:deskilo/features/money/presentation/widgets/my_credits_table.dart';
@@ -35,6 +37,29 @@ void main() {
     await face(tester, MoneyFace.invoices);
     expect(find.byKey(ValueKey('my-invoice-$id')), findsOneWidget);
     expect(find.byKey(const ValueKey('records-total-EUR')), findsNothing);
+  });
+
+  // Both ends of the term are days of the business: at half past midnight there the invoice is late, although the device, on
+  // the clock of UTC or west of it, still has the due day, which is fourteen days after the first of January.
+  testWidgets('an invoice without a due day of its own is late from the day of the business', (tester) async {
+    final money = DemoMoney();
+    final id = await openInvoice(money);
+    final i = money.invoices.indexWhere((x) => x.id == id);
+    money.invoices[i] = money.invoices[i].copyWith(
+      issuedAt: onBusinessClock(DateTime.utc(2026, 12, 31, 23, 30), 'Europe/Berlin'),
+      dueOn: null,
+    );
+    await pumpFaces(
+      tester,
+      money: money,
+      size: const Size(390, 1400),
+      clock: FixedClock(DateTime.utc(2027, 1, 15, 23, 30)),
+    );
+    await face(tester, MoneyFace.invoices);
+    final row = find.byKey(ValueKey('my-invoice-$id'));
+    expect(find.descendant(of: row, matching: find.textContaining('Overdue by 1 day')), findsOneWidget);
+    await face(tester, MoneyFace.payments);
+    expect(find.byKey(const ValueKey('money-overdue-banner')), findsOneWidget);
   });
 
   testWidgets('at the desk the Payments face lists my payments and credits '

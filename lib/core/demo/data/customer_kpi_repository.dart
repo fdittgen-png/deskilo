@@ -17,7 +17,8 @@ import 'demo_money.dart';
 /// An invoice falling due in the months, in its cohort.
 typedef _Due = ({Invoice invoice, PaymentCohort cohort, DateTime? paidOn});
 
-/// Credit notes and written-off remainders by the invoice's month.
+/// Credit notes by the month they were issued, written-off remainders by the
+/// invoice's month.
 typedef _Credit = ({
   Map<String, int> credited,
   Map<String, int> written,
@@ -44,11 +45,7 @@ class DemoCustomerKpiRepository implements CustomerKpiRepository {
     required this.namesVisible,
     required this.dunningEnabled,
     this.currency = 'EUR',
-    this.ready,
   });
-
-  /// What the business's stock still writes into its money; the figures wait for it.
-  final Future<void>? ready;
 
   final DemoMoney money;
   final DateTime now;
@@ -74,8 +71,8 @@ class DemoCustomerKpiRepository implements CustomerKpiRepository {
     to.day,
   ).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
 
-  static String _month(Invoice i) =>
-      i.period ?? yearMonth(i.issuedAt.year, i.issuedAt.month);
+  /// The month [i] counts in.
+  static String _month(Invoice i) => countedMonthOf(i);
 
   /// The net from the frozen VAT breakdown; null without one: a missing
   /// breakdown does not prove that gross equals net.
@@ -179,7 +176,6 @@ class DemoCustomerKpiRepository implements CustomerKpiRepository {
     required String fromMonth,
     required String toMonth,
   }) async {
-    await ready;
     final start = DateTime(
       int.parse(fromMonth.substring(0, 4)),
       int.parse(fromMonth.substring(5)),
@@ -191,10 +187,7 @@ class DemoCustomerKpiRepository implements CustomerKpiRepository {
     bool inMonths(Invoice i) =>
         _month(i).compareTo(fromMonth) >= 0 &&
         _month(i).compareTo(toMonth) <= 0;
-    final standing = [
-      for (final i in money.invoices)
-        if (i.voidedAt == null && i.kind != InvoiceKind.settlement) i,
-    ];
+    final standing = countedInvoices(money.invoices).toList();
     final credits = _creditsOf(standing);
     bool dueInMonths(Invoice i) => i.dueOn == null
         ? inMonths(i)

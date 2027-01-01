@@ -17,6 +17,7 @@ import '../features/workspace/providers/attention_sources.dart';
 import '../features/workspace/providers/waiting_figures.dart';
 import '../features/workspace/providers/workspace_attention_sources.dart';
 import '../features/workspace/providers/workspace_providers.dart' show selectedWorkspaceClientProvider;
+import 'attention_decision_words.dart';
 import 'attention_sources/absence_attention_source.dart';
 import 'attention_sources/event_attention_source.dart';
 import 'attention_sources/installation_attention_sources.dart';
@@ -44,6 +45,7 @@ final List<Override> attentionFromFeatures = [
     ...installationAttentionSources,
     ...yoursAttentionSources,
   ]),
+  attentionQuestionProvider.overrideWithValue(attentionQuestion),
   attentionTablesProvider.overrideWithValue(_attentionTables),
   attentionWritesProvider.overrideWithValue(attentionWrites),
   // While the app is filmed a sender carries the invented name the pages give it, which only the list knows.

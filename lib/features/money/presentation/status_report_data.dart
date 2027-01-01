@@ -32,7 +32,7 @@ Map<String, Object?> workspaceStatusReportData(
     localeName ?? Localizations.maybeLocaleOf(context)?.toString(),
   ).format(ref.read(clockProvider).now());
   final lines = <Map<String, Object?>>[
-    {'label': l10n.statusInvoiced, 'amount': currency.formatMinor(status.invoicedCents)},
+    {'label': l10n.statusInvoiced, 'amount': currency.formatMinor(status.invoicedLessCreditsCents)},
     {'label': l10n.statusCreditNotes, 'amount': currency.formatMinor(-status.creditNotesCents), 'negative': true},
     {'label': l10n.statusPaymentsMatched, 'amount': currency.formatMinor(status.paymentsMatchedCents)},
     {'label': l10n.statusPaymentsReceived, 'amount': currency.formatMinor(status.paymentsReceivedCents)},
@@ -62,7 +62,7 @@ Map<String, Object?> workspaceStatusReportData(
     'vat': const <Map<String, Object?>>[],
     'status_from': status.from,
     'status_to': status.to,
-    'status_invoiced': currency.formatMinor(status.invoicedCents),
+    'status_invoiced': currency.formatMinor(status.invoicedLessCreditsCents),
     'status_credit_notes': currency.formatMinor(status.creditNotesCents),
     'status_payments': currency.formatMinor(status.paymentsMatchedCents),
     'status_reimbursed': currency.formatMinor(status.reimbursedCents),

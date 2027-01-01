@@ -11,6 +11,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'lint_sources.dart' show appAndPackageFiles;
 import 'literal_ratchet.dart';
 
 final _direct = RegExp(r'\bScaffoldMessenger(\.|\()|\bSnackBar\(');
@@ -103,7 +104,7 @@ void main() {
 
   test('no notice is shown past AppSnack', () {
     final past = [
-      for (final f in filesUnder(['lib']))
+      for (final f in appAndPackageFiles())
         for (final (i, line) in f.readAsLinesSync().indexed)
           if (!line.trimLeft().startsWith('//') && _shown.hasMatch(line) && !_mayShow.containsKey(_pathOf(f))) '${_pathOf(f)}:${i + 1}',
     ];

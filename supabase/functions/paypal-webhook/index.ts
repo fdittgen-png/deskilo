@@ -19,16 +19,18 @@ import { chosenDateStop } from "../_shared/chosen_date.ts";
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { attachableOrderId, isReversalEvent, orderIdOf, processesEvents } from "./event_rules.ts";
 import { paypalConfig, verifyMessage } from "./account.ts";
+import { lacksAccess } from "../_shared/paypal_access.ts";
 import { handleReversal } from "./reversal.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
 import { redactedProviderLog } from "../_shared/webhook_guard.ts";
-import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { paypalApi } from "../_shared/providers.ts";
 import { paypalFeeOf } from "../_shared/provider_settlement.ts";
 import { approvedOrderMatches, captureApprovedOrder, paypalMatches } from "../_shared/paypal_capture.ts";
 import { attachOrder, intentIdOf, provisionalIntent } from "../_shared/provisional_intent.ts";
 import { tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
+import { markMessages } from "../_shared/unread_messages.ts";
 import { guard } from "../_shared/serve.ts";
 
 const FN = "paypal-webhook";
@@ -156,9 +158,11 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
     logLine("error", FN, "credential_read_failed", { error: describeError(e) });
     return respond("config_unavailable", 500);
   }
-  if (!cfg.webhook_id || !cfg.client_id) {
+  if (lacksAccess(cfg)) {
+    // Nothing was read: PayPal sends it again, and once the access is back it is booked.
     logLine("info", FN, "not_configured_for_workspace", { detail: intent.workspace_id });
-    return respond("not_configured", 200);
+    await markMessages(FN, admin, intent.workspace_id, "paypal", true);
+    return respond("not_configured", 503);
   }
   // With a chosen date a live key asks nobody; the provider sends its message again, and in real time it is taken.
   if (await chosenDateStop(FN, admin, intent.workspace_id, "paypal")) return respond("chosen_date", 503);

@@ -29,6 +29,7 @@ export 'bank_line_booked.dart';
 export 'bank_line_pair.dart';
 export 'bank_line_parts.dart';
 export 'bank_line_targets.dart';
+export 'bank_recorded_payments.dart';
 export 'bank_refund_part.dart';
 export 'bank_statement_records.dart';
 export 'bank_statement_store.dart';

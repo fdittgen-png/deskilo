@@ -23,6 +23,7 @@ import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/demo/seed/demo_customer_quote_seed.dart' show demoDeliveredInvoiceId;
 import 'package:deskilo/core/demo/seed/demo_pass_invoice.dart';
 import 'package:deskilo/core/demo/seed/demo_session_facts.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_class_worth.dart';
@@ -73,7 +74,7 @@ import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/overview_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/session_rows_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceKind;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceDay, InvoiceKind;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -310,12 +311,12 @@ void main() {
       return read.invoicedMinor;
     }
 
+    final sold = demoDeliveredInvoiceId(visit.money, 'ws-1');
+    expect([for (final i in visit.money.invoices) i.id], contains(sold), reason: 'nobody read the stock, yet its sales are in');
     final before = visit.money.invoices.length;
     final first = await invoiced();
-    expect(visit.money.invoices.length, greaterThan(before), reason: 'nobody read the stock, yet its sales are in');
-    final after = visit.money.invoices.length;
     expect(await invoiced(), first);
-    expect(visit.money.invoices, hasLength(after), reason: 'a second seed writes nothing twice');
+    expect(visit.money.invoices, hasLength(before), reason: 'reading the figures writes nothing');
   });
 
   group('every analysis of the catalogue has a Demo answer', () {
@@ -637,11 +638,14 @@ void main() {
       expect(k.acquisitionsMinor, acquisitions);
       expect(k.acquisitionsMinor, greaterThan(0));
       expect(k.contributionMinor, k.netSalesMinor! - k.operatingCostsMinor!);
-      // the sales are the invoices of the month and what the till sold in it, net
+      // the sales are the invoices for the month, those for no month and the credit notes issued in it, and what the
+      // till sold in it, net
       final money = fixture.space(DemoSpaceKey.home).money;
       final invoiced = [
         for (final i in money.invoices)
-          if (!i.isVoided && i.kind != InvoiceKind.settlement && i.period == month) i.netCents,
+          if (!i.isVoided && i.kind != InvoiceKind.settlement)
+            if (((i.creditOfInvoiceId == null ? i.period : null) ?? yearMonth(i.issuedOn.year, i.issuedOn.month)) == month)
+              i.netCents,
       ].fold<int>(0, (a, net) => a + net);
       final till = [
         for (final r in money.till()!.soldNet)

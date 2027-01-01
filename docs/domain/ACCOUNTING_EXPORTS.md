@@ -127,6 +127,12 @@ is brought to nil once a person matches it:
   payment is then booked against `clearing` and not against the cash or the
   bank a second time, whether it was recorded by the drawer or by hand.
 
+A payout of a payment service holds payments that a person recorded before, each
+on `bank` from its own day. Naming them at the movement (table
+`bank_line_recorded_parts`) is no entry of its own: only the fee the service kept
+is booked, as a `bank_cost` on the day of the movement, so `bank` holds what
+arrived. Where a bill for bank charges holds that fee already, nothing is booked.
+
 Every format writes the entries `till_deposit` and `till_cards` by their
 accounts, as any entry of the bank, and names the closing of the day in the text
 (the day itself where no till was closed). DATEV writes the `bank_cost` beside
@@ -178,6 +184,54 @@ target except Pennylane, which takes the entry as it is. Business Central and
 QuickBooks keep what is owed per customer. The till names none, so an entry with a
 customer line (a correction, money given back, a day on which cash went back) is
 refused there with that reason, and the person enters it in the target.
+
+## Own money in every format
+
+Money the owner or a partner puts into the business, or takes out of it, is a
+movement of the bank and no income and no cost. The entry is `own_money_in` (the
+bank against the account of own money) or `own_money_out` (the other way round),
+on the bank's value day, for what is left of the movement, without tax. It is
+in no result and no VAT return. Undoing it is a second entry with the sides
+exchanged.
+
+The account is asked for only when an entry needs it (role `own_money`). A book
+may keep two, one for each way: the qualifiers `in` and `out` win over the role
+alone. The suggested charts name an account by country **and legal form** (rows
+`coa/40` to `coa/42`, unconfirmed, field `legal_forms`): a chart keeps the
+money of a sole trader on capital and that of a partner of a company on a debt
+to them. A form with no row, or a business that states none, is suggested
+nothing. While no account is chosen the period is refused and the role is named;
+the money goes to no other account.
+
+| country | legal forms | account | read in |
+|---|---|---|---|
+| France | sole trader (EI) | 108 Compte de l'exploitant | Plan comptable général 2025, ANC |
+| France | EURL, SARL, SAS, SASU, SA, SNC, SCI | 455 Associés, comptes courants | the same |
+| Germany | registered sole trader, GbR, OHG | 1890 Privateinlagen, 1800 Privatentnahmen allgemein | DATEV SKR03, 2020 |
+| Germany | GmbH, UG | 0730 Verbindlichkeiten gegenüber Gesellschaftern | the same |
+| Spain | autónomo | 550 Titular de la explotación | a commentary on the PGC, not its official text |
+| Spain | S.L., S.A. | 551 Cuenta corriente con socios y administradores | the same |
+| Switzerland | sole trader | 2850 Privat | the chart for schools of the SME portal of the Confederation |
+
+Nothing is suggested for a KG, an AG, an association, a Swiss company, or a
+country whose legal forms the app does not list, nor for Italy, the United
+Kingdom, the United States and Canada: there the person chooses the account.
+
+| format | how it takes own money |
+|---|---|
+| the accountant's CSV | not in it: it lists documents and the sales of the till, as before also for a bank charge |
+| the journal as CSV, the Swiss journal, Business Central's workbook, Sage 50 and Sage 50 Canada | one balanced entry on the bank and the account of own money |
+| FEC | one balanced entry in the journal of the bank, "Apport de l'exploitant ou d'un associé" or "Prélèvement de l'exploitant ou d'un associé" |
+| DATEV with a book in the app | one row among the movements of the bank, "Privateinlage" or "Privatentnahme", without a tax key |
+| a format written from the invoices alone | not in it, like every movement of the bank |
+| SAF-T with official accounts (Norway, Luxembourg, Romania) | the list names no account for it yet: the file is refused and names the account, until a row `saf_t/own_money` states one |
+| SAF-T for Austria | the person confirms the official account at the export |
+| SAF-T for Denmark and Poland, the OECD file | the account of the books |
+
+Money that goes from one bank account of the business to another is not own
+money: the two movements are paired and neither is an entry of the books. An app
+that is older than these entries says that it does not know them and exports
+nothing.
 
 ## The FEC as an import contract (#2376)
 

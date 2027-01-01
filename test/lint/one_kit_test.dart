@@ -58,7 +58,7 @@ List<String> twins(Set<String> kit, Map<String, String> elsewhere) => [
 void main() {
   test('the kit is one directory', () {
     final kits = {
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         if (f.parent.path.replaceAll(Platform.pathSeparator, '/') case final dir
             when dir.endsWith('kit'))
           dir,
@@ -72,7 +72,7 @@ void main() {
     final kit = widgetsIn(handWrittenDartFiles(_kit)).keys.toSet();
     expect(kit, containsAll(['KitCard', 'StatusChip', 'QuietLine']));
     final elsewhere = widgetsIn([
-      for (final f in handWrittenDartFiles('lib'))
+      for (final f in appAndPackageFiles())
         if (!f.path.replaceAll(Platform.pathSeparator, '/').startsWith(_kit)) f,
     ]);
     final found = twins(kit, elsewhere);

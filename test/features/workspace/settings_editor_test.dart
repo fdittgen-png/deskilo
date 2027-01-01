@@ -266,7 +266,7 @@ void main() {
   testWidgets('an amount in minor units is shown as money, and typed as before', (tester) async {
     final store = await _pump(tester, defs: [_highValue]);
     expect(find.text('€500.00'), findsOneWidget);
-    expect(find.textContaining(_en.settingUnitCurrencyUnits), findsNothing);
+    expect(find.textContaining(_en.settingUnitCurrencyUnits(2)), findsNothing);
     await tester.tap(find.byKey(const ValueKey('setting-stock.cycle_count_high_value_minor')));
     await _frames(tester);
     expect(find.textContaining('Between €0.01 and €1,000,000.00'), findsOneWidget);

@@ -2,7 +2,10 @@
 //
 // The words for the rows of a saved configuration: what a part, a row and a field are called, and why a row did not
 // arrive or stays as it is. Read by the preview, by the answer after it and by the save.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show NumberJournal;
+
 import '../../../core/failure/problem_report.dart';
+import '../../../core/l10n/number_journal_labels.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/configuration_field.dart';
@@ -27,15 +30,19 @@ String configurationFieldName(AppLocalizations l10n, ConfigurationField field) =
   ConfigurationField.sessions => l10n.sessionProductSessions,
   ConfigurationField.covers => l10n.configurationFieldCovers,
   ConfigurationField.tags => l10n.librarySaveTags,
+  ConfigurationField.vatStatus => l10n.legalSectionStatus,
+  ConfigurationField.language => l10n.workspaceLanguageLabel,
+  ConfigurationField.accessory => l10n.accessoriesTitle,
   ConfigurationField.unknown => l10n.configurationFieldOther,
 };
 
-/// The name a person knows for the row [name] of the part [entity]: a setting and a kind of business have words of
-/// their own, any other row carries its name.
+/// The name a person knows for the row [name] of the part [entity]: a setting, a kind of business and a number series
+/// have words of their own, any other row carries its name.
 String _rowName(AppLocalizations l10n, String entity, String name) =>
     switch (DeploymentEntity.fromWire(entity)) {
       DeploymentEntity.businessKinds => businessKindLabel(l10n, name) ?? name,
       DeploymentEntity.businessSettings => settingLabel(l10n, name),
+      DeploymentEntity.numberSequences => numberJournalLabel(l10n, NumberJournal.fromWire(name)),
       _ => name,
     };
 
@@ -50,7 +57,16 @@ String configurationRowSentence(AppLocalizations l10n, TemplateRowNote note) {
       name,
       {for (final f in note.fields) configurationFieldName(l10n, ConfigurationField.fromWire(f))}.join(', '),
     ),
-    TemplateRowReason.keptHere => l10n.configurationRowKeptHere(part),
+    // of what a business says about itself the row names one thing, its place in VAT or its language
+    TemplateRowReason.keptHere => l10n.configurationRowKeptHere(switch (ConfigurationField.fromWire(note.name)) {
+      final ConfigurationField said when note.entity == DeploymentEntity.identity.wire && said != ConfigurationField.unknown =>
+        configurationFieldName(l10n, said),
+      _ => part,
+    }),
+    TemplateRowReason.numberDate => l10n.configurationRowNumberDate(part, name),
+    TemplateRowReason.numberPair => l10n.configurationRowNumberPair(part, name),
+    TemplateRowReason.currency => l10n.configurationRowCurrency(part, name),
+    TemplateRowReason.unlinked => l10n.configurationRowUnlinked(part, name),
     TemplateRowReason.unknown => l10n.configurationRowOther(part, name),
   };
 }
@@ -60,6 +76,8 @@ String configurationReasonTitle(AppLocalizations l10n, ConfigurationRefusalCode 
   ConfigurationRefusalCode.clash => l10n.configurationLeftClash,
   ConfigurationRefusalCode.changedHere => l10n.configurationLeftChangedHere,
   ConfigurationRefusalCode.keptHere => l10n.configurationLeftKeptHere,
+  ConfigurationRefusalCode.numberDate => l10n.configurationLeftNumberDate,
+  ConfigurationRefusalCode.numberPair => l10n.configurationLeftNumberPair,
   ConfigurationRefusalCode.unknownHere => l10n.configurationLeftUnknownHere,
   ConfigurationRefusalCode.currency => l10n.configurationLeftCurrency,
   ConfigurationRefusalCode.price => l10n.configurationLeftPrice,
@@ -70,6 +88,8 @@ String configurationReasonTitle(AppLocalizations l10n, ConfigurationRefusalCode 
   ConfigurationRefusalCode.value => l10n.configurationLeftValue,
   ConfigurationRefusalCode.notCarried => l10n.configurationLeftNotCarried,
   ConfigurationRefusalCode.waits => l10n.configurationLeftWaits,
+  ConfigurationRefusalCode.holidays => l10n.configurationLeftHolidays,
+  ConfigurationRefusalCode.holidaysElsewhere => l10n.configurationLeftHolidaysElsewhere,
   ConfigurationRefusalCode.unknown => causeUnknown(l10n, l10n.configurationLeftOther),
 };
 
@@ -83,6 +103,8 @@ String? _completedAt(ConfigurationRefusalCode code, String entity) => switch (co
     DeploymentEntity.passes => Routes.sessionProducts,
     _ => null,
   },
+  ConfigurationRefusalCode.numberDate => Routes.settingsNumberSequences,
+  ConfigurationRefusalCode.holidays || ConfigurationRefusalCode.holidaysElsewhere => Routes.openingDays,
   _ => null,
 };
 
@@ -93,6 +115,10 @@ List<({String text, String? route})> configurationLeftRows(AppLocalizations l10n
   final names = <String, Set<String>>{};
   for (final r in refused) {
     final rows = names.putIfAbsent(r.entity, () => {});
+    if (r.entity == DeploymentEntity.identity.wire && r.field.isNotEmpty) {
+      rows.add(configurationFieldName(l10n, ConfigurationField.fromWire(r.field)));
+      continue;
+    }
     if (r.name.isEmpty || r.entity == DeploymentEntity.setupAnswers.wire) continue;
     final name = _rowName(l10n, r.entity, r.name);
     final onlyField = r.code == ConfigurationRefusalCode.changedHere || r.code == ConfigurationRefusalCode.unlinked;

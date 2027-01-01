@@ -22,7 +22,7 @@ BiSeries _months(List<num?> values, {bool lastRunning = true}) {
       BiSeriesPoint(
         period: end.shift(i - (values.length - 1)),
         value: v,
-        partial: lastRunning && i == values.length - 1,
+        standing: lastRunning && i == values.length - 1 ? BiStanding.running : BiStanding.whole,
       ),
   ]);
 }
@@ -108,7 +108,7 @@ void main() {
     const running = BiSeriesPoint(
       period: BiPeriod(BiGrain.month, 2026, 10),
       value: 500,
-      partial: true,
+      standing: BiStanding.running,
     );
 
     test('scales an additive figure to the whole period', () {
@@ -339,63 +339,99 @@ void main() {
     });
   });
 
-  group('#4935 -- this month against the one before, as the overview tile says it', () {
+  group('this month against the one before, as the overview tile and the dashboard say it', () {
     const may = BiPeriod(BiGrain.month, 2026, 5);
     const april = BiPeriod(BiGrain.month, 2026, 4);
-    final from = DateTime.utc(2026, 5);
-    final to = DateTime.utc(2026, 6);
-    ({BiChange change, bool provisional})? compare(
-      List<BiSeriesPoint> points,
-      DateTime now, {
+    BiCompared? compare(
+      BiSeriesPoint current,
+      BiSeriesPoint? past, {
+      KpiAggregation aggregation = KpiAggregation.sum,
       KpiDateBasis dateBasis = KpiDateBasis.invoiceMonth,
-    }) => biChangeVsPrevious(
-      BiSeries(points),
-      from: from,
-      to: to,
-      now: now,
-      aggregation: KpiAggregation.sum,
-      dateBasis: dateBasis,
-    );
+    }) => biCompared(current, past, aggregation: aggregation, dateBasis: dateBasis);
+    const running = BiSeriesPoint(period: may, value: 60, standing: BiStanding.running);
 
     test('a finished month is compared as it is', () {
-      final c = compare(const [
-        BiSeriesPoint(period: april, value: 100),
-        BiSeriesPoint(period: may, value: 118),
-      ], DateTime.utc(2026, 6, 2));
-      expect(c?.provisional, isFalse);
-      expect(c?.change.relative, closeTo(0.18, 1e-9));
+      final c = compare(
+        const BiSeriesPoint(period: may, value: 118),
+        const BiSeriesPoint(period: april, value: 100, sameDays: BiSameDays(value: 10)),
+      )!;
+      expect((c.against, c.provisional), (BiAgainst.whole, false));
+      expect(c.change.relative, closeTo(0.18, 1e-9));
     });
 
-    test('a running month is judged by its pace, and says so', () {
-      // Half-way through May with 60 so far: heading for 120 against April's 100.
-      final c = compare(const [
-        BiSeriesPoint(period: april, value: 100),
-        BiSeriesPoint(period: may, value: 60, partial: true),
-      ], DateTime.utc(2026, 5, 16, 12));
-      expect(c?.provisional, isTrue);
-      expect(c?.change.relative, closeTo(0.2, 0.01));
+    test('a running month is compared with the same days of the month before, not with the whole of it', () {
+      final c = compare(running, const BiSeriesPoint(period: april, value: 100, sameDays: BiSameDays(value: 50)))!;
+      expect((c.against, c.provisional), (BiAgainst.sameDays, true));
+      expect(c.change.relative, closeTo(0.2, 1e-9));
+    });
+
+    test('where most of a month falls on a few days, or its days are not known, nothing is compared', () {
+      for (final days in [const BiSameDays(value: 0, onFewDays: true), null]) {
+        final c = compare(running, BiSeriesPoint(period: april, value: 100, sameDays: days))!;
+        expect((c.against, c.provisional, c.change.undefined), (BiAgainst.nothing, false, true), reason: '$days');
+      }
+    });
+
+    test('a share of a running month is compared as it stands, and will still move', () {
+      final c = compare(
+        const BiSeriesPoint(period: may, value: 0.6, standing: BiStanding.running),
+        const BiSeriesPoint(period: april, value: 0.5),
+        aggregation: KpiAggregation.ratioOfSums,
+      )!;
+      expect((c.against, c.provisional), (BiAgainst.whole, true));
+      expect(c.change.points, closeTo(10, 1e-9));
     });
 
     test('what falls due in the month is known from its first day: 500 against 500 is unchanged', () {
-      const months = [
-        BiSeriesPoint(period: april, value: 500),
-        BiSeriesPoint(period: may, value: 500, partial: true),
-      ];
-      final now = DateTime.utc(2026, 5, 16, 12);
-      final c = compare(months, now, dateBasis: KpiDateBasis.occurrenceDue)!;
+      final c = compare(
+        const BiSeriesPoint(period: may, value: 500, standing: BiStanding.running),
+        const BiSeriesPoint(period: april, value: 500),
+        dateBasis: KpiDateBasis.occurrenceDue,
+      )!;
       expect(directionOf(c.change), BiDirection.flat);
       expect(c.change.absolute, 0);
-      expect(c.provisional, isFalse);
+      expect((c.against, c.provisional), (BiAgainst.whole, false));
       expect(kpiDefinitionOf('purchases.unbilled_commitments')!.dateBasis, KpiDateBasis.occurrenceDue);
-      expect(compare(months, now)!.provisional, isTrue, reason: 'an amount that accumulates is still projected');
+    });
+
+    test('a month that is over and was not recorded as a whole is judged by nothing', () {
+      final c = compare(
+        const BiSeriesPoint(period: may, value: 60, standing: BiStanding.incomplete),
+        const BiSeriesPoint(period: april, value: 100, sameDays: BiSameDays(value: 50)),
+      )!;
+      expect(c.change.undefined, isTrue);
     });
 
     test('a month without a figure before it compares nothing: a gap is never a zero', () {
-      expect(
-        compare(const [BiSeriesPoint(period: april), BiSeriesPoint(period: may, value: 50)], DateTime.utc(2026, 6, 2)),
-        isNull,
-      );
-      expect(compare(const [BiSeriesPoint(period: may, value: 50)], DateTime.utc(2026, 6, 2)), isNull);
+      expect(compare(const BiSeriesPoint(period: may, value: 50), const BiSeriesPoint(period: april)), isNull);
+      expect(compare(const BiSeriesPoint(period: may, value: 50), null), isNull);
+    });
+  });
+
+  group('the same days in the answer of the server', () {
+    FinanceSummaryKpi answer(Map<String, Object?> days) => financeSummaryFromJson({
+      'from': '2026-04', 'to': '2026-04', 'currency': 'EUR', 'invoiced_minor': '1000', 'credit_notes_minor': '100',
+      'collected_minor': '400', 'invoices': 4, 'matches': 2, 'quality': const <String>[], 'reasons': const <String>[],
+      'computed_at': '2026-05-13T10:00:00Z', ...days,
+    });
+    Map<String, Object?> days(String fewInvoiced, String fewCollected) => {
+      'same_days': {
+        'until': '2026-04-13T10:00:00Z', 'invoiced_minor': '600', 'credit_notes_minor': '50', 'collected_minor': '150',
+        'few_days_invoiced_minor': fewInvoiced, 'few_days_collected_minor': fewCollected,
+      },
+    };
+
+    test('each figure takes its own, credit notes taken off, and "a few days" is more than half', () {
+      final k = answer(days('500', '201'));
+      expect(biFinanceSameDays(k, 'finance.invoiced'), const BiSameDays(value: 550));
+      expect(biFinanceSameDays(k, 'finance.collected'), const BiSameDays(value: 150, onFewDays: true));
+      expect(biFinanceSameDays(answer(days('501', '200')), 'finance.invoiced'), const BiSameDays(value: 550, onFewDays: true));
+    });
+
+    test('an older server and an amount that did not travel say nothing of them', () {
+      expect(biFinanceSameDays(answer(const {}), 'finance.invoiced'), isNull);
+      expect(biFinanceSameDays(answer(days('0.5', '200')), 'finance.invoiced'), isNull);
+      expect(answer(days('0.5', '200')).invoicedMinor, 1000, reason: 'the figure itself stands');
     });
   });
 }

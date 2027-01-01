@@ -2,10 +2,12 @@
 //
 // #4365 -- the Épicerie du Marché: the Demo's shop. A small grocery in Pézenas (France, euros), owned by Bruno,
 // of the kind `shop`, with no places to book: the features of a new space with the kind's reviewed profile
-// applied on top, as the kind sheet applies it. Its goods ledger mirrors the reference business's (the
+// applied on top, as the kind sheet applies it, and the expiry report, which its owner switched on for the milk and the
+// fruit. Its goods ledger mirrors the reference business's (the
 // same four items, the same places and movements), kept in the Demo's own memory under this business.
 import '../data/business_kind_repository.dart';
 import '../data/demo_customers_domain.dart';
+import '../data/demo_workspace_domain.dart' show WorkspaceFeature;
 import '../data/fake_billing_customers.dart';
 import '../data/workspace_repository.dart';
 import '../demo_persona.dart';
@@ -31,7 +33,7 @@ DemoBusinessRow demoShopSpace() => demoBusinessRow((
     'symbol_color': '#16A34A',
   },
   registered: (vatRegime: 'vat_registered', legalId: '81234567800027'),
-), demoKindProfile('shop'));
+), {...demoKindProfile('shop'), WorkspaceFeature.stockExpiryReport.dbKey: true});
 
 /// Bruno owns the business; a regular customer and a business it sells to, both with no account, are its other members.
 void seedShopPeople(FakeWorkspaceRepository space) => seedDemoBusinessPeople(

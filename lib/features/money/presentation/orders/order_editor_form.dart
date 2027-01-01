@@ -2,6 +2,7 @@
 //
 // The state of the order editor: the working draft as it is typed, and what the last save or confirmation answered.
 import 'package:flutter/material.dart';
+import '../../../../core/backend/open_requests.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/delivery_term.dart';
@@ -25,6 +26,9 @@ class OrderEditorForm extends ChangeNotifier {
 
   final doc = CommercialDocumentDraft();
   String? orderId;
+
+  /// The save that makes a new order, asked for again by its request while its answer is missing.
+  final firstSave = FirstSave<OrderDraftInput, OrderSaved>((input) => input.content);
   int? version;
   int? revision;
 
@@ -69,14 +73,15 @@ class OrderEditorForm extends ChangeNotifier {
 
   void changed() => notifyListeners();
 
-  /// Takes the working draft of [order] into the form (once), without telling anyone: it runs while the screen builds.
+  /// Takes the working draft of [order] into the form (once), without telling anyone: it runs while the screen builds. An
+  /// order without a draft leaves the form waiting for one (#5837).
   void load(CustomerOrder order) {
+    final draft = order.draft;
+    if (draft == null) return;
     loaded = true;
     // what was saved stands, also an order saved for no project
     proposal.decided();
     savedProjectTitle = order.projectTitle;
-    final draft = order.draft;
-    if (draft == null) return;
     doc
       ..subject = order.subjectId
       ..startDate = draft.orderedOn
@@ -114,8 +119,6 @@ class OrderEditorForm extends ChangeNotifier {
     return OrderDraftInput(
       subjectId: subject,
       oneTimeParty: party,
-      // only the save that makes the customer needs its request: later ones name the order
-      requestId: party != null && orderId == null ? oneTime.requestIdFor(party) : null,
       orderedOn: doc.startDate,
       requestedOn: doc.endDate,
       buyerReference: doc.referenceText,

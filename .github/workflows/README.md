@@ -78,8 +78,10 @@ names its train members from the `[queue: …]` subjects.
 | Release · Windows MSI | `windows-msi.yml` | the desktop installer, from the pinned SHA |
 | Release · Till firmware | `release-till-firmware.yml` | by hand only, no schedule and no push: its first step refuses to start without the release signing secret (`TILL_RELEASE_SIGNING_KEY`, key id in the variable `TILL_RELEASE_KEY_ID`, `deskilo-rel-…`); the ref is resolved once to a SHA, `till-firmware.yml` builds the images of exactly that commit, and each is packaged with `--production` and the release key, never a development key and no key generated. The packages, install images, licences and build instructions are kept as an artifact for 90 days; nothing is published (#5262) |
 | Publish · Web app (GitHub Pages) | `web.yml` | the browser build on every PR the classifier calls browser-relevant, and on request the Pages deploy; records SHA and base href beside the artifact |
+| Publish · Wiki pages | `wiki.yml` | after a merge to master that changes `docs/wiki`, copies its pages and pictures to the published wiki; a page that somebody changed on the wiki itself is left, named, and makes the run red |
 | Publish · F-Droid release APKs | `fdroid-release.yml` | the libre APKs F-Droid reproduces against |
 | Publish · Play Store listing | `play-listing.yml` | store texts and graphics |
+| Status · Known weaknesses of parts | `known-weaknesses.yml` | once a day, asks osv.dev about the packages from pub.dev and npm in the lock files of what ships; new entries open one issue that names the run, and red means "not asked" (#5874) |
 | Status · Play track availability | `play-availability.yml` | what Play actually serves, per track |
 | Tools · Add iOS TestFlight tester | `ios-testers.yml` | invite one person |
 | Tools · Dev APK (sideload) | `dev-apk.yml` | a one-off APK from any ref |

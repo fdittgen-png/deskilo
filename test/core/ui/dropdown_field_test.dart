@@ -12,6 +12,31 @@ import 'package:flutter_test/flutter_test.dart';
 Widget _host(Widget child) => MaterialApp(home: Scaffold(body: Center(child: child)));
 
 void main() {
+  testWidgets('a compact picker is as wide as its longest choice, and no wider than its room', (tester) async {
+    Future<double> widthIn(double room) async {
+      await tester.pumpWidget(
+        _host(
+          SizedBox(
+            width: room,
+            child: Align(
+              child: AppCompactDropdown<int>(
+                value: 0,
+                items: const [(0, 'All'), (1, 'Every kind of order there is')],
+                onChanged: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull, reason: '$room');
+      return tester.getSize(find.byType(DropdownButton<int>)).width;
+    }
+
+    final whole = await widthIn(700);
+    expect(whole, lessThan(600));
+    expect(await widthIn(200), 200);
+  });
+
   testWidgets('a choice without a text is refused in development', (tester) async {
     await tester.pumpWidget(
       _host(AppDropdownField<String>(label: 'Customer', items: const [('a', 'Ada'), ('b', ' ')], onChanged: (_) {})),

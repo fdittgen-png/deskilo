@@ -3,9 +3,9 @@
 // The setup levels have one home, `setup_levels.dart`. The server's copy,
 // `setup_level_catalogue()`, is generated from it, and the MCP contract's
 // choices are the same table: every process with exactly its levels, the
-// presets by name, and the steps an assistant may mark are exactly those the
-// server lets anyone mark (manual or optional) minus those holding a
-// credential.
+// presets by name, the steps an assistant may ask about are the guide's, every
+// one and in its order, and the steps it may mark are exactly those the server
+// lets anyone mark (manual or optional) minus those holding a credential.
 import 'dart:convert';
 import 'dart:io';
 
@@ -79,6 +79,14 @@ void main() {
         );
       }
     }
+  });
+
+  test('an assistant may ask about every step of the guide, in its order', () {
+    // Also a step of a feature that is off, or one holding a credential: the
+    // server says why it does not apply, or that only a person enters it.
+    expect(_values(_operation('explain_setup_step'), 'step'), [
+      for (final s in setupSteps) s.id,
+    ]);
   });
 
   test('an assistant may name only the steps anyone may mark, never one '

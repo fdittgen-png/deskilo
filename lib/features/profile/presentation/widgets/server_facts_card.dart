@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/backend/backend_settings.dart';
 import '../../../../core/backend/instance_facts.dart';
 import '../../../../core/backend/schema_version.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/instance/schema_compatibility.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/links/link_launcher.dart';
@@ -87,9 +88,7 @@ class ServerFactsCard extends ConsumerWidget {
             ListTile(
               key: const ValueKey('backend-last-ok'),
               leading: const Icon(Icons.network_check),
-              title: Text(l10n.backendLastOk(
-                      TimeOfDay.fromDateTime(lastSuccessfulTest!)
-                          .format(context))),
+              title: Text(l10n.backendLastOk(appFormatOf(context).time(lastSuccessfulTest!))),
             ),
         ],
       ),

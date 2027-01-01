@@ -13,7 +13,7 @@ import '../../domain/kpi_session_sales.dart';
 import '../../domain/kpi_sessions.dart';
 import '../../domain/session_measure.dart';
 import 'bi_module_section.dart';
-import 'bi_overview_views.dart' show overviewCountCell;
+import 'bi_overview_views.dart' show biCountCell;
 import 'bi_session_sales_views.dart' show sessionSalesNoneText;
 
 /// The words one of these figures takes from the language.
@@ -118,7 +118,7 @@ final sessionModuleViews = <String, BiModuleView>{
     (l10n) => l10n.biSessionsFillRateCounted,
     value: biPercentCell,
     basis: (m, l10n, locale) =>
-        (m.denominator ?? 0) == 0 ? '' : l10n.biSessionsPlacesTaken('${m.numerator}', '${m.denominator}'),
+        (m.denominator ?? 0) == 0 ? '' : l10n.biSessionsPlacesTaken('${m.numerator}', m.denominator!),
   ),
   attendanceKpiId: _view(
     (l10n) => l10n.biSessionsAttendance,
@@ -126,25 +126,25 @@ final sessionModuleViews = <String, BiModuleView>{
     value: biPercentCell,
     marks: true,
     basis: (m, l10n, locale) =>
-        (m.denominator ?? 0) == 0 ? '' : l10n.biSessionsCame('${m.numerator}', '${m.denominator}'),
+        (m.denominator ?? 0) == 0 ? '' : l10n.biSessionsCame('${m.numerator}', m.denominator!),
   ),
   noShowsKpiId: _view(
     (l10n) => l10n.biSessionsNoShows,
     (l10n) => l10n.biSessionsNoShowsCounted,
-    value: overviewCountCell,
+    value: biCountCell,
     marks: true,
     basis: _inClasses,
   ),
   lateCancellationsKpiId: _view(
     (l10n) => l10n.biSessionsLate,
     (l10n) => l10n.biSessionsLateCounted,
-    value: overviewCountCell,
+    value: biCountCell,
     basis: _inClasses,
   ),
   waitingLengthKpiId: _view(
     (l10n) => l10n.biSessionsWaiting,
     (l10n) => l10n.biSessionsWaitingCounted,
-    value: overviewCountCell,
+    value: biCountCell,
     basis: _inClasses,
   ),
 };

@@ -157,16 +157,12 @@ class DemoDepositOutcomes {
 
   /// The cancellation indemnity kept in place of [d]'s deposit, as the server issues it (session_deposit_indemnity_issue):
   /// the deposit invoice's line, renamed, at the deposit's amount, outside the scope of VAT (0 %, category O) with the
-  /// reason in the business's language, for the deposit invoice's person and parties, numbered from the invoice series
+  /// reason in the language of the paper, for the deposit invoice's person and parties, numbered from the invoice series
   /// and due today. Answers its id; null when the deposit invoice is not found.
   String? _indemnity(DemoDeposit d) {
     final deposit = _money.invoices.where((i) => i.id == d.invoiceId).firstOrNull;
     if (deposit == null || deposit.lines.isEmpty) return null;
-    final language = _money.standaloneInvoiceCommands.business?.workspaces
-            .where((w) => w.id == d.workspaceId)
-            .firstOrNull
-            ?.defaultLocale ??
-        '';
+    final language = _money.standaloneInvoiceCommands.deposits.languageOf(d.workspaceId, d.memberId);
     final line = deposit.lines.first;
     final facts = line.commercial is CommercialLineV1 ? line.commercial! as CommercialLineV1 : null;
     final Invoice indemnity = deposit.copyWith(
@@ -219,7 +215,7 @@ class DemoDepositOutcomes {
   }
 
   /// The remainder of [d]'s appointment, held on [startsAt]: the frozen price less the deposit, one line of the
-  /// service at its VAT rate naming the deposit invoice, in the business's language and currency; null when the
+  /// service at its VAT rate naming the deposit invoice, in the language of the paper and the business's currency; null when the
   /// deposit was the whole price.
   Future<String?> _remainder(DemoDeposit d, DateTime startsAt) async {
     final left = d.service.price - d.amount;
@@ -227,13 +223,13 @@ class DemoDepositOutcomes {
     final commands = _money.standaloneInvoiceCommands;
     final today = demoDateOf(_money.clock());
     final day = demoDateOf(startsAt);
-    final business = commands.business?.workspaces.where((w) => w.id == d.workspaceId).firstOrNull;
     final saved = await commands.saveDraft(
       workspaceId: d.workspaceId,
       draft: StandaloneDraft(subjectMemberId: d.memberId, serviceDate: day.isBefore(today) ? day : today, dueOn: today,
           lines: [
             StandaloneLine(
-              description: remainderLineLabel(d.service.name, d.number, language: business?.defaultLocale ?? ''),
+              description: remainderLineLabel(d.service.name, d.number,
+                  language: commands.deposits.languageOf(d.workspaceId, d.memberId)),
               quantity: '1',
               unitCode: lineUnitPiece,
               unitLabel: 'pc',

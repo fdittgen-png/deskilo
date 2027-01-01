@@ -116,8 +116,8 @@ void main() {
     // The enum IS the ranking, so a signal added to the design without
     // a place in the order fails here rather than landing at the end by
     // accident.
-    expect(AttentionKind.values, hasLength(7));
-    expect(AttentionKind.values.first, AttentionKind.money);
+    expect(AttentionKind.values, hasLength(8));
+    expect(AttentionKind.values.take(2), [AttentionKind.money, AttentionKind.moneyIn]);
     expect(AttentionKind.values.last, AttentionKind.yours);
   });
 

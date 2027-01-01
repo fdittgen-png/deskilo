@@ -49,7 +49,7 @@ final class EventRepositoryProvider
   }
 }
 
-String _$eventRepositoryHash() => r'045d2de346d12f51f410a28632c69de9a32e06b9';
+String _$eventRepositoryHash() => r'475c20ff9982f05f6206fba1b746863ab249c992';
 
 /// The active workspace's event feed, newest first (server-scoped by role).
 

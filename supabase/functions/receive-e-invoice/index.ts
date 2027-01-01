@@ -17,7 +17,7 @@
 // round only. The answer and the log hold counts, fixed kinds and ids of
 // businesses: nothing of the platform and nothing of a document.
 
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
 import { logLine } from "../_shared/log.ts";

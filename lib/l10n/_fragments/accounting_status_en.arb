@@ -32,6 +32,10 @@
   "@accountingExportsFingerprint": {
     "description": "#3616 export history column: the start of the file's sha256"
   },
+  "accountingExportsFormatOther": "Another format",
+  "@accountingExportsFormatOther": {
+    "description": "The format of a file in the log of exports that this app no longer offers"
+  },
   "accountingExportsAgain": "Export this period again",
   "@accountingExportsAgain": {
     "description": "#3616 export history row action: a NEW export of the same period, with its own log entry; the original file is not kept"
@@ -103,5 +107,13 @@
   },
   "@accountingStatusToMatch": {
     "description": "#4066 — said on the bank tile while movements wait for a match."
+  },
+  "accountingExportsWrong": "Files made before {day} count a deposit or a cancelled rental that an invoice takes off as a payment, and a month with payments only as a sale taken back. Export these again and tell your accountant: {files}",
+  "@accountingExportsWrong": {
+    "description": "Above the log of the files for the accountant: the files of the past that state an invoice wrongly. files is a list of periods with the format and the day of each file.",
+    "placeholders": {
+      "day": {"type": "String"},
+      "files": {"type": "String"}
+    }
   }
 }

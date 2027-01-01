@@ -69,7 +69,7 @@ Set<String> _renderedKeys() {
   // `word('x', l10n?.x` — a forwarding helper's call site.
   final forwarded = RegExp(r"'([A-Za-z]\w*)'\s*,\s*l10n[?!]?\.\1\b");
   final keys = <String>{};
-  for (final file in handWrittenDartFiles('lib')
+  for (final file in appAndPackageFiles()
       // The mechanism itself: its doc comments spell both shapes out.
       .where((f) => !f.path.startsWith('lib/core/l10n/'))) {
     final source = file.readAsStringSync();
@@ -130,7 +130,7 @@ void main() {
     // allow-listed while no widget read it, so an owner could have
     // renamed a word that changes nothing on screen. A term is only
     // renameable if something renders it.
-    final lib = handWrittenDartFiles('lib')
+    final lib = appAndPackageFiles()
         .map((f) => f.readAsStringSync())
         .join('\n');
 

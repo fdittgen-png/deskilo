@@ -2,21 +2,25 @@
 //
 // What is left to deliver, as a view of the order list: one row per line of an order with something left, the earliest day
 // wanted first, and the way to the order. Beside it the chip that says how much of an order's goods left.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/kit/record_card_parts.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_order.dart';
 import '../../providers/customer_order_providers.dart';
 import '../quotes/quote_text.dart';
+import '../widgets/purchase_labels.dart';
 import 'order_text.dart';
 import 'partial_delivery_field.dart';
 
@@ -73,20 +77,22 @@ class OrderBacklogView extends ConsumerWidget {
       cardBuilder: (context, b) => ListTile(
         key: ValueKey('orders-backlog-${b.orderId}-${b.line.lineId}'),
         title: Text(b.description),
-        subtitle: Text([
-          b.reference,
-          if (customer(b).isNotEmpty) customer(b),
-          if (b.requestedOn case final day?) l10n.orderWantedBy(quoteDate(context, day)),
-          if (!b.line.partial.allowed) l10n.goodsLineWhole(partialDeliverySourceText(l10n, b.line.partial)),
-        ].join(' · ')),
-        trailing: Text(_left(l10n, b)),
+        subtitle: RecordCardLine([
+          CardPart.figure(b.reference),
+          if (customer(b).isNotEmpty) CardPart.words(customer(b)),
+          if (b.requestedOn case final day?) CardPart.figure(l10n.orderWantedBy(quoteDate(context, day))),
+          if (!b.line.partial.allowed) CardPart.words(l10n.goodsLineWhole(partialDeliverySourceText(l10n, b.line.partial))),
+        ]),
+        trailing: RecordCardEnd(children: [Text(_left(context, b))]),
       ),
     );
   }
 
   /// What is left of what was ordered, with the line's unit.
-  String _left(AppLocalizations l10n, OrderBacklogLine b) =>
-      l10n.ordersRemainingOf(b.line.left.text, '${b.line.ordered.text} ${b.unitLabel}'.trim());
+  String _left(BuildContext context, OrderBacklogLine b) {
+    final (l10n, format) = (context.l10n, appFormatOf(context));
+    return l10n.ordersRemainingOf(format.quantity(b.line.left), purchaseQuantityInUnit(l10n, format, b.line.ordered, b.unitLabel));
+  }
 
   List<RecordColumn<OrderBacklogLine>> _columns(
     BuildContext context,
@@ -96,15 +102,16 @@ class OrderBacklogView extends ConsumerWidget {
     RecordColumn(
       id: 'number',
       label: l10n.invoiceRegisterNumber,
+      kind: RecordColumnKind.documentNumber,
       flex: 2,
       hideable: false,
-      sortKey: (b) => b.reference,
-      sortsAsWritten: true,
+      sortKey: (b) => DocumentNumber(b.reference),
       cell: (_, b) => Text(b.reference),
     ),
     RecordColumn(
       id: 'customer',
       label: l10n.invoicingColCustomer,
+      rank: 0,
       flex: 4,
       sortKey: (b) => customer(b),
       cell: (_, b) => Text(customer(b), overflow: TextOverflow.ellipsis),
@@ -112,6 +119,7 @@ class OrderBacklogView extends ConsumerWidget {
     RecordColumn(
       id: 'line',
       label: l10n.ordersRemainingLine,
+      rank: 1,
       flex: 4,
       sortKey: (b) => b.description,
       cell: (_, b) => Text(b.description, overflow: TextOverflow.ellipsis),
@@ -119,13 +127,16 @@ class OrderBacklogView extends ConsumerWidget {
     RecordColumn(
       id: 'left',
       label: l10n.ordersRemainingLeft,
-      numeric: true,
+      kind: RecordColumnKind.number,
+      rank: 0,
       flex: 3,
-      cell: (_, b) => Text(_left(l10n, b)),
+      cell: (context, b) => Text(_left(context, b)),
     ),
     RecordColumn(
       id: 'wanted-by',
       label: l10n.orderFieldRequestedOn,
+      kind: RecordColumnKind.date,
+      rank: 2,
       flex: 3,
       sortKey: (b) => b.requestedOn ?? DateTime(9999),
       cell: (_, b) => Text(b.requestedOn == null ? '' : quoteDate(context, b.requestedOn!)),
@@ -133,6 +144,7 @@ class OrderBacklogView extends ConsumerWidget {
     RecordColumn(
       id: 'parts',
       label: l10n.partialDeliveryField,
+      rank: 3,
       staysBeside: false,
       flex: 4,
       sortKey: (b) => b.line.partial.allowed ? 1 : 0,

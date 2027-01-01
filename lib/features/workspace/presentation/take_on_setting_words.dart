@@ -30,10 +30,12 @@ String? takeOnSettingHint(
   _ => rest(l10n, key),
 };
 
-/// The everyday words that lead the search to the setting [key] of the files from another system, else null.
+/// The everyday words that lead the search to the setting [key] of the files from another system or of the forms on the
+/// shared tablet, else null.
 String? takeOnSettingWords(AppLocalizations l10n, String key) => switch (key) {
   'take_on.keep_days' => l10n.searchWordsSettingTakeOnKeepDays,
   'take_on.max_rows' => l10n.searchWordsSettingTakeOnMaxRows,
   'take_on.max_bytes' => l10n.searchWordsSettingTakeOnMaxBytes,
+  'kiosk.form_quiet_seconds' || 'kiosk.form_answer_seconds' => l10n.searchWordsSettingKioskFormPatience,
   _ => null,
 };

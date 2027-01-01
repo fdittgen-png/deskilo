@@ -578,12 +578,12 @@ void main() {
 
     expect(find.byKey(const Key('configurationRefusals')), findsOneWidget);
     expect(
-        find.text('Prices were not applied: this file is in EUR and this '
+        find.text('Prices are not applied: this file is in EUR and this '
             'business counts in GBP.'),
         findsOneWidget,
         reason: 'two priced entities, one sentence');
     expect(
-        find.text('Tax rates were not applied: this file is from France and '
+        find.text('Tax rates are not applied: this file is from France and '
             'this business is in Italy.'),
         findsOneWidget);
     expect(find.byKey(const Key('configurationRefusalsOk')), findsOneWidget,

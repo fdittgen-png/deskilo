@@ -79,6 +79,7 @@ class ClassReads {
       from: weeks.first.date,
       last: weeks.last.date,
       today: zone.calendar.dateOf(now),
+      now: now,
       calendar: zone.calendar,
     );
     return (

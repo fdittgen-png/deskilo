@@ -71,13 +71,14 @@ const _customers = <BillingParty>[
       legalId: '81234567800019',
     ),
   ),
+  demoDelorme,
 ];
 
 /// The company in Germany the reference organisation sells goods to without VAT.
 BillingParty get demoAbroadCustomer => _customers.singleWhere((c) => c.subjectId == 'demo-customer-nordlicht');
 
 /// The ids of the customers the reference organisation starts with.
-Set<String> get demoBillingCustomerIds => {for (final c in [..._customers, ...demoTwiceRecords]) c.subjectId};
+Set<String> get demoBillingCustomerIds => {for (final c in _customers) c.subjectId};
 
 /// The customers the reference organisation resells through, sorted into a group of their own.
 const _resellers = CustomerGroup(id: 'demo-customer-group-resale', code: 'RESALE', name: 'Resellers');
@@ -100,8 +101,7 @@ final _lumiWarehouse = CustomerAddress(
 /// The reference organisation's customers, one of them in a group and with a second address.
 FakeBillingCustomerRepository seedDemoBillingCustomers(String workspaceId) {
   final repo = FakeBillingCustomerRepository();
-  // the pair to join stands last: whoever takes the first customers of the list finds the ones there were
-  for (final customer in [..._customers, ...demoTwiceRecords]) {
+  for (final customer in _customers) {
     repo.seed(workspaceId, customer);
   }
   repo.groups.seed(workspaceId, _resellers, members: const ['demo-customer-lumi']);

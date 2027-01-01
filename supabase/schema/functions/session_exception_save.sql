@@ -40,6 +40,19 @@ begin
                                    where c.workspace_id = p_workspace_id and c.day = (p_change ->> 'moved_to_date')::date) then
     raise exception 'the business is closed that day' using errcode = 'DKO01', detail = 'closed_day';
   end if;
+  -- what has begun was given as it stands, and nothing is moved, or put back, to an hour that is over
+  if v_kind is distinct from 'cancelled' then
+    if exists (select 1 from public.sessions t where t.entry_id = e.id and t.recurrence_date = p_recurrence_date
+                  and t.occurrence_index = 0 and t.starts_at <= public.business_now(p_workspace_id)) then
+      raise exception 'the class has begun' using errcode = 'DKO01', detail = 'class_begun';
+    end if;
+    if (select i.instant from public.workspaces w cross join lateral public.session_wall_instant(
+                coalesce((p_change ->> 'moved_to_date')::date, p_recurrence_date),
+                coalesce((p_change ->> 'moved_to_time')::time, e.starts_local), w.timezone, e.dst_policy) i
+         where w.id = p_workspace_id) <= public.business_now(p_workspace_id) then
+      raise exception 'that hour is over' using errcode = 'DKO01', detail = 'hour_over';
+    end if;
+  end if;
 
   select * into x from public.session_timetable_exceptions t where t.entry_id = e.id and t.recurrence_date = p_recurrence_date;
   if p_change is not null and v_kind is distinct from 'cancelled' then
@@ -94,7 +107,8 @@ begin
   end if;
   update public.session_timetable_entries set revision = revision + 1 where id = e.id returning * into e;
 
-  v_result := public.session_generate(e.id, public.session_horizon(p_workspace_id), coalesce(p_booked, 'keep'));
+  v_result := public.session_generate(e.id, public.session_horizon(p_workspace_id), coalesce(p_booked, 'keep'),
+                                     case when v_kind = 'cancelled' then p_recurrence_date end);
   -- more places than before go to the people waiting first
   if coalesce(v_capacity, e.capacity) > s.capacity then
     while public.session_promote_first(p_workspace_id, s.id) is not null loop

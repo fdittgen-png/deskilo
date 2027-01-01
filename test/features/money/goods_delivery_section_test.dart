@@ -32,6 +32,9 @@ class _FakePort implements GoodsDeliveryPort {
   final sent = <(Map<String, String>, String)>[];
   String? refuse;
 
+  /// What was credited before it left, by line (#5910).
+  Map<String, ExactQuantity> credited = const {};
+
   /// How many deliveries are made before the server stops the next one; null for all.
   int? stopsAfter;
 
@@ -69,7 +72,7 @@ class _FakePort implements GoodsDeliveryPort {
   }
 
   @override
-  Future<DeliveryFacts> facts(String workspaceId, GoodsDeliverySource source, String sourceId) async => const DeliveryFacts();
+  Future<DeliveryFacts> facts(String workspaceId, GoodsDeliverySource source, String sourceId) async => DeliveryFacts(credited: credited);
 
   @override
   Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {}
@@ -176,6 +179,18 @@ void main() {
           expect(tester.widget<Text>(find.byKey(const ValueKey('goods-deliver-when-where'))).data, said);
         });
       }
+
+      testWidgets('what was credited before it left is said, and is no more to deliver', (tester) async {
+        final port = _FakePort()..credited = {'l1': q('3'), 'l2': q('2')};
+        await _pump(tester, port, size);
+        await _frames(tester);
+        expect(find.textContaining(_en.goodsLineCredited('3')), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('goods-deliver')));
+        await _frames(tester);
+        await tester.tap(find.byKey(const ValueKey('goods-deliver-submit')));
+        await _frames(tester);
+        expect(port.sent.single.$1, {'l1': '2'}, reason: 'the cups were credited whole, two of the beans are left');
+      });
 
       testWidgets('with nothing left the section is called Delivered', (tester) async {
         final port = _FakePort();

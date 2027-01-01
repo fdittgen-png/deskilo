@@ -2,7 +2,8 @@
 //
 // "Not an invoice": every other end of a bank movement on one page. What is
 // left of it is booked here with one button, as a cost for money out and as
-// an income for money in; below stand the ends that ask something else. The
+// an income for money in; below stand the ends that ask something else, first
+// of them the owner's own money. The
 // note is typed once and goes along to whichever end is chosen.
 import 'dart:async';
 
@@ -24,17 +25,19 @@ import '../../domain/bank/bank_records.dart';
 import '../../domain/expense_category.dart';
 import '../../providers/expense_category_providers.dart';
 import '../../providers/money_providers.dart' show vatRatesInForceProvider;
-import '../bank_labels.dart' show bankLastTimeName;
+import '../bank_labels.dart' show bankLastTimeName, bankOwnMoneyName;
 import '../expense_category_names.dart';
 import 'bank_invoice_list.dart' show BankMovementFacts;
 import 'bank_last_time.dart';
 import 'bank_line_close_dialogs.dart';
+import 'bank_own_money.dart';
+import 'bank_recorded_payments_page.dart';
 import 'bank_review_sending.dart';
 import 'bank_till_cards_page.dart';
 
-/// Where a movement goes on from its ends: a customer's payment, a provider's payout, cash of a till, a supplier's bill, the invoices
-/// of the business, or set aside.
-enum BankEnd { payment, payout, tillDeposit, recordBill, invoices, setAside }
+/// Where a movement goes on from its ends: a customer's payment, a provider's payout, a payment out that came back, cash of
+/// a till, a supplier's bill, the invoices of the business, or set aside.
+enum BankEnd { payment, payout, returned, tillDeposit, recordBill, invoices, setAside }
 
 /// The [end] chosen; for a movement set aside also what it is.
 typedef BankEndChoice = ({BankEnd end, BankSetAsideChoice? aside});
@@ -98,6 +101,9 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
   /// The rate the cost is booked with; none is what stands first.
   String? _rateId;
 
+  /// The movement is booked as own money, as an equal one was last time.
+  bool _own = false;
+
   /// The server said that a second person must approve this cost.
   bool _needsSecond = false;
 
@@ -132,7 +138,8 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
     if (widget.before?.pressed ?? false) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _repeat() : null);
   }
 
-  /// Ends the movement as an equal one ended last time: a cost under its category and without VAT, an income, or set aside.
+  /// Ends the movement as an equal one ended last time: a cost under its category and without VAT, an income, own money, or
+  /// set aside.
   void _repeat() {
     final last = widget.before?.last;
     if (last == null || sending != BankSending.no) return;
@@ -140,6 +147,7 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
     _change(() {
       _categoryId = last.categoryId;
       _rateId = null;
+      _own = last.kind == BankEntryKind.own;
     });
     unawaited(send());
   }
@@ -150,19 +158,23 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
     super.dispose();
   }
 
-  /// What the entry is called: its category, or interest and other income.
+  /// What the entry is called: its category, interest and other income, or own money.
   String get _name {
     final l10n = context.l10n;
+    if (_own) return bankOwnMoneyName(l10n, moneyIn: _line.isMoneyIn);
     if (!_isCost) return l10n.bankEntryIncome;
     final (category, last) = (_category, widget.before?.last);
     if (category != null) return expenseCategoryName(l10n, category);
     // Pressed on the movement, it is sent before the categories are read.
-    return last != null && _categoryId != null && _categoryId == last.categoryId ? bankLastTimeName(l10n, last) : l10n.bankEndsCost;
+    return last != null && _categoryId != null && _categoryId == last.categoryId ? bankLastTimeName(l10n, last, moneyIn: _line.isMoneyIn) : l10n.bankEndsCost;
   }
 
   @override
   Future<BankLineStatus?> book() async {
-    final (category, note) = (_isCost ? _categoryId ?? _category?.id : null, _note.text.trim());
+    final (category, note) = (_isCost && !_own ? _categoryId ?? _category?.id : null, _note.text.trim());
+    if (_own) {
+      return widget.commands.ownMoney.book(_line, note: note, requestId: _requestIds.putIfAbsent('own $note', newRequestId));
+    }
     try {
       return await widget.commands.book(
         _line,
@@ -198,8 +210,28 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
     if (aside != null && mounted) _leave(BankEnd.setAside, aside: aside);
   }
 
-  /// Opens the card sales of the tills over this page: whoever leaves them is back here, whoever closed them is done.
-  Future<void> _tillCards() async {
+  /// Opens the card sales of the tills over this page.
+  Future<void> _tillCards() =>
+      _over((page) => showBankTillCards(context, line: _line, commands: widget.commands.tillDeposits.cards, page: page));
+
+  /// Opens the payments recorded by hand over this page.
+  Future<void> _recorded() =>
+      _over((page) => showBankRecordedPayments(context, line: _line, commands: widget.commands.tillDeposits.recorded, page: page));
+
+  /// Opens the page of own money over this one, with the note as it reads now.
+  Future<void> _ownMoney() => _over(
+    (page) => showBankOwnMoney(
+      context,
+      line: _line,
+      cents: _leftCents,
+      commands: widget.commands.ownMoney,
+      page: page,
+      said: _note.text,
+    ),
+  );
+
+  /// Shows another end over this page: whoever leaves it is back here, whoever booked there is done.
+  Future<void> _over(Future<bool?> Function(BankReviewPage page) show) async {
     var done = false;
     final page = BankReviewPage(
       open: widget.page.open,
@@ -211,7 +243,7 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
       listBeside: widget.page.listBeside,
       answerWait: widget.page.answerWait,
     );
-    await showBankTillCards(context, line: _line, commands: widget.commands.tillDeposits.cards, page: page);
+    await show(page);
     if (done && mounted) Navigator.of(context).pop();
   }
 
@@ -309,6 +341,7 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
 
   /// Takes a changed choice; what the server said about the one before is no longer true.
   void _change(VoidCallback change) => setState(() {
+    _own = false;
     change();
     _needsSecond = false;
     problem = null;
@@ -327,10 +360,10 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
     ),
   ];
 
-  /// The ends that ask something else, each where it applies; beside cash of a till only card sales go on.
+  /// The ends that ask something else, each where it applies: own money for whatever is left, card sales beside cash of a
+  /// till too, the others for a whole movement.
   List<Widget> _otherEnds({required bool enabled}) {
     final cards = _line.tillMoney.cards.candidates.isNotEmpty;
-    if (!_isWhole && !cards) return const [];
     final l10n = context.l10n;
     Widget end(String key, String label, VoidCallback act) => OutlinedButton(
       key: ValueKey(key),
@@ -343,9 +376,14 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
       Wrap(
         spacing: AppSpacing.sm,
         children: [
+          end('bank-match-own-money', bankOwnMoneyName(l10n, moneyIn: _line.isMoneyIn), () => unawaited(_ownMoney())),
           if (_isWhole && _line.isMoneyIn) end('bank-match-as-payment', l10n.bankMatchAsPayment, () => _leave(BankEnd.payment)),
           if (_isWhole && _line.isMoneyIn && _line.payoutCandidates.isNotEmpty)
             end('bank-match-as-payout', l10n.bankMatchAsPayout, () => _leave(BankEnd.payout)),
+          if (_isWhole && _line.tillMoney.recorded.candidates.isNotEmpty)
+            end('bank-match-as-recorded', l10n.bankServicePayoutTitle, () => unawaited(_recorded())),
+          if (_isWhole && _line.returnCandidates.isNotEmpty)
+            end('bank-match-as-return', l10n.bankServicePayoutReturned, () => _leave(BankEnd.returned)),
           if (cards) end('bank-match-as-till-cards', l10n.bankTillCardsTitle, () => unawaited(_tillCards())),
           if (_isWhole && _line.tillMoney.candidates.isNotEmpty)
             end('bank-match-as-till-deposit', l10n.bankMatchAsTillDeposit, () => _leave(BankEnd.tillDeposit)),

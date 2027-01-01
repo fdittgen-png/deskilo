@@ -360,12 +360,14 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
               maxLength: TextLimits.accountingRemoteCode,
               error: _problem == MapDraftProblem.remote ? l10n.acctMapRemoteMissing : null,
             ),
+            const FormGap(),
             AppTextField(
               key: const ValueKey('acct-map-id'),
               controller: _fields['id'],
               label: l10n.acctMapRemoteId,
               maxLength: TextLimits.accountingRemoteId,
             ),
+            const FormGap(),
             AppTextField(
               key: const ValueKey('acct-map-name'),
               controller: _fields['name'],

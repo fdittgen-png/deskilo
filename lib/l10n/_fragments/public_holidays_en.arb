@@ -138,5 +138,22 @@
         "type": "String"
       }
     }
+  },
+  "publicHolidaysNoList": "The app has no list of public holidays for this country yet: {country}.",
+  "@publicHolidaysNoList": {
+    "description": "Said instead of a list when the app has no public holidays for the country of the business",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "publicHolidaysNoListImport": "You can import them from open data and choose the days you want.",
+  "@publicHolidaysNoListImport": {
+    "description": "Under the missing list, where the import of public holidays is switched on"
+  },
+  "publicHolidaysNoListByHand": "Add the days on which you are closed one by one on this page.",
+  "@publicHolidaysNoListByHand": {
+    "description": "Under the missing list, where the import of public holidays is switched off"
   }
 }

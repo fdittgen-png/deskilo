@@ -174,6 +174,15 @@ abstract interface class BankStatementRepository {
     int? feeCents,
   });
 
+  /// Books what is left of a movement as the owner's own money: put in with
+  /// money in, taken out with money out, no income and no cost. A movement set
+  /// aside as private may become that too. The same [requestId] again changes
+  /// nothing.
+  Future<BankLineStatus?> bookOwnMoney(String lineId, {required String note, required String requestId});
+
+  /// The account the books keep the owner's own money of the movement on.
+  Future<BankOwnAccount> fetchOwnMoneyAccount(String lineId);
+
   /// Takes the entry [entryId] (null: the only one) back for [reason]. The same
   /// [requestId] again changes nothing.
   Future<BankLineStatus?> unbookLine(
@@ -286,6 +295,21 @@ abstract interface class BankStatementRepository {
   /// Takes back every day of card sales that money in paid, with the charge, for [reason]. The same [requestId] again
   /// changes nothing.
   Future<BankLineStatus?> unmatchTillCards(String lineId, {required String reason, required String requestId});
+
+  /// Money in is what a payment service paid out of the payments [paymentIds], recorded by hand and each whole. What it
+  /// brought less is the fee of the service: [feeCents] books it, [feeBillId] names the bill it stands in already; the
+  /// server refuses any other difference. The same [requestId] again changes nothing.
+  Future<BankLineStatus?> matchRecordedPayments(
+    String lineId, {
+    required List<String> paymentIds,
+    required String requestId,
+    int? feeCents,
+    String? feeBillId,
+  });
+
+  /// Takes back the payments a payout holds, with the fee booked with them, for [reason]; a bill stays as it is. The same
+  /// [requestId] again changes nothing.
+  Future<BankLineStatus?> unmatchRecordedPayments(String lineId, {required String reason, required String requestId});
 
   /// BK1 (#5204) -- undoes [reconcileRefund] for [reason]: the movement is open
   /// again and the refund stays recorded. The same [requestId] again changes

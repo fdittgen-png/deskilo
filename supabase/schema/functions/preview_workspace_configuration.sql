@@ -26,6 +26,13 @@ begin
     get stacked diagnostics v_why = pg_exception_detail;
     if v_why is distinct from '{"reason": "preview_taken_back"}'::jsonb::text then raise; end if;
   end;
+  -- who may not export reads what will be, not what was
+  if not public.has_permission(p_workspace_id, 'exportData') then
+    v_set := jsonb_set(v_set, '{entities}', (select coalesce(jsonb_agg(e.value || jsonb_build_object('items', (
+        select coalesce(jsonb_agg(i.value - 'before' - case when i.value->'after' = i.value->'before' then 'after' else '' end order by i.ordinality), '[]'::jsonb)
+          from jsonb_array_elements(e.value->'items') with ordinality i)) order by e.ordinality), '[]'::jsonb)
+      from jsonb_array_elements(v_set->'entities') with ordinality e));
+  end if;
   return jsonb_build_object('entities', v_set->'entities', 'refused', coalesce(v_done->'refused', '[]'::jsonb));
 end;
 $function$

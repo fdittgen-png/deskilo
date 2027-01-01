@@ -44,7 +44,13 @@ class StockReorderOrderList extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (final g in list.groups)
-            _GroupCard(workspaceId: workspaceId, group: g, mayBuy: mayBuy),
+            // each supplier's card holds the request of its own draft, wherever it stands after the next reading
+            _GroupCard(
+              key: ValueKey('stock-reorder-of-${g.supplierId}'),
+              workspaceId: workspaceId,
+              group: g,
+              mayBuy: mayBuy,
+            ),
           for (final w in list.onItsWay)
             ListTile(
               key: ValueKey('stock-on-its-way-${w.pointId}'),
@@ -81,7 +87,7 @@ class StockReorderOrderList extends ConsumerWidget {
 
 /// One supplier's lines, and the button that makes a draft order of them for whoever may buy.
 class _GroupCard extends ConsumerStatefulWidget {
-  const _GroupCard({required this.workspaceId, required this.group, required this.mayBuy});
+  const _GroupCard({super.key, required this.workspaceId, required this.group, required this.mayBuy});
 
   final String workspaceId;
   final ReplenishmentGroup group;
@@ -129,10 +135,25 @@ class _GroupCardState extends ConsumerState<_GroupCard> {
     setState(() => _busy = false);
   }
 
+  /// [line] in the unit it is bought in and, where the stock is counted in another one, what the stock lacks in that
+  /// unit: 5 bags and 25 kg are never left to be compared by eye. [stockUnits] are the inventory units by reorder point; a
+  /// need whose unit is not known yet is left out rather than shown as a bare number.
+  String _lineText(AppLocalizations l10n, ReplenishmentLine line, Map<String, String> stockUnits) {
+    final bought = stockQuantityShown(context, line.quantity, line.unit);
+    final stockUnit = stockUnits[line.pointId];
+    final needed = line.needed;
+    if (needed == null || stockUnit == null || stockUnit == line.unit) {
+      return l10n.stockReorderGroupLine(line.itemName, bought, line.siteCode);
+    }
+    return l10n.stockReorderGroupLineNeeded(line.itemName, bought, line.siteCode, stockQuantityShown(context, needed, stockUnit));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final g = widget.group;
+    final low = ref.watch(stockLowProvider(widget.workspaceId)).settled ?? const <StockLowRow>[]; // empty-ok: a need whose unit is not read is left out
+    final stockUnits = {for (final row in low) row.pointId: row.unit};
     // a tinted block inside the block of what to order, not a second frame within the first
     return Card.filled(
       key: ValueKey('stock-order-group-${g.supplierId}'),
@@ -146,11 +167,7 @@ class _GroupCardState extends ConsumerState<_GroupCard> {
             const FormGap.small(),
             for (final line in g.lines)
               Text(
-                l10n.stockReorderGroupLine(
-                  line.itemName,
-                  stockQuantityShown(context, line.quantity, line.unit),
-                  line.siteCode,
-                ),
+                _lineText(l10n, line, stockUnits),
                 key: ValueKey('stock-order-line-${line.pointId}'),
               ),
             const FormGap.small(),

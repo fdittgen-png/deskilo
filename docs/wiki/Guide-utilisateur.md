@@ -221,7 +221,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**.
 2. Lisez la note, puis touchez **Commencer**.
-3. Touchez **Voir en tant que** dans la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un administrateur**, **Un membre** ou **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Les quatre se déplient dans la bande, l’actuel marqué.
+3. Touchez **Voir en tant que** dans la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un administrateur**, **Un membre** ou **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Les quatre se déplient dans la bande, chaque personne avec son nom, l’actuel marqué.
 4. Touchez **Réinitialiser la démo** et confirmez pour tout remettre comme au départ : ce que vous y avez fait est perdu.
 5. Touchez **Quitter la démo** quand vous avez terminé.
 
@@ -231,6 +231,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 - La bande porte la mention **Démo** et reste au-dessus de chaque écran : vous ne pouvez donc pas la confondre avec un espace réel.
 - Voir le même écran en tant que propriétaire, administrateur et membre est le moyen le plus rapide de comprendre ce que chaque rôle peut faire.
+- Une même personne n’a pas partout le même rôle : le membre dont vous prenez la place dans Atelier du Marché est propriétaire de l’épicerie. La bande dit ce qu’elle est dans l’entreprise que vous regardez, et nomme Atelier du Marché quand elle n’en fait pas partie.
 - La démo reste sur cet appareil. La quitter ne crée pas de compte.
 - **Découvrir** dans Moi liste l'espace de démonstration, ses deux voisins inventés Le Quai Numérique et La Fabrique des Halles, et les autres lieux de la démo. Lisez une page et ses **Formules et tarifs**, demandez à rejoindre ou **Envoyer un message** aux hôtes : c'est la démo qui répond, et personne de réel ne reçoit quoi que ce soit. En propriétaire ou en administrateur, **Messages** contient une demande de visite d'une inconnue, à laquelle répondre.
 
@@ -692,6 +693,7 @@ Quand votre objectif est atteint, une carte le dit, par exemple **Votre premier 
 - Une fois l’objectif atteint, son titre disparaît. Les étapes sous **Plus tard** restent là pour le jour où vous en aurez besoin.
 - Ouvrir une étape ne la termine pas. Ce que vous enregistrez, si.
 - Sous la liste, **Ce que fait votre entreprise** change les fonctionnalités que vous utilisez, et **Vérifier et ouvrir** montre ce qui est prêt, ce qui reste à faire et ce qui est public. **Réglages avancés** se trouve replié en dessous.
+- **Ouvrir**, sous **Vérifier et ouvrir**, rend réelle une entreprise de test après une seule question. Seul son propriétaire ou un copropriétaire peut le faire. Dans une paire, le bouton vous mène au côté réel, où vous choisissez ce qui est copié. Voir [ce qui est nécessaire](Guide-de-demarrage#ce-qui-est-nécessaire-et-ce-qui-est-facultatif).
 - Sur un téléphone, une barre en bas ramène au guide et mène à l’étape suivante. Dans une fenêtre large, la liste reste à côté de la page de l’étape.
 - Quand vous choisissez le pays, dans **Nom, pays et fuseau horaire** ou pour une autre entreprise, une phrase dit si les factures, les factures électroniques et la déclaration de TVA y sont prêtes. **Plus** ouvre les détails.
 - Le guide de mise en place en ligne est une documentation, pas un formulaire de configuration séparé.
@@ -1510,7 +1512,7 @@ Vous voulez un seul endroit qui répond : quelque chose a-t-il besoin de moi auj
 **Étapes**
 
 1. Ouvrez [Ce qui vous attend](https://fdittgen-png.github.io/deskilo/#/attention) depuis le menu. Sur la vue d'ensemble, **À traiter** montre les cinq premières lignes et dit combien de tâches cela fait (« 5 tâches affichées sur 6 ») ; « Voir les 6 » ouvre la liste entière.
-2. Lisez le résumé en haut (« 3 choses vous attendent »), puis les lignes sous leurs titres : **L’argent qui sort**, **Une personne qui attend**, **Le travail qui attend**, **Un mois qui se clôt**, **Une configuration qui ne fait pas ce qu’elle dit** et, en dernier, **Pour vous**. Chaque titre indique combien de lignes il compte. Les retards les plus coûteux viennent d'abord, et sous un titre ce qui est en retard ou attend depuis le plus longtemps vient en premier.
+2. Lisez le résumé en haut (« 3 choses vous attendent »), puis les lignes sous leurs titres : **L’argent qui sort**, **L’argent qui rentre**, **Une personne qui attend**, **Le travail qui attend**, **Un mois qui se clôt**, **Une configuration qui ne fait pas ce qu’elle dit** et, en dernier, **Pour vous**. Chaque titre indique combien de lignes il compte. Les retards les plus coûteux viennent d'abord, et sous un titre ce qui est en retard ou attend depuis le plus longtemps vient en premier.
 3. Touchez une ligne pour la traiter : elle ouvre l'écran où le travail se fait.
 
 **Bon à savoir**
@@ -3297,6 +3299,7 @@ Un fournisseur reprend une partie d'une facture, par exemple des marchandises qu
 **Bon à savoir**
 
 - **Vous ne pouvez pas l'imputer vous-même ?** Alors seul **Enregistrer le brouillon** est là, et le formulaire dit qui peut l'imputer. Cette personne ouvre le brouillon dans **Achats** et touche **Appliquer à sa facture**. Enregistrer l'avoir demande **Saisir les factures fournisseur**, l'imputer demande **Approuver les dépenses**.
+- **Le fournisseur a seulement baissé le prix ?** Sur cette ligne, choisissez **Le prix** sous **Pour quoi est cet avoir ?** et saisissez le **Montant hors TVA** : aucun article n'est retourné, et la page de l'avoir dit si les articles en stock valent moins.
 - **Une facture bloquée** se débloque d'elle-même dès que ce qu'elle facture encore correspond aux marchandises acceptées.
 - **Une facture payée** reste payée : le fournisseur vous doit ce que l'avoir reprend. Quand l'argent arrive, choisissez l'avoir sur ce mouvement : voir [Affecter les mouvements bancaires](#affecter-les-mouvements-bancaires).
 - **La facture et ses avoirs se nomment l'un l'autre.** La facture les liste sous **Avoirs de cette facture**, chacun comme **Imputé**, **Pas encore imputé** ou **Retiré** ; l'avoir nomme la facture qu'il corrige. Touchez l'un pour l'ouvrir. Tant qu'un brouillon reprend déjà toutes les marchandises refusées, la commande montre **Ouvrir le brouillon de l'avoir** à la place.
@@ -3686,16 +3689,17 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 9. Des intérêts, ou un autre encaissement qui ne paie aucune facture : touchez le mouvement, puis **Pas une facture**. Sous **Intérêts ou autre produit**, touchez le bouton qui indique le montant, par exemple **Comptabiliser 4,20 € en Intérêts ou autre produit**. Un produit avec TVA demande une facture : **Ouvrir Factures** vous y mène.
 10. Un mouvement semblable à un précédent : en dessous figure *Comme la dernière fois*, avec le jour et ce qu'il était alors, et un bouton qui refait la même chose, par exemple **Comptabiliser 18,90 € en Frais bancaires**. Une seule pression suffit, et rien n'est comptabilisé sans elle. Une charge est ainsi comptabilisée sans TVA. Une catégorie qui n'est plus utilisée est seulement nommée : choisissez-en une autre.
 11. Un mouvement que vous ne pouvez pas encore expliquer : touchez-le, puis **Pas une facture** et **Mettre de côté**. **Ce que c'est** indique déjà **À éclaircir**. Écrivez dans la **Remarque** ce que vous devez trouver et touchez **Mettre de côté**. Le mouvement reste à faire et figure avec sa remarque en haut de la liste. Quand vous savez ce que c'est, touchez-le et décidez comme pour tout autre.
-12. Un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Pas une facture** et **Mettre de côté**. Sous **Ce que c'est**, choisissez **Impôt ou taxe**, **Virement entre comptes propres**, **Privé** ou **Autre**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**. La remarque saisie à l'étape précédente est déjà là.
+12. Un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Pas une facture** et **Mettre de côté**. Sous **Ce que c'est**, choisissez **Impôt ou taxe**, **Virement entre comptes propres**, **Privé** ou **Autre**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**. La remarque saisie à l'étape précédente est déjà là. Votre propre argent, apporté à l'entreprise ou retiré, n'est pas mis de côté mais comptabilisé : voir [Apport ou prélèvement personnel](#apport-ou-prélèvement-personnel).
 13. Un encaissement déjà déclaré par un client, et que vous avez accepté : touchez le mouvement. Sous **Paiements déclarés par le client**, le paiement du même montant apparaît en premier, avec le jour où il dit avoir payé et le nombre de factures qu'il a réglées ; il est déjà choisi s'il est le seul. Touchez **Confirmer**.
 14. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez le bouton qui nomme le montant. Un avoir remboursé en plusieurs parts figure une fois pour chaque part : chaque mouvement rembourse une part, et DesKilo montre ce qui reste à rembourser.
 15. Un virement entre vos propres comptes : touchez le mouvement qui a quitté un compte. **Un virement entre vos propres comptes ?** propose les mouvements de vos autres comptes du même montant dans les jours de la fenêtre de rapprochement, les virements de la banque d'abord, le premier choisi. Touchez **Les apparier**, ou **Décider autrement** pour passer aux autres choix.
-16. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix.
+16. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix. Quand le libellé du mouvement nomme une facture ouverte, cette facture vient d'abord ; le retour se trouve alors sous **Pas une facture**, **Un paiement revenu**.
 17. Argent reçu qu'un fournisseur vous rembourse : touchez le mouvement. **Un fournisseur vous rembourse ?** liste ce que vos fournisseurs doivent encore à la suite de leurs avoirs, ceux du payeur d'abord, chacun avec son montant : *Remboursement de Fibre Nord, avoir GS-7*. Touchez celui qui est remboursé et le mouvement est rapproché, ou **Décider autrement** pour passer aux autres choix. Dans une fenêtre large, les mêmes avoirs figurent à côté du mouvement, au-dessus des factures.
 18. Argent sorti pour une facture qui ne peut pas encore être payée : touchez le mouvement. DesKilo nomme la facture de ce fournisseur pour le même montant et dit pourquoi elle attend, par exemple *FN-9, 49,90 €, est bloquée : elle diffère des marchandises acceptées*. Touchez **Ouvrir la facture** pour la lire. Débloquez-la, approuvez-la ou complétez-la dans [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases), puis confirmez le paiement ici. **Saisir la facture du fournisseur** sert pour une facture que vous n'avez pas encore saisie.
 19. Argent sorti pour une facture juste et payée : enregistrez-la depuis le mouvement avec **Saisir la facture du fournisseur**, ou ouvrez le mouvement depuis lequel elle a été saisie, puis touchez **La facture est juste et payée · 793,43 €**. La facture est approuvée et le mouvement en est rapproché. Le bouton est là quand vous pouvez approuver cette facture et que la facture a sa date, la devise du mouvement et exactement le montant qui en reste. Sinon, DesKilo dit pourquoi, par exemple *La facture est plus élevée de 10,00 €.* ou *En attente de : Marc, pour approuver la facture*. Si quelqu'un modifie la facture entre-temps, rien n'est approuvé et vous voyez la facture telle qu'elle est maintenant.
 20. Des espèces d'une caisse que quelqu'un a déposées à la banque : touchez le mouvement. **Des espèces d'une caisse ?** liste les clôtures des caisses dont les espèces ne sont pas encore arrivées, chacune avec sa caisse, son jour et son montant. Celle qui convient porte **Suggestion : le montant et le jour correspondent** ; touchez-la, ou une autre. Si aucune ne se détache, touchez **Pas une facture** et **Des espèces d'une caisse sont arrivées** pour les voir toutes. Un mouvement peut apporter les espèces de plusieurs clôtures, et une clôture peut arriver en plusieurs mouvements. Ce qui reste du mouvement ne peut être enregistré qu'avec **Enregistrer le reste en produit**. Touchez de nouveau le mouvement, puis **Annuler le rapprochement avec la caisse** pour revenir en arrière.
 21. Ce que la banque a versé pour les ventes par carte de la caisse : touchez le mouvement, choisissez les jours qu'il paie et touchez **Marquer ces jours comme payés**. Tout le chemin, avec les frais de la banque et un reste à venir, est décrit sous [Ventes par carte de la caisse](#ventes-par-carte-de-la-caisse).
+22. Ce qu'un service de paiement comme PayPal a versé pour des paiements que vous avez enregistrés vous-même : touchez le mouvement, vérifiez les paiements qu'il contient, dites que la partie manquante correspond aux frais et touchez **Affecter ces paiements**. Tout le chemin est décrit sous [Versement d'un service de paiement](#versement-dun-service-de-paiement).
 
 Des frais bancaires, la catégorie est déjà choisie :
 
@@ -3768,6 +3772,57 @@ La banque de votre terminal verse les ventes par carte quelques jours plus tard,
 - **Avez-vous déjà comptabilisé un tel versement en « Intérêts ou autre produit » ?** Alors la vente compte deux fois. Annulez d'abord cette écriture : touchez le mouvement, puis le symbole d'annulation à côté de l'écriture. Choisissez ensuite les jours ici.
 - Quand la banque n'a pas payé un jour au bout de dix jours, **La période est-elle juste ?** le signale. Les paramètres de l'espace permettent de changer ce nombre de jours, et jusqu'où remontent les jours proposés.
 - Il faut le droit **Émettre les factures et rapprocher les paiements**. Si deux personnes affectent le même mouvement en même temps, il n'est payé qu'une fois.
+
+<!-- anchor: user.money.bank.payouts -->
+### Versement d'un service de paiement
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vos clients paient par PayPal, par carte ou avec un autre service, et vous enregistrez chaque paiement à son jour. Quelques jours plus tard, le service en verse plusieurs ensemble, moins ses frais. Les paiements comptent déjà, et ici vous dites seulement lesquels ce versement contient. Ainsi rien ne compte deux fois comme produit, et les frais sont une charge.
+
+**Étapes**
+
+1. Enregistrez chaque paiement le jour où le client a payé, avec son moyen de paiement, par exemple **PayPal** : voir [Rapprocher un paiement reçu](#rapprocher-un-paiement-reçu).
+2. Ouvrez [Relevés bancaires](https://fdittgen-png.github.io/deskilo/#/money/bank) et touchez le versement. Si un seul choix de paiements correspond à son montant moins de petits frais, **Versement de paiements déjà enregistrés** s'ouvre de lui-même avec ces paiements choisis. Sinon, touchez **Pas une facture**, puis **Versement de paiements déjà enregistrés**. Dans une fenêtre large, les paiements qui conviennent se trouvent à côté du mouvement.
+3. Cochez les paiements que ce versement contient. En dessous figurent ce que vous avez choisi et ce qui est arrivé.
+4. S'il est arrivé moins, cochez **Le service de paiement a retenu 2,57 € de frais : les comptabiliser en dépense**.
+5. Touchez **Affecter ces paiements**.
+
+**Bon à savoir**
+
+- Un exemple : 78,20 € et 60,00 € ont été payés par PayPal, et PayPal verse 135,63 €. Choisissez les deux paiements et les frais de 2,57 €. Les factures restent payées, vos produits restent tels quels, et les frais figurent sous **Frais bancaires**.
+- **La facture du service est déjà enregistrée.** Quand une facture de frais bancaires payée peut contenir ces frais, DesKilo demande ce qui est vrai : les comptabiliser maintenant, ou **Ils sont déjà enregistrés** avec la facture. Désignés dans la facture, les frais ne sont pas comptabilisés une deuxième fois.
+- S'il est arrivé plus que les paiements choisis, choisissez-en un autre. DesKilo ne comptabilise jamais la différence de lui-même.
+- Des paiements sont proposés jusqu'à 10 pour cent de frais. **Frais maximaux pour proposer un versement**, dans les paramètres de l'espace, change cette limite. Vous pouvez toujours choisir les paiements vous-même.
+- Les espèces ne figurent pas dans la liste, ni un paiement qu'un autre mouvement a déjà apporté. Pour un service connecté à DesKilo, utilisez **Un versement d'un prestataire est arrivé** : son rapport nomme les paiements.
+- **Pour annuler**, touchez de nouveau le mouvement, indiquez une raison et touchez **Annuler cette affectation**. Le mouvement est de nouveau ouvert et les frais comptabilisés avec lui sont retirés ; les paiements et une facture restent. Ce n'est pas possible dans une période close de la comptabilité.
+- **Avez-vous déjà comptabilisé un tel versement en « Intérêts ou autre produit » ?** Alors il compte deux fois. Annulez d'abord cette écriture : touchez le mouvement, puis le symbole d'annulation à côté de l'écriture. Choisissez ensuite les paiements ici.
+- Il faut le droit **Émettre les factures et rapprocher les paiements**.
+
+<!-- anchor: user.money.bank.own -->
+### Apport ou prélèvement personnel
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous mettez votre propre argent dans l'entreprise, ou vous en retirez pour vous. Ce n'est ni un produit ni une charge. Comptabilisé ici, il figure dans vos livres, et le compte bancaire du fichier comptable finit au solde que donne votre banque.
+
+**Étapes**
+
+1. Ouvrez [Relevés bancaires](https://fdittgen-png.github.io/deskilo/#/money/bank) et touchez le mouvement.
+2. Touchez **Pas une facture**. Pour de l'argent reçu, touchez **Apport personnel**. Pour de l'argent sorti, touchez **Prélèvement personnel**.
+3. Lisez à quel compte il va dans la comptabilité. Si aucun n'est encore choisi, la page le dit. Touchez **Compléter les comptes**, ajoutez le compte proposé ou choisissez-en un autre à côté de **Argent personnel de l'exploitant**, puis revenez.
+4. Ajoutez une **Remarque** si vous voulez, et touchez le bouton qui donne le montant, par exemple **Comptabiliser 5 000,00 € en Apport personnel**.
+
+**Bon à savoir**
+
+- Le résultat et la déclaration de TVA ne changent pas. Les chiffres de l'entreprise le nomment à côté des produits et des charges, et ne le comptent dans aucun des deux.
+- Le compte proposé dépend de votre pays et de la **Forme juridique** dans [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity). C'est une proposition : demandez à votre expert-comptable. Rien ne va à un compte que personne n'a choisi. Tant qu'aucun n'est choisi, un fichier pour le comptable qui contient cet argent n'est pas créé et dit pourquoi.
+- Un mouvement que vous avez mis de côté comme **Privé** auparavant reste tel quel et n'est pas dans les livres. Pour l'y mettre, touchez-le et comptabilisez-le comme apport ou prélèvement. Aucun autre mouvement ne change.
+- Pour revenir en arrière, touchez le mouvement, puis le symbole d'annulation à côté de l'écriture, et dites pourquoi. Dans une période close des livres, rien n'est comptabilisé ni annulé. L'argent reçu demande **Émettre les factures et rapprocher les paiements**, l'argent sorti **Enregistrer les paiements aux membres**.
+
+> **Attention** L'argent qui passe d'un compte bancaire de l'entreprise à un autre n'est ni un apport ni un prélèvement. Touchez le mouvement sorti et appariez les deux : voir [Affecter les mouvements bancaires](#affecter-les-mouvements-bancaires).
+
+**Voir aussi:** [La comptabilité](#la-comptabilité) · [Affecter les mouvements bancaires](#affecter-les-mouvements-bancaires)
 
 <!-- anchor: user.money.use.catalogue -->
 ### Catalogue des abonnements et carnets
@@ -4611,7 +4666,7 @@ Une commande peut attendre inachevée comme un devis : **Enregistrer le brouillo
 
 Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouvre une autre révision à modifier et confirmer, **Supprimer le brouillon** abandonne une révision dont vous ne voulez plus (une commande jamais confirmée disparaît avec elle) et **Annuler la commande** retire une commande confirmée, avec le motif que vous donnez. Une commande confirmée n'est jamais supprimée. Chaque ligne garde le prix auquel elle a été confirmée, même quand vous changez sa quantité, son jour ou son texte. Seule une nouvelle ligne, ou une ligne dont vous changez l'article, la variante ou l'unité, prend le prix configuré du jour. Pour donner le prix du jour à une ligne conservée, choisissez **Reprendre le prix configuré** sous son prix.
 
-**Où elle en est.** Une commande pas encore confirmée affiche **Ouverte**, une commande retirée **Annulée**. Une commande confirmée dit sur la première ligne de sa page et dans la liste ce qui est livré et ce qui reste à payer, par exemple **12 sur 20 livrés · non facturé** ou **Livré · INV-0098, 288,00 € à payer**, puis **Terminé** quand tout est livré et payé. Une commande de services seuls ne dit rien de la livraison, et les biens d'unités différentes se comptent en lignes. Une commande dont la modification n'est pas encore confirmée affiche **Révision 2 en brouillon** dans la liste et **Confirmée · modification en cours** sur sa page : sa révision confirmée reste en vigueur jusqu'à ce que la modification soit confirmée ou abandonnée. Les filtres au-dessus de la liste trient par état et disent combien de commandes chacun compte. Sur la commande, **Historique** indique qui l'a créée, qui a ouvert chaque modification, confirmé chaque révision, livré, facturé ou annulé la commande, et quand, du plus récent au plus ancien ; **Afficher les précédents** ajoute les événements d'avant. Une livraison et la facture qui y sont nommées sont des liens : la livraison mène à sa ligne sur la même page, la facture à sa propre page.
+**Où elle en est.** Une commande pas encore confirmée affiche **Ouverte**, une commande retirée **Annulée**. Une commande confirmée dit sur la première ligne de sa page et, sur un téléphone, sur sa carte dans la liste ce qui est livré et ce qui reste à payer, par exemple **12 sur 20 livrés · non facturé** ou **Livré · INV-0098, 288,00 € à payer**, puis **Terminé** quand tout est livré et payé. Dans le tableau d'une fenêtre plus large, l'état tient en un mot, par exemple **Confirmée**, **Facturée** ou **Terminé** ; ce qui est livré et ce qui reste à payer se lisent dans les colonnes **Livraison** et **Paiement**, ou dans le menu **⋯** de la ligne quand la fenêtre n'a pas la place. Une commande de services seuls ne dit rien de la livraison, et les biens d'unités différentes se comptent en lignes. Une commande dont la modification n'est pas encore confirmée affiche **Révision 2 en brouillon** dans la liste et **Confirmée · modification en cours** sur sa page : sa révision confirmée reste en vigueur jusqu'à ce que la modification soit confirmée ou abandonnée. Les filtres au-dessus de la liste trient par état et disent combien de commandes chacun compte. Sur la commande, **Historique** indique qui l'a créée, qui a ouvert chaque modification, confirmé chaque révision, livré, facturé ou annulé la commande, et quand, du plus récent au plus ancien ; **Afficher les précédents** ajoute les événements d'avant. Une livraison et la facture qui y sont nommées sont des liens : la livraison mène à sa ligne sur la même page, la facture à sa propre page.
 
 **Du devis accepté à la facture payée.** La page d'un devis et d'une commande propose l'étape suivante sur son bouton plein, et à côté une autre étape possible. Un devis envoyé propose **Enregistrer la réponse**. Un devis accepté avec des biens propose **Créer la commande** tant que les commandes clients sont activées, avec **Facturer ce devis** à côté ; un devis de services seuls propose d'abord **Facturer ce devis**. Une commande confirmée dont il reste des biens à livrer propose par exemple **Livrer · reste 12 sur 20**, avec **Facturer cette commande** à côté ; quand il ne reste rien, ou pour des services seuls, elle propose **Facturer cette commande**. Une commande facturée et livrée propose **Ouvrir la facture**. Qui ne peut pas émettre de factures ne trouve pas de bouton pour ces étapes : la page nomme la suivante et dit qui peut la faire.
 
@@ -4996,7 +5051,7 @@ Sur un devis et sur une facture sans mois, chaque ligne peut être choisie dans 
 
 Vous facturez des marchandises maintenant et les remettez plus tard, en une fois ou en plusieurs, ou vous les livrez sur un devis accepté avant de le facturer.
 
-Avec **Livraisons de marchandises** activé (avec le stock), émettre une facture ne sort rien du stock : chaque ligne de marchandise garde sa quantité **À livrer**. La facture émise et le devis accepté listent leurs lignes de marchandise avec ce qui reste de chacune, et une personne qui émet des factures appuie sur **Livrer**, saisit ce qui part maintenant sur chaque ligne et confirme. Une ligne ne prend pas plus que ce qui reste ; une quantité nulle n'est simplement pas livrée. Les marchandises sortent du stock avec la livraison, comme la facture les sortait, et les livraisons sont listées sous les lignes. Les marchandises livrées sur un devis comptent quand le devis devient sa facture, qui ne sort alors plus rien. Un avoir sur une ligne ne fait revenir que ce qui a été livré. Quand vous annulez la facture, vous dites pour chaque ligne livrée si sa marchandise est revenue : voir [La marchandise d'une facture annulée](#la-marchandise-dune-facture-annulée).
+Avec **Livraisons de marchandises** activé (avec le stock), émettre une facture ne sort rien du stock : chaque ligne de marchandise garde sa quantité **À livrer**. La facture émise et le devis accepté listent leurs lignes de marchandise avec ce qui reste de chacune, et une personne qui émet des factures appuie sur **Livrer**, saisit ce qui part maintenant sur chaque ligne et confirme. Une ligne ne prend pas plus que ce qui reste ; une quantité nulle n'est simplement pas livrée. Les marchandises sortent du stock avec la livraison, comme la facture les sortait, et les livraisons sont listées sous les lignes. Les marchandises livrées sur un devis comptent quand le devis devient sa facture, qui ne sort alors plus rien. Un avoir sur une ligne prend d'abord ce qui n'est pas encore parti : rien ne revient pour cela, la ligne dit combien ont été **crédités avant leur départ**, et il reste d'autant moins à livrer. Seul ce qui va au-delà revient de chez le client. Quand vous annulez la facture, vous dites pour chaque ligne livrée si sa marchandise est revenue : voir [La marchandise d'une facture annulée](#la-marchandise-dune-facture-annulée).
 
 Certains clients veulent un code à eux sur chaque unité reçue. Cela s’active sur le code du client pour l’article : sur la page de l’article sous **Codes des clients** ou dans la fiche du client sous **Codes propres**, ouvrez le code, activez **Code préféré** puis **Un code sur chaque unité**. À la livraison, sous une telle ligne figurent alors **Code de chaque unité** et le nombre déjà saisi, par exemple 2 sur 3 : scannez ou tapez un code et appuyez sur Entrée, puis le suivant, ou collez une liste entière. Ces codes sont la numérotation du client et ne sont pas cherchés parmi les vôtres ; chacun figure une seule fois dans une livraison, et il en faut autant que d’unités qui partent. Ensuite, la ligne de la liste des **Livraisons** indique par exemple 3 codes ; ouvrez-les pour les copier ensemble ou choisissez **Imprimer des étiquettes** : une étiquette par unité avec le nom de l’article et le code en code-barres, aux formats d’étiquette que vous utilisez déjà, sans prix. Un code qui ne tient dans aucun code-barres s’imprime en texte, et la fenêtre le dit avant. Dans la démo, Atelier Lumi veut un code sur chaque tasse.
 
@@ -5603,7 +5658,7 @@ Chaque élément est placé sur la grille de la largeur choisie au-dessus. Faite
 
 À la caisse, ces éléments suivent la vente. **Total et monnaie** affiche le total à payer, puis la monnaie à rendre une fois la vente payée en espèces. Le panier affiche le nombre de lignes de la vente et leur montant ; les lignes se modifient dans le panier à côté des touches. **Billets suggérés** propose les billets qu'un client peut tendre : touchez-en un et la vente est payée en espèces avec ce billet, et la caisse indique la monnaie. Le champ de scan prend la place de son élément ; une disposition sans lui garde le champ de scan au-dessus des touches.
 
-**Abonnements du studio** montre une touche par carte, cours d'essai ou séance à l'unité que l'entreprise vend en caisse, lorsque la fonction **Cartes de séances** est activée. Un produit n'apparaît qu'une fois qu'il indique l'article sous lequel il est **Vendu en caisse comme** (Données de base › Cartes et abonnements). Une touche l'ajoute comme un article ; choisissez d'abord le client, car la carte lui revient une fois la vente payée.
+**Abonnements du studio** montre une touche par carte, cours d'essai ou séance à l'unité que l'entreprise vend en caisse, lorsque la fonction **Cartes de séances** est activée. Un produit n'apparaît qu'une fois qu'il indique l'article sous lequel il est **Vendu en caisse comme** (Données de base › Cartes et abonnements). Une touche l'ajoute comme un article ; choisissez d'abord le client, car la carte lui revient une fois la vente payée. Une carte ne se vend pas à un client qui a quitté l'entreprise : la caisse le dit avant le paiement.
 
 <!-- anchor: user.money.till-layout.preview -->
 #### Aperçu
@@ -5617,7 +5672,7 @@ L'aperçu montre la page à la largeur choisie telle que la caisse la dispose, a
 
 Vous vendez au comptoir et la connexion est perdue : vous voulez continuer à vendre et être sûr que rien ne se perd ni ne se compte deux fois.
 
-Activez **Vendre hors ligne, en espèces seulement** (elle suppose la fonction des sessions de caisse). Quand un appel au serveur reste sans réponse, la caisse indique **Hors ligne — espèces uniquement. Les ventes sont conservées sur cet appareil et envoyées au retour de la connexion.** et continue à vendre en espèces uniquement, aux prix qu'elle avait lors de sa dernière connexion ; un article dont l'appareil n'a pas le prix n'est pas vendu. Chaque vente est conservée sur l'appareil sous le numéro suivant de sa session de caisse ; le reçu porte **Enregistrée hors ligne** avec ce numéro et **Non signé. Il est envoyé au serveur au retour de la connexion.** : il n'a pas de numéro de reçu tant que le serveur ne l'a pas reçu.
+Activez **Vendre hors ligne, en espèces seulement** (elle suppose la fonction des sessions de caisse). Quand un appel au serveur reste sans réponse, la caisse indique **Hors ligne — espèces uniquement. Les ventes sont conservées sur cet appareil et envoyées au retour de la connexion.** et continue à vendre en espèces uniquement, aux prix qu'elle avait lors de sa dernière connexion ; un article dont l'appareil n'a pas le prix n'est pas vendu. Une carte ne se vend pas non plus, car une vente conservée sur l'appareil ne nomme pas le client à qui elle reviendrait. Chaque vente est conservée sur l'appareil sous le numéro suivant de sa session de caisse ; le reçu porte **Enregistrée hors ligne** avec ce numéro et **Non signé. Il est envoyé au serveur au retour de la connexion.** : il n'a pas de numéro de reçu tant que le serveur ne l'a pas reçu.
 
 La caisse cherche d'elle-même sa connexion, et **Chercher la connexion maintenant** le fait aussitôt. Quand la connexion revient, les ventes sont envoyées dans l'ordre, chacune sous le numéro avec lequel elle a été faite : une vente déjà reçue n'est donc jamais comptée deux fois. La caisse indique alors combien ont été enregistrées et, pour chaque vente refusée par le serveur, pourquoi (par exemple le prix a changé au-delà de ce qui est permis, ou l'article n'est plus vendu) ; les espèces d'une vente refusée restent dans le comptage du tiroir. Si la session a été fermée entre-temps, la caisse dit : « La session a été fermée : ces ventes restent sur l'appareil pour un responsable. » Les ventes restent sur l'appareil jusqu'à ce qu'un responsable les ait traitées.
 
@@ -6672,7 +6727,7 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Intervenants** : voir [Intervenants](#intervenants).
 
-**Séquences de numérotation** : comment chaque journal numérote ses documents (préfixe, date, chiffres, remise à zéro du compteur), quand la fonction **Séquences de numérotation** est active et que vous avez **Gérer les tarifs et règles de facturation**. La carte ouvre [Séquences de numérotation](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences).
+**Séquences de numérotation** : comment chaque journal numérote ses documents (préfixe, date, chiffres, remise à zéro du compteur), quand la fonction **Séquences de numérotation** est active et que vous avez **Gérer les tarifs et règles de facturation**. La carte ouvre [Séquences de numérotation](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences). Quand une série a presque épuisé ses chiffres, sa carte dit à partir de quel numéro il y en a un de plus.
 
 **Politiques de conservation** et **Stockages de données**, quand l’entreprise tient ses registres de confidentialité (voir [Registres de confidentialité](#registres-de-confidentialité)).
 
@@ -6835,6 +6890,7 @@ Une semaine n'est pas comme les autres : un enseignant est absent, une salle est
 
 - Qui a réservé la date que vous déplacez suit le cours et en est informé une fois, sauf si les **Avis de séance** sont désactivés. Sous **Vérifier**, vous pouvez choisir autrement : **Garder le cours tel quel**, **Le déplacer avec les personnes inscrites** ou **L’annuler pour les personnes inscrites**, ce qui rend ce qui a payé leur place. Une modification pour chaque semaine laisse telles quelles les dates déjà réservées.
 - **Publier** applique toutes les modifications ou aucune : si l'une ne convient plus, le brouillon reste et la nomme. Ensuite, une liste nomme les cours réservés qui ont été gardés, déplacés ou annulés, et chaque date qui n'a pas été modifiée parce que sa salle est prise.
+- Un cours qui a commencé reste tel quel, avec ses personnes et ce qui a payé leur place, et aucun cours n'est mis à une heure passée : **Vérifier** le nomme, avec son jour et son heure, avant que vous ne publiiez.
 - **Copier la semaine dernière** ajoute chaque cours de la semaine précédente que l'emploi du temps ne ramène pas de lui-même. Un cours déjà copié n'est pas copié de nouveau.
 - **Par projet** donne à chaque projet une ligne avec son travail daté ; un appui ouvre le projet. C'est proposé à qui émet des factures depuis les Ventes.
 
@@ -7987,6 +8043,7 @@ Vous voulez une tablette près de la porte où l'on pointe avec un badge.
 - En mode borne, la tablette n'affiche que le plan. Pour en sortir, vous redémarrez la tablette. Pour redonner au compte son statut de membre ordinaire, utilisez **Appareil borne** sous **Réglages** sur l'appareil ou **Rétablir comme membre** dans **Membres et forfaits**.
 - La feuille qui s'ouvre nomme la règle qu'elle suit. Un jour de fermeture, la borne indique d'emblée que l'espace est fermé aujourd'hui.
 - Le badge fait office de confirmation : il identifie le membre, exécute l'action et l'écran se vide pour la personne suivante. Une place tenue par quelqu'un d'autre montre qui la tient et renvoie vers l'application.
+- Personne ne retrouve les choix de la personne précédente. Après une minute sans toucher, la feuille ouverte demande **Êtes-vous toujours là ?** et se ferme 15 secondes plus tard (vous réglez ces deux durées à l'étape [Borne et badges](https://fdittgen-png.github.io/deskilo/#/setup/step/kiosk) de la configuration) ; **Il me faut plus de temps** la laisse ouverte plus longtemps. La réservation part de l'heure qu'il est, même si la feuille est ouverte depuis longtemps, et après un badge non reconnu, tout ce qui a été choisi est encore là.
 - Là où l'entreprise décide des espaces entiers, un niveau réservé sur la tablette attend cette décision, comme dans l'application. La tablette affiche alors **Réservé. L'entreprise doit encore en décider.**
 - Les badges ont leurs propres fonctionnalités, **Badges RFID / NFC** et badges QR, toutes deux sous **Mode borne**.
 - Une tablette murale ne peut pas être montrée ici : la borne ne démarre que sur un appareil marqué comme tel.
@@ -8243,6 +8300,8 @@ Vous voulez utiliser une configuration préparée sans perdre ce que vous avez. 
 
 - Ce que vous avez créé vous-même sous le même nom reste tel quel, et l'aperçu le cite.
 - Quand vous avez renommé ou retiré quelque chose qu'une version précédente avait apporté, l'aperçu le cite sous « Renommé ou retiré ici ». Cochez cette partie et cela arrive à nouveau, à côté de ce que vous avez.
+- Une fonction que vous utilisez n'est jamais désactivée. Ce que la configuration a d'activé s'active.
+- Au-dessus du bouton, l'application dit ce qui n'est pas repris : les prix dans une autre devise et les taux de TVA d'un autre pays. Les choses elles-mêmes arrivent ; choisissez ensuite leur taux de TVA.
 - Ce qui arrive sans prix reste désactivé jusqu'à ce que vous en fixiez un. Ensuite, **Non appliqué** cite ce qui n'est pas arrivé, et **Encore à faire ici** ce qui reste à faire.
 - Quand une version plus récente est là, la carte le dit et cite la version que vous utilisez. **Voir les nouveautés** ouvre le même aperçu : rien n'est mis à jour tout seul. Une place qui porte un autre nom dans la nouvelle version arrive à côté de l'ancienne.
 
@@ -10397,6 +10456,7 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 
 - Un client dont des locations jusqu’à aujourd’hui ne sont sur aucune facture a sa propre entrée sous **À faire** : son nom, le nombre de locations, le montant et **Facturer**. Le bouton ouvre une nouvelle facture avec ces locations ; la page du client montre la même ligne. Les dates suivantes d’une location répétée attendent que leur jour soit venu.
 - Une facture qui n’a pas été émise d’elle-même a une entrée sous **À faire** ; les dépenses prévues et les passages qui n’ont pas abouti en ont une seconde. **Voir les raisons** ouvre la liste : le client, le mois, la raison et un bouton. **Ouvrir le client** mène à l’adresse manquante ; de retour dans la liste, touchez **Émettre**. La ligne disparaît dès que la facture existe. Voir [Calendrier de facturation](#calendrier-de-facturation).
+- **Facturé en** compte les mêmes factures que la vue d’ensemble, l’analyse de l’activité et le registre, et déduit les avoirs émis dans le mois : une facture compte dans son mois de facturation et, si elle n’en a pas, dans le mois de son émission. Le registre ouvert depuis un chiffre montre les factures qui le composent.
 - Un avoir que l'entreprise doit n'est jamais compté dans ce qu'on vous doit : il attend dans **Rembourser les avoirs**.
 - Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**. Une facture est en retard à partir du lendemain de son échéance : c’est seulement alors qu’elle compte les jours de retard et qu’une relance est proposée.
 - Vos propres factures sont dans vos finances, sous **Mes propres factures**.
@@ -11237,6 +11297,8 @@ Vous regardez comment l'espace se porte.
 **Bon à savoir**
 
 - Vous ne voyez que les analyses que vous avez le droit de lire.
+- « Facturé » est tout ce que l’entreprise a facturé, le même montant sur chaque page. Une facture compte dans son mois de facturation ; une facture sans mois de facturation, comme une facture isolée ou celle d’une commande, dans le mois de son émission. Un avoir est déduit dans le mois de son émission, et la ligne sous le chiffre le nomme ; un mois où l’on a seulement émis des avoirs est en dessous de zéro. Une facture annulée et son avoir ne comptent pas.
+- Les chiffres des mois passés peuvent changer avec cette règle : auparavant, certaines pages laissaient de côté une facture sans mois de facturation.
 - « Encaissé » désigne les paiements rapprochés des factures. Ce n'est pas un bénéfice : aucun coût n'entre dans le chiffre.
 - Ce que vous avez vendu à la caisse figure sur une ligne à part sous **Facturé**, corrections déduites, et ce que la caisse a encaissé sous **Encaissé**. Ni l’un ni l’autre n’est ajouté au chiffre. Une facture payée à la caisse est dans **Encaissé** et pas dans la ligne.
 - La période en cours est partielle ; ses chiffres changent encore.
@@ -11338,7 +11400,7 @@ Vous voulez un endroit pour essayer des choses sans toucher aux vraies réservat
 
 - Le côté test s'appelle **Test — pour essayer**. Le côté réel s'appelle **Réel — les factures sont dues**.
 - Tout document imprimé du côté test porte un filigrane, pour qu'on ne le prenne pas pour un vrai.
-- **Créer son jumeau** n'apparaît que lorsque la fonctionnalité **Paires d'environnements** est activée, et seulement pour le propriétaire. Le déploiement entre les côtés revient aux titulaires des droits de déploiement.
+- **Créer son jumeau** n'apparaît que lorsque la fonctionnalité **Paires d'environnements** est activée, et seulement pour le propriétaire ou un copropriétaire. Le déploiement entre les côtés revient aux titulaires des droits de déploiement.
 - Les membres, les réservations, les factures et les paiements ne sont jamais copiés d'un côté à l'autre.
 
 **Voir aussi:** [Entrer d'un côté](#entrer-côté-réel-ou-côté-test) · [Un espace de test](#à-quoi-sert-un-espace-de-test)
@@ -11379,7 +11441,7 @@ Vous allez changer des prix, des règles ou le plan et vous voulez d'abord voir 
 
 **Bon à savoir**
 
-- L'interrupteur **Type d’espace** dans [Réglages](https://fdittgen-png.github.io/deskilo/#/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls les propriétaires le voient.
+- L'interrupteur **Type d’espace** dans [Réglages](https://fdittgen-png.github.io/deskilo/#/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls le propriétaire et les copropriétaires le voient.
 - Déclarer un espace réel demande **Déclarer cet espace réel ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
 - Ne déclarez l'espace réel que lorsque les factures qui quittent l'espace sont vraiment dues.
 - **Décider comme deuxième personne (côté test)** : sur un côté test qui n'a jamais été réel, son propriétaire prend les décisions qui attendent une deuxième personne : une demande, une facture de fournisseur, un paiement, une créance, un avoir. La page nomme qui déciderait du côté réel, et l'historique indique que la décision a été prise seul du côté test. Un espace qui a été réel continue de demander à sa deuxième personne, même après son passage en test.
@@ -11446,11 +11508,12 @@ Vous voulez un coup d'œil sur ce que l'espace a facturé et encaissé, et un fi
 **Étapes**
 
 1. Ouvrez [Situation de l'espace](https://fdittgen-png.github.io/deskilo/#/money/status). Choisissez les mois dans **Du** et **Au**.
-2. Lisez **Facturé**, **Avoirs**, **Paiements lettrés**, **Paiements reçus**, **Dépenses remboursées**, **Dépenses réparties** et **Crédits accordés** ; **Net** fait la synthèse. Touchez l'imprimante pour **Imprimer la situation**.
+2. Lisez **Facturé**, **Avoirs déduits**, **Paiements lettrés**, **Paiements reçus**, **Dépenses remboursées**, **Dépenses réparties** et **Crédits accordés** ; **Net** fait la synthèse. Touchez l'imprimante pour **Imprimer la situation**.
 3. Pour le fichier annuel, choisissez **Archive de l'exercice (zip)** dans les exports de factures.
 
 **Bon à savoir**
 
+- **Facturé** est ce que dit aussi chaque autre page pour ces mois : les avoirs sont déjà déduits et figurent à côté.
 - **Net** n'est ni un bénéfice ni un solde bancaire. Les paiements lettrés et les paiements reçus se recoupent : ne les additionnez pas.
 - La situation apparaît lorsque la fonctionnalité **Situation de l'espace** est activée.
 - Un espace de test produit des fichiers marqués DEV : ce ne sont pas les vrais livres.
@@ -11633,7 +11696,7 @@ Vous décidez quels services un espace propose aux assistants.
 1. Ouvrez [Accès des assistants](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Activez **Proposer les services d'assistant**.
 3. Sous **Données sur lesquelles un assistant peut agir**, choisissez **Ses propres données** ou **Tout l'espace**.
-4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Demandes financières**, **Demandes d'adhésion**, **Validations**, **Cours, rendez-vous et clients**.
+4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Finances**, **Demandes d'adhésion**, **Validations**, **Mise en place de l'espace**, **Cours, rendez-vous et clients**.
 5. Touchez **Enregistrer**.
 
 **Bon à savoir**

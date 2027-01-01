@@ -3,7 +3,7 @@
   "compareDifferences": "Différences",
   "compareAll": "Tous les réglages",
   "compareSearch": "Chercher un réglage",
-  "compareCount": "{shown} sur {total} réglages",
+  "compareCount": "{shown} sur {total, plural, one{{total} réglage} other{{total} réglages}}",
   "compareNothing": "Aucun réglage ne diffère.",
   "compareCurrencies": "Devises différentes : non comparable",
   "compareYes": "Oui",

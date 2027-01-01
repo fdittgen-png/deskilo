@@ -28,8 +28,12 @@ import 'till_state.dart';
 export 'till_state.dart';
 
 class TillSession {
-  TillSession({required this.port, required this.workspaceId, String Function()? requestIds, this.callTimeout = NetTimeouts.request})
+  TillSession({required this.port, required this.workspaceId, String Function()? requestIds, this.callTimeout = NetTimeouts.request, this.passes = _noPasses})
     : _requestIds = requestIds ?? newRequestId;
+  static Set<String> _noPasses() => const {};
+
+  /// The items whose sale hands a pass to the customer.
+  final Set<String> Function() passes;
 
   final TillPort port;
   final String workspaceId;
@@ -239,6 +243,10 @@ class TillSession {
       _letGo();
       return;
     }
+    final handsOut = passes();
+    if (customer.value?.mayHoldPass == false && lines.any((l) => handsOut.contains(l.itemId))) {
+      return _set(_now.copyWith(problem: () => const TillPassHolderLeft()));
+    }
     // selling offline: the device prices the basket from what it holds, until the connection is back -- #4939 only a basket it
     // can carry as it is
     if (_offlineMode.status.value.active) {
@@ -275,7 +283,7 @@ class TillSession {
 
   /// #4939 -- why [lines] cannot be sold offline as they are, or null: one check for going offline, pricing and paying.
   TillNeedsConnection? _offlineBlock(List<TillLine> lines) {
-    final at = tillOfflineBlockedLine(lines);
+    final at = tillOfflineBlockedLine(lines, passes: passes());
     if (at != null) return TillNeedsConnection(lines[at].name);
     if (note.value.isNotEmpty || customer.value != null) return const TillNeedsConnection();
     return null;

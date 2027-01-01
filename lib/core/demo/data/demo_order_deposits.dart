@@ -190,7 +190,7 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
                 earlier: a.input.paidOn.isBefore(period.from),
               ),
     ]..sort((a, b) => switch (a.day.compareTo(b.day)) {
-      0 => a.orderReference.compareTo(b.orderReference),
+      0 => compareDocumentNumbers(a.orderReference, b.orderReference),
       final days => days,
     });
   }
@@ -244,7 +244,7 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
   }) {
     final book = _commands.deposits;
     final rev = _inForce(o);
-    final language = book.languageOf(workspaceId);
+    final language = book.languageOf(workspaceId, o.subjectId);
     final label = depositLineLabel(
       orderDepositSubject(o.reference ?? '', percent: percent, language: language),
       language: language,

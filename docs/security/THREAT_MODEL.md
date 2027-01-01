@@ -67,7 +67,7 @@ cannot write the ledger, the invoices or the reservations directly.
 | T16 | A stale session after removal | membership status checked server-side on every call | Dart tests |
 | T17 | SSRF through an endpoint an administrator configures | https-only, private ranges refused | **open** (#3090) |
 | T18 | Badge PIN brute force, badge enumeration on the kiosk | per-badge lockout | **margins too thin** (#3091) |
-| T19 | CI supply chain: an unpinned action or CLI in a job holding secrets | pinning, checksums, secret scanning | **open** (#3094) |
+| T19 | Supply chain: an unpinned action or CLI in a job holding secrets; a library with a known weakness in what ships | pinning, checksums, secret scanning; a lock file for the app, the server functions and the firmware, and a daily question about their packages from pub.dev and npm ([`SECURITY.md`](../../SECURITY.md)) | `workflow_hygiene_test`, `workflow_credentials_test`; `parts_list_test`, `function_imports_test` (#5874). Not asked: the firmware's parts and Flutter itself, which the public database cannot tell |
 
 ## Residual risk, stated plainly
 
@@ -77,7 +77,7 @@ mitigations is never executed by a test**. That single fact is the
 project's largest security risk, and it is #1226.
 
 T4 was a live finding (#1228); the 2026-10-30 audit found no function that
-answers for a foreign workspace. The open items are on the edges: T17–T19.
+answers for a foreign workspace. The open items are on the edges: T17 and T18.
 
 T14 is the one with no technical answer. An administrator of a workspace
 can legitimately do almost everything in it; what limits them is the

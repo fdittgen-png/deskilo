@@ -76,7 +76,7 @@
   "tillLotFirstToExpire": "Die zuerst ablaufende (vom Bestand gewählt)",
   "tillLotExpires": "Verwendbar bis {date}",
   "tillLotExpired": "Abgelaufen ({date}): wird nicht verkauft",
-  "tillLotOnHand": "{quantity} {unit} vorrätig",
+  "tillLotOnHand": "{quantity} vorrätig",
   "tillLotNone": "{item} hat keine Charge zur Auswahl: Es wird so verkauft.",
   "tillReturnOffline": "Pfand wird nicht zurückgenommen, solange die Kasse offline ist.",
   "tillReturnNoDeposit": "Der letzte Artikel hat kein Pfand zum Zurücknehmen.",

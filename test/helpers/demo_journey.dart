@@ -23,9 +23,25 @@ import 'package:deskilo/core/demo/demo_entry.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
+import 'package:flutter/foundation.dart' show ValueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 import 'device_answers.dart';
+
+/// Waits until the Demo shows the page it opened with: nothing stands over it any more, and the page has had a second to read
+/// what it says. The Demo keeps timers and streams alive, so it never settles.
+Future<void> demoOpened(WidgetTester tester) async {
+  final splash = find.byKey(const ValueKey('boot-splash'));
+  var left = 80;
+  do {
+    await tester.pump(const Duration(milliseconds: 100));
+  } while (splash.evaluate().isNotEmpty && left-- > 0);
+  expect(splash, findsNothing);
+  for (var i = 0; i < 12; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
 
 /// One demonstration session, and the container the app runs in.
 class DemoJourney {

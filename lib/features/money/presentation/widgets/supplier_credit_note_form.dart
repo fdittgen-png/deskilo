@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The form that records a supplier's credit note: the supplier, the bill it corrects, the number and date of the paper, and
-// what is taken back of each line.
+// what is taken back of each line, goods or part of their price.
 import 'dart:async';
 import 'dart:convert';
 
@@ -264,7 +264,7 @@ class _CreditNoteFormState extends ConsumerState<_CreditNoteForm> {
 
   /// Builds [builder] with whether the person may apply the note as entered, again after every key.
   Widget _asEntered(CreditNoteStart start, Widget Function(BuildContext context, {required bool mayApply}) builder) => ListenableBuilder(
-    listenable: Listenable.merge([for (final l in _lines) l.text]),
+    listenable: Listenable.merge([for (final l in _lines) l.changes]),
     builder: (context, _) =>
         builder(context, mayApply: start.bill.creditNoteRule?.mayApply(_cents(start, appFormatOf(context))) ?? false),
   );

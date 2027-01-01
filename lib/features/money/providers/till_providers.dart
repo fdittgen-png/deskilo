@@ -91,7 +91,11 @@ final counterReceiptProvider = FutureProvider.autoDispose.family<CounterReceiptD
 /// #4366 -- one till session per business, kept for as long as the app runs: a sale whose answer was lost is still
 /// there to be confirmed when the till is opened again, and a sale being made is not lost with the screen.
 final tillSessionProvider = Provider.family<TillSession, String>((ref, workspaceId) {
-  final session = TillSession(port: ref.read(tillPortProvider), workspaceId: workspaceId);
+  final session = TillSession(
+    port: ref.read(tillPortProvider),
+    workspaceId: workspaceId,
+    passes: () => {for (final k in ref.read(tillPassKeysProvider(workspaceId))) k.id},
+  );
   ref.onDispose(session.dispose);
   return session;
 });

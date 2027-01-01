@@ -385,7 +385,7 @@
   "@reportFieldMeaningStatusTo": {
     "description": "#966 report guide: meaning of status_to"
   },
-  "reportFieldMeaningStatusInvoiced": "Was der Raum in Rechnung stellte",
+  "reportFieldMeaningStatusInvoiced": "Was der Raum in Rechnung stellte, Gutschriften abgezogen",
   "@reportFieldMeaningStatusInvoiced": {
     "description": "#966 report guide: meaning of status_invoiced"
   },

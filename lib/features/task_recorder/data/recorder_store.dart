@@ -37,9 +37,9 @@
 // (`allowBackup="false"`); on iOS the application-support directory is
 // part of the device backup, which holds only this minimized content.
 //
-// Storage choice (#1865 "keep/adapt/replace"): the plan named Hive, but
-// Hive is declared and never initialised in lib/, and a box of values
-// gives no truncated-tail semantics. A line log on the existing
+// Storage choice (#1865 "keep/adapt/replace"): the plan named Hive, which
+// the app does not have, and a box of values gives no truncated-tail
+// semantics. A line log on the existing
 // path_provider directory (FileCacheStore's) or, on the web,
 // shared_preferences does, with no new dependency.
 

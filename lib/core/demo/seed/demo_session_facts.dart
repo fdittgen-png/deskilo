@@ -8,7 +8,9 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:meta/meta.dart' show visibleForTesting;
 
+import '../../time/calendar_days.dart';
 import '../demo_clock.dart' show demoDateOf;
+import 'demo_practice_sessions_seed.dart' show DemoAppointmentBooked;
 import 'demo_session_seed.dart'
     show demoSessionPractitioners, demoSessionProducts, demoSessionRooms, demoSessionRosters, demoSessionTimetable;
 import 'demo_studio_course.dart' show demoStudioCourseDates, demoStudioCourseEntryId;
@@ -87,6 +89,7 @@ const demoReferenceTomSupplier = Supplier(
 );
 
 /// #5348 -- the customer Studio Brighton's appointments are booked for: its regular, Ellie Hughes.
+@visibleForTesting
 const demoBrightonCustomerId = 'brighton-customer-hughes';
 
 /// #5348 -- Studio Brighton's appointments of next Wednesday, one after the other, as (request id, service,
@@ -97,6 +100,24 @@ const demoBrightonAppointmentsBooked = [
   ('brighton-dalia-lesson-late', 'demo-studio-private-lesson', 'demo-studio-dalia', 11),
   ('brighton-emil-massage', 'demo-studio-deep-tissue', 'demo-studio-emil', 12),
 ];
+
+/// The same with their day, seen at [now], all for Ellie Hughes: the desk is refused handing Emil's massage to Dalia (she
+/// does not give it), and hands her his lesson at 10:00, between her two.
+List<DemoAppointmentBooked> demoBrightonStartsWith(DateTime now) {
+  final today = demoDateOf(now);
+  final day = addCalendarDays(today, 1 + (DateTime.wednesday - today.weekday - 1) % DateTime.daysPerWeek);
+  return [
+    for (final (id, serviceId, practitionerId, hour) in demoBrightonAppointmentsBooked)
+      (
+        id: id,
+        serviceId: serviceId,
+        practitionerId: practitionerId,
+        day: day,
+        minute: hour * 60,
+        memberId: demoBrightonCustomerId,
+      ),
+  ];
+}
 
 /// The Demo roster's class started this long ago; its first person arrived this much before it.
 const demoRosterUnderWay = Duration(minutes: 30);

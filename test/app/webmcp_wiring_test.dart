@@ -24,6 +24,8 @@ import 'package:deskilo/core/webmcp/webmcp_tools.g.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
+import 'package:deskilo/features/money/domain/credit_note_goods.dart';
+import 'package:deskilo/features/money/domain/goods_with_customer.dart';
 import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
 import 'package:deskilo/features/money/domain/invoice_queries.dart';
@@ -110,15 +112,10 @@ class _Feedback implements PlaceFeedbackRepository {
 }
 
 class _Invoices implements InvoiceCommands {
-  final voided = <String>[];
-
   final issued = <InvoiceIssueCommand>[];
 
   /// What the server answers instead of issuing, while set.
   PostgrestException? answer;
-
-  @override
-  Future<void> voidInvoice(String invoiceId) async => voided.add(invoiceId);
 
   @override
   Future<String> issueInvoiceWithReceipt(InvoiceIssueCommand command) async {
@@ -132,6 +129,31 @@ class _Invoices implements InvoiceCommands {
 }
 
 class _Unused implements InvoiceQueries, InvoiceActionCommands {
+  /// The voids asked for: the invoice and the request.
+  final voided = <(String, String)>[];
+
+  @override
+  Future<void> voidInvoice(
+    String invoiceId, {
+    required String requestId,
+    String reason = '',
+    GoodsAnswers? goods,
+    CreditGoodsAnswers? creditGoods,
+  }) async => voided.add((invoiceId, requestId));
+
+  /// The payouts asked for: the credit note, the request and the note.
+  final refunds = <(String, String, String)>[];
+
+  @override
+  Future<void> settleCreditInvoice(
+    String invoiceId, {
+    required String requestId,
+    String note = '',
+    int? amountCents,
+    DateTime? day,
+    RefundWay? way,
+  }) async => refunds.add((invoiceId, requestId, note));
+
   @override
   Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
@@ -312,6 +334,7 @@ void main() {
   late _Feedback feedback;
   late FakeEventRepository events;
   late _Invoices invoiceCommands;
+  late _Unused invoiceActions;
   var permissions = <WorkspacePermission>{};
   SettingsSet? settings;
 
@@ -356,7 +379,7 @@ void main() {
         eventRepositoryProvider.overrideWithValue(events),
         invoiceCommandsProvider.overrideWithValue(invoiceCommands),
         invoiceQueriesProvider.overrideWithValue(_Unused()),
-        invoiceActionCommandsProvider.overrideWithValue(_Unused()),
+        invoiceActionCommandsProvider.overrideWithValue(invoiceActions),
         workspaceMembersProvider.overrideWith((ref) async => const [_me]),
         levelsProvider.overrideWith(
           (ref) async => const [
@@ -381,6 +404,7 @@ void main() {
     feedback = _Feedback();
     events = FakeEventRepository()..events.add(_pending);
     invoiceCommands = _Invoices();
+    invoiceActions = _Unused();
     context = _Context();
     deviceSwitch = _Switch(on: true);
     reservations = FakeReservationRepository()
@@ -813,7 +837,7 @@ void main() {
     expect((refused['error']! as Map)['code'], 'forbidden');
     expect(refused['status'], 'denied');
     expect(c.read(webMcpConfirmationsProvider), isNull);
-    expect(invoiceCommands.voided, isEmpty);
+    expect(invoiceActions.voided, isEmpty);
   });
 
   test('a confirmed void runs the invoice screen call once', () async {
@@ -827,7 +851,7 @@ void main() {
       (await call('deskilo_request_invoice_void', input))['status'],
       'requires_confirmation',
     );
-    expect(invoiceCommands.voided, isEmpty);
+    expect(invoiceActions.voided, isEmpty);
     final request = c.read(webMcpConfirmationsProvider)!;
     c
         .read(webMcpConfirmationsProvider.notifier)
@@ -835,11 +859,30 @@ void main() {
     final done = await call('deskilo_request_invoice_void', input);
     expect(done['ok'], isTrue, reason: '$done');
     await call('deskilo_request_invoice_void', input);
-    expect(invoiceCommands.voided, ['i2']);
+    expect(invoiceActions.voided, [('i2', 'req-void-2')]);
     expect(
       _keys(done['output']).difference(_outputs()['request_invoice_void']!),
       isEmpty,
     );
+  });
+
+  test('a confirmed refund is asked for once, under the request_id', () async {
+    final c = await armed();
+    final input = {
+      'request_id': '6f1c6c1e-3b8a-4c55-9d4e-2f8b2a7c9e21',
+      'workspace_id': 'ws-1',
+      'invoice_id': 'i2',
+      'note': 'by transfer',
+    };
+    expect((await call('deskilo_request_refund', input))['status'], 'requires_confirmation');
+    expect(invoiceActions.refunds, isEmpty);
+    c
+        .read(webMcpConfirmationsProvider.notifier)
+        .decide(c.read(webMcpConfirmationsProvider)!.key, accept: true);
+    final done = await call('deskilo_request_refund', input);
+    expect(done['ok'], isTrue, reason: '$done');
+    await call('deskilo_request_refund', input);
+    expect(invoiceActions.refunds, [('i2', input['request_id'], 'by transfer')]);
   });
 
   test('a booking moves to a day and period, only when it is own', () async {

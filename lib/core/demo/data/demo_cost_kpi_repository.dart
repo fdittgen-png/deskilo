@@ -84,12 +84,7 @@ class DemoCostKpiRepository implements CostKpiRepository {
     required this.features,
     required this.now,
     this.timezoneOf,
-    this.ready,
   });
-
-  /// What the space's stock still writes into its money and its till; the
-  /// figures wait for it.
-  final Future<void>? ready;
 
   final DemoCostSources sources;
 
@@ -127,7 +122,6 @@ class DemoCostKpiRepository implements CostKpiRepository {
     required String fromMonth,
     required String toMonth,
   }) async {
-    await ready;
     final currency = currencyOf(workspaceId).trim().toUpperCase();
     if (currency.isEmpty) {
       throw const KpiUnavailable('the workspace has no currency');
@@ -270,16 +264,12 @@ class DemoCostKpiRepository implements CostKpiRepository {
   ) {
     var net = 0;
     var mixed = false;
-    for (final i in sources.invoices()) {
-      final period = i.period;
-      if (i.workspaceId != workspaceId ||
-          i.isVoided ||
-          i.kind == InvoiceKind.settlement ||
-          period == null ||
-          period.compareTo(fromMonth) < 0 ||
-          period.compareTo(toMonth) > 0) {
-        continue;
-      }
+    final counted = invoicedIn(
+      sources.invoices().where((i) => i.workspaceId == workspaceId),
+      from: fromMonth,
+      to: toMonth,
+    );
+    for (final (invoice: i, month: _) in counted) {
       net += i.netCents;
       if (i.currency.isNotEmpty && i.currency.toUpperCase() != currency) {
         mixed = true;

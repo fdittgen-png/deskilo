@@ -730,7 +730,7 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 **Profesionales**: véase [Profesionales](help:user.sessions.practitioners).
 
-**Series de numeración**: cómo numera cada diario sus documentos (prefijo, fecha, dígitos, reinicio del contador), cuando la función **Series de numeración** está activa y tiene **Gestionar tarifas y reglas de facturación**. La tarjeta abre [Series de numeración](app:/settings/number-sequences).
+**Series de numeración**: cómo numera cada diario sus documentos (prefijo, fecha, dígitos, reinicio del contador), cuando la función **Series de numeración** está activa y tiene **Gestionar tarifas y reglas de facturación**. La tarjeta abre [Series de numeración](app:/settings/number-sequences). Cuando una serie ha usado casi todos sus dígitos, su tarjeta dice a partir de qué número tienen uno más.
 
 **Políticas de conservación** y **Almacenes de datos**, cuando la empresa lleva sus registros de privacidad (consulte [Registros de privacidad](help:user.workspace.settings.privacy-records)).
 
@@ -893,6 +893,7 @@ Una semana no es como las demás: falta un docente, una sala está ocupada, se a
 
 - Quien reservó la fecha que usted mueve se cambia con la clase y recibe un aviso, salvo que los **Avisos de sesión** estén desactivados. En **Revisar** puede elegir otra cosa: **Mantener la clase como estaba**, **Moverla con las personas inscritas** o **Cancelarla para las personas inscritas**, que devuelve lo que pagó su plaza. Un cambio para cada semana deja como están las fechas ya reservadas.
 - **Publicar** aplica todos los cambios o ninguno: si uno ya no encaja, el borrador se conserva y lo nombra. Después, una lista nombra las clases reservadas que se mantuvieron, se movieron o se cancelaron, y cada fecha que no se cambió porque su sala está ocupada.
+- Una clase que ha empezado se queda como está, con sus personas y lo que pagó sus plazas, y ninguna clase se pone a una hora que ya ha pasado: **Revisar** la nombra, con su día y su hora, antes de que usted publique.
 - **Copiar la semana pasada** añade cada clase de la semana anterior que el horario no repite por sí mismo. Una clase ya copiada no se copia de nuevo.
 - **Por proyecto** da a cada proyecto una fila con su trabajo fechado; un toque abre el proyecto. Se ofrece a quien emite facturas desde Ventas.
 
@@ -2045,6 +2046,7 @@ Usted quiere una tableta junto a la puerta donde la gente registre su llegada co
 - En modo quiosco la tableta solo muestra el plano. Para salir hay que reiniciar la tableta. Para que la cuenta vuelva a ser un miembro normal, use **Dispositivo quiosco** en **Ajustes** del dispositivo o **Revertir quiosco a miembro** en **Miembros y planes**.
 - La hoja que se abre nombra la regla que sigue. En un día de cierre, el quiosco dice de entrada **El espacio está cerrado hoy**.
 - La credencial es la confirmación: identifica al miembro, ejecuta la acción y la pantalla se despeja para la siguiente persona. Un asiento ocupado por otra persona muestra quién lo ocupa y le remite a la app.
+- Nadie encuentra lo que eligió la persona anterior. Tras un minuto sin tocarla, la hoja abierta pregunta **¿Sigue ahí?** y se cierra 15 segundos después (ambos tiempos se ajustan en el paso [Quiosco y tarjetas](app:/setup/step/kiosk) de la configuración); **Necesito más tiempo** la mantiene abierta más rato. La reserva empieza a la hora que es, por mucho que la hoja lleve abierta, y tras una credencial no reconocida todo lo elegido sigue ahí.
 - Donde la empresa decide sobre los espacios enteros, una planta reservada en la tableta espera esa decisión, como en la app. La tableta muestra entonces **Reservado. La empresa aún debe decidirlo.**
 - Las credenciales tienen sus propias funciones, **Credenciales RFID / NFC** y las credenciales QR, ambas bajo **Modo quiosco**.
 - Aquí no se puede mostrar una tableta de pared: el quiosco solo se inicia en un dispositivo marcado como tal.
@@ -2301,6 +2303,8 @@ Usted quiere usar una configuración preparada sin perder lo que tiene. Una vist
 
 - Lo que usted creó con el mismo nombre queda como está, y la vista previa lo nombra.
 - Cuando cambió el nombre o quitó algo que trajo una versión anterior, la vista previa lo nombra en «Renombrado o quitado aquí». Marque esa parte y llega de nuevo, junto a lo que ya tiene.
+- Una función que usted usa no se desactiva nunca. Lo que la configuración tiene activado se activa.
+- Encima del botón, la app dice lo que no llega: los precios en otra moneda y los tipos de IVA de otro país. Las cosas en sí llegan; elija después su tipo de IVA.
 - Lo que llega sin precio queda desactivado hasta que usted fije uno. Después, **No aplicado** nombra lo que no llegó, y **Aún por hacer aquí** lo que queda por hacer.
 - Cuando hay una versión más nueva, la tarjeta lo dice y nombra la versión que usted usa. **Ver las novedades** abre la misma vista previa: nada se actualiza solo. Un lugar que tiene otro nombre en la versión nueva llega junto al antiguo.
 

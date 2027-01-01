@@ -33,7 +33,7 @@ Vous voulez un endroit pour essayer des choses sans toucher aux vraies réservat
 
 - Le côté test s'appelle **Test — pour essayer**. Le côté réel s'appelle **Réel — les factures sont dues**.
 - Tout document imprimé du côté test porte un filigrane, pour qu'on ne le prenne pas pour un vrai.
-- **Créer son jumeau** n'apparaît que lorsque la fonctionnalité **Paires d'environnements** est activée, et seulement pour le propriétaire. Le déploiement entre les côtés revient aux titulaires des droits de déploiement.
+- **Créer son jumeau** n'apparaît que lorsque la fonctionnalité **Paires d'environnements** est activée, et seulement pour le propriétaire ou un copropriétaire. Le déploiement entre les côtés revient aux titulaires des droits de déploiement.
 - Les membres, les réservations, les factures et les paiements ne sont jamais copiés d'un côté à l'autre.
 
 **Voir aussi:** [Entrer d'un côté](help:user.advanced.enter-environment) · [Un espace de test](help:user.advanced.test-space)
@@ -74,7 +74,7 @@ Vous allez changer des prix, des règles ou le plan et vous voulez d'abord voir 
 
 **Bon à savoir**
 
-- L'interrupteur **Type d’espace** dans [Réglages](app:/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls les propriétaires le voient.
+- L'interrupteur **Type d’espace** dans [Réglages](app:/settings) (sous **Gouvernance**) indique de quel type est un espace. Seuls le propriétaire et les copropriétaires le voient.
 - Déclarer un espace réel demande **Déclarer cet espace réel ?** — la bannière disparaît et les documents perdent leur filigrane. Les factures déjà émises gardent le filigrane qu'elles avaient.
 - Ne déclarez l'espace réel que lorsque les factures qui quittent l'espace sont vraiment dues.
 - **Décider comme deuxième personne (côté test)** : sur un côté test qui n'a jamais été réel, son propriétaire prend les décisions qui attendent une deuxième personne : une demande, une facture de fournisseur, un paiement, une créance, un avoir. La page nomme qui déciderait du côté réel, et l'historique indique que la décision a été prise seul du côté test. Un espace qui a été réel continue de demander à sa deuxième personne, même après son passage en test.
@@ -141,11 +141,12 @@ Vous voulez un coup d'œil sur ce que l'espace a facturé et encaissé, et un fi
 **Étapes**
 
 1. Ouvrez [Situation de l'espace](app:/money/status). Choisissez les mois dans **Du** et **Au**.
-2. Lisez **Facturé**, **Avoirs**, **Paiements lettrés**, **Paiements reçus**, **Dépenses remboursées**, **Dépenses réparties** et **Crédits accordés** ; **Net** fait la synthèse. Touchez l'imprimante pour **Imprimer la situation**.
+2. Lisez **Facturé**, **Avoirs déduits**, **Paiements lettrés**, **Paiements reçus**, **Dépenses remboursées**, **Dépenses réparties** et **Crédits accordés** ; **Net** fait la synthèse. Touchez l'imprimante pour **Imprimer la situation**.
 3. Pour le fichier annuel, choisissez **Archive de l'exercice (zip)** dans les exports de factures.
 
 **Bon à savoir**
 
+- **Facturé** est ce que dit aussi chaque autre page pour ces mois : les avoirs sont déjà déduits et figurent à côté.
 - **Net** n'est ni un bénéfice ni un solde bancaire. Les paiements lettrés et les paiements reçus se recoupent : ne les additionnez pas.
 - La situation apparaît lorsque la fonctionnalité **Situation de l'espace** est activée.
 - Un espace de test produit des fichiers marqués DEV : ce ne sont pas les vrais livres.
@@ -328,7 +329,7 @@ Vous décidez quels services un espace propose aux assistants.
 1. Ouvrez [Accès des assistants](app:/settings/assistants).
 2. Activez **Proposer les services d'assistant**.
 3. Sous **Données sur lesquelles un assistant peut agir**, choisissez **Ses propres données** ou **Tout l'espace**.
-4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Demandes financières**, **Demandes d'adhésion**, **Validations**, **Cours, rendez-vous et clients**.
+4. Cochez les opérations, par groupes : **Réservations et compte personnels**, **Finances**, **Demandes d'adhésion**, **Validations**, **Mise en place de l'espace**, **Cours, rendez-vous et clients**.
 5. Touchez **Enregistrer**.
 
 **Bon à savoir**

@@ -227,7 +227,7 @@ void main() {
     // the page uses the window, not a column in its middle
     expect(tester.getSize(header).width, greaterThan(1400));
     expect(find.text('Coaching'), findsOneWidget);
-    expect(find.text('12.5 h'), findsOneWidget);
+    expect(find.text('12.5 hours'), findsOneWidget);
     expect(find.text('Nordlicht GmbH'), findsOneWidget);
     expect(find.text(_en.engagementDirect), findsNWidgets(3));
     expect(
@@ -249,8 +249,8 @@ void main() {
       locale: const Locale('fr'),
       numbers: 'fr_FR',
     );
-    expect(find.text('12,5 h'), findsOneWidget);
-    expect(find.text('12.5 h'), findsNothing);
+    expect(find.text('12,5 heures'), findsOneWidget);
+    expect(find.textContaining('12.5'), findsNothing);
   });
 
   testWidgets('a chip keeps the engagements of one state, and typing reads '
@@ -290,7 +290,7 @@ void main() {
     expect(find.byType(RecordsHeader<ServiceFulfilment>), findsNothing);
     final card = _key('engagement-row-fulfilment-1');
     expect(tester.widget(card), isA<ListTile>());
-    expect(find.text('12.5 h · Coaching'), findsOneWidget);
+    expect(find.text('12.5 hours · Coaching'), findsOneWidget);
     expect(
       find.text('Atelier Lumi · ${_en.engagementDirect}'),
       findsNWidgets(2),
@@ -349,7 +349,7 @@ void main() {
     await _settle(tester);
     final header = find.byType(RecordsHeader<ServiceFulfilment>);
     expect(header, findsOneWidget);
-    expect(find.text('2 day · Workshop on site'), findsOneWidget);
+    expect(find.text('2 days · Workshop on site'), findsOneWidget);
     expect(tester.widget(_key('engagement-state')), isA<StatusChip>());
     expect(
       _rect(tester, 'engagement-title').left,
@@ -398,13 +398,13 @@ void main() {
     tester.view.physicalSize = const Size(390, 844);
     await _settle(tester);
     // #4638 -- as a page, its line also names the bar
-    expect(find.text('2 day · Workshop on site'), findsNWidgets(2));
+    expect(find.text('2 days · Workshop on site'), findsNWidgets(2));
     expect(_key('engagement-step-done'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     tester.view.physicalSize = const Size(1440, 900);
     await _settle(tester);
-    expect(find.text('2 day · Workshop on site'), findsOneWidget);
+    expect(find.text('2 days · Workshop on site'), findsOneWidget);
     expect(_key('engagement-close'), findsOneWidget);
     expect(find.byType(RecordsHeader<ServiceFulfilment>), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -455,12 +455,12 @@ void main() {
     expect(at('records-filter'), greaterThan(at('engagement-new')));
     expect(at('records-chip-ordered'), greaterThan(at('records-filter')));
     expect(
-      at('records-chip-cancelled'),
+      at('records-chip-started'),
       greaterThan(at('records-chip-ordered')),
     );
     expect(
       at('records-sort-what'),
-      greaterThan(at('records-chip-cancelled')),
+      greaterThan(at('records-chip-started')),
       reason: '$order',
     );
   });

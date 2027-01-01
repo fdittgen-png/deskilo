@@ -19,7 +19,7 @@ const Map<String, int> _ceilings = {
 
 /// Every written file of the app, by its path with forward slashes.
 final Map<String, String> _sources = {
-  for (final f in handWrittenDartFiles('lib')) f.path.replaceAll(r'\', '/'): f.readAsStringSync(),
+  for (final f in appAndPackageFiles()) f.path.replaceAll(r'\', '/'): f.readAsStringSync(),
 };
 
 final _readsMeKit = RegExp("(?:import|export) '[^']*me_kit/");

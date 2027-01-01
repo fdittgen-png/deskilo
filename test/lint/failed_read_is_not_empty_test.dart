@@ -12,6 +12,7 @@
 // `// empty-ok: <reason>` comment on the line).
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../tool/lib_roots.dart';
 import 'lint_sources.dart' show catchErrorHandlers;
 import 'literal_ratchet.dart';
 
@@ -64,6 +65,7 @@ int _emptyCatchErrors(String content) => [
 /// The ceiling per area, as measured on 11 Nov 2026 (it only falls).
 /// #4017 — every area has one, measured on 15 Nov 2026 with `?? 0` counted.
 const _ceilings = <String, int>{
+  'packages': 0, // #5858: all of them together
   'lib/app': 5,
   'lib/core': 3,
   'lib/features/auth': 2,
@@ -98,7 +100,7 @@ const _ceilings = <String, int>{
 };
 
 int _count(String area) {
-  final files = filesUnder([area]).where(
+  final files = filesUnder(area == 'packages' ? packageLibRoots() : [area]).where(
     (f) => !f.path.endsWith('.g.dart') && !f.path.endsWith('.freezed.dart'),
   );
   var n = 0;
@@ -117,6 +119,7 @@ int _count(String area) {
 void main() {
   test('every area of lib/ has a ceiling (#4017)', () {
     final areas = {
+      'packages',
       'lib/app',
       'lib/core',
       for (final f in filesUnder(['lib/features']))

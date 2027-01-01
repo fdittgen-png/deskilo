@@ -16,7 +16,7 @@ final _strangeIcon = RegExp(
 void main() {
   test('no page draws a business with a circle or with the shop symbol', () {
     final offenders = [
-      for (final f in handWrittenDartFilesIn(['lib']))
+      for (final f in appAndPackageFiles())
         if (_strangeIcon.hasMatch(f.readAsStringSync())) f.path,
     ];
     expect(offenders, isEmpty, reason: 'show a BusinessFace or a WorkspaceAvatar:\n${offenders.join('\n')}');

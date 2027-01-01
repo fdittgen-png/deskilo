@@ -12,7 +12,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
-import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
@@ -26,6 +25,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_expiry.dart';
 import '../providers/stock_providers.dart';
+import 'stock_place_text.dart';
 import 'stock_read_failed.dart';
 
 class StockExpiryScreen extends ConsumerStatefulWidget {
@@ -195,12 +195,11 @@ class _Rows extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final fmt = appFormatOf(context);
     final error = TextStyle(color: Theme.of(context).colorScheme.error);
     String item(ExpiryRow r) => [r.itemName, if (r.variantLabel.isNotEmpty) r.variantLabel].join(' · ');
     String lot(ExpiryRow r) => [if (r.lotCode.isNotEmpty) r.lotCode, if (r.tag.isNotEmpty) r.tag].join(' · ');
     String place(ExpiryRow r) => [r.locationCode, if (r.locationName.isNotEmpty) r.locationName].join(' · ');
-    String quantity(ExpiryRow r) => '${fmt.shownQuantity(r.quantity)} ${r.unit}'.trim();
+    String quantity(ExpiryRow r) => stockQuantityShown(context, r.quantity, r.unit);
     Widget days(ExpiryRow r) => Text(_days(l10n, r), style: r.days < 0 ? error : null);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -208,7 +207,7 @@ class _Rows extends StatelessWidget {
         if (report.cut)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: Text(l10n.stockExpiryCut('${report.rows.length}'), key: const ValueKey('stock-expiry-cut')),
+            child: Text(l10n.stockExpiryCut(report.rows.length), key: const ValueKey('stock-expiry-cut')),
           ),
         Expanded(
           child: RecordsTable<(int, ExpiryRow)>(
@@ -222,14 +221,15 @@ class _Rows extends StatelessWidget {
               RecordColumn(
                 id: 'item',
                 label: l10n.acctMapKindItem,
+                rank: 0,
                 flex: 2,
                 cell: (context, e) => Text(item(e.$2), key: ValueKey('stock-expiry-row-${e.$1}')),
                 sortKey: (e) => item(e.$2),
               ),
-              RecordColumn(id: 'lot', label: l10n.stockColLot, flex: 2, cell: (context, e) => Text(lot(e.$2))),
-              RecordColumn(id: 'place', label: l10n.stockExpiryPlace, flex: 2, cell: (context, e) => Text(place(e.$2)), sortKey: (e) => place(e.$2), sortsAsWritten: true),
-              RecordColumn(id: 'quantity', label: l10n.standaloneInvoiceLineQuantity, numeric: true, cell: (context, e) => Text(quantity(e.$2))),
-              RecordColumn(id: 'expires', label: l10n.stockColExpires, cell: (context, e) => days(e.$2), sortKey: (e) => e.$2.days),
+              RecordColumn(id: 'lot', label: l10n.stockColLot, kind: RecordColumnKind.documentNumber, rank: 1, flex: 2, cell: (context, e) => Text(lot(e.$2))),
+              RecordColumn(id: 'place', label: l10n.stockExpiryPlace, rank: 2, flex: 2, cell: (context, e) => Text(place(e.$2)), sortKey: (e) => place(e.$2), sortsAsWritten: true),
+              RecordColumn(id: 'quantity', label: l10n.standaloneInvoiceLineQuantity, kind: RecordColumnKind.number, rank: 0, cell: (context, e) => Text(quantity(e.$2))),
+              RecordColumn(id: 'expires', label: l10n.stockColExpires, kind: RecordColumnKind.date, rank: 0, cell: (context, e) => days(e.$2), sortKey: (e) => e.$2.days),
             ],
             cardBuilder: (context, e) => ListTile(
               key: ValueKey('stock-expiry-row-${e.$1}'),

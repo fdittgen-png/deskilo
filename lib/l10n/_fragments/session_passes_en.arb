@@ -7,7 +7,7 @@
   "@featureSessionPassesDesc": {
     "description": "#3633 what the feature does"
   },
-  "refusalSessionNothingToTake": "Nothing this person holds pays for this session.",
+  "refusalSessionNothingToTake": "There is no valid pass or membership for this session.",
   "@refusalSessionNothingToTake": {
     "description": "#3633 the words of a session entitlement's refusal (1074)"
   },
@@ -196,6 +196,10 @@
   "refusalSessionSaleHolder": "A pass is sold to the person who will hold it: choose the customer first.",
   "@refusalSessionSaleHolder": {
     "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
+  },
+  "refusalSessionSaleHolderLeft": "A pass is not sold to somebody who left: they can book nothing with it. Take it off the sale, or choose another customer.",
+  "@refusalSessionSaleHolderLeft": {
+    "description": "#5649 a pass rung up at the till for a customer who left the business (DKO07 holder_left, 1586)"
   },
   "refusalSessionSaleWhole": "A pass is sold whole: one or more, never a part of one.",
   "@refusalSessionSaleWhole": {

@@ -47,6 +47,7 @@ ReservationRepository reservationRepository(Ref ref) =>
       // verified host's client; the other methods migrate with #2564.
       context: () => ref.read(workspaceContextProvider.future),
       clientFor: (id) => ref.read(workspaceClientProvider(id)),
+      waits: (id) => ref.read(waitsToBeLetInProvider(id)),
     );
 
 /// #2575 — which dates of a series would book, asked on the selected

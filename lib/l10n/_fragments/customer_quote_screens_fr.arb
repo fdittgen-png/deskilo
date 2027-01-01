@@ -20,6 +20,8 @@
   "quoteFieldNotes": "Notes pour le client",
   "quoteTotal": "Total",
   "quoteNewTitle": "Nouveau devis",
+  "quoteEditNoDraft": "Ce devis n'a pas de brouillon à modifier. Sa page montre ce qui peut être changé maintenant.",
+  "quoteOpenQuote": "Ouvrir le devis",
   "quoteEditTitle": "Modifier le devis",
   "quoteAmountsOnSend": "Les montants sont calculés à l'envoi du devis, d'après vos propres réglages fiscaux.",
   "quoteSaveDraft": "Enregistrer le brouillon",

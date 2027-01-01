@@ -1,8 +1,8 @@
 {
   "stockReversalSection": "Rückgaben und Korrekturen",
   "stockReversalFully": "Diese Bewegung ist vollständig rückgängig gemacht.",
-  "stockReversalRemaining": "Kann noch rückgängig gemacht werden: {quantity} {unit} · bereits rückgängig: {reversed}",
-  "stockReversalEntry": "{kind}: {quantity} {unit}",
+  "stockReversalRemaining": "Kann noch rückgängig gemacht werden: {quantity} · bereits rückgängig: {reversed}",
+  "stockReversalEntry": "{kind}: {quantity}",
   "stockReversalKindCustomer": "Vom Kunden zurückgegeben",
   "stockReversalKindSupplier": "An den Lieferanten zurückgegeben",
   "stockReversalKindCorrection": "Korrigiert",
@@ -13,11 +13,11 @@
   "stockReversalSupplierTitle": "Rückgabe an den Lieferanten",
   "stockReversalCorrectionTitle": "Eine Bewegung korrigieren",
   "stockReversalSubmit": "Erfassen",
-  "stockReversalSource": "{item}: {quantity} {unit}, {from} → {to}",
+  "stockReversalSource": "{item}: {quantity}, {from} → {to}",
   "stockReversalBackTo": "Die Ware kommt zurück nach",
   "stockReversalLeavesFrom": "Die Ware verlässt",
   "stockReversalNote": "Notiz (optional)",
-  "stockReversalMoreThanRemains": "Höchstens {quantity} {unit} können noch rückgängig gemacht werden.",
+  "stockReversalMoreThanRemains": "Höchstens {quantity} können noch rückgängig gemacht werden.",
   "stockReversalNoMoney": "Dadurch wird nichts bezahlt, erstattet oder gutgeschrieben. Geht es um Geld, korrigieren Sie es gesondert in der Rechnung oder der Lieferantenzahlung.",
   "stockReversalMoneyInvoice": "Diese Bewegung folgt einer Rechnung: Erstattung oder Gutschrift erfolgen in der Rechnung selbst.",
   "stockReversalMoneyUnavailable": "Ob es zu dieser Bewegung eine Gutschrift gibt, wird hier nicht gezeigt: das Geld wird gesondert korrigiert.",
@@ -49,7 +49,7 @@
   "stockReversalAgainClosed": "Zu diesem Auftrag wird nichts mehr geliefert: Sein Rest ist geschlossen, oder er wurde storniert. Wählen Sie „Die Sache ist abgeschlossen“.",
   "stockReversalAgainNoDelivery": "Diese Ware ging nicht mit einer Lieferung zu einem Auftrag hinaus und kann deshalb nicht noch einmal geliefert werden. Wählen Sie „Die Sache ist abgeschlossen“.",
   "stockReversalAgainNotCorrected": "Der Auftrag zu dieser Ware ist geschlossen oder storniert. Diese Rückgabe kann deshalb nicht mehr korrigiert werden.",
-  "stockReversalAgainAccepted": "Die Kundin oder der Kunde hat den Rest angenommen: Höchstens {quantity} {unit} werden noch einmal geliefert. Nehmen Sie mehr zurück, dann in einer eigenen Rücknahme mit „Die Sache ist abgeschlossen“.",
+  "stockReversalAgainAccepted": "Die Kundin oder der Kunde hat den Rest angenommen: Höchstens {quantity} werden noch einmal geliefert. Nehmen Sie mehr zurück, dann in einer eigenen Rücknahme mit „Die Sache ist abgeschlossen“.",
   "stockReversalAgainAllAccepted": "Die Kundin oder der Kunde hat diese Ware angenommen. Sie wird nicht noch einmal geliefert: Die Sache ist abgeschlossen. Schreiben Sie sie gut, wenn sie berechnet wurde.",
   "stockReversalAgainWholeAccepted": "Diese Position wird nur im Ganzen geliefert, und mindestens ein Teil davon wurde angenommen: Sie kann nicht noch einmal geliefert werden."
 }

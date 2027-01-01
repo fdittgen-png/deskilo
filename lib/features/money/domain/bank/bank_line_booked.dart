@@ -9,11 +9,13 @@ import 'package:meta/meta.dart';
 import 'bank_line_targets.dart';
 
 /// What an entry of a movement is: a cost of money out, an income of money in,
-/// or the fee the bank kept before it paid money in out.
+/// the fee the bank kept before it paid money in out, or the owner's own money
+/// ([own]), put in with money in and taken out with money out.
 enum BankEntryKind {
   cost,
   income,
-  fee;
+  fee,
+  own;
 
   /// The kind [wire] names; null for one this build does not know.
   static BankEntryKind? fromWire(String? wire) => values.asNameMap()[wire];
@@ -77,6 +79,28 @@ class BankLineEntry {
   final String by;
 }
 
+/// The account of the books own money of a movement goes to; [asked] is false
+/// where the business keeps no books here and none is needed.
+@immutable
+class BankOwnAccount {
+  const BankOwnAccount({required this.asked, this.code = '', this.name = ''});
+
+  /// The answer of `own_money_account_v1`.
+  factory BankOwnAccount.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'own money account');
+    return BankOwnAccount(asked: r.raw('asked') == true, code: r.stringOr('code'), name: r.stringOr('name'));
+  }
+
+  final bool asked;
+
+  /// Its number and name; empty while nobody chose one.
+  final String code;
+  final String name;
+
+  /// The books need an account for it and have none.
+  bool get isMissing => asked && code.isEmpty;
+}
+
 /// Why an open movement waits: the note, its day and who wrote it.
 @immutable
 class BankToClarify {
@@ -122,6 +146,10 @@ class BankLineBooked {
   int get feeCents =>
       entries.fold(0, (sum, e) => sum + (e.kind == BankEntryKind.fee ? e.amountCents : 0));
 
+  /// What of the movement is the owner's own money.
+  int get ownMoneyCents =>
+      entries.fold(0, (sum, e) => sum + (e.kind == BankEntryKind.own ? e.amountCents : 0));
+
   /// This with [entry] too.
   BankLineBooked plus(BankLineEntry entry) =>
       BankLineBooked(entries: [...entries, entry], toClarify: toClarify);
@@ -158,7 +186,7 @@ class BankLineBooked {
 /// Why an earlier movement is equal: the same account of the other side, or the same text.
 enum BankLastReason { iban, text }
 
-/// What an equal movement ended as last time: a cost, an income, or set aside.
+/// What an equal movement ended as last time: a cost, an income, own money, or set aside.
 @immutable
 class BankLastTime {
   const BankLastTime({
@@ -212,11 +240,11 @@ class BankLastTime {
   /// The category of the cost was retired since: it is named, and another one is chosen.
   bool get isRetired => kind == BankEntryKind.cost && categoryId == null;
 
-  /// Whether one press may do the same again: a cost whose category is still in use, an income, or a kind of set aside a
-  /// person still chooses and that says enough without a note.
+  /// Whether one press may do the same again: a cost whose category is still in use, an income, own money, or a kind of
+  /// set aside a person still chooses and that says enough without a note.
   bool get canRepeat => switch (kind) {
     BankEntryKind.cost => categoryId != null,
-    BankEntryKind.income => true,
+    BankEntryKind.income || BankEntryKind.own => true,
     BankEntryKind.fee => false,
     null => switch (setAside) {
       BankSetAsideKind.private || BankSetAsideKind.ownTransfer || BankSetAsideKind.tax => true,

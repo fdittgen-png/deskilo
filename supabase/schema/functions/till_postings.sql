@@ -66,8 +66,7 @@ begin
     )
     select 'till_day' as kind, d.doc, d.number, d.loose, d.day, public.till_book_day(p_workspace_id, d.day, d.final_at, p_tz) as book_day, d.currency, d.parts,
            row_number() over (partition by d.doc order by d.day, d.currency, d.loose) as part,
-           (select jsonb_build_object('first', (array_agg(x.number order by x.finalized_at, x.number collate "C"))[1],
-                                      'last', (array_agg(x.number order by x.finalized_at desc, x.number collate "C" desc))[1], 'count', count(*))
+           (select public.counter_receipt_range(array_agg(x.id))
               from sales x where x.doc = d.doc and x.day = d.day and x.currency = d.currency and x.loose = d.loose having count(*) > 0) as receipts
       from days d
     union all

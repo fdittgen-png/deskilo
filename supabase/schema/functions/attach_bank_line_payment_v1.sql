@@ -71,7 +71,7 @@ begin
               where m.from_credit_id = v_credit.id or m.reversal_ledger_id = v_credit.id) then
     raise exception 'this payment was moved to another customer' using errcode = 'DKB02';
   end if;
-  if exists (select 1 from public.bank_statement_lines o where o.payment_ledger_id = v_credit.id) then
+  if public.payment_in_payout(v_credit.id) or exists (select 1 from public.bank_statement_lines o where o.payment_ledger_id = v_credit.id) then
     raise exception 'this payment is already held by another movement' using errcode = 'DKB01';
   end if;
   -- Only the line's payment, who and when: the credit and its allocations stay as they are.

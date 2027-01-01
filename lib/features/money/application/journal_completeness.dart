@@ -15,8 +15,7 @@ GenericJournal refusedWhenEmpty(GenericJournal read, List<Invoice> invoices) {
     (i) =>
         !i.isVoided &&
         i.kind != InvoiceKind.settlement &&
-        !i.issuedAt.isBefore(read.year.from) &&
-        i.issuedAt.isBefore(last),
+        i.issuedWithin(read.year.from, last),
   );
   return missing.isEmpty ? read : JournalNothingPosted(missing.length);
 }

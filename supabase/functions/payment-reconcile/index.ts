@@ -25,12 +25,15 @@
 // too, and each refund and dispute is kept by its own number. And a payment
 // whose refund or dispute is still open is asked for again
 // (open_adjustments.ts); it counts as left, for nothing is settled or ended.
+//
+// A run begins with the businesses whose messages of a provider could not be
+// read (unread_messages.ts): the mark goes where the access is whole again.
 
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
 import { sameSecret } from "../_shared/same_secret.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import {
   type Decision,
   type OpenIntent,
@@ -38,6 +41,7 @@ import {
   type UnreadableReason,
 } from "./readers.ts";
 import { readOpenAdjustments } from "./open_adjustments.ts";
+import { clearReadableAgain } from "./unread_messages.ts";
 import { keepReport } from "../_shared/payment_adjustments.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 import { ok, refuse } from "../_shared/respond.ts";
@@ -314,6 +318,7 @@ export async function handle(
     return refuse("begin_failed", 500);
   }
   const runStarted = begun.data;
+  await clearReadableAgain(FN, service, deps.env, credentials);
   const runs: Row[] = [];
   while (deps.now() - started < RUN_BUDGET_MS) {
     const claimed = await service.rpc("payment_reconciliation_claim_v1", {

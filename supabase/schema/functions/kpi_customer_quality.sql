@@ -83,7 +83,7 @@ begin
      where i.workspace_id = p_workspace_id and i.voided_at is null
        and i.kind <> 'settlement' and i.total_cents > 0
        and ((mt.due_on between v_start and v_cut)
-            or (mt.due_on is null and i.period between p_from and p_to))
+            or (mt.due_on is null and i.id in (select n.id from public.invoiced_in(p_workspace_id, p_from, p_to) n)))
   ), classed as (
     select b.*,
            b.m_status = 'confirmed' and b.writeoff_at is not null as written_off,
@@ -112,9 +112,7 @@ begin
   -- Every invoice of the months, whatever it is for, in one currency.
   select coalesce(bool_or(upper(coalesce(i.currency, v_currency)) <> v_currency), false)
     into v_mixed
-    from public.invoices i
-   where i.workspace_id = p_workspace_id and i.voided_at is null
-     and i.kind <> 'settlement' and i.period between p_from and p_to;
+    from public.invoiced_in(p_workspace_id, p_from, p_to) i;
   v_mixed := v_mixed or exists (
     select 1 from jsonb_array_elements(v_due) e where e ->> 'currency' <> v_currency);
   -- ... and what is owed now, which the concentration reads (a
@@ -176,16 +174,14 @@ begin
       into v_dunning_out;
   end if;
 
-  -- Credit notes and written-off remainders, by the invoice's month, net.
+  -- Credit notes by the month they were issued, written-off remainders by the invoice's month, net.
   with docs as (
-    select i.period,
+    select i.month as period,
            i.total_cents::bigint as total,
            public.kpi_invoice_net(i.vat_totals) as net,
            m.status as m_status, m.writeoff_at, coalesce(m.paid_cents, 0)::bigint as paid
-      from public.invoices i
+      from public.invoiced_in(p_workspace_id, p_from, p_to) i
       left join public.invoice_matches m on m.invoice_id = i.id
-     where i.workspace_id = p_workspace_id and i.voided_at is null
-       and i.kind <> 'settlement' and i.period between p_from and p_to
   ), counted as (
     select d.*,
            d.total < 0 as is_note,
@@ -225,9 +221,7 @@ begin
   with net as (
     select public.member_record_kept(i.member_id) as member_id, sum(public.kpi_invoice_net(i.vat_totals)) as net,
            count(*) filter (where public.kpi_invoice_net(i.vat_totals) is null) as unknown
-      from public.invoices i
-     where i.workspace_id = p_workspace_id and i.voided_at is null
-       and i.kind <> 'settlement' and i.period between p_from and p_to
+      from public.invoiced_in(p_workspace_id, p_from, p_to) i
      group by 1
   ), owed as (
     select public.member_record_kept(i.member_id) as member_id, sum((s.state ->> 'collectible_cents')::bigint) as open

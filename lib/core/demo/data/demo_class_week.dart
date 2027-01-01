@@ -59,9 +59,15 @@ class DemoCountedPlan extends TimetableSessionPlan {
     required super.serviceName,
     required super.dateChanges,
     required super.bookedDates,
+    required super.standing,
     required this.placesTaken,
     required this.givenBy,
+    required this.appointments,
   });
+
+  /// The appointments people have, each as a session of one: the planner shows them beside the classes, in the time of
+  /// whoever gives them.
+  final Iterable<PlannedSession> Function() appointments;
 
   /// Who gave the session of an id; null for one that is still to come, which the timetable knows.
   final String? Function(String sessionId) givenBy;
@@ -83,6 +89,8 @@ class DemoCountedPlan extends TimetableSessionPlan {
         )
       else
         s,
+    for (final a in appointments())
+      if (!a.startsAt.isBefore(from) && a.startsAt.isBefore(to)) a,
   ];
 }
 
@@ -125,7 +133,7 @@ class DemoClassWeek {
     entries: demoSessionTimetable(_today, now: clock()),
     booked: demoSessionBooked(_today),
     dates: demoSessionDateChanges(_today),
-  );
+  )..now = clock;
 
   Future<String> _serviceName(String ws, String id) async =>
       (await money.commercialTerms.fetchServices(ws, includeInactive: true))
@@ -145,8 +153,18 @@ class DemoClassWeek {
     },
     dateChanges: _changesOf,
     bookedDates: (id) => {...?timetable.booked[id]},
+    standing: timetable.standingOf,
     placesTaken: (id) => book.sessionOf(id)?.taken,
     givenBy: _gaveIt,
+    appointments: () => [
+      for (final s in book.offered)
+        if (s.appointment && s.taken > 0)
+          PlannedSession(
+            id: s.id, serviceId: s.serviceId, serviceName: s.serviceName, practitionerId: s.practitionerId,
+            startsAt: s.startsAt, endsAt: s.endsAt, capacity: s.capacity, booked: s.taken,
+            roomId: demoSessionRooms[workspaceId]?.where((r) => r.name == s.roomName).firstOrNull?.id,
+          ),
+    ],
   );
 
   /// The same walk with the dates called off, for the bookings they had.
@@ -155,6 +173,7 @@ class DemoClassWeek {
     location: () => zone,
     serviceName: _serviceName,
     dateChanges: (id) => _changesOf(id, calledOff: false),
+    standing: timetable.standingOf,
   );
 
   /// The classes as they are given, read without their bookings: for whoever asks only what takes a room.
@@ -163,6 +182,7 @@ class DemoClassWeek {
     location: () => zone,
     serviceName: _serviceName,
     dateChanges: _changesOf,
+    standing: timetable.standingOf,
   );
 
   /// The entries of the timetable that go on, each with the name of its service.

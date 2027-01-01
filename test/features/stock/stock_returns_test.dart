@@ -123,7 +123,7 @@ void main() {
         final w = _World();
         await _open(tester, w, size);
         await tester.ensureVisible(find.byKey(const ValueKey('stock-reversals')));
-        expect(find.text(_en.stockReversalRemaining('54', 'piece', '0')), findsOneWidget);
+        expect(find.text(_en.stockReversalRemaining('54 pieces', '0')), findsOneWidget);
         expect(find.byKey(const ValueKey('stock-reversal-open')), findsOneWidget);
         expect(find.text(_en.stockReversalSupplierOpen), findsOneWidget);
       });
@@ -141,7 +141,7 @@ void main() {
         expect(w.ledger.balance('demo-item-mugs', 'demo-place-main').text, '32');
         expect(w.ledger.movements.first.reason, 'return_out');
         await tester.ensureVisible(find.byKey(const ValueKey('stock-reversals')));
-        expect(find.text(_en.stockReversalRemaining('50', 'piece', '4')), findsOneWidget);
+        expect(find.text(_en.stockReversalRemaining('50 pieces', '4')), findsOneWidget);
         expect(find.textContaining(_en.stockReversalKindSupplier), findsOneWidget);
       });
 
@@ -153,7 +153,7 @@ void main() {
         await tester.enterText(find.byKey(const ValueKey('stock-reversal-quantity')), '55');
         await tester.tap(find.byKey(const ValueKey('stock-reversal-submit')));
         await _settle(tester);
-        expect(find.text(_en.stockReversalMoreThanRemains('54', 'piece')), findsOneWidget);
+        expect(find.text(_en.stockReversalMoreThanRemains('54 pieces')), findsOneWidget);
         expect(w.ledger.balance('demo-item-mugs', 'demo-place-main').text, '36');
       });
 
@@ -191,13 +191,22 @@ void main() {
         expect(find.byKey(const ValueKey('stock-reversal-no-money')), findsOneWidget, reason: 'a customer return refunds nothing');
         await _choose(tester, 'stock-move-place', 'SHELF-A · Shelf A');
         await tester.enterText(find.byKey(const ValueKey('stock-reversal-quantity')), '1');
+        await tester.enterText(find.byKey(const ValueKey('stock-reversal-note')), 'handle is chipped');
         await tester.tap(find.byKey(const ValueKey('stock-reversal-submit')));
         await _settle(tester);
         expect(w.ledger.balance('demo-item-mugs', 'demo-place-shelf').text, '11');
         expect(w.ledger.movements.first.reason, 'return_in');
         await tester.ensureVisible(find.byKey(const ValueKey('stock-reversals')));
-        expect(find.text(_en.stockReversalRemaining('1', 'piece', '1')), findsOneWidget);
+        expect(find.text(_en.stockReversalRemaining('1 piece', '1')), findsOneWidget);
         expect(find.textContaining(_en.stockReversalKindCustomer), findsOneWidget);
+        expect(find.textContaining('handle is chipped'), findsOneWidget, reason: 'the sale says in which condition its goods came back');
+        await _open(tester, w, size, movement: w.ledger.movements.first.id);
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-movement-return-note')));
+        expect(
+          find.descendant(of: find.byKey(const ValueKey('stock-movement-return-note')), matching: find.text('handle is chipped')),
+          findsOneWidget,
+          reason: 'so does the movement by which they came',
+        );
       });
 
       testWidgets('goods of an order are taken back only once it is said whether they are sent again', (tester) async {
@@ -207,7 +216,7 @@ void main() {
         await _tapOpen(tester);
         expect(find.text(_en.stockReversalAgainQuestion), findsOneWidget);
         expect(
-          find.text('Mugs: 2 ${_en.standaloneUnitPiece}, MAIN-SHELF-A · Shelf A → ${_en.invoicingColCustomer}'),
+          find.text('Mugs: 2 pieces, MAIN-SHELF-A · Shelf A → ${_en.invoicingColCustomer}'),
           findsOneWidget,
           reason: 'what moved, how much of it, from where and where to, each in its place',
         );
@@ -236,7 +245,7 @@ void main() {
         w.reversals.goodsGoAgain(room: (_) => ExactQuantity.parse('1'));
         await _open(tester, w, size, movement: 'demo-stock-movement-9');
         await _tapOpen(tester);
-        final accepted = _en.stockReversalAgainAccepted('1', 'piece');
+        final accepted = _en.stockReversalAgainAccepted('1 piece');
         expect(find.text(accepted), findsOneWidget, reason: 'said before anything is typed');
         await _choose(tester, 'stock-move-place', 'SHELF-A · Shelf A');
         await tester.ensureVisible(find.byKey(const ValueKey('stock-reversal-again-yes')));
@@ -260,7 +269,7 @@ void main() {
         w.reversals.goodsGoAgain(room: (_) => ExactQuantity.parse('1'));
         await tester.tap(find.byKey(const ValueKey('stock-reversal-submit')));
         await _settle(tester);
-        expect(find.text(_en.stockReversalAgainAccepted('1', 'piece')), findsOneWidget);
+        expect(find.text(_en.stockReversalAgainAccepted('1 piece')), findsOneWidget);
         expect(w.ledger.balance('demo-item-mugs', 'demo-place-shelf').text, '10');
       });
 

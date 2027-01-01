@@ -234,6 +234,12 @@ Le guide de mise en place reste dans le menu, sous **Configurer l’espace** > *
 
 Le guide dit aussi si cette première réservation ou facture est vraiment possible. Une phrase comme **Vous pouvez prendre votre première réservation.** signifie que DesKilo vient de le vérifier. Sinon, le guide nomme la seule chose qui manque, par exemple **Tous les cours sont complets.**, avec le bouton vers la page où vous y remédiez. **Impossible de vérifier** signifie que personne ne le sait pour le moment ; ce n’est donc pas un oui : touchez **Réessayer**. La même phrase se trouve dans l’aperçu et sous **Vérifier et ouvrir**.
 
+Quand tout ce qui est nécessaire est fait, **Vérifier et ouvrir** affiche le bouton **Ouvrir**. Une entreprise de test sans côté réel devient elle-même l’entreprise réelle : DesKilo demande **Déclarer cet espace réel ?** et, après votre accord, la page dit **Cette entreprise est ouverte.** Seul le propriétaire ou un copropriétaire peut le faire.
+
+- Les données d’exemple doivent partir d’abord. Tant qu’il y en a, la page le dit et propose **Effacer les données d'exemple** à la place du bouton.
+- Une entreprise qui a eu une date choisie reste une entreprise de test. Commencez pour de vrai avec une nouvelle.
+- Dans une paire, le côté test reste un test. **Ouvrir** vous mène au côté réel, où vous choisissez dans [Déploiement](https://fdittgen-png.github.io/deskilo/#/deployment) ce qui est copié. Si **Déploiements** y est désactivé, touchez d’abord **Activer**.
+
 Vous voulez connaître le chemin le plus court vers un espace que l’on peut réserver. L’application tient une liste de préparation, **Mise en place de cet espace**, et, sur l’écran Réserver, dit aux propriétaires ce qui manque : *Avant que quiconque puisse réserver ici*.
 
 *Ce qui doit exister avant la première réservation*
@@ -301,7 +307,7 @@ Vous voulez prendre de l’avance sans être enfermé dans les choix de quelqu�
 | Modèle | Ce qu’il met en place |
 |---|---|
 | Un petit espace | Deux niveaux, quatre bureaux, huit places, rien d’autre : de quoi réserver, scanner et parcourir dès la première minute. |
-| Association de coworking (France) | Demi-journées 7 h 00–13 h 00 et 13 h 00–19 h 00, du lundi au vendredi, jours fériés, adhésions à 50 % et à 100 %, deux carnets prépayés de demi-journées (10 et 20), rôles de bureau (trésorier, secrétaire, responsable de salle), un calendrier pour les validations et deux étages prêts à réserver. Il règle aussi la langue de l’espace sur le français et le régime de TVA sur *non assujetti à la TVA* ; seuls trois mots sont renommés (Place, Étage, Réservations). Le nom du modèle est français dans toutes les langues de l’application. |
+| Association de coworking (France) | Demi-journées 7 h 00–13 h 00 et 13 h 00–19 h 00, du lundi au vendredi, jours fériés, adhésions à 50 % et à 100 %, deux carnets prépayés de demi-journées (10 et 20), rôles de bureau (trésorier, secrétaire, responsable de salle), un calendrier pour les validations et deux étages prêts à réserver. Seuls trois mots sont renommés (Place, Étage, Réservations). Vous indiquez vous-même la langue et la situation de TVA. Il est proposé en France ; ailleurs, il se trouve sous **Tout afficher**, et ses prix en euros sont laissés de côté si vous comptez dans une autre monnaie. Le nom du modèle est français dans toutes les langues de l’application. |
 | Studio de yoga et de mouvement | Une salle, trois cours, un stage pour débuter, des cours particuliers, un cours d’essai et une carte de dix cours. |
 | Cabinet sur rendez-vous | Une salle de soins, un premier rendez-vous et un suivi, un rendez-vous plus long, un en vidéo et une série de six soins. |
 | Salon de coiffure | Deux fauteuils et cinq rendez-vous, de la coupe à la couleur, ouvert du mardi au samedi. |
@@ -316,6 +322,8 @@ Vous voulez prendre de l’avance sans être enfermé dans les choix de quelqu�
 - Appliquer un modèle à un espace qui a déjà des tarifs remplace ses tranches de tarification : utilisez-le sur un nouvel espace.
 - Les six configurations faites pour une activité sont écrites dans la langue dans laquelle vous créez l’espace. Vous pouvez tout renommer ensuite.
 - Elles ne contiennent ni prix ni personne. Ce qui n’a pas de prix reste désactivé jusqu’à ce que vous en fixiez un, et à la fin de la création vous lisez ce qu’il reste à faire : vos prix, et qui donne les cours ou assure les rendez-vous.
+- Chaque configuration fonctionne dans chaque pays. Si l’application ne connaît pas les jours fériés du vôtre, elle le dit à la fin et vous mène aux jours d’ouverture ; les jours de fermeture d’un autre pays sont laissés de côté et nommés.
+- Utilisée dans une entreprise qui existe, une configuration ne change ni sa situation de TVA confirmée ni sa langue.
 - Vous pouvez aussi en prendre une plus tard, dans la [bibliothèque de votre espace](Guide-utilisateur#bibliothèque-despaces). Ce que vous avez déjà sous le même nom reste tel quel, avec son prix.
 - Quand une version plus récente de ce que vous avez pris est là, la bibliothèque le dit. Rien n’est mis à jour tout seul.
 
@@ -562,7 +570,7 @@ Vous voulez que l’espace soit fermé les jours fériés, sans que personne les
 
 **Bon à savoir**
 
-- Des listes de jours fériés sont fournies pour la France et l’Allemagne. Pour les autres pays, activez *Jours fériés* et *Importer les jours fériés* (données ouvertes, connexion nécessaire). Rien n’est créé avant votre confirmation.
+- Des listes de jours fériés sont fournies pour la France et l’Allemagne. Pour les autres pays, l’application le dit et vous mène plus loin : à l’importation si *Importer les jours fériés* est activé (données ouvertes, connexion nécessaire), sinon vous ajoutez les jours un par un. Rien n’est créé avant votre confirmation.
 - Une réservation un jour de fermeture est refusée, et le plan montre le jour comme fermé, avec son motif.
 - Un jour déjà fermé reste tel quel : si vous l'ajoutez de nouveau, l'application le dit, et **Ajouter les jours fériés** indique combien de jours ont été créés et combien existaient déjà. Chacun lit les noms des jours fériés dans sa langue.
 - Les mois déjà facturés sont ignorés : ajoutez donc les jours de fermeture avant la clôture du mois.
@@ -1570,6 +1578,7 @@ Dans ce chapitre :
 - Votre identité légale, et les questions à poser à votre expert-comptable
 - Facturation manuelle ou automatique, relances, et la TVA en résumé
 - Les décisions financières irréversibles, et comment répéter sans risque
+- Un vrai mois du premier au dernier jour, et comment revenir à votre ancien système
 
 <!-- anchor: setup.money.decide -->
 ### D'abord décider : les membres paient-ils, et qui émet les factures
@@ -1975,6 +1984,87 @@ Vous répétez une fois toute la routine financière, sans rien risquer de réel
 Un premier mois que vous avez déjà vu, et une liste de questions réglées avant qu'elles ne coûtent quoi que ce soit.
 
 **Voir aussi:** [Les deux environnements](Guide-utilisateur#un-espace-a-deux-côtés) · [Exports comptables](Guide-utilisateur#exports-comptables)
+
+<!-- anchor: setup.money.real-month -->
+### Un vrai mois, du premier au dernier jour
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous gérez votre entreprise avec DesKilo pendant un mois entier et voulez savoir quoi faire quel jour. Aucune connaissance en comptabilité n'est nécessaire. Ce que votre entreprise doit faire de son côté, votre expert-comptable vous le dit.
+
+Les pages pour la banque, les achats et le stock sont là une fois leurs fonctions activées : voir [Fonctionnalités](Guide-utilisateur#un-interrupteur-de-fonctionnalité). Essayez d'abord le mois dans un espace de test, comme dans [une répétition sans risque](#une-répétition-sans-risque-dans-un-espace-de-test).
+
+<!-- anchor: setup.money.real-month.before -->
+#### Avant le premier jour
+
+Une facture ne change plus une fois émise. Ces points passent donc en premier :
+
+1. Saisissez l'adresse et le numéro de TVA de votre entreprise dans [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+2. Si vous facturez la TVA, préparez vos taux : voir [Définir les taux](Guide-utilisateur#définir-les-taux).
+3. Ouvrez vos articles un par un et regardez le taux de TVA de chacun. Un nouvel article commence avec le taux du dernier article créé. Si c'était un livre à taux réduit, la tasse créée ensuite commence elle aussi avec le taux réduit.
+4. Ajoutez votre compte bancaire : voir [Comptes bancaires](Guide-utilisateur#comptes-bancaires).
+5. Regardez **Prochain numéro** pour vos factures dans [Séquences de numérotation](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences). La page n'a pas de champ pour un autre numéro de départ. Si vous avez déjà fait des factures avec un autre logiciel, saisissez un **Préfixe** que vous n'y avez jamais utilisé. Ainsi, aucun numéro n'existe deux fois.
+6. Si vous tenez les comptes ici : indiquez votre forme juridique et votre numéro d'immatriculation dans [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity), car le fichier comptable a besoin des deux. Ouvrez ensuite [Comptabilité](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart), ajoutez un compte pour les frais de votre banque (627000 en France) et choisissez-le pour **Frais bancaires** sous **Types d’écriture**. Sans lui, ils se trouvent parmi toutes les autres charges.
+
+<!-- anchor: setup.money.real-month.day -->
+#### Chaque jour
+
+- *Vous vendez quelque chose.* Faites la facture le jour même. Pour des marchandises, choisissez l'article sous **Vendu depuis le stock** : elles sortent alors du stock avec la facture. Voir [Une facture client sans mois](Guide-utilisateur#une-facture-client-sans-mois).
+- *Un client paie par carte*, et votre prestataire de paiement n'est pas connecté à DesKilo. Laissez la facture ouverte jusqu'à ce que l'argent du prestataire soit sur votre relevé bancaire. Là, vous réglez la facture et comptabilisez les frais du prestataire en une seule fois. Si vous touchez **Paiement reçu** sur la facture avant cela, les frais ne sont pas comptabilisés avec elle.
+- *Des marchandises arrivent.* Enregistrez la livraison sur sa commande, puis la facture du fournisseur. Voir [Enregistrer une livraison](Guide-utilisateur#enregistrer-une-livraison).
+- *Des marchandises reviennent.* Ouvrez la facture, touchez **Plus**, puis **Émettre un avoir**, et dites où vont les marchandises. Voir [Avoirs](Guide-utilisateur#avoirs).
+
+<!-- anchor: setup.money.real-month.week -->
+#### Chaque semaine
+
+1. Téléchargez auprès de votre banque le fichier de vos mouvements. Ouvrez [Relevés bancaires](https://fdittgen-png.github.io/deskilo/#/money/bank) et touchez **Importer un relevé**.
+2. Parcourez les mouvements jusqu'à ce que chacun ait sa place. L'argent reçu règle une facture ouverte, l'argent sorti règle une facture de fournisseur. Tout le reste se trouve sous **Pas une facture**, par exemple les frais bancaires. Voir [Affecter les mouvements bancaires](Guide-utilisateur#affecter-les-mouvements-bancaires). Votre propre argent, apporté ou retiré, s'y trouve aussi : voir [Apport ou prélèvement personnel](Guide-utilisateur#apport-ou-prélèvement-personnel).
+3. Si un prestataire de paiement a gardé ses frais, choisissez les factures que cet argent règle. Cochez ensuite la ligne qui nomme les frais, par exemple **La banque a retenu des frais de 2,59 €**.
+4. Si vous ne savez pas ce qu'est un mouvement, mettez-le de côté comme **À éclaircir** et renseignez-vous.
+5. Ouvrez [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices) et regardez **Ouvertes**. Relancez qui est en retard : voir [Partager les relances](Guide-utilisateur#partager-les-relances).
+6. Regardez **À payer** dans [Achats](https://fdittgen-png.github.io/deskilo/#/money/purchases) et payez auprès de votre banque ce qui est dû. Le paiement figure sur votre prochain relevé, et vous l'y rapprochez de la facture.
+
+> **Attention** Un mouvement mis de côté n'est pas dans les livres. C'est vrai pour chaque sorte, aussi pour **Privé**. Votre expert-comptable doit le savoir.
+
+<!-- anchor: setup.money.real-month.end -->
+#### À la fin du mois
+
+1. Importez le dernier relevé. Le **Solde final** que DesKilo affiche avant l'import doit être celui qu'indique votre banque.
+2. Lisez ce que les clients vous doivent encore, et ce que vous devez encore aux fournisseurs. Comparez les deux avec vos papiers.
+3. Comptez votre stock et comparez-le avec [la valeur du stock](Guide-utilisateur#valeur-du-stock-et-origine-des-marchandises). Si un chiffre est faux, corrigez-le par un comptage : voir [Retours, corrections et comptages](Guide-utilisateur#retours-corrections-et-comptages).
+4. Laissez DesKilo vérifier le mois : voir [La période est-elle juste ?](Guide-utilisateur#la-période-est-elle-juste).
+5. Ouvrez [Déclaration de TVA](https://fdittgen-png.github.io/deskilo/#/vat-declarations), choisissez le mois et touchez **Préparer**. Lisez la TVA sur vos ventes, la TVA à déduire et le montant à payer, et comparez-les avec vos factures et celles de vos fournisseurs. DesKilo n'envoie rien à l'administration fiscale.
+6. Ouvrez [Comptabilité](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart), allez à **Journaux et export** et créez le fichier comptable. Il contient l'année jusqu'ici, pas seulement le mois. La première fois, la page vous pose quelques questions : voir [La comptabilité](Guide-utilisateur#la-comptabilité).
+
+*Seulement en France :* le fichier comptable s'appelle FEC. La TVA sur les biens compte au jour de la livraison, la TVA sur les services au jour où le client paie, sauf si vous avez choisi autrement. La TVA d'un mois peut donc différer de celle de ses factures : voir [Biens et services en France](Guide-utilisateur#biens-et-services-en-france).
+
+<!-- anchor: setup.money.real-month.accountant -->
+#### Ce que reçoit votre expert-comptable
+
+- Le fichier comptable.
+- Vos factures et celles de vos fournisseurs. Une facture de fournisseur que vous avez saisie contient les chiffres et non le papier : remettez aussi le papier ou le PDF.
+- Les relevés bancaires : **Télécharger le fichier d'origine** se trouve à côté de chacun.
+- La liste des mouvements mis de côté. Elle figure dans le **Rapport de rapprochement bancaire**, que vous ouvrez depuis chaque relevé.
+
+Il y a une chose que DesKilo ne comptabilise pas ; votre expert-comptable s'en charge : les frais gardés par un prestataire de paiement, quand vous avez mis son versement de côté.
+
+Demandez à votre expert-comptable à quel rythme il souhaite recevoir tout cela, et s'il manque quelque chose.
+
+<!-- anchor: setup.money.real-month.back -->
+#### Si vous revenez à votre ancien système
+
+1. Choisissez le dernier jour avec DesKilo, de préférence le dernier jour d'un mois. L'ancien système reprend le lendemain. Demandez à votre expert-comptable si ce jour convient.
+2. Désactivez ce qui part tout seul : **Émettre automatiquement** dans le [Calendrier de facturation](Guide-utilisateur#calendrier-de-facturation), et [Relances automatiques](Guide-utilisateur#relances-automatiques).
+3. Terminez le mois comme décrit plus haut, avec le fichier comptable.
+4. Dans le [Registre des factures](https://fdittgen-png.github.io/deskilo/#/invoice-register), touchez **Export comptable** et enregistrez l'**Archive de l'exercice (zip)**. Elle contient vos factures en PDF, leur liste et les rapports sur vos relevés bancaires.
+5. Enregistrez vos autres données avec **Exporter les données (Excel)** : voir [Exporter les données](Guide-utilisateur#exporter-les-données-excel). Les factures de fournisseurs que vous avez saisies y sont en chiffres. Téléchargez aussi les fichiers de la banque.
+6. Saisissez dans l'ancien système ce que les clients vous doivent encore et ce que vous devez encore, chaque montant avec le numéro qu'il porte déjà.
+
+Les factures émises restent dans DesKilo et gardent leur numéro. Ne les refaites pas dans l'ancien système : votre client aurait deux factures pour une seule vente. Si l'une d'elles est fausse, corrigez-la dans DesKilo par un avoir.
+
+> **Attention** L'archive de l'exercice et le fichier comptable contiennent une seule année : la dernière qui a une facture ou une vente en caisse. Enregistrez les deux avant la première facture d'une nouvelle année.
+
+**Voir aussi:** [Ce que vous remettez à votre expert-comptable](#ce-que-vous-remettez-à-votre-expert-comptable) · [Ce qui ne se défait pas](#ce-qui-ne-se-défait-pas) · [Exports comptables](Guide-utilisateur#exports-comptables)
 
 <!-- anchor: setup.notify.overview -->
 ## Informer les gens
@@ -2385,7 +2475,9 @@ L'app permet à un assistant tel que Claude ou ChatGPT d'agir pour un membre gr�
 | Le membre | Chaque membre | Demande une fois son approbation et choisit cet espace. |
 | Une demande à conséquences | Le membre, sur son appareil | Confirme la demande exacte, qui suit encore vos règles de validation. |
 
-L'assistant d'un membre travaille sur les propres données de ce membre : trouver et décrire des places libres, favoris et notes, réserver, modifier ou annuler sa propre réservation, demander la suppression d'une réservation commencée, s'enregistrer et se désenregistrer, lire son relevé et ses factures, et lister et traiter les validations qu'on lui demande. Quelques demandes (émission de facture, annulation de facture, remboursement, changement de statut d'un membre, part d'abonnement) sont réservées au personnel : elles exigent des droits de personnel, la confirmation de la personne dans l'app, puis vos règles de validation. Il n'a aucune opération qui configure un espace : il ne peut ni activer une fonction, ni fixer un tarif, ni changer un rôle, ni construire un plan. Il ne peut pas configurer votre espace à votre place, et il n'agit que dans ce que vous exposez.
+L'assistant d'un membre travaille sur les propres données de ce membre : trouver et décrire des places libres, favoris et notes, réserver, modifier ou annuler sa propre réservation, demander la suppression d'une réservation commencée, s'enregistrer et se désenregistrer, lire son relevé et ses factures, et lister et traiter les validations qu'on lui demande. Quelques demandes (émission de facture, annulation de facture, remboursement, changement de statut d'un membre, part d'abonnement) sont réservées au personnel : elles exigent des droits de personnel, la confirmation de la personne dans l'app, puis vos règles de validation.
+
+Un assistant peut aussi aider à configurer votre espace, pour une personne qui a le droit de modifier ces réglages. Il dit où en est la mise en place, explique une étape et propose des changements : les niveaux et les ajouts sous **Ce que fait votre entreprise**, le fuseau horaire, la langue et l'adresse, les heures d'ouverture et les jours de fermeture, les droits courants des membres, une invitation, une nouvelle formule d'abonnement, la numérotation des documents et le compte bancaire. Rien ne change avant que cette personne ait confirmé ce changement précis dans l'app. Pour cela, dans [Ce que les assistants peuvent faire](Guide-utilisateur#ce-que-les-assistants-peuvent-faire-dans-un-espace), cochez ce pour quoi il peut aider sous **Mise en place de l'espace** et, pour une formule d'abonnement ou le compte bancaire, sous **Finances**, puis choisissez **Tout l'espace**. Un assistant ne peut pas créer une entreprise, saisir l'identité légale ou les taux de TVA, fixer les prix, les services ou l'horaire des cours, accorder un autre droit ni dessiner le plan, et il n'accepte jamais de mot de passe ni de clé. Il n'agit que dans ce que vous exposez.
 
 **Bon à savoir**
 

@@ -12,7 +12,6 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'datev.dart';
-import 'document_booking.dart';
 import 'datev_creditors.dart';
 import 'datev_debtors.dart';
 import 'datev_fields.dart';
@@ -274,15 +273,12 @@ List<DatevProblem> _numberProblems(DatevRequest r) {
 }
 
 /// Every rate the year books as revenue that DATEV could not post as
-/// asked: the positions of each document's own sign, as the sale books
-/// them (an invoice's charges, a credit note's credits).
+/// asked: the positions that each document sells or gives back.
 List<DatevProblem> _taxProblems(DatevRequest r) {
   final percents = <double>{
     for (final i in r.invoices)
       if (!i.isVoided && i.kind != InvoiceKind.settlement)
-        for (final l in i.lines)
-          if (i.reversesSale ? l.amountCents < 0 : l.amountCents > 0)
-            l.vatPercent,
+        for (final l in i.bookedLines.supplies) l.vatPercent,
   };
   return [
     for (final percent in percents.toList()..sort())

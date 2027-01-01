@@ -72,15 +72,23 @@ BiSeriesPoint _point(BiBatchEntry e, BiModule module, BiPeriod period, String cu
     null => windowedMeasure(_financeOf(e) ?? e.figure, module.id, currency: currency),
   };
   if (measure == null) return BiSeriesPoint(period: period);
+  final finance = _financeOf(e);
   return BiSeriesPoint(
     period: period,
     value: measure.value(module.aggregation),
-    partial:
-        biInterval(period).to.isAfter(now) ||
-        measure.quality.contains(KpiQuality.partial) ||
-        measure.quality.contains(KpiQuality.stale),
+    standing: _standingOf(period, measure, now),
+    sameDays: finance == null ? null : biFinanceSameDays(finance, module.id),
   );
 }
+
+/// What the figure [measure] of [period] stands on at [now]. A period runs until the business's own midnight after its last
+/// day, or for as long as the server says so; one that is over and that the server could not cover is not "running".
+BiStanding _standingOf(BiPeriod period, BiMeasure measure, DateTime now) =>
+    biInterval(period).to.isAfter(now) || measure.reasons.contains('period_not_over')
+    ? BiStanding.running
+    : measure.quality.any((q) => q == KpiQuality.partial || q == KpiQuality.stale)
+    ? BiStanding.incomplete
+    : BiStanding.whole;
 
 /// The finance summary [e] answers, asked alone or as the function's whole
 /// answer.

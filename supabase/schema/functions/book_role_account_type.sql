@@ -20,6 +20,7 @@ begin
       when 'stock' then 'asset'
       when 'prepayments' then 'asset'
       when 'deposits' then 'asset'
+      when 'own_money' then 'equity'
       when 'suppliers' then 'liability'
       when 'vat_output' then 'liability'
       when 'vat_pending' then 'liability'

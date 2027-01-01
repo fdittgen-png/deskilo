@@ -52,6 +52,12 @@ La guida alla configurazione resta nel menu, sotto **Configurare lo spazio** > *
 
 La guida dice anche se quella prima prenotazione o fattura è davvero possibile. Una frase come **Può ricevere la Sua prima prenotazione.** significa che DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
 
+Quando tutto il necessario è fatto, **Controlla e apri** ha il pulsante **Aprire**. Un’attività di prova senza lato reale diventa essa stessa quella reale: DesKilo chiede **Dichiarare reale questo spazio?** e, dopo il Suo sì, la pagina dice **Questa attività è aperta.** Può farlo solo il proprietario o un comproprietario.
+
+- I dati di esempio devono sparire prima. Finché ce ne sono, la pagina lo dice e ha **Cancella i dati di esempio** al posto del pulsante.
+- Un’attività che ha avuto una volta una data scelta resta di prova. Inizi davvero con una nuova.
+- In una coppia, il lato di prova resta di prova. **Aprire** La porta al lato reale, dove sceglie in [Distribuzione](app:/deployment) che cosa copiare. Se **Distribuzioni** è disattivata lì, tocchi prima **Attivare**.
+
 Vuole conoscere la strada più breve verso uno spazio prenotabile. L’app tiene un elenco di preparazione chiamato **Configurazione di questo spazio** e, nella schermata Prenota, indica ai proprietari che cosa manca con «Prima che qualcuno possa prenotare qui».
 
 *Che cosa deve esserci prima della prima prenotazione*
@@ -119,7 +125,7 @@ Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si
 | Modello | Che cosa configura |
 |---|---|
 | Un piccolo spazio | Due piani, quattro scrivanie, otto posti, nient’altro: abbastanza per prenotare, scansionare ed esplorare fin dal primo minuto. |
-| Association de coworking (France) | Mezze giornate 7:00–13:00 e 13:00–19:00, dal lunedì al venerdì, giorni festivi, iscrizioni al 50 % e al 100 %, due carnet prepagati di mezze giornate (10 e 20), ruoli del consiglio (tesoriere, segretario, responsabile della sala), un calendario per le convalide e due piani pronti per le prenotazioni. Imposta inoltre la lingua dello spazio sul francese e il regime IVA su *non soggetto a IVA*; vengono rinominate solo tre parole (Place, Étage, Réservations). Il nome del modello è in francese in tutte le lingue dell’app. |
+| Association de coworking (France) | Mezze giornate 7:00–13:00 e 13:00–19:00, dal lunedì al venerdì, giorni festivi, iscrizioni al 50 % e al 100 %, due carnet prepagati di mezze giornate (10 e 20), ruoli del consiglio (tesoriere, segretario, responsabile della sala), un calendario per le convalide e due piani pronti per le prenotazioni. Vengono rinominate solo tre parole (Place, Étage, Réservations). La lingua e la posizione IVA le indica Lei. È proposto in Francia; altrove si trova sotto **Mostra tutto**, e i suoi prezzi in euro restano fuori se conta in un'altra valuta. Il nome del modello è in francese in tutte le lingue dell’app. |
 | Studio di yoga e movimento | Una sala, tre lezioni, un corso per principianti, lezioni individuali, una lezione di prova e un carnet da dieci lezioni. |
 | Studio su appuntamento | Una sala trattamenti, il primo appuntamento e quello di controllo, uno più lungo, uno in video e un ciclo di sei trattamenti. |
 | Salone di parrucchiere | Due poltrone e cinque appuntamenti dal taglio al colore, aperto dal martedì al sabato. |
@@ -134,6 +140,8 @@ Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si
 - Applicare un modello a uno spazio che ha già delle tariffe sostituisce le sue fasce di tariffa: lo usi su uno spazio nuovo.
 - Le sei configurazioni fatte per un genere di attività sono scritte nella lingua in cui Lei crea lo spazio. Dopo può rinominare tutto.
 - Non contengono alcun prezzo né alcuna persona. Ciò che non ha un prezzo resta disattivato finché non ne fissa uno, e alla fine della creazione legge che cosa resta da fare: i Suoi prezzi, e chi tiene le lezioni o gli appuntamenti.
+- Ogni configurazione funziona in ogni paese. Se l’app non conosce i giorni festivi del Suo, lo dice alla fine e La porta ai giorni di apertura; i giorni di chiusura di un altro paese restano fuori e vengono nominati.
+- Usata in un'attività che esiste già, una configurazione non cambia né la posizione IVA confermata né la lingua.
 - Può prenderne una anche più tardi, nella [biblioteca del Suo spazio](help:user.workspace.export.library). Ciò che ha già con lo stesso nome resta com'è, con il suo prezzo.
 - Quando c'è una versione più recente di ciò che ha preso, la biblioteca lo dice. Nulla si aggiorna da solo.
 

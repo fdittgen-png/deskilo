@@ -11,7 +11,7 @@ import 'lint_sources.dart';
 void main() {
   test('no data layer calls Enum.values.byName', () {
     final hits = scanLines(
-      handWrittenDartFiles('lib').where((f) => f.path.contains('/data/')),
+      appAndPackageFiles().where((f) => f.path.startsWith('packages/') || f.path.contains('/data/')),
       (line) => line.contains('.values.byName('),
     );
     expect(hits, isEmpty,

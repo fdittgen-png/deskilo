@@ -38,7 +38,7 @@ const _repository =
 void main() {
   final sources = {
     // #2386 — a part file is read with its library.
-    for (final f in handWrittenDartFiles('lib'))
+    for (final f in appAndPackageFiles())
       if (!isPartFile(f)) f.path: readLibrary(f),
   };
 

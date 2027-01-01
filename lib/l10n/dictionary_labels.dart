@@ -227,6 +227,7 @@ extension DictionaryLabels on AppLocalizations {
     'till_bill_payments' => exportSheetNameTillBillPayments,
     'small_business_till_told' => exportSheetNameSmallBusinessTillTold,
     'bank_line_entries' => exportSheetNameBankLineEntries,
+    'bank_line_recorded_parts' => exportSheetNameBankLineRecordedParts,
     'purchase_orders' => exportSheetNamePurchaseOrders,
     'purchase_order_lines' => exportSheetNamePurchaseOrderLines,
     'purchase_order_sends' => exportSheetNamePurchaseOrderSends,
@@ -752,5 +753,11 @@ extension DictionaryLabels on AppLocalizations {
     'journalText' => jpkKrPdFieldJournalText,
     'counterpartyCode' => jpkKrPdFieldCounterpartyCode,
     _ => field,
+  };
+
+  /// What was decided alone, for the [kind] of the decision; a kind nobody listed here has its words in one message.
+  String soleDecisionLabel(String kind) => switch (kind) {
+    'creditTakenBack' => supplierCreditNoteTakenBack,
+    _ => soleDecisionWhat(kind),
   };
 }

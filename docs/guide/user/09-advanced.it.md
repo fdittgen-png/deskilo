@@ -33,7 +33,7 @@ Vuole un posto dove provare senza toccare le prenotazioni e le fatture reali. Un
 
 - Il lato di prova si chiama **Prova — per esercitarsi**. Il lato reale è **Reale — le fatture sono dovute**.
 - Ogni documento stampato sul lato di prova porta una filigrana, così non può essere scambiato per uno reale.
-- **Crea il suo gemello** compare solo quando la funzione **Coppie di ambienti** è attiva, e solo per il proprietario. Il rilascio tra i due lati spetta a chi ha i permessi di rilascio.
+- **Crea il suo gemello** compare solo quando la funzione **Coppie di ambienti** è attiva, e solo per il proprietario o un comproprietario. Il rilascio tra i due lati spetta a chi ha i permessi di rilascio.
 - Membri, prenotazioni, fatture e pagamenti non vengono mai copiati tra i lati.
 
 **Vedi anche:** [Entrare in un lato](help:user.advanced.enter-environment) · [Uno spazio di prova](help:user.advanced.test-space)
@@ -74,7 +74,7 @@ Sta per cambiare prezzi, regole o la piantina e vuole vedere prima l'effetto. Lo
 
 **Da sapere**
 
-- L'interruttore **Tipo di spazio** in [Impostazioni](app:/settings) (sotto **Governance**) indica di che tipo è uno spazio. Lo vedono solo i proprietari.
+- L'interruttore **Tipo di spazio** in [Impostazioni](app:/settings) (sotto **Governance**) indica di che tipo è uno spazio. Lo vedono solo il proprietario e i comproprietari.
 - Dichiarare reale uno spazio fa comparire **Dichiarare reale questo spazio?** — il banner scompare e i documenti perdono la filigrana. Le fatture già emesse conservano la filigrana che avevano.
 - Lo dichiari reale solo quando le fatture che escono dallo spazio sono davvero dovute.
 - **Decidere come seconda persona (lato di prova)**: su un lato di prova che non è mai stato reale, il suo proprietario prende le decisioni che attendono una seconda persona: una richiesta, una fattura fornitore, un pagamento, un credito, una nota di credito. La pagina dice chi deciderebbe sul lato reale, e la cronologia riporta che si è deciso da soli sul lato di prova. Uno spazio che è stato reale continua a chiedere alla sua seconda persona, anche dopo il passaggio a prova.
@@ -141,11 +141,12 @@ Vuole un colpo d'occhio su ciò che lo spazio ha fatturato e incassato, e un fil
 **Passaggi**
 
 1. Apra [Situazione dello spazio](app:/money/status). Scelga i mesi in **Dal** e **Al**.
-2. Legga **Fatturato**, **Note di credito**, **Pagamenti abbinati**, **Pagamenti ricevuti**, **Spese rimborsate**, **Spese ripartite** e **Crediti concessi**; **Netto** li riassume. Tocchi la stampante per **Stampa la situazione**.
+2. Legga **Fatturato**, **Note di credito detratte**, **Pagamenti abbinati**, **Pagamenti ricevuti**, **Spese rimborsate**, **Spese ripartite** e **Crediti concessi**; **Netto** li riassume. Tocchi la stampante per **Stampa la situazione**.
 3. Per il file annuale, scelga **Archivio dell'esercizio (zip)** nelle esportazioni delle fatture.
 
 **Da sapere**
 
+- **Fatturato** è ciò che dice anche ogni altra pagina per questi mesi: le note di credito sono già detratte e stanno accanto.
 - **Netto** non è né un utile né un saldo bancario. I pagamenti abbinati e quelli ricevuti si sovrappongono, quindi non li sommi.
 - La situazione compare quando la funzione **Situazione dello spazio** è attiva.
 - Uno spazio di prova produce file contrassegnati DEV: non sono la contabilità reale.
@@ -328,7 +329,7 @@ Decide quali servizi uno spazio offre agli assistenti.
 1. Apra [Accesso degli assistenti](app:/settings/assistants).
 2. Attivi **Offri i servizi per assistenti**.
 3. Sotto **Dati su cui un assistente può agire**, scelga **Solo i propri dati** o **Tutto lo spazio**.
-4. Spunti le operazioni, per gruppi: **Prenotazioni e conto personali**, **Richieste finanziarie**, **Richieste di iscrizione**, **Convalide**, **Corsi, appuntamenti e clienti**.
+4. Spunti le operazioni, per gruppi: **Prenotazioni e conto personali**, **Finanze**, **Richieste di iscrizione**, **Convalide**, **Configurazione dello spazio**, **Corsi, appuntamenti e clienti**.
 5. Tocchi **Salva**.
 
 **Da sapere**

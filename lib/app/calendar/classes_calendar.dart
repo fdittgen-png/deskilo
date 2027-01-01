@@ -134,7 +134,7 @@ class _ClassesCalendarState extends ConsumerState<ClassesCalendar> {
             changes: ready ? plan.draft?.changes.length ?? 0 : null,
             published: plan == null ? 0 : _publishedOn(plan),
             onReview: () => unawaited(_review(plan!)),
-            onPublish: () => unawaited(_publish(plan!)),
+            onPublish: () => unawaited(_publishFromLine(plan!)),
           ),
       ],
     );
@@ -332,6 +332,14 @@ class _ClassesCalendarState extends ConsumerState<ClassesCalendar> {
       case DraftAct.discard:
         await discardClassDraft(context, ref, widget.workspaceId, changes);
     }
+  }
+
+  /// Publish on the line of the draft, which has no room to say that a class of today stays as it is: the review does.
+  Future<void> _publishFromLine(ClassPlan plan) async {
+    final changes = plan.draft?.changes ?? const <PlanChange>[];
+    final stays = await leavesClassesOfToday(ref, widget.workspaceId, changes, plan.ground.facts);
+    if (!mounted) return;
+    await (stays ? _review(plan) : _publish(plan));
   }
 
   Future<void> _publish(ClassPlan plan) async {

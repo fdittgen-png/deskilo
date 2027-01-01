@@ -113,6 +113,7 @@ abstract final class _Editor {
         },
         builder: (context, refresh) => [
           AppTextField(key: const ValueKey('privacy-policy-name'), controller: fields[_fName], label: l10n.servicesName, maxLength: maxPrivacyRecordName),
+          const FormGap(),
           AppTextField(
             key: const ValueKey('privacy-policy-period'),
             controller: fields[_fPeriod],
@@ -121,6 +122,7 @@ abstract final class _Editor {
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           ),
+          const FormGap(),
           AppTextField(key: const ValueKey('privacy-policy-basis'), controller: fields[_fText], label: l10n.retentionPolicyBasis, maxLength: maxPrivacyRecordText, maxLines: 3),
         ],
       ),
@@ -155,7 +157,9 @@ abstract final class _Editor {
         },
         builder: (context, refresh) => [
           AppTextField(key: const ValueKey('privacy-store-name'), controller: fields[_fName], label: l10n.servicesName, maxLength: maxPrivacyRecordName),
+          const FormGap(),
           AppTextField(key: const ValueKey('privacy-store-purpose'), controller: fields[_fText], label: l10n.dataStorePurpose, maxLength: maxPrivacyRecordText, maxLines: 3),
+          const FormGap(),
           AppDropdownField<String>(
             key: const ValueKey('privacy-store-policy'),
             label: l10n.privacyRetentionPolicyField,
@@ -238,6 +242,8 @@ class _Records<T> extends ConsumerWidget {
         RecordColumn(
           id: 'state',
           label: l10n.masterListState,
+          kind: RecordColumnKind.state,
+          rank: 0,
           staysBeside: false,
           cell: (_, r) => Text(retired(r) ? l10n.expenseCategoryRetiredMark : ''),
         ),

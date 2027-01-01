@@ -221,7 +221,7 @@ Sie möchten sich umsehen, bevor Sie sich festlegen. Die Demo ist ein erfundener
 
 1. Tippen Sie auf dem Anmeldebildschirm auf **Den Demobereich erkunden**.
 2. Lesen Sie den Hinweis und tippen Sie dann auf **Loslegen**.
-3. Tippen Sie oben in der Leiste auf **Ansicht als**, um zu wählen, durch wessen Augen Sie schauen: **Inhaber**, **Administrator:in**, **Mitglied** oder **Das Kiosk-Tablet**, das Wandtablet, an dem Mitglieder einchecken. Die vier klappen in der Leiste auf, der aktuelle markiert.
+3. Tippen Sie oben in der Leiste auf **Ansicht als**, um zu wählen, durch wessen Augen Sie schauen: **Inhaber**, **Administrator:in**, **Mitglied** oder **Das Kiosk-Tablet**, das Wandtablet, an dem Mitglieder einchecken. Die vier klappen in der Leiste auf, jede Person mit ihrem Namen, die aktuelle markiert.
 4. Tippen Sie auf **Demo zurücksetzen** und bestätigen Sie, um alles wieder auf den Anfang zu stellen: Was Sie dort getan haben, geht verloren.
 5. Tippen Sie auf **Demo verlassen**, wenn Sie fertig sind.
 
@@ -231,6 +231,7 @@ Sie möchten sich umsehen, bevor Sie sich festlegen. Die Demo ist ein erfundener
 
 - Die Leiste trägt die Aufschrift **Demo** und bleibt über jedem Bildschirm, damit Sie sie nicht mit einem echten Space verwechseln.
 - Denselben Bildschirm als Inhaber, als Administratorin und als Mitglied zu sehen, ist der schnellste Weg zu lernen, was jede Rolle kann.
+- Dieselbe Person hat nicht überall dieselbe Rolle: Das Mitglied, mit dessen Augen Sie Atelier du Marché sehen, ist Inhaber des Lebensmittelladens. Die Leiste sagt, was die Person in dem Unternehmen ist, das Sie gerade ansehen, und nennt Atelier du Marché, wenn sie nicht dazugehört.
 - Die Demo bleibt auf diesem Gerät. Wenn Sie sie verlassen, entsteht kein Konto.
 - **Entdecken** unter Ich listet den Demo-Space, seine zwei erfundenen Nachbarn Le Quai Numérique und La Fabrique des Halles und die anderen Orte der Demo. Lesen Sie eine Seite und ihre **Angebote und Preise**, bitten Sie um Aufnahme oder schreiben Sie den Gastgebern mit **Nachricht senden**: Die Demo antwortet, und niemand Echtes erhält etwas. Als Inhaber oder Administrator finden Sie unter **Nachrichten** die Besuchsanfrage einer Unbekannten, die Sie beantworten können.
 
@@ -692,6 +693,7 @@ Ist Ihr Ziel erreicht, sagt es eine Karte, zum Beispiel **Ihr erstes Angebot ist
 - Ist das Ziel erreicht, verschwindet seine Überschrift. Die Schritte unter **Später** bleiben, bis Sie sie brauchen.
 - Einen Schritt zu öffnen, erledigt ihn nicht. Das tut erst, was Sie speichern.
 - Unter der Liste ändert **Was Ihr Unternehmen tut** die Funktionen, die Sie nutzen, und **Prüfen und live gehen** zeigt, was bereit ist, was noch offen ist und was öffentlich ist. Darunter sind **Erweiterte Einstellungen** zugeklappt.
+- **Live gehen** unter **Prüfen und live gehen** macht aus einem Testunternehmen nach einer Frage ein echtes. Das können nur Inhaber oder Mitinhaber. In einem Paar bringt es Sie auf die echte Seite; dort wählen Sie, was kopiert wird. Siehe [was nötig ist](Einrichtungsanleitung#was-nötig-ist-und-was-optional).
 - Auf dem Telefon führt eine Leiste am unteren Rand zurück zum Assistenten und weiter zum nächsten Schritt. In einem breiten Fenster bleibt die Liste neben der Seite des Schritts stehen.
 - Wenn Sie das Land wählen, in **Name, Land und Zeitzone** oder für ein weiteres Unternehmen, sagt ein Satz, ob Rechnungen, E-Rechnungen und die Umsatzsteuererklärung dort bereit sind. **Mehr** öffnet die Einzelheiten.
 - Die Online-Einrichtungsanleitung ist Dokumentation, kein eigenes Konfigurationsformular.
@@ -1510,7 +1512,7 @@ Sie möchten einen Ort, der antwortet: Braucht mich heute etwas?
 **Schritte**
 
 1. Öffnen Sie [Was auf Sie wartet](https://fdittgen-png.github.io/deskilo/#/attention) über das Menü. In der Übersicht zeigt **Zu erledigen** die ersten fünf Zeilen und sagt, wie viele Aufgaben das sind („5 von 6 Aufgaben“); „Alle 6 ansehen“ öffnet die ganze Liste.
-2. Lesen Sie die Zusammenfassung oben („3 Sachen warten auf Sie“), dann die Zeilen unter ihren Überschriften: **Geld, das abfließt**, **Eine Person wartet**, **Arbeit, die wartet**, **Ein Monat, der schließt**, **Einrichtung, die nicht tut, was sie sagt** und zuletzt **Für Sie**. Jede Überschrift zeigt, wie viele Zeilen sie hat. Die teuersten Verzögerungen kommen zuerst, und unter einer Überschrift kommt zuerst, was überfällig ist oder am längsten wartet.
+2. Lesen Sie die Zusammenfassung oben („3 Sachen warten auf Sie“), dann die Zeilen unter ihren Überschriften: **Geld, das abfließt**, **Geld, das hereinkommt**, **Eine Person wartet**, **Arbeit, die wartet**, **Ein Monat, der schließt**, **Einrichtung, die nicht tut, was sie sagt** und zuletzt **Für Sie**. Jede Überschrift zeigt, wie viele Zeilen sie hat. Die teuersten Verzögerungen kommen zuerst, und unter einer Überschrift kommt zuerst, was überfällig ist oder am längsten wartet.
 3. Tippen Sie auf eine Zeile, um sie zu erledigen: Sie öffnet den Bildschirm, auf dem die Arbeit getan wird.
 
 **Gut zu wissen**
@@ -2692,7 +2694,7 @@ Sie leiten eine Gemeinschaft und möchten DesKilo selbst hosten.
 
 - Der Test sagt Ihnen, was nicht stimmt: nicht erreichbare Adresse, abgelehnter Schlüssel oder fehlende Tabellen.
 - Mitglieder treten demselben Server bei, indem sie den QR-Code auf diesem Bildschirm scannen.
-- Die Betreiberseite, Umgebungen und Bereitstellung, steht im Kapitel für Fortgeschrittene.
+- Die Betreiberseite, Umgebungen und Ausrollung, steht im Kapitel für Fortgeschrittene.
 
 **Siehe auch:** [Ihr eigener Server](#ihr-eigener-server)
 
@@ -3297,6 +3299,7 @@ Ein Lieferant nimmt einen Teil einer Rechnung zurück, zum Beispiel für abgeleh
 **Gut zu wissen**
 
 - **Sie dürfen sie nicht selbst anwenden?** Dann gibt es nur **Entwurf speichern**, und das Formular sagt, wer sie anwenden kann. Diese Person öffnet den Entwurf in **Einkäufe** und tippt auf **Auf die Rechnung anwenden**. Erfassen braucht **Lieferantenrechnungen erfassen**, Anwenden braucht **Ausgaben genehmigen**.
+- **Hat der Lieferant nur den Preis gesenkt?** Wählen Sie bei dieser Zeile unter **Wofür ist die Gutschrift?** die Antwort **Den Preis** und geben Sie den **Betrag ohne MwSt.** ein: Es geht keine Ware zurück, und die Seite der Gutschrift sagt, ob die Ware am Lager weniger wert ist.
 - **Eine gesperrte Rechnung** wird von selbst frei, sobald das, was sie noch berechnet, zur angenommenen Ware passt.
 - **Eine bezahlte Rechnung** bleibt bezahlt: Der Lieferant schuldet Ihnen, was die Gutschrift zurücknimmt. Kommt das Geld, wählen Sie bei dieser Bewegung die Gutschrift: siehe [Bankbewegungen zuordnen](#bankbewegungen-zuordnen).
 - **Rechnung und Gutschriften nennen einander.** Die Rechnung führt sie unter **Gutschriften zu dieser Rechnung** auf, jede als **Angewendet**, **Noch nicht angewendet** oder **Zurückgezogen**; die Gutschrift nennt die Rechnung, die sie korrigiert. Tippen Sie darauf, um sie zu öffnen. Solange ein Entwurf schon alle abgelehnte Ware zurücknimmt, zeigt die Bestellung stattdessen **Entwurf der Gutschrift öffnen**.
@@ -3686,16 +3689,17 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 9. Zinsen oder anderer Geldeingang, der keine Rechnung bezahlt: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung**. Tippen Sie unter **Zinsen oder anderer Ertrag** auf die Schaltfläche mit dem Betrag, zum Beispiel **4,20 € buchen als Zinsen oder anderer Ertrag**. Ein Ertrag mit Mehrwertsteuer braucht eine Rechnung: **Rechnungen öffnen** führt Sie dorthin.
 10. Eine Bewegung wie eine frühere: Darunter steht *Wie beim letzten Mal*, mit dem Tag und dem, was sie damals war, und eine Schaltfläche, die dasselbe noch einmal tut, zum Beispiel **18,90 € buchen als Bankspesen**. Ein Druck genügt, und ohne ihn wird nichts gebucht. Kosten werden so ohne Umsatzsteuer gebucht. Eine Kategorie, die nicht mehr verwendet wird, wird nur genannt: Wählen Sie eine andere.
 11. Eine Bewegung, die Sie noch nicht erklären können: Tippen Sie darauf, dann auf **Keine Rechnung** und **Beiseitelegen**. Bei **Was es ist** steht schon **Zu klären**. Schreiben Sie in die **Notiz**, was Sie herausfinden müssen, und tippen Sie auf **Beiseitelegen**. Die Bewegung bleibt zu tun und steht mit ihrer Notiz oben in der Liste. Sobald Sie wissen, was sie ist, tippen Sie darauf und entscheiden wie bei jeder anderen.
-12. Eine Steuer, ein Übertrag zwischen eigenen Konten oder eine private Bewegung: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung** und **Beiseitelegen**. Wählen Sie bei **Was es ist** **Steuer**, **Übertrag zwischen eigenen Konten**, **Privat** oder **Sonstiges**, fügen Sie eine **Notiz** hinzu (nötig bei **Sonstiges**) und tippen Sie auf **Beiseitelegen**. Eine Notiz, die Sie einen Schritt vorher geschrieben haben, steht schon da.
+12. Eine Steuer, ein Übertrag zwischen eigenen Konten oder eine private Bewegung: Tippen Sie auf die Bewegung, dann auf **Keine Rechnung** und **Beiseitelegen**. Wählen Sie bei **Was es ist** **Steuer**, **Übertrag zwischen eigenen Konten**, **Privat** oder **Sonstiges**, fügen Sie eine **Notiz** hinzu (nötig bei **Sonstiges**) und tippen Sie auf **Beiseitelegen**. Eine Notiz, die Sie einen Schritt vorher geschrieben haben, steht schon da. Eigenes Geld, das Sie in den Betrieb eingelegt oder ihm entnommen haben, legen Sie nicht beiseite, sondern buchen es: siehe [Eigenes Geld eingelegt oder entnommen](#eigenes-geld-eingelegt-oder-entnommen).
 13. Geldeingang, den ein Kunde bereits gemeldet und Sie angenommen haben: Tippen Sie auf die Bewegung. Unter **Vom Kunden gemeldete Zahlungen** steht die Zahlung desselben Betrags zuerst, mit dem Tag, an dem der Kunde bezahlt haben will, und der Zahl der beglichenen Rechnungen; ist sie die einzige, ist sie schon gewählt. Tippen Sie auf **Bestätigen**.
 14. Geldausgang, der eine erstattete Gutschrift zurückbezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Gutschrift unter **Erstattungen auf Gutschriften** und tippen Sie auf die Schaltfläche, die den Betrag nennt. Eine in mehreren Teilen erstattete Gutschrift steht für jeden Teil einmal in der Liste: Jede Bewegung bezahlt einen Teil zurück, und DesKilo zeigt, was noch zu erstatten ist.
 15. Ein Übertrag zwischen eigenen Konten: Tippen Sie auf die Bewegung, die ein Konto verlassen hat. **Ein Übertrag zwischen eigenen Konten?** schlägt die Bewegungen Ihrer anderen Konten über denselben Betrag innerhalb der Tage des Zuordnungsfensters vor, die Überweisungen der Bank zuerst, die erste gewählt. Tippen Sie auf **Paaren** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
-16. Zurückgekommenes Geld: Tippen Sie auf die eingehende Bewegung. **Eine zurückgekommene Zahlung?** schlägt die Zahlungen vom selben Konto über denselben Betrag vor, den nächsten Tag zuerst, und kommt zuerst, wenn der Text der Bank eine zurückgegebene Lastschrift nennt. Füllen Sie **Warum sie zurückkam** aus und tippen Sie auf **Rückkehr bestätigen** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
+16. Zurückgekommenes Geld: Tippen Sie auf die eingehende Bewegung. **Eine zurückgekommene Zahlung?** schlägt die Zahlungen vom selben Konto über denselben Betrag vor, den nächsten Tag zuerst, und kommt zuerst, wenn der Text der Bank eine zurückgegebene Lastschrift nennt. Füllen Sie **Warum sie zurückkam** aus und tippen Sie auf **Rückkehr bestätigen** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen. Nennt der Text der Bewegung eine offene Rechnung, kommt diese Rechnung zuerst; die Rückkehr finden Sie dann unter **Keine Rechnung**, **Eine zurückgekommene Zahlung**.
 17. Geldeingang, mit dem ein Lieferant Geld zurückzahlt: Tippen Sie auf die Bewegung. **Zahlt ein Lieferant Geld zurück?** zeigt, was Ihre Lieferanten aus Gutschriften noch schulden, die des Zahlenden zuerst, jede mit ihrem Betrag: *Erstattung von Fibre Nord, Gutschrift GS-7*. Tippen Sie auf die Gutschrift, die zurückgezahlt wird, und die Bewegung ist zugeordnet, oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen. In einem breiten Fenster stehen dieselben Gutschriften neben der Bewegung, über den Rechnungen.
 18. Geldausgang für eine Rechnung, die noch nicht bezahlt werden kann: Tippen Sie auf die Bewegung. DesKilo nennt die Rechnung dieses Lieferanten über denselben Betrag und sagt, warum sie wartet, etwa *FN-9, 49,90 €, ist angehalten: sie weicht von der angenommenen Ware ab*. Tippen Sie auf **Rechnung öffnen**, um sie zu lesen. Geben Sie sie im [Einkauf](https://fdittgen-png.github.io/deskilo/#/money/purchases) frei, genehmigen oder vervollständigen Sie sie dort und bestätigen Sie dann hier die Zahlung. **Lieferantenrechnung erfassen** ist für eine Rechnung, die Sie noch nicht erfasst haben.
 19. Geldausgang für eine Rechnung, die stimmt und bezahlt ist: Erfassen Sie sie von der Bewegung aus mit **Lieferantenrechnung erfassen**, oder öffnen Sie die Bewegung, von der aus sie erfasst wurde, und tippen Sie auf **Die Rechnung stimmt und ist bezahlt · 793,43 €**. Die Rechnung ist dann freigegeben und die Bewegung ihr zugeordnet. Die Schaltfläche erscheint, wenn Sie diese Rechnung freigeben dürfen und die Rechnung ihr Datum, die Währung der Bewegung und genau den Betrag hat, der von der Bewegung übrig ist. Sonst sagt DesKilo, warum, etwa *Die Rechnung ist 10,00 € höher.* oder *Wartet auf: Marc, um die Rechnung freizugeben*. Ändert jemand die Rechnung inzwischen, wird nichts freigegeben, und Sie sehen die Rechnung, wie sie jetzt ist.
 20. Bargeld aus einer Kasse, das jemand zur Bank gebracht hat: Tippen Sie auf die Bewegung. **Bargeld aus einer Kasse?** zeigt die Abschlüsse der Kassen, deren Bargeld noch nicht angekommen ist, jeweils mit Kasse, Tag und Betrag. Einer, der passt, trägt **Vorschlag: Betrag und Tag passen**; tippen Sie auf ihn oder auf einen anderen. Sticht keiner heraus, tippen Sie auf **Keine Rechnung** und **Bargeld aus einer Kasse ist eingegangen**, um alle zu sehen. Eine Bewegung kann das Bargeld mehrerer Abschlüsse bringen, und ein Abschluss kann in mehreren Bewegungen ankommen. Was von der Bewegung übrig ist, lässt sich nur mit **Den Rest als Ertrag buchen** buchen. Tippen Sie erneut auf die Bewegung und auf **Zuordnung zur Kasse rückgängig machen**, um sie zurückzunehmen.
 21. Was die Bank für Kartenumsätze der Kasse bezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Tage, die sie bezahlt, und tippen Sie auf **Diese Tage als bezahlt markieren**. Der ganze Weg, mit der Gebühr der Bank und einem Rest, der noch kommt, steht unter [Kartenumsätze der Kasse](#kartenumsätze-der-kasse).
+22. Was ein Zahlungsdienst wie PayPal für Zahlungen ausgezahlt hat, die Sie selbst erfasst haben: Tippen Sie auf die Bewegung, prüfen Sie die Zahlungen, die sie enthält, sagen Sie, dass der fehlende Teil die Gebühr ist, und tippen Sie auf **Diese Zahlungen zuordnen**. Der ganze Weg steht unter [Auszahlung eines Zahlungsdienstes](#auszahlung-eines-zahlungsdienstes).
 
 Eine Bankgebühr, die Kategorie ist schon gewählt:
 
@@ -3768,6 +3772,57 @@ Die Bank Ihres Kartengeräts zahlt die Kartenumsätze einige Tage später aus, o
 - **Haben Sie eine solche Zahlung früher als „Zinsen oder anderer Ertrag“ gebucht?** Dann zählt der Verkauf doppelt. Machen Sie diese Buchung zuerst rückgängig: Tippen Sie auf die Bewegung und dann auf das Symbol zum Rückgängigmachen neben der Buchung. Danach wählen Sie hier die Tage.
 - Hat die Bank einen Tag nach zehn Tagen noch nicht bezahlt, nennt ihn **Geht der Zeitraum auf?**. Die Zahl der Tage, und wie weit zurück Tage angeboten werden, lässt sich in den Einstellungen des Arbeitsbereichs ändern.
 - Dafür brauchen Sie **Rechnungen ausstellen & Zahlungen zuordnen**. Ordnen zwei Personen dieselbe Bewegung gleichzeitig zu, wird sie nur einmal bezahlt.
+
+<!-- anchor: user.money.bank.payouts -->
+### Auszahlung eines Zahlungsdienstes
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Kunden zahlen mit PayPal, mit Karte oder über einen anderen Dienst, und Sie erfassen jede Zahlung an ihrem Tag. Tage später zahlt der Dienst mehrere zusammen aus, abzüglich seiner Gebühr. Die Zahlungen zählen schon, und hier sagen Sie nur, welche davon diese Auszahlung enthält. So zählt nichts doppelt als Ertrag, und die Gebühr ist ein Aufwand.
+
+**Schritte**
+
+1. Erfassen Sie jede Zahlung an dem Tag, an dem der Kunde bezahlt hat, mit dem Zahlungsweg, etwa **PayPal**: siehe [Eine eingegangene Zahlung zuordnen](#eine-eingegangene-zahlung-zuordnen).
+2. Öffnen Sie [Kontoauszüge](https://fdittgen-png.github.io/deskilo/#/money/bank) und tippen Sie auf die Auszahlung. Passt genau eine Auswahl von Zahlungen zu ihrem Betrag abzüglich einer kleinen Gebühr, öffnet sich **Auszahlung bereits erfasster Zahlungen** von selbst, und diese Zahlungen sind gewählt. Sonst tippen Sie auf **Keine Rechnung** und dann auf **Auszahlung bereits erfasster Zahlungen**. In einem breiten Fenster stehen die passenden Zahlungen neben der Bewegung.
+3. Haken Sie die Zahlungen an, die diese Auszahlung enthält. Darunter steht, was Sie gewählt haben und was angekommen ist.
+4. Ist weniger angekommen, haken Sie **Der Zahlungsdienst hat 2,57 € als Gebühr behalten: als Kosten buchen** an.
+5. Tippen Sie auf **Diese Zahlungen zuordnen**.
+
+**Gut zu wissen**
+
+- Ein Beispiel: 78,20 € und 60,00 € wurden mit PayPal bezahlt, und PayPal zahlt 135,63 € aus. Wählen Sie beide Zahlungen und die Gebühr von 2,57 €. Die Rechnungen bleiben bezahlt, Ihr Ertrag bleibt, wie er war, und die Gebühr steht unter **Bankspesen**.
+- **Die Rechnung des Dienstes ist schon erfasst.** Könnte eine bezahlte Rechnung für Bankspesen diese Gebühr enthalten, fragt DesKilo, was stimmt: die Gebühr jetzt buchen, oder **Sie ist schon erfasst** mit der Rechnung. Steht sie in der Rechnung, wird sie nicht ein zweites Mal gebucht.
+- Ist mehr angekommen als die gewählten Zahlungen, wählen Sie eine weitere. DesKilo bucht die Differenz nie von selbst.
+- Zahlungen werden bis zu einer Gebühr von 10 Prozent vorgeschlagen. **Höchste Gebühr beim Vorschlagen einer Auszahlung** in den Einstellungen des Arbeitsbereichs ändert das. Selbst wählen können Sie die Zahlungen immer.
+- Bargeld steht nicht in der Liste, ebenso wenig eine Zahlung, die schon eine andere Bewegung gebracht hat. Für einen mit DesKilo verbundenen Dienst nehmen Sie **Eine Auszahlung eines Anbieters ist eingegangen**: Sein Bericht nennt die Zahlungen.
+- **So nehmen Sie es zurück:** Tippen Sie erneut auf die Bewegung, geben Sie einen Grund an und tippen Sie auf **Zurücknehmen**. Die Bewegung ist wieder offen, und eine mit ihr gebuchte Gebühr entfällt; die Zahlungen und eine Rechnung bleiben. In einem abgeschlossenen Zeitraum der Bücher geht das nicht.
+- **Haben Sie eine solche Auszahlung früher als „Zinsen oder anderer Ertrag“ gebucht?** Dann zählt sie doppelt. Machen Sie diese Buchung zuerst rückgängig: Tippen Sie auf die Bewegung und dann auf das Symbol zum Rückgängigmachen neben der Buchung. Danach wählen Sie hier die Zahlungen.
+- Dafür brauchen Sie **Rechnungen ausstellen & Zahlungen zuordnen**.
+
+<!-- anchor: user.money.bank.own -->
+### Eigenes Geld eingelegt oder entnommen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie legen eigenes Geld in den Betrieb ein oder nehmen welches für sich heraus. Das ist kein Ertrag und keine Kosten. Hier gebucht steht es in Ihren Büchern, und das Bankkonto in der Datei für die Buchhaltung endet beim Saldo, den Ihre Bank nennt.
+
+**Schritte**
+
+1. Öffnen Sie [Kontoauszüge](https://fdittgen-png.github.io/deskilo/#/money/bank) und tippen Sie auf die Bewegung.
+2. Tippen Sie auf **Keine Rechnung**. Bei einem Geldeingang tippen Sie auf **Eigenes Geld eingelegt**, bei einem Geldausgang auf **Eigenes Geld entnommen**.
+3. Lesen Sie, auf welches Konto es in den Büchern geht. Ist noch keines gewählt, sagt es die Seite. Tippen Sie auf **Konten vervollständigen**, legen Sie das vorgeschlagene Konto an oder wählen Sie ein anderes neben **Eigenes Geld des Inhabers**, und gehen Sie zurück.
+4. Fügen Sie eine **Notiz** hinzu, wenn Sie möchten, und tippen Sie auf die Schaltfläche mit dem Betrag, zum Beispiel **5.000,00 € buchen als Eigenes Geld eingelegt**.
+
+**Gut zu wissen**
+
+- Das Ergebnis und die Umsatzsteuererklärung ändern sich nicht. Die Zahlen des Betriebs nennen es neben Erträgen und Kosten und zählen es in keinem von beiden.
+- Das vorgeschlagene Konto hängt von Ihrem Land ab und von der **Rechtsform** unter [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity). Es ist ein Vorschlag: Fragen Sie Ihren Steuerberater. Nichts geht auf ein Konto, das niemand gewählt hat. Solange keines gewählt ist, wird eine Datei für die Buchhaltung, die eigenes Geld enthält, nicht erstellt und nennt den Grund.
+- Eine Bewegung, die Sie früher als **Privat** beiseitegelegt haben, bleibt, wie sie ist, und steht nicht in den Büchern. Soll sie hinein, tippen Sie darauf und buchen Sie sie als eigenes Geld. Keine andere Bewegung ändert sich.
+- Zum Zurücknehmen tippen Sie auf die Bewegung, dann auf das Symbol zum Rückgängigmachen neben der Buchung, und sagen, warum. In einem abgeschlossenen Zeitraum der Bücher wird nichts gebucht und nichts zurückgenommen. Ein Geldeingang erfordert **Rechnungen ausstellen & Zahlungen zuordnen**, ein Geldausgang **Zahlungen an Mitglieder erfassen**.
+
+> **Achtung** Geld, das von einem Bankkonto des Betriebs auf ein anderes geht, ist kein eigenes Geld. Tippen Sie auf die ausgehende Bewegung und paaren Sie die beiden: siehe [Bankbewegungen zuordnen](#bankbewegungen-zuordnen).
+
+**Siehe auch:** [Die Buchhaltung](#die-buchhaltung) · [Bankbewegungen zuordnen](#bankbewegungen-zuordnen)
 
 <!-- anchor: user.money.use.catalogue -->
 ### Katalog der Mitgliedschaften und Karten
@@ -4611,7 +4666,7 @@ Ein Auftrag darf unfertig warten wie ein Angebot: **Entwurf speichern** behält 
 
 Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ändern** eine weitere Revision zum Bearbeiten und Bestätigen, **Entwurf verwerfen** gibt eine Revision auf, die Sie nicht mehr wollen (ein nie bestätigter Auftrag verschwindet mit ihr), und **Auftrag stornieren** zieht einen bestätigten Auftrag zurück, mit dem Grund, den Sie angeben. Ein bestätigter Auftrag wird nie gelöscht. Jede Position behält den Preis, zu dem sie bestätigt wurde, auch wenn Sie Menge, Tag oder Text ändern. Nur eine neue Position oder eine, deren Artikel, Variante oder Einheit Sie ändern, nimmt den hinterlegten Preis des Tages. Soll eine unveränderte Position den Preis des Tages erhalten, wählen Sie unter ihrem Preis **Hinterlegten Preis übernehmen**.
 
-**Wo er steht.** Ein noch nicht bestätigter Auftrag zeigt **Offen**, ein zurückgezogener **Storniert**. Ein bestätigter Auftrag sagt in der ersten Zeile seiner Seite und in der Liste, was geliefert und was noch zu zahlen ist, zum Beispiel **12 von 20 geliefert · nicht berechnet** oder **Geliefert · INV-0098, 288,00 € zu zahlen**, und **Erledigt**, sobald alles geliefert und bezahlt ist. Ein Auftrag nur mit Dienstleistungen sagt nichts von einer Lieferung, und Waren in verschiedenen Einheiten werden als Positionen gezählt. Ein Auftrag, dessen Änderung noch nicht bestätigt ist, zeigt in der Liste **Revision 2 im Entwurf** und auf seiner Seite **Bestätigt · Änderung offen**: seine bestätigte Revision gilt, bis die Änderung bestätigt oder verworfen ist. Die Filter über der Liste wählen nach Stand und sagen, wie viele Aufträge jeder umfasst. Im Auftrag sagt **Verlauf**, wer ihn angelegt, jede Änderung begonnen, jede Revision bestätigt, geliefert, in Rechnung gestellt oder storniert hat, und wann, das Neueste zuerst; **Frühere anzeigen** ergänzt die Ereignisse davor. Eine Lieferung und die Rechnung, die dort stehen, sind Links: die Lieferung führt zu ihrer Zeile auf derselben Seite, die Rechnung zu ihrer eigenen Seite.
+**Wo er steht.** Ein noch nicht bestätigter Auftrag zeigt **Offen**, ein zurückgezogener **Storniert**. Ein bestätigter Auftrag sagt in der ersten Zeile seiner Seite und am Handy auf seiner Karte in der Liste, was geliefert und was noch zu zahlen ist, zum Beispiel **12 von 20 geliefert · nicht berechnet** oder **Geliefert · INV-0098, 288,00 € zu zahlen**, und **Erledigt**, sobald alles geliefert und bezahlt ist. In der Tabelle eines breiteren Fensters ist der Stand ein Wort, zum Beispiel **Bestätigt**, **In Rechnung gestellt** oder **Erledigt**; was geliefert und was noch zu zahlen ist, steht in den Spalten **Lieferung** und **Zahlung** oder, wo das Fenster dafür keinen Platz hat, im Menü **⋯** der Zeile. Ein Auftrag nur mit Dienstleistungen sagt nichts von einer Lieferung, und Waren in verschiedenen Einheiten werden als Positionen gezählt. Ein Auftrag, dessen Änderung noch nicht bestätigt ist, zeigt in der Liste **Revision 2 im Entwurf** und auf seiner Seite **Bestätigt · Änderung offen**: seine bestätigte Revision gilt, bis die Änderung bestätigt oder verworfen ist. Die Filter über der Liste wählen nach Stand und sagen, wie viele Aufträge jeder umfasst. Im Auftrag sagt **Verlauf**, wer ihn angelegt, jede Änderung begonnen, jede Revision bestätigt, geliefert, in Rechnung gestellt oder storniert hat, und wann, das Neueste zuerst; **Frühere anzeigen** ergänzt die Ereignisse davor. Eine Lieferung und die Rechnung, die dort stehen, sind Links: die Lieferung führt zu ihrer Zeile auf derselben Seite, die Rechnung zu ihrer eigenen Seite.
 
 **Vom angenommenen Angebot zur bezahlten Rechnung.** Die Seite eines Angebots und eines Auftrags bietet den nächsten Schritt als gefüllte Schaltfläche an und daneben einen weiteren Schritt, den Sie gehen können. Ein gesendetes Angebot bietet **Antwort festhalten** an. Ein angenommenes Angebot mit Waren bietet **Auftrag anlegen** an, solange Aufträge eingeschaltet sind, und daneben **Dieses Angebot berechnen**; eines nur mit Dienstleistungen bietet zuerst **Dieses Angebot berechnen** an. Ein bestätigter Auftrag, von dem noch Waren zu liefern sind, bietet zum Beispiel **Liefern · noch 12 von 20** an und daneben **Diesen Auftrag berechnen**; ist nichts mehr zu liefern oder enthält er nur Dienstleistungen, bietet er **Diesen Auftrag berechnen** an. Ein berechneter und gelieferter Auftrag bietet **Rechnung öffnen** an. Wer keine Rechnungen ausstellen darf, findet für diese Schritte keine Schaltfläche: die Seite nennt den nächsten Schritt und sagt, wer ihn gehen kann.
 
@@ -4996,7 +5051,7 @@ Auf einem Angebot und auf einer Rechnung ohne Monat kann jede Zeile aus Ihrem Le
 
 Sie stellen Waren jetzt in Rechnung und übergeben sie später, auf einmal oder in Teilen, oder Sie liefern sie auf ein angenommenes Angebot, bevor Sie es in Rechnung stellen.
 
-Mit eingeschalteten **Warenlieferungen** (unter dem Lager) bucht das Ausstellen einer Rechnung nichts aus dem Lager aus: jede Warenzeile behält ihre Menge **Zu liefern**. Die ausgestellte Rechnung und das angenommene Angebot führen ihre Warenzeilen mit dem, was von jeder noch übrig ist, und wer Rechnungen ausstellt, drückt **Liefern**, gibt ein, was jetzt je Zeile geht, und bestätigt. Eine Zeile nimmt nicht mehr, als übrig ist; eine Menge von null wird einfach nicht geliefert. Die Waren verlassen das Lager mit der Lieferung, so wie die Rechnung sie früher ausbuchte, und die Lieferungen stehen unter den Zeilen. Auf ein Angebot gelieferte Waren zählen, wenn das Angebot zur Rechnung wird, die dann nichts mehr ausbucht. Eine Gutschrift auf eine Zeile bringt nur zurück, was geliefert wurde. Wenn Sie die Rechnung stornieren, sagen Sie für jede gelieferte Zeile, ob ihre Ware zurück ist: siehe [Ware einer stornierten Rechnung](#ware-einer-stornierten-rechnung).
+Mit eingeschalteten **Warenlieferungen** (unter dem Lager) bucht das Ausstellen einer Rechnung nichts aus dem Lager aus: jede Warenzeile behält ihre Menge **Zu liefern**. Die ausgestellte Rechnung und das angenommene Angebot führen ihre Warenzeilen mit dem, was von jeder noch übrig ist, und wer Rechnungen ausstellt, drückt **Liefern**, gibt ein, was jetzt je Zeile geht, und bestätigt. Eine Zeile nimmt nicht mehr, als übrig ist; eine Menge von null wird einfach nicht geliefert. Die Waren verlassen das Lager mit der Lieferung, so wie die Rechnung sie früher ausbuchte, und die Lieferungen stehen unter den Zeilen. Auf ein Angebot gelieferte Waren zählen, wenn das Angebot zur Rechnung wird, die dann nichts mehr ausbucht. Eine Gutschrift auf eine Zeile nimmt zuerst, was noch nicht geliefert ist: Dafür kommt nichts zurück, die Zeile sagt, wie viele **vor der Lieferung gutgeschrieben** sind, und so viel weniger ist zu liefern. Nur was darüber hinausgeht, kommt vom Kunden zurück. Wenn Sie die Rechnung stornieren, sagen Sie für jede gelieferte Zeile, ob ihre Ware zurück ist: siehe [Ware einer stornierten Rechnung](#ware-einer-stornierten-rechnung).
 
 Manche Kunden wünschen auf jeder Einheit, die sie erhalten, einen eigenen Code. Das schalten Sie beim eigenen Code des Kunden für den Artikel ein: Öffnen Sie den Code auf der Seite des Artikels unter **Codes der Kunden** oder in den Daten des Kunden unter **Eigene Codes**, schalten Sie **Bevorzugter Code** ein und dann **Ein Code auf jeder Einheit**. Bei der Lieferung stehen unter einer solchen Zeile dann **Code jeder Einheit** und wie viele schon da sind, etwa 2 von 3: Scannen oder tippen Sie einen Code und drücken Sie die Eingabetaste, dann den nächsten, oder fügen Sie eine ganze Liste ein. Die Codes sind die Nummern des Kunden und werden nicht unter Ihren eigenen gesucht; jeder darf in einer Lieferung einmal stehen, und es braucht so viele, wie Einheiten hinausgehen. Danach nennt die Zeile in der Liste der **Lieferungen** zum Beispiel 3 Codes; öffnen Sie sie, um sie zusammen zu kopieren, oder wählen Sie **Etiketten drucken**: ein Etikett je Einheit mit dem Namen des Artikels und dem Code als Barcode, in den Etikettengrößen, die Sie schon nutzen, ohne Preis. Ein Code, der in keinen Barcode passt, wird als Text gedruckt, und das Fenster sagt es vorher. In der Demo wünscht Atelier Lumi auf jeder Tasse einen Code.
 
@@ -5603,7 +5658,7 @@ Jedes Element liegt auf dem Raster der darüber gewählten Breite. Drücken Sie 
 
 An der Kasse folgen diese Elemente dem Verkauf. **Summe und Rückgeld** zeigt den zu zahlenden Betrag und, sobald ein Verkauf bar bezahlt ist, das Rückgeld. Der Warenkorb zeigt, wie viele Positionen der Verkauf hat und was sie ergeben; die Positionen ändern Sie im Warenkorb neben den Tasten. **Vorgeschlagene Scheine** bietet die Scheine an, die ein Kunde geben kann: Tippen Sie auf einen, wird der Verkauf damit bar bezahlt, und die Kasse nennt das Rückgeld. Das Scanfeld sitzt in seinem Element; ein Layout ohne dieses behält das Scanfeld über den Tasten.
 
-**Studiokarten** zeigt eine Taste für jede Karte, Probestunde oder Einzelstunde, die der Betrieb an der Kasse verkauft, wenn die Funktion **Sitzungskarten** eingeschaltet ist. Ein Produkt erscheint erst, wenn es den Artikel nennt, als den es **An der Kasse verkauft als** wird (Stammdaten › Karten und Mitgliedschaften). Ein Tippen bucht es wie einen Artikel; wählen Sie zuerst den Kunden, denn die Karte gehört ihm, sobald der Verkauf bezahlt ist.
+**Studiokarten** zeigt eine Taste für jede Karte, Probestunde oder Einzelstunde, die der Betrieb an der Kasse verkauft, wenn die Funktion **Sitzungskarten** eingeschaltet ist. Ein Produkt erscheint erst, wenn es den Artikel nennt, als den es **An der Kasse verkauft als** wird (Stammdaten › Karten und Mitgliedschaften). Ein Tippen bucht es wie einen Artikel; wählen Sie zuerst den Kunden, denn die Karte gehört ihm, sobald der Verkauf bezahlt ist. An einen Kunden, der ausgetreten ist, wird keine Karte verkauft: Die Kasse sagt es vor der Zahlung.
 
 <!-- anchor: user.money.till-layout.preview -->
 #### Vorschau
@@ -5617,7 +5672,7 @@ Die Vorschau zeigt die Seite in der gewählten Breite so, wie die Kasse sie anor
 
 Sie verkaufen an der Kasse und die Verbindung geht verloren: Sie möchten weiter verkaufen und sicher sein, dass nichts verloren geht oder doppelt gezählt wird.
 
-Schalten Sie **Offline verkaufen, nur bar** ein (die Funktion Kassensitzungen wird vorausgesetzt). Bekommt ein Aufruf an den Server keine Antwort, meldet die Kasse **Offline – nur Barzahlung. Die Verkäufe bleiben auf diesem Gerät und werden gesendet, sobald die Verbindung wieder da ist.** und verkauft weiter, nur gegen Bargeld, zu den Preisen, die sie zuletzt online kannte; ein Artikel ohne Preis auf dem Gerät wird nicht verkauft. Jeder Verkauf bleibt auf dem Gerät unter der nächsten Nummer seiner Kassensitzung; der Beleg trägt **Offline erfasst** mit dieser Nummer und **Nicht signiert. Der Beleg wird an den Server gesendet, sobald die Verbindung wieder da ist.** – eine Belegnummer erhält er erst, wenn der Server ihn empfangen hat.
+Schalten Sie **Offline verkaufen, nur bar** ein (die Funktion Kassensitzungen wird vorausgesetzt). Bekommt ein Aufruf an den Server keine Antwort, meldet die Kasse **Offline – nur Barzahlung. Die Verkäufe bleiben auf diesem Gerät und werden gesendet, sobald die Verbindung wieder da ist.** und verkauft weiter, nur gegen Bargeld, zu den Preisen, die sie zuletzt online kannte; ein Artikel ohne Preis auf dem Gerät wird nicht verkauft. Auch eine Karte wird nicht verkauft, denn ein Verkauf auf dem Gerät nennt keinen Kunden, dem sie gehören würde. Jeder Verkauf bleibt auf dem Gerät unter der nächsten Nummer seiner Kassensitzung; der Beleg trägt **Offline erfasst** mit dieser Nummer und **Nicht signiert. Der Beleg wird an den Server gesendet, sobald die Verbindung wieder da ist.** – eine Belegnummer erhält er erst, wenn der Server ihn empfangen hat.
 
 Die Kasse sucht ihre Verbindung von selbst wieder, **Verbindung jetzt suchen** tut es sofort. Ist die Verbindung zurück, werden die Verkäufe der Reihe nach gesendet, jeder unter der Nummer, mit der er entstand; ein bereits empfangener Verkauf wird also nie doppelt gezählt. Die Kasse sagt dann, wie viele erfasst wurden und, für jeden vom Server abgelehnten Verkauf, warum (zum Beispiel: der Preis hat sich stärker geändert als erlaubt, oder der Artikel wird nicht mehr verkauft); das Bargeld eines abgelehnten Verkaufs bleibt in der Kassenzählung. Wurde die Sitzung inzwischen geschlossen, sagt die Kasse: „Die Sitzung wurde geschlossen: Diese Verkäufe bleiben für eine Leitung auf dem Gerät.“ Die Verkäufe bleiben auf dem Gerät, bis eine Leitung sie bearbeitet hat.
 
@@ -6672,7 +6727,7 @@ Stammdaten sind die Listen, mit denen Ihr Unternehmen eingerichtet ist und die s
 
 **Fachkräfte**: siehe [Fachkräfte](#fachkräfte).
 
-**Nummernkreise**: wie jedes Journal seine Belege nummeriert (Präfix, Datum, Stellen, Neustart des Zählers), wenn die Funktion **Nummernkreise** eingeschaltet ist und Sie **Tarife und Abrechnungsregeln verwalten** dürfen. Die Karte öffnet [Nummernkreise](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences).
+**Nummernkreise**: wie jedes Journal seine Belege nummeriert (Präfix, Datum, Stellen, Neustart des Zählers), wenn die Funktion **Nummernkreise** eingeschaltet ist und Sie **Tarife und Abrechnungsregeln verwalten** dürfen. Die Karte öffnet [Nummernkreise](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences). Hat ein Nummernkreis seine Stellen fast aufgebraucht, sagt seine Karte, ab welcher Nummer es eine Stelle mehr ist.
 
 **Aufbewahrungsrichtlinien** und **Datenspeicher**, wenn das Unternehmen seine Datenschutzverzeichnisse führt (siehe [Datenschutzverzeichnisse](#datenschutzverzeichnisse)).
 
@@ -6835,6 +6890,7 @@ Eine Woche ist nicht wie die anderen: Eine Lehrkraft fehlt, ein Raum ist belegt,
 
 - Wer den Termin gebucht hat, den Sie verlegen, zieht mit um und wird einmal informiert, außer die **Hinweise zu Einheiten** sind ausgeschaltet. Unter **Prüfen** können Sie es anders wählen: **Kurs unverändert lassen**, **Mit den Gebuchten verlegen** oder **Für die Gebuchten absagen**, was zurückgibt, womit der Platz bezahlt wurde. Eine Änderung für jede Woche lässt gebuchte Termine, wie sie sind.
 - **Veröffentlichen** wendet alle Änderungen an oder keine: Passt eine nicht mehr, bleibt der Entwurf und nennt sie. Danach nennt eine Liste die gebuchten Kurse, die geblieben, verlegt oder abgesagt sind, und jeden Termin, der nicht geändert wurde, weil sein Raum belegt ist.
+- Ein Kurs, der begonnen hat, bleibt, wie er ist, mit seinen Personen und dem, womit sie bezahlt haben, und kein Kurs kommt auf eine Uhrzeit, die vorbei ist: **Prüfen** nennt ihn mit Tag und Uhrzeit, bevor Sie veröffentlichen.
 - **Letzte Woche kopieren** fügt jeden Kurs der Vorwoche hinzu, den der Stundenplan nicht von selbst wiederbringt. Ein schon kopierter Kurs wird nicht noch einmal kopiert.
 - **Nach Projekt** gibt jedem Projekt eine Zeile mit seiner datierten Arbeit; ein Tippen öffnet das Projekt. Angeboten wird es, wer Rechnungen im Verkauf ausstellt.
 
@@ -7987,6 +8043,7 @@ Sie möchten ein Tablet an der Tür, an dem sich Menschen mit einem Badge einche
 - Im Kiosk-Modus zeigt das Tablet nur den Plan. Um ihn zu verlassen, starten Sie das Tablet neu. Um das Konto wieder zu einem normalen Mitglied zu machen, nutzen Sie **Kiosk-Gerät** unter **Einstellungen** auf dem Gerät oder **Kiosk zu Mitglied zurücksetzen** in **Mitglieder & Tarife**.
 - Das Blatt, das sich öffnet, nennt die Regel, der es folgt. An einem Schließtag sagt der Kiosk gleich zu Beginn „Der Workspace ist heute geschlossen“.
 - Das Badge ist die Bestätigung: Es identifiziert das Mitglied, führt die Aktion aus, und der Bildschirm leert sich für die nächste Person. Ein Platz, den jemand anderes hält, zeigt, wer ihn hält, und verweist Sie auf die App.
+- Niemand findet die Auswahl der Person davor. Nach einer Minute ohne Berührung fragt das offene Blatt **Sind Sie noch da?** und schließt sich 15 Sekunden später (beide Zeiten legen Sie im Schritt [Kiosk und Ausweise](https://fdittgen-png.github.io/deskilo/#/setup/step/kiosk) der Einrichtung fest); **Ich brauche mehr Zeit** lässt es länger offen. Gebucht wird ab der Uhrzeit, die es gerade ist, auch wenn das Blatt schon lange offen war, und nach einem nicht erkannten Badge ist alles Gewählte noch da.
 - Wo das Unternehmen über ganze Räume und Etagen entscheidet, wartet eine am Tablet gebuchte Etage auf diese Entscheidung, wie in der App. Das Tablet sagt dann **Gebucht. Das Unternehmen entscheidet noch darüber.**
 - Badges haben ihre eigenen Funktionen, **RFID-/NFC-Badges** und QR-Badges, beide unter **Kiosk-Modus**.
 - Ein Wand-Tablet lässt sich hier nicht zeigen: Der Kiosk startet nur auf einem Gerät, das als solches markiert ist.
@@ -8243,6 +8300,8 @@ Sie möchten eine vorbereitete Konfiguration nutzen, ohne zu verlieren, was Sie 
 
 - Was Sie selbst unter demselben Namen angelegt haben, bleibt, wie es ist, und die Vorschau nennt es.
 - Haben Sie etwas umbenannt oder entfernt, das eine frühere Version mitgebracht hat, nennt die Vorschau es unter „Hier umbenannt oder entfernt“. Kreuzen Sie diesen Teil an, kommt es noch einmal hinzu, neben dem, was Sie haben.
+- Eine Funktion, die Sie nutzen, wird nie ausgeschaltet. Was in der Konfiguration eingeschaltet ist, kommt hinzu.
+- Über der Schaltfläche sagt die App, was nicht mitkommt: Preise in einer anderen Währung und Steuersätze eines anderen Landes. Die Dinge selbst kommen an; wählen Sie danach ihren Steuersatz.
 - Was ohne Preis ankommt, bleibt ausgeschaltet, bis Sie einen festlegen. Danach nennt **Nicht übernommen**, was nicht angekommen ist, und **Hier noch zu tun**, was noch offen ist.
 - Ist eine neuere Version da, sagt es die Karte und nennt die Version, die Sie verwenden. **Neuerungen ansehen** öffnet dieselbe Vorschau: Nichts wird von selbst aktualisiert. Ein Platz, der in der neuen Version anders heißt, kommt neben dem alten hinzu.
 
@@ -10397,6 +10456,7 @@ Sie öffnen die Rechnungsstellung und sehen, was Ihnen geschuldet wird, was als 
 
 - Ein Kunde mit Vermietungen bis heute, die auf keiner Rechnung stehen, hat unter **Zu tun** einen eigenen Eintrag: Name, Anzahl der Vermietungen, Betrag und **Abrechnen**. Die Schaltfläche öffnet eine neue Rechnung mit diesen Vermietungen; die Seite des Kunden zeigt dieselbe Zeile. Spätere Termine einer wiederholten Vermietung warten, bis ihr Tag gekommen ist.
 - Eine Rechnung, die nicht von selbst ausgestellt wurde, hat einen Eintrag unter **Zu tun**; geplante Ausgaben und Läufe, die nicht durchgelaufen sind, haben einen zweiten. **Gründe anzeigen** öffnet die Liste: der Kunde, der Monat, der Grund und eine Schaltfläche. **Kunde öffnen** führt zur fehlenden Adresse; zurück in der Liste tippen Sie auf **Ausstellen**. Die Zeile verschwindet, sobald die Rechnung da ist. Siehe [Rechnungsplan](#rechnungsplan).
+- **Berechnet im** zählt dieselben Rechnungen wie die Übersicht, die Geschäftsanalyse und das Rechnungsregister und zieht die im Monat ausgestellten Gutschriften ab: Eine Rechnung zählt in ihrem Abrechnungsmonat und, wenn sie keinen hat, im Monat der Ausstellung. Das aus einer Zahl geöffnete Register listet die Rechnungen dahinter.
 - Eine Gutschrift, die der Betrieb schuldet, zählt nie zu dem, was Ihnen geschuldet wird: Sie wartet in **Erstattungen auszahlen**.
 - Jeder Status ist ein Wort und eine Farbe: **Heute fällig**, **Zahlung eingegangen · zuzuordnen**, **Wartet auf die Bestätigung des Kunden**, **Angehalten**. Eine Rechnung ist ab dem Tag nach ihrer Fälligkeit überfällig: Erst dann zählt sie die Tage, und erst dann wird eine Mahnung angeboten.
 - Ihre eigenen Rechnungen finden Sie in Ihren Finanzen unter **Meine eigenen Rechnungen**.
@@ -11237,6 +11297,8 @@ Sie sehen sich an, wie der Workspace abschneidet.
 **Gut zu wissen**
 
 - Sie sehen nur Analysen, die Sie lesen dürfen.
+- Fakturiert ist alles, was der Betrieb in Rechnung gestellt hat, auf jeder Seite derselbe Betrag. Eine Rechnung zählt in ihrem Abrechnungsmonat; eine ohne Abrechnungsmonat, etwa eine einzelne Rechnung oder die eines Auftrags, im Monat der Ausstellung. Eine Gutschrift wird im Monat ihrer Ausstellung abgezogen, und die Zeile unter der Zahl nennt sie; ein Monat, in dem nur gutgeschrieben wurde, liegt unter null. Eine stornierte Rechnung und ihre Gutschrift zählen nicht.
+- Zahlen vergangener Monate können sich durch diese Regel ändern: Bisher ließen einige Seiten eine Rechnung ohne Abrechnungsmonat weg.
 - Eingenommen sind Zahlungen, die Rechnungen zugeordnet sind. Es ist kein Gewinn: Es sind keine Kosten in der Zahl.
 - Was Sie an der Kasse verkauft haben, steht in einer eigenen Zeile unter **Fakturiert**, Korrekturen abgezogen; was die Kasse eingenommen hat, unter **Eingenommen**. Beides ist in der Zahl darüber nicht enthalten. Eine an der Kasse bezahlte Rechnung steht unter **Eingenommen** und nicht in der Zeile.
 - Der laufende Zeitraum ist unvollständig; seine Zahlen ändern sich noch.
@@ -11338,7 +11400,7 @@ Sie möchten einen Ort zum Ausprobieren, ohne die echten Buchungen und Rechnunge
 
 - Die Testseite heißt **Test — zum Ausprobieren**. Die echte Seite heißt **Echt — die Rechnungen sind geschuldet**.
 - Jedes auf der Testseite gedruckte Dokument trägt ein Wasserzeichen, damit es nicht mit einem echten verwechselt wird.
-- **Zwilling anlegen** erscheint nur, wenn die Funktion **Umgebungspaare** eingeschaltet ist, und nur für den Inhaber. Das Ausspielen zwischen den Seiten liegt bei den Inhabern der Deploy-Berechtigungen.
+- **Zwilling anlegen** erscheint nur, wenn die Funktion **Umgebungspaare** eingeschaltet ist, und nur für Inhaber oder Mitinhaber. Das Ausspielen zwischen den Seiten liegt bei den Inhabern der Deploy-Berechtigungen.
 - Mitglieder, Buchungen, Rechnungen und Zahlungen werden nie zwischen den Seiten kopiert.
 
 **Siehe auch:** [Eine Seite betreten](#die-echte-oder-die-testseite-betreten) · [Ein Testspace](#wofür-ein-testspace-da-ist)
@@ -11379,7 +11441,7 @@ Sie wollen Preise, Regeln oder den Plan ändern und zuerst die Wirkung sehen. Tu
 
 **Gut zu wissen**
 
-- Der Schalter **Art des Space** in den [Einstellungen](https://fdittgen-png.github.io/deskilo/#/settings) (unter **Governance**) sagt, welche Art ein Space ist. Nur Inhaber sehen ihn.
+- Der Schalter **Art des Space** in den [Einstellungen](https://fdittgen-png.github.io/deskilo/#/settings) (unter **Governance**) sagt, welche Art ein Space ist. Nur Inhaber und Mitinhaber sehen ihn.
 - Wenn Sie einen Space für echt erklären, fragt die App **Diesen Space für echt erklären?** — das Banner verschwindet und Dokumente verlieren ihr Wasserzeichen. Bereits ausgestellte Rechnungen behalten das Wasserzeichen, das sie hatten.
 - Erklären Sie einen Space nur dann für echt, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind.
 - **Als zweite Person entscheiden (Testseite)**: Auf einer Testseite, die nie echt war, trifft ihr Inhaber die Entscheidungen, die sonst auf eine zweite Person warten: eine Anfrage, eine Lieferantenrechnung, eine Zahlung, eine Forderung, eine Gutschrift. Die Seite nennt, wer auf der echten Seite entscheiden würde, und der Verlauf hält fest, dass allein auf der Testseite entschieden wurde. Ein Space, der einmal echt war, fragt weiter seine zweite Person, auch nachdem er auf Test umgestellt wurde.
@@ -11446,11 +11508,12 @@ Sie möchten auf einen Blick sehen, was der Space in Rechnung gestellt und einge
 **Schritte**
 
 1. Öffnen Sie die [Lage des Arbeitsbereichs](https://fdittgen-png.github.io/deskilo/#/money/status). Wählen Sie die Monate bei **Von** und **Bis**.
-2. Lesen Sie **Fakturiert**, **Gutschriften**, **Zugeordnete Zahlungen**, **Eingegangene Zahlungen**, **Erstattete Ausgaben**, **Umgelegte Ausgaben** und **Gewährte Gutschriften**; **Netto** fasst es zusammen. Tippen Sie auf den Drucker, um die **Lage drucken**.
+2. Lesen Sie **In Rechnung gestellt**, **Abgezogene Gutschriften**, **Zugeordnete Zahlungen**, **Eingegangene Zahlungen**, **Erstattete Ausgaben**, **Umgelegte Ausgaben** und **Gewährte Gutschriften**; **Netto** fasst es zusammen. Tippen Sie auf den Drucker, um die **Lage drucken**.
 3. Wählen Sie für die Jahresdatei in den Rechnungsexporten **Jahresarchiv (zip)**.
 
 **Gut zu wissen**
 
+- **In Rechnung gestellt** ist, was auch jede andere Seite für diese Monate sagt: Die Gutschriften sind schon abgezogen und stehen daneben.
 - **Netto** ist weder ein Gewinn noch ein Kontostand. Zugeordnete und eingegangene Zahlungen überschneiden sich, addieren Sie sie also nicht.
 - Die Lage erscheint, wenn die Funktion **Lage des Arbeitsbereichs** eingeschaltet ist.
 - Ein Test-Space erzeugt mit DEV gekennzeichnete Dateien: Sie sind nicht die echten Bücher.
@@ -11633,7 +11696,7 @@ Sie entscheiden, welche Dienste ein Workspace Assistenten anbietet.
 1. Öffnen Sie den [Assistentenzugriff](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Schalten Sie **Assistentendienste anbieten** ein.
 3. Wählen Sie unter **Daten, auf die ein Assistent zugreifen darf** **Nur eigene Daten** oder **Ganzer Arbeitsbereich**.
-4. Haken Sie die Vorgänge an, in Gruppen: **Eigene Buchungen und Konto**, **Finanzanfragen**, **Mitgliedschaftsanfragen**, **Freigaben**, **Kurse, Termine und Kunden**.
+4. Haken Sie die Vorgänge an, in Gruppen: **Eigene Buchungen und Konto**, **Finanzen**, **Mitgliedschaftsanfragen**, **Freigaben**, **Einrichtung des Raums**, **Kurse, Termine und Kunden**.
 5. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**

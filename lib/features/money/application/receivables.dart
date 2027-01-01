@@ -83,6 +83,7 @@ class Receivable {
     this.paidMinor = 0,
     this.creditedMinor = 0,
     this.creditsInvoice = false,
+    this.countedMonth,
   });
 
   /// This invoice with [open] as what is still due on it: the server's
@@ -115,6 +116,7 @@ class Receivable {
     paidMinor: paidMinor,
     creditedMinor: creditedMinor,
     creditsInvoice: creditsInvoice,
+    countedMonth: countedMonth,
     openMinor: open,
   );
 
@@ -201,6 +203,9 @@ class Receivable {
 
   /// Whether it names an invoice it credits, which tells a credit note of zero from an invoice of zero.
   final bool creditsInvoice;
+
+  /// The month (`2026-05`) it counts in as invoiced (`invoiced_months.dart`); null: a draft, a voided one, a settlement.
+  final String? countedMonth;
 
   /// Whether it is a credit note, by the rule the documents follow (`Invoice.isCreditNote`).
   bool get isCreditNote => totalMinor < 0 || (totalMinor == 0 && creditsInvoice);

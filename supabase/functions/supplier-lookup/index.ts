@@ -19,7 +19,7 @@
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { readBoundedText } from "../_shared/body.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { CORS, preflight } from "../_shared/cors.ts";
 import { logLine } from "../_shared/log.ts";
 import { ok, refuse } from "../_shared/respond.ts";

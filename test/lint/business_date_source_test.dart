@@ -15,6 +15,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../tool/lib_roots.dart';
 import 'literal_ratchet.dart';
 
 final _deviceDate = LiteralKind(
@@ -44,12 +45,12 @@ int _throughVariables(File file) {
   return n;
 }
 
-/// The layers whose dates are counted: domain and presentation since #4322, and since #4426 providers, application and
-/// the app's own wiring, where the same device date was being made.
+/// The layers whose dates are counted: domain and presentation since #4322, since #4426 providers, application and the
+/// app's own wiring, where the same device date was being made, and since #5858 the packages.
 bool _counted(File f) {
   final path = f.path;
   if (path.endsWith('.g.dart') || path.endsWith('.freezed.dart')) return false;
-  if (path.contains('lib/app/')) return true;
+  if (path.startsWith('packages/') || path.contains('lib/app/')) return true;
   if (!path.contains('lib/features/')) return false;
   return ['/domain/', '/presentation/', '/providers/', '/application/'].any(path.contains);
 }
@@ -99,7 +100,7 @@ void main() {
   });
 
   test('dates made off the device clock only fall, per file, and a file not on the list holds none', () {
-    final files = filesUnder(['lib/features', 'lib/app']).where(_counted);
+    final files = filesUnder(['lib/features', 'lib/app', ...packageLibRoots()]).where(_counted);
     final perFile = {...countLiterals(files, [_deviceDate])[_deviceDate.name]!};
     for (final f in files) {
       final more = _throughVariables(f);

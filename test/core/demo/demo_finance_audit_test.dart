@@ -246,9 +246,11 @@ void main() {
             expect(d.submittedAt == null || !d.submittedAt!.isAfter(now), isTrue,
                 reason: d.id);
             expect(d.currency, currency, reason: d.id);
-            final net = d.lines.fold(0, (int n, l) => n + l.netCents);
-            final vat = d.lines.fold(0, (int n, l) => n + l.vatCents);
-            expect(d.totalNetCents, net, reason: d.id);
+            // what was sold, and its VAT less the VAT of what was bought
+            final sold = d.lines.where((l) => !l.isInput);
+            final bought = d.lines.where((l) => l.isInput);
+            final vat = sold.fold<int>(0, (n, l) => n + l.vatCents) - bought.fold<int>(0, (n, l) => n + l.vatCents);
+            expect(d.totalNetCents, sold.fold(0, (int n, l) => n + l.netCents), reason: d.id);
             expect(d.totalVatCents, vat, reason: d.id);
             for (final l in d.lines) {
               expect(l.netCents + l.vatCents, l.grossCents, reason: '${d.id} ${l.percent}');
@@ -321,14 +323,17 @@ void main() {
           throw StateError('no member to invoice for $period');
         }
 
+        // the Demo opens with the invoices of this year it starts with; the next one follows them
+        final had = money.invoices.where((i) => i.number.startsWith('INV-${now.year}-')).length;
+        String numbered(int n) => 'INV-${now.year}-${'$n'.padLeft(4, '0')}';
         final preview = await money.numbering.previewDocumentNumber('ws-1', 'invoice');
         final first = await issue();
         expect(first.issuedAt, now);
-        expect(first.number, 'INV-${now.year}-0001');
+        expect(first.number, numbered(had + 1));
         expect(first.number, preview);
         // Before any configuration the preview counts on with the issuing.
         final next = await money.numbering.previewDocumentNumber('ws-1', 'invoice');
-        expect(next, 'INV-${now.year}-0002');
+        expect(next, numbered(had + 2));
         final again = await issue();
         expect(again.number, next);
         // A configured series: its prefix and counter, the Demo's year.

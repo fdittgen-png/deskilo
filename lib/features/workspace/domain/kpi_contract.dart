@@ -23,10 +23,12 @@ import 'kpi_descriptor.dart';
 import 'kpi_finance_till.dart';
 import 'kpi_overview.dart';
 import 'kpi_purchases.dart';
+import 'kpi_same_days.dart';
 
 export 'kpi_descriptor.dart';
 export 'kpi_finance_till.dart' show FinanceTillKpi;
 export 'kpi_refusals.dart';
+export 'kpi_same_days.dart' show BiSameDays, FinanceSameDaysKpi;
 
 /// #1921 — what a KPI discloses, and so who may read it.
 enum KpiDisclosure {
@@ -127,21 +129,22 @@ const seatUtilisationKpi = KpiDefinition(
 );
 
 /// #1924 — what was invoiced over whole workspace months: invoices of
-/// the months, non-void, settlements left out (they regroup invoices
-/// already counted), positive totals. Credit notes are named beside it,
-/// never netted silently. Not a profit: no cost is in it.
+/// the months (the billing month, else the month of issue; a credit note by
+/// the month it was issued), non-void, settlements left out (they regroup invoices
+/// already counted), less the credit notes of the months, which are named
+/// beside it. Not a profit: no cost is in it.
 @visibleForTesting
 const invoicedKpi = KpiDefinition(
   id: 'finance.invoiced',
   version: 1,
   unit: 'currency_minor',
   timeBasis:
-      'the invoice\'s month (YYYY-MM), whole months [from, to] on the '
-      'workspace calendar',
+      'the invoice\'s billing month (YYYY-MM), else the month it was issued '
+      'on the workspace clock, whole months [from, to]',
   dateBasis: KpiDateBasis.invoiceMonth,
   coverage: KpiCoverage.currentRecords,
   dimensions: [],
-  numerator: 'invoiced_minor',
+  numerator: 'invoiced_minor - credit_notes_minor',
   denominator: '',
   aggregation: KpiAggregation.sum,
   permissions: ['viewAnalytics', 'viewFinances'],
@@ -380,20 +383,29 @@ class FinanceSummaryKpi {
     required this.reasons,
     required this.computedAt,
     this.lastChangeAt,
-    this.till,
+    this.till, this.sameDays,
   });
 
   /// What the till sold and took in; null for a business that never sold at one, and from an older server.
   final FinanceTillKpi? till;
 
-  final String fromMonth;
-  final String toMonth;
-  final String currency;
+  /// Of months that are over, what was there until the day that is now; null for other months, and from an older server.
+  final FinanceSameDaysKpi? sameDays;
+
+  final String fromMonth, toMonth, currency;
 
   /// Null when the amount could not travel exactly.
   final int? invoicedMinor;
   final int? creditNotesMinor;
   final int? collectedMinor;
+
+  /// What was invoiced, the credit notes taken off: the amount every page
+  /// calls "Invoiced". Below zero in a month that only took back; null when one
+  /// of its two parts could not travel exactly.
+  int? get invoicedLessCreditsMinor => switch ((invoicedMinor, creditNotesMinor)) {
+    (final int invoiced, final int credited) => invoiced - credited,
+    _ => null,
+  };
 
   /// How many invoices and matches the figures are made of.
   final int invoices;
@@ -441,6 +453,7 @@ FinanceSummaryKpi financeSummaryFromJson(Map<String, dynamic> json) {
     creditNotesMinor: credit,
     collectedMinor: collected,
     till: financeTillFrom(JsonReader(json, context: 'kpi_finance_summary')),
+    sameDays: financeSameDaysFrom(JsonReader(json, context: 'kpi_finance_summary')),
     invoices: _count(json['invoices']),
     matches: _count(json['matches']),
     quality: {

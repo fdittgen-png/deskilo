@@ -125,11 +125,12 @@ abstract class ProfileRepository {
   });
 
   /// #3278 (0666) — records a privacy incident; returns how many holders
-  /// of `managePrivacy` it told.
+  /// of `managePrivacy` it told. The same [requestId] records one and tells once.
   Future<int> recordPrivacyIncident({
     required String workspaceId,
     required String kind,
     required String note,
+    required String requestId,
   });
 
   /// #1914 — acknowledges the CURRENT notice of a space I belong to.

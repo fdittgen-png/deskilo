@@ -11,6 +11,7 @@ import 'dart:convert';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'configuration_refusal.dart';
 import 'configuration_rows.dart';
 import 'template_contents.dart';
 import 'workspace_feature.dart';
@@ -93,6 +94,18 @@ enum TemplateRowReason {
   /// This business said it itself, and keeps it.
   keptHere('kept_here'),
 
+  /// Numbers were issued here with more of the date than the configuration has: one could come twice.
+  numberDate('number_date'),
+
+  /// The series would start again more often than it shows its date: a number could come twice.
+  numberPair('number_pair'),
+
+  /// It is priced in another currency, so it stays out.
+  currency('currency'),
+
+  /// What it refers to is not here and does not come along, so it stays out.
+  unlinked('unlinked'),
+
   /// A reason a newer server gives, or one that is about more than the row.
   unknown('');
 
@@ -100,6 +113,16 @@ enum TemplateRowReason {
 
   /// The reason the server sends.
   final String wire;
+
+  /// Whether the row does not arrive at all.
+  bool get staysOut => this == currency || this == unlinked;
+
+  /// Whether it only says that what stands here stays, or that the row stays out; the rest of the group can be applied then. For any other reason
+  /// the group as a whole would be refused, or nobody knows.
+  bool get stays => switch (this) {
+    clash || changedHere || keptHere || currency || unlinked => true,
+    numberDate || numberPair || unknown => false,
+  };
 
   /// [raw] as this app reads it; one it does not know is [unknown].
   static TemplateRowReason fromWire(String? raw) =>
@@ -137,7 +160,7 @@ class TemplateGroupPreview {
   /// The classes, services, articles and passes the group adds; a row that stands here already does not count.
   final TemplateContents arrives;
 
-  /// The rows that stay as they are here, wholly or in part.
+  /// The rows that stay as they are here, wholly or in part, and those that stay out.
   final List<TemplateRowNote> notes;
 
   /// The server's reason code for [TemplateGroupState.needsAttention].
@@ -157,7 +180,7 @@ class TemplateGroupPreview {
   final Map<String, bool> featureChanges;
 
   /// Whether all that needs a look is rows that stay as they are here: applying the rest harms none of them.
-  bool get _onlyStays => notes.isNotEmpty && notes.every((n) => n.reason != TemplateRowReason.unknown);
+  bool get _onlyStays => notes.isNotEmpty && notes.every((n) => n.reason.stays);
 
   /// Offered for selection at all.
   bool get selectable =>
@@ -179,7 +202,11 @@ class TemplatePreview {
     required this.compatibility,
     required this.groups,
     this.reason,
+    this.refused = const [],
   });
+
+  /// What would stay out of this business, and why.
+  final List<ConfigurationRefusal> refused;
 
   final TemplateCompatibility compatibility;
   final String? reason;
@@ -200,6 +227,13 @@ class TemplatePreview {
       compatibility == TemplateCompatibility.supported ||
       compatibility == TemplateCompatibility.partial;
 
+  /// What stays out when [selected] is applied: a part that could be ticked and is not brings nothing, so nothing of it is
+  /// left out.
+  List<ConfigurationRefusal> leftOutOf(Set<String> selected) {
+    final declined = {for (final g in groups) if (g.selectable && !selected.contains(g.wire)) g.wire};
+    return [for (final r in refused) if (!declined.contains(r.group)) r];
+  }
+
   /// The number of changes applying [selected] performs — the count the
   /// button names.
   int changesFor(Set<String> selected) => [
@@ -218,6 +252,7 @@ class TemplatePreview {
           TemplateCompatibility.fromWire(r.stringOrNull('compatibility')),
       reason: r.stringOrNull('reason'),
       groups: groups,
+      refused: ConfigurationRefusal.listFrom(json),
     );
   }
 
@@ -291,10 +326,11 @@ TemplateRowNote? _noteOf(Object? item) {
   );
 }
 
-/// Whether [item] only says that a row stays: its reason is one of a row that is kept, and nothing of it changes.
+/// Whether [item] only says that a row stays or stays out: nothing changes here because of it.
 bool _staysWhole(Object? item) {
   final note = _noteOf(item);
-  if (item is! Map || note == null || note.reason == TemplateRowReason.unknown) return false;
+  if (item is! Map || note == null || !note.reason.stays) return false;
+  if (note.reason.staysOut) return true;
   final (:before, :after) = _sides(item);
   return jsonEncode(before) == jsonEncode(after);
 }

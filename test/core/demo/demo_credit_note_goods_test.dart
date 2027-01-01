@@ -48,15 +48,14 @@ void main() {
     await container.read(currentWorkspaceProvider.future);
     container.read(activeWorkspaceIdProvider.notifier).activate(_ws);
     port = container.read(goodsDeliveryPortProvider) as DemoGoodsDelivery;
-    await port.seeded;
     commands = container.read(standaloneInvoiceCommandsProvider) as DemoStandaloneInvoiceCommands;
     ledger = commands.goods! as DemoStockLedger;
     orders = container.read(customerOrderRepositoryProvider) as FakeCustomerOrderRepository;
     // an order reads whether deliveries are on once the business says so
     container.listen(customerOrderRepositoryProvider, (_, _) {});
     await untilReal(() async => !(orders.goodsLeaveWithInvoice?.call() ?? true), what: 'deliveries of their own');
-    await untilReal(() async => ledger.balance(_cable, _main).text == '1969', what: 'the seeded goods');
     opening = ledger.balance(_cable, _main);
+    expect(opening.text, '1969', reason: 'what the seed delivered and took back is done when the Demo opens');
   });
 
   /// How many metres of cable left the main store since the test began.
@@ -125,6 +124,48 @@ void main() {
     expect((g.quantity, g.mayGoAgain, g.closedOrder), ('2', true, null));
     expect((g.name, g.place), (ledger.itemOf(_cable)!.name, ledger.core.places[_shelf]!.name));
     expect(await asked(s.invoice), isEmpty, reason: 'an invoice is no credit note');
+  });
+
+  group('a credit note on goods that were only partly delivered (#5910)', () {
+    /// An order of six of which two were sent, invoiced whole.
+    Future<({String order, String invoice})> partly() async {
+      orders.seedConfirmed(_ws, subjectId: 'demo-customer-lumi', lines: [cable('6')], orderedOn: fixture.seededAt);
+      final order = orders.owing(_ws).last.id;
+      await send(order, '2');
+      final now = fixture.space(DemoSpaceKey.home).money.clock();
+      final prepared = await orders.prepareInvoice(_ws, order, serviceDate: now, dueOn: now);
+      final issued = await orders.invoice(_ws, order, draftRevision: prepared.draftRevision, requestId: 'invoice');
+      return (order: order, invoice: issued.invoiceId);
+    }
+
+    /// Metres credited before they left, as the page of [order] reads them.
+    Future<String?> ahead(String order) async =>
+        (await port.facts(_ws, GoodsDeliverySource.order, order)).credited[lineOf(order)]?.text;
+
+    test('takes what never left first: nothing comes in, and as much less is left to send', () async {
+      final s = await partly();
+      await credit(s.invoice, '3');
+      expect((out(), await ahead(s.order)), ('2', '3'));
+      await send(s.order, '1');
+      expect(out(), '3');
+      await expectLater(send(s.order, '1'), throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkj03)));
+    });
+
+    test('takes the rest from what the customer has, and the whole order is done', () async {
+      final s = await partly();
+      await credit(s.invoice, '5');
+      expect((out(), await ahead(s.order)), ('1', '4'));
+      await expectLater(send(s.order, '1'), throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkj03)));
+    });
+
+    test('a cancelled credit note gives its pieces back to what is left to send', () async {
+      final s = await partly();
+      final note = await credit(s.invoice, '3');
+      await cancel(note, null);
+      expect((out(), await ahead(s.order)), ('2', null));
+      await send(s.order, '4');
+      expect(out(), '6');
+    });
   });
 
   test('gone: the goods leave their place, and crediting anew brings them in once more', () async {

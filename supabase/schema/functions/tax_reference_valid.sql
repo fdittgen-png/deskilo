@@ -155,7 +155,10 @@ begin
       -- A default an accounting export or the chart preview proposes: an
       -- account number (or a chart's code) and/or the export's tax code.
       if exists (select 1 from jsonb_object_keys(p_value) k
-                  where k <> all (array['format', 'role', 'account', 'tax_code', 'label'])) then return false; end if;
+                  where k <> all (array['format', 'role', 'account', 'tax_code', 'label', 'legal_forms', 'account_type'])) then return false; end if;
+      if p_value ? 'legal_forms' and (jsonb_typeof(p_value -> 'legal_forms') <> 'array'
+         or jsonb_path_exists(p_value, '$.legal_forms[*] ? (@.type() != "string" || @ == "")')) then return false; end if;
+      if p_value ? 'account_type' and coalesce(p_value ->> 'account_type', '') <> all (array['asset', 'liability', 'equity', 'income', 'expense']) then return false; end if;
       if (p_value ->> 'format') is null
          or (p_value ->> 'format') <> all (array['coa', 'fec', 'datev', 'sage', 'saf_t', 'ch_kmu']) then return false; end if;
       if jsonb_typeof(p_value -> 'role') is distinct from 'string'

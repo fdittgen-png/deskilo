@@ -7,6 +7,7 @@
   "stockReorderToOrderTitle": "Cosa ordinare",
   "stockReorderToOrderEmpty": "Non c’è nulla da ordinare.",
   "stockReorderGroupLine": "{item}: {quantity} per {site}",
+  "stockReorderGroupLineNeeded": "{item}: {quantity} per {site} (fabbisogno: {needed})",
   "stockReorderDraftHelp": "Viene creata una bozza d'ordine con i prezzi, le quantità e i tempi di consegna del fornitore: nulla viene ordinato o inviato finché non la conferma.",
   "stockReorderCreateDraft": "Crea bozza d’ordine",
   "stockReorderDraftCreated": "Bozza d’ordine {number} creata. Nulla è stato ordinato o inviato.",

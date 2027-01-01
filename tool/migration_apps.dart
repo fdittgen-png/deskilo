@@ -38,6 +38,37 @@ final _createFunction = RegExp(
   caseSensitive: false,
 );
 
+final _renameFunction = RegExp(
+  r'alter\s+function\s+(?:public\.)?"?(\w+)"?\s*\([^)]*\)\s*rename\s+to\b',
+  caseSensitive: false,
+);
+
+/// A helper that reads a function's own text, drops it and runs the changed text: `pg_get_functiondef(v)`, then
+/// `execute 'drop function ' || v;`, then `execute`.
+final _droppedToWriteAgain = RegExp(
+  r"pg_get_functiondef\((\w+)\)[\s\S]*?execute\s+'drop function '\s*\|\|\s*\1\s*;[^;]*;\s*execute\s+\w+\s*;",
+  caseSensitive: false,
+);
+
+/// The first change such a helper makes, in a call that drops (`…, true)`): the old end of the parameter list, the new one.
+final _rewriteThatDrops = RegExp(
+  r"rewrite\('(?:public\.)?(\w+)\([^']*', array\[\s*\[\$o\$([^$]*)\)\$o\$, \$n\$([^$]*)\)\$n\$\](?:(?!\]\s*(?:, true)?\);)[\s\S])*\]\s*, true\);",
+  caseSensitive: false,
+);
+
+/// The calls of [body] that write a function again and do more to its parameters than add one with a default.
+Iterable<String> _rewrittenOtherwise(String body) sync* {
+  final drops = RegExp(r'\], true\);').allMatches(body).length;
+  final read = _rewriteThatDrops.allMatches(body).toList();
+  if (read.length != drops) yield '$drops functions written again, ${read.length} of them readable';
+  for (final m in read) {
+    final (before, after) = (m.group(2)!, m.group(3)!);
+    final added = after.startsWith(before) ? after.substring(before.length).split(',').skip(1) : const <String>[];
+    final defaulted = RegExp(r'\bdefault\b', caseSensitive: false);
+    if (added.isEmpty || !added.every(defaulted.hasMatch)) yield m.group(1)!;
+  }
+}
+
 /// What follows the parameters of a trigger function.
 final _returnsTrigger = RegExp(r'\s*returns\s+trigger\b', caseSensitive: false);
 
@@ -143,7 +174,9 @@ List<String> appsFindings(
     // documented way to add a defaulted parameter (two overloads would make
     // every call ambiguous); its new parameter list is judged below.
     final hit = body.split('\n').where(_dropsOrRenames.hasMatch).where((l) {
-      final m = _dropFunction.firstMatch(l);
+      if (l.contains("'drop function '") && _droppedToWriteAgain.hasMatch(body)) return false;
+      // A renamed function that is created again under its name is there for every app as before.
+      final m = _dropFunction.firstMatch(l) ?? _renameFunction.firstMatch(l);
       if (m == null) return true;
       final name = m.group(1)!.toLowerCase();
       return !recreated.contains(name) && !triggers.contains(name);
@@ -152,6 +185,11 @@ List<String> appsFindings(
       found.add(
         '$fileName: says additive but drops or renames: ${hit.first.trim()}',
       );
+    }
+    if (_droppedToWriteAgain.hasMatch(body)) {
+      for (final name in _rewrittenOtherwise(body)) {
+        found.add('$fileName: says additive but writes a function again with other parameters: $name');
+      }
     }
     for (final d in defs) {
       final olds = earlier[d.name];

@@ -81,7 +81,7 @@ void main() {
     expect(serverAnswerText(en, const PostgrestException(message: 'bad gateway', code: '502')), isNull);
     final lost = ClientException('Connection closed');
     expect(serverAnswerText(en, lost), isNull);
-    expect(guardedFailureText(en, lost, otherwise: 'generic'), en.errorOffline);
+    expect(guardedFailureText(en, lost, otherwise: 'generic'), en.errorConnectionLost);
     expect(guardedFailureText(en, StateError('no'), otherwise: 'generic'), 'generic');
   });
 

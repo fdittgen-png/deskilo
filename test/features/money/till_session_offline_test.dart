@@ -82,11 +82,11 @@ void main() {
   final t0 = DateTime.utc(2026, 11, 24, 7);
   var n = 0;
 
-  Future<({TillSession session, _Server server, FaultyOfflineStore store, TillOfflineQueue queue})> make({bool offline = true}) async {
+  Future<({TillSession session, _Server server, FaultyOfflineStore store, TillOfflineQueue queue})> make({bool offline = true, Set<String> passes = const {}}) async {
     final server = _Server();
     final store = FaultyOfflineStore();
     final queue = TillOfflineQueue(store: store, newRequestId: () => 'id-${++n}');
-    final session = TillSession(port: server, workspaceId: 'w', requestIds: () => 'req-${++n}', callTimeout: const Duration(seconds: 1))..tillId = 'till-1';
+    final session = TillSession(port: server, workspaceId: 'w', requestIds: () => 'req-${++n}', callTimeout: const Duration(seconds: 1), passes: () => passes)..tillId = 'till-1';
     if (offline) {
       session.configureOffline(
         TillOfflineKit(queue: queue, port: server, currency: 'EUR', minorDigits: 2, now: () => t0, reconnectEvery: const Duration(days: 1)),
@@ -310,6 +310,18 @@ void main() {
         expect(x.session.state.value.lines.any((l) => l.returned), what == 'a deposit brought back');
       });
     }
+
+    test('a pass is never sold offline, whose sales name nobody to hold it: the basket stays until the connection is back (#5649)', () async {
+      final x = await make(passes: {'bread'});
+      x.server.down = true;
+      await ring(x.session, bread);
+      expect(x.session.state.value.problem, isA<TillNeedsConnection>().having((p) => p.line, 'line', 'Baguette'));
+      await x.session.payCash(500);
+      expect(x.queue.pendingCount, 0, reason: 'no cash is taken for it');
+      x.server.down = false;
+      await x.session.retry();
+      expect(x.session.state.value.draft, isNotNull, reason: 'priced online, as it was');
+    });
 
     test('offline already, a line it cannot carry is refused by name and the basket stays; a plain sale still goes', () async {
       final x = await make();

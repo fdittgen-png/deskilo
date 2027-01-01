@@ -8,6 +8,7 @@
   "accountingExportsBy": "Fatto da",
   "accountingExportsRows": "Righe",
   "accountingExportsFingerprint": "Impronta",
+  "accountingExportsFormatOther": "Un altro formato",
   "accountingExportsAgain": "Esporta di nuovo questo periodo",
   "bankChooseMovement": "Scelga a sinistra un movimento in entrata: qui sono elencate le sue fatture aperte.",
   "vatReturnChooseBox": "Scelga una casella: i suoi documenti sono elencati qui.",
@@ -20,5 +21,6 @@
   "accountingStatusDue": "Da fare",
   "accountingStatusReference": "Riferimento",
   "accountingStatusToFile": "Da presentare",
-  "accountingStatusToMatch": "Da riconciliare"
+  "accountingStatusToMatch": "Da riconciliare",
+  "accountingExportsWrong": "I file creati prima del {day} contano come pagamento l'acconto o il noleggio annullato che una fattura detrae, e come vendita ripresa un mese con soli pagamenti. Li esporti di nuovo e avvisi il suo commercialista: {files}"
 }

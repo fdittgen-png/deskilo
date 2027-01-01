@@ -36,9 +36,7 @@ class WorkTimeTile extends StatelessWidget {
         leading: const Icon(Icons.schedule_outlined),
         title: Text(title),
         trailing: Text(
-          MaterialLocalizations.of(context).formatTimeOfDay(
-            TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60),
-          ),
+          appFormatOf(context).timeOfDay(minutes),
           style: Theme.of(context).textTheme.titleMedium,
         ),
         onTap: onTap,

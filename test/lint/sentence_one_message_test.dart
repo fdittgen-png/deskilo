@@ -29,7 +29,7 @@ void main() {
   test('no new sentence is joined from translated pieces', () {
     final found = <String, int>{};
     final detail = <String, List<String>>{};
-    for (final f in handWrittenDartFiles('lib')) {
+    for (final f in appAndPackageFiles()) {
       final hits = sentenceJoins(f.readAsStringSync());
       if (hits.isNotEmpty) {
         found[f.path] = hits.length;

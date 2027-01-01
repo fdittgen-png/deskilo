@@ -91,7 +91,7 @@ Future<OrganisationOverview> demoOrganisationOverview(
         countryCode: base.country,
         currencyCode: base.currency,
         isHead: base.head,
-        invoiced: _minor(finance?.invoicedMinor),
+        invoiced: _minor(finance?.invoicedLessCreditsMinor),
         collected: _minor(finance?.collectedMinor),
         overdue: switch (overdue?.value) {
           final v? => HouseFigure(minor: v, asOf: overdue?.computedAt),

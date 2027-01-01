@@ -9,8 +9,13 @@
 // touch, the loading, empty, failed and partly-read states, a header that
 // stays, the column choice kept on the device, and cards on a phone.
 //
-// The rules (query, selection, totals) are records_table_model.dart; the
-// drawn parts are records_table_parts.dart.
+// The rules (query, selection, totals) are records_table_model.dart; how
+// wide a column is, measured from the rows loaded, is records_table_fit.dart;
+// the rows at the desk and their one scroll are records_table_desk.dart; the
+// drawn parts are records_table_parts.dart. New rows measure the columns
+// again and touch nothing else: the selection, the sort, the row the arrows
+// stand on and the place in the list stay, also where the rows become cards
+// or cards rows (records_table_reveal.dart).
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -19,21 +24,22 @@ import 'package:flutter/material.dart';
 
 import '../../navigation/page_left.dart';
 import '../../storage/prefs_stores.dart';
-import '../../theme/app_spacing.dart';
 import '../adaptive/window_class.dart';
 import '../mouse_presence.dart';
 import 'kit_metrics.dart';
 import 'list_detail_open.dart';
-import 'records_table_cells.dart';
+import 'records_table_cards.dart';
 import 'records_table_controller.dart';
+import 'records_table_desk.dart';
+import 'records_table_fit.dart';
 import 'records_table_footer.dart';
 import 'records_table_model.dart';
 import 'records_table_parts.dart';
 import 'records_table_reveal.dart';
 import 'records_table_toolbar.dart';
-import 'row_menu.dart';
 
 export 'records_table_controller.dart';
+export 'records_table_fit.dart' show RecordWidth, columnsFitting, recordColumnWidths;
 export 'records_table_model.dart';
 
 /// Where the table's rows stand.
@@ -70,8 +76,13 @@ class RecordsTable<T> extends StatefulWidget {
     this.filterKey,
     this.filterHint,
     this.onFiltered,
+    this.above,
     super.key,
   });
+
+  /// What the page puts above its records (doors, a filter of its own): at the desk it scrolls away with the rows, so
+  /// that the table has the height of the window; it stays while the records are read, failed or none.
+  final Widget? above;
 
   /// The filter field's own key and hint, where a page names its search; the table's otherwise.
   final Key? filterKey;
@@ -157,13 +168,15 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
   // #3895 — a finger's sizes until a mouse is connected (or a mouse click
   // says so): the first tap of a tablet meets a 48 dp target.
   bool _touch = !MousePresence.connected;
-  final _scroll = ScrollController();
-  final _menus = <String, GlobalKey<RowMenuState>>{};
+  final _ruler = RecordRuler<T>();
+  late final _place = RecordsPlace(() => mounted);
 
-  late final _rows = RowReveal(_scroll, () => mounted); // #3619
+  /// What stands above the rows keeps its state (a typed text, an open menu) wherever the table draws it.
+  final _aboveKey = GlobalKey();
+  final _toolbarKey = GlobalKey();
+
   late final _filter = TextEditingController(text: widget.initialQuery.text); // #4876 opened on a search: shown
   final _filterFocus = FocusNode();
-  final _rowsFocus = FocusNode();
 
   PrefsStringStore get _store =>
       widget.columnStore ??
@@ -215,10 +228,9 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
   @override
   void dispose() {
     _c.dispose();
+    _place.dispose();
     _filter.dispose();
     _filterFocus.dispose();
-    _rowsFocus.dispose();
-    _scroll.dispose();
     super.dispose();
   }
 
@@ -229,18 +241,28 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
 
   @override
   Widget build(BuildContext context) {
-    switch (widget.state) {
-      case RecordsState.loading:
-        return const Center(child: CircularProgressIndicator());
-      case RecordsState.failed:
-        return RecordsFailed(error: widget.error, onRetry: widget.onRetry);
-      case RecordsState.ready:
-        break;
+    final instead = switch (widget.state) {
+      RecordsState.loading => const Center(child: CircularProgressIndicator()),
+      RecordsState.failed => RecordsFailed(error: widget.error, onRetry: widget.onRetry),
+      RecordsState.ready when widget.rows.isEmpty => widget.empty,
+      RecordsState.ready => null,
+    };
+    if (instead == null) {
+      return PageLeft(
+        onLeft: () => _clearFilter(chip: widget.initialQuery.chip),
+        child: _shownRows(context),
+      );
     }
-    if (widget.rows.isEmpty) return widget.empty;
-    return PageLeft(
-      onLeft: () => _clearFilter(chip: widget.initialQuery.chip),
-      child: _shownRows(context),
+    final above = _keptAbove;
+    if (above == null) return instead;
+    return LayoutBuilder(
+      builder: (context, box) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _atMost(box.maxHeight / 2, above),
+          if (box.hasBoundedHeight) Expanded(child: instead) else instead,
+        ],
+      ),
     );
   }
 
@@ -249,6 +271,8 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
     _filter.clear();
     _c.setQuery(_c.query.copyWith(text: '', chip: () => chip));
   }
+
+  double get _rowHeight => _touch ? kMinInteractiveDimension : recordRowHeight;
 
   /// The table over its rows: the toolbar, the rows and the footer.
   Widget _shownRows(BuildContext context) {
@@ -260,216 +284,122 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
       },
       child: ListenableBuilder(
         listenable: _c,
-        builder: (context, _) => LayoutBuilder(
-          builder: (context, box) {
-            final shown = _c.shown;
-            final selected = _c.selected;
-            final room = WindowClass.ofWidth(box.maxWidth);
-            widget.onShown?.call([for (final r in shown) widget.keyOf(r)]);
-            // #4795 -- too short for its filter, rows and footer (a phone with its keyboard up): one scroll.
-            final floor = MediaQuery.textScalerOf(context).scale(KitMetrics.recordsFloor);
-            final column = Column(
-              children: [
-                // many chips take several lines: past half the table they scroll, so that the rows keep their room
-                ConstrainedBox(
-                  constraints: BoxConstraints(maxHeight: math.max(box.maxHeight, floor) / 2),
-                  child: SingleChildScrollView(
-                    primary: false,
-                    child: RecordsToolbar<T>(
-                      controller: _c,
-                      filter: (text: _filter, focus: _filterFocus),
-                      columns: widget.columns,
-                      onToggleColumn: _toggleColumn,
-                      compact: room == WindowClass.compact,
-                      counted: widget.counted,
-                      fieldKey: widget.filterKey,
-                      hint: widget.filterHint,
-                    ),
-                  ),
-                ),
-                if (selected.isNotEmpty && widget.bulkActions.isNotEmpty)
-                  RecordsBulkBar(
-                    count: selected.length,
-                    actions: widget.bulkActions,
-                    keys: selected,
-                    onClear: _c.clear,
-                  ),
-                Expanded(
-                  child: room == WindowClass.compact
-                      ? _cards(shown)
-                      : _table(context, shown, room, box.maxWidth),
-                ),
-                const Divider(height: 1),
-                _footer(shown, room),
-              ],
-            );
-            if (box.maxHeight >= floor) return column;
-            return SingleChildScrollView(
-              child: SizedBox(height: floor, child: column),
-            );
-          },
-        ),
+        builder: (context, _) => LayoutBuilder(builder: _laidOut),
       ),
     );
   }
 
-  Widget _table(
-    BuildContext context,
-    List<T> shown,
-    WindowClass room,
-    double width,
-  ) {
-    final rowHeight = _touch ? kMinInteractiveDimension : recordRowHeight;
-    // #3860 — a record open beside the table: its staying columns; #3858 —
-    // the columns the table has room for; #4035 — and whose words fit.
-    final (:columns, :mins) = fitRecordColumns(
-      context,
-      columnsShown(
-        widget.columns,
-        _c.hidden,
-        beside: ListDetailOpen.of(context),
-        room: room,
-      ),
-      width -
-          2 * AppSpacing.md -
-          (_selectable ? rowHeight : 0) -
-          recordActionsWidth(rowHeight),
+  /// The table in [box]: as high as it is given, or as its rows where the page around it scrolls.
+  Widget _laidOut(BuildContext context, BoxConstraints box) {
+    final shown = _c.shown;
+    final keys = [for (final r in shown) widget.keyOf(r)];
+    widget.onShown?.call(keys);
+    // A phone, or a window in which even the last columns do not fit: cards.
+    final fit = WindowClass.ofWidth(box.maxWidth) == WindowClass.compact ? null : _fit(context, box.maxWidth);
+    final drawn = fit != null && fit.fits ? fit : null;
+    final reveal = _place.drawn(cards: drawn == null, rowKeys: keys, focused: _c.focused);
+    // #4795 -- too short for its filter, rows and footer (a phone with its keyboard up): one scroll.
+    final floor = MediaQuery.textScalerOf(context).scale(KitMetrics.recordsFloor);
+    final fills = box.hasBoundedHeight;
+    // many chips take several lines: past half the height they scroll, so that the rows keep their room
+    final half = fills ? math.max(box.maxHeight, floor) / 2 : double.infinity;
+    final toolbar = KeyedSubtree(key: _toolbarKey, child: _atMost(half, _toolbar(compact: drawn == null)));
+    final bar = _c.selected.isEmpty || widget.bulkActions.isEmpty
+        ? null
+        : RecordsBulkBar(
+            count: _c.selected.length,
+            actions: widget.bulkActions,
+            keys: _c.selected,
+            onClear: _c.clear,
+          );
+    final rows = drawn == null
+        ? RecordsCards<T>(
+            controller: _c,
+            place: _place,
+            cards: reveal,
+            above: _keptAbove,
+            toolbar: toolbar,
+            bar: bar,
+            fills: fills,
+            selectable: _selectable,
+            cardOf: widget.cardBuilder,
+            actOf: widget.cardAction,
+            onOpen: widget.onOpen,
+          )
+        : RecordsDesk<T>(
+            controller: _c,
+            fit: drawn,
+            place: _place,
+            rows: reveal,
+            above: _keptAbove,
+            toolbar: toolbar,
+            bar: bar,
+            fills: fills,
+            rowHeight: _rowHeight,
+            selectable: _selectable,
+            onFilter: _filterFocus.requestFocus,
+            onOpen: widget.onOpen,
+            nameOf: widget.nameOf,
+            actionsOf: widget.rowActions,
+          );
+    final column = Column(
+      mainAxisSize: fills ? MainAxisSize.max : MainAxisSize.min,
+      children: [
+        if (fills) Expanded(child: rows) else rows,
+        const Divider(height: 1),
+        _footer(shown, drawn: drawn?.columns ?? _columnsOfCards(context)),
+      ],
     );
-    final selected = _c.selected;
-    final selectedShown = shown
-        .where((r) => selected.contains(widget.keyOf(r)))
-        .length;
-    T? focusedRow() =>
-        shown.isEmpty ? null : shown[_c.focused.clamp(0, shown.length - 1)];
-    return Shortcuts(
-      shortcuts: recordsShortcuts,
-      child: Actions(
-        actions: recordsActions(
-          focusFilter: _filterFocus.requestFocus,
-          move: (by) {
-            _c.move(by);
-            if (focusedRow() case final r?) {
-              _rows.reveal(widget.keyOf(r), _c.focused, rowHeight, down: by > 0);
-            }
-          },
-          rowMenu: () {
-            if (focusedRow() case final r?) {
-              unawaited(_menus[widget.keyOf(r)]?.currentState?.open());
-            }
-          },
-          open: () {
-            if (focusedRow() case final r?) widget.onOpen(r);
-          },
-          tick: () {
-            if (!_selectable) return;
-            if (focusedRow() case final r?) {
-              final k = widget.keyOf(r);
-              _c.tick(k, on: !selected.contains(k));
-            }
-          },
-          selectShown: () {
-            if (_selectable) _c.selectShown(on: true);
-          },
-        ),
-        child: Focus(
-          key: const ValueKey('records-rows'),
-          focusNode: _rowsFocus,
-          // #4689 -- a row stands focused only while the table holds the keys; coming back, the row is brought into view
-          onFocusChange: (on) => setState(() {
-            if (focusedRow() case final r? when on) _rows.bringIn(widget.keyOf(r));
-          }),
-          // #4795 -- squeezed below its header and a row, the table scrolls as a whole rather than overflow.
-          child: atLeastHigh(
-            kMinInteractiveDimension + 1 + rowHeight,
-            Column(
-            children: [
-              // The header stays while the rows scroll under it.
-              RecordsHeader<T>(
-                columns: columns,
-                query: _c.query,
-                onSort: _c.sortBy,
-                shown: shown.length,
-                selectedShown: selectedShown,
-                onSelectShown: (on) => _c.selectShown(on: on),
-                selectable: _selectable,
-                actionsWidth: recordActionsWidth(rowHeight),
-                dense: !_touch,
-                mins: mins,
-              ),
-              const Divider(height: 1),
-              Expanded(
-                child: ListView.separated(
-                  controller: _scroll,
-                  itemCount: shown.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
-                  itemBuilder: (context, i) {
-                    final r = shown[i];
-                    final key = widget.keyOf(r);
-                    return KeyedSubtree(
-                      key: _rows.keyOf(key),
-                      child: RecordRow<T>(
-                        key: ValueKey('records-row-$key'),
-                        row: r,
-                        name: widget.nameOf?.call(r),
-                        columns: columns,
-                        actions: widget.rowActions?.call(r) ?? const [],
-                        onOpen: () {
-                          // A clicked row brings the keyboard to the table.
-                          _rowsFocus.requestFocus();
-                          _c.focus(i);
-                          widget.onOpen(r);
-                        },
-                        selected: selected.contains(key),
-                        onTick: (on) => _c.tick(key, on: on),
-                        focused: _rowsFocus.hasFocus && i == _c.focused,
-                        minHeight: rowHeight,
-                        selectable: _selectable,
-                        menuKey: _menus.putIfAbsent(key, GlobalKey.new),
-                        mins: mins,
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-          ),
-        ),
-      ),
+    if (!fills || box.maxHeight >= floor) return column;
+    return SingleChildScrollView(
+      child: SizedBox(height: floor, child: column),
     );
   }
 
-  Widget _cards(List<T> shown) => ListView.separated(
-    padding: const EdgeInsets.all(AppSpacing.md),
-    itemCount: shown.length,
-    separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
-    itemBuilder: (context, i) {
-      final r = shown[i];
-      final key = widget.keyOf(r);
-      final selected = _c.selected.contains(key);
-      return RowAsCard(
-        rowKey: key,
-        words: widget.cardBuilder(context, r),
-        act: widget.cardAction?.call(context, r),
-        onOpen: () => widget.onOpen(r),
-        selected: selected,
-        onTick: _selectable ? (on) => _c.tick(key, on: on) : null,
-      );
-    },
+  /// The columns the table has the room for in [width], measured from the rows loaded: #3860 with a record open beside it
+  /// those that stay, #3858 those its window is wide enough for.
+  RecordFit<T> _fit(BuildContext context, double width) => _ruler.fit(
+    context,
+    columns: widget.columns,
+    rows: widget.rows,
+    width: width,
+    taken: (_selectable ? _rowHeight : 0) + recordActionsWidth(_rowHeight, first: widget.rowActions != null),
+    hidden: _c.hidden,
   );
 
-  Widget _footer(List<T> shown, WindowClass room) {
+  List<RecordColumn<T>> _columnsOfCards(BuildContext context) => columnsShown(
+    widget.columns,
+    _c.hidden,
+    beside: ListDetailOpen.of(context),
+    room: WindowClass.compact,
+  );
+
+  /// The page's own part above the records.
+  Widget? get _keptAbove => widget.above == null ? null : KeyedSubtree(key: _aboveKey, child: widget.above!);
+
+  /// [child] at most [most] high, past which it scrolls.
+  static Widget _atMost(double most, Widget child) => ConstrainedBox(
+    constraints: BoxConstraints(maxHeight: most),
+    child: SingleChildScrollView(primary: false, child: child),
+  );
+
+  Widget _toolbar({required bool compact}) => RecordsToolbar<T>(
+    controller: _c,
+    filter: (text: _filter, focus: _filterFocus),
+    columns: widget.columns,
+    onToggleColumn: _toggleColumn,
+    compact: compact,
+    counted: widget.counted,
+    complete: widget.complete,
+    fieldKey: widget.filterKey,
+    hint: widget.filterHint,
+  );
+
+  Widget _footer(List<T> shown, {required List<RecordColumn<T>> drawn}) {
     final of = widget.columns
         .where((c) => c.id == widget.amountColumn)
         .firstOrNull;
-    final totalHidden =
-        of != null &&
-        !columnsShown(
-          widget.columns,
-          _c.hidden,
-          beside: ListDetailOpen.of(context),
-          room: room,
-        ).contains(of);
+    final totalHidden = of != null && !drawn.contains(of);
     final amountOf = totalHidden ? null : widget.amountOf;
     final selected = _c.selected;
     final selection = [
@@ -477,6 +407,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
         if (selected.contains(widget.keyOf(r))) r,
     ];
     final scope = selection.isEmpty ? TotalScope.shown : TotalScope.selection;
+    final added = selection.isEmpty ? shown : selection;
     return RecordsFooter(
       shown: shown.length,
       loaded: widget.rows.length,
@@ -487,10 +418,11 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
       onShowAll: _clearFilter,
       totals: amountOf == null
           ? const {}
-          : totalsByCurrency(
-              scope == TotalScope.selection ? selection : shown,
-              amountOf,
-            ),
+          : totalsByCurrency(added, amountOf),
+      sums: [
+        for (final c in widget.columns)
+          for (final sum in c.sums) (id: sum.id, label: sum.label, totals: totalsByCurrency(added, sum.of)),
+      ],
       scope: scope,
       totalOf: of?.label,
       format: widget.formatAmount ?? (c, m) => '$m $c',

@@ -17,6 +17,8 @@ declare
   v_entity jsonb;
   v_key text;
   v_present boolean;
+  v_here jsonb;
+  v_rates jsonb;
 begin
   if jsonb_typeof(v_ws) <> 'object' or jsonb_typeof(v_t) <> 'object' then
     -- the importer refuses a malformed payload itself
@@ -55,6 +57,35 @@ begin
       end if;
     end if;
   end loop;
+
+  -- a rate that was removed and added again stands twice: the one in use is the one that arrives
+  if jsonb_typeof(v_t->'vat_rates') = 'array' then
+    select coalesce(jsonb_agg(x.value order by x.ordinality), '[]'::jsonb) into v_rates from (
+      select distinct on (e.value->>'label', (e.value->>'percent')::numeric) e.value, e.ordinality
+        from jsonb_array_elements(v_t->'vat_rates') with ordinality e
+       order by e.value->>'label', (e.value->>'percent')::numeric,
+                (coalesce((e.value->>'active')::boolean, true) and coalesce(nullif(e.value->>'valid_to', '')::date >= public.workspace_today(p_workspace_id), true)) desc,
+                e.ordinality desc) x;
+    v_t := v_t || jsonb_build_object('vat_rates', v_rates);
+  end if;
+  -- what a tax rate was chosen for arrives without the rate where this business cannot use it
+  if v_src_country is not null then
+    v_rates := public.configuration_rates_fence(p_workspace_id, v_ws, v_t);
+    v_ws := v_rates->'workspace'; v_t := v_rates->'tables'; v_refused := v_refused || (v_rates->'refused');
+  end if;
+
+  -- a day on which another country is closed is none here; the holidays worked out for this business are
+  if v_src_country is not null and v_src_country is distinct from v_country and jsonb_typeof(v_t->'closure_days') = 'array' then
+    select coalesce(jsonb_agg(e.value order by e.ordinality), '[]'::jsonb) into v_here
+      from jsonb_array_elements(v_t->'closure_days') with ordinality e
+     where case when jsonb_typeof(p_configuration->'holidays_here') = 'array' then p_configuration->'holidays_here' else '[]'::jsonb end ? (e.value->>'day');
+    if jsonb_array_length(v_here) < jsonb_array_length(v_t->'closure_days') then
+      v_refused := v_refused || jsonb_build_array(jsonb_build_object('entity', 'closure_days', 'code', 'holidays_elsewhere',
+        'source', v_src_country, 'target', v_country,
+        'reason', format('the configuration''s closing days are those of %s and this business is in %s', v_src_country, v_country)));
+      v_t := case when v_here = '[]'::jsonb then v_t - 'closure_days' else v_t || jsonb_build_object('closure_days', v_here) end;
+    end if;
+  end if;
 
   -- a validation threshold is an amount: in another currency each policy
   -- carries the target's own threshold for its event type, so a mirror that

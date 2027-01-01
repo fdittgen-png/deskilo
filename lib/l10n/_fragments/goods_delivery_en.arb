@@ -209,7 +209,7 @@
   "@goodsDeliverScanField": {
     "description": "Field of the delivery sheet for the code of a lot or a piece, typed or scanned"
   },
-  "goodsDeliverPieces": "{named} of {needed} pieces scanned",
+  "goodsDeliverPieces": "{named} of {needed, plural, one{{needed} piece} other{{needed} pieces}} scanned",
   "@goodsDeliverPieces": {
     "description": "Under a line kept piece by piece: how many of its pieces were scanned",
     "placeholders": {
@@ -217,7 +217,7 @@
         "type": "String"
       },
       "needed": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -472,6 +472,15 @@
   "goodsBackNothing": "Everything of this delivery is already back.",
   "@goodsBackNothing": {
     "description": "Said when nothing of the delivery is with the customer any more."
+  },
+  "goodsLineCredited": "{quantity} credited before they left",
+  "@goodsLineCredited": {
+    "description": "Under a goods line of an invoice or order: this much was credited by a credit note before it was delivered, so it is no longer left to deliver. {quantity} arrives formatted.",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
   },
   "goodsLineAgain": "{quantity} came back and are sent again",
   "@goodsLineAgain": {

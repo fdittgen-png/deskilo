@@ -5,7 +5,7 @@
 // the handler passes in); deployment-wide env vars are the fallback.
 
 import { env as readEnv } from "../_shared/config.ts";
-import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import type { Provider, ProviderConfig } from "./types.ts";
 
 /** Config field → env-var fallback, per provider. */

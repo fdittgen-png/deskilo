@@ -7,6 +7,7 @@ import '../../../core/realtime/invalidation_registry.dart';
 import 'bank_statement_providers.dart';
 import 'billing_customer_providers.dart';
 import 'book_profile_providers.dart' show bookChartProvider;
+import 'books_page_providers.dart' show bookYearCheckProvider;
 import 'charge_bill_providers.dart';
 import 'counter_book_providers.dart' show counterBookProvider;
 import 'counter_hanging_providers.dart' show counterHangingProvider;
@@ -18,7 +19,7 @@ import 'customer_vat_number_providers.dart';
 import 'einvoice_inbox_providers.dart';
 import 'expense_schedule_providers.dart';
 import 'former_member_providers.dart';
-import 'goods_abroad_providers.dart' show goodsAbroadFactsProvider;
+import 'goods_abroad_providers.dart' show goodsAbroadFactsProvider, goodsFormReadsProvider;
 import 'goods_proof_providers.dart';
 import 'goods_with_customer_providers.dart';
 import 'money_providers.dart';
@@ -48,6 +49,12 @@ import 'vies_providers.dart';
 final moneyInvalidations = [
   // An account set for an entry kind: the chart shows it.
   InvalidationContribution(const ['book_mappings'], [bookChartProvider]),
+  // Worked out from other lists, and so read again when one of them is. Read again in the same moment they keep what they
+  // show until the new answer is there (#5851); after it, a page would show a gap, and an open form lose a field.
+  InvalidationContribution(const ['book_mappings', 'invoices'], [bookYearCheckProvider]),
+  InvalidationContribution(const ['billing_party_links'], [linkedCustomersProvider]),
+  InvalidationContribution(const ['purchase_documents'], [waitingLinkedInvoicesProvider]),
+  InvalidationContribution(const ['billing_customers', 'members', 'customer_vat_numbers'], [goodsFormReadsProvider]),
   // Membership/feature changes and the existing resume resync clear both
   // the count and any open decision detail. No purchase-table feed is assumed.
   InvalidationContribution(const ['members', 'workspaces'], [
@@ -185,6 +192,8 @@ final moneyInvalidations = [
   // Cash of a till that arrived at the bank is offered to no other movement.
   InvalidationContribution(const ['till_deposit_matches'], [bankWorkListProvider]),
   InvalidationContribution(const ['till_card_matches'], [bankWorkListProvider]),
+  // So is a payment recorded by hand that a payout holds.
+  InvalidationContribution(const ['bank_line_recorded_parts'], [bankWorkListProvider]),
   // A bill paid from the drawer is owed less, and no longer waits.
   InvalidationContribution(
     const ['till_bill_payments'],

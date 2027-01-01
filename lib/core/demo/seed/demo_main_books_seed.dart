@@ -38,6 +38,7 @@ const _pcg = <BookRole, (String, String)>{
   BookRole.cash: ('531000', 'Caisse'),
   BookRole.cardReceipts: ('511500', 'Cartes bancaires à encaisser'),
   BookRole.cashDifference: ('658000', 'Pénalités et autres charges'),
+  BookRole.ownMoney: ('108000', "Compte de l'exploitant"),
 };
 
 /// Adds the chart and the mappings of the main space's book to [books].
@@ -94,8 +95,6 @@ FakeBookProfileRepository demoMainBooks(
     from: profile.effectiveFrom,
   );
   // The bills are here only now, so the returns of the past quarters are prepared again: they deduct them.
-  fixture.money.vatDeclarations.clear();
-  fixture.money.vatDeclared.clear();
-  seedDemoVatDeclarations(fixture.money, fixture.seededAt);
+  renewDemoVatDeclarations(fixture.money, fixture.seededAt);
   return books;
 }

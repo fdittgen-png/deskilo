@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -109,9 +110,9 @@ class MyInvoicesList extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final dateFormat = appFormatOf(context).dates(DateShape.date);
-    final now = ref.watch(clockProvider).now();
+    final today = ref.watch(invoicingBusinessProvider).dayOf(ref.watch(clockProvider).now());
     final open = status == InvoiceLifecycle.open && invoice.totalCents > 0;
-    final days = exposure.daysToTerm(invoice, now);
+    final days = exposure.daysToTerm(invoice, today);
     final overdue = open && dueStateOf(days) == DueState.late;
     // #812 — the journey: the bar and "your move" on the row itself; the
     // facts line keeps its due/overdue count (#726) beside them.
@@ -314,15 +315,16 @@ class MyInvoicesTable extends ConsumerWidget {
         RecordColumn(
           id: 'number',
           label: l.invoicingColInvoice,
+          kind: RecordColumnKind.documentNumber,
           flex: 2,
           hideable: false,
-          sortKey: (i) => i.number,
-          sortsAsWritten: true,
+          sortKey: (i) => DocumentNumber(i.number),
           cell: (_, i) => Text(i.number),
         ),
         RecordColumn(
           id: 'period',
           label: l.invoiceRegisterPeriodColumn,
+          rank: 3,
           flex: 2,
           sortKey: (i) => i.period ?? '',
           cell: (context, i) => Text(invoicePeriodLabel(context, i)),
@@ -330,6 +332,8 @@ class MyInvoicesTable extends ConsumerWidget {
         RecordColumn(
           id: 'issued',
           label: l.invoiceMonthIssued,
+          kind: RecordColumnKind.date,
+          rank: 1,
           flex: 2,
           sortKey: (i) => i.issuedAt,
           cell: (_, i) => Text(dates.format(i.issuedAt)),
@@ -337,6 +341,8 @@ class MyInvoicesTable extends ConsumerWidget {
         RecordColumn(
           id: 'status',
           label: l.invoicingColStatus,
+          kind: RecordColumnKind.state,
+          rank: 0,
           flex: 2,
           sortKey: status,
           cell: (_, i) => Text(status(i)),
@@ -344,8 +350,9 @@ class MyInvoicesTable extends ConsumerWidget {
         RecordColumn(
           id: 'amount',
           label: l.financesColumnAmount,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 2,
-          numeric: true,
           sortKey: (i) => i.totalCents,
           cell: (_, i) =>
               Text(format.moneyIn(i.currency).formatMinor(i.totalCents)),
@@ -354,6 +361,7 @@ class MyInvoicesTable extends ConsumerWidget {
           context,
           all: invoicesAsync.requireValue,
           matches: matches,
+          forCustomer: true,
         ),
       ],
     );

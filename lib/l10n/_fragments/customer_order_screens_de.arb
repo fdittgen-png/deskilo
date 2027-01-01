@@ -5,6 +5,7 @@
   "ordersEmpty": "Noch keine Aufträge. Nehmen Sie den ersten von einem Rechnungskunden auf.",
   "ordersNew": "Neuer Auftrag",
   "ordersNewSales": "Neuer Kundenauftrag",
+  "orderEditNoDraft": "Zu diesem Auftrag gibt es keinen Entwurf. Auf seiner Seite steht, was sich jetzt ändern lässt.",
   "orderEditTitle": "Auftrag bearbeiten",
   "orderDocName": "Kundenauftrag",
   "orderPageTitle": "Auftrag {number}",

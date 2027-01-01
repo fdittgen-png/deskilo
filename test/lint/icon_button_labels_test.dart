@@ -42,7 +42,7 @@ Iterable<(int, String)> iconButtonBodies(String source) sync* {
 void main() {
   test('every IconButton names the action it performs', () {
     final mute = <String>[];
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       for (final (line, body) in iconButtonBodies(file.readAsStringSync())) {
         if (body.contains('tooltip:')) continue;
         final icon = RegExp(r'Icons\.([A-Za-z_0-9]+)').firstMatch(body);

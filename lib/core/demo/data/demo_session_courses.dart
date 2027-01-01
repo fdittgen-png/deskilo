@@ -132,7 +132,8 @@ class DemoSessionCourses implements SessionCoursePort, RosterCourses {
   // ── the dates of a course, from the timetable ──
 
   /// Takes the course of [entry], put on or changed on the timetable of [workspaceId], whose clock is that of [zone]: a
-  /// date somebody has or had a place on stays as it is, the others follow the entry and step over the [closed] days.
+  /// date somebody has or had a place on stays as it is, and so does one that has begun or would be given at an hour that
+  /// is over; the others follow the entry and step over the [closed] days.
   void follow(
     String workspaceId,
     TimetableEntry entry,
@@ -164,15 +165,16 @@ class DemoSessionCourses implements SessionCoursePort, RosterCourses {
     bool used(String id) =>
         _rosters[id]!.places.isNotEmpty ||
         _enrolments.any((e) => e.bookings.containsKey(id));
+    bool over(DateTime startsAt) => !startsAt.isAfter(_book.now());
     final kept = <String>{};
     for (final (n, date) in dates.indexed) {
       final id = '$seriesId-${n + 1}';
       kept.add(id);
-      if (_rosters.containsKey(id) && used(id)) continue;
+      if (_rosters[id] case final known? when used(id) || over(known.startsAt) || over(date.startsAt)) continue;
       _date(id, workspaceId, entry, date.startsAt.toUtc());
     }
     for (final id in [..._datesOf(seriesId)]) {
-      if (kept.contains(id) || used(id)) continue;
+      if (kept.contains(id) || used(id) || over(_rosters[id]!.startsAt)) continue;
       _rosters.remove(id);
       _seriesOf.remove(id);
       _book.remove(id);

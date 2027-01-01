@@ -54,7 +54,7 @@ const _clean = <String>[
 ];
 
 /// RATCHET: files reading the calendar statics. Only falls.
-const _calendarBudget = 41; // the old calendar's pages went: the boards take the business's zone from their host
+const _calendarBudget = 40; // the old calendar's pages went: the boards take the business's zone from their host
 
 /// RATCHET: files reading the tax reference static. Only falls.
 /// 2026-10-26 (#2363): 21 -> 22, `money/domain/stamp_duty.dart`: the Italian
@@ -77,7 +77,7 @@ final _install = RegExp(r'\b(WorkspaceTime|WorkHours|ActiveTaxReference)\.instal
 
 void main() {
   final files = [
-    for (final f in handWrittenDartFiles('lib'))
+    for (final f in appAndPackageFiles())
       if (!_definitions.contains(f.path) && !_allowed.containsKey(f.path)) f,
   ];
 

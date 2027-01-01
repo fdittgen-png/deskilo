@@ -22,7 +22,7 @@ declare
 begin
   v_me := public.counter_finance_actor(p_workspace_id);
   if p_request_id is null or p_business_date is null then
-    raise exception 'a day is closed with a request id and its date' using errcode = '22023';
+    raise exception 'a day is closed with a request id and its date' using errcode = 'DKN02';
   end if;
   v_today := public.workspace_today(p_workspace_id);
   if p_business_date > v_today then
@@ -87,8 +87,8 @@ begin
     'sales_total_minor', (select coalesce(sum(r.total_minor), 0)::text from public.counter_receipts r where r.till_session_id = any (v_sessions) and r.state = 'finalized' and r.kind = 'sale'),
     'deposits_returned_minor', (select coalesce(-sum(l.gross_minor), 0)::text from public.counter_receipt_lines l join public.counter_receipts r on r.id = l.receipt_id
         where r.till_session_id = any (v_sessions) and r.state = 'finalized' and r.kind = 'sale' and l.frozen ->> 'kind' = 'deposit_return'),
-    'receipts', (select jsonb_build_object('count', count(*), 'first', min(r.number), 'last', max(r.number))
-        from public.counter_receipts r where r.till_session_id = any (v_sessions) and r.state = 'finalized' and r.kind = 'sale'),
+    'receipts', public.counter_receipt_range(array(select r.id from public.counter_receipts r
+        where r.till_session_id = any (v_sessions) and r.state = 'finalized' and r.kind = 'sale')),
     -- scoped to THESE sessions: a correction and a refund of another way than cash belong to the session the original receipt was sold in
     -- (a cash refund carries its own session); what is refunded of a receipt after its day was closed is in no closed report
     'scope', jsonb_build_object('sales', 'sessions', 'cash_refunds', 'sessions', 'other_refunds', 'original_receipt_session', 'corrections', 'original_receipt_session'),

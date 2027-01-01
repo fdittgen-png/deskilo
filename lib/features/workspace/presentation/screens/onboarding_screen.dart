@@ -94,7 +94,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   late String _countryCode;
   bool _joinMode = false;
   bool _busy = false;
-  String? _failure;
+  OnboardingFailure? _failure;
   final _feedbackKey = GlobalKey();
 
   final _way = OnboardingWay();
@@ -104,8 +104,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   /// Whether "Next" was pressed without a kind.
   bool _kindMissing = false;
-
-  bool _failedWithTemplate = false;
 
   /// The page the person chose to go to once the business stands; null for its setup guide.
   String? _openNext;
@@ -118,6 +116,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   bool get _templateRefused => _outlines.refuses(_plannedTemplate);
 
+  /// Whether nothing was made from the template that is still the start.
+  bool get _refusedWithTemplate => _failure?.means == CreationFailure.nothingMade &&
+      _plannedTemplate != null && _plannedTemplate == _sent?.templateId;
+
   bool get _hosted => widget.hostLabel != null;
 
   /// The usual VAT rates of the country chosen.
@@ -129,9 +131,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   /// The stored configurations; null while they are not read, and when they cannot be.
   List<WorkspaceTemplate>? get _templates => ref.read(workspaceTemplatesProvider).value;
 
-  /// The screens for what was said so far.
-  List<OnboardingScreenId> get _screens => onboardingScreensOf(_start, _place,
-      hosted: _hosted, readyMade: readyMadeFor(_templates, _start.kind).isNotEmpty);
+  /// The screens for what was said so far. While the configurations are not read, a start chosen from them stands.
+  List<OnboardingScreenId> get _screens => onboardingScreensOf(_start, _place, hosted: _hosted,
+      readyMade: _templates == null ? (_templateId ?? _sent?.templateId) != null : readyMadeFor(_templates, _start.kind).isNotEmpty);
 
   /// The template that is sent: none where the start is not asked, whatever was chosen before.
   String? get _plannedTemplate => _screens.contains(OnboardingScreenId.plan) ? _templateId : null;
@@ -185,17 +187,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     });
   }
 
-  /// A creation this account sent before a restart, whose answer never arrived: its fields and its request id come back,
-  /// and the confirm step says so. A draft without a kind goes on where the kind is asked: nothing can be sent as it was, and the
-  /// same request id still makes one business.
+  /// A creation this account sent before a restart: its fields and its request id come back, and the confirm step says that
+  /// its answer never arrived, or that nothing was made. A draft without a kind goes on where the kind is asked: nothing can
+  /// be sent as it was, and the same request id still makes one business.
   Future<void> _resume() async {
     final draft = await ref.read(creationDraftsProvider).pending();
     if (draft == null || !mounted) return;
     setState(() {
       _restore(draft.intent);
-      _uncertain = _start.kind != null;
-      if (!_uncertain) _sent = null;
-      _way.resumeAt(_uncertain ? OnboardingScreenId.confirm : OnboardingScreenId.kind, _screens);
+      final whole = _start.kind != null;
+      if (!whole) _sent = null;
+      _failure = onboardingFailureKept(context.l10n, draft.failure);
+      _uncertain = whole && _failure == null;
+      _way.resumeAt(whole ? OnboardingScreenId.confirm : OnboardingScreenId.kind, _screens);
     });
   }
 
@@ -254,13 +258,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       });
     if (!succeeded) {
       if (mounted) {
-        final failure = onboardingFailureOf(l10n, error);
+        final failure = onboardingFailureOf(l10n, error, earlier: _uncertain);
         if (error is BusinessStartProfileChanged) ref.invalidate(businessKindsProvider);
         setState(() {
           _busy = false;
-          _failure = _joinMode ? l10n.workspaceGenericError : failure.text;
-          _failedWithTemplate = _plannedTemplate != null && failure.template;
-          if (!_joinMode && error != null) _uncertain = !failure.nothingMade;
+          _failure = failure;
+          if (error != null) _uncertain = failure.means == CreationFailure.open;
         });
         WidgetsBinding.instance.addPostFrameCallback((_) {
           final target = _feedbackKey.currentContext;
@@ -337,8 +340,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       return;
     }
     await _run(() async {
-      await ref.read(creationDraftsProvider).sent(_sent = intent);
-      final id = (await start.create(intent.toCreate(plan?.start), outline: _outlines.valueFor(intent.templateId))).workspaceId;
+      final id = (await ref.read(creationDraftsProvider).sending(_sent = intent, earlier: _uncertain,
+          () => start.create(intent.toCreate(plan?.start), outline: _outlines.valueFor(intent.templateId)))).workspaceId;
       if (id != null && mounted) {
         _openNext = await sayWhatStayedOut(context, whatStayedOut(ref, id, intent.templateId, created: intent.start.kind));
       }
@@ -425,14 +428,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         OnboardingScreenId.work =>
           OnboardingWorkStep(draft: _start, place: _place, rates: _rates, onDraft: _setStart),
         OnboardingScreenId.plan => TemplatePicker(key: const ValueKey('onboarding-template-picker'),
-            kind: _start.kind, places: startsWithPlaces(_start, _place), selectedId: _templateId, onChanged: _setTemplate),
+            kind: _start.kind, country: _countryCode, places: startsWithPlaces(_start, _place), selectedId: _templateId, onChanged: _setTemplate),
         OnboardingScreenId.confirm =>
           _hosted ? _confirmStepBody() : _withKinds(kinds, (_) => _confirmStepBody()),
       };
 
   Widget get _feedback => Semantics(key: _feedbackKey, liveRegion: true,
     child: InlineBanner(key: const ValueKey('onboarding-error'),
-      icon: Icons.error_outline, text: _failure!));
+      icon: Icons.error_outline, text: _failure!.text));
 
   Widget _nameStepBody(Widget header) => OnboardingNameStep(
         header: header,
@@ -479,7 +482,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           view: (
             busy: _busy,
             pendingChanged: _uncertain && sent != null ? _intentChanged || !_intent.sameMaterial(sent) : null,
-            offerWithoutTemplate: _failedWithTemplate || _templateRefused,
+            offerWithoutTemplate: _refusedWithTemplate || _templateRefused,
           ),
           actions: (
             change: (screen) => _move(() => _way.change(screen)),
@@ -492,8 +495,5 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       });
 
   /// Starts from the plan [id], or from the empty one.
-  void _setTemplate(String? id) => setState(() {
-        _templateId = id;
-        _failedWithTemplate = false;
-      });
+  void _setTemplate(String? id) => setState(() => _templateId = id);
 }

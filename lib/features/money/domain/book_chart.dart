@@ -16,6 +16,7 @@
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show AccountMapValue;
 
 import '../../../core/failure/app_failure.dart' show TypedRefusal;
 import '../../../core/vat/tax_reference_active.dart';
@@ -280,35 +281,44 @@ const _taxRoles = {BookRole.vatOutput, BookRole.vatInput, BookRole.vatPending};
 /// The country's suggested chart (the tax reference's `coa` rows, #671) as
 /// unsaved drafts for one issuer, each with the role it is proposed for:
 /// saved only when someone asks for it, then reviewed and re-pointed like
-/// any other. No tax account where no VAT is charged.
+/// any other. No tax account where no VAT is charged, and no account of
+/// another legal form than [legalForm]: while that is not known, an account
+/// that depends on it is not suggested.
 List<SuggestedAccount> suggestedAccounts({
   required String workspaceId,
   required String issuerSiteId,
   required String countryCode,
   required VatRegime regime,
+  String legalForm = '',
 }) {
   final charging = regime == VatRegime.vatRegistered;
   return [
     for (final r in ActiveTaxReference.current.chartOf(countryCode))
       if (_suggestedRole(r.role) case (final role, final qualifier)
-          when charging || !_taxRoles.contains(role))
-        (
-          account: BookAccount(
-            id: '',
-            workspaceId: workspaceId,
-            issuerSiteId: issuerSiteId,
-            code: r.account,
-            name: r.label,
-            type: role.type,
-            isPosting: true,
-            origin: AccountOrigin.suggested,
-            revision: 0,
+          when (charging || !_taxRoles.contains(role)) && (r.legalForms.isEmpty || r.legalForms.contains(legalForm)))
+        if (_suggestedType(r, role) case final type?)
+          (
+            account: BookAccount(
+              id: '',
+              workspaceId: workspaceId,
+              issuerSiteId: issuerSiteId,
+              code: r.account,
+              name: r.label,
+              type: type,
+              isPosting: true,
+              origin: AccountOrigin.suggested,
+              revision: 0,
+            ),
+            role: role,
+            qualifier: qualifier,
           ),
-          role: role,
-          qualifier: qualifier,
-        ),
   ];
 }
+
+/// The type of the account [row] proposes for [role]: its own, or the role's where it names none. Null for a type this
+/// build does not know: that account is not suggested.
+AccountType? _suggestedType(AccountMapValue row, BookRole role) =>
+    row.accountType.isEmpty ? role.type : AccountType.values.asNameMap()[row.accountType];
 
 /// The role a chart row is proposed for: a base with an optional rate
 /// group (`vat_output:reduced`); the rows name output tax `vat` (#671).

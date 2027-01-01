@@ -41,6 +41,7 @@ void main() {
             'basis': 'document_term',
           },
         }),
+        clock: (at) => at,
       );
       expect(invoice.dueOn, DateTime(2026, 10));
       expect(invoice.maturityBasis, 'document_term');
@@ -53,6 +54,7 @@ void main() {
             {'due_on': '2026-03-02', 'basis': 'default_term'},
           ],
         }),
+        clock: (at) => at,
       );
       expect(invoice.dueOn, DateTime(2026, 3, 2));
       expect(invoice.maturityBasis, 'default_term');
@@ -63,10 +65,11 @@ void main() {
         _row({
           'invoice_maturities': {'due_on': null, 'basis': 'unknown'},
         }),
+        clock: (at) => at,
       );
       expect(unknown.dueOn, isNull);
       expect(unknown.maturityBasis, 'unknown');
-      expect(Invoice.fromRow(_row(const {})).dueOn, isNull);
+      expect(Invoice.fromRow(_row(const {}), clock: (at) => at).dueOn, isNull);
     });
   });
 
@@ -117,7 +120,7 @@ void main() {
         now: now,
         dayOf: dayOf,
       ).read([
-        Invoice.fromRow(_row(const {'invoice_maturities': {'due_on': '2026-10-01', 'basis': 'document_term'}})),
+        Invoice.fromRow(_row(const {'invoice_maturities': {'due_on': '2026-10-01', 'basis': 'document_term'}}), clock: (at) => at),
       ]).single.reminderDueLevel;
     }
 
@@ -141,7 +144,7 @@ void main() {
   });
 
   group('what is still owed', () {
-    final invoice = Invoice.fromRow(_row(const {}));
+    final invoice = Invoice.fromRow(_row(const {}), clock: (at) => at);
     InvoiceMatch match(String status, int paid, String resolution) =>
         InvoiceMatch(
           invoiceId: 'i1',

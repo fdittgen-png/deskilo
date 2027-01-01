@@ -123,10 +123,15 @@ abstract final class _Editor {
             Text(l10n.labelWithValue(l10n.accountingExportProfileIssuer, names[profile.siteId] ?? l10n.accountingExportProfileWholeBusiness)),
           const FormGap(),
           AppTextField(key: const ValueKey('export-profile-consultant'), controller: fields[_fConsultant], label: l10n.datevConsultantNumber, keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly]),
+          const FormGap(),
           AppTextField(key: const ValueKey('export-profile-client'), controller: fields[_fClient], label: l10n.datevClientNumber, keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly]),
+          const FormGap(),
           AppTextField(key: const ValueKey('export-profile-length'), controller: fields[_fLength], label: l10n.datevAccountLength, keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly]),
+          const FormGap(),
           AppTextField(key: const ValueKey('export-profile-debtor'), controller: fields[_fDebtor], label: l10n.datevDebtorBase, keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly]),
+          const FormGap(),
           AppTextField(key: const ValueKey('export-profile-creditor'), controller: fields[_fCreditor], label: l10n.datevCreditorBase, keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly]),
+          const FormGap(),
           AppTextField(key: const ValueKey('export-profile-cost'), controller: fields[_fCost], label: l10n.datevCostCentre),
           AppSwitchRow(
             key: const ValueKey('export-profile-links'),
@@ -194,6 +199,8 @@ class _Profiles extends ConsumerWidget {
         RecordColumn(
           id: 'consultant',
           label: l10n.datevConsultantNumber,
+          kind: RecordColumnKind.documentNumber,
+          rank: 1,
           flex: 2,
           sortKey: (p) => p.settings.consultantNumber,
           sortsAsWritten: true,
@@ -202,6 +209,8 @@ class _Profiles extends ConsumerWidget {
         RecordColumn(
           id: 'client',
           label: l10n.datevClientNumber,
+          kind: RecordColumnKind.documentNumber,
+          rank: 2,
           flex: 2,
           sortKey: (p) => p.settings.clientNumber,
           sortsAsWritten: true,
@@ -210,6 +219,8 @@ class _Profiles extends ConsumerWidget {
         RecordColumn(
           id: 'state',
           label: l10n.masterListState,
+          kind: RecordColumnKind.state,
+          rank: 0,
           staysBeside: false,
           cell: (_, p) => Text(p.retired ? l10n.expenseCategoryRetiredMark : ''),
         ),

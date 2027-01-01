@@ -6,6 +6,7 @@
 // currency under the amount column. While more pages remain the table says
 // it is partly read; the page reads the next one on request. A row opens its
 // invoice at the invoice's own address.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -54,6 +55,7 @@ class RecordedPaymentsTable extends StatelessWidget {
         RecordColumn(
           id: 'matched',
           label: l.recordedPaymentsColMatched,
+          kind: RecordColumnKind.date,
           flex: 2,
           hideable: false,
           sortKey: (p) => p.matchedAt,
@@ -62,11 +64,9 @@ class RecordedPaymentsTable extends StatelessWidget {
         RecordColumn(
           id: 'invoice',
           label: l.invoicingColInvoice,
+          kind: RecordColumnKind.documentNumber,
           flex: 2,
-          sortKey: (p) => p.invoiceNumber ?? '',
-          sortsAsWritten: true,
-          // #4795 -- a number is read whole: the column is never narrower than the longest shown.
-          sample: _longest([for (final p in payments) p.invoiceNumber ?? '']),
+          sortKey: (p) => DocumentNumber(p.invoiceNumber ?? ''),
           cell: (_, p) => Text(p.invoiceNumber ?? ''),
         ),
         RecordColumn(
@@ -87,8 +87,9 @@ class RecordedPaymentsTable extends StatelessWidget {
         RecordColumn(
           id: 'amount',
           label: l.registerPaymentAmount,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 2,
-          numeric: true,
           sortKey: (p) => p.amountMinor,
           cell: (_, p) =>
               Text(format.moneyIn(p.currency).formatMinor(p.amountMinor)),
@@ -97,13 +98,4 @@ class RecordedPaymentsTable extends StatelessWidget {
       cardBuilder: cardBuilder,
     );
   }
-}
-
-/// The longest of [values], or none when all are empty.
-String? _longest(Iterable<String> values) {
-  var longest = '';
-  for (final v in values) {
-    if (v.length > longest.length) longest = v;
-  }
-  return longest.isEmpty ? null : longest;
 }

@@ -530,14 +530,14 @@ For a narrow documentation correction, several planning/writing/checking respons
 
 ## The stack at a glance
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-tech-stack-dark.svg"><img src="images/diagram-tech-stack-light.svg" alt="The dependency stack by layer. UI: Flutter with Material 3, go_router, flutter_map, markdown_widget, QR, scanner and NFC packages. State and models: Riverpod 3, freezed, json_annotation, intl, five ARB languages. Data and documents: supabase_flutter, dio, hive, shared_preferences, pdf, liquify, xml, archive, crypto. Backend: Postgres with row-level security, numbered migrations, edge functions, the instance bundle. Tooling: build_runner, the generators, riverpod_lint, mocktail and lint gates." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-tech-stack-dark.svg"><img src="images/diagram-tech-stack-light.svg" alt="The dependency stack by layer. UI: Flutter with Material 3, go_router, flutter_map, markdown_widget, QR, scanner and NFC packages. State and models: Riverpod 3, freezed, intl, five ARB languages. Data and documents: supabase_flutter, dio, shared_preferences, pdf, liquify, xml, archive, crypto. Backend: Postgres with row-level security, numbered migrations, edge functions, the instance bundle. Tooling: build_runner, the generators, riverpod_lint and lint gates." width="100%"></picture>
 
 ## The dependencies, and why each is there
 
-`pubspec.yaml` declares 40 runtime entries (counting the two SDK ones and the local `deskilo_push`) and 15 development entries. Two local packages live in `packages/`: `deskilo_push` (Firebase Cloud Messaging, store builds) and `deskilo_push_foss` (the same interface with no Google dependency).
+`pubspec.yaml` declares them. One that no file imports is refused, but for the few that only run at a build (`test/lint/declared_packages_test.dart`). The packages under `packages/` are the app's own; two of them are the two builds of push: `deskilo_push` (Firebase Cloud Messaging, store builds) and `deskilo_push_foss` (the same interface with no Google dependency).
 
 <details>
-<summary><b>Runtime dependencies (40)</b></summary>
+<summary><b>Runtime dependencies</b></summary>
 
 | Package | Version | Why it is here |
 |---|---|---|
@@ -545,11 +545,9 @@ For a narrow documentation correction, several planning/writing/checking respons
 | `flutter_riverpod` | ^3.4.3 | state; every provider is a seam a test can override |
 | `riverpod_annotation` | ^4.0.2 | annotations read by the generator |
 | `freezed_annotation` | ^3.0.0 | immutable models with value equality |
-| `json_annotation` | ^4.9.0 | JSON mapping annotations |
 | `meta` | any | `@immutable`, `@visibleForTesting` |
 | `go_router` | ^17.3.0 | one route registry; gated routes redirect on their feature flag |
 | `flex_color_scheme` | ^8.1.0 | Material 3 theme, light and dark, from one seed |
-| `hive`, `hive_flutter` | ^2.2.3, ^1.1.0 | the offline read cache |
 | `shared_preferences` | ^2.5.5 | per-device choices: active workspace, dismissed hints |
 | `flutter_secure_storage` | 11.2.0 | secrets and session material on the device |
 | `dio` | ^5.10.0 | HTTP beyond Supabase |
@@ -579,7 +577,7 @@ For a narrow documentation correction, several planning/writing/checking respons
 </details>
 
 <details>
-<summary><b>Development dependencies (15)</b></summary>
+<summary><b>Development dependencies</b></summary>
 
 | Package | Version | Why it is here |
 |---|---|---|
@@ -587,8 +585,7 @@ For a narrow documentation correction, several planning/writing/checking respons
 | `flutter_lints` | ^6.0.0 | the base analyzer rule set |
 | `riverpod_lint` | ^3.1.3 | provider rules, run by `dart analyze` (CI uses it) |
 | `build_runner` | ^2.4.15 | code generation |
-| `freezed`, `json_serializable`, `riverpod_generator` | ^4.0.2, ^6.9.0, ^4.0.2 | the generators behind the annotations |
-| `mocktail` | ^1.0.4 | the few mocks a fake cannot replace |
+| `freezed`, `riverpod_generator` | ^4.0.2, ^4.0.2 | the generators behind the annotations |
 | `leak_tracker_flutter_testing` | ^3.0.10 | leak detection in widget tests |
 | `markdown`, `yaml` | ^7.3.1, ^3.1.3 | the guide and documentation tools read Markdown and YAML |
 | `image` | ^4.9.2 | the screenshot pipeline |
@@ -634,7 +631,7 @@ More on how the pieces fit: [Architecture](Architecture).
 | `vies-check` | asks the EU VIES service whether a VAT number is valid |
 | `accounting-connect` | signs an issuer in to an accounting system (OAuth code exchange, refresh); the tokens go to Vault, never to the client |
 | `deskilo-mcp` | the Model Context Protocol endpoint: the same processes, roles and approvals as the app |
-| `stripe-webhook`, `mollie-webhook`, `paypal-webhook` | payment confirmations, authenticated by the provider's own signature or by fetching the object back |
+| `stripe-webhook`, `mollie-webhook`, `paypal-webhook` | payment confirmations, authenticated by the provider's own signature or by fetching the object back; while the access to the provider is missing they answer 503, so the provider sends the message again |
 
 User-facing and system functions refuse a delegated (MCP) token before any privileged work. Shared helpers (`_shared`): CORS, delegated-token refusal, a local JWT check, the money boundary (`money.ts`, the TypeScript twin of `accounting_amount.dart`), payment providers, place images, MCP contract validation.
 
@@ -848,7 +845,7 @@ Run the lint folder yourself: `flutter test test/lint`. Rules of the road: [Impl
 | `definer_event_readers` | every server function that reads events, bookings or places follows their reading rules or is listed with what it returns |
 | `demo_deferred_seam` | the Demo's code and seed data are a deferred library on the web |
 | `demo_fakes_ratchet` | a Demo fake finds a row by id with `DemoTable.indexOfId` / `byId` and replays a request with `Replay` |
-| `demo_seams` | The Demo runs in its own root container (DemoWorkspace), so a seam the app wires in main.dart reaches no Demo screen unless the Demo wires it too |
+| `demo_seams` | The Demo runs in its own root container (DemoWorkspace), so a seam the app wires in whole_app.dart reaches no Demo screen unless the Demo wires it too |
 | `demo_session_reads` | the Demo's session provider lives above the Demo's own container and builds the whole Demo dataset wherever it is first read |
 | `desk_entry_ratchet` | A date is typed or picked, and an amount accepts only an amount |
 | `desk_measure_guarded` | a route measured for the desk (any measure but `framed`) is a page someone has looked at on the desk |
@@ -1015,7 +1012,7 @@ Run the lint folder yourself: `flutter test test/lint`. Rules of the road: [Impl
 Workflow names carry their group (`workflow_naming_test`): CI, Nightly, Release, Publish, Status, Tools.
 
 <details>
-<summary><b>All 18 workflows</b></summary>
+<summary><b>The main workflows</b></summary>
 
 | Workflow | File | Trigger | What it does |
 |---|---|---|---|
@@ -1025,7 +1022,7 @@ Workflow names carry their group (`workflow_naming_test`): CI, Nightly, Release,
 | CI · Dictionary refresh | `dictionary-refresh.yml` | push to master, nightly | regenerates the data dictionary from the migration replay |
 | Nightly · Browser walk | `browser-walk.yml` | nightly, manual | test businesses trade in a real browser: figures, words, form sizes and refused answers are checked |
 | Nightly · Journey latency benchmark | `perf-bench.yml` | nightly | gates the shape (round trips, elements, frames) of the user journeys |
-| Release · Train (all platforms) | `release-train.yml` | manual | one commit to every store (legs: resolve, android, apple, macos, windows, web, report) |
+| Release · Train (all platforms) | `release-train.yml` | manual | one commit to every store (legs: resolve, android, apple, macos, windows, web, report; the list of parts beside them) |
 | Release · Play track upload | `play-internal.yml` | nightly, manual, called by the train | signed AAB to a Play track |
 | Release · iOS TestFlight build | `ios-testflight.yml` | manual, called by the train | build, upload, optional external distribution |
 | Release · macOS DMG | `macos-app.yml` | manual, PR/push (paths), called by the train | notarised disk image |
@@ -1034,6 +1031,8 @@ Workflow names carry their group (`workflow_naming_test`): CI, Nightly, Release,
 | Publish · Edge functions | `edge-functions.yml` | pull request (paths), manual | typecheck, and deploy on request |
 | Publish · F-Droid release APKs | `fdroid-release.yml` | manual | the signed libre APKs F-Droid reproduces against |
 | Publish · Play Store listing | `play-listing.yml` | manual | store texts and graphics |
+| Publish · Wiki pages | `wiki.yml` | push to master that changes `docs/wiki`, manual | copies the pages to the published wiki, never over a text written there by hand |
+| Status · Known weaknesses of parts | `known-weaknesses.yml` | nightly, manual | asks the public database osv.dev about the packages from pub.dev and npm that ship |
 | Status · Instance doctor | `instance-doctor.yml` | nightly, manual | examines a project for drift against the repository |
 | Status · Play track availability | `play-availability.yml` | manual | what Play actually serves, per track |
 | Tools · Add iOS TestFlight tester | `ios-testers.yml` | manual | invite a tester or create the external group |

@@ -44,7 +44,7 @@ const attentionWrites = <String, Set<String>>{
     'apply_supplier_credit_note_v1', 'decide_purchase_v1', 'link_purchase_to_order_v1', 'project_work_v1',
     'purchase_documents', 'qualify_purchase_tax_v1', 'save_purchase_draft_v1', 'session_fee_statement_confirm_v1',
     'session_fee_statement_link_invoice_v1', 'set_purchase_category_v1', 'submit_purchase_v1',
-    'take_over_einvoice_v1',
+    'take_back_supplier_credit_note_v1', 'take_over_einvoice_v1',
   },
   // a report fetched or handled
   'settlementReviews': {
@@ -58,7 +58,7 @@ const attentionWrites = <String, Set<String>>{
     'link_purchase_to_order_v1', 'match_einvoice', 'project_work_v1', 'purchase_documents', 'purchase_sources',
     'qualify_purchase_tax_v1', 'reject_einvoice', 'resolve_supplier_review', 'save_purchase_draft_v1',
     'session_fee_statement_confirm_v1', 'session_fee_statement_link_invoice_v1', 'set_purchase_category_v1',
-    'submit_purchase_v1', 'take_over_einvoice_v1',
+    'submit_purchase_v1', 'take_back_supplier_credit_note_v1', 'take_over_einvoice_v1',
   },
   // an invoice that arrived, was matched, refused or taken over
   'eInvoiceInbox': {
@@ -68,19 +68,19 @@ const attentionWrites = <String, Set<String>>{
     'match_einvoice', 'project_work_v1', 'purchase_documents', 'purchase_sources', 'qualify_purchase_tax_v1',
     'reject_einvoice', 'resolve_supplier_review', 'save_purchase_draft_v1', 'session_fee_statement_confirm_v1',
     'session_fee_statement_link_invoice_v1', 'set_purchase_category_v1', 'submit_purchase_v1',
-    'take_over_einvoice_v1',
+    'take_back_supplier_credit_note_v1', 'take_over_einvoice_v1',
   },
   // a statement read in, and what became of a movement
   'bankLines': {
-    'allocate_bank_line_v1', 'attach_bank_line_payment_v1', 'bank_statement_lines', 'bank_statements',
+    'allocate_bank_line_v1', 'attach_bank_line_payment_v1', 'bank_statement_lines', 'bank_statements', 'book_bank_line_v1',
     'decide_workspace_application', 'decline_event_v1', 'import_bank_statement_v1', 'import_bank_statement_v2',
-    'link_bank_line_payout_v1', 'match_bank_line_till_cards_v1', 'match_bank_line_v1', 'move_payment_credit_v1', 'pair_bank_lines_v1',
+    'link_bank_line_payout_v1', 'match_bank_line_recorded_v1', 'match_bank_line_till_cards_v1', 'match_bank_line_v1', 'move_payment_credit_v1', 'pair_bank_lines_v1',
     'pay_bill_from_bank_line_v1', 'reconcile_bank_line_out_v1', 'reconcile_bank_line_refund_part_v1',
     'reconcile_bank_line_refund_v1', 'reopen_bank_line_v1', 'request_member_status_change', 'respond_to_event',
     'return_bank_line_out_v1',
     'reverse_bank_line_bill_payment_v1', 'review_bank_line_v1', 'save_bank_account_v1', 'set_aside_bank_line_v1',
     'stuck_decisions_settle_v1', 'take_bank_line_payment_v1', 'take_invoice_payment_v1',
-    'unallocate_bank_line_v1', 'unmatch_bank_line_in_v1', 'unmatch_bank_line_till_cards_v1', 'unreconcile_bank_line_out_v1',
+    'unallocate_bank_line_v1', 'unmatch_bank_line_in_v1', 'unmatch_bank_line_recorded_v1', 'unmatch_bank_line_till_cards_v1', 'unreconcile_bank_line_out_v1',
     'unreconcile_bank_line_refund_v1',
   },
   // a return saved or filed
@@ -106,7 +106,7 @@ const attentionWrites = <String, Set<String>>{
     'prepare_quote_conversion_v1', 'prepare_quote_deposit_v1', 'preview_invoice_credit_note_v1',
     'preview_standalone_invoice_v1', 'record_goods_proof_v1', 'record_order_payment_v1', 'remote_order_confirm_v1',
     'request_invoice_issue',
-    'request_invoice_issue_v1', 'request_invoice_void', 'request_invoice_void_v1', 'request_refund_v1',
+    'request_invoice_issue_v1', 'request_invoice_void', 'request_invoice_void_v1', 'request_refund', 'request_refund_v1',
     'request_member_status_change', 'respond_to_event', 'sell_guest_pass', 'send_customer_quote_v1',
     'session_cancel_for_business_v1',
     'session_change_set_publish', 'session_course_book_v1', 'session_course_cancel_v1',
@@ -159,7 +159,7 @@ const attentionWrites = <String, Set<String>>{
     'purchase_order_goods_again_v1', 'purchase_orders', 'put_away_receipt_v1',
     'record_order_payment_v1', 'record_purchase_order_receipt_v1', 'record_receipt_and_put_away_v1',
     'remote_order_send_v1', 'remote_order_withdraw_v1', 'request_invoice_void', 'request_invoice_void_v1',
-    'request_refund_v1', 'resolve_purchase_order_send_v1',
+    'request_refund', 'request_refund_v1', 'resolve_purchase_order_send_v1',
     'request_member_status_change', 'respond_to_event', 'save_purchase_order_v1', 'save_stock_reorder_point_v1',
     'send_counterpart_v1',
     'session_cancel_for_business_v1', 'session_change_set_publish', 'session_course_book_v1',

@@ -237,11 +237,13 @@ class KpiTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: text.labelSmall,
             ),
-          if (direction != null)
+          if (direction != null || trendChange != null)
             Row(
               children: [
-                KpiTrendMark(direction),
-                const SizedBox(width: AppSpacing.xs),
+                if (direction != null) ...[
+                  KpiTrendMark(direction),
+                  const SizedBox(width: AppSpacing.xs),
+                ],
                 if (trendChange case final change?)
                   Flexible(child: Text(change, style: text.labelSmall)),
               ],

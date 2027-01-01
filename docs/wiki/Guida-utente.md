@@ -221,7 +221,7 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 
 1. Nella schermata di accesso, tocchi **Esplora lo spazio dimostrativo**.
 2. Legga la nota, poi tocchi **Inizia**.
-3. Tocchi **Vedi come** nella barra in alto per scegliere con quali occhi guardare: **Proprietario**, **Amministratore**, **Membro** o **Il tablet del chiosco**, il tablet a parete dove i membri registrano l'arrivo. I quattro si aprono nella barra, con quello attuale segnato.
+3. Tocchi **Vedi come** nella barra in alto per scegliere con quali occhi guardare: **Proprietario**, **Amministratore**, **Membro** o **Il tablet del chiosco**, il tablet a parete dove i membri registrano l'arrivo. I quattro si aprono nella barra, ogni persona con il suo nome e quello attuale segnato.
 4. Tocchi **Reimposta la demo** e confermi per rimettere tutto come all'inizio: quello che ha fatto lì va perso.
 5. Tocchi **Esci dalla demo** quando ha finito.
 
@@ -231,6 +231,7 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 
 - La barra è contrassegnata da **Demo** e resta sopra ogni schermata, così non può scambiarla per uno spazio reale.
 - Vedere la stessa schermata come proprietario, amministratore e membro è il modo più rapido per capire che cosa può fare ciascun ruolo.
+- La stessa persona non ha ovunque lo stesso ruolo: il membro con i cui occhi vede Atelier du Marché è proprietario del negozio di alimentari. La barra dice che cosa è nell'attività che sta guardando, e nomina Atelier du Marché quando non ne fa parte.
 - La demo resta su questo dispositivo. Uscirne non crea un account.
 - **Scopri** in Io elenca lo spazio dimostrativo, i suoi due vicini inventati Le Quai Numérique e La Fabrique des Halles, e gli altri luoghi della demo. Legga una pagina e i suoi **Piani e prezzi**, chieda di aderire o scriva ai gestori con **Invia un messaggio**: risponde la demo e nessuna persona reale riceve nulla. Come proprietario o amministratore, in **Messaggi** trova la richiesta di visita di una sconosciuta a cui rispondere.
 
@@ -692,6 +693,7 @@ Quando il Suo obiettivo è raggiunto, una scheda lo dice, per esempio **Il Suo p
 - Raggiunto l'obiettivo, il suo titolo scompare. I passi sotto **Più tardi** restano per quando Le serviranno.
 - Aprire un passo non lo conclude. Lo conclude ciò che salva.
 - Sotto l'elenco, **Che cosa fa la Sua attività** cambia le funzioni che usa e **Controlla e apri** mostra che cosa è pronto, che cosa resta da fare e che cosa è pubblico. **Impostazioni avanzate** è chiuso più in basso.
+- **Aprire**, sotto **Controlla e apri**, rende reale un’attività di prova dopo una sola domanda. Può farlo solo il proprietario o un comproprietario. In una coppia La porta al lato reale, dove sceglie che cosa copiare. Veda [che cosa è necessario](Guida-di-avvio#che-cosa-è-necessario-e-che-cosa-è-facoltativo).
 - Su un telefono, una barra in basso riporta alla guida e porta al passo successivo. In una finestra larga, l'elenco resta accanto alla pagina del passo.
 - Quando sceglie il paese, in **Nome, paese e fuso orario** o per un'altra attività, una frase dice se le fatture, le fatture elettroniche e la dichiarazione IVA sono pronte lì. **Altro** apre i dettagli.
 - La guida di avvio online è documentazione, non un modulo di configurazione separato.
@@ -1510,7 +1512,7 @@ Vuole un unico posto che risponda: oggi c'è qualcosa che ha bisogno di me?
 **Passaggi**
 
 1. Apra [Cosa ti aspetta](https://fdittgen-png.github.io/deskilo/#/attention) dal menu. Nella panoramica, **Da fare** mostra le prime cinque righe e dice quante attività sono («5 di 6 attività mostrate»); «Vedi tutte (6)» apre l'elenco intero.
-2. Legga il riepilogo in alto («3 cose la aspettano»), poi le righe sotto i loro titoli: **Denaro che esce**, **Una persona che aspetta**, **Lavoro che aspetta**, **Un mese che si chiude**, **Configurazione che non fa ciò che dice** e, per ultimo, **Per lei**. Ogni titolo indica quante righe ha. I ritardi più costosi vengono per primi, e sotto un titolo viene prima ciò che è scaduto o aspetta da più tempo.
+2. Legga il riepilogo in alto («3 cose la aspettano»), poi le righe sotto i loro titoli: **Denaro che esce**, **Denaro che entra**, **Una persona che aspetta**, **Lavoro che aspetta**, **Un mese che si chiude**, **Configurazione che non fa ciò che dice** e, per ultimo, **Per lei**. Ogni titolo indica quante righe ha. I ritardi più costosi vengono per primi, e sotto un titolo viene prima ciò che è scaduto o aspetta da più tempo.
 3. Tocchi una riga per occuparsene: apre la schermata in cui si fa il lavoro.
 
 **Da sapere**
@@ -3297,6 +3299,7 @@ Un fornitore storna una parte di una fattura, per esempio per merce che Lei ha r
 **Da sapere**
 
 - **Non può applicarla Lei?** Allora c'è solo **Salva bozza**, e il modulo dice chi può applicarla. Quella persona apre la bozza in **Acquisti** e tocca **Applica alla sua fattura**. Registrarla richiede **Registrare le fatture dei fornitori**, applicarla richiede **Approvare le spese**.
+- **Il fornitore ha solo abbassato il prezzo?** Su quella riga, scelga **Il prezzo** sotto **Per che cosa è la nota di credito?** e inserisca l'**Importo senza IVA**: nessuna merce viene restituita, e la pagina della nota di credito dice se la merce in magazzino vale meno.
 - **Una fattura bloccata** si sblocca da sola appena ciò che addebita ancora corrisponde alla merce accettata.
 - **Una fattura pagata** resta pagata: il fornitore Le deve ciò che la nota di credito storna. Quando arriva il denaro, scelga la nota di credito su quel movimento: veda [Assegnare i movimenti bancari](#assegnare-i-movimenti-bancari).
 - **La fattura e le sue note di credito si nominano a vicenda.** La fattura le elenca sotto **Note di credito di questa fattura**, ciascuna come **Applicata**, **Non ancora applicata** o **Ritirata**; la nota di credito nomina la fattura che corregge. Ne tocchi una per aprirla. Finché una bozza storna già tutta la merce rifiutata, l'ordine mostra invece **Apri la bozza della nota di credito**.
@@ -3686,16 +3689,17 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 9. Interessi, o altro denaro in entrata che non paga una fattura: tocchi il movimento, poi **Non è una fattura**. Sotto **Interessi o altro ricavo** tocchi il pulsante che indica l'importo, per esempio **Registrare 4,20 € come Interessi o altro ricavo**. Un ricavo con IVA richiede una fattura: **Apri Fatture** La porta lì.
 10. Un movimento come uno precedente: sotto compare *Come l’ultima volta*, con il giorno e ciò che era allora, e un pulsante che fa la stessa cosa, per esempio **Registrare 18,90 € come Spese bancarie**. Basta toccarlo una volta, e senza quel tocco non si registra nulla. Un costo è registrato così senza IVA. Una categoria non più in uso è solo nominata: ne scelga un'altra.
 11. Un movimento che non sa ancora spiegare: lo tocchi, poi **Non è una fattura** e **Metti da parte**. In **Che cos'è** è già indicato **Da chiarire**. Scriva nella **Nota** che cosa deve scoprire e tocchi **Metti da parte**. Il movimento resta da fare e sta con la sua nota in cima all'elenco. Quando sa che cos'è, lo tocchi e decida come per ogni altro.
-12. Un'imposta, un giroconto tra conti propri o un movimento privato: tocchi il movimento, poi **Non è una fattura** e **Metti da parte**. In **Che cos'è** scelga **Imposta**, **Giroconto tra conti propri**, **Privato** o **Altro**, aggiunga una **Nota** (necessaria per **Altro**) e tocchi **Metti da parte**. La nota scritta un passo prima è già lì.
+12. Un'imposta, un giroconto tra conti propri o un movimento privato: tocchi il movimento, poi **Non è una fattura** e **Metti da parte**. In **Che cos'è** scelga **Imposta**, **Giroconto tra conti propri**, **Privato** o **Altro**, aggiunga una **Nota** (necessaria per **Altro**) e tocchi **Metti da parte**. La nota scritta un passo prima è già lì. Il denaro proprio che ha versato nell'attività o ne ha prelevato non si mette da parte, si registra: vedere [Denaro proprio versato o prelevato](#denaro-proprio-versato-o-prelevato).
 13. Un incasso che un cliente ha già dichiarato e che avete accettato: toccate il movimento. In **Pagamenti dichiarati dal cliente** il pagamento dello stesso importo compare per primo, con il giorno in cui dice di aver pagato e quante fatture ha saldato; se è l'unico, è già scelto. Toccate **Confermi**.
 14. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate il pulsante che indica l'importo. Una nota di credito rimborsata in più parti compare una volta per ogni parte: ogni movimento rimborsa una parte, e DesKilo mostra quanto resta da rimborsare.
 15. Un giroconto tra i vostri conti: toccate il movimento che ha lasciato un conto. **Un giroconto tra i Suoi conti?** propone i movimenti degli altri conti dello stesso importo entro i giorni della finestra di abbinamento, prima i bonifici della banca, il primo scelto. Toccate **Abbinarli**, oppure **Decidere diversamente** per passare alle altre scelte.
-16. Denaro tornato: toccate il movimento in entrata. **Un pagamento tornato?** propone i pagamenti usciti dallo stesso conto dello stesso importo, il giorno più vicino per primo, e viene per primo quando l'etichetta della banca indica un addebito diretto respinto. Compilate **Perché è tornato** e toccate **Conferma il ritorno**, oppure **Decidere diversamente** per passare alle altre scelte.
+16. Denaro tornato: toccate il movimento in entrata. **Un pagamento tornato?** propone i pagamenti usciti dallo stesso conto dello stesso importo, il giorno più vicino per primo, e viene per primo quando l'etichetta della banca indica un addebito diretto respinto. Compilate **Perché è tornato** e toccate **Conferma il ritorno**, oppure **Decidere diversamente** per passare alle altre scelte. Quando il testo del movimento nomina una fattura aperta, quella fattura viene prima; il ritorno sta allora sotto **Non è una fattura**, **Un pagamento tornato indietro**.
 17. Denaro in entrata che un fornitore Le restituisce: tocchi il movimento. **Un fornitore Le restituisce denaro?** elenca quanto i Suoi fornitori devono ancora per le loro note di credito, prima quelle di chi paga, ognuna con il suo importo: *Rimborso di Fibre Nord, nota di credito GS-7*. Tocchi quella rimborsata e il movimento è abbinato, oppure **Decidere diversamente** per passare alle altre scelte. In una finestra larga le stesse note di credito stanno accanto al movimento, sopra le fatture.
 18. Denaro in uscita per una fattura che non si può ancora pagare: tocchi il movimento. DesKilo indica la fattura di quel fornitore dello stesso importo e dice perché attende, per esempio *FN-9, 49,90 €, è bloccata: differisce dalla merce accettata*. Tocchi **Aprire la fattura** per leggerla. La sblocchi, la approvi o la completi in [Acquisti](https://fdittgen-png.github.io/deskilo/#/money/purchases), poi confermi qui il pagamento. **Registrare la fattura del fornitore** serve per una fattura che non ha ancora registrato.
 19. Denaro in uscita per una fattura corretta e pagata: la registri dal movimento con **Registrare la fattura del fornitore**, oppure apra il movimento da cui è stata registrata, poi tocchi **La fattura è corretta e pagata · 793,43 €**. La fattura è approvata e il movimento le è abbinato. Il pulsante c'è quando Lei può approvare quella fattura e la fattura ha la sua data, la valuta del movimento ed esattamente l'importo che ne resta. Altrimenti DesKilo dice perché, per esempio *La fattura è più alta di 10,00 €.* o *In attesa di: Marc, per approvare la fattura*. Se qualcuno modifica la fattura nel frattempo, nulla è approvato e Lei vede la fattura com'è ora.
 20. Contante di una cassa che qualcuno ha portato in banca: tocchi il movimento. **Contanti di una cassa?** elenca le chiusure delle casse il cui contante non è ancora arrivato, ognuna con la cassa, il giorno e l'importo. Quella che corrisponde riporta **Suggerimento: importo e giorno corrispondono**; la tocchi, oppure ne tocchi un'altra. Se nessuna spicca, tocchi **Non è una fattura** e **Sono arrivati contanti da una cassa** per vederle tutte. Un movimento può portare il contante di più chiusure, e una chiusura può arrivare in più movimenti. Ciò che resta del movimento si può registrare solo con **Registra il resto come ricavo**. Tocchi di nuovo il movimento e **Annulla l'abbinamento con la cassa** per tornare indietro.
 21. Ciò che la banca ha pagato per le vendite con carta della cassa: tocchi il movimento, scelga i giorni che paga e tocchi **Segna questi giorni come pagati**. Tutto il percorso, con la commissione della banca e un resto ancora in arrivo, è in [Vendite con carta della cassa](#vendite-con-carta-della-cassa).
+22. Ciò che un servizio di pagamento come PayPal ha accreditato per pagamenti registrati da Lei: tocchi il movimento, controlli i pagamenti che contiene, indichi che la parte mancante è la commissione e tocchi **Assegna questi pagamenti**. Tutto il percorso è in [Accredito di un servizio di pagamento](#accredito-di-un-servizio-di-pagamento).
 
 Una commissione bancaria, con la categoria già scelta:
 
@@ -3768,6 +3772,57 @@ La banca del Suo terminale paga le vendite con carta qualche giorno dopo, spesso
 - **Ha registrato prima un pagamento simile come «Interessi o altro ricavo»?** Allora la vendita conta due volte. Annulli prima quella registrazione: tocchi il movimento, poi il simbolo di annullamento accanto alla registrazione. Poi scelga qui i giorni.
 - Quando la banca non ha pagato un giorno dopo dieci giorni, **Il periodo quadra?** lo segnala. Nelle impostazioni dello spazio si possono cambiare questo numero di giorni e fino a quando indietro vengono proposti.
 - Serve il permesso **Emettere fatture e riconciliare pagamenti**. Se due persone assegnano lo stesso movimento nello stesso momento, viene pagato una volta sola.
+
+<!-- anchor: user.money.bank.payouts -->
+### Accredito di un servizio di pagamento
+
+**Destinatari:** Amministratore · Proprietario
+
+I clienti pagano con PayPal, con carta o con un altro servizio, e Lei registra ogni pagamento nel suo giorno. Giorni dopo il servizio ne accredita diversi insieme, meno la sua commissione. I pagamenti contano già, e qui indica solo quali contiene questo accredito. Così nulla conta due volte come ricavo, e la commissione è un costo.
+
+**Passaggi**
+
+1. Registri ogni pagamento il giorno in cui il cliente ha pagato, con il suo metodo, per esempio **PayPal**: vedi [Abbinare un pagamento ricevuto](#abbinare-un-pagamento-ricevuto).
+2. Apra [Estratti conto](https://fdittgen-png.github.io/deskilo/#/money/bank) e tocchi l'accredito. Se una sola scelta di pagamenti corrisponde al suo importo meno una piccola commissione, **Accredito di pagamenti già registrati** si apre da solo con questi pagamenti scelti. Altrimenti tocchi **Non è una fattura** e poi **Accredito di pagamenti già registrati**. In una finestra larga i pagamenti che corrispondono stanno accanto al movimento.
+3. Spunti i pagamenti che questo accredito contiene. Sotto si legge che cosa ha scelto e che cosa è arrivato.
+4. Se è arrivato meno, spunti **Il servizio di pagamento ha trattenuto 2,57 € di commissione: registrarla come costo**.
+5. Tocchi **Assegna questi pagamenti**.
+
+**Da sapere**
+
+- Un esempio: 78,20 € e 60,00 € sono stati pagati con PayPal, e PayPal accredita 135,63 €. Scelga i due pagamenti e la commissione di 2,57 €. Le fatture restano pagate, i Suoi ricavi restano com'erano e la commissione sta sotto **Spese bancarie**.
+- **La fattura del servizio è già registrata.** Quando una fattura pagata di spese bancarie può contenere questa commissione, DesKilo chiede che cosa è vero: registrarla ora, oppure **È già registrata** con la fattura. Indicata nella fattura, la commissione non viene registrata una seconda volta.
+- Se è arrivato più dei pagamenti scelti, ne scelga un altro. DesKilo non registra mai la differenza da solo.
+- I pagamenti vengono proposti fino a una commissione del 10 per cento. **Commissione massima per proporre un accredito**, nelle impostazioni dello spazio, lo cambia. Può sempre scegliere i pagamenti di persona.
+- I contanti non stanno nell'elenco, né un pagamento già portato da un altro movimento. Per un servizio collegato a DesKilo usi **È arrivato un versamento di un fornitore di pagamenti**: il suo rapporto nomina i pagamenti.
+- **Per tornare indietro**, tocchi di nuovo il movimento, indichi un motivo e tocchi **Ritira**. Il movimento è di nuovo aperto e la commissione registrata con esso viene tolta; i pagamenti e una fattura restano. Non è possibile in un periodo chiuso della contabilità.
+- **Ha registrato prima un accredito simile come «Interessi o altro ricavo»?** Allora conta due volte. Annulli prima quella registrazione: tocchi il movimento, poi il simbolo di annullamento accanto alla registrazione. Poi scelga qui i pagamenti.
+- Serve il permesso **Emettere fatture e riconciliare pagamenti**.
+
+<!-- anchor: user.money.bank.own -->
+### Denaro proprio versato o prelevato
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei mette denaro proprio nell'attività o ne preleva per sé. Non è né un ricavo né un costo. Registrato qui, sta nei Suoi libri, e il conto bancario del file contabile finisce al saldo che indica la Sua banca.
+
+**Passaggi**
+
+1. Apra [Estratti conto](https://fdittgen-png.github.io/deskilo/#/money/bank) e tocchi il movimento.
+2. Tocchi **Non è una fattura**. Per denaro in entrata tocchi **Denaro proprio versato**. Per denaro in uscita tocchi **Denaro proprio prelevato**.
+3. Legga su quale conto va nella contabilità. Se non ne è ancora scelto uno, la pagina lo dice. Tocchi **Completare i conti**, aggiunga il conto proposto o ne scelga un altro accanto a **Denaro proprio del titolare**, e torni indietro.
+4. Aggiunga una **Nota** se vuole e tocchi il pulsante che indica l'importo, per esempio **Registrare 5.000,00 € come Denaro proprio versato**.
+
+**Da sapere**
+
+- Il risultato e la dichiarazione IVA non cambiano. Le cifre dell'attività lo nominano accanto a ricavi e costi e non lo contano in nessuno dei due.
+- Il conto proposto dipende dal Suo paese e dalla **Forma giuridica** in [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity). È una proposta: chieda al Suo commercialista. Nulla va su un conto che nessuno ha scelto. Finché non ne è scelto uno, un file per il commercialista che contiene denaro proprio non viene creato e dice perché.
+- Un movimento che ha messo da parte come **Privato** in precedenza resta com'è e non sta nei libri. Per averlo lì, lo tocchi e lo registri come denaro proprio. Nessun altro movimento cambia.
+- Per tornare indietro, tocchi il movimento, poi il simbolo di annullamento accanto alla registrazione, e dica perché. In un periodo chiuso dei libri non si registra e non si annulla nulla. Il denaro in entrata richiede **Emettere fatture e riconciliare pagamenti**, quello in uscita **Registrare i pagamenti ai soci**.
+
+> **Attenzione** Il denaro che passa da un conto bancario dell'attività a un altro non è denaro proprio. Tocchi il movimento in uscita e abbini i due: vedere [Assegnare i movimenti bancari](#assegnare-i-movimenti-bancari).
+
+**Vedi anche:** [La contabilità](#la-contabilità) · [Assegnare i movimenti bancari](#assegnare-i-movimenti-bancari)
 
 <!-- anchor: user.money.use.catalogue -->
 ### Catalogo di abbonamenti e carnet
@@ -4611,7 +4666,7 @@ Un ordine può attendere incompleto come un preventivo: **Salva bozza** lo conse
 
 Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'altra revisione da modificare e confermare, **Scarta la bozza** abbandona una revisione che non si vuole più (un ordine mai confermato sparisce con essa) e **Annulla l'ordine** ritira un ordine confermato, con il motivo indicato. Un ordine confermato non viene mai cancellato. Ogni riga mantiene il prezzo a cui è stata confermata, anche cambiando la quantità, il giorno o il testo. Solo una riga nuova, o una di cui si cambia l'articolo, la variante o l'unità, prende il prezzo configurato del giorno. Per dare a una riga mantenuta il prezzo del giorno, scegliere **Usa il prezzo configurato** sotto il suo prezzo.
 
-**A che punto è.** Un ordine non ancora confermato mostra **Aperto**, uno ritirato **Annullato**. Un ordine confermato dice nella prima riga della sua pagina e nell'elenco che cosa è stato consegnato e che cosa resta da pagare, per esempio **12 di 20 consegnati · non fatturato** o **Consegnato · INV-0098, 288,00 € da pagare**, e **Concluso** quando tutto è consegnato e pagato. Un ordine di soli servizi non dice nulla della consegna, e i beni in unità diverse si contano per righe. Un ordine la cui modifica non è ancora confermata mostra **Revisione 2 in bozza** nell'elenco e **Confermato · modifica aperta** nella sua pagina: la sua revisione confermata vale finché la modifica non viene confermata o scartata. I filtri sopra l'elenco scelgono per stato e dicono quanti ordini comprende ciascuno. Nell'ordine, **Cronologia** dice chi lo ha creato, ha aperto ogni modifica, confermato ogni revisione, consegnato, fatturato o annullato, e quando, dal più recente; **Mostra precedenti** aggiunge gli eventi di prima. Una consegna e la fattura nominate lì sono collegamenti: la consegna porta alla sua riga nella stessa pagina, la fattura alla propria pagina.
+**A che punto è.** Un ordine non ancora confermato mostra **Aperto**, uno ritirato **Annullato**. Un ordine confermato dice nella prima riga della sua pagina e, su un telefono, sulla sua scheda nell'elenco che cosa è stato consegnato e che cosa resta da pagare, per esempio **12 di 20 consegnati · non fatturato** o **Consegnato · INV-0098, 288,00 € da pagare**, e **Concluso** quando tutto è consegnato e pagato. Nella tabella di una finestra più larga lo stato è una sola parola, per esempio **Confermato**, **Fatturato** o **Concluso**; che cosa è stato consegnato e che cosa resta da pagare stanno nelle colonne **Consegna** e **Pagamento**, oppure nel menu **⋯** della riga quando la finestra non ha spazio. Un ordine di soli servizi non dice nulla della consegna, e i beni in unità diverse si contano per righe. Un ordine la cui modifica non è ancora confermata mostra **Revisione 2 in bozza** nell'elenco e **Confermato · modifica aperta** nella sua pagina: la sua revisione confermata vale finché la modifica non viene confermata o scartata. I filtri sopra l'elenco scelgono per stato e dicono quanti ordini comprende ciascuno. Nell'ordine, **Cronologia** dice chi lo ha creato, ha aperto ogni modifica, confermato ogni revisione, consegnato, fatturato o annullato, e quando, dal più recente; **Mostra precedenti** aggiunge gli eventi di prima. Una consegna e la fattura nominate lì sono collegamenti: la consegna porta alla sua riga nella stessa pagina, la fattura alla propria pagina.
 
 **Dal preventivo accettato alla fattura pagata.** La pagina di un preventivo e quella di un ordine offrono il passo successivo nel pulsante pieno e, accanto, un altro passo possibile. Un preventivo inviato offre **Registrare la risposta**. Un preventivo accettato con beni offre **Creare l'ordine** finché gli ordini di vendita sono attivi, con **Fatturare questo preventivo** accanto; uno di soli servizi offre prima **Fatturare questo preventivo**. Un ordine confermato con beni da consegnare offre, per esempio, **Consegna · restano 12 di 20**, con **Fatturare questo ordine** accanto; quando non resta nulla, o per soli servizi, offre **Fatturare questo ordine**. Un ordine fatturato e consegnato offre **Aprire la fattura**. Chi non può emettere fatture non trova un pulsante per questi passi: la pagina nomina il successivo e dice chi può farlo.
 
@@ -4996,7 +5051,7 @@ In un preventivo e in una fattura senza mese, ogni riga può essere scelta dal c
 
 Fatturate le merci ora e le consegnate più tardi, in una volta o in parti, oppure le consegnate su un preventivo accettato prima di fatturarlo.
 
-Con **Consegne di merci** attive (sotto il magazzino), emettere una fattura non scarica nulla dal magazzino: ogni riga di merce mantiene la sua quantità **Da consegnare**. La fattura emessa e il preventivo accettato elencano le loro righe di merce con ciò che resta di ciascuna, e chi emette fatture preme **Consegnare**, inserisce ciò che parte ora su ogni riga e conferma. Una riga non prende più di quanto resta; una quantità zero semplicemente non viene consegnata. Le merci escono dal magazzino con la consegna, come prima le scaricava la fattura, e le consegne sono elencate sotto le righe. Le merci consegnate su un preventivo contano quando il preventivo diventa la sua fattura, che allora non scarica più nulla. Stornare una riga riporta solo ciò che è stato consegnato. Quando annulla la fattura, dice per ogni riga consegnata se la sua merce è tornata: veda [La merce di una fattura annullata](#la-merce-di-una-fattura-annullata).
+Con **Consegne di merci** attive (sotto il magazzino), emettere una fattura non scarica nulla dal magazzino: ogni riga di merce mantiene la sua quantità **Da consegnare**. La fattura emessa e il preventivo accettato elencano le loro righe di merce con ciò che resta di ciascuna, e chi emette fatture preme **Consegnare**, inserisce ciò che parte ora su ogni riga e conferma. Una riga non prende più di quanto resta; una quantità zero semplicemente non viene consegnata. Le merci escono dal magazzino con la consegna, come prima le scaricava la fattura, e le consegne sono elencate sotto le righe. Le merci consegnate su un preventivo contano quando il preventivo diventa la sua fattura, che allora non scarica più nulla. Una nota di credito su una riga prende prima ciò che non è ancora partito: per questo non torna nulla, la riga dice quanti sono stati **accreditati prima della consegna**, e resta altrettanto in meno da consegnare. Solo ciò che va oltre torna dal cliente. Quando annulla la fattura, dice per ogni riga consegnata se la sua merce è tornata: veda [La merce di una fattura annullata](#la-merce-di-una-fattura-annullata).
 
 Alcuni clienti vogliono un proprio codice su ogni unità che ricevono. Lo si attiva nel codice del cliente per l’articolo: nella pagina dell’articolo sotto **Codici dei clienti** o nella scheda del cliente sotto **Codici propri**, apra il codice, attivi **Codice preferito** e poi **Un codice su ogni unità**. Alla consegna, sotto una riga simile stanno allora **Codice di ogni unità** e quanti ce ne sono già, per esempio 2 di 3: scansioni o digiti un codice e prema Invio, poi il successivo, oppure incolli un elenco intero. I codici sono la numerazione del cliente e non vengono cercati fra i Suoi; ciascuno sta una sola volta in una consegna, e ne servono tanti quante sono le unità che escono. Poi la riga nell’elenco delle **Consegne** dice, per esempio, 3 codici; li apra per copiarli insieme o scelga **Stampare etichette**: un’etichetta per unità con il nome dell’articolo e il codice come codice a barre, nei formati di etichetta che già usa, senza prezzo. Un codice che non entra in alcun codice a barre viene stampato come testo, e la finestra lo dice prima. Nella demo, Atelier Lumi vuole un codice su ogni tazza.
 
@@ -5603,7 +5658,7 @@ Ogni elemento si trova sulla griglia della larghezza scelta sopra. Tenga premuto
 
 Alla cassa questi elementi seguono la vendita. **Totale e resto** mostra il totale da pagare e, una volta pagata la vendita in contanti, il resto. Il carrello mostra quante righe ha la vendita e il loro importo; le righe si modificano nel carrello accanto ai tasti. **Banconote suggerite** propone le banconote che un cliente può dare: ne tocchi una e la vendita viene pagata in contanti con quella, e la cassa indica il resto. Il campo di scansione occupa il suo elemento; una disposizione senza di esso mantiene il campo di scansione sopra i tasti.
 
-**Abbonamenti dello studio** mostra un tasto per ogni carnet, lezione di prova o lezione singola che l'attività vende in cassa, quando la funzione **Carnet di sessioni** è attiva. Un prodotto compare solo quando indica l'articolo con cui è **Venduto in cassa come** (Dati anagrafici › Carnet e abbonamenti). Un tocco lo aggiunge come un articolo; scelga prima il cliente, perché il carnet diventa suo quando la vendita è pagata.
+**Abbonamenti dello studio** mostra un tasto per ogni carnet, lezione di prova o lezione singola che l'attività vende in cassa, quando la funzione **Carnet di sessioni** è attiva. Un prodotto compare solo quando indica l'articolo con cui è **Venduto in cassa come** (Dati anagrafici › Carnet e abbonamenti). Un tocco lo aggiunge come un articolo; scelga prima il cliente, perché il carnet diventa suo quando la vendita è pagata. Un carnet non si vende a un cliente che se n'è andato: la cassa lo dice prima del pagamento.
 
 <!-- anchor: user.money.till-layout.preview -->
 #### Anteprima
@@ -5617,7 +5672,7 @@ L'anteprima mostra la pagina alla larghezza scelta come la cassa la dispone, con
 
 Vende al banco e la connessione si perde: vuole continuare a vendere ed essere certo che nulla vada perso o venga contato due volte.
 
-Attivi **Vendere offline, solo in contanti** (richiede la funzione delle sessioni di cassa). Quando una chiamata al server non riceve risposta, la cassa indica **Offline: solo contanti. Le vendite restano su questo dispositivo e vengono inviate quando la connessione torna.** e continua a vendere solo in contanti, ai prezzi che aveva all'ultimo collegamento; un articolo di cui il dispositivo non ha il prezzo non viene venduto. Ogni vendita resta sul dispositivo con il numero successivo della sua sessione di cassa; lo scontrino riporta **Registrata offline** con quel numero e **Non firmato. Viene inviato al server quando la connessione torna.**: non ha un numero di scontrino finché il server non l'ha ricevuto.
+Attivi **Vendere offline, solo in contanti** (richiede la funzione delle sessioni di cassa). Quando una chiamata al server non riceve risposta, la cassa indica **Offline: solo contanti. Le vendite restano su questo dispositivo e vengono inviate quando la connessione torna.** e continua a vendere solo in contanti, ai prezzi che aveva all'ultimo collegamento; un articolo di cui il dispositivo non ha il prezzo non viene venduto. Nemmeno un carnet viene venduto, perché una vendita tenuta sul dispositivo non indica il cliente a cui andrebbe. Ogni vendita resta sul dispositivo con il numero successivo della sua sessione di cassa; lo scontrino riporta **Registrata offline** con quel numero e **Non firmato. Viene inviato al server quando la connessione torna.**: non ha un numero di scontrino finché il server non l'ha ricevuto.
 
 La cassa cerca da sola la connessione, e **Cerca subito la connessione** lo fa subito. Quando la connessione torna, le vendite vengono inviate in ordine, ciascuna con il numero con cui è stata fatta, così una vendita già ricevuta non viene mai contata due volte. La cassa dice poi quante sono state registrate e, per ogni vendita rifiutata dal server, perché (ad esempio il prezzo è cambiato oltre il consentito, o l'articolo non è più in vendita); i contanti di una vendita rifiutata restano nel conteggio del cassetto. Se nel frattempo la sessione è stata chiusa, la cassa dice: «La sessione è stata chiusa: queste vendite restano sul dispositivo per un responsabile.» Le vendite restano sul dispositivo finché un responsabile non le ha trattate.
 
@@ -6672,7 +6727,7 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Professionisti**: vedi [Professionisti](#professionisti).
 
-**Serie di numerazione**: come ogni registro numera i suoi documenti (prefisso, data, cifre, azzeramento del contatore), quando la funzione **Serie di numerazione** è attiva e ha **Gestire tariffe e regole di fatturazione**. La scheda apre [Serie di numerazione](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences).
+**Serie di numerazione**: come ogni registro numera i suoi documenti (prefisso, data, cifre, azzeramento del contatore), quando la funzione **Serie di numerazione** è attiva e ha **Gestire tariffe e regole di fatturazione**. La scheda apre [Serie di numerazione](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences). Quando una serie ha quasi esaurito le sue cifre, la sua scheda dice da quale numero in poi ne hanno una in più.
 
 **Politiche di conservazione** e **Archivi di dati**, quando l’attività tiene i propri registri della privacy (vedi [Registri della privacy](#registri-della-privacy)).
 
@@ -6835,6 +6890,7 @@ Una settimana non è come le altre: manca un insegnante, una sala è occupata, s
 
 - Chi ha prenotato la data che Lei sposta segue la lezione e viene avvisato una volta, a meno che gli **Avvisi di sessione** siano disattivati. In **Rivedi** può scegliere altrimenti: **Lasciare la lezione com’era**, **Spostarla con le persone iscritte** o **Annullarla per le persone iscritte**, che restituisce ciò che ha pagato il loro posto. Una modifica per ogni settimana lascia come sono le date già prenotate.
 - **Pubblica** applica tutte le modifiche o nessuna: se una non va più bene, la bozza resta e la nomina. Dopo, un elenco nomina le lezioni prenotate che sono rimaste, spostate o annullate, e ogni data che non è stata modificata perché la sua sala è occupata.
+- Una lezione iniziata resta com’è, con le sue persone e ciò che ha pagato i loro posti, e nessuna lezione va a un orario già passato: **Rivedi** la nomina, con giorno e ora, prima che Lei pubblichi.
 - **Copia la settimana scorsa** aggiunge ogni lezione della settimana precedente che l'orario non riporta da sé. Una lezione già copiata non viene copiata di nuovo.
 - **Per progetto** dà a ogni progetto una riga con il suo lavoro datato; un tocco apre il progetto. È offerto a chi emette fatture dalle Vendite.
 
@@ -7987,6 +8043,7 @@ Vuole un tablet vicino alla porta dove le persone fanno il check-in con un badge
 - In modalità chiosco il tablet mostra solo la piantina. Per uscirne si riavvia il tablet. Per far tornare l'account un normale membro, usi **Dispositivo chiosco** sotto **Impostazioni** sul dispositivo oppure **Riporta il chiosco a membro** in **Membri e piani**.
 - La scheda che si apre indica la regola che segue. In un giorno di chiusura il chiosco mostra subito *Lo spazio è chiuso oggi*.
 - Il badge è la conferma: identifica il membro, esegue l'azione e la schermata si svuota per la persona successiva. Un posto occupato da un'altra persona mostra chi lo occupa e rimanda all'app.
+- Nessuno trova le scelte della persona di prima. Dopo un minuto senza tocchi la scheda aperta chiede **È ancora lì?** e si chiude 15 secondi dopo (entrambi i tempi si impostano nel passo [Chiosco e badge](https://fdittgen-png.github.io/deskilo/#/setup/step/kiosk) della configurazione); **Mi serve più tempo** la tiene aperta più a lungo. La prenotazione parte dall'ora che è, anche se la scheda è aperta da molto, e dopo un badge non riconosciuto tutto ciò che si era scelto è ancora lì.
 - Dove l'azienda decide sugli spazi interi, un piano prenotato sul tablet attende questa decisione, come nell'app. Il tablet mostra allora **Prenotato. L'azienda deve ancora decidere.**
 - I badge hanno le proprie funzionalità, **Badge RFID / NFC** e i badge QR, entrambe sotto **Modalità chiosco**.
 - Un tablet a muro non può essere mostrato qui: il chiosco si avvia solo su un dispositivo contrassegnato come tale.
@@ -8243,6 +8300,8 @@ Vuole usare una configurazione preparata senza perdere ciò che ha. Un'anteprima
 
 - Ciò che ha creato Lei con lo stesso nome resta com'è, e l'anteprima lo nomina.
 - Quando ha rinominato o rimosso qualcosa che una versione precedente aveva portato, l'anteprima lo nomina sotto «Rinominato o rimosso qui». Selezioni quella parte e arriva di nuovo, accanto a ciò che ha già.
+- Una funzione che usa non viene mai disattivata. Ciò che la configurazione ha di attivo si attiva.
+- Sopra il pulsante l'app dice che cosa non arriva: i prezzi in un'altra valuta e le aliquote IVA di un altro paese. Le cose stesse arrivano; scelga poi la loro aliquota IVA.
 - Ciò che arriva senza prezzo resta disattivato finché non ne imposta uno. Dopo, **Non applicato** nomina ciò che non è arrivato, e **Ancora da fare qui** ciò che resta da fare.
 - Quando c'è una versione più recente, la scheda lo dice e nomina la versione che usa. **Vedi le novità** apre la stessa anteprima: nulla si aggiorna da solo. Un posto che nella nuova versione ha un altro nome arriva accanto a quello vecchio.
 
@@ -10397,6 +10456,7 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 
 - Un cliente con affitti fino a oggi che non sono su nessuna fattura ha una propria voce sotto **Da fare**: il nome, il numero di affitti, l’importo e **Fattura**. Il pulsante apre una nuova fattura con questi affitti; la pagina del cliente mostra la stessa riga. Le date successive di un affitto ripetuto aspettano che arrivi il loro giorno.
 - Una fattura che non è stata emessa da sola ha una voce sotto **Da fare**; le spese previste e le esecuzioni non riuscite ne hanno una seconda. **Mostra i motivi** apre l’elenco: il cliente, il mese, il motivo e un pulsante. **Apri cliente** porta all’indirizzo mancante; tornato nell’elenco, tocchi **Emetti**. La riga scompare appena la fattura esiste. Veda [Calendario di fatturazione](#calendario-di-fatturazione).
+- **Fatturato a** conta le stesse fatture della panoramica, dell’analisi dell’attività e del registro, e toglie le note di credito emesse nel mese: una fattura conta nel suo mese di fatturazione e, se non ne ha, nel mese di emissione. Il registro aperto da una cifra elenca le fatture che la compongono.
 - Una nota di credito che l'attività deve non conta mai in ciò che le è dovuto: attende in **Pagare i rimborsi**.
 - Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**. Una fattura è in ritardo dal giorno dopo la scadenza: solo allora conta i giorni di ritardo e solo allora viene proposto un sollecito.
 - Le sue fatture sono nelle sue finanze, in **Le mie fatture**.
@@ -11237,6 +11297,8 @@ Guarda come funziona lo spazio.
 **Da sapere**
 
 - Vede solo le analisi che ha il permesso di leggere.
+- Fatturato è tutto ciò che l’attività ha fatturato, lo stesso importo in ogni pagina. Una fattura conta nel suo mese di fatturazione; una senza mese di fatturazione, come una fattura singola o quella di un ordine, nel mese di emissione. Una nota di credito è detratta nel mese di emissione, e la riga sotto la cifra la nomina; un mese in cui si è solo accreditato è sotto lo zero. Una fattura annullata e la sua nota di credito non contano.
+- Le cifre dei mesi passati possono cambiare con questa regola: prima, alcune pagine tralasciavano una fattura senza mese di fatturazione.
 - Incassato sono i pagamenti abbinati alle fatture. Non è un utile: nelle cifre non ci sono costi.
 - Ciò che Lei ha venduto alla cassa sta su una riga a parte sotto **Fatturato**, tolte le correzioni, e ciò che la cassa ha incassato sotto **Incassato**. Nessuno dei due è aggiunto alla cifra. Una fattura pagata alla cassa è in **Incassato** e non nella riga.
 - Il periodo in corso è parziale; le sue cifre cambiano ancora.
@@ -11338,7 +11400,7 @@ Vuole un posto dove provare senza toccare le prenotazioni e le fatture reali. Un
 
 - Il lato di prova si chiama **Prova — per esercitarsi**. Il lato reale è **Reale — le fatture sono dovute**.
 - Ogni documento stampato sul lato di prova porta una filigrana, così non può essere scambiato per uno reale.
-- **Crea il suo gemello** compare solo quando la funzione **Coppie di ambienti** è attiva, e solo per il proprietario. Il rilascio tra i due lati spetta a chi ha i permessi di rilascio.
+- **Crea il suo gemello** compare solo quando la funzione **Coppie di ambienti** è attiva, e solo per il proprietario o un comproprietario. Il rilascio tra i due lati spetta a chi ha i permessi di rilascio.
 - Membri, prenotazioni, fatture e pagamenti non vengono mai copiati tra i lati.
 
 **Vedi anche:** [Entrare in un lato](#entrare-nel-lato-reale-o-in-quello-di-prova) · [Uno spazio di prova](#a-che-cosa-serve-uno-spazio-di-prova)
@@ -11379,7 +11441,7 @@ Sta per cambiare prezzi, regole o la piantina e vuole vedere prima l'effetto. Lo
 
 **Da sapere**
 
-- L'interruttore **Tipo di spazio** in [Impostazioni](https://fdittgen-png.github.io/deskilo/#/settings) (sotto **Governance**) indica di che tipo è uno spazio. Lo vedono solo i proprietari.
+- L'interruttore **Tipo di spazio** in [Impostazioni](https://fdittgen-png.github.io/deskilo/#/settings) (sotto **Governance**) indica di che tipo è uno spazio. Lo vedono solo il proprietario e i comproprietari.
 - Dichiarare reale uno spazio fa comparire **Dichiarare reale questo spazio?** — il banner scompare e i documenti perdono la filigrana. Le fatture già emesse conservano la filigrana che avevano.
 - Lo dichiari reale solo quando le fatture che escono dallo spazio sono davvero dovute.
 - **Decidere come seconda persona (lato di prova)**: su un lato di prova che non è mai stato reale, il suo proprietario prende le decisioni che attendono una seconda persona: una richiesta, una fattura fornitore, un pagamento, un credito, una nota di credito. La pagina dice chi deciderebbe sul lato reale, e la cronologia riporta che si è deciso da soli sul lato di prova. Uno spazio che è stato reale continua a chiedere alla sua seconda persona, anche dopo il passaggio a prova.
@@ -11446,11 +11508,12 @@ Vuole un colpo d'occhio su ciò che lo spazio ha fatturato e incassato, e un fil
 **Passaggi**
 
 1. Apra [Situazione dello spazio](https://fdittgen-png.github.io/deskilo/#/money/status). Scelga i mesi in **Dal** e **Al**.
-2. Legga **Fatturato**, **Note di credito**, **Pagamenti abbinati**, **Pagamenti ricevuti**, **Spese rimborsate**, **Spese ripartite** e **Crediti concessi**; **Netto** li riassume. Tocchi la stampante per **Stampa la situazione**.
+2. Legga **Fatturato**, **Note di credito detratte**, **Pagamenti abbinati**, **Pagamenti ricevuti**, **Spese rimborsate**, **Spese ripartite** e **Crediti concessi**; **Netto** li riassume. Tocchi la stampante per **Stampa la situazione**.
 3. Per il file annuale, scelga **Archivio dell'esercizio (zip)** nelle esportazioni delle fatture.
 
 **Da sapere**
 
+- **Fatturato** è ciò che dice anche ogni altra pagina per questi mesi: le note di credito sono già detratte e stanno accanto.
 - **Netto** non è né un utile né un saldo bancario. I pagamenti abbinati e quelli ricevuti si sovrappongono, quindi non li sommi.
 - La situazione compare quando la funzione **Situazione dello spazio** è attiva.
 - Uno spazio di prova produce file contrassegnati DEV: non sono la contabilità reale.
@@ -11633,7 +11696,7 @@ Decide quali servizi uno spazio offre agli assistenti.
 1. Apra [Accesso degli assistenti](https://fdittgen-png.github.io/deskilo/#/settings/assistants).
 2. Attivi **Offri i servizi per assistenti**.
 3. Sotto **Dati su cui un assistente può agire**, scelga **Solo i propri dati** o **Tutto lo spazio**.
-4. Spunti le operazioni, per gruppi: **Prenotazioni e conto personali**, **Richieste finanziarie**, **Richieste di iscrizione**, **Convalide**, **Corsi, appuntamenti e clienti**.
+4. Spunti le operazioni, per gruppi: **Prenotazioni e conto personali**, **Finanze**, **Richieste di iscrizione**, **Convalide**, **Configurazione dello spazio**, **Corsi, appuntamenti e clienti**.
 5. Tocchi **Salva**.
 
 **Da sapere**

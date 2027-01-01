@@ -5,7 +5,7 @@
 // a multi-byte body exactly at the limit goes on, one byte over is refused,
 // with or without a length header, whole or in chunks, and a refused body
 // starts nothing (no database call) and is not read to its end.
-import { assertEquals } from "jsr:@std/assert@1";
+import { assertEquals } from "jsr:@std/assert@1.0.19";
 
 const encoder = new TextEncoder();
 

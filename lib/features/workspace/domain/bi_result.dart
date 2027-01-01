@@ -223,6 +223,19 @@ BiMeasure biSeatMeasure(SeatCapacityKpi k) => BiMeasure(
   detail: k,
 );
 
+/// The finance figure [moduleId] of [k], months that are over, until the day that is now; null when [k] does not say it.
+BiSameDays? biFinanceSameDays(FinanceSummaryKpi k, String moduleId) => switch ((k.sameDays, moduleId == 'finance.invoiced')) {
+  (final days?, true) => BiSameDays(
+    value: days.invoicedMinor - days.creditNotesMinor,
+    onFewDays: days.fewDaysInvoicedMinor * 2 > (k.invoicedMinor ?? 0),
+  ),
+  (final days?, false) => BiSameDays(
+    value: days.collectedMinor,
+    onFewDays: days.fewDaysCollectedMinor * 2 > (k.collectedMinor ?? 0),
+  ),
+  (null, _) => null,
+};
+
 /// One finance figure of [k]; a missing amount is unknown, never 0. An
 /// amount in another currency than the one it is shown beside
 /// ([currencyCompatible] false) is unknown too, never converted.
@@ -232,7 +245,7 @@ BiMeasure biFinanceMeasure(
   bool currencyCompatible = true,
 }) {
   final minor = moduleId == 'finance.invoiced'
-      ? k.invoicedMinor
+      ? k.invoicedLessCreditsMinor
       : k.collectedMinor;
   final quality = {
     ...k.quality,

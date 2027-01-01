@@ -260,10 +260,6 @@
   "@vatDeclTitle": {
     "description": "Title of the periodic VAT declaration screen/PDF (#534)"
   },
-  "vatDeclScreenTitle": "Preparation of the VAT return",
-  "@vatDeclScreenTitle": {
-    "description": "Title of the VAT return screen: the app prepares the return, the owner files it (#2357)"
-  },
   "vatDeclPeriod": "Period",
   "@vatDeclPeriod": {
     "description": "Filing-period label"
@@ -728,6 +724,31 @@
   "schedulePending": "Scheduled — waiting for the validators to confirm it.",
   "@schedulePending": {
     "description": "Shown as a text in expense schedule sheet (money)."
+  },
+  "requestUnanswered": "The answer did not arrive, so your request may already be recorded. Send it again as it is: it is recorded only once.",
+  "@requestUnanswered": {
+    "description": "In the form of a request (a recurring expense, more half days) whose answer was lost: it may stand, and sending it again files it once"
+  },
+  "requestApprovedMeanwhile": "Your request had arrived and is already approved.",
+  "@requestApprovedMeanwhile": {
+    "description": "In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it had been filed and was approved meanwhile"
+  },
+  "requestNoLongerStands": "Your request had arrived and no longer stands: it was declined or has ended. Sending it again makes a new request.",
+  "@requestNoLongerStands": {
+    "description": "In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it had been filed and was declined, ran out or was ended meanwhile; what is sent next is a new request"
+  },
+  "requestStandsUnread": "Your request is recorded. Whether it still waits could not be read.",
+  "@requestStandsUnread": {
+    "description": "In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it is filed, and what became of it could not be read"
+  },
+  "scheduleDetailRefused": "{detail, select, vat{The recurring expense is recorded, but its VAT was not taken. Correct the VAT or choose none, and send it again: it is not recorded twice.} other{The recurring expense is recorded, but its supplier was not taken. Choose another supplier or none, and send it again: it is not recorded twice.}}",
+  "@scheduleDetailRefused": {
+    "description": "Above the entries of a recurring expense that is recorded while its VAT (vat) or its supplier (supplier) was refused; the reason is said apart",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
   },
   "scheduleStatusPending": "Awaiting validation",
   "@scheduleStatusPending": {

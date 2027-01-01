@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
@@ -412,7 +413,11 @@ void main() {
       expect(tester.takeException(), isNull);
 
       await _openSales(tester, orders, size, list: true);
-      expect(find.textContaining(_en.orderRestClosedDelivered('6', '8')), findsWidgets);
+      // in the table the state is one word, and the sentence stands on the card
+      final closed = find.byKey(const ValueKey('records-rows')).evaluate().isEmpty
+          ? find.textContaining(_en.orderRestClosedDelivered('6', '8'))
+          : find.widgetWithText(StatusChip, _en.orderRestClosed);
+      expect(closed, findsWidgets);
       expect(tester.takeException(), isNull);
     });
 

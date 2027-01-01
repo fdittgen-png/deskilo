@@ -57,6 +57,7 @@ EventRepository eventRepository(Ref ref) => SupabaseEventRepository(
       sweeps: SweepThrottle(
         clock: ref.watch(realClockProvider),
         interval: () => ref.read(_inboxSweepIntervalProvider),
+        waits: (id) => ref.read(waitsToBeLetInProvider(id)),
       ),
     );
 
@@ -73,6 +74,18 @@ Future<List<WorkspaceEvent>> events(Ref ref) async {
   if (workspaceId == null) return const [];
   return repository.fetchEvents(workspaceId);
 }
+
+/// A month ('YYYY-MM') of a business.
+typedef BusinessMonth = ({String workspaceId, String period});
+
+/// The half days, all requests together, that the person looking asked for in a month and that still wait for a
+/// decision, however long ago they were asked for.
+final askedHalfDaysProvider = FutureProvider.autoDispose.family<int, BusinessMonth>((ref, month) async {
+  final repository = ref.watch(eventRepositoryProvider);
+  final me = await ref.watch(myMemberProvider.future);
+  if (me == null) return 0; // who is no member asked for nothing
+  return repository.fetchWaitingHalfDays(month.workspaceId, memberId: me.id, period: month.period);
+}, name: 'askedHalfDaysProvider');
 
 /// Per-validator audit trail for the visible feed, keyed by event id
 /// (#130). Derived from [events], so invalidating the feed refreshes it.

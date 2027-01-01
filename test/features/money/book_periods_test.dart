@@ -7,6 +7,7 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/seed/demo_book_period_seed.dart';
+import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/trace/refusal_text.dart';
 import 'package:deskilo/features/money/application/book_period_commands.dart';
 import 'package:deskilo/features/money/domain/book_period_days.dart';
@@ -87,7 +88,41 @@ Future<void> _takeDay(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// The periods for a file that is being made, for a business with the functions [on], answered by [repo].
+Future<BookPeriodsOverview> _forAFile(BookPeriodRepository repo, Set<String>? on) {
+  final container = ProviderContainer(retry: (_, _) => null, overrides: [
+    bookPeriodRepositoryProvider.overrideWithValue(repo),
+    enabledFeatureKeysProvider.overrideWithValue(on),
+  ]);
+  addTearDown(container.dispose);
+  return container.listen(exportPeriodsProvider('ws').future, (_, _) {}).read();
+}
+
+/// A server that refuses every question, and counts them.
+class _Refusing implements BookPeriodRepository {
+  int asked = 0;
+
+  @override
+  Future<BookPeriodsOverview> fetch(String workspaceId) async {
+    asked++;
+    throw const PostgrestException(message: 'accounting periods are switched off in this space');
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => fail('asked for ${invocation.memberName}');
+}
+
 void main() {
+  test('a file is made without the periods where the function is off or they cannot be read, and with them otherwise', () async {
+    final refusing = _Refusing();
+    expect((await _forAFile(refusing, const {})).periods, isEmpty);
+    expect(refusing.asked, 0, reason: 'the server refuses to list them then');
+    expect((await _forAFile(refusing, const {accountingPeriodsKey})).periods, isEmpty, reason: 'the year counts as open');
+    expect(refusing.asked, greaterThan(0));
+    final kept = FakeBookPeriodRepository(today: _today, periods: [_closed(DateTime(2026), DateTime(2026, 1, 31))]);
+    expect((await _forAFile(kept, const {accountingPeriodsKey})).periods, hasLength(1));
+  });
+
   test('nothing is sent for a backwards period, a period that has not ended, or a reopening without a reason', () async {
     final repo = FakeBookPeriodRepository(today: _today);
     final commands = BookPeriodCommands(repo);
@@ -201,7 +236,7 @@ void main() {
     await open(owner: false);
     expect(find.byKey(const ValueKey('book-period-demo-period-last-year')), findsOneWidget);
     expect(find.byKey(const ValueKey('book-export-demo-export-last-year')), findsOneWidget);
-    expect(find.textContaining('FEC'), findsOneWidget);
+    expect(find.textContaining('FEC (France'), findsOneWidget, reason: 'by the name the person chose the format by');
     expect(find.byKey(const ValueKey('book-period-close')), findsNothing);
     expect(find.byKey(const ValueKey('book-period-reopen-demo-period-last-year')), findsNothing);
 

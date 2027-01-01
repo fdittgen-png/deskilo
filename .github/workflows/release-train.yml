@@ -236,12 +236,47 @@ jobs:
       deploy: ${{ inputs.track == 'production' }}
     secrets: inherit
 
+  # #5874 -- what is in this release: every part the lock files of the candidate
+  # name, in the form of CycloneDX, kept with the train. No leg waits for it.
+  parts:
+    name: parts of the candidate
+    needs: [resolve]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
+        with:
+          sdk: "3.13.4" # the Dart of Flutter 3.47.5 (#3473; pinned by workflow_pins_test)
+          cache: false # the repository's cache is kept for the packages and Gradle
+      - name: List the parts
+        # An older commit has no such script.
+        if: hashFiles('tool/parts_list.dart') != ''
+        env:
+          CANDIDATE: ${{ needs.resolve.outputs.sha }}
+        run: |
+          set -euo pipefail
+          dart tool/parts_list.dart list --commit "$CANDIDATE" --out "deskilo-$CANDIDATE.cdx.json" >> "$GITHUB_STEP_SUMMARY"
+          sha256sum "deskilo-$CANDIDATE.cdx.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: hashFiles('tool/parts_list.dart') != ''
+        with:
+          name: deskilo-parts-${{ needs.resolve.outputs.sha }}
+          path: deskilo-*.cdx.json
+          if-no-files-found: error
+          retention-days: 90
+
   # Always runs, whatever the legs did: collects each leg's outcome, digs
   # the failed jobs' logs out of THIS run, and turns failures into an
   # issue + e-mail. A train that quietly half-ships is worse than one
   # that fails loudly.
   report:
-    needs: [resolve, installation, android, apple, macos, windows, web]
+    needs: [resolve, installation, parts, android, apple, macos, windows, web]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     env:
@@ -252,6 +287,7 @@ jobs:
       RESULT_RESOLVE: ${{ needs.resolve.result }}
       RESULT_INSTALLATION: ${{ needs.installation.result }}
       GATE_VERDICT: ${{ needs.installation.outputs.verdict }}
+      RESULT_PARTS: ${{ needs.parts.result }}
       CANDIDATE: ${{ needs.resolve.outputs.sha }}
       RESULT_ANDROID: ${{ needs.android.result }}
       RESULT_APPLE: ${{ needs.apple.result }}
@@ -270,6 +306,7 @@ jobs:
           declare -A results=(
             [resolve]="$RESULT_RESOLVE"
             [installation]="$RESULT_INSTALLATION"
+            [parts]="$RESULT_PARTS"
             [android]="$RESULT_ANDROID" [apple]="$RESULT_APPLE"
             [macos]="$RESULT_MACOS" [windows]="$RESULT_WINDOWS"
             [web]="$RESULT_WEB"
@@ -288,7 +325,7 @@ jobs:
             echo "| --- | --- |"
             # Anything but success is a leg that did not ship: a leg
             # SKIPPED because the candidate never resolved included.
-            for leg in resolve installation android apple macos windows web; do
+            for leg in resolve installation parts android apple macos windows web; do
               r="${results[$leg]}"
               icon="✅"
               if [ "$r" = "failure" ]; then icon="❌"; fi

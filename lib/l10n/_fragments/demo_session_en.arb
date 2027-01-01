@@ -209,7 +209,7 @@
   "demoExampleCoworking": "Book a desk for tomorrow",
   "demoExampleCoworkingWho": "As a member of a coworking space",
   "demoExampleShop": "Find and count the stock",
-  "demoExampleShopWho": "As a member of a grocery shop",
+  "demoExampleShopWho": "As the owner of a grocery shop",
   "demoExampleStudio": "Plan the week's classes",
   "demoExampleStudioWho": "As the owner of a studio",
   "demoExamplePilates": "See what a hired room earns and costs",
@@ -217,9 +217,10 @@
   "demoExamplePractice": "See the day's appointments",
   "demoExamplePracticeWho": "As the owner of a practice",
   "demoExampleConsultancy": "Follow a consultancy's work",
-  "demoExampleConsultancyWho": "As a member of a consultancy",
+  "demoExampleConsultancyWho": "As the owner of a consultancy",
   "demoExamplePersonal": "Your own bookings and bills, in every space",
   "demoExamplePersonalWho": "As a member of several businesses",
+  "demoExamplesByTask": "More examples, by task",
   "@demoExamplesTitle": {
     "description": "#4952 the Demo entry's examples: demoExamplesTitle"
   },
@@ -264,6 +265,9 @@
   },
   "@demoExamplePersonalWho": {
     "description": "#4952 the Demo entry's examples: demoExamplePersonalWho"
+  },
+  "@demoExamplesByTask": {
+    "description": "The folded heading over the Demo entry's further examples, one per task"
   },
   "demoSessionResetAsk": "Put the demo back as it started? What you did here is lost.",
   "@demoSessionResetAsk": {

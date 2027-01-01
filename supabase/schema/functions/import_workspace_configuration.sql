@@ -23,6 +23,17 @@ begin
   if jsonb_typeof(v_ws) <> 'object' or jsonb_typeof(v_t) <> 'object' then
     raise exception 'malformed configuration' using errcode = 'DKN02', detail = 'configuration';
   end if;
+  -- what this business said itself stays when a configuration is merged into it
+  if p_mode = 'merge' then
+    for v_row in select to_jsonb(k) from unnest(array['tax_exemption_reason', 'vat_regime', 'default_locale']) k
+                  where public.configuration_identity_kept(p_workspace_id, v_ws, k) loop
+      if v_row #>> '{}' <> 'tax_exemption_reason' and coalesce(v_ws->>(v_row #>> '{}'), '') <> '' then
+        v_fence := jsonb_set(v_fence, '{refused}', (v_fence->'refused') || jsonb_build_object('entity', 'identity', 'code', 'kept_here',
+          'field', v_row #>> '{}', 'reason', 'this business said it itself, and keeps it'));
+      end if;
+      v_ws := v_ws - (v_row #>> '{}');
+    end loop;
+  end if;
 
   -- VAT rates first: everything else references them by label. Upsert by
   -- (label, percent); rates the file does not name are switched off,
@@ -33,7 +44,7 @@ begin
       select id into v_id from public.vat_rates
        where workspace_id = p_workspace_id and label = v_row->>'label'
          and percent = (v_row->>'percent')::numeric
-       order by created_at limit 1;
+       order by active desc, created_at limit 1;
       if v_id is null then
         insert into public.vat_rates (workspace_id, label, percent, category, is_default, active, group_key, outside_base, exemption_reason)
         values (p_workspace_id, v_row->>'label', (v_row->>'percent')::numeric, v_row->>'category',
@@ -68,11 +79,11 @@ begin
 
   -- The workspace's own columns: only the keys the file carries change.
   if v_ws ? 'feature_flags' then
-    perform public.feature_flags_write(p_workspace_id, public.imported_feature_flags(v_ws->'feature_flags'), null,
+    perform public.feature_flags_write(p_workspace_id, public.configuration_features_here(p_workspace_id, v_ws->'feature_flags', p_mode), null,
       coalesce(nullif(current_setting('deskilo.choice_source', true), '')::jsonb,
                jsonb_build_object('source', case when coalesce(current_setting('deskilo.deploying', true), '') = ''
                                                  then 'file' else 'deployment' end)),
-      null, true);
+      null, public.configuration_features_exact(p_workspace_id, p_mode));
   end if;
   update public.workspaces w set
     address = case when v_ws ? 'address' then v_ws->>'address' else w.address end,
@@ -128,7 +139,7 @@ begin
       else
         update public.packages set days = (v_row->>'days')::int, price_cents = (v_row->>'price_cents')::int,
                active = coalesce((v_row->>'active')::boolean, true),
-               vat_rate_id = public.import_vat_rate_id(p_workspace_id, v_row->>'vat_rate', vat_rate_id)
+               vat_rate_id = case when v_row ? 'vat_rate' then public.import_vat_rate_id(p_workspace_id, v_row->>'vat_rate', vat_rate_id) else vat_rate_id end
          where id = v_id;
       end if;
     end loop;
@@ -151,7 +162,7 @@ begin
         update public.services set price_cents = (v_row->>'price_cents')::int,
                active = coalesce((v_row->>'active')::boolean, true), stock = case when public.stock_initialized(p_workspace_id) then stock else (v_row->>'stock')::int end,
                stockable = stockable or (v_row->>'stock') is not null,
-               vat_rate_id = public.import_vat_rate_id(p_workspace_id, v_row->>'vat_rate', vat_rate_id)
+               vat_rate_id = case when v_row ? 'vat_rate' then public.import_vat_rate_id(p_workspace_id, v_row->>'vat_rate', vat_rate_id) else vat_rate_id end
          where id = v_id;
       end if;
     end loop;
@@ -204,7 +215,7 @@ begin
                validity_months = (v_row->>'validity_months')::int,
                active = coalesce((v_row->>'active')::boolean, true),
                sort_order = coalesce((v_row->>'sort_order')::int, 0),
-               vat_rate_id = public.import_vat_rate_id(p_workspace_id, v_row->>'vat_rate', vat_rate_id)
+               vat_rate_id = case when v_row ? 'vat_rate' then public.import_vat_rate_id(p_workspace_id, v_row->>'vat_rate', vat_rate_id) else vat_rate_id end
          where id = v_id;
       end if;
     end loop;
@@ -297,7 +308,7 @@ begin
       else
         update public.accessories set supplement_cents = coalesce((v_row->>'supplement_cents')::int, 0),
                active = coalesce((v_row->>'active')::boolean, true), sort_order = coalesce((v_row->>'sort_order')::int, 0),
-               vat_rate_id = public.import_vat_rate_id(p_workspace_id, v_row->>'vat_rate', vat_rate_id)
+               vat_rate_id = case when v_row ? 'vat_rate' then public.import_vat_rate_id(p_workspace_id, v_row->>'vat_rate', vat_rate_id) else vat_rate_id end
          where id = v_id;
       end if;
     end loop;
@@ -352,7 +363,5 @@ begin
   if p_configuration->>'plan_follows' is distinct from 'true' then
     v_fence := jsonb_set(v_fence, '{refused}', (v_fence->'refused') || public.configuration_lists_import(p_workspace_id, v_t, p_mode, true));
   end if;
-  return public.export_workspace_configuration(p_workspace_id)
-    || case when jsonb_array_length(v_fence->'refused') > 0
-         then jsonb_build_object('refused', v_fence->'refused') else '{}'::jsonb end;
+  return case when jsonb_array_length(v_fence->'refused') > 0 then jsonb_build_object('refused', v_fence->'refused') else '{}'::jsonb end;
 end $function$

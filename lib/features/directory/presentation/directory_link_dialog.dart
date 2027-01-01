@@ -176,6 +176,7 @@ class _DirectoryLinkState extends ConsumerState<DirectoryLinkDialog> {
               enabled: !_busy,
               onChanged: (_) => _edited(),
             ),
+            const FormGap(),
             AppTextField(
               key: const ValueKey('directory-link-key'),
               controller: _key,

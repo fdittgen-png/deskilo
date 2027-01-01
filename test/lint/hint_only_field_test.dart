@@ -110,7 +110,7 @@ Widget a() => TextField(
 
   test('every input with a hint has a label or a name', () {
     final found = [
-      for (final file in handWrittenDartFiles('lib'))
+      for (final file in appAndPackageFiles())
         for (final line in hintOnlyFields(file.readAsStringSync()))
           '${file.path}:$line',
     ];

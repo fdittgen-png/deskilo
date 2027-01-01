@@ -4,13 +4,16 @@
 // has been told once that the high-value shelf's count is overdue (the notice opens the cycle counts);
 // the page lists that open task, the plan and the history; counting every line blind completes the
 // task and each count lands in the counts of #4172 for approval, where the difference is read; a
-// member who may not count is turned away by the link.
+// member who may not count is turned away by the link. The task and its lines stand from the start: what is sold before
+// somebody first reads them, or two readers at once, changes nothing.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/demo/routing/demo_space_stock_kit.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/presentation/event_destination.dart';
 import 'package:deskilo/features/stock/domain/stock_reversals.dart';
@@ -47,6 +50,28 @@ Future<void> _frames(WidgetTester tester) async {
 String _path(ProviderContainer c) => c.read(routerProvider).routeInformationProvider.value.uri.path;
 
 void main() {
+  test('two readers at the same moment find the same open task', () async {
+    final counts = DemoStocks.on(DemoFixture.build()).at(DemoSpaceKey.home).cycleCounts;
+    final read = await Future.wait([for (var i = 0; i < 2; i++) counts.tasks(demoFirstSpaceId)]);
+    expect([for (final tasks in read) [for (final t in tasks) t.taskId]], [['demo-count-task-1'], ['demo-count-task-1']]);
+  });
+
+  test('the lines of the task are those of the opening, whatever was sold before they are first read', () async {
+    Future<List<String>> lines({required bool sellsTheBeans}) async {
+      final stock = DemoStocks.on(DemoFixture.build()).at(DemoSpaceKey.home);
+      // kilo by kilo, until the shelf has none left
+      for (var kilo = 0; sellsTheBeans && kilo < 100; kilo++) {
+        await stock.ledger.sellOnCharge('beans-$kilo', 'demo-item-beans', 1);
+      }
+      final task = await stock.cycleCounts.task(demoFirstSpaceId, 'demo-count-task-1');
+      return [for (final l in task.lines) '${l.itemId} ${l.lotId} ${l.locationId}'];
+    }
+
+    final untouched = await lines(sellsTheBeans: false);
+    expect(untouched.where((l) => l.startsWith('demo-item-beans')), isNotEmpty);
+    expect(await lines(sellsTheBeans: true), untouched);
+  });
+
   test('the owner has been told once that the shelf count is overdue; the notice opens the cycle counts', () async {
     final owner = DemoFixture.build()..becomePersona(DemoPersona.owner);
     final notices = [

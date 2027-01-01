@@ -5,15 +5,18 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/backend/open_requests_provider.dart';
 import '../../../../core/backend/sent_requests.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../application/issue_invoice.dart';
+import '../../application/send_reminder.dart';
 import '../../domain/invoice_line_text.dart';
 import '../../domain/invoicing_wizard.dart';
 import '../../providers/invoicing_wizard_providers.dart';
@@ -367,8 +370,12 @@ class _WizardRemindStepState extends ConsumerState<WizardRemindStep> {
         domain: 'money',
         message: 'wizard remind failed',
         errorText: l10n.workspaceGenericError,
-        action: () =>
-            ref.read(invoiceCommandsProvider).remindInvoice(item.invoice.id),
+        action: () => recordReminder(
+          repository: ref.read(invoiceCommandsProvider),
+          requests: ref.read(openRequestsProvider),
+          invoiceId: item.invoice.id,
+          already: ref.read(invoiceRemindersProvider).settled?[item.invoice.id]?.count ?? 0,
+        ),
       );
       if (ok) done++;
       if (!mounted) return;

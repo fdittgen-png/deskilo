@@ -32,6 +32,7 @@ import '../providers/counter_hanging_providers.dart';
 import '../providers/till_drawer_providers.dart' show tillDrawerProvider;
 import 'counter_receipt_acts.dart';
 import 'counter_receipt_view.dart' show showCounterReceiptSheet;
+import 'widgets/purchase_labels.dart';
 
 class CounterReceiptsScreen extends ConsumerWidget {
   const CounterReceiptsScreen({super.key, required this.workspaceId});
@@ -99,20 +100,34 @@ class _Book extends ConsumerWidget {
         RecordColumn(
           id: 'receipt',
           label: l10n.counterSaleShareTitle,
+          rank: 0,
           flex: 2,
           cell: (context, r) => _Heading(workspaceId: workspaceId, book: book, receipt: r, title: title(r), hanging: hanging[r.id]),
         ),
-        RecordColumn(id: 'lines', label: l10n.standaloneInvoiceLines, flex: 3, cell: (context, r) => _Lines(book: book, receipt: r)),
+        RecordColumn(
+          id: 'lines',
+          label: l10n.standaloneInvoiceLines,
+          rank: 2,
+          flex: 3,
+          cell: (context, r) => _Lines(book: book, receipt: r),
+        ),
         RecordColumn(
           id: 'total',
           label: l10n.invoiceRegisterTotal,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 2,
           cell: (context, r) => Text(_totals(l10n, r, money(r.currency))),
           sortKey: (r) => r.direction * r.totalMinor,
         ),
-        RecordColumn(id: 'payment', label: l10n.invoicePageMorePayment, flex: 2, cell: (context, r) => _Payment(receipt: r)),
-        RecordColumn(id: 'acts', label: l10n.myReservationsColumnActions, flex: 3, cell: (context, r) => acts(r)),
+        RecordColumn(
+          id: 'payment',
+          label: l10n.invoicePageMorePayment,
+          rank: 1,
+          flex: 2,
+          cell: (context, r) => _Payment(receipt: r),
+        ),
+        RecordColumn(id: 'acts', label: l10n.myReservationsColumnActions, rank: 0, flex: 3, cell: (context, r) => acts(r)),
       ],
       cardBuilder: (context, r) => KitCard(
         key: ValueKey('counter-receipt-${r.id}'),
@@ -230,16 +245,17 @@ class _Lines extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final money = appFormatOf(context).moneyIn(receipt.currency);
+    final format = appFormatOf(context);
+    final money = format.moneyIn(receipt.currency);
     final small = Theme.of(context).textTheme.bodySmall;
     final r = receipt;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final line in r.lines) ...[
-          Text('${line.quantity} ${line.unit} ${line.label} · ${money.formatMinor(line.grossMinor)}'),
+          Text('${quantityTextInUnit(l10n, format, line.quantity, line.unit)} ${line.label} · ${money.formatMinor(line.grossMinor)}'),
           if (r.isSale && r.finalized && book.leftOf(line) != line.quantity)
-            Text(l10n.counterSaleLeft('${book.leftOf(line)} ${line.unit}'.trim()), style: small),
+            Text(l10n.counterSaleLeft(quantityTextInUnit(l10n, format, book.leftOf(line), line.unit)), style: small),
         ],
       ],
     );

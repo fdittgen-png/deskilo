@@ -12,7 +12,7 @@ import '../../../core/time/clock.dart';
 import '../../money/domain/service_item.dart' show onlineServiceIds;
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../money/providers/supplier_providers.dart' show shownWithSuppliers;
-import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
+import '../../workspace/providers/operation_context_providers.dart' show readyWorkspaceContextProvider, selectedWorkspaceClientProvider;
 import '../application/session_engagement_commands.dart';
 import '../application/session_resource_commands.dart';
 import '../application/session_timetable_commands.dart';
@@ -253,6 +253,20 @@ final sessionPlanWeekProvider = FutureProvider.autoDispose
   (ref, key) => ref.watch(sessionPlanReaderProvider).sessions(key.workspaceId, from: key.from, to: key.to),
   name: 'sessionPlanWeekProvider',
 );
+
+/// The classes of the day it is at a business, which a change of the timetable may find begun; none until its clock is known.
+final classesOfTodayProvider = FutureProvider.autoDispose.family<List<PlannedSession>, String>((ref, workspaceId) {
+  final calendar = ref.watch(readyWorkspaceContextProvider)?.calendar;
+  if (calendar == null) return const <PlannedSession>[];
+  final day = calendar.dateOf(ref.read(clockProvider).now());
+  return ref.watch(
+    sessionPlanWeekProvider((
+      workspaceId: workspaceId,
+      from: calendar.at(day.year, day.month, day.day),
+      to: calendar.at(day.year, day.month, day.day + 1),
+    )).future,
+  );
+}, name: 'classesOfTodayProvider');
 
 /// #4690 1b -- where the planner reads when the placed rooms are booked (the Demo overrides the week's read).
 final _roomBookedSpansReaderProvider = Provider<RoomBookedSpansReader>(

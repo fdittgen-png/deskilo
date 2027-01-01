@@ -19,6 +19,7 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/counter_book.dart';
 import '../domain/till_quantity.dart';
 import 'till_text.dart';
+import 'widgets/purchase_labels.dart';
 
 /// One request id per content of a form: the same content again (a retry) goes under the same id.
 class _RequestIds {
@@ -95,7 +96,7 @@ Future<String?> showCounterCorrectSheet(
             key: ValueKey('counter-correct-qty-${l.id}'),
             controller: fields[l.id],
             fieldKey: l.id,
-            label: l10n.counterSaleCorrectLineLabel(l.label, '${book.leftOf(l)} ${l.unit}'.trim()),
+            label: l10n.counterSaleCorrectLineLabel(l.label, quantityTextInUnit(l10n, appFormatOf(context), book.leftOf(l), l.unit)),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: _quantityChars,
           ),
@@ -220,7 +221,7 @@ Future<bool> showCounterReturnSheet(
               key: ValueKey('counter-return-qty-${l.id}'),
               controller: fields[l.id],
               fieldKey: l.id,
-              label: l10n.counterSaleReturnLineLabel(l.label, '${correction.returnLeft(l)} ${l.unit}'.trim()),
+              label: l10n.counterSaleReturnLineLabel(l.label, quantityTextInUnit(l10n, appFormatOf(context), correction.returnLeft(l), l.unit)),
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: _quantityChars,
             ),

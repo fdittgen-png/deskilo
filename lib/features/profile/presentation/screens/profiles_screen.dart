@@ -246,7 +246,7 @@ class ProfilesScreen extends ConsumerWidget {
               // #987 — a paired workspace renders once, as the couple, at
               // the dev's place; the prod row steps aside.
               for (final workspace in workspaces)
-                if (_pairedTwin(workspaces, workspace) case final twin?)
+                if (otherSideOf(workspace, workspaces) case final twin?)
                   if (workspace.isDevelopment)
                     WorkspacePairCard(
                       dev: workspace,
@@ -311,16 +311,6 @@ class _HomeSiteLine extends ConsumerWidget {
       onPressed: () => pickOwnHomeSite(context, ref, member),
     );
   }
-}
-
-/// Existing pairs always render together, regardless of the creation flag.
-Workspace? _pairedTwin(List<Workspace> all, Workspace workspace) {
-  if (workspace.pairId.isEmpty) return null;
-  final twin = all
-      .where((w) => w.pairId == workspace.pairId && w.id != workspace.id)
-      .firstOrNull;
-  if (twin == null) return null;
-  return twin;
 }
 
 /// #987 — the twins of one space, side by side, as a single entry.

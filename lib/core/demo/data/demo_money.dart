@@ -26,6 +26,7 @@ import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import '../seed/demo_studio_activities.dart' show demoStudioYogaCategory, demoStudioYogaCategoryId;
 import '../seed/demo_studio_course.dart' show demoStudioCoursePriceMinor, demoStudioCourseServiceId;
+import 'demo_answered_requests.dart';
 import 'demo_bank_domain.dart' show BankEntryToPost;
 import 'demo_feature_gate.dart';
 import 'event_repository.dart';
@@ -420,6 +421,10 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// The requests that wait for a second person: workspace and request id, and the event that decides.
   final pendingReceipts = <String, String>{};
 
+  /// What each payout was asked with, by its workspace and request id: the
+  /// same id with other content is refused.
+  final refundRequests = DemoAnsweredRequests<String>();
+
   /// When true, matches land PENDING (a validation policy exists).
   bool matchPolicyConfigured = false;
 
@@ -582,6 +587,10 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// The rates of the businesses made in the Demo, by their id: such a business starts with its own country's, and
   /// leaves those of the business beside it as they are.
   final Map<String, List<VatRate>> vatRatesOfCreated = {};
+
+  /// The rates that were taken off the list of a business, by its id, as the server keeps them: one that is added again is
+  /// the one it was.
+  final Map<String, List<VatRate>> vatRatesOff = {};
 
   /// The functions of the business, asked before something new is written; the Demo wires it once the space is seeded, a
   /// test that wires none has every function.

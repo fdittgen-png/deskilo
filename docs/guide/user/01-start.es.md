@@ -160,7 +160,7 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 
 1. En la pantalla de inicio de sesión, toque **Explorar el espacio de demostración**.
 2. Lea la nota y toque **Empezar**.
-3. Toque **Ver como** en la franja superior para elegir desde qué papel mira: **Propietario**, **Administrador/a**, **Miembro** o **La tableta del quiosco**, la tableta de pared donde los miembros registran su llegada. Los cuatro se despliegan en la franja, con el actual marcado.
+3. Toque **Ver como** en la franja superior para elegir desde qué papel mira: **Propietario**, **Administrador/a**, **Miembro** o **La tableta del quiosco**, la tableta de pared donde los miembros registran su llegada. Los cuatro se despliegan en la franja, cada persona con su nombre y el actual marcado.
 4. Toque **Reiniciar la demo** y confirme para dejarlo todo como estaba al principio: lo que hizo allí se pierde.
 5. Toque **Salir de la demo** cuando termine.
 
@@ -170,6 +170,7 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 
 - La franja lleva la marca **Demo** y permanece encima de todas las pantallas, de modo que no se puede confundir con un espacio real.
 - Ver la misma pantalla como propietario, como administrador y como miembro es la forma más rápida de aprender lo que puede hacer cada rol.
+- Una misma persona no tiene el mismo papel en todas partes: el miembro con cuyos ojos usted ve Atelier du Marché es propietario de la tienda de comestibles. La franja dice qué es en el negocio que usted está viendo, y nombra Atelier du Marché cuando no pertenece a él.
 - La demo se queda en este dispositivo. Salir de ella no crea ninguna cuenta.
 - **Descubrir** en Yo muestra el espacio de demostración, sus dos vecinos inventados Le Quai Numérique y La Fabrique des Halles, y los demás lugares de la demo. Lea una página y sus **Planes y precios**, pida unirse o escriba a los anfitriones con **Enviar un mensaje**: responde la demo y nadie real recibe nada. Como propietario o administrador, **Mensajes** contiene la solicitud de visita de una desconocida para contestar.
 
@@ -631,6 +632,7 @@ Cuando alcanza su objetivo, una tarjeta lo dice, por ejemplo **Su primer presupu
 - Una vez alcanzado el objetivo, su título desaparece. Los pasos de **Más tarde** siguen ahí para cuando los necesite.
 - Abrir un paso no lo termina. Lo que usted guarda, sí.
 - Debajo de la lista, **Lo que hace su empresa** cambia las funciones que usa, y **Revisar y abrir** muestra qué está listo, qué queda por hacer y qué es público. **Ajustes avanzados** está plegado debajo.
+- **Abrir**, en **Revisar y abrir**, convierte en real una empresa de prueba tras una sola pregunta. Solo puede hacerlo su propietario o un copropietario. En una pareja, le lleva al lado real, donde elige qué copiar. Véase [lo que es necesario](help:setup.before.necessary).
 - En un teléfono, una barra al pie lleva de vuelta a la guía y al paso siguiente. En una ventana ancha, la lista permanece junto a la página del paso.
 - Cuando elige el país, en **Nombre, país y zona horaria** o para otra empresa, una frase dice si las facturas, las facturas electrónicas y la declaración de IVA están listas allí. **Más** abre los detalles.
 - La guía de puesta en marcha en línea es documentación, no un formulario de configuración aparte.

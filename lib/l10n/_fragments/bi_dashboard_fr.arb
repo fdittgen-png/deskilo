@@ -17,6 +17,10 @@
   "@biRunningLabel": {
     "description": "Business analytics dashboard: biRunningLabel"
   },
+  "biIncompleteLabel": "incomplet",
+  "@biIncompleteLabel": {
+    "description": "Business analytics: stands beside the figure of a period that is over but was not recorded as a whole, where \"running\" stands beside one that is not over"
+  },
   "biNoDataLabel": "pas de donnée",
   "@biNoDataLabel": {
     "description": "Business analytics dashboard: biNoDataLabel"
@@ -173,18 +177,11 @@
   "@biShareByLevel": {
     "description": "Business analytics dashboard: biShareByLevel"
   },
-  "biProvisionalNote": "Provisoire : la période n'est pas terminée, cette variation est une estimation.",
+  "biProvisionalNote": "Provisoire : la période n'est pas terminée, cette variation peut encore bouger.",
   "@biProvisionalNote": {
     "description": "Business analytics dashboard: biProvisionalNote"
   },
-  "biOnPace": "au rythme actuel",
-  "@biOnPace": {
-    "description": "Business analytics dashboard: biOnPace"
-  },
   "biChangeVsPrevious": "{change} vs période précédente",
   "biChangeVsYearAgo": "{change} vs l'an dernier",
-  "biPaceVsPrevious": "À ce rythme {change} vs période précédente",
-  "biPaceVsYearAgo": "À ce rythme {change} vs l'an dernier",
-  "biChangeAtPace": "{change} à ce rythme",
   "biHowCounted": "Comment c'est compté"
 }

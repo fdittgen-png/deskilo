@@ -24,6 +24,7 @@ import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/features/money/providers/invoice_book_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -228,9 +229,14 @@ void main() {
     final afterMonth = _card(tester);
     expect(afterMonth, (
       owed: start.owed + nord.totalCents + iris.totalCents,
-      invoiced: start.invoiced + nord.totalCents + iris.totalCents - demoReleasedPack.priceCents,
+      invoiced: start.invoiced,
       received: start.received,
-    ), reason: 'the two invoices are owed and invoiced; the credit note lowers what was invoiced, not what is owed');
+    ), reason: 'the two invoices are owed; all three are the bills of last month and count as invoiced there');
+    final [last, current] = [
+      for (final at in [DateTime(f.seededAt.year, f.seededAt.month - 1), f.seededAt]) yearMonth(at.year, at.month),
+    ];
+    final counted = invoicedIn(f.money.invoices, from: last, to: current);
+    expect({for (final c in counted) if (!issuedBefore.contains(c.invoice.id)) c.month}, {last});
     expect(
       find.text('${_en.invoicingInvoiceCount(1)} · €40.00'),
       findsOneWidget,

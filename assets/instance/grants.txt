@@ -28,6 +28,7 @@ bank_line_pairs authenticated select
 bank_line_payment_reversals authenticated select
 bank_line_payments authenticated select
 bank_line_receipts authenticated select
+bank_line_recorded_parts authenticated select
 bank_line_reopenings authenticated select
 bank_line_unlinks authenticated select
 bank_line_unmatches authenticated select

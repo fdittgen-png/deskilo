@@ -13,6 +13,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -127,20 +128,53 @@ void main() {
     expect(body, isNot(contains(c.number)));
   });
 
+  testWidgets('the numbers are sorted as their series counted them: 10000 after 9999', (tester) async {
+    final money = await _money();
+    for (final (i, number) in ['INV-2026-10000', 'INV-2026-9999', 'INV-2026-10001'].indexed) {
+      money.invoices[i] = money.invoices[i].copyWith(number: number);
+    }
+    await _pump(tester, money);
+    await tester.tap(_k('records-sort-number'));
+    await tester.pump();
+    double rowOf(int i) => tester.getTopLeft(_k('records-row-${money.invoices[i].id}')).dy;
+    expect(rowOf(1), lessThan(rowOf(0)), reason: '9999 before 10000');
+    expect(rowOf(0), lessThan(rowOf(2)), reason: '10000 before 10001');
+  });
+
   testWidgets('two currencies give two totals, each in its own currency, of '
       'what is shown, then of the selection', (tester) async {
     final money = await _money();
     await _pump(tester, money);
     expect(find.text('Total of the rows shown'), findsOneWidget);
-    expect(_k('records-total-EUR'), findsOneWidget);
+    expect(tester.widget<Text>(_k('records-total-EUR')).data, '€332.00', reason: '2 × 166.00 EUR');
     expect(_k('records-total-CHF'), findsOneWidget);
-    expect(find.text('€332.00'), findsOneWidget, reason: '2 × 166.00 EUR');
     final [_, b, _] = money.invoices;
     await tester.tap(_tick(b.id));
     await tester.pumpAndSettle();
     expect(find.text('Total of the selection'), findsOneWidget);
     expect(_k('records-total-EUR'), findsNothing);
     expect(_k('records-total-CHF'), findsOneWidget);
+  });
+
+  testWidgets('beside the total stands what remains to pay of the invoices shown, per currency, then of the selection', (
+    tester,
+  ) async {
+    final money = await _money();
+    final [a, b, _] = money.invoices;
+    money.invoiceMatchesStore[a.id] = InvoiceMatch(
+      invoiceId: a.id,
+      paidCents: 6600,
+      resolution: MatchResolution.underAccepted.wire,
+      matchedAt: kTestNow,
+    );
+    await _pump(tester, money);
+    String? sum(String currency) => tester.widget<Text>(_k('records-sum-remaining-$currency')).data;
+    expect(sum('EUR'), '€266.00', reason: '100.00 of the first and 166.00 of the third');
+    expect(sum('CHF'), 'CHF\u00a0166.00');
+    await tester.tap(_tick(b.id));
+    await tester.pumpAndSettle();
+    expect(_k('records-sum-remaining-EUR'), findsNothing);
+    expect(sum('CHF'), 'CHF\u00a0166.00');
   });
 
   testWidgets('each amount in its own currency\'s column, no total row; a '

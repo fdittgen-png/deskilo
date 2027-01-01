@@ -11,6 +11,7 @@ import '../../motion/motion.dart';
 import '../../theme/entity_hues.dart';
 import '../../time/clock.dart';
 import '../adaptive/window_class.dart';
+import '../app_date_picker.dart';
 import '../calendar/calendar_group_style.dart';
 import '../kit/kit_metrics.dart';
 import 'board_words.dart';
@@ -54,6 +55,7 @@ class _AppBoardScopeState extends ConsumerState<AppBoardScope> {
       words: widget.words,
       zone: widget.zone,
       now: ref.watch(clockProvider).now,
+      pickDay: _pickDay,
       child: Theme(
         data: theme.copyWith(
           extensions: [
@@ -83,6 +85,17 @@ class _AppBoardScopeState extends ConsumerState<AppBoardScope> {
 
   void _pointed({required bool touch}) {
     if (touch != _touched) setState(() => _touched = touch);
+  }
+
+  /// The app's date picker: opened once however often it is asked for, and with the reader's own first day of the week.
+  static Future<Day?> _pickDay(BuildContext context, Day from) async {
+    final picked = await showAppDatePicker(
+      context: context,
+      initialDate: DateTime(from.year, from.month, from.dayOfMonth),
+      firstDate: DateTime(from.year - 10),
+      lastDate: DateTime(from.year + 10, 12, 31),
+    );
+    return picked == null ? null : Day.fromDate(picked);
   }
 
   /// A thing's own hue, or that of its family; what stands for nothing in particular is drawn in the app's colour.

@@ -4,7 +4,7 @@
 // rules the server applies (1074) that a fake can hold -- a change from an old revision is refused (DKO05), the bounds of
 // the table are checked; the sessions it would make are counted with the same walk the form previews. #3636 -- and the
 // dates of an entry moved, restaffed or cancelled (session_exception_save), each raising the entry's revision; a date
-// somebody booked is kept as it was by a change (1074's affected), and named (1131).
+// somebody booked is kept as it was by a change (1074's affected), and named (1131). A class that has begun stays as it is.
 import 'dart:convert' show jsonEncode;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
@@ -14,6 +14,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/settings/setting_defaults.g.dart';
+import '../domain/class_stays.dart';
 import '../domain/first_class.dart';
 import '../domain/session_change_set.dart';
 import '../domain/session_date_statement.dart';
@@ -22,10 +23,11 @@ import '../domain/session_leaders.dart';
 import '../domain/session_places.dart';
 import '../domain/session_resources.dart' show SessionPractitioner;
 import '../domain/session_timetable.dart';
-import '../domain/timetable_course.dart';
+import 'in_memory_begun_classes.dart';
 import 'in_memory_first_class.dart';
 import 'in_memory_timetable_clash.dart';
 import 'in_memory_timetable_course.dart';
+import 'in_memory_timetable_entry.dart';
 import 'in_memory_timetable_leaders.dart';
 
 /// Who gives a class and in which room.
@@ -78,6 +80,17 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
   final DateTime Function() today;
   final tz.Location Function() location;
 
+  /// The instant a class is judged by; without it none has begun.
+  DateTime Function()? now;
+  late final _begun = InMemoryBegunClasses(location: location, now: () => now?.call());
+
+  /// The dates of [entryId] that stay as they were whatever the entry says by now; null for one no class was made on.
+  Map<DateTime, StandingDate?> standingOf(String entryId) => _begun.of(entryId);
+
+  /// Why one date of [entry] cannot become [change], in the server's words; null when it can.
+  String? dateRefusal(TimetableEntry entry, DateTime on, DateChange? change, {TimetableEntryDraft? as}) =>
+      _begun.dateRefusal(entry, on, now: _dates[entry.id]?[on], change: change, as: as);
+
   /// The weeks ahead a business that never set them gets.
   final int productWeeksAhead;
   final Map<String, List<TimetableEntry>> _entries;
@@ -111,37 +124,6 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
             ? a.weekday.compareTo(b.weekday)
             : a.startMinute.compareTo(b.startMinute),
       );
-
-  /// The entry [id] as [draft] makes it, in the place of [before]; its series is the one [held] with the same service, or a
-  /// new one when it gives a [course].
-  static TimetableEntry _entryOf(
-    TimetableEntryDraft draft, {
-    required String id,
-    required TimetableEntry? before,
-    required TimetableEntry? held,
-    required TimetableCourse? course,
-    required List<SessionLeader> leaders,
-  }) => TimetableEntry(
-    id: id,
-    serviceId: draft.serviceId,
-    practitionerId: draft.practitionerId,
-    roomId: draft.roomId,
-    courseSeriesId: draft.courseSeriesId ?? held?.courseSeriesId ?? (course == null ? null : 'course-$id'),
-    weekday: draft.weekday,
-    startMinute: draft.startMinute,
-    durationMinutes: draft.durationMinutes,
-    bufferBeforeMinutes: draft.bufferBeforeMinutes,
-    bufferAfterMinutes: draft.bufferAfterMinutes,
-    capacity: draft.capacity,
-    validFrom: draft.validFrom,
-    validUntil: draft.validUntil,
-    dstPolicy: draft.dstPolicy,
-    retired: draft.retired,
-    revision: (before?.revision ?? 0) + 1,
-    copiedFrom: before == null ? draft.copiedFrom : before.copiedFrom,
-    course: course,
-    leaders: leaders,
-  );
 
   /// Who leads the entry [draft] makes of [before]: those it names, or the practitioner before the others who were there.
   Future<List<SessionLeader>> _leadersOf(String workspaceId, TimetableEntryDraft draft, TimetableEntry? before) async =>
@@ -288,8 +270,29 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       revision: saved.first.revision,
       made: saved.fold(0, (sum, one) => sum + one.made),
       skipped: [for (final one in saved) ...one.skipped],
+      staying: [for (final one in saved) ...one.staying],
     );
   }
+
+  /// #3636 -- one session is copied into one date once (1095)
+  static void _refuseCopiedTwice(List<TimetableEntry> all, TimetableEntryDraft draft) {
+    if (draft.copiedFrom == null ||
+        !all.any((e) => !e.retired && e.copiedFrom == draft.copiedFrom && e.validFrom == draft.validFrom)) {
+      return;
+    }
+    throw PostgrestException(
+      message: 'this session was already copied into that date',
+      code: DkCode.dko01,
+      details: 'already_copied',
+      hint: isoDay(draft.validFrom),
+    );
+  }
+
+  /// The new entry [draft] as it begins: a course whose first hour is over, a week later.
+  TimetableEntryDraft _beginning(TimetableEntryDraft draft) => switch (now?.call()) {
+    final now? => beginningAt(draft, location: location(), now: now),
+    null => draft,
+  };
 
   @override
   Future<TimetableSaved> saveEntry(
@@ -304,16 +307,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     final all = _entries.putIfAbsent(workspaceId, () => []);
     final at = id == null ? -1 : all.indexWhere((e) => e.id == id);
     final before = at >= 0 ? all[at] : null;
-    // #3636 -- one session is copied into one date once (1095)
-    if (id == null && draft.copiedFrom != null &&
-        all.any((e) => !e.retired && e.copiedFrom == draft.copiedFrom && e.validFrom == draft.validFrom)) {
-      throw PostgrestException(
-        message: 'this session was already copied into that date',
-        code: DkCode.dko01,
-        details: 'already_copied',
-        hint: isoDay(draft.validFrom),
-      );
-    }
+    if (id == null) _refuseCopiedTwice(all, draft);
     if (before != null && before.revision != expectedRevision) {
       throw PostgrestException(
         message: 'the entry changed',
@@ -331,21 +325,26 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     final entryId = before?.id ?? '$workspaceId-entry-${_next++}';
     final leaders = await _leadersOf(workspaceId, draft, before);
     _refuseElsewhere(workspaceId, draft, before);
-    final entry = _entryOf(draft, id: entryId, before: before, held: held, course: course, leaders: leaders);
+    final begins = before == null ? _beginning(draft) : draft;
+    final entry = timetableEntryOf(begins, id: entryId, before: before, held: held, course: course, leaders: leaders);
     if (at >= 0) {
       all[at] = entry;
     } else {
       all.add(entry);
     }
     if (course != null) await onCourseSaved?.call(workspaceId, entry);
-    final day = today();
+    final day = today(), until = day.add(Duration(days: 7 * await weeksAhead(workspaceId)));
+    final staying = [
+      if (begins.validFrom != draft.validFrom) ?_neverBegun(draft, begins.validFrom),
+      ..._begun.follow(before, entry, changes: dateChangesOf(entryId), until: until),
+    ];
     final made = draft.retired
         ? 0
         : occurrencesOf(
             draft,
             location: location(),
             from: day,
-            until: day.add(Duration(days: 7 * await weeksAhead(workspaceId))),
+            until: until,
             courseSize: course?.occurrences,
           ).length;
     return TimetableSaved(
@@ -353,7 +352,17 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       revision: entry.revision,
       made: before == null ? made : 0,
       changed: before == null ? 0 : made,
+      staying: staying,
     );
+  }
+
+  /// The first session the new course [draft] does not get, now that it begins on [from] only.
+  ClassStays? _neverBegun(TimetableEntryDraft draft, DateTime from) {
+    final on = DateTime(from.year, from.month, from.day - DateTime.daysPerWeek);
+    return switch (dateStartsAt(draft, on, null, location())) {
+      final startsAt? => (sessionId: null, serviceId: draft.serviceId, startsAt: startsAt, reason: StaysReason.hourOver),
+      null => null,
+    };
   }
 
   @override
@@ -371,14 +380,14 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       (await bookedOf(workspaceId, entryId)).length;
 
   /// The booked sessions of [entryId] a change would keep as they are, as the entry stands now, in the order they start:
-  /// its booked dates from today or from [from], or only [on].
+  /// its booked dates from today or from [from] whose class has not begun, or only [on].
   Future<List<KeptSession>> bookedOf(String workspaceId, String entryId, {DateTime? on, DateTime? from}) async {
     final entry = (_entries[workspaceId] ?? const <TimetableEntry>[]).where((e) => e.id == entryId).firstOrNull;
     if (entry == null) return const [];
     final day = today(), first = from ?? DateTime(day.year, day.month, day.day);
     final dates = [
       for (final d in booked[entryId] ?? const <DateTime>{})
-        if (on == null ? !d.isBefore(first) : d == on) d,
+        if (on == null ? !d.isBefore(first) && !_begun.hasBegun(entry, d, _dates[entryId]?[d]) : d == on) d,
     ]..sort();
     return [
       for (final d in dates)
@@ -445,6 +454,9 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     if (recurrenceDate.weekday != entry.weekday) {
       throw const PostgrestException(message: 'the entry has no session that day', code: DkCode.dko01, details: 'not_a_recurrence');
     }
+    if (dateRefusal(entry, recurrenceDate, change) case final detail?) {
+      throw PostgrestException(message: 'the hour is over', code: DkCode.dko01, details: detail);
+    }
     final dates = _dates.putIfAbsent(entryId, () => {});
     final kept = change == null ? null : dateChangeKept(change, dates[recurrenceDate]);
     if (change?.own?.leaders case final given?) {
@@ -462,34 +474,13 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     }
     _refuseDate(workspaceId, entry, recurrenceDate,
         kept: kept, before: dates[recurrenceDate], leaders: change?.own?.leaders);
+    _begun.release(entryId, recurrenceDate);
     if (kept == null) {
       dates.remove(recurrenceDate);
     } else {
       dates[recurrenceDate] = kept;
     }
-    all[at] = _withRevision(entry, entry.revision + 1);
+    all[at] = withRevision(entry, entry.revision + 1);
     return entry.revision + 1;
   }
 }
-
-TimetableEntry _withRevision(TimetableEntry e, int revision) => TimetableEntry(
-  id: e.id,
-  serviceId: e.serviceId,
-  practitionerId: e.practitionerId,
-  roomId: e.roomId,
-  courseSeriesId: e.courseSeriesId,
-  weekday: e.weekday,
-  startMinute: e.startMinute,
-  durationMinutes: e.durationMinutes,
-  bufferBeforeMinutes: e.bufferBeforeMinutes,
-  bufferAfterMinutes: e.bufferAfterMinutes,
-  capacity: e.capacity,
-  validFrom: e.validFrom,
-  validUntil: e.validUntil,
-  dstPolicy: e.dstPolicy,
-  retired: e.retired,
-  revision: revision,
-  copiedFrom: e.copiedFrom,
-  course: e.course,
-  leaders: e.leaders,
-);

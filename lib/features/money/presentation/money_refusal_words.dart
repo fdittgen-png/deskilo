@@ -9,6 +9,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/bank/bank_recorded_for_from_json.dart';
+import '../domain/bank/recorded_payments_refusal_from_json.dart';
 import '../domain/bank/supplier_refund_refusal_from_json.dart';
 import '../domain/bank/till_cards_refusal_from_json.dart';
 import '../domain/bank/till_deposit_refusal_from_json.dart';
@@ -21,8 +22,10 @@ import 'own_decision_words.dart';
 /// of a code the bank's other decisions share.
 void registerMoneyRefusals() {
   FeatureRefusals.register(_supplierRefundWords);
+  FeatureRefusals.register(_creditTakeBackWords);
   FeatureRefusals.register(_tillDepositWords);
   FeatureRefusals.register(_tillCardsWords);
+  FeatureRefusals.register(_recordedPaymentsWords);
   FeatureRefusals.register(_bookPeriodWords);
   FeatureRefusals.register(_moneyWords, filmed: _filmedMoneyWords);
   FeatureRefusals.register(_receivingWords);
@@ -45,6 +48,16 @@ String? _supplierRefundWords(AppLocalizations l10n, String code, String? details
     SupplierRefundRefusal.reasonMissing => l10n.bankUnmatchReasonRequired,
     // the refund has the day of the bank: no other day can be chosen for it
     SupplierRefundRefusal.closedPeriod => l10n.refusalSupplierRefundClosedPeriod,
+    null => null,
+  },
+  _ => null,
+};
+
+/// Why an applied credit note stays; null for every other refusal of the same codes.
+String? _creditTakeBackWords(AppLocalizations l10n, String code, String? details) => switch (code) {
+  DkCode.dkg11 || DkCode.dkb08 => switch (creditTakeBackRefusalFromJson(details)) {
+    CreditTakeBackRefusal.used => l10n.refusalSupplierCreditNoteUsed,
+    CreditTakeBackRefusal.closedPeriod => l10n.refusalSupplierCreditNoteClosedPeriod,
     null => null,
   },
   _ => null,
@@ -77,6 +90,22 @@ String? _tillCardsWords(AppLocalizations l10n, String code, String? details) => 
     TillCardsRefusal.supplierRefund => l10n.refusalTillCardsSupplierRefund,
     TillCardsRefusal.nothingToTakeBack => l10n.refusalTillCardsNothing,
     TillCardsRefusal.closedPeriod => l10n.refusalTillCardsClosedPeriod,
+    null => null,
+  },
+  _ => null,
+};
+
+/// What stopped a payout from being explained with payments recorded by hand, or taken back; null for every other refusal of
+/// the same codes.
+String? _recordedPaymentsWords(AppLocalizations l10n, String code, String? details) => switch (code) {
+  DkCode.dkb01 || DkCode.dkb02 || DkCode.dkb06 || DkCode.dkb08 => switch (recordedPaymentsRefusalFromJson(details)) {
+    RecordedPaymentsRefusal.changed => l10n.refusalRecordedPaymentsChanged,
+    RecordedPaymentsRefusal.tooMuch => l10n.refusalRecordedPaymentsTooMuch,
+    RecordedPaymentsRefusal.difference => l10n.refusalRecordedPaymentsDifference,
+    RecordedPaymentsRefusal.noPayments => l10n.refusalRecordedPaymentsNone,
+    RecordedPaymentsRefusal.billChanged => l10n.refusalRecordedPaymentsBill,
+    RecordedPaymentsRefusal.nothingToTakeBack => l10n.refusalRecordedPaymentsNothing,
+    RecordedPaymentsRefusal.closedPeriod => l10n.refusalTillCardsClosedPeriod,
     null => null,
   },
   _ => null,

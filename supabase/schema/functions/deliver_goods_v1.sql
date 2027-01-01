@@ -82,6 +82,12 @@ begin
                 where o.id = p_source_id and o.workspace_id = p_workspace_id and o.order_type = 'return') then
       raise exception 'a return order delivers no goods' using errcode = 'DKQ11';
     end if;
+    -- its invoice first, as a credit note and a delivery from the invoice do: both say what is left
+    perform 1 from public.invoices v
+     where v.workspace_id = p_workspace_id
+       and v.id in (select i.invoice_id from public.customer_order_invoicings i
+                     where i.workspace_id = p_workspace_id and i.order_id = p_source_id)
+       for update;
     perform 1 from public.customer_orders o where o.id = p_source_id and o.workspace_id = p_workspace_id for update;
   end if;
   v_src := public.goods_delivery_source_lines(p_workspace_id, p_source_kind, p_source_id);
@@ -129,7 +135,10 @@ begin
     end if;
     v_left := (l #>> '{commercial,quantity}')::numeric
       - coalesce((select g.delivered from public.goods_delivered(p_workspace_id, p_source_kind, p_source_id) g
-                   where g.line_id = v_line_id), 0);
+                   where g.line_id = v_line_id), 0)
+      -- what was credited before it left leaves no more
+      - coalesce((select a.quantity from public.goods_credited_ahead(p_workspace_id, p_source_kind, p_source_id) a
+                   where a.line_id = v_line_id::text), 0);
     -- an invoice issued before deliveries were on took its goods out at issue: nothing is left on it
     if exists (
          select 1 from public.stock_movements x

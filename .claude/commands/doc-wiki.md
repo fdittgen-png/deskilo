@@ -1,5 +1,5 @@
 ---
-description: Refresh the technical reference from the repository and mirror the technical and admin pages AND their images to the GitHub wiki; the user and setup guides live only on the guide site.
+description: Refresh the technical reference from the repository; the merge copies the technical pages and their images to the GitHub wiki, and the user and setup guides live only on the guide site.
 ---
 # /doc-wiki — the wiki, current and complete
 
@@ -20,31 +20,24 @@ says, never from memory:
   directive, NF Z 10-011, Factur-X, FEC, SAF-T, DATEV.
 - Licences: the app's AGPL-3.0-or-later, the fonts, the assets.
 
-## 2. Mirror
+## 2. The copy on the wiki
+Nobody copies by hand any more: after each merge to master that changes
+`docs/wiki`, the workflow `Publish · Wiki pages` (`wiki.yml`) copies every
+page and the images it shows with `scripts/publish_wiki.py`.
+
 The user guide and the setup guide are NOT wiki pages: they are published as
 the guide site (`https://fdittgen-png.github.io/deskilo/guide/<lang>.html`,
 `setup-<lang>.html`, each section's element id is its anchor) and bundled as
 the in-app help. `docs/wiki/User-Guide.md` and its siblings stay in the repo
 (they feed `build_help` and `build_guide_site`) but are never copied to the
-wiki. Mirror everything else, and turn each link into a guide page into a
-link to the site:
-```
-git clone https://github.com/fdittgen-png/deskilo.wiki.git <scratchpad>/wiki   # once
-guides='User-Guide|Guide-utilisateur|Benutzerhandbuch|Guia-de-usuario|Guida-utente|Setup-Guide|Guide-de-demarrage|Einrichtungsanleitung|Guia-de-puesta-en-marcha|Guida-di-avvio'
-for f in docs/wiki/*.md; do
-  case "$(basename "$f" .md)" in User-Guide|Guide-utilisateur|Benutzerhandbuch|Guia-de-usuario|Guida-utente|Setup-Guide|Guide-de-demarrage|Einrichtungsanleitung|Guia-de-puesta-en-marcha|Guida-di-avvio) continue;; esac
-  cp "$f" <scratchpad>/wiki/
-done
-# a [x](User-Guide#slug) link -> the site's page + the slug's anchor id (tool/guide_links.dart anchorSlugs)
-grep -nE "\]\(($guides)(#[^)]*)?\)" <scratchpad>/wiki/*.md   # rewrite every hit by hand, then re-run: no hit
-mkdir -p <scratchpad>/wiki/images && for i in $(grep -hoE 'images/[^") ]*\.(jpg|svg)' <scratchpad>/wiki/*.md | sort -u); do cp "docs/wiki/$i" <scratchpad>/wiki/images/; done
-cd <scratchpad>/wiki && git add -A && git commit -m "…" && git push
-```
-**The images matter** (screenshots `.jpg` and the diagrams `.svg`, light and dark): the pages reference them relatively, and the old
-mirror routine copied only `*.md` — every new image rendered broken on
-the wiki until it was pushed by hand.
+wiki. A page links a guide by its address on the guide site, never as
+`[x](User-Guide#slug)`.
+
+Never write on the wiki itself. A page changed there is not replaced: the run
+names it and ends red. Take the text over into `docs/wiki`, or start the
+workflow by hand with `overwrite`.
 
 ## 3. Check
-`_Sidebar.md` lists every wiki page and the guide site's ten pages; no wiki
-page links a guide page (the grep above is empty); every wiki link
-resolves; `/doc-check` is clean.
+`python3 scripts/publish_wiki.py --check`: `_Sidebar.md` lists every wiki page,
+no page links a guide page, every link and image exists. `_Sidebar.md` also
+lists the guide site's ten pages; `/doc-check` is clean.

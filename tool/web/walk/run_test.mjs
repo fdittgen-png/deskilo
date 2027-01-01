@@ -7,15 +7,27 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
+import { deflateRawSync } from 'node:zlib';
+import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, rowsOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
+import { movementRow, openingOf, paidBetween, paidByTenth, receivedBy, SAYS, statementOf } from './french/bank.mjs';
+import { orderedOf, orderOf, stockOf } from './french/buying.mjs';
+import { checkFec, FEC_COLUMNS, readFec } from './french/fec.mjs';
+import { BOOKS, outputOf } from './french/month_end.mjs';
+import { CREDITS, creditOf, GOODS, issueSale, numberOf, wordsOfLine } from './french/sales.mjs';
+import { refuseOnceBegun } from './french/setup.mjs';
 import { askedOf, countOf, heaviest, together } from './calls.mjs';
 import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
+import { BANK, BILLS, LEFT, ONLINE, RESULTS, SALES, totalsOf, workOut } from './french_month.mjs';
+import { firstFileIn, firstOfNextMonth, halfDaysIn, tuesdayAfter } from './journeys/coworking.mjs';
 import { bringItems } from './journeys/trade.mjs';
 import { Person } from './person.mjs';
 import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
 import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
 import { ALLOWED, sumOf, taskLines, turnsVerdict } from './turns.mjs';
-import { arrive, costOf, createBusiness, describeBusiness, enterBusiness, visitOverview } from './ways.mjs';
+import {
+  arrive, chooseDay, clock, costOf, createBusiness, describeBusiness, enterBusiness, invoiceNumber, money, nameColumns, own, payBack, registerForVat,
+  shownDay, typeCustomer, visitOverview,
+} from './ways.mjs';
 
 const run = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run.mjs');
 let passed = 0;
@@ -117,6 +129,7 @@ async function meeting(act) {
   const owner = someone({});
   const on = {};
   let staged = null;
+  const done = []; // what the server did for a call that was met on purpose
   owner.listen({
     on: (event, listener) => { on[event] = listener; },
     route: async (which, answer) => { staged = { which, answer }; },
@@ -129,12 +142,19 @@ async function meeting(act) {
     on.request(request);
     let answered = { status };
     if (staged?.which(new URL(url))) {
-      await staged.answer({ request: () => request, fetch: async () => ({ status }), fulfill: async (a) => { answered = a.response ?? a; } });
+      await staged.answer({
+        request: () => request, fulfill: async (a) => { answered = a.response ?? a; },
+        fetch: async () => { done.push(name); return { status }; }, abort: async (why) => { answered = { broken: why }; },
+      });
+    }
+    if (answered.broken) {
+      on.requestfailed(request);
+      throw new Error(answered.broken);
     }
     await on.response({ request: () => request, status: () => answered.status, text: async () => answered.body ?? '' });
     return answered.status;
   };
-  return act(owner, call);
+  return act(owner, call, done);
 }
 
 await test('a call that is refused on purpose is no fault; any other answer of 503 is, also of the same call later', () =>
@@ -163,6 +183,37 @@ await test('an answer that is late on purpose is the one of the server, and a fa
     await slow.over();
     await assert.rejects((await owner.meet(/rpc\/save$/, { late: 1 })).over(), /no call to .* was made/);
   }));
+
+await test('an answer that is lost on purpose leaves the work done on the server and is no fault', () =>
+  meeting(async (owner, call, done) => {
+    await owner.step('saves', async () => {
+      const broken = await owner.meet(/rpc\/save$/, { lost: true });
+      await assert.rejects(call('save', 201), /connectionreset/);
+      assert.deepEqual(done, ['save']);
+      await broken.over();
+    });
+  }));
+
+await test('the days and the plan of the coworking walk follow from the calendar', () => {
+  assert.deepEqual(['2027-01-31', '2027-12-15'].map(firstOfNextMonth), ['2027-02-01', '2028-01-01']);
+  assert.deepEqual(['2027-02-01', '2027-06-01'].map((first) => tuesdayAfter(first).toISOString().slice(0, 10)), ['2027-02-02', '2027-06-08']);
+  assert.deepEqual(['2027-02-01', '2027-01-01'].map(halfDaysIn), [40, 42]);
+});
+
+await test('the first file of an archive is read, packed or not', () => {
+  const archive = (text, packed) => {
+    const body = packed ? deflateRawSync(Buffer.from(text)) : Buffer.from(text);
+    const head = Buffer.alloc(30);
+    head.writeUInt32LE(0x04034b50, 0);
+    head.writeUInt16LE(packed ? 8 : 0, 8);
+    head.writeUInt32LE(body.length, 18);
+    head.writeUInt16LE(5, 26);
+    return Buffer.concat([head, Buffer.from('a.csv'), body, Buffer.from('what follows')]);
+  };
+  assert.equal(firstFileIn(archive('INV-1;262.00', true)), 'INV-1;262.00');
+  assert.equal(firstFileIn(archive('INV-1;262.00', false)), 'INV-1;262.00');
+  assert.throws(() => firstFileIn(Buffer.alloc(40)), /no archive/);
+});
 
 await test('a wrong figure is kept as what was expected and what was seen, for the table of the night', async () => {
   const owner = someone({ amount: async () => 100 });
@@ -769,6 +820,278 @@ await test('the cost of a task turns a journey red, and the table of the night s
 
 await test('every task that may cost something belongs to a journey that is still there', async () => {
   for (const name of Object.keys(ALLOWED)) assert.equal((await import('./journeys/' + name + '.mjs')).default.name, name);
+});
+
+await test('an amount is read as the French app writes it, and the number of a paper is no part of it', () => {
+  const [thin, fixed] = [0x202f, 0xa0].map((code) => String.fromCharCode(code));
+  for (const [text, cents] of [
+    ['1' + thin + '330,80' + fixed + '€', 133080], ['Total : 60,14 €', 6014], ['-84,40 €', -8440], ['F-2027-0009 241,00 €', 24100],
+    ['F9 241,00 €', 24100], ['TVA 20,00 %', null], ['01/02/2027', null], ['3,736.80', null],
+  ]) assert.equal(centsIn(text, 'fr'), cents, text);
+  assert.equal(centsAfter('HT 100,00 € TVA 20,00 € TTC 120,00 €', 'TVA', 'fr'), 2000);
+  assert.equal(centsBefore('déjà 5,00 €, 1' + thin + '000,00 € restent dus', 'restent dus', 'fr'), 100000);
+});
+
+await test('a French journey has the words of the app and of Flutter in French', () => {
+  const t = wordsFrom({ left: '{n, plural, one{{n} facture} other{{n} factures}}' }, 'fr');
+  assert.deepEqual([0, 1, 2].map((n) => t('left', { n })), ['0 facture', '1 facture', '2 factures']);
+  assert.deepEqual([own(t, 'save'), own(t, 'more'), own(undefined, 'save')], ['Enregistrer', 'Plus', 'Save']);
+});
+
+/** A page that notes what is typed into it, answers [says] as its words, and lets every other turn pass. */
+function noting(says = () => []) {
+  const typed = {};
+  const uploads = [];
+  const app = new Proxy({
+    fill: async (label, value) => { typed[label] = value; },
+    upload: async (_, name, text) => { uploads.push(text); },
+    words: async () => says(),
+    has: async () => true,
+    held: async () => 'France',
+  }, { get: (own, name) => (name === 'then' ? undefined : own[name] ?? (async () => {})) });
+  return { app, typed, uploads, person: { step: (_, act) => act(app) } };
+}
+
+/** The words of the app in French, as a journey gets them. */
+const inFrench = () => wordsFrom(JSON.parse(fs.readFileSync(path.resolve(path.dirname(run), '../../../lib/l10n/app_fr.arb'), 'utf8')), 'fr');
+
+await test('a journey is at the day chosen for its business, and at the real one without', async () => {
+  const late = new Date('2026-12-31T23:30:00Z'); // the new year has begun in Paris
+  assert.equal(clock(late).date, '2027-01-01');
+  const { date, year, weekday, minute } = clock(late, '2027-02-01');
+  assert.deepEqual({ date, year, weekday, minute }, { date: '2027-02-01', year: '2027', weekday: 'Monday', minute: 30 });
+  assert.equal(invoiceNumber(2, { day: '2031-05-01' }), 'INV-2031-0002');
+  assert.equal(invoiceNumber(2), 'INV-' + clock().year + '-0002');
+  const t = inFrench();
+  t.day = '2027-02-03';
+  const { app, uploads } = noting();
+  await nameColumns(app, t, [{ amount: '288.00', text: 'F1' }]);
+  assert.match(uploads[0], /^2027-02-03,288\.00,F1$/m);
+});
+
+await test('the date of a business is chosen once the page says it, and a day that stopped is told', async () => {
+  const t = inFrench();
+  assert.equal(shownDay('2027-02-01', 'fr'), '1 févr. 2027');
+  assert.equal(shownDay('2027-02-01'), '1 Feb 2027');
+  const there = noting(() => ['Date choisie : 1 févr. 2027, 14:05 · Europe/Paris']);
+  await chooseDay(there.person, t, '2027-02-01');
+  assert.equal(there.typed[t('systemDateNew')], '01/02/2027');
+  assert.equal(t.day, '2027-02-01');
+  const stopped = noting(() => ['La journée du 3 févr. 2027 n’a pas pu être terminée. Cette tâche s’est arrêtée : relances.']);
+  await assert.rejects(chooseDay(stopped.person, t, '2027-02-04'), /3 févr\. 2027 n’a pas pu être terminée/);
+  assert.equal(t.day, '2027-02-01');
+});
+
+await test('a business states the address its journey names, and a customer who is a person has two names', async () => {
+  const t = inFrench();
+  const { person, app, typed } = noting();
+  await registerForVat(person, t, { street: '3 quai des Tanneurs', postalCode: '69001', city: 'Lyon' });
+  assert.equal(typed[t('legalIdentityCity')], 'Lyon');
+  assert.equal(typed[t('legalIdentityVatId')], 'FR44732829320');
+  await registerForVat(person, t);
+  assert.equal(typed[t('legalIdentityCity')], 'Strasbourg');
+  await typeCustomer(app, t, { firstName: 'Ana', lastName: 'Morel', street: '1 rue', postalCode: '69001', city: 'Lyon' });
+  assert.deepEqual([typed[t('personalInfoFirstName')], typed[t('billingCustomerLastName')]], ['Ana', 'Morel']);
+  assert.equal(typed[t('billingCustomerCompany')], undefined);
+});
+
+await test('the first invoices of the French month are typed as in France, at the figures of the paper', async () => {
+  const t = inFrench();
+  t.day = '2027-02-01';
+  let words = [];
+  const { person, typed } = noting(() => words);
+  const compared = [];
+  person.expectAmount = async (_, cents) => { compared.push(cents); };
+  words = [t('systemDateBanner', { moment: '1 févr. 2027, 09:00', zone: 'Europe/Paris' }), 'Date : 1 févr. 2027'];
+  await issueSale(person, t, 'F3');
+  assert.equal(typed[t('standaloneInvoiceLinePrice')], '130,00');
+  assert.deepEqual(compared, [13000, 2600, 15600, 15600]);
+  words = [words[0], 'Date : 31 déc. 2026'];
+  await assert.rejects(issueSale(person, t, 'F3'), /expected 1 févr\., seen 31 déc\./);
+});
+
+await test('the French month on paper comes to its figures from its documents and its bank account', () => {
+  assert.deepEqual([Object.keys(SALES).length, Object.keys(BILLS).length, BANK.length], [13, 6, 20]);
+  assert.deepEqual(workOut(), RESULTS);
+  const all = (amounts) => Object.values(amounts).reduce((a, b) => a + b, 0);
+  // everything invoiced is paid, open or given up; the payouts lack the fees, and nobody knows what the 45.00 pay
+  const fromCustomers = BANK.filter(({ text }) => /F\d|A\d/.test(text)).reduce((a, { amount }) => a + amount, RESULTS.fees);
+  assert.equal(fromCustomers + all(LEFT.customers) + all(LEFT.givenUp), RESULTS.sales.gross);
+  const toSuppliers = BANK.filter(({ text }) => /^B\d/.test(text)).reduce((a, { amount }) => a - amount, 0);
+  assert.equal(toSuppliers + all(LEFT.suppliers), RESULTS.bills.gross);
+  assert.deepEqual([totalsOf(SALES.F6).gross - 4000, totalsOf(SALES.F10).gross], [LEFT.customers.F6, LEFT.customers.F10]);
+  for (const [number, paid] of Object.entries(ONLINE)) assert.equal(paid, totalsOf(SALES[number]).gross, number);
+  const { books, mugs, value } = LEFT.stock;
+  assert.equal(books.count * books.each + mugs.count * mugs.each, value);
+});
+
+await test('an hour of the room is typed as hours at their price, and comes to the line of the paper', () => {
+  for (const key of ['F5', 'F6']) {
+    const [line] = SALES[key].lines;
+    const { quantity, price, unit } = wordsOfLine(line);
+    assert.equal(unit, 'standaloneUnitHour');
+    assert.equal(Number(quantity) * Number(price.replace(',', '.')) * 100, line[3], key);
+  }
+  assert.deepEqual(wordsOfLine(SALES.F4.lines[0]), { text: 'Place de travail, février 2027, temps plein', quantity: '1', price: '240,00' });
+});
+
+await test('what is ordered from the supplier comes to the bill of the paper', () => {
+  for (const key of ['B1', 'B2']) {
+    const lines = orderOf(key);
+    assert.equal(lines.reduce((all, { item, quantity }) => all + Number(quantity) * item.cost, 0), totalsOf(BILLS[key]).net, key);
+  }
+  assert.deepEqual(orderOf('B1').map(({ item, quantity }) => [item.name, quantity]), [[GOODS.book.name, '10'], [GOODS.mug.name, '10']]);
+  // the list price has the VAT in it: 20.00 with 5.5 % and 10.00 with 20 %
+  assert.deepEqual([GOODS.book.list, GOODS.mug.list], ['21,10', '12,00']);
+});
+
+await test('the bank statement up to 10 February states every movement on its own day and both balances', () => {
+  const lines = paidByTenth();
+  assert.equal(lines.length, 7);
+  assert.equal(lines.reduce((all, { amount }) => all + amount, 0), 505481);
+  const xml = statementOf(lines, { account: 'Compte courant' });
+  assert.equal(xml.match(/<Ntry>/g).length, 7);
+  assert.match(xml, /<Cd>OPBD<\/Cd>.*?<Amt Ccy="EUR">0\.00<\/Amt>/s);
+  assert.match(xml, /<Cd>CLBD<\/Cd>.*?<Amt Ccy="EUR">5054\.81<\/Amt><CdtDbtInd>CRDT/s);
+  assert.match(xml, /<Amt Ccy="EUR">174\.60<\/Amt><CdtDbtInd>DBIT<\/CdtDbtInd>.*?<Dt>2027-02-09<\/Dt>/s);
+  for (const { text } of lines) assert.ok(SAYS[text], text);
+});
+
+await test('an amount is looked for as the app writes it in the language of the journey', () => {
+  assert.equal(money(147600), '€1,476.00');
+  assert.equal(money(505481, 'fr'), '5\u{202f}054,81\xa0€');
+  assert.equal(centsIn(money(505481, 'fr'), 'fr'), 505481);
+  const t = inFrench();
+  const said = t('invoicePagePartSettled', { settled: money(10000, 'fr'), open: money(18800, 'fr') });
+  const label = fixedWords(t('invoicePagePartSettled'));
+  assert.deepEqual([centsBefore(said, label, 'fr'), centsAfter(said, label, 'fr')], [10000, 18800]);
+});
+
+await test('goods are typed on an invoice of the French month as pieces of their item, at the price of the paper', async () => {
+  const [books, mugs] = SALES.F7.lines.map(wordsOfLine);
+  assert.deepEqual(books, { text: GOODS.book.name, goods: GOODS.book.name, quantity: '2', price: '20,00' });
+  assert.deepEqual([mugs.goods, mugs.quantity, mugs.price], [GOODS.mug.name, '3', '10,00']);
+  assert.equal(wordsOfLine(SALES.F9.lines[1]).goods, undefined); // the room is no goods
+  const t = inFrench();
+  t.day = '2027-02-11';
+  const { person, app, typed } = noting(() => ['Date : 11 févr. 2027']);
+  const chosen = [];
+  const listen = new Proxy(app, { get: (own, name) => (name === 'choose' ? async (_, what) => { chosen.push(what); } : own[name]) });
+  person.step = (_, act) => act(listen);
+  person.expectAmount = async () => {};
+  await issueSale(person, t, 'F7');
+  assert.deepEqual(chosen, ['Ana Morel', GOODS.book.name, GOODS.mug.name]); // an item brings its unit and its rate along
+  assert.equal(typed[t('standaloneInvoiceLinePrice')], '10,00');
+});
+
+await test('the papers of the French month are numbered in one row, credit notes along with invoices', () => {
+  assert.deepEqual(['F1', 'F7', 'F8', 'A1', 'A2', 'F9', 'A3', 'F10'].map(numberOf),
+    [1, 7, 8, 9, 10, 11, 12, 13].map((nth) => 'INV-2027-' + String(nth).padStart(4, '0')));
+});
+
+await test('what is credited in the French month comes to the credit notes of the paper', () => {
+  for (const [key, { of, quantity }] of Object.entries(CREDITS)) {
+    const [what, kind, rate, cents] = SALES[of].lines[0];
+    const part = Number(quantity.replace(',', '.')) / Number(wordsOfLine(SALES[of].lines[0]).quantity);
+    assert.deepEqual(totalsOf({ lines: [[what, kind, rate, -cents * part]] }), totalsOf(SALES[key]), key);
+  }
+  assert.deepEqual(creditOf('A1'), { net: 12000, vat: 2400, gross: 14400 });
+});
+
+await test('what the supplier takes back of the price is what the bill charged above its order', () => {
+  assert.equal(-totalsOf(BILLS.B3c).gross, totalsOf(BILLS.B3).gross - orderedOf('B3'));
+  assert.equal(orderedOf('B3'), 6330); // the order names 12.00, the bill 13.00
+  assert.equal(orderedOf('B1'), totalsOf(BILLS.B1).gross);
+});
+
+await test('two deliveries of the same goods are counted both, though their rows say the same', () => {
+  const row = (text, more) => ({ text, role: 'button', whole: true, x: 0, y: 0, width: 9, height: 9, ...more });
+  const book = GOODS.book.name + '\n10 pièces\n120,00\xa0€';
+  const all = [row(book), row(book, { y: 9 }), row(GOODS.mug.name + '\n7 pièces\n28,00\xa0€'), row(book, { whole: false }),
+    row('Livraison : ' + GOODS.book.name), row(GOODS.book.name, { role: '' })];
+  assert.deepEqual(rowsOf(all, GOODS.book.name), [book, book]);
+  assert.deepEqual(stockOf(rowsOf(all, GOODS.book.name), GOODS.book.name, 'fr'), { count: 20, value: 24000 });
+  assert.deepEqual(stockOf(rowsOf(all, GOODS.mug.name), GOODS.mug.name, 'fr'), { count: 7, value: 2800 });
+  assert.deepEqual(stockOf([], GOODS.mug.name, 'fr'), { count: 0, value: 0 });
+});
+
+await test('the second statement of the French month begins where the first one ended', () => {
+  const lines = paidBetween(11, 19);
+  assert.deepEqual([lines.length, openingOf(lines)], [5, 505481]);
+  const xml = statementOf(lines, { account: 'Compte courant', opening: openingOf(lines), nth: 2 });
+  assert.match(xml, /<Cd>OPBD<\/Cd>.*?<Amt Ccy="EUR">5054\.81<\/Amt>/s);
+  assert.match(xml, /<Cd>CLBD<\/Cd>.*?<Amt Ccy="EUR">5250\.84<\/Amt>/s);
+  assert.notEqual(/<MsgId>.*?<\/MsgId>/.exec(xml)[0], /<MsgId>.*?<\/MsgId>/.exec(statementOf(paidByTenth(), { account: 'x' }))[0]);
+  for (const { text } of lines) assert.ok(SAYS[text], text);
+});
+
+await test('what customers paid counts whole, what the provider kept of it included', () => {
+  assert.deepEqual([receivedBy(10), receivedBy(19)], [83200, 130120]);
+});
+
+await test('the third statement of the French month ends at the balance of the paper', () => {
+  const lines = paidBetween(20, 28);
+  assert.deepEqual([lines.length, openingOf(lines)], [8, 525084]);
+  const xml = statementOf(lines, { account: 'Compte courant', opening: openingOf(lines), nth: 3 });
+  assert.match(xml, /<Cd>CLBD<\/Cd>.*?<Amt Ccy="EUR">5299\.14<\/Amt>/s);
+  for (const { text } of lines) assert.ok(SAYS[text], text);
+  assert.equal(receivedBy(28), 152420);
+});
+
+await test('a credit note is paid back in parts, each on its own earlier day', async () => {
+  const typed = [];
+  const see = [];
+  const t = inFrench();
+  await payBack(someone({
+    tap: async () => {}, see: async (words) => { see.push(words); }, fill: async (label, value) => { typed.push([label, value]); },
+  }), t, { number: 'INV-2027-0012', cents: 4000, owed: 8440, day: '2027-02-22' });
+  assert.deepEqual(typed, [[t('payBackAmount'), '40,00'], [t('payBackDay'), '22/02/2027']]);
+  assert.ok(see.includes(t('payBackIntro', { amount: money(8440, 'fr') })));
+});
+
+await test('the French month is refused once its first day is over', () => {
+  refuseOnceBegun('2026-12-31');
+  refuseOnceBegun('2027-02-01');
+  assert.throws(() => refuseOnceBegun('2027-02-02'), /can be walked until 2027-02-01/);
+});
+
+await test('the VAT return and the books of the French month follow from its papers', () => {
+  assert.deepEqual(outputOf(), { net: 105916, vat: { 20: 17984, 5.5: 880 } });
+  assert.equal(outputOf().vat[20] + outputOf().vat[5.5] - RESULTS.vat.deducted, RESULTS.vat.toPay);
+  // the statement, less the own money and the unknown 45.00, with the fees of payout 2 that no movement carries; the 5.00
+  // given up are 4.17 and 0.83 of VAT that was never due
+  assert.deepEqual(BOOKS, { sales: 113000, vatOnSales: 20197, purchases: 86000, vatDeducted: 12850, givenUp: 417, fees: 1459, bank: 525671 });
+});
+
+await test('an accounting file is added up by account, and an entry that does not balance is named', () => {
+  const row = (entry, account, debit, credit) => FEC_COLUMNS.map((name) => ({
+    JournalCode: 'VE', EcritureNum: entry, EcritureDate: '20270201', CompteNum: account, Debit: debit, Credit: credit,
+  }[name] ?? '')).join('\t');
+  const fileOf = (...rows) => String.fromCharCode(0xFEFF) + [FEC_COLUMNS.join('\t'), ...rows].join('\r\n');
+  const good = readFec(fileOf(row('1', '411000', '288,00', '0,00'), row('1', '706000', '0,00', '240,00'), row('1', '445740', '0,00', '48,00')));
+  assert.deepEqual([good.length, good[0].debit, good[2].account], [3, 28800, '445740']);
+  const { unbalanced, sums } = checkFec(good);
+  assert.deepEqual([unbalanced, sums.sales, sums.vatOnSales, sums.bank], [[], 24000, 4800, 0]);
+  assert.deepEqual(checkFec(readFec(fileOf(row('7', '512000', '1,00', '0,00')))).unbalanced, ['VE 7']);
+  assert.throws(() => readFec('JournalCode\tJournalLib\n'), /columns/);
+});
+
+await test('a file the app makes is read under the name it is saved with', async () => {
+  const at = path.join(fs.mkdtempSync(path.join(path.dirname(run), '.kept-')), 'x');
+  fs.writeFileSync(at, 'a\tb');
+  try {
+    const app = appDriver(() => ({
+      waitForEvent: async (event) => { assert.equal(event, 'download'); return { suggestedFilename: () => '999999915FEC20271231.txt', path: async () => at }; },
+      evaluate: async () => [{ text: 'Export', role: 'button', taps: true, wide: false, shown: true, x: 20, y: 300, width: 200, height: 48 }], waitForTimeout: async () => {}, mouse: { click: async () => {} },
+    }));
+    assert.deepEqual(await app.download('Export'), { name: '999999915FEC20271231.txt', text: 'a\tb', bytes: Buffer.from('a\tb') });
+  } finally { fs.rmSync(path.dirname(at), { recursive: true }); }
+});
+
+await test('French month: the row of a movement is in no other row, not even in that of the same amount that left', () => {
+  // F1 and F2 have the same amount and are confirmed together, never opened
+  const rows = [...new Set(BANK.map(({ amount }) => movementRow(amount, 'fr')))];
+  for (const row of rows) assert.equal(rows.filter((other) => other.includes(row)).length, 1, row);
 });
 
 console.log('browser walk: ' + passed + ' cases passed');

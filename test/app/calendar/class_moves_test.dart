@@ -119,6 +119,7 @@ ClassGround _ground({
     from: DateTime(2026, 5, 18),
     last: DateTime(2026, 5, 24),
     today: DateTime(2026, 5, 13),
+    now: DateTime.utc(2026, 5, 13),
     calendar: _calendar,
   ),
   zone: _zone,

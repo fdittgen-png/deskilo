@@ -457,6 +457,7 @@ void main() {
       // Folding it into the invoice row would put a cancellation on the
       // issue date and lose the gap between them — the interesting part.
       final events = buildAuditEvents(
+        timezone: 'Europe/Paris',
         invoices: [
           inv(voidedAt: DateTime(2026, 3, 20), voidedByName: 'Owner'),
         ],
@@ -472,6 +473,7 @@ void main() {
 
     test('events come out chronological', () {
       final events = buildAuditEvents(
+        timezone: 'Europe/Paris',
         invoices: [
           inv(issuedAt: DateTime(2026, 3, 14)),
           inv(id: 'i2', number: 'INV-2', issuedAt: DateTime(2026, 1, 9)),
@@ -485,6 +487,7 @@ void main() {
 
     test('a settlement never precedes the invoice it settles', () {
       final events = buildAuditEvents(
+        timezone: 'Europe/Paris',
         invoices: [inv()],
         matches: {'i1': match(at: DateTime(2026, 4, 2))},
       );
@@ -496,6 +499,7 @@ void main() {
     test('a name with a comma cannot shift the columns', () {
       final csv = buildAuditTrailCsv(
         events: buildAuditEvents(
+          timezone: 'Europe/Paris',
           invoices: [inv(memberName: 'Sample, Alex')],
           matches: const {},
         ),

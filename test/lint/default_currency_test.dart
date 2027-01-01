@@ -22,7 +22,7 @@ const _allowed = <String, String>{
 void main() {
   test('the platform\'s default currency is used only where it is stated', () {
     final found = <String>[];
-    for (final f in handWrittenDartFiles('lib')) {
+    for (final f in appAndPackageFiles()) {
       final path = f.path.replaceAll(r'\', '/');
       if (_allowed.containsKey(path)) continue;
       final lines = File(f.path).readAsLinesSync();

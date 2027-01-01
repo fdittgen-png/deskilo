@@ -189,7 +189,8 @@ Deno.test("a message nobody here verifies stays ok; while PayPal cannot verify i
   const f = books(early);
   const event = refundEvent("PAYMENT.CAPTURE.REFUNDED", refund("REF-1", "20.00"));
   assertEquals((await call(f, event, {}, "wh-nobody")).status, 200);
-  assertEquals((await call(f, event, { "/v1/oauth2/token": 401 })).status, 200);
+  // an account whose access PayPal refuses may be the one it is for
+  assertEquals((await call(f, event, { "/v1/oauth2/token": 401 })).status, 503);
   assertEquals((await call(f, event, { "/v1/oauth2/token": 503 })).status, 500);
   assertEquals(f.rpcCalls, []);
 });

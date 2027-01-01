@@ -16,6 +16,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
+import 'bank_recorded_payments.dart' show DemoBankFeeBills;
 import 'bank_supplier_refunds.dart' show DemoBankSupplierMoney;
 import 'bank_unmatch_in.dart';
 import 'demo_bank_domain.dart';
@@ -56,7 +57,8 @@ abstract interface class DemoBankBillSources {
 }
 
 /// [DemoBankBills] over a Demo space's own purchases.
-class DemoPurchaseBankBills implements DemoBankBills, DemoBankBillSources, DemoBankSupplierMoney {
+class DemoPurchaseBankBills
+    implements DemoBankBills, DemoBankBillSources, DemoBankSupplierMoney, DemoBankFeeBills {
   const DemoPurchaseBankBills(this._purchases, this._workspaceId);
 
   final FakePurchaseRepository _purchases;
@@ -78,6 +80,31 @@ class DemoPurchaseBankBills implements DemoBankBills, DemoBankBillSources, DemoB
           dueOn: o.dueOn,
           amountCents: o.amountCents,
           remainingCents: o.remainingCents,
+        ),
+  ];
+
+  @override
+  List<({FeeBill bill, Set<String> allocations})> feeBills(String currency) => [
+    for (final row in _purchases.payables)
+      if ((row.obligation, _purchases.documents.where((d) => d.summary.id == row.obligation.purchaseId).firstOrNull)
+          case (final o, final doc?)
+          when o.creditorKind == CreditorKind.supplier &&
+              o.currency == currency &&
+              o.remainingCents <= 0 &&
+              doc.summary.kind == PurchaseKind.bill &&
+              doc.summary.state == PurchaseState.approved &&
+              (doc.summary.categoryId ?? doc.summary.category).endsWith(BuiltInExpenseCategory.bankCharges) &&
+              doc.summary.originalDate != null &&
+              sourceLineOf(o.purchaseId) == null)
+        (
+          bill: FeeBill(
+            purchaseId: o.purchaseId,
+            leftCents: o.amountCents,
+            day: doc.summary.originalDate!,
+            supplier: o.creditorName ?? '',
+            reference: doc.summary.reference,
+          ),
+          allocations: {for (final a in o.allocations) a.id},
         ),
   ];
 

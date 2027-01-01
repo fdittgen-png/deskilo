@@ -75,7 +75,7 @@ final _openClassPlacesAttention = AttentionSource(
       for (final places in open)
         if (places.places > 0)
           Attention(
-            kind: AttentionKind.money,
+            kind: AttentionKind.moneyIn,
             subject: 'openClassPlaces',
             // the currency tells two lines of one source apart
             record: places.currency,

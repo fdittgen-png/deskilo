@@ -7,6 +7,7 @@
 // the result is said per item with a Retry for what did not answer.
 import 'dart:async';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,6 +17,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/kit/record_card_parts.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/purchase_batch_approval.dart';
@@ -67,6 +69,8 @@ class PurchaseApprovalsTable extends ConsumerWidget {
         RecordColumn(
           id: 'date',
           label: l.numberSequenceDatePart,
+          kind: RecordColumnKind.date,
+          rank: 1,
           flex: 2,
           sortKey: (p) => p.dated ?? DateTime(0),
           cell: (_, p) => Text(p.dated == null ? '' : dates.format(p.dated!)),
@@ -74,10 +78,10 @@ class PurchaseApprovalsTable extends ConsumerWidget {
         RecordColumn(
           id: 'document',
           label: l.invoiceRegisterNumber,
+          kind: RecordColumnKind.documentNumber,
           flex: 3,
           hideable: false,
-          sortKey: (p) => p.reference,
-          sortsAsWritten: true,
+          sortKey: (p) => DocumentNumber(p.reference),
           cell: (_, p) => Text(
             p.reference.isEmpty ? purchaseKindLabel(l, p.kind) : p.reference,
             overflow: TextOverflow.ellipsis,
@@ -86,6 +90,7 @@ class PurchaseApprovalsTable extends ConsumerWidget {
         RecordColumn(
           id: 'category',
           label: l.servicesCategory,
+          rank: 2,
           flex: 3,
           sortKey: (p) => p.category,
           cell: (_, p) => Text(p.category, overflow: TextOverflow.ellipsis),
@@ -93,7 +98,8 @@ class PurchaseApprovalsTable extends ConsumerWidget {
         RecordColumn(
           id: 'gross',
           label: l.purchasesTotal,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 2,
           sortKey: (p) => p.grossCents,
           cell: (_, p) =>
@@ -110,11 +116,12 @@ class PurchaseApprovalsTable extends ConsumerWidget {
       ],
       cardBuilder: (context, p) => ListTile(
         key: ValueKey('approval-${p.id}'),
-        title: Text(
-          p.reference.isEmpty ? purchaseKindLabel(l, p.kind) : '${purchaseKindLabel(l, p.kind)} · ${p.reference}',
-        ),
+        title: RecordCardLine([
+          CardPart.words(purchaseKindLabel(l, p.kind)),
+          if (p.reference.isNotEmpty) CardPart.figure(p.reference),
+        ]),
         subtitle: p.category.isEmpty ? null : Text(p.category),
-        trailing: Text(format.moneyIn(p.currency).formatMinor(p.grossCents)),
+        trailing: RecordCardEnd(children: [Text(format.moneyIn(p.currency).formatMinor(p.grossCents))]),
       ),
     );
   }

@@ -14,6 +14,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/business_calendar.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_providers.dart';
@@ -83,9 +84,16 @@ class PurchaseDecisionSection extends ConsumerWidget {
         onRetry: () => ref.invalidate(purchaseDecisionProvider(key)),
       );
     }
-    // an answer being read again may no longer hold: nothing is offered on it
-    if (read.isLoading) return const LoadingView();
-    final state = read.requireValue;
+    final state = read.value;
+    if (state == null) return const LoadingView();
+    if (read.isLoading) {
+      // an answer being read again may no longer hold: nothing is offered on it. The bar keeps its place in the tree,
+      // because the reason for a rejection is asked from it (#5851)
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [if (!over) _bar(null), const LoadingView()],
+      );
+    }
     final l10n = context.l10n;
     final waits = _open && !state.canApprove;
     final live = liveDecisionText(l10n, state.rule, state.live, filming: ref.watch(recordingPrivacyProvider));
@@ -152,7 +160,7 @@ class PurchaseSoleHistory extends ConsumerWidget {
             dense: true,
             title: Text(
               l10n.decideHistoryLine(
-                l10n.soleDecisionWhat(SoleDecisionKind.nameOf(h.what)),
+                l10n.soleDecisionLabel(SoleDecisionKind.nameOf(h.what)),
                 format.moneyIn(h.currency).formatMinor(h.amountCents),
               ),
             ),

@@ -189,7 +189,7 @@
   "@goodsDeliverScanField": {
     "description": "Field of the delivery sheet for the code of a lot or a piece, typed or scanned"
   },
-  "goodsDeliverPieces": "{named} von {needed} Stück gescannt",
+  "goodsDeliverPieces": "{named} von {needed, plural, one{{needed} Stück} other{{needed} Stück}} gescannt",
   "@goodsDeliverPieces": {
     "description": "Under a line kept piece by piece: how many of its pieces were scanned",
     "placeholders": {
@@ -197,7 +197,7 @@
         "type": "String"
       },
       "needed": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -416,5 +416,6 @@
   "goodsBackAction": "Ware zurücknehmen",
   "goodsBackWhich": "Welche Ware kommt zurück?",
   "goodsBackNothing": "Von dieser Lieferung ist schon alles zurück.",
+  "goodsLineCredited": "{quantity} vor der Lieferung gutgeschrieben",
   "goodsLineAgain": "{quantity} kamen zurück und werden noch einmal geliefert"
 }

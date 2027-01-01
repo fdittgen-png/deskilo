@@ -29,7 +29,7 @@
 import { chosenDateStop } from "../_shared/chosen_date.ts";
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { configOf } from "../_shared/webhook_guard.ts";
-import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { mollieApi } from "../_shared/providers.ts";
 import { type Intent, mismatch, reversalsOf } from "../_shared/mollie_payment_rules.ts";
 import { readMollieAdjustments } from "../_shared/mollie_adjustments.ts";
@@ -38,6 +38,7 @@ import { allowsTestPayments } from "../_shared/test_payments.ts";
 import { attachOrder, INTENT_KEY, intentIdOf, provisionalIntent } from "../_shared/provisional_intent.ts";
 import { type LateKind, tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
+import { markMessages } from "../_shared/unread_messages.ts";
 import { guard } from "../_shared/serve.ts";
 
 const FN = "mollie-webhook";
@@ -163,8 +164,10 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
     return respond("config_unavailable", 500);
   }
   if (!key) {
+    // Nothing was read: Mollie sends it again, and once the key is back it is booked.
     logLine("info", FN, "not_configured_for_workspace", { workspace_id: intent.workspace_id });
-    return respond("not_configured", 200);
+    await markMessages(FN, admin, intent.workspace_id, settleProvider, true);
+    return respond("not_configured", 503);
   }
   // With a chosen date a live key asks nobody; the provider sends its message again, and in real time it is taken.
   if (await chosenDateStop(FN, admin, intent.workspace_id, settleProvider)) return respond("chosen_date", 503);

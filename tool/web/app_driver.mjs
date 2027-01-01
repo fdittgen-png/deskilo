@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 
-const MIME = {
+export const MIME = {
   '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm',
   '.png': 'image/png', '.css': 'text/css',
 };
@@ -45,8 +45,18 @@ export async function serve(root) {
 // not a rate (20.00%).
 const AMOUNT = /(?<![\d.,])([-−]\s?)?(?:[€$£]\s?)?([-−]\s?)?(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+)\.(\d{2})(?!\d|[.,]\d|\s?%)/;
 
-/** The first amount in [text] as cents, or null. */
-export function centsIn(text) {
+// The same as the French app writes it: 3 736,80 €, with a narrow or a fixed space between the thousands. An ordinary
+// space is none of them, or the number of a paper in front of its amount would become part of it.
+const AMOUNT_FR = /(?<![\d.,])([-−]\s?)?(?<![\d.,])(\d{1,3}(?:[\u{202f}\xa0]\d{3})+|\d+),(\d{2})(?!\d|[.,]\d|\s?%)/u;
+
+/** The first amount in [text] as cents, or null. [lang] says how it is written: as in English, or as in French ("fr"). */
+export function centsIn(text, lang = 'en') {
+  if (lang === 'fr') {
+    const f = AMOUNT_FR.exec(text);
+    if (!f) return null;
+    const cents = Number(f[2].replace(/\D/g, '')) * 100 + Number(f[3]);
+    return f[1] ? -cents : cents;
+  }
   const m = AMOUNT.exec(text);
   if (!m) return null;
   const cents = Number(m[3].replaceAll(',', '')) * 100 + Number(m[4]);
@@ -54,16 +64,16 @@ export function centsIn(text) {
 }
 
 /** The first amount that follows [label] in [text] as cents, or null. */
-export function centsAfter(text, label) {
+export function centsAfter(text, label, lang = 'en') {
   const at = text.toLowerCase().indexOf(label.toLowerCase());
-  return at < 0 ? null : centsIn(text.slice(at + label.length));
+  return at < 0 ? null : centsIn(text.slice(at + label.length), lang);
 }
 
 /** The last amount in [text] before [label] as cents, or null. */
-export function centsBefore(text, label) {
+export function centsBefore(text, label, lang = 'en') {
   const at = text.toLowerCase().indexOf(label.toLowerCase());
-  const amounts = at < 0 ? null : text.slice(0, at).match(new RegExp(AMOUNT.source, 'g'));
-  return amounts ? centsIn(amounts.at(-1)) : null;
+  const amounts = at < 0 ? null : text.slice(0, at).match(new RegExp((lang === 'fr' ? AMOUNT_FR : AMOUNT).source, 'gu'));
+  return amounts ? centsIn(amounts.at(-1), lang) : null;
 }
 
 /** Cents as the app writes them: 373680 is 3,736.80. */
@@ -120,6 +130,16 @@ export function controlOf(all, words, { beside, below, under, nth, exact, opens,
     if (there.length) return there;
   }
   return [];
+}
+
+/**
+ * The words of every row among [all] that can be opened and begins with [words], from the top down. Two rows may say the
+ * same, so each is in the answer, which wordsOf says once.
+ */
+export function rowsOf(all, words) {
+  const lc = words.toLowerCase();
+  return all.filter((n) => n.whole && !n.typed && CONTROLS.has(n.role) && n.text.trim().toLowerCase().startsWith(lc))
+    .sort((a, b) => a.y - b.y).map((n) => n.text.trim());
 }
 
 /** The one of [nodes] at place [nth] from the top, or from the end when [nth] is negative; none when there is none. */
@@ -520,6 +540,16 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
     return controlOf(await nodes(), words, { below, opens }).some((n) => name.test(n.text));
   }
 
+  /** Taps [words], which saves a file, and answers its [name] and the [text] in it; [which] of them: controlOf. */
+  async function download(words, which = {}) {
+    const saved = current().waitForEvent('download', { timeout: 60000 });
+    saved.catch(() => {}); // when the tap fails its own error is the one to report
+    await tap(words, which);
+    const file = await saved;
+    const bytes = fs.readFileSync(await file.path());
+    return { name: file.suggestedFilename(), text: bytes.toString('utf8'), bytes };
+  }
+
   /** Taps [words], which asks for a file, and hands over one named [name] that holds [text]; [which] of them: controlOf. */
   async function upload(words, name, text, which = {}) {
     const asked = current().waitForEvent('filechooser', { timeout: 30000 });
@@ -531,6 +561,9 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
   /** What the page says now, line by line and without what stands in its fields; for the report of a failed step. */
   const words = async () => wordsOf(await nodes());
 
+  /** The words of every row that begins with [words]: rowsOf. */
+  const rows = async (words) => rowsOf(await nodes(), words);
+
   /**
    * The amount that belongs to [label], as cents: after it in the same words, else the nearest one to its right. With
    * [before] the one that stands before it in the same words ("177.60 already settled"). With [after] only what is said
@@ -540,22 +573,22 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
     return until(async () => {
       const all = await nodes();
       const named = saying(all, label);
-      if (before) return named.map((n) => centsBefore(n.text, label)).find((cents) => cents != null) ?? null;
+      if (before) return named.map((n) => centsBefore(n.text, label, lang)).find((cents) => cents != null) ?? null;
       if (after) {
         const rest = (n) => n.text.slice(n.text.toLowerCase().indexOf(after.toLowerCase()) + after.length);
         return named.filter((n) => n.text.toLowerCase().includes(after.toLowerCase()))
-          .map((n) => centsAfter(rest(n), label)).find((cents) => cents != null) ?? null;
+          .map((n) => centsAfter(rest(n), label, lang)).find((cents) => cents != null) ?? null;
       }
       for (const n of named) {
-        const cents = centsAfter(n.text, label);
+        const cents = centsAfter(n.text, label, lang);
         if (cents != null) return cents;
       }
       for (const n of named) {
         const middle = n.y + n.height / 2;
         const right = all
-          .filter((o) => o.x >= n.x + n.width - 1 && o.y <= middle && o.y + o.height >= middle && centsIn(o.text) != null)
+          .filter((o) => o.x >= n.x + n.width - 1 && o.y <= middle && o.y + o.height >= middle && centsIn(o.text, lang) != null)
           .sort((a, b) => a.x - b.x || a.text.length - b.text.length)[0];
-        if (right) return centsIn(right.text);
+        if (right) return centsIn(right.text, lang);
       }
       return null;
     }, 'no amount beside "' + label + '"', timeout);
@@ -636,6 +669,6 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
     await idle();
   }
 
-  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, idle, words, unseen, held, press, reload,
+  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, download, amount, rows, idle, words, unseen, held, press, reload,
     busy, typedIn, reaches, layout, scroll, resize, view };
 }

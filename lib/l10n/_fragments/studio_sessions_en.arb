@@ -354,6 +354,14 @@
   "@refusalSessionNotARecurrence": {
     "description": "#3631 a refusal of the timetable: refusalSessionNotARecurrence"
   },
+  "refusalSessionClassBegun": "This class has begun. It stays as it is.",
+  "@refusalSessionClassBegun": {
+    "description": "A refusal of the timetable: one date of a class cannot change any more, the class having begun"
+  },
+  "refusalSessionHourOver": "That hour is over. Choose one still to come.",
+  "@refusalSessionHourOver": {
+    "description": "A refusal of the timetable: one date of a class cannot be moved, or given back to its weekly hour, when that hour is over"
+  },
   "refusalSessionClosedDay": "The business is closed on that day.",
   "@refusalSessionClosedDay": {
     "description": "#3631 a refusal of the timetable: refusalSessionClosedDay"
@@ -528,7 +536,7 @@
   },
   "sessionTimetableWeeksRange": "From {min} to {max} weeks.",
   "@sessionTimetableWeeksRange": {
-    "description": "#3631 the timetable: sessionTimetableWeeksRange",
+    "description": "#3631 the timetable: sessionTimetableWeeksRange; a limit above one [not a count: max]",
     "placeholders": {
       "min": {
         "type": "String"
@@ -565,7 +573,7 @@
   },
   "sessionTimetableDurationRange": "From {min} to {max} minutes.",
   "@sessionTimetableDurationRange": {
-    "description": "#3631 the timetable: sessionTimetableDurationRange",
+    "description": "#3631 the timetable: sessionTimetableDurationRange; a limit above one [not a count: max]",
     "placeholders": {
       "min": {
         "type": "String"
@@ -823,10 +831,6 @@
     "description": "#4690: in the class planner, a span in which the room's place is booked on the floor plan (coworking, rental); who booked is not shown"
   },
   "@sessionPlannerOnline": {
-    "description": "#3636 the week planner at the desk"
-  },
-  "sessionPlannerCancelled": "Cancelled",
-  "@sessionPlannerCancelled": {
     "description": "#3636 the week planner at the desk"
   },
   "calendarBoardPlaces": "Places",

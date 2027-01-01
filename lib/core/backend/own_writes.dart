@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
 import 'business_date_gate.dart';
+import 'server_reach.dart';
 
 /// The writes of this process, for every client it has.
 final ownWrites = OwnWrites();
@@ -27,7 +28,12 @@ class OwnWrites {
   /// although its answer did not come.
   Future<T> tell<T>(String method, Uri url, Future<T> answer) async {
     try {
-      return await answer;
+      final got = await answer;
+      serverReach.answered();
+      return got;
+    } on Object {
+      serverReach.unsure();
+      rethrow;
     } finally {
       if (method != 'GET' && method != 'HEAD' && url.pathSegments.isNotEmpty) _answered.add(url.pathSegments.last);
     }

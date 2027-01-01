@@ -19,6 +19,7 @@ import '../../widgets/onboarding_creation.dart';
 import '../../widgets/template_region_notice.dart';
 import 'onboarding_function_lists.dart';
 import 'onboarding_screens.dart';
+import 'onboarding_unread_start.dart';
 import 'onboarding_work_step.dart' show usualRateText;
 
 /// The last screen of the creation.
@@ -108,6 +109,8 @@ class OnboardingConfirmStep extends StatelessWidget {
           ].join(' · ')),
           trailing: _change(context, OnboardingScreenId.plan, l10n.onboardingStepStart),
         ),
+        if (template == null && intent.templateId != null)
+          OnboardingUnreadStart(change: _change(context, OnboardingScreenId.plan, l10n.onboardingStepStart)),
         // Directly beneath the configuration: "a template never carries them" speaks of the row above.
         if (template != null) TemplateLocalNeedsView(templateId: template.id),
         if (template != null)

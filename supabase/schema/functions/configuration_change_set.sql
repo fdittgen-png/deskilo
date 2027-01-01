@@ -21,11 +21,21 @@ declare
   v_key text;
   v_r record;
   v_has_default boolean;
+  v_fence jsonb;
+  v_plan jsonb;
 begin
   if p_mode not in ('mirror', 'merge') then
-    raise exception 'unknown change-set mode %', p_mode;
+    raise exception 'unknown change-set mode %', p_mode using errcode = 'DKN02';
   end if;
-  v_dst := public.export_entities(p_to, p_entities);
+  -- a rate of a part that is not taken does not come along
+  v_fence := public.configuration_source_fence(p_to, case when 'vat' = any (p_entities) then p_snapshot else p_snapshot #- '{tables,vat_rates}' end);
+  v_src_ws := coalesce(v_fence->'configuration'->'workspace', '{}'::jsonb);
+  v_src_t := coalesce(v_fence->'configuration'->'tables', '{}'::jsonb);
+  if p_mode = 'merge' and v_src_t ? 'floor_plan' then
+    v_plan := public.configuration_plan_here(p_to, v_src_t->'floor_plan', v_src_t);
+    v_src_t := v_src_t || jsonb_build_object('floor_plan', v_plan->'plan');
+  end if;
+  v_dst := public.configuration_state_of(p_to, p_entities);
   v_has_default := exists (select 1 from jsonb_array_elements(coalesce(v_dst->'tables'->'vat_rates', '[]'::jsonb)) d
                             where coalesce((d.value->>'is_default')::boolean, false));
 
@@ -35,15 +45,23 @@ begin
 
     for v_k in select jsonb_array_elements_text(v_e->'workspace_keys') loop
       -- A merge writes only the keys the snapshot carries.
-      if p_mode = 'merge' and not v_src_ws ? v_k then continue; end if;
+      if not v_src_ws ? v_k and (p_mode = 'merge' or p_snapshot->'workspace' ? v_k) then continue; end if;
       v_after := v_src_ws->v_k;
       if p_mode = 'merge' and v_k = 'feature_flags' then
-        v_after := public.imported_feature_flags(v_after);
+        v_after := public.configuration_features_here(p_to, v_after, p_mode);
       end if;
       -- what the business said it is stays: the import keeps it, so the preview says so
       if v_k like 'business\_%' and (coalesce(v_src_ws->>'business_kind', '') = ''
            or p_mode = 'merge' and coalesce(public.setup_main_kind(p_to), '') <> '') then
         if v_k = 'business_kind' and coalesce(v_after #>> '{}', '') not in ('', v_dst->'workspace'->>'business_kind') then
+          v_items := v_items || jsonb_build_object('scope', 'workspace', 'op', 'change', 'key', v_k,
+            'before', v_dst->'workspace'->v_k, 'after', v_dst->'workspace'->v_k, 'attention', true, 'reason', 'kept_here');
+        end if;
+        continue;
+      end if;
+      -- and so do its place in VAT and its language
+      if p_mode = 'merge' and public.configuration_identity_kept(p_to, v_src_ws, v_k) then
+        if v_k <> 'tax_exemption_reason' and coalesce(v_after #>> '{}', '') <> '' then
           v_items := v_items || jsonb_build_object('scope', 'workspace', 'op', 'change', 'key', v_k,
             'before', v_dst->'workspace'->v_k, 'after', v_dst->'workspace'->v_k, 'attention', true, 'reason', 'kept_here');
         end if;
@@ -132,7 +150,8 @@ begin
             v_items := v_items || jsonb_build_object('scope', 'row', 'op', 'add', 'key', v_key,
               'before', null, 'after', v_row, 'attention', false);
           elsif p_mode = 'mirror' then
-            if v_other <> v_row then
+            -- a row that does not speak of its tax rate leaves the one that stands here
+            if (v_other - case when v_row ? 'vat_rate' then '' else 'vat_rate' end) <> v_row then
               v_items := v_items || jsonb_build_object('scope', 'row', 'op', 'change', 'key', v_key,
                 'before', v_other, 'after', v_row, 'attention', false);
             end if;
@@ -159,9 +178,32 @@ begin
       end loop;
     end if;
 
+    -- a number series that could issue a number twice is refused by the import: said here, before anybody applies it
+    if (v_e->'tables') ? 'number_sequences' then
+      select coalesce(jsonb_agg(i.value || case
+               when i.value->>'op' = 'remove' then '{}'::jsonb
+               when not public.number_sequence_pair_valid(i.value#>>'{after,date_part}', i.value#>>'{after,reset}')
+                 then '{"attention": true, "reason": "number_pair"}'::jsonb
+               when q.next_value > 1
+                    and public.number_sequence_date_rank(coalesce(i.value#>>'{after,date_part}', q.date_part)) < public.number_sequence_date_rank(q.date_part)
+                    and coalesce(i.value#>>'{after,prefix}', q.prefix) = q.prefix
+                    and coalesce(i.value#>>'{after,suffix}', q.suffix) = q.suffix
+                 then '{"attention": true, "reason": "number_date"}'::jsonb
+               else '{}'::jsonb end order by i.ord), '[]'::jsonb)
+        into v_items
+        from jsonb_array_elements(v_items) with ordinality i(value, ord)
+        left join public.number_sequences q on q.workspace_id = p_to and q.journal = i.value#>>'{after,journal}';
+    end if;
+
     v_out := v_out || jsonb_build_object('key', v_e->>'key', 'kind', v_e->>'kind',
       'group', v_e->>'group', 'merge_policy', v_e->>'merge_policy', 'items', v_items);
   end loop;
-  return jsonb_build_object('mode', p_mode, 'entities', v_out);
+  return jsonb_build_object('mode', p_mode, 'entities', v_out, 'refused', (
+    select coalesce(jsonb_agg(r.value order by r.ordinality), '[]'::jsonb) from jsonb_array_elements(v_fence->'refused') with ordinality r
+     where r.value->>'entity' = any (p_entities)),
+    'lost', public.configuration_rows_lost(p_to, (select coalesce(jsonb_object_agg(t.key, t.value), '{}'::jsonb) from jsonb_each(v_src_t) t
+      where t.key = 'vat_rates' or exists (select 1 from jsonb_array_elements(public.deployable_entities()) e
+        where e.value->>'key' = any (p_entities) and e.value->'tables' ? t.key)), p_mode)
+      || case when 'floor_plan' = any (p_entities) then coalesce(v_plan->'lost', '[]'::jsonb) else '[]'::jsonb end);
 end;
 $function$

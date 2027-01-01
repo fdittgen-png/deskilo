@@ -34,8 +34,8 @@ bool _onPlaces(
     perms.contains(perm) &&
     (also == null || features.contains(also));
 
-/// What the business is and the person may do in it: administer, own, a twin space, master data that opens (#4737).
-typedef SettingsWorkspaceFacts = ({bool canAdminister, bool isOwner, bool hasTwin, bool masterData, ({String route, String title})? members});
+/// What the business is and the person may do in it: administer, say whether it is real, a twin space, master data that opens (#4737).
+typedef SettingsWorkspaceFacts = ({bool canAdminister, bool declaresKind, bool hasTwin, bool masterData, ({String route, String title})? members});
 
 List<Widget> workspaceSettingsTiles(
   BuildContext context,
@@ -45,7 +45,7 @@ List<Widget> workspaceSettingsTiles(
   required Set<WorkspaceFeature> features,
   required SettingsWorkspaceFacts facts,
 }) {
-  final (:canAdminister, :isOwner, :hasTwin, :masterData, :members) = facts;
+  final (:canAdminister, :declaresKind, :hasTwin, :masterData, :members) = facts;
   final workspace = _workspaceSectionTiles(context, l10n, perms, features, canAdminister: canAdminister, masterData: masterData);
 
   final administration = <Widget>[
@@ -116,9 +116,8 @@ List<Widget> workspaceSettingsTiles(
         title: Text(l10n.deploymentTitle),
         onTap: () => context.push(Routes.deployment),
       ),
-    // #917 — is this space real? Owner-only, as
-    // `set_workspace_environment` is.
-    if (isOwner) const WorkspaceEnvironmentTile(),
+    // #917 — is this space real? For its owner or co-owner, who configures it.
+    if (declaresKind) const WorkspaceEnvironmentTile(),
   ];
 
   List<Widget> section(String id, String title, List<Widget> tiles) => tiles.isEmpty

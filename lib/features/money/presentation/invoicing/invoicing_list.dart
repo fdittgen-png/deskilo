@@ -18,6 +18,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/customer_row.dart';
 import '../../../../core/ui/kit/filter_chips.dart';
 import '../../../../core/ui/kit/kit_card.dart';
+import '../../../../core/ui/kit/record_card_parts.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/kit/two_line_row.dart';
 import '../../../../core/ui/view_toggle.dart';
@@ -423,13 +424,12 @@ class InvoicingList extends StatelessWidget {
         TwoLineRow(
           key: ValueKey('invoicing-row-${r.invoiceId}'),
           title: r.customerName,
-          caption: Text(
-            r.isCreditNote
-                ? '${l.acctKindCreditNote} · ${r.number}'
-                : r.dueOn == null
-                ? r.number
-                : '${r.number} · ${l.invoicingDueOn(format.dates(DateShape.monthDay).format(r.dueOn!))}',
-          ),
+          caption: RecordCardLine([
+            if (r.isCreditNote) CardPart.words(l.acctKindCreditNote),
+            CardPart.figure(r.number),
+            if (r.dueOn case final due? when !r.isCreditNote)
+              CardPart.figure(l.invoicingDueOn(format.dates(DateShape.monthDay).format(due))),
+          ]),
           amount: r.amountUnknown // #4959 -- said, never 0
               ? l.invoiceStatusUnverified
               : format
@@ -439,7 +439,7 @@ class InvoicingList extends StatelessWidget {
                         ? r.totalMinor
                         : r.openMinor,
                   ),
-          trailing: _chipOf(l, format, r),
+          trailing: WholeOnCard(child: _chipOf(l, format, r)),
           onTap: () => onOpenInvoice(r.invoiceId),
         ),
     ];

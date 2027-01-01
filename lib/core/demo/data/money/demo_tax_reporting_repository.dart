@@ -2,7 +2,7 @@
 import 'package:deskilo/features/money/domain/tax_reporting_repository.dart';
 import 'package:deskilo/features/money/domain/vat_period_lock.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show bookPeriodIsOver;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show bookPeriodIsOver, isoDay;
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
 import '../book_period_repository.dart' show demoPeriodNotOver;
@@ -198,25 +198,12 @@ class DemoTaxReporting implements TaxReportingRepository {
         rates.where((r) => r.active && r.isDefault).length != 1) {
       throw StateError('exactly one default rate is required');
     }
-    final stored = [
-      for (var i = 0; i < rates.length; i++)
-        if (rates[i].id.isEmpty)
-          VatRate(
-            id: 'vat-${i + 1}',
-            label: rates[i].label,
-            percent: rates[i].percent,
-            category: rates[i].category,
-            isDefault: rates[i].isDefault,
-            active: rates[i].active,
-            groupKey: rates[i].groupKey,
-            outsideBase: rates[i].outsideBase,
-            exemptionReason: rates[i].exemptionReason,
-            validFrom: rates[i].validFrom,
-            validTo: rates[i].validTo,
-            supersedesId: rates[i].supersedesId,
-          )
-        else
-          rates[i],
+    final there = [...(_m.vatRatesOfCreated[workspaceId] ?? _m.vatRates), ...?_m.vatRatesOff[workspaceId]];
+    final stored = _storedRates(rates, there);
+    final kept = {for (final r in stored) r.id};
+    _m.vatRatesOff[workspaceId] = [
+      for (final r in there)
+        if (!kept.contains(r.id)) r.copyWith(active: false, isDefault: false),
     ];
     if (_m.vatRatesOfCreated.containsKey(workspaceId)) {
       _m.vatRatesOfCreated[workspaceId] = stored;
@@ -231,5 +218,51 @@ class DemoTaxReporting implements TaxReportingRepository {
       _m.formerVatPercents.addAll(demoFormerPercents(_m.vatRates, stored, List.of(_m.formerVatPercents), paid));
       _m.vatRates = stored;
     }
+  }
+
+  /// The [rates] as they are kept, each with its id. One without an id that is [there] under the same name, percentage and
+  /// category is that row again, from the day it started. One that ended is history, one that starts later is a change to
+  /// come, and one the list names by its id is that line's.
+  List<VatRate> _storedRates(List<VatRate> rates, List<VatRate> there) {
+    final today = isoDay(_m.clock());
+    final taken = {for (final r in rates) if (r.id.isNotEmpty) r.id};
+    final known = {for (final r in there) r.id, ...taken};
+    bool standing(VatRate r) => r.validTo == null && r.validFrom.compareTo(today) <= 0;
+    final stored = <VatRate>[];
+    for (final rate in rates) {
+      if (rate.id.isNotEmpty) {
+        stored.add(rate);
+        continue;
+      }
+      final again = [
+        if (rate.supersedesId.isEmpty && standing(rate))
+          for (final r in there)
+            if (!taken.contains(r.id) && standing(r) &&
+                (r.label, r.percent, r.category) == (rate.label, rate.percent, rate.category)) r,
+      ]..sort((a, b) => a.active != b.active ? (a.active ? -1 : 1) : b.validFrom.compareTo(a.validFrom));
+      final row = again.firstOrNull;
+      var n = stored.length + 1;
+      while (known.contains('vat-$n')) {
+        n++;
+      }
+      final id = row?.id ?? 'vat-$n';
+      taken.add(id);
+      known.add(id);
+      stored.add(VatRate(
+        id: id,
+        label: rate.label,
+        percent: rate.percent,
+        category: rate.category,
+        isDefault: rate.isDefault,
+        active: rate.active,
+        groupKey: rate.groupKey,
+        outsideBase: rate.outsideBase,
+        exemptionReason: rate.exemptionReason,
+        validFrom: row?.validFrom ?? rate.validFrom,
+        validTo: rate.validTo,
+        supersedesId: row?.supersedesId ?? rate.supersedesId,
+      ));
+    }
+    return stored;
   }
 }

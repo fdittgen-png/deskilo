@@ -2,6 +2,7 @@
 //
 // #4795 -- a sectioned page: what this server holds of my account as a records table (a table at the desk, cards on
 // a phone), my preferred online payment beside the payments, and the history every connected server holds.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,7 +16,6 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/kit/records_in_section.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -143,73 +143,75 @@ class _ActivityState extends ConsumerState<AccountActivityScreen> {
         if (entries.isEmpty)
           Text(l10n.accountActivityEmpty)
         else
-          RecordsInSection(
-            rows: entries.length,
-            maxRows: 10,
-            table: RecordsTable<AccountActivity>(
-              tableId: 'account-activity',
-              rows: entries,
-              keyOf: (e) => '${e.workspaceId}-${e.id}',
-              searchText: (e) => '${e.workspaceName} ${e.reference} ${e.description}',
-              onOpen: (_) {},
-              empty: Center(child: Text(l10n.accountActivityEmpty)),
-              initialQuery: const RecordsQuery(sortColumn: 'date', ascending: false),
-              columns: [
-                RecordColumn(
-                  id: 'workspace',
-                  label: l10n.applicationsColumnWorkspace,
-                  flex: 3,
-                  hideable: false,
-                  sortKey: (e) => e.workspaceName,
-                  cell: (_, e) => Text(e.workspaceName, overflow: TextOverflow.ellipsis),
-                ),
-                RecordColumn(
-                  id: 'reference',
-                  label: l10n.dataReportColumnReference,
-                  flex: 2,
-                  shownFrom: WindowClass.medium,
-                  sortKey: (e) => e.reference,
-                  sortsAsWritten: true,
-                  cell: (_, e) => Text(e.reference),
-                ),
-                RecordColumn(
-                  id: 'description',
-                  label: l10n.moneyDescriptionLabel,
-                  flex: 3,
-                  staysBeside: false,
-                  shownFrom: WindowClass.expanded,
-                  cell: (_, e) => Text(e.description, overflow: TextOverflow.ellipsis),
-                ),
-                RecordColumn(
-                  id: 'state',
-                  label: l10n.masterListState,
-                  flex: 2,
-                  // a reversed payment or a voided invoice is not a paid one: the status stays at every width
-                  hideable: false,
-                  cell: (_, e) => Text(activityStateText(l10n, e)),
-                ),
-                RecordColumn(
-                  id: 'date',
-                  label: l10n.numberSequenceDatePart,
-                  flex: 2,
-                  sortKey: (e) => e.occurredAt,
-                  cell: (_, e) => Text(date.format(format.wall(e.occurredAt))),
-                ),
-                RecordColumn(
-                  id: 'amount',
-                  label: l10n.moneyAmountLabel,
-                  flex: 2,
-                  numeric: true,
-                  sortKey: (e) => e.amountCents ?? e.minutes ?? 0,
-                  cell: (_, e) => Text(amount(e)),
-                ),
-              ],
-              cardBuilder: (context, e) => RecordCard<AccountActivity>(
-                key: ValueKey('account-activity-${e.id}'),
-                row: e,
-                title: e.workspaceName,
-                subtitle: activityLine(context, l10n, e),
+          RecordsTable<AccountActivity>(
+            tableId: 'account-activity',
+            rows: entries,
+            keyOf: (e) => '${e.workspaceId}-${e.id}',
+            searchText: (e) => '${e.workspaceName} ${e.reference} ${e.description}',
+            onOpen: (_) {},
+            empty: Center(child: Text(l10n.accountActivityEmpty)),
+            initialQuery: const RecordsQuery(sortColumn: 'date', ascending: false),
+            columns: [
+              RecordColumn(
+                id: 'workspace',
+                label: l10n.applicationsColumnWorkspace,
+                flex: 3,
+                hideable: false,
+                sortKey: (e) => e.workspaceName,
+                cell: (_, e) => Text(e.workspaceName, overflow: TextOverflow.ellipsis),
               ),
+              RecordColumn(
+                id: 'reference',
+                label: l10n.dataReportColumnReference,
+                kind: RecordColumnKind.documentNumber,
+                rank: 2,
+                flex: 2,
+                shownFrom: WindowClass.medium,
+                sortKey: (e) => DocumentNumber(e.reference),
+                cell: (_, e) => Text(e.reference),
+              ),
+              RecordColumn(
+                id: 'description',
+                label: l10n.moneyDescriptionLabel,
+                rank: 3,
+                flex: 3,
+                staysBeside: false,
+                shownFrom: WindowClass.expanded,
+                cell: (_, e) => Text(e.description, overflow: TextOverflow.ellipsis),
+              ),
+              RecordColumn(
+                id: 'state',
+                label: l10n.masterListState,
+                kind: RecordColumnKind.state,
+                flex: 2,
+                // a reversed payment or a voided invoice is not a paid one: the status stays at every width
+                hideable: false,
+                cell: (_, e) => Text(activityStateText(l10n, e)),
+              ),
+              RecordColumn(
+                id: 'date',
+                label: l10n.numberSequenceDatePart,
+                kind: RecordColumnKind.date,
+                rank: 1,
+                flex: 2,
+                sortKey: (e) => e.occurredAt,
+                cell: (_, e) => Text(date.format(format.wall(e.occurredAt))),
+              ),
+              RecordColumn(
+                id: 'amount',
+                label: l10n.moneyAmountLabel,
+                kind: RecordColumnKind.number,
+                rank: 0,
+                flex: 2,
+                sortKey: (e) => e.amountCents ?? e.minutes ?? 0,
+                cell: (_, e) => Text(amount(e)),
+              ),
+            ],
+            cardBuilder: (context, e) => RecordCard<AccountActivity>(
+              key: ValueKey('account-activity-${e.id}'),
+              row: e,
+              title: e.workspaceName,
+              subtitle: activityLine(context, l10n, e),
             ),
           ),
         Row(

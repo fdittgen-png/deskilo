@@ -2,6 +2,11 @@
 
 **Status:** accepted · **Date:** 2026-07-07
 
+> **Note, 2026-12-31 (#5858):** two parts of the stack below were never used and are no longer installed. The offline
+> read cache is not Hive: it is one JSON file per read under the app's support directory, held back from another account or
+> workspace by its key (`lib/core/cache/`), and not encrypted by the app; secrets are in `flutter_secure_storage`. Models
+> are freezed and read their rows by hand, without json_serializable.
+
 ## Context
 
 DesKilo must ship on Android (Play + F-Droid) and iOS from one codebase, and the maintainer already runs the tankstellen/Sparkilo Flutter app with a proven toolchain, CI, and set of conventions.

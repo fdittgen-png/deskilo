@@ -6,6 +6,8 @@
   "configurationRowClash": "{part}: «{name}» queda como está. Este negocio tiene lo suyo con este nombre.",
   "configurationRowChangedHere": "{part}: «{name}» se cambió aquí. Esto queda como está: {fields}.",
   "configurationRowKeptHere": "{part}: lo que este negocio indicó queda como está.",
+  "configurationRowCurrency": "{part}: «{name}» no se incorpora. Su precio está en otra moneda.",
+  "configurationRowUnlinked": "{part}: «{name}» no se incorpora. Aquello a lo que se refiere no existe aquí.",
   "configurationRowOther": "{part}: «{name}» necesita una revisión.",
   "configurationPreviewStays": "Lo que este negocio tiene con el mismo nombre queda como está. Después lee lo que no llegó.",
   "configurationStillToDo": "Aún por hacer aquí",
@@ -25,5 +27,11 @@
   "configurationNamesAPerson": "{part}, {field}: un texto nombra a una persona o contiene una dirección, un número o una cuenta. Quítelo allí y guarde de nuevo.",
   "configurationNamesAPersonHere": "{field}: este texto nombra a una persona o contiene una dirección, un número o una cuenta. Quítelo arriba y guarde de nuevo.",
   "localSlotClassTeacher": "Quién enseña: {names}",
-  "localSlotPrices": "Sus precios, si no cuenta en {currency}: {names}"
+  "localSlotPrices": "Sus precios, si no cuenta en {currency}: {names}",
+  "configurationRowNumberDate": "{part}, {name}: los números emitidos aquí muestran más de la fecha que la configuración, así que un número podría repetirse. Dé antes otro prefijo a esta serie aquí; hasta entonces este grupo no se aplica.",
+  "configurationRowNumberPair": "{part}, {name}: en la configuración los números vuelven a empezar más a menudo de lo que muestran su fecha, así que un número podría repetirse. Este grupo no se aplica.",
+  "configurationLeftNumberDate": "Los números emitidos aquí muestran más de la fecha que la configuración, así que uno podría repetirse. Dé antes otro prefijo a estas series aquí; hasta entonces no se incorpora nada:",
+  "configurationLeftNumberPair": "En la configuración estos números vuelven a empezar más a menudo de lo que muestran su fecha, así que uno podría repetirse. No se incorpora nada:",
+  "configurationLeftHolidays": "La aplicación todavía no conoce los días festivos de este país. Añada aquí sus días de cierre:",
+  "configurationLeftHolidaysElsewhere": "Se han dejado fuera los días de cierre de otro país. Añada aquí los suyos:"
 }

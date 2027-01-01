@@ -156,7 +156,7 @@ void main() {
 
   test('no screen shows an exception as text', () {
     final hits = [
-      for (final file in handWrittenDartFiles('lib'))
+      for (final file in appAndPackageFiles())
         for (final line in rawErrorTextLines(file.readAsStringSync()))
           '${file.path}:$line',
     ];

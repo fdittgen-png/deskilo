@@ -293,10 +293,12 @@ class _CustomersView {
       cell: (_, c) => Text(c.name, overflow: TextOverflow.ellipsis),
     ),
     if (desk) ...[
-      RecordColumn(id: 'holds', label: _l.deskCustomersColHolds, flex: 3, cell: (_, c) => Text(holds(c))),
+      RecordColumn(id: 'holds', label: _l.deskCustomersColHolds, rank: 1, flex: 3, cell: (_, c) => Text(holds(c))),
       RecordColumn(
         id: 'until',
         label: _l.deskCustomersColUntil,
+        kind: RecordColumnKind.date,
+        rank: 3,
         flex: 2,
         staysBeside: false,
         // nothing that ends sorts last, as the server orders what a person holds
@@ -310,6 +312,8 @@ class _CustomersView {
     RecordColumn(
       id: 'visit',
       label: _l.deskCustomersColVisit,
+      kind: RecordColumnKind.date,
+      rank: 2,
       flex: 2,
       sortKey: (c) => c.lastVisit ?? DateTime(0),
       cell: (_, c) => Text(visit(c)),
@@ -318,7 +322,8 @@ class _CustomersView {
       RecordColumn(
         id: 'late',
         label: _l.deskCustomersColLate,
-        numeric: true,
+        kind: RecordColumnKind.number,
+        rank: 4,
         staysBeside: false,
         sortKey: (c) => c.lateCancellations ?? 0,
         cell: (_, c) => Text(_format.number(c.lateCancellations ?? 0)),
@@ -326,7 +331,8 @@ class _CustomersView {
       RecordColumn(
         id: 'no-shows',
         label: _l.deskCustomersColNoShows,
-        numeric: true,
+        kind: RecordColumnKind.number,
+        rank: 5,
         staysBeside: false,
         sortKey: (c) => c.noShows ?? 0,
         cell: (_, c) => Text(_format.number(c.noShows ?? 0)),
@@ -336,8 +342,9 @@ class _CustomersView {
       RecordColumn(
         id: 'open',
         label: _l.invoicingColOpen,
+        kind: RecordColumnKind.number,
+        rank: 0,
         flex: 2,
-        numeric: true,
         // one line per currency, never one sum across them
         cell: (_, c) => Column(
           crossAxisAlignment: CrossAxisAlignment.end,

@@ -76,7 +76,7 @@
   "tillLotFirstToExpire": "Le premier à expirer (choisi par le stock)",
   "tillLotExpires": "À consommer avant le {date}",
   "tillLotExpired": "Date dépassée ({date}) : non vendu",
-  "tillLotOnHand": "{quantity} {unit} en stock",
+  "tillLotOnHand": "{quantity} en stock",
   "tillLotNone": "{item} n'a pas de lot à choisir : il est vendu tel quel.",
   "tillReturnOffline": "Une consigne n'est pas reprise tant que la caisse est hors ligne.",
   "tillReturnNoDeposit": "Le dernier article n'a pas de consigne à reprendre.",

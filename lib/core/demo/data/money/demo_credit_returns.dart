@@ -11,7 +11,7 @@ import '../demo_stock_ids.dart' show DemoStockPlace;
 import '../demo_stock_ledger.dart';
 
 /// The goods one line of a credit note credits, in the unit the item is kept in: what it [asked] for, of how much its
-/// invoice sold of the item in all ([invoiced]), and the [quantity] of it the deliveries leave to give back.
+/// invoice sold of the item in all ([invoiced]), and the [quantity] of it that is beyond what never left.
 typedef DemoCreditedGoods = ({
   String lineId,
   String itemId,
@@ -50,6 +50,9 @@ class DemoCreditReturns {
   static ExactQuantity _sum(Iterable<ExactQuantity> all) => all.fold(ExactQuantity.zero, (a, b) => a + b);
   static ExactQuantity _least(ExactQuantity a, ExactQuantity b) => a < b ? a : b;
   static ExactQuantity _notBelowZero(ExactQuantity q) => q.isNegative ? ExactQuantity.zero : q;
+
+  /// Whether the credit note [creditId] takes goods off its invoice: its customer does not keep them, and it was not cancelled.
+  bool takes(String creditId) => _notes.containsKey(creditId) && counts(creditId);
 
   /// The part of [all] that [part] is of [whole], rounded half up to six decimals.
   static ExactQuantity _share(ExactQuantity all, ExactQuantity part, ExactQuantity whole) => ExactQuantity.fromMicro(
@@ -140,7 +143,7 @@ class DemoCreditReturns {
     final rest = _least(again, _notBelowZero(line.invoiced - (gone - again)));
     final due = gone - again + rest;
     if (due <= ExactQuantity.zero) return const [];
-    final reached = _least(due, _sum([
+    final reached = _least(line.invoiced, _sum([
       for (final n in _live)
         if (n.soldOn == note.soldOn)
           for (final l in n.lines)
@@ -159,12 +162,14 @@ class DemoCreditReturns {
     final back = [for (final part in parts) backIn(part)];
     _takeOff(note, goods, off);
     final open = again - off;
+    // what never left is credited before what is at the customer
+    final fetched = _notBelowZero(reached - _notBelowZero(line.invoiced - due));
     return [
       for (final (i, part) in parts.indexed)
         (
           part,
           // goods sent again count on neither side: neither as sold twice nor as brought back
-          _share(_share(soldIn(part), due, gone), reached, due) - (back[i] - _share(soldIn(part), open, gone)),
+          _share(_share(soldIn(part), due, gone), fetched, due) - (back[i] - _share(soldIn(part), open, gone)),
         ),
     ];
   }

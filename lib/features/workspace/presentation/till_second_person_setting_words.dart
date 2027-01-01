@@ -11,12 +11,14 @@ String tillCashSettingLabel(
   String Function(AppLocalizations, String) rest,
 ) => switch (key) {
   'bank.card_days_offered' => l10n.settingLabelBankCardDaysOffered,
+  'bank.payout_fee_percent' => l10n.settingLabelBankPayoutFeePercent,
   'bank.card_days_unpaid' => l10n.settingLabelBankCardDaysUnpaid,
   'counter.paid_out_limit_minor' => l10n.settingLabelCounterPaidOutLimit,
   'counter.refund_second_person' => l10n.settingLabelCounterRefundSecondPerson,
   'counter.refund_second_person_limit_minor' => l10n.settingLabelCounterRefundSecondPersonLimit,
   'counter.difference_second_person' => l10n.settingLabelCounterDifferenceSecondPerson,
   'counter.difference_second_person_limit_minor' => l10n.settingLabelCounterDifferenceSecondPersonLimit,
+  'kpi.few_days' => l10n.settingLabelKpiFewDays,
   'security.till_approval_minutes' => l10n.settingLabelSecurityTillApprovalMinutes,
   _ => rest(l10n, key),
 };
@@ -28,12 +30,14 @@ String? tillCashSettingHint(
   String? Function(AppLocalizations, String) rest,
 ) => switch (key) {
   'bank.card_days_offered' => l10n.settingHintBankCardDaysOffered,
+  'bank.payout_fee_percent' => l10n.settingHintBankPayoutFeePercent,
   'bank.card_days_unpaid' => l10n.settingHintBankCardDaysUnpaid,
   'counter.paid_out_limit_minor' => l10n.settingHintCounterPaidOutLimit,
   'counter.refund_second_person' => l10n.settingHintCounterRefundSecondPerson,
   'counter.refund_second_person_limit_minor' => l10n.settingHintCounterRefundSecondPersonLimit,
   'counter.difference_second_person' => l10n.settingHintCounterDifferenceSecondPerson,
   'counter.difference_second_person_limit_minor' => l10n.settingHintCounterDifferenceSecondPersonLimit,
+  'kpi.few_days' => l10n.settingHintKpiFewDays,
   'security.till_approval_minutes' => l10n.settingHintSecurityTillApprovalMinutes,
   _ => rest(l10n, key),
 };

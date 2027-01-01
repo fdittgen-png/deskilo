@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'document_booking.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:xml/xml.dart';
-
 import 'saf_t_ledger.dart';
 import 'saf_t_line.dart';
 
@@ -413,9 +413,8 @@ class SafTWriter {
       tag('InvoiceType', 'FT');
       tag('CustomerID', invoice.memberId);
       if (invoice.period != null) tag('Period', invoice.period!);
-      final charges = invoice.lines
-          .where((l) => l.amountCents > 0)
-          .toList(growable: false);
+      // a credit note states no line yet (#5853)
+      final charges = invoice.reversesSale ? const <InvoiceLine>[] : invoice.bookedLines.supplies;
       final breakdown = _breakdown(invoice);
       final netCents = breakdown.fold(0, (sum, t) => sum + t.netCents);
       final taxCents = breakdown.fold(0, (sum, t) => sum + t.vatCents);
@@ -441,7 +440,7 @@ class SafTWriter {
       tag('Quantity', stated.quantity);
       tag('UnitOfMeasure', stated.unitOfMeasure);
       tag('UnitPrice', stated.unitPrice);
-      tag('CreditAmount', amount(stated.netCents));
+      tag(stated.givesBack ? 'DebitAmount' : 'CreditAmount', amount(stated.netCents));
       builder.element('TaxInformation', nest: () {
         tag('TaxType', 'VAT');
         tag('TaxCode', taxCode(line.vatPercent));

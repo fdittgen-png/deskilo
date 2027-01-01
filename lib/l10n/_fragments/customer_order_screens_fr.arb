@@ -5,6 +5,7 @@
   "ordersEmpty": "Aucune commande pour l'instant. Prenez la première d'un client facturé.",
   "ordersNew": "Nouvelle commande",
   "ordersNewSales": "Nouvelle commande client",
+  "orderEditNoDraft": "Cette commande n'a pas de brouillon à modifier. Sa page montre ce qui peut être changé maintenant.",
   "orderEditTitle": "Modifier la commande",
   "orderDocName": "Commande client",
   "orderPageTitle": "Commande {number}",

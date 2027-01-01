@@ -62,6 +62,15 @@ bool connectionDropped(Object? error) {
   return marks.any(text.contains);
 }
 
+/// Whether the words of [error] say that the server was never reached: nothing was sent. Every other lost connection
+/// leaves open whether the server got the request and only its answer went missing; a browser says "Failed to fetch"
+/// for both.
+bool serverNeverReached(Object? error) {
+  final text = '$error'.toLowerCase();
+  const marks = ['failed host lookup', 'connection refused', 'network is unreachable', 'no route to host'];
+  return connectionDropped(error) && marks.any(text.contains);
+}
+
 /// The code a converted failure kept (a refusal's, a database that did not
 /// carry the request out), or null.
 String? _failureCodeOf(Object error) => switch (error) {

@@ -21,7 +21,7 @@ const _exempt = <String, String>{};
 void main() {
   test('every list under a floating button ends above it', () {
     final offenders = <String>[];
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       final path = file.path;
       if (_exempt.containsKey(path)) continue;
       final src = file.readAsStringSync();

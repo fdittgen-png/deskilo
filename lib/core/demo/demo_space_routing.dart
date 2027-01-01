@@ -108,8 +108,8 @@ List<Override> _mySessions(DemoFixture fixture) => demoMySessionsOverride(
   },
 );
 
-DemoFinanceKpiRepository _cityKpi(DemoFixture fixture, DemoMoney money, Future<void>? ready) =>
-    DemoFinanceKpiRepository(money: money, workspaces: fixture.workspaces, now: fixture.seededAt, ready: ready);
+DemoFinanceKpiRepository _cityKpi(DemoFixture fixture, DemoMoney money) =>
+    DemoFinanceKpiRepository(money: money, workspaces: fixture.workspaces, now: fixture.seededAt);
 
 /// Whether the person looking at the open space holds [permission] there.
 bool _may(Ref ref, WorkspacePermission permission) => ref.read(myPermissionsProvider).contains(permission);
@@ -145,7 +145,7 @@ FakeCalendarRepository _calendarOf(Ref ref, DemoFixture fixture, DemoSpaceParts 
 /// first read (#3846): nothing here builds the others.
 List<Override> demoSpaceOverrides(DemoFixture fixture) {
   final tills = DemoTills.on(fixture);
-  DemoSpaceParts open(Ref ref) => tills.spaceWithTill(fixture, demoOpenSpace(ref));
+  DemoSpaceParts open(Ref ref) => fixture.space(demoOpenSpace(ref));
   DemoMoney money(Ref ref) => open(ref).money;
   // One of each per space, made when the space is first read in this scope.
   final actions = demoSpacesOf(
@@ -227,7 +227,8 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // space's one in-memory store; no provider serves the whole facade.
     // #2380 — the main space's last bank statement; the second has none yet.
     bankStatementRepositoryProvider.overrideWith((ref) {
-      return demoBankWithEntries(ref, demoBankOf(ref, banks, tills), demoOpenPurchases(ref, fixture))
+      final bank = demoBankOf(ref, banks, tills);
+      return demoBankWithEntries(ref, bank, demoOpenPurchases(ref, fixture), demoOpenBooks(ref, fixture))
         ..actingMemberId = (() => fixture.activeMemberId)
         ..mayPaySuppliers = (() => _may(ref, WorkspacePermission.recordOutgoingPayments))
         ..mayOpenBills = (() =>
@@ -276,7 +277,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     workspaceRolesRepositoryProvider.overrideWith((ref) => open(ref).roles),
     // #1924 — the finance cards sum the space's own invoices and matches,
     // with the server's predicates.
-    financeKpiRepositoryProvider.overrideWith((ref) => _cityKpi(fixture, money(ref), demoStockSeeded(ref))),
+    financeKpiRepositoryProvider.overrideWith((ref) => _cityKpi(fixture, money(ref))),
     ...demoHmrcOverrides(fixture),
     // #2578 — the payments behind the collected figure, from the same
     // matches the finance cards sum.

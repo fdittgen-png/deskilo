@@ -14,7 +14,7 @@ declare
 begin
   v_actor := public.my_active_member(p_workspace_id);
   if not public.has_permission(p_workspace_id, 'issueInvoices') then
-    raise exception 'not allowed to issue invoices';
+    raise exception 'not allowed to issue invoices' using errcode = 'DKN01';
   end if;
   if p_request_id is null then raise exception 'a request id is required'; end if;
   v_digest := encode(sha256(convert_to(jsonb_build_object(
@@ -31,7 +31,7 @@ begin
      and r.actor_member_id = v_actor.id and r.request_id = p_request_id;
   if found then
     if v_old.command_kind <> 'invoice_issue' or v_old.payload_digest <> v_digest then
-      raise exception 'request conflict: this request id was used for another command';
+      raise exception 'request conflict: this request id was used for another command' using errcode = 'DKG30';
     end if;
     if v_old.state = 'applied' then
       return jsonb_build_object('pending', false, 'invoice_id', v_old.invoice_id, 'replayed', true);
@@ -39,7 +39,7 @@ begin
     return jsonb_build_object('pending', true, 'event_id', v_old.event_id, 'replayed', true);
   end if;
 
-  v_res := public.request_invoice_issue(p_workspace_id, p_member_id, p_period, p_kind,
+  v_res := public.invoice_issue_asked(p_workspace_id, p_member_id, p_period, p_kind,
     p_detailed, p_allow_zero, p_buyer_reference, p_purchase_order);
   if (v_res->>'pending')::boolean then
     insert into public.financial_command_receipts

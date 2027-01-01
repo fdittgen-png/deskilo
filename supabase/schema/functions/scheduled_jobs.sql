@@ -18,7 +18,7 @@ AS $function$
     ('deskilo-membership-snapshot-tick', '* * * * *', $job$select public.membership_snapshot_issue(); select public.membership_snapshot_drain()$job$, array['membership-snapshot-drain'], null, false),
     ('deskilo-settlement-poll', '23 * * * *', $job$select public.settlement_poll_tick()$job$, null, 'deskilo_settlement_poll_secret', false),
     ('deskilo-member-terms', '30 6 * * *', $job$select public.apply_due_member_term_changes()$job$, null, null, true),
-    ('deskilo-payment-reconcile', '41 * * * *', $job$select public.payment_reconciliation_tick()$job$, null, 'deskilo_payment_reconcile_secret', false),
+    ('deskilo-payment-reconcile', '41 * * * *', $job$select public.payment_reconciliation_tick()$job$, array['payment-messages'], 'deskilo_payment_reconcile_secret', false),
     ('deskilo-invoice-originals-sweep', '17 3 * * *', $job$select public.maintenance_tick('invoice-originals-sweep')$job$, null, 'deskilo_maintenance_secret', false),
     ('deskilo-einvoice-sweep', '*/5 * * * *', $job$select public.einvoice_sweep()$job$, null, null, false),
     ('deskilo-stock-cycle-counts', '7 * * * *', $job$select public.stock_cycle_counts_due()$job$, null, null, false),

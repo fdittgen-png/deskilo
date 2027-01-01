@@ -15,39 +15,40 @@ final _viewer = Provider<DemoViewer>(DemoViewer._);
 /// The person and the settings one container of the Demo looks through, read anew at each question. Once its container
 /// is gone it knows nobody and no settings: work still under way then goes on under the defaults instead of failing.
 class DemoViewer {
-  DemoViewer._(this._ref);
+  DemoViewer._(Ref ref) : _container = ref;
+
+  /// Nobody: what the Demo writes before a visitor looks at it is written under the defaults, whoever looks first.
+  const DemoViewer.nobody() : _container = null;
 
   /// The viewer of the container [ref] belongs to.
   factory DemoViewer.of(Ref ref) => ref.read(_viewer);
 
-  final Ref _ref;
+  final Ref? _container;
+
+  /// The container while it is open.
+  Ref? get _ref => (_container?.mounted ?? false) ? _container : null;
+
+  /// Whether the open business has [feature] on.
+  bool _has(WorkspaceFeature feature) => _ref?.read(enabledFeaturesSyncProvider).contains(feature) ?? false;
 
   /// What the person looking may do in the open business.
-  Set<WorkspacePermission> get permissions => _ref.mounted ? _ref.read(myPermissionsProvider) : const {};
+  Set<WorkspacePermission> get permissions => _ref?.read(myPermissionsProvider) ?? const {};
 
   /// Whether members' time on projects is on in the open business.
-  bool get timeIsOn =>
-      _ref.mounted &&
-      _ref
-          .read(enabledFeaturesSyncProvider)
-          .containsAll({WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.projectTime});
+  bool get timeIsOn => _has(WorkspaceFeature.standaloneInvoicing) && _has(WorkspaceFeature.projectTime);
 
   /// Whether the open business books places.
-  bool get booksPlaces =>
-      _ref.mounted && _ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking);
+  bool get booksPlaces => _has(WorkspaceFeature.placeBooking);
 
   /// Whether the open business says what its items are made of.
-  bool get namesComponents =>
-      _ref.mounted && _ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockRecipes);
+  bool get namesComponents => _has(WorkspaceFeature.stockRecipes);
 
   /// Whether the open business has special offers on.
-  bool get usesPromotions =>
-      _ref.mounted && _ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions);
+  bool get usesPromotions => _has(WorkspaceFeature.promotions);
 
   /// Whether the open business charges VAT.
   bool get chargesVat =>
-      _ref.mounted &&
-      vatRegimeFromWire(_ref.read(currentWorkspaceProvider).value?.vatRegime ?? '') == VatRegime.vatRegistered;
+      vatRegimeFromWire(_ref?.read(currentWorkspaceProvider).value?.vatRegime ?? '') == VatRegime.vatRegistered;
 
   /// Whether they may read what the business earns.
   bool get seesFinances => permissions.contains(WorkspacePermission.viewFinances);
@@ -62,8 +63,9 @@ class DemoViewer {
   /// Whether they may invoice, and so look after the projects.
   bool get invoices => permissions.contains(WorkspacePermission.issueInvoices);
 
-  /// Whether the open business uses its customers' own codes, which takes the stock too.
-  bool get usesCustomerCodes => _ref.mounted && _ref.read(customerItemCodesOnProvider);
+  /// Whether the open business uses its customers' own codes, which takes the stock too. The documents written before a
+  /// visitor looks name them.
+  bool get usesCustomerCodes => _ref?.read(customerItemCodesOnProvider) ?? true;
 
   /// Whether they may read the business's customers.
   bool get readsCustomers => permissions.any(const {
@@ -86,8 +88,8 @@ class DemoViewer {
       permissions.containsAll({WorkspacePermission.manageStock, WorkspacePermission.approveStockAdjustments});
 
   /// The person looking, as a member of the open business; null while they are not known.
-  String? get memberId => _ref.mounted ? _ref.read(myMemberProvider).value?.id : null;
+  String? get memberId => _ref?.read(myMemberProvider).value?.id;
 
   /// The settings of the open business; null while they are not known.
-  SettingsSet? get settings => _ref.mounted ? _ref.read(currentSettingsProvider).value : null;
+  SettingsSet? get settings => _ref?.read(currentSettingsProvider).value;
 }

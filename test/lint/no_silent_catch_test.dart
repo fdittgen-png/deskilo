@@ -129,7 +129,7 @@ const _warnWithoutErrorCeiling = <String, int>{
   'features/directory': 2,
   'features/events': 1,
   'features/mcp': 2,
-  'features/money': 12,
+  'features/money': 11,
   'features/profile': 1,
   'features/reservations': 1,
   'features/task_recorder': 21, // the recorder's controller and its capture tell their host's log (28 -> 21)

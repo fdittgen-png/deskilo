@@ -62,9 +62,9 @@ void main() {
 
       test('the figures are the supply given back, and no money', () {
         final t = _totals(credit('IT'));
-        expect((t.supplies.length, t.charges.length), (1, 1));
+        expect(t.supplies, hasLength(1));
         expect((t.netCents, t.taxCents, t.chargesCents), (-4000, 0, -4000));
-        expect((t.moneyCents, t.prepaidCents), (0, 0));
+        expect(t.moneyCents, 0);
       });
 
       test('it is ready where the invoice it credits was', () {

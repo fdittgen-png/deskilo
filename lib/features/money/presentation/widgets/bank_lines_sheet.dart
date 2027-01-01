@@ -171,7 +171,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     BankWorkList list,
     BankWorkItem item, {
     String? proposed,
-    ({SupplierRefund? credit, TillDeposit? deposit, bool cards})? money,
+    ({SupplierRefund? credit, TillDeposit? deposit, bool cards, bool recorded})? money,
     bool repeats = false,
     bool ends = false,
   }) async {
@@ -193,6 +193,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
         deposit: money?.deposit,
         ends: ends,
         cards: money?.cards ?? false,
+        recorded: money?.recorded ?? false,
         canMatch: widget.canMatch,
         names: ref.read(memberNamesProvider).value ?? const {}, // empty-ok: names are labels, never a figure
         bills: (workspaceId: widget.workspaceId, canRecordBill: widget.canRecordBill),
@@ -407,8 +408,8 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
               : BankCandidatesPane(
                   item: item,
                   open: list.open,
-                  onDecide: _busy ? null : ({proposed, credit, deposit, ends = false, cards = false}) =>
-                          _decide(list, item, proposed: proposed, money: (credit: credit, deposit: deposit, cards: cards), ends: ends),
+                  onDecide: _busy ? null : ({proposed, credit, deposit, ends = false, cards = false, recorded = false}) =>
+                          _decide(list, item, proposed: proposed, money: (credit: credit, deposit: deposit, cards: cards, recorded: recorded), ends: ends),
                 ),
         ),
       ],

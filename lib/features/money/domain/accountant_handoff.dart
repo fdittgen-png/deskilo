@@ -253,7 +253,7 @@ Map<String, Object> _transfersJson(AccountingTransfers t) {
   int byDocument(AccountingDelivery a, AccountingDelivery b) {
     final day = a.eventDate.compareTo(b.eventDate);
     if (day != 0) return day;
-    final number = a.documentNumber.compareTo(b.documentNumber);
+    final number = compareDocumentNumbers(a.documentNumber, b.documentNumber);
     return number != 0 ? number : a.id.compareTo(b.id);
   }
 
@@ -348,7 +348,7 @@ AccountantHandoff buildAccountantHandoff({
     try {
       final net = add(t.netMinor, invoice.netCents);
       final vat = add(t.vatMinor, invoice.vatCents);
-      final gross = add(t.grossMinor, accountantGrossCents(invoice));
+      final gross = add(t.grossMinor, invoice.chargesCents);
       t
         ..count += 1
         ..netMinor = net

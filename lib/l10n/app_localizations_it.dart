@@ -578,10 +578,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountingExportsFingerprint => 'Impronta';
 
   @override
+  String get accountingExportsFormatOther => 'Un altro formato';
+
+  @override
   String get accountingExportsRows => 'Righe';
 
   @override
   String get accountingExportsTitle => 'Esportazioni';
+
+  @override
+  String accountingExportsWrong(String day, String files) {
+    return 'I file creati prima del $day contano come pagamento l\'acconto o il noleggio annullato che una fattura detrae, e come vendita ripresa un mese con soli pagamenti. Li esporti di nuovo e avvisi il suo commercialista: $files';
+  }
 
   @override
   String get accountingJournalBank => 'Banca';
@@ -956,6 +964,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get acctKindOther => 'Altra scrittura';
+
+  @override
+  String get acctKindOwnMoneyIn => 'Denaro proprio versato';
+
+  @override
+  String get acctKindOwnMoneyOut => 'Denaro proprio prelevato';
 
   @override
   String get acctKindReceipt => 'Incasso';
@@ -2345,6 +2359,175 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String attentionAskAbsence(String who) {
+    return 'Approvare l’assenza di $who?';
+  }
+
+  @override
+  String attentionAskCommitmentVariance(String amount) {
+    return 'Accettare una fattura che supera di $amount l’affitto pattuito?';
+  }
+
+  @override
+  String attentionAskExpense(String who, String amount) {
+    return 'Accettare la spesa di $amount di $who?';
+  }
+
+  @override
+  String attentionAskExpenseRepartition(String amount) {
+    return 'Ripartire una spesa di $amount tra i membri?';
+  }
+
+  @override
+  String attentionAskExpenseSchedule(String who, String amount) {
+    return 'Accettare la spesa ricorrente di $amount di $who?';
+  }
+
+  @override
+  String attentionAskInvoiceIssue(String who) {
+    return 'Emettere la fattura a $who?';
+  }
+
+  @override
+  String attentionAskInvoicePayment(String who, String amount) {
+    return 'Assegnare il pagamento di $amount alla fattura di $who?';
+  }
+
+  @override
+  String attentionAskInvoiceVoid(String who) {
+    return 'Annullare la fattura a $who?';
+  }
+
+  @override
+  String attentionAskInvoiceWriteoff(String who, String amount) {
+    return 'Rinunciare al resto di una fattura, $amount dovuti da $who?';
+  }
+
+  @override
+  String attentionAskLateCheckIn(String who) {
+    return '$who ha partecipato al corso?';
+  }
+
+  @override
+  String attentionAskLease(String premises) {
+    return 'Cambiare il contratto di locazione di $premises come richiesto?';
+  }
+
+  @override
+  String get attentionAskMatrix => 'Cambiare ciò che i ruoli possono fare?';
+
+  @override
+  String attentionAskMemberJoin(String who) {
+    return 'Ammettere $who tra i membri?';
+  }
+
+  @override
+  String attentionAskMemberStatus(String who) {
+    return 'Cambiare l’adesione di $who?';
+  }
+
+  @override
+  String attentionAskPayment(String mine, String who, String amount) {
+    String _temp0 = intl.Intl.selectLogic(mine, {
+      'yes': 'Ha pagato lei $amount?',
+      'other': '$who ha pagato $amount?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionAskPaymentTerms(String who) {
+    return 'Cambiare le condizioni di pagamento per $who?';
+  }
+
+  @override
+  String attentionAskPriceNegotiation(String who) {
+    return 'Concedere a $who i prezzi proposti?';
+  }
+
+  @override
+  String attentionAskProjectTime(String who) {
+    return 'Accettare il tempo che $who ha registrato su un progetto?';
+  }
+
+  @override
+  String attentionAskQuota(String who) {
+    return 'Concedere a $who le mezze giornate extra richieste?';
+  }
+
+  @override
+  String attentionAskRefund(String who, String amount) {
+    return 'Rimborsare $amount a $who?';
+  }
+
+  @override
+  String attentionAskReservation(String mine, String who) {
+    String _temp0 = intl.Intl.selectLogic(mine, {
+      'yes': 'Accettare la prenotazione fatta per lei?',
+      'other': 'Accettare la prenotazione fatta per $who?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionAskReservationDelete(String who) {
+    return 'Annullare la prenotazione passata di $who?';
+  }
+
+  @override
+  String attentionAskRoleChange(String who) {
+    return 'Cambiare il ruolo di $who?';
+  }
+
+  @override
+  String attentionAskRoom(String who) {
+    return 'Dare a $who la sala richiesta?';
+  }
+
+  @override
+  String attentionAskServiceCharge(
+    String mine,
+    String who,
+    String amount,
+    String service,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(mine, {
+      'yes': 'Accetta $amount per $service?',
+      'other': 'Addebitare $amount a $who per $service?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String attentionAskSpaceReservation(String who) {
+    return 'Accettare che $who prenoti uno spazio intero?';
+  }
+
+  @override
+  String attentionAskSubscription(String who) {
+    return 'Cambiare l’abbonamento di $who?';
+  }
+
+  @override
+  String attentionAskSubstitute(String who) {
+    return 'Trovare un sostituto per $who?';
+  }
+
+  @override
+  String attentionAskUsageCorrection(String who) {
+    return 'Fatturare a $who il tempo più breve richiesto?';
+  }
+
+  @override
+  String attentionAskUsageRecordDelete(String mine, String who) {
+    String _temp0 = intl.Intl.selectLogic(mine, {
+      'yes': 'Rimuovere il suo rilevamento?',
+      'other': 'Rimuovere il rilevamento di $who?',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String attentionCheckLostBookings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2479,6 +2662,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get attentionKindMoney => 'Denaro che esce';
+
+  @override
+  String get attentionKindMoneyIn => 'Denaro che entra';
 
   @override
   String get attentionKindMonth => 'Un mese che si chiude';
@@ -4792,6 +4978,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankOutUndoPayment => 'Annullare un pagamento';
 
   @override
+  String bankOwnMoneyAccount(String account) {
+    return 'Nella contabilità va sul conto $account.';
+  }
+
+  @override
+  String get bankOwnMoneyBody =>
+      'Il denaro che il titolare o un socio versa nell’attività o ne preleva non è né un ricavo né un costo. Non conta in nessun risultato e in nessuna dichiarazione IVA.';
+
+  @override
+  String get bankOwnMoneyNoAccount =>
+      'Nella contabilità non è ancora scelto un conto per questo denaro. Può registrarlo ora; un file per il commercialista che lo contiene attende finché qualcuno ne sceglie uno.';
+
+  @override
+  String get bankOwnMoneyWasPrivate =>
+      'Questo movimento è stato messo da parte come privato: non è nella contabilità. Registrato qui, vi entra. Nessun altro movimento cambia.';
+
+  @override
   String get bankPageBack => 'Torna agli estratti';
 
   @override
@@ -5309,6 +5512,73 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bankServicePayoutBody =>
+      'Scelga i pagamenti contenuti in questo accredito. Restano come li ha registrati e nulla viene contato due volte come ricavo.';
+
+  @override
+  String get bankServicePayoutCharge => 'Commissione del servizio di pagamento';
+
+  @override
+  String bankServicePayoutFee(String amount) {
+    return 'Il servizio di pagamento ha trattenuto $amount di commissione: registrarla come costo';
+  }
+
+  @override
+  String bankServicePayoutFeeInBill(String bill, String day, String amount) {
+    return 'È già registrata: $bill, $day, $amount';
+  }
+
+  @override
+  String bankServicePayoutFeeTwice(String amount) {
+    return 'Mancano $amount. È già registrata una fattura pagata di spese bancarie. È questa commissione?';
+  }
+
+  @override
+  String get bankServicePayoutFits =>
+      'Suggerimento: questi pagamenti corrispondono all’importo, meno una commissione';
+
+  @override
+  String bankServicePayoutLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Accredito di $count pagamenti registrati',
+      one: 'Accredito di 1 pagamento registrato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankServicePayoutMatch => 'Assegna questi pagamenti';
+
+  @override
+  String get bankServicePayoutMatched =>
+      'L’accredito è assegnato ai suoi pagamenti.';
+
+  @override
+  String bankServicePayoutOver(String amount) {
+    return 'L’accredito supera questi pagamenti di $amount. Ne scelga un altro, oppure annulli e registri il movimento in altro modo.';
+  }
+
+  @override
+  String get bankServicePayoutReturned => 'Un pagamento tornato indietro';
+
+  @override
+  String get bankServicePayoutTakeBackBill =>
+      'Se lo ritira, il movimento è di nuovo aperto. I pagamenti e la fattura restano come sono. Il ritiro resta registrato.';
+
+  @override
+  String get bankServicePayoutTakeBackBody =>
+      'Se lo ritira, il movimento è di nuovo aperto e la commissione viene tolta. I pagamenti restano registrati. Il ritiro resta registrato.';
+
+  @override
+  String get bankServicePayoutTakenBack =>
+      'Ritirato. Il movimento è di nuovo aperto.';
+
+  @override
+  String get bankServicePayoutTitle => 'Accredito di pagamenti già registrati';
+
+  @override
   String get bankSetAsideAction => 'Metti da parte';
 
   @override
@@ -5797,7 +6067,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biBankInflowsDefinition =>
-      'Ciò che è entrato sul conto: ogni riga degli estratti importati contabilizzata nel periodo, duplicati esclusi.';
+      'Ciò che è entrato sul conto: ogni riga degli estratti importati contabilizzata nel periodo, esclusi i duplicati e il denaro proprio del titolare.';
 
   @override
   String get biBankInflowsTitle => 'Entrate in banca';
@@ -5808,10 +6078,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biBankOutflowsDefinition =>
-      'Ciò che è uscito dal conto: ogni riga degli estratti importati contabilizzata nel periodo, duplicati esclusi.';
+      'Ciò che è uscito dal conto: ogni riga degli estratti importati contabilizzata nel periodo, esclusi i duplicati e il denaro proprio del titolare.';
 
   @override
   String get biBankOutflowsTitle => 'Uscite dalla banca';
+
+  @override
+  String biBankOwnMoneyApart(String amount) {
+    return '$amount di denaro proprio del titolare, non contati qui.';
+  }
 
   @override
   String biBankOwnTransferApart(String amount) {
@@ -5963,13 +6238,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biCashOutflowsTitle => 'Pagato (registrato)';
 
   @override
-  String biChangeAtPace(String change) {
-    return '$change a questo ritmo';
+  String biChangePoints(String value) {
+    return '$value p.p.';
   }
 
   @override
-  String biChangePoints(String value) {
-    return '$value p.p.';
+  String biChangeSameDays(String change) {
+    return '$change negli stessi giorni';
   }
 
   @override
@@ -6230,12 +6505,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String biCustomerConcentrationOpen(
-    String top,
-    String debtors,
+    int top,
+    int debtors,
     String topOpen,
     String open,
   ) {
-    return 'I $top maggiori di $debtors debitori devono $topOpen dei $open dovuti oggi, qualunque sia la data di fatturazione.';
+    String _temp0 = intl.Intl.pluralLogic(
+      top,
+      locale: localeName,
+      other: 'I $top maggiori',
+      one: 'Il maggiore',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      debtors,
+      locale: localeName,
+      other: '$debtors debitori',
+      one: '$debtors debitore',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      top,
+      locale: localeName,
+      other: 'devono',
+      one: 'deve',
+    );
+    return '$_temp0 di $_temp1 $_temp2 $topOpen dei $open dovuti oggi, qualunque sia la data di fatturazione.';
   }
 
   @override
@@ -6269,8 +6562,20 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String biCustomerDunningBasis(String reminders, String reminded, String due) {
-    return '$reminders solleciti su $reminded di $due fatture in scadenza';
+  String biCustomerDunningBasis(int reminders, String reminded, int due) {
+    String _temp0 = intl.Intl.pluralLogic(
+      reminders,
+      locale: localeName,
+      other: '$reminders solleciti',
+      one: '$reminders sollecito',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      due,
+      locale: localeName,
+      other: '$due fatture',
+      one: '$due fattura',
+    );
+    return '$_temp0 su $reminded di $_temp1 in scadenza';
   }
 
   @override
@@ -6302,13 +6607,25 @@ class AppLocalizationsIt extends AppLocalizations {
       'Niente da ripartire in questo periodo, quindi nessuna quota è mostrata.';
 
   @override
-  String biCustomerPaidAfterReminder(String paid, String reminded) {
-    return '$paid di $reminded fatture sollecitate sono state pagate dopo il primo sollecito: una successione nel tempo, non la prova che il sollecito abbia causato il pagamento.';
+  String biCustomerPaidAfterReminder(String paid, int reminded) {
+    String _temp0 = intl.Intl.pluralLogic(
+      reminded,
+      locale: localeName,
+      other: '$reminded fatture sollecitate pagate',
+      one: '$reminded fattura sollecitata pagata',
+    );
+    return '$paid di $_temp0 dopo il primo sollecito: una successione nel tempo, non la prova che il sollecito abbia causato il pagamento.';
   }
 
   @override
-  String biCustomerPaymentBasis(String onTime, String settled) {
-    return '$onTime di $settled fatture saldate pagate entro la scadenza';
+  String biCustomerPaymentBasis(String onTime, int settled) {
+    String _temp0 = intl.Intl.pluralLogic(
+      settled,
+      locale: localeName,
+      other: '$settled fatture saldate pagate',
+      one: '$settled fattura saldata pagata',
+    );
+    return '$onTime di $_temp0 entro la scadenza';
   }
 
   @override
@@ -7048,15 +7365,15 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Da $count fatture; note di credito $credit, mostrate a parte',
-      one: 'Da 1 fattura; note di credito $credit, mostrate a parte',
+      other: 'Da $count fatture; note di credito $credit, detratte',
+      one: 'Da 1 fattura; note di credito $credit, detratte',
     );
     return '$_temp0';
   }
 
   @override
   String get biFinanceInvoicedDefinition =>
-      'Fatture di questi mesi, escluse quelle annullate e i raggruppamenti (un raggruppamento riunisce fatture già contate); solo totali positivi.';
+      'Fatture di questi mesi, escluse quelle annullate e i raggruppamenti (un raggruppamento riunisce fatture già contate), ciascuna nel suo mese di fatturazione o, se non ne ha, nel mese di emissione; le note di credito sono detratte nel mese di emissione.';
 
   @override
   String get biFinanceInvoicedZero => 'Misurato: non è stato fatturato nulla.';
@@ -7136,6 +7453,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il server definisce ora questo indicatore in modo diverso da come lo conosce questa versione dell\'app: aggiorni l\'app per vederlo.';
 
   @override
+  String get biIncompleteLabel => 'incompleto';
+
+  @override
   String get biInvalidAddress =>
       'Questo indirizzo chiede un’analisi che non esiste; non è stato letto nulla.';
 
@@ -7146,8 +7466,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biItemMethodLast => 'ultimo acquisto';
 
   @override
-  String biItemPricesBasis(String lines, String items) {
-    return '$lines righe d’acquisto di $items articoli';
+  String biItemPricesBasis(int lines, int items) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines righe d’acquisto',
+      one: '$lines riga d’acquisto',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      items,
+      locale: localeName,
+      other: '$items articoli',
+      one: '$items articolo',
+    );
+    return '$_temp0 di $_temp1';
   }
 
   @override
@@ -7221,6 +7553,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biKindYearAgo => 'Stesso periodo dell\'anno scorso';
 
   @override
+  String biLastMonthWas(String value) {
+    return 'Mese scorso $value';
+  }
+
+  @override
   String biNarrativeDown(String label, String change) {
     return 'Più basso di $label ($change).';
   }
@@ -7246,30 +7583,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biNotOffered => 'non offerto dalle analisi mostrate';
 
   @override
-  String get biOnPace => 'al ritmo attuale';
-
-  @override
   String get biOpenSource => 'Apri la fonte';
-
-  @override
-  String biPaceInvoicesOnly(String change) {
-    return '$change (solo fatture)';
-  }
-
-  @override
-  String biPaceVsPrevious(String change) {
-    return 'A questo ritmo $change vs periodo precedente';
-  }
-
-  @override
-  String biPaceVsYearAgo(String change) {
-    return 'A questo ritmo $change vs anno scorso';
-  }
-
-  @override
-  String biPaceWithTill(String change) {
-    return '$change (fatture e cassa)';
-  }
 
   @override
   String get biPastBasis =>
@@ -7289,6 +7603,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biPdfTitle => 'Analisi dell\'attività';
+
+  @override
+  String biPreviousPeriodWas(String value) {
+    return 'Periodo precedente $value';
+  }
 
   @override
   String get biPrintColBasis => 'Composto da';
@@ -7547,7 +7866,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biProvisionalNote =>
-      'Provvisorio: il periodo non è finito, questa variazione è una stima.';
+      'Provvisorio: il periodo non è finito, questa variazione può ancora cambiare.';
 
   @override
   String get biPurchasesApDefinition =>
@@ -7708,8 +8027,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biSalesKindAdjustment => 'Rettifiche';
 
   @override
-  String biSalesKindBasis(String gross, String lines, String invoices) {
-    return '$gross IVA inclusa, $lines righe su $invoices fatture';
+  String biSalesKindBasis(String gross, int lines, int invoices) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines righe',
+      one: '$lines riga',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      invoices,
+      locale: localeName,
+      other: '$invoices fatture',
+      one: '$invoices fattura',
+    );
+    return '$gross IVA inclusa, $_temp0 su $_temp1';
   }
 
   @override
@@ -7820,6 +8151,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le vendite comprese sono le fatture e le vendite alla cassa, meno le correzioni. Una fattura pagata alla cassa conta una volta sola, come fattura.';
 
   @override
+  String biSameDaysVsPrevious(String change) {
+    return '$change vs gli stessi giorni del periodo precedente';
+  }
+
+  @override
+  String biSameDaysVsYearAgo(String change) {
+    return '$change vs gli stessi giorni dell\'anno scorso';
+  }
+
+  @override
   String get biSeatCentre => 'del tempo totale dei posti';
 
   @override
@@ -7829,13 +8170,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biSeatFree => 'Libero durante l\'orario di apertura';
 
   @override
-  String biSeatHoursBlocked(String hours) {
-    return '$hours ore-posto bloccate';
+  String biSeatHoursBlocked(num count, String hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$hours ore-posto bloccate',
+      one: '$hours ora-posto bloccata',
+    );
+    return '$_temp0';
   }
 
   @override
-  String biSeatHoursFree(String hours) {
-    return '$hours ore-posto non prenotate';
+  String biSeatHoursFree(num count, String hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$hours ore-posto non prenotate',
+      one: '$hours ora-posto non prenotata',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -7853,8 +8206,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'La presenza non è registrata ovunque.';
 
   @override
-  String biSessionsCame(String came, String marked) {
-    return '$came persone venute su $marked';
+  String biSessionsCame(String came, num marked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      marked,
+      locale: localeName,
+      other: '$marked persone venute',
+      one: '$marked persona venuta',
+    );
+    return '$came su $_temp0';
   }
 
   @override
@@ -7911,8 +8270,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biSessionsOthers => 'Altri';
 
   @override
-  String biSessionsPlacesTaken(String taken, String offered) {
-    return '$taken posti occupati su $offered';
+  String biSessionsPlacesTaken(String taken, num offered) {
+    String _temp0 = intl.Intl.pluralLogic(
+      offered,
+      locale: localeName,
+      other: '$offered posti occupati',
+      one: '$offered posto occupato',
+    );
+    return '$taken su $_temp0';
   }
 
   @override
@@ -8014,8 +8379,14 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String biVendorDeliveryBasis(String onTime, String completed) {
-    return '$onTime ordini ricevuti su $completed sono arrivati entro la data prevista';
+  String biVendorDeliveryBasis(String onTime, int completed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      completed,
+      locale: localeName,
+      other: '$completed ordini ricevuti',
+      one: '$completed ordine ricevuto',
+    );
+    return '$onTime su $_temp0 entro la data prevista';
   }
 
   @override
@@ -8051,9 +8422,15 @@ class AppLocalizationsIt extends AppLocalizations {
     String name,
     String onTime,
     String late,
-    String orders,
+    int orders,
   ) {
-    return '$name: $onTime in tempo, $late in ritardo, su $orders ordini';
+    String _temp0 = intl.Intl.pluralLogic(
+      orders,
+      locale: localeName,
+      other: '$orders ordini',
+      one: '$orders ordine',
+    );
+    return '$name: $onTime in tempo, $late in ritardo, su $_temp0';
   }
 
   @override
@@ -8079,8 +8456,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biVendorDeliveryUnknownExpected => 'Ricevuto, senza data prevista';
 
   @override
-  String biVendorLagBasis(String documents, String median, String p90) {
-    return '$documents fatture; mediana $median giorni, 90° percentile $p90';
+  String biVendorLagBasis(int documents, int days, String median, String p90) {
+    String _temp0 = intl.Intl.pluralLogic(
+      documents,
+      locale: localeName,
+      other: '$documents fatture',
+      one: '$documents fattura',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$median giorni',
+      one: '$median giorno',
+    );
+    return '$_temp0; mediana $_temp1, 90° percentile $p90';
   }
 
   @override
@@ -8109,8 +8498,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biVendorNothingToMeasure => 'Niente da misurare nel periodo';
 
   @override
-  String biVendorPunctualityBasis(String onTime, String settled) {
-    return '$onTime di $settled fatture saldate pagate entro la scadenza';
+  String biVendorPunctualityBasis(String onTime, int settled) {
+    String _temp0 = intl.Intl.pluralLogic(
+      settled,
+      locale: localeName,
+      other: '$settled fatture saldate pagate',
+      one: '$settled fattura saldata pagata',
+    );
+    return '$onTime di $_temp0 entro la scadenza';
   }
 
   @override
@@ -8132,12 +8527,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String biVendorSpendBasis(
-    String documents,
-    String suppliers,
-    String top,
+    int documents,
+    int suppliers,
+    int top,
     String topCost,
   ) {
-    return '$documents documenti di $suppliers fornitori; i $top maggiori: $topCost';
+    String _temp0 = intl.Intl.pluralLogic(
+      documents,
+      locale: localeName,
+      other: '$documents documenti',
+      one: '$documents documento',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      suppliers,
+      locale: localeName,
+      other: '$suppliers fornitori',
+      one: '$suppliers fornitore',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      top,
+      locale: localeName,
+      other: 'i $top maggiori',
+      one: 'il maggiore',
+    );
+    return '$_temp0 di $_temp1; $_temp2: $topCost';
   }
 
   @override
@@ -8276,6 +8689,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String biWeek(String week, String year, String from, String to) {
     return 'Settimana $week, $year ($from – $to)';
+  }
+
+  @override
+  String biYearAgoWas(String value) {
+    return 'Anno scorso $value';
   }
 
   @override
@@ -8479,6 +8897,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String billStateWithdrawnFor(String reference) {
     return 'Ritirata: sostituita dalla fattura $reference';
   }
+
+  @override
+  String get billStateWithdrawnShort => 'Ritirata';
 
   @override
   String billSubscription(String pct) {
@@ -10191,6 +10612,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookQualifierOther => 'altri modi di pagamento';
 
   @override
+  String get bookQualifierOwnMoneyIn => 'versato';
+
+  @override
+  String get bookQualifierOwnMoneyOut => 'prelevato';
+
+  @override
   String get bookQualifierRefusedSale => 'contante di una vendita rifiutata';
 
   @override
@@ -10286,6 +10713,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bookRoleOtherIncome => 'Altri proventi';
+
+  @override
+  String get bookRoleOwnMoney => 'Denaro proprio del titolare';
 
   @override
   String get bookRolePrepayments => 'Risconti attivi';
@@ -12185,28 +12615,63 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String capacityKpiOutside(String hours) {
-    return 'Prenotato fuori dalle ore offerte: $hours ore-posto, escluse dal rapporto';
+  String capacityKpiOutside(num count, String hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$hours ore-posto',
+      one: '$hours ora-posto',
+    );
+    return 'Prenotato fuori dalle ore offerte: $_temp0, escluse dal rapporto';
   }
 
   @override
-  String capacityKpiOverlap(String hours) {
-    return 'Prenotato due volte nello stesso momento: $hours ore-posto, contate una volta';
+  String capacityKpiOverlap(num count, String hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$hours ore-posto, contate una volta',
+      one: '$hours ora-posto, contata una volta',
+    );
+    return 'Prenotato due volte nello stesso momento: $_temp0';
   }
 
   @override
-  String capacityKpiPhysical(String hours) {
-    return 'Capacità fisica: $hours ore-posto';
+  String capacityKpiPhysical(num count, String hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$hours ore-posto',
+      one: '$hours ora-posto',
+    );
+    return 'Capacità fisica: $_temp0';
   }
 
   @override
-  String capacityKpiRatio(String reserved, String offered) {
-    return '$reserved su $offered ore-posto prenotate';
+  String capacityKpiRatio(String reserved, num count, String offered) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$offered ore-posto prenotate',
+      one: '$offered ora-posto prenotata',
+    );
+    return '$reserved su $_temp0';
   }
 
   @override
-  String capacityKpiRooms(String count, String reserved, String offered) {
-    return 'Sale senza posti: $count, $reserved su $offered ore-sala prenotate';
+  String capacityKpiRooms(
+    String rooms,
+    String reserved,
+    num count,
+    String offered,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$offered ore-sala prenotate',
+      one: '$offered ora-sala prenotata',
+    );
+    return 'Sale senza posti: $rooms, $reserved su $_temp0';
   }
 
   @override
@@ -13000,6 +13465,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Serve il consenso dello spazio e del docente in Il mio spazio → Scopri → Corsi.';
 
   @override
+  String classNoneHourOver(String day, String time) {
+    return 'Nessuna lezione $day: le $time sono passate.';
+  }
+
+  @override
   String get classNotGiven =>
       'Non applicato, perché la sala è occupata in quel momento:';
 
@@ -13046,6 +13516,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get classRequiresPass => 'È necessario un pass valido';
+
+  @override
+  String classStaysBegun(String day, String time) {
+    return 'La lezione di $day alle $time è iniziata e resta com’è.';
+  }
+
+  @override
+  String classStaysHourOver(String day, String time) {
+    return 'La lezione di $day alle $time resta com’è: il suo nuovo orario è passato.';
+  }
 
   @override
   String get classTeacherConsent =>
@@ -13333,6 +13813,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String closedPageInMenu(String page) {
+    return 'In una finestra larga «$page» non ha una pagina propria: il menu elenca ciò che contiene.';
+  }
+
+  @override
   String get closedPageNotOpen => 'Questa pagina non è aperta per lei.';
 
   @override
@@ -13556,8 +14041,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get compareAll => 'Tutte le impostazioni';
 
   @override
-  String compareCount(String shown, String total) {
-    return '$shown di $total impostazioni';
+  String compareCount(String shown, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total impostazioni',
+      one: '$total impostazione',
+    );
+    return '$shown di $_temp0';
   }
 
   @override
@@ -13720,12 +14211,28 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa attività non usa la funzione a cui appartiene, quindi non è arrivato:';
 
   @override
+  String get configurationLeftHolidays =>
+      'L\'app non conosce ancora i giorni festivi di questo paese. Aggiunga qui i suoi giorni di chiusura:';
+
+  @override
+  String get configurationLeftHolidaysElsewhere =>
+      'I giorni di chiusura di un altro paese sono stati tralasciati. Aggiunga qui i suoi:';
+
+  @override
   String get configurationLeftKeptHere =>
       'Questa attività lo ha indicato e lo mantiene:';
 
   @override
   String get configurationLeftNotCarried =>
       'Una configurazione non porta questo, quindi resta com\'è:';
+
+  @override
+  String get configurationLeftNumberDate =>
+      'I numeri emessi qui mostrano più parti della data rispetto alla configurazione, quindi uno potrebbe ripetersi. Dia prima qui un altro prefisso a queste serie; fino ad allora non viene ripreso nulla:';
+
+  @override
+  String get configurationLeftNumberPair =>
+      'Nella configurazione questi numeri ricominciano più spesso di quanto mostrino la data, quindi uno potrebbe ripetersi. Non viene ripreso nulla:';
 
   @override
   String get configurationLeftOther => 'Questo non è arrivato.';
@@ -13774,22 +14281,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String configurationRefusedPricesFile(String source, String target) {
-    return 'I prezzi non sono stati applicati: questo file è in $source e questa impresa conta in $target.';
+    return 'I prezzi non vengono applicati: questo file è in $source e questa impresa conta in $target.';
   }
 
   @override
   String configurationRefusedPricesTemplate(String source, String target) {
-    return 'I prezzi non sono stati applicati: questo modello è in $source e questa impresa conta in $target.';
+    return 'I prezzi non vengono applicati: questo modello è in $source e questa impresa conta in $target.';
   }
 
   @override
   String configurationRefusedTaxFile(String source, String target) {
-    return 'Le aliquote IVA non sono state applicate: paese di questo file: $source; paese di questa impresa: $target.';
+    return 'Le aliquote IVA non vengono applicate: paese di questo file: $source; paese di questa impresa: $target.';
   }
 
   @override
   String configurationRefusedTaxTemplate(String source, String target) {
-    return 'Le aliquote IVA non sono state applicate: paese di questo modello: $source; paese di questa impresa: $target.';
+    return 'Le aliquote IVA non vengono applicate: paese di questo modello: $source; paese di questa impresa: $target.';
   }
 
   @override
@@ -13806,13 +14313,33 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String configurationRowCurrency(String part, String name) {
+    return '$part: «$name» non arriva. Il suo prezzo è in un\'altra valuta.';
+  }
+
+  @override
   String configurationRowKeptHere(String part) {
     return '$part: ciò che questa attività ha indicato resta com\'è.';
   }
 
   @override
+  String configurationRowNumberDate(String part, String name) {
+    return '$part, $name: i numeri emessi qui mostrano più parti della data rispetto alla configurazione, quindi un numero potrebbe ripetersi. Dia prima qui un altro prefisso a questa serie; fino ad allora questo gruppo non viene applicato.';
+  }
+
+  @override
+  String configurationRowNumberPair(String part, String name) {
+    return '$part, $name: nella configurazione i numeri ricominciano più spesso di quanto mostrino la data, quindi un numero potrebbe ripetersi. Questo gruppo non viene applicato.';
+  }
+
+  @override
   String configurationRowOther(String part, String name) {
     return '$part: «$name» è da controllare.';
+  }
+
+  @override
+  String configurationRowUnlinked(String part, String name) {
+    return '$part: «$name» non arriva. Ciò a cui si riferisce non esiste qui.';
   }
 
   @override
@@ -16872,7 +17399,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoExampleConsultancy => 'Seguire il lavoro di una consulenza';
 
   @override
-  String get demoExampleConsultancyWho => 'Come membro di una consulenza';
+  String get demoExampleConsultancyWho =>
+      'Come titolare di uno studio di consulenza';
 
   @override
   String get demoExampleCoworking => 'Prenotare una scrivania per domani';
@@ -16900,19 +17428,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoExamplePractice => 'Vedere gli appuntamenti del giorno';
 
   @override
-  String get demoExamplePracticeWho => 'Come titolare di uno studio medico';
+  String get demoExamplePracticeWho =>
+      'Come titolare di uno studio professionale';
 
   @override
   String get demoExampleShop => 'Trovare e contare le scorte';
 
   @override
-  String get demoExampleShopWho => 'Come membro di un negozio di alimentari';
+  String get demoExampleShopWho => 'Come titolare di un negozio di alimentari';
 
   @override
   String get demoExampleStudio => 'Pianificare i corsi della settimana';
 
   @override
   String get demoExampleStudioWho => 'Come titolare di uno studio';
+
+  @override
+  String get demoExamplesByTask => 'Altri esempi, per compito';
 
   @override
   String get demoExamplesTitle => 'Oppure inizi con un esempio';
@@ -17228,6 +17760,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get deployEntityTariffs => 'Tariffe';
+
+  @override
+  String get deployEntityUnknown => 'Un\'altra parte della configurazione';
 
   @override
   String get deployEntityValidationRules => 'Regole di convalida';
@@ -18982,8 +19517,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Chiudere prima ogni cassa: una sessione di cassa di questo periodo è ancora aperta.';
 
   @override
-  String dsfinvkExported(String versions, String files, String sha) {
-    return 'Esportato in DSFinV-K $versions: $files file, impronta $sha';
+  String dsfinvkExported(String versions, int files, String sha) {
+    String _temp0 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: '$files file',
+      one: '$files file',
+    );
+    return 'Esportato in DSFinV-K $versions: $_temp0, impronta $sha';
   }
 
   @override
@@ -20913,13 +21454,25 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ha usato tutti i suoi giorni questo mese. Ne chieda altri a un amministratore o richieda mezze giornate extra.';
 
   @override
-  String entitlementDaysLeft(String left) {
-    return '$left giorni rimasti';
+  String entitlementDaysLeft(num days, String left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$left giorni rimasti',
+      one: '$left giorno rimasto',
+    );
+    return '$_temp0';
   }
 
   @override
-  String entitlementDaysUsed(String used, String total) {
-    return '$used di $total giorni usati';
+  String entitlementDaysUsed(String used, num days, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$total giorni usati',
+      one: '$total giorno usato',
+    );
+    return '$used di $_temp0';
   }
 
   @override
@@ -21189,6 +21742,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get erasureStoreProfile =>
       'Il suo profilo: nome, contatti, indirizzo, compleanno, numeri e foto';
+
+  @override
+  String get errorConnectionLost =>
+      'La connessione si è interrotta prima della risposta. Se stava salvando qualcosa, controlli se c\'è già prima di riprovare.';
 
   @override
   String get errorOffline =>
@@ -22844,6 +23401,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportSheetNameBankLineEntries => 'Costi e proventi bancari';
+
+  @override
+  String get exportSheetNameBankLineRecordedParts =>
+      'Pagamenti registrati e accrediti';
 
   @override
   String get exportSheetNameBookAccounts => 'Piano dei conti';
@@ -27101,8 +27662,14 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String goodsDeliverPieces(String named, String needed) {
-    return '$named pezzi scansionati su $needed';
+  String goodsDeliverPieces(String named, int needed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      needed,
+      locale: localeName,
+      other: '$needed pezzi scansionati',
+      one: '$needed pezzo scansionato',
+    );
+    return '$named su $_temp0';
   }
 
   @override
@@ -27340,6 +27907,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String goodsLineAgain(String quantity) {
     return '$quantity sono tornati e vengono inviati di nuovo';
+  }
+
+  @override
+  String goodsLineCredited(String quantity) {
+    return '$quantity accreditati prima della consegna';
   }
 
   @override
@@ -28944,6 +29516,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get helpTopicLegalIdentity => 'Identità legale';
 
   @override
+  String get helpTopicOwnMoney => 'Denaro proprio versato o prelevato';
+
+  @override
+  String get helpTopicPayouts => 'Accredito di un servizio di pagamento';
+
+  @override
   String get helpTopicReadiness => 'ammissibilità';
 
   @override
@@ -30041,11 +30619,23 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String instanceDoctorFactBacklogDetail(
     String overdue,
-    String waiting,
-    String live,
+    int waiting,
+    int live,
     String capacity,
   ) {
-    return '$overdue dei $waiting fatti in attesa hanno più di un periodo di aggiornamento; le relazioni attive sono $live e un periodo ne consegna $capacity.\n        Correzione: aumenti federation.fact_drain_batch (o allunghi il periodo di aggiornamento) in modo che lotto x periodo / 60 superi le relazioni attive.';
+    String _temp0 = intl.Intl.pluralLogic(
+      waiting,
+      locale: localeName,
+      other: 'dei $waiting fatti in attesa hanno',
+      one: 'su $waiting fatto in attesa ha',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      live,
+      locale: localeName,
+      other: 'le relazioni attive sono $live',
+      one: 'la relazione attiva è $live',
+    );
+    return '$overdue $_temp0 più di un periodo di aggiornamento; $_temp1 e un periodo ne consegna $capacity.\n        Correzione: aumenti federation.fact_drain_batch (o allunghi il periodo di aggiornamento) in modo che lotto x periodo / 60 superi le relazioni attive.';
   }
 
   @override
@@ -30711,6 +31301,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get instanceJobKindPass => 'Tessera per i corsi';
 
   @override
+  String instanceJobKindPaymentMessages(String provider) {
+    return 'Messaggi di pagamento di $provider per un\'azienda';
+  }
+
+  @override
   String get instanceJobKindPerson => 'Account utente';
 
   @override
@@ -30923,6 +31518,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get instanceJobReasonOther => 'L\'errore è nel registro del database.';
+
+  @override
+  String get instanceJobReasonPaymentAccessMissing =>
+      'Manca l\'accesso al fornitore dei pagamenti: nessuno può leggere i suoi messaggi su pagamenti e rimborsi. Lo inserisca di nuovo.';
 
   @override
   String get instanceJobReasonRefused =>
@@ -32096,7 +32695,48 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoiceHoldTitle => 'Perché sospendere i solleciti?';
 
   @override
+  String invoiceIntegrityAllBefore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Tutte le $count fatture sono state emesse prima dei controlli di integrità',
+      one: '1 fattura, emessa prima dei controlli di integrità',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String invoiceIntegrityAllVerified(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Integrità verificata: tutte le $count fatture',
+      one: 'Integrità verificata: 1 fattura',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoiceIntegrityAltered => 'Modificata dopo l\'emissione';
+
+  @override
+  String get invoiceIntegrityCheckRest => 'Verifica le altre';
+
+  @override
+  String get invoiceIntegrityChecking =>
+      'Verifica dell’integrità delle fatture in corso…';
+
+  @override
+  String invoiceIntegrityOfAll(int verified, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Integrità verificata: $verified di $count fatture',
+      one: 'Integrità verificata: $verified di 1 fattura',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get invoiceIntegrityUnverifiable =>
@@ -33912,6 +34552,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'Trasmissioni delle fatture elettroniche';
 
   @override
+  String invoicingStateOpenOf(String amount) {
+    return '$amount da pagare';
+  }
+
+  @override
+  String get invoicingStateSettled => 'Saldata';
+
+  @override
+  String invoicingStateSettledOf(String paid, String credited) {
+    return '$paid pagati, $credited accreditati';
+  }
+
+  @override
   String get invoicingStatusAwaitingCustomer =>
       'In attesa della conferma del cliente';
 
@@ -34320,6 +34973,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Fattore: quante unità di magazzino contiene un\'unità di acquisto (12, 0,5 o 1/3)';
 
   @override
+  String get itemGroupPurchaseFactorName =>
+      'Unità di magazzino per unità di acquisto';
+
+  @override
   String get itemGroupPurchaseUnit => 'Unità di acquisto predefinita';
 
   @override
@@ -34366,6 +35023,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get itemGroupReceiveFactor =>
       'Un\'unità ricevuta vale (dell\'unità di magazzino)';
+
+  @override
+  String get itemGroupReceiveFactorName =>
+      'Unità di magazzino per unità ricevuta';
 
   @override
   String get itemGroupReceiveUnit => 'Unità di ricezione delle merci';
@@ -34427,6 +35088,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get itemGroupSaleFactor =>
       'Quanto fa una unità dell\'unità di magazzino (vendita)';
+
+  @override
+  String get itemGroupSaleFactorName => 'Unità di magazzino per unità venduta';
 
   @override
   String get itemGroupSalePrice => 'Prezzo di una alla vendita';
@@ -35497,6 +36161,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String get kioskSigninWhereSwitch => 'Passa';
 
   @override
+  String kioskStillThereBody(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds secondi',
+      one: '$seconds secondo',
+    );
+    return 'Questo modulo si chiude tra $_temp0. Quanto scelto va perso.';
+  }
+
+  @override
+  String get kioskStillThereMore => 'Mi serve più tempo';
+
+  @override
+  String get kioskStillThereTitle => 'È ancora lì?';
+
+  @override
+  String get kioskStillThereYes => 'Sono ancora qui';
+
+  @override
   String get kioskTapHint => 'Tocchi un posto per fare check-in';
 
   @override
@@ -35635,6 +36319,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get lateDepositsTitle =>
       'Acconti pagati dopo la fine della prenotazione';
+
+  @override
+  String get laterPartLoading => 'Caricamento di questa parte di DesKilo…';
+
+  @override
+  String laterPartShare(String percent) {
+    return 'Caricamento di questa parte di DesKilo… $percent';
+  }
 
   @override
   String get leaseActivate => 'Attiva il contratto';
@@ -36672,6 +37364,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get libraryApplyFailed =>
+      'Non è stato possibile applicarlo, e la sua attività resta com\'era. Scelga meno parti o riprovi più tardi.';
+
+  @override
   String get libraryCarriesSettings => 'con le sue impostazioni';
 
   @override
@@ -37017,8 +37713,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get lineAskVariant => 'Scelga una variante';
 
   @override
-  String lineBaseQuantity(String quantity) {
-    return 'Il prezzo vale per $quantity unità';
+  String lineBaseQuantity(num count, String quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$quantity unità',
+      one: '$quantity unità',
+    );
+    return 'Il prezzo vale per $_temp0';
   }
 
   @override
@@ -43665,6 +44367,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get numberSequenceJournalVatDeclaration => 'Dichiarazioni IVA';
 
   @override
+  String numberSequenceLonger(String number) {
+    return 'Da $number in poi i numeri hanno una cifra in più.';
+  }
+
+  @override
   String get numberSequenceNext => 'Prossimo numero';
 
   @override
@@ -43923,6 +44630,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboardingNoVat => 'Non addebita l’IVA';
 
   @override
+  String get onboardingNothingMade =>
+      'Non è stato creato nulla. I dati inseriti sono conservati. Può modificarli e riprovare.';
+
+  @override
   String get onboardingOrdersProjects => 'Preventivi, ordini, progetti';
 
   @override
@@ -44147,8 +44858,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un file non è ancora stato eliminato. Il server riprova da solo.';
 
   @override
-  String operatorRecordsFiles(String rows) {
-    return 'Tutte le $rows registrazioni sono eliminate. I file sono in corso di eliminazione.';
+  String operatorRecordsFiles(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tutte le $rows registrazioni sono eliminate.',
+      one: 'La registrazione è eliminata.',
+    );
+    return '$_temp0 I file sono in corso di eliminazione.';
   }
 
   @override
@@ -44161,13 +44878,36 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il proprietario non ha ricevuto la domanda. Riprovi.';
 
   @override
-  String operatorRecordsRuns(String rows) {
-    return 'I dati vengono eliminati: $rows registrazioni eliminate.';
+  String operatorRecordsRuns(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$rows registrazioni eliminate',
+      one: '$rows registrazione eliminata',
+    );
+    return 'I dati vengono eliminati: $_temp0.';
   }
 
   @override
-  String operatorRecordsSize(String rows, String files) {
-    return 'Ultima copia: $rows registrazioni, $files file.';
+  String operatorRecordsSize(
+    int count,
+    String rows,
+    int fileCount,
+    String files,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$rows registrazioni',
+      one: '$rows registrazione',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      fileCount,
+      locale: localeName,
+      other: '$files file',
+      one: '$files file',
+    );
+    return 'Ultima copia: $_temp0, $_temp1.';
   }
 
   @override
@@ -44323,7 +45063,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String orderDeliverLinesLeft(String left, String ordered) {
-    return 'Consegna · restano $left righe di $ordered';
+    return 'Consegna · restano $left delle $ordered righe';
   }
 
   @override
@@ -44447,6 +45187,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get orderDocName => 'Ordine cliente';
+
+  @override
+  String get orderEditNoDraft =>
+      'Questo ordine non ha una bozza da modificare. La sua pagina mostra che cosa si può cambiare ora.';
 
   @override
   String get orderEditTitle => 'Modifica l\'ordine';
@@ -44894,7 +45638,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String orderStandLinesDelivered(String delivered, String ordered) {
-    return '$delivered righe di $ordered consegnate';
+    return '$delivered delle $ordered righe consegnate';
   }
 
   @override
@@ -45940,6 +46684,20 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get overviewAttentionFewer => 'Mostra meno';
+
+  @override
+  String overviewAttentionMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostra altre $count',
+      one: 'Mostra $count altra',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String overviewAttentionShown(int shown, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       shown,
@@ -46675,8 +47433,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get payConfigSettlementsFetch => 'Recupera i pagamenti';
 
   @override
-  String payConfigSettlementsFetched(String count) {
-    return '$count pagamenti registrati';
+  String payConfigSettlementsFetched(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pagamenti registrati',
+      one: '$count pagamento registrato',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -52029,6 +52793,19 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String publicHolidaysNoList(String country) {
+    return 'L\'app non ha ancora un elenco dei giorni festivi per questo paese: $country.';
+  }
+
+  @override
+  String get publicHolidaysNoListByHand =>
+      'Aggiunga in questa pagina, uno per uno, i giorni in cui è chiuso.';
+
+  @override
+  String get publicHolidaysNoListImport =>
+      'Può importarli da dati aperti e scegliere i giorni che desidera.';
+
+  @override
   String get publicHolidaysNothingToCreate =>
       'Niente da creare: tutti i giorni ci sono già.';
 
@@ -53823,11 +54600,26 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get quotaRequestOnTop => 'Quello che invia ora si aggiunge.';
+
+  @override
   String get quotaRequestPending =>
       'Richiesta inviata — in attesa di convalida.';
 
   @override
   String get quotaRequestTitle => 'Richiedi mezze giornate extra';
+
+  @override
+  String quotaRequestWaiting(int halfDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      halfDays,
+      locale: localeName,
+      other:
+          'Ha già richiesto $halfDays mezze giornate extra per questo mese, in attesa di convalida.',
+      one: 'Ha già richiesto 1 mezza giornata extra per questo mese, in attesa di convalida.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get quoteAmend => 'Modifica';
@@ -54007,6 +54799,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get quoteEditDraft => 'Modifica la bozza';
 
   @override
+  String get quoteEditNoDraft =>
+      'Questo preventivo non ha una bozza da modificare. La sua pagina mostra che cosa si può cambiare ora.';
+
+  @override
   String get quoteEditTitle => 'Modificare il preventivo';
 
   @override
@@ -54135,6 +54931,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get quoteOpenOrder => 'Aprire l\'ordine';
+
+  @override
+  String get quoteOpenQuote => 'Aprire il preventivo';
 
   @override
   String quoteOrderLine(String value) {
@@ -55695,7 +56494,7 @@ class AppLocalizationsIt extends AppLocalizations {
       other: '$shown di $count mostrati',
       one: '$shown di $count mostrato',
     );
-    return '$_temp0 · filtro: $filter ·';
+    return '$_temp0 · filtro: $filter';
   }
 
   @override
@@ -56768,6 +57567,29 @@ class AppLocalizationsIt extends AppLocalizations {
       'Solo una piattaforma francese può portarle le fatture dei suoi fornitori. La scelga come canale e salvi.';
 
   @override
+  String get refusalRecordedPaymentsBill =>
+      'Questa fattura non contiene più la commissione: è cambiata o la usa un altro accredito. Controlli la lista e scelga di nuovo.';
+
+  @override
+  String get refusalRecordedPaymentsChanged =>
+      'Uno di questi pagamenti è cambiato nel frattempo, o lo contiene un altro movimento. Controlli la lista e scelga di nuovo.';
+
+  @override
+  String get refusalRecordedPaymentsDifference =>
+      'L’accredito è inferiore a questi pagamenti. Indichi che la differenza è la commissione, o scelga altri pagamenti.';
+
+  @override
+  String get refusalRecordedPaymentsNone => 'Scelga almeno un pagamento.';
+
+  @override
+  String get refusalRecordedPaymentsNothing =>
+      'Questo movimento non contiene più pagamenti registrati. Forse qualcuno li ha già ritirati.';
+
+  @override
+  String get refusalRecordedPaymentsTooMuch =>
+      'L’accredito supera questi pagamenti. Ne scelga un altro o registri il movimento in altro modo.';
+
+  @override
   String get refusalRequestOfAnother =>
       'Questa richiesta è stata inviata da un’altra persona. Non è stato modificato nulla; la avvii di nuovo Lei.';
 
@@ -56871,6 +57693,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'In questa vendita non c’è nulla da pagare, quindi non ha scontrino. Un carnet o un pass gratuito per le lezioni si consegna dalla pagina della persona.';
 
   @override
+  String get refusalSampleData =>
+      'Questa attività contiene ancora dati di esempio. Li cancelli prima, poi potrà aprire.';
+
+  @override
   String get refusalServerTakesNoBusiness =>
       'Questo server al momento non accetta nuove aziende. Chieda al suo gestore o usi un altro server.';
 
@@ -56953,6 +57779,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionCancelUnknown =>
       'Questa prenotazione non può essere annullata qui.';
+
+  @override
+  String get refusalSessionClassBegun =>
+      'Questa lezione è iniziata. Resta com’è.';
 
   @override
   String get refusalSessionClientName => 'Un nuovo cliente deve avere un nome.';
@@ -57138,6 +57968,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa attività vende i suoi abbonamenti solo ai suoi clienti.';
 
   @override
+  String get refusalSessionHourOver =>
+      'Quell’orario è passato. Scegline uno ancora da venire.';
+
+  @override
   String get refusalSessionLeadTeacher =>
       'Un corso è guidato da un insegnante. Metta un insegnante al primo posto.';
 
@@ -57209,7 +58043,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalSessionNothingToTake =>
-      'Niente di ciò che questa persona possiede paga questa sessione.';
+      'Non c\'è alcun carnet o abbonamento valido per questa sessione.';
 
   @override
   String get refusalSessionOfferExpired =>
@@ -57598,6 +58432,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un carnet si vende alla persona che lo userà: scelga prima il cliente.';
 
   @override
+  String get refusalSessionSaleHolderLeft =>
+      'Un carnet non si vende a una persona che se n\'è andata: non può prenotare nulla. Lo tolga dalla vendita o scelga un altro cliente.';
+
+  @override
   String get refusalSessionSaleReason =>
       'Indica il motivo: una vendita a credito o un\'assegnazione ha bisogno di un motivo.';
 
@@ -57771,6 +58609,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSupplierContact =>
       'Questo contatto del fornitore non può essere salvato: controllare nome, ruolo ed e-mail, oppure chiedere al titolare di ripristinare un ruolo ritirato.';
+
+  @override
+  String get refusalSupplierCreditNoteClosedPeriod =>
+      'Questa nota di credito ha la data di un periodo contabile chiuso, quindi resta. Solo il proprietario può riaprire il periodo.';
+
+  @override
+  String get refusalSupplierCreditNoteUsed =>
+      'Una parte di questa nota di credito ha già pagato un\'altra fattura, o il fornitore l\'ha rimborsata. Annulli prima questa operazione. Nulla è stato modificato.';
 
   @override
   String get refusalSupplierCreditUsedUp =>
@@ -59268,7 +60114,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportFieldMeaningStatusInvoiced =>
-      'Quanto lo spazio ha fatturato';
+      'Quanto lo spazio ha fatturato, note di credito detratte';
 
   @override
   String get reportFieldMeaningStatusMembers =>
@@ -59819,6 +60665,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get requestAccept => 'Accetta';
 
   @override
+  String get requestApprovedMeanwhile =>
+      'La sua richiesta era arrivata ed è già approvata.';
+
+  @override
   String get requestBlock => 'Blocca';
 
   @override
@@ -59866,6 +60716,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get requestIgnore => 'Ignora';
 
   @override
+  String get requestNoLongerStands =>
+      'La sua richiesta era arrivata, ma non è più valida: è stata rifiutata o è terminata. Se la invia di nuovo, è una richiesta nuova.';
+
+  @override
   String get requestPersonAway =>
       'La persona interessata al momento non è attiva. La richiesta attende che lo sia, o che la ritiri chi l\'ha fatta.';
 
@@ -59879,8 +60733,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get requestStandsUnread =>
+      'La sua richiesta è registrata. Non è stato possibile leggere se è ancora in attesa.';
+
+  @override
   String get requestSubjectLeft =>
       'La persona interessata non è stata interpellata: era già uscita.';
+
+  @override
+  String get requestUnanswered =>
+      'La risposta non è arrivata: la sua richiesta potrebbe essere già registrata. La invii di nuovo così com’è: viene registrata una sola volta.';
 
   @override
   String get requestWithdraw => 'Ritira';
@@ -61305,7 +62167,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String salesLinesStillToDeliver(String left, String ordered) {
-    return '$left righe su $ordered ancora da consegnare';
+    return '$left delle $ordered righe ancora da consegnare';
   }
 
   @override
@@ -61437,6 +62299,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get scheduleDaily => 'giornaliera';
+
+  @override
+  String scheduleDetailRefused(String detail) {
+    String _temp0 = intl.Intl.selectLogic(detail, {
+      'vat': 'La spesa ricorrente è registrata, ma la sua IVA non è stata accettata. Corregga l’IVA o non ne scelga nessuna e la invii di nuovo: non viene registrata due volte.',
+      'other': 'La spesa ricorrente è registrata, ma il suo fornitore non è stato accettato. Scelga un altro fornitore o nessuno e la invii di nuovo: non viene registrata due volte.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get scheduleEndsOn => 'Fino al (facoltativo)';
@@ -61985,6 +62856,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'pos, bancomat, terminale delle carte';
 
   @override
+  String get searchWordsSettingBankPayoutFeePercent =>
+      'accredito, servizio di pagamento, commissione, Stripe, PayPal';
+
+  @override
   String get searchWordsSettingBookingCheckInLeewayMinutes =>
       'arrivare prima, in anticipo, arrivo';
 
@@ -62051,6 +62926,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get searchWordsSettingInstanceOldRecords =>
       'vecchi dati, cancellare dopo il trasferimento, azienda trasferita';
+
+  @override
+  String get searchWordsSettingKioskFormPatience =>
+      'il tablet si blocca, il modulo scompare, inattivo, ci sei ancora';
+
+  @override
+  String get searchWordsSettingKpiFewDays =>
+      'confronto, percentuale, mese precedente, cifre, panoramica';
 
   @override
   String get searchWordsSettingLocaleDefaultCurrency =>
@@ -64153,9 +65036,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionPlannerCancelDate => 'Annulla questa data';
 
   @override
-  String get sessionPlannerCancelled => 'Annullata';
-
-  @override
   String sessionPlannerChangeCancelled(String service, String date) {
     return '$service del $date: annullato';
   }
@@ -65165,6 +66045,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionRosterNone => 'Nessun corso in questo giorno.';
 
   @override
+  String get sessionRosterNoneMine => 'In questo giorno non tiene corsi.';
+
+  @override
   String get sessionRosterNotSent => 'Non ancora inviato';
 
   @override
@@ -65208,6 +66091,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionRosterSendAgain => 'Invia di nuovo';
+
+  @override
+  String sessionRosterShowOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostra altri $count corsi',
+      one: 'Mostra $count altro corso',
+    );
+    return '$_temp0';
+  }
 
   @override
   String sessionRosterSpoken(
@@ -66168,6 +67062,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quanti giorni prima di un pagamento può essere stata emessa la sua fattura per essere proposta in base al solo importo e al pagatore. Un versamento di un fornitore di pagamenti è proposto quando il giorno previsto dista al massimo altrettanti giorni dal pagamento. Conferma sempre una persona.';
 
   @override
+  String get settingHintBankPayoutFeePercent =>
+      'Un accredito di un servizio di pagamento viene proposto per i pagamenti registrati a mano quando la differenza non supera questa quota. Può sempre scegliere i pagamenti da sé.';
+
+  @override
   String get settingHintBiBatchMaxRequests =>
       'Il numero massimo di cifre che una pagina di report può chiedere in una sola lettura. Una pagina che ne richiede di più viene divisa in più letture; un lotto più grande è rifiutato per intero.';
 
@@ -66464,8 +67362,20 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quando un’attività si è trasferita su un altro server, i suoi dati restano qui, chiusi. Dopo questi giorni si chiede al proprietario se si possono cancellare. Senza un sì, restano.';
 
   @override
+  String get settingHintKioskFormAnswerSeconds =>
+      'Tempo in cui la domanda attende una risposta. Poi il modulo si chiude con tutto ciò che vi era stato scelto. Con uno screen reader attende quanto il modulo è rimasto senza tocchi.';
+
+  @override
+  String get settingHintKioskFormQuietSeconds =>
+      'Tempo senza tocchi dopo il quale un modulo aperto sul tablet condiviso chiede se c’è ancora qualcuno.';
+
+  @override
   String get settingHintKpiCapacityRangeDays =>
       'Fissato dalla piattaforma: il periodo più lungo che un indicatore di capacità può coprire. Delimita la richiesta.';
+
+  @override
+  String get settingHintKpiFewDays =>
+      'Quando più della metà di un mese viene fatturata o incassata in questo numero di giorni, il mese in corso è mostrato con l\'importo del mese precedente, senza percentuale.';
 
   @override
   String get settingHintKpiFinanceRangeMonths =>
@@ -66585,7 +67495,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingHintPresenceResyncAfterAwayMinutes =>
-      'Minuti in cui l\'app deve essere rimasta fuori vista (in background, una scheda nascosta, un chiosco in standby) prima di rileggere tutto ciò che mostra al ritorno. Cambiare finestra non rilegge mai; una connessione in diretta persa rilegge sempre.';
+      'Minuti in cui l\'app deve essere rimasta fuori vista (in background, una scheda nascosta, un chiosco in standby) prima di rileggere tutto ciò che mostra al ritorno. Cambiare finestra non rilegge mai; una connessione in diretta persa rilegge sempre. Un elenco senza aggiornamento in diretta, come gli ordini di acquisto o i movimenti bancari, viene riletto anche quando si apre la sua pagina ed è più vecchio.';
 
   @override
   String get settingHintPrivacyMemberSelfService =>
@@ -67056,6 +67966,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Pagamento senza riferimento: confronto con fatture degli ultimi';
 
   @override
+  String get settingLabelBankPayoutFeePercent =>
+      'Commissione massima per proporre un accredito';
+
+  @override
   String get settingLabelBiBatchMaxRequests => 'Cifre per lettura di report';
 
   @override
@@ -67327,8 +68241,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'Giorni prima di chiedere al proprietario dei vecchi dati';
 
   @override
+  String get settingLabelKioskFormAnswerSeconds =>
+      'Chiosco: si chiude dopo la domanda';
+
+  @override
+  String get settingLabelKioskFormQuietSeconds => 'Chiosco: chiede dopo';
+
+  @override
   String get settingLabelKpiCapacityRangeDays =>
       'Periodo dell’indicatore di capacità';
+
+  @override
+  String get settingLabelKpiFewDays =>
+      'Giorni in cui cade la maggior parte di un mese';
 
   @override
   String get settingLabelKpiFinanceRangeMonths =>
@@ -67959,46 +68884,150 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get settingUnitAttempts => 'tentativi';
+  String settingUnitAttempts(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tentativi',
+      one: 'tentativo',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitBytes => 'byte';
+  String settingUnitBytes(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'byte',
+      one: 'byte',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitCards => 'schede';
+  String settingUnitCards(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'schede',
+      one: 'scheda',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitCells => 'celle';
+  String settingUnitCells(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'celle',
+      one: 'cella',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitCharacters => 'caratteri';
+  String settingUnitCharacters(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'caratteri',
+      one: 'carattere',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitCurrencyUnits => 'unità monetarie';
+  String settingUnitCurrencyUnits(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'unità monetarie',
+      one: 'unità monetaria',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitDays => 'giorni';
+  String settingUnitDays(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'giorni',
+      one: 'giorno',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitEntries => 'voci';
+  String settingUnitEntries(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'voci',
+      one: 'voce',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitHours => 'ore';
+  String settingUnitHours(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ore',
+      one: 'ora',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get settingUnitMilliseconds => 'ms';
 
   @override
-  String get settingUnitMinutes => 'minuti';
+  String settingUnitMinutes(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'minuti',
+      one: 'minuto',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitMonths => 'mesi';
+  String settingUnitMonths(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'mesi',
+      one: 'mese',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitMs => 'millisecondi';
+  String settingUnitMs(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'millisecondi',
+      one: 'millisecondo',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitPages => 'pagine';
+  String settingUnitPages(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'pagine',
+      one: 'pagina',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get settingUnitPerDay => 'al giorno';
@@ -68013,22 +69042,70 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingUnitPlaceCode => 'codice di ubicazione';
 
   @override
-  String get settingUnitQuarters => 'trimestri';
+  String settingUnitQuarters(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'trimestri',
+      one: 'trimestre',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitRequests => 'richieste';
+  String settingUnitRequests(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'richieste',
+      one: 'richiesta',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitRows => 'righe';
+  String settingUnitRows(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'righe',
+      one: 'riga',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitSeconds => 'secondi';
+  String settingUnitSeconds(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'secondi',
+      one: 'secondo',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitSpans => 'intervalli';
+  String settingUnitSpans(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'intervalli',
+      one: 'intervallo',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get settingUnitTags => 'etichette';
+  String settingUnitTags(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'etichette',
+      one: 'etichetta',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get settingUnitUrl => 'indirizzo';
@@ -68037,7 +69114,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingUnitUrlTemplate => 'modello di indirizzo';
 
   @override
-  String get settingUnitYears => 'anni';
+  String settingUnitYears(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'anni',
+      one: 'anno',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get settingUseStandard => 'Usare il valore standard';
@@ -68995,8 +70080,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'app invia ogni promemoria da sola una volta al giorno, per l\'importo ancora dovuto.';
 
   @override
-  String setupGrowRemindersFirst(String days) {
-    return 'Promemoria 1: una volta trascorsi i $days giorni per pagare.';
+  String setupGrowRemindersFirst(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'trascorsi i $days giorni',
+      one: 'trascorso il $days giorno',
+    );
+    return 'Promemoria 1: una volta $_temp0 per pagare.';
   }
 
   @override
@@ -69004,8 +70095,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Lei invia ogni promemoria personalmente; l\'app mostra quando ne è dovuto uno.';
 
   @override
-  String setupGrowRemindersNext(String level, String days) {
-    return 'Promemoria $level: $days giorni dopo il precedente.';
+  String setupGrowRemindersNext(String level, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days giorni',
+      one: '$days giorno',
+    );
+    return 'Promemoria $level: $_temp0 dopo il precedente.';
   }
 
   @override
@@ -69281,7 +70378,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupLaunchGoLiveBody =>
-      'La Sua configurazione viene copiata nella Sua attività reale, dove i membri la vedono subito. Prenotazioni, fatture e pagamenti fatti lì sono reali e non si possono annullare. Nella schermata successiva sceglie cosa copiare.';
+      'La Sua configurazione viene copiata nella Sua attività reale, dove i membri la vedono subito. Prenotazioni, fatture e pagamenti fatti lì sono reali e non si possono annullare. Lì sceglie cosa copiare.';
 
   @override
   String get setupLaunchGoLiveConfirm => 'Continui verso la distribuzione';
@@ -69319,6 +70416,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get setupLaunchOperator => 'Solo il Suo operatore può farlo:';
 
   @override
+  String get setupLaunchOwnerOnly =>
+      'Solo il proprietario o un comproprietario può aprire questa attività.';
+
+  @override
   String get setupLaunchPublicOff =>
       'Nulla della Sua attività è ancora pubblico.';
 
@@ -69327,13 +70428,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'La Sua pagina pubblica è visibile a tutti.';
 
   @override
+  String get setupLaunchRealSideNotOpen =>
+      'Questa attività di prova ha un lato reale a cui Lei non ha accesso. Solo chi appartiene a entrambi i lati può aprire.';
+
+  @override
   String get setupLaunchReport => 'Copi il rapporto di preparazione';
 
   @override
   String get setupLaunchReportTitle => 'Rapporto di preparazione';
 
   @override
-  String get setupLaunchTitle => 'Verifichi e apra';
+  String get setupLaunchTitle => 'Controlla e apri';
 
   @override
   String get setupLevelNameAssistantOff => 'Spento';
@@ -71277,6 +72382,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get spaceActTimeMoved =>
+      'L\'orario scelto è passato. Questo è il prossimo possibile.';
+
+  @override
   String get spaceAlreadyCheckedInHere =>
       'È già registrato qui. Scelga « Registra l\'uscita » per liberare il posto.';
 
@@ -72144,16 +73253,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String standaloneUnitDaysCount(num count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
+  String standaloneUnitDaysCount(num count, String quantity) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString giorni',
-      one: '$countString giorno',
+      other: '$quantity giorni',
+      one: '$quantity giorno',
     );
     return '$_temp0';
   }
@@ -72162,31 +73267,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get standaloneUnitFlatRate => 'forfait';
 
   @override
-  String standaloneUnitFlatRatesCount(num count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
+  String standaloneUnitFlatRatesCount(num count, String quantity) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString forfait',
-      one: '$countString forfait',
+      other: '$quantity forfait',
+      one: '$quantity forfait',
     );
     return '$_temp0';
   }
 
   @override
-  String standaloneUnitHalfDaysCount(num count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
+  String standaloneUnitHalfDaysCount(num count, String quantity) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString mezze giornate',
-      one: '$countString mezza giornata',
+      other: '$quantity mezze giornate',
+      one: '$quantity mezza giornata',
     );
     return '$_temp0';
   }
@@ -72195,16 +73292,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get standaloneUnitHour => 'ora';
 
   @override
-  String standaloneUnitHoursCount(num count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
+  String standaloneUnitHoursCount(num count, String quantity) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString ore',
-      one: '$countString ora',
+      other: '$quantity ore',
+      one: '$quantity ora',
     );
     return '$_temp0';
   }
@@ -72213,31 +73306,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get standaloneUnitJob => 'forfait';
 
   @override
-  String standaloneUnitJobsCount(num count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
+  String standaloneUnitJobsCount(num count, String quantity) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString lavori',
-      one: '$countString lavoro',
+      other: '$quantity lavori',
+      one: '$quantity lavoro',
     );
     return '$_temp0';
   }
 
   @override
-  String standaloneUnitMonthsCount(num count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
+  String standaloneUnitMonthsCount(num count, String quantity) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString mesi',
-      one: '$countString mese',
+      other: '$quantity mesi',
+      one: '$quantity mese',
     );
     return '$_temp0';
   }
@@ -72246,46 +73331,34 @@ class AppLocalizationsIt extends AppLocalizations {
   String get standaloneUnitPiece => 'pezzo';
 
   @override
-  String standaloneUnitPiecesCount(num count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
+  String standaloneUnitPiecesCount(num count, String quantity) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString pezzi',
-      one: '$countString pezzo',
+      other: '$quantity pezzi',
+      one: '$quantity pezzo',
     );
     return '$_temp0';
   }
 
   @override
-  String standaloneUnitWeeksCount(num count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
+  String standaloneUnitWeeksCount(num count, String quantity) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString settimane',
-      one: '$countString settimana',
+      other: '$quantity settimane',
+      one: '$quantity settimana',
     );
     return '$_temp0';
   }
 
   @override
-  String standaloneUnitYearsCount(num count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
+  String standaloneUnitYearsCount(num count, String quantity) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString anni',
-      one: '$countString anno',
+      other: '$quantity anni',
+      one: '$quantity anno',
     );
     return '$_temp0';
   }
@@ -72350,7 +73423,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get statusAwaiting => 'In attesa';
 
   @override
-  String get statusCreditNotes => 'Note di credito';
+  String get statusCreditNotes => 'Note di credito detratte';
 
   @override
   String get statusCredits => 'Crediti concessi';
@@ -72369,7 +73442,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get statusNetExplanation =>
-      'Questo subtotale è costituito dagli importi fatturati meno note di credito, rimborsi e crediti. Non è un utile né un saldo bancario. I pagamenti abbinati e ricevuti si sovrappongono e non devono essere sommati.';
+      'Questo subtotale è quanto è stato fatturato, con le note di credito già detratte, meno rimborsi e crediti. Non è un utile né un saldo bancario. I pagamenti abbinati e ricevuti si sovrappongono e non devono essere sommati.';
 
   @override
   String get statusPaymentsMatched => 'Pagamenti abbinati';
@@ -73104,8 +74177,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockExpiryAny => 'Qualsiasi';
 
   @override
-  String stockExpiryCut(String rows) {
-    return 'Il rapporto è tagliato a $rows righe: restringa la data, il luogo o il gruppo.';
+  String stockExpiryCut(int rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      rows,
+      locale: localeName,
+      other: '$rows righe',
+      one: '$rows riga',
+    );
+    return 'Il rapporto è tagliato a $_temp0: restringa la data, il luogo o il gruppo.';
   }
 
   @override
@@ -74919,6 +75998,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String stockReorderGroupLineNeeded(
+    String item,
+    String quantity,
+    String site,
+    String needed,
+  ) {
+    return '$item: $quantity per $site (fabbisogno: $needed)';
+  }
+
+  @override
   String stockReorderInDrafts(String drafted) {
     return '$drafted in bozze d\'ordine';
   }
@@ -75062,8 +76151,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockRequiredSupplier => 'Scegliere un fornitore.';
 
   @override
-  String stockReversalAgainAccepted(String quantity, String unit) {
-    return 'Il cliente ha accettato il resto: si possono inviare di nuovo al massimo $quantity $unit. Se ne riprende di più, lo faccia in un reso a parte con «La questione è chiusa».';
+  String stockReversalAgainAccepted(String quantity) {
+    return 'Il cliente ha accettato il resto: si possono inviare di nuovo al massimo $quantity. Se ne riprende di più, lo faccia in un reso a parte con «La questione è chiusa».';
   }
 
   @override
@@ -75141,8 +76230,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String stockReversalEntry(String kind, String quantity, String unit) {
-    return '$kind: $quantity $unit';
+  String stockReversalEntry(String kind, String quantity) {
+    return '$kind: $quantity';
   }
 
   @override
@@ -75170,8 +76259,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Se esista una nota di credito per questo movimento non è mostrato qui: il denaro si corregge a parte.';
 
   @override
-  String stockReversalMoreThanRemains(String quantity, String unit) {
-    return 'Si possono ancora annullare al massimo $quantity $unit.';
+  String stockReversalMoreThanRemains(String quantity) {
+    return 'Si possono ancora annullare al massimo $quantity.';
   }
 
   @override
@@ -75182,8 +76271,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockReversalNote => 'Nota (facoltativa)';
 
   @override
-  String stockReversalRemaining(String quantity, String unit, String reversed) {
-    return 'Si può ancora annullare: $quantity $unit · già annullato: $reversed';
+  String stockReversalRemaining(String quantity, String reversed) {
+    return 'Si può ancora annullare: $quantity · già annullato: $reversed';
   }
 
   @override
@@ -75193,11 +76282,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String stockReversalSource(
     String item,
     String quantity,
-    String unit,
     String from,
     String to,
   ) {
-    return '$item: $quantity $unit, $from → $to';
+    return '$item: $quantity, $from → $to';
   }
 
   @override
@@ -75246,8 +76334,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Inserisca un numero intero di millisecondi nell’intervallo consentito.';
 
   @override
-  String stockScanLast(String item, String quantity, String unit) {
-    return '$item: $quantity $unit';
+  String stockScanLast(String item, String quantity) {
+    return '$item: $quantity';
   }
 
   @override
@@ -75563,13 +76651,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Sono mostrate solo le prime corrispondenze.';
 
   @override
-  String stockTransferLine(
-    String item,
-    String left,
-    String unit,
-    String loaded,
-  ) {
-    return '$item: $left $unit in viaggio su $loaded';
+  String stockTransferLine(String item, String left, String loaded) {
+    return '$item: $left in viaggio su $loaded';
   }
 
   @override
@@ -76367,9 +77450,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteFor => 'Per che cosa è la nota di credito?';
+
+  @override
   String supplierCreditNoteForBill(String reference) {
     return 'Per la fattura $reference';
   }
+
+  @override
+  String get supplierCreditNoteForGoods => 'Merce restituita';
+
+  @override
+  String get supplierCreditNoteForPrice => 'Il prezzo';
 
   @override
   String get supplierCreditNoteHint =>
@@ -76413,6 +77505,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supplierCreditNotePaidBills => 'Fatture pagate';
 
   @override
+  String get supplierCreditNotePriceAmount => 'Importo senza IVA';
+
+  @override
+  String get supplierCreditNotePriceHint => 'Nessuna merce viene restituita';
+
+  @override
   String get supplierCreditNoteQuantity => 'Quantità stornata';
 
   @override
@@ -76426,6 +77524,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supplierCreditNoteSaveApply => 'Salva e applica';
 
   @override
+  String supplierCreditNoteSoldLess(String amount) {
+    return 'La merce venduta o usata nel frattempo è costata $amount in meno.';
+  }
+
+  @override
   String get supplierCreditNoteStateApplied => 'Applicata';
 
   @override
@@ -76435,9 +77538,39 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supplierCreditNoteStateWithdrawn => 'Ritirata';
 
   @override
+  String get supplierCreditNoteStockAtOrder =>
+      'Il valore del magazzino non cambia: la merce è contata al prezzo dell\'ordine.';
+
+  @override
+  String supplierCreditNoteStockLess(String amount) {
+    return 'La merce in magazzino vale $amount in meno.';
+  }
+
+  @override
+  String get supplierCreditNoteStockSame =>
+      'Il valore del magazzino non cambia.';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'Il fornitore Le dovrà $amount';
   }
+
+  @override
+  String get supplierCreditNoteTakeBack => 'Annulla la nota di credito';
+
+  @override
+  String get supplierCreditNoteTakeBackNote =>
+      'La fattura, il magazzino e la contabilità tornano com\'erano prima della nota di credito.';
+
+  @override
+  String get supplierCreditNoteTakeBackReason => 'Perché viene annullata?';
+
+  @override
+  String get supplierCreditNoteTakeBackRefused =>
+      'La nota di credito non è stata annullata. Nulla è stato modificato.';
+
+  @override
+  String get supplierCreditNoteTakenBack => 'Nota di credito annullata';
 
   @override
   String get supplierCreditNoteTitle => 'Nota di credito di un fornitore';
@@ -82314,8 +83447,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String tillLotOnHand(String quantity, String unit) {
-    return '$quantity $unit disponibili';
+  String tillLotOnHand(String quantity) {
+    return '$quantity disponibili';
   }
 
   @override
@@ -82445,6 +83578,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillOfflineReasonOther =>
       'Le regole della cassa l\'hanno rifiutata.';
+
+  @override
+  String get tillOfflineReasonPass =>
+      'Contiene un carnet, e nessuno era indicato per usarlo.';
 
   @override
   String get tillOfflineReasonPrice =>
@@ -82884,13 +84021,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String tillReceiptLine(
-    String label,
-    String quantity,
-    String unit,
-    String amount,
-  ) {
-    return '$label: $quantity $unit  $amount';
+  String tillReceiptLine(String label, String quantity, String amount) {
+    return '$label: $quantity  $amount';
   }
 
   @override
@@ -84999,7 +86131,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String vatDeclPeriodNote(String period) {
-    return 'Periodicità: $period. Può modificarla in Identità legale e fatturazione elettronica.';
+    return 'DesKilo prepara la dichiarazione; la presenta l’attività stessa. Periodicità: $period. Può modificarla in Identità legale e fatturazione elettronica.';
   }
 
   @override
@@ -85018,9 +86150,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get vatDeclRegimeGate =>
       'Le dichiarazioni esistono solo sotto il regime soggetto a IVA — lo configuri nelle impostazioni IVA.';
-
-  @override
-  String get vatDeclScreenTitle => 'Preparazione della dichiarazione IVA';
 
   @override
   String get vatDeclSeller => 'Venditore';

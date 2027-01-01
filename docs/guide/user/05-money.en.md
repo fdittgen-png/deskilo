@@ -599,6 +599,7 @@ A supplier takes back part of a bill, for example goods you rejected, and you wa
 **Good to know**
 
 - **You may not apply it yourself?** Then only **Save draft** is there, and the form says who can apply it. That person opens the draft in **Purchases** and taps **Apply to its bill**. Recording needs **Capture supplier bills**, applying needs **Approve expenses**.
+- **Did the supplier only lower the price?** At that line, choose **The price** under **What is the credit for?** and enter the **Amount before VAT**: no goods go back, and the page of the credit note says whether the goods in stock are worth less.
 - **A bill on hold** is released by itself once what it still charges agrees with the goods you accepted.
 - **A paid bill** stays paid: the supplier owes you what the credit note takes back. When the money arrives, choose the credit note at that movement: see [Map the bank movements](help:user.money.bank.lines).
 - **The bill and its credit notes name each other.** The bill lists them under **Credit notes of this bill**, each as **Applied**, **Not applied yet** or **Withdrawn**; the credit note names the bill it corrects. Tap one to open it. While a draft already takes back all the rejected goods, the order shows **Open the draft credit note** instead.
@@ -988,16 +989,17 @@ Each movement of an imported statement waits until a person says what it is. A s
 9. Interest, or other money in that pays no invoice: tap the movement, then **Not an invoice**. Under **Interest or other income** tap the button that names the amount, such as **Book €4.20 as Interest or other income**. An income with VAT needs an invoice: **Open Invoices** takes you there.
 10. A movement like an earlier one: below it stands *As last time*, with the day and what it was then, and a button that does the same again, such as **Book €18.90 as Bank charges**. One press is enough, and nothing is booked without it. A cost is booked this way without VAT. A category that is no longer in use is only named: choose another one.
 11. A movement you cannot explain yet: tap it, then **Not an invoice** and **Set aside**. **What it is** already says **To clarify**. Write in the **Note** what you have to find out and tap **Set aside**. The movement stays to do and stands with its note at the top of the list. When you know what it is, tap it and decide it like any other.
-12. A tax, a transfer between own accounts or a private movement: tap the movement, then **Not an invoice** and **Set aside**. Under **What it is** choose **Tax**, **Transfer between own accounts**, **Private** or **Other**, add a **Note** (needed for **Other**) and tap **Set aside**. A note you typed one step before is already there.
+12. A tax, a transfer between own accounts or a private movement: tap the movement, then **Not an invoice** and **Set aside**. Under **What it is** choose **Tax**, **Transfer between own accounts**, **Private** or **Other**, add a **Note** (needed for **Other**) and tap **Set aside**. A note you typed one step before is already there. Your own money that you put into the business or took out of it is not set aside but booked: see [Own money put in or taken out](help:user.money.bank.own).
 13. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
 14. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap the button that names the amount. A credit note paid back in several parts is listed once for each part: every movement pays back one part, and DesKilo shows what is still to pay back.
 15. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
-16. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
+16. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices. When the text of the movement names an open invoice, that invoice comes first; the return is then under **Not an invoice**, **A payment that came back**.
 17. Money in that a supplier pays back: tap the movement. **Money a supplier pays back?** lists what your suppliers still owe from their credit notes, the payer's first, each with its amount: *Refund of Fibre Nord, credit note GS-7*. Tap the one it pays back and the movement is matched, or **Decide otherwise** to go on to the other choices. On a wide window the same credit notes stand beside the movement, above the invoices.
 18. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](app:/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
 19. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
 20. Cash of a till that somebody brought to the bank: tap the movement. **Cash brought from a till?** lists the closings of the tills whose cash has not arrived yet, each with its till, its day and its amount. One that fits is marked **Suggested: the amount and the day fit**; tap it, or another one. Where none stands out, tap **Not an invoice** and **Cash from a till arrived** to see them all. A movement can bring the cash of several closings, and one closing can arrive in several movements. What is left of the movement can only be booked with **Book the rest as income**. Tap the movement again and **Undo the match with the till** to take it back.
 21. What the bank paid for card sales of the till: tap the movement, choose the days it pays and tap **Mark these days as paid**. The whole way, with the bank's charge and a rest still to come, is under [Card sales of the till](help:user.money.bank.cards).
+22. What a payment service such as PayPal paid out for payments you recorded yourself: tap the movement, check the payments it holds, say that the missing part is the fee and tap **Assign these payments**. The whole way is under [A payout of a payment service](help:user.money.bank.payouts).
 
 A bank charge, its category already chosen:
 
@@ -1070,6 +1072,57 @@ The bank of your card terminal pays the card sales some days later, several days
 - **Did you book such a payment as "Interest or other income" before?** Then the sale counts twice. Undo that booking first: tap the movement, then the undo symbol beside the entry. After that choose the days here.
 - When the bank has not paid a day after ten days, **Does the period add up?** names it. Your workspace settings can change the number of days, and how far back days are offered.
 - It needs **Issue invoices & match payments**. If two people match the same movement at the same time, it is only paid once.
+
+<!-- anchor: user.money.bank.payouts -->
+### A payout of a payment service
+
+**Audience:** Administrator · Owner
+
+Customers pay by PayPal, by card or with another service, and you record each payment on its day. Days later the service pays several of them out together, less its fee. The payments already count, and here you only say which of them this payout holds. So nothing counts as income twice, and the fee is a cost.
+
+**Steps**
+
+1. Record each payment on the day the customer paid, with its way such as **PayPal**: see [Match a payment received](help:user.invoicing.payments).
+2. Open [Bank statements](app:/money/bank) and tap the payout. If one choice of payments fits its amount less a small fee, **Payout of payments already recorded** opens by itself with these payments chosen. Otherwise tap **Not an invoice**, then **Payout of payments already recorded**. On a wide window the payments that fit stand beside the movement.
+3. Tick the payments this payout holds. Below them stands what you have chosen and what arrived.
+4. If less arrived, tick **The payment service kept €2.57 as its fee: book it as a cost**.
+5. Tap **Assign these payments**.
+
+**Good to know**
+
+- An example: €78.20 and €60.00 were paid by PayPal, and PayPal pays out €135.63. Choose both payments and the fee of €2.57. The invoices stay paid, your income stays as it was, and the fee stands under **Bank charges**.
+- **The bill of the service is already recorded.** When a paid bill for bank charges could hold this fee, DesKilo asks which is true: book the fee now, or **It is already recorded** with the bill. Named in the bill, the fee is not booked a second time.
+- If more arrived than the payments you chose, choose a further one. DesKilo never books the difference by itself.
+- Payments are proposed up to a fee of 10 percent. **Largest fee when proposing a payout** in the settings of the workspace changes it. You can always choose the payments yourself.
+- Cash is not in the list, nor a payment another movement already brought. For a service connected to DesKilo use **A provider's payout arrived**: its report names the payments.
+- **To take it back**, tap the movement again, give a reason and tap **Take back**. The movement is open again and a fee booked with it is removed; the payments and a bill stay. This is not possible inside a closed period of the books.
+- **Did you book such a payout as "Interest or other income" before?** Then it counts twice. Undo that booking first: tap the movement, then the undo symbol beside the entry. After that choose the payments here.
+- It needs **Issue invoices & match payments**.
+
+<!-- anchor: user.money.bank.own -->
+### Own money put in or taken out
+
+**Audience:** Administrator · Owner
+
+You put your own money into the business, or take some of it for yourself. That is no income and no cost. Booked here, it stands in your books, and the bank account in the accounting file ends at the balance your bank names.
+
+**Steps**
+
+1. Open [Bank statements](app:/money/bank) and tap the movement.
+2. Tap **Not an invoice**. For money that came in, tap **Own money put in**. For money that left, tap **Own money taken out**.
+3. Read which account it goes to in the books. When none is chosen yet, the page says so. Tap **Complete the accounts**, add the suggested account or choose another one beside **Own money of the owner**, and go back.
+4. Add a **Note** if you like, and tap the button that names the amount, such as **Book €5,000.00 as Own money put in**.
+
+**Good to know**
+
+- It changes no result and no VAT return. The figures of the business name it beside income and costs and count it in neither.
+- The suggested account depends on your country and on the **Legal form** in [Legal identity & e-invoicing](app:/legal-identity). It is a suggestion: ask your accountant. Nothing goes to an account nobody chose. Until one is chosen, a file for the accountant that holds own money is not made and says why.
+- A movement you set aside as **Private** before stays as it is and is not in the books. To have it there, tap it and book it as own money. No other movement changes.
+- To take it back, tap the movement, then the undo symbol beside the entry, and say why. Inside a closed period of the books nothing is booked and nothing is taken back. Money in needs **Issue invoices & match payments**, money out needs **Record payments to members**.
+
+> **Careful** Money that goes from one bank account of the business to another is not own money. Tap the movement that left and pair the two: see [Map the bank movements](help:user.money.bank.lines).
+
+**See also:** [The books](help:user.invoicing.chart-of-accounts) · [Map the bank movements](help:user.money.bank.lines)
 
 <!-- anchor: user.money.use.catalogue -->
 ### Passes and memberships catalogue
@@ -1913,7 +1966,7 @@ An order may wait unfinished as a quote does: **Save draft** keeps it, the page 
 
 A confirmed order never changes. Under **Corrections**, **Amend** opens another revision to edit and confirm, **Discard the draft** drops a revision you no longer want (an order never confirmed is gone with it), and **Cancel the order** withdraws a confirmed order, with the reason you give. An order that was confirmed is never deleted. Every line keeps the price it was confirmed at, also when you change its quantity, its day or its text. Only a new line, or one whose item, variant or unit you change, takes the configured price of the day. To give a kept line the price of the day, choose **Use the configured price** under its price.
 
-**Where it stands.** An order that is not confirmed yet reads **Open**, a withdrawn one **Cancelled**. A confirmed order says in the first line of its page and in the list what was delivered and what is still to pay, for example **12 of 20 delivered · not invoiced** or **Delivered · INV-0098, €288.00 to pay**, and **Done** once everything is delivered and paid. An order of services alone says nothing of a delivery, and goods in different units are counted as lines. An order whose amendment is not confirmed yet reads **Revision 2 in draft** in the list and **Confirmed · change open** on its page: its confirmed revision holds until the change is confirmed or discarded. The chips above the list filter by state and say how many orders each holds. On the order, **History** tells who created it, opened each change, confirmed each revision, delivered, invoiced or cancelled it, and when, newest first; **Show earlier** adds the events before those shown. A delivery and the invoice named there are links: the delivery leads to its row on the same page, the invoice to its own page.
+**Where it stands.** An order that is not confirmed yet reads **Open**, a withdrawn one **Cancelled**. A confirmed order says in the first line of its page and, on a phone, on its card in the list what was delivered and what is still to pay, for example **12 of 20 delivered · not invoiced** or **Delivered · INV-0098, €288.00 to pay**, and **Done** once everything is delivered and paid. In the table of a wider window the state is one word, such as **Confirmed**, **Invoiced** or **Done**; what was delivered and what is still to pay stand in the columns **Delivery** and **Payment**, or in the menu **⋯** of the row where the window has no room for them. An order of services alone says nothing of a delivery, and goods in different units are counted as lines. An order whose amendment is not confirmed yet reads **Revision 2 in draft** in the list and **Confirmed · change open** on its page: its confirmed revision holds until the change is confirmed or discarded. The chips above the list filter by state and say how many orders each holds. On the order, **History** tells who created it, opened each change, confirmed each revision, delivered, invoiced or cancelled it, and when, newest first; **Show earlier** adds the events before those shown. A delivery and the invoice named there are links: the delivery leads to its row on the same page, the invoice to its own page.
 
 **From the accepted quote to the paid invoice.** The page of a quote and of an order offers the step that comes next as its filled button, and another step you may take beside it. A sent quote offers **Record the answer**. An accepted quote with goods offers **Create the order** while sales orders are on, with **Invoice this quote** beside it; one with services alone offers **Invoice this quote** first. A confirmed order with goods left offers, for example, **Deliver · 12 of 20 left**, with **Invoice this order** beside it; with nothing left, or with services alone, it offers **Invoice this order**. An order invoiced and delivered offers **Open the invoice**. Who may not issue invoices finds no button for these steps: the page names the next one and says who can do it.
 
@@ -2298,7 +2351,7 @@ On a quote and on an invoice without a month, each line can be picked from your 
 
 You invoice goods now and hand them over later, all at once or in parts, or you deliver them on an accepted quote before you invoice it.
 
-With **Goods deliveries** on (under the goods ledger), issuing an invoice takes nothing out of the store: each goods line keeps its quantity **To deliver**. The issued invoice and the accepted quote list their goods lines with what is left of each, and someone who issues invoices presses **Deliver**, types what leaves now on each line and confirms. A line takes no more than is left; a quantity of zero is simply not delivered. The goods leave the store with the delivery, the same way the invoice used to take them, and the deliveries are listed under the lines. Goods delivered on a quote count when the quote becomes its invoice, which then takes nothing out again. Crediting a line brings back only what was delivered. When you cancel the invoice, you say for each delivered line whether its goods are back: see [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
+With **Goods deliveries** on (under the goods ledger), issuing an invoice takes nothing out of the store: each goods line keeps its quantity **To deliver**. The issued invoice and the accepted quote list their goods lines with what is left of each, and someone who issues invoices presses **Deliver**, types what leaves now on each line and confirms. A line takes no more than is left; a quantity of zero is simply not delivered. The goods leave the store with the delivery, the same way the invoice used to take them, and the deliveries are listed under the lines. Goods delivered on a quote count when the quote becomes its invoice, which then takes nothing out again. A credit note on a line takes first what has not left yet: nothing comes back for it, the line says how many were **credited before they left**, and there is as much less to deliver. Only what goes beyond that comes back from the customer. When you cancel the invoice, you say for each delivered line whether its goods are back: see [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
 
 Some customers want a code of their own on every unit they receive. You switch that on at the customer’s own code for the article: on the article’s page under **Customers' codes** or in the customer’s record under **Own codes**, open the code, switch on **Preferred code** and then **A code on each unit**. Under such a line the delivery sheet then shows **Code of each unit** and how many are there, for instance 2 of 3: scan or type one code and press Enter, then the next, or paste a whole list. The codes are the customer’s numbering, so they are not looked up among yours; each may stand once in a delivery, and as many are needed as units leave. Afterwards the line in the list of **Deliveries** says, for instance, 3 codes; open them to copy them together or choose **Print labels**: one label for each unit with the item’s name and the code as a barcode, on the label sizes you already use, without a price. A code that fits no barcode is printed as text, and the window says so first. In the Demo, Atelier Lumi wants a code on each mug.
 
@@ -2905,7 +2958,7 @@ Each widget sits on the grid of the width chosen above it. Long press a widget a
 
 At the till these follow the sale. **Total and change** shows the total to pay, and the change once a sale is paid in cash. The basket shows how many lines the sale has and what they come to; you change the lines in the basket beside the keys. **Suggested cash notes** offers the notes a customer may hand over: tap one and the sale is paid in cash with it, and the till says the change. The scan field sits in its widget; a layout without one keeps the scan field above the keys.
 
-**Studio passes** shows a key for each pass, trial or single session the business sells at the till, when the **Session passes** feature is on. A product shows only once it names the item it is **Sold at the till as** (Master data › Passes and memberships). A tap rings it up like an item; choose the customer first, because the pass becomes theirs when the sale is paid.
+**Studio passes** shows a key for each pass, trial or single session the business sells at the till, when the **Session passes** feature is on. A product shows only once it names the item it is **Sold at the till as** (Master data › Passes and memberships). A tap rings it up like an item; choose the customer first, because the pass becomes theirs when the sale is paid. A pass is not sold to a customer who left the business: the till says so before the payment.
 
 <!-- anchor: user.money.till-layout.preview -->
 #### Preview
@@ -2919,7 +2972,7 @@ The preview shows the page at the chosen width as the till lays it out, with the
 
 You sell at the counter and the connection is lost: you want to go on selling, and to know that nothing is lost or counted twice.
 
-Turn on **Selling offline, cash only** (it needs the till sessions feature). When a call to the server gets no answer, the till says **Offline — cash only. Sales are kept on this device and sent when the connection returns.** and goes on selling for cash only, at the prices it held when it was last online, and an item the till holds no price for is not sold. Each sale is kept on the device under the next number of its till session; the receipt reads **Recorded offline** with that number and **Not signed. It is sent to the server when the connection returns.** - it has no receipt number until the server has received it.
+Turn on **Selling offline, cash only** (it needs the till sessions feature). When a call to the server gets no answer, the till says **Offline — cash only. Sales are kept on this device and sent when the connection returns.** and goes on selling for cash only, at the prices it held when it was last online, and an item the till holds no price for is not sold. A pass is not sold either, because a sale kept on the device names no customer to hold it. Each sale is kept on the device under the next number of its till session; the receipt reads **Recorded offline** with that number and **Not signed. It is sent to the server when the connection returns.** - it has no receipt number until the server has received it.
 
 The till looks for its connection again by itself, and **Look for the connection now** does it at once. When the connection is back, the sales are sent in order, each under the number it was made with, so a sale already received is never counted twice. The till then says how many were recorded and, for each sale the server refused, why (for example the price changed beyond what is allowed, or the item is no longer sold); the cash of a refused sale stays in the drawer count. If the session was closed meanwhile, the till says: "The session was closed: these sales stay on the device for a manager." The sales stay on the device until a manager has dealt with them.
 

@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/backend/open_requests.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -89,6 +90,9 @@ class StandaloneInvoiceScreen extends ConsumerStatefulWidget {
 
 class _State extends ConsumerState<StandaloneInvoiceScreen> {
   StandaloneSaved? _projectBasis;
+
+  /// The save that makes a new draft, asked for again by its request while its answer is missing.
+  final _firstSave = FirstSave<StandaloneDraft, CheckedDraft>((draft) => draft.content);
   final _doc = CommercialDocumentDraft();
 
   /// The one issue attempt: the checked invoice, what is missing, the request, an answer that did not come.
@@ -257,7 +261,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     final draft = _draft(ref.read(businessDayProvider), _attempt.basis ?? _projectBasis);
     if (draft == null) return;
     _priceMoved = false;
-    await _attempt.check(() => ref.read(standaloneIssuanceProvider).check(workspaceId: workspaceId, draft: draft));
+    await _attempt.check(() => ref.read(standaloneIssuanceProvider).check(workspaceId: workspaceId, draft: draft, first: _firstSave));
     if (!mounted) return;
     setState(() => _doc.takeMissing(_attempt.missing, const []));
     // the identities the server kept for the lines, so the next save keeps them
@@ -450,7 +454,8 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       key: const ValueKey('standalone-missing'),
       icon: Icons.error_outline,
       text: [
-        if (_attempt.missing.isEmpty) l.standaloneInvoiceRefused else standaloneMissingSentence(l, _attempt.missing),
+        if (_attempt.checkUnreached && _projectBasis == null) l.requestUnanswered // the next check finds the draft
+        else if (_attempt.missing.isEmpty) l.standaloneInvoiceRefused else standaloneMissingSentence(l, _attempt.missing),
         ?way.note,
       ].join('\n'),
       actionLabel: way.label ?? (_doc.firstAsk == null ? null : l.draftShowMissing),

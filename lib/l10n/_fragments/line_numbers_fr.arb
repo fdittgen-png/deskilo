@@ -2,7 +2,7 @@
   "lineMore": "Plus sur cette ligne",
   "lineMoreSet": "Plus sur cette ligne. Renseigné : {what}",
   "lineLess": "Fermer les détails de cette ligne",
-  "lineBaseQuantity": "Le prix vaut pour {quantity} unités",
+  "lineBaseQuantity": "Le prix vaut pour {count, plural, =0{{quantity} unité} one{{quantity} unité} other{{quantity} unités}}",
   "lineMoreParts": "Livraison partielle",
   "lineNumberLabel": "N° de ligne",
   "@lineNumberLabel": {

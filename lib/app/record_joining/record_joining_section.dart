@@ -28,7 +28,7 @@ import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
-import '../person_roles/person_roles.dart' show PersonKey;
+import '../person_roles/person_roles.dart' show PersonKey, PersonRoles;
 import 'record_join_task.dart';
 import 'record_join_words.dart';
 import 'record_joining_providers.dart';
@@ -73,6 +73,14 @@ class RecordJoiningSection extends ConsumerWidget {
     AppSnack.success(context, context.l10n.recordSeparated(name));
   }
 
+  /// Whether the reader, who has [rights], may join this record with another one and take a joining back.
+  bool _mayChange(WidgetRef ref, Set<WorkspacePermission> rights) =>
+      rights.contains(WorkspacePermission.manageBillingCustomers) &&
+      // names are invented while the app is filmed: nobody is joined by one
+      !ref.watch(recordingPrivacyProvider) &&
+      // somebody else decides about a person's own record
+      ref.watch(myMemberProvider).settled?.id != who.personId;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final rights = ref.watch(myPermissionsProvider);
@@ -80,17 +88,15 @@ class RecordJoiningSection extends ConsumerWidget {
     if (!on || !rights.contains(WorkspacePermission.manageMembers)) return const SizedBox.shrink();
     final member = ref.watch(workspaceMembersProvider).settled?.where((m) => m.id == who.personId).firstOrNull;
     if (member?.isKiosk ?? false) return const SizedBox.shrink();
+    // the roles stand above and grow line by line: the button below them comes once it will not move under the finger
+    if (PersonRoles.watch(ref, who).reading) return const SizedBox.shrink();
     final l10n = context.l10n;
     final list = openRecordJoiningsProvider(who.workspaceId);
     final read = ref.watch(list);
     final joinings = read.settled ?? const <RecordJoining>[]; // empty-ok: a failed read is said below
     final named = ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     final names = named.settled ?? const <String, String>{}; // empty-ok: a record without a name is named by its number
-    final mayChange = rights.contains(WorkspacePermission.manageBillingCustomers) &&
-        // names are invented while the app is filmed: nobody is joined by one
-        !ref.watch(recordingPrivacyProvider) &&
-        // somebody else decides about a person's own record
-        ref.watch(myMemberProvider).settled?.id != who.personId;
+    final mayChange = _mayChange(ref, rights);
     final mayJoin = mayChange && !joinings.any((j) => j.goes == who.personId);
     final here = [for (final j in joinings) if (j.stays == who.personId) j];
     final failed = read.hasError && !read.isLoading; // #4414 kept: the shared banner below says it

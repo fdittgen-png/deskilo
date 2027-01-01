@@ -1,7 +1,7 @@
 {
   "featureSessionPassesTitle": "Cartes de séances",
   "featureSessionPassesDesc": "Ce qui paie une séance : cartes, essais, séances à l'unité et abonnements qu'une personne détient, consommés par la réservation dans l'ordre que l'entreprise fixe ; une carte peut être gelée pour des dates.",
-  "refusalSessionNothingToTake": "Rien de ce que cette personne détient ne paie cette séance.",
+  "refusalSessionNothingToTake": "Aucune carte ni aucun abonnement valable ne paie cette séance.",
   "refusalSessionFreezeOverlap": "Ces dates chevauchent un gel de la même carte.",
   "refusalSessionFreezePast": "Un gel commence aujourd'hui ou plus tard.",
   "refusalSessionFreezeRefused": "Cette carte ne peut pas être gelée pour ces dates.",
@@ -43,6 +43,7 @@
   "@refusalSessionSaleHolder": {
     "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
   },
+  "refusalSessionSaleHolderLeft": "Une carte ne se vend pas à une personne qui est partie : elle ne peut rien réserver avec. Retirez-la de la vente ou choisissez un autre client.",
   "refusalSessionSaleWhole": "Une carte se vend entière : une ou plusieurs, jamais une fraction.",
   "@refusalSessionSaleWhole": {
     "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"

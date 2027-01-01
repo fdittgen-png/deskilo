@@ -730,7 +730,7 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Professionisti**: vedi [Professionisti](help:user.sessions.practitioners).
 
-**Serie di numerazione**: come ogni registro numera i suoi documenti (prefisso, data, cifre, azzeramento del contatore), quando la funzione **Serie di numerazione** è attiva e ha **Gestire tariffe e regole di fatturazione**. La scheda apre [Serie di numerazione](app:/settings/number-sequences).
+**Serie di numerazione**: come ogni registro numera i suoi documenti (prefisso, data, cifre, azzeramento del contatore), quando la funzione **Serie di numerazione** è attiva e ha **Gestire tariffe e regole di fatturazione**. La scheda apre [Serie di numerazione](app:/settings/number-sequences). Quando una serie ha quasi esaurito le sue cifre, la sua scheda dice da quale numero in poi ne hanno una in più.
 
 **Politiche di conservazione** e **Archivi di dati**, quando l’attività tiene i propri registri della privacy (vedi [Registri della privacy](help:user.workspace.settings.privacy-records)).
 
@@ -893,6 +893,7 @@ Una settimana non è come le altre: manca un insegnante, una sala è occupata, s
 
 - Chi ha prenotato la data che Lei sposta segue la lezione e viene avvisato una volta, a meno che gli **Avvisi di sessione** siano disattivati. In **Rivedi** può scegliere altrimenti: **Lasciare la lezione com’era**, **Spostarla con le persone iscritte** o **Annullarla per le persone iscritte**, che restituisce ciò che ha pagato il loro posto. Una modifica per ogni settimana lascia come sono le date già prenotate.
 - **Pubblica** applica tutte le modifiche o nessuna: se una non va più bene, la bozza resta e la nomina. Dopo, un elenco nomina le lezioni prenotate che sono rimaste, spostate o annullate, e ogni data che non è stata modificata perché la sua sala è occupata.
+- Una lezione iniziata resta com’è, con le sue persone e ciò che ha pagato i loro posti, e nessuna lezione va a un orario già passato: **Rivedi** la nomina, con giorno e ora, prima che Lei pubblichi.
 - **Copia la settimana scorsa** aggiunge ogni lezione della settimana precedente che l'orario non riporta da sé. Una lezione già copiata non viene copiata di nuovo.
 - **Per progetto** dà a ogni progetto una riga con il suo lavoro datato; un tocco apre il progetto. È offerto a chi emette fatture dalle Vendite.
 
@@ -2045,6 +2046,7 @@ Vuole un tablet vicino alla porta dove le persone fanno il check-in con un badge
 - In modalità chiosco il tablet mostra solo la piantina. Per uscirne si riavvia il tablet. Per far tornare l'account un normale membro, usi **Dispositivo chiosco** sotto **Impostazioni** sul dispositivo oppure **Riporta il chiosco a membro** in **Membri e piani**.
 - La scheda che si apre indica la regola che segue. In un giorno di chiusura il chiosco mostra subito *Lo spazio è chiuso oggi*.
 - Il badge è la conferma: identifica il membro, esegue l'azione e la schermata si svuota per la persona successiva. Un posto occupato da un'altra persona mostra chi lo occupa e rimanda all'app.
+- Nessuno trova le scelte della persona di prima. Dopo un minuto senza tocchi la scheda aperta chiede **È ancora lì?** e si chiude 15 secondi dopo (entrambi i tempi si impostano nel passo [Chiosco e badge](app:/setup/step/kiosk) della configurazione); **Mi serve più tempo** la tiene aperta più a lungo. La prenotazione parte dall'ora che è, anche se la scheda è aperta da molto, e dopo un badge non riconosciuto tutto ciò che si era scelto è ancora lì.
 - Dove l'azienda decide sugli spazi interi, un piano prenotato sul tablet attende questa decisione, come nell'app. Il tablet mostra allora **Prenotato. L'azienda deve ancora decidere.**
 - I badge hanno le proprie funzionalità, **Badge RFID / NFC** e i badge QR, entrambe sotto **Modalità chiosco**.
 - Un tablet a muro non può essere mostrato qui: il chiosco si avvia solo su un dispositivo contrassegnato come tale.
@@ -2301,6 +2303,8 @@ Vuole usare una configurazione preparata senza perdere ciò che ha. Un'anteprima
 
 - Ciò che ha creato Lei con lo stesso nome resta com'è, e l'anteprima lo nomina.
 - Quando ha rinominato o rimosso qualcosa che una versione precedente aveva portato, l'anteprima lo nomina sotto «Rinominato o rimosso qui». Selezioni quella parte e arriva di nuovo, accanto a ciò che ha già.
+- Una funzione che usa non viene mai disattivata. Ciò che la configurazione ha di attivo si attiva.
+- Sopra il pulsante l'app dice che cosa non arriva: i prezzi in un'altra valuta e le aliquote IVA di un altro paese. Le cose stesse arrivano; scelga poi la loro aliquota IVA.
 - Ciò che arriva senza prezzo resta disattivato finché non ne imposta uno. Dopo, **Non applicato** nomina ciò che non è arrivato, e **Ancora da fare qui** ciò che resta da fare.
 - Quando c'è una versione più recente, la scheda lo dice e nomina la versione che usa. **Vedi le novità** apre la stessa anteprima: nulla si aggiorna da solo. Un posto che nella nuova versione ha un altro nome arriva accanto a quello vecchio.
 

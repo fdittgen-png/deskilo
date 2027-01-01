@@ -11,8 +11,8 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
 import '../bank_unmatch_in.dart' show demoRecordMatchPayment;
+import '../demo_answered_requests.dart';
 import '../demo_money.dart';
-import 'demo_credit_note_refund.dart';
 import 'demo_invoice_payment.dart';
 import 'demo_issuing.dart';
 import 'demo_payment_apply.dart';
@@ -35,7 +35,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
   /// names its buyers: a test fake only, every Demo space names them (#3674,
   /// #4833: the fixture check refuses a space that does not).
   ({String name, String address}) _buyerOf(String memberId) =>
-      _m.invoiceQueries.buyers.of?.call(memberId) ??
+      _m.invoiceQueries.buyers.named(memberId) ??
       (
         name: memberId == 'member-1' ? 'Flo' : 'Ana',
         address: '1 Rue Test, 34120 Pézenas',
@@ -178,7 +178,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
     return receipts[key] = id;
   }
 
-  @override
+  /// What the Demo's command under a request id does to the invoice.
   Future<void> voidInvoice(String invoiceId) async {
     final i = _m.invoices.indexWhere((inv) => inv.id == invoiceId);
     if (i < 0) throw StateError('unknown invoice');
@@ -211,7 +211,8 @@ class DemoInvoiceCommands implements InvoiceCommands {
   }
 
   @override
-  Future<void> remindInvoice(String invoiceId) async {
+  Future<void> remindInvoice(String invoiceId, {required String requestId}) async {
+    if (_reminded.answerTo(requestId, invoiceId) != null) return;
     final invoice = _m.invoices.where((i) => i.id == invoiceId).firstOrNull;
     if (invoice == null) throw StateError('unknown invoice');
     if (invoice.isVoided) throw const PostgrestException(message: 'invoice is voided', code: DkCode.dki03);
@@ -228,14 +229,11 @@ class DemoInvoiceCommands implements InvoiceCommands {
     final history = _m.invoiceReminders.putIfAbsent(invoiceId, () => []);
     _m.reminderAmounts[(invoiceId, history.length)] = (cents: due, currency: invoice.currency);
     history.add(_m.clock());
+    _reminded.keep(requestId, invoiceId, invoiceId);
   }
 
-  @override
-  Future<void> settleCreditInvoice(String invoiceId, {String note = ''}) async {
-    final invoice = _m.invoices.where((i) => i.id == invoiceId).firstOrNull;
-    if (invoice == null) throw StateError('unknown invoice');
-    demoRefundPay(_m, invoice, text: note);
-  }
+  /// The reminders recorded, by the request of each.
+  final _reminded = DemoAnsweredRequests<String>();
 
   @override
   Future<String> settleInvoices({

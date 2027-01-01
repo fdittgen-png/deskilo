@@ -13,17 +13,25 @@
   "biDataNotRecorded": "Non enregistré",
   "biDataNotApplicable": "Aucune capacité applicable",
   "biComparisonUnqualified": "Évolution indisponible : une période contient des données partielles ou anciennes.",
-  "biSeatHoursFree": "{hours} heures-sièges non réservées",
+  "biSeatHoursFree": "{count, plural, =0{{hours} heure-siège non réservée} one{{hours} heure-siège non réservée} other{{hours} heures-sièges non réservées}}",
   "@biSeatHoursFree": {
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
     }
   },
-  "biSeatHoursBlocked": "{hours} heures-sièges bloquées",
+  "biSeatHoursBlocked": "{count, plural, =0{{hours} heure-siège bloquée} one{{hours} heure-siège bloquée} other{{hours} heures-sièges bloquées}}",
   "@biSeatHoursBlocked": {
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
@@ -37,5 +45,5 @@
       }
     }
   },
-  "statusNetExplanation": "Ce sous-total correspond aux montants facturés moins les avoirs, remboursements et crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés."
+  "statusNetExplanation": "Ce sous-total est le montant facturé, avoirs déjà déduits, moins les remboursements et les crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés."
 }

@@ -20,7 +20,7 @@
 // functions, its words) stands in the code of its function and is handed in
 // as a [MailDocument]; nothing of it comes from the request.
 
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { readBoundedText } from "./body.ts";
 import { env as readEnv, KEYS } from "./config.ts";
 import { CORS, preflight } from "./cors.ts";

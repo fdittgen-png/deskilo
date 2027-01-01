@@ -8,9 +8,14 @@
   "@settingGroupKpi": {
     "description": "#2487 settings: Settings group title."
   },
-  "settingUnitMonths": "months",
+  "settingUnitMonths": "{count, plural, one{month} other{months}}",
   "@settingUnitMonths": {
-    "description": "#2487 settings: Unit."
+    "description": "#2487 settings: Unit.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
   "settingLabelReadinessRecentExportDays": "An export of the data counts as recent for",
   "@settingLabelReadinessRecentExportDays": {
@@ -80,9 +85,14 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
-  "settingUnitYears": "years",
+  "settingUnitYears": "{count, plural, one{year} other{years}}",
   "@settingUnitYears": {
-    "description": "#2571 retention settings"
+    "description": "#2571 retention settings; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
   "settingLabelPurchaseSingleApproval": "One person may approve a bill below",
   "@settingLabelPurchaseSingleApproval": {
@@ -100,9 +110,14 @@
   "@settingHintPurchasePaymentChecker": {
     "description": "#2574 maker-checker settings"
   },
-  "settingUnitCurrencyUnits": "currency units",
+  "settingUnitCurrencyUnits": "{count, plural, one{currency unit} other{currency units}}",
   "@settingUnitCurrencyUnits": {
-    "description": "#2574 maker-checker settings"
+    "description": "#2574 maker-checker settings; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
   "settingLabelAssetsValuationMaxRows": "Valuation rows per batch",
   "@settingLabelAssetsValuationMaxRows": {
@@ -116,9 +131,14 @@
   "@settingUnitPlaceCode": {
     "description": "#4433 the unit of the selling place setting: a place is named by its code"
   },
-  "settingUnitRows": "rows",
+  "settingUnitRows": "{count, plural, one{row} other{rows}}",
   "@settingUnitRows": {
-    "description": "#2576 valuation settings"
+    "description": "#2576 valuation settings; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
   "settingLabelBiBatchMaxRequests": "Figures per report read",
   "@settingLabelBiBatchMaxRequests": {
@@ -128,9 +148,14 @@
   "@settingHintBiBatchMaxRequests": {
     "description": "#2578 BI settings"
   },
-  "settingUnitRequests": "requests",
+  "settingUnitRequests": "{count, plural, one{request} other{requests}}",
   "@settingUnitRequests": {
-    "description": "#2578 BI settings"
+    "description": "#2578 BI settings; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
   "settingLabelBiReportMaxPages": "Pages per report",
   "@settingLabelBiReportMaxPages": {
@@ -156,16 +181,31 @@
   "@settingHintBiReportMaxBytes": {
     "description": "#2579 report limits"
   },
-  "settingUnitPages": "pages",
+  "settingUnitPages": "{count, plural, one{page} other{pages}}",
   "@settingUnitPages": {
-    "description": "#2579 report limits"
+    "description": "#2579 report limits; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitCards": "cards",
+  "settingUnitCards": "{count, plural, one{card} other{cards}}",
   "@settingUnitCards": {
-    "description": "#2579 report limits"
+    "description": "#2579 report limits; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitBytes": "bytes",
+  "settingUnitBytes": "{count, plural, one{byte} other{bytes}}",
   "@settingUnitBytes": {
-    "description": "#2579 report limits"
+    "description": "#2579 report limits; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   }
 }

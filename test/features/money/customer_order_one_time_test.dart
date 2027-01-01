@@ -89,13 +89,15 @@ _open(
   Set<WorkspaceFeature> features = _on,
   bool recording = false,
   Future<void> Function(FakeCustomerOrderRepository orders, String workspaceId)? before,
+  FakeCustomerOrderRepository? repository,
 }) async {
   tester.view.physicalSize = const Size(900, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final customers = _SlowCustomers();
   final recorder = recordingSwitch(start: recording);
-  final orders = FakeCustomerOrderRepository(clock: () => DateTime(2026, 12, 21, 9))..oneTimeCustomers = customers;
+  final orders = (repository ?? FakeCustomerOrderRepository(clock: () => DateTime(2026, 12, 21, 9)))
+    ..oneTimeCustomers = customers;
   final router = GoRouter(
     routes: [
       GoRoute(path: '/', builder: (_, _) => screen),
@@ -149,6 +151,27 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await tester.ensureVisible(find.byKey(ValueKey(key)));
   await tester.tap(find.byKey(ValueKey(key)));
   await _settle(tester);
+}
+
+/// The Demo's orders; while [loses] the order is saved and the answer does not come.
+class _LostOrders extends FakeCustomerOrderRepository {
+  _LostOrders() : super(clock: () => DateTime(2026, 12, 21, 9));
+
+  bool loses = true;
+  final ids = <String?>[];
+
+  @override
+  Future<OrderSaved> saveDraft(
+    String workspaceId, {
+    required OrderDraftInput input,
+    String? orderId,
+    int? expectedVersion,
+  }) async {
+    if (orderId == null) ids.add(input.requestId);
+    final saved = await super.saveDraft(workspaceId, input: input, orderId: orderId, expectedVersion: expectedVersion);
+    if (loses) throw TimeoutException('the answer is lost');
+    return saved;
+  }
 }
 
 void main() {
@@ -207,6 +230,29 @@ void main() {
     expect(after.where((c) => c.oneTime).single.draft.street, '2 quai d\'Alger');
     expect(after, hasLength(2));
   });
+
+  for (final edits in [false, true]) {
+    testWidgets('saved again after a lost answer${edits ? ' and a correction' : ''} there is one order and one customer', (
+      tester,
+    ) async {
+      final orders = _LostOrders();
+      final setup = await _open(tester, const CustomerOrderEditorScreen(orderId: newOrderId), repository: orders);
+      await _tap(tester, 'order-one-time-switch');
+      await _type(tester, 'billing-customer-last-name', 'Martin');
+      await _type(tester, 'billing-customer-city', 'Sète');
+      await _tap(tester, 'order-save-draft');
+      expect(find.text(_en.requestUnanswered), findsWidgets);
+      orders.loses = false;
+      if (edits) await _type(tester, 'billing-customer-city', 'Pezenas');
+      await _tap(tester, 'order-save-draft');
+      expect(find.text(_en.draftSavedMissing('1', _en.lineAskText)), findsOneWidget);
+      expect(orders.ids, hasLength(2));
+      expect(orders.ids.toSet(), hasLength(1));
+      expect((await orders.orders(setup.workspaceId)).orders, hasLength(1));
+      final made = setup.customers.of(setup.workspaceId).where((c) => c.oneTime);
+      expect(made.single.draft.city, edits ? 'Pezenas' : 'Sète');
+    });
+  }
 
   testWidgets('a retail order opens on the one-time customer\'s form', (tester) async {
     await _open(tester, const CustomerOrderEditorScreen(orderId: newOrderId));

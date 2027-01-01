@@ -13,17 +13,25 @@
   "biDataNotRecorded": "Non registrato",
   "biDataNotApplicable": "Nessuna capacità applicabile",
   "biComparisonUnqualified": "Variazione non disponibile: un periodo contiene dati parziali o non aggiornati.",
-  "biSeatHoursFree": "{hours} ore-posto non prenotate",
+  "biSeatHoursFree": "{count, plural, one{{hours} ora-posto non prenotata} other{{hours} ore-posto non prenotate}}",
   "@biSeatHoursFree": {
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
     }
   },
-  "biSeatHoursBlocked": "{hours} ore-posto bloccate",
+  "biSeatHoursBlocked": "{count, plural, one{{hours} ora-posto bloccata} other{{hours} ore-posto bloccate}}",
   "@biSeatHoursBlocked": {
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
@@ -37,5 +45,5 @@
       }
     }
   },
-  "statusNetExplanation": "Questo subtotale è costituito dagli importi fatturati meno note di credito, rimborsi e crediti. Non è un utile né un saldo bancario. I pagamenti abbinati e ricevuti si sovrappongono e non devono essere sommati."
+  "statusNetExplanation": "Questo subtotale è quanto è stato fatturato, con le note di credito già detratte, meno rimborsi e crediti. Non è un utile né un saldo bancario. I pagamenti abbinati e ricevuti si sovrappongono e non devono essere sommati."
 }

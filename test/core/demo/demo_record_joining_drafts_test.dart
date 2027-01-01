@@ -40,6 +40,7 @@ void main() {
     addTearDown(look.dispose);
     ws = (await look.read(currentWorkspaceProvider.future))!.id;
     joinings = look.read(recordJoiningsProvider) as DemoRecordJoinings;
+    (look.read(billingCustomerRepositoryProvider) as FakeBillingCustomerRepository).seed(ws, demoDelormeAgain);
     quotes = look.read(customerQuoteRepositoryProvider) as FakeCustomerQuoteRepository;
     addresses = (look.read(billingCustomerRepositoryProvider) as FakeBillingCustomerRepository).addresses;
   });

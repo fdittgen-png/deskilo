@@ -1,5 +1,5 @@
 {
-  "setupLaunchTitle": "Verifichi e apra",
+  "setupLaunchTitle": "Controlla e apri",
   "@setupLaunchTitle": {
     "description": "#2876 setup launch: setupLaunchTitle"
   },
@@ -63,7 +63,7 @@
   "@setupLaunchGoLiveTitle": {
     "description": "#2876 setup launch: setupLaunchGoLiveTitle"
   },
-  "setupLaunchGoLiveBody": "La Sua configurazione viene copiata nella Sua attività reale, dove i membri la vedono subito. Prenotazioni, fatture e pagamenti fatti lì sono reali e non si possono annullare. Nella schermata successiva sceglie cosa copiare.",
+  "setupLaunchGoLiveBody": "La Sua configurazione viene copiata nella Sua attività reale, dove i membri la vedono subito. Prenotazioni, fatture e pagamenti fatti lì sono reali e non si possono annullare. Lì sceglie cosa copiare.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -83,5 +83,17 @@
   "@setupLaunchCannot": {
     "description": "#2876 setup launch: setupLaunchCannot"
   },
-  "setupLaunchOpenLower": "Aprire solo con {milestone}"
+  "setupLaunchOpenLower": "Aprire solo con {milestone}",
+  "setupLaunchOwnerOnly": "Solo il proprietario o un comproprietario può aprire questa attività.",
+  "@setupLaunchOwnerOnly": {
+    "description": "Check and go live, in the place of the button: the person may configure the business but does not own it"
+  },
+  "setupLaunchRealSideNotOpen": "Questa attività di prova ha un lato reale a cui Lei non ha accesso. Solo chi appartiene a entrambi i lati può aprire.",
+  "@setupLaunchRealSideNotOpen": {
+    "description": "Check and go live of a test business in a pair, in the place of the button: the person is not in its real side"
+  },
+  "refusalSampleData": "Questa attività contiene ancora dati di esempio. Li cancelli prima, poi potrà aprire.",
+  "@refusalSampleData": {
+    "description": "Check and go live, above the button that clears the sample data; also why declaring the business real was refused"
+  }
 }

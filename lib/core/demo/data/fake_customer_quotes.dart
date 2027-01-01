@@ -9,6 +9,8 @@
 //
 // #4718 -- the repository is a thin facade: the state and the tests' switches live in DemoQuoteBook, which it
 // extends; the seeds, the drafting, the decisions and the conversion are units under quotes/.
+import 'dart:convert';
+import 'demo_answered_requests.dart';
 import 'fake_customer_orders.dart' show DemoQuoteForOrder;
 import 'quotes/demo_quote_book.dart';
 import 'quotes/demo_quote_conversion.dart';
@@ -32,6 +34,10 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
   late final _seeds = DemoQuoteSeeds(this);
   late final _drafting = DemoQuoteDrafting(this);
   late final _decisions = DemoQuoteDecisions(this);
+
+  /// The new quotes, by the request that made each.
+  final _madeBy = DemoAnsweredRequests<QuoteSaved>();
+
   late final _conversion = DemoQuoteConversion(this);
 
   /// The deposits of these quotes, asked and issued through the space's money.
@@ -146,14 +152,12 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
   @override
   Future<List<CustomerQuote>> quotes(String workspaceId) async {
     check('quotes');
-    await started();
     return [for (final q in of(workspaceId).reversed) view(workspaceId, q)];
   }
 
   @override
   Future<CustomerQuote> quote(String workspaceId, String quoteId) async {
     check('quote');
-    await started();
     return view(workspaceId, find(workspaceId, quoteId));
   }
 
@@ -165,12 +169,18 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
     int? expectedVersion,
   }) async {
     check('saveDraft', write: true);
-    return _drafting.save(
+    final id = quoteId == null ? input.requestId : null;
+    final content = (workspaceId, jsonEncode(input.toWire()));
+    if (id != null) {
+      if (_madeBy.answerTo(id, content) case final had?) return had;
+    }
+    final saved = await _drafting.save(
       workspaceId,
       input,
       quoteId: quoteId,
       expectedVersion: expectedVersion,
     );
+    return id == null ? saved : _madeBy.keep(id, content, saved);
   }
 
   @override

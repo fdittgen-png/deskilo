@@ -5,6 +5,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../demo_answered_requests.dart';
 import '../demo_money.dart';
 import 'demo_contract_periods.dart';
 
@@ -46,6 +47,9 @@ class DemoExpenses implements ExpenseRepository {
 
   /// #5203 -- the contracts of the business saved, by the request that saved each.
   final _contractRequests = <String, String>{};
+
+  /// The recurring expenses people set up, by the request that made each.
+  final _scheduleRequests = DemoAnsweredRequests<String>();
 
   @override
   Future<String> distributeExpense({
@@ -114,41 +118,37 @@ class DemoExpenses implements ExpenseRepository {
   }
 
   @override
-  Future<String> createExpenseSchedule({
-    required String workspaceId,
-    required String title,
-    required int amountCents,
-    required DateTime startsOn,
-    required ScheduleUnit unit,
-    int every = 1,
-    int? repeatCount,
-    DateTime? endsOn,
-    String description = '',
+  Future<String> createExpenseSchedule(
+    String workspaceId,
+    ExpenseScheduleDraft draft, {
+    required String requestId,
   }) async {
+    final content = (_actorId, draft.content);
+    if (_scheduleRequests.answerTo(requestId, content) case final known?) return known;
     _m.createdSchedules.add((
-      title: title,
-      amountCents: amountCents,
-      unit: unit,
-      every: every,
-      repeatCount: repeatCount,
-      endsOn: endsOn,
+      title: draft.title,
+      amountCents: draft.amountCents!,
+      unit: draft.unit,
+      every: draft.every,
+      repeatCount: draft.repeatCount,
+      endsOn: draft.endsOn,
     ));
     final schedule = ExpenseSchedule(
       id: 'schedule-${_m.expenseSchedules.length + 1}',
       workspaceId: workspaceId,
       // #3293 — the member who set it up, as the session acts.
       memberId: _actorId,
-      title: title,
-      description: description,
-      amountCents: amountCents,
-      startsOn: startsOn,
-      endsOn: endsOn,
-      unit: unit,
-      every: every,
-      repeatCount: repeatCount,
+      title: draft.title,
+      description: draft.description,
+      amountCents: draft.amountCents!,
+      startsOn: draft.startsOn,
+      endsOn: draft.endsOn,
+      unit: draft.unit,
+      every: draft.every,
+      repeatCount: draft.repeatCount,
     );
     _m.expenseSchedules.add(schedule);
-    return schedule.id;
+    return _scheduleRequests.keep(requestId, content, schedule.id);
   }
 
   /// #5203 -- a contract the business pays itself: the space's schedule, active from its start, its own contract.
@@ -300,6 +300,9 @@ class DemoExpenses implements ExpenseRepository {
     final i = _m.expenseOccurrences.indexWhere((o) => o.id == occurrenceId);
     if (i < 0) throw StateError('unknown occurrence');
     final o = _m.expenseOccurrences[i];
+    if (o.status != OccurrenceStatus.awaitingMember && o.status != OccurrenceStatus.rejected) {
+      throw const PostgrestException(message: 'occurrence already handled', code: DkCode.dkd01);
+    }
     final matches =
         amountCents == (o.scheduledAmountCents ?? o.amountCents) &&
         o.status == OccurrenceStatus.awaitingMember;

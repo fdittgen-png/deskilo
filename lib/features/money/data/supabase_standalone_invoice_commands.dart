@@ -7,6 +7,7 @@
 // issued invoice (`issue_invoice_credit_note_v1`, 1043), the same way.
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../domain/previewed_document.dart';
 import '../domain/standalone_invoice.dart';
 
@@ -31,26 +32,25 @@ class SupabaseStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
           'p_workspace_id': workspaceId,
           'p_draft_id': draft.draftId,
           'p_expected_revision': draft.revision,
-          'p_subject': draft.subjectMemberId,
-          'p_service_date': draft.serviceDay,
-          'p_due_on': draft.dueDay,
-          'p_buyer_reference': draft.buyerReference,
-          'p_purchase_order': draft.purchaseOrder,
-          'p_lines': draft.linesWire(),
+          ...draft.toWire(),
+          // only a new draft is made by a request; one that is there is found by its id and its revision
+          if (draft.draftId == null) 'p_request_id': ?draft.requestId,
         },
       ),
     );
     // #4712 -- the terms the invoice names, on the draft just saved (1114)
     final terms = draft.terms;
     if (terms != null) {
-      await _client.rpc<Object?>(
-        setDocumentPaymentTermsRpc,
-        params: {
-          'p_workspace_id': workspaceId,
-          'p_document': 'invoice_draft',
-          'p_document_id': saved.draftId,
-          'p_profile_id': terms.profileId,
-        },
+      await afterFirstWrite(
+        () => _client.rpc<Object?>(
+          setDocumentPaymentTermsRpc,
+          params: {
+            'p_workspace_id': workspaceId,
+            'p_document': 'invoice_draft',
+            'p_document_id': saved.draftId,
+            'p_profile_id': terms.profileId,
+          },
+        ),
       );
     }
     return saved;

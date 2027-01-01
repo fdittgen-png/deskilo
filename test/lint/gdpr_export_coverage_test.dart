@@ -247,6 +247,8 @@ const Map<String, String> _notExported = {
       'money a till brought to the bank; the member column names who matched it, not whose data it is',
   'till_card_matches':
       'card takings of the till the bank paid; the member column names who matched them, not whose data it is',
+  'bank_line_recorded_parts':
+      'payments recorded by hand that a payout holds; the member column names who matched them, not whose data it is',
   'till_bill_payments':
       'which payment a paid-out of the till made; the member column names who recorded it, not whose data it is',
   'purchase_supplier_refunds':

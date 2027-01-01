@@ -14,7 +14,6 @@ import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../application/generic_journal_export.dart';
 import '../domain/accounting_format.dart';
@@ -71,16 +70,8 @@ class FecExportActions {
   final WidgetRef ref;
   final FecExportScope scope;
 
-  /// The periods and the export log, or none when they cannot be read: the
-  /// year then counts as open, which never makes a FEC final by mistake.
-  Future<BookPeriodsOverview> _periods() async {
-    try {
-      return await ref.read(bookPeriodsProvider(scope.workspaceId).future);
-    } on Exception catch (e, st) {
-      TraceLogger.instance.warn('money', 'book periods unreadable: $e\n$st');
-      return const BookPeriodsOverview();
-    }
-  }
+  /// The periods and the export log, as far as they can be read.
+  Future<BookPeriodsOverview> _periods() => ref.read(exportPeriodsProvider(scope.workspaceId).future);
 
   /// The FEC of the postings [posted]: refused with its reason, or saved
   /// through [save] under `<SIREN>FEC<closing>.txt` for its fiscal year;

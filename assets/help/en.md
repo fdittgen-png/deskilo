@@ -210,7 +210,7 @@ You want to look around before you commit to anything. The demo is a made-up spa
 
 1. On the sign-in screen, tap **Explore the demo workspace**.
 2. Read the note, then tap **Start exploring**.
-3. Tap **View as** in the strip at the top to choose who you look through: **The owner**, **An administrator**, **A member** or **The kiosk tablet**, the wall tablet members check in at. The four unfold in the strip, the current one marked.
+3. Tap **View as** in the strip at the top to choose who you look through: **The owner**, **An administrator**, **A member** or **The kiosk tablet**, the wall tablet members check in at. The four unfold in the strip, each person by name, the current one marked.
 4. Tap **Reset the demo** and confirm to put everything back as it started: what you did there is lost.
 5. Tap **Leave the demo** when you are done.
 
@@ -220,6 +220,7 @@ You want to look around before you commit to anything. The demo is a made-up spa
 
 - The strip is marked **Demo** and stays above every screen, so you cannot mistake it for a real space.
 - Seeing the same screen as the owner, an administrator and a member is the quickest way to learn what each role can do.
+- The same person has a different role in each business: the member you look through in Atelier du Marché owns the grocery shop. The strip says what they are in the business you are looking at, and names Atelier du Marché when they do not belong to it.
 - The demo stays on this device. Leaving it does not create an account.
 - **Discover** in Me lists the demo space, its two invented neighbours Le Quai Numérique and La Fabrique des Halles, and the demo's other places. Read a page and its **Plans and prices**, ask to join or **Send a message** to the hosts: the demo answers, and nobody real receives anything. As the owner or an administrator, **Messages** holds a stranger's visit request to answer.
 
@@ -662,6 +663,7 @@ When your goal is reached, a card says so, for example **Your first quote is sen
 - Once the goal is reached, its heading goes. The steps under **Later** stay for whenever you need them.
 - Opening a step does not finish it. What you save does.
 - Below the list, **What your business does** changes the functions you use, and **Check and go live** shows what is ready, what is still open and what is public. **Advanced settings** is folded under them.
+- **Go live** under **Check and go live** makes a test business real after one question. Only its owner or a co-owner can do it. In a pair, it takes you to the real side, where you choose what to copy. See [what is necessary](help:setup.before.necessary).
 - On a phone, a bar at the foot leads back to the guide and on to the next step. In a wide window, the list stays beside the page of the step.
 - When you choose the country, in **Name, country and time zone** or for a further business, one sentence says whether invoices, e-invoices and the VAT return are ready there. **More** opens the details.
 - The online Setup Guide is documentation, not a separate configuration form.
@@ -1447,7 +1449,7 @@ You want one place that answers: does anything need me today?
 **Steps**
 
 1. Open [What needs you](app:/attention) from the menu. On the Overview, **Needs attention** shows the first five lines, says how many tasks that is (“Showing 5 of 6 tasks”), and “View all 6” opens the whole list.
-2. Read the summary at the top ("3 things wait for you"), then the lines under their headings: **Money that leaves**, **A person waiting**, **Work that waits**, **A month that closes**, **Setup not doing what it says** and, last, **Yours**. Each heading shows how many lines it has. The most costly delays come first, and under a heading what is overdue or has waited longest comes first.
+2. Read the summary at the top ("3 things wait for you"), then the lines under their headings: **Money that leaves**, **Money that comes in**, **A person waiting**, **Work that waits**, **A month that closes**, **Setup not doing what it says** and, last, **Yours**. Each heading shows how many lines it has. The most costly delays come first, and under a heading what is overdue or has waited longest comes first.
 3. Tap a line to deal with it: it opens the screen where the work is done.
 
 **Good to know**
@@ -3155,6 +3157,7 @@ A supplier takes back part of a bill, for example goods you rejected, and you wa
 **Good to know**
 
 - **You may not apply it yourself?** Then only **Save draft** is there, and the form says who can apply it. That person opens the draft in **Purchases** and taps **Apply to its bill**. Recording needs **Capture supplier bills**, applying needs **Approve expenses**.
+- **Did the supplier only lower the price?** At that line, choose **The price** under **What is the credit for?** and enter the **Amount before VAT**: no goods go back, and the page of the credit note says whether the goods in stock are worth less.
 - **A bill on hold** is released by itself once what it still charges agrees with the goods you accepted.
 - **A paid bill** stays paid: the supplier owes you what the credit note takes back. When the money arrives, choose the credit note at that movement: see [Map the bank movements](help:user.money.bank.lines).
 - **The bill and its credit notes name each other.** The bill lists them under **Credit notes of this bill**, each as **Applied**, **Not applied yet** or **Withdrawn**; the credit note names the bill it corrects. Tap one to open it. While a draft already takes back all the rejected goods, the order shows **Open the draft credit note** instead.
@@ -3528,16 +3531,17 @@ Each movement of an imported statement waits until a person says what it is. A s
 9. Interest, or other money in that pays no invoice: tap the movement, then **Not an invoice**. Under **Interest or other income** tap the button that names the amount, such as **Book €4.20 as Interest or other income**. An income with VAT needs an invoice: **Open Invoices** takes you there.
 10. A movement like an earlier one: below it stands *As last time*, with the day and what it was then, and a button that does the same again, such as **Book €18.90 as Bank charges**. One press is enough, and nothing is booked without it. A cost is booked this way without VAT. A category that is no longer in use is only named: choose another one.
 11. A movement you cannot explain yet: tap it, then **Not an invoice** and **Set aside**. **What it is** already says **To clarify**. Write in the **Note** what you have to find out and tap **Set aside**. The movement stays to do and stands with its note at the top of the list. When you know what it is, tap it and decide it like any other.
-12. A tax, a transfer between own accounts or a private movement: tap the movement, then **Not an invoice** and **Set aside**. Under **What it is** choose **Tax**, **Transfer between own accounts**, **Private** or **Other**, add a **Note** (needed for **Other**) and tap **Set aside**. A note you typed one step before is already there.
+12. A tax, a transfer between own accounts or a private movement: tap the movement, then **Not an invoice** and **Set aside**. Under **What it is** choose **Tax**, **Transfer between own accounts**, **Private** or **Other**, add a **Note** (needed for **Other**) and tap **Set aside**. A note you typed one step before is already there. Your own money that you put into the business or took out of it is not set aside but booked: see [Own money put in or taken out](help:user.money.bank.own).
 13. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
 14. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap the button that names the amount. A credit note paid back in several parts is listed once for each part: every movement pays back one part, and DesKilo shows what is still to pay back.
 15. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
-16. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
+16. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices. When the text of the movement names an open invoice, that invoice comes first; the return is then under **Not an invoice**, **A payment that came back**.
 17. Money in that a supplier pays back: tap the movement. **Money a supplier pays back?** lists what your suppliers still owe from their credit notes, the payer's first, each with its amount: *Refund of Fibre Nord, credit note GS-7*. Tap the one it pays back and the movement is matched, or **Decide otherwise** to go on to the other choices. On a wide window the same credit notes stand beside the movement, above the invoices.
 18. Money out for a bill that is not ready to be paid: tap the movement. DesKilo names the bill of that supplier for the same amount and says why it waits, such as *FN-9, €49.90, is on hold: it differs from the goods accepted*. Tap **Open the bill** to read it. Release, approve or complete it in [Purchases](app:/money/purchases), then confirm the payment here. **Record the supplier's bill** is for a bill you have not recorded yet.
 19. Money out for a bill that is right and paid: record it from the movement with **Record the supplier's bill**, or open the movement it was recorded from, then tap **The bill is right and paid · €793.43**. The bill is approved and the movement is matched to it. The button is there when you may approve that bill and the bill has its date, the currency of the movement and exactly the amount that is left of it. Otherwise DesKilo says why, such as *The bill is €10.00 higher.* or *Waiting for: Marc to approve the bill*. If somebody changes the bill in the meantime, nothing is approved and you see the bill as it is now.
 20. Cash of a till that somebody brought to the bank: tap the movement. **Cash brought from a till?** lists the closings of the tills whose cash has not arrived yet, each with its till, its day and its amount. One that fits is marked **Suggested: the amount and the day fit**; tap it, or another one. Where none stands out, tap **Not an invoice** and **Cash from a till arrived** to see them all. A movement can bring the cash of several closings, and one closing can arrive in several movements. What is left of the movement can only be booked with **Book the rest as income**. Tap the movement again and **Undo the match with the till** to take it back.
 21. What the bank paid for card sales of the till: tap the movement, choose the days it pays and tap **Mark these days as paid**. The whole way, with the bank's charge and a rest still to come, is under [Card sales of the till](help:user.money.bank.cards).
+22. What a payment service such as PayPal paid out for payments you recorded yourself: tap the movement, check the payments it holds, say that the missing part is the fee and tap **Assign these payments**. The whole way is under [A payout of a payment service](help:user.money.bank.payouts).
 
 A bank charge, its category already chosen:
 
@@ -3609,6 +3613,55 @@ The bank of your card terminal pays the card sales some days later, several days
 - **Did you book such a payment as "Interest or other income" before?** Then the sale counts twice. Undo that booking first: tap the movement, then the undo symbol beside the entry. After that choose the days here.
 - When the bank has not paid a day after ten days, **Does the period add up?** names it. Your workspace settings can change the number of days, and how far back days are offered.
 - It needs **Issue invoices & match payments**. If two people match the same movement at the same time, it is only paid once.
+
+### A payout of a payment service
+
+**Audience:** Administrator · Owner
+
+Customers pay by PayPal, by card or with another service, and you record each payment on its day. Days later the service pays several of them out together, less its fee. The payments already count, and here you only say which of them this payout holds. So nothing counts as income twice, and the fee is a cost.
+
+**Steps**
+
+1. Record each payment on the day the customer paid, with its way such as **PayPal**: see [Match a payment received](help:user.invoicing.payments).
+2. Open [Bank statements](app:/money/bank) and tap the payout. If one choice of payments fits its amount less a small fee, **Payout of payments already recorded** opens by itself with these payments chosen. Otherwise tap **Not an invoice**, then **Payout of payments already recorded**. On a wide window the payments that fit stand beside the movement.
+3. Tick the payments this payout holds. Below them stands what you have chosen and what arrived.
+4. If less arrived, tick **The payment service kept €2.57 as its fee: book it as a cost**.
+5. Tap **Assign these payments**.
+
+**Good to know**
+
+- An example: €78.20 and €60.00 were paid by PayPal, and PayPal pays out €135.63. Choose both payments and the fee of €2.57. The invoices stay paid, your income stays as it was, and the fee stands under **Bank charges**.
+- **The bill of the service is already recorded.** When a paid bill for bank charges could hold this fee, DesKilo asks which is true: book the fee now, or **It is already recorded** with the bill. Named in the bill, the fee is not booked a second time.
+- If more arrived than the payments you chose, choose a further one. DesKilo never books the difference by itself.
+- Payments are proposed up to a fee of 10 percent. **Largest fee when proposing a payout** in the settings of the workspace changes it. You can always choose the payments yourself.
+- Cash is not in the list, nor a payment another movement already brought. For a service connected to DesKilo use **A provider's payout arrived**: its report names the payments.
+- **To take it back**, tap the movement again, give a reason and tap **Take back**. The movement is open again and a fee booked with it is removed; the payments and a bill stay. This is not possible inside a closed period of the books.
+- **Did you book such a payout as "Interest or other income" before?** Then it counts twice. Undo that booking first: tap the movement, then the undo symbol beside the entry. After that choose the payments here.
+- It needs **Issue invoices & match payments**.
+
+### Own money put in or taken out
+
+**Audience:** Administrator · Owner
+
+You put your own money into the business, or take some of it for yourself. That is no income and no cost. Booked here, it stands in your books, and the bank account in the accounting file ends at the balance your bank names.
+
+**Steps**
+
+1. Open [Bank statements](app:/money/bank) and tap the movement.
+2. Tap **Not an invoice**. For money that came in, tap **Own money put in**. For money that left, tap **Own money taken out**.
+3. Read which account it goes to in the books. When none is chosen yet, the page says so. Tap **Complete the accounts**, add the suggested account or choose another one beside **Own money of the owner**, and go back.
+4. Add a **Note** if you like, and tap the button that names the amount, such as **Book €5,000.00 as Own money put in**.
+
+**Good to know**
+
+- It changes no result and no VAT return. The figures of the business name it beside income and costs and count it in neither.
+- The suggested account depends on your country and on the **Legal form** in [Legal identity & e-invoicing](app:/legal-identity). It is a suggestion: ask your accountant. Nothing goes to an account nobody chose. Until one is chosen, a file for the accountant that holds own money is not made and says why.
+- A movement you set aside as **Private** before stays as it is and is not in the books. To have it there, tap it and book it as own money. No other movement changes.
+- To take it back, tap the movement, then the undo symbol beside the entry, and say why. Inside a closed period of the books nothing is booked and nothing is taken back. Money in needs **Issue invoices & match payments**, money out needs **Record payments to members**.
+
+> **Careful** Money that goes from one bank account of the business to another is not own money. Tap the movement that left and pair the two: see [Map the bank movements](help:user.money.bank.lines).
+
+**See also:** [The books](help:user.invoicing.chart-of-accounts) · [Map the bank movements](help:user.money.bank.lines)
 
 ### Passes and memberships catalogue
 
@@ -4419,7 +4472,7 @@ An order may wait unfinished as a quote does: **Save draft** keeps it, the page 
 
 A confirmed order never changes. Under **Corrections**, **Amend** opens another revision to edit and confirm, **Discard the draft** drops a revision you no longer want (an order never confirmed is gone with it), and **Cancel the order** withdraws a confirmed order, with the reason you give. An order that was confirmed is never deleted. Every line keeps the price it was confirmed at, also when you change its quantity, its day or its text. Only a new line, or one whose item, variant or unit you change, takes the configured price of the day. To give a kept line the price of the day, choose **Use the configured price** under its price.
 
-**Where it stands.** An order that is not confirmed yet reads **Open**, a withdrawn one **Cancelled**. A confirmed order says in the first line of its page and in the list what was delivered and what is still to pay, for example **12 of 20 delivered · not invoiced** or **Delivered · INV-0098, €288.00 to pay**, and **Done** once everything is delivered and paid. An order of services alone says nothing of a delivery, and goods in different units are counted as lines. An order whose amendment is not confirmed yet reads **Revision 2 in draft** in the list and **Confirmed · change open** on its page: its confirmed revision holds until the change is confirmed or discarded. The chips above the list filter by state and say how many orders each holds. On the order, **History** tells who created it, opened each change, confirmed each revision, delivered, invoiced or cancelled it, and when, newest first; **Show earlier** adds the events before those shown. A delivery and the invoice named there are links: the delivery leads to its row on the same page, the invoice to its own page.
+**Where it stands.** An order that is not confirmed yet reads **Open**, a withdrawn one **Cancelled**. A confirmed order says in the first line of its page and, on a phone, on its card in the list what was delivered and what is still to pay, for example **12 of 20 delivered · not invoiced** or **Delivered · INV-0098, €288.00 to pay**, and **Done** once everything is delivered and paid. In the table of a wider window the state is one word, such as **Confirmed**, **Invoiced** or **Done**; what was delivered and what is still to pay stand in the columns **Delivery** and **Payment**, or in the menu **⋯** of the row where the window has no room for them. An order of services alone says nothing of a delivery, and goods in different units are counted as lines. An order whose amendment is not confirmed yet reads **Revision 2 in draft** in the list and **Confirmed · change open** on its page: its confirmed revision holds until the change is confirmed or discarded. The chips above the list filter by state and say how many orders each holds. On the order, **History** tells who created it, opened each change, confirmed each revision, delivered, invoiced or cancelled it, and when, newest first; **Show earlier** adds the events before those shown. A delivery and the invoice named there are links: the delivery leads to its row on the same page, the invoice to its own page.
 
 **From the accepted quote to the paid invoice.** The page of a quote and of an order offers the step that comes next as its filled button, and another step you may take beside it. A sent quote offers **Record the answer**. An accepted quote with goods offers **Create the order** while sales orders are on, with **Invoice this quote** beside it; one with services alone offers **Invoice this quote** first. A confirmed order with goods left offers, for example, **Deliver · 12 of 20 left**, with **Invoice this order** beside it; with nothing left, or with services alone, it offers **Invoice this order**. An order invoiced and delivered offers **Open the invoice**. Who may not issue invoices finds no button for these steps: the page names the next one and says who can do it.
 
@@ -4791,7 +4844,7 @@ On a quote and on an invoice without a month, each line can be picked from your 
 
 You invoice goods now and hand them over later, all at once or in parts, or you deliver them on an accepted quote before you invoice it.
 
-With **Goods deliveries** on (under the goods ledger), issuing an invoice takes nothing out of the store: each goods line keeps its quantity **To deliver**. The issued invoice and the accepted quote list their goods lines with what is left of each, and someone who issues invoices presses **Deliver**, types what leaves now on each line and confirms. A line takes no more than is left; a quantity of zero is simply not delivered. The goods leave the store with the delivery, the same way the invoice used to take them, and the deliveries are listed under the lines. Goods delivered on a quote count when the quote becomes its invoice, which then takes nothing out again. Crediting a line brings back only what was delivered. When you cancel the invoice, you say for each delivered line whether its goods are back: see [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
+With **Goods deliveries** on (under the goods ledger), issuing an invoice takes nothing out of the store: each goods line keeps its quantity **To deliver**. The issued invoice and the accepted quote list their goods lines with what is left of each, and someone who issues invoices presses **Deliver**, types what leaves now on each line and confirms. A line takes no more than is left; a quantity of zero is simply not delivered. The goods leave the store with the delivery, the same way the invoice used to take them, and the deliveries are listed under the lines. Goods delivered on a quote count when the quote becomes its invoice, which then takes nothing out again. A credit note on a line takes first what has not left yet: nothing comes back for it, the line says how many were **credited before they left**, and there is as much less to deliver. Only what goes beyond that comes back from the customer. When you cancel the invoice, you say for each delivered line whether its goods are back: see [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
 
 Some customers want a code of their own on every unit they receive. You switch that on at the customer’s own code for the article: on the article’s page under **Customers' codes** or in the customer’s record under **Own codes**, open the code, switch on **Preferred code** and then **A code on each unit**. Under such a line the delivery sheet then shows **Code of each unit** and how many are there, for instance 2 of 3: scan or type one code and press Enter, then the next, or paste a whole list. The codes are the customer’s numbering, so they are not looked up among yours; each may stand once in a delivery, and as many are needed as units leave. Afterwards the line in the list of **Deliveries** says, for instance, 3 codes; open them to copy them together or choose **Print labels**: one label for each unit with the item’s name and the code as a barcode, on the label sizes you already use, without a price. A code that fits no barcode is printed as text, and the window says so first. In the Demo, Atelier Lumi wants a code on each mug.
 
@@ -5366,7 +5419,7 @@ Each widget sits on the grid of the width chosen above it. Long press a widget a
 
 At the till these follow the sale. **Total and change** shows the total to pay, and the change once a sale is paid in cash. The basket shows how many lines the sale has and what they come to; you change the lines in the basket beside the keys. **Suggested cash notes** offers the notes a customer may hand over: tap one and the sale is paid in cash with it, and the till says the change. The scan field sits in its widget; a layout without one keeps the scan field above the keys.
 
-**Studio passes** shows a key for each pass, trial or single session the business sells at the till, when the **Session passes** feature is on. A product shows only once it names the item it is **Sold at the till as** (Master data › Passes and memberships). A tap rings it up like an item; choose the customer first, because the pass becomes theirs when the sale is paid.
+**Studio passes** shows a key for each pass, trial or single session the business sells at the till, when the **Session passes** feature is on. A product shows only once it names the item it is **Sold at the till as** (Master data › Passes and memberships). A tap rings it up like an item; choose the customer first, because the pass becomes theirs when the sale is paid. A pass is not sold to a customer who left the business: the till says so before the payment.
 
 #### Preview
 
@@ -5378,7 +5431,7 @@ The preview shows the page at the chosen width as the till lays it out, with the
 
 You sell at the counter and the connection is lost: you want to go on selling, and to know that nothing is lost or counted twice.
 
-Turn on **Selling offline, cash only** (it needs the till sessions feature). When a call to the server gets no answer, the till says **Offline — cash only. Sales are kept on this device and sent when the connection returns.** and goes on selling for cash only, at the prices it held when it was last online, and an item the till holds no price for is not sold. Each sale is kept on the device under the next number of its till session; the receipt reads **Recorded offline** with that number and **Not signed. It is sent to the server when the connection returns.** - it has no receipt number until the server has received it.
+Turn on **Selling offline, cash only** (it needs the till sessions feature). When a call to the server gets no answer, the till says **Offline — cash only. Sales are kept on this device and sent when the connection returns.** and goes on selling for cash only, at the prices it held when it was last online, and an item the till holds no price for is not sold. A pass is not sold either, because a sale kept on the device names no customer to hold it. Each sale is kept on the device under the next number of its till session; the receipt reads **Recorded offline** with that number and **Not signed. It is sent to the server when the connection returns.** - it has no receipt number until the server has received it.
 
 The till looks for its connection again by itself, and **Look for the connection now** does it at once. When the connection is back, the sales are sent in order, each under the number it was made with, so a sale already received is never counted twice. The till then says how many were recorded and, for each sale the server refused, why (for example the price changed beyond what is allowed, or the item is no longer sold); the cash of a refused sale stays in the drawer count. If the session was closed meanwhile, the till says: "The session was closed: these sales stay on the device for a manager." The sales stay on the device until a manager has dealt with them.
 
@@ -6376,7 +6429,7 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Practitioners**: see [Practitioners](help:user.sessions.practitioners).
 
-**Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](app:/settings/number-sequences).
+**Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](app:/settings/number-sequences). When a series has used nearly all its digits, its card says from which number on they are one digit longer.
 
 **Retention policies** and **Data stores**, when the business keeps its privacy records (see [Privacy records](help:user.workspace.settings.privacy-records)).
 
@@ -6529,6 +6582,7 @@ One week is not like the others: a teacher is away, a room is taken, a class is 
 
 - Who booked the date you move comes along and is told once, unless **Session notices** are off. In **Review** you can choose otherwise: **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**, which gives back what paid for their place. A change for every week leaves the dates somebody booked as they are.
 - **Publish** applies every change or none: if one no longer fits, the draft stays and names it. Afterwards a list names the booked classes that were kept, moved or cancelled, and each date that was not changed because its room is taken.
+- A class that has begun stays as it is, with its people and what paid for them, and no class is put at an hour that is over: **Review** names it, with its day and hour, before you publish.
 - **Copy last week** adds each class of the week before that the timetable does not bring back by itself. A class already copied is not copied again.
 - **By project** gives each project a row with its dated work; a tap opens the project. It is offered to who issues invoices from Sales.
 
@@ -7636,6 +7690,7 @@ You want a tablet by the door where people check in with a badge.
 - In kiosk mode the tablet only shows the plan. To leave it you restart the tablet. To make the account a normal member again, use **Kiosk device** under **Settings** on the device or **Revert kiosk to member** in **Members & plans**.
 - The sheet that opens names the rule it follows. On a closed day the kiosk says **The workspace is closed today** up front.
 - The badge is the confirmation: it identifies the member, carries out the action and the screen clears for the next person. A seat held by someone else shows who holds it and points you to the app.
+- Nobody finds the choices of the person before. After a minute without a touch the open sheet asks **Are you still there?** and closes 15 seconds later (both times are yours to set, in the setup step [Kiosk and badges](app:/setup/step/kiosk)); **I need more time** keeps it open longer. It books from the time that is on the clock, however long it has been open, and after a badge that was not recognized everything chosen is still there.
 - Where the business decides about whole spaces, a level booked at the tablet waits for that decision, as in the app. The tablet then says **Booked. The business still decides about it.**
 - Badges come with their own features, **RFID / NFC badges** and QR badges, both under **Kiosk mode**.
 - A wall tablet cannot be shown here: the kiosk only starts on a device marked as one.
@@ -7879,6 +7934,8 @@ You want to use a prepared configuration without losing what you have. A preview
 
 - What you made yourself under the same name stays as it is, and the preview names it.
 - When you renamed or removed something an earlier version brought, the preview names it under “Renamed or removed here”. Tick that part and it arrives again, beside what you have.
+- A function you use is never switched off. What the configuration has on comes on.
+- Above the button the app says what stays out: prices in another currency, and tax rates of another country. The things themselves arrive; choose their tax rate afterwards.
 - What arrives without a price stays switched off until you set one. Afterwards **Not applied** names what stayed out, and **Still to be done here** what is left to do.
 - When a newer version is there, the card says so and names the version you use. **See what is new** opens the same preview: nothing is updated by itself. A place that has another name in the new version arrives beside the old one.
 
@@ -9919,6 +9976,7 @@ You open Invoicing and see what you are owed, what to do next and every customer
 
 - A customer with rentals up to today that are on no invoice has an entry of their own under **To do**: their name, the number of rentals, the amount and **Invoice**. The button opens a new invoice with these rentals; the customer's page shows the same line. Later dates of a repeated rental wait until their day has come.
 - An invoice that was not issued by itself has an entry under **To do**; planned expenses and runs that did not go through have a second one. **Show the reasons** opens the list: the customer, the month, the reason and one button. **Open customer** leads to the missing address; back in the list, tap **Issue**. The line goes once the invoice is there. See [Invoice schedule](help:user.money.billing.schedule).
+- **Invoiced in** counts the same invoices as the overview, the business analytics and the register, and takes the credit notes issued in the month off: an invoice counts in its billing month and, without one, in the month it was issued. The register opened from a figure lists the invoices behind it.
 - A credit note the business owes is never counted as owed to you: it waits in **Pay out refunds**.
 - Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.
 - Your own invoices are in your finances, under **My own invoices**.
@@ -10689,6 +10747,8 @@ You look at how the workspace performs.
 **Good to know**
 
 - You only see analyses you are allowed to read.
+- Invoiced is everything the business invoiced, the same amount on every page. An invoice counts in its billing month; one without a billing month, such as a single invoice or that of an order, in the month it was issued. A credit note is taken off in the month it was issued, and the line under the figure names it; a month that only gave back is below zero. A cancelled invoice and its credit note do not count.
+- Figures of past months can change with this rule: before, some pages left out an invoice without a billing month.
 - Collected is payments matched to invoices. It is not a profit: no costs are in the figure.
 - What you sold at the till stands on a line of its own under **Invoiced**, with corrections taken off, and what the till took in under **Collected**. Neither is added to the figure. An invoice paid at the till is in **Collected** and not in the line.
 - The current period is partial; its figures still change.
@@ -10786,7 +10846,7 @@ You want a place to try things out without touching the real bookings and invoic
 
 - The test side is called **Test — for trying things out**. The real side is **Real — the invoices are owed**.
 - Every document printed on the test side carries a watermark, so it cannot be mistaken for a real one.
-- **Create its twin** only appears when the **Environment pairs** feature is on, and only to the owner. Deploying between the sides belongs to the holders of the deploy permissions.
+- **Create its twin** only appears when the **Environment pairs** feature is on, and only to the owner or a co-owner. Deploying between the sides belongs to the holders of the deploy permissions.
 - Members, bookings, invoices and payments are never copied between the sides.
 
 **See also:** [Enter a side](help:user.advanced.enter-environment) · [A test space](help:user.advanced.test-space)
@@ -10825,7 +10885,7 @@ You are about to change prices, rules or the plan and want to see the effect fir
 
 **Good to know**
 
-- The **Workspace type** switch in [Settings](app:/settings) (under **Governance**) says which kind a space is. Only owners see it.
+- The **Workspace type** switch in [Settings](app:/settings) (under **Governance**) says which kind a space is. Only the owner and co-owners see it.
 - Declaring a space real asks **Declare this workspace real?** — the banner goes away and documents lose their watermark. Invoices already issued keep the watermark they had.
 - Declare it real only when the invoices leaving the space are really owed.
 - **Decide as the second person (test side)**: on a test side that was never live, its owner takes the decisions that wait for a second person: a request, a supplier bill, a payment, a claim, a credit note. The page names who would decide on the live side, and the history says it was decided alone on the test side. A space that was live keeps asking its second person, also after it was switched to test.
@@ -10889,11 +10949,12 @@ You want one look at what the space invoiced and collected, and a complete file 
 **Steps**
 
 1. Open [Workspace status](app:/money/status). Pick the months in **From** and **To**.
-2. Read **Invoiced**, **Credit notes**, **Payments matched**, **Payments received**, **Expenses reimbursed**, **Expenses shared out** and **Credits granted**; **Net** sums it up. Tap the printer to **Print the status**.
+2. Read **Invoiced**, **Credit notes taken off**, **Payments matched**, **Payments received**, **Expenses reimbursed**, **Expenses shared out** and **Credits granted**; **Net** sums it up. Tap the printer to **Print the status**.
 3. For the yearly file, choose **Year archive (zip)** in the invoice exports.
 
 **Good to know**
 
+- **Invoiced** is what every other page says for these months: the credit notes are taken off already, and stand beside it.
 - **Net** is neither a profit nor a bank balance. Matched and received payments overlap, so do not add them together.
 - The status appears when the **Workspace status** feature is on.
 - A test space produces files marked DEV: they are not the real books.
@@ -11068,7 +11129,7 @@ You decide which services a workspace offers to assistants.
 1. Open [Assistant access](app:/settings/assistants).
 2. Switch **Offer assistant services** on.
 3. Under **Records an assistant may act on**, choose **Own records only** or **Workspace-wide**.
-4. Tick the operations, in groups: **Own bookings and account**, **Financial requests**, **Membership requests**, **Validations**, **Classes, appointments and clients**.
+4. Tick the operations, in groups: **Own bookings and account**, **Finances**, **Membership requests**, **Validations**, **Setting up the space**, **Classes, appointments and clients**.
 5. Tap **Save**.
 
 **Good to know**
@@ -11759,6 +11820,12 @@ The setup guide stays in the menu under **Workspace setup** > **Configure worksp
 
 The guide also says whether that first booking or invoice is really possible. A sentence such as **You can take your first booking.** means that DesKilo has just checked it. Otherwise the guide names the one thing that is missing, for example **Every class is full.**, with the button to the page where you put it right. **Could not be checked** means that nobody knows at the moment, so it is not a yes: tap **Try again**. The same line stands on the overview and under **Check and go live**.
 
+When everything that is needed is done, **Check and go live** has the button **Go live**. A test business without a real side becomes the real one itself: DesKilo asks **Declare this workspace real?** and, after your yes, the page says **This business is live.** Only the owner or a co-owner can do this.
+
+- Sample data has to go first. While there is some, the page says so and has **Clear sample data** in the place of the button.
+- A business that ever had a chosen date stays a test business. Begin for real in a new one.
+- In a pair, the test side stays a test. **Go live** takes you to the real side, where you choose under [Deployment](app:/deployment) what to copy. If **Deployments** is off there, tap **Switch it on** first.
+
 You want to know the shortest road to a space people can book. The app keeps a readiness list called **Setting up this space** and, on the Reserve screen, tells owners **Before anyone can book here** what is missing.
 
 *What must be there before the first booking*
@@ -11824,7 +11891,7 @@ You want a head start without being locked into someone else's choices. Where pl
 | Template | What it sets up |
 |---|---|
 | A tiny space | Two levels, four desks, eight seats, nothing else: enough to book, scan and browse from the first minute. |
-| Association de coworking (France) | Half days 7:00–13:00 and 13:00–19:00, Monday to Friday, public holidays, 50 % and 100 % memberships, two prepaid books of half-days (10 and 20), board roles (treasurer, secretary, room steward), a calendar for validations, and two floors ready to book. It also sets the workspace language to French and the VAT regime to *not subject to VAT*; only three words are renamed (Place, Étage, Réservations). The template's name is French in every app language. |
+| Association de coworking (France) | Half days 7:00–13:00 and 13:00–19:00, Monday to Friday, public holidays, 50 % and 100 % memberships, two prepaid books of half-days (10 and 20), board roles (treasurer, secretary, room steward), a calendar for validations, and two floors ready to book. Only three words are renamed (Place, Étage, Réservations). You say the language and the VAT status yourself. It is proposed in France; elsewhere it stands under **Show all**, and its prices in euros stay out where you count in another currency. The template's name is French in every app language. |
 | Yoga and movement studio | One room, three classes, a beginners' course, private lessons, a trial class and a pass for ten classes. |
 | Practice with appointments | One treatment room, a first and a follow-up appointment, a longer one, one by video, and a series of six treatments. |
 | Hair salon | Two chairs and five appointments from a haircut to colour, open from Tuesday to Saturday. |
@@ -11839,6 +11906,8 @@ You want a head start without being locked into someone else's choices. Where pl
 - Applying a template to a space that already has tariffs replaces its fee bands: use it on a new space.
 - The six configurations for a kind of business are written in the language in which you create the workspace. You can rename everything afterwards.
 - They state no price and no person. What has no price stays switched off until you set one, and at the end of the creation you read what is left to do: your prices, and who gives the classes or takes the appointments.
+- Every configuration works in every country. Where the app has no public holidays for yours, it says so at the end and leads you to the opening days; the closing days of another country are left out and named.
+- Used in a business that exists, a configuration changes neither its confirmed VAT status nor its language.
 - You can also take one later, in the [library of your workspace](help:user.workspace.export.library). What you already have under the same name stays as it is, with its price.
 - When a newer version of what you took is there, the library says so. Nothing is updated by itself.
 
@@ -12076,7 +12145,7 @@ You want the space to be shut on holidays without anyone booking them by mistake
 
 **Good to know**
 
-- Built-in holiday lists exist for France and Germany. For other countries switch on *Public holidays* and *Import public holidays* (open data, needs a connection). Nothing is created before you confirm.
+- Built-in holiday lists exist for France and Germany. For other countries the app says so and leads you on: to the import where *Import public holidays* is switched on (open data, needs a connection), otherwise you add the days one by one. Nothing is created before you confirm.
 - A booking on a closure day is refused, and the plan shows the day as closed with its reason.
 - A day that is closed already stays as it is: adding it again says so, and **Add public holidays** says how many days it created and how many were there. Everybody reads the names of the public holidays in their own language.
 - Months that are already invoiced are skipped, so add closure days before the month closes.
@@ -13055,6 +13124,7 @@ In this chapter:
 - Your legal identity, and the questions to bring to your accountant
 - Manual or automatic invoicing, reminders, and VAT in outline
 - The money decisions that cannot be taken back, and how to rehearse safely
+- A real month from the first day to the last, and how to go back to your old system
 
 ### Decide first: do members pay, and who issues the invoices
 
@@ -13446,6 +13516,80 @@ You rehearse the whole money routine once, with nothing real at stake.
 A first month you have already seen, and a list of questions answered before they cost anything.
 
 **See also:** [The two environments](help:user.advanced.environments) · [Accounting exports](help:user.invoicing.accounting-export)
+
+### A real month, from the first day to the last
+
+**Audience:** Owner · Billing administrator
+
+You run your business with DesKilo for a whole month and want to know what to do on which day. You need no bookkeeping for it. What your own business has to do, your accountant tells you.
+
+The pages for the bank, for purchases and for stock are there once their features are on: see [Features](help:user.features.switch). Try the month first in a test space, as in [a safe dry run](help:setup.money.dry-run).
+
+#### Before the first day
+
+An invoice never changes once it is issued. So these things come first:
+
+1. Enter the address and the VAT number of your business in [Legal identity & e-invoicing](app:/legal-identity).
+2. If you charge VAT, set up your rates: see [Setting the rates](help:user.money.vat.rates).
+3. Open your items one by one and look at the VAT rate of each. A new item begins with the rate of the item you made last. If that was a book with a low rate, the mug after it begins with the low rate too.
+4. Add your bank account: see [Bank accounts](help:user.money.bank.accounts).
+5. Look at **Next number** for your invoices in [Number sequences](app:/settings/number-sequences). The page has no field for another starting number. If you wrote invoices with another program before, enter a **Prefix** you never used there. Then no number exists twice.
+6. If you keep the books here: state your legal form and your registration number in [Legal identity & e-invoicing](app:/legal-identity), because the accounting file needs both. Then open [Books](app:/money/accounting/chart), add an account for the charges of your bank (627000 in France) and choose it for **Bank charges** under **Entry kinds**. Without it they stand among all other costs.
+
+#### Each day
+
+- *You sell something.* Write the invoice the same day. For goods, choose the item under **Sold from stock**: they then leave the stock with the invoice. See [A customer invoice without a month](help:user.money.invoices.standalone).
+- *A customer pays by card*, and your payment provider is not connected to DesKilo. Leave the invoice open until the provider's money is on your bank statement. There you pay the invoice and book the provider's fee in one step. If you tap **Payment received** on the invoice before that, the fee is not booked with it.
+- *Goods arrive.* Record the delivery on its order, then the supplier's bill. See [Record a delivery](help:user.money.purchases.delivery).
+- *Goods come back.* Open the invoice, tap **More**, then **Issue a credit note**, and say where the goods go. See [Credit notes](help:user.money.invoices.credit-note).
+
+#### Each week
+
+1. Download the file with your movements from your bank. Open [Bank statements](app:/money/bank) and tap **Import a statement**.
+2. Go through the movements until each one has its place. Money in pays an open invoice, money out pays an open bill. Everything else is under **Not an invoice**, bank charges for example. See [Map the bank movements](help:user.money.bank.lines). Your own money that you put in or took out is there too: see [Own money put in or taken out](help:user.money.bank.own).
+3. If a payment provider kept its fee, choose the invoices the money is for. Then tick the line that names the fee, such as **The bank kept a fee of €2.59**.
+4. If you do not know what a movement is, set it aside as **To clarify** and ask.
+5. Open [Invoicing](app:/invoices) and look at **Open**. Remind whoever is late: see [Share the reminders](help:user.invoicing.reminders).
+6. Look at **To pay** in [Purchases](app:/money/purchases) and pay at your bank what is due. The payment is on your next statement, and there you match it to the bill.
+
+> **Careful** A movement that is set aside is not in the books. That is so for every kind, also for **Private**. Your accountant has to know about it.
+
+#### At the end of the month
+
+1. Import the last statement. The **Closing balance** DesKilo shows before the import must be the one your bank names.
+2. Read what customers still owe you, and what you still owe suppliers. Compare both with your papers.
+3. Count your stock and compare it with [the stock value](help:user.money.stock.value). If a figure is wrong, put it right with a count: see [Returns, corrections and counts](help:user.money.stock.reversals).
+4. Let DesKilo check the month: see [Does the period add up?](help:user.money.accounting.period-check).
+5. Open [VAT declaration](app:/vat-declarations), choose the month and tap **Prepare**. Read the VAT on your sales, the VAT to deduct and the amount to pay, and compare them with your invoices and bills. DesKilo sends nothing to the tax office.
+6. Open [Books](app:/money/accounting/chart), go to **Journals and export** and make the accounting file. It holds the year so far, not the month alone. The first time, the page asks you a few things: see [The books](help:user.invoicing.chart-of-accounts).
+
+*Only in France:* the accounting file is called FEC. VAT on goods counts on the day of delivery, VAT on services on the day the customer pays, unless you chose otherwise. So the VAT of a month can differ from the VAT on its invoices: see [Goods and services in France](help:user.money.vat.due-goods).
+
+#### What your accountant gets
+
+- The accounting file.
+- Your invoices and the bills of your suppliers. A bill you typed holds the figures and not the paper, so hand over the paper or the PDF too.
+- The bank statements: **Download the original file** stands beside each one.
+- The list of the movements you set aside. It stands in the **Bank reconciliation report**, which you open from each statement.
+
+One thing DesKilo does not book, so your accountant does: the fees a payment provider kept, when you set its payout aside.
+
+Ask your accountant how often they want all this, and whether anything is missing.
+
+#### If you go back to your old system
+
+1. Choose the last day with DesKilo, best the last day of a month. The old system goes on from the day after. Ask your accountant whether the day suits.
+2. Switch off what runs by itself: **Issue automatically** in the [Invoice schedule](help:user.money.billing.schedule) and [Automatic reminders](help:user.money.reminders.automatic).
+3. Finish the month as described above, with the accounting file.
+4. In the [Invoice register](app:/invoice-register), tap **Accounting export** and save the **Year archive (zip)**. It holds your invoices as PDF, their list and the reports on your bank statements.
+5. Save your other data with **Export data (Excel)**: see [Export the data](help:user.workspace.export.excel). Bills you typed are in it as figures. Download the bank's files too.
+6. Enter in the old system what customers still owe you and what you still owe, each with the number it already has.
+
+The invoices you issued stay in DesKilo and keep their numbers. Do not write them again in the old system: your customer would have two invoices for one sale. If one of them is wrong, correct it in DesKilo with a credit note.
+
+> **Careful** The year archive and the accounting file hold one year: the latest one with an invoice or a sale at the till. Save both before the first invoice of a new year.
+
+**See also:** [What you hand your accountant](help:setup.reports.accountant) · [What cannot be undone](help:setup.money.permanent) · [Accounting exports](help:user.invoicing.accounting-export)
 
 ## Tell people
 
@@ -13841,7 +13985,9 @@ The app lets an assistant such as Claude or ChatGPT act for a member through a p
 | The member | Each member | Asks once for approval and chooses this workspace. |
 | A request with impact | The member, on their device | Confirms the exact request, which still follows your validation rules. |
 
-A member's assistant works on that member's own records: find and describe free places, favourites and ratings, book, change or cancel one's own reservation, ask to delete a started booking, check in and out, read one's statement and invoices, and list and answer the validations one is asked for. A few requests (invoice issue, invoice void, refund, member status change, subscription share) are for staff only: they need staff rights, the person's confirmation in the app, and then your validation rules. It has no operation that configures a space: it cannot switch a feature on, set a tariff, change a role or build a plan. It cannot set your space up for you, and it acts only within what you expose.
+A member's assistant works on that member's own records: find and describe free places, favourites and ratings, book, change or cancel one's own reservation, ask to delete a started booking, check in and out, read one's statement and invoices, and list and answer the validations one is asked for. A few requests (invoice issue, invoice void, refund, member status change, subscription share) are for staff only: they need staff rights, the person's confirmation in the app, and then your validation rules.
+
+An assistant can also help to set up your space, for a person who may change these settings. It says how far the setup is, explains a step and proposes changes: the levels and additions under **What your business does**, the time zone, language and address, the opening hours and closure days, the members' everyday rights, an invitation, a new membership plan, the numbering of documents and the bank account. Nothing changes before that person confirms the exact change in the app. For this, under [What assistants may do](help:user.advanced.assistants-policy), tick what it may help with below **Setting up the space** and, for a membership plan or the bank account, below **Finances**, and choose **Workspace-wide**. An assistant cannot create a business, enter the legal identity or the VAT rates, set prices, services or the timetable, give any other right or draw the plan, and it never takes a password or a key. It acts only within what you expose.
 
 **Good to know**
 

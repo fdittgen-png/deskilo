@@ -51,6 +51,7 @@ import '../standalone/document_lines_room.dart';
 import '../standalone/line_asks.dart';
 import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
+import '../standalone/no_draft_to_edit.dart';
 import '../standalone/numbered_lines.dart';
 import '../standalone/start_customer.dart';
 import '../widgets/delivery_term_field.dart' show DeliveryTermStops;
@@ -145,6 +146,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     final outcome = await commands.saveDraft(
       workspaceId,
       input: input,
+      first: _form.firstSave,
       orderId: _form.orderId,
       expectedVersion: _form.version,
     );
@@ -184,6 +186,8 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         return true;
       case CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)):
         _say(_form.doc.refusalText(l10n, refusal.missing, () => orderRefusalText(l10n, refusal, format: appFormatOf(context))), busy: true);
+      case CommandUnreached(nothingDone: false) when _form.orderId == null:
+        _say(l10n.requestUnanswered, busy: true); // no page yet to see where it stands: it is sent again from here
       case _:
         _say(l10n.orderUnreached, busy: true);
     }
@@ -239,27 +243,21 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     final id = MoneyViewData.gates(ref).workspace?.id;
     final read = id == null || _isNew || _form.loaded
         ? null
-        : ref.watch(customerOrderProvider((workspaceId: id, orderId: widget.orderId)));
+        // #5837 -- an order that is being read again is waited for: the one before Amend has no draft yet
+        : ref.watch(customerOrderProvider((workspaceId: id, orderId: widget.orderId))).unwrapPrevious();
     // The working draft is taken before the page under it is built, so the
     // bar's actions and the fields say the same order from the first frame.
     // #4414 kept: a guard on the draft taken, the failure is drawn below
     if (read != null && read.hasValue && !read.hasError) {
       _form.load(read.requireValue);
-      if (widget.showMissing) _form.doc.leadToMissingOnceBuilt();
+      if (_form.loaded && widget.showMissing) _form.doc.leadToMissingOnceBuilt();
     }
-    final Widget body;
-    if (id == null) {
-      body = const SizedBox.shrink();
-    } else if (read != null && !_form.loaded) {
-      body = AsyncReadBody(
-        value: read,
-        refusal: (e) => e is OrderRefusal ? orderRefusalText(l10n, e) : null,
-        onRetry: () => ref.invalidate(customerOrderProvider((workspaceId: id, orderId: widget.orderId))),
-        data: (order) => _body(context, id, order),
-      );
-    } else {
-      body = _body(context, id, null);
-    }
+    final body = switch (id) {
+      null => const SizedBox.shrink(),
+      final id when read != null && !_form.loaded => _waitingForDraft(id, read),
+      final id => _body(context, id),
+    };
+    final ready = _isNew || _form.loaded;
     // #4795 -- a long task: the form in its column, what the lines come to beside it at the desk
     return ListenableBuilder(
       listenable: _form,
@@ -273,7 +271,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           final orderId? => Routes.moneyOrder(orderId),
           null => Routes.moneyOrders,
         },
-        summary: _summary(),
+        summary: ready ? _summary() : null,
         form: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -286,7 +284,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
                 onChoose: (customer) => _startFor(id, customer),
               ),
             Expanded(child: body),
-            if (id != null)
+            if (id != null && ready)
               OrderEditorActions(
                 form: _form,
                 // recorder-key-exempt: hands the callbacks on to the keyed buttons
@@ -299,6 +297,20 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     );
   }
 
+  /// The order on its way ([read]), why it did not come, or that it has no draft to edit.
+  Widget _waitingForDraft(String workspaceId, AsyncValue<CustomerOrder> read) => AsyncReadBody(
+    value: read,
+    refusal: (e) => e is OrderRefusal ? orderRefusalText(context.l10n, e) : null,
+    onRetry: () => ref.invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: widget.orderId))),
+    data: (_) => NoDraftToEdit(
+      key: const ValueKey('order-no-draft'),
+      says: context.l10n.orderEditNoDraft,
+      keyPrefix: 'order',
+      openLabel: context.l10n.quoteOpenOrder,
+      address: Routes.moneyOrder(widget.orderId),
+    ),
+  );
+
   /// What the lines come to as entered, before VAT.
   Widget _summary() => DraftLinesSummary(
     draft: _form.doc,
@@ -307,10 +319,8 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     noteKey: const ValueKey('order-amounts-on-confirm'),
   );
 
-  Widget _body(BuildContext context, String workspaceId, CustomerOrder? order) {
-    if (order != null && !_form.loaded) _form.load(order);
-    return ListenableBuilder(listenable: _form, builder: (context, _) => _fields(context, workspaceId));
-  }
+  Widget _body(BuildContext context, String workspaceId) =>
+      ListenableBuilder(listenable: _form, builder: (context, _) => _fields(context, workspaceId));
 
   /// The projects the order may be for, null while the project book is not available; the one running for the customer is
   /// proposed on the way, as soon as both are known. A failed read proposes none.

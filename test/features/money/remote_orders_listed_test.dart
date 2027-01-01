@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The lists of the purchase orders and of the sales orders say where an order between two servers stands, as a column beside
-// the state or on its card; a list without such an order looks as it did, and so does one without the function.
+// the state, in the row's menu where the column has no room, or on its card; a list without such an order looks as it did,
+// and so does one without the function.
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/fake_remote_orders.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
@@ -102,6 +103,16 @@ void main() {
         final AppLocalizations words = locale == null ? AppLocalizationsEn() : AppLocalizationsDe();
         await _pump(tester, side, remote: [_remote(side, id, RemoteOrderState.declined)], size: size, textScale: scale, locale: locale);
         final chip = find.byKey(ValueKey('remote-order-chip-$id'));
+        if (size.width > 600 && scale > 1) {
+          // the order's own state, its customer and its amounts take the room: the menu of the row says it
+          await tester.tap(
+            find.descendant(of: find.byKey(ValueKey('records-row-$id')), matching: find.byKey(const ValueKey('records-action-more'))),
+          );
+          await tester.pumpAndSettle();
+          expect(find.text(words.otherOrderDeclined), findsOneWidget, reason: 'nothing on the other order');
+          expect(tester.takeException(), isNull);
+          return;
+        }
         await tester.scrollUntilVisible(chip, 80, scrollable: find.byType(Scrollable).last, maxScrolls: 20);
         expect(find.descendant(of: chip, matching: find.text(words.otherOrderDeclined)), findsOneWidget);
         expect(find.textContaining(words.otherOrderDeclined), findsOneWidget, reason: 'nothing on the other order');

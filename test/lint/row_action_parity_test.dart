@@ -79,7 +79,7 @@ void main() {
     // No exemption: the list is empty since #3611 closed (the centre
     // button's long press names the bar's visible toggle).
     final offenders = <String>[];
-    for (final file in handWrittenDartFiles('lib')) {
+    for (final file in appAndPackageFiles()) {
       final path = file.path;
       offenders.addAll(parityOffenders(path, file.readAsStringSync()));
     }

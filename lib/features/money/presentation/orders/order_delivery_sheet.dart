@@ -22,6 +22,7 @@ Future<bool> showOrderDeliverySheet(BuildContext context, {required String works
             label: labels[line.lineId] ?? '',
             ordered: line.ordered,
             delivered: line.delivered,
+            credited: line.credited,
           ),
     ],
     delivery: order.delivery,

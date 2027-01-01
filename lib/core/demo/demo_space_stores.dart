@@ -129,6 +129,7 @@ class DemoSpaceStores {
     }
 
     buying.inbox
+      ..now = (() => fixture.seededAt)
       ..ownNumbers = own
       ..gates = (() => demoInboxGates(fixture, key.id))
       ..onOpened = demoSupplierToldBook(fixture).opened
@@ -768,7 +769,6 @@ DemoRecordJoinings _spaceRecordJoinings(
         return;
       }
       into[goes] = stays;
-      book.keepAsItIs(goes);
       // a customer is named by their billing record, which no list shows any more: what was written before keeps the name
       if (customers.of(workspaceId).any((p) => p.subjectId == goes)) {
         space.workspaces.memberNames = {...space.workspaces.memberNames, goes: listedAs(workspaceId, goes)};
@@ -777,6 +777,7 @@ DemoRecordJoinings _spaceRecordJoinings(
     billed: (workspaceId, id) => customers.of(workspaceId).any((p) => p.subjectId == id),
     enter: (workspaceId, id, numbers) => demoEnterNumbers(space.workspaces, customers, workspaceId, id, numbers),
     me: space.workspaces.myMember.id,
+    now: () => fixture.seededAt,
     // both rights are needed, so each is asked for by itself
     guard: (id) {
       functions

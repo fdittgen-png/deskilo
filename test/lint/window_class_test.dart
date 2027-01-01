@@ -108,7 +108,7 @@ List<int> windowComparisons(
 }
 
 Map<String, String> _lib() => {
-  for (final f in handWrittenDartFiles('lib'))
+  for (final f in appAndPackageFiles())
     f.path.replaceAll(r'\', '/'): f.readAsStringSync(),
 };
 

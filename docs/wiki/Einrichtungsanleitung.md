@@ -234,6 +234,12 @@ Der Einrichtungsassistent bleibt im Menü unter **Workspace einrichten** > **Ber
 
 Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich ist. Ein Satz wie **Sie können die erste Buchung annehmen.** heißt: DesKilo hat es gerade geprüft. Sonst nennt der Assistent das eine, das fehlt, zum Beispiel **Alle Kurstermine sind ausgebucht.**, mit der Schaltfläche zu der Seite, auf der Sie es ergänzen. **Konnte nicht geprüft werden** heißt, dass es im Moment niemand weiß; es ist also kein Ja. Tippen Sie auf **Erneut versuchen**. Derselbe Satz steht in der Übersicht und unter **Prüfen und live gehen**.
 
+Ist alles Nötige erledigt, hat **Prüfen und live gehen** die Schaltfläche **Live gehen**. Ein Testunternehmen ohne echte Seite wird selbst zum echten: DesKilo fragt **Diesen Space für echt erklären?**, und nach Ihrem Ja steht auf der Seite **Dieses Unternehmen ist live.** Das können nur Inhaber oder Mitinhaber.
+
+- Beispieldaten müssen vorher weg. Solange es welche gibt, sagt die Seite das und hat an der Stelle der Schaltfläche **Beispieldaten löschen**.
+- Ein Unternehmen, das einmal ein gewähltes Datum hatte, bleibt ein Testunternehmen. Beginnen Sie mit einem neuen richtig.
+- In einem Paar bleibt die Testseite ein Test. **Live gehen** bringt Sie auf die echte Seite; dort wählen Sie unter [Ausrollung](https://fdittgen-png.github.io/deskilo/#/deployment), was kopiert wird. Ist **Ausrollungen** dort ausgeschaltet, tippen Sie zuerst auf **Einschalten**.
+
 Sie möchten den kürzesten Weg zu einem Space, den man buchen kann. Die App führt eine Bereitschaftsliste namens **Einrichtung dieses Workspace** und sagt Inhabern auf dem Bildschirm Reservieren unter *Bevor hier jemand buchen kann*, was noch fehlt.
 
 *Was vor der ersten Buchung da sein muss*
@@ -301,7 +307,7 @@ Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo
 | Vorlage | Was sie einrichtet |
 |---|---|
 | Ein kleiner Raum | Zwei Etagen, vier Tische, acht Plätze, sonst nichts: genug, um vom ersten Moment an zu buchen, zu scannen und zu stöbern. |
-| Association de coworking (France) | Halbe Tage 7:00–13:00 und 13:00–19:00 Uhr, Montag bis Freitag, Feiertage, Mitgliedschaften zu 50 % und 100 %, zwei Vorauszahlungsblöcke mit halben Tagen (10 und 20), Vorstandsrollen (Schatzmeister, Schriftführer, Raumwart), ein Kalender für Bestätigungen und zwei buchungsbereite Etagen. Sie stellt außerdem die Sprache des Arbeitsbereichs auf Französisch und die Umsatzsteuerregelung auf *nicht umsatzsteuerpflichtig*; nur drei Wörter werden umbenannt (Place, Étage, Réservations). Der Name der Vorlage ist in jeder App-Sprache französisch. |
+| Association de coworking (France) | Halbe Tage 7:00–13:00 und 13:00–19:00 Uhr, Montag bis Freitag, Feiertage, Mitgliedschaften zu 50 % und 100 %, zwei Vorauszahlungsblöcke mit halben Tagen (10 und 20), Vorstandsrollen (Schatzmeister, Schriftführer, Raumwart), ein Kalender für Bestätigungen und zwei buchungsbereite Etagen. Nur drei Wörter werden umbenannt (Place, Étage, Réservations). Sprache und Umsatzsteuerstatus geben Sie selbst an. Vorgeschlagen wird sie in Frankreich; anderswo steht sie unter **Alle zeigen**, und ihre Preise in Euro bleiben weg, wenn Sie in einer anderen Währung rechnen. Der Name der Vorlage ist in jeder App-Sprache französisch. |
 | Yoga- und Bewegungsstudio | Ein Raum, drei Unterrichtsstunden, ein Anfängerkurs, Einzelstunden, eine Probestunde und eine Zehnerkarte. |
 | Praxis mit Terminen | Ein Behandlungsraum, Ersttermin und Folgetermin, ein längerer Termin, einer per Video und eine Serie von sechs Behandlungen. |
 | Friseursalon | Zwei Plätze und fünf Termine vom Haarschnitt bis zur Farbe, geöffnet von Dienstag bis Samstag. |
@@ -316,6 +322,8 @@ Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo
 - Wenden Sie eine Vorlage auf einen Space an, der schon Tarife hat, ersetzt sie dessen Gebührenstufen: Nutzen Sie sie für einen neuen Space.
 - Die sechs Konfigurationen für eine Art von Unternehmen werden in der Sprache geschrieben, in der Sie den Arbeitsbereich erstellen. Sie können danach alles umbenennen.
 - Sie enthalten keinen Preis und keine Person. Was keinen Preis hat, bleibt ausgeschaltet, bis Sie einen festlegen, und am Ende des Erstellens lesen Sie, was noch zu tun ist: Ihre Preise, und wer unterrichtet oder die Termine übernimmt.
+- Jede Konfiguration funktioniert in jedem Land. Kennt die App für Ihres keine Feiertage, sagt sie es am Ende und führt Sie zu den Öffnungstagen; die Schließtage eines anderen Landes bleiben weg und werden genannt.
+- In einem bestehenden Unternehmen ändert eine Konfiguration weder den bestätigten Umsatzsteuerstatus noch die Sprache.
 - Sie können eine auch später nehmen, in der [Bibliothek Ihres Arbeitsbereichs](Benutzerhandbuch#raumbibliothek). Was Sie unter demselben Namen schon haben, bleibt, wie es ist, mit seinem Preis.
 - Ist eine neuere Version von dem da, was Sie genommen haben, sagt es die Bibliothek. Nichts wird von selbst aktualisiert.
 
@@ -562,7 +570,7 @@ Sie möchten, dass der Space an Feiertagen geschlossen ist, ohne dass jemand sie
 
 **Gut zu wissen**
 
-- Eingebaute Feiertagslisten gibt es für Frankreich und Deutschland. Für andere Länder schalten Sie *Feiertage* und *Feiertage importieren* ein (offene Daten, braucht eine Verbindung). Nichts wird angelegt, bevor Sie bestätigen.
+- Eingebaute Feiertagslisten gibt es für Frankreich und Deutschland. Für andere Länder sagt die App das und führt Sie weiter: zum Import, wo *Feiertage importieren* eingeschaltet ist (offene Daten, braucht eine Verbindung), sonst tragen Sie die Tage einzeln ein. Nichts wird angelegt, bevor Sie bestätigen.
 - Eine Buchung an einem Schließtag wird abgelehnt, und der Plan zeigt den Tag mit seinem Grund als geschlossen.
 - Ein Tag, der schon geschlossen ist, bleibt, wie er ist: Fügen Sie ihn noch einmal hinzu, sagt die App das, und **Feiertage hinzufügen** sagt, wie viele Tage erstellt wurden und wie viele schon da waren. Die Namen der Feiertage liest jeder in seiner eigenen Sprache.
 - Bereits abgerechnete Monate werden übersprungen; legen Sie Schließtage also vor Monatsabschluss an.
@@ -1570,6 +1578,7 @@ In diesem Kapitel:
 - Ihre rechtliche Identität und die Fragen für Ihren Steuerberater
 - Rechnungen von Hand oder automatisch, Mahnungen und Umsatzsteuer im Überblick
 - Die Geldentscheidungen, die sich nicht mehr zurücknehmen lassen, und wie Sie gefahrlos üben
+- Ein echter Monat vom ersten bis zum letzten Tag und der Weg zurück zu Ihrem alten System
 
 <!-- anchor: setup.money.decide -->
 ### Zuerst entscheiden: Zahlen die Mitglieder, und wer stellt die Rechnungen aus?
@@ -1975,6 +1984,87 @@ Sie üben die gesamte Geldroutine einmal durch, ohne dass etwas Echtes auf dem S
 Ein erster Monat, den Sie schon gesehen haben, und eine Liste von Fragen, die beantwortet sind, bevor sie etwas kosten.
 
 **Siehe auch:** [Die zwei Umgebungen](Benutzerhandbuch#ein-space-hat-zwei-seiten) · [Buchhaltungsexporte](Benutzerhandbuch#buchhaltungsexporte)
+
+<!-- anchor: setup.money.real-month -->
+### Ein echter Monat, vom ersten bis zum letzten Tag
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie führen Ihren Betrieb einen ganzen Monat lang mit DesKilo und möchten wissen, was an welchem Tag zu tun ist. Kenntnisse in Buchführung brauchen Sie dafür nicht. Was Ihr eigener Betrieb tun muss, sagt Ihnen Ihr Steuerberater.
+
+Die Seiten für Bank, Einkauf und Lager sind da, sobald ihre Funktionen eingeschaltet sind: siehe [Funktionen](Benutzerhandbuch#ein-funktionsschalter). Üben Sie den Monat zuerst in einem Test-Space, wie in [einem gefahrlosen Probelauf](#ein-gefahrloser-probelauf-in-einem-test-space).
+
+<!-- anchor: setup.money.real-month.before -->
+#### Vor dem ersten Tag
+
+Eine Rechnung ändert sich nicht mehr, sobald sie ausgestellt ist. Deshalb kommt das hier zuerst:
+
+1. Tragen Sie Adresse und Umsatzsteuer-ID Ihres Betriebs unter [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity) ein.
+2. Wenn Sie Umsatzsteuer berechnen, legen Sie Ihre Sätze an: siehe [Die Sätze festlegen](Benutzerhandbuch#die-sätze-festlegen).
+3. Öffnen Sie Ihre Artikel einzeln und sehen Sie sich bei jedem den Steuersatz an. Ein neuer Artikel beginnt mit dem Satz des zuletzt angelegten Artikels. War das ein Buch mit niedrigem Satz, beginnt auch die Tasse danach mit dem niedrigen Satz.
+4. Fügen Sie Ihr Bankkonto hinzu: siehe [Bankkonten](Benutzerhandbuch#bankkonten).
+5. Sehen Sie sich unter [Nummernkreise](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences) die **Nächste Nummer** für Ihre Rechnungen an. Die Seite hat kein Feld für eine andere Startnummer. Haben Sie vorher mit einem anderen Programm Rechnungen geschrieben, geben Sie ein **Präfix** ein, das Sie dort nie verwendet haben. Dann gibt es keine Nummer zweimal.
+6. Wenn Sie die Bücher hier führen: Geben Sie Rechtsform und Registernummer unter [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity) an, denn die Buchhaltungsdatei braucht beides. Öffnen Sie dann [Buchhaltung](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart), legen Sie ein Konto für die Gebühren Ihrer Bank an (in Frankreich 627000) und wählen Sie es unter **Buchungsarten** für **Bankspesen**. Ohne dieses Konto stehen sie bei allen anderen Kosten.
+
+<!-- anchor: setup.money.real-month.day -->
+#### Jeden Tag
+
+- *Sie verkaufen etwas.* Schreiben Sie die Rechnung am selben Tag. Bei Waren wählen Sie den Artikel unter **Aus dem Bestand verkauft**: Dann verlassen sie das Lager mit der Rechnung. Siehe [Eine Kundenrechnung ohne Monat](Benutzerhandbuch#eine-kundenrechnung-ohne-monat).
+- *Jemand zahlt mit Karte*, und Ihr Zahlungsanbieter ist nicht mit DesKilo verbunden. Lassen Sie die Rechnung offen, bis das Geld des Anbieters auf Ihrem Kontoauszug steht. Dort bezahlen Sie die Rechnung und buchen die Gebühr des Anbieters in einem Schritt. Tippen Sie schon vorher auf der Rechnung auf **Zahlung erhalten**, wird die Gebühr nicht mitgebucht.
+- *Ware kommt an.* Erfassen Sie die Lieferung an ihrer Bestellung, danach die Rechnung des Lieferanten. Siehe [Eine Lieferung erfassen](Benutzerhandbuch#eine-lieferung-erfassen).
+- *Ware kommt zurück.* Öffnen Sie die Rechnung, tippen Sie auf **Mehr**, dann auf **Gutschrift ausstellen**, und geben Sie an, wohin die Ware kommt. Siehe [Gutschriften](Benutzerhandbuch#gutschriften).
+
+<!-- anchor: setup.money.real-month.week -->
+#### Jede Woche
+
+1. Laden Sie bei Ihrer Bank die Datei mit Ihren Bewegungen herunter. Öffnen Sie [Kontoauszüge](https://fdittgen-png.github.io/deskilo/#/money/bank) und tippen Sie auf **Auszug importieren**.
+2. Gehen Sie die Bewegungen durch, bis jede ihren Platz hat. Ein Geldeingang bezahlt eine offene Rechnung, ein Geldausgang die Rechnung eines Lieferanten. Alles andere finden Sie unter **Keine Rechnung**, zum Beispiel Bankgebühren. Siehe [Bankbewegungen zuordnen](Benutzerhandbuch#bankbewegungen-zuordnen). Auch eigenes Geld, das Sie eingelegt oder entnommen haben, buchen Sie dort: siehe [Eigenes Geld eingelegt oder entnommen](Benutzerhandbuch#eigenes-geld-eingelegt-oder-entnommen).
+3. Hat ein Zahlungsanbieter seine Gebühr einbehalten, wählen Sie die Rechnungen, für die das Geld ist. Setzen Sie dann den Haken bei der Zeile, die die Gebühr nennt, zum Beispiel **Die Bank hat eine Gebühr von 2,59 € einbehalten**.
+4. Wissen Sie nicht, was eine Bewegung ist, legen Sie sie als **Zu klären** beiseite und fragen Sie nach.
+5. Öffnen Sie [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) und sehen Sie unter **Offen** nach. Erinnern Sie, wer im Rückstand ist: siehe [Mahnungen teilen](Benutzerhandbuch#mahnungen-teilen).
+6. Sehen Sie unter [Einkäufe](https://fdittgen-png.github.io/deskilo/#/money/purchases) bei **Zu zahlen** nach und bezahlen Sie bei Ihrer Bank, was fällig ist. Die Zahlung steht auf Ihrem nächsten Kontoauszug, und dort ordnen Sie sie der Rechnung zu.
+
+> **Achtung** Eine Bewegung, die beiseitegelegt ist, steht nicht in den Büchern. Das gilt für jede Art, auch für **Privat**. Ihr Steuerberater muss davon wissen.
+
+<!-- anchor: setup.money.real-month.end -->
+#### Am Ende des Monats
+
+1. Importieren Sie den letzten Kontoauszug. Der **Endsaldo**, den DesKilo vor dem Import zeigt, muss der sein, den Ihre Bank nennt.
+2. Lesen Sie, was Kunden Ihnen noch schulden und was Sie Lieferanten noch schulden. Vergleichen Sie beides mit Ihren Unterlagen.
+3. Zählen Sie Ihren Bestand und vergleichen Sie ihn mit [dem Lagerwert](Benutzerhandbuch#lagerwert-und-herkunft-der-ware). Stimmt eine Zahl nicht, berichtigen Sie sie mit einer Zählung: siehe [Rückgaben, Korrekturen und Zählungen](Benutzerhandbuch#rückgaben-korrekturen-und-zählungen).
+4. Lassen Sie DesKilo den Monat prüfen: siehe [Geht der Zeitraum auf?](Benutzerhandbuch#geht-der-zeitraum-auf).
+5. Öffnen Sie [Umsatzsteuer-Voranmeldung](https://fdittgen-png.github.io/deskilo/#/vat-declarations), wählen Sie den Monat und tippen Sie auf **Vorbereiten**. Lesen Sie die Umsatzsteuer auf Ihre Verkäufe, die abziehbare Vorsteuer und den Betrag, der zu zahlen ist, und vergleichen Sie sie mit Ihren Rechnungen und denen Ihrer Lieferanten. DesKilo schickt nichts an das Finanzamt.
+6. Öffnen Sie [Buchhaltung](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart), gehen Sie zu **Journale und Export** und erstellen Sie die Datei für die Buchhaltung. Sie enthält das Jahr bis heute, nicht nur den Monat. Beim ersten Mal stellt die Seite einige Fragen: siehe [Die Buchhaltung](Benutzerhandbuch#die-buchhaltung).
+
+*Nur in Frankreich:* Die Datei für die Buchhaltung heißt FEC. Die Umsatzsteuer auf Waren zählt am Tag der Lieferung, die auf Dienstleistungen am Tag der Zahlung, sofern Sie nichts anderes gewählt haben. Die Umsatzsteuer eines Monats kann deshalb von der seiner Rechnungen abweichen: siehe [Waren und Dienstleistungen in Frankreich](Benutzerhandbuch#waren-und-dienstleistungen-in-frankreich).
+
+<!-- anchor: setup.money.real-month.accountant -->
+#### Was Ihr Steuerberater bekommt
+
+- Die Datei für die Buchhaltung.
+- Ihre Rechnungen und die Ihrer Lieferanten. Eine Lieferantenrechnung, die Sie eingetippt haben, enthält die Zahlen und nicht das Papier: Geben Sie auch das Papier oder das PDF mit.
+- Die Kontoauszüge: Neben jedem steht **Originaldatei herunterladen**.
+- Die Liste der Bewegungen, die Sie beiseitegelegt haben. Sie steht im **Bankabstimmungsbericht**, den Sie bei jedem Kontoauszug öffnen.
+
+Eines bucht DesKilo nicht, das macht Ihr Steuerberater: die Gebühren, die ein Zahlungsanbieter einbehalten hat, wenn Sie seine Auszahlung beiseitegelegt haben.
+
+Fragen Sie Ihren Steuerberater, wie oft er das alles haben möchte und ob etwas fehlt.
+
+<!-- anchor: setup.money.real-month.back -->
+#### Wenn Sie zu Ihrem alten System zurückgehen
+
+1. Wählen Sie den letzten Tag mit DesKilo, am besten den letzten Tag eines Monats. Das alte System macht am Tag danach weiter. Fragen Sie Ihren Steuerberater, ob der Tag passt.
+2. Schalten Sie ab, was von selbst läuft: **Automatisch erstellen** im [Rechnungsplan](Benutzerhandbuch#rechnungsplan) und [Automatische Mahnungen](Benutzerhandbuch#automatische-mahnungen).
+3. Schließen Sie den Monat ab wie oben beschrieben, mit der Datei für die Buchhaltung.
+4. Tippen Sie im [Rechnungsregister](https://fdittgen-png.github.io/deskilo/#/invoice-register) auf **Buchhaltungsexport** und speichern Sie das **Jahresarchiv (zip)**. Es enthält Ihre Rechnungen als PDF, ihre Liste und die Berichte zu Ihren Kontoauszügen.
+5. Speichern Sie Ihre übrigen Daten mit **Daten exportieren (Excel)**: siehe [Die Daten exportieren](Benutzerhandbuch#die-daten-exportieren-excel). Eingetippte Lieferantenrechnungen stehen darin mit ihren Zahlen. Laden Sie auch die Dateien der Bank herunter.
+6. Tragen Sie im alten System ein, was Kunden Ihnen noch schulden und was Sie noch schulden, jeweils mit der Nummer, die es schon hat.
+
+Die ausgestellten Rechnungen bleiben in DesKilo und behalten ihre Nummern. Schreiben Sie sie im alten System nicht noch einmal: Ihr Kunde hätte sonst zwei Rechnungen für einen Verkauf. Ist eine davon falsch, berichtigen Sie sie in DesKilo mit einer Gutschrift.
+
+> **Achtung** Das Jahresarchiv und die Datei für die Buchhaltung enthalten ein einziges Jahr: das letzte mit einer Rechnung oder einem Verkauf an der Kasse. Speichern Sie beide vor der ersten Rechnung eines neuen Jahres.
+
+**Siehe auch:** [Was Sie Ihrem Steuerberater übergeben](#was-sie-ihrem-steuerberater-übergeben) · [Was sich nicht rückgängig machen lässt](#was-sich-nicht-rückgängig-machen-lässt) · [Buchhaltungsexporte](Benutzerhandbuch#buchhaltungsexporte)
 
 <!-- anchor: setup.notify.overview -->
 ## Menschen informieren
@@ -2385,7 +2475,9 @@ Die App lässt einen Assistenten wie Claude oder ChatGPT über ein Protokoll nam
 | Das Mitglied | Jedes Mitglied | Bittet einmal um Genehmigung und wählt diesen Workspace. |
 | Eine Anfrage mit Auswirkung | Das Mitglied, auf seinem Gerät | Bestätigt die genaue Anfrage, die weiterhin Ihren Validierungsregeln folgt. |
 
-Der Assistent eines Mitglieds arbeitet mit den eigenen Datensätzen dieses Mitglieds: freie Plätze finden und beschreiben, Favoriten und Bewertungen, die eigene Reservierung buchen, ändern oder stornieren, das Löschen einer begonnenen Buchung beantragen, ein- und auschecken, den eigenen Kontoauszug und die Rechnungen lesen sowie die Validierungen auflisten und beantworten, um die man gebeten wird. Einige Anfragen (Rechnung ausstellen, Rechnung stornieren, Erstattung, Statusänderung eines Mitglieds, Abo-Anteil) sind nur für Mitarbeitende: Sie brauchen Mitarbeiterrechte, die Bestätigung der Person in der App und danach Ihre Validierungsregeln. Es gibt keine Operation, die einen Space konfiguriert: Ein Assistent kann keine Funktion einschalten, keinen Tarif festlegen, keine Rolle ändern und keinen Plan zeichnen. Er kann Ihren Space nicht für Sie einrichten und handelt nur im Rahmen dessen, was Sie freigeben.
+Der Assistent eines Mitglieds arbeitet mit den eigenen Datensätzen dieses Mitglieds: freie Plätze finden und beschreiben, Favoriten und Bewertungen, die eigene Reservierung buchen, ändern oder stornieren, das Löschen einer begonnenen Buchung beantragen, ein- und auschecken, den eigenen Kontoauszug und die Rechnungen lesen sowie die Validierungen auflisten und beantworten, um die man gebeten wird. Einige Anfragen (Rechnung ausstellen, Rechnung stornieren, Erstattung, Statusänderung eines Mitglieds, Abo-Anteil) sind nur für Mitarbeitende: Sie brauchen Mitarbeiterrechte, die Bestätigung der Person in der App und danach Ihre Validierungsregeln.
+
+Ein Assistent hilft auch beim Einrichten Ihres Space, für eine Person, die diese Einstellungen ändern darf. Er sagt, wie weit die Einrichtung ist, erklärt einen Schritt und schlägt Änderungen vor: die Stufen und Ergänzungen unter **Was Ihr Unternehmen tut**, Zeitzone, Sprache und Adresse, Öffnungszeiten und Schließtage, die alltäglichen Rechte der Mitglieder, eine Einladung, ein neues Abo-Modell, die Nummerierung der Belege und das Bankkonto. Nichts ändert sich, bevor diese Person genau diese Änderung in der App bestätigt. Haken Sie dafür unter [Was Assistenten dürfen](Benutzerhandbuch#was-assistenten-in-einem-workspace-dürfen) an, wobei er helfen darf: unter **Einrichtung des Raums** und, für ein Abo-Modell oder das Bankkonto, unter **Finanzen**. Wählen Sie dort auch **Ganzer Arbeitsbereich**. Ein Assistent kann kein Unternehmen anlegen, weder die rechtliche Identität noch die Umsatzsteuersätze eintragen, keine Preise, Leistungen oder Kurszeiten festlegen, kein anderes Recht geben und keinen Plan zeichnen; ein Passwort oder einen Schlüssel nimmt er nie an. Er handelt nur im Rahmen dessen, was Sie freigeben.
 
 **Gut zu wissen**
 
@@ -2817,7 +2909,7 @@ Sie wechseln von der Probe in den echten Space, und Sie tun es nicht allein: Fü
 
 *Die Checkliste für den Start*
 
-1. Entscheiden Sie, ob Sie Ihren Test-Space als Probeseite behalten oder den echten Space anlegen. Hat der Space zwei Seiten, stellen Sie von der Testseite auf die echte bereit. Siehe [Zwischen den beiden Seiten bereitstellen](Benutzerhandbuch#zwischen-den-beiden-seiten-ausrollen).
+1. Entscheiden Sie, ob Sie Ihren Test-Space als Probeseite behalten oder den echten Space anlegen. Hat der Space zwei Seiten, rollen Sie von der Testseite auf die echte aus. Siehe [Zwischen den beiden Seiten bereitstellen](Benutzerhandbuch#zwischen-den-beiden-seiten-ausrollen).
 2. Legen Sie stattdessen den echten Space an, wiederholen Sie, was funktioniert hat: dasselbe Land, dieselbe Währung und Zeitzone, denselben Plan, dieselben Regeln, Tarife und Rollen. Eine Vorlage, eine Konfigurationsübertragung oder ein Deployment zwischen den beiden Seiten übernimmt das meiste. Siehe [Export, Import und Konfiguration](Benutzerhandbuch#den-space-exportieren-xml).
 3. Tragen Sie Ihre rechtliche Identität im echten Space neu ein. Eine Vorlage übernimmt sie nie; ein Deployment zwischen den beiden Seiten übernimmt sie, aber nie Zugangsdaten. Prüfen Sie sie in jedem Fall.
 4. Erklären Sie den Space erst dann für echt, wenn die Rechnungen, die ihn verlassen, wirklich geschuldet sind. Siehe [Die echte oder die Testseite betreten](Benutzerhandbuch#die-echte-oder-die-testseite-betreten).
@@ -2912,7 +3004,7 @@ Die gesamte Einrichtung auf einer Seite. *Umkehrbar* sagt Ihnen, ob Sie Ihre Mei
 | 10. Einladungsnachricht | Workspace-Einstellungen | 10 Minuten | Ja |
 | 11. Test der Benachrichtigungen | Nachrichten, Anfragen | 20 Minuten | Ja |
 | 12. Probe-Rechnung auf der Testseite | Rechnungsstellung | 1 Stunde | Nur auf der Testseite |
-| 13. Echter Space oder Bereitstellung | [Ich](https://fdittgen-png.github.io/deskilo/#/me) | 1 Stunde | Vorsicht: Echt heißt, Rechnungen sind geschuldet |
+| 13. Echter Space oder Ausrollung | [Ich](https://fdittgen-png.github.io/deskilo/#/me) | 1 Stunde | Vorsicht: Echt heißt, Rechnungen sind geschuldet |
 | 14. Die ersten fünf einladen | Workspace-Einstellungen | 10 Minuten | Ja |
 
 **Siehe auch:** [Die Reihenfolge, der Sie folgen](#die-reihenfolge-der-sie-folgen)

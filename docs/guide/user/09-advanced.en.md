@@ -33,7 +33,7 @@ You want a place to try things out without touching the real bookings and invoic
 
 - The test side is called **Test — for trying things out**. The real side is **Real — the invoices are owed**.
 - Every document printed on the test side carries a watermark, so it cannot be mistaken for a real one.
-- **Create its twin** only appears when the **Environment pairs** feature is on, and only to the owner. Deploying between the sides belongs to the holders of the deploy permissions.
+- **Create its twin** only appears when the **Environment pairs** feature is on, and only to the owner or a co-owner. Deploying between the sides belongs to the holders of the deploy permissions.
 - Members, bookings, invoices and payments are never copied between the sides.
 
 **See also:** [Enter a side](help:user.advanced.enter-environment) · [A test space](help:user.advanced.test-space)
@@ -74,7 +74,7 @@ You are about to change prices, rules or the plan and want to see the effect fir
 
 **Good to know**
 
-- The **Workspace type** switch in [Settings](app:/settings) (under **Governance**) says which kind a space is. Only owners see it.
+- The **Workspace type** switch in [Settings](app:/settings) (under **Governance**) says which kind a space is. Only the owner and co-owners see it.
 - Declaring a space real asks **Declare this workspace real?** — the banner goes away and documents lose their watermark. Invoices already issued keep the watermark they had.
 - Declare it real only when the invoices leaving the space are really owed.
 - **Decide as the second person (test side)**: on a test side that was never live, its owner takes the decisions that wait for a second person: a request, a supplier bill, a payment, a claim, a credit note. The page names who would decide on the live side, and the history says it was decided alone on the test side. A space that was live keeps asking its second person, also after it was switched to test.
@@ -141,11 +141,12 @@ You want one look at what the space invoiced and collected, and a complete file 
 **Steps**
 
 1. Open [Workspace status](app:/money/status). Pick the months in **From** and **To**.
-2. Read **Invoiced**, **Credit notes**, **Payments matched**, **Payments received**, **Expenses reimbursed**, **Expenses shared out** and **Credits granted**; **Net** sums it up. Tap the printer to **Print the status**.
+2. Read **Invoiced**, **Credit notes taken off**, **Payments matched**, **Payments received**, **Expenses reimbursed**, **Expenses shared out** and **Credits granted**; **Net** sums it up. Tap the printer to **Print the status**.
 3. For the yearly file, choose **Year archive (zip)** in the invoice exports.
 
 **Good to know**
 
+- **Invoiced** is what every other page says for these months: the credit notes are taken off already, and stand beside it.
 - **Net** is neither a profit nor a bank balance. Matched and received payments overlap, so do not add them together.
 - The status appears when the **Workspace status** feature is on.
 - A test space produces files marked DEV: they are not the real books.
@@ -328,7 +329,7 @@ You decide which services a workspace offers to assistants.
 1. Open [Assistant access](app:/settings/assistants).
 2. Switch **Offer assistant services** on.
 3. Under **Records an assistant may act on**, choose **Own records only** or **Workspace-wide**.
-4. Tick the operations, in groups: **Own bookings and account**, **Financial requests**, **Membership requests**, **Validations**, **Classes, appointments and clients**.
+4. Tick the operations, in groups: **Own bookings and account**, **Finances**, **Membership requests**, **Validations**, **Setting up the space**, **Classes, appointments and clients**.
 5. Tap **Save**.
 
 **Good to know**

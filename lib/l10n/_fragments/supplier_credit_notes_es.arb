@@ -31,5 +31,21 @@
   "supplierCreditNoteStateApplied": "Aplicado",
   "supplierCreditNoteStateWaiting": "Aún no aplicado",
   "supplierCreditNoteStateWithdrawn": "Retirado",
-  "supplierCreditNoteOpenDraft": "Abrir el borrador del abono"
+  "supplierCreditNoteOpenDraft": "Abrir el borrador del abono",
+  "supplierCreditNoteFor": "¿Por qué es el abono?",
+  "supplierCreditNoteForGoods": "Artículos que se devuelven",
+  "supplierCreditNoteForPrice": "El precio",
+  "supplierCreditNotePriceAmount": "Importe sin IVA",
+  "supplierCreditNotePriceHint": "No se devuelve ningún artículo",
+  "supplierCreditNoteStockLess": "Los artículos en stock valen {amount} menos.",
+  "supplierCreditNoteSoldLess": "Los artículos vendidos o usados desde entonces costaron {amount} menos.",
+  "supplierCreditNoteStockAtOrder": "El valor del stock no cambia: los artículos se cuentan al precio del pedido.",
+  "supplierCreditNoteStockSame": "El valor del stock no cambia.",
+  "supplierCreditNoteTakeBack": "Anular el abono",
+  "supplierCreditNoteTakeBackNote": "La factura, el stock y la contabilidad vuelven a como estaban antes del abono.",
+  "supplierCreditNoteTakeBackReason": "¿Por qué se anula?",
+  "supplierCreditNoteTakeBackRefused": "El abono no se anuló. No se cambió nada.",
+  "supplierCreditNoteTakenBack": "Abono anulado",
+  "refusalSupplierCreditNoteUsed": "Una parte de este abono ya pagó otra factura, o el proveedor la devolvió. Deshaga eso primero. No se cambió nada.",
+  "refusalSupplierCreditNoteClosedPeriod": "Este abono tiene fecha de un periodo contable cerrado, por lo que se mantiene. Solo el propietario puede reabrir el periodo."
 }

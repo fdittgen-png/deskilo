@@ -8,7 +8,7 @@
   "settingChoicePurchaseItemCostMethodAverage": "Der Durchschnitt seiner Einkäufe",
   "settingChoicePurchaseItemCostMethodLast": "Die seines letzten Einkaufs",
   "biItemPricesTitle": "Artikelpreise nach Lieferant",
-  "biItemPricesBasis": "{lines} Einkaufspositionen von {items} Artikeln",
+  "biItemPricesBasis": "{lines, plural, one{{lines} Einkaufsposition} other{{lines} Einkaufspositionen}} von {items, plural, one{{items} Artikel} other{{items} Artikeln}}",
   "biItemPricesDefinition": "Die genehmigten Einkaufspositionen mit Artikel und Datum im Zeitraum: was sie kosten (netto plus nicht abziehbare Steuer). Die Tabelle zeigt den Stückpreis jedes Artikels je Lieferant. Gutschriften bleiben außen vor.",
   "biItemProductTitle": "Marge nach Produkt",
   "biItemProductBasis": "Netto für {revenue} verkauft, Kosten {cost} ({method})",

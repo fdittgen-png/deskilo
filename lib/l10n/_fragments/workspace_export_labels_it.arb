@@ -39,6 +39,7 @@
   "exportSheetNamePurchaseLines": "Righe d'acquisto",
   "exportSheetNamePurchaseSupplierCredits": "Dovuto dai fornitori",
   "exportSheetNameCounterGoodsShort": "Merce da contare",
+  "exportSheetNameBankLineRecordedParts": "Pagamenti registrati e accrediti",
   "exportSheetNameTillCardMatches": "Incassi con carta in banca",
   "exportSheetNameTillDepositMatches": "Denaro della cassa in banca",
   "exportSheetNameSmallBusinessTillTold": "Limiti superati con la cassa",

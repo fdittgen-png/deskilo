@@ -38,6 +38,7 @@ begin
         'tax_minor', r.tax_minor, 'corrects', o.number, 'frozen', r.frozen,
         'tenders', coalesce((select jsonb_agg(jsonb_build_object('kind', t.kind, 'amount_minor', t.amount_minor) order by t.part)
                                from public.counter_tenders t where t.receipt_id = r.id and t.state = 'accepted'), '[]'::jsonb))
+        || public.counter_dsfinvk_filed_under(p_workspace_id, r.till_session_id, r.id)
         order by r.finalized_at, r.number)
       from public.counter_receipts r
       left join public.counter_till_sessions s on s.workspace_id = r.workspace_id and s.id = r.till_session_id
@@ -45,14 +46,16 @@ begin
       where r.workspace_id = p_workspace_id and r.state = 'finalized' and r.finalized_at >= v_from and r.finalized_at < v_to), '[]'::jsonb),
     'cash_entries', coalesce((select jsonb_agg(jsonb_build_object('id', e.id, 'kind', e.kind, 'amount_minor', e.amount_minor,
         'reason', e.reason, 'at', coalesce(e.happened_at, e.created_datetime), 'till_id', s.till_id,
-        'tse', public.counter_dsfinvk_transfer_tse(p_workspace_id, e.request_id)) order by coalesce(e.happened_at, e.created_datetime), e.id)
+        'tse', public.counter_dsfinvk_transfer_tse(p_workspace_id, e.request_id))
+        || public.counter_dsfinvk_filed_under(p_workspace_id, e.session_id, null) order by coalesce(e.happened_at, e.created_datetime), e.id)
       from public.counter_cash_entries e
       join public.counter_till_sessions s on s.workspace_id = e.workspace_id and s.id = e.session_id
       where e.workspace_id = p_workspace_id and coalesce(e.happened_at, e.created_datetime) >= v_from and coalesce(e.happened_at, e.created_datetime) < v_to), '[]'::jsonb),
     'refunds', coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'receipt', r.number, 'kind', f.kind,
         'amount_minor', f.amount_minor, 'at', coalesce(f.happened_at, f.created_datetime),
         'till_id', (select s.till_id from public.counter_till_sessions s where s.workspace_id = f.workspace_id and s.id = f.till_session_id),
-        'tse', public.counter_dsfinvk_transfer_tse(p_workspace_id, f.request_id)) order by coalesce(f.happened_at, f.created_datetime), f.id)
+        'tse', public.counter_dsfinvk_transfer_tse(p_workspace_id, f.request_id))
+        || public.counter_dsfinvk_filed_under(p_workspace_id, f.till_session_id, f.receipt_id) order by coalesce(f.happened_at, f.created_datetime), f.id)
       from public.counter_refunds f join public.counter_receipts r on r.id = f.receipt_id
       where f.workspace_id = p_workspace_id and coalesce(f.happened_at, f.created_datetime) >= v_from and coalesce(f.happened_at, f.created_datetime) < v_to), '[]'::jsonb),
     'day_closes', coalesce((select jsonb_agg(jsonb_build_object('number', d.number, 'business_date', d.business_date,

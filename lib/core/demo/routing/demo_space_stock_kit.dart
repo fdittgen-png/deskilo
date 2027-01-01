@@ -8,7 +8,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../time/clock.dart';
+import '../data/demo_credited_goods.dart';
 import '../data/demo_customer_item_codes.dart';
 import '../data/demo_item_compositions.dart';
 import '../data/demo_item_example.dart';
@@ -39,6 +39,9 @@ import '../data/money/demo_delivery_store.dart';
 import '../data/money/demo_goods_delivery.dart' show DemoGoodsDelivery, demoGoodsDeliveryOf;
 import '../data/money/demo_goods_going_again.dart' show DemoGoodsGoingAgain;
 import '../data/money/demo_goods_with_customer.dart';
+import '../data/purchase_order_repository.dart' show FakePurchaseOrderRepository;
+import '../data/purchase_repository.dart' show FakePurchaseRepository;
+import '../data/purchases/demo_purchase_tax.dart' show demoInputVatOn;
 import '../demo_fixture.dart';
 import '../demo_plan_places.dart';
 import '../demo_space_orders.dart'
@@ -82,12 +85,19 @@ class DemoStocks {
     final key = demoOpenSpace(ref) == DemoSpaceKey.shop
         ? DemoSpaceKey.shop
         : DemoSpaceKey.home;
-    final viewer = DemoViewer.of(ref);
-    // the clock is the session's own fixed one: its [Clock.now] holds no ref
-    return _kits.putIfAbsent(
+    return at(key)..viewer = DemoViewer.of(ref);
+  }
+
+  /// The kit of [key]'s business as the Demo starts with it: on the session's own clock, and with nobody looking yet.
+  DemoStock at(DemoSpaceKey key) {
+    _fixture.space(key); // whole first: it books what moved before the visit into this kit itself, once
+    return _kits[key] ??= DemoStock(
+      _fixture,
       key,
-      () => DemoStock(_fixture, key, now: ref.read(clockProvider).now, conversions: conversions, viewer: viewer),
-    )..viewer = viewer;
+      now: () => _fixture.seededAt,
+      conversions: conversions,
+      viewer: const DemoViewer.nobody(),
+    );
   }
 }
 
@@ -153,10 +163,7 @@ class DemoStock {
         requestId: request,
       ),
     );
-    Future<List<DemoPromisedLine>> promised() async {
-      await seeded; // what the seed delivers is no longer promised
-      return demoPromisedGoods(fixture, key, money, ledger);
-    }
+    Future<List<DemoPromisedLine>> promised() async => demoPromisedGoods(fixture, key, money, ledger);
 
     reorder = DemoStockReorder(id, ledger, config, orders: orders, promised: promised);
     supply = DemoOrderSupply(ledger, config, reorder, orders, promised, now);
@@ -208,6 +215,7 @@ class DemoStock {
     );
     units = DemoStockHandlingUnits(ledger);
     receiving = DemoStockReceivingCommands(id, orders, config, ledger, tags: tags);
+    _creditsLowerGoods(fixture.stores.at(key).buying.purchases, orders, money);
     cycleCounts = DemoStockCycleCounts(id, ledger, reversals, registry, tags, () => viewer.permissions, orders.now);
     ledger.expiryOf = (expiry = DemoStockExpiry(
       now,
@@ -217,24 +225,37 @@ class DemoStock {
     )).expiresOn;
     final store = DemoDeliveryStore(ledger, tags, expiry, itemGroups.trackingOf);
     creditedGoods = _credited(fixture, key, store, now);
-    // #4558, #4561; #4623 SO5: the orders deliver too
-    seeded =
-        (key == DemoSpaceKey.home
-                ? seedDemoCreditedGoods(money, ledger, id, now()).then(
-                    (_) => seedDemoDeliveredGoods(money, ledger, id, now()),
-                  )
-                : Future<void>.value())
-            .then((_) => seedDemoOrderDelivery(fixture, key, money, ledger))
-            .then((_) async {
-              // #4904 -- what members consumed before the stock opened, then each new consumption
-              Future<void> take(DemoConsumedGoods c) => ledger.sellOnCharge(c.eventId, c.itemId, c.quantity);
+  }
 
-              for (final c in [...money.consumedGoods]) {
-                await take(c);
-              }
-              money.onConsumedGoods = (c) => unawaited(take(c));
-            });
-    demoGoodsDeliveryOf(money, () => ledger, now).seeded = seeded;
+  /// What moved before the visitor came to the business [key] of [fixture]: goods sold and credited, goods delivered from
+  /// an invoice and from the orders, and what members consumed; and the count of its shelf that was due, over what is left.
+  /// From then on every consumption takes its goods at once.
+  Future<void> seed(DemoFixture fixture, DemoSpaceKey key) async {
+    final money = fixture.space(key).money;
+    if (key == DemoSpaceKey.home) {
+      await seedDemoCreditedGoods(money, ledger, id, fixture.seededAt);
+      await seedDemoDeliveredGoods(money, ledger, id, fixture.seededAt);
+    }
+    await seedDemoOrderDelivery(fixture, key, money, ledger);
+    Future<void> take(DemoConsumedGoods c) => ledger.sellOnCharge(c.eventId, c.itemId, c.quantity);
+    for (final c in [...money.consumedGoods]) {
+      await take(c);
+    }
+    money.onConsumedGoods = (c) => unawaited(take(c));
+    await cycleCounts.seed();
+  }
+
+  /// Lets the page of a supplier's credit note in [purchases] say what the credited price did to the goods of [orders].
+  void _creditsLowerGoods(FakePurchaseRepository purchases, FakePurchaseOrderRepository orders, DemoMoney money) {
+    purchases.booksClosedOn = (day) => money.booksClosedOn?.call(day) ?? false;
+    purchases.creditedGoodsOf = (noteId) => demoCreditedGoods(
+      noteId,
+      receiving: receiving,
+      ledger: ledger,
+      orders: orders,
+      purchases: purchases,
+      deductsVat: demoInputVatOn(money),
+    );
   }
 
   /// Writes the switches of the item [saved] into the catalogue of [money].
@@ -309,8 +330,6 @@ class DemoStock {
   late final DemoStockConfigCommands config;
   late final DemoStockLedger ledger;
 
-  /// What the business's seed still writes into the ledger; the reads wait for it.
-  late final Future<void> seeded;
   late final DemoItemCompositions compositions;
   late final DemoStockRegistry registry;
 

@@ -71,6 +71,9 @@ begin
   if not p_paid and v_rec.financial_subject_id is null and coalesce(public.setting_value(p_workspace_id, 'counter.customerless_sales') #>> '{}', 'allowed') = 'refused' then
     raise exception 'this business names a customer on every sale' using errcode = 'DKL05';
   end if;
+  if not p_paid then
+    perform public.session_pass_holder_require(v_rec);
+  end if;
   if v_rec.source_ref <> '' then
     select * into v_other from public.counter_receipts o
      where o.workspace_id = p_workspace_id and o.source_kind = v_rec.source_kind and o.source_ref = v_rec.source_ref

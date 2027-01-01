@@ -7,6 +7,11 @@
 // `DateFormat.Hm()` shows 14:30 to somebody who chose a 12-hour clock; a raw
 // `.toLocal()` shows the device's zone to somebody who chose the workspace's.
 //
+// An hour of the day (when a place opens, when a class starts) goes the same way:
+// `AppFormat.timeOfDay`. `formatTimeOfDay` and `TimeOfDay.format(context)` of the
+// platform write it on the clock of the interface language, and there is none in
+// the app.
+//
 // The raw calls left in presentation are COUNTED: each ceiling is the
 // measure recorded before #3484's sweeps, and it only goes down. `Hm` and
 // `jm` are at 0 since #1150.
@@ -14,6 +19,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../tool/lib_roots.dart';
+import 'lint_sources.dart';
 import 'literal_ratchet.dart';
 
 /// #3484 — files that format on purpose outside the member's seam: the
@@ -82,7 +89,7 @@ const _allowed = <String, (int, String)>{
     "a document: the badge sheet's cover prints its issue date",
   ),
   'lib/features/workspace/presentation/widgets/bi_customer_views.dart': (
-    3,
+    2,
     "BI renderers shared by the screens and the printed export: they format in the locale they are handed, and every screen hands them the member's format locale (appFormatOf(context).locale)",
   ),
   'lib/features/workspace/presentation/widgets/bi_dashboard_content.dart': (
@@ -104,10 +111,6 @@ const _allowed = <String, (int, String)>{
     "BI renderers shared by the screens and the printed export: they format in the locale they are handed, and every screen hands them the member's format locale (appFormatOf(context).locale)",
   ),
   'lib/features/workspace/presentation/widgets/bi_overview_views.dart': (
-    1,
-    "BI renderers shared by the screens and the printed export: they format in the locale they are handed, and every screen hands them the member's format locale (appFormatOf(context).locale)",
-  ),
-  'lib/features/workspace/presentation/widgets/bi_purchase_views.dart': (
     1,
     "BI renderers shared by the screens and the printed export: they format in the locale they are handed, and every screen hands them the member's format locale (appFormatOf(context).locale)",
   ),
@@ -163,6 +166,18 @@ final _kinds = [
   LiteralKind('WorkspaceTime.display', RegExp(r'\bWorkspaceTime\.display\b')),
 ];
 
+/// The files of [sources] (path to source) in which the platform writes an hour of the day.
+Set<String> _platformTimes(Map<String, String> sources) => {
+  for (final MapEntry(key: path, value: source) in sources.entries)
+    if (_platformTime.hasMatch(source)) path,
+};
+
+/// The words the schedule board has by itself, for an app that gives it none: DesKilo's boards write every hour with
+/// `AppBoardWords.time`, which goes through `AppFormat`.
+const _boardWords = 'packages/schedule_board/lib/src/words.dart';
+
+final _platformTime = RegExp(r'\bformatTimeOfDay\b|\.format\(\s*context\s*\)');
+
 void main() {
   final presentation = filesUnder(['lib/features']).where(
     (f) =>
@@ -190,7 +205,7 @@ void main() {
   test('MaterialLocalizations date formats in presentation only fall', () {
     final kind = LiteralKind(
       'format*Date(',
-      RegExp(r'\.format(Compact|Medium|Full|Short)Date\('),
+      RegExp(r'\.format((Compact|Medium|Full|Short)Date|MonthYear|ShortMonthDay)\b'),
     );
     final perFile = countLiterals(presentation, [kind])[kind.name]!;
     expect(
@@ -209,6 +224,14 @@ void main() {
         if (e.key.startsWith('lib/features/stock/')) e.key: e.value,
     };
     expect(stock, isEmpty, reason: 'stock formats every date through AppFormat');
+  });
+
+  test('no hour of the day is written by the platform', () {
+    expect(_platformTimes({'a.dart': 'MaterialLocalizations.of(context).formatTimeOfDay(at)', 'b.dart': 'material\n    .formatTimeOfDay', 'c.dart': 'editor.at?.format(context)', 'd.dart': 'at\n  .format( context )', 'e.dart': 'format.timeOfDay(minute)', 'f.dart': 'dates.format(day)'}), {'a.dart', 'b.dart', 'c.dart', 'd.dart'});
+    final sources = {for (final f in appAndPackageFiles()) f.path.replaceAll(r'\', '/'): f.readAsStringSync()};
+    expect(sources, isNotEmpty);
+    expect(sources['lib/core/ui/board/board_words.dart'], contains('String time(int minute) => format.'), reason: 'the app has its own words for the board');
+    expect(_platformTimes(sources), {_boardWords}, reason: 'write it with AppFormat.timeOfDay(minutes), or AppFormat.time(instant): appFormatOf(context), on a personal page personalFormatOf(context)');
   });
 
   test('presentation never formats a time with DateFormat.Hm or .jm', () {
@@ -271,9 +294,10 @@ void main() {
   };
 
   test('.toLocal() below presentation is pinned with its reason and only falls (#4322)', () {
-    final below = filesUnder(['lib/features']).where(
+    final below = filesUnder(['lib/features', ...packageLibRoots()]).where(
       (f) =>
-          (f.path.contains('/domain/') ||
+          (f.path.startsWith('packages/') ||
+              f.path.contains('/domain/') ||
               f.path.contains('/data/') ||
               f.path.contains('/application/') ||
               f.path.contains('/providers/')) &&
@@ -296,10 +320,32 @@ void main() {
     }
   });
 
-  test('the constructor forms DateFormat( and NumberFormat( in presentation only fall (#4322)', () {
+  // A paper, an e-invoice and an export name the day of the business: the reader of an invoice is given the clock of the
+  // business that issued it, and a package that writes a document has no zone of its own to turn a moment by.
+  test('no package that holds an invoice or writes a document reads the zone of the device', () {
+    final writes = RegExp(
+      r'^packages/deskilo_(invoice_model|accounting_interchange|money_kernel|vat_declaration|tax_reference|xlsx|document_\w+|jurisdiction_\w+)/lib/',
+    );
+    final files = filesUnder(['packages']).where((f) => writes.hasMatch(f.path)).toList();
+    for (final package in ['deskilo_invoice_model', 'deskilo_accounting_interchange', 'deskilo_document_pdf', 'deskilo_jurisdiction_es']) {
+      expect(files.where((f) => f.path.startsWith('packages/$package/')), isNotEmpty, reason: '$package is read');
+    }
+    final toLocal = RegExp(r'\.toLocal\(\)');
+    expect(
+      [
+        for (final f in files)
+          if (codeLines(f).any(toLocal.hasMatch)) f.path,
+      ],
+      isEmpty,
+      reason: "`.toLocal()` makes the day of a document the device's: take the clock of the business from the caller, as "
+          '`Invoice.fromRow` does',
+    );
+  });
+
+  test('the constructor forms DateFormat( and NumberFormat( in presentation and packages only fall (#4322)', () {
     final ctor = RegExp(r'\b(DateFormat|NumberFormat)\(');
-    final all = filesUnder(['lib/features']).where(
-      (f) => f.path.contains('/presentation/') && !f.path.endsWith('.g.dart') && !f.path.endsWith('.freezed.dart'),
+    final all = filesUnder(['lib/features', ...packageLibRoots()]).where(
+      (f) => (f.path.startsWith('packages/') || f.path.contains('/presentation/')) && !f.path.endsWith('.g.dart') && !f.path.endsWith('.freezed.dart'),
     );
     final perFile = <String, int>{};
     for (final f in all) {

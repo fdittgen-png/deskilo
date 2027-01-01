@@ -389,8 +389,10 @@
   "accountingExportsAgain": "Exporter de nouveau cette période",
   "accountingExportsBy": "Fait par",
   "accountingExportsFingerprint": "Empreinte",
+  "accountingExportsFormatOther": "Un autre format",
   "accountingExportsRows": "Lignes",
   "accountingExportsTitle": "Exports",
+  "accountingExportsWrong": "Les fichiers faits avant le {day} comptent comme un paiement l’acompte ou la location annulée qu’une facture déduit, et comme une vente reprise un mois qui n’a que des paiements. Exportez-les à nouveau et prévenez votre comptable : {files}",
   "accountingJournalBank": "Banque",
   "accountingJournalCharacter": "Pas de saut de ligne, de tabulation ni de | ici : les exports séparent leurs champs avec.",
   "accountingJournalCode": "Code",
@@ -489,6 +491,8 @@
   "acctKindExpense": "Dépense",
   "acctKindMemberReceipt": "Justificatif de membre",
   "acctKindOther": "Autre écriture",
+  "acctKindOwnMoneyIn": "Apport personnel",
+  "acctKindOwnMoneyOut": "Prélèvement personnel",
   "acctKindReceipt": "Encaissement",
   "acctKindReimbursement": "Remboursement à un membre",
   "acctKindSupplierBill": "Facture fournisseur",
@@ -1090,6 +1094,36 @@
   "@attentionApproveStockCounts": {
     "description": "What needs you: the line for stock counts recorded and waiting for approval"
   },
+  "attentionAskAbsence": "Accepter l’absence demandée par {who} ?",
+  "attentionAskCommitmentVariance": "Accepter une facture qui dépasse de {amount} le loyer convenu ?",
+  "attentionAskExpense": "Accepter la dépense de {amount} présentée par {who} ?",
+  "attentionAskExpenseRepartition": "Répartir une dépense de {amount} entre les membres ?",
+  "attentionAskExpenseSchedule": "Accepter la dépense régulière de {amount} présentée par {who} ?",
+  "attentionAskInvoiceIssue": "Émettre la facture adressée à {who} ?",
+  "attentionAskInvoicePayment": "Affecter le paiement de {amount} à la facture adressée à {who} ?",
+  "attentionAskInvoiceVoid": "Annuler la facture adressée à {who} ?",
+  "attentionAskInvoiceWriteoff": "Renoncer au reste d’une facture, soit {amount} dus par {who} ?",
+  "attentionAskLateCheckIn": "Est-ce que {who} a assisté au cours ?",
+  "attentionAskLease": "Modifier le bail comme demandé ({premises}) ?",
+  "attentionAskMatrix": "Changer ce que les rôles peuvent faire ?",
+  "attentionAskMemberJoin": "Accepter que {who} rejoigne l’espace ?",
+  "attentionAskMemberStatus": "Changer l’adhésion au nom de {who} ?",
+  "attentionAskPayment": "{mine, select, yes{Avez-vous payé {amount} ?} other{Est-ce que {who} a payé {amount} ?}}",
+  "attentionAskPaymentTerms": "Changer les conditions de paiement pour {who} ?",
+  "attentionAskPriceNegotiation": "Accorder à {who} les prix proposés ?",
+  "attentionAskProjectTime": "Accepter le temps que {who} a noté sur un projet ?",
+  "attentionAskQuota": "Accorder à {who} les demi-journées supplémentaires demandées ?",
+  "attentionAskRefund": "Rembourser {amount} à {who} ?",
+  "attentionAskReservation": "{mine, select, yes{Accepter la réservation faite pour vous ?} other{Accepter la réservation faite pour {who} ?}}",
+  "attentionAskReservationDelete": "Annuler la réservation passée faite pour {who} ?",
+  "attentionAskRoleChange": "Changer le rôle confié à {who} ?",
+  "attentionAskRoom": "Accorder à {who} la salle demandée ?",
+  "attentionAskServiceCharge": "{mine, select, yes{Acceptez-vous {amount} pour {service} ?} other{Facturer {amount} à {who} pour {service} ?}}",
+  "attentionAskSpaceReservation": "Accepter que {who} réserve un espace entier ?",
+  "attentionAskSubscription": "Changer l’abonnement au nom de {who} ?",
+  "attentionAskSubstitute": "Trouver quelqu’un pour remplacer {who} ?",
+  "attentionAskUsageCorrection": "Facturer à {who} la durée plus courte demandée ?",
+  "attentionAskUsageRecordDelete": "{mine, select, yes{Supprimer le relevé d’usage à votre nom ?} other{Supprimer le relevé d’usage établi pour {who} ?}}",
   "attentionCheckLostBookings": "{count, plural, one{Vérifier {count} de vos réservations restée sans réponse} other{Vérifier {count} de vos réservations restées sans réponse}}",
   "attentionColumnAbout": "Objet",
   "@attentionColumnAbout": {
@@ -1131,6 +1165,7 @@
   "attentionKindHeading": "{count, plural, one{{kind} · {count}} other{{kind} · {count}}}",
   "attentionKindInstance": "L’installation",
   "attentionKindMoney": "L’argent qui sort",
+  "attentionKindMoneyIn": "L’argent qui rentre",
   "attentionKindMonth": "Un mois qui se clôt",
   "attentionKindPerson": "Une personne qui attend",
   "attentionKindSpoken": "{kind}, {count, plural, one{{count} ligne} other{{count} lignes}}",
@@ -1914,6 +1949,10 @@
   },
   "bankOutRefundsHeading": "Remboursements d'avoirs",
   "bankOutUndoPayment": "Annuler un paiement",
+  "bankOwnMoneyAccount": "Dans la comptabilité, il va au compte {account}.",
+  "bankOwnMoneyBody": "L’argent que l’exploitant ou un associé apporte à l’entreprise ou en retire n’est ni un produit ni une charge. Il ne compte ni dans le résultat ni dans la déclaration de TVA.",
+  "bankOwnMoneyNoAccount": "Aucun compte n’est encore choisi pour lui dans la comptabilité. Vous pouvez le comptabiliser maintenant ; un fichier pour le comptable qui le contient attend que quelqu’un en choisisse un.",
+  "bankOwnMoneyWasPrivate": "Ce mouvement a été mis de côté comme privé : la comptabilité ne le contient pas. Comptabilisé ici, il y entre. Aucun autre mouvement ne change.",
   "bankPageBack": "Retour aux relevés",
   "bankPageChoose": "Importez un fichier ou choisissez un relevé : ses mouvements s'affichent ici pour être affectés.",
   "bankPageLoadHint": "Choisissez le fichier que produit votre banque (OFX, QFX, camt, MT940, CODA, CFONB, QIF ou CSV), ou déposez-le sur cette page. Vous voyez ce qui a été lu avant tout import.",
@@ -2268,6 +2307,21 @@
       }
     }
   },
+  "bankServicePayoutBody": "Choisissez les paiements contenus dans ce versement. Ils restent tels que vous les avez enregistrés, et rien n’est compté deux fois comme produit.",
+  "bankServicePayoutCharge": "Frais du service de paiement",
+  "bankServicePayoutFee": "Le service de paiement a retenu {amount} de frais : les comptabiliser en dépense",
+  "bankServicePayoutFeeInBill": "Ils sont déjà enregistrés : {bill}, {day}, {amount}",
+  "bankServicePayoutFeeTwice": "Il manque {amount}. Une facture de frais bancaires payée est déjà enregistrée. S’agit-il de ces frais ?",
+  "bankServicePayoutFits": "Suggestion : ces paiements correspondent au montant, moins des frais",
+  "bankServicePayoutLine": "{count, plural, one{Versement de {count} paiement enregistré} other{Versement de {count} paiements enregistrés}}",
+  "bankServicePayoutMatch": "Affecter ces paiements",
+  "bankServicePayoutMatched": "Le versement est affecté à ses paiements.",
+  "bankServicePayoutOver": "Le versement dépasse ces paiements de {amount}. Choisissez-en un autre, ou annulez et comptabilisez le mouvement autrement.",
+  "bankServicePayoutReturned": "Un paiement revenu",
+  "bankServicePayoutTakeBackBill": "Si vous annulez, le mouvement est de nouveau ouvert. Les paiements et la facture restent tels quels. L’annulation reste enregistrée.",
+  "bankServicePayoutTakeBackBody": "Si vous annulez, le mouvement est de nouveau ouvert et les frais sont retirés. Les paiements restent enregistrés. L’annulation reste enregistrée.",
+  "bankServicePayoutTakenBack": "Annulé. Le mouvement est de nouveau ouvert.",
+  "bankServicePayoutTitle": "Versement de paiements déjà enregistrés",
   "bankSetAsideAction": "Mettre de côté",
   "bankSetAsideBody": "Un mouvement mis de côté n'a pas besoin d'être rapproché ; un mouvement à éclaircir reste à traiter. Rien n'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.",
   "bankSetAsideKindBankFee": "Frais bancaires",
@@ -2468,7 +2522,7 @@
   "@biBankDateBasis": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankInflowsDefinition": "Ce qui est entré sur le compte : chaque ligne des relevés importés comptabilisée dans la période, doublons exclus.",
+  "biBankInflowsDefinition": "Ce qui est entré sur le compte : chaque ligne des relevés importés comptabilisée dans la période, doublons et argent personnel de l'exploitant exclus.",
   "@biBankInflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -2480,7 +2534,7 @@
   "@biBankNoStatements": {
     "description": "#5206 bank figures on the analytics page"
   },
-  "biBankOutflowsDefinition": "Ce qui est sorti du compte : chaque ligne des relevés importés comptabilisée dans la période, doublons exclus.",
+  "biBankOutflowsDefinition": "Ce qui est sorti du compte : chaque ligne des relevés importés comptabilisée dans la période, doublons et argent personnel de l'exploitant exclus.",
   "@biBankOutflowsDefinition": {
     "description": "#5206 bank figures on the analytics page"
   },
@@ -2488,6 +2542,7 @@
   "@biBankOutflowsTitle": {
     "description": "#5206 bank figures on the analytics page"
   },
+  "biBankOwnMoneyApart": "{amount} d'argent personnel de l'exploitant, non comptés ici.",
   "biBankOwnTransferApart": "{amount} déplacés entre comptes propres, non comptés ici.",
   "biBankOwnTransfers": "Un virement entre deux comptes de l'espace apparaît dans les deux.",
   "@biBankOwnTransfers": {
@@ -2632,8 +2687,8 @@
   "@biCashOutflowsTitle": {
     "description": "#2582 purchase analytics"
   },
-  "biChangeAtPace": "{change} à ce rythme",
   "biChangePoints": "{value} pts",
+  "biChangeSameDays": "{change} aux mêmes jours",
   "biChangeVsPrevious": "{change} vs période précédente",
   "biChangeVsYearAgo": "{change} vs l'an dernier",
   "biCollectionCentre": "de ce qui a été facturé",
@@ -2758,14 +2813,14 @@
   "biCustomerCohortWrittenOff": "Passées en perte",
   "biCustomerConcentrationBasis": "Les {top} plus grands des {customers} : {topNet} sur {net} facturés hors taxes",
   "biCustomerConcentrationDefinition": "La part du montant facturé hors taxes dans la période (avoirs déduits) que représentent les plus grands clients, et la part de ce qu’ils doivent aujourd’hui.",
-  "biCustomerConcentrationOpen": "Les {top} plus grands des {debtors} débiteurs doivent {topOpen} des {open} dus aujourd’hui, quelle que soit la date de facturation.",
+  "biCustomerConcentrationOpen": "{top, plural, =0{Les {top} plus grands} one{Le plus grand} other{Les {top} plus grands}} sur {debtors, plural, one{{debtors} débiteur} other{{debtors} débiteurs}} {top, plural, =0{doivent} one{doit} other{doivent}} {topOpen} des {open} dus aujourd’hui, quelle que soit la date de facturation.",
   "biCustomerConcentrationTitle": "Concentration des clients",
   "biCustomerCreditBasis": "{credited} en {notes}, {writtenOff} passés en perte sur {offs}",
   "biCustomerCreditDefinition": "Par mois de la facture, hors TVA : les avoirs, et ce qui a été passé en perte sur une facture (son total moins ce qui a été payé), au prorata de son montant hors taxes.",
   "biCustomerCreditTitle": "Avoirs et pertes",
   "biCustomerDebtorLine": "{name} : {amount} dus",
   "biCustomerDelay": "Jours entre l’échéance et le paiement : médiane {median}, 90e centile {p90}, pondéré par le montant {weighted} (négatif : en avance)",
-  "biCustomerDunningBasis": "{reminders} relances sur {reminded} des {due} factures arrivant à échéance",
+  "biCustomerDunningBasis": "{reminders, plural, one{{reminders} relance} other{{reminders} relances}} pour {reminded} {due, plural, one{sur {due} facture} other{des {due} factures}} arrivant à échéance",
   "biCustomerDunningDefinition": "Les relances envoyées pour les factures arrivant à échéance dans la période, par niveau.",
   "biCustomerDunningLevel": "Niveau {level}",
   "biCustomerDunningOff": "Les relances sont désactivées pour cet espace : aucune relance n’est comptée.",
@@ -2773,8 +2828,8 @@
   "biCustomerNamesHidden": "Les noms ne s’affichent que pour qui peut lire les données personnelles ; les autres lisent des rangs.",
   "biCustomerNetNotProven": "Certaines factures n’ont pas de ventilation de TVA : leur montant hors taxes n’est pas prouvé, elles sont laissées hors des chiffres nets.",
   "biCustomerNothingToShare": "Rien à répartir dans cette période : aucune part n’est affichée.",
-  "biCustomerPaidAfterReminder": "{paid} des {reminded} factures relancées ont été payées après leur première relance : une succession dans le temps, pas la preuve que la relance a causé le paiement.",
-  "biCustomerPaymentBasis": "{onTime} des {settled} factures réglées payées à l’échéance",
+  "biCustomerPaidAfterReminder": "{paid} sur {reminded, plural, one{{reminded} facture relancée payée} other{{reminded} factures relancées payées}} après la première relance : une succession dans le temps, pas la preuve que la relance a causé le paiement.",
+  "biCustomerPaymentBasis": "{onTime} sur {settled, plural, one{{settled} facture réglée payée} other{{settled} factures réglées payées}} à l’échéance",
   "biCustomerPaymentDefinition": "Les factures arrivant à échéance dans la période, chacune dans un seul groupe. Une facture réglée est à l’heure lorsque son dernier paiement a été déclaré payé au plus tard à son échéance : la date de valeur bancaire lorsqu’une ligne rapprochée explique le paiement, sinon la date de paiement enregistrée, jamais le jour du lettrage. Les montants sont ce que doivent les factures, TVA comprise.",
   "biCustomerPaymentTitle": "Ponctualité des paiements",
   "biCustomerRank": "Client {rank}",
@@ -3591,8 +3646,8 @@
   "biFinanceComputed": "Calculé le {date}",
   "biFinanceCurrencyMix": "Cette période contient des montants dans une autre devise ; des devises différentes ne s’additionnent pas, aucun montant n’est donc affiché.",
   "biFinanceInvoiced": "Facturé",
-  "biFinanceInvoicedBasis": "{count, plural, one{Sur {count} facture ; avoirs {credit}, montrés à part} other{Sur {count} factures ; avoirs {credit}, montrés à part}}",
-  "biFinanceInvoicedDefinition": "Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées) ; totaux positifs seulement.",
+  "biFinanceInvoicedBasis": "{count, plural, one{Sur {count} facture ; avoirs {credit}, déduits} other{Sur {count} factures ; avoirs {credit}, déduits}}",
+  "biFinanceInvoicedDefinition": "Factures de ces mois, hors factures annulées et règlements groupés (un règlement regroupe des factures déjà comptées), chacune dans son mois de facturation ou, si elle n’en a pas, dans le mois de son émission ; les avoirs sont déduits dans le mois de leur émission.",
   "biFinanceInvoicedZero": "Mesuré : rien n’a été facturé.",
   "biFinanceLastChange": "Dernière modification de la source : {date}",
   "biFinanceNotExact": "Un montant est trop grand pour être affiché exactement ; il n’est donc pas affiché.",
@@ -3611,10 +3666,14 @@
   "biGroupNone": "Sans regroupement",
   "biHowCounted": "Comment c'est compté",
   "biIncompatible": "Le serveur définit désormais cet indicateur autrement que ne le connaît cette version de l'application : mettez l'application à jour pour le voir.",
+  "biIncompleteLabel": "incomplet",
+  "@biIncompleteLabel": {
+    "description": "Business analytics: stands beside the figure of a period that is over but was not recorded as a whole, where \"running\" stands beside one that is not over"
+  },
   "biInvalidAddress": "Cette adresse demande une analyse qui n’existe pas ; rien n’a été lu.",
   "biItemMethodAverage": "coût moyen",
   "biItemMethodLast": "dernier achat",
-  "biItemPricesBasis": "{lines} lignes d’achat de {items} articles",
+  "biItemPricesBasis": "{lines, plural, one{{lines} ligne d’achat} other{{lines} lignes d’achat}} de {items, plural, one{{items} article} other{{items} articles}}",
   "biItemPricesDefinition": "Les lignes d’achat approuvées qui nomment un article, datées de la période : ce qu’elles coûtent (HT plus la taxe non récupérable). Le tableau donne le prix unitaire de chaque article par fournisseur. Les avoirs sont laissés de côté.",
   "biItemPricesTitle": "Prix des articles par fournisseur",
   "biItemProductBasis": "Vendu {revenue} HT, coût {cost} ({method})",
@@ -3637,6 +3696,7 @@
   "@biKindYearAgo": {
     "description": "Business analytics dashboard: biKindYearAgo"
   },
+  "biLastMonthWas": "Mois dernier {value}",
   "biNarrativeDown": "Plus bas que {label} ({change}).",
   "@biNarrativeDown": {
     "description": "Business analytics dashboard: biNarrativeDown",
@@ -3676,15 +3736,7 @@
   },
   "biNoSameWeek": "L'année précédente n'a pas de semaine 53 : il n'y a pas de même semaine à comparer.",
   "biNotOffered": "non proposé par les analyses affichées",
-  "biOnPace": "au rythme actuel",
-  "@biOnPace": {
-    "description": "Business analytics dashboard: biOnPace"
-  },
   "biOpenSource": "Ouvrir la source",
-  "biPaceInvoicesOnly": "{change} (factures seulement)",
-  "biPaceVsPrevious": "À ce rythme {change} vs période précédente",
-  "biPaceVsYearAgo": "À ce rythme {change} vs l'an dernier",
-  "biPaceWithTill": "{change} (factures et caisse)",
   "biPastBasis": "Recalculé à partir des données disponibles aujourd’hui, et non des seules données connues à l’époque.",
   "biPdfEstimateNote": "Les lignes en pointillés et les zones ombrées sont des estimations tirées des périodes passées, pas des mesures.",
   "@biPdfEstimateNote": {
@@ -3707,6 +3759,7 @@
   "@biPdfTitle": {
     "description": "Business analytics dashboard: biPdfTitle"
   },
+  "biPreviousPeriodWas": "Période précédente {value}",
   "biPrintColBasis": "Composé de",
   "@biPrintColBasis": {
     "description": "#2581 analytical report print layout and exports"
@@ -3929,7 +3982,7 @@
   "@biProjectionTitle": {
     "description": "Business analytics dashboard: biProjectionTitle"
   },
-  "biProvisionalNote": "Provisoire : la période n'est pas terminée, cette variation est une estimation.",
+  "biProvisionalNote": "Provisoire : la période n'est pas terminée, cette variation peut encore bouger.",
   "@biProvisionalNote": {
     "description": "Business analytics dashboard: biProvisionalNote"
   },
@@ -4087,7 +4140,7 @@
   "biSalesInvoicesOnly": "Les ventes comprises sont uniquement les factures.",
   "biSalesKindAccessories": "Suppléments",
   "biSalesKindAdjustment": "Ajustements",
-  "biSalesKindBasis": "{gross} TTC, {lines} lignes sur {invoices} factures",
+  "biSalesKindBasis": "{gross} TTC, {lines, plural, one{{lines} ligne} other{{lines} lignes}} sur {invoices, plural, one{{invoices} facture} other{{invoices} factures}}",
   "biSalesKindDefinition": "Ce que les factures de la période ont vendu, hors TVA, par nature de ligne. Les paiements et remboursements portés sur une facture ne sont pas des ventes ; un avoir se déduit. Le mois est celui de la facture.",
   "biSalesKindDesk": "Bureaux",
   "biSalesKindLevel": "Niveaux",
@@ -4111,6 +4164,8 @@
   "biSalesTillCurrency": "Un ticket de la caisse est dans une autre devise ; des montants de devises différentes ne s’additionnent pas, aucun n’est donc affiché.",
   "biSalesTillLines": "Les lignes d’un ticket de la caisse manquent ou ne donnent pas son total. Le montant vendu hors taxe ne peut pas y être lu, aucun montant n’est donc affiché.",
   "biSalesWithTill": "Les ventes comprises sont les factures et les ventes à la caisse, moins les corrections. Une facture payée à la caisse compte une seule fois, comme facture.",
+  "biSameDaysVsPrevious": "{change} vs les mêmes jours de la période précédente",
+  "biSameDaysVsYearAgo": "{change} vs les mêmes jours l'an dernier",
   "biSeatCentre": "du temps total des places",
   "@biSeatCentre": {
     "description": "Business analytics dashboard: biSeatCentre"
@@ -4123,17 +4178,25 @@
   "@biSeatFree": {
     "description": "Business analytics dashboard: biSeatFree"
   },
-  "biSeatHoursBlocked": "{hours} heures-sièges bloquées",
+  "biSeatHoursBlocked": "{count, plural, =0{{hours} heure-siège bloquée} one{{hours} heure-siège bloquée} other{{hours} heures-sièges bloquées}}",
   "@biSeatHoursBlocked": {
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
     }
   },
-  "biSeatHoursFree": "{hours} heures-sièges non réservées",
+  "biSeatHoursFree": "{count, plural, =0{{hours} heure-siège non réservée} one{{hours} heure-siège non réservée} other{{hours} heures-sièges non réservées}}",
   "@biSeatHoursFree": {
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
@@ -4146,7 +4209,7 @@
   "biSessionsAttendance": "Présence",
   "biSessionsAttendanceCounted": "Personnes venues ÷ personnes dont la présence est notée, sur les cours terminés.",
   "biSessionsAttendanceOpen": "La présence n'est pas notée partout.",
-  "biSessionsCame": "{came} personnes venues sur {marked}",
+  "biSessionsCame": "{came} sur {marked, plural, one{{marked} personne venue} other{{marked} personnes venues}}",
   "biSessionsFewCustomers": "Les chiffres de quelques clients ne sont pas montrés un par un.",
   "biSessionsFillRate": "Remplissage des cours",
   "biSessionsFillRateCounted": "Places prises ÷ places offertes, sur les cours terminés. Une place est prise si quelqu'un l'avait au début, venu ou non, ou l'a annulée tard sans que personne ne la reprenne.",
@@ -4160,7 +4223,7 @@
   "biSessionsNothingHeld": "Aucun cours n'a eu lieu sur cette période : il n'y a rien à compter, ce n'est pas 0.",
   "biSessionsNothingMarked": "Aucune présence n'est notée pour les cours de cette période.",
   "biSessionsOthers": "Autres",
-  "biSessionsPlacesTaken": "{taken} places prises sur {offered}",
+  "biSessionsPlacesTaken": "{taken} sur {offered, plural, one{{offered} place prise} other{{offered} places prises}}",
   "biSessionsTwoTeachers": "Un cours donné par deux enseignants figure sous les deux : les lignes dépassent donc le total.",
   "biSessionsWaiting": "Encore en attente au début",
   "biSessionsWaitingCounted": "Les personnes encore sur la liste d'attente au début du cours, additionnées sur les cours terminés.",
@@ -4192,13 +4255,13 @@
   "biVendorCohortUnknownDue": "Sans échéance",
   "biVendorCredited": "Avoirs déduits : {amount} ({count})",
   "biVendorDelay": "Jours de l’échéance au paiement : médiane {median}, 90e centile {p90}, pondéré par montant {weighted} (négatif : en avance)",
-  "biVendorDeliveryBasis": "{onTime} commandes reçues sur {completed} sont arrivées à la date prévue",
+  "biVendorDeliveryBasis": "{onTime} sur {completed, plural, one{{completed} commande reçue} other{{completed} commandes reçues}} à la date prévue",
   "biVendorDeliveryCohortLine": "{count, plural, one{{cohort} : {count} commande} other{{cohort} : {count} commandes}}",
   "biVendorDeliveryDefinition": "Les commandes envoyées dans la période. Une commande reçue est à temps quand sa dernière réception est à la date prévue ou avant. Une commande sans date prévue, ou encore attendue, n'est ni à temps ni en retard.",
   "biVendorDeliveryDelay": "Par rapport à la date prévue (négatif = en avance) : médiane {median}, 90e centile {p90}",
   "biVendorDeliveryLate": "Reçue en retard",
   "biVendorDeliveryLead": "Jours entre l'envoi et la dernière réception : médiane {median}, 90e centile {p90}",
-  "biVendorDeliveryLine": "{name} : {onTime} à temps, {late} en retard, sur {orders} commandes",
+  "biVendorDeliveryLine": "{name} : {onTime} à temps, {late} en retard, sur {orders, plural, one{{orders} commande} other{{orders} commandes}}",
   "biVendorDeliveryOff": "Les commandes sont désactivées : aucune livraison n'est mesurée.",
   "biVendorDeliveryOnTime": "Reçue à temps",
   "biVendorDeliveryOpen": "Attendue",
@@ -4206,17 +4269,17 @@
   "biVendorDeliveryPartial": "Reçue en partie",
   "biVendorDeliveryTitle": "Fournisseurs qui livrent à temps",
   "biVendorDeliveryUnknownExpected": "Reçue, sans date prévue",
-  "biVendorLagBasis": "{documents} factures ; médiane {median} jours, 90e centile {p90}",
+  "biVendorLagBasis": "{documents, plural, one{{documents} facture} other{{documents} factures}} ; médiane {days, plural, =0{{median} jour} one{{median} jour} other{{median} jours}}, 90e centile {p90}",
   "biVendorLagDefinition": "Les factures fournisseurs approuvées datées de la période : les jours entre la date portée par le fournisseur et l’arrivée à l’espace, en moyenne ; le tableau détaille chaque fournisseur.",
   "biVendorLagTitle": "Délai de réception des factures",
   "biVendorLagUndated": "{count, plural, one{{count} facture sans date du fournisseur ou de réception est laissée de côté} other{{count} factures sans date du fournisseur ou de réception sont laissées de côté}}",
   "biVendorNoCategory": "Sans catégorie",
   "biVendorNothingToMeasure": "Rien à mesurer sur la période",
-  "biVendorPunctualityBasis": "{onTime} factures sur {settled} réglées payées à l’échéance",
+  "biVendorPunctualityBasis": "{onTime} sur {settled, plural, one{{settled} facture réglée payée} other{{settled} factures réglées payées}} à l’échéance",
   "biVendorPunctualityDefinition": "Ce que l’espace doit à ses fournisseurs, arrivant à échéance dans la période, chaque dette dans un seul groupe. Une facture réglée est à l’heure quand son dernier paiement a été déclaré payé au plus tard à l’échéance : la date de valeur de la banque quand le paiement en porte une, sinon la date de paiement enregistrée.",
   "biVendorPunctualityLine": "{name} : {onTime} à l’échéance, {late} en retard, sur {due} échues",
   "biVendorPunctualityTitle": "Paiement des fournisseurs à l’échéance",
-  "biVendorSpendBasis": "{documents} pièces de {suppliers} fournisseurs ; les {top} plus importants : {topCost}",
+  "biVendorSpendBasis": "{documents, plural, one{{documents} pièce} other{{documents} pièces}} de {suppliers, plural, one{{suppliers} fournisseur} other{{suppliers} fournisseurs}} ; {top, plural, =0{les {top} plus importants} one{le plus important} other{les {top} plus importants}} : {topCost}",
   "biVendorSpendDefinition": "Les pièces d’achat approuvées datées de la période : ce qu’elles coûtent à l’espace, le HT plus la taxe non récupérable. Un avoir se déduit. Les pièces dans une autre devise ne sont pas converties.",
   "biVendorSpendTitle": "Dépenses par fournisseur",
   "biVendorUnassigned": "Sans fournisseur (justificatifs de membres) : {amount}",
@@ -4266,6 +4329,7 @@
   "biViewsMine": "Mes vues",
   "biViewsTeam": "Vues de l’équipe",
   "biWeek": "Semaine {week}, {year} ({from} – {to})",
+  "biYearAgoWas": "L'an dernier {value}",
   "billAccessorySupplements": "Suppléments d'accessoires",
   "billBalanceIncomplete": "Un document du mois est en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ce solde.",
   "@billBalanceIncomplete": {
@@ -4420,6 +4484,7 @@
   "billStateSupplierOwes": "le fournisseur doit {amount}",
   "billStateWithdrawn": "Retirée : remplacée par une facture",
   "billStateWithdrawnFor": "Retirée : remplacée par la facture {reference}",
+  "billStateWithdrawnShort": "Retirée",
   "billSubscription": "Abonnement {pct}",
   "billSubscriptionMonth": "Abonnement {month} {pct}",
   "@billSubscriptionMonth": {
@@ -5016,6 +5081,8 @@
   "bookProblemUnmapped": "Associez ces comptes avant de démarrer un livre local : {roles}.",
   "bookQualifierCashDeposit": "espèces déposées à la banque",
   "bookQualifierOther": "autres moyens de paiement",
+  "bookQualifierOwnMoneyIn": "apporté",
+  "bookQualifierOwnMoneyOut": "prélevé",
   "bookQualifierRefusedSale": "espèces d'une vente refusée",
   "bookQualifierSupplierBill": "achat payé par la caisse",
   "bookReportAuxiliary": "Balance auxiliaire",
@@ -5047,6 +5114,7 @@
   "bookRoleFixedAssets": "Immobilisations (équipements)",
   "bookRoleMappedUnreadable": "Associé à un compte que cette version de l'application ne peut pas lire.",
   "bookRoleOtherIncome": "Autres produits",
+  "bookRoleOwnMoney": "Argent personnel de l'exploitant",
   "bookRolePrepayments": "Charges constatées d'avance",
   "bookRolePurchasesGoods": "Achats de marchandises à revendre",
   "bookRoleRevenue": "Produits",
@@ -5972,54 +6040,69 @@
       }
     }
   },
-  "capacityKpiOutside": "Réservé hors des heures offertes : {hours} heures-places, hors du ratio",
+  "capacityKpiOutside": "Réservé hors des heures offertes : {count, plural, =0{{hours} heure-place} one{{hours} heure-place} other{{hours} heures-places}}, hors du ratio",
   "@capacityKpiOutside": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
     }
   },
-  "capacityKpiOverlap": "Réservé deux fois en même temps : {hours} heures-places, comptées une fois",
+  "capacityKpiOverlap": "Réservé deux fois en même temps : {count, plural, =0{{hours} heure-place, comptée une fois} one{{hours} heure-place, comptée une fois} other{{hours} heures-places, comptées une fois}}",
   "@capacityKpiOverlap": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
     }
   },
-  "capacityKpiPhysical": "Capacité physique : {hours} heures-places",
+  "capacityKpiPhysical": "Capacité physique : {count, plural, =0{{hours} heure-place} one{{hours} heure-place} other{{hours} heures-places}}",
   "@capacityKpiPhysical": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
     }
   },
-  "capacityKpiRatio": "{reserved} sur {offered} heures-places réservées",
+  "capacityKpiRatio": "{reserved} sur {count, plural, =0{{offered} heure-place réservée} one{{offered} heure-place réservée} other{{offered} heures-places réservées}}",
   "@capacityKpiRatio": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the offered hours for the plural, the texts arrive formatted",
     "placeholders": {
       "reserved": {
         "type": "String"
+      },
+      "count": {
+        "type": "num"
       },
       "offered": {
         "type": "String"
       }
     }
   },
-  "capacityKpiRooms": "Salles sans place : {count}, {reserved} sur {offered} heures-salles réservées",
+  "capacityKpiRooms": "Salles sans place : {rooms}, {reserved} sur {count, plural, =0{{offered} heure-salle réservée} one{{offered} heure-salle réservée} other{{offered} heures-salles réservées}}",
   "@capacityKpiRooms": {
-    "description": "#1918 capacity KPI",
+    "description": "#1918 capacity KPI; count is the offered hours for the plural, the texts arrive formatted",
     "placeholders": {
-      "count": {
+      "rooms": {
         "type": "String"
       },
       "reserved": {
         "type": "String"
+      },
+      "count": {
+        "type": "num"
       },
       "offered": {
         "type": "String"
@@ -6280,6 +6363,7 @@
   "classMoveWhich": "Quelle date à la place ?",
   "classMoved": "Déplacé au {when}.",
   "classNeedsConsent": "Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.",
+  "classNoneHourOver": "Pas de cours le {day} : {time} est passé.",
   "classNotGiven": "Non appliqué, car la salle est prise à ce moment :",
   "classNotGivenTitle": "Certaines dates n’ont pas été modifiées",
   "classNotPublished": "Pas encore publié",
@@ -6293,6 +6377,8 @@
   "classPricesUnread": "Les prix des cours n’ont pas pu être lus.",
   "classPublishInMe": "Publier dans Mon espace",
   "classRequiresPass": "Pass valide requis",
+  "classStaysBegun": "Le cours du {day} à {time} a commencé et reste tel quel.",
+  "classStaysHourOver": "Le cours du {day} à {time} reste tel quel : sa nouvelle heure est passée.",
   "classTeacherConsent": "Ouvrir mes cours à tous les comptes Deskilo",
   "classWeekly": "Chaque semaine à partir de {day}",
   "classWorkspacePublic": "Autoriser les cours ouverts aux utilisateurs inscrits",
@@ -6369,6 +6455,7 @@
   "closedPageFunctionOffAskOwner": "La fonction « {function} » est désactivée. Demandez au propriétaire.",
   "closedPageFunctionOffIn": "La fonction « {function} » est désactivée dans {business}.",
   "closedPageFunctionOffInAskOwner": "La fonction « {function} » est désactivée dans {business}. Demandez au propriétaire.",
+  "closedPageInMenu": "Dans une fenêtre large, « {page} » n’a pas de page à part : le menu liste ce qui en fait partie.",
   "closedPageNotOpen": "Cette page ne vous est pas ouverte.",
   "closedPageSwitchOn": "Activer",
   "closureDayImportedFrom": "Importé de {source} ({year}, {region}), confirmé pour la dernière fois le {date}",
@@ -6544,7 +6631,7 @@
   },
   "compareAdd": "Ajouter à la comparaison",
   "compareAll": "Tous les réglages",
-  "compareCount": "{shown} sur {total} réglages",
+  "compareCount": "{shown} sur {total, plural, one{{total} réglage} other{{total} réglages}}",
   "compareCurrencies": "Devises différentes : non comparable",
   "compareDefault": "Par défaut",
   "compareDifferences": "Différences",
@@ -6589,8 +6676,12 @@
   "configurationLeftClash": "Cette entreprise a le sien sous ce nom, et il reste :",
   "configurationLeftCurrency": "Tarifé dans une autre devise ; indiquez un prix ici :",
   "configurationLeftFeature": "Cette entreprise n'utilise pas la fonction concernée, donc ce n'est pas arrivé :",
+  "configurationLeftHolidays": "L'application ne connaît pas encore les jours fériés de ce pays. Ajoutez vos jours de fermeture ici :",
+  "configurationLeftHolidaysElsewhere": "Les jours de fermeture d'un autre pays ont été laissés de côté. Ajoutez les vôtres ici :",
   "configurationLeftKeptHere": "Cette entreprise l'a indiqué elle-même, et le garde :",
   "configurationLeftNotCarried": "Une configuration ne transporte pas ceci, donc cela reste tel quel :",
+  "configurationLeftNumberDate": "Les numéros attribués ici montrent davantage de la date que la configuration, l’un d’eux pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à ces séries ; d’ici là, rien n’est repris :",
+  "configurationLeftNumberPair": "Dans la configuration, ces numéros recommencent plus souvent qu’ils n’affichent leur date, l’un d’eux pourrait donc revenir deux fois. Rien n’est repris :",
   "configurationLeftOther": "Ceci n'est pas arrivé.",
   "configurationLeftPermission": "Vous ne pouvez pas modifier ceci, donc cela reste tel quel :",
   "configurationLeftPrice": "La configuration n'indique pas de prix ; donnez-en un ici :",
@@ -6602,15 +6693,19 @@
   "configurationNamesAPerson": "{part}, {field} : un texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le à cet endroit, puis enregistrez à nouveau.",
   "configurationNamesAPersonHere": "{field} : ce texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le ci-dessus, puis enregistrez à nouveau.",
   "configurationPreviewStays": "Ce que cette entreprise a sous le même nom reste tel quel. Vous lisez ensuite ce qui n'est pas arrivé.",
-  "configurationRefusedPricesFile": "Les prix n'ont pas été appliqués : ce fichier est en {source} et cette entreprise compte en {target}.",
-  "configurationRefusedPricesTemplate": "Les prix n'ont pas été appliqués : ce modèle est en {source} et cette entreprise compte en {target}.",
-  "configurationRefusedTaxFile": "Les taux de TVA n'ont pas été appliqués : pays de ce fichier : {source} ; pays de cette entreprise : {target}.",
-  "configurationRefusedTaxTemplate": "Les taux de TVA n'ont pas été appliqués : pays de ce modèle : {source} ; pays de cette entreprise : {target}.",
+  "configurationRefusedPricesFile": "Les prix ne sont pas appliqués : ce fichier est en {source} et cette entreprise compte en {target}.",
+  "configurationRefusedPricesTemplate": "Les prix ne sont pas appliqués : ce modèle est en {source} et cette entreprise compte en {target}.",
+  "configurationRefusedTaxFile": "Les taux de TVA ne sont pas appliqués : pays de ce fichier : {source} ; pays de cette entreprise : {target}.",
+  "configurationRefusedTaxTemplate": "Les taux de TVA ne sont pas appliqués : pays de ce modèle : {source} ; pays de cette entreprise : {target}.",
   "configurationRefusedTitle": "Non appliqué",
   "configurationRowChangedHere": "{part} : « {name} » a été modifié ici. Ceci reste tel quel : {fields}.",
   "configurationRowClash": "{part} : « {name} » reste tel quel. Cette entreprise a le sien sous ce nom.",
+  "configurationRowCurrency": "{part} : « {name} » n'est pas repris. Son prix est dans une autre devise.",
   "configurationRowKeptHere": "{part} : ce que cette entreprise a indiqué elle-même reste tel quel.",
+  "configurationRowNumberDate": "{part}, {name} : les numéros attribués ici montrent davantage de la date que la configuration, un numéro pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à cette série ; d’ici là, ce groupe n’est pas appliqué.",
+  "configurationRowNumberPair": "{part}, {name} : dans la configuration, les numéros recommencent plus souvent qu’ils n’affichent leur date, un numéro pourrait donc revenir deux fois. Ce groupe n’est pas appliqué.",
   "configurationRowOther": "{part} : « {name} » est à vérifier.",
+  "configurationRowUnlinked": "{part} : « {name} » n'est pas repris. Ce à quoi il se rapporte n'existe pas ici.",
   "configurationStillToDo": "Encore à faire ici",
   "configureWorkspaceTitle": "Configurer l’espace",
   "connectionCancelled": "Le compte a changé entre-temps ; cette réponse a été ignorée.",
@@ -8121,7 +8216,7 @@
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
   "demoExampleConsultancy": "Suivre le travail d'un cabinet de conseil",
-  "demoExampleConsultancyWho": "En tant que membre d'un cabinet de conseil",
+  "demoExampleConsultancyWho": "En tant que propriétaire d'un cabinet de conseil",
   "demoExampleCoworking": "Réserver un bureau pour demain",
   "demoExampleCoworkingWho": "En tant que membre d'un espace de coworking",
   "demoExamplePersonal": "Vos réservations et factures, dans chaque espace",
@@ -8131,9 +8226,10 @@
   "demoExamplePractice": "Voir les rendez-vous du jour",
   "demoExamplePracticeWho": "En tant que propriétaire d'un cabinet",
   "demoExampleShop": "Trouver et compter le stock",
-  "demoExampleShopWho": "En tant que membre d'une épicerie",
+  "demoExampleShopWho": "En tant que propriétaire d'une épicerie",
   "demoExampleStudio": "Planifier les cours de la semaine",
   "demoExampleStudioWho": "En tant que propriétaire d'un studio",
+  "demoExamplesByTask": "Autres exemples, par tâche",
   "demoExamplesTitle": "Ou commencez par un exemple",
   "demoNameApplesCrate": "Pommes, cagette",
   "@demoNameApplesCrate": {
@@ -8472,6 +8568,10 @@
   "deployEntityTariffs": "Tarifs",
   "@deployEntityTariffs": {
     "description": "#988/#990 deployments: deployEntityTariffs"
+  },
+  "deployEntityUnknown": "Une autre partie de la configuration",
+  "@deployEntityUnknown": {
+    "description": "A part of the configuration this app has no name for: the server is newer than the app"
   },
   "deployEntityValidationRules": "Règles de validation",
   "@deployEntityValidationRules": {
@@ -9215,7 +9315,7 @@
   "@dsfinvkCloseTills": {
     "description": "#4370 the DSFinV-K export sheet: refused while a till session of the period is open"
   },
-  "dsfinvkExported": "Exporté en DSFinV-K {versions} : {files} fichiers, empreinte {sha}",
+  "dsfinvkExported": "Exporté en DSFinV-K {versions} : {files, plural, one{{files} fichier} other{{files} fichiers}}, empreinte {sha}",
   "@dsfinvkExported": {
     "description": "#4370 the DSFinV-K export sheet: what was written",
     "placeholders": {
@@ -9223,7 +9323,7 @@
         "type": "String"
       },
       "files": {
-        "type": "String"
+        "type": "int"
       },
       "sha": {
         "type": "String"
@@ -10443,8 +10543,8 @@
     "description": "service engagements (#4178)"
   },
   "entitlementBlockedFull": "Vous avez utilisé tous vos jours ce mois-ci. Demandez-en plus à un administrateur ou demandez des demi-journées supplémentaires.",
-  "entitlementDaysLeft": "{left} jours restants",
-  "entitlementDaysUsed": "{used} sur {total} jours utilisés",
+  "entitlementDaysLeft": "{days, plural, =0{{left} jour restant} one{{left} jour restant} other{{left} jours restants}}",
+  "entitlementDaysUsed": "{used} sur {days, plural, =0{{total} jour utilisé} one{{total} jour utilisé} other{{total} jours utilisés}}",
   "entitlementPackageFull": "Vous avez utilisé tous vos jours ce mois-ci. Achetez un forfait pour continuer à réserver.",
   "entitlementPaygRate": "Les jours au-delà de votre forfait sont facturés {rate} chacun.",
   "entitlementTitle": "Ce mois-ci",
@@ -10730,6 +10830,7 @@
   "@erasureStoreProfile": {
     "description": "#1915 rights requests: erasureStoreProfile"
   },
+  "errorConnectionLost": "La connexion a été perdue avant la réponse. Si vous étiez en train d'enregistrer, vérifiez si c'est fait avant de réessayer.",
   "errorOffline": "Pas de connexion — rien n'a été envoyé. Réessayez une fois reconnecté.",
   "eventAccept": "Accepter",
   "eventActionApproved": "approuvé",
@@ -11538,6 +11639,7 @@
   "exportSheetNameAssetValuationBatches": "Évaluations d'actifs",
   "exportSheetNameAssetValuationRows": "Lignes d'évaluation",
   "exportSheetNameBankLineEntries": "Frais et produits bancaires",
+  "exportSheetNameBankLineRecordedParts": "Paiements saisis et versements",
   "exportSheetNameBookAccounts": "Plan comptable",
   "exportSheetNameBookMappings": "Correspondances de comptes",
   "exportSheetNameBookProfiles": "Profils comptables",
@@ -13823,7 +13925,7 @@
       }
     }
   },
-  "goodsDeliverPieces": "{named} pièces scannées sur {needed}",
+  "goodsDeliverPieces": "{named} sur {needed, plural, one{{needed} pièce scannée} other{{needed} pièces scannées}}",
   "@goodsDeliverPieces": {
     "description": "Under a line kept piece by piece: how many of its pieces were scanned",
     "placeholders": {
@@ -13831,7 +13933,7 @@
         "type": "String"
       },
       "needed": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -13984,6 +14086,7 @@
     "description": "Goods of a cancelled invoice: goodsInvoiceAgain"
   },
   "goodsLineAgain": "{quantity} sont revenus et sont livrés de nouveau",
+  "goodsLineCredited": "{quantity} crédités avant leur départ",
   "goodsLineDone": "Entièrement livré",
   "@goodsLineDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -14593,6 +14696,8 @@
   "helpTopicEnvironments": "Environnements",
   "helpTopicInstances": "Instances",
   "helpTopicLegalIdentity": "Identité légale",
+  "helpTopicOwnMoney": "Apport ou prélèvement personnel",
+  "helpTopicPayouts": "Versement d’un service de paiement",
   "helpTopicReadiness": "recevabilité",
   "helpTopicReportEditor": "éditeur de rapports",
   "helpTopicReportedPayments": "Remboursements, contestations et frais",
@@ -15033,7 +15138,7 @@
   "instanceDoctorAuthFixDetail": "valeur  {value}\n        Correctif : {command}",
   "instanceDoctorAuthPasswordShortTitle": "{length, plural, one{Les mots de passe peuvent avoir moins de {length} caractère} other{Les mots de passe peuvent avoir moins de {length} caractères}}",
   "instanceDoctorAuthReauthOffTitle": "Un changement de mot de passe ne demande pas de se reconnecter",
-  "instanceDoctorFactBacklogDetail": "{overdue} des {waiting} faits en attente ont plus d'une période d'actualisation ; {live} relations sont vivantes et une période en envoie {capacity}.\n        Correction : augmentez federation.fact_drain_batch (ou allongez la période d'actualisation) pour que lot x période / 60 dépasse les relations vivantes.",
+  "instanceDoctorFactBacklogDetail": "{overdue} {waiting, plural, one{sur {waiting} fait en attente a} other{des {waiting} faits en attente ont}} plus d'une période d'actualisation ; {live, plural, one{{live} relation est vivante} other{{live} relations sont vivantes}} et une période en envoie {capacity}.\n        Correction : augmentez federation.fact_drain_batch (ou allongez la période d'actualisation) pour que lot x période / 60 dépasse les relations vivantes.",
   "instanceDoctorFactBacklogTitle": "Des faits d'adhésion attendent plus longtemps qu'une période d'actualisation",
   "instanceDoctorGrantsAdditionalDetail": "{names}\n        Aucune autre installation ne l'a. Écrire la migration qui le donne, ou le retirer.",
   "instanceDoctorGrantsAdditionalTitle": "Un droit de lecture ou d'écriture qu'aucune migration ne donne",
@@ -15178,6 +15283,7 @@
   "instanceJobKindNotice": "Message sur un cours",
   "instanceJobKindNoticeDelivery": "Envoi d'un message sur un cours",
   "instanceJobKindPass": "Carte de cours",
+  "instanceJobKindPaymentMessages": "Messages de paiement de {provider} pour une entreprise",
   "instanceJobKindPerson": "Compte",
   "instanceJobKindPlacePurchase": "Achat d'une place de cours",
   "instanceJobKindReminderAttempt": "Rappel de paiement",
@@ -15234,6 +15340,7 @@
   "instanceJobReasonNotRemoved": "Le stockage de fichiers ne l'a pas supprimé.",
   "instanceJobReasonNotStarted": "La base de données n'a pas pu lancer l'exécution.",
   "instanceJobReasonOther": "L'erreur figure dans le journal de la base de données.",
+  "instanceJobReasonPaymentAccessMissing": "L'accès au prestataire de paiement manque : personne ne peut lire ses messages sur les paiements et les remboursements. Saisissez-le de nouveau.",
   "instanceJobReasonRefused": "Une règle de l'application ne le permet pas.",
   "instanceJobReasonRemoveFailed": "Le stockage de fichiers n'a pas répondu.",
   "instanceJobReasonServerRestarted": "La base de données a redémarré pendant l'exécution.",
@@ -15954,10 +16061,15 @@
   "@invoiceHoldTitle": {
     "description": "#1913 dunning holds: invoiceHoldTitle"
   },
+  "invoiceIntegrityAllBefore": "{count, plural, one{{count} facture, émise avant les contrôles d’intégrité} other{Les {count} factures ont été émises avant les contrôles d’intégrité}}",
+  "invoiceIntegrityAllVerified": "{count, plural, one{Intégrité vérifiée : {count} facture} other{Intégrité vérifiée : les {count} factures}}",
   "invoiceIntegrityAltered": "Modifiée depuis l'émission",
   "@invoiceIntegrityAltered": {
     "description": "#955/#956 audit follow-ups: invoiceIntegrityAltered"
   },
+  "invoiceIntegrityCheckRest": "Vérifier les autres",
+  "invoiceIntegrityChecking": "Vérification de l’intégrité des factures…",
+  "invoiceIntegrityOfAll": "{count, plural, one{Intégrité vérifiée : {verified} sur {count} facture} other{Intégrité vérifiée : {verified} sur {count} factures}}",
   "invoiceIntegrityUnverifiable": "Émise avant les contrôles d'intégrité",
   "@invoiceIntegrityUnverifiable": {
     "description": "#955/#956 audit follow-ups: invoiceIntegrityUnverifiable"
@@ -17302,6 +17414,9 @@
   "@invoicingSourceTransmissions": {
     "description": "#3587 a source name: the e-invoice transmission statuses"
   },
+  "invoicingStateOpenOf": "{amount} restant",
+  "invoicingStateSettled": "Soldée",
+  "invoicingStateSettledOf": "{paid} payés, {credited} crédités",
   "invoicingStatusAwaitingCustomer": "En attente de la confirmation du client",
   "@invoicingStatusAwaitingCustomer": {
     "description": "#3587 status"
@@ -17557,6 +17672,10 @@
   "@itemGroupPurchaseFactor": {
     "description": "#4361 G12 proposals: the factor of the proposed purchase unit, one number or a fraction"
   },
+  "itemGroupPurchaseFactorName": "Unités de stock par unité d'achat",
+  "@itemGroupPurchaseFactorName": {
+    "description": "The name of a factor before its value in a list of settings (\"Inventory units per purchase unit: 12\")"
+  },
   "itemGroupPurchaseUnit": "Unité d'achat par défaut",
   "@itemGroupPurchaseUnit": {
     "description": "#4361 G12 proposals: the purchase unit a group proposes to a new item"
@@ -17578,6 +17697,10 @@
   "itemGroupReceiveFactor": "Une unité reçue vaut (de l'unité de stock)",
   "@itemGroupReceiveFactor": {
     "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
+  },
+  "itemGroupReceiveFactorName": "Unités de stock par unité reçue",
+  "@itemGroupReceiveFactorName": {
+    "description": "The name of a factor before its value in a list of settings (\"Inventory units per purchase unit: 12\")"
   },
   "itemGroupReceiveUnit": "Unité de réception des marchandises",
   "@itemGroupReceiveUnit": {
@@ -17608,6 +17731,10 @@
   "itemGroupSaleFactor": "Ce qu'une unité fait de l'unité de stock (vente)",
   "@itemGroupSaleFactor": {
     "description": "#4479 what one sale unit makes of the inventory unit"
+  },
+  "itemGroupSaleFactorName": "Unités de stock par unité vendue",
+  "@itemGroupSaleFactorName": {
+    "description": "The name of a factor before its value in a list of settings (\"Inventory units per purchase unit: 12\")"
   },
   "itemGroupSalePrice": "Prix d'une unité à la vente",
   "@itemGroupSalePrice": {
@@ -18127,6 +18254,10 @@
   "kioskSigninWhereNoDeviceTitle": "Aucun kiosque n’est enregistré",
   "kioskSigninWhereRecommend": "La connexion par badge fonctionne sur tout appareil : un badge et son PIN connectent depuis n’importe où. Avec les kiosques enregistrés seulement, seuls les kiosques de cette entreprise connectent par badge et accueillent chacun par son nom, et un badge essayé ailleurs n’est jamais bloqué à son kiosque.",
   "kioskSigninWhereSwitch": "Passer",
+  "kioskStillThereBody": "Ce formulaire se ferme dans {seconds, plural, one{{seconds} seconde} other{{seconds} secondes}}. Ce qui y a été choisi est alors perdu.",
+  "kioskStillThereMore": "Il me faut plus de temps",
+  "kioskStillThereTitle": "Êtes-vous toujours là ?",
+  "kioskStillThereYes": "Je suis toujours là",
   "kioskTapHint": "Touchez une place pour pointer",
   "kitActionBusy": "En cours…",
   "kitCommitFailed": "Non enregistré. Réessayez.",
@@ -18219,6 +18350,8 @@
   "lateDepositSettled": "Noté",
   "lateDepositsIntro": "Ces rendez-vous n’ont pas été maintenus : l’argent reste un crédit du client jusqu’à ce que vous indiquiez s’il a été remboursé ou s’il est gardé en crédit.",
   "lateDepositsTitle": "Acomptes payés après la fin de leur réservation",
+  "laterPartLoading": "Chargement de cette partie de DesKilo…",
+  "laterPartShare": "Chargement de cette partie de DesKilo… {percent}",
   "leaseActivate": "Activer le bail",
   "leaseAdd": "Ajouter un bail",
   "@leaseAdd": {
@@ -19007,6 +19140,7 @@
   "lexiconWordWorkshops": "Ateliers",
   "libraryAppliedChanges": "{count, plural, one{{count} changement appliqué.} other{{count} changements appliqués.}}",
   "libraryApplyChanges": "{count, plural, =0{Rien de sélectionné} one{Appliquer 1 changement} other{Appliquer {count} changements}}",
+  "libraryApplyFailed": "Cela n'a pas pu être appliqué, et votre entreprise reste telle qu'elle était. Choisissez moins de parties, ou réessayez plus tard.",
   "libraryCarriesSettings": "avec ses réglages",
   "libraryComesAgain": "Renommé ou retiré ici : {names}. Si vous cochez cette partie, cela arrive à nouveau, à côté de ce que vous avez.",
   "libraryConfirmSensitive": "Cela modifie : {groups}. Appliquer ?",
@@ -19153,7 +19287,7 @@
   "lineAskText": "Saisissez un texte",
   "lineAskUnit": "Choisissez une unité",
   "lineAskVariant": "Choisissez une variante",
-  "lineBaseQuantity": "Le prix vaut pour {quantity} unités",
+  "lineBaseQuantity": "Le prix vaut pour {count, plural, =0{{quantity} unité} one{{quantity} unité} other{{quantity} unités}}",
   "lineFromQuote": "Du devis {quote}, ligne {line}",
   "@lineFromQuote": {
     "description": "#5077 a fact of an order line: the quotation it came from (its number) and that quotation's own line number, whatever the order line's number is now",
@@ -22091,6 +22225,7 @@
   "@numberSequenceJournalVatDeclaration": {
     "description": "#928 number-sequence adopters: numberSequenceJournalVatDeclaration"
   },
+  "numberSequenceLonger": "À partir de {number}, les numéros ont un chiffre de plus.",
   "numberSequenceNext": "Prochain numéro",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
@@ -22195,6 +22330,7 @@
   "onboardingKindsUnread": "Les genres d'activité n'ont pas pu être lus.",
   "onboardingMoreKinds": "Nous faisons aussi …",
   "onboardingNoVat": "Vous ne facturez pas la TVA",
+  "onboardingNothingMade": "Rien n’a été créé. Votre saisie est conservée. Vous pouvez la modifier et réessayer.",
   "onboardingOrdersProjects": "Devis, commandes, projets",
   "onboardingPlansLoading": "Chargement des plans…",
   "onboardingRateBecomesUsual": "{rate} devient votre taux habituel.",
@@ -22251,11 +22387,11 @@
   "operatorRecordsDone": "Tout a été supprimé le {date}.",
   "operatorRecordsEmpty": "Aucune entreprise n’a quitté ce serveur.",
   "operatorRecordsFileLeft": "Un fichier n’a pas encore pu être supprimé. Le serveur réessaie de lui-même.",
-  "operatorRecordsFiles": "Les {rows} enregistrements sont supprimés. Les fichiers sont en cours de suppression.",
+  "operatorRecordsFiles": "{count, plural, =0{Les {rows} enregistrements sont supprimés.} one{L’enregistrement est supprimé.} other{Les {rows} enregistrements sont supprimés.}} Les fichiers sont en cours de suppression.",
   "operatorRecordsMoved": "Sur {address} depuis le {date}.",
   "operatorRecordsNotAsked": "Le propriétaire n’a pas été interrogé. Veuillez réessayer.",
-  "operatorRecordsRuns": "Les données sont en cours de suppression : {rows} enregistrements supprimés.",
-  "operatorRecordsSize": "Dernière copie : {rows} enregistrements, {files} fichiers.",
+  "operatorRecordsRuns": "Les données sont en cours de suppression : {count, plural, =0{{rows} enregistrement supprimé} one{{rows} enregistrement supprimé} other{{rows} enregistrements supprimés}}.",
+  "operatorRecordsSize": "Dernière copie : {count, plural, =0{{rows} enregistrement} one{{rows} enregistrement} other{{rows} enregistrements}}, {fileCount, plural, =0{{files} fichier} one{{files} fichier} other{{files} fichiers}}.",
   "operatorRecordsStopped": "La suppression s’est arrêtée. Le serveur réessaie de lui-même ; si cela persiste, signalez ce code : {what}",
   "operatorRecordsText": "Leurs anciennes données restent sur ce serveur jusqu’à ce que le propriétaire de l’entreprise accepte leur suppression. Lui seul peut dire oui.",
   "operatorRecordsTitle": "Entreprises parties sur un autre serveur",
@@ -22293,7 +22429,7 @@
   "orderCurrencyHelper": "Tous les prix de la commande sont dans cette devise. Elle est fixée dès que la commande est confirmée.",
   "orderCurrencyLine": "Devise : {currency}",
   "orderDeliverLeft": "Livrer · reste {left} sur {ordered}",
-  "orderDeliverLinesLeft": "Livrer · reste {left} lignes sur {ordered}",
+  "orderDeliverLinesLeft": "Livrer · reste {left} des {ordered} lignes",
   "orderDeliveryColumn": "Livraison",
   "orderDeliveryComplete": "Livrée",
   "orderDeliveryPartial": "Livrée en partie",
@@ -22368,6 +22504,7 @@
     }
   },
   "orderDocName": "Commande client",
+  "orderEditNoDraft": "Cette commande n'a pas de brouillon à modifier. Sa page montre ce qui peut être changé maintenant.",
   "orderEditTitle": "Modifier la commande",
   "orderEventAmended": "Modification {revision} ouverte",
   "orderEventCancelled": "Annulée",
@@ -22608,7 +22745,7 @@
   "orderStandAllDelivered": "Livré",
   "orderStandDelivered": "{delivered} sur {ordered} livrés",
   "orderStandDone": "Terminé",
-  "orderStandLinesDelivered": "{delivered} lignes sur {ordered} livrées",
+  "orderStandLinesDelivered": "{delivered} des {ordered} lignes livrées",
   "orderStandNotInvoiced": "non facturé",
   "orderStandNotInvoicedAlone": "Non facturé",
   "orderStandToPay": "{number}, {amount} à payer",
@@ -22877,6 +23014,8 @@
   "overviewAppointmentsDefinition": "Les rendez-vous d’aujourd’hui et des jours suivants. Un rendez-vous annulé ne compte pas.",
   "overviewAppointmentsTitle": "Rendez-vous à venir",
   "overviewAttentionAll": "{count, plural, one{Voir la liste ({count})} other{Voir les {count}}}",
+  "overviewAttentionFewer": "En voir moins",
+  "overviewAttentionMore": "{count, plural, one{Voir {count} autre} other{Voir les {count} autres}}",
   "overviewAttentionShown": "{shown, plural, one{{shown} tâche affichée} other{{shown} tâches affichées}} sur {count, plural, one{{count}} other{{count}}}",
   "overviewClassPlacesAhead": "Places réservées, {days, plural, one{{days} prochain jour} other{{days} prochains jours}}",
   "overviewClassPlacesDefinition": "Les cours prévus {days, plural, one{du {days} prochain jour} other{des {days} prochains jours}}, aujourd'hui compris : combien de leurs places sont prises. Les cours annulés et les rendez-vous ne comptent pas.",
@@ -23152,7 +23291,7 @@
   "payConfigSettlementHandledLine": "{sentence} Traité : {note}",
   "payConfigSettlementHandledTitle": "Traités",
   "payConfigSettlementsFetch": "Récupérer les versements",
-  "payConfigSettlementsFetched": "{count} versements enregistrés",
+  "payConfigSettlementsFetched": "{count, plural, one{{count} versement enregistré} other{{count} versements enregistrés}}",
   "payConfigSettlementsReviewTitle": "Relevés de versement à vérifier",
   "payConfigTitle": "Paiements en ligne",
   "payFieldApiKey": "Clé API",
@@ -25310,6 +25449,9 @@
       }
     }
   },
+  "publicHolidaysNoList": "L'application n'a pas encore de liste des jours fériés pour ce pays : {country}.",
+  "publicHolidaysNoListByHand": "Ajoutez un par un, sur cette page, les jours où vous êtes fermé.",
+  "publicHolidaysNoListImport": "Vous pouvez les importer depuis des données ouvertes et choisir les jours voulus.",
   "publicHolidaysNothingToCreate": "Rien à créer — tous les jours sont déjà là.",
   "@publicHolidaysNothingToCreate": {
     "description": "#1274 nothing left to create"
@@ -26517,8 +26659,10 @@
   "quotaRequestButton": "Demander des demi-journées",
   "quotaRequestCountLabel": "Nombre de demi-journées",
   "quotaRequestExplainer": "Vos réservations sont plafonnées par votre abonnement. Les demi-journées supplémentaires pour {period} s'appliquent une fois validées.",
+  "quotaRequestOnTop": "Ce que vous envoyez maintenant s’y ajoute.",
   "quotaRequestPending": "Demande envoyée — en attente de validation.",
   "quotaRequestTitle": "Demander des demi-journées supplémentaires",
+  "quotaRequestWaiting": "{halfDays, plural, one{Vous avez déjà demandé {halfDays} demi-journée supplémentaire pour ce mois ; elle attend la validation.} other{Vous avez déjà demandé {halfDays} demi-journées supplémentaires pour ce mois ; elles attendent la validation.}}",
   "quoteAmend": "Modifier",
   "quoteAmountsOnSend": "Les montants sont calculés à l'envoi du devis, d'après vos propres réglages fiscaux.",
   "quoteAnswerAccepted": "Le client a accepté",
@@ -26573,6 +26717,7 @@
   "quoteDiscardDraft": "Supprimer le brouillon",
   "quoteDraftSaved": "Brouillon enregistré.",
   "quoteEditDraft": "Modifier le brouillon",
+  "quoteEditNoDraft": "Ce devis n'a pas de brouillon à modifier. Sa page montre ce qui peut être changé maintenant.",
   "quoteEditTitle": "Modifier le devis",
   "quoteExpiredRefusal": "L'offre avait expiré : elle ne peut plus être acceptée.",
   "quoteFeatureOff": "Les devis sont désactivés dans cette activité.",
@@ -26617,6 +26762,7 @@
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteOpenQuote": "Ouvrir le devis",
   "quoteOrderLine": "Numéro de commande : {value}",
   "quotePageTitle": "Devis {number}",
   "quoteRecordAnswer": "Enregistrer la réponse",
@@ -27006,7 +27152,7 @@
   "recordsSelected": "{count, plural, one{{count} sélectionné} other{{count} sélectionnés}}",
   "recordsShowAll": "Tout afficher",
   "recordsShown": "{count, plural, one{{count} affiché} other{{count} affichés}}",
-  "recordsShownFiltered": "{count, plural, one{{shown} sur {count} affiché} other{{shown} sur {count} affichés}} · filtre : {filter} ·",
+  "recordsShownFiltered": "{count, plural, one{{shown} sur {count} affiché} other{{shown} sur {count} affichés}} · filtre : {filter}",
   "recordsSortBy": "Trier par {column}",
   "recordsTotalOfSelection": "Total de la sélection",
   "recordsTotalOfShown": "Total des lignes affichées",
@@ -27396,6 +27542,12 @@
   "refusalReceivingIncomplete": "L’accès à votre plateforme n’est pas complet. Remplissez tous les champs et enregistrez.",
   "refusalReceivingNotReady": "Les factures des fournisseurs ne peuvent pas encore être reçues. Vérifiez l’accès à votre plateforme et enregistrez-le à nouveau.",
   "refusalReceivingProvider": "Seule une plateforme française peut vous apporter les factures de vos fournisseurs. Choisissez-la comme canal et enregistrez.",
+  "refusalRecordedPaymentsBill": "Cette facture ne contient plus ces frais : elle a changé, ou un autre versement l’utilise. Vérifiez la liste et choisissez de nouveau.",
+  "refusalRecordedPaymentsChanged": "L’un de ces paiements a changé entre-temps, ou un autre mouvement le contient. Vérifiez la liste et choisissez de nouveau.",
+  "refusalRecordedPaymentsDifference": "Le versement est inférieur à ces paiements. Indiquez que la différence correspond aux frais, ou choisissez d’autres paiements.",
+  "refusalRecordedPaymentsNone": "Choisissez au moins un paiement.",
+  "refusalRecordedPaymentsNothing": "Ce mouvement ne contient plus de paiements enregistrés. Quelqu’un les a peut-être déjà annulés.",
+  "refusalRecordedPaymentsTooMuch": "Le versement dépasse ces paiements. Choisissez-en un autre, ou comptabilisez le mouvement autrement.",
   "refusalRequestOfAnother": "Cette demande a été envoyée par quelqu’un d’autre. Rien n’a été modifié ; recommencez-la vous-même.",
   "refusalRestBusy": "Le serveur est occupé. Rien n’a été changé. Réessayez dans un instant.",
   "refusalRestHalfDone": "Quelque chose dans cette entreprise n’est pas terminé et doit d’abord se terminer.",
@@ -27425,6 +27577,10 @@
   "refusalSaleTseFinal": "Cette vente est déjà signée. Terminez-la d’abord, puis rendez l’argent par une correction.",
   "refusalSaleTseUnsigned": "Le module de sécurité (TSE) n’a pas signé cette vente. Réessayez dans un instant ; s’il reste indisponible, faites vérifier la configuration de la caisse.",
   "refusalSaleZero": "Il n’y a rien à payer sur cette vente, elle n’a donc pas de ticket. Un carnet ou un pass de cours gratuit se remet depuis la page de la personne.",
+  "refusalSampleData": "Cette entreprise contient encore des données d’exemple. Effacez-les d’abord, vous pourrez ensuite ouvrir.",
+  "@refusalSampleData": {
+    "description": "Check and go live, above the button that clears the sample data; also why declaring the business real was refused"
+  },
   "refusalServerTakesNoBusiness": "Ce serveur n'accepte pas de nouvelle entreprise pour le moment. Demandez à son exploitant ou utilisez un autre serveur.",
   "refusalServiceCategory": "Cette catégorie de services ne peut pas être utilisée : choisissez-en une que l’entreprise propose, ou demandez au propriétaire de la rétablir.",
   "@refusalServiceCategory": {
@@ -27476,6 +27632,7 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClassBegun": "Ce cours a commencé. Il reste tel quel.",
   "refusalSessionClientName": "Un nouveau client doit avoir un nom.",
   "refusalSessionClosedDay": "L'entreprise est fermée ce jour-là.",
   "refusalSessionCompensation": "Une indemnité n'est accordée que sur des arrhes payées, au plus leur montant, par une personne qui émet les factures.",
@@ -27521,6 +27678,7 @@
   "refusalSessionGiveBackRevoked": "Cette carte a été retirée : aucune séance ne peut y être rendue.",
   "refusalSessionGiveBackUpcoming": "Cette réservation est à venir : veuillez plutôt l'annuler, ce qui rend sa séance.",
   "refusalSessionGuestPurchaseOff": "Cet établissement ne vend ses abonnements qu’à ses clients.",
+  "refusalSessionHourOver": "Cette heure est passée. Choisissez une heure à venir.",
   "refusalSessionLeadTeacher": "Un cours est mené par un enseignant. Placez un enseignant en premier.",
   "refusalSessionLeaderActivity": "L’un des enseignants n’enseigne pas dans cette activité. Nommez-le organisateur, ou ajoutez-le à l’activité.",
   "refusalSessionLeaderAppointment": "Un rendez-vous est donné par une seule personne.",
@@ -27543,7 +27701,7 @@
     "description": "a session refusal: the practitioner chosen does not give the service"
   },
   "refusalSessionNoteNotAssigned": "Cette séance est celle d'un autre intervenant.",
-  "refusalSessionNothingToTake": "Rien de ce que cette personne détient ne paie cette séance.",
+  "refusalSessionNothingToTake": "Aucune carte ni aucun abonnement valable ne paie cette séance.",
   "refusalSessionOfferExpired": "La place qui vous était réservée est passée à la personne suivante.",
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
@@ -27632,6 +27790,7 @@
   "@refusalSessionSaleHolder": {
     "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
   },
+  "refusalSessionSaleHolderLeft": "Une carte ne se vend pas à une personne qui est partie : elle ne peut rien réserver avec. Retirez-la de la vente ou choisissez un autre client.",
   "refusalSessionSaleReason": "Indiquez pourquoi : une vente à crédit ou une attribution a besoin d'un motif.",
   "refusalSessionSaleRefused": "Ce produit de séances ne peut pas être vendu ou attribué ici.",
   "refusalSessionSaleWhole": "Une carte se vend entière : une ou plusieurs, jamais une fraction.",
@@ -27721,6 +27880,8 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierCreditNoteClosedPeriod": "Cet avoir est daté d'une période comptable clôturée : il reste donc en place. Seul le propriétaire peut rouvrir la période.",
+  "refusalSupplierCreditNoteUsed": "Une partie de cet avoir a déjà réglé une autre facture, ou le fournisseur l'a remboursée. Annulez d'abord cette opération. Rien n'a été modifié.",
   "refusalSupplierCreditUsedUp": "Il ne reste rien de cet avoir : une facture ou un autre mouvement l'a utilisé entre-temps. Rien n'a été modifié.",
   "refusalSupplierReferenceTaken": "Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.",
   "refusalSupplierRefundClosedPeriod": "Ce mouvement est daté dans une période comptable clôturée : il ne peut pas être rapproché de l'avoir. Rien n'a été modifié ; seul le propriétaire peut rouvrir la période.",
@@ -28857,7 +29018,7 @@
   "@reportFieldMeaningStatusFrom": {
     "description": "#966 report guide: meaning of status_from"
   },
-  "reportFieldMeaningStatusInvoiced": "Ce que l'espace a facturé",
+  "reportFieldMeaningStatusInvoiced": "Ce que l'espace a facturé, avoirs déduits",
   "@reportFieldMeaningStatusInvoiced": {
     "description": "#966 report guide: meaning of status_invoiced"
   },
@@ -29445,6 +29606,7 @@
   "reportsColumnName": "Rapport",
   "reportsTools": "Outils",
   "requestAccept": "Accepter",
+  "requestApprovedMeanwhile": "Votre demande était bien arrivée et elle est déjà validée.",
   "requestBlock": "Bloquer",
   "requestDecideFailed": "Votre décision n'a pas pu être enregistrée. Réessayez.",
   "requestDecideYourself": "Décider vous-même",
@@ -29456,10 +29618,13 @@
   "requestFigureShare": "{figure} du temps plein",
   "requestFiguresFrom": "{figures}, à partir du {date}",
   "requestIgnore": "Ignorer",
+  "requestNoLongerStands": "Votre demande était bien arrivée, mais elle ne tient plus : elle a été refusée ou elle est terminée. La renvoyer crée une nouvelle demande.",
   "requestPersonAway": "La personne concernée n'est pas active pour le moment. La demande attend son retour, ou d'être retirée par la personne qui l'a faite.",
   "requestRuleStuck": "Avec sa règle, personne ne peut la faire aboutir pour le moment.",
   "requestSince": "En attente depuis : {when}",
+  "requestStandsUnread": "Votre demande est enregistrée. Impossible de lire si elle est encore en attente.",
   "requestSubjectLeft": "La personne concernée n'a pas été consultée : elle était déjà partie.",
+  "requestUnanswered": "La réponse n’est pas arrivée : votre demande est peut-être déjà enregistrée. Renvoyez-la telle quelle : elle n’est enregistrée qu’une fois.",
   "requestWithdraw": "Retirer",
   "requestWithdrawBody": "Rien ne change, et plus personne n'est sollicité. Vous pourrez refaire la demande plus tard.",
   "requestWithdrawFailed": "La demande n'a pas pu être retirée. Réessayez.",
@@ -30421,7 +30586,7 @@
   "salesContributionUnfinished": "Incomplet : la ligne {item} n’est pas encore terminée.",
   "salesContributionUnread": "Incomplet : une unité de {item} ne peut pas être convertie.",
   "salesGoOnEditing": "Continuer la modification",
-  "salesLinesStillToDeliver": "{left} lignes sur {ordered} encore à livrer",
+  "salesLinesStillToDeliver": "{left} des {ordered} lignes encore à livrer",
   "salesNextStepByOthers": "Étape suivante : « {step} ». Une personne autorisée à émettre des factures peut le faire.",
   "salesReportMonth": "Mois du rapport",
   "salesReportMonthHelp": "Les mois avec une vente ou un paiement à déclarer. Le dernier est choisi.",
@@ -30460,6 +30625,7 @@
   "scheduleBusinessSupplierMissing": "Un contrat que l'entreprise paie a besoin de son fournisseur.",
   "scheduleCancel": "Terminer cette programmation",
   "scheduleDaily": "quotidienne",
+  "scheduleDetailRefused": "{detail, select, vat{La dépense récurrente est enregistrée, mais sa TVA n’a pas été prise en compte. Corrigez la TVA ou n’en choisissez aucune, puis renvoyez-la : elle n’est pas enregistrée deux fois.} other{La dépense récurrente est enregistrée, mais son fournisseur n’a pas été pris en compte. Choisissez un autre fournisseur ou aucun, puis renvoyez-la : elle n’est pas enregistrée deux fois.}}",
   "scheduleEndsOn": "Jusqu'au (facultatif)",
   "scheduleEveryDays": "{count, plural, =0{tous les {count} jours} one{tous les jours} other{tous les {count} jours}}",
   "scheduleEveryLabel": "Tous les",
@@ -30704,6 +30870,7 @@
     "description": "never shown: everyday words, separated by commas, that lead the search to the page of the items, where an item is said to be sold, bought or free of charge; words a person would type, not a translation"
   },
   "searchWordsSettingBankCardDaysUnpaid": "terminal de paiement, tpe, carte bancaire",
+  "searchWordsSettingBankPayoutFeePercent": "versement, service de paiement, frais, Stripe, PayPal",
   "searchWordsSettingBookingCheckInLeewayMinutes": "arriver en avance, arrivée, trop tôt",
   "searchWordsSettingBusinessFirstGoal": "premier objectif, mise en place, démarrer, par où commencer",
   "searchWordsSettingCalendarHours": "horaires, ouverture, début de journée",
@@ -30721,6 +30888,8 @@
   "searchWordsSettingInstanceLinks": "autre serveur, adresse du serveur, connecter, invitation, message",
   "searchWordsSettingInstanceMoveRest": "déménagement, autre serveur, dernière copie, repos",
   "searchWordsSettingInstanceOldRecords": "anciennes données, supprimer après le déménagement, entreprise partie",
+  "searchWordsSettingKioskFormPatience": "tablette se verrouille, formulaire disparaît, inactif, toujours là",
+  "searchWordsSettingKpiFewDays": "comparaison, pourcentage, mois précédent, chiffres, vue d'ensemble",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franc suisse, livre sterling, dollar, monnaie",
   "searchWordsSettingMenuMemberFirstActivity": "accueil, page de départ, première page",
   "searchWordsSettingMenuStaffFirstActivity": "accueil, page de départ, première page",
@@ -31598,7 +31767,6 @@
   "sessionPlannerBookedQuestion": "Quelqu’un a réservé ce cours. Que devient sa réservation ?",
   "sessionPlannerBookedTitle": "Les cours réservés",
   "sessionPlannerCancelDate": "Annuler cette date",
-  "sessionPlannerCancelled": "Annulée",
   "sessionPlannerChangeCancelled": "{service} du {date} : annulé",
   "sessionPlannerChangeCopied": "Copié : {service}, {date} {time}",
   "sessionPlannerChangeEntry": "Modifié : {service}, {day} {time}",
@@ -32056,6 +32224,7 @@
   "sessionRosterNeedsReview": "À examiner : le pointage est arrivé après la clôture des présences et attend une décision.",
   "sessionRosterNextDay": "Jour suivant",
   "sessionRosterNone": "Aucun cours ce jour-là.",
+  "sessionRosterNoneMine": "Vous ne donnez aucun cours ce jour-là.",
   "sessionRosterNotSent": "Pas encore envoyé",
   "sessionRosterNotSentCount": "{count, plural, one{{count} modification pas encore envoyée} other{{count} modifications pas encore envoyées}}",
   "sessionRosterOpensAt": "Le pointage ouvre à {time}.",
@@ -32066,6 +32235,7 @@
   "sessionRosterQueued": "{person} : pas encore envoyé. L'envoi se fera dès le retour de la connexion.",
   "sessionRosterReportLate": "Signaler un pointage tardif",
   "sessionRosterSendAgain": "Renvoyer",
+  "sessionRosterShowOthers": "{count, plural, one{Voir {count} autre cours} other{Voir les {count} autres cours}}",
   "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} sur {capacity, plural, one{{capacity} place} other{{capacity} places}}",
   "sessionRosterStateAttended": "Présent",
   "sessionRosterStateBooked": "Inscrit",
@@ -32547,6 +32717,7 @@
   "settingHintBankImportMaxBytes": "Un fichier plus grand est refusé en entier avant d'être lu.",
   "settingHintBankImportMaxLines": "Un relevé qui en contient davantage est refusé en entier ; scindez-le par période à la banque.",
   "settingHintBankMatchWindowDays": "Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d'après le seul montant et le payeur. Un versement d'un prestataire est proposé quand son jour prévu est à autant de jours du paiement. Une personne confirme toujours.",
+  "settingHintBankPayoutFeePercent": "Un versement d’un service de paiement est rapproché des paiements saisis à la main quand la différence ne dépasse pas cette part. Vous pouvez toujours choisir les paiements vous-même.",
   "settingHintBiBatchMaxRequests": "Le plus grand nombre de chiffres qu'une page de rapport peut demander en une seule lecture. Une page qui en demande plus est scindée en plusieurs lectures ; un lot au-delà est refusé en entier.",
   "@settingHintBiBatchMaxRequests": {
     "description": "#2578 BI settings"
@@ -32675,10 +32846,13 @@
   "settingHintInstanceMoveRestMinutes": "Une entreprise qui déménage vers un autre serveur se repose ce temps avant sa dernière copie. Un envoi de fichier permis avant le repos peut encore finir pendant ce temps.",
   "settingHintInstanceNewBusinesses": "Si ce serveur accepte de nouvelles entreprises. L'exploitant du serveur le modifie sous Diagnostic.",
   "settingHintInstanceOldRecordsDays": "Quand une entreprise est partie sur un autre serveur, ses données restent ici, fermées. Après ces jours, son propriétaire est invité à dire si elles peuvent être supprimées. Sans un oui, elles restent.",
+  "settingHintKioskFormAnswerSeconds": "Temps pendant lequel la question attend une réponse. Ensuite le formulaire se ferme avec tout ce qui y a été choisi. Avec un lecteur d’écran, elle attend aussi longtemps que le formulaire est resté sans toucher.",
+  "settingHintKioskFormQuietSeconds": "Temps sans toucher après lequel un formulaire ouvert sur la tablette partagée demande s’il y a encore quelqu’un.",
   "settingHintKpiCapacityRangeDays": "Fixée par la plateforme : la période la plus longue qu’un indicateur de capacité peut couvrir. Elle borne la requête.",
   "@settingHintKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintKpiFewDays": "Quand plus de la moitié d'un mois est facturée ou encaissée sur ce nombre de jours, le mois en cours est affiché avec le montant du mois précédent, sans pourcentage.",
   "settingHintKpiFinanceRangeMonths": "Fixée par la plateforme : les mois au-delà du premier qu’un indicateur financier peut couvrir (23 signifie 24 mois en tout). Elle borne la requête.",
   "@settingHintKpiFinanceRangeMonths": {
     "description": "#2487 settings: Setting hint."
@@ -32753,7 +32927,7 @@
   "@settingHintPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingHintPresenceResyncAfterAwayMinutes": "Minutes pendant lesquelles l'application doit être restée hors de vue (en arrière-plan, onglet masqué, borne en veille) avant de relire tout ce qu'elle affiche à son retour. Changer de fenêtre ne relit jamais ; une connexion en direct perdue relit toujours.",
+  "settingHintPresenceResyncAfterAwayMinutes": "Minutes pendant lesquelles l'application doit être restée hors de vue (en arrière-plan, onglet masqué, borne en veille) avant de relire tout ce qu'elle affiche à son retour. Changer de fenêtre ne relit jamais ; une connexion en direct perdue relit toujours. Une liste sans mise à jour en direct, comme les commandes d'achat ou les mouvements bancaires, est aussi relue quand on ouvre sa page et qu'elle est plus ancienne.",
   "settingHintPrivacyMemberSelfService": "true : un membre peut exporter et effacer ses données depuis l’application. false : il dépose une demande de droits, traitée par l’administrateur des données personnelles. Les propriétaires et l’administrateur des données personnelles ne sont jamais bloqués, et le dépôt d’une demande reste toujours ouvert.",
   "settingHintProjectMemberTimeReview": "Activé, le temps qu’un membre saisit sur un projet ne compte qu’après l’accord d’une personne habilitée. Désactivé, il compte tout de suite.",
   "settingHintPurchaseItemCostMethod": "La moyenne : tous les achats approuvés de l’article jusqu’à la fin de la période, pondérés par leurs unités. Le dernier achat : le plus récent daté d’ici là. Aucune pièce n’est modifiée, seulement les marges.",
@@ -32966,6 +33140,7 @@
   "settingLabelBankImportMaxBytes": "Taille maximale d'un relevé bancaire",
   "settingLabelBankImportMaxLines": "Mouvements par relevé bancaire",
   "settingLabelBankMatchWindowDays": "Un paiement sans référence est comparé aux factures des derniers",
+  "settingLabelBankPayoutFeePercent": "Frais maximaux pour proposer un versement",
   "settingLabelBiBatchMaxRequests": "Chiffres par lecture de rapport",
   "@settingLabelBiBatchMaxRequests": {
     "description": "#2578 BI settings"
@@ -33094,10 +33269,13 @@
   "settingLabelInstanceMoveRestMinutes": "Minutes de repos d’une entreprise avant sa dernière copie",
   "settingLabelInstanceNewBusinesses": "Nouvelles entreprises sur ce serveur",
   "settingLabelInstanceOldRecordsDays": "Jours avant de demander au propriétaire ce que deviennent les anciennes données",
+  "settingLabelKioskFormAnswerSeconds": "Borne : se ferme après la question",
+  "settingLabelKioskFormQuietSeconds": "Borne : demande après",
   "settingLabelKpiCapacityRangeDays": "Période de l’indicateur de capacité",
   "@settingLabelKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelKpiFewDays": "Jours sur lesquels tombe la plus grande partie d'un mois",
   "settingLabelKpiFinanceRangeMonths": "Période de l’indicateur financier",
   "@settingLabelKpiFinanceRangeMonths": {
     "description": "#2487 settings: Setting label."
@@ -33507,47 +33685,47 @@
       }
     }
   },
-  "settingUnitAttempts": "essais",
+  "settingUnitAttempts": "{count, plural, =0{essai} one{essai} other{essais}}",
   "@settingUnitAttempts": {
     "description": "#2485 settings: Unit."
   },
-  "settingUnitBytes": "octets",
+  "settingUnitBytes": "{count, plural, =0{octet} one{octet} other{octets}}",
   "@settingUnitBytes": {
     "description": "#2579 report limits"
   },
-  "settingUnitCards": "cartes",
+  "settingUnitCards": "{count, plural, =0{carte} one{carte} other{cartes}}",
   "@settingUnitCards": {
     "description": "#2579 report limits"
   },
-  "settingUnitCells": "cases",
-  "settingUnitCharacters": "caractères",
-  "settingUnitCurrencyUnits": "unités monétaires",
+  "settingUnitCells": "{count, plural, =0{case} one{case} other{cases}}",
+  "settingUnitCharacters": "{count, plural, =0{caractère} one{caractère} other{caractères}}",
+  "settingUnitCurrencyUnits": "{count, plural, =0{unité monétaire} one{unité monétaire} other{unités monétaires}}",
   "@settingUnitCurrencyUnits": {
     "description": "#2574 maker-checker settings"
   },
-  "settingUnitDays": "jours",
+  "settingUnitDays": "{count, plural, =0{jour} one{jour} other{jours}}",
   "@settingUnitDays": {
     "description": "#2484 settings: Unit."
   },
-  "settingUnitEntries": "entrées",
+  "settingUnitEntries": "{count, plural, =0{entrée} one{entrée} other{entrées}}",
   "@settingUnitEntries": {
     "description": "#2486 settings: Unit."
   },
-  "settingUnitHours": "heures",
+  "settingUnitHours": "{count, plural, =0{heure} one{heure} other{heures}}",
   "@settingUnitHours": {
     "description": "#2484 settings: Unit."
   },
   "settingUnitMilliseconds": "ms",
-  "settingUnitMinutes": "minutes",
+  "settingUnitMinutes": "{count, plural, =0{minute} one{minute} other{minutes}}",
   "@settingUnitMinutes": {
     "description": "#2484 settings: Unit."
   },
-  "settingUnitMonths": "mois",
+  "settingUnitMonths": "{count, plural, =0{mois} one{mois} other{mois}}",
   "@settingUnitMonths": {
     "description": "#2487 settings: Unit."
   },
-  "settingUnitMs": "millisecondes",
-  "settingUnitPages": "pages",
+  "settingUnitMs": "{count, plural, =0{milliseconde} one{milliseconde} other{millisecondes}}",
+  "settingUnitPages": "{count, plural, =0{page} one{page} other{pages}}",
   "@settingUnitPages": {
     "description": "#2579 report limits"
   },
@@ -33561,24 +33739,24 @@
   },
   "settingUnitPercent": "pour cent",
   "settingUnitPlaceCode": "code d’emplacement",
-  "settingUnitQuarters": "trimestres",
-  "settingUnitRequests": "requêtes",
+  "settingUnitQuarters": "{count, plural, =0{trimestre} one{trimestre} other{trimestres}}",
+  "settingUnitRequests": "{count, plural, =0{requête} one{requête} other{requêtes}}",
   "@settingUnitRequests": {
     "description": "#2578 BI settings"
   },
-  "settingUnitRows": "lignes",
+  "settingUnitRows": "{count, plural, =0{ligne} one{ligne} other{lignes}}",
   "@settingUnitRows": {
     "description": "#2576 valuation settings"
   },
-  "settingUnitSeconds": "secondes",
+  "settingUnitSeconds": "{count, plural, =0{seconde} one{seconde} other{secondes}}",
   "@settingUnitSeconds": {
     "description": "#2484 settings: Unit."
   },
-  "settingUnitSpans": "durées",
-  "settingUnitTags": "étiquettes",
+  "settingUnitSpans": "{count, plural, =0{durée} one{durée} other{durées}}",
+  "settingUnitTags": "{count, plural, =0{étiquette} one{étiquette} other{étiquettes}}",
   "settingUnitUrl": "adresse",
   "settingUnitUrlTemplate": "modèle d'adresse",
-  "settingUnitYears": "années",
+  "settingUnitYears": "{count, plural, =0{année} one{année} other{années}}",
   "@settingUnitYears": {
     "description": "#2571 retention settings"
   },
@@ -33912,9 +34090,9 @@
   "setupGrowNumberingNothingTaken": "Un simple aperçu : un numéro n'est pris qu'à l'émission d'une facture, jamais avant.",
   "setupGrowNumberingPreviewNote": "Votre prochaine facture portera le numéro",
   "setupGrowRemindersAuto": "L'application envoie chaque rappel d'elle-même une fois par jour, pour le montant encore dû.",
-  "setupGrowRemindersFirst": "Rappel 1 : une fois les {days} jours pour payer écoulés.",
+  "setupGrowRemindersFirst": "Rappel 1 : une fois {days, plural, one{le {days} jour pour payer écoulé} other{les {days} jours pour payer écoulés}}.",
   "setupGrowRemindersManual": "Vous envoyez chaque rappel vous-même ; l'application indique quand il est dû.",
-  "setupGrowRemindersNext": "Rappel {level} : {days} jours après le précédent.",
+  "setupGrowRemindersNext": "Rappel {level} : {days, plural, one{{days} jour} other{{days} jours}} après le précédent.",
   "setupGrowRemindersNoTerms": "Aucune condition de paiement n'est encore rédigée : la lettre n'en cite aucune.",
   "setupGrowRemindersPreviewNote": "Le premier rappel qu'un membre reçoit, avec la lettre jointe :",
   "setupGrowRemindersTerms": "Conditions de paiement et clauses de retard",
@@ -34015,7 +34193,7 @@
   "@setupLaunchGoLive": {
     "description": "#2876 setup launch: setupLaunchGoLive"
   },
-  "setupLaunchGoLiveBody": "Votre configuration est copiée dans votre entreprise réelle, où les membres la voient aussitôt. Les réservations, factures et paiements qui y sont faits sont réels et ne peuvent pas être annulés. À l’écran suivant, vous choisissez ce qui est copié.",
+  "setupLaunchGoLiveBody": "Votre configuration est copiée dans votre entreprise réelle, où les membres la voient aussitôt. Les réservations, factures et paiements qui y sont faits sont réels et ne peuvent pas être annulés. Vous y choisissez ce qui est copié.",
   "@setupLaunchGoLiveBody": {
     "description": "#2876 setup launch: setupLaunchGoLiveBody"
   },
@@ -34048,6 +34226,10 @@
   "@setupLaunchOperator": {
     "description": "#2876 setup launch: setupLaunchOperator"
   },
+  "setupLaunchOwnerOnly": "Seul le propriétaire ou un copropriétaire peut ouvrir cette entreprise.",
+  "@setupLaunchOwnerOnly": {
+    "description": "Check and go live, in the place of the button: the person may configure the business but does not own it"
+  },
   "setupLaunchPublicOff": "Rien de votre entreprise n’est encore public.",
   "@setupLaunchPublicOff": {
     "description": "#2876 setup launch: setupLaunchPublicOff"
@@ -34055,6 +34237,10 @@
   "setupLaunchPublicOn": "Votre page publique est visible par tous.",
   "@setupLaunchPublicOn": {
     "description": "#2876 setup launch: setupLaunchPublicOn"
+  },
+  "setupLaunchRealSideNotOpen": "Cette entreprise de test a un côté réel qui ne vous est pas accessible. Seule une personne qui appartient aux deux côtés peut ouvrir.",
+  "@setupLaunchRealSideNotOpen": {
+    "description": "Check and go live of a test business in a pair, in the place of the button: the person is not in its real side"
   },
   "setupLaunchReport": "Copier le rapport de préparation",
   "@setupLaunchReport": {
@@ -34599,6 +34785,7 @@
   "smallBusinessUnpaid": "Pas encore payé : {amount} sur {count, plural, one{{count} facture} other{{count} factures}}. Ce montant compte quand l’argent arrive.",
   "smallBusinessUnsaid": "{amount} comptent comme services, car les factures ne disent pas ce qui a été vendu.",
   "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} billWithdrawn{Pièce retirée au profit de la facture} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} tillRefund{Argent rendu à la caisse} cashDifference{Caisse clôturée avec un écart} other{Décidé}}",
+  "spaceActTimeMoved": "L'heure choisie est passée. Voici la prochaine possible.",
   "spaceAlreadyCheckedInHere": "Vous êtes déjà pointé ici. Choisissez « Pointer la sortie » pour libérer la place.",
   "spaceBackToMe": "Retour à Moi",
   "spaceBlockedByYou": "Vous détenez déjà cet espace pour cette période.",
@@ -35183,67 +35370,31 @@
       }
     }
   },
-  "standaloneUnitDaysCount": "{count, plural, one{{count} jour} other{{count} jours}}",
+  "standaloneUnitDaysCount": "{count, plural, one{{quantity} jour} other{{quantity} jours}}",
   "standaloneUnitFlatRate": "forfait",
   "@standaloneUnitFlatRate": {
     "description": "Unit of a line sold at one price for the whole"
   },
-  "standaloneUnitFlatRatesCount": "{count, plural, one{{count} forfait} other{{count} forfaits}}",
-  "@standaloneUnitFlatRatesCount": {
-    "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} demi-journée} other{{count} demi-journées}}",
+  "standaloneUnitFlatRatesCount": "{count, plural, one{{quantity} forfait} other{{quantity} forfaits}}",
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{quantity} demi-journée} other{{quantity} demi-journées}}",
   "standaloneUnitHour": "heure",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
-  "standaloneUnitHoursCount": "{count, plural, one{{count} heure} other{{count} heures}}",
+  "standaloneUnitHoursCount": "{count, plural, one{{quantity} heure} other{{quantity} heures}}",
   "standaloneUnitJob": "forfait",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
-  "standaloneUnitJobsCount": "{count, plural, one{{count} prestation} other{{count} prestations}}",
-  "standaloneUnitMonthsCount": "{count, plural, one{{count} mois} other{{count} mois}}",
-  "@standaloneUnitMonthsCount": {
-    "description": "A line's quantity in months, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
+  "standaloneUnitJobsCount": "{count, plural, one{{quantity} prestation} other{{quantity} prestations}}",
+  "standaloneUnitMonthsCount": "{count, plural, one{{quantity} mois} other{{quantity} mois}}",
   "standaloneUnitPiece": "pièce",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
-  "standaloneUnitPiecesCount": "{count, plural, one{{count} pièce} other{{count} pièces}}",
-  "standaloneUnitWeeksCount": "{count, plural, one{{count} semaine} other{{count} semaines}}",
-  "@standaloneUnitWeeksCount": {
-    "description": "A line's quantity in weeks, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "standaloneUnitYearsCount": "{count, plural, one{{count} année} other{{count} années}}",
-  "@standaloneUnitYearsCount": {
-    "description": "A line's quantity in years, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
+  "standaloneUnitPiecesCount": "{count, plural, one{{quantity} pièce} other{{quantity} pièces}}",
+  "standaloneUnitWeeksCount": "{count, plural, one{{quantity} semaine} other{{quantity} semaines}}",
+  "standaloneUnitYearsCount": "{count, plural, one{{quantity} année} other{{quantity} années}}",
   "statementDeskAccountCovered": "Votre avoir couvre les factures ouvertes",
   "statementDeskAccountInFavour": "Ce montant est en votre faveur",
   "statementDeskAccountOwes": "{count, plural, one{Vous devez encore ce montant : {count} facture ouverte} other{Vous devez encore ce montant : {count} factures ouvertes}}",
@@ -35260,7 +35411,7 @@
   "@statusAwaiting": {
     "description": "#934 workspace status / repartition wizard: statusAwaiting"
   },
-  "statusCreditNotes": "Avoirs",
+  "statusCreditNotes": "Avoirs déduits",
   "@statusCreditNotes": {
     "description": "#934 workspace status / repartition wizard: statusCreditNotes"
   },
@@ -35284,7 +35435,7 @@
   "@statusNet": {
     "description": "#934 workspace status / repartition wizard: statusNet"
   },
-  "statusNetExplanation": "Ce sous-total correspond aux montants facturés moins les avoirs, remboursements et crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés.",
+  "statusNetExplanation": "Ce sous-total est le montant facturé, avoirs déjà déduits, moins les remboursements et les crédits. Ce n’est ni un bénéfice ni un solde bancaire. Les paiements rapprochés et reçus se recoupent et ne doivent pas être additionnés.",
   "statusPaymentsMatched": "Paiements lettrés",
   "@statusPaymentsMatched": {
     "description": "#934 workspace status / repartition wizard: statusPaymentsMatched"
@@ -35617,12 +35768,12 @@
   "@stockExpiryAny": {
     "description": "#4431 the expiry report"
   },
-  "stockExpiryCut": "Le rapport est coupé à {rows} lignes : restreignez la date, l'emplacement ou le groupe.",
+  "stockExpiryCut": "Le rapport est coupé à {rows, plural, one{{rows} ligne} other{{rows} lignes}} : restreignez la date, l'emplacement ou le groupe.",
   "@stockExpiryCut": {
     "description": "#4431 the expiry report",
     "placeholders": {
       "rows": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -36746,6 +36897,7 @@
   "stockReorderFiguresAllPlaces": "{onHand} en stock · pour tous les lieux : {onOrder} en commande, {promised} promis",
   "stockReorderGapRow": "{site} · {quantity} proposé",
   "stockReorderGroupLine": "{item} : {quantity} pour {site}",
+  "stockReorderGroupLineNeeded": "{item} : {quantity} pour {site} (besoin : {needed})",
   "stockReorderInDrafts": "{drafted} dans des brouillons de commande",
   "stockReorderIntro": "Ce qui est au niveau de son seuil de réapprovisionnement ou en dessous, par site, et ce qu’il faut commander à qui. Rien n’est commandé ici : un brouillon attend votre confirmation.",
   "stockReorderLowEmpty": "Rien n’est au niveau de son seuil ou en dessous.",
@@ -36800,7 +36952,7 @@
   "@stockRequiredSupplier": {
     "description": "#4402 the supplier article sheet: said under the supplier when none is chosen yet (the app's own check)"
   },
-  "stockReversalAgainAccepted": "Votre client a accepté le reste : {quantity} {unit} au plus peuvent être livrés de nouveau. Si vous en reprenez davantage, faites-le dans un retour à part avec « L'affaire est close ».",
+  "stockReversalAgainAccepted": "Votre client a accepté le reste : {quantity} au plus peuvent être livrés de nouveau. Si vous en reprenez davantage, faites-le dans un retour à part avec « L'affaire est close ».",
   "stockReversalAgainAllAccepted": "Votre client a accepté ces marchandises. Elles ne sont pas livrées de nouveau : l'affaire est close. Établissez un avoir si elles ont été facturées.",
   "stockReversalAgainClosed": "Plus rien n'est livré sur cette commande : son reste est clos, ou elle a été annulée. Choisissez « L'affaire est close ».",
   "stockReversalAgainEntryYes": "Livrées de nouveau",
@@ -36837,7 +36989,7 @@
       }
     }
   },
-  "stockReversalEntry": "{kind} : {quantity} {unit}",
+  "stockReversalEntry": "{kind} : {quantity}",
   "stockReversalFully": "Ce mouvement est entièrement annulé.",
   "stockReversalKindCorrection": "Corrigé",
   "stockReversalKindCustomer": "Retourné par le client",
@@ -36845,12 +36997,12 @@
   "stockReversalLeavesFrom": "Les marchandises partent de",
   "stockReversalMoneyInvoice": "Ce mouvement suit une facture : tout remboursement ou avoir se fait dans la facture elle-même.",
   "stockReversalMoneyUnavailable": "Savoir s’il existe un avoir pour ce mouvement n’est pas montré ici : l’argent se corrige à part.",
-  "stockReversalMoreThanRemains": "Au plus {quantity} {unit} peuvent encore être annulés.",
+  "stockReversalMoreThanRemains": "Au plus {quantity} peuvent encore être annulés.",
   "stockReversalNoMoney": "Cela ne fait ni paiement, ni remboursement, ni avoir. Si de l’argent est en jeu, corrigez-le à part, dans la facture ou le paiement du fournisseur.",
   "stockReversalNote": "Note (facultative)",
-  "stockReversalRemaining": "Peut encore être annulé : {quantity} {unit} · déjà annulé : {reversed}",
+  "stockReversalRemaining": "Peut encore être annulé : {quantity} · déjà annulé : {reversed}",
   "stockReversalSection": "Retours et corrections",
-  "stockReversalSource": "{item} : {quantity} {unit}, {from} → {to}",
+  "stockReversalSource": "{item} : {quantity}, {from} → {to}",
   "stockReversalSubmit": "Enregistrer",
   "stockReversalSupplierOpen": "Retour au fournisseur",
   "stockReversalSupplierTitle": "Retour au fournisseur",
@@ -36864,7 +37016,7 @@
   "stockScanHint": "Vous utilisez un scanner de codes-barres ? Activez « Scan »",
   "stockScanInterval": "Plus long intervalle entre deux touches d’un scan (millisecondes)",
   "stockScanIntervalInvalid": "Saisissez un nombre entier de millisecondes dans la plage autorisée.",
-  "stockScanLast": "{item} : {quantity} {unit}",
+  "stockScanLast": "{item} : {quantity}",
   "stockScanNfc": "Lire une puce",
   "stockScanNfcFailed": "Le téléphone n’a pas pu démarrer la lecture. Vérifiez que le NFC est activé.",
   "stockScanNfcReading": "Approchez la puce du dos du téléphone…",
@@ -37001,17 +37153,14 @@
   "stockTrackFindSubmit": "Rechercher",
   "stockTrackFindTitle": "Retrouver un code de traçabilité",
   "stockTrackFindTruncated": "Seules les premières correspondances sont affichées.",
-  "stockTransferLine": "{item} : {left} {unit} en route sur {loaded}",
+  "stockTransferLine": "{item} : {left} en route sur {loaded}",
   "@stockTransferLine": {
-    "description": "#4170 transfers and take-out: a label or message",
+    "description": "#4170 transfers and take-out: a label or message; left arrives with its unit",
     "placeholders": {
       "item": {
         "type": "String"
       },
       "left": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       },
       "loaded": {
@@ -37460,7 +37609,10 @@
   "supplierCreditNoteCorrects": "Corrige la facture {reference}",
   "supplierCreditNoteDate": "Date de l'avoir",
   "supplierCreditNoteDateBefore": "C'est avant la date de la facture, {date}.",
+  "supplierCreditNoteFor": "Pour quoi est cet avoir ?",
   "supplierCreditNoteForBill": "Pour la facture {reference}",
+  "supplierCreditNoteForGoods": "Des articles retournés",
+  "supplierCreditNoteForPrice": "Le prix",
   "supplierCreditNoteHint": "Le fournisseur annule une partie d'une facture",
   "supplierCreditNoteLines": "Ce qui est repris",
   "supplierCreditNoteListed": "Avoirs de cette facture",
@@ -37473,14 +37625,25 @@
   "supplierCreditNoteOpenDraft": "Ouvrir le brouillon de l'avoir",
   "supplierCreditNoteOtherBill": "Choisir une autre facture",
   "supplierCreditNotePaidBills": "Factures payées",
+  "supplierCreditNotePriceAmount": "Montant hors TVA",
+  "supplierCreditNotePriceHint": "Aucun article n'est retourné",
   "supplierCreditNoteQuantity": "Quantité reprise",
   "supplierCreditNoteRecord": "Enregistrer l'avoir",
   "supplierCreditNoteRefused": "L'avoir n'a pas été enregistré. Vos saisies sont toujours là ; réessayez.",
   "supplierCreditNoteSaveApply": "Enregistrer et imputer",
+  "supplierCreditNoteSoldLess": "Les articles vendus ou utilisés depuis ont coûté {amount} de moins.",
   "supplierCreditNoteStateApplied": "Imputé",
   "supplierCreditNoteStateWaiting": "Pas encore imputé",
   "supplierCreditNoteStateWithdrawn": "Retiré",
+  "supplierCreditNoteStockAtOrder": "La valeur du stock ne change pas : les articles y sont comptés au prix de la commande.",
+  "supplierCreditNoteStockLess": "Les articles en stock valent {amount} de moins.",
+  "supplierCreditNoteStockSame": "La valeur du stock ne change pas.",
   "supplierCreditNoteSupplierOwes": "Le fournisseur vous devra {amount}",
+  "supplierCreditNoteTakeBack": "Annuler cet avoir",
+  "supplierCreditNoteTakeBackNote": "La facture, le stock et les comptes reviennent à ce qu'ils étaient avant l'avoir.",
+  "supplierCreditNoteTakeBackReason": "Pourquoi l'annule-t-on ?",
+  "supplierCreditNoteTakeBackRefused": "L'avoir n'a pas été annulé. Rien n'a été modifié.",
+  "supplierCreditNoteTakenBack": "Avoir annulé",
   "supplierCreditNoteTitle": "Avoir d'un fournisseur",
   "supplierCreditNoteUnreadable": "Saisissez un nombre, par exemple 5",
   "supplierCreditNoteWaits": "L'avoir est enregistré comme brouillon. Une autre personne qui approuve les dépenses doit l'imputer.",
@@ -39296,7 +39459,7 @@
   },
   "tillAgeQuestion": "Cet article est réservé aux clients de {age} ans ou plus. Le client a-t-il au moins {age} ans ?",
   "@tillAgeQuestion": {
-    "description": "#4366 the till",
+    "description": "#4366 the till; the age the law asks for, far above one [not a count: age]",
     "placeholders": {
       "age": {
         "type": "String"
@@ -39305,7 +39468,7 @@
   },
   "tillAgeYes": "Oui, {age} ans ou plus",
   "@tillAgeYes": {
-    "description": "#4366 the till",
+    "description": "#4366 the till; the age the law asks for, far above one [not a count: age]",
     "placeholders": {
       "age": {
         "type": "String"
@@ -39971,7 +40134,7 @@
   "tillLotFirstToExpire": "Le premier à expirer (choisi par le stock)",
   "tillLotLine": "Lot {code}",
   "tillLotNone": "{item} n'a pas de lot à choisir : il est vendu tel quel.",
-  "tillLotOnHand": "{quantity} {unit} en stock",
+  "tillLotOnHand": "{quantity} en stock",
   "tillNeedsConnectionLine": "« {line} » ne peut pas être vendu hors ligne tel quel : il se vend dès que la connexion revient. Le panier est conservé.",
   "tillNeedsConnectionSale": "Une vente à un client ou avec une note ne se fait pas hors ligne : elle se fait dès que la connexion revient. Le panier est conservé.",
   "tillNewItem": "Nouvel article",
@@ -40063,6 +40226,7 @@
   "@tillOfflineReasonOther": {
     "description": "#4373 why the server refused an offline sale: Other"
   },
+  "tillOfflineReasonPass": "Elle contient une carte, et personne n'était nommé pour l'utiliser.",
   "tillOfflineReasonPrice": "Le prix a changé plus que ce qui est autorisé.",
   "@tillOfflineReasonPrice": {
     "description": "#4373 why the server refused an offline sale: Price"
@@ -40336,7 +40500,7 @@
   "tillReceiptCustomer": "Client : {name}",
   "tillReceiptDisagrees": "Les montants de ce ticket ne concordent pas entre eux. Il est affiché tel qu'il a été figé ; prévenez votre administrateur.",
   "tillReceiptIssuedUnder": "Émis selon : {specification} ({version})",
-  "tillReceiptLine": "{label} : {quantity} {unit}  {amount}",
+  "tillReceiptLine": "{label} : {quantity}  {amount}",
   "tillReceiptNumber": "Ticket {number}",
   "tillReceiptPaidLine": "{tender} : {amount}",
   "tillReceiptPaymentBack": "Paiement de la facture {number} annulé",
@@ -41594,7 +41758,7 @@
   "@vatDeclPeriodMonth": {
     "description": "#2357 VAT period locks: vatDeclPeriodMonth"
   },
-  "vatDeclPeriodNote": "Périodicité : {period}. Modifiable sous Identité légale et facturation électronique.",
+  "vatDeclPeriodNote": "DesKilo prépare la déclaration ; l’entreprise la dépose elle-même. Périodicité : {period}. Modifiable sous Identité légale et facturation électronique.",
   "@vatDeclPeriodNote": {
     "description": "#2357 VAT period locks: vatDeclPeriodNote",
     "placeholders": {
@@ -41622,10 +41786,6 @@
   "vatDeclRegimeGate": "Les déclarations n’existent que sous le régime assujetti à la TVA — configurez-le dans les réglages TVA.",
   "@vatDeclRegimeGate": {
     "description": "Gate banner when the workspace is not vat_registered"
-  },
-  "vatDeclScreenTitle": "Préparation de la déclaration de TVA",
-  "@vatDeclScreenTitle": {
-    "description": "Title of the VAT return screen: the app prepares the return, the owner files it (#2357)"
   },
   "vatDeclSeller": "Vendeur",
   "@vatDeclSeller": {

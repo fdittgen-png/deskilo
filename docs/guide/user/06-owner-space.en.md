@@ -730,7 +730,7 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Practitioners**: see [Practitioners](help:user.sessions.practitioners).
 
-**Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](app:/settings/number-sequences).
+**Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](app:/settings/number-sequences). When a series has used nearly all its digits, its card says from which number on they are one digit longer.
 
 **Retention policies** and **Data stores**, when the business keeps its privacy records (see [Privacy records](help:user.workspace.settings.privacy-records)).
 
@@ -893,6 +893,7 @@ One week is not like the others: a teacher is away, a room is taken, a class is 
 
 - Who booked the date you move comes along and is told once, unless **Session notices** are off. In **Review** you can choose otherwise: **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**, which gives back what paid for their place. A change for every week leaves the dates somebody booked as they are.
 - **Publish** applies every change or none: if one no longer fits, the draft stays and names it. Afterwards a list names the booked classes that were kept, moved or cancelled, and each date that was not changed because its room is taken.
+- A class that has begun stays as it is, with its people and what paid for them, and no class is put at an hour that is over: **Review** names it, with its day and hour, before you publish.
 - **Copy last week** adds each class of the week before that the timetable does not bring back by itself. A class already copied is not copied again.
 - **By project** gives each project a row with its dated work; a tap opens the project. It is offered to who issues invoices from Sales.
 
@@ -2045,6 +2046,7 @@ You want a tablet by the door where people check in with a badge.
 - In kiosk mode the tablet only shows the plan. To leave it you restart the tablet. To make the account a normal member again, use **Kiosk device** under **Settings** on the device or **Revert kiosk to member** in **Members & plans**.
 - The sheet that opens names the rule it follows. On a closed day the kiosk says **The workspace is closed today** up front.
 - The badge is the confirmation: it identifies the member, carries out the action and the screen clears for the next person. A seat held by someone else shows who holds it and points you to the app.
+- Nobody finds the choices of the person before. After a minute without a touch the open sheet asks **Are you still there?** and closes 15 seconds later (both times are yours to set, in the setup step [Kiosk and badges](app:/setup/step/kiosk)); **I need more time** keeps it open longer. It books from the time that is on the clock, however long it has been open, and after a badge that was not recognized everything chosen is still there.
 - Where the business decides about whole spaces, a level booked at the tablet waits for that decision, as in the app. The tablet then says **Booked. The business still decides about it.**
 - Badges come with their own features, **RFID / NFC badges** and QR badges, both under **Kiosk mode**.
 - A wall tablet cannot be shown here: the kiosk only starts on a device marked as one.
@@ -2301,6 +2303,8 @@ You want to use a prepared configuration without losing what you have. A preview
 
 - What you made yourself under the same name stays as it is, and the preview names it.
 - When you renamed or removed something an earlier version brought, the preview names it under “Renamed or removed here”. Tick that part and it arrives again, beside what you have.
+- A function you use is never switched off. What the configuration has on comes on.
+- Above the button the app says what stays out: prices in another currency, and tax rates of another country. The things themselves arrive; choose their tax rate afterwards.
 - What arrives without a price stays switched off until you set one. Afterwards **Not applied** names what stayed out, and **Still to be done here** what is left to do.
 - When a newer version is there, the card says so and names the version you use. **See what is new** opens the same preview: nothing is updated by itself. A place that has another name in the new version arrives beside the old one.
 

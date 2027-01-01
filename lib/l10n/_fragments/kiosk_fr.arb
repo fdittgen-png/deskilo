@@ -102,5 +102,14 @@
     }
   },
   "kioskBlockedContactHint": "Occupé par {name} — vous pouvez lui écrire depuis l'application sur votre téléphone.",
-  "nfcConfigSectionCheckIn": "Pointage par badge"
+  "nfcConfigSectionCheckIn": "Pointage par badge",
+  "kioskStillThereTitle": "Êtes-vous toujours là ?",
+  "kioskStillThereBody": "Ce formulaire se ferme dans {seconds, plural, one{{seconds} seconde} other{{seconds} secondes}}. Ce qui y a été choisi est alors perdu.",
+  "kioskStillThereYes": "Je suis toujours là",
+  "kioskStillThereMore": "Il me faut plus de temps",
+  "spaceActTimeMoved": "L'heure choisie est passée. Voici la prochaine possible.",
+  "settingLabelKioskFormQuietSeconds": "Borne : demande après",
+  "settingHintKioskFormQuietSeconds": "Temps sans toucher après lequel un formulaire ouvert sur la tablette partagée demande s’il y a encore quelqu’un.",
+  "settingLabelKioskFormAnswerSeconds": "Borne : se ferme après la question",
+  "settingHintKioskFormAnswerSeconds": "Temps pendant lequel la question attend une réponse. Ensuite le formulaire se ferme avec tout ce qui y a été choisi. Avec un lecteur d’écran, elle attend aussi longtemps que le formulaire est resté sans toucher."
 }

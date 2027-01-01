@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The ready-made configurations in the creation of a business: who is offered which, in which words.
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:deskilo/features/workspace/domain/known_business_kind.dart';
 import 'package:deskilo/features/workspace/domain/ready_made.dart';
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
@@ -11,6 +14,7 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/country_lookup.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/ready_made_templates.dart';
@@ -20,11 +24,15 @@ import '../../helpers/screens/onboarding_flow.dart';
 List<String> _offered(WidgetTester tester) =>
     [for (final c in tester.widgetList<StartPlanCard>(find.byType(StartPlanCard))) c.template?.key ?? ''];
 
-/// Goes through the creation with [kind] chosen, to the screen after the questions.
-Future<void> _toStart(WidgetTester tester, String kind) async {
+/// Goes through the creation with [kind] chosen, in [country] where one is named, to the screen after the questions.
+Future<void> _toStart(WidgetTester tester, String kind, {String? country}) async {
   await tester.enterText(find.byType(TextFormField).first, 'Kraftwerk');
   await tester.pump();
   await pressKey(tester, 'wizard-next');
+  if (country != null) {
+    await pickInCountryLookup(tester, const ValueKey('onboarding-workspace-country-label'), country, country);
+    await tester.pumpAndSettle();
+  }
   await pressKey(tester, 'wizard-next');
   await pressKey(tester, 'business-kind-$kind');
   await pressKey(tester, 'wizard-next');
@@ -62,6 +70,43 @@ void main() {
     await pumpWithoutWorkspace(tester, templates: [readyMade('freelancer')]);
     await _toStart(tester, 'freelancer');
     expect(_offered(tester), ['', 'ready_freelancer']);
+  });
+
+  final association = WorkspaceTemplate.fromRow(builtinTemplate('association_fr'));
+
+  testWidgets('an association in France is offered the French configuration', (tester) async {
+    await pumpWithoutWorkspace(tester, templates: [association, readyMade('studio')]);
+    await _toStart(tester, 'association', country: 'FR');
+    expect(_offered(tester), ['', 'association_fr']);
+  });
+
+  testWidgets('one elsewhere starts empty and finds it behind "all"', (tester) async {
+    await pumpWithoutWorkspace(tester, templates: [association, readyMade('studio')]);
+    await _toStart(tester, 'association', country: 'DE');
+    expect(_offered(tester), [''], reason: 'neither the French one nor whatever comes first');
+    await pressKey(tester, 'template-picker-show-all');
+    expect(_offered(tester), containsAll(['association_fr', 'ready_studio']));
+  });
+
+  test('a ready-made configuration changes neither the language nor the place in VAT; one of a country says which', () {
+    bool hasAmount(Object? v) => switch (v) {
+      final Map<Object?, Object?> m => m.entries.any((e) => '${e.key}'.endsWith('_cents') && e.value != 0 && e.value != null || hasAmount(e.value)),
+      final List<Object?> l => l.any(hasAmount),
+      _ => false,
+    };
+    final files = Directory('supabase/templates').listSync().whereType<File>().where((f) => f.path.endsWith('.json'));
+    expect(files, isNotEmpty);
+    for (final f in files) {
+      final t = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+      final workspace = (t['configuration'] as Map)['workspace'] as Map;
+      expect(workspace.keys.toSet().intersection({'default_locale', 'vat_regime', 'vat_id', 'legal_id', 'tax_exemption_reason'}), isEmpty, reason: f.path);
+      expect(t['entities'], isNot(contains('identity')), reason: f.path);
+      // the plan of the tiny space is in English and read in the language of the reader
+      final oneLanguage = (t['words'] as Map? ?? const {}).isEmpty && t['key'] != 'tiny';
+      if (oneLanguage || hasAmount(t['configuration'])) {
+        expect((t['regional'] as Map?)?.keys, containsAll(['country_code', 'currency_code', 'locale']), reason: f.path);
+      }
+    }
   });
 
   testWidgets('without one for the kind the page is left out', (tester) async {

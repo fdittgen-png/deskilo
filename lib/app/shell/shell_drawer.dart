@@ -18,7 +18,6 @@ import '../../core/navigation/navigation_style.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../features/events/providers/attention_providers.dart';
-import '../../features/money/domain/bank/bank_records.dart';
 import '../../features/money/domain/purchase_approval_reads.dart';
 import '../../features/money/presentation/widgets/purchases_sheet.dart';
 import '../../features/money/providers/purchase_approval_provider.dart';
@@ -100,27 +99,6 @@ void _openToPay(
     canOffset: permissions.contains(WorkspacePermission.issueInvoices),
     toPay: true,
   ));
-}
-
-/// #3926 — who may read the bank statements: the owner, or a reader.
-bool _readsBank(WidgetRef ref, Set<WorkspacePermission> permissions) =>
-    (ref.watch(myMemberProvider).value?.isOwner ?? false) ||
-    permissions.any((p) => bankStatementReaders.contains(p.wireName));
-
-/// #3926 — the bank statements, from the desk's Cash group, on the router's
-/// navigator over the page (as [_openToPay]).
-void _openBankStatements(
-  BuildContext context,
-  WidgetRef ref,
-  String workspaceId,
-  String currency,
-  Set<WorkspacePermission> permissions, {
-  required bool permanent,
-}) {
-  // #5136 -- the statements are a page: load the file, map its movements
-  final router = GoRouter.of(context);
-  leaveDrawer(context, permanent: permanent);
-  router.go(Routes.moneyBank);
 }
 
 /// Whether the shell navigates through the drawer — the web build
@@ -208,12 +186,6 @@ class ShellDrawer extends ConsumerWidget {
       openToPay: workspace == null
           ? null
           : () => _openToPay(context, workspace.id, perms, permanent: permanent),
-      openBankStatements: workspace == null ||
-              !features.contains(WorkspaceFeature.bankImport) ||
-              !_readsBank(ref, perms)
-          ? null
-          : () => _openBankStatements(context, ref, workspace.id,
-              workspace.currencyCode, perms, permanent: permanent),
     );
     final navigation = menu.navigation;
     final account = menu.account;

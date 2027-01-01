@@ -3,21 +3,13 @@
 // A business's PayPal account as the webhook uses it: its configuration (table
 // first, env fallback), its access token, and PayPal's own answer whether a
 // message was sent for the business's webhook.
-import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { configOf } from "../_shared/webhook_guard.ts";
 import { PROVIDER_CALL_TIMEOUT_MS } from "../_shared/limits.ts";
 import { paypalApi } from "../_shared/providers.ts";
+import { type PaypalConfig, withEnvironment } from "../_shared/paypal_access.ts";
 
 type Row = Record<string, unknown>;
-export type PaypalConfig = Record<string, string>;
-
-/** [stored] completed by the installation's own environment. */
-export const withEnvironment = (stored: Record<string, string>, env: (name: string) => string | undefined): PaypalConfig => ({
-  client_id: stored.client_id ?? env("PAYPAL_CLIENT_ID") ?? "",
-  secret: stored.secret ?? env("PAYPAL_SECRET") ?? "",
-  env: stored.env ?? env("PAYPAL_ENV") ?? "sandbox",
-  webhook_id: stored.webhook_id ?? env("PAYPAL_WEBHOOK_ID") ?? "",
-});
 
 /** The configuration of the business [workspaceId]; a failed read throws. */
 export const paypalConfig = async (
@@ -67,11 +59,16 @@ export function carriesSignature(headers: Headers, now: number): boolean {
 /** PayPal did not answer a question about an account. [refused]: it will answer
  * the same next time, for instance to a secret that was changed. */
 export class PaypalUnanswered extends Error {
-  constructor(what: string, readonly status: number) {
+  constructor(readonly what: "oauth" | "verify", readonly status: number) {
     super(`paypal ${what} ${status}`);
   }
   get refused(): boolean {
     return this.status >= 400 && this.status < 500 && this.status !== 408 && this.status !== 429;
+  }
+  /** Whether PayPal refused the account itself: its access is to be repaired,
+   * and until then its messages cannot be read. */
+  get accessRefused(): boolean {
+    return this.what === "oauth" && this.refused;
   }
 }
 

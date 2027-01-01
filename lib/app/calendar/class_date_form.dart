@@ -14,6 +14,7 @@ import '../../core/navigation/routes.dart';
 import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/settled_value.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/time/clock.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/form_choice_controls.dart';
 import '../../core/ui/form_kit.dart';
@@ -24,6 +25,7 @@ import '../../features/sessions/domain/class_plan.dart' show samePlan;
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_date_statement.dart';
 import '../../features/sessions/domain/session_leaders.dart';
+import '../../features/sessions/presentation/class_stays_words.dart';
 import '../../features/sessions/presentation/session_leaders_field.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -43,7 +45,9 @@ Future<void> openClassDate(
   required bool roster,
   required Future<String?> Function(List<PlanChange> next, DateStand? at) save,
 }) async {
-  final l10n = context.l10n, router = GoRouter.of(context), session = hand.session, draft = ClassDateDraft(hand);
+  final l10n = context.l10n, router = GoRouter.of(context), session = hand.session;
+  final clock = ProviderScope.containerOf(context, listen: false).read(clockProvider);
+  final draft = ClassDateDraft(hand, now: clock.now);
   final words = ClassWords.at(context, hand.facts);
   final room = ground.rooms.where((room) => room.id == session.roomId).firstOrNull;
   void leave(BuildContext form, void Function() go) {
@@ -159,6 +163,9 @@ class _DateFields extends StatelessWidget {
             style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
         ],
+        ClassStaysLines([
+          for (final one in draft.staying) classStaysWords(l10n, words.format, draft.hand.facts.calendar, one),
+        ]),
       ],
     );
   }

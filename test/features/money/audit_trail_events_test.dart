@@ -10,6 +10,7 @@ void main() {
   final events = buildAuditEvents(
     invoices: SeededExportYear.invoices,
     matches: SeededExportYear.matches,
+    timezone: 'Europe/Paris',
     ledger: SeededExportYear.ledger,
   );
 

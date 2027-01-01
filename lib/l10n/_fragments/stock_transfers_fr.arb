@@ -37,17 +37,14 @@
   "@stockTransferStatusPartly": {
     "description": "#4170 transfers and take-out: a label or message"
   },
-  "stockTransferLine": "{item} : {left} {unit} en route sur {loaded}",
+  "stockTransferLine": "{item} : {left} en route sur {loaded}",
   "@stockTransferLine": {
-    "description": "#4170 transfers and take-out: a label or message",
+    "description": "#4170 transfers and take-out: a label or message; left arrives with its unit",
     "placeholders": {
       "item": {
         "type": "String"
       },
       "left": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       },
       "loaded": {

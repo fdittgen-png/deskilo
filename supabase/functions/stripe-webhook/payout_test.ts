@@ -154,6 +154,12 @@ for (const status of [403, 404]) {
   });
 }
 
+Deno.test("a key Stripe does not know any more is to be replaced: 500, Stripe redelivers", async () => {
+  const fake = fakeAdmin({});
+  assertEquals((await run(fake, payoutEvent(), () => Promise.resolve(new Response("{}", { status: 401 })))).status, 500);
+  assertEquals(fake.calls, []);
+});
+
 Deno.test("a 503 or a network failure on the payout read is a 500: Stripe redelivers", async () => {
   const a = await run(fakeAdmin({}), payoutEvent(), () => Promise.resolve(new Response("{}", { status: 503 })));
   assertEquals(a.status, 500);
@@ -169,14 +175,14 @@ Deno.test("a payout the database refuses (another amount) is a 500, never an ok"
   assertEquals(await res.text(), "payout_record_failed");
 });
 
-Deno.test("a credential lookup failure is a 500 and a payout with no key or no amount is ignored", async () => {
+Deno.test("a credential lookup failure is a 500 and a payout with no key comes again, one with no amount is ignored", async () => {
   const down = await run(fakeAdmin({ credentials: { data: null, error: { message: "down" } } }), payoutEvent(), () => Promise.resolve(page([])));
   assertEquals(down.status, 500);
   const noKey = fakeAdmin({
     credentials: { data: [{ workspace_id: "ws-1", config: { webhook_secret: SECRET } }], error: null },
   });
-  assertEquals((await run(noKey, payoutEvent(), () => Promise.resolve(page([])))).status, 200);
-  assertEquals(noKey.calls, []);
+  assertEquals((await run(noKey, payoutEvent(), () => Promise.resolve(page([])))).status, 503);
+  assertEquals(noKey.calls.length, 1, "the operator is told, and nothing else is written");
   const malformed = fakeAdmin({});
   assertEquals((await run(malformed, payoutEvent("payout.paid", { amount: "x" }), () => Promise.resolve(page([])))).status, 200);
   assertEquals(malformed.calls, []);

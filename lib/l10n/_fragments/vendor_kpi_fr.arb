@@ -1,6 +1,6 @@
 {
   "biVendorSpendTitle": "Dépenses par fournisseur",
-  "biVendorSpendBasis": "{documents} pièces de {suppliers} fournisseurs ; les {top} plus importants : {topCost}",
+  "biVendorSpendBasis": "{documents, plural, one{{documents} pièce} other{{documents} pièces}} de {suppliers, plural, one{{suppliers} fournisseur} other{{suppliers} fournisseurs}} ; {top, plural, =0{les {top} plus importants} one{le plus important} other{les {top} plus importants}} : {topCost}",
   "biVendorSpendDefinition": "Les pièces d’achat approuvées datées de la période : ce qu’elles coûtent à l’espace, le HT plus la taxe non récupérable. Un avoir se déduit. Les pièces dans une autre devise ne sont pas converties.",
   "biVendorCredited": "Avoirs déduits : {amount} ({count})",
   "biVendorUnassigned": "Sans fournisseur (justificatifs de membres) : {amount}",
@@ -8,7 +8,7 @@
   "biVendorCategoryBasis": "{count, plural, one{{count} catégorie} other{{count} catégories}}",
   "biVendorNoCategory": "Sans catégorie",
   "biVendorPunctualityTitle": "Paiement des fournisseurs à l’échéance",
-  "biVendorPunctualityBasis": "{onTime} factures sur {settled} réglées payées à l’échéance",
+  "biVendorPunctualityBasis": "{onTime} sur {settled, plural, one{{settled} facture réglée payée} other{{settled} factures réglées payées}} à l’échéance",
   "biVendorPunctualityDefinition": "Ce que l’espace doit à ses fournisseurs, arrivant à échéance dans la période, chaque dette dans un seul groupe. Une facture réglée est à l’heure quand son dernier paiement a été déclaré payé au plus tard à l’échéance : la date de valeur de la banque quand le paiement en porte une, sinon la date de paiement enregistrée.",
   "biVendorDelay": "Jours de l’échéance au paiement : médiane {median}, 90e centile {p90}, pondéré par montant {weighted} (négatif : en avance)",
   "biVendorCohortLine": "{count, plural, one{{cohort} : {count} facture, {amount}} other{{cohort} : {count} factures, {amount}}}",
@@ -21,7 +21,7 @@
   "biVendorCohortUnknownDue": "Sans échéance",
   "biVendorPunctualityLine": "{name} : {onTime} à l’échéance, {late} en retard, sur {due} échues",
   "biVendorLagTitle": "Délai de réception des factures",
-  "biVendorLagBasis": "{documents} factures ; médiane {median} jours, 90e centile {p90}",
+  "biVendorLagBasis": "{documents, plural, one{{documents} facture} other{{documents} factures}} ; médiane {days, plural, =0{{median} jour} one{{median} jour} other{{median} jours}}, 90e centile {p90}",
   "biVendorLagUndated": "{count, plural, one{{count} facture sans date du fournisseur ou de réception est laissée de côté} other{{count} factures sans date du fournisseur ou de réception sont laissées de côté}}",
   "biVendorLagDefinition": "Les factures fournisseurs approuvées datées de la période : les jours entre la date portée par le fournisseur et l’arrivée à l’espace, en moyenne ; le tableau détaille chaque fournisseur.",
   "biVendorNothingToMeasure": "Rien à mesurer sur la période"

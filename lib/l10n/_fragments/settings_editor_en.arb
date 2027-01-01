@@ -36,21 +36,41 @@
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
-  "settingUnitSeconds": "seconds",
+  "settingUnitSeconds": "{count, plural, one{second} other{seconds}}",
   "@settingUnitSeconds": {
-    "description": "#2484 settings: Unit."
+    "description": "#2484 settings: Unit.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitMinutes": "minutes",
+  "settingUnitMinutes": "{count, plural, one{minute} other{minutes}}",
   "@settingUnitMinutes": {
-    "description": "#2484 settings: Unit."
+    "description": "#2484 settings: Unit.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitHours": "hours",
+  "settingUnitHours": "{count, plural, one{hour} other{hours}}",
   "@settingUnitHours": {
-    "description": "#2484 settings: Unit."
+    "description": "#2484 settings: Unit.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
-  "settingUnitDays": "days",
+  "settingUnitDays": "{count, plural, one{day} other{days}}",
   "@settingUnitDays": {
-    "description": "#2484 settings: Unit."
+    "description": "#2484 settings: Unit.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
   "settingRange": "Between {min} and {max} {unit}",
   "@settingRange": {

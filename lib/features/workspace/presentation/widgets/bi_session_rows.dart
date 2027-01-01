@@ -113,10 +113,10 @@ class _SessionRowTile extends StatelessWidget {
   /// What the class adds to the figure, in the words of its card.
   String _part(SessionHeldRow r, AppLocalizations l10n) {
     final part = r.partOf(metricId);
-    if (metricId == fillRateKpiId) return l10n.biSessionsPlacesTaken('${part.above}', '${part.below}');
+    if (metricId == fillRateKpiId) return l10n.biSessionsPlacesTaken('${part.above}', part.below);
     final marked = r.came + r.notCome > 0;
     if ((metricId == attendanceKpiId || metricId == noShowsKpiId) && !marked) return l10n.biSessionsNothingMarked;
-    if (metricId == attendanceKpiId) return l10n.biSessionsCame('${part.above}', '${part.below}');
+    if (metricId == attendanceKpiId) return l10n.biSessionsCame('${part.above}', part.below);
     return l10n.labelWithValue(biModuleViews[metricId]!.title(l10n), '${part.above}');
   }
 

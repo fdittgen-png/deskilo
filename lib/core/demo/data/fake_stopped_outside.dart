@@ -18,7 +18,7 @@ typedef OutsideFact = ({StoppedSource source, StoppedOutside row, bool open, boo
 class FakeStoppedOutside implements StoppedOutsideRepository {
   FakeStoppedOutside({required this.now, this.facts = const [], this.servers = const [], this.mails});
 
-  /// The real time.
+  /// The hour an answer is overdue at: the Demo's own, or that of the test.
   final DateTime Function() now;
   List<OutsideFact> facts;
   List<RefusedStatuses> servers;
@@ -86,7 +86,7 @@ class FakeStoppedOutside implements StoppedOutsideRepository {
 FakeStoppedOutside demoStoppedOutside(DemoOutbox outbox, void Function() changed) {
   outbox.onDecided = changed;
   return FakeStoppedOutside(
-    now: DateTime.now,
+    now: () => outbox.now,
     mails: (workspaceId) => [
       if (workspaceId == demoFirstSpaceId)
         for (final (:mail, :number, :minor, :currency) in outbox.unconfirmedInvoices)

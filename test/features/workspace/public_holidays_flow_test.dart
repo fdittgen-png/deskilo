@@ -65,6 +65,30 @@ void main() {
             'closure days changes what a subscription includes');
   });
 
+  for (final imports in [true, false]) {
+    testWidgets('a country without a list is said, with the way on${imports ? ' to the import' : ' by hand'}', (tester) async {
+      final workspace = FakeWorkspaceRepository.withWorkspace(
+        featureFlags: {'publicHolidays': true, 'holidayImport': imports},
+      );
+      workspace.workspaces[0] = workspace.workspaces[0].copyWith(countryCode: 'ES');
+      await pumpAvailability(tester, workspace: workspace);
+      await tester.ensureVisible(find.byKey(const ValueKey('availability-public-holidays')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('availability-public-holidays')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('The app has no list of public holidays for this country yet: Spain.'), findsOneWidget);
+      expect(find.text('No public holidays for this year.'), findsNothing);
+      expect(find.byKey(const ValueKey('holidays-confirm')), findsNothing);
+      expect(find.textContaining('import them from open data'), imports ? findsOneWidget : findsNothing);
+      await tester.tap(find.byKey(const ValueKey('holidays-no-list-next')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('holidays-no-list')), findsNothing);
+      expect(find.byKey(const ValueKey('holiday-import-year-next')), imports ? findsOneWidget : findsNothing);
+      expect(workspace.holidayCalls.where((c) => c.apply), isEmpty);
+    });
+  }
+
   testWidgets('opening the preview writes nothing', (tester) async {
     final workspace = await pumpAvailability(
       tester,

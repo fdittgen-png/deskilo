@@ -102,5 +102,14 @@
     }
   },
   "kioskBlockedContactHint": "Ocupado por {name} — puede escribirle desde la aplicación en su teléfono.",
-  "nfcConfigSectionCheckIn": "Registro con tarjeta"
+  "nfcConfigSectionCheckIn": "Registro con tarjeta",
+  "kioskStillThereTitle": "¿Sigue ahí?",
+  "kioskStillThereBody": "Este formulario se cierra en {seconds, plural, one{{seconds} segundo} other{{seconds} segundos}}. Lo que se eligió en él se pierde.",
+  "kioskStillThereYes": "Sigo aquí",
+  "kioskStillThereMore": "Necesito más tiempo",
+  "spaceActTimeMoved": "La hora elegida ya ha pasado. Esta es la siguiente posible.",
+  "settingLabelKioskFormQuietSeconds": "Quiosco: pregunta tras",
+  "settingHintKioskFormQuietSeconds": "Tiempo sin tocar la pantalla tras el que un formulario abierto en la tableta compartida pregunta si sigue ahí alguien.",
+  "settingLabelKioskFormAnswerSeconds": "Quiosco: se cierra tras la pregunta",
+  "settingHintKioskFormAnswerSeconds": "Tiempo que la pregunta espera una respuesta. Después el formulario se cierra con todo lo elegido. Con un lector de pantalla espera tanto como el formulario estuvo sin tocar."
 }

@@ -185,7 +185,7 @@ void main() {
     await tester.tap(find.byKey(_again));
     await _settle(tester);
     expect(find.text(_en.goodsNotOut), findsNothing);
-    expect(find.text(_en.errorOffline), findsOneWidget);
+    expect(find.text(_en.errorConnectionLost), findsOneWidget);
   });
 
   testWidgets('any other failure has the usual words', (tester) async {

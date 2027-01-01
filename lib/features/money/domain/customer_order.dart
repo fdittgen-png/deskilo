@@ -5,6 +5,8 @@
 // content, never changed). It reads as the quote reads: a draft has no total
 // (its number it takes when created, #4996), a confirmed revision carries the totals the real issuer froze.
 // Nothing here computes an amount.
+import 'dart:convert';
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
@@ -247,7 +249,8 @@ class OrderDraftInput {
   /// customer, a later save of a draft never confirmed edits it. Null: the order names [subjectId].
   final BillingPartyDraft? oneTimeParty;
 
-  /// The request the save is, so a save that makes a customer and loses its answer makes it once when sent again.
+  /// The request a new order is made by: sent again after a lost answer, it makes the order, and its customer met once,
+  /// one time. Null for a save of an order that is there.
   final String? requestId;
   final List<StandaloneLine> lines;
 
@@ -264,6 +267,36 @@ class OrderDraftInput {
   final DateTime? requestedOn;
   final String buyerReference;
   final String notes;
+
+  /// What a save sends of the order itself: everything but the terms, which are written on the order saved.
+  Map<String, Object?> toWire() => {
+    'p_subject': subjectId,
+    'p_ordered_on': orderedOn == null ? null : isoDay(orderedOn!),
+    'p_requested_on': requestedOn == null ? null : isoDay(requestedOn!),
+    'p_buyer_reference': buyerReference,
+    'p_notes': notes,
+    'p_lines': [for (final l in lines) l.toDatedWire()],
+    'p_header': header?.toWire(),
+    // a customer met once: sent only then, so every other save stays the call an older server answers
+    if (oneTimeParty case final party?) 'p_one_time_party': party.toWire(),
+  };
+
+  /// What the order says, as one comparable text.
+  String get content => jsonEncode({...toWire(), 'terms': terms?.profileId});
+
+  /// The same order, made by the request [id].
+  OrderDraftInput madeBy(String id) => OrderDraftInput(
+    subjectId: subjectId,
+    lines: lines,
+    orderedOn: orderedOn,
+    requestedOn: requestedOn,
+    buyerReference: buyerReference,
+    notes: notes,
+    terms: terms,
+    header: header,
+    oneTimeParty: oneTimeParty,
+    requestId: id,
+  );
 }
 
 /// What the server refused, by its own code: an order refuses with the codes of the quotes (1115).

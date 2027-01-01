@@ -409,17 +409,24 @@ abstract interface class CounterBookPort {
   Future<void> reconcileTender(String workspaceId, {required String requestId, required String tenderId});
 }
 
-/// The receipt as text, to share: what the frozen document says, nothing recomputed.
-String counterReceiptText(CounterBookReceipt r, {required String title, required String Function(int minor) money, required String total, required String tax}) {
+/// The receipt as text, to share: what the frozen document says, nothing recomputed. [money], [quantity] and [time] write
+/// an amount, what a line sold and the moment it was issued as the page does.
+String counterReceiptText(
+  CounterBookReceipt r, {
+  required ({String title, String total, String tax}) words,
+  required String Function(int minor) money,
+  required String Function(CounterBookLine line) quantity,
+  required String Function(DateTime at) time,
+}) {
   final out = StringBuffer()
-    ..writeln(title)
+    ..writeln(words.title)
     ..writeln(r.number);
-  if (r.finalizedAt != null) out.writeln(r.finalizedAt!.toIso8601String());
+  if (r.finalizedAt case final at?) out.writeln(time(at));
   for (final l in r.lines) {
-    out.writeln('${l.quantity} ${l.unit} ${l.label}  ${money(l.grossMinor)}'.replaceAll(RegExp(' +'), ' '));
+    out.writeln('${quantity(l)} ${l.label}  ${money(l.grossMinor)}'.replaceAll(RegExp(' +'), ' '));
   }
-  out.writeln('$total ${money(r.direction * r.totalMinor)}');
+  out.writeln('${words.total} ${money(r.direction * r.totalMinor)}');
   // a payment of an invoice has no tax of its own: it stood on the invoice
-  if (!r.isPayment) out.writeln('$tax ${money(r.taxMinor)}');
+  if (!r.isPayment) out.writeln('${words.tax} ${money(r.taxMinor)}');
   return out.toString().trimRight();
 }

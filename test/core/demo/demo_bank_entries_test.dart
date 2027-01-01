@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// A cost, a fee of the bank and an income booked from a movement in the Demo: the same figures and the same refusals as
-// the server (supabase/tests/database/1378_bank_line_without_bill.sql).
+// A cost, a fee of the bank, an income and own money booked from a movement in the Demo: the same figures and the same
+// refusals as the server (supabase/tests/database/1378_bank_line_without_bill.sql, 1572_own_money.sql).
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
@@ -210,6 +210,82 @@ void main() {
     expect((last[ids[1]]!.categoryId, last[ids[1]]!.day), ('c1', DateTime.utc(2026, 9, 21)));
     bank.entryCategories = () async => [_charges.copyWith(retired: true)];
     expect((await bank.fetchLastTime(statement))[ids[1]]!.canRepeat, isFalse);
+  });
+
+  group('own money', () {
+    /// Books what is left of movement [i] as own money.
+    Future<BankLineStatus?> own(int i, {String? id}) =>
+        bank.bookOwnMoney(ids[i], note: ' n ', requestId: id ?? next());
+
+    test('is put in or taken out once, whatever the limit of a cost, and undone', () async {
+      bank.requireCostAlone = (cents) async => throw PostgrestException(message: '$cents', code: DkCode.dkx11);
+      expect(await own(3, id: 'same'), BankLineStatus.matched);
+      expect(await own(3, id: 'same'), BankLineStatus.matched);
+      await expectLater(book(3, category: null, id: 'same'), _refused(DkCode.dkg30));
+      expect(await own(1), BankLineStatus.reconciled);
+      expect([for (final e in money.bankEntries) (e.ownMoneyIn, e.isIncome, e.amountCents)], [(true, false, 24500), (false, false, 1890)]);
+      final booked = (await line(1)).booked.entries.single;
+      expect((booked.kind, booked.note, booked.categoryId, booked.taxCents), (BankEntryKind.own, 'n', null, 0));
+      expect(((await line(1)).leftCents, (await line(3)).leftOnLineCents), (0, 0));
+      await bank.unbookLine(ids[3], reason: 'a loan', requestId: next());
+      expect((await line(3)).status, BankLineStatus.open);
+      expect((money.bankEntries.last.undoesId, money.bankEntries.last.ownMoneyIn), (money.bankEntries.first.id, true));
+    });
+
+    test('is refused without the right and in a closed period', () async {
+      bank.mayUnmatch = () => false;
+      await expectLater(own(3), _refused(DkCode.dkn01));
+      bank.booksClosedThrough = DateTime.utc(2026, 10, 31);
+      await expectLater(own(1), _refused(DkCode.dkb08));
+      expect(money.bankEntries, isEmpty);
+    });
+
+    test('is what a movement set aside as private may become, and no other one set aside', () async {
+      await bank.setAside(ids[1], kind: BankSetAsideKind.private, note: '', requestId: next());
+      await bank.setAside(ids[4], kind: BankSetAsideKind.tax, note: '', requestId: next());
+      expect(money.bankEntries, isEmpty);
+      await expectLater(book(1), _refused(DkCode.dkb01));
+      await expectLater(own(4), _refused(DkCode.dkb01));
+      expect(await own(1), BankLineStatus.reconciled);
+      expect(((await line(1)).setAside, (await line(4)).setAside?.kind), (null, BankSetAsideKind.tax));
+      expect(money.bankEntries.single.amountCents, 1890);
+    });
+
+    test('the transfer between two own accounts of the same amount books nothing beside it', () async {
+      final other = (await bank.importStatement(
+        'ws-1',
+        statement: BankStatement(
+          format: BankFileFormat.camt054,
+          account: 'DE89370400440532013000',
+          currency: 'EUR',
+          lines: [
+            BankLine(
+              position: 1,
+              bookingDate: DateTime.utc(2026, 10, 20),
+              valueDate: DateTime.utc(2026, 10, 21),
+              amountCents: -24500,
+              currency: 'EUR',
+              transactionId: 'X1',
+              remittance: 'to the other account',
+            ),
+          ],
+        ),
+        sourceSha256: 'f' * 64,
+        fileName: 'other.xml',
+      )).statementId;
+      final out = bank.allLinesOf(other).single;
+      await bank.pairLines(out, otherLineId: ids[3], requestId: next());
+      expect(money.bankEntries, isEmpty);
+      await expectLater(own(3), _refused(DkCode.dkb01));
+      expect(await own(2), BankLineStatus.matched);
+      expect([for (final e in money.bankEntries) (e.ownMoneyIn, e.amountCents)], [(true, 320)]);
+    });
+
+    test('an equal movement is offered it too, and one the other way is not', () async {
+      await own(0);
+      final last = await bank.fetchLastTime(statement);
+      expect((last[ids[1]]!.kind, last[ids[1]]!.canRepeat, last[ids[2]]), (BankEntryKind.own, true, null));
+    });
   });
 
   group('a payment the customer declared, beside a fee', () {

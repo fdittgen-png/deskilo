@@ -161,6 +161,8 @@ class EntryIntents extends _$EntryIntents {
     final now = ref.read(realClockProvider).now();
     final installation = await _installation();
     final user = ref.read(authStateProvider).value;
+    // What was asked for while this was being read is the newer ask.
+    if (state != null) return;
     final valid = draft != null &&
         !draft.expiresAt.isBefore(now) &&
         draft.installation == installation &&

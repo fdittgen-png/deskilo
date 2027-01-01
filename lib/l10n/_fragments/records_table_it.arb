@@ -15,7 +15,7 @@
   "recordsTryAgain": "Riprova",
   "recordsSelectRow": "Seleziona questa riga",
   "recordsMoreActionsFor": "Altre azioni per {name}",
-  "recordsShownFiltered": "{count, plural, one{{shown} di {count} mostrato} other{{shown} di {count} mostrati}} · filtro: {filter} ·",
+  "recordsShownFiltered": "{count, plural, one{{shown} di {count} mostrato} other{{shown} di {count} mostrati}} · filtro: {filter}",
   "recordsNotAllRead": "Non è ancora stato letto tutto.",
   "recordsShowAll": "Mostra tutto",
   "searchTextClear": "Cancella il testo"

@@ -169,6 +169,8 @@ const helpAnchorIndex = <String>{
   MoneyHelpAnchor.moneyBankAccounts,
   MoneyHelpAnchor.moneyBankLines,
   MoneyHelpAnchor.moneyBankCards,
+  MoneyHelpAnchor.moneyBankPayouts,
+  MoneyHelpAnchor.moneyBankOwn,
   MoneyHelpAnchor.moneyExpenseCategories,
   MoneyHelpAnchor.moneySupplierContacts,
   MoneyHelpAnchor.moneyPaymentTermProfiles,

@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/domain/price_units.dart';
+import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -123,6 +124,10 @@ void main() {
 
     expect(await reason('1', null), contains('holder_required'));
     expect(await reason('1.5', _bruno), contains('whole_units'));
+    final people = fixture.space(DemoSpaceKey.home).workspaces.otherMembers;
+    final bruno = people.indexWhere((m) => m.id == _bruno);
+    people[bruno] = people[bruno].copyWith(status: MemberStatus.exited);
+    expect(await reason('1', _bruno), contains('holder_left'), reason: 'who left can use none of it');
     expect([...catalogue.tillCarnets, ...catalogue.extensions], isEmpty);
   });
 

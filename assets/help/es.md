@@ -210,7 +210,7 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 
 1. En la pantalla de inicio de sesión, toque **Explorar el espacio de demostración**.
 2. Lea la nota y toque **Empezar**.
-3. Toque **Ver como** en la franja superior para elegir desde qué papel mira: **Propietario**, **Administrador/a**, **Miembro** o **La tableta del quiosco**, la tableta de pared donde los miembros registran su llegada. Los cuatro se despliegan en la franja, con el actual marcado.
+3. Toque **Ver como** en la franja superior para elegir desde qué papel mira: **Propietario**, **Administrador/a**, **Miembro** o **La tableta del quiosco**, la tableta de pared donde los miembros registran su llegada. Los cuatro se despliegan en la franja, cada persona con su nombre y el actual marcado.
 4. Toque **Reiniciar la demo** y confirme para dejarlo todo como estaba al principio: lo que hizo allí se pierde.
 5. Toque **Salir de la demo** cuando termine.
 
@@ -220,6 +220,7 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 
 - La franja lleva la marca **Demo** y permanece encima de todas las pantallas, de modo que no se puede confundir con un espacio real.
 - Ver la misma pantalla como propietario, como administrador y como miembro es la forma más rápida de aprender lo que puede hacer cada rol.
+- Una misma persona no tiene el mismo papel en todas partes: el miembro con cuyos ojos usted ve Atelier du Marché es propietario de la tienda de comestibles. La franja dice qué es en el negocio que usted está viendo, y nombra Atelier du Marché cuando no pertenece a él.
 - La demo se queda en este dispositivo. Salir de ella no crea ninguna cuenta.
 - **Descubrir** en Yo muestra el espacio de demostración, sus dos vecinos inventados Le Quai Numérique y La Fabrique des Halles, y los demás lugares de la demo. Lea una página y sus **Planes y precios**, pida unirse o escriba a los anfitriones con **Enviar un mensaje**: responde la demo y nadie real recibe nada. Como propietario o administrador, **Mensajes** contiene la solicitud de visita de una desconocida para contestar.
 
@@ -662,6 +663,7 @@ Cuando alcanza su objetivo, una tarjeta lo dice, por ejemplo **Su primer presupu
 - Una vez alcanzado el objetivo, su título desaparece. Los pasos de **Más tarde** siguen ahí para cuando los necesite.
 - Abrir un paso no lo termina. Lo que usted guarda, sí.
 - Debajo de la lista, **Lo que hace su empresa** cambia las funciones que usa, y **Revisar y abrir** muestra qué está listo, qué queda por hacer y qué es público. **Ajustes avanzados** está plegado debajo.
+- **Abrir**, en **Revisar y abrir**, convierte en real una empresa de prueba tras una sola pregunta. Solo puede hacerlo su propietario o un copropietario. En una pareja, le lleva al lado real, donde elige qué copiar. Véase [lo que es necesario](help:setup.before.necessary).
 - En un teléfono, una barra al pie lleva de vuelta a la guía y al paso siguiente. En una ventana ancha, la lista permanece junto a la página del paso.
 - Cuando elige el país, en **Nombre, país y zona horaria** o para otra empresa, una frase dice si las facturas, las facturas electrónicas y la declaración de IVA están listas allí. **Más** abre los detalles.
 - La guía de puesta en marcha en línea es documentación, no un formulario de configuración aparte.
@@ -1447,7 +1449,7 @@ Usted quiere un solo lugar que responda: ¿hay algo que me necesite hoy?
 **Pasos**
 
 1. Abra [Lo que te espera](app:/attention) desde el menú. En la vista general, **Pendiente** muestra las cinco primeras líneas y dice cuántas tareas son («Se muestran 5 de 6 tareas»); «Ver las 6» abre la lista entera.
-2. Lea el resumen de arriba («3 cosas le esperan») y luego las líneas bajo sus títulos: **Dinero que sale**, **Una persona que espera**, **Trabajo que espera**, **Un mes que se cierra**, **Configuración que no hace lo que dice** y, al final, **Para usted**. Cada título indica cuántas líneas tiene. Los retrasos más costosos van primero, y bajo un título va primero lo vencido o lo que lleva más tiempo esperando.
+2. Lea el resumen de arriba («3 cosas le esperan») y luego las líneas bajo sus títulos: **Dinero que sale**, **Dinero que entra**, **Una persona que espera**, **Trabajo que espera**, **Un mes que se cierra**, **Configuración que no hace lo que dice** y, al final, **Para usted**. Cada título indica cuántas líneas tiene. Los retrasos más costosos van primero, y bajo un título va primero lo vencido o lo que lleva más tiempo esperando.
 3. Toque una línea para ocuparse de ella: abre la pantalla donde se hace el trabajo.
 
 **Conviene saber**
@@ -3155,6 +3157,7 @@ Un proveedor devuelve parte de una factura, por ejemplo por mercancía que usted
 **Conviene saber**
 
 - **¿No puede aplicarlo usted?** Entonces solo está **Guardar borrador**, y el formulario dice quién puede aplicarlo. Esa persona abre el borrador en **Compras** y toca **Aplicar a su factura**. Registrarlo requiere **Registrar facturas de proveedor**, aplicarlo requiere **Aprobar gastos**.
+- **¿El proveedor solo ha bajado el precio?** En esa línea, elija **El precio** en **¿Por qué es el abono?** e introduzca el **Importe sin IVA**: no se devuelve ningún artículo, y la página del abono dice si los artículos en stock valen menos.
 - **Una factura retenida** se libera sola en cuanto lo que todavía cobra coincide con la mercancía aceptada.
 - **Una factura pagada** sigue pagada: el proveedor le debe lo que el abono devuelve. Cuando llegue el dinero, elija el abono en ese movimiento: véase [Asignar los movimientos bancarios](help:user.money.bank.lines).
 - **La factura y sus abonos se nombran entre sí.** La factura los muestra en **Abonos de esta factura**, cada uno como **Aplicado**, **Aún no aplicado** o **Retirado**; el abono nombra la factura que corrige. Toque uno para abrirlo. Mientras un borrador ya devuelva toda la mercancía rechazada, el pedido muestra en su lugar **Abrir el borrador del abono**.
@@ -3528,16 +3531,17 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 9. Intereses u otro dinero recibido que no paga ninguna factura: toque el movimiento y luego **No es una factura**. En **Intereses u otro ingreso** toque el botón que indica el importe, por ejemplo **Contabilizar 4,20 € como Intereses u otro ingreso**. Un ingreso con IVA necesita una factura: **Abrir Facturas** le lleva allí.
 10. Un movimiento como otro anterior: debajo aparece *Como la última vez*, con el día y lo que fue entonces, y un botón que hace lo mismo, por ejemplo **Contabilizar 18,90 € como Comisiones bancarias**. Basta con tocarlo una vez, y sin ello no se contabiliza nada. Un gasto se contabiliza así sin IVA. Una categoría que ya no se usa solo se nombra: elija otra.
 11. Un movimiento que aún no puede explicar: tóquelo, luego **No es una factura** y **Apartar**. En **Qué es** ya figura **Por aclarar**. Escriba en la **Nota** lo que tiene que averiguar y toque **Apartar**. El movimiento sigue pendiente y aparece con su nota al principio de la lista. Cuando sepa qué es, tóquelo y decídalo como cualquier otro.
-12. Un impuesto, un traspaso entre cuentas propias o un movimiento privado: toque el movimiento, luego **No es una factura** y **Apartar**. En **Qué es** elija **Impuesto**, **Traspaso entre cuentas propias**, **Privado** u **Otro**, añada una **Nota** (necesaria para **Otro**) y toque **Apartar**. La nota que escribió un paso antes ya está ahí.
+12. Un impuesto, un traspaso entre cuentas propias o un movimiento privado: toque el movimiento, luego **No es una factura** y **Apartar**. En **Qué es** elija **Impuesto**, **Traspaso entre cuentas propias**, **Privado** u **Otro**, añada una **Nota** (necesaria para **Otro**) y toque **Apartar**. La nota que escribió un paso antes ya está ahí. El dinero propio que aportó al negocio o retiró de él no se aparta, se contabiliza: véase [Dinero propio aportado o retirado](help:user.money.bank.own).
 13. Un cobro que un cliente ya declaró y usted aceptó: toque el movimiento. En **Pagos declarados por el cliente** aparece primero el pago del mismo importe, con el día en que dice haber pagado y cuántas facturas saldó; si es el único, ya está elegido. Toque **Confirmar**.
 14. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque el botón que indica el importe. Una rectificativa reembolsada en varias partes aparece una vez por cada parte: cada movimiento reembolsa una parte, y DesKilo muestra lo que queda por reembolsar.
 15. Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. **¿Una transferencia entre sus propias cuentas?** propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque **Emparejarlos**, o **Decidir de otro modo** para pasar a las demás opciones.
-16. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones.
+16. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones. Cuando el texto del movimiento nombra una factura abierta, esa factura aparece primero; la devolución está entonces en **No es una factura**, **Un pago devuelto**.
 17. Dinero recibido que un proveedor le devuelve: toque el movimiento. **¿Le devuelve dinero un proveedor?** muestra lo que sus proveedores aún deben por sus abonos, primero las de quien paga, cada una con su importe: *Reembolso de Fibre Nord, abono GS-7*. Toque la que se devuelve y el movimiento queda conciliado, o **Decidir de otro modo** para pasar a las demás opciones. En una ventana ancha, los mismos abonos aparecen junto al movimiento, encima de las facturas.
 18. Dinero pagado por una factura que aún no se puede pagar: toque el movimiento. DesKilo nombra la factura de ese proveedor por el mismo importe y dice por qué espera, por ejemplo *FN-9, 49,90 €, está retenida: difiere de la mercancía aceptada*. Toque **Abrir la factura** para leerla. Libérela, apruébela o complétela en [Compras](app:/money/purchases) y después confirme aquí el pago. **Registrar la factura del proveedor** sirve para una factura que usted aún no ha registrado.
 19. Dinero salido por una factura que es correcta y está pagada: regístrela desde el movimiento con **Registrar la factura del proveedor**, o abra el movimiento desde el que se registró, y toque **La factura es correcta y está pagada · 793,43 €**. La factura queda aprobada y el movimiento conciliado con ella. El botón aparece cuando usted puede aprobar esa factura y la factura tiene su fecha, la moneda del movimiento y exactamente el importe que queda de él. Si no, DesKilo dice por qué, por ejemplo *La factura es 10,00 € más alta.* o *A la espera de: Marc, para aprobar la factura*. Si alguien modifica la factura entretanto, no se aprueba nada y usted ve la factura como está ahora.
 20. Efectivo de una caja que alguien llevó al banco: toque el movimiento. **¿Efectivo de una caja?** muestra los cierres de las cajas cuyo efectivo aún no ha llegado, cada uno con su caja, su día y su importe. El que encaja lleva **Sugerencia: el importe y el día coinciden**; tóquelo, o toque otro. Si ninguno destaca, toque **No es una factura** y **Ha llegado efectivo de una caja** para verlos todos. Un movimiento puede traer el efectivo de varios cierres, y un cierre puede llegar en varios movimientos. Lo que queda del movimiento solo se puede registrar con **Registrar el resto como ingreso**. Toque de nuevo el movimiento y **Deshacer la conciliación con la caja** para anularlo.
 21. Lo que el banco pagó por las ventas con tarjeta de la caja: toque el movimiento, elija los días que paga y toque **Marcar estos días como pagados**. Todo el camino, con la comisión del banco y un resto por llegar, está en [Ventas con tarjeta de la caja](help:user.money.bank.cards).
+22. Lo que un servicio de pago como PayPal abonó por pagos que registró usted mismo: toque el movimiento, compruebe los pagos que contiene, indique que la parte que falta es la comisión y toque **Asignar estos pagos**. Todo el camino está en [Abono de un servicio de pago](help:user.money.bank.payouts).
 
 Una comisión bancaria, con la categoría ya elegida:
 
@@ -3609,6 +3613,55 @@ El banco de su terminal paga las ventas con tarjeta unos días después, a menud
 - **¿Registró antes un pago así como «Intereses u otro ingreso»?** Entonces la venta cuenta dos veces. Deshaga primero ese registro: toque el movimiento y después el símbolo de deshacer junto al registro. Luego elija aquí los días.
 - Cuando el banco no ha pagado un día al cabo de diez días, **¿Cuadra el periodo?** lo indica. En los ajustes del espacio se puede cambiar ese número de días y hasta cuándo atrás se ofrecen.
 - Hace falta el permiso **Emitir facturas y conciliar pagos**. Si dos personas asignan el mismo movimiento a la vez, solo se paga una vez.
+
+### Abono de un servicio de pago
+
+**Público:** Administrador/a · Propietario
+
+Sus clientes pagan con PayPal, con tarjeta o con otro servicio, y usted registra cada pago en su día. Días después el servicio abona varios juntos, menos su comisión. Los pagos ya cuentan, y aquí solo indica cuáles contiene este abono. Así nada cuenta dos veces como ingreso, y la comisión es un gasto.
+
+**Pasos**
+
+1. Registre cada pago el día en que pagó el cliente, con su forma de pago, por ejemplo **PayPal**: vea [Conciliar un pago recibido](help:user.invoicing.payments).
+2. Abra [Extractos bancarios](app:/money/bank) y toque el abono. Si una sola elección de pagos coincide con su importe menos una pequeña comisión, **Abono de pagos ya registrados** se abre solo con esos pagos elegidos. Si no, toque **No es una factura** y después **Abono de pagos ya registrados**. En una ventana ancha, los pagos que coinciden están junto al movimiento.
+3. Marque los pagos que contiene este abono. Debajo figuran lo que ha elegido y lo que llegó.
+4. Si llegó menos, marque **El servicio de pago se quedó 2,57 € como comisión: registrarla como gasto**.
+5. Toque **Asignar estos pagos**.
+
+**Conviene saber**
+
+- Un ejemplo: se pagaron 78,20 € y 60,00 € con PayPal, y PayPal abona 135,63 €. Elija los dos pagos y la comisión de 2,57 €. Las facturas siguen pagadas, sus ingresos siguen como estaban y la comisión figura en **Comisiones bancarias**.
+- **La factura del servicio ya está registrada.** Cuando una factura pagada de comisiones bancarias puede contener esta comisión, DesKilo pregunta qué es cierto: registrarla ahora, o **Ya está registrada** con la factura. Indicada en la factura, la comisión no se registra una segunda vez.
+- Si llegó más que los pagos elegidos, elija otro. DesKilo nunca registra la diferencia por su cuenta.
+- Se proponen pagos hasta una comisión del 10 por ciento. **Comisión máxima para proponer un abono**, en los ajustes del espacio, lo cambia. Siempre puede elegir los pagos usted mismo.
+- El efectivo no está en la lista, ni un pago que ya trajo otro movimiento. Para un servicio conectado a DesKilo use **Ha llegado una liquidación de un proveedor**: su informe nombra los pagos.
+- **Para retirarlo**, toque de nuevo el movimiento, indique un motivo y toque **Retirar**. El movimiento vuelve a estar abierto y se quita la comisión registrada con él; los pagos y una factura se quedan. No es posible dentro de un periodo cerrado de la contabilidad.
+- **¿Registró antes un abono así como «Intereses u otro ingreso»?** Entonces cuenta dos veces. Deshaga primero ese registro: toque el movimiento y después el símbolo de deshacer junto al registro. Luego elija aquí los pagos.
+- Hace falta el permiso **Emitir facturas y conciliar pagos**.
+
+### Dinero propio aportado o retirado
+
+**Público:** Administrador/a · Propietario
+
+Usted pone dinero propio en el negocio o retira algo para usted. No es un ingreso ni un gasto. Contabilizado aquí, figura en sus libros, y la cuenta bancaria del archivo contable termina en el saldo que indica su banco.
+
+**Pasos**
+
+1. Abra [Extractos bancarios](app:/money/bank) y toque el movimiento.
+2. Toque **No es una factura**. Si el dinero entró, toque **Dinero propio aportado**. Si salió, toque **Dinero propio retirado**.
+3. Lea a qué cuenta va en la contabilidad. Si aún no hay ninguna elegida, la página lo dice. Toque **Completar las cuentas**, añada la cuenta propuesta o elija otra junto a **Dinero propio del titular**, y vuelva.
+4. Añada una **Nota** si quiere y toque el botón que indica el importe, por ejemplo **Contabilizar 5.000,00 € como Dinero propio aportado**.
+
+**Conviene saber**
+
+- El resultado y la declaración de IVA no cambian. Las cifras del negocio lo nombran junto a los ingresos y los gastos, y no lo cuentan en ninguno de los dos.
+- La cuenta propuesta depende de su país y de la **Forma jurídica** en [Identidad legal y facturación electrónica](app:/legal-identity). Es una propuesta: pregunte a su gestor. Nada va a una cuenta que nadie eligió. Mientras no haya ninguna elegida, un archivo para el contable que contenga dinero propio no se crea y dice por qué.
+- Un movimiento que apartó antes como **Privado** sigue como está y no figura en los libros. Para que figure, tóquelo y contabilícelo como dinero propio. Ningún otro movimiento cambia.
+- Para deshacerlo, toque el movimiento, luego el símbolo de deshacer junto al apunte, y diga por qué. En un período cerrado de los libros no se contabiliza ni se deshace nada. El dinero que entra requiere **Emitir facturas y conciliar pagos**; el que sale, **Registrar pagos a miembros**.
+
+> **Atención** El dinero que pasa de una cuenta bancaria del negocio a otra no es dinero propio. Toque el movimiento que salió y empareje los dos: véase [Asignar los movimientos bancarios](help:user.money.bank.lines).
+
+**Véase también:** [La contabilidad](help:user.invoicing.chart-of-accounts) · [Asignar los movimientos bancarios](help:user.money.bank.lines)
 
 ### Catálogo de abonos y bonos
 
@@ -4419,7 +4472,7 @@ Un pedido puede esperar sin terminar igual que un presupuesto: **Guardar borrado
 
 Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra revisión para editar y confirmar, **Descartar el borrador** abandona una revisión que ya no quiere (un pedido nunca confirmado desaparece con ella) y **Cancelar el pedido** retira un pedido confirmado, con el motivo que indique. Un pedido confirmado nunca se borra. Cada línea conserva el precio con el que se confirmó, también al cambiar la cantidad, el día o el texto. Solo una línea nueva, o una cuyo artículo, variante o unidad cambie, toma el precio configurado del día. Para dar a una línea conservada el precio del día, elija **Usar el precio configurado** debajo de su precio.
 
-**Dónde está.** Un pedido aún sin confirmar muestra **Abierto**, uno retirado **Cancelado**. Un pedido confirmado dice en la primera línea de su página y en la lista qué se entregó y qué queda por pagar, por ejemplo **12 de 20 entregados · sin facturar** o **Entregado · INV-0098, 288,00 € por pagar**, y **Terminado** cuando todo está entregado y pagado. Un pedido solo de servicios no dice nada de la entrega, y los bienes en unidades distintas se cuentan por líneas. Un pedido cuyo cambio aún no está confirmado muestra **Revisión 2 en borrador** en la lista y **Confirmado · cambio abierto** en su página: su revisión confirmada sigue vigente hasta que el cambio se confirme o se descarte. Los filtros sobre la lista eligen por estado y dicen cuántos pedidos tiene cada uno. En el pedido, **Historial** indica quién lo creó, abrió cada cambio, confirmó cada revisión, lo entregó, lo facturó o lo canceló, y cuándo, lo más reciente primero; **Mostrar anteriores** añade los hechos de antes. Una entrega y la factura nombradas allí son enlaces: la entrega lleva a su fila en la misma página, la factura a su propia página.
+**Dónde está.** Un pedido aún sin confirmar muestra **Abierto**, uno retirado **Cancelado**. Un pedido confirmado dice en la primera línea de su página y, en un teléfono, en su tarjeta de la lista qué se entregó y qué queda por pagar, por ejemplo **12 de 20 entregados · sin facturar** o **Entregado · INV-0098, 288,00 € por pagar**, y **Terminado** cuando todo está entregado y pagado. En la tabla de una ventana más ancha el estado es una sola palabra, por ejemplo **Confirmado**, **Facturado** o **Terminado**; lo que se entregó y lo que queda por pagar están en las columnas **Entrega** y **Pago**, o en el menú **⋯** de la fila cuando la ventana no tiene sitio. Un pedido solo de servicios no dice nada de la entrega, y los bienes en unidades distintas se cuentan por líneas. Un pedido cuyo cambio aún no está confirmado muestra **Revisión 2 en borrador** en la lista y **Confirmado · cambio abierto** en su página: su revisión confirmada sigue vigente hasta que el cambio se confirme o se descarte. Los filtros sobre la lista eligen por estado y dicen cuántos pedidos tiene cada uno. En el pedido, **Historial** indica quién lo creó, abrió cada cambio, confirmó cada revisión, lo entregó, lo facturó o lo canceló, y cuándo, lo más reciente primero; **Mostrar anteriores** añade los hechos de antes. Una entrega y la factura nombradas allí son enlaces: la entrega lleva a su fila en la misma página, la factura a su propia página.
 
 **Del presupuesto aceptado a la factura pagada.** La página de un presupuesto y la de un pedido ofrecen el paso siguiente en su botón relleno y, al lado, otro paso que usted puede dar. Un presupuesto enviado ofrece **Registrar la respuesta**. Un presupuesto aceptado con bienes ofrece **Crear el pedido** mientras los pedidos de venta estén activados, con **Facturar este presupuesto** al lado; uno solo de servicios ofrece primero **Facturar este presupuesto**. Un pedido confirmado con bienes pendientes ofrece, por ejemplo, **Entregar · quedan 12 de 20**, con **Facturar este pedido** al lado; cuando no queda nada, o si es solo de servicios, ofrece **Facturar este pedido**. Un pedido facturado y entregado ofrece **Abrir la factura**. Quien no puede emitir facturas no encuentra botón para estos pasos: la página nombra el siguiente y dice quién puede darlo.
 
@@ -4791,7 +4844,7 @@ En un presupuesto y en una factura sin mes, cada línea puede elegirse de su cat
 
 Factura mercancías ahora y las entrega más tarde, de una vez o por partes, o las entrega sobre un presupuesto aceptado antes de facturarlo.
 
-Con **Entregas de mercancías** activadas (bajo el inventario), emitir una factura no saca nada del almacén: cada línea de mercancía conserva su cantidad **Por entregar**. La factura emitida y el presupuesto aceptado listan sus líneas de mercancía con lo que queda de cada una, y quien emite facturas pulsa **Entregar**, escribe lo que sale ahora en cada línea y confirma. Una línea no toma más de lo que queda; una cantidad de cero simplemente no se entrega. Las mercancías salen del almacén con la entrega, como antes las sacaba la factura, y las entregas se listan bajo las líneas. Las mercancías entregadas sobre un presupuesto cuentan cuando el presupuesto se convierte en su factura, que ya no saca nada. Abonar una línea solo devuelve lo entregado. Al anular la factura, usted dice para cada línea entregada si su mercancía ha vuelto: consulte [La mercancía de una factura anulada](help:user.money.invoices.goods-cancelled).
+Con **Entregas de mercancías** activadas (bajo el inventario), emitir una factura no saca nada del almacén: cada línea de mercancía conserva su cantidad **Por entregar**. La factura emitida y el presupuesto aceptado listan sus líneas de mercancía con lo que queda de cada una, y quien emite facturas pulsa **Entregar**, escribe lo que sale ahora en cada línea y confirma. Una línea no toma más de lo que queda; una cantidad de cero simplemente no se entrega. Las mercancías salen del almacén con la entrega, como antes las sacaba la factura, y las entregas se listan bajo las líneas. Las mercancías entregadas sobre un presupuesto cuentan cuando el presupuesto se convierte en su factura, que ya no saca nada. Una rectificativa sobre una línea toma primero lo que aún no ha salido: por ello no vuelve nada, la línea dice cuántos fueron **abonados antes de la entrega**, y queda esa cantidad menos por entregar. Solo lo que va más allá vuelve del cliente. Al anular la factura, usted dice para cada línea entregada si su mercancía ha vuelto: consulte [La mercancía de una factura anulada](help:user.money.invoices.goods-cancelled).
 
 Algunos clientes quieren un código propio en cada unidad que reciben. Eso se activa en el código del cliente para el artículo: en la página del artículo, en **Códigos de los clientes**, o en la ficha del cliente, en **Códigos propios**, abra el código, active **Código preferido** y después **Un código en cada unidad**. Al entregar, bajo una línea así aparecen entonces **Código de cada unidad** y cuántos hay ya, por ejemplo 2 de 3: escanee o escriba un código y pulse Intro, después el siguiente, o pegue una lista entera. Los códigos son la numeración del cliente y no se buscan entre los suyos; cada uno figura una sola vez en una entrega, y hacen falta tantos como unidades salen. Después, la línea de la lista de **Entregas** dice, por ejemplo, 3 códigos; ábralos para copiarlos juntos o elija **Imprimir etiquetas**: una etiqueta por unidad con el nombre del artículo y el código como código de barras, en los tamaños de etiqueta que ya usa, sin precio. Un código que no cabe en ningún código de barras se imprime como texto, y la ventana lo dice antes. En la demo, Atelier Lumi quiere un código en cada taza.
 
@@ -5366,7 +5419,7 @@ Cada elemento está en la cuadrícula del ancho elegido encima. Mantenga pulsado
 
 En la caja, estos elementos siguen la venta. **Total y cambio** muestra el total que pagar y, una vez pagada la venta en efectivo, el cambio. La cesta muestra cuántas líneas tiene la venta y su importe; las líneas se cambian en la cesta junto a las teclas. **Billetes sugeridos** ofrece los billetes que un cliente puede entregar: toque uno y la venta se paga en efectivo con él, y la caja indica el cambio. El campo de escaneo ocupa su elemento; una disposición sin él mantiene el campo de escaneo encima de las teclas.
 
-**Bonos del estudio** muestra una tecla por cada bono, clase de prueba o sesión suelta que el negocio vende en caja, cuando la función **Bonos de sesiones** está activada. Un producto solo aparece cuando indica el artículo con el que se vende (**Vendido en caja como**, en Datos maestros › Bonos y membresías). Un toque lo añade como un artículo; elija primero el cliente, porque el bono pasa a ser suyo al pagarse la venta.
+**Bonos del estudio** muestra una tecla por cada bono, clase de prueba o sesión suelta que el negocio vende en caja, cuando la función **Bonos de sesiones** está activada. Un producto solo aparece cuando indica el artículo con el que se vende (**Vendido en caja como**, en Datos maestros › Bonos y membresías). Un toque lo añade como un artículo; elija primero el cliente, porque el bono pasa a ser suyo al pagarse la venta. Un bono no se vende a un cliente que se ha dado de baja: la caja lo dice antes del pago.
 
 #### Vista previa
 
@@ -5378,7 +5431,7 @@ La vista previa muestra la página en el ancho elegido tal como la caja la dispo
 
 Vende en el mostrador y se pierde la conexión: quiere seguir vendiendo y saber que nada se pierde ni se cuenta dos veces.
 
-Active **Vender sin conexión, solo en efectivo** (requiere la función de sesiones de caja). Cuando una llamada al servidor no recibe respuesta, la caja indica **Sin conexión: solo efectivo. Las ventas se guardan en este dispositivo y se envían cuando vuelve la conexión.** y sigue vendiendo solo en efectivo, a los precios que tenía la última vez que estuvo conectada; un artículo sin precio en el dispositivo no se vende. Cada venta se guarda en el dispositivo con el número siguiente de su sesión de caja; el recibo dice **Registrada sin conexión** con ese número y **Sin firmar. Se envía al servidor cuando vuelve la conexión.**: no tiene número de recibo hasta que el servidor lo recibe.
+Active **Vender sin conexión, solo en efectivo** (requiere la función de sesiones de caja). Cuando una llamada al servidor no recibe respuesta, la caja indica **Sin conexión: solo efectivo. Las ventas se guardan en este dispositivo y se envían cuando vuelve la conexión.** y sigue vendiendo solo en efectivo, a los precios que tenía la última vez que estuvo conectada; un artículo sin precio en el dispositivo no se vende. Tampoco se vende un bono, porque una venta guardada en el dispositivo no indica el cliente que lo tendría. Cada venta se guarda en el dispositivo con el número siguiente de su sesión de caja; el recibo dice **Registrada sin conexión** con ese número y **Sin firmar. Se envía al servidor cuando vuelve la conexión.**: no tiene número de recibo hasta que el servidor lo recibe.
 
 La caja vuelve a buscar la conexión sola, y **Buscar la conexión ahora** lo hace al instante. Cuando vuelve la conexión, las ventas se envían en orden, cada una con el número con que se hizo, de modo que una venta ya recibida nunca se cuenta dos veces. Entonces la caja dice cuántas se registraron y, de cada venta que el servidor rechazó, por qué (por ejemplo, el precio cambió más de lo permitido o el artículo ya no se vende); el efectivo de una venta rechazada permanece en el recuento del cajón. Si la sesión se cerró entretanto, la caja dice: «La sesión se cerró: estas ventas permanecen en el dispositivo para un responsable.» Las ventas permanecen en el dispositivo hasta que un responsable las haya tratado.
 
@@ -6376,7 +6429,7 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 **Profesionales**: véase [Profesionales](help:user.sessions.practitioners).
 
-**Series de numeración**: cómo numera cada diario sus documentos (prefijo, fecha, dígitos, reinicio del contador), cuando la función **Series de numeración** está activa y tiene **Gestionar tarifas y reglas de facturación**. La tarjeta abre [Series de numeración](app:/settings/number-sequences).
+**Series de numeración**: cómo numera cada diario sus documentos (prefijo, fecha, dígitos, reinicio del contador), cuando la función **Series de numeración** está activa y tiene **Gestionar tarifas y reglas de facturación**. La tarjeta abre [Series de numeración](app:/settings/number-sequences). Cuando una serie ha usado casi todos sus dígitos, su tarjeta dice a partir de qué número tienen uno más.
 
 **Políticas de conservación** y **Almacenes de datos**, cuando la empresa lleva sus registros de privacidad (consulte [Registros de privacidad](help:user.workspace.settings.privacy-records)).
 
@@ -6529,6 +6582,7 @@ Una semana no es como las demás: falta un docente, una sala está ocupada, se a
 
 - Quien reservó la fecha que usted mueve se cambia con la clase y recibe un aviso, salvo que los **Avisos de sesión** estén desactivados. En **Revisar** puede elegir otra cosa: **Mantener la clase como estaba**, **Moverla con las personas inscritas** o **Cancelarla para las personas inscritas**, que devuelve lo que pagó su plaza. Un cambio para cada semana deja como están las fechas ya reservadas.
 - **Publicar** aplica todos los cambios o ninguno: si uno ya no encaja, el borrador se conserva y lo nombra. Después, una lista nombra las clases reservadas que se mantuvieron, se movieron o se cancelaron, y cada fecha que no se cambió porque su sala está ocupada.
+- Una clase que ha empezado se queda como está, con sus personas y lo que pagó sus plazas, y ninguna clase se pone a una hora que ya ha pasado: **Revisar** la nombra, con su día y su hora, antes de que usted publique.
 - **Copiar la semana pasada** añade cada clase de la semana anterior que el horario no repite por sí mismo. Una clase ya copiada no se copia de nuevo.
 - **Por proyecto** da a cada proyecto una fila con su trabajo fechado; un toque abre el proyecto. Se ofrece a quien emite facturas desde Ventas.
 
@@ -7636,6 +7690,7 @@ Usted quiere una tableta junto a la puerta donde la gente registre su llegada co
 - En modo quiosco la tableta solo muestra el plano. Para salir hay que reiniciar la tableta. Para que la cuenta vuelva a ser un miembro normal, use **Dispositivo quiosco** en **Ajustes** del dispositivo o **Revertir quiosco a miembro** en **Miembros y planes**.
 - La hoja que se abre nombra la regla que sigue. En un día de cierre, el quiosco dice de entrada **El espacio está cerrado hoy**.
 - La credencial es la confirmación: identifica al miembro, ejecuta la acción y la pantalla se despeja para la siguiente persona. Un asiento ocupado por otra persona muestra quién lo ocupa y le remite a la app.
+- Nadie encuentra lo que eligió la persona anterior. Tras un minuto sin tocarla, la hoja abierta pregunta **¿Sigue ahí?** y se cierra 15 segundos después (ambos tiempos se ajustan en el paso [Quiosco y tarjetas](app:/setup/step/kiosk) de la configuración); **Necesito más tiempo** la mantiene abierta más rato. La reserva empieza a la hora que es, por mucho que la hoja lleve abierta, y tras una credencial no reconocida todo lo elegido sigue ahí.
 - Donde la empresa decide sobre los espacios enteros, una planta reservada en la tableta espera esa decisión, como en la app. La tableta muestra entonces **Reservado. La empresa aún debe decidirlo.**
 - Las credenciales tienen sus propias funciones, **Credenciales RFID / NFC** y las credenciales QR, ambas bajo **Modo quiosco**.
 - Aquí no se puede mostrar una tableta de pared: el quiosco solo se inicia en un dispositivo marcado como tal.
@@ -7879,6 +7934,8 @@ Usted quiere usar una configuración preparada sin perder lo que tiene. Una vist
 
 - Lo que usted creó con el mismo nombre queda como está, y la vista previa lo nombra.
 - Cuando cambió el nombre o quitó algo que trajo una versión anterior, la vista previa lo nombra en «Renombrado o quitado aquí». Marque esa parte y llega de nuevo, junto a lo que ya tiene.
+- Una función que usted usa no se desactiva nunca. Lo que la configuración tiene activado se activa.
+- Encima del botón, la app dice lo que no llega: los precios en otra moneda y los tipos de IVA de otro país. Las cosas en sí llegan; elija después su tipo de IVA.
 - Lo que llega sin precio queda desactivado hasta que usted fije uno. Después, **No aplicado** nombra lo que no llegó, y **Aún por hacer aquí** lo que queda por hacer.
 - Cuando hay una versión más nueva, la tarjeta lo dice y nombra la versión que usted usa. **Ver las novedades** abre la misma vista previa: nada se actualiza solo. Un lugar que tiene otro nombre en la versión nueva llega junto al antiguo.
 
@@ -9919,6 +9976,7 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 
 - Un cliente con alquileres hasta hoy que no están en ninguna factura tiene su propia entrada en **Pendiente**: su nombre, el número de alquileres, el importe y **Facturar**. El botón abre una factura nueva con esos alquileres; la página del cliente muestra la misma línea. Las fechas posteriores de un alquiler repetido esperan hasta que llega su día.
 - Una factura que no se emitió por sí sola tiene una entrada en **Pendiente**; los gastos previstos y las ejecuciones que no se completaron tienen otra. **Ver los motivos** abre la lista: el cliente, el mes, el motivo y un botón. **Abrir cliente** lleva a la dirección que falta; de vuelta en la lista, pulse **Emitir**. La línea desaparece en cuanto existe la factura. Consulte [Calendario de facturación](help:user.money.billing.schedule).
+- **Facturado en** cuenta las mismas facturas que el resumen, el análisis del negocio y el registro, y descuenta las notas de crédito emitidas en el mes: una factura cuenta en su mes de facturación y, si no tiene, en el mes en que se emitió. El registro abierto desde una cifra muestra las facturas que la forman.
 - Una nota de crédito que la empresa debe nunca cuenta como lo que le deben: espera en **Pagar reembolsos**.
 - Cada estado es una palabra además de un color: **Vence hoy**, **Pago recibido · por conciliar**, **Esperando la confirmación del cliente**, **En pausa**. Una factura está en retraso a partir del día siguiente a su vencimiento: solo entonces cuenta los días de retraso y se ofrece un recordatorio.
 - Sus propias facturas están en sus finanzas, en **Mis propias facturas**.
@@ -10689,6 +10747,8 @@ Observa cómo rinde el espacio.
 **Conviene saber**
 
 - Solo ve los análisis que tiene permiso para leer.
+- Facturado es todo lo que la empresa ha facturado, el mismo importe en cada página. Una factura cuenta en su mes de facturación; una sin mes de facturación, como una factura suelta o la de un pedido, en el mes en que se emitió. Un abono se descuenta en el mes en que se emitió, y la línea bajo la cifra lo nombra; un mes en el que solo se abonó queda por debajo de cero. Una factura anulada y su abono no cuentan.
+- Las cifras de meses pasados pueden cambiar con esta regla: antes, algunas páginas dejaban fuera una factura sin mes de facturación.
 - Cobrado son los pagos conciliados con facturas. No es un beneficio: en la cifra no entra ningún coste.
 - Lo que usted vendió en caja está en una línea propia bajo **Facturado**, con las correcciones descontadas, y lo que la caja cobró, bajo **Cobrado**. Ninguno de los dos se suma a la cifra. Una factura pagada en caja está en **Cobrado** y no en la línea.
 - El periodo actual es parcial; sus cifras todavía cambian.
@@ -10786,7 +10846,7 @@ Quiere un lugar donde probar cosas sin tocar las reservas y facturas reales. Un 
 
 - La cara de prueba se llama **Prueba — para ensayar**. La cara real es **Real — las facturas se deben**.
 - Todo documento impreso en la cara de prueba lleva una marca de agua, para que no pueda confundirse con uno real.
-- **Crear su gemelo** solo aparece cuando la función **Pares de entornos** está activada, y solo para el propietario. El despliegue entre los lados corresponde a quienes tienen los permisos de despliegue.
+- **Crear su gemelo** solo aparece cuando la función **Pares de entornos** está activada, y solo para el propietario o un copropietario. El despliegue entre los lados corresponde a quienes tienen los permisos de despliegue.
 - Los miembros, las reservas, las facturas y los pagos nunca se copian entre las caras.
 
 **Véase también:** [Entre en una cara](help:user.advanced.enter-environment) · [Un espacio de prueba](help:user.advanced.test-space)
@@ -10825,7 +10885,7 @@ Está a punto de cambiar precios, reglas o el plano y quiere ver antes el efecto
 
 **Conviene saber**
 
-- El interruptor **Tipo de espacio** en [Ajustes](app:/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven los propietarios.
+- El interruptor **Tipo de espacio** en [Ajustes](app:/settings) (bajo **Gobernanza**) indica de qué clase es un espacio. Solo lo ven el propietario y los copropietarios.
 - Declarar real un espacio plantea **¿Declarar real este espacio?**: el banner desaparece y los documentos pierden su marca de agua. Las facturas ya emitidas conservan la marca de agua que tenían.
 - Declárelo real solo cuando las facturas que salen del espacio se deban realmente.
 - **Decidir como segunda persona (lado de prueba)**: en un lado de prueba que nunca fue real, su propietario toma las decisiones que esperan a una segunda persona: una solicitud, una factura de proveedor, un pago, un crédito, un abono. La página dice quién decidiría en el lado real, y el historial indica que se decidió en solitario en el lado de prueba. Un espacio que fue real sigue pidiendo a su segunda persona, también después de pasarlo a prueba.
@@ -10889,11 +10949,12 @@ Quiere ver de un vistazo lo que el espacio ha facturado y cobrado, y un archivo 
 **Pasos**
 
 1. Abra [Situación del espacio](app:/money/status). Elija los meses en **Desde** y **Hasta**.
-2. Lea **Facturado**, **Abonos**, **Pagos conciliados**, **Pagos recibidos**, **Gastos reembolsados**, **Gastos repartidos** y **Créditos concedidos**; **Neto** lo resume. Pulse la impresora para **Imprimir la situación**.
+2. Lea **Facturado**, **Abonos descontados**, **Pagos conciliados**, **Pagos recibidos**, **Gastos reembolsados**, **Gastos repartidos** y **Créditos concedidos**; **Neto** lo resume. Pulse la impresora para **Imprimir la situación**.
 3. Para el archivo anual, elija **Archivo del ejercicio (zip)** en las exportaciones de facturas.
 
 **Conviene saber**
 
+- **Facturado** es lo que dice también cualquier otra página para estos meses: los abonos ya están descontados y aparecen al lado.
 - **Neto** no es un beneficio ni un saldo bancario. Los pagos conciliados y los recibidos se solapan, así que no los sume.
 - La situación aparece cuando la función **Situación del espacio** está activada.
 - Un espacio de prueba produce archivos marcados DEV: no son la contabilidad real.
@@ -11068,7 +11129,7 @@ Usted decide qué servicios ofrece un espacio a los asistentes.
 1. Abra [Acceso de asistentes](app:/settings/assistants).
 2. Active **Ofrecer servicios de asistente**.
 3. Bajo **Registros sobre los que puede actuar un asistente**, elija **Solo registros propios** o **Todo el espacio**.
-4. Marque las operaciones, por grupos: **Reservas y cuenta propias**, **Solicitudes financieras**, **Solicitudes de membresía**, **Validaciones**, **Clases, citas y clientes**.
+4. Marque las operaciones, por grupos: **Reservas y cuenta propias**, **Finanzas**, **Solicitudes de membresía**, **Validaciones**, **Configuración del espacio**, **Clases, citas y clientes**.
 5. Pulse **Guardar**.
 
 **Conviene saber**
@@ -11759,6 +11820,12 @@ La guía de configuración sigue en el menú, en **Configurar el espacio** > **C
 
 La guía dice también si esa primera reserva o factura es realmente posible. Una frase como **Ya puede recibir su primera reserva.** significa que DesKilo acaba de comprobarlo. Si no, la guía nombra lo único que falta, por ejemplo **Todas las clases están completas.**, con el botón a la página donde lo resuelve. **No se pudo comprobar** significa que nadie lo sabe por ahora, así que no es un sí: toque **Reintentar**. La misma frase está en el resumen y en **Revisar y abrir**.
 
+Cuando todo lo necesario está hecho, **Revisar y abrir** tiene el botón **Abrir**. Una empresa de prueba sin lado real se convierte ella misma en la real: DesKilo pregunta **¿Declarar real este espacio?** y, tras su sí, la página dice **Esta empresa está abierta.** Solo puede hacerlo el propietario o un copropietario.
+
+- Los datos de ejemplo tienen que irse antes. Mientras los haya, la página lo dice y tiene **Borrar los datos de ejemplo** en lugar del botón.
+- Una empresa que tuvo alguna vez una fecha elegida sigue siendo de prueba. Empiece de verdad con una nueva.
+- En una pareja, el lado de prueba sigue siendo de prueba. **Abrir** le lleva al lado real, donde elige en [Despliegue](app:/deployment) qué copiar. Si **Despliegues** está desactivado allí, toque antes **Activar**.
+
 Usted quiere conocer el camino más corto hacia un espacio que se pueda reservar. La aplicación mantiene una lista de preparación llamada **Configuración de este espacio** y, en la pantalla Reservar, dice a los propietarios **Antes de que alguien pueda reservar aquí** qué falta.
 
 *Lo que debe existir antes de la primera reserva*
@@ -11824,7 +11891,7 @@ Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Don
 | Plantilla | Qué configura |
 |---|---|
 | Un pequeño espacio | Dos plantas, cuatro mesas, ocho asientos y nada más: lo justo para reservar, escanear y explorar desde el primer minuto. |
-| Association de coworking (France) | Medias jornadas de 7:00 a 13:00 y de 13:00 a 19:00, de lunes a viernes, días festivos, membresías al 50 % y al 100 %, dos bonos prepago de medias jornadas (10 y 20), roles de junta (tesorero, secretario, responsable de sala), un calendario para las validaciones y dos plantas listas para reservar. También fija el idioma del espacio en francés y el régimen de IVA en *no sujeto al IVA*; solo se renombran tres palabras (Place, Étage, Réservations). El nombre de la plantilla es francés en todos los idiomas de la aplicación. |
+| Association de coworking (France) | Medias jornadas de 7:00 a 13:00 y de 13:00 a 19:00, de lunes a viernes, días festivos, membresías al 50 % y al 100 %, dos bonos prepago de medias jornadas (10 y 20), roles de junta (tesorero, secretario, responsable de sala), un calendario para las validaciones y dos plantas listas para reservar. Solo se renombran tres palabras (Place, Étage, Réservations). El idioma y la situación de IVA los indica usted. Se propone en Francia; en otros países está en **Mostrar todo**, y sus precios en euros quedan fuera si usted cuenta en otra moneda. El nombre de la plantilla es francés en todos los idiomas de la aplicación. |
 | Estudio de yoga y movimiento | Una sala, tres clases, un curso para principiantes, clases particulares, una clase de prueba y un bono de diez clases. |
 | Consulta con cita previa | Una sala de tratamiento, primera cita y cita de seguimiento, una cita más larga, una por vídeo y una serie de seis tratamientos. |
 | Peluquería | Dos sillones y cinco citas, del corte al color, abierta de martes a sábado. |
@@ -11839,6 +11906,8 @@ Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Don
 - Aplicar una plantilla a un espacio que ya tiene tarifas sustituye sus tramos de cuota: úsela en un espacio nuevo.
 - Las seis configuraciones hechas para una actividad se escriben en el idioma en el que usted crea el espacio. Después puede cambiar todos los nombres.
 - No contienen ningún precio ni ninguna persona. Lo que no tiene precio queda desactivado hasta que fije uno, y al final de la creación usted lee lo que queda por hacer: sus precios, y quién da las clases o atiende las citas.
+- Cada configuración funciona en cada país. Si la aplicación no conoce los días festivos del suyo, lo dice al final y le lleva a los días de apertura; los días de cierre de otro país quedan fuera y se nombran.
+- Usada en un negocio que ya existe, una configuración no cambia ni su situación de IVA confirmada ni su idioma.
 - También puede tomar una más tarde, en la [biblioteca de su espacio](help:user.workspace.export.library). Lo que ya tiene con el mismo nombre queda como está, con su precio.
 - Cuando hay una versión más nueva de lo que tomó, la biblioteca lo dice. Nada se actualiza solo.
 
@@ -12076,7 +12145,7 @@ Usted quiere que el espacio cierre los días festivos sin que nadie los reserve 
 
 **Conviene saber**
 
-- Hay listas de días festivos incluidas para Francia y Alemania. Para otros países, active *Días festivos* e *Importar días festivos* (datos abiertos, requiere conexión). No se crea nada antes de que usted lo confirme.
+- Hay listas de días festivos incluidas para Francia y Alemania. Para otros países, la aplicación lo dice y le lleva más allá: a la importación si *Importar días festivos* está activado (datos abiertos, requiere conexión); si no, usted añade los días uno por uno. No se crea nada antes de que usted lo confirme.
 - Se rechaza una reserva en un día de cierre, y el plano muestra el día como cerrado con su motivo.
 - Un día que ya está cerrado se queda como está: si lo añade otra vez, la aplicación lo dice, y **Añadir días festivos** indica cuántos días se han creado y cuántos ya existían. Cada persona lee los nombres de los días festivos en su idioma.
 - Los meses ya facturados se omiten, así que añada los días de cierre antes de que el mes se cierre.
@@ -13055,6 +13124,7 @@ En este capítulo:
 - Su identidad legal y las preguntas que conviene llevar a su gestor
 - Facturación manual o automática, recordatorios y el IVA a grandes rasgos
 - Las decisiones de dinero que no tienen vuelta atrás, y cómo ensayarlas sin riesgo
+- Un mes real del primer al último día, y cómo volver a su sistema anterior
 
 ### Decida primero: si los miembros pagan y quién emite las facturas
 
@@ -13446,6 +13516,80 @@ Ensaya una vez toda la rutina del dinero, sin nada real en juego.
 Un primer mes que ya ha visto y una lista de preguntas resueltas antes de que cuesten algo.
 
 **Véase también:** [Los dos entornos](help:user.advanced.environments) · [Exportaciones contables](help:user.invoicing.accounting-export)
+
+### Un mes real, del primer al último día
+
+**Público:** Propietario · Administrador/a de facturación
+
+Lleva su negocio con DesKilo durante un mes entero y quiere saber qué hacer cada día. No necesita saber de contabilidad. Lo que su propio negocio tiene que hacer se lo dice su gestor.
+
+Las páginas del banco, de las compras y de las existencias aparecen cuando sus funciones están activadas: véase [Funciones](help:user.features.switch). Ensaye primero el mes en un espacio de prueba, como en [un ensayo seguro](help:setup.money.dry-run).
+
+#### Antes del primer día
+
+Una factura ya no cambia una vez emitida. Por eso esto va primero:
+
+1. Introduzca la dirección y el número de IVA de su negocio en [Identidad legal y facturación electrónica](app:/legal-identity).
+2. Si cobra IVA, prepare sus tipos: véase [Fijar los tipos](help:user.money.vat.rates).
+3. Abra sus artículos uno por uno y mire el tipo de IVA de cada uno. Un artículo nuevo empieza con el tipo del último que creó. Si fue un libro con un tipo reducido, la taza que cree después empieza también con el tipo reducido.
+4. Añada su cuenta bancaria: véase [Cuentas bancarias](help:user.money.bank.accounts).
+5. Mire el **Próximo número** de sus facturas en [Series de numeración](app:/settings/number-sequences). La página no tiene un campo para otro número inicial. Si antes hacía facturas con otro programa, introduzca un **Prefijo** que nunca haya usado allí. Así ningún número existe dos veces.
+6. Si lleva la contabilidad aquí: indique su forma jurídica y su número de registro en [Identidad legal y facturación electrónica](app:/legal-identity), porque el archivo contable necesita ambos. Después abra [Contabilidad](app:/money/accounting/chart), añada una cuenta para las comisiones de su banco (627000 en Francia) y elíjala para **Comisiones bancarias** en **Tipos de asiento**. Sin ella quedan entre todos los demás gastos.
+
+#### Cada día
+
+- *Vende algo.* Haga la factura el mismo día. Si son mercancías, elija el artículo en **Vendido de las existencias**: así salen de las existencias con la factura. Véase [Una factura de cliente sin mes](help:user.money.invoices.standalone).
+- *Un cliente paga con tarjeta* y su proveedor de pagos no está conectado a DesKilo. Deje la factura abierta hasta que el dinero del proveedor esté en su extracto bancario. Allí salda la factura y contabiliza la comisión del proveedor en un solo paso. Si antes toca **Pago recibido** en la factura, la comisión no se contabiliza con ella.
+- *Llegan mercancías.* Registre la entrega en su pedido y después la factura del proveedor. Véase [Registrar una entrega](help:user.money.purchases.delivery).
+- *Vuelven mercancías.* Abra la factura, toque **Más** y luego **Emitir una factura rectificativa**, e indique adónde van las mercancías. Véase [Facturas rectificativas](help:user.money.invoices.credit-note).
+
+#### Cada semana
+
+1. Descargue de su banco el archivo con sus movimientos. Abra [Extractos bancarios](app:/money/bank) y toque **Importar un extracto**.
+2. Recorra los movimientos hasta que cada uno tenga su sitio. El dinero que entra paga una factura abierta; el que sale, la factura de un proveedor. Todo lo demás está en **No es una factura**, por ejemplo las comisiones bancarias. Véase [Asignar los movimientos bancarios](help:user.money.bank.lines). El dinero propio que aportó o retiró también está ahí: véase [Dinero propio aportado o retirado](help:user.money.bank.own).
+3. Si un proveedor de pagos se quedó con su comisión, elija las facturas que paga ese dinero. Marque después la línea que indica la comisión, por ejemplo **El banco retuvo una comisión de 2,59 €**.
+4. Si no sabe qué es un movimiento, apártelo como **Por aclarar** y pregunte.
+5. Abra [Facturación](app:/invoices) y mire **Abiertas**. Recuerde el pago a quien se retrasa: véase [Compartir los recordatorios](help:user.invoicing.reminders).
+6. Mire **Por pagar** en [Compras](app:/money/purchases) y pague en su banco lo que vence. El pago figura en su próximo extracto, y allí lo asigna a la factura.
+
+> **Atención** Un movimiento apartado no está en los libros. Vale para todos los tipos, también para **Privado**. Su gestor tiene que saberlo.
+
+#### Al final del mes
+
+1. Importe el último extracto. El **Saldo final** que DesKilo muestra antes de importar tiene que ser el que indica su banco.
+2. Lea lo que los clientes le deben todavía y lo que usted debe todavía a los proveedores. Compare ambas cosas con sus papeles.
+3. Cuente sus existencias y compárelas con [el valor de las existencias](help:user.money.stock.value). Si una cifra no es correcta, corríjala con un recuento: véase [Devoluciones, correcciones y recuentos](help:user.money.stock.reversals).
+4. Deje que DesKilo compruebe el mes: véase [¿Cuadra el periodo?](help:user.money.accounting.period-check).
+5. Abra [Declaración de IVA](app:/vat-declarations), elija el mes y toque **Preparar**. Lea el IVA de sus ventas, el IVA que se deduce y el importe por pagar, y compárelos con sus facturas y las de sus proveedores. DesKilo no envía nada a la administración tributaria.
+6. Abra [Contabilidad](app:/money/accounting/chart), vaya a **Diarios y exportación** y cree el archivo contable. Contiene el año hasta ahora, no solo el mes. La primera vez, la página le hace algunas preguntas: véase [La contabilidad](help:user.invoicing.chart-of-accounts).
+
+*Solo en Francia:* el archivo contable se llama FEC. El IVA de los bienes cuenta el día de la entrega; el de los servicios, el día en que paga el cliente, salvo que usted haya elegido otra cosa. Por eso el IVA de un mes puede ser distinto del de sus facturas: véase [Bienes y servicios en Francia](help:user.money.vat.due-goods).
+
+#### Qué recibe su gestor
+
+- El archivo contable.
+- Sus facturas y las de sus proveedores. Una factura de proveedor que usted ha tecleado contiene las cifras y no el papel: entregue también el papel o el PDF.
+- Los extractos bancarios: **Descargar el archivo original** está al lado de cada uno.
+- La lista de los movimientos que apartó. Está en el **Informe de conciliación bancaria**, que se abre desde cada extracto.
+
+Hay una cosa que DesKilo no contabiliza; lo hace su gestor: las comisiones que se quedó un proveedor de pagos, cuando usted apartó su liquidación.
+
+Pregunte a su gestor cada cuánto quiere recibir todo esto y si falta algo.
+
+#### Si vuelve a su sistema anterior
+
+1. Elija el último día con DesKilo, mejor el último día de un mes. El sistema anterior sigue desde el día siguiente. Pregunte a su gestor si ese día conviene.
+2. Desactive lo que funciona solo: **Emitir automáticamente** en el [Calendario de facturación](help:user.money.billing.schedule) y [Recordatorios automáticos](help:user.money.reminders.automatic).
+3. Termine el mes como se describe arriba, con el archivo contable.
+4. En el [Registro de facturas](app:/invoice-register), toque **Exportación contable** y guarde el **Archivo del ejercicio (zip)**. Contiene sus facturas en PDF, su lista y los informes sobre sus extractos bancarios.
+5. Guarde sus demás datos con **Exportar datos (Excel)**: véase [Exportar los datos](help:user.workspace.export.excel). Las facturas de proveedores que tecleó están ahí en cifras. Descargue también los archivos del banco.
+6. Introduzca en el sistema anterior lo que los clientes le deben todavía y lo que usted debe todavía, cada importe con el número que ya tiene.
+
+Las facturas emitidas se quedan en DesKilo y conservan su número. No las haga otra vez en el sistema anterior: su cliente tendría dos facturas por una sola venta. Si una de ellas está mal, corríjala en DesKilo con una factura rectificativa.
+
+> **Atención** El archivo del ejercicio y el archivo contable contienen un solo año: el último con una factura o una venta en la caja. Guarde ambos antes de la primera factura de un año nuevo.
+
+**Véase también:** [Qué entregar a su gestor](help:setup.reports.accountant) · [Lo que no tiene vuelta atrás](help:setup.money.permanent) · [Exportaciones contables](help:user.invoicing.accounting-export)
 
 ## Avisar a las personas
 
@@ -13841,7 +13985,9 @@ La aplicación permite que un asistente como Claude o ChatGPT actúe en nombre d
 | El miembro | Cada miembro | Pide la aprobación una vez y elige este espacio. |
 | Una solicitud con efectos | El miembro, en su dispositivo | Confirma la solicitud exacta, que además sigue sus reglas de validación. |
 
-El asistente de un miembro trabaja sobre los registros de ese miembro: encontrar y describir puestos libres, favoritos y valoraciones, reservar, modificar o cancelar su propia reserva, pedir que se borre una reserva ya iniciada, registrar la entrada y la salida, leer su extracto y sus facturas, y enumerar y responder las validaciones que se le piden. Unas pocas solicitudes (emisión de factura, anulación de factura, reembolso, cambio de estado de un miembro, parte de la suscripción) son solo para el personal: exigen derechos de personal, la confirmación de la persona en la aplicación y, después, sus reglas de validación. No tiene ninguna operación que configure un espacio: no puede activar una función, fijar una tarifa, cambiar un rol ni construir un plano. No puede configurar su espacio por usted, y actúa únicamente dentro de lo que usted expone.
+El asistente de un miembro trabaja sobre los registros de ese miembro: encontrar y describir puestos libres, favoritos y valoraciones, reservar, modificar o cancelar su propia reserva, pedir que se borre una reserva ya iniciada, registrar la entrada y la salida, leer su extracto y sus facturas, y enumerar y responder las validaciones que se le piden. Unas pocas solicitudes (emisión de factura, anulación de factura, reembolso, cambio de estado de un miembro, parte de la suscripción) son solo para el personal: exigen derechos de personal, la confirmación de la persona en la aplicación y, después, sus reglas de validación.
+
+Un asistente también puede ayudar a configurar su espacio, para una persona que puede cambiar estos ajustes. Dice en qué punto está la configuración, explica un paso y propone cambios: los niveles y complementos de **Lo que hace su empresa**, la zona horaria, el idioma y la dirección, los horarios de apertura y los días de cierre, los derechos habituales de los miembros, una invitación, un nuevo plan de membresía, la numeración de los documentos y la cuenta bancaria. Nada cambia antes de que esa persona confirme ese cambio exacto en la aplicación. Para ello, en [Qué pueden hacer los asistentes](help:user.advanced.assistants-policy), marque aquello en lo que puede ayudar bajo **Configuración del espacio** y, para un plan de membresía o la cuenta bancaria, bajo **Finanzas**, y elija **Todo el espacio**. Un asistente no puede crear una empresa, introducir la identidad legal ni los tipos de IVA, fijar precios, servicios ni el horario de clases, conceder otro derecho ni dibujar el plano, y nunca acepta una contraseña ni una clave. Actúa únicamente dentro de lo que usted expone.
 
 **Conviene saber**
 

@@ -63,8 +63,8 @@ List<String> unboundedReads(String source) {
 }
 
 List<String> _found() => [
-  for (final f in handWrittenDartFiles('lib'))
-    if (f.path.contains('/data/'))
+  for (final f in appAndPackageFiles())
+    if (f.path.startsWith('packages/') || f.path.contains('/data/'))
       for (final table in unboundedReads(f.readAsStringSync()))
         '${f.path} $table',
 ]..sort();

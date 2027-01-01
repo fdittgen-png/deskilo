@@ -1,0 +1,5 @@
+# Both keep only their question for the right to export. Their bodies moved whole into configuration_state and
+# configuration_state_of, taken from the snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
+# carry every earlier patch; against them nothing else changes. pgTAP 1409, 1470, 1577, 1587 and 1588 read both.
+export_entities@1588
+export_workspace_configuration@1588

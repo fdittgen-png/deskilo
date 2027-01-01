@@ -19,12 +19,8 @@
 --     workspace, by behaviour and not only by the index's existence;
 --     payment references draw distinct numbers.
 --
--- Two TODO assertions record a defect found while writing this file:
--- `number_sequence_format` pads with `lpad`, which TRUNCATES a value wider
--- than `digits`. A four-digit series prints its 10 000th number as the
--- 1 000th again, and narrowing `digits` below the counter repeats numbers
--- at once. They are TODO so the suite stays green; remove the todo() when
--- the format is fixed.
+--   * a counter wider than its digits is printed whole: the 10 000th number
+--     of a four-digit series has five, also after the digits were narrowed.
 begin;
 select plan(21);
 
@@ -87,7 +83,7 @@ $draw$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
 -- A draw that reports a refusal instead of raising, so a fix that refuses
--- rather than widens still satisfies the TODO assertions below.
+-- rather than widens still satisfies the last assertions below.
 create or replace function pg_temp.try_draw(p_journal text) returns text language plpgsql as $try$
 begin
   return pg_temp.draw(p_journal);
@@ -252,7 +248,7 @@ select is(
   5,
   'five payment references drawn in a row are five different references');
 
--- ================================================================ KNOWN DEFECT
+-- ================================================================ WIDER THAN ITS DIGITS
 -- A series the width of its digits: 9 999 issued, the next is the 10 000th.
 update public.number_sequences set next_value = 10000
  where workspace_id = current_setting('deskilo.ctr.ws')::uuid and journal = 'zz_plain';
@@ -272,7 +268,6 @@ $narrow$;
 select set_config('deskilo.ctr.narrow1', pg_temp.try_draw('zz_narrow'), false);
 select set_config('deskilo.ctr.narrow2', pg_temp.try_draw('zz_narrow'), false);
 
-select todo('#1338: number_sequence_format truncates a counter wider than its digits', 2);
 select ok(
   current_setting('deskilo.ctr.wide1') <> 'P-1000'
     and current_setting('deskilo.ctr.wide1') <> current_setting('deskilo.ctr.wide2'),

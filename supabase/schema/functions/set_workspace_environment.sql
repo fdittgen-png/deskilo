@@ -13,6 +13,10 @@ begin
   if p_environment not in ('dev', 'prod') then
     raise exception 'unknown environment %', p_environment;
   end if;
+  -- the mark of a test protects who reads a paper of this business
+  if p_environment = 'prod' and not public.is_owner_of(p_workspace_id) then
+    raise exception 'only an owner declares a business real' using errcode = 'DKN01';
+  end if;
   update public.workspaces set environment = p_environment
     where id = p_workspace_id;
 end;

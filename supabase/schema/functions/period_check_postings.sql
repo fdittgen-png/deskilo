@@ -15,7 +15,7 @@ begin
   select jsonb_agg(jsonb_build_object('document_id', y.id, 'number', y.number, 'currency', y.currency, 'day', y.day,
                                       'period_from', y.period_from, 'period_to', y.period_to,
                                       'booked_cents', y.booked, 'paid_cents', y.own, 'difference_cents', y.booked - y.own)
-                   order by y.period_from, y.day, y.number, y.id)
+                   order by y.period_from, y.day, public.document_number_key(y.number) collate "C", y.number, y.id)
     into v_closed
     from (select i.id, i.number, i.currency, bp.period_from, bp.period_to, sum(r.cents)::bigint as booked, sum(r.own_cents)::bigint as own,
                  -- the day of the entry; without one, the day of the last payment it lacks

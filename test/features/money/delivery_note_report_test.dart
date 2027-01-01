@@ -26,9 +26,9 @@ void main() {
     lines: {'l1': q('5'), 'l2': q('5')},
   );
 
-  Map<String, Object?> note(GoodsDelivery d) => deliveryNoteReportData(
+  Map<String, Object?> note(GoodsDelivery d, {Map<String, ExactQuantity> credited = const {}}) => deliveryNoteReportData(
     d,
-    goods: (document: (lines: goods, customerCodes: const {}), tracked: const {}),
+    goods: (document: (lines: goods, customerCodes: const {}), tracked: const {}, credited: credited),
     deliveries: [first, second],
     heading: (
       source: 'F-2026-0042',
@@ -53,6 +53,12 @@ void main() {
     expect(data['client_name'], 'Bruno Kessler');
     expect(data['lines'], [
       {'label': 'Mugs', 'qty': '12', 'left': '8'},
+    ]);
+  });
+
+  test('what was credited before it left is not left to deliver on the note', () {
+    expect(note(first, credited: {'l1': q('3')})['lines'], [
+      {'label': 'Mugs', 'qty': '12', 'left': '5'},
     ]);
   });
 

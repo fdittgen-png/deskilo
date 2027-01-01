@@ -22,9 +22,10 @@ void main() {
 
   // #4424 -- nor, in any screen, a value held in minor units divided by a
   // literal 100 to show or prefill it: a yen or a dinar has its own digits.
+  // #5858 -- nor does a package, whose papers and files hold the same amounts.
   test('no screen divides a minor amount by a literal 100', () {
     final hits = scanLines(
-      handWrittenDartFiles('lib/features').where((f) => f.path.contains('/presentation/')),
+      appAndPackageFiles().where((f) => f.path.startsWith('packages/') || f.path.contains('/presentation/')),
       (line) => RegExp(r'\w*Minor!?\s*/\s*100\b').hasMatch(line),
     );
     expect(hits, isEmpty,

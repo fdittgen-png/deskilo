@@ -13,6 +13,12 @@ abstract final class MoneyHelpAnchor {
   /// The card sales of the till, and the movement of the bank that pays them.
   static const moneyBankCards = 'user.money.bank.cards';
 
+  /// A payout of a payment service for payments recorded by hand.
+  static const moneyBankPayouts = 'user.money.bank.payouts';
+
+  /// The owner's own money, put in or taken out by a movement of the bank.
+  static const moneyBankOwn = 'user.money.bank.own';
+
   /// #4512 — the categories an expense is filed under; #4522 — the payment-term profiles; #4529 — the service categories: all kept on the Master data page.
   static const moneyExpenseCategories = 'user.money.expense.categories';
   static const moneyPaymentTermProfiles = 'user.money.payment.term.profiles';

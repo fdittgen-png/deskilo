@@ -7,6 +7,7 @@
 // are the row's actions, the same flows as the list on a phone.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart'
     show Supplier;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -132,10 +133,11 @@ class SuppliersDesk extends ConsumerWidget {
         RecordColumn(
           id: 'number',
           label: l.suppliersFieldNumber,
+          kind: RecordColumnKind.documentNumber,
+          rank: 1,
           staysBeside: false,
           flex: 2,
-          sortKey: (s) => s.number,
-          sortsAsWritten: true,
+          sortKey: (s) => DocumentNumber(s.number),
           cell: (_, s) => Text(s.number),
         ),
         RecordColumn(
@@ -149,7 +151,8 @@ class SuppliersDesk extends ConsumerWidget {
         RecordColumn(
           id: 'open',
           label: l.invoicingColOpen,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 3,
           // One line per currency, never one sum across them.
           cell: (_, s) => Column(
@@ -167,6 +170,8 @@ class SuppliersDesk extends ConsumerWidget {
         RecordColumn(
           id: 'last',
           label: l.suppliersLastPurchase,
+          kind: RecordColumnKind.date,
+          rank: 2,
           staysBeside: false,
           flex: 2,
           sortKey: (s) => standings[s.id]?.lastBillOn ?? DateTime(0),

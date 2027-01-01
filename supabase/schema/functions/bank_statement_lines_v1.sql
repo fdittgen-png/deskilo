@@ -17,6 +17,9 @@ declare
   v_deposits jsonb;
   v_cards jsonb;
   v_back int;
+  v_recorded jsonb := '[]'::jsonb;
+  v_fee_bills jsonb := '[]'::jsonb;
+  v_paid_back int;
 begin
   select s.workspace_id into v_ws from public.bank_statements s where s.id = p_statement_id;
   -- An unknown statement reads as one the caller may not read: the guard turns
@@ -40,6 +43,14 @@ begin
     v_back := (public.setting_value(v_ws, 'bank.card_days_offered') #>> '{}')::int;
     select public.till_cards_open(v_ws, min(greatest(x.booking_date, x.value_date)) - v_back, max(greatest(x.booking_date, x.value_date)))
       into v_cards from public.bank_statement_lines x where x.statement_id = p_statement_id and x.amount_cents > 0;
+  end if;
+  -- the payments recorded by hand its movements could pay out, and the bills their fees could stand in
+  if public.has_permission(v_ws, 'issueInvoices') then
+    v_paid_back := (public.setting_value(v_ws, 'bank.match_window_days') #>> '{}')::int;
+    select public.recorded_payments_open(v_ws, d.first - v_paid_back, d.last), public.fee_bills_open(v_ws, d.first - v_paid_back, d.last + v_paid_back)
+      into v_recorded, v_fee_bills
+      from (select min(greatest(x.booking_date, x.value_date)) as first, max(greatest(x.booking_date, x.value_date)) as last
+              from public.bank_statement_lines x where x.statement_id = p_statement_id and x.amount_cents > 0) d;
   end if;
   v_opens_bills := public.is_owner_of(v_ws) or public.has_permission(v_ws, 'viewFinances')
     or public.has_permission(v_ws, 'managePurchases');
@@ -284,6 +295,7 @@ begin
       -- the money of the till: deposits carried, deposits to match
       || public.bank_line_till_money(l, v_deposits, public.has_permission(v_ws, 'issueInvoices'))
       || public.bank_line_till_cards(l, coalesce(v_cards, '[]'::jsonb), v_back)
+      || public.bank_line_recorded(l, v_recorded, v_fee_bills, v_paid_back, (public.setting_value(v_ws, 'bank.payout_fee_percent') #>> '{}')::int)
       order by l.position)
       from public.bank_statement_lines l
       left join public.bank_statement_candidates(p_statement_id, v_takes_payouts, v_pays_bills) k on k.line_id = l.id

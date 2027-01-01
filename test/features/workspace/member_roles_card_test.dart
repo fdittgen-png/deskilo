@@ -12,6 +12,7 @@
 //   * the role's editor lists the members holding it and gives it too;
 //   * "What you can do here" lists what each role adds;
 //   * with the flag off, the page keeps its single Administrator row.
+import 'dart:async';
 import 'package:deskilo/core/demo/data/workspace_roles_repository.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
@@ -64,12 +65,33 @@ const _administrator = WorkspaceRole(
   builtin: true,
 );
 
+/// A business whose answer to a role change is lost while [loses]; the request is there.
+class _LostRoleChange extends FakeWorkspaceRepository {
+  _LostRoleChange(Map<String, dynamic> flags) : super.withWorkspace(featureFlags: flags);
+
+  bool loses = true;
+  final ids = <String>[];
+
+  @override
+  Future<void> requestRoleChange(
+    String workspaceId, {
+    required String memberId,
+    required bool makeAdmin,
+    required String requestId,
+  }) async {
+    ids.add(requestId);
+    await super.requestRoleChange(workspaceId, memberId: memberId, makeAdmin: makeAdmin, requestId: requestId);
+    if (loses) throw TimeoutException('the answer is lost');
+  }
+}
+
 ({FakeWorkspaceRepository workspace, FakeWorkspaceRoles roles}) _seed({
+  FakeWorkspaceRepository Function(Map<String, dynamic> flags)? made,
   bool viewerOwner = true,
   Map<String, dynamic> flags = const {'customRoles': true},
   Map<String, dynamic> rolePermissions = const {},
 }) {
-  final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: flags)
+  final workspace = (made?.call(flags) ?? FakeWorkspaceRepository.withWorkspace(featureFlags: flags))
     ..myMember = _member('me', owner: viewerOwner, admin: viewerOwner)
     ..otherMembers.addAll([_member('ben'), _member('cara')])
     ..memberNames = {'me': 'Flo', 'ben': 'Ben', 'cara': 'Cara'};
@@ -137,6 +159,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(s.roles.assignments['role-t'], isEmpty);
     expect(find.byKey(MemberRolesCard.chipKeyFor('tresorier')), findsNothing);
+  });
+
+  testWidgets('the Administrator role asked for again after a lost answer is one request', (tester) async {
+    final s = _seed(made: _LostRoleChange.new);
+    final workspace = s.workspace as _LostRoleChange;
+    await _pump(tester, const MemberPage(memberId: 'ben'), workspace: workspace, roles: s.roles);
+    Future<void> ask() async {
+      await _openAddSheet(tester);
+      await tester.tap(find.byKey(const ValueKey('role-assign-administrator')));
+      await tester.pumpAndSettle();
+    }
+
+    await ask();
+    expect(find.textContaining('it is recorded only once'), findsOneWidget);
+    workspace.loses = false;
+    await ask();
+    expect(workspace.ids, hasLength(2));
+    expect(workspace.ids.toSet(), hasLength(1));
+    // answered: asked for once more it is a request of its own
+    await ask();
+    expect(workspace.ids.toSet(), hasLength(2));
   });
 
   testWidgets('the Administrator role goes through the validation quorum',

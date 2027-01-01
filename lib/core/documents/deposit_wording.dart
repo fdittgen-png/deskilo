@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The words an appointment's deposit is named by on its document, as the server writes them (deposit_document_label,
-// 1237): the business's language chooses the words, its country whether the deposit is arrhes. France says Arrhes;
+// 1237): the language of the paper chooses the words, its country whether the deposit is arrhes. France says Arrhes;
 // elsewhere each language keeps its ordinary word for a deposit. The remainder invoice of an appointment that took
 // place names its deposit invoice in the same language (remainder_line_label, 1196), and the cancellation indemnity
 // kept in place of a deposit is worded and exempted as the server words it (indemnity_line_label, indemnity_vat_reason).

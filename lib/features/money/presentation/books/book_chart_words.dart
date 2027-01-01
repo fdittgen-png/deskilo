@@ -36,11 +36,12 @@ String bookRoleLabel(AppLocalizations l10n, BookRole r) => switch (r) {
   BookRole.cash => l10n.bookRoleCash,
   BookRole.cardReceipts => l10n.bookRoleCardReceipts,
   BookRole.cashDifference => l10n.bookRoleCashDifference,
+  BookRole.ownMoney => l10n.bookRoleOwnMoney,
   BookRole.cashReason => l10n.bookRoleCashReason,
 };
 
-/// What a qualifier of the till says beside [role]: which money waits there, or which cash reason it is for, one of the
-/// business's own by its name in [reasons]. Null for one without words, such as the name of a payment provider.
+/// What a qualifier of the till or of own money says beside [role]: which money waits there, which way it went, or which
+/// cash reason it is for, one of the business's own by its name in [reasons]. Null for one without words, such as the name of a payment provider.
 String? tillQualifierLabel(
   AppLocalizations l10n,
   BookRole role,
@@ -51,6 +52,8 @@ String? tillQualifierLabel(
   (BookRole.clearing, 'cash_deposit') => l10n.bookQualifierCashDeposit,
   (BookRole.clearing, 'supplier_bill') => l10n.bookQualifierSupplierBill,
   (BookRole.clearing, 'refused_sale') => l10n.bookQualifierRefusedSale,
+  (BookRole.ownMoney, 'in') => l10n.bookQualifierOwnMoneyIn,
+  (BookRole.ownMoney, 'out') => l10n.bookQualifierOwnMoneyOut,
   (BookRole.cashReason, final code) => cashReasonText(l10n, code, reasons),
   _ => null,
 };
@@ -64,6 +67,7 @@ String bookKindLabel(
   Iterable<CashReason> reasons = const [],
 }) {
   if (qualifier == null) return bookRoleLabel(l10n, role);
+  if ((role, qualifier) == (BookRole.fees, 'bank')) return l10n.expenseCategoryBankCharges; // no provider keeps these
   final group = VatGroup.values.where((g) => g.wire == qualifier).firstOrNull;
   final words = group == null ? tillQualifierLabel(l10n, role, qualifier, reasons: reasons) ?? qualifier : vatGroupName(l10n, group);
   return '${bookRoleLabel(l10n, role)} · $words';

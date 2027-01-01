@@ -2,6 +2,7 @@
 //
 // A visit to the Demo without its pages: the real session and, one after the other, the container of each person the
 // visitor looks as. What a test finds after "View as" is what the next person finds.
+import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
@@ -27,6 +28,9 @@ class DemoVisit {
 
   final DemoJourney _journey;
   ProviderContainer? _container;
+
+  /// The records of the session as it stands.
+  DemoFixture get fixture => _journey.fixture;
 
   /// Looks as [persona]: the container before is gone and a new one stands over the same session, as "View as" does.
   /// [more] overrides what only this look needs, such as the rights of a person the Demo does not have.

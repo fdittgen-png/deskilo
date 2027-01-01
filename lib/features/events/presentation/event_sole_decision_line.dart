@@ -4,6 +4,7 @@
 // how much, on which document or on which kind of request.
 import '../../../core/i18n/money_format.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../l10n/dictionary_labels.dart';
 import '../domain/event_payload_from_json.dart';
 import '../domain/sole_decision_from_json.dart';
 import '../domain/workspace_event.dart';
@@ -12,7 +13,7 @@ import 'event_labels.dart';
 /// The line of a sole_decision [event] of [actor]; [currency] writes the amounts of the business.
 String soleDecisionLine(AppLocalizations l10n, WorkspaceEvent event, String actor, MoneyFormat currency) {
   final decided = SoleDecisionNotice.fromJson(event.payload);
-  final what = l10n.soleDecisionWhat(decided.kind);
+  final what = l10n.soleDecisionLabel(decided.kind);
   // a document in another currency keeps its own
   final amount = switch (decided.amountCents) {
     final cents? => currency.inCurrency(decided.currency).formatMinor(cents),

@@ -2,8 +2,8 @@
 //
 // #3605 (the title half of #3613) — the window's, or the browser tab's,
 // title names where the person is: "place — business — DesKilo"; with no
-// business selected "place — DesKilo"; a page with no place in the business's
-// navigation (a public page) the app's name alone; an account page its own
+// business selected "place — DesKilo"; a page the person's menu has no entry
+// for, its own name; a public page the app's name alone; an account page its own
 // name (#4795 row 13), "Assistants — DesKilo". The same
 // rule on the desk and off it, so a tab on a phone reads as a window does.
 // The place is the one the desk's breadcrumb names (desk_frame.dart).
@@ -57,11 +57,12 @@ class _Title extends ConsumerWidget {
     // A page of the business is named by its place in the navigation; an account page (#4795 row 13) by its own
     // name, as its bar shows it. A public page keeps the app's name alone.
     final place = switch (chrome) {
-      // #3789 — the window's title is the breadcrumb's last crumb.
+      // #3789 — the window's title is the breadcrumb's last crumb; the page's own name where this person's menu, or a
+      // phone's, has no entry for it.
       RouteChrome.desk => withPageName(
         deskPlaceOf(context, ref, GoRouter.of(context), path).crumbs,
         pageName,
-      ).lastOrNull?.label,
+      ).lastOrNull?.label ?? pageName,
       RouteChrome.account => pageName,
       _ => null,
     };

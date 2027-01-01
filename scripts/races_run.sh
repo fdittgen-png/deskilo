@@ -9,9 +9,10 @@
 # side by side, RACE_JOBS at a time, each on a copy of the database that no other
 # script uses meanwhile (scripts/lib/db_copies.sh).
 #
-# One of the list has a single session: scripts/posted_documents_check.sh, two
-# minutes of work that would lengthen any job as a step of its own. Here it works
-# while the others wait.
+# Two of the list have a single session: scripts/posted_documents_check.sh, two
+# minutes of work that would lengthen any job as a step of its own, and
+# scripts/made_up_days_check.sh, half a minute on a merge and some minutes in the
+# nightly run. Here they work while the others wait.
 #
 # The nightly run also starts the check of sizes, some minutes of one session. It
 # measures how long a call takes, so it starts when all the others are done.
@@ -32,6 +33,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 # is missing here fails test/tool/races_run_test.dart.
 ALL='
 scripts/posted_documents_check.sh
+scripts/made_up_days_check.sh
 scripts/stock_transfer_race.sh
 scripts/snapshot_concurrency_check.sh
 scripts/db_race_check.sh
@@ -40,6 +42,8 @@ scripts/concurrency_check.sh
 scripts/hmrc_recovery_race.sh
 scripts/invoice_goods_race.sh
 scripts/invoice_twice_race.sh
+scripts/number_boundary_race.sh
+scripts/money_twice_race.sh
 scripts/session_timetable_race.sh
 scripts/session_price_race.sh
 scripts/session_sale_share_race.sh
@@ -76,6 +80,7 @@ scripts/business_move_in_check.sh
 scripts/business_move_switch_check.sh
 scripts/business_rest_race.sh
 scripts/workspace_clock_race.sh
+scripts/vat_rates_race.sh
 scripts/purchase_decision_race.sh
 scripts/credit_move_match_race.sh
 scripts/order_deposit_race.sh

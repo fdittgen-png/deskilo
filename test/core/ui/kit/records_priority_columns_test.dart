@@ -31,7 +31,7 @@ List<RecordColumn<String>> _columns() => [
   RecordColumn(
     id: 'amount',
     label: 'Amount',
-    numeric: true,
+    kind: RecordColumnKind.number,
     cell: (_, r) => Text(r),
   ),
   RecordColumn(

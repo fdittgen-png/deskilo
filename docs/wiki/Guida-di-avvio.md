@@ -234,6 +234,12 @@ La guida alla configurazione resta nel menu, sotto **Configurare lo spazio** > *
 
 La guida dice anche se quella prima prenotazione o fattura è davvero possibile. Una frase come **Può ricevere la Sua prima prenotazione.** significa che DesKilo lo ha appena verificato. Altrimenti la guida nomina l’unica cosa che manca, per esempio **Tutte le lezioni sono al completo.**, con il pulsante per la pagina in cui rimediare. **Impossibile verificare** significa che per ora nessuno lo sa, quindi non è un sì: tocchi **Riprova**. La stessa frase si trova nella panoramica e in **Controlla e apri**.
 
+Quando tutto il necessario è fatto, **Controlla e apri** ha il pulsante **Aprire**. Un’attività di prova senza lato reale diventa essa stessa quella reale: DesKilo chiede **Dichiarare reale questo spazio?** e, dopo il Suo sì, la pagina dice **Questa attività è aperta.** Può farlo solo il proprietario o un comproprietario.
+
+- I dati di esempio devono sparire prima. Finché ce ne sono, la pagina lo dice e ha **Cancella i dati di esempio** al posto del pulsante.
+- Un’attività che ha avuto una volta una data scelta resta di prova. Inizi davvero con una nuova.
+- In una coppia, il lato di prova resta di prova. **Aprire** La porta al lato reale, dove sceglie in [Distribuzione](https://fdittgen-png.github.io/deskilo/#/deployment) che cosa copiare. Se **Distribuzioni** è disattivata lì, tocchi prima **Attivare**.
+
 Vuole conoscere la strada più breve verso uno spazio prenotabile. L’app tiene un elenco di preparazione chiamato **Configurazione di questo spazio** e, nella schermata Prenota, indica ai proprietari che cosa manca con «Prima che qualcuno possa prenotare qui».
 
 *Che cosa deve esserci prima della prima prenotazione*
@@ -301,7 +307,7 @@ Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si
 | Modello | Che cosa configura |
 |---|---|
 | Un piccolo spazio | Due piani, quattro scrivanie, otto posti, nient’altro: abbastanza per prenotare, scansionare ed esplorare fin dal primo minuto. |
-| Association de coworking (France) | Mezze giornate 7:00–13:00 e 13:00–19:00, dal lunedì al venerdì, giorni festivi, iscrizioni al 50 % e al 100 %, due carnet prepagati di mezze giornate (10 e 20), ruoli del consiglio (tesoriere, segretario, responsabile della sala), un calendario per le convalide e due piani pronti per le prenotazioni. Imposta inoltre la lingua dello spazio sul francese e il regime IVA su *non soggetto a IVA*; vengono rinominate solo tre parole (Place, Étage, Réservations). Il nome del modello è in francese in tutte le lingue dell’app. |
+| Association de coworking (France) | Mezze giornate 7:00–13:00 e 13:00–19:00, dal lunedì al venerdì, giorni festivi, iscrizioni al 50 % e al 100 %, due carnet prepagati di mezze giornate (10 e 20), ruoli del consiglio (tesoriere, segretario, responsabile della sala), un calendario per le convalide e due piani pronti per le prenotazioni. Vengono rinominate solo tre parole (Place, Étage, Réservations). La lingua e la posizione IVA le indica Lei. È proposto in Francia; altrove si trova sotto **Mostra tutto**, e i suoi prezzi in euro restano fuori se conta in un'altra valuta. Il nome del modello è in francese in tutte le lingue dell’app. |
 | Studio di yoga e movimento | Una sala, tre lezioni, un corso per principianti, lezioni individuali, una lezione di prova e un carnet da dieci lezioni. |
 | Studio su appuntamento | Una sala trattamenti, il primo appuntamento e quello di controllo, uno più lungo, uno in video e un ciclo di sei trattamenti. |
 | Salone di parrucchiere | Due poltrone e cinque appuntamenti dal taglio al colore, aperto dal martedì al sabato. |
@@ -316,6 +322,8 @@ Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si
 - Applicare un modello a uno spazio che ha già delle tariffe sostituisce le sue fasce di tariffa: lo usi su uno spazio nuovo.
 - Le sei configurazioni fatte per un genere di attività sono scritte nella lingua in cui Lei crea lo spazio. Dopo può rinominare tutto.
 - Non contengono alcun prezzo né alcuna persona. Ciò che non ha un prezzo resta disattivato finché non ne fissa uno, e alla fine della creazione legge che cosa resta da fare: i Suoi prezzi, e chi tiene le lezioni o gli appuntamenti.
+- Ogni configurazione funziona in ogni paese. Se l’app non conosce i giorni festivi del Suo, lo dice alla fine e La porta ai giorni di apertura; i giorni di chiusura di un altro paese restano fuori e vengono nominati.
+- Usata in un'attività che esiste già, una configurazione non cambia né la posizione IVA confermata né la lingua.
 - Può prenderne una anche più tardi, nella [biblioteca del Suo spazio](Guida-utente#biblioteca-degli-spazi). Ciò che ha già con lo stesso nome resta com'è, con il suo prezzo.
 - Quando c'è una versione più recente di ciò che ha preso, la biblioteca lo dice. Nulla si aggiorna da solo.
 
@@ -562,7 +570,7 @@ Vuole che lo spazio sia chiuso nei giorni festivi, senza che nessuno li prenoti 
 
 **Da sapere**
 
-- Esistono elenchi di giorni festivi integrati per la Francia e la Germania. Per gli altri paesi attivi *Giorni festivi* e *Importa i giorni festivi* (dati aperti, serve una connessione). Non viene creato nulla prima che Lei confermi.
+- Esistono elenchi di giorni festivi integrati per la Francia e la Germania. Per gli altri paesi l’app lo dice e La porta avanti: all’importazione se *Importa i giorni festivi* è attivo (dati aperti, serve una connessione), altrimenti aggiunge i giorni uno per uno. Non viene creato nulla prima che Lei confermi.
 - Una prenotazione in un giorno di chiusura viene rifiutata, e la planimetria mostra il giorno come chiuso con il suo motivo.
 - Un giorno già chiuso resta com'è: se lo aggiunge di nuovo, l'app lo dice, e **Aggiungi i giorni festivi** indica quanti giorni ha creato e quanti c'erano già. Ognuno legge i nomi dei giorni festivi nella propria lingua.
 - I mesi già fatturati vengono saltati, quindi aggiunga i giorni di chiusura prima della chiusura del mese.
@@ -1570,6 +1578,7 @@ In questo capitolo:
 - La Sua identità legale e le domande da portare al commercialista
 - Fatturazione manuale o automatica, solleciti e IVA in breve
 - Le decisioni economiche che non si possono annullare e come provarle senza rischi
+- Un mese reale dal primo all'ultimo giorno, e come tornare al sistema precedente
 
 <!-- anchor: setup.money.decide -->
 ### Decida prima: i membri pagano e chi emette le fatture
@@ -1975,6 +1984,87 @@ Prova una volta l'intera routine economica, senza nulla di reale in gioco.
 Un primo mese già visto e un elenco di domande risolte prima che costino qualcosa.
 
 **Vedi anche:** [I due ambienti](Guida-utente#uno-spazio-ha-due-lati) · [Esportazioni contabili](Guida-utente#esportazioni-contabili)
+
+<!-- anchor: setup.money.real-month -->
+### Un mese reale, dal primo all'ultimo giorno
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Lei gestisce la Sua attività con DesKilo per un mese intero e vuole sapere che cosa fare in quale giorno. Non serve conoscere la contabilità. Che cosa deve fare la Sua attività glielo dice il commercialista.
+
+Le pagine per la banca, gli acquisti e il magazzino ci sono quando le loro funzioni sono attive: vedi [Funzionalità](Guida-utente#un-interruttore-di-funzionalità). Provi prima il mese in uno spazio di prova, come in [una prova sicura](#una-prova-sicura-in-uno-spazio-di-prova).
+
+<!-- anchor: setup.money.real-month.before -->
+#### Prima del primo giorno
+
+Una fattura non cambia più una volta emessa. Perciò queste cose vengono prima:
+
+1. Inserisca l'indirizzo e la partita IVA della Sua attività in [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+2. Se applica l'IVA, prepari le Sue aliquote: vedi [Impostare le aliquote](Guida-utente#impostare-le-aliquote).
+3. Apra i Suoi articoli uno per uno e guardi l'aliquota IVA di ciascuno. Un nuovo articolo comincia con l'aliquota dell'ultimo articolo creato. Se era un libro con un'aliquota ridotta, anche la tazza creata dopo comincia con l'aliquota ridotta.
+4. Aggiunga il Suo conto bancario: vedi [Conti bancari](Guida-utente#conti-bancari).
+5. Guardi il **Prossimo numero** delle Sue fatture in [Serie di numerazione](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences). La pagina non ha un campo per un altro numero iniziale. Se prima faceva le fatture con un altro programma, inserisca un **Prefisso** che lì non ha mai usato. Così nessun numero esiste due volte.
+6. Se tiene la contabilità qui: indichi la forma giuridica e il numero di registrazione in [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity), perché il file contabile ha bisogno di entrambi. Poi apra [Contabilità](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart), aggiunga un conto per le spese della Sua banca (627000 in Francia) e lo scelga per **Spese bancarie** in **Tipi di scrittura**. Senza, si trovano fra tutti gli altri costi.
+
+<!-- anchor: setup.money.real-month.day -->
+#### Ogni giorno
+
+- *Vende qualcosa.* Faccia la fattura lo stesso giorno. Per la merce, scelga l'articolo sotto **Venduto dalle scorte**: esce così dal magazzino con la fattura. Vedi [Una fattura cliente senza mese](Guida-utente#una-fattura-cliente-senza-mese).
+- *Un cliente paga con la carta* e il Suo fornitore di pagamenti non è collegato a DesKilo. Lasci aperta la fattura finché il denaro del fornitore non è sul Suo estratto conto. Lì salda la fattura e registra la commissione del fornitore in un solo passaggio. Se prima tocca **Pagamento ricevuto** sulla fattura, la commissione non viene registrata con essa.
+- *Arriva della merce.* Registri la consegna sul suo ordine, poi la fattura del fornitore. Vedi [Registrare una consegna](Guida-utente#registrare-una-consegna).
+- *Torna della merce.* Apra la fattura, tocchi **Altro**, poi **Emetta una nota di credito**, e indichi dove va la merce. Vedi [Note di credito](Guida-utente#note-di-credito).
+
+<!-- anchor: setup.money.real-month.week -->
+#### Ogni settimana
+
+1. Scarichi dalla Sua banca il file con i movimenti. Apra [Estratti conto](https://fdittgen-png.github.io/deskilo/#/money/bank) e tocchi **Importa un estratto**.
+2. Scorra i movimenti finché ognuno non ha il suo posto. Il denaro in entrata paga una fattura aperta, quello in uscita la fattura di un fornitore. Tutto il resto è sotto **Non è una fattura**, per esempio le spese bancarie. Vedi [Assegnare i movimenti bancari](Guida-utente#assegnare-i-movimenti-bancari). Anche il denaro proprio versato o prelevato è lì: vedere [Denaro proprio versato o prelevato](Guida-utente#denaro-proprio-versato-o-prelevato).
+3. Se un fornitore di pagamenti ha trattenuto la sua commissione, scelga le fatture che quel denaro paga. Poi spunti la riga che indica la commissione, per esempio **La banca ha trattenuto una commissione di 2,59 €**.
+4. Se non sa che cosa sia un movimento, lo metta da parte come **Da chiarire** e si informi.
+5. Apra [Fatturazione](https://fdittgen-png.github.io/deskilo/#/invoices) e guardi **Aperte**. Solleciti chi è in ritardo: vedi [Condividere i solleciti](Guida-utente#condividere-i-solleciti).
+6. Guardi **Da pagare** in [Acquisti](https://fdittgen-png.github.io/deskilo/#/money/purchases) e paghi presso la Sua banca ciò che è in scadenza. Il pagamento compare sul Suo prossimo estratto conto, e lì lo assegna alla fattura.
+
+> **Attenzione** Un movimento messo da parte non è nei libri. Vale per ogni tipo, anche per **Privato**. Il commercialista deve saperlo.
+
+<!-- anchor: setup.money.real-month.end -->
+#### Alla fine del mese
+
+1. Importi l'ultimo estratto conto. Il **Saldo finale** che DesKilo mostra prima dell'importazione deve essere quello indicato dalla Sua banca.
+2. Legga che cosa Le devono ancora i clienti e che cosa Lei deve ancora ai fornitori. Confronti entrambi con le Sue carte.
+3. Conti il magazzino e lo confronti con [il valore del magazzino](Guida-utente#valore-del-magazzino-e-origine-della-merce). Se una cifra è sbagliata, la corregga con un conteggio: vedi [Resi, correzioni e conteggi](Guida-utente#resi-correzioni-e-conteggi).
+4. Faccia controllare il mese a DesKilo: vedi [Il periodo quadra?](Guida-utente#il-periodo-quadra).
+5. Apra [Dichiarazione IVA](https://fdittgen-png.github.io/deskilo/#/vat-declarations), scelga il mese e tocchi **Prepara**. Legga l'IVA sulle vendite, l'IVA da detrarre e l'importo da pagare, e li confronti con le Sue fatture e con quelle dei fornitori. DesKilo non invia nulla all'amministrazione fiscale.
+6. Apra [Contabilità](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart), vada a **Registri ed esportazione** e crei il file contabile. Contiene l'anno fino a oggi, non solo il mese. La prima volta la pagina Le pone alcune domande: vedi [La contabilità](Guida-utente#la-contabilità).
+
+*Solo in Francia:* il file contabile si chiama FEC. L'IVA sui beni conta nel giorno della consegna, quella sui servizi nel giorno in cui il cliente paga, salvo che Lei abbia scelto diversamente. Perciò l'IVA di un mese può differire da quella delle sue fatture: vedi [Beni e servizi in Francia](Guida-utente#beni-e-servizi-in-francia).
+
+<!-- anchor: setup.money.real-month.accountant -->
+#### Che cosa riceve il commercialista
+
+- Il file contabile.
+- Le Sue fatture e quelle dei fornitori. Una fattura di un fornitore inserita a mano contiene le cifre e non la carta: consegni anche la carta o il PDF.
+- Gli estratti conto: **Scarica il file originale** si trova accanto a ciascuno.
+- L'elenco dei movimenti messi da parte. È nel **Rapporto di riconciliazione bancaria**, che apre da ogni estratto conto.
+
+Una cosa DesKilo non la registra e la fa il commercialista: le commissioni trattenute da un fornitore di pagamenti, quando ha messo da parte il suo versamento.
+
+Chieda al commercialista ogni quanto desidera ricevere tutto questo e se manca qualcosa.
+
+<!-- anchor: setup.money.real-month.back -->
+#### Se torna al sistema precedente
+
+1. Scelga l'ultimo giorno con DesKilo, meglio l'ultimo giorno di un mese. Il sistema precedente riprende dal giorno dopo. Chieda al commercialista se quel giorno va bene.
+2. Disattivi ciò che parte da solo: **Emetti automaticamente** nel [Calendario di fatturazione](Guida-utente#calendario-di-fatturazione) e [Solleciti automatici](Guida-utente#solleciti-automatici).
+3. Concluda il mese come descritto sopra, con il file contabile.
+4. Nel [Registro fatture](https://fdittgen-png.github.io/deskilo/#/invoice-register), tocchi **Esportazione contabile** e salvi l'**Archivio dell'esercizio (zip)**. Contiene le Sue fatture in PDF, il loro elenco e i rapporti sui Suoi estratti conto.
+5. Salvi gli altri dati con **Esporta i dati (Excel)**: vedi [Esportare i dati](Guida-utente#esportare-i-dati-excel). Le fatture dei fornitori inserite a mano ci sono con le loro cifre. Scarichi anche i file della banca.
+6. Inserisca nel sistema precedente ciò che i clienti Le devono ancora e ciò che Lei deve ancora, ogni importo con il numero che ha già.
+
+Le fatture emesse restano in DesKilo e conservano il loro numero. Non le rifaccia nel sistema precedente: il cliente avrebbe due fatture per una sola vendita. Se una è sbagliata, la corregga in DesKilo con una nota di credito.
+
+> **Attenzione** L'archivio dell'esercizio e il file contabile contengono un solo anno: l'ultimo con una fattura o una vendita in cassa. Salvi entrambi prima della prima fattura di un nuovo anno.
+
+**Vedi anche:** [Che cosa consegna al commercialista](#che-cosa-consegna-al-commercialista) · [Ciò che non si può annullare](#ciò-che-non-si-può-annullare) · [Esportazioni contabili](Guida-utente#esportazioni-contabili)
 
 <!-- anchor: setup.notify.overview -->
 ## Informare le persone
@@ -2385,7 +2475,9 @@ L'app consente a un assistente come Claude o ChatGPT di agire per un membro tram
 | Il membro | Ogni membro | Chiede una volta l'approvazione e sceglie questo spazio. |
 | Una richiesta con effetti | Il membro, sul proprio dispositivo | Conferma la richiesta esatta, che segue comunque le Sue regole di convalida. |
 
-L'assistente di un membro lavora sui dati di quel membro: trovare e descrivere i posti liberi, preferiti e valutazioni, prenotare, modificare o annullare la propria prenotazione, chiedere di eliminare una prenotazione iniziata, fare check-in e check-out, leggere il proprio estratto conto e le proprie fatture, elencare e risolvere le convalide richieste. Alcune richieste (emissione di fattura, annullamento di fattura, rimborso, cambio di stato di un membro, quota di abbonamento) sono riservate al personale: richiedono i diritti del personale, la conferma della persona nell'app e poi le Sue regole di convalida. Non esiste alcuna operazione che configuri uno spazio: non può attivare una funzione, impostare una tariffa, cambiare un ruolo né costruire una planimetria. Non può configurare lo spazio al posto Suo e agisce solo entro ciò che Lei espone.
+L'assistente di un membro lavora sui dati di quel membro: trovare e descrivere i posti liberi, preferiti e valutazioni, prenotare, modificare o annullare la propria prenotazione, chiedere di eliminare una prenotazione iniziata, fare check-in e check-out, leggere il proprio estratto conto e le proprie fatture, elencare e risolvere le convalide richieste. Alcune richieste (emissione di fattura, annullamento di fattura, rimborso, cambio di stato di un membro, quota di abbonamento) sono riservate al personale: richiedono i diritti del personale, la conferma della persona nell'app e poi le Sue regole di convalida.
+
+Un assistente può anche aiutare a configurare il Suo spazio, per una persona che può modificare queste impostazioni. Dice a che punto è la configurazione, spiega un passo e propone modifiche: i livelli e le aggiunte sotto **Che cosa fa la Sua attività**, il fuso orario, la lingua e l'indirizzo, gli orari di apertura e i giorni di chiusura, i diritti quotidiani dei membri, un invito, un nuovo piano di abbonamento, la numerazione dei documenti e il conto bancario. Nulla cambia prima che quella persona confermi nell'app proprio quella modifica. Per questo, in [Che cosa possono fare gli assistenti](Guida-utente#che-cosa-possono-fare-gli-assistenti-in-uno-spazio), spunti ciò in cui può aiutare sotto **Configurazione dello spazio** e, per un piano di abbonamento o il conto bancario, sotto **Finanze**, e scelga **Tutto lo spazio**. Un assistente non può creare un'attività, inserire l'identità legale o le aliquote IVA, stabilire prezzi, servizi o l'orario dei corsi, concedere un altro diritto né disegnare la planimetria, e non accetta mai una password o una chiave. Agisce solo entro ciò che Lei espone.
 
 **Da sapere**
 

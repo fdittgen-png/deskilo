@@ -126,6 +126,7 @@ Future<void> _openDate(WidgetTester tester, String service) async {
     from: DateTime(day.year, day.month, day.day - 7),
     last: DateTime(day.year, day.month, day.day + 7),
     today: DateTime(day.year, day.month, day.day - 1),
+    now: DateTime.utc(day.year, day.month, day.day - 1),
     calendar: _calendar,
   );
   final ahead = classesAhead([session], const [], facts);
@@ -169,6 +170,7 @@ Future<void> _published(WidgetTester tester, List<String> services) async {
         from: activityStart,
         last: activityStart,
         today: activityStart,
+        now: activityStart,
         calendar: _calendar,
       )),
       workspaceId: _ws,

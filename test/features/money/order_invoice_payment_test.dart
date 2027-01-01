@@ -76,7 +76,7 @@ Invoice _invoice(String id, {String source = 'standalone', int totalMinor = 2400
       'source': source,
       'payment_method': method?.wireName,
       'lines': const <Object?>[],
-    });
+    }, clock: (at) => at);
 
 /// [amountMinor] paid on [invoice] by bank transfer, [on] this day.
 InvoicePaymentRequest _paymentOf(Invoice invoice, int amountMinor, {required DateTime on}) => InvoicePaymentRequest(

@@ -8,6 +8,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -106,7 +108,7 @@ class _DeliveryDoorState extends ConsumerState<_DeliveryDoor> {
 
   Future<void> _deliverAndSay() async {
     final l10n = context.l10n;
-    final material = MaterialLocalizations.of(context);
+    final month = appFormatOf(context).dates(DateShape.monthYear).format;
     final commands = ref.read(accountingConnectionCommandProvider);
     final today = ref.read(clockProvider).now();
     setState(() => _running = true);
@@ -123,7 +125,7 @@ class _DeliveryDoorState extends ConsumerState<_DeliveryDoor> {
     ref
       ..invalidate(accountingTransfersProvider)
       ..invalidate(accountingConnectionsProvider);
-    final said = ok ? _said(l10n, run, material.formatMonthYear) : null;
+    final said = ok ? _said(l10n, run, month) : null;
     if (said == null) return;
     if (said.fine) {
       AppSnack.success(context, said.text);

@@ -84,7 +84,7 @@ void main() {
 
   test('every joined read in lib/ names its relation where the server has a choice', () {
     final reads = SourceReads({
-      for (final f in handWrittenDartFiles('lib')) f.path.replaceAll(r'\', '/'): f.readAsStringSync(),
+      for (final f in appAndPackageFiles()) f.path.replaceAll(r'\', '/'): f.readAsStringSync(),
     }, known: {
       // One column for each rule an activity can have, listed by the enum.
       'lib/features/money/data/supabase_service_category_repository.dart:_activity':

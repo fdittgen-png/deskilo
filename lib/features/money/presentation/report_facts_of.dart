@@ -12,6 +12,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/state/settled_value.dart';
+import '../../../core/time/business_day.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/work_hours.dart';
 import '../../../l10n/app_localizations.dart';
@@ -35,12 +36,20 @@ import '../providers/payment_term_profile_providers.dart';
 import 'bill_words.dart';
 import 'document_policies.dart';
 
+/// Now, on the clock of the open business: a paper is dated with the business's day, whatever the device's is. Read when
+/// the paper is made and never kept, so neither another business's zone nor the date a test business was set to stays. A
+/// business that could not be read again keeps its zone; the one left while another opens does not lend its own.
+DateTime paperNowOf(WidgetRef ref) => onBusinessClock(
+      ref.read(clockProvider).now(),
+      ref.read(currentWorkspaceProvider).shownRead(keep: true).value?.timezone,
+    );
+
 /// The agreement's facts of [memberId] as they stand now, for a preview; throws while one of its reads has not answered.
 AgreementFacts agreementFactsOf(WidgetRef ref, String memberId) =>
     ref.read(agreementFactsProvider(memberId)).requireValue;
 
 PaymentsFacts paymentsFactsOf(WidgetRef ref, String period) => PaymentsFacts(
-      now: ref.read(clockProvider).now(),
+      now: paperNowOf(ref),
       workspace: ref.read(currentWorkspaceProvider).value,
       me: ref.read(myMemberProvider).value,
       ledger: ref.read(myLedgerProvider).requireValue,
@@ -51,7 +60,7 @@ PaymentsFacts paymentsFactsOf(WidgetRef ref, String period) => PaymentsFacts(
 WorkspaceFacts workspaceFactsOf(WidgetRef ref, AppLocalizations l10n) {
   final levels = ref.read(levelsProvider).requireValue;
   return WorkspaceFacts(
-    now: ref.read(clockProvider).now(),
+    now: paperNowOf(ref),
     workspace: ref.read(currentWorkspaceProvider).value,
     association: ref.read(sellerIsAssociationProvider),
     levels: levels,
@@ -86,7 +95,7 @@ Future<AgreementFacts> readAgreementFacts(WidgetRef ref, String memberId) async 
 /// #3680 — the payments letter's facts READ, as [readAgreementFacts].
 Future<PaymentsFacts> readPaymentsFacts(WidgetRef ref, String period) async =>
     PaymentsFacts(
-      now: ref.read(clockProvider).now(),
+      now: paperNowOf(ref),
       workspace: ref.read(currentWorkspaceProvider).value,
       me: ref.read(myMemberProvider).value,
       ledger: await ref.read(myLedgerProvider.future),
@@ -143,7 +152,7 @@ Future<WorkspaceFacts> readWorkspaceFacts(
   // #4522 -- the profiles every print awaits first: the report states the business's terms in force
   await readDocumentPolicies(ref);
   return WorkspaceFacts(
-    now: ref.read(clockProvider).now(),
+    now: paperNowOf(ref),
     workspace: ref.read(currentWorkspaceProvider).value,
     association: ref.read(sellerIsAssociationProvider),
     levels: levels,
@@ -166,7 +175,7 @@ Future<WorkspaceFacts> readWorkspaceFacts(
 }
 
 ReminderFacts reminderFactsOf(WidgetRef ref, Invoice invoice) => ReminderFacts(
-      now: ref.read(clockProvider).now(),
+      now: paperNowOf(ref),
       workspace: ref.read(currentWorkspaceProvider).value,
       memberTerms: memberTermsFor(ref, invoice.memberId),
       balance: invoiceBalanceFor(ref, invoice),
@@ -187,7 +196,7 @@ InvoiceBalance invoiceBalanceFor(WidgetRef ref, Invoice invoice) =>
 SampleInvoiceFacts sampleInvoiceFactsOf(WidgetRef ref, {SellerDraft? seller}) {
   final workspace = ref.read(currentWorkspaceProvider).value;
   return SampleInvoiceFacts(
-    now: ref.read(clockProvider).now(),
+    now: paperNowOf(ref),
     workspace: workspace,
     seller: seller,
     vatPercent: sampleVatPercentOf(

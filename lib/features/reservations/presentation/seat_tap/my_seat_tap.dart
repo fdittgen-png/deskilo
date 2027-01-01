@@ -107,6 +107,8 @@ Future<void> openMySeat(
       scope.errorText(l10n, e, l10n.workspaceGenericError),
       replace: true,
     );
+    // refused: somebody may have been faster, so what the page shows is read again
+    invalidateBookingData(ref);
     return;
   }
   // #4157 — a later switch does not make its answer the new context's.

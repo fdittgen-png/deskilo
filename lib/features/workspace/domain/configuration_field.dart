@@ -17,6 +17,9 @@ enum ConfigurationField {
   sessions(['sessions']),
   covers(['covers']),
   tags(['tags']),
+  vatStatus(['vat_regime']),
+  language(['default_locale']),
+  accessory(['accessory']),
 
   /// A field this app has no word for: told as another detail.
   unknown([]);
@@ -73,6 +76,7 @@ const _partOfTable = <String, DeploymentEntity?>{
   'business_settings': DeploymentEntity.businessSettings,
   'session_settings': DeploymentEntity.sessionSettings,
   'sites': DeploymentEntity.sites,
+  'number_sequences': DeploymentEntity.numberSequences,
 };
 
 /// The part of a configuration the rows of [table] belong to; null for a table this app does not know.
