@@ -4,10 +4,9 @@
 // decision taken alone and the account of own money. Read at each booking, so a changed setting counts at once.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../features/money/providers/book_profile_providers.dart';
 import '../data/bank_statement_repository.dart';
+import '../data/book_profile_repository.dart';
 import '../data/demo_bank_domain.dart' show BankOwnAccount, TillCardDay, TillDeposit;
-import '../data/demo_own_money_account.dart';
 import '../data/purchase_repository.dart';
 import '../data/purchases/demo_purchase_tax.dart' show demoInputVatOn;
 import '../demo_fixture.dart';
@@ -19,11 +18,17 @@ import 'demo_space_till_ports.dart';
 FakePurchaseRepository demoOpenPurchases(Ref ref, DemoFixture fixture) =>
     demoPickSpace(ref, demoMapSpaces(fixture.stores, (s) => s.buying)).purchases;
 
-/// [bank], booking a cost under the rules of the open space, whose bills are [purchases].
+/// The books of the space of [fixture] that is open.
+FakeBookProfileRepository demoOpenBooks(Ref ref, DemoFixture fixture) =>
+    demoPickSpace(ref, demoMapSpaces(fixture.stores, (s) => s.books));
+
+/// [bank], booking a cost and own money under the rules of the open space, whose bills are [purchases] and whose books are
+/// [books].
 FakeBankStatementRepository demoBankWithEntries(
   Ref ref,
   FakeBankStatementRepository bank,
   FakePurchaseRepository purchases,
+  FakeBookProfileRepository books,
 ) {
   String open() => ref.read(currentWorkspaceProvider).value?.id ?? 'ws-1';
   return bank
@@ -36,10 +41,9 @@ FakeBankStatementRepository demoBankWithEntries(
     ..requireCostAlone = ((cents) => purchases.requireCostAlone(open(), cents))
     ..ownMoneyAccount = ({required isMoneyIn, required day}) async =>
         ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.accountingBook)
-        ? demoOwnMoneyAccount(
-            ref.read(bookProfileRepositoryProvider),
-            workspaceId: open(),
-            siteId: (await ref.read(sitesProvider.future)).where((s) => s.isDefault).firstOrNull?.id,
+        ? books.ownMoneyAccount(
+            open(),
+            (await ref.read(sitesProvider.future)).where((s) => s.isDefault).firstOrNull?.id,
             isMoneyIn: isMoneyIn,
             day: day,
           )

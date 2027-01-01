@@ -8307,7 +8307,7 @@ abstract class AppLocalizations {
   /// **'Out of the bank'**
   String get biBankOutflowsTitle;
 
-  /// Analytics, under what entered or left an account: the owner's own money put in or taken out, which the figure leaves out.
+  /// Analytics, under what entered or left an account: the owner's own money put in or taken out, which the figure leaves out; the amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'{amount} of the owner\'s own money, not counted here.'**

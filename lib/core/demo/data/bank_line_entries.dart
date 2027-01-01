@@ -68,7 +68,8 @@ mixin DemoBankLineEntries implements BankStatementRepository {
     switch (line.status) {
       case BankLineStatus.review || BankLineStatus.duplicate:
         demoBankRefuse(DkCode.dkb02, 'this movement is to review, or a duplicate: nothing is booked from it');
-      case BankLineStatus.setAside when ownMoney && line.setAside?.kind == BankSetAsideKind.private && line.pairedLine == null:
+      case BankLineStatus.setAside
+          when ownMoney && line.setAside?.kind == BankSetAsideKind.private && line.pairedLine == null:
         break;
       case BankLineStatus.payout || BankLineStatus.setAside:
         demoBankRefuse(DkCode.dkb01, 'this movement was decided meanwhile: reopen it first');

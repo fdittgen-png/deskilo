@@ -81,7 +81,7 @@ void main() {
     final corrected = accountMapValueOf(fields, 'coa', row);
     expect((corrected.account, corrected.legalForms, corrected.accountType), ('455100', row.legalForms, 'liability'));
     final typed = accountMapValueOf(fields, 'coa', null);
-    expect((typed.legalForms, typed.accountType), (isEmpty, ''));
+    expect([...typed.legalForms, typed.accountType], ['']);
   });
 
   test('the suggested account serves nothing else in its chart', () {

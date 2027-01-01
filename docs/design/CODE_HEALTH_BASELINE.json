@@ -10,9 +10,7 @@
 
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
 
-      "lib/features/workspace/domain/workspace_feature.dart": 549,
-
-      "packages/deskilo_tax_reference/lib/src/tax_value.dart": 545
+      "lib/features/workspace/domain/workspace_feature.dart": 549
     },
     "setState": {
       "lib/features/auth/presentation/screens/auth_screen.dart": 7,

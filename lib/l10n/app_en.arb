@@ -7677,7 +7677,7 @@
   },
   "biBankOwnMoneyApart": "{amount} of the owner's own money, not counted here.",
   "@biBankOwnMoneyApart": {
-    "description": "Analytics, under what entered or left an account: the owner's own money put in or taken out, which the figure leaves out.",
+    "description": "Analytics, under what entered or left an account: the owner's own money put in or taken out, which the figure leaves out; the amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String",
