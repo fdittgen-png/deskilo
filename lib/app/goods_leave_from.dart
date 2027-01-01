@@ -31,6 +31,7 @@ final Override goodsLeaveFromApp = goodsLeaveFromProvider.overrideWith((ref) => 
 
 /// Whether that place is not known because the business, its settings or its places are still being read.
 final Override goodsPlaceReadingApp = goodsPlaceReadingProvider.overrideWith((ref) {
+  // #4414 kept: a place that cannot be read offers the single steps, and the page says the failure where it reads it
   bool unread(AsyncValue<Object?> read) => read.value == null && read.isLoading && !read.hasError;
   final workspace = ref.watch(currentWorkspaceProvider);
   if (unread(workspace) || unread(ref.watch(currentSettingsProvider))) return true;
