@@ -18397,6 +18397,14 @@
   "@configurationLeftFeature": {
     "description": "Reason over the rows left out"
   },
+  "configurationLeftHolidays": "The app has no public holidays for this country yet. Add your closing days here:",
+  "@configurationLeftHolidays": {
+    "description": "Reason over the closing days when the app has no public holidays for the country of the business"
+  },
+  "configurationLeftHolidaysElsewhere": "The closing days of another country were left out. Add yours here:",
+  "@configurationLeftHolidaysElsewhere": {
+    "description": "Reason over the closing days of a configuration that comes from another country"
+  },
   "configurationLeftKeptHere": "This business said this itself, and keeps it:",
   "@configurationLeftKeptHere": {
     "description": "Reason over the rows left out"
@@ -69437,6 +69445,23 @@
         "type": "String"
       }
     }
+  },
+  "publicHolidaysNoList": "The app has no list of public holidays for this country yet: {country}.",
+  "@publicHolidaysNoList": {
+    "description": "Said instead of a list when the app has no public holidays for the country of the business",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "publicHolidaysNoListByHand": "Add the days on which you are closed one by one on this page.",
+  "@publicHolidaysNoListByHand": {
+    "description": "Under the missing list, where the import of public holidays is switched off"
+  },
+  "publicHolidaysNoListImport": "You can import them from open data and choose the days you want.",
+  "@publicHolidaysNoListImport": {
+    "description": "Under the missing list, where the import of public holidays is switched on"
   },
   "publicHolidaysNothingToCreate": "Nothing to create — every day is already there.",
   "@publicHolidaysNothingToCreate": {

@@ -29,5 +29,7 @@
   "configurationRowNumberDate": "{part}, {name}: i numeri emessi qui mostrano più parti della data rispetto alla configurazione, quindi un numero potrebbe ripetersi. Dia prima qui un altro prefisso a questa serie; fino ad allora questo gruppo non viene applicato.",
   "configurationRowNumberPair": "{part}, {name}: nella configurazione i numeri ricominciano più spesso di quanto mostrino la data, quindi un numero potrebbe ripetersi. Questo gruppo non viene applicato.",
   "configurationLeftNumberDate": "I numeri emessi qui mostrano più parti della data rispetto alla configurazione, quindi uno potrebbe ripetersi. Dia prima qui un altro prefisso a queste serie; fino ad allora non viene ripreso nulla:",
-  "configurationLeftNumberPair": "Nella configurazione questi numeri ricominciano più spesso di quanto mostrino la data, quindi uno potrebbe ripetersi. Non viene ripreso nulla:"
+  "configurationLeftNumberPair": "Nella configurazione questi numeri ricominciano più spesso di quanto mostrino la data, quindi uno potrebbe ripetersi. Non viene ripreso nulla:",
+  "configurationLeftHolidays": "L'app non conosce ancora i giorni festivi di questo paese. Aggiunga qui i suoi giorni di chiusura:",
+  "configurationLeftHolidaysElsewhere": "I giorni di chiusura di un altro paese sono stati tralasciati. Aggiunga qui i suoi:"
 }

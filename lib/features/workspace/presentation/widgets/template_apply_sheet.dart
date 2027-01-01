@@ -28,6 +28,7 @@ import '../configuration_words.dart';
 import '../feature_names.dart';
 import '../process_names.dart';
 import '../template_words.dart';
+import 'configuration_left_list.dart';
 import 'configuration_refusals_dialog.dart';
 import 'local_setup_views.dart';
 import 'template_group_label.dart';
@@ -288,6 +289,12 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
                     ),
                   for (final g in preview.lookFirst)
                     _groupRow(l10n, g, selected, unmetFor(g.featureChanges)),
+                  if (preview.refused.isNotEmpty)
+                    ConfigurationLeftList(
+                      key: const ValueKey('template-apply-left'),
+                      refused: preview.refused,
+                      origin: ConfigurationOrigin.template,
+                    ),
                   const SizedBox(height: AppSpacing.md),
                   FilledButton(
                     key: const ValueKey('library-apply-confirm'),

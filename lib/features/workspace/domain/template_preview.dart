@@ -11,6 +11,7 @@ import 'dart:convert';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'configuration_refusal.dart';
 import 'configuration_rows.dart';
 import 'template_contents.dart';
 import 'workspace_feature.dart';
@@ -192,7 +193,11 @@ class TemplatePreview {
     required this.compatibility,
     required this.groups,
     this.reason,
+    this.refused = const [],
   });
+
+  /// What would stay out of this business, and why.
+  final List<ConfigurationRefusal> refused;
 
   final TemplateCompatibility compatibility;
   final String? reason;
@@ -231,6 +236,7 @@ class TemplatePreview {
           TemplateCompatibility.fromWire(r.stringOrNull('compatibility')),
       reason: r.stringOrNull('reason'),
       groups: groups,
+      refused: ConfigurationRefusal.listFrom(json),
     );
   }
 

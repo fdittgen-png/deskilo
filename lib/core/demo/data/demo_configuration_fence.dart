@@ -138,6 +138,17 @@ fenceDemoConfiguration(
       ),
     );
   }
+  // a day on which another country is closed is none here
+  if (otherCountry && _holds(tables.remove('closure_days'))) {
+    refused.add(
+      ConfigurationRefusal(
+        entity: 'closure_days',
+        code: ConfigurationRefusalCode.holidaysElsewhere,
+        source: sourceCountry,
+        target: country.toUpperCase(),
+      ),
+    );
+  }
   final policies = tables['validation_policies'];
   if (otherCurrency &&
       policies is List &&

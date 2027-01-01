@@ -6663,6 +6663,8 @@
   "configurationLeftClash": "Este negocio tiene lo suyo con este nombre, y se queda:",
   "configurationLeftCurrency": "Con precio en otra moneda; ponga un precio aquí:",
   "configurationLeftFeature": "Este negocio no usa la función a la que pertenece, por eso no llegó:",
+  "configurationLeftHolidays": "La aplicación todavía no conoce los días festivos de este país. Añada aquí sus días de cierre:",
+  "configurationLeftHolidaysElsewhere": "Se han dejado fuera los días de cierre de otro país. Añada aquí los suyos:",
   "configurationLeftKeptHere": "Este negocio lo indicó y lo conserva:",
   "configurationLeftNotCarried": "Una configuración no lleva esto, por eso queda como está:",
   "configurationLeftNumberDate": "Los números emitidos aquí muestran más de la fecha que la configuración, así que uno podría repetirse. Dé antes otro prefijo a estas series aquí; hasta entonces no se incorpora nada:",
@@ -25416,6 +25418,9 @@
       }
     }
   },
+  "publicHolidaysNoList": "La aplicación todavía no tiene una lista de días festivos para este país: {country}.",
+  "publicHolidaysNoListByHand": "Añada en esta página, uno por uno, los días en que cierra.",
+  "publicHolidaysNoListImport": "Puede importarlos de datos abiertos y elegir los días que quiera.",
   "publicHolidaysNothingToCreate": "Nada que crear: todos los días ya están.",
   "@publicHolidaysNothingToCreate": {
     "description": "#1274 nothing left to create"

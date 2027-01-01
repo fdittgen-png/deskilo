@@ -20234,6 +20234,18 @@ abstract class AppLocalizations {
   /// **'This business does not use what this belongs to, so it did not arrive:'**
   String get configurationLeftFeature;
 
+  /// Reason over the closing days when the app has no public holidays for the country of the business
+  ///
+  /// In en, this message translates to:
+  /// **'The app has no public holidays for this country yet. Add your closing days here:'**
+  String get configurationLeftHolidays;
+
+  /// Reason over the closing days of a configuration that comes from another country
+  ///
+  /// In en, this message translates to:
+  /// **'The closing days of another country were left out. Add yours here:'**
+  String get configurationLeftHolidaysElsewhere;
+
   /// Reason over the rows left out
   ///
   /// In en, this message translates to:
@@ -78674,6 +78686,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skipped, already invoiced: {months}'**
   String publicHolidaysLockedMonths(String months);
+
+  /// Said instead of a list when the app has no public holidays for the country of the business
+  ///
+  /// In en, this message translates to:
+  /// **'The app has no list of public holidays for this country yet: {country}.'**
+  String publicHolidaysNoList(String country);
+
+  /// Under the missing list, where the import of public holidays is switched off
+  ///
+  /// In en, this message translates to:
+  /// **'Add the days on which you are closed one by one on this page.'**
+  String get publicHolidaysNoListByHand;
+
+  /// Under the missing list, where the import of public holidays is switched on
+  ///
+  /// In en, this message translates to:
+  /// **'You can import them from open data and choose the days you want.'**
+  String get publicHolidaysNoListImport;
 
   /// #1274 nothing left to create
   ///

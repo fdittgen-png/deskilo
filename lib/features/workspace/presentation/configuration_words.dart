@@ -30,6 +30,8 @@ String configurationFieldName(AppLocalizations l10n, ConfigurationField field) =
   ConfigurationField.sessions => l10n.sessionProductSessions,
   ConfigurationField.covers => l10n.configurationFieldCovers,
   ConfigurationField.tags => l10n.librarySaveTags,
+  ConfigurationField.vatStatus => l10n.legalSectionStatus,
+  ConfigurationField.language => l10n.workspaceLanguageLabel,
   ConfigurationField.unknown => l10n.configurationFieldOther,
 };
 
@@ -54,7 +56,12 @@ String configurationRowSentence(AppLocalizations l10n, TemplateRowNote note) {
       name,
       {for (final f in note.fields) configurationFieldName(l10n, ConfigurationField.fromWire(f))}.join(', '),
     ),
-    TemplateRowReason.keptHere => l10n.configurationRowKeptHere(part),
+    // of what a business says about itself the row names one thing, its place in VAT or its language
+    TemplateRowReason.keptHere => l10n.configurationRowKeptHere(switch (ConfigurationField.fromWire(note.name)) {
+      final ConfigurationField said when note.entity == DeploymentEntity.identity.wire && said != ConfigurationField.unknown =>
+        configurationFieldName(l10n, said),
+      _ => part,
+    }),
     TemplateRowReason.numberDate => l10n.configurationRowNumberDate(part, name),
     TemplateRowReason.numberPair => l10n.configurationRowNumberPair(part, name),
     TemplateRowReason.unknown => l10n.configurationRowOther(part, name),
@@ -78,6 +85,8 @@ String configurationReasonTitle(AppLocalizations l10n, ConfigurationRefusalCode 
   ConfigurationRefusalCode.value => l10n.configurationLeftValue,
   ConfigurationRefusalCode.notCarried => l10n.configurationLeftNotCarried,
   ConfigurationRefusalCode.waits => l10n.configurationLeftWaits,
+  ConfigurationRefusalCode.holidays => l10n.configurationLeftHolidays,
+  ConfigurationRefusalCode.holidaysElsewhere => l10n.configurationLeftHolidaysElsewhere,
   ConfigurationRefusalCode.unknown => causeUnknown(l10n, l10n.configurationLeftOther),
 };
 
@@ -92,6 +101,7 @@ String? _completedAt(ConfigurationRefusalCode code, String entity) => switch (co
     _ => null,
   },
   ConfigurationRefusalCode.numberDate => Routes.settingsNumberSequences,
+  ConfigurationRefusalCode.holidays || ConfigurationRefusalCode.holidaysElsewhere => Routes.openingDays,
   _ => null,
 };
 
@@ -102,6 +112,10 @@ List<({String text, String? route})> configurationLeftRows(AppLocalizations l10n
   final names = <String, Set<String>>{};
   for (final r in refused) {
     final rows = names.putIfAbsent(r.entity, () => {});
+    if (r.entity == DeploymentEntity.identity.wire && r.field.isNotEmpty) {
+      rows.add(configurationFieldName(l10n, ConfigurationField.fromWire(r.field)));
+      continue;
+    }
     if (r.name.isEmpty || r.entity == DeploymentEntity.setupAnswers.wire) continue;
     final name = _rowName(l10n, r.entity, r.name);
     final onlyField = r.code == ConfigurationRefusalCode.changedHere || r.code == ConfigurationRefusalCode.unlinked;

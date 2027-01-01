@@ -14116,6 +14116,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este negocio no usa la función a la que pertenece, por eso no llegó:';
 
   @override
+  String get configurationLeftHolidays =>
+      'La aplicación todavía no conoce los días festivos de este país. Añada aquí sus días de cierre:';
+
+  @override
+  String get configurationLeftHolidaysElsewhere =>
+      'Se han dejado fuera los días de cierre de otro país. Añada aquí los suyos:';
+
+  @override
   String get configurationLeftKeptHere =>
       'Este negocio lo indicó y lo conserva:';
 
@@ -52521,6 +52529,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String publicHolidaysLockedMonths(String months) {
     return 'Omitidos, ya facturados: $months';
   }
+
+  @override
+  String publicHolidaysNoList(String country) {
+    return 'La aplicación todavía no tiene una lista de días festivos para este país: $country.';
+  }
+
+  @override
+  String get publicHolidaysNoListByHand =>
+      'Añada en esta página, uno por uno, los días en que cierra.';
+
+  @override
+  String get publicHolidaysNoListImport =>
+      'Puede importarlos de datos abiertos y elegir los días que quiera.';
 
   @override
   String get publicHolidaysNothingToCreate =>

@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/country_names.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/closure_reason_words.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -25,7 +26,10 @@ import '../../../../core/ui/loading_view.dart';
 import '../../application/closure_day_refusal.dart';
 import '../../application/generate_public_holidays.dart';
 import '../../domain/public_holidays.dart';
+import '../../domain/workspace_feature.dart';
+import '../../providers/holiday_import_providers.dart';
 import '../../providers/workspace_providers.dart';
+import 'holiday_import_sheet.dart';
 
 Future<void> showPublicHolidaysSheet(
   BuildContext context,
@@ -54,6 +58,9 @@ class _PublicHolidaysSheetState extends ConsumerState<_PublicHolidaysSheet> {
   HolidayGeneration? _preview;
   bool _busy = false;
 
+  /// Whether the app has no list for the country of this business, whatever the year.
+  bool _noList = false;
+
   @override
   void initState() {
     super.initState();
@@ -73,6 +80,10 @@ class _PublicHolidaysSheetState extends ConsumerState<_PublicHolidaysSheet> {
       if (!mounted) return;
       setState(() => _preview = preview);
     } on Object catch (e, st) {
+      if (noHolidayList(e)) {
+        if (mounted) setState(() => _noList = true);
+        return;
+      }
       debugPrint('preview public holidays failed: $e\n$st');
       TraceLogger.instance.error('workspace', 'preview public holidays failed',
           error: e, stackTrace: st);
@@ -137,6 +148,7 @@ class _PublicHolidaysSheetState extends ConsumerState<_PublicHolidaysSheet> {
 
   @override
   Widget build(BuildContext context) {
+    if (_noList) return _NoHolidayList(country: ref.watch(currentWorkspaceProvider).value?.countryCode ?? '');
     final l10n = context.l10n;
     final preview = _preview;
     final creatable = preview?.creatable.length ?? 0;
@@ -227,6 +239,48 @@ class _PublicHolidaysSheetState extends ConsumerState<_PublicHolidaysSheet> {
                     ? (l10n.publicHolidaysNothingToCreate)
                     : (l10n.publicHolidaysConfirm(creatable)),
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Said instead of an empty year where the app has no list for [country]: the days come from the import where that is used,
+/// otherwise a person adds them on the page behind this sheet.
+class _NoHolidayList extends ConsumerWidget {
+  const _NoHolidayList({required this.country});
+
+  final String country;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final imports = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.holidayImport);
+    return SafeArea(
+      child: Padding(
+        padding: AppSpacing.mdAll,
+        child: Column(
+          key: const ValueKey('holidays-no-list'),
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.publicHolidaysSheetTitle, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: AppSpacing.sm),
+            Text(l10n.publicHolidaysNoList(localizedCountryName(l10n, country))),
+            const SizedBox(height: AppSpacing.sm),
+            Text(imports ? l10n.publicHolidaysNoListImport : l10n.publicHolidaysNoListByHand),
+            const SizedBox(height: AppSpacing.md),
+            FilledButton(
+              key: const ValueKey('holidays-no-list-next'),
+              onPressed: () {
+                final page = Navigator.of(context);
+                final command = imports ? ref.read(publicHolidayImportProvider) : null;
+                page.pop();
+                if (command != null) unawaited(showHolidayImportSheet(page.context, command));
+              },
+              child: Text(imports ? l10n.holidayImportAction : MaterialLocalizations.of(context).okButtonLabel),
             ),
           ],
         ),

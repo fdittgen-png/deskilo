@@ -138,5 +138,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "publicHolidaysNoList": "L'app non ha ancora un elenco dei giorni festivi per questo paese: {country}.",
+  "publicHolidaysNoListImport": "Può importarli da dati aperti e scegliere i giorni che desidera.",
+  "publicHolidaysNoListByHand": "Aggiunga in questa pagina, uno per uno, i giorni in cui è chiuso."
 }

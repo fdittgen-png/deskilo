@@ -14195,6 +14195,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette entreprise n\'utilise pas la fonction concernée, donc ce n\'est pas arrivé :';
 
   @override
+  String get configurationLeftHolidays =>
+      'L\'application ne connaît pas encore les jours fériés de ce pays. Ajoutez vos jours de fermeture ici :';
+
+  @override
+  String get configurationLeftHolidaysElsewhere =>
+      'Les jours de fermeture d\'un autre pays ont été laissés de côté. Ajoutez les vôtres ici :';
+
+  @override
   String get configurationLeftKeptHere =>
       'Cette entreprise l\'a indiqué elle-même, et le garde :';
 
@@ -52771,6 +52779,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String publicHolidaysLockedMonths(String months) {
     return 'Ignorés, déjà facturés : $months';
   }
+
+  @override
+  String publicHolidaysNoList(String country) {
+    return 'L\'application n\'a pas encore de liste des jours fériés pour ce pays : $country.';
+  }
+
+  @override
+  String get publicHolidaysNoListByHand =>
+      'Ajoutez un par un, sur cette page, les jours où vous êtes fermé.';
+
+  @override
+  String get publicHolidaysNoListImport =>
+      'Vous pouvez les importer depuis des données ouvertes et choisir les jours voulus.';
 
   @override
   String get publicHolidaysNothingToCreate =>

@@ -14034,6 +14034,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This business does not use what this belongs to, so it did not arrive:';
 
   @override
+  String get configurationLeftHolidays =>
+      'The app has no public holidays for this country yet. Add your closing days here:';
+
+  @override
+  String get configurationLeftHolidaysElsewhere =>
+      'The closing days of another country were left out. Add yours here:';
+
+  @override
   String get configurationLeftKeptHere =>
       'This business said this itself, and keeps it:';
 
@@ -52187,6 +52195,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String publicHolidaysLockedMonths(String months) {
     return 'Skipped, already invoiced: $months';
   }
+
+  @override
+  String publicHolidaysNoList(String country) {
+    return 'The app has no list of public holidays for this country yet: $country.';
+  }
+
+  @override
+  String get publicHolidaysNoListByHand =>
+      'Add the days on which you are closed one by one on this page.';
+
+  @override
+  String get publicHolidaysNoListImport =>
+      'You can import them from open data and choose the days you want.';
 
   @override
   String get publicHolidaysNothingToCreate =>

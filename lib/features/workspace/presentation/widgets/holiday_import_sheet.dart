@@ -53,7 +53,7 @@ class HolidayImportTile extends ConsumerWidget {
         l10n.holidayImportAction,
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => _showHolidayImportSheet(
+      onTap: () => showHolidayImportSheet(
         context,
         ref.read(publicHolidayImportProvider),
       ),
@@ -61,7 +61,8 @@ class HolidayImportTile extends ConsumerWidget {
   }
 }
 
-Future<void> _showHolidayImportSheet(
+/// Opens the import of public holidays with [command], the decision it shows.
+Future<void> showHolidayImportSheet(
   BuildContext context,
   PublicHolidayImport command,
 ) => showAppSheet<void>(

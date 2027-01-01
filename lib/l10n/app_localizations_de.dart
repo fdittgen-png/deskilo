@@ -14170,6 +14170,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Unternehmen nutzt nicht, wozu das gehört, deshalb ist es nicht angekommen:';
 
   @override
+  String get configurationLeftHolidays =>
+      'Die App kennt für dieses Land noch keine Feiertage. Tragen Sie Ihre Schließtage hier ein:';
+
+  @override
+  String get configurationLeftHolidaysElsewhere =>
+      'Die Schließtage eines anderen Landes wurden weggelassen. Tragen Sie Ihre hier ein:';
+
+  @override
   String get configurationLeftKeptHere =>
       'Das hat dieses Unternehmen selbst angegeben, und es behält es:';
 
@@ -52690,6 +52698,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String publicHolidaysLockedMonths(String months) {
     return 'Übersprungen, bereits abgerechnet: $months';
   }
+
+  @override
+  String publicHolidaysNoList(String country) {
+    return 'Die App hat für dieses Land noch keine Liste der Feiertage: $country.';
+  }
+
+  @override
+  String get publicHolidaysNoListByHand =>
+      'Tragen Sie die Tage, an denen Sie geschlossen haben, auf dieser Seite einzeln ein.';
+
+  @override
+  String get publicHolidaysNoListImport =>
+      'Sie können sie aus offenen Daten importieren und die gewünschten Tage auswählen.';
 
   @override
   String get publicHolidaysNothingToCreate =>
