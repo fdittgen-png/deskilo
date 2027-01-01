@@ -35,14 +35,12 @@ List<DemoPriceCredit> demoPriceCredits(
   int amount(PurchaseLine l) => ofNet
       ? l.netCents ?? l.grossCents - (l.taxCents ?? 0)
       : l.grossCents - (l.recoverableTaxCents ?? 0);
-  BigInt pieces(PurchaseLine l) => ExactQuantity.tryParse('${l.quantity}').value?.micro ?? BigInt.zero;
   final billed = [for (final b in bills) ...of(b)];
   final returned = [for (final n in notes) ...of(n).where((l) => !l.priceOnly)];
   // a line in another unit than the order cannot be counted with its pieces
   if ([...billed, ...returned].any((l) => l.unit.isNotEmpty && l.unit != unit)) return const [];
-  BigInt sum(Iterable<BigInt> parts) => parts.fold(BigInt.zero, (a, b) => a + b);
-  final charged = sum(billed.map(pieces)) - sum(returned.map(pieces));
-  final arrived = sum([for (final g in goods) g.quantity.micro]);
+  final charged = _sum(billed.map(_pieces)) - _sum(returned.map(_pieces));
+  final arrived = _sum([for (final g in goods) g.quantity.micro]);
   final worth = BigInt.from(goods.fold(0, (s, g) => s + g.orderMinor));
   if (charged <= BigInt.zero || worth <= BigInt.zero || arrived <= BigInt.zero) return const [];
   final paid = billed.fold(0, (s, l) => s + amount(l)) - returned.fold(0, (s, l) => s + amount(l));
@@ -55,7 +53,7 @@ List<DemoPriceCredit> demoPriceCredits(
   }
 
   // a piece credited because it never came is none of those that arrived
-  final back = sum([for (final g in goods) sentBack(g.movementId).micro]);
+  final back = _sum([for (final g in goods) sentBack(g.movementId).micro]);
   final base = worth * _larger(charged, arrived - back);
   final out = <DemoPriceCredit>[];
   var upto = 0;
@@ -74,5 +72,9 @@ List<DemoPriceCredit> demoPriceCredits(
   }
   return out;
 }
+
+BigInt _pieces(PurchaseLine l) => ExactQuantity.tryParse('${l.quantity}').value?.micro ?? BigInt.zero;
+
+BigInt _sum(Iterable<BigInt> parts) => parts.fold(BigInt.zero, (a, b) => a + b);
 
 BigInt _larger(BigInt a, BigInt b) => a > b ? a : b;

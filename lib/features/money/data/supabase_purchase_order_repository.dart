@@ -316,22 +316,7 @@ class SupabasePurchaseOrderRepository implements PurchaseOrderRepository {
   /// What the applied credit notes took off the prices of [bills], by bill. A note names its bill and never the order. A
   /// server from before 1571 has no credit of a price.
   Future<Map<String, List<MatchBillLine>>> _priceCredits(String workspaceId, List<String> bills) async {
-    final List<Map<String, dynamic>> rows;
-    try {
-      rows = await _priceCreditRows(workspaceId, bills);
-    } catch (e) {
-      if (serverErrorCode(e) != PgCode.undefinedColumn) rethrow;
-      return const {};
-    }
-    final out = <String, List<MatchBillLine>>{};
-    for (final row in rows) {
-      final r = JsonReader.of(row, context: 'credit note of an order');
-      out.putIfAbsent(r.string('original_document_id'), () => []).addAll(r.objects('purchase_lines', MatchBillLine.fromJson));
-    }
-    return out;
-  }
-
-  Future<List<Map<String, dynamic>>> _priceCreditRows(String workspaceId, List<String> bills) => fetchAllIn(
+    final rows = await fetchAllIn(
       table: ServerTable.purchaseDocuments,
       ids: bills,
       build: (chunk) => _client
@@ -346,5 +331,14 @@ class SupabasePurchaseOrderRepository implements PurchaseOrderRepository {
           .eq('purchase_lines.price_only', true)
           .inFilter('original_document_id', chunk)
           .order('id', ascending: true),
+    ).onError<Object>(
+      (e, st) => serverErrorCode(e) == PgCode.undefinedColumn ? const [] : Error.throwWithStackTrace(e, st),
     );
+    final out = <String, List<MatchBillLine>>{};
+    for (final row in rows) {
+      final r = JsonReader.of(row, context: 'credit note of an order');
+      out.putIfAbsent(r.string('original_document_id'), () => []).addAll(r.objects('purchase_lines', MatchBillLine.fromJson));
+    }
+    return out;
+  }
 }

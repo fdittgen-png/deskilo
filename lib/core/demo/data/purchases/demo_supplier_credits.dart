@@ -142,7 +142,10 @@ class DemoSupplierCredits {
   /// had ended that, and the supplier owes nothing from it. A bill that a person released stays released.
   PurchaseState takeBack(PurchaseDetail note, String reason, String requestId) {
     if (note.bookedOn case final day? when _b.booksClosedOn?.call(day) ?? false) {
-      throw demoRefused(DkCode.dkb08, 'the day of the credit note lies in a closed period', {'day': isoDay(day), 'what': 'credit_note'});
+      throw demoRefused(DkCode.dkb08, 'the day of the credit note lies in a closed period', {
+        'day': isoDay(day),
+        'what': 'credit_note',
+      });
     }
     final credit = demoCreditOf(_b, note)!;
     if (credit.leftCents != credit.owedCents) {

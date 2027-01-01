@@ -4,6 +4,7 @@
 // were, and their price is the one after the note.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/application/purchase_bill_match.dart';
 import 'package:deskilo/features/money/data/supabase_purchase_order_repository.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
@@ -52,7 +53,7 @@ SupabaseClient _server(List<Uri> asked, {bool withoutPriceCredits = false}) {
       final notes = request.url.queryParameters.containsKey('original_document_id');
       if (notes && withoutPriceCredits) {
         return http.Response(
-          jsonEncode({'code': '42703', 'message': 'column purchase_lines_1.price_only does not exist'}),
+          jsonEncode({'code': PgCode.undefinedColumn, 'message': 'column purchase_lines_1.price_only does not exist'}),
           400,
           request: request,
           headers: {'content-type': 'application/json'},

@@ -388,7 +388,7 @@ $fn$;
 comment on function public.purchase_line_price_credit(uuid, date, text) is
   'What was credited of the price of an item line of a bill up to a day: its share, in the amount the item report counts as cost.';
 
--- restates 0675: 3 of 299 lines change
+-- restates 0675: 11 of 295 lines change
 CREATE OR REPLACE FUNCTION public.kpi_item_margins(p_workspace_id uuid, p_from text, p_to text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -408,33 +408,29 @@ declare
   v_unresolved int; v_ambiguous int; v_cost_unresolved int;
   v_quality text[] := '{}'; v_reasons text[] := '{}';
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not public.kpi_readable(p_workspace_id, 'items.unit_prices')
-     or not public.kpi_readable(p_workspace_id, 'items.product_margin') then
-    raise exception 'not allowed to read the item figures of this workspace'
-      using errcode = '42501';
+  if auth.uid() is null or not public.kpi_readable(p_workspace_id, 'items.unit_prices')
+     or not public.kpi_readable(p_workspace_id, 'items.product_margin') or public.mcp_is_delegated() then
+    raise exception 'not allowed to read the item figures of this workspace' using errcode = 'DKN01';
   end if;
   if not public.feature_effective(p_workspace_id, 'purchaseAnalytics') then
-    raise exception 'the purchase figures are not enabled for this workspace'
-      using errcode = '42501';
+    raise exception 'the purchase figures are not enabled for this workspace' using errcode = 'DKN01';
   end if;
   if p_from is null or p_to is null
      or p_from !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' or p_to !~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
      or p_from > p_to
-     or to_date(p_to, 'YYYY-MM') > to_date(p_from, 'YYYY-MM') + interval '23 months' then
-    raise exception 'the KPI months must be YYYY-MM, from <= to, at most 24 months'
-      using errcode = '22023';
+     or to_date(p_to, 'YYYY-MM') > to_date(p_from, 'YYYY-MM') + make_interval(months => 23) then
+    raise exception 'the KPI months must be YYYY-MM, from <= to, at most 24 months' using errcode = 'DKN02';
   end if;
 
   select w.currency_code, coalesce(nullif(w.timezone, ''), 'UTC') into v_currency, v_tz
     from public.workspaces w where w.id = p_workspace_id;
   if v_currency is null or btrim(v_currency) = '' then
-    raise exception 'the workspace has no currency' using errcode = '22023';
+    raise exception 'the workspace has no currency' using errcode = 'DKN02';
   end if;
   v_currency := upper(v_currency);
   v_now_month := to_char(public.business_now(p_workspace_id) at time zone v_tz, 'YYYY-MM');
   v_start := to_date(p_from, 'YYYY-MM');
-  v_cut := (to_date(p_to, 'YYYY-MM') + interval '1 month')::date - 1;
+  v_cut := (to_date(p_to, 'YYYY-MM') + make_interval(months => 1))::date - 1;
   v_method := coalesce(public.setting_value(p_workspace_id, 'purchase.item_cost_method') #>> '{}', 'average');
   if v_method not in ('average', 'last') then v_method := 'average'; end if;
 
