@@ -32248,6 +32248,10 @@
   "sessionRosterUndo": "Annulla",
   "sessionRosterViaDoor": "Registrato all'ingresso",
   "sessionRosterViaMe": "Registrato dall'app",
+  "sessionRosterWaitingNoNumber": "Aspetta un posto",
+  "sessionRosterWaitingOffered": "Un posto libero è riservato a questa persona fino a {when}. Avvisala se non usa l'app.",
+  "sessionRosterWaitingPosition": "Numero {position} in lista",
+  "sessionRosterWaitingTitle": "Lista d'attesa",
   "sessionRowsCourse": "Corso",
   "@sessionRowsCourse": {
     "description": "What was sold: a place in a course of several dates"

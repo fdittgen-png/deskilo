@@ -66362,6 +66362,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionRosterViaMe => 'Pointé depuis l\'app';
 
   @override
+  String get sessionRosterWaitingNoNumber => 'Attend une place';
+
+  @override
+  String sessionRosterWaitingOffered(String when) {
+    return 'Une place libérée lui est réservée jusqu\'au $when. Prévenez cette personne si elle n\'utilise pas l\'app.';
+  }
+
+  @override
+  String sessionRosterWaitingPosition(int position) {
+    return 'Numéro $position sur la liste';
+  }
+
+  @override
+  String get sessionRosterWaitingTitle => 'Liste d\'attente';
+
+  @override
   String get sessionRowsCourse => 'Stage';
 
   @override

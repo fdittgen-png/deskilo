@@ -98611,6 +98611,30 @@ abstract class AppLocalizations {
   /// **'Checked in from the app'**
   String get sessionRosterViaMe;
 
+  /// On a class roster, below a person who waits and whose number in the list is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for a place'**
+  String get sessionRosterWaitingNoNumber;
+
+  /// On a class roster, below the person a freed place is held for; {when} is a day and a time
+  ///
+  /// In en, this message translates to:
+  /// **'A free place is held for them until {when}. Tell them if they do not use the app.'**
+  String sessionRosterWaitingOffered(String when);
+
+  /// On a class roster, below a person who waits: their number in the waiting list [not a count: position]
+  ///
+  /// In en, this message translates to:
+  /// **'Number {position} in line'**
+  String sessionRosterWaitingPosition(int position);
+
+  /// Heading on a class roster above the people who wait for a place
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting list'**
+  String get sessionRosterWaitingTitle;
+
   /// What was sold: a place in a course of several dates
   ///
   /// In en, this message translates to:

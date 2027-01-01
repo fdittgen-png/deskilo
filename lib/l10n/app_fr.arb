@@ -32248,6 +32248,10 @@
   "sessionRosterUndo": "Annuler",
   "sessionRosterViaDoor": "Pointé à l'accueil",
   "sessionRosterViaMe": "Pointé depuis l'app",
+  "sessionRosterWaitingNoNumber": "Attend une place",
+  "sessionRosterWaitingOffered": "Une place libérée lui est réservée jusqu'au {when}. Prévenez cette personne si elle n'utilise pas l'app.",
+  "sessionRosterWaitingPosition": "Numéro {position} sur la liste",
+  "sessionRosterWaitingTitle": "Liste d'attente",
   "sessionRowsCourse": "Stage",
   "@sessionRowsCourse": {
     "description": "What was sold: a place in a course of several dates"
