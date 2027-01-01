@@ -223,7 +223,7 @@ void main() {
         'signature': 's',
         'source': 'standalone',
         'credit_of_invoice_id': '1',
-      });
+      }, clock: (at) => at);
       expect(row.source, 'standalone');
       expect(row.creditOfInvoiceId, '1');
       final c = row.lines.single.commercial! as CommercialLineV1;

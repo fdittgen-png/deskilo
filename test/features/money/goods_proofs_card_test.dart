@@ -35,7 +35,7 @@ Invoice _invoice(List<(String, String, String)> ways, {bool voided = false}) => 
       {'label': 'Mugs', 'amount_cents': 3000, 'commercial': {'schema_version': 1, 'version': 1, 'supply': 'goods', 'line_id': 'l-$to', 'tax_facts': {
         'free_of_vat': {'kind': kind, 'from': 'FR', 'to': to, 'sender': sender, 'delivered_on': '2026-01-20'}}}},
   ],
-});
+}, clock: (at) => at);
 
 /// The proofs of the Demo with what a test makes of its answers: a refusal, a failed read, an answer of its own.
 class _Proofs implements GoodsProofsRepository {

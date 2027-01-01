@@ -243,7 +243,7 @@ String _typeWord(GobdType type) => switch (type) {
   GobdType.amount => 'amount',
   GobdType.number => 'number',
   GobdType.percent => 'percent',
-  GobdType.date => 'date',
+  GobdType.date || GobdType.day => 'date',
 };
 
 /// The English of table [name], or a [StateError] naming what is missing.

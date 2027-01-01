@@ -394,13 +394,15 @@ sealed class Invoice with _$Invoice implements SystemStamped {
   /// only, every operation happens on the settlement.
   bool get isFolded => settledByInvoiceId != null && !isVoided;
 
-  factory Invoice.fromRow(Map<String, dynamic> row) => Invoice(
+  /// The invoice of a stored [row]. [clock] puts a moment on the clock of the business that issued it: the server keeps
+  /// moments, and every paper, e-invoice and export reads the day of an invoice off [issuedAt] and [voidedAt].
+  factory Invoice.fromRow(Map<String, dynamic> row, {required DateTime Function(DateTime moment) clock}) => Invoice(
     system: SystemColumns.fromRow(row),
     id: row['id'] as String,
     workspaceId: row['workspace_id'] as String,
     memberId: row['member_id'] as String,
     number: row['number'] as String,
-    issuedAt: DateTime.parse(row['issued_at'] as String).toLocal(),
+    issuedAt: clock(DateTime.parse(row['issued_at'] as String)),
     period: row['period'] as String?,
     title: row['title'] as String,
     lines: [for (final line in (row['lines'] as List? ?? const [])) invoiceLineFromSnapshot(line as Map)],
@@ -424,7 +426,7 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     workspaceAddress: row['workspace_address'] as String? ?? '',
     issuerName: row['issuer_name'] as String? ?? '', issuerMemberId: row['issuer_member_id'] as String?,
     signature: row['signature'] as String,
-    voidedAt: row['voided_at'] == null ? null : DateTime.parse(row['voided_at'] as String).toLocal(),
+    voidedAt: row['voided_at'] == null ? null : clock(DateTime.parse(row['voided_at'] as String)),
     voidedByName: row['voided_by_name'] as String? ?? '',
     replacesInvoiceId: row['replaces_invoice_id'] as String?,
     replacesNumber: row['replaces_number'] as String? ?? '',
@@ -436,29 +438,31 @@ sealed class Invoice with _$Invoice implements SystemStamped {
       for (final total in (row['vat_totals'] as List? ?? const []))
         InvoiceVatTotal.fromJson(total as Map),
     ],
-    sellerParty: switch ((row['parties'] as Map?)?['seller']) {
-      final Map<dynamic, dynamic> seller => InvoiceParty.fromSnapshot(seller),
-      _ => null,
-    },
-    buyerParty: switch ((row['parties'] as Map?)?['buyer']) {
-      final Map<dynamic, dynamic> buyer => InvoiceParty.fromSnapshot(buyer),
-      _ => null,
-    },
+    sellerParty: _partyOf(row['parties'], 'seller'),
+    buyerParty: _partyOf(row['parties'], 'buyer'),
     correctionReason:
         (row['parties'] as Map?)?['correction_reason'] as String? ?? '',
-    attendance: [
-      for (final entry
-          in ((row['details'] as Map?)?['attendance'] as List? ?? const []))
-        InvoiceAttendance(
-          startsAt: (entry as Map)['starts_at'] as String? ?? '',
-          endsAt: entry['ends_at'] as String? ?? '',
-          space: entry['space'] as String? ?? '',
-          site: entry['site'] as String? ?? '',
-          status: entry['status'] as String? ?? '',
-        ),
-    ],
+    attendance: _attendanceOf(row['details']),
   );
 }
+
+/// The party the [parties] of an invoice keep under [role]; null when they name none.
+InvoiceParty? _partyOf(Object? parties, String role) => switch ((parties as Map?)?[role]) {
+  final Map<dynamic, dynamic> party => InvoiceParty.fromSnapshot(party),
+  _ => null,
+};
+
+/// The attendance in the [details] an invoice froze; empty for a compact one.
+List<InvoiceAttendance> _attendanceOf(Object? details) => [
+  for (final entry in ((details as Map?)?['attendance'] as List? ?? const []))
+    InvoiceAttendance(
+      startsAt: (entry as Map)['starts_at'] as String? ?? '',
+      endsAt: entry['ends_at'] as String? ?? '',
+      space: entry['space'] as String? ?? '',
+      site: entry['site'] as String? ?? '',
+      status: entry['status'] as String? ?? '',
+    ),
+];
 
 /// The delivery term the [parties] of an invoice keep, its code and place as entered; '' when they name none.
 String _deliveryTermOf(Object? parties) => switch (parties) {

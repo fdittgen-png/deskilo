@@ -40,8 +40,8 @@ import '../../workspace/domain/booking_granularity.dart';
   // slot, the 15-minute floor would have crossed midnight — clamp it to
   // the day's own end instead, which is where the server draws the line.
   if (!end.isAfter(now)) {
-    final next = day.add(const Duration(days: 1));
-    final midnight = WorkspaceTime.at(next.year, next.month, next.day);
+    // The next calendar day, not 24 hours on: a day of a clock change has 23 or 25.
+    final midnight = WorkspaceTime.at(day.year, day.month, day.day + 1);
     final floor = now.add(windows.walkUpFloor);
     end = floor.isAfter(midnight) ? midnight : floor;
   }
