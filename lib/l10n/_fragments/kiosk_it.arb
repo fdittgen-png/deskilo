@@ -102,5 +102,10 @@
     }
   },
   "kioskBlockedContactHint": "Occupato da {name} — può scrivergli dall'app sul suo telefono.",
-  "nfcConfigSectionCheckIn": "Check-in con badge"
+  "nfcConfigSectionCheckIn": "Check-in con badge",
+  "kioskStillThereTitle": "È ancora lì?",
+  "kioskStillThereBody": "Questo modulo si chiude tra {seconds, plural, one{{seconds} secondo} other{{seconds} secondi}}. Quanto scelto va perso.",
+  "kioskStillThereYes": "Sono ancora qui",
+  "kioskStillThereMore": "Mi serve più tempo",
+  "spaceActTimeMoved": "L'orario scelto è passato. Questo è il prossimo possibile."
 }

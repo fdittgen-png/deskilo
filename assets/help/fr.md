@@ -7637,6 +7637,7 @@ Vous voulez une tablette près de la porte où l'on pointe avec un badge.
 - En mode borne, la tablette n'affiche que le plan. Pour en sortir, vous redémarrez la tablette. Pour redonner au compte son statut de membre ordinaire, utilisez **Appareil borne** sous **Réglages** sur l'appareil ou **Rétablir comme membre** dans **Membres et forfaits**.
 - La feuille qui s'ouvre nomme la règle qu'elle suit. Un jour de fermeture, la borne indique d'emblée que l'espace est fermé aujourd'hui.
 - Le badge fait office de confirmation : il identifie le membre, exécute l'action et l'écran se vide pour la personne suivante. Une place tenue par quelqu'un d'autre montre qui la tient et renvoie vers l'application.
+- Personne ne retrouve les choix de la personne précédente. Après une minute sans toucher, la feuille ouverte demande **Êtes-vous toujours là ?** et se ferme 15 secondes plus tard ; **Il me faut plus de temps** la laisse ouverte plus longtemps. La réservation part de l'heure qu'il est, même si la feuille est ouverte depuis longtemps, et après un badge non reconnu, tout ce qui a été choisi est encore là.
 - Là où l'entreprise décide des espaces entiers, un niveau réservé sur la tablette attend cette décision, comme dans l'application. La tablette affiche alors **Réservé. L'entreprise doit encore en décider.**
 - Les badges ont leurs propres fonctionnalités, **Badges RFID / NFC** et badges QR, toutes deux sous **Mode borne**.
 - Une tablette murale ne peut pas être montrée ici : la borne ne démarre que sur un appareil marqué comme tel.

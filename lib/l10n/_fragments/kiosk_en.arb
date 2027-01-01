@@ -277,5 +277,30 @@
   "nfcConfigSectionCheckIn": "Badge check-in",
   "@nfcConfigSectionCheckIn": {
     "description": "#4608 - the heading of the section that switches badge check-in on, on the RFID / NFC page"
+  },
+  "kioskStillThereTitle": "Are you still there?",
+  "@kioskStillThereTitle": {
+    "description": "#5852 - on a shared tablet, over a form nobody has touched for a while"
+  },
+  "kioskStillThereBody": "This form closes in {seconds, plural, one{{seconds} second} other{{seconds} seconds}}. What was chosen in it is then gone.",
+  "@kioskStillThereBody": {
+    "description": "#5852 - what happens without an answer, counted down",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "kioskStillThereYes": "I'm still here",
+  "@kioskStillThereYes": {
+    "description": "#5852 - answers the question: the form stays and the count starts again"
+  },
+  "kioskStillThereMore": "I need more time",
+  "@kioskStillThereMore": {
+    "description": "#5852 - answers the question: the form stays, and the count is longer from now on"
+  },
+  "spaceActTimeMoved": "The time chosen has passed. This is the next one possible.",
+  "@spaceActTimeMoved": {
+    "description": "#5852 - over the time of a booking form that was open for so long that the time chosen had passed"
   }
 }

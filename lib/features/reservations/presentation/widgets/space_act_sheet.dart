@@ -343,7 +343,7 @@ class _SpaceActSheetState extends ConsumerState<_SpaceActSheet> {
           SpaceActForm(
             granularity: _granularity,
             windows: ref.watch(bookingWindowsProvider),
-            now: now,
+            clock: ref.watch(clockProvider),
             // #1135 — already sitting here? Then the move is to leave.
             // Opening on "Check in" put the member one tap from a
             // request that could not succeed.

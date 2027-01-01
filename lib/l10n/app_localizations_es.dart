@@ -35446,6 +35446,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get kioskSigninWhereSwitch => 'Cambiar';
 
   @override
+  String kioskStillThereBody(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds segundos',
+      one: '$seconds segundo',
+    );
+    return 'Este formulario se cierra en $_temp0. Lo que se eligió en él se pierde.';
+  }
+
+  @override
+  String get kioskStillThereMore => 'Necesito más tiempo';
+
+  @override
+  String get kioskStillThereTitle => '¿Sigue ahí?';
+
+  @override
+  String get kioskStillThereYes => 'Sigo aquí';
+
+  @override
   String get kioskTapHint => 'Toque un asiento para registrarse';
 
   @override
@@ -71229,6 +71249,10 @@ class AppLocalizationsEs extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get spaceActTimeMoved =>
+      'La hora elegida ya ha pasado. Esta es la siguiente posible.';
 
   @override
   String get spaceAlreadyCheckedInHere =>

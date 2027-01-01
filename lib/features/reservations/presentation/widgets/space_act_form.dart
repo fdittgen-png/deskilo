@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
@@ -7,6 +9,8 @@ import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/settings/booking_windows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/time/clock.dart';
+import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -28,11 +32,15 @@ import 'booking_range_text.dart';
 /// and the rule it derives from is spelled out. [keyPrefix] keeps the
 /// kiosk's historical widget keys ('kiosk-…') stable while other
 /// surfaces get their own.
+///
+/// #5852 — it asks the [clock] itself for as long as it is open: what
+/// begins now begins now, and a time that is over gives way to the next
+/// possible one, which it says.
 class SpaceActForm extends StatefulWidget {
   const SpaceActForm({
     super.key,
     required this.granularity,
-    required this.now,
+    required this.clock,
     this.keyPrefix = 'space-act',
     this.footer,
     this.refusalOf,
@@ -42,7 +50,9 @@ class SpaceActForm extends StatefulWidget {
   });
 
   final BookingGranularity granularity;
-  final DateTime now;
+
+  /// The clock of the business.
+  final Clock clock;
   final String keyPrefix;
 
   /// Rendered under the form with the CURRENT choice — the reactive
@@ -79,6 +89,13 @@ class SpaceActFormState extends State<SpaceActForm> {
   String? _dayKey;
   bool _checkInNow = true;
 
+  /// The time the form goes by; [follow] takes it on.
+  late DateTime _now = widget.clock.now();
+  Timer? _minute;
+
+  /// Whether the time shown took the place of one that had passed, until somebody chooses.
+  bool _moved = false;
+
   bool get _dayBased => widget.granularity.isDayBased;
 
   /// Why the gate would refuse the current choice, or null.
@@ -96,7 +113,7 @@ class SpaceActFormState extends State<SpaceActForm> {
     end: _end,
     checkInNow:
         _action == SpaceAction.reserve &&
-        !_start.isAfter(widget.now) &&
+        !_start.isAfter(_now) &&
         _checkInNow,
   );
 
@@ -104,7 +121,42 @@ class SpaceActFormState extends State<SpaceActForm> {
   void initState() {
     super.initState();
     _resetWindow();
+    _minute = Timer.periodic(_clockTick, (_) => follow());
   }
+
+  @override
+  void dispose() {
+    _minute?.cancel();
+    super.dispose();
+  }
+
+  /// Goes on with the clock. True when the time shown was over and another one stands in its place now: whoever agreed to
+  /// the one before is asked again.
+  bool follow() {
+    final was = _now;
+    final now = widget.clock.now();
+    // leaving books no time
+    final over = _action != SpaceAction.checkOut && !_end.isAfter(now);
+    setState(() {
+      _now = now;
+      if (over) {
+        _resetWindow();
+        _moved = true;
+      } else if (_start.isBefore(now)) {
+        // a beginning that was still ahead was chosen, one that was not is simply now
+        _moved = _moved || _start.isAfter(was);
+        _start = now;
+      }
+    });
+    return over;
+  }
+
+  /// What somebody chooses by hand, at the time it is then.
+  void _choose(VoidCallback choice) => setState(() {
+    _now = widget.clock.now();
+    _moved = false;
+    choice();
+  });
 
   /// The default window for the CURRENT action — derived, never asked:
   /// the day part the member is standing in (day-based) or the shared
@@ -114,15 +166,15 @@ class SpaceActFormState extends State<SpaceActForm> {
         _dayBased ? _dayOptions(labelled: false) : const <_DayOption>[];
     if (options.isNotEmpty) {
       final current = options.firstWhere(
-        (o) => !o.start.isAfter(widget.now) && o.end.isAfter(widget.now),
+        (o) => !o.start.isAfter(_now) && o.end.isAfter(_now),
         orElse: () => options.first,
       );
       _dayKey = current.key;
       _start = current.start;
       _end = current.end;
     } else {
-      final window = walkUpWindow(widget.granularity, widget.now, windows: widget.windows);
-      _start = window.start.isBefore(widget.now) ? widget.now : window.start;
+      final window = walkUpWindow(widget.granularity, _now, windows: widget.windows);
+      _start = window.start.isBefore(_now) ? _now : window.start;
       _end = window.end;
     }
   }
@@ -136,7 +188,7 @@ class SpaceActFormState extends State<SpaceActForm> {
     // labels are the ARB's English, which nobody reads.
     final ctx = labelled ? context : null;
     final l10n = labelled ? context.l10n : englishL10n;
-    final now = widget.now;
+    final now = _now;
     final morning = HalfDayWindows.morningAt(now);
     final afternoon = HalfDayWindows.afternoonAt(now);
     final fullDay = HalfDayWindows.fullDayAt(now);
@@ -187,7 +239,7 @@ class SpaceActFormState extends State<SpaceActForm> {
       initialTime: TimeOfDay.fromDateTime(base),
     );
     if (picked == null || !mounted) return;
-    final now = widget.now;
+    final now = widget.clock.now();
     // Snap DOWN to the workspace grid, then keep the window inside
     // today and after now — the act books the day you are standing in.
     final minutes = (picked.hour * 60 + picked.minute) ~/ _snap * _snap;
@@ -195,7 +247,7 @@ class SpaceActFormState extends State<SpaceActForm> {
     // device's, and it was then compared against `now` and assigned to
     // `_start`/`_end`, which are workspace instants.
     var at = pickedInstantAt(now, minutes ~/ 60, minutes % 60);
-    setState(() {
+    _choose(() {
       if (isStart) {
         if (at.isBefore(now)) at = now;
         _start = at;
@@ -234,13 +286,29 @@ class SpaceActFormState extends State<SpaceActForm> {
     String range(({DateTime start, DateTime end}) w) =>
         '${time.formatTimeOfDay(TimeOfDay.fromDateTime(w.start))}–'
         '${time.formatTimeOfDay(TimeOfDay.fromDateTime(w.end))}';
-    final now = widget.now;
+    final now = _now;
     final hours = widget.granularity == BookingGranularity.halfDay
         ? '${range(HalfDayWindows.morningAt(now))} / '
               '${range(HalfDayWindows.afternoonAt(now))}'
         : range(HalfDayWindows.fullDayAt(now));
     return l10n.kioskBasis(granularityLabel, hours);
   }
+
+  /// The room above the time, which says when it took the place of one that had passed.
+  Widget _abovePeriod(String prefix, AppLocalizations l10n) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+    child: !_moved
+        ? null
+        : Semantics(
+            liveRegion: true,
+            child: InlineBanner(
+              key: ValueKey('$prefix-period-moved'),
+              icon: Icons.update,
+              severity: InlineBannerSeverity.info,
+              text: l10n.spaceActTimeMoved,
+            ),
+          ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -250,7 +318,7 @@ class SpaceActFormState extends State<SpaceActForm> {
     final prefix = widget.keyPrefix;
     final booksWindow = _action != SpaceAction.checkOut;
     final offerCheckIn =
-        _action == SpaceAction.reserve && !_start.isAfter(widget.now);
+        _action == SpaceAction.reserve && !_start.isAfter(_now);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -266,7 +334,7 @@ class SpaceActFormState extends State<SpaceActForm> {
               avatar: const Icon(Icons.login_outlined, size: 18),
               label: Text(l10n.kioskCheckIn),
               selected: _action == SpaceAction.checkIn,
-              onSelected: (_) => setState(() {
+              onSelected: (_) => _choose(() {
                 _action = SpaceAction.checkIn;
                 _resetWindow();
               }),
@@ -278,7 +346,7 @@ class SpaceActFormState extends State<SpaceActForm> {
               avatar: const Icon(Icons.event_available_outlined, size: 18),
               label: Text(l10n.shellReserveButton),
               selected: _action == SpaceAction.reserve,
-              onSelected: (_) => setState(() {
+              onSelected: (_) => _choose(() {
                 _action = SpaceAction.reserve;
                 _resetWindow();
               }),
@@ -290,7 +358,7 @@ class SpaceActFormState extends State<SpaceActForm> {
               avatar: const Icon(Icons.logout_outlined, size: 18),
               label: Text(l10n.kioskCheckOut),
               selected: _action == SpaceAction.checkOut,
-              onSelected: (_) => setState(() => _action = SpaceAction.checkOut),
+              onSelected: (_) => _choose(() => _action = SpaceAction.checkOut),
             ),
           ],
         ),
@@ -310,9 +378,9 @@ class SpaceActFormState extends State<SpaceActForm> {
                     // that has not begun cannot be checked into.
                     onSelected:
                         _action == SpaceAction.checkIn &&
-                            option.start.isAfter(widget.now)
+                            option.start.isAfter(_now)
                         ? null
-                        : (_) => setState(() {
+                        : (_) => _choose(() {
                             _dayKey = option.key;
                             _start = option.start;
                             _end = option.end;
@@ -351,7 +419,7 @@ class SpaceActFormState extends State<SpaceActForm> {
                 ),
               ],
             ),
-          const SizedBox(height: AppSpacing.sm),
+          _abovePeriod(prefix, l10n),
           Text(
             bookingRangeText(context, appFormatOf(context), l10n, _start, _end),
             key: ValueKey('$prefix-period-range'),
@@ -402,3 +470,6 @@ class SpaceActFormState extends State<SpaceActForm> {
     );
   }
 }
+
+/// How often the open form looks at the clock; what completes it looks once more.
+const Duration _clockTick = Duration(minutes: 1);
