@@ -30,7 +30,7 @@ create table public.bank_line_recorded_parts (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces(id) on delete cascade,
   line_id uuid not null,
-  payment_ledger_id uuid references public.ledger_entries(id),
+  payment_ledger_id uuid,
   fee_purchase_id uuid,
   amount_cents bigint not null check (amount_cents <> 0),
   -- the fee booked in the same step, taken back with it
@@ -42,6 +42,7 @@ create table public.bank_line_recorded_parts (
   unique (workspace_id, id),
   constraint bank_line_recorded_parts_once unique (original_part_id),
   foreign key (workspace_id, line_id) references public.bank_statement_lines (workspace_id, id) on delete cascade,
+  foreign key (workspace_id, payment_ledger_id) references public.ledger_entries (workspace_id, id),
   foreign key (workspace_id, fee_purchase_id) references public.purchase_documents (workspace_id, id),
   foreign key (workspace_id, fee_entry_id) references public.bank_line_entries (workspace_id, id),
   foreign key (workspace_id, original_part_id) references public.bank_line_recorded_parts (workspace_id, id),

@@ -305,7 +305,6 @@ constraint bank_line_recorded_parts.bank_line_recorded_parts_check CHECK ((num_n
 constraint bank_line_recorded_parts.bank_line_recorded_parts_check1 CHECK (((original_part_id IS NULL) = (reason = ''::text)))
 constraint bank_line_recorded_parts.bank_line_recorded_parts_check2 CHECK (((amount_cents > 0) = ((payment_ledger_id IS NOT NULL) = (original_part_id IS NULL))))
 constraint bank_line_recorded_parts.bank_line_recorded_parts_once UNIQUE (original_part_id)
-constraint bank_line_recorded_parts.bank_line_recorded_parts_payment_ledger_id_fkey FOREIGN KEY (payment_ledger_id) REFERENCES ledger_entries(id)
 constraint bank_line_recorded_parts.bank_line_recorded_parts_pkey PRIMARY KEY (id)
 constraint bank_line_recorded_parts.bank_line_recorded_parts_reason_check CHECK ((char_length(reason) <= 300))
 constraint bank_line_recorded_parts.bank_line_recorded_parts_workspace_id_actor_member_id_fkey FOREIGN KEY (workspace_id, actor_member_id) REFERENCES members(workspace_id, id)
@@ -315,6 +314,7 @@ constraint bank_line_recorded_parts.bank_line_recorded_parts_workspace_id_fkey F
 constraint bank_line_recorded_parts.bank_line_recorded_parts_workspace_id_id_key UNIQUE (workspace_id, id)
 constraint bank_line_recorded_parts.bank_line_recorded_parts_workspace_id_line_id_fkey FOREIGN KEY (workspace_id, line_id) REFERENCES bank_statement_lines(workspace_id, id) ON DELETE CASCADE
 constraint bank_line_recorded_parts.bank_line_recorded_parts_workspace_id_original_part_id_fkey FOREIGN KEY (workspace_id, original_part_id) REFERENCES bank_line_recorded_parts(workspace_id, id)
+constraint bank_line_recorded_parts.bank_line_recorded_parts_workspace_id_payment_ledger_id_fkey FOREIGN KEY (workspace_id, payment_ledger_id) REFERENCES ledger_entries(workspace_id, id)
 constraint bank_line_recorded_parts.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint bank_line_recorded_parts.system_company_present CHECK ((company_id IS NOT NULL))
 constraint bank_line_reopenings.bank_line_reopenings_closure_id_fkey FOREIGN KEY (closure_id) REFERENCES bank_line_closures(id)

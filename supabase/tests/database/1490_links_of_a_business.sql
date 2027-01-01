@@ -68,7 +68,6 @@ bank_line_payment_reversals.reversal_ledger_id -> ledger_entries
 bank_line_payments.line_id -> bank_statement_lines
 bank_line_receipts.line_id -> bank_statement_lines
 bank_line_receipts.payment_ledger_id -> ledger_entries
-bank_line_recorded_parts.payment_ledger_id -> ledger_entries
 bank_line_reopenings.closure_id -> bank_line_closures
 bank_line_reopenings.line_id -> bank_statement_lines
 bank_line_unlinks.line_id -> bank_statement_lines
