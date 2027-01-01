@@ -35,7 +35,7 @@ Measured on 1 January 2027, 16:50 Paris time. A step is one merged piece of an i
 |---|---|---|
 | Measured | 25 December to 31 December, 12:10 (6.5 days) | 31 December, 18:43, to 1 January, 16:50 (22 hours) |
 | Steps merged, for each day | 53 | 46 |
-| The same in size points (S 1, M 2, L 3.5) | 44 | 45 |
+| Issues finished, in size points for each day (S 1, M 2, L 3.5; one issue can take several steps) | 44 | 45 |
 | From the first check on GitHub to master, median | 150 minutes | 45 minutes |
 | From the first commit to master, median | just under 4 hours | just under 4 hours |
 | Machine time in CI for each step | 6.4 hours | 5.8 hours |
@@ -78,12 +78,14 @@ WORK
 
 HAND IN
 - The failing test first; then code, tests, Demo, setup, guide, five languages.
-- One pull request to master for each piece. Before the push: newest master merged in, then
-  rules.py, dart analyze on the whole project and the tests that are named; with a database
-  file also db.py without a number.
+- One pull request to master for each piece, with the issue's number in its title, such as
+  (#1234). Unfinished work is pushed at least every 30 minutes, without any check.
+- Before the last push: newest master merged in, then the generators and tests that
+  "dart run tool/preflight.dart --list" names, rules.py, and "dart analyze --fatal-infos" on
+  the whole project; with a database file also db.py without a number.
 - Squash merge when the three required checks are green on exactly that commit.
-- Only one thread at a time has the next number for a database file, and every such file
-  needs my yes before it is merged.
+- Only one thread at a time has the next number for a database file. Every such file needs my
+  yes before it is merged, and is merged at the time I agree to.
 - Commits, issues and pull requests name no tool and not who asked. The repository is public:
   a security weakness is never described there.
 
@@ -98,6 +100,8 @@ MEMORY
 ```
 
 ### Each time: one message in the project chat
+
+**If the sessions on the Mac worked last, do [From the CLI to the app](#from-the-cli-to-the-app) first.**
 
 To begin:
 
@@ -153,6 +157,8 @@ chmod +x $T/bin/*
 ln -sf $T/bin/* $T/flutter/bin/flutter $T/flutter/bin/dart /usr/local/bin/
 flutter pub get --enforce-lockfile
 python3 scripts/worktree_prepare.py --resolve
+# db.py compares with the newest int branch. Here master stands in for it.
+git symbolic-ref refs/remotes/origin/int/v3-r0 refs/remotes/origin/master
 ```
 
 ### The checks on a cloud machine
@@ -162,12 +168,12 @@ python3 scripts/worktree_prepare.py --resolve
 | The source rules | `python3 ~/.claude/lane-tools/rules.py` | 5 minutes |
 | The database while writing | `python3 ~/.claude/lane-tools/db.py 456` (numbers of the test files) | under a minute |
 | The whole database suite | `python3 ~/.claude/lane-tools/db.py` | 20 to 30 minutes |
-| The analyzer | `dart analyze` | 4 to 6 minutes; needs 8 GB, so nothing else beside it |
+| The analyzer | `dart analyze --fatal-infos` | 4 to 6 minutes; needs 8 GB, so nothing else beside it |
 | Tests | `flutter test -j 2 FILES` | 5 GB; two such runs fit beside each other, three do not |
-| A real database | `dockerd &`, then `SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io supabase db start` | 3 minutes |
+| A real database | once `bash scripts/install_supabase_cli.sh ~/cloud-tools/supabase && ln -sf ~/cloud-tools/supabase/supabase /usr/local/bin/`; then `dockerd &` and `SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io supabase db start` | 3 minutes |
 
 - `tests.sh`, `check.sh` and `preview.sh` belong to the Mac. In the cloud the pull request's own checks take their place, about 30 minutes each time.
-- Never a plain `git fetch origin`: it loads hundreds of branches. Use `git fetch --no-tags --depth=30 origin +refs/heads/master:refs/remotes/origin/master`.
+- Never a plain `git fetch origin`: it loads hundreds of branches. Use `git fetch --no-tags origin +refs/heads/master:refs/remotes/origin/master`, without `--depth`: that would cut the history off, and an older branch could no longer be merged ("unrelated histories"; once with `--depth=200` repairs that).
 - The machine is paused when a thread ends its turn, and can be gone later. What is not pushed can be lost.
 - Hooks and permission rules in the repository's `.claude/settings.json` do not apply there.
 
@@ -176,27 +182,36 @@ python3 scripts/worktree_prepare.py --resolve
 1. The thread claims its row and reads the newest comments once more. On 1 January two threads built the same repair for over half an hour, because their claims crossed.
 2. It works on its own branch, with an ordinary pull request. A piece that has to wait stays a draft, and its database file gets its real number only when it is merged.
 3. Directly before the last check it takes in the newest master and runs the source rules again. Two pull requests can each be green and break a counting rule together.
-4. It merges when the three required checks are green, deletes nothing of others, and says in #3542 what is left.
-5. A piece with a database file goes on with [what only the owner can do](#what-only-the-owner-can-do).
+4. It merges when the three required checks are green, deletes nothing of others, and says in #3542 what is left. A piece with a database file is merged only after the owner's yes and at the time agreed with the owner, because of the daily build below.
+5. After that merge, a piece with a database file goes on with [what only the owner can do](#what-only-the-owner-can-do).
 
 ### What only the owner can do
 
-Without the sessions on the Mac nobody applies database files. The owner runs them there by hand, from a checkout that is used for nothing else:
+Without the sessions on the Mac nobody applies database files. The owner runs them there by hand, from a checkout that is used for nothing else. The first time only, this makes it:
 
 ```bash
-git -C ~/orgcowrk worktree add --detach ~/deskilo-run origin/master   # once
+git -C ~/orgcowrk worktree add --detach ~/deskilo-run origin/master
+```
+
+Then each time:
+
+```bash
+supabase db query --linked --project-ref REF "select version from public.deskilo_schema_version"
 git -C ~/deskilo-run fetch origin master && git -C ~/deskilo-run checkout --detach FETCH_HEAD
 supabase db query --linked --project-ref REF --file ~/deskilo-run/supabase/migrations/NNNN_name.sql
 supabase functions deploy NAME --project-ref REF --workdir ~/deskilo-run
 ```
 
-- First see that there is a backup of the day. Then one file after the other, in the order of the numbers. A file that stops has changed nothing.
+- `REF` is the reference of the **dev** project, the value behind `REF=` in `tool/factory/lead/after_merge.sh`, never that of another project.
+- The first command names the last file that has run. Every file with a higher number follows, one after the other, in order. A file that stops has changed nothing. Before the first one, see that there is a backup of the day.
 - The Android app is built from master every day from 17:00 Paris time on, the web app when somebody starts it. Both expect the newest database. So the files run before that, or the merge waits until the day's build has begun.
 - Afterwards a thread writes down how far it went, in the next pull request: `dart run tool/record_applied_migrations.dart --through NNNN`.
 
 The owner also decides what changes the meaning of the product, costs money, or touches access, releases, devices and the repository's settings.
 
 ## Start the CLI process
+
+**If the app process worked last, do [From the app to the CLI](#from-the-app-to-the-cli) first.**
 
 On the Mac that is set up already, one line for each window, in this order, each in the root checkout:
 
@@ -211,37 +226,52 @@ What each line does, and what to type before you close or restart: [Session skil
 
 ## Change over
 
-Nothing is lost in a change, because both keep their state on GitHub: the list and its table in #3542, begun work as a pull request or under `refs/wip/`, comments on the issues.
+What is pushed and written down is not lost in a change, because both keep their state on GitHub: the list and its table in #3542, begun work as a pull request or under `refs/wip/`, comments on the issues.
 
 ### From the app to the CLI
 
 1. Write the pause text from above into the project chat and wait for the answer that nothing is unsaved.
-2. Run the database files that are on master and not on the dev server yet. The script after a batch runs only the files of its own batch.
-3. Bring the root checkout to the newest master, before the first window opens. Changes of its own hold it back without a word, and then old skills and old scripts run:
+2. Run the database files that are on master and not on the dev server yet ([how](#what-only-the-owner-can-do)). The script after a batch runs only the files of its own batch.
+3. Bring the root checkout to the newest master, before the first window opens. Changes of its own hold it back without a word, and then old skills and old scripts run. This must print nothing:
 
-```bash
-git -C ~/orgcowrk status --short        # must be empty; else: git -C ~/orgcowrk stash -u, and stash pop at the end
-OLD=$(git -C ~/orgcowrk rev-parse HEAD)
-git -C ~/orgcowrk fetch origin && git -C ~/orgcowrk checkout --detach origin/master
-git -C ~/orgcowrk diff --stat $OLD HEAD -- tool/factory   # copy each file named here to ~/.claude/lane-tools, lead-tools or hooks
-```
+   ```bash
+   git -C ~/orgcowrk status --short
+   ```
 
-4. Start the four windows. Say to the Lead: *Master has moved without us. Bring the open int branch onto the newest master before the first READY.* An int branch without items is opened anew at master ([The first batch](Delivery-Pipeline#4-the-first-batch)); one with items takes master in first. Only then does the lowest free number come out right.
+   If it names files, put them aside with `git -C ~/orgcowrk stash -u`. Do not bring them back there: where master changed the same file, conflict marks would remain and the root would stop following master again. What is still needed goes into a worktree of its own (`git stash pop` works there too). Then:
+
+   ```bash
+   OLD=$(git -C ~/orgcowrk rev-parse HEAD)
+   git -C ~/orgcowrk fetch origin && git -C ~/orgcowrk checkout --detach origin/master
+   git -C ~/orgcowrk diff --stat $OLD HEAD -- tool/factory
+   ```
+
+   Copy each file that the last command names to `~/.claude/lane-tools`, `~/.claude/lead-tools` or `~/.claude/hooks`, the folder with the same name.
+4. Start the four windows. Say to the Lead: *Master has moved without us. Merge the newest master into the int branch with the highest number before the first READY.* This holds for an empty int branch too: it has commits of its own and is never pushed over or opened anew. If `supabase/APPLIED.sha256` is in conflict, master's copy holds. Only after this merge does the lowest free number come out right.
 
 ### From the CLI to the app
 
-1. Let the open batch reach master. No `refs/ready` and no `refs/mig` may be left: `git ls-remote origin 'refs/ready/*' 'refs/mig/*'` answers nothing.
-2. Type `/deskilo-handoff` in every window, the Coordinator last. Then the Lead stops the merge queue and the autopilot.
-3. Write on the issue of each begun piece what is left. Its branch under `refs/wip/` is where a thread goes on.
-4. Write the text to begin, or to go on, into the project chat.
+1. Hand in nothing new, and let everything that is handed in reach master: the open batch, and also what the next int branch has collected meanwhile. The autopilot opens that one by itself after 45 quiet minutes.
+2. Look whether it is all there. The last two of these commands must print nothing, with the highest int number in place of `N`. What is still blocked counts as begun work (step 5).
+
+   ```bash
+   git -C ~/orgcowrk fetch origin
+   git -C ~/orgcowrk ls-remote origin 'refs/ready/*' 'refs/blocked/*' 'refs/mig/*' 'refs/mighold/*' 'refs/heads/milestone/*'
+   git -C ~/orgcowrk diff --stat origin/master...origin/int/v3-rN -- . ':!supabase/APPLIED.sha256' ':!docs/database'
+   ```
+
+3. Type `/deskilo-handoff` in every window, the Coordinator last. Then the Lead stops the merge queue and the autopilot.
+4. Tell the project chat the number of the last database file that has run. For the last batch this stands only on the next int branch, not on master, and its files must not be run again. The app's first pull request writes it down with `dart run tool/record_applied_migrations.dart --through NNNN`.
+5. Write on the issue of each begun piece what is left. Its branch under `refs/wip/` is where a thread goes on.
+6. Write the text to begin, or to go on, into the project chat.
 
 ## Both at once
 
 This has not been tried yet. The rules follow from how the two number and merge, and they are strict on purpose:
 
-- **One issue, one owner.** Whoever begins says so on the issue first. `issue_queue.py --next` shows a claim to both sides once there is a branch under `refs/wip/` or a pull request with the issue's number. Give each side whole rows of #3542, never two issues that write the same files.
-- **Database files on one side only,** best the CLI, which also applies them. The app threads do not see numbers that lanes have claimed, and the lanes do not see those of the app before it is merged.
-- **The app merges between two batches.** When something else reached master during a batch, the script after it stops and asks. The Lead looks at `git log` and starts it again with `ALLOW_OTHER=1`.
+- **One issue, one owner.** Whoever begins says so on the issue first. `issue_queue.py --next` shows a claim to both sides once there is a branch under `refs/wip/` with the issue's number in its name, or a pull request with `#` and the number in its title. A number only in its text is not seen. Give each side whole rows of #3542, never two issues that write the same files.
+- **Database files on one side only,** best the CLI, which also runs them. The app threads do not see numbers that lanes have claimed, and the lanes do not see those of the app before it is merged.
+- **The app merges nothing right after a batch.** What reaches master while a batch is in its checks, the autopilot takes into the next int branch by itself. But from the line `MERGED batch N` to the line `AFTER_MERGE N DONE` in its log nothing else may reach master: the script could pass over the batch's database files, or the next batch could take the other change out again, without a word. The Lead says when that line is there.
 - **One side keeps the table in #3542.** Name it there.
 
 ## Sources
