@@ -1,6 +1,6 @@
 # Session skills: after a restart, start here
 
-This page is the one to open after a restart. It holds the line to type in each session and says which skill does what. How the sessions work together is in the [delivery pipeline](Delivery-Pipeline). To start such a team in another repository, use the [first prompt for a team of agents](Agent-Team-Prompt).
+This page is the one to open after a restart. It holds the line to type in each session and says which skill does what. How the sessions work together is in the [delivery pipeline](Delivery-Pipeline). To start such a team in another repository, use the [first prompt for a team of agents](Agent-Team-Prompt). To work without the Mac, from the Claude app, or to come back from there: [Two ways of working](Two-Ways-of-Working).
 
 ## After a restart: one line per window
 
