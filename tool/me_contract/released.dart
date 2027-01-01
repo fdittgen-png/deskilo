@@ -33,7 +33,7 @@ List<String> brokenForReleased(Map<String, Object?> released, MeContract contrac
   final now = releasedMeOperations(contract);
   return [
     for (final MapEntry(key: id, value: was) in released.entries)
-      if ((now[id], was) case ({'at': final at, 'fields': final Map fields}, {'at': final wasAt, 'fields': final Map wasFields})) ...[
+      if ((now[id], was) case ({'at': final at, 'fields': final Map<Object?, Object?> fields}, {'at': final wasAt, 'fields': final Map<Object?, Object?> wasFields})) ...[
         if (at != wasAt) '$id has another address',
         for (final MapEntry(key: name, value: f) in wasFields.entries)
           if (!fields.containsKey(name))

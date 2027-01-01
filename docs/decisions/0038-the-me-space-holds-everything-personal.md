@@ -13,7 +13,7 @@ scoped to the last-used space. The design is docs/design/ME_SPACE.md.
    Messages, Wallet, Me). A workspace is where its operators organise the
    space and its resources, and where a member uses a resource in the moment.
    Each workspace screen links to Me already filtered to that space.
-2. Me renders **personal items** — one versioned shape (workspace, type,
+2. (Replaced by ADR 0057: Me asks the service `me-api`.) Me renders **personal items** — one versioned shape (workspace, type,
    state, time, server-composed title, amount, server-authorised actions,
    optional payload). Contributors are SQL functions registered by type;
    `my_items` is their union for `auth.uid()`. The client renders unknown

@@ -44,7 +44,7 @@ enum MeOperation {
   guestsList('guests.list', 'GET', '/v1/guests'),
   guestsCancel('guests.cancel', 'DELETE', '/v1/guests/{id}');
 
-  const MeOperation(this.id, this.method, this.path, {this.once = false, this.picture = false});
+  const MeOperation(this.id, this.method, this.path, {this.once = false});
 
   final String id;
   final String method;
@@ -53,12 +53,9 @@ enum MeOperation {
   /// Whether it carries a request id, so that sending it again does it once.
   final bool once;
 
-  /// Whether its body is the bytes of a picture.
-  final bool picture;
-
   /// Whether its fields are in the address; the others are the JSON body.
-  bool get inAddress => picture || method == 'GET' || method == 'DELETE';
+  bool get inAddress => method == 'GET' || method == 'DELETE';
 
   /// Whether it travels with the other reads of the moment.
-  bool get isRead => method == 'GET' && !picture;
+  bool get isRead => method == 'GET';
 }

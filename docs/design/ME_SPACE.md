@@ -102,6 +102,8 @@ What leaves the workspace for members (it stays for operators):
 
 ## 4. The personal item — the extensibility contract
 
+Replaced by ADR 0057 (`docs/decisions/0057-me-is-a-service.md`): what Me asks is an operation of `contracts/me/operations.txt`.
+
 Everything Me shows is a **personal item**, the one shape every workspace
 kind produces:
 
