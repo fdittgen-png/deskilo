@@ -397,12 +397,11 @@ Binding for every session and every agent.
   - if both add a migration, wait;
   - if both add a `WorkspaceFeature`, registry, permission, event or route-class line, wait, or stack deliberately and merge in order;
   - anything else, go.
-- **Merge master into a PR branch only when:**
-  - the PR is DIRTY;
-  - it is a migration branch and master gained a migration;
-  - master changed a generated `.g.dart`, a count pin or a registry line the branch also changes.
-
-  Otherwise never: branch protection is not strict, and a mergeable PR needs no update.
+- **A change is merged only when its checks ran with the newest master in it** (owner, 1 January 2027; every session, on the Mac and in the app). Two pull requests can each be green and break master together.
+  - Right before the merge: `git fetch origin master && git merge-base --is-ancestor origin/master HEAD`, with the checked commit as `HEAD`. If that fails, merge master in, run what the change implies, push, and wait for the three required checks on the new commit.
+  - `docs/ci/master-ruleset.json` demands the same of GitHub ("branches must be up to date before merging"). An administrator's account may pass over that rule, so a session checks it by itself and never merges past it.
+  - Take master in once, when the PR is next to be merged, not after every merge of others: each time costs a whole run. Earlier only when the PR is DIRTY, when both sides have a migration, or when master changed a generated file, a count pin or a registry line that the branch also changes.
+  - Batches do it by themselves: `tool/factory/lead/take_master.sh`, called by the autopilot before it merges.
 - **Conflict recipe:**
   - For generated paths (l10n outputs, `assets/instance/*`, `docs/design/CODE_HEALTH*`, `*.g.dart`, `APPLIED.sha256`, `contract.txt`), take master's copy, then run only the implicated generator.
   - For hand-written appenders, keep both sides; for a line changed on both sides, choose one, then look for duplicated declarations.

@@ -30,7 +30,7 @@ cp "$from"/pg/extension/* "$to/pg/extension/"
 chmod +x "$to"/*.sh "$to"/db.py
 # the scripts of the batches and the one that waits for events: they name the checkout by FACTORY_ROOT here
 lead=${LEAD_TOOLS:-$HOME/.claude/lead-tools}
-for f in autopilot.sh watch_pr.sh walk_batch.sh day_batch.sh wait_event.sh batch_generated.sh disk_clean.sh; do
+for f in autopilot.sh take_master.sh watch_pr.sh walk_batch.sh day_batch.sh wait_event.sh batch_generated.sh disk_clean.sh; do
   { head -1 "$lead/$f"; echo "$licence"; tail -n +2 "$lead/$f" | sed -E -e 's#^cd ~/orgcowrk #cd "${FACTORY_ROOT:-$HOME/orgcowrk}" #' \
     -e 's#\{REPO_DIR:-#{FACTORY_ROOT:-#' -e 's/ via Fable//; s/Fable, //; s/\(Fable\)/(owner)/' -e 's/ — Lead, 21 Dec \(coordinator, token plan rule 4: events, not ticks\)\./: events, not ticks./'; } > "tool/factory/lead/$f"
   chmod +x "tool/factory/lead/$f"
