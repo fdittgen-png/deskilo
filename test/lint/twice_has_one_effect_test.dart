@@ -57,7 +57,7 @@ const _newRowsOnly = {'members'};
 const _kinds = {'request', 'state', 'same', 'job', 'check', 'none'};
 
 /// How many entries have no proof. It may only go down: whoever repairs one lowers it.
-const _withoutProof = 18;
+const _withoutProof = 7;
 
 /// What the contract says of a function: who may execute it, and whether it is the function of a trigger.
 typedef Rights = ({Set<String> roles, bool trigger});
