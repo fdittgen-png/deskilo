@@ -23,7 +23,7 @@ Future<QuoteRefusal?> demoQuoteKeptElsewhere(DemoFixture fixture, DemoSpaceKey k
     final out = delivery.lines.entries.any((l) => (delivery.again[l.key] ?? ExactQuantity.zero) < l.value);
     if (out) return demoQuoteKept(QuoteKeptBy.delivery, delivery.id);
   }
-  final service = await demoServiceFulfilments(fixture, key).openFromQuote(quoteId);
+  final service = demoServiceFulfilments(fixture, key).openFromQuote(quoteId);
   if (service != null) return demoQuoteKept(QuoteKeptBy.service, service);
   final shared = demoCounterparts(fixture);
   return switch ((shared.fromQuote(quoteId), shared.documents)) {

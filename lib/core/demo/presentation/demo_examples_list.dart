@@ -41,7 +41,7 @@ class DemoExamplesList extends StatelessWidget {
         ExpansionTile(
           tilePadding: EdgeInsets.zero,
           leading: const Icon(Icons.rule_outlined),
-          title: Text(l10n.overviewNeedsAttention),
+          title: Text(l10n.demoExamplesByTask),
           children: [
             for (final item in demoRecoveryCases(l10n))
               ListTile(

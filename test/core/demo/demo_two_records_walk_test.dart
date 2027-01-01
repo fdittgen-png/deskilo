@@ -1,18 +1,24 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Margaux Delorme stands twice among the customers of the Demo's first business: a visitor joins her two records, sees her
-// pass, her class and her invoice with the one that stays, and separates them again.
+// Margaux Delorme stands twice among the customers of the Demo's first business when the visitor starts with the example of
+// joining two records, and once in every other Demo: a visitor joins her two records, sees her pass, her class and her
+// invoice with the one that stays, and separates them again. Resetting the Demo brings the two back to be joined once more.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/record_joining/record_joining_providers.dart';
+import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
+import 'package:deskilo/core/demo/demo_recovery.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/presentation/demo_environment.dart';
 import 'package:deskilo/core/demo/seed/demo_two_records_seed.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/take_on/domain/take_on_batch.dart';
 import 'package:deskilo/features/take_on/domain/take_on_file.dart';
 import 'package:deskilo/features/take_on/domain/take_on_kind.dart';
 import 'package:deskilo/features/take_on/providers/take_on_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,14 +27,18 @@ import 'package:go_router/go_router.dart';
 import '../../helpers/already_here_port.dart';
 import '../../helpers/demo_journey.dart';
 
-/// Opens the Demo as its owner at the customers of the first business; answers the container its pages read.
-Future<ProviderContainer> _open(WidgetTester tester) async {
+/// The example of the entry page that starts with her two records.
+final _example = demoRecoveryCases(AppLocalizationsEn()).singleWhere((c) => c.link.record == DemoRecord.twoRecords);
+
+/// Opens the Demo with [link], the example of the two records without one, and goes to the customers of the first business;
+/// answers the container its pages read.
+Future<ProviderContainer> _open(WidgetTester tester, {DemoLink? link}) async {
   tester.view.physicalSize = const Size(1440, 3000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final journey = DemoJourney.start();
   addTearDown(journey.dispose);
-  journey.root.read(pendingDemoLinkProvider.notifier).hold(DemoLink.parse({'space': 'pezenas', 'persona': 'owner', 'to': '/reserve'}));
+  journey.root.read(pendingDemoLinkProvider.notifier).hold(link ?? _example.link);
   await tester.pumpWidget(UncontrolledProviderScope(container: journey.root, child: const DeskiloRoot()));
   await tester.pumpAndSettle();
   await _go(tester, Routes.moneyCustomers);
@@ -78,6 +88,34 @@ Future<List<String>> _bringHer(WidgetTester tester, ProviderContainer demo, Stri
 }
 
 void main() {
+  testWidgets('the example opens her record from the desk, where the other one is offered to join', (tester) async {
+    tester.view.physicalSize = const Size(1440, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final journey = DemoJourney.start();
+    addTearDown(journey.dispose);
+    journey.root.read(pendingDemoLinkProvider.notifier).hold(_example.link);
+    await tester.pumpWidget(UncontrolledProviderScope(container: journey.root, child: const DeskiloRoot()));
+    await tester.pumpAndSettle();
+    expect(_example.task, 'Join two records');
+    expect(_example.context, 'Margaux Delorme · Probably the same');
+    final demo = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+    expect(
+      demo.read(routerProvider).routerDelegate.currentConfiguration.uri.toString(),
+      Routes.moneyCustomer(demoTwiceAtDeskId),
+    );
+    await pressKey(tester, 'record-join-open');
+    expect(find.byKey(const ValueKey('record-join-choice-$demoTwiceCustomerId')), findsOneWidget);
+  });
+
+  testWidgets('a Demo opened in any other way has her once, with her pass, her class and her invoice', (tester) async {
+    final demo = await _open(tester, link: DemoLink.parse({'space': 'pezenas', 'persona': 'owner', 'to': '/reserve'}));
+    final customers = await demo.read(billingCustomerRepositoryProvider).fetch(demoFirstSpaceId);
+    expect([for (final c in customers) if (c.draft.lastName == 'Delorme') c.subjectId], [demoTwiceAtDeskId]);
+    final shown = await _shows(tester, demo, demoTwiceAtDeskId);
+    expect((shown.passes, shown.classes, shown.invoices), (1, 1, 1));
+  });
+
   testWidgets('her e-mail address in the form of a new customer finds both records', (tester) async {
     await _open(tester);
     await pressKey(tester, 'billing-customer-add');
@@ -119,6 +157,36 @@ void main() {
     final after = (await _shows(tester, demo, demoTwiceCustomerId), await _shows(tester, demo, demoTwiceAtDeskId));
     expect((after.$1.passes, after.$1.classes, after.$1.invoices), (0, 0, 0));
     expect((after.$2.passes, after.$2.classes, after.$2.invoices), (1, 1, 1));
+  });
+
+  testWidgets('"Reset the demo" after the joining brings both records back, to be joined again', (tester) async {
+    Future<List<String>> hers() async {
+      final demo = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+      final customers = await demo.read(billingCustomerRepositoryProvider).fetch(demoFirstSpaceId);
+      return [for (final c in customers) if (c.draft.lastName == 'Delorme') c.subjectId];
+    }
+
+    final demo = await _open(tester);
+    expect(await hers(), unorderedEquals([demoTwiceCustomerId, demoTwiceAtDeskId]));
+    final joinings = demo.read(recordJoiningsProvider);
+    final way = (await joinings.preview(demoFirstSpaceId, one: demoTwiceCustomerId, other: demoTwiceAtDeskId)).oneStays;
+    await joinings.join(
+      demoFirstSpaceId,
+      stays: demoTwiceCustomerId,
+      goes: demoTwiceAtDeskId,
+      revision: way.revision,
+      requestId: 'join-her',
+    );
+    expect(await hers(), [demoTwiceCustomerId]);
+
+    await tester.tap(find.byKey(DemoControls.resetKey));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(DemoControls.resetConfirmKey));
+    await tester.pumpAndSettle();
+    expect(await hers(), unorderedEquals([demoTwiceCustomerId, demoTwiceAtDeskId]));
+    // the example stands where it stood: her record from the desk, with the other one offered to join
+    await pressKey(tester, 'record-join-open');
+    expect(find.byKey(const ValueKey('record-join-choice-$demoTwiceCustomerId')), findsOneWidget);
   });
 
   testWidgets('a file with her e-mail address names both records, and after the joining only the one that stays', (tester) async {

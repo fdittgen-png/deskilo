@@ -4,15 +4,16 @@
 // and the demo opens in the space the link named, as the persona it named,
 // on the screen it named. The sheet applies the persona; `DemoWorkspace`
 // applies the space and the screen after its first frame. Both halves run
-// here as the app runs them, with the real router and its guards.
+// here as the app runs them, with the real router and its guards. A person who
+// has nothing to do with the business of the link does not end in Me: it opens
+// as somebody who belongs to it. Resetting the demo goes back to all three.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
-import 'package:deskilo/core/demo/demo_session.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/presentation/demo_entry_sheet.dart';
 import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
-import 'package:deskilo/core/demo/seed/demo_second_space_seed.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,11 +55,15 @@ Future<_Landed> _follow(WidgetTester tester, Map<String, String> query) async {
     ),
   );
   await tester.pumpAndSettle();
-  final demo = ProviderScope.containerOf(
-    tester.element(find.byType(DeskiloApp)),
-  );
+  return _stands(tester);
+}
+
+/// Where the demo stands now.
+_Landed _stands(WidgetTester tester) {
+  final app = tester.element(find.byType(DeskiloApp));
+  final demo = ProviderScope.containerOf(app);
   return (
-    persona: outer.read(demoSessionControllerProvider).persona,
+    persona: DemoEnvironment.maybeOf(app)!.persona,
     space: demo.read(currentWorkspaceProvider).value?.id,
     path: demo
         .read(routerProvider)
@@ -92,6 +97,20 @@ void main() {
       {'demo': '1', 'space': 'leipzig', 'persona': 'member', 'to': '/reserve'},
       (persona: DemoPersona.member, space: demoSecondSpaceId, path: '/reserve'),
     ),
+    // published addresses name the owner of the shop by who they are in the coworking space
+    (
+      {'demo': '1', 'space': 'shop', 'persona': 'member', 'to': '/stock'},
+      (persona: DemoPersona.member, space: demoShopSpaceId, path: '/stock'),
+    ),
+    // somebody who does not belong to the business: it opens as the one who does the most there
+    (
+      {'demo': '1', 'space': 'shop', 'persona': 'owner', 'to': '/stock'},
+      (persona: DemoPersona.member, space: demoShopSpaceId, path: '/stock'),
+    ),
+    (
+      {'demo': '1', 'space': 'studio', 'persona': 'member', 'to': '/sessions/timetable'},
+      (persona: DemoPersona.owner, space: demoStudioSpaceId, path: '/sessions/timetable'),
+    ),
   ];
   for (final (query, expected) in cases) {
     testWidgets('a link opens ${query['space']} as ${query['persona']} at '
@@ -99,6 +118,24 @@ void main() {
       expect(await _follow(tester, query), expected);
     });
   }
+
+  testWidgets('"Reset the demo" goes back to where the link started: its business, its person, its page', (tester) async {
+    final landed = await _follow(tester, {'demo': '1', 'space': 'studio', 'persona': 'member', 'to': '/sessions/timetable'});
+    // elsewhere, as somebody else
+    await tester.tap(find.byKey(DemoControls.viewAsKey));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(DemoControls.viewAsOption(DemoPersona.admin)));
+    await tester.pumpAndSettle();
+    ProviderScope.containerOf(tester.element(find.byType(DeskiloApp))).read(routerProvider).go('/members');
+    await tester.pumpAndSettle();
+    expect(_stands(tester), isNot(landed));
+
+    await tester.tap(find.byKey(DemoControls.resetKey));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(DemoControls.resetConfirmKey));
+    await tester.pumpAndSettle();
+    expect(_stands(tester), landed);
+  });
 
   testWidgets('the kiosk persona and a screen the demo does not allow: the '
       'persona applies, the screen is where the demo always starts', (

@@ -46,7 +46,6 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
     required this.hasCustomer,
     required this.actor,
     required this.clock,
-    this.seed,
   });
 
   final String workspaceId;
@@ -64,36 +63,12 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
   final String Function() actor;
   final DateTime Function() clock;
 
-  /// What the space already has, made through its own operations before the first answer.
-  final Future<void> Function(FakeServiceFulfilmentRepository repo)? seed;
-  Future<void>? _seeding;
-  var _inSeed = false;
-
   /// The service opened from the quote [quoteId] that was not cancelled; null without one.
-  Future<String?> openFromQuote(String quoteId) async {
-    await _ready();
-    return _items
-        .where((e) => e.source.key.kind == CommercialSourceKind.quote && e.source.key.id == quoteId)
-        .where((e) => e.state != FulfilmentState.cancelled)
-        .firstOrNull
-        ?.id;
-  }
-
-  Future<void> _ready() async {
-    final make = seed;
-    if (make == null || _inSeed) {
-      return;
-    }
-    _seeding ??= () async {
-      _inSeed = true;
-      try {
-        await make(this);
-      } finally {
-        _inSeed = false;
-      }
-    }();
-    await _seeding;
-  }
+  String? openFromQuote(String quoteId) => _items
+      .where((e) => e.source.key.kind == CommercialSourceKind.quote && e.source.key.id == quoteId)
+      .where((e) => e.state != FulfilmentState.cancelled)
+      .firstOrNull
+      ?.id;
 
   final _items = <_Engagement>[];
 
@@ -109,7 +84,6 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
 
   @override
   Future<List<ServiceFulfilment>> fulfilments(String workspaceId) async {
-    await _ready();
     return [for (final e in _items) await _view(e)];
   }
 
@@ -118,7 +92,6 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
     String workspaceId,
     String fulfilmentId,
   ) async {
-    await _ready();
     return _view(_find(fulfilmentId));
   }
 
@@ -129,7 +102,6 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
     required String id,
     required String lineId,
   }) async {
-    await _ready();
     final source = await _source(workspaceId, kind, id, lineId);
     final found = _byKey(source.key);
     return found == null ? null : await _view(found);
@@ -143,7 +115,6 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
     required String id,
     required String lineId,
   }) async {
-    await _ready();
     if (kind != CommercialSourceKind.quote &&
         kind != CommercialSourceKind.invoice) {
       throw _refuse(FulfilmentRefusalKind.incomplete, 'kind');
@@ -169,7 +140,6 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
     required String requestId,
     required DirectEngagementInput input,
   }) async {
-    await _ready();
     final digest = 'direct|${input.toWire()}';
     final replay = await _replay(requestId, digest);
     if (replay != null) return replay;
@@ -213,7 +183,6 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
     required String requestId,
     String reason = '',
   }) async {
-    await _ready();
     final e = _find(fulfilmentId);
     final why = reason.trim();
     final digest = '$fulfilmentId|$expectedRevision|${to.wire}|$why';
@@ -254,7 +223,6 @@ class FakeServiceFulfilmentRepository implements ServiceFulfilmentRepository {
     required String invoiceId,
     required String lineId,
   }) async {
-    await _ready();
     final e = _find(fulfilmentId);
     if (e.source.key.kind != CommercialSourceKind.direct) {
       throw _refuse(FulfilmentRefusalKind.state, 'not_direct');

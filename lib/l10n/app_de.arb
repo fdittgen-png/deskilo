@@ -8202,7 +8202,7 @@
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
   "demoExampleConsultancy": "Die Arbeit einer Beratung verfolgen",
-  "demoExampleConsultancyWho": "Als Mitglied einer Beratung",
+  "demoExampleConsultancyWho": "Als Inhaber einer Beratung",
   "demoExampleCoworking": "Einen Schreibtisch für morgen buchen",
   "demoExampleCoworkingWho": "Als Mitglied eines Coworking-Space",
   "demoExamplePersonal": "Ihre eigenen Buchungen und Rechnungen, in jedem Bereich",
@@ -8212,9 +8212,10 @@
   "demoExamplePractice": "Die Termine des Tages sehen",
   "demoExamplePracticeWho": "Als Inhaber einer Praxis",
   "demoExampleShop": "Den Bestand finden und zählen",
-  "demoExampleShopWho": "Als Mitglied eines Lebensmittelladens",
+  "demoExampleShopWho": "Als Inhaber eines Lebensmittelladens",
   "demoExampleStudio": "Die Kurse der Woche planen",
   "demoExampleStudioWho": "Als Inhaber eines Studios",
+  "demoExamplesByTask": "Weitere Beispiele, nach Aufgabe",
   "demoExamplesTitle": "Oder mit einem Beispiel beginnen",
   "demoNameApplesCrate": "Äpfel, Kiste",
   "@demoNameApplesCrate": {
@@ -31737,7 +31738,6 @@
   "sessionPlannerBookedQuestion": "Jemand hat diesen Kurs gebucht. Was wird aus der Buchung?",
   "sessionPlannerBookedTitle": "Die gebuchten Kurse",
   "sessionPlannerCancelDate": "Diesen Termin absagen",
-  "sessionPlannerCancelled": "Abgesagt",
   "sessionPlannerChangeCancelled": "{service} am {date}: abgesagt",
   "sessionPlannerChangeCopied": "Kopiert: {service}, {date} {time}",
   "sessionPlannerChangeEntry": "Geändert: {service}, {day} {time}",

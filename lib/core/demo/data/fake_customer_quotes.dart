@@ -146,14 +146,12 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
   @override
   Future<List<CustomerQuote>> quotes(String workspaceId) async {
     check('quotes');
-    await started();
     return [for (final q in of(workspaceId).reversed) view(workspaceId, q)];
   }
 
   @override
   Future<CustomerQuote> quote(String workspaceId, String quoteId) async {
     check('quote');
-    await started();
     return view(workspaceId, find(workspaceId, quoteId));
   }
 

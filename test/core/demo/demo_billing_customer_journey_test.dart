@@ -31,7 +31,7 @@ void main() {
     return workspace!.id;
   }
 
-  test('the home space lists its customers, one of them twice, none of them a '
+  test('the home space lists its customers, each of them once, none of them a '
       'member', () async {
     final id = await enter();
     final customers = await container.read(billingCustomersProvider(id).future);
@@ -40,8 +40,6 @@ void main() {
       'Hanna WEISS',
       'Nordlicht GmbH',
       'Kessler Conseil',
-      // one person with two records, for a visitor to join
-      'Margaux DELORME',
       'Margaux DELORME',
     ]);
     expect(customers.every((c) => c.status == 'customer'), isTrue);

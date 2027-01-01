@@ -104,7 +104,8 @@ class DemoOutbox {
   /// Every message recorded, oldest first.
   List<DemoMailRecord> get sent => List.unmodifiable(_records);
 
-  DateTime get _now => _fixture.seededAt;
+  /// The hour everything in this outbox happens at: the Demo's own.
+  DateTime get now => _fixture.seededAt;
 
   /// The address of an invoice's customer, or what is typed instead of one, in the server's order
   /// (`invoice_customer_address`): the billing record, the account, and for a member without one the profile the
@@ -324,7 +325,7 @@ class DemoOutbox {
       subject: letter.subject,
       fileName: letter.fileName,
       language: letter.language,
-      at: _now,
+      at: now,
       resend: resend,
     );
     _records.add(record);

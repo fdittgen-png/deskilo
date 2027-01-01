@@ -27,16 +27,16 @@ import '../../../app/router.dart';
 import '../../../app/till_wiring.dart' show counterCustomerRequiredFromApp, deviceScopeFromApp, tillCustomersFromApp;
 import '../../../features/workspace/providers/active_workspace_providers.dart';
 import '../../locale/locale_controller.dart';
-import '../data/demo_stock_queries.dart';
 import '../demo_entry.dart';
 import '../demo_fixture.dart';
 import '../demo_link.dart';
+import '../demo_persona.dart';
 import '../demo_recovery.dart';
 import '../demo_reload_marker_provider.dart';
 import '../demo_scope.dart';
 import '../demo_session.dart';
 import '../demo_space_ids.dart';
-import '../routing/demo_routing_features.dart' show stockQueriesProvider;
+import '../demo_viewpoints.dart';
 import 'demo_environment.dart';
 
 // Tests and the Demo's own files have always found these here.
@@ -56,6 +56,17 @@ class _DemoWorkspaceState extends ConsumerState<DemoWorkspace> {
   ProviderContainer? _container;
   String? _key;
 
+  /// How the visit started: the link it came with and whom it looked through. A reset starts there again.
+  late final DemoLink? _startLink;
+  late final DemoPersona _startPersona;
+
+  @override
+  void initState() {
+    super.initState();
+    _startLink = ref.read(pendingDemoLinkProvider);
+    _startPersona = ref.read(demoSessionControllerProvider).persona;
+  }
+
   @override
   void dispose() {
     _container?.dispose();
@@ -72,6 +83,7 @@ class _DemoWorkspaceState extends ConsumerState<DemoWorkspace> {
     // Demo is kept (the store is only filled while it is empty).
     session.fixture.prefs.locale
         .adopt(ref.read(localeControllerProvider).value?.languageCode);
+    if (ref.read(pendingDemoLinkProvider) case final link?) _arrange(link, session.fixture);
     final container = _container = ProviderContainer(overrides: [
       ...demoOverrides(session.fixture),
       // #4583 — the till names a sale's customer among the Demo's members, under the Demo's settings, as the app does.
@@ -91,34 +103,38 @@ class _DemoWorkspaceState extends ConsumerState<DemoWorkspace> {
     return container;
   }
 
-  /// #2872 — the space and the screen the visitor's link named, once.
+  /// What stands before the app starts: the records of an example, and the business the [link] names as the person's
+  /// default. The app starts in that business, as it does for a person who chose it, and never in another one first.
+  void _arrange(DemoLink link, DemoFixture fixture) {
+    if (link is RecoveryLink) link.arrange(fixture);
+    if (link.workspaceId case final id?) {
+      // #3631 — the studio is dormant until its link opens it
+      if (id == demoStudioSpaceId) fixture.revealStudio();
+      if (id == demoPilatesSpaceId) fixture.revealPilates();
+      fixture.workspaces.serverDefaultWorkspaceId = id;
+    }
+  }
+
+  /// #2872 — the screen the visitor's link named, once the app is in its business.
   Future<void> _applyLink(ProviderContainer container, DemoFixture fixture) async {
     bool current() => mounted && identical(container, _container);
     if (!current()) return;
     final link = ref.read(pendingDemoLinkProvider.notifier).take();
     if (link == null) return;
-    if (link.workspaceId case final id?) {
-      // #3631 — the studio is dormant until its link opens it
-      if (id == demoStudioSpaceId) fixture.revealStudio();
-      if (id == demoPilatesSpaceId) fixture.revealPilates();
-      // A switch as the space switcher makes it, once the session has
-      // resolved its first space: the session's default moves with it, so
-      // a later re-resolution (the sign-in settling) does not fall back.
-      await container.read(activeWorkspaceIdProvider.future);
-      if (!current()) return;
-      await container.read(activeWorkspaceIdProvider.notifier).select(id);
-    }
+    if (link.workspaceId != null) await container.read(activeWorkspaceIdProvider.future);
     if (!current()) return;
     if (link is RecoveryLink) {
-      if (link.record == DemoRecord.dispatch) {
-        final queries = container.read(stockQueriesProvider);
-        if (queries is DemoStockQueries) await queries.ready;
-        if (!current()) return;
-      }
       container.read(routerProvider).go(link.destination(fixture));
     } else if (link.to case final to?) {
       container.read(routerProvider).go(to);
     }
+  }
+
+  /// Puts the Demo back as the visit found it: the records, those of an example among them, and the business, the person and
+  /// the screen it started with.
+  void _reset() {
+    if (_startLink case final link?) ref.read(pendingDemoLinkProvider.notifier).hold(link);
+    ref.read(demoSessionControllerProvider.notifier).reset(_startPersona);
   }
 
   /// Leaves the demonstration space, and forgets the session with it: the
@@ -144,7 +160,8 @@ class _DemoWorkspaceState extends ConsumerState<DemoWorkspace> {
       container: _containerFor(session),
       child: DemoEnvironment(
         persona: session.persona,
-        onReset: controller.reset,
+        viewpointOf: session.fixture.viewpointOf,
+        onReset: _reset,
         onViewAs: controller.viewAs,
         onLeave: _leave,
         returnsToWorkspace: ref.watch(demoVisitProvider) != null,

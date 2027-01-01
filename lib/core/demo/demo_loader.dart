@@ -19,7 +19,7 @@ import '../browser/page_reload.dart';
 import '../l10n/app_language.dart';
 import '../l10n/context_l10n.dart';
 import '../locale/locale_controller.dart';
-import 'demo_persona.dart';
+import 'demo_link.dart';
 import 'demo_runtime.dart' deferred as runtime;
 
 bool _loaded = false;
@@ -59,11 +59,11 @@ bool demoNeedsReload(WidgetRef ref, Object error) =>
     error is DeferredLoadException && ref.read(demoPageProvider).online();
 
 /// Fetches the Demo's library, then builds the session's fixture, looking
-/// through [persona] when one is named. The entry sheet calls it before
+/// through whoever opens [link]. The entry sheet calls it before
 /// anything is committed, so a Demo that cannot start changes nothing.
-Future<void> startDemoSession(WidgetRef ref, DemoPersona? persona) async {
+Future<void> startDemoSession(WidgetRef ref, DemoLink? link) async {
   await _loadForDemo(ref);
-  runtime.startDemoSession(ref, persona);
+  runtime.startDemoSession(ref, link);
 }
 
 /// Fetches what a Demo session is built from: its library, and the language its
