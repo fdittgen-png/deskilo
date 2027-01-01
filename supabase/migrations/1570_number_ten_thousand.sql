@@ -6,7 +6,10 @@
 --
 --   * number_sequence_format fills a number up to the digits of its series and never shortens it: after 9999 comes 10000. A series
 --     narrowed to fewer digits than its counter has goes on in the same way. No number that was issued changes.
---   * The close of a day names the first and the last receipt by the time they were issued, not by their text: 10000 comes after 9999.
+--   * document_number_key puts numbers in the order of their series, where their text would put 10000 before 9999. Whatever names a
+--     first or a last number, or lists the numbers of a day, asks it.
+--   * The close of a day and its entry in the books name the first and the last receipt as the series counts them
+--     (counter_receipt_range).
 --   * The label of an order without a number of its own is filled up in the same way.
 --   * What a stored configuration would change says beforehand which number series cannot be taken in, by the two rules
 --     import_workspace_configuration refuses them with: number_date (less of the date than on numbers already issued) and
@@ -33,7 +36,29 @@ $function$;
 
 revoke execute on function public.number_sequence_format(uuid, public.number_sequences, bigint, timestamptz) from public, anon, authenticated;
 
--- restates 0909: 3 of 116 lines change
+-- The order of document numbers, as a text that compares byte by byte (collate "C"): a run of digits counts by its value, everything
+-- else letter by letter, so 10000 comes after 9999 and 2027-0001 after 2026-10000. DocumentNumber of the app keeps the same order.
+create function public.document_number_key(p_number text) returns text language sql immutable set search_path to 'public' as $function$
+  select coalesce(string_agg(case when p.part[1] ~ '^[0-9]' then lpad(length(d.digits)::text, 3, '0') || d.digits else p.part[1] end, '' order by p.n), '')
+    from regexp_matches(p_number, '[0-9]+|[^0-9]+', 'g') with ordinality p(part, n)
+   cross join lateral (select coalesce(nullif(ltrim(p.part[1], '0'), ''), '0') as digits) d;
+$function$;
+revoke execute on function public.document_number_key(text) from public, anon, authenticated;
+
+-- How many receipts p_receipts are, the first and the last of them. Two tills that sell at the same moment get their numbers one
+-- after the other, whoever began first, so the number decides and not the time. Only another prefix is another series: series stand
+-- in the order they began.
+create function public.counter_receipt_range(p_receipts uuid[]) returns jsonb language sql stable set search_path to 'public' as $function$
+  select jsonb_build_object('count', count(*),
+                            'first', (array_agg(r.number order by r.began, r.key collate "C"))[1],
+                            'last', (array_agg(r.number order by r.began desc, r.key collate "C" desc))[1])
+    from (select x.number, public.document_number_key(x.number) as key,
+                 min(x.finalized_at) over (partition by regexp_replace(x.number, '[0-9]+', '#', 'g')) as began
+            from public.counter_receipts x where x.id = any (p_receipts)) r;
+$function$;
+revoke execute on function public.counter_receipt_range(uuid[]) from public, anon, authenticated;
+
+-- restates 0909: 3 of 115 lines change
 CREATE OR REPLACE FUNCTION public.counter_day_close_v1(p_workspace_id uuid, p_request_id uuid, p_site_id uuid, p_business_date date)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -121,9 +146,8 @@ begin
     'sales_total_minor', (select coalesce(sum(r.total_minor), 0)::text from public.counter_receipts r where r.till_session_id = any (v_sessions) and r.state = 'finalized' and r.kind = 'sale'),
     'deposits_returned_minor', (select coalesce(-sum(l.gross_minor), 0)::text from public.counter_receipt_lines l join public.counter_receipts r on r.id = l.receipt_id
         where r.till_session_id = any (v_sessions) and r.state = 'finalized' and r.kind = 'sale' and l.frozen ->> 'kind' = 'deposit_return'),
-    'receipts', (select jsonb_build_object('count', count(*), 'first', (array_agg(r.number order by r.finalized_at, r.number collate "C"))[1],
-                                          'last', (array_agg(r.number order by r.finalized_at desc, r.number collate "C" desc))[1])
-        from public.counter_receipts r where r.till_session_id = any (v_sessions) and r.state = 'finalized' and r.kind = 'sale'),
+    'receipts', public.counter_receipt_range(array(select r.id from public.counter_receipts r
+        where r.till_session_id = any (v_sessions) and r.state = 'finalized' and r.kind = 'sale')),
     -- scoped to THESE sessions: a correction and a refund of another way than cash belong to the session the original receipt was sold in
     -- (a cash refund carries its own session); what is refunded of a receipt after its day was closed is in no closed report
     'scope', jsonb_build_object('sales', 'sessions', 'cash_refunds', 'sessions', 'other_refunds', 'original_receipt_session', 'corrections', 'original_receipt_session'),
@@ -337,14 +361,67 @@ end;
 $function$;
 revoke execute on function public.configuration_change_set(uuid, jsonb, text[], text) from public, anon;
 
+-- One place each in functions that stay as they are otherwise. A function somebody changed meanwhile stops here.
 do $do$
 declare
+  r record;
   v_def text;
 begin
-  v_def := pg_temp.anchor_replace(pg_get_functiondef('public.stock_trace_step'::regproc),
-    $a$lpad(o.number::text, 4, '0')$a$, $a$lpad(o.number::text, greatest(4, length(o.number::text)), '0')$a$);
-  if v_def is null then raise exception 'stock_trace_step is not as expected' using errcode = 'DKN02'; end if;
-  execute v_def;
+  for r in select * from (values
+    -- the label of an order without a number of its own
+    (1, 'public.stock_trace_step(uuid, public.stock_movements)',
+      $a$lpad(o.number::text, 4, '0')$a$,
+      $a$lpad(o.number::text, greatest(4, length(o.number::text)), '0')$a$),
+    -- a day of the till in the books: its first and last receipt
+    (2, 'public.till_postings(uuid, uuid, date, date, text, text, text, boolean, datemultirange)',
+      $a$jsonb_build_object('first', (array_agg(x.number order by x.finalized_at, x.number collate "C"))[1],
+                                      'last', (array_agg(x.number order by x.finalized_at desc, x.number collate "C" desc))[1], 'count', count(*))$a$,
+      $a$public.counter_receipt_range(array_agg(x.id))$a$),
+    -- card takings that arrived: the first close of their day
+    (3, 'public.till_deposit_postings(uuid, uuid, date, date, text, boolean)',
+      $a$select min(c.number collate "C") from public.counter_till_sessions s
+                       join public.counter_day_closes c on c.workspace_id = s.workspace_id and c.id = s.day_close_id
+                      where s.workspace_id = m.workspace_id and s.till_id = m.till_id and c.business_date = m.day)$a$,
+      $a$select c.number from public.counter_till_sessions s
+                       join public.counter_day_closes c on c.workspace_id = s.workspace_id and c.id = s.day_close_id
+                      where s.workspace_id = m.workspace_id and s.till_id = m.till_id and c.business_date = m.day
+                      order by public.document_number_key(c.number) collate "C" limit 1)$a$),
+    -- lists of a day's numbers
+    (4, 'public.goods_proofs_missing_v1(uuid)',
+      $a$order by w.day, i.number collate "C"$a$,
+      $a$order by w.day, public.document_number_key(i.number) collate "C", i.number collate "C"$a$),
+    (5, 'public.period_check_till(jsonb, uuid, uuid, date, date, text)',
+      $a$order by g.day, g.number collate "C"$a$,
+      $a$order by g.day, public.document_number_key(g.number) collate "C", g.number collate "C"$a$),
+    (6, 'public.period_check_postings(uuid, uuid, date, date, text, datemultirange)',
+      $a$order by y.period_from, y.day, y.number, y.id$a$,
+      $a$order by y.period_from, y.day, public.document_number_key(y.number) collate "C", y.number, y.id$a$),
+    (7, 'public.till_in_returns_v1(uuid, date, date)',
+      $a$order by o.day, o.number collate "C", o.reason$a$,
+      $a$order by o.day, public.document_number_key(o.number) collate "C", o.number collate "C", o.reason$a$),
+    (8, 'public.till_vat_days_v1(uuid, date, date)',
+      $a$order by l.day, l.own is not null, l.number collate "C",$a$,
+      $a$order by l.day, l.own is not null, public.document_number_key(l.number) collate "C", l.number collate "C",$a$),
+    (9, 'public.till_vat_days_v1(uuid, date, date)',
+      $a$order by r.day, r.number collate "C"$a$,
+      $a$order by r.day, public.document_number_key(r.number) collate "C", r.number collate "C"$a$),
+    (10, 'public.till_receipts_issued_v1(uuid, date, date)',
+      $a$order by r.day, r.number collate "C"$a$,
+      $a$order by r.day, public.document_number_key(r.number) collate "C", r.number collate "C"$a$),
+    (11, 'public.order_payments_left_out_v1(uuid, date, date)',
+      $a$order by le.occurred_on, o.reference, a.payment_id$a$,
+      $a$order by le.occurred_on, public.document_number_key(o.reference) collate "C", o.reference, a.payment_id$a$),
+    (12, 'public.accounting_transfers_v1(uuid, date, date)',
+      $a$order by d.event_date, d.document_number, d.document_kind$a$,
+      $a$order by d.event_date, public.document_number_key(d.document_number) collate "C", d.document_number, d.document_kind$a$),
+    (13, 'public.accounting_transfers_v1(uuid, date, date)',
+      $a$order by d.event_date desc, d.document_number$a$,
+      $a$order by d.event_date desc, public.document_number_key(d.document_number) collate "C", d.document_number$a$)
+  ) t(n, fn, was, becomes) order by n loop
+    v_def := pg_temp.anchor_replace(pg_get_functiondef(r.fn::regprocedure), r.was, r.becomes);
+    if v_def is null then raise exception '% is not as expected (place %)', r.fn, r.n using errcode = 'DKN02'; end if;
+    execute v_def;
+  end loop;
 end
 $do$;
 

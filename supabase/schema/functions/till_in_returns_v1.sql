@@ -96,7 +96,7 @@ begin
                from parts p where p.sold and p.id not in (select o.id from opened o) group by 1, 2, 3) g), '[]'::jsonb),
     'money', coalesce((select jsonb_agg(jsonb_build_object('day', g.day, 'percent', g.percent, 'gross_cents', g.gross, 'tax_cents', g.tax) order by g.day, g.percent desc)
        from (select m.day, m.percent, sum(m.gross)::bigint as gross, sum(m.tax)::bigint as tax from money m group by 1, 2 having sum(m.gross) <> 0 or sum(m.tax) <> 0) g), '[]'::jsonb),
-    'open', coalesce((select jsonb_agg(jsonb_build_object('receipt_id', o.id, 'number', o.number, 'day', o.day, 'reason', o.reason) order by o.day, o.number collate "C", o.reason)
+    'open', coalesce((select jsonb_agg(jsonb_build_object('receipt_id', o.id, 'number', o.number, 'day', o.day, 'reason', o.reason) order by o.day, public.document_number_key(o.number) collate "C", o.number collate "C", o.reason)
        from opened o), '[]'::jsonb))
     into v_out;
   return v_out;

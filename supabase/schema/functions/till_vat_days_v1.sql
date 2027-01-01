@@ -44,11 +44,11 @@ begin
     'currency', (select upper(w.currency_code) from public.workspaces w where w.id = p_workspace_id),
     'days', coalesce((select jsonb_agg(jsonb_build_object('day', l.day, 'till', l.till, 'number', l.number, 'reverses', coalesce(l.reverses, ''), 'receipts', l.receipts,
                                                           'currency', l.currency, 'open', l.day_open, 'left_out', l.left_out, 'rates', l.rates)
-                                       order by l.day, l.own is not null, l.number collate "C", l.till collate "C", l.left_out, l.currency)
+                                       order by l.day, l.own is not null, public.document_number_key(l.number) collate "C", l.number collate "C", l.till collate "C", l.left_out, l.currency)
                         from listed l where l.rates is not null), '[]'::jsonb),
     'unsplit', coalesce((select jsonb_agg(jsonb_build_object('day', r.day, 'till', coalesce(r.till_name, ''), 'number', r.number, 'currency', r.currency,
                                                              'total_cents', case when r.kind = 'correction' then -r.total_minor else r.total_minor end)
-                                          order by r.day, r.number collate "C")
+                                          order by r.day, public.document_number_key(r.number) collate "C", r.number collate "C")
                            from public.till_return_receipts(p_workspace_id, p_from, p_to) r
                           where r.total_minor <> 0 and not exists (
                             select 1 from public.counter_receipt_lines l where l.workspace_id = p_workspace_id and l.receipt_id = r.id)), '[]'::jsonb))

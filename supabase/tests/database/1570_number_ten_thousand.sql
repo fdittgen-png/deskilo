@@ -1,9 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The number after 9999 is 10000, for an invoice and for a till receipt, and the close of that day names the right first and last
--- receipt. An order without a number of its own is not shortened either. The preview of a stored configuration says which number
--- series it cannot take in. Rolled back.
+-- The number after 9999 is 10000, for an invoice and for a till receipt: found by its whole text, the same when it is asked for
+-- again, and each business counts for itself. The close of that day, and its entry in the books, name the right first and last
+-- receipt, also where two tills sold at the same moment or the prefix changed during the day. A list of a day's numbers has 10000
+-- after 9999. The preview of a stored configuration says which number series it cannot take in. Rolled back.
 begin;
-select plan(10);
+select plan(23);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -105,9 +106,9 @@ begin
     '[{"description":"Consulting","quantity":"1","unit_price":"100","basis":"net","supply":"general","base_quantity":"1",
        "unit":{"code":"hour","label":"h","un_ece_code":"HUR"}}]'::jsonb) ->> 'draft_id'$q$,
     pg_temp.u(101), pg_temp.u(201), public.workspace_today(pg_temp.u(101)), public.workspace_today(pg_temp.u(101))));
-  v := pg_temp.run_as(pg_temp.u(1), format('select public.issue_standalone_invoice_v1(%L, %L, 1, %L)::text', pg_temp.u(101), v_draft, pg_temp.u(p_req)));
-  if v like 'ERR%' then return v; end if;
-  return (select i.number from public.invoices i where i.workspace_id = pg_temp.u(101) order by i.created_datetime desc, length(i.number) desc, i.number desc limit 1);
+  v := format('select public.issue_standalone_invoice_v1(%L, %L, 1, %L)::text', pg_temp.u(101), v_draft, pg_temp.u(p_req));
+  perform set_config('t.asked' || p_req, v, false);
+  return pg_temp.f(pg_temp.run_as(pg_temp.u(1), v), 'number');
 end
 $f$;
 update public.profiles set display_name = 'Ana Martin', company = 'Martin SAS', street = '1 rue X', postal_code = '75001', city = 'Paris',
@@ -120,23 +121,71 @@ on conflict (workspace_id, journal) do update set prefix = excluded.prefix, date
 select is(pg_temp.invoice(7101), 'F-9999', 'the last invoice of four digits');
 select is(pg_temp.invoice(7102), 'F-10000', 'the next one has five: it is not F-1000 again');
 select is(pg_temp.invoice(7103), 'F-10001', 'and the one after goes on');
+select is(pg_temp.f(pg_temp.run_as(pg_temp.u(1), current_setting('t.asked7102')), 'number'), 'F-10000', 'the same request, sent again, answers the number it got');
+select is((select string_agg(i.number, ' ' order by public.document_number_key(i.number) collate "C") from public.invoices i where i.workspace_id = pg_temp.u(101)),
+          'F-9999 F-10000 F-10001', 'and issued no further invoice');
+select is((select array[count(*) filter (where i.number = 'F-10000'), count(*) filter (where i.number = 'F-1000')]::text from public.invoices i
+            where i.workspace_id = pg_temp.u(101)), '{1,0}', 'it is found by its whole number, and by nothing shorter');
+select isnt(public.scor_reference_of('F-9999'), public.scor_reference_of('F-10000'), 'each has a payment reference of its own');
+select is(right(public.scor_reference_of('F-10000'), 6), 'F10000', 'which holds the whole number');
+
+-- another business with the same prefix counts for itself, and a new month begins at 1 again
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by) values (pg_temp.u(102), 'Same prefix', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1));
+insert into public.number_sequences (workspace_id, journal, prefix, date_part, digits, reset, period_key, next_value)
+values (pg_temp.u(102), 'invoice', 'F-', 'none', 4, 'never', '', 9999),
+       (pg_temp.u(102), 'quote', 'Q-', 'year_month', 4, 'monthly', to_char(public.workspace_today(pg_temp.u(102)) - 40, 'YYYY-MM'), 10000)
+on conflict (workspace_id, journal) do update set prefix = excluded.prefix, date_part = excluded.date_part, digits = excluded.digits,
+  reset = excluded.reset, period_key = excluded.period_key, next_value = excluded.next_value;
+create temp table drawn (n int, number text);
+insert into drawn select n, public.next_document_number(pg_temp.u(102), 'invoice') from generate_series(1, 2) n;
+select is((select string_agg(d.number, ' ' order by d.n) from drawn d), 'F-9999 F-10000', 'a business that uses the same prefix gets both numbers too');
+select is((select q.next_value from public.number_sequences q where q.workspace_id = pg_temp.u(101) and q.journal = 'invoice'), 10002::bigint,
+          'and the first business goes on where it was');
+select is((select public.number_sequence_format(q.workspace_id, q, q.next_value, now() - interval '40 days') from public.number_sequences q
+            where q.workspace_id = pg_temp.u(102) and q.journal = 'quote'),
+          'Q-' || to_char(now() - interval '40 days', 'YYYY-MM') || '-10000', 'the month before could have reached its ten thousandth');
+select is(public.next_document_number(pg_temp.u(102), 'quote'), 'Q-' || to_char(public.workspace_today(pg_temp.u(102)), 'YYYY-MM') || '-0001',
+          'the new month begins at 1, filled up to four digits');
+
+-- the order of numbers: by their values, one period after the other; a narrower series and a suffix change nothing
+select is((select string_agg(x, ' ' order by public.document_number_key(x) collate "C")
+             from unnest(array['T-10000', 'T-9999', 'T-10001', 'S-20000', 'F-2027-0001', 'F-2026-10000', 'F-2026-9999', 'T-009998', 'Z-10000/26', 'Z-9999/26', 'Z-9999']) x),
+          'F-2026-9999 F-2026-10000 F-2027-0001 S-20000 T-009998 T-9999 T-10000 T-10001 Z-9999 Z-9999/26 Z-10000/26', 'numbers stand in the order of their series');
 
 select set_config('t.till', pg_temp.f(pg_temp.till(1, 7001, null, 'Till 1'), 'till_id'), false);
 select set_config('t.today', public.workspace_today(pg_temp.u(101))::text, false);
 select set_config('t.s', pg_temp.f(pg_temp.sopen(1, 7002, current_setting('t.till')::uuid, 1000), 'session_id'), false);
--- one sale after the other: within a transaction the clock stands still, so the times are set apart afterwards
+-- one sale after the other, the last one under a new prefix
 select set_config('t.sale' || n, pg_temp.sale(1, 7200 + 10 * n, current_setting('t.till')::uuid, 'sale-' || n, '1', 100), false) from generate_series(1, 3) n;
 select is((select array_agg(r.number order by length(r.number), r.number collate "C") from public.counter_receipts r
             where r.workspace_id = pg_temp.u(101) and r.state = 'finalized'),
           array['T-9999', 'T-10000', 'T-10001'], 'three sales are three receipts with three numbers');
+select is(public.counter_receipt_range(array(select r.id from public.counter_receipts r where r.workspace_id = pg_temp.u(101) and r.state = 'finalized')),
+          '{"count": 3, "first": "T-9999", "last": "T-10001"}'::jsonb, 'of receipts of one moment the numbers say which was first');
+-- two tills at once: whoever began first may get the later number, so the times stand crosswise
 set local session_replication_role = replica;
-update public.counter_receipts set finalized_at = finalized_at - interval '3 minutes' + make_interval(mins => right(number, 1)::int % 9 + case when number = 'T-9999' then 0 else 1 end)
- where workspace_id = pg_temp.u(101) and state = 'finalized';
+update public.counter_receipts r set finalized_at = r.finalized_at - t.ago
+  from (values ('T-9999', interval '2 minutes'), ('T-10000', interval '1 minute'), ('T-10001', interval '3 minutes')) t(number, ago)
+ where r.workspace_id = pg_temp.u(101) and r.number = t.number;
 set local session_replication_role = origin;
-select set_config('t.x', pg_temp.sclose(1, 7005, current_setting('t.s')::uuid, 1300), false);
+update public.number_sequences set prefix = 'B-' where workspace_id = pg_temp.u(101) and journal = 'receipt';
+select set_config('t.sale4', pg_temp.sale(1, 7240, current_setting('t.till')::uuid, 'sale-4', '1', 100), false);
+select set_config('t.x', pg_temp.sclose(1, 7005, current_setting('t.s')::uuid, 1400), false);
 select set_config('t.day', pg_temp.dayclose(1, 7006, current_setting('t.today')::date), false);
 select is(case when current_setting('t.day') like '{%' then current_setting('t.day')::jsonb #> '{report,receipts}' else to_jsonb(current_setting('t.day')) end,
-          '{"count": 3, "first": "T-9999", "last": "T-10001"}'::jsonb, 'the close of the day names the first and the last receipt as they were issued');
+          '{"count": 4, "first": "T-9999", "last": "B-10002"}'::jsonb, 'the close of the day names the first and the last receipt as their series counted them');
+select is((select e -> 'receipts' from jsonb_array_elements((select b -> 'entries' || (b -> 'unissued')
+             from public.till_postings(pg_temp.u(101), null, current_setting('t.today')::date, current_setting('t.today')::date, 'FR', 'Europe/Paris', 'EUR', true, '{}') b)) e
+            where e ->> 'kind' = 'till_day'),
+          '{"count": 4, "first": "T-9999", "last": "B-10002"}'::jsonb, 'and so does its entry in the books');
+
+-- three corrections of one day, each an entry of its own in the VAT of the till
+update public.number_sequences set prefix = 'C-', next_value = 9999 where workspace_id = pg_temp.u(101) and journal = 'receipt';
+select set_config('t.corr' || n, pg_temp.corr(1, 7300 + n, (pg_temp.f(current_setting('t.sale' || n), 'receipt_id'))::uuid), false) from generate_series(1, 3) n;
+select is((select string_agg(d.value ->> 'number', ' ' order by d.ordinality)
+             from jsonb_array_elements(pg_temp.run_as(pg_temp.u(1), format('select public.till_vat_days_v1(%L, %L, %L)::text', pg_temp.u(101),
+                    current_setting('t.today'), current_setting('t.today')))::jsonb -> 'days') with ordinality d where d.value ->> 'number' like 'C-%'),
+          'C-9999 C-10000 C-10001', 'a list of a day puts 10000 after 9999');
 
 -- the preview, as an import would change the series of this business, read by its owner
 select set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'aal', 'aal2')::text, true);
@@ -157,7 +206,7 @@ select is(pg_temp.said('{"journal": "quote", "prefix": "Q-", "suffix": "", "date
 select is(pg_temp.said('{"journal": "quote", "prefix": "Q-", "suffix": "", "date_part": "year", "digits": 4, "reset": "yearly", "gapless": true}'),
           'add', 'a new series simply arrives');
 select is((select public.number_sequence_format(q.workspace_id, q, 7) from public.number_sequences q where q.workspace_id = pg_temp.u(101) and q.journal = 'receipt'),
-          'T-0007', 'a short number is still filled up');
+          'C-0007', 'a short number is still filled up');
 
 select * from finish();
 rollback;
