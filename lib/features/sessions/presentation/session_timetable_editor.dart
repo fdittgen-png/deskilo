@@ -280,6 +280,7 @@ abstract final class TimetableEditor {
             days: days,
             refresh: refresh,
           ),
+          TimetableBegunNote(workspaceId: workspaceId, held: held, draft: draft, fields: fields),
         ],
       ),
     );

@@ -9,6 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
+import '../domain/class_begun.dart';
 import '../domain/session_change_set.dart';
 import '../domain/session_date_statement.dart';
 import '../domain/session_timetable.dart';
@@ -87,37 +88,52 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
     final kept = <String, KeptSession>{};
     final moved = <String, KeptSession>{};
     final calledOff = <String, KeptSession>{};
-    for (final change in held.changes) {
-      // #3636 (1167) -- the booked classes it touches: kept, moved with their people, or cancelled for them
-      for (final k in await _keptBy(workspaceId, change)) {
-        switch (change.booked) {
-          case BookedAnswer.keep:
-            kept[k.sessionId] ??= k;
-          case BookedAnswer.move:
-            moved[k.sessionId] = k;
-          case BookedAnswer.cancel:
-            calledOff[k.sessionId] = k;
-            _timetable.letGo(k.sessionId);
+    final begun = <BegunClass>{};
+    final putBack = _timetable.memory();
+    for (final (at, change) in held.changes.indexed) {
+      try {
+        // #3636 (1167) -- the booked classes it touches: kept, moved with their people, or cancelled for them
+        for (final k in await _keptBy(workspaceId, change)) {
+          switch (change.booked) {
+            case BookedAnswer.keep:
+              kept[k.sessionId] ??= k;
+            case BookedAnswer.move:
+              moved[k.sessionId] = k;
+            case BookedAnswer.cancel:
+              calledOff[k.sessionId] = k;
+              _timetable.letGo(k.sessionId);
+          }
         }
-      }
-      switch (change) {
-        case EntryPlanned(:final entry, :final entryId, :final expectedRevision, :final from):
-          if (entryId != null && from != null) _timetable.holdBefore(workspaceId, entryId, from);
-          final saved = await _timetable.saveEntry(
-            workspaceId,
-            entry,
-            id: entryId,
-            expectedRevision: entryId == null ? null : revisions[entryId] ?? expectedRevision,
-          );
-          revisions[saved.entryId] = saved.revision;
-        case DatePlanned(:final entryId, :final expectedRevision, :final recurrenceDate, :final change):
-          revisions[entryId] = await _timetable.saveDate(
-            workspaceId,
-            entryId,
-            expectedRevision: revisions[entryId] ?? expectedRevision,
-            recurrenceDate: recurrenceDate,
-            change: change,
-          );
+        switch (change) {
+          case EntryPlanned(:final entry, :final entryId, :final expectedRevision, :final from):
+            if (entryId != null && from != null) _timetable.holdBefore(workspaceId, entryId, from);
+            final saved = await _timetable.saveEntry(
+              workspaceId,
+              entry,
+              id: entryId,
+              expectedRevision: entryId == null ? null : revisions[entryId] ?? expectedRevision,
+            );
+            revisions[saved.entryId] = saved.revision;
+            begun.addAll(_timetable.given.last);
+          case DatePlanned(:final entryId, :final expectedRevision, :final recurrenceDate, :final change):
+            revisions[entryId] = await _timetable.saveDate(
+              workspaceId,
+              entryId,
+              expectedRevision: revisions[entryId] ?? expectedRevision,
+              recurrenceDate: recurrenceDate,
+              change: change,
+            );
+        }
+      } on PostgrestException catch (e) {
+        // nothing of the draft is applied, and the refusal names its change first, as the server's does
+        putBack();
+        final hint = e.hint ?? '';
+        throw PostgrestException(
+          message: e.message,
+          code: e.code,
+          details: e.details,
+          hint: 'item:${at + 1}${hint.isEmpty ? '' : ' $hint'}',
+        );
       }
     }
     _close(workspaceId, id);
@@ -127,13 +143,18 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
       kept: ordered(kept.values.where((k) => !moved.containsKey(k.sessionId) && !calledOff.containsKey(k.sessionId))),
       moved: ordered(moved.values.where((k) => !calledOff.containsKey(k.sessionId))),
       calledOff: ordered(calledOff.values),
+      begun: [
+        for (final stays in begun)
+          if (!moved.containsKey(stays.sessionId) && !calledOff.containsKey(stays.sessionId)) stays,
+      ]..sort((a, b) => a.startsAt.compareTo(b.startsAt)),
       notified: _notifies(workspaceId),
     );
   }
 
   /// The booked sessions [change] leaves as they are, read before it is applied.
   Future<List<KeptSession>> _keptBy(String workspaceId, PlanChange change) async => switch (change) {
-    EntryPlanned(entryId: final id?, :final from) => await _timetable.bookedOf(workspaceId, id, from: from),
+    EntryPlanned(entryId: final id?, :final from, :final entry) =>
+      await _timetable.bookedOf(workspaceId, id, from: from, after: entry),
     EntryPlanned() => const [],
     DatePlanned(:final entryId, :final recurrenceDate) when await _touchesPeople(workspaceId, change) =>
       await _timetable.bookedOf(workspaceId, entryId, on: recurrenceDate),

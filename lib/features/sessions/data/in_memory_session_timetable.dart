@@ -24,6 +24,7 @@ import '../domain/session_resources.dart' show SessionPractitioner;
 import '../domain/session_timetable.dart';
 import '../domain/timetable_course.dart';
 import 'in_memory_first_class.dart';
+import 'in_memory_given_classes.dart';
 import 'in_memory_timetable_clash.dart';
 import 'in_memory_timetable_course.dart';
 import 'in_memory_timetable_leaders.dart';
@@ -97,6 +98,22 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
   /// What becomes of a date of an entry, by entry id and recurrence date.
   final Map<String, Map<DateTime, DateChange>> _dates = {};
   int _next = 0;
+
+  /// The dates that stay as they were given; [today] says the hour too.
+  late final given = GivenClasses(now: today, location: location);
+
+  /// Everything as it is now; calling what this answers puts it back, for a draft of which nothing is applied.
+  void Function() memory() {
+    final entries = {for (final e in _entries.entries) e.key: [...e.value]};
+    final dates = {for (final e in _dates.entries) e.key: {...e.value}}, people = {for (final e in booked.entries) e.key: {...e.value}};
+    final left = given.memory();
+    return () {
+      _entries..clear()..addAll(entries);
+      _dates..clear()..addAll(dates);
+      booked..clear()..addAll(people);
+      left();
+    };
+  }
 
   PostgrestException _check(String what) => PostgrestException(
     message: 'check: $what',
@@ -273,6 +290,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
           one.entryId,
           location: location,
           dateChanges: dateChangesOf,
+          given: given.of,
           window: (from: from, until: until),
         );
         saved.add(one);
@@ -337,6 +355,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     } else {
       all.add(entry);
     }
+    given.follow(before, entry, _dates[entryId] ?? const {});
     if (course != null) await onCourseSaved?.call(workspaceId, entry);
     final day = today();
     final made = draft.retired
@@ -371,24 +390,21 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       (await bookedOf(workspaceId, entryId)).length;
 
   /// The booked sessions of [entryId] a change would keep as they are, as the entry stands now, in the order they start:
-  /// its booked dates from today or from [from], or only [on].
-  Future<List<KeptSession>> bookedOf(String workspaceId, String entryId, {DateTime? on, DateTime? from}) async {
+  /// its booked dates from today or from [from] that have not begun and do not stay under [after], or only [on].
+  Future<List<KeptSession>> bookedOf(String workspaceId, String entryId, {DateTime? on, DateTime? from, TimetableEntryDraft? after}) async {
     final entry = (_entries[workspaceId] ?? const <TimetableEntry>[]).where((e) => e.id == entryId).firstOrNull;
     if (entry == null) return const [];
     final day = today(), first = from ?? DateTime(day.year, day.month, day.day);
     final dates = [
       for (final d in booked[entryId] ?? const <DateTime>{})
-        if (on == null ? !d.isBefore(first) : d == on) d,
+        if (on == null ? !d.isBefore(first) && !given.stays(entry, after ?? entry.draft, d, dateChangesOf(entryId)) : d == on) d,
     ]..sort();
     return [
       for (final d in dates)
         (
           sessionId: '$entryId@${isoDay(d)}',
           // an instant, as the server answers it
-          startsAt: DateTime.fromMillisecondsSinceEpoch(
-            tz.TZDateTime(location(), d.year, d.month, d.day, 0, entry.startMinute).millisecondsSinceEpoch,
-            isUtc: true,
-          ),
+          startsAt: given.startsAt(entry, d, dateChangesOf(entryId)),
           serviceId: entry.serviceId,
         ),
     ];
@@ -403,6 +419,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
   void holdBefore(String workspaceId, String entryId, DateTime from) {
     final entry = _entries[workspaceId]!.firstWhere((e) => e.id == entryId), day = today();
     final dates = _dates.putIfAbsent(entryId, () => {});
+    given.hold(entry, dates);
     for (final occurrence in occurrencesOf(
       entry.draft,
       location: location(),
@@ -446,6 +463,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       throw const PostgrestException(message: 'the entry has no session that day', code: DkCode.dko01, details: 'not_a_recurrence');
     }
     final dates = _dates.putIfAbsent(entryId, () => {});
+    given.judgeDate(entry, recurrenceDate, change, dates);
     final kept = change == null ? null : dateChangeKept(change, dates[recurrenceDate]);
     if (change?.own?.leaders case final given?) {
       judgedLeaders(
@@ -462,34 +480,13 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     }
     _refuseDate(workspaceId, entry, recurrenceDate,
         kept: kept, before: dates[recurrenceDate], leaders: change?.own?.leaders);
+    given.release(entryId, recurrenceDate);
     if (kept == null) {
       dates.remove(recurrenceDate);
     } else {
       dates[recurrenceDate] = kept;
     }
-    all[at] = _withRevision(entry, entry.revision + 1);
+    all[at] = withRevision(entry, entry.revision + 1);
     return entry.revision + 1;
   }
 }
-
-TimetableEntry _withRevision(TimetableEntry e, int revision) => TimetableEntry(
-  id: e.id,
-  serviceId: e.serviceId,
-  practitionerId: e.practitionerId,
-  roomId: e.roomId,
-  courseSeriesId: e.courseSeriesId,
-  weekday: e.weekday,
-  startMinute: e.startMinute,
-  durationMinutes: e.durationMinutes,
-  bufferBeforeMinutes: e.bufferBeforeMinutes,
-  bufferAfterMinutes: e.bufferAfterMinutes,
-  capacity: e.capacity,
-  validFrom: e.validFrom,
-  validUntil: e.validUntil,
-  dstPolicy: e.dstPolicy,
-  retired: e.retired,
-  revision: revision,
-  copiedFrom: e.copiedFrom,
-  course: e.course,
-  leaders: e.leaders,
-);

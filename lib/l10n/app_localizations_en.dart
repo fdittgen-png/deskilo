@@ -12481,6 +12481,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classAudienceRegistered => 'All Deskilo accounts';
 
   @override
+  String classBegunMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more classes of today stay as they are.',
+      one: '1 more class of today stays as it is.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classBegunPublished =>
+      'These classes had begun, so they stay as they were:';
+
+  @override
+  String classBegunStays(String time) {
+    return 'Today\'s class at $time has begun and stays as it is.';
+  }
+
+  @override
+  String get classBegunTitle => 'Some classes had begun';
+
+  @override
   String classBookedMove(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -12795,6 +12818,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String classFrom(String date) {
     return 'from $date';
+  }
+
+  @override
+  String classHourOverFirst(String date) {
+    return 'Today\'s hour is over: the first class is on $date.';
+  }
+
+  @override
+  String get classHourOverNone => 'Today\'s hour is over: no class is given.';
+
+  @override
+  String classHourOverStays(String time) {
+    return 'Today\'s class at $time stays as it is: its new hour is over.';
   }
 
   @override
@@ -56421,6 +56457,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This booking cannot be cancelled here.';
 
   @override
+  String get refusalSessionClassBegun =>
+      'The class has begun, so this date can no longer be changed. Take this change out, or change a later date.';
+
+  @override
   String get refusalSessionClientName => 'A new client needs a name.';
 
   @override
@@ -56601,6 +56641,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionGuestPurchaseOff =>
       'This business sells its passes to its clients only.';
+
+  @override
+  String get refusalSessionHourOver =>
+      'That hour is over. Choose a later hour or another day.';
 
   @override
   String get refusalSessionLeadTeacher =>

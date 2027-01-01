@@ -12610,6 +12610,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get classAudienceRegistered => 'Alle Deskilo-Konten';
 
   @override
+  String classBegunMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere Kurse von heute bleiben, wie sie sind.',
+      one: '1 weiterer Kurs von heute bleibt, wie er ist.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get classBegunPublished =>
+      'Diese Kurse hatten begonnen und bleiben, wie sie waren:';
+
+  @override
+  String classBegunStays(String time) {
+    return 'Der heutige Kurs um $time hat begonnen und bleibt, wie er ist.';
+  }
+
+  @override
+  String get classBegunTitle => 'Einige Kurse hatten schon begonnen';
+
+  @override
   String classBookedMove(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -12925,6 +12948,20 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String classFrom(String date) {
     return 'ab $date';
+  }
+
+  @override
+  String classHourOverFirst(String date) {
+    return 'Die heutige Uhrzeit ist vorbei: Der erste Kurs ist am $date.';
+  }
+
+  @override
+  String get classHourOverNone =>
+      'Die heutige Uhrzeit ist vorbei: Es findet kein Kurs statt.';
+
+  @override
+  String classHourOverStays(String time) {
+    return 'Der heutige Kurs um $time bleibt, wie er ist: Seine neue Uhrzeit ist vorbei.';
   }
 
   @override
@@ -56965,6 +57002,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Buchung kann hier nicht storniert werden.';
 
   @override
+  String get refusalSessionClassBegun =>
+      'Der Kurs hat begonnen, dieser Termin lässt sich nicht mehr ändern. Nimm diese Änderung heraus oder ändere einen späteren Termin.';
+
+  @override
   String get refusalSessionClientName => 'Ein neuer Kunde braucht einen Namen.';
 
   @override
@@ -57147,6 +57188,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionGuestPurchaseOff =>
       'Dieses Unternehmen verkauft seine Karten nur an seine Kunden.';
+
+  @override
+  String get refusalSessionHourOver =>
+      'Diese Uhrzeit ist vorbei. Wähle eine spätere Uhrzeit oder einen anderen Tag.';
 
   @override
   String get refusalSessionLeadTeacher =>

@@ -88,12 +88,12 @@ class ClassLeftAloneCommands {
   /// Brings along what [change] left as it was and can follow, all of it or nothing.
   Future<ClassFollowed> follow(String workspaceId, ClassChange change, WorkspaceCalendar calendar, {String? roomId}) async {
     final waiting = _unanswered;
-    if (waiting != null) return _publish(workspaceId, waiting.draft, waiting.days);
+    if (waiting != null) return _publish(workspaceId, waiting.draft, waiting.days, calendar);
     final (:left, rooms: _) = await read(workspaceId, change, calendar, roomId: roomId);
     if (left.changes.isEmpty) return (followed: 0, refusal: null, lost: false, stands: false, published: null);
     return _publish(workspaceId, await _draftOf(workspaceId, left.changes), [
       for (final s in left.followers) calendar.dateOf(s.startsAt),
-    ]);
+    ], calendar);
   }
 
   /// [changes] as a draft of their own: the one that holds just them already, when the answer to its save was lost.
@@ -104,11 +104,19 @@ class ClassLeftAloneCommands {
   }
 
   /// Publishes [draft], which brings the times on [days] along; a refused one is taken back. A day whose room is taken by
-  /// something else then is not carried out, and is not counted.
-  Future<ClassFollowed> _publish(String workspaceId, SessionChangeSet draft, List<DateTime> days) async {
+  /// something else then, or whose class has begun, is not carried out, and is not counted.
+  Future<ClassFollowed> _publish(
+    String workspaceId,
+    SessionChangeSet draft,
+    List<DateTime> days,
+    WorkspaceCalendar calendar,
+  ) async {
     final outcome = await _plan.publish(workspaceId, draft);
     _unanswered = outcome.lost ? (draft: draft, days: days) : null;
-    final notGiven = {for (final d in outcome.published?.notGiven ?? const <DateNotGiven>[]) isoDay(d.day)};
+    final notGiven = {
+      for (final d in outcome.published?.notGiven ?? const <DateNotGiven>[]) isoDay(d.day),
+      for (final b in outcome.published?.begun ?? const <BegunClass>[]) isoDay(calendar.dateOf(b.startsAt)),
+    };
     return (
       followed: outcome.published == null ? 0 : days.where((d) => !notGiven.contains(isoDay(d))).length,
       refusal: outcome.refusal,

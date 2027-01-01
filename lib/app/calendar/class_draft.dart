@@ -12,6 +12,7 @@ import 'package:schedule_board/schedule_board.dart' show FirstThatFits;
 
 import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/time/clock.dart';
 import '../../core/trace/trace_logger.dart';
 import '../../core/ui/adaptive/task_choice.dart';
 import '../../core/ui/adaptive/task_surface.dart';
@@ -23,6 +24,7 @@ import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/domain/session_timetable.dart';
 import '../../features/sessions/domain/session_week_copy.dart';
+import '../../features/sessions/presentation/class_begun_note.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart'
     show sessionPlanReaderProvider, sessionTimetableRepositoryProvider;
@@ -132,6 +134,8 @@ class _Review extends ConsumerWidget {
     // empty-ok: the review opens on a draft that was read, and closes with its last change
     final changes = ref.watch(sessionPlanDraftProvider(workspaceId)).value?.changes ?? const <PlanChange>[];
     final touching = changesTouchingBooked(published, changes, facts);
+    // the review may be opened long after the board was drawn: what has begun is judged by now
+    final staying = classesStaying(published, changes, factsAt(facts, ref.watch(clockProvider).now()));
     return TaskChoice(
       title: l10n.sessionPlannerDraftCount(changes.length),
       content: Column(
@@ -152,6 +156,7 @@ class _Review extends ConsumerWidget {
             ),
             if (touching.contains(i)) ClassBookedQuestion(workspaceId: workspaceId, position: i, change: change),
           ],
+          ClassBegunNote(stays: staying, calendar: facts.calendar),
         ],
       ),
       actions: [

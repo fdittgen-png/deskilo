@@ -15,6 +15,7 @@ import '../../core/ui/open_modal.dart';
 import '../../features/money/providers/business_day_provider.dart';
 import '../../features/sessions/application/session_plan_commands.dart';
 import '../../features/sessions/domain/session_change_set.dart';
+import '../../features/sessions/presentation/class_begun_note.dart';
 import '../../features/sessions/presentation/session_timetable_course_fields.dart' show TimetableCourseDraft;
 import '../../features/sessions/presentation/session_timetable_fields.dart';
 import '../../features/sessions/providers/session_course_providers.dart' show sessionCoursesProvider;
@@ -103,6 +104,7 @@ abstract final class ClassEdits {
         onSubmit: () => _add(ref, l10n, workspaceId, EntryPlanned(draft.build(fields))),
         builder: (context, refresh) => [
           TimetableEntryFields(workspaceId: workspaceId, draft: draft, fields: fields, days: days, refresh: refresh),
+          TimetableBegunNote(workspaceId: workspaceId, draft: draft, fields: fields),
         ],
       ),
     );

@@ -264,6 +264,8 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _courseSeriesRequired => l10n.refusalSessionCourseSeriesRequired,
   _sharedRoomPending => l10n.refusalSessionSharedRoomPending,
   _closedDay => l10n.refusalSessionClosedDay,
+  _classBegun => l10n.refusalSessionClassBegun,
+  _hourOver => l10n.refusalSessionHourOver,
   _alreadyCopied => l10n.refusalSessionAlreadyCopied,
   _bookedUnknown => l10n.refusalSessionBookedUnknown,
   _ => _engagementWords(l10n, details) ??
@@ -333,6 +335,9 @@ const _notARecurrence = 'not_a_recurrence';
 // a class changed from a date on in more than a single date can keep
 const _fromChangesMore = 'from_changes_more';
 const _closedDay = 'closed_day';
+// one date of its own: its class has begun, or its new hour is over
+const _classBegun = 'class_begun';
+const _hourOver = 'hour_over';
 // #3636 -- and 1095: a session copied into a date it was already copied into
 const _alreadyCopied = 'already_copied';
 // #3636 -- and 1167: what becomes of a booked class

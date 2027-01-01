@@ -16488,6 +16488,32 @@
   "@classAudienceRegistered": {
     "description": "#4993 a class audience: shown to every DesKilo account."
   },
+  "classBegunMore": "{count, plural, one{1 more class of today stays as it is.} other{{count} more classes of today stay as they are.}}",
+  "@classBegunMore": {
+    "description": "After three classes that stay as they are today: how many more there are",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classBegunPublished": "These classes had begun, so they stay as they were:",
+  "@classBegunPublished": {
+    "description": "After publishing, above the classes that were left as they were because they had begun"
+  },
+  "classBegunStays": "Today's class at {time} has begun and stays as it is.",
+  "@classBegunStays": {
+    "description": "Said before a change of the timetable is published: a class of today that has begun is not changed; {time} its start",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "classBegunTitle": "Some classes had begun",
+  "@classBegunTitle": {
+    "description": "Title of the dialog after publishing when only classes that had begun are named"
+  },
   "classBookedMove": "{count, plural, one{1 person booked it and moves along.} other{{count} people booked it and move along.}}",
   "@classBookedMove": {
     "description": "calendar: before a class is moved: how many people booked it",
@@ -16910,6 +16936,28 @@
     "description": "calendar: a weekly class that has not begun, beside its name",
     "placeholders": {
       "date": {
+        "type": "String"
+      }
+    }
+  },
+  "classHourOverFirst": "Today's hour is over: the first class is on {date}.",
+  "@classHourOverFirst": {
+    "description": "Under a new weekly class whose hour is over today: {date} is the first day it is given",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "classHourOverNone": "Today's hour is over: no class is given.",
+  "@classHourOverNone": {
+    "description": "Under a new class of today alone whose hour is over"
+  },
+  "classHourOverStays": "Today's class at {time} stays as it is: its new hour is over.",
+  "@classHourOverStays": {
+    "description": "Said before a change of the timetable is published: a class of today still to come would go to an hour that is over; {time} its start",
+    "placeholders": {
+      "time": {
         "type": "String"
       }
     }
@@ -74975,6 +75023,10 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClassBegun": "The class has begun, so this date can no longer be changed. Take this change out, or change a later date.",
+  "@refusalSessionClassBegun": {
+    "description": "A refusal of the timetable: one date was changed whose class has begun"
+  },
   "refusalSessionClientName": "A new client needs a name.",
   "@refusalSessionClientName": {
     "description": "#3635 #4356 refusal: a new client without a name"
@@ -75160,6 +75212,10 @@
   "refusalSessionGuestPurchaseOff": "This business sells its passes to its clients only.",
   "@refusalSessionGuestPurchaseOff": {
     "description": "A purchase refused: the business does not sell passes to people who are not its clients."
+  },
+  "refusalSessionHourOver": "That hour is over. Choose a later hour or another day.",
+  "@refusalSessionHourOver": {
+    "description": "A refusal of the timetable: one date was moved, or put back, to an hour that is over"
   },
   "refusalSessionLeadTeacher": "A class is led by a teacher. Put a teacher first.",
   "@refusalSessionLeadTeacher": {

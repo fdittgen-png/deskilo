@@ -16,5 +16,61 @@
   "classFrom": "ab {date}",
   "classPlacesWeekly": "Die Zahl der Plätze für jede Woche ändern Sie im Stundenplan.",
   "refusalSessionFromChangesMore": "Ab einem Datum können sich Uhrzeit, Raum und Leitung eines Kurses ändern. Den Rest ändern Sie im Stundenplan.",
-  "classNotPublished": "Noch nicht veröffentlicht"
+  "classNotPublished": "Noch nicht veröffentlicht",
+  "classBegunStays": "Der heutige Kurs um {time} hat begonnen und bleibt, wie er ist.",
+  "@classBegunStays": {
+    "description": "Said before a change of the timetable is published: a class of today that has begun is not changed; {time} its start",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "classHourOverStays": "Der heutige Kurs um {time} bleibt, wie er ist: Seine neue Uhrzeit ist vorbei.",
+  "@classHourOverStays": {
+    "description": "Said before a change of the timetable is published: a class of today still to come would go to an hour that is over; {time} its start",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "classBegunMore": "{count, plural, one{1 weiterer Kurs von heute bleibt, wie er ist.} other{{count} weitere Kurse von heute bleiben, wie sie sind.}}",
+  "@classBegunMore": {
+    "description": "After three classes that stay as they are today: how many more there are",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classHourOverFirst": "Die heutige Uhrzeit ist vorbei: Der erste Kurs ist am {date}.",
+  "@classHourOverFirst": {
+    "description": "Under a new weekly class whose hour is over today: {date} is the first day it is given",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "classHourOverNone": "Die heutige Uhrzeit ist vorbei: Es findet kein Kurs statt.",
+  "@classHourOverNone": {
+    "description": "Under a new class of today alone whose hour is over"
+  },
+  "classBegunPublished": "Diese Kurse hatten begonnen und bleiben, wie sie waren:",
+  "@classBegunPublished": {
+    "description": "After publishing, above the classes that were left as they were because they had begun"
+  },
+  "classBegunTitle": "Einige Kurse hatten schon begonnen",
+  "@classBegunTitle": {
+    "description": "Title of the dialog after publishing when only classes that had begun are named"
+  },
+  "refusalSessionClassBegun": "Der Kurs hat begonnen, dieser Termin lässt sich nicht mehr ändern. Nimm diese Änderung heraus oder ändere einen späteren Termin.",
+  "@refusalSessionClassBegun": {
+    "description": "A refusal of the timetable: one date was changed whose class has begun"
+  },
+  "refusalSessionHourOver": "Diese Uhrzeit ist vorbei. Wähle eine spätere Uhrzeit oder einen anderen Tag.",
+  "@refusalSessionHourOver": {
+    "description": "A refusal of the timetable: one date was moved, or put back, to an hour that is over"
+  }
 }

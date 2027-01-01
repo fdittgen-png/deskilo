@@ -18419,6 +18419,30 @@ abstract class AppLocalizations {
   /// **'All Deskilo accounts'**
   String get classAudienceRegistered;
 
+  /// After three classes that stay as they are today: how many more there are
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 more class of today stays as it is.} other{{count} more classes of today stay as they are.}}'**
+  String classBegunMore(int count);
+
+  /// After publishing, above the classes that were left as they were because they had begun
+  ///
+  /// In en, this message translates to:
+  /// **'These classes had begun, so they stay as they were:'**
+  String get classBegunPublished;
+
+  /// Said before a change of the timetable is published: a class of today that has begun is not changed; {time} its start
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s class at {time} has begun and stays as it is.'**
+  String classBegunStays(String time);
+
+  /// Title of the dialog after publishing when only classes that had begun are named
+  ///
+  /// In en, this message translates to:
+  /// **'Some classes had begun'**
+  String get classBegunTitle;
+
   /// calendar: before a class is moved: how many people booked it
   ///
   /// In en, this message translates to:
@@ -18766,6 +18790,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'from {date}'**
   String classFrom(String date);
+
+  /// Under a new weekly class whose hour is over today: {date} is the first day it is given
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s hour is over: the first class is on {date}.'**
+  String classHourOverFirst(String date);
+
+  /// Under a new class of today alone whose hour is over
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s hour is over: no class is given.'**
+  String get classHourOverNone;
+
+  /// Said before a change of the timetable is published: a class of today still to come would go to an hour that is over; {time} its start
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s class at {time} stays as it is: its new hour is over.'**
+  String classHourOverStays(String time);
 
   /// calendar: button beside a date of the class: the booking goes to it
   ///
@@ -85489,6 +85531,12 @@ abstract class AppLocalizations {
   /// **'This booking cannot be cancelled here.'**
   String get refusalSessionCancelUnknown;
 
+  /// A refusal of the timetable: one date was changed whose class has begun
+  ///
+  /// In en, this message translates to:
+  /// **'The class has begun, so this date can no longer be changed. Take this change out, or change a later date.'**
+  String get refusalSessionClassBegun;
+
   /// #3635 #4356 refusal: a new client without a name
   ///
   /// In en, this message translates to:
@@ -85758,6 +85806,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This business sells its passes to its clients only.'**
   String get refusalSessionGuestPurchaseOff;
+
+  /// A refusal of the timetable: one date was moved, or put back, to an hour that is over
+  ///
+  /// In en, this message translates to:
+  /// **'That hour is over. Choose a later hour or another day.'**
+  String get refusalSessionHourOver;
 
   /// a change of who leads a class, or of one date's places, refused: refusalSessionLeadTeacher
   ///

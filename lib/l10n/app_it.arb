@@ -6208,6 +6208,32 @@
   "classAudienceMembers": "Solo iscritti",
   "classAudienceOff": "Nascosta",
   "classAudienceRegistered": "Tutti gli account Deskilo",
+  "classBegunMore": "{count, plural, one{1 altra lezione di oggi resta com'è.} other{Altre {count} lezioni di oggi restano come sono.}}",
+  "@classBegunMore": {
+    "description": "After three classes that stay as they are today: how many more there are",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "classBegunPublished": "Queste lezioni erano già iniziate e restano com'erano:",
+  "@classBegunPublished": {
+    "description": "After publishing, above the classes that were left as they were because they had begun"
+  },
+  "classBegunStays": "La lezione di oggi alle {time} è iniziata e resta com'è.",
+  "@classBegunStays": {
+    "description": "Said before a change of the timetable is published: a class of today that has begun is not changed; {time} its start",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "classBegunTitle": "Alcune lezioni erano già iniziate",
+  "@classBegunTitle": {
+    "description": "Title of the dialog after publishing when only classes that had begun are named"
+  },
   "classBookedMove": "{count, plural, one{1 persona ha prenotato e si sposta con la lezione.} other{{count} persone hanno prenotato e si spostano con la lezione.}}",
   "classBookedStay": "Le date già prenotate restano come sono.",
   "classBookedTitle": "Il suo posto è prenotato",
@@ -6266,6 +6292,28 @@
   "classFollowTitle": "Sessioni previste di {service}",
   "classFollowUnread": "Non è stato possibile leggere le sessioni previste di {service}. Mantengono i posti e la sala con cui sono state pianificate.",
   "classFrom": "dal {date}",
+  "classHourOverFirst": "L'orario di oggi è passato: la prima lezione è il {date}.",
+  "@classHourOverFirst": {
+    "description": "Under a new weekly class whose hour is over today: {date} is the first day it is given",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "classHourOverNone": "L'orario di oggi è passato: non si tiene nessuna lezione.",
+  "@classHourOverNone": {
+    "description": "Under a new class of today alone whose hour is over"
+  },
+  "classHourOverStays": "La lezione di oggi alle {time} resta com'è: il suo nuovo orario è passato.",
+  "@classHourOverStays": {
+    "description": "Said before a change of the timetable is published: a class of today still to come would go to an hour that is over; {time} its start",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "classMoveHere": "Scegli questa",
   "classMoveKeep": "Mantieni questa data",
   "classMoveNone": "Nessun’altra data di questa lezione ha posti liberi. Le nuove date compaiono qui appena vengono programmate.",
@@ -27469,6 +27517,10 @@
   "@refusalSessionCancelUnknown": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionClassBegun": "La lezione è iniziata e questa data non si può più cambiare. Togli questa modifica o cambia una data successiva.",
+  "@refusalSessionClassBegun": {
+    "description": "A refusal of the timetable: one date was changed whose class has begun"
+  },
   "refusalSessionClientName": "Un nuovo cliente deve avere un nome.",
   "refusalSessionClosedDay": "L'attività è chiusa quel giorno.",
   "refusalSessionCompensation": "Un indennizzo è concesso solo su una caparra pagata, al massimo il suo importo, da chi emette le fatture.",
@@ -27514,6 +27566,10 @@
   "refusalSessionGiveBackRevoked": "Questa tessera è stata revocata: non vi si può restituire alcuna sessione.",
   "refusalSessionGiveBackUpcoming": "Questa prenotazione è ancora da venire: la annulli invece, il che restituisce la sua sessione.",
   "refusalSessionGuestPurchaseOff": "Questa attività vende i suoi abbonamenti solo ai suoi clienti.",
+  "refusalSessionHourOver": "Quell'orario è passato. Scegli un orario successivo o un altro giorno.",
+  "@refusalSessionHourOver": {
+    "description": "A refusal of the timetable: one date was moved, or put back, to an hour that is over"
+  },
   "refusalSessionLeadTeacher": "Un corso è guidato da un insegnante. Metta un insegnante al primo posto.",
   "refusalSessionLeaderActivity": "Uno degli insegnanti non insegna in questa attività. Lo nomini organizzatore, oppure lo aggiunga all’attività.",
   "refusalSessionLeaderAppointment": "Un appuntamento è dato da una sola persona.",

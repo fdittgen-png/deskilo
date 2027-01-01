@@ -9,6 +9,7 @@ import '../domain/session_change_set.dart';
 import '../domain/session_leaders.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_timetable.dart';
+import 'in_memory_given_classes.dart' show GivenDate;
 import 'in_memory_timetable_leaders.dart' show dateLeadersOf;
 
 /// A week: how far a date may be moved into the one drawn.
@@ -21,6 +22,7 @@ class TimetableSessionPlan implements SessionPlanReader {
     required this.location,
     required this.serviceName,
     this.dateChanges,
+    this.given,
     this.bookedDates,
     this.placesTakenOn,
   });
@@ -31,6 +33,9 @@ class TimetableSessionPlan implements SessionPlanReader {
 
   /// What became of the dates of an entry, by recurrence date (the timetable's exceptions).
   final Map<DateTime, DateChange> Function(String entryId)? dateChanges;
+
+  /// The dates of an entry that stay as they were given, whatever the entry says now; null where no class was made.
+  final Map<DateTime, GivenDate?> Function(String entryId)? given;
 
   /// #3636 -- the dates of an entry somebody booked (one person each, in memory).
   final Set<DateTime> Function(String entryId)? bookedDates;
@@ -50,24 +55,33 @@ class TimetableSessionPlan implements SessionPlanReader {
     final last = dateOf(to.subtract(const Duration(microseconds: 1)));
     final names = <String, String>{};
     final out = <PlannedSession>[];
-    for (final entry in await timetable.entries(workspaceId)) {
-      if (entry.retired) continue;
-      final name = names[entry.serviceId] ??= await serviceName(workspaceId, entry.serviceId);
-      final changed = dateChanges?.call(entry.id) ?? const <DateTime, DateChange>{};
+    for (final now in await timetable.entries(workspaceId)) {
+      final left = given?.call(now.id) ?? const <DateTime, GivenDate?>{};
+      if (now.retired && left.isEmpty) continue;
+      final changed = dateChanges?.call(now.id) ?? const <DateTime, DateChange>{};
       // a week earlier and later too: a date moved into this week from another one
-      final walked = occurrencesOf(
-        entry.draft,
+      final walked = now.retired ? const <TimetableOccurrence>[] : occurrencesOf(
+        now.draft,
         location: zone,
         from: first.subtract(_week),
         until: last.add(_week),
         // a course ends with its last session, counted from its first day
-        courseSize: entry.course?.occurrences,
+        courseSize: now.course?.occurrences,
       );
-      for (final o in walked) {
-        var startsAt = o.startsAt;
+      final dates = [
+        for (final o in walked)
+          if (!left.containsKey(o.recurrenceDate))
+            (on: o.recurrenceDate, startsAt: o.startsAt, entry: now, change: changed[o.recurrenceDate]),
+        for (final MapEntry(key: on, value: was) in left.entries)
+          if (was != null)
+            for (final o in occurrencesOf(was.entry.draft, location: zone, from: on, until: on))
+              (on: on, startsAt: o.startsAt, entry: was.entry, change: was.change),
+      ];
+      for (final (:on, startsAt: usual, :entry, :change) in dates) {
+        final name = names[entry.serviceId] ??= await serviceName(workspaceId, entry.serviceId);
+        var startsAt = usual;
         var practitionerId = entry.practitionerId;
         var roomId = entry.roomId;
-        final change = changed[o.recurrenceDate];
         switch (change) {
           case DateCancelled():
             continue;
@@ -91,7 +105,7 @@ class TimetableSessionPlan implements SessionPlanReader {
         if (startsAt.isBefore(from) || !startsAt.isBefore(to)) continue;
         out.add(
           PlannedSession(
-            id: '${entry.id}@${o.recurrenceDate.toIso8601String().substring(0, 10)}',
+            id: '${entry.id}@${on.toIso8601String().substring(0, 10)}',
             serviceId: entry.serviceId,
             serviceName: name,
             practitionerId: change?.own?.leaders?.leadId ?? practitionerId,
@@ -100,10 +114,10 @@ class TimetableSessionPlan implements SessionPlanReader {
             endsAt: startsAt.add(Duration(minutes: entry.durationMinutes)),
             capacity: change?.own?.capacity ?? entry.capacity,
             entryId: entry.id,
-            recurrenceDate: o.recurrenceDate,
+            recurrenceDate: on,
             leaders: dateLeadersOf(entry, change, booked: 0).leaders,
-            placesTaken: placesTakenOn?.call(entry.id, o.recurrenceDate),
-            booked: (bookedDates?.call(entry.id) ?? const <DateTime>{}).contains(o.recurrenceDate) ? 1 : 0,
+            placesTaken: placesTakenOn?.call(entry.id, on),
+            booked: (bookedDates?.call(entry.id) ?? const <DateTime>{}).contains(on) ? 1 : 0,
           ),
         );
       }

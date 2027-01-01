@@ -4,7 +4,9 @@
 // come once they are read; until then, and from a server that does not know them, the form offers the teacher alone and
 // leaves what else the date has as it is.
 import '../../core/ui/form_kit.dart';
+import '../../features/sessions/domain/class_begun.dart';
 import '../../features/sessions/domain/class_in_hand.dart';
+import '../../features/sessions/domain/class_plan.dart' show classInstantOf;
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_date_statement.dart';
 import '../../features/sessions/domain/session_leader_refusal.dart';
@@ -144,7 +146,10 @@ class ClassDateDraft {
   FieldErrors problems(AppLocalizations l10n, List<SessionPractitioner> practitioners) => {
     if (!off) ...{
       if (day case (date: null, :final problem))
-        classDateDay: problem == null ? l10n.dateFieldRequired : dateInputProblemText(l10n, problem),
+        classDateDay: problem == null ? l10n.dateFieldRequired : dateInputProblemText(l10n, problem)
+      // the server refuses one date at an hour that is over; a class of every week begins at the next one
+      else if (!hand.isNew && !weekly && hasBegun(classInstantOf(at, hand.facts.calendar), hand.facts.now))
+        classDateDay: l10n.refusalSessionHourOver,
       classDateLeaders: ?_leadersProblem(l10n, practitioners),
       if (!weekly) classDatePlaces: ?_placesProblem(l10n),
     },

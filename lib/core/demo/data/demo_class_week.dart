@@ -58,6 +58,7 @@ class DemoCountedPlan extends TimetableSessionPlan {
     required super.location,
     required super.serviceName,
     required super.dateChanges,
+    required super.given,
     required super.bookedDates,
     required this.placesTaken,
     required this.givenBy,
@@ -144,6 +145,7 @@ class DemoClassWeek {
       return _serviceName(ws, id);
     },
     dateChanges: _changesOf,
+    given: timetable.given.of,
     bookedDates: (id) => {...?timetable.booked[id]},
     placesTaken: (id) => book.sessionOf(id)?.taken,
     givenBy: _gaveIt,
@@ -155,6 +157,7 @@ class DemoClassWeek {
     location: () => zone,
     serviceName: _serviceName,
     dateChanges: (id) => _changesOf(id, calledOff: false),
+    given: timetable.given.of,
   );
 
   /// The classes as they are given, read without their bookings: for whoever asks only what takes a room.
@@ -163,6 +166,7 @@ class DemoClassWeek {
     location: () => zone,
     serviceName: _serviceName,
     dateChanges: _changesOf,
+    given: timetable.given.of,
   );
 
   /// The entries of the timetable that go on, each with the name of its service.

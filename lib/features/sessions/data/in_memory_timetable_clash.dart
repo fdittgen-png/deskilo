@@ -12,6 +12,7 @@ import '../../../core/codes/dk_code.dart';
 import '../domain/session_change_set.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_timetable.dart';
+import 'in_memory_given_classes.dart' show GivenDate;
 import 'timetable_session_plan.dart';
 
 /// A session with the time before and after it that is taken too.
@@ -25,6 +26,7 @@ Future<void> refuseTimetableClash(
   String entryId, {
   required tz.Location Function() location,
   required Map<DateTime, DateChange> Function(String entryId) dateChanges,
+  required Map<DateTime, GivenDate?> Function(String entryId) given,
   required ({DateTime from, DateTime until}) window,
 }) async {
   final buffers = {
@@ -36,6 +38,7 @@ Future<void> refuseTimetableClash(
     location: location,
     serviceName: (_, _) async => '',
     dateChanges: dateChanges,
+    given: given,
   );
   final all = <_Taken>[
     for (final s in await plan.sessions(workspaceId, from: window.from, to: window.until))
