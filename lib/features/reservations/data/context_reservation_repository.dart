@@ -30,6 +30,7 @@ class ContextReservationRepository extends SupabaseReservationRepository {
     super.cache, {
     required this.context,
     required this.clientFor,
+    super.waits,
   }) : _base = cache;
 
   /// The operation context at the moment of the call.
@@ -53,6 +54,7 @@ class ContextReservationRepository extends SupabaseReservationRepository {
     return SupabaseReservationRepository(
       clientFor(captured.target.installationId),
       TargetCacheStore(_base, captured.cacheNamespace),
+      daySweeps: daySweeps, // the reads in flight together share it, whichever client they go through
     ).fetchWindowRead(workspaceId, from: from, to: to);
   }
 }

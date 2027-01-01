@@ -12,11 +12,12 @@ import 'fake_customer_order_rows.dart';
 typedef DemoDeliveredOf = Map<String, ExactQuantity> Function(String orderId, String? invoiceId);
 
 /// The delivery of the order [o]: by its revision in force, each goods line with what [taken] says left of it, all of it
-/// when the order is [settled], and whether a part may leave under what its customer gives ([customer]). Null for an order
+/// when the order is [settled], and what was [credited] before it left, and whether a part may leave under what its customer gives ([customer]). Null for an order
 /// that delivers no goods.
 OrderDelivery? demoOrderDelivery(
   DemoOrderRow o, {
   required Map<String, ExactQuantity> taken,
+  Map<String, ExactQuantity> credited = const {},
   required bool settled,
   required PartialDelivery customer,
 }) {
@@ -39,6 +40,7 @@ OrderDelivery? demoOrderDelivery(
           label: l.label,
           ordered: l.quantity,
           delivered: settled ? l.quantity : taken[l.lineId] ?? ExactQuantity.zero,
+          credited: settled ? null : credited[l.lineId],
         ),
         order,
         order.under(SalesPolicySource.line, own: said[l.lineId]),
@@ -61,6 +63,7 @@ OrderDeliveryLine _line(DeliverableLine l, PartialDelivery order, PartialDeliver
   ordered: l.ordered,
   delivered: l.delivered,
   left: l.left,
+  credited: l.credited,
   partial: partial,
   together: !partial.allowed && !order.allowed,
 );
@@ -79,6 +82,7 @@ Map<String, Object?> _lineJson(OrderDeliveryLine l) => {
   'ordered': l.ordered.text,
   'delivered': l.delivered.text,
   'left': l.left.text,
+  'credited': (l.credited ?? ExactQuantity.zero).text,
   'allowed': l.partial.allowed,
   'source': l.partial.source.wire,
   'together': l.together,

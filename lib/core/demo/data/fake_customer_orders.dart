@@ -138,6 +138,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// What the space's deliveries took out of an order's lines; unset, nothing left yet.
   DemoDeliveredOf deliveredOf = (_, _) => const {};
 
+  /// How much of each line the credit notes of an order's invoice took before it left. Unset, none did.
+  Map<String, ExactQuantity> Function(String? invoiceId) creditedAhead = (_) => const {};
+
   /// Whether a customer may be delivered in parts, as the space's customers read it; unset, the default holds.
   PartialDelivery Function(String workspaceId, String subjectId) partialDeliveryOf = (_, _) => PartialDelivery.standard;
 
@@ -226,6 +229,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       : demoOrderDelivery(
           o,
           taken: deliveredOf(o.id, o.invoice?.id),
+          credited: creditedAhead(o.invoice?.id),
           settled: _settled(o),
           customer: partialDeliveryOf(_spaceOf(o), o.subjectId),
         );

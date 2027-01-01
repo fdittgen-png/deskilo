@@ -34,8 +34,9 @@ typedef DeliveryNoteCarriage = ({String shipTo, String carrier, String trackingC
 /// The goods lines of the document, and what the customer calls their articles, by line id; no entry where it has no code.
 typedef DeliveryNoteLines = ({List<GoodsLine> lines, Map<String, String> customerCodes});
 
-/// The goods of a note: the [document]'s lines, and the lots and pieces that left on the delivery, in words by line id.
-typedef DeliveryNoteGoods = ({DeliveryNoteLines document, Map<String, String> tracked});
+/// The goods of a note: the [document]'s lines, the lots and pieces that left on the delivery, in words, and how much was
+/// [credited] before it left, both by line id.
+typedef DeliveryNoteGoods = ({DeliveryNoteLines document, Map<String, String> tracked, Map<String, ExactQuantity> credited});
 
 /// The data of [delivery] for the `delivery_note` kind. [goods] are the document's goods, [deliveries] all its
 /// deliveries oldest first (this one among them), [carriage] the words on their way.
@@ -50,7 +51,7 @@ Map<String, Object?> deliveryNoteReportData(
   // what was left of each line once this delivery and the ones before it were made
   final upTo = [...deliveries.takeWhile((d) => d.id != delivery.id), delivery];
   final left = {
-    for (final l in deliverableLines(goods.document.lines, upTo)) l.lineId: l.left,
+    for (final l in deliverableLines(goods.document.lines, upTo, goods.credited)) l.lineId: l.left,
   };
   return {
     ...heading.letterhead,

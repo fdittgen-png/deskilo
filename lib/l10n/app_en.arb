@@ -6476,6 +6476,37 @@
       }
     }
   },
+  "bankOutCrossedFacts": "{what} · credit note of {credited}, {amount} left",
+  "@bankOutCrossedFacts": {
+    "description": "One such bill: its number and due date, what its credit notes took off, and what remains of it; credited and amount arrive formatted.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "credited": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutCrossedHeading": "Bills a credit note lowered",
+  "@bankOutCrossedHeading": {
+    "description": "Bank line review, money out: heading over bills a supplier's credit note lowered and the movement pays in full all the same."
+  },
+  "bankOutCrossedOwes": "Pays {paid}, with what the credit note took off. The supplier then owes you {owed}.",
+  "@bankOutCrossedOwes": {
+    "description": "Said once such a bill is chosen: what the movement pays, and what the supplier owes the business afterwards; paid and owed arrive formatted.",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "owed": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutEquation": "{due} due, {paid} paid, {left} still due",
   "@bankOutEquation": {
     "description": "What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.",
@@ -37111,6 +37142,15 @@
   "goodsLineAgain": "{quantity} came back and are sent again",
   "@goodsLineAgain": {
     "description": "After what is left to deliver of a line: how much of it came back from the customer and is sent again. {quantity} arrives formatted.",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsLineCredited": "{quantity} credited before they left",
+  "@goodsLineCredited": {
+    "description": "Under a goods line of an invoice or order: this much was credited by a credit note before it was delivered, so it is no longer left to deliver. {quantity} arrives formatted.",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -76414,7 +76454,7 @@
   "@refusalSessionNoteNotAssigned": {
     "description": "#5253 refusal DKO14 not_assigned: the note of a session the caller does not give, without the booking rights"
   },
-  "refusalSessionNothingToTake": "Nothing this person holds pays for this session.",
+  "refusalSessionNothingToTake": "There is no valid pass or membership for this session.",
   "@refusalSessionNothingToTake": {
     "description": "#3633 the words of a session entitlement's refusal (1074)"
   },
@@ -86752,6 +86792,34 @@
   "sessionRosterViaMe": "Checked in from the app",
   "@sessionRosterViaMe": {
     "description": "#3635 the roster: the person checked themselves in from the app"
+  },
+  "sessionRosterWaitingNoNumber": "Waits for a place",
+  "@sessionRosterWaitingNoNumber": {
+    "description": "On a class roster, below a person who waits and whose number in the list is not known"
+  },
+  "sessionRosterWaitingOffered": "A free place is held for them until {when}. Tell them if they do not use the app.",
+  "@sessionRosterWaitingOffered": {
+    "description": "On a class roster, below the person a freed place is held for; {when} is a day and a time",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "Wed 14 Jan, 18:30"
+      }
+    }
+  },
+  "sessionRosterWaitingPosition": "Number {position} in line",
+  "@sessionRosterWaitingPosition": {
+    "description": "On a class roster, below a person who waits: their number in the waiting list [not a count: position]",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "sessionRosterWaitingTitle": "Waiting list",
+  "@sessionRosterWaitingTitle": {
+    "description": "Heading on a class roster above the people who wait for a place"
   },
   "sessionRowsCourse": "Course",
   "@sessionRowsCourse": {

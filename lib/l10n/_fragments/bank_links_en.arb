@@ -68,5 +68,36 @@
   "bankUndoRefundBody": "The movement becomes open again. The refund of the credit note stays recorded. The reconciliation and why it was undone stay on record.",
   "@bankUndoRefundBody": {
     "description": "BK1 #5204 Body of the dialog that undoes the reconciliation of a refund's movement: what changes and what does not."
+  },
+  "bankOutCrossedHeading": "Bills a credit note lowered",
+  "@bankOutCrossedHeading": {
+    "description": "Bank line review, money out: heading over bills a supplier's credit note lowered and the movement pays in full all the same."
+  },
+  "bankOutCrossedFacts": "{what} · credit note of {credited}, {amount} left",
+  "@bankOutCrossedFacts": {
+    "description": "One such bill: its number and due date, what its credit notes took off, and what remains of it; credited and amount arrive formatted.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "credited": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutCrossedOwes": "Pays {paid}, with what the credit note took off. The supplier then owes you {owed}.",
+  "@bankOutCrossedOwes": {
+    "description": "Said once such a bill is chosen: what the movement pays, and what the supplier owes the business afterwards; paid and owed arrive formatted.",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "owed": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -55,6 +55,19 @@ void main() {
     );
   });
 
+  test('what was credited before it left is no more to deliver, and the line is done without it', () {
+    final lines = deliverableLines(
+      [_beans, _cups],
+      [GoodsDelivery(id: 'd1', deliveredAt: DateTime(2026, 12), lines: {'l1': q('2')})],
+      {'l1': q('2'), 'l2': q('2.5')},
+    );
+    expect(
+      lines.map((l) => (l.lineId, l.credited.text, l.left.text, l.done)),
+      [('l1', '2', '1', false), ('l2', '2.5', '0', true)],
+    );
+    expect(checkDelivery(lines, {'l1': '2'}).problems, {'l1': DeliveryLineProblem.moreThanLeft});
+  });
+
   test('a typed delivery sends what is within what is left, and names each other line', () {
     final lines = deliverableLines([_beans, _cups], const []);
     final ok = checkDelivery(lines, {'l1': '2', 'l2': '1,5'});

@@ -57,7 +57,8 @@ begin
     -- goods that came back to go again: the ones still open are taken off the order first, for they are at nobody's place but ours
     v_goods := public.goods_again_credit(p_workspace_id, p_invoice_id, p_credit_id, v_line, v_qty, v_credited);
     v_told := v_told or (v_goods ->> 'credited')::numeric > 0;
-    -- each component of the line comes back by the same share: a plain item is its own only one
+    -- of the line, what is credited beyond the pieces that never left comes back, each component of it for so many: a plain
+    -- item is its own only one
     for k in
       select x.item_id, x.variant_id, bool_or(x.composition_id is not null) as composed
         from public.stock_movements x
@@ -78,7 +79,8 @@ begin
       v_reversed := round(v_reversed - v_sold * (v_goods ->> 'again')::numeric / (v_goods ->> 'gone')::numeric, 6);
       v_sold := round(v_sold * (v_goods ->> 'due')::numeric / (v_goods ->> 'gone')::numeric, 6);
     end if;
-    v_left := least(v_sold, case when k.composed then round(v_sold * v_credited / v_qty, 6) else v_sold * v_credited / v_qty end) - v_reversed;
+    v_left := v_sold * greatest(least(v_credited, v_qty) - (v_qty - (v_goods ->> 'due')::numeric), 0) / (v_goods ->> 'due')::numeric;
+    v_left := case when k.composed then round(v_left, 6) else v_left end - v_reversed;
     continue when v_left <= 0;
     for m in
       select x.*, x.quantity - coalesce((select sum(r.quantity) from public.stock_reversals r

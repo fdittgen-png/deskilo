@@ -3,7 +3,8 @@
 #
 # Two connections, and one of them changes the date of a test business: of two that choose at once the second sees that the date
 # has changed; a business is never real and dated, whichever of the two begins; a day that is being run and a date that is chosen
-# meanwhile wait for each other; two that run a day at once run two days, none twice.
+# meanwhile wait for each other; two that run a day at once run two days, none twice; the run of every minute waits for no
+# second business while it holds the clock of a first one.
 #
 # Usage: scripts/workspace_clock_race.sh DATABASE_URL (a copy of the replayed database, which may be written to)
 set -euo pipefail
@@ -11,6 +12,7 @@ DB_URL=${1:?usage: workspace_clock_race.sh database-url}
 export PGOPTIONS="${PGOPTIONS:-} -c statement_timeout=60000"
 WS=00000000-0000-4000-8000-0000000061a1
 OTHER=00000000-0000-4000-8000-0000000061a2
+THIRD=00000000-0000-4000-8000-0000000061a4
 OWNER=00000000-0000-4000-8000-0000000061a3
 DIR=$(mktemp -d)
 first='' second=''
@@ -31,10 +33,10 @@ declare t record;
 begin
   for t in select c.relname as name from pg_class c join pg_attribute a on a.attrelid = c.oid and a.attname = 'workspace_id' and not a.attisdropped
             where c.relnamespace = 'public'::regnamespace and c.relkind = 'r' loop
-    execute format('delete from public.%I where workspace_id in (%L, %L)', t.name, '$WS', '$OTHER');
+    execute format('delete from public.%I where workspace_id in (%L, %L, %L)', t.name, '$WS', '$OTHER', '$THIRD');
   end loop;
 end \$\$;
-delete from public.workspaces where id in ('$WS', '$OTHER');
+delete from public.workspaces where id in ('$WS', '$OTHER', '$THIRD');
 delete from public.profiles where id = '$OWNER';
 delete from auth.users where id = '$OWNER';
 commit;"
@@ -54,9 +56,9 @@ cleanup > /dev/null
 sql "insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 values ('$OWNER', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'clock-owner@deskilo.test', '', now(), now(), now());
 insert into public.workspaces (id, name, environment, country_code, currency_code, timezone, created_by, feature_flags)
-select x.id::uuid, 'Clock race', 'dev', 'FR', 'EUR', 'Europe/Paris', '$OWNER', '{\"systemDate\": true}' from (values ('$WS'), ('$OTHER')) x(id);
+select x.id::uuid, 'Clock race', 'dev', 'FR', 'EUR', 'Europe/Paris', '$OWNER', '{\"systemDate\": true}' from (values ('$WS'), ('$OTHER'), ('$THIRD')) x(id);
 insert into public.members (workspace_id, user_id, status, is_owner)
-select w.id, '$OWNER', 'active', true from public.workspaces w where w.id in ('$WS', '$OTHER')
+select w.id, '$OWNER', 'active', true from public.workspaces w where w.id in ('$WS', '$OTHER', '$THIRD')
 on conflict do nothing;"
 
 as_owner="set role authenticated; select set_config('request.jwt.claims', '{\"sub\":\"$OWNER\",\"role\":\"authenticated\",\"aal\":\"aal2\"}', false) is null;"
@@ -162,4 +164,32 @@ touch "$DIR/go"
 ends 'the date goes back' first 0 '^answer 0'
 ends 'the run finds nothing to do' second 0 '^answer 0'
 is 'no day after it counts as run' "$ran" '0 0 0'
+
+# The run of every minute meets a reader of two businesses, such as the run that sends the notices of the sessions. The reader
+# has the clock of one and comes for the other, while the run has the other: it must not wait, or neither goes on.
+sql "$(choose "$WS" -40 "$(revision "$WS")")" > /dev/null
+sql "$(choose "$THIRD" -40 "$(revision "$THIRD")")" > /dev/null
+sql "update public.workspace_clocks set jobs_at = null where workspace_id in ('$WS', '$THIRD');"
+served="select count(jobs_at) from public.workspace_clocks where workspace_id in ('$WS', '$THIRD');"
+# Whichever business the run begins with: both end, none at a deadlock.
+for pair in "$WS $THIRD" "$THIRD $WS"; do
+  read -r one two <<< "$pair"
+  hold 'read committed' "select public.business_now('$one') is null;" "select 'read ' || (public.business_now('$two') is not null);"
+  beside "select 'ran ' || (public.workspace_clock_days_tick() is not null);"
+  sleep 2 # longer than a server waits before it looks for a deadlock: the reader would find it, and be the one that is ended
+  touch "$DIR/go"
+  ends 'a reader of two businesses ends beside the run of every minute' first 0 '^read true'
+  ends 'and so does the run' second 0 '^ran true'
+done
+# The run goes past the business that the reader has: it does not wait for the word.
+for pair in "$WS $THIRD" "$THIRD $WS"; do
+  read -r one two <<< "$pair"
+  hold 'read committed' "select public.business_now('$one') is null;" "select 'read ' || (public.business_now('$two') is not null);"
+  beside "begin; select public.workspace_clock_hold_next('$two'); select 'free ' || public.workspace_clock_hold_next('$one'); commit;"
+  ends 'the run goes past a business that somebody reads' second 0 '^free false'
+  touch "$DIR/go"
+  ends 'and the reader gets the clocks of both' first 0 '^read true'
+done
+sql 'select public.workspace_clock_days_tick();' > /dev/null
+is 'the next run has the minutes of both' "$served" 2
 echo 'workspace clock: every order of two connections ends as it has to'

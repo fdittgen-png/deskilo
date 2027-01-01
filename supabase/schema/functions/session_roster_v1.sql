@@ -11,6 +11,11 @@ begin
      or not public.has_permission(p_workspace_id, 'viewRoster') then
     perform public.refuse('DKN01', null, 'reading the roster is not allowed');
   end if;
-  return public.session_roster_core(p_workspace_id, p_session_id);
+  return public.session_roster_core(p_workspace_id, p_session_id) || jsonb_build_object('waiting', coalesce((
+    select jsonb_agg(jsonb_build_object('booking_id', b.id, 'member_id', b.member_id, 'person', public.session_person_name(m),
+                                        'position', b.waiting_position, 'offered_until', b.offered_until)
+                     order by b.waiting_position nulls first, b.offered_until, b.id)
+      from public.session_bookings b join public.members m on m.id = b.member_id
+     where b.workspace_id = p_workspace_id and b.session_id = p_session_id and b.state in ('waiting', 'offered')), '[]'::jsonb));
 end;
 $function$

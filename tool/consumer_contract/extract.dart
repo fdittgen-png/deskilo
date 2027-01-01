@@ -61,6 +61,10 @@ class TouchedTable {
 
   /// #4677 -- where each column is first named (`path:line`), so a lint can point at it.
   final Map<String, String> sites = {};
+
+  /// #5918 -- the columns a question reads (selected, compared or ordered by) with where each is first read; `*` is a
+  /// question for every column. What an insert or an update names is not among them: writing is another right.
+  final Map<String, String> reads = {};
 }
 
 class ConsumerContract {
@@ -326,11 +330,12 @@ class _Collector extends RecursiveAstVisitor<void> {
         if (a is! NamedArgument) a.argumentExpression,
     ];
     final name = call.methodName.name;
-    void add(Iterable<String> cols) {
+    void add(Iterable<String> cols, {bool read = true}) {
       for (final t in tables) {
         t.columns.addAll(cols);
         for (final c in cols) {
           t.sites.putIfAbsent(c, () => '$path:${_line(call)}');
+          if (read) t.reads.putIfAbsent(c, () => '$path:${_line(call)}');
         }
       }
     }
@@ -348,11 +353,17 @@ class _Collector extends RecursiveAstVisitor<void> {
         : null;
     switch (name) {
       case 'select':
-        final s = text(args.firstOrNull);
-        if (s != null) add(selectColumns(s) ?? const {});
+        final s = args.isEmpty ? '*' : text(args.first);
+        final named = s == null ? const <String>{} : selectColumns(s);
+        add(named ?? const {});
+        if (named == null) {
+          for (final t in tables) {
+            t.reads.putIfAbsent('*', () => '$path:${_line(call)}');
+          }
+        }
       case 'insert' || 'update' || 'upsert':
         final first = args.firstOrNull;
-        if (first != null) add(literalKeys(first) ?? const []);
+        if (first != null) add(literalKeys(first) ?? const [], read: false);
         for (final a
             in call.argumentList.arguments.whereType<NamedArgument>()) {
           final s = text(a.argumentExpression);

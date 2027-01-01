@@ -7,7 +7,7 @@ import '../../../core/realtime/invalidation_registry.dart';
 import '../application/stock_opening_read.dart';
 import 'item_composition_providers.dart';
 import 'stock_item_providers.dart';
-import 'stock_providers.dart' show stockItemsProvider, stockLedgerReads, stockRegistryWalkProvider, stockReplenishmentProvider, stockReversibleProvider;
+import 'stock_providers.dart' show stockItemsProvider, stockLedgerReads, stockRegistryWalkProvider, stockReplenishmentProvider, stockReturnNotesProvider, stockReversibleProvider;
 
 /// The reads of the stock feature that show each table.
 final stockInvalidations = [
@@ -15,6 +15,7 @@ final stockInvalidations = [
   InvalidationContribution(const ['stock_movements'], [
     ...stockLedgerReads,
     stockReversibleProvider, // what came back of a movement, and whether it is sent again
+    stockReturnNotesProvider, // in which condition
     stockRegistryWalkProvider,
     stockOpeningProvider,
     stockOpeningOfferProvider,

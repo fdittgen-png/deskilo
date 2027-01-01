@@ -1,0 +1,5 @@
+# Restates session_roster_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
+# carries the patch at an anchor before it (1228: no assistant reads a roster). Against it only the answer changes: who waits
+# for a place, and whom a freed one is offered to, stand beside what session_roster_core answers. pgTAP
+# 1593_who_waits_on_the_roster runs it, the refusal of an assistant too.
+session_roster_v1@1593

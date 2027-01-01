@@ -56,6 +56,10 @@ class DemoStockReversals implements StockReversals {
       _ledger.mine(workspaceId) ? _book.reversible(movementIds) : const {};
 
   @override
+  Future<Map<String, String>> notes(String workspaceId, String movementId) async =>
+      _ledger.mine(workspaceId) ? _book.notesOf(movementId) : const {};
+
+  @override
   Future<StockReturnResult> makeReturn(
     String workspaceId,
     String returnId,

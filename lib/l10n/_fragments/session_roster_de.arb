@@ -52,5 +52,9 @@
   "sessionRosterChooseOne": "Wählen Sie einen Termin in der Liste, um zu sehen, wer gebucht hat und wer gekommen ist.",
   "sessionRosterOpensAt": "Das Einchecken öffnet um {time}.",
   "sessionRosterOpensOn": "Das Einchecken öffnet am {when}.",
-  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} von {capacity, plural, one{{capacity} Platz} other{{capacity} Plätzen}}"
+  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} von {capacity, plural, one{{capacity} Platz} other{{capacity} Plätzen}}",
+  "sessionRosterWaitingTitle": "Warteliste",
+  "sessionRosterWaitingOffered": "Ein frei gewordener Platz ist bis {when} für diese Person reserviert. Sagen Sie ihr Bescheid, wenn sie die App nicht nutzt.",
+  "sessionRosterWaitingPosition": "Nummer {position} auf der Warteliste",
+  "sessionRosterWaitingNoNumber": "Wartet auf einen Platz"
 }

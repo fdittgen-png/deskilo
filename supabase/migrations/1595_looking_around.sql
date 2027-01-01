@@ -920,4 +920,4 @@ revoke execute on function public.shown_business_ends() from public, anon, authe
 comment on function public.shown_business_ends() is 'After a business is shown no longer: gives it a new code to join with and writes the end down.';
 create trigger shown_businesses_end after delete on public.shown_businesses for each row execute function public.shown_business_ends();
 
-select public.set_deskilo_schema_version(1593);
+select public.set_deskilo_schema_version(1595);

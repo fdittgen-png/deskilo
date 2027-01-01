@@ -94,7 +94,9 @@ class GoodsDeliverySection extends ConsumerWidget {
     final theme = Theme.of(context);
     final key = (workspaceId: workspaceId, source: source, sourceId: sourceId);
     final deliveries = ref.watch(goodsDeliveriesProvider(key));
-    final title = _title(l10n, deliveries.value);
+    // what was credited before it left is not left to deliver: read beside the deliveries
+    final credited = ref.watch(goodsDeliveryFactsProvider(key)).settled?.credited ?? const {};
+    final title = _title(l10n, deliveries.value, credited);
     return Column(
       key: const ValueKey('goods-delivery'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -124,7 +126,7 @@ class GoodsDeliverySection extends ConsumerWidget {
             ),
           ],
           data: (made) {
-            final rows = deliverableLines(goods, made);
+            final rows = deliverableLines(goods, made, credited);
             return [
               if (deliveries.isLoading) const LinearProgressIndicator(key: ValueKey('goods-delivery-refreshing')),
               for (final line in rows)
@@ -232,23 +234,28 @@ class GoodsDeliverySection extends ConsumerWidget {
 
   /// What the section is called: "Delivered" once the deliveries [made] took everything, else "To deliver", also while they
   /// are not read.
-  String _title(AppLocalizations l10n, List<GoodsDelivery>? made) =>
-      made != null && deliverableLines(lines, made).every((l) => l.done) ? l10n.goodsDeliveredTitle : l10n.goodsToDeliverTitle;
+  String _title(AppLocalizations l10n, List<GoodsDelivery>? made, Map<String, ExactQuantity> credited) =>
+      made != null && deliverableLines(lines, made, credited).every((l) => l.done) ? l10n.goodsDeliveredTitle : l10n.goodsToDeliverTitle;
 
   /// Whether the server says a state of the delivery that this app does not know.
   bool get _stateUnknown => delivery?.state == OrderDeliveryState.unknown;
 
   /// What is left of [line], and, while something is, that no part of it leaves and which level says so; on a line of its
-  /// own how much came back and is sent again.
+  /// own how much was credited before it left, and how much came back and is sent again.
   String _standing(AppLocalizations l10n, DeliverableLine line) {
-    if (line.done) return l10n.goodsLineDone;
+    final credited = line.credited > ExactQuantity.zero;
+    if (line.done && !credited) return l10n.goodsLineDone;
     final left = l10n.goodsLineLeft(line.left.text, line.ordered.text);
     final standing = switch (delivery?.line(line.lineId)?.partial) {
       final partial? when !partial.allowed =>
         '$left · ${l10n.goodsLineWhole(partialDeliverySourceText(l10n, partial))}',
       _ => left,
     };
-    return line.openAgain > ExactQuantity.zero ? '$standing\n${l10n.goodsLineAgain(line.openAgain.text)}' : standing;
+    return [
+      standing,
+      if (credited) l10n.goodsLineCredited(line.credited.text),
+      if (line.openAgain > ExactQuantity.zero) l10n.goodsLineAgain(line.openAgain.text),
+    ].join('\n');
   }
 
   /// Opens the delivery sheet over the lines still to deliver.

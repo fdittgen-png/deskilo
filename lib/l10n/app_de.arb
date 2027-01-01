@@ -1897,6 +1897,9 @@
       }
     }
   },
+  "bankOutCrossedFacts": "{what} · Gutschrift über {credited}, {amount} offen",
+  "bankOutCrossedHeading": "Rechnungen, die eine Gutschrift verringert hat",
+  "bankOutCrossedOwes": "Bezahlt {paid}, auch das, was die Gutschrift abgezogen hat. Der Lieferant schuldet Ihnen dann {owed}.",
   "bankOutEquation": "{due} fällig, {paid} bezahlt, {left} noch fällig",
   "@bankOutEquation": {
     "description": "What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.",
@@ -14088,6 +14091,7 @@
     "description": "Goods of a cancelled invoice: goodsInvoiceAgain"
   },
   "goodsLineAgain": "{quantity} kamen zurück und werden noch einmal geliefert",
+  "goodsLineCredited": "{quantity} vor der Lieferung gutgeschrieben",
   "goodsLineDone": "Vollständig geliefert",
   "@goodsLineDone": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -27742,7 +27746,7 @@
     "description": "a session refusal: the practitioner chosen does not give the service"
   },
   "refusalSessionNoteNotAssigned": "Diese Einheit gehört einer anderen leitenden Person.",
-  "refusalSessionNothingToTake": "Nichts, was diese Person hält, bezahlt diese Sitzung.",
+  "refusalSessionNothingToTake": "Für diese Sitzung gibt es keine gültige Karte oder Mitgliedschaft.",
   "refusalSessionOfferExpired": "Der für Sie gehaltene Platz ist an die nächste Person gegangen.",
   "@refusalSessionOfferExpired": {
     "description": "#3632 a session booking refused"
@@ -32287,6 +32291,10 @@
   "sessionRosterUndo": "Rückgängig",
   "sessionRosterViaDoor": "Am Eingang eingecheckt",
   "sessionRosterViaMe": "Über die App eingecheckt",
+  "sessionRosterWaitingNoNumber": "Wartet auf einen Platz",
+  "sessionRosterWaitingOffered": "Ein frei gewordener Platz ist bis {when} für diese Person reserviert. Sagen Sie ihr Bescheid, wenn sie die App nicht nutzt.",
+  "sessionRosterWaitingPosition": "Nummer {position} auf der Warteliste",
+  "sessionRosterWaitingTitle": "Warteliste",
   "sessionRowsCourse": "Kursreihe",
   "@sessionRowsCourse": {
     "description": "What was sold: a place in a course of several dates"

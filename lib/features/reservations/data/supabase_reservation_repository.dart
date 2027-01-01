@@ -17,9 +17,11 @@ import 'reservation_refusal_boundary.dart';
 import 'reservation_rows.dart';
 
 class SupabaseReservationRepository implements ReservationRepository {
-  SupabaseReservationRepository(SupabaseClient client, CacheStore cache)
+  SupabaseReservationRepository(SupabaseClient client, CacheStore cache, {SweepThrottle? daySweeps, bool Function(String workspaceId)? waits})
       : _client = client,
-        _cache = cache;
+        _cache = cache,
+        daySweeps = daySweeps ??
+            SweepThrottle(clock: const SystemClock(), interval: () => Duration.zero, waits: waits ?? (_) => false);
 
   final SupabaseClient _client;
 
@@ -30,10 +32,7 @@ class SupabaseReservationRepository implements ReservationRepository {
 
   /// #3100 — shares the day-end sweep among concurrent window reads. An
   /// interval of 0: only reads in flight together share it.
-  final _daySweeps = SweepThrottle(
-    clock: const SystemClock(),
-    interval: () => Duration.zero,
-  );
+  final SweepThrottle daySweeps;
 
   /// Drops the copies [cache] has of the bookings of the business [workspaceId], and of no other.
   static Future<void> forgetCopies(CacheStore cache, String workspaceId) => cache.invalidatePrefix('resv:$workspaceId:');
@@ -101,7 +100,7 @@ class SupabaseReservationRepository implements ReservationRepository {
           // the day, two months, the upcoming list and the directory)
           // share one sweep; a later read sweeps again.
           try {
-            await _daySweeps.run(
+            await daySweeps.run(
               workspaceId,
               () => _client.rpc<dynamic>('sweep_day_end', params: {
                 'p_workspace_id': workspaceId,

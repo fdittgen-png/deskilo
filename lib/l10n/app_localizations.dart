@@ -6944,6 +6944,24 @@ abstract class AppLocalizations {
   /// **'Confirm {amount} refund for {number}'**
   String bankOutConfirmRefund(String amount, String number);
 
+  /// One such bill: its number and due date, what its credit notes took off, and what remains of it; credited and amount arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} · credit note of {credited}, {amount} left'**
+  String bankOutCrossedFacts(String what, String credited, String amount);
+
+  /// Bank line review, money out: heading over bills a supplier's credit note lowered and the movement pays in full all the same.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills a credit note lowered'**
+  String get bankOutCrossedHeading;
+
+  /// Said once such a bill is chosen: what the movement pays, and what the supplier owes the business afterwards; paid and owed arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Pays {paid}, with what the credit note took off. The supplier then owes you {owed}.'**
+  String bankOutCrossedOwes(String paid, String owed);
+
   /// What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.
   ///
   /// In en, this message translates to:
@@ -41785,6 +41803,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{quantity} came back and are sent again'**
   String goodsLineAgain(String quantity);
+
+  /// Under a goods line of an invoice or order: this much was credited by a credit note before it was delivered, so it is no longer left to deliver. {quantity} arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} credited before they left'**
+  String goodsLineCredited(String quantity);
 
   /// #4561 the goods delivery of an invoice or a quote
   ///
@@ -86881,7 +86905,7 @@ abstract class AppLocalizations {
   /// #3633 the words of a session entitlement's refusal (1074)
   ///
   /// In en, this message translates to:
-  /// **'Nothing this person holds pays for this session.'**
+  /// **'There is no valid pass or membership for this session.'**
   String get refusalSessionNothingToTake;
 
   /// #3632 a session booking refused
@@ -98844,6 +98868,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checked in from the app'**
   String get sessionRosterViaMe;
+
+  /// On a class roster, below a person who waits and whose number in the list is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for a place'**
+  String get sessionRosterWaitingNoNumber;
+
+  /// On a class roster, below the person a freed place is held for; {when} is a day and a time
+  ///
+  /// In en, this message translates to:
+  /// **'A free place is held for them until {when}. Tell them if they do not use the app.'**
+  String sessionRosterWaitingOffered(String when);
+
+  /// On a class roster, below a person who waits: their number in the waiting list [not a count: position]
+  ///
+  /// In en, this message translates to:
+  /// **'Number {position} in line'**
+  String sessionRosterWaitingPosition(int position);
+
+  /// Heading on a class roster above the people who wait for a place
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting list'**
+  String get sessionRosterWaitingTitle;
 
   /// What was sold: a place in a course of several dates
   ///

@@ -91,6 +91,19 @@ class ClientPlace {
   /// A place nothing pays for is given and stays open; otherwise it is refused.
   final bool staysOpen;
 
+  /// The same class for somebody a freed place is held for: that place counts as taken, and it is theirs.
+  ClientPlace get held => ClientPlace(
+    startsAt: startsAt,
+    checkInOpensAt: checkInOpensAt,
+    checkInOpen: checkInOpen,
+    full: false,
+    waitingList: waitingList,
+    booked: booked,
+    price: price,
+    paysWith: paysWith,
+    staysOpen: staysOpen,
+  );
+
   /// The class costs something, nothing the client holds pays for it, and it may not stay open.
   bool get needsPayer => price != null && paysWith == null && !staysOpen;
 

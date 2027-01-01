@@ -234,6 +234,8 @@ insert into listed (sig, reason) values
    'the passes about to end, for whoever manages the services: a billing customer whom the business may book (session_bookable) holds one as a member does, and is named'),
   ('session_join_requests_v1(uuid,uuid,boolean)',
    'the requests to join a class: the caller''s own member row, and the name of each person whose request the caller decides (whoever books for anyone, or the practitioner of their own sessions where the business lets them) or sent; a customer booked by the staff is a legitimate person to ask for'),
+  ('session_roster_v1(uuid,uuid)',
+   'who waits for a place of a class, for whoever reads its roster (viewRoster) and never an assistant: a billing customer waits as a member does, and the desk has to know whom to call'),
   ('session_room_place_clashes_v1(uuid,uuid)',
    'under manageServices: the bookings that meet a class room''s planned classes, each booked person''s name, so the owner moves the booking or the class (#4719)'),
   ('set_managed_access(uuid,jsonb)',
@@ -353,7 +355,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 126, 'the list holds 126 reasoned exceptions');
+select ok((select count(*) from listed) = 127, 'the list holds 127 reasoned exceptions');
 
 select * from finish();
 rollback;

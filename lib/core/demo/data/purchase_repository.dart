@@ -376,6 +376,14 @@ class FakePurchaseRepository extends DemoPurchaseBook
   /// What the suppliers owe, read at once by the bank page of the same space.
   List<SupplierCredit> get supplierCredits => _credits.list();
 
+  /// What credit notes took off the payable [o] and a payment in full makes the supplier owe.
+  int creditedCents(PurchaseObligation o) => _credits.givable(o).fold(0, (sum, a) => sum + a.amountCents);
+
+  /// Makes the supplier owe [cents] of the notes on the payable [obligationId], for the movement that pays it in full with
+  /// [pay]; a refused payment leaves the notes where they were.
+  Future<T> givingBackCredit<T>(String obligationId, int revision, int cents, Future<T> Function() pay) =>
+      _credits.givingBack(obligationId, revision, cents, pay);
+
   /// What the suppliers owe, for the space these documents belong to.
   @override
   Future<List<SupplierCredit>> fetchSupplierCredits(String workspaceId) async =>
