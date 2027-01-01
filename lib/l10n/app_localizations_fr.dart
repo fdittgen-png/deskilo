@@ -53976,11 +53976,27 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quotaRequestOnTop => 'Ce que vous envoyez maintenant s’y ajoute.';
+
+  @override
   String get quotaRequestPending =>
       'Demande envoyée — en attente de validation.';
 
   @override
   String get quotaRequestTitle => 'Demander des demi-journées supplémentaires';
+
+  @override
+  String quotaRequestWaiting(int halfDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      halfDays,
+      locale: localeName,
+      other:
+          'Vous avez déjà demandé $halfDays demi-journées supplémentaires pour ce mois ; elles attendent la validation.',
+      one:
+          'Vous avez déjà demandé $halfDays demi-journée supplémentaire pour ce mois ; elle attend la validation.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get quoteAmend => 'Modifier';
@@ -59988,6 +60004,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get requestAccept => 'Accepter';
 
   @override
+  String get requestApprovedMeanwhile =>
+      'Votre demande était bien arrivée et elle est déjà validée.';
+
+  @override
   String get requestBlock => 'Bloquer';
 
   @override
@@ -60035,6 +60055,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get requestIgnore => 'Ignorer';
 
   @override
+  String get requestNoLongerStands =>
+      'Votre demande était bien arrivée, mais elle ne tient plus : elle a été refusée ou elle est terminée. La renvoyer crée une nouvelle demande.';
+
+  @override
   String get requestPersonAway =>
       'La personne concernée n\'est pas active pour le moment. La demande attend son retour, ou d\'être retirée par la personne qui l\'a faite.';
 
@@ -60048,8 +60072,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get requestStandsUnread =>
+      'Votre demande est enregistrée. Impossible de lire si elle est encore en attente.';
+
+  @override
   String get requestSubjectLeft =>
       'La personne concernée n\'a pas été consultée : elle était déjà partie.';
+
+  @override
+  String get requestUnanswered =>
+      'La réponse n’est pas arrivée : votre demande est peut-être déjà enregistrée. Renvoyez-la telle quelle : elle n’est enregistrée qu’une fois.';
 
   @override
   String get requestWithdraw => 'Retirer';
@@ -61610,6 +61642,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scheduleDaily => 'quotidienne';
+
+  @override
+  String scheduleDetailRefused(String detail) {
+    String _temp0 = intl.Intl.selectLogic(detail, {
+      'vat': 'La dépense récurrente est enregistrée, mais sa TVA n’a pas été prise en compte. Corrigez la TVA ou n’en choisissez aucune, puis renvoyez-la : elle n’est pas enregistrée deux fois.',
+      'other': 'La dépense récurrente est enregistrée, mais son fournisseur n’a pas été pris en compte. Choisissez un autre fournisseur ou aucun, puis renvoyez-la : elle n’est pas enregistrée deux fois.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get scheduleEndsOn => 'Jusqu\'au (facultatif)';

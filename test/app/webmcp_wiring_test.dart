@@ -132,6 +132,19 @@ class _Invoices implements InvoiceCommands {
 }
 
 class _Unused implements InvoiceQueries, InvoiceActionCommands {
+  /// The payouts asked for: the credit note, the request and the note.
+  final refunds = <(String, String, String)>[];
+
+  @override
+  Future<void> settleCreditInvoice(
+    String invoiceId, {
+    required String requestId,
+    String note = '',
+    int? amountCents,
+    DateTime? day,
+    RefundWay? way,
+  }) async => refunds.add((invoiceId, requestId, note));
+
   @override
   Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
@@ -312,6 +325,7 @@ void main() {
   late _Feedback feedback;
   late FakeEventRepository events;
   late _Invoices invoiceCommands;
+  late _Unused invoiceActions;
   var permissions = <WorkspacePermission>{};
   SettingsSet? settings;
 
@@ -356,7 +370,7 @@ void main() {
         eventRepositoryProvider.overrideWithValue(events),
         invoiceCommandsProvider.overrideWithValue(invoiceCommands),
         invoiceQueriesProvider.overrideWithValue(_Unused()),
-        invoiceActionCommandsProvider.overrideWithValue(_Unused()),
+        invoiceActionCommandsProvider.overrideWithValue(invoiceActions),
         workspaceMembersProvider.overrideWith((ref) async => const [_me]),
         levelsProvider.overrideWith(
           (ref) async => const [
@@ -381,6 +395,7 @@ void main() {
     feedback = _Feedback();
     events = FakeEventRepository()..events.add(_pending);
     invoiceCommands = _Invoices();
+    invoiceActions = _Unused();
     context = _Context();
     deviceSwitch = _Switch(on: true);
     reservations = FakeReservationRepository()
@@ -840,6 +855,25 @@ void main() {
       _keys(done['output']).difference(_outputs()['request_invoice_void']!),
       isEmpty,
     );
+  });
+
+  test('a confirmed refund is asked for once, under the request_id', () async {
+    final c = await armed();
+    final input = {
+      'request_id': '6f1c6c1e-3b8a-4c55-9d4e-2f8b2a7c9e21',
+      'workspace_id': 'ws-1',
+      'invoice_id': 'i2',
+      'note': 'by transfer',
+    };
+    expect((await call('deskilo_request_refund', input))['status'], 'requires_confirmation');
+    expect(invoiceActions.refunds, isEmpty);
+    c
+        .read(webMcpConfirmationsProvider.notifier)
+        .decide(c.read(webMcpConfirmationsProvider)!.key, accept: true);
+    final done = await call('deskilo_request_refund', input);
+    expect(done['ok'], isTrue, reason: '$done');
+    await call('deskilo_request_refund', input);
+    expect(invoiceActions.refunds, [('i2', input['request_id'], 'by transfer')]);
   });
 
   test('a booking moves to a day and period, only when it is own', () async {
