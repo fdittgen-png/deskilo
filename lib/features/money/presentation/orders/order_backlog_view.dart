@@ -2,6 +2,7 @@
 //
 // What is left to deliver, as a view of the order list: one row per line of an order with something left, the earliest day
 // wanted first, and the way to the order. Beside it the chip that says how much of an order's goods left.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -98,8 +99,7 @@ class OrderBacklogView extends ConsumerWidget {
       label: l10n.invoiceRegisterNumber,
       flex: 2,
       hideable: false,
-      sortKey: (b) => b.reference,
-      sortsAsWritten: true,
+      sortKey: (b) => DocumentNumber(b.reference),
       cell: (_, b) => Text(b.reference),
     ),
     RecordColumn(

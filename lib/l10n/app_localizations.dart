@@ -19948,6 +19948,18 @@ abstract class AppLocalizations {
   /// **'A configuration does not carry this, so it stays as it is:'**
   String get configurationLeftNotCarried;
 
+  /// Reason over the number series that keep a configuration from being taken in
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers issued here show more of the date than the configuration does, so one could come twice. Give these series another prefix here first; until then nothing is taken in:'**
+  String get configurationLeftNumberDate;
+
+  /// Reason over the number series that keep a configuration from being taken in
+  ///
+  /// In en, this message translates to:
+  /// **'In the configuration these numbers start again more often than they show their date, so one could come twice. Nothing is taken in:'**
+  String get configurationLeftNumberPair;
+
   /// Reason over rows left out with a code this app does not know
   ///
   /// In en, this message translates to:
@@ -20061,6 +20073,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{part}: what this business said itself stays as it is.'**
   String configurationRowKeptHere(String part);
+
+  /// A number series of a configuration that cannot be taken in: numbers issued here carry more of the date
+  ///
+  /// In en, this message translates to:
+  /// **'{part}, {name}: numbers issued here show more of the date than the configuration does, so a number could come twice. Give this series another prefix here first; until then this group is not applied.'**
+  String configurationRowNumberDate(String part, String name);
+
+  /// A number series of a configuration that cannot be taken in: it starts again more often than it shows its date
+  ///
+  /// In en, this message translates to:
+  /// **'{part}, {name}: in the configuration the numbers start again more often than they show their date, so a number could come twice. This group is not applied.'**
+  String configurationRowNumberPair(String part, String name);
 
   /// Preview: a row needs a look for a reason this app does not know
   ///
@@ -65946,6 +65970,12 @@ abstract class AppLocalizations {
   /// **'VAT declarations'**
   String get numberSequenceJournalVatDeclaration;
 
+  /// Under the next number of a series once nine tenths of the numbers with its digits are used; number is the first longer one and arrives formatted, such as 10000
+  ///
+  /// In en, this message translates to:
+  /// **'From {number} on, numbers are one digit longer.'**
+  String numberSequenceLonger(String number);
+
   /// #925 number sequences: numberSequenceNext
   ///
   /// In en, this message translates to:
@@ -66353,6 +66383,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You charge no VAT'**
   String get onboardingNoVat;
+
+  /// Said on the last page of making a workspace after the server refused it: nothing exists, and every entry may be changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was created. Your entries are kept. You can change them and try again.'**
+  String get onboardingNothingMade;
 
   /// Heading over the boxes for quotes, orders and projects
   ///
@@ -81193,6 +81229,12 @@ abstract class AppLocalizations {
   /// **'Your reservations are capped by your subscription. Extra half-days for {period} apply once validated.'**
   String quotaRequestExplainer(String period);
 
+  /// In the request sheet, after what already waits (quotaRequestWaiting): the next request adds to it
+  ///
+  /// In en, this message translates to:
+  /// **'What you send now comes on top.'**
+  String get quotaRequestOnTop;
+
   /// Snackbar after a quota-extension request was submitted
   ///
   /// In en, this message translates to:
@@ -81204,6 +81246,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request extra half-days'**
   String get quotaRequestTitle;
+
+  /// In the request sheet, above the number: what the person already asked for in the month and nobody decided yet
+  ///
+  /// In en, this message translates to:
+  /// **'{halfDays, plural, one{You already asked for 1 extra half-day in this month, and it waits for validation.} other{You already asked for {halfDays} extra half-days in this month, and they wait for validation.}}'**
+  String quotaRequestWaiting(int halfDays);
 
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
@@ -86605,6 +86653,18 @@ abstract class AppLocalizations {
   /// **'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.'**
   String get refusalSupplierContact;
 
+  /// Refuses to take back a credit note dated in a closed period.
+  ///
+  /// In en, this message translates to:
+  /// **'This credit note is dated in a closed period of the books, so it stays. Only the owner can reopen the period.'**
+  String get refusalSupplierCreditNoteClosedPeriod;
+
+  /// Refuses to take back a credit note of which something was used.
+  ///
+  /// In en, this message translates to:
+  /// **'A part of this credit note already paid another bill, or the supplier paid it back. Undo that first. Nothing was changed.'**
+  String get refusalSupplierCreditNoteUsed;
+
   /// Refusal DKB02, nothing_left: money in is matched to a supplier credit that has nothing left.
   ///
   /// In en, this message translates to:
@@ -89861,6 +89921,12 @@ abstract class AppLocalizations {
   /// **'Accept'**
   String get requestAccept;
 
+  /// In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it had been filed and was approved meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'Your request had arrived and is already approved.'**
+  String get requestApprovedMeanwhile;
+
   /// Shown as a text in message requests card (directory).
   ///
   /// In en, this message translates to:
@@ -89927,6 +89993,12 @@ abstract class AppLocalizations {
   /// **'Ignore'**
   String get requestIgnore;
 
+  /// In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it had been filed and was declined, ran out or was ended meanwhile; what is sent next is a new request
+  ///
+  /// In en, this message translates to:
+  /// **'Your request had arrived and no longer stands: it was declined or has ended. Sending it again makes a new request.'**
+  String get requestNoLongerStands;
+
   /// Under a waiting request about a person with an account who is paused or has left
   ///
   /// In en, this message translates to:
@@ -89945,11 +90017,23 @@ abstract class AppLocalizations {
   /// **'Waiting since {when}'**
   String requestSince(String when);
 
+  /// In the form of a request (a recurring expense, more half days) sent again after its answer was lost: it is filed, and what became of it could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is recorded. Whether it still waits could not be read.'**
+  String get requestStandsUnread;
+
   /// Under the decisions of a request: the person it is about had left the workspace and was not asked
   ///
   /// In en, this message translates to:
   /// **'The person it is about was not asked: they had left.'**
   String get requestSubjectLeft;
+
+  /// In the form of a request (a recurring expense, more half days) whose answer was lost: it may stand, and sending it again files it once
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive, so your request may already be recorded. Send it again as it is: it is recorded only once.'**
+  String get requestUnanswered;
 
   /// Button: takes one's own waiting request back
   ///
@@ -92170,6 +92254,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'daily'**
   String get scheduleDaily;
+
+  /// Above the entries of a recurring expense that is recorded while its VAT (vat) or its supplier (supplier) was refused; the reason is said apart
+  ///
+  /// In en, this message translates to:
+  /// **'{detail, select, vat{The recurring expense is recorded, but its VAT was not taken. Correct the VAT or choose none, and send it again: it is not recorded twice.} other{The recurring expense is recorded, but its supplier was not taken. Choose another supplier or none, and send it again: it is not recorded twice.}}'**
+  String scheduleDetailRefused(String detail);
 
   /// Shown as a title in schedule supplier field (money).
   ///
@@ -99961,7 +100051,7 @@ abstract class AppLocalizations {
   /// #3098 settings: Setting hint.
   ///
   /// In en, this message translates to:
-  /// **'Minutes the app must have been out of sight (in the background, a hidden tab, a sleeping kiosk) before it re-reads everything it shows when it comes back. Switching windows never re-reads; a lost live connection always does.'**
+  /// **'Minutes the app must have been out of sight (in the background, a hidden tab, a sleeping kiosk) before it re-reads everything it shows when it comes back. Switching windows never re-reads; a lost live connection always does. A list without live updates, such as the purchase orders or the bank movements, is also read again when you open its page and it is older than this.'**
   String get settingHintPresenceResyncAfterAwayMinutes;
 
   /// Shown as the text in settings labels (workspace).
@@ -114799,11 +114889,29 @@ abstract class AppLocalizations {
   /// **'This is before the date of the bill, {date}.'**
   String supplierCreditNoteDateBefore(String date);
 
+  /// Over the choice on one line of a credit note between goods and price.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the credit for?'**
+  String get supplierCreditNoteFor;
+
   /// The bill a credit note corrects.
   ///
   /// In en, this message translates to:
   /// **'For bill {reference}'**
   String supplierCreditNoteForBill(String reference);
+
+  /// Choice on one line of a credit note: a quantity goes back to the supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods that go back'**
+  String get supplierCreditNoteForGoods;
+
+  /// Choice on one line of a credit note: the supplier lowers the price and the goods stay.
+  ///
+  /// In en, this message translates to:
+  /// **'The price'**
+  String get supplierCreditNoteForPrice;
 
   /// Under the entry of a supplier's credit note in Add purchase.
   ///
@@ -114877,6 +114985,18 @@ abstract class AppLocalizations {
   /// **'Paid bills'**
   String get supplierCreditNotePaidBills;
 
+  /// Field of one line of a credit note for the price.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount before VAT'**
+  String get supplierCreditNotePriceAmount;
+
+  /// Under the amount field of a credit for the price, and on its line on the page of the credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'No goods go back'**
+  String get supplierCreditNotePriceHint;
+
   /// Field of one line of a credit note.
   ///
   /// In en, this message translates to:
@@ -114901,6 +115021,12 @@ abstract class AppLocalizations {
   /// **'Save and apply'**
   String get supplierCreditNoteSaveApply;
 
+  /// On an applied credit note for the price: its part for the goods that left the stock; the amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods sold or used since cost {amount} less.'**
+  String supplierCreditNoteSoldLess(String amount);
+
   /// State of a credit note listed on its bill: set against it.
   ///
   /// In en, this message translates to:
@@ -114919,11 +115045,59 @@ abstract class AppLocalizations {
   /// **'Withdrawn'**
   String get supplierCreditNoteStateWithdrawn;
 
+  /// On an applied credit note that only takes back what the bill charged above the order.
+  ///
+  /// In en, this message translates to:
+  /// **'The value of the stock stays: the goods are counted at the price of the order.'**
+  String get supplierCreditNoteStockAtOrder;
+
+  /// On an applied credit note for the price: what the goods still there lost in value, before VAT; the amount arrives formatted with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'The goods in stock are worth {amount} less.'**
+  String supplierCreditNoteStockLess(String amount);
+
+  /// On an applied credit note for the price whose goods were not put into stock.
+  ///
+  /// In en, this message translates to:
+  /// **'The value of the stock does not change.'**
+  String get supplierCreditNoteStockSame;
+
   /// Under the total of a credit note that goes beyond what the bill still owes; the amount arrives formatted with its currency.
   ///
   /// In en, this message translates to:
   /// **'The supplier then owes you {amount}'**
   String supplierCreditNoteSupplierOwes(String amount);
+
+  /// Button on an applied credit note, and title of its dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the credit note back'**
+  String get supplierCreditNoteTakeBack;
+
+  /// In the dialog that takes a credit note back.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill, the stock and the books go back to what they were before the credit note.'**
+  String get supplierCreditNoteTakeBackNote;
+
+  /// Field of the dialog that takes a credit note back.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is it taken back?'**
+  String get supplierCreditNoteTakeBackReason;
+
+  /// The server refused to take a credit note back.
+  ///
+  /// In en, this message translates to:
+  /// **'The credit note was not taken back. Nothing was changed.'**
+  String get supplierCreditNoteTakeBackRefused;
+
+  /// Said once a credit note was taken back.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note taken back'**
+  String get supplierCreditNoteTakenBack;
 
   /// Title of the form that records a supplier's credit note, and its entry in Add purchase.
   ///

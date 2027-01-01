@@ -170,5 +170,79 @@
   "supplierCreditNoteOpenDraft": "Open the draft credit note",
   "@supplierCreditNoteOpenDraft": {
     "description": "Button on an order whose rejected goods a draft credit note already takes back."
+  },
+  "supplierCreditNoteFor": "What is the credit for?",
+  "@supplierCreditNoteFor": {
+    "description": "Over the choice on one line of a credit note between goods and price."
+  },
+  "supplierCreditNoteForGoods": "Goods that go back",
+  "@supplierCreditNoteForGoods": {
+    "description": "Choice on one line of a credit note: a quantity goes back to the supplier."
+  },
+  "supplierCreditNoteForPrice": "The price",
+  "@supplierCreditNoteForPrice": {
+    "description": "Choice on one line of a credit note: the supplier lowers the price and the goods stay."
+  },
+  "supplierCreditNotePriceAmount": "Amount before VAT",
+  "@supplierCreditNotePriceAmount": {
+    "description": "Field of one line of a credit note for the price."
+  },
+  "supplierCreditNotePriceHint": "No goods go back",
+  "@supplierCreditNotePriceHint": {
+    "description": "Under the amount field of a credit for the price, and on its line on the page of the credit note."
+  },
+  "supplierCreditNoteStockLess": "The goods in stock are worth {amount} less.",
+  "@supplierCreditNoteStockLess": {
+    "description": "On an applied credit note for the price: what the goods still there lost in value, before VAT; the amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteSoldLess": "The goods sold or used since cost {amount} less.",
+  "@supplierCreditNoteSoldLess": {
+    "description": "On an applied credit note for the price: its part for the goods that left the stock; the amount arrives formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierCreditNoteStockAtOrder": "The value of the stock stays: the goods are counted at the price of the order.",
+  "@supplierCreditNoteStockAtOrder": {
+    "description": "On an applied credit note that only takes back what the bill charged above the order."
+  },
+  "supplierCreditNoteStockSame": "The value of the stock does not change.",
+  "@supplierCreditNoteStockSame": {
+    "description": "On an applied credit note for the price whose goods were not put into stock."
+  },
+  "supplierCreditNoteTakeBack": "Take the credit note back",
+  "@supplierCreditNoteTakeBack": {
+    "description": "Button on an applied credit note, and title of its dialog."
+  },
+  "supplierCreditNoteTakeBackNote": "The bill, the stock and the books go back to what they were before the credit note.",
+  "@supplierCreditNoteTakeBackNote": {
+    "description": "In the dialog that takes a credit note back."
+  },
+  "supplierCreditNoteTakeBackReason": "Why is it taken back?",
+  "@supplierCreditNoteTakeBackReason": {
+    "description": "Field of the dialog that takes a credit note back."
+  },
+  "supplierCreditNoteTakeBackRefused": "The credit note was not taken back. Nothing was changed.",
+  "@supplierCreditNoteTakeBackRefused": {
+    "description": "The server refused to take a credit note back."
+  },
+  "supplierCreditNoteTakenBack": "Credit note taken back",
+  "@supplierCreditNoteTakenBack": {
+    "description": "Said once a credit note was taken back."
+  },
+  "refusalSupplierCreditNoteUsed": "A part of this credit note already paid another bill, or the supplier paid it back. Undo that first. Nothing was changed.",
+  "@refusalSupplierCreditNoteUsed": {
+    "description": "Refuses to take back a credit note of which something was used."
+  },
+  "refusalSupplierCreditNoteClosedPeriod": "This credit note is dated in a closed period of the books, so it stays. Only the owner can reopen the period.",
+  "@refusalSupplierCreditNoteClosedPeriod": {
+    "description": "Refuses to take back a credit note dated in a closed period."
   }
 }

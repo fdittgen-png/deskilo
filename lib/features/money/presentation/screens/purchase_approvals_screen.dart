@@ -55,7 +55,12 @@ class PurchaseApprovalsView extends ConsumerStatefulWidget {
 class _PurchaseApprovalsViewState extends ConsumerState<PurchaseApprovalsView> {
   final _cursors = <PurchaseApprovalCursor?>[null];
 
+  /// The queue as it was last read whole. It stays while the same pages are read again by themselves, so that the ticks, the
+  /// filter and the place in the list are kept (#5851); not after a decision, which changes the queue.
+  ({List<PurchaseSummary> docs, PurchaseApprovalCursor? next})? _shown;
+
   void _restart() {
+    _shown = null;
     ref.invalidate(purchaseApprovalPageProvider);
     setState(() {
       _cursors
@@ -68,6 +73,7 @@ class _PurchaseApprovalsViewState extends ConsumerState<PurchaseApprovalsView> {
   void didUpdateWidget(PurchaseApprovalsView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.workspaceId != widget.workspaceId) {
+      _shown = null;
       _cursors
         ..clear()
         ..add(null);
@@ -157,7 +163,14 @@ class _PurchaseApprovalsViewState extends ConsumerState<PurchaseApprovalsView> {
           )),
         ),
     ];
-    if (pages.any((p) => p.isLoading)) return const LoadingView();
+    if (pages.any((p) => p.isLoading)) {
+      // pages of two readings are never put together
+      return switch (_shown) {
+        // #4414 kept: only the progress is shown here, the failure below
+        final shown? when pages.every((p) => p.hasValue && !p.hasError && !p.isReloading) => _bills(shown.docs, shown.next),
+        _ => const LoadingView(),
+      };
+    }
     final resolved = [
       for (final p in pages)
         if (!p.hasError) p.requireValue, // #4414 kept: the answered pages
@@ -197,6 +210,7 @@ class _PurchaseApprovalsViewState extends ConsumerState<PurchaseApprovalsView> {
     }
     final docs = [for (final page in resolved) ...page.rows];
     final next = resolved.last.next;
+    _shown = (docs: docs, next: next);
     return _bills(docs, next);
   }
 }
@@ -226,7 +240,8 @@ class _VisiblePendingReceipts extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final receipts = ref.watch(purchasesProvider(workspaceId));
-    if (receipts.isLoading) return const LoadingView();
+    // #4414 kept: only the progress is shown here, the failure below
+    if (receipts.isLoading && (!receipts.hasValue || receipts.hasError)) return const LoadingView();
     // #4414 kept: beside the bills' failure it names the receipts read
     if (receipts.hasError) {
       return Column(

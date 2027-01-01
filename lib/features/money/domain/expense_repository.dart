@@ -2,6 +2,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'business_contract.dart';
 import 'expense_schedule.dart';
+import 'expense_schedule_draft.dart';
 
 export 'business_contract.dart'
     show
@@ -11,6 +12,7 @@ export 'business_contract.dart'
         businessContractProblem,
         contractEndReasonMax,
         repeatsLiveContract;
+export 'expense_schedule_draft.dart' show ExpenseScheduleDraft;
 export 'schedule_cadence.dart' show scheduleDueOn, scheduleIndexOn;
 
 /// #2591 C4 — the narrow adapter the expense and schedule commands use
@@ -40,17 +42,13 @@ abstract interface class ExpenseRepository {
   Future<List<ExpenseSchedule>> fetchExpenseSchedules(String workspaceId);
 
   /// Schedules a recurring expense; the schedule itself awaits the
-  /// `expense_schedule` validation rules. Returns the schedule id.
-  Future<String> createExpenseSchedule({
-    required String workspaceId,
-    required String title,
-    required int amountCents,
-    required DateTime startsOn,
-    required ScheduleUnit unit,
-    int every,
-    int? repeatCount,
-    DateTime? endsOn,
-    String description,
+  /// `expense_schedule` validation rules. Replayed by [requestId]: the same id
+  /// with the same content answers the schedule it made, with other content it
+  /// is refused. Returns the schedule id.
+  Future<String> createExpenseSchedule(
+    String workspaceId,
+    ExpenseScheduleDraft draft, {
+    required String requestId,
   });
 
   /// #5203 -- saves a contract the business pays itself (`save_business_contract_v1`, 1216): the space's schedule,

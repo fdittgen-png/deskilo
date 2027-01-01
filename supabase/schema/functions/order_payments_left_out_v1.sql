@@ -27,6 +27,6 @@ begin
        and a.left_minor > 0 and le.occurred_on <= p_end
        and public.workspace_charges_vat_on(w.id, le.occurred_on)
        and public.issuing_gate_on(w.country_code, public.workspace_today(w.id)) ->> 'tax_system' is distinct from 'sales_tax'
-     order by le.occurred_on, o.reference, a.payment_id;
+     order by le.occurred_on, public.document_number_key(o.reference) collate "C", o.reference, a.payment_id;
 end
 $function$

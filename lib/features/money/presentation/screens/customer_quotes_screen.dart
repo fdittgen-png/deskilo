@@ -7,6 +7,7 @@
 // #4492 -- the list is a records table like the invoices beside it: number,
 // customer, state, validity and amount as columns (cards on a phone), a
 // filter, the states as chips and the total per currency.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -209,8 +210,7 @@ class _QuotesTable extends StatelessWidget {
           label: l10n.invoiceRegisterNumber,
           flex: 2,
           hideable: false,
-          sortKey: (q) => q.reference ?? '',
-          sortsAsWritten: true,
+          sortKey: (q) => DocumentNumber(q.reference ?? ''),
           cell: (_, q) => Text(q.reference ?? ''),
         ),
         RecordColumn(

@@ -7,6 +7,7 @@
 // are the row's actions, the same flows as the list on a phone.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart'
     show Supplier;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -134,8 +135,7 @@ class SuppliersDesk extends ConsumerWidget {
           label: l.suppliersFieldNumber,
           staysBeside: false,
           flex: 2,
-          sortKey: (s) => s.number,
-          sortsAsWritten: true,
+          sortKey: (s) => DocumentNumber(s.number),
           cell: (_, s) => Text(s.number),
         ),
         RecordColumn(

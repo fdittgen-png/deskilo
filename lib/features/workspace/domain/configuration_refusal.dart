@@ -16,6 +16,12 @@ enum ConfigurationRefusalCode {
   /// This business said it itself, and keeps it.
   keptHere('kept_here'),
 
+  /// Numbers were issued here with more of the date than the configuration has: one could come twice.
+  numberDate('number_date'),
+
+  /// The number series would start again more often than it shows its date: a number could come twice.
+  numberPair('number_pair'),
+
   /// This installation does not know it.
   unknownHere('unknown_here'),
 

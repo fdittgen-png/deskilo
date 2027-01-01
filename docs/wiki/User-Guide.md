@@ -3297,6 +3297,7 @@ A supplier takes back part of a bill, for example goods you rejected, and you wa
 **Good to know**
 
 - **You may not apply it yourself?** Then only **Save draft** is there, and the form says who can apply it. That person opens the draft in **Purchases** and taps **Apply to its bill**. Recording needs **Capture supplier bills**, applying needs **Approve expenses**.
+- **Did the supplier only lower the price?** At that line, choose **The price** under **What is the credit for?** and enter the **Amount before VAT**: no goods go back, and the page of the credit note says whether the goods in stock are worth less.
 - **A bill on hold** is released by itself once what it still charges agrees with the goods you accepted.
 - **A paid bill** stays paid: the supplier owes you what the credit note takes back. When the money arrives, choose the credit note at that movement: see [Map the bank movements](#map-the-bank-movements).
 - **The bill and its credit notes name each other.** The bill lists them under **Credit notes of this bill**, each as **Applied**, **Not applied yet** or **Withdrawn**; the credit note names the bill it corrects. Tap one to open it. While a draft already takes back all the rejected goods, the order shows **Open the draft credit note** instead.
@@ -6672,7 +6673,7 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Practitioners**: see [Practitioners](#practitioners).
 
-**Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences).
+**Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences). When a series has used nearly all its digits, its card says from which number on they are one digit longer.
 
 **Retention policies** and **Data stores**, when the business keeps its privacy records (see [Privacy records](#privacy-records)).
 

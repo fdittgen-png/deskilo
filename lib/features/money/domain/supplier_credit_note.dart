@@ -27,6 +27,30 @@ class CorrectedBill {
 /// What one line of an earlier credit note took off its bill.
 typedef CreditedLine = ({String description, ExactQuantity quantity, String unit, int grossCents});
 
+/// What one line of an earlier credit note took off the price of its goods, with its VAT and before it. A note whose VAT nobody
+/// stated names no [netCents].
+typedef CreditedPrice = ({String description, String unit, int? netCents, int grossCents});
+
+/// What an applied note for the price did to the value of its goods, in the money of the business: how much less those on hand
+/// are worth and those gone cost, and how much only took back what the bill charged above the order, whose price the goods have.
+typedef CreditedGoods = ({int onHandMinor, int goneMinor, int aboveOrderCents});
+
+/// Reads `credit_goods`; null for a note that corrects no price, and for a reader who does not see what goods cost.
+CreditedGoods? creditedGoodsFromJson(JsonReader? r) => r == null
+    ? null
+    : (onHandMinor: r.integer('on_hand_minor'), goneMinor: r.integer('gone_minor'), aboveOrderCents: r.integer('above_order_cents'));
+
+/// Sets the credit notes of suppliers against their bills, and takes one back.
+abstract interface class SupplierCreditNoteWrites {
+  /// Applies a drafted credit note to the bill it names (another person than the one who captured it), also when that bill is
+  /// held or paid: what is above the rest of the bill is owed by the supplier. Returns the new state.
+  Future<PurchaseState> applyCreditNote(String workspaceId, String purchaseId, int revision, String requestId);
+
+  /// Takes the applied note [purchaseId] back for a [reason]: its bill owes the amount again, and goods, VAT and books stand as
+  /// before it. Refused once a part of what the supplier owes from it was used. Returns the new state.
+  Future<PurchaseState> takeBackCreditNote(String workspaceId, String purchaseId, int revision, {required String reason, required String requestId});
+}
+
 /// One credit note of a bill, as the page of the bill lists it.
 class BillCreditNote {
   const BillCreditNote({
@@ -37,12 +61,15 @@ class BillCreditNote {
     this.applied = false,
     this.withdrawn = false,
     this.lines = const [],
+    this.prices = const [],
   });
 
   /// Reads one entry of `credit_notes`.
   factory BillCreditNote.fromJson(Object? raw) {
     final r = JsonReader.of(raw, context: 'credit note of a bill');
     final state = PurchaseState.of(r.stringOrNull('state'));
+    final lines = [for (final l in r.list('lines')) JsonReader.of(l, context: 'credited line')];
+    bool ofPrice(JsonReader l) => l.boolOr('price_only', fallback: false);
     return BillCreditNote(
       id: r.string('id'),
       reference: r.stringOr('reference'),
@@ -51,13 +78,24 @@ class BillCreditNote {
       applied: state == PurchaseState.approved,
       withdrawn: state == PurchaseState.rejected || state == PurchaseState.cancelled,
       lines: [
-        for (final l in r.list('lines').map((l) => JsonReader.of(l, context: 'credited line')))
-          (
-            description: l.stringOr('description'),
-            quantity: _exact(l.doubleOrNull('quantity') ?? 0),
-            unit: l.stringOr('unit'),
-            grossCents: l.integer('gross_cents'),
-          ),
+        for (final l in lines)
+          if (!ofPrice(l))
+            (
+              description: l.stringOr('description'),
+              quantity: _exact(l.doubleOrNull('quantity') ?? 0),
+              unit: l.stringOr('unit'),
+              grossCents: l.integer('gross_cents'),
+            ),
+      ],
+      prices: [
+        for (final l in lines)
+          if (ofPrice(l))
+            (
+              description: l.stringOr('description'),
+              unit: l.stringOr('unit'),
+              netCents: l.intOrNull('net_cents'),
+              grossCents: l.integer('gross_cents'),
+            ),
       ],
     );
   }
@@ -72,7 +110,10 @@ class BillCreditNote {
 
   /// Whether it was given up and takes nothing off the bill.
   final bool withdrawn;
+
+  /// The goods it takes back, and the prices it corrects.
   final List<CreditedLine> lines;
+  final List<CreditedPrice> prices;
 }
 
 /// The server's answer, before a note is recorded, to who may apply it. Null in a bill read by somebody who may record none.
@@ -116,7 +157,15 @@ int _share(int cents, BigInt part, BigInt whole) =>
 
 /// One line of the bill as a credit note can take it back.
 class CreditableLine {
-  const CreditableLine({required this.line, required this.left, required this.leftCents, required this.start});
+  const CreditableLine({
+    required this.line,
+    required this.left,
+    required this.leftCents,
+    required this.start,
+    required this.leftNetCents,
+    this.startNetCents = 0,
+    this.repriced = false,
+  });
 
   /// The line as the bill charges it.
   final PurchaseLine line;
@@ -125,21 +174,62 @@ class CreditableLine {
   final ExactQuantity left;
   final int leftCents;
 
+  /// The same before VAT: the most a further note takes off the price. With a VAT nobody stated it is the amount itself.
+  final int leftNetCents;
+
   /// The quantity the form starts with.
   final ExactQuantity start;
+
+  /// The amount before VAT the form starts with where the price is credited: what the bill charges above the order.
+  final int startNetCents;
+
+  /// Whether an applied note took something off the price, so that a piece has the price that is left.
+  final bool repriced;
 
   /// Whether the line names no quantity, so that an amount is typed for it.
   bool get byAmount => line.serviceId == null && line.quantity == 1 && line.unit.isEmpty;
 
   /// What [quantity] of the line comes to at the price of the bill. All that is left of it gives exactly the cents left.
-  int centsOf(ExactQuantity quantity) =>
-      quantity == left ? leftCents : _share(line.grossCents, quantity.micro, _exact(line.quantity).micro);
+  int centsOf(ExactQuantity quantity) => quantity == left
+      ? leftCents
+      : repriced
+      ? _share(leftCents, quantity.micro, left.micro)
+      : _share(line.grossCents, quantity.micro, _exact(line.quantity).micro);
 
   /// [quantity] of the line as the note states it, with the rate, the deductible share and the purpose of the bill.
   PurchaseLineDraft draftOf(ExactQuantity quantity) => _draft(centsOf(quantity), double.parse(quantity.text));
 
   /// The amount [cents] of a line without a quantity.
   PurchaseLineDraft draftOfAmount(int cents) => _draft(cents, 1);
+
+  /// [netCents] before VAT off the price of the line: its VAT is that of the bill, and no goods go with it. All that is left
+  /// gives exactly the cents left.
+  PurchaseLineDraft draftOfPrice(int netCents) {
+    final l = PurchaseLineDraft.ofLine(line);
+    final (rate, stated) = (l.taxRatePercent, l.taxCents);
+    final added = stated == null
+        ? 0
+        : rate == null
+        ? _share(stated, BigInt.from(netCents), BigInt.from(line.grossCents - stated))
+        : (netCents * rate / 100).round();
+    final cents = netCents == leftNetCents || netCents + added > leftCents ? leftCents : netCents + added;
+    final tax = stated == null ? null : cents - netCents;
+    final deductible = deductibleShareOf(taxCents: stated, deductibleCents: l.recoverableTaxCents);
+    return PurchaseLineDraft(
+      grossCents: cents,
+      description: l.description,
+      taxCents: tax,
+      taxRatePercent: rate,
+      recoverableTaxCents: l.recoverableTaxCents == null || tax == null ? null : (tax * (deductible ?? 0) / 100).round(),
+      recognitionKind: l.recognitionKind,
+      place: l.place,
+      item: l.item == null ? null : PurchaseItem(serviceId: l.item!.serviceId, quantity: 0, unit: l.item!.unit),
+      quantity: 0,
+      unit: l.unit,
+      isService: l.isService,
+      priceOnly: true,
+    );
+  }
 
   PurchaseLineDraft _draft(int cents, double quantity) {
     final l = PurchaseLineDraft.ofLine(line);
@@ -170,36 +260,87 @@ class CreditableLine {
 }
 
 /// The lines of [bill] a new credit note can take back. Each starts with what the bill charges beyond the accepted goods by
-/// [match], less what a draft note of the bill already takes off; a bill without an order, and every other line, starts at
-/// nothing. The applied notes are in [match] already, and lower what is left. [unitStep] leads from the unit of the order to
-/// that of the bill.
+/// [match], less what a draft note of the bill already takes off, or, where every piece was accepted, with what its price is
+/// above the order; a bill without an order, and every other line, starts at nothing. The applied notes are in [match] already,
+/// and lower what is left. [unitStep] leads from the unit of the order to that of the bill.
 List<CreditableLine> creditableLinesOf(PurchaseDetail bill, {BillComparison? match, UnitStep? unitStep}) {
   final applied = _Pool([for (final n in bill.creditNotes) if (n.applied) ...n.lines]);
-  final drafted = _Pool([for (final n in bill.creditNotes) if (!n.applied && !n.withdrawn) ...n.lines]);
-  final beyond = {for (final c in match?.lines ?? const <LineComparison>[]) c.line.lineNo: _max0(c.unmatched - c.line.stillComesAgain)};
-  final out = <CreditableLine>[];
-  for (final l in bill.lines) {
-    final charged = _exact(l.quantity);
-    final gone = applied.take(l, charged);
-    final left = _max0(charged - gone.quantity);
-    final leftCents = (l.grossCents - gone.cents).clamp(0, l.grossCents);
-    final order = match?.lines.where((c) => _sameGoods(c, l)).firstOrNull?.line;
-    var start = ExactQuantity.zero;
-    if (order != null) {
-      final same = order.unit.isEmpty || l.unit.isEmpty || order.unit == l.unit;
-      final step = same ? (num: 1, den: 1) : unitStep?.call(order.unit, l.unit);
-      final rest = beyond[order.lineNo]!;
-      final wanted = step == null ? null : rest.scaled(step.num, step.den).value;
-      if (wanted != null) {
-        final here = _min(wanted, left);
-        start = _max0(here - drafted.take(l, here).quantity);
-        // two lines of the bill for the same goods share what is beyond them
-        beyond[order.lineNo] = _max0(rest - (here.scaled(step!.den, step.num, round: true).value ?? rest));
-      }
+  final repriced = _Prices([for (final n in bill.creditNotes) if (n.applied) ...n.prices]);
+  final starts = _Starts(bill, match, unitStep);
+  return [for (final l in bill.lines) _creditable(l, applied, repriced, starts)];
+}
+
+/// What is left of the line [l] once [applied] and [repriced] took theirs, with the start of a new note from [starts].
+CreditableLine _creditable(PurchaseLine l, _Pool applied, _Prices repriced, _Starts starts) {
+  final charged = _exact(l.quantity);
+  final gone = applied.take(l, charged);
+  final left = _max0(charged - gone.quantity);
+  final offPrice = repriced.take(l, l.grossCents - gone.cents).grossCents;
+  final leftCents = (l.grossCents - gone.cents - offPrice).clamp(0, l.grossCents);
+  final net = l.taxCents == null ? l.grossCents : l.grossCents - l.taxCents!;
+  final leftNet = _share(net, BigInt.from(leftCents), BigInt.from(l.grossCents));
+  return CreditableLine(
+    line: l,
+    left: left,
+    leftCents: leftCents,
+    leftNetCents: leftNet,
+    start: starts.quantityOf(l, left),
+    startNetCents: starts.priceOf(l, leftNet),
+    repriced: offPrice > 0,
+  );
+}
+
+/// What a new credit note of a bill starts with, given out to the lines of the bill in their order.
+class _Starts {
+  _Starts(PurchaseDetail bill, BillComparison? match, this.unitStep)
+    : _lines = match?.lines ?? const [],
+      _drafted = _Pool([for (final n in bill.creditNotes) if (_isDraft(n)) ...n.lines]),
+      _toReprice = _Prices([for (final n in bill.creditNotes) if (_isDraft(n)) ...n.prices]) {
+    for (final c in _lines) {
+      final beyond = _beyond[c.line.lineNo] = _max0(c.unmatched - c.line.stillComesAgain);
+      // a cent for each line of the bill is how its amounts were rounded, and no price
+      if (beyond.isZero && c.priceDifferenceCents > c.proposedParts) _above[c.line.lineNo] = c.priceDifferenceCents;
     }
-    out.add(CreditableLine(line: l, left: left, leftCents: leftCents, start: start));
   }
-  return out;
+
+  final UnitStep? unitStep;
+  final List<LineComparison> _lines;
+  final _Pool _drafted;
+  final _Prices _toReprice;
+
+  /// By the line of the order: the pieces the bill charges beyond the accepted goods, and the cents its price is above.
+  final _beyond = <int, ExactQuantity>{};
+  final _above = <int, int>{};
+
+  static bool _isDraft(BillCreditNote n) => !n.applied && !n.withdrawn;
+
+  LineComparison? _orderOf(PurchaseLine l) => _lines.where((c) => _sameGoods(c, l)).firstOrNull;
+
+  /// The pieces of [l] a note starts with, at most [left].
+  ExactQuantity quantityOf(PurchaseLine l, ExactQuantity left) {
+    final order = _orderOf(l)?.line;
+    if (order == null) return ExactQuantity.zero;
+    final same = order.unit.isEmpty || l.unit.isEmpty || order.unit == l.unit;
+    final step = same ? (num: 1, den: 1) : unitStep?.call(order.unit, l.unit);
+    final rest = _beyond[order.lineNo]!;
+    final wanted = step == null ? null : rest.scaled(step.num, step.den).value;
+    if (wanted == null) return ExactQuantity.zero;
+    final here = _min(wanted, left);
+    // two lines of the bill for the same goods share what is beyond them
+    _beyond[order.lineNo] = _max0(rest - (here.scaled(step!.den, step.num, round: true).value ?? rest));
+    return _max0(here - _drafted.take(l, here).quantity);
+  }
+
+  /// The cents before VAT off the price of [l] a note starts with, at most [leftNet].
+  int priceOf(PurchaseLine l, int leftNet) {
+    final order = _orderOf(l)?.line;
+    final more = _above[order?.lineNo];
+    if (order == null || more == null) return 0;
+    final here = more < leftNet ? more : leftNet;
+    // two lines of the bill for the same goods share this as well
+    _above[order.lineNo] = more - here;
+    return (here - _toReprice.take(l, l.grossCents).netCents).clamp(0, here);
+  }
 }
 
 /// Whether [c] compares the goods the bill line [l] charges: the same item, or the same words where neither names one.
@@ -233,6 +374,29 @@ class _Pool {
       _rest[i] = (description: r.description, quantity: _max0(r.quantity - here), unit: r.unit, grossCents: r.grossCents - centsHere);
     }
     return (quantity: quantity, cents: cents);
+  }
+}
+
+/// What notes took off prices, given out to the lines of the bill in their order.
+class _Prices {
+  _Prices(List<CreditedPrice> prices) : _rest = [...prices];
+  final List<CreditedPrice> _rest;
+
+  /// What was taken off the price of [l], up to [most] cents, with its VAT and before it.
+  ({int grossCents, int netCents}) take(PurchaseLine l, int most) {
+    var (gross, net) = (0, 0);
+    for (var i = 0; i < _rest.length; i++) {
+      final r = _rest[i];
+      if (_words(r.description) != _words(l.description) || r.unit != l.unit) continue;
+      final here = r.grossCents < most - gross ? r.grossCents : most - gross;
+      if (here <= 0) continue;
+      final whole = r.netCents ?? r.grossCents;
+      final netHere = _share(whole, BigInt.from(here), BigInt.from(r.grossCents));
+      gross += here;
+      net += netHere;
+      _rest[i] = (description: r.description, unit: r.unit, netCents: whole - netHere, grossCents: r.grossCents - here);
+    }
+    return (grossCents: gross, netCents: net);
   }
 }
 

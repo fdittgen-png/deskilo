@@ -29,18 +29,37 @@ enum PurchaseAmountRefusal {
   aboveRemaining,
 }
 
+/// What keeps an applied credit note from being taken back.
+enum CreditTakeBackRefusal {
+  /// A part of what the supplier owes from it paid another bill, or was paid back (DKG11's `reason`).
+  used,
+
+  /// Its day lies in a closed period of the books (DKB08's `what`).
+  closedPeriod,
+}
+
 /// [details] (the refusal's JSON detail) read as a [PurchaseAmountRefusal]; null when it says neither.
-PurchaseAmountRefusal? purchaseAmountRefusalFromJson(String? details) {
+PurchaseAmountRefusal? purchaseAmountRefusalFromJson(String? details) => switch (_wordOf(details, 'reason')) {
+  'above_credit' => PurchaseAmountRefusal.aboveCredit,
+  'above_remaining' => PurchaseAmountRefusal.aboveRemaining,
+  _ => null,
+};
+
+/// [details] read as a [CreditTakeBackRefusal]; null when it is about something else.
+CreditTakeBackRefusal? creditTakeBackRefusalFromJson(String? details) => switch ((_wordOf(details, 'reason'), _wordOf(details, 'what'))) {
+  ('used', _) when _wordOf(details, 'field') == 'credit' => CreditTakeBackRefusal.used,
+  (_, 'credit_note') => CreditTakeBackRefusal.closedPeriod,
+  _ => null,
+};
+
+/// The word under [key] of [details]; null when it has none.
+String? _wordOf(String? details, String key) {
   if (details == null) return null;
   try {
-    return switch (JsonReader.of(jsonDecode(details), context: 'purchase amount refusal').stringOrNull('reason')) {
-      'above_credit' => PurchaseAmountRefusal.aboveCredit,
-      'above_remaining' => PurchaseAmountRefusal.aboveRemaining,
-      _ => null,
-    };
+    return JsonReader.of(jsonDecode(details), context: 'purchase refusal').stringOrNull(key);
   } on Object catch (e, st) {
     // a detail that is not our JSON is no hint: the general words stand
-    TraceLogger.instance.log(TraceLevel.debug, 'money', 'a purchase amount refusal was not read', error: e, stackTrace: st);
+    TraceLogger.instance.log(TraceLevel.debug, 'money', 'the detail of a purchase refusal was not read', error: e, stackTrace: st);
     return null;
   }
 }

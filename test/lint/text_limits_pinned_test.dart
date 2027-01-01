@@ -55,6 +55,8 @@ void main() {
     ('resolve_einvoice_manually_v1', 'p_evidence', einvoiceEvidenceWidth),
     ('set_capability_state_v1', 'p_reason', capabilityReasonWidth),
     ('release_purchase_hold_v1', 'p_reason', TextLimits.purchaseHoldReleaseReason),
+    // why an applied credit note of a supplier is taken back
+    ('take_back_supplier_credit_note_v1', 'p_reason', TextLimits.purchaseRejectReason),
     // BK1 (#5213, #5204) -- the reason a bank line is detached or a refund's line reopened.
     ('bank_line_unlink', 'p_reason', BankColumnWidths.unreconcileReason),
     // The reason one part of a split receipt is undone.

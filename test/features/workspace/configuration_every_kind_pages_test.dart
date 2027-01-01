@@ -11,6 +11,7 @@ import 'package:deskilo/features/workspace/domain/local_setup.dart';
 import 'package:deskilo/features/workspace/domain/template_preview.dart';
 import 'package:deskilo/features/workspace/domain/template_publication.dart';
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
+import 'package:deskilo/features/workspace/presentation/configuration_words.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/configuration_refusals_dialog.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/deployment_preview_task.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/save_template_sheet.dart';
@@ -270,6 +271,31 @@ void main() {
     await _tap(tester, const ValueKey('library-apply-confirm'));
     await _tap(tester, const ValueKey('library-apply-sensitive-confirm'));
     expect(workspace.appliedTemplates.single.groups, containsAll(['space', 'pricing_credits']));
+  });
+
+  testWidgets('a number series that could issue a number twice is said beforehand, and its group cannot be chosen', (tester) async {
+    await _pumpApply(
+      tester,
+      _previewOf([
+        _item('number_sequences', 'invoice', reason: 'number_date'),
+        _item('number_sequences', 'quote', reason: 'number_pair'),
+      ]),
+    );
+    expect(find.textContaining('Number sequences, Invoices: numbers issued here show more of the date'), findsOneWidget);
+    expect(find.textContaining('Number sequences, Quotations: in the configuration the numbers start again'), findsOneWidget);
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('template-group-pricing_credits')), matching: find.byType(CheckboxListTile)),
+      findsNothing,
+    );
+  });
+
+  test('the list of a file names the series and the page where the prefix is changed', () {
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    final [refused] = ConfigurationRefusal.ofItem('number_sequences', _item('number_sequences', 'invoice', reason: 'number_date'));
+    expect(configurationReasonTitle(l10n, refused.code), contains('one could come twice'));
+    final [row] = configurationLeftRows(l10n, [refused]);
+    expect(row.text, 'Number sequences: Invoices');
+    expect(row.route, Routes.settingsNumberSequences);
   });
 
   testWidgets('after the apply every code is told, by reason and with the names', (tester) async {

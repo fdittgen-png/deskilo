@@ -269,10 +269,6 @@ void main() {
       1,
       "the documented fallback to the device's day while the workspace has no calendar yet",
     ),
-    'packages/deskilo_invoice_model/lib/src/invoice.dart': (
-      2,
-      "issuedAt and voidedAt in the device's zone, whose dates papers and exports then print: #5827 takes them away",
-    ),
   };
 
   test('.toLocal() below presentation is pinned with its reason and only falls (#4322)', () {

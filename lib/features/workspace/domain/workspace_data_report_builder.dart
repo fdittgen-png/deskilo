@@ -6,6 +6,7 @@
 // row does to a balance), so every total it prints is the sum of the
 // workbook's column for the same rows.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show compareDocumentNumbers;
 
 import '../../../core/text/collation.dart';
 import '../../../core/time/workspace_time.dart';
@@ -145,7 +146,7 @@ DataReportTable _invoices(WorkspaceExportDetails d) {
   final invoices = [...d.invoices]
     ..sort((a, b) {
       final byDay = a.issuedAt.compareTo(b.issuedAt);
-      return byDay != 0 ? byDay : a.number.compareTo(b.number);
+      return byDay != 0 ? byDay : compareDocumentNumbers(a.number, b.number);
     });
   final totals = List<int>.filled(5, 0);
   final rows = <List<Object?>>[];

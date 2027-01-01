@@ -163,7 +163,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
 
   @override
   Future<List<PurchaseOrder>> fetchOrders(String workspaceId) async =>
-      [...orders]..sort((a, b) => b.reference.compareTo(a.reference));
+      [...orders]..sort((a, b) => compareDocumentNumbers(b.reference, a.reference));
 
   int _index(String id) => orders.indexOfId(id);
 

@@ -253,7 +253,7 @@ Map<String, Object> _transfersJson(AccountingTransfers t) {
   int byDocument(AccountingDelivery a, AccountingDelivery b) {
     final day = a.eventDate.compareTo(b.eventDate);
     if (day != 0) return day;
-    final number = a.documentNumber.compareTo(b.documentNumber);
+    final number = compareDocumentNumbers(a.documentNumber, b.documentNumber);
     return number != 0 ? number : a.id.compareTo(b.id);
   }
 

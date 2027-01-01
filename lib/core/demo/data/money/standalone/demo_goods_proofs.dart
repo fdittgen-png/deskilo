@@ -3,6 +3,7 @@
 // The Demo's papers for goods invoiced without VAT, kept beside its invoices by the rules of the server: only added to, withdrawn
 // with a reason, and never a change of the invoice.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show compareDocumentNumbers;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show IssuingGateValue, TaxDomain, TaxReferenceQueries;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -197,7 +198,7 @@ class DemoGoodsProofs implements GoodsProofsRepository {
     ];
     return waiting..sort((a, b) {
       final byDay = a.day!.compareTo(b.day!);
-      return byDay != 0 ? byDay : a.number.compareTo(b.number);
+      return byDay != 0 ? byDay : compareDocumentNumbers(a.number, b.number);
     });
   }
 }

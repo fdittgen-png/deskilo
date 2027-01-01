@@ -3155,6 +3155,7 @@ Un fournisseur reprend une partie d'une facture, par exemple des marchandises qu
 **Bon à savoir**
 
 - **Vous ne pouvez pas l'imputer vous-même ?** Alors seul **Enregistrer le brouillon** est là, et le formulaire dit qui peut l'imputer. Cette personne ouvre le brouillon dans **Achats** et touche **Appliquer à sa facture**. Enregistrer l'avoir demande **Saisir les factures fournisseur**, l'imputer demande **Approuver les dépenses**.
+- **Le fournisseur a seulement baissé le prix ?** Sur cette ligne, choisissez **Le prix** sous **Pour quoi est cet avoir ?** et saisissez le **Montant hors TVA** : aucun article n'est retourné, et la page de l'avoir dit si les articles en stock valent moins.
 - **Une facture bloquée** se débloque d'elle-même dès que ce qu'elle facture encore correspond aux marchandises acceptées.
 - **Une facture payée** reste payée : le fournisseur vous doit ce que l'avoir reprend. Quand l'argent arrive, choisissez l'avoir sur ce mouvement : voir [Affecter les mouvements bancaires](help:user.money.bank.lines).
 - **La facture et ses avoirs se nomment l'un l'autre.** La facture les liste sous **Avoirs de cette facture**, chacun comme **Imputé**, **Pas encore imputé** ou **Retiré** ; l'avoir nomme la facture qu'il corrige. Touchez l'un pour l'ouvrir. Tant qu'un brouillon reprend déjà toutes les marchandises refusées, la commande montre **Ouvrir le brouillon de l'avoir** à la place.
@@ -6376,7 +6377,7 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Intervenants** : voir [Intervenants](help:user.sessions.practitioners).
 
-**Séquences de numérotation** : comment chaque journal numérote ses documents (préfixe, date, chiffres, remise à zéro du compteur), quand la fonction **Séquences de numérotation** est active et que vous avez **Gérer les tarifs et règles de facturation**. La carte ouvre [Séquences de numérotation](app:/settings/number-sequences).
+**Séquences de numérotation** : comment chaque journal numérote ses documents (préfixe, date, chiffres, remise à zéro du compteur), quand la fonction **Séquences de numérotation** est active et que vous avez **Gérer les tarifs et règles de facturation**. La carte ouvre [Séquences de numérotation](app:/settings/number-sequences). Quand une série a presque épuisé ses chiffres, sa carte dit à partir de quel numéro il y en a un de plus.
 
 **Politiques de conservation** et **Stockages de données**, quand l’entreprise tient ses registres de confidentialité (voir [Registres de confidentialité](help:user.workspace.settings.privacy-records)).
 

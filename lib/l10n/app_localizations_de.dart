@@ -13759,6 +13759,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Konfiguration trägt das nicht, deshalb bleibt es, wie es ist:';
 
   @override
+  String get configurationLeftNumberDate =>
+      'Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine könnte also doppelt vorkommen. Geben Sie diesen Serien hier zuerst ein anderes Präfix; bis dahin wird nichts übernommen:';
+
+  @override
+  String get configurationLeftNumberPair =>
+      'In der Konfiguration beginnen diese Nummern öfter neu, als sie ihr Datum zeigen, eine könnte also doppelt vorkommen. Es wird nichts übernommen:';
+
+  @override
   String get configurationLeftOther => 'Das ist nicht angekommen.';
 
   @override
@@ -13839,6 +13847,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String configurationRowKeptHere(String part) {
     return '$part: Was dieses Unternehmen selbst angegeben hat, bleibt, wie es ist.';
+  }
+
+  @override
+  String configurationRowNumberDate(String part, String name) {
+    return '$part, $name: Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine Nummer könnte also doppelt vorkommen. Geben Sie dieser Serie hier zuerst ein anderes Präfix; bis dahin wird diese Gruppe nicht angewendet.';
+  }
+
+  @override
+  String configurationRowNumberPair(String part, String name) {
+    return '$part, $name: In der Konfiguration beginnen die Nummern öfter neu, als sie ihr Datum zeigen, eine Nummer könnte also doppelt vorkommen. Diese Gruppe wird nicht angewendet.';
   }
 
   @override
@@ -43734,6 +43752,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get numberSequenceJournalVatDeclaration => 'USt-Voranmeldungen';
 
   @override
+  String numberSequenceLonger(String number) {
+    return 'Ab $number haben die Nummern eine Stelle mehr.';
+  }
+
+  @override
   String get numberSequenceNext => 'Nächste Nummer';
 
   @override
@@ -43991,6 +44014,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingNoVat => 'Sie berechnen keine Umsatzsteuer';
+
+  @override
+  String get onboardingNothingMade =>
+      'Es wurde nichts erstellt. Die Eingaben bleiben erhalten. Sie können sie ändern und es erneut versuchen.';
 
   @override
   String get onboardingOrdersProjects => 'Angebote, Aufträge, Projekte';
@@ -53916,10 +53943,25 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get quotaRequestOnTop => 'Was Sie jetzt senden, kommt hinzu.';
+
+  @override
   String get quotaRequestPending => 'Antrag gesendet — wartet auf Freigabe.';
 
   @override
   String get quotaRequestTitle => 'Zusätzliche halbe Tage beantragen';
+
+  @override
+  String quotaRequestWaiting(int halfDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      halfDays,
+      locale: localeName,
+      other:
+          'Sie haben für diesen Monat schon $halfDays zusätzliche halbe Tage beantragt, sie warten auf Freigabe.',
+      one: 'Sie haben für diesen Monat schon 1 zusätzlichen halben Tag beantragt, er wartet auf Freigabe.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get quoteAmend => 'Ändern';
@@ -57874,6 +57916,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Lieferantenkontakt kann nicht gespeichert werden: Prüfen Sie Name, Rolle und E-Mail, oder bitten Sie den Inhaber, eine stillgelegte Rolle wieder zu aktivieren.';
 
   @override
+  String get refusalSupplierCreditNoteClosedPeriod =>
+      'Diese Gutschrift liegt in einem abgeschlossenen Buchungszeitraum und bleibt deshalb bestehen. Nur der Inhaber kann den Zeitraum wieder öffnen.';
+
+  @override
+  String get refusalSupplierCreditNoteUsed =>
+      'Ein Teil dieser Gutschrift hat bereits eine andere Rechnung beglichen, oder der Lieferant hat ihn zurückgezahlt. Machen Sie das zuerst rückgängig. Nichts wurde geändert.';
+
+  @override
   String get refusalSupplierCreditUsedUp =>
       'Von dieser Gutschrift ist nichts mehr übrig: Eine Rechnung oder eine andere Bewegung hat sie inzwischen aufgebraucht. Nichts wurde geändert.';
 
@@ -59923,6 +59973,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get requestAccept => 'Annehmen';
 
   @override
+  String get requestApprovedMeanwhile =>
+      'Ihre Anfrage war angekommen und ist schon freigegeben.';
+
+  @override
   String get requestBlock => 'Blockieren';
 
   @override
@@ -59970,6 +60024,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get requestIgnore => 'Ignorieren';
 
   @override
+  String get requestNoLongerStands =>
+      'Ihre Anfrage war angekommen, gilt aber nicht mehr: Sie wurde abgelehnt oder ist beendet. Wenn Sie sie erneut senden, ist es eine neue Anfrage.';
+
+  @override
   String get requestPersonAway =>
       'Die betroffene Person ist im Moment nicht aktiv. Die Anfrage wartet, bis sich das ändert oder bis sie zurückgenommen wird.';
 
@@ -59983,8 +60041,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get requestStandsUnread =>
+      'Ihre Anfrage ist erfasst. Ob sie noch wartet, konnte nicht gelesen werden.';
+
+  @override
   String get requestSubjectLeft =>
       'Die betroffene Person wurde nicht gefragt: Sie war bereits ausgetreten.';
+
+  @override
+  String get requestUnanswered =>
+      'Die Antwort ist nicht angekommen, Ihre Anfrage kann also schon erfasst sein. Senden Sie sie unverändert erneut: Sie wird nur einmal erfasst.';
 
   @override
   String get requestWithdraw => 'Zurückziehen';
@@ -61543,6 +61609,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scheduleDaily => 'täglich';
+
+  @override
+  String scheduleDetailRefused(String detail) {
+    String _temp0 = intl.Intl.selectLogic(detail, {
+      'vat': 'Die wiederkehrende Ausgabe ist erfasst, ihre Umsatzsteuer wurde aber nicht übernommen. Berichtigen Sie die Umsatzsteuer oder wählen Sie keine und senden Sie die Ausgabe erneut: Sie wird nicht doppelt erfasst.',
+      'other': 'Die wiederkehrende Ausgabe ist erfasst, ihr Lieferant wurde aber nicht übernommen. Wählen Sie einen anderen Lieferanten oder keinen und senden Sie die Ausgabe erneut: Sie wird nicht doppelt erfasst.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get scheduleEndsOn => 'Bis (optional)';
@@ -66700,7 +66775,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingHintPresenceResyncAfterAwayMinutes =>
-      'Minuten, die die App außer Sicht gewesen sein muss (im Hintergrund, verdeckter Tab, schlafendes Kiosk-Gerät), bevor sie beim Zurückkehren alles neu lädt, was sie zeigt. Ein Fensterwechsel lädt nie neu; eine verlorene Live-Verbindung immer.';
+      'Minuten, die die App außer Sicht gewesen sein muss (im Hintergrund, verdeckter Tab, schlafendes Kiosk-Gerät), bevor sie beim Zurückkehren alles neu lädt, was sie zeigt. Ein Fensterwechsel lädt nie neu; eine verlorene Live-Verbindung immer. Eine Liste ohne Live-Aktualisierung, etwa die Bestellungen oder die Bankbewegungen, wird auch neu geladen, wenn man ihre Seite öffnet und sie älter ist.';
 
   @override
   String get settingHintPrivacyMemberSelfService =>
@@ -76500,9 +76575,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get supplierCreditNoteFor => 'Wofür ist die Gutschrift?';
+
+  @override
   String supplierCreditNoteForBill(String reference) {
     return 'Zur Rechnung $reference';
   }
+
+  @override
+  String get supplierCreditNoteForGoods => 'Ware, die zurückgeht';
+
+  @override
+  String get supplierCreditNoteForPrice => 'Den Preis';
 
   @override
   String get supplierCreditNoteHint =>
@@ -76545,6 +76629,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supplierCreditNotePaidBills => 'Bezahlte Rechnungen';
 
   @override
+  String get supplierCreditNotePriceAmount => 'Betrag ohne MwSt.';
+
+  @override
+  String get supplierCreditNotePriceHint => 'Es geht keine Ware zurück';
+
+  @override
   String get supplierCreditNoteQuantity => 'Zurückgenommene Menge';
 
   @override
@@ -76558,6 +76648,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supplierCreditNoteSaveApply => 'Speichern und anwenden';
 
   @override
+  String supplierCreditNoteSoldLess(String amount) {
+    return 'Die seither verkaufte oder verbrauchte Ware hat $amount weniger gekostet.';
+  }
+
+  @override
   String get supplierCreditNoteStateApplied => 'Angewendet';
 
   @override
@@ -76567,9 +76662,40 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supplierCreditNoteStateWithdrawn => 'Zurückgezogen';
 
   @override
+  String get supplierCreditNoteStockAtOrder =>
+      'Der Wert des Lagers bleibt: Die Ware ist mit dem Preis der Bestellung gezählt.';
+
+  @override
+  String supplierCreditNoteStockLess(String amount) {
+    return 'Die Ware am Lager ist $amount weniger wert.';
+  }
+
+  @override
+  String get supplierCreditNoteStockSame =>
+      'Der Wert des Lagers ändert sich nicht.';
+
+  @override
   String supplierCreditNoteSupplierOwes(String amount) {
     return 'Der Lieferant schuldet Ihnen danach $amount';
   }
+
+  @override
+  String get supplierCreditNoteTakeBack => 'Gutschrift zurücknehmen';
+
+  @override
+  String get supplierCreditNoteTakeBackNote =>
+      'Rechnung, Lager und Buchhaltung stehen danach wieder wie vor der Gutschrift.';
+
+  @override
+  String get supplierCreditNoteTakeBackReason =>
+      'Warum wird sie zurückgenommen?';
+
+  @override
+  String get supplierCreditNoteTakeBackRefused =>
+      'Die Gutschrift wurde nicht zurückgenommen. Nichts wurde geändert.';
+
+  @override
+  String get supplierCreditNoteTakenBack => 'Gutschrift zurückgenommen';
 
   @override
   String get supplierCreditNoteTitle => 'Gutschrift eines Lieferanten';

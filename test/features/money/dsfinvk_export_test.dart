@@ -87,6 +87,27 @@ void main() {
     expect(files['dsfinvk_3.0/index.xml'], contains('<Comment>DSFinV-K 3.0</Comment>'));
   });
 
+  test('the receipt and the day close after number 9999 are numbered 10000, as a number of 2.4 and as the text of 3.0', () {
+    for (final (folder, day, receipts, closes) in [
+      ('dsfinvk_2.4', '2028-12-04', ['9999', '10000'], ['10000']),
+      ('dsfinvk_3.0', '2029-01-04', ['"K-9999"', '"K-10000"'], ['"10000"']),
+    ]) {
+      final files = _files(_export({
+        ...demoDsfinvkWeek(from: day, to: day, receipts: [
+          for (final (n, number) in ['K-9999', 'K-10000'].indexed)
+            demoDsfinvkReceipt((id: 'n$n', kind: 'sale', number: number, at: '${day}T1$n:00:00Z'), [demoDsfinvkLine('Sekt', 1190, 19)], [('cash', 1190)]),
+        ]),
+        'cash_entries': const <Object?>[],
+        'refunds': const <Object?>[],
+        'day_closes': [
+          {'number': 'T-10000', 'business_date': day, 'closed_at': '${day}T19:00:00Z'},
+        ],
+      }));
+      expect(_column(files['$folder/transactions.csv']!, 'BON_NR'), receipts, reason: folder);
+      expect(_column(files['$folder/cashpointclosing.csv']!, 'Z_NR'), closes, reason: folder);
+    }
+  });
+
   test('a TSE replaced in the week: both serials listed, each transaction naming its own', () {
     final files = _files(_export(demoDsfinvkWeek()));
     final tse = files['dsfinvk_2.4/tse.csv']!;

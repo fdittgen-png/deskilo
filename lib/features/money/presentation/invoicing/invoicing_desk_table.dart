@@ -10,6 +10,7 @@
 // on #3614): never a "send selected" call. #4492 (M1) — the customers view
 // is the same records table (invoicing_customers_table.dart), under the same
 // switch.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/app_format.dart';
@@ -133,8 +134,7 @@ class _DeskTable extends StatelessWidget {
           id: 'number',
           label: l.invoicingColInvoice,
           flex: 3,
-          sortKey: (r) => r.number,
-          sortsAsWritten: true,
+          sortKey: (r) => DocumentNumber(r.number),
           cell: (_, r) => Text(r.number, overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(

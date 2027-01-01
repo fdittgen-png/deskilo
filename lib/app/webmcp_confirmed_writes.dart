@@ -17,7 +17,6 @@ import '../core/validation/pending_validation.dart';
 import '../features/events/providers/event_providers.dart';
 import '../features/money/application/issue_invoice.dart';
 import '../features/money/domain/billing_rules.dart';
-import '../features/money/domain/invoice_commands.dart';
 import '../features/money/providers/money_providers.dart';
 import '../features/money/providers/rental_charge_providers.dart' show rentalsToInvoiceProvider;
 import '../features/workspace/application/set_member_subscription.dart';
@@ -35,15 +34,16 @@ webMcpConfirmedWrites = {
   'request_invoice_void': (
     check: _invoiceCheck,
     write: (ref, input) =>
-        _onInvoice(ref, input, (commands, id) => commands.voidInvoice(id)),
+        _onInvoice(ref, input, (id) => ref.read(invoiceCommandsProvider).voidInvoice(id)),
   ),
   'request_refund': (
     check: _invoiceCheck,
     write: (ref, input) => _onInvoice(
       ref,
       input,
-      (commands, id) => commands.settleCreditInvoice(
+      (id) => ref.read(invoiceActionCommandsProvider).settleCreditInvoice(
         id,
+        requestId: _requestId(input),
         note: input['note'] is String ? input['note']! as String : '',
       ),
     ),
@@ -98,6 +98,9 @@ Future<Map<String, Object?>> _respond(
   };
 }
 
+/// The id [input] goes under: the same one again is the same request.
+String _requestId(Map<String, Object?> input) => input['request_id']! as String;
+
 void _need(Ref ref, WorkspacePermission permission) {
   if (!ref.read(myPermissionsProvider).contains(permission)) {
     throw const WebMcpRefused(
@@ -140,13 +143,13 @@ Map<String, Object?> _invoiceView(Invoice i) => {
 Future<Map<String, Object?>> _onInvoice(
   Ref ref,
   Map<String, Object?> input,
-  Future<void> Function(InvoiceCommands commands, String id) act,
+  Future<void> Function(String invoiceId) act,
 ) async {
   _need(ref, WorkspacePermission.issueInvoices);
   final before = await _invoice(ref, input);
   String? eventId;
   try {
-    await act(ref.read(invoiceCommandsProvider), before.id);
+    await act(before.id);
   } on PendingValidationException catch (pending, st) {
     // Held by the workspace's validators: the answer is its event.
     TraceLogger.instance.warn(
@@ -310,7 +313,7 @@ Future<Map<String, Object?>> _issue(
     memberId: input['member_id']! as String,
     period: period,
     kind: InvoiceKind.issuable.asNameMap()[input['kind']]!,
-    requestId: input['request_id']! as String,
+    requestId: _requestId(input),
   );
   var outcome = await issuance.issue(attempt);
   if (outcome is CommandUnreached<String> && !outcome.nothingDone) {

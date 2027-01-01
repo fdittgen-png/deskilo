@@ -116,17 +116,26 @@ class FakeInvoiceActionCommands implements InvoiceActionCommands {
     int? amountCents,
     DateTime? day,
     RefundWay? way,
-  }) => _once(invoiceId, requestId, () async {
-    final credit = _repo.invoices.firstWhere((i) => i.id == invoiceId);
+  }) async {
+    final credit = _repo.invoices.firstWhere(
+      (i) => i.id == invoiceId,
+      orElse: () => throw StateError('unknown invoice'),
+    );
     final key = '${credit.workspaceId}|$requestId';
-    // Asked again, a request that waits is the same request.
-    final waits =
-        _repo.pendingReceipts[key] ??
-        demoRefundRequest(_repo, credit, text: note, amountCents: amountCents, day: day, way: way);
-    if (waits != null) {
-      _repo.pendingReceipts[key] = waits;
-      throw PendingValidationException(waits);
-    }
-    demoRefundPay(_repo, credit, text: note, amountCents: amountCents, day: day, way: way);
-  });
+    final content = (invoiceId, note, amountCents, day, way);
+    // Under an id that holds another payout it is refused, before anything is looked at.
+    _repo.refundRequests.answerTo(key, content);
+    await _once(invoiceId, requestId, () async {
+      // Asked again, a request that waits is the same request.
+      final waits =
+          _repo.pendingReceipts[key] ??
+          demoRefundRequest(_repo, credit, text: note, amountCents: amountCents, day: day, way: way);
+      _repo.refundRequests.keep(key, content, waits ?? invoiceId);
+      if (waits != null) {
+        _repo.pendingReceipts[key] = waits;
+        throw PendingValidationException(waits);
+      }
+      demoRefundPay(_repo, credit, text: note, amountCents: amountCents, day: day, way: way);
+    });
+  }
 }

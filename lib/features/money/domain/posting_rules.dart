@@ -84,7 +84,7 @@ int comparePostings(Posting a, Posting b) {
   if (byDate != 0) return byDate;
   final byJournal = a.journal.index.compareTo(b.journal.index);
   if (byJournal != 0) return byJournal;
-  return a.documentNumber.compareTo(b.documentNumber);
+  return compareDocumentNumbers(a.documentNumber, b.documentNumber);
 }
 
 /// The untaxed credits netted on [i] (#2542): a payment the member made

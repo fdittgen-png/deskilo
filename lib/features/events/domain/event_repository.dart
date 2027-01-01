@@ -75,11 +75,23 @@ abstract class EventRepository implements StuckDecisionsRepository {
     String reason = '',
   });
 
+  /// How many extra half-days [memberId] asked for in [period] ('YYYY-MM')
+  /// and nobody decided yet, however long ago: [fetchEvents] returns the
+  /// newest hundred, and an older request waits just the same.
+  Future<int> fetchWaitingHalfDays(
+    String workspaceId, {
+    required String memberId,
+    required String period,
+  });
+
   /// Request [halfDays] extra half-days for [period] ('YYYY-MM') beyond
   /// the subscription entitlement (0031). Lands as a pending 'quota'
   /// event that owners/admins validate per policy; returns the event id.
+  /// Replayed by [requestId]: the same id with the same content answers the
+  /// request it filed, with other content it is refused.
   Future<String> requestQuotaExtension(
     String workspaceId, {
+    required String requestId,
     required String period,
     required int halfDays,
   });

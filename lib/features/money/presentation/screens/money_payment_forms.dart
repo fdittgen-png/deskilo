@@ -207,49 +207,6 @@ class _RecordPaymentSheetState extends State<RecordPaymentSheet> {
   }
 }
 
-/// The extra-quota request sheet (0031): how many half-days, for [period].
-class QuotaRequestSheet extends StatelessWidget {
-  const QuotaRequestSheet({
-    super.key,
-    required this.count,
-    required this.period,
-  });
-
-  final TextEditingController count;
-  final String period;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return SheetShell(
-      title: l10n.quotaRequestTitle,
-      children: [
-        const SizedBox(height: AppSpacing.sm),
-        Text(
-          l10n.quotaRequestExplainer(period),
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        AppTextField(
-          key: const ValueKey('quota-request-count'),
-          controller: count,
-          label: l10n.quotaRequestCountLabel,
-          keyboardType: TextInputType.number,
-          autofocus: true,
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        FilledButton(
-          key: const ValueKey('money-submit-payment-2'),
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(
-            l10n.moneySubmitPayment,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 /// The package picker (0042): one card per owner-defined package, priced at
 /// my negotiated [deal] when I have one (#744).
 class BuyPackageSheet extends StatelessWidget {

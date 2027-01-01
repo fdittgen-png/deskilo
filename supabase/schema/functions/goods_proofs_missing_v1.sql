@@ -12,7 +12,7 @@ begin
     p_refusal => 'you may not read the proofs of invoices');
   return (
     select coalesce(jsonb_agg(jsonb_build_object('invoice_id', i.id, 'number', i.number, 'customer', i.member_name, 'day', w.day, 'due', w.due)
-                              order by w.day, i.number collate "C"), '[]'::jsonb)
+                              order by w.day, public.document_number_key(i.number) collate "C", i.number collate "C"), '[]'::jsonb)
       from public.invoices i
       cross join lateral (select x ->> 'day' as day, (x ->> 'due')::boolean as due from jsonb_array_elements(public.goods_proof_ways(i)) x
                            where jsonb_array_length(x -> 'missing') > 0 order by x ->> 'day', x ->> 'due' desc limit 1) w

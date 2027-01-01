@@ -21,7 +21,7 @@ begin
                            order by g.day, g.till_name collate "C", g.currency)
             from (select m.day, m.till_name, m.currency, count(*) as n, sum(m.total_minor)::bigint as total from mine m
                    where m.close_id is null and not public.till_day_left_out(p_workspace_id, m.day) group by 1, 2, 3) g),
-         (select jsonb_agg(jsonb_build_object('reason', 'till_day_other_date', 'number', g.number, 'day', g.day, 'close_day', g.business_date) order by g.day, g.number collate "C")
+         (select jsonb_agg(jsonb_build_object('reason', 'till_day_other_date', 'number', g.number, 'day', g.day, 'close_day', g.business_date) order by g.day, public.document_number_key(g.number) collate "C", g.number collate "C")
             from (select distinct c.number, m.day, c.business_date from mine m join public.counter_day_closes c on c.id = m.close_id
                    where c.business_date <> m.day and not m.left_out) g)
     into v_open, v_two;
