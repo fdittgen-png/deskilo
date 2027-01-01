@@ -1031,6 +1031,7 @@ Workflow names carry their group (`workflow_naming_test`): CI, Nightly, Release,
 | Publish · Edge functions | `edge-functions.yml` | pull request (paths), manual | typecheck, and deploy on request |
 | Publish · F-Droid release APKs | `fdroid-release.yml` | manual | the signed libre APKs F-Droid reproduces against |
 | Publish · Play Store listing | `play-listing.yml` | manual | store texts and graphics |
+| Publish · Wiki pages | `wiki.yml` | push to master that changes `docs/wiki`, manual | copies the pages to the published wiki, never over a text written there by hand |
 | Status · Known weaknesses of parts | `known-weaknesses.yml` | nightly, manual | asks the public database osv.dev about the packages from pub.dev and npm that ship |
 | Status · Instance doctor | `instance-doctor.yml` | nightly, manual | examines a project for drift against the repository |
 | Status · Play track availability | `play-availability.yml` | manual | what Play actually serves, per track |

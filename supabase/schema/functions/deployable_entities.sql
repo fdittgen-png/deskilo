@@ -131,6 +131,6 @@ AS $function$
       'merge_policy', 'keyed_update', 'group', 'pricing_credits',
       'workspace_keys', '[]'::jsonb, 'tables', '["space_rental_fees"]'::jsonb),
     jsonb_build_object('key', 'features', 'kind', 'configuration', 'requires', '[]'::jsonb,
-      'merge_policy', 'replace_setting', 'group', 'roles_access',
+      'merge_policy', 'keyed_update', 'group', 'roles_access',
       'workspace_keys', '["feature_flags"]'::jsonb, 'tables', '[]'::jsonb));
 $function$

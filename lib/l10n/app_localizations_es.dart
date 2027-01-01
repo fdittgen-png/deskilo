@@ -14264,22 +14264,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String configurationRefusedPricesFile(String source, String target) {
-    return 'No se aplicaron los precios: este archivo está en $source y esta empresa cuenta en $target.';
+    return 'No se aplican los precios: este archivo está en $source y esta empresa cuenta en $target.';
   }
 
   @override
   String configurationRefusedPricesTemplate(String source, String target) {
-    return 'No se aplicaron los precios: esta plantilla está en $source y esta empresa cuenta en $target.';
+    return 'No se aplican los precios: esta plantilla está en $source y esta empresa cuenta en $target.';
   }
 
   @override
   String configurationRefusedTaxFile(String source, String target) {
-    return 'No se aplicaron los tipos de IVA: país de este archivo: $source; país de esta empresa: $target.';
+    return 'No se aplican los tipos de IVA: país de este archivo: $source; país de esta empresa: $target.';
   }
 
   @override
   String configurationRefusedTaxTemplate(String source, String target) {
-    return 'No se aplicaron los tipos de IVA: país de esta plantilla: $source; país de esta empresa: $target.';
+    return 'No se aplican los tipos de IVA: país de esta plantilla: $source; país de esta empresa: $target.';
   }
 
   @override
@@ -14293,6 +14293,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String configurationRowClash(String part, String name) {
     return '$part: «$name» queda como está. Este negocio tiene lo suyo con este nombre.';
+  }
+
+  @override
+  String configurationRowCurrency(String part, String name) {
+    return '$part: «$name» no se incorpora. Su precio está en otra moneda.';
   }
 
   @override
@@ -14313,6 +14318,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String configurationRowOther(String part, String name) {
     return '$part: «$name» necesita una revisión.';
+  }
+
+  @override
+  String configurationRowUnlinked(String part, String name) {
+    return '$part: «$name» no se incorpora. Aquello a lo que se refiere no existe aquí.';
   }
 
   @override
@@ -37300,6 +37310,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get libraryApplyFailed =>
+      'No se pudo aplicar, y su negocio queda como estaba. Elija menos partes o inténtelo de nuevo más tarde.';
+
+  @override
   String get libraryCarriesSettings => 'con sus ajustes';
 
   @override
@@ -58480,6 +58494,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSessionSaleHolder =>
       'Un bono se vende a la persona que lo usará: elija primero el cliente.';
+
+  @override
+  String get refusalSessionSaleHolderLeft =>
+      'Un bono no se vende a una persona que se ha dado de baja: no puede reservar nada con él. Quítelo de la venta o elija otro cliente.';
 
   @override
   String get refusalSessionSaleReason =>
@@ -83759,6 +83777,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillOfflineReasonOther => 'Las reglas de la caja lo rechazaron.';
+
+  @override
+  String get tillOfflineReasonPass =>
+      'Contiene un bono, y no se indicó quién lo usará.';
 
   @override
   String get tillOfflineReasonPrice => 'El precio cambió más de lo permitido.';

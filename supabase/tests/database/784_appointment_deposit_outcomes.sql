@@ -94,6 +94,8 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
 select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n = 1, 'active', '2026-01-01' from generate_series(1, 5) n;
 update public.profiles set display_name = 'Person ' || right(id::text, 1), street = '1 rue X', postal_code = '75001',
        city = 'Paris', country_code = 'FR' where id in (select pg_temp.u(n) from generate_series(2, 5) n);
+-- the business writes French; Bruno and Dora read German, and their papers are German (1585)
+update public.profiles set preferred_locale = 'de' where id in (pg_temp.u(2), pg_temp.u(4));
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from)
 values (pg_temp.u(601), pg_temp.u(101), 'Normal 20 %', 20, 'S', true, true, '2000-01-01') on conflict do nothing;
 -- a massage of an hour at 60.00, a quarter of it as a deposit, 15 minutes kept after, every 30 minutes
@@ -117,9 +119,9 @@ update public.session_bookings set state = 'attended', checked_in_at = now(), ch
 update public.sessions set state = 'completed' where id = (pg_temp.dep('09:00', 2)).session_id;
 select is((select format('%s %s %s', i.total_cents, i.lines -> 0 ->> 'label', (i.lines -> 0 ->> 'vat_percent')::numeric::int)
              from public.invoices i where i.id = (pg_temp.dep('09:00', 2)).remainder_invoice_id),
-          format('4500 Solde : Massage (arrhes facturées n° %s) 20',
+          format('4500 ' || public.remainder_line_label('Massage', '%s', 'de', true) || ' 20',
                  (select i.number from public.invoices i where i.id = (pg_temp.dep('09:00', 2)).invoice_id)),
-          'attended, the frozen price less the deposit is invoiced, naming the arrhes invoice as France does, at the service''s rate');
+          'attended, the frozen price less the deposit is invoiced, naming the arrhes invoice as France does, in the language of his paper, at the service''s rate');
 select is((select format('%s %s', d.outcome, sum(i.total_cents)) from public.session_deposits d
              join public.invoices i on i.id in (d.invoice_id, d.remainder_invoice_id)
             where d.id = (pg_temp.dep('09:00', 2)).id group by d.outcome),
@@ -191,8 +193,8 @@ select is((select format('%s|%s|%s|%s', i.lines -> 0 ->> 'label', (i.lines -> 0 
                          i.vat_totals -> 0 ->> 'exemption_reason')
              from public.session_deposits d join public.invoices i on i.id = d.indemnity_invoice_id
             where d.id = current_setting('t.dora_dep')::uuid),
-          'Indemnité d''annulation : Massage|0|O|Hors champ d''application de la TVA',
-          'the indemnity is outside the scope of VAT, in the business''s language');
+          public.indemnity_line_label('Massage', 'de') || '|0|O|' || public.indemnity_vat_reason('de'),
+          'the indemnity is outside the scope of VAT, in the language of the paper');
 select is((select coalesce(i.lines #>> '{0,commercial,sells}', '-') from public.session_deposits d
              join public.invoices i on i.id = d.indemnity_invoice_id where d.id = current_setting('t.dora_dep')::uuid),
           '-', 'an indemnity sells nothing');

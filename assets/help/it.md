@@ -5420,7 +5420,7 @@ Ogni elemento si trova sulla griglia della larghezza scelta sopra. Tenga premuto
 
 Alla cassa questi elementi seguono la vendita. **Totale e resto** mostra il totale da pagare e, una volta pagata la vendita in contanti, il resto. Il carrello mostra quante righe ha la vendita e il loro importo; le righe si modificano nel carrello accanto ai tasti. **Banconote suggerite** propone le banconote che un cliente può dare: ne tocchi una e la vendita viene pagata in contanti con quella, e la cassa indica il resto. Il campo di scansione occupa il suo elemento; una disposizione senza di esso mantiene il campo di scansione sopra i tasti.
 
-**Abbonamenti dello studio** mostra un tasto per ogni carnet, lezione di prova o lezione singola che l'attività vende in cassa, quando la funzione **Carnet di sessioni** è attiva. Un prodotto compare solo quando indica l'articolo con cui è **Venduto in cassa come** (Dati anagrafici › Carnet e abbonamenti). Un tocco lo aggiunge come un articolo; scelga prima il cliente, perché il carnet diventa suo quando la vendita è pagata.
+**Abbonamenti dello studio** mostra un tasto per ogni carnet, lezione di prova o lezione singola che l'attività vende in cassa, quando la funzione **Carnet di sessioni** è attiva. Un prodotto compare solo quando indica l'articolo con cui è **Venduto in cassa come** (Dati anagrafici › Carnet e abbonamenti). Un tocco lo aggiunge come un articolo; scelga prima il cliente, perché il carnet diventa suo quando la vendita è pagata. Un carnet non si vende a un cliente che se n'è andato: la cassa lo dice prima del pagamento.
 
 #### Anteprima
 
@@ -5432,7 +5432,7 @@ L'anteprima mostra la pagina alla larghezza scelta come la cassa la dispone, con
 
 Vende al banco e la connessione si perde: vuole continuare a vendere ed essere certo che nulla vada perso o venga contato due volte.
 
-Attivi **Vendere offline, solo in contanti** (richiede la funzione delle sessioni di cassa). Quando una chiamata al server non riceve risposta, la cassa indica **Offline: solo contanti. Le vendite restano su questo dispositivo e vengono inviate quando la connessione torna.** e continua a vendere solo in contanti, ai prezzi che aveva all'ultimo collegamento; un articolo di cui il dispositivo non ha il prezzo non viene venduto. Ogni vendita resta sul dispositivo con il numero successivo della sua sessione di cassa; lo scontrino riporta **Registrata offline** con quel numero e **Non firmato. Viene inviato al server quando la connessione torna.**: non ha un numero di scontrino finché il server non l'ha ricevuto.
+Attivi **Vendere offline, solo in contanti** (richiede la funzione delle sessioni di cassa). Quando una chiamata al server non riceve risposta, la cassa indica **Offline: solo contanti. Le vendite restano su questo dispositivo e vengono inviate quando la connessione torna.** e continua a vendere solo in contanti, ai prezzi che aveva all'ultimo collegamento; un articolo di cui il dispositivo non ha il prezzo non viene venduto. Nemmeno un carnet viene venduto, perché una vendita tenuta sul dispositivo non indica il cliente a cui andrebbe. Ogni vendita resta sul dispositivo con il numero successivo della sua sessione di cassa; lo scontrino riporta **Registrata offline** con quel numero e **Non firmato. Viene inviato al server quando la connessione torna.**: non ha un numero di scontrino finché il server non l'ha ricevuto.
 
 La cassa cerca da sola la connessione, e **Cerca subito la connessione** lo fa subito. Quando la connessione torna, le vendite vengono inviate in ordine, ciascuna con il numero con cui è stata fatta, così una vendita già ricevuta non viene mai contata due volte. La cassa dice poi quante sono state registrate e, per ogni vendita rifiutata dal server, perché (ad esempio il prezzo è cambiato oltre il consentito, o l'articolo non è più in vendita); i contanti di una vendita rifiutata restano nel conteggio del cassetto. Se nel frattempo la sessione è stata chiusa, la cassa dice: «La sessione è stata chiusa: queste vendite restano sul dispositivo per un responsabile.» Le vendite restano sul dispositivo finché un responsabile non le ha trattate.
 
@@ -7935,6 +7935,8 @@ Vuole usare una configurazione preparata senza perdere ciò che ha. Un'anteprima
 
 - Ciò che ha creato Lei con lo stesso nome resta com'è, e l'anteprima lo nomina.
 - Quando ha rinominato o rimosso qualcosa che una versione precedente aveva portato, l'anteprima lo nomina sotto «Rinominato o rimosso qui». Selezioni quella parte e arriva di nuovo, accanto a ciò che ha già.
+- Una funzione che usa non viene mai disattivata. Ciò che la configurazione ha di attivo si attiva.
+- Sopra il pulsante l'app dice che cosa non arriva: i prezzi in un'altra valuta e le aliquote IVA di un altro paese. Le cose stesse arrivano; scelga poi la loro aliquota IVA.
 - Ciò che arriva senza prezzo resta disattivato finché non ne imposta uno. Dopo, **Non applicato** nomina ciò che non è arrivato, e **Ancora da fare qui** ciò che resta da fare.
 - Quando c'è una versione più recente, la scheda lo dice e nomina la versione che usa. **Vedi le novità** apre la stessa anteprima: nulla si aggiorna da solo. Un posto che nella nuova versione ha un altro nome arriva accanto a quello vecchio.
 
@@ -11244,7 +11246,7 @@ Chi pensa di usare DesKilo vuole vedere un’azienda al lavoro prima di aprire u
 - In **Visitatori** legge quanti sono venuti in ciascuno degli ultimi giorni. Il server non conserva alcun loro indirizzo.
 - Nelle impostazioni, **Visite degli esempi al giorno**, **Visite degli esempi per visitatore e giorno**, **Minuti che dura una visita degli esempi** e **Chiamate di visitatori servite nello stesso momento** mantengono il server veloce per le sue aziende. Con 0 visite al giorno non entra nessuno. **I motori di ricerca possono elencare gli esempi** è spento finché non lo accende.
 - Chi gestisce il server non può essere il proprietario o il membro con i cui occhi guardano i visitatori.
-- Chi ha effettuato l’accesso al suo server trova gli esempi anche nel proprio spazio, in [I miei posti](app:/me/spaces).
+- Chi ha effettuato l’accesso al suo server trova gli esempi anche in Io, in [I miei posti](app:/me/spaces).
 
 **Vedi anche:** [Diagnostica](help:user.advanced.diagnostics)
 

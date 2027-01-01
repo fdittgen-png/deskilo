@@ -6695,17 +6695,19 @@
   "configurationNamesAPerson": "{part}, {field}: Ein Text nennt eine Person oder enthält eine Adresse, eine Nummer oder ein Konto. Nehmen Sie es dort heraus und speichern Sie dann noch einmal.",
   "configurationNamesAPersonHere": "{field}: Dieser Text nennt eine Person oder enthält eine Adresse, eine Nummer oder ein Konto. Nehmen Sie es oben heraus und speichern Sie dann noch einmal.",
   "configurationPreviewStays": "Was dieses Unternehmen unter demselben Namen hat, bleibt, wie es ist. Danach lesen Sie, was nicht angekommen ist.",
-  "configurationRefusedPricesFile": "Preise wurden nicht übernommen: Diese Datei ist in {source}, dieses Unternehmen rechnet in {target}.",
-  "configurationRefusedPricesTemplate": "Preise wurden nicht übernommen: Diese Vorlage ist in {source}, dieses Unternehmen rechnet in {target}.",
-  "configurationRefusedTaxFile": "Steuersätze wurden nicht übernommen: Land dieser Datei: {source}, Land dieses Unternehmens: {target}.",
-  "configurationRefusedTaxTemplate": "Steuersätze wurden nicht übernommen: Land dieser Vorlage: {source}, Land dieses Unternehmens: {target}.",
+  "configurationRefusedPricesFile": "Preise werden nicht übernommen: Diese Datei ist in {source}, dieses Unternehmen rechnet in {target}.",
+  "configurationRefusedPricesTemplate": "Preise werden nicht übernommen: Diese Vorlage ist in {source}, dieses Unternehmen rechnet in {target}.",
+  "configurationRefusedTaxFile": "Steuersätze werden nicht übernommen: Land dieser Datei: {source}, Land dieses Unternehmens: {target}.",
+  "configurationRefusedTaxTemplate": "Steuersätze werden nicht übernommen: Land dieser Vorlage: {source}, Land dieses Unternehmens: {target}.",
   "configurationRefusedTitle": "Nicht übernommen",
   "configurationRowChangedHere": "{part}: „{name}“ wurde hier geändert. Das bleibt, wie es ist: {fields}.",
   "configurationRowClash": "{part}: „{name}“ bleibt, wie es ist. Dieses Unternehmen hat etwas Eigenes mit diesem Namen.",
+  "configurationRowCurrency": "{part}: „{name}“ kommt nicht mit. Der Preis ist in einer anderen Währung.",
   "configurationRowKeptHere": "{part}: Was dieses Unternehmen selbst angegeben hat, bleibt, wie es ist.",
   "configurationRowNumberDate": "{part}, {name}: Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine Nummer könnte also doppelt vorkommen. Geben Sie dieser Serie hier zuerst ein anderes Präfix; bis dahin wird diese Gruppe nicht angewendet.",
   "configurationRowNumberPair": "{part}, {name}: In der Konfiguration beginnen die Nummern öfter neu, als sie ihr Datum zeigen, eine Nummer könnte also doppelt vorkommen. Diese Gruppe wird nicht angewendet.",
   "configurationRowOther": "{part}: „{name}“ bitte ansehen.",
+  "configurationRowUnlinked": "{part}: „{name}“ kommt nicht mit. Worauf es sich bezieht, gibt es hier nicht.",
   "configurationStillToDo": "Hier noch zu tun",
   "configureWorkspaceTitle": "Bereich konfigurieren",
   "connectionCancelled": "Das Konto hat sich inzwischen geändert; diese Antwort wurde verworfen.",
@@ -19139,6 +19141,7 @@
   "lexiconWordWorkshops": "Workshops",
   "libraryAppliedChanges": "{count, plural, one{1 Änderung angewendet.} other{{count} Änderungen angewendet.}}",
   "libraryApplyChanges": "{count, plural, =0{Nichts ausgewählt} one{1 Änderung anwenden} other{{count} Änderungen anwenden}}",
+  "libraryApplyFailed": "Das konnte nicht übernommen werden, und Ihr Unternehmen bleibt, wie es war. Wählen Sie weniger Teile oder versuchen Sie es später noch einmal.",
   "libraryCarriesSettings": "mit ihren Einstellungen",
   "libraryComesAgain": "Hier umbenannt oder entfernt: {names}. Wenn Sie diesen Teil ankreuzen, kommt es noch einmal hinzu, neben dem, was Sie haben.",
   "libraryConfirmSensitive": "Das ändert: {groups}. Anwenden?",
@@ -27828,6 +27831,7 @@
   "@refusalSessionSaleHolder": {
     "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
   },
+  "refusalSessionSaleHolderLeft": "Eine Karte wird nicht an jemanden verkauft, der ausgetreten ist: Damit lässt sich nichts mehr buchen. Nehmen Sie sie aus dem Verkauf oder wählen Sie einen anderen Kunden.",
   "refusalSessionSaleReason": "Geben Sie den Grund an: ein Verkauf auf Rechnung oder eine Gutschrift braucht einen Grund.",
   "refusalSessionSaleRefused": "Dieses Sitzungsprodukt kann hier nicht verkauft oder vergeben werden.",
   "refusalSessionSaleWhole": "Eine Karte wird ganz verkauft: eine oder mehrere, nie ein Teil davon.",
@@ -40300,6 +40304,7 @@
   "@tillOfflineReasonOther": {
     "description": "#4373 why the server refused an offline sale: Other"
   },
+  "tillOfflineReasonPass": "Er enthält eine Karte, und es war niemand genannt, der sie nutzt.",
   "tillOfflineReasonPrice": "Der Preis hat sich stärker geändert als erlaubt.",
   "@tillOfflineReasonPrice": {
     "description": "#4373 why the server refused an offline sale: Price"

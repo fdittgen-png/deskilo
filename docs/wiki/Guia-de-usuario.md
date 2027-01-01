@@ -5659,7 +5659,7 @@ Cada elemento está en la cuadrícula del ancho elegido encima. Mantenga pulsado
 
 En la caja, estos elementos siguen la venta. **Total y cambio** muestra el total que pagar y, una vez pagada la venta en efectivo, el cambio. La cesta muestra cuántas líneas tiene la venta y su importe; las líneas se cambian en la cesta junto a las teclas. **Billetes sugeridos** ofrece los billetes que un cliente puede entregar: toque uno y la venta se paga en efectivo con él, y la caja indica el cambio. El campo de escaneo ocupa su elemento; una disposición sin él mantiene el campo de escaneo encima de las teclas.
 
-**Bonos del estudio** muestra una tecla por cada bono, clase de prueba o sesión suelta que el negocio vende en caja, cuando la función **Bonos de sesiones** está activada. Un producto solo aparece cuando indica el artículo con el que se vende (**Vendido en caja como**, en Datos maestros › Bonos y membresías). Un toque lo añade como un artículo; elija primero el cliente, porque el bono pasa a ser suyo al pagarse la venta.
+**Bonos del estudio** muestra una tecla por cada bono, clase de prueba o sesión suelta que el negocio vende en caja, cuando la función **Bonos de sesiones** está activada. Un producto solo aparece cuando indica el artículo con el que se vende (**Vendido en caja como**, en Datos maestros › Bonos y membresías). Un toque lo añade como un artículo; elija primero el cliente, porque el bono pasa a ser suyo al pagarse la venta. Un bono no se vende a un cliente que se ha dado de baja: la caja lo dice antes del pago.
 
 <!-- anchor: user.money.till-layout.preview -->
 #### Vista previa
@@ -5673,7 +5673,7 @@ La vista previa muestra la página en el ancho elegido tal como la caja la dispo
 
 Vende en el mostrador y se pierde la conexión: quiere seguir vendiendo y saber que nada se pierde ni se cuenta dos veces.
 
-Active **Vender sin conexión, solo en efectivo** (requiere la función de sesiones de caja). Cuando una llamada al servidor no recibe respuesta, la caja indica **Sin conexión: solo efectivo. Las ventas se guardan en este dispositivo y se envían cuando vuelve la conexión.** y sigue vendiendo solo en efectivo, a los precios que tenía la última vez que estuvo conectada; un artículo sin precio en el dispositivo no se vende. Cada venta se guarda en el dispositivo con el número siguiente de su sesión de caja; el recibo dice **Registrada sin conexión** con ese número y **Sin firmar. Se envía al servidor cuando vuelve la conexión.**: no tiene número de recibo hasta que el servidor lo recibe.
+Active **Vender sin conexión, solo en efectivo** (requiere la función de sesiones de caja). Cuando una llamada al servidor no recibe respuesta, la caja indica **Sin conexión: solo efectivo. Las ventas se guardan en este dispositivo y se envían cuando vuelve la conexión.** y sigue vendiendo solo en efectivo, a los precios que tenía la última vez que estuvo conectada; un artículo sin precio en el dispositivo no se vende. Tampoco se vende un bono, porque una venta guardada en el dispositivo no indica el cliente que lo tendría. Cada venta se guarda en el dispositivo con el número siguiente de su sesión de caja; el recibo dice **Registrada sin conexión** con ese número y **Sin firmar. Se envía al servidor cuando vuelve la conexión.**: no tiene número de recibo hasta que el servidor lo recibe.
 
 La caja vuelve a buscar la conexión sola, y **Buscar la conexión ahora** lo hace al instante. Cuando vuelve la conexión, las ventas se envían en orden, cada una con el número con que se hizo, de modo que una venta ya recibida nunca se cuenta dos veces. Entonces la caja dice cuántas se registraron y, de cada venta que el servidor rechazó, por qué (por ejemplo, el precio cambió más de lo permitido o el artículo ya no se vende); el efectivo de una venta rechazada permanece en el recuento del cajón. Si la sesión se cerró entretanto, la caja dice: «La sesión se cerró: estas ventas permanecen en el dispositivo para un responsable.» Las ventas permanecen en el dispositivo hasta que un responsable las haya tratado.
 
@@ -8301,6 +8301,8 @@ Usted quiere usar una configuración preparada sin perder lo que tiene. Una vist
 
 - Lo que usted creó con el mismo nombre queda como está, y la vista previa lo nombra.
 - Cuando cambió el nombre o quitó algo que trajo una versión anterior, la vista previa lo nombra en «Renombrado o quitado aquí». Marque esa parte y llega de nuevo, junto a lo que ya tiene.
+- Una función que usted usa no se desactiva nunca. Lo que la configuración tiene activado se activa.
+- Encima del botón, la app dice lo que no llega: los precios en otra moneda y los tipos de IVA de otro país. Las cosas en sí llegan; elija después su tipo de IVA.
 - Lo que llega sin precio queda desactivado hasta que usted fije uno. Después, **No aplicado** nombra lo que no llegó, y **Aún por hacer aquí** lo que queda por hacer.
 - Cuando hay una versión más nueva, la tarjeta lo dice y nombra la versión que usted usa. **Ver las novedades** abre la misma vista previa: nada se actualiza solo. Un lugar que tiene otro nombre en la versión nueva llega junto al antiguo.
 
@@ -11815,7 +11817,7 @@ Quien piensa en usar DesKilo quiere ver una empresa en marcha antes de abrir una
 - En **Visitantes** lee cuántos vinieron cada uno de los últimos días. El servidor no guarda ninguna dirección.
 - En los ajustes, **Visitas de los ejemplos por día**, **Visitas de los ejemplos por visitante y día**, **Minutos que dura una visita de los ejemplos** y **Llamadas de visitantes atendidas a la vez** mantienen el servidor rápido para sus empresas. Con 0 visitas por día no entra nadie. **Los buscadores pueden mostrar los ejemplos** está desactivado hasta que usted lo active.
 - Quien lleva el servidor no puede ser el propietario ni el miembro con cuyos ojos miran los visitantes.
-- Quien ha iniciado sesión en su servidor encuentra los ejemplos también en su espacio, en [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces).
+- Quien ha iniciado sesión en su servidor encuentra los ejemplos también en Yo, en [Mis lugares](https://fdittgen-png.github.io/deskilo/#/me/spaces).
 
 **Véase también:** [Diagnóstico](#diagnóstico)
 

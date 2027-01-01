@@ -103,7 +103,7 @@ begin
           ('rate_paid', v_paid_net, v_share, (v_d ->> 'percent')::numeric, v_d ->> 'category', (v_d ->> 'day')::date, v_d ->> 'for')) r (role, net, gross, percent, category, day, kind) loop
         v_line := v_d -> 'l';
         v_pairs := v_pairs || jsonb_build_array(v_line || jsonb_build_object(
-          'label', public.deposit_rate_label(v_part.role, v_paid_on, v_part.percent, nullif(v_ws.default_locale, '')),
+          'label', public.deposit_rate_label(v_part.role, v_paid_on, v_part.percent, public.document_language_for(v_ws.id, p_draft.subject_member_id)),
           'amount_cents', v_part.gross, 'vat_percent', v_part.percent, 'vat_category', v_part.category,
           'commercial', (v_line -> 'commercial') || jsonb_build_object(
             'line_id', md5('deposit_' || v_part.role || ':' || p_draft.id::text || ':' || (v_line #>> '{commercial,line_id}') || ':' || i)::uuid,

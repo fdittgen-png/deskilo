@@ -34,7 +34,7 @@ begin
   if v_amount <= 0 then
     perform public.refuse('DKQ06', jsonb_build_object('field', 'amount', 'below', v_left), 'a deposit is above zero');
   end if;
-  select public.currency_minor_digits(w.currency_code), nullif(w.default_locale, '') into v_digits, v_lang
+  select public.currency_minor_digits(w.currency_code), public.document_language_for(w.id, p_order.subject_member_id) into v_digits, v_lang
     from public.workspaces w where w.id = p_order.workspace_id;
   -- null for the words in English, whose share is written with a point
   v_word := '{"fr": "commande ", "de": "Auftrag ", "es": "pedido ", "it": "ordine "}'::jsonb ->> lower(left(coalesce(v_lang, 'en'), 2));

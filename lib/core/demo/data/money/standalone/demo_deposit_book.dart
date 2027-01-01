@@ -479,8 +479,8 @@ class DemoDepositBook {
   }
 
   /// The language a document [workspaceId] issues to [memberId] is written in, the one its paper is printed in: a line the
-  /// business adds itself reads like the words around it. '' where the business is not known. The server still writes such a
-  /// line in the language of the business, in English where the business has chosen none.
+  /// business adds itself reads like the words around it, as the server's document_language_for (1585). '' where the
+  /// business is not known.
   String languageOf(String workspaceId, String memberId) => _b.frozenLocale(workspaceId, memberId)?.language ?? '';
 
   /// The country of the business of [workspaceId], '' when it names none.

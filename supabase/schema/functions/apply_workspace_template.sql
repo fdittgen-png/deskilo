@@ -32,6 +32,7 @@ declare
   v_before jsonb;
   v_change_set jsonb;
   v_plan_result jsonb := null;
+  v_plan jsonb;
   v_tables jsonb := '{}'::jsonb;
   v_ws jsonb := '{}'::jsonb;
   v_entity jsonb;
@@ -62,17 +63,12 @@ begin
   v_selected := array(select jsonb_array_elements_text(v_compat->'selected'));
   v_snapshot := public.template_snapshot(v_tpl, p_workspace_id);
 
-  -- What the target held, and what this application changes. Reading them
-  -- asks exportData; a delegate who may configure but not export still
-  -- applies, and the record says the snapshot was not theirs to take.
-  begin
-    v_before := public.export_entities(p_workspace_id, v_selected);
-    v_change_set := public.configuration_group_states(
-      public.configuration_change_set(p_workspace_id, v_snapshot, v_selected, 'merge'));
-  exception when others then
-    v_before := jsonb_build_object('unavailable', sqlerrm);
-    v_change_set := null;
-  end;
+  -- What this application changes, as its preview said it, and what the target held. Keeping the latter asks exportData;
+  -- a delegate who may configure but not export still applies, and the record says the snapshot was not theirs to take.
+  v_change_set := public.configuration_group_states(
+    public.configuration_change_set(p_workspace_id, v_snapshot, v_selected, 'merge'));
+  v_before := case when public.has_permission(p_workspace_id, 'exportData') then public.configuration_state_of(p_workspace_id, v_selected)
+    else jsonb_build_object('unavailable', 'only an owner exports the configuration') end;
 
   v_table_entities := array(select k from unnest(v_selected) k where k <> 'floor_plan');
   if cardinality(v_table_entities) > 0 then
@@ -93,22 +89,19 @@ begin
     perform set_config('deskilo.choice_source', jsonb_build_object('source', 'saved_configuration', 'key', v_tpl.key,
       'name', v_tpl.name, 'version', v_tpl.template_version)::text, true);
     v_imported := public.import_workspace_configuration(p_workspace_id,
-      jsonb_build_object('workspace', v_ws || coalesce(
-        (select jsonb_build_object('currency_code', o.currency_code, 'country_code', o.country_code)
-           from public.workspaces o where o.id = v_tpl.owner_workspace_id),
-        -- one that belongs to nobody says in which region it is right
-        case when v_tpl.owner_workspace_id is null then jsonb_strip_nulls(jsonb_build_object(
-          'currency_code', v_tpl.regional->>'currency_code', 'country_code', v_tpl.regional->>'country_code')) end, '{}'::jsonb),
+      jsonb_build_object('workspace', v_ws || (select coalesce(jsonb_object_agg(k.key, k.value), '{}'::jsonb)
+           from jsonb_each(v_snapshot->'workspace') k where k.key in ('currency_code', 'country_code')),
         'tables', v_tables, 'holidays_here', v_snapshot->'holidays_here', 'plan_follows', 'floor_plan' = any (v_selected)), 'merge');
     perform set_config('deskilo.choice_source', '', true);
   end if;
 
   if 'floor_plan' = any (v_selected) then
+    v_plan := public.configuration_plan_here(p_workspace_id, v_snapshot->'tables'->'floor_plan', '{}'::jsonb);
     v_plan_result := public.merge_floor_plan(p_workspace_id,
-        public.template_priced_plan(v_tpl, p_workspace_id, v_snapshot->'tables'->'floor_plan'))
+        public.template_priced_plan(v_tpl, p_workspace_id, v_plan->'plan'))
       || public.template_price_outcome(v_tpl, p_workspace_id);
     -- what names a place of the plan, now that the plan stands
-    v_imported := coalesce(v_imported, '{}'::jsonb) || jsonb_build_object('refused', coalesce(v_imported->'refused', '[]'::jsonb)
+    v_imported := coalesce(v_imported, '{}'::jsonb) || jsonb_build_object('refused', coalesce(v_imported->'refused', '[]'::jsonb) || (v_plan->'lost')
       || public.configuration_lists_import(p_workspace_id, v_tables, 'merge', true));
   end if;
 

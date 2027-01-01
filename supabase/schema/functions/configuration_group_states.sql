@@ -10,6 +10,7 @@ declare
   v_groups text[];
   v_g text;
   v_items jsonb;
+  v_arriving jsonb;
   v_state text;
   v_reason text;
   v_out jsonb := '[]'::jsonb;
@@ -26,13 +27,15 @@ begin
       cross join lateral jsonb_array_elements(e.value->'items') with ordinality i(value, ord)
      where e.value->>'group' = v_g;
     v_reason := null;
-    if jsonb_array_length(v_items) = 0 then
+    select coalesce(jsonb_agg(x.value), '[]'::jsonb) into v_arriving
+      from jsonb_array_elements(v_items) x where coalesce(x.value->>'reason', '') not in ('currency', 'unlinked');
+    if jsonb_array_length(v_arriving) = 0 then
       v_state := 'matching';
-    elsif exists (select 1 from jsonb_array_elements(v_items) x where coalesce((x.value->>'attention')::boolean, false)) then
+    elsif exists (select 1 from jsonb_array_elements(v_arriving) x where coalesce((x.value->>'attention')::boolean, false)) then
       v_state := 'needs_attention';
       select string_agg(distinct x.value->>'reason', ',') into v_reason
-        from jsonb_array_elements(v_items) x where coalesce((x.value->>'attention')::boolean, false);
-    elsif not exists (select 1 from jsonb_array_elements(v_items) x where x.value->>'op' <> 'add') then
+        from jsonb_array_elements(v_arriving) x where coalesce((x.value->>'attention')::boolean, false);
+    elsif not exists (select 1 from jsonb_array_elements(v_arriving) x where x.value->>'op' <> 'add') then
       v_state := 'new';
     else
       v_state := 'change';

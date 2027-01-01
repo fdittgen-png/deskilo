@@ -43,6 +43,7 @@
   "@refusalSessionSaleHolder": {
     "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
   },
+  "refusalSessionSaleHolderLeft": "Un bono no se vende a una persona que se ha dado de baja: no puede reservar nada con él. Quítelo de la venta o elija otro cliente.",
   "refusalSessionSaleWhole": "Un bono se vende entero: uno o varios, nunca una parte.",
   "@refusalSessionSaleWhole": {
     "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"

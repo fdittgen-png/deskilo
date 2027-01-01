@@ -41,7 +41,11 @@ begin
       coalesce(v_tables->'closure_days', '[]'::jsonb) || v_days);
   end if;
   return jsonb_build_object(
-    'workspace', coalesce(p_template.configuration->'workspace', '{}'::jsonb),
+    -- the currency and the country it is right in: those of its owner, or of the region a built-in one states
+    'workspace', coalesce(p_template.configuration->'workspace', '{}'::jsonb) || jsonb_strip_nulls(coalesce(
+      (select jsonb_build_object('currency_code', o.currency_code, 'country_code', o.country_code)
+         from public.workspaces o where o.id = p_template.owner_workspace_id),
+      jsonb_build_object('currency_code', p_template.regional->>'currency_code', 'country_code', p_template.regional->>'country_code'))),
     'tables', v_tables,
     -- the days worked out for this very business, so that they are not taken for those of another country
     'holidays_here', coalesce((select jsonb_agg(e.value -> 'day') from jsonb_array_elements(v_days) e), '[]'::jsonb),

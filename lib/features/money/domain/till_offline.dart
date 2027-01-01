@@ -204,6 +204,9 @@ enum OfflineSaleReason {
   beforeSession('before_session'),
   clock('clock'),
 
+  /// A pass was in the basket, and an offline sale names nobody to hold it.
+  pass('refused:DKO07'),
+
   /// Any other answer (`session`, `refused:<code>`, one from a newer server): said plainly.
   unknown('');
 

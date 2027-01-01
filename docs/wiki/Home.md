@@ -67,10 +67,12 @@ What the product is for and what it covers, module by module; delivery status li
 
 How one person's **Me** gathers every business they belong to, and how businesses connect (organisations of houses abroad, supplier and teacher links, the public directory), drawn from the Demo's businesses: [Me space and organisations](Me-Space-and-Organisations).
 
+How **My places** is put together, and how the example businesses of a server come to stand there: [My places and the example businesses](My-Places-and-Examples).
+
 ## Build it
 
 See [CI and automation](CI-and-Automation) for merge gates, test shards, database checks, releases, artifacts, and troubleshooting.
-The Developers documentation covers **project organization as well as technical implementation**. Start with [AI project architecture](AI-Project-Architecture) for the principles, human/agent collaboration, guided delivery cycle, evidence and knowledge flows. Use the [Actor user guide and prompts](Technical-Reference#process-actors-and-role-prompts) to understand each responsibility, prepare an assignment and hand over its result. The [delivery pipeline](Delivery-Pipeline) shows how the team of agents builds and what proved itself, and the [first prompt](Agent-Team-Prompt) starts such a team in any repository.
+The Developers documentation covers **project organization as well as technical implementation**. Start with [AI project architecture](AI-Project-Architecture) for the principles, human/agent collaboration, guided delivery cycle, evidence and knowledge flows. Use the [Actor user guide and prompts](Technical-Reference#process-actors-and-role-prompts) to understand each responsibility, prepare an assignment and hand over its result. The [delivery pipeline](Delivery-Pipeline) shows how the team of agents builds and what proved itself, and the [first prompt](Agent-Team-Prompt) starts such a team in any repository. The team runs either in windows on a Mac or from an app with machines in the cloud: [Two ways of working](Two-Ways-of-Working) starts both.
 
 <table>
 <tr>

@@ -6695,17 +6695,19 @@
   "configurationNamesAPerson": "{part}, {field}: un testo nomina una persona o contiene un indirizzo, un numero o un conto. Lo tolga lì, poi salvi di nuovo.",
   "configurationNamesAPersonHere": "{field}: questo testo nomina una persona o contiene un indirizzo, un numero o un conto. Lo tolga qui sopra, poi salvi di nuovo.",
   "configurationPreviewStays": "Ciò che questa attività ha con lo stesso nome resta com'è. Dopo legge che cosa non è arrivato.",
-  "configurationRefusedPricesFile": "I prezzi non sono stati applicati: questo file è in {source} e questa impresa conta in {target}.",
-  "configurationRefusedPricesTemplate": "I prezzi non sono stati applicati: questo modello è in {source} e questa impresa conta in {target}.",
-  "configurationRefusedTaxFile": "Le aliquote IVA non sono state applicate: paese di questo file: {source}; paese di questa impresa: {target}.",
-  "configurationRefusedTaxTemplate": "Le aliquote IVA non sono state applicate: paese di questo modello: {source}; paese di questa impresa: {target}.",
+  "configurationRefusedPricesFile": "I prezzi non vengono applicati: questo file è in {source} e questa impresa conta in {target}.",
+  "configurationRefusedPricesTemplate": "I prezzi non vengono applicati: questo modello è in {source} e questa impresa conta in {target}.",
+  "configurationRefusedTaxFile": "Le aliquote IVA non vengono applicate: paese di questo file: {source}; paese di questa impresa: {target}.",
+  "configurationRefusedTaxTemplate": "Le aliquote IVA non vengono applicate: paese di questo modello: {source}; paese di questa impresa: {target}.",
   "configurationRefusedTitle": "Non applicato",
   "configurationRowChangedHere": "{part}: «{name}» è stato modificato qui. Questo resta com'è: {fields}.",
   "configurationRowClash": "{part}: «{name}» resta com'è. Questa attività ha già il suo con questo nome.",
+  "configurationRowCurrency": "{part}: «{name}» non arriva. Il suo prezzo è in un'altra valuta.",
   "configurationRowKeptHere": "{part}: ciò che questa attività ha indicato resta com'è.",
   "configurationRowNumberDate": "{part}, {name}: i numeri emessi qui mostrano più parti della data rispetto alla configurazione, quindi un numero potrebbe ripetersi. Dia prima qui un altro prefisso a questa serie; fino ad allora questo gruppo non viene applicato.",
   "configurationRowNumberPair": "{part}, {name}: nella configurazione i numeri ricominciano più spesso di quanto mostrino la data, quindi un numero potrebbe ripetersi. Questo gruppo non viene applicato.",
   "configurationRowOther": "{part}: «{name}» è da controllare.",
+  "configurationRowUnlinked": "{part}: «{name}» non arriva. Ciò a cui si riferisce non esiste qui.",
   "configurationStillToDo": "Ancora da fare qui",
   "configureWorkspaceTitle": "Configurare lo spazio",
   "connectionCancelled": "Nel frattempo l’account è cambiato, quindi questa risposta è stata scartata.",
@@ -19139,6 +19141,7 @@
   "lexiconWordWorkshops": "Laboratori",
   "libraryAppliedChanges": "{count, plural, one{1 modifica applicata.} other{{count} modifiche applicate.}}",
   "libraryApplyChanges": "{count, plural, =0{Niente selezionato} one{Applica 1 modifica} other{Applica {count} modifiche}}",
+  "libraryApplyFailed": "Non è stato possibile applicarlo, e la sua attività resta com'era. Scelga meno parti o riprovi più tardi.",
   "libraryCarriesSettings": "con le sue impostazioni",
   "libraryComesAgain": "Rinominato o rimosso qui: {names}. Se seleziona questa parte, arriva di nuovo, accanto a ciò che ha già.",
   "libraryConfirmSensitive": "Questo modifica: {groups}. Applicare?",
@@ -27828,6 +27831,7 @@
   "@refusalSessionSaleHolder": {
     "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
   },
+  "refusalSessionSaleHolderLeft": "Un carnet non si vende a una persona che se n'è andata: non può prenotare nulla. Lo tolga dalla vendita o scelga un altro cliente.",
   "refusalSessionSaleReason": "Indica il motivo: una vendita a credito o un'assegnazione ha bisogno di un motivo.",
   "refusalSessionSaleRefused": "Questo prodotto di sessioni non può essere venduto o assegnato qui.",
   "refusalSessionSaleWhole": "Un carnet si vende intero: uno o più, mai una parte.",
@@ -40300,6 +40304,7 @@
   "@tillOfflineReasonOther": {
     "description": "#4373 why the server refused an offline sale: Other"
   },
+  "tillOfflineReasonPass": "Contiene un carnet, e nessuno era indicato per usarlo.",
   "tillOfflineReasonPrice": "Il prezzo è cambiato più di quanto consentito.",
   "@tillOfflineReasonPrice": {
     "description": "#4373 why the server refused an offline sale: Price"

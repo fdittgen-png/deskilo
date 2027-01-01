@@ -3,6 +3,7 @@
 *How it fits together*
 - [Interactive studio tour](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/)
 - [Me space and organisations](Me-Space-and-Organisations)
+- [My places and the example businesses](My-Places-and-Examples)
 
 *User documentation* — on the guide site
 - [User guide](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/en.html) 🇬🇧
@@ -18,6 +19,7 @@
 
 *Developers — project organization and implementation*
 
+- [Two ways of working: the Claude app and the Claude CLI](Two-Ways-of-Working)
 - [Session skills: after a restart, start here](Session-Skills)
 - [Actor user guide and prompts](Technical-Reference#process-actors-and-role-prompts)
 - [AI project architecture](AI-Project-Architecture)

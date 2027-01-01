@@ -84,6 +84,7 @@ class ConfigurationRefusal {
     this.target = '',
     this.name = '',
     this.field = '',
+    this.group = '',
   });
 
   final String entity;
@@ -92,6 +93,9 @@ class ConfigurationRefusal {
   final String target;
   final String name;
   final String field;
+
+  /// The part of a saved configuration a person ticks that it belongs to, as the preview names it; empty elsewhere.
+  final String group;
 
   /// Whether it only waits for something said here, such as a price, a yes or the closing days: nothing went wrong then.
   bool get isToDo => switch (code) {
@@ -115,6 +119,7 @@ class ConfigurationRefusal {
       target: r.stringOr('target'),
       name: r.stringOr('name'),
       field: r.stringOr('field'),
+      group: r.stringOr('group'),
     );
   }
 
@@ -160,10 +165,11 @@ class ConfigurationRefusal {
       other.source == source &&
       other.target == target &&
       other.name == name &&
-      other.field == field;
+      other.field == field &&
+      other.group == group;
 
   @override
-  int get hashCode => Object.hash(entity, code, source, target, name, field);
+  int get hashCode => Object.hash(entity, code, source, target, name, field, group);
 
   @override
   String toString() => 'ConfigurationRefusal($entity, ${code.name}, $source → $target, $name, $field)';

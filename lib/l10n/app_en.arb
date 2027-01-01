@@ -18586,7 +18586,7 @@
   "@configurationPreviewStays": {
     "description": "Restore preview: rows of the same name stay, and the answer tells what stayed out"
   },
-  "configurationRefusedPricesFile": "Prices were not applied: this file is in {source} and this business counts in {target}.",
+  "configurationRefusedPricesFile": "Prices are not applied: this file is in {source} and this business counts in {target}.",
   "@configurationRefusedPricesFile": {
     "description": "#4028 A restored file counts in another currency; source and target are currency codes (EUR, GBP)",
     "placeholders": {
@@ -18598,7 +18598,7 @@
       }
     }
   },
-  "configurationRefusedPricesTemplate": "Prices were not applied: this template is in {source} and this business counts in {target}.",
+  "configurationRefusedPricesTemplate": "Prices are not applied: this template is in {source} and this business counts in {target}.",
   "@configurationRefusedPricesTemplate": {
     "description": "#4028 An applied template counts in another currency; source and target are currency codes (EUR, GBP)",
     "placeholders": {
@@ -18610,7 +18610,7 @@
       }
     }
   },
-  "configurationRefusedTaxFile": "Tax rates were not applied: this file is from {source} and this business is in {target}.",
+  "configurationRefusedTaxFile": "Tax rates are not applied: this file is from {source} and this business is in {target}.",
   "@configurationRefusedTaxFile": {
     "description": "#4028 A restored file comes from another country; source and target are country names",
     "placeholders": {
@@ -18622,7 +18622,7 @@
       }
     }
   },
-  "configurationRefusedTaxTemplate": "Tax rates were not applied: this template is from {source} and this business is in {target}.",
+  "configurationRefusedTaxTemplate": "Tax rates are not applied: this template is from {source} and this business is in {target}.",
   "@configurationRefusedTaxTemplate": {
     "description": "#4028 An applied template comes from another country; source and target are country names",
     "placeholders": {
@@ -18656,6 +18656,18 @@
   "configurationRowClash": "{part}: “{name}” stays as it is. This business has its own of this name.",
   "@configurationRowClash": {
     "description": "Preview: a row stays because the business has its own of the name",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowCurrency": "{part}: “{name}” is left out. It is priced in another currency.",
+  "@configurationRowCurrency": {
+    "description": "Preview: a row stays out because its price is in another currency",
     "placeholders": {
       "part": {
         "type": "String"
@@ -18701,6 +18713,18 @@
   "configurationRowOther": "{part}: “{name}” needs a look.",
   "@configurationRowOther": {
     "description": "Preview: a row needs a look for a reason this app does not know",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowUnlinked": "{part}: “{name}” is left out. What it refers to is not here.",
+  "@configurationRowUnlinked": {
+    "description": "Preview: a row stays out because what it refers to is not here",
     "placeholders": {
       "part": {
         "type": "String"
@@ -49309,6 +49333,10 @@
       }
     }
   },
+  "libraryApplyFailed": "It could not be applied, and your business stays as it was. Choose fewer parts, or try again later.",
+  "@libraryApplyFailed": {
+    "description": "Shown when applying a saved configuration was refused; nothing was written"
+  },
   "libraryCarriesSettings": "with its settings",
   "@libraryCarriesSettings": {
     "description": "Appended to a template card's plan counts when the template also carries configuration (hours, prices, rules) (#1280)"
@@ -76790,6 +76818,10 @@
   "refusalSessionSaleHolder": "A pass is sold to the person who will hold it: choose the customer first.",
   "@refusalSessionSaleHolder": {
     "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
+  },
+  "refusalSessionSaleHolderLeft": "A pass is not sold to somebody who left: they can book nothing with it. Take it off the sale, or choose another customer.",
+  "@refusalSessionSaleHolderLeft": {
+    "description": "#5649 a pass rung up at the till for a customer who left the business (DKO07 holder_left, 1586)"
   },
   "refusalSessionSaleReason": "Say why: a sale on credit or a grant needs a reason.",
   "@refusalSessionSaleReason": {
@@ -108508,6 +108540,10 @@
   "tillOfflineReasonOther": "The till rules refused it.",
   "@tillOfflineReasonOther": {
     "description": "#4373 why the server refused an offline sale: Other"
+  },
+  "tillOfflineReasonPass": "It holds a pass, and nobody was named to hold it.",
+  "@tillOfflineReasonPass": {
+    "description": "#5649 why the server refused an offline sale: it holds a pass, which needs a named customer; stands inside tillOfflineReportRefused"
   },
   "tillOfflineReasonPrice": "The price changed by more than is allowed.",
   "@tillOfflineReasonPrice": {

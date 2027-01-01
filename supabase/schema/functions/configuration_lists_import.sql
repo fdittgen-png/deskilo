@@ -61,16 +61,7 @@ begin
       for v_m in select jsonb_array_elements_text(v_d->'kept') loop
         v_out := v_out || jsonb_build_object('entity', v_spec->>'entity', 'code', 'changed_here', 'name', v_name, 'field', v_m, 'reason', 'it was changed here and in the configuration; what stands here stays');
       end loop;
-      for v_m in select jsonb_array_elements_text(v_d->'missing') loop
-        -- what keeps an offer switched off is named every time; any other missing reference once, when the row arrives
-        continue when v_d->>'op' = 'clash' or v_d->>'op' not in ('add', 'refuse') and v_m not in ('price', 'no_price', 'activities', 'covers', 'service');
-        v_out := v_out || jsonb_build_object('entity', v_spec->>'entity', 'code', case v_m when 'price' then 'currency' when 'no_price' then 'price' when 'vat_rate' then 'vat_rate' when 'purchase_vat_rate' then 'vat_rate' when 'rate' then 'country' else 'unlinked' end,
-          'name', v_name, 'field', case v_m when 'no_price' then 'price' else v_m end, 'reason', case v_m when 'price' then format('the configuration is priced in %s and this business in %s; give it a price here', v_row->>'currency',
-              (select currency_code from public.workspaces where id = p_workspace_id))
-            when 'no_price' then 'the configuration states no price; give it one here'
-            when 'rate' then 'its tax rates are those of another country; state them here'
-            when 'vat_rate' then 'this business has no such tax rate' when 'purchase_vat_rate' then 'this business has no such tax rate' else 'what it refers to did not arrive; choose it here' end);
-      end loop;
+      v_out := v_out || public.configuration_row_lost(p_workspace_id, v_spec->>'entity', v_name, v_row->>'currency', v_d->>'op', v_d->'missing');
     end loop;
     -- a source priced in another currency says nothing about which offers of this business still stand
     if p_mode = 'mirror' and v_table in ('services', 'session_entitlement_products', 'guest_pass_offers', 'charge_codes')
