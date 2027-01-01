@@ -202,6 +202,22 @@ void main() {
     await _expectRemindOnRow(tester, findsOneWidget);
   });
 
+  testWidgets('the desk table has a column for what goes with a state only where something does, and the action stands '
+      'under its head', (tester) async {
+    final details = find.textContaining(RegExp(r'^details$', caseSensitive: false));
+    await _home(tester, _sold(_dayAfter), _dayAfter, wide: true);
+    expect(details, findsNothing, reason: 'no customer has anything to say there');
+    final head = find.textContaining(RegExp(r'^to do$', caseSensitive: false)).last;
+    expect(
+      tester.getTopLeft(find.widgetWithText(FilledButton, 'Remind').last).dx,
+      moreOrLessEquals(tester.getTopLeft(head).dx, epsilon: 1),
+    );
+    await _byInvoice(tester);
+    expect(details, findsNothing);
+    await _home(tester, _sold(_dueDay, open: 4000), _dueDay, wide: true);
+    expect(details, findsOneWidget);
+  });
+
   testWidgets('the customer page: no reminder on the due day, one the day '
       'after', (tester) async {
     await _customer(tester, _sold(_dueDay), _dueDay);
@@ -231,12 +247,12 @@ void main() {
     await _home(tester, part, _dueDay, wide: false);
     await _byInvoice(tester);
     expect(_chips(tester, 'invoicing-row-sold'), [(words, StatusTone.neutral)]);
-    // The desk says the same in two pieces that wrap.
+    // The desk says the same: the state is its one pill, the payment a word beside it.
     await _home(tester, part, _dueDay, wide: true);
     await _byInvoice(tester);
     expect(_chips(tester, 'invoicing-state-sold'), [
       ('Due today', StatusTone.neutral),
-      ('Partly paid · €40.00 open', StatusTone.neutral),
     ]);
+    expect(tester.widget<Text>(_k('invoicing-state-detail-sold')).data, 'Partly paid · €40.00 open');
   });
 }

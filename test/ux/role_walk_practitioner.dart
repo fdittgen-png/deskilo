@@ -73,10 +73,10 @@ final practitionerWalks = [
     'a room with its capacity',
     row: 'lib/features/sessions/presentation/session_rooms_screen.dart::SessionRoomEditor.open::showAppFormSheet>SessionRoomKindField',
     page: '/sessions/rooms',
-    taps: const ['session-room-open-demo-room-studio'],
+    taps: const ['session-room-open-demo-class-room-studio'],
     facts: (app) async {
       final all = await app.app.read(sessionResourceRepositoryProvider).rooms(app.workspace.id);
-      final room = all.firstWhere((r) => r.id == 'demo-room-studio');
+      final room = all.firstWhere((r) => r.id == 'demo-class-room-studio');
       return [room.name, room.kind, 'line:${room.capacity}'];
     },
     last: 'session-room-save',

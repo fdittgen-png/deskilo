@@ -156,6 +156,9 @@ String _aside(
   ],
 });
 
+/// The network as it is without a test's stand-in.
+class _RealNetwork extends HttpOverrides {}
+
 void main() {
   group('a part with a known entry', () {
     test('is reported once, and not again the next day', () async {
@@ -336,14 +339,18 @@ void main() {
       final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
       final closed = <Future<void>>[];
       server.listen((socket) => closed.add(socket.drain<void>()));
-      await expectLater(
-        sendPatiently(
-          Uri.parse('http://127.0.0.1:${server.port}/'),
-          '{}',
-          limit: const Duration(milliseconds: 200),
-          pause: Duration.zero,
+      // a real connection, also when a widget test ran before in the same process and left its stand-in for the network
+      await HttpOverrides.runWithHttpOverrides(
+        () => expectLater(
+          sendPatiently(
+            Uri.parse('http://127.0.0.1:${server.port}/'),
+            '{}',
+            limit: const Duration(milliseconds: 200),
+            pause: Duration.zero,
+          ),
+          throwsA(isA<NotAsked>()),
         ),
-        throwsA(isA<NotAsked>()),
+        _RealNetwork(),
       );
       expect(closed, hasLength(3));
       await Future.wait(closed).timeout(const Duration(seconds: 10));

@@ -107,13 +107,15 @@ select pg_temp.q(1, format('select public.set_price_rule_lines_v1(%L, %L, %L, %L
 
 
 -- ── before: what the customer 211 has ───────────────────────────────────────────────────────────────────────────────
--- a and b were in the month before, c and d are in this one; d is going on now
+-- a and b were in the month before, c and d are in this one, whatever the day and the hour: d is going on now and begins no
+-- earlier than the month does, and c is on a day that is not today
 create temp table rent (k text, id uuid);
 insert into rent values
   ('a', pg_temp.hall(211, (pg_temp.month(1) || '-15 10:00+00')::timestamptz)),
   ('b', pg_temp.hall(211, (pg_temp.month(1) || '-16 10:00+00')::timestamptz)),
-  ('c', pg_temp.hall(211, (pg_temp.month(0) || '-15 03:00+00')::timestamptz)),
-  ('d', pg_temp.hall(211, date_trunc('minute', now()) - interval '10 minutes'));
+  ('c', pg_temp.hall(211, (pg_temp.month(0) || case extract(day from public.workspace_today(pg_temp.u(101))) when 15 then '-20' else '-15' end || ' 03:00+00')::timestamptz)),
+  ('d', pg_temp.hall(211, greatest(date_trunc('minute', now()) - interval '10 minutes',
+    (pg_temp.month(0) || '-01')::timestamp at time zone (select w.timezone from public.workspaces w where w.id = pg_temp.u(101)))));
 create function pg_temp.rent(p text) returns uuid language sql security definer as $$ select id from rent where k = p $$;
 create temp table before as
 select pg_temp.own_invoice(211, pg_temp.rent('a'), 901) as invoice,

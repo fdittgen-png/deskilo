@@ -34,6 +34,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 final _en = AppLocalizationsEn();
 
@@ -141,6 +142,9 @@ Future<(FakeCustomerOrderRepository, FakeBillingCustomerRepository, String)> _op
 OrderPayment _payment(Map<String, Object?> json) => OrderPayment.fromJson(JsonReader.of(json));
 
 void main() {
+  // the list measures its columns: in the test font every letter is a square and no column but the first has room
+  setUpAll(loadRealFonts);
+
   test('the header reads and writes the method by its word; null writes none', () {
     const header = CustomerOrderHeader({'payment_method': 'card'});
     expect(header.paymentMethod, PaymentMethod.card);

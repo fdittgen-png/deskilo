@@ -125,8 +125,8 @@ void main() {
       practitioner: 'Inès Morel',
     );
     demoRoomsReservedOf(fixture.money).kept.addAll([
-      (workspaceId: _ws, roomId: 'demo-room-studio', details: held('kept', RoomReservationState.reserved)),
-      (workspaceId: _ws, roomId: 'demo-room-studio', details: held('off', RoomReservationState.cancelled)),
+      (workspaceId: _ws, roomId: 'demo-class-room-studio', details: held('kept', RoomReservationState.reserved)),
+      (workspaceId: _ws, roomId: 'demo-class-room-studio', details: held('off', RoomReservationState.cancelled)),
       (workspaceId: _ws, roomId: 'demo-room-cabin', details: held('cabin', RoomReservationState.reserved)),
     ]);
     final studio = placeOf(await week(), DemoSpace.studio);
@@ -136,7 +136,7 @@ void main() {
 
   test('a class room moved to another place is found there', () async {
     demoClassesOf(fixture.money).roomsKept = () async => const [
-      SessionRoom(id: 'demo-room-studio', name: 'Studio Lumière', place: (kind: 'office', id: DemoSpace.meetingRoom)),
+      SessionRoom(id: 'demo-class-room-studio', name: 'Studio Lumière', place: (kind: 'office', id: DemoSpace.meetingRoom)),
     ];
     final use = await week();
     expect(placeOf(use, DemoSpace.studio).rooms, isEmpty);

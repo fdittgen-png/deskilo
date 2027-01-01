@@ -259,8 +259,8 @@ class _TraceTable extends StatelessWidget {
         RecordColumn(
           id: 'time',
           label: l10n.measureDimensionTime,
+          kind: RecordColumnKind.date,
           flex: 2,
-          sample: '0000-00-00 00:00:00',
           sortKey: (e) => e.ts,
           cell: (_, e) => Text(_traceTime(e.ts)),
         ),

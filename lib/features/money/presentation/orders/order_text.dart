@@ -96,7 +96,27 @@ String stillToDeliverText(AppLocalizations l10n, GoodsCount count) => count.coun
     ? l10n.salesLinesStillToDeliver(count.left, count.ordered)
     : l10n.salesStillToDeliver(count.left, count.ordered);
 
-/// The state of [o] in its list: the draft of an amended order, else where the order stands, else its stored state.
+/// The state of [o] in the table of the orders, in one short word: what is delivered and what is to pay have their own
+/// columns there. An order of which nothing is left to do is done; a closed rest is said until the invoice stands.
+StatusChip orderStateChip(AppLocalizations l10n, CustomerOrder o, {required bool deliveriesOn}) {
+  if (o.amendment case final next?) {
+    return StatusChip(
+      label: l10n.salesRevisionInDraft('${next.revision}'),
+      tone: statusToneOf(InvoiceStatusKind.draft),
+    );
+  }
+  final done = orderStanding(o, deliveriesOn: deliveriesOn)?.done ?? false;
+  return StatusChip(
+    label: done
+        ? l10n.orderStandDone
+        : o.status == OrderStatus.confirmed && o.closed != null
+        ? l10n.orderRestClosed
+        : orderStatusLabel(l10n, o.status),
+    tone: _statusTone(o.status),
+  );
+}
+
+/// The state of [o] on its card, as its page says it: the draft of an amended order, else where the order stands, else its stored state.
 StatusChip orderRowChip(BuildContext context, CustomerOrder o, {required bool deliveriesOn}) {
   final l10n = context.l10n;
   final standing = orderStandingText(context, o, deliveriesOn: deliveriesOn);

@@ -750,7 +750,9 @@ void main() {
       final (orders, app) = await _app({WorkspacePermission.managePurchases});
       await tester.pumpWidget(app);
       await _settle(tester);
-      expect(find.textContaining('1 line · €18.00'), findsOneWidget, reason: 'the list tells one draft from another');
+      final number = tester.widget<Text>(find.byKey(const ValueKey('purchase-order-number-2026-0001')));
+      expect(number.data, 'Draft', reason: 'the row of a draft says that it has no number yet; what it comes to has its column');
+      expect(find.text('€18.00'), findsWidgets);
       await openOrder(tester, '2026-0001');
       final line = find.byKey(ValueKey('purchase-order-lines-${orders.orders.single.reference}'));
       for (final text in ['Paper towels', '12', '€1.50', '€18.00', 'Price before VAT']) {
@@ -763,7 +765,7 @@ void main() {
       expect(
         find.descendant(of: find.byType(PurchaseOrderRecord), matching: find.textContaining('1 line · €18.00')),
         findsNWidgets(2),
-        reason: 'the title and the page name the draft as the list does',
+        reason: 'the title and the page tell one draft from another',
       );
     });
 

@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 /// Three invoices across three months for two members, in a deliberately
 /// unsorted issue order.
@@ -72,6 +73,9 @@ double _rowY(WidgetTester tester, String id) =>
     tester.getTopLeft(find.byKey(ValueKey('records-row-$id'))).dy;
 
 void main() {
+  // the table measures its values: in the app's font, as at a desk
+  setUpAll(loadRealFonts);
+
   testWidgets(
       'the register lists every invoice by date, newest first, and sums '
       'them; tapping the date header flips the order', (tester) async {

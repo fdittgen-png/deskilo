@@ -24,8 +24,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 void main() {
+  // the table measures its values: in the app's font, as at a desk
+  setUpAll(loadRealFonts);
   for (final (width, rail, beside) in [
     (1920.0, false, true),
     (1440.0, false, true),

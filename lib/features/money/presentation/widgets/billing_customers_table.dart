@@ -201,11 +201,10 @@ class BillingCustomersTable extends StatelessWidget {
     RecordColumn(
       id: 'vat',
       label: l10n.billingCustomerVatId,
+      kind: RecordColumnKind.documentNumber,
       flex: 3,
       staysBeside: false,
       shownFrom: WindowClass.expanded,
-      // a number is read whole: the column gives way before it is broken
-      sample: 'NL123456789B01',
       cell: (_, p) => Text(p.draft.vatId),
     ),
     RecordColumn(

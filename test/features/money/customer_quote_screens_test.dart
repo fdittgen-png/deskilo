@@ -47,6 +47,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 final _en = AppLocalizationsEn();
 final _now = DateTime(2026, 11, 21);
@@ -321,6 +322,9 @@ class _TooSlow extends FakeCustomerQuoteRepository {
 }
 
 void main() {
+  // the table measures its values: in the app's font, as at a desk
+  setUpAll(loadRealFonts);
+
   testWidgets('the list shows each quote with its reference, status and the '
       'amount its sent revision froze', (tester) async {
     await _open(tester, const CustomerQuotesScreen());
@@ -345,7 +349,8 @@ void main() {
     final draft = find.byKey(const ValueKey('quote-row-quote-2'));
     expect(find.descendant(of: sent, matching: find.textContaining('QUO-0001')), findsOneWidget);
     expect(find.descendant(of: sent, matching: find.textContaining('144')), findsOneWidget);
-    expect(find.descendant(of: draft, matching: find.text('QUO-0002 · Atelier Lumi')), findsOneWidget);
+    expect(find.descendant(of: draft, matching: find.text('QUO-0002 ·')), findsOneWidget);
+    expect(find.descendant(of: draft, matching: find.text('Atelier Lumi')), findsOneWidget);
     // the state is its chip on the card, as on the row, and is said once
     expect(
       find.descendant(of: sent, matching: find.widgetWithText(StatusChip, _en.quoteStatusSent)),

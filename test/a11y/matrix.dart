@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../helpers/records_desk.dart' show RecordsDesk;
 import '../helpers/screens/accessories_screen.dart' show pumpAccessories;
 import '../helpers/screens/calendar_hub.dart' as calendar;
 import '../helpers/screens/directory_screen.dart'
@@ -32,6 +33,7 @@ import '../helpers/screens/me_rows.dart'
 import '../helpers/screens/members_screen.dart' show pumpMembers;
 import '../helpers/screens/money_faces.dart' show pumpFaces;
 import '../helpers/screens/onboarding_layout.dart' show pumpOnboardingLayout;
+import '../helpers/screens/records_desks.dart';
 import '../helpers/screens/reserve_hub.dart' show pumpHub;
 import '../helpers/screens/settings_sections.dart' show pumpSettingsAs;
 import '../helpers/screens/signin.dart' show pumpSignIn;
@@ -39,12 +41,14 @@ import '../helpers/screens/validation_settings.dart'
     show pumpValidationSettings;
 import '../helpers/screens/workspace_settings_screen.dart' show pumpWorkspaceSettings;
 
-/// The eight conditions the product claims to support: 360 dp (the phone
+/// The nine conditions the product claims to support: 360 dp (the phone
 /// most members hold), a wide web/tablet surface, twice the text size,
 /// Tab traversal, Flutter's WCAG guidelines (tap targets, labels,
 /// contrast as rendered), the same final state with motion off, (#4022) the
-/// same guidelines in the dark theme, and (#2601) the screen narrowed to a
-/// phone in each of the other four languages.
+/// same guidelines in the dark theme, (#2601) the screen narrowed to a
+/// phone in each of the other four languages, and (#5831) a desk of records
+/// with the longest it has to hold at 320 to 1280 px, text at 100 and 200 %,
+/// in German and French: nothing that is read whole is broken or cut.
 /// `test/i18n/screen_locales_test.dart` walks [locales]; it is the only
 /// list of those screens now, so a screen is added once, here.
 enum MatrixAxis {
@@ -56,11 +60,15 @@ enum MatrixAxis {
   reducedMotion,
   dark,
   locales,
+  records,
 }
 
 /// A screen pump for the locale axis: it takes the viewport its own helper
 /// chooses (the helper builds every row); the walker narrows it afterwards.
 typedef ScreenPump = Future<void> Function(WidgetTester tester);
+
+const _noRecords = 'no desk of records of its own; the list of those that are '
+    'walked: #5831 (2027-01-01)';
 
 const _noLocaleWalk = 'not walked in the other four languages yet, an open '
     'gap rather than a claim — #2601 (2026-10-15)';
@@ -74,13 +82,14 @@ class MatrixRow {
     this.screen, {
     this.pump,
     this.localePump,
+    this.records,
     Set<MatrixAxis> axes = const {},
     Map<MatrixAxis, String> gaps = const {},
   })  : _axes = axes,
         _gaps = gaps,
         assert(
           MatrixAxis.values
-              .where((a) => a != MatrixAxis.locales)
+              .where((a) => a != MatrixAxis.locales && a != MatrixAxis.records)
               .every((a) => axes.contains(a) ^ gaps.containsKey(a)),
           '$screen: every axis is measured or carries a reason, never both '
           'and never neither',
@@ -89,6 +98,21 @@ class MatrixRow {
           !axes.contains(MatrixAxis.locales) &&
               !gaps.containsKey(MatrixAxis.locales),
           '$screen: the locale axis is declared by [localePump], not by hand',
+        ),
+        assert(
+          !axes.contains(MatrixAxis.records) &&
+              !gaps.containsKey(MatrixAxis.records),
+          '$screen: the records axis is declared by [records], not by hand',
+        );
+
+  /// A desk of records of which only its table is walked so far.
+  MatrixRow.recordsDesk(String screen, RecordsDesk<Object?> records)
+      : this(
+          screen,
+          records: records,
+          gaps: {
+            for (final axis in _all) axis: 'only what its table keeps whole is walked so far: #5831 (2027-01-01)',
+          },
         );
 
   /// The screen's name, as it appears in a failure.
@@ -100,16 +124,27 @@ class MatrixRow {
   /// How to build it for the locale axis. Null: the axis is an open gap.
   final ScreenPump? localePump;
 
+  /// The screen as a desk of records, with the longest it has to hold. Null:
+  /// it has none.
+  final RecordsDesk<Object?>? records;
+
   final Set<MatrixAxis> _axes;
   final Map<MatrixAxis, String> _gaps;
 
   /// The axes asserted for this screen, and why each other one is not. The
-  /// locale axis follows [localePump]: measured when there is one, a dated
-  /// gap when there is not, so no row can omit it silently.
-  Set<MatrixAxis> get axes =>
-      {..._axes, if (localePump != null) MatrixAxis.locales};
-  Map<MatrixAxis, String> get gaps =>
-      {..._gaps, if (localePump == null) MatrixAxis.locales: _noLocaleWalk};
+  /// locale axis follows [localePump] and the records axis [records]:
+  /// measured when there is one, a dated gap when there is not, so no row can
+  /// omit it silently.
+  Set<MatrixAxis> get axes => {
+        ..._axes,
+        if (localePump != null) MatrixAxis.locales,
+        if (records != null) MatrixAxis.records,
+      };
+  Map<MatrixAxis, String> get gaps => {
+        ..._gaps,
+        if (localePump == null) MatrixAxis.locales: _noLocaleWalk,
+        if (records == null) MatrixAxis.records: _noRecords,
+      };
 
   bool covers(MatrixAxis axis) => axes.contains(axis);
 
@@ -118,6 +153,7 @@ class MatrixRow {
         screen,
         pump: pump,
         localePump: localePump,
+        records: records,
         axes: _axes,
         gaps: _gaps,
       );
@@ -223,6 +259,7 @@ final List<MatrixRow> _rows = [
   // viewport. The redesigned settings distinguish personal and workspace
   // tasks; both scopes and the reports destination need their own row.
   MatrixRow('Members',
+      records: membersDesk,
       pump: (t, size) async {
         // A records table reads its saved columns from the preferences.
         SharedPreferences.setMockInitialValues({});
@@ -259,6 +296,17 @@ final List<MatrixRow> _rows = [
   MatrixRow('Me › Home', pump: pumpMeHome, axes: _all),
   MatrixRow('Me › To pay', pump: pumpMeToPay, axes: _all),
   MatrixRow('Me › Invoices', pump: pumpMeInvoices, axes: _all),
+  // #5831 — the desks of records, one row each.
+  MatrixRow.recordsDesk('Invoice register', invoiceRegisterDesk),
+  MatrixRow.recordsDesk('Invoicing › Invoices', invoicingDesk),
+  MatrixRow.recordsDesk('Invoicing › Customers', invoicingCustomersDesk),
+  MatrixRow.recordsDesk('Purchases', purchasesDesk),
+  MatrixRow.recordsDesk('Purchase orders', purchaseOrdersDesk),
+  MatrixRow.recordsDesk('Purchase approvals', purchaseApprovalsDesk),
+  MatrixRow.recordsDesk('Sales orders', salesOrdersDesk),
+  MatrixRow.recordsDesk('Sales orders › Left to deliver', orderBacklogDesk),
+  MatrixRow.recordsDesk('Quotes', quotesDesk),
+  MatrixRow.recordsDesk('Suppliers', suppliersDesk),
 ];
 
 /// Rows whose [axis] is asserted somewhere in this folder.

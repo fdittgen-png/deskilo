@@ -166,6 +166,7 @@ class _SuppliersTable extends StatelessWidget {
         RecordColumn(
           id: 'teachers',
           label: l10n.sessionFeesTeachers,
+          rank: 2,
           flex: 3,
           sortKey: (s) => s.teachers.join(', '),
           cell: (_, s) => Text(s.teachers.join(', '), overflow: TextOverflow.ellipsis),
@@ -173,6 +174,8 @@ class _SuppliersTable extends StatelessWidget {
         RecordColumn(
           id: 'state',
           label: l10n.sessionFeesState,
+          kind: RecordColumnKind.state,
+          rank: 0,
           flex: 3,
           sortKey: (s) => standing(s).index,
           cell: (_, s) => StatusChip(label: feeStandingWord(l10n, standing(s)), tone: feeStandingTone(standing(s))),
@@ -180,7 +183,8 @@ class _SuppliersTable extends StatelessWidget {
         RecordColumn(
           id: 'open',
           label: l10n.sessionFeesToSettleColumn,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 1,
           flex: 2,
           sortKey: (s) => of(s)?.toSettle.length ?? 0,
           cell: (_, s) => Text('${of(s)?.toSettle.length ?? ''}'),
@@ -188,7 +192,8 @@ class _SuppliersTable extends StatelessWidget {
         RecordColumn(
           id: 'total',
           label: l10n.counterSaleTotalLabel,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 2,
           sortKey: (s) => of(s)?.totalMinor ?? 0,
           cell: (_, s) => Text(total(s)),
