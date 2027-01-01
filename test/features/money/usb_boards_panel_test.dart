@@ -250,4 +250,73 @@ void main() {
       expect(shown(), BoardAction.install);
     },
   );
+
+  group('#5257 a board that has not shown yet that it works', () {
+    final kept = BoardInstallRecord(
+      port: _path,
+      action: BoardAction.update,
+      profile: 'ideaspark_st7789_v1',
+      version: '1.6.0',
+      mac: '24:0a:c4:12:34:56',
+      backup: 'held.bin',
+      backupAt: DateTime(2026, 12, 18, 9),
+    );
+
+    for (final size in const [Size(390, 2400), Size(1440, 1600)]) {
+      Future<void> tap(WidgetTester tester, String key) async {
+        await tester.ensureVisible(find.byKey(ValueKey(key)));
+        await tester.tap(find.byKey(ValueKey(key)));
+        await tester.pumpAndSettle();
+      }
+
+      Future<FakeInstaller> pump(WidgetTester tester, List<BoardInstallRecord> unproven) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final installer = FakeInstaller()..unproven = unproven;
+        await _pump(tester, installs: true, installer: installer);
+        await tester.pumpAndSettle();
+        return installer;
+      }
+
+      testWidgets('offers Restore on its port, which puts back what it held, at ${size.width.toInt()}', (tester) async {
+        final installer = await pump(tester, [kept]);
+        expect(find.byKey(const ValueKey('devices-usb-kept-$_path')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tap(tester, 'devices-usb-restore-$_path');
+        await tap(tester, 'board-install-start');
+        expect(installer.restored, [(_path, kept)]);
+        Navigator.of(tester.element(find.byType(BoardInstallTask))).pop();
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('devices-usb-kept-$_path')), findsNothing);
+      });
+
+      testWidgets('is settled when the person says it works, at ${size.width.toInt()}', (tester) async {
+        final installer = await pump(tester, [kept]);
+        await tap(tester, 'devices-usb-works-$_path');
+        expect(installer.worked, [kept.mac]);
+        expect(find.byKey(const ValueKey('devices-usb-restore-$_path')), findsNothing);
+      });
+    }
+
+    testWidgets('says nothing on the port of another board', (tester) async {
+      await _pump(
+        tester,
+        installs: true,
+        installer: FakeInstaller()
+          ..unproven = [
+            BoardInstallRecord(
+              port: '/dev/cu.other',
+              action: BoardAction.update,
+              profile: kept.profile,
+              version: kept.version,
+              mac: kept.mac,
+              backup: kept.backup,
+            ),
+          ],
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('devices-usb-restore-$_path')), findsNothing);
+    });
+  });
 }

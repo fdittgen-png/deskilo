@@ -85,6 +85,12 @@ enum BoardWriteProblem {
 
   /// #5257 -- an install would lose what the board holds, and the person did not say yes.
   eraseNotConfirmed,
+
+  /// #5257 -- the backup was taken from another board.
+  otherBoard,
+
+  /// #5257 -- the board took a payment or sales after the backup, which a restore would lose.
+  laterSales,
 }
 
 class BoardWriteRefused implements TypedRefusal {
@@ -116,8 +122,9 @@ typedef BoardModelQuestion = Future<BoardProfile?> Function(List<BoardProfile> m
 /// read); true only for a yes.
 typedef BoardEraseQuestion = Future<bool> Function(BoardHeld held);
 
-/// #5257 -- whether the server shows a payment the board [boardId] has not settled; null when it is not known here.
-typedef BoardPaymentLookup = Future<bool?> Function(String boardId);
+/// #5257 -- since when the server shows a payment the board [boardId] has not settled ([since] null: none); null when
+/// the board is not known here.
+typedef BoardPaymentLookup = Future<({DateTime? since})?> Function(String boardId);
 
 /// #5257 -- what a write asks as it goes: the person, and the server.
 typedef BoardWriteQuestions = ({BoardModelQuestion model, BoardEraseQuestion erase, BoardPaymentLookup payment});
@@ -141,7 +148,7 @@ class BoardWriteEvents {
 }
 
 /// The speed the board is written at, once its ROM answers at its own.
-const _baud = 460800;
+const boardWriteBaud = 460800;
 
 /// Where a write is kept on this device: the [port] it runs on, its [journal], its [backups] and the clock ([now]).
 typedef BoardWriteSite = ({
@@ -195,6 +202,7 @@ Future<BoardInstallRecord> writeBoard(
         version: job.package.version,
         mac: chip.mac,
         boardId: installed?.boardId,
+        replaces: job.knownVersion ?? installed?.version,
         revision: job.action.keepsSettings ? null : job.settings?.revision,
       );
     }
@@ -205,14 +213,20 @@ Future<BoardInstallRecord> writeBoard(
       },
       boardId: record.boardId,
     ));
-    await loader.changeBaudRate(_baud);
+    await loader.changeBaudRate(boardWriteBaud);
 
+    if (record.backup == null) record = await _heldBefore(record, site);
     if (record.backup == null || !await backups.has(record.backup!)) {
       step(BoardInstallStep.backingUp);
       final size = backupBytes ?? flash.size;
       final held = await loader.readFlash(0, size, progress: (n) => events.progress?.call(n, size));
       try {
-        record = record.copyWith(backup: await backups.keep(_backupName(profile, chip, now()), held));
+        final at = now();
+        record = record.copyWith(
+          backup: await backups.keep(boardBackupName(profile, chip, at), held),
+          backupAt: at,
+          boardId: boardIdIn(held),
+        );
       } on Object catch (e, st) {
         TraceLogger.instance.warn('devices', 'a board backup could not be kept', error: e, stackTrace: st);
         throw BoardWriteRefused(BoardWriteProblem.backupFailed, '$e');
@@ -233,7 +247,7 @@ Future<BoardInstallRecord> writeBoard(
 
     step(BoardInstallStep.restarting);
     await loader.hardReset();
-    record = record!.copyWith(restarted: true);
+    record = record!.copyWith(restarted: true, restartedAt: now());
     await journal.keep(record);
     return record;
   } finally {
@@ -286,11 +300,25 @@ Future<void> _layoutHolds(
   if (job.action.keepsSettings) throw BoardWriteRefused(BoardWriteProblem.layoutChanged, board.layout.name);
   final held = await loader.held(board);
   final id = held.boardId ?? before.boardId;
-  final owed = id != null && (await ask.payment(id) ?? false);
+  final owed = id != null && (await ask.payment(id))?.since != null;
   if (held.payment || held.sales || owed) throw const BoardWriteRefused(BoardWriteProblem.salesKept);
   if ((held.identity || held.unknown) && !await ask.erase(held)) {
     throw const BoardWriteRefused(BoardWriteProblem.eraseNotConfirmed);
   }
+}
+
+/// #5257 -- [record] with the backup an earlier write of the same board left, when that is the way back to what worked:
+/// one that never restarted the board (it may hold half of it), or any when the same firmware is only written again.
+Future<BoardInstallRecord> _heldBefore(BoardInstallRecord record, BoardWriteSite site) async {
+  final earlier = [?await site.journal.unfinished(record.port), ...await site.journal.kept()];
+  for (final e in earlier) {
+    if (e.mac != record.mac || e.backup == null) continue;
+    if (e.restarted && record.action != BoardAction.repair) continue;
+    if (await site.backups.has(e.backup!)) {
+      return record.copyWith(backup: e.backup, backupAt: e.backupAt, boardId: e.boardId, replaces: e.replaces);
+    }
+  }
+  return record;
 }
 
 /// An update needs a newer package than the board's; a repair the same one, when the board's is known.
@@ -320,7 +348,8 @@ int compareFirmwareVersions(String a, String b) {
   return 0;
 }
 
-String _backupName(BoardProfile profile, EspChipInfo chip, DateTime at) {
+/// The name a backup of the board with [chip] taken [at] is kept under.
+String boardBackupName(BoardProfile profile, EspChipInfo chip, DateTime at) {
   String two(int n) => n.toString().padLeft(2, '0');
   final stamp = '${at.year}${two(at.month)}${two(at.day)}-${two(at.hour)}${two(at.minute)}${two(at.second)}';
   return '${profile.key}-${chip.mac.replaceAll(':', '')}-$stamp.bin';

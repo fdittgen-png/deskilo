@@ -10019,8 +10019,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'The backup of the board could not be kept on this device, so nothing was written. Free some space and try again.';
 
   @override
+  String get boardSetupBackupGone =>
+      'The backup of this board can no longer be read on this device: its key or its file is gone. Nothing was written.';
+
+  @override
+  String boardSetupBackupKept(String version, String when) {
+    return 'What this board held before version $version was written ($when) is kept until the board has shown that it works.';
+  }
+
+  @override
   String get boardSetupBackupNote =>
-      'Before writing, the app reads the board\'s whole memory into a backup on this device. The backup holds the board\'s sign-in and its Wi-Fi settings: it is kept encrypted and deleted once the board is ready.';
+      'Before writing, the app reads the board\'s whole memory into a backup on this device. The backup holds the board\'s sign-in and its Wi-Fi settings: it is kept encrypted and deleted once the board has shown that it works.';
+
+  @override
+  String get boardSetupBackupOtherBoard =>
+      'The backup was taken from another board than the one on this port. Nothing was written.';
+
+  @override
+  String get boardSetupBoardWorks => 'The board works';
 
   @override
   String boardSetupChip(String chip, String revision, String mac) {
@@ -10081,6 +10097,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get boardSetupKeptOverlap =>
       'This package would write over the board\'s settings, identity or unsettled sales. Nothing was written.';
+
+  @override
+  String get boardSetupLaterSales =>
+      'The board took a payment or sales after this backup, and restoring would lose them. Nothing was written. Settle them in Devices first.';
 
   @override
   String get boardSetupLayoutChanged =>
@@ -10156,11 +10176,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get boardSetupProofNote =>
+      'What the board held before is kept until it connects with the new firmware, or until you tap The board works beside its port.';
+
+  @override
   String get boardSetupRepair => 'Repair';
 
   @override
   String boardSetupRepairIntro(String port) {
     return 'Writes the same firmware again on the board plugged into $port, after it failed to start or to pass its check. It keeps its settings, its identity and any sale it has not settled.';
+  }
+
+  @override
+  String get boardSetupRestore => 'Restore';
+
+  @override
+  String boardSetupRestoreIntro(String port, String version, String when) {
+    return 'Puts back what the board on $port held before version $version was written ($when): its firmware, its settings and its identity. What it holds now goes.';
   }
 
   @override
@@ -10181,6 +10213,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get boardSetupStepDoneReady =>
       'Done: the board is ready and shows its first screen.';
+
+  @override
+  String get boardSetupStepDoneRestored =>
+      'Done: the board restarted on what it held before.';
 
   @override
   String get boardSetupStepDoneWifi =>
@@ -10225,7 +10261,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boardSetupUnfinished =>
-      'A write on this port stopped before the board was ready. Resume continues after its last checked step; Start again begins anew and deletes its backup.';
+      'A write on this port stopped before the board was ready. Resume continues after its last checked step; Start again begins anew. Either way, what the board held before stays in its backup.';
 
   @override
   String get boardSetupUpdate => 'Update';
@@ -18489,7 +18525,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicesReadyHint =>
-      'How long this device waits, in seconds, for each sign of a board it wrote, and how many days a backup left by an install that never finished is kept.';
+      'How long this device waits, in seconds, for each sign of a board it wrote, and how many days it keeps the backup of a board that has not shown yet that it works.';
 
   @override
   String devicesReadyInvalid(int min, int max) {

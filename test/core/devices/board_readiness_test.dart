@@ -237,7 +237,7 @@ void main() {
     expect(backups.kept, isEmpty);
   });
 
-  test('a board forgotten, or a write given up, takes its backup with it', () async {
+  test('a write given up keeps its backup, and a board forgotten takes it along (#5257)', () async {
     final host = newHost();
     final running = setup(host).run('/dev/cu.flash', _job(), events([]));
     await untilReal(() => rom.restarts == 1, what: 'the board written and restarted', timeout: _limit);
@@ -246,8 +246,10 @@ void main() {
     // the id is known once the board was heard after a write of a board that named itself before: here, given up by port
     expect(backups.kept, hasLength(1));
     await setup(host).drop('/dev/cu.flash');
-    expect(backups.kept, isEmpty);
     expect(journal.open, isEmpty);
+    expect(backups.kept.keys, [journal.unproven.values.single.backup]);
+    await setup(host).works(journal.unproven.values.single);
+    expect(backups.kept, isEmpty);
 
     await journal.keep(const BoardInstallRecord(
       port: '/dev/cu.other', action: BoardAction.install, profile: _p4, version: '1.5.0', mac: 'm', backup: 'kept.bin', boardId: _b,

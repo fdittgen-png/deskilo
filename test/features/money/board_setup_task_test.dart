@@ -16,6 +16,7 @@ import 'package:deskilo/core/devices/connected_boards_provider.dart';
 import 'package:deskilo/core/devices/data/usb_link_hello.dart';
 import 'package:deskilo/core/devices/device_board.dart';
 import 'package:deskilo/core/devices/device_code.dart';
+import 'package:deskilo/core/devices/esp_rom/board_backup.dart';
 import 'package:deskilo/core/devices/esp_rom/board_install.dart';
 import 'package:deskilo/core/devices/esp_rom/board_install_journal.dart';
 import 'package:deskilo/core/devices/esp_rom/esp_rom_loader.dart';
@@ -144,6 +145,7 @@ void main() {
       Future<FakeInstaller> pump(
         WidgetTester tester, {
         BoardAction action = BoardAction.install,
+        BoardInstallRecord? kept,
         FakeInstaller? installer,
         UsbLinkBoardHello? hello,
         ReadyWaits? waits,
@@ -152,7 +154,7 @@ void main() {
         final fake = installer ?? FakeInstaller();
         await pumpApp(
           tester,
-          Scaffold(body: BoardInstallTask(path: _path, action: action)),
+          Scaffold(body: BoardInstallTask(path: _path, action: action, kept: kept)),
           size: size,
           overrides: [
             boardInstallTargetProvider.overrideWithValue(_target),
@@ -386,6 +388,50 @@ void main() {
           await start(tester);
           expect(find.byKey(const ValueKey('board-erase-question')), findsNothing);
           expect(_text(tester, 'board-install-failure'), _en.boardSetupSalesKept);
+        });
+      });
+
+      group('#5257 Restore', () {
+        final kept = BoardInstallRecord(
+          port: _path,
+          action: BoardAction.update,
+          profile: 'ideaspark_st7789_v1',
+          version: '1.6.0',
+          mac: fakeChip.mac,
+          backup: 'held.bin',
+          backupAt: DateTime(2026, 12, 18, 9),
+        );
+
+        testWidgets('asks for no package, says what it puts back, and ends', (tester) async {
+          final installer = await pump(tester, action: BoardAction.restore, kept: kept);
+          expect(find.textContaining('1.6.0'), findsOneWidget);
+          expect(find.byKey(const ValueKey('board-install-pick')), findsNothing);
+          expect(find.text(_en.boardSetupRestore), findsWidgets);
+          await _tap(tester, 'board-install-start');
+          expect(installer.restored, [(_path, kept)]);
+          expect(installer.calls, isEmpty);
+          expect(_text(tester, 'board-install-step'), _en.boardSetupStepDoneRestored);
+          expect(find.byKey(const ValueKey('board-install-proof-note')), findsNothing);
+          expect(tester.takeException(), isNull);
+        });
+
+        for (final (error, said) in [
+          (const BoardWriteRefused(BoardWriteProblem.laterSales), _en.boardSetupLaterSales),
+          (const BoardWriteRefused(BoardWriteProblem.otherBoard), _en.boardSetupBackupOtherBoard),
+          (const BoardBackupUnreadable(), _en.boardSetupBackupGone),
+        ]) {
+          testWidgets('refused ($error) says why', (tester) async {
+            await pump(tester, action: BoardAction.restore, kept: kept, installer: FakeInstaller(error: error));
+            await _tap(tester, 'board-install-start');
+            expect(_text(tester, 'board-install-failure'), said);
+            expect(tester.takeException(), isNull);
+          });
+        }
+
+        testWidgets('an update of a board on Wi-Fi says that the way back is kept', (tester) async {
+          await pump(tester, action: BoardAction.update);
+          await start(tester, network: false);
+          expect(_text(tester, 'board-install-proof-note'), _en.boardSetupProofNote);
         });
       });
 

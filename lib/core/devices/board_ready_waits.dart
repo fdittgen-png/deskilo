@@ -4,8 +4,8 @@
 // hello on its cable, where it stands with its installation, and the first screen of its use drawn (ready). Each wait is
 // named on screen while it runs and ends in words when it runs out. They belong to the COMPUTER the board is plugged into
 // (a slow board or a busy computer needs more), so they are kept on this device and edited in the same Waits sheet as
-// the pairing waits (pairing_waits.dart) and the search limits (usb_recovery_waits.dart). With them, how many days a
-// board's backup left behind by an install never finished is kept (board_backup.dart).
+// the pairing waits (pairing_waits.dart) and the search limits (usb_recovery_waits.dart). With them, how many days the
+// backup of a board that has not shown that it works is kept (board_backup.dart).
 import 'dart:convert';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, JsonShapeException;
@@ -27,8 +27,8 @@ enum ReadyWait {
   /// The first screen of its use drawn.
   ready(5, 900, 60),
 
-  /// Days a backup of a board left behind (an install never finished) is kept before it is deleted; in days, not
-  /// seconds. A finished install deletes its backup at once.
+  /// Days the backup of a board is kept that has not shown that it works (#5257; an install never finished too); in
+  /// days, not seconds. A board that works has its backup deleted at once.
   backupDays(1, 90, 7);
 
   const ReadyWait(this.min, this.max, this.fallback);

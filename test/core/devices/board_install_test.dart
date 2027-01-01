@@ -133,7 +133,7 @@ void main() {
             erases.add(held);
             return mayErase;
           },
-          payment: (id) async => owed[id],
+          payment: (id) async => owed[id] == true ? (since: DateTime.utc(2026, 12, 18)) : null,
         ),
         events: BoardWriteEvents(step: steps?.add, chip: chips?.add),
         backupBytes: _backupBytes,

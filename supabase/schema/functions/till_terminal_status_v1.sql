@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.till_terminal_status_v1(p_device_id uuid, p_secret text)
+CREATE OR REPLACE FUNCTION public.till_terminal_status_v1(p_device_id uuid, p_secret text, p_firmware text DEFAULT NULL::text)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -10,7 +10,8 @@ declare
   v_hash text;
   v_row public.till_terminals;
 begin
-  if p_device_id is null or coalesce(p_secret, '') !~ '^[0-9a-fA-F]{64}$' then
+  if p_device_id is null or coalesce(p_secret, '') !~ '^[0-9a-fA-F]{64}$'
+     or (p_firmware is not null and p_firmware !~ '^[!-~]{1,40}$') then
     return jsonb_build_object('ok', false, 'reason', 'pair_proof_invalid');
   end if;
   v_hash := encode(extensions.digest(decode(lower(p_secret), 'hex'), 'sha256'), 'hex');
@@ -27,7 +28,7 @@ begin
   if not public.feature_effective(v_row.workspace_id, 'counterEmbeddedTerminal') then
     return jsonb_build_object('ok', false, 'reason', 'feature_off');
   end if;
-  update public.till_terminals set last_seen_at = now() where id = v_row.id;
+  update public.till_terminals set last_seen_at = now(), firmware = coalesce(p_firmware, firmware) where id = v_row.id;
   return jsonb_build_object('ok', true, 'status', v_row.status, 'terminal_id', v_row.id,
                             'workspace_id', v_row.workspace_id, 'till_id', v_row.till_id, 'purpose', v_row.purpose);
 end;

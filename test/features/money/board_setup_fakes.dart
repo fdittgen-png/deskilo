@@ -73,7 +73,7 @@ class FakeInstaller implements BoardInstaller {
       if (named == null) throw const BoardWriteRefused(BoardWriteProblem.modelNotConfirmed);
     }
     if (held case final held?) {
-      if (await events.ask.payment(held.boardId ?? '') ?? false) throw const BoardWriteRefused(BoardWriteProblem.salesKept);
+      if (await events.ask.payment(held.boardId ?? '') case (since: final DateTime _)) throw const BoardWriteRefused(BoardWriteProblem.salesKept);
       if (!await events.ask.erase(held)) throw const BoardWriteRefused(BoardWriteProblem.eraseNotConfirmed);
     }
     await _tell(events);
@@ -93,6 +93,35 @@ class FakeInstaller implements BoardInstaller {
   Future<void> drop(String port) async {
     dropped.add(port);
     left = null;
+  }
+
+  /// #5257 -- the boards not proven yet, which of them were said to work, what the server said of its boards, and the
+  /// restores asked.
+  List<BoardInstallRecord> unproven = [];
+  final worked = <String>[];
+  final heard = <BoardSeen>[];
+  final restored = <(String, BoardInstallRecord)>[];
+
+  @override
+  Future<List<BoardInstallRecord>> kept() async => [...unproven];
+
+  @override
+  Future<void> works(BoardInstallRecord kept) async {
+    worked.add(kept.mac);
+    unproven = [for (final k in unproven) if (k.mac != kept.mac) k];
+  }
+
+  @override
+  Future<bool> seen(Iterable<BoardSeen> boards) async {
+    heard.addAll(boards);
+    return false;
+  }
+
+  @override
+  Future<void> restore(String port, BoardInstallRecord kept, BoardSetupEvents events) async {
+    restored.add((port, kept));
+    await _tell(events);
+    unproven = [];
   }
 
   @override

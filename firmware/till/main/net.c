@@ -362,6 +362,7 @@ bool api_status(char *status, int status_cap, char *why_reason, int reason_cap) 
     cJSON *b = cJSON_CreateObject();
     put_str(b, "action", "enrollment.status");
     if (!add_proof(b)) { cJSON_Delete(b); snprintf(why_reason, reason_cap, "no identity"); return false; }
+    put_str(b, "firmware", esp_app_get_description()->version);   // #5257: what runs now, not what ran when it was connected
     int st = edge(b);
     cJSON *j = cJSON_Parse(s_resp);
     const cJSON *ok = j ? cJSON_GetObjectItem(j, "ok") : NULL;

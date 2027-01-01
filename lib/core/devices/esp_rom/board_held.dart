@@ -28,6 +28,10 @@ enum BoardLayout {
 /// What a board holds of its own. [boardId] is the id it names itself by.
 typedef BoardHeld = ({bool identity, bool payment, bool sales, bool unknown, String? boardId});
 
+/// #5257 -- what a board holds that a backup of it does not: nothing of worth, a payment or sales, or something that
+/// cannot be read.
+enum BoardSince { nothing, sales, unknown }
+
 const BoardHeld _nothing = (identity: false, payment: false, sales: false, unknown: false, boardId: null);
 const BoardHeld _unknown = (identity: false, payment: false, sales: false, unknown: true, boardId: null);
 
@@ -43,10 +47,43 @@ BoardTable boardTableIn(Uint8List bytes) => switch (PartitionTable.read(bytes)) 
 
 bool _blank(Uint8List bytes) => bytes.every((b) => b == 0xff);
 
+/// The id a board names itself by in [flash], its whole flash read back; null when it holds none that reads.
+String? boardIdIn(Uint8List flash) {
+  const end = partitionTableOffset + partitionTableSize;
+  if (flash.length < end) return null;
+  final part = boardTableIn(Uint8List.sublistView(flash, partitionTableOffset, end)).table?.named('attempts');
+  if (part == null || flash.length < part.offset + part.size) return null;
+  return NvsValues.read(Uint8List.sublistView(flash, part.offset, part.offset + part.size))?.string('device', 'id');
+}
+
 String _erasedMd5(int size) => md5.convert(Uint8List(size)..fillRange(0, size, 0xff)).toString();
 
 extension BoardHeldRead on EspRomLoader {
   Future<BoardTable> boardTable() async => boardTableIn(await readFlash(partitionTableOffset, partitionTableSize));
+
+  /// #5257 -- whether the board holds something of its own that [before], its whole flash as it once was, does not: a
+  /// payment or sales since. Its own table says where to look, or the one of then when it has none that reads now.
+  Future<BoardSince> since(Uint8List before) async {
+    final was = boardTableIn(Uint8List.sublistView(before, partitionTableOffset, partitionTableOffset + partitionTableSize)).table;
+    final table = (await boardTable()).table ?? was;
+    var unknown = false;
+    for (final name in const ['attempts', 'journal']) {
+      final part = table?.named(name);
+      if (part == null) continue;
+      final now = await flashMd5(part.offset, part.size);
+      final then = Uint8List.sublistView(before, part.offset, part.offset + part.size);
+      if (was?.named(name) == part && md5.convert(then).toString() == now) continue;
+      if (now == _erasedMd5(part.size)) continue;
+      if (name == 'journal') return BoardSince.sales;
+      final kept = NvsValues.read(await readFlash(part.offset, part.size));
+      if (kept == null) {
+        unknown = true;
+      } else if (kept.holds('pay', 'attempt')) {
+        return BoardSince.sales;
+      }
+    }
+    return unknown ? BoardSince.unknown : BoardSince.nothing;
+  }
 
   /// What the board laid out as [board] holds.
   Future<BoardHeld> held(BoardTable board) async {

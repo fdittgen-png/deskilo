@@ -163,12 +163,9 @@ class BoardInstallForm extends ChangeNotifier {
     settingsProblem = settings?.problem;
     failure = null;
     if (package == null || model == null || settingsProblem != null) return notifyListeners();
-    busy = true;
-    step = null;
-    percent = 0;
-    notifyListeners();
-    try {
-      await installer.run(
+    await _run(
+      installer,
+      (events) => installer.run(
         path,
         (
           action: action,
@@ -178,6 +175,29 @@ class BoardInstallForm extends ChangeNotifier {
           settings: settings,
           knownVersion: knownVersion,
         ),
+        events,
+      ),
+      ask,
+    );
+  }
+
+  /// #5257 -- puts back what the board held before the write of [kept].
+  Future<void> restore(BoardInstaller installer, BoardInstallRecord kept, BoardWriteQuestions ask) =>
+      _run(installer, (events) => installer.restore(path, kept, events), ask);
+
+  /// Runs [action] on the board and follows it to its end, or to why it stopped.
+  Future<void> _run(
+    BoardInstaller installer,
+    Future<void> Function(BoardSetupEvents events) action,
+    BoardWriteQuestions ask,
+  ) async {
+    busy = true;
+    failure = null;
+    step = null;
+    percent = 0;
+    notifyListeners();
+    try {
+      await action(
         BoardSetupEvents(
           step: (s) {
             step = s;

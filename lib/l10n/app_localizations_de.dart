@@ -10118,8 +10118,24 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Sicherung des Terminals konnte auf diesem Gerät nicht gespeichert werden, daher wurde nichts geschrieben. Schaffen Sie Platz und versuchen Sie es erneut.';
 
   @override
+  String get boardSetupBackupGone =>
+      'Die Sicherung dieses Terminals kann auf diesem Gerät nicht mehr gelesen werden: Ihr Schlüssel oder ihre Datei fehlt. Nichts wurde geschrieben.';
+
+  @override
+  String boardSetupBackupKept(String version, String when) {
+    return 'Was dieses Terminal enthielt, bevor Version $version geschrieben wurde ($when), bleibt aufbewahrt, bis das Terminal gezeigt hat, dass es funktioniert.';
+  }
+
+  @override
   String get boardSetupBackupNote =>
-      'Vor dem Schreiben liest die App den gesamten Speicher des Terminals in eine Sicherung auf diesem Gerät. Die Sicherung enthält die Anmeldung des Terminals und seine WLAN-Einstellungen: Sie wird verschlüsselt aufbewahrt und gelöscht, sobald das Terminal bereit ist.';
+      'Vor dem Schreiben liest die App den gesamten Speicher des Terminals in eine Sicherung auf diesem Gerät. Die Sicherung enthält die Anmeldung des Terminals und seine WLAN-Einstellungen: Sie wird verschlüsselt aufbewahrt und gelöscht, sobald das Terminal gezeigt hat, dass es funktioniert.';
+
+  @override
+  String get boardSetupBackupOtherBoard =>
+      'Die Sicherung stammt von einem anderen Terminal als dem an diesem Anschluss. Nichts wurde geschrieben.';
+
+  @override
+  String get boardSetupBoardWorks => 'Das Terminal funktioniert';
 
   @override
   String boardSetupChip(String chip, String revision, String mac) {
@@ -10180,6 +10196,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get boardSetupKeptOverlap =>
       'Dieses Paket würde die Einstellungen, die Identität oder nicht abgeschlossene Verkäufe des Terminals überschreiben. Nichts wurde geschrieben.';
+
+  @override
+  String get boardSetupLaterSales =>
+      'Das Terminal hat nach dieser Sicherung eine Zahlung oder Verkäufe angenommen, und eine Wiederherstellung würde sie löschen. Nichts wurde geschrieben. Schließen Sie sie zuerst unter Geräte ab.';
 
   @override
   String get boardSetupLayoutChanged =>
@@ -10255,11 +10275,23 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get boardSetupProofNote =>
+      'Was das Terminal vorher enthielt, bleibt aufbewahrt, bis es sich mit der neuen Firmware verbindet oder bis Sie neben seinem Anschluss auf Das Terminal funktioniert tippen.';
+
+  @override
   String get boardSetupRepair => 'Reparieren';
 
   @override
   String boardSetupRepairIntro(String port) {
     return 'Schreibt dieselbe Firmware erneut auf das Terminal an $port, nachdem es nicht gestartet ist oder seine Prüfung nicht bestanden hat. Es behält seine Einstellungen, seine Identität und jeden nicht abgeschlossenen Verkauf.';
+  }
+
+  @override
+  String get boardSetupRestore => 'Wiederherstellen';
+
+  @override
+  String boardSetupRestoreIntro(String port, String version, String when) {
+    return 'Stellt wieder her, was das Terminal an $port enthielt, bevor Version $version geschrieben wurde ($when): seine Firmware, seine Einstellungen und seine Identität. Was es jetzt enthält, wird ersetzt.';
   }
 
   @override
@@ -10280,6 +10312,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get boardSetupStepDoneReady =>
       'Fertig: Das Terminal ist bereit und zeigt seinen ersten Bildschirm.';
+
+  @override
+  String get boardSetupStepDoneRestored =>
+      'Fertig: Das Terminal ist mit dem neu gestartet, was es vorher enthielt.';
 
   @override
   String get boardSetupStepDoneWifi =>
@@ -10324,7 +10360,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get boardSetupUnfinished =>
-      'Ein Schreibvorgang an diesem Anschluss wurde beendet, bevor das Terminal bereit war. Fortsetzen macht nach dem letzten geprüften Schritt weiter; Neu beginnen fängt von vorn an und löscht seine Sicherung.';
+      'Ein Schreibvorgang an diesem Anschluss wurde beendet, bevor das Terminal bereit war. Fortsetzen macht nach dem letzten geprüften Schritt weiter; Neu beginnen fängt von vorn an. In beiden Fällen bleibt in der Sicherung, was das Terminal vorher enthielt.';
 
   @override
   String get boardSetupUpdate => 'Aktualisieren';
@@ -18652,7 +18688,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get devicesReadyHint =>
-      'Wie lange dieses Gerät in Sekunden auf jedes Zeichen eines beschriebenen Terminals wartet, und wie viele Tage eine Sicherung einer nie abgeschlossenen Installation aufbewahrt wird.';
+      'Wie lange dieses Gerät in Sekunden auf jedes Zeichen eines beschriebenen Terminals wartet, und wie viele Tage es die Sicherung eines Terminals aufbewahrt, das noch nicht gezeigt hat, dass es funktioniert.';
 
   @override
   String devicesReadyInvalid(int min, int max) {

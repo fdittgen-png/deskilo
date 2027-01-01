@@ -13,6 +13,7 @@ import '../../../core/devices/connected_boards_provider.dart';
 import '../../../core/devices/data/firmware_package_files.dart';
 import '../../../core/devices/data/firmware_package_pick.dart';
 import '../../../core/devices/esp_rom/board_install.dart' show BoardPaymentLookup;
+import '../../../core/devices/esp_rom/board_install_journal.dart' show BoardInstallRecord;
 import '../../../core/devices/esp_rom/firmware_package.dart';
 import '../../../core/trace/trace_logger.dart';
 
@@ -33,13 +34,32 @@ final boardPaymentProvider = Provider<BoardPaymentLookup>((ref) {
     try {
       final boards = await ref.read(tillBoardPortProvider).boards(workspaceId);
       final board = boards.where((b) => b.deviceId.toLowerCase() == boardId.toLowerCase()).firstOrNull;
-      return board == null ? null : board.pending != null;
+      return board == null ? null : (since: board.pending?.since);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('devices', 'what a board owes cannot be asked', error: e, stackTrace: st);
       return null;
     }
   };
 });
+
+/// #5257 -- the boards written on this device that have not shown yet that they work, each with its backup; read again
+/// once a task on a board ends.
+final keptBoardsProvider = FutureProvider.autoDispose<List<BoardInstallRecord>>(
+  (ref) async => await ref.watch(boardInstallerProvider)?.kept() ?? const [],
+  retry: (_, _) => null,
+  name: 'keptBoardsProvider',
+);
+
+/// #5257 -- tells the installer what the server heard of the business's boards: one heard with the firmware written
+/// works, and its backup goes. Watched while the boards on this device are shown.
+final boardProofProvider = FutureProvider.autoDispose<void>((ref) async {
+  final installer = ref.watch(boardInstallerProvider);
+  final workspaceId = ref.watch(deviceScopeProvider.select((s) => s.workspaceId));
+  if (installer == null || workspaceId == null) return;
+  final boards = await ref.watch(connectedTillBoardsProvider(workspaceId).future);
+  final any = await installer.seen([for (final b in boards) (boardId: b.deviceId, firmware: b.firmware, at: b.lastSeen)]);
+  if (any) ref.invalidate(keptBoardsProvider);
+}, retry: (_, _) => null, name: 'boardProofProvider');
 
 /// The files the person picks as a package, not yet read; empty when nothing is picked.
 @visibleForTesting

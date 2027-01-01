@@ -10094,8 +10094,24 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è stato possibile conservare il backup del terminale su questo dispositivo, quindi non è stato scritto nulla. Liberi spazio e riprovi.';
 
   @override
+  String get boardSetupBackupGone =>
+      'Il backup di questo terminale non si può più leggere su questo dispositivo: manca la sua chiave o il suo file. Non è stato scritto nulla.';
+
+  @override
+  String boardSetupBackupKept(String version, String when) {
+    return 'Ciò che questo terminale conteneva prima della scrittura della versione $version ($when) è conservato finché non ha mostrato di funzionare.';
+  }
+
+  @override
   String get boardSetupBackupNote =>
-      'Prima di scrivere, l\'app legge l\'intera memoria del terminale in un backup su questo dispositivo. Il backup contiene l\'accesso del terminale e le sue impostazioni Wi-Fi: è conservato cifrato ed eliminato appena il terminale è pronto.';
+      'Prima di scrivere, l\'app legge l\'intera memoria del terminale in un backup su questo dispositivo. Il backup contiene l\'accesso del terminale e le sue impostazioni Wi-Fi: è conservato cifrato ed eliminato appena il terminale ha mostrato di funzionare.';
+
+  @override
+  String get boardSetupBackupOtherBoard =>
+      'Il backup è di un altro terminale, non di quello su questa porta. Non è stato scritto nulla.';
+
+  @override
+  String get boardSetupBoardWorks => 'Il terminale funziona';
 
   @override
   String boardSetupChip(String chip, String revision, String mac) {
@@ -10157,6 +10173,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get boardSetupKeptOverlap =>
       'Questo pacchetto sovrascriverebbe le impostazioni, l\'identità o le vendite non saldate del terminale. Non è stato scritto nulla.';
+
+  @override
+  String get boardSetupLaterSales =>
+      'Il terminale ha accettato un pagamento o vendite dopo questo backup, e il ripristino li farebbe perdere. Non è stato scritto nulla. Li saldi prima in Dispositivi.';
 
   @override
   String get boardSetupLayoutChanged =>
@@ -10232,11 +10252,23 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get boardSetupProofNote =>
+      'Ciò che il terminale conteneva prima è conservato finché non si connette con il nuovo firmware o finché non tocca Il terminale funziona accanto alla sua porta.';
+
+  @override
   String get boardSetupRepair => 'Ripara';
 
   @override
   String boardSetupRepairIntro(String port) {
     return 'Riscrive lo stesso firmware sul terminale collegato a $port, dopo un avvio o una verifica non riusciti. Conserva le sue impostazioni, la sua identità e ogni vendita non saldata.';
+  }
+
+  @override
+  String get boardSetupRestore => 'Ripristina';
+
+  @override
+  String boardSetupRestoreIntro(String port, String version, String when) {
+    return 'Rimette ciò che il terminale su $port conteneva prima della scrittura della versione $version ($when): il suo firmware, le sue impostazioni e la sua identità. Ciò che contiene ora viene sostituito.';
   }
 
   @override
@@ -10257,6 +10289,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get boardSetupStepDoneReady =>
       'Fatto: il terminale è pronto e mostra la sua prima schermata.';
+
+  @override
+  String get boardSetupStepDoneRestored =>
+      'Fatto: il terminale si è riavviato con ciò che conteneva prima.';
 
   @override
   String get boardSetupStepDoneWifi =>
@@ -10301,7 +10337,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get boardSetupUnfinished =>
-      'Una scrittura su questa porta si è fermata prima che il terminale fosse pronto. Riprendi continua dopo l\'ultimo passo verificato; Ricomincia riparte dall\'inizio ed elimina il suo backup.';
+      'Una scrittura su questa porta si è fermata prima che il terminale fosse pronto. Riprendi continua dopo l\'ultimo passo verificato; Ricomincia riparte dall\'inizio. In entrambi i casi ciò che il terminale conteneva prima resta nel suo backup.';
 
   @override
   String get boardSetupUpdate => 'Aggiorna';
@@ -18624,7 +18660,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get devicesReadyHint =>
-      'Quanto attende questo dispositivo, in secondi, ogni segnale di un terminale che ha scritto, e per quanti giorni è conservato un backup lasciato da un\'installazione mai terminata.';
+      'Quanto attende questo dispositivo, in secondi, ogni segnale di un terminale che ha scritto, e per quanti giorni conserva il backup di un terminale che non ha ancora mostrato di funzionare.';
 
   @override
   String devicesReadyInvalid(int min, int max) {

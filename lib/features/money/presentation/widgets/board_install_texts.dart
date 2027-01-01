@@ -50,6 +50,7 @@ String boardInstallStepText(
     BoardInstallStep.waitingHello => l10n.boardSetupStepWaitingHello(w.seconds(ReadyWait.hello)),
     BoardInstallStep.waitingState => l10n.boardSetupStepWaitingState(w.seconds(ReadyWait.state)),
     BoardInstallStep.waitingReady => l10n.boardSetupStepWaitingReady(w.seconds(ReadyWait.ready)),
+    BoardInstallStep.done when action == BoardAction.restore => l10n.boardSetupStepDoneRestored,
     BoardInstallStep.done when !followed && action == BoardAction.install => l10n.boardInstallStepDone,
     BoardInstallStep.done when !followed => l10n.boardSetupStepDoneWifi,
     BoardInstallStep.done => l10n.boardSetupStepDoneReady,
@@ -91,6 +92,7 @@ String boardInstallFailureText(
   BoardInstallOverlap() when action == BoardAction.install => l10n.boardInstallOverlap,
   BoardInstallOverlap() => l10n.boardSetupKeptOverlap,
   BoardWriteRefused() => _boardWriteRefusedText(l10n, error),
+  BoardBackupUnreadable() when action == BoardAction.restore => l10n.boardSetupBackupGone,
   BoardBackupUnreadable() => l10n.boardSetupBackupFailed,
   BoardNotReady() => _boardNotReadyText(l10n, error, waits ?? ReadyWaits()),
   EspNoAnswer() => l10n.boardInstallNoAnswer,
@@ -117,6 +119,8 @@ String _boardWriteRefusedText(AppLocalizations l10n, BoardWriteRefused refused) 
   BoardWriteProblem.layoutChanged => l10n.boardSetupLayoutChanged,
   BoardWriteProblem.salesKept => l10n.boardSetupSalesKept,
   BoardWriteProblem.eraseNotConfirmed => l10n.boardSetupEraseNotConfirmed,
+  BoardWriteProblem.otherBoard => l10n.boardSetupBackupOtherBoard,
+  BoardWriteProblem.laterSales => l10n.boardSetupLaterSales,
 };
 
 /// #5127 -- why the board written is not taken for ready.

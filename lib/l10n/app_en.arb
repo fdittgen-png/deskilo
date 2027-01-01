@@ -13263,9 +13263,33 @@
   "@boardSetupBackupFailed": {
     "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
   },
-  "boardSetupBackupNote": "Before writing, the app reads the board's whole memory into a backup on this device. The backup holds the board's sign-in and its Wi-Fi settings: it is kept encrypted and deleted once the board is ready.",
+  "boardSetupBackupGone": "The backup of this board can no longer be read on this device: its key or its file is gone. Nothing was written.",
+  "@boardSetupBackupGone": {
+    "description": "#5257 Settings › Devices: what a board held before its last write, kept until it works, and put back"
+  },
+  "boardSetupBackupKept": "What this board held before version {version} was written ({when}) is kept until the board has shown that it works.",
+  "@boardSetupBackupKept": {
+    "description": "#5257 Settings › Devices: what a board held before its last write, kept until it works, and put back",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupBackupNote": "Before writing, the app reads the board's whole memory into a backup on this device. The backup holds the board's sign-in and its Wi-Fi settings: it is kept encrypted and deleted once the board has shown that it works.",
   "@boardSetupBackupNote": {
     "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupBackupOtherBoard": "The backup was taken from another board than the one on this port. Nothing was written.",
+  "@boardSetupBackupOtherBoard": {
+    "description": "#5257 Settings › Devices: what a board held before its last write, kept until it works, and put back"
+  },
+  "boardSetupBoardWorks": "The board works",
+  "@boardSetupBoardWorks": {
+    "description": "#5257 Settings › Devices: what a board held before its last write, kept until it works, and put back"
   },
   "boardSetupChip": "Chip: {chip}, revision {revision}, address {mac}",
   "@boardSetupChip": {
@@ -13341,6 +13365,10 @@
   "boardSetupKeptOverlap": "This package would write over the board's settings, identity or unsettled sales. Nothing was written.",
   "@boardSetupKeptOverlap": {
     "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupLaterSales": "The board took a payment or sales after this backup, and restoring would lose them. Nothing was written. Settle them in Devices first.",
+  "@boardSetupLaterSales": {
+    "description": "#5257 Settings › Devices: what a board held before its last write, kept until it works, and put back"
   },
   "boardSetupLayoutChanged": "This package divides the board's memory differently from what is on the board, so it can only be installed. Nothing was written.",
   "@boardSetupLayoutChanged": {
@@ -13430,6 +13458,10 @@
       }
     }
   },
+  "boardSetupProofNote": "What the board held before is kept until it connects with the new firmware, or until you tap The board works beside its port.",
+  "@boardSetupProofNote": {
+    "description": "#5257 Settings › Devices: what a board held before its last write, kept until it works, and put back"
+  },
   "boardSetupRepair": "Repair",
   "@boardSetupRepair": {
     "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
@@ -13439,6 +13471,25 @@
     "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable",
     "placeholders": {
       "port": {
+        "type": "String"
+      }
+    }
+  },
+  "boardSetupRestore": "Restore",
+  "@boardSetupRestore": {
+    "description": "#5257 Settings › Devices: what a board held before its last write, kept until it works, and put back"
+  },
+  "boardSetupRestoreIntro": "Puts back what the board on {port} held before version {version} was written ({when}): its firmware, its settings and its identity. What it holds now goes.",
+  "@boardSetupRestoreIntro": {
+    "description": "#5257 Settings › Devices: what a board held before its last write, kept until it works, and put back",
+    "placeholders": {
+      "port": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "when": {
         "type": "String"
       }
     }
@@ -13467,6 +13518,10 @@
   "boardSetupStepDoneReady": "Done: the board is ready and shows its first screen.",
   "@boardSetupStepDoneReady": {
     "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
+  },
+  "boardSetupStepDoneRestored": "Done: the board restarted on what it held before.",
+  "@boardSetupStepDoneRestored": {
+    "description": "#5257 Settings › Devices: what a board held before its last write, kept until it works, and put back"
   },
   "boardSetupStepDoneWifi": "Done: the board restarted on what was written. It connects over Wi-Fi; Devices shows it once it does.",
   "@boardSetupStepDoneWifi": {
@@ -13503,7 +13558,7 @@
       }
     }
   },
-  "boardSetupUnfinished": "A write on this port stopped before the board was ready. Resume continues after its last checked step; Start again begins anew and deletes its backup.",
+  "boardSetupUnfinished": "A write on this port stopped before the board was ready. Resume continues after its last checked step; Start again begins anew. Either way, what the board held before stays in its backup.",
   "@boardSetupUnfinished": {
     "description": "#5127 Settings › Devices: installing, updating, repairing and configuring a board on this computer's cable"
   },
@@ -24809,7 +24864,7 @@
   "@devicesReadyHello": {
     "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
   },
-  "devicesReadyHint": "How long this device waits, in seconds, for each sign of a board it wrote, and how many days a backup left by an install that never finished is kept.",
+  "devicesReadyHint": "How long this device waits, in seconds, for each sign of a board it wrote, and how many days it keeps the backup of a board that has not shown yet that it works.",
   "@devicesReadyHint": {
     "description": "#5127 Settings › Devices › Waits: how long this device waits for a board it wrote, and how long a backup left behind is kept"
   },
