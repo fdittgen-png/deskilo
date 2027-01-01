@@ -125,7 +125,7 @@ Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo
 | Vorlage | Was sie einrichtet |
 |---|---|
 | Ein kleiner Raum | Zwei Etagen, vier Tische, acht Plätze, sonst nichts: genug, um vom ersten Moment an zu buchen, zu scannen und zu stöbern. |
-| Association de coworking (France) | Halbe Tage 7:00–13:00 und 13:00–19:00 Uhr, Montag bis Freitag, Feiertage, Mitgliedschaften zu 50 % und 100 %, zwei Vorauszahlungsblöcke mit halben Tagen (10 und 20), Vorstandsrollen (Schatzmeister, Schriftführer, Raumwart), ein Kalender für Bestätigungen und zwei buchungsbereite Etagen. Sie stellt außerdem die Sprache des Arbeitsbereichs auf Französisch und die Umsatzsteuerregelung auf *nicht umsatzsteuerpflichtig*; nur drei Wörter werden umbenannt (Place, Étage, Réservations). Der Name der Vorlage ist in jeder App-Sprache französisch. |
+| Association de coworking (France) | Halbe Tage 7:00–13:00 und 13:00–19:00 Uhr, Montag bis Freitag, Feiertage, Mitgliedschaften zu 50 % und 100 %, zwei Vorauszahlungsblöcke mit halben Tagen (10 und 20), Vorstandsrollen (Schatzmeister, Schriftführer, Raumwart), ein Kalender für Bestätigungen und zwei buchungsbereite Etagen. Nur drei Wörter werden umbenannt (Place, Étage, Réservations). Sprache und Umsatzsteuerstatus geben Sie selbst an. Vorgeschlagen wird sie in Frankreich; anderswo steht sie unter **Alle zeigen**, und ihre Preise in Euro bleiben weg, wenn Sie in einer anderen Währung rechnen. Der Name der Vorlage ist in jeder App-Sprache französisch. |
 | Yoga- und Bewegungsstudio | Ein Raum, drei Unterrichtsstunden, ein Anfängerkurs, Einzelstunden, eine Probestunde und eine Zehnerkarte. |
 | Praxis mit Terminen | Ein Behandlungsraum, Ersttermin und Folgetermin, ein längerer Termin, einer per Video und eine Serie von sechs Behandlungen. |
 | Friseursalon | Zwei Plätze und fünf Termine vom Haarschnitt bis zur Farbe, geöffnet von Dienstag bis Samstag. |
@@ -140,6 +140,8 @@ Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo
 - Wenden Sie eine Vorlage auf einen Space an, der schon Tarife hat, ersetzt sie dessen Gebührenstufen: Nutzen Sie sie für einen neuen Space.
 - Die sechs Konfigurationen für eine Art von Unternehmen werden in der Sprache geschrieben, in der Sie den Arbeitsbereich erstellen. Sie können danach alles umbenennen.
 - Sie enthalten keinen Preis und keine Person. Was keinen Preis hat, bleibt ausgeschaltet, bis Sie einen festlegen, und am Ende des Erstellens lesen Sie, was noch zu tun ist: Ihre Preise, und wer unterrichtet oder die Termine übernimmt.
+- Jede Konfiguration funktioniert in jedem Land. Kennt die App für Ihres keine Feiertage, sagt sie es am Ende und führt Sie zu den Öffnungstagen; die Schließtage eines anderen Landes bleiben weg und werden genannt.
+- In einem bestehenden Unternehmen ändert eine Konfiguration weder den bestätigten Umsatzsteuerstatus noch die Sprache.
 - Sie können eine auch später nehmen, in der [Bibliothek Ihres Arbeitsbereichs](help:user.workspace.export.library). Was Sie unter demselben Namen schon haben, bleibt, wie es ist, mit seinem Preis.
 - Ist eine neuere Version von dem da, was Sie genommen haben, sagt es die Bibliothek. Nichts wird von selbst aktualisiert.
 
