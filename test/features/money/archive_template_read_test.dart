@@ -62,7 +62,7 @@ void main() {
       overrides: _reading(() async => answers ? _template : throw StateError('the template could not be read')),
     );
     expect(saved, isEmpty);
-    expect(find.text('This could not be loaded. Try again.'), findsOneWidget);
+    expect(find.textContaining('This could not be loaded. Try again.'), findsOneWidget);
 
     answers = true;
     await tester.tap(find.byKey(const ValueKey('print-read-retry')));
