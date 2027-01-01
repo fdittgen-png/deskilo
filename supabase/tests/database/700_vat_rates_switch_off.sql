@@ -5,7 +5,7 @@
 -- category it had is the row it was, so what holds it stays taxed; a rate that ended stays as it ended; and one rate is the
 -- default, whatever else has its name and its percentage. Rolled back.
 begin;
-select plan(29);
+select plan(31);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004658' || lpad(n::text, 4, '0'))::uuid;
@@ -115,6 +115,24 @@ select is(pg_temp.save(1, '[]'), '', 'all rates are removed');
 select is(pg_temp.save(1, jsonb_build_array(pg_temp.sent('Standard', 20, '{"is_default": true}'), pg_temp.sent('Reduced', 5.5))), '', 'and the usual ones put back');
 select is(pg_temp.rows(), 'Standard 20*, Reduced 5.5', 'each stands once, one is the default');
 select is((select count(*)::int from public.vat_rates r join was w on w.id = r.id where r.active), 2, 'and they are the rows they were');
+
+-- several rows of one name, all off: the latest was the last in use, so what was sold since holds it
+insert into public.vat_rates (workspace_id, label, percent, category, is_default, active, created_at)
+select pg_temp.u(101), 'Twice', 7, 'S', false, d = 1, now() - make_interval(days => d) from generate_series(1, 3) d;
+insert into public.services (workspace_id, name, price_cents, vat_rate_id)
+select workspace_id, 'Twice service', 1000, id from public.vat_rates where workspace_id = pg_temp.u(101) and label = 'Twice' and active;
+do $$
+declare v_named jsonb := jsonb_build_array(pg_temp.sent('Standard', 20, jsonb_build_object('id', pg_temp.id_of('Standard'), 'is_default', true)),
+  pg_temp.sent('Reduced', 5.5, jsonb_build_object('id', pg_temp.id_of('Reduced'))));
+begin
+  perform pg_temp.save(1, v_named);
+  perform pg_temp.save(1, v_named || pg_temp.sent('Twice', 7));
+end
+$$;
+select is((select count(*)::int from public.vat_rates where workspace_id = pg_temp.u(101) and label = 'Twice' and active), 1, 'a rate that left several rows is in use once when it is added again');
+select is(pg_temp.charged('Twice service'), 7::numeric, 'and it is the row that what was sold last holds');
+delete from public.services where workspace_id = pg_temp.u(101) and name = 'Twice service';
+delete from public.vat_rates where workspace_id = pg_temp.u(101) and label = 'Twice';
 
 -- changed by law and changed back: what ended is history, the old percentage is a rate of its own
 do $$
