@@ -117,10 +117,10 @@
         <VariableColumn><Name>GTIN</Name><AlphaNumeric/></VariableColumn>
         <VariableColumn><Name>WARENGR_ID</Name><AlphaNumeric/></VariableColumn>
         <VariableColumn><Name>WARENGR</Name><AlphaNumeric/></VariableColumn>
-        <VariableColumn><Name>MENGE</Name><Numeric><Accuracy>2</Accuracy></Numeric></VariableColumn>
-        <VariableColumn><Name>FAKTOR</Name><Numeric><Accuracy>2</Accuracy></Numeric></VariableColumn>
+        <VariableColumn><Name>MENGE</Name><Numeric><Accuracy>3</Accuracy></Numeric></VariableColumn>
+        <VariableColumn><Name>FAKTOR</Name><Numeric><Accuracy>3</Accuracy></Numeric></VariableColumn>
         <VariableColumn><Name>EINHEIT</Name><AlphaNumeric/></VariableColumn>
-        <VariableColumn><Name>STK_BR</Name><Numeric><Accuracy>2</Accuracy></Numeric></VariableColumn>
+        <VariableColumn><Name>STK_BR</Name><Numeric><Accuracy>5</Accuracy></Numeric></VariableColumn>
       </VariableLength>
     </Table>
     <Table>
