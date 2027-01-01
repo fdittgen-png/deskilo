@@ -12,6 +12,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
+import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/features/money/application/record_consumption.dart';
@@ -24,6 +25,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -67,6 +69,36 @@ class _FlakyMoney extends DemoMoney {
 
   @override
   _FlakyTerms get commercialTerms => _terms;
+}
+
+/// A Demo money store that records the first charge and then loses its answer.
+class _AnswerLost extends DemoMoney {
+  _AnswerLost() : super(events: FakeEventRepository()) {
+    services
+      ..clear()
+      ..add(_coffee);
+  }
+
+  late final _commands = _LostAnswerCommands(this);
+
+  @override
+  _LostAnswerCommands get accountCommands => _commands;
+}
+
+/// Member account commands that lose the answer of the first charge.
+class _LostAnswerCommands extends DemoMemberAccountCommands {
+  // ignore: use_super_parameters -- the Demo's parameter is private (`_m`): a super parameter cannot name it
+  _LostAnswerCommands(DemoMoney money) : super(money);
+
+  final requestIds = <String>[];
+
+  @override
+  Future<String> recordServiceCharge(ServiceChargeRequest charge) async {
+    final id = await super.recordServiceCharge(charge);
+    requestIds.add(charge.requestId);
+    if (requestIds.length == 1) throw http.ClientException('connection lost');
+    return id;
+  }
 }
 
 /// Commercial terms whose deal read fails while [fails] is set.
@@ -252,6 +284,22 @@ void main() {
     await _submit(tester);
     expect(money.recordedServiceCharges, hasLength(1));
     expect(money.eventRepository!.events.last.payload['price_cents'], 120);
+  });
+
+  testWidgets('a charge whose answer is lost is never said as not sent, and sent again it stands once', (tester) async {
+    final money = _AnswerLost();
+    await pumpMoney(tester, money: money, events: money.eventRepository);
+    await _openSheet(tester);
+    await _choose(tester, 'Coffee — €1.50');
+
+    await _submit(tester);
+    expect(find.text(englishL10n.requestUnanswered), findsOneWidget);
+    expect(find.text(englishL10n.errorOffline), findsNothing, reason: 'the charge is recorded');
+
+    await _submit(tester);
+    final sent = money.accountCommands.requestIds;
+    expect(sent, [sent.first, sent.first]);
+    expect(money.recordedServiceCharges, hasLength(1), reason: 'nobody pays twice');
   });
 
   testWidgets('a failed price read says so, files nothing, and its retry reads the price', (tester) async {

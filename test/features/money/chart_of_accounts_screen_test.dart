@@ -11,10 +11,12 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/features/money/application/generic_journal_export.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
 import 'package:deskilo/features/money/domain/cash_reason.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/book_profile_providers.dart';
+import 'package:deskilo/features/money/providers/books_page_providers.dart' show bookYearCheckProvider;
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -93,6 +95,7 @@ Future<({_Books books, String ws})> _pump(
   String path = '${Routes.bookChart}?step=accounts',
   bool site = true,
   FutureOr<List<CashReason>> Function()? reasons,
+  GenericJournal? check,
 }) async {
   final workspace = FakeWorkspaceRepository.withWorkspace(
     featureFlags: const {'moneyTab': true, 'invoicing': true, 'accountingBook': true},
@@ -114,6 +117,7 @@ Future<({_Books books, String ws})> _pump(
         ...standardTestOverrides(workspace: workspace),
         bookProfileRepositoryProvider.overrideWithValue(books),
         bookPeriodRepositoryProvider.overrideWithValue(_PeriodsOff()),
+        if (check != null) bookYearCheckProvider.overrideWith((ref, _) async => check),
         if (reasons != null) cashReasonsProvider.overrideWith((ref, _) => reasons()),
       ],
       child: const DeskiloApp(),
@@ -123,6 +127,23 @@ Future<({_Books books, String ws})> _pump(
   unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push(path));
   await tester.pumpAndSettle();
   return (books: books, ws: ws);
+}
+
+/// The accounts every book needs, for the three kinds of entry it cannot do without.
+void _required(_Books books, String ws) {
+  for (final (role, code, type) in [
+    (BookRole.customers, '411000', AccountType.asset),
+    (BookRole.revenue, '706000', AccountType.income),
+    (BookRole.bank, '512000', AccountType.asset),
+  ]) {
+    books.accounts.add(_account(ws, code, role.name, type));
+    books.mappings.add(
+      BookMapping(
+        id: 'map-$code', workspaceId: ws, issuerSiteId: 's1', role: role, accountId: 'acc-$code',
+        effectiveFrom: DateTime(2020), revision: 1,
+      ),
+    );
+  }
 }
 
 Future<void> _tap(WidgetTester tester, Finder f) async {
@@ -322,6 +343,35 @@ void main() {
     expect((out.role, out.qualifier, out.accountId), (BookRole.ownMoney, 'out', 'acc-109'));
     expect(out.effectiveFrom.isAfter(first.effectiveFrom), isTrue, reason: 'what the books hold already keeps its account');
     expect(_key('book-role-own_money:in'), findsOneWidget);
+  });
+
+  testWidgets('the charges of the bank can have an account, beside what the payment providers keep', (tester) async {
+    final (:books, ws: _) = await _pump(
+      tester,
+      size: const Size(1440, 2600),
+      seed: (books, ws) => books.accounts.add(_account(ws, '627000', 'Services bancaires', AccountType.expense)),
+    );
+    await _tap(tester, _key('book-chart-tab-entries'));
+    expect(find.text('Bank charges'), findsOneWidget, reason: 'the words of the bank statement');
+    await _tap(tester, _key('book-role-fees:bank'));
+    await _tap(tester, _key('book-mapping-account-627000'));
+    await _tap(tester, _key('book-mapping-save'));
+    final made = books.mappings.last;
+    expect((made.role, made.qualifier, made.accountId), (BookRole.fees, 'bank', 'acc-627000'));
+  });
+
+  testWidgets('an entry of the year without an account keeps the accounts open, and its kind stands first and marked', (tester) async {
+    await _pump(tester, seed: _required, check: const JournalBlocked(['own_money']));
+    expect(_key('books-step-accounts-open'), findsOneWidget, reason: 'the accounts are not ready while a file waits for one');
+    expect(_key('book-role-open-own_money'), findsOneWidget, reason: 'the page opens where the account is chosen');
+    final top = tester.getTopLeft(_key('book-role-account-own_money')).dy;
+    expect(top, lessThan(tester.getTopLeft(_key('book-role-account-customers')).dy));
+  });
+
+  testWidgets('with an account for every entry of the year the accounts are ready', (tester) async {
+    await _pump(tester, seed: _required, check: const JournalBlocked([], documents: ['INV-1']));
+    expect(_key('books-step-accounts-done'), findsOneWidget);
+    expect(_key('book-account-411000'), findsOneWidget, reason: 'the page opens at the accounts');
   });
 
   testWidgets('a refused change says why, and the table keeps what the books hold', (tester) async {

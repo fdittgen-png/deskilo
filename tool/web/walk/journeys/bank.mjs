@@ -7,7 +7,7 @@ import { amountText } from '../../app_driver.mjs';
 import { fixedWords } from '../guard.mjs';
 import {
   addBankAccount, addCustomer, createBusiness, creditInvoice, invoiceByQuote, invoiceNumber, MORE, nameColumns, open,
-  readStatement, reference, registerForVat, SAVE, signIn, startOver, switchOn, typeBankAccount,
+  payBack, readStatement, reference, registerForVat, SAVE, signIn, startOver, switchOn, typeBankAccount,
 } from '../ways.mjs';
 
 const RIVOLI = 'Coworking Rivoli';
@@ -182,15 +182,9 @@ async function refund(owner, t) {
     text, quantity: '1', label: t('creditCheckPayBack'), cents: REFUND,
     issued: t('invoiceCreditNoteIssued', { number: CREDIT_NOTE }),
   });
-  await owner.step('pays the customer back, the whole amount today', async (app) => {
-    await app.tap(CREDIT_NOTE);
-    await app.see(t('invoicePageNowRefund'));
-    await app.tap(t('payBackAction'));
-    await app.see(t('payBackIntro', { amount: euros(REFUND) }));
-    await app.tap(t('payBackAction')); // the form's own button says the same
-    await app.see(t('payBackDone', { amount: euros(REFUND) }));
-    await app.tap('Back'); // the credit note was opened over its invoice, and the menu rests until it is closed
-  });
+  await payBack(owner, t, { number: CREDIT_NOTE, cents: REFUND });
+  // the credit note was opened over its invoice, and the menu rests until it is closed
+  await owner.step('closes the credit note', (app) => app.tap('Back'));
   await readStatement(owner, t, [{ amount: plain(-REFUND), text: 'Refund ' + CREDIT_NOTE }]);
   await owner.step('finds the refund on the bank account', async (app) => {
     await openMovement(app, REFUND);

@@ -112,6 +112,8 @@ Future<ChangeResult<T>> moveBooking<T>(
       await showRentalInvoicedDialog(context, billed);
       return const Declined();
     }
+    // refused: somebody may have been faster, so what the page shows is read again
+    if (context.mounted) invalidateBookingData(ref);
     return Refused(words: bookingErrorText(l10n, error, l10n.reserveBookingFailed, stepMinutes: step));
   }
   if (context.mounted) invalidateBookingData(ref);

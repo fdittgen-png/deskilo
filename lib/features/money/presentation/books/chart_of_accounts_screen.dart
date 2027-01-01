@@ -143,6 +143,13 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
   }
 }
 
+/// How a step stands that this business may not need.
+BookStepState _stateOf({required bool notNeeded, required bool done}) => notNeeded
+    ? BookStepState.notNeeded
+    : done
+    ? BookStepState.done
+    : BookStepState.open;
+
 /// The steps of one site's books and the body of the one that is shown.
 class _Steps extends ConsumerWidget {
   const _Steps({
@@ -209,24 +216,20 @@ class _Steps extends ConsumerWidget {
     final elsewhere = current != null && current.authority != BookAuthority.localBook;
     final check = ref.watch(bookYearCheckProvider(scope.workspaceId)).settled;
     final fees = ref.watch(providerFeesProvider(scope.workspaceId)).settled;
+    // what this year's entries still lack an account for, which the accounts every book needs do not tell
+    final without = check is JournalBlocked ? check.roles : const <String>[];
+    final needed = missingForLocalBook(mappings, scope.siteId, begin.start).isEmpty;
     final states = {
       BookStep.keeper: current == null ? BookStepState.open : BookStepState.done,
-      BookStep.accounts: elsewhere
-          ? BookStepState.notNeeded
-          : missingForLocalBook(mappings, scope.siteId, begin.start).isEmpty
-          ? BookStepState.done
-          : BookStepState.open,
-      if (fees != null)
-        BookStep.fees: fees.providers.isEmpty
-            ? BookStepState.notNeeded
-            : fees.allChosen
-            ? BookStepState.done
-            : BookStepState.open,
+      BookStep.accounts: _stateOf(notNeeded: elsewhere, done: needed && without.isEmpty),
+      if (fees != null) BookStep.fees: _stateOf(notNeeded: fees.providers.isEmpty, done: fees.allChosen),
       BookStep.export: elsewhere || check is JournalPosted ? BookStepState.done : BookStepState.open,
     };
-    // the fees never open by themselves: their state is read after the page, and the step would jump
+    // the fees never open by themselves, nor the accounts for an entry without one: both are read after the page, and the
+    // step would jump
+    bool opens(BookStep s) => s != BookStep.fees && (s != BookStep.accounts || !needed) && states[s] == BookStepState.open;
     final shown = step ??
-        BookStep.values.where((s) => s != BookStep.fees && states[s] == BookStepState.open).firstOrNull ??
+        BookStep.values.where(opens).firstOrNull ??
         BookStep.export;
     return BookStepsLayout(
       key: const ValueKey('books-steps'),
@@ -262,6 +265,7 @@ class _Steps extends ConsumerWidget {
           mappings: mappings,
           suggested: suggested,
           missing: missing,
+          without: without,
           today: today,
           start: begin.start,
           leftOut: documentsBeforeAccounts(

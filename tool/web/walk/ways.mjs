@@ -3,11 +3,21 @@
 // Ways through the app that several journeys take: signing in, creating a business, the menu, switching a feature on,
 // what a French business sets up before its first invoice, a customer, a supplier, an item of the stock, an invoice made
 // of a quote, the bank and the VAT return.
+import { amountText } from '../app_driver.mjs';
 import { fixedWords } from './guard.mjs';
 
 // Words the app takes from Flutter itself; they are not in its own file of words.
 export const SAVE = 'Save';
 export const MORE = 'More';
+
+// The same words by the language of a journey, with those of the clock that Flutter opens to choose a time.
+const OWN = {
+  en: { save: SAVE, more: MORE, digits: 'Switch to text input mode', hour: 'Hour', minute: 'Minute', menu: 'Open navigation menu' },
+  fr: { save: 'Enregistrer', more: 'Plus', digits: 'Passer au mode de saisie au format texte', hour: 'Heure', minute: 'Minute', menu: 'Ouvrir le menu de navigation' },
+};
+
+/** The word [key] of Flutter in the language of [t], the words of the journey; without them in English. */
+export const own = (t, key) => OWN[t?.language ?? 'en'][key];
 
 /** Types the address and the password of [person] on the page for signing in. */
 export async function typeLogin(app, t, person) {
@@ -220,32 +230,34 @@ const IDENTITY = { vatId: 'FR44732829320', street: '12 rue des Ateliers', postal
 
 /**
  * Opens the page with the legal identity of the business and fills it in. That it charges VAT was said when it was created;
- * the answer is tapped all the same, so that this works for a business that said no.
+ * the answer is tapped all the same, so that this works for a business that said no. [address] is its street, postal code
+ * and city where they are not the usual ones.
  */
-export async function typeIdentity(app, t) {
+export async function typeIdentity(app, t, address) {
   await open(app, [t('uxNavFinance'), t('navLevelSetup')], t('legalIdentityTitle'));
   await app.tap(t('vatAnswerCharges'));
-  await fillIdentity(app, t);
+  await fillIdentity(app, t, address);
 }
 
 /** Fills in the VAT number and the address, on the page or the sheet that asks; both ask for the number under the answer
  * that the business charges VAT. The sheet asks only for what is missing, so it does not show an answer already given. */
-async function fillIdentity(app, t) {
-  await app.fill(t('legalIdentityVatId'), IDENTITY.vatId);
-  await app.fill(t('siteStreet'), IDENTITY.street);
-  await app.fill(t('legalIdentityPostalCode'), IDENTITY.postalCode);
-  await app.fill(t('legalIdentityCity'), IDENTITY.city);
+async function fillIdentity(app, t, address = {}) {
+  const { vatId, street, postalCode, city } = { ...IDENTITY, ...address };
+  await app.fill(t('legalIdentityVatId'), vatId);
+  await app.fill(t('siteStreet'), street);
+  await app.fill(t('legalIdentityPostalCode'), postalCode);
+  await app.fill(t('legalIdentityCity'), city);
 }
 
 /**
  * States the VAT number and the address of a French business before it invoices anything. That it charges VAT was said
  * when it was created, and the usual VAT rates came along: standard 20 % comes first and so is the rate of a line that
- * names none.
+ * names none. [address] is the one of this business: typeIdentity.
  */
-export async function registerForVat(person, t) {
+export async function registerForVat(person, t, address) {
   const money = [t('uxNavFinance'), t('navLevelSetup')];
   await person.step('states its legal identity', async (app) => {
-    await typeIdentity(app, t);
+    await typeIdentity(app, t, address);
     await app.tap(t('commonSave'));
     await app.see(t('legalIdentitySaved'));
   });
@@ -271,13 +283,18 @@ export async function registerWhileInvoicing(person, t) {
 }
 
 /**
- * Types a customer, a business named [name] with an address in France and, for one with a VAT number, [vatId]. They are
- * no member and have no account. With [byLetters] the country is emptied and typed anew, key by key.
+ * Types a customer with an address in France: a business named [name], with [vatId] where it has a VAT number, or a person
+ * with [firstName] and [lastName]. They are no member and have no account. With [byLetters] the country is emptied and
+ * typed anew, key by key.
  */
-export async function typeCustomer(app, t, { name, street, postalCode, city, vatId, byLetters = false }) {
+export async function typeCustomer(app, t, { name, firstName, lastName, street, postalCode, city, vatId, byLetters = false }) {
   await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
   await app.tap(t('billingCustomersAdd'));
-  await app.fill(t('billingCustomerCompany'), name);
+  if (name) await app.fill(t('billingCustomerCompany'), name);
+  if (lastName) {
+    await app.fill(t('personalInfoFirstName'), firstName);
+    await app.fill(t('billingCustomerLastName'), lastName);
+  }
   await app.fill(t('billingCustomerStreet'), street);
   await app.fill(t('personalInfoPostalCode'), postalCode);
   await app.fill(t('billingCustomerCity'), city);
@@ -303,10 +320,11 @@ async function retypeCountry(app, country) {
 
 /** Adds the customer that typeCustomer types. */
 export async function addCustomer(person, t, customer) {
-  await person.step('adds the customer "' + customer.name + '"', async (app) => {
+  const name = customer.name ?? customer.firstName + ' ' + customer.lastName;
+  await person.step('adds the customer "' + name + '"', async (app) => {
     await typeCustomer(app, t, customer);
     await app.tap(t('commonSave'));
-    await app.see(customer.name);
+    await app.see(name);
   });
 }
 
@@ -321,7 +339,7 @@ export async function typeSupplier(app, t, name) {
 export async function addSupplier(person, t, name) {
   await person.step('adds the supplier "' + name + '"', async (app) => {
     await typeSupplier(app, t, name);
-    await app.tap(SAVE);
+    await app.tap(own(t, 'save'));
     await app.see(t('suppliersSaved'));
     await app.see(name);
   });
@@ -333,12 +351,13 @@ export async function typeItem(app, t, item) {
   await newItem(app, t, item);
 }
 
-/** Opens the form of a new item from the list and types what every item asks for: its [name], and its [list] price with VAT in it. */
-export async function newItem(app, t, { name, list }) {
+/** Opens the form of a new item from the list and types what every item asks for: its [name], and its [list] price with VAT in it. An item at another VAT rate than the usual one names its [rate]. */
+export async function newItem(app, t, { name, list, rate }) {
   // The business has no service that could become an item, so there is nothing to choose: the form opens at once.
   await app.tap(t('stockItemAddButton'));
   await app.fill(t('stockItemNewName'), name);
   await app.fill(t('stockItemFormPriceVat', { currency: 'EUR' }), list);
+  if (rate) await app.choose(t('vatServiceRate'), rate);
 }
 
 /** Adds the item that typeItem types. */
@@ -350,6 +369,34 @@ export async function addItem(person, t, item) {
   });
 }
 
+/** Opens the form of a new purchase order and picks the [supplier]. */
+export async function startOrder(app, t, supplier) {
+  await app.tap(t('purchaseOrderNew'));
+  await app.choose(t('purchaseOrderSupplier'), supplier);
+}
+
+/** Adds [quantity] of the item [name] as the line at place [nth] of the open purchase order. */
+export async function orderItem(app, t, nth, { name }, quantity) {
+  if (nth > 0) await app.tap(t('purchaseOrderAddLine'));
+  await app.choose(t('purchaseOrderItem'), name, { nth: -1 });
+  await app.fill(t('purchasesQuantity'), quantity, { nth: -1 });
+}
+
+/**
+ * Sends the supplier's bill that is open for approval and approves it. Nobody else can decide in these businesses, so the
+ * person who typed the bill may, and the button says so. The bill stays open.
+ */
+export async function approveBill(person, t) {
+  await person.step('sends the bill for approval', async (app) => {
+    await app.tap(t('purchasesSubmitAction'));
+    await app.see(t('purchasesStatePending'));
+  });
+  await person.step('approves the bill alone', async (app) => {
+    await app.tap(t('decideAloneAction', { action: t('purchasesApproveAction') }));
+    await app.see(t('purchasesStateApproved'));
+  });
+}
+
 /** Says in the details of the last line that its price is before VAT; a line that was not opened yet has them closed. */
 export async function priceBeforeVat(app, t) {
   await app.tap(t('lineMore'), { nth: -1 });
@@ -357,8 +404,62 @@ export async function priceBeforeVat(app, t) {
 }
 
 /**
+ * Types [lines] into the paper that is open. A line is {text, quantity, price}: so many pieces, or of the unit whose key it names as [unit], with the price before VAT
+ * as the language of [t] writes it, at the usual rate. Goods name their item as [goods], which brings its unit and its rate. [verb] names the steps: "offers" for a quote, "writes" for an invoice.
+ */
+async function typeLines(person, t, lines, verb) {
+  for (const [i, line] of lines.entries()) {
+    await person.step(verb + ' "' + line.text + '"', async (app) => {
+      if (i > 0) await app.tap(t('standaloneInvoiceAddLine'));
+      await app.fill(t('standaloneInvoiceLineDescription'), line.text, { nth: -1 });
+      await app.fill(t('standaloneInvoiceLineQuantity'), line.quantity, { nth: -1 });
+      if (line.goods) {
+        await app.tap(t('lineMore'), { nth: -1 });
+        await app.choose(t('standaloneInvoiceLineGoods'), line.goods, { nth: -1 });
+        await app.idle(); // the item fills its list price in, with VAT; the price typed next replaces it
+        await app.set(t('standaloneInvoiceLineGross'), false, { nth: -1 });
+        await app.fill(t('standaloneInvoiceLinePrice'), line.price, { nth: -1 });
+        return;
+      }
+      await app.choose(t('standaloneInvoiceLineUnit'), t(line.unit ?? 'standaloneUnitPiece'), { nth: -1 });
+      await app.fill(t('standaloneInvoiceLinePrice'), line.price, { nth: -1 });
+      await priceBeforeVat(app, t);
+    });
+  }
+}
+
+/**
+ * Issues an invoice of [lines] (typeLines) to [customer] without a quote or an order before it, and compares what it comes
+ * to before VAT, its VAT and its total with [net], [vat] and [gross], all in cents. The invoice is to be the one numbered
+ * [number]. The feature for such invoices is on. It ends on the page of the invoice.
+ */
+export async function invoiceDirectly(person, t, { customer, lines, net, vat, gross, number }) {
+  await person.step('starts an invoice for "' + customer + '"', async (app) => {
+    await open(app, [t('uxNavSales')], t('featureInvoicing'));
+    await app.tap(own(t, 'more'), { exact: true });
+    await app.tap(t('standaloneInvoiceMore'));
+    await app.choose(t('invoicingColCustomer'), customer);
+  });
+  await typeLines(person, t, lines, 'writes');
+  await person.step('checks the invoice', async (app) => {
+    await app.tap(t('standaloneInvoicePreview'));
+    await app.see(t('standaloneInvoicePreviewTotal'));
+  });
+  await person.expectAmount(t('standaloneInvoicePreviewNet'), net);
+  // a customer's VAT number stands above the lines and is no amount: what follows the sum before VAT counts
+  await person.expectAmount(t('standaloneInvoicePreviewTax'), vat, { after: t('standaloneInvoicePreviewNet') });
+  // the lines above it have a column of the same name
+  await person.expectAmount(t('standaloneInvoicePreviewTotal'), gross, { after: t('standaloneInvoicePreviewTax') });
+  await person.step('issues the invoice', async (app) => {
+    await app.tap(t('standaloneInvoiceIssue'));
+    await app.see(number);
+  });
+  await person.expectAmount(fixedWords(t('invoicePageOpenOf')), gross);
+}
+
+/**
  * Offers [lines] to [customer], records that they accepted and issues the invoice of the quote, which is [total] cents.
- * A line is {text, quantity, price}: so many pieces, with the price before VAT, at the usual rate. It is the way to an
+ * The lines are those of typeLines. It is one way to an
  * invoice for a customer who is no member; the feature for customer quotes is on, the one for sales orders off. It ends
  * on the page of the invoice.
  */
@@ -368,16 +469,7 @@ export async function invoiceByQuote(person, t, { customer, lines, total }) {
     await app.tap(t('quotesNew'));
     await app.choose(t('invoicingColCustomer'), customer);
   });
-  for (const [i, line] of lines.entries()) {
-    await person.step('offers "' + line.text + '"', async (app) => {
-      if (i > 0) await app.tap(t('standaloneInvoiceAddLine'));
-      await app.fill(t('standaloneInvoiceLineDescription'), line.text, { nth: -1 });
-      await app.fill(t('standaloneInvoiceLineQuantity'), line.quantity, { nth: -1 });
-      await app.choose(t('standaloneInvoiceLineUnit'), t('standaloneUnitPiece'), { nth: -1 });
-      await app.fill(t('standaloneInvoiceLinePrice'), line.price, { nth: -1 });
-      await priceBeforeVat(app, t);
-    });
-  }
+  await typeLines(person, t, lines, 'offers');
   await person.step('sends the quote and records that the customer accepted', async (app) => {
     await app.tap(t('quoteSend'));
     await app.see(t('quoteRecordAnswer'));
@@ -399,26 +491,30 @@ export async function invoiceByQuote(person, t, { customer, lines, total }) {
 }
 
 /**
- * Opens the form for a credit note on the invoice that is open, types [quantity] at the line [text] and says why. What
- * follows is the check of its amounts.
+ * Opens the form for a credit note on the invoice that is open, types [quantity] at the line [text] and says why: in the
+ * words of [why], else that it was the wrong item. What follows is the check of its amounts.
  */
-export async function typeCredit(app, t, { text, quantity }) {
-  await app.tap(MORE, { nth: -1 }); // the list of invoices beside it has one of its own, further up
+export async function typeCredit(app, t, { text, quantity, why }) {
+  await app.tap(own(t, 'more'), { nth: -1 }); // the list of invoices beside it has one of its own, further up
   await app.tap(t('invoiceCreditNoteAction'));
-  await app.fill(text + ':', quantity); // "Ergonomic chair: up to 6 piece"
-  await app.choose(t('creditReasonLabel'), t('creditReasonWrongItem'));
+  await app.fill(t('invoiceCreditNoteLineLabel', { line: text, left: '' }).trim(), quantity); // "Ergonomic chair: up to 6 piece"
+  await app.choose(t('creditReasonLabel'), t(why ? 'creditReasonOther' : 'creditReasonWrongItem'));
+  if (why) await app.fill(t('creditReasonNote'), why);
 }
 
 /**
  * Credits [quantity] of the line [text] on the invoice that is open. The check says [cents] under [label], which is what
- * is to be paid back or still to be paid; then the credit note is issued, and the app says [issued].
+ * is to be paid back or still to be paid; then the credit note is issued, and the app says [issued]. [why] is the reason in
+ * a person's own words; with [net] and [vat] the check's amounts before VAT and of VAT are compared as well.
  */
-export async function creditInvoice(person, t, { text, quantity, label, cents, issued }) {
+export async function creditInvoice(person, t, { text, quantity, why, net, vat, label, cents, issued }) {
   await person.step('checks a credit note for ' + quantity + ' of "' + text + '"', async (app) => {
-    await typeCredit(app, t, { text, quantity });
+    await typeCredit(app, t, { text, quantity, why });
     await app.tap(t('creditCheckAction'));
     await app.see(label);
   });
+  if (net != null) await person.expectAmount(t('standaloneInvoicePreviewNet'), net);
+  if (vat != null) await person.expectAmount(t('billingVatColumn'), vat);
   await person.expectAmount(label, cents);
   await person.step('issues the credit note', async (app) => {
     await app.tap(t('invoiceCreditNoteSubmit'));
@@ -426,28 +522,89 @@ export async function creditInvoice(person, t, { text, quantity, label, cents, i
   });
 }
 
-/** The clock of the business, which is in Paris wherever this runs: the date, the weekday and the minute of the day. */
-export function clock(at = new Date()) {
+/**
+ * Pays the customer back [cents] of what the credit note [number] still owes, which is [owed]: the whole of it unless
+ * said otherwise, today or on the earlier [day], such as "2027-02-20". The invoice it belongs to is open.
+ */
+export async function payBack(person, t, { number, cents, owed = cents, day }) {
+  const amount = money(cents, t.language);
+  await person.step('pays the customer back, ' + (cents === owed ? 'all that is owed' : 'a part') + (day ? ' on ' + day : ' today'), async (app) => {
+    await app.tap(number);
+    await app.see(t('invoicePageNowRefund'));
+    await app.tap(t('payBackAction'));
+    await app.see(t('payBackIntro', { amount: money(owed, t.language) }));
+    if (cents !== owed) await app.fill(t('payBackAmount'), (cents / 100).toFixed(2).replace('.', t.language === 'fr' ? ',' : '.'));
+    if (day) await app.fill(t('payBackDay'), typedDate(day));
+    await app.tap(t('payBackAction')); // the form's own button says the same
+    await app.see(t('payBackDone', { amount }));
+  });
+}
+
+/**
+ * The clock of the business, which is in Paris wherever this runs: the date, the weekday and the minute of the day. A
+ * business with a [chosen] day, such as "2027-02-01", is at that day; its minute goes on from the real one.
+ */
+export function clock(at = new Date(), chosen) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'long', hour: '2-digit',
     minute: '2-digit', hourCycle: 'h23',
   }).formatToParts(at).map((p) => [p.type, p.value]));
-  return {
+  const real = {
     date: parts.year + '-' + parts.month + '-' + parts.day, year: parts.year, weekday: parts.weekday,
     minute: Number(parts.hour) * 60 + Number(parts.minute),
   };
+  if (!chosen) return real;
+  const weekday = noonOf(chosen).toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'long' });
+  return { ...real, date: chosen, year: chosen.slice(0, 4), weekday };
+}
+
+/** [cents] as the app shows them in [language]: "€1,476.00", in French "1 476,00 €" with the fixed spaces it uses. */
+export const money = (cents, language = 'en') => (language === 'fr'
+  ? new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(cents / 100) : '€' + amountText(cents));
+
+/** Noon of the day [date], far from both of its ends. */
+const noonOf = (date) => new Date(date + 'T12:00:00Z');
+
+/** [date], such as "2027-02-01", as the app shows it in [language]: "1 févr. 2027", "1 Feb 2027" in a business in Europe. */
+export const shownDay = (date, language = 'en') =>
+  noonOf(date).toLocaleDateString(language === 'fr' ? 'fr-FR' : 'en-GB', { timeZone: 'UTC', dateStyle: 'medium' });
+
+/**
+ * Puts the business at the day [date], such as "2027-02-01", on its settings page, and waits until the page says that it is
+ * there: the days on the way are gone through one by one, each with its jobs. From then on clock, invoiceNumber and
+ * nameColumns take that day from [t]. The feature for it is on. A day that could not be finished fails the step.
+ */
+export async function chooseDay(person, t, date, { timeout = 300000 } = {}) {
+  await person.step('puts the business at ' + date, async (app) => {
+    await openSetting(app, t, t('workspaceSettingsTitle'));
+    await app.tap(t('systemDatePageTitle'));
+    await app.fill(t('systemDateNew'), typedDate(date));
+    await app.tap(t('systemDateApply'));
+    const [stop, stopEnd] = t('systemDateStopped').split(/\{\w+\}/).map((s) => s.trim());
+    const [there] = t('systemDateBanner').split('{moment}'); // the banner on every page names the day in force
+    for (const end = Date.now() + timeout; ; await app.sleep(500)) {
+      const words = await app.words();
+      const halted = words.find((line) => line.includes(stop) && line.includes(stopEnd));
+      if (halted) throw new Error(halted);
+      if (words.some((line) => line.includes(there + shownDay(date, t.language)))) break;
+      if (Date.now() >= end) throw new Error('the business does not come to ' + date);
+    }
+    // the bar that asks to look again at what stood open; nothing did
+    if (await app.has(t('systemDateLooked'))) await app.tap(t('systemDateLooked'));
+  });
+  t.day = date;
 }
 
 /** [date], such as "2026-12-22", as it is typed in a French business: the day first. */
 export const typedDate = (date) => date.split('-').reverse().join('/');
 
-/** Sets the open time picker to [minute] of the day; its words are Flutter's own. */
-export async function pickTime(app, minute) {
-  await app.tap('Switch to text input mode');
+/** Sets the open time picker to [minute] of the day; its words are Flutter's own, in the language of [t]. */
+export async function pickTime(app, minute, t) {
+  await app.tap(own(t, 'digits'));
   const hour = Math.floor(minute / 60);
   const twelve = await app.has('AM');
-  await app.fill('Hour', String(twelve ? hour % 12 || 12 : hour));
-  await app.fill('Minute', String(minute % 60).padStart(2, '0'));
+  await app.fill(own(t, 'hour'), String(twelve ? hour % 12 || 12 : hour));
+  await app.fill(own(t, 'minute'), String(minute % 60).padStart(2, '0'));
   if (twelve) await app.tap(hour < 12 ? 'AM' : 'PM');
   await app.tap('OK');
 }
@@ -459,33 +616,36 @@ export function reference(number) {
   return 'RF' + String(98n - BigInt(digits) % 97n).padStart(2, '0') + body;
 }
 
-/** The number of the invoice at place [nth] among those a new business issued this year: "INV-2026-0001". */
-export const invoiceNumber = (nth) => 'INV-' + clock().year + '-' + String(nth).padStart(4, '0');
+/**
+ * The number of the invoice at place [nth] among those a new business issued this year: "INV-2026-0001". With the words
+ * [t] of a journey whose business has a chosen day it is the year of that day.
+ */
+export const invoiceNumber = (nth, t) => 'INV-' + clock(undefined, t?.day).year + '-' + String(nth).padStart(4, '0');
 
-/** Types the bank account of the business. */
-export async function typeBankAccount(app, t) {
+/** Types the bank account of the business, under its [name]. */
+export async function typeBankAccount(app, t, name = 'Current account') {
   await open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
   await app.tap(t('bankAccountsTitle'));
   await app.tap(t('bankAccountAdd'));
-  await app.fill(t('bankAccountName'), 'Current account');
+  await app.fill(t('bankAccountName'), name);
 }
 
 /** Adds the bank account of the business, which its statements are read into. */
-export async function addBankAccount(person, t) {
+export async function addBankAccount(person, t, name = 'Current account') {
   await person.step('adds the bank account', async (app) => {
-    await typeBankAccount(app, t);
-    await app.tap(SAVE);
-    await app.see('Current account');
+    await typeBankAccount(app, t, name);
+    await app.tap(own(t, 'save'));
+    await app.see(name);
   });
 }
 
 /**
  * Hands over a bank statement, which comes as a spreadsheet, and says what its columns are. A line of [lines] is
- * {amount, text} of today; money that left the account has a minus.
+ * {amount, text} of the day the business is at; money that left the account has a minus.
  */
 export async function nameColumns(app, t, lines) {
   await open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
-  const rows = lines.map(({ amount, text }) => [clock().date, amount, text].join(','));
+  const rows = lines.map(({ amount, text }) => [clock(undefined, t.day).date, amount, text].join(','));
   await app.upload(t('bankImportAction'), 'statement.csv', ['Date,Amount,Text', ...rows, ''].join('\n'));
   await app.tap(t('bankFormatCsv'));
   await app.tap(t('bankFormatRead'));
