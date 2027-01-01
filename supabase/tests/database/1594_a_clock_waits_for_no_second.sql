@@ -20,10 +20,14 @@ end $$;
 
 select is(has_function_privilege('authenticated', 'public.workspace_clock_hold_next(uuid)', 'execute'), false, 'nobody who is signed in holds a clock with it');
 select is(coalesce(current_setting('deskilo.clock_held', true), ''), '', 'nothing is held at first');
+-- Making a business takes locks as well, and how many is a matter of the server: what counts is what the run adds.
+create temp table locks_before as
+  select l.classid, l.objid, l.objsubid from pg_locks l where l.pid = pg_backend_pid() and l.locktype = 'advisory' and l.mode = 'ExclusiveLock' and l.granted;
 select is(public.workspace_clock_hold_next('00000000-0000-4000-8000-000000159401'), true, 'the first clock is held');
 select is(public.workspace_clock_hold_next('00000000-0000-4000-8000-000000159402'), true, 'a further one is held when it is free');
 select is(public.workspace_clock_hold_next('00000000-0000-4000-8000-000000159401'), true, 'one that the run has already is its own');
-select is((select count(*)::integer from pg_locks l where l.pid = pg_backend_pid() and l.locktype = 'advisory' and l.mode = 'ExclusiveLock' and l.granted), 4,
+select is((select count(*)::integer from (select l.classid, l.objid, l.objsubid from pg_locks l where l.pid = pg_backend_pid() and l.locktype = 'advisory'
+            and l.mode = 'ExclusiveLock' and l.granted except select * from locks_before) added), 4,
   'each business has two locks: that of its invoices and that of its clock');
 do $$ begin perform public.workspace_clock_days_tick(); end $$;
 select is((select count(*)::integer from public.workspace_clocks c join public.workspaces w on w.id = c.workspace_id

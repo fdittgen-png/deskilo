@@ -213,7 +213,8 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
       },
       payments: _demoPlacePayments(ref, book, money(ref), currency),
       tellsMoney: () => ref.read(myPermissionsProvider).any(
-        (p) => p == WorkspacePermission.manageBilling || p == WorkspacePermission.manageServices), nameOf: _demoNames(ref))
+        (p) => p == WorkspacePermission.manageBilling || p == WorkspacePermission.manageServices),
+      nameOf: _demoNames(ref))
       // a class is one's own for each of its leaders, whether they teach or organise it
       ..practitioner = (() => demoPractitionerOf(ref.read(currentWorkspaceProvider).value?.id ?? '',
           ref.read(myMemberProvider).value?.id))
