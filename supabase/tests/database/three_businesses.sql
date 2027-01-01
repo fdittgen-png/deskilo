@@ -22,6 +22,7 @@
 -- sent again on their own order, without a credit note. The story goes on with the credit note, and its figures are worked out for that.
 -- After each month eight comparisons (line_1 to line_8, before July) read the same figure from different places of the app. A difference
 -- that is known stands in a short list with its reason. At the end one fault is put into the tables for each, and must be named.
+-- Last, six sales are followed from each of their ends, and nobody reads the customers or the cost of another business on the way.
 -- Not shown here: the VAT B owes itself on the invoice of C, and any return of B or C.
 -- Everything here is undone at the end; three_businesses_undone.sql proves it.
 -- utc-date-file: the word current_date is only looked for and replaced here; every day of the test is fixed or comes from the clock
@@ -167,7 +168,7 @@
 -- correction of July that is dated in August. 6 B opens July again for the 62.00 of Fay and closes it. 10 the bags to Ana, A19. 12 A17 and the
 -- roaster paid. 14 A18, 16 paid. 20 A15 paid. 23 B5. 31 C3, paid. 1 September G3. 3 to 5 September checks, return, August closed.
 begin;
-select plan(142);
+select plan(155);
 
 -- ---------------------------------------------------------------------------------------------------------------- the clock
 create schema clock;
@@ -1812,6 +1813,147 @@ select pg_temp.agree('2027-07-01', 'read again later');
 
 -- what the money of Fay shows: the closed month had to be opened for it, and the journal of July has it
 select is((select pg_temp.eur(coalesce(sum(cents), 0)) from pg_temp.journal(2, '2027-07-01', '2027-07-31') where role = 'bank' and kind = 'receipt'), '102.00', 'B: the journal of July has all the money that came in July');
+
+-- ------------------------------------------------------------------------------------------- a sale followed from every end
+-- After the three months each owner reads, signed in, the rows of the documents below with the columns open to him. Two rows are linked when
+-- one names the other. From each end of a sale (the place or the hour that was booked, the invoice, the bill at the partner, the money on
+-- each side) the same kinds of documents must be reached. A class and a lot belong to many sales: they are reached and not gone through.
+-- Where it ends on purpose: what a freelancer sells to people of his own in a room he rents is not in the app (#5166), so the trace of the
+-- room ends at his payment for it.
+create temp table trace_rows (reader int, tab text, id text, txt text, hub boolean);
+create temp table trace_links (a text, b text);
+-- reads everything anew, each business through its owner
+create function pg_temp.trace_read() returns void language plpgsql as $f$
+declare t text; n int; cols text;
+begin
+  truncate trace_rows, trace_links;
+  foreach t in array array['reservations', 'reservation_charges', 'session_bookings', 'session_entitlement_uses', 'session_entitlements', 'sessions', 'session_fee_lines', 'session_fee_statements',
+      'customer_orders', 'customer_order_invoicings', 'customer_quote_deposits', 'goods_deliveries', 'goods_delivery_lines', 'goods_delivery_movements', 'stock_movements', 'stock_lots',
+      'invoices', 'invoice_matches', 'invoice_match_payments', 'ledger_entries', 'payment_intents', 'einvoice_inbox', 'purchase_orders', 'purchase_order_lines', 'purchase_order_receipts',
+      'purchase_order_receipt_lines', 'purchase_sources', 'purchase_documents', 'purchase_obligations', 'purchase_settlement_allocations', 'outgoing_payments'] loop
+    select string_agg(quote_ident(x.attname), ', ') into cols from pg_attribute x where x.attrelid = ('public.' || t)::regclass and x.attnum > 0 and not x.attisdropped
+      and has_column_privilege('authenticated', x.attrelid, x.attnum, 'select');
+    continue when cols is null;
+    for n in 1..3 loop
+      insert into trace_rows select n, t, coalesce(e ->> 'id', md5(e::text)), e::text, t in ('sessions', 'stock_lots')
+        from jsonb_array_elements(coalesce(pg_temp.reads(n, format('select jsonb_agg(to_jsonb(x)) from (select %s from public.%I) x', cols, t)), '[]')) e;
+    end loop;
+  end loop;
+  insert into trace_links select a.id, b.id from trace_rows a join trace_rows b on a.id <> b.id and position(b.id in a.txt) > 0;
+  insert into trace_links select b, a from trace_links;
+end $f$;
+-- the rows reached from one of them
+create function pg_temp.trace_from(p_start text) returns setof trace_rows language sql stable as $f$
+  with recursive r(id) as (select p_start union select l.b from r join trace_rows x on x.id = r.id and (not x.hub or x.id = p_start) join trace_links l on l.a = r.id)
+  select x.* from r join trace_rows x on x.id = r.id
+$f$;
+-- the kinds of documents reached, for each business
+create function pg_temp.trace(p_start text) returns text language sql stable as $f$
+  select coalesce(string_agg(pg_temp.letter(reader) || ': ' || tabs, '; ' order by reader), 'nothing') from (select reader, string_agg(distinct tab collate "C", ', ' order by tab collate "C") as tabs
+    from pg_temp.trace_from(p_start) group by reader) x
+$f$;
+-- the customers of A and B that the reached rows name
+create function pg_temp.trace_customers(p_start text) returns text language sql stable as $f$
+  select string_agg(c.who, ', ' order by c.who collate "C") from (values ('Ana', pg_temp.u(204)::text), ('Ben', pg_temp.u(205)::text), ('C at A', pg_temp.id('C at A')), ('B at A', pg_temp.id('B at A')),
+      ('Dora', pg_temp.id('Dora')), ('Emil', pg_temp.id('Emil')), ('Fay', pg_temp.id('Fay'))) c(who, id) where exists (select 1 from pg_temp.trace_from(p_start) x where position(c.id in x.txt) > 0)
+$f$;
+-- the money that came in for an invoice, and the money that left for a bill
+create function pg_temp.money_in(p_invoice text) returns text language sql stable as $f$
+  select m.payment_ledger_id::text from public.invoice_matches m where m.invoice_id::text = pg_temp.id(p_invoice) order by m.matched_at limit 1
+$f$;
+create function pg_temp.money_out(p_bill text) returns text language sql stable as $f$
+  select s.payment_id::text from public.purchase_settlement_allocations s join public.purchase_obligations o on o.id = s.obligation_id where o.purchase_id::text = pg_temp.id(p_bill) and s.payment_id is not null
+   order by s.payment_id limit 1
+$f$;
+-- each sale with its ends
+create temp table trace_ends (sale text, ending text, id text);
+insert into trace_ends values
+  ('place', 'the place of Dora on 15 June', pg_temp.place_of('Dora', '2027-06-15')::text), ('place', 'its invoice', pg_temp.id('B1')), ('place', 'the money at B', pg_temp.money_in('B1')),
+  ('room', 'an hour C had the room', (select c.reservation_id::text from public.reservation_charges c where c.workspace_id = pg_temp.u(101) order by c.created_datetime limit 1)),
+  ('room', 'the invoice of A', pg_temp.id('A4')), ('room', 'the bill at C', pg_temp.id('A4 at C')), ('room', 'the money at A', pg_temp.money_in('A4')), ('room', 'the money at C', pg_temp.money_out('A4 at C')),
+  ('rent', 'the order of A', pg_temp.id('rent of five days')), ('rent', 'the deposit', pg_temp.id('A7')), ('rent', 'the invoice of A', pg_temp.id('A18')), ('rent', 'the bill at C', pg_temp.id('A18 at C')),
+  ('rent', 'the money at A', pg_temp.money_in('A18')), ('rent', 'the money at C', pg_temp.money_out('A18 at C')),
+  ('class', 'the fee of B for 15 June', (select l.id::text from public.session_fee_lines l where l.session_id = pg_temp.class_on('2027-06-15'))), ('class', 'the invoice of C', pg_temp.id('C1')),
+  ('class', 'the bill at B', pg_temp.id('C1 at B')), ('class', 'the money at C', pg_temp.money_in('C1')), ('class', 'the money at B', pg_temp.money_out('C1 at B')),
+  ('coffee', 'the order of B', pg_temp.id('order at A')), ('coffee', 'the invoice of A', pg_temp.id('A5')), ('coffee', 'the bill at B', pg_temp.id('A5 at B')), ('coffee', 'the money at A', pg_temp.money_in('A5')),
+  ('coffee', 'the money at B', pg_temp.money_out('A5 at B')),
+  ('online', 'the membership of Ben', pg_temp.id('A2')), ('online', 'the money at A', pg_temp.money_in('A2'));
+-- what is reached from every end of a sale: one text when all ends say the same, otherwise each text with its ends
+create function pg_temp.trace_sale(p_sale text) returns text language sql stable as $f$
+  select case when count(*) = 1 then min(t) else string_agg(ends || ' -> ' || t, E'\n' order by ends) end
+    from (select t, string_agg(ending, ', ' order by ending) as ends from (select ending, case when id is null then 'no such document' else pg_temp.trace(id) end as t from trace_ends where sale = p_sale) x group by t) y
+$f$;
+select pg_temp.trace_read();
+select is(pg_temp.trace_sale(x.sale), x.reached, x.words) from (values
+  (1, 'place', 'B: invoice_match_payments, invoice_matches, invoices, ledger_entries, session_bookings, session_entitlement_uses, session_entitlements, sessions',
+    'B: a place in a class leads to the pass, its invoice and the money, and back'),
+  (2, 'room', 'A: invoice_match_payments, invoice_matches, invoices, ledger_entries, reservation_charges, reservations; '
+    || 'C: einvoice_inbox, outgoing_payments, purchase_documents, purchase_obligations, purchase_settlement_allocations, purchase_sources',
+    'A and C: an hour in the room leads to the invoice, the bill and the money on both sides, from each of them'),
+  (3, 'rent', 'A: customer_order_invoicings, customer_orders, customer_quote_deposits, invoice_match_payments, invoice_matches, invoices, ledger_entries; '
+    || 'C: einvoice_inbox, outgoing_payments, purchase_documents, purchase_obligations, purchase_settlement_allocations, purchase_sources',
+    'A and C: a rent that was ordered leads to its deposit, its invoice, the bills and the money on both sides'),
+  (4, 'class', 'B: einvoice_inbox, outgoing_payments, purchase_documents, purchase_obligations, purchase_settlement_allocations, purchase_sources, session_fee_lines, session_fee_statements, sessions; '
+    || 'C: invoice_match_payments, invoice_matches, invoices, ledger_entries', 'B and C: the class C taught leads to its fee, the invoice of C and the money on both sides'),
+  (5, 'coffee', 'A: customer_order_invoicings, customer_orders, goods_deliveries, goods_delivery_lines, goods_delivery_movements, invoice_match_payments, invoice_matches, invoices, ledger_entries, stock_lots, stock_movements; '
+    || 'B: einvoice_inbox, outgoing_payments, purchase_documents, purchase_obligations, purchase_order_lines, purchase_order_receipt_lines, purchase_order_receipts, purchase_orders, '
+    || 'purchase_settlement_allocations, purchase_sources', 'A and B: coffee leads from the order to what left and what arrived, the invoice and the money'),
+  (6, 'online', 'A: invoice_match_payments, invoice_matches, invoices, ledger_entries, payment_intents', 'A: an invoice paid online leads to the payment at the provider, and back'))
+  x(n, sale, reached, words) order by x.n;
+select is((select string_agg(sale || ' ' || who, ', ' order by sale collate "C") from (select sale, coalesce(string_agg(distinct pg_temp.trace_customers(id), ' / '), 'nobody') as who from trace_ends group by sale) x),
+  'class nobody, coffee B at A, online Ben, place Dora, rent C at A, room C at A', 'no sale leads to another customer');
+
+-- on the shelf of B the way back goes through the trace of the goods, which names the papers by their ids
+select is((select string_agg(x.what, ', ' order by x.n) from (values (1, 'order', pg_temp.id('order at A')), (2, 'bill', pg_temp.id('A5 at B')), (3, 'payment', pg_temp.money_out('A5 at B'))) x(n, what, id)
+  where position(x.id in pg_temp.reads(2, format('select public.stock_goods_trace_v1(%L, p_lot_id => %L)', pg_temp.u(102), pg_temp.lot(102, 1)))::text) > 0), 'order, bill, payment',
+  'B: the coffee on its shelf leads to the order, the bill and the payment');
+
+-- what person n reads anywhere that matches these words: table by table, and from the functions in which one business reads of another
+create function pg_temp.tells(n int, p_words text) returns text language plpgsql as $f$
+declare r record; v text := ''; hit text; q text;
+begin
+  for r in
+    select t.relname::text as name, format('select jsonb_agg(to_jsonb(x)) from (select %s from public.%I) x', string_agg(quote_ident(x.attname), ', '), t.relname) as q
+      from pg_class t join pg_attribute x on x.attrelid = t.oid and x.attnum > 0 and not x.attisdropped and has_column_privilege('authenticated', t.oid, x.attnum, 'select')
+      -- the tax rules of the world: the same for everybody, and full of numbers
+      where t.relnamespace = 'public'::regnamespace and t.relkind in ('r', 'p', 'v') and t.relname <> 'tax_reference' group by t.oid, t.relname
+    union all select f, format('select to_jsonb(array_agg(x)) from public.%I(%L) x', f, pg_temp.u(100 + n)) from unnest(array['counterparts_v1', 'invoice_link_deliveries_v1']) f
+    union all select 'einvoice_inbox_entry_v1', format('select to_jsonb(x) from public.einvoice_inbox_entry_v1(%L) x', i.id) from public.einvoice_inbox i where i.workspace_id = pg_temp.u(100 + n)
+    order by 1, 2
+  loop
+    select string_agg(distinct m[1], ', ' order by m[1]) into hit from regexp_matches(pg_temp.reads(n, r.q)::text, p_words, 'g') m;
+    if hit is not null then v := v || r.name || ': ' || hit || '; '; end if;
+  end loop;
+  return v;
+end $f$;
+-- the customers of each business, and for A also its supplier, the lot and what a bag cost it, in cents and in euros
+create temp table private_words (n int, words text);
+insert into private_words values (1, 'Ana|Ben|MARTIN|ROUX|Torréfaction|TP-881|410|4\.10|425|4\.25|473|4\.73|17935'), (2, 'Dora|Emil|Fay|Gil|BLANC|VERT|Serra|4150|6200|14000');
+create function pg_temp.tells_of(n int, p_of int[]) returns text language sql as $f$
+  select pg_temp.tells(n, (select '\m(' || string_agg(words, '|' order by w.n) || ')\M' from private_words w where w.n = any(p_of)))
+$f$;
+select is(pg_temp.tells_of(1, '{2}'), '', 'A reads nowhere who the customers and the other teacher of B are, nor what they pay or get');
+select is(pg_temp.tells_of(2, '{1}'), '', 'B reads nowhere who the customers and the supplier of A are, nor what the coffee cost A');
+select is(pg_temp.tells_of(3, '{1,2}'), '', 'C reads neither in the room of A nor in the class of B');
+
+-- two faults, each undone
+create function pg_temp.trace_with(p_fault text, p_ask text) returns text language plpgsql as $f$
+declare v text;
+begin
+  begin
+    execute p_fault;
+    execute p_ask into v;
+    raise exception 'only tried';
+  exception when others then if sqlerrm <> 'only tried' then raise; end if;
+  end;
+  return v;
+end $f$;
+select is(pg_temp.trace_with($q$alter table public.purchase_sources disable trigger user;
+    update public.purchase_sources set source_id = gen_random_uuid() where purchase_id::text = pg_temp.id('C1 at B');
+    select pg_temp.trace_read()$q$, $q$select pg_temp.trace(pg_temp.money_in('C1'))$q$),
+  'B: einvoice_inbox; C: invoice_match_payments, invoice_matches, invoices, ledger_entries', 'a bill that lost the invoice it was made from is missed from the other end');
+select matches(pg_temp.trace_with('create policy opened on public.purchase_documents for select to authenticated using (true)', $q$select pg_temp.tells_of(2, '{1}')$q$),
+  'purchase_documents: .*TP-881', 'a bill of A that B could read is named');
 
 select * from finish();
 rollback;
