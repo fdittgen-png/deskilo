@@ -124,6 +124,15 @@ Deno.test("one read the database holds too long is an outage for itself: the oth
   assertEquals((await ask("POST", "/v1/reads", { json: { reads: ["/v1/blocked-people"] } })).json.answers, [{ status: 503, code: "server_error" }]);
 });
 
+Deno.test("a failure carries the number its line in the log is found by, and the line names no person", async () => {
+  const lines: unknown[][] = [];
+  const { person } = { person: ownDoor({ rest: "https://x.test/rest/v1", anonKey: "anon", fetch: (() => Promise.resolve(Response.json({ code: "57014", message: "canceling statement of Dana" }, { status: 500 }))) as unknown as typeof fetch }) };
+  const deps: Deps = { operations, now: () => 0, discovery: () => Promise.resolve({}), person, told: (...line) => lines.push(line.filter((_, i) => i !== 3)) };
+  const r = await handle(new Request("https://x.test/functions/v1/me-api/v1/blocked-people", { headers: { Authorization: "Bearer t" } }), deps, "r-1");
+  assertEquals(await r.json(), { status: 500, code: "server_error", rule: "57014", request_id: "r-1" });
+  assertEquals(lines, [["people.blocked", 500, "own", { request_id: "r-1", rule: "57014" }]]);
+});
+
 Deno.test("what is malformed never reaches the database", async () => {
   const { sent, ask } = service(), meeting = { title: "Tea", starts_at: "2027-03-01T10:00:00Z", ends_at: "2027-03-01T11:00:00Z" };
   const wrong: [string, string, Ask, number, string, string?][] = [

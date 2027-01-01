@@ -383,6 +383,12 @@ void main() {
         (status: 400, code: PgCode.invalidParameterValue, message: 'the window is longer than 400 days'),
         MyReservationsFailure.invalid));
 
+    test('the same two refusals in the codes of the project', () async {
+      await expectRefusal(
+          (status: 400, code: 'DKN01', message: 'personal read unavailable'), MyReservationsFailure.forbidden);
+      await expectRefusal((status: 400, code: 'DKN02', message: 'the window ends after it starts'), MyReservationsFailure.invalid);
+    });
+
     test('a registry without the personal rows is misconfigured', () => expectRefusal(
         (status: 400, code: PgCode.raiseException, message: 'unknown setting personal.reservation_page_size'),
         MyReservationsFailure.misconfigured));

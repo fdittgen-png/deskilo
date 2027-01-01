@@ -20,16 +20,16 @@ export function deps(): Deps {
     now: () => Math.floor(Date.now() / 1000),
     discovery: () => Promise.resolve({ service: "deskilo-me", contract: CONTRACT, apps: "off" }),
     person: ownDoor({ rest: `${url}/rest/v1`, anonKey, fetch }),
-    told: (operation, status, who, ms) => logLine("info", FN, "answered", { operation, status, who, ms }),
+    told: (operation, status, who, ms, { request_id, rule }) => logLine(status >= 500 ? "error" : "info", FN, "answered", { operation, status, who, ms, rule }, request_id),
   };
 }
 
 if (import.meta.main) {
   const d = deps();
-  Deno.serve(guard(FN, (req) =>
-    handle(req, d).catch((e) => {
+  Deno.serve(guard(FN, (req, requestId) =>
+    handle(req, d, requestId).catch((e) => {
       // handled: a mistake of this service, said in the words of its own contract
-      logLine("error", FN, "unexpected", { error: describeError(e) });
-      return problem(500, "server_error");
+      logLine("error", FN, "unexpected", { error: describeError(e) }, requestId);
+      return problem(500, "server_error", { request_id: requestId });
     })));
 }

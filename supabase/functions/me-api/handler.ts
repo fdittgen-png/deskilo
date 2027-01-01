@@ -27,7 +27,7 @@ export type Deps = {
   /** Absent until certified apps are built into this installation. */
   apps?: { from(req: Request, seen: { path: string; query: string; body: string; bearer: string | null; now: number }): Promise<Signed | Said> };
   /** One line for each answer: the operation and its status, never a person, a value or a token. */
-  told?: (operation: string, status: number, who: "own" | "app", ms: number) => void;
+  told?: (operation: string, status: number, who: "own" | "app", ms: number, more: { request_id?: string; rule?: string }) => void;
 };
 
 export const MAX_BODY_BYTES = 65_536; // not-mirrored: the request size of the function
@@ -58,7 +58,7 @@ export function said({ status, body, bytes, code, replayed, ...more }: Said): Re
 }
 
 type Asked = { op: Operation; args: Args };
-type Caller = { app: Signed | null; bearer: string | null; key: string | null; req: Request; started: number; ms?: number };
+type Caller = { app: Signed | null; bearer: string | null; key: string | null; req: Request; started: number; ms?: number; requestId?: string };
 const NONE: Said = { status: 404, code: "no_such_operation" };
 const wrong = (field: string): Said => ({ status: 400, code: "bad_request", field });
 
@@ -75,7 +75,7 @@ function find(operations: Record<string, Operation>, method: string, path: strin
 }
 
 /** One question: its fields, then the door that answers it. */
-async function carry(found: Asked | Said, query: URLSearchParams, sent: Args, { app, bearer, key, req, started, ms }: Caller, deps: Deps): Promise<Said> {
+async function carry(found: Asked | Said, query: URLSearchParams, sent: Args, { app, bearer, key, req, started, ms, requestId }: Caller, deps: Deps): Promise<Said> {
   if (!("op" in found)) return found as Said;
   const { op, args } = found as Asked;
   if (!op.for.includes(app ? "apps" : "own")) return NONE;
@@ -108,7 +108,9 @@ async function carry(found: Asked | Said, query: URLSearchParams, sent: Args, { 
   if (!app && bearer === null) return { status: 401, code: "not_signed_in" };
   if (picture && !deps.picture) return { status: 503, code: "update_needed" };
   const heard = app ? await app.call(op, args, key, req.headers.get("origin")) : picture ? await deps.picture!(req, op, args, bearer!) : await deps.person(bearer!, op, args, key, ms);
-  deps.told?.(op.id, heard.status, app ? "app" : "own", Math.round(performance.now() - started));
+  deps.told?.(op.id, heard.status, app ? "app" : "own", Math.round(performance.now() - started), { request_id: requestId, rule: heard.rule as string | undefined });
+  // who reports that nothing was answered names this number, and the log has it beside the operation and the cause
+  if (requestId && heard.status >= 500) return { ...heard, request_id: requestId };
   return app ? { ...heard, body: paged(op.id, heard.body) } : heard;
 }
 
@@ -128,7 +130,8 @@ async function together(sent: Args, caller: Caller, deps: Deps): Promise<Said> {
   return { status: 200, body: { answers } };
 }
 
-export async function handle(req: Request, deps: Deps): Promise<Response> {
+/** [requestId]: the number a failure is found by, in the answer and in the log. */
+export async function handle(req: Request, deps: Deps, requestId?: string): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: PREFLIGHT });
   if (refuseDelegated(req) !== null) return problem(403, "assistant_not_allowed");
   const url = new URL(req.url), path = url.pathname.replace(/^.*?\/me-api(?=\/|$)/, ""), started = performance.now();
@@ -174,7 +177,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   }
 
   // 4 · its questions
-  const caller: Caller = { app, bearer, key, req, started };
+  const caller: Caller = { app, bearer, key, req, started, requestId };
   if (!app && path === "/v1/reads" && req.method === "POST") return said(await together(sent, caller, deps));
   return said(await carry(found, url.searchParams, sent, caller, deps));
 }
