@@ -75,4 +75,5 @@ Not delivered, and stated so: the server side of the custom-question save still 
 - `test/core/trace/guard_save_test.dart`: the guarded save and read trace a fault as an error and a coded refusal as a warning.
 - `test/core/trace/trace_reporter_test.dart`: the budget, the waiting line, one report per fault and hour, the answer read, the reporter's own lines never sent, nothing sent after it stops.
 - `supabase/tests/database/three_businesses.sql`: after each of three closed months the statement, the papers, the journal, the VAT return, the export, the stock and the books of the partner state the same figures ([what it shows](../../testing/THREE_BUSINESSES.md)).
+- `scripts/made_up_days_check.sh`: some hundred steps in any order, some sent twice or broken off, after each of which the statements, the bills, the shelf and the app's own checks say what the days wrote down; new days every night, and seven faults put in that must be found ([what it compares](../../testing/MADE_UP_DAYS.md)).
 - Not tested yet: a required read denied or revoked while a form is open; the same rules through the setup questionnaire, an import and a direct call to the server.
