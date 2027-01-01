@@ -72720,10 +72720,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String standaloneUnitFlatRatesCount(num count, String quantity) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -72774,10 +72770,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String standaloneUnitMonthsCount(num count, String quantity) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -72803,10 +72795,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String standaloneUnitWeeksCount(num count, String quantity) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -72818,10 +72806,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String standaloneUnitYearsCount(num count, String quantity) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,

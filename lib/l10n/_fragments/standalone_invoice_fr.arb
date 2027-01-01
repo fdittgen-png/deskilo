@@ -265,45 +265,9 @@
     "description": "Unit of a line sold at one price for the whole"
   },
   "standaloneUnitWeeksCount": "{count, plural, one{{quantity} semaine} other{{quantity} semaines}}",
-  "@standaloneUnitWeeksCount": {
-    "description": "A line's quantity in weeks, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "standaloneUnitMonthsCount": "{count, plural, one{{quantity} mois} other{{quantity} mois}}",
-  "@standaloneUnitMonthsCount": {
-    "description": "A line's quantity in months, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "standaloneUnitYearsCount": "{count, plural, one{{quantity} année} other{{quantity} années}}",
-  "@standaloneUnitYearsCount": {
-    "description": "A line's quantity in years, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "standaloneUnitFlatRatesCount": "{count, plural, one{{quantity} forfait} other{{quantity} forfaits}}",
-  "@standaloneUnitFlatRatesCount": {
-    "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "standaloneRateFromItem": "{rate} · de l’article",
   "@standaloneRateFromItem": {
     "description": "A VAT rate of a line (20 %) that its item brought",

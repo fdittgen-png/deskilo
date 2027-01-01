@@ -35271,15 +35271,6 @@
     "description": "Unit of a line sold at one price for the whole"
   },
   "standaloneUnitFlatRatesCount": "{count, plural, one{{quantity} forfait} other{{quantity} forfaits}}",
-  "@standaloneUnitFlatRatesCount": {
-    "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "standaloneUnitHalfDaysCount": "{count, plural, one{{quantity} demi-journée} other{{quantity} demi-journées}}",
   "standaloneUnitHour": "heure",
   "@standaloneUnitHour": {
@@ -35292,40 +35283,13 @@
   },
   "standaloneUnitJobsCount": "{count, plural, one{{quantity} prestation} other{{quantity} prestations}}",
   "standaloneUnitMonthsCount": "{count, plural, one{{quantity} mois} other{{quantity} mois}}",
-  "@standaloneUnitMonthsCount": {
-    "description": "A line's quantity in months, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "standaloneUnitPiece": "pièce",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitPiecesCount": "{count, plural, one{{quantity} pièce} other{{quantity} pièces}}",
   "standaloneUnitWeeksCount": "{count, plural, one{{quantity} semaine} other{{quantity} semaines}}",
-  "@standaloneUnitWeeksCount": {
-    "description": "A line's quantity in weeks, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "standaloneUnitYearsCount": "{count, plural, one{{quantity} année} other{{quantity} années}}",
-  "@standaloneUnitYearsCount": {
-    "description": "A line's quantity in years, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "statementDeskAccountCovered": "Votre avoir couvre les factures ouvertes",
   "statementDeskAccountInFavour": "Ce montant est en votre faveur",
   "statementDeskAccountOwes": "{count, plural, one{Vous devez encore ce montant : {count} facture ouverte} other{Vous devez encore ce montant : {count} factures ouvertes}}",

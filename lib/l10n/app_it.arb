@@ -35271,15 +35271,6 @@
     "description": "Unit of a line sold at one price for the whole"
   },
   "standaloneUnitFlatRatesCount": "{count, plural, one{{quantity} forfait} other{{quantity} forfait}}",
-  "@standaloneUnitFlatRatesCount": {
-    "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "standaloneUnitHalfDaysCount": "{count, plural, one{{quantity} mezza giornata} other{{quantity} mezze giornate}}",
   "standaloneUnitHour": "ora",
   "@standaloneUnitHour": {
@@ -35292,40 +35283,13 @@
   },
   "standaloneUnitJobsCount": "{count, plural, one{{quantity} lavoro} other{{quantity} lavori}}",
   "standaloneUnitMonthsCount": "{count, plural, one{{quantity} mese} other{{quantity} mesi}}",
-  "@standaloneUnitMonthsCount": {
-    "description": "A line's quantity in months, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "standaloneUnitPiece": "pezzo",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitPiecesCount": "{count, plural, one{{quantity} pezzo} other{{quantity} pezzi}}",
   "standaloneUnitWeeksCount": "{count, plural, one{{quantity} settimana} other{{quantity} settimane}}",
-  "@standaloneUnitWeeksCount": {
-    "description": "A line's quantity in weeks, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "standaloneUnitYearsCount": "{count, plural, one{{quantity} anno} other{{quantity} anni}}",
-  "@standaloneUnitYearsCount": {
-    "description": "A line's quantity in years, as a person reads it and as the document prints it",
-    "placeholders": {
-      "count": {
-        "type": "num",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "statementDeskAccountCovered": "Il suo credito copre le fatture aperte",
   "statementDeskAccountInFavour": "Questo importo è a suo favore",
   "statementDeskAccountOwes": "{count, plural, one{Deve ancora questo importo: {count} fattura aperta} other{Deve ancora questo importo: {count} fatture aperte}}",
