@@ -9,7 +9,6 @@
 // (Forderungsaufloesung) without a VAT split (key 5, not taxable), negative and citing the original where it gives a payment
 // back (the server stores it above zero: the minus is taken here, once); cash paid in or out and a refund are transfers
 // (AVTransfer), in positive and out negative. The TSE values are taken as the TSE returned them.
-import 'package:collection/collection.dart' show IterableExtension;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 
 import '../counter_receipt_tse.dart';
@@ -119,16 +118,15 @@ class _Filing {
   final DsfinvkPeriod p;
   final DateTime Function(DateTime) wall;
   final Map<String, String> _clientOf;
-  late final Map<DateTime, List<DsfinvkClose>> _closes = p.closes.groupListsBy((c) => c.businessDate);
   final List<String> _serials;
 
   /// The close of [day] that [under] belongs to; the last one of the day where the server does not say.
   DsfinvkClose? _closeOf(DateTime day, DsfinvkFiledUnder? under) {
-    final closes = _closes[day];
-    if (closes == null || under == null) return closes?.last;
-    return closes.firstWhereOrNull((c) => c.number == under.number) ??
-        closes.firstWhereOrNull((c) => c.site == under.site) ??
-        closes.firstWhereOrNull((c) => c.site.isEmpty);
+    final closes = p.closes.where((c) => c.businessDate == day);
+    if (under == null) return closes.lastOrNull;
+    return closes.where((c) => c.number == under.number).firstOrNull ??
+        closes.where((c) => c.site == under.site).firstOrNull ??
+        closes.where((c) => c.site.isEmpty).firstOrNull;
   }
 
   int? _tseId(CounterReceiptTse? tse) => tse == null || tse.tssSerial.isEmpty ? null : _serials.indexOf(tse.tssSerial) + 1;
