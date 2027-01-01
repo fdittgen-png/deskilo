@@ -120,7 +120,7 @@ void main() {
           'ws-1',
           requestId: 'block',
           request: RoomReserveRequest(
-            roomId: 'demo-room-studio',
+            roomId: 'demo-class-room-studio',
             purpose: RoomPurpose.notBookable,
             startsAt: tz.TZDateTime(zone, tuesday.year, tuesday.month, tuesday.day, 11),
             endsAt: tz.TZDateTime(zone, tuesday.year, tuesday.month, tuesday.day, 12),

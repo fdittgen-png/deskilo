@@ -1873,6 +1873,7 @@ const Set<String> uiKeys = {
   'demo-claim-3',
   'demo-claim-4',
   'demo-claim-ink',
+  'demo-class-room-studio',
   'demo-cleaning-1',
   'demo-client',
   'demo-closure-holiday',
