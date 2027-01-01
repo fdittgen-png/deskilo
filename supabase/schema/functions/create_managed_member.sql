@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.create_managed_member(p_workspace_id uuid, p_identity jsonb, p_access jsonb DEFAULT '{}'::jsonb, p_share integer DEFAULT NULL::integer)
+CREATE OR REPLACE FUNCTION public.create_managed_member(p_workspace_id uuid, p_identity jsonb, p_access jsonb DEFAULT '{}'::jsonb, p_share integer DEFAULT NULL::integer, p_request_id uuid DEFAULT NULL::uuid)
  RETURNS uuid
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -10,6 +10,7 @@ declare
   v_identity jsonb;
   v_id uuid;
   v_share int := coalesce(p_share, 0);
+  v_done jsonb;
 begin
   if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
   if not public.has_permission(p_workspace_id, 'manageMembers') then
@@ -18,6 +19,11 @@ begin
   perform public.require_feature(p_workspace_id, 'managedProfiles');
   if public.managed_access_names_somebody(p_access) then
     perform public.require_feature(p_workspace_id, 'managedProfileAccess');
+  end if;
+  if p_request_id is not null then
+    v_done := public.command_request_begin(p_workspace_id, p_request_id, 'create_managed_member',
+      md5(jsonb_build_array(auth.uid(), p_identity, coalesce(p_access, '{}'::jsonb), v_share)::text));
+    if v_done is not null then return (v_done ->> 'id')::uuid; end if;
   end if;
   if v_share < 0 or v_share > 100 then
     raise exception 'pct out of range' using errcode = 'DKN02', detail = 'share';
@@ -50,6 +56,9 @@ begin
   -- the plan picked, through the one way a plan changes; "pay as they go" is only given with a plan that holds
   if v_share > 0 and not (public.request_subscription_change(v_id, v_share) ->> 'pending')::boolean then
     update public.members set overage_policy = public.new_member_overage(p_workspace_id, subscription_pct) where id = v_id;
+  end if;
+  if p_request_id is not null then
+    perform public.command_request_end(p_workspace_id, p_request_id, jsonb_build_object('id', v_id));
   end if;
   return v_id;
 end;

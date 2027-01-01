@@ -218,7 +218,7 @@ insert into listed (sig, reason) values
    'a personal-data rights request about one subject id: a customer is a person the business holds data on, so it is a legitimate target'),
   ('record_standalone_payment_v1(uuid,uuid,integer,text,text,date,uuid[],uuid)',
    'by one subject id, for oneself or under an explicit finance right: a customer-only subject is a legitimate target, the seller bills it'),
-  ('request_subscription_change(uuid,integer)',
+  ('request_subscription_change(uuid,integer,uuid)',
    'a community attribute of one subject id: refused for a customer-only row by members_customer_frozen (role, plan, door, limits) or by the grant-table triggers'),
   ('revoke_handover(uuid)',
    'revokes a managed-profile handover of one subject id; a customer-only row has none'),

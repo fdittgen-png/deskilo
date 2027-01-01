@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.record_invoice_reminder(p_invoice_id uuid)
+CREATE OR REPLACE FUNCTION public.record_invoice_reminder(p_invoice_id uuid, p_request_id uuid DEFAULT NULL::uuid)
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -19,6 +19,11 @@ begin
   select * into v_invoice from public.invoices where id = p_invoice_id;
   if v_invoice.id is null then perform public.refuse('DKN04', null, 'not a member'); end if;
   v_actor := public.issuing_member(v_invoice.workspace_id);
+  if p_request_id is not null
+     and public.command_request_begin(v_invoice.workspace_id, p_request_id, 'record_invoice_reminder',
+           md5(jsonb_build_array(auth.uid(), p_invoice_id)::text)) is not null then
+    return;
+  end if;
   if v_invoice.voided_at is not null then
     raise exception 'invoice is voided' using errcode = 'DKI03';
   end if;
@@ -75,5 +80,8 @@ begin
   -- The share declaration is the stronger statement; a push outcome does
   -- not overwrite it.
   update public.reminder_intents set status = 'declared_delivered' where id = v_intent_id;
+  if p_request_id is not null then
+    perform public.command_request_end(v_invoice.workspace_id, p_request_id, jsonb_build_object('reminder_id', v_reminder_id, 'level', v_level));
+  end if;
 end;
 $function$
