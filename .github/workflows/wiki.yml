@@ -1,0 +1,66 @@
+# Copyright (c) 2026 Florian DITTGEN
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: Publish · Wiki pages
+
+# The wiki is written in docs/wiki and reviewed there like code; this copies it
+# to the published wiki after each merge that changes it. It was done by hand
+# until 1 January 2027, and six pages stood behind master for one to three weeks.
+#
+# What somebody wrote on the wiki itself is never replaced: the run names the
+# page, copies the others and ends red (scripts/publish_wiki.py says how it
+# tells them apart). By hand: a run without anything to copy changes nothing;
+# with `overwrite` the pages written by hand are replaced too.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'docs/wiki/**'
+      - 'scripts/publish_wiki.py'
+      - '.github/workflows/wiki.yml'
+  workflow_dispatch:
+    inputs:
+      overwrite:
+        description: 'Also replace pages that were changed on the wiki itself'
+        type: boolean
+        default: false
+
+# One at a time, and the newest master is what a waiting run reads.
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  copy:
+    name: copy the wiki pages
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # the wiki is a git repository of its own, under this right
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: master
+          persist-credentials: false
+          sparse-checkout: |
+            docs/wiki
+            scripts
+      # Every version a page has had, by name only: the contents of old files stay on the server.
+      - name: The history of the pages
+        run: git fetch -q --no-tags --unshallow --filter=blob:none origin master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: published
+      - name: Copy what changed
+        env:
+          OVERWRITE: ${{ inputs.overwrite && '--overwrite' || '' }}
+        run: |
+          git -C published config user.name "github-actions[bot]"
+          git -C published config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/publish_wiki.py published ${OVERWRITE:+"$OVERWRITE"}

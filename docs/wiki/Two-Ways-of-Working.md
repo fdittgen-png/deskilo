@@ -276,4 +276,4 @@ This has not been tried yet. The rules follow from how the two number and merge,
 
 ## Sources
 
-How a project in the Claude app is made and what it can do changes often: [Projects](https://code.claude.com/docs/en/claude-projects) in the documentation of the maker. This page is kept in `docs/wiki/Two-Ways-of-Working.md` and mirrored to the wiki.
+How a project in the Claude app is made and what it can do changes often: [Projects](https://code.claude.com/docs/en/claude-projects) in the documentation of the maker. This page is kept in `docs/wiki/Two-Ways-of-Working.md` and copied to the wiki after each merge.

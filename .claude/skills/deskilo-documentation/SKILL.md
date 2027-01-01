@@ -65,7 +65,7 @@ describes in one section, more only where the guide has a section per part.
    `build_help` strips.
 5. **Five languages**, prose translated, structure identical.
 6. **Check** (below), then one PR per module; body: the module, the new anchors, the
-   image slots still empty. Mirror the wiki with `/doc-wiki` after the merge.
+   image slots still empty. The merge copies the pages to the wiki (`wiki.yml`).
 
 Help-card hosts (`HelpHint`, Get started) are an inventory that only shrinks
 (`help_host_inventory_test`, #2091): do not mount a help card from a new file.

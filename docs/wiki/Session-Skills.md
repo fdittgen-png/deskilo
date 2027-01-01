@@ -81,4 +81,4 @@ A session loads a skill by itself when the work matches. Typing its name with a 
 
 The skills are in the repository under `.claude/skills`, the start script in `tool/factory/lane/session_start.sh`. A change goes through an ordinary item and the merge queue. The handoff notes are on the development machine and are not public.
 
-This page is kept in `docs/wiki/Session-Skills.md` and mirrored to the wiki.
+This page is kept in `docs/wiki/Session-Skills.md` and copied to the wiki after each merge.
