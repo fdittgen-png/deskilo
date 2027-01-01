@@ -10,6 +10,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 
 import '../../seed/demo_flags.dart' show demoIssuesInvoices;
+import '../demo_customers_domain.dart' show BillingParty;
 import '../demo_money.dart';
 import '../workspace_repository.dart';
 
@@ -78,11 +79,20 @@ void wireDemoParties(DemoMoney money, FakeWorkspaceRepository workspaces) {
     (memberId) {
       final m = workspaces.memberOf(memberId);
       final who = m != null && m.isManaged ? m.managedIdentity : null;
-      final address = who == null
-          ? ''
-          : [
-              who.street.trim(),
-              '${who.postalCode.trim()} ${who.city.trim()}'.trim(),
-            ].where((p) => p.isNotEmpty).join(', ');
+      final address = who == null ? '' : _addressLine(who.street, who.postalCode, who.city);
       return (name: workspaces.memberNames[memberId] ?? '', address: address);
     };
+
+/// An address as an invoice of the Demo names it, on one line.
+String _addressLine(String street, String postalCode, String city) => [
+  street.trim(),
+  '${postalCode.trim()} ${city.trim()}'.trim(),
+].where((p) => p.isNotEmpty).join(', ');
+
+/// The buyer an invoice of a customer among [customers] names: the company, else the person, at the address of its record.
+({String name, String address})? Function(String subjectId) demoCustomerBuyer(
+  Iterable<BillingParty> Function() customers,
+) => (subjectId) => switch (customers().where((p) => p.subjectId == subjectId).firstOrNull) {
+  final p? => (name: p.displayName, address: _addressLine(p.draft.street, p.draft.postalCode, p.draft.city)),
+  null => null,
+};

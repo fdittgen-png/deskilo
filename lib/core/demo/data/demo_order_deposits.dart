@@ -244,7 +244,7 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
   }) {
     final book = _commands.deposits;
     final rev = _inForce(o);
-    final language = book.languageOf(workspaceId);
+    final language = book.languageOf(workspaceId, o.subjectId);
     final label = depositLineLabel(
       orderDepositSubject(o.reference ?? '', percent: percent, language: language),
       language: language,

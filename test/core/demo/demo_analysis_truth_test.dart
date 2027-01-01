@@ -23,6 +23,7 @@ import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/demo/seed/demo_customer_quote_seed.dart' show demoDeliveredInvoiceId;
 import 'package:deskilo/core/demo/seed/demo_pass_invoice.dart';
 import 'package:deskilo/core/demo/seed/demo_session_facts.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_class_worth.dart';
@@ -310,12 +311,12 @@ void main() {
       return read.invoicedMinor;
     }
 
+    final sold = demoDeliveredInvoiceId(visit.money, 'ws-1');
+    expect([for (final i in visit.money.invoices) i.id], contains(sold), reason: 'nobody read the stock, yet its sales are in');
     final before = visit.money.invoices.length;
     final first = await invoiced();
-    expect(visit.money.invoices.length, greaterThan(before), reason: 'nobody read the stock, yet its sales are in');
-    final after = visit.money.invoices.length;
     expect(await invoiced(), first);
-    expect(visit.money.invoices, hasLength(after), reason: 'a second seed writes nothing twice');
+    expect(visit.money.invoices, hasLength(before), reason: 'reading the figures writes nothing');
   });
 
   group('every analysis of the catalogue has a Demo answer', () {

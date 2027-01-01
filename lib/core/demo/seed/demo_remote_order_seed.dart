@@ -29,7 +29,7 @@ const demoOpenRemoteLine = 'Stoneware cup, grey';
 const _wentDaysAgo = (sending: 0, received: 1, asked: 1, check: 3, declined: 4, confirmed: 9);
 
 /// The numbers of the two purchase orders laid down here; the orders shared with Kessler Conseil have the numbers before them.
-const _newest = 9, _toLookAt = 10;
+const _newest = 10, _toLookAt = 11;
 
 /// How the reference of the purchase order [n] ends.
 String _numbered(int n) => '-${'$n'.padLeft(4, '0')}';

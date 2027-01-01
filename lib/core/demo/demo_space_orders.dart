@@ -36,7 +36,6 @@ import 'seed/demo_customer_code_seed.dart';
 import 'seed/demo_customer_quote_seed.dart' show demoQuoteWithOrder;
 import 'seed/demo_freelancer_seed.dart' show seedFreelancerOrder;
 import 'seed/demo_goods_abroad_seed.dart' show seedDemoGoodsAbroadOrder;
-import 'seed/demo_order_deposit_seed.dart';
 import 'seed/demo_shared_order_seed.dart' show seedDemoSharedDelivery;
 
 final _made = Expando<Map<DemoSpaceKey, FakeCustomerOrderRepository>>('demo sales orders');
@@ -49,9 +48,16 @@ DemoCustomerCodeStore demoCustomerCodes(DemoFixture fixture, DemoSpaceKey key) =
   () => DemoCustomerCodeStore(key == DemoSpaceKey.home ? seedDemoCustomerCodes() : const []),
 );
 
+/// The stores made so far in [fixture]. The space of [key] is whole first: it lays down its orders itself, once, whoever
+/// asks for them before the space.
+Map<DemoSpaceKey, FakeCustomerOrderRepository> _madeWith(DemoFixture fixture, DemoSpaceKey key) {
+  fixture.space(key);
+  return _made[fixture] ??= {};
+}
+
 /// The sales orders of [key]'s space in [fixture]'s session, linked with the space's quotes.
 FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey key) =>
-    (_made[fixture] ??= {}).putIfAbsent(key, () {
+    _madeWith(fixture, key).putIfAbsent(key, () {
       final now = fixture.seededAt;
       final quotes = fixture.stores.at(key).customerQuotes;
       final money = fixture.space(key).money;
@@ -110,14 +116,15 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
       // Monday of this week: the day the telephone order came in.
       _seedTelephoneOrders(orders, key.id, handover, monday: _mondayOf(now), today: today);
       final accepted = quotes.seededId(key.id, demoQuoteWithOrder);
-      orders.seedConfirmedFromQuote(key.id, accepted, on: addCalendarDays(today, -7));
-      seedPaidDeposit(orders, key.id, now).seedConfirmed(
-        key.id,
-        subjectId: 'demo-customer-lumi',
-        lines: [_beansOrdered],
-        orderedOn: today,
-        extras: (requestedOn: addCalendarDays(today, 2), buyerReference: '', notes: ''),
-      );
+      orders
+        ..seedConfirmedFromQuote(key.id, accepted, on: addCalendarDays(today, -7))
+        ..seedConfirmed(
+          key.id,
+          subjectId: 'demo-customer-lumi',
+          lines: [_beansOrdered],
+          orderedOn: today,
+          extras: (requestedOn: addCalendarDays(today, 2), buyerReference: '', notes: ''),
+        );
       seedDemoGoodsAbroadOrder(orders, handover, now);
       // last: a seeded order must not ask the space's settings, which a screen closed by now may have read
       return orders..handover = handover;
@@ -192,7 +199,7 @@ Future<void> seedDemoOrderDelivery(
   if (key != DemoSpaceKey.home) return;
   final now = fixture.seededAt;
   final thursday = addCalendarDays(_mondayOf(now), 3);
-  // the rows themselves: the first read of the deliveries may still seed after its screen closed
+  // the rows themselves: this runs before the business is handed to a reader
   for (final order in orders.owing(key.id).toList()) {
     // the telephone order: confirmed, taken without a quote, with goods
     if (order.status.name != 'confirmed' || order.quoteId != null) continue;

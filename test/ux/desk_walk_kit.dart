@@ -540,7 +540,7 @@ Future<void> openWalkPage(
       ),
       counterHangingPortProvider.overrideWithValue(const NoHangingSales()),
       tseConnectionPortProvider.overrideWithValue(DemoTseConnection()),
-      tillBoardPortProvider.overrideWithValue(DemoTillBoards()..seed()),
+      tillBoardPortProvider.overrideWithValue(DemoTillBoards(now: () => kTestNow)..seed()),
       billingCustomerRepositoryProvider.overrideWithValue(billed),
       // the freight and the packing a business starts with
       chargeCodeRepositoryProvider.overrideWithValue(InMemoryChargeCodes.starter()),

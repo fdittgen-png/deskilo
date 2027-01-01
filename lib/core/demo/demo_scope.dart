@@ -183,7 +183,6 @@ import 'demo_receipt_printer_overrides.dart';
 import 'demo_space_goods_abroad.dart' show demoViesRepository;
 import 'demo_space_ids.dart' show demoFirstSpaceId;
 import 'demo_space_pick.dart';
-import 'demo_space_quotes.dart' show demoSeedsSentQuote;
 import 'demo_space_routing.dart';
 import 'demo_till_layout_overrides.dart';
 import 'routing/demo_routing_features.dart'
@@ -216,8 +215,7 @@ DemoSetupRepository _setupGuide(DemoFixture fixture, Ref ref) => DemoSetupReposi
     final key = DemoSpaceKey.values.where((k) => k.id == id).firstOrNull;
     final time = demoProjectTime(fixture, id, fixture.seededAt.toIso8601String().substring(0, 10));
     return (
-      // opening the quotes writes the invoice of the seeded deposit, which a page already open would not count
-      quoteSent: key != null && (demoSeedsSentQuote(key) || await fixture.stores.at(key).customerQuotes.hasSent(id)),
+      quoteSent: key != null && await fixture.stores.at(key).customerQuotes.hasSent(id),
       project: time.project,
       open: time.open,
       timed: time.timed,
@@ -233,11 +231,21 @@ DemoSetupRepository _setupGuide(DemoFixture fixture, Ref ref) => DemoSetupReposi
       reservations: space.reservations,
       money: space.money,
       events: space.events,
-      books: key == DemoSpaceKey.home ? _mainSetupBooks(fixture) : null,
-      decided: key == DemoSpaceKey.home ? demoMainSpaceDecidedEvidence : const {},
+      books: switch (key) {
+        DemoSpaceKey.home || DemoSpaceKey.practice => _setupBooks(fixture, key),
+        _ => null,
+      },
+      decided: switch (key) {
+        DemoSpaceKey.home => demoMainSpaceDecidedEvidence,
+        DemoSpaceKey.practice => demoPracticeDecidedEvidence,
+        _ => const {},
+      },
     );
   },
-  acknowledged: {'ws-1': demoMainSpaceMarkedDone},
+  acknowledged: {
+    DemoSpaceKey.home.id: demoMainSpaceMarkedDone,
+    DemoSpaceKey.practice.id: demoPracticeMarkedDone,
+  },
 )..readerLanguage = demoReaderLanguage(ref);
 
 /// #4009 -- sales tax is stated by the New York house, from its own invoices;
@@ -249,13 +257,14 @@ FakeSalesTaxRepository _demoSalesTax(DemoFixture fixture) => FakeSalesTaxReposit
 )..requireSalesTax = (id) => DemoMoneyFunctions(fixture.space(DemoSpaceKey.of(id)).workspaces)
     .require(WorkspaceFeature.salesTax, id, oneOf: const [WorkspacePermission.manageBilling]);
 
-DemoSetupBooks _mainSetupBooks(DemoFixture fixture) {
-  final main = fixture.stores.home;
+/// The purchase side, the books and the public page of the business [key].
+DemoSetupBooks _setupBooks(DemoFixture fixture, DemoSpaceKey key) {
+  final stores = fixture.stores.at(key);
   return DemoSetupBooks(
-    suppliers: main.buying.suppliers,
-    leases: main.figures.contracts.lease,
-    assets: main.figures.contracts.assets,
-    books: main.books,
+    suppliers: stores.buying.suppliers,
+    leases: stores.figures.contracts.lease,
+    assets: stores.figures.contracts.assets,
+    books: stores.books,
     directory: fixture.directory,
   );
 }
@@ -329,11 +338,11 @@ List<Override> demoOverrides(DemoFixture fixture) {
       authRepositoryProvider.overrideWithValue(fixture.auth), sessionSourceFromAuth, taskContextFromWorkspace, captureReaderNameFromProfile, enabledFeatureKeysFromWorkspace, ...realtimeWiringFromApp, ...recorderTargetsFromApp, ...featureSheetsFromApp, timeDraftsOfVisitFromApp((w, member) => demoTimeDrafts(fixture, w, member)), ...projectsDoorFromApp((sales, bills, ref) => demoProjects(sales, bills, vatPercent: () => fixture.money.defaultVatPercent, visit: fixture, viewer: DemoViewer.of(ref), records: (w) => demoProjectRecords(fixture, ref, w)), schedules: (projects) => demoProjectSchedule(projects, visit: fixture), milestones: demoProjectMilestoneDoor, figures: demoProjectFigureOps), // #2495 #4158
       workbookOriginRepositoryProvider.overrideWithValue(FakeWorkbookOriginRepository()),
       oauthConsentRepositoryProvider.overrideWithValue(FakeOAuthConsentRepository()),
-      ...demoAssistantOverrides(fixture), ...demoMoveOverrides(), ...demoOldRecordsOverrides(), // #3962 — assistants
+      ...demoAssistantOverrides(fixture), ...demoMoveOverrides(() => fixture.seededAt), // #3962 — assistants
+      ...demoOldRecordsOverrides(() => fixture.seededAt),
       // #1829 — Demo names no instance owner: the visitor is not an account.
       instanceRepositoryProvider.overrideWithValue(FakeInstanceRepository(now: fixture.seededAt)),
-      // #1625 — Demo's one fictional installation: nothing is verified
-      // against a server, and every client borrows the fakes above.
+      // #1625 — Demo's one fictional installation: no server verifies it, and every client borrows the fakes above.
       activeMcpTargetProvider.overrideWith(
         (ref) => fixedMcpTarget(ref, _kDemoInstallationId),
       ),
@@ -349,7 +358,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       // holds answers per space (demo_space_routing.dart).
       workspaceListRepositoryProvider.overrideWithValue(fixture.workspaces..seedReadyMade()),
       ...demoSpaceOverrides(fixture),
-      ...demoGuestPassOverrides(fixture), demoCustomerStatementOverride(fixture), demoPeriodCheckOverride(fixture), ...demoTillLayoutOverrides(), ...demoReceiptPrinterOverrides(), ...demoTillJournalOverrides(fixture.seededAt), // #3308, #3673, #4448, #4368, #4371
+      ...demoGuestPassOverrides(fixture), demoCustomerStatementOverride(fixture), demoPeriodCheckOverride(fixture), ...demoTillLayoutOverrides(() => fixture.seededAt), ...demoReceiptPrinterOverrides(), ...demoTillJournalOverrides(fixture.seededAt), // #3308, #3673, #4448, #4368, #4371
       placeFeedbackRepositoryProvider.overrideWithValue(FakePlaceFeedbackRepository()),
       usagePreparationProvider.overrideWithValue(const FakeUsagePreparation()), // #2590
       viesRepositoryProvider.overrideWithValue(demoViesRepository(fixture)), // #2354 #3963

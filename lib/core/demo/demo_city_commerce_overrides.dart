@@ -53,7 +53,7 @@ import 'data/fake_remote_orders.dart' show RemoteItemHere;
 import 'data/fake_stopped_outside.dart';
 import 'data/item_kpi_repository.dart';
 import 'data/kpi_repositories.dart';
-import 'data/money/demo_goods_delivery.dart' show demoDeliveriesSeeded, demoGoodsLeaveWithInvoice;
+import 'data/money/demo_goods_delivery.dart' show demoGoodsLeaveWithInvoice;
 import 'data/money/demo_outbox.dart';
 import 'data/quotes/demo_quotes_domain.dart' show QuoteValidity;
 import 'data/sales_kpi_repository.dart';
@@ -90,7 +90,7 @@ import 'routing/demo_routing_features.dart'
         remoteOrderRepositoryProvider,
         supplierToldRepositoryProvider;
 import 'routing/demo_space_stock_kit.dart' show DemoStocks;
-import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoStockSeeded, demoSupplyOf;
+import 'routing/demo_space_stock_ports.dart' show demoContributionOf, demoSupplyOf;
 import 'seed/demo_business_link_seed.dart';
 import 'seed/demo_counterpart_seed.dart' show demoCounterparts;
 import 'seed/demo_feature_choice_seed.dart';
@@ -143,8 +143,6 @@ FakeCustomerOrderRepository _ordersOf(Ref ref, DemoFixture fixture) {
   return demoCustomerOrders(fixture, demoOpenSpace(ref))
       // with deliveries switched off, an invoice takes the goods out itself
       ..goodsLeaveWithInvoice = demoGoodsLeaveWithInvoice(on: ref.watch(goodsOnDeliveryProvider))
-      // the seed's deliveries are part of what an order says was delivered
-      ..deliveriesSeeded = demoDeliveriesSeeded(ref)
       // what its goods lack, from the business's own stock
       ..supplyOf = demoSupplyOf(ref, fixture)
       ..linePrices = ref.watch(linePriceReaderProvider)
@@ -340,7 +338,6 @@ List<Override> _contractOverrides(
           .contains(WorkspaceFeature.externalRooms),
       now: fixture.seededAt,
       currency: key.currency,
-      ready: demoStockSeeded(ref),
     );
   }),
 ];
@@ -380,7 +377,6 @@ List<Override> _kpiOverrides(
         dunningEnabled: () => ref
             .read(enabledFeaturesSyncProvider)
             .contains(WorkspaceFeature.dunning),
-        ready: demoStockSeeded(ref),
       );
     }),
     purchaseKpiRepositoryProvider.overrideWith(
@@ -399,7 +395,6 @@ List<Override> _kpiOverrides(
         services: () => money.services,
         now: now,
         currency: key.currency,
-        ready: demoStockSeeded(ref),
         madeOf: stock?.madeOf,
         inStockUnit: stock?.inInventoryUnit,
       );

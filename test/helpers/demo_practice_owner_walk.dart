@@ -2,11 +2,12 @@
 //
 // #3547 — the walk the two postures share: the Demo practice (Berlin, no
 // places) as its owner: Overview does not say that switched-on features "wait
-// for Bookable places", the guide's next step and its services step name the
-// practice's own task (its prices, its services with their duration and
-// price) and not a place, a membership, coffee, printing or lockers, and the
-// stored flags are the same after the walk as before it. A coworking space
-// (Leipzig) is the control: its guide keeps the words of its places.
+// for Bookable places", the guide asks for nothing more, its steps for the
+// services name the practice's own tasks (which service is an appointment, its
+// services with their duration and price) and not a place, a membership, coffee,
+// printing or lockers, and the stored flags are the same after the walk as
+// before it. A coworking space (Leipzig) is the control: its guide keeps the
+// words of its places.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
@@ -97,28 +98,24 @@ Future<void> walkPracticeOwnerSetup(WidgetTester tester, Size size) async {
   expect(find.textContaining('waits for'), findsNothing);
   expect(find.textContaining('wait for'), findsNothing);
 
-  // The guide: the next step says the practice's own task.
+  // The guide: the practice is set up, so nothing is named as its next step, and no words of places are read.
   router.go('/setup');
   await _settle(tester);
-  final next = find.byKey(const ValueKey('setup-guide-next'));
-  expect(next, findsOneWidget);
+  expect(find.byKey(const ValueKey('setup-guide-next')), findsNothing);
   for (final hint in _placeHints) {
     expect(find.text(hint), findsNothing, reason: hint);
   }
   expect(
-    find.descendant(
-      of: next,
-      matching: find.text(_words.setupStepHintSessionServices),
-    ),
-    findsOneWidget,
-    reason: 'the practice\'s next step is which of its services is an appointment (#4223: prices and '
-        'plans price presence, so a business without places is not asked)',
-  );
-  expect(
     find.byKey(const ValueKey('setup-step-pricing')),
     findsNothing,
-    reason: 'no pricing step in the practice\'s list',
+    reason: 'no pricing step in the practice\'s list (#4223: prices and plans price presence, so a business without '
+        'places is not asked)',
   );
+
+  // Which of its services is an appointment: a step in the practice's own words.
+  router.go('/setup/step/session_services');
+  await _settle(tester);
+  expect(find.text(_words.setupStepTitleSessionServices), findsWidgets);
 
   // Its services: the existing ones with their price, no coffee or lockers.
   router.go('/setup/step/services');

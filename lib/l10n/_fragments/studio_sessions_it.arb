@@ -374,7 +374,6 @@
   "sessionPlannerTitle": "Pianificazione settimanale",
   "sessionPlannerOnline": "A distanza",
   "sessionPlannerRoomBooked": "Sala prenotata",
-  "sessionPlannerCancelled": "Annullata",
   "calendarBoardPlaces": "Posti",
   "calendarBoardSessions": "Corsi",
   "sessionPlannerDraftCount": "{count, plural, one{{count} modifica da pubblicare} other{{count} modifiche da pubblicare}}",

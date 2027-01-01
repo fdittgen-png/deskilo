@@ -16,6 +16,7 @@
 // two fixtures share no instance.
 import 'package:deskilo/app/shell/shell_center_button.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
+import 'package:deskilo/core/demo/demo_post.dart';
 import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
 import 'package:deskilo/core/l10n/context_l10n.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
@@ -40,7 +41,7 @@ Future<void> becomePersona(WidgetTester tester, DemoPersona persona) async {
     fail('the demonstration bar is not on screen — the journey is not '
         'running in the real Demo composition');
   }
-  if (find.text('${englishL10n.demoSessionViewAs}: ${DemoControls.personaLabel(englishL10n, persona)}').evaluate().isNotEmpty) {
+  if (find.text('${englishL10n.demoSessionViewAs}: ${DemoControls.personaLabel(englishL10n, (post: demoFirstPost(persona), at: null))}').evaluate().isNotEmpty) {
     return;
   }
   // #4832 -- the viewpoints unfold in the bar; the one asked for is picked.

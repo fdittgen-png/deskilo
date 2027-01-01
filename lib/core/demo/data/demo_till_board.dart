@@ -34,8 +34,9 @@ const demoTillBoardQr =
     '&h=ab12cd3400000000000000000000000000000000000000000000000000000000';
 
 class DemoTillBoards implements TillBoardPort {
-  DemoTillBoards({DateTime Function()? now}) : _now = now ?? DateTime.now;
+  DemoTillBoards({required this._now});
 
+  /// The clock of whoever asks: in the Demo its own day, never the machine's.
   final DateTime Function() _now;
   final _boards = <String, TillBoard>{};
   final _codes = <String, DateTime>{};

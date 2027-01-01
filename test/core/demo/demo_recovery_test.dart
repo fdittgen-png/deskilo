@@ -11,9 +11,11 @@ import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -22,6 +24,15 @@ void main() {
     expect({for (final c in cases) (c.link.workspaceId, c.link.to, c.link.record)}, hasLength(cases.length));
     for (final c in cases) {
       expect(demoLinkRoutes, contains(c.link.to));
+    }
+  });
+
+  test('an example calls the goods what the Demo calls them, in the language of the page', () {
+    for (final (language, beans, mugs) in const [('en', 'Coffee beans', 'Mugs'), ('de', 'Kaffeebohnen', 'Tassen')]) {
+      final said = {for (final c in demoRecoveryCases(lookupAppLocalizations(Locale(language)))) c.link.record: c.context};
+      expect(said[DemoRecord.receipt], startsWith('$beans · '));
+      expect(said[DemoRecord.supplierBill], startsWith('$beans · '));
+      expect(said[DemoRecord.dispatch], startsWith('Chiara Rossi · $mugs · '));
     }
   });
 
