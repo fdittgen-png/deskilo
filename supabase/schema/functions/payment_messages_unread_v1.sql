@@ -10,7 +10,7 @@ declare
   v_job constant text := 'payment-messages';
   v_item text := p_provider || '_messages:' || p_workspace_id;
   v_last public.maintenance_runs;
-  v_now timestamptz := clock_timestamp();
+  v_now timestamptz := clock_timestamp(); -- real time: when a payment provider sent a message that could not be read
 begin
   if p_unread is null or p_workspace_id is null or p_provider is null or p_provider not in ('stripe', 'mollie', 'wero', 'paypal') then
     raise exception 'a business, a payment provider and whether its messages can be read are required' using errcode = 'DKN02';
