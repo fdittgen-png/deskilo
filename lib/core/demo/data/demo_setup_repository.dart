@@ -32,8 +32,8 @@ import 'supplier_repository.dart';
 import 'workspace_asset_repository.dart';
 import 'workspace_repository.dart';
 
-/// The purchase side, the books and the public page: the repositories only
-/// the demo's main space holds rows in.
+/// The purchase side, the books and the public page of a space that is set up
+/// with them.
 class DemoSetupBooks {
   const DemoSetupBooks({
     required this.suppliers,
@@ -97,6 +97,18 @@ const demoMainSpaceMarkedDone = {
   'limits',
   'session_rules',
   'employees',
+};
+
+/// The practice is at work too: it takes its deposits online and sends its invoices to companies as e-invoices.
+const demoPracticeDecidedEvidence = {'online_payments', 'einvoicing', 'recovery'};
+
+/// The manual steps the practice's owner marked done.
+const demoPracticeMarkedDone = {
+  'new_members',
+  'notifications',
+  'limits',
+  'session_rules',
+  'client_records',
 };
 
 /// The setup guide of the demo's spaces, each from its [spaces] sources;
@@ -392,8 +404,9 @@ Map<String, bool> _fixtureEvidence(String id, DemoSetupSources s) {
     ...demoSessionSetupEvidence(id, money.clock()),
     // #4690 the home space combines the roles and the uses: Bruno Kessler (member-2) supplies its mats, his supplier
     // record linked to him and, confirmed, to his business Kessler Conseil (demo_party_seed, demo_party_link_seed);
-    // the Studio has its rental prices by the hour, the half day and the day (demo_space_rentals)
-    'shared_roles': id == DemoSpaceKey.home.id,
+    // the Studio has its rental prices by the hour, the half day and the day (demo_space_rentals). Both advisers of the
+    // practice are linked to the members they are
+    'shared_roles': id == DemoSpaceKey.home.id || id == DemoSpaceKey.practice.id,
     'space_rental': id == DemoSpaceKey.home.id,
     'approvals': !s.events.policies.any(
       (p) => p.workspaceId == id && _tooFewValidators(p, members),

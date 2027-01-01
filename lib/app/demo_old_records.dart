@@ -94,4 +94,5 @@ class FakeOldRecordsRepository implements OldRecordsRepository {
 }
 
 /// The question about the old records in the Demo.
-List<Override> demoOldRecordsOverrides() => [oldRecordsRepositoryProvider.overrideWithValue(FakeOldRecordsRepository())];
+List<Override> demoOldRecordsOverrides(DateTime Function() now) =>
+    [oldRecordsRepositoryProvider.overrideWithValue(FakeOldRecordsRepository(now: now))];

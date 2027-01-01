@@ -8193,7 +8193,7 @@
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
   "demoExampleConsultancy": "Suivre le travail d'un cabinet de conseil",
-  "demoExampleConsultancyWho": "En tant que membre d'un cabinet de conseil",
+  "demoExampleConsultancyWho": "En tant que propriétaire d'un cabinet de conseil",
   "demoExampleCoworking": "Réserver un bureau pour demain",
   "demoExampleCoworkingWho": "En tant que membre d'un espace de coworking",
   "demoExamplePersonal": "Vos réservations et factures, dans chaque espace",
@@ -8203,9 +8203,10 @@
   "demoExamplePractice": "Voir les rendez-vous du jour",
   "demoExamplePracticeWho": "En tant que propriétaire d'un cabinet",
   "demoExampleShop": "Trouver et compter le stock",
-  "demoExampleShopWho": "En tant que membre d'une épicerie",
+  "demoExampleShopWho": "En tant que propriétaire d'une épicerie",
   "demoExampleStudio": "Planifier les cours de la semaine",
   "demoExampleStudioWho": "En tant que propriétaire d'un studio",
+  "demoExamplesByTask": "Autres exemples, par tâche",
   "demoExamplesTitle": "Ou commencez par un exemple",
   "demoNameApplesCrate": "Pommes, cagette",
   "@demoNameApplesCrate": {
@@ -31719,7 +31720,6 @@
   "sessionPlannerBookedQuestion": "Quelqu’un a réservé ce cours. Que devient sa réservation ?",
   "sessionPlannerBookedTitle": "Les cours réservés",
   "sessionPlannerCancelDate": "Annuler cette date",
-  "sessionPlannerCancelled": "Annulée",
   "sessionPlannerChangeCancelled": "{service} du {date} : annulé",
   "sessionPlannerChangeCopied": "Copié : {service}, {date} {time}",
   "sessionPlannerChangeEntry": "Modifié : {service}, {day} {time}",

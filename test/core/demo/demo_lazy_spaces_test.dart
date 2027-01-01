@@ -3,13 +3,17 @@
 // #3846 — the Demo builds a space when it is first read, not all of them at
 // the start. Counted, not timed: how many spaces exist at the first frame,
 // that opening another builds exactly that one, and that what a space holds
-// does not depend on when it was built.
+// does not depend on when it was built nor on what was asked of it first.
+import 'package:deskilo/core/demo/data/money/demo_goods_delivery.dart' show demoGoodsDeliveryMade;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
+import 'package:deskilo/core/demo/demo_space_fulfilments.dart';
+import 'package:deskilo/core/demo/demo_space_orders.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
+import 'package:deskilo/core/demo/routing/demo_space_stock_kit.dart';
 import 'package:deskilo/features/money/providers/guest_pass_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
@@ -33,6 +37,35 @@ Future<List<Object>> _figures(DemoFixture f, DemoSpaceKey key) async {
     space.workspaces.otherMembers.length + 1,
     (await f.stores.at(key).buying.purchases.fetchPurchases(key.id)).length,
     (await f.stores.at(key).bank.fetchStatements(key.id)).length,
+  ];
+}
+
+/// The reference business and the shop keep goods.
+bool _keepsStock(DemoSpaceKey key) => key == DemoSpaceKey.home || key == DemoSpaceKey.shop;
+
+/// Whom a page may ask for a business before anything else of it was read.
+final _firstAsked = <String, Object Function(DemoFixture f, DemoSpaceKey key)>{
+  'the business': (f, key) => f.space(key),
+  'its stores': (f, key) => f.stores.at(key),
+  'its sales orders': demoCustomerOrders,
+  'its engagements': demoServiceFulfilments,
+  'its stock': (f, key) => _keepsStock(key) ? DemoStocks.on(f).at(key) : f.space(key),
+};
+
+/// What the seeds of a business wrote: its orders with their numbers, what left for them, its engagements and its goods.
+Future<List<Object>> _written(DemoFixture f, DemoSpaceKey key) async {
+  final money = f.space(key).money;
+  final orders = (await demoCustomerOrders(f, key).orders(key.id)).orders;
+  final shipped = demoGoodsDeliveryMade(money)?.shippedOf({for (final o in orders) o.id});
+  return [
+    [for (final o in orders) (o.id, o.reference)],
+    [
+      if (shipped != null)
+        for (final s in shipped) s.delivery.id,
+    ],
+    [for (final e in money.numberSequences.entries) (e.key, e.value.nextValue)],
+    (await demoServiceFulfilments(f, key).fulfilments(key.id)).length,
+    if (_keepsStock(key)) DemoStocks.on(f).at(key).ledger.movements.length,
   ];
 }
 
@@ -132,5 +165,16 @@ void main() {
     expect(forward.validateAllSpaces(), isEmpty);
     // Checking every space builds the freelancer's and the shop's too (#4168, #4365): listed for Bruno only.
     expect(forward.builtSpaces, {...keys, DemoSpaceKey.freelancer, DemoSpaceKey.shop});
+  });
+  test('what a business did before the visit is written once, whichever part of it is asked for first', () async {
+    for (final key in DemoSpaceKey.values) {
+      List<Object>? first;
+      for (final MapEntry(key: what, value: ask) in _firstAsked.entries) {
+        final f = DemoFixture.build();
+        ask(f, key);
+        final now = await _written(f, key);
+        expect(now, first ??= now, reason: '${key.name}, $what first');
+      }
+    }
   });
 }

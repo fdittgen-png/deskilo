@@ -66,9 +66,9 @@ List<String> validateDemoFixture({
       problems.add('invoice ${invoice.number}: no member ${invoice.memberId}');
     }
     problems.addAll(invoiceNameProblems(invoice, workspaces.memberNames));
-    // A credit note is negative by nature, and names what it corrects.
+    // A credit note is negative by nature, and names what it corrects or credits.
     final creditNote =
-        invoice.totalCents < 0 && invoice.replacesInvoiceId != null;
+        invoice.totalCents < 0 && (invoice.replacesInvoiceId ?? invoice.creditOfInvoiceId) != null;
     if (invoice.totalCents <= 0 && !creditNote) {
       problems.add('invoice ${invoice.number}: nothing to pay');
     }

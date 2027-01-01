@@ -153,8 +153,8 @@ class DemoAppointmentDeposits {
       workspaceId: workspaceId,
       draft: StandaloneDraft(subjectMemberId: memberId, serviceDate: today, dueOn: today, lines: [
         StandaloneLine(
-          // named as the business's country names a deposit, in its language, as the server names it
-          description: depositLineLabel(service.name, language: business?.defaultLocale ?? '',
+          // named as the business's country names a deposit, in the language of the invoice
+          description: depositLineLabel(service.name, language: commands.deposits.languageOf(workspaceId, memberId),
               arrhes: demoTaxReference().depositIsArrhes(business?.countryCode ?? '')),
           quantity: '1',
           unitCode: lineUnitPiece,

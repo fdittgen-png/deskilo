@@ -328,11 +328,16 @@ class DemoFixture implements DemoSpaceParts {
       holds: holds,
       listings: listings,
       twinSource: twinSource,
-    ).._wirePublicOffer().._followMemberTime();
+    ).._openHome();
   }
 
-  /// A decision on a member's time reaches the project it was recorded on.
-  void _followMemberTime() => followDemoMemberTime(this);
+  /// The last step of [DemoFixture.build]: the home business is whole before anyone looks, so the first page finds what
+  /// every later one finds; and a decision on a member's time reaches the project it was recorded on.
+  void _openHome() {
+    _wirePublicOffer();
+    followDemoMemberTime(this);
+    space(DemoSpaceKey.home);
+  }
 
   /// #1565 — the member every implicit-subject write is attributed to.
   final DemoActor actor;
@@ -408,16 +413,16 @@ class DemoFixture implements DemoSpaceParts {
   /// its own, seeded as at the start (see [DemoLazySpaces]).
   ///
   /// The second space (Leipzig), with repositories of its own.
-  DemoSecondSpaceData get secondSpace => _spaces.secondSpace;
-  DemoLondonData get london => _spaces.london;
-  DemoNewYorkData get newYork => _spaces.newYork;
+  DemoSecondSpaceData get secondSpace => space(DemoSpaceKey.leipzig) as DemoSecondSpaceData;
+  DemoLondonData get london => space(DemoSpaceKey.london) as DemoLondonData;
+  DemoNewYorkData get newYork => space(DemoSpaceKey.newYork) as DemoNewYorkData;
 
   /// #3832 — the trade cities: Zurich (francs) and Milan (euros).
-  DemoTradeCityData get zurich => _spaces.zurich;
-  DemoTradeCityData get milan => _spaces.milan;
+  DemoTradeCityData get zurich => space(DemoSpaceKey.zurich) as DemoTradeCityData;
+  DemoTradeCityData get milan => space(DemoSpaceKey.milan) as DemoTradeCityData;
 
   /// #3863 — the practice in Berlin, the one business without places.
-  DemoPracticeData get practice => _spaces.practice;
+  DemoPracticeData get practice => space(DemoSpaceKey.practice) as DemoPracticeData;
 
   /// #4008 — the houses whose owners welcome the members of the
   /// organisation's other houses at once.
@@ -427,7 +432,7 @@ class DemoFixture implements DemoSpaceParts {
   List<DemoSpaceListing> get listings => _spaces.everyListing;
 
   /// #4005 — the house abroad the Demo adds (dormant until [revealHouse]).
-  DemoHouseData get house => _spaces.house;
+  DemoHouseData get house => space(DemoSpaceKey.house) as DemoHouseData;
 
   /// #4005 — the house appears: its row, and the persona as its owner.
   void revealHouse() => _spaces.listings.house.reveal(actor.memberId);
@@ -442,7 +447,7 @@ class DemoFixture implements DemoSpaceParts {
   bool get houseRevealed => !_spaces.listings.house.dormant;
 
   /// #3302 — the main space's development twin, with stores of its own.
-  DemoTwinData get twin => _spaces.twin;
+  DemoTwinData get twin => space(DemoSpaceKey.twin) as DemoTwinData;
 
   /// #3865 — what each space keeps for the whole session (purchases,
   /// suppliers, bank, books, lease, register, rooms, guest passes, cost

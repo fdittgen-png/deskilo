@@ -25118,7 +25118,7 @@ abstract class AppLocalizations {
   /// #4952 the Demo entry's examples: demoExampleConsultancyWho
   ///
   /// In en, this message translates to:
-  /// **'As a member of a consultancy'**
+  /// **'As the owner of a consultancy'**
   String get demoExampleConsultancyWho;
 
   /// #4952 the Demo entry's examples: demoExampleCoworking
@@ -25178,7 +25178,7 @@ abstract class AppLocalizations {
   /// #4952 the Demo entry's examples: demoExampleShopWho
   ///
   /// In en, this message translates to:
-  /// **'As a member of a grocery shop'**
+  /// **'As the owner of a grocery shop'**
   String get demoExampleShopWho;
 
   /// #4952 the Demo entry's examples: demoExampleStudio
@@ -25192,6 +25192,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'As the owner of a studio'**
   String get demoExampleStudioWho;
+
+  /// The folded heading over the Demo entry's further examples, one per task
+  ///
+  /// In en, this message translates to:
+  /// **'More examples, by task'**
+  String get demoExamplesByTask;
 
   /// #4952 the Demo entry's examples: demoExamplesTitle
   ///
@@ -96758,12 +96764,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel this date'**
   String get sessionPlannerCancelDate;
-
-  /// #3636 the week planner at the desk
-  ///
-  /// In en, this message translates to:
-  /// **'Cancelled'**
-  String get sessionPlannerCancelled;
 
   /// #3636 the week planner at the desk: its draft and its publication
   ///

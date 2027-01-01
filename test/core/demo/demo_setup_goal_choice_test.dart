@@ -6,7 +6,6 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
-import 'package:deskilo/core/demo/demo_space_quotes.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/workspace/domain/local_setup.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
@@ -47,11 +46,12 @@ void main() {
     expect(after.goalChoices.next, isNot(anyOf(SetupGoal.quote, SetupGoal.placeBooking)));
   });
 
-  test('the guide knows without opening the quotes which business starts with one that was sent', () async {
+  test('the businesses that start with a quote they sent are the reference business and the consultancy', () async {
     final visit = DemoFixture.build();
-    for (final key in DemoSpaceKey.values) {
-      expect(await visit.stores.at(key).customerQuotes.hasSent(key.id), demoSeedsSentQuote(key), reason: key.id);
-    }
+    expect({
+      for (final key in DemoSpaceKey.values)
+        if (await visit.stores.at(key).customerQuotes.hasSent(key.id)) key,
+    }, {DemoSpaceKey.home, DemoSpaceKey.freelancer});
   });
 
   test('reading the guide writes no invoice', () async {

@@ -198,7 +198,8 @@ void main() {
       expect(_in('order-deposits', 'Paid on'), findsOneWidget);
       await _tap(tester, 'order-invoice');
       await _tap(tester, 'order-invoice-check');
-      expect(_in('order-invoice-document', 'Less deposit invoice no.'), findsOneWidget);
+      // the French business writes its paper in French, whoever prepares it
+      expect(_in('order-invoice-document', "Moins facture d'acompte n° "), findsOneWidget);
       expect(_in('order-invoice-document', '2,615.76'), findsWidgets);
       await _tap(tester, 'order-invoice-issue');
       await _close(tester, 'order-invoice-done');

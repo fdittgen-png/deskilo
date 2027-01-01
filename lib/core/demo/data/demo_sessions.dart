@@ -28,6 +28,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../calendar/calendar_item.dart';
+import '../../calendar/class_role.dart';
 import '../../codes/dk_code.dart';
 import '../../people/same_person_port_provider.dart';
 import '../../places/plan_places_provider.dart';
@@ -36,7 +37,7 @@ import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_clock.dart' show demoDateOf;
 import '../demo_names.dart';
 import '../demo_purchasing_overrides.dart' show demoActivityPlaces;
-import '../demo_space_ids.dart' show demoFirstSpaceId, demoStudioSpaceId;
+import '../demo_space_ids.dart' show demoFirstSpaceId, demoPracticeSpaceId, demoStudioSpaceId;
 import '../demo_table.dart';
 // the workspace's providers through the Demo's door to the features, which counts its imports once
 import '../routing/demo_routing_features.dart'
@@ -59,6 +60,7 @@ import '../routing/demo_routing_features.dart'
 import '../seed/demo_class_bookings.dart';
 import '../seed/demo_course_features.dart';
 import '../seed/demo_pass_invoice.dart';
+import '../seed/demo_practice_seed.dart' show demoPracticeClients;
 import '../seed/demo_session_seed.dart';
 import '../seed/demo_studio_course.dart';
 import '../seed/demo_studio_history_money.dart' show demoStudioHistoryOf, demoStudioInvoiceIdOf;
@@ -117,6 +119,10 @@ List<PractitionerEngagement> Function(String workspaceId) demoEngagementsNow(Ref
       _ => (workspaceId) => demoPractitionerEngagements[workspaceId] ?? const [],
     };
 
+/// The clients who came back to the business of [money] over the years.
+List<SessionClient> _returningTo(DemoMoney money) =>
+    demoReturningClients(money.clock(), SessionClient.new, workspaceId: demoClassesOf(money).workspaceId);
+
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone]; a kept
 /// appointment deposit is treated as [keptTreatment] reads the business's setting ('' : not chosen), and its rooms are
 /// hired out at its [roomRates], read only when a price is asked: the first read of the rentals books them.
@@ -169,7 +175,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   sessionNoteSeedProvider.overrideWith((ref) => demoSessionNotes(money(ref).clock(), SessionNote.new)), // #5253
   // #3637 -- the appointments, booked into the same book as the classes
   appointmentPortProvider.overrideWith((ref) {
-    final appointments = _demoAppointmentsOf(money(ref));
+    final appointments = demoAppointmentsOf(money(ref));
     // they outlive this reader, which the rules ask
     ref.onDispose(() => appointments.places = null);
     return appointments
@@ -186,7 +192,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   }),
   // #3635 #4356 -- the studio's clients, and an appointment booked for one in the same book
   sessionClientsPortProvider.overrideWith((ref) => InMemorySessionClients(ref.watch(appointmentPortProvider),
-      returning: demoReturningClients(money(ref).clock(), SessionClient.new),
+      returning: _returningTo(money(ref)),
       customers: (ws) => _demoCustomersFound(ref, ws))),
   // #3635 -- today's rosters: a class under way with each state once; the door's badges resolve over them
   sessionRosterPortProvider.overrideWith((ref) {
@@ -272,7 +278,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
 final _appointmentsOf = Expando<DemoAppointments>('demo appointments');
 
 /// The appointments of the business whose money is [money]; nobody is offered a time at which its practitioner is away.
-DemoAppointments _demoAppointmentsOf(DemoMoney money) {
+DemoAppointments demoAppointmentsOf(DemoMoney money) {
   final book = _demoSessionBookingOf(money, money.clock);
   return _appointmentsOf[book] ??= DemoAppointments(money, book)
     ..away = (practitionerId, from, to) => switch (_practitioners(demoClassesOf(money).workspaceId)
@@ -313,7 +319,7 @@ DemoMemberAbsences _demoAbsences(Ref ref, DemoMoney money) {
       final names = holds(WorkspacePermission.viewRoster) || holds(WorkspacePermission.manageServices)
           ? await ref.read(memberNamesProvider.future)
           : null;
-      return demoSessionsTouched(money, _demoAppointmentsOf(money), memberId: memberId, from: from, to: to,
+      return demoSessionsTouched(money, demoAppointmentsOf(money), memberId: memberId, from: from, to: to,
           nameOf: names == null ? null : (id) => names[id] ?? '');
     })
     ..filed = (() => ref.container.invalidate(eventsProvider))
@@ -389,8 +395,14 @@ List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
       for (final m in await ref.read(workspaceMembersProvider.future))
         if (m.status == MemberStatus.exited) m.id,
     });
-    if (demoStudioHistoryOf(money(ref)) case final years?) {
-      return bookable(_StudioDeskCustomers(demoClassesOf(money(ref)).book, years.customers, made: () => clients.made,
+    final week = demoClassesOf(money(ref));
+    final known = switch (demoStudioHistoryOf(money(ref))) {
+      final years? => [for (final c in years.customers) (id: c.id, name: c.name)],
+      null when week.workspaceId == demoPracticeSpaceId => demoPracticeClients,
+      null => null,
+    };
+    if (known != null) {
+      return bookable(_BookedDeskCustomers(week.book, known, made: () => clients.made,
           rosters: () => roster.sessions, sold: sold, own: (ws) => _demoOwnClients(ref, roster, ws),
           invoiced: (ws) => _demoInvoicedCustomers(ref, clients, sold, ws)));
     }
@@ -819,14 +831,14 @@ class DemoDeskStore extends InMemorySessionDeskTasks {
   }
 }
 
-/// The desk's customers of Studio Brighton: the [people] of the years behind it, with what their bookings in [book] say of
-/// them now.
-class _StudioDeskCustomers extends InMemoryDeskCustomers {
-  _StudioDeskCustomers(this.book, this.people, {super.made, super.rosters, super.sold, super.own, super.invoiced})
+/// The desk's customers of a business that knows its [people] by name, Studio Brighton's of the years behind it and the
+/// practice's clients, with what their bookings in [book] say of them now.
+class _BookedDeskCustomers extends InMemoryDeskCustomers {
+  _BookedDeskCustomers(this.book, this.people, {super.made, super.rosters, super.sold, super.own, super.invoiced})
     : super(const DeskCustomers(scope: DeskCustomerScope.all, customers: []));
 
   final DemoSessionBooking book;
-  final List<DemoStudioCustomer> people;
+  final List<({String id, String name})> people;
 
   /// Each customer with the classes they cancelled late and missed; the last visit is read from the rosters.
   @override
@@ -891,7 +903,8 @@ InMemorySessionDeskTasks _demoDeskStore(Ref ref, DemoMoney books, Future<String>
     ..cancelled = cancelled
     ..seed = ((memberId, day) => history != null && history.customers.any((c) => c.id == memberId)
         ? demoStudioHeldBy(history, memberId)
-        : demoHeldBy(memberId, day, made: [
+        // nobody bought a pass from the practice: its clients hold nothing
+        : demoHeldBy(memberId, day, made: demoClassesOf(books).workspaceId == demoPracticeSpaceId || [
             ..._demoClientsRead(ref),
             ..._demoInvoicedPeople(ref, demoClassesOf(books).workspaceId),
           ].any((c) => c.memberId == memberId)))
@@ -1095,15 +1108,13 @@ InMemorySessionClients _demoClientsOf(Ref ref) => switch (ref.watch(sessionClien
 
 class DemoSessionBooking implements SessionBookingPort {
   /// A book on the clock [now] that holds the classes put into it; [priceOf] is what a service offered as a class costs
-  /// now, in minor units (0 for any other service, and without it), and [held] what a person has when their bookings are
-  /// first read.
-  DemoSessionBooking(DateTime Function() now, {int Function(String serviceId)? priceOf, this.held = const []})
+  /// now, in minor units (0 for any other service, and without it).
+  DemoSessionBooking(DateTime Function() now, {int Function(String serviceId)? priceOf})
     : _now = now, _priceOf = priceOf ?? ((_) => 0), _week = null;
 
   /// The book of the classes of [week], which follows its timetable.
   DemoSessionBooking.of(DemoClassWeek week)
-    : _now = week.clock, _priceOf = ((id) => _demoPriceOf(week.money, id)), _week = week,
-      held = demoHeldClasses(week.workspaceId, demoDateOf(week.clock())) {
+    : _now = week.clock, _priceOf = ((id) => _demoPriceOf(week.money, id)), _week = week {
     _startCourses(week.money, this, _now);
   }
 
@@ -1114,11 +1125,11 @@ class DemoSessionBooking implements SessionBookingPort {
   @visibleForTesting
   DemoClassWeek? get week => _week;
 
-  /// What a person has the first time their bookings are read.
-  final List<DemoHeldClass> held;
-
   /// The clock of the book.
   DateTime now() => _now();
+
+  /// The zone whose clocks the business shows; null for a book without a timetable.
+  tz.Location? get zone => _week?.zone;
 
   /// The sessions the timetable made, and those of them it told the timetable somebody booked.
   final Set<String> _walked = {}, _told = {};
@@ -1292,16 +1303,12 @@ class DemoSessionBooking implements SessionBookingPort {
     return (late: late, missed: missed);
   }
 
-  /// The bookings of [memberId] in classes that lie ahead, by id: what goes with them when two records are joined. The
-  /// classes everybody starts with count once somebody looked at them, else any two people would hold the same ones.
+  /// The bookings of [memberId] in classes that lie ahead, by id: what goes with them when two records are joined.
   List<String> bookingsAheadOf(String memberId) => [
     for (final b in _bookings)
       if (b.memberId == memberId && _holdsPlace(b.booking.state))
         if (_sessions.byId(b.booking.sessionId)?.startsAt.isAfter(_now()) ?? false) b.booking.id,
   ];
-
-  /// [memberId] starts with no classes any more: their record was joined, and only what was written for it is shown.
-  void keepAsItIs(String memberId) => _seeded.add(memberId);
 
   /// Whether a booking in [state] still waits for its class.
   static bool _holdsPlace(SessionBookingState state) => const {
@@ -1410,7 +1417,8 @@ class DemoSessionBooking implements SessionBookingPort {
     if (_walked.isEmpty && week.workspaceId == demoFirstSpaceId) {
       _kept.addAll(demoTodayPlaces(_now(), currency: week.money.standaloneInvoiceCommands.currency));
     }
-    if (_walked.isEmpty) _startYears(week);
+    final first = _walked.isEmpty;
+    if (first) _startYears(week);
     final gone = {..._walked};
     for (final (:session, :off) in classes) {
       gone.remove(session.id);
@@ -1426,26 +1434,40 @@ class DemoSessionBooking implements SessionBookingPort {
       off ? _callOff(session.id) : calledOff.remove(session.id);
       _walked.add(session.id);
     }
-    _bookByName(week);
+    if (first) _bookBeforeTheVisit(week);
     gone.forEach(_callOff);
     _tellBooked(week);
   }
 
-  /// Writes the bookings people have under their own name when the Demo starts, once, as soon as their classes are there;
-  /// these people start with no other classes.
-  void _bookByName(DemoClassWeek week) {
-    for (final MapEntry(key: id, value: c) in demoBookedByName(week.workspaceId, demoDateOf(_now())).entries) {
-      if (!_seeded.add(id) || c == null || _sessions.byId(c.sessionId) == null) continue;
-      _bookings.add((
-        memberId: id,
-        booking: MySessionBooking(
-          id: 'booking-$id',
-          sessionId: c.sessionId,
-          state: SessionBookingState.booked,
-          cancelDeadline: c.startsAt.subtract(const Duration(hours: demoSessionCancelHours)),
-        ),
-      ));
+  /// Writes the bookings people have when the Demo starts, as soon as their classes are there: every state once for each
+  /// person the visitor may look as, whoever looks first, and the ones under other people's names.
+  void _bookBeforeTheVisit(DemoClassWeek week) {
+    final today = demoDateOf(_now());
+    for (final (n, person) in demoPeopleWithClasses.indexed) {
+      demoHeldClasses(week.workspaceId, today, waitsAt: n + 1).forEach((h) => had(person, h));
     }
+    for (final MapEntry(key: person, value: c) in demoBookedByName(week.workspaceId, today).entries) {
+      had(person, (sessionId: c.sessionId, state: SessionBookingState.booked, position: null, late: false),
+          id: 'booking-$person');
+    }
+  }
+
+  /// [memberId] has the booking [h] from before the visit, under [id] or the next number; nothing where the class is not held.
+  @visibleForTesting
+  void had(String memberId, DemoHeldClass h, {String? id}) {
+    final s = _sessions.byId(h.sessionId);
+    if (s == null) return;
+    _bookings.add((
+      memberId: memberId,
+      booking: MySessionBooking(
+        id: id ?? _bookings.nextId('booking'),
+        sessionId: h.sessionId,
+        state: h.state,
+        waitingPosition: h.position,
+        cancelDeadline: s.startsAt.subtract(const Duration(hours: demoSessionCancelHours)),
+        cancelledLate: h.late,
+      ),
+    ));
   }
 
   /// The business no longer holds [sessionId]: who had a place or waited has it no more.
@@ -1568,7 +1590,6 @@ class DemoSessionBooking implements SessionBookingPort {
 
   /// #3639 -- the classes the business called off: no longer offered nor bookable, kept for the bookings they had.
   final Set<String> calledOff = {};
-  final Set<String> _seeded = {};
 
   /// [s] as the server prices a class (session_prices_follow): still to come and with nobody booked or waiting, it costs
   /// what its service costs now; any other keeps what it was made or booked at. A course and an appointment never follow.
@@ -1639,34 +1660,14 @@ class DemoSessionBooking implements SessionBookingPort {
     final (:booking, :memberId) = _bookings[i];
     _bookings[i] = (memberId: memberId, booking: MySessionBooking(id: booking.id, sessionId: booking.sessionId,
         state: state, cancelDeadline: booking.cancelDeadline));
-  }
-
-  /// Each state once for [memberId], the first time their bookings are read.
-  void _seed(String memberId) {
-    // the classes are walked first
-    if (_week != null && _walked.isEmpty) return;
-    if (!_seeded.add(memberId)) return;
-    for (final h in held) {
-      final s = _sessions.byId(h.sessionId);
-      if (s == null) continue;
-      _bookings.add((
-        memberId: memberId,
-        booking: MySessionBooking(
-          id: _bookings.nextId('booking'),
-          sessionId: h.sessionId,
-          state: h.state,
-          waitingPosition: h.position,
-          cancelDeadline: s.startsAt.subtract(const Duration(hours: demoSessionCancelHours)),
-          cancelledLate: h.late,
-        ),
-      ));
-    }
+    // nobody has the appointment any more: it is not one of those that lie ahead
+    if (state != SessionBookingState.cancelled) return;
+    if (_sessions.byId(booking.sessionId) case final s? when s.appointment) put(s.withPlaces(taken: 0, waiting: 0));
   }
 
   /// #3636 -- [memberId]'s classes as `calendar_items` answers them: the ones booked, waited for, offered or held,
   /// never a cancelled one.
   List<CalendarItem> calendarOf(String memberId) {
-    _seed(memberId);
     return [
       for (final b in _bookings)
         if (b.memberId == memberId && b.booking.state != SessionBookingState.cancelled)
@@ -1687,7 +1688,6 @@ class DemoSessionBooking implements SessionBookingPort {
   /// #3634 -- [memberId]'s bookings as `my_sessions_page_v1` answers them in the business [workspaceId] named
   /// [workspaceName]: every state, the check-in open as the server opens it for a check-in from Me.
   List<MySessionItem> mineOf(String memberId, {required String workspaceId, required String workspaceName}) {
-    _seed(memberId);
     final now = _now();
     final people = demoSessionPractitioners[workspaceId] ?? const <SessionPractitioner>[];
     List<SessionLeader> leadersOf(BookableSession s) =>
@@ -1766,7 +1766,6 @@ class DemoSessionBooking implements SessionBookingPort {
     String memberId,
   ) async {
     await refresh();
-    _seed(memberId);
     return [
       for (final b in _bookings.reversed)
         if (b.memberId == memberId) b.booking,
@@ -1782,7 +1781,6 @@ class DemoSessionBooking implements SessionBookingPort {
   }) async {
     await refresh();
     if (_answers[requestId] case final a?) return replayed(a);
-    _seed(memberId);
     if (calledOff.contains(sessionId)) throw _refused(DkCode.dko08, SessionBookingRefusal.notBookable.wire);
     final s = _of(sessionId);
     if (courses?.refusalOf(s) case final refused?) throw refused;
@@ -1997,6 +1995,38 @@ PostgrestException demoSessionRefusal(String code, String details) =>
 List<CalendarItem> demoSessionCalendar(DemoMoney money, String memberId) {
   final book = _demoSessionBookingOf(money, money.clock)..startNow();
   return book.calendarOf(memberId);
+}
+
+/// Every session the calendar of [memberId] shows in the business whose money is [money]: their own bookings, and the ones
+/// that are given -- all of them for who runs the services ([manages]), else those the person leads -- as `calendar_items`
+/// has it.
+List<CalendarItem> demoBusinessCalendar(DemoMoney money, String memberId, {required bool manages}) {
+  final own = demoSessionCalendar(money, memberId);
+  final booked = {for (final item in own) if (item.link case SessionLink(:final id)) id};
+  final week = demoClassesOf(money);
+  final person = demoPractitionerOf(week.workspaceId, memberId);
+  return [
+    ...own,
+    for (final s in week.book.offered)
+      if (!booked.contains(s.id) && (!s.appointment || s.taken > 0))
+        if (person != null && (s.practitionerId == person || s.leaders.any((l) => l.practitionerId == person))
+            case final leads when leads || manages)
+          CalendarItem(
+            kind: CalendarKind.session,
+            id: s.id,
+            at: s.startsAt,
+            until: s.endsAt,
+            memberId: memberId,
+            title: s.serviceName,
+            body: s.roomName,
+            status: PlannedSessionState.scheduled.wire,
+            role: leads
+                ? ClassRole.of(s.leaders.where((l) => l.practitionerId == person).firstOrNull?.role.wire) ??
+                    ClassRole.teacher
+                : null,
+            link: manages ? SessionLink(s.id, staff: true) : SessionLink(s.id, roster: true),
+          ),
+  ];
 }
 
 /// The same after the walk, for a reader who can wait.

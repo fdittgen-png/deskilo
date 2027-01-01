@@ -372,7 +372,6 @@
   "sessionPlannerTitle": "Planning de la semaine",
   "sessionPlannerOnline": "En ligne",
   "sessionPlannerRoomBooked": "Salle réservée",
-  "sessionPlannerCancelled": "Annulée",
   "calendarBoardPlaces": "Emplacements",
   "calendarBoardSessions": "Cours",
   "sessionPlannerDraftCount": "{count, plural, one{{count} modification à publier} other{{count} modifications à publier}}",

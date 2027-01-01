@@ -171,9 +171,9 @@ class FakeBusinessMoveRepository implements BusinessMoveRepository {
   }
 }
 
-/// The move of a business in the Demo.
-List<Override> demoMoveOverrides() => [
-  businessMoveRepositoryProvider.overrideWithValue(FakeBusinessMoveRepository()),
+/// The move of a business in the Demo, agreed to at the Demo's own time [now].
+List<Override> demoMoveOverrides(DateTime Function() now) => [
+  businessMoveRepositoryProvider.overrideWithValue(FakeBusinessMoveRepository(now: now)),
   oneMoveServer(),
   installationAtProvider.overrideWithValue((_) async => demoNewServer),
   // the businesses of the Demo have names for numbers, which no server would take: the line carries an invented one

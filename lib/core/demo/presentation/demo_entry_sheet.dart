@@ -120,7 +120,7 @@ Future<bool> _showDemoEntrySheet(
       // #3848 — the Demo's library is fetched first; a failed fetch is a
       // Demo that cannot start. #2872 — the link's viewpoint is taken now, its
       // space and screen once the demo scope exists (DemoWorkspace applies them).
-      await startDemoSession(ref, target?.persona);
+      await startDemoSession(ref, target);
     } on Object catch (e, st) {
       TraceLogger.instance.log(TraceLevel.info, 'demo', 'demo_entry_sheet: Object handled', error: e, stackTrace: st);
       visit.cancel();

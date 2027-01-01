@@ -61,6 +61,13 @@ void seedDemoCarnets(FakeCreditRepository credits) {
   credits.balances['member-2'] = 6;
 }
 
+/// Prepares the returns of the past quarters anew, from all that is in the books by now.
+void renewDemoVatDeclarations(DemoMoney money, DateTime now) {
+  money.vatDeclarations.clear();
+  money.vatDeclared.clear();
+  seedDemoVatDeclarations(money, now);
+}
+
 /// The last two quarters' declarations, from the session's own bills.
 void seedDemoVatDeclarations(DemoMoney money, DateTime now) {
   // French service VAT is due on receipts unless the issuer opted for
@@ -71,14 +78,18 @@ void seedDemoVatDeclarations(DemoMoney money, DateTime now) {
     reference: demoTaxReference(),
   );
   final books = demoBooksOf(money);
-  final ledger = vatTaxPointLedger(
-    books.invoices,
-    matches: books.matches,
-    instalments: books.instalments,
-    basis: money.vatReturnBasis,
-    reference: demoTaxReference(),
-    dayOf: demoDayOf,
-  );
+  final ledger = [
+    ...vatTaxPointLedger(
+      books.invoices,
+      matches: books.matches,
+      instalments: books.instalments,
+      basis: money.vatReturnBasis,
+      reference: demoTaxReference(),
+      dayOf: demoDayOf,
+    ),
+    // what the till sold, as a return that is prepared on the page counts it
+    ...?money.till()?.taxPoints,
+  ];
   final quarter = (now.month - 1) ~/ 3;
   final thisQuarter = DateTime(now.year, quarter * 3 + 1);
   VatDeclaration declaration(DateTime start, {required bool submitted}) {

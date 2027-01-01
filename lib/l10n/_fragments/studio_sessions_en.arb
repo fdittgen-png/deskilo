@@ -825,10 +825,6 @@
   "@sessionPlannerOnline": {
     "description": "#3636 the week planner at the desk"
   },
-  "sessionPlannerCancelled": "Cancelled",
-  "@sessionPlannerCancelled": {
-    "description": "#3636 the week planner at the desk"
-  },
   "calendarBoardPlaces": "Places",
   "@calendarBoardPlaces": {
     "description": "#3636 the week planner at the desk"

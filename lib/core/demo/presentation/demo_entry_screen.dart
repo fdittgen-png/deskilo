@@ -15,13 +15,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../features/auth/providers/auth_providers.dart';
-import '../../../features/workspace/domain/workspace_feature.dart';
 import '../../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/context_l10n.dart';
 import '../../navigation/routes.dart' show kHomeAddress;
 import '../../theme/app_spacing.dart';
 import '../../trace/trace_logger.dart';
 import '../../ui/kit/page_back_button.dart';
+import '../data/demo_workspace_domain.dart' show WorkspaceFeature;
 import '../demo_entry.dart';
 import '../demo_link.dart';
 import '../demo_reload_marker_provider.dart';
