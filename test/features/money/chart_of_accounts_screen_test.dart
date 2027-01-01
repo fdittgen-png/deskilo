@@ -300,6 +300,30 @@ void main() {
     expect(books.mappings.where((m) => m.role == BookRole.bank), hasLength(2), reason: 'the version before is kept');
   });
 
+  testWidgets("the owner's money can have an account for each way, and the first one holds from the start of the books", (tester) async {
+    final (:books, ws: _) = await _pump(
+      tester,
+      size: const Size(1440, 2600),
+      seed: (books, ws) => books.accounts
+        ..add(_account(ws, '108', 'Compte de l’exploitant', AccountType.equity))
+        ..add(_account(ws, '109', 'Retraits', AccountType.equity)),
+    );
+    await _tap(tester, _key('book-chart-tab-entries'));
+    Future<BookMapping> chosen(String wire, String code) async {
+      await _tap(tester, _key('book-role-$wire'));
+      await _tap(tester, _key('book-mapping-account-$code'));
+      await _tap(tester, _key('book-mapping-save'));
+      return books.mappings.last;
+    }
+
+    final first = await chosen('own_money', '108');
+    expect((first.effectiveFrom.month, first.effectiveFrom.day), (1, 1), reason: 'the movements it is asked for are older than today');
+    final out = await chosen('own_money:out', '109');
+    expect((out.role, out.qualifier, out.accountId), (BookRole.ownMoney, 'out', 'acc-109'));
+    expect(out.effectiveFrom.isAfter(first.effectiveFrom), isTrue, reason: 'what the books hold already keeps its account');
+    expect(_key('book-role-own_money:in'), findsOneWidget);
+  });
+
   testWidgets('a refused change says why, and the table keeps what the books hold', (tester) async {
     final (:books, :ws) = await _pump(
       tester,

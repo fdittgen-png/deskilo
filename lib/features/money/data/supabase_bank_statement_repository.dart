@@ -304,7 +304,15 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
   @override
   Future<BankLineStatus?> bookOwnMoney(String lineId, {required String note, required String requestId}) => _status(
     'book_bank_line_v1',
-    {'p_line_id': lineId, 'p_note': note, 'p_request_id': requestId, 'p_own_money': true},
+    // the function asks for both by name; own money has neither
+    {
+      'p_line_id': lineId,
+      'p_category_id': null,
+      'p_vat_rate_id': null,
+      'p_note': note,
+      'p_request_id': requestId,
+      'p_own_money': true,
+    },
   );
 
   @override
