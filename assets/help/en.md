@@ -3528,7 +3528,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 9. Interest, or other money in that pays no invoice: tap the movement, then **Not an invoice**. Under **Interest or other income** tap the button that names the amount, such as **Book €4.20 as Interest or other income**. An income with VAT needs an invoice: **Open Invoices** takes you there.
 10. A movement like an earlier one: below it stands *As last time*, with the day and what it was then, and a button that does the same again, such as **Book €18.90 as Bank charges**. One press is enough, and nothing is booked without it. A cost is booked this way without VAT. A category that is no longer in use is only named: choose another one.
 11. A movement you cannot explain yet: tap it, then **Not an invoice** and **Set aside**. **What it is** already says **To clarify**. Write in the **Note** what you have to find out and tap **Set aside**. The movement stays to do and stands with its note at the top of the list. When you know what it is, tap it and decide it like any other.
-12. A tax, a transfer between own accounts or a private movement: tap the movement, then **Not an invoice** and **Set aside**. Under **What it is** choose **Tax**, **Transfer between own accounts**, **Private** or **Other**, add a **Note** (needed for **Other**) and tap **Set aside**. A note you typed one step before is already there.
+12. A tax, a transfer between own accounts or a private movement: tap the movement, then **Not an invoice** and **Set aside**. Under **What it is** choose **Tax**, **Transfer between own accounts**, **Private** or **Other**, add a **Note** (needed for **Other**) and tap **Set aside**. A note you typed one step before is already there. Your own money that you put into the business or took out of it is not set aside but booked: see [Own money put in or taken out](help:user.money.bank.own).
 13. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
 14. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap the button that names the amount. A credit note paid back in several parts is listed once for each part: every movement pays back one part, and DesKilo shows what is still to pay back.
 15. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
@@ -3609,6 +3609,30 @@ The bank of your card terminal pays the card sales some days later, several days
 - **Did you book such a payment as "Interest or other income" before?** Then the sale counts twice. Undo that booking first: tap the movement, then the undo symbol beside the entry. After that choose the days here.
 - When the bank has not paid a day after ten days, **Does the period add up?** names it. Your workspace settings can change the number of days, and how far back days are offered.
 - It needs **Issue invoices & match payments**. If two people match the same movement at the same time, it is only paid once.
+
+### Own money put in or taken out
+
+**Audience:** Administrator · Owner
+
+You put your own money into the business, or take some of it for yourself. That is no income and no cost. Booked here, it stands in your books, and the bank account in the accounting file ends at the balance your bank names.
+
+**Steps**
+
+1. Open [Bank statements](app:/money/bank) and tap the movement.
+2. Tap **Not an invoice**. For money that came in, tap **Own money put in**. For money that left, tap **Own money taken out**.
+3. Read which account it goes to in the books. When none is chosen yet, the page says so. Tap **Complete the accounts**, add the suggested account or choose another one beside **Own money of the owner**, and go back.
+4. Add a **Note** if you like, and tap the button that names the amount, such as **Book €5,000.00 as Own money put in**.
+
+**Good to know**
+
+- It changes no result and no VAT return. The figures of the business name it beside income and costs and count it in neither.
+- The suggested account depends on your country and on the **Legal form** in [Legal identity & e-invoicing](app:/legal-identity). It is a suggestion: ask your accountant. Nothing goes to an account nobody chose. Until one is chosen, a file for the accountant that holds own money is not made and says why.
+- A movement you set aside as **Private** before stays as it is and is not in the books. To have it there, tap it and book it as own money. No other movement changes.
+- To take it back, tap the movement, then the undo symbol beside the entry, and say why. Inside a closed period of the books nothing is booked and nothing is taken back. Money in needs **Issue invoices & match payments**, money out needs **Record payments to members**.
+
+> **Careful** Money that goes from one bank account of the business to another is not own money. Tap the movement that left and pair the two: see [Map the bank movements](help:user.money.bank.lines).
+
+**See also:** [The books](help:user.invoicing.chart-of-accounts) · [Map the bank movements](help:user.money.bank.lines)
 
 ### Passes and memberships catalogue
 

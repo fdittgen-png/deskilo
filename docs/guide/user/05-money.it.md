@@ -988,7 +988,7 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 9. Interessi, o altro denaro in entrata che non paga una fattura: tocchi il movimento, poi **Non è una fattura**. Sotto **Interessi o altro ricavo** tocchi il pulsante che indica l'importo, per esempio **Registrare 4,20 € come Interessi o altro ricavo**. Un ricavo con IVA richiede una fattura: **Apri Fatture** La porta lì.
 10. Un movimento come uno precedente: sotto compare *Come l’ultima volta*, con il giorno e ciò che era allora, e un pulsante che fa la stessa cosa, per esempio **Registrare 18,90 € come Spese bancarie**. Basta toccarlo una volta, e senza quel tocco non si registra nulla. Un costo è registrato così senza IVA. Una categoria non più in uso è solo nominata: ne scelga un'altra.
 11. Un movimento che non sa ancora spiegare: lo tocchi, poi **Non è una fattura** e **Metti da parte**. In **Che cos'è** è già indicato **Da chiarire**. Scriva nella **Nota** che cosa deve scoprire e tocchi **Metti da parte**. Il movimento resta da fare e sta con la sua nota in cima all'elenco. Quando sa che cos'è, lo tocchi e decida come per ogni altro.
-12. Un'imposta, un giroconto tra conti propri o un movimento privato: tocchi il movimento, poi **Non è una fattura** e **Metti da parte**. In **Che cos'è** scelga **Imposta**, **Giroconto tra conti propri**, **Privato** o **Altro**, aggiunga una **Nota** (necessaria per **Altro**) e tocchi **Metti da parte**. La nota scritta un passo prima è già lì.
+12. Un'imposta, un giroconto tra conti propri o un movimento privato: tocchi il movimento, poi **Non è una fattura** e **Metti da parte**. In **Che cos'è** scelga **Imposta**, **Giroconto tra conti propri**, **Privato** o **Altro**, aggiunga una **Nota** (necessaria per **Altro**) e tocchi **Metti da parte**. La nota scritta un passo prima è già lì. Il denaro proprio che ha versato nell'attività o ne ha prelevato non si mette da parte, si registra: vedere [Denaro proprio versato o prelevato](help:user.money.bank.own).
 13. Un incasso che un cliente ha già dichiarato e che avete accettato: toccate il movimento. In **Pagamenti dichiarati dal cliente** il pagamento dello stesso importo compare per primo, con il giorno in cui dice di aver pagato e quante fatture ha saldato; se è l'unico, è già scelto. Toccate **Confermi**.
 14. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate il pulsante che indica l'importo. Una nota di credito rimborsata in più parti compare una volta per ogni parte: ogni movimento rimborsa una parte, e DesKilo mostra quanto resta da rimborsare.
 15. Un giroconto tra i vostri conti: toccate il movimento che ha lasciato un conto. **Un giroconto tra i Suoi conti?** propone i movimenti degli altri conti dello stesso importo entro i giorni della finestra di abbinamento, prima i bonifici della banca, il primo scelto. Toccate **Abbinarli**, oppure **Decidere diversamente** per passare alle altre scelte.
@@ -1070,6 +1070,31 @@ La banca del Suo terminale paga le vendite con carta qualche giorno dopo, spesso
 - **Ha registrato prima un pagamento simile come «Interessi o altro ricavo»?** Allora la vendita conta due volte. Annulli prima quella registrazione: tocchi il movimento, poi il simbolo di annullamento accanto alla registrazione. Poi scelga qui i giorni.
 - Quando la banca non ha pagato un giorno dopo dieci giorni, **Il periodo quadra?** lo segnala. Nelle impostazioni dello spazio si possono cambiare questo numero di giorni e fino a quando indietro vengono proposti.
 - Serve il permesso **Emettere fatture e riconciliare pagamenti**. Se due persone assegnano lo stesso movimento nello stesso momento, viene pagato una volta sola.
+
+<!-- anchor: user.money.bank.own -->
+### Denaro proprio versato o prelevato
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei mette denaro proprio nell'attività o ne preleva per sé. Non è né un ricavo né un costo. Registrato qui, sta nei Suoi libri, e il conto bancario del file contabile finisce al saldo che indica la Sua banca.
+
+**Passaggi**
+
+1. Apra [Estratti conto](app:/money/bank) e tocchi il movimento.
+2. Tocchi **Non è una fattura**. Per denaro in entrata tocchi **Denaro proprio versato**. Per denaro in uscita tocchi **Denaro proprio prelevato**.
+3. Legga su quale conto va nella contabilità. Se non ne è ancora scelto uno, la pagina lo dice. Tocchi **Completare i conti**, aggiunga il conto proposto o ne scelga un altro accanto a **Denaro proprio del titolare**, e torni indietro.
+4. Aggiunga una **Nota** se vuole e tocchi il pulsante che indica l'importo, per esempio **Registrare 5.000,00 € come Denaro proprio versato**.
+
+**Da sapere**
+
+- Il risultato e la dichiarazione IVA non cambiano. Le cifre dell'attività lo nominano accanto a ricavi e costi e non lo contano in nessuno dei due.
+- Il conto proposto dipende dal Suo paese e dalla **Forma giuridica** in [Identità legale e fatturazione elettronica](app:/legal-identity). È una proposta: chieda al Suo commercialista. Nulla va su un conto che nessuno ha scelto. Finché non ne è scelto uno, un file per il commercialista che contiene denaro proprio non viene creato e dice perché.
+- Un movimento che ha messo da parte come **Privato** in precedenza resta com'è e non sta nei libri. Per averlo lì, lo tocchi e lo registri come denaro proprio. Nessun altro movimento cambia.
+- Per tornare indietro, tocchi il movimento, poi il simbolo di annullamento accanto alla registrazione, e dica perché. In un periodo chiuso dei libri non si registra e non si annulla nulla. Il denaro in entrata richiede **Emettere fatture e riconciliare pagamenti**, quello in uscita **Registrare i pagamenti ai soci**.
+
+> **Attenzione** Il denaro che passa da un conto bancario dell'attività a un altro non è denaro proprio. Tocchi il movimento in uscita e abbini i due: vedere [Assegnare i movimenti bancari](help:user.money.bank.lines).
+
+**Vedi anche:** [La contabilità](help:user.invoicing.chart-of-accounts) · [Assegnare i movimenti bancari](help:user.money.bank.lines)
 
 <!-- anchor: user.money.use.catalogue -->
 ### Catalogo di abbonamenti e carnet
