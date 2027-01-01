@@ -58,7 +58,7 @@ void main() {
     for (final (i, method) in [PaymentMethod.paypal, PaymentMethod.cash].indexed) {
       final taken = await space.money.invoiceCommands.takeInvoicePayment(InvoicePaymentRequest(
         requestId: 'pay-$i', workspaceId: 'ws-1', invoiceId: open[i].id, amountCents: 1000, method: method,
-        paidOn: DateTime(2026, 6, 10), note: '',
+        paidOn: DateTime(2026, 6, 10),
       ));
       expect(taken.state, InvoicePaymentState.booked);
     }
