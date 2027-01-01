@@ -450,8 +450,7 @@ class _AppFormSheetState extends State<AppFormSheet> {
                   ),
                   const FormGap(),
                 ],
-                const LookOnlyNote(),
-                // Side by side while they fit; stacked when they do not.
+                const LookOnlyNote(), // the buttons: side by side while they fit; stacked when they do not
                 OverflowBar(
                   alignment: MainAxisAlignment.end,
                   spacing: AppSpacing.sm,

@@ -12,8 +12,8 @@ import '../time/clock.dart' show realClockProvider;
 import 'data/look_client.dart';
 import 'data/look_door.dart';
 import 'data/look_scenario.dart';
-import 'look_tab.dart';
 import 'data/look_visit.dart';
+import 'look_tab.dart';
 
 /// Where the server of this app is, and the key everybody may know; null while that is not known.
 final lookServerProvider = Provider<({String server, String publicKey})?>(

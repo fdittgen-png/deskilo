@@ -69522,6 +69522,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingUnitUrlTemplate => 'modèle d\'adresse';
 
   @override
+  String settingUnitVisits(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'visites',
+      one: 'visite',
+      zero: 'visite',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String settingUnitYears(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

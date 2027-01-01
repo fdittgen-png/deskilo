@@ -3755,7 +3755,7 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       defaultValue: 4,
       min: 1,
       max: 20,
-      unit: 'calls',
+      unit: 'requests',
       group: 'diagnostics',
       scopes: ['platform'],
       editPermission: 'workspaceSettings',

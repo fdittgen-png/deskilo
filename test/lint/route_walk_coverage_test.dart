@@ -27,6 +27,7 @@ const Map<String, String> _matrixRows = {
 /// The routes no walk renders, and why: the router's golden
 /// (test/app/fixtures/route_outcomes.golden) says where each one lands.
 const Map<String, String> _noLayoutOfItsOwn = {
+  '/look': 'cards of made-up businesses; look_page_test renders it at 320 with double text and at desk width',
   '/stock/where/:itemId': '#4434 the places of an item and a date chip; its widget tests render it at phone and desk widths',
   '/stock/counts': '#4172 a list of cards and a sheet; its widget tests render it at phone and desk widths',
   '/stock/reorder': '#4294 two lists and a button; its widget tests render it at phone and desk widths',

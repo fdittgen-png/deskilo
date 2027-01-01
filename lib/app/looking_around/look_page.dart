@@ -9,8 +9,8 @@ import '../../core/demo/demo_loader.dart' show loadLookLibrary;
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
-import '../../core/looking_around/look_providers.dart';
 import '../../core/looking_around/data/look_scenario.dart';
+import '../../core/looking_around/look_providers.dart';
 import '../../core/looking_around/look_tab.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/trace/refusal_text.dart';
@@ -18,6 +18,7 @@ import '../../core/trace/trace_logger.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/kit/kit_card.dart';
 import '../../core/ui/kit/page_back_button.dart';
+import '../../core/ui/kit/page_bar.dart';
 import '../../core/ui/kit/progress_mark.dart';
 
 /// The width a card of a business wants at least; beside each other where there is room.
@@ -79,7 +80,7 @@ class _LookPageState extends ConsumerState<LookPage> {
       if (next.value case final offer?) keepOutOfSearch(out: !offer.inSearchEngines);
     });
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.lookTitle), leading: const PageBackButton(key: ValueKey('page-back'))),
+      appBar: pageBar(context, title: l10n.lookTitle, leading: const PageBackButton(key: ValueKey('page-back'))),
       body: SafeArea(
         child: AsyncReadBody(
           value: ref.watch(lookOfferProvider),

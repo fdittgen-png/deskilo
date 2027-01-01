@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Invariant: a visit is taken up again from what its tab kept, until the server's end of it; anything else in the tab is no visit.
 import 'package:deskilo/core/looking_around/data/look_scenario.dart';
 import 'package:deskilo/core/looking_around/data/look_visit.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -498,8 +498,3 @@ bool isPersonalLayer(String path) => switch (classifyRoute(path)) {
       RouteClass.publicEntry || RouteClass.operator => true,
       RouteClass.workspace || RouteClass.unknown => false,
     };
-
-/// Whether somebody who visits a made-up business may open [path]: its pages and the guide. The made-up person's own pages over all
-/// their businesses belong to an account nobody has, the operator's to the operator, and the other public pages lead to other businesses
-/// or to another visit. The keys of the payment providers are shown to no visitor, and with them the page that is made of them.
-bool isOpenToVisitors(String path) => (!isPersonalLayer(path) || path == '/help') && path != '/payment-config';

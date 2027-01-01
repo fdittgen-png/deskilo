@@ -35,7 +35,6 @@ import 'entry_resumption.dart';
 import 'page_waits.dart';
 import 'resume_places.dart';
 import 'route_access.dart';
-import 'route_classes.dart' show isOpenToVisitors;
 import 'route_env.dart';
 import 'route_policy.dart';
 

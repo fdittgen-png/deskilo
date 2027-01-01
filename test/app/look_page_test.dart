@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The page in front of the made-up businesses: what it says, the two ways in of each business, and what it says when a visit cannot
-// begin.
+// Invariant: the page in front of the made-up businesses offers each business with the ways in it has, and a visit that cannot begin
+// says why at the business that was pressed.
 import 'dart:async';
 
 import 'package:deskilo/app/looking_around/look_page.dart';
-import 'package:deskilo/core/looking_around/look_providers.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/demo_loader.dart' show loadLookLibrary;
 import 'package:deskilo/core/looking_around/data/look_door.dart';
 import 'package:deskilo/core/looking_around/data/look_scenario.dart';
+import 'package:deskilo/core/looking_around/look_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -47,11 +49,8 @@ void main() {
     return ProviderScope.containerOf(tester.element(find.byType(LookPage)));
   }
 
-  /// Waits for the library of a visit, which is loaded when one begins, in real time.
-  Future<void> begun(WidgetTester tester) async {
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
-    await tester.pumpAndSettle();
-  }
+  // the library of a visit is loaded when one begins; a test does not wait for the first time
+  setUpAll(loadLookLibrary);
 
   final mill = sampleScenario().businesses.first;
 
@@ -84,7 +83,7 @@ void main() {
     await tester.tap(way, warnIfMissed: false);
     await tester.pump();
     given.complete((id: 'visit-1', endsAt: DateTime.utc(2100)));
-    await begun(tester);
+    await tester.pumpAndSettle();
     expect(asked, 1);
     final visit = container.read(lookVisitProvider)!;
     expect((visit.id, visit.business.id, visit.sight), ('visit-1', mill.id, LookSight.owner));
@@ -94,10 +93,10 @@ void main() {
   testWidgets('a visit that is not given says why, and another way in may be tried', (tester) async {
     final container = await pump(tester, _Door(
       scenarios: [sampleScenario()],
-      begin: () async => throw const PostgrestException(message: 'no', code: 'DKR38', details: '{"reason":"visits_used"}'),
+      begin: () async => throw const PostgrestException(message: 'no', code: DkCode.dkr38, details: '{"reason":"visits_used"}'),
     ));
     await tester.tap(find.byKey(LookPage.inKey(mill.id, LookSight.owner)));
-    await begun(tester);
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('look-refused')), findsOneWidget);
     expect(container.read(lookVisitProvider), isNull);
     expect(tester.widget<FilledButton>(find.byKey(LookPage.inKey(mill.id, LookSight.owner))).enabled, isTrue);

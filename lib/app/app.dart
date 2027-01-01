@@ -143,8 +143,7 @@ class DeskiloApp extends ConsumerWidget {
         // they were real.
         // #1823 — the layer on top decides the chrome: Me wears DesKilo's
         // ink-blue and no strip; a space wears its brand and, when it is
-        // one, the #917 development strip.
-        // The slim line of a visit to the made-up businesses; nothing where there is no visit.
+        // one, the #917 development strip. A visit to a made-up business has its slim line.
         child: DemoControls(child: LookControls(
           // #1865 — where the recorder's live layer comes over the app.
           // Out of the start-up path: it renders its child alone until the

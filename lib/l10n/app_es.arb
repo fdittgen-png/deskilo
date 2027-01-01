@@ -33803,6 +33803,7 @@
   "settingUnitTags": "{count, plural, one{etiqueta} other{etiquetas}}",
   "settingUnitUrl": "dirección",
   "settingUnitUrlTemplate": "plantilla de dirección",
+  "settingUnitVisits": "{count, plural, one{visita} other{visitas}}",
   "settingUnitYears": "{count, plural, one{año} other{años}}",
   "@settingUnitYears": {
     "description": "#2571 retention settings"

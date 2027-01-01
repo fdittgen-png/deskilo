@@ -103393,6 +103393,12 @@ abstract class AppLocalizations {
   /// **'address template'**
   String get settingUnitUrlTemplate;
 
+  /// A setting of the examples for visitors: the unit of a number of visits; count is the number the unit stands behind.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{visit} other{visits}}'**
+  String settingUnitVisits(num count);
+
   /// #2571 retention settings; count is the number the unit stands behind
   ///
   /// In en, this message translates to:

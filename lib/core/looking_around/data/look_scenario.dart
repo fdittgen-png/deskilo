@@ -36,15 +36,14 @@ class LookBusiness {
   const LookBusiness({required this.id, required this.name, required this.about, required this.sights, required this.today});
 
   factory LookBusiness.fromJson(JsonReader r) {
-    final people = r.json['sights'];
+    final people = r.objectOrEmpty('sights');
     return LookBusiness(
       id: r.string('id'),
       name: r.string('name'),
-      about: LookText.fromJson(r.json['about']),
+      about: LookText.fromJson(r.raw('about')),
       sights: {
-        if (people is Map)
-          for (final sight in LookSight.values)
-            if (people[sight.name] case final String person) sight: person,
+        for (final sight in LookSight.values)
+          if (people[sight.name] case final String person) sight: person,
       },
       today: DateTime.parse(r.string('today')),
     );
@@ -79,8 +78,8 @@ class LookScenario {
     final r = JsonReader.of(json, context: 'look_scenarios_v1');
     return LookScenario(
       key: r.string('key'),
-      name: LookText.fromJson(r.json['name']),
-      about: LookText.fromJson(r.json['about']),
+      name: LookText.fromJson(r.raw('name')),
+      about: LookText.fromJson(r.raw('about')),
       country: r.string('country'),
       firstDay: DateTime.parse(r.string('first_day')),
       lastDay: DateTime.parse(r.string('last_day')),
@@ -109,7 +108,7 @@ class LookOffer {
   factory LookOffer.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'look_scenarios_v1');
     return LookOffer(
-      scenarios: [for (final s in r.json['scenarios'] as List? ?? const []) LookScenario.fromJson(s)],
+      scenarios: [for (final s in r.listOrAbsent('scenarios')) LookScenario.fromJson(s)],
       inSearchEngines: r.boolOr('in_search_engines', fallback: false),
     );
   }

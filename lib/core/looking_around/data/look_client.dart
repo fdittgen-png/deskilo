@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthClientOptions, SupabaseClient;
 
 import '../../codes/dk_code.dart';
+import '../../trace/trace_logger.dart';
 import 'look_visit.dart';
 
 /// The refusals of this client and of the server, by the reason in their details.
@@ -131,8 +132,9 @@ class LookClient extends http.BaseClient {
     try {
       final words = jsonDecode(utf8.decode(body));
       return words is Map && words['code'] == DkCode.dkr38 ? lookReasonOf(words['details'] as String?) : null;
-    } on FormatException {
-      // trace-exempt: an answer of the gateway in front of the server has no reason in it; it is handed on as it is.
+    } on FormatException catch (e, st) {
+      // the gateway in front of the server answered in words of its own: handed on as it is
+      TraceLogger.instance.log(TraceLevel.debug, 'look', 'a refusal without a reason', error: e, stackTrace: st);
       return null;
     }
   }
@@ -188,10 +190,13 @@ SupabaseClient lookDoorClient({required String origin, required String publicKey
   authOptions: const AuthClientOptions(autoRefreshToken: false),
 );
 
+/// How long the made-up sign-in outlives the visit: the server ends the visit, not this.
+const _signInBeyond = Duration(days: 1);
+
 /// Who the app takes the visitor for. No server gave this out and none takes it: [LookClient] never lets it leave.
 Map<String, Object?> _sessionOf(LookVisit visit) {
   String part(Object? words) => base64Url.encode(utf8.encode(jsonEncode(words))).replaceAll('=', '');
-  final ends = visit.endsAt.add(const Duration(days: 1)).millisecondsSinceEpoch ~/ 1000; // the server ends the visit, not this
+  final ends = visit.endsAt.add(_signInBeyond).millisecondsSinceEpoch ~/ 1000;
   final claims = {'sub': visit.person, 'exp': ends, 'aal': 'aal1', 'session_id': visit.id};
   return {
     'access_token': '${part({'alg': 'none', 'typ': 'JWT'})}.${part(claims)}.${part('look')}',

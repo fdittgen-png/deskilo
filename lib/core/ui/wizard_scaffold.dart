@@ -148,8 +148,7 @@ class WizardScaffold extends StatelessWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: AppSpacing.md,
                 runSpacing: AppSpacing.sm,
-                children: [
-                if (last) const LookOnlyNote(),
+                children: [LookOnlyNote(shown: last),
                 TextButton.icon(
                   key: const ValueKey('wizard-back'),
                   icon: const Icon(Icons.chevron_left),

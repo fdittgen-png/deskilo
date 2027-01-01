@@ -77,6 +77,7 @@ final Set<String> _exported = {
 /// quietly becomes partial, so each one is an argument somebody has to
 /// disagree with in review.
 const Map<String, String> _notExported = {
+  'shown_businesses': 'that the operator of this server shows the business to visitors, and through whose eyes: a state of this server, which a copy must not carry',
   'businesses_at_rest': 'that the operator of the server put the business to rest, why, and their own note: a state of this server, which nobody in the business reads and a copy must not carry',
   'business_late_payments': 'what a payment provider still said on this server of a business that had left: the owner reads it on the page of the move, and the payments themselves are in the books of the new server',
   'counter_journal_tries': 'which entries of the till journal the server could not sign yet, and when it last tried: whose turn is next on this server, and empty once they are signed. The entries themselves are exported whole',

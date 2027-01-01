@@ -248,10 +248,13 @@ ThemeData _quietButtons(ThemeData theme) {
 
 /// The reason above the last button of a form, in a visit; nothing anywhere else.
 class LookOnlyNote extends StatelessWidget {
-  const LookOnlyNote({super.key});
+  const LookOnlyNote({this.shown = true, super.key});
+
+  /// Whether this is the step whose button would save.
+  final bool shown;
 
   @override
-  Widget build(BuildContext context) => LookEnvironment.maybeOf(context) == null
+  Widget build(BuildContext context) => !shown || LookEnvironment.maybeOf(context) == null
       ? const SizedBox.shrink()
       : Padding(
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),

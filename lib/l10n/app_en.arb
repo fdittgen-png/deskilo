@@ -90067,6 +90067,15 @@
   "@settingUnitUrlTemplate": {
     "description": "#2488 Unit suffix of a URL template setting."
   },
+  "settingUnitVisits": "{count, plural, one{visit} other{visits}}",
+  "@settingUnitVisits": {
+    "description": "A setting of the examples for visitors: the unit of a number of visits; count is the number the unit stands behind.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
   "settingUnitYears": "{count, plural, one{year} other{years}}",
   "@settingUnitYears": {
     "description": "#2571 retention settings; count is the number the unit stands behind",

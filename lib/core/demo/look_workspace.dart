@@ -7,18 +7,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../../app/app_seams.dart';
+import '../../app/looking_around/look_seams.dart';
 import '../../app/opening_route.dart';
 import '../../app/router.dart';
 import '../../app/trace_reporting_wiring.dart';
-import '../../features/profile/providers/personal_preferences_providers.dart';
-import '../../features/profile/providers/presence_providers.dart';
-import '../../features/profile/providers/profile_providers.dart';
-import '../../features/workspace/data/supabase_workspace_repository.dart';
-import '../../features/workspace/domain/workspace.dart';
-import '../../features/workspace/providers/workspace_core_providers.dart';
 import '../backend/connected_installation_providers.dart';
 import '../backend/context_client_providers.dart';
 import '../backend/context_clients.dart';
@@ -26,9 +20,9 @@ import '../badge/app_badge.dart';
 import '../cache/read_retry.dart';
 import '../locale/locale_controller.dart';
 import '../looking_around/data/look_client.dart';
+import '../looking_around/data/look_visit.dart';
 import '../looking_around/look_environment.dart';
 import '../looking_around/look_providers.dart';
-import '../looking_around/data/look_visit.dart';
 import '../navigation/routes.dart';
 import '../notifications/deferred_notification_service.dart';
 import '../notifications/notification_providers.dart';
@@ -37,8 +31,8 @@ import '../push/push_providers.dart';
 import '../realtime/realtime_providers.dart';
 import '../realtime/realtime_sync.dart' show SilentRealtimeSync;
 import '../trace/trace_provider_observer.dart';
-import 'data/connected_installations.dart';
 import 'data/device_prefs.dart' show DemoDevicePrefs;
+import 'data/look_server.dart';
 import 'data/offline_identity_connector.dart';
 import 'data/personal_preferences_repository.dart';
 import 'demo_device_overrides.dart';
@@ -82,7 +76,7 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
       overrides: [
         ...ref.read(appSeamsProvider),
         lookingAroundProvider.overrideWithValue(true),
-        contextClientsProvider.overrideWith((inner) => ContextClients(_clientFor(inner, visit))),
+        contextClientsProvider.overrideWith((inner) => _clientsFor(inner, visit)),
         handedOverRouteProvider.overrideWithValue(opens),
         notificationServiceProvider.overrideWithValue(DeferredNotificationService()),
         notificationTapsProvider.overrideWithValue(NotificationTaps()),
@@ -93,25 +87,17 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
         ...edges.compatibilityOverrides,
         ...realtimeSyncOverrides(const SilentRealtimeSync()),
         ...deviceInMemory(_device),
-        personalPreferencesRepositoryProvider.overrideWithValue(_preferences),
-        connectedInstallationsProvider.overrideWith((inner) => _OneServer(inner.watch(personalClientProvider))),
-        workspaceListRepositoryProvider.overrideWith(
-          (inner) => _OneBusiness(inner.watch(personalClientProvider), visit.business.id),
-        ),
+        ...lookSeams(visit.business.id, _preferences),
+        connectedInstallationsProvider.overrideWith((inner) => LookServer(inner.watch(personalClientProvider))),
         connectedSourcesProvider.overrideWith((_) async => []),
         identityConnectorProvider.overrideWithValue(const OfflineIdentityConnector()),
-        // Nobody is here who could be seen, and nobody who could agree to anything: the made-up person did.
-        presenceBootstrapProvider.overrideWith((_) {}),
         traceReportingProvider.overrideWith((_) {}),
-        requiredPrivacyVersionProvider.overrideWith(
-          (inner) => inner.watch(myProfileProvider).value?.privacyAcceptedVersion ?? '',
-        ),
         demoReloadMarkerProvider.overrideWithValue(null),
       ],
     );
   }
 
-  SupabaseClient _clientFor(Ref inner, LookVisit visit) {
+  ContextClients _clientsFor(Ref inner, LookVisit visit) {
     final server = ref.read(lookServerProvider);
     if (server == null) throw StateError('no server to look at');
     final client = lookSupabaseClient(
@@ -124,7 +110,7 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
       }),
     );
     inner.onDispose(() => unawaited(client.dispose()));
-    return client;
+    return ContextClients(client);
   }
 
   /// Where the app opens: after a reload at the address the browser has; with other eyes on the same page, which the router leaves
@@ -165,34 +151,6 @@ class _LookWorkspaceState extends ConsumerState<LookWorkspace> {
       ),
     );
   }
-}
-
-/// The server of the visit, and no other: a visitor has no account anywhere.
-class _OneServer extends FakeConnectedInstallations {
-  _OneServer(this._here);
-
-  final SupabaseClient _here;
-
-  @override
-  Future<T> use<T>(String source, Future<T> Function(SupabaseClient) action) =>
-      source.isEmpty ? action(_here) : super.use(source, action);
-}
-
-/// The business of the visit, and no other: the made-up person may be in more of them, and the line above the page names this one. From
-/// one to the next the visitor goes by that line.
-class _OneBusiness extends SupabaseWorkspaceRepository {
-  _OneBusiness(super.client, this._id);
-
-  final String _id;
-
-  @override
-  Future<List<Workspace>> fetchMyWorkspaces() async => [
-    for (final business in await super.fetchMyWorkspaces())
-      if (business.id == _id) business,
-  ];
-
-  @override
-  Future<String?> fetchDefaultWorkspaceId() async => _id;
 }
 
 /// The sign on the app's icon tells the person's own waiting work, never that of a made-up business.

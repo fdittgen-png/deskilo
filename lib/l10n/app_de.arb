@@ -33803,6 +33803,7 @@
   "settingUnitTags": "{count, plural, one{Etikett} other{Etiketten}}",
   "settingUnitUrl": "Adresse",
   "settingUnitUrlTemplate": "Adressvorlage",
+  "settingUnitVisits": "{count, plural, one{Besuch} other{Besuche}}",
   "settingUnitYears": "{count, plural, one{Jahr} other{Jahre}}",
   "@settingUnitYears": {
     "description": "#2571 retention settings"

@@ -69193,6 +69193,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingUnitUrlTemplate => 'plantilla de dirección';
 
   @override
+  String settingUnitVisits(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'visitas',
+      one: 'visita',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String settingUnitYears(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

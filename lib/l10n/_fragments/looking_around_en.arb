@@ -109,5 +109,14 @@
   "lookEnterFailed": "The example could not be opened. Try again.",
   "@lookEnterFailed": {
     "description": "A visit of a made-up business did not begin, for a reason the app has no words for"
+  },
+  "settingUnitVisits": "{count, plural, one{visit} other{visits}}",
+  "@settingUnitVisits": {
+    "description": "A setting of the examples for visitors: the unit of a number of visits; count is the number the unit stands behind.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   }
 }

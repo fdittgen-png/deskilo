@@ -69383,6 +69383,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingUnitUrlTemplate => 'Adressvorlage';
 
   @override
+  String settingUnitVisits(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Besuche',
+      one: 'Besuch',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String settingUnitYears(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

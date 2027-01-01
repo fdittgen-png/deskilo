@@ -20,5 +20,6 @@
   "lookRefusedOnly": "Este es un ejemplo para ver: aquí no se puede cambiar nada, y esta parte no se muestra.",
   "lookRefusedBusy": "Hay muchas personas mirando ahora mismo. Inténtelo de nuevo en un momento.",
   "lookRefusedTomorrow": "Hoy ya no hay más visitas. Vuelva mañana.",
-  "lookEnterFailed": "No se pudo abrir el ejemplo. Inténtelo de nuevo."
+  "lookEnterFailed": "No se pudo abrir el ejemplo. Inténtelo de nuevo.",
+  "settingUnitVisits": "{count, plural, one{visita} other{visitas}}"
 }

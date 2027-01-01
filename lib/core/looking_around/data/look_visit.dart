@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:meta/meta.dart';
 
+import '../../trace/trace_logger.dart';
 import 'look_scenario.dart';
 
 /// The header by which a call says that it is a visitor's.
@@ -95,8 +96,9 @@ class LookVisit {
         sight: sight,
         fromReload: true,
       );
-    } on Object {
-      // trace-exempt: what an older app or another hand left in the tab is no visit, and the page of the scenarios opens.
+    } on Object catch (e, st) {
+      // what an older app or another hand left in the tab is no visit, and the page of the scenarios opens
+      TraceLogger.instance.log(TraceLevel.debug, 'look', 'the kept visit was not read', error: e, stackTrace: st);
       return null;
     }
   }

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/context_l10n.dart';
+import '../../core/looking_around/look_environment.dart';
 import '../../core/l10n/lexicon.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/shortcuts/shortcut_scope.dart';
@@ -212,7 +213,7 @@ List<ShellBarControl> shellBarControls(
       label: settingsLabel,
       onPressed: () => context.push(Routes.settings),
     ),
-    ShellBarControl(
+    if (LookEnvironment.maybeOf(context) == null) ShellBarControl(
       id: 'shell-back-to-me',
       rank: _ShellBarRank.account.index,
       button: const BackToMeButton(), // #1823
