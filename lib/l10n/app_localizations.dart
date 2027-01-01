@@ -6944,7 +6944,7 @@ abstract class AppLocalizations {
   /// **'Confirm {amount} refund for {number}'**
   String bankOutConfirmRefund(String amount, String number);
 
-  /// One such bill: its number and due date, what its credit notes took off, and what remains of it.
+  /// One such bill: its number and due date, what its credit notes took off, and what remains of it; credited and amount arrive formatted.
   ///
   /// In en, this message translates to:
   /// **'{what} · credit note of {credited}, {amount} left'**
@@ -6956,7 +6956,7 @@ abstract class AppLocalizations {
   /// **'Bills a credit note lowered'**
   String get bankOutCrossedHeading;
 
-  /// Said once such a bill is chosen: what the movement pays, and what the supplier owes the business afterwards.
+  /// Said once such a bill is chosen: what the movement pays, and what the supplier owes the business afterwards; paid and owed arrive formatted.
   ///
   /// In en, this message translates to:
   /// **'Pays {paid}, with what the credit note took off. The supplier then owes you {owed}.'**
