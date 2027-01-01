@@ -28,7 +28,7 @@ class _Door implements LookDoor {
   @override
   Future<LookOffer> offer() async {
     if (down) throw const PostgrestException(message: 'down', code: '57014');
-    return LookOffer(scenarios: scenarios, inSearchEngines: false);
+    return LookOffer(scenarios: scenarios);
   }
 
   @override

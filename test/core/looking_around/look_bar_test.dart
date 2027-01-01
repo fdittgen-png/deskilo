@@ -2,9 +2,9 @@
 //
 // The line above every page of a visit, where the app mounts it: in `MaterialApp.builder`, above the Navigator, where no popup has a
 // place to go.
-import 'package:deskilo/core/looking_around/look_environment.dart';
 import 'package:deskilo/core/looking_around/data/look_scenario.dart';
 import 'package:deskilo/core/looking_around/data/look_visit.dart';
+import 'package:deskilo/core/looking_around/look_environment.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -12,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/mock_providers.dart';
 import 'look_samples.dart';
 
 void main() {
@@ -107,7 +106,7 @@ void main() {
   });
 
   testWidgets('who hears the screen of a telephone leaves by a button with a name', (tester) async {
-    await pump(tester, sampleVisit(), width: 390, scale: 1, language: 'en');
+    await pump(tester, sampleVisit(), width: 390);
     expect(
       tester.getSemantics(find.byKey(LookControls.leaveKey)),
       isSemantics(label: 'Leave the example', isButton: true, hasTapAction: true),
