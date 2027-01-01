@@ -359,6 +359,16 @@ select is(pg_temp.look_as(1, format('select public.operator_wake_business_v1(%L)
 select is((select count(*)::int from public.shown_businesses where workspace_id = pg_temp.look_shop('Mill')), 0, 'and the mark is gone with the rest');
 select is((select invite_code like 'EXAMPLE%' from public.workspaces where name = 'Mill'), false, 'the code visitors read opens nothing');
 select is(pg_temp.look_try(pg_temp.look_head('Mill', 'owner')) || ', ' || pg_temp.look_try(pg_temp.look_head('Forge', 'owner')), 'ERR DKR38 not_shown 403, ERR DKR38 not_shown 403', 'nobody looks any longer, at Forge neither');
+-- ── a copy that came from another server ─────────────────────────────────────────────────────────────────────────────
+-- the load of a copy writes this reason itself, as scripts/business_move.py does
+insert into public.businesses_at_rest (workspace_id, reason) values (pg_temp.look_shop('Mill'), 'arrived');
+select is(pg_temp.look_as(1, $q$select count(*)::text from jsonb_array_elements(public.operator_shown_businesses_v1() -> 'could_be') c where c ->> 'name' = 'Mill'$q$), '1', 'a copy from another server is offered to be shown');
+select is(pg_temp.look_show('Mill')::jsonb ->> 'shown', 'true', 'and can be shown');
+select is((select r.reason from public.businesses_at_rest r where r.workspace_id = pg_temp.look_shop('Mill')), 'arrived', 'it is still the copy that never started');
+select matches(pg_temp.look_as(1, format('select public.operator_wake_business_v1(%L) ->> ''at_rest''', pg_temp.look_shop('Mill'))), '^ERR', 'so nobody wakes it, shown or not');
+select is(pg_temp.look_as(1, format('select public.operator_hide_business_v1(%L)::text', pg_temp.look_shop('Mill'))), '{"shown": false}', 'it is taken away');
+select is((select r.reason from public.businesses_at_rest r where r.workspace_id = pg_temp.look_shop('Mill')), 'arrived', 'and rests on as the copy it is');
+
 select is((select string_agg(distinct action, ', ' order by action) from public.database_authority_audit where action ~ '^(business_(shown|hidden)|look_)'), 'business_hidden, business_shown, look_scenario_saved', 'the book of the server says who did what');
 
 select * from finish();

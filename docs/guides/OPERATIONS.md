@@ -372,7 +372,8 @@ In the app, with the second factor: **Diagnostics, Businesses, Examples for visi
 1. **Make the businesses** as test businesses, with invented people. Every e-mail address in them, those of the sign-ins included, has to
    end in `.example`, `.test`, `.invalid` or `.localhost`, or in `example.com`, `example.net` or `example.org`.
 2. **Write the file of the scenario** and load it with "Load a scenario". Loading a file with the same `key` again replaces the first one.
-3. **Put each business to rest** under "At rest", with "Another reason".
+3. **Put each business to rest** under "At rest", with "Another reason". A copy that came in with
+   `scripts/business_move.py` rests already and is offered as it is. Take it away from the visitors before `clear`.
 4. **Show it** with "Show to visitors" under "Could be shown". It is offered once a scenario names it.
 
 ### The file of a scenario

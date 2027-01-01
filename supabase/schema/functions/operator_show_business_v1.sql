@@ -25,7 +25,7 @@ begin
   end if;
   -- the row is held: nobody wakes it until this is through
   select * into v_rest from public.businesses_at_rest r where r.workspace_id = p_workspace_id for update;
-  if v_rest.workspace_id is null or v_rest.reason not in ('other', 'moving_away', 'shown') then
+  if v_rest.workspace_id is null or v_rest.reason not in ('other', 'moving_away', 'arrived', 'shown') then
     perform public.refuse('DKR37', '{"reason": "not_at_rest"}', 'only a business at rest is shown: put it to rest first');
   end if;
   select s.file into v_file from public.look_scenarios s where s.key = p_scenario;
@@ -57,7 +57,8 @@ begin
   values (p_workspace_id, p_scenario, v_owner, v_member, v_related, auth.uid())
   on conflict (workspace_id) do update set scenario_key = excluded.scenario_key, owner_user = excluded.owner_user, member_user = excluded.member_user,
     related = excluded.related, shown_by = excluded.shown_by;
-  update public.businesses_at_rest set reason = 'shown' where workspace_id = p_workspace_id;
+  -- a copy from another server keeps its reason: it can be looked at, and nobody wakes it here
+  update public.businesses_at_rest set reason = 'shown' where workspace_id = p_workspace_id and reason <> 'arrived';
   -- an owner reads the code of the own business: what visitors read is a code that opens nothing
   perform set_config('deskilo.rest_lets', p_workspace_id::text, true);
   update public.workspaces set invite_code = 'EXAMPLE' || upper(left(md5(id::text), 12)) where id = p_workspace_id;

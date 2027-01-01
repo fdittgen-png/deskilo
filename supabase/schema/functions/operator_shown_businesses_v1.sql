@@ -23,7 +23,7 @@ begin
     'could_be', coalesce((
       select jsonb_agg(jsonb_build_object('business_id', w.id, 'name', w.name) order by w.name, w.id)
         from public.businesses_at_rest r join public.workspaces w on w.id = r.workspace_id
-       where w.environment = 'dev' and r.reason in ('other', 'moving_away')
+       where w.environment = 'dev' and r.reason in ('other', 'moving_away', 'arrived')
          and not exists (select 1 from public.shown_businesses y where y.workspace_id = w.id)), '[]'::jsonb),
     'days', coalesce((select jsonb_agg(jsonb_build_object('day', d.day, 'visitors', d.visitors, 'visits', d.visits) order by d.day desc)
                         from (select * from public.look_days order by day desc limit 31) d), '[]'::jsonb));
