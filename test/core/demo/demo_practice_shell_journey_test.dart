@@ -30,6 +30,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_journey.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 /// The words of the places a practice does not have, as whole words (the
 /// product's own name contains "desk").
@@ -56,6 +57,9 @@ List<String> _placeWordsShown(WidgetTester tester) => [
 ];
 
 void main() {
+  // the register measures its columns: in the test font every letter is a square and the day has no room
+  setUpAll(loadRealFonts);
+
   testWidgets('the Demo practice opens on its Overview, with Clients, '
       'Invoices and a New invoice action, and no place word', (tester) async {
     tester.view.physicalSize = const Size(800, 1400);

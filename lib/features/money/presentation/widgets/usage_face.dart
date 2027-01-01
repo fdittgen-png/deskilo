@@ -403,6 +403,7 @@ class UsageTable extends ConsumerWidget {
         RecordColumn(
           id: 'day',
           label: l.calendarDay,
+          kind: RecordColumnKind.date,
           flex: 3,
           hideable: false,
           sortKey: (r) => r.reservedFrom,
@@ -411,6 +412,8 @@ class UsageTable extends ConsumerWidget {
         RecordColumn(
           id: 'hours',
           label: l.dataReportColumnHours,
+          kind: RecordColumnKind.date,
+          rank: 1,
           flex: 2,
           cell: (_, r) => Text(
             '${format.time(r.reservedFrom)}–${format.time(r.reservedTo)}',
@@ -419,6 +422,7 @@ class UsageTable extends ConsumerWidget {
         RecordColumn(
           id: 'place',
           label: l.calendarDeskColumnPlace,
+          rank: 2,
           flex: 3,
           sortKey: (r) => r.spaceLabel,
           cell: (_, r) => Text(r.spaceLabel, overflow: TextOverflow.ellipsis),
@@ -426,6 +430,7 @@ class UsageTable extends ConsumerWidget {
         RecordColumn(
           id: 'member',
           label: l.calendarDeskColumnMember,
+          rank: 0,
           flex: 3,
           sortKey: whose,
           cell: (_, r) => Text(whose(r), overflow: TextOverflow.ellipsis),
@@ -433,8 +438,9 @@ class UsageTable extends ConsumerWidget {
         RecordColumn(
           id: 'billed',
           label: l.usageColBilled,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 2,
-          numeric: true,
           sortKey: (r) => r.countedMinutes,
           cell: (_, r) => Text(usageDuration(r.countedMinutes)),
         ),

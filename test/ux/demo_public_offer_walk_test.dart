@@ -19,11 +19,13 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers/screens/demo_journeys.dart';
 import '../helpers/screens/desk_calendar.dart' show goTo;
 
-/// What scrolls the rows of the services' table.
-Finder _rows() => find.descendant(
-  of: find.byKey(const ValueKey('records-rows')),
-  matching: find.byWidgetPredicate((w) => w is Scrollable && w.axis == Axis.vertical),
-);
+/// What scrolls the rows of the services' table: the outermost, as what stands above the rows scrolls with them.
+Finder _rows() => find
+    .descendant(
+      of: find.byKey(const ValueKey('records-rows')),
+      matching: find.byWidgetPredicate((w) => w is Scrollable && w.axis == Axis.vertical),
+    )
+    .first;
 
 void main() {
   testWidgets('the owner publishes a service; the page shows it; a stranger '

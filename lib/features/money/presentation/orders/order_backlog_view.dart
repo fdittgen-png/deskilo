@@ -12,6 +12,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/kit/record_card_parts.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -75,13 +76,13 @@ class OrderBacklogView extends ConsumerWidget {
       cardBuilder: (context, b) => ListTile(
         key: ValueKey('orders-backlog-${b.orderId}-${b.line.lineId}'),
         title: Text(b.description),
-        subtitle: Text([
-          b.reference,
-          if (customer(b).isNotEmpty) customer(b),
-          if (b.requestedOn case final day?) l10n.orderWantedBy(quoteDate(context, day)),
-          if (!b.line.partial.allowed) l10n.goodsLineWhole(partialDeliverySourceText(l10n, b.line.partial)),
-        ].join(' · ')),
-        trailing: Text(_left(context, b)),
+        subtitle: RecordCardLine([
+          CardPart.figure(b.reference),
+          if (customer(b).isNotEmpty) CardPart.words(customer(b)),
+          if (b.requestedOn case final day?) CardPart.figure(l10n.orderWantedBy(quoteDate(context, day))),
+          if (!b.line.partial.allowed) CardPart.words(l10n.goodsLineWhole(partialDeliverySourceText(l10n, b.line.partial))),
+        ]),
+        trailing: RecordCardEnd(children: [Text(_left(context, b))]),
       ),
     );
   }
@@ -100,6 +101,7 @@ class OrderBacklogView extends ConsumerWidget {
     RecordColumn(
       id: 'number',
       label: l10n.invoiceRegisterNumber,
+      kind: RecordColumnKind.documentNumber,
       flex: 2,
       hideable: false,
       sortKey: (b) => b.reference,
@@ -109,6 +111,7 @@ class OrderBacklogView extends ConsumerWidget {
     RecordColumn(
       id: 'customer',
       label: l10n.invoicingColCustomer,
+      rank: 0,
       flex: 4,
       sortKey: (b) => customer(b),
       cell: (_, b) => Text(customer(b), overflow: TextOverflow.ellipsis),
@@ -116,6 +119,7 @@ class OrderBacklogView extends ConsumerWidget {
     RecordColumn(
       id: 'line',
       label: l10n.ordersRemainingLine,
+      rank: 1,
       flex: 4,
       sortKey: (b) => b.description,
       cell: (_, b) => Text(b.description, overflow: TextOverflow.ellipsis),
@@ -123,13 +127,16 @@ class OrderBacklogView extends ConsumerWidget {
     RecordColumn(
       id: 'left',
       label: l10n.ordersRemainingLeft,
-      numeric: true,
+      kind: RecordColumnKind.number,
+      rank: 0,
       flex: 3,
       cell: (context, b) => Text(_left(context, b)),
     ),
     RecordColumn(
       id: 'wanted-by',
       label: l10n.orderFieldRequestedOn,
+      kind: RecordColumnKind.date,
+      rank: 2,
       flex: 3,
       sortKey: (b) => b.requestedOn ?? DateTime(9999),
       cell: (_, b) => Text(b.requestedOn == null ? '' : quoteDate(context, b.requestedOn!)),
@@ -137,6 +144,7 @@ class OrderBacklogView extends ConsumerWidget {
     RecordColumn(
       id: 'parts',
       label: l10n.partialDeliveryField,
+      rank: 3,
       staysBeside: false,
       flex: 4,
       sortKey: (b) => b.line.partial.allowed ? 1 : 0,

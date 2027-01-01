@@ -111,4 +111,15 @@ abstract final class KitMetrics {
   /// #4795 -- the least height a records table lays out its filter, a few rows and its footer in (at the reader's
   /// text size); shorter (a phone with its keyboard up), it scrolls as one at this height.
   static const double recordsFloor = 240;
+
+  /// The least width of a column of words before the column goes instead, at the reader's text size.
+  // content-fit: about sixteen characters, enough to tell one name from the next
+  static const double recordTextLeast = 112;
+
+  /// The most room one long text asks for beside the others of its table, at the reader's text size.
+  // content-fit: about forty-five characters, a full business name
+  static const double recordTextWhole = 320;
+
+  /// What a figure's column keeps over the figure it was measured by, at the reader's text size.
+  static const double recordFigureSlack = 2;
 }

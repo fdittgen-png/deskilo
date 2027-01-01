@@ -54,7 +54,7 @@ class MembersListTable extends ConsumerWidget {
           flex: 3,
           hideable: false,
           sortKey: name,
-          cell: (_, m) => MemberIdentityRow(member: m, name: name(m), l10n: l10n),
+          cell: (context, m) => memberIdentityCell(context, l10n, m, name(m)),
         ),
         RecordColumn(
           id: 'plan',

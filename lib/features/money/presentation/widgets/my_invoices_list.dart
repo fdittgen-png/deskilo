@@ -314,6 +314,7 @@ class MyInvoicesTable extends ConsumerWidget {
         RecordColumn(
           id: 'number',
           label: l.invoicingColInvoice,
+          kind: RecordColumnKind.documentNumber,
           flex: 2,
           hideable: false,
           sortKey: (i) => i.number,
@@ -323,6 +324,7 @@ class MyInvoicesTable extends ConsumerWidget {
         RecordColumn(
           id: 'period',
           label: l.invoiceRegisterPeriodColumn,
+          rank: 3,
           flex: 2,
           sortKey: (i) => i.period ?? '',
           cell: (context, i) => Text(invoicePeriodLabel(context, i)),
@@ -330,6 +332,8 @@ class MyInvoicesTable extends ConsumerWidget {
         RecordColumn(
           id: 'issued',
           label: l.invoiceMonthIssued,
+          kind: RecordColumnKind.date,
+          rank: 1,
           flex: 2,
           sortKey: (i) => i.issuedAt,
           cell: (_, i) => Text(dates.format(i.issuedAt)),
@@ -337,6 +341,8 @@ class MyInvoicesTable extends ConsumerWidget {
         RecordColumn(
           id: 'status',
           label: l.invoicingColStatus,
+          kind: RecordColumnKind.state,
+          rank: 0,
           flex: 2,
           sortKey: status,
           cell: (_, i) => Text(status(i)),
@@ -344,8 +350,9 @@ class MyInvoicesTable extends ConsumerWidget {
         RecordColumn(
           id: 'amount',
           label: l.financesColumnAmount,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 2,
-          numeric: true,
           sortKey: (i) => i.totalCents,
           cell: (_, i) =>
               Text(format.moneyIn(i.currency).formatMinor(i.totalCents)),

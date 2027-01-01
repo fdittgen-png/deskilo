@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 
+import '../../theme/app_spacing.dart';
 import '../../trace/trace_logger.dart';
 import '../mouse_presence.dart';
 import '../open_modal.dart';
@@ -48,6 +49,18 @@ class RowAction {
   bool get enabled => disabledReason == null;
 }
 
+/// Something a row says that its page has no room for ("Total", its amount): it stands at the head of the row's menu, where
+/// a finger, a pointer, the keyboard and a screen reader all come to it. It is read, never chosen.
+@immutable
+class RowFact {
+  const RowFact({required this.id, required this.label, required this.value});
+
+  /// Stable within the row; the fact's key is `<keyPrefix>-fact-<id>`.
+  final String id;
+  final String label;
+  final Widget value;
+}
+
 /// When the row shows its ⋯ button.
 enum RowMenuButton {
   /// Always: the row has room and its actions are worth seeing.
@@ -74,6 +87,7 @@ class RowMenu extends StatefulWidget {
     required this.actions,
     required this.keyPrefix,
     required this.child,
+    this.facts = const [],
     this.buttonKey,
     this.button = RowMenuButton.always,
     this.buttonFirst = false,
@@ -87,6 +101,9 @@ class RowMenu extends StatefulWidget {
 
   /// The row's actions, in menu order.
   final List<RowAction> actions;
+
+  /// What stands above them; a row with facts and no action opens its menu for them alone.
+  final List<RowFact> facts;
 
   /// Entry keys are `<keyPrefix>-<action id>`.
   final String keyPrefix;
@@ -158,7 +175,7 @@ class RowMenuState extends State<RowMenu> {
   /// opens once, and the chosen action runs once.
   Future<void> open({Offset? at, BuildContext? anchor}) async {
     if (widget.opens case final opens?) return opens();
-    if (widget.actions.isEmpty) return;
+    if (widget.actions.isEmpty && widget.facts.isEmpty) return;
     final navigator = Navigator.of(context);
     final overlay = navigator.overlay!.context.findRenderObject()! as RenderBox;
     final Rect rect;
@@ -173,7 +190,11 @@ class RowMenuState extends State<RowMenu> {
       () => showMenu<RowAction>(
         context: context,
         position: RelativeRect.fromRect(rect, Offset.zero & overlay.size),
-        items: [for (final action in widget.actions) _entry(action)],
+        items: [
+          if (widget.facts.isNotEmpty) _RowFacts(widget.facts, keyPrefix: widget.keyPrefix),
+          if (widget.facts.isNotEmpty && widget.actions.isNotEmpty) const PopupMenuDivider(),
+          for (final action in widget.actions) _entry(action),
+        ],
       ),
     );
     if (chosen == null || !chosen.enabled) return;
@@ -328,6 +349,59 @@ class RowMenuState extends State<RowMenu> {
         onEnter: (_) => _hover(true),
         onExit: (_) => _hover(false),
         child: withButton,
+      ),
+    );
+  }
+}
+
+/// The facts at the head of a row's menu, each under its label.
+class _RowFacts extends PopupMenuEntry<RowAction> {
+  const _RowFacts(this.facts, {required this.keyPrefix});
+
+  final List<RowFact> facts;
+  final String keyPrefix;
+
+  /// What the menu reckons with to place itself: at least a target for each fact.
+  @override
+  double get height => facts.length * KitMetrics.minTarget;
+
+  @override
+  bool represents(RowAction? value) => false;
+
+  @override
+  State<_RowFacts> createState() => _RowFactsState();
+}
+
+class _RowFactsState extends State<_RowFacts> {
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.xs,
+        children: [
+          for (final fact in widget.facts)
+            MergeSemantics(
+              key: ValueKey('${widget.keyPrefix}-fact-${fact.id}'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(fact.label, style: muted),
+                  // read here; its control, where it has one, works in the record
+                  ExcludeFocus(
+                    child: IgnorePointer(
+                      child: DefaultTextStyle.merge(style: theme.textTheme.bodyMedium, child: fact.value),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

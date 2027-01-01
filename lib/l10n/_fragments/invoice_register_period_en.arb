@@ -47,5 +47,43 @@
   "invoiceRegisterCurrency": "Currency",
   "@invoiceRegisterCurrency": {
     "description": "#3606 the register's download of a selection (CSV)"
+  },
+  "invoiceIntegrityChecking": "Checking the integrity of the invoices…",
+  "@invoiceIntegrityChecking": {
+    "description": "Above the invoice register while the fingerprints of its invoices are checked"
+  },
+  "invoiceIntegrityAllVerified": "{count, plural, one{Integrity verified: 1 invoice} other{Integrity verified: all {count} invoices}}",
+  "@invoiceIntegrityAllVerified": {
+    "description": "Above the invoice register: the fingerprint of every invoice in it matches its document; count is how many",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invoiceIntegrityOfAll": "{count, plural, one{Integrity verified: {verified} of 1 invoice} other{Integrity verified: {verified} of {count} invoices}}",
+  "@invoiceIntegrityOfAll": {
+    "description": "Above the invoice register: how many of its count invoices are verified; the others are marked on their rows or not checked yet [not a count: verified]",
+    "placeholders": {
+      "verified": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invoiceIntegrityAllBefore": "{count, plural, one{1 invoice, issued before integrity checks} other{All {count} invoices were issued before integrity checks}}",
+  "@invoiceIntegrityAllBefore": {
+    "description": "Above the invoice register when none of its count invoices can be verified, as all are older than the integrity checks",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invoiceIntegrityCheckRest": "Check the rest",
+  "@invoiceIntegrityCheckRest": {
+    "description": "Button beside how many invoices are verified: checks the invoices that are not checked yet"
   }
 }

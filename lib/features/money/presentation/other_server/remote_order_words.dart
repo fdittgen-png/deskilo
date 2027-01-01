@@ -111,24 +111,30 @@ class RemoteOrderChip extends StatelessWidget {
   final RemoteOrder order;
 
   @override
-  Widget build(BuildContext context) => StatusChip(
-    key: ValueKey('remote-order-chip-${order.documentId}'),
-    label: _stateText(context.l10n, order.state),
-    tone: _toneOf(order.state),
-  );
+  Widget build(BuildContext context) => _stateChip(context.l10n, order);
 }
 
-/// The column of a list of orders with the state of each at another server; [orderOf] finds the order of a row.
+/// The pill itself, which a table measures: it reads a [StatusChip] and no widget around it.
+StatusChip _stateChip(AppLocalizations l10n, RemoteOrder order) => StatusChip(
+  key: ValueKey('remote-order-chip-${order.documentId}'),
+  label: _stateText(l10n, order.state),
+  tone: _toneOf(order.state),
+);
+
+/// The column of a list of orders with the state of each at another server; [orderOf] finds the order of a row. Where the
+/// room is short it goes before the order's own state, its customer and what is to pay, and the row's menu says it.
 RecordColumn<T> remoteOrderColumn<T>(AppLocalizations l10n, RemoteOrder? Function(T row) orderOf) => RecordColumn(
   id: 'other-server',
   label: l10n.backendServerTitle,
+  kind: RecordColumnKind.state,
+  rank: 3,
   staysBeside: false,
   flex: 3,
   sortKey: (row) => orderOf(row)?.state.index ?? -1,
   cell: (_, row) => Align(
     alignment: AlignmentDirectional.centerStart,
     child: switch (orderOf(row)) {
-      final order? => RemoteOrderChip(order: order),
+      final order? => _stateChip(l10n, order),
       null => const SizedBox.shrink(),
     },
   ),

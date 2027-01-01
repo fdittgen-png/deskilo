@@ -118,6 +118,7 @@ class ChartAccounts extends ConsumerWidget {
               RecordColumn(
                 id: 'code',
                 label: l10n.bookAccountCode,
+                kind: RecordColumnKind.documentNumber,
                 flex: 2,
                 hideable: false,
                 sortKey: (a) => a.code,
@@ -271,12 +272,15 @@ class ChartEntries extends ConsumerWidget {
         RecordColumn(
           id: 'account',
           label: l10n.bookMappingColumnAccount,
+          rank: 0,
           flex: 4,
           cell: (_, k) => Text(_accountOf(l10n, k), key: ValueKey('book-role-account-${_wire(k)}'), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
           id: 'since',
           label: l10n.bookMappingColumnSince,
+          kind: RecordColumnKind.date,
+          rank: 1,
           flex: 2,
           cell: (_, k) => Text(switch (_current(k)) {
             final m? => format.shortDate(m.effectiveFrom),

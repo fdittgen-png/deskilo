@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4035 -- how a records table lays its cells out: each column holds its
-// longest word, the same in the header and in every row.
-import 'dart:math' as math;
-
+// How a records table lays its cells out: each in the width its column was
+// given (records_table_fit.dart), the same in the header and in every row,
+// with head and values on the same edge, and words on one line.
 import 'package:flutter/material.dart';
 
 import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
+import 'records_table_fit.dart';
 import 'records_table_model.dart';
 import 'search_field.dart';
 
@@ -48,14 +48,15 @@ class RecordsFilterField extends StatelessWidget {
   );
 }
 
-/// The cells of a row (or the header) in their columns.
+/// The cells of a row (or the header) in the columns of [fit], which gave each its width: the same in the header and in
+/// every row, so they line up. In the [heading], a control's own padding stands outside the edge of the values.
 Widget recordCells<T>(
-  List<RecordColumn<T>> columns,
+  RecordFit<T> fit,
   List<Widget> cells, {
   Widget? leading,
   Widget? trailing,
   double? lineHeight,
-  Map<String, double> mins = const {},
+  bool heading = false,
 }) => Row(
   // #3614 — with [lineHeight], every cell is centred in the row's first
   // line: a cell that wraps (a state in two parts, #3773) grows downwards
@@ -65,124 +66,74 @@ Widget recordCells<T>(
       : CrossAxisAlignment.start,
   children: [
     ?leading,
-    // #4035 — a column holds its longest word: where a share by flex would
-    // not, the cells take widths that do (the same in the header and every
-    // row, so they line up); otherwise flex alone decides, as it always did.
     Expanded(
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final widths = recordColumnWidths(columns, mins, box.maxWidth);
-          return Row(
-            crossAxisAlignment: lineHeight == null
-                ? CrossAxisAlignment.center
-                : CrossAxisAlignment.start,
-            children: [
-              for (final (i, c) in columns.indexed)
-                _recordCell(
-                  c,
-                  cells[i],
-                  lineHeight: lineHeight,
-                  width: widths?[i],
-                ),
-            ],
-          );
-        },
+      child: Row(
+        crossAxisAlignment: lineHeight == null
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.start,
+        children: [
+          for (final (i, c) in fit.columns.indexed)
+            SizedBox(
+              width: fit.widths[i],
+              child: _recordCell(
+                c,
+                heading ? cells[i] : _oneLine(cells[i], cut: fit.cuts(i, cells[i])),
+                lineHeight: lineHeight,
+                outside: heading && c.sortKey != null ? AppSpacing.xs : 0,
+              ),
+            ),
+        ],
       ),
     ),
     ?trailing,
   ],
 );
 
-/// One cell in its column: [width] when the table decided it, else its flex.
+/// One cell in its column, its value at the column's edge: the end for figures, else the start. [outside] is the padding
+/// of a heading's control: it stands in the gap beside the column, which leaves the edge to the words.
 Widget _recordCell<T>(
   RecordColumn<T> c,
   Widget cell, {
+  required double outside,
   double? lineHeight,
-  double? width,
 }) {
+  final figures = recordFigures(c.kind);
   // A gap between neighbours: an end-aligned amount never touches the column
   // after it.
-  final box = Container(
+  return Container(
     constraints: BoxConstraints(minHeight: lineHeight ?? 0),
-    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+    padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm - outside),
     child: Align(
       heightFactor: 1,
-      alignment: c.numeric
+      alignment: c.atEnd
           ? AlignmentDirectional.centerEnd
           : AlignmentDirectional.centerStart,
-      child: c.numeric
-          ? DefaultTextStyle.merge(
-              style: const TextStyle(
-                fontFeatures: [FontFeature.tabularFigures()],
-              ),
-              child: cell,
-            )
-          : cell,
+      child: figures == null
+          ? cell
+          : DefaultTextStyle.merge(style: figures, child: cell),
     ),
   );
-  return width == null
-      ? Expanded(flex: c.flex, child: box)
-      : SizedBox(width: width, child: box);
 }
 
-/// The narrowest each of [columns] may be (by id) at the reader's text size
-/// (#4035): its heading's longest word with the room of its sort control, or
-/// its [RecordColumn.sample], whichever is wider, and the cell's side gaps.
-Map<String, double> _recordColumnMins<T>(
-  BuildContext context,
-  List<RecordColumn<T>> columns,
-) {
-  final theme = Theme.of(context);
-  final scaler = MediaQuery.textScalerOf(context);
-  final direction = Directionality.of(context);
-  final heading = theme.textTheme.labelSmall;
-  final body = theme.textTheme.bodyMedium;
-  double word(String text, TextStyle? style) {
-    final painter = TextPainter(
-      text: TextSpan(text: text, style: style),
-      textDirection: direction,
-      textScaler: scaler,
-      maxLines: 1,
-    )..layout();
-    final width = painter.width;
-    painter.dispose();
-    return width;
-  }
-
-  double longestWord(String text, TextStyle? style) => text
-      .split(RegExp(r'\s+'))
-      .where((w) => w.isNotEmpty)
-      .fold(0.0, (widest, w) => math.max(widest, word(w, style)));
-
-  return {
-    for (final c in columns)
-      c.id:
-          2 * AppSpacing.sm +
-          math.max(
-            longestWord(c.label.toUpperCase(), heading) +
-                (c.sortKey == null
-                    // the sort button's own padding and its arrow
-                    ? 0
-                    : 2 * AppSpacing.xs + AppSpacing.md + AppSpacing.sm),
-            c.sample == null ? 0 : word(c.sample!, body),
-          ),
+/// A cell of plain words takes the lines the words themselves have, one unless they are written on several, and ends in
+/// "…" where it is [cut]: the whole text then comes with the pointer. A screen reader always reads the whole text, and a
+/// row's menu says it to a finger and to the keyboard.
+Widget _oneLine(Widget cell, {required bool cut}) {
+  final line = switch (cell) {
+    Text(:final data?, maxLines: null) => DefaultTextStyle.merge(
+      maxLines: '\n'.allMatches(data).length + 1,
+      overflow: TextOverflow.ellipsis,
+      child: cell,
+    ),
+    _ => cell,
   };
+  final words = cut ? recordWords(cell) : null;
+  if (words == null || words.isEmpty) return line;
+  return Tooltip(
+    message: words,
+    // A long press belongs to the row's menu, which says the text too.
+    triggerMode: TooltipTriggerMode.manual,
+    excludeFromSemantics: true,
+    child: line,
+  );
 }
-
-/// The columns of [wanted] that fit [available] wide at the reader's text
-/// size, with the narrowest width of each of [wanted] (#4035).
-({List<RecordColumn<T>> columns, Map<String, double> mins}) fitRecordColumns<T>(
-  BuildContext context,
-  List<RecordColumn<T>> wanted,
-  double available,
-) {
-  final mins = _recordColumnMins(context, wanted);
-  return (columns: columnsFitting(wanted, mins, available), mins: mins);
-}
-
-/// [child], laid out at least [height] tall: a box shorter than that scrolls it.
-Widget atLeastHigh(double height, Widget child) => LayoutBuilder(
-  builder: (context, box) => box.maxHeight >= height
-      ? child
-      : SingleChildScrollView(child: SizedBox(height: height, child: child)),
-);

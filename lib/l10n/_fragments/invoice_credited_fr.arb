@@ -13,5 +13,8 @@
   "creditStoryToPayBack": "{amount} à rembourser",
   "creditStoryPaidBack": "{amount} remboursés",
   "creditStoryPayBackWaits": "{amount} à rembourser, en attente de la seconde validation",
-  "invoicingCreditNoteCount": "{count, plural, one{{count} avoir} other{{count} avoirs}}"
+  "invoicingCreditNoteCount": "{count, plural, one{{count} avoir} other{{count} avoirs}}",
+  "invoicingStateSettled": "Soldée",
+  "invoicingStateSettledOf": "{paid} payés, {credited} crédités",
+  "invoicingStateOpenOf": "{amount} restant"
 }

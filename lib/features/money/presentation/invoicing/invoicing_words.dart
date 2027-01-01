@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/capitalize.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart';
@@ -39,29 +40,37 @@ StatusTone statusToneOf(InvoiceStatusKind kind) => switch (kind) {
   InvoiceStatusKind.regrouped => StatusTone.neutral,
 };
 
-/// [r]'s status [s] in words on [today], with [format] for its dates and
-/// amounts: a date of another year than [today]'s says its year.
-/// #3773 — the state in its parts, for a place that shows them as pieces
-/// that wrap between each other (the invoice table): the lateness, then the
-/// reminder. A state of one part is that part.
-List<String> statusPartsOf(
+/// The state of [r] for a table: [state] is the one word of its pill, [beside] what goes with it (that it is a credit
+/// note, the reminder, the amounts), or nothing. A page that has the room says both in one ([statusWordsOf]).
+({String state, String beside}) statusInTwoOf(
   AppLocalizations l,
   AppFormat format,
   Receivable r,
   InvoiceStatus s,
   DateTime today,
-) => switch (s.kind) {
-  InvoiceStatusKind.lateReminderSent => [
-    l.invoicingDaysLate(s.number),
-    l.invoicingReminderLevelSent(s.level),
-  ],
-  InvoiceStatusKind.lateEveryReminderSent => [
-    l.invoicingDaysLate(s.number),
-    l.invoicingEveryReminderSent,
-  ],
-  InvoiceStatusKind.dueToday => _dueTodayParts(l, format, r, s),
-  _ => [statusWordsOf(l, format, r, s, today)],
-};
+) {
+  final money = format.moneyIn(r.currency).formatMinor;
+  final (state, beside) = switch (s.kind) {
+    InvoiceStatusKind.lateReminderSent => (l.invoicingDaysLate(s.number), l.invoicingReminderLevelSent(s.level)),
+    InvoiceStatusKind.lateEveryReminderSent => (l.invoicingDaysLate(s.number), l.invoicingEveryReminderSent),
+    InvoiceStatusKind.dueToday when s.number > 0 => (
+      l.invoicingStatusDueToday,
+      l.invoicingStatusPartlyPaid(money(s.number)),
+    ),
+    InvoiceStatusKind.partlyPaid => (l.financesPartlyPaid, l.invoicingStateOpenOf(money(s.number))),
+    InvoiceStatusKind.settledWithCredit => (
+      l.invoicingStateSettled,
+      l.invoicingStateSettledOf(money(s.number), money(s.level)),
+    ),
+    _ => (statusWordsOf(l, format, r, s, today), ''),
+  };
+  // A credit note says so: its other words are an invoice's too.
+  return (
+    state: state,
+    beside: [if (r.isCreditNote) l.acctKindCreditNote, if (beside.isNotEmpty) capitalizeFirst(beside, locale: l.localeName)]
+        .join(' · '),
+  );
+}
 
 /// The day of an invoice due today, then what is left of it where a part is
 /// paid.

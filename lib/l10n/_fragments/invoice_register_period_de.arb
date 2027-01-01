@@ -7,5 +7,10 @@
   "invoiceRegisterDownloadSelected": "{count, plural, one{1 Rechnung herunterladen} other{{count} Rechnungen herunterladen}}",
   "invoiceRegisterNumber": "Nummer",
   "invoiceRegisterMember": "Mitglied",
-  "invoiceRegisterCurrency": "Währung"
+  "invoiceRegisterCurrency": "Währung",
+  "invoiceIntegrityChecking": "Die Integrität der Rechnungen wird geprüft…",
+  "invoiceIntegrityAllVerified": "{count, plural, one{Integrität geprüft: 1 Rechnung} other{Integrität geprüft: alle {count} Rechnungen}}",
+  "invoiceIntegrityOfAll": "{count, plural, one{Integrität geprüft: {verified} von 1 Rechnung} other{Integrität geprüft: {verified} von {count} Rechnungen}}",
+  "invoiceIntegrityAllBefore": "{count, plural, one{1 Rechnung, vor den Integritätsprüfungen ausgestellt} other{Alle {count} Rechnungen wurden vor den Integritätsprüfungen ausgestellt}}",
+  "invoiceIntegrityCheckRest": "Übrige prüfen"
 }

@@ -105,27 +105,24 @@ void main() {
     await connectMouse(tester);
     await tester.tap(find.byKey(const ValueKey('records-row-r0')));
     await tester.pumpAndSettle();
-    final list = tester.getRect(
-      find.descendant(
-        of: find.byKey(const ValueKey('records-rows')),
-        matching: find.byType(Scrollable),
-      ).first,
-    );
+    final view = tester.getRect(find.byKey(const ValueKey('records-rows')));
+    // What a person sees of the rows starts under the header, which stays.
+    double top() => tester.getRect(find.byKey(const ValueKey('records-keys'))).bottom;
     for (var i = 1; i < 150; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
       await tester.pumpAndSettle();
       final row = find.byKey(ValueKey('records-row-r$i'));
       expect(row, findsOneWidget, reason: 'row $i is built');
       final r = tester.getRect(row);
-      expect(r.top, greaterThanOrEqualTo(list.top - 0.5), reason: 'row $i');
-      expect(r.bottom, lessThanOrEqualTo(list.bottom + 0.5), reason: 'row $i');
+      expect(r.top, greaterThanOrEqualTo(top() - 0.5), reason: 'row $i');
+      expect(r.bottom, lessThanOrEqualTo(view.bottom + 0.5), reason: 'row $i');
     }
     // And back up to the first.
     for (var i = 148; i >= 0; i--) {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
       await tester.pumpAndSettle();
       final r = tester.getRect(find.byKey(ValueKey('records-row-r$i')));
-      expect(r.top, greaterThanOrEqualTo(list.top - 0.5), reason: 'row $i');
+      expect(r.top, greaterThanOrEqualTo(top() - 0.5), reason: 'row $i');
     }
   });
 

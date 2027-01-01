@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4035 — a column's heading and a date are never broken inside the word: a
-// column is at least as wide as its longest unbreakable word, and when the
-// columns do not fit the width the table drops its least needed column, the
-// way it already does on a phone (`shownFrom`). The decisions are pure; a
+// Which columns a records table draws and how wide each is. Invariants: a
+// column whose values are read whole has the width of its longest value or
+// is not there at all; words give way first, down to their least width; then
+// columns go, the highest rank first, and one that may not be hidden stays;
+// the widths add up to the table's, whatever it is. The decisions are pure; a
 // table at a narrow width then shows each heading whole.
 import 'package:deskilo/core/ui/adaptive/window_class.dart';
 import 'package:deskilo/core/ui/kit/records_table.dart';
@@ -19,14 +20,24 @@ RecordColumn<String> _c(
   int flex = 1,
   bool hideable = true,
   WindowClass shownFrom = WindowClass.compact,
+  RecordColumnKind kind = RecordColumnKind.text,
+  int? rank,
 }) => RecordColumn(
   id: id,
   label: id,
   flex: flex,
   hideable: hideable,
+  kind: kind,
+  rank: rank,
   shownFrom: shownFrom,
   cell: (_, r) => Text(r),
 );
+
+/// What a column of words needs, and what a value read whole needs.
+RecordWidth _words(double floor, double least, double whole) => (floor: floor, least: least, whole: whole);
+RecordWidth _whole(double width) => (floor: width, least: width, whole: width);
+
+double _sum(List<double> widths) => widths.fold(0, (a, b) => a + b);
 
 List<String> _ids(List<RecordColumn<String>> columns) => [
   for (final c in columns) c.id,
@@ -66,26 +77,81 @@ void main() {
     });
   });
 
+  group('the rank', () {
+    test('the highest goes first, whatever the place; zero never goes', () {
+      final columns = [
+        _c('number', rank: 0),
+        _c('supplier', hideable: false),
+        _c('category', rank: 3),
+        _c('state', rank: 1),
+        _c('total', rank: 0),
+        _c('receipt', rank: 2),
+      ];
+      final each = {for (final c in columns) c.id: 100.0};
+      expect(_ids(columnsFitting(columns, each, 500)), ['number', 'supplier', 'state', 'total', 'receipt']);
+      expect(_ids(columnsFitting(columns, each, 400)), ['number', 'supplier', 'state', 'total']);
+      expect(_ids(columnsFitting(columns, each, 300)), ['number', 'supplier', 'total']);
+      expect(_ids(columnsFitting(columns, each, 100)), ['number', 'supplier', 'total']);
+    });
+
+    test('a list that ranks nothing loses its words and its dates before its figures and its state', () {
+      final columns = [
+        _c('who', hideable: false),
+        _c('state', kind: RecordColumnKind.state),
+        _c('note'),
+        _c('total', kind: RecordColumnKind.number),
+        _c('day', kind: RecordColumnKind.date),
+      ];
+      final each = {for (final c in columns) c.id: 100.0};
+      expect(_ids(columnsFitting(columns, each, 400)), ['who', 'state', 'note', 'total']);
+      expect(_ids(columnsFitting(columns, each, 300)), ['who', 'state', 'total']);
+    });
+
+    test('a column that cannot be read stays while it has no rank, and goes by the one it is given', () {
+      List<RecordColumn<String>> ranked(int? rank) =>
+          [_c('who', hideable: false), _c('total', kind: RecordColumnKind.number), _c('acts', rank: rank)];
+      const each = {'who': 100.0, 'total': 100.0, 'acts': 100.0};
+      expect(_ids(columnsFitting(ranked(null), each, 200, unread: {'acts'})), ['who', 'acts']);
+      expect(_ids(columnsFitting(ranked(2), each, 200, unread: {'acts'})), ['who', 'total']);
+    });
+  });
+
   group('the widths', () {
     final columns = [_c('a', flex: 3), _c('b'), _c('c')];
 
-    test('none to decide while every flex share holds its words', () {
-      expect(
-        recordColumnWidths(columns, const {'a': 50.0, 'b': 50.0, 'c': 50.0}, 500),
-        isNull,
-      );
+    test('with room for everything the columns share it by flex', () {
+      final widths = recordColumnWidths(columns, {'a': _words(20, 40, 50), 'b': _whole(50), 'c': _whole(50)}, 500);
+      expect(widths, [300, 100, 100]);
     });
 
-    test('a share that cannot hold a word is raised to it, the rest shared '
-        'by flex, the sum kept', () {
-      final widths = recordColumnWidths(
-        columns,
-        const {'a': 50.0, 'b': 120.0, 'c': 50.0},
-        300,
-      )!;
-      expect(widths[1], greaterThanOrEqualTo(120));
+    test('a share under what a column needs whole is raised to it, the others '
+        'share the rest, the sum kept', () {
+      final widths = recordColumnWidths(columns, {'a': _words(20, 40, 50), 'b': _whole(120), 'c': _whole(50)}, 300);
+      expect(widths[1], 120);
       expect(widths[0], greaterThanOrEqualTo(50));
-      expect(widths.fold<double>(0, (a, b) => a + b), closeTo(300, 0.01));
+      expect(widths[2], greaterThanOrEqualTo(50));
+      expect(_sum(widths), closeTo(300, 0.01));
+    });
+
+    test('with less room a figure keeps its width and the words give way, '
+        'each by the same part of what it lacks', () {
+      final widths = recordColumnWidths(columns, {'a': _words(60, 100, 300), 'b': _whole(120), 'c': _words(60, 100, 200)}, 470);
+      expect(widths[1], 120);
+      expect(widths[0], closeTo(200, 0.01), reason: 'half of the 200 it lacks');
+      expect(widths[2], closeTo(150, 0.01), reason: 'half of the 100 it lacks');
+      expect(_sum(widths), closeTo(470, 0.01));
+    });
+
+    test('where nothing more may go, words shrink to the word of their heading before a figure loses anything', () {
+      final widths = recordColumnWidths(columns, {'a': _words(60, 100, 300), 'b': _whole(120), 'c': _words(60, 100, 200)}, 280);
+      expect(widths[1], 120);
+      expect(widths[0], closeTo(80, 0.01));
+      expect(widths[2], closeTo(80, 0.01));
+    });
+
+    test('in a room too small for all of it the row still ends where the table ends', () {
+      final widths = recordColumnWidths(columns, {'a': _words(60, 100, 300), 'b': _whole(120), 'c': _words(60, 100, 200)}, 120);
+      expect(_sum(widths), closeTo(120, 0.01));
     });
   });
 
@@ -119,7 +185,7 @@ void main() {
       RecordColumn<String>(
         id: 'amount',
         label: 'Amount',
-        numeric: true,
+        kind: RecordColumnKind.number,
         sortKey: (r) => r,
         cell: (_, r) => Text(r),
       ),

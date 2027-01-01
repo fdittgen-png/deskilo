@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What stands around a records table's rows: the bar of actions on the
-// selection, and the footer with the count, the filter that hides rows and
-// the totals per currency with their scope.
+// selection, and the footer with the count, the filter that hides rows, the
+// totals per currency with their scope, and beside them the sums of the
+// columns that have one (what remains to pay), each under its column's name.
 import 'package:flutter/material.dart';
 
 import '../../l10n/context_l10n.dart';
@@ -76,6 +77,7 @@ class RecordsFooter extends StatelessWidget {
     this.filter = '',
     this.onShowAll,
     this.totalOf,
+    this.sums = const [],
     this.dropped = 0,
     super.key,
   });
@@ -89,12 +91,15 @@ class RecordsFooter extends StatelessWidget {
 
   /// The name of the column the totals add up, when the table names one.
   final String? totalOf;
+
+  /// The sums of single columns, over the same rows as [totals].
+  final List<RecordSum> sums;
   final int shown;
   final int loaded;
   final bool complete;
 
   /// Whether the rows may be counted ([RecordsTable.counted]); otherwise the footer says that not everything is read, in
-  /// the place of the count and of the totals.
+  /// the place of the count, of the totals and of the sums.
   final bool counted;
   final Map<String, int> totals;
   final TotalScope scope;
@@ -108,7 +113,15 @@ class RecordsFooter extends StatelessWidget {
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    final currencies = [if (counted) ...totals.keys]..sort();
+    List<Widget> amounts(Map<String, int> of, {required String key}) => [
+      for (final c in [if (counted) ...of.keys]..sort())
+        Text(
+          format(c, of[c]!),
+          key: ValueKey('$key-$c'),
+          style: theme.textTheme.titleSmall,
+        ),
+    ];
+    final total = amounts(totals, key: 'records-total');
     final uncounted = Text(
       l10n.recordsNotAllRead,
       key: const ValueKey('records-not-all-read'),
@@ -174,9 +187,9 @@ class RecordsFooter extends StatelessWidget {
               key: const ValueKey('records-dropped'),
               style: muted,
             ),
-          if (currencies.isNotEmpty && totalOf != null)
+          if (total.isNotEmpty && totalOf != null)
             Text(totalOf!, key: const ValueKey('records-total-of')),
-          if (currencies.isNotEmpty)
+          if (total.isNotEmpty)
             Text(
               scope == TotalScope.selection
                   ? l10n.recordsTotalOfSelection
@@ -184,12 +197,15 @@ class RecordsFooter extends StatelessWidget {
               key: const ValueKey('records-total-scope'),
               style: muted,
             ),
-          for (final c in currencies)
-            Text(
-              format(c, totals[c]!),
-              key: ValueKey('records-total-$c'),
-              style: theme.textTheme.titleSmall,
-            ),
+          ...total,
+          for (final sum in sums)
+            if (amounts(sum.totals, key: 'records-sum-${sum.id}') case final each when each.isNotEmpty)
+              // the name and its amounts stay together where the footer takes several lines
+              Wrap(
+                spacing: AppSpacing.sm,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [Text(sum.label, style: muted), ...each],
+              ),
         ],
       ),
     );

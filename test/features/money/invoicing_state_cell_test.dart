@@ -1,22 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3773 — a state in the invoice table is never cut. Its parts (the lateness,
-// then the reminder) are pieces that wrap between each other: one line when
-// both fit, two when not, and the row grows. At the list's minimum width, in
-// the five languages, the longest Demo state ("5 days late · reminder 1
-// sent") is whole, read by the chip's own text, not by a width guess. The
-// other cells stay level with the first line, the whole row opens the
-// invoice, and the phone list keeps its one chip.
+// A state in the invoice table is one pill on one line, never cut; what goes
+// with it (the reminder) is a word in a column of its own, the first to go
+// where the room is short, and then the row's menu says it. At the list's
+// minimum width, in the five languages, "5 days late" is whole, read from the
+// painted line, not by a width guess. The row keeps the height of one line,
+// all of it opens the invoice, and the phone list keeps its one chip with
+// both in it.
+import 'package:deskilo/core/i18n/capitalize.dart';
+import 'package:deskilo/core/ui/kit/records_table_parts.dart';
 import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoicing_home.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoicing_home_screen.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/figures_whole.dart';
+import '../../helpers/mouse.dart';
 import '../../helpers/pump_app.dart';
+import '../../ux/experience_guards.dart' show loadRealFonts;
 
 final _today = DateTime(2026, 5, 13);
 
@@ -87,65 +91,40 @@ Future<List<String>> _opened(
 }
 
 void main() {
+  // the table measures its values: in the app's font, as at a desk
+  setUpAll(loadRealFonts);
+
   for (final code in ['en', 'fr', 'de', 'es', 'it']) {
-    testWidgets('at the list\'s minimum width the longest state is whole, '
-        'in its two parts ($code)', (tester) async {
-      final locale = Locale(code);
-      final l = lookupAppLocalizations(locale);
-      await _opened(tester, locale: locale, wide: true);
-      final cell = find.byKey(const ValueKey('invoicing-state-inv-1'));
-      expect(cell, findsOneWidget);
-      final chips = tester
-          .widgetList<StatusChip>(
-            find.descendant(of: cell, matching: find.byType(StatusChip)),
-          )
-          .toList();
-      expect(
-        [for (final c in chips) c.label],
-        [l.invoicingDaysLate(5), l.invoicingReminderLevelSent(1)],
-      );
-      for (final c in chips) {
-        expect(c.whole, isTrue);
-        final paragraph = tester.renderObject<RenderParagraph>(
-          find.descendant(of: find.byWidget(c), matching: find.text(c.label)),
-        );
-        expect(paragraph.didExceedMaxLines, isFalse, reason: c.label);
-        expect(paragraph.text.toPlainText(), c.label);
+    testWidgets('at the list\'s minimum width the state is one pill on one line, and the reminder is a word of its own '
+        '($code)', (tester) async {
+      final l = lookupAppLocalizations(Locale(code));
+      await _opened(tester, locale: Locale(code), wide: true);
+      final row = find.byKey(const ValueKey('records-row-inv-1'));
+      final pill = find.descendant(of: row, matching: find.byType(StatusChip));
+      expect(tester.widget<StatusChip>(pill).label, l.invoicingDaysLate(5));
+      expect(figureProblems(tester, pill), isEmpty);
+
+      // the reminder has its column where there is room, and is said in the row's menu where there is none
+      final reminder = find.text(capitalizeFirst(l.invoicingReminderLevelSent(1), locale: code));
+      if (reminder.evaluate().isEmpty) {
+        await tester.longPress(row);
+        await tester.pumpAndSettle();
       }
+      expect(reminder, findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
 
-  testWidgets('a two-line state keeps the other cells level with its first '
-      'line, and the whole row opens the invoice', (tester) async {
-    // #3614 — at the list's minimum the desk table's state column is
-    // narrow enough that the two parts cannot share a line.
-    final opened = await _opened(
-      tester,
-      locale: const Locale('de'),
-      wide: true,
-    );
-    final cell = find.byKey(const ValueKey('invoicing-state-inv-1'));
-    final chips = find.descendant(of: cell, matching: find.byType(StatusChip));
-    final first = tester.getRect(chips.first);
-    final second = tester.getRect(chips.last);
-    expect(second.top, greaterThan(first.top), reason: 'two lines');
-    final name = tester.getRect(find.text('Bruno Kessler'));
-    final number = tester.getRect(find.text('F-2026-0402'));
-    // On the first line, not centred on the grown row (#3614: the desk
-    // table centres every cell in the row's first line).
-    for (final cell in [name, number]) {
-      expect(cell.center.dy, inInclusiveRange(first.top, first.bottom));
-      expect(cell.center.dy, lessThan(second.top));
-    }
-    // A tap under the name, on the row's second line, still opens it.
-    final row = tester.getRect(
-      find.byKey(const ValueKey('records-row-inv-1')),
-    );
-    await tester.tapAt(Offset(name.left, second.center.dy));
+  testWidgets('with room the reminder stands beside the state, and the row keeps the height of one line', (tester) async {
+    await connectMouse(tester);
+    final opened = await _opened(tester, locale: const Locale('de'), wide: true, width: 1400);
+    final row = find.byKey(const ValueKey('records-row-inv-1'));
+    final reminder = find.byKey(const ValueKey('invoicing-state-detail-inv-1'));
+    expect(tester.widget<Text>(reminder).data, 'Mahnung 1 gesendet');
+    expect(tester.getRect(row).height, recordRowHeight);
+    await tester.tap(reminder);
     await tester.pumpAndSettle();
     expect(opened, ['inv-1']);
-    expect(row.height, greaterThanOrEqualTo(second.bottom - first.top));
   });
 
   testWidgets('the phone list is unchanged: one chip with the whole state', (

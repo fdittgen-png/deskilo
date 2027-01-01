@@ -12426,6 +12426,12 @@ abstract class AppLocalizations {
   /// **'Withdrawn: replaced by invoice {reference}'**
   String billStateWithdrawnFor(String reference);
 
+  /// State of a bill that gave way to an invoice, in one word in the table of purchases; the first word of billStateWithdrawn
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get billStateWithdrawnShort;
+
   /// Bill section header (#132): the member's percentage; the band fee renders as the trailing amount. The percentage arrives already formatted by the formatting boundary (AppFormat.ratePercent).
   ///
   /// In en, this message translates to:
@@ -48422,11 +48428,41 @@ abstract class AppLocalizations {
   /// **'Why hold the reminders?'**
   String get invoiceHoldTitle;
 
+  /// Above the invoice register when none of its count invoices can be verified, as all are older than the integrity checks
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 invoice, issued before integrity checks} other{All {count} invoices were issued before integrity checks}}'**
+  String invoiceIntegrityAllBefore(int count);
+
+  /// Above the invoice register: the fingerprint of every invoice in it matches its document; count is how many
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Integrity verified: 1 invoice} other{Integrity verified: all {count} invoices}}'**
+  String invoiceIntegrityAllVerified(int count);
+
   /// #955/#956 audit follow-ups: invoiceIntegrityAltered
   ///
   /// In en, this message translates to:
   /// **'Altered since issue'**
   String get invoiceIntegrityAltered;
+
+  /// Button beside how many invoices are verified: checks the invoices that are not checked yet
+  ///
+  /// In en, this message translates to:
+  /// **'Check the rest'**
+  String get invoiceIntegrityCheckRest;
+
+  /// Above the invoice register while the fingerprints of its invoices are checked
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the integrity of the invoices…'**
+  String get invoiceIntegrityChecking;
+
+  /// Above the invoice register: how many of its count invoices are verified; the others are marked on their rows or not checked yet [not a count: verified]
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Integrity verified: {verified} of 1 invoice} other{Integrity verified: {verified} of {count} invoices}}'**
+  String invoiceIntegrityOfAll(int verified, int count);
 
   /// #955/#956 audit follow-ups: invoiceIntegrityUnverifiable
   ///
@@ -51085,6 +51121,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'E-invoice transmissions'**
   String get invoicingSourceTransmissions;
+
+  /// Beside the state Partly paid of an invoice: what is still open of it; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} open'**
+  String invoicingStateOpenOf(String amount);
+
+  /// The state of an invoice settled by payment and credit, in a table: one word; the amounts stand beside it
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get invoicingStateSettled;
+
+  /// Beside the state Settled of an invoice: what was paid and what was credited
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} paid, {credited} credited'**
+  String invoicingStateSettledOf(String paid, String credited);
 
   /// #3587 status
   ///
@@ -84013,7 +84067,7 @@ abstract class AppLocalizations {
   /// a records table: how many rows the filter leaves of all of them [not a count: shown]
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{shown} of 1 shown} other{{shown} of {count} shown}} · filter: {filter} ·'**
+  /// **'{count, plural, one{{shown} of 1 shown} other{{shown} of {count} shown}} · filter: {filter}'**
   String recordsShownFiltered(int shown, int count, String filter);
 
   /// #3606 records table

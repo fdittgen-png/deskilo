@@ -12,7 +12,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -30,30 +29,45 @@ const List<InvoicingFilter> _chips = [
   InvoicingFilter.toConfirm,
 ];
 
-/// #3773 — an invoice's state in a table cell: its parts (that it is a
-/// credit note, the lateness, then the reminder) are pieces that wrap between each other, never cut.
-Widget invoiceStateCell(
+/// The state of [r] in a table cell: one pill. What goes with it stands in a column of its own ([invoiceStateBeside]).
+Widget invoiceStateCell(AppLocalizations l, AppFormat format, Receivable r, DateTime today) {
+  final status = invoiceStatusOf(r, today);
+  return Align(
+    key: ValueKey('invoicing-state-${r.invoiceId}'),
+    alignment: AlignmentDirectional.centerStart,
+    child: StatusChip(
+      label: statusInTwoOf(l, format, r, status, today).state,
+      tone: statusToneOf(status.kind),
+    ),
+  );
+}
+
+/// What goes with the state of a row's invoice, in words, as a column of a table: that it is a credit note, its
+/// reminder, what is paid of it. The first column to go where the room is short; the row's menu says it then. No column
+/// where none of the [rows] has anything to say.
+List<RecordColumn<T>> invoiceStateBeside<T>(
   AppLocalizations l,
   AppFormat format,
-  Receivable r,
   DateTime today, {
-  WrapAlignment alignment = WrapAlignment.start,
+  required List<T> rows,
+  required Receivable Function(T row) invoiceOf,
 }) {
-  final status = invoiceStatusOf(r, today);
-  final tone = statusToneOf(status.kind);
-  return Wrap(
-    key: ValueKey('invoicing-state-${r.invoiceId}'),
-    alignment: alignment,
-    spacing: AppSpacing.xs,
-    runSpacing: AppSpacing.xs,
-    children: [
-      // A credit note says so first: its other words are an invoice's too.
-      if (r.isCreditNote)
-        StatusChip(label: l.acctKindCreditNote, tone: StatusTone.neutral, whole: true),
-      for (final part in statusPartsOf(l, format, r, status, today))
-        StatusChip(label: part, tone: tone, whole: true),
-    ],
-  );
+  String beside(Receivable r) => statusInTwoOf(l, format, r, invoiceStatusOf(r, today), today).beside;
+  return [
+    if (rows.any((row) => beside(invoiceOf(row)).isNotEmpty))
+      RecordColumn(
+        id: 'state-detail',
+        label: l.bookingOpenDetails,
+        rank: 9,
+        flex: 3,
+        staysBeside: false,
+        cell: (_, row) => Text(
+          beside(invoiceOf(row)),
+          key: ValueKey('invoicing-state-detail-${invoiceOf(row).invoiceId}'),
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+  ];
 }
 
 /// A customer's one action as a tonal button, or null when there is none
@@ -187,7 +201,8 @@ class InvoicingCustomersTable extends StatelessWidget {
         RecordColumn(
           id: 'invoices',
           label: l.featureInvoicing,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 1,
           flex: 2,
           staysBeside: false,
           sortKey: (c) => c.invoices.length,
@@ -196,14 +211,18 @@ class InvoicingCustomersTable extends StatelessWidget {
         RecordColumn(
           id: 'oldest',
           label: l.invoicingColOldest,
+          kind: RecordColumnKind.state,
+          rank: 0,
           flex: 4,
           sortKey: (c) => -(c.daysLate ?? -1),
           cell: (_, c) => invoiceStateCell(l, format, c.invoices.first, today),
         ),
+        ...invoiceStateBeside(l, format, today, rows: lines, invoiceOf: (c) => c.invoices.first),
         RecordColumn(
           id: 'owes',
           label: l.invoicingColOwes,
-          numeric: true,
+          kind: RecordColumnKind.number,
+          rank: 0,
           flex: 3,
           sortKey: (c) =>
               c.owes.byCurrency.values.fold<int>(0, (a, b) => a + b),
@@ -215,7 +234,7 @@ class InvoicingCustomersTable extends StatelessWidget {
           flex: 3,
           hideable: false,
           cell: (_, c) => Align(
-            alignment: AlignmentDirectional.centerEnd,
+            alignment: AlignmentDirectional.centerStart,
             child:
                 customerActionOf(
                   l,

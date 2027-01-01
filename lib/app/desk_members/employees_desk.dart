@@ -182,17 +182,18 @@ class _Employees extends ConsumerWidget {
         sortKey: (r) => r.name,
         cell: (_, r) => Text(r.name),
       ),
-      RecordColumn(id: 'since', label: l10n.employeesColSince, flex: 3, cell: (context, r) => Text(_since(context, words, r.employment))),
-      RecordColumn(id: 'amount', label: l10n.employmentAmount, flex: 3, numeric: true, cell: (_, r) => Text(_amount(words, r.employment))),
-      RecordColumn(id: 'basis', label: l10n.employmentBasis, flex: 2, cell: (_, r) => Text(_term(r.employment)?.pay.basis ?? '')),
-      RecordColumn(id: 'due', label: l10n.employeesColDue, numeric: true, cell: (_, r) => Text('${_term(r.employment)?.pay.dueDay ?? ''}')),
+      RecordColumn(id: 'since', label: l10n.employeesColSince, kind: RecordColumnKind.date, rank: 1, flex: 3, cell: (context, r) => Text(_since(context, words, r.employment))),
+      RecordColumn(id: 'amount', label: l10n.employmentAmount, kind: RecordColumnKind.number, rank: 0, flex: 3, cell: (_, r) => Text(_amount(words, r.employment))),
+      RecordColumn(id: 'basis', label: l10n.employmentBasis, rank: 3, flex: 2, cell: (_, r) => Text(_term(r.employment)?.pay.basis ?? '')),
+      RecordColumn(id: 'due', label: l10n.employeesColDue, kind: RecordColumnKind.number, rank: 2, cell: (_, r) => Text('${_term(r.employment)?.pay.dueDay ?? ''}')),
       RecordColumn(
         id: 'account',
         label: l10n.bankPreviewAccount,
+        rank: 4,
         flex: 2,
         cell: (_, r) => Text(r.employment.accountGiven ? l10n.employeesGiven : l10n.employeesMissing),
       ),
-      RecordColumn(id: 'next', label: l10n.employmentNext, flex: 4, cell: (_, r) => Text(words.next(r.employment.nextChange))),
+      RecordColumn(id: 'next', label: l10n.employmentNext, rank: 5, flex: 4, cell: (_, r) => Text(words.next(r.employment.nextChange))),
     ];
   }
 

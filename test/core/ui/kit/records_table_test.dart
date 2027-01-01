@@ -82,7 +82,7 @@ class _HostState extends State<_Host> {
       RecordColumn(
         id: 'amount',
         label: 'Amount',
-        numeric: true,
+        kind: RecordColumnKind.number,
         sortKey: (r) => r.cents,
         cell: (_, r) => Text('${r.cents} ${r.currency}'),
       ),
@@ -328,7 +328,7 @@ void main() {
       tester,
       _Host(rows: const [_a, _b, _c], onOpen: (r) => opened = r),
     );
-    tester.widget<Focus>(_k('records-rows')).focusNode!.requestFocus();
+    tester.widget<Focus>(_k('records-keys')).focusNode!.requestFocus();
     await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.sendKeyEvent(LogicalKeyboardKey.space);
@@ -467,14 +467,14 @@ void main() {
     expect(find.text('3 shown'), findsOneWidget);
     expect(find.text('Show all'), findsNothing);
     await _settled(tester, tester.enterText(_k('records-filter'), 'ada'));
-    expect(find.text('1 of 3 shown · filter: ada ·'), findsOneWidget);
+    expect(find.text('1 of 3 shown · filter: ada'), findsOneWidget);
     await _settled(tester, tester.tap(find.text('Show all')));
     expect(_order(tester), ['Ada', 'Bruno', 'Chiara']);
     expect(find.text('3 shown'), findsOneWidget);
 
     // A chip hides rows as well: the footer names it, and Show all lifts it.
     await _settled(tester, tester.tap(_k('records-chip-late')));
-    expect(find.text('2 of 3 shown · filter: Late ·'), findsOneWidget);
+    expect(find.text('2 of 3 shown · filter: Late'), findsOneWidget);
     await _settled(tester, tester.tap(find.text('Show all')));
     expect(find.text('3 shown'), findsOneWidget);
 

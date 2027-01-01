@@ -164,7 +164,7 @@ void main() {
     await _settle(tester);
     expect(find.text('${_en.orderStatusOpen} 1'), findsOneWidget);
     expect(find.text('${_en.orderStatusConfirmed} 1'), findsOneWidget);
-    expect(find.text('${_en.orderStatusInvoiced} 0'), findsOneWidget);
+    expect(find.byKey(const ValueKey('records-chip-invoiced')), findsNothing, reason: 'the server counts none: no filter');
     expect(find.text('${_en.orderStatusCancelled} 3'), findsOneWidget, reason: 'the count of the server, not of the rows held');
     await tester.tap(find.byKey(const ValueKey('records-chip-draft')));
     await _settle(tester);

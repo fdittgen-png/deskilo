@@ -67,29 +67,19 @@ IconData _stateIcon(BillStateKind kind) => switch (kind) {
   BillStateKind.otherDocument => Icons.receipt_long_outlined,
 };
 
-/// The state [kind] as its sign and [text] on one line.
-class BillStateMark extends StatelessWidget {
-  const BillStateMark({required this.kind, required this.text, this.style, this.maxLines, super.key});
-
-  final BillStateKind kind;
-  final String text;
-  final TextStyle? style;
-
-  /// How many lines the words may take; null for as many as they need.
-  final int? maxLines;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    spacing: AppSpacing.xs,
-    children: [
-      Icon(_stateIcon(kind), size: 18),
-      Flexible(
-        child: Text(text, style: style, maxLines: maxLines, overflow: maxLines == null ? null : TextOverflow.ellipsis),
-      ),
-    ],
-  );
-}
+/// The state [kind] as its sign and [text] beside it, on [maxLines] lines; null for as many as the words need. A records
+/// table measures its parts.
+Widget billStateMark({required BillStateKind kind, required String text, TextStyle? style, int? maxLines, Key? key}) => Row(
+  key: key,
+  mainAxisSize: MainAxisSize.min,
+  spacing: AppSpacing.xs,
+  children: [
+    Icon(_stateIcon(kind), size: 18),
+    Flexible(
+      child: Text(text, style: style, maxLines: maxLines, overflow: maxLines == null ? null : TextOverflow.ellipsis),
+    ),
+  ],
+);
 
 /// The first line of a bill's page: where [detail] stands, and for whom it waits when the reader cannot approve it.
 class PurchaseBillStateLine extends ConsumerWidget {
@@ -116,7 +106,7 @@ class PurchaseBillStateLine extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        BillStateMark(
+        billStateMark(
           key: const ValueKey('purchase-state'),
           kind: state.kind,
           text: billStateText(l10n, appFormatOf(context), state, currency: detail.summary.currency, doc: detail.summary),
