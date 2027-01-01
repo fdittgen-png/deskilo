@@ -86587,6 +86587,34 @@
   "@sessionRosterViaMe": {
     "description": "#3635 the roster: the person checked themselves in from the app"
   },
+  "sessionRosterWaitingNoNumber": "Waits for a place",
+  "@sessionRosterWaitingNoNumber": {
+    "description": "On a class roster, below a person who waits and whose number in the list is not known"
+  },
+  "sessionRosterWaitingOffered": "A free place is held for them until {when}. Tell them if they do not use the app.",
+  "@sessionRosterWaitingOffered": {
+    "description": "On a class roster, below the person a freed place is held for; {when} is a day and a time",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "Wed 14 Jan, 18:30"
+      }
+    }
+  },
+  "sessionRosterWaitingPosition": "Number {position} in line",
+  "@sessionRosterWaitingPosition": {
+    "description": "On a class roster, below a person who waits: their number in the waiting list [not a count: position]",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "sessionRosterWaitingTitle": "Waiting list",
+  "@sessionRosterWaitingTitle": {
+    "description": "Heading on a class roster above the people who wait for a place"
+  },
   "sessionRowsCourse": "Course",
   "@sessionRowsCourse": {
     "description": "What was sold: a place in a course of several dates"
