@@ -122,7 +122,7 @@ You want the space to be shut on holidays without anyone booking them by mistake
 
 **Good to know**
 
-- Built-in holiday lists exist for France and Germany. For other countries switch on *Public holidays* and *Import public holidays* (open data, needs a connection). Nothing is created before you confirm.
+- Built-in holiday lists exist for France and Germany. For other countries the app says so and leads you on: to the import where *Import public holidays* is switched on (open data, needs a connection), otherwise you add the days one by one. Nothing is created before you confirm.
 - A booking on a closure day is refused, and the plan shows the day as closed with its reason.
 - A day that is closed already stays as it is: adding it again says so, and **Add public holidays** says how many days it created and how many were there. Everybody reads the names of the public holidays in their own language.
 - Months that are already invoiced are skipped, so add closure days before the month closes.

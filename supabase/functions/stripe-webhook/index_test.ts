@@ -126,7 +126,7 @@ Deno.test("a deliberately absent workspace secret may use the installation's", a
 Deno.test("no secret anywhere: not consumed (503)", async () => {
   const fake = fakeAdmin({ credentials: { data: null, error: null } });
   assertEquals((await call(fake, paid())).status, 503);
-  assertEquals(fake.rpcCalls, []);
+  assertEquals(fake.rpcCalls, ["payment_messages_unread_v1"]);
 });
 
 Deno.test("a failed mark-failed is a 500, so the expiry is redelivered", async () => {
@@ -262,7 +262,7 @@ Deno.test("with no Stripe key the settlement stands, no fee is read and Stripe s
   const res = await call(fake, paid(), {}, () => { called = true; return Promise.resolve(stripeIntent(balanceTransaction)); });
   assertEquals(res.status, 503);
   assertEquals(called, false);
-  assertEquals(fake.rpcCalls, ["settle_online_payment"]);
+  assertEquals(fake.rpcCalls, ["settle_online_payment", "payment_messages_unread_v1"]);
 });
 
 // #2380 -- a payout event is routed to the payout path, never to the intent

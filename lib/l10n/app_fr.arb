@@ -6664,6 +6664,8 @@
   "configurationLeftClash": "Cette entreprise a le sien sous ce nom, et il reste :",
   "configurationLeftCurrency": "Tarifé dans une autre devise ; indiquez un prix ici :",
   "configurationLeftFeature": "Cette entreprise n'utilise pas la fonction concernée, donc ce n'est pas arrivé :",
+  "configurationLeftHolidays": "L'application ne connaît pas encore les jours fériés de ce pays. Ajoutez vos jours de fermeture ici :",
+  "configurationLeftHolidaysElsewhere": "Les jours de fermeture d'un autre pays ont été laissés de côté. Ajoutez les vôtres ici :",
   "configurationLeftKeptHere": "Cette entreprise l'a indiqué elle-même, et le garde :",
   "configurationLeftNotCarried": "Une configuration ne transporte pas ceci, donc cela reste tel quel :",
   "configurationLeftNumberDate": "Les numéros attribués ici montrent davantage de la date que la configuration, l’un d’eux pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à ces séries ; d’ici là, rien n’est repris :",
@@ -15263,6 +15265,7 @@
   "instanceJobKindNotice": "Message sur un cours",
   "instanceJobKindNoticeDelivery": "Envoi d'un message sur un cours",
   "instanceJobKindPass": "Carte de cours",
+  "instanceJobKindPaymentMessages": "Messages de paiement de {provider} pour une entreprise",
   "instanceJobKindPerson": "Compte",
   "instanceJobKindPlacePurchase": "Achat d'une place de cours",
   "instanceJobKindReminderAttempt": "Rappel de paiement",
@@ -15319,6 +15322,7 @@
   "instanceJobReasonNotRemoved": "Le stockage de fichiers ne l'a pas supprimé.",
   "instanceJobReasonNotStarted": "La base de données n'a pas pu lancer l'exécution.",
   "instanceJobReasonOther": "L'erreur figure dans le journal de la base de données.",
+  "instanceJobReasonPaymentAccessMissing": "L'accès au prestataire de paiement manque : personne ne peut lire ses messages sur les paiements et les remboursements. Saisissez-le de nouveau.",
   "instanceJobReasonRefused": "Une règle de l'application ne le permet pas.",
   "instanceJobReasonRemoveFailed": "Le stockage de fichiers n'a pas répondu.",
   "instanceJobReasonServerRestarted": "La base de données a redémarré pendant l'exécution.",
@@ -25426,6 +25430,9 @@
       }
     }
   },
+  "publicHolidaysNoList": "L'application n'a pas encore de liste des jours fériés pour ce pays : {country}.",
+  "publicHolidaysNoListByHand": "Ajoutez un par un, sur cette page, les jours où vous êtes fermé.",
+  "publicHolidaysNoListImport": "Vous pouvez les importer depuis des données ouvertes et choisir les jours voulus.",
   "publicHolidaysNothingToCreate": "Rien à créer — tous les jours sont déjà là.",
   "@publicHolidaysNothingToCreate": {
     "description": "#1274 nothing left to create"

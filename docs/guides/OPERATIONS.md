@@ -872,6 +872,14 @@ dashboard under **Edge Functions**, **Secrets**, and the Vault, with
 | `deskilo-einvoice-receive` | `receive-e-invoice` | `EINVOICE_RECEIVE_SECRET` | `deskilo_einvoice_receive_secret` |
 | `deskilo-business-outbox` | `business-outbox` | `BUSINESS_OUTBOX_SECRET` | `deskilo_business_outbox_secret` |
 
+`deskilo-payment-reconcile` also names the businesses whose payment messages
+nobody can read. The functions `stripe-webhook`, `mollie-webhook` and
+`paypal-webhook` keep one line for each business and provider while the access
+is missing and answer 503, so that the provider sends the message again. The
+job takes the line away at its next run once the access is whole again, be it
+the business's own or the one of the installation. While the job is not set up
+the line stays.
+
 ## What is deliberately not here
 
 **No Docker Compose.** DesKilo is a Supabase application, not a

@@ -51,8 +51,13 @@ begin
       select coalesce(array_agg(k order by k), '{}') into v_left_off from jsonb_array_elements_text(v_kind -> 'left_off') k;
     end if;
     -- The three seeded fees are shares of a coworking space. Without places there is one fee for everybody, nothing until
-    -- the owner says how much; a template brings its own. Written here because the money of the business may be off.
-    if p_template_id is null and not public.feature_effective(v_ws, 'placeBooking') then
+    -- the owner says how much, unless a template brought its own: one that holds none, or whose fees are in another
+    -- currency, did not. Written here because the money of the business may be off.
+    if not public.feature_effective(v_ws, 'placeBooking') and not exists (
+         select 1 from public.workspace_templates t join public.workspace_template_applications a on a.template_id = t.id and a.workspace_id = v_ws
+          where t.id = p_template_id and 'tariffs' = any (a.entities)
+            and jsonb_array_length(coalesce(t.configuration->'tables'->'fee_bands', '[]'::jsonb)) > 0
+            and not a.result->'refused' @> '[{"entity": "tariffs", "code": "currency"}]'::jsonb) then
       delete from public.fee_bands b where b.workspace_id = v_ws;
       insert into public.fee_bands (workspace_id, from_pct, to_pct, fee_cents, overage_fee_cents) values (v_ws, 0, 100, 0, 0);
     end if;

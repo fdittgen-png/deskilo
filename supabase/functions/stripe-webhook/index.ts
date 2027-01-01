@@ -15,6 +15,7 @@ import { handlePayout, isPayoutEvent } from "./payout.ts";
 import { handleReversal, ignoresTestEvent, isReversalEvent } from "./reversal.ts";
 import { tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
+import { markMessages } from "../_shared/unread_messages.ts";
 import { guard } from "../_shared/serve.ts";
 
 const FN = "stripe-webhook";
@@ -275,6 +276,7 @@ export async function handle(
   if (!secret) {
     // Not consumed: once the secret is configured, a redelivery settles.
     logLine("info", FN, "not_configured_for_a_workspace");
+    await markMessages(FN, admin, intent.workspace_id, "stripe", true);
     return new Response(NOT_READY, { status: 503 });
   }
   if (
@@ -356,6 +358,7 @@ export async function handle(
         if (!key) {
           // The settlement stands; the fee is read when Stripe sends the message again and the key is back.
           logLine("info", FN, "no_api_key_for_the_fee");
+          await markMessages(FN, admin, intent.workspace_id, "stripe", true);
           return new Response(NOT_READY, { status: 503 });
         }
         const fee = stripeFeeOf(

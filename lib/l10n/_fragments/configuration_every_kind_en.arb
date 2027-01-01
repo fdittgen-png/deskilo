@@ -196,5 +196,13 @@
   "configurationLeftNumberPair": "In the configuration these numbers start again more often than they show their date, so one could come twice. Nothing is taken in:",
   "@configurationLeftNumberPair": {
     "description": "Reason over the number series that keep a configuration from being taken in"
+  },
+  "configurationLeftHolidays": "The app has no public holidays for this country yet. Add your closing days here:",
+  "@configurationLeftHolidays": {
+    "description": "Reason over the closing days when the app has no public holidays for the country of the business"
+  },
+  "configurationLeftHolidaysElsewhere": "The closing days of another country were left out. Add yours here:",
+  "@configurationLeftHolidaysElsewhere": {
+    "description": "Reason over the closing days of a configuration that comes from another country"
   }
 }

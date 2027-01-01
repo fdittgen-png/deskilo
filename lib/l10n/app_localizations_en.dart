@@ -14037,6 +14037,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This business does not use what this belongs to, so it did not arrive:';
 
   @override
+  String get configurationLeftHolidays =>
+      'The app has no public holidays for this country yet. Add your closing days here:';
+
+  @override
+  String get configurationLeftHolidaysElsewhere =>
+      'The closing days of another country were left out. Add yours here:';
+
+  @override
   String get configurationLeftKeptHere =>
       'This business said this itself, and keeps it:';
 
@@ -30949,6 +30957,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get instanceJobKindPass => 'Pass for classes';
 
   @override
+  String instanceJobKindPaymentMessages(String provider) {
+    return 'Payment messages from $provider for a business';
+  }
+
+  @override
   String get instanceJobKindPerson => 'Account';
 
   @override
@@ -31156,6 +31169,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instanceJobReasonOther => 'The log of the database has the error.';
+
+  @override
+  String get instanceJobReasonPaymentAccessMissing =>
+      'The access to the payment provider is missing, so nobody can read its messages about payments and refunds. Enter it again.';
 
   @override
   String get instanceJobReasonRefused => 'A rule of the app does not allow it.';
@@ -52246,6 +52263,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String publicHolidaysLockedMonths(String months) {
     return 'Skipped, already invoiced: $months';
   }
+
+  @override
+  String publicHolidaysNoList(String country) {
+    return 'The app has no list of public holidays for this country yet: $country.';
+  }
+
+  @override
+  String get publicHolidaysNoListByHand =>
+      'Add the days on which you are closed one by one on this page.';
+
+  @override
+  String get publicHolidaysNoListImport =>
+      'You can import them from open data and choose the days you want.';
 
   @override
   String get publicHolidaysNothingToCreate =>

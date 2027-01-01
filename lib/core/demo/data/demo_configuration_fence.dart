@@ -66,6 +66,17 @@ bool _keyed(Object? rows) =>
   ],
 );
 
+/// Takes the amounts off the rules of approval in [tables], and says whether one had any.
+bool _withoutThresholds(Map<String, Object?> tables) {
+  final policies = tables['validation_policies'];
+  if (policies is! List || !policies.any((p) => p is Map && p.containsKey('min_amount_cents'))) return false;
+  tables['validation_policies'] = [
+    for (final p in policies)
+      if (p is Map) (Map<String, Object?>.of(p.cast<String, Object?>())..remove('min_amount_cents')) else p,
+  ];
+  return true;
+}
+
 /// [configuration] as a business counting in [currency] in [country]
 /// takes it, and what it left out. A configuration that states neither
 /// is taken whole.
@@ -138,18 +149,18 @@ fenceDemoConfiguration(
       ),
     );
   }
-  final policies = tables['validation_policies'];
-  if (otherCurrency &&
-      policies is List &&
-      policies.any((p) => p is Map && p.containsKey('min_amount_cents'))) {
-    tables['validation_policies'] = [
-      for (final p in policies)
-        if (p is Map)
-          (Map<String, Object?>.of(p.cast<String, Object?>())
-            ..remove('min_amount_cents'))
-        else
-          p,
-    ];
+  // a day on which another country is closed is none here
+  if (otherCountry && _holds(tables.remove('closure_days'))) {
+    refused.add(
+      ConfigurationRefusal(
+        entity: 'closure_days',
+        code: ConfigurationRefusalCode.holidaysElsewhere,
+        source: sourceCountry,
+        target: country.toUpperCase(),
+      ),
+    );
+  }
+  if (otherCurrency && _withoutThresholds(tables)) {
     refused.add(
       ConfigurationRefusal(
         entity: 'validation_rules',

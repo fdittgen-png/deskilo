@@ -103,13 +103,14 @@ String templateInsert(Map<String, dynamic> t) {
   String list(String key) => text('{${(t[key] as List? ?? const []).join(',')}}');
   String body(String tag, Object? v) => '\$$tag\$${jsonEncode(v)}\$$tag\$::jsonb';
   const columns = ['name', 'description', 'sort_order', 'visibility', 'schema_version', 'tags', 'kinds', 'entities',
-    'floor_plan', 'configuration', 'words'];
+    'floor_plan', 'configuration', 'words', 'regional'];
   return 'insert into public.workspace_templates (key, ${columns.join(', ')})\n'
       "values (${text(t['key'])}, ${text(t['name'])}, ${text(t['description'])}, ${t['sort_order']}, 'builtin', "
       "${t['schema_version']}, ${list('tags')}, ${list('kinds')}, ${list('entities')},\n"
       "  ${body('tpl', t['floor_plan'])},\n"
       "  ${body('cfg', t['configuration'])},\n"
-      "  ${body('words', t['words'] ?? const <String, Object?>{})})\n"
+      "  ${body('words', t['words'] ?? const <String, Object?>{})},\n"
+      "  ${body('reg', t['regional'] ?? const <String, Object?>{})})\n"
       'on conflict (key) where owner_workspace_id is null do update set ${[for (final c in columns) '$c = excluded.$c'].join(', ')};\n';
 }
 

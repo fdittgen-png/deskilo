@@ -16,6 +16,16 @@ typedef DsfinvkBusiness = ({String name, String country, String currency, String
 /// A till of the business.
 typedef DsfinvkTill = ({String id, String name, bool active});
 
+/// Which day close a record belongs to: the [number] of the close its till session was counted in (empty: none yet) and the
+/// [site] of its till (empty: none).
+typedef DsfinvkFiledUnder = ({String site, String number});
+
+/// Null from a server that does not say it.
+DsfinvkFiledUnder? _filedUnder(JsonReader r) => switch (r.stringOrNull('site_id')) {
+  final site? => (site: site, number: r.stringOr('day_close')),
+  null => null,
+};
+
 /// One line of a receipt: what was sold, at which VAT percent, its gross, net and tax.
 typedef DsfinvkLine = ({String label, String quantity, String unit, String vatPercent, int grossMinor, int netMinor, int taxMinor});
 
@@ -37,6 +47,7 @@ class DsfinvkReceipt {
     this.corrects = '',
     this.invoice = '',
     this.tse,
+    this.filedUnder,
   });
 
   final String id;
@@ -60,6 +71,9 @@ class DsfinvkReceipt {
   final String invoice;
   final CounterReceiptTse? tse;
 
+  /// A correction is made without a till session: it goes with the receipt it corrects.
+  final DsfinvkFiledUnder? filedUnder;
+
   static DsfinvkReceipt read(Object? json) {
     final r = JsonReader.of(json, context: 'counter_dsfinvk_period.receipts');
     final frozen = r.objectOrNull('frozen');
@@ -81,6 +95,7 @@ class DsfinvkReceipt {
       corrects: r.stringOr('corrects'),
       invoice: frozen?.objectOrNull('settles')?.stringOr('invoice_number') ?? '',
       tse: CounterReceiptTse.read(frozen?.raw('tse')),
+      filedUnder: _filedUnder(r),
     );
   }
 
@@ -103,10 +118,11 @@ class DsfinvkReceipt {
 
 /// Money moved at a till without a sale: cash paid in or out (`paid_in`, `paid_out`), or a refund (`refund`), with the
 /// TSE transaction that signed it.
-typedef DsfinvkMovement = ({String id, String kind, int amountMinor, DateTime at, String tillId, String reason, String tender, CounterReceiptTse? tse});
+typedef DsfinvkMovement = ({String id, String kind, int amountMinor, DateTime at, String tillId, String reason, String tender, CounterReceiptTse? tse,
+    DsfinvkFiledUnder? filedUnder});
 
-/// A day close of the business.
-typedef DsfinvkClose = ({String number, DateTime businessDate, DateTime closedAt});
+/// A day close of the business, or of its one [site].
+typedef DsfinvkClose = ({String number, DateTime businessDate, DateTime closedAt, String site});
 
 /// A TSE as its signed transactions name it; [replacedAt] when a successor began signing after its last use.
 typedef DsfinvkTseUnit = ({String serial, String algorithm, String publicKey, DateTime? firstUse, DateTime? lastUse, DateTime? replacedAt});
@@ -159,6 +175,7 @@ class DsfinvkPeriod {
         reason: x.stringOr('reason', x.stringOr('receipt')),
         tender: kind.isEmpty ? 'cash' : x.stringOr('kind'),
         tse: CounterReceiptTse.read(x.raw('tse')),
+        filedUnder: _filedUnder(x),
       );
     }
 
@@ -189,7 +206,12 @@ class DsfinvkPeriod {
       closes: [
         for (final c in r.list('day_closes'))
           switch (JsonReader.of(c, context: 'counter_dsfinvk_period.day_closes')) {
-            final x => (number: x.string('number'), businessDate: _day(x.string('business_date')), closedAt: _at(x, 'closed_at')!),
+            final x => (
+              number: x.string('number'),
+              businessDate: _day(x.string('business_date')),
+              closedAt: _at(x, 'closed_at')!,
+              site: x.stringOr('site_key'),
+            ),
           },
       ],
       units: [

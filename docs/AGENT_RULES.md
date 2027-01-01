@@ -626,7 +626,7 @@ It is infrastructure, like the invite code, not a feature.
 
 Two rules that go with it: the watermark OUTRANKS every other stamp a
 page can carry (proforma, copy, erroneous, regrouped) — "this is not
-real" is the fact a reader needs first — and only the OWNER may declare
+real" is the fact a reader needs first — and only the OWNER (an active co-owner counts) may declare
 a space production, enforced in `set_workspace_environment`, so an admin
 cannot take the mark off the documents they issue.
 

@@ -34,7 +34,7 @@
 // verified against a live account.
 import { chosenDateStop } from "../_shared/chosen_date.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
-import { accessOf, installationAccess, ownAccess, secretMissing, storesAccess } from "./access.ts";
+import { accessOf, installationAccess, ownAccess, secretMissing, storesAccess } from "../_shared/stripe_access.ts";
 import { toMajor } from "../_shared/money.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
 import { tookLate } from "../_shared/late_payment.ts";
@@ -43,6 +43,7 @@ import { PROVIDER_CALL_TIMEOUT_MS } from "../_shared/limits.ts";
 import { type Adjustment, keepReport, type KeptPayment, pageOf, readOver } from "../_shared/payment_adjustments.ts";
 import { readStripeAdjustments, stripeApi, stripeDispute, stripeRefund } from "../_shared/stripe_adjustments.ts";
 import { describeError, logLine } from "../_shared/log.ts";
+import { markMessages } from "../_shared/unread_messages.ts";
 
 const FN = "stripe-webhook";
 
@@ -143,13 +144,31 @@ function reportingKey(workspaceId: string, foundWith: string, signed: Signer[], 
   return accessOf(stored, env).key === foundWith ? foundWith : null;
 }
 
+/** Whether the business of the [known] payment has no whole access to Stripe, so that its messages cannot be read; the
+ * operator is told of it. */
+async function cannotRead(
+  admin: SupabaseClient,
+  known: { workspace_id: string },
+  businesses: Business[],
+  env: ReversalDeps["env"],
+): Promise<boolean> {
+  const access = accessOf(storedBy(businesses, known.workspace_id), env);
+  if (access.secret && access.key) return false;
+  await markMessages(FN, admin, known.workspace_id, "stripe", true);
+  return true;
+}
+
 /** What an event is answered that was not signed by the access of the business of
  * the [known] payment: it is refused, or comes again while that access is
  * missing. Of a payment we do not know it is not ours, unless a signing secret of
  * one of [businesses] is missing. */
-function notReported(known: { workspace_id: string } | null, businesses: Business[], env: ReversalDeps["env"]): Response {
-  const access = known && accessOf(storedBy(businesses, known.workspace_id), env);
-  if (access ? !access.secret || !access.key : secretMissing(businesses, env)) {
+async function notReported(
+  admin: SupabaseClient,
+  known: { workspace_id: string } | null,
+  businesses: Business[],
+  env: ReversalDeps["env"],
+): Promise<Response> {
+  if (known ? await cannotRead(admin, known, businesses, env) : secretMissing(businesses, env)) {
     logLine("info", FN, "reversal_not_configured_for_a_workspace");
     return new Response("not_configured", { status: 503 });
   }
@@ -206,7 +225,7 @@ export async function handleReversal(
       .maybeSingle<KeptPayment & { workspace_id: string }>();
   if (signed.length === 0) {
     const known = await byColumn("capture_id", paymentIntent);
-    if (!known.error) return notReported(known.data, businesses, deps.env);
+    if (!known.error) return await notReported(admin, known.data, businesses, deps.env);
     logLine("error", FN, "reversal_intent_lookup_failed");
     return new Response("not_ready", { status: 500 });
   }
@@ -247,9 +266,10 @@ export async function handleReversal(
     // And a business that signed the event but has no key could not be asked.
     if (withoutKey || (known.data && reportingKey(known.data.workspace_id, "", signed, businesses, deps.env))) {
       logLine("error", FN, "reversal_key_missing_or_of_another_account");
+      if (known.data) await cannotRead(admin, known.data, businesses, deps.env);
       return new Response("not_configured", { status: 503 });
     }
-    if (known.data) return notReported(known.data, businesses, deps.env);
+    if (known.data) return await notReported(admin, known.data, businesses, deps.env);
     logLine("info", FN, "reversal_no_session_of_ours_ignoring");
     return new Response("ok", { status: 200 });
   }
@@ -272,7 +292,7 @@ export async function handleReversal(
     return waiting?.data ? new Response("not_ready", { status: 503 }) : new Response("ok", { status: 200 });
   }
   const key = reportingKey(payment.workspace_id, sessionKey, signed, businesses, deps.env);
-  if (!key) return notReported(payment, businesses, deps.env);
+  if (!key) return await notReported(admin, payment, businesses, deps.env);
   // Kept only once the payment's own business has reported it. A business that has left still has the payment here.
   if (await tookLate(admin, FN, { provider: "stripe", number: session.id, kind })) return new Response("ok", { status: 200 });
   // found over the key of another business: its own stands on a chosen date all the same

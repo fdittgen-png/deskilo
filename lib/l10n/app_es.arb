@@ -6664,6 +6664,8 @@
   "configurationLeftClash": "Este negocio tiene lo suyo con este nombre, y se queda:",
   "configurationLeftCurrency": "Con precio en otra moneda; ponga un precio aquí:",
   "configurationLeftFeature": "Este negocio no usa la función a la que pertenece, por eso no llegó:",
+  "configurationLeftHolidays": "La aplicación todavía no conoce los días festivos de este país. Añada aquí sus días de cierre:",
+  "configurationLeftHolidaysElsewhere": "Se han dejado fuera los días de cierre de otro país. Añada aquí los suyos:",
   "configurationLeftKeptHere": "Este negocio lo indicó y lo conserva:",
   "configurationLeftNotCarried": "Una configuración no lleva esto, por eso queda como está:",
   "configurationLeftNumberDate": "Los números emitidos aquí muestran más de la fecha que la configuración, así que uno podría repetirse. Dé antes otro prefijo a estas series aquí; hasta entonces no se incorpora nada:",
@@ -15263,6 +15265,7 @@
   "instanceJobKindNotice": "Mensaje sobre una clase",
   "instanceJobKindNoticeDelivery": "Entrega de un mensaje sobre una clase",
   "instanceJobKindPass": "Bono de clases",
+  "instanceJobKindPaymentMessages": "Mensajes de pago de {provider} para una empresa",
   "instanceJobKindPerson": "Cuenta",
   "instanceJobKindPlacePurchase": "Compra de una plaza de clase",
   "instanceJobKindReminderAttempt": "Recordatorio de pago",
@@ -15319,6 +15322,7 @@
   "instanceJobReasonNotRemoved": "El almacén de archivos no lo eliminó.",
   "instanceJobReasonNotStarted": "La base de datos no pudo iniciar la ejecución.",
   "instanceJobReasonOther": "El error está en el registro de la base de datos.",
+  "instanceJobReasonPaymentAccessMissing": "Falta el acceso al proveedor de pagos: nadie puede leer sus mensajes sobre pagos y reembolsos. Introdúzcalo de nuevo.",
   "instanceJobReasonRefused": "Una regla de la aplicación no lo permite.",
   "instanceJobReasonRemoveFailed": "El almacén de archivos no respondió.",
   "instanceJobReasonServerRestarted": "La base de datos se reinició durante la ejecución.",
@@ -25426,6 +25430,9 @@
       }
     }
   },
+  "publicHolidaysNoList": "La aplicación todavía no tiene una lista de días festivos para este país: {country}.",
+  "publicHolidaysNoListByHand": "Añada en esta página, uno por uno, los días en que cierra.",
+  "publicHolidaysNoListImport": "Puede importarlos de datos abiertos y elegir los días que quiera.",
   "publicHolidaysNothingToCreate": "Nada que crear: todos los días ya están.",
   "@publicHolidaysNothingToCreate": {
     "description": "#1274 nothing left to create"

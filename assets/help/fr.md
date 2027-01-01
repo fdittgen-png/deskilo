@@ -11863,7 +11863,7 @@ Vous voulez prendre de l’avance sans être enfermé dans les choix de quelqu�
 | Modèle | Ce qu’il met en place |
 |---|---|
 | Un petit espace | Deux niveaux, quatre bureaux, huit places, rien d’autre : de quoi réserver, scanner et parcourir dès la première minute. |
-| Association de coworking (France) | Demi-journées 7 h 00–13 h 00 et 13 h 00–19 h 00, du lundi au vendredi, jours fériés, adhésions à 50 % et à 100 %, deux carnets prépayés de demi-journées (10 et 20), rôles de bureau (trésorier, secrétaire, responsable de salle), un calendrier pour les validations et deux étages prêts à réserver. Il règle aussi la langue de l’espace sur le français et le régime de TVA sur *non assujetti à la TVA* ; seuls trois mots sont renommés (Place, Étage, Réservations). Le nom du modèle est français dans toutes les langues de l’application. |
+| Association de coworking (France) | Demi-journées 7 h 00–13 h 00 et 13 h 00–19 h 00, du lundi au vendredi, jours fériés, adhésions à 50 % et à 100 %, deux carnets prépayés de demi-journées (10 et 20), rôles de bureau (trésorier, secrétaire, responsable de salle), un calendrier pour les validations et deux étages prêts à réserver. Seuls trois mots sont renommés (Place, Étage, Réservations). Vous indiquez vous-même la langue et la situation de TVA. Il est proposé en France ; ailleurs, il se trouve sous **Tout afficher**, et ses prix en euros sont laissés de côté si vous comptez dans une autre monnaie. Le nom du modèle est français dans toutes les langues de l’application. |
 | Studio de yoga et de mouvement | Une salle, trois cours, un stage pour débuter, des cours particuliers, un cours d’essai et une carte de dix cours. |
 | Cabinet sur rendez-vous | Une salle de soins, un premier rendez-vous et un suivi, un rendez-vous plus long, un en vidéo et une série de six soins. |
 | Salon de coiffure | Deux fauteuils et cinq rendez-vous, de la coupe à la couleur, ouvert du mardi au samedi. |
@@ -11878,6 +11878,8 @@ Vous voulez prendre de l’avance sans être enfermé dans les choix de quelqu�
 - Appliquer un modèle à un espace qui a déjà des tarifs remplace ses tranches de tarification : utilisez-le sur un nouvel espace.
 - Les six configurations faites pour une activité sont écrites dans la langue dans laquelle vous créez l’espace. Vous pouvez tout renommer ensuite.
 - Elles ne contiennent ni prix ni personne. Ce qui n’a pas de prix reste désactivé jusqu’à ce que vous en fixiez un, et à la fin de la création vous lisez ce qu’il reste à faire : vos prix, et qui donne les cours ou assure les rendez-vous.
+- Chaque configuration fonctionne dans chaque pays. Si l’application ne connaît pas les jours fériés du vôtre, elle le dit à la fin et vous mène aux jours d’ouverture ; les jours de fermeture d’un autre pays sont laissés de côté et nommés.
+- Utilisée dans une entreprise qui existe, une configuration ne change ni sa situation de TVA confirmée ni sa langue.
 - Vous pouvez aussi en prendre une plus tard, dans la [bibliothèque de votre espace](help:user.workspace.export.library). Ce que vous avez déjà sous le même nom reste tel quel, avec son prix.
 - Quand une version plus récente de ce que vous avez pris est là, la bibliothèque le dit. Rien n’est mis à jour tout seul.
 
@@ -12115,7 +12117,7 @@ Vous voulez que l’espace soit fermé les jours fériés, sans que personne les
 
 **Bon à savoir**
 
-- Des listes de jours fériés sont fournies pour la France et l’Allemagne. Pour les autres pays, activez *Jours fériés* et *Importer les jours fériés* (données ouvertes, connexion nécessaire). Rien n’est créé avant votre confirmation.
+- Des listes de jours fériés sont fournies pour la France et l’Allemagne. Pour les autres pays, l’application le dit et vous mène plus loin : à l’importation si *Importer les jours fériés* est activé (données ouvertes, connexion nécessaire), sinon vous ajoutez les jours un par un. Rien n’est créé avant votre confirmation.
 - Une réservation un jour de fermeture est refusée, et le plan montre le jour comme fermé, avec son motif.
 - Un jour déjà fermé reste tel quel : si vous l'ajoutez de nouveau, l'application le dit, et **Ajouter les jours fériés** indique combien de jours ont été créés et combien existaient déjà. Chacun lit les noms des jours fériés dans sa langue.
 - Les mois déjà facturés sont ignorés : ajoutez donc les jours de fermeture avant la clôture du mois.

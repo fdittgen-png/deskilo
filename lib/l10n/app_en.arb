@@ -18401,6 +18401,14 @@
   "@configurationLeftFeature": {
     "description": "Reason over the rows left out"
   },
+  "configurationLeftHolidays": "The app has no public holidays for this country yet. Add your closing days here:",
+  "@configurationLeftHolidays": {
+    "description": "Reason over the closing days when the app has no public holidays for the country of the business"
+  },
+  "configurationLeftHolidaysElsewhere": "The closing days of another country were left out. Add yours here:",
+  "@configurationLeftHolidaysElsewhere": {
+    "description": "Reason over the closing days of a configuration that comes from another country"
+  },
   "configurationLeftKeptHere": "This business said this itself, and keeps it:",
   "@configurationLeftKeptHere": {
     "description": "Reason over the rows left out"
@@ -41162,6 +41170,15 @@
   "@instanceJobKindPass": {
     "description": "Diagnostics, Jobs, one stuck record: the kind of record pass, a pass, trial or membership for classes whose end is told."
   },
+  "instanceJobKindPaymentMessages": "Payment messages from {provider} for a business",
+  "@instanceJobKindPaymentMessages": {
+    "description": "Diagnostics, Jobs, one stuck record: messages of a payment provider for one business that nobody can read, because the access is missing. The placeholder is the name of the provider, a brand such as Stripe or PayPal.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
   "instanceJobKindPerson": "Account",
   "@instanceJobKindPerson": {
     "description": "Diagnostics, Jobs, one stuck record: the kind of record person."
@@ -41395,6 +41412,10 @@
   "instanceJobReasonOther": "The log of the database has the error.",
   "@instanceJobReasonOther": {
     "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is other."
+  },
+  "instanceJobReasonPaymentAccessMissing": "The access to the payment provider is missing, so nobody can read its messages about payments and refunds. Enter it again.",
+  "@instanceJobReasonPaymentAccessMissing": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is payment_access_missing."
   },
   "instanceJobReasonRefused": "A rule of the app does not allow it.",
   "@instanceJobReasonRefused": {
@@ -69511,6 +69532,23 @@
         "type": "String"
       }
     }
+  },
+  "publicHolidaysNoList": "The app has no list of public holidays for this country yet: {country}.",
+  "@publicHolidaysNoList": {
+    "description": "Said instead of a list when the app has no public holidays for the country of the business",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "publicHolidaysNoListByHand": "Add the days on which you are closed one by one on this page.",
+  "@publicHolidaysNoListByHand": {
+    "description": "Under the missing list, where the import of public holidays is switched off"
+  },
+  "publicHolidaysNoListImport": "You can import them from open data and choose the days you want.",
+  "@publicHolidaysNoListImport": {
+    "description": "Under the missing list, where the import of public holidays is switched on"
   },
   "publicHolidaysNothingToCreate": "Nothing to create — every day is already there.",
   "@publicHolidaysNothingToCreate": {

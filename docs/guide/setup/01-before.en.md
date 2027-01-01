@@ -125,7 +125,7 @@ You want a head start without being locked into someone else's choices. Where pl
 | Template | What it sets up |
 |---|---|
 | A tiny space | Two levels, four desks, eight seats, nothing else: enough to book, scan and browse from the first minute. |
-| Association de coworking (France) | Half days 7:00–13:00 and 13:00–19:00, Monday to Friday, public holidays, 50 % and 100 % memberships, two prepaid books of half-days (10 and 20), board roles (treasurer, secretary, room steward), a calendar for validations, and two floors ready to book. It also sets the workspace language to French and the VAT regime to *not subject to VAT*; only three words are renamed (Place, Étage, Réservations). The template's name is French in every app language. |
+| Association de coworking (France) | Half days 7:00–13:00 and 13:00–19:00, Monday to Friday, public holidays, 50 % and 100 % memberships, two prepaid books of half-days (10 and 20), board roles (treasurer, secretary, room steward), a calendar for validations, and two floors ready to book. Only three words are renamed (Place, Étage, Réservations). You say the language and the VAT status yourself. It is proposed in France; elsewhere it stands under **Show all**, and its prices in euros stay out where you count in another currency. The template's name is French in every app language. |
 | Yoga and movement studio | One room, three classes, a beginners' course, private lessons, a trial class and a pass for ten classes. |
 | Practice with appointments | One treatment room, a first and a follow-up appointment, a longer one, one by video, and a series of six treatments. |
 | Hair salon | Two chairs and five appointments from a haircut to colour, open from Tuesday to Saturday. |
@@ -140,6 +140,8 @@ You want a head start without being locked into someone else's choices. Where pl
 - Applying a template to a space that already has tariffs replaces its fee bands: use it on a new space.
 - The six configurations for a kind of business are written in the language in which you create the workspace. You can rename everything afterwards.
 - They state no price and no person. What has no price stays switched off until you set one, and at the end of the creation you read what is left to do: your prices, and who gives the classes or takes the appointments.
+- Every configuration works in every country. Where the app has no public holidays for yours, it says so at the end and leads you to the opening days; the closing days of another country are left out and named.
+- Used in a business that exists, a configuration changes neither its confirmed VAT status nor its language.
 - You can also take one later, in the [library of your workspace](help:user.workspace.export.library). What you already have under the same name stays as it is, with its price.
 - When a newer version of what you took is there, the library says so. Nothing is updated by itself.
 

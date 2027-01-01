@@ -6,6 +6,8 @@
 // evidence names. The features come from the space's row as it stands, so
 // a level changed in the guide changes which steps apply; Later and Mark
 // as done are kept per space, in memory, like everything a visitor does.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRegime, vatRegimeFromWire;
+
 import '../../../features/events/domain/validation_policy.dart';
 import '../../../features/money/domain/dunning.dart';
 import '../../../features/money/domain/invoice_pdf_template.dart';
@@ -355,7 +357,7 @@ Future<Set<String>> _demoSetupEvidence(
 ) async {
   final holds = {
     ..._rowEvidence(row, await sources.space.fetchOpenWeekdays(row.id)),
-    ..._fixtureEvidence(row.id, sources),
+    ..._fixtureEvidence(row, sources),
     ...await _booksEvidence(row.id, sources.books),
     for (final key in sources.decided) key: true,
   };
@@ -391,7 +393,8 @@ List<Member> _activeMembers(String id, DemoSetupSources s) => [
 ];
 
 /// What the space's members, plan, bookings, money and rules hold.
-Map<String, bool> _fixtureEvidence(String id, DemoSetupSources s) {
+Map<String, bool> _fixtureEvidence(Workspace row, DemoSetupSources s) {
+  final id = row.id;
   final members = _activeMembers(id, s);
   final money = s.money;
   return {
@@ -412,7 +415,10 @@ Map<String, bool> _fixtureEvidence(String id, DemoSetupSources s) {
       (p) => p.workspaceId == id && _tooFewValidators(p, members),
     ),
     'kiosk': members.any((m) => m.isKiosk),
-    'vat': money.vatRates.isNotEmpty,
+    // A rate in use, or the confirmed answer that the business charges none.
+    'vat':
+        money.vatRates.any((r) => r.active) ||
+        (vatRegimeFromWire(row.vatRegime) != VatRegime.vatRegistered && row.vatRegimeConfirmedAt != null),
     'numbering': money.numberSequences.isNotEmpty,
     // A template or rules the space saved, not the ones a space without
     // any is served.

@@ -3,7 +3,7 @@
 -- a person set; what is changed is set, what is changed back is usual again, and a person can keep the usual value: that
 -- counts for everybody who configures the business, until it is taken back. Rolled back.
 begin;
-select plan(49);
+select plan(60);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009941' || lpad(n::text, 4, '0'))::uuid;
@@ -181,6 +181,40 @@ update public.workspaces set created_datetime = created_datetime - interval '1 d
 alter table public.workspaces enable trigger zz_system_columns_stamp;
 select is(pg_temp.says('service', 'vat'), 'set', 'a rate a day younger than the business was written by a person');
 
+-- ── VAT: who charges none ──
+-- what the guide says of the VAT step of the business [p_kind]: the state and the value
+create function pg_temp.vat(p_kind text) returns text language sql as $$
+  select pg_temp.says(p_kind, 'vat', 'state') || ' ' || pg_temp.says(p_kind, 'vat')
+$$;
+-- a freelancer in the country [p_country] who said at the creation that the business charges no VAT; its key is [p_key]
+create function pg_temp.opens_untaxed(p_key text, p_country text, p_currency text, p_zone text) returns text language plpgsql as $f$
+begin
+  perform pg_temp.is_person(1);
+  insert into business values (p_key, (public.create_business_v1(gen_random_uuid(), 'Untaxed ' || p_country, p_country, p_currency, p_zone, 'dev', false, null, '{}'::jsonb,
+    (select jsonb_build_object('kind', k.code, 'more_kinds', '', 'shop_type', null, 'profile_version', k.profile_version, 'profile_digest', k.profile_digest,
+       'flags', k.feature_profile) from public.business_kinds k where k.code = 'freelancer'),
+    '{"answers": {}, "levels": {}, "answer_sources": {}, "level_sources": {}, "undecided": [], "catalogue_version": 1}'::jsonb,
+    '{"regime": "not_subject"}'::jsonb) ->> 'workspace_id')::uuid);
+  update public.workspaces set feature_flags = feature_flags || '{"vatManagement": true}' where id = (select id from business where kind = p_key);
+  return (select count(*) from public.vat_rates r join business b on b.id = r.workspace_id where b.kind = p_key) || ' ' || pg_temp.vat(p_key);
+end
+$f$;
+select is(pg_temp.opens_untaxed('untaxed FR', 'FR', 'EUR', 'Europe/Paris'), '0 ready usual', 'who said "no VAT" in France has answered the step, without a rate');
+select is(pg_temp.opens_untaxed('untaxed US', 'US', 'USD', 'America/New_York'), '0 ready usual', 'and so has who said it in the United States, where the app knows no rate');
+do $$ begin perform public.acknowledge_setup_step((select id from business where kind = 'untaxed US'), 'vat'); end $$;
+select is(pg_temp.vat('untaxed US'), 'ready set', '"no VAT" can be kept');
+alter table public.workspaces disable trigger user;
+update public.workspaces set vat_regime_confirmed_at = null where id = (select id from business where kind = 'untaxed FR');
+alter table public.workspaces enable trigger user;
+select is(pg_temp.says('untaxed FR', 'vat') || ' ' || (pg_temp.says('untaxed FR', 'vat', 'state') = 'ready')::text, 'missing false', 'a place in VAT nobody confirmed stays open');
+select is(pg_temp.vat('service'), 'ready set', 'a business with VAT and a rate in force');
+update public.vat_rates set active = false where workspace_id = (select id from business where kind = 'service');
+select is(pg_temp.says('service', 'vat') || ' ' || (pg_temp.says('service', 'vat', 'state') = 'ready')::text, 'missing false', 'with every rate switched off it has none');
+update public.vat_rates set active = true, valid_from = public.workspace_today(workspace_id) + 1 where workspace_id = (select id from business where kind = 'service');
+select is(pg_temp.says('service', 'vat'), 'missing', 'nor with one that begins tomorrow');
+update public.vat_rates set valid_from = public.workspace_today(workspace_id) where workspace_id = (select id from business where kind = 'service');
+select is(pg_temp.says('service', 'vat'), 'set', 'from that day on it has one');
+
 -- ── a person keeps what is usual ──
 select is(pg_temp.keeps('hours'), 'set', 'the usual hours, kept, are set');
 do $$ begin perform pg_temp.is_person(2); end $$;
@@ -199,6 +233,23 @@ select is(pg_temp.keeps('hours'), 'set', 'the same person can still keep them');
 select is(pg_temp.keeps('new_members'), 'set', 'a step only a person can tell, marked done, is set');
 do $$ begin perform pg_temp.is_person(2); end $$;
 select is(pg_temp.says('coworking', 'new_members'), 'missing', 'for the other person it is still open');
+
+-- ── who declares a business real ──
+-- the acting person declares the coworking space [p_environment]: what it is then, or the refusal
+create function pg_temp.declares(p_environment text) returns text language plpgsql as $f$
+begin
+  perform public.set_workspace_environment((select id from business where kind = 'coworking'), p_environment);
+  return (select environment from public.workspaces where id = (select id from business where kind = 'coworking'));
+exception when others then
+  return sqlstate;
+end
+$f$;
+select is(pg_temp.declares('dev') || ' ' || pg_temp.declares('prod'), 'dev DKN01', 'who configures the business and does not own it takes it back to a test, and does not declare it real');
+update public.members set co_owner = 'active' where workspace_id = (select id from business where kind = 'coworking') and user_id = pg_temp.u(2);
+select is(pg_temp.declares('prod'), 'prod', 'a co-owner counts as an owner');
+do $$ begin perform pg_temp.is_person(3); end $$;
+select is(pg_temp.declares('dev') || ' ' || pg_temp.declares('prod'), 'DKN01 DKN01', 'a member does neither');
+do $$ begin perform pg_temp.is_person(2); end $$;
 
 -- ── who gets nothing ──
 select is((select count(*)::int from business b, jsonb_array_elements(public.workspace_setup_status(b.id) -> 'steps') s

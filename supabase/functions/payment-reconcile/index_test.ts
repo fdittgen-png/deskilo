@@ -175,9 +175,10 @@ Deno.test("the run's marker is the database's start", async () => {
   await run(fake, stripe({}), job);
   assertEquals(fake.calls.map((c) => c.fn), [
     "payment_reconciliation_begin_v1",
+    "payment_messages_unread_list_v1",
     "payment_reconciliation_claim_v1",
   ]);
-  assertEquals(fake.calls[1].args.p_run_started, "2026-11-16T10:00:00+00:00");
+  assertEquals(fake.calls[2].args.p_run_started, "2026-11-16T10:00:00+00:00");
 });
 
 Deno.test("a run settles once what is paid, ends what expired, leaves what is pending, names what it cannot read, ends what never had an order", async () => {

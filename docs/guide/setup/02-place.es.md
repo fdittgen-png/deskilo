@@ -122,7 +122,7 @@ Usted quiere que el espacio cierre los días festivos sin que nadie los reserve 
 
 **Conviene saber**
 
-- Hay listas de días festivos incluidas para Francia y Alemania. Para otros países, active *Días festivos* e *Importar días festivos* (datos abiertos, requiere conexión). No se crea nada antes de que usted lo confirme.
+- Hay listas de días festivos incluidas para Francia y Alemania. Para otros países, la aplicación lo dice y le lleva más allá: a la importación si *Importar días festivos* está activado (datos abiertos, requiere conexión); si no, usted añade los días uno por uno. No se crea nada antes de que usted lo confirme.
 - Se rechaza una reserva en un día de cierre, y el plano muestra el día como cerrado con su motivo.
 - Un día que ya está cerrado se queda como está: si lo añade otra vez, la aplicación lo dice, y **Añadir días festivos** indica cuántos días se han creado y cuántos ya existían. Cada persona lee los nombres de los días festivos en su idioma.
 - Los meses ya facturados se omiten, así que añada los días de cierre antes de que el mes se cierre.

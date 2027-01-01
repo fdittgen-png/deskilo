@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_london_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_second_space_seed.dart';
 import 'package:deskilo/features/workspace/domain/local_setup.dart';
@@ -56,6 +57,24 @@ void main() {
       SetupStepState.ready,
       reason: 'the reference business has its assistant connected (#3962)',
     );
+  });
+
+  test('the step about VAT needs a rate in use, or the confirmed answer that the business charges none', () async {
+    final fixture = DemoFixture.build();
+    final money = fixture.space(DemoSpaceKey.home).money;
+    final guide = _guideOver(fixture);
+    Future<SetupStepState> vat({required String regime, DateTime? confirmed}) async {
+      final rows = fixture.workspaces.workspaces;
+      final at = rows.indexWhere((w) => w.id == 'ws-1');
+      rows[at] = rows[at].copyWith(vatRegime: regime, vatRegimeConfirmedAt: confirmed);
+      return _state(await guide.setupStatus('ws-1'), 'vat');
+    }
+
+    expect(await vat(regime: 'vat_registered', confirmed: DateTime.utc(2026)), SetupStepState.ready);
+    money.vatRates = [for (final r in money.vatRates) r.copyWith(active: false)];
+    expect(await vat(regime: 'vat_registered', confirmed: DateTime.utc(2026)), isNot(SetupStepState.ready));
+    expect(await vat(regime: 'not_subject'), isNot(SetupStepState.ready), reason: 'nobody confirmed it');
+    expect(await vat(regime: 'not_subject', confirmed: DateTime.utc(2026)), SetupStepState.ready);
   });
 
   test('Leipzig takes bookings, and its prices come next', () async {

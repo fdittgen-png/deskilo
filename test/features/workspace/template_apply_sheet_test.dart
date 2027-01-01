@@ -123,6 +123,32 @@ void main() {
     expect(find.byKey(const Key('configurationRefusals')), findsNothing);
   });
 
+  testWidgets('what stays as the business said it, and the holidays the app does not have, are named before', (tester) async {
+    await _pump(
+      tester,
+      TemplatePreview.fromJson(<String, dynamic>{
+        'compatibility': 'supported',
+        'groups': [
+          {
+            'group': 'wording',
+            'state': 'needs_attention',
+            'items': [
+              for (final (key, here) in [('vat_regime', 'vat_registered'), ('default_locale', 'de')])
+                {'entity': 'identity', 'key': key, 'scope': 'workspace', 'op': 'change', 'before': here, 'after': here, 'attention': true, 'reason': 'kept_here'},
+            ],
+          },
+        ],
+        'refused': [
+          {'entity': 'closure_days', 'code': 'holidays', 'target': 'ES'},
+        ],
+      }),
+    );
+    expect(find.text('VAT status: what this business said itself stays as it is.'), findsOneWidget);
+    expect(find.text('Workspace language: what this business said itself stays as it is.'), findsOneWidget);
+    expect(find.textContaining('no public holidays for this country yet'), findsOneWidget);
+    expect(find.byType(TextButton), findsNothing, reason: 'nothing to add before it is used');
+  });
+
   testWidgets('no feature item, no process view', (tester) async {
     await _pump(
       tester,

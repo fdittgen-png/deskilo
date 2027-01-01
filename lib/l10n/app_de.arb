@@ -6664,6 +6664,8 @@
   "configurationLeftClash": "Dieses Unternehmen hat etwas Eigenes mit diesem Namen, und es bleibt:",
   "configurationLeftCurrency": "In einer anderen Währung bepreist; geben Sie hier einen Preis an:",
   "configurationLeftFeature": "Dieses Unternehmen nutzt nicht, wozu das gehört, deshalb ist es nicht angekommen:",
+  "configurationLeftHolidays": "Die App kennt für dieses Land noch keine Feiertage. Tragen Sie Ihre Schließtage hier ein:",
+  "configurationLeftHolidaysElsewhere": "Die Schließtage eines anderen Landes wurden weggelassen. Tragen Sie Ihre hier ein:",
   "configurationLeftKeptHere": "Das hat dieses Unternehmen selbst angegeben, und es behält es:",
   "configurationLeftNotCarried": "Eine Konfiguration trägt das nicht, deshalb bleibt es, wie es ist:",
   "configurationLeftNumberDate": "Die hier vergebenen Nummern zeigen mehr vom Datum als die Konfiguration, eine könnte also doppelt vorkommen. Geben Sie diesen Serien hier zuerst ein anderes Präfix; bis dahin wird nichts übernommen:",
@@ -15263,6 +15265,7 @@
   "instanceJobKindNotice": "Nachricht zu einem Kurs",
   "instanceJobKindNoticeDelivery": "Zustellung einer Nachricht zu einem Kurs",
   "instanceJobKindPass": "Karte für Kurse",
+  "instanceJobKindPaymentMessages": "Zahlungsmeldungen von {provider} für einen Betrieb",
   "instanceJobKindPerson": "Konto",
   "instanceJobKindPlacePurchase": "Kauf eines Kursplatzes",
   "instanceJobKindReminderAttempt": "Zahlungserinnerung",
@@ -15319,6 +15322,7 @@
   "instanceJobReasonNotRemoved": "Der Dateispeicher hat sie nicht gelöscht.",
   "instanceJobReasonNotStarted": "Die Datenbank konnte den Lauf nicht beginnen.",
   "instanceJobReasonOther": "Der Fehler steht im Protokoll der Datenbank.",
+  "instanceJobReasonPaymentAccessMissing": "Der Zugang zum Zahlungsanbieter fehlt, niemand kann seine Meldungen über Zahlungen und Erstattungen lesen. Tragen Sie ihn neu ein.",
   "instanceJobReasonRefused": "Eine Regel der App lässt es nicht zu.",
   "instanceJobReasonRemoveFailed": "Der Dateispeicher hat nicht geantwortet.",
   "instanceJobReasonServerRestarted": "Die Datenbank wurde während des Laufs neu gestartet.",
@@ -25426,6 +25430,9 @@
       }
     }
   },
+  "publicHolidaysNoList": "Die App hat für dieses Land noch keine Liste der Feiertage: {country}.",
+  "publicHolidaysNoListByHand": "Tragen Sie die Tage, an denen Sie geschlossen haben, auf dieser Seite einzeln ein.",
+  "publicHolidaysNoListImport": "Sie können sie aus offenen Daten importieren und die gewünschten Tage auswählen.",
   "publicHolidaysNothingToCreate": "Nichts zu erstellen — alle Tage sind bereits vorhanden.",
   "@publicHolidaysNothingToCreate": {
     "description": "#1274 nothing left to create"

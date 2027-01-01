@@ -3,7 +3,11 @@
 // #4028 — the refusals an import or a template apply answers, read from the
 // server's words, and the Demo's copy of the server's fence.
 import 'package:deskilo/core/demo/data/demo_configuration_fence.dart';
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
+import 'package:deskilo/features/workspace/presentation/configuration_words.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -41,6 +45,27 @@ void main() {
       expect(ConfigurationRefusal.listFrom(null), isEmpty);
     },
   );
+
+  test('missing closing days are something to do here, with the way to them', () {
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    for (final code in ['holidays', 'holidays_elsewhere']) {
+      final said = ConfigurationRefusal.listFrom({
+        'refused': [
+          {'entity': 'closure_days', 'code': code, 'source': code == 'holidays' ? '' : 'FR', 'target': 'DE'},
+        ],
+      });
+      expect(said.single.code.wire, code);
+      expect(said.single.isToDo, isTrue);
+      expect(configurationLeftRows(l10n, said).single.route, Routes.openingDays);
+    }
+    final kept = ConfigurationRefusal.listFrom({
+      'refused': [
+        {'entity': 'identity', 'code': 'kept_here', 'field': 'vat_regime'},
+        {'entity': 'identity', 'code': 'kept_here', 'field': 'default_locale'},
+      ],
+    });
+    expect(configurationLeftRows(l10n, kept).single.text, endsWith(': VAT status, Workspace language'));
+  });
 
   group('the Demo fences as the server does', () {
     final file = <String, Object?>{

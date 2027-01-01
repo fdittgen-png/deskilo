@@ -307,7 +307,7 @@ Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Don
 | Plantilla | Qué configura |
 |---|---|
 | Un pequeño espacio | Dos plantas, cuatro mesas, ocho asientos y nada más: lo justo para reservar, escanear y explorar desde el primer minuto. |
-| Association de coworking (France) | Medias jornadas de 7:00 a 13:00 y de 13:00 a 19:00, de lunes a viernes, días festivos, membresías al 50 % y al 100 %, dos bonos prepago de medias jornadas (10 y 20), roles de junta (tesorero, secretario, responsable de sala), un calendario para las validaciones y dos plantas listas para reservar. También fija el idioma del espacio en francés y el régimen de IVA en *no sujeto al IVA*; solo se renombran tres palabras (Place, Étage, Réservations). El nombre de la plantilla es francés en todos los idiomas de la aplicación. |
+| Association de coworking (France) | Medias jornadas de 7:00 a 13:00 y de 13:00 a 19:00, de lunes a viernes, días festivos, membresías al 50 % y al 100 %, dos bonos prepago de medias jornadas (10 y 20), roles de junta (tesorero, secretario, responsable de sala), un calendario para las validaciones y dos plantas listas para reservar. Solo se renombran tres palabras (Place, Étage, Réservations). El idioma y la situación de IVA los indica usted. Se propone en Francia; en otros países está en **Mostrar todo**, y sus precios en euros quedan fuera si usted cuenta en otra moneda. El nombre de la plantilla es francés en todos los idiomas de la aplicación. |
 | Estudio de yoga y movimiento | Una sala, tres clases, un curso para principiantes, clases particulares, una clase de prueba y un bono de diez clases. |
 | Consulta con cita previa | Una sala de tratamiento, primera cita y cita de seguimiento, una cita más larga, una por vídeo y una serie de seis tratamientos. |
 | Peluquería | Dos sillones y cinco citas, del corte al color, abierta de martes a sábado. |
@@ -322,6 +322,8 @@ Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Don
 - Aplicar una plantilla a un espacio que ya tiene tarifas sustituye sus tramos de cuota: úsela en un espacio nuevo.
 - Las seis configuraciones hechas para una actividad se escriben en el idioma en el que usted crea el espacio. Después puede cambiar todos los nombres.
 - No contienen ningún precio ni ninguna persona. Lo que no tiene precio queda desactivado hasta que fije uno, y al final de la creación usted lee lo que queda por hacer: sus precios, y quién da las clases o atiende las citas.
+- Cada configuración funciona en cada país. Si la aplicación no conoce los días festivos del suyo, lo dice al final y le lleva a los días de apertura; los días de cierre de otro país quedan fuera y se nombran.
+- Usada en un negocio que ya existe, una configuración no cambia ni su situación de IVA confirmada ni su idioma.
 - También puede tomar una más tarde, en la [biblioteca de su espacio](Guia-de-usuario#biblioteca-de-espacios). Lo que ya tiene con el mismo nombre queda como está, con su precio.
 - Cuando hay una versión más nueva de lo que tomó, la biblioteca lo dice. Nada se actualiza solo.
 
@@ -568,7 +570,7 @@ Usted quiere que el espacio cierre los días festivos sin que nadie los reserve 
 
 **Conviene saber**
 
-- Hay listas de días festivos incluidas para Francia y Alemania. Para otros países, active *Días festivos* e *Importar días festivos* (datos abiertos, requiere conexión). No se crea nada antes de que usted lo confirme.
+- Hay listas de días festivos incluidas para Francia y Alemania. Para otros países, la aplicación lo dice y le lleva más allá: a la importación si *Importar días festivos* está activado (datos abiertos, requiere conexión); si no, usted añade los días uno por uno. No se crea nada antes de que usted lo confirme.
 - Se rechaza una reserva en un día de cierre, y el plano muestra el día como cerrado con su motivo.
 - Un día que ya está cerrado se queda como está: si lo añade otra vez, la aplicación lo dice, y **Añadir días festivos** indica cuántos días se han creado y cuántos ya existían. Cada persona lee los nombres de los días festivos en su idioma.
 - Los meses ya facturados se omiten, así que añada los días de cierre antes de que el mes se cierre.

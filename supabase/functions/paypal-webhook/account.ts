@@ -7,21 +7,9 @@ import type { SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { configOf } from "../_shared/webhook_guard.ts";
 import { PROVIDER_CALL_TIMEOUT_MS } from "../_shared/limits.ts";
 import { paypalApi } from "../_shared/providers.ts";
+import { type PaypalConfig, withEnvironment } from "../_shared/paypal_access.ts";
 
 type Row = Record<string, unknown>;
-export type PaypalConfig = Record<string, string>;
-
-/** [stored] completed by the installation's own environment. */
-export const withEnvironment = (stored: Record<string, string>, env: (name: string) => string | undefined): PaypalConfig => ({
-  client_id: stored.client_id ?? env("PAYPAL_CLIENT_ID") ?? "",
-  secret: stored.secret ?? env("PAYPAL_SECRET") ?? "",
-  env: stored.env ?? env("PAYPAL_ENV") ?? "sandbox",
-  webhook_id: stored.webhook_id ?? env("PAYPAL_WEBHOOK_ID") ?? "",
-});
-
-/** Whether [cfg] lacks a part without which PayPal cannot be asked about a
- * message, so that nobody can say whose it is or whether it is genuine. */
-export const lacksAccess = (cfg: PaypalConfig): boolean => !cfg.webhook_id || !cfg.client_id || !cfg.secret;
 
 /** The configuration of the business [workspaceId]; a failed read throws. */
 export const paypalConfig = async (

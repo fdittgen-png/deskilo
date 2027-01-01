@@ -7,7 +7,10 @@ import 'dart:io';
 import 'package:deskilo/features/workspace/domain/workspace_template.dart';
 
 /// The configuration of supabase/templates/ready_[kind].json as a stored row.
-WorkspaceTemplate readyMade(String kind) => WorkspaceTemplate.fromRow({
-  ...jsonDecode(File('supabase/templates/ready_$kind.json').readAsStringSync()) as Map<String, dynamic>,
-  'id': 'tpl-ready_$kind',
-});
+WorkspaceTemplate readyMade(String kind) => WorkspaceTemplate.fromRow(builtinTemplate('ready_$kind'));
+
+/// The stored row of supabase/templates/[key].json.
+Map<String, dynamic> builtinTemplate(String key) => {
+  ...jsonDecode(File('supabase/templates/$key.json').readAsStringSync()) as Map<String, dynamic>,
+  'id': 'tpl-$key',
+};

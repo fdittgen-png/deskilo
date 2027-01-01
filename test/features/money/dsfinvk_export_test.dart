@@ -119,6 +119,61 @@ void main() {
     }
   });
 
+  test('each site closes its own day: every record under the close it was counted in, one of a site not closed yet under none', () {
+    const day = '2026-12-01';
+    Map<String, Object?> close(String number, String site) =>
+        {'number': number, 'business_date': day, 'closed_at': '${day}T19:00:00Z', 'site_key': site};
+    Map<String, Object?> at(String site, String counted, Map<String, Object?> record) =>
+        {...record, 'till_id': 'till-$site', 'site_id': site, 'day_close': counted};
+    Map<String, Object?> sale(String id) =>
+        demoDsfinvkReceipt((id: id, kind: 'sale', number: 'K-$id', at: '${day}T09:00:00Z'), [demoDsfinvkLine('Sekt', 1190, 19)], [('cash', 1190)]);
+    final refund = {'id': 'f1', 'receipt': 'K-4', 'kind': 'card', 'amount_minor': 1190, 'at': '${day}T11:00:00Z'};
+    final records = {
+      'receipts': [
+        at('leipzig', 'T-0001', sale('1')),
+        at('dresden', 'T-0002', sale('2')),
+        at('dresden', 'T-0002', demoDsfinvkReceipt((id: '3', kind: 'payment', number: 'K-3', at: '${day}T10:00:00Z'), [], [('cash', 3000)], invoice: 'R-1')),
+        // a correction has no till session: the server names the site and the close of the receipt it corrects
+        {...at('leipzig', 'T-0001', demoDsfinvkReceipt((id: '4', kind: 'correction', number: 'K-4', at: '${day}T10:30:00Z'), [demoDsfinvkLine('Sekt', 1190, 19)], [], corrects: 'K-1')), 'till_id': null},
+      ],
+      'refunds': [{...at('leipzig', 'T-0001', refund), 'till_id': null}],
+      'cash_entries': [at('dresden', 'T-0002', {'id': 'c1', 'kind': 'paid_in', 'amount_minor': 500, 'reason': 'Wechselgeld', 'at': '${day}T08:00:00Z'})],
+    };
+    Map<String, String> filed(List<Map<String, Object?>> closes, [Map<String, Object?> with_ = const {}]) => {
+      for (final b in dsfinvkBons(DsfinvkPeriod.fromJson({...demoDsfinvkWeek(to: day), ...records, ...with_, 'day_closes': closes}), WorkspaceTime.wall))
+        b.id: b.closeNo,
+    };
+    const ofLeipzig = ['1', '4', 'f1'];
+    const ofDresden = ['2', '3', 'c1'];
+    Map<String, String> each(String leipzig, String dresden) =>
+        {for (final id in ofLeipzig) id: leipzig, for (final id in ofDresden) id: dresden};
+
+    expect(filed([close('T-0001', 'leipzig'), close('T-0002', 'dresden')]), each('1', '2'));
+    final files = _files(_export({...demoDsfinvkWeek(to: day), ...records, 'day_closes': [close('T-0001', 'leipzig'), close('T-0002', 'dresden')]}));
+    for (final table in ['transactions', 'lines', 'datapayment']) {
+      final csv = files['dsfinvk_2.4/$table.csv']!;
+      expect(Map.fromIterables(_column(csv, 'BON_ID'), _column(csv, 'Z_NR')),
+          {for (final MapEntry(:key, :value) in each('1', '2').entries) if (table != 'datapayment' || key != '4') '"$key"': value}, reason: table);
+    }
+    final totals = files['dsfinvk_2.4/payment.csv']!;
+    final cash = [for (final (i, type) in _column(totals, 'ZAHLART_TYP').indexed) if (type == '"Bar"') (_column(totals, 'Z_NR')[i], _cents(_column(totals, 'Z_ZAHLART_BETRAG')[i]))];
+    expect(cash, unorderedEquals([('1', 1190), ('2', 1190 + 3000 + 500)]));
+
+    expect(filed([close('T-0001', 'leipzig')]), each('1', '0'), reason: 'Dresden is not closed yet');
+    expect(filed([close('T-0001', '')]), each('1', '1'), reason: 'one close for the whole business');
+    expect(filed([close('T-0001', 'leipzig'), close('T-0002', '')]), each('1', '2'), reason: 'Leipzig by itself, then the rest');
+    expect(filed([close('T-0001', 'leipzig'), close('T-0002', 'berlin')]), each('1', '2'),
+        reason: 'the till has moved to another site since: it stays under the close it was counted in');
+    expect(filed([close('T-0005', 'leipzig'), close('T-0006', 'dresden')]), each('5', '6'),
+        reason: 'counted in the close of another day: the close of its site on the day it was recorded');
+    final silent = {
+      for (final MapEntry(:key, :value) in records.entries)
+        key: [for (final r in value) {...r}..remove('site_id')..remove('day_close')],
+    };
+    expect(filed([close('T-0001', 'leipzig'), close('T-0002', 'dresden')], silent), each('2', '2'),
+        reason: 'a server that does not say it: the last close of the day, as before');
+  });
+
   test('a TSE replaced in the week: both serials listed, each transaction naming its own', () {
     final files = _files(_export(demoDsfinvkWeek()));
     final tse = files['dsfinvk_2.4/tse.csv']!;

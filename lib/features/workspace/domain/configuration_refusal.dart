@@ -55,6 +55,12 @@ enum ConfigurationRefusalCode {
   /// It arrives once a second person has agreed.
   waits('waits'),
 
+  /// The app knows no public holidays for this country.
+  holidays('holidays'),
+
+  /// The closing days are those of another country.
+  holidaysElsewhere('holidays_elsewhere'),
+
   /// A code of a newer server: told in one general sentence.
   unknown('');
 
@@ -87,8 +93,14 @@ class ConfigurationRefusal {
   final String name;
   final String field;
 
-  /// Whether the row arrived and only waits for something said here, such as its price or a yes: nothing was refused then.
-  bool get isToDo => code == ConfigurationRefusalCode.price || code == ConfigurationRefusalCode.waits;
+  /// Whether it only waits for something said here, such as a price, a yes or the closing days: nothing went wrong then.
+  bool get isToDo => switch (code) {
+    ConfigurationRefusalCode.price ||
+    ConfigurationRefusalCode.waits ||
+    ConfigurationRefusalCode.holidays ||
+    ConfigurationRefusalCode.holidaysElsewhere => true,
+    _ => false,
+  };
 
   /// Whether it says which two currencies or countries differ, which has a sentence of its own.
   bool get statesBothSides => source.isNotEmpty && target.isNotEmpty;

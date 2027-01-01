@@ -14142,6 +14142,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa attività non usa la funzione a cui appartiene, quindi non è arrivato:';
 
   @override
+  String get configurationLeftHolidays =>
+      'L\'app non conosce ancora i giorni festivi di questo paese. Aggiunga qui i suoi giorni di chiusura:';
+
+  @override
+  String get configurationLeftHolidaysElsewhere =>
+      'I giorni di chiusura di un altro paese sono stati tralasciati. Aggiunga qui i suoi:';
+
+  @override
   String get configurationLeftKeptHere =>
       'Questa attività lo ha indicato e lo mantiene:';
 
@@ -31198,6 +31206,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get instanceJobKindPass => 'Tessera per i corsi';
 
   @override
+  String instanceJobKindPaymentMessages(String provider) {
+    return 'Messaggi di pagamento di $provider per un\'azienda';
+  }
+
+  @override
   String get instanceJobKindPerson => 'Account utente';
 
   @override
@@ -31410,6 +31423,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get instanceJobReasonOther => 'L\'errore è nel registro del database.';
+
+  @override
+  String get instanceJobReasonPaymentAccessMissing =>
+      'Manca l\'accesso al fornitore dei pagamenti: nessuno può leggere i suoi messaggi su pagamenti e rimborsi. Lo inserisca di nuovo.';
 
   @override
   String get instanceJobReasonRefused =>
@@ -52675,6 +52692,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String publicHolidaysLockedMonths(String months) {
     return 'Saltati, già fatturati: $months';
   }
+
+  @override
+  String publicHolidaysNoList(String country) {
+    return 'L\'app non ha ancora un elenco dei giorni festivi per questo paese: $country.';
+  }
+
+  @override
+  String get publicHolidaysNoListByHand =>
+      'Aggiunga in questa pagina, uno per uno, i giorni in cui è chiuso.';
+
+  @override
+  String get publicHolidaysNoListImport =>
+      'Può importarli da dati aperti e scegliere i giorni che desidera.';
 
   @override
   String get publicHolidaysNothingToCreate =>

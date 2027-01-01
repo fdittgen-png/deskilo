@@ -428,7 +428,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         OnboardingScreenId.work =>
           OnboardingWorkStep(draft: _start, place: _place, rates: _rates, onDraft: _setStart),
         OnboardingScreenId.plan => TemplatePicker(key: const ValueKey('onboarding-template-picker'),
-            kind: _start.kind, places: startsWithPlaces(_start, _place), selectedId: _templateId, onChanged: _setTemplate),
+            kind: _start.kind, country: _countryCode, places: startsWithPlaces(_start, _place), selectedId: _templateId, onChanged: _setTemplate),
         OnboardingScreenId.confirm =>
           _hosted ? _confirmStepBody() : _withKinds(kinds, (_) => _confirmStepBody()),
       };
