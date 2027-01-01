@@ -2303,6 +2303,8 @@ Sie möchten eine vorbereitete Konfiguration nutzen, ohne zu verlieren, was Sie 
 
 - Was Sie selbst unter demselben Namen angelegt haben, bleibt, wie es ist, und die Vorschau nennt es.
 - Haben Sie etwas umbenannt oder entfernt, das eine frühere Version mitgebracht hat, nennt die Vorschau es unter „Hier umbenannt oder entfernt“. Kreuzen Sie diesen Teil an, kommt es noch einmal hinzu, neben dem, was Sie haben.
+- Eine Funktion, die Sie nutzen, wird nie ausgeschaltet. Was in der Konfiguration eingeschaltet ist, kommt hinzu.
+- Über der Schaltfläche sagt die App, was nicht mitkommt: Preise in einer anderen Währung und Steuersätze eines anderen Landes. Die Dinge selbst kommen an; wählen Sie danach ihren Steuersatz.
 - Was ohne Preis ankommt, bleibt ausgeschaltet, bis Sie einen festlegen. Danach nennt **Nicht übernommen**, was nicht angekommen ist, und **Hier noch zu tun**, was noch offen ist.
 - Ist eine neuere Version da, sagt es die Karte und nennt die Version, die Sie verwenden. **Neuerungen ansehen** öffnet dieselbe Vorschau: Nichts wird von selbst aktualisiert. Ein Platz, der in der neuen Version anders heißt, kommt neben dem alten hinzu.
 

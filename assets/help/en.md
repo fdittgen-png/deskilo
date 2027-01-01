@@ -5419,7 +5419,7 @@ Each widget sits on the grid of the width chosen above it. Long press a widget a
 
 At the till these follow the sale. **Total and change** shows the total to pay, and the change once a sale is paid in cash. The basket shows how many lines the sale has and what they come to; you change the lines in the basket beside the keys. **Suggested cash notes** offers the notes a customer may hand over: tap one and the sale is paid in cash with it, and the till says the change. The scan field sits in its widget; a layout without one keeps the scan field above the keys.
 
-**Studio passes** shows a key for each pass, trial or single session the business sells at the till, when the **Session passes** feature is on. A product shows only once it names the item it is **Sold at the till as** (Master data › Passes and memberships). A tap rings it up like an item; choose the customer first, because the pass becomes theirs when the sale is paid.
+**Studio passes** shows a key for each pass, trial or single session the business sells at the till, when the **Session passes** feature is on. A product shows only once it names the item it is **Sold at the till as** (Master data › Passes and memberships). A tap rings it up like an item; choose the customer first, because the pass becomes theirs when the sale is paid. A pass is not sold to a customer who left the business: the till says so before the payment.
 
 #### Preview
 
@@ -5431,7 +5431,7 @@ The preview shows the page at the chosen width as the till lays it out, with the
 
 You sell at the counter and the connection is lost: you want to go on selling, and to know that nothing is lost or counted twice.
 
-Turn on **Selling offline, cash only** (it needs the till sessions feature). When a call to the server gets no answer, the till says **Offline — cash only. Sales are kept on this device and sent when the connection returns.** and goes on selling for cash only, at the prices it held when it was last online, and an item the till holds no price for is not sold. Each sale is kept on the device under the next number of its till session; the receipt reads **Recorded offline** with that number and **Not signed. It is sent to the server when the connection returns.** - it has no receipt number until the server has received it.
+Turn on **Selling offline, cash only** (it needs the till sessions feature). When a call to the server gets no answer, the till says **Offline — cash only. Sales are kept on this device and sent when the connection returns.** and goes on selling for cash only, at the prices it held when it was last online, and an item the till holds no price for is not sold. A pass is not sold either, because a sale kept on the device names no customer to hold it. Each sale is kept on the device under the next number of its till session; the receipt reads **Recorded offline** with that number and **Not signed. It is sent to the server when the connection returns.** - it has no receipt number until the server has received it.
 
 The till looks for its connection again by itself, and **Look for the connection now** does it at once. When the connection is back, the sales are sent in order, each under the number it was made with, so a sale already received is never counted twice. The till then says how many were recorded and, for each sale the server refused, why (for example the price changed beyond what is allowed, or the item is no longer sold); the cash of a refused sale stays in the drawer count. If the session was closed meanwhile, the till says: "The session was closed: these sales stay on the device for a manager." The sales stay on the device until a manager has dealt with them.
 
@@ -7934,6 +7934,8 @@ You want to use a prepared configuration without losing what you have. A preview
 
 - What you made yourself under the same name stays as it is, and the preview names it.
 - When you renamed or removed something an earlier version brought, the preview names it under “Renamed or removed here”. Tick that part and it arrives again, beside what you have.
+- A function you use is never switched off. What the configuration has on comes on.
+- Above the button the app says what stays out: prices in another currency, and tax rates of another country. The things themselves arrive; choose their tax rate afterwards.
 - What arrives without a price stays switched off until you set one. Afterwards **Not applied** names what stayed out, and **Still to be done here** what is left to do.
 - When a newer version is there, the card says so and names the version you use. **See what is new** opens the same preview: nothing is updated by itself. A place that has another name in the new version arrives beside the old one.
 

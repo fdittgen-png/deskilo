@@ -22,7 +22,7 @@ begin
   select * into v_inv from public.invoices i where i.id = p_deposit.invoice_id;
   select sv.name into v_service from public.sessions s join public.services sv on sv.id = s.service_id
    where s.id = p_deposit.session_id;
-  select nullif(w.default_locale, '') into v_lang from public.workspaces w where w.id = p_deposit.workspace_id;
+  v_lang := public.document_language_for(p_deposit.workspace_id, v_inv.member_id, v_inv.parties);
   v_line := v_inv.lines -> 0;
   v_line := v_line || jsonb_build_object(
     'label', public.arrhes_compensation_line_label(v_service, v_lang), 'amount_cents', -p_amount,

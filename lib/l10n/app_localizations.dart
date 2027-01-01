@@ -20435,25 +20435,25 @@ abstract class AppLocalizations {
   /// #4028 A restored file counts in another currency; source and target are currency codes (EUR, GBP)
   ///
   /// In en, this message translates to:
-  /// **'Prices were not applied: this file is in {source} and this business counts in {target}.'**
+  /// **'Prices are not applied: this file is in {source} and this business counts in {target}.'**
   String configurationRefusedPricesFile(String source, String target);
 
   /// #4028 An applied template counts in another currency; source and target are currency codes (EUR, GBP)
   ///
   /// In en, this message translates to:
-  /// **'Prices were not applied: this template is in {source} and this business counts in {target}.'**
+  /// **'Prices are not applied: this template is in {source} and this business counts in {target}.'**
   String configurationRefusedPricesTemplate(String source, String target);
 
   /// #4028 A restored file comes from another country; source and target are country names
   ///
   /// In en, this message translates to:
-  /// **'Tax rates were not applied: this file is from {source} and this business is in {target}.'**
+  /// **'Tax rates are not applied: this file is from {source} and this business is in {target}.'**
   String configurationRefusedTaxFile(String source, String target);
 
   /// #4028 An applied template comes from another country; source and target are country names
   ///
   /// In en, this message translates to:
-  /// **'Tax rates were not applied: this template is from {source} and this business is in {target}.'**
+  /// **'Tax rates are not applied: this template is from {source} and this business is in {target}.'**
   String configurationRefusedTaxTemplate(String source, String target);
 
   /// #4028 Title of the dialog that lists what a restored file or an applied template left out
@@ -20473,6 +20473,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{part}: “{name}” stays as it is. This business has its own of this name.'**
   String configurationRowClash(String part, String name);
+
+  /// Preview: a row stays out because its price is in another currency
+  ///
+  /// In en, this message translates to:
+  /// **'{part}: “{name}” is left out. It is priced in another currency.'**
+  String configurationRowCurrency(String part, String name);
 
   /// Preview: what the business said itself stays
   ///
@@ -20497,6 +20503,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{part}: “{name}” needs a look.'**
   String configurationRowOther(String part, String name);
+
+  /// Preview: a row stays out because what it refers to is not here
+  ///
+  /// In en, this message translates to:
+  /// **'{part}: “{name}” is left out. What it refers to is not here.'**
+  String configurationRowUnlinked(String part, String name);
 
   /// Title over what a person still does after a configuration arrived
   ///
@@ -55636,6 +55648,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Nothing selected} one{Apply 1 change} other{Apply {count} changes}}'**
   String libraryApplyChanges(int count);
 
+  /// Shown when applying a saved configuration was refused; nothing was written
+  ///
+  /// In en, this message translates to:
+  /// **'It could not be applied, and your business stays as it was. Choose fewer parts, or try again later.'**
+  String get libraryApplyFailed;
+
   /// Appended to a template card's plan counts when the template also carries configuration (hours, prices, rules) (#1280)
   ///
   /// In en, this message translates to:
@@ -87051,6 +87069,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A pass is sold to the person who will hold it: choose the customer first.'**
   String get refusalSessionSaleHolder;
+
+  /// #5649 a pass rung up at the till for a customer who left the business (DKO07 holder_left, 1586)
+  ///
+  /// In en, this message translates to:
+  /// **'A pass is not sold to somebody who left: they can book nothing with it. Take it off the sale, or choose another customer.'**
+  String get refusalSessionSaleHolderLeft;
 
   /// #3633 the words of a refused sale or grant of a session product (1075)
   ///
@@ -124378,6 +124402,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The till rules refused it.'**
   String get tillOfflineReasonOther;
+
+  /// #5649 why the server refused an offline sale: it holds a pass, which needs a named customer; stands inside tillOfflineReportRefused
+  ///
+  /// In en, this message translates to:
+  /// **'It holds a pass, and nobody was named to hold it.'**
+  String get tillOfflineReasonPass;
 
   /// #4373 why the server refused an offline sale: Price
   ///

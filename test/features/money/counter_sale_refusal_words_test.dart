@@ -33,6 +33,7 @@ void main() {
       (DkCode.dkl12, '{"reason": "till_open_first", "till_id": null}'): en.tillDrawerRefusalOpenFirst,
       (DkCode.dkl12, '{"reason": "closed", "till_id": "t"}'): en.tillDrawerRefusalSessionGone,
       (DkCode.dko07, '{"reason": "holder_required"}'): en.refusalSessionSaleHolder,
+      (DkCode.dko07, '{"reason": "holder_left"}'): en.refusalSessionSaleHolderLeft,
       (DkCode.dko07, '{"reason": "whole_units"}'): en.refusalSessionSaleWhole,
       (DkCode.dkl05, null): en.refusalCounterCustomerNeeded,
       (DkCode.dkl07, 'goods_off'): en.refusalCounterGoods,

@@ -6693,17 +6693,19 @@
   "configurationNamesAPerson": "{part}, {field} : un texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le à cet endroit, puis enregistrez à nouveau.",
   "configurationNamesAPersonHere": "{field} : ce texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le ci-dessus, puis enregistrez à nouveau.",
   "configurationPreviewStays": "Ce que cette entreprise a sous le même nom reste tel quel. Vous lisez ensuite ce qui n'est pas arrivé.",
-  "configurationRefusedPricesFile": "Les prix n'ont pas été appliqués : ce fichier est en {source} et cette entreprise compte en {target}.",
-  "configurationRefusedPricesTemplate": "Les prix n'ont pas été appliqués : ce modèle est en {source} et cette entreprise compte en {target}.",
-  "configurationRefusedTaxFile": "Les taux de TVA n'ont pas été appliqués : pays de ce fichier : {source} ; pays de cette entreprise : {target}.",
-  "configurationRefusedTaxTemplate": "Les taux de TVA n'ont pas été appliqués : pays de ce modèle : {source} ; pays de cette entreprise : {target}.",
+  "configurationRefusedPricesFile": "Les prix ne sont pas appliqués : ce fichier est en {source} et cette entreprise compte en {target}.",
+  "configurationRefusedPricesTemplate": "Les prix ne sont pas appliqués : ce modèle est en {source} et cette entreprise compte en {target}.",
+  "configurationRefusedTaxFile": "Les taux de TVA ne sont pas appliqués : pays de ce fichier : {source} ; pays de cette entreprise : {target}.",
+  "configurationRefusedTaxTemplate": "Les taux de TVA ne sont pas appliqués : pays de ce modèle : {source} ; pays de cette entreprise : {target}.",
   "configurationRefusedTitle": "Non appliqué",
   "configurationRowChangedHere": "{part} : « {name} » a été modifié ici. Ceci reste tel quel : {fields}.",
   "configurationRowClash": "{part} : « {name} » reste tel quel. Cette entreprise a le sien sous ce nom.",
+  "configurationRowCurrency": "{part} : « {name} » n'est pas repris. Son prix est dans une autre devise.",
   "configurationRowKeptHere": "{part} : ce que cette entreprise a indiqué elle-même reste tel quel.",
   "configurationRowNumberDate": "{part}, {name} : les numéros attribués ici montrent davantage de la date que la configuration, un numéro pourrait donc revenir deux fois. Donnez d’abord ici un autre préfixe à cette série ; d’ici là, ce groupe n’est pas appliqué.",
   "configurationRowNumberPair": "{part}, {name} : dans la configuration, les numéros recommencent plus souvent qu’ils n’affichent leur date, un numéro pourrait donc revenir deux fois. Ce groupe n’est pas appliqué.",
   "configurationRowOther": "{part} : « {name} » est à vérifier.",
+  "configurationRowUnlinked": "{part} : « {name} » n'est pas repris. Ce à quoi il se rapporte n'existe pas ici.",
   "configurationStillToDo": "Encore à faire ici",
   "configureWorkspaceTitle": "Configurer l’espace",
   "connectionCancelled": "Le compte a changé entre-temps ; cette réponse a été ignorée.",
@@ -19137,6 +19139,7 @@
   "lexiconWordWorkshops": "Ateliers",
   "libraryAppliedChanges": "{count, plural, one{{count} changement appliqué.} other{{count} changements appliqués.}}",
   "libraryApplyChanges": "{count, plural, =0{Rien de sélectionné} one{Appliquer 1 changement} other{Appliquer {count} changements}}",
+  "libraryApplyFailed": "Cela n'a pas pu être appliqué, et votre entreprise reste telle qu'elle était. Choisissez moins de parties, ou réessayez plus tard.",
   "libraryCarriesSettings": "avec ses réglages",
   "libraryComesAgain": "Renommé ou retiré ici : {names}. Si vous cochez cette partie, cela arrive à nouveau, à côté de ce que vous avez.",
   "libraryConfirmSensitive": "Cela modifie : {groups}. Appliquer ?",
@@ -27786,6 +27789,7 @@
   "@refusalSessionSaleHolder": {
     "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
   },
+  "refusalSessionSaleHolderLeft": "Une carte ne se vend pas à une personne qui est partie : elle ne peut rien réserver avec. Retirez-la de la vente ou choisissez un autre client.",
   "refusalSessionSaleReason": "Indiquez pourquoi : une vente à crédit ou une attribution a besoin d'un motif.",
   "refusalSessionSaleRefused": "Ce produit de séances ne peut pas être vendu ou attribué ici.",
   "refusalSessionSaleWhole": "Une carte se vend entière : une ou plusieurs, jamais une fraction.",
@@ -40221,6 +40225,7 @@
   "@tillOfflineReasonOther": {
     "description": "#4373 why the server refused an offline sale: Other"
   },
+  "tillOfflineReasonPass": "Elle contient une carte, et personne n'était nommé pour l'utiliser.",
   "tillOfflineReasonPrice": "Le prix a changé plus que ce qui est autorisé.",
   "@tillOfflineReasonPrice": {
     "description": "#4373 why the server refused an offline sale: Price"

@@ -162,11 +162,13 @@ List<TillLine> tillLinesWithout(List<TillLine> lines, int index) {
 /// #4939 -- the first line of [lines] a sale made offline cannot carry as it is, or null when every line can: an offline sale
 /// keeps an item and a quantity at the price the device holds, so a line brought back, at a price or discount of its own, from a
 /// lot or as named pieces, sold by amount or after an age check would change meaning on the way. Such a sale waits for the
-/// connection; it is never made offline as something else.
-int? tillOfflineBlockedLine(List<TillLine> lines) {
+/// connection; it is never made offline as something else. One of the [passes] waits too: an offline sale names no customer, and a
+/// pass is sold to the person who will hold it.
+int? tillOfflineBlockedLine(List<TillLine> lines, {Set<String> passes = const {}}) {
   for (var i = 0; i < lines.length; i++) {
     final l = lines[i];
     final plain = !l.returned &&
+        !passes.contains(l.itemId) &&
         l.price == null &&
         l.priceReason == null &&
         l.priceReasonCode == null &&

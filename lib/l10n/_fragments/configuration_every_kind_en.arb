@@ -51,6 +51,30 @@
       }
     }
   },
+  "configurationRowCurrency": "{part}: “{name}” is left out. It is priced in another currency.",
+  "@configurationRowCurrency": {
+    "description": "Preview: a row stays out because its price is in another currency",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configurationRowUnlinked": "{part}: “{name}” is left out. What it refers to is not here.",
+  "@configurationRowUnlinked": {
+    "description": "Preview: a row stays out because what it refers to is not here",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "configurationRowOther": "{part}: “{name}” needs a look.",
   "@configurationRowOther": {
     "description": "Preview: a row needs a look for a reason this app does not know",

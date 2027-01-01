@@ -2303,6 +2303,8 @@ Vous voulez utiliser une configuration préparée sans perdre ce que vous avez. 
 
 - Ce que vous avez créé vous-même sous le même nom reste tel quel, et l'aperçu le cite.
 - Quand vous avez renommé ou retiré quelque chose qu'une version précédente avait apporté, l'aperçu le cite sous « Renommé ou retiré ici ». Cochez cette partie et cela arrive à nouveau, à côté de ce que vous avez.
+- Une fonction que vous utilisez n'est jamais désactivée. Ce que la configuration a d'activé s'active.
+- Au-dessus du bouton, l'application dit ce qui n'est pas repris : les prix dans une autre devise et les taux de TVA d'un autre pays. Les choses elles-mêmes arrivent ; choisissez ensuite leur taux de TVA.
 - Ce qui arrive sans prix reste désactivé jusqu'à ce que vous en fixiez un. Ensuite, **Non appliqué** cite ce qui n'est pas arrivé, et **Encore à faire ici** ce qui reste à faire.
 - Quand une version plus récente est là, la carte le dit et cite la version que vous utilisez. **Voir les nouveautés** ouvre le même aperçu : rien n'est mis à jour tout seul. Une place qui porte un autre nom dans la nouvelle version arrive à côté de l'ancienne.
 

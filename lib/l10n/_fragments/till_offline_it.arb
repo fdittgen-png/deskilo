@@ -126,6 +126,7 @@
   "@tillOfflineReasonClock": {
     "description": "#4373 why the server refused an offline sale: Clock"
   },
+  "tillOfflineReasonPass": "Contiene un carnet, e nessuno era indicato per usarlo.",
   "tillOfflineReasonOther": "Le regole della cassa l'hanno rifiutata.",
   "@tillOfflineReasonOther": {
     "description": "#4373 why the server refused an offline sale: Other"

@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.configuration_places_changed_here(p_workspace_
  SET search_path TO 'public'
 AS $function$
   with now_there as (select r.key, r.data from public.floor_plan_rows(p_plan) r where r.key !~ '^I:'),
-  here as (select r.key from public.floor_plan_rows(public.export_entities(p_workspace_id, array['floor_plan']) -> 'tables' -> 'floor_plan') r),
+  here as (select r.key from public.floor_plan_rows(public.configuration_state_of(p_workspace_id, array['floor_plan']) -> 'tables' -> 'floor_plan') r),
   lost as (select substr(e.key, 12) as key, e.value as data from jsonb_each(p_set) e
             where e.key like 'floor\_plan|%' and e.key !~ '^floor_plan[|]I:'
               and not exists (select 1 from here h where h.key = substr(e.key, 12))

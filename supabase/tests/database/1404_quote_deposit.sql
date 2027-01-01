@@ -5,7 +5,7 @@
 -- quote invoiced through its order, also amended below the deposit; an unpaid, a void and a credited deposit; the same
 -- request twice; another country, another business and a member without the right; the VAT return. Rolled back.
 begin;
-select plan(85);
+select plan(89);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005451' || lpad(n::text, 4, '0'))::uuid;
@@ -152,7 +152,7 @@ select is((select count(*)::int from public.customer_quote_deposits where quote_
 select is(pg_temp.ask(1, 101, current_setting('q.a'), 10, null) like 'ERR DKQ03%', true, 'a second deposit is refused while one stands');
 select is((select (l ->> 'label') || '|' || (l #>> '{commercial,deposit}')::jsonb::text from public.invoices i, jsonb_array_elements(i.lines) l
             where i.id = current_setting('d.a')::uuid),
-          (select 'Deposit: quote ' || q.reference || ' (30 %)|{"for": "service", "role": "asked"}' from public.customer_quotes q
+          (select 'Acompte : devis ' || q.reference || ' (30 %)|{"for": "service", "role": "asked"}' from public.customer_quotes q
             where q.id = current_setting('q.a')::uuid), 'the line names the quote and the share');
 select is((select status from public.customer_quotes where id = current_setting('q.a')::uuid), 'accepted', 'the quote is not converted by it');
 
@@ -178,7 +178,7 @@ do $a$ begin perform set_config('f.a', pg_temp.convert(current_setting('q.a'), 5
 select is(pg_temp.vat_of(current_setting('f.a')), '217980+43596=261576', 'the rest is 2,179.80 and 435.96 of VAT');
 select is((select (l ->> 'label') || '|' || (l ->> 'amount_cents') || '|' || (l #>> '{commercial,deposit,role}') || '|' || (l #>> '{commercial,deposit,invoice_id}')
              from public.invoices i, jsonb_array_elements(i.lines) with ordinality x (l, o) where i.id = current_setting('f.a')::uuid order by o desc limit 1),
-          (select 'Less deposit invoice no. ' || number || '|-112104|deducted|' || id from public.invoices where id = current_setting('d.a')::uuid),
+          (select 'Moins facture d''acompte n° ' || number || '|-112104|deducted|' || id from public.invoices where id = current_setting('d.a')::uuid),
           'the last line takes the deposit off and names its invoice');
 select is(pg_temp.as_user(1, format('select public.verify_invoice_signature(%L)', current_setting('f.a'))), 'verified', 'the final invoice''s signature verifies');
 
@@ -220,7 +220,7 @@ do $d$ begin
 end $d$;
 select is(pg_temp.vat_of(current_setting('d.d')), '20000+4000=24000', 'an amount of 240.00 is 200.00 and 40.00');
 select is((select l ->> 'label' from public.invoices i, jsonb_array_elements(i.lines) l where i.id = current_setting('d.d')::uuid),
-          (select 'Deposit: quote ' || reference from public.customer_quotes where id = current_setting('q.d')::uuid), 'an amount names no share');
+          (select 'Acompte : devis ' || reference from public.customer_quotes where id = current_setting('q.d')::uuid), 'an amount names no share');
 select is(pg_temp.vat(pg_temp.prepare(current_setting('q.d')) #> '{preview,preview,vat_totals}'), '85000+17000=102000',
           'a quarter credited: 180.00 is taken off');
 select is(pg_temp.credit(current_setting('d.d'), '0.75', 534) not like 'ERR%', true, 'the rest of the deposit is credited');
@@ -435,6 +435,44 @@ do $w$ begin
 end $w$;
 select is(public.quote_deposit_is_arrhes(pg_temp.u(101), current_setting('m.b')::uuid), false, 'a business customer pays an acompte');
 select is(public.quote_deposit_is_arrhes(pg_temp.u(101), current_setting('m.c')::uuid), true, 'a private customer pays arrhes');
+
+-- ── the language of the paper (1585): the customer's own, else the business's, else the country's ──
+do $l$ begin
+  update public.workspaces set default_locale = 'fr' where id = pg_temp.u(101);
+  perform set_config('q.l', pg_temp.quote(1, 101, jsonb_build_array(pg_temp.line('1000', 301, 471))), false);
+  perform set_config('q.p', (pg_temp.as_user(1, format(
+    $s$select public.save_customer_quote_draft_v1(%L, null, null, %L, null, null, '', '', '', %L::jsonb)::text$s$,
+    pg_temp.u(101), current_setting('m.c'), jsonb_build_array(pg_temp.line('1000', 301, 472))))::jsonb ->> 'quote_id'), false);
+  perform pg_temp.as_user(1, format($s$select public.send_customer_quote_v1(%L, %L, 1, 1)::text$s$, pg_temp.u(101), current_setting('q.p')));
+  perform pg_temp.as_user(1, format($s$select public.record_customer_quote_decision_v1(%L, %L, 1, 'accepted', pg_temp.today(), 'email', 'mail')::text$s$,
+    pg_temp.u(101), current_setting('q.p')));
+  -- both customers read German
+  insert into public.member_preference_overrides (member_id, preferences)
+  select subject_member_id, '{"preferred_locale": "de"}' from public.customer_quotes
+   where id in (current_setting('q.l')::uuid, current_setting('q.p')::uuid);
+  update public.members m set status = m.status from public.member_preference_overrides o where o.member_id = m.id;
+  perform set_config('d.l', pg_temp.deposit(current_setting('q.l'), 30, null, 691), false);
+  perform set_config('d.p', pg_temp.deposit(current_setting('q.p'), 30, null, 692), false);
+  perform pg_temp.pay(current_setting('d.l'));
+  perform pg_temp.pay(current_setting('d.p'));
+  perform set_config('f.l', pg_temp.convert(current_setting('q.l'), 693)::jsonb ->> 'invoice_id', false);
+  perform set_config('f.p', pg_temp.convert(current_setting('q.p'), 694)::jsonb ->> 'invoice_id', false);
+end $l$;
+create function pg_temp.last_label(p_invoice text) returns text language sql as $$
+  select i.document_language || ': ' || (i.lines -> -1 ->> 'label') from public.invoices i where i.id = p_invoice::uuid
+$$;
+select is(pg_temp.last_label(current_setting('f.l')),
+          (select 'de: Abzüglich Anzahlungsrechnung Nr. ' || number from public.invoices where id = current_setting('d.l')::uuid),
+          'a French business, a customer who reads German: the line that takes the deposit off is German like the paper');
+select is(pg_temp.last_label(current_setting('f.p')),
+          (select 'de: Abzüglich Arrhes-Rechnung Nr. ' || number from public.invoices where id = current_setting('d.p')::uuid),
+          'and so is the one that takes arrhes off');
+select is(pg_temp.last_label(current_setting('d.l')),
+          (select 'de: ' || public.deposit_document_label(public.quote_deposit_subject(q.reference, 30, 'de'), 'de', false)
+             from public.customer_quotes q where q.id = current_setting('q.l')::uuid), 'the deposit invoice words its own line alike');
+select is(pg_temp.last_label(current_setting('f.a')),
+          (select 'fr: Moins facture d''acompte n° ' || number from public.invoices where id = current_setting('d.a')::uuid),
+          'a customer without a language, a business that has chosen none: the line is in the language of the country, as its paper');
 
 -- ── a rate that changed since the preview: reviewed first ──
 do $r$ begin

@@ -6693,17 +6693,19 @@
   "configurationNamesAPerson": "{part}, {field}: un texto nombra a una persona o contiene una dirección, un número o una cuenta. Quítelo allí y guarde de nuevo.",
   "configurationNamesAPersonHere": "{field}: este texto nombra a una persona o contiene una dirección, un número o una cuenta. Quítelo arriba y guarde de nuevo.",
   "configurationPreviewStays": "Lo que este negocio tiene con el mismo nombre queda como está. Después lee lo que no llegó.",
-  "configurationRefusedPricesFile": "No se aplicaron los precios: este archivo está en {source} y esta empresa cuenta en {target}.",
-  "configurationRefusedPricesTemplate": "No se aplicaron los precios: esta plantilla está en {source} y esta empresa cuenta en {target}.",
-  "configurationRefusedTaxFile": "No se aplicaron los tipos de IVA: país de este archivo: {source}; país de esta empresa: {target}.",
-  "configurationRefusedTaxTemplate": "No se aplicaron los tipos de IVA: país de esta plantilla: {source}; país de esta empresa: {target}.",
+  "configurationRefusedPricesFile": "No se aplican los precios: este archivo está en {source} y esta empresa cuenta en {target}.",
+  "configurationRefusedPricesTemplate": "No se aplican los precios: esta plantilla está en {source} y esta empresa cuenta en {target}.",
+  "configurationRefusedTaxFile": "No se aplican los tipos de IVA: país de este archivo: {source}; país de esta empresa: {target}.",
+  "configurationRefusedTaxTemplate": "No se aplican los tipos de IVA: país de esta plantilla: {source}; país de esta empresa: {target}.",
   "configurationRefusedTitle": "No aplicado",
   "configurationRowChangedHere": "{part}: «{name}» se cambió aquí. Esto queda como está: {fields}.",
   "configurationRowClash": "{part}: «{name}» queda como está. Este negocio tiene lo suyo con este nombre.",
+  "configurationRowCurrency": "{part}: «{name}» no se incorpora. Su precio está en otra moneda.",
   "configurationRowKeptHere": "{part}: lo que este negocio indicó queda como está.",
   "configurationRowNumberDate": "{part}, {name}: los números emitidos aquí muestran más de la fecha que la configuración, así que un número podría repetirse. Dé antes otro prefijo a esta serie aquí; hasta entonces este grupo no se aplica.",
   "configurationRowNumberPair": "{part}, {name}: en la configuración los números vuelven a empezar más a menudo de lo que muestran su fecha, así que un número podría repetirse. Este grupo no se aplica.",
   "configurationRowOther": "{part}: «{name}» necesita una revisión.",
+  "configurationRowUnlinked": "{part}: «{name}» no se incorpora. Aquello a lo que se refiere no existe aquí.",
   "configurationStillToDo": "Aún por hacer aquí",
   "configureWorkspaceTitle": "Configurar el espacio",
   "connectionCancelled": "La cuenta cambió entretanto, así que se descartó esta respuesta.",
@@ -19137,6 +19139,7 @@
   "lexiconWordWorkshops": "Talleres",
   "libraryAppliedChanges": "{count, plural, one{1 cambio aplicado.} other{{count} cambios aplicados.}}",
   "libraryApplyChanges": "{count, plural, =0{Nada seleccionado} one{Aplicar 1 cambio} other{Aplicar {count} cambios}}",
+  "libraryApplyFailed": "No se pudo aplicar, y su negocio queda como estaba. Elija menos partes o inténtelo de nuevo más tarde.",
   "libraryCarriesSettings": "con sus ajustes",
   "libraryComesAgain": "Renombrado o quitado aquí: {names}. Si marca esta parte, llega de nuevo, junto a lo que ya tiene.",
   "libraryConfirmSensitive": "Esto cambia: {groups}. ¿Aplicar?",
@@ -27786,6 +27789,7 @@
   "@refusalSessionSaleHolder": {
     "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
   },
+  "refusalSessionSaleHolderLeft": "Un bono no se vende a una persona que se ha dado de baja: no puede reservar nada con él. Quítelo de la venta o elija otro cliente.",
   "refusalSessionSaleReason": "Indique por qué: una venta a crédito o una concesión necesita un motivo.",
   "refusalSessionSaleRefused": "Este producto de sesiones no se puede vender ni conceder aquí.",
   "refusalSessionSaleWhole": "Un bono se vende entero: uno o varios, nunca una parte.",
@@ -40221,6 +40225,7 @@
   "@tillOfflineReasonOther": {
     "description": "#4373 why the server refused an offline sale: Other"
   },
+  "tillOfflineReasonPass": "Contiene un bono, y no se indicó quién lo usará.",
   "tillOfflineReasonPrice": "El precio cambió más de lo permitido.",
   "@tillOfflineReasonPrice": {
     "description": "#4373 why the server refused an offline sale: Price"

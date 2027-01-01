@@ -15,6 +15,9 @@ class TillCustomer {
   /// Until when somebody who left was a member; null for anybody else.
   final ({DateTime? until})? wasMember;
 
+  /// Whether they may be sold a pass: somebody who left can book nothing with one.
+  bool get mayHoldPass => wasMember == null;
+
   @override
   bool operator ==(Object other) => other is TillCustomer && other.id == id && other.name == name;
 

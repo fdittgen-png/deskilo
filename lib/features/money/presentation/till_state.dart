@@ -119,6 +119,11 @@ class TillNeedsConnection implements TypedRefusal {
   final String? line;
 }
 
+/// A pass among the lines and a customer who left: it is said before anything is paid, as the server refuses it (DKO07 holder_left).
+class TillPassHolderLeft implements TypedRefusal {
+  const TillPassHolderLeft();
+}
+
 /// A weighed or counted line was rung up without a quantity above zero: the till asks for the weight first.
 class TillQuantityMissing implements TypedRefusal {
   const TillQuantityMissing();

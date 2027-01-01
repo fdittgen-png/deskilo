@@ -55,6 +55,7 @@ String _passSaleWords(AppLocalizations l10n, String? details) => switch (_reason
   // the longest reason the server keeps with a pass
   _reasonTooLong => l10n.deskTaskReasonTooLong(deskTaskReasonMax),
   _holderRequired => l10n.refusalSessionSaleHolder, // #4578: a pass rung up at the till without a customer
+  _holderLeft => l10n.refusalSessionSaleHolderLeft,
   _wholeUnits => l10n.refusalSessionSaleWhole,
   _ => l10n.refusalSessionSaleRefused,
 };
@@ -326,6 +327,7 @@ const _reasonTooLong = 'reason_too_long';
 const _grantReason = 'grant_reason';
 // #4578 -- the counter's (1077)
 const _holderRequired = 'holder_required';
+const _holderLeft = 'holder_left';
 const _wholeUnits = 'whole_units';
 // and those 1074 raises
 const _appointmentNotTimetabled = 'appointment_not_timetabled';

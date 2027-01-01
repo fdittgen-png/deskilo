@@ -15,7 +15,7 @@ begin
   end if;
   select r.id, r.active into v_id, v_active from public.vat_rates r
    where r.workspace_id = p_workspace_id and r.label = p_label
-   order by r.active desc, r.created_at limit 1;
+   order by r.active desc, r.id is not distinct from p_held desc, r.created_at limit 1;
   if v_id is null or (not v_active and v_id is distinct from p_held) then
     perform public.refuse('DKG11', jsonb_build_object('field', 'vat_rate', 'reason', 'vat_rate_unknown', 'label', p_label),
       format('the VAT rate %s is not an active rate of this business', p_label));

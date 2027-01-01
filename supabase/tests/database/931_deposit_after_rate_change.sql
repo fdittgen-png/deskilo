@@ -446,6 +446,6 @@ select is((select string_agg(public.deposit_rate_label(r, '2026-12-03', 5.5, l),
   'Am 03.12.2026 vorausbezahlter Teil, zum heutigen Steuersatz | Am 03.12.2026 vorausbezahlter Teil, mit 5,5 % USt. | Part paid in advance on 03/12/2026, at today''s rate | Part paid in advance on 03/12/2026, at 5.5% VAT | Parte pagada por anticipado el 03/12/2026, al tipo de hoy | Parte pagada por anticipado el 03/12/2026, con el 5,5 % de IVA | Part payée d''avance le 03/12/2026, au taux du jour | Part payée d''avance le 03/12/2026, à 5,5 % de TVA | Parte pagata in anticipo il 03/12/2026, all''aliquota di oggi | Parte pagata in anticipo il 03/12/2026, con IVA al 5,5 %', 'the pair reads in the language of the document');
 select is((select string_agg((l ->> 'label') || ' ' || (l #>> '{commercial,unit_price,basis}') || ' ' || (l #>> '{commercial,unit_price,amount}'), ' | ' order by o) from public.invoices i cross join jsonb_array_elements(i.lines) with ordinality x(l, o)
            where i.id::text = current_setting('rc.f.net') and l #>> '{commercial,deposit,role}' like 'rate%'),
-  replace('Part paid in advance on D, at today''s rate net -100 | Part paid in advance on D, at 10% VAT net 100', 'D', to_char(pg_temp.today(), 'DD/MM/YYYY')), 'with the price of the basis the sold line has');
+  replace('Part payée d''avance le D, au taux du jour net -100 | Part payée d''avance le D, à 10 % de TVA net 100', 'D', to_char(pg_temp.today(), 'DD/MM/YYYY')), 'in the language of the paper, with the price of the basis the sold line has');
 select * from finish();
 rollback;

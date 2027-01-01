@@ -157,7 +157,7 @@ class DemoDepositOutcomes {
 
   /// The cancellation indemnity kept in place of [d]'s deposit, as the server issues it (session_deposit_indemnity_issue):
   /// the deposit invoice's line, renamed, at the deposit's amount, outside the scope of VAT (0 %, category O) with the
-  /// reason in the business's language, for the deposit invoice's person and parties, numbered from the invoice series
+  /// reason in the language of the paper, for the deposit invoice's person and parties, numbered from the invoice series
   /// and due today. Answers its id; null when the deposit invoice is not found.
   String? _indemnity(DemoDeposit d) {
     final deposit = _money.invoices.where((i) => i.id == d.invoiceId).firstOrNull;
@@ -215,7 +215,7 @@ class DemoDepositOutcomes {
   }
 
   /// The remainder of [d]'s appointment, held on [startsAt]: the frozen price less the deposit, one line of the
-  /// service at its VAT rate naming the deposit invoice, in the business's language and currency; null when the
+  /// service at its VAT rate naming the deposit invoice, in the language of the paper and the business's currency; null when the
   /// deposit was the whole price.
   Future<String?> _remainder(DemoDeposit d, DateTime startsAt) async {
     final left = d.service.price - d.amount;
