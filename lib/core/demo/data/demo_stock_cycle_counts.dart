@@ -6,7 +6,8 @@
 // threshold, listed WITHOUT what is expected. Counting a line records a count of #4172 in the same
 // store its counts page reads, so the approval flow is the one already there; a blind counter is told
 // the line is counted and never what the ledger held; a skip needs a reason; a task is complete when
-// every line is counted or skipped. Nothing leaves the process.
+// every line is counted or skipped. Nothing leaves the process. The plan and its task are written
+// once, by [DemoStockCycleCounts.seed], when the business opens: reading them adds nothing.
 import 'package:deskilo/features/stock/domain/stock_count_tasks.dart';
 import 'package:deskilo/features/stock/domain/stock_cycle_counts.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
@@ -44,12 +45,10 @@ class DemoStockCycleCounts implements StockCycleCounts {
   /// The tasks and the rules of their lines: the domain's (#4403).
   final CountTaskBook _book = CountTaskBook();
   final _answers = Replay<CountLineResult>();
-  bool _seeded = false;
 
   /// Runs [run] for the reference business, a refusal leaving as the server's own (its code and message).
   Future<T> _run<T>(String workspaceId, String what, Future<T> Function() run) async {
     if (!_mine(workspaceId)) throw _refused(DkCode.dkg04, 'not a $what of this business');
-    await _seed();
     try {
       return await run();
     } on StockCodeRefused catch (e, st) {
@@ -68,9 +67,9 @@ class DemoStockCycleCounts implements StockCycleCounts {
     return ((scaled + unit ~/ BigInt.two) ~/ unit).toInt();
   }
 
-  Future<void> _seed() async {
-    if (_seeded) return;
-    _seeded = true;
+  /// Writes what the business had planned and counted before the visitor came, over the goods as they stand now.
+  /// Whoever makes the counts calls it once, before the first reader.
+  Future<void> seed() async {
     final now = _now();
     final plan = _book.plans['demo-count-plan-1'] = CountPlan(
       id: 'demo-count-plan-1',
@@ -111,7 +110,6 @@ class DemoStockCycleCounts implements StockCycleCounts {
   @override
   Future<List<CountPlan>> plans(String workspaceId) async {
     if (!_mine(workspaceId)) return const [];
-    await _seed();
     return _book.plans.values.toList();
   }
 
@@ -134,7 +132,6 @@ class DemoStockCycleCounts implements StockCycleCounts {
   @override
   Future<List<CountTaskSummary>> tasks(String workspaceId, {CountTaskState? state}) async {
     if (!_mine(workspaceId)) return const [];
-    await _seed();
     return _book.summaries(state: state);
   }
 
@@ -174,7 +171,6 @@ class DemoStockCycleCounts implements StockCycleCounts {
   @override
   Future<List<CountHistoryRow>> history(String workspaceId) async {
     if (!_mine(workspaceId)) return const [];
-    await _seed();
     return _book.history;
   }
 

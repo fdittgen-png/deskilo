@@ -2265,6 +2265,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
         () => {WorkspacePermission.countStock},
         () => DateTime(2026, 5, 13),
       );
+      await cycle.seed();
       final task = (await cycle.tasks(demoFirstSpaceId)).single;
       final lines = (await cycle.task(demoFirstSpaceId, task.taskId)).lines;
       if (lines.length < 2) return false;

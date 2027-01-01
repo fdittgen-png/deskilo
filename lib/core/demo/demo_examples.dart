@@ -18,7 +18,7 @@ enum DemoExample {
     ),
   ),
 
-  /// The grocery shop's stock, as its member sees it.
+  /// The grocery shop's stock, for its owner: the person who is a member of the coworking space.
   shop(
     DemoLink(
       persona: DemoPersona.member,
@@ -54,7 +54,7 @@ enum DemoExample {
     ),
   ),
 
-  /// The consultancy's overview, for its member.
+  /// The consultancy's overview, for the same person, who owns it too.
   consultancy(
     DemoLink(
       persona: DemoPersona.member,

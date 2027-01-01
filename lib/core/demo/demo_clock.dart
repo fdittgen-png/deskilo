@@ -28,13 +28,16 @@ tz.Location get _demoZone {
 
 /// [hour]:[minute] on [year]-[month]-[day] in the demo space, as a UTC
 /// instant — the shape a server row has. Overflowing [day] normalizes.
-DateTime demoAt(int year, int month, int day, [int hour = 0, int minute = 0]) {
-  final wall = tz.TZDateTime(_demoZone, year, month, day, hour, minute);
-  return DateTime.fromMillisecondsSinceEpoch(
-    wall.millisecondsSinceEpoch,
-    isUtc: true,
-  );
-}
+DateTime demoAt(int year, int month, int day, [int hour = 0, int minute = 0]) =>
+    _instantOf(tz.TZDateTime(_demoZone, year, month, day, hour, minute));
+
+/// The instant at which the clocks in [zone] show [minute] minutes after midnight on [day]; those of the demo space without
+/// a [zone].
+DateTime demoClockAt(DateTime day, int minute, {tz.Location? zone}) =>
+    _instantOf(tz.TZDateTime(zone ?? _demoZone, day.year, day.month, day.day, minute ~/ 60, minute % 60));
+
+DateTime _instantOf(tz.TZDateTime wall) =>
+    DateTime.fromMillisecondsSinceEpoch(wall.millisecondsSinceEpoch, isUtc: true);
 
 /// The demo space's calendar date of [instant], as a plain date.
 DateTime demoDateOf(DateTime instant) {

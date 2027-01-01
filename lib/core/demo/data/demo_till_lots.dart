@@ -39,14 +39,10 @@ class DemoTillLots implements TillLotsPort {
 
 /// #4520 -- the stock the Demo's till keys show.
 class DemoTillStock implements TillStockPort {
-  DemoTillStock(this._ledger, this._groups, {this.ready, this.enoughFor});
+  DemoTillStock(this._ledger, this._groups, {this.enoughFor});
 
   final DemoStockLedger _ledger;
   final DemoItemGroups _groups;
-
-  /// #4812 -- what the business's seed still writes into the ledger (its deliveries): the keys wait for it, as the stock
-  /// pages do, so the first figure a key shows is the one it keeps (never 52, then 34 without a sale).
-  final Future<void>? ready;
 
   /// How many of an item made of others can be made; null when that cannot be said.
   final Future<int?> Function(String itemId)? enoughFor;
@@ -56,7 +52,6 @@ class DemoTillStock implements TillStockPort {
     String workspaceId, {
     String? tillId,
   }) async {
-    await ready;
     final out = <String, String>{};
     // #4812 -- what can be sold here: goods on the road are on no shelf yet, as the server counts them (1158)
     final places = await _ledger.placeConfigs();

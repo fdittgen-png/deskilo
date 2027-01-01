@@ -90,13 +90,6 @@ class DemoTills {
   /// Hands [money], the money of the business [key], its till: the return, the books and the figures read it there.
   void join(DemoSpaceKey key, DemoMoney money) => money.till = () => _tills.at(key).figures;
 
-  /// The business [key] of [fixture] with its till beside its money, whichever page asks first.
-  DemoSpaceParts spaceWithTill(DemoFixture fixture, DemoSpaceKey key) {
-    final space = fixture.space(key);
-    join(key, space.money);
-    return space;
-  }
-
   /// The till of the open business as [ref]'s container looks at it. Whatever a sale or its drawer asks of the person
   /// and the settings is handed over again each time: any port of the till may be the first a container reads.
   DemoTill of(Ref ref) {
@@ -195,9 +188,10 @@ DemoSpaces<DemoTill> demoTills(
   DemoFixture fixture,
   DemoSpaces<DemoTillDrawer> drawers,
 ) => demoSpacesOf((key) {
-  final country = fixture.workspaces.workspaces
-      .firstWhere((w) => w.id == key.id)
-      .countryCode;
+  // the business's own row: a business that no list shows yet has a till too, and keeps its row aside
+  final listed = fixture.space(key).workspaces.workspaces.where((w) => w.id == key.id).firstOrNull;
+  final row = listed ?? fixture.listings.firstWhere((l) => l.id == key.id).row!;
+  final country = row.countryCode;
   // #4369, #4614 -- one TSE for the till and its drawer
   final signer = drawers.at(key).tse = demoTseSignerFor(country);
   drawers.at(key).clock = () => fixture.seededAt; // #4819 signed cash on the Demo's day

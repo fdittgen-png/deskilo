@@ -10,6 +10,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart' show demoStudioSpaceId;
+import 'package:deskilo/core/demo/seed/demo_session_facts.dart' show demoBrightonStartsWith;
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments;
 import 'package:deskilo/features/sessions/domain/session_booking_refusal.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,7 +28,7 @@ void main() {
     final money = DemoMoney(clock: () => now)..services.addAll(demoBrightonAppointments);
     book = classBook(() => now);
     appointments = DemoAppointments(money, book);
-    await appointments.services(demoStudioSpaceId);
+    await appointments.bookBefore(demoStudioSpaceId, demoBrightonStartsWith(now));
   });
 
   const ws = demoStudioSpaceId;

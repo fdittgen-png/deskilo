@@ -6,7 +6,9 @@
 // appointments (demo_sessions.dart). The same clients are the desk's customers table, each with their late
 // cancellations and their no-shows.
 import '../demo_clock.dart' show demoAt, demoDateOf;
+import '../demo_space_ids.dart';
 import '../seed/demo_course_features.dart' show DeskCustomerBooking, DeskCustomers, DeskCustomersPort;
+import '../seed/demo_practice_seed.dart' show demoPracticeClients;
 
 /// The reference studio's returning clients: an id of today's rosters, a name, and how many days ago the practitioner
 /// last had them (null: never).
@@ -19,11 +21,15 @@ const List<({String id, String name, int? daysAgo})> _returning = [
 ];
 
 /// The returning clients on the Demo's day [now], each made by [make] from its id, name and the start of its last
-/// session with the practitioner (at 10:00, that many days ago).
+/// session with the practitioner (at 10:00, that many days ago). The practice's are its own clients.
 List<T> demoReturningClients<T>(
   DateTime now,
-  T Function({required String memberId, required String name, DateTime? lastWithMe}) make,
-) {
+  T Function({required String memberId, required String name, DateTime? lastWithMe}) make, {
+  String workspaceId = demoFirstSpaceId,
+}) {
+  if (workspaceId == demoPracticeSpaceId) {
+    return [for (final c in demoPracticeClients) make(memberId: c.id, name: c.name)];
+  }
   final today = demoDateOf(now);
   return [
     for (final c in _returning)

@@ -93,7 +93,7 @@ create_expense_schedule | request | the first answer is given again from command
 create_invoice | state | the business is locked; one invoice for a member, month and kind, by a unique key | supabase/tests/database/1010_a_write_sent_twice.sql
 create_invoice_receipted_v1 | request | the first answer is given again from financial_command_receipts | supabase/tests/database/209_invoice_create_settle_receipts.sql
 create_invoice_replacement_v1 | request | the first answer is given again from financial_command_receipts | supabase/tests/database/210_invoice_replacement_receipts.sql
-create_managed_member | request | the first answer is given again from command_request | supabase/tests/database/1581_a_second_press.sql
+create_managed_member | request | the first answer is given again from command_request | supabase/tests/database/1582_a_second_press.sql
 create_order_from_quote_v1 | state | the quote is locked; one order for a quote by a unique key | -
 create_organisation_house_once | request | the request id is unique in workspace_creation_requests, through create_workspace_once | supabase/tests/database/434_organisation_houses.sql
 create_replenishment_draft_v1 | request | the first answer is given again from purchase_requests | supabase/tests/database/498_stock_reorder.sql
@@ -200,11 +200,11 @@ reconcile_bank_line_out_v1 | state | the bank line is locked and its state refus
 reconcile_bank_line_refund_part_v1 | request | the request id is unique in bank_line_links, through bank_line_refund_core | -
 reconcile_bank_line_refund_v1 | request | the request id is unique in bank_line_links, through bank_line_refund_core | supabase/tests/database/1378_bank_line_without_bill.sql
 record_customer_quote_decision_v1 | state | the document is locked and its state refuses the repeat | -
-record_invoice_reminder | request | the first answer is given again from command_request | supabase/tests/database/1581_a_second_press.sql
+record_invoice_reminder | request | the first answer is given again from command_request | supabase/tests/database/1582_a_second_press.sql
 record_member_reimbursement_v1 | request | the first answer is given again from purchase_requests | scripts/reimbursement_offset_race.sh
 record_order_payment_v1 | request | the request id is unique in customer_order_payments | supabase/tests/database/865_order_advance.sql
 record_payment | request | the request id is kept on the row and answered again under a lock | supabase/tests/database/501_declared_payments_request_and_day.sql
-record_privacy_incident | request | the first answer is given again from command_request | supabase/tests/database/1581_a_second_press.sql
+record_privacy_incident | request | the first answer is given again from command_request | supabase/tests/database/1582_a_second_press.sql
 record_provider_fee_v1 | job | the message of the provider: the payment is locked and its state or its own number is kept once | supabase/tests/database/363_provider_settlements.sql
 record_provider_payout_v1 | job | the message of the provider: the payment is locked and its state or its own number is kept once | -
 record_provider_settlement_v1 | job | the message of the provider: the payment is locked and its state or its own number is kept once | -
@@ -228,9 +228,9 @@ remote_order_withdraw_v1 | same | sets what is given; a repeat sets the same | -
 reopen_bank_line_v1 | request | the request id is unique in bank_line_reopenings | supabase/tests/database/1378_bank_statement_counts.sql
 request_guest_visit | request | the request id is unique in guest_participations | supabase/tests/database/136_guest_participation.sql
 request_house_membership | state | an existing member is refused; one membership for a person, by a unique key | supabase/tests/database/437_organisation_house_membership.sql
-request_invoice_issue | request | the first answer is given again from financial_command_receipts; without an id a request that waits refuses the repeat | supabase/tests/database/1581_a_second_press.sql
+request_invoice_issue | request | the first answer is given again from financial_command_receipts; without an id a request that waits refuses the repeat | supabase/tests/database/1582_a_second_press.sql
 request_invoice_issue_v1 | request | the request id is unique in financial_command_receipts | supabase/tests/database/207_financial_command_receipts.sql
-request_invoice_void | request | the first answer is given again from financial_command_receipts; without an id a request that waits refuses the repeat | supabase/tests/database/1581_a_second_press.sql
+request_invoice_void | request | the first answer is given again from financial_command_receipts; without an id a request that waits refuses the repeat | supabase/tests/database/1582_a_second_press.sql
 request_invoice_void_v1 | request | the request id is unique in financial_command_receipts, through financial_subject_command_v1 | scripts/invoice_twice_race.sh
 request_invoice_writeoff | check | a request already waiting is refused, by a check without a lock: two at once file two requests | -
 request_matrix_change | same | writes no money, only a notice or a record in the events | supabase/tests/database/1516_role_changes_read_afterwards.sql
@@ -243,10 +243,10 @@ request_quota_extension | request | the first answer is given again from command
 request_refund | request | the request id is unique in financial_command_receipts, through request_refund_v1; an app that sends no id pays a part each time | supabase/tests/database/1570_money_twice.sql
 request_refund_v1 | request | the request id is unique in financial_command_receipts, through financial_subject_command_v1 | scripts/invoice_twice_race.sh
 request_reservation_deletion | same | the request before it expires, so one waits | supabase/tests/database/1010_a_write_sent_twice.sql
-request_role_change | request | the first answer is given again from command_request | supabase/tests/database/1581_a_second_press.sql
-request_subscription_change | request | the first answer is given again from command_request | supabase/tests/database/1581_a_second_press.sql
+request_role_change | request | the first answer is given again from command_request | supabase/tests/database/1582_a_second_press.sql
+request_subscription_change | request | the first answer is given again from command_request | supabase/tests/database/1582_a_second_press.sql
 request_usage_correction | check | a request already waiting is refused, by a check without a lock: two at once file two requests | -
-request_usage_record_delete | request | the first answer is given again from command_request | supabase/tests/database/1581_a_second_press.sql
+request_usage_record_delete | request | the first answer is given again from command_request | supabase/tests/database/1582_a_second_press.sql
 request_workspace_role | same | writes no money, only a notice or a record in the events | supabase/tests/database/1516_role_changes_read_afterwards.sql
 reschedule_appointment_once | request | the first answer is given again from session_requests | -
 reserve_session_room_once | request | the first answer is given again from session_requests, through session_room_reserve_core | -
@@ -265,12 +265,12 @@ revoke_kiosk_device_v1 | same | writes no money, only a notice or a record in th
 rollback_deployment | same | writes a configuration; its prices are settings | -
 save_bank_account_v1 | same | sets what is given; a repeat sets the same | -
 save_business_contract_v1 | request | the first answer is given again from purchase_requests | supabase/tests/database/862_business_contract.sql
-save_customer_order_draft_v1 | request | the first answer is given again from command_request | supabase/tests/database/1581_a_second_press.sql
-save_customer_quote_draft_v1 | request | the first answer is given again from command_request | supabase/tests/database/1581_a_second_press.sql
+save_customer_order_draft_v1 | request | the first answer is given again from command_request | supabase/tests/database/1582_a_second_press.sql
+save_customer_quote_draft_v1 | request | the first answer is given again from command_request | supabase/tests/database/1582_a_second_press.sql
 save_premises_lease_v1 | request | the first answer is given again from purchase_requests | -
 save_purchase_draft_v1 | request | the first answer is given again from purchase_requests | supabase/tests/database/206_purchases.sql
 save_purchase_order_v1 | request | the first answer is given again from purchase_requests, through save_purchase_order_core | -
-save_standalone_invoice_draft_v1 | request | the first answer is given again from command_request | supabase/tests/database/1581_a_second_press.sql
+save_standalone_invoice_draft_v1 | request | the first answer is given again from command_request | supabase/tests/database/1582_a_second_press.sql
 save_stock_reorder_point_v1 | request | the first answer is given again from purchase_requests | -
 schedule_member_pause | request | the request id is kept on the row and answered again under a lock | supabase/tests/database/425_dated_member_terms.sql
 schedule_member_share_change | request | the request id is kept on the row and answered again under a lock | supabase/tests/database/425_dated_member_terms.sql

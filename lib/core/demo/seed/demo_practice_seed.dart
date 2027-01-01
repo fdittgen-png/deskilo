@@ -64,6 +64,13 @@ String? demoPracticeClientName(String memberId) {
   return number == null || number < 1 || number > _clients ? null : demoCityPersonName(39 + number);
 }
 
+/// The practice's clients by member id with their names, the new one last.
+final demoPracticeClients = [
+  for (var number = 1; number <= _clients; number++)
+    (id: 'practice-member-$number', name: demoCityPersonName(39 + number)),
+  (id: demoPracticeNewClient, name: demoCityPersonName(40 + _clients)),
+];
+
 /// The practice's features: a new space's, the kind's profile applied on top
 /// (with the parents it needs), and the Overview it opens on.
 Map<String, bool> _practiceFlags() {
@@ -116,6 +123,8 @@ Workspace demoPracticeSpace() => Workspace(
   vatRegime: 'vat_registered',
   vatId: 'DE294718365',
   legalId: demoPracticeTradeRegister,
+  // the account number the German banks print as their example
+  paymentInstructions: const {'iban': 'DE89 3704 0044 0532 0130 00'},
   invoiceLegal: const {'registration': demoPracticeTradeRegister},
   branding: const {
     'seed_color': '#0F766E',
@@ -192,15 +201,11 @@ void seedPracticePeople(FakeWorkspaceRepository space) {
 /// Publish the two timed consultations from the practice's existing catalogue.
 /// Their names, prices and tax treatment stay those of its own invoices.
 void seedPracticePublicServices(DemoMoney money) {
-  const minutes = {'practice-service-0': 60, 'practice-service-4': 15};
-  for (var i = 0; i < money.services.length; i++) {
-    final duration = minutes[money.services[i].id];
-    if (duration == null) continue;
-    money.services[i] = money.services[i].copyWith(
-      durationMinutes: duration,
-      isPublic: true,
-    );
-  }
+  const shown = {'practice-service-0', 'practice-service-4'};
+  money.services.setAll(0, [
+    for (final service in money.services)
+      if (shown.contains(service.id)) service.copyWith(isPublic: true) else service,
+  ]);
 }
 
 /// What the practice invoices: a monthly advisory retainer and its own

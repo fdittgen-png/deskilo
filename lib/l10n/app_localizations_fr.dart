@@ -17449,7 +17449,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoExampleConsultancyWho =>
-      'En tant que membre d\'un cabinet de conseil';
+      'En tant que propriétaire d\'un cabinet de conseil';
 
   @override
   String get demoExampleCoworking => 'Réserver un bureau pour demain';
@@ -17484,13 +17484,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoExampleShop => 'Trouver et compter le stock';
 
   @override
-  String get demoExampleShopWho => 'En tant que membre d\'une épicerie';
+  String get demoExampleShopWho => 'En tant que propriétaire d\'une épicerie';
 
   @override
   String get demoExampleStudio => 'Planifier les cours de la semaine';
 
   @override
   String get demoExampleStudioWho => 'En tant que propriétaire d\'un studio';
+
+  @override
+  String get demoExamplesByTask => 'Autres exemples, par tâche';
 
   @override
   String get demoExamplesTitle => 'Ou commencez par un exemple';
@@ -65188,9 +65191,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionPlannerCancelDate => 'Annuler cette date';
-
-  @override
-  String get sessionPlannerCancelled => 'Annulée';
 
   @override
   String sessionPlannerChangeCancelled(String service, String date) {

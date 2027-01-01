@@ -48,15 +48,14 @@ void main() {
     await container.read(currentWorkspaceProvider.future);
     container.read(activeWorkspaceIdProvider.notifier).activate(_ws);
     port = container.read(goodsDeliveryPortProvider) as DemoGoodsDelivery;
-    await port.seeded;
     commands = container.read(standaloneInvoiceCommandsProvider) as DemoStandaloneInvoiceCommands;
     ledger = commands.goods! as DemoStockLedger;
     orders = container.read(customerOrderRepositoryProvider) as FakeCustomerOrderRepository;
     // an order reads whether deliveries are on once the business says so
     container.listen(customerOrderRepositoryProvider, (_, _) {});
     await untilReal(() async => !(orders.goodsLeaveWithInvoice?.call() ?? true), what: 'deliveries of their own');
-    await untilReal(() async => ledger.balance(_cable, _main).text == '1969', what: 'the seeded goods');
     opening = ledger.balance(_cable, _main);
+    expect(opening.text, '1969', reason: 'what the seed delivered and took back is done when the Demo opens');
   });
 
   /// How many metres of cable left the main store since the test began.

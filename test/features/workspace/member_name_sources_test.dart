@@ -45,7 +45,9 @@ void main() {
     final fixture = DemoFixture.build();
     final (demo, _) = await open();
     final workspace = await demo.read(currentWorkspaceProvider.future);
-    final own = await fixture.workspaces.fetchMemberNames(workspace!.id);
+    // a customer's row among the members has no name of its own
+    final own = {...await fixture.workspaces.fetchMemberNames(workspace!.id)}
+      ..removeWhere((_, name) => name.isEmpty);
     final container = ProviderContainer(overrides: [
       workspaceRepositoryProvider.overrideWithValue(fixture.workspaces),
       currentWorkspaceProvider.overrideWith((ref) async => workspace),

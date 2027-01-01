@@ -30,7 +30,6 @@ class DemoItemKpiRepository implements ItemKpiRepository {
     required this.services,
     required this.now,
     this.currency = 'EUR',
-    this.ready,
     this.madeOf,
     this.inStockUnit,
   });
@@ -41,9 +40,6 @@ class DemoItemKpiRepository implements ItemKpiRepository {
   /// A bought quantity in the unit the stock keeps the item in; null when the unit does not convert. Without it a bill
   /// counts in the unit of the stock already.
   final ExactQuantity? Function(String itemId, String unit, ExactQuantity quantity)? inStockUnit;
-
-  /// What the business's stock still writes into its money; the figures wait for it.
-  final Future<void>? ready;
 
   final FakePurchaseRepository purchases;
   final List<Invoice> Function() invoices;
@@ -70,7 +66,6 @@ class DemoItemKpiRepository implements ItemKpiRepository {
     required String fromMonth,
     required String toMonth,
   }) async {
-    await ready;
     bool inRange(String m) =>
         m.compareTo(fromMonth) >= 0 && m.compareTo(toMonth) <= 0;
     final names = {for (final s in services()) s.id: s.name};

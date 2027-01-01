@@ -115,7 +115,7 @@ class DemoTakeOns {
       documents: (kind) => _documents(key, kind),
       goods: goods == null
           ? null
-          : (config: goods.config, ledger: goods.ledger, operations: goods.operations, seeded: goods.seeded),
+          : (config: goods.config, ledger: goods.ledger, operations: goods.operations),
     );
   }
 }
