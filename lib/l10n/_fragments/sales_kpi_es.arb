@@ -1,6 +1,6 @@
 {
   "biSalesKindTitle": "Ventas por tipo",
-  "biSalesKindBasis": "{gross} con IVA, {lines} líneas en {invoices} facturas",
+  "biSalesKindBasis": "{gross} con IVA, {lines, plural, one{{lines} línea} other{{lines} líneas}} en {invoices, plural, one{{invoices} factura} other{{invoices} facturas}}",
   "biSalesKindDefinition": "Lo que vendieron las facturas del periodo, sin IVA, por tipo de línea. Los pagos y reembolsos de una factura no son ventas; un abono se resta. El mes es el de la factura.",
   "biSalesKindSubscription": "Suscripciones",
   "biSalesKindOverage": "Medias jornadas extra",

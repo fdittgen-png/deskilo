@@ -337,14 +337,11 @@
       }
     }
   },
-  "tillLotOnHand": "{quantity} {unit} on hand",
+  "tillLotOnHand": "{quantity} on hand",
   "@tillLotOnHand": {
-    "description": "#4366 what is on hand of a lot; quantity arrives formatted in the reader's number format",
+    "description": "#4366 what is on hand of a lot; quantity arrives formatted in the reader's number format; quantity arrives with its unit",
     "placeholders": {
       "quantity": {
-        "type": "String"
-      },
-      "unit": {
         "type": "String"
       }
     }

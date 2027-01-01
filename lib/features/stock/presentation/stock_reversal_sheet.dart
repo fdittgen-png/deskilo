@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show Consumer;
 import '../../../core/help/help_anchors_money.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
+import '../../../core/i18n/stock_quantity_text.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
@@ -117,8 +118,9 @@ class _ReversalDraft {
   String get locale => format.locale;
   final FormControllers fields;
 
-  /// The unit of the goods in the reader's language.
-  String _unit(AppLocalizations l10n) => stockUnitWord(l10n, source.unit);
+  /// [quantity] of the goods with their unit.
+  String _shown(AppLocalizations l10n, ExactQuantity quantity) =>
+      stockQuantityText(l10n, quantity, format.shownQuantity(quantity), source.unit, word: stockUnitWord(l10n, source.unit));
 
   /// The quantity as it is typed.
   TextEditingController get _typed => fields['quantity'];
@@ -148,7 +150,7 @@ class _ReversalDraft {
   /// How much of the goods may be sent again, because the buyer accepted the others. Of a line that is delivered whole only
   /// nothing goes again once the buyer accepted any of it.
   String _acceptedText(AppLocalizations l10n, ExactQuantity most) => switch (most > ExactQuantity.zero) {
-    true => l10n.stockReversalAgainAccepted(format.shownQuantity(most), _unit(l10n)),
+    true => l10n.stockReversalAgainAccepted(_shown(l10n, most)),
     false when allows.againWhole => l10n.stockReversalAgainWholeAccepted,
     false => l10n.stockReversalAgainAllAccepted,
   };
@@ -163,7 +165,7 @@ class _ReversalDraft {
       if (needsPlace && place == null) 'place': l10n.stockRequiredPlace,
       if (day == null) 'day': _dayText(l10n),
       if (q == null || q <= ExactQuantity.zero) 'quantity': stockRefusalText(l10n, StockRefusal.quantityInvalid),
-      if (q != null && q > allows.remaining) 'quantity': l10n.stockReversalMoreThanRemains(format.shownQuantity(allows.remaining), _unit(l10n)),
+      if (q != null && q > allows.remaining) 'quantity': l10n.stockReversalMoreThanRemains(_shown(l10n, allows.remaining)),
       if (asksAgain && again == null) _answer: l10n.stockReversalAgainMissing,
       if (tooMuchAgain) _answer: _acceptedText(l10n, allows.againMost!),
     };
@@ -273,8 +275,7 @@ class _ReversalDraft {
             key: const ValueKey('stock-reversal-source'),
             l10n.stockReversalSource(
               source.itemLabel,
-              format.shownQuantity(source.quantity),
-              _unit(l10n),
+              _shown(l10n, source.quantity),
               words[source.fromLocationId] ?? source.fromLocationCode,
               stockMovementTo(l10n, source, words),
             ),
@@ -287,7 +288,7 @@ class _ReversalDraft {
         key: const ValueKey('stock-reversal-remaining'),
         allows.fullyReversed
             ? l10n.stockReversalFully
-            : l10n.stockReversalRemaining(appFormatOf(context).shownQuantity(allows.remaining), _unit(l10n), appFormatOf(context).shownQuantity(allows.reversed)),
+            : l10n.stockReversalRemaining(_shown(l10n, allows.remaining), appFormatOf(context).shownQuantity(allows.reversed)),
         style: theme,
       ),
       const FormGap(),
@@ -325,7 +326,7 @@ class _ReversalDraft {
         key: const ValueKey('stock-reversal-quantity'),
         controller: _typed,
         fieldKey: 'quantity',
-        label: l10n.stockMoveQuantity(_unit(l10n)),
+        label: l10n.stockMoveQuantity(stockUnitWord(l10n, source.unit)),
       ),
       const FormGap(),
       if (asksAgain)

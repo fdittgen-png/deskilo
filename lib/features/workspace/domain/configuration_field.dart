@@ -73,6 +73,7 @@ const _partOfTable = <String, DeploymentEntity?>{
   'business_settings': DeploymentEntity.businessSettings,
   'session_settings': DeploymentEntity.sessionSettings,
   'sites': DeploymentEntity.sites,
+  'number_sequences': DeploymentEntity.numberSequences,
 };
 
 /// The part of a configuration the rows of [table] belong to; null for a table this app does not know.

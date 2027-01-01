@@ -55,19 +55,25 @@
   "@biComparisonUnqualified": {
     "description": "Shown as a text in bi module section (workspace)."
   },
-  "biSeatHoursFree": "{hours} unreserved seat-hours",
+  "biSeatHoursFree": "{count, plural, one{{hours} unreserved seat-hour} other{{hours} unreserved seat-hours}}",
   "@biSeatHoursFree": {
-    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).",
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
     }
   },
-  "biSeatHoursBlocked": "{hours} blocked seat-hours",
+  "biSeatHoursBlocked": "{count, plural, one{{hours} blocked seat-hour} other{{hours} blocked seat-hours}}",
   "@biSeatHoursBlocked": {
-    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).",
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }

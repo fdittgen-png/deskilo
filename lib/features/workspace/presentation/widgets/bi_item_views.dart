@@ -34,7 +34,7 @@ final itemModuleViews = <String, BiModuleView>{
     title: (l10n) => l10n.biItemPricesTitle,
     value: biMoneyCell,
     basis: (m, l10n, locale) => switch (_kpi(m)) {
-      final k? => l10n.biItemPricesBasis('${k.itemLines}', '${k.itemCount}'),
+      final k? => l10n.biItemPricesBasis(k.itemLines, k.itemCount),
       null => '',
     },
     note: (m, l10n, locale) => _meaning(m, l10n).firstOrNull,

@@ -73,12 +73,12 @@
       }
     }
   },
-  "stockExpiryCut": "El informe se corta en {rows} filas: acote la fecha, el lugar o el grupo.",
+  "stockExpiryCut": "El informe se corta en {rows, plural, one{{rows} fila} other{{rows} filas}}: acote la fecha, el lugar o el grupo.",
   "@stockExpiryCut": {
     "description": "#4431 the expiry report",
     "placeholders": {
       "rows": {
-        "type": "String"
+        "type": "int"
       }
     }
   },

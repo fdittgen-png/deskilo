@@ -20,7 +20,7 @@
   "@vatDeclPeriodHint": {
     "description": "#2357 VAT period locks: vatDeclPeriodHint"
   },
-  "vatDeclPeriodNote": "Periodicità: {period}. Può modificarla in Identità legale e fatturazione elettronica.",
+  "vatDeclPeriodNote": "DesKilo prepara la dichiarazione; la presenta l’attività stessa. Periodicità: {period}. Può modificarla in Identità legale e fatturazione elettronica.",
   "@vatDeclPeriodNote": {
     "description": "#2357 VAT period locks: vatDeclPeriodNote",
     "placeholders": {

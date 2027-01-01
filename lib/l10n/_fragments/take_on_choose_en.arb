@@ -267,7 +267,7 @@
   },
   "takeOnFileTooManyOf": "The file has {rows} lines, and at most {max} are taken at once. Split it into several files.",
   "@takeOnFileTooManyOf": {
-    "description": "the server refuses a file with too many lines and names how many it takes",
+    "description": "the server refuses a file with too many lines and names how many it takes; said only above the limit, which is above one [not a count: rows]",
     "placeholders": {
       "rows": {
         "type": "String"

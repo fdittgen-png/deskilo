@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/lexicon.dart';
@@ -264,7 +265,7 @@ class SpaceActFormState extends State<SpaceActForm> {
   /// The rule the derived window follows, spelled out — the settings
   /// ARE the explanation ("include the settings on which base the
   /// check-in must be done").
-  String _basisLine(AppLocalizations l10n, MaterialLocalizations time) {
+  String _basisLine(AppLocalizations l10n, AppFormat format) {
     final granularityLabel = switch (widget.granularity) {
       BookingGranularity.flexible =>
         l10n.availabilityGranularityFlexible,
@@ -284,8 +285,7 @@ class SpaceActFormState extends State<SpaceActForm> {
         l10n.availabilityGranularityHours,
     };
     String range(({DateTime start, DateTime end}) w) =>
-        '${time.formatTimeOfDay(TimeOfDay.fromDateTime(w.start))}–'
-        '${time.formatTimeOfDay(TimeOfDay.fromDateTime(w.end))}';
+        '${format.wallTime(w.start)}–${format.wallTime(w.end)}';
     final now = _now;
     final hours = widget.granularity == BookingGranularity.halfDay
         ? '${range(HalfDayWindows.morningAt(now))} / '
@@ -314,7 +314,7 @@ class SpaceActFormState extends State<SpaceActForm> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final timeLabel = MaterialLocalizations.of(context);
+    final format = appFormatOf(context);
     final prefix = widget.keyPrefix;
     final booksWindow = _action != SpaceAction.checkOut;
     final offerCheckIn =
@@ -401,7 +401,7 @@ class SpaceActFormState extends State<SpaceActForm> {
                         : () => _pickTime(isStart: true),
                     label: Text(
                       l10n.planFromTermTime(lexiconText(context, key: 'planFromLabel', fallback: l10n.planFromLabel),
-                          timeLabel.formatTimeOfDay(TimeOfDay.fromDateTime(_start))),
+                          format.wallTime(_start)),
                     ),
                   ),
                 ),
@@ -413,7 +413,7 @@ class SpaceActFormState extends State<SpaceActForm> {
                     onPressed: () => _pickTime(isStart: false),
                     label: Text(
                       l10n.planToTime(
-                          timeLabel.formatTimeOfDay(TimeOfDay.fromDateTime(_end))),
+                          format.wallTime(_end)),
                     ),
                   ),
                 ),
@@ -421,7 +421,7 @@ class SpaceActFormState extends State<SpaceActForm> {
             ),
           _abovePeriod(prefix, l10n),
           Text(
-            bookingRangeText(context, appFormatOf(context), l10n, _start, _end),
+            bookingRangeText(context, format, l10n, _start, _end),
             key: ValueKey('$prefix-period-range'),
             style: theme.textTheme.bodyMedium?.emphasised,
           ),
@@ -458,7 +458,7 @@ class SpaceActFormState extends State<SpaceActForm> {
           const SizedBox(height: AppSpacing.xs),
           // The rule behind the numbers — settings transparency.
           Text(
-            _basisLine(l10n, timeLabel),
+            _basisLine(l10n, format),
             key: ValueKey('$prefix-basis'),
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,

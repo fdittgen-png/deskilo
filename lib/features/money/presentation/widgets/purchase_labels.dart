@@ -105,9 +105,17 @@ String purchaseQuantityInUnit(AppLocalizations l10n, AppFormat format, ExactQuan
 /// number; [shown] alone where the unit is not said.
 String quantityWithUnit(AppLocalizations l10n, ExactQuantity quantity, String unit, {required String shown}) {
   if (unit.isEmpty) return shown;
-  return composerUnitQuantity(l10n, unit, quantity.micro / _oneInMicro) ??
+  return composerUnitQuantity(l10n, unit, quantity.micro / _oneInMicro, shown: shown) ??
       l10n.purchaseOrderQuantityInUnit(shown, lineUnitName(l10n, code: unit));
 }
+
+/// [quantity], kept as text, with the word of its [unit] in its number: "36 pieces", "2.5 kg". A text that is no quantity
+/// is shown as it is, never dropped.
+String quantityTextInUnit(AppLocalizations l10n, AppFormat format, String quantity, String unit) =>
+    switch (ExactQuantity.tryParse(quantity).value) {
+      final exact? => purchaseQuantityInUnit(l10n, format, exact, unit),
+      null => [quantity, if (unit.isNotEmpty) lineUnitName(l10n, code: unit)].where((part) => part.isNotEmpty).join(' '),
+    };
 
 /// One whole unit in the millionths a quantity is kept in.
 final BigInt _oneInMicro = BigInt.from(10).pow(exactQuantityScale);

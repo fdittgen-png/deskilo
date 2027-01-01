@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/help/guide_site.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -130,8 +131,7 @@ class _PendingApprovalScreenState extends ConsumerState<PendingApprovalScreen> {
                   ),
                 if (checked != null)
                   Text(
-                    l10n.pendingLastChecked(MaterialLocalizations.of(context)
-                            .formatTimeOfDay(TimeOfDay.fromDateTime(checked))),
+                    l10n.pendingLastChecked(appFormatOf(context).time(checked)),
                     key: const ValueKey('pending-last-checked'),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodySmall,

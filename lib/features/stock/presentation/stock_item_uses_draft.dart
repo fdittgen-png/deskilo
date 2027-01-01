@@ -22,10 +22,12 @@ import '../domain/stock_page.dart';
 import '../domain/stock_reorder.dart';
 import '../domain/stock_variants.dart';
 import 'item_composition_draft.dart';
+import 'item_group_text.dart' show itemGroupValueText;
 import 'stock_item_form_setup.dart';
 import 'stock_item_group_draft.dart';
 import 'stock_item_reorder_fields.dart';
 import 'stock_item_settings_draft.dart';
+import 'stock_place_text.dart' show stockUnitWord;
 import 'stock_variants_draft.dart';
 
 /// What is done with an item, beside selling and buying it.
@@ -86,6 +88,9 @@ class StockItemUsesSetup {
 /// The item whose uses are shown, as the form was opened with it: its id is empty while it is not made, [stored] is null then
 /// and where its further parts are not known. [unitCodes] are the units and [currency] the money its packs are typed in.
 typedef StockItemOfUses = ({String itemId, String unit, Set<String> unitCodes, String currency, StockItemConfig? config, StockItemMore? stored});
+
+/// One use of an item somebody else changed, with what is stored of it now in the reader's words.
+typedef StockItemUseTold = ({StockItemUse use, String Function(AppLocalizations l10n) now});
 
 /// The uses of one open form.
 class StockItemUsesDraft {
@@ -343,14 +348,14 @@ class StockItemUsesDraft {
   static String refusedKey(StockItemUse use) => 'use.${use.name}';
 
   /// Somebody else changed the parts from [before] to [now]: rows nobody touched here take what is stored now, touched ones
-  /// stay. [made] is what the item is made of now. Answers what is stored now of each use they changed.
-  Future<List<({StockItemUse use, String now})>> takeOver(StockItemMore before, StockItemMore now, {ItemComposition? made}) async {
+  /// stay. [made] is what the item is made of now. Answers what is stored now of each use they changed, in words.
+  Future<List<StockItemUseTold>> takeOver(StockItemMore before, StockItemMore now, {ItemComposition? made}) async {
     final mine = more;
-    final told = <({StockItemUse use, String now})>[];
+    final told = <StockItemUseTold>[];
     String packs(StockItemMore m) => StockItemMore(units: m.units, codes: m.codes).settingsWords;
     stored = now;
     if ((before.tracking, before.shelfLifeDays) != (now.tracking, now.shelfLifeDays)) {
-      told.add((use: StockItemUse.lots, now: now.tracking));
+      told.add((use: StockItemUse.lots, now: (l10n) => itemGroupValueText(l10n, format, ItemGroupParam.tracking.wire, now.tracking)));
       if ((mine.tracking, mine.shelfLifeDays) == (before.tracking, before.shelfLifeDays)) {
         settings.tracking = now.tracking;
         settings.shelfLife.text = now.shelfLifeDays?.toString() ?? '';
@@ -358,14 +363,14 @@ class StockItemUsesDraft {
       }
     }
     if (packs(before) != packs(now)) {
-      told.add((use: StockItemUse.packs, now: [for (final u in now.units) '${u.unit} (${u.factorDen == 1 ? u.factorNum : '${u.factorNum}/${u.factorDen}'})', for (final c in now.codes) c.code].join(', ')));
+      told.add((use: StockItemUse.packs, now: (l10n) => [for (final u in now.units) '${stockUnitWord(l10n, u.unit)} (${u.factorDen == 1 ? u.factorNum : '${u.factorNum}/${u.factorDen}'})', for (final c in now.codes) c.code].join(', ')));
       if (packs(mine) == packs(before)) {
         settings.takeRows(now.units, now.codes);
         _follow(StockItemUse.packs);
       }
     }
     if (before.variantWords != now.variantWords) {
-      told.add((use: StockItemUse.variants, now: now.variants.map((v) => v.label).join(', ')));
+      told.add((use: StockItemUse.variants, now: (l10n) => now.variants.map((v) => v.label).join(', ')));
       if (mine.variantWords == before.variantWords) {
         variants?.takeRows(now.variants);
         _follow(StockItemUse.variants);
@@ -373,7 +378,7 @@ class StockItemUsesDraft {
       }
     }
     if (before.componentWords != now.componentWords) {
-      told.add((use: StockItemUse.components, now: [for (final p in made?.parts ?? const <CompositionPart>[]) '${p.itemName} (${format.quantity(p.quantity)})'].join(', '))); // empty-ok: nothing is left of them
+      told.add((use: StockItemUse.components, now: (l10n) => [for (final p in made?.parts ?? const <CompositionPart>[]) '${p.itemName} (${format.quantity(p.quantity)})'].join(', '))); // empty-ok: nothing is left of them
       await _takeComponents(made, untouched: mine.componentWords == before.componentWords);
     }
     return told;

@@ -4,7 +4,6 @@
 // says: a state, what was ordered, where it came from, a refusal, an amount and a
 // date. Pure over the localizations: the screens only place them.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
@@ -12,7 +11,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/service_fulfilment.dart';
-import '../standalone/line_unit_text.dart';
+import '../widgets/purchase_labels.dart';
 
 /// The state a person reads.
 String engagementStateLabel(AppLocalizations l10n, FulfilmentState state) =>
@@ -44,14 +43,9 @@ StatusChip engagementStateChip(AppLocalizations l10n, FulfilmentState state, {Ke
   },
 );
 
-/// How much was ordered, in the reader's number format and the unit by its name: "1,5 h" to a French reader.
-String engagementQuantity(BuildContext context, FulfilmentScope scope) {
-  final unit = scope.unit.isEmpty ? null : lineUnitName(context.l10n, code: scope.unit);
-  final exact = ExactQuantity.tryParse(scope.quantity).value;
-  // a quantity that is no plain decimal is shown as it was stored, never dropped
-  if (exact == null) return [scope.quantity, ?unit].where((p) => p.isNotEmpty).join(' ');
-  return appFormatOf(context).quantity(exact, unit: unit);
-}
+/// How much was ordered, in the reader's number format and the unit in its number: "1,5 heure" to a French reader.
+String engagementQuantity(BuildContext context, FulfilmentScope scope) =>
+    quantityTextInUnit(context.l10n, appFormatOf(context), scope.quantity, scope.unit);
 
 /// What was ordered: "3 session · Coaching".
 String engagementScopeLine(BuildContext context, FulfilmentScope scope) => [

@@ -10,6 +10,7 @@ import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2.121.0";
 import { stripeFeeOf } from "../_shared/provider_settlement.ts";
 import { attachOrder, INTENT_KEY, intentIdOf, provisionalIntent } from "../_shared/provisional_intent.ts";
+import { stripeApi } from "../_shared/stripe_adjustments.ts";
 import { handlePayout, isPayoutEvent } from "./payout.ts";
 import { handleReversal, ignoresTestEvent, isReversalEvent } from "./reversal.ts";
 import { tookLate } from "../_shared/late_payment.ts";
@@ -88,24 +89,25 @@ async function apiKey(
 /** #2380 -- what Stripe kept of a paid payment: the balance transaction of
  * the payment intent's latest charge, read once with the workspace's own key.
  * Null when Stripe has no balance transaction for it yet (a delayed method
- * reports it later: the settlement events come again) or refuses the key (4xx
- * but 429: permanent, logged). Throws on a transient failure (429, 5xx, the
- * network), so the webhook answers 5xx and Stripe redelivers. */
+ * reports it later: the settlement events come again) or does not let the key
+ * read it (4xx but 401 and 429: permanent, logged). Throws on a transient
+ * failure (429, 5xx, the network) and on a key Stripe does not know (401), which
+ * is to be replaced, so the webhook answers 5xx and Stripe redelivers. */
 async function stripeBalanceTransaction(
   deps: Deps,
   key: string,
   paymentIntent: string,
 ): Promise<unknown> {
   const res = await (deps.fetch ?? fetch)(
-    `https://api.stripe.com/v1/payment_intents/${encodeURIComponent(paymentIntent)}` +
+    `${stripeApi(deps.env)}/v1/payment_intents/${encodeURIComponent(paymentIntent)}` +
       "?expand[]=latest_charge.balance_transaction",
     { headers: { Authorization: `Bearer ${key}` } },
   );
   // A refusal of the key (403 restricted, 404 a platform key for another
   // account) is permanent: retrying every paid event would end with Stripe
   // disabling this endpoint. It is logged and the fee stays unrecorded; only a
-  // transient failure (429, 5xx, the network) is retried.
-  if (res.status >= 400 && res.status < 500 && res.status !== 429) {
+  // transient failure (429, 5xx, the network) and a key to replace are retried.
+  if (res.status >= 400 && res.status < 500 && res.status !== 401 && res.status !== 429) {
     logLine("error", FN, "fee_unavailable", { status: res.status });
     return null;
   }
@@ -351,23 +353,26 @@ export async function handle(
     if (paymentIntent) {
       try {
         const key = await apiKey(admin, intent.workspace_id, deps.env);
-        if (key) {
-          const fee = stripeFeeOf(
-            await stripeBalanceTransaction(deps, key, paymentIntent),
-          );
-          if (fee) {
-            const recorded = await admin.rpc("record_provider_fee_v1", {
-              p_provider: "stripe",
-              p_order_id: sessionId,
-              p_fee_cents: fee.feeCents,
-              p_net_cents: fee.netCents,
-              p_currency: fee.currency,
-              p_transaction_id: fee.transactionId,
-            });
-            if (recorded.error) {
-              logLine("error", FN, "fee_record_failed", { error: describeError(recorded.error) });
-              return new Response("fee_record_failed", { status: 500 });
-            }
+        if (!key) {
+          // The settlement stands; the fee is read when Stripe sends the message again and the key is back.
+          logLine("info", FN, "no_api_key_for_the_fee");
+          return new Response(NOT_READY, { status: 503 });
+        }
+        const fee = stripeFeeOf(
+          await stripeBalanceTransaction(deps, key, paymentIntent),
+        );
+        if (fee) {
+          const recorded = await admin.rpc("record_provider_fee_v1", {
+            p_provider: "stripe",
+            p_order_id: sessionId,
+            p_fee_cents: fee.feeCents,
+            p_net_cents: fee.netCents,
+            p_currency: fee.currency,
+            p_transaction_id: fee.transactionId,
+          });
+          if (recorded.error) {
+            logLine("error", FN, "fee_record_failed", { error: describeError(recorded.error) });
+            return new Response("fee_record_failed", { status: 500 });
           }
         }
       } catch (e) {

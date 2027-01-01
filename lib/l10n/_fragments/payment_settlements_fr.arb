@@ -1,6 +1,6 @@
 {
   "payConfigSettlementsFetch": "Récupérer les versements",
-  "payConfigSettlementsFetched": "{count} versements enregistrés",
+  "payConfigSettlementsFetched": "{count, plural, one{{count} versement enregistré} other{{count} versements enregistrés}}",
   "payConfigSettlementsReviewTitle": "Relevés de versement à vérifier",
   "payConfigSettlementCostsChanged": "{settlement} : le prestataire a modifié ses frais après son enregistrement. Rien du nouveau relevé n'a été comptabilisé.",
   "payConfigSettlementAmountChanged": "{settlement} : le prestataire a modifié son montant après son enregistrement. Rien du nouveau relevé n'a été comptabilisé.",

@@ -9,7 +9,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
-import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -29,6 +28,7 @@ import '../domain/stock_config.dart';
 import '../providers/stock_providers.dart';
 import 'handling_unit_sheets.dart';
 import 'stock_config_text.dart';
+import 'stock_place_text.dart';
 import 'stock_read_failed.dart';
 import 'stock_sheet_opener.dart';
 
@@ -253,7 +253,7 @@ class _UnitContent extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             title: Text(l.itemName),
             subtitle: Text([if (l.lotCode.isNotEmpty) l.lotCode, for (final p in l.pieces) if (p.tag.isNotEmpty) p.tag].join(' · ')),
-            trailing: Text('${appFormatOf(context).shownQuantity(l.quantity)} ${l.unit}'),
+            trailing: Text(stockQuantityShown(context, l.quantity, l.unit)),
           ),
         for (final c in d.children) ListTile(contentPadding: EdgeInsets.zero, title: Text(c.code), subtitle: Text(l10n.stockUnitNestedIn(d.unit.code))),
       ],

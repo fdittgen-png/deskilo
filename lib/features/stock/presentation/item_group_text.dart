@@ -2,9 +2,13 @@
 //
 // #4361 (G12) -- the words of item groups: a parameter's name, a value as a person reads it, a group in one line,
 // and why an item was skipped. What a refused command says is the stock's one wording (stock_config_text.dart).
+// A line names the setting and says its value: a unit by its word, an amount as money, a factor as one number.
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/rate_format.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/presentation/standalone/line_unit_text.dart' show lineUnitName;
 import '../domain/item_groups.dart';
+import '../domain/price_proposal.dart' show priceRoundingMinor;
 import '../domain/purchase_factor.dart';
 import 'item_group_units.dart';
 import 'label_format_field.dart';
@@ -40,9 +44,15 @@ String itemGroupParamLabel(AppLocalizations l10n, String param) => switch (ItemG
   ItemGroupParam.unknown => groupUnitParamLabel(l10n, param) ?? param,
 };
 
+/// The settings of a group that are a unit, and those that are an amount.
+final _units = {ItemGroupParam.inventoryUnit.wire, groupParamPurchaseUnit, groupParamSaleUnit, groupParamReceiveUnit};
+const _amounts = {groupParamSalePrice, groupParamDepositMinor};
+
 /// A value of [param] as a person reads it; null is "not set".
-String itemGroupValueText(AppLocalizations l10n, String param, Object? value) {
+String itemGroupValueText(AppLocalizations l10n, AppFormat format, String param, Object? value) {
   if (value == null) return l10n.itemGroupNotSet;
+  if (_units.contains(param)) return lineUnitName(l10n, code: '$value');
+  if (_amounts.contains(param)) return format.money((value as num).toInt());
   return switch (ItemGroupParam.of(param)) {
     ItemGroupParam.tracking => switch (ItemTracking.of(value)) {
       ItemTracking.lot => l10n.stockEditTrackingLot,
@@ -60,7 +70,7 @@ String itemGroupValueText(AppLocalizations l10n, String param, Object? value) {
       ItemSupplyClass.property => l10n.itemGroupSupplyProperty,
       ItemSupplyClass.general => l10n.itemGroupSupplyGeneral,
     },
-    ItemGroupParam.priceRounding => value == itemPriceRoundingNone ? l10n.itemGroupRoundingNone : '$value',
+    ItemGroupParam.priceRounding => itemGroupRoundingText(l10n, format, '$value'),
     ItemGroupParam.targetMargin => ratePercentText((value as num) / 100, locale: l10n.localeName),
     ItemGroupParam.saleVat || ItemGroupParam.purchaseVat || ItemGroupParam.homeZone || ItemGroupParam.depositItem =>
       l10n.itemGroupSet,
@@ -69,24 +79,33 @@ String itemGroupValueText(AppLocalizations l10n, String param, Object? value) {
   };
 }
 
-/// A group's own settings in one line.
-String itemGroupSummary(AppLocalizations l10n, ItemGroup g) => [
-  for (final p in itemGroupEditable)
-    if (g.params[p] != null) l10n.labelWithValue(itemGroupParamLabel(l10n, p), itemGroupValueText(l10n, p, g.params[p])),
-  for (final p in [...itemGroupUnits, ...itemGroupProposals])
-    // the factor is one number: its numerator speaks for the pair
-    if (g.params[p] != null && p != groupParamPurchaseFactorDen && p != groupParamSaleFactorDen) l10n.labelWithValue(itemGroupParamLabel(l10n, p), _proposalText(l10n, g, p)),
-].join(' · ');
+/// A price rounding by its name: none, or the step as the member writes a number with two decimals; one this app does not
+/// know is shown as it is.
+String itemGroupRoundingText(AppLocalizations l10n, AppFormat format, String rounding) {
+  if (rounding == itemPriceRoundingNone) return l10n.itemGroupRoundingNone;
+  final hundredths = priceRoundingMinor(rounding, 100);
+  return hundredths == null ? rounding : format.number(hundredths / 100, decimals: 2);
+}
 
-/// A proposal of [g] as a person reads it: the factor as one number or a fraction, the home zone as set.
-String _proposalText(AppLocalizations l10n, ItemGroup g, String p) => switch (p) {
-  groupParamPurchaseFactorNum => purchaseFactorText((g.params[p]! as num).toInt(), ((g.params[groupParamPurchaseFactorDen] ?? 1) as num).toInt()),
-  groupParamSaleFactorNum => purchaseFactorText((g.params[p]! as num).toInt(), ((g.params[groupParamSaleFactorDen] ?? 1) as num).toInt()),
-  _ => switch (ItemGroupParam.of(p)) {
-    ItemGroupParam.homeZone || ItemGroupParam.targetMargin || ItemGroupParam.priceRounding => itemGroupValueText(l10n, p, g.params[p]),
-    _ => '${g.params[p]}',
-  },
-};
+const _factorNum = '_factor_num', _factorDen = '_factor_den';
+
+/// The setting [param] with its value, both in words, or null for the second half of a factor: a factor is one number,
+/// told with its first half. [valueOf] gives the value of a setting of the same group.
+String? itemGroupSettingText(AppLocalizations l10n, AppFormat format, String param, Object? Function(String param) valueOf) {
+  if (param.endsWith(_factorDen)) return null;
+  final value = switch (valueOf(param)) {
+    final num first when param.endsWith(_factorNum) =>
+      purchaseFactorText(first.toInt(), (valueOf(param.replaceFirst(_factorNum, _factorDen)) as num? ?? 1).toInt()),
+    final value => itemGroupValueText(l10n, format, param, value),
+  };
+  return l10n.labelWithValue(itemGroupParamLabel(l10n, param), value);
+}
+
+/// A group's own settings in one line.
+String itemGroupSummary(AppLocalizations l10n, AppFormat format, ItemGroup g) => [
+  for (final p in [...itemGroupEditable, ...itemGroupUnits, ...itemGroupProposals])
+    if (g.params[p] != null) ?itemGroupSettingText(l10n, format, p, (p) => g.params[p]),
+].join(' · ');
 
 /// What a skipped item's reason says.
 String itemGroupReasonText(AppLocalizations l10n, String reason) => switch (ItemGroupSkipReason.of(reason)) {

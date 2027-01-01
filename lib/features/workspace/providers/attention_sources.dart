@@ -5,6 +5,7 @@
 // workspace names the seam and composes the answers; lib/app hands the
 // sources in (attention_wiring.dart), as it does the Overview's Today cards,
 // so the workspace imports none of the features that own the data.
+import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
@@ -63,6 +64,14 @@ class AttentionSource {
 final attentionSourcesProvider = Provider<List<AttentionSource>>(
   (ref) => const [],
 );
+
+/// What the line of a waiting decision asks, in words; null when it is no decision, or its request does not say enough
+/// for a question.
+typedef AttentionQuestion = String? Function(BuildContext context, WidgetRef ref, Attention item);
+
+/// The questions of the decisions, which the app gives as it gives the sources. Without them a line says the kind of its
+/// decision.
+final attentionQuestionProvider = Provider<AttentionQuestion>((ref) => (_, _, _) => null);
 
 /// The lines of [source] for a person with [features] and [held]: none when
 /// the source is closed to them (its read is not called), its lines stamped

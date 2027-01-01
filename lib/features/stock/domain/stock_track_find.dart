@@ -7,6 +7,7 @@
 // says when there were more.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'optional_code_read.dart';
 import 'stock_trace_chain.dart';
 
 /// A lot the code names.
@@ -36,8 +37,8 @@ class TrackFindLot {
       id: r.string('id'),
       itemId: r.string('item_id'),
       item: r.stringOr('item'),
-      code: r.stringOrNull('code'),
-      labelCode: r.stringOrNull('label_code'),
+      code: r.codeOrNull('code'),
+      labelCode: r.codeOrNull('label_code'),
       expiresOn: expires == null ? null : DateTime.parse(expires),
     );
   }

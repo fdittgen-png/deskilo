@@ -94,7 +94,7 @@ String settingValueText(BuildContext context, SettingDefinition d, Object? value
   final l10n = context.l10n;
   if (isMinorMoneySetting(d) && value is num) return appFormatOf(context).money(value.toInt());
   final shown = d.type == SettingType.choice ? settingChoiceLabel(l10n, d.key, '$value') : _plainSettingValue(context, value);
-  final unit = settingUnitLabel(l10n, d.shownUnit);
+  final unit = settingUnitLabel(l10n, d.shownUnit, value is num ? value : null);
   // the unit of a text names what is typed (an address), and says nothing beside it
   return unit.isEmpty || shown.isEmpty || d.type == SettingType.text ? shown : l10n.settingValueWithUnit(shown, unit);
 }

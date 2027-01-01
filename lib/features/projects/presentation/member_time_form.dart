@@ -429,7 +429,10 @@ class _StartField extends StatelessWidget {
               child: TextButton.icon(
                 key: const ValueKey('member-time-at'),
                 icon: const Icon(Icons.schedule_outlined),
-                label: Text(editor.at?.format(context) ?? l10n.projectsStartOptional),
+                label: Text(switch (editor.at) {
+                  final at? => appFormatOf(context).timeOfDay(at.hour * 60 + at.minute),
+                  null => l10n.projectsStartOptional,
+                }),
                 onPressed: () async {
                   final chosen = await pickMemberTimeStart(context, editor.at);
                   if (chosen != null && context.mounted) _keep(context, chosen);

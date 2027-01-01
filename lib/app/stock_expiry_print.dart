@@ -7,8 +7,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/format/decimal_input.dart';
 import '../core/i18n/format_controller.dart';
+import '../core/i18n/stock_quantity_text.dart';
 import '../core/l10n/context_l10n.dart';
 import '../core/time/clock.dart';
 import '../core/ui/print_or_retry.dart';
@@ -17,6 +17,7 @@ import '../features/money/presentation/invoice_documents.dart';
 import '../features/money/presentation/report_actions.dart';
 import '../features/stock/domain/stock_expiry.dart';
 import '../features/stock/presentation/stock_expiry_printer.dart';
+import '../features/stock/presentation/stock_place_text.dart' show stockUnitWord;
 import '../features/workspace/providers/workspace_providers.dart';
 
 class MoneyStockExpiryPrinter implements StockExpiryPrinter {
@@ -28,8 +29,8 @@ class MoneyStockExpiryPrinter implements StockExpiryPrinter {
         await readDocumentPolicies(ref); // the template, read
         if (!context.mounted) return;
         final l10n = context.l10n;
-        final locale = appFormatOf(context).locale;
-        final separator = decimalSeparatorOf(locale);
+        final format = appFormatOf(context);
+        final locale = format.locale;
         final workspace = ref.read(currentWorkspaceProvider).value;
         final asOf = report.asOf ?? query.on ?? ref.read(clockProvider).now();
         final data = stockExpiryReportData(
@@ -42,8 +43,8 @@ class MoneyStockExpiryPrinter implements StockExpiryPrinter {
                 tag: r.tag,
                 expiresOn: r.expiresOn,
                 days: r.days,
-                // the quantity as the reader writes it: its own decimal sign, no trailing zeros
-                quantity: '${r.quantity.text.replaceAll('.', separator)} ${r.unit}'.trim(),
+                // the quantity as the reader writes it, exactly, with the word of its unit
+                quantity: stockQuantityText(l10n, r.quantity, format.quantity(r.quantity), r.unit, word: stockUnitWord(l10n, r.unit)),
                 place: r.locationName.isEmpty ? r.locationCode : '${r.locationCode} · ${r.locationName}',
               ),
           ],

@@ -11,7 +11,6 @@ import 'package:meta/meta.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/files/pdf_print.dart';
-import '../../../core/format/decimal_input.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/state/policy_read.dart';
 import '../../../l10n/app_localizations.dart';
@@ -30,6 +29,7 @@ import 'invoice_documents.dart';
 import 'report_layout_actions.dart';
 import 'till_drawer/day_report_view.dart' show dayTenderName;
 import 'till_tse_lines.dart';
+import 'widgets/purchase_labels.dart';
 
 /// The roll the till printer setting names: 58 mm below 80.
 @visibleForTesting
@@ -151,7 +151,6 @@ ReceiptPrint counterReceiptPrint(
 }) {
   final (:customer, :seller) = people;
   final money = fmt.moneyIn(doc.currency);
-  final separator = decimalSeparatorOf(fmt.locale);
   final paid = counterReceiptPaid(l10n, fmt, doc);
   final fiscal = counterReceiptFiscal(l10n, doc);
   return ReceiptPrint(
@@ -171,7 +170,7 @@ ReceiptPrint counterReceiptPrint(
           amount: money.formatMinor(l.grossMinor),
           detail: l.quantity == '1'
               ? ''
-              : '${l.quantity.replaceAll('.', separator)} ${l.unit}'.trim(),
+              : quantityTextInUnit(l10n, fmt, l.quantity, l.unit),
           tracks: l.tracks,
         ),
     ],

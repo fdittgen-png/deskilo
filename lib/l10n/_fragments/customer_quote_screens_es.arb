@@ -20,6 +20,8 @@
   "quoteFieldNotes": "Notas para el cliente",
   "quoteTotal": "Total",
   "quoteNewTitle": "Nuevo presupuesto",
+  "quoteEditNoDraft": "Este presupuesto no tiene ningún borrador que editar. Su página muestra qué se puede cambiar ahora.",
+  "quoteOpenQuote": "Abrir el presupuesto",
   "quoteEditTitle": "Editar el presupuesto",
   "quoteAmountsOnSend": "Los importes se calculan al enviar el presupuesto, según su propia configuración fiscal.",
   "quoteSaveDraft": "Guardar borrador",

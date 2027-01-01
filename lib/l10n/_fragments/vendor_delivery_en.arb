@@ -3,7 +3,7 @@
   "@biVendorDeliveryTitle": {
     "description": "#3294 step 5 vendor delivery analytics"
   },
-  "biVendorDeliveryBasis": "{onTime} of {completed} received orders arrived by the expected date",
+  "biVendorDeliveryBasis": "{onTime} of {completed, plural, one{{completed} received order} other{{completed} received orders}} arrived by the expected date",
   "@biVendorDeliveryBasis": {
     "description": "#3294 step 5 vendor delivery analytics",
     "placeholders": {
@@ -11,7 +11,7 @@
         "type": "String"
       },
       "completed": {
-        "type": "String"
+        "type": "int"
       }
     }
   },
@@ -55,7 +55,7 @@
       }
     }
   },
-  "biVendorDeliveryLine": "{name}: {onTime} on time, {late} late, of {orders} orders",
+  "biVendorDeliveryLine": "{name}: {onTime} on time, {late} late, of {orders, plural, one{{orders} order} other{{orders} orders}}",
   "@biVendorDeliveryLine": {
     "description": "#3294 step 5 vendor delivery analytics",
     "placeholders": {
@@ -69,7 +69,7 @@
         "type": "String"
       },
       "orders": {
-        "type": "String"
+        "type": "int"
       }
     }
   },

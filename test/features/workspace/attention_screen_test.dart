@@ -30,6 +30,7 @@ final _now = DateTime.utc(2026, 9, 19, 12);
 // off the titles.
 const _subjectOf = {
   AttentionKind.money: 'service_charge',
+  AttentionKind.moneyIn: 'invoice_payment',
   AttentionKind.person: 'member_join',
   AttentionKind.work: 'quota',
   AttentionKind.month: 'expense',
@@ -130,6 +131,7 @@ void main() {
       AttentionKind.values.map((k) => k.name),
       [
         'money',
+        'moneyIn',
         'person',
         'work',
         'month',
@@ -137,8 +139,8 @@ void main() {
         'configuration',
         'yours',
       ],
-      reason: 'seven kinds, each of them something somebody must decide '
-          'or act on, the last the person\'s own. An eighth for '
+      reason: 'eight kinds, each of them something somebody must decide '
+          'or act on, the last the person\'s own. A ninth for '
           '"information" is the change this test exists to make somebody '
           'argue for',
     );
@@ -296,7 +298,7 @@ void main() {
     }
   });
 
-  testWidgets('#4825 -- a decision names its subject: how much, beside since when', (
+  testWidgets('#4825 -- a decision names its subject: how much, in its question and not again beside since when', (
     tester,
   ) async {
     await _pump(tester, [
@@ -305,15 +307,15 @@ void main() {
         subject: 'expense',
         action: AttentionAction.decide,
         waitingSince: _now,
-        about: (memberId: 'member-2', amountMinor: 2450, on: null),
+        about: (memberId: 'member-1', amountMinor: 2450, on: null, what: ''),
       ),
     ]);
     final tile = tester.widget<ListTile>(find.byType(ListTile));
-    expect((tile.title! as Text).data, 'Decide: Expense');
+    expect((tile.title! as Text).data, 'Accept the expense of €24.50 from Flo?');
     final about = tester.widget<Text>(
       find.descendant(of: find.byType(AttentionAbout), matching: find.byType(Text)),
     );
-    expect(about.data, contains('24.50'));
+    expect(about.data, allOf(startsWith('Waiting since '), isNot(contains('24.50'))));
   });
 
   testWidgets('at the desk the same headed lines, in the ranked order (the '

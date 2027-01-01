@@ -24,8 +24,13 @@
   "@settingHintBiSeriesYears": {
     "description": "#2578 settings: Setting hint."
   },
-  "settingUnitQuarters": "quarters",
+  "settingUnitQuarters": "{count, plural, one{quarter} other{quarters}}",
   "@settingUnitQuarters": {
-    "description": "#2578 settings: unit of a count of quarters."
+    "description": "#2578 settings: unit of a count of quarters.; count is the number the unit stands behind",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   }
 }

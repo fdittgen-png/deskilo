@@ -1,6 +1,6 @@
 {
   "stockScanPlacing": "Colocando en {place}",
-  "stockScanLast": "{item}: {quantity} {unit}",
+  "stockScanLast": "{item}: {quantity}",
   "stockScanUnknown": "Código {code} desconocido: ¿añadirlo a un artículo?",
   "stockScanUnknownAdd": "Abrir los artículos",
   "stockScanRefusedPlace": "{place} no puede recibir mercancías.",

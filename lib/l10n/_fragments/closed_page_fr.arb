@@ -1,6 +1,7 @@
 {
   "@@locale": "fr",
   "closedPageNotOpen": "Cette page ne vous est pas ouverte.",
+  "closedPageInMenu": "Dans une fenêtre large, « {page} » n’a pas de page à part : le menu liste ce qui en fait partie.",
   "closedPageFunctionOffIn": "La fonction « {function} » est désactivée dans {business}.",
   "closedPageFunctionOff": "La fonction « {function} » est désactivée.",
   "closedPageSwitchOn": "Activer",

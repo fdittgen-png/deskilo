@@ -24,10 +24,16 @@
 /// The enum's ORDER is the ranking, so the comparison below cannot
 /// drift from the document: moving a row means moving it here.
 enum AttentionKind {
-  /// **Money that leaves.** A payment awaiting confirmation, a reminder
-  /// due today under the rules. Delay costs the space cash, or costs
-  /// the member an unfair reminder.
+  /// **Money that leaves.** An expense to accept, a purchase document to
+  /// approve, a refund to pay out. Somebody waits for the money, and a bill
+  /// left lying costs more later.
   money,
+
+  /// **Money that comes in.** A payment awaiting confirmation, a reminder
+  /// due today under the rules, a bank movement to match, a class place
+  /// nobody paid for. Delay costs the space cash, or costs the member an
+  /// unfair reminder.
+  moneyIn,
 
   /// **A person waiting.** A join request, a deletion request, a role
   /// change. Somebody is blocked on an answer.
@@ -385,8 +391,9 @@ List<Attention> withoutDoubles(List<Attention> lines) {
   ];
 }
 
-/// #4825 -- who a decision is about, its amount (minor units) and its day, read off its event.
-typedef AttentionSubject = ({String memberId, int? amountMinor, DateTime? on});
+/// #4825 -- who a decision is about, its amount (minor units), its day and what it is for (a service, a place; empty where
+/// it names none), read off its event.
+typedef AttentionSubject = ({String memberId, int? amountMinor, DateTime? on, String what});
 
 /// An amount a line says, in the minor units of its [currency].
 typedef AttentionSum = ({int minor, String currency});

@@ -264,7 +264,7 @@ class _ValuesDialogState extends ConsumerState<_ValuesDialog> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l10n.labelWithValue(itemGroupParamLabel(l10n, p), itemGroupValueText(l10n, p, param.value))),
+        Text(l10n.labelWithValue(itemGroupParamLabel(l10n, p), itemGroupValueText(l10n, appFormatOf(context), p, param.value))),
         Text(_source(context, l10n, param), key: ValueKey('item-group-source-$p'), style: Theme.of(context).textTheme.bodySmall),
         if (ItemGroupParam.of(p) == ItemGroupParam.tagMode)
           Row(
@@ -274,7 +274,7 @@ class _ValuesDialogState extends ConsumerState<_ValuesDialog> {
                   key: const ValueKey('item-group-tag-mode'),
                   label: l10n.itemGroupTagModeOwn,
                   value: param.value as String?,
-                  items: [for (final m in const ['none', 'per_batch', 'per_unit']) (m, itemGroupValueText(l10n, 'tag_mode', m))],
+                  items: [for (final m in const ['none', 'per_batch', 'per_unit']) (m, itemGroupValueText(l10n, appFormatOf(context), 'tag_mode', m))],
                   onChanged: (v) {
                     if (v != null && v != param.value) unawaited(_setOwn(revision, p, v));
                   },

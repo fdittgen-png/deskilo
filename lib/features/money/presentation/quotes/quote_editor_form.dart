@@ -77,11 +77,12 @@ class QuoteEditorForm extends ChangeNotifier {
   void changed() => notifyListeners();
 
   /// Takes the working draft of [quote] into the form (once), without telling
-  /// anyone: it runs while the screen builds.
+  /// anyone: it runs while the screen builds. A quote without a draft leaves
+  /// the form waiting for one (#5837).
   void load(CustomerQuote quote) {
-    loaded = true;
     final draft = quote.draft;
     if (draft == null) return;
+    loaded = true;
     doc
       ..subject = quote.subjectId
       ..startDate = draft.issuedOn

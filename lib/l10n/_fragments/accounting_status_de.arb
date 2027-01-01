@@ -8,6 +8,7 @@
   "accountingExportsBy": "Erstellt von",
   "accountingExportsRows": "Zeilen",
   "accountingExportsFingerprint": "Prüfsumme",
+  "accountingExportsFormatOther": "Ein anderes Format",
   "accountingExportsAgain": "Diesen Zeitraum erneut exportieren",
   "bankChooseMovement": "Wählen Sie links einen Zahlungseingang: seine offenen Rechnungen stehen dann hier.",
   "vatReturnChooseBox": "Wählen Sie ein Feld: seine Belege stehen dann hier.",

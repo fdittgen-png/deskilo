@@ -133,7 +133,7 @@
   },
   "stockReasonCompositionLevels": "Items may be nested up to {levels} levels, and this component would go deeper. Name its own components here instead.",
   "@stockReasonCompositionLevels": {
-    "description": "why a component was refused: levels is the largest number of levels, told by the server",
+    "description": "why a component was refused: levels is the largest number of levels, told by the server; a limit above one [not a count: levels]",
     "placeholders": {
       "levels": {
         "type": "String"

@@ -137,37 +137,38 @@ class AppFormat {
       : NumberFormat.decimalPatternDigits(locale: locale, decimalDigits: decimals)
           .format(value);
 
+  /// #5841 -- [value] as the language [locale] writes a number: for a document, whose words and numbers follow its own
+  /// language and not the format of the page it is printed from.
+  static String numberIn(String locale, num value) => NumberFormat.decimalPattern(locale).format(value);
+
   /// #4424 -- an exact quantity in the member's format locale, every digit it
   /// holds and none added (`1.5` is `1,5` in fr_FR and de_DE, `1,234.5` in
-  /// en_US), with [unit] after it when one is given. No `double` in between:
-  /// the whole part is grouped by the locale and the fraction kept as stored.
+  /// en_US). No `double` in between: the whole part is grouped by the locale
+  /// and the fraction kept as stored. A unit is no part of it: a number and
+  /// its unit are put together where the plural of the unit is known.
   ///
   /// [grouped] off writes the whole part without grouping: the text a field
   /// is prefilled with, read back by the ungrouped input seam.
-  String quantity(ExactQuantity value, {String? unit, bool grouped = true}) {
-    final signed = _exactText(value.text, grouped: grouped);
-    return unit == null || unit.isEmpty ? signed : '$signed $unit';
-  }
+  String quantity(ExactQuantity value, {bool grouped = true}) => _exactText(value.text, grouped: grouped);
 
   /// #4812 -- a quantity as a page SHOWS it: rounded half away from zero to at most [shownDecimals] decimals (a third of
   /// a litre reads 0.333 l, never 0.333333 l), in the member's format. Display only: what is stored, posted, printed on a
   /// document or prefilled in a field stays exact ([quantity]).
-  String shownQuantity(ExactQuantity value, {String? unit}) {
+  String shownQuantity(ExactQuantity value) {
     final step = BigInt.from(10).pow(6 - shownDecimals);
     final magnitude = (value.micro.abs() + step ~/ BigInt.two) ~/ step * step;
-    return quantity(ExactQuantity.fromMicro(value.micro.isNegative ? -magnitude : magnitude), unit: unit);
+    return quantity(ExactQuantity.fromMicro(value.micro.isNegative ? -magnitude : magnitude));
   }
 
   /// #4812 -- how many decimals a shown quantity keeps: a gram of a kilogram, a millilitre of a litre.
   static const int shownDecimals = 3;
 
-  /// #4818 -- a quantity stored as canonical text (`0.35`) in the member's format (`0,35` in de_DE), with [unit] after
-  /// it; a text that is not a quantity is shown as it is, never dropped.
-  String quantityText(String text, {String? unit}) {
-    final parsed = ExactQuantity.tryParse(text).value;
-    if (parsed == null) return [text, ?unit].join(' ').trim();
-    return quantity(parsed, unit: unit);
-  }
+  /// #4818 -- a quantity stored as canonical text (`0.35`) in the member's format (`0,35` in de_DE); a text that is
+  /// not a quantity is shown as it is, never dropped.
+  String quantityText(String text) => switch (ExactQuantity.tryParse(text).value) {
+    final exact? => quantity(exact),
+    null => text,
+  };
 
   /// #4424 -- an amount held in minor units with a fraction of its own
   /// (`250.5` cents of a euro is 2.505 EUR: a unit cost), in the member's
@@ -329,6 +330,11 @@ class AppFormat {
         ClockPref.h12 => DateFormat('h:mm a', locale).format(wall),
         ClockPref.auto => _autoTime(wall),
       };
+
+  /// The time of day that is [minute] minutes after midnight, as [wallTime] writes it; 1440 is the midnight that ends the
+  /// day. Every hour a page names (when a place opens, when a class starts) is written here, never by the platform, whose
+  /// clock is the one of its language and not the one that was chosen.
+  String timeOfDay(int minute) => wallTime(DateTime(2000, 1, 1, 0, minute));
 
   /// #5002 -- whether times read on a 12-hour clock: the person's choice, else the `auto` convention ([_autoTime]); a
   /// time picker follows it.

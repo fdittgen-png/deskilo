@@ -56,9 +56,12 @@ class InvoicesScreen extends ConsumerWidget {
     final more = _moreEntries(context, ref, perms, canIssue: canIssue);
 
     if (!canIssue) {
+      // Who reads the customers' invoices gets them listed here, under the name their menu gives the page.
+      final everyones =
+          perms.contains(WorkspacePermission.viewFinances) || perms.contains(WorkspacePermission.issueInvoices);
       return Scaffold(
         appBar: pageBar(context,
-          title: l10n.myInvoicesTitle,
+          title: everyones ? l10n.featureInvoicing : l10n.myInvoicesTitle,
           actions: [_memberMenu(context, more)],
         ),
         body: Column(

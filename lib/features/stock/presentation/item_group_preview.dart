@@ -30,11 +30,7 @@ String _valueText(AppLocalizations l10n, AppFormat format, String parameter, Obj
   (_, {'name': final String name, 'percent': final num percent}) => '$name (${ratePercentText(percent, locale: l10n.localeName)})',
   (_, {'name': final String name}) => name,
   (ItemGroupParam.tillCategory, _?) || (_, Map()) => l10n.itemGroupSet,
-  (ItemGroupParam.depositMinor, final num minor) => format.money(minor.toInt()),
-  (_, final num cents) when parameter == groupParamSalePrice => format.money(cents.toInt()),
-  (ItemGroupParam.inventoryUnit, final String code) => lineUnitName(l10n, code: code),
-  (_, final String code) when const {groupParamPurchaseUnit, groupParamSaleUnit, groupParamReceiveUnit}.contains(parameter) => lineUnitName(l10n, code: code),
-  _ => itemGroupValueText(l10n, parameter, value),
+  _ => itemGroupValueText(l10n, format, parameter, value),
 };
 
 /// One line of a preview in words; [subject] is the item, or the setting where only one item is meant.

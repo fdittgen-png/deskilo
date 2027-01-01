@@ -6,5 +6,5 @@
   "settingHintBiSeriesQuarters": "Quanti trimestri mostra un andamento trimestrale, quello in corso compreso: 9 sono due anni e lo stesso trimestre di due anni prima.",
   "settingLabelBiSeriesYears": "Un grafico per anni mostra",
   "settingHintBiSeriesYears": "Quanti anni mostra un andamento annuale, quello in corso compreso.",
-  "settingUnitQuarters": "trimestri"
+  "settingUnitQuarters": "{count, plural, one{trimestre} other{trimestri}}"
 }

@@ -1,0 +1,303 @@
+{
+  "attentionAskPayment": "{mine, select, yes{Have you paid {amount}?} other{Has {who} paid {amount}?}}",
+  "@attentionAskPayment": {
+    "description": "What needs you: the question a waiting decision asks. A payment somebody recorded; mine is yes when the reader is who is said to have paid; the amount arrives formatted.",
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskServiceCharge": "{mine, select, yes{Do you accept {amount} for {service}?} other{Charge {who} {amount} for {service}?}}",
+  "@attentionAskServiceCharge": {
+    "description": "What needs you: the question a waiting decision asks. A service somebody used, to be put on their bill; mine is yes when it goes on the reader's own; the amount arrives formatted.",
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskReservation": "{mine, select, yes{Accept the booking made for you?} other{Accept the booking made for {who}?}}",
+  "@attentionAskReservation": {
+    "description": "What needs you: the question a waiting decision asks. A booking made for somebody by another person; mine is yes when it was made for the reader.",
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskUsageRecordDelete": "{mine, select, yes{Remove the usage record about you?} other{Remove the usage record of {who}?}}",
+  "@attentionAskUsageRecordDelete": {
+    "description": "What needs you: the question a waiting decision asks. The record of the time somebody used a place; mine is yes when it is the reader's own.",
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskExpense": "Accept the expense of {amount} from {who}?",
+  "@attentionAskExpense": {
+    "description": "What needs you: the question a waiting decision asks. An expense somebody paid for the business; the amount arrives formatted.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskInvoicePayment": "Assign the payment of {amount} to the invoice to {who}?",
+  "@attentionAskInvoicePayment": {
+    "description": "What needs you: the question a waiting decision asks. A payment that was matched to an invoice; the amount arrives formatted.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskRefund": "Pay {amount} back to {who}?",
+  "@attentionAskRefund": {
+    "description": "What needs you: the question a waiting decision asks. Money to pay back to a customer; the amount arrives formatted.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskInvoiceWriteoff": "Give up the {amount} {who} still owes on an invoice?",
+  "@attentionAskInvoiceWriteoff": {
+    "description": "What needs you: the question a waiting decision asks. The rest of an invoice paid in part, to be given up; the amount arrives formatted.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskExpenseSchedule": "Accept the recurring expense of {amount} from {who}?",
+  "@attentionAskExpenseSchedule": {
+    "description": "What needs you: the question a waiting decision asks. An expense that comes back every month or so; the amount arrives formatted.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskExpenseRepartition": "Share an expense of {amount} among the members?",
+  "@attentionAskExpenseRepartition": {
+    "description": "What needs you: the question a waiting decision asks. An expense the members share; the amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskCommitmentVariance": "Accept a bill {amount} above the agreed rent?",
+  "@attentionAskCommitmentVariance": {
+    "description": "What needs you: the question a waiting decision asks. A bill above the rent the contract expects; the amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskInvoiceIssue": "Issue the invoice to {who}?",
+  "@attentionAskInvoiceIssue": {
+    "description": "What needs you: the question a waiting decision asks. An invoice to send out.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskInvoiceVoid": "Cancel the invoice to {who}?",
+  "@attentionAskInvoiceVoid": {
+    "description": "What needs you: the question a waiting decision asks. An invoice to cancel.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskSpaceReservation": "Let {who} book a whole space?",
+  "@attentionAskSpaceReservation": {
+    "description": "What needs you: the question a waiting decision asks. The booking of a whole office, desk or floor.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskReservationDelete": "Cancel the past booking of {who}?",
+  "@attentionAskReservationDelete": {
+    "description": "What needs you: the question a waiting decision asks. A booking that has begun or is over, to be cancelled.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskQuota": "Give {who} the extra half-days asked for?",
+  "@attentionAskQuota": {
+    "description": "What needs you: the question a waiting decision asks. Half-days beyond the subscription.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskRoleChange": "Change the role of {who}?",
+  "@attentionAskRoleChange": {
+    "description": "What needs you: the question a waiting decision asks. Another role for a member.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskMemberJoin": "Let {who} join?",
+  "@attentionAskMemberJoin": {
+    "description": "What needs you: the question a waiting decision asks. Somebody who asks to join the business.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskPriceNegotiation": "Give {who} the prices proposed?",
+  "@attentionAskPriceNegotiation": {
+    "description": "What needs you: the question a waiting decision asks. Prices of their own for a member.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskUsageCorrection": "Bill {who} the shorter time asked for?",
+  "@attentionAskUsageCorrection": {
+    "description": "What needs you: the question a waiting decision asks. Somebody who left earlier than the record says and asks to be billed less time.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskPaymentTerms": "Change the payment conditions for {who}?",
+  "@attentionAskPaymentTerms": {
+    "description": "What needs you: the question a waiting decision asks. Other payment conditions for a member.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskMemberStatus": "Change the membership of {who}?",
+  "@attentionAskMemberStatus": {
+    "description": "What needs you: the question a waiting decision asks. A membership to pause, end or take up again.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskSubscription": "Change the subscription of {who}?",
+  "@attentionAskSubscription": {
+    "description": "What needs you: the question a waiting decision asks. Another subscription for a member.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskMatrix": "Change what the roles may do?",
+  "@attentionAskMatrix": {
+    "description": "What needs you: the question a waiting decision asks. The rights of the roles."
+  },
+  "attentionAskLease": "Change the lease of {premises} as asked?",
+  "@attentionAskLease": {
+    "description": "What needs you: the question a waiting decision asks. The notice of a lease, or another rent; premises is the name of the place.",
+    "placeholders": {
+      "premises": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskLateCheckIn": "Was {who} at the class?",
+  "@attentionAskLateCheckIn": {
+    "description": "What needs you: the question a waiting decision asks. Somebody checked in to a class after its attendance was closed.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskSubstitute": "Find a substitute for {who}?",
+  "@attentionAskSubstitute": {
+    "description": "What needs you: the question a waiting decision asks. Somebody who gives a session asks not to give it.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskAbsence": "Approve the absence of {who}?",
+  "@attentionAskAbsence": {
+    "description": "What needs you: the question a waiting decision asks. Somebody asks to be away.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskProjectTime": "Accept the time {who} recorded on a project?",
+  "@attentionAskProjectTime": {
+    "description": "What needs you: the question a waiting decision asks. Time somebody recorded on a project.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionAskRoom": "Give {who} the room asked for?",
+  "@attentionAskRoom": {
+    "description": "What needs you: the question a waiting decision asks. Somebody who gives sessions asks for a room.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  }
+}

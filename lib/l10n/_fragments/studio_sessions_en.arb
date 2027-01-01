@@ -536,7 +536,7 @@
   },
   "sessionTimetableWeeksRange": "From {min} to {max} weeks.",
   "@sessionTimetableWeeksRange": {
-    "description": "#3631 the timetable: sessionTimetableWeeksRange",
+    "description": "#3631 the timetable: sessionTimetableWeeksRange; a limit above one [not a count: max]",
     "placeholders": {
       "min": {
         "type": "String"
@@ -573,7 +573,7 @@
   },
   "sessionTimetableDurationRange": "From {min} to {max} minutes.",
   "@sessionTimetableDurationRange": {
-    "description": "#3631 the timetable: sessionTimetableDurationRange",
+    "description": "#3631 the timetable: sessionTimetableDurationRange; a limit above one [not a count: max]",
     "placeholders": {
       "min": {
         "type": "String"

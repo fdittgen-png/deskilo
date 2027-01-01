@@ -88,7 +88,7 @@
   "@settingHintPresenceOnlineWindowMinutes": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingUnitEntries": "voci",
+  "settingUnitEntries": "{count, plural, one{voce} other{voci}}",
   "@settingUnitEntries": {
     "description": "#2486 settings: Unit."
   }

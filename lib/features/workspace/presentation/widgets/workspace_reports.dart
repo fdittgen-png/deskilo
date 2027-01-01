@@ -5,9 +5,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/feature_sheets.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_tab_bar.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
@@ -59,6 +61,12 @@ List<String> reportingSections({
   ];
 }
 
+/// What the Reports page is called while it shows [section]: as the menu calls the entry that opens it, and by its own
+/// name for a section without one.
+String reportsPageTitle(AppLocalizations l, String? section) =>
+    {'finance': l.uxReportsFinance, 'documents': l.uxReportsWorkspace, 'templates': l.uxReportsTemplates}[section] ??
+    l.uxReportsTitle;
+
 class WorkspaceReports extends ConsumerWidget {
   const WorkspaceReports({required this.workspaceName, required this.documents, this.initialSection, super.key});
   final String workspaceName;
@@ -95,14 +103,14 @@ class WorkspaceReports extends ConsumerWidget {
     final sections = <(String, String, List<Widget>)>[
       // #2583 — the overview: what needs the person, then the figures.
       if (of(ReportSection.overview).isNotEmpty) ('overview', l.overviewTitle, of(ReportSection.overview)),
-      if (of(ReportSection.finance).isNotEmpty) ('finance', l.uxReportsFinance, of(ReportSection.finance)),
-      if (documents.isNotEmpty) ('documents', l.uxReportsWorkspace, documents),
+      if (of(ReportSection.finance).isNotEmpty) ('finance', reportsPageTitle(l, 'finance'), of(ReportSection.finance)),
+      if (documents.isNotEmpty) ('documents', reportsPageTitle(l, 'documents'), documents),
       if (of(ReportSection.analytics).isNotEmpty) ('analytics', l.biTitle, of(ReportSection.analytics)),
-      if (templates) ('templates', l.uxReportsTemplates, [templateTile]),
+      if (templates) ('templates', reportsPageTitle(l, 'templates'), [templateTile]),
     ];
     final initial = sections.indexWhere((s) => s.$1 == initialSection);
     return DefaultTabController(length: sections.length, initialIndex: initial < 0 ? 0 : initial,
-      child: Column(children: [
+      child: _SectionInAddress(sections: [for (final section in sections) section.$1], child: Column(children: [
       ListTile(title: Text(workspaceName), subtitle: Text(l.uxReportsHint)),
       AppTabBar(tabs: [
         for (final section in sections) AppTab(section.$2, key: ValueKey('workspace-section-${section.$1}')),
@@ -111,6 +119,51 @@ class WorkspaceReports extends ConsumerWidget {
         for (final section in sections) ListView(padding: AppSpacing.gutterAll,
           children: section.$3),
       ])),
-    ]));
+    ])));
   }
+}
+
+/// Keeps the page's address on the tab shown, so that its title, the menu and a reload follow the reader from one
+/// section to the next. Without a router nothing is written.
+class _SectionInAddress extends StatefulWidget {
+  const _SectionInAddress({required this.sections, required this.child});
+
+  /// The ids of the tabs, in their order.
+  final List<String> sections;
+  final Widget child;
+
+  @override
+  State<_SectionInAddress> createState() => _SectionInAddressState();
+}
+
+class _SectionInAddressState extends State<_SectionInAddress> {
+  TabController? _tabs;
+  int _shown = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final tabs = DefaultTabController.of(context);
+    if (tabs == _tabs) return;
+    _tabs?.removeListener(_follow);
+    _tabs = tabs..addListener(_follow);
+    _shown = tabs.index;
+  }
+
+  @override
+  void dispose() {
+    _tabs?.removeListener(_follow);
+    super.dispose();
+  }
+
+  void _follow() {
+    final index = _tabs!.index;
+    if (index == _shown) return;
+    _shown = index;
+    if (GoRouter.maybeOf(context) == null) return;
+    context.replace(Uri(path: Routes.reports, queryParameters: {'section': widget.sections[index]}).toString());
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

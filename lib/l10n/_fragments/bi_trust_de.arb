@@ -13,17 +13,25 @@
   "biDataNotRecorded": "Nicht erfasst",
   "biDataNotApplicable": "Keine passende Kapazität",
   "biComparisonUnqualified": "Änderung nicht verfügbar: Ein Zeitraum enthält unvollständige oder veraltete Daten.",
-  "biSeatHoursFree": "{hours} nicht reservierte Sitzstunden",
+  "biSeatHoursFree": "{count, plural, one{{hours} nicht reservierte Sitzstunde} other{{hours} nicht reservierte Sitzstunden}}",
   "@biSeatHoursFree": {
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }
     }
   },
-  "biSeatHoursBlocked": "{hours} gesperrte Sitzstunden",
+  "biSeatHoursBlocked": "{count, plural, one{{hours} gesperrte Sitzstunde} other{{hours} gesperrte Sitzstunden}}",
   "@biSeatHoursBlocked": {
+    "description": "Shown as a text in capacity evidence (workspace). Placeholders: {hours} (String).; count is the number for the plural, hours its text",
     "placeholders": {
+      "count": {
+        "type": "num"
+      },
       "hours": {
         "type": "String"
       }

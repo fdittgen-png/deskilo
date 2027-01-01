@@ -210,8 +210,8 @@ class _ReminderPreview extends StatelessWidget {
         for (var level = 1; level <= rules.levels; level++)
           Text(
             level == 1
-                ? l10n.setupGrowRemindersFirst('${rules.firstAfterDays}')
-                : l10n.setupGrowRemindersNext('$level', '${rules.betweenDays}'),
+                ? l10n.setupGrowRemindersFirst(rules.firstAfterDays)
+                : l10n.setupGrowRemindersNext('$level', rules.betweenDays),
             key: ValueKey('setup-reminders-level-$level'),
           ),
         const FormGap.small(),

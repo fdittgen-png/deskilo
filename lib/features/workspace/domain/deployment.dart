@@ -20,7 +20,7 @@ enum DeploymentDirection {
 /// workspace keys and tables it owns. The server's registry
 /// (`deployable_entities`) is the source; this is its reading.
 /// #4418 -- a deployable entity as the server names it, decoded once for
-/// its words; an entity a newer server offers is [unknown] and shown by its key.
+/// its words; an entity a newer server offers is [unknown] and told as another part, never by its key.
 enum DeploymentEntity {
   identity('identity'),
   vat('vat'),
@@ -39,6 +39,8 @@ enum DeploymentEntity {
   documentLinks('document_links'),
   closureDays('closure_days'),
   invitations('invitations'),
+  numberSequences('number_sequences'),
+  lexicon('lexicon'),
   features('features'),
   branding('branding'),
   fieldDefinitions('field_definitions'),

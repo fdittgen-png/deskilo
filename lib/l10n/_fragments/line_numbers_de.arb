@@ -2,7 +2,7 @@
   "lineMore": "Mehr zu dieser Position",
   "lineMoreSet": "Mehr zu dieser Position. Angegeben: {what}",
   "lineLess": "Einzelheiten dieser Position schließen",
-  "lineBaseQuantity": "Der Preis gilt für {quantity} Einheiten",
+  "lineBaseQuantity": "Der Preis gilt für {count, plural, one{{quantity} Einheit} other{{quantity} Einheiten}}",
   "lineMoreParts": "Teillieferung",
   "lineNumberLabel": "Positionsnr.",
   "@lineNumberLabel": {

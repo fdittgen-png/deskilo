@@ -20,7 +20,7 @@
   "@vatDeclPeriodHint": {
     "description": "#2357 VAT period locks: vatDeclPeriodHint"
   },
-  "vatDeclPeriodNote": "Erklärungszeitraum: {period}. Änderbar unter Rechtliche Identität & E-Rechnung.",
+  "vatDeclPeriodNote": "DesKilo bereitet die Voranmeldung vor, abgegeben wird sie vom Betrieb selbst. Erklärungszeitraum: {period}. Änderbar unter Rechtliche Identität & E-Rechnung.",
   "@vatDeclPeriodNote": {
     "description": "#2357 VAT period locks: vatDeclPeriodNote",
     "placeholders": {

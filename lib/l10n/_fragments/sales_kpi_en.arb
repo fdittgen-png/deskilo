@@ -3,7 +3,7 @@
   "@biSalesKindTitle": {
     "description": "#3294 step 3 sales analytics"
   },
-  "biSalesKindBasis": "{gross} with VAT, {lines} lines on {invoices} invoices",
+  "biSalesKindBasis": "{gross} with VAT, {lines, plural, one{{lines} line} other{{lines} lines}} on {invoices, plural, one{{invoices} invoice} other{{invoices} invoices}}",
   "@biSalesKindBasis": {
     "description": "#3294 step 3 sales analytics",
     "placeholders": {
@@ -11,10 +11,10 @@
         "type": "String"
       },
       "lines": {
-        "type": "String"
+        "type": "int"
       },
       "invoices": {
-        "type": "String"
+        "type": "int"
       }
     }
   },

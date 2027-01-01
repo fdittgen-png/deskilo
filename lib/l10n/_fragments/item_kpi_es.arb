@@ -8,7 +8,7 @@
   "settingChoicePurchaseItemCostMethodAverage": "La media de sus compras",
   "settingChoicePurchaseItemCostMethodLast": "El de su última compra",
   "biItemPricesTitle": "Precios de artículos por proveedor",
-  "biItemPricesBasis": "{lines} líneas de compra de {items} artículos",
+  "biItemPricesBasis": "{lines, plural, one{{lines} línea de compra} other{{lines} líneas de compra}} de {items, plural, one{{items} artículo} other{{items} artículos}}",
   "biItemPricesDefinition": "Las líneas de compra aprobadas que nombran un artículo, con fecha en el periodo: lo que cuestan (base más el impuesto no recuperable). La tabla da el precio unitario de cada artículo por proveedor. Los abonos quedan fuera.",
   "biItemProductTitle": "Margen por producto",
   "biItemProductBasis": "Vendido por {revenue} sin IVA, coste {cost} ({method})",

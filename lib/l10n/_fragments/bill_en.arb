@@ -69,22 +69,28 @@
   "@entitlementTitle": {
     "description": "Header of the prominent usage card at the top of the bill: days included, used and left for the current month"
   },
-  "entitlementDaysUsed": "{used} of {total} days used",
+  "entitlementDaysUsed": "{used} of {days, plural, one{{total} day} other{{total} days}} used",
   "@entitlementDaysUsed": {
-    "description": "Usage headline; both values are already formatted as day counts (may be fractional, e.g. 3.5)",
+    "description": "Usage headline; both values are already formatted as day counts (may be fractional, e.g. 3.5); days is the number for the plural, the texts arrive formatted (half days count)",
     "placeholders": {
       "used": {
         "type": "String"
+      },
+      "days": {
+        "type": "num"
       },
       "total": {
         "type": "String"
       }
     }
   },
-  "entitlementDaysLeft": "{left} days left",
+  "entitlementDaysLeft": "{days, plural, one{{left} day left} other{{left} days left}}",
   "@entitlementDaysLeft": {
-    "description": "Remaining days within the monthly cap; value already formatted (may be fractional)",
+    "description": "Remaining days within the monthly cap; value already formatted (may be fractional); days is the number for the plural, the texts arrive formatted (half days count)",
     "placeholders": {
+      "days": {
+        "type": "num"
+      },
       "left": {
         "type": "String"
       }

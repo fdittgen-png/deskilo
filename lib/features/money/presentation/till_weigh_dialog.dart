@@ -19,6 +19,7 @@ import '../../../core/ui/form_kit.dart';
 import '../domain/till_line.dart';
 import '../domain/till_quantity.dart';
 import 'till_keypad_pad.dart';
+import 'widgets/purchase_labels.dart';
 
 /// What weighing answers: the weight typed (an exact quantity once read), or, sold by price, the weight the amount asked
 /// gives and that amount (minor units).
@@ -163,7 +164,7 @@ class _AskedField extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.tillAskedGives('$quantity $unit'.trim()), key: const ValueKey('till-asked-gives')),
+                Text(l10n.tillAskedGives(quantityTextInUnit(l10n, format, quantity, unit)), key: const ValueKey('till-asked-gives')),
                 if (sold != null && sold != asked)
                   Text(l10n.tillAskedRounded(format.money(sold)), key: const ValueKey('till-asked-rounded')),
               ],

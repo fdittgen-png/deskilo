@@ -152,6 +152,7 @@ class ReplenishmentLine {
     required this.siteCode,
     required this.unit,
     required this.quantity,
+    this.needed,
     this.variantId,
     this.articleRef,
     this.mappingId,
@@ -173,8 +174,13 @@ class ReplenishmentLine {
   /// In [unit], rounded up to whole units by the server.
   final ExactQuantity quantity;
 
+  /// What the stock lacks, in the item's inventory unit: what [quantity] was made of. Null where the line is not of a
+  /// reorder point.
+  final ExactQuantity? needed;
+
   factory ReplenishmentLine.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'stock_replenishment_v1');
+    final needed = r.stringOrNull('inventory_quantity');
     return ReplenishmentLine(
       pointId: r.string('point_id'),
       itemId: r.string('item_id'),
@@ -184,6 +190,7 @@ class ReplenishmentLine {
       articleRef: r.stringOrNull('article_ref'),
       unit: r.stringOr('purchase_unit'),
       quantity: ExactQuantity.parse(r.string('quantity')),
+      needed: needed == null ? null : ExactQuantity.parse(needed),
     );
   }
 }

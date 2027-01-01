@@ -189,7 +189,7 @@ class StockItemUseSections extends ConsumerWidget {
     final said = [
       for (final p in [groupParamSalePrice, if (mayPrices) ...[ItemGroupParam.targetMargin.wire, ItemGroupParam.priceRounding.wire]])
         if (!(read.inForce?.params[p]?.own ?? false))
-          if (itemGroupProposal(read.groups, read.inForce?.groupId, p) case final from?) l10n.labelWithValue(itemGroupParamLabel(l10n, p), itemGroupValueText(l10n, p, from.value)),
+          if (itemGroupProposal(read.groups, read.inForce?.groupId, p) case final from?) l10n.labelWithValue(itemGroupParamLabel(l10n, p), itemGroupValueText(l10n, appFormatOf(context), p, from.value)),
     ];
     return said.isEmpty ? null : Text(l10n.stockItemGroupOnly(said.join(' · ')), key: const ValueKey('stock-item-price-group'), style: Theme.of(context).textTheme.bodySmall);
   }

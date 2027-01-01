@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../motion/motion.dart';
+import '../navigation/page_left.dart';
 import '../theme/app_spacing.dart';
 import '../theme/status_colors.dart';
 import '../trace/refusal_action.dart';
@@ -42,8 +43,9 @@ typedef _Look = ({
 ///
 /// A notice closes by itself, with one exception: a refusal that carries its
 /// way out (`wayOut`) waits until the person follows it, closes it, or the
-/// next notice takes its place. A bar that comes in at the end of the page
-/// while a notice stands there goes under it: the notice moves up.
+/// next notice takes its place. One that belongs to its page (`ofPage`) goes
+/// with it, when the person opens another. A bar that comes in at the end of
+/// the page while a notice stands there goes under it: the notice moves up.
 abstract final class AppSnack {
   /// The notice of each messenger that waits for the person, so that the next
   /// one replaces it instead of queuing behind it for ever.
@@ -81,7 +83,7 @@ abstract final class AppSnack {
     RefusalAction? wayOut,
   }) {
     final scheme = Theme.of(context).colorScheme;
-    _show(
+    final notice = _show(
       context,
       text,
       look: (
@@ -94,6 +96,7 @@ abstract final class AppSnack {
       actions: [?action],
       wayOut: wayOut,
     );
+    if (wayOut?.ofPage ?? false) _goesWithPage(context, notice);
   }
 
   /// A saved/booked/copied confirmation. #611 — the check scales in
@@ -129,7 +132,8 @@ abstract final class AppSnack {
   }
 
   /// A neutral notice — theme default (inverse surface) look; [wayOut] as in
-  /// [error], for a refusal that is no failure.
+  /// [error], for a refusal that is no failure. [ofPage]: it says why the
+  /// person is on this page, and says nothing on another.
   static void info(
     BuildContext context,
     String text, {
@@ -138,8 +142,10 @@ abstract final class AppSnack {
     /// download the page could not confirm).
     SnackBarAction? action,
     RefusalAction? wayOut,
+    bool ofPage = false,
   }) {
-    _show(context, text, replace: replace, actions: [?action], wayOut: wayOut);
+    final notice = _show(context, text, replace: replace, actions: [?action], wayOut: wayOut);
+    if (ofPage || (wayOut?.ofPage ?? false)) _goesWithPage(context, notice);
   }
 
   /// Takes away what stands on the page of [context] and what still waits
@@ -148,7 +154,7 @@ abstract final class AppSnack {
       ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
 
   /// Shows [text] with [actions], in the order they stand, or with [wayOut].
-  static void _show(
+  static _Notice _show(
     BuildContext context,
     String text, {
     _Look? look,
@@ -178,25 +184,47 @@ abstract final class AppSnack {
       _follows = true;
       BottomActionBarInset.height.addListener(_rise);
     }
-    _raise(
-      _Notice(
-        messenger,
-        waits: waits,
-        above: (bar) => SnackBar(
-          persist: waits,
-          duration: assisted ? AppDurations.assistedNotice : AppDurations.notice,
-          showCloseIcon: assisted || waits,
-          closeIconColor: waits ? look?.foreground : null,
-          behavior: SnackBarBehavior.floating,
-          // #4646 -- above a page's action bar, never over the buttons it reports on
-          margin: bar > 0 ? EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md + bar) : null,
-          width: bar > 0 ? null : width,
-          backgroundColor: look?.background,
-          action: buttons.isEmpty ? actions.firstOrNull : null,
-          content: buttons.isEmpty ? said : _WithButtons(said, buttons),
-        ),
+    final notice = _Notice(
+      messenger,
+      waits: waits,
+      above: (bar) => SnackBar(
+        persist: waits,
+        duration: assisted ? AppDurations.assistedNotice : AppDurations.notice,
+        showCloseIcon: assisted || waits,
+        closeIconColor: waits ? look?.foreground : null,
+        behavior: SnackBarBehavior.floating,
+        // #4646 -- above a page's action bar, never over the buttons it reports on
+        margin: bar > 0 ? EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md + bar) : null,
+        width: bar > 0 ? null : width,
+        backgroundColor: look?.background,
+        action: buttons.isEmpty ? actions.firstOrNull : null,
+        content: buttons.isEmpty ? said : _WithButtons(said, buttons),
       ),
     );
+    _raise(notice);
+    return notice;
+  }
+
+  /// Takes [notice] away when the person leaves the page of [context]. Outside a router it stays.
+  static void _goesWithPage(BuildContext context, _Notice notice) {
+    final router = GoRouter.maybeOf(context);
+    if (router != null) notice.stopWaiting = whenAddressLeft(router, () => _takeAway(notice));
+  }
+
+  /// Takes [notice] away at once; the others of its messenger stay.
+  static void _takeAway(_Notice notice) {
+    final messenger = notice.messenger;
+    if (!messenger.mounted || !_standing.contains(notice)) return;
+    _open.removeWhere((held) => identical(held.target, notice));
+    _raiseAgain(messenger, [for (final n in _standing) if (n.messenger == messenger) n]);
+  }
+
+  /// Closes every notice of [messenger] and raises [notices] in their place, in their order.
+  static void _raiseAgain(ScaffoldMessengerState messenger, List<_Notice> notices) {
+    messenger
+      ..clearSnackBars()
+      ..removeCurrentSnackBar();
+    notices.forEach(_raise);
   }
 
   /// Gives [notice] to its messenger, above the bar that is there now.
@@ -211,7 +239,9 @@ abstract final class AppSnack {
     unawaited(shown.closed.then((_) {
       if (identical(_waiting[notice.messenger], shown)) _waiting[notice.messenger] = null;
       // raised again meanwhile: it is still open
-      if (identical(notice.shown, shown)) _open.removeWhere((held) => identical(held.target, notice));
+      if (!identical(notice.shown, shown)) return;
+      _open.removeWhere((held) => identical(held.target, notice));
+      notice.stopWaiting?.call();
     }));
   }
 
@@ -221,11 +251,7 @@ abstract final class AppSnack {
     _open.removeWhere((held) => !(held.target?.messenger.mounted ?? false));
     final bar = BottomActionBarInset.height.value;
     for (final messenger in {for (final n in _standing) if (n.bar < bar) n.messenger}) {
-      final again = [for (final n in _standing) if (n.messenger == messenger) n];
-      messenger
-        ..clearSnackBars()
-        ..removeCurrentSnackBar();
-      again.forEach(_raise);
+      _raiseAgain(messenger, [for (final n in _standing) if (n.messenger == messenger) n]);
     }
   }
 
@@ -271,6 +297,9 @@ class _Notice {
 
   /// The notice as it stands above a bar of this height; 0 without one.
   final SnackBar Function(double bar) above;
+
+  /// Stops waiting for the person to leave its page; null for a notice of no page.
+  VoidCallback? stopWaiting;
 
   /// The height of the bar it was raised above.
   double bar = 0;

@@ -147,6 +147,16 @@ extension EventPayloadValues on WorkspaceEvent {
     final String name => name,
     _ => null,
   };
+
+  /// What the request is for, when it names it: the service with how often, or the place of a lease; empty otherwise.
+  String get askedFor => switch (type) {
+    EventType.serviceCharge => servedQuantity > 1 && servedName.isNotEmpty ? '$servedName ×$servedQuantity' : servedName,
+    EventType.leaseChange => payload['premises'] as String? ?? '',
+    _ => '',
+  };
+
+  /// Whether the payment of an invoice is one the business makes: the refund of a credit note.
+  bool get paysBack => type == EventType.invoicePayment && payload['resolution'] == 'refunded';
 }
 
 /// What a consumption that awaits validation is of: the service's name and how many.

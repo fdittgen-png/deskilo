@@ -3,7 +3,7 @@
 // #4166 (cut 2) -- the words of the quote screens that more than one of them
 // says: a status, a server refusal, the amount of a sent revision and a date.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show parseCommercialDecimal;
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, ExactQuantity;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies;
 import 'package:flutter/material.dart';
 
 import '../../../../core/failure/problem_report.dart';
@@ -152,28 +152,32 @@ Map<String, String> quoteCustomerNames(List<BillingParty> customers) => {
 };
 
 /// #5281 -- [count] of the composer's unit [code] in the words of [l10n] and in their number ("2,5 heures"); null for a
-/// unit the business named itself, which keeps its own label.
-String? composerUnitQuantity(AppLocalizations l10n, String code, num count) => switch (code) {
-  lineUnitComposerHour || lineUnitHour => l10n.standaloneUnitHoursCount(count),
-  lineUnitDay => l10n.standaloneUnitDaysCount(count),
-  lineUnitPiece => l10n.standaloneUnitPiecesCount(count),
-  lineUnitJob => l10n.standaloneUnitJobsCount(count),
-  lineUnitWeek => l10n.standaloneUnitWeeksCount(count),
-  lineUnitMonth => l10n.standaloneUnitMonthsCount(count),
-  lineUnitYear => l10n.standaloneUnitYearsCount(count),
-  lineUnitFlatRate => l10n.standaloneUnitFlatRatesCount(count),
-  lineUnitHalfDay => l10n.standaloneUnitHalfDaysCount(count),
-  _ => null,
-};
+/// unit the business named itself, which keeps its own label. [count] picks the word only: the number reads as [shown],
+/// written by the format of the page; a document gives none and reads in the format of its language.
+String? composerUnitQuantity(AppLocalizations l10n, String code, num count, {String? shown}) {
+  final number = shown ?? AppFormat.numberIn(l10n.localeName, count);
+  return switch (code) {
+    lineUnitComposerHour || lineUnitHour => l10n.standaloneUnitHoursCount(count, number),
+    lineUnitDay => l10n.standaloneUnitDaysCount(count, number),
+    lineUnitPiece => l10n.standaloneUnitPiecesCount(count, number),
+    lineUnitJob => l10n.standaloneUnitJobsCount(count, number),
+    lineUnitWeek => l10n.standaloneUnitWeeksCount(count, number),
+    lineUnitMonth => l10n.standaloneUnitMonthsCount(count, number),
+    lineUnitYear => l10n.standaloneUnitYearsCount(count, number),
+    lineUnitFlatRate => l10n.standaloneUnitFlatRatesCount(count, number),
+    lineUnitHalfDay => l10n.standaloneUnitHalfDaysCount(count, number),
+    _ => null,
+  };
+}
 
 /// #4817 -- a line as a person reads it: "2 hours × 100.00 €", the quantity with its unit in its plural and the unit
 /// price as money of [currency]; a unit of the business's own keeps its label after the quantity.
 String quoteLineText(AppLocalizations l10n, AppFormat format, StandaloneLine line, String currency) {
   final count = line.quantityValue;
+  final shown = format.quantityText(line.quantity);
   final quantity = count == null
       ? line.quantity
-      : composerUnitQuantity(l10n, line.unitCode, count) ??
-          '${format.quantity(ExactQuantity.parse(line.quantity))} ${line.unitLabel}'.trim();
+      : composerUnitQuantity(l10n, line.unitCode, count, shown: shown) ?? '$shown ${line.unitLabel}'.trim();
   final price = line.unitPriceMinorIn(currency);
   return l10n.quoteLineReading(quantity, price == null ? line.unitPrice : format.money(price, currency: currency));
 }
