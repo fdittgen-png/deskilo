@@ -6,7 +6,6 @@
 // never by the match; amounts in the space's currency, another currency
 // leaving them unknown; names only for a reader of personal data.
 import 'package:deskilo/features/money/domain/billing_rules.dart';
-import 'package:deskilo/features/money/domain/invoiced_months.dart';
 import 'package:deskilo/features/workspace/domain/kpi_customers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';

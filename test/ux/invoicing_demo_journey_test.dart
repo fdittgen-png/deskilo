@@ -21,7 +21,6 @@
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
-import 'package:deskilo/features/money/domain/invoiced_months.dart';
 import 'package:deskilo/features/money/providers/invoice_book_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';

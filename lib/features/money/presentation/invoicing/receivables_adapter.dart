@@ -11,7 +11,6 @@ import '../../../../core/parties/joined_records.dart';
 import '../../application/receivables.dart';
 import '../../domain/dunning.dart';
 import '../../domain/einvoice_gateway.dart';
-import '../../domain/invoiced_months.dart';
 import '../invoice_journey.dart';
 import '../invoice_status.dart';
 

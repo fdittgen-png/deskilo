@@ -4,7 +4,6 @@
 // the pages and the Demo share with the server.
 import 'package:deskilo/core/time/business_day.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
-import 'package:deskilo/features/money/domain/invoiced_months.dart';
 import 'package:deskilo/features/money/domain/register_period.dart';
 import 'package:deskilo/features/money/presentation/invoicing/receivables_adapter.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
