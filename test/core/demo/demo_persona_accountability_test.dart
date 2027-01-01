@@ -78,6 +78,7 @@ void main() {
       final fixture = _as(DemoPersona.member);
       final id = await fixture.events.requestQuotaExtension(
         'ws-1',
+        requestId: 'half-days-1',
         period: '2026-05',
         halfDays: 2,
       );
@@ -92,6 +93,7 @@ void main() {
       final fixture = _as(DemoPersona.member);
       final id = await fixture.events.requestQuotaExtension(
         'ws-1',
+        requestId: 'half-days-2',
         period: '2026-05',
         halfDays: 2,
       );
@@ -117,6 +119,7 @@ void main() {
       final fixture = _as(DemoPersona.member);
       final id = await fixture.events.requestQuotaExtension(
         'ws-1',
+        requestId: 'half-days-3',
         period: '2026-05',
         halfDays: 1,
       );
@@ -751,6 +754,7 @@ void main() {
       final before = container.read(demoSessionControllerProvider).fixture;
       final id = await before.events.requestQuotaExtension(
         'ws-1',
+        requestId: 'half-days-4',
         period: '2026-05',
         halfDays: 1,
       );

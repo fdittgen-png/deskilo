@@ -83,9 +83,16 @@ class PurchaseDecisionSection extends ConsumerWidget {
         onRetry: () => ref.invalidate(purchaseDecisionProvider(key)),
       );
     }
-    // an answer being read again may no longer hold: nothing is offered on it
-    if (read.isLoading) return const LoadingView();
-    final state = read.requireValue;
+    final state = read.value;
+    if (state == null) return const LoadingView();
+    if (read.isLoading) {
+      // an answer being read again may no longer hold: nothing is offered on it. The bar keeps its place in the tree,
+      // because the reason for a rejection is asked from it (#5851)
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [if (!over) _bar(null), const LoadingView()],
+      );
+    }
     final l10n = context.l10n;
     final waits = _open && !state.canApprove;
     final live = liveDecisionText(l10n, state.rule, state.live, filming: ref.watch(recordingPrivacyProvider));

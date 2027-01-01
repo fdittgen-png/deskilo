@@ -9,6 +9,8 @@ import '../core/cache/read_retry.dart';
 import '../core/instance/tax_reference_bundle_asset.dart';
 import '../core/notifications/notification_providers.dart';
 import '../core/notifications/notification_taps.dart';
+import '../core/realtime/old_reads.dart';
+import '../core/time/clock.dart' show SystemClock;
 import '../core/trace/timings/timing_hooks.dart' show TimingProviderObserver;
 import '../core/trace/trace_provider_observer.dart';
 import '../features/auth/providers/auth_providers.dart';
@@ -67,13 +69,16 @@ Future<void> prepareWholeApp() async {
   await taxReference;
 }
 
+/// #5851 -- how long ago each list was read that no live update reports on.
+final _ages = ReadAges(clock: const SystemClock(), reads: readsWithoutFeed, steady: steadyReads);
+
 /// Shows the app in its scope, in place of what stood before it: a scope of its own, never the one before it with other
 /// overrides.
 void openWholeApp(AppStart start) => runApp(
   ProviderScope(
     key: const ValueKey('whole-app'),
     // #742 — every provider failure lands in the trace.
-    observers: const [TraceProviderObserver(), TimingProviderObserver()], // #4731 a provider's time, while measured
+    observers: [const TraceProviderObserver(), const TimingProviderObserver(), _ages], // #4731 a provider's time, while measured
     // #3103 — no tenfold retry of a denial; two quick ones for a blip.
     retry: readRetry,
     overrides: [
@@ -116,7 +121,7 @@ void openWholeApp(AppStart start) => runApp(
       businessIconFromApp,
       privateValuesFromAccount, // #2552
       eventSourceOpenersFromMoney, // #2573
-      ...realtimeWiringFromApp, // #2495
+      ...realtimeWiringFromApp, readAgesProvider.overrideWithValue(_ages), // #2495, #5851
       ...recorderTargetsFromApp, employmentFromApp, whatsappGroupsFromApp, whatsappAudienceChoicesFromApp, whatsappGroupsListFromApp, conversationWhatsappFromApp, classWhatsappFromApp, // #4158
       ...featureSheetsFromApp, clientRecordsFromApp, clientRecordDisposalFromApp, clientRecordHoldsFromApp, // #2495, #4182
     ],

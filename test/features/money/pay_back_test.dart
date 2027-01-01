@@ -42,6 +42,9 @@ class _Commands implements InvoiceActionCommands {
   final sent = <({String request, int? cents, DateTime? day, RefundWay? way, String note})>[];
   Completer<void>? heldBack;
   bool loseAnswer = false;
+
+  /// While true the payout is made and only its answer gets lost.
+  bool loseAfter = false;
   Object? refuseWith;
 
   @override
@@ -65,6 +68,7 @@ class _Commands implements InvoiceActionCommands {
       day: day,
       way: way,
     );
+    if (loseAfter) throw TimeoutException('the answer is lost');
   }
 
   @override
@@ -354,6 +358,43 @@ void main() {
     expect(commands.sent.toSet(), hasLength(1), reason: 'the same request and entries');
     expect(find.text('Paid back: €100.00'), findsOneWidget);
     expect(due(), 7760);
+  });
+
+  testWidgets('a payout that was made and not answered is made once: sent again under its request, and the next one of '
+      'the same amount under its own', (tester) async {
+    await pump(tester);
+    await open(tester);
+    await _amount(tester, '30');
+    commands.loseAfter = true;
+    await _submitLost(tester);
+    expect(due(), 14760, reason: 'the server made it');
+    commands.loseAfter = false;
+    await _submit(tester);
+    expect(commands.sent.map((s) => s.request).toSet(), hasLength(1));
+    expect(due(), 14760);
+    expect(find.text('Paid back: €30.00'), findsOneWidget);
+
+    await open(tester);
+    await _amount(tester, '30');
+    await _submit(tester);
+    expect(commands.sent.map((s) => s.request).toSet(), hasLength(2));
+    expect(due(), 11760);
+  });
+
+  testWidgets('an app started again after a payout whose answer was lost: what is left is shown before anything is sent', (
+    tester,
+  ) async {
+    await pump(tester);
+    await open(tester);
+    await _amount(tester, '30');
+    commands.loseAfter = true;
+    await _submitLost(tester);
+    commands.loseAfter = false;
+    await tester.pumpWidget(const SizedBox());
+    await pump(tester);
+    await open(tester);
+    expect(find.text('The business owes the customer €147.60 on this credit note.'), findsOneWidget);
+    expect(commands.sent, hasLength(1), reason: 'nothing is sent by opening the form');
   });
 
   testWidgets('an unanswered payout belongs to the account that sent it: another account starts anew', (tester) async {

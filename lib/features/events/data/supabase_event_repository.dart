@@ -152,8 +152,35 @@ class SupabaseEventRepository with SupabaseStuckDecisions implements EventReposi
   }
 
   @override
+  Future<int> fetchWaitingHalfDays(
+    String workspaceId, {
+    required String memberId,
+    required String period,
+  }) async {
+    final rows = await fetchAllPages(
+      table: ServerTable.events,
+      build: () => _newestFirst(
+        _client
+            .from(ServerTable.events)
+            .select()
+            .eq('workspace_id', workspaceId)
+            .eq('type', EventType.quota.dbName)
+            .eq('status', EventStatus.pending.name)
+            .eq('actor_member_id', memberId)
+            .eq('payload->>period', period),
+      ),
+    );
+    var halfDays = 0;
+    for (final event in rows.map(_fromRow)) {
+      if (event.payload['half_days'] case final int asked) halfDays += asked;
+    }
+    return halfDays;
+  }
+
+  @override
   Future<String> requestQuotaExtension(
     String workspaceId, {
+    required String requestId,
     required String period,
     required int halfDays,
   }) async {
@@ -162,6 +189,7 @@ class SupabaseEventRepository with SupabaseStuckDecisions implements EventReposi
       'p_workspace_id': workspaceId,
       'p_period': period,
       'p_half_days': halfDays,
+      'p_request_id': requestId,
     });
     return result as String;
   }

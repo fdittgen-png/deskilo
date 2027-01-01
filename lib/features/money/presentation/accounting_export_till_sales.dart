@@ -101,12 +101,16 @@ class SalesReportMonth extends ConsumerStatefulWidget {
     required this.workspaceId,
     required this.invoices,
     required this.onMonth,
+    this.month,
     this.lastTillSale,
     super.key,
   });
 
   final String workspaceId;
   final List<Invoice> invoices;
+
+  /// The month chosen before, where the page that makes the file still holds it: the field shows what the file is of.
+  final DateTime? month;
 
   /// The last day the till sold on, for a business without an invoice.
   final DateTime? lastTillSale;
@@ -120,7 +124,7 @@ class SalesReportMonth extends ConsumerStatefulWidget {
 
 /// Holds the month chosen; none is the latest.
 class _SalesReportMonthState extends ConsumerState<SalesReportMonth> {
-  DateTime? _month;
+  late DateTime? _month = widget.month;
 
   /// Shows [month] and tells the page.
   void _choose(DateTime? month) {

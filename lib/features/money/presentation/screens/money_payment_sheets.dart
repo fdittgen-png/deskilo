@@ -13,11 +13,12 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/package.dart';
 import '../../providers/money_providers.dart';
+import '../quota_request_sheet.dart';
+import '../widgets/expense_schedule_refresh.dart';
 import 'money_payment_forms.dart';
 
 /// The money sheets of the Money tab that book something: a recorded
@@ -71,45 +72,16 @@ class MoneySheets {
       _context,
       l10n.moneyPaymentPending,
     );
-    _ref.invalidate(eventsProvider);
+    refreshExpenseDecisions(_ref);
   }
 
   /// Request extra half-days beyond the subscription entitlement (0031):
   /// lands as a pending 'quota' event that owners/admins validate per the
   /// owner's policy; once confirmed the booking cap rises for [period].
   Future<void> requestQuota(String period) async {
-    final l10n = _context.l10n;
     final workspace = _ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
-    final count = TextEditingController();
-    final submitted = await showTask<bool>(
-      _context,
-      size: TaskSize.standard,
-      builder: (context) => QuotaRequestSheet(count: count, period: period),
-    );
-    if (submitted != true || !_context.mounted) return;
-
-    final halfDays = int.tryParse(count.text.trim());
-    if (halfDays == null || halfDays < 1) return;
-    if (!await runGuarded(
-      _context,
-      domain: 'money',
-      message: 'quota request failed',
-      errorText: l10n.workspaceGenericError,
-      action: () => _ref.read(eventRepositoryProvider).requestQuotaExtension(
-            workspace.id,
-            period: period,
-            halfDays: halfDays,
-          ),
-    )) {
-      return;
-    }
-    if (!_context.mounted) return;
-    AppSnack.success(
-      _context,
-      l10n.quotaRequestPending,
-    );
-    _ref.invalidate(eventsProvider);
+    await QuotaRequestForm.open(_context, _ref, workspaceId: workspace.id, period: period);
   }
 
   /// Self-serve package purchase (0042): pick an owner-defined package; the
@@ -167,6 +139,6 @@ class MoneySheets {
     _ref
       ..invalidate(myStatementProvider)
       ..invalidate(myLedgerProvider);
-    invalidateBookingData(_ref);
+    refreshBookingsAfterPurchase(_ref);
   }
 }

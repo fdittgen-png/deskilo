@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.request_refund(p_invoice_id uuid, p_note text DEFAULT ''::text, p_amount_cents integer DEFAULT NULL::integer, p_day date DEFAULT NULL::date, p_way text DEFAULT NULL::text)
+CREATE OR REPLACE FUNCTION public.request_refund(p_invoice_id uuid, p_note text DEFAULT ''::text, p_amount_cents integer DEFAULT NULL::integer, p_day date DEFAULT NULL::date, p_way text DEFAULT NULL::text, p_request_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -12,6 +12,10 @@ begin
   -- An unknown document is refused in the words for another business's.
   v_actor := public.my_active_member(v_inv.workspace_id);
   if not public.has_permission(v_inv.workspace_id, 'issueInvoices') then raise exception 'not allowed to refund' using errcode = 'DKN01'; end if;
+  -- An id is kept and answered where every payout under an id is; that command calls this function without one.
+  if p_request_id is not null then
+    return public.request_refund_v1(p_invoice_id, p_request_id, p_note, p_amount_cents, p_day, p_way);
+  end if;
   -- The payout below pays the amount the rule was asked about: the check holds the invoice and its credit note.
   v_amount := public.credit_note_refund_check(p_invoice_id, p_amount_cents, p_day, p_way);
   v_payload := jsonb_build_object('invoice_id', p_invoice_id, 'number', v_inv.number, 'amount_cents', v_amount, 'note', left(coalesce(p_note, ''), 300))
