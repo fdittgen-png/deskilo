@@ -177,8 +177,8 @@ void main() {
         key: (await placesOf(key, '2026-05'))['the card of the overview and the analysis'],
     };
     expect(said, {
-      // one invoice of an order, 950.00
-      DemoSpaceKey.home: 95000,
+      // one invoice of an order, 950.00; 1,121.04 and 230.40 of Atelier Lumi; 228.00; and 16.20 with 6.48 credited
+      DemoSpaceKey.home: 95000 + 112104 + 23040 + 22800 + 1620 - 648,
       // 494.00 of its customers and 114.00 for the room Emil Brandt hires
       DemoSpaceKey.studio: 49400 + 11400,
       // three invoices: 108.00, 1,800.00 and 15.00
