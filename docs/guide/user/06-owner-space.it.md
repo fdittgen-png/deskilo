@@ -2303,6 +2303,8 @@ Vuole usare una configurazione preparata senza perdere ciò che ha. Un'anteprima
 
 - Ciò che ha creato Lei con lo stesso nome resta com'è, e l'anteprima lo nomina.
 - Quando ha rinominato o rimosso qualcosa che una versione precedente aveva portato, l'anteprima lo nomina sotto «Rinominato o rimosso qui». Selezioni quella parte e arriva di nuovo, accanto a ciò che ha già.
+- Una funzione che usa non viene mai disattivata. Ciò che la configurazione ha di attivo si attiva.
+- Sopra il pulsante l'app dice che cosa non arriva: i prezzi in un'altra valuta e le aliquote IVA di un altro paese. Le cose stesse arrivano; scelga poi la loro aliquota IVA.
 - Ciò che arriva senza prezzo resta disattivato finché non ne imposta uno. Dopo, **Non applicato** nomina ciò che non è arrivato, e **Ancora da fare qui** ciò che resta da fare.
 - Quando c'è una versione più recente, la scheda lo dice e nomina la versione che usa. **Vedi le novità** apre la stessa anteprima: nulla si aggiorna da solo. Un posto che nella nuova versione ha un altro nome arriva accanto a quello vecchio.
 

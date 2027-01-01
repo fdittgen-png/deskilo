@@ -137,6 +137,7 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
       context,
       domain: 'workspace',
       message: 'apply template failed',
+      errorText: l10n.libraryApplyFailed,
       requestId: _requestId,
       action: () async => result = await applyTemplateGroups(
           ref, widget.workspaceId, widget.template, selected,
@@ -216,12 +217,12 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
     );
   }
 
-  /// What the template brings and this business does not take, above the button.
-  List<Widget> _leftOut(TemplatePreview preview) => [
-        if (preview.refused.isNotEmpty)
+  /// What the ticked parts [selected] bring and this business does not take, above the button.
+  List<Widget> _leftOut(TemplatePreview preview, Set<String> selected) => [
+        if (preview.leftOutOf(selected) case final refused when refused.isNotEmpty)
           ConfigurationLeftList(
             key: const ValueKey('template-apply-left'),
-            refused: preview.refused,
+            refused: refused,
             origin: ConfigurationOrigin.template,
           ),
         const SizedBox(height: AppSpacing.md),
@@ -300,7 +301,7 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
                     ),
                   for (final g in preview.lookFirst)
                     _groupRow(l10n, g, selected, unmetFor(g.featureChanges)),
-                  ..._leftOut(preview),
+                  ..._leftOut(preview, selected),
                   FilledButton(
                     key: const ValueKey('library-apply-confirm'),
                     onPressed: count == 0 || _busy

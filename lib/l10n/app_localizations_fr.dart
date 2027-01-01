@@ -14337,22 +14337,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String configurationRefusedPricesFile(String source, String target) {
-    return 'Les prix n\'ont pas été appliqués : ce fichier est en $source et cette entreprise compte en $target.';
+    return 'Les prix ne sont pas appliqués : ce fichier est en $source et cette entreprise compte en $target.';
   }
 
   @override
   String configurationRefusedPricesTemplate(String source, String target) {
-    return 'Les prix n\'ont pas été appliqués : ce modèle est en $source et cette entreprise compte en $target.';
+    return 'Les prix ne sont pas appliqués : ce modèle est en $source et cette entreprise compte en $target.';
   }
 
   @override
   String configurationRefusedTaxFile(String source, String target) {
-    return 'Les taux de TVA n\'ont pas été appliqués : pays de ce fichier : $source ; pays de cette entreprise : $target.';
+    return 'Les taux de TVA ne sont pas appliqués : pays de ce fichier : $source ; pays de cette entreprise : $target.';
   }
 
   @override
   String configurationRefusedTaxTemplate(String source, String target) {
-    return 'Les taux de TVA n\'ont pas été appliqués : pays de ce modèle : $source ; pays de cette entreprise : $target.';
+    return 'Les taux de TVA ne sont pas appliqués : pays de ce modèle : $source ; pays de cette entreprise : $target.';
   }
 
   @override
@@ -14366,6 +14366,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String configurationRowClash(String part, String name) {
     return '$part : « $name » reste tel quel. Cette entreprise a le sien sous ce nom.';
+  }
+
+  @override
+  String configurationRowCurrency(String part, String name) {
+    return '$part : « $name » n\'est pas repris. Son prix est dans une autre devise.';
   }
 
   @override
@@ -14386,6 +14391,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String configurationRowOther(String part, String name) {
     return '$part : « $name » est à vérifier.';
+  }
+
+  @override
+  String configurationRowUnlinked(String part, String name) {
+    return '$part : « $name » n\'est pas repris. Ce à quoi il se rapporte n\'existe pas ici.';
   }
 
   @override
@@ -37456,6 +37466,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get libraryApplyFailed =>
+      'Cela n\'a pas pu être appliqué, et votre entreprise reste telle qu\'elle était. Choisissez moins de parties, ou réessayez plus tard.';
+
+  @override
   String get libraryCarriesSettings => 'avec ses réglages';
 
   @override
@@ -58581,6 +58595,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionSaleHolder =>
       'Une carte se vend à la personne qui l\'utilisera : choisissez d\'abord le client.';
+
+  @override
+  String get refusalSessionSaleHolderLeft =>
+      'Une carte ne se vend pas à une personne qui est partie : elle ne peut rien réserver avec. Retirez-la de la vente ou choisissez un autre client.';
 
   @override
   String get refusalSessionSaleReason =>
@@ -83912,6 +83930,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillOfflineReasonOther =>
       'Les règles de la caisse l\'ont refusée.';
+
+  @override
+  String get tillOfflineReasonPass =>
+      'Elle contient une carte, et personne n\'était nommé pour l\'utiliser.';
 
   @override
   String get tillOfflineReasonPrice =>

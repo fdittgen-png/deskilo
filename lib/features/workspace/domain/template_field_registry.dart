@@ -379,7 +379,7 @@ List<TemplateFieldSpec> _tables() => [
         'active': _bool, 'sort_order': _int, 'vat_rate': _text,
       }, refs: {'vat_rate': 'vat_rates.label'}),
       ..._row('sites', 'sites', 'name', {
-        for (final c in ['name', 'street', 'postal_code', 'city', 'country_code', 'legal_id',
+        for (final c in ['name', 'street', 'postal_code', 'city', 'country_code', 'subdivision', 'legal_id',
           'vat_id', 'tax_exemption_reason']) c: _text,
         'is_default': _bool, 'sort_order': _int,
       }, portability: {for (final c in _siteColumns) c: _never},
@@ -390,6 +390,8 @@ List<TemplateFieldSpec> _tables() => [
         'owner_required': _bool, 'auto_validate_admin': _bool, 'auto_validate_owner': _bool,
         'validator_scope': TemplateFieldType.enumeration, 'owner_may_self_validate': _bool,
         'sequential': _bool, 'eligible_admin_ids': TemplateFieldType.list, 'min_amount_cents': _cents,
+        // whether it names its validators, never who they are: such a rule waits for the business that takes it
+        'named_validators': _bool,
       }, portability: {'eligible_admin_ids': _never, 'min_amount_cents': TemplatePortability.unsupported},
          reasons: {'eligible_admin_ids': _people,
                    'min_amount_cents': 'the export does not carry it yet (#1655)'}),
@@ -441,6 +443,7 @@ List<TemplateFieldSpec> _floorPlan() {
     node('[].offices[]', 'bookable_as_whole', _bool),
     node('[].offices[]', 'price_cents', _cents, p: _never, reason: 'stripped by strip_template_plan'),
     for (final g in geometry.entries) node('[].offices[]', g.key, g.value),
+    node('[].offices[]', 'area_kind', _text),
     node('[].offices[].desks[]', 'name', _text), node('[].offices[].desks[]', 'bookable_as_whole', _bool),
     node('[].offices[].desks[]', 'price_cents', _cents, p: _never, reason: 'stripped by strip_template_plan'),
     for (final g in geometry.entries) node('[].offices[].desks[]', g.key, g.value),
@@ -450,6 +453,13 @@ List<TemplateFieldSpec> _floorPlan() {
     for (final c in ['orientation', 'chair']) node('[].offices[].desks[].seats[]', c, _text),
     node('[].offices[].desks[].seats[]', 'amenities', TemplateFieldType.list),
     node('[].offices[].desks[].seats[]', 'accessories', TemplateFieldType.list, p: _ref, bindings: ['accessories.name']),
+    for (final c in ['resource_kind', 'parking_kind']) node('[].offices[].desks[].seats[]', c, _text),
+    for (final c in ['capacity', 'slot_minutes']) node('[].offices[].desks[].seats[]', c, _int),
+    node('[].offices[].desks[].seats[]', 'station', TemplateFieldType.map),
+    for (final c in ['name', 'connector']) node('[].offices[].desks[].seats[].station', c, _text),
+    node('[].offices[].desks[].seats[].station', 'power_kw', TemplateFieldType.decimal),
+    node('[].offices[].desks[].seats[].station', 'active', _bool),
+    node('[].offices[].desks[].seats[].station', 'accessory', _text, p: _ref, bindings: ['accessories.name']),
   ];
 }
 

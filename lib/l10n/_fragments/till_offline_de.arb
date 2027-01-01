@@ -126,6 +126,7 @@
   "@tillOfflineReasonClock": {
     "description": "#4373 why the server refused an offline sale: Clock"
   },
+  "tillOfflineReasonPass": "Er enthält eine Karte, und es war niemand genannt, der sie nutzt.",
   "tillOfflineReasonOther": "Die Kassenregeln haben ihn abgelehnt.",
   "@tillOfflineReasonOther": {
     "description": "#4373 why the server refused an offline sale: Other"

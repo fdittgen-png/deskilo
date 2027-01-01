@@ -11,8 +11,10 @@ declare
   v_added int; v_changed int; v_removed int; v_keys text[]; v_r record;
 begin
   if not public.may_deploy(p_from, p_to) then raise exception 'not allowed to deploy in this direction'; end if;
+  -- it shows what stands on the side that is written
+  if auth.uid() is null or not public.has_permission(p_to, 'exportData') then raise exception 'only an owner exports the configuration' using errcode = 'DKN01'; end if;
   perform set_config('deskilo.deploying', p_from::text || ':' || p_to::text, true);
-  v_set := public.configuration_change_set(p_to, public.export_entities(p_from, p_entities), p_entities, 'mirror');
+  v_set := public.configuration_change_set(p_to, public.deployment_state(p_from, p_entities), p_entities, 'mirror');
   for v_e in select value from jsonb_array_elements(v_set->'entities') loop
     v_added := 0; v_changed := 0; v_removed := 0; v_keys := '{}';
     for v_i in select value from jsonb_array_elements(v_e->'items') loop

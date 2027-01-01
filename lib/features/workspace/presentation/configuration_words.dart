@@ -32,6 +32,7 @@ String configurationFieldName(AppLocalizations l10n, ConfigurationField field) =
   ConfigurationField.tags => l10n.librarySaveTags,
   ConfigurationField.vatStatus => l10n.legalSectionStatus,
   ConfigurationField.language => l10n.workspaceLanguageLabel,
+  ConfigurationField.accessory => l10n.accessoriesTitle,
   ConfigurationField.unknown => l10n.configurationFieldOther,
 };
 
@@ -64,6 +65,8 @@ String configurationRowSentence(AppLocalizations l10n, TemplateRowNote note) {
     }),
     TemplateRowReason.numberDate => l10n.configurationRowNumberDate(part, name),
     TemplateRowReason.numberPair => l10n.configurationRowNumberPair(part, name),
+    TemplateRowReason.currency => l10n.configurationRowCurrency(part, name),
+    TemplateRowReason.unlinked => l10n.configurationRowUnlinked(part, name),
     TemplateRowReason.unknown => l10n.configurationRowOther(part, name),
   };
 }

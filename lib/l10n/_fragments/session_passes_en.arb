@@ -197,6 +197,10 @@
   "@refusalSessionSaleHolder": {
     "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
   },
+  "refusalSessionSaleHolderLeft": "A pass is not sold to somebody who left: they can book nothing with it. Take it off the sale, or choose another customer.",
+  "@refusalSessionSaleHolderLeft": {
+    "description": "#5649 a pass rung up at the till for a customer who left the business (DKO07 holder_left, 1586)"
+  },
   "refusalSessionSaleWhole": "A pass is sold whole: one or more, never a part of one.",
   "@refusalSessionSaleWhole": {
     "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"

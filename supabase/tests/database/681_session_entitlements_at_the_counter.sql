@@ -4,7 +4,7 @@
 -- nothing more; a sale of one to nobody, or a part of a pass, is refused; a correction of the line revokes what it takes
 -- back, the unused first, and the uses already made stay. Rolled back.
 begin;
-select plan(11);
+select plan(18);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -66,7 +66,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
   from generate_series(1, 3) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Studio Sud', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
-   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true, "counterIscaFr": true, "sessions": true, "sessionPasses": true, "invoiceCreditNotes": true}',
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true, "counterIscaFr": true, "counterOfflineCash": true, "sessions": true, "sessionPasses": true, "invoiceCreditNotes": true}',
    '{"member": ["issueInvoices"]}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
@@ -117,6 +117,49 @@ select is(pg_temp.held(current_setting('t.r1')), 2, 'and nothing more held');
 -- ── to nobody, or a part of one ──
 do $d$ begin perform set_config('t.r2', pg_temp.f(pg_temp.sale(5200, 301, '1', null), 'receipt_id'), false); end $d$;
 select is(pg_temp.fin(5201, current_setting('t.r2'), 238), 'ERR DKO07 {"reason": "holder_required"}', 'a pass sold to nobody is refused');
+
+-- ── sold to somebody who left (1586): a customer still, but no pass; the same sale without it goes through ──
+insert into public.members (id, workspace_id, status) values (pg_temp.u(204), pg_temp.u(101), 'exited');
+insert into public.billing_parties (workspace_id, member_id, first_name, last_name, country_code) values (pg_temp.u(101), pg_temp.u(204), 'Lea', 'Roux', 'FR');
+-- a draft of two lines, goods and a pass, to somebody
+create function pg_temp.basket(p_req int, p_subject uuid) returns text language sql as $f$
+  select pg_temp.run_as(pg_temp.u(2), format('select public.counter_receipt_draft_v1(%L, %L, null, null, %L::jsonb)::text',
+    pg_temp.u(101), pg_temp.u(p_req), jsonb_build_object('source_ref', 'basket-' || p_req, 'till_id', current_setting('t.till'), 'financial_subject_id', p_subject,
+      'lines', jsonb_build_array(jsonb_build_object('item_id', pg_temp.u(303), 'quantity', '1'), jsonb_build_object('item_id', pg_temp.u(301), 'quantity', '1')))::text))
+$f$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+do $d$ begin
+  perform set_config('t.l1', pg_temp.f(pg_temp.basket(5600, pg_temp.u(204)), 'receipt_id'), false);
+  perform set_config('t.l2', pg_temp.f(pg_temp.sale(5610, 303, '1', pg_temp.u(204)), 'receipt_id'), false);
+end $d$;
+select is(pg_temp.fin(5601, current_setting('t.l1'), 333), 'ERR DKO07 {"reason": "holder_left"}', 'a class pass is not sold to a customer who left');
+select is((select state || ' ' || (number is null)::text from public.counter_receipts where id = current_setting('t.l1')::uuid), 'draft true', 'the basket stays open, and no number is taken');
+select ok(pg_temp.fin(5611, current_setting('t.l2'), 95) like '{%', 'the same sale without the pass goes through');
+
+-- ── sold without a connection: the sale keeps its basket and its cash, and the ones after it are taken ──
+create function pg_temp.offline_sale(p_seq int, p_items int[]) returns jsonb language sql as $f$
+  select jsonb_build_object('seq', p_seq, 'request_id', pg_temp.u(5700 + p_seq), 'occurred_at', current_setting('t.now')::timestamptz,
+    'cash_given_minor', sum(s.price_cents), 'change_minor', 0, 'body', jsonb_build_object('lines', jsonb_agg(jsonb_build_object(
+      'item_id', s.id, 'quantity', '1', 'unit_price', (s.price_cents / 100.0)::numeric(12, 2)::text) order by s.id)))
+    from public.services s where s.id in (select pg_temp.u(i) from unnest(p_items) i)
+$f$;
+create function pg_temp.handover() returns text language plpgsql as $f$
+declare v text;
+begin
+  v := pg_temp.run_as(pg_temp.u(2), format('select public.counter_offline_sync_v1(%L, %L, %L, %L::jsonb)::text', pg_temp.u(101),
+    (select id from public.counter_till_sessions where workspace_id = pg_temp.u(101) and state = 'open'), current_setting('t.now')::timestamptz,
+    jsonb_build_array(pg_temp.offline_sale(1, array[303, 301]), pg_temp.offline_sale(2, array[303]))));
+  return case when v like '{%' then (select string_agg(concat_ws(' ', x ->> 'seq', x ->> 'state', x ->> 'reason', case when (x ->> 'replayed')::boolean then 'again' end), ', ' order by o)
+                                       from jsonb_array_elements(v::jsonb -> 'results') with ordinality r (x, o)) else v end;
+end $f$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+do $d$ begin perform set_config('t.now', now()::text, false); end $d$;
+select is(pg_temp.handover(), '1 refused refused:DKO07, 2 accepted', 'goods and a pass sold offline to nobody: refused and kept, and the next sale is taken');
+select is(pg_temp.handover(), '1 refused refused:DKO07 again, 2 accepted again', 'handed over again, nothing changes');
+select is((select (o.cash_given_minor - o.change_minor) || ' ' || jsonb_array_length(o.body -> 'lines') || ' ' || (o.receipt_id is null)::text
+             from public.counter_offline_sales o where o.workspace_id = pg_temp.u(101) and o.seq = 1), '333 2 true', 'its cash and its whole basket stay traceable');
+select is((select public.counter_session_cash(s.id) ->> 'offline_refused_cash_minor' from public.counter_till_sessions s
+            where s.workspace_id = pg_temp.u(101) and s.state = 'open'), '333', 'and the count of the drawer expects it');
 
 -- ── corrected: one taken back, the unused first ──
 select is(pg_temp.run_as(pg_temp.u(2), format('select (public.counter_receipt_correct_v1(%L, %L, %L, %L::jsonb) ->> ''number'') is not null',

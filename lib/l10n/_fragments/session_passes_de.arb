@@ -43,6 +43,7 @@
   "@refusalSessionSaleHolder": {
     "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
   },
+  "refusalSessionSaleHolderLeft": "Eine Karte wird nicht an jemanden verkauft, der ausgetreten ist: Damit lässt sich nichts mehr buchen. Nehmen Sie sie aus dem Verkauf oder wählen Sie einen anderen Kunden.",
   "refusalSessionSaleWhole": "Eine Karte wird ganz verkauft: eine oder mehrere, nie ein Teil davon.",
   "@refusalSessionSaleWhole": {
     "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"

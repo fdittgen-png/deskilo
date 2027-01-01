@@ -26,7 +26,8 @@ begin
   v_left := coalesce(v_s.offered_price_minor, 0) - v_d.amount_minor;
   if v_left > 0 then
     select m.* into v_actor from public.invoices i join public.members m on m.id = i.issuer_member_id where i.id = v_d.invoice_id;
-    select nullif(w.default_locale, '') into v_lang from public.workspaces w where w.id = v_s.workspace_id;
+    select public.document_language_for(v_s.workspace_id, public.member_record_kept(b.member_id)) into v_lang
+      from public.session_bookings b where b.id = v_d.booking_id;
     begin
       insert into public.standalone_invoice_drafts (workspace_id, subject_member_id, service_date, due_on, lines)
       select v_s.workspace_id, public.member_record_kept(b.member_id),

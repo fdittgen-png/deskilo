@@ -38,7 +38,7 @@ begin
     end if;
     if v_d.currency is distinct from p_currency then return '{"lines": [], "missing": ["currency"]}'::jsonb; end if;
     select * into v_inv from public.invoices i where i.id = v_d.invoice_id;
-    select public.deposit_deduction_label(v_inv.number, nullif(w.default_locale, ''),
+    select public.deposit_deduction_label(v_inv.number, public.document_language_for(w.id, p_draft.subject_member_id),
              public.quote_deposit_is_arrhes(w.id, p_draft.subject_member_id))
       into v_label from public.workspaces w where w.id = p_draft.workspace_id;
     -- each line of the deposit invoice less what its live credit notes gave back, their amounts being below zero; the price

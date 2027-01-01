@@ -2303,6 +2303,8 @@ You want to use a prepared configuration without losing what you have. A preview
 
 - What you made yourself under the same name stays as it is, and the preview names it.
 - When you renamed or removed something an earlier version brought, the preview names it under “Renamed or removed here”. Tick that part and it arrives again, beside what you have.
+- A function you use is never switched off. What the configuration has on comes on.
+- Above the button the app says what stays out: prices in another currency, and tax rates of another country. The things themselves arrive; choose their tax rate afterwards.
 - What arrives without a price stays switched off until you set one. Afterwards **Not applied** names what stayed out, and **Still to be done here** what is left to do.
 - When a newer version is there, the card says so and names the version you use. **See what is new** opens the same preview: nothing is updated by itself. A place that has another name in the new version arrives beside the old one.
 

@@ -21,13 +21,13 @@ const _template = WorkspaceTemplate(
 );
 
 Future<void> _pump(WidgetTester tester, TemplatePreview preview,
-    {String? country, TemplateApplyResult? result}) async {
+    {String? country, TemplateApplyResult? result, FakeWorkspaceRepository? repository}) async {
   tester.view.physicalSize = const Size(800, 1200);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
-  final workspace = (country == null
+  final workspace = (repository ?? (country == null
       ? FakeWorkspaceRepository()
-      : FakeWorkspaceRepository.withWorkspace())
+      : FakeWorkspaceRepository.withWorkspace()))
     ..templates.add(_template)
     ..templatePreviews['tpl-1'] = preview;
   if (result != null) workspace.templateApplyResult = result;
@@ -38,6 +38,18 @@ Future<void> _pump(WidgetTester tester, TemplatePreview preview,
           body: TemplateApplySheet(workspaceId: 'ws-1', template: _template),
         ), overrides: standardTestOverrides(workspace: workspace));
   await tester.pumpAndSettle();
+}
+
+/// A server that stops the application, as it does when a row cannot be written.
+class _StoppingWorkspaces extends FakeWorkspaceRepository {
+  @override
+  Future<TemplateApplyResult> applyWorkspaceTemplate(
+    String workspaceId,
+    String templateId, {
+    List<String>? groups,
+    int? expectedVersion,
+    String? requestId,
+  }) async => throw Exception('a row cannot be written');
 }
 
 void main() {
@@ -115,7 +127,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-        find.text('Prices were not applied: this template is in EUR and this '
+        find.text('Prices are not applied: this template is in EUR and this '
             'business counts in GBP.'),
         findsOneWidget);
     await tester.tap(find.byKey(const Key('configurationRefusalsOk')));
@@ -147,6 +159,63 @@ void main() {
     expect(find.text('Workspace language: what this business said itself stays as it is.'), findsOneWidget);
     expect(find.textContaining('no public holidays for this country yet'), findsOneWidget);
     expect(find.byType(TextButton), findsNothing, reason: 'nothing to add before it is used');
+  });
+
+  group('#5862 -- a template from a business in another country', () {
+    TemplatePreview preview() => TemplatePreview.fromJson(<String, dynamic>{
+      'compatibility': 'supported',
+      'groups': [
+        {
+          'group': 'space',
+          'state': 'new',
+          'items': [
+            {'entity': 'accessories', 'key': 'Monitor', 'op': 'add', 'before': null, 'after': {'name': 'Monitor'}},
+          ],
+        },
+        {
+          'group': 'pricing_credits',
+          'state': 'new',
+          'items': [
+            {'entity': 'vat', 'key': 'x', 'op': 'add', 'before': null, 'after': {'label': 'x'}},
+            {'entity': 'price_rules', 'key': 'Evening', 'op': 'keep', 'before': null, 'after': <String, Object?>{}, 'attention': true, 'reason': 'currency'},
+            {'entity': 'price_rules', 'key': 'Studio', 'op': 'keep', 'before': null, 'after': <String, Object?>{}, 'attention': true, 'reason': 'unlinked'},
+          ],
+        },
+      ],
+      'refused': [
+        {'entity': 'accessories', 'group': 'space', 'code': 'vat_rate', 'name': 'Monitor', 'field': 'vat_rate'},
+        {'entity': 'tariffs', 'group': 'pricing_credits', 'code': 'currency', 'source': 'EUR', 'target': 'GBP'},
+        {'entity': 'closure_days', 'code': 'holidays', 'target': 'GB'},
+      ],
+    });
+    final prices = find.textContaining('this template is in EUR');
+    final monitor = find.textContaining('Monitor', skipOffstage: false);
+
+    testWidgets('what stays out of the ticked parts is said before, and an unticked part is not spoken of', (tester) async {
+      await _pump(tester, preview());
+      expect(find.textContaining('“Evening” is left out. It is priced in another currency.'), findsOneWidget);
+      expect(find.textContaining('“Studio” is left out. What it refers to is not here.'), findsOneWidget);
+      expect(find.text('Apply 2 changes'), findsOneWidget, reason: 'a row that stays out is no change');
+      expect(prices, findsOneWidget);
+      expect(monitor, findsWidgets);
+
+      await tester.tap(find.descendant(of: find.byKey(const ValueKey('template-group-pricing_credits')), matching: find.byType(Checkbox)));
+      await tester.pumpAndSettle();
+      expect(prices, findsNothing, reason: 'nothing of the prices is applied');
+      expect(monitor, findsWidgets);
+      expect(find.textContaining('no public holidays for this country yet'), findsOneWidget,
+          reason: 'a note without a part is always told');
+    });
+
+    testWidgets('an application the server stops is said in a sentence, and the sheet stays', (tester) async {
+      await _pump(tester, preview(), repository: _StoppingWorkspaces());
+      await tester.tap(find.text('Apply 2 changes'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('library-apply-sensitive-confirm')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('your business stays as it was'), findsOneWidget);
+      expect(find.byType(TemplateApplySheet), findsOneWidget);
+    });
   });
 
   testWidgets('no feature item, no process view', (tester) async {

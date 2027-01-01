@@ -14175,22 +14175,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String configurationRefusedPricesFile(String source, String target) {
-    return 'Prices were not applied: this file is in $source and this business counts in $target.';
+    return 'Prices are not applied: this file is in $source and this business counts in $target.';
   }
 
   @override
   String configurationRefusedPricesTemplate(String source, String target) {
-    return 'Prices were not applied: this template is in $source and this business counts in $target.';
+    return 'Prices are not applied: this template is in $source and this business counts in $target.';
   }
 
   @override
   String configurationRefusedTaxFile(String source, String target) {
-    return 'Tax rates were not applied: this file is from $source and this business is in $target.';
+    return 'Tax rates are not applied: this file is from $source and this business is in $target.';
   }
 
   @override
   String configurationRefusedTaxTemplate(String source, String target) {
-    return 'Tax rates were not applied: this template is from $source and this business is in $target.';
+    return 'Tax rates are not applied: this template is from $source and this business is in $target.';
   }
 
   @override
@@ -14204,6 +14204,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String configurationRowClash(String part, String name) {
     return '$part: “$name” stays as it is. This business has its own of this name.';
+  }
+
+  @override
+  String configurationRowCurrency(String part, String name) {
+    return '$part: “$name” is left out. It is priced in another currency.';
   }
 
   @override
@@ -14224,6 +14229,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String configurationRowOther(String part, String name) {
     return '$part: “$name” needs a look.';
+  }
+
+  @override
+  String configurationRowUnlinked(String part, String name) {
+    return '$part: “$name” is left out. What it refers to is not here.';
   }
 
   @override
@@ -37039,6 +37049,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get libraryApplyFailed =>
+      'It could not be applied, and your business stays as it was. Choose fewer parts, or try again later.';
+
+  @override
   String get libraryCarriesSettings => 'with its settings';
 
   @override
@@ -57945,6 +57959,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionSaleHolder =>
       'A pass is sold to the person who will hold it: choose the customer first.';
+
+  @override
+  String get refusalSessionSaleHolderLeft =>
+      'A pass is not sold to somebody who left: they can book nothing with it. Take it off the sale, or choose another customer.';
 
   @override
   String get refusalSessionSaleReason =>
@@ -82835,6 +82853,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillOfflineReasonOther => 'The till rules refused it.';
+
+  @override
+  String get tillOfflineReasonPass =>
+      'It holds a pass, and nobody was named to hold it.';
 
   @override
   String get tillOfflineReasonPrice =>

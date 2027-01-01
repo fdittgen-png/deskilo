@@ -19,6 +19,7 @@ enum ConfigurationField {
   tags(['tags']),
   vatStatus(['vat_regime']),
   language(['default_locale']),
+  accessory(['accessory']),
 
   /// A field this app has no word for: told as another detail.
   unknown([]);

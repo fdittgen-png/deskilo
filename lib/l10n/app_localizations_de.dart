@@ -14312,22 +14312,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String configurationRefusedPricesFile(String source, String target) {
-    return 'Preise wurden nicht übernommen: Diese Datei ist in $source, dieses Unternehmen rechnet in $target.';
+    return 'Preise werden nicht übernommen: Diese Datei ist in $source, dieses Unternehmen rechnet in $target.';
   }
 
   @override
   String configurationRefusedPricesTemplate(String source, String target) {
-    return 'Preise wurden nicht übernommen: Diese Vorlage ist in $source, dieses Unternehmen rechnet in $target.';
+    return 'Preise werden nicht übernommen: Diese Vorlage ist in $source, dieses Unternehmen rechnet in $target.';
   }
 
   @override
   String configurationRefusedTaxFile(String source, String target) {
-    return 'Steuersätze wurden nicht übernommen: Land dieser Datei: $source, Land dieses Unternehmens: $target.';
+    return 'Steuersätze werden nicht übernommen: Land dieser Datei: $source, Land dieses Unternehmens: $target.';
   }
 
   @override
   String configurationRefusedTaxTemplate(String source, String target) {
-    return 'Steuersätze wurden nicht übernommen: Land dieser Vorlage: $source, Land dieses Unternehmens: $target.';
+    return 'Steuersätze werden nicht übernommen: Land dieser Vorlage: $source, Land dieses Unternehmens: $target.';
   }
 
   @override
@@ -14341,6 +14341,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String configurationRowClash(String part, String name) {
     return '$part: „$name“ bleibt, wie es ist. Dieses Unternehmen hat etwas Eigenes mit diesem Namen.';
+  }
+
+  @override
+  String configurationRowCurrency(String part, String name) {
+    return '$part: „$name“ kommt nicht mit. Der Preis ist in einer anderen Währung.';
   }
 
   @override
@@ -14361,6 +14366,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String configurationRowOther(String part, String name) {
     return '$part: „$name“ bitte ansehen.';
+  }
+
+  @override
+  String configurationRowUnlinked(String part, String name) {
+    return '$part: „$name“ kommt nicht mit. Worauf es sich bezieht, gibt es hier nicht.';
   }
 
   @override
@@ -37412,6 +37422,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get libraryApplyFailed =>
+      'Das konnte nicht übernommen werden, und Ihr Unternehmen bleibt, wie es war. Wählen Sie weniger Teile oder versuchen Sie es später noch einmal.';
+
+  @override
   String get libraryCarriesSettings => 'mit ihren Einstellungen';
 
   @override
@@ -58498,6 +58512,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionSaleHolder =>
       'Eine Karte wird an die Person verkauft, die sie nutzt: Wählen Sie zuerst den Kunden.';
+
+  @override
+  String get refusalSessionSaleHolderLeft =>
+      'Eine Karte wird nicht an jemanden verkauft, der ausgetreten ist: Damit lässt sich nichts mehr buchen. Nehmen Sie sie aus dem Verkauf oder wählen Sie einen anderen Kunden.';
 
   @override
   String get refusalSessionSaleReason =>
@@ -83687,6 +83705,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillOfflineReasonOther => 'Die Kassenregeln haben ihn abgelehnt.';
+
+  @override
+  String get tillOfflineReasonPass =>
+      'Er enthält eine Karte, und es war niemand genannt, der sie nutzt.';
 
   @override
   String get tillOfflineReasonPrice =>
