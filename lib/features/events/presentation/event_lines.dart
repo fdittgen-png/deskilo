@@ -18,6 +18,7 @@ import 'event_booking_changed_line.dart';
 import 'event_credential_change_line.dart';
 import 'event_join_line.dart';
 import 'event_pass_ending_line.dart';
+import 'event_pause_line.dart';
 import 'event_person_name.dart';
 import 'event_project_time_line.dart';
 import 'event_session_request_line.dart';
@@ -67,6 +68,7 @@ String eventLine(
   final cents = event.payload['amount_cents'] as int?;
   final amount = cents == null ? '' : currency.formatMinor(cents);
   var line = switch ((event.type, event.action)) {
+    (EventType.memberStatusChange, _) => memberStatusLine(l10n, event, names, format),
     (EventType.reservation, EventAction.created) =>
       l10n.eventReservationCreated(actor, target),
     (EventType.reservation, EventAction.modified) =>
@@ -306,7 +308,7 @@ bool _appendsSubject(WorkspaceEvent event) {
       event.type == EventType.supplierPartyLink ||
       event.type == EventType.soleDecision ||
       event.type == EventType.memberRolesLeft || event.type == EventType.memberLeft ||
-      event.type == EventType.memberAbsence ||
+      event.type == EventType.memberAbsence || event.pauseDays != null ||
       event.type == EventType.partyLinkRequested) {
     return false;
   }

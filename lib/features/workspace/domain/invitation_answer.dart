@@ -48,6 +48,9 @@ class InvitationAnswer {
     this.offeredRole,
     this.requiresApproval,
     this.memberStatus,
+    this.planPct,
+    this.planMonthMinor,
+    this.currencyCode,
   });
 
   factory InvitationAnswer.fromJson(Object? raw) {
@@ -74,6 +77,7 @@ class InvitationAnswer {
       _ => InvitationState.unknown,
     };
     final approval = r.json['requires_approval'];
+    final share = r.json['plan_pct'], fee = r.json['plan_month_minor'];
     return InvitationAnswer(
       state,
       workspaceId: text('workspace_id'),
@@ -91,6 +95,9 @@ class InvitationAnswer {
         'paused' => MemberStatus.paused,
         _ => null,
       },
+      planPct: share is int ? share : null,
+      planMonthMinor: fee is int ? fee : null,
+      currencyCode: text('currency_code'),
     );
   }
 
@@ -103,6 +110,15 @@ class InvitationAnswer {
   final InviteRole? offeredRole;
   final bool? requiresApproval;
   final MemberStatus? memberStatus;
+
+  /// The plan the person begins with, in percent; null where the business
+  /// charges none, or its server does not say.
+  final int? planPct;
+
+  /// What [planPct] costs a month, in minor units of [currencyCode]; null
+  /// where a price was agreed with the person.
+  final int? planMonthMinor;
+  final String? currencyCode;
 
   /// A membership exists now and the workspace may be opened: active, or
   /// pending (the router then shows the waiting screen for it).

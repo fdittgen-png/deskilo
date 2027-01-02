@@ -7,9 +7,12 @@ import '../domain/workspace_event.dart';
 import 'event_person_name.dart';
 
 /// The line of a member who joins. For a member of another house of the organisation it says from where, and whether this
-/// house's welcome decided it (#4008).
+/// house's welcome decided it (#4008). Who used the code of an administrator is said to become one.
 String memberJoinLine(AppLocalizations l10n, WorkspaceEvent event, String actor, Map<String, String> names) {
   final from = event.joinedFrom;
-  if (from == null) return l10n.eventMemberJoinOf(eventPersonName(l10n, names, event.subjectMemberId));
+  if (from == null) {
+    final name = eventPersonName(l10n, names, event.subjectMemberId);
+    return event.joinsAsAdmin ? l10n.eventMemberJoinAdmin(name) : l10n.eventMemberJoinOf(name);
+  }
   return event.houseWelcomed ? l10n.eventHouseJoinWelcomed(actor, from) : l10n.eventHouseJoinAsked(actor, from);
 }

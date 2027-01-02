@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/backend/backend_settings.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -220,6 +221,22 @@ class _InvitationJoinPanelState extends ConsumerState<InvitationJoinPanel> {
     ),
   );
 
+  /// The plan the person agrees to by joining, with its price; null where
+  /// the server names none.
+  String? _plan(AppLocalizations l10n, InvitationAnswer answer) {
+    final pct = answer.planPct;
+    if (pct == null) return null;
+    final format = appFormatOf(context);
+    final share = format.ratePercent(pct);
+    return switch ((answer.planMonthMinor, answer.currencyCode)) {
+      (final fee?, final currency?) => l10n.invitationPlanMonth(
+        share,
+        format.moneyIn(currency).formatMinor(fee),
+      ),
+      _ => l10n.invitationPlanAgreed(share),
+    };
+  }
+
   String _host(InvitationDescriptor invitation) =>
       invitation.target?.endpoint.host ?? _active?.host ?? '';
 
@@ -287,6 +304,11 @@ class _InvitationJoinPanelState extends ConsumerState<InvitationJoinPanel> {
               null =>
                 l10n.invitationRoleUnknown,
             }),
+            if (_plan(l10n, answer) case final plan?)
+              KeyedSubtree(
+                key: const ValueKey('invitation-plan'),
+                child: _row(Icons.card_membership_outlined, plan),
+              ),
             _row(
               Icons.how_to_reg_outlined,
               answer.requiresApproval == true

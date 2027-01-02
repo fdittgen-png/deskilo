@@ -96,6 +96,7 @@ import 'credit_note_switch_on.dart';
 import 'device_erasure_wiring.dart';
 import 'goods_leave_from.dart';
 import 'item_customer_codes.dart';
+import 'join_plan.dart';
 import 'lease_places_wiring.dart';
 import 'left_business_wiring.dart';
 import 'member_time_deciders.dart';
@@ -385,6 +386,8 @@ final List<Override> featureSheetsFromApp = [
   leaseSiteNamesProvider.overrideWith((ref) => {for (final s in ref.watch(sitesProvider).value ?? const <Site>[]) s.id: s.name}), // empty-ok: no sites read yet means no names to show
   // #4294 — the names the low-stock notice of the inbox reads (events never import the stock).
   eventNameSourcesProvider.overrideWithValue(const [stockEventNames]),
+  // the plan under a request to join (events never import the money)
+  joinPlanProvider.overrideWith(joinPlanOf),
   // the line that a member left frees their coming bookings (events never import the reservations)
   memberLeftActionProvider.overrideWithValue((id, name) => FreeBookingsButton(memberId: id, name: name)),
   // whoever is billed has a name wherever members are named (the workspace never imports money).

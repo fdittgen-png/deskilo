@@ -202,6 +202,28 @@ void main() {
     },
   );
 
+  testWidgets('the plan and its price stand in the review before the press; without a plan nothing does', (tester) async {
+    InvitationAnswer valid(Map<String, Object?> plan) =>
+        InvitationAnswer.fromJson({'state': 'valid', 'workspace_name': 'Joined Space', 'requires_approval': true, ...plan});
+    final repo = _Repo()
+      ..invitationAnswers['GOODCODE22'] = valid({'plan_pct': 100, 'plan_month_minor': 25000, 'currency_code': 'EUR'});
+    final router = await _pump(tester, repo);
+    await _openJoin(tester, router);
+    await _review(tester, 'GOODCODE22');
+    final row = find.byKey(const ValueKey('invitation-plan'));
+    expect(find.descendant(of: row, matching: find.textContaining('100')), findsOneWidget);
+    expect(find.descendant(of: row, matching: find.textContaining('250')), findsOneWidget);
+    expect(repo.joinByInvitationCalls, 0);
+
+    // a server from before, or a business that charges no plan
+    await tester.tap(find.byKey(const ValueKey('invitation-cancel')));
+    await tester.pumpAndSettle();
+    repo.invitationAnswers['GOODCODE22'] = valid(const {});
+    await _review(tester, 'GOODCODE22');
+    expect(find.byKey(const ValueKey('invitation-join')), findsOneWidget);
+    expect(row, findsNothing);
+  });
+
   final refusals = {
     InvitationState.expired: 'invitation-expired',
     InvitationState.revoked: 'invitation-revoked',
