@@ -96,6 +96,14 @@ void main() {
     }
   });
 
+  testWidgets('the e-invoice names a session by its own unit code', (tester) async {
+    final form = newForm();
+    final context = await _pump(tester, form);
+    await tester.enterText(find.byKey(const ValueKey('standalone-line-0-quantity')), '3');
+    await _pick(tester, 'standalone-line-0-service', 'Short talk');
+    expect(form.toLine(context).unEceCode, 'E48');
+  });
+
   testWidgets('the unit the person chose afterwards stays', (tester) async {
     final form = newForm();
     await _pump(tester, form);
