@@ -4,6 +4,8 @@
 // and the lists behind them are visited in three different orders. After every page the records of the business are the ones
 // of its first moment (ids, numbers, amounts, matches, series, bookings, the counts of the stock), and a page says the same words whichever pages
 // were seen before it.
+import 'dart:io';
+
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
@@ -22,6 +24,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'demo_journey.dart';
+import 'provider_log.dart';
 
 /// The pages with figures, Overview, Invoices, the state of the money, the stock and What needs you, and between them the
 /// lists behind those figures: quotes, orders, appointments and the counts of the stock that are due.
@@ -37,24 +40,27 @@ const _pages = [
   '/attention',
 ];
 
-/// The houses in the other cities, the one abroad among them.
-const demoCityWalks = [
-  DemoSpaceKey.leipzig,
-  DemoSpaceKey.london,
-  DemoSpaceKey.newYork,
-  DemoSpaceKey.zurich,
-  DemoSpaceKey.milan,
-  DemoSpaceKey.house,
-];
-
-/// The businesses that are no house of the organisation.
-const demoOtherWalks = [
-  DemoSpaceKey.practice,
-  DemoSpaceKey.freelancer,
-  DemoSpaceKey.shop,
-  DemoSpaceKey.studio,
-  DemoSpaceKey.pilates,
-];
+/// The names of the businesses each test file of test/core/demo walks, by file. They are read from the calls of
+/// [demoPagesInThreeOrders] that stand in the files: a list kept beside them could name a business that no file walks.
+Map<String, List<String>> demoWalksByFile() {
+  final call = RegExp(r'\bdemoPagesInThreeOrders\(\s*const \[([^\]]*)\]');
+  final key = RegExp(r'\bDemoSpaceKey\.(\w+)');
+  final files = [
+    for (final f in Directory('test/core/demo').listSync(recursive: true))
+      if (f is File && f.path.endsWith('_test.dart')) f,
+  ]..sort((a, b) => a.path.compareTo(b.path));
+  final walks = <String, List<String>>{};
+  for (final file in files) {
+    // a call that is commented out walks nothing
+    final code = file.readAsLinesSync().where((l) => !l.trimLeft().startsWith('//')).join('\n');
+    final names = [
+      for (final c in call.allMatches(code))
+        for (final k in key.allMatches(c[1]!)) k[1]!,
+    ];
+    if (names.isNotEmpty) walks[file.path] = names;
+  }
+  return walks;
+}
 
 /// Three ways through them: the figures before the lists, after them and between them.
 final _orders = [
@@ -183,7 +189,8 @@ Future<List<DemoPersona>> _whoLooks(DemoSpaceKey key) async {
   ];
 }
 
-/// Declares the walk of each business in [keys], as everybody of the cast who belongs to it.
+/// Declares the walk of each business in [keys], as everybody of the cast who belongs to it. A test file writes its
+/// businesses into the call, as a constant list: [demoWalksByFile] reads them there.
 void demoPagesInThreeOrders(List<DemoSpaceKey> keys) {
   for (final key in keys) {
     testWidgets('${key.name}: the same figures in every order of its pages', (
@@ -247,6 +254,8 @@ void demoPagesInThreeOrders(List<DemoSpaceKey> keys) {
           await tester.pumpWidget(const SizedBox.shrink());
           await tester.pump();
           journey.dispose();
+          // three people open the house in London nine times in one test: each of the nine kept its years of records until then
+          ProviderLog.emptyWithinTest();
         }
       }
     });
