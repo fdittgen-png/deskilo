@@ -17,6 +17,7 @@ AS $function$
        and i.id = any (pi.claimed_invoice_ids)
        and not coalesce(pi.claim_outcome -> 'applied'
              @> jsonb_build_array(jsonb_build_object('invoice_id', p_invoice)), false)
+       and not exists (select 1 from public.ledger_credit_moves cm where cm.from_credit_id = l.id)
        and l.amount_cents - public.payment_used_cents(l.id) > 0)
   or exists (
     select 1
@@ -30,5 +31,6 @@ AS $function$
        and e.payload -> 'claim' @> jsonb_build_array(jsonb_build_object('invoice_id', p_invoice))
        and not coalesce(e.payload -> 'claim_outcome' -> 'applied'
              @> jsonb_build_array(jsonb_build_object('invoice_id', p_invoice)), false)
+       and not exists (select 1 from public.ledger_credit_moves cm where cm.from_credit_id = l.id)
        and l.amount_cents - public.payment_used_cents(l.id) > 0);
 $function$

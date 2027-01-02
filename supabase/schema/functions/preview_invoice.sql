@@ -23,7 +23,7 @@ begin
           or public.has_permission(p_workspace_id, 'issueInvoices')) then
     raise exception 'not allowed to preview this member''s charges';
   end if;
-  v_lines := public.invoice_lines_for(p_member_id, p_period);
+  v_lines := public.invoice_lines_for(p_member_id, p_period, 'full');
   select coalesce(sum((l->>'amount_cents')::int), 0) into v_total
     from jsonb_array_elements(v_lines) l;
   return jsonb_build_object('lines', v_lines, 'total_cents', v_total);

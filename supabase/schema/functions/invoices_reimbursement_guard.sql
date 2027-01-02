@@ -28,7 +28,7 @@ begin
   select coalesce(sum(-(x ->> 'amount_cents')::bigint), 0) into v_actual
     from jsonb_array_elements(new.lines) x
    where x ->> 'kind' = 'expense' and jsonb_typeof(x -> 'amount_cents') = 'number';
-  if v_expected <> v_actual then
+  if v_actual <> 0 and v_expected <> v_actual then
     raise exception 'the member account changed while the invoice was being issued; issue it again';
   end if;
   return new;

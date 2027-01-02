@@ -117,9 +117,7 @@ select is((select string_agg(public.invoice_issued_by(pg_temp.u(101), m, c.id, '
 
 -- ── a credit larger than the fee ──
 -- Worked out by hand: a payment of 200.00 and a fee of 50.00 leave 150.00 to the customer, an expense of 87.50 and a fee of 50.00
--- leave 37.50. The account takes a payment made before an invoice of its month as used up by that invoice, whatever its amount, and
--- it does not count an expense. What is left over comes back through the credit note of the month alone: an invoice of the fee
--- without it would use up the whole 200.00 or the whole 87.50, and the customer would owe 50.00.
+-- leave 37.50. No invoice holds either of them, so both stay on the account whole, beside the fee, and the month makes no credit note.
 create function pg_temp.net(p_member int) returns text language sql as $f$
   select pg_temp.run_as(1, format('select public.member_account(%L) ->> ''net_position_cents''', pg_temp.u(p_member))) $f$;
 do $$ begin
@@ -128,11 +126,11 @@ do $$ begin
   -- the business had started before the month, so its night run invoices the use of the month
   update public.billing_runs set started_on = pg_temp.first(-3) where workspace_id = pg_temp.u(101);
 end $$;
-select is(public.billing_business_run(pg_temp.u(101)), 2, 'the whole night run issues the two credit notes');
+select is(public.billing_business_run(pg_temp.u(101)), 0, 'the whole night run issues no credit note');
 select is(pg_temp.net(206), '15000', 'of 200.00 paid and a fee of 50.00 the customer keeps 150.00');
 select is(pg_temp.net(203), '3750', 'of an expense of 87.50 and a fee of 50.00 they keep 37.50');
-select is(pg_temp.standing(206) || ', ' || pg_temp.standing(203), 'subscription 5000 Person 1, usage -20000 Person 1, subscription 5000 Person 1, usage -8750 Person 1',
-  'each fee stands beside its credit note');
+select is(pg_temp.standing(206) || ', ' || pg_temp.standing(203), 'subscription 5000 Person 1, subscription 5000 Person 1',
+  'each fee stands alone');
 select is(public.billing_business_run(pg_temp.u(101)), 0, 'a second night invoices nothing');
 select is(pg_temp.net(206) || ' ' || pg_temp.net(203), '15000 3750', 'and changes neither account');
 

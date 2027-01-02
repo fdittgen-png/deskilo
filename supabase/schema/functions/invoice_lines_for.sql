@@ -80,7 +80,7 @@ begin
   end if;
 
   for v_row in
-    select kind, category, description, text_facts,
+    select le.id as entry_id, kind, category, description, text_facts,
            (select rc.id from public.reservation_charges rc where rc.ledger_charge_id = le.id limit 1) as rental_charge,
            (amount_cents - case when le.kind = 'credit' and le.category = 'expense'
                                 then public.purchase_credit_paid(le.id) else 0 end
@@ -134,7 +134,9 @@ begin
               else jsonb_build_object('text', v_row.text_facts) end
       || case when v_row.rental_charge is null then '{}'::jsonb
               else jsonb_build_object('reservation_charge_id', v_row.rental_charge) end
-      || case when v_row.sells is null then '{}'::jsonb else jsonb_build_object('sells', v_row.sells) end);
+      || case when v_row.sells is null then '{}'::jsonb else jsonb_build_object('sells', v_row.sells) end
+      -- the entry a credit line uses up: credit_held_by reads it
+      || case when v_row.kind = 'credit' then jsonb_build_object('credit_id', v_row.entry_id) else '{}'::jsonb end);
   end loop;
 
   return v_lines;
@@ -148,19 +150,18 @@ CREATE OR REPLACE FUNCTION public.invoice_lines_for(p_member_id uuid, p_period t
  SET search_path TO 'public'
 AS $function$
 declare
-  v_all jsonb;
-  v_out jsonb := '[]'::jsonb;
-  v_line jsonb;
+  v_out jsonb;
 begin
-  v_all := public.invoice_lines_for(p_member_id, p_period);
-  if p_kind = 'full' then return v_all; end if;
-  for v_line in select * from jsonb_array_elements(v_all) loop
-    if p_kind = 'subscription' and v_line->>'kind' = 'subscription' then
-      v_out := v_out || v_line;
-    elsif p_kind = 'usage' and v_line->>'kind' is distinct from 'subscription' then
-      v_out := v_out || v_line;
-    end if;
-  end loop;
+  select coalesce(jsonb_agg(t.line order by t.ord), '[]'::jsonb) into v_out
+    from jsonb_array_elements(public.invoice_lines_for(p_member_id, p_period)) with ordinality as t(line, ord)
+   where p_kind = 'full' or (p_kind = 'subscription') = (t.line ->> 'kind' is not distinct from 'subscription');
+  -- A document never pays out a credit: credits larger than the charges all stay on the account. Where a standing invoice holds
+  -- one of them already, the month reads as it was invoiced, and so does what takes the place of that invoice.
+  if (select coalesce(sum((l ->> 'amount_cents')::bigint), 0) from jsonb_array_elements(v_out) l) < 0
+     and not exists (select 1 from jsonb_array_elements(v_out) l where public.credit_held_by((l ->> 'credit_id')::uuid) is not null) then
+    select coalesce(jsonb_agg(t.line order by t.ord), '[]'::jsonb) into v_out
+      from jsonb_array_elements(v_out) with ordinality as t(line, ord) where (t.line ->> 'amount_cents')::bigint >= 0;
+  end if;
   return v_out;
 end;
 $function$

@@ -12,9 +12,7 @@ AS $function$
     join public.invoices i on i.workspace_id = le.workspace_id
    where p.event_id = p_event_id
      and (exists (select 1 from public.invoice_match_payments u where u.payment_ledger_id = le.id and u.invoice_id = i.id)
-          or (le.allocation_mode = 'legacy' and i.member_id = le.member_id and i.period = le.period and i.voided_at is null
-              and i.issued_at > le.created_at
-              and i.lines @> jsonb_build_array(jsonb_build_object('kind', le.category, 'label', le.description))))
+          or i.id = public.credit_held_by(le.id))
    order by i.issued_at, i.id
    limit 1;
 $function$

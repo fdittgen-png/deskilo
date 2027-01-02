@@ -27,19 +27,18 @@ begin
   -- payment left over from a PAST month. A payment declared for the
   -- running month is not spare: it offsets that month's upcoming
   -- invoice and stays an ordinary payment on the bill.
-  select coalesce(sum(le.amount_cents - public.payment_used_cents(le.id)), 0) into v_credit
+  -- An approved expense waits in the same way and counts with what is not paid back.
+  select coalesce(sum(le.amount_cents - public.payment_used_cents(le.id)
+                      - case when le.category = 'expense' then public.purchase_credit_paid(le.id) else 0 end), 0) into v_credit
   from public.ledger_entries le
   where le.member_id = any (public.member_records(p_member_id))
-    and le.kind = 'credit' and le.category in ('payment', 'adjustment')
+    and le.kind = 'credit' and le.category in ('payment', 'adjustment', 'expense')
     and (le.category = 'adjustment' or le.allocation_mode = 'explicit'
          or le.period < v_month)
     and le.amount_cents > public.payment_used_cents(le.id)
-    and not exists (
-      select 1 from public.invoices i
-      where le.allocation_mode = 'legacy' and i.member_id = le.member_id
-        and i.period = le.period
-        and i.voided_at is null
-        and i.issued_at > le.created_at);
+    -- a payment that went to another customer is theirs
+    and not exists (select 1 from public.ledger_credit_moves cm where le.id in (cm.from_credit_id, cm.reversal_ledger_id))
+    and public.credit_held_by(le.id) is null;
 
   -- Open POSITIVE invoices (not voided, not replaced) at their
   -- remaining value; pending matches settle nothing yet. A settled

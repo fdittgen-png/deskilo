@@ -52,6 +52,11 @@ begin
       select le.created_at from public.ledger_entries le
        where le.workspace_id = p_workspace_id and le.member_id = any (public.member_records(p_member_id)) and le.kind = 'credit'
       union all
+      select coalesce(a.happened_at, a.created_datetime) from public.purchase_obligations o
+        join public.purchase_settlement_allocations a on a.workspace_id = o.workspace_id and a.obligation_id = o.id
+        join public.ledger_entries le on le.id = o.legacy_member_credit_id
+       where o.workspace_id = p_workspace_id and le.member_id = any (public.member_records(p_member_id))
+      union all
       select cm.moved_at from public.ledger_credit_moves cm
        where cm.workspace_id = p_workspace_id and cm.from_member_id = any (public.member_records(p_member_id))
       union all

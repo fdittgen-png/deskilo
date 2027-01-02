@@ -59,12 +59,7 @@ begin
   perform public.refuse_waiting_match_credit(p_payment_ledger_id);
   -- A credit already BAKED into an issued invoice (negative line at
   -- derivation) was spent there — it cannot settle a second document.
-  if exists (
-    select 1 from public.invoices i
-    where v_payment.allocation_mode = 'legacy' and i.member_id = v_payment.member_id
-      and i.period = v_payment.period
-      and i.voided_at is null
-      and i.issued_at > v_payment.created_at) then
+  if public.credit_held_by(v_payment.id) is not null then
     raise exception 'credit already deducted on an issued invoice' using errcode = 'DKB02';
   end if;
   -- #3671: a payment may settle several invoices, each its own part; what

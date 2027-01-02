@@ -14,7 +14,9 @@ AS $function$
   ), money as materialized (
     select le.id, le.member_id, le.amount_cents::bigint as amount, le.created_at, le.period, le.allocation_mode, le.category
       from public.ledger_entries le
-     where le.workspace_id = p_workspace_id and le.kind = 'credit' and le.category in ('payment', 'adjustment')
+     where le.workspace_id = p_workspace_id and le.kind = 'credit' and le.category in ('payment', 'adjustment', 'expense')
+       -- an expense that came and went onto an invoice between the two instants is told by that invoice alone
+       and (le.category <> 'expense' or le.created_at < p_a or public.credit_held_by(le.id, p_b) is null)
        and not exists (select 1 from public.ledger_charge_moves cm where cm.reversal_ledger_id = le.id)
   ), used as materialized (
     -- one use of a payment: taken from it at taken_at, paying the invoice from pays_at (null while it waits for approval,
@@ -54,6 +56,12 @@ AS $function$
                                            where q.invoice_id = u.invoice_id and q.payment_ledger_id = u.money_id and q.booked_at is not null) then u.pays_at
                              when u.pays_at is not null then greatest(k.created_at, u.pays_at) end as kept_at
       from used u join money m on m.id = u.money_id left join money k on k.id = u.kept_id
+  ), paid_back as materialized (
+    -- an approved expense paid back to its customer, in whole or in part, and a payment of it taken back
+    select m.id as money_id, a.amount_cents::bigint as amount, coalesce(a.happened_at, a.created_datetime) as at
+      from money m join public.purchase_obligations o on o.legacy_member_credit_id = m.id
+      join public.purchase_settlement_allocations a on a.workspace_id = o.workspace_id and a.obligation_id = o.id
+     where m.category = 'expense'
   ), matches as (
     select m.invoice_id, d.total, m.paid_cents::bigint as paid, m.writeoff_at, m.resolution,
            case when e.status = 'pending' then null else coalesce(e.decided_at, m.matched_at) end as at,
@@ -104,8 +112,8 @@ AS $function$
            coalesce(g.gone_at < p_b, false) or coalesce(x.at_b, false) as gone_b
       from money m
       cross join lateral (
-        select m.amount - coalesce(sum(b.amount) filter (where b.taken_at < p_a and (b.back_at is null or b.back_at >= p_a)), 0) as rest_a,
-               m.amount - coalesce(sum(b.amount) filter (where b.taken_at < p_b and (b.back_at is null or b.back_at >= p_b)), 0) as rest_b
+        select m.amount - coalesce(sum(b.amount) filter (where b.taken_at < p_a and (b.back_at is null or b.back_at >= p_a)), 0) - coalesce((select sum(pb.amount) from paid_back pb where pb.money_id = m.id and pb.at < p_a), 0) as rest_a,
+               m.amount - coalesce(sum(b.amount) filter (where b.taken_at < p_b and (b.back_at is null or b.back_at >= p_b)), 0) - coalesce((select sum(pb.amount) from paid_back pb where pb.money_id = m.id and pb.at < p_b), 0) as rest_b
           from backed b where b.money_id = m.id) r
       left join lateral (
         select y.at as gone_at, y.what from (
@@ -114,17 +122,14 @@ AS $function$
           union all select coalesce(c.happened_at, c.created_datetime), 'reversed' from public.bank_line_payment_reversals c where c.payment_ledger_id = m.id) y
          order by y.at limit 1) g on true
       left join lateral (
-        select bool_or(i.issued_at < p_a and (i.voided_at is null or i.voided_at >= p_a)) as at_a,
-               bool_or(i.issued_at < p_b and (i.voided_at is null or i.voided_at >= p_b)) as at_b
-          from public.invoices i
-         where m.allocation_mode = 'legacy' and i.workspace_id = p_workspace_id and i.member_id = m.member_id and i.period = m.period
-           and i.issued_at > m.created_at) x on true
+        select public.credit_held_by(m.id, p_a) is not null as at_a, public.credit_held_by(m.id, p_b) is not null as at_b) x on true
      where m.created_at < p_b
   ), on_money (id, what, at, amount) as (
-    select m.id, case when m.id in (select b.kept_id from backed b)
+    select m.id, case when m.category = 'expense' or m.id in (select b.kept_id from backed b)
                         or exists (select 1 from public.credit_note_refunds r where r.ledger_id = m.id and r.way = 'credit') then 'credited' else 'received' end, m.created_at, m.amount from money m
     union all select b.money_id, 'applied', b.taken_at, -b.amount from backed b
     union all select b.money_id, 'freed', b.back_at, b.amount from backed b
+    union all select pb.money_id, 'refunded', pb.at, -pb.amount from paid_back pb
   )
   select d.member_id, d.currency, 'invoice', d.id, o.what, o.amount
     from on_docs o join docs d on d.id = o.id where o.at >= p_a and o.at < p_b and o.amount <> 0

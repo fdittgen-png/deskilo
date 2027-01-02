@@ -6,7 +6,7 @@
 -- member's, never once taken back. Money moved off a payment credit to
 -- another member's account no longer holds the invoice it did not pay.
 begin;
-select plan(14);
+select plan(16);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -145,19 +145,19 @@ reset role;
 -- neither credit can be moved to another member while its invoice holds
 select pg_temp.act('a1');
 set local role authenticated;
-select throws_ok(format($$select public.move_payment_credit_v1(%L, %L, 'paid for Ben', gen_random_uuid())$$,
+select lives_ok(format($$select public.move_payment_credit_v1(%L, %L, 'paid for Ben', gen_random_uuid())$$,
   (select ledger_entry_id from public.payment_intents where id = current_setting('t.p3')::uuid), current_setting('t.m_b')),
-  'this month is already invoiced to the member: correct that invoice first',
-  'the online payment''s money cannot be moved off a held invoice''s month: '
-           'were this allowed, invoice_payment_received would have to net the move');
-select throws_ok(format($$select public.move_payment_credit_v1(%L, %L, 'paid for Ben', gen_random_uuid())$$,
+  'the online payment''s money, which no invoice holds, goes to another member');
+select lives_ok(format($$select public.move_payment_credit_v1(%L, %L, 'paid for Ben', gen_random_uuid())$$,
   (select l.id from public.ledger_entries l join public.events e on e.id = l.event_id
     where l.kind = 'credit' and l.category = 'payment'
       and e.payload -> 'claim' @> jsonb_build_array(jsonb_build_object('invoice_id', current_setting('t.a4')))),
   current_setting('t.m_b')),
-  'this month is already invoiced to the member: correct that invoice first',
-  'nor the declared payment''s');
+  'and so does the declared payment''s');
 reset role;
+select ok(not public.invoice_payment_received(current_setting('t.a4')::uuid), 'then its invoice has received nothing any more');
+select ok(not exists (select 1 from public.payment_intents pi, unnest(pi.claimed_invoice_ids) c(id)
+                       where pi.id = current_setting('t.p3')::uuid and public.invoice_payment_received(c.id)), 'nor has that of the online payment');
 
 select * from finish();
 rollback;

@@ -70,9 +70,7 @@ begin
     raise exception 'you may not move a payment to or from your own account'
       using errcode = '42501';
   end if;
-  if exists (select 1 from public.invoices i
-              where v_credit.allocation_mode = 'legacy' and i.member_id = v_credit.member_id and i.period = v_credit.period
-                and i.voided_at is null) then
+  if public.credit_held_by(p_credit_id) is not null then
     raise exception 'this month is already invoiced to the member: correct that invoice first'
       using errcode = '22023';
   end if;

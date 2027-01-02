@@ -70,7 +70,7 @@ begin
   loop
     v_bill := null;
     begin
-      v_lines := public.invoice_lines_for(v_id, p_period);
+      v_lines := public.invoice_lines_for(v_id, p_period, 'full');
       if jsonb_array_length(v_lines) > 0 then
         select coalesce(sum((l ->> 'amount_cents')::int), 0) into v_total from jsonb_array_elements(v_lines) l;
         v_bill := jsonb_build_object('member_id', v_id, 'lines', v_lines, 'total_cents', v_total);

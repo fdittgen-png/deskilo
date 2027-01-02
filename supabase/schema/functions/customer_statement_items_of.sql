@@ -88,11 +88,12 @@ begin
   ),
   credits as (
     select le.id, le.member_id, le.category, le.description, le.occurred_on, le.created_at,
-           le.amount_cents - coalesce(sp.cents, 0) as left_cents
+           le.amount_cents - coalesce(sp.cents, 0)
+             - case when le.category = 'expense' then public.purchase_credit_paid(le.id, p_cutoff) else 0 end as left_cents
       from public.ledger_entries le
       left join spent sp on sp.payment_ledger_id = le.id
      where le.workspace_id = p_workspace_id and le.member_id = any (p_member_ids)
-       and le.kind = 'credit' and le.category in ('payment', 'adjustment')
+       and le.kind = 'credit' and le.category in ('payment', 'adjustment', 'expense')
        and le.created_at < p_cutoff
        and not exists (select 1 from public.ledger_charge_moves cm where cm.reversal_ledger_id = le.id)
        -- the credit of a cancelled rental whose charge no invoice took: the customer never owed it
@@ -107,11 +108,7 @@ begin
                         where pr.payment_ledger_id = le.id and pr.reversed_at < p_cutoff)
        and not exists (select 1 from public.bank_line_payment_reversals br
                         where br.payment_ledger_id = le.id and coalesce(br.happened_at, br.created_datetime) < p_cutoff)
-       and not exists (select 1 from public.invoices i
-                        where le.allocation_mode = 'legacy' and i.workspace_id = p_workspace_id and i.member_id = le.member_id
-                          and i.period = le.period and i.issued_at > le.created_at
-                          and i.issued_at < p_cutoff
-                          and (i.voided_at is null or i.voided_at >= p_cutoff))
+       and public.credit_held_by(le.id, p_cutoff) is null
   )
   select d.member_id, d.currency, 'invoice', d.id, d.still_due::bigint, d.issued_at, d.number,
          jsonb_build_object(
