@@ -98,7 +98,7 @@ create or replace function public.project_sales_net(w uuid, entries project_entr
 returns table(entry uuid, net bigint)
 language sql stable set search_path to 'public' as $function$
  -- what each of these entries whose price has the VAT in it comes to before VAT, in the smallest unit of the money: document_lines_base says it
- -- of a line as the issuer of invoices does, at the rate of its day. Once for each project, because the customer is the project's
+ -- of a line as the issuer of invoices does, at the rate of its day. Once for each customer, whatever their projects
  with place as materialized (
   select p.id,p.customer,p.supply,p.vat_rate_id,b.currency_code,
     -- a building abroad has no VAT of this seller in its price
@@ -107,7 +107,7 @@ language sql stable set search_path to 'public' as $function$
    from public.freelance_projects p join public.workspaces b on b.id=w
    where p.workspace_id=w and p.id in (select x.project from unnest(entries) x where x.workspace_id=w and x.sell_gross)
  ), line as materialized (
-  select x.id,x.project,row_number() over (order by x.id)::int line_no,
+  select x.id,p.customer,p.currency_code,row_number() over (order by x.id)::int line_no,
     jsonb_build_object('on',x.day,'quantity',(case when x.kind='Time' then round(x.minutes/60.0,6) else coalesce(x.quantity,1) end)::text,'unit_price',x.sell::text,
      'basis',case when x.item is null and p.abroad then 'net' else 'gross' end,
      'line_id',x.id,'sells','service','supply',case when x.item is null then coalesce(p.supply,'general') else 'goods' end,'item_id',x.item,
@@ -116,9 +116,8 @@ language sql stable set search_path to 'public' as $function$
     left join public.services i on i.workspace_id=w and i.id=x.item
    where x.workspace_id=w and x.sell_gross
  )
- select l.id,c.net from (select g.project,jsonb_agg(g.said||jsonb_build_object('line_no',g.line_no)) lines from line g group by 1) d
-  join place p on p.id=d.project
-  cross join lateral public.document_lines_base(w,p.customer,d.lines,p.currency_code) c join line l on l.line_no=c.line_no
+ select l.id,c.net from (select g.customer,g.currency_code,jsonb_agg(g.said||jsonb_build_object('line_no',g.line_no)) lines from line g group by 1,2) d
+  cross join lateral public.document_lines_base(w,d.customer,d.lines,d.currency_code) c join line l on l.line_no=c.line_no
 $function$;
 revoke execute on function public.project_sales_net(uuid, public.project_entries[]) from public, anon, authenticated;
 

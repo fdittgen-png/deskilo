@@ -8375,7 +8375,7 @@ routine public.project_milestones_on(w uuid) -> void | function | invoker | stab
 routine public.project_overview(w uuid, project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:813dbf1d7db4
 routine public.project_own_work(p_member_id uuid) -> SETOF project_entries | function | definer | stable | exec:service_role | body:92d7e6efa652
 routine public.project_own_work_closed(p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:9b7165e463c9
-routine public.project_sales_net(w uuid, entries project_entries[]) -> TABLE(entry uuid, net bigint) | function | invoker | stable | exec:service_role | body:faa4017f309f
+routine public.project_sales_net(w uuid, entries project_entries[]) -> TABLE(entry uuid, net bigint) | function | invoker | stable | exec:service_role | body:8702a040cd75
 routine public.project_schedule_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:52c0ea5daab5
 routine public.project_set_milestone(w uuid, data jsonb, buys boolean) -> jsonb | function | invoker | volatile | exec:service_role | body:bf32f7025f58
 routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6b37ad98b35d
