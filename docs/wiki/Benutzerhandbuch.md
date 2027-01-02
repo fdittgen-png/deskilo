@@ -5475,6 +5475,8 @@ Jeder an der Theke verkaufte Artikel ist eine Taste, in der Farbe, die ihm seine
 
 **Wenn es noch nichts zu verkaufen gibt.** Eine Kasse ohne Artikel im Verkauf meldet **Noch nichts zu verkaufen**, und eine Kategorie ohne Artikel sagt es an ihrer Stelle. **Artikel wählen** öffnet die Liste der Artikel, die auf Lager geführt werden und einen Preis haben: Ein Haken bringt einen Artikel an der Kasse in den Verkauf, ohne Haken ist er nicht im Verkauf, und es ändert sich nichts, was Sie nicht selbst an- oder abgehakt haben. Nach **Speichern** stehen die Tasten sofort auf der Kasse, und der begonnene Verkauf bleibt. **Neuer Artikel** legt einen Artikel an und führt zur Kasse zurück. Ein Artikel mit Größen oder Farben wird nicht an der Kasse verkauft, sondern mit einer Rechnung. Das Layout der Kasse bleibt, wie es ist: Ein Artikel ohne Taste darauf steht unter **Alle Artikel**. Wer Artikel wählt, braucht das Recht, das Lager zu verwalten; ohne dieses Recht sagt die Kasse, wen Sie fragen können.
 
+**Was Sie vor Ort zubereiten.** Ein Kaffee, ein Tagesgericht oder ein Stück Kuchen steht in keinem Bestand. Legen Sie es unter [Leistungen](https://fdittgen-png.github.io/deskilo/#/services) mit seinem Preis an und schalten Sie **An der Kasse zeigen** ein: Es hat sofort eine Taste, unter seiner Kategorie, und die Kasse verkauft es ohne Zählung. Ein Artikel mit Bestand hat seine Taste, weil er im Verkauf ist.
+
 <!-- anchor: user.money.till.weighed -->
 #### Gewogene Ware
 
@@ -5486,6 +5488,21 @@ Um ihn **Nach Preis** zu verkaufen, wählen Sie diese Auswahl und geben im Feld 
 #### Bar kassieren
 
 **Bar kassieren** fragt nach dem gegebenen Betrag (**Gegeben**); die angebotenen Scheine ergeben sich aus der Währung, und **Passend** nimmt den Gesamtbetrag. Weniger als der Gesamtbetrag wird abgelehnt, bevor etwas gesendet wird. Die Kasse nennt dann das Rückgeld, und **Nächster Kunde** beginnt einen leeren Warenkorb. Ist die Kartenzahlung eingerichtet, bezahlt **Mit Karte kassieren** denselben Warenkorb mit Karte. Auf einem Telefon bleiben Gesamtbetrag, Steuer und beide Tasten unten im Blick, was Sie auch verschieben; nur eine Anordnung, die ganz auf den Bildschirm passt, behält sie an ihrer Stelle.
+
+<!-- anchor: user.money.till.voucher -->
+#### Essensgutscheine
+
+Jemand bezahlt mit einem Essensgutschein, auf Papier oder als Karte eines Gutscheinanbieters. Ihr Betrieb legt einmal fest, dass er sie annimmt: Schalten Sie in den [Einstellungen](https://fdittgen-png.github.io/deskilo/#/settings/values) **Essensgutscheine an der Kasse annehmen** ein. Bis dahin zeigt die Kasse keine Taste dafür.
+
+1. Erfassen Sie den Verkauf und drücken Sie **Essensgutschein**.
+2. Geben Sie den **Wert der Gutscheine** ein, zum Beispiel 9,00, oder wählen Sie den ganzen Betrag, und drücken Sie **Gutschein annehmen**.
+3. An der Stelle des Gesamtbetrags steht, was noch zu zahlen ist. Kassieren Sie es wie immer bar oder mit Karte. Deckt der Gutschein alles, ist der Verkauf sofort fertig.
+
+- Auf einen Gutschein gibt es kein Rückgeld, sein Wert ist also höchstens der Gesamtbetrag. Solange der Rest nicht bezahlt ist, nimmt **Gutschein entfernen** ihn wieder heraus.
+- Der Beleg nennt beide Zahlungsarten. Geben Sie später Geld zurück, geht jeder Teil so zurück, wie er bezahlt wurde: Das Blatt sagt, wie viel als Gutschein und wie viel als Geld zurückgeht.
+- Der Tagesbericht hat eine eigene Zeile für Essensgutscheine. Der Gutscheinanbieter schuldet Ihnen den Betrag, bis er auf der Bank ist: Auf der Bankseite stehen diese Tage neben den Kartenumsätzen, und Sie ordnen sie genauso zu ([Kartenumsätze der Kasse](#kartenumsätze-der-kasse)). Was der Anbieter behält, ist seine Gebühr.
+- Ist ein Tag nach 45 Tagen nicht bezahlt, nennt ihn **Geht der Zeitraum auf?**. Die Zahl der Tage ändern Sie in den Einstellungen.
+- Ohne Verbindung nimmt die Kasse keine Gutscheine an.
 
 <!-- anchor: user.money.till.invoice -->
 ### Rechnung bezahlen

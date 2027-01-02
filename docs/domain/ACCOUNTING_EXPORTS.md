@@ -122,7 +122,11 @@ is brought to nil once a person matches it:
 - the card takings of a day with the movement the bank paid them with (table
   `till_card_matches`). The entry `till_cards` brings the whole takings from
   `card_receipts` to `bank`; the charge the bank kept is a `bank_cost` of its
-  own, booked and taken back with it;
+  own, booked and taken back with it. Meal vouchers are takings of the same
+  kind with another debtor: they stand on `card_receipts` under the qualifier
+  `meal_voucher` until the movement of the voucher company brings them to
+  `bank`. A business may give that qualifier an account of its own; without one
+  they stand on the account of the card receipts;
 - the paid-out with the payment of its bill (table `till_bill_payments`). The
   payment is then booked against `clearing` and not against the cash or the
   bank a second time, whether it was recorded by the drawer or by hand.

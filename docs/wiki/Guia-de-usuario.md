@@ -5475,6 +5475,8 @@ Cada artículo vendido en el mostrador es una tecla, del color que le da su grup
 
 **Cuando todavía no hay nada que vender.** Una caja sin artículos a la venta muestra **Todavía no hay nada que vender**, y una categoría sin artículos lo dice en su lugar. **Elegir artículos** abre la lista de los artículos que se llevan en existencias y tienen precio: una marca pone un artículo a la venta en la caja, quitarla lo retira de la venta, y no cambia nada que usted no haya marcado o desmarcado. Después de **Guardar**, las teclas están enseguida en la caja y la venta empezada se conserva. **Artículo nuevo** crea un artículo y vuelve a la caja. Un artículo con tallas o colores no se vende en la caja, sino con factura. La disposición de la caja no cambia: un artículo sin tecla en ella está en **Todos los artículos**. Para elegir artículos hace falta el derecho a gestionar las existencias; sin él, la caja dice a quién preguntar.
 
+**Lo que prepara al momento.** Un café, un plato del día o un trozo de tarta no se lleva en existencias. Créelo en [Servicios](https://fdittgen-png.github.io/deskilo/#/services) con su precio y active **Mostrar en la caja**: tiene enseguida una tecla, en su categoría, y la caja lo vende sin recuento. Un artículo que se lleva en existencias tiene su tecla porque está a la venta.
+
 <!-- anchor: user.money.till.weighed -->
 #### Artículos pesados
 
@@ -5486,6 +5488,21 @@ Para venderlo **Por precio**, pulse esa opción y escriba el **Importe pedido**,
 #### Cobrar en efectivo
 
 **Cobrar en efectivo** pide el **Efectivo entregado**; los billetes propuestos se calculan a partir de la moneda, e **Importe exacto** toma el total. Un importe menor que el total se rechaza antes de enviar nada. La caja indica entonces el cambio a devolver, y **Siguiente cliente** abre una cesta vacía. Cuando el pago con tarjeta está configurado, **Cobrar con tarjeta** paga la misma cesta con tarjeta. En un teléfono, el total, su impuesto y las dos teclas quedan a la vista abajo, desplace lo que desplace; solo una disposición que cabe entera en la pantalla los mantiene en su lugar.
+
+<!-- anchor: user.money.till.voucher -->
+#### Vales de comida
+
+Una persona paga con un vale de comida, en papel o con la tarjeta de una empresa emisora. Su negocio dice una vez que los acepta: active **Aceptar vales de comida en la caja** en los [ajustes](https://fdittgen-png.github.io/deskilo/#/settings/values). Hasta entonces la caja no muestra ninguna tecla para ellos.
+
+1. Registre la venta y pulse **Vale de comida**.
+2. Escriba el **Valor de los vales**, por ejemplo 9,00, o elija el importe entero, y pulse **Aceptar el vale**.
+3. En el lugar del total aparece lo que queda por pagar. Cóbrelo como siempre, en efectivo o con tarjeta. Si el vale lo cubre todo, la venta termina enseguida.
+
+- Con un vale no se devuelve cambio, así que su valor es como máximo el total. Mientras el resto no esté pagado, **Quitar el vale** lo retira.
+- El recibo nombra las dos formas de pago. Si más tarde devuelve dinero, cada parte vuelve como se pagó: la hoja dice cuánto vuelve como vale y cuánto en dinero.
+- El informe del día tiene una línea propia para los vales de comida. La empresa emisora le debe el importe hasta que llega al banco: en la página del banco estos días están junto a las ventas con tarjeta y se concilian igual ([Ventas con tarjeta de la caja](#ventas-con-tarjeta-de-la-caja)). Lo que la empresa se queda es su comisión.
+- Si un día no está pagado después de 45 días, **¿Cuadra el periodo?** lo señala. El número de días se cambia en los ajustes.
+- Sin conexión la caja no acepta vales.
 
 <!-- anchor: user.money.till.invoice -->
 ### Pagar una factura

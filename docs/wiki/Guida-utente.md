@@ -5475,6 +5475,8 @@ Ogni articolo venduto al banco è un tasto, nel colore che gli dà il suo gruppo
 
 **Quando non c'è ancora niente da vendere.** Una cassa senza articoli in vendita mostra **Ancora niente da vendere**, e una categoria senza articoli lo dice al suo posto. **Scegli gli articoli** apre l'elenco degli articoli tenuti a magazzino che hanno un prezzo: una spunta mette un articolo in vendita alla cassa, toglierla lo ritira dalla vendita, e non cambia nulla che lei non abbia spuntato o tolto. Dopo **Salva** i tasti sono subito sulla cassa e la vendita iniziata resta. **Nuovo articolo** crea un articolo e torna alla cassa. Un articolo con taglie o colori non si vende alla cassa, ma con una fattura. La disposizione della cassa resta com'è: un articolo che non vi ha un tasto si trova in **Tutti gli articoli**. Per scegliere gli articoli serve il diritto di gestire il magazzino; senza, la cassa dice a chi chiedere.
 
+**Ciò che prepara sul posto.** Un caffè, un piatto del giorno o una fetta di torta non è tenuto a magazzino. Lo crei in [Servizi](https://fdittgen-png.github.io/deskilo/#/services) con il suo prezzo e attivi **Mostra alla cassa**: ha subito un tasto, nella sua categoria, e la cassa lo vende senza conteggio. Un articolo tenuto a magazzino ha il suo tasto perché è in vendita.
+
 <!-- anchor: user.money.till.weighed -->
 #### Articoli pesati
 
@@ -5486,6 +5488,21 @@ Per venderlo **A prezzo**, tocchi questa scelta e digiti l'**Importo richiesto**
 #### Incassare in contanti
 
 **Incassare in contanti** chiede i **Contanti dati**; le banconote proposte sono calcolate dalla valuta, e **Importo esatto** prende il totale. Un importo inferiore al totale è rifiutato prima di inviare qualsiasi cosa. La cassa indica poi il resto da dare, e **Cliente successivo** apre un carrello vuoto. Quando il pagamento con carta è configurato, **Incassare con carta** paga lo stesso carrello con carta. Su un telefono il totale, la sua imposta e i due tasti restano in vista in basso, qualunque cosa si scorra; solo una disposizione che sta intera sullo schermo li tiene al loro posto.
+
+<!-- anchor: user.money.till.voucher -->
+#### Buoni pasto
+
+Una persona paga con un buono pasto, di carta o con la carta di una società emittente. La sua attività dice una volta che li accetta: attivi **Accettare buoni pasto alla cassa** nelle [impostazioni](https://fdittgen-png.github.io/deskilo/#/settings/values). Fino ad allora la cassa non mostra alcun tasto per i buoni.
+
+1. Batta la vendita e prema **Buono pasto**.
+2. Digiti il **Valore dei buoni**, per esempio 9,00, oppure scelga l’importo intero, e prema **Accetta il buono**.
+3. Al posto del totale compare quanto resta da pagare. Lo incassi come sempre, in contanti o con carta. Se il buono copre tutto, la vendita è subito conclusa.
+
+- Su un buono non si dà resto, quindi il suo valore è al massimo il totale. Finché il resto non è pagato, **Togli il buono** lo toglie.
+- Lo scontrino indica i due modi di pagamento. Se più tardi restituisce denaro, ogni parte torna com’è stata pagata: il foglio dice quanto torna come buono e quanto in denaro.
+- Il rapporto del giorno ha una riga propria per i buoni pasto. La società emittente le deve l’importo finché non arriva in banca: nella pagina della banca questi giorni stanno accanto alle vendite con carta e si abbinano allo stesso modo ([Vendite con carta della cassa](#vendite-con-carta-della-cassa)). Ciò che la società trattiene è la sua commissione.
+- Se un giorno non è pagato dopo 45 giorni, **Il periodo quadra?** lo segnala. Il numero di giorni si cambia nelle impostazioni.
+- Senza connessione la cassa non accetta buoni.
 
 <!-- anchor: user.money.till.invoice -->
 ### Pagare una fattura
