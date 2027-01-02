@@ -161,6 +161,10 @@ void main() {
           final clear = find.byKey(const ValueKey('sample-data-clear'));
           await fits(tester, clear);
           await tester.tap(clear);
+          final sure = find.byKey(const ValueKey('sample-data-clear-confirm'));
+          await fits(tester, find.text(l10n.sampleDataClearAsk(12, 120, 24)));
+          await fits(tester, sure);
+          await tester.tap(sure);
           await fits(
             tester,
             find.byKey(const ValueKey('setup-launch-go-live')),

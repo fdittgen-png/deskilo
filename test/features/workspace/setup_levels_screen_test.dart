@@ -7,7 +7,9 @@
 import 'dart:async';
 
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
+import 'package:deskilo/features/workspace/domain/setup_journey.dart';
 import 'package:deskilo/features/workspace/domain/setup_level_change.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -21,6 +23,17 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+
+/// Answers saved earlier by a person whose name is [by].
+class _SavedBy extends FakeLocalSetupRepository {
+  _SavedBy(this.by);
+
+  final String by;
+
+  @override
+  Future<SetupJourney?> setupJourney(String workspaceId) async =>
+      SetupJourney(answers: const SetupAnswers(), levels: const {}, version: 1, updatedByName: by);
+}
 
 /// Opens the page with its questions and levels unfolded, over a workspace whose stored switches are [flags].
 Future<FakeWorkspaceRepository> _pump(WidgetTester tester, {Map<String, bool> flags = const {}}) async {
@@ -91,6 +104,18 @@ void main() {
       before,
     );
     expect(find.byKey(const ValueKey('setup-choices-reset')), findsOneWidget);
+  });
+
+  testWidgets('who saved last is named, and without a name the line is left out', (tester) async {
+    for (final by in ['Ada', ' ']) {
+      await pumpApp(
+        tester,
+        SetupLevelsScreen(key: ValueKey(by)),
+        overrides: standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace(), localSetup: _SavedBy(by)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Last saved by'), by == 'Ada' ? findsOneWidget : findsNothing);
+    }
   });
 
   testWidgets('before an answer, nothing changes', (tester) async {
