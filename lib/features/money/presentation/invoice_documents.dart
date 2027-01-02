@@ -326,7 +326,8 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     // currency by its code (#3851), on the banded sheet as on a layout.
     money: documentMoneyFormat(invoice.currency, locale: formatLocale).formatMinor,
     dateLabel: dateFormat.format(invoice.issuedAt),
-    dayText: (day) => dateFormat.format(DateTime.parse(day)),
+    // a day that cannot be read is printed as it is stored: it must not keep the invoice from being printed
+    dayText: (day) => switch (DateTime.tryParse(day)) { final at? => dateFormat.format(at), null => day },
     // the stored title is the raw period ('2026-07'), never printed
     periodLabel: invoicePeriodText(said, invoice, dateFormat),
     annexes: annexes,
