@@ -26,7 +26,7 @@
 -- the budget is 400. Its job is to catch a 5x regression on a shared
 -- runner, not to measure the runner.
 begin;
-select plan(42);
+select plan(46);
 
 -- ------------------------------------------------------- the indexes
 select has_index('public', 'reservations', 'reservations_workspace_time_idx',
@@ -768,6 +768,131 @@ select cmp_ok(current_setting('deskilo.scale.period_ms')::int, '<', 8000,
 -- the names of tests that pass are not in the log of CI, a remark is
 select diag('the check of a month with 2 000 customers took ' || current_setting('deskilo.scale.period_ms') || ' ms, '
             || current_setting('deskilo.scale.own_ms') || ' ms of it without the postings');
+
+-- -------------------------------------------------- the lists of orders and quotes
+-- A shop after some years: 2 000 orders of 300 customers, open, confirmed, invoiced and cancelled, with goods and without, delivered in
+-- part, whole or late, their invoices paid, paid in part or open, in two currencies, a hundred of them made from a quote with a deposit,
+-- and one return. Beside them 2 000 quotes.
+create or replace function pg_temp.seed_orders() returns void language plpgsql as $orders$
+declare
+  u uuid := '00000000-0000-4000-8000-0000000000e9';
+  ws uuid := '00000000-0000-4000-8000-0000000000f3';
+  me uuid := '00000000-0000-4000-8000-0000000000f4';
+  item uuid := '00000000-0000-4000-8000-0000000000f5';
+  co uuid;
+begin
+  insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
+  values (ws, 'Orders', 'FR', 'EUR', 'Europe/Paris', u, '{"moneyTab": true, "invoicing": true, "standaloneInvoicing": true, "billingCustomers": true,
+          "customerQuotes": true, "salesOrders": true, "services": true, "stockManagement": true, "goodsDelivery": true}');
+  insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values (me, ws, u, true, true, 'active') returning company_id into co;
+  insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable) values (item, ws, 'Mug', 1000, true, 'piece', 'none', true);
+  create temp table scale_order on commit drop as
+  select i, md5('order ' || i)::uuid as id, md5('buyer ' || i % 300)::uuid as buyer, md5('goods of ' || i)::uuid as goods_line, md5('work of ' || i)::uuid as work_line,
+         case when i = 2000 then 'confirmed' when i % 20 in (0, 10) then 'draft' when i % 20 = 1 then 'cancelled' when i % 20 < 8 then 'confirmed' else 'invoiced' end as status,
+         case when i = 2000 then 'return' else 'sales' end as kind, i / 20 % 4 <> 0 as has_goods, 1 + i % 9 as pieces,
+         -- what left of the pieces: of a confirmed order nothing, a part or all, of an invoiced one nearly always all
+         case when i % 20 < 8 then i / 7 % 3 when i / 7 % 10 = 0 then 1 else 2 end as sent,
+         case when i % 8 = 5 then 'USD' else 'EUR' end as currency, now() - i * interval '6 hours' as at, (now() - i * interval '6 hours')::date as day
+    from generate_series(1, 2000) i;
+  alter table scale_order add lines jsonb, add cents int;
+  update scale_order set cents = case when has_goods then pieces * 1200 else 0 end + 6000,
+    lines = case when has_goods then jsonb_build_array(jsonb_build_object('line_id', goods_line, 'description', 'Mug', 'quantity', pieces::text, 'unit_price', '10', 'basis', 'net',
+                   'supply', 'goods', 'item_id', item, 'base_quantity', '1', 'unit', '{"code": "piece", "label": "pc", "un_ece_code": "C62"}'::jsonb)) else '[]'::jsonb end
+            || jsonb_build_array(jsonb_build_object('line_id', work_line, 'description', 'Work', 'quantity', '1', 'unit_price', '50', 'basis', 'net', 'supply', 'general',
+                   'base_quantity', '1', 'unit', '{"code": "hour", "label": "h", "un_ece_code": "HUR"}'::jsonb));
+  set local session_replication_role = replica;
+  insert into public.members (id, workspace_id, status, person_id, company_id) select md5('buyer ' || n)::uuid, ws, 'customer', md5('person of buyer ' || n)::uuid, co from generate_series(0, 299) n;
+  insert into public.billing_parties (member_id, workspace_id, company_id, first_name, last_name, company)
+  select md5('buyer ' || n)::uuid, ws, co, case when n % 3 = 0 then 'Ana' else '' end, case when n % 3 = 0 then 'Élan ' || n else '' end, case when n % 3 = 0 then '' else 'Atelier ' || n end
+    from generate_series(0, 299) n;
+  insert into public.customer_quotes (id, workspace_id, company_id, subject_member_id, reference, status, created_datetime, modified_datetime)
+  select md5('quote ' || i)::uuid, ws, co, buyer, 'Q-' || i, case when i <= 100 then 'accepted' else (array['draft', 'sent', 'sent', 'accepted', 'declined', 'converted'])[1 + i % 6] end, at, at from scale_order;
+  insert into public.customer_quote_revisions (quote_id, workspace_id, company_id, revision, status, issued_on, valid_until, lines, frozen, content_digest, sent_at, created_datetime, modified_datetime)
+  select q.id, ws, co, 1, case when q.status = 'draft' then 'draft' else 'sent' end, o.day, o.day + 60, o.lines,
+         case when q.status <> 'draft' then jsonb_build_object('lines', o.lines, 'totals', jsonb_build_object('total_cents', o.cents, 'currency', o.currency, 'vat_totals', '[]'::jsonb)) end,
+         case when q.status <> 'draft' then 'digest' end, case when q.status <> 'draft' then o.at end, o.at, o.at
+    from scale_order o join public.customer_quotes q on q.id = md5('quote ' || o.i)::uuid;
+  insert into public.customer_orders (id, workspace_id, company_id, subject_member_id, reference, status, cancelled_at, order_type, returns_order_id, origin_quote_id, created_datetime, modified_datetime)
+  select id, ws, co, buyer, 'O-' || i, status, case when status = 'cancelled' then at end, kind, case when kind = 'return' then md5('order 8')::uuid end,
+         case when i <= 100 then md5('quote ' || i)::uuid end, at, at from scale_order;
+  insert into public.customer_order_revisions (id, order_id, workspace_id, company_id, revision, status, ordered_on, requested_on, lines, header, frozen, content_digest, confirmed_at, created_datetime, modified_datetime)
+  select md5('revision of ' || i)::uuid, id, ws, co, 1, case when status = 'draft' then 'draft' else 'confirmed' end, day, case when i % 3 > 0 then day + 14 end, lines, jsonb_build_object('currency', currency),
+         case when status <> 'draft' then jsonb_build_object('lines', lines, 'totals', jsonb_build_object('total_cents', cents, 'currency', currency, 'vat_totals', '[]'::jsonb)) end,
+         case when status <> 'draft' then 'digest' end, case when status <> 'draft' then at end, at, at from scale_order;
+  insert into public.goods_deliveries (id, workspace_id, company_id, source_kind, source_id, request_id, delivered_by_member_id, delivered_at, created_datetime, modified_datetime)
+  select md5('delivery of ' || i)::uuid, ws, co, 'order', id, md5('request of ' || i)::uuid, me, at, at, at from scale_order where has_goods and sent > 0 and kind = 'sales' and status in ('confirmed', 'invoiced');
+  insert into public.goods_delivery_lines (id, workspace_id, company_id, delivery_id, line_id, quantity)
+  select md5('left of ' || i)::uuid, ws, co, md5('delivery of ' || i)::uuid, goods_line, case when sent = 2 or pieces = 1 then pieces else pieces / 2 end
+    from scale_order where has_goods and sent > 0 and kind = 'sales' and status in ('confirmed', 'invoiced');
+  insert into public.stock_movements (id, workspace_id, company_id, item_id, from_location_id, to_location_id, quantity, entered_unit, entered_quantity, occurred_at, reason, request_id, line_no, invoice_id, invoice_line_id)
+  select md5('movement of ' || l.id)::uuid, ws, co, item, md5('shelf')::uuid, md5('customer')::uuid, l.quantity, 'piece', l.quantity, o.at, 'sale', md5('request of ' || o.i)::uuid, 1,
+         case when o.status = 'invoiced' then md5('invoice of ' || o.i)::uuid end, case when o.status = 'invoiced' then o.goods_line end
+    from scale_order o join public.goods_delivery_lines l on l.id = md5('left of ' || o.i)::uuid;
+  insert into public.goods_delivery_movements (workspace_id, company_id, delivery_line_id, movement_id)
+  select ws, co, l.id, md5('movement of ' || l.id)::uuid from public.goods_delivery_lines l where l.workspace_id = ws;
+  insert into public.invoices (company_id, id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name, workspace_name, issuer_name, signature, kind, issued_at)
+  select co, md5('invoice of ' || i)::uuid, ws, buyer, me, 'I-' || i, 'T', (select jsonb_agg(jsonb_build_object('supply', l -> 'supply', 'commercial', l)) from jsonb_array_elements(lines) l),
+         cents, currency, 'C', 'O', 'O', 'sig', 'full', at from scale_order where status = 'invoiced'
+  union all
+  select co, md5('deposit of ' || i)::uuid, ws, buyer, me, 'D-' || i, 'T', '[]'::jsonb, 1000, currency, 'C', 'O', 'O', 'sig', 'full', at from scale_order where i <= 100;
+  insert into public.customer_quote_deposits (workspace_id, company_id, quote_id, invoice_id, percent, amount_minor, currency, asked_by_member_id, asked_at)
+  select ws, co, md5('quote ' || i)::uuid, md5('deposit of ' || i)::uuid, 20, 1000, currency, me, at from scale_order where i <= 100;
+  insert into public.customer_order_invoicings (order_id, workspace_id, company_id, revision_id, draft_id, invoice_id, invoiced_by_member_id, invoiced_at)
+  select id, ws, co, md5('revision of ' || i)::uuid, md5('draft of ' || i)::uuid, md5('invoice of ' || i)::uuid, me, at from scale_order where status = 'invoiced';
+  -- three invoices in five are paid, one in part, one not at all
+  insert into public.ledger_entries (company_id, id, workspace_id, member_id, kind, category, amount_cents, description, period, created_at, allocation_mode)
+  select co, md5('money of ' || i)::uuid, ws, buyer, 'credit', 'payment', case when i / 11 % 5 = 1 then cents / 2 else cents end, 'P', to_char(at, 'YYYY-MM'), at, 'explicit'
+    from scale_order where status = 'invoiced' and i / 11 % 5 > 0;
+  insert into public.invoice_matches (company_id, workspace_id, invoice_id, paid_cents, resolution, note, status, payment_ledger_id, by_name, matched_at)
+  select co, ws, md5('invoice of ' || i)::uuid, case when i / 11 % 5 = 1 then cents / 2 else cents end, case when i / 11 % 5 = 1 then 'under_accepted' else 'exact' end, '', 'confirmed', md5('money of ' || i)::uuid, 'O', at
+    from scale_order where status = 'invoiced' and i / 11 % 5 > 0;
+  insert into public.invoice_match_payments (company_id, workspace_id, invoice_id, payment_ledger_id, amount_cents, resolution, note, by_name, matched_at)
+  select co, ws, m.invoice_id, m.payment_ledger_id, m.paid_cents, m.resolution, '', 'O', m.matched_at from public.invoice_matches m where m.workspace_id = ws;
+  set local session_replication_role = origin;
+  analyze public.members; analyze public.billing_parties; analyze public.customer_quotes; analyze public.customer_quote_revisions; analyze public.customer_orders;
+  analyze public.customer_order_revisions; analyze public.customer_order_invoicings; analyze public.goods_deliveries; analyze public.goods_delivery_lines;
+  analyze public.goods_delivery_movements; analyze public.stock_movements; analyze public.invoices; analyze public.ledger_entries; analyze public.invoice_matches;
+  analyze public.invoice_match_payments; analyze public.customer_quote_deposits;
+end;
+$orders$;
+do $s$ begin perform pg_temp.seed_orders(); end $s$;
+do $lists$
+declare
+  u uuid := '00000000-0000-4000-8000-0000000000e9';
+  ws uuid := '00000000-0000-4000-8000-0000000000f3';
+  q text; v jsonb; t0 timestamptz; ms int; v_orders int := 0; v_quotes int := 0; v_said text := '';
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', u, 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  foreach q in array array['{}', '{"standing": "to-deliver"}', '{"standing": "part-delivered"}', '{"standing": "late"}', '{"sort": "payment"}'] loop
+    t0 := clock_timestamp();
+    v := public.customer_orders_page_v1(ws, q::jsonb);
+    ms := round(extract(epoch from clock_timestamp() - t0) * 1000);
+    v_orders := greatest(v_orders, ms); v_said := v_said || q || ' ' || ms || ' ms, ';
+    if q = '{}' then
+      perform set_config('deskilo.scale.orders', concat_ws(' ', v -> 'matched', jsonb_array_length(v -> 'orders'), v #> '{counts,draft}', v #> '{counts,confirmed}',
+        v #> '{counts,invoiced}', v #> '{counts,cancelled}', jsonb_array_length(v -> 'totals')), false);
+    end if;
+  end loop;
+  foreach q in array array['{}', '{"status": "sent"}', '{"sort": "total"}'] loop
+    t0 := clock_timestamp();
+    v := public.customer_quotes_page_v1(ws, q::jsonb);
+    ms := round(extract(epoch from clock_timestamp() - t0) * 1000);
+    v_quotes := greatest(v_quotes, ms); v_said := v_said || 'quotes ' || q || ' ' || ms || ' ms, ';
+    if q = '{}' then perform set_config('deskilo.scale.quotes', concat_ws(' ', v -> 'matched', jsonb_array_length(v -> 'quotes'), jsonb_array_length(v -> 'totals')), false); end if;
+  end loop;
+  perform set_config('deskilo.scale.orders_ms', v_orders::text, false), set_config('deskilo.scale.quotes_ms', v_quotes::text, false),
+          set_config('deskilo.scale.lists_said', v_said, false);
+end;
+$lists$;
+select is(current_setting('deskilo.scale.orders'), '2000 50 199 601 1100 100 2', 'the first page of 2 000 orders: 50 rows, each state counted over all of them, a total in each of two currencies');
+-- The whole list took 59 seconds on a machine of ours, its first page takes 0.2, the first question of a connection: four times that is the ceiling, and a
+-- second is what the page promises.
+select cmp_ok(current_setting('deskilo.scale.orders_ms')::int, '<', 1000,
+  'it is read within a second, by each chip of the deliveries and sorted by payment too (' || current_setting('deskilo.scale.lists_said') || ')');
+select is(current_setting('deskilo.scale.quotes'), '2000 50 2', 'the first page of 2 000 quotes likewise');
+-- 19 seconds as a whole, 0.1 as a page
+select cmp_ok(current_setting('deskilo.scale.quotes_ms')::int, '<', 1000, 'and within a second');
+select diag('the lists of 2 000 orders and 2 000 quotes: ' || current_setting('deskilo.scale.lists_said'));
 
 select * from finish();
 rollback;
