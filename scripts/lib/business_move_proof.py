@@ -16,7 +16,7 @@ def read_back(talk, rows):
     what somebody else did, and for an old sign-in where no list expects one. The copy as it came was asked the first two already
     (strangers in business_move_look.py); this is the second look, at what stands in the tables."""
     rule, rooms, faults = rows.copy.rule, ids(rows.rooms), []
-    here_too = Strangers(talk, rows.rooms, rows.owner)
+    here_too = Strangers(talk, rows.rooms, rows.accounts.values())
     foreign, stop = here_too.businesses | here_too.accounts, set()
     for table in rule.copied():
         columns = rows.written_columns(table)
@@ -31,7 +31,7 @@ def read_back(talk, rows):
                 for name, text in zip(columns, line.decode().rstrip('\n').split('\t')):
                     held = ids_in(text)
                     stop.update(f'{table}.{name} {said}' for said in here_too.among(held))
-                    if not held & rows.old_users or name in STAMPS or f'{table}.{name}' in rule.changes and rows.owner in held:
+                    if not held & rows.old_users or name in STAMPS or f'{table}.{name}' in rule.changes and held & set(rows.accounts.values()):
                         continue
                     if f'{table}.{name}' not in rule.keeps_person:
                         stop.add(f'{table}.{name} holds a sign-in of the old server, and no list says what becomes of it')
@@ -62,10 +62,10 @@ def without_target(talk, rows, keys, made):
     for table, columns, parent, there in keys:
         if table not in copied:
             continue
-        # Outside the business a key leads only to a fixed list of the server, to the owner, or to a person made by this move.
+        # Outside the business a key leads only to a fixed list of the server, to a sign-in that is known, or to a person made by this move.
         kind = rule.parents.get(parent)
         target = (of(parent) if parent in copied else f'public.{quoted(parent)}' if kind == 'reference' else
-                  f'(select {literal(rows.owner)}::uuid as id)' if parent == 'auth.users' else
+                  f'(select unnest({ids(rows.accounts.values())}) as id)' if parent == 'auth.users' else
                   f'(select v::uuid as id from jsonb_array_elements_text({as_data(made)}) v)' if parent == 'directory_people' else None)
         same = ' and '.join(f'p.{quoted(b)} = c.{quoted(a)}' for a, b in zip(columns, there))
         filled = ' and '.join(f'c.{quoted(a)} is not null' for a in columns)

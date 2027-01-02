@@ -3,7 +3,7 @@
   "bankLineCustomerPayment": "Pagamento di {name}, da assegnare in Fatture",
   "bankMatchAsPayment": "Ancora nessuna fattura: pagamento di un cliente",
   "bankPayerTitle": "Di chi è questo pagamento?",
-  "bankPayerBody": "Il denaro è registrato come pagamento di questo cliente, ancora senza fattura. Attende poi in Fatture, Da fare, dove viene assegnato a una o più fatture.",
+  "bankPayerBody": "Il denaro è registrato come pagamento di questo cliente, ancora senza fattura. Figura come credito nella pagina del cliente. Appena il cliente ha una fattura aperta, Fatture, Da fare, le chiede di abbinarlo.",
   "bankPayerRequired": "Scegli il cliente.",
   "bankPayerConfirm": "Registra il pagamento",
   "bankRecordedBody": "{amount} di {name} attende in Fatture, Da fare. Assegnalo lì, abbinalo qui a una fattura, oppure ritiralo se non è denaro di questo cliente.",

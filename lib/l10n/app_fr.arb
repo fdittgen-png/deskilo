@@ -1968,7 +1968,7 @@
   "bankPairElse": "Décider autrement",
   "bankPairLine": "{account} · {day}",
   "bankPairTitle": "Un virement entre vos propres comptes ?",
-  "bankPayerBody": "L'argent est enregistré comme paiement de ce client, sans facture pour l'instant. Il attend ensuite dans Factures, À faire, où il est affecté à une ou plusieurs factures.",
+  "bankPayerBody": "L'argent est enregistré comme paiement de ce client, sans facture pour l'instant. Il figure comme avoir sur la page du client. Dès que le client a une facture ouverte, Factures, À faire, vous demande de le rapprocher.",
   "bankPayerConfirm": "Enregistrer le paiement",
   "bankPayerRequired": "Choisissez le client.",
   "bankPayerSearch": "Chercher un client",
@@ -25495,6 +25495,8 @@
   "@publicHolidaysSheetTitle": {
     "description": "#1274 the preview sheet's title"
   },
+  "publicHolidaysYearAfter": "Année suivante",
+  "publicHolidaysYearBefore": "Année précédente",
   "publicPageFactsHelp": "Sélectionnez uniquement les faits que vous pouvez confirmer. Un élément non sélectionné signifie qu’aucune information n’est publiée à son sujet.",
   "publicPageFieldAccessibility": "Accessibilité",
   "publicPageFieldAmenities": "Équipements",
