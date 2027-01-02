@@ -76,3 +76,6 @@ fastlane/metadata/ios/review_information/phone_number.txt
 # Logs of the local test guard and of the worktree setup
 /.guard_lint.log
 /.prep.log
+
+# What Python leaves beside a script it ran
+__pycache__/
