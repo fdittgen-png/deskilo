@@ -55,10 +55,13 @@ class DemoInvoiceCommands implements InvoiceCommands {
   }
 
   /// The lines of the month that an invoice of [kind] names; none: there is nothing to invoice.
-  List<InvoiceLine> monthLines(String memberId, String period, InvoiceKind kind) => [
-    for (final l in _m.derivedLines(memberId, period))
-      if (lineBelongsTo(l, kind)) l,
-  ];
+  /// A [correction] states them as they are; for a new invoice credits alone are nothing, as on the server.
+  List<InvoiceLine> monthLines(String memberId, String period, InvoiceKind kind, {bool correction = false}) {
+    final month = _m.derivedLines(memberId, period);
+    return correction
+        ? [for (final l in month) if (lineBelongsTo(l, kind)) l]
+        : billPartOf((lines: month, totalCents: 0), kind).lines;
+  }
 
   /// Refuses a month that may not be written for [memberId], as the server does; a test fake without members takes anybody.
   void _requireBillable(String memberId, String period, InvoiceKind kind) {
@@ -98,7 +101,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       throw const PostgrestException(message: 'period already invoiced for this member', code: DkCode.dki07);
     }
     // #827 — the kind narrows the lines the way invoice_lines_for does.
-    final lines = demoTaxedLines(_m, monthLines(memberId, period, kind)); // #4833 at the space's rate in force
+    final lines = demoTaxedLines(_m, monthLines(memberId, period, kind, correction: replacesId != null)); // #4833 at the space's rate in force
     if (lines.isEmpty) throw StateError('nothing to invoice for this period');
     var replacesNumber = '';
     if (replacesId != null) {
@@ -135,7 +138,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       memberAddress: buyer.address,
       workspaceName: seller.name,
       workspaceAddress: seller.address,
-      issuerName: seller.issuer,
+      issuerName: demoIssuedBy(_m, buyer: buyer.name),
       signature: 'f' * 64, vatTotals: demoGrossVatTotals(lines), // #4833 frozen as the server does
       replacesInvoiceId: replacesId,
       replacesNumber: replacesNumber,

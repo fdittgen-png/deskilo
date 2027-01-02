@@ -9,7 +9,7 @@ import 'invoice_balance.dart';
 import 'invoice_queries.dart' show LeftMonth;
 import 'month_unbilled.dart';
 
-export 'month_unbilled.dart' show lineBelongsTo;
+export 'month_unbilled.dart' show billPartOf, lineBelongsTo;
 
 /// #827 — the invoicing wizard's pure side: which RUN the calendar
 /// calls for, which PERIOD and invoice KIND it works on, and the plan of

@@ -120,7 +120,7 @@ class DemoStandaloneIssue {
       memberAddress: buyer.address,
       workspaceName: seller.name,
       workspaceAddress: seller.address,
-      issuerName: seller.issuer,
+      issuerName: demoIssuedBy(_m, buyer: buyer.name),
       signature: 'f' * 64,
       keepsOriginal: true,
       source: 'standalone',

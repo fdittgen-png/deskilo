@@ -188,6 +188,13 @@ bool _on(WidgetTester tester, Finder button) => tester
     .enabled;
 
 void main() {
+  test('the business stands as the issuer where the customer pressed the button', () {
+    final bought = _invoice('m-anna', InvoiceKind.usage).copyWith(issuerName: 'Anna', issuerMemberId: 'm-anna');
+    expect(bought.shownIssuer, 'Atelier');
+    expect(bought.copyWith(issuerName: 'Ada', issuerMemberId: 'm-ada').shownIssuer, 'Ada');
+    expect(bought.issuerName, 'Anna', reason: 'what is stored is signed and stays');
+  });
+
   group('the part of a month a document states', () {
     const month = (lines: [_fee, _extras], totalCents: 17470);
 

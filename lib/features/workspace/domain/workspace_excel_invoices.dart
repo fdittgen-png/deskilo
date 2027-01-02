@@ -41,7 +41,7 @@ XlsxSheet workspaceInvoicesSheet({
             for (final t in i.vatTotals)
               '${t.percent}%: ${minorToText(t.vatCents, i.currency)}', // #4938 the invoice currency's grain
           ].join('; '),
-          day(i.dueOn), i.issuerName,
+          day(i.dueOn), i.shownIssuer,
           i.documentLanguage, i.formatLocale, i.paper,
           numberOf[i.creditOfInvoiceId],
           if (i.paymentMethod.isEmpty) null else i.paymentMethod,
