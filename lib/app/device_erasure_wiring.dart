@@ -33,7 +33,7 @@ final Override deviceErasureFromApp = erasureOnDeviceProvider.overrideWith((ref,
   final rowGoes = row != null && !(mine?.any((w) => w.id != workspace && spaceRowKeyOf(w) == row) ?? true);
   final level = ref.watch(defaultLevelStoreProvider), period = ref.watch(defaultPeriodStoreProvider);
   final places = ref.watch(spacePrefsProvider.notifier);
-  final namespace = _namespaceOf(
+  final namespace = copiesNamespaceOf(
     workspace,
     account: ref.watch(currentAccountIdProvider),
     networkId: networkId,
@@ -43,7 +43,7 @@ final Override deviceErasureFromApp = erasureOnDeviceProvider.overrideWith((ref,
   // side by side: a key store that does not answer leaves the copies no reason to stay
   return () => Future.wait([
     timer.wipe(),
-    _forgetCopies(cache, workspace, namespace),
+    forgetCopiesOf(cache, workspace, namespace),
     level.write(workspace, null),
     period.write(workspace, null),
     if (rowGoes) places.forget(row),
@@ -51,7 +51,7 @@ final Override deviceErasureFromApp = erasureOnDeviceProvider.overrideWith((ref,
 });
 
 /// Under which name the copies of a business of this installation are kept for [account]; null where it cannot be known.
-String? _namespaceOf(String workspace, {String? account, String? networkId, String? installation}) {
+String? copiesNamespaceOf(String workspace, {String? account, String? networkId, String? installation}) {
   if (account == null || networkId == null || (networkId.isEmpty && installation == null)) return null;
   return WorkspaceContext.namespaceOf(
     WorkspaceTarget.stored(networkId: networkId, installationId: installation ?? '', workspaceId: workspace),
@@ -60,7 +60,7 @@ String? _namespaceOf(String workspace, {String? account, String? networkId, Stri
 }
 
 /// Drops every copy [cache] has of the business [workspace].
-Future<void> _forgetCopies(CacheStore cache, String workspace, String? namespace) async {
+Future<void> forgetCopiesOf(CacheStore cache, String workspace, String? namespace) async {
   await SupabaseFloorPlanRepository.forgetCopies(cache, workspace);
   await SupabaseReservationRepository.forgetCopies(cache, workspace);
   await SupabaseSettingsRepository.forgetCopies(cache, workspace);

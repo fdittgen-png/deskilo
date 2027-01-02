@@ -9,7 +9,9 @@ import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
+import '../../../core/codes/dk_code.dart';
 import '../../../core/data/read_to_end.dart';
+import '../../../core/data/server_error.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/attention.dart';
 import '../domain/workspace_feature.dart';
@@ -91,6 +93,8 @@ Future<List<Attention>> readAttentionSource(
       for (final line in await readToEnd(ref, () => source.lines(ref))) _stamped(line, source.id),
     ];
   } on Object catch (e, st) {
+    // a part that is not shown to a visitor of a made-up business is no work of theirs, and no failure
+    if (serverErrorCode(e) == DkCode.dkr38) return const [];
     TraceLogger.instance.warn(
       'workspace',
       'attention: ${source.id} unread',

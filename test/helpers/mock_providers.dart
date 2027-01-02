@@ -90,6 +90,8 @@ import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/instance/app_compatibility.dart';
 import 'package:deskilo/core/instance/schema_compatibility.dart';
 import 'package:deskilo/core/locale/device_locale.dart';
+import 'package:deskilo/core/looking_around/data/look_scenario.dart';
+import 'package:deskilo/core/looking_around/look_providers.dart';
 import 'package:deskilo/core/navigation/navigation_style.dart';
 import 'package:deskilo/core/navigation/routes.dart' show kHomeAddress;
 import 'package:deskilo/core/nfc/nfc_uid_reader.dart';
@@ -521,6 +523,7 @@ List<Override> standardTestOverrides({
   final planRepo = floorPlan ?? FakeFloorPlanRepository();
   final moneyRepo = money ?? DemoMoney();
   return [
+    lookPlacesProvider.overrideWith((_) async => const LookOffer(scenarios: [])), // a server that shows no examples
     whatsappGroupRepositoryProvider.overrideWithValue(whatsappGroups ?? InMemoryWhatsappGroups(const [], me: () => null, isMeant: (_) => false, manages: () => true)),
     whatsappAudienceChoicesProvider.overrideWith((ref, of) async => const {}),
     whatsappGroupsListFromApp,

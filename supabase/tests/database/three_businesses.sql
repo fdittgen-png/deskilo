@@ -168,7 +168,7 @@
 -- correction of July that is dated in August. 6 B opens July again for the 62.00 of Fay and closes it. 10 the bags to Ana, A19. 12 A17 and the
 -- roaster paid. 14 A18, 16 paid. 20 A15 paid. 23 B5. 31 C3, paid. 1 September G3. 3 to 5 September checks, return, August closed.
 begin;
-select plan(155);
+select plan(157);
 
 -- ---------------------------------------------------------------------------------------------------------------- the clock
 create schema clock;
@@ -1911,6 +1911,8 @@ select is((select string_agg(x.what, ', ' order by x.n) from (values (1, 'order'
 -- what person n reads anywhere that matches these words: table by table, and from the functions in which one business reads of another
 create function pg_temp.tells(n int, p_words text) returns text language plpgsql as $f$
 declare r record; v text := ''; hit text; q text;
+  -- an id is random and can hold the figures of an amount between its dashes: it is taken out before the words are looked for
+  an_id constant text := '[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}';
 begin
   for r in
     select t.relname::text as name, format('select jsonb_agg(to_jsonb(x)) from (select %s from public.%I) x', string_agg(quote_ident(x.attname), ', '), t.relname) as q
@@ -1921,7 +1923,7 @@ begin
     union all select 'einvoice_inbox_entry_v1', format('select to_jsonb(x) from public.einvoice_inbox_entry_v1(%L) x', i.id) from public.einvoice_inbox i where i.workspace_id = pg_temp.u(100 + n)
     order by 1, 2
   loop
-    select string_agg(distinct m[1], ', ' order by m[1]) into hit from regexp_matches(pg_temp.reads(n, r.q)::text, p_words, 'g') m;
+    select string_agg(distinct m[1], ', ' order by m[1]) into hit from regexp_matches(regexp_replace(pg_temp.reads(n, r.q)::text, an_id, '', 'g'), p_words, 'g') m;
     if hit is not null then v := v || r.name || ': ' || hit || '; '; end if;
   end loop;
   return v;
@@ -1954,6 +1956,14 @@ select is(pg_temp.trace_with($q$alter table public.purchase_sources disable trig
   'B: einvoice_inbox; C: invoice_match_payments, invoice_matches, invoices, ledger_entries', 'a bill that lost the invoice it was made from is missed from the other end');
 select matches(pg_temp.trace_with('create policy opened on public.purchase_documents for select to authenticated using (true)', $q$select pg_temp.tells_of(2, '{1}')$q$),
   'purchase_documents: .*TP-881', 'a bill of A that B could read is named');
+
+-- a word is looked for in what a person reads, not in the random ids between it: one row everybody reads, once with each
+select is(pg_temp.trace_with($q$insert into public.counter_country_operations (id, country_code, operation, regime, specification, specification_version, effective_from, evidence, outcome, reason)
+    values ('0a1b2c3d-4e5f-4150-8a9b-0c1d2e3f4a5b', 'ZZ', 'issue_receipt', 'none', 'made up', '1', '2026-01-01', 'made up', 'unavailable', 'made up')$q$, $q$select pg_temp.tells_of(1, '{2}')$q$),
+  '', 'an id that holds the figures of an amount of B tells nothing');
+select is(pg_temp.trace_with($q$insert into public.counter_country_operations (id, country_code, operation, regime, specification, specification_version, effective_from, evidence, outcome, reason)
+    values ('0a1b2c3d-4e5f-4150-8a9b-0c1d2e3f4a5b', 'ZZ', 'issue_receipt', 'none', 'made up', '1', '2026-01-01', '{"amount_cents": 4150}', 'unavailable', 'made up')$q$, $q$select pg_temp.tells_of(1, '{2}')$q$),
+  'counter_country_operations: 4150; ', 'the same figures as an amount are named, also beside such an id');
 
 select * from finish();
 rollback;

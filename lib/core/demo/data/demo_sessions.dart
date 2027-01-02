@@ -123,14 +123,16 @@ List<PractitionerEngagement> Function(String workspaceId) demoEngagementsNow(Ref
 List<SessionClient> _returningTo(DemoMoney money) =>
     demoReturningClients(money.clock(), SessionClient.new, workspaceId: demoClassesOf(money).workspaceId);
 
+/// The name of a member of the open business, empty while the names are on the way.
+String Function(String memberId) _demoNames(Ref ref) => (id) => ref.read(memberNamesProvider).value?[id] ?? '';
+
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone]; a kept
 /// appointment deposit is treated as [keptTreatment] reads the business's setting ('' : not chosen), and its rooms are
 /// hired out at its [roomRates], read only when a price is asked: the first read of the rentals books them.
 List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? Function(Ref ref) zone,
     Future<String> Function(Ref ref, String workspaceId) keptTreatment, DemoRoomRates roomRates) => [
   practitionerEngagementReaderProvider.overrideWith(
-    (ref) => InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements),
-  ),
+    (ref) => InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements)),
   // what the freelance teachers among them earn
   demoSessionFeesOverride(money),
   // the sessions waiting for their engagement, over the same engagements the practitioners' sheets change
@@ -138,9 +140,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
     (ref) => InMemorySessionEngagements(
       engagements: ref.watch(practitionerEngagementReaderProvider),
       sessions: demoEngagementSessions(demoDateOf(money(ref).clock())),
-      now: money(ref).clock,
-    ),
-  ),
+      now: money(ref).clock)),
   sessionResourceRepositoryProvider.overrideWith((ref) => _demoSessionResources(ref, money(ref))),
   samePersonPortProvider.overrideWith(
     (ref) => DemoSamePerson(
@@ -210,7 +210,8 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
       },
       payments: _demoPlacePayments(ref, book, money(ref), currency),
       tellsMoney: () => ref.read(myPermissionsProvider).any(
-        (p) => p == WorkspacePermission.manageBilling || p == WorkspacePermission.manageServices))
+        (p) => p == WorkspacePermission.manageBilling || p == WorkspacePermission.manageServices),
+      nameOf: _demoNames(ref))
       // a class is one's own for each of its leaders, whether they teach or organise it
       ..practitioner = (() => demoPractitionerOf(ref.read(currentWorkspaceProvider).value?.id ?? '',
           ref.read(myMemberProvider).value?.id))
@@ -1193,6 +1194,15 @@ class DemoSessionBooking implements SessionBookingPort {
     }
     return out;
   }();
+
+  /// Who waits for a place in [sessionId]: first whoever a freed one is offered to, then the line in its order.
+  List<RosterWaiting> waitingOn(String sessionId, {required String Function(String memberId) nameOf}) => [
+    for (final row in _rowsOf(sessionId))
+      if (_bookings[row] case (:final memberId, :final booking)
+          when booking.state == SessionBookingState.waiting || booking.state == SessionBookingState.offered)
+        RosterWaiting(bookingId: booking.id, memberId: memberId, person: nameOf(memberId),
+            position: booking.waitingPosition, offeredUntil: booking.offeredUntil),
+  ]..sort((a, b) => (a.position ?? 0).compareTo(b.position ?? 0));
 
   /// Who has to do with [sessionId] and is not on its roster: how many cancelled late, how many wait, and their ids.
   ({int cancelledLate, int waiting, Set<String> people}) offRosterOf(String sessionId) {

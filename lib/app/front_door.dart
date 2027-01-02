@@ -40,7 +40,7 @@ import 'whole_app_gate.dart';
 const _signInReturns = {'code', 'error', 'access_token', 'refresh_token', 'token_hash', 'deskilo_flow'};
 
 /// Whether the sign-in is all that somebody needs who opens the app at [address], in the browser's page [page]: nobody
-/// is [signedIn], no sign-in comes back, no visit to the Demo goes on ([inDemo]), and the address is the bare one, the
+/// is [signedIn], no sign-in comes back, no visit to the Demo or to the made-up businesses goes on ([inDemo]), and the address is the bare one, the
 /// sign-in's own, or a page that asks to sign in and that a person can be brought back to. Every other address is for
 /// the whole app to read.
 bool opensOnSignIn(Uri address, {required Uri page, required bool signedIn, required bool inDemo}) {

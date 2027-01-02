@@ -377,6 +377,7 @@ Usted quiere ver en un solo sitio qué viene después, qué le espera y qué deb
 - Si pertenece a varios negocios, **Le espera** nombra también cada uno en el que algo le espera: cuántas cosas hay por decidir y desde cuándo. **Abrir** lleva a la lista de ese negocio. Un negocio de prueba lo indica y va al final.
 - El número junto a un lugar cuenta lo que le espera allí. Un lugar donde su solicitud sigue abierta muestra **Solicitud enviada · esperando respuesta** en vez de su rol.
 - Un lugar que está en otro servidor aparece bajo el nombre de ese servidor y se abre allí, con la cuenta que usted tiene en él.
+- **Empresas de ejemplo** aparece debajo de sus lugares cuando el servidor en el que ha iniciado sesión muestra algunas. Pulse **Ver como propietario** o **Ver como miembro** para mirar una. Allí no se puede cambiar nada, y al salir vuelve a sus lugares.
 - Una empresa aparece en un cuadrado de esquinas redondeadas, una persona en un círculo. Una empresa de otro servidor muestra solo las primeras letras de su nombre, nunca su imagen (véase [Icono de la empresa](help:user.workspace.settings.branding)).
 
 **Véase también:** [Mantener sus lugares en orden](help:user.me.organise) · [Perfiles: una cuenta, varios espacios](help:user.profile.profiles)
@@ -6894,6 +6895,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - Necesita los derechos **Ver las listas de asistencia de las clases** para leer una lista y **Registrar la asistencia a las clases** para registrar llegadas. Los administradores los tienen por defecto; los demás los reciben mediante la gestión de roles.
 - El equipo registra llegadas desde 30 minutos antes del inicio por defecto (ajuste **Clases: apertura del registro antes del inicio**); una persona se registra desde la app desde 15 minutos antes hasta el final (**Clases: apertura del registro propio antes del inicio**, 0 lo desactiva), nunca sobre una plaza que el equipo marcó como ausente. Quien se registra demasiado pronto lee cuándo se abre: **El registro se abre a las 12:00.**
 - Junto a la hora de llegada, la lista dice cómo se registró cuando no fue el equipo: **Registrado desde la app** para una persona que se registró ella misma, **Registrado en la entrada** para una tarjeta en la tableta de la entrada.
+- Cuando una clase está llena, la **Lista de espera** aparece debajo de sus personas: primero, quien tiene reservada una plaza libre y hasta cuándo; después, las demás con su número. Llámelas si no usan la aplicación. La lista desaparece cuando la clase ha terminado, y las citas no la tienen.
 - La asistencia se cierra 30 minutos después del final por defecto (ajuste **Clases: la asistencia sigue abierta tras el final durante**): después ya no se registra ni se marca a nadie, y quien no ha venido cuenta entonces como ausente según la regla de ausencias del negocio.
 - Tras el cierre, una persona marcada como ausente que sí vino aún puede contar: toque **Comunicar un registro tardío** en su fila. Es una solicitud que deciden los validadores (regla de validación **Registro tardío en una clase**); la fila sigue en **No vino** hasta que se acepte. Aceptada, la persona cuenta como registrada y lo que gastó su plaza vuelve una vez; rechazada, nada cambia. Una plaza se revisa una sola vez, y no hay plazo para pedirlo.
 - En una sesión de **Las mías** aún por venir, toque **Pedir un sustituto** si no puede impartirla. Añada una nota si lo desea y toque **Enviar la solicitud**: las personas que planifican las sesiones la reciben una sola vez y deciden sobre ella (regla de validación **Sustituto para una sesión**). Usted sigue siendo quien imparte la sesión hasta que la planificación lo cambie; mientras una solicitud está abierta, una segunda para la misma sesión se rechaza.
@@ -11178,7 +11180,7 @@ Usted gestiona la instalación y quiere ver, en un solo lugar, qué falló en la
 2. **Errores** lista los informes de error, primero los más recientes, como en Informes de error.
 3. **Rendimiento** lista los formularios abiertos en el periodo elegido (el último día, la última semana o las dos últimas), primero los más lentos: cuántas veces se abrió cada uno, cuánto tardó normalmente en mostrarse y cuánto tardaron las aperturas lentas.
 4. Toque un formulario para ver en qué se fue su tiempo: los datos que cargó, las llamadas al servidor, las tareas como un PDF y los fotogramas lentos, cada uno con su total, su caso lento y el más largo, y luego las esperas más largas del formulario.
-5. **Empresas** muestra lo lleno que está el servidor: cuántas empresas tiene y cuántas admite, el tamaño de la base de datos, las personas con una cuenta y las tablas más grandes. **Cambiar el límite** fija el número y, con **Admitir nuevas empresas**, cierra o abre el servidor. Le pide su segundo factor. Debajo, **Otros servidores con los que trabaja este servidor** nombra los servidores cuyas empresas pueden conectarse con las de aquí: **Añadir servidor** y **Quitar servidor** cambian la lista.
+5. **Empresas** muestra lo lleno que está el servidor: cuántas empresas tiene y cuántas admite, el tamaño de la base de datos, las personas con una cuenta y las tablas más grandes. **Cambiar el límite** fija el número y, con **Admitir nuevas empresas**, cierra o abre el servidor. Le pide su segundo factor. Debajo, **Otros servidores con los que trabaja este servidor** nombra los servidores cuyas empresas pueden conectarse con las de aquí: **Añadir servidor** y **Quitar servidor** cambian la lista. **Ejemplos para visitantes** deja que cualquiera mire empresas inventadas: [Mostrar empresas inventadas a los visitantes](help:user.advanced.visitors).
 6. **Tareas** muestra lo que el servidor hace por sí mismo, cuándo se ejecutó cada tarea por última vez y qué está atascado: [Las tareas de la instalación](help:user.advanced.jobs).
 
 **Conviene saber**
@@ -11224,6 +11226,32 @@ Su servidor hace una parte del trabajo por sí mismo, a horas fijas: recordatori
 - La comprobación del servidor informa de lo mismo: **Ejecutar la comprobación de seguridad** en la aplicación, o `dart run tool/instance.dart doctor` en un terminal.
 
 **Véase también:** [Diagnóstico](help:user.advanced.diagnostics) · [Quién hace qué](help:setup.before.who)
+
+### Mostrar empresas inventadas a los visitantes
+
+**Público:** Operador/a
+
+Quien piensa en usar DesKilo quiere ver una empresa en marcha antes de abrir una cuenta. Puede dejar que cualquiera mire empresas inventadas en su servidor. Los visitantes ven cada página, como propietario o como miembro, y no pueden cambiar nada.
+
+**Pasos**
+
+1. Cree las empresas como empresas de prueba, solo con personas inventadas. Cada dirección de correo tiene que acabar en `.example`, `.test` o `.invalid`, o en `example.com`, `example.net` o `example.org`. El servidor rechaza una empresa que tenga otra dirección y dice dónde está.
+2. Escriba el archivo del escenario. Nombra las empresas, dice en hasta cinco idiomas qué hace cada una y contiene el país, la moneda, la zona horaria y los días. Parta de [este ejemplo](https://github.com/fdittgen-png/deskilo/blob/master/docs/examples/island-harbour.scenario.json); [los pasos para operadores](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#examples-for-visitors) explican cada línea (en inglés).
+3. Abra **Diagnóstico** y luego **Empresas**. En **Ejemplos para visitantes** pulse **Cargar un escenario** y elija el archivo.
+4. En **En reposo** ponga cada empresa en reposo, con **Otro motivo**. Tiene que llamarse igual que en el archivo.
+5. En **Podrían mostrarse** pulse **Mostrar a los visitantes** junto a la empresa, lea qué significa y confirme.
+6. Mire la entrada de la empresa. **Abierta a los visitantes desde** y un día: los visitantes entran. **Aún cerrada**: trata con una empresa que no se muestra, y una factura la nombraría. Muestre también las empresas indicadas.
+
+**Conviene saber**
+
+- **Retirar** cierra una empresa al momento, también para los visitantes que están dentro. Sigue en reposo y puede mostrarla de nuevo.
+- Para cambiar algo en una empresa, despiértela en **En reposo**. Con eso se retira a los visitantes. Después vuelva a ponerla en reposo y muéstrela otra vez.
+- En **Visitantes** lee cuántos vinieron cada uno de los últimos días. El servidor no guarda ninguna dirección.
+- En los ajustes, **Visitas de los ejemplos por día**, **Visitas de los ejemplos por visitante y día**, **Minutos que dura una visita de los ejemplos** y **Llamadas de visitantes atendidas a la vez** mantienen el servidor rápido para sus empresas. Con 0 visitas por día no entra nadie. **Los buscadores pueden mostrar los ejemplos** está desactivado hasta que usted lo active.
+- Quien lleva el servidor no puede ser el propietario ni el miembro con cuyos ojos miran los visitantes.
+- Quien ha iniciado sesión en su servidor encuentra los ejemplos también en Yo, en [Mis lugares](app:/me/spaces).
+
+**Véase también:** [Diagnóstico](help:user.advanced.diagnostics)
 
 ### El grabador de tareas y las visitas guiadas
 

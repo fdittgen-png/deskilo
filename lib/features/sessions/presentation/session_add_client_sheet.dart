@@ -34,21 +34,28 @@ import 'roster_refusal_text.dart';
 import 'session_client_picker.dart';
 import 'session_course_sheet.dart';
 
-/// Opens the sheet that adds a client to the class [sessionId]; true when the client was added.
-Future<bool> showAddClientSheet(BuildContext context, {required String workspaceId, required String sessionId}) async =>
+/// Opens the sheet that adds a client to the class [sessionId]; true when the client was added. [heldFor] are the members a
+/// freed place of a full class is held for: the desk gives it to them.
+Future<bool> showAddClientSheet(
+  BuildContext context, {
+  required String workspaceId,
+  required String sessionId,
+  Set<String> heldFor = const {},
+}) async =>
     await showTask<bool>(
       context,
       size: TaskSize.standard,
-      builder: (_) => _AddClientSheet(workspaceId: workspaceId, sessionId: sessionId),
+      builder: (_) => _AddClientSheet(workspaceId: workspaceId, sessionId: sessionId, heldFor: heldFor),
     ) ??
     false;
 
 /// The sheet: the client, and what adding them does now.
 class _AddClientSheet extends ConsumerStatefulWidget {
-  const _AddClientSheet({required this.workspaceId, required this.sessionId});
+  const _AddClientSheet({required this.workspaceId, required this.sessionId, required this.heldFor});
 
   final String workspaceId;
   final String sessionId;
+  final Set<String> heldFor;
 
   @override
   ConsumerState<_AddClientSheet> createState() => _AddClientSheetState();
@@ -98,7 +105,7 @@ class _AddClientSheetState extends ConsumerState<_AddClientSheet> {
     final read = key == null ? null : ref.watch(clientPlaceProvider(key));
     // only a finished read says what happens: while it is read again, nothing old is offered
     final place = switch (read) {
-      AsyncData(:final value, isLoading: false) => value,
+      AsyncData(:final value, isLoading: false) => widget.heldFor.contains(key?.memberId) ? value.held : value,
       _ => null,
     };
     final act = place == null ? null : _actOf(place);

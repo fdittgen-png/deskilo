@@ -14,6 +14,7 @@ import '../core/app_info.dart';
 import '../core/data/supabase_timing_sink.dart';
 import '../core/demo/demo_entry.dart';
 import '../core/instance/schema_compatibility.dart';
+import '../core/looking_around/look_providers.dart';
 import '../core/settings/active_settings.dart';
 import '../core/settings/setting_defaults.g.dart';
 import '../core/time/clock.dart';
@@ -49,7 +50,8 @@ final timingSpaceProvider = Provider<String?>((ref) {
   final on = ref
       .watch(enabledFeaturesSyncProvider)
       .contains(WorkspaceFeature.performanceTraces);
-  if (!signedIn || demo || !allowed || !on) return null;
+  final looking = ref.watch(lookVisitProvider.select((visit) => visit != null));
+  if (!signedIn || demo || looking || !allowed || !on) return null;
   return ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
 });
 

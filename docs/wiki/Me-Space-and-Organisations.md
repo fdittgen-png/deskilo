@@ -65,6 +65,7 @@ A business can list a public page with its presentation, opening hours, conditio
 | Me shows | Across which businesses |
 |---|---|
 | **My places**, grouped and sorted by the person, with **Open** and **Leave this place** | Every business the person belongs to, on this server or on another installation (**Connected installations**). A place on another server opens on that server's own connection. |
+| **Example businesses**, below the places | Made-up businesses this server shows to everybody, to look at and not to change. [My places and the example businesses](My-Places-and-Examples) explains both. |
 | **Next up** and **Needs you**: bookings, classes, waiting-list offers, requests, documents to pay | All of them, in one list, with times in the person's zone. |
 | **Calendar**: classes, classes you teach, requests, decisions, invoices received and due, reminders | All of them. A filter shows one business. Invoices and reminders from businesses where the person is a customer but not a member are included. |
 | **Shared meetings** | People from any business you share, who allow invitations. Someone who does not allow invitations cannot be found. |

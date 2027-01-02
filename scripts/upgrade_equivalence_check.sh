@@ -47,6 +47,13 @@
 #                 the patch did nothing and said nothing.
 #   PATCHED_STUB  the file completed and wrote into the anchorless body (an
 #                 append or a pattern, not an anchor).
+#
+# No body is without every word: it has a `begin` and an `end`, or it is none.
+# A file whose place is one of these words finds it there and is right to go on
+# (#5926). So a file that wrote into the anchorless body is tried once more, on
+# a body in which both stand twice: when it stops there by a message of its own,
+# it does count its place, and it is LOUD.
+#
 #   CALLED        the file raised because it CALLS the function it patches;
 #                 the trial says nothing about the anchor.
 #
@@ -301,6 +308,8 @@ declare
   v_verdict text;
   v_detail text;
   c_stub constant text := ' begin raise exception ''zz-probe-stub''; end ';
+  c_twice constant text := ' begin begin raise exception ''zz-probe-stub''; end; end ';
+  v_stub text;
 begin
   select body into strict v_body from zz_probe.files where name = p_name;
   create temp table if not exists zz_before (oid oid primary key, src text);
@@ -325,6 +334,7 @@ begin
     v_sig := v_oid::regprocedure::text;
     v_verdict := null;
     v_detail := null;
+    foreach v_stub in array array[c_stub, c_twice] loop
     begin
       v_def := pg_get_functiondef(v_oid);
       v_pos := position(E'\nAS $' in v_def);
@@ -333,21 +343,29 @@ begin
       else
         -- the same function, a body with no anchor in it
         execute regexp_replace(left(v_def, v_pos - 1), E'\\n LANGUAGE \\w+', E'\n LANGUAGE plpgsql')
-          || E'\nAS $zzstub$' || c_stub || '$zzstub$';
+          || E'\nAS $zzstub$' || v_stub || '$zzstub$';
         execute v_body;
         select p.prosrc into v_src from pg_proc p where p.oid = v_oid;
-        v_verdict := case when not found then 'RESTATED'
-                          when v_src = c_stub then 'SILENT'
+        -- what the file did to the first body stands, whatever it does to the second without a message
+        v_verdict := coalesce(v_verdict, case when not found then 'RESTATED'
+                          when v_src = v_stub then 'SILENT'
                           when position('zz-probe-stub' in v_src) > 0 then 'PATCHED_STUB'
-                          else 'RESTATED' end;
+                          else 'RESTATED' end);
       end if;
       raise exception 'zz-rollback' using errcode = 'ZZ000';
     exception
       when sqlstate 'ZZ000' then null;
       when others then
-        v_verdict := case when sqlerrm like '%zz-probe-stub%' then 'CALLED' else 'LOUD' end;
-        v_detail := sqlstate || ' ' || sqlerrm;
+        if v_verdict is null then
+          v_verdict := case when sqlerrm like '%zz-probe-stub%' then 'CALLED' else 'LOUD' end;
+          v_detail := sqlstate || ' ' || sqlerrm;
+        elsif sqlstate = 'P0001' and sqlerrm not like '%zz-probe-stub%' then
+          v_verdict := 'LOUD';
+          v_detail := 'its place twice: ' || sqlstate || ' ' || sqlerrm;
+        end if;
     end;
+    exit when v_verdict is distinct from 'PATCHED_STUB';
+    end loop;
     insert into zz_probe.results values (p_name, v_sig, v_verdict, v_detail);
     if v_verdict in ('SILENT', 'PATCHED_STUB') then
       insert into zz_probe.bodies
@@ -371,6 +389,33 @@ begin
 end
 $probe$;
 SQL
+# The trial tries itself first: made-up files whose verdict is known, in a transaction that is taken back.
+made_up="$(psq "$PROBE" -At -q -v ON_ERROR_STOP=1 2>&1 <<'SQL'
+set client_min_messages = warning;
+begin;
+create function public.zz_made_up() returns int language plpgsql as 'begin return 1 /* the old words */; end';
+insert into zz_probe.files (name, body) values
+  ('a replacement that says nothing', $f$do $$ begin
+     execute replace(pg_get_functiondef('public.zz_made_up()'::regprocedure), 'the old words', 'new words'); end $$;$f$),
+  ('behind a begin nobody counts', $f$do $$ begin
+     execute regexp_replace(pg_get_functiondef('public.zz_made_up()'::regprocedure), '\mbegin\M', 'begin perform 1;'); end $$;$f$),
+  ('behind the only begin', $f$do $$ declare d text := pg_get_functiondef('public.zz_made_up()'::regprocedure); begin
+     if (select count(*) from regexp_matches(d, '\mbegin\M', 'g')) <> 1 then raise exception 'begin is not there once'; end if;
+     execute regexp_replace(d, '\mbegin\M', 'begin perform 1;'); end $$;$f$),
+  ('a replacement that says what is missing', $f$do $$ declare d text := pg_get_functiondef('public.zz_made_up()'::regprocedure); begin
+     if position('the old words' in d) = 0 then raise exception 'the old words are missing'; end if;
+     execute replace(d, 'the old words', 'new words'); end $$;$f$);
+do $$ declare n text; begin for n in select name from zz_probe.files loop perform zz_probe.trial(n); end loop; end $$;
+select verdict || ' ' || migration from zz_probe.results order by migration;
+rollback;
+SQL
+)"
+[ "$made_up" = "SILENT a replacement that says nothing
+LOUD a replacement that says what is missing
+PATCHED_STUB behind a begin nobody counts
+LOUD behind the only begin" ] || fail "the trial judges made-up files wrongly:
+$made_up"
+say "the trial finds both gaps among four made-up files"
 patching="$(grep -l 'pg_get_functiondef' supabase/migrations/*.sql | wc -l | tr -d ' ')"
 grep -l 'zzq4492' supabase/migrations/*.sql >/dev/null 2>&1 && fail "a migration holds the probe's own quoting tag"
 for f in supabase/migrations/*.sql; do
@@ -390,6 +435,7 @@ psq "$PROBE" -At -F $'\t' -c "select migration, fn, verdict, regexp_replace(coal
 trials="$(grep -c '' "$OUT/anchor-trials.tsv")"
 say "$patching migrations read a live body; $(cut -f1 "$OUT/anchor-trials.tsv" | sort -u | grep -c '') of them rewrite $trials existing bodies in place, each tried without its anchor ($((SECONDS - t))s)"
 cut -f3 "$OUT/anchor-trials.tsv" | sort | uniq -c | sed 's/^/    /'
+awk -F'\t' '$3 == "LOUD" && $4 ~ /^its place twice: / { print "  counts a word every function has, and stops when it stands twice: " $1 " " $2 }' "$OUT/anchor-trials.tsv"
 # How a loud one speaks: by its own message, or only because EXECUTE was handed nothing.
 say "of the loud ones: $(awk -F'\t' '$3 == "LOUD" && $4 ~ /EXECUTE.*null|null.*EXECUTE/' "$OUT/anchor-trials.tsv" | grep -c '') stop on a null EXECUTE (no message of their own), $(awk -F'\t' '$3 == "LOUD" && $4 !~ /EXECUTE.*null|null.*EXECUTE/' "$OUT/anchor-trials.tsv" | grep -c '') name what is missing"
 
@@ -438,7 +484,9 @@ other="$(awk -F'\t' '$3 == "DRY_RUN_FAILED" || $3 == "UNSUPPORTED" || $3 == "CAL
 # on the empty project this run has at hand (it runs on every Quality run; here
 # so that a branch can see it before its pull request).
 echo "--- the populated upgrade, with goods"
-if STOCK_AT="$STOCK_AT" bash "$HERE/populated_upgrade_check.sh"; then
+if [ "${GITHUB_EVENT_NAME:-}" = schedule ]; then
+  say "left out: it has a job of its own in this run"
+elif STOCK_AT="$STOCK_AT" bash "$HERE/populated_upgrade_check.sh"; then
   [ -d report ] && cp report/stock-*.txt "$OUT/" 2>/dev/null
 else
   status=1

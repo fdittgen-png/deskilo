@@ -70,6 +70,8 @@ const Map<String, int> _catchAllReviewed = {
   // The jobs of the minute of such a business: on a day that is run through whatever breaks one stops the day and names the job, in
   // the run of every minute it is left to the next one. Collisions and the end of the server are raised again here too.
   'jobs_of_the_minute_on_the_chosen_date.sql': 2,
+  // the same two runs restated, with the handlers they had: one business that cannot be done is left to the next run.
+  'a_clock_waits_for_no_second.sql': 2,
   // the jobs of the database, each over many records: one that cannot be done may not stop the others. Each handler ends the
   // run when the server is short of memory or the call is cancelled, leaves a collision to the next run and keeps every other
   // error with its reason word in maintenance_runs. Three more are those the drains always had around an answer that is no
