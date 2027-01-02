@@ -252,12 +252,12 @@
 10 test/features/workspace/environment_banner_test.dart
 10 test/features/workspace/holiday_import_flow_test.dart
 17 test/features/workspace/invitation_journey_test.dart
-16 test/features/workspace/invitation_test.dart
+15 test/features/workspace/invitation_test.dart
 13 test/features/workspace/kiosk_devices_screen_test.dart
 14 test/features/workspace/member_join_validation_test.dart
 32 test/features/workspace/member_note_flow_test.dart
 13 test/features/workspace/member_notes_test.dart
-19 test/features/workspace/member_roles_card_test.dart
+18 test/features/workspace/member_roles_card_test.dart
 18 test/features/workspace/my_badge_test.dart
 36 test/features/workspace/onboarding_flow_test.dart
 16 test/features/workspace/onboarding_handoff_test.dart
