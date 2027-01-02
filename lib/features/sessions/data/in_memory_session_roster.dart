@@ -356,7 +356,8 @@ class InMemorySessionRoster implements SessionRosterPort {
   /// [session] with [owed] in place of what the same booking owed: an appointment cancelled late, settled.
   void replaceOwed(SessionRoster session, CourseOwed owed) => _keep(
     session.withPlaces(session.places, courseOwed: [
-      for (final o in session.courseOwed) o.bookingId == owed.bookingId ? owed : o,
+      for (final o in session.courseOwed)
+        if (o.bookingId == owed.bookingId) owed else o,
     ]),
   );
 
