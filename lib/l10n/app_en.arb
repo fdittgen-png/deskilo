@@ -14313,9 +14313,33 @@
   "@bookingOpenDetails": {
     "description": "Action on the booking success message opening the new reservation's sheet (#1301)"
   },
+  "bookingOutsideHours": "Outside the opening hours ({from}–{to}).",
+  "@bookingOutsideHours": {
+    "description": "booking sheet: the chosen time is not within the hours the business is open; a sentence about the cost follows",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingOutsideHoursCounts": "This booking counts and costs like any other.",
+  "@bookingOutsideHoursCounts": {
+    "description": "booking sheet, after the opening hours: a booking that reaches into them is an ordinary one"
+  },
   "bookingOutsideHoursError": "Bookings must stay within the working hours.",
   "@bookingOutsideHoursError": {
     "description": "Shown as a text in booking error text (reservations)."
+  },
+  "bookingOutsideHoursFree": "This booking uses nothing and costs nothing.",
+  "@bookingOutsideHoursFree": {
+    "description": "booking sheet, after the opening hours: bookings outside them are free here"
+  },
+  "bookingOutsideHoursUnlessBooked": "This booking counts and costs like any other, unless there is already one within the opening hours that day.",
+  "@bookingOutsideHoursUnlessBooked": {
+    "description": "booking sheet, after the opening hours: a booking wholly outside them is counted, except on a day with an ordinary booking"
   },
   "bookingOutsideOffError": "Bookings outside the opening hours are not allowed.",
   "@bookingOutsideOffError": {
@@ -16132,6 +16156,15 @@
   "calendarEntryRemindedAt": "Reminder sent at {time}",
   "@calendarEntryRemindedAt": {
     "description": "calendar: beside a booking, when its member was reminded of it",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarEntryReminderPlannedAt": "Reminder planned for {time}",
+  "@calendarEntryReminderPlannedAt": {
+    "description": "calendar: beside a booking, when the reminder of it is set for a time still to come",
     "placeholders": {
       "time": {
         "type": "String"

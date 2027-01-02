@@ -10884,8 +10884,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookingOpenDetails => 'Dettagli';
 
   @override
+  String bookingOutsideHours(String from, String to) {
+    return 'Fuori dall’orario di apertura ($from–$to).';
+  }
+
+  @override
+  String get bookingOutsideHoursCounts =>
+      'Questa prenotazione conta e costa come ogni altra.';
+
+  @override
   String get bookingOutsideHoursError =>
       'Le prenotazioni devono restare negli orari di lavoro.';
+
+  @override
+  String get bookingOutsideHoursFree =>
+      'Questa prenotazione non viene conteggiata e non costa nulla.';
+
+  @override
+  String get bookingOutsideHoursUnlessBooked =>
+      'Questa prenotazione conta e costa come ogni altra, a meno che quel giorno ce ne sia già una nell’orario di apertura.';
 
   @override
   String get bookingOutsideOffError =>
@@ -12371,6 +12388,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String calendarEntryRemindedAt(String time) {
     return 'Promemoria inviato alle $time';
+  }
+
+  @override
+  String calendarEntryReminderPlannedAt(String time) {
+    return 'Promemoria previsto alle $time';
   }
 
   @override

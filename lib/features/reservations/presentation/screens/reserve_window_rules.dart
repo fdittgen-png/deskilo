@@ -18,6 +18,7 @@
 
 
 
+import '../../../../core/time/work_hours.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../workspace/domain/booking_granularity.dart';
@@ -47,6 +48,13 @@ class ReserveWindowRules {
         ReserveHubMetrics.lastSlotHour,
         ReserveHubMetrics.lastSlotMinute,
       );
+
+  /// The first slot of [day] that does not begin before the business opens.
+  DateTime firstSlotOf(DateTime day) {
+    final opens = workDayWindow(day).start;
+    final slot = snapToSlot(opens);
+    return slot.isBefore(opens) ? slot.add(slotStep) : slot;
+  }
 
   /// Snaps [t] down to the previous slot of the workspace's configured step
   /// (#184 pattern; 0032 makes the step owner-configurable).
@@ -81,7 +89,8 @@ class ReserveWindowRules {
   /// The window the hub currently browses/books on [selectedDay]. An
   /// explicit choice ([start] and [end]) wins; otherwise half-day
   /// granularity defaults to the member's preferred period (#586, full day
-  /// when none is set) and flexible to "now"-anchored times of day.
+  /// when none is set) and flexible to now, or on another day to the opening
+  /// hour: the time it happens to be says nothing about that day.
   HalfDayWindow effectiveWindow({
     required DateTime selectedDay,
     required DateTime now,
@@ -93,14 +102,8 @@ class ReserveWindowRules {
     if (granularity.isDayBased) {
       return defaultWindowFor(preferredPeriod, selectedDay);
     }
-    final snapped = snapToSlot(now);
-    final from = WorkspaceTime.at(
-      selectedDay.year,
-      selectedDay.month,
-      selectedDay.day,
-      snapped.hour,
-      snapped.minute,
-    );
+    final today = WorkspaceTime.dateOf(now) == DateTime(selectedDay.year, selectedDay.month, selectedDay.day);
+    final from = today ? snapToSlot(now) : firstSlotOf(selectedDay);
     return (start: from, end: defaultEndFor(from));
   }
 

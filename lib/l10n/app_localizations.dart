@@ -15618,11 +15618,35 @@ abstract class AppLocalizations {
   /// **'Details'**
   String get bookingOpenDetails;
 
+  /// booking sheet: the chosen time is not within the hours the business is open; a sentence about the cost follows
+  ///
+  /// In en, this message translates to:
+  /// **'Outside the opening hours ({from}–{to}).'**
+  String bookingOutsideHours(String from, String to);
+
+  /// booking sheet, after the opening hours: a booking that reaches into them is an ordinary one
+  ///
+  /// In en, this message translates to:
+  /// **'This booking counts and costs like any other.'**
+  String get bookingOutsideHoursCounts;
+
   /// Shown as a text in booking error text (reservations).
   ///
   /// In en, this message translates to:
   /// **'Bookings must stay within the working hours.'**
   String get bookingOutsideHoursError;
+
+  /// booking sheet, after the opening hours: bookings outside them are free here
+  ///
+  /// In en, this message translates to:
+  /// **'This booking uses nothing and costs nothing.'**
+  String get bookingOutsideHoursFree;
+
+  /// booking sheet, after the opening hours: a booking wholly outside them is counted, except on a day with an ordinary booking
+  ///
+  /// In en, this message translates to:
+  /// **'This booking counts and costs like any other, unless there is already one within the opening hours that day.'**
+  String get bookingOutsideHoursUnlessBooked;
 
   /// Shown as a text in booking error text (reservations), and 1 other place.
   ///
@@ -17655,6 +17679,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminder sent at {time}'**
   String calendarEntryRemindedAt(String time);
+
+  /// calendar: beside a booking, when the reminder of it is set for a time still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder planned for {time}'**
+  String calendarEntryReminderPlannedAt(String time);
 
   /// Shown as a text in calendar item row (calendar).
   ///

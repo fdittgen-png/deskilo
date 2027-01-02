@@ -77,6 +77,7 @@ List<BoardItem<MyEntry>> _entries(
   l10n: AppLocalizationsEn(),
   format: _format,
   zone: const _Utc(),
+  now: _at(10),
   subject: subject,
   isMine: subject == 'me',
   names: const {'you': 'Ana'},
@@ -91,6 +92,16 @@ void main() {
   setUpAll(initializeDateFormatting);
 
   const booked = ReservationLink('b1');
+
+  test('a reminder is planned until its time has come, and sent from then on', () {
+    String said(int hour) => _entries([
+      _row(CalendarKind.reservation, id: 'b1', to: 12, status: 'reserved', link: booked),
+      _row(CalendarKind.reminder, id: 'r1', from: hour, link: booked),
+    ]).single.detail;
+    expect(said(11), contains('Reminder planned for ${_format.time(_at(11))}'));
+    expect(said(11), isNot(contains('sent')));
+    expect(said(9), contains('Reminder sent at ${_format.time(_at(9))}'));
+  });
 
   test('a booking is one entry: its check-in is said on it, not beside it', () {
     final entry = _entries([

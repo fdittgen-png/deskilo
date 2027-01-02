@@ -14,5 +14,9 @@
   "bookingUseCharged": "Hors plan : {amount}",
   "bookingUseBeyond": "{count, plural, one{{count} demi-journée au-delà du plan} other{{count} demi-journées au-delà du plan}}",
   "bookingUseNone": "N’utilise pas de demi-journée de plus",
-  "bookingUseRefusedOfMember": "Quota mensuel de demi-journées atteint. D’autres demi-journées viennent d’un carnet ou d’un plan plus grand, sur la page du membre."
+  "bookingUseRefusedOfMember": "Quota mensuel de demi-journées atteint. D’autres demi-journées viennent d’un carnet ou d’un plan plus grand, sur la page du membre.",
+  "bookingOutsideHours": "En dehors des heures d’ouverture ({from}–{to}).",
+  "bookingOutsideHoursFree": "Cette réservation n’est pas décomptée et ne coûte rien.",
+  "bookingOutsideHoursUnlessBooked": "Cette réservation est décomptée et coûte comme toute autre, sauf s’il y en a déjà une pendant les heures d’ouverture ce jour-là.",
+  "bookingOutsideHoursCounts": "Cette réservation est décomptée et coûte comme toute autre."
 }

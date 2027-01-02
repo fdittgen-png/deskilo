@@ -5209,7 +5209,11 @@
     "description": "#3810 booking refusal DKK33: only upcoming bookings can be edited"
   },
   "bookingOpenDetails": "Detalles",
+  "bookingOutsideHours": "Fuera del horario de apertura ({from}–{to}).",
+  "bookingOutsideHoursCounts": "Esta reserva cuenta y cuesta como cualquier otra.",
   "bookingOutsideHoursError": "Las reservas deben permanecer dentro del horario laboral.",
+  "bookingOutsideHoursFree": "Esta reserva no se cuenta y no cuesta nada.",
+  "bookingOutsideHoursUnlessBooked": "Esta reserva cuenta y cuesta como cualquier otra, salvo que ese día ya haya una dentro del horario de apertura.",
   "bookingOutsideOffError": "Las reservas fuera del horario de apertura no están permitidas.",
   "bookingOutsideWalkUpError": "Fuera del horario de apertura solo es posible un check-in espontáneo, no una reserva por adelantado.",
   "bookingOverlapsAnother": "El puesto ya está reservado durante parte de este tiempo.",
@@ -5847,6 +5851,7 @@
     }
   },
   "calendarEntryRemindedAt": "Recordatorio enviado a las {time}",
+  "calendarEntryReminderPlannedAt": "Recordatorio previsto a las {time}",
   "calendarEventActionApproved": "aprobada",
   "calendarEventActionCancelled": "cancelada",
   "calendarEventActionCreated": "creada",

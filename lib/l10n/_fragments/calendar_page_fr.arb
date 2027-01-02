@@ -1,5 +1,6 @@
 {
   "@@locale": "fr",
   "calendarTabMine": "Mon calendrier",
-  "calendarEntryRemindedAt": "Rappel envoyé à {time}"
+  "calendarEntryRemindedAt": "Rappel envoyé à {time}",
+  "calendarEntryReminderPlannedAt": "Rappel prévu à {time}"
 }

@@ -26,6 +26,7 @@ import 'booking_sheet/booking_refusal_row.dart';
 import 'booking_sheet/booking_repeat_options.dart';
 import 'booking_sheet/booking_series_consequences.dart';
 import 'booking_sheet/booking_sheet_rules.dart';
+import 'booking_sheet/outside_hours_notice.dart';
 import 'booking_sheet_parts.dart';
 import 'next_booking_line.dart';
 
@@ -309,7 +310,8 @@ class _BookingSheetState extends State<BookingSheet> {
 
             NextBookingLine(next: _nextToday, cap: _capped ? _cap : null, onOpen: widget.onOpenNext),
             if (overlap) const BookingOverlapNotice(),
-            if (refusal != null) BookingRefusalRow(text: _refusalText(refusal, l10n)),
+            if (refusal != null) BookingRefusalRow(text: _refusalText(refusal, l10n))
+            else if (hasProviderScope(context)) OutsideHoursNotice(start: _start, end: _end),
             if (_showRepeat)
               BookingRepeatOptions(repeat: (pattern: _pattern, until: _until), first: widget.start,
                   // recorder-key-exempt: a section, not a control; its dropdown and date tile carry their keys
@@ -339,7 +341,7 @@ class _BookingSheetState extends State<BookingSheet> {
     final preview = widget.previewSeries;
     if (!_showRepeat || pattern == null || preview == null) return const SizedBox.shrink();
     return BookingSeriesConsequences(preview: preview, dateOf: WorkspaceTime.dateOf,
-        draft: (start: _start, end: _end, pattern: pattern, until: _until),
+        draft: (start: _start, end: _end, pattern: pattern, until: seriesLastStart(_until, _start)),
         memberId: hasProviderScope(context) ? _forMemberId : null, seatId: widget.seatId);
   }
 
@@ -371,7 +373,7 @@ class _BookingSheetState extends State<BookingSheet> {
                   _start,
                   _end,
                   _forOther ? null : _pattern,
-                  _forOther || _pattern == null ? null : _until,
+                  _forOther || _pattern == null ? null : seriesLastStart(_until, _start),
                   _forMemberId,
                 ),
               ),

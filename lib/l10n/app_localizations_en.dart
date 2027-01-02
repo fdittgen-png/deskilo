@@ -10805,8 +10805,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingOpenDetails => 'Details';
 
   @override
+  String bookingOutsideHours(String from, String to) {
+    return 'Outside the opening hours ($from–$to).';
+  }
+
+  @override
+  String get bookingOutsideHoursCounts =>
+      'This booking counts and costs like any other.';
+
+  @override
   String get bookingOutsideHoursError =>
       'Bookings must stay within the working hours.';
+
+  @override
+  String get bookingOutsideHoursFree =>
+      'This booking uses nothing and costs nothing.';
+
+  @override
+  String get bookingOutsideHoursUnlessBooked =>
+      'This booking counts and costs like any other, unless there is already one within the opening hours that day.';
 
   @override
   String get bookingOutsideOffError =>
@@ -12285,6 +12302,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String calendarEntryRemindedAt(String time) {
     return 'Reminder sent at $time';
+  }
+
+  @override
+  String calendarEntryReminderPlannedAt(String time) {
+    return 'Reminder planned for $time';
   }
 
   @override

@@ -20,6 +20,26 @@ void main() {
   final today = _at(13, 0);
   final tomorrow = _at(14, 0);
 
+  test('another day is proposed from the opening hour, today from now', () {
+    DateTime proposed(DateTime day) =>
+        flexible.effectiveWindow(selectedDay: day, now: _at(13, 15, 20), preferredPeriod: null).start;
+    expect(proposed(_at(14, 0)), _at(14, 8));
+    expect(proposed(_at(13, 0)), _at(13, 15, 15));
+  });
+
+  test('the proposal begins at the opening hour of the business, whatever the device', () {
+    WorkspaceTime.install('Europe/Paris');
+    addTearDown(WorkspaceTime.reset);
+    for (final (month, hour) in [(1, 7), (7, 6)]) {
+      final window = flexible.effectiveWindow(
+        selectedDay: DateTime(2026, month, 15),
+        now: DateTime.utc(2026, month, 14, 20, 40),
+        preferredPeriod: null,
+      );
+      expect(window.start.isAtSameMomentAs(DateTime.utc(2026, month, 15, hour)), isTrue);
+    }
+  });
+
   group('a start snaps down to the 15-minute step', () {
     final table = <String, (DateTime, DateTime)>{
       'on the step stays': (_at(13, 9), _at(13, 9)),
@@ -81,13 +101,13 @@ void main() {
         expect((w.start, w.end), (expected.start, expected.end));
       });
     }
-    test('flexible: now, snapped, carried onto the browsed day', () {
+    test('flexible: now, snapped, lasts the default stay', () {
       final w = flexible.effectiveWindow(
-        selectedDay: tomorrow,
+        selectedDay: today,
         now: _at(13, 10, 7),
         preferredPeriod: null,
       );
-      expect((w.start, w.end), (_at(14, 10), _at(14, 14)));
+      expect((w.start, w.end), (_at(13, 10), _at(13, 14)));
     });
   });
 
