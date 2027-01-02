@@ -106,7 +106,7 @@ export async function takeCard(owner, t, key) {
     await app.tap(t('invoicePaymentReceived'));
     await app.see(t('invoicePaymentTitle', { number: numberOf(key) }));
     await app.tap(t('paymentMethodCard'), { exact: true });
-    await app.see(t('invoicePaymentPaysAll'));
+    await app.see(t('invoicePaymentWillPayAll')); // it is called paid once it is saved
     await app.tap(t('commonSave'), { exact: true });
     await app.see(t('invoicePagePaidInFull'));
   });
