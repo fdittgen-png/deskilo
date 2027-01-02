@@ -24,6 +24,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'demo_journey.dart';
+import 'provider_log.dart';
 
 /// The pages with figures, Overview, Invoices, the state of the money, the stock and What needs you, and between them the
 /// lists behind those figures: quotes, orders, appointments and the counts of the stock that are due.
@@ -253,6 +254,8 @@ void demoPagesInThreeOrders(List<DemoSpaceKey> keys) {
           await tester.pumpWidget(const SizedBox.shrink());
           await tester.pump();
           journey.dispose();
+          // three people open the house in London nine times in one test: each of the nine kept its years of records until then
+          ProviderLog.emptyWithinTest();
         }
       }
     });
