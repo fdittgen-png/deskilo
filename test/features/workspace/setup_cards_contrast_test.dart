@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../core/theme/seat_state_contrast_test.dart' show contrastRatio;
+import '../../helpers/contrast.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 

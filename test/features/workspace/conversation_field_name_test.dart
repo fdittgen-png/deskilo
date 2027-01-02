@@ -6,12 +6,11 @@ import 'package:deskilo/core/capture/capture_protection.dart';
 import 'package:deskilo/core/capture/capture_providers.dart';
 import 'package:deskilo/core/capture/capture_shield.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/conversation_thread/conversation_composer_section.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_fr.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
 void main() {
@@ -21,25 +20,23 @@ void main() {
     await pumpApp(
       tester,
       Scaffold(
-        body: ProviderScope(
-          // a browser, which cannot refuse a screenshot and says so
-          overrides: [
-            captureProtectionProvider.overrideWithValue(CaptureProtection(web: true, webObscured: const Stream.empty())),
-            captureReaderNameProvider.overrideWithValue(''),
-          ],
-          child: CaptureShield(
-            child: ConversationComposerSection(
-              conversationId: 'c-1',
-              frame: null,
-              quote: (quoted: null, cancel: () {}),
-              view: (hub: true, closed: false, mentions: const [], seedBody: null),
-              onSend: (_) async => true,
-            ),
+        body: CaptureShield(
+          child: ConversationComposerSection(
+            conversationId: 'c-1',
+            frame: null,
+            quote: (quoted: null, cancel: () {}),
+            view: (hub: true, closed: false, mentions: const [], seedBody: null),
+            onSend: (_) async => true,
           ),
         ),
       ),
       locale: const Locale('fr'),
-      overrides: standardTestOverrides(),
+      overrides: [
+        enabledFeaturesSyncProvider.overrideWithValue(const {}),
+        // a browser, which cannot refuse a screenshot and says so
+        captureProtectionProvider.overrideWithValue(CaptureProtection(web: true, webObscured: const Stream.empty())),
+        captureReaderNameProvider.overrideWithValue(''),
+      ],
     );
     await tester.pumpAndSettle();
     final field = find.byType(TextField);
