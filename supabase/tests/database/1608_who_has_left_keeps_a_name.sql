@@ -1,9 +1,9 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Who has left a business keeps a name there for those who manage its members, and nothing else of the profile; after an erasure
--- nobody reads it (1604). Leaving writes one entry for the same readers, with the bookings still ahead, which stay. The export
+-- nobody reads it (1608). Leaving writes one entry for the same readers, with the bookings still ahead, which stay. The export
 -- of one's own data holds the sign-in address, and never_seen stands only where it is known. Rolled back.
 begin;
-select plan(44);
+select plan(50);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001604' || lpad(n::text, 4, '0'))::uuid;
@@ -158,7 +158,19 @@ select is(pg_temp.reads(1, 8, 102)::jsonb -> 0 -> 'community' ->> 'display_name'
 select pg_temp.who(3);
 select is(public.export_my_personal_data_v1() -> 'profile' ->> 'sign_in_email', 'p3@left.test', 'the export holds the address one signs in with');
 select is((select count(*)::int from generate_series(1, 7) n where n <> 3 and public.export_my_personal_data_v1()::text like '%p' || n || '@left.test%'), 0, 'and nobody else''s');
-select is(public.deskilo_schema_version() >= 1604, true, 'the schema carries this step');
+-- ── who was taken out by an administrator reads and is read the same ───────────────────────────────────────────────
+reset role;
+select pg_temp.who(2);
+select lives_ok($$select public.request_member_status_change(pg_temp.u(203), 'exited')$$, 'who manages the members ends a membership');
+reset role;
+select is((select status::text from public.members where id = pg_temp.u(203)), 'exited', 'it is ended');
+select is(pg_temp.reads(1, 3) || pg_temp.reads(2, 3), repeat(jsonb_build_array(jsonb_build_object('id', pg_temp.u(3), 'purposes', array['name'], 'name', jsonb_build_object('display_name', 'Person 3')))::text, 2),
+  'who manages the members reads the name and nothing else');
+select is(pg_temp.reads(7, 3), '[]', 'nobody else does');
+select lives_ok($$select pg_temp.erases(3, 100)$$, 'who was taken out erases what is kept of them');
+select is(pg_temp.reads(1, 3), '[]', 'and no name is read any more');
+
+select is(public.deskilo_schema_version() >= 1608, true, 'the schema carries this step');
 
 select * from finish();
 rollback;

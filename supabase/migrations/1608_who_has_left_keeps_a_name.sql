@@ -166,4 +166,4 @@ end;
 $fn$;
 revoke execute on function public.leave_workspace(uuid) from public, anon;
 
-select public.set_deskilo_schema_version(1604);
+select public.set_deskilo_schema_version(1608);
