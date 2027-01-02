@@ -42,8 +42,8 @@ import 'customer_figures_section.dart';
 import 'customer_vat_numbers_section.dart';
 import 'held_classes_card.dart';
 import 'linked_business_details.dart';
-import 'linked_details_waiting.dart' show useTheirsInCustomer;
 import 'linked_business_write.dart';
+import 'linked_details_waiting.dart';
 
 /// A line of a section: what it is and its value.
 typedef _Field = (String label, String value);
@@ -186,7 +186,7 @@ class BillingCustomerRecord extends ConsumerWidget {
                   linkId: id,
                   mine: customerDetails(customer),
                   region: d.subdivision,
-                  onUse: mayChange ? (taken) => useTheirsInCustomer(context, ref, workspaceId: workspaceId, customer: customer, taken: taken) : null,
+                  onUse: mayChange ? (taken) => LinkedDetailsWaiting.save(context, ref, workspaceId: workspaceId, customer: customer, taken: taken) : null,
                 ),
               ),
             LinkedWriteButton(party: (workspaceId: workspaceId, kind: NewLinkedRecordKind.customer, recordId: id)),

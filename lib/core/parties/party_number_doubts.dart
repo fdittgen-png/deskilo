@@ -5,8 +5,8 @@
 // saving, and a number nobody here knows the rule of has none.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show looksLikeEuVatId;
 import 'package:deskilo_jurisdiction_standards/deskilo_jurisdiction_standards.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 
-import '../vat/tax_reference_active.dart';
 
 /// Why a number cannot be right.
 enum PartyNumberDoubt {
@@ -31,11 +31,8 @@ enum PartyNumberDoubt {
   final bool unfinished;
 }
 
-/// The one country whose registration numbers and postal codes are known here.
-const _france = 'FR';
-
-/// Whether [country] is France.
-bool _french(String country) => country.trim().toUpperCase() == _france;
+/// Whether [country] is the one whose registration numbers and postal codes are known here.
+bool _french(String country) => country.trim().toUpperCase() == sirenCountry;
 
 /// What is wrong with the registration number [number] of a business in [country], if anything can be told. An
 /// association's number holds letters and is not checked.
@@ -50,12 +47,18 @@ PartyNumberDoubt? registrationDoubt(String number, {required String country}) {
 }
 
 /// What is wrong with the VAT number [number], by the country it starts with. With the [registration] number of a
-/// business in [country], a French one is also told against it.
-PartyNumberDoubt? vatNumberDoubt(String number, {String registration = '', String country = ''}) {
+/// business in [country], a French one is also told against it. [reference] holds the forms of the countries; null while
+/// they are not read.
+PartyNumberDoubt? vatNumberDoubt(
+  String number, {
+  required TaxReferenceSet? reference,
+  String registration = '',
+  String country = '',
+}) {
   // a number without its country, or an installation whose forms are not read yet: nothing can be told
-  if (!RegExp(r'^\s*[A-Za-z]{2}').hasMatch(number) || !ActiveTaxReference.isInstalled) return null;
-  if (!looksLikeEuVatId(number, reference: ActiveTaxReference.current)) return PartyNumberDoubt.vatForm;
-  if (vatNumberCountry(number) != _france) return null;
+  if (!RegExp(r'^\s*[A-Za-z]{2}').hasMatch(number) || reference == null) return null;
+  if (!looksLikeEuVatId(number, reference: reference)) return PartyNumberDoubt.vatForm;
+  if (vatNumberCountry(number) != sirenCountry) return null;
   return switch (frenchVatFit(number, legalId: _french(country) ? registration : '')) {
     FrenchVatFit.digits => PartyNumberDoubt.digits,
     FrenchVatFit.otherSiren => PartyNumberDoubt.otherSiren,

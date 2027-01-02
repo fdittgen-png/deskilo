@@ -260,7 +260,7 @@ class SellerNumberFields extends StatelessWidget {
         if (showLegalId) ...[
           PartyNumberCheck(
             number: legalId,
-            doubtOf: (number) => registrationDoubt(number, country: country),
+            doubtOf: (number, _) => registrationDoubt(number, country: country),
             child: AppTextField(
               key: ValueKey('$keyPrefix-legal-id'),
               controller: legalId,
@@ -276,7 +276,7 @@ class SellerNumberFields extends StatelessWidget {
           PartyNumberCheck(
             number: vatId,
             besides: [legalId],
-            doubtOf: (number) => vatNumberDoubt(number, registration: legalId.text, country: country),
+            doubtOf: (number, forms) => vatNumberDoubt(number, reference: forms, registration: legalId.text, country: country),
             child: AppTextField(
               key: ValueKey('$keyPrefix-vat-id'),
               controller: vatId,

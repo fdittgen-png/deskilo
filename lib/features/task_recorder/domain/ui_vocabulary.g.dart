@@ -11891,6 +11891,7 @@ const List<String> uiKeyPatterns = [
   '{}-line-{}-up',
   '{}-lines-head',
   '{}-lines-no-vat',
+  '{}-linked-details-{}',
   '{}-menu',
   '{}-more',
   '{}-moveto-{}',

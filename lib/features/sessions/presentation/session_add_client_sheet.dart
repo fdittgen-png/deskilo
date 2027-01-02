@@ -233,9 +233,8 @@ class _AddClientSheetState extends ConsumerState<_AddClientSheet> {
 
   /// Everything that shows who is in a class is read again, and who the customers of the business are.
   void _added() {
+    refreshRosters(ref.invalidate);
     ref
-      ..invalidate(sessionRosterProvider)
-      ..invalidate(rosterDayProvider)
       ..invalidate(openPlacesProvider)
       ..invalidate(clientPlaceProvider)
       // somebody's first booking puts them on the page of the clients, which may stay open behind this one

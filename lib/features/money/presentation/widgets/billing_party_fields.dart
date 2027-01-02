@@ -20,6 +20,9 @@ import 'party_lookup.dart';
 
 /// The fields of one billing party being entered: their controllers and the region chosen.
 class BillingPartyFields {
+  /// The name of the field of the registration number.
+  static const _legal = 'legal';
+
   /// Fields filled from [from], or those of a new party, which starts in [homeCountry], the business's own.
   BillingPartyFields([BillingPartyDraft? from, String homeCountry = ''])
     : this._(from, from == null ? PartyValues.startingIn(homeCountry) : _valuesOf(from));
@@ -30,7 +33,7 @@ class BillingPartyFields {
         'courtesy': from?.courtesy ?? '',
         'firstName': from?.firstName ?? '',
         'lastName': from?.lastName ?? '',
-        'legal': from?.legalId ?? '',
+        _legal: from?.legalId ?? '',
         'email': from?.email ?? '',
         'phone': from?.phone ?? '',
       });
@@ -54,7 +57,7 @@ class BillingPartyFields {
       ),
     ),
     start: _start,
-    registrationKey: 'legal',
+    registrationKey: _legal,
   );
 
   /// What the EU VAT register filled in, once it was offered.
@@ -143,12 +146,12 @@ class BillingPartyFields {
     if (here != null) AlreadyHereLines(here, reasons: const {'name', 'name_postal_code'}),
     const FormGap(),
     PartyNumberCheck(
-      number: fields['legal'],
+      number: fields[_legal],
       besides: [fields[PostalAddressFields.country]],
-      doubtOf: (number) => registrationDoubt(number, country: fields.text(PostalAddressFields.country)),
+      doubtOf: (number, _) => registrationDoubt(number, country: fields.text(PostalAddressFields.country)),
       child: AppTextField(
         key: const ValueKey('billing-customer-legal-id'),
-        controller: fields['legal'],
+        controller: fields[_legal],
         label: l10n.billingCustomerLegalId,
         enabled: enabled,
       ),

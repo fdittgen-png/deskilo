@@ -23,7 +23,7 @@ const _customers = [
 Future<List<Attention>> _lines(String country, {Map<String, dynamic> legal = const {}}) async {
   final workspace = FakeWorkspaceRepository.withWorkspace();
   workspace.workspaces[0] = workspace.workspaces.first.copyWith(countryCode: country, invoiceLegal: legal);
-  final lines = FutureProvider((ref) => customerKindsAttention.lines(ref));
+  final lines = FutureProvider(customerKindsAttention.lines);
   final container = ProviderContainer(
     overrides: [
       ...standardTestOverrides(workspace: workspace),

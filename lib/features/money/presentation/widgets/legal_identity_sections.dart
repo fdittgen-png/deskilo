@@ -99,7 +99,7 @@ class LegalAddressFields extends StatelessWidget {
           secondFlex: 3,
           first: PartyNumberCheck(
             number: postalCode,
-            doubtOf: (code) => postalCodeDoubt(code, country: country),
+            doubtOf: (code, _) => postalCodeDoubt(code, country: country),
             child: AppTextField(
               key: const ValueKey('legal-identity-postal-code'),
               controller: postalCode,

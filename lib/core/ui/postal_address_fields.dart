@@ -118,7 +118,7 @@ class PostalAddressFields {
       first: PartyNumberCheck(
         number: fields[postalCode],
         besides: [fields[country]],
-        doubtOf: (code) => postalCodeDoubt(code, country: fields.text(country)),
+        doubtOf: (code, _) => postalCodeDoubt(code, country: fields.text(country)),
         child: _text(keys.postalCode, postalCode, l10n.personalInfoPostalCode, extras, AutofillHints.postalCode),
       ),
       second: _text(keys.city, city, l10n.billingCustomerCity, extras, AutofillHints.addressCity),

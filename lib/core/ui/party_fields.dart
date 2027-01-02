@@ -92,8 +92,9 @@ class PartyFields {
       PartyNumberCheck(
         number: fields[vat],
         besides: [?_registration, fields[PostalAddressFields.country]],
-        doubtOf: (number) => vatNumberDoubt(
+        doubtOf: (number, forms) => vatNumberDoubt(
           number,
+          reference: forms,
           registration: _registration?.text ?? '',
           country: fields.text(PostalAddressFields.country),
         ),

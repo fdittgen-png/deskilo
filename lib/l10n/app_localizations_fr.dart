@@ -2967,7 +2967,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           'Dire si $count clients sont facturés comme entreprise ou comme particulier',
-      one: 'Dire si 1 client est facturé comme entreprise ou comme particulier',
+      one:
+          'Dire si $count client est facturé comme entreprise ou comme particulier',
     );
     return '$_temp0';
   }

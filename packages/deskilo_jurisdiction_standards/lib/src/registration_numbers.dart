@@ -69,6 +69,9 @@ bool _passesLuhn(String digits) {
   return sum % 10 == 0;
 }
 
+/// The country the SIREN, the SIRET and the checks of the VAT key and the postal code below belong to.
+const sirenCountry = 'FR';
+
 /// The number of a French business: nine digits, the last one a check digit.
 bool isValidSiren(String siren) {
   final id = _bare(siren);

@@ -12,31 +12,13 @@ import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart' show myPermissionsProvider;
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../domain/linked_details.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../../providers/money_workspace_seam.dart';
 import 'billing_customer_sheet.dart' show billingCustomerProblemText;
 import 'linked_business_details.dart';
-
-/// Saves the details [taken] from the linked business in [customer], at the revision it was read; the list is read again
-/// either way. Answers the sentence of what went wrong, null when they are saved.
-Future<String?> useTheirsInCustomer(
-  BuildContext context,
-  WidgetRef ref, {
-  required String workspaceId,
-  required BillingParty customer,
-  required List<DetailDifference> taken,
-}) async {
-  final l10n = context.l10n;
-  final outcome = await ref
-      .read(billingCustomerCommandProvider)
-      .save(workspaceId, customer, customerWithTheirs(customer, taken), capacity: customer.capacity);
-  if (context.mounted) ref.invalidate(billingCustomersProvider(workspaceId));
-  return billingCustomerProblemText(l10n, outcome);
-}
 
 /// The notice for the customer [subjectId] of a document; nothing for anybody else, and nothing while a read it needs has
 /// not answered: what cannot be read must not hold an invoice back.
@@ -92,9 +74,26 @@ class LinkedDetailsWaiting extends ConsumerWidget {
     );
   }
 
+  /// Saves the details [taken] from the linked business in [customer], at the revision it was read; the list is read again
+  /// either way. Answers the sentence of what went wrong, null when they are saved.
+  static Future<String?> save(
+    BuildContext context,
+    WidgetRef ref, {
+    required String workspaceId,
+    required BillingParty customer,
+    required List<DetailDifference> taken,
+  }) async {
+    final l10n = context.l10n;
+    final outcome = await ref
+        .read(billingCustomerCommandProvider)
+        .save(workspaceId, customer, customerWithTheirs(customer, taken), capacity: customer.capacity);
+    if (context.mounted) ref.invalidate(billingCustomersProvider(workspaceId));
+    return billingCustomerProblemText(l10n, outcome);
+  }
+
   /// Takes [taken] over and tells the document.
   Future<String?> _take(BuildContext context, WidgetRef ref, BillingParty customer, List<DetailDifference> taken) async {
-    final problem = await useTheirsInCustomer(context, ref, workspaceId: workspaceId, customer: customer, taken: taken);
+    final problem = await save(context, ref, workspaceId: workspaceId, customer: customer, taken: taken);
     if (problem == null) onTaken();
     return problem;
   }

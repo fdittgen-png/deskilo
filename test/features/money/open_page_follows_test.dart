@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What an open page shows follows what was just done: the sum received after a payment, the last export after an export,
-// the name of a customer made with their first sale, and the count of a class in the list beside its roster.
+// Invariant: an open page shows what was just done without being opened again. The sum received after a payment, the last
+// export after an export, the name of a customer made at the desk, and the count of a class in the list beside its roster.
 import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
@@ -99,8 +99,12 @@ ProviderContainer _container({List<dynamic> overrides = const [], _Payments? pay
   return container;
 }
 
-/// Lets the reads that were started end.
-Future<void> _settle() => Future<void>.delayed(const Duration(milliseconds: 50));
+/// Waits until the matches and the sum of [window] in [container] were read.
+Future<void> _settle(ProviderContainer container, ({String workspaceId, DateTime from, DateTime to}) window) async {
+  await container.read(invoiceMatchesProvider.future);
+  await container.pump();
+  await container.read(receivedPaymentsProvider(window).future);
+}
 
 /// What a change of [table] reads again, as the live feed does it.
 void _changed(ProviderContainer container, String table) =>
@@ -132,12 +136,12 @@ void main() {
       )
         ..listen(invoiceMatchesProvider, (_, _) {})
         ..listen(receivedPaymentsProvider(january), (_, _) {});
-      await _settle();
+      await _settle(container, january);
       expect(payments.reads, 1);
 
       payments.amounts.add(12000);
       container.invalidate(invoiceMatchesProvider);
-      await _settle();
+      await _settle(container, january);
 
       expect((await container.read(receivedPaymentsProvider(january).future)).single.minor, 12000);
       expect(payments.reads, 2);

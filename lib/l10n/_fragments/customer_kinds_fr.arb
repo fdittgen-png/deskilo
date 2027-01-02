@@ -1,5 +1,5 @@
 {
   "@@locale": "fr",
-  "attentionSayCustomerKinds": "{count, plural, one{Dire si 1 client est facturé comme entreprise ou comme particulier} other{Dire si {count} clients sont facturés comme entreprise ou comme particulier}}",
+  "attentionSayCustomerKinds": "{count, plural, one{Dire si {count} client est facturé comme entreprise ou comme particulier} other{Dire si {count} clients sont facturés comme entreprise ou comme particulier}}",
   "@attentionSayCustomerKinds": {"description":"The line of What needs you for a French business; count is how many customers have no kind: attentionSayCustomerKinds","placeholders":{"count":{"type":"int"}}}
 }

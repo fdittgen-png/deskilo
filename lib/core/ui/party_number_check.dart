@@ -2,16 +2,19 @@
 //
 // A field of a business's number with what can be told of it underneath: that a digit is mistyped, that a postal code is
 // too short. It warns and never refuses; the rules are in party_number_doubts.dart.
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../l10n/context_l10n.dart';
+import '../parties/number_forms_provider.dart';
 import '../parties/party_number_doubts.dart';
 import '../theme/app_spacing.dart';
 import '../theme/personal_theme.dart';
 
 /// The field [child] over [number], with the doubt [doubtOf] has about it underneath.
-class PartyNumberCheck extends StatefulWidget {
+class PartyNumberCheck extends ConsumerStatefulWidget {
   const PartyNumberCheck({
     super.key,
     required this.number,
@@ -26,21 +29,25 @@ class PartyNumberCheck extends StatefulWidget {
   /// The other fields the doubt depends on: the country, the registration number beside a VAT number.
   final List<TextEditingController> besides;
 
-  /// What is wrong with the text as it is now; null for nothing that can be told.
-  final PartyNumberDoubt? Function(String number) doubtOf;
+  /// What is wrong with the text as it is now, by the forms of the VAT numbers this business knows; null for nothing that
+  /// can be told.
+  final PartyNumberDoubt? Function(String number, TaxReferenceSet? forms) doubtOf;
 
   final Widget child;
 
   @override
-  State<PartyNumberCheck> createState() => _PartyNumberCheckState();
+  ConsumerState<PartyNumberCheck> createState() => _PartyNumberCheckState();
 }
 
 /// Keeps whether the person is in the field: a number that may only be unfinished is not doubted while it is typed.
-class _PartyNumberCheckState extends State<PartyNumberCheck> {
+class _PartyNumberCheckState extends ConsumerState<PartyNumberCheck> {
   bool _typing = false;
 
   @override
-  Widget build(BuildContext context) => Column(
+  Widget build(BuildContext context) => _checked(ref.watch(numberFormsProvider));
+
+  /// The field and what is doubted of it by [forms].
+  Widget _checked(TaxReferenceSet? forms) => Column(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
@@ -54,7 +61,7 @@ class _PartyNumberCheckState extends State<PartyNumberCheck> {
       ListenableBuilder(
         listenable: Listenable.merge([widget.number, ...widget.besides]),
         builder: (context, _) {
-          final doubt = widget.doubtOf(widget.number.text);
+          final doubt = widget.doubtOf(widget.number.text, forms);
           if (doubt == null || (doubt.unfinished && _typing)) return const SizedBox.shrink();
           return _DoubtLine(doubt: doubt, number: widget.number.text);
         },
@@ -87,7 +94,7 @@ class _DoubtLine extends StatelessWidget {
             const SizedBox(width: AppSpacing.xs),
             Expanded(
               child: Text(
-                partyNumberDoubtText(context.l10n, doubt, number),
+                _doubtText(context.l10n, doubt, number),
                 style: theme.textTheme.bodySmall?.copyWith(color: color),
               ),
             ),
@@ -99,7 +106,7 @@ class _DoubtLine extends StatelessWidget {
 }
 
 /// The sentence about [doubt] of the number [number].
-String partyNumberDoubtText(AppLocalizations l10n, PartyNumberDoubt doubt, String number) => switch (doubt) {
+String _doubtText(AppLocalizations l10n, PartyNumberDoubt doubt, String number) => switch (doubt) {
   PartyNumberDoubt.digits => l10n.partyNumberDigits,
   PartyNumberDoubt.sirenLength => l10n.partyNumberSirenLength,
   PartyNumberDoubt.vatForm => l10n.partyNumberVatForm(vatNumberCountry(number)),
