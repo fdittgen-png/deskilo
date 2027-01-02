@@ -33,6 +33,13 @@ begin
   if not exists (select 1 from public.members m
                   where m.workspace_id = p_workspace and m.user_id = p_subject
                     and m.status in ('active', 'paused')) then
+    -- who has left and was not erased keeps a name, and only that, for whoever manages the members
+    if exists (select 1 from public.members m
+                where m.workspace_id = p_workspace and m.user_id = p_subject
+                  and m.status = 'exited' and not public.member_erased(m.id))
+       and public.has_permission(p_workspace, 'manageMembers') then
+      return array['name'];
+    end if;
     return v_purposes;
   end if;
   v_purposes := array['community'];

@@ -16,7 +16,13 @@ AS $function$
            'status_text', case when public.community_field_shown(p.id, 'presence', p_viewer)
                                then coalesce(p.status_text, '') else '' end,
            'last_seen_at', case when public.community_field_shown(p.id, 'presence', p_viewer)
-                                then pr.last_seen_at end)) else '{}'::jsonb end
+                                then pr.last_seen_at end)
+           -- said only where it is known: the presence may be read, and the account never signed in
+           || case when pr.last_seen_at is null and public.community_field_shown(p.id, 'presence', p_viewer)
+                    and exists (select 1 from auth.users u where u.id = p.id and u.last_sign_in_at is null)
+                   then jsonb_build_object('never_seen', true) else '{}'::jsonb end) else '{}'::jsonb end
+    || case when 'name' = any(p_purposes) then jsonb_build_object('name',
+         jsonb_build_object('display_name', coalesce(p.display_name, ''))) else '{}'::jsonb end
     || case when 'birthday' = any(p_purposes) then jsonb_build_object('birthday',
          jsonb_build_object('birthday',
            (select b.birthday from public.profile_birthdays b where b.user_id = p.id))) else '{}'::jsonb end

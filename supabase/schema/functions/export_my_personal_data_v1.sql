@@ -17,7 +17,8 @@ begin
     -- jsonb_build_object takes at most 100 arguments: a new key is appended
     -- with || inside an existing entry, never as another pair (#3123).
     'profile', (select (to_jsonb(p) - 'pin_hash') || jsonb_build_object('presence', (select to_jsonb(pr) from public.presence pr where pr.user_id = v_me))
-      || jsonb_build_object('birthday', (select b.birthday from public.profile_birthdays b where b.user_id = v_me)) from public.profiles p where p.id = v_me),
+      || jsonb_build_object('birthday', (select b.birthday from public.profile_birthdays b where b.user_id = v_me))
+      || jsonb_build_object('sign_in_email', (select u.email from auth.users u where u.id = v_me)) from public.profiles p where p.id = v_me),
     'personal_preferences', (select d.preferences from public.directory_people d
                                join public.profiles p on p.person_id = d.id where p.id = v_me),
     'account_about', (select to_jsonb(a) from public.account_about a where a.user_id = v_me),
