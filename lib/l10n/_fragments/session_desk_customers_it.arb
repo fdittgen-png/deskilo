@@ -57,6 +57,6 @@
   "sellMembershipFromToday": "Da oggi",
   "sellMembershipFromNext": "Dal {date}",
   "sellPassPaidLaterFrom": "Valida dal {date}, pagata più tardi",
-  "sellPassPaidLaterFromHint": "La tessera vale dal {date}, anche se la sua fattura non è ancora pagata. Indica il motivo: resta registrato con la tessera.",
+  "sellPassPaidLaterFromHint": "La tessera vale dal {date}, anche se la sua fattura non è ancora pagata. Indichi il motivo: resta registrato con la tessera.",
   "sellPassPaidLaterFromNote": "Viene emessa una fattura per il prodotto scelto. La tessera è valida dal {date} e la sua fattura viene pagata più tardi."
 }

@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/server_answer_text.dart';
@@ -115,9 +116,6 @@ class DeskSubscriptionTile extends ConsumerWidget {
           ),
       done: () => l10n.endSubscriptionDone(day),
     );
-    if (!context.mounted) return;
-    ref
-      ..invalidate(deskCustomersProvider(read.workspaceId))
-      ..invalidate(memberSessionHoldingsProvider(read));
+    if (context.mounted) await savedTo(ref, const ['session_subscriptions']);
   }
 }

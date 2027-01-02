@@ -9,14 +9,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/codes/dk_code.dart';
-import '../../../core/data/server_error.dart';
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/kit_card.dart';
@@ -72,7 +73,7 @@ class SessionHoldingsScreen extends ConsumerWidget {
                     data: (holdings) => _Holdings(
                       holdings: holdings,
                       today: today,
-                      onEnd: (s, day) => _end(context, ref, (workspaceId: workspaceId, memberId: memberId), s, day),
+                      onEnd: (s, day) => _end(context, ref, workspaceId, s, day),
                     ),
                   ),
                   const FormGap(),
@@ -87,7 +88,7 @@ class SessionHoldingsScreen extends ConsumerWidget {
   Future<void> _end(
     BuildContext context,
     WidgetRef ref,
-    ({String workspaceId, String memberId}) read,
+    String workspaceId,
     HeldSubscription s,
     String day,
   ) async {
@@ -99,15 +100,15 @@ class SessionHoldingsScreen extends ConsumerWidget {
       context,
       question: l10n.endOwnSubscriptionQuestion(s.name, day),
       send: (ref) async {
-        final answer = await ref.read(ownSubscriptionCommandsProvider).end(read.workspaceId, s.id);
+        final answer = await ref.read(ownSubscriptionCommandsProvider).end(workspaceId, s.id);
         if (answer.lastDay case final set?) last = format.calendarDay(set);
         return answer.refused;
       },
       // no right of the business is missing here: the server knows no such subscription of this person
-      refused: (e) => serverErrorCode(e) == DkCode.dkn01 ? l10n.refusalSubscriptionNotEnded : null,
+      refused: (e) => refusalCodeOf(e).code == DkCode.dkn01 ? l10n.refusalSubscriptionNotEnded : null,
       done: () => l10n.endSubscriptionDone(last),
     );
-    if (context.mounted) ref.invalidate(memberSessionHoldingsProvider(read));
+    if (context.mounted) await savedTo(ref, const ['session_subscriptions']);
   }
 }
 

@@ -14,6 +14,7 @@ import 'package:deskilo/features/sessions/data/in_memory_session_desk_customers.
 import 'package:deskilo/features/sessions/domain/session_desk_customers.dart';
 import 'package:deskilo/features/sessions/presentation/session_customer_pane.dart';
 import 'package:deskilo/features/sessions/presentation/session_holdings_screen.dart';
+import 'package:deskilo/features/sessions/presentation/session_subscription_end.dart';
 import 'package:deskilo/features/sessions/providers/session_desk_customer_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_holding_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -128,8 +129,8 @@ Future<void> _pane(WidgetTester tester, _Desk desk, HeldSubscription sub, {Set<W
   await _tap(tester, 'desk-customer-tab-holds');
 }
 
-/// Opens the holder's own page with [sub], its end sent to [own].
-Future<void> _mine(WidgetTester tester, _Own own, HeldSubscription sub) async {
+/// Opens the holder's own page with [sub], its end sent to [own]; with [ends] the next read has it ended once it was asked.
+Future<void> _mine(WidgetTester tester, _Own own, HeldSubscription sub, {bool ends = false}) async {
   await pumpApp(
     tester,
     const SessionHoldingsScreen(),
@@ -139,7 +140,9 @@ Future<void> _mine(WidgetTester tester, _Own own, HeldSubscription sub) async {
       businessDateOfProvider.overrideWithValue((at) => DateTime(at.year, at.month, at.day)),
       ownSubscriptionsPortProvider.overrideWithValue(own),
       sessionHoldingsPortProvider.overrideWithValue(
-        InMemorySessionHoldings((_, _) => SessionHoldings(subscriptions: [sub])),
+        InMemorySessionHoldings((_, _) => SessionHoldings(
+          subscriptions: [ends && own.requests.isNotEmpty ? sub.endedAfter(DateTime(2027, 1, 31)) : sub],
+        )),
       ),
     ],
   );
@@ -236,6 +239,38 @@ void main() {
     await _tap(tester, 'subscription-end-submit');
     expect(find.textContaining('This subscription can no longer be ended'), findsOneWidget);
     expect(_key('subscription-end-submit'), findsOneWidget, reason: 'the question stays open');
+  });
+
+  testWidgets('the question says a refusal in the words of whoever asks it', (tester) async {
+    await pumpApp(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          key: const ValueKey('ask'),
+          onPressed: () => askEndSubscription(
+            context,
+            question: 'End it?',
+            send: (_) async => const PostgrestException(message: 'not yours', code: DkCode.dkn01),
+            refused: (_) => 'Not yours',
+            done: () => 'Ended',
+          ),
+          child: const Text('Ask'),
+        ),
+      ),
+    );
+    await _tap(tester, 'ask');
+    await _tap(tester, 'subscription-end-submit');
+    expect(find.text('Not yours'), findsOneWidget);
+    expect(find.text('Ended'), findsNothing);
+  });
+
+  testWidgets('what the holder has is read again once it is ended', (tester) async {
+    final own = _Own();
+    await _mine(tester, own, _sub(), ends: true);
+    await _tap(tester, 'subscription-end-s-1');
+    await _tap(tester, 'subscription-end-submit');
+    expect(find.textContaining('Ends on Jan 31, 2027'), findsOneWidget);
+    expect(_key('subscription-end-s-1'), findsNothing);
   });
 
   test('the Demo: a sale opens the subscription with its month, from today or the next first, and it is ended once', () async {

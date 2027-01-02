@@ -97,7 +97,7 @@
   "@sessionSubscriptionsSection": {
     "description": "#3633 what I hold"
   },
-  "sessionSubscriptionHowToChange": "Qui puoi terminare tu stesso un abbonamento. Per una pausa chiedi all'attività: fa la modifica e la fatturazione la segue.",
+  "sessionSubscriptionHowToChange": "Qui può terminare Lei stesso un abbonamento. Per una pausa chieda all'attività: fa la modifica e la fatturazione la segue.",
   "@sessionSubscriptionHowToChange": {
     "description": "#3633 what I hold"
   },
@@ -156,5 +156,5 @@
   "endSubscriptionQuestion": "Terminare l'abbonamento {name}? Il suo ultimo giorno è il {date}. Quanto è pagato resta valido fino ad allora e non viene chiesto nessun altro mese. Un mese già fatturato dopo quel giorno viene accreditato, salvo se con esso è prenotata una lezione.",
   "endSubscriptionDone": "L'abbonamento termina il {date}.",
   "endOwnSubscriptionQuestion": "Terminare l'abbonamento {name}? Il suo ultimo giorno è il {date}. Non serve indicare un motivo. Quanto è pagato resta valido fino ad allora. Un mese già fatturato dopo quel giorno viene accreditato, salvo se con esso è prenotata una lezione.",
-  "refusalSubscriptionNotEnded": "Questo abbonamento non si può più terminare: è finito o non è conosciuto qui. Apri di nuovo la pagina."
+  "refusalSubscriptionNotEnded": "Questo abbonamento non si può più terminare: è finito o non è conosciuto qui. Apra di nuovo la pagina."
 }

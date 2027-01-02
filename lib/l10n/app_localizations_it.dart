@@ -58836,7 +58836,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalSubscriptionNotEnded =>
-      'Questo abbonamento non si può più terminare: è finito o non è conosciuto qui. Apri di nuovo la pagina.';
+      'Questo abbonamento non si può più terminare: è finito o non è conosciuto qui. Apra di nuovo la pagina.';
 
   @override
   String get refusalSupplierContact =>
@@ -63349,7 +63349,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String sellPassPaidLaterFromHint(String date) {
-    return 'La tessera vale dal $date, anche se la sua fattura non è ancora pagata. Indica il motivo: resta registrato con la tessera.';
+    return 'La tessera vale dal $date, anche se la sua fattura non è ancora pagata. Indichi il motivo: resta registrato con la tessera.';
   }
 
   @override
@@ -66698,7 +66698,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionSubscriptionHowToChange =>
-      'Qui puoi terminare tu stesso un abbonamento. Per una pausa chiedi all\'attività: fa la modifica e la fatturazione la segue.';
+      'Qui può terminare Lei stesso un abbonamento. Per una pausa chieda all\'attività: fa la modifica e la fatturazione la segue.';
 
   @override
   String sessionSubscriptionInvoicedUntil(String date) {
