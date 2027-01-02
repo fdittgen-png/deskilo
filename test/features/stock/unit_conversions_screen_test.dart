@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4479 -- Settings > Units of measure > Conversions as a person uses it, at a phone and a desk width: what converts to what is
-// listed as a line (1 kg = 1000 g) and is defined, never implied; a conversion is added from one unit to another with a factor,
+// listed as a line (1 kg = 1,000 g) and is defined, never implied; a conversion is added from one unit to another with a factor,
 // the same unit twice is refused in words, a packaging unit is not offered, one is deleted, and a failed read says so and reads again.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/demo_unit_conversions.dart';
 import 'package:deskilo/core/demo/data/demo_workspace_units.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/features/stock/domain/unit_conversions.dart';
 import 'package:deskilo/features/stock/presentation/units_of_measure_screen.dart';
 import 'package:deskilo/features/stock/providers/workspace_units_providers.dart';
@@ -43,7 +46,7 @@ class _Flaky implements UnitConversions {
       _inner.delete(workspaceId, requestId: requestId, fromUnit: fromUnit, toUnit: toUnit);
 }
 
-Future<DemoUnitConversions> _open(WidgetTester tester, Size size, {UnitConversions Function(DemoUnitConversions)? wrap}) async {
+Future<DemoUnitConversions> _open(WidgetTester tester, Size size, {UnitConversions Function(DemoUnitConversions)? wrap, String? country}) async {
   final conversions = DemoUnitConversions();
   final units = DemoWorkspaceUnits()..onSaved = conversions.unitSaved;
   conversions.unitsOf = units.heldBy;
@@ -51,8 +54,13 @@ Future<DemoUnitConversions> _open(WidgetTester tester, Size size, {UnitConversio
     tester,
     const UnitsOfMeasureScreen(),
     size: size,
+    locale: country == null ? const Locale('en') : Locale(country.split('_').first),
     overrides: [
-      ...standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: const {'unitsOfMeasure': true})),
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: const {'unitsOfMeasure': true}),
+        pinFormats: country == null,
+      ),
+      if (country != null) ...formatPinOverrides(locale: country),
       workspaceUnitsProvider.overrideWithValue(units),
       unitConversionsProvider.overrideWithValue(wrap == null ? conversions : wrap(conversions)),
     ],
@@ -91,9 +99,30 @@ void main() {
         await _open(tester, size);
         await _reveal(tester, 'unit-conversions');
         expect(tester.takeException(), isNull);
-        expect(_inSection(find.text('1 kg = 1000 g')), findsOneWidget);
+        expect(_inSection(find.text('1 kg = 1,000 g')), findsOneWidget);
         expect(_inSection(find.text('1 l = 100 cl')), findsOneWidget);
         expect(_inSection(find.text('1 h = 60 min')), findsOneWidget);
+      });
+
+      testWidgets('in French a factor is listed with a comma and a space, and stands in its field as it is typed', (tester) async {
+        final conversions = await _open(
+          tester,
+          size,
+          country: 'fr_FR',
+          wrap: (demo) {
+            unawaited(demo.save('ws-1', requestId: 'r-1', conversion: const UnitConversion(fromUnit: 'ml', toUnit: 'kg', factorNum: 1, factorDen: 1000)));
+            return demo;
+          },
+        );
+        const format = AppFormat(locale: 'fr_FR', currencyCode: 'EUR');
+        await _reveal(tester, 'unit-conversions');
+        expect(_inSection(find.text('1 kg = ${format.quantityText('1000')} g')), findsOneWidget);
+        expect(_inSection(find.text('1 ml = 0,001 kg')), findsOneWidget);
+        await _tap(tester, 'unit-conversion-ml-kg');
+        expect(tester.widget<EditableText>(find.descendant(of: find.byKey(const ValueKey('unit-conversion-factor')), matching: find.byType(EditableText))).controller.text, '0,001');
+        await _tap(tester, 'unit-conversion-save');
+        final saved = (await conversions.conversions('ws-1')).firstWhere((c) => c.joins('ml', 'kg'));
+        expect((saved.factorNum, saved.factorDen), (1, 1000));
       });
 
       testWidgets('a conversion is added from one unit to another, and listed', (tester) async {
@@ -133,7 +162,7 @@ void main() {
         final conversions = await _open(tester, size);
         await _tap(tester, 'unit-conversion-delete-kg-g');
         expect((await conversions.conversions('ws-1')).where((c) => c.joins('kg', 'g')), isEmpty);
-        expect(_inSection(find.text('1 kg = 1000 g')), findsNothing);
+        expect(_inSection(find.text('1 kg = 1,000 g')), findsNothing);
       });
 
       testWidgets('a failed read says so and reads again, never an empty list', (tester) async {

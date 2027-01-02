@@ -26,8 +26,8 @@ SettingPlace? _salePlace(Ref ref) {
   return placeOfSetting('${settings.effective[settingKeyInvoiceSalePlace] ?? ''}', places).place;
 }
 
-/// Names that place by its path.
-final Override goodsLeaveFromApp = goodsLeaveFromProvider.overrideWith((ref) => _salePlace(ref)?.path);
+/// Names that place as the delivery names the places to choose from: by its code and its name.
+final Override goodsLeaveFromApp = goodsLeaveFromProvider.overrideWith((ref) => _salePlace(ref)?.title);
 
 /// Whether that place is not known because the business, its settings or its places are still being read.
 final Override goodsPlaceReadingApp = goodsPlaceReadingProvider.overrideWith((ref) {

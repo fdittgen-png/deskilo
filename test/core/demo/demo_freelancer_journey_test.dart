@@ -188,7 +188,7 @@ void main() {
     expect(consulting.authoritativeNetCents, 13500);
     expect(
       invoiceLineMeasureText(AppLocalizationsEn(), consulting, const AppFormat(locale: 'en', currencyCode: 'EUR')),
-      '1.5 h at 90.00 EUR',
+      '1.5 hours at 90.00 EUR',
     );
     expect(
       {for (final l in invoice.lines) l.exactFacts!.lineId}.length,

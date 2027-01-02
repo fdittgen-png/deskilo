@@ -269,7 +269,7 @@ void main() {
     );
     expect(
       invoiceLineMeasureText(AppLocalizationsEn(), sold, const AppFormat(locale: 'en', currencyCode: 'EUR')),
-      '1.5 h at 80.00 EUR',
+      '1.5 hours at 80.00 EUR',
     );
 
     // ── 3. the PDF: its data states the measure and the amounts, and it prints ──

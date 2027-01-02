@@ -2,6 +2,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/country_names.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
@@ -84,6 +85,7 @@ ReportStrings reportStringsOf(
     daysOpen: l10n.reminderPdfDaysOpenLine,
     daysLate: l10n.moneyOverdueBy,
     unitQuantity: (code, count) => composerUnitQuantity(l10n, code, count),
+    quantityNumber: AppFormat(locale: l10n.localeName, currencyCode: '').quantityText,
     onDate: l10n.invoicePdfOnDate,
     countryName: (code) => localizedCountryName(l10n, code),
     paymentMethodLine: (method) => switch (PaymentMethod.fromWire(method)) {

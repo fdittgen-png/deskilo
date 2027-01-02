@@ -369,7 +369,7 @@ final List<Override> featureSheetsFromApp = [
     final places = await ref.watch(stockConfigCommandsProvider).places(workspaceId);
     return [
       for (final p in places)
-        if (p.active && p.isAddressable) SettingPlace(id: p.id, code: p.code, path: p.addressPath.split(stockAddressJoint).join(' › ')),
+        if (p.active && p.isAddressable) SettingPlace(id: p.id, code: p.code, path: p.addressPath.split(stockAddressJoint).join(' › '), name: p.name),
     ];
   }),
   // the services a setting may name (the workspace feature never imports the money feature)

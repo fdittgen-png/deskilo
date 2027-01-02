@@ -75,7 +75,7 @@ class OrderEditorForm extends ChangeNotifier {
 
   /// Takes the working draft of [order] into the form (once), without telling anyone: it runs while the screen builds. An
   /// order without a draft leaves the form waiting for one (#5837).
-  void load(CustomerOrder order) {
+  void load(CustomerOrder order, {String locale = 'en'}) {
     final draft = order.draft;
     if (draft == null) return;
     loaded = true;
@@ -96,7 +96,7 @@ class OrderEditorForm extends ChangeNotifier {
     origins = draft.lineOrigins;
     dates = draft.lineDates;
     goodsSaid = draft.goodsAbroad?.said ?? const [];
-    doc.replaceLines(draft.lines);
+    doc.replaceLines(draft.lines, locale: locale);
     doc.charges.declined = header.chargesDeclined;
     acceptPrices(doc.lines, draft.acceptedLines, discount: header.discountPercent);
     // #4996 -- the lines read in the order of their numbers; a line without one is numbered

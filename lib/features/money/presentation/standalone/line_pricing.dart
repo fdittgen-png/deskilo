@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show textToMinor
 import 'package:flutter/material.dart';
 
 import '../../../../core/format/amount_input.dart';
+import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -163,7 +164,7 @@ class LinePricing {
           unit: line.goodsUnit?.code ?? line.unit,
           memberId: about.memberId,
           variantId: line.variantId,
-          quantity: line.quantityField.text.trim(),
+          quantity: decimalTextFromInput(line.quantityField.text, grouping: false) ?? line.quantityField.text.trim(),
           onDate: about.onDate,
           currency: about.currency,
           orderDiscount: about.discount,

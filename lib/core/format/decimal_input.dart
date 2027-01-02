@@ -8,7 +8,8 @@
 //
 // The rules, in order:
 //   * spaces (also no-break and narrow no-break) and apostrophes (' ’) are
-//     grouping and are dropped, where grouping is allowed;
+//     grouping and are dropped; without [grouping] only where they part whole
+//     groups of three digits, as the app itself prints them;
 //   * one leading minus (`-` or `−`) where [allowNegative];
 //   * `.` and `,` both present: the last one is the decimal separator, it
 //     occurs once, the other one groups;
@@ -25,6 +26,9 @@ import 'package:intl/intl.dart';
 import 'package:intl/number_symbols_data.dart' show numberFormatSymbols;
 
 final _groupingChars = RegExp('[   \'’]');
+
+/// Thousands parted by spaces or apostrophes, with or without decimals after them.
+final _spacedThousands = RegExp('^[-−]?[0-9]{1,3}([   \'’][0-9]{3})+([.,][0-9]*)?\$');
 final _body = RegExp(r'^[0-9.,]+$');
 final _groupsOfThree = RegExp(r'^[0-9]{1,3}([.,][0-9]{3})+$');
 
@@ -44,7 +48,7 @@ String decimalSeparatorOf(String locale) => _symbolsOf(locale).decimal;
 
 /// The number typed in [raw], or null. [grouping] off reads a percentage,
 /// a weight or a quantity: one separator at most, `.` or `,`, always the
-/// decimal one.
+/// decimal one, beside the spaces between the thousands.
 num? parseDecimalInput(
   String raw, {
   String? locale,
@@ -73,7 +77,8 @@ String? _decimalInputText(
   bool threeDecimals = false,
 }) {
   var text = raw.trim();
-  if (grouping) text = text.replaceAll(_groupingChars, '');
+  // a space never stands for the decimals, so `12 500` is read wherever it is typed; `12 50` stays no number
+  if (grouping || _spacedThousands.hasMatch(text)) text = text.replaceAll(_groupingChars, '');
   if (text.isEmpty) return null;
   var negative = false;
   if (text.startsWith('-') || text.startsWith('−')) {
@@ -150,6 +155,12 @@ String? _grouped(String text, String localeGroup, bool threeDecimals) {
       _groupsOfThree.hasMatch(text);
   return groups ? text.replaceAll(separator, '') : text.replaceAll(',', '.');
 }
+
+/// [decimal], a canonical dot-decimal text, as a field that is typed in under [locale] holds it: without decimals that say
+/// nothing, with the decimal separator of that locale and without groups, so that it reads back as it was whether the
+/// field takes groups or not. A text that is no decimal (`1/3`) stays as it is but for its separator.
+String decimalFieldText(String decimal, String locale) =>
+    withoutEmptyDecimals(decimal).replaceAll('.', decimalSeparatorOf(locale));
 
 /// [decimal], a canonical dot-decimal text, without decimals that say nothing: "16.000000" is "16", "2.50" is "2.5".
 String withoutEmptyDecimals(String decimal) =>

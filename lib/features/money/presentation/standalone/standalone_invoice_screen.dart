@@ -151,7 +151,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
         ..subject = project.customer
         ..startDate = project.day
         ..endDate = project.due
-        ..replaceLines(project.saved.lines);
+        ..replaceLines(project.saved.lines, locale: appFormatOf(context).locale);
       _doc.reference.text = project.reference;
       _doc.order.text = project.order;
       // a saved line does not say where its price comes from: it is the one agreed on, and stays
@@ -192,7 +192,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
           unitLabel: e.scope.unit.isEmpty ? '' : lineUnitName(context.l10n, code: e.scope.unit),
           unitPrice: '',
         ),
-      ]);
+      ], locale: appFormatOf(context).locale);
     _billing = _doc.lines.first;
     _rentals.start(null);
   }

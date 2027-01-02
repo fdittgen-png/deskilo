@@ -43,7 +43,7 @@ Future<void> showUnitConversionSheet(
       if (!u.archived && u.dimension != UnitDimension.package) u,
   ];
   final fields = FormControllers({
-    _factorField: conversion == null ? '' : _factorText(conversion, locale),
+    _factorField: conversion == null ? '' : decimalFieldText(conversionFactorText(conversion), locale),
   });
   final requestId = newRequestId();
   String? from = conversion?.fromUnit;
@@ -123,5 +123,3 @@ String _nameOf(AppLocalizations l10n, List<WorkspaceUnit> units, String code) {
   final unit = units.where((u) => u.code == code).firstOrNull;
   return unit == null ? code : measureUnitName(l10n, unit);
 }
-
-String _factorText(UnitConversion c, String locale) => conversionFactorText(c).replaceAll('.', decimalSeparatorOf(locale));

@@ -143,7 +143,7 @@ void main() {
         expect(find.textContaining(_en.measureDimensionMass), findsWidgets);
         await _show(tester, 'km');
         expect(find.textContaining(_en.measureDimensionLength), findsWidgets);
-        expect(find.descendant(of: _unit('km'), matching: find.textContaining('1 km = 1000 m')), findsOneWidget);
+        expect(find.descendant(of: _unit('km'), matching: find.textContaining('1 km = 1,000 m')), findsOneWidget);
         expect(find.descendant(of: _unit('km'), matching: find.textContaining(_en.measureUnitBuiltIn)), findsOneWidget);
         // #5061 -- the base unit of what it measures does not restate itself ("1 m2 = 1 m²")
         await _show(tester, 'm2');

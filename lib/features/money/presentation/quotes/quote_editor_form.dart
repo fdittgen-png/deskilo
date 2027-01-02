@@ -83,7 +83,7 @@ class QuoteEditorForm extends ChangeNotifier {
   /// Takes the working draft of [quote] into the form (once), without telling
   /// anyone: it runs while the screen builds. A quote without a draft leaves
   /// the form waiting for one (#5837).
-  void load(CustomerQuote quote) {
+  void load(CustomerQuote quote, {String locale = 'en'}) {
     final draft = quote.draft;
     if (draft == null) return;
     loaded = true;
@@ -100,7 +100,7 @@ class QuoteEditorForm extends ChangeNotifier {
     doc.notes.text = draft.notes;
     version = draft.draftVersion;
     revision = draft.revision;
-    doc.replaceLines(draft.lines);
+    doc.replaceLines(draft.lines, locale: locale);
     doc.charges.declined = draft.header.chargesDeclined;
     // #4996 -- the lines read in the order of their numbers; a line without one is numbered
     if (doc.numberStep case final step?) doc.startNumbering(step);

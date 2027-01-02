@@ -6,13 +6,13 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/invoice_line_text.dart' show lineQuantityText, rentalLineText;
 import '../../domain/previewed_document.dart';
+import '../quotes/quote_text.dart' show ownUnitQuantity;
 import '../report_strings_l10n.dart' show reportStringsOf;
 import 'line_no_vat_reason.dart';
 
@@ -76,7 +76,8 @@ class PreviewedDocumentCard extends StatelessWidget {
     }
     // what a deposit takes off names its invoice, and a part paid in advance its day and rate; a quantity says nothing of it
     if (line.deductsDeposit || line.restatesPaidPart) return line.label;
-    return '${line.label} · ${withoutEmptyDecimals(line.quantityText ?? '')} ${line.exactFacts?.unit.label ?? ''}';
+    final unit = line.exactFacts?.unit;
+    return '${line.label} · ${ownUnitQuantity(context.l10n, appFormatOf(context), line.quantityText ?? '', code: unit?.code ?? '', label: unit?.label ?? '')}';
   }
 
   Widget _row(String label, String value, {bool bold = false}) => Padding(

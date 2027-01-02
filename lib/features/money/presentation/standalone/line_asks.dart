@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/format/decimal_input.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/country_field.dart' show CountryList, isKnownOrEmptyCountry;
 import '../../../../l10n/app_localizations.dart';
@@ -89,9 +90,17 @@ extension LineAsks on StandaloneLineForm {
     _ => false,
   };
 
-  /// The words under the field of [fact] while the server named it missing and it is still empty; null otherwise.
-  String? ask(AppLocalizations l, StandaloneLineFact fact) =>
-      asking.parts.contains(fact) && _open(fact) ? _askWords(l, fact) : null;
+  /// Whether the quantity holds a text that is none.
+  bool get _quantityUnread =>
+      quantityField.text.trim().isNotEmpty && exactQuantityFromInput(quantityField.text, grouping: false).value == null;
+
+  /// The words under the field of [fact] while the server named it missing and it is still empty, or while the quantity
+  /// typed is none; null otherwise.
+  String? ask(AppLocalizations l, StandaloneLineFact fact) => fact == StandaloneLineFact.quantity && _quantityUnread
+      ? l.invoiceCreditNoteQuantityInvalid
+      : asking.parts.contains(fact) && _open(fact)
+      ? _askWords(l, fact)
+      : null;
 
   /// Whether a part is asked for whose field stands in the opened part of the line.
   bool get _asksInside => _inside.any((fact) => asking.parts.contains(fact) && _open(fact));

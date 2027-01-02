@@ -19,8 +19,8 @@ import 'setting_about.dart';
 String placeSettingText(AppLocalizations l10n, String value, List<SettingPlace> places) {
   final r = placeOfSetting(value, places);
   return switch (r.state) {
-    PlaceSettingState.picked => r.place!.path,
-    PlaceSettingState.fromCode => l10n.settingPlaceFromCode(r.place!.path, r.code),
+    PlaceSettingState.picked => r.place!.title,
+    PlaceSettingState.fromCode => l10n.settingPlaceFromCode(r.place!.title, r.code),
     PlaceSettingState.ambiguous => l10n.settingPlaceAmbiguous(r.code),
     PlaceSettingState.missing => r.code.isEmpty ? l10n.settingPlaceGone : l10n.settingPlaceMissing(r.code),
   };
@@ -62,7 +62,7 @@ Future<bool> showSettingPlaceSheet(
           key: const ValueKey('setting-place'),
           label: l10n.settingPlacePick,
           value: picked,
-          items: [for (final p in places) (p.id.toLowerCase(), p.path)],
+          items: [for (final p in places) (p.id.toLowerCase(), p.title)],
           onChanged: (v) {
             picked = v;
             refresh();

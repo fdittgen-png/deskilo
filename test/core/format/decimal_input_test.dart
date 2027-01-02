@@ -56,7 +56,13 @@ void main() {
       expect(parseDecimalInput('9.975', locale: locale, grouping: false), 9.975);
       expect(parseDecimalInput('0,5', locale: locale, grouping: false), 0.5);
       expect(parseDecimalInput('1.234,5', locale: locale, grouping: false), isNull);
-      expect(parseDecimalInput('1 234', locale: locale, grouping: false), isNull);
+      // the thousands as the app prints them; a space anywhere else is no number
+      expect(parseDecimalInput('1 234', locale: locale, grouping: false), 1234);
+      expect(parseDecimalInput('12\xA0500,5', locale: locale, grouping: false), 12500.5);
+      expect(parseDecimalInput('12 50', locale: locale, grouping: false), isNull);
+      expect(parseDecimalInput('1234 500', locale: locale, grouping: false), isNull);
+      expect(decimalFieldText('1234.50', locale), anyOf('1234,5', '1234.5'));
+      expect(parseDecimalInput(decimalFieldText('1234.50', locale), locale: locale, grouping: false), 1234.5);
     }
   });
 

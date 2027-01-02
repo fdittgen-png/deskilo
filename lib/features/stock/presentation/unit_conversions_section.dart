@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -89,7 +90,7 @@ class UnitConversionsSection extends ConsumerWidget {
                 ListTile(
                   key: ValueKey('unit-conversion-${c.fromUnit}-${c.toUnit}'),
                   contentPadding: EdgeInsets.zero,
-                  title: Text(l10n.unitConversionLine(_name(context, c.fromUnit), conversionFactorText(c), _name(context, c.toUnit))),
+                  title: Text(l10n.unitConversionLine(_name(context, c.fromUnit), appFormatOf(context).quantityText(conversionFactorText(c)), _name(context, c.toUnit))),
                   // #4479 -- a conversion a person wrote says so; one whose unit was edited since asks to be looked at
                   subtitle: c.needsReview
                       ? Text(l10n.unitConversionNeedsReview, key: ValueKey('unit-conversion-review-${c.fromUnit}-${c.toUnit}'))

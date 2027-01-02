@@ -85,8 +85,8 @@ class CommercialDocumentDraft {
     attachLineIds(lines, saved);
   }
 
-  /// Replaces the lines with [from] (one empty line when there are none).
-  void replaceLines(List<StandaloneLine> from) {
+  /// Replaces the lines with [from] (one empty line when there are none), their numbers as typed under [locale].
+  void replaceLines(List<StandaloneLine> from, {String locale = 'en'}) {
     for (final l in lines) {
       l.dispose();
     }
@@ -94,7 +94,7 @@ class CommercialDocumentDraft {
     final own = charges.take(from);
     lines
       ..clear()
-      ..addAll([for (final line in own) StandaloneLineForm(from: line), if (own.isEmpty) StandaloneLineForm()]);
+      ..addAll([for (final line in own) StandaloneLineForm(from: line, locale: locale), if (own.isEmpty) StandaloneLineForm()]);
   }
 
   /// Takes line [index] out; a document always keeps one line to write in.

@@ -7,6 +7,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies;
 import 'package:flutter/material.dart';
 
 import '../../../../core/failure/problem_report.dart';
+import '../../../../core/format/decimal_input.dart' show withoutEmptyDecimals;
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -171,14 +172,20 @@ String? composerUnitQuantity(AppLocalizations l10n, String code, num count, {Str
   };
 }
 
+/// [quantity], kept as text, in the numbers of [format] and with its unit in its number ("4,5 heures"); a unit the business
+/// named itself keeps its [label] after the quantity ("12 500 mot"), which is stored in one form only. A text that is no
+/// quantity is shown as it is.
+String ownUnitQuantity(AppLocalizations l10n, AppFormat format, String quantity, {required String code, required String label}) {
+  final count = num.tryParse(quantity);
+  if (count == null) return quantity;
+  final shown = format.quantityText(withoutEmptyDecimals(quantity));
+  return composerUnitQuantity(l10n, code, count, shown: shown) ?? '$shown $label'.trim();
+}
+
 /// #4817 -- a line as a person reads it: "2 hours × 100.00 €", the quantity with its unit in its plural and the unit
 /// price as money of [currency]; a unit of the business's own keeps its label after the quantity.
 String quoteLineText(AppLocalizations l10n, AppFormat format, StandaloneLine line, String currency) {
-  final count = line.quantityValue;
-  final shown = format.quantityText(line.quantity);
-  final quantity = count == null
-      ? line.quantity
-      : composerUnitQuantity(l10n, line.unitCode, count, shown: shown) ?? '$shown ${line.unitLabel}'.trim();
+  final quantity = ownUnitQuantity(l10n, format, line.quantity, code: line.unitCode, label: line.unitLabel);
   final price = line.unitPriceMinorIn(currency);
   return l10n.quoteLineReading(quantity, price == null ? line.unitPrice : format.money(price, currency: currency));
 }

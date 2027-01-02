@@ -9,13 +9,19 @@ const settingKeyInvoiceSalePlace = 'stock.invoice_sale_place';
 
 /// A place a setting may name: a place of the business that is in use and holds stock.
 class SettingPlace {
-  const SettingPlace({required this.id, required this.code, required this.path});
+  const SettingPlace({required this.id, required this.code, required this.path, this.name = ''});
 
   final String id;
   final String code;
 
   /// The full path as a person reads it: `Site B › Shop`.
   final String path;
+
+  /// The name the business gave the place; empty or the same as its code where it gave none.
+  final String name;
+
+  /// The place where it is only read, not chosen: its path and its name, as `MAIN · Main store`.
+  String get title => name.isEmpty || name == code ? path : '$path · $name';
 }
 
 enum PlaceSettingState {

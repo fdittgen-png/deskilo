@@ -249,7 +249,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     // bar's actions and the fields say the same order from the first frame.
     // #4414 kept: a guard on the draft taken, the failure is drawn below
     if (read != null && read.hasValue && !read.hasError) {
-      _form.load(read.requireValue);
+      _form.load(read.requireValue, locale: appFormatOf(context).locale);
       if (_form.loaded && widget.showMissing) _form.doc.leadToMissingOnceBuilt();
     }
     final body = switch (id) {

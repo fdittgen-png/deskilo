@@ -195,12 +195,12 @@ String invoicePeriodText(ReportStrings strings, Invoice invoice, DateFormat date
 }
 
 /// The quantity of [line] with its unit in its number ("2 days"); a unit the
-/// business named itself stays as named.
+/// business named itself stays as named, after the number in the format of the document.
 String lineQuantityText(ReportStrings strings, InvoiceLine line) {
   final facts = line.exactFacts;
   final count = facts == null ? null : num.tryParse(facts.quantity.text);
-  final words = count == null ? null : strings.unitQuantity(facts!.unit.code, count);
-  return words ?? line.printedQuantity;
+  if (facts == null || count == null) return line.printedQuantity;
+  return strings.unitQuantity(facts.unit.code, count) ?? '${strings.quantityNumber(facts.quantity.text)} ${facts.unit.label}';
 }
 
 /// The unit price a commercial [line] was entered with, as money of the

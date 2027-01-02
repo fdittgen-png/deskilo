@@ -102,6 +102,8 @@ void main() {
 
   test('goods leave from the one place the business sells from; which of two is not guessed', () async {
     expect(await _leaveFrom('MAIN', const [_shop]), 'Site B › Shop');
+    expect(await _leaveFrom('MAIN', const [SettingPlace(id: 'p-3', code: 'MAIN', path: 'MAIN', name: 'Entrepôt')]), 'MAIN · Entrepôt');
+    expect(await _leaveFrom('MAIN', const [SettingPlace(id: 'p-3', code: 'MAIN', path: 'MAIN', name: 'MAIN')]), 'MAIN');
     expect(await _leaveFrom('', const [_shop]), 'Site B › Shop', reason: 'without a word it is MAIN, as the server reads it');
     expect(await _leaveFrom('MAIN', const [_shop, _store]), isNull);
     expect(await _leaveFrom('BACK', const [_shop, _store]), isNull);

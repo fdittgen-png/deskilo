@@ -49,7 +49,7 @@ Future<void> showMeasureUnitSheet(
   final fields = FormControllers({
     'code': unit?.code ?? '',
     'name': unit?.label ?? '',
-    'factor': unit == null ? '' : factorText(unit).replaceAll('.', decimalSeparatorOf(locale)),
+    'factor': unit == null ? '' : decimalFieldText(factorText(unit), locale),
     'ece': storedEce,
   });
   final requestId = newRequestId();

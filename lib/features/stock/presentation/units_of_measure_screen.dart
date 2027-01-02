@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -128,7 +129,7 @@ class _Units extends StatelessWidget {
     String line(WorkspaceUnit u) {
       final base = baseUnitOf(units, u.dimension);
       if (base != null && base.code == u.code) return '';
-      return l10n.measureUnitLine(u.code, factorText(u), base == null ? '' : measureUnitName(l10n, base));
+      return l10n.measureUnitLine(u.code, appFormatOf(context).quantityText(factorText(u)), base == null ? '' : measureUnitName(l10n, base));
     }
 
     String tags(WorkspaceUnit u) =>

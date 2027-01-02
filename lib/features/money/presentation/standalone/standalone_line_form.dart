@@ -28,7 +28,7 @@ const _newLine = StandaloneLine(description: '', quantity: '', unitCode: lineUni
 /// The state of one line: its controllers and choices, and its stable identity
 /// once the server has given one.
 class StandaloneLineForm {
-  StandaloneLineForm({StandaloneLine? from})
+  StandaloneLineForm({StandaloneLine? from, String locale = 'en'})
     : _from = from,
       rental = from != null && from.isRental ? from : null,
       lineId = from?.lineId,
@@ -44,8 +44,8 @@ class StandaloneLineForm {
       placeVatReviewed = from?.placeVatReviewed ?? false,
       goodsUnit = from != null && from.isGoods ? (code: from.unitCode, label: from.unitLabel, un: from.unEceCode) : null,
       description = TextEditingController(text: from?.description),
-      quantityField = TextEditingController(text: withoutEmptyDecimals(from?.quantity ?? '')),
-      price = TextEditingController(text: from?.unitPrice),
+      quantityField = TextEditingController(text: decimalFieldText(from?.quantity ?? '', locale)),
+      price = TextEditingController(text: from?.unitPrice.replaceAll('.', decimalSeparatorOf(locale))),
       tags = TextEditingController(text: from?.pieceTags.join(', ')),
       lineNo = TextEditingController(text: from?.lineNo),
       requestedOn = from?.requestedOn,

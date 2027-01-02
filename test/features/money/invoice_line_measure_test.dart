@@ -1,14 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4162 -- the invoice sheet states an issued commercial line's exact quantity
-// and unit at its entered price (1.5 h at 90.00 EUR, 0.75 kg at 12.50 EUR per 10
+// and unit at its entered price (1.5 hours at 90.00 EUR, 0.75 kg at 12.50 EUR per 10
 // kg), never the legacy integer; a legacy line of several units shows its quantity at the unit price the PDF prints;
 // a line recorded by a newer version is shown and said to be unusable here. On
 // a phone and on a desk.
 import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/features/money/domain/invoice_line_text.dart';
+import 'package:deskilo/features/money/presentation/report_strings_l10n.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_detail_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_line_measure.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo/l10n/app_localizations_fr.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -66,6 +69,18 @@ final _hours = invoiceLineFromSnapshot(
     price: '90',
     net: 13500,
     gross: 16200,
+  ),
+);
+final _words = invoiceLineFromSnapshot(
+  _snapshot(
+    lineId: 'L-9',
+    quantity: '12500',
+    unitCode: 'mot',
+    unitLabel: 'mot',
+    unEce: 'C62',
+    price: '0.12',
+    net: 150000,
+    gross: 180000,
   ),
 );
 final _kilos = invoiceLineFromSnapshot(
@@ -168,7 +183,7 @@ Future<void> _expectMeasures(WidgetTester tester) async {
     return found.evaluate().isEmpty ? null : tester.widget<Text>(found).data;
   }
 
-  expect(await measureOf(0), '1.5 h at 90.00 EUR');
+  expect(await measureOf(0), '1.5 hours at 90.00 EUR');
   expect(await measureOf(1), '0.75 kg at 12.50 EUR per 10 kg');
   expect(await measureOf(2), contains('2.25 · Recorded by a newer version'));
   // #5221 -- a legacy line of several units states its quantity and the unit price the PDF prints
@@ -181,7 +196,18 @@ const _format = AppFormat(locale: 'en', currencyCode: 'EUR');
 void main() {
   test('the measure text of each kind of line', () {
     final l10n = AppLocalizationsEn();
-    expect(invoiceLineMeasureText(l10n, _hours, _format), '1.5 h at 90.00 EUR');
+    expect(invoiceLineMeasureText(l10n, _hours, _format), '1.5 hours at 90.00 EUR');
+    const french = AppFormat(locale: 'fr_FR', currencyCode: 'EUR');
+    expect(
+      invoiceLineMeasureText(AppLocalizationsFr(), _words, french),
+      startsWith('${french.quantityText('12500')} mot'),
+      reason: 'a unit of the business itself keeps its name, the number the format of the reader',
+    );
+    expect(
+      lineQuantityText(reportStringsOf(AppLocalizationsFr(), formatLocale: null), _words),
+      '${french.quantityText('12500')} mot',
+      reason: 'the printed invoice says the same',
+    );
     expect(
       invoiceLineMeasureText(l10n, _kilos, _format),
       '0.75 kg at 12.50 EUR per 10 kg',

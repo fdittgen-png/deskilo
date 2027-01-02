@@ -245,7 +245,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     // #4414 kept: a guard on the draft taken, the failure is drawn below
     if (read != null && read.hasValue && !read.hasError) {
       _form
-        ..load(read.requireValue)
+        ..load(read.requireValue, locale: appFormatOf(context).locale)
         ..markClean(context);
       if (_form.loaded && widget.showMissing) _form.doc.leadToMissingOnceBuilt();
     }
