@@ -103,6 +103,21 @@ class _Items extends Fake implements StockQueries {
 }
 
 /// Quotes that cannot be read.
+/// A server: it knows the customers by their true names, whatever the app shows.
+class _Quotes extends FakeCustomerQuoteRepository {
+  _Quotes() : super(clock: () => _today);
+
+  @override
+  Future<SalesListPage<CustomerQuoteRow>> quotesPage(
+    String workspaceId,
+    SalesListQuery query, {
+    Map<String, Object?>? after,
+    int limit = salesListPageSize,
+    SalesListKnown known = nothingKnown,
+    bool fresh = true,
+  }) => super.quotesPage(workspaceId, query, after: after, limit: limit, known: (names: const {'c-1': 'Atelier Lumi'}, currency: 'EUR'));
+}
+
 class _NoQuotes extends FakeCustomerQuoteRepository {
   _NoQuotes() : super(clock: () => _today);
 
@@ -138,7 +153,7 @@ Future<_App> _pump(
   tester.view.physicalSize = const Size(1440, 900);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final quotes = FakeCustomerQuoteRepository(clock: () => _today)
+  final quotes = _Quotes()
     ..seedSent(
       _ws,
       subjectId: 'c-1',
@@ -250,6 +265,8 @@ void main() {
     await _find(tester, app.quote.reference!);
     final id = 'quote:${app.quote.id}';
     expect(_said(tester, id), [app.quote.reference, 'Quote · Atelier Lumi']);
+    final asked = (app.c.read(customerQuoteRepositoryProvider) as _Quotes).pagesAsked.last;
+    expect((asked.query.text, asked.limit), (app.quote.reference, 20), reason: 'the server looks, and a few are taken');
     expect(await _open(tester, app, id), '/money/quotes/${app.quote.id}');
   });
 
@@ -317,6 +334,8 @@ void main() {
     expect(_k('search-result-$id'), findsNothing);
     await _type(tester, app.quote.reference!);
     expect(_said(tester, id), [app.quote.reference, 'Quote · $invented']);
+    await _type(tester, invented);
+    expect(_said(tester, id), [app.quote.reference, 'Quote · $invented'], reason: 'the server is asked for the customer who bears it');
   });
 
   testWidgets('a customer without an invoice is found by name and opens on the customers page', (tester) async {

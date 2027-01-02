@@ -174,8 +174,9 @@ SearchSource _salesSource<R>(
     );
     return [
       for (final r in found.rows.map(record))
-        // an invented name takes the place of the server's
-        (id: r.id, name: r.name, kind: r.kind, who: names[r.subject] ?? (recorded ? '' : r.customer), route: r.route),
+        // the server knows the true names too: a document found by one is not shown under its invented name
+        if (!recorded || searchMatches(text, [r.name, names[r.subject]]))
+          (id: r.id, name: r.name, kind: r.kind, who: names[r.subject] ?? (recorded ? '' : r.customer), route: r.route),
     ];
   }, where);
 }
