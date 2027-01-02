@@ -70,6 +70,14 @@ Deno.test("the person's own token reaches the function, only the fields that wer
   assertEquals([r.headers.get("cache-control"), r.headers.get("access-control-allow-origin")], ["no-store", "*"]);
 });
 
+Deno.test("whoever looks around in a made-up business is nobody here: the mark of a visit is not passed on, and without a session nothing is asked", async () => {
+  const { sent, ask } = service(), visit = { "x-deskilo-look": `${id}/owner/${id}` };
+  await ask("GET", `/v1/calendar?${week}`, { headers: visit });
+  assertEquals([sent.length, sent[0].headers.get("x-deskilo-look"), sent[0].headers.get("authorization")], [1, null, "Bearer t"]);
+  const r = await ask("GET", `/v1/calendar?${week}`, { token: null, headers: visit });
+  assertEquals([r.status, r.json.code, sent.length], [401, "not_signed_in", 1]);
+});
+
 Deno.test("an app of somebody else gets one word for the next page, which names its list", async () => {
   const heard: unknown[] = [];
   const app: Signed = { connect: () => Promise.resolve({ status: 200 }), call: (_, args) => Promise.resolve({ status: 200, body: { items: [], next: { at: "2027-03-02", key: `k${heard.push(args.cursor)}` } } }) };
