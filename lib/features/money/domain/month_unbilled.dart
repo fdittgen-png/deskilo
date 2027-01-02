@@ -29,6 +29,11 @@ bool lineBelongsTo(InvoiceLine line, InvoiceKind kind) => switch (kind) {
   );
 }
 
+/// What [lines], the part of a month still to invoice, charge: the credits beside them, such as an expense to pay back,
+/// take nothing away here.
+int chargesCentsOf(Iterable<InvoiceLine> lines) =>
+    lines.where((l) => l.amountCents > 0).fold(0, (sum, l) => sum + l.amountCents + l.taxCents);
+
 /// What of a month no document holds: [chargesCents] is what was used, [paymentsCents] what was received and
 /// [creditsCents] what else counts for the person (an approved expense, a correction). None is below zero.
 typedef MonthUnbilled = ({int chargesCents, int paymentsCents, int creditsCents});

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider, Pro
 import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/data/read_to_end.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/time/clock.dart';
 import '../domain/invoice_queries.dart' show LeftMonth;
@@ -122,7 +123,10 @@ typedef MonthToInvoice = ({List<ToInvoiceEntry> toInvoice, Map<String, int> char
 /// What of a month is still to invoice, as the billing assistant lists it, for a page that asks about one month.
 final monthToInvoiceProvider = FutureProvider.autoDispose
     .family<MonthToInvoice, ({String workspaceId, String period})>(
-      (ref, month) async => _toInvoice(ref, month.workspaceId, month.period, await ref.watch(invoicesProvider.future)),
+      (ref, month) => readToEnd(
+        ref,
+        () async => _toInvoice(ref, month.workspaceId, month.period, await ref.watch(invoicesProvider.future)),
+      ),
       name: 'monthToInvoiceProvider',
     );
 

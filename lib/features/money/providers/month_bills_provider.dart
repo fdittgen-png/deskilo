@@ -11,6 +11,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/invoice_queries.dart';
 import '../domain/invoicing_wizard.dart';
+import '../domain/month_unbilled.dart';
 import 'money_queries_providers.dart';
 import 'money_workspace_seam.dart';
 
@@ -181,8 +182,7 @@ class MonthBills extends _$MonthBills {
     if (bill == null) return null;
     final part = billPartOf(bill, kind);
     if (part.lines.isEmpty) return null;
-    final charges = part.lines.where((l) => l.amountCents > 0).fold<int>(0, (sum, l) => sum + l.amountCents + l.taxCents);
-    return (totalCents: part.totalCents, chargesCents: charges, kind: kind);
+    return (totalCents: part.totalCents, chargesCents: chargesCentsOf(part.lines), kind: kind);
   }
 
   /// Drops the bills of [memberIds], members or who left: the next [read] asks for them.
