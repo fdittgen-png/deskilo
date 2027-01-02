@@ -23843,7 +23843,7 @@
   "@paymentsPendingTag": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
   },
-  "pendingApprovalBody": "Si è unito a {workspace}. Un amministratore deve approvare la sua adesione prima che Lei possa usare lo spazio — avrà accesso appena confermata.",
+  "pendingApprovalBody": "Ha chiesto di unirsi a {workspace}. Un amministratore non ha ancora deciso. Potrà usare lo spazio appena la sua richiesta sarà accettata.",
   "pendingApprovalTitle": "Adesione allo spazio in attesa di approvazione",
   "pendingAvailable": "Mentre aspetta, gli altri spazi, il suo account e l’aiuto restano disponibili.",
   "pendingHelp": "Aiuto",

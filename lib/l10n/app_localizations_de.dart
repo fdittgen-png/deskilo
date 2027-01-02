@@ -48732,7 +48732,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String pendingApprovalBody(String workspace) {
-    return 'Sie sind $workspace beigetreten. Ein Admin muss Ihre Mitgliedschaft bestätigen, bevor Sie den Workspace nutzen können — Sie erhalten Zugriff, sobald sie bestätigt ist.';
+    return 'Sie haben angefragt, $workspace beizutreten. Ein Admin hat noch nicht entschieden. Sie können den Workspace nutzen, sobald Ihre Anfrage angenommen ist.';
   }
 
   @override

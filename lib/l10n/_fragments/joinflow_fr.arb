@@ -3,7 +3,7 @@
   "eventTypeMemberJoin": "Nouveau membre",
   "memberStatusPending": "En attente",
   "pendingApprovalTitle": "Adhésion à l’espace en attente d’approbation",
-  "pendingApprovalBody": "Vous avez rejoint {workspace}. Un administrateur doit approuver votre adhésion avant que vous puissiez utiliser l'espace — vous aurez accès dès sa confirmation.",
+  "pendingApprovalBody": "Vous avez demandé à rejoindre {workspace}. Un administrateur n'a pas encore décidé. Vous pourrez utiliser l'espace dès que votre demande sera acceptée.",
   "memberApprove": "Approuver l'adhésion",
   "memberRejectJoin": "Refuser l'adhésion",
   "workspaceConfigInvitations": "Invitations",

@@ -3,7 +3,7 @@
   "eventTypeMemberJoin": "Neues Mitglied",
   "memberStatusPending": "Ausstehend",
   "pendingApprovalTitle": "Mitgliedschaft im Bereich wartet auf Freigabe",
-  "pendingApprovalBody": "Sie sind {workspace} beigetreten. Ein Admin muss Ihre Mitgliedschaft bestätigen, bevor Sie den Workspace nutzen können — Sie erhalten Zugriff, sobald sie bestätigt ist.",
+  "pendingApprovalBody": "Sie haben angefragt, {workspace} beizutreten. Ein Admin hat noch nicht entschieden. Sie können den Workspace nutzen, sobald Ihre Anfrage angenommen ist.",
   "memberApprove": "Mitgliedschaft bestätigen",
   "memberRejectJoin": "Mitgliedschaft ablehnen",
   "workspaceConfigInvitations": "Einladungen",

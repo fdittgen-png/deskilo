@@ -72723,7 +72723,7 @@ abstract class AppLocalizations {
   /// Shown as a text in pending approval screen (workspace). Placeholders: {workspace} (String).
   ///
   /// In en, this message translates to:
-  /// **'You have joined {workspace}. An administrator must approve your membership before you can use the workspace — you will get access as soon as they confirm.'**
+  /// **'You have asked to join {workspace}. An administrator has not decided yet. You can use the workspace as soon as your request is accepted.'**
   String pendingApprovalBody(String workspace);
 
   /// Shown as a title in pending approval screen (workspace).

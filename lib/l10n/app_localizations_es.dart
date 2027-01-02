@@ -48577,7 +48577,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String pendingApprovalBody(String workspace) {
-    return 'Se ha unido a $workspace. Un administrador debe aprobar su membresía antes de que pueda usar el espacio — tendrá acceso en cuanto confirme.';
+    return 'Ha pedido unirse a $workspace. Un administrador aún no ha decidido. Podrá usar el espacio en cuanto se acepte su solicitud.';
   }
 
   @override

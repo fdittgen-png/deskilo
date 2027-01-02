@@ -3,7 +3,7 @@
   "eventTypeMemberJoin": "Nuevo miembro",
   "memberStatusPending": "Pendiente",
   "pendingApprovalTitle": "Membresía del espacio pendiente de aprobación",
-  "pendingApprovalBody": "Se ha unido a {workspace}. Un administrador debe aprobar su membresía antes de que pueda usar el espacio — tendrá acceso en cuanto confirme.",
+  "pendingApprovalBody": "Ha pedido unirse a {workspace}. Un administrador aún no ha decidido. Podrá usar el espacio en cuanto se acepte su solicitud.",
   "memberApprove": "Aprobar membresía",
   "memberRejectJoin": "Rechazar membresía",
   "workspaceConfigInvitations": "Invitaciones",

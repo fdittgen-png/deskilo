@@ -48803,7 +48803,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String pendingApprovalBody(String workspace) {
-    return 'Vous avez rejoint $workspace. Un administrateur doit approuver votre adhésion avant que vous puissiez utiliser l\'espace — vous aurez accès dès sa confirmation.';
+    return 'Vous avez demandé à rejoindre $workspace. Un administrateur n\'a pas encore décidé. Vous pourrez utiliser l\'espace dès que votre demande sera acceptée.';
   }
 
   @override
