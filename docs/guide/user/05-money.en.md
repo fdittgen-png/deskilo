@@ -2428,7 +2428,7 @@ You come from another program and want your customers, suppliers and goods here 
 
 Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything about items and stock is reached there, and only there is it set up. Its daily pages stand directly under its name; **Reports** holds the stock value and the expiry report, and **Setup** the places, the handling units, the item groups and the stock settings.
 
-- **Stock** shows what is on hand by item, variant, lot and place, with the exact quantity. The page has two tabs, **On hand** and **Movements**. **Movements** is the log of every movement; open one to see what moved, as stored and as entered.
+- **Stock** shows what is on hand by item, variant, lot and place, with the exact quantity. Deliveries of one item that have no lot code count together at their place. The page has two tabs, **On hand** and **Movements**. **Movements** is the log of every movement; open one to see what moved, as stored and as entered.
 - **Transfers** shows the goods that are on their way between two sites, and is where you move goods, receive what arrived and take goods out.
 - **Items** is the item registry: each item's stock settings, its variants and its supplier articles.
 - **Places** holds the sites, zones, shelves and bins with their addresses.
@@ -3286,7 +3286,7 @@ You issue and chase the invoices of the whole workspace and want to know where t
 
 1. Open [Invoicing](app:/invoices).
 2. Read **Owed to you**: what is **Overdue** and what is **Not yet due**.
-3. Work down **To do**: each entry opens with **Review**, until it reads **You are all caught up.**
+3. Work down **To do**: each entry has a button that opens its work, until it reads **You are all caught up.**
 4. Below, read the customers and their invoices; tap **New** for a single invoice and **More** for the other tools.
 
 **Good to know**
