@@ -4,8 +4,8 @@
 -- (new keys in the answer about a code, new functions; an app of the last release reads neither and shows what it showed)
 --
 -- Who joins with a code reads the plan they will be on and its price for a month before they join. Who is paused
--- without a decision gets one entry with the first and the last day: at once, also for a pause planned for a later day. And who has left
--- a business finds it again among their own data, as long as something of theirs is kept there.
+-- without a decision gets one entry with the first day and the day the membership is taken up again: at once, also for a pause
+-- planned for a later day. And who has left a business finds it again among their own data, as long as something of theirs is kept there.
 
 create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text) returns text language plpgsql as $fn$
 begin
@@ -86,7 +86,7 @@ begin
   if v_def is null then raise exception 'schedule_member_pause: its end was not found' using errcode = 'DKN02'; end if;
   execute v_def;
 
-  -- a pause that applies at once has its entry from here; it says the last day too
+  -- a pause that applies at once has its entry from here; it says too when the membership is taken up again
   v_def := pg_temp.place_replace(pg_get_functiondef('public.apply_member_term_change(uuid)'::regprocedure),
     $p$('effective_on',\s*v_c\.due_on\))(\);\s+end\s+if;\s+return\s+'applied';)$p$,
     $n$\1
@@ -117,4 +117,4 @@ $fn$;
 revoke execute on function public.my_left_businesses_v1() from public, anon;
 grant execute on function public.my_left_businesses_v1() to authenticated;
 
-select public.set_deskilo_schema_version(1610);
+select public.set_deskilo_schema_version(1609);
