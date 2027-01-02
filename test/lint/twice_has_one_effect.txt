@@ -145,6 +145,7 @@ issue_standalone_invoice_v1 | request | the first answer is given again from fin
 join_by_invitation | state | an existing member is refused; one membership for a person, by a unique key | supabase/tests/database/1494_answers_accounts.sql
 join_workspace | state | an existing member is refused; one membership for a person, by a unique key | supabase/tests/database/387_one_pending_join_request.sql
 kiosk_act | state | an exclusion constraint keeps one booking for a place at a time | supabase/tests/database/954_booking_paths_named_refusals.sql
+leave_workspace | state | the membership is locked; who has already left is not found again, so there is one notice | supabase/tests/database/1604_who_has_left_keeps_a_name.sql
 link_bank_line_payout_v1 | request | the request id is unique in bank_line_closures | -
 link_new_record_by_code_v1 | request | the code is locked; the link of that request id is found and answered again | -
 link_purchase_to_order_v1 | same | sets what is given; a repeat sets the same | supabase/tests/database/1402_project_documents.sql

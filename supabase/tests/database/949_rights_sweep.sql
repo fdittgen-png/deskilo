@@ -56,6 +56,8 @@ insert into public_reader values
   ('current_privacy_notice(uuid)', 'both', 'the privacy notice of the installation, published for everyone; the workspace''s own is for its members'),
   ('einvoice_secret_name(uuid,text)', 'both', 'composes a name from its two arguments and reads nothing'),
   ('event_type_restriction_holds(uuid,text)', 'both', 'true for a type that has no restriction: it says nothing about the workspace'),
+  ('erase_my_membership(uuid)', 'left', 'who has left can still erase what is kept of them: their own membership and no other'),
+  ('preview_my_erasure(uuid)', 'left', 'who has left can still erase what is kept of them: what that takes of their own membership'),
   ('leave_workspace(uuid)', 'left', 'leaving twice: the person''s own row stays as it is, and nothing is returned'),
   ('public_availability_read(uuid,timestamp with time zone,timestamp with time zone,text,integer)', 'both',
    'the public availability of listed workspaces, open to anyone by design; an unlisted one is answered as unsupported'),

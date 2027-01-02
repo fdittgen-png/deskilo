@@ -9,7 +9,7 @@ AS $function$
 declare
   v_was public.members;
 begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
   -- a stranger, or who left before, changes nothing here and is told nothing; the lock lets a second press find the first
   select m.* into v_was from public.members m
    where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status <> 'exited' for update;

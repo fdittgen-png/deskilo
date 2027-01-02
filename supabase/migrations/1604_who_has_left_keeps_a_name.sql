@@ -141,12 +141,13 @@ on conflict (event_type) do update
 
 -- Ends the caller's own membership. Whoever was a member is told of to those who manage the members, once, with the number of
 -- bookings still ahead; whoever only waited for an answer leaves no entry.
+-- restates 0001
 create or replace function public.leave_workspace(p_workspace_id uuid)
 returns void language plpgsql security definer set search_path = public as $fn$
 declare
   v_was public.members;
 begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
   -- a stranger, or who left before, changes nothing here and is told nothing; the lock lets a second press find the first
   select m.* into v_was from public.members m
    where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status <> 'exited' for update;

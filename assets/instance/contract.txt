@@ -7593,7 +7593,7 @@ routine public.lease_settlements_guard() -> trigger | function | invoker | volat
 routine public.lease_terms_guard() -> trigger | function | invoker | volatile | exec:service_role | body:baa7e1bb94af
 routine public.leave_account_group(p_group uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:ec452b395726
 routine public.leave_conversation(p_conversation_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:39d9798213e7
-routine public.leave_workspace(p_workspace_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:509895329732
+routine public.leave_workspace(p_workspace_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:a796224dbfcf
 routine public.ledger_charge_own_invoice(p_ledger uuid) -> uuid | function | definer | stable | exec:service_role | body:fc05950a2f64
 routine public.ledger_entries_append_only() -> trigger | function | definer | volatile | exec:service_role | body:d62dc8dd8528
 routine public.ledger_entry_supply_class() -> trigger | function | definer | volatile | exec:service_role | body:cf2ecbeb34e9
