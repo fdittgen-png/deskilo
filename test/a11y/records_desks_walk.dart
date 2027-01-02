@@ -6,15 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/records_desk.dart';
-import '../ux/experience_guards.dart' show loadRealFonts;
 import 'matrix.dart';
 
 const _widths = [1280.0, 1200.0, 820.0, 360.0, 320.0];
 
-/// Walks every desk of records in [language].
+/// Walks every desk of records in [language]. The test file loads the real fonts itself before it calls this.
 void walkRecordsDesks(String language) {
-  setUpAll(loadRealFonts);
-
   for (final row in matrixRowsFor(MatrixAxis.records)) {
     testWidgets('${row.screen} in $language: every figure, date, document number and state is whole, its state has its '
         'heading and nothing scrolls sideways', (tester) async {

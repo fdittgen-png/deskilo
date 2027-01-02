@@ -414,4 +414,4 @@ grant execute on function public.my_sessions_page_v1(timestamptz, timestamptz, u
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1597);
+select public.set_deskilo_schema_version(1598);
