@@ -9867,7 +9867,7 @@ routine public.tax_reference_valid(p_domain text, p_value jsonb) -> boolean | fu
 routine public.tax_threshold_cents(p_country text, p_key text) -> bigint | function | definer | stable | exec:service_role | body:cea8f901ff15
 routine public.tax_threshold_cents_on(p_country text, p_key text, p_on date) -> bigint | function | definer | stable | exec:service_role | body:774927b4e749
 routine public.tell_owners_kiosk_device(p_workspace_id uuid, p_change text, p_device kiosk_devices) -> void | function | definer | volatile | exec:service_role | body:e78deb327e4f
-routine public.tell_pause_called_off(p_change_id uuid, p_actor uuid) -> void | function | definer | volatile | exec:service_role | body:a2c8af35d10b
+routine public.tell_pause_called_off(p_change_id uuid, p_actor uuid) -> void | function | definer | volatile | exec:service_role | body:b4d165b2a7e9
 routine public.template_blocked_validations(p_tables jsonb, p_selected text[]) -> jsonb | function | invoker | immutable | exec:service_role | body:c094ee38e47a
 routine public.template_compatibility(p_template workspace_templates, p_groups text[]) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:99d317191047
 routine public.template_customizations(p_workspace_id uuid, p_template workspace_templates, p_groups jsonb) -> jsonb | function | definer | stable | exec:service_role | body:7b36e7b93263

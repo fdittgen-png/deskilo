@@ -2,7 +2,7 @@
 -- A planned pause that was told to the member and ends before its first day is told once more: that it does not come (1611).
 -- Rolled back.
 begin;
-select plan(36);
+select plan(40);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001611' || lpad(n::text, 4, '0'))::uuid;
@@ -46,6 +46,19 @@ begin
   select count(*) into v from public.events
    where subject_member_id = v_member and type = 'member_status_change'
      and (not p_off or payload ->> 'called_off' = 'true');
+  reset role;
+  return v;
+end $f$;
+-- Person [n] accepts the request [p_event]; the code of the refusal, null where it was accepted.
+create function pg_temp.accepts(n int, p_event uuid) returns text language plpgsql as $f$
+declare v text;
+begin
+  perform pg_temp.who(n);
+  set local role authenticated;
+  begin
+    perform public.respond_to_event(p_event, true);
+  exception when others then v := sqlstate;
+  end;
   reset role;
   return v;
 end $f$;
@@ -133,6 +146,13 @@ select is(pg_temp.entries(4, 204, true), 1, 'declined it writes no entry of its 
 select isnt(pg_temp.pauses(2, 204, 40, 509), null, 'asked for again');
 select is(pg_temp.calls_off(2, pg_temp.pause_of(204)), 2, 'and called off before anybody decided');
 select is(pg_temp.entries(4, 204, true), 2, 'it is told');
+select is((select count(*)::int from public.events where subject_member_id = pg_temp.u(204) and payload ->> 'change_id' = pg_temp.pause_of(204)::text),
+  1, 'in one line: the request itself');
+select is((select status from public.events where id = (select event_id from public.member_term_changes where id = pg_temp.pause_of(204))),
+  'withdrawn', 'which is taken back');
+select is(pg_temp.accepts(2, (select event_id from public.member_term_changes where id = pg_temp.pause_of(204))), 'DKD01', 'so nobody accepts it any more');
+select is((select count(*)::int from public.member_term_changes where member_id = pg_temp.u(204) and state <> 'cancelled' and state <> 'refused'),
+  0, 'and no pause of it is left');
 delete from public.validation_policies where workspace_id = pg_temp.u(100) and event_type = 'member_status_change';
 
 -- a plan nobody was told of ends without a word
