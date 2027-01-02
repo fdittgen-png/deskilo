@@ -432,7 +432,7 @@ begin
       v_essentials := array_append(v_essentials, 'vies_unverified'::text);
     end if;
   end if;
-  v_essentials := v_essentials || v_st_missing;
+  v_essentials := v_essentials || public.invoice_lines_charged_vat(v_essentials, v_lines) || v_st_missing;
   if cardinality(v_essentials) > 0 then
     raise exception 'invoice_essentials_missing'
       using errcode = 'DKI01', detail = array_to_string(v_essentials, ',');

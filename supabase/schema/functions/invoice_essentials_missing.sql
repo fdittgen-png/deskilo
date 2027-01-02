@@ -173,7 +173,7 @@ begin
     v_missing := array_append(v_missing, 'vat_national_currency'::text);
   end if;
   if v_regime = 'vat_registered' then
-    v_rate := public.workspace_default_vat_rate_id(p_workspace_id);
+    v_rate := (select r.id from public.vat_rates r where r.workspace_id = p_workspace_id and r.is_default and r.active limit 1);
     -- 0393: in force TODAY, inside its validity interval — an expired or
     -- not-yet-valid default no longer answers with its own percent.
     if v_rate is null or public.vat_rate_in_force(v_rate, public.workspace_today(p_workspace_id)) is null then

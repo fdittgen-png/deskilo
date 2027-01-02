@@ -191,7 +191,7 @@ begin
         ) hd
         join (
           select sa.seat_id,
-                 coalesce(public.vat_rate_percent_at(a.vat_rate_id, v_tax_point),
+                 coalesce(public.vat_rate_percent_at(case when (select public.workspace_charges_vat(v_member.workspace_id)) then a.vat_rate_id end, v_tax_point),
                           v_acc_default) as percent,
                  sum(a.supplement_cents)::int as unit_cents
           from public.seat_accessories sa
@@ -220,7 +220,7 @@ begin
         ) hd
         join (
           select sa.seat_id,
-                 coalesce(public.vat_rate_percent_at(a.vat_rate_id, v_tax_point),
+                 coalesce(public.vat_rate_percent_at(case when (select public.workspace_charges_vat(v_member.workspace_id)) then a.vat_rate_id end, v_tax_point),
                           v_acc_default) as percent,
                  sum(a.supplement_cents)::int as unit_cents
           from public.seat_accessories sa

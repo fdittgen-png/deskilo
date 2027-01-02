@@ -153,7 +153,7 @@ begin
     if v_regime <> 'not_subject' and nullif(v_in ->> 'reservation_charge_id', '') is not null then
       -- a rental keeps the rate it was charged with
       v_pct := (v_in ->> 'vat_percent')::numeric;
-    elsif v_regime <> 'not_subject' then
+    elsif v_regime = 'vat_registered' then
       begin
         v_rate := coalesce((v_in ->> 'vat_rate_id')::uuid, v_default_rate);
       exception when invalid_text_representation then v_rate := null; end;
@@ -313,7 +313,7 @@ begin
       'vat_id', v_abroad #>> '{sale,vat_id}', 'status', v_abroad #>> '{sale,check}', 'checked_on', v_abroad #>> '{sale,checked_on}',
       'consultation', v_abroad #>> '{sale,consultation}'));
   end if;
-  v_essentials := public.invoice_essentials_missing(p_workspace_id, v_subject.id, v_parties, v_vat_totals);
+  v_essentials := public.invoice_essentials_missing(p_workspace_id, v_subject.id, v_parties, v_vat_totals); v_essentials := v_essentials || public.invoice_lines_charged_vat(v_essentials, v_lines);
   if v_capacity_unknown then v_essentials := array_append(v_essentials, 'buyer_capacity_unknown'::text); end if;
   -- the business has judged the VAT of its buildings abroad line by line, and their reason is the law's own: what the totals ask about
   -- a category stays asked only where another line has it too

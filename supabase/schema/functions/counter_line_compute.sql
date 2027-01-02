@@ -28,7 +28,7 @@ begin
   v_regime := coalesce(v_ws.vat_regime, 'not_subject');
   v_zero := public.vat_zero_category(p_workspace_id, v_regime, p_tax_point);
   v_calc_supply := case when v_supply = 'goods' then 'general' else v_supply end;
-  if v_regime <> 'not_subject' then
+  if v_regime = 'vat_registered' then
     begin v_item := nullif(p_line ->> 'item_id', '')::uuid; exception when others then v_item := null; end;
     select r.id into v_default_rate from public.vat_rates r
      where r.workspace_id = p_workspace_id and r.is_default and r.active order by r.valid_from desc limit 1;

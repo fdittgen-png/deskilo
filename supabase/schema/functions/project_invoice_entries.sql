@@ -12,7 +12,7 @@ declare
   else array(select distinct x::uuid from jsonb_array_elements_text(data->'entries') x order by 1) end;
  sold uuid[]; -- those of them that go on the draft
  digits int := public.currency_minor_digits((select currency_code from public.workspaces where id=w));
- taxed boolean := (select coalesce(vat_regime,'not_subject')<>'not_subject' from public.workspaces where id=w);
+ taxed boolean := (select vat_regime='vat_registered' from public.workspaces where id=w);
  -- the building of the project where it stands in another country than the one this customer is invoiced from, as the issuer compares them
  abroad text := case when p.supply='property' and public.eu_country_code(p.place_country)<>public.eu_country_code(public.member_issuer_country(w,p.customer))
   then nullif(p.place_country,'') end;
