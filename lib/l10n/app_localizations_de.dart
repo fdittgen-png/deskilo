@@ -37182,7 +37182,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'Ein gemeinnütziger Verein ohne wirtschaftliche Tätigkeit unterliegt nicht der Umsatzsteuer: Wählen Sie „Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)“, nicht „Steuerbefreit“. Die Befreiung verlangt eine USt-IdNr., die Sie nicht haben, und die E-Rechnung würde abgelehnt. Nicht steuerbar identifiziert Ihre Registernummer den Verein.';
+      'Ein gemeinnütziger Verein, der nur für seine Mitglieder tätig ist, wählt stattdessen „Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)“: Dann weist ihn seine Registernummer aus. Behalten Sie diese Antwort, wenn Ihr Verein etwas anderes verkauft und unter der Grenze für Kleinunternehmer liegt. Eine E-Rechnung braucht dann seine USt-IdNr.';
 
   @override
   String get legalIdentityCity => 'Stadt';
@@ -86432,6 +86432,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get vatAnnualSummaryTax => 'Steuer';
+
+  @override
+  String vatAnswerAssociationHolds(String answer) {
+    return 'Das gilt für Leistungen eines gemeinnützigen Vereins an seine Mitglieder. Verkauft Ihr Verein etwas anderes und bleibt er unter der Grenze für Kleinunternehmer, wählen Sie stattdessen „$answer“.';
+  }
 
   @override
   String get vatAnswerCharges => 'Wir berechnen Umsatzsteuer';

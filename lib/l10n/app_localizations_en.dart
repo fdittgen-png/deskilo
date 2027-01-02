@@ -36810,7 +36810,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'A non-profit association with no trading activity is not subject to VAT: choose \"Our activity is outside VAT (association, public body)\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.';
+      'A non-profit association that only serves its members chooses \"Our activity is outside VAT (association, public body)\" instead: its registration number then identifies it. Keep this answer if your association sells anything else and is below the limit for small businesses. An e-invoice then needs its VAT number.';
 
   @override
   String get legalIdentityCity => 'City';
@@ -85558,6 +85558,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vatAnnualSummaryTax => 'Tax';
+
+  @override
+  String vatAnswerAssociationHolds(String answer) {
+    return 'This holds for services of a non-profit association to its members. If your association sells anything else and stays below the limit for small businesses, choose “$answer” instead.';
+  }
 
   @override
   String get vatAnswerCharges => 'We charge VAT';

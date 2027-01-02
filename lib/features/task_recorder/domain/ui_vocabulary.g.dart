@@ -11789,6 +11789,7 @@ const List<String> uiKeyPatterns = [
   '{}-approver-{}',
   '{}-approvers',
   '{}-ask-deposit',
+  '{}-association-holds',
   '{}-automatic',
   '{}-basis',
   '{}-beside',

@@ -179,6 +179,7 @@ class _SellerFactsFields extends ConsumerWidget {
             },
             country: form.seller.country,
             reference: reference,
+            association: InvoiceLegal.isAssociationKind(sellerKindHere(ref)),
           ),
         ],
         if (registration || vatNumber) ...[

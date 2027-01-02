@@ -19042,7 +19042,7 @@
   "ledgerCategoryExpense": "Auslagenerstattung",
   "ledgerCategoryOverage": "Mehrnutzung",
   "ledgerCategorySubscription": "Abo",
-  "legalIdentityAssociationRegime": "Ein gemeinnütziger Verein ohne wirtschaftliche Tätigkeit unterliegt nicht der Umsatzsteuer: Wählen Sie „Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)“, nicht „Steuerbefreit“. Die Befreiung verlangt eine USt-IdNr., die Sie nicht haben, und die E-Rechnung würde abgelehnt. Nicht steuerbar identifiziert Ihre Registernummer den Verein.",
+  "legalIdentityAssociationRegime": "Ein gemeinnütziger Verein, der nur für seine Mitglieder tätig ist, wählt stattdessen „Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)“: Dann weist ihn seine Registernummer aus. Behalten Sie diese Antwort, wenn Ihr Verein etwas anderes verkauft und unter der Grenze für Kleinunternehmer liegt. Eine E-Rechnung braucht dann seine USt-IdNr.",
   "@legalIdentityAssociationRegime": {
     "description": "#919 association regime: legalIdentityAssociationRegime"
   },
@@ -41632,6 +41632,7 @@
   "@vatAnnualSummaryTax": {
     "description": "#2363 VAT registers (ES, IT): vatAnnualSummaryTax"
   },
+  "vatAnswerAssociationHolds": "Das gilt für Leistungen eines gemeinnützigen Vereins an seine Mitglieder. Verkauft Ihr Verein etwas anderes und bleibt er unter der Grenze für Kleinunternehmer, wählen Sie stattdessen „{answer}“.",
   "vatAnswerCharges": "Wir berechnen Umsatzsteuer",
   "vatAnswerOtherText": "Anderen Text verwenden",
   "vatAnswerOutside": "Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)",

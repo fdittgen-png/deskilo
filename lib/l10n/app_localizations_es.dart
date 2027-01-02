@@ -37059,7 +37059,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'Una asociación sin actividad lucrativa no está sujeta al IVA: elija «Nuestra actividad está fuera del IVA (asociación, organismo público)», no «Exento». El régimen de exención exige un número de IVA que no tiene, y la factura electrónica sería rechazada. Fuera del ámbito, su número de registro identifica a la asociación.';
+      'Una asociación sin ánimo de lucro que solo atiende a sus miembros elige en su lugar «Nuestra actividad está fuera del IVA (asociación, organismo público)»: entonces la identifica su número de registro. Mantenga esta respuesta si su asociación vende otra cosa y queda por debajo del límite de las pequeñas empresas. Una factura electrónica necesita entonces su número de IVA.';
 
   @override
   String get legalIdentityCity => 'Ciudad';
@@ -86165,6 +86165,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get vatAnnualSummaryTax => 'Cuota';
+
+  @override
+  String vatAnswerAssociationHolds(String answer) {
+    return 'Esto vale para los servicios de una asociación sin ánimo de lucro a sus miembros. Si su asociación vende otra cosa y queda por debajo del límite de las pequeñas empresas, elija en su lugar «$answer».';
+  }
 
   @override
   String get vatAnswerCharges => 'Cobramos IVA';

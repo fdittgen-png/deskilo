@@ -37113,7 +37113,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'Un\'associazione senza attività commerciale non è soggetta a IVA: scelga «La nostra attività è fuori campo IVA (associazione, ente pubblico)», non «Esente». Il regime di esenzione richiede una partita IVA che non ha, e la fattura elettronica verrebbe respinta. Fuori campo, è il suo numero di registro a identificare l\'associazione.';
+      'Un\'associazione senza scopo di lucro che serve solo i suoi membri sceglie invece «La nostra attività è fuori campo IVA (associazione, ente pubblico)»: la identifica allora il suo numero di registro. Mantenga questa risposta se la Sua associazione vende altro e resta sotto il limite delle piccole imprese. Una fattura elettronica richiede allora la sua partita IVA.';
 
   @override
   String get legalIdentityCity => 'Città';
@@ -86296,6 +86296,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vatAnnualSummaryTax => 'Imposta';
+
+  @override
+  String vatAnswerAssociationHolds(String answer) {
+    return 'Vale per i servizi di un\'associazione senza scopo di lucro ai suoi membri. Se la Sua associazione vende altro e resta sotto il limite delle piccole imprese, scelga invece «$answer».';
+  }
 
   @override
   String get vatAnswerCharges => 'Addebitiamo l’IVA';

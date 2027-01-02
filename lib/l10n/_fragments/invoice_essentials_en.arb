@@ -130,6 +130,8 @@
   "@flatRateAssociationsHint": {"description": "The flat-rate regime of a business without VAT, asked in Italy: flatRateAssociationsHint"},
   "vatAnswerPrints": "Without VAT, your invoices print: {text}",
   "@vatAnswerPrints": {"description": "The question about VAT on the legal identity form: vatAnswerPrints", "placeholders": {"text": {"type": "String"}}},
+  "vatAnswerAssociationHolds": "This holds for services of a non-profit association to its members. If your association sells anything else and stays below the limit for small businesses, choose “{answer}” instead.",
+  "@vatAnswerAssociationHolds": {"description": "Under the sentence an association's invoices print: whom it holds for, and the other answer about VAT", "placeholders": {"answer": {"type": "String"}}},
   "vatAnswerOtherText": "Use another text",
   "@vatAnswerOtherText": {"description": "The question about VAT on the legal identity form: vatAnswerOtherText"},
   "legalIdentityLegalIdNamed": "Company registration number ({name})",

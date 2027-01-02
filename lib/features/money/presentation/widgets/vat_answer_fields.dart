@@ -18,7 +18,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/radio_row.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/seller_identity.dart';
-import '../invoice_actions.dart' show sellerKindHere;
+import '../invoice_actions.dart' show storedAsAssociation;
 
 /// How a business stands towards VAT, in the words of the person who answers.
 String vatAnswerLabel(AppLocalizations l10n, VatRegime regime) => switch (regime) {
@@ -59,7 +59,8 @@ class VatAnswerFields extends ConsumerStatefulWidget {
   final String flatRate;
   final ValueChanged<String> onFlatRate;
 
-  /// Whether the business is an association, as the page says it; null where the page does not ask, and the business says it.
+  /// Whether the business is an association, as the page says it; null where the page does not say, and what is stored decides, as it does for
+  /// an invoice.
   final bool? association;
 
   /// The person's own text instead of the legal one; null where it cannot be changed.
@@ -97,18 +98,25 @@ class _VatAnswerFieldsState extends ConsumerState<VatAnswerFields> {
     null => false,
   };
 
+  /// The sentence the country has for an association under the answer given; null for any other business and where the
+  /// country has none.
+  String? get _associationText => switch ((widget.reference, widget.value)) {
+    (final reference?, final value?) => associationMention(
+      widget.country,
+      value,
+      association: widget.association ?? storedAsAssociation(ref),
+      flatRate: widget.flatRate,
+      asOf: _today,
+      reference: reference,
+    ),
+    _ => null,
+  };
+
   /// The text the law gives this answer in the business's country on the business's day, as an invoice of today prints it;
   /// empty while the rows are read.
   String get _legalText => switch ((widget.reference, widget.value)) {
     (final reference?, final value?) =>
-      associationMention(
-            widget.country,
-            value,
-            association: widget.association ?? InvoiceLegal.isAssociationKind(sellerKindHere(ref)),
-            flatRate: widget.flatRate,
-            asOf: _today,
-            reference: reference,
-          ) ??
+      _associationText ??
           defaultExemptionMention(
             widget.country,
             value,
@@ -163,6 +171,13 @@ class _VatAnswerFieldsState extends ConsumerState<VatAnswerFields> {
           const FormGap.small(),
           if (!own && _legalText.isNotEmpty)
             Text(l10n.vatAnswerPrints(_legalText), key: ValueKey('${widget.keyPrefix}-legal-text')),
+          // the sentence names a provision with conditions, so the form says whom it holds for and what the others choose
+          if (!own && _associationText != null)
+            Text(
+              l10n.vatAnswerAssociationHolds(vatAnswerLabel(l10n, VatRegime.exempt)),
+              key: ValueKey('${widget.keyPrefix}-association-holds'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           if (own)
             AppTextField(
               key: ValueKey('${widget.keyPrefix}-reason'),

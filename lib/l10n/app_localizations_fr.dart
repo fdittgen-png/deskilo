@@ -37224,7 +37224,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get legalIdentityAssociationRegime =>
-      'Une association sans activité lucrative n\'est pas assujettie à la TVA : choisissez « Notre activité est hors du champ de la TVA (association, organisme public) », pas « Franchise ». La franchise exige un numéro de TVA que vous n\'avez pas, et la facture électronique serait rejetée. Hors du champ, c\'est votre SIRET qui identifie l\'association.';
+      'Une association à but non lucratif qui ne sert que ses membres choisit plutôt « Notre activité est hors du champ de la TVA (association, organisme public) » : c\'est alors son SIRET qui l\'identifie. Gardez cette réponse si votre association vend autre chose et reste sous le seuil des petites entreprises. Une facture électronique demande alors son numéro de TVA.';
 
   @override
   String get legalIdentityCity => 'Ville';
@@ -86664,6 +86664,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vatAnnualSummaryTax => 'Taxe';
+
+  @override
+  String vatAnswerAssociationHolds(String answer) {
+    return 'Cela vaut pour les services d\'une association à but non lucratif à ses membres. Si votre association vend autre chose et reste sous le seuil des petites entreprises, choisissez plutôt « $answer ».';
+  }
 
   @override
   String get vatAnswerCharges => 'Nous facturons la TVA';

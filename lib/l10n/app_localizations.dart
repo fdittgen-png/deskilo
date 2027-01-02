@@ -55195,7 +55195,7 @@ abstract class AppLocalizations {
   /// #919 association regime: legalIdentityAssociationRegime
   ///
   /// In en, this message translates to:
-  /// **'A non-profit association with no trading activity is not subject to VAT: choose \"Our activity is outside VAT (association, public body)\", not \"Exempt\". The exempt scheme requires a VAT number you do not have, and the e-invoice would be rejected. Outside the scope, your registration number identifies the association.'**
+  /// **'A non-profit association that only serves its members chooses \"Our activity is outside VAT (association, public body)\" instead: its registration number then identifies it. Keep this answer if your association sells anything else and is below the limit for small businesses. An e-invoice then needs its VAT number.'**
   String get legalIdentityAssociationRegime;
 
   /// City field label
@@ -128432,6 +128432,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tax'**
   String get vatAnnualSummaryTax;
+
+  /// Under the sentence an association's invoices print: whom it holds for, and the other answer about VAT
+  ///
+  /// In en, this message translates to:
+  /// **'This holds for services of a non-profit association to its members. If your association sells anything else and stays below the limit for small businesses, choose “{answer}” instead.'**
+  String vatAnswerAssociationHolds(String answer);
 
   /// The question about VAT on the legal identity form: vatAnswerCharges
   ///

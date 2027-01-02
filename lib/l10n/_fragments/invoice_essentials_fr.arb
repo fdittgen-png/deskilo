@@ -107,6 +107,7 @@
   "flatRateAssociations": "Celui des associations (art. 86 du décret législatif 117/2017)",
   "flatRateAssociationsHint": "L’art. 86 concerne les organisations de bénévoles et les associations de promotion sociale inscrites qui l’ont choisi. Décidez-en avec votre conseil : l’application ne le vérifie pas.",
   "vatAnswerPrints": "Sans TVA, vos factures indiquent : {text}",
+  "vatAnswerAssociationHolds": "Cela vaut pour les services d'une association à but non lucratif à ses membres. Si votre association vend autre chose et reste sous le seuil des petites entreprises, choisissez plutôt « {answer} ».",
   "vatAnswerOtherText": "Utiliser un autre texte",
   "legalIdentityLegalIdNamed": "Numéro d’immatriculation ({name})",
   "invoiceMissingSellerRegime": "La situation de l’entreprise au regard de la TVA : une réponse à choisir parmi trois",

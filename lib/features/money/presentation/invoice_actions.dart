@@ -126,3 +126,7 @@ String sellerKindHere(WidgetRef ref, {String? legalFormCode, bool watch = true})
     associationBusiness: watch ? ref.watch(businessIsAssociationProvider) : ref.read(businessIsAssociationProvider),
   );
 }
+
+/// Whether the current business is stored as an association, which is what an invoice freezes.
+bool storedAsAssociation(WidgetRef ref) =>
+    InvoiceLegal.fromJson(ref.watch(currentWorkspaceProvider).value?.invoiceLegal ?? const {}).isAssociation;
