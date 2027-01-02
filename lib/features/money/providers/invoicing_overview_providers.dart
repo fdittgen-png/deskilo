@@ -83,7 +83,7 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
     );
   }
   final period = previousPeriodOf(today);
-  final (:toInvoice, :unchecked) = await _toInvoice(ref, workspaceId, period, invoices);
+  final (:toInvoice, :unchecked, charges: _) = await _toInvoice(ref, workspaceId, period, invoices);
 
   final replacedIds = {
     for (final invoice in invoices) ?invoice.replacesInvoiceId,
@@ -115,16 +115,20 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
   return (period: period, toInvoice: toInvoice, open: open, unchecked: unchecked);
 }
 
+/// What a month still has to invoice: the people as the billing assistant lists them, what each of them was charged
+/// without the credits beside it (by member, only where there is a charge), and whose bill could not be read.
+typedef MonthToInvoice = ({List<ToInvoiceEntry> toInvoice, Map<String, int> charges, Set<String> unchecked});
+
 /// What of a month is still to invoice, as the billing assistant lists it, for a page that asks about one month.
 final monthToInvoiceProvider = FutureProvider.autoDispose
-    .family<({List<ToInvoiceEntry> toInvoice, Set<String> unchecked}), ({String workspaceId, String period})>(
+    .family<MonthToInvoice, ({String workspaceId, String period})>(
       (ref, month) async => _toInvoice(ref, month.workspaceId, month.period, await ref.watch(invoicesProvider.future)),
       name: 'monthToInvoiceProvider',
     );
 
 /// What of [period] is still to invoice in the business [workspaceId], member by member and for who left, by name; and
 /// whose bill could not be read, never taken for nothing to bill.
-Future<({List<ToInvoiceEntry> toInvoice, Set<String> unchecked})> _toInvoice(
+Future<MonthToInvoice> _toInvoice(
   Ref ref,
   String workspaceId,
   String period,
@@ -170,7 +174,13 @@ Future<({List<ToInvoiceEntry> toInvoice, Set<String> unchecked})> _toInvoice(
           wasMember: (until: person.until),
         ),
   ]..sort((a, b) => compareNames(a.name, b.name));
-  return (toInvoice: toInvoice, unchecked: unchecked);
+  final charges = {
+    for (final MapEntry(key: id, value: bill) in bills.entries)
+      if (bill.line case final line? when line.chargesCents > 0) id: line.chargesCents,
+    for (final (:person, :bill) in left)
+      if (bill.line case final line? when line.chargesCents > 0) person.memberId: line.chargesCents,
+  };
+  return (toInvoice: toInvoice, charges: charges, unchecked: unchecked);
 }
 
 /// Reads a provider once, as a widget and a container both offer it.

@@ -25,13 +25,13 @@ List<String> monthsOf(ClosingDays days) => [
 ];
 
 /// The fees and uses of the months of a period that no invoice holds: cents for people, and not known when a bill of them
-/// could not be read.
+/// could not be read. A credit, such as an expense to pay back, takes nothing away: it would hide the fee of somebody else.
 final closingOpenFeesProvider = FutureProvider.autoDispose
     .family<({int people, int cents, bool known}), ClosingDays>((ref, days) async {
   final people = <String>{};
   var cents = 0;
   var known = true;
-  final List<({List<ToInvoiceEntry> toInvoice, Set<String> unchecked})> months;
+  final List<MonthToInvoice> months;
   try {
     months = await Future.wait([
       for (final period in monthsOf(days))
@@ -42,8 +42,8 @@ final closingOpenFeesProvider = FutureProvider.autoDispose
     return (people: 0, cents: 0, known: false);
   }
   for (final month in months) {
-    people.addAll(month.toInvoice.map((e) => e.memberId));
-    cents += month.toInvoice.fold(0, (sum, e) => sum + e.totalCents);
+    people.addAll(month.charges.keys);
+    cents += month.charges.values.fold(0, (sum, e) => sum + e);
     known = known && month.unchecked.isEmpty;
   }
   return (people: people.length, cents: cents, known: known);

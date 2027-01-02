@@ -16,6 +16,7 @@ import 'package:deskilo/features/money/presentation/invoicing/invoice_details_se
 import 'package:deskilo/features/money/presentation/invoicing/invoice_month_flow.dart';
 import 'package:deskilo/features/money/presentation/report_facts_of.dart' show invoicePrintPeopleOf;
 import 'package:deskilo/features/money/presentation/widgets/invoice_form_sheet.dart';
+import 'package:deskilo/features/money/providers/closing_warnings_provider.dart';
 import 'package:deskilo/features/money/providers/invoicing_overview_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -295,6 +296,20 @@ void main() {
     );
     expect(find.byKey(const ValueKey('invoice-preview-invoiced')), findsOneWidget);
     expect(_on(tester, _submit), isFalse);
+  });
+
+  testWidgets('before a period is closed a credit hides no fee: 100.00 open for Anna, nothing for Ben', (tester) async {
+    // Anna's 100.00 stand beside 87.50 of expense, and Ben has 87.50 of expense alone: together -75.00.
+    final money = _Money()
+      ..lines['m-anna'] = const [_fee, _expense]
+      ..lines['m-ben'] = const [_expense];
+    final days = (workspaceId: 'ws-1', from: DateTime(2026, 11), to: DateTime(2026, 11, 30));
+    AsyncValue<Object?>? open;
+    await _pump(tester, money, Consumer(builder: (context, ref, _) {
+      open = ref.watch(closingOpenFeesProvider(days));
+      return const SizedBox();
+    }));
+    expect(open?.value, (people: 1, cents: 10000, known: true));
   });
 
   testWidgets('a month with an expense alone is offered and issued: 87.50 come back to the customer', (tester) async {

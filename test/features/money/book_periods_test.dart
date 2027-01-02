@@ -297,7 +297,7 @@ void main() {
     await openWith(tester, repo, [
       monthToInvoiceProvider.overrideWith((ref, month) async {
         asked.add(month.period);
-        return (toInvoice: [fee('anna', 10000), fee('ben', 5000)], unchecked: <String>{});
+        return (toInvoice: [fee('anna', 10000), fee('ben', 5000)], charges: {'anna': 10000, 'ben': 5000}, unchecked: <String>{});
       }),
       closingDifferencesProvider.overrideWith((ref, days) async => (count: 4, known: true)),
     ]);
@@ -311,7 +311,7 @@ void main() {
 
   testWidgets('what could not be read is unknown, never nothing', (tester) async {
     await openWith(tester, FakeBookPeriodRepository(today: _today), [
-      monthToInvoiceProvider.overrideWith((ref, month) async => (toInvoice: <ToInvoiceEntry>[], unchecked: {'anna'})),
+      monthToInvoiceProvider.overrideWith((ref, month) async => (toInvoice: <ToInvoiceEntry>[], charges: <String, int>{}, unchecked: {'anna'})),
       closingDifferencesProvider.overrideWith((ref, days) async => (count: 0, known: false)),
     ]);
     expect(find.byKey(const ValueKey('book-period-open')), findsNothing);
@@ -321,7 +321,7 @@ void main() {
 
   testWidgets('a month with nothing open warns of nothing', (tester) async {
     await openWith(tester, FakeBookPeriodRepository(today: _today), [
-      monthToInvoiceProvider.overrideWith((ref, month) async => (toInvoice: <ToInvoiceEntry>[], unchecked: <String>{})),
+      monthToInvoiceProvider.overrideWith((ref, month) async => (toInvoice: <ToInvoiceEntry>[], charges: <String, int>{}, unchecked: <String>{})),
       closingDifferencesProvider.overrideWith((ref, days) async => (count: 0, known: true)),
     ]);
     expect(find.byIcon(Icons.warning_amber_outlined), findsNothing);

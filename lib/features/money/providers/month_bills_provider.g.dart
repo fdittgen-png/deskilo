@@ -64,7 +64,7 @@ final class MonthBillsProvider
   }
 }
 
-String _$monthBillsHash() => r'e503bb7a45d4413f0c58fed3aea78e5b15900854';
+String _$monthBillsHash() => r'5bda626e73b0f8bae766c7d6d2350b35b13d6c1f';
 
 /// The bills of [period] in the business [workspaceId], each kept until another part of the month is left to invoice,
 /// the business changes, changes may have been missed, or [forget] or [forgetChanged] drops it.

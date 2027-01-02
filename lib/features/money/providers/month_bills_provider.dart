@@ -16,9 +16,10 @@ import 'money_workspace_seam.dart';
 
 part 'month_bills_provider.g.dart';
 
-/// One person's month: [line] is what of it is still to invoice, null when nothing is. A bill that was not [checked]
+/// One person's month: [line] is what of it is still to invoice, null when nothing is; its chargesCents leave out the
+/// credits that take its total down. A bill that was not [checked]
 /// could not be read, and never means "nothing to bill".
-typedef MonthBill = ({bool checked, ({int totalCents, InvoiceKind kind})? line});
+typedef MonthBill = ({bool checked, ({int totalCents, int chargesCents, InvoiceKind kind})? line});
 
 /// The sign that an entry of an account or a booking changed, which can change a bill: it holds nothing and is renewed
 /// by the change feed and by this app's own writes. Who reads it asks nothing of the server.
@@ -176,10 +177,12 @@ class MonthBills extends _$MonthBills {
 
   /// What of [bill] is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
   /// usage, and never proposes the subscription again.
-  static ({int totalCents, InvoiceKind kind})? _lineOf(InvoicePreview? bill, InvoiceKind kind) {
+  static ({int totalCents, int chargesCents, InvoiceKind kind})? _lineOf(InvoicePreview? bill, InvoiceKind kind) {
     if (bill == null) return null;
     final part = billPartOf(bill, kind);
-    return part.lines.isEmpty ? null : (totalCents: part.totalCents, kind: kind);
+    if (part.lines.isEmpty) return null;
+    final charges = part.lines.where((l) => l.amountCents > 0).fold<int>(0, (sum, l) => sum + l.amountCents + l.taxCents);
+    return (totalCents: part.totalCents, chargesCents: charges, kind: kind);
   }
 
   /// Drops the bills of [memberIds], members or who left: the next [read] asks for them.
