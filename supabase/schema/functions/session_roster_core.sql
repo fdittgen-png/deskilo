@@ -13,7 +13,8 @@ declare
                                                         or public.has_permission(p_workspace_id, 'manageServices'));
 begin
   select * into v_s from public.sessions s where s.workspace_id = p_workspace_id and s.id = p_session_id;
-  if v_s.id is null or v_s.state not in ('scheduled', 'completed') then
+  if v_s.id is null or (v_s.state not in ('scheduled', 'completed')
+       and not (v_money and v_s.state = 'cancelled' and public.session_cancelled_owed(p_workspace_id, v_s.id) <> '{}'::jsonb)) then
     perform public.refuse('DKO14', '{"reason": "unknown"}'::jsonb, 'no such session');
   end if;
   return jsonb_build_object(
@@ -34,6 +35,6 @@ begin
         from public.session_bookings b join public.members m on m.id = b.member_id
        where b.workspace_id = p_workspace_id and b.session_id = v_s.id
          and b.state in ('booked', 'held', 'attended', 'no_show')), '[]'::jsonb))
-    || case when v_money then public.session_course_owed(p_workspace_id, v_s.id) else '{}'::jsonb end;
+    || case when v_money then public.session_course_owed(p_workspace_id, v_s.id) || public.session_cancelled_owed(p_workspace_id, v_s.id) else '{}'::jsonb end;
 end;
 $function$

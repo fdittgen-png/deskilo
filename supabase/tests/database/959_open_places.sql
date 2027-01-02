@@ -283,7 +283,7 @@ insert into public.session_bookings (id, workspace_id, session_id, member_id, st
   (pg_temp.u(802), pg_temp.u(101), pg_temp.u(703), pg_temp.u(205), 'attended');
 select is(pg_temp.open_of(702), '0 0', 'a place booked before the class had a price stays free');
 select is(pg_temp.settle(1, 1220, pg_temp.u(801), 'invoice'), 'ERR DKO14 nothing_open', 'and is never charged');
-select is(pg_temp.open_of(703), '0 0', 'an appointment is invoiced on its own path');
+select is(pg_temp.open_of(703), '1 6000', 'an attended appointment owes its price, as a class does');
 
 -- ── a no-show costs what the rules say ──
 insert into public.session_rule_versions (workspace_id, service_id, version, rules) values

@@ -18,8 +18,9 @@ begin
       select b.id, s.id as session_id, s.starts_at, s.currency
         from public.session_bookings b
         join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
-       where b.workspace_id = p_workspace_id and b.state in ('booked', 'attended', 'no_show')
-         and s.offered_price_minor > 0 and s.state in ('scheduled', 'completed') -- the sessions that have a roster
+       where b.workspace_id = p_workspace_id and s.offered_price_minor > 0
+         and ((b.state in ('booked', 'attended', 'no_show') and s.state in ('scheduled', 'completed'))
+              or (b.state = 'cancelled' and b.cancelled_late and s.origin = 'appointment')) -- the sessions that have a roster
          and not (b.paid_kind is not distinct from 'session_entitlement'
                   and exists (select 1 from public.session_entitlement_uses u where u.id = b.paid_ref))),
     owed as materialized (
