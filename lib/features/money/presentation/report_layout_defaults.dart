@@ -76,6 +76,13 @@ LetterStrings _letterStringsOf(AppLocalizations l10n, {bool salesTax = false}) =
       remaining: l10n.billInvoiceRemaining,
       paymentReference: l10n.invoicePdfPaymentReference,
       memberNumber: l10n.memberNumberLabel,
+      unitNet: l10n.reportColUnitNet,
+      lineNet: l10n.reportColLineNet,
+      totalGross: l10n.invoicePdfTotalGross,
+      supplied: l10n.invoicePdfSupplied('{{ period }}'),
+      correctsOf: l10n.invoicePdfCorrectsOf('{{ corrected_number }}', '{{ corrected_issued }}'),
+      corrects: l10n.invoicePdfCorrects('{{ corrected_number }}'),
+      newDeadline: l10n.reminderPdfNewDeadline('{{ new_deadline }}'),
     );
 
 /// The line under the title of a letter whose body is the bands': the member, the period and the day it is dated, each
@@ -138,7 +145,7 @@ String? resolveLayoutXmlFor({
   };
   final content = '## $heading\n'
       '${_underTitle(reminder: kind.isReminder)}\n'
-      '${kind.document == ReportDocument.status ? '{{ status_from }} → {{ status_to }}' : ''}'
+      '${kind.document == ReportDocument.status ? '{{ status_from }} – {{ status_to }}' : ''}'
       '\n\n${bands.body}\n\n${_withoutLetterFooter(bands.footer)}';
   final body = content.replaceAll('&', '&amp;')
       .replaceAll('<', '&lt;').replaceAll('>', '&gt;');

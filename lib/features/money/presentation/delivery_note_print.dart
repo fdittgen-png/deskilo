@@ -8,6 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuanti
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/files/file_names.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/delivery_facts.dart';
@@ -95,7 +96,7 @@ class DeliveryNotePrint {
       ref,
       keyPrefix: 'delivery-note-print',
       logMessage: 'delivery note pdf failed',
-      document: SheetDocument.letter(ref, letter, fileName: 'delivery-note-$source-${delivery.id.split('-').first}.pdf'),
+      document: SheetDocument.letter(ref, letter, fileName: paperFileName(l10n.reportDocDeliveryNoteTitle(source), customer: customer.name, day: delivery.deliveredAt)),
     );
   });
 }

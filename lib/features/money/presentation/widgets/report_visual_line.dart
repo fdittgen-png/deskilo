@@ -45,6 +45,9 @@ class ReportVisualLine {
     if (trimmed == '|||') {
       return ReportVisualLine(ReportLineKind.columnsSplit, '');
     }
+    if (trimmed.startsWith('### ')) {
+      return ReportVisualLine(ReportLineKind.section, trimmed.substring(4).trim());
+    }
     if (trimmed.startsWith('## ')) {
       return ReportVisualLine(
           ReportLineKind.section, trimmed.substring(3).trim());

@@ -166,8 +166,10 @@ void main() {
     IconButton undo() => tester
         .widget<IconButton>(find.byKey(const ValueKey('report-designer-undo')));
     expect(undo().onPressed, isNull);
-    expect(await markupOf(tester, 'header'), contains('{{ number }}'));
+    // the letterhead stands alone in the header, the number in the body
+    expect(await markupOf(tester, 'header'), contains('{{ workspace }}'));
     final standard = await markupOf(tester, 'body');
+    expect(standard, contains('{{ number }}'));
 
     await pickPreset(tester, 'simple');
     expect(undo().onPressed, isNotNull);
@@ -267,26 +269,26 @@ void main() {
     await pumpInvoices(tester, money: await seededMoney());
     await openEditor(tester);
     await reset(tester);
-    // Line 1 of the facture layout is the title.
+    // Line 0 of the facture layout is the title.
     await tester.ensureVisible(
-        find.byKey(const ValueKey('visual-header-line-1')));
-    await tester.tap(find.byKey(const ValueKey('visual-header-line-1')));
+        find.byKey(const ValueKey('visual-header-line-0')));
+    await tester.tap(find.byKey(const ValueKey('visual-header-line-0')));
     await tester.pumpAndSettle();
     final field = tester
-        .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('visual-header-field-1')), matching: find.byType(TextField), matchRoot: true));
+        .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('visual-header-field-0')), matching: find.byType(TextField), matchRoot: true));
     expect(field.style?.fontSize, ReportPage.heading.fontSize);
     expect(field.style?.fontFamily, ReportPage.fontFamily);
 
-    await tester.tap(find.byKey(const ValueKey('visual-header-insert-1')));
+    await tester.tap(find.byKey(const ValueKey('visual-header-insert-0')));
     await tester.pumpAndSettle();
     await tester
-        .tap(find.byKey(const ValueKey('visual-header-insert-1-section')));
+        .tap(find.byKey(const ValueKey('visual-header-insert-0-section')));
     await tester.pumpAndSettle();
     // The new element is selected, a section, right below.
-    expect(find.byKey(const ValueKey('visual-header-field-2')), findsOneWidget);
+    expect(find.byKey(const ValueKey('visual-header-field-1')), findsOneWidget);
     await tester.enterText(
-        find.byKey(const ValueKey('visual-header-field-2')), 'Billed to ');
-    await tester.tap(find.byKey(const ValueKey('visual-header-fields-2')));
+        find.byKey(const ValueKey('visual-header-field-1')), 'Billed to ');
+    await tester.tap(find.byKey(const ValueKey('visual-header-fields-1')));
     await tester.pumpAndSettle();
     await tester.enterText(
         find.byKey(const ValueKey('report-fields-search')), 'memb');
@@ -294,7 +296,7 @@ void main() {
     expect(find.byKey(const ValueKey('report-field-number')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('report-field-member')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('visual-header-done-2')));
+    await tester.tap(find.byKey(const ValueKey('visual-header-done-1')));
     await tester.pumpAndSettle();
     expect(await markupOf(tester, 'header'), contains('## Billed to {{ member }}'));
   });
@@ -360,6 +362,8 @@ void main() {
     await tester.pumpAndSettle();
     // The new image element is selected with its controls.
     expect(_keyPrefix('visual-header-image-size-'), findsOneWidget);
+    await tester.ensureVisible(find.text('Large'));
+    await tester.pump();
     await tester.tap(find.text('Large'));
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.format_align_center));

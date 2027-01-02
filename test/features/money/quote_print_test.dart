@@ -201,7 +201,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(opened.shared, hasLength(1));
-    expect(opened.shared.single.name, 'quote-QUO-0001.pdf');
+    expect(opened.shared.single.name, 'quote-quo-0001-atelier-lumi-2026-05-08.pdf');
     expect(String.fromCharCodes(opened.shared.single.bytes.take(5)), '%PDF-');
   });
 
@@ -239,6 +239,7 @@ void main() {
       price: (text) => text,
       percent: (p) => '${p.toStringAsFixed(0)} %',
       unitQuantity: (_, _) => null,
+      minorPerMajor: 100,
     );
 
     CustomerQuote quoteOf() {

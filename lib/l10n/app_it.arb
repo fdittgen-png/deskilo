@@ -16848,12 +16848,14 @@
   "invoicePdfAnnex": "Allegato — dettagli",
   "invoicePdfAttendance": "Presenze",
   "invoicePdfBilledTo": "Intestata a",
-  "invoicePdfBuyerReference": "Servizio",
+  "invoicePdfBuyerReference": "Il Suo riferimento",
   "@invoicePdfBuyerReference": {
     "description": "#922 chorus pro: invoicePdfBuyerReference"
   },
   "invoicePdfCharges": "Addebiti",
   "invoicePdfCopy": "Copia",
+  "invoicePdfCorrects": "Nota di credito sulla fattura {number}",
+  "invoicePdfCorrectsOf": "Nota di credito sulla fattura {number} del {day}",
   "invoicePdfCreditNote": "Nota di credito",
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
@@ -16882,7 +16884,7 @@
   "invoicePdfPayments": "Pagamenti",
   "invoicePdfProforma": "Proforma",
   "invoicePdfProformaNamed": "Proforma {name}",
-  "invoicePdfPurchaseOrder": "Riferimento d'ordine",
+  "invoicePdfPurchaseOrder": "Il Suo ordine",
   "@invoicePdfPurchaseOrder": {
     "description": "#922 chorus pro: invoicePdfPurchaseOrder"
   },
@@ -16907,7 +16909,9 @@
   "@invoicePdfSubtotal": {
     "description": "#2362 sales tax: invoicePdfSubtotal"
   },
+  "invoicePdfSupplied": "Consegna o prestazione: {period}",
   "invoicePdfTitle": "Fattura",
+  "invoicePdfTotalGross": "Totale IVA inclusa",
   "invoicePdfVoidedOn": "ERRATA — annullata il {date}",
   "invoicePickMember": "Scelga un membro per vedere cosa ha registrato il suo mese.",
   "invoicePreviewUnavailable": "L’anteprima non è stata letta, quindi non viene mostrato nulla e nulla può essere emesso. Cambi mese o riprovi.",
@@ -28187,6 +28191,7 @@
   "reminderPdfDaysOpen": "Aperta da",
   "reminderPdfDaysOpenLine": "{days, plural, one{Aperta da {days} giorno} other{Aperta da {days} giorni}}",
   "reminderPdfLevelLabel": "Livello di sollecito",
+  "reminderPdfNewDeadline": "La preghiamo di pagare entro il {day}.",
   "reminderPdfOpeningFirm": "nonostante il nostro sollecito precedente, la fattura qui sotto risulta ancora non pagata. La preghiamo di saldare l'importo senza indugio.",
   "reminderPdfOpeningFriendly": "questo è un promemoria amichevole: la fattura qui sotto è ancora aperta. Probabilmente una semplice svista — nessun problema.",
   "reminderPdfTitleFirm": "Sollecito",
@@ -28483,6 +28488,7 @@
   "@reportCoaTitle": {
     "description": "#671 - report document text (reportCoaTitle)"
   },
+  "reportColLineNet": "Totale IVA esclusa",
   "reportColQty": "Qtà",
   "@reportColQty": {
     "description": "French facture layout: line-table column headers (#482)"
@@ -28491,6 +28497,7 @@
   "@reportColTotal": {
     "description": "French facture layout: line-table column headers (#482)"
   },
+  "reportColUnitNet": "Prezzo unit. IVA esclusa",
   "reportColUnitPrice": "Prezzo unit.",
   "@reportColUnitPrice": {
     "description": "French facture layout: line-table column headers (#482)"

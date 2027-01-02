@@ -16,6 +16,7 @@ import 'package:deskilo/features/money/domain/goods_delivery.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/presentation/customer_statement_period_print.dart';
 import 'package:deskilo/features/money/presentation/customer_statement_print.dart';
 import 'package:deskilo/features/money/presentation/delivery_note_print.dart';
 import 'package:deskilo/features/money/presentation/order_print.dart';
@@ -106,6 +107,11 @@ final businessLetters = <String, BusinessLetter>{
     prefix: 'customer-statement',
     open: (context, ref) => CustomerStatementPrint(context, ref).show(workspaceId: 'ws-1', customerId: 'c-1'),
   ),
+  'customer_statement_period': (
+    prefix: 'customer-statement-period',
+    open: (context, ref) => CustomerStatementPeriodPrint(context, ref).printPeriod(
+      workspaceId: 'ws-1', customerId: 'c-1', from: DateTime(2026, 9), to: DateTime(2026, 11, 30)),
+  ),
 };
 
 /// The server's answer about what the customer still owes: one invoice.
@@ -129,7 +135,8 @@ class _Statements implements CustomerStatementReader {
 
   @override
   Future<CustomerStatementPeriod> period(String workspaceId, String memberId, DateTime from, DateTime to) async =>
-      CustomerStatementPeriod(memberId: memberId, from: from, to: to);
+      CustomerStatementPeriod(memberId: memberId, from: from, to: to,
+          currencies: const [PeriodCurrency(currency: 'EUR', openingCents: 0, closingCents: 6000)]);
 }
 
 /// The invoice that tells in which language the customer is written to.
@@ -144,7 +151,8 @@ final _invoice = Invoice(
 
 /// The French business; [standard] switches the standard letter on, and
 /// [paper] is the paper it chose for its letters.
-Workspace letterBusiness({bool standard = false, bool development = false, String? paper}) => Workspace(
+Workspace letterBusiness({bool standard = false, bool development = false, String? paper, Map<String, dynamic> payment = const {}}) => Workspace(
+  paymentInstructions: payment,
   id: 'ws-1', name: 'Atelier du Port', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris',
   inviteCode: '', defaultLocale: 'fr', environment: development ? 'dev' : 'prod', paper: paper,
   featureFlags: {
@@ -155,13 +163,15 @@ Workspace letterBusiness({bool standard = false, bool development = false, Strin
 
 /// An empty page of a business that designed [template] and uploaded
 /// [pictures], and what it hands to the person's other apps. It issued one
-/// invoice unless [invoiced] says otherwise.
+/// invoice unless [invoiced] says otherwise, or [invoices] are its invoices; [payment] is the account it is paid into.
 Future<({BuildContext context, WidgetRef ref, List<({List<int> bytes, String name})> shared})> pumpLetterBusiness(
   WidgetTester tester, {
   InvoicePdfTemplate template = InvoicePdfTemplate.empty,
   bool standard = false,
   bool development = false,
   bool invoiced = true,
+  List<Invoice>? invoices,
+  Map<String, dynamic> payment = const {},
   String? paper,
   Map<String, Uint8List> pictures = const {},
   List<Override> overrides = const [],
@@ -186,9 +196,9 @@ Future<({BuildContext context, WidgetRef ref, List<({List<int> bytes, String nam
         },
       ),
       currentWorkspaceProvider.overrideWith(
-          (ref) async => letterBusiness(standard: standard, development: development, paper: paper)),
+          (ref) async => letterBusiness(standard: standard, development: development, paper: paper, payment: payment)),
       invoicePdfTemplateProvider.overrideWith((ref) async => template),
-      invoicesProvider.overrideWith((ref) async => [if (invoiced) _invoice]),
+      invoicesProvider.overrideWith((ref) async => invoices ?? [if (invoiced) _invoice]),
       invoiceMatchesProvider.overrideWith((ref) async => const <String, InvoiceMatch>{}),
       dunningRulesProvider.overrideWith((ref) async => const DunningRules()),
       purchaseOrdersAsSentProvider.overrideWith((ref, workspaceId) async => [_purchaseOrder]),

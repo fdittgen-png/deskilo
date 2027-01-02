@@ -8,6 +8,7 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/invoice_national_mentions.dart' show documentReasonLine;
 import '../domain/invoice_pdf.dart';
 import '../domain/invoice_report.dart';
+import '../domain/invoice_sales_tax.dart';
 import 'period_label.dart';
 import 'report_strings_l10n.dart' show reportStringsOf;
 
@@ -53,7 +54,7 @@ InvoicePdfStrings invoicePdfStringsOf(
     development: development ? (words.developmentWatermark) : '',
     replaces: words.invoicePdfReplaces,
     description: words.invoicePdfDescription,
-    charges: words.invoicePdfCharges,
+    charges: invoice.isSalesTax ? words.reportColTotal : words.invoicePdfTotalGross,
     payments: words.invoicePdfPayments,
     net: words.vatPdfNet,
     vat: words.vatPdfVat,

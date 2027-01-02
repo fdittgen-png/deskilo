@@ -22,6 +22,7 @@ const _notInTheLetter = {
   'client_name': 'the address window prints the recipient',
   'client_address': 'the address window prints the recipient',
   'member': 'the address window prints the recipient',
+  'address_window': 'no fact but a switch of the bands: the letter has the recipient in the window of every document',
   'coa_chart_name': 'only the chart of accounts fills it',
   'coa_chart_code': 'only the chart of accounts fills it',
   'country': 'only the chart of accounts fills it',
@@ -46,7 +47,7 @@ const _facts = {
 
 /// Words of the template language that are no names.
 const _words = {
-  'if', 'elsif', 'else', 'endif', 'for', 'endfor', 'in', 'and', 'or', 'not', 'nil', 'true', 'false', 'contains', //
+  'if', 'elsif', 'else', 'endif', 'unless', 'endunless', 'for', 'endfor', 'in', 'and', 'or', 'not', 'nil', 'true', 'false', 'contains', //
 };
 
 /// Every name [template] reads from its data. A field of a row is told with its list (`lines.amount`), whatever the
@@ -132,4 +133,89 @@ void main() {
       expect(wanted.where((fact) => !text!.contains(fact)), isEmpty);
     });
   }
+
+  /// The text of the PDF the letter [layoutXml] prints of [data].
+  Future<String> printed(String layoutXml, Map<String, Object?> data) async {
+    final font = pw.Font.ttf(await rootBundle.load('assets/fonts/Roboto-Regular.ttf'));
+    final bytes = await buildLayoutPdf(
+      document: renderLayoutDocument(layoutXml, data),
+      data: data,
+      documentTitle: 'paper',
+      pageLabel: 'Page',
+      baseFont: font,
+      boldFont: font,
+    );
+    return pdfPageLines(Uint8List.fromList(bytes)).join(' ').replaceAll(RegExp(r'\s+'), ' ');
+  }
+
+  /// An invoice of one desk at 100.00 before tax, with a customer's payment taken off where [paid].
+  Map<String, Object?> invoice({bool vat = true, bool paid = false}) => {
+        'workspace': 'Coworking', 'number': 'F-1', 'issued': '1 Sep', 'period': 'August', 'iban': 'FR76', //
+        'lines': [
+          {
+            'label': 'Desk', 'qty': '2', 'unit_price': '60.00', 'unit_net': '50.00', 'vat_rate': '20 %', 'net': '100.00', //
+            'amount': '120.00', 'group': 'F-0',
+          },
+        ],
+        'has_vat': vat, 'vat_lines': vat, 'net_total': '100.00', 'vat_total': '20.00', //
+        'vat': [
+          if (vat) {'rate': '20 %', 'net': '100.00', 'amount': '20.00'},
+        ],
+        'charges': '120.00', 'taken_off': paid ? '-30.00' : '', 'total': paid ? '90.00' : '120.00',
+      };
+
+  testWidgets('the printed invoice states its lines before tax, and its total with the tax', (tester) async {
+    final text = (await tester.runAsync(() => printed(letterOf('invoice'), invoice())))!;
+    for (final said in [
+      'Supplied: August', 'F-0', 'Unit price excl. VAT', 'Total excl. VAT', '50.00', '20 %', '100.00', 'Total incl. VAT', '120.00', 'IBAN FR76', //
+    ]) {
+      expect(text, contains(said));
+    }
+    expect(text, isNot(contains('60.00')), reason: 'a price with its tax beside one without');
+    expect(text, isNot(contains('Payments')), reason: 'nothing was taken off');
+  });
+
+  testWidgets('without tax the headings are plain; what was paid is taken off the total and leaves the balance', (tester) async {
+    final text = (await tester.runAsync(() => printed(letterOf('invoice'), invoice(vat: false, paid: true))))!;
+    expect(text, isNot(contains('VAT')));
+    for (final said in ['Unit price', 'Total 120.00', 'Payments -30.00', 'Balance due 90.00']) {
+      expect(text, contains(said));
+    }
+  });
+
+  testWidgets('a tax goes by its own name, on an invoice and on a quote', (tester) async {
+    final data = {
+      ...invoice(),
+      'vat': [
+        {'rate': 'QST 9.975 %', 'caption': 'QST 9.975 %', 'net': '100.00', 'amount': '9.98'},
+      ],
+    };
+    for (final kindId in ['invoice', 'quote']) {
+      final text = (await tester.runAsync(() => printed(letterOf(kindId), data)))!;
+      expect(text, contains('QST 9.975 %'), reason: kindId);
+      // the column of the amounts is headed VAT, just before the row of the tax
+      expect(text, isNot(contains(kindId == 'invoice' ? 'VAT VAT QST' : 'VAT QST')), reason: kindId);
+    }
+  });
+
+  testWidgets('a credit note names the invoice it corrects, with its day where it is known, and no account', (tester) async {
+    final data = {...invoice(), 'credit_note': true, 'corrected_number': 'F-9', 'corrected_issued': '3 Aug', 'replaces': 'F-9'};
+    final dated = (await tester.runAsync(() => printed(letterOf('invoice'), data)))!;
+    expect(dated, contains('Credit note on invoice F-9 of 3 Aug'));
+    expect(dated, isNot(contains('IBAN')));
+    expect(dated, isNot(contains('Replaces')), reason: 'said once');
+    final undated = (await tester.runAsync(() => printed(letterOf('invoice'), {...data, 'corrected_issued': ''})))!;
+    expect(undated, contains('Credit note on invoice F-9'));
+    expect(undated, isNot(contains('F-9 of')));
+  });
+
+  testWidgets('a reminder printed without the app says since when, until when and where to pay', (tester) async {
+    final data = {
+      ...invoice(), 'reminder_date': '1 Oct', 'due_date': '15 Sep', 'days_late_text': '16 days late', 'new_deadline': '15 Oct', //
+    };
+    final text = (await tester.runAsync(() => printed(defaultLetterLayoutXml('r1', const LetterStrings()), data)))!;
+    for (final said in ['Due on 15 Sep · 16 days late', 'Please pay by 15 Oct at the latest.', 'IBAN FR76']) {
+      expect(text, contains(said));
+    }
+  });
 }

@@ -30,6 +30,7 @@ class InvoicePdfRequest {
     required this.lineText,
     required this.activityText,
     required this.dateLabel,
+    this.dayText = _asStored,
     required this.baseFont,
     required this.boldFont,
     this.periodLabel = '',
@@ -57,6 +58,13 @@ class InvoicePdfRequest {
   final String Function(InvoiceLine line) lineText;
   final String Function(InvoiceDetailEntry entry) activityText;
   final String dateLabel;
+
+  /// A day of the annex, stored as 2027-01-04, as the document writes its days.
+  final String Function(String day) dayText;
+
+  /// A day left as it is stored, for a caller that gives no words for it.
+  static String _asStored(String day) => day;
+
   final pw.Font baseFont;
   final pw.Font boldFont;
 

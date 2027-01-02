@@ -16848,12 +16848,14 @@
   "invoicePdfAnnex": "Anhang — Details",
   "invoicePdfAttendance": "Check-ins",
   "invoicePdfBilledTo": "Rechnung an",
-  "invoicePdfBuyerReference": "Dienststelle",
+  "invoicePdfBuyerReference": "Ihre Referenz",
   "@invoicePdfBuyerReference": {
     "description": "#922 chorus pro: invoicePdfBuyerReference"
   },
   "invoicePdfCharges": "Posten",
   "invoicePdfCopy": "Kopie",
+  "invoicePdfCorrects": "Gutschrift zur Rechnung {number}",
+  "invoicePdfCorrectsOf": "Gutschrift zur Rechnung {number} vom {day}",
   "invoicePdfCreditNote": "Gutschrift",
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
@@ -16882,7 +16884,7 @@
   "invoicePdfPayments": "Zahlungen",
   "invoicePdfProforma": "Proforma",
   "invoicePdfProformaNamed": "Proforma {name}",
-  "invoicePdfPurchaseOrder": "Auftragsreferenz",
+  "invoicePdfPurchaseOrder": "Ihre Bestellung",
   "@invoicePdfPurchaseOrder": {
     "description": "#922 chorus pro: invoicePdfPurchaseOrder"
   },
@@ -16907,7 +16909,9 @@
   "@invoicePdfSubtotal": {
     "description": "#2362 sales tax: invoicePdfSubtotal"
   },
+  "invoicePdfSupplied": "Leistung: {period}",
   "invoicePdfTitle": "Rechnung",
+  "invoicePdfTotalGross": "Gesamt inkl. MwSt.",
   "invoicePdfVoidedOn": "FEHLERHAFT — storniert am {date}",
   "invoicePickMember": "Ein Mitglied wählen, um zu sehen, was dieser Monat erfasst hat.",
   "invoicePreviewUnavailable": "Die Vorschau konnte nicht gelesen werden, daher wird nichts angezeigt und nichts kann ausgestellt werden. Monat wechseln oder erneut versuchen.",
@@ -28187,6 +28191,7 @@
   "reminderPdfDaysOpen": "Offen seit",
   "reminderPdfDaysOpenLine": "{days, plural, one{Offen seit {days} Tag} other{Offen seit {days} Tagen}}",
   "reminderPdfLevelLabel": "Mahnstufe",
+  "reminderPdfNewDeadline": "Bitte zahlen Sie bis spätestens {day}.",
   "reminderPdfOpeningFirm": "trotz unserer vorherigen Mahnung ist die untenstehende Rechnung weiterhin unbezahlt. Bitte begleichen Sie den Betrag umgehend.",
   "reminderPdfOpeningFriendly": "dies ist eine freundliche Erinnerung: die untenstehende Rechnung ist noch offen. Sicher nur übersehen — kein Problem.",
   "reminderPdfTitleFirm": "Mahnung",
@@ -28483,6 +28488,7 @@
   "@reportCoaTitle": {
     "description": "#671 - report document text (reportCoaTitle)"
   },
+  "reportColLineNet": "Gesamt netto",
   "reportColQty": "Menge",
   "@reportColQty": {
     "description": "French facture layout: line-table column headers (#482)"
@@ -28491,6 +28497,7 @@
   "@reportColTotal": {
     "description": "French facture layout: line-table column headers (#482)"
   },
+  "reportColUnitNet": "Einzelpreis netto",
   "reportColUnitPrice": "Einzelpreis",
   "@reportColUnitPrice": {
     "description": "French facture layout: line-table column headers (#482)"

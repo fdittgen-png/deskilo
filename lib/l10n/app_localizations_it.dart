@@ -33828,13 +33828,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoicePdfBilledTo => 'Intestata a';
 
   @override
-  String get invoicePdfBuyerReference => 'Servizio';
+  String get invoicePdfBuyerReference => 'Il Suo riferimento';
 
   @override
   String get invoicePdfCharges => 'Addebiti';
 
   @override
   String get invoicePdfCopy => 'Copia';
+
+  @override
+  String invoicePdfCorrects(String number) {
+    return 'Nota di credito sulla fattura $number';
+  }
+
+  @override
+  String invoicePdfCorrectsOf(String number, String day) {
+    return 'Nota di credito sulla fattura $number del $day';
+  }
 
   @override
   String get invoicePdfCreditNote => 'Nota di credito';
@@ -33908,7 +33918,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get invoicePdfPurchaseOrder => 'Riferimento d\'ordine';
+  String get invoicePdfPurchaseOrder => 'Il Suo ordine';
 
   @override
   String get invoicePdfReplaces => 'Sostituisce';
@@ -33941,7 +33951,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoicePdfSubtotal => 'Subtotale';
 
   @override
+  String invoicePdfSupplied(String period) {
+    return 'Consegna o prestazione: $period';
+  }
+
+  @override
   String get invoicePdfTitle => 'Fattura';
+
+  @override
+  String get invoicePdfTotalGross => 'Totale IVA inclusa';
 
   @override
   String invoicePdfVoidedOn(String date) {
@@ -59177,6 +59195,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reminderPdfLevelLabel => 'Livello di sollecito';
 
   @override
+  String reminderPdfNewDeadline(String day) {
+    return 'La preghiamo di pagare entro il $day.';
+  }
+
+  @override
   String get reminderPdfOpeningFirm =>
       'nonostante il nostro sollecito precedente, la fattura qui sotto risulta ancora non pagata. La preghiamo di saldare l\'importo senza indugio.';
 
@@ -59678,10 +59701,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportCoaTitle => 'Piano dei conti — anteprima';
 
   @override
+  String get reportColLineNet => 'Totale IVA esclusa';
+
+  @override
   String get reportColQty => 'Qtà';
 
   @override
   String get reportColTotal => 'Totale';
+
+  @override
+  String get reportColUnitNet => 'Prezzo unit. IVA esclusa';
 
   @override
   String get reportColUnitPrice => 'Prezzo unit.';

@@ -32,7 +32,6 @@ import '../../domain/bank/bank_statement_check.dart';
 import '../../providers/bank_statement_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/money_workspace_seam.dart' show memberNamesProvider;
-import '../bank_reconciliation_words.dart';
 import 'bank_batch_dialog.dart';
 import 'bank_candidates_pane.dart';
 import 'bank_line_decisions.dart';
@@ -263,7 +262,6 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
               statementId: widget.statement.id,
               title: l10n.bankReconTitle,
               errorText: l10n.bankStatementsLoadFailed,
-              words: bankReconciliationWordsOf(l10n),
             ),
             Expanded(
               child: work.when(

@@ -99,7 +99,7 @@ void main() {
 
     final rows = bankReconciliationReportData(
       report,
-      words: bankReconciliationWordsOf(lookupAppLocalizations(const Locale('en'))),
+      words: bankReconciliationWordsOf(lookupAppLocalizations(const Locale('en')), names: const {}),
       money: (cents, currency) => '$cents',
       date: (day) => 'day',
     )['book_rows']! as List<Map<String, Object?>>;
