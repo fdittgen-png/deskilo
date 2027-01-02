@@ -70802,6 +70802,36 @@ abstract class AppLocalizations {
   /// **'Teachers and suppliers'**
   String get partyLinksAskedTitle;
 
+  /// Under a registration or VAT number whose check digit does not fit: partyNumberDigits
+  ///
+  /// In en, this message translates to:
+  /// **'These digits do not fit together. One of them is probably mistyped.'**
+  String get partyNumberDigits;
+
+  /// Under a VAT number that does not hold the SIREN entered beside it: partyNumberOtherSiren
+  ///
+  /// In en, this message translates to:
+  /// **'This VAT number belongs to another SIREN.'**
+  String get partyNumberOtherSiren;
+
+  /// Under a French postal code of another length: partyNumberPostalCode
+  ///
+  /// In en, this message translates to:
+  /// **'A French postal code has 5 digits.'**
+  String get partyNumberPostalCode;
+
+  /// Under a French registration number of another length: partyNumberSirenLength
+  ///
+  /// In en, this message translates to:
+  /// **'A SIREN has 9 digits, a SIRET has 14.'**
+  String get partyNumberSirenLength;
+
+  /// Under a VAT number; prefix is the country letters it starts with: partyNumberVatForm
+  ///
+  /// In en, this message translates to:
+  /// **'A VAT number that starts with {prefix} has another form. Please check it.'**
+  String partyNumberVatForm(String prefix);
+
   /// The figures on memberships, places and passes, and the lists behind them
   ///
   /// In en, this message translates to:

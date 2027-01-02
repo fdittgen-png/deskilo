@@ -11,11 +11,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/parties/party_number_doubts.dart';
 import '../../../../core/time/business_calendar.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/form_choice_controls.dart' show FieldProblem;
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/radio_row.dart';
+import '../../../../core/ui/party_number_check.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/seller_identity.dart';
 
@@ -256,24 +258,33 @@ class SellerNumberFields extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (showLegalId) ...[
-          AppTextField(
-            key: ValueKey('$keyPrefix-legal-id'),
-            controller: legalId,
-            fieldKey: 'legalId',
-            helper: legalIdHelper,
-            label: name.isEmpty ? l10n.legalIdentityLegalId : l10n.legalIdentityLegalIdNamed(name),
-            help: HelpDot(l10n.helpTopicLegalIdentity, anchor: HelpAnchor.legalLegalId),
+          PartyNumberCheck(
+            number: legalId,
+            doubtOf: (number) => registrationDoubt(number, country: country),
+            child: AppTextField(
+              key: ValueKey('$keyPrefix-legal-id'),
+              controller: legalId,
+              fieldKey: 'legalId',
+              helper: legalIdHelper,
+              label: name.isEmpty ? l10n.legalIdentityLegalId : l10n.legalIdentityLegalIdNamed(name),
+              help: HelpDot(l10n.helpTopicLegalIdentity, anchor: HelpAnchor.legalLegalId),
+            ),
           ),
           if (showVatId) const FormGap(),
         ],
         if (showVatId)
-          AppTextField(
-            key: ValueKey('$keyPrefix-vat-id'),
-            controller: vatId,
-            fieldKey: 'vatId',
-            textCapitalization: TextCapitalization.characters,
-            label: l10n.legalIdentityVatId,
-            help: HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatNumber),
+          PartyNumberCheck(
+            number: vatId,
+            besides: [legalId],
+            doubtOf: (number) => vatNumberDoubt(number, registration: legalId.text, country: country),
+            child: AppTextField(
+              key: ValueKey('$keyPrefix-vat-id'),
+              controller: vatId,
+              fieldKey: 'vatId',
+              textCapitalization: TextCapitalization.characters,
+              label: l10n.legalIdentityVatId,
+              help: HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatNumber),
+            ),
           ),
       ],
     );

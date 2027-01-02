@@ -6,9 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/parties/party_number_doubts.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
+import '../../../../core/ui/party_number_check.dart';
 import '../../domain/clause_rules.dart' show automaticClausesOf;
 import '../../providers/credit_providers.dart' show invoicingBusinessProvider;
 import 'legal_form_field.dart';
@@ -61,15 +63,17 @@ class LegalMentionControllers {
   }
 }
 
-/// The street, postal code and city of the seller.
+/// The street, postal code and city of the seller in [country].
 class LegalAddressFields extends StatelessWidget {
   const LegalAddressFields({
     super.key,
+    required this.country,
     required this.street,
     required this.postalCode,
     required this.city,
   });
 
+  final String country;
   final TextEditingController street;
   final TextEditingController postalCode;
   final TextEditingController city;
@@ -93,12 +97,16 @@ class LegalAddressFields extends StatelessWidget {
         FieldPair(
           firstFlex: 2,
           secondFlex: 3,
-          first: AppTextField(
-            key: const ValueKey('legal-identity-postal-code'),
-            controller: postalCode,
-            fieldKey: 'postalCode',
-            label: l10n.legalIdentityPostalCode,
-            autofillHints: const [AutofillHints.postalCode],
+          first: PartyNumberCheck(
+            number: postalCode,
+            doubtOf: (code) => postalCodeDoubt(code, country: country),
+            child: AppTextField(
+              key: const ValueKey('legal-identity-postal-code'),
+              controller: postalCode,
+              fieldKey: 'postalCode',
+              label: l10n.legalIdentityPostalCode,
+              autofillHints: const [AutofillHints.postalCode],
+            ),
           ),
           second: AppTextField(
             key: const ValueKey('legal-identity-city'),

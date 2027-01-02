@@ -47485,6 +47485,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get partyLinksAskedTitle => 'Enseignants et fournisseurs';
 
   @override
+  String get partyNumberDigits =>
+      'Ces chiffres ne vont pas ensemble. L\'un d\'eux est sans doute mal saisi.';
+
+  @override
+  String get partyNumberOtherSiren =>
+      'Ce numéro de TVA est celui d\'un autre SIREN.';
+
+  @override
+  String get partyNumberPostalCode => 'Un code postal français a 5 chiffres.';
+
+  @override
+  String get partyNumberSirenLength =>
+      'Un SIREN a 9 chiffres, un SIRET en a 14.';
+
+  @override
+  String partyNumberVatForm(String prefix) {
+    return 'Un numéro de TVA qui commence par $prefix a une autre forme. Vérifiez-le.';
+  }
+
+  @override
   String passesEndingClassesLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

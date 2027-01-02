@@ -8,11 +8,13 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../jurisdiction/address_region_draft.dart';
 import '../jurisdiction/installed_postal_layouts.dart';
+import '../parties/party_number_doubts.dart';
 import '../parties/party_values.dart';
 import 'address_region_field.dart';
 import 'country_field.dart';
 import 'form_kit.dart';
 import 'kit/field_pair.dart';
+import 'party_number_check.dart';
 
 /// The widget keys of an address's controls, which the tests and the task recorder drive. [region] is also the field
 /// key its problem is reported under.
@@ -113,7 +115,12 @@ class PostalAddressFields {
       minRoom: FieldPairMetrics.pairMinWidth,
       firstFlex: 2,
       secondFlex: 3,
-      first: _text(keys.postalCode, postalCode, l10n.personalInfoPostalCode, extras, AutofillHints.postalCode),
+      first: PartyNumberCheck(
+        number: fields[postalCode],
+        besides: [fields[country]],
+        doubtOf: (code) => postalCodeDoubt(code, country: fields.text(country)),
+        child: _text(keys.postalCode, postalCode, l10n.personalInfoPostalCode, extras, AutofillHints.postalCode),
+      ),
       second: _text(keys.city, city, l10n.billingCustomerCity, extras, AutofillHints.addressCity),
     ),
     const FormGap.small(),

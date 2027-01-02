@@ -47413,6 +47413,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String get partyLinksAskedTitle => 'Lehrkräfte und Lieferanten';
 
   @override
+  String get partyNumberDigits =>
+      'Diese Ziffern passen nicht zusammen. Eine davon ist wahrscheinlich vertippt.';
+
+  @override
+  String get partyNumberOtherSiren =>
+      'Diese USt-IdNr. gehört zu einer anderen SIREN.';
+
+  @override
+  String get partyNumberPostalCode =>
+      'Eine französische Postleitzahl hat 5 Ziffern.';
+
+  @override
+  String get partyNumberSirenLength =>
+      'Eine SIREN hat 9 Ziffern, eine SIRET 14.';
+
+  @override
+  String partyNumberVatForm(String prefix) {
+    return 'Eine USt-IdNr., die mit $prefix beginnt, hat eine andere Form. Bitte prüfen Sie sie.';
+  }
+
+  @override
   String passesEndingClassesLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

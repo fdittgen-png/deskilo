@@ -47347,6 +47347,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get partyLinksAskedTitle => 'Insegnanti e fornitori';
 
   @override
+  String get partyNumberDigits =>
+      'Queste cifre non vanno d\'accordo. Una è probabilmente sbagliata.';
+
+  @override
+  String get partyNumberOtherSiren => 'Questa partita IVA è di un altro SIREN.';
+
+  @override
+  String get partyNumberPostalCode => 'Un codice postale francese ha 5 cifre.';
+
+  @override
+  String get partyNumberSirenLength =>
+      'Un SIREN ha 9 cifre, un SIRET ne ha 14.';
+
+  @override
+  String partyNumberVatForm(String prefix) {
+    return 'Una partita IVA che inizia con $prefix ha un\'altra forma. La controlli.';
+  }
+
+  @override
   String passesEndingClassesLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

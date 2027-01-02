@@ -23271,6 +23271,31 @@
   "partyLinkIntroTeacher": "Eine Lehrkraft mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Die Verknüpfung sagt, wer die Lehrkraft ist; sie liest nichts und gewährt nichts.",
   "partyLinkShareHours": "Gehaltene Kurse und ihre Stunden mit {business} teilen",
   "partyLinksAskedTitle": "Lehrkräfte und Lieferanten",
+  "partyNumberDigits": "Diese Ziffern passen nicht zusammen. Eine davon ist wahrscheinlich vertippt.",
+  "@partyNumberDigits": {
+    "description": "Under a registration or VAT number whose check digit does not fit: partyNumberDigits"
+  },
+  "partyNumberOtherSiren": "Diese USt-IdNr. gehört zu einer anderen SIREN.",
+  "@partyNumberOtherSiren": {
+    "description": "Under a VAT number that does not hold the SIREN entered beside it: partyNumberOtherSiren"
+  },
+  "partyNumberPostalCode": "Eine französische Postleitzahl hat 5 Ziffern.",
+  "@partyNumberPostalCode": {
+    "description": "Under a French postal code of another length: partyNumberPostalCode"
+  },
+  "partyNumberSirenLength": "Eine SIREN hat 9 Ziffern, eine SIRET 14.",
+  "@partyNumberSirenLength": {
+    "description": "Under a French registration number of another length: partyNumberSirenLength"
+  },
+  "partyNumberVatForm": "Eine USt-IdNr., die mit {prefix} beginnt, hat eine andere Form. Bitte prüfen Sie sie.",
+  "@partyNumberVatForm": {
+    "description": "Under a VAT number; prefix is the country letters it starts with: partyNumberVatForm",
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
   "passesEndingClassesLeft": "{count, plural, one{Noch {count} Kurs} other{Noch {count} Kurse}}",
   "passesEndingColLeft": "Übrig",
   "passesEndingColPass": "Karte",

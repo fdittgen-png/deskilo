@@ -23271,6 +23271,31 @@
   "partyLinkIntroTeacher": "Un enseignant qui a sa propre entreprise sur DesKilo : saisissez le code de liaison que cette entreprise vous a donné ; son administrateur confirme. Le lien dit qui est l’enseignant ; il ne lit rien et n’accorde rien.",
   "partyLinkShareHours": "Partager les cours donnés et leurs heures avec {business}",
   "partyLinksAskedTitle": "Enseignants et fournisseurs",
+  "partyNumberDigits": "Ces chiffres ne vont pas ensemble. L'un d'eux est sans doute mal saisi.",
+  "@partyNumberDigits": {
+    "description": "Under a registration or VAT number whose check digit does not fit: partyNumberDigits"
+  },
+  "partyNumberOtherSiren": "Ce numéro de TVA est celui d'un autre SIREN.",
+  "@partyNumberOtherSiren": {
+    "description": "Under a VAT number that does not hold the SIREN entered beside it: partyNumberOtherSiren"
+  },
+  "partyNumberPostalCode": "Un code postal français a 5 chiffres.",
+  "@partyNumberPostalCode": {
+    "description": "Under a French postal code of another length: partyNumberPostalCode"
+  },
+  "partyNumberSirenLength": "Un SIREN a 9 chiffres, un SIRET en a 14.",
+  "@partyNumberSirenLength": {
+    "description": "Under a French registration number of another length: partyNumberSirenLength"
+  },
+  "partyNumberVatForm": "Un numéro de TVA qui commence par {prefix} a une autre forme. Vérifiez-le.",
+  "@partyNumberVatForm": {
+    "description": "Under a VAT number; prefix is the country letters it starts with: partyNumberVatForm",
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
   "passesEndingClassesLeft": "{count, plural, one{{count} cours restant} other{{count} cours restants}}",
   "passesEndingColLeft": "Reste",
   "passesEndingColPass": "Carte",

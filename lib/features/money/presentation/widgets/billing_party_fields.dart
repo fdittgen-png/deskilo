@@ -6,11 +6,13 @@
 // say the same problems.
 import 'package:flutter/material.dart';
 
+import '../../../../core/parties/party_number_doubts.dart';
 import '../../../../core/parties/party_values.dart';
 import '../../../../core/people/already_here.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../core/ui/party_fields.dart';
+import '../../../../core/ui/party_number_check.dart';
 import '../../../../core/ui/postal_address_fields.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_customer.dart';
@@ -52,6 +54,7 @@ class BillingPartyFields {
       ),
     ),
     start: _start,
+    registrationKey: 'legal',
   );
 
   /// What the EU VAT register filled in, once it was offered.
@@ -139,11 +142,16 @@ class BillingPartyFields {
     ..._person(l10n, enabled),
     if (here != null) AlreadyHereLines(here, reasons: const {'name', 'name_postal_code'}),
     const FormGap(),
-    AppTextField(
-      key: const ValueKey('billing-customer-legal-id'),
-      controller: fields['legal'],
-      label: l10n.billingCustomerLegalId,
-      enabled: enabled,
+    PartyNumberCheck(
+      number: fields['legal'],
+      besides: [fields[PostalAddressFields.country]],
+      doubtOf: (number) => registrationDoubt(number, country: fields.text(PostalAddressFields.country)),
+      child: AppTextField(
+        key: const ValueKey('billing-customer-legal-id'),
+        controller: fields['legal'],
+        label: l10n.billingCustomerLegalId,
+        enabled: enabled,
+      ),
     ),
     if (here != null) AlreadyHereLines(here, reasons: const {'legal_id'}),
   ];

@@ -46959,6 +46959,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get partyLinksAskedTitle => 'Teachers and suppliers';
 
   @override
+  String get partyNumberDigits =>
+      'These digits do not fit together. One of them is probably mistyped.';
+
+  @override
+  String get partyNumberOtherSiren =>
+      'This VAT number belongs to another SIREN.';
+
+  @override
+  String get partyNumberPostalCode => 'A French postal code has 5 digits.';
+
+  @override
+  String get partyNumberSirenLength => 'A SIREN has 9 digits, a SIRET has 14.';
+
+  @override
+  String partyNumberVatForm(String prefix) {
+    return 'A VAT number that starts with $prefix has another form. Please check it.';
+  }
+
+  @override
   String passesEndingClassesLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
