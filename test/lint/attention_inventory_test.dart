@@ -68,6 +68,7 @@ final Map<String, _Row> _inventory = {
     'read for the whole business and no route',
   ),
   'M11': _in('openClassPlaces'),
+  'M19': _in('customerKinds'),
   'M12': _in('goodsProofs'),
   // What stopped halfway outside DesKilo.
   'M13': _in('cardPayments'),

@@ -37,12 +37,13 @@ const _askedByTwoParts = {'GET /rest/v1/installation_identity?select=installatio
 /// How many requests one opening of every source takes: the figures of sixteen sources are one of them, and so are the orders
 /// between two servers, which the suppliers' and the customers' side read once together. One asks for the owner whether the business has
 /// moved, which the app reads anyway to know its first page. What stopped outside DesKilo is one read for its six sources, and one more
-/// asks whether the person is an operator of the server, who alone is told of a refused message.
-const _requests = 36;
+/// asks whether the person is an operator of the server, who alone is told of a refused message. The customers are one, read in
+/// France to say of how many nobody has stated whether they buy as a consumer or as a professional.
+const _requests = 37;
 
 /// The same on a server without the figures: every source reads its own list, after the one question that finds it out. The payments
 /// take a question more: that server does not know the records of each refund either.
-const _requestsWithoutFigures = 53;
+const _requestsWithoutFigures = 54;
 
 /// A server that has nothing waiting and notes every request. It holds its
 /// answers until [answerNext] hands them out, so no two arrive together.
