@@ -8,7 +8,7 @@ import 'package:meta/meta.dart';
 import 'customer_order.dart';
 import 'customer_quote.dart' show QuoteTotals;
 import 'order_next_step.dart';
-import 'sales_list.dart';
+import 'sales_list.dart' show SalesListRules, salesListPageOf;
 
 /// How much of an order's goods left: the state, and the pieces or the lines it is counted in.
 @immutable

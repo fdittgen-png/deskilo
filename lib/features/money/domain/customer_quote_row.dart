@@ -8,7 +8,7 @@ import 'customer_order_row.dart' show rowTotals;
 import 'customer_quote.dart';
 import 'order_next_step.dart';
 import 'quote_net.dart';
-import 'sales_list.dart';
+import 'sales_list.dart' show SalesListRules, salesListPageOf;
 
 /// What the list shows of a quote.
 @immutable
