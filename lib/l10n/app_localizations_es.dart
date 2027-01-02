@@ -19498,7 +19498,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String draftTotalSoFar(String amount) {
-    return 'Total: $amount';
+    return 'Importe total: $amount';
   }
 
   @override

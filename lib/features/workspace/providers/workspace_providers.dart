@@ -12,7 +12,7 @@ export 'feature_records_provider.dart';
 export 'go_live_providers.dart' show mayDeclareEnvironmentProvider;
 export 'member_display_providers.dart' show accountMemberNameProvider, mayChangeLegalIdentityProvider, mayChangeSettingsProvider, mayIssueInvoicesProvider, mayManageBillingCustomersProvider, mayManageBillingProvider, mayManagePurchasesProvider, mayManageServicesProvider, maySeeAllPurchasesProvider, maySeeStockProvider, mayViewFinancesProvider, memberNameReads, memberNameSourcesProvider, memberNamesAsSentProvider, memberNamesProvider, memberProfileOnceProvider, memberProfileReads, memberProfilesAsSentProvider, memberProfilesProvider, memberProfilesReadAsSentProvider, membersWithoutAccountProvider;
 export 'member_notes_providers.dart';
-export 'my_business_kind_providers.dart' show kindFirstSessionOfferProvider; // #3641
+export 'my_business_kind_providers.dart' show businessIsAssociationProvider, kindFirstSessionOfferProvider; // #3641
 export 'operation_context_providers.dart'; // #2561 C1: the contexts
 export 'recorded_note_words.dart' show noteWordsShownProvider;
 export 'test_side_mail_providers.dart' show mailsComeToSenderProvider;

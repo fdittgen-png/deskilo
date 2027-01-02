@@ -18,7 +18,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/radio_row.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/seller_identity.dart';
-import 'seller_kind_here.dart';
+import '../invoice_actions.dart' show sellerKindHere;
 
 /// How a business stands towards VAT, in the words of the person who answers.
 String vatAnswerLabel(AppLocalizations l10n, VatRegime regime) => switch (regime) {
@@ -100,14 +100,22 @@ class _VatAnswerFieldsState extends ConsumerState<VatAnswerFields> {
   /// The text the law gives this answer in the business's country on the business's day, as an invoice of today prints it;
   /// empty while the rows are read.
   String get _legalText => switch ((widget.reference, widget.value)) {
-    (final reference?, final value?) => defaultExemptionMention(
-      widget.country,
-      value,
-      flatRate: widget.flatRate,
-      association: widget.association ?? InvoiceLegal.isAssociationKind(sellerKindHere(ref)),
-      asOf: _today,
-      reference: reference,
-    ),
+    (final reference?, final value?) =>
+      associationMention(
+            widget.country,
+            value,
+            association: widget.association ?? InvoiceLegal.isAssociationKind(sellerKindHere(ref)),
+            flatRate: widget.flatRate,
+            asOf: _today,
+            reference: reference,
+          ) ??
+          defaultExemptionMention(
+            widget.country,
+            value,
+            flatRate: widget.flatRate,
+            asOf: _today,
+            reference: reference,
+          ),
     _ => '',
   };
 

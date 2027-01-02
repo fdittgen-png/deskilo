@@ -9305,7 +9305,7 @@
   "draftSavedMissing": "Borrador guardado. Aún falta algo en la línea {line}: {what}.",
   "draftShowMissing": "Ir al campo",
   "draftTotalOpen": "Total cuando cada línea tenga un precio",
-  "draftTotalSoFar": "Total: {amount}",
+  "draftTotalSoFar": "Importe total: {amount}",
   "dsfinvkAttach": "Adjuntar la exportación del proveedor de la TSE",
   "@dsfinvkAttach": {
     "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"

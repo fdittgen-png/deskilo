@@ -35,12 +35,11 @@ import '../../application/jurisdiction/installed_coverage.dart' show CoverageOpe
 import '../../domain/invoice_report.dart';
 import '../../domain/report_facts.dart';
 import '../../providers/money_providers.dart';
-import '../invoice_actions.dart' show watchWorkspaceTaxReference;
+import '../invoice_actions.dart' show sellerKindHere, watchWorkspaceTaxReference;
 import 'country_coverage_notice.dart';
 import 'legal_form_field.dart';
 import 'legal_identity_hints.dart';
 import 'legal_identity_sections.dart';
-import 'seller_kind_here.dart';
 import 'setup_sample_invoice.dart';
 import 'usual_vat_rates.dart';
 import 'vat_answer_fields.dart';

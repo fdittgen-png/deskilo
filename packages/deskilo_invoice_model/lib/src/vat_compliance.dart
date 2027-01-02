@@ -56,14 +56,11 @@ String notesDayOf(Invoice invoice) => switch (invoice.legalClauses?.notesOn) {
 /// (the `exempt_ex` text, whose `{vat_id}` is the number).
 ///
 /// [flatRate] is the flat-rate regime the seller says it is under; where its country has that one, its note is printed.
-/// An [association] outside the scope of VAT says the sentence its country has for associations
-/// (`not_subject_association`), if it has one on that day.
 String defaultExemptionMention(
   String countryCode,
   VatRegime regime, {
   String vatId = '',
   String flatRate = '',
-  bool association = false,
   String? asOf,
   required TaxReferenceSet reference,
 }) {
@@ -78,11 +75,26 @@ String defaultExemptionMention(
     VatRegime.vatRegistered => '',
     VatRegime.exempt => set.mentionFor('exempt', countryCode, asOf: asOf) ?? '',
     VatRegime.notSubject =>
-      (association ? set.ownMentionFor('not_subject_association', countryCode, asOf: asOf) : null) ??
-          set.mentionFor('not_subject', countryCode, asOf: asOf) ??
-          '',
+      set.mentionFor('not_subject', countryCode, asOf: asOf) ?? '',
   };
 }
+
+/// The sentence [countryCode] has for an [association] outside the scope of VAT (`not_subject_association`) on the day
+/// [asOf]; null for any other seller, for one under a flat-rate regime [flatRate] of the country, and where the country has
+/// none, so that the caller goes on to [defaultExemptionMention].
+String? associationMention(
+  String countryCode,
+  VatRegime regime, {
+  required bool association,
+  String flatRate = '',
+  String? asOf,
+  required TaxReferenceSet reference,
+}) =>
+    association &&
+        regime == VatRegime.notSubject &&
+        flatRateNote(flatRate, countryCode, asOf: asOf, reference: reference) == null
+    ? reference.ownMentionFor('not_subject_association', countryCode, asOf: asOf)
+    : null;
 
 /// #2356 — whether [vatId] is an identification number of the EU
 /// small-enterprise scheme (the `EX` suffix).

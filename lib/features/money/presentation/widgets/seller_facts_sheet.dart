@@ -13,10 +13,9 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/seller_address.dart' show StoredSeller;
 import '../../domain/seller_facts.dart';
 import '../../providers/money_providers.dart';
-import '../invoice_actions.dart' show watchWorkspaceTaxReference, workspaceTaxReference;
+import '../invoice_actions.dart' show sellerKindHere, watchWorkspaceTaxReference, workspaceTaxReference;
 import '../screens/money_view_data.dart';
 import 'legal_identity_sections.dart';
-import 'seller_kind_here.dart';
 import 'usual_vat_rates.dart';
 import 'vat_answer_fields.dart';
 

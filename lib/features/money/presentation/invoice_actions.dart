@@ -11,6 +11,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/money_face.dart';
+import '../domain/seller_kind_preset.dart';
 import '../providers/money_face_controller.dart';
 import 'dunning_hold_actions.dart';
 import 'invoice_einvoice_actions.dart';
@@ -111,4 +112,17 @@ Future<void> runInvoiceAction(
         .read(moneyFaceControllerProvider.notifier)
         .show(MoneyFace.payments)),
   };
+}
+
+/// The seller kind an invoice of the current business is made with, see [presetSellerKind]. [legalFormCode] is the legal form
+/// picked on the page, the stored one where none is given. A build watches what it reads; a save reads it once ([watch]).
+String sellerKindHere(WidgetRef ref, {String? legalFormCode, bool watch = true}) {
+  final workspace = (watch ? ref.watch(currentWorkspaceProvider) : ref.read(currentWorkspaceProvider)).value;
+  final legal = InvoiceLegal.fromJson(workspace?.invoiceLegal ?? const {});
+  return presetSellerKind(
+    stored: legal.sellerKind,
+    country: workspace?.countryCode ?? '',
+    legalFormCode: legalFormCode ?? legal.legalFormCode,
+    associationBusiness: watch ? ref.watch(businessIsAssociationProvider) : ref.read(businessIsAssociationProvider),
+  );
 }

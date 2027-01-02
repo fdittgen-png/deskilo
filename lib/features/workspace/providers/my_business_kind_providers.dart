@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/supabase_my_business_kinds.dart';
 import '../domain/known_business_kind.dart';
 import '../domain/my_business_kinds.dart';
+import 'business_kind_providers.dart';
 import 'workspace_providers.dart';
 
 final myBusinessKindsReaderProvider = Provider<MyBusinessKindsReader>(
@@ -26,4 +27,10 @@ final myBusinessKindsProvider = FutureProvider.autoDispose<Map<String, String>>(
 final kindFirstSessionOfferProvider = Provider.autoDispose.family<String?, String>(
   (ref, workspaceId) =>
       KnownBusinessKind.fromCode(ref.watch(myBusinessKindsProvider).value?[workspaceId])?.firstSessionOffer,
+);
+
+/// Whether the business on the screen says it is an association; false while its kind is unread.
+final businessIsAssociationProvider = Provider.autoDispose<bool>(
+  (ref) => ref.watch(businessProfileProvider).value?.kind == KnownBusinessKind.association.code,
+  name: 'businessIsAssociationProvider',
 );

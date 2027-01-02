@@ -463,15 +463,22 @@ Map<String, Object?> statutoryMentionData(
                   ? c.rateExemptionReasons.join('\n')
                   : own.isNotEmpty
                       ? own
-                      : defaultExemptionMention(
-                          country,
-                          regime,
-                          vatId: c.seller?.vatId ?? c.workspace?.vatId ?? '',
-                          flatRate: c.flatRate,
-                          association: InvoiceLegal.isAssociationKind(c.frozen?.sellerKind ?? legal.sellerKind),
-                          asOf: asOf,
-                          reference: reference,
-                        );
+                      : associationMention(
+                              country,
+                              regime,
+                              association: InvoiceLegal.isAssociationKind(c.frozen?.sellerKind ?? legal.sellerKind),
+                              flatRate: c.flatRate,
+                              asOf: asOf,
+                              reference: reference,
+                            ) ??
+                            defaultExemptionMention(
+                              country,
+                              regime,
+                              vatId: c.seller?.vatId ?? c.workspace?.vatId ?? '',
+                              flatRate: c.flatRate,
+                              asOf: asOf,
+                              reference: reference,
+                            );
   final onReceipts = c.frozen?.onPaymentBasis ?? taxPointBasisOf(legal, country, reference: reference).onReceipts;
   // The rule of the goods is not confirmed yet, so a reference without a day answers with the one before it. The day is
   // handed to this question alone: the choice of the seller above is read as it always was.

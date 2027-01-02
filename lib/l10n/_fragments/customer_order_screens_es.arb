@@ -141,5 +141,5 @@
   },
   "orderCancelBuyerDone": "El pedido de su cliente ya está completo o cerrado, así que este pedido ya no se puede cancelar.",
   "documentVatNotApplicable": "IVA no aplicable",
-  "draftTotalSoFar": "Total: {amount}"
+  "draftTotalSoFar": "Importe total: {amount}"
 }
