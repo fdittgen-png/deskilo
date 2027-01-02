@@ -14,8 +14,9 @@
 # scripts/made_up_days_check.sh, half a minute on a merge and some minutes in the
 # nightly run. Here they work while the others wait.
 #
-# The nightly run also starts the check of sizes, some minutes of one session. It
-# measures how long a call takes, so it starts when all the others are done.
+# The nightly run also starts the check of sizes and the upgrade that breaks, some
+# minutes of one session each. They measure how long something takes, so they start
+# when all the others are done.
 #
 #   scripts/races_run.sh <db-url>              every script
 #   scripts/races_run.sh <db-url> <name>...    these only, by file name in scripts/
@@ -106,8 +107,8 @@ scripts/settlement_record_race.sh
 scripts/feature_flags_race.sh
 scripts/twice_is_once_check.sh
 '
-# What a file of a real size takes: too long for every merge, and nothing two sessions decide.
-NIGHTLY='scripts/take_on_volume_check.sh'
+# What a file of a real size takes, and an upgrade that breaks: too long for every merge, and nothing two sessions decide.
+NIGHTLY='scripts/take_on_volume_check.sh scripts/broken_upgrade_check.sh'
 # The scripts that work on two databases at once: each gets two copies and both addresses.
 TWO='scripts/business_exchange_check.sh scripts/business_move_check.sh scripts/business_move_in_check.sh scripts/business_move_switch_check.sh'
 [ "${GITHUB_EVENT_NAME:-}" != schedule ] || ALL="$NIGHTLY $ALL"

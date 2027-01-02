@@ -4,6 +4,9 @@
 -- end every table of the two is compared, and each step must have written its rows. Rolled back.
 begin;
 select no_plan();
+-- The notices need an address to be handed over to; this one is nobody's, and the test is rolled back.
+insert into public.push_config (id, functions_url, anon_key) values (true, 'https://functions.example.test', 'public-test-key')
+  on conflict (id) do update set functions_url = excluded.functions_url, anon_key = excluded.anon_key;
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$ select ('15370000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $f$;
 -- what a person gets from a call, or the code of its refusal; 0 is the server itself
 create function pg_temp.as_(p_user int, p_sql text) returns text language plpgsql as $f$
@@ -264,6 +267,10 @@ begin
   perform pg_temp.all_figures(w, '2031-03-01', '2031-03-11');
 end $f$;
 
+-- While a chosen date stands still, the run of every minute starts the jobs of the minute it really is: at 17 minutes past an hour that
+-- makes the classes of the timetable, which the business on the server gets at its own next 17. So the run reads a clock that stands at a
+-- minute without a job of the hour, whenever this file is run.
+alter function public.business_minutes_tick() set search_path to clock, pg_catalog, public;
 select pg_temp.eight_days(2);
 select set_config('deskilo.clock', '', true);
 set constraints all immediate;
@@ -318,8 +325,19 @@ with placed as (select j ->> 'id' as id, tab, dense_rank() over (partition by w,
 update ids i set name = p.tab || ' ' || p.place from placed p where p.id = i.id and i.name = p.tab;
 create temp table cells as
   select r.w, r.tab, r.n, r.tab || '.' || e.key as col, pg_temp.plain(e.value::text, true) as val from raw r, jsonb_each(r.j) e;
+-- a long value from a little before the place where it leaves the other one
+create function pg_temp.from_where_they_part(p_value text, p_other text) returns text language plpgsql as $f$
+declare same int := 0; top int := coalesce(least(length(p_value), length(p_other)), 0); mid int; first int;
+begin
+  while same < top loop -- how many characters are the same at the beginning, by halves
+    mid := (same + top + 1) / 2;
+    if left(p_value, mid) = left(p_other, mid) then same := mid; else top := mid - 1; end if;
+  end loop;
+  first := greatest(same - 40, 1);
+  return coalesce(case when first > 1 then '... ' else '' end || substr(p_value, first, 400) || case when length(p_value) > first + 399 then ' ...' else '' end, 'nothing');
+end $f$;
 create temp table differs as
-  select coalesce(a.col, b.col) as col, left(a.v, 60) as server, left(b.v, 60) as chosen
+  select coalesce(a.col, b.col) as col, pg_temp.from_where_they_part(a.v, b.v) as server, pg_temp.from_where_they_part(b.v, a.v) as chosen
     from (select col, string_agg(val, ' ' order by val collate "C") as v from cells where w = 1 group by 1) a
     full join (select col, string_agg(val, ' ' order by val collate "C") as v from cells where w = 2 group by 1) b on b.col = a.col
    where a.v is distinct from b.v;
@@ -327,6 +345,8 @@ create temp table differs as
 -- ── the two beside each other ──
 select is((select coalesce(string_agg(col, ' ' order by col collate "C"), '') from differs where col not in (select l.col from listed l)), '',
   'a chosen date gives what the real one gives: a new difference is repaired with public.business_now(<business>), not listed');
+-- both values of each new difference, for whoever reads the red
+select diag(col || E'\n  the server:    ' || server || E'\n  a chosen date: ' || chosen) from differs where col not in (select l.col from listed l) order by col collate "C";
 select is((select coalesce(string_agg(col, ' ' order by col collate "C"), '') from listed l where col not in (select d.col from differs d)
     -- a mark for open apps goes after ten minutes: without a row there is nothing its counter could differ in
     and exists (select 1 from raw r where r.tab = split_part(l.col, '.', 1))), '',

@@ -8,6 +8,7 @@
 // once, as the server's does.
 import '../../../features/stock/domain/stock_config_commands.dart';
 import '../../ids/request_id.dart';
+import '../../text/collation.dart';
 import '../seed/demo_money_seed.dart';
 import 'demo_stock_config_commands.dart';
 import 'demo_stock_domain.dart';
@@ -94,11 +95,19 @@ class DemoItemGroups implements ItemGroups {
     };
   }
 
+  /// The order the server lists the groups in: by name, each sub-group under the group it belongs to.
+  int _byName(_Group a, _Group b) {
+    final top = compareNames(_groups[a.parentId]?.name ?? a.name, _groups[b.parentId]?.name ?? b.name);
+    if (top != 0) return top;
+    if ((a.parentId == null) != (b.parentId == null)) return a.parentId == null ? -1 : 1;
+    return compareNames(a.name, b.name);
+  }
+
   @override
   Future<List<ItemGroup>> groups(String workspaceId) async => workspaceId != _workspaceId
       ? const []
       : [
-          for (final g in _groups.values.toList()..sort((a, b) => (a.parentId ?? a.id).compareTo(b.parentId ?? b.id) != 0 ? (a.parentId ?? a.id).compareTo(b.parentId ?? b.id) : (a.parentId == null ? -1 : 1)))
+          for (final g in _groups.values.toList()..sort(_byName))
             ItemGroup(id: g.id, parentId: g.parentId, name: g.name, revision: g.revision, params: Map.of(g.params), items: _member.values.where((v) => v == g.id).length),
         ];
 
