@@ -10595,7 +10595,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count écarts',
-      one: '1 écart',
+      one: '$count écart',
     );
     return 'Le contrôle de ces jours a trouvé $_temp0.';
   }
@@ -10644,7 +10644,7 @@ class AppLocalizationsFr extends AppLocalizations {
       people,
       locale: localeName,
       other: '$people personnes',
-      one: '1 personne',
+      one: '$people personne',
     );
     return 'Pas encore facturé sur ces mois : $amount pour $_temp0.';
   }

@@ -10585,7 +10585,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Abweichungen',
-      one: '1 Abweichung',
+      one: '$count Abweichung',
     );
     return 'Die Prüfung dieser Tage hat $_temp0 gefunden.';
   }
@@ -10634,7 +10634,7 @@ class AppLocalizationsDe extends AppLocalizations {
       people,
       locale: localeName,
       other: '$people Personen',
-      one: '1 Person',
+      one: '$people Person',
     );
     return 'In diesen Monaten noch nicht berechnet: $amount für $_temp0.';
   }

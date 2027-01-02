@@ -675,7 +675,6 @@ const _overPatchCeiling = <String, int>{
   'item_group_save_core': 3,
   'join_by_invitation': 3,
   'set_role_permissions': 3,
-  'settle_invoices': 4,
   'template_publication_rules': 5,
 };
 

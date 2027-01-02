@@ -7,16 +7,13 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/trace/trace_logger.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/period_check.dart' show PeriodCheckVerdict;
 import 'invoicing_overview_providers.dart';
+import 'money_workspace_seam.dart';
 import 'period_check_providers.dart';
 
 /// The days an owner is about to close in a business, both included.
 typedef ClosingDays = ({String workspaceId, DateTime from, DateTime to});
-
-/// What no invoice holds: [cents] for [people]. Not [known] when a bill of them could not be read.
-typedef OpenFees = ({int people, int cents, bool known});
 
 /// How many differences a check lists. Not [known] when a part of it could not be checked.
 typedef ClosingDifferences = ({int count, bool known});
@@ -27,13 +24,24 @@ List<String> monthsOf(ClosingDays days) => [
     yearMonth(m.year, m.month),
 ];
 
-/// The fees and uses of the months of a period that are not invoiced, month after month. A read that fails is its error.
-final closingOpenFeesProvider = FutureProvider.autoDispose.family<OpenFees, ClosingDays>((ref, days) async {
+/// The fees and uses of the months of a period that no invoice holds: cents for people, and not known when a bill of them
+/// could not be read.
+final closingOpenFeesProvider = FutureProvider.autoDispose
+    .family<({int people, int cents, bool known}), ClosingDays>((ref, days) async {
   final people = <String>{};
   var cents = 0;
   var known = true;
-  for (final period in monthsOf(days)) {
-    final month = await ref.watch(monthToInvoiceProvider((workspaceId: days.workspaceId, period: period)).future);
+  final List<({List<ToInvoiceEntry> toInvoice, Set<String> unchecked})> months;
+  try {
+    months = await Future.wait([
+      for (final period in monthsOf(days))
+        ref.watch(monthToInvoiceProvider((workspaceId: days.workspaceId, period: period)).future),
+    ]);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('money', 'closing: what is not invoiced was not read', error: e, stackTrace: st);
+    return (people: 0, cents: 0, known: false);
+  }
+  for (final month in months) {
     people.addAll(month.toInvoice.map((e) => e.memberId));
     cents += month.toInvoice.fold(0, (sum, e) => sum + e.totalCents);
     known = known && month.unchecked.isEmpty;
@@ -44,18 +52,20 @@ final closingOpenFeesProvider = FutureProvider.autoDispose.family<OpenFees, Clos
 /// The differences the check of a period finds, over the books of every site of the business.
 final closingDifferencesProvider = FutureProvider.autoDispose.family<ClosingDifferences, ClosingDays>((ref, days) async {
   final reader = ref.watch(periodCheckReaderProvider);
-  final sites = await ref.watch(sitesProvider.future);
+  final sitesRead = ref.watch(sitesProvider.future);
   var count = 0;
-  var known = sites.isNotEmpty;
-  for (final site in sites) {
-    try {
+  var known = true;
+  try {
+    final sites = await sitesRead;
+    known = sites.isNotEmpty;
+    for (final site in sites) {
       final check = await reader.read(days.workspaceId, site.id, days.from, days.to);
       count += check.differenceCount;
       known = known && check.verdict != PeriodCheckVerdict.notChecked;
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn('money', 'closing: the check of a site was not read', error: e, stackTrace: st);
-      known = false;
     }
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('money', 'closing: the check was not read', error: e, stackTrace: st);
+    known = false;
   }
   return (count: count, known: known);
 }, name: 'closingDifferencesProvider');

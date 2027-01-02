@@ -10557,7 +10557,7 @@ class AppLocalizationsIt extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count differenze',
-      one: '1 differenza',
+      one: '$count differenza',
     );
     return 'Il controllo di questi giorni ha trovato $_temp0.';
   }
@@ -10605,7 +10605,7 @@ class AppLocalizationsIt extends AppLocalizations {
       people,
       locale: localeName,
       other: '$people persone',
-      one: '1 persona',
+      one: '$people persona',
     );
     return 'Non ancora fatturato in questi mesi: $amount per $_temp0.';
   }

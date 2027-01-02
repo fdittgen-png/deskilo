@@ -10542,7 +10542,7 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count diferencias',
-      one: '1 diferencia',
+      one: '$count diferencia',
     );
     return 'El control de estos días encontró $_temp0.';
   }
@@ -10591,7 +10591,7 @@ class AppLocalizationsEs extends AppLocalizations {
       people,
       locale: localeName,
       other: '$people personas',
-      one: '1 persona',
+      one: '$people persona',
     );
     return 'Sin facturar todavía en estos meses: $amount de $_temp0.';
   }

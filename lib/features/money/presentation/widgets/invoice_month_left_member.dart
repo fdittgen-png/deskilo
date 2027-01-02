@@ -17,7 +17,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_customer.dart';
 import '../../providers/billing_customer_names.dart';
 import '../../providers/billing_customer_providers.dart';
-import '../../providers/money_providers.dart' show invoicesProvider;
+import '../../providers/money_providers.dart' show shownInvoicesReadProvider;
 import '../../providers/money_workspace_seam.dart';
 import '../was_member_text.dart';
 import 'invoice_month_people.dart';
@@ -53,7 +53,7 @@ Future<MonthPerson?> leftPersonOf(
 /// the form offers the whole month, and the server refuses what an invoice already holds.
 Future<List<Invoice>> standingInvoices(WidgetRef ref) async {
   try {
-    return await ref.read(invoicesProvider.future);
+    return await ref.read(shownInvoicesReadProvider);
   } on Object catch (e, st) {
     TraceLogger.instance.warn('money', 'month form: the invoices were not read', error: e, stackTrace: st);
     return const [];

@@ -100,8 +100,8 @@ class DemoInvoiceCommands implements InvoiceCommands {
     )) {
       throw const PostgrestException(message: 'period already invoiced for this member', code: DkCode.dki07);
     }
-    // #827 — the kind narrows the lines the way invoice_lines_for does.
-    final lines = demoTaxedLines(_m, monthLines(memberId, period, kind, correction: replacesId != null)); // #4833 at the space's rate in force
+    // #827, #4833 — the kind narrows the lines as invoice_lines_for does, at the space's rate in force.
+    final lines = demoTaxedLines(_m, monthLines(memberId, period, kind, correction: replacesId != null));
     if (lines.isEmpty) throw StateError('nothing to invoice for this period');
     var replacesNumber = '';
     if (replacesId != null) {

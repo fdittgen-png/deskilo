@@ -15045,7 +15045,7 @@ abstract class AppLocalizations {
   /// Closing a period: how many differences the check of the chosen days lists
   ///
   /// In en, this message translates to:
-  /// **'The check of these days found {count, plural, =1{1 difference} other{{count} differences}}.'**
+  /// **'The check of these days found {count, plural, one{{count} difference} other{{count} differences}}.'**
   String bookPeriodsDifferences(int count);
 
   /// Closing a period: said instead of a figure when the check could not be read or not every part of it was checked
@@ -15108,10 +15108,10 @@ abstract class AppLocalizations {
   /// **'Every day that is over is closed already. The next period can be closed from {day} on.'**
   String bookPeriodsNothingYet(String day);
 
-  /// Closing a period of the books: the amount and the number of people whose fees and use of the months are not invoiced
+  /// Closing a period of the books: the amount (it arrives formatted) and the number of people whose fees and use of the months are not invoiced
   ///
   /// In en, this message translates to:
-  /// **'Not invoiced yet in these months: {amount} for {people, plural, =1{1 person} other{{people} people}}.'**
+  /// **'Not invoiced yet in these months: {amount} for {people, plural, one{{people} person} other{{people} people}}.'**
   String bookPeriodsOpenFees(String amount, int people);
 
   /// Closing a period: said instead of a figure when the bills of the months could not all be read

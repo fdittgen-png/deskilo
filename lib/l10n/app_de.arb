@@ -5013,7 +5013,7 @@
   "@bookPeriodsClosedVat": {
     "description": "#2365 accounting periods"
   },
-  "bookPeriodsDifferences": "Die Prüfung dieser Tage hat {count, plural, =1{1 Abweichung} other{{count} Abweichungen}} gefunden.",
+  "bookPeriodsDifferences": "Die Prüfung dieser Tage hat {count, plural, one{{count} Abweichung} other{{count} Abweichungen}} gefunden.",
   "@bookPeriodsDifferences": {
     "description": "Closing a period: how many differences the check of the chosen days lists",
     "placeholders": {
@@ -5078,9 +5078,9 @@
       }
     }
   },
-  "bookPeriodsOpenFees": "In diesen Monaten noch nicht berechnet: {amount} für {people, plural, =1{1 Person} other{{people} Personen}}.",
+  "bookPeriodsOpenFees": "In diesen Monaten noch nicht berechnet: {amount} für {people, plural, one{{people} Person} other{{people} Personen}}.",
   "@bookPeriodsOpenFees": {
-    "description": "Closing a period of the books: the amount and the number of people whose fees and use of the months are not invoiced",
+    "description": "Closing a period of the books: the amount (it arrives formatted) and the number of people whose fees and use of the months are not invoiced",
     "placeholders": {
       "amount": {
         "type": "String"
