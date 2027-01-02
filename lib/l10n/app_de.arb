@@ -1134,6 +1134,10 @@
   "@attentionConfirmPayments": {
     "description": "What needs you: the line for payments customers declared, to confirm"
   },
+  "attentionCustomerKindsUnread": "Die Kunden ohne Angabe privat oder geschäftlich konnten nicht gelesen werden",
+  "@attentionCustomerKindsUnread": {
+    "description": "A row of What needs you: the customers whose kind nobody has said could not be read; a tap reads them again: attentionCustomerKindsUnread"
+  },
   "attentionDecide": "Entscheiden: {subject}",
   "@attentionDecide": {
     "description": "#2326: attentionDecide"
@@ -1233,6 +1237,15 @@
   "attentionReviewSettlements": "{count, plural, one{1 zur Prüfung zurückgehaltene Abrechnung ansehen} other{{count} zur Prüfung zurückgehaltene Abrechnungen ansehen}}",
   "@attentionReviewSettlements": {
     "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review"
+  },
+  "attentionSayCustomerKinds": "{count, plural, one{Angeben, ob 1 Kunde als Unternehmen oder als Privatperson abgerechnet wird} other{Angeben, ob {count} Kunden als Unternehmen oder als Privatperson abgerechnet werden}}",
+  "@attentionSayCustomerKinds": {
+    "description": "The line of What needs you for a French business; count is how many customers have no kind: attentionSayCustomerKinds",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "attentionSessionsWithoutTeacher": "{count, plural, one{1 Termin ist nach einer Abwesenheit ohne Lehrkraft} other{{count} Termine sind nach einer Abwesenheit ohne Lehrkraft}}",
   "attentionSetUp": "Einzurichten: {area}",
@@ -19657,6 +19670,15 @@
   "linkedDetailsUnread": "Die eigenen Angaben des Unternehmens konnten nicht gelesen werden.",
   "linkedDetailsUse": "Deren Angaben übernehmen",
   "linkedDetailsVat": "Berechnet Umsatzsteuer",
+  "linkedDetailsWaiting": "{name} hat die Verknüpfung bestätigt, aber die Adresse steht noch nicht in Ihrem Datensatz: Das Dokument würde nur den Namen tragen. Übernehmen Sie zuerst die Angaben.",
+  "@linkedDetailsWaiting": {
+    "description": "On a document for a linked business whose record has no address; name is the business: linkedDetailsWaiting",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "linkedDetailsYours": "Ihre Angaben",
   "linkedInvoiceCreditBillMissing": "Sie korrigiert Rechnung {number}, und keine freigegebene Rechnung dieses Verkäufers hat diese Nummer. Wählen Sie die Rechnung.",
   "linkedInvoiceCreditNoBill": "Sie nennt keine Rechnung. Wählen Sie die Rechnung, die sie korrigiert.",
@@ -23275,6 +23297,31 @@
   "partyLinkIntroTeacher": "Eine Lehrkraft mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Die Verknüpfung sagt, wer die Lehrkraft ist; sie liest nichts und gewährt nichts.",
   "partyLinkShareHours": "Gehaltene Kurse und ihre Stunden mit {business} teilen",
   "partyLinksAskedTitle": "Lehrkräfte und Lieferanten",
+  "partyNumberDigits": "Diese Ziffern passen nicht zusammen. Eine davon ist wahrscheinlich vertippt.",
+  "@partyNumberDigits": {
+    "description": "Under a registration or VAT number whose check digit does not fit: partyNumberDigits"
+  },
+  "partyNumberOtherSiren": "Diese USt-IdNr. gehört zu einer anderen SIREN.",
+  "@partyNumberOtherSiren": {
+    "description": "Under a VAT number that does not hold the SIREN entered beside it: partyNumberOtherSiren"
+  },
+  "partyNumberPostalCode": "Eine französische Postleitzahl hat 5 Ziffern.",
+  "@partyNumberPostalCode": {
+    "description": "Under a French postal code of another length: partyNumberPostalCode"
+  },
+  "partyNumberSirenLength": "Eine SIREN hat 9 Ziffern, eine SIRET 14.",
+  "@partyNumberSirenLength": {
+    "description": "Under a French registration number of another length: partyNumberSirenLength"
+  },
+  "partyNumberVatForm": "Eine USt-IdNr., die mit {prefix} beginnt, hat eine andere Form. Bitte prüfen Sie sie.",
+  "@partyNumberVatForm": {
+    "description": "Under a VAT number; prefix is the country letters it starts with: partyNumberVatForm",
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
   "passesEndingClassesLeft": "{count, plural, one{Noch {count} Kurs} other{Noch {count} Kurse}}",
   "passesEndingColLeft": "Übrig",
   "passesEndingColPass": "Karte",

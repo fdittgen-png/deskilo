@@ -1,0 +1,5 @@
+{
+  "@@locale": "es",
+  "linkedDetailsWaiting": "{name} ha confirmado el vínculo, pero su dirección aún no está en su ficha: el documento solo llevaría el nombre. Tome primero sus datos.",
+  "@linkedDetailsWaiting": {"description":"On a document for a linked business whose record has no address; name is the business: linkedDetailsWaiting","placeholders":{"name":{"type":"String"}}}
+}

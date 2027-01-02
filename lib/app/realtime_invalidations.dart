@@ -28,6 +28,7 @@ import '../features/money/providers/customer_vat_number_providers.dart';
 import '../features/money/providers/invoice_book_providers.dart' show invoiceMatchesProvider;
 import '../features/money/providers/money_catalogue_providers.dart' show vatRatesProvider;
 import '../features/money/providers/period_check_providers.dart' show periodCheckChangeProvider;
+import '../features/money/providers/purchase_providers.dart' show payablesProvider, purchasesProvider, toPayProvider;
 import '../features/money/providers/realtime_invalidations.dart';
 import '../features/plan/providers/floor_plan_providers.dart';
 import '../features/plan/providers/realtime_invalidations.dart';
@@ -92,13 +93,26 @@ final InvalidationRegistry realtimeInvalidationRegistry = InvalidationRegistry([
 @visibleForTesting
 final Set<ProviderOrFamily> readsOnlyWhenAsked = {clientRecordsOfProvider, clientRecordProvider, periodCheckChangeProvider};
 
-/// #5851 -- the reads of the tables no feed reports on: they are as new as their last reading, so they go by their age.
+/// The reads the live feed reaches in part only: an expense comes with its event and a new customer with their member row,
+/// but a bill somebody corrects and an address somebody changes come with nothing. So they go by their age as well.
+@visibleForTesting
+final Set<ProviderOrFamily> readsFedInPart = {
+  purchasesProvider,
+  payablesProvider,
+  toPayProvider,
+  billingCustomersProvider,
+  billingCustomersWithOneTimeProvider,
+  billingCustomersAsSentProvider,
+};
+
+/// The reads of the tables no feed reports on, or not always: they are as new as their last reading, so they go by their age.
 final Set<ProviderOrFamily> readsWithoutFeed = {
-  for (final table in realtimeInvalidationRegistry.tables) ...invalidationFor(table).providers,
-}.difference({
-  for (final table in [...realtimeTables, ...mappedTables, kResyncSignal]) ...invalidationFor(table).providers,
-  ...readsOnlyWhenAsked,
-});
+  ...{for (final table in realtimeInvalidationRegistry.tables) ...invalidationFor(table).providers}.difference({
+    for (final table in [...realtimeTables, ...mappedTables, kResyncSignal]) ...invalidationFor(table).providers,
+    ...readsOnlyWhenAsked,
+  }),
+  ...readsFedInPart,
+};
 
 /// #5851 -- those of [readsWithoutFeed] that the pages of the invoices, the payments, the VAT and the books work their figures
 /// out from.

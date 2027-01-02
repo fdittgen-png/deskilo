@@ -1134,6 +1134,10 @@
   "@attentionConfirmPayments": {
     "description": "What needs you: the line for payments customers declared, to confirm"
   },
+  "attentionCustomerKindsUnread": "No se pudieron leer los clientes sin tipo indicado",
+  "@attentionCustomerKindsUnread": {
+    "description": "A row of What needs you: the customers whose kind nobody has said could not be read; a tap reads them again: attentionCustomerKindsUnread"
+  },
   "attentionDecide": "Decidir: {subject}",
   "@attentionDecide": {
     "description": "#2326: attentionDecide"
@@ -1233,6 +1237,15 @@
   "attentionReviewSettlements": "{count, plural, one{Revisar 1 informe de liquidación retenido} other{Revisar {count} informes de liquidación retenidos}}",
   "@attentionReviewSettlements": {
     "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review"
+  },
+  "attentionSayCustomerKinds": "{count, plural, one{Indicar si 1 cliente se factura como empresa o como particular} other{Indicar si {count} clientes se facturan como empresa o como particular}}",
+  "@attentionSayCustomerKinds": {
+    "description": "The line of What needs you for a French business; count is how many customers have no kind: attentionSayCustomerKinds",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "attentionSessionsWithoutTeacher": "{count, plural, one{1 sesión está sin profesor por una ausencia} other{{count} sesiones están sin profesor por una ausencia}}",
   "attentionSetUp": "Por configurar: {area}",
@@ -19657,6 +19670,15 @@
   "linkedDetailsUnread": "No se han podido leer sus propios datos.",
   "linkedDetailsUse": "Usar los de la empresa",
   "linkedDetailsVat": "Cobra IVA",
+  "linkedDetailsWaiting": "{name} ha confirmado el vínculo, pero su dirección aún no está en su ficha: el documento solo llevaría el nombre. Tome primero sus datos.",
+  "@linkedDetailsWaiting": {
+    "description": "On a document for a linked business whose record has no address; name is the business: linkedDetailsWaiting",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "linkedDetailsYours": "Los suyos",
   "linkedInvoiceCreditBillMissing": "Corrige la factura {number} y ninguna factura aprobada de este vendedor lleva ese número. Elija la factura.",
   "linkedInvoiceCreditNoBill": "No cita ninguna factura. Elija la factura que corrige.",
@@ -23275,6 +23297,31 @@
   "partyLinkIntroTeacher": "Un profesor con su propia empresa en DesKilo: escriba el código de vínculo que esa empresa le dio; su administrador confirma. El vínculo dice quién es el profesor; no lee nada ni concede nada.",
   "partyLinkShareHours": "Compartir las clases impartidas y sus horas con {business}",
   "partyLinksAskedTitle": "Profesores y proveedores",
+  "partyNumberDigits": "Estas cifras no encajan entre sí. Es probable que una esté mal escrita.",
+  "@partyNumberDigits": {
+    "description": "Under a registration or VAT number whose check digit does not fit: partyNumberDigits"
+  },
+  "partyNumberOtherSiren": "Este número de IVA es de otro SIREN.",
+  "@partyNumberOtherSiren": {
+    "description": "Under a VAT number that does not hold the SIREN entered beside it: partyNumberOtherSiren"
+  },
+  "partyNumberPostalCode": "Un código postal francés tiene 5 cifras.",
+  "@partyNumberPostalCode": {
+    "description": "Under a French postal code of another length: partyNumberPostalCode"
+  },
+  "partyNumberSirenLength": "Un SIREN tiene 9 cifras y un SIRET tiene 14.",
+  "@partyNumberSirenLength": {
+    "description": "Under a French registration number of another length: partyNumberSirenLength"
+  },
+  "partyNumberVatForm": "Un número de IVA que empieza por {prefix} tiene otra forma. Compruébelo.",
+  "@partyNumberVatForm": {
+    "description": "Under a VAT number; prefix is the country letters it starts with: partyNumberVatForm",
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
   "passesEndingClassesLeft": "{count, plural, one{Queda {count} clase} other{Quedan {count} clases}}",
   "passesEndingColLeft": "Queda",
   "passesEndingColPass": "Bono",

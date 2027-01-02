@@ -38,7 +38,8 @@ Future<void> _pump(
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: body),
   );
-  await tester.pumpWidget(around?.call(app) ?? app);
+  // the fields of a number ask the app how the numbers of each country are formed
+  await tester.pumpWidget(around?.call(app) ?? ProviderScope(child: app));
   await tester.pumpAndSettle();
 }
 

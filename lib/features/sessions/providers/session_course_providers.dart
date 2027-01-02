@@ -19,7 +19,7 @@ import 'my_sessions_providers.dart' show mySessionsComposerProvider;
 import 'open_places_providers.dart' show openPlacesProvider;
 import 'session_booking_providers.dart'
     show memberSessionBookingsProvider, upcomingSessionsProvider;
-import 'session_roster_providers.dart' show sessionRosterProvider;
+import 'session_roster_providers.dart' show rosterDayProvider, sessionRosterProvider;
 
 export '../domain/session_courses.dart';
 
@@ -74,5 +74,7 @@ void refreshCourses(
   mySessionsComposerProvider,
   classPricesProvider(workspaceId),
   sessionRosterProvider,
+  // the list of the day beside a roster counts the same people
+  rosterDayProvider,
   openPlacesProvider,
 ].forEach(invalidate);

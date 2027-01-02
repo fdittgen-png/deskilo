@@ -18,9 +18,15 @@ final bookPeriodRepositoryProvider = Provider<BookPeriodRepository>(
   ),
 );
 
-/// Closing and reopening a period.
+/// Closing and reopening a period, and the log of the files handed out: every export goes through it, so the last export is
+/// read again here and not by each page that exports.
 final bookPeriodCommandProvider = Provider<BookPeriodCommands>(
-  (ref) => BookPeriodCommands(ref.watch(bookPeriodRepositoryProvider)),
+  (ref) => BookPeriodCommands(
+    ref.watch(bookPeriodRepositoryProvider),
+    onLogged: (workspaceId) {
+      if (ref.mounted) ref.invalidate(bookPeriodsProvider(workspaceId));
+    },
+  ),
 );
 
 /// The periods and the export log of one workspace.
