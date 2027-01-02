@@ -3446,7 +3446,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String availabilityGranularityGridHint(int minutes) {
-    return 'Time grid: bookings start and end on a step of $minutes minutes.';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'on a step of $minutes minutes',
+      one: 'on a step of 1 minute',
+    );
+    return 'Time grid: bookings start and end $_temp0.';
   }
 
   @override

@@ -3479,7 +3479,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String availabilityGranularityGridHint(int minutes) {
-    return 'Cuadrícula horaria: las reservas empiezan y terminan en pasos de $minutes minutos.';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'en pasos de $minutes minutos',
+      one: 'en pasos de 1 minuto',
+    );
+    return 'Cuadrícula horaria: las reservas empiezan y terminan $_temp0.';
   }
 
   @override

@@ -74,23 +74,7 @@ class _SampleDataBodyState extends ConsumerState<_SampleDataBody> {
     final l10n = context.l10n;
     final sure = await showAppDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        key: const ValueKey('sample-data-clear-ask'),
-        title: Text(l10n.sampleDataClearTitle),
-        content: Text(l10n.sampleDataClearAsk(batch.members, batch.bookings, batch.payments)),
-        actions: [
-          TextButton(
-            key: const ValueKey('sample-data-clear-cancel'),
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.commonCancel),
-          ),
-          FilledButton(
-            key: const ValueKey('sample-data-clear-confirm'),
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.sampleDataClear),
-          ),
-        ],
-      ),
+      builder: (_) => SampleDataClearQuestion(batch: batch),
     );
     if (sure != true || !mounted) return;
     setState(() => _busy = true);
@@ -194,6 +178,34 @@ class _SampleDataBodyState extends ConsumerState<_SampleDataBody> {
           ),
         ],
         if (failed != null) ...[const SizedBox(height: AppSpacing.sm), failed],
+      ],
+    );
+  }
+}
+
+/// The question before the sample data goes: how much of [batch] is erased, and that the person's own data stays.
+class SampleDataClearQuestion extends StatelessWidget {
+  const SampleDataClearQuestion({super.key, required this.batch});
+
+  final SampleDataBatch batch;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.sampleDataClearTitle),
+      content: Text(l10n.sampleDataClearAsk(batch.members, batch.bookings, batch.payments)),
+      actions: [
+        TextButton(
+          key: const ValueKey('sample-data-clear-cancel'),
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          key: const ValueKey('sample-data-clear-confirm'),
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(l10n.sampleDataClear),
+        ),
       ],
     );
   }

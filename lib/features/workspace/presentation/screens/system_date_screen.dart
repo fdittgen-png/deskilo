@@ -30,6 +30,9 @@ import '../../providers/workspace_providers.dart';
 import '../clock_words.dart';
 import '../widgets/clock_history_list.dart';
 
+/// How often the time on the page is read again: the clock there shows minutes.
+const Duration _clockTick = Duration(minutes: 1);
+
 /// The date of the selected test business, for its owner; or the one of another [business], for the operator of the installation, who
 /// came from the list of stuck days and reads its name above the page.
 class SystemDateScreen extends ConsumerWidget {
@@ -114,7 +117,7 @@ class _OwnersClockState extends ConsumerState<_OwnersClock> {
   @override
   void initState() {
     super.initState();
-    _minute = Timer.periodic(const Duration(minutes: 1), (_) => setState(() {}));
+    _minute = Timer.periodic(_clockTick, (_) => setState(() {}));
   }
 
   @override

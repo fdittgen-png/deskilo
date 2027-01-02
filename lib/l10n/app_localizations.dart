@@ -4842,7 +4842,7 @@ abstract class AppLocalizations {
   /// availability: what a grid of minutes means
   ///
   /// In en, this message translates to:
-  /// **'Time grid: bookings start and end on a step of {minutes} minutes.'**
+  /// **'Time grid: bookings start and end {minutes, plural, one{on a step of 1 minute} other{on a step of {minutes} minutes}}.'**
   String availabilityGranularityGridHint(int minutes);
 
   /// Radio option: bookings must cover a half day or the full day

@@ -113,7 +113,8 @@ void main() {
         SetupLevelsScreen(key: ValueKey(by)),
         overrides: standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace(), localSetup: _SavedBy(by)),
       );
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
       expect(find.textContaining('Last saved by'), by == 'Ada' ? findsOneWidget : findsNothing);
     }
   });

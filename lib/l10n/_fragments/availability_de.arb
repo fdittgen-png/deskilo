@@ -106,7 +106,7 @@
     }
   },
   "availabilityGranularityFlexibleHint": "Freier Zeitraum: Jede Buchung hat den Beginn und das Ende, die die Person wählt.",
-  "availabilityGranularityGridHint": "Zeitraster: Buchungen beginnen und enden in Schritten von {minutes} Minuten.",
+  "availabilityGranularityGridHint": "Zeitraster: Buchungen beginnen und enden {minutes, plural, one{in Schritten von 1 Minute} other{in Schritten von {minutes} Minuten}}.",
   "availabilityGranularityFullDayHint": "Ganze Tage: Jede Buchung umfasst den ganzen Arbeitstag.",
   "availabilityGranularityHoursHint": "Stunden: Eine Buchung hat einen genauen Beginn und ein genaues Ende; halbe Tage und der ganze Tag bleiben wählbar."
 }

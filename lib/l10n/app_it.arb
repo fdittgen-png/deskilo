@@ -1394,7 +1394,7 @@
   "availabilityGranularityFlexibleHint": "Fascia oraria libera: ogni prenotazione ha l'inizio e la fine scelti dalla persona.",
   "availabilityGranularityFullDay": "Solo giornate intere",
   "availabilityGranularityFullDayHint": "Giornate intere: ogni prenotazione copre l'intera giornata lavorativa.",
-  "availabilityGranularityGridHint": "Griglia oraria: le prenotazioni iniziano e finiscono a passi di {minutes} minuti.",
+  "availabilityGranularityGridHint": "Griglia oraria: le prenotazioni iniziano e finiscono {minutes, plural, one{a passi di 1 minuto} other{a passi di {minutes} minuti}}.",
   "availabilityGranularityHalfDay": "Mezze giornate (mattina e pomeriggio)",
   "availabilityGranularityHours": "Orari reali (da–a esatto, mezze/giornate come scorciatoie)",
   "availabilityGranularityHoursHint": "Ore: una prenotazione ha un inizio e una fine precisi; le mezze giornate e la giornata intera restano disponibili.",

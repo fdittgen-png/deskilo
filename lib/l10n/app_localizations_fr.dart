@@ -3495,7 +3495,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String availabilityGranularityGridHint(int minutes) {
-    return 'Grille horaire : les réservations commencent et finissent par pas de $minutes minutes.';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'par pas de $minutes minutes',
+      one: 'par pas de $minutes minute',
+    );
+    return 'Grille horaire : les réservations commencent et finissent $_temp0.';
   }
 
   @override

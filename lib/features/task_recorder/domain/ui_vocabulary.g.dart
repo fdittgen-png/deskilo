@@ -6695,7 +6695,6 @@ const Set<String> uiKeys = {
   'sales-tax-worksheet-csv',
   'sample-data-card',
   'sample-data-clear',
-  'sample-data-clear-ask',
   'sample-data-clear-cancel',
   'sample-data-clear-confirm',
   'sample-data-counts',

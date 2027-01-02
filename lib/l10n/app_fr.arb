@@ -1394,7 +1394,7 @@
   "availabilityGranularityFlexibleHint": "Plage horaire libre : chaque réservation a le début et la fin que la personne choisit.",
   "availabilityGranularityFullDay": "Journées entières uniquement",
   "availabilityGranularityFullDayHint": "Journées entières : chaque réservation couvre toute la journée de travail.",
-  "availabilityGranularityGridHint": "Grille horaire : les réservations commencent et finissent par pas de {minutes} minutes.",
+  "availabilityGranularityGridHint": "Grille horaire : les réservations commencent et finissent {minutes, plural, one{par pas de {minutes} minute} other{par pas de {minutes} minutes}}.",
   "availabilityGranularityHalfDay": "Demi-journées (matin et après-midi)",
   "availabilityGranularityHours": "Heures réelles (de–à exact, demi/journées en raccourcis)",
   "availabilityGranularityHoursHint": "Heures : une réservation a un début et une fin précis ; les demi-journées et la journée entière restent possibles.",

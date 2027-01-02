@@ -262,7 +262,7 @@
   "@availabilityGranularityFlexibleHint": {
     "description": "availability: what the free time range means"
   },
-  "availabilityGranularityGridHint": "Time grid: bookings start and end on a step of {minutes} minutes.",
+  "availabilityGranularityGridHint": "Time grid: bookings start and end {minutes, plural, one{on a step of 1 minute} other{on a step of {minutes} minutes}}.",
   "@availabilityGranularityGridHint": {
     "description": "availability: what a grid of minutes means",
     "placeholders": {

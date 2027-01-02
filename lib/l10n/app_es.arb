@@ -1394,7 +1394,7 @@
   "availabilityGranularityFlexibleHint": "Franja horaria libre: cada reserva tiene el inicio y el fin que la persona elige.",
   "availabilityGranularityFullDay": "Solo días completos",
   "availabilityGranularityFullDayHint": "Días completos: cada reserva cubre toda la jornada laboral.",
-  "availabilityGranularityGridHint": "Cuadrícula horaria: las reservas empiezan y terminan en pasos de {minutes} minutos.",
+  "availabilityGranularityGridHint": "Cuadrícula horaria: las reservas empiezan y terminan {minutes, plural, one{en pasos de 1 minuto} other{en pasos de {minutes} minutos}}.",
   "availabilityGranularityHalfDay": "Medios días (mañana y tarde)",
   "availabilityGranularityHours": "Horas reales (de–a exacto, medias/jornadas como atajos)",
   "availabilityGranularityHoursHint": "Horas: una reserva tiene un inicio y un fin exactos; las medias jornadas y el día completo siguen disponibles.",

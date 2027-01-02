@@ -77,11 +77,7 @@ class WorkspaceReports extends ConsumerWidget {
   /// At the desk: the section the menu opened, or every report with the tools under it without one.
   Widget _deskSection({required List<ReportPage> pages, required List<Widget> tools, required List<Widget> templates}) {
     final section = ReportSection.values.where((s) => s.name == initialSection).firstOrNull;
-    final tiles = switch (initialSection) {
-      'documents' => documents,
-      'templates' => templates,
-      _ => const <Widget>[],
-    };
+    final tiles = {'documents': documents, 'templates': templates}[initialSection] ?? const [];
     if (tiles.isNotEmpty) {
       return ListView(key: ValueKey('reports-section-$initialSection'), padding: AppSpacing.gutterAll, children: tiles);
     }

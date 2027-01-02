@@ -341,6 +341,7 @@ class ReasonDialogState extends State<ReasonDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AlertDialog(
+      scrollable: true,
       title: Text(l10n.availabilityAddClosure),
       content: Column(
         mainAxisSize: MainAxisSize.min,

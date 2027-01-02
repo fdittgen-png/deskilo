@@ -131,6 +131,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('sample-data-clear')));
     await tester.pumpAndSettle();
     expect(repository.calls, isEmpty);
+    expect(find.byType(SampleDataClearQuestion), findsOneWidget);
     expect(
       find.text('This erases from this space: 6 members, 40 bookings, 3 payments. '
           'Your own members, bookings and payments stay.'),
