@@ -27,7 +27,7 @@ export function refuseOnceBegun(today) {
 export async function setUp(owner, t) {
   await signIn(owner, t);
   await createBusiness(owner, t, BUSINESS, {
-    country: 'countryNameFR', kind: 'businessKindDescCoworking', plan: 'templateTinyName', notice: 'setupGoalReady',
+    country: 'countryNameFR', kind: 'businessKindDescCoworking', plan: 'templateTinyName',
   });
   // a coworking space begins with invoices without a month switched on
   await switchOn(owner, t, ['featureSystemDateTitle']);
