@@ -1968,7 +1968,7 @@
   "bankPairElse": "Décider autrement",
   "bankPairLine": "{account} · {day}",
   "bankPairTitle": "Un virement entre vos propres comptes ?",
-  "bankPayerBody": "L'argent est enregistré comme paiement de ce client, sans facture pour l'instant. Il attend ensuite dans Factures, À faire, où il est affecté à une ou plusieurs factures.",
+  "bankPayerBody": "L'argent est enregistré comme paiement de ce client, sans facture pour l'instant. Il figure comme avoir sur la page du client. Dès que le client a une facture ouverte, Factures, À faire, vous demande de le rapprocher.",
   "bankPayerConfirm": "Enregistrer le paiement",
   "bankPayerRequired": "Choisissez le client.",
   "bankPayerSearch": "Chercher un client",
@@ -11774,6 +11774,8 @@
   "failureNothingSaved": "Rien n'a été enregistré.",
   "failureServerNoAnswer": "Le serveur n'a pas répondu. Nous ne savons pas si l'enregistrement a eu lieu. Vérifiez avant de réessayer.",
   "failureServerTooSlow": "Le serveur a été trop lent et s'est arrêté. Rien n'a été enregistré. Réessayez.",
+  "failureSupportNumber": "Numéro pour l'assistance : {reference}",
+  "failureWithSupportNumber": "{what} Numéro pour l'assistance : {reference}.",
   "favoriteKeptOnDeviceRefused": "Gardé sur cet appareil uniquement : votre compte ne peut pas enregistrer ce lieu.",
   "favoriteKeptOnDeviceUnreachable": "Gardé sur cet appareil uniquement : votre compte n’a pas pu être joint. Réessayez plus tard.",
   "featureAccessorySupplements": "Suppléments d'accessoires",
@@ -25495,6 +25497,8 @@
   "@publicHolidaysSheetTitle": {
     "description": "#1274 the preview sheet's title"
   },
+  "publicHolidaysYearAfter": "Année suivante",
+  "publicHolidaysYearBefore": "Année précédente",
   "publicPageFactsHelp": "Sélectionnez uniquement les faits que vous pouvez confirmer. Un élément non sélectionné signifie qu’aucune information n’est publiée à son sujet.",
   "publicPageFieldAccessibility": "Accessibilité",
   "publicPageFieldAmenities": "Équipements",

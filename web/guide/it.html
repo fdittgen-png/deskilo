@@ -2015,6 +2015,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>Indica la versione dell'app, la piattaforma, il tipo di errore, il punto dell'app in cui è avvenuto e il nome che il programma stesso dà alla parte che non ha funzionato. Non contiene mai ciò che ha digitato, il testo dell'errore, un indirizzo e-mail, il nome di una persona o una chiave.</li>
 <li>Un rifiuto che l'app prevede, per esempio un posto già occupato, non è un errore e non viene inviato.</li>
 <li>Ogni persona invia al massimo un numero stabilito di segnalazioni all'ora, una segnalazione ha una dimensione massima e l'installazione elimina le segnalazioni dopo un numero stabilito di giorni. L'operatore stabilisce tutti e tre.</li>
+<li>Un messaggio che non può indicare la causa termina con un <strong>numero per l'assistenza</strong>. Lo indichi quando chiede aiuto: con esso si trova l'errore nel registro di questo dispositivo, o in quello del server se è stato il server a non funzionare. Il numero non dice nulla di Lei.</li>
 <li>Disattivato, nulla lascia il dispositivo: l'errore resta nel registro di questo dispositivo. Un assistente collegato al Suo account non invia mai una segnalazione.</li>
 <li>Dove un'azienda attiva <strong>Tempi dei moduli</strong>, lo stesso interruttore consente anche all'app di inviare quanto ha impiegato ogni modulo a comparire e cosa ha atteso: lo schema di indirizzo del modulo, i nomi di ciò che ha caricato e la durata di ogni parte. Mai un identificativo, un valore digitato, un indirizzo e-mail o un nome; l'installazione li ripulisce di nuovo prima di conservarli. Disattivato, nessun tempo lascia il dispositivo.</li>
 </ul>
@@ -2836,7 +2837,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li><strong>L'IVA di un costo, e quando è meglio una fattura.</strong> Se il documento della banca riporta l'IVA e la Sua attività lavora con l'IVA, scelga l'aliquota in <strong>IVA</strong> prima di registrare: la parte detraibile conta come IVA a credito. Se un fornitore Le invia una fattura per quel denaro, usi <strong>Registrare la fattura del fornitore</strong> invece di registrare un costo, così la fattura stessa è nei libri.</li>
 <li><strong>Una seconda persona per un costo.</strong> Dall'importo dell'impostazione <strong>Una sola persona può approvare una fattura sotto</strong> un'altra persona deve approvare un costo o una commissione, a meno che Lei non sia l'unica a poterlo fare; con 0 sono tutti i costi. DesKilo allora non registra nulla e lo dice. Tocchi <strong>Registrare la fattura del fornitore</strong>: una fattura può attendere la sua approvazione. Senza la commissione le fatture di un accredito di carte si possono comunque pagare in parte.</li>
 <li>Una fattura è pagata da un movimento alla data valuta della banca, con bonifico, e solo per un importo che la fattura deve ancora.</li>
-<li>Il numero di movimenti da assegnare non conta il pagamento di un cliente: è contato in Fatture, <strong>Da fare</strong>, finché non è assegnato.</li>
+<li>Il numero di movimenti da assegnare non conta il pagamento di un cliente: figura come credito nella pagina del cliente, e Fatture, <strong>Da fare</strong>, le chiede di assegnarlo appena il cliente ha una fattura aperta.</li>
 <li>Un versamento segnato come arrivato non registra nulla nei libri: i pagamenti che contiene e il versamento stesso sono registrati dal resoconto del fornitore. Un versamento arriva con un solo movimento.</li>
 <li>Anche un movimento messo da parte non registra nulla: né spesa, né giroconto. Esce soltanto dai movimenti da assegnare. <strong>Da chiarire</strong> è l'eccezione: il movimento resta da fare. Una commissione bancaria si registra come costo e non si mette da parte. Quella messa da parte in precedenza come <strong>Commissione bancaria</strong> mantiene quel nome; per averla nei libri, la apra di nuovo con <strong>Riapri</strong> e registri il costo.</li>
 <li><strong>Riapri</strong> riapre l'arrivo di un versamento o un movimento messo da parte, con un motivo che resta registrato.</li>
@@ -3918,7 +3919,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.workspace.settings.master-data">Dati anagrafici</a> · <a href="#user.money.stock">Magazzino</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-from-file.it.b4b5360e5.jpg" alt="Importare dati da un file"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Importare dati da un file">⤢</button></figure><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-from-file-checked.it.b4b5360e5.jpg" alt="Importare dati da un file"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Importare dati da un file">⤢</button></figure><figure class="shot wide"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-from-file-checked--wide.it.b4b5360e5.jpg" alt="Importare dati da un file"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Importare dati da un file">⤢</button></figure></div></article><article class="section" id="user.money.stock" data-roles="admin owner"><header><h3>Magazzino <a class="permalink" href="#user.money.stock" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Amministratore</span><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Aprite <strong>Magazzino</strong> nel menu, subito sotto <strong>Acquisti e fornitori</strong>. Tutto ciò che riguarda articoli e giacenze si raggiunge lì, e solo lì si imposta. Le sue pagine di ogni giorno stanno direttamente sotto il suo nome; <strong>Report</strong> riunisce il valore del magazzino e il rapporto di scadenza, e <strong>Configurazione</strong> le ubicazioni, le unità di movimentazione, i gruppi di articoli e le impostazioni del magazzino.</p>
 <ul>
-<li><strong>Magazzino</strong> mostra ciò che è disponibile per articolo, variante, lotto e ubicazione, con la quantità esatta. La pagina ha due schede, <strong>Disponibile</strong> e <strong>Movimenti</strong>. <strong>Movimenti</strong> è il registro di ogni movimento; ne apra uno per vedere cosa si è mosso, come memorizzato e come inserito.</li>
+<li><strong>Magazzino</strong> mostra ciò che è disponibile per articolo, variante, lotto e ubicazione, con la quantità esatta. Le consegne di un articolo senza codice di lotto contano insieme nella loro ubicazione. La pagina ha due schede, <strong>Disponibile</strong> e <strong>Movimenti</strong>. <strong>Movimenti</strong> è il registro di ogni movimento; ne apra uno per vedere cosa si è mosso, come memorizzato e come inserito.</li>
 <li><strong>Trasferimenti</strong> mostra la merce in viaggio tra due sedi; da qui si sposta la merce, si riceve ciò che è arrivato e si preleva merce.</li>
 <li><strong>Articoli</strong> è il registro degli articoli: le impostazioni di magazzino di ciascuno, le sue varianti e i suoi articoli del fornitore.</li>
 <li><strong>Ubicazioni</strong> raccoglie i siti, le zone, gli scaffali e i contenitori con i loro indirizzi.</li>
@@ -4476,7 +4477,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <ol>
 <li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Fatturazione</a>.</li>
 <li>Legga <strong>Da incassare</strong>: cosa è <strong>Scaduto</strong> e cosa è <strong>Non ancora scaduto</strong>.</li>
-<li>Proceda in <strong>Da fare</strong>: ogni voce si apre con <strong>Vedi</strong>, finché indica <strong>È tutto in ordine.</strong></li>
+<li>Proceda in <strong>Da fare</strong>: ogni voce ha un pulsante che apre il suo lavoro, finché indica <strong>È tutto in ordine.</strong></li>
 <li>Sotto, legga i clienti e le loro fatture; tocchi <strong>Nuova</strong> per una sola fattura e <strong>Altro</strong> per gli altri strumenti.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
@@ -7584,7 +7585,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <ol>
 <li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Fatturazione</a>.</li>
 <li>Legga <strong>Da incassare</strong>: cosa è <strong>Scaduto</strong>, cosa è <strong>Non ancora scaduto</strong>, e le cifre <strong>Fatturato a</strong> e <strong>Incassato a</strong> di questo mese.</li>
-<li>Proceda in <strong>Da fare</strong>: ogni voce dice cosa fare e per quanti, e si apre con <strong>Vedi</strong>. Quando non resta niente, indica <strong>È tutto in ordine.</strong></li>
+<li>Proceda in <strong>Da fare</strong>: ogni voce dice cosa fare e per quanti, e ha un pulsante che la apre. Quando non resta niente, indica <strong>È tutto in ordine.</strong></li>
 <li>Sotto, scelga <strong>Aperte</strong>, <strong>Scadute</strong>, <strong>Da confermare</strong>, <strong>Pagate</strong> o <strong>Note di credito</strong>, e legga l'elenco per <strong>Clienti</strong> o per <strong>Fatture</strong>. <strong>Cerca</strong> trova un cliente o un numero.</li>
 <li>Tocchi <strong>Nuova</strong> per una sola fattura, e <strong>Altro</strong> per <strong>Fatture pagate e chiuse</strong>, <strong>Le mie fatture</strong>, <strong>Registro delle fatture</strong>, <strong>Modello PDF della fattura</strong> e <strong>Come funziona la fatturazione</strong>.</li>
 </ol>
@@ -7606,7 +7607,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <p><em>Da completare</em></p>
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
-<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Fatturazione</a>, trovi <strong>Fatturare</strong> e il mese in <strong>Da fare</strong>, e tocchi <strong>Vedi</strong>.</li>
+<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Fatturazione</a>, trovi <strong>Fatturare</strong> e il mese in <strong>Da fare</strong>, e tocchi il pulsante di quel mese, per esempio <strong>Controllare aprile 2027</strong>.</li>
 <li>Legga l'elenco: ogni cliente con qualcosa da fatturare è spuntato, con il suo importo. <strong>Tutti</strong> spunta o toglie la spunta a tutti insieme.</li>
 <li>Un cliente segnato <strong>Da completare</strong> dice cosa manca. Tocchi <strong>Completa</strong>, completi e torni indietro: il cliente viene riletto.</li>
 <li>Tocchi <strong>Emetti</strong> con il numero e l'importo.</li>
@@ -7816,7 +7817,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <p><em>Solleciti da condividere</em></p>
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
-<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Fatturazione</a>, trovi <strong>Condividere i solleciti a mano</strong> in <strong>Da fare</strong> e tocchi <strong>Vedi</strong>.</li>
+<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Fatturazione</a>, trovi <strong>Condividere i solleciti a mano</strong> in <strong>Da fare</strong> e tocchi <strong>Condividere i solleciti</strong>.</li>
 <li>Ogni riga nomina il cliente, l'importo e il ritardo, con il suo livello (Sollecito 1, …). <strong>Anteprima</strong> mostra la lettera.</li>
 <li>Tocchi <strong>Condividi</strong> su una riga e invii la lettera come preferisce; il pulsante sotto l'elenco condivide la successiva.</li>
 <li>Se il cliente ha un indirizzo e-mail, <strong>Invia per e-mail</strong> lo invia; un pulsante alla fine invia per e-mail ogni riga che ha un indirizzo.</li>
@@ -7837,7 +7838,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <p><em>Assegna alle fatture</em></p>
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
-<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Fatturazione</a>, trovi <strong>Abbinare i pagamenti</strong> in <strong>Da fare</strong> e tocchi <strong>Vedi</strong>, poi <strong>Abbina</strong> sul cliente.</li>
+<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Fatturazione</a>, trovi <strong>Abbinare i pagamenti</strong> in <strong>Da fare</strong> e tocchi <strong>Abbinare i pagamenti</strong>, poi <strong>Abbina</strong> sul cliente.</li>
 <li><strong>Pagamenti da abbinare</strong> mostra ogni pagamento ricevuto con le fatture che può pagare; <strong>Stesso importo</strong> segna quella che corrisponde.</li>
 <li>Tocchi quella fattura per abbinarla, oppure <strong>Assegna alle fatture</strong> per ripartire un pagamento su più fatture.</li>
 <li>In <strong>Assegna alle fatture</strong>, spunti le fatture e controlli gli importi; la più vecchia è pagata per prima. Tocchi <strong>Assegna alle fatture</strong> per confermare.</li>
@@ -7857,7 +7858,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <p><em>L’attività deve questo rimborso</em></p>
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
-<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Fatturazione</a>, trovi <strong>Pagare i rimborsi</strong> in <strong>Da fare</strong> e tocchi <strong>Vedi</strong>.</li>
+<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Fatturazione</a>, trovi <strong>Pagare i rimborsi</strong> in <strong>Da fare</strong> e tocchi <strong>Pagare i rimborsi</strong>.</li>
 <li>Tocchi il cliente e poi la nota di credito: indica <strong>Rimborso dovuto</strong> e <strong>L’attività deve questo rimborso</strong>.</li>
 <li>Tocchi <strong>Rimborsare</strong>, controlli importo, giorno e modalità, poi tocchi <strong>Rimborsare</strong>. <a href="#user.money.invoices.pay-back">Rimborsare una nota di credito</a> spiega il modulo.</li>
 </ol>

@@ -1035,7 +1035,7 @@ Un versement de cartes avec les frais que la banque a retenus :
 - **La TVA d'une charge, et quand une facture vaut mieux.** Si le document de la banque porte de la TVA et que votre entreprise travaille avec la TVA, choisissez le taux sous **TVA** avant de comptabiliser : la part récupérable compte comme TVA déductible. Si un fournisseur vous envoie une facture pour cet argent, utilisez **Saisir la facture du fournisseur** au lieu de comptabiliser une charge, afin que la facture elle-même soit dans les livres.
 - **Une deuxième personne pour une charge.** À partir du montant du réglage **Une seule personne peut approuver une facture de moins de**, une autre personne doit approuver une charge ou des frais, sauf si vous êtes la seule à pouvoir le faire ; à 0, ce sont toutes les charges. DesKilo ne comptabilise alors rien et le dit. Touchez **Saisir la facture du fournisseur** : une facture peut attendre son approbation. Sans les frais, les factures d'un versement de cartes peuvent tout de même être payées en partie.
 - Une facture est payée depuis un mouvement à la date de valeur de la banque, par virement, et seulement pour un montant qu'elle doit encore.
-- Le nombre de mouvements à affecter ne compte pas le paiement d'un client : il compte dans Factures, **À faire**, jusqu'à son affectation.
+- Le nombre de mouvements à affecter ne compte pas le paiement d'un client : il figure comme avoir sur la page du client, et Factures, **À faire**, vous demande de l'affecter dès que le client a une facture ouverte.
 - Un versement marqué arrivé n'inscrit rien dans les livres : les paiements qu'il porte et le versement lui-même sont enregistrés depuis le relevé du prestataire. Un versement arrive par un seul mouvement.
 - Un mouvement mis de côté n'inscrit rien non plus : ni dépense, ni virement entre comptes. Il quitte seulement les mouvements à affecter. **À éclaircir** est l'exception : le mouvement reste à faire. Des frais bancaires sont comptabilisés en charge et non mis de côté. Ceux que vous avez mis de côté auparavant comme **Frais bancaires** gardent ce nom ; pour les avoir dans les livres, rouvrez-les avec **Rouvrir** et comptabilisez la charge.
 - **Rouvrir** rouvre l'arrivée d'un versement ou un mouvement mis de côté, avec une raison qui reste consignée.
@@ -2428,7 +2428,7 @@ Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fourni
 
 Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qui touche aux articles et au stock s'y trouve, et ne se règle que là. Ses pages de tous les jours sont directement sous son nom ; **Rapports** réunit la valeur du stock et le rapport de péremption, et **Paramétrage** les emplacements, les unités de manutention, les groupes d'articles et les réglages du stock.
 
-- **Stock** montre ce qui est en stock par article, variante, lot et emplacement, avec la quantité exacte. La page a deux onglets, **En stock** et **Mouvements**. **Mouvements** est le journal de chaque mouvement ; ouvrez-en un pour voir ce qui a bougé, tel que stocké et tel que saisi.
+- **Stock** montre ce qui est en stock par article, variante, lot et emplacement, avec la quantité exacte. Les livraisons d'un article sans code de lot comptent ensemble à leur emplacement. La page a deux onglets, **En stock** et **Mouvements**. **Mouvements** est le journal de chaque mouvement ; ouvrez-en un pour voir ce qui a bougé, tel que stocké et tel que saisi.
 - **Transferts** montre les marchandises en route entre deux sites ; c'est là que vous déplacez des marchandises, réceptionnez ce qui est arrivé et sortez des marchandises.
 - **Articles** est le registre des articles : les réglages de stock de chacun, ses variantes et ses articles fournisseur.
 - **Emplacements** réunit les sites, zones, étagères et bacs avec leurs adresses.
@@ -3286,7 +3286,7 @@ Vous émettez et relancez les factures de tout l'espace et voulez savoir par où
 
 1. Ouvrez [Facturation](app:/invoices).
 2. Lisez **À recevoir** : ce qui est **En retard** et ce qui est **Pas encore échu**.
-3. Avancez dans **À faire** : chaque entrée s'ouvre avec **Voir**, jusqu'à ce qu'elle indique **Tout est à jour.**
+3. Avancez dans **À faire** : chaque entrée a un bouton qui ouvre son travail, jusqu'à ce qu'elle indique **Tout est à jour.**
 4. En dessous, lisez les clients et leurs factures ; touchez **Nouvelle** pour une seule facture et **Plus** pour les autres outils.
 
 **Bon à savoir**

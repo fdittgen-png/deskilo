@@ -5045,7 +5045,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankPayerBody =>
-      'El dinero se registra como pago de este cliente, aún sin factura. Después espera en Facturas, Pendiente, donde se asigna a una o varias facturas.';
+      'El dinero se registra como pago de este cliente, aún sin factura. Figura como saldo a favor en la página del cliente. En cuanto el cliente tenga una factura abierta, Facturas, Pendiente, le pide que lo concilie.';
 
   @override
   String get bankPayerConfirm => 'Registrar el pago';
@@ -23770,6 +23770,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get failureServerTooSlow =>
       'El servidor ha tardado demasiado y se ha detenido. No se ha guardado nada. Inténtelo de nuevo.';
+
+  @override
+  String failureSupportNumber(String reference) {
+    return 'Número para el soporte: $reference';
+  }
+
+  @override
+  String failureWithSupportNumber(String what, String reference) {
+    return '$what Número para el soporte: $reference.';
+  }
 
   @override
   String get favoriteKeptOnDeviceRefused =>
@@ -52822,6 +52832,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get publicHolidaysSheetTitle => 'Días festivos';
+
+  @override
+  String get publicHolidaysYearAfter => 'Año siguiente';
+
+  @override
+  String get publicHolidaysYearBefore => 'Año anterior';
 
   @override
   String get publicPageFactsHelp =>

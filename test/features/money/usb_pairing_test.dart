@@ -301,7 +301,7 @@ void main() {
     await _frames(tester);
     await _tap(tester, const ValueKey('devices-waits-save'));
     // a storage failure has no refusal of its own: the form says the save failed and where to report it
-    expect(find.text(causeUnknown(_l10n, _l10n.kitCommitFailed)), findsOneWidget);
+    expect(find.textContaining(causeUnknown(_l10n, _l10n.kitCommitFailed)), findsOneWidget);
     expect(find.text(_l10n.workspaceGenericError), findsNothing);
     expect(find.byKey(const ValueKey('devices-waits-save')), findsOneWidget, reason: 'the sheet stays open to send again');
   });

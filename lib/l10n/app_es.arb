@@ -1968,7 +1968,7 @@
   "bankPairElse": "Decidir de otro modo",
   "bankPairLine": "{account} · {day}",
   "bankPairTitle": "¿Una transferencia entre sus propias cuentas?",
-  "bankPayerBody": "El dinero se registra como pago de este cliente, aún sin factura. Después espera en Facturas, Pendiente, donde se asigna a una o varias facturas.",
+  "bankPayerBody": "El dinero se registra como pago de este cliente, aún sin factura. Figura como saldo a favor en la página del cliente. En cuanto el cliente tenga una factura abierta, Facturas, Pendiente, le pide que lo concilie.",
   "bankPayerConfirm": "Registrar el pago",
   "bankPayerRequired": "Elija el cliente.",
   "bankPayerSearch": "Buscar un cliente",
@@ -11774,6 +11774,8 @@
   "failureNothingSaved": "No se ha guardado nada.",
   "failureServerNoAnswer": "El servidor no ha respondido. No sabemos si se ha guardado. Compruébelo antes de intentarlo de nuevo.",
   "failureServerTooSlow": "El servidor ha tardado demasiado y se ha detenido. No se ha guardado nada. Inténtelo de nuevo.",
+  "failureSupportNumber": "Número para el soporte: {reference}",
+  "failureWithSupportNumber": "{what} Número para el soporte: {reference}.",
   "favoriteKeptOnDeviceRefused": "Guardado solo en este dispositivo: su cuenta no puede guardar este lugar.",
   "favoriteKeptOnDeviceUnreachable": "Guardado solo en este dispositivo: no se pudo contactar con su cuenta. Inténtelo de nuevo más tarde.",
   "featureAccessorySupplements": "Suplementos de accesorios",
@@ -25495,6 +25497,8 @@
   "@publicHolidaysSheetTitle": {
     "description": "#1274 the preview sheet's title"
   },
+  "publicHolidaysYearAfter": "Año siguiente",
+  "publicHolidaysYearBefore": "Año anterior",
   "publicPageFactsHelp": "Seleccione solo datos que pueda confirmar. Un elemento sin seleccionar significa que no se publica información al respecto.",
   "publicPageFieldAccessibility": "Accesibilidad",
   "publicPageFieldAmenities": "Equipamiento",

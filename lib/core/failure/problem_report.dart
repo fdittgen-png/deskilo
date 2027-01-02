@@ -7,6 +7,7 @@
 // About section shows the same two; they are named once, here.
 import '../../l10n/app_localizations.dart';
 import '../links/external_hosts.dart';
+import '../trace/support_number.dart';
 
 /// Where a problem with the app is reported.
 abstract final class ProblemReport {
@@ -21,5 +22,13 @@ abstract final class ProblemReport {
 /// way), followed by the admission that the cause is not known and by where
 /// to report it. For the failures nothing more precise can be said of: a
 /// known refusal, a lost connection or a held validation has its own sentence.
-String causeUnknown(AppLocalizations l10n, String what) =>
-    l10n.failureCauseUnknown(what, ProblemReport.issuesUrl, ProblemReport.contact);
+/// The number of the failure follows where it is known ([sayingOf]).
+String causeUnknown(AppLocalizations l10n, String what) => withSupportNumber(
+  l10n,
+  l10n.failureCauseUnknown(what, ProblemReport.issuesUrl, ProblemReport.contact),
+  supportNumberSaid,
+);
+
+/// [sentence] followed by the [number] its failure is found by, or alone without one.
+String withSupportNumber(AppLocalizations l10n, String sentence, String? number) =>
+    number == null ? sentence : l10n.failureWithSupportNumber(sentence, number);

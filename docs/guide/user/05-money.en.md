@@ -1035,7 +1035,7 @@ A card payout with the fee the bank kept:
 - **VAT on a cost, and when a bill is better.** When the bank's paper shows VAT and your business works with VAT, choose the rate under **VAT** before you book: the part you may deduct counts as input tax. When a supplier sends you a bill for the money, use **Record the supplier's bill** instead of booking a cost, so that the bill itself is in the books.
 - **A second person for a cost.** From the amount in the setting **One person may approve a bill below** another person must approve a cost or a fee, unless you are the only one who can; at 0 that is every cost. DesKilo then books nothing and says so. Tap **Record the supplier's bill**: a bill can wait for its approval. Without the fee the invoices of a card payout can still be paid in part.
 - A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
-- The count of movements still to map leaves out a customer's payment: it is counted in Invoices, **To do**, until it is assigned.
+- The count of movements still to map leaves out a customer's payment: it stands as credit on the customer's page, and Invoices, **To do**, asks you to assign it as soon as the customer has an open invoice.
 - A payout marked arrived records nothing in the books: the payments it carries and the payout itself are recorded from the provider's report. A payout arrives by one movement only.
 - A movement set aside records nothing either: no expense, no transfer between accounts. It only leaves the movements still to map. **To clarify** is the exception: the movement stays to do. A bank charge is booked as a cost and not set aside. One you set aside earlier as **Bank fee** keeps that name; to have it in the books, open it again with **Reopen** and book the cost.
 - **Reopen** opens a payout's arrival or a movement set aside again, with a reason that stays on record.
@@ -2428,7 +2428,7 @@ You come from another program and want your customers, suppliers and goods here 
 
 Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything about items and stock is reached there, and only there is it set up. Its daily pages stand directly under its name; **Reports** holds the stock value and the expiry report, and **Setup** the places, the handling units, the item groups and the stock settings.
 
-- **Stock** shows what is on hand by item, variant, lot and place, with the exact quantity. The page has two tabs, **On hand** and **Movements**. **Movements** is the log of every movement; open one to see what moved, as stored and as entered.
+- **Stock** shows what is on hand by item, variant, lot and place, with the exact quantity. Deliveries of one item that have no lot code count together at their place. The page has two tabs, **On hand** and **Movements**. **Movements** is the log of every movement; open one to see what moved, as stored and as entered.
 - **Transfers** shows the goods that are on their way between two sites, and is where you move goods, receive what arrived and take goods out.
 - **Items** is the item registry: each item's stock settings, its variants and its supplier articles.
 - **Places** holds the sites, zones, shelves and bins with their addresses.
@@ -3286,7 +3286,7 @@ You issue and chase the invoices of the whole workspace and want to know where t
 
 1. Open [Invoicing](app:/invoices).
 2. Read **Owed to you**: what is **Overdue** and what is **Not yet due**.
-3. Work down **To do**: each entry opens with **Review**, until it reads **You are all caught up.**
+3. Work down **To do**: each entry has a button that opens its work, until it reads **You are all caught up.**
 4. Below, read the customers and their invoices; tap **New** for a single invoice and **More** for the other tools.
 
 **Good to know**

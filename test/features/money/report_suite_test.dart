@@ -105,7 +105,7 @@ Future<void> _failsThenPrints(WidgetTester tester, Override Function(bool Functi
   expect(
       find.descendant(
           of: find.byType(SnackBar),
-          matching: find.text('This could not be loaded. Try again.')),
+          matching: find.textContaining('This could not be loaded. Try again.')),
       findsOneWidget);
   expect(find.byKey(const ValueKey('member-doc-quick')), findsNothing);
   expect(tester.takeException(), isNull);

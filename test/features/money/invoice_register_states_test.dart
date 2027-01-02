@@ -204,7 +204,7 @@ void main() {
 
     probe.fail(StateError('boom'));
     await tester.pump();
-    expect(find.text(_en.readStateFailed), findsOneWidget);
+    expect(find.textContaining(_en.readStateFailed), findsOneWidget);
     expect(find.byKey(const ValueKey('invoice-register-period')), findsOneWidget);
 
     await tester.tap(find.byKey(_retry));

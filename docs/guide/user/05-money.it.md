@@ -1035,7 +1035,7 @@ Un accredito di carte con la commissione che la banca ha trattenuto:
 - **L'IVA di un costo, e quando è meglio una fattura.** Se il documento della banca riporta l'IVA e la Sua attività lavora con l'IVA, scelga l'aliquota in **IVA** prima di registrare: la parte detraibile conta come IVA a credito. Se un fornitore Le invia una fattura per quel denaro, usi **Registrare la fattura del fornitore** invece di registrare un costo, così la fattura stessa è nei libri.
 - **Una seconda persona per un costo.** Dall'importo dell'impostazione **Una sola persona può approvare una fattura sotto** un'altra persona deve approvare un costo o una commissione, a meno che Lei non sia l'unica a poterlo fare; con 0 sono tutti i costi. DesKilo allora non registra nulla e lo dice. Tocchi **Registrare la fattura del fornitore**: una fattura può attendere la sua approvazione. Senza la commissione le fatture di un accredito di carte si possono comunque pagare in parte.
 - Una fattura è pagata da un movimento alla data valuta della banca, con bonifico, e solo per un importo che la fattura deve ancora.
-- Il numero di movimenti da assegnare non conta il pagamento di un cliente: è contato in Fatture, **Da fare**, finché non è assegnato.
+- Il numero di movimenti da assegnare non conta il pagamento di un cliente: figura come credito nella pagina del cliente, e Fatture, **Da fare**, le chiede di assegnarlo appena il cliente ha una fattura aperta.
 - Un versamento segnato come arrivato non registra nulla nei libri: i pagamenti che contiene e il versamento stesso sono registrati dal resoconto del fornitore. Un versamento arriva con un solo movimento.
 - Anche un movimento messo da parte non registra nulla: né spesa, né giroconto. Esce soltanto dai movimenti da assegnare. **Da chiarire** è l'eccezione: il movimento resta da fare. Una commissione bancaria si registra come costo e non si mette da parte. Quella messa da parte in precedenza come **Commissione bancaria** mantiene quel nome; per averla nei libri, la apra di nuovo con **Riapri** e registri il costo.
 - **Riapri** riapre l'arrivo di un versamento o un movimento messo da parte, con un motivo che resta registrato.
@@ -2428,7 +2428,7 @@ Viene da un altro programma e vuole avere qui i Suoi clienti, i Suoi fornitori e
 
 Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò che riguarda articoli e giacenze si raggiunge lì, e solo lì si imposta. Le sue pagine di ogni giorno stanno direttamente sotto il suo nome; **Report** riunisce il valore del magazzino e il rapporto di scadenza, e **Configurazione** le ubicazioni, le unità di movimentazione, i gruppi di articoli e le impostazioni del magazzino.
 
-- **Magazzino** mostra ciò che è disponibile per articolo, variante, lotto e ubicazione, con la quantità esatta. La pagina ha due schede, **Disponibile** e **Movimenti**. **Movimenti** è il registro di ogni movimento; ne apra uno per vedere cosa si è mosso, come memorizzato e come inserito.
+- **Magazzino** mostra ciò che è disponibile per articolo, variante, lotto e ubicazione, con la quantità esatta. Le consegne di un articolo senza codice di lotto contano insieme nella loro ubicazione. La pagina ha due schede, **Disponibile** e **Movimenti**. **Movimenti** è il registro di ogni movimento; ne apra uno per vedere cosa si è mosso, come memorizzato e come inserito.
 - **Trasferimenti** mostra la merce in viaggio tra due sedi; da qui si sposta la merce, si riceve ciò che è arrivato e si preleva merce.
 - **Articoli** è il registro degli articoli: le impostazioni di magazzino di ciascuno, le sue varianti e i suoi articoli del fornitore.
 - **Ubicazioni** raccoglie i siti, le zone, gli scaffali e i contenitori con i loro indirizzi.
@@ -3286,7 +3286,7 @@ Emette e sollecita le fatture di tutto lo spazio e vuole sapere da dove comincia
 
 1. Apra [Fatturazione](app:/invoices).
 2. Legga **Da incassare**: cosa è **Scaduto** e cosa è **Non ancora scaduto**.
-3. Proceda in **Da fare**: ogni voce si apre con **Vedi**, finché indica **È tutto in ordine.**
+3. Proceda in **Da fare**: ogni voce ha un pulsante che apre il suo lavoro, finché indica **È tutto in ordine.**
 4. Sotto, legga i clienti e le loro fatture; tocchi **Nuova** per una sola fattura e **Altro** per gli altri strumenti.
 
 **Da sapere**

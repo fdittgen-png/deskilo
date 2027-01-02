@@ -6738,7 +6738,7 @@
   "@bankPairTitle": {
     "description": "#5285 Dialog title: the movement may be one side of a transfer between the business's own accounts."
   },
-  "bankPayerBody": "The money is recorded as this customer's payment, with no invoice yet. It then waits in Invoices, To do, where it is assigned to one invoice or several.",
+  "bankPayerBody": "The money is recorded as this customer's payment, with no invoice yet. It stands as credit on the customer's page. As soon as the customer has an open invoice, Invoices, To do, asks you to match it.",
   "@bankPayerBody": {
     "description": "#5136 4a Dialog text: what taking money in as a customer's payment does."
   },
@@ -31903,6 +31903,27 @@
   "failureServerTooSlow": "The server was too slow and stopped. Nothing was saved. Try again.",
   "@failureServerTooSlow": {
     "description": "The server stopped a request over its time limit, or could not reach its database, and undid everything: it is certain that nothing was saved."
+  },
+  "failureSupportNumber": "Number for support: {reference}",
+  "@failureSupportNumber": {
+    "description": "The number a failure is found by in the log, under or after the sentence of what happened. The placeholder reference is that number, eight letters and digits as they are.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "failureWithSupportNumber": "{what} Number for support: {reference}.",
+  "@failureWithSupportNumber": {
+    "description": "A failure and the number it is found by in the log. The placeholder what is the whole sentence of what happened, with its full stop; reference is the number, eight letters and digits as they are.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
   },
   "favoriteKeptOnDeviceRefused": "Kept on this device only: your account cannot save this place.",
   "@favoriteKeptOnDeviceRefused": {
@@ -69863,6 +69884,14 @@
   "publicHolidaysSheetTitle": "Public holidays",
   "@publicHolidaysSheetTitle": {
     "description": "#1274 the preview sheet's title"
+  },
+  "publicHolidaysYearAfter": "Next year",
+  "@publicHolidaysYearAfter": {
+    "description": "the arrow beside the year of the public holidays that goes to the next year"
+  },
+  "publicHolidaysYearBefore": "Previous year",
+  "@publicHolidaysYearBefore": {
+    "description": "the arrow beside the year of the public holidays that goes to the year before"
   },
   "publicPageFactsHelp": "Select only facts you can confirm. An unselected item means no information is published about it.",
   "@publicPageFactsHelp": {

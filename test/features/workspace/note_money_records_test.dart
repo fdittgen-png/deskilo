@@ -67,7 +67,7 @@ void main() {
 
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    expect(find.text(en.readStateFailed), findsOneWidget);
+    expect(find.textContaining(en.readStateFailed), findsOneWidget);
     expect(money.opened, isEmpty);
 
     await tester.tap(find.text(en.commonRetry));
@@ -80,7 +80,7 @@ void main() {
 
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    expect(find.text(en.readStateFailed), findsNothing);
+    expect(find.textContaining(en.readStateFailed), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

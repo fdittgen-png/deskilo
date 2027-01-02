@@ -5067,7 +5067,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankPayerBody =>
-      'Das Geld wird als Zahlung dieses Kunden erfasst, noch ohne Rechnung. Es wartet dann in Rechnungen unter Zu tun, wo es einer oder mehreren Rechnungen zugeordnet wird.';
+      'Das Geld wird als Zahlung dieses Kunden erfasst, noch ohne Rechnung. Es steht als Guthaben auf der Seite des Kunden. Sobald der Kunde eine offene Rechnung hat, fordert Sie Rechnungen unter Zu tun auf, es zuzuordnen.';
 
   @override
   String get bankPayerConfirm => 'Zahlung erfassen';
@@ -23857,6 +23857,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get failureServerTooSlow =>
       'Der Server war zu langsam und hat abgebrochen. Es wurde nichts gespeichert. Versuchen Sie es noch einmal.';
+
+  @override
+  String failureSupportNumber(String reference) {
+    return 'Nummer für den Support: $reference';
+  }
+
+  @override
+  String failureWithSupportNumber(String what, String reference) {
+    return '$what Nummer für den Support: $reference.';
+  }
 
   @override
   String get favoriteKeptOnDeviceRefused =>
@@ -52992,6 +53002,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicHolidaysSheetTitle => 'Feiertage';
+
+  @override
+  String get publicHolidaysYearAfter => 'Nächstes Jahr';
+
+  @override
+  String get publicHolidaysYearBefore => 'Vorheriges Jahr';
 
   @override
   String get publicPageFactsHelp =>

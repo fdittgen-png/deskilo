@@ -7187,7 +7187,7 @@ abstract class AppLocalizations {
   /// #5136 4a Dialog text: what taking money in as a customer's payment does.
   ///
   /// In en, this message translates to:
-  /// **'The money is recorded as this customer\'s payment, with no invoice yet. It then waits in Invoices, To do, where it is assigned to one invoice or several.'**
+  /// **'The money is recorded as this customer\'s payment, with no invoice yet. It stands as credit on the customer\'s page. As soon as the customer has an open invoice, Invoices, To do, asks you to match it.'**
   String get bankPayerBody;
 
   /// #5136 4a Dialog button: record the payment.
@@ -35536,6 +35536,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The server was too slow and stopped. Nothing was saved. Try again.'**
   String get failureServerTooSlow;
+
+  /// The number a failure is found by in the log, under or after the sentence of what happened. The placeholder reference is that number, eight letters and digits as they are.
+  ///
+  /// In en, this message translates to:
+  /// **'Number for support: {reference}'**
+  String failureSupportNumber(String reference);
+
+  /// A failure and the number it is found by in the log. The placeholder what is the whole sentence of what happened, with its full stop; reference is the number, eight letters and digits as they are.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} Number for support: {reference}.'**
+  String failureWithSupportNumber(String what, String reference);
 
   /// Shown as a text in personal space card (me).
   ///
@@ -79094,6 +79106,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Public holidays'**
   String get publicHolidaysSheetTitle;
+
+  /// the arrow beside the year of the public holidays that goes to the next year
+  ///
+  /// In en, this message translates to:
+  /// **'Next year'**
+  String get publicHolidaysYearAfter;
+
+  /// the arrow beside the year of the public holidays that goes to the year before
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get publicHolidaysYearBefore;
 
   /// Public profile editor or preview: Select only facts you can confirm. An unselected item means no information is published about it.
   ///

@@ -3,7 +3,7 @@
   "bankLineCustomerPayment": "Pago de {name}, por asignar en Facturas",
   "bankMatchAsPayment": "Aún sin factura: pago de un cliente",
   "bankPayerTitle": "¿De quién es este pago?",
-  "bankPayerBody": "El dinero se registra como pago de este cliente, aún sin factura. Después espera en Facturas, Pendiente, donde se asigna a una o varias facturas.",
+  "bankPayerBody": "El dinero se registra como pago de este cliente, aún sin factura. Figura como saldo a favor en la página del cliente. En cuanto el cliente tenga una factura abierta, Facturas, Pendiente, le pide que lo concilie.",
   "bankPayerRequired": "Elija el cliente.",
   "bankPayerConfirm": "Registrar el pago",
   "bankRecordedBody": "{amount} de {name} espera en Facturas, Pendiente. Asígnelo allí, concílielo aquí con una factura o retírelo si no es dinero de este cliente.",

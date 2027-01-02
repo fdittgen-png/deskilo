@@ -25,6 +25,7 @@ import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_view.dart';
 import '../application/stock_walk.dart';
+import '../domain/on_hand_by_place.dart';
 import '../domain/stock_page.dart';
 import '../providers/stock_providers.dart';
 import 'stock_day.dart';
@@ -184,7 +185,7 @@ class _OnHandList extends ConsumerWidget {
       if (row.lotCode case final lot?) l10n.stockLotLabel(lot),
     ].join(' · ');
     String quantity(StockOnHandRow row) => stockQuantityShown(context, row.quantity, row.unit);
-    String key(StockOnHandRow row) => 'stock-onhand-${row.itemId}-${row.locationId}-${row.lotId}';
+    String key(StockOnHandRow row) => 'stock-onhand-${row.itemId}-${row.locationId}-${row.variantId == null ? '' : '${row.variantId}-'}${row.lotId}';
     final strong = Theme.of(context).textTheme.titleMedium;
     return _Walk<StockOnHandRow>(
       walk: walk,
@@ -194,7 +195,7 @@ class _OnHandList extends ConsumerWidget {
       onMore: () => ref.read(provider.notifier).loadMore(),
       table: (rows, {required complete}) => RecordsTable<StockOnHandRow>(
         tableId: 'stock-on-hand',
-        rows: rows,
+        rows: onHandByPlace(rows, more: walk.next != null),
         complete: complete,
         keyOf: key,
         searchText: (row) => '${row.itemLabel} ${where(row)}',

@@ -2015,6 +2015,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>It says which app version, platform and kind of error, where in the app it happened, and the name the program itself gives the part that failed. It never carries what you typed, the error's own text, an e-mail address, a person's name or a key.</li>
 <li>A refusal the app expects, such as a place that is already taken, is no error and is not sent.</li>
 <li>Each person sends at most a set number of reports an hour, a report has a size limit, and the installation deletes reports after a set number of days. The operator sets all three.</li>
+<li>A message that cannot name the cause ends with a <strong>number for support</strong>. Give it when you ask for help: the failure is found by it in this device's log, or in the server's log when the server failed. The number says nothing about you.</li>
 <li>Off, nothing leaves the device: the error stays in this device's own log. An assistant connected to your account never sends a report.</li>
 <li>Where a business turns on <strong>Form timings</strong>, the same switch also lets the app send how long each form took to show and what it waited for: the form's address pattern, the names of what it loaded and how long each part took. Never an id, a typed value, an e-mail address or a name; the installation cleans them again before keeping them. Off, no timing leaves the device.</li>
 </ul>
@@ -2836,7 +2837,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li><strong>VAT on a cost, and when a bill is better.</strong> When the bank's paper shows VAT and your business works with VAT, choose the rate under <strong>VAT</strong> before you book: the part you may deduct counts as input tax. When a supplier sends you a bill for the money, use <strong>Record the supplier's bill</strong> instead of booking a cost, so that the bill itself is in the books.</li>
 <li><strong>A second person for a cost.</strong> From the amount in the setting <strong>One person may approve a bill below</strong> another person must approve a cost or a fee, unless you are the only one who can; at 0 that is every cost. DesKilo then books nothing and says so. Tap <strong>Record the supplier's bill</strong>: a bill can wait for its approval. Without the fee the invoices of a card payout can still be paid in part.</li>
 <li>A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.</li>
-<li>The count of movements still to map leaves out a customer's payment: it is counted in Invoices, <strong>To do</strong>, until it is assigned.</li>
+<li>The count of movements still to map leaves out a customer's payment: it stands as credit on the customer's page, and Invoices, <strong>To do</strong>, asks you to assign it as soon as the customer has an open invoice.</li>
 <li>A payout marked arrived records nothing in the books: the payments it carries and the payout itself are recorded from the provider's report. A payout arrives by one movement only.</li>
 <li>A movement set aside records nothing either: no expense, no transfer between accounts. It only leaves the movements still to map. <strong>To clarify</strong> is the exception: the movement stays to do. A bank charge is booked as a cost and not set aside. One you set aside earlier as <strong>Bank fee</strong> keeps that name; to have it in the books, open it again with <strong>Reopen</strong> and book the cost.</li>
 <li><strong>Reopen</strong> opens a payout's arrival or a movement set aside again, with a reason that stays on record.</li>
@@ -3918,7 +3919,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <p class="see-also"><strong>See also:</strong> <a href="#user.workspace.settings.master-data">Master data</a> · <a href="#user.money.stock">Stock</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-from-file.en.b4b5360e5.jpg" alt="Bring data from a file"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: Bring data from a file">⤢</button></figure><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-from-file-checked.en.b4b5360e5.jpg" alt="Bring data from a file"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: Bring data from a file">⤢</button></figure><figure class="shot wide"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-from-file-checked--wide.en.b4b5360e5.jpg" alt="Bring data from a file"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: Bring data from a file">⤢</button></figure></div></article><article class="section" id="user.money.stock" data-roles="admin owner"><header><h3>Stock <a class="permalink" href="#user.money.stock" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrator</span><span class="role role-owner">Owner</span></div></header><div class="body"><p>Open <strong>Stock</strong> in the menu, directly below <strong>Purchases &amp; suppliers</strong>. Everything about items and stock is reached there, and only there is it set up. Its daily pages stand directly under its name; <strong>Reports</strong> holds the stock value and the expiry report, and <strong>Setup</strong> the places, the handling units, the item groups and the stock settings.</p>
 <ul>
-<li><strong>Stock</strong> shows what is on hand by item, variant, lot and place, with the exact quantity. The page has two tabs, <strong>On hand</strong> and <strong>Movements</strong>. <strong>Movements</strong> is the log of every movement; open one to see what moved, as stored and as entered.</li>
+<li><strong>Stock</strong> shows what is on hand by item, variant, lot and place, with the exact quantity. Deliveries of one item that have no lot code count together at their place. The page has two tabs, <strong>On hand</strong> and <strong>Movements</strong>. <strong>Movements</strong> is the log of every movement; open one to see what moved, as stored and as entered.</li>
 <li><strong>Transfers</strong> shows the goods that are on their way between two sites, and is where you move goods, receive what arrived and take goods out.</li>
 <li><strong>Items</strong> is the item registry: each item's stock settings, its variants and its supplier articles.</li>
 <li><strong>Places</strong> holds the sites, zones, shelves and bins with their addresses.</li>
@@ -4476,7 +4477,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ol>
 <li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Invoicing</a>.</li>
 <li>Read <strong>Owed to you</strong>: what is <strong>Overdue</strong> and what is <strong>Not yet due</strong>.</li>
-<li>Work down <strong>To do</strong>: each entry opens with <strong>Review</strong>, until it reads <strong>You are all caught up.</strong></li>
+<li>Work down <strong>To do</strong>: each entry has a button that opens its work, until it reads <strong>You are all caught up.</strong></li>
 <li>Below, read the customers and their invoices; tap <strong>New</strong> for a single invoice and <strong>More</strong> for the other tools.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
@@ -7584,7 +7585,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ol>
 <li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Invoicing</a>.</li>
 <li>Read <strong>Owed to you</strong>: what is <strong>Overdue</strong>, what is <strong>Not yet due</strong>, and what was <strong>Invoiced in</strong> and <strong>Received in</strong> this month.</li>
-<li>Work down <strong>To do</strong>: each entry says what to do, for how many, and opens it with <strong>Review</strong>. When nothing is left it reads <strong>You are all caught up.</strong></li>
+<li>Work down <strong>To do</strong>: each entry says what to do, for how many, and has a button that opens it. When nothing is left it reads <strong>You are all caught up.</strong></li>
 <li>Below, choose <strong>Open</strong>, <strong>Overdue</strong>, <strong>To confirm</strong>, <strong>Paid</strong> or <strong>Credit notes</strong>, and read the list by <strong>Customers</strong> or by <strong>Invoices</strong>. <strong>Search</strong> finds a customer or a number.</li>
 <li>Tap <strong>New</strong> for a single invoice, and <strong>More</strong> for <strong>Paid and closed invoices</strong>, <strong>My own invoices</strong>, <strong>Invoice register</strong>, <strong>Invoice PDF template</strong> and <strong>How invoicing works</strong>.</li>
 </ol>
@@ -7606,7 +7607,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <p><em>Needs a fix</em></p>
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
-<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Invoicing</a>, find <strong>Invoice</strong> and the month in <strong>To do</strong>, and tap <strong>Review</strong>.</li>
+<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Invoicing</a>, find <strong>Invoice</strong> and the month in <strong>To do</strong>, and tap the button that reviews that month, for example <strong>Review April 2027</strong>.</li>
 <li>Read the list: every customer with something to invoice is ticked, with the amount. <strong>All</strong> ticks or unticks them together.</li>
 <li>A customer marked <strong>Needs a fix</strong> says what is missing. Tap <strong>Fix</strong>, complete it, and come back: the customer is read again.</li>
 <li>Tap <strong>Issue</strong> with the count and the amount.</li>
@@ -7816,7 +7817,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <p><em>Reminders to share</em></p>
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
-<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Invoicing</a>, find <strong>Share reminders by hand</strong> in <strong>To do</strong> and tap <strong>Review</strong>.</li>
+<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Invoicing</a>, find <strong>Share reminders by hand</strong> in <strong>To do</strong> and tap <strong>Share reminders</strong>.</li>
 <li>Each line names the customer, the amount and how late it is, with its level (Reminder 1, …). <strong>Preview</strong> shows the letter.</li>
 <li>Tap <strong>Share</strong> on a line and send the letter the way you choose; the button below the list shares the next one.</li>
 <li>Where the customer has an e-mail address, <strong>Send by e-mail</strong> sends it; a button at the end e-mails every line that has an address.</li>
@@ -7837,7 +7838,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <p><em>Assign to invoices</em></p>
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
-<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Invoicing</a>, find <strong>Match payments</strong> in <strong>To do</strong> and tap <strong>Review</strong>, then <strong>Match</strong> on the customer.</li>
+<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Invoicing</a>, find <strong>Match payments</strong> in <strong>To do</strong> and tap <strong>Match payments</strong>, then <strong>Match</strong> on the customer.</li>
 <li><strong>Payments to match</strong> shows each payment received with the invoices it may pay; <strong>Same amount</strong> marks the one that fits.</li>
 <li>Tap that invoice to match it, or <strong>Assign to invoices</strong> to share one payment over several.</li>
 <li>In <strong>Assign to invoices</strong>, tick the invoices and check the amounts; the oldest is paid first. Tap <strong>Assign to invoices</strong> to confirm.</li>
@@ -7857,7 +7858,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <p><em>The business owes this refund</em></p>
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
-<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Invoicing</a>, find <strong>Pay out refunds</strong> in <strong>To do</strong> and tap <strong>Review</strong>.</li>
+<li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Invoicing</a>, find <strong>Pay out refunds</strong> in <strong>To do</strong> and tap <strong>Pay out refunds</strong>.</li>
 <li>Tap the customer, then the credit note: it reads <strong>Refund owed</strong> and <strong>The business owes this refund</strong>.</li>
 <li>Tap <strong>Pay back</strong>, check the amount, the day and the way, then tap <strong>Pay back</strong>. <a href="#user.money.invoices.pay-back">Pay back a credit note</a> explains the form.</li>
 </ol>

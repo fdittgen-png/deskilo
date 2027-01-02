@@ -5067,7 +5067,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankPayerBody =>
-      'L\'argent est enregistré comme paiement de ce client, sans facture pour l\'instant. Il attend ensuite dans Factures, À faire, où il est affecté à une ou plusieurs factures.';
+      'L\'argent est enregistré comme paiement de ce client, sans facture pour l\'instant. Il figure comme avoir sur la page du client. Dès que le client a une facture ouverte, Factures, À faire, vous demande de le rapprocher.';
 
   @override
   String get bankPayerConfirm => 'Enregistrer le paiement';
@@ -23889,6 +23889,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get failureServerTooSlow =>
       'Le serveur a été trop lent et s\'est arrêté. Rien n\'a été enregistré. Réessayez.';
+
+  @override
+  String failureSupportNumber(String reference) {
+    return 'Numéro pour l\'assistance : $reference';
+  }
+
+  @override
+  String failureWithSupportNumber(String what, String reference) {
+    return '$what Numéro pour l\'assistance : $reference.';
+  }
 
   @override
   String get favoriteKeptOnDeviceRefused =>
@@ -53071,6 +53081,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get publicHolidaysSheetTitle => 'Jours fériés';
+
+  @override
+  String get publicHolidaysYearAfter => 'Année suivante';
+
+  @override
+  String get publicHolidaysYearBefore => 'Année précédente';
 
   @override
   String get publicPageFactsHelp =>

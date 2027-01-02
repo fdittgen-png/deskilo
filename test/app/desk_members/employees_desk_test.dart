@@ -139,7 +139,7 @@ void main() {
     );
     await t.tap(_key('employees-add'));
     await settle(t);
-    expect(find.text(lookupAppLocalizations(const Locale('en')).readStateFailed), findsOneWidget);
+    expect(find.textContaining(lookupAppLocalizations(const Locale('en')).readStateFailed), findsOneWidget);
   });
 
   testWidgets('whoever only sees the pay adds nobody and changes nothing', (t) async {

@@ -1035,7 +1035,7 @@ Eine Kartenauszahlung mit der Gebühr, die die Bank einbehalten hat:
 - **Umsatzsteuer auf Kosten, und wann eine Rechnung besser ist.** Weist der Beleg der Bank Umsatzsteuer aus und arbeitet Ihr Unternehmen mit Umsatzsteuer, wählen Sie vor dem Buchen den Satz unter **Umsatzsteuer**: Der abziehbare Teil zählt als Vorsteuer. Schickt Ihnen ein Lieferant eine Rechnung über das Geld, nehmen Sie **Lieferantenrechnung erfassen**, statt Kosten zu buchen, damit die Rechnung selbst in den Büchern steht.
 - **Eine zweite Person für Kosten.** Ab dem Betrag der Einstellung **Eine Person darf Rechnungen allein genehmigen unter** muss eine andere Person Kosten oder eine Gebühr genehmigen, außer Sie sind die einzige, die es kann; bei 0 sind das alle Kosten. DesKilo bucht dann nichts und sagt es. Tippen Sie auf **Lieferantenrechnung erfassen**: Eine Rechnung kann auf ihre Genehmigung warten. Ohne die Gebühr lassen sich die Rechnungen einer Kartenauszahlung trotzdem teilweise bezahlen.
 - Eine Rechnung wird aus einer Bewegung mit dem Valutadatum der Bank per Überweisung bezahlt, und nur für einen Betrag, den die Rechnung noch schuldet.
-- Die Zahl der noch zuzuordnenden Bewegungen lässt die Zahlung eines Kunden aus: Sie zählt in Rechnungen unter **Zu tun**, bis sie zugeordnet ist.
+- Die Zahl der noch zuzuordnenden Bewegungen lässt die Zahlung eines Kunden aus: Sie steht als Guthaben auf der Seite des Kunden, und Rechnungen fordert Sie unter **Zu tun** auf, sie zuzuordnen, sobald der Kunde eine offene Rechnung hat.
 - Eine als eingegangen markierte Auszahlung trägt nichts in die Bücher ein: Die enthaltenen Zahlungen und die Auszahlung selbst werden aus der Abrechnung des Anbieters erfasst. Eine Auszahlung geht über eine einzige Bewegung ein.
 - Auch eine beiseitegelegte Bewegung trägt nichts ein: keine Ausgabe, keinen Übertrag zwischen Konten. Sie verlässt nur die noch zuzuordnenden Bewegungen. **Zu klären** ist die Ausnahme: Die Bewegung bleibt zu tun. Eine Bankgebühr wird als Kosten gebucht und nicht beiseitegelegt. Eine früher als **Bankgebühr** beiseitegelegte behält diesen Namen; soll sie in die Bücher, öffnen Sie sie mit **Wieder öffnen** und buchen Sie die Kosten.
 - **Wieder öffnen** öffnet den Eingang einer Auszahlung oder eine beiseitegelegte Bewegung wieder, mit einem Grund, der festgehalten bleibt.
@@ -2428,7 +2428,7 @@ Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren
 
 Öffnen Sie **Lager** im Menü, direkt unter **Einkäufe und Lieferanten**. Alles zu Artikeln und Beständen erreichen Sie dort, und nur dort wird es eingerichtet. Ihre Seiten des Alltags stehen direkt unter ihrem Namen; **Berichte** enthält den Lagerwert und den Verfallsbericht, **Einrichtung** die Lagerorte, die Packeinheiten, die Artikelgruppen und die Lagereinstellungen.
 
-- **Lager** zeigt, was nach Artikel, Variante, Charge und Lagerort vorrätig ist, mit der genauen Menge. Die Seite hat zwei Reiter, **Bestand** und **Bewegungen**. **Bewegungen** ist das Protokoll jeder Bewegung; öffnen Sie eine, um zu sehen, was sich bewegt hat, wie gespeichert und wie eingegeben.
+- **Lager** zeigt, was nach Artikel, Variante, Charge und Lagerort vorrätig ist, mit der genauen Menge. Lieferungen eines Artikels ohne Chargencode zählen an ihrem Lagerort zusammen. Die Seite hat zwei Reiter, **Bestand** und **Bewegungen**. **Bewegungen** ist das Protokoll jeder Bewegung; öffnen Sie eine, um zu sehen, was sich bewegt hat, wie gespeichert und wie eingegeben.
 - **Umlagerungen** zeigt die Ware, die zwischen zwei Standorten unterwegs ist; hier lagern Sie Ware um, empfangen, was angekommen ist, und entnehmen Ware.
 - **Artikel** ist das Artikelregister: die Lagereinstellungen jedes Artikels, seine Varianten und seine Lieferantenartikel.
 - **Lagerorte** enthält die Standorte, Zonen, Regale und Fächer mit ihren Adressen.
@@ -3286,7 +3286,7 @@ Sie stellen die Rechnungen des ganzen Arbeitsbereichs aus, mahnen sie und möcht
 
 1. Öffnen Sie die [Rechnungsstellung](app:/invoices).
 2. Lesen Sie **Offen an Sie**: was **Überfällig** und was **Noch nicht fällig** ist.
-3. Arbeiten Sie **Zu tun** ab: Jeder Eintrag öffnet sich mit **Ansehen**, bis dort **Alles ist erledigt.** steht.
+3. Arbeiten Sie **Zu tun** ab: Jeder Eintrag hat eine Schaltfläche, die seine Arbeit öffnet, bis dort **Alles ist erledigt.** steht.
 4. Lesen Sie darunter die Kunden und ihre Rechnungen; tippen Sie auf **Neu** für eine einzelne Rechnung und auf **Mehr** für die anderen Werkzeuge.
 
 **Gut zu wissen**

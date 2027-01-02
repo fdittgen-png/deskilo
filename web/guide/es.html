@@ -2015,6 +2015,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Indica la versión de la app, la plataforma, el tipo de error, el lugar de la app donde ocurrió y el nombre que el propio programa da a la parte que falló. Nunca lleva lo que usted escribió, el texto del error, una dirección de correo, el nombre de una persona ni una clave.</li>
 <li>Un rechazo que la app espera, por ejemplo un puesto ya ocupado, no es un error y no se envía.</li>
 <li>Cada persona envía como mucho un número fijado de informes por hora, un informe tiene un tamaño máximo y la instalación borra los informes tras un número fijado de días. El operador fija los tres.</li>
+<li>Un mensaje que no puede nombrar la causa termina con un <strong>número para el soporte</strong>. Indíquelo cuando pida ayuda: con él se encuentra el error en el registro de este dispositivo, o en el del servidor si fue este el que falló. El número no dice nada de usted.</li>
 <li>Desactivado, nada sale del dispositivo: el error queda en el registro de este dispositivo. Un asistente conectado a su cuenta nunca envía un informe.</li>
 <li>Donde una empresa activa <strong>Tiempos de los formularios</strong>, el mismo interruptor permite también a la app enviar cuánto tardó cada formulario en mostrarse y qué esperó: el patrón de dirección del formulario, los nombres de lo que cargó y cuánto duró cada parte. Nunca un identificador, un valor escrito, una dirección de correo o un nombre; la instalación los limpia de nuevo antes de guardarlos. Desactivado, ningún tiempo sale del dispositivo.</li>
 </ul>
@@ -2836,7 +2837,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li><strong>El IVA de un gasto, y cuándo es mejor una factura.</strong> Si el documento del banco lleva IVA y su negocio trabaja con IVA, elija el tipo en <strong>IVA</strong> antes de contabilizar: la parte deducible cuenta como IVA soportado. Si un proveedor le envía una factura por ese dinero, use <strong>Registrar la factura del proveedor</strong> en lugar de contabilizar un gasto, para que la propia factura esté en los libros.</li>
 <li><strong>Una segunda persona para un gasto.</strong> A partir del importe del ajuste <strong>Una sola persona puede aprobar una factura de menos de</strong> otra persona debe aprobar un gasto o una comisión, salvo que usted sea la única que puede hacerlo; con 0 son todos los gastos. DesKilo no contabiliza nada y lo dice. Toque <strong>Registrar la factura del proveedor</strong>: una factura puede esperar su aprobación. Sin la comisión, las facturas de un abono de tarjetas se pueden pagar en parte.</li>
 <li>Una factura se paga desde un movimiento en la fecha valor del banco, por transferencia, y solo por un importe que la factura aún debe.</li>
-<li>El número de movimientos por asignar no cuenta el pago de un cliente: cuenta en Facturas, <strong>Pendiente</strong>, hasta que se asigna.</li>
+<li>El número de movimientos por asignar no cuenta el pago de un cliente: figura como saldo a favor en la página del cliente, y Facturas, <strong>Pendiente</strong>, le pide que lo asigne en cuanto el cliente tenga una factura abierta.</li>
 <li>Una liquidación marcada como recibida no registra nada en los libros: los pagos que contiene y la propia liquidación se registran desde el informe del proveedor. Una liquidación llega por un solo movimiento.</li>
 <li>Un movimiento apartado tampoco registra nada: ni gasto, ni traspaso entre cuentas. Solo sale de los movimientos por asignar. <strong>Por aclarar</strong> es la excepción: el movimiento sigue pendiente. Una comisión bancaria se contabiliza como gasto y no se aparta. La que apartó antes como <strong>Comisión bancaria</strong> conserva ese nombre; para llevarla a los libros, ábrala de nuevo con <strong>Reabrir</strong> y contabilice el gasto.</li>
 <li><strong>Reabrir</strong> vuelve a abrir la llegada de una liquidación o un movimiento apartado, con un motivo que queda registrado.</li>
@@ -3918,7 +3919,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.workspace.settings.master-data">Datos maestros</a> · <a href="#user.money.stock">Existencias</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-from-file.es.b4b5360e5.jpg" alt="Importar datos de un archivo"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Importar datos de un archivo">⤢</button></figure><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-from-file-checked.es.b4b5360e5.jpg" alt="Importar datos de un archivo"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Importar datos de un archivo">⤢</button></figure><figure class="shot wide"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-from-file-checked--wide.es.b4b5360e5.jpg" alt="Importar datos de un archivo"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Importar datos de un archivo">⤢</button></figure></div></article><article class="section" id="user.money.stock" data-roles="admin owner"><header><h3>Existencias <a class="permalink" href="#user.money.stock" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrador/a</span><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Abra <strong>Existencias</strong> en el menú, justo debajo de <strong>Compras y proveedores</strong>. Todo lo relativo a artículos y existencias se alcanza allí, y solo allí se configura. Sus páginas de cada día están directamente bajo su nombre; <strong>Informes</strong> reúne el valor de las existencias y el informe de caducidad, y <strong>Configuración</strong> las ubicaciones, las unidades de manipulación, los grupos de artículos y los ajustes de existencias.</p>
 <ul>
-<li><strong>Existencias</strong> muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta. La página tiene dos pestañas, <strong>En existencias</strong> y <strong>Movimientos</strong>. <strong>Movimientos</strong> es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.</li>
+<li><strong>Existencias</strong> muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta. Las entregas de un artículo sin código de lote cuentan juntas en su ubicación. La página tiene dos pestañas, <strong>En existencias</strong> y <strong>Movimientos</strong>. <strong>Movimientos</strong> es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.</li>
 <li><strong>Traslados</strong> muestra la mercancía que está en camino entre dos sedes; desde allí mueve mercancía, recibe lo que llegó y retira mercancía.</li>
 <li><strong>Artículos</strong> es el registro de artículos: los ajustes de existencias de cada uno, sus variantes y sus artículos de proveedor.</li>
 <li><strong>Ubicaciones</strong> reúne los sitios, zonas, estantes y cajones con sus direcciones.</li>
@@ -4476,7 +4477,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ol>
 <li>Abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturación</a>.</li>
 <li>Lea <strong>Por cobrar</strong>: lo que está <strong>Vencido</strong> y lo que está <strong>Aún no vencido</strong>.</li>
-<li>Avance por <strong>Pendiente</strong>: cada entrada se abre con <strong>Ver</strong>, hasta que dice <strong>Todo está al día.</strong></li>
+<li>Avance por <strong>Pendiente</strong>: cada entrada tiene un botón que abre su trabajo, hasta que dice <strong>Todo está al día.</strong></li>
 <li>Debajo, lea los clientes y sus facturas; pulse <strong>Nueva</strong> para una sola factura y <strong>Más</strong> para las demás herramientas.</li>
 </ol>
 <h4 class="lbl lbl-know">Conviene saber</h4>
@@ -7584,7 +7585,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ol>
 <li>Abra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturación</a>.</li>
 <li>Lea <strong>Por cobrar</strong>: lo que está <strong>Vencido</strong>, lo que está <strong>Aún no vencido</strong>, y las cifras <strong>Facturado en</strong> y <strong>Cobrado en</strong> de este mes.</li>
-<li>Avance por <strong>Pendiente</strong>: cada entrada dice qué hacer y para cuántos, y se abre con <strong>Ver</strong>. Cuando no queda nada, dice <strong>Todo está al día.</strong></li>
+<li>Avance por <strong>Pendiente</strong>: cada entrada dice qué hacer y para cuántos, y tiene un botón que la abre. Cuando no queda nada, dice <strong>Todo está al día.</strong></li>
 <li>Debajo, elija <strong>Abiertas</strong>, <strong>Vencidas</strong>, <strong>Por confirmar</strong>, <strong>Pagadas</strong> o <strong>Facturas rectificativas</strong>, y lea la lista por <strong>Clientes</strong> o por <strong>Facturas</strong>. <strong>Buscar</strong> encuentra un cliente o un número.</li>
 <li>Pulse <strong>Nueva</strong> para una sola factura, y <strong>Más</strong> para <strong>Facturas pagadas y cerradas</strong>, <strong>Mis propias facturas</strong>, <strong>Registro de facturas</strong>, <strong>Plantilla PDF de factura</strong> y <strong>Cómo funciona la facturación</strong>.</li>
 </ol>
@@ -7606,7 +7607,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <p><em>Hay que completarlo</em></p>
 <h4 class="lbl lbl-steps">Pasos</h4>
 <ol>
-<li>En <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturación</a>, busque <strong>Facturar</strong> y el mes en <strong>Pendiente</strong>, y pulse <strong>Ver</strong>.</li>
+<li>En <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturación</a>, busque <strong>Facturar</strong> y el mes en <strong>Pendiente</strong>, y pulse el botón de ese mes, por ejemplo <strong>Revisar abril de 2027</strong>.</li>
 <li>Lea la lista: cada cliente con algo por facturar está marcado, con su importe. <strong>Todos</strong> marca o desmarca todos a la vez.</li>
 <li>Un cliente marcado <strong>Hay que completarlo</strong> dice lo que falta. Pulse <strong>Completar</strong>, complételo y vuelva: el cliente se lee de nuevo.</li>
 <li>Pulse <strong>Emitir</strong> con el número y el importe.</li>
@@ -7816,7 +7817,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <p><em>Recordatorios por compartir</em></p>
 <h4 class="lbl lbl-steps">Pasos</h4>
 <ol>
-<li>En <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturación</a>, busque <strong>Compartir recordatorios a mano</strong> en <strong>Pendiente</strong> y pulse <strong>Ver</strong>.</li>
+<li>En <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturación</a>, busque <strong>Compartir recordatorios a mano</strong> en <strong>Pendiente</strong> y pulse <strong>Compartir recordatorios</strong>.</li>
 <li>Cada línea nombra al cliente, el importe y el retraso, con su nivel (Recordatorio 1, …). <strong>Vista previa</strong> muestra la carta.</li>
 <li>Pulse <strong>Compartir</strong> en una línea y envíe la carta como prefiera; el botón bajo la lista comparte la siguiente.</li>
 <li>Si el cliente tiene dirección de correo, <strong>Enviar por correo</strong> la envía; un botón al final envía por correo cada línea que tiene dirección.</li>
@@ -7837,7 +7838,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <p><em>Asignar a facturas</em></p>
 <h4 class="lbl lbl-steps">Pasos</h4>
 <ol>
-<li>En <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturación</a>, busque <strong>Conciliar pagos</strong> en <strong>Pendiente</strong> y pulse <strong>Ver</strong>, y después <strong>Conciliar</strong> en el cliente.</li>
+<li>En <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturación</a>, busque <strong>Conciliar pagos</strong> en <strong>Pendiente</strong> y pulse <strong>Conciliar pagos</strong>, y después <strong>Conciliar</strong> en el cliente.</li>
 <li><strong>Pagos por conciliar</strong> muestra cada pago recibido con las facturas que puede pagar; <strong>Mismo importe</strong> marca la que coincide.</li>
 <li>Pulse esa factura para conciliarla, o <strong>Asignar a facturas</strong> para repartir un pago entre varias.</li>
 <li>En <strong>Asignar a facturas</strong>, marque las facturas y compruebe los importes; la más antigua se paga primero. Pulse <strong>Asignar a facturas</strong> para confirmar.</li>
@@ -7857,7 +7858,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <p><em>La empresa debe este reembolso</em></p>
 <h4 class="lbl lbl-steps">Pasos</h4>
 <ol>
-<li>En <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturación</a>, busque <strong>Pagar reembolsos</strong> en <strong>Pendiente</strong> y pulse <strong>Ver</strong>.</li>
+<li>En <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturación</a>, busque <strong>Pagar reembolsos</strong> en <strong>Pendiente</strong> y pulse <strong>Pagar reembolsos</strong>.</li>
 <li>Pulse el cliente y después la nota de crédito: indica <strong>Reembolso pendiente</strong> y <strong>La empresa debe este reembolso</strong>.</li>
 <li>Pulse <strong>Devolver</strong>, compruebe el importe, el día y la forma, y pulse <strong>Devolver</strong>. <a href="#user.money.invoices.pay-back">Devolver el importe de una rectificativa</a> explica el formulario.</li>
 </ol>

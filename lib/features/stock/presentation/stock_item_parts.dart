@@ -18,6 +18,7 @@ import '../../../core/state/settled_value.dart';
 import '../../../core/ui/kit/kit_action_button.dart';
 import '../../../core/ui/kit/kit_metrics.dart';
 import '../../money/domain/service_item.dart';
+import '../domain/on_hand_by_place.dart';
 import '../domain/stock_registry.dart';
 import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
@@ -270,7 +271,7 @@ class StockItemPlaces extends ConsumerWidget {
       else if (walk.rows.isEmpty)
         Text(l10n.stockItemNothingOnHand)
       else
-        for (final r in walk.rows.take(KitMetrics.previewRows))
+        for (final r in onHandByPlace(walk.rows, more: walk.next != null).take(KitMetrics.previewRows))
           StockItemLine(
             key: ValueKey(
               'stock-item-place-${r.locationId}-${r.variantId}-${r.lotId}',

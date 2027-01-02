@@ -23,6 +23,7 @@ import { bringItems } from './journeys/trade.mjs';
 import { Person } from './person.mjs';
 import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
 import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
+import { timeUp, within } from './time_up.mjs';
 import { ALLOWED, sumOf, taskLines, turnsVerdict } from './turns.mjs';
 import {
   arrive, chooseDay, clock, costOf, createBusiness, describeBusiness, enterBusiness, invoiceNumber, money, nameColumns, own, payBack, registerForVat,
@@ -223,10 +224,10 @@ await test('a wrong figure is kept as what was expected and what was seen, for t
 
 await test('the creation goes through its screens as far as it is told, each text named by its key', async () => {
   const t = (key) => key;
-  const page = () => {
+  const page = (offers = ['meRunASpace']) => {
     const did = [];
     return {
-      did, see: async () => {}, idle: async () => {}, tap: async (words) => { did.push(words); },
+      did, see: async () => {}, idle: async () => {}, tap: async (words) => { did.push(words); }, has: async (words) => offers.includes(words),
       fill: async (field, value) => { did.push(field + '=' + value); }, set: async (label, on) => { did.push(label + '=' + on); },
     };
   };
@@ -236,6 +237,10 @@ await test('the creation goes through its screens as far as it is told, each tex
   await describeBusiness(full, t, 'Atelier', says);
   assert.deepEqual(full.did, [...name, 'wizardNext', 'workspaceCountryLabel=land', 'wizardNext', 'shop', 'wizardNext',
     'quotes=true', 'till=false', 'wizardNext', 'tiny']);
+  // who has a place already finds the way to the next one behind "More"
+  const second = page(['More']);
+  await describeBusiness(second, t, 'Atelier', {});
+  assert.deepEqual(second.did, ['More', 'meCreateSpace', 'workspaceNameLabel=Atelier']);
   const unplanned = page();
   await createBusiness({ step: (what, run) => run(unplanned) }, t, 'Atelier', { country: 'land', kind: 'shop' });
   assert.deepEqual(unplanned.did.slice(-6), ['wizardNext', 'shop', 'wizardNext', 'wizardNext', 'wizardNext', 'onboardingCreateButton']);
@@ -347,6 +352,10 @@ await test('a control is found by its whole name first, by the name of a field w
   assert.deepEqual(controlOf(behind.slice(0, 1), 'Tax', { sets: true }), []);
   const tall = [node('Sales', 260, { role: 'cell', height: 105 }), node('More', 261, { height: 35 }), node('More', 370)];
   assert.deepEqual(controlOf(tall, 'More', { beside: 'Sales' }).map((n) => n.y), [261]);
+  // a block that speaks of everybody holds the buttons of all: while the own button is out of view there is none
+  const block = [node('People: Ada, Bo', 0, { role: 'cell', height: 300 }), node('Ada', 10, { role: 'cell' }), node('More', 12), node('Bo', 290, { role: 'cell' }), node('More', 90)];
+  assert.deepEqual(controlOf(block, 'More', { beside: 'Bo' }), []);
+  assert.deepEqual(controlOf(block, 'More', { beside: 'Ada' }).map((n) => n.y), [12]);
 });
 
 await test('a field is found by its whole name, then by a longer one, never by what stands in it', () => {
@@ -365,6 +374,12 @@ await test('a failed journey reports the words on each page, not what stands in 
   assert.equal(failureReport('supply', 'no control "Send"', [{ who: 'seller', words }, { who: 'buyer', words: [] }]),
     'supply: no control "Send"\n\nThe page of seller says:\n  Total 120.00\n  button: Save (switched off)\n'
     + '\nThe page of buyer says:\n  (nothing)\n');
+});
+
+await test('rows of a list that say the same are counted where somebody asks for each', () => {
+  const rows = [node('Lamp 1 piece', 0), node('Lamp 1 piece', 0), node('Lamp 1 piece', 40)];
+  assert.deepEqual(wordsOf(rows), ['button: Lamp 1 piece']);
+  assert.deepEqual(wordsOf(rows, { each: true }), ['button: Lamp 1 piece', 'button: Lamp 1 piece']);
 });
 
 await test('the report also names the buttons and fields that are not in view', () => {
@@ -591,6 +606,25 @@ await test('after a choice the driver waits until the list has gone and the form
   };
   await appDriver(() => page).choose('Customer', 'Librairie Sillage');
   assert.equal(now, 'form');
+});
+
+await test('a part of the page that took too long is asked for again, and no more than three times', async () => {
+  const late = { says: 'This part took too long', press: 'Try again' };
+  let clicks = 0, comes = 2;
+  const turns = [];
+  const page = {
+    evaluate: async () => (clicks < comes ? [node(late.says, 100), node(late.press, 200, { shown: true })] : [node('ORD-2031-0017', 300, { shown: true })]),
+    waitForTimeout: async () => {}, viewportSize: () => ({ width: 1440, height: 900 }),
+    mouse: { move: async () => {}, wheel: async () => {}, click: async () => { clicks++; } },
+  };
+  await appDriver(() => page, { late, did: (turn) => turns.push(turn) }).see('ORD-2031-0017', { timeout: 50 });
+  assert.deepEqual([clicks, turns], [2, ['pressed', 'pressed']]);
+  [clicks, comes] = [0, 9];
+  await assert.rejects(appDriver(() => page, { late }).see('ORD-2031-0017', { timeout: 50 }), /does not say/);
+  assert.equal(clicks, 3);
+  clicks = 0;
+  await assert.rejects(appDriver(() => page).see('ORD-2031-0017', { timeout: 50 }), /does not say/);
+  assert.equal(clicks, 0);
 });
 
 await test('a form that is still opening is waited for before the choice', async () => {
@@ -1055,12 +1089,26 @@ await test('the French month is refused once its first day is over', () => {
   assert.throws(() => refuseOnceBegun('2027-02-02'), /can be walked until 2027-02-01/);
 });
 
+await test('a run that is told to stop ends the journey under way, and waits only so long for what it keeps', async () => {
+  let stop;
+  const time = timeUp({ once: (signal, act) => { assert.equal(signal, 'SIGTERM'); stop = act; } });
+  const never = new Promise(() => {});
+  const raced = Promise.race([never, time.came]).catch((e) => e.message);
+  assert.equal(time.is, false);
+  stop();
+  assert.deepEqual([time.is, await raced], [true, 'the time of this run is over']);
+  const from = Date.now();
+  await within(20, never);
+  await within(5000, Promise.reject(new Error('no trace')));
+  assert.ok(Date.now() - from < 2000);
+});
+
 await test('the VAT return and the books of the French month follow from its papers', () => {
   assert.deepEqual(outputOf(), { net: 105916, vat: { 20: 17984, 5.5: 880 } });
   assert.equal(outputOf().vat[20] + outputOf().vat[5.5] - RESULTS.vat.deducted, RESULTS.vat.toPay);
-  // the statement, less the own money and the unknown 45.00, with the fees of payout 2 that no movement carries; the 5.00
-  // given up are 4.17 and 0.83 of VAT that was never due
-  assert.deepEqual(BOOKS, { sales: 113000, vatOnSales: 20197, purchases: 86000, vatDeducted: 12850, givenUp: 417, fees: 1459, bank: 525671 });
+  // the statement less the unknown 45.00; the fees are the 5.16 of the provider and the 12.00 of the bank; the 5.00 given
+  // up are 4.17 and 0.83 of VAT that was never due
+  assert.deepEqual(BOOKS, { sales: 113000, vatOnSales: 20197, purchases: 86000, vatDeducted: 12850, givenUp: 417, fees: 1716, bank: 525414 });
 });
 
 await test('an accounting file is added up by account, and an entry that does not balance is named', () => {
@@ -1081,7 +1129,7 @@ await test('a file the app makes is read under the name it is saved with', async
   fs.writeFileSync(at, 'a\tb');
   try {
     const app = appDriver(() => ({
-      waitForEvent: async (event) => { assert.equal(event, 'download'); return { suggestedFilename: () => '999999915FEC20271231.txt', path: async () => at }; },
+      waitForEvent: async (event) => { assert.equal(event, 'download'); return { suggestedFilename: () => '999999915FEC20271231.txt', saveAs: async (to) => fs.copyFileSync(at, to) }; },
       evaluate: async () => [{ text: 'Export', role: 'button', taps: true, wide: false, shown: true, x: 20, y: 300, width: 200, height: 48 }], waitForTimeout: async () => {}, mouse: { click: async () => {} },
     }));
     assert.deepEqual(await app.download('Export'), { name: '999999915FEC20271231.txt', text: 'a\tb', bytes: Buffer.from('a\tb') });
