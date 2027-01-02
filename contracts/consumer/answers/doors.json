@@ -247,6 +247,7 @@
       "cases": [
         "two booked",
         "paid by invoice",
+        "one waits, a place is held for another",
         "one here, one not"
       ],
       "paths": {
@@ -258,6 +259,7 @@
           "kind": "list",
           "least": {
             "one here, one not": 2,
+            "one waits, a place is held for another": 1,
             "paid by invoice": 1,
             "two booked": 2
           }
@@ -270,6 +272,7 @@
           "kind": "list",
           "least": {
             "one here, one not": 2,
+            "one waits, a place is held for another": 1,
             "paid by invoice": 1,
             "two booked": 2
           }
@@ -279,6 +282,7 @@
         "places[].checked_in_at": {
           "kind": "text",
           "empty": [
+            "one waits, a place is held for another",
             "paid by invoice",
             "two booked"
           ]
@@ -286,6 +290,7 @@
         "places[].checked_in_via": {
           "kind": "text",
           "empty": [
+            "one waits, a place is held for another",
             "paid by invoice",
             "two booked"
           ]
@@ -296,6 +301,7 @@
           "kind": "number",
           "empty": [
             "one here, one not",
+            "one waits, a place is held for another",
             "paid by invoice",
             "two booked"
           ]
@@ -318,6 +324,7 @@
         "places[].paid_by.left": {
           "kind": "number",
           "missing": [
+            "one waits, a place is held for another",
             "paid by invoice"
           ]
         },
@@ -336,7 +343,29 @@
         "service": "text",
         "session_id": "text",
         "starts_at": "text",
-        "state": "text"
+        "state": "text",
+        "waiting": {
+          "kind": "list",
+          "least": {
+            "one waits, a place is held for another": 2
+          }
+        },
+        "waiting[]": "object",
+        "waiting[].booking_id": "text",
+        "waiting[].member_id": "text",
+        "waiting[].offered_until": {
+          "kind": "text",
+          "empty": [
+            "one waits, a place is held for another"
+          ]
+        },
+        "waiting[].person": "text",
+        "waiting[].position": {
+          "kind": "number",
+          "empty": [
+            "one waits, a place is held for another"
+          ]
+        }
       },
       "not_seen": [
         "course_owed",

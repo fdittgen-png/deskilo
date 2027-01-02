@@ -175,6 +175,15 @@ void main() {
     expect(find.byKey(const ValueKey('business-wake-$_resting')), findsNothing);
   });
 
+  testWidgets('a business visitors look at says so, and that waking it takes it away from them', (tester) async {
+    final server = _Server()
+      ..resting = [BusinessAtRest(id: _resting, name: 'Atelier Nordlicht', since: DateTime.utc(2026, 12), reason: RestReason.of('shown'))];
+    await _open(tester, server);
+    expect(find.text(l10n.businessRestShown), findsOneWidget);
+    expect(find.text(l10n.businessRestShownWhy), findsOneWidget);
+    expect(find.byKey(const ValueKey('business-wake-$_resting')), findsOneWidget);
+  });
+
   testWidgets('the pass for the command line is shown with what it does, and only to a session that reads the list', (tester) async {
     await _open(tester, _Server()..aal2 = false);
     expect(find.byKey(const ValueKey('business-move-pass')), findsNothing);

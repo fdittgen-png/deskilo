@@ -398,6 +398,7 @@ Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet 
 - Gehören Sie zu mehreren Betrieben, nennt **Wartet auf Sie** auch jeden Betrieb, in dem etwas auf Sie wartet: wie viel zu entscheiden ist und seit wann. **Öffnen** führt zur Liste dieses Betriebs. Ein Testbetrieb ist so benannt und steht zuletzt.
 - Die Zahl bei einem Ort zählt, was dort auf Sie wartet. Ein Ort, an dem Ihre Anfrage noch offen ist, zeigt **Anfrage gesendet · wartet auf eine Antwort** statt Ihrer Rolle.
 - Ein Ort auf einem anderen Server steht unter dem Namen dieses Servers und öffnet sich auf ihm, mit Ihrem dortigen Konto.
+- **Beispielbetriebe** steht unter Ihren Orten, wenn der Server, auf dem Sie angemeldet sind, welche zeigt. Drücken Sie auf **Als Inhaber ansehen** oder **Als Mitglied ansehen**, um sich in einem umzusehen. Dort lässt sich nichts ändern, und beim Verlassen kommen Sie zu Ihren Orten zurück.
 - Ein Betrieb steht in einem Quadrat mit runden Ecken, eine Person in einem Kreis. Ein Betrieb auf einem anderen Server zeigt nur die ersten Buchstaben seines Namens, nie sein Bild (siehe [Symbol des Betriebs](#symbol-des-betriebs)).
 
 **Siehe auch:** [Ihre Orte ordnen](#ihre-orte-ordnen) · [Profile: ein Konto, mehrere Spaces](#profile-ein-konto-mehrere-spaces)
@@ -7213,6 +7214,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 - Sie brauchen die Rechte **Teilnehmerlisten der Kurse sehen**, um eine Liste zu lesen, und **Anwesenheit in Kursen erfassen**, um einzuchecken. Administratoren haben sie standardmäßig; andere erhalten sie über die Rollenverwaltung.
 - Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet vor dem Beginn**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung öffnet vor dem Beginn**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat. Wer zu früh eincheckt, liest, wann es öffnet: **Das Einchecken öffnet um 12:00.**
 - Neben der Ankunftszeit nennt die Teilnehmerliste, wie erfasst wurde, wenn es nicht das Team war: **Über die App eingecheckt** für eine Person, die sich selbst erfasst hat, **Am Eingang eingecheckt** für einen Badge am Tablet am Eingang.
+- Ist ein Kurs voll, steht unter seinen Personen die **Warteliste**: zuerst, für wen ein frei gewordener Platz reserviert ist und bis wann, dann die anderen mit ihrer Nummer. Rufen Sie an, wenn jemand die App nicht nutzt. Nach dem Kurs ist die Liste nicht mehr da, und Termine haben keine.
 - Die Anwesenheit schließt standardmäßig 30 Minuten nach dem Ende (Einstellung **Kurse: Anwesenheit bleibt nach dem Ende offen für**): danach wird niemand mehr erfasst oder markiert, und wer nicht gekommen ist, gilt dann nach der No-Show-Regel des Betriebs als nicht erschienen.
 - Nach dem Schließen kann eine als nicht erschienen markierte Person, die doch da war, noch zählen: Tippen Sie in ihrer Zeile auf **Verspätetes Einchecken melden**. Das ist eine Anfrage, über die die Validierenden entscheiden (Validierungsregel **Verspätetes Einchecken in einen Kurs**); die Zeile bleibt **Nicht erschienen**, bis sie angenommen ist. Angenommen, gilt die Person als eingecheckt und was ihr Platz verbraucht hat, kommt einmal zurück; abgelehnt, ändert sich nichts. Ein Platz wird einmal geprüft, und für die Anfrage gibt es keine Frist.
 - Bei einer noch bevorstehenden Einheit unter **Meine** tippen Sie auf **Vertretung anfragen**, wenn Sie sie nicht geben können. Fügen Sie bei Bedarf einen Hinweis hinzu und tippen Sie auf **Anfrage senden**: Die Personen, die die Einheiten planen, erhalten sie einmal und entscheiden darüber (Validierungsregel **Vertretung für eine Einheit**). Sie bleiben die leitende Person, bis die Planung dies ändert; solange eine Anfrage offen ist, wird eine zweite für dieselbe Einheit abgelehnt.
@@ -11746,7 +11748,7 @@ Sie betreiben die Installation und möchten an einer Stelle sehen, was in den Ap
 2. **Fehler** listet die Fehlerberichte, die neuesten zuerst, wie unter Fehlerberichte.
 3. **Leistung** listet die im gewählten Zeitraum (letzter Tag, letzte Woche oder letzte zwei Wochen) geöffneten Formulare, die langsamsten zuerst: wie oft jedes geöffnet wurde, wie lange es meist zum Anzeigen brauchte und wie lange die langsamen Öffnungen dauerten.
 4. Tippen Sie auf ein Formular, um zu sehen, wo seine Zeit blieb: die geladenen Daten, die Serveraufrufe, Aufgaben wie ein PDF und die langsamen Bilder, jeweils mit Summe, langsamem Fall und längstem Wert, dann die längsten Wartezeiten des Formulars.
-5. **Betriebe** zeigt, wie voll der Server ist: wie viele Betriebe er hat und wie viele er aufnimmt, die Größe der Datenbank, die Personen mit einem Konto und die größten Tabellen. **Grenze ändern** legt die Zahl fest und schließt oder öffnet den Server mit **Neue Betriebe aufnehmen**. Dafür brauchen Sie Ihren zweiten Faktor. Darunter nennt **Andere Server, mit denen dieser Server arbeitet** die Server, mit deren Unternehmen sich die hiesigen verbinden dürfen: **Server hinzufügen** und **Server entfernen** ändern die Liste.
+5. **Betriebe** zeigt, wie voll der Server ist: wie viele Betriebe er hat und wie viele er aufnimmt, die Größe der Datenbank, die Personen mit einem Konto und die größten Tabellen. **Grenze ändern** legt die Zahl fest und schließt oder öffnet den Server mit **Neue Betriebe aufnehmen**. Dafür brauchen Sie Ihren zweiten Faktor. Darunter nennt **Andere Server, mit denen dieser Server arbeitet** die Server, mit deren Unternehmen sich die hiesigen verbinden dürfen: **Server hinzufügen** und **Server entfernen** ändern die Liste. **Beispiele für Besucher** lässt jeden sich in erfundenen Betrieben umsehen: [Besuchern erfundene Betriebe zeigen](#besuchern-erfundene-betriebe-zeigen).
 6. **Aufträge** zeigt, was der Server von selbst erledigt, wann jeder Auftrag zuletzt lief und was hängt: [Die Aufträge der Installation](#die-aufträge-der-installation).
 
 **Gut zu wissen**
@@ -11793,6 +11795,33 @@ Ihr Server erledigt einen Teil der Arbeit von selbst, zu festen Zeiten: Zahlungs
 - Die Prüfung des Servers meldet dasselbe: **Sicherheitsprüfung starten** in der App oder `dart run tool/instance.dart doctor` in einem Terminal.
 
 **Siehe auch:** [Diagnose](#diagnose) · [Wer macht was](Einrichtungsanleitung#wer-was-tut)
+
+<!-- anchor: user.advanced.visitors -->
+### Besuchern erfundene Betriebe zeigen
+
+**Zielgruppe:** Betreiber:in
+
+Wer überlegt, DesKilo zu nutzen, möchte einen Betrieb bei der Arbeit sehen, bevor er ein Konto eröffnet. Sie können jeden in erfundenen Betrieben auf Ihrem Server umsehen lassen. Besucher sehen jede Seite, als Inhaber oder als Mitglied, und können nichts ändern.
+
+**Schritte**
+
+1. Legen Sie die Betriebe als Testbetriebe an, nur mit erfundenen Personen. Jede E-Mail-Adresse darin muss auf `.example`, `.test` oder `.invalid` enden oder auf `example.com`, `example.net` oder `example.org`. Einen Betrieb mit einer anderen Adresse lehnt der Server ab und sagt, wo sie steht.
+2. Schreiben Sie die Datei des Szenarios. Sie nennt die Betriebe, sagt in bis zu fünf Sprachen, was jeder tut, und enthält das Land, die Währung, die Zeitzone und die Tage. Beginnen Sie mit [diesem Beispiel](https://github.com/fdittgen-png/deskilo/blob/master/docs/examples/island-harbour.scenario.json); [die Schritte für Betreiber](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#examples-for-visitors) erklären jede Zeile (auf Englisch).
+3. Öffnen Sie **Diagnose**, dann **Betriebe**. Drücken Sie unter **Beispiele für Besucher** auf **Szenario laden** und wählen Sie die Datei.
+4. Legen Sie unter **In Ruhe** jeden Betrieb zur Ruhe, mit **Ein anderer Grund**. Er muss so heißen wie in der Datei.
+5. Drücken Sie unter **Könnten gezeigt werden** bei dem Betrieb auf **Besuchern zeigen**, lesen Sie, was das bedeutet, und bestätigen Sie.
+6. Sehen Sie sich den Eintrag des Betriebs an. **Für Besucher offen seit** und ein Tag: Besucher kommen hinein. **Noch geschlossen**: Er hat mit einem Betrieb zu tun, der nicht gezeigt wird, und eine Rechnung würde ihn nennen. Zeigen Sie auch die dort genannten Betriebe.
+
+**Gut zu wissen**
+
+- **Wegnehmen** schließt einen Betrieb sofort, auch für Besucher, die gerade darin sind. Er ruht weiter, und Sie können ihn wieder zeigen.
+- Um in einem Betrieb etwas zu ändern, wecken Sie ihn unter **In Ruhe**. Damit ist er den Besuchern weggenommen. Legen Sie ihn danach wieder zur Ruhe und zeigen Sie ihn neu.
+- Unter **Besucher** lesen Sie, wie viele an jedem der letzten Tage kamen. Der Server behält keine Adresse von ihnen.
+- In den Einstellungen halten **Besuche der Beispiele je Tag**, **Besuche der Beispiele je Besucher und Tag**, **Minuten, die ein Besuch der Beispiele dauert** und **Abrufe von Besuchern, die zugleich beantwortet werden** den Server für Ihre Betriebe schnell. Bei 0 Besuchen je Tag kommt niemand hinein. **Suchmaschinen dürfen die Beispiele aufführen** ist aus, bis Sie es einschalten.
+- Wer den Server betreibt, kann nicht der Inhaber oder das Mitglied sein, durch dessen Augen Besucher sehen.
+- Wer auf Ihrem Server angemeldet ist, findet die Beispiele auch im Bereich Ich, unter [Meine Orte](https://fdittgen-png.github.io/deskilo/#/me/spaces).
+
+**Siehe auch:** [Diagnose](#diagnose)
 
 <!-- anchor: user.advanced.recorder -->
 ### Der Aufgabenrekorder und geführte Touren

@@ -159,6 +159,7 @@ class InMemorySessionRoster implements SessionRosterPort {
         closesAt: s.closesAt,
         places: s.places,
         leaders: s.leaders,
+        waiting: s.waiting,
       ),
     );
   }

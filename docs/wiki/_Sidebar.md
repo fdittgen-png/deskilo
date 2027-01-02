@@ -3,6 +3,7 @@
 *How it fits together*
 - [Interactive studio tour](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/)
 - [Me space and organisations](Me-Space-and-Organisations)
+- [My places and the example businesses](My-Places-and-Examples)
 
 *User documentation* — on the guide site
 - [User guide](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/en.html) 🇬🇧

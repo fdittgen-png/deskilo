@@ -7,6 +7,7 @@
 // cannot go and says so once; and nothing is measured unless somebody is signed in, the business turned form timings on
 // and the Privacy switch allows it.
 import 'package:deskilo/app/timing_reporting_wiring.dart';
+import 'package:deskilo/core/looking_around/look_providers.dart';
 import 'package:deskilo/core/trace/timings/timing_hooks.dart';
 import 'package:deskilo/core/trace/timings/timing_recorder.dart';
 import 'package:deskilo/core/trace/timings/timing_sender.dart';
@@ -18,6 +19,8 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../looking_around/look_samples.dart';
 
 class _Clock {
   DateTime at = DateTime.utc(2026, 12, 8, 9);
@@ -248,10 +251,12 @@ void main() {
       required bool switchOn,
       required bool featureOn,
       String? user = 'u-1',
+      bool visit = false,
     }) async {
       final container = ProviderContainer(
         overrides: [
           authStateProvider.overrideWith((ref) => Stream.value(user)),
+          if (visit) lookVisitProvider.overrideWith(SampleVisitGoesOn.new),
           traceReportDeviceStoreProvider.overrideWithValue(
             _Store(on: switchOn),
           ),
@@ -277,6 +282,9 @@ void main() {
     });
     test('the person switched error reports off: nothing', () async {
       expect(await spaceWith(switchOn: false, featureOn: true), isNull);
+    });
+    test('a visit to the made-up businesses: nothing, as nobody\'s forms are used there', () async {
+      expect(await spaceWith(switchOn: true, featureOn: true, visit: true), isNull);
     });
     test('nobody signed in: nothing', () async {
       expect(

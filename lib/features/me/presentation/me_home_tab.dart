@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/looking_around/look_providers.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -25,6 +26,7 @@ import '../domain/space_pairs.dart';
 import '../providers/me_providers.dart';
 import '../providers/personal_shell_providers.dart';
 import 'linked_spaces_section.dart';
+import 'me_example_places.dart';
 import 'me_spaces_list.dart';
 import 'personal_overview.dart';
 import 'personal_overview_attention.dart';
@@ -88,6 +90,8 @@ class MeHomeTab extends ConsumerWidget {
         spaces.isEmpty &&
         linked.every((s) => s.spaces.isEmpty) &&
         (elsewhere?.beyondLocalSpaces.isEmpty ?? true);
+    // empty-ok: an example is nobody's place, so one that could not be read is not missing among theirs
+    final examples = examplePlaces(ref.watch(lookPlacesProvider).value);
     return Scaffold(
       body: Align(
         alignment: Alignment.topCenter,
@@ -150,6 +154,7 @@ class MeHomeTab extends ConsumerWidget {
               const PersonalRefsSection(),
               // #1835 — my guest visits: beside my spaces, never among them.
               const MyVisitsSection(),
+              if (examples.isNotEmpty) MeExamplePlaces(places: examples),
               const SizedBox(height: AppSpacing.md),
               // #4078 — side by side where both fit, else one under the
               // other: each label is whole.

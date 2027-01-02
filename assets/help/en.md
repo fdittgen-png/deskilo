@@ -377,6 +377,7 @@ Me has five pages: **Today**, **Calendar**, **My places**, **Messages** and **Di
 - If you belong to several businesses, **Needs you** also names each one in which something waits for you: how many things there are to decide and since when. **Open** takes you to that business's own list. A test business says so and comes last.
 - The number at a place counts what waits for you there. A place where your request is still open says **Request sent · waiting for an answer** instead of your role.
 - A place that lives on another server stands under the name of that server and opens there, with your account on it.
+- **Example businesses** stands below your places when the server you are signed in to shows some. Press **Look as owner** or **Look as member** to look around in one. Nothing can be changed there, and leaving brings you back to your places.
 - A business stands in a square with round corners, a person in a circle. A business on another server shows only the first letters of its name, never its picture (see [Icon of the business](help:user.workspace.settings.branding)).
 
 **See also:** [Keep your places in order](help:user.me.organise) · [Profiles: one account, several spaces](help:user.profile.profiles)
@@ -6893,6 +6894,7 @@ The people booked into a class, who came and who did not: check them in as they 
 - You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
 - Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens before the start by**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in opens before the start by**, 0 turns it off), never over a place staff marked as not come. Who checks in too early reads when it opens: **Check-in opens at 12:00.**
 - Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
+- Once a class is full, **Waiting list** stands under its people: whoever a freed place is held for comes first, with the time until which it is held, then the others with their number in line. Call them if they do not use the app. The list is gone once the class is over, and appointments have none.
 - The attendance closes 30 minutes after the end by default (setting **Classes: attendance stays open after the end for**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - After the close, a person marked as not come who did come can still count: tap **Report a late check-in** on their row. It is a request the validators decide (validation rule **Late check-in to a class**); the row stays **Did not come** until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.
 - On a session of **Mine** still to come, tap **Ask for a substitute** if you cannot give it. Add a note if you wish and tap **Send the request**: those who plan sessions receive it once and decide it (validation rule **Substitute for a session**). You remain the session's practitioner until a planner changes it; while a request is open, a second one for the same session is refused.
@@ -11177,7 +11179,7 @@ You run the installation and want to see, in one place, what went wrong in the a
 2. **Errors** lists the error reports, the newest first, as under Error reports.
 3. **Performance** lists the forms opened in the chosen window (the last day, week or two weeks), the slowest first: how often each was opened, how long it usually took to show and how long the slow openings took.
 4. Tap a form to see where its time went: the data it loaded, the server calls, the tasks such as a PDF, and the slow frames, each with its total, its slow case and its longest, then the form's longest waits.
-5. **Businesses** shows how full the server is: how many businesses it holds of how many it takes, the size of the database, the people with an account and the largest tables. **Change the limit** sets the number and, with **Take new businesses**, closes or opens the server. It asks for your second factor. Below that, **Other servers this server works with** names the servers whose businesses may connect with those here: **Add server** and **Remove server** change the list.
+5. **Businesses** shows how full the server is: how many businesses it holds of how many it takes, the size of the database, the people with an account and the largest tables. **Change the limit** sets the number and, with **Take new businesses**, closes or opens the server. It asks for your second factor. Below that, **Other servers this server works with** names the servers whose businesses may connect with those here: **Add server** and **Remove server** change the list. **Examples for visitors** lets everybody look around in made-up businesses: [Show made-up businesses to visitors](help:user.advanced.visitors).
 6. **Jobs** shows what the server does by itself, when each job last ran and what is stuck: [The jobs of the installation](help:user.advanced.jobs).
 
 **Good to know**
@@ -11223,6 +11225,32 @@ Your server does part of the work by itself, at set times: payment reminders, in
 - The check of the server reports the same: **Run the security check** in the app, or `dart run tool/instance.dart doctor` in a terminal.
 
 **See also:** [Diagnostics](help:user.advanced.diagnostics) · [Who does what](help:setup.before.who)
+
+### Show made-up businesses to visitors
+
+**Audience:** Operator
+
+Whoever thinks about using DesKilo wants to see a business at work before opening an account. You can let everybody look around in made-up businesses on your server. Visitors see every page, as the owner or as a member, and can change nothing.
+
+**Steps**
+
+1. Make the businesses as test businesses, with invented people only. Every e-mail address in them has to end in `.example`, `.test` or `.invalid`, or in `example.com`, `example.net` or `example.org`. The server refuses a business that holds any other address and says where it stands.
+2. Write the file of the scenario. It names the businesses, says in up to five languages what each does, and holds the country, the currency, the time zone and the days. Start from [this example](https://github.com/fdittgen-png/deskilo/blob/master/docs/examples/island-harbour.scenario.json); [the steps for operators](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#examples-for-visitors) explain each line.
+3. Open **Diagnostics**, then **Businesses**. Under **Examples for visitors** press **Load a scenario** and choose the file.
+4. Under **At rest** put each business to rest, with **Another reason**. Its name has to be the one in the file.
+5. Under **Could be shown** press **Show to visitors** at the business, read what it means and confirm.
+6. Look at the entry of the business. **Open to visitors since** and a day: visitors get in. **Still closed**: it deals with a business that is not shown, and a bill would name it. Show the businesses listed there too.
+
+**Good to know**
+
+- **Take away** closes a business at once, for visitors inside too. It stays at rest, and you can show it again.
+- To change something in a business, wake it under **At rest**. That takes it away from the visitors. Put it to rest and show it again afterwards.
+- Under **Visitors** you read how many came on each of the last days. The server keeps no address of them.
+- In the settings, **Visits of the examples per day**, **Visits of the examples per visitor and day**, **Minutes a visit of the examples lasts** and **Calls of visitors answered at the same time** keep the server quick for your businesses. With 0 visits per day nobody gets in. **Search engines may list the examples** is off until you switch it on.
+- Whoever runs the server cannot be the owner or the member visitors look through.
+- Whoever is signed in to your server finds the examples in Me too, under [My places](app:/me/spaces).
+
+**See also:** [Diagnostics](help:user.advanced.diagnostics)
 
 ### The task recorder and guided tours
 

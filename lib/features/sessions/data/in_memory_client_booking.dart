@@ -152,7 +152,7 @@ class InMemoryClientBooking implements ClientBookingPort {
       NewClient() => null,
     };
     if (_bookingOf(s, known) case final had?) return _answers[requestId] = had;
-    final full = s.places.length >= s.capacity;
+    final full = s.places.length >= s.capacity && !s.heldFor.contains(known);
     // refused before the client is made, so that nobody is left behind
     if (full && !waitingList) throw _refused(SessionBookingRefusal.full);
     final n = ++_made;

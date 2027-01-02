@@ -52,5 +52,9 @@
   "sessionRosterChooseOne": "Choisissez une séance dans la liste pour voir qui a réservé et qui est venu.",
   "sessionRosterOpensAt": "Le pointage ouvre à {time}.",
   "sessionRosterOpensOn": "Le pointage ouvre le {when}.",
-  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} sur {capacity, plural, one{{capacity} place} other{{capacity} places}}"
+  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} sur {capacity, plural, one{{capacity} place} other{{capacity} places}}",
+  "sessionRosterWaitingTitle": "Liste d'attente",
+  "sessionRosterWaitingOffered": "Une place libérée lui est réservée jusqu'au {when}. Prévenez cette personne si elle n'utilise pas l'app.",
+  "sessionRosterWaitingPosition": "Numéro {position} sur la liste",
+  "sessionRosterWaitingNoNumber": "Attend une place"
 }

@@ -60,6 +60,7 @@ signed-out on  /kiosk-gate -> /auth
 signed-out on  /legal-identity -> /auth
 signed-out on  /library -> /auth
 signed-out on  /linked-accounts -> /auth
+signed-out on  /look -> (open)
 signed-out on  /mcp/confirm/:id -> /auth
 signed-out on  /me -> /auth
 signed-out on  /me/account -> /auth
@@ -324,6 +325,7 @@ signed-out off /kiosk-gate -> /auth
 signed-out off /legal-identity -> /auth
 signed-out off /library -> /auth
 signed-out off /linked-accounts -> /auth
+signed-out off /look -> (open)
 signed-out off /mcp/confirm/:id -> /auth
 signed-out off /me -> /auth
 signed-out off /me/account -> /auth
@@ -588,6 +590,7 @@ no-space on  /kiosk-gate -> /me
 no-space on  /legal-identity -> /me
 no-space on  /library -> /me
 no-space on  /linked-accounts -> (open)
+no-space on  /look -> (open)
 no-space on  /mcp/confirm/:id -> (open)
 no-space on  /me -> (open)
 no-space on  /me/account -> /me
@@ -852,6 +855,7 @@ no-space off /kiosk-gate -> /me
 no-space off /legal-identity -> /me
 no-space off /library -> /me
 no-space off /linked-accounts -> (open)
+no-space off /look -> (open)
 no-space off /mcp/confirm/:id -> (open)
 no-space off /me -> (open)
 no-space off /me/account -> /me
@@ -1116,6 +1120,7 @@ member on  /kiosk-gate -> /reserve
 member on  /legal-identity -> /reserve
 member on  /library -> /reserve
 member on  /linked-accounts -> (open)
+member on  /look -> (open)
 member on  /mcp/confirm/:id -> (open)
 member on  /me -> (open)
 member on  /me/account -> /me
@@ -1380,6 +1385,7 @@ member off /kiosk-gate -> /messages
 member off /legal-identity -> /messages
 member off /library -> /messages
 member off /linked-accounts -> (open)
+member off /look -> (open)
 member off /mcp/confirm/:id -> (open)
 member off /me -> (open)
 member off /me/account -> /me
@@ -1644,6 +1650,7 @@ admin on  /kiosk-gate -> /calendar
 admin on  /legal-identity -> /calendar
 admin on  /library -> /calendar
 admin on  /linked-accounts -> (open)
+admin on  /look -> (open)
 admin on  /mcp/confirm/:id -> (open)
 admin on  /me -> (open)
 admin on  /me/account -> /me
@@ -1909,6 +1916,7 @@ admin off /kiosk-gate -> /messages
 admin off /legal-identity -> /messages
 admin off /library -> /messages
 admin off /linked-accounts -> (open)
+admin off /look -> (open)
 admin off /mcp/confirm/:id -> (open)
 admin off /me -> (open)
 admin off /me/account -> /me
@@ -2173,6 +2181,7 @@ owner on  /kiosk-gate -> /calendar
 owner on  /legal-identity -> (open)
 owner on  /library -> /workspace-settings
 owner on  /linked-accounts -> (open)
+owner on  /look -> (open)
 owner on  /mcp/confirm/:id -> (open)
 owner on  /me -> (open)
 owner on  /me/account -> /me
@@ -2438,6 +2447,7 @@ owner off /kiosk-gate -> /messages
 owner off /legal-identity -> /messages
 owner off /library -> /workspace-settings
 owner off /linked-accounts -> (open)
+owner off /look -> (open)
 owner off /mcp/confirm/:id -> (open)
 owner off /me -> (open)
 owner off /me/account -> /me

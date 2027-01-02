@@ -15761,6 +15761,14 @@
   "@businessRestShow": {
     "description": "the button that asks for the second factor and then shows the list"
   },
+  "businessRestShown": "Visitors look at it as an example",
+  "@businessRestShown": {
+    "description": "reason: visitors may look at the business"
+  },
+  "businessRestShownWhy": "Waking it takes it away from the visitors.",
+  "@businessRestShownWhy": {
+    "description": "what waking a shown business means"
+  },
   "businessRestSince": "At rest since {date}",
   "@businessRestSince": {
     "description": "since when a business rests",
@@ -51098,6 +51106,116 @@
       }
     }
   },
+  "lookAgain": "Start again",
+  "@lookAgain": {
+    "description": "Button: begin a new visit of the same made-up business after the time was over"
+  },
+  "lookAsMember": "Look as member",
+  "@lookAsMember": {
+    "description": "Button: open the made-up business and see what one of its members sees"
+  },
+  "lookAsOwner": "Look as owner",
+  "@lookAsOwner": {
+    "description": "Button: open the made-up business and see what its owner sees"
+  },
+  "lookBar": "Example, look only",
+  "@lookBar": {
+    "description": "The slim line above every page of a made-up business, on a telephone"
+  },
+  "lookBarHint": "You are looking at a made-up business. Nothing can be changed here.",
+  "@lookBarHint": {
+    "description": "What a screen reader says for the slim line of a made-up business"
+  },
+  "lookBarOn": "Example, look only · {date}",
+  "@lookBarOn": {
+    "description": "The slim line above every page of a made-up business, with the day the story stands on; the date arrives formatted",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Jun 30, 2027"
+      }
+    }
+  },
+  "lookEndedClosed": "This example is no longer shown.",
+  "@lookEndedClosed": {
+    "description": "The operator took the made-up business away while a visitor was in it"
+  },
+  "lookEndedOver": "The time of your visit is over.",
+  "@lookEndedOver": {
+    "description": "A visit of a made-up business lasts a set time; it is over"
+  },
+  "lookEnterFailed": "The example could not be opened. Try again.",
+  "@lookEnterFailed": {
+    "description": "A visit of a made-up business did not begin, for a reason the app has no words for"
+  },
+  "lookIntro": "Every person and every amount here is made up. Look at everything as long as you like: nothing can be changed, and no account is needed.",
+  "@lookIntro": {
+    "description": "Introduction of the public page of the made-up businesses"
+  },
+  "lookLeave": "Leave the example",
+  "@lookLeave": {
+    "description": "Button in the slim line: back to the page with all made-up businesses"
+  },
+  "lookNothing": "This server shows no examples at the moment.",
+  "@lookNothing": {
+    "description": "The public page while no made-up business is shown"
+  },
+  "lookNothingKept": "This is an example to look at: nothing entered here is saved.",
+  "@lookNothingKept": {
+    "description": "Above the last button of every form in a made-up business"
+  },
+  "lookPeriod": "{first} to {last}",
+  "@lookPeriod": {
+    "description": "The days a story of made-up businesses covers; both dates arrive formatted",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Jan 1, 2027"
+      },
+      "last": {
+        "type": "String",
+        "example": "Jun 30, 2027"
+      }
+    }
+  },
+  "lookRefusedBusy": "Many people are looking right now. Try again in a moment.",
+  "@lookRefusedBusy": {
+    "description": "The server had no room for a visitor's call"
+  },
+  "lookRefusedOnly": "This is an example to look at: nothing can be changed here, and this part is not shown.",
+  "@lookRefusedOnly": {
+    "description": "A visitor to a made-up business pressed something that changes, or opened a part that is withheld"
+  },
+  "lookRefusedTomorrow": "No more visits today. Come back tomorrow.",
+  "@lookRefusedTomorrow": {
+    "description": "The visits of the day to the made-up businesses are used up"
+  },
+  "lookSightMember": "as member",
+  "@lookSightMember": {
+    "description": "Whose eyes the visitor looks with: a member's; follows the name of the business"
+  },
+  "lookSightOwner": "as owner",
+  "@lookSightOwner": {
+    "description": "Whose eyes the visitor looks with: the owner's; follows the name of the business"
+  },
+  "lookTitle": "Look around in example businesses",
+  "@lookTitle": {
+    "description": "Title of the public page that lists the made-up businesses anybody may look at without an account"
+  },
+  "lookWhere": "{business}, {sight}",
+  "@lookWhere": {
+    "description": "Where a visitor stands: the name of the made-up business, then how they look at it (lookSightOwner, lookSightMember, lookAsOwner or lookAsMember)",
+    "placeholders": {
+      "business": {
+        "type": "String",
+        "example": "La Salle"
+      },
+      "sight": {
+        "type": "String",
+        "example": "as owner"
+      }
+    }
+  },
   "looseChargeCheck": "To be checked: look at the bill of that month first.",
   "@looseChargeCheck": {
     "description": "Under a charge that the bill of its month may hold in other words."
@@ -53432,6 +53550,10 @@
         "type": "String"
       }
     }
+  },
+  "meExamplesTitle": "Example businesses",
+  "@meExamplesTitle": {
+    "description": "Heading on My places in Me: the made-up businesses this server shows to everybody."
   },
   "meFinanceGlanceOwed": "To pay:",
   "@meFinanceGlanceOwed": {
@@ -75414,6 +75536,86 @@
   "@refusalLinkedServersTooMany": {
     "description": "DKS02, reason too_many: the list of other servers is longer than the server keeps"
   },
+  "refusalLookFileBusinesses": "The list “businesses” needs 1 to 200 businesses.",
+  "@refusalLookFileBusinesses": {
+    "description": "what is wrong with the file of a scenario: the list of businesses"
+  },
+  "refusalLookFileCountry": "The server does not know the country under “country”. It takes two letters, such as FR.",
+  "@refusalLookFileCountry": {
+    "description": "what is wrong with the file of a scenario: the country"
+  },
+  "refusalLookFileCurrency": "The server does not know the currency under “currency”. It takes three letters, such as EUR.",
+  "@refusalLookFileCurrency": {
+    "description": "what is wrong with the file of a scenario: the currency"
+  },
+  "refusalLookFileDays": "The days under “first_day” and “last_day” are missing, unreadable or the wrong way round. A day is written like 2027-01-31.",
+  "@refusalLookFileDays": {
+    "description": "what is wrong with the file of a scenario: the first and the last day"
+  },
+  "refusalLookFileFormat": "This file is not a scenario.",
+  "@refusalLookFileFormat": {
+    "description": "what is wrong with the file of a scenario: the file is no scenario at all"
+  },
+  "refusalLookFileKey": "The scenario needs a short name under “key”: small letters, digits and hyphens, at most 40.",
+  "@refusalLookFileKey": {
+    "description": "what is wrong with the file of a scenario: its short name"
+  },
+  "refusalLookFileLanguage": "The language under “language” takes two small letters, such as fr.",
+  "@refusalLookFileLanguage": {
+    "description": "what is wrong with the file of a scenario: the language"
+  },
+  "refusalLookFileNames": "Every business in the list needs a name, and no two may have the same.",
+  "@refusalLookFileNames": {
+    "description": "what is wrong with the file of a scenario: the names of the businesses"
+  },
+  "refusalLookFileShownMissing": "A business that visitors see now is not in this file. Take it away first, or add it to the file.",
+  "@refusalLookFileShownMissing": {
+    "description": "what is wrong with the file of a scenario: a business that is shown would vanish from the scenario"
+  },
+  "refusalLookFileWords": "The texts under “name” and “about” need English, only the five languages of the app, and at most 600 characters each.",
+  "@refusalLookFileWords": {
+    "description": "what is wrong with the file of a scenario: the texts by language"
+  },
+  "refusalLookFileZone": "The server does not know the time zone under “time_zone”. It is written like Europe/Paris.",
+  "@refusalLookFileZone": {
+    "description": "what is wrong with the file of a scenario: the time zone"
+  },
+  "refusalLookNobodyLends": "This business has no active owner with an account. Visitors look through the eyes of an owner.",
+  "@refusalLookNobodyLends": {
+    "description": "refusal of showing a business, nobody_lends: no active owner with an account"
+  },
+  "refusalLookNotATest": "Only a test business can be shown, and only one that belongs to no real business.",
+  "@refusalLookNotATest": {
+    "description": "refusal of showing a business, not_a_test: only a test business is shown"
+  },
+  "refusalLookNotAtRest": "This business is not at rest. Put it to rest first, then show it.",
+  "@refusalLookNotAtRest": {
+    "description": "refusal of showing a business, not_at_rest: a business is put to rest before it is shown"
+  },
+  "refusalLookNotInScenario": "The scenario names no business with this name, country and currency.",
+  "@refusalLookNotInScenario": {
+    "description": "refusal of showing a business, not_in_scenario: the file names no such business"
+  },
+  "refusalLookOtherServer": "This business is connected with a business on another server, which visitors cannot be shown.",
+  "@refusalLookOtherServer": {
+    "description": "refusal of showing a business, other_server: the business is connected with another server"
+  },
+  "refusalLookRealPerson": "{count, plural, one{{count} entry holds an e-mail address} other{{count} entries hold e-mail addresses}} that may belong to a real person. Every address has to end in .example, .test or .invalid, or in example.com, example.net or example.org. Found in: {places}",
+  "@refusalLookRealPerson": {
+    "description": "refusal of showing a business, real_person: addresses outside the domains for examples, with the tables that hold them",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "places": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalLookRunsTheServer": "Somebody who runs this server is the owner or a member of this business. Visitors never look through their eyes.",
+  "@refusalLookRunsTheServer": {
+    "description": "refusal of showing a business, runs_the_server: a person of the business runs the server"
+  },
   "refusalMainStoreExpired": "The main store holds only {held} of the {asked} this sale asks for that is fit to sell: the rest is past its date. Nothing was taken and the sale was not confirmed.",
   "@refusalMainStoreExpired": {
     "description": "#4170 a sale refused for what the main store holds",
@@ -82292,6 +82494,10 @@
   "@searchWordsSettingInstanceLinks": {
     "description": "search words of the settings of connections with businesses on other servers"
   },
+  "searchWordsSettingInstanceLook": "examples, visitors, look around, demo, search engines",
+  "@searchWordsSettingInstanceLook": {
+    "description": "Everyday words that lead to the settings of the examples for visitors"
+  },
   "searchWordsSettingInstanceMoveRest": "move, other server, last copy, rest",
   "@searchWordsSettingInstanceMoveRest": {
     "description": "Everyday words that lead to the setting instance.move_rest_minutes"
@@ -86587,6 +86793,34 @@
   "@sessionRosterViaMe": {
     "description": "#3635 the roster: the person checked themselves in from the app"
   },
+  "sessionRosterWaitingNoNumber": "Waits for a place",
+  "@sessionRosterWaitingNoNumber": {
+    "description": "On a class roster, below a person who waits and whose number in the list is not known"
+  },
+  "sessionRosterWaitingOffered": "A free place is held for them until {when}. Tell them if they do not use the app.",
+  "@sessionRosterWaitingOffered": {
+    "description": "On a class roster, below the person a freed place is held for; {when} is a day and a time",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "Wed 14 Jan, 18:30"
+      }
+    }
+  },
+  "sessionRosterWaitingPosition": "Number {position} in line",
+  "@sessionRosterWaitingPosition": {
+    "description": "On a class roster, below a person who waits: their number in the waiting list [not a count: position]",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "sessionRosterWaitingTitle": "Waiting list",
+  "@sessionRosterWaitingTitle": {
+    "description": "Heading on a class roster above the people who wait for a place"
+  },
   "sessionRowsCourse": "Course",
   "@sessionRowsCourse": {
     "description": "What was sold: a place in a course of several dates"
@@ -88048,6 +88282,26 @@
   "@settingHintInstanceLinkedServers": {
     "description": "Setting of the installation instance.linked_servers: what it decides and who changes it"
   },
+  "settingHintInstanceLookCallsAtOnce": "A low number keeps the server quick for the businesses on it. Visitors wait a little longer then.",
+  "@settingHintInstanceLookCallsAtOnce": {
+    "description": "Setting of the installation instance.look_calls_at_once: what it decides"
+  },
+  "settingHintInstanceLookInSearchEngines": "When off, search engines are asked to leave the pages of the examples out.",
+  "@settingHintInstanceLookInSearchEngines": {
+    "description": "Setting of the installation instance.look_in_search_engines: what it decides"
+  },
+  "settingHintInstanceLookVisitMinutes": "After that the visitor has to begin a new visit.",
+  "@settingHintInstanceLookVisitMinutes": {
+    "description": "Setting of the installation instance.look_visit_minutes: what it decides"
+  },
+  "settingHintInstanceLookVisitsPerDay": "All visitors together. With 0 nobody gets in, and everything stays as it is set up.",
+  "@settingHintInstanceLookVisitsPerDay": {
+    "description": "Setting of the installation instance.look_visits_per_day: what it decides"
+  },
+  "settingHintInstanceLookVisitsPerVisitor": "How often one internet address may begin a visit in a day. Everybody in one office may share one address.",
+  "@settingHintInstanceLookVisitsPerVisitor": {
+    "description": "Setting of the installation instance.look_visits_per_visitor: what it decides"
+  },
   "settingHintInstanceMaxBusinesses": "How many businesses this server takes. The server's operator changes it under Diagnostics.",
   "@settingHintInstanceMaxBusinesses": {
     "description": "Setting of the installation instance.max_businesses: what it decides and where it is changed"
@@ -88959,6 +89213,26 @@
   "settingLabelInstanceLinkedServers": "Other servers this server works with",
   "@settingLabelInstanceLinkedServers": {
     "description": "Setting of the installation instance.linked_servers: its name"
+  },
+  "settingLabelInstanceLookCallsAtOnce": "Calls of visitors answered at the same time",
+  "@settingLabelInstanceLookCallsAtOnce": {
+    "description": "Setting of the installation instance.look_calls_at_once: its name"
+  },
+  "settingLabelInstanceLookInSearchEngines": "Search engines may list the examples",
+  "@settingLabelInstanceLookInSearchEngines": {
+    "description": "Setting of the installation instance.look_in_search_engines: its name"
+  },
+  "settingLabelInstanceLookVisitMinutes": "Minutes a visit of the examples lasts",
+  "@settingLabelInstanceLookVisitMinutes": {
+    "description": "Setting of the installation instance.look_visit_minutes: its name"
+  },
+  "settingLabelInstanceLookVisitsPerDay": "Visits of the examples per day",
+  "@settingLabelInstanceLookVisitsPerDay": {
+    "description": "Setting of the installation instance.look_visits_per_day: its name"
+  },
+  "settingLabelInstanceLookVisitsPerVisitor": "Visits of the examples per visitor and day",
+  "@settingLabelInstanceLookVisitsPerVisitor": {
+    "description": "Setting of the installation instance.look_visits_per_visitor: its name"
   },
   "settingLabelInstanceMaxBusinesses": "Businesses on this server",
   "@settingLabelInstanceMaxBusinesses": {
@@ -89896,6 +90170,15 @@
   "settingUnitUrlTemplate": "address template",
   "@settingUnitUrlTemplate": {
     "description": "#2488 Unit suffix of a URL template setting."
+  },
+  "settingUnitVisits": "{count, plural, one{visit} other{visits}}",
+  "@settingUnitVisits": {
+    "description": "A setting of the examples for visitors: the unit of a number of visits; count is the number the unit stands behind.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
   },
   "settingUnitYears": "{count, plural, one{year} other{years}}",
   "@settingUnitYears": {
@@ -93409,6 +93692,169 @@
   "shortcutViewWeek": "Show a week",
   "@shortcutViewWeek": {
     "description": "#3626 a line of the keys overlay: what the calendar key does"
+  },
+  "shownBusinessAsk": "Anybody can then read everything in {business}, without an account: its people, bookings, invoices and accounts. Show only made-up data.",
+  "@shownBusinessAsk": {
+    "description": "asked before a business is shown to everybody",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "shownBusinessCame": "Visitors",
+  "@shownBusinessCame": {
+    "description": "heading of how many visitors came"
+  },
+  "shownBusinessCameDay": "{date}: {visitors, plural, one{{visitors} visitor} other{{visitors} visitors}}, {visits, plural, one{{visits} visit} other{{visits} visits}}",
+  "@shownBusinessCameDay": {
+    "description": "how many visitors came on a day and how often they began a visit",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "visitors": {
+        "type": "int"
+      },
+      "visits": {
+        "type": "int"
+      }
+    }
+  },
+  "shownBusinessCameNobody": "Nobody has looked around yet.",
+  "@shownBusinessCameNobody": {
+    "description": "nobody has looked around in the examples yet"
+  },
+  "shownBusinessClosed": "Still closed: a business it deals with is still closed, or somebody visitors look through runs this server.",
+  "@shownBusinessClosed": {
+    "description": "why a shown business is not open yet, when none of its own partners is missing"
+  },
+  "shownBusinessCouldBe": "Could be shown",
+  "@shownBusinessCouldBe": {
+    "description": "heading of the test businesses at rest that could be shown"
+  },
+  "shownBusinessCouldBeNone": "No other test business is at rest. Put a test business to rest first, then show it here.",
+  "@shownBusinessCouldBeNone": {
+    "description": "no test business is at rest"
+  },
+  "shownBusinessDays": "{first} to {last} · {shown} of {all} shown",
+  "@shownBusinessDays": {
+    "description": "The first and the last day of a scenario and, as a figure, how many of its businesses are shown; no noun to agree with. [not a count: shown, all]",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "shownBusinessEyesBoth": "Visitors see what {owner} sees as the owner, or {member} as a member.",
+  "@shownBusinessEyesBoth": {
+    "description": "whose sight visitors borrow: an owner and a member",
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "member": {
+        "type": "String"
+      }
+    }
+  },
+  "shownBusinessEyesOwner": "Visitors see what {owner} sees as the owner.",
+  "@shownBusinessEyesOwner": {
+    "description": "whose sight visitors borrow: only an owner, there is no member with an account",
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "shownBusinessFileType": "Scenario",
+  "@shownBusinessFileType": {
+    "description": "the kind of file the picker offers"
+  },
+  "shownBusinessHidden": "Visitors no longer see {business}. It stays at rest.",
+  "@shownBusinessHidden": {
+    "description": "said after a business was taken away from the visitors",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "shownBusinessHide": "Take away",
+  "@shownBusinessHide": {
+    "description": "the button that takes a business away from the visitors"
+  },
+  "shownBusinessLoad": "Load a scenario",
+  "@shownBusinessLoad": {
+    "description": "the button that loads the file of a scenario"
+  },
+  "shownBusinessLoaded": "The scenario is loaded.",
+  "@shownBusinessLoaded": {
+    "description": "said after the file of a scenario was kept"
+  },
+  "shownBusinessNoScenario": "There is no scenario yet. A scenario is a file that names the made-up businesses and says what they do.",
+  "@shownBusinessNoScenario": {
+    "description": "no file of a scenario was loaded yet"
+  },
+  "shownBusinessNotNamed": "No scenario names it.",
+  "@shownBusinessNotNamed": {
+    "description": "a business at rest that no scenario names"
+  },
+  "shownBusinessOpen": "Open to visitors since {date}",
+  "@shownBusinessOpen": {
+    "description": "a shown business is open for visitors since a day",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shownBusinessOpenList": "Show the examples",
+  "@shownBusinessOpenList": {
+    "description": "the button that asks for the second factor and then shows the examples"
+  },
+  "shownBusinessShow": "Show to visitors",
+  "@shownBusinessShow": {
+    "description": "the button that shows a business to visitors"
+  },
+  "shownBusinessShownNow": "{business} is now an example for visitors.",
+  "@shownBusinessShownNow": {
+    "description": "said after a business was marked as an example for visitors",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "shownBusinessText": "Made-up businesses that anybody may look at on the public page, without an account. Visitors can change nothing.",
+  "@shownBusinessText": {
+    "description": "what the examples for visitors are"
+  },
+  "shownBusinessTitle": "Examples for visitors",
+  "@shownBusinessTitle": {
+    "description": "heading of the examples for visitors on the page of the operator"
+  },
+  "shownBusinessWaits": "Still closed: it deals with businesses that are not shown. Show these too: {names}",
+  "@shownBusinessWaits": {
+    "description": "why a shown business is not open yet: others it deals with are not shown",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "shownBusinessWhich": "In which scenario?",
+  "@shownBusinessWhich": {
+    "description": "asked when more than one scenario names the business"
   },
   "siteDelete": "Delete this site",
   "@siteDelete": {
