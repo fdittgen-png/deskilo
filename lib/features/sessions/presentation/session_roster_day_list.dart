@@ -54,7 +54,7 @@ class RosterDayList extends ConsumerWidget {
     final words = ref.watch(serviceActivityWordsProvider(workspaceId));
     final now = ref.watch(clockProvider).now();
     // beside the day, never before it: while the names are read, and where they could not be, the day is there without them
-    final clients = ref.watch(rosterDayClientsProvider(key)).settled ?? const <String, String>{};
+    final clients = ref.watch(rosterDayClientsProvider(key)).settled ?? const <String, String>{}; // empty-ok: as said above
     return AsyncReadBody<List<RosterDaySession>>.part(
       value: ref.watch(rosterDayProvider(key)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
       onRetry: () => ref.invalidate(rosterDayProvider(key)),
@@ -142,9 +142,10 @@ class _SessionTile extends StatelessWidget {
   /// An appointment in words: who comes and where it stands, or that nobody has booked it.
   String _appointment(AppLocalizations l10n) => [
     ?client,
-    session.booked == 0
-        ? l10n.appointmentNobodyBooked
-        : rosterStateWords(l10n, session.attended > 0 ? RosterPlaceState.attended : RosterPlaceState.booked),
+    if (session.booked == 0)
+      l10n.appointmentNobodyBooked
+    else
+      rosterStateWords(l10n, session.attended > 0 ? RosterPlaceState.attended : RosterPlaceState.booked),
   ].join(' · ');
 
   @override

@@ -6752,7 +6752,7 @@ When the business sends session notices, you are told in your account and by pus
 
 **Audience:** Member · Administrator · Owner
 
-When the business gives appointments (a massage, a private class), you book one in a practitioner's free time: a service, a practitioner or anyone, a day and one of the free times.
+When the business gives appointments (a massage, a private class), you book one in a practitioner's free time: a service, a practitioner or anyone, a day and one of the free times. The button for it stands in words at the bottom of the page, and where the business gives no classes it is the one thing the page offers.
 
 **Steps**
 

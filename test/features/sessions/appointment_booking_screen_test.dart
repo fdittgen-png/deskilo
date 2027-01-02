@@ -95,6 +95,12 @@ Future<void> _pump(WidgetTester tester, _Port port, {
   await tester.pumpAndSettle();
 }
 
+/// A tap, and the page as it stands after it.
+Future<void> _tap(WidgetTester tester, Finder what) async {
+  await tester.tap(what);
+  await tester.pumpAndSettle();
+}
+
 Finder _key(String k) => find.byKey(ValueKey(k));
 
 Finder _keyStarting(String prefix) =>
@@ -104,24 +110,18 @@ void main() {
   testWidgets('a time taken meanwhile offers the next free times; picking one books it', (tester) async {
     final port = _Port();
     await _pump(tester, port);
-    await tester.tap(_key('appointment-open'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('appointment-open'));
     expect(_key('appointment-practitioner-p-lea'), findsOneWidget);
-    await tester.tap(_key('appointment-day-1'));
-    await tester.pumpAndSettle();
-    await tester.tap(_keyStarting('appointment-time-').first);
-    await tester.pumpAndSettle();
-    await tester.tap(_key('appointment-confirm'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('appointment-day-1'));
+    await _tap(tester, _keyStarting('appointment-time-').first);
+    await _tap(tester, _key('appointment-confirm'));
     expect(port.asked.single.practitionerId, isNull, reason: 'anyone, as picked by default');
     final next = _keyStarting('appointment-next-');
     expect(next, findsOneWidget);
     await tester.ensureVisible(next);
-    await tester.tap(next);
-    await tester.pumpAndSettle();
+    await _tap(tester, next);
     await tester.ensureVisible(_key('appointment-confirm'));
-    await tester.tap(_key('appointment-confirm'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('appointment-confirm'));
     expect(port.asked.last.startsAt, _later);
     expect(_key('appointment-confirm'), findsNothing, reason: 'booked: back on Classes');
   });
@@ -135,8 +135,7 @@ void main() {
     var taps = 0;
     Future<void> tap(Finder what) async {
       taps++;
-      await tester.tap(what);
-      await tester.pumpAndSettle();
+      await _tap(tester, what);
     }
 
     final entry = find.text('Classes');
@@ -154,15 +153,12 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = scale;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await _pump(tester, _Port());
-      await tester.tap(_key('appointment-open'));
-      await tester.pumpAndSettle();
+      await _tap(tester, _key('appointment-open'));
       await tester.ensureVisible(_key('appointment-day-1'));
-      await tester.tap(_key('appointment-day-1'));
-      await tester.pumpAndSettle();
+      await _tap(tester, _key('appointment-day-1'));
       final time = _keyStarting('appointment-time-').first;
       await tester.ensureVisible(time);
-      await tester.tap(time);
-      await tester.pumpAndSettle();
+      await _tap(tester, time);
       await tester.ensureVisible(_key('appointment-confirm'));
       await tester.pumpAndSettle();
       final button = tester.getRect(find.descendant(of: _key('appointment-confirm'), matching: find.byType(Material)));

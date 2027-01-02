@@ -19,7 +19,7 @@ import '../providers/session_booking_providers.dart' show appointmentServicesPro
 /// Whether the business [workspaceId] gives appointments a person can book now: they are on, and a service is offered so.
 bool givesAppointments(WidgetRef ref, String workspaceId) =>
     ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments) &&
-    (ref.watch(appointmentServicesProvider(workspaceId)).settled ?? const []).isNotEmpty;
+    (ref.watch(appointmentServicesProvider(workspaceId)).settled?.isNotEmpty ?? false);
 
 /// The main action of the page to book on, in words under the thumb: an appointment in a practitioner's free time.
 class AppointmentBookButton extends StatelessWidget {

@@ -243,7 +243,7 @@ class MemberNowCard extends StatelessWidget {
             label: _marked(l10n, _memberBookingLabel(format, r.startsAt, r.spaceNameFrom(targets)), r.id),
             open: () => onOpen(r),
           ),
-      for (final s in sessions.read.settled ?? const <ComingSession>[])
+      for (final s in sessions.read.settled ?? const <ComingSession>[]) // empty-ok: the line above or the banner says it is not read
         (
           startsAt: s.startsAt,
           key: ValueKey('member-page-session-${s.id}'),
@@ -317,7 +317,7 @@ class MemberNowCard extends StatelessWidget {
                   ]),
                 ),
               )
-            else if (!sessions.read.hasError)
+            else if (sessions.read.isLoading)
               const SkeletonLine(),
             for (final entry in shown)
               InkWell(

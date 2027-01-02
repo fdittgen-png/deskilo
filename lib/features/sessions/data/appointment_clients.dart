@@ -8,6 +8,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/data/retry.dart';
 import '../domain/appointment_clients.dart';
 import '../domain/session_roster.dart';
+import 'supabase_session_booking.dart' show sessionBookingsTable;
+
+/// The most bookings read for one day: one for each appointment, far more than a business gives in a day.
+const _dayCap = 500;
 
 /// Reads the bookings that hold a place, those of every appointment asked for together.
 class SupabaseAppointmentClients implements AppointmentClientsPort {
@@ -20,17 +24,18 @@ class SupabaseAppointmentClients implements AppointmentClientsPort {
     final rows = await retryTransient(
       'session_appointment_clients',
       () => _client
-          .from('session_bookings')
+          .from(sessionBookingsTable)
           .select('session_id, member_id')
           .eq('workspace_id', workspaceId)
           .inFilter('session_id', sessionIds)
           .inFilter('state', [
             for (final s in RosterPlaceState.values)
               if (s != RosterPlaceState.unknown) s.wire,
-          ]),
+          ])
+          .limit(_dayCap),
     );
     return {
-      for (final r in [for (final row in rows) JsonReader.of(row, context: 'session_bookings')])
+      for (final r in [for (final row in rows) JsonReader.of(row, context: sessionBookingsTable)])
         r.string('session_id'): (memberId: r.string('member_id'), name: null),
     };
   }
