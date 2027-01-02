@@ -165,11 +165,7 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
       },
       onSubmit: _sell,
       builder: (context, refresh) => [
-        Text(switch (_laterStart) {
-          _ when !_onCredit => l10n.deskTaskSellNote,
-          final start? => l10n.sellPassPaidLaterFromNote(appFormatOf(context).calendarDay(start)),
-          null => l10n.sellPassPaidLaterNote,
-        }),
+        Text(_note(l10n)),
         const FormGap(),
         if (widget.customer case final customer?)
           Text(customer.name, style: Theme.of(context).textTheme.titleMedium)
@@ -211,6 +207,13 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
       ],
     );
   }
+
+  /// What the sale writes and from when the pass counts.
+  String _note(AppLocalizations l10n) => switch (_laterStart) {
+    _ when !_onCredit => l10n.deskTaskSellNote,
+    final start? => l10n.sellPassPaidLaterFromNote(appFormatOf(context).calendarDay(start)),
+    null => l10n.sellPassPaidLaterNote,
+  };
 
   /// The choice among [sold], each with its price and what it gives, under the activity it is for; said so when nothing is
   /// on sale.

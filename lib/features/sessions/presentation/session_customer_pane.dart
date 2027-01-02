@@ -224,45 +224,55 @@ class _Holds extends ConsumerWidget {
           : ListView(
               key: const ValueKey('desk-customer-holds'),
               children: [
-                for (final e in holdings.heldOn(today)) ...[
-                  ListTile(
-                    key: ValueKey('desk-customer-held-${e.id}'),
-                    title: Text(e.name),
-                    subtitle: Text(_terms(l, format, e, today)),
-                  ),
-                  // the tasks on the pass under it, never beside it: a phone's width keeps both buttons whole
-                  Padding(
-                    padding: AppSpacing.lgH,
-                    child: Wrap(
-                      alignment: WrapAlignment.end,
-                      children: [
-                        for (final task in [DeskTask.freeze, DeskTask.giveBack])
-                          if (tasks.contains(task))
-                            TextButton(
-                              key: ValueKey('desk-held-${task.name}-${e.id}'),
-                              // a pass not in use now cannot be frozen; one without a session paid has none to give back
-                              onPressed: (task == DeskTask.freeze ? e.currentOn(today) : e.uses.isNotEmpty)
-                                  ? () => DeskTaskSheet.open(
-                                      context,
-                                      ref,
-                                      task: task,
-                                      workspaceId: read.workspaceId,
-                                      customer: customer,
-                                      entitlementId: e.id,
-                                    )
-                                  : null,
-                              child: Text(deskTaskLabel(l, task)),
-                            ),
-                      ],
-                    ),
-                  ),
-                ],
+                for (final e in holdings.heldOn(today)) ..._held(context, ref, l, format, e, today),
                 for (final s in holdings.subscriptionsOn(today))
                   DeskSubscriptionTile(subscription: s, read: read, today: today, mayEnd: mayEnd),
               ],
             ),
     );
   }
+
+  /// The pass [e] and the tasks on it.
+  List<Widget> _held(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l,
+    AppFormat format,
+    HeldEntitlement e,
+    DateTime today,
+  ) => [
+    ListTile(
+      key: ValueKey('desk-customer-held-${e.id}'),
+      title: Text(e.name),
+      subtitle: Text(_terms(l, format, e, today)),
+    ),
+    // the tasks on the pass under it, never beside it: a phone's width keeps both buttons whole
+    Padding(
+      padding: AppSpacing.lgH,
+      child: Wrap(
+        alignment: WrapAlignment.end,
+        children: [
+          for (final task in [DeskTask.freeze, DeskTask.giveBack])
+            if (tasks.contains(task))
+              TextButton(
+                key: ValueKey('desk-held-${task.name}-${e.id}'),
+                // a pass not in use now cannot be frozen; one without a session paid has none to give back
+                onPressed: (task == DeskTask.freeze ? e.currentOn(today) : e.uses.isNotEmpty)
+                    ? () => DeskTaskSheet.open(
+                        context,
+                        ref,
+                        task: task,
+                        workspaceId: read.workspaceId,
+                        customer: customer,
+                        entitlementId: e.id,
+                      )
+                    : null,
+                child: Text(deskTaskLabel(l, task)),
+              ),
+        ],
+      ),
+    ),
+  ];
 
   /// What is left of [e] and until when, and a freeze not over yet.
   static String _terms(AppLocalizations l, AppFormat format, HeldEntitlement e, DateTime today) => [
