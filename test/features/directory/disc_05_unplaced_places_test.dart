@@ -30,6 +30,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/device_answers.dart';
 import '../../helpers/directory_scroll.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -119,6 +120,7 @@ Future<void> _frames(WidgetTester tester) async {
 const _missing = ValueKey('directory-pins-missing');
 
 void main() {
+  setUp(leaveTheFolderQuestionOpen);
   testWidgets('DISC-05: no address, not found, failed and deferred places '
       'are all counted; places at one spot fold into one cluster', (
     tester,
