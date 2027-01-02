@@ -51,7 +51,7 @@
       }
     }
   },
-  "eventMemberPaused": "The membership of {name} is paused from {from} until {until}.",
+  "eventMemberPaused": "The membership of {name} is paused from {from} and active again on {until}.",
   "@eventMemberPaused": {
     "description": "The entry of a pause that applies or is planned.",
     "placeholders": {
@@ -78,7 +78,7 @@
       }
     }
   },
-  "eventMemberPauseAsked": "Asked: a pause of the membership of {name} from {from} until {until}.",
+  "eventMemberPauseAsked": "Asked: a pause of the membership of {name} from {from}, active again on {until}.",
   "@eventMemberPauseAsked": {
     "description": "A pause that waits for a decision or was refused.",
     "placeholders": {
@@ -105,7 +105,7 @@
       }
     }
   },
-  "myMembershipPaused": "Your membership is paused from {from} until {until}.",
+  "myMembershipPaused": "Your membership is paused from {from} and active again on {until}.",
   "@myMembershipPaused": {
     "description": "The member’s own finances: the pause with its days.",
     "placeholders": {

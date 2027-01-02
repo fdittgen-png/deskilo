@@ -22061,7 +22061,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String eventMemberPauseAsked(String name, String from, String until) {
-    return 'Richiesto: una pausa dell’iscrizione di $name dal $from al $until.';
+    return 'Richiesto: una pausa dell’iscrizione di $name dal $from, con ripresa il $until.';
   }
 
   @override
@@ -22071,7 +22071,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String eventMemberPaused(String name, String from, String until) {
-    return 'L’iscrizione di $name è in pausa dal $from al $until.';
+    return 'L’iscrizione di $name è in pausa dal $from e riprende il $until.';
   }
 
   @override
@@ -43811,7 +43811,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String myMembershipPaused(String from, String until) {
-    return 'La sua iscrizione è in pausa dal $from al $until.';
+    return 'La sua iscrizione è in pausa dal $from e riprende il $until.';
   }
 
   @override

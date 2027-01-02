@@ -22098,7 +22098,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String eventMemberPauseAsked(String name, String from, String until) {
-    return 'Beantragt: eine Pause der Mitgliedschaft von $name vom $from bis zum $until.';
+    return 'Beantragt: eine Pause der Mitgliedschaft von $name ab dem $from; ab dem $until läuft sie wieder.';
   }
 
   @override
@@ -22108,7 +22108,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String eventMemberPaused(String name, String from, String until) {
-    return 'Die Mitgliedschaft von $name pausiert vom $from bis zum $until.';
+    return 'Die Mitgliedschaft von $name pausiert ab dem $from und läuft ab dem $until wieder.';
   }
 
   @override
@@ -43872,7 +43872,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String myMembershipPaused(String from, String until) {
-    return 'Ihre Mitgliedschaft pausiert vom $from bis zum $until.';
+    return 'Ihre Mitgliedschaft pausiert ab dem $from und läuft ab dem $until wieder.';
   }
 
   @override

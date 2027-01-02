@@ -32582,7 +32582,7 @@ abstract class AppLocalizations {
   /// A pause that waits for a decision or was refused.
   ///
   /// In en, this message translates to:
-  /// **'Asked: a pause of the membership of {name} from {from} until {until}.'**
+  /// **'Asked: a pause of the membership of {name} from {from}, active again on {until}.'**
   String eventMemberPauseAsked(String name, String from, String until);
 
   /// A pause without a last day that waits for a decision or was refused.
@@ -32594,7 +32594,7 @@ abstract class AppLocalizations {
   /// The entry of a pause that applies or is planned.
   ///
   /// In en, this message translates to:
-  /// **'The membership of {name} is paused from {from} until {until}.'**
+  /// **'The membership of {name} is paused from {from} and active again on {until}.'**
   String eventMemberPaused(String name, String from, String until);
 
   /// The entry of a pause without a last day.
@@ -65430,7 +65430,7 @@ abstract class AppLocalizations {
   /// The member’s own finances: the pause with its days.
   ///
   /// In en, this message translates to:
-  /// **'Your membership is paused from {from} until {until}.'**
+  /// **'Your membership is paused from {from} and active again on {until}.'**
   String myMembershipPaused(String from, String until);
 
   /// The member’s own finances: a pause without a last day.
