@@ -113,8 +113,7 @@ abstract final class AppSnack {
       replace: replace,
       actions: [?action],
       wayOut: wayOut,
-      failure: true,
-    );
+    )..failure = true;
     if (wayOut?.ofPage ?? false) _goesWithPage(context, notice);
   }
 
@@ -173,7 +172,7 @@ abstract final class AppSnack {
   static void clear(BuildContext context) =>
       ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
 
-  /// Shows [text] with [actions], in the order they stand, or with [wayOut]. [failure]: it says that something failed.
+  /// Shows [text] with [actions], in the order they stand, or with [wayOut].
   static _Notice _show(
     BuildContext context,
     String text, {
@@ -181,7 +180,6 @@ abstract final class AppSnack {
     required bool replace,
     List<SnackBarAction> actions = const [],
     RefusalAction? wayOut,
-    bool failure = false,
   }) {
     assert(actions.isEmpty || wayOut == null, 'a way out is the only button of its notice');
     final messenger = ScaffoldMessenger.of(context);
@@ -211,7 +209,6 @@ abstract final class AppSnack {
       messenger,
       waits: waits,
       undo: actions.any((action) => action is UndoAction),
-      failure: failure,
       above: (bar) => SnackBar(
         persist: waits,
         onVisible: () => notice.seen = true,
@@ -334,7 +331,7 @@ abstract final class AppSnack {
 
 /// A notice from when it is raised until it closes.
 class _Notice {
-  _Notice(this.messenger, {required this.waits, required this.undo, required this.failure, required this.above});
+  _Notice(this.messenger, {required this.waits, required this.undo, required this.above});
 
   final ScaffoldMessengerState messenger;
 
@@ -345,7 +342,7 @@ class _Notice {
   final bool undo;
 
   /// Whether it says that something failed.
-  final bool failure;
+  bool failure = false;
 
   /// Whether it has come in before the eyes of the person; one that waits behind another has not.
   bool seen = false;
