@@ -37,7 +37,7 @@ Future<GoRouter> _typed(WidgetTester tester, String at) async {
           GoRoute(
             path: ':id',
             onExit: leaveRecord,
-            pageBuilder: (context, state) => recordPage(context, state, (id) => Text(id)),
+            pageBuilder: (context, state) => recordPage(context, state, Text.new),
           ),
         ],
       ),

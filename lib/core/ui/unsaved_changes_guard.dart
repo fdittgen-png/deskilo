@@ -4,12 +4,14 @@
 // never saved, and asks only then. One guard for every screen of that kind,
 // so the question, its two answers and the moment it is asked do not differ
 // per screen.
-import 'dart:async' show unawaited;
+import 'dart:async' show scheduleMicrotask, unawaited;
 
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/context_l10n.dart';
+import '../session/task_context.dart';
 import 'open_modal.dart';
 
 /// Wraps a screen: while [isDirty] says so, leaving it (back button, back
@@ -71,6 +73,7 @@ abstract final class LeaveGuards {
   /// already open is the answer to a second call (the router may ask again while it is open), never a silent "leave".
   /// [typedIn] is a page that holds typed text no guard knows of; null when there is none.
   static Future<bool> mayLeave({BuildContext? typedIn}) {
+    if (_sendingAway > 0) return SynchronousFuture(true);
     final asking = _asking;
     if (asking != null) return asking;
     final context = _dirty.firstOrNull?.context ?? typedIn;
@@ -86,6 +89,26 @@ abstract final class LeaveGuards {
       }
       return leave;
     }).whenComplete(() => _asking = null);
+  }
+
+  /// How many changes of what the app lets the person see are being followed now.
+  static int _sendingAway = 0;
+
+  /// Runs [go], by which the app itself asks where the person may be (they signed out, the business or their rights
+  /// changed): nobody chose to leave, so nothing is asked, until the router has followed it.
+  static void sentAway(VoidCallback go) {
+    _sendingAway++;
+    try {
+      go();
+    } finally {
+      unawaited(_followed().whenComplete(() => _sendingAway--));
+    }
+  }
+
+  /// Ends once the router has followed what was just asked of it.
+  static Future<void> _followed() async {
+    await WidgetsBinding.instance.endOfFrame;
+    await WidgetsBinding.instance.endOfFrame;
   }
 
   /// Whether a form on screen holds work that is not saved.
@@ -128,8 +151,7 @@ abstract final class LeaveGuards {
       _answered.update(guard, (n) => n + 1, ifAbsent: () => 1);
     }
     go();
-    await WidgetsBinding.instance.endOfFrame;
-    await WidgetsBinding.instance.endOfFrame;
+    await _followed();
     for (final guard in guards) {
       final left = (_answered.remove(guard) ?? 1) - 1;
       if (left > 0) _answered[guard] = left;
@@ -224,12 +246,51 @@ class _UnsavedChangesGuardState extends State<UnsavedChangesGuard> implements Un
 }
 
 /// The question: true when the person chose to leave and drop the
-/// changes, false on "Keep editing" or when the question was dismissed.
-Future<bool> confirmDiscardChanges(BuildContext context) async {
-  final l10n = context.l10n;
-  final leave = await showAppDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
+/// changes, or when they signed out or changed the business meanwhile; false
+/// on "Keep editing" or when the question was dismissed.
+Future<bool> confirmDiscardChanges(BuildContext context) async =>
+    await showAppDialog<bool>(context: context, builder: (_) => const _LeaveQuestion()) ?? false;
+
+/// The window of [confirmDiscardChanges]. The work belongs to the person and the business it was typed in: once either
+/// changes there is nothing left to keep, and the question closes as "leave".
+class _LeaveQuestion extends StatefulWidget {
+  const _LeaveQuestion();
+
+  @override
+  State<_LeaveQuestion> createState() => _LeaveQuestionState();
+}
+
+class _LeaveQuestionState extends State<_LeaveQuestion> {
+  ProviderSubscription<String>? _session;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // a screen shown without the app's providers has no session to follow
+    if (_session != null || context.findAncestorWidgetOfExactType<UncontrolledProviderScope>() == null) return;
+    final providers = ProviderScope.containerOf(context, listen: false);
+    final asked = providers.read(taskContextTokenProvider);
+    _session = providers.listen(taskContextTokenProvider, (_, now) {
+      if (now != asked) scheduleMicrotask(_leave);
+    });
+  }
+
+  /// Answers "leave", whatever lies over the question.
+  void _leave() {
+    final route = mounted ? ModalRoute.of(context) : null;
+    if (route != null && route.isActive) Navigator.of(context).removeRoute(route, true);
+  }
+
+  @override
+  void dispose() {
+    _session?.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
       key: const ValueKey('unsaved-changes-dialog'),
       title: Text(l10n.unsavedChangesTitle),
       content: Text(l10n.unsavedChangesBody),
@@ -245,7 +306,6 @@ Future<bool> confirmDiscardChanges(BuildContext context) async {
           child: Text(l10n.unsavedChangesDiscard),
         ),
       ],
-    ),
-  );
-  return leave ?? false;
+    );
+  }
 }
