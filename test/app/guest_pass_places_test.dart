@@ -2,7 +2,6 @@
 //
 // Which places the app calls taken for a guest pass: those booked, alone or with their room, or closed during any stay of
 // the pass; a booking beside the stays, a cancelled one and one that was ended leave the place free.
-import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/time/business_calendar.dart';
 import 'package:deskilo/features/money/domain/guest_pass.dart';
 import 'package:deskilo/features/money/providers/guest_pass_taken_seam.dart';
