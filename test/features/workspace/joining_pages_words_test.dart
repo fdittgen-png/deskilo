@@ -68,7 +68,7 @@ void main() {
     await askToChange(tester);
     await tester.tap(_key('workspace-code-change-go'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(EditableText), 'NEWCODE7');
+    await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(EditableText)), 'NEWCODE7');
     await tester.tap(_key('workspace-code-save'));
     await tester.pumpAndSettle();
     expect(repo.workspaces.first.inviteCode, 'NEWCODE7');
@@ -79,6 +79,6 @@ void main() {
     await pump(tester, const WorkspaceCodeScreen());
     await tester.tap(find.byIcon(Icons.shield_outlined));
     await tester.pumpAndSettle();
-    expect(_key('workspace-code-more'), findsNothing);
+    expect(find.descendant(of: _key('workspace-code-more'), matching: find.byIcon(Icons.more_vert)), findsNothing);
   });
 }

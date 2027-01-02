@@ -8,6 +8,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
 import 'package:deskilo/core/share/text_sharer.dart';
 import 'package:deskilo/core/ui/form_choice_controls.dart';
@@ -30,6 +31,12 @@ const _workspace = Workspace(
   timezone: 'Europe/Paris',
   inviteCode: 'GOODCODE22',
 );
+
+const _server = BackendEndpoint('https://server.example.org', 'sb_publishable_server_key_0001');
+
+/// The address of the web app at [app] that carries [code] for [_server].
+String? _link(String app, String code) =>
+    InviteUriCodec.webLink(webApp: Uri.parse(app), code: code, role: InviteRole.user, target: _server);
 
 void main() {
   group('fillInvitationTemplate', () {
@@ -66,19 +73,17 @@ void main() {
       final fr = buildInvitationMessage(
         workspace: _workspace,
         code: 'GOODCODE22',
-        role: InviteRole.user,
         languageCode: 'fr',
-        firstName: 'Alice',
+        invitee: const Invitee(firstName: 'Alice'),
       );
       expect(fr, contains('Bonjour Alice'));
       expect(fr, contains('GOODCODE22'));
       expect(fr, contains(StoreLinks.play));
-      expect(fr, contains('deskilo://join?role=user&code=GOODCODE22'));
+      expect(fr, isNot(contains('://join')));
 
       final de = buildInvitationMessage(
         workspace: _workspace,
         code: 'GOODCODE22',
-        role: InviteRole.user,
         languageCode: 'de',
       );
       expect(de, contains('Hallo!'));
@@ -89,13 +94,53 @@ void main() {
       final wa = buildInvitationMessage(
         workspace: _workspace,
         code: 'GOODCODE22',
-        role: InviteRole.user,
         languageCode: 'en',
         monospaceCode: true,
+        link: _link('https://app.example.org/desk/', 'GOODCODE22'),
       );
       expect(wa, contains('```GOODCODE22```'));
-      // The deep link must stay unformatted — only the shown code wraps.
-      expect(wa, contains('deskilo://join?role=user&code=GOODCODE22'));
+      // The address must stay unformatted — only the shown code wraps.
+      expect(wa, contains('https://app.example.org/desk/#/join?v=2&code=GOODCODE22&'));
+    });
+
+    test('the message holds an address of the web app that names the server, in every language', () {
+      for (final language in inviteLanguages.keys) {
+        final text = buildInvitationMessage(
+          workspace: _workspace,
+          code: 'P3RSONAL77',
+          languageCode: language,
+          link: _link('https://app.example.org/', 'P3RSONAL77'),
+        );
+        expect(text, isNot(contains('deskilo://')));
+        expect(text.toLowerCase(), isNot(contains('coworking')));
+        // pasted whole, also when a messenger broke the address into lines
+        for (final pasted in [text, text.replaceFirst('code=P3RS', 'code=P3\nRS')]) {
+          final read = InvitationReader.read(pasted);
+          expect(read.code, 'P3RSONAL77');
+          expect(read.target!.endpoint.url, _server.url);
+          expect(read.target!.endpoint.key, _server.key);
+        }
+      }
+    });
+
+    test('an installation that knows no web address sends the code and how to type it, and no link', () {
+      for (final language in inviteLanguages.keys) {
+        final text = buildInvitationMessage(
+          workspace: _workspace,
+          code: 'P3RSONAL77',
+          languageCode: language,
+        );
+        expect(RegExp('://').allMatches(text), hasLength(1), reason: 'where to get the app, and nothing else');
+        expect(text, contains(StoreLinks.play));
+        expect(text, contains('DesKilo'));
+        expect(InvitationReader.read(text).code, 'P3RSONAL77');
+      }
+      final own = buildInvitationMessage(
+        workspace: _workspace.copyWith(invitationTemplate: 'Come in: {inviteLink}.'),
+        code: 'P3RSONAL77',
+        languageCode: 'en',
+      );
+      expect(own, 'Come in: open the DesKilo app, choose "Join a workspace" and type the code P3RSONAL77.');
     });
 
     test('custom template wins and its tags fill', () {
@@ -106,9 +151,8 @@ void main() {
         buildInvitationMessage(
           workspace: custom,
           code: 'GOODCODE22',
-          role: InviteRole.user,
           languageCode: 'en',
-          firstName: 'Bob',
+          invitee: const Invitee(firstName: 'Bob'),
         ),
         'Yo Bob, code GOODCODE22!',
       );
@@ -124,9 +168,8 @@ void main() {
         buildInvitationMessage(
           workspace: custom,
           code: 'GOODCODE22',
-          role: InviteRole.user,
           languageCode: 'fr',
-          firstName: 'Léa',
+          invitee: const Invitee(firstName: 'Léa'),
         ),
         'Salut Léa !',
       );
@@ -135,9 +178,8 @@ void main() {
         buildInvitationMessage(
           workspace: custom,
           code: 'GOODCODE22',
-          role: InviteRole.user,
           languageCode: 'de',
-          firstName: 'Max',
+          invitee: const Invitee(firstName: 'Max'),
         ),
         'Legacy Max',
       );

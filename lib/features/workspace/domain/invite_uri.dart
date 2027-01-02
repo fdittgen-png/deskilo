@@ -47,12 +47,45 @@ abstract final class InviteUriCodec {
     }).toString();
   }
 
+  /// The page of the web app that takes an invitation; the code follows in
+  /// its query, behind the '#', so no web server ever reads it.
+  static const String webPath = '/join';
+
+  /// The invitation as an address of the web app at [webApp], which any
+  /// browser opens; null where no such address or no server is known. It names
+  /// the server [target], so the code is only ever checked there. The role
+  /// stands last: a messenger that runs the next words into the address spoils
+  /// a hint and nothing else.
+  static String? webLink({
+    required Uri? webApp,
+    required String code,
+    required InviteRole role,
+    required BackendEndpoint? target,
+  }) {
+    if (webApp == null || target == null) return null;
+    final query = Uri(queryParameters: {
+      'v': '$currentVersion',
+      'code': code,
+      'url': target.url,
+      'key': target.key,
+      'role': role.name,
+    }).query;
+    return '${webApp.removeFragment()}#$webPath?$query';
+  }
+
+  /// The start of a [webLink], whatever address the web app has.
+  static final _webJoin = RegExp(r'https?://[^\s#]+#/join/?\?');
+
+  /// [text] with every [webLink] in it written as the link of the app, which
+  /// is the one form the readers below know.
+  static String _asAppLinks(String text) => text.replaceAll(_webJoin, '$_scheme://$_host?');
+
   /// The invite code carried by [payload]: the `code` parameter of an
   /// invite URL, or — legacy printed QRs (#88) predate the URL form —
   /// the raw payload itself. Other URLs yield '' so a random scanned
   /// QR never reaches join_workspace as a phantom code.
   static String decodeCode(String payload) {
-    final uri = Uri.tryParse(payload.trim());
+    final uri = Uri.tryParse(_asAppLinks(payload.trim()));
     if (uri != null && uri.scheme.isNotEmpty) {
       if (uri.scheme == _scheme && uri.host == _host) {
         return uri.queryParameters['code']?.trim().toUpperCase() ?? '';
@@ -80,7 +113,7 @@ abstract final class InviteUriCodec {
     if (!trimmed.contains(RegExp(r'\s'))) return decodeCode(trimmed);
     // Free text: find the join URL (tolerating wrap breaks inside it),
     // and read its code parameter.
-    final compact = trimmed.replaceAll(RegExp(r'\s+'), '');
+    final compact = _asAppLinks(trimmed.replaceAll(RegExp(r'\s+'), ''));
     final match = _joinUrl.firstMatch(compact);
     if (match != null) {
       final code = decodeCode(match.group(0)!);
@@ -148,10 +181,11 @@ final class InvitationDescriptor {
 /// fetches or follows anything.
 abstract final class InvitationReader {
   static InvitationDescriptor read(String text) {
-    final trimmed = text.trim();
-    if (trimmed.isEmpty || trimmed.length > InviteUriCodec.maxInputLength) {
+    final given = text.trim();
+    if (given.isEmpty || given.length > InviteUriCodec.maxInputLength) {
       return const InvitationDescriptor.refused(InvitationProblem.noCode);
     }
+    final trimmed = InviteUriCodec._asAppLinks(given);
     InvitationDescriptor? refusal;
     // 1. A link intact on one line.
     for (final match in InviteUriCodec._anyJoinUrl.allMatches(trimmed)) {
@@ -161,7 +195,7 @@ abstract final class InvitationReader {
     }
     // 2. A link wrapped across lines by a messenger.
     if (trimmed.contains(RegExp(r'\s'))) {
-      final compact = trimmed.replaceAll(RegExp(r'\s+'), '');
+      final compact = InviteUriCodec._asAppLinks(trimmed.replaceAll(RegExp(r'\s+'), ''));
       final match = InviteUriCodec._joinUrl.firstMatch(compact);
       if (match != null) {
         final read = _fromUrl(match.group(0)!);

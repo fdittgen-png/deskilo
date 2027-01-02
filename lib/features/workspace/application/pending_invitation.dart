@@ -141,5 +141,8 @@ class ArrivedInvitations {
 @Riverpod(keepAlive: true)
 ArrivedInvitations arrivedInvitations(Ref ref) => ArrivedInvitations();
 
-/// Whether [uri] is an invitation link as the platform hands it over.
-bool isInvitationLink(Uri uri) => uri.scheme == 'deskilo' && uri.host == 'join';
+/// Whether [uri] is an invitation link as the platform hands it over: the
+/// link of the app, or in a browser the page of the web app that takes one.
+bool isInvitationLink(Uri uri) =>
+    (uri.scheme == 'deskilo' && uri.host == 'join') ||
+    (!uri.hasAuthority && uri.path == InviteUriCodec.webPath && uri.queryParameters.containsKey('code'));

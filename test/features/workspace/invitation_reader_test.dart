@@ -61,6 +61,26 @@ void main() {
       expect(read.target!.endpoint.url, _there.url);
     });
 
+    test('the web address of an invitation is read like the link of the app, also in a whole message', () {
+      final web = InviteUriCodec.webLink(
+        webApp: Uri.parse('https://app.example.org/desk/'),
+        code: 'GOODCODE22',
+        role: InviteRole.user,
+        target: _there,
+      )!;
+      final whole =
+          'Get the app: https://play.example.org/store?id=x\nOpen this address:\n$web\nSee you!';
+      for (final text in [web, whole, whole.replaceFirst('code=GOODCODE22', 'code=GOOD\nCODE22')]) {
+        final read = InvitationReader.read(text);
+        expect(read.code, 'GOODCODE22');
+        expect(read.target!.endpoint.url, _there.url);
+      }
+      expect(InviteUriCodec.extractCode(web), 'GOODCODE22');
+      expect(InviteUriCodec.extractCode(whole), 'GOODCODE22');
+      // another page of a web address is no invitation
+      expect(InvitationReader.read('https://app.example.org/#/money?code=GOODCODE22').usable, isFalse);
+    });
+
     test('the form the platform hands over (a slash before the query) keeps its server', () {
       final link = InviteUriCodec.encode(
         code: 'GOODCODE22',

@@ -5958,7 +5958,7 @@ Usted quiere que la gente encuentre su espacio y pida unirse. La pantalla **ID d
 
 1. Abra [ID del espacio y QR](app:/workspace-code). Se muestra la pestaña **Invitación de miembro**.
 2. Toque **Copiar ID** para pegar el ID donde quiera, o **Compartir como PNG** para imprimir o publicar el código QR.
-3. Para elegir un ID fácil de recordar, toque **Cambiar el ID del espacio**, escriba de 4 a 20 letras o dígitos y toque **Guardar**.
+3. Para elegir un ID fácil de recordar, abra el menú de la página, elija **Cambiar el ID del espacio** y confirme: los códigos QR impresos y los mensajes con el ID antiguo dejan de funcionar. Después escriba de 4 a 20 letras o dígitos y toque **Guardar**.
 
 **Conviene saber**
 
@@ -6004,7 +6004,7 @@ Usted quiere enviar una invitación amable y ya redactada en lugar de un código
 2. Rellene **Nombre (opcional)**, **Apellido (opcional)** y, si quiere, el número de teléfono.
 3. En **Roles al llegar**, toque cualquier rol que esta persona deba recibir al unirse.
 4. Elija el **Idioma del mensaje**.
-5. Envíelo con **WhatsApp**, **SMS** o **Compartir…**.
+5. Envíelo con **WhatsApp**, **SMS** o **Compartir…**. El código y el mensaje permanecen en la ventana, cada uno con un botón para copiar, hasta que la cierre; **Crear el código sin enviarlo** los muestra sin enviar nada.
 
 **Conviene saber**
 
@@ -12932,7 +12932,7 @@ Usted quiere elegir cómo llega la gente a su espacio y quién la deja entrar. E
 
 **Pasos**
 
-1. Abra [ID del espacio y QR](app:/workspace-code). Elija un ID que la gente pueda recordar con **Cambiar el ID del espacio**: de 4 a 20 letras o cifras, único en todo DesKilo.
+1. Abra [ID del espacio y QR](app:/workspace-code). Elija un ID que la gente pueda recordar con **Cambiar el ID del espacio** en el menú de la página: de 4 a 20 letras o cifras, único en todo DesKilo.
 2. Para una persona con nombre, toque **Invitar a alguien**. Rellene el nombre, marque **Roles al llegar** si debe recibir un rol, elija el **Idioma del mensaje** y envíe.
 3. Cuando alguien pide unirse, su fila en [Miembros y planes](app:/members) dice **Pendiente**. Ábrala y elija **Aprobar membresía** o **Rechazar membresía**.
 
@@ -12971,7 +12971,7 @@ Usted quiere una invitación que suene a su espacio, en el idioma de quien la re
 | `{firstName}` `{lastName}` `{phone}` | Lo que escribió en **Invitar a alguien**. Vacío si no escribió nada. |
 | `{workspaceName}` | El nombre de su espacio. |
 | `{workspaceId}` | El código de invitación personal de este mensaje (no el ID público del espacio). |
-| `{inviteLink}` | Un enlace que abre la aplicación en el servidor correcto con el código ya rellenado. |
+| `{inviteLink}` | Una dirección web que abre la aplicación en cualquier navegador, en el servidor correcto y con el código ya rellenado. Donde no se conoce ninguna dirección web, dice cómo escribir el código. |
 | `{downloadUrl}` | La página de la aplicación en la tienda. |
 | `{role}` | El rol que ofrece la invitación, en el idioma del mensaje. |
 

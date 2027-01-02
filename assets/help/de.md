@@ -5958,7 +5958,7 @@ Sie möchten, dass Menschen Ihren Space finden und den Beitritt anfragen. Der Bi
 
 1. Öffnen Sie [Workspace-ID & QR](app:/workspace-code). Der Tab **Mitglieder-Einladung** ist geöffnet.
 2. Tippen Sie auf **ID kopieren**, um die ID irgendwo einzufügen, oder auf **Als PNG teilen**, um den QR-Code zu drucken oder zu veröffentlichen.
-3. Um eine einprägsame ID zu wählen, tippen Sie auf **Workspace-ID ändern**, geben 4 bis 20 Buchstaben oder Ziffern ein und tippen auf **Speichern**.
+3. Um eine einprägsame ID zu wählen, öffnen Sie das Menü der Seite, wählen **Workspace-ID ändern** und bestätigen: Gedruckte QR-Codes und Nachrichten mit der alten ID funktionieren dann nicht mehr. Geben Sie danach 4 bis 20 Buchstaben oder Ziffern ein und tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
@@ -6004,7 +6004,7 @@ Sie möchten eine freundliche, fertige Einladung schicken statt eines nackten Co
 2. Füllen Sie **Vorname (optional)**, **Nachname (optional)** und, wenn Sie möchten, die Telefonnummer aus.
 3. Tippen Sie unter **Rollen bei der Ankunft** auf jede Rolle, die diese Person beim Beitritt erhalten soll.
 4. Wählen Sie die **Sprache der Nachricht**.
-5. Senden Sie sie mit **WhatsApp**, **SMS** oder **Teilen…**.
+5. Senden Sie sie mit **WhatsApp**, **SMS** oder **Teilen…**. Der Code und die Nachricht bleiben im Fenster stehen, jeweils mit einem Knopf zum Kopieren, bis Sie es schließen; **Code erstellen, ohne ihn zu senden** zeigt sie, ohne zu senden.
 
 **Gut zu wissen**
 
@@ -12932,7 +12932,7 @@ Sie möchten wählen, wie Personen zu Ihrem Space kommen und wer sie hereinläss
 
 **Schritte**
 
-1. Öffnen Sie [Workspace-ID & QR](app:/workspace-code). Wählen Sie mit **Workspace-ID ändern** eine ID, die man sich merken kann: 4 bis 20 Buchstaben oder Ziffern, in ganz DesKilo eindeutig.
+1. Öffnen Sie [Workspace-ID & QR](app:/workspace-code). Wählen Sie mit **Workspace-ID ändern** im Menü der Seite eine ID, die man sich merken kann: 4 bis 20 Buchstaben oder Ziffern, in ganz DesKilo eindeutig.
 2. Tippen Sie für eine namentlich bekannte Person auf **Jemanden einladen**. Tragen Sie den Namen ein, haken Sie **Rollen bei der Ankunft** an, wenn sie eine Rolle bekommen soll, wählen Sie die **Sprache der Nachricht** und senden Sie.
 3. Bittet jemand um Beitritt, steht in seiner Zeile unter [Mitglieder & Tarife](app:/members) **Ausstehend**. Öffnen Sie sie und wählen Sie **Mitgliedschaft bestätigen** oder **Mitgliedschaft ablehnen**.
 
@@ -12971,7 +12971,7 @@ Sie möchten eine Einladung, die nach Ihrem Space klingt, in der Sprache der Per
 | `{firstName}` `{lastName}` `{phone}` | Dem, was Sie unter **Jemanden einladen** eingetippt haben. Leer, wenn Sie nichts eingetippt haben. |
 | `{workspaceName}` | Dem Namen Ihres Spaces. |
 | `{workspaceId}` | Dem persönlichen Einladungscode dieser Nachricht (nicht der öffentlichen Workspace-ID). |
-| `{inviteLink}` | Einem Link, der die App auf dem richtigen Server mit ausgefülltem Code öffnet. |
+| `{inviteLink}` | Einer Webadresse, die die App in jedem Browser auf dem richtigen Server mit ausgefülltem Code öffnet. Wo keine Webadresse bekannt ist, steht dort, wie man den Code eingibt. |
 | `{downloadUrl}` | Der Store-Seite der App. |
 | `{role}` | Der Rolle, die die Einladung anbietet, in der Sprache der Nachricht. |
 

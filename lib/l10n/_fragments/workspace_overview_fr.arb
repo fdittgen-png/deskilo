@@ -15,7 +15,7 @@
   "overviewOverdueTitle": "Créances échues",
   "overviewOverdueBasis": "{count, plural, one{{count} facture échue ; {unknown} sans échéance prouvée et {held} suspendues, à part} other{{count} factures échues ; {unknown} sans échéance prouvée et {held} suspendues, à part}}",
   "overviewOverdueDefinition": "Ce que les membres doivent encore sur les factures émises dont l'échéance prouvée est dépassée, après avoirs, paiements partiels et pertes, selon les règles de relance. Une facture sans échéance prouvée, ou suspendue, est comptée à part et n'entre pas dans le montant.",
-  "overviewMembershipsDefinition": "Les personnes actives qui ont une formule supérieure à 0 ou un abonnement du studio en cours, chacune comptée une fois. Une personne en pause ou partie ne compte pas, ni un abonnement qui n'a pas commencé ou qui est terminé. Le nombre de personnes indiqué à côté comprend toutes celles qui sont actives.",
+  "overviewMembershipsDefinition": "Les personnes actives qui ont une formule supérieure à 0 ou un abonnement en cours, chacune comptée une fois. Une personne en pause ou partie ne compte pas, ni un abonnement qui n'a pas commencé ou qui est terminé. Le nombre de personnes indiqué à côté comprend toutes celles qui sont actives.",
   "overviewCurrentState": "Chiffre du jour : aucun historique n'en est gardé pour une période passée.",
   "overviewPendingActions": "En attente d'une décision",
   "overviewPendingActionsDefinition": "Les demandes que les validateurs de l'espace n'ont pas encore tranchées et les personnes qui demandent à rejoindre, aujourd'hui.",

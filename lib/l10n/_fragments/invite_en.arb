@@ -31,7 +31,7 @@
   "@inviteCreateFailed": {
     "description": "Shown as the error under a field in workspace code screen (workspace), and 1 other place."
   },
-  "invitationDefaultTemplate": "Hi{firstName}! You're invited to join our coworking space \"{workspaceName}\" on DesKilo.\n\n1. Download the app:\n{downloadUrl}\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n{workspaceId}\n(invitation link: {inviteLink})\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at {workspaceName}!",
+  "invitationDefaultTemplate": "Hi{firstName}! You're invited to join \"{workspaceName}\" on DesKilo.\n\nOpen this address in your browser, then create your account or sign in:\n{inviteLink}\n\nOr use the app on your phone:\n\n1. Download the app:\n{downloadUrl}\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n{workspaceId}\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at {workspaceName}!",
   "@invitationDefaultTemplate": {
     "description": "Default invitation message; firstName is '' or ' Name'",
     "placeholders": {
@@ -115,5 +115,32 @@
   "inviteAnother": "Invite somebody else",
   "@inviteAnother": {
     "description": "A quiet button below an invitation that was made: empties the form for the next person, who gets a code of their own."
+  },
+  "invitationCodeTemplate": "Hi{firstName}! You're invited to join \"{workspaceName}\" on DesKilo.\n\n1. Download the app:\n{downloadUrl}\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n{workspaceId}\n\nIf the app does not find the code, scan the QR code we show you: it also names our server.\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at {workspaceName}!",
+  "@invitationCodeTemplate": {
+    "description": "Invitation message of an installation that knows no web address: the code and how to type it, no link. firstName is '' or ' Name'.",
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      },
+      "workspaceName": {
+        "type": "String"
+      },
+      "workspaceId": {
+        "type": "String"
+      },
+      "downloadUrl": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationTypeCode": "open the DesKilo app, choose \"Join a workspace\" and type the code {code}",
+  "@invitationTypeCode": {
+    "description": "Stands in a business's own invitation message in the place of the invitation link where the installation knows no web address. {code} is the personal code, never a count.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
   }
 }

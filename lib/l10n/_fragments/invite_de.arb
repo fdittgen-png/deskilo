@@ -7,7 +7,7 @@
   "inviteLanguageLabel": "Sprache der Nachricht",
   "inviteSendFailed": "Die Sende-App ließ sich nicht öffnen. Die Nachricht wurde stattdessen kopiert.",
   "inviteCreateFailed": "Die Einladung konnte nicht erstellt werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-  "invitationDefaultTemplate": "Hallo{firstName}! Sie sind eingeladen, unserem Coworking-Space „{workspaceName}“ auf DesKilo beizutreten.\n\n1. Laden Sie die App herunter:\n{downloadUrl}\n\n2. Öffnen Sie sie, legen Sie Ihr Konto an (E-Mail + Passwort) und melden Sie sich an.\n\n3. Wählen Sie „Workspace beitreten“ und geben Sie Ihren persönlichen Einladungscode ein:\n{workspaceId}\n(Einladungslink: {inviteLink})\n\nTipp: Kopieren Sie einfach diese ganze Nachricht und fügen Sie sie in der App ein — der Code wird automatisch erkannt. Ihr Code ist persönlich, einmalig nutzbar und 14 Tage gültig.\n\nBis bald bei {workspaceName}!",
+  "invitationDefaultTemplate": "Hallo{firstName}! Sie sind eingeladen, „{workspaceName}“ auf DesKilo beizutreten.\n\nÖffnen Sie diese Adresse in Ihrem Browser und legen Sie dann Ihr Konto an oder melden Sie sich an:\n{inviteLink}\n\nOder nutzen Sie die App auf Ihrem Telefon:\n\n1. Laden Sie die App herunter:\n{downloadUrl}\n\n2. Öffnen Sie sie, legen Sie Ihr Konto an (E-Mail + Passwort) und melden Sie sich an.\n\n3. Wählen Sie „Workspace beitreten“ und geben Sie Ihren persönlichen Einladungscode ein:\n{workspaceId}\n\nTipp: Kopieren Sie einfach diese ganze Nachricht und fügen Sie sie in der App ein — der Code wird automatisch erkannt. Ihr Code ist persönlich, einmalig nutzbar und 14 Tage gültig.\n\nBis bald bei {workspaceName}!",
   "invitationTemplateTitle": "Einladungsnachricht",
   "invitationTemplateHelp": "Wird gesendet, wenn Sie jemanden per WhatsApp, SMS oder Teilen einladen. Leer lassen für die eingebaute Nachricht in der gewählten Sprache. Verfügbare Tags:",
   "invitationTemplateLanguage": "Sprache der Nachricht",
@@ -23,5 +23,7 @@
   "inviteMadeMessageLabel": "Nachricht zum Versenden",
   "inviteNotShared": "Dieses Gerät kann keinen Text teilen. Kopieren Sie die Nachricht und senden Sie sie selbst.",
   "inviteMakeOnly": "Code erstellen, ohne ihn zu senden",
-  "inviteAnother": "Eine weitere Person einladen"
+  "inviteAnother": "Eine weitere Person einladen",
+  "invitationCodeTemplate": "Hallo{firstName}! Sie sind eingeladen, „{workspaceName}“ auf DesKilo beizutreten.\n\n1. Laden Sie die App herunter:\n{downloadUrl}\n\n2. Öffnen Sie sie, legen Sie Ihr Konto an (E-Mail + Passwort) und melden Sie sich an.\n\n3. Wählen Sie „Workspace beitreten“ und geben Sie Ihren persönlichen Einladungscode ein:\n{workspaceId}\n\nWenn die App den Code nicht findet, scannen Sie den QR-Code, den wir Ihnen zeigen: Er nennt auch unseren Server.\n\nTipp: Kopieren Sie einfach diese ganze Nachricht und fügen Sie sie in der App ein — der Code wird automatisch erkannt. Ihr Code ist persönlich, einmalig nutzbar und 14 Tage gültig.\n\nBis bald bei {workspaceName}!",
+  "invitationTypeCode": "öffnen Sie die DesKilo-App, wählen Sie „Workspace beitreten“ und geben Sie den Code {code} ein"
 }

@@ -7,7 +7,7 @@
   "inviteLanguageLabel": "Idioma del mensaje",
   "inviteSendFailed": "No se pudo abrir la aplicación de envío. El mensaje se copió en su lugar.",
   "inviteCreateFailed": "No se pudo crear la invitación. Compruebe su conexión e inténtelo de nuevo.",
-  "invitationDefaultTemplate": "¡Hola{firstName}! Le invitamos a unirse a nuestro espacio de coworking «{workspaceName}» en DesKilo.\n\n1. Descargue la aplicación:\n{downloadUrl}\n\n2. Ábrala, cree su cuenta (correo + contraseña) e inicie sesión.\n\n3. Elija «Unirse a un espacio» e introduzca su código de invitación personal:\n{workspaceId}\n(enlace de invitación: {inviteLink})\n\nConsejo: simplemente copie este mensaje completo y péguelo en la aplicación — el código se detecta automáticamente. Su código es personal, de un solo uso y válido durante 14 días.\n\n¡Hasta pronto en {workspaceName}!",
+  "invitationDefaultTemplate": "¡Hola{firstName}! Le invitamos a unirse a «{workspaceName}» en DesKilo.\n\nAbra esta dirección en su navegador y después cree su cuenta o inicie sesión:\n{inviteLink}\n\nO utilice la aplicación en su teléfono:\n\n1. Descargue la aplicación:\n{downloadUrl}\n\n2. Ábrala, cree su cuenta (correo + contraseña) e inicie sesión.\n\n3. Elija «Unirse a un espacio» e introduzca su código de invitación personal:\n{workspaceId}\n\nConsejo: simplemente copie este mensaje completo y péguelo en la aplicación — el código se detecta automáticamente. Su código es personal, de un solo uso y válido durante 14 días.\n\n¡Hasta pronto en {workspaceName}!",
   "invitationTemplateTitle": "Mensaje de invitación",
   "invitationTemplateHelp": "Se envía al invitar a alguien por WhatsApp, SMS o compartir. Déjelo vacío para usar el mensaje integrado en el idioma elegido. Etiquetas disponibles:",
   "invitationTemplateLanguage": "Idioma del mensaje",
@@ -23,5 +23,7 @@
   "inviteMadeMessageLabel": "Mensaje para enviar",
   "inviteNotShared": "Este dispositivo no puede compartir un texto. Copie el mensaje y envíelo usted.",
   "inviteMakeOnly": "Crear el código sin enviarlo",
-  "inviteAnother": "Invitar a otra persona"
+  "inviteAnother": "Invitar a otra persona",
+  "invitationCodeTemplate": "¡Hola{firstName}! Le invitamos a unirse a «{workspaceName}» en DesKilo.\n\n1. Descargue la aplicación:\n{downloadUrl}\n\n2. Ábrala, cree su cuenta (correo + contraseña) e inicie sesión.\n\n3. Elija «Unirse a un espacio» e introduzca su código de invitación personal:\n{workspaceId}\n\nSi la aplicación no encuentra el código, escanee el código QR que le mostramos: también indica nuestro servidor.\n\nConsejo: simplemente copie este mensaje completo y péguelo en la aplicación — el código se detecta automáticamente. Su código es personal, de un solo uso y válido durante 14 días.\n\n¡Hasta pronto en {workspaceName}!",
+  "invitationTypeCode": "abra la aplicación DesKilo, elija «Unirse a un espacio» y escriba el código {code}"
 }

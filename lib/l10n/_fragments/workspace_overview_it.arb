@@ -15,7 +15,7 @@
   "overviewOverdueTitle": "Crediti scaduti",
   "overviewOverdueBasis": "{count, plural, one{1 fattura scaduta; {unknown} senza scadenza provata e {held} sospese, a parte} other{{count} fatture scadute; {unknown} senza scadenza provata e {held} sospese, a parte}}",
   "overviewOverdueDefinition": "Ciò che i membri devono ancora su fatture emesse oltre la scadenza provata, dopo note di credito, pagamenti parziali e perdite, secondo le regole di sollecito. Una fattura senza scadenza provata, o sospesa, è contata a parte e non rientra nell'importo.",
-  "overviewMembershipsDefinition": "Le persone attive con un piano superiore a 0 o un abbonamento dello studio in corso, ciascuna contata una volta. Chi è in pausa o se n'è andato non conta, e nemmeno un abbonamento non ancora iniziato o terminato. Il numero di persone accanto comprende tutte quelle attive.",
+  "overviewMembershipsDefinition": "Le persone attive con un piano superiore a 0 o un abbonamento in corso, ciascuna contata una volta. Chi è in pausa o se n'è andato non conta, e nemmeno un abbonamento non ancora iniziato o terminato. Il numero di persone accanto comprende tutte quelle attive.",
   "overviewCurrentState": "Cifra di oggi: per un periodo passato non ne è conservata la storia.",
   "overviewPendingActions": "In attesa di una decisione",
   "overviewPendingActionsDefinition": "Le richieste che i validatori dello spazio non hanno ancora deciso e le persone che chiedono di entrare, oggi.",

@@ -32207,6 +32207,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'L’invitation n’a pas pu être vérifiée — statut non mis à jour. Rien n’a été modifié ; réessayez.';
 
   @override
+  String invitationCodeTemplate(
+    String firstName,
+    String workspaceName,
+    String workspaceId,
+    String downloadUrl,
+  ) {
+    return 'Bonjour$firstName ! Vous êtes invité·e à rejoindre « $workspaceName » sur DesKilo.\n\n1. Téléchargez l\'application :\n$downloadUrl\n\n2. Ouvrez-la, créez votre compte (e-mail + mot de passe) et connectez-vous.\n\n3. Choisissez « Rejoindre un espace » et saisissez votre code d\'invitation personnel :\n$workspaceId\n\nSi l\'application ne trouve pas le code, scannez le QR code que nous vous montrons : il indique aussi notre serveur.\n\nAstuce : copiez simplement ce message entier et collez-le dans l\'application — le code est détecté automatiquement. Votre code est personnel, à usage unique et valable 14 jours.\n\nÀ bientôt chez $workspaceName !';
+  }
+
+  @override
   String get invitationContinue => 'Continuer vers cet espace';
 
   @override
@@ -32217,7 +32227,7 @@ class AppLocalizationsFr extends AppLocalizations {
     String downloadUrl,
     String inviteLink,
   ) {
-    return 'Bonjour$firstName ! Vous êtes invité·e à rejoindre notre espace de coworking « $workspaceName » sur DesKilo.\n\n1. Téléchargez l\'application :\n$downloadUrl\n\n2. Ouvrez-la, créez votre compte (e-mail + mot de passe) et connectez-vous.\n\n3. Choisissez « Rejoindre un espace » et saisissez votre code d\'invitation personnel :\n$workspaceId\n(lien d\'invitation : $inviteLink)\n\nAstuce : copiez simplement ce message entier et collez-le dans l\'application — le code est détecté automatiquement. Votre code est personnel, à usage unique et valable 14 jours.\n\nÀ bientôt chez $workspaceName !';
+    return 'Bonjour$firstName ! Vous êtes invité·e à rejoindre « $workspaceName » sur DesKilo.\n\nOuvrez cette adresse dans votre navigateur, puis créez votre compte ou connectez-vous :\n$inviteLink\n\nOu utilisez l\'application sur votre téléphone :\n\n1. Téléchargez l\'application :\n$downloadUrl\n\n2. Ouvrez-la, créez votre compte (e-mail + mot de passe) et connectez-vous.\n\n3. Choisissez « Rejoindre un espace » et saisissez votre code d\'invitation personnel :\n$workspaceId\n\nAstuce : copiez simplement ce message entier et collez-le dans l\'application — le code est détecté automatiquement. Votre code est personnel, à usage unique et valable 14 jours.\n\nÀ bientôt chez $workspaceName !';
   }
 
   @override
@@ -32317,6 +32327,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String invitationThisDevice(String host) {
     return 'Cet appareil utilise $host. Une invitation n’est vérifiée que sur son propre serveur.';
+  }
+
+  @override
+  String invitationTypeCode(String code) {
+    return 'ouvrez l\'application DesKilo, choisissez « Rejoindre un espace » et saisissez le code $code';
   }
 
   @override
@@ -47261,7 +47276,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get overviewMembershipsDefinition =>
-      'Les personnes actives qui ont une formule supérieure à 0 ou un abonnement du studio en cours, chacune comptée une fois. Une personne en pause ou partie ne compte pas, ni un abonnement qui n\'a pas commencé ou qui est terminé. Le nombre de personnes indiqué à côté comprend toutes celles qui sont actives.';
+      'Les personnes actives qui ont une formule supérieure à 0 ou un abonnement en cours, chacune comptée une fois. Une personne en pause ou partie ne compte pas, ni un abonnement qui n\'a pas commencé ou qui est terminé. Le nombre de personnes indiqué à côté comprend toutes celles qui sont actives.';
 
   @override
   String get overviewMoreFigures => 'Autres chiffres';
@@ -89283,14 +89298,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get workspaceCodeDemoNoQr =>
-      'Dans la démo, ce code ne fait rejoindre personne. Votre propre espace montre le code QR que vos coworkers scannent.';
+      'Dans la démo, ce code ne fait rejoindre personne. Votre propre espace montre le code QR que l’on scanne pour le rejoindre.';
 
   @override
   String get workspaceCodeEdit => 'Changer l\'ID de l\'espace';
 
   @override
   String get workspaceCodeExplainer =>
-      'Les coworkers scannent ce QR code — ou saisissent l\'ID — pour rejoindre cet espace.';
+      'Toute personne qui scanne ce QR code — ou saisit l\'ID — demande à rejoindre cet espace.';
 
   @override
   String get workspaceCodeHint => '4 à 20 lettres ou chiffres, unique';

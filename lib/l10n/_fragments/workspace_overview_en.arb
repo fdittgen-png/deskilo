@@ -74,7 +74,7 @@
   "@overviewOverdueDefinition": {
     "description": "#2583 the overview's own figures"
   },
-  "overviewMembershipsDefinition": "The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.",
+  "overviewMembershipsDefinition": "The active people with a plan above 0 or a running membership, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.",
   "@overviewMembershipsDefinition": {
     "description": "#2583 the overview's own figures"
   },

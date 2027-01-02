@@ -24,6 +24,7 @@ import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/qr_png.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/invite_uri.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/invite_sheet.dart';
@@ -72,6 +73,16 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
       if (ok) _adminCode = code;
     });
   }
+
+  /// The lines of the page's menu; none while the page shows no ID of the business ([ownId]).
+  List<PageMoreEntry> _menuOf(AppLocalizations l10n, {required bool ownId}) => [
+    if (ownId)
+      PageMoreEntry(
+        key: const ValueKey('workspace-code-edit'),
+        label: l10n.workspaceCodeEdit,
+        onSelected: () => unawaited(_editCode(context)),
+      ),
+  ];
 
   /// Changes the ID of the business, after the question what that ends.
   Future<void> _editCode(BuildContext context) async {
@@ -191,17 +202,10 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
         title: l10n.workspaceCodeTitle,
         actions: [
           // it ends what is printed and sent, so it stands apart from what people come here for
-          if (!isAdminInvite && payload != null)
-            PageMoreMenu(
-              key: const ValueKey('workspace-code-more'),
-              entries: [
-                PageMoreEntry(
-                  key: const ValueKey('workspace-code-edit'),
-                  label: l10n.workspaceCodeEdit,
-                  onSelected: () => unawaited(_editCode(context)),
-                ),
-              ],
-            ),
+          PageMoreMenu(
+            key: const ValueKey('workspace-code-more'),
+            entries: _menuOf(l10n, ownId: !isAdminInvite && payload != null),
+          ),
         ],
       ),
       body: Center(

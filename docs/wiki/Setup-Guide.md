@@ -1347,7 +1347,7 @@ You want to choose how people reach your space and who lets them in. Four ways e
 
 **Steps**
 
-1. Open [Workspace ID & QR](https://fdittgen-png.github.io/deskilo/#/workspace-code). Choose an ID people can remember with **Change workspace ID**: 4 to 20 letters or digits, unique across DesKilo.
+1. Open [Workspace ID & QR](https://fdittgen-png.github.io/deskilo/#/workspace-code). Choose an ID people can remember with **Change workspace ID** in the menu of the page: 4 to 20 letters or digits, unique across DesKilo.
 2. For a named person, tap **Invite someone**. Fill in the name, tick **Roles on arrival** if they should receive a role, pick the **Message language** and send.
 3. When someone asks to join, their row in [Members & plans](https://fdittgen-png.github.io/deskilo/#/members) says **Pending**. Open it and choose **Approve membership** or **Reject membership**.
 
@@ -1387,7 +1387,7 @@ You want an invitation that sounds like your space, in the language of the perso
 | `{firstName}` `{lastName}` `{phone}` | What you typed in **Invite someone**. Empty if you typed nothing. |
 | `{workspaceName}` | The name of your space. |
 | `{workspaceId}` | The personal invitation code of this message (not the public workspace ID). |
-| `{inviteLink}` | A link that opens the app on the right server with the code filled in. |
+| `{inviteLink}` | A web address that opens the app in any browser, on the right server with the code filled in. Where no web address is known, it says how to type the code. |
 | `{downloadUrl}` | The store page of the app. |
 | `{role}` | The role the invitation offers, in the language of the message. |
 

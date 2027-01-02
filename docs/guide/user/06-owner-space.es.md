@@ -230,7 +230,7 @@ Usted quiere que la gente encuentre su espacio y pida unirse. La pantalla **ID d
 
 1. Abra [ID del espacio y QR](app:/workspace-code). Se muestra la pestaña **Invitación de miembro**.
 2. Toque **Copiar ID** para pegar el ID donde quiera, o **Compartir como PNG** para imprimir o publicar el código QR.
-3. Para elegir un ID fácil de recordar, toque **Cambiar el ID del espacio**, escriba de 4 a 20 letras o dígitos y toque **Guardar**.
+3. Para elegir un ID fácil de recordar, abra el menú de la página, elija **Cambiar el ID del espacio** y confirme: los códigos QR impresos y los mensajes con el ID antiguo dejan de funcionar. Después escriba de 4 a 20 letras o dígitos y toque **Guardar**.
 
 **Conviene saber**
 
@@ -278,7 +278,7 @@ Usted quiere enviar una invitación amable y ya redactada en lugar de un código
 2. Rellene **Nombre (opcional)**, **Apellido (opcional)** y, si quiere, el número de teléfono.
 3. En **Roles al llegar**, toque cualquier rol que esta persona deba recibir al unirse.
 4. Elija el **Idioma del mensaje**.
-5. Envíelo con **WhatsApp**, **SMS** o **Compartir…**.
+5. Envíelo con **WhatsApp**, **SMS** o **Compartir…**. El código y el mensaje permanecen en la ventana, cada uno con un botón para copiar, hasta que la cierre; **Crear el código sin enviarlo** los muestra sin enviar nada.
 
 **Conviene saber**
 

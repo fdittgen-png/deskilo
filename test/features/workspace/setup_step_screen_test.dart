@@ -8,6 +8,7 @@
 // language, the ID is copied, and a personal invitation is minted and
 // shared. Every page is one column on a phone and two panes when wide.
 import 'package:deskilo/core/backend/backend_settings.dart';
+import 'package:deskilo/core/links/web_app_address.dart';
 import 'package:deskilo/core/share/text_sharer.dart';
 import 'package:deskilo/features/workspace/application/grant_member_essentials.dart';
 import 'package:deskilo/features/workspace/domain/invite_uri.dart';
@@ -174,9 +175,13 @@ void main() {
       String expected(String language) => buildInvitationMessage(
         workspace: repo.workspaces.first,
         code: 'GOODCODE22',
-        role: InviteRole.user,
         languageCode: language,
-        target: container.read(activeBackendProvider).value,
+        link: InviteUriCodec.webLink(
+          webApp: container.read(webAppAddressProvider),
+          code: 'GOODCODE22',
+          role: InviteRole.user,
+          target: container.read(activeBackendProvider).value,
+        ),
       );
       expect(_message(tester), expected('en'));
 

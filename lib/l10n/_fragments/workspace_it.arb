@@ -29,7 +29,7 @@
   "workspaceCodeHint": "4–20 lettere o cifre, univoco",
   "workspaceCodeEdit": "Cambia l'ID dello spazio",
   "workspaceCodeRejected": "ID rifiutato — deve avere 4–20 lettere o cifre e non essere già in uso.",
-  "workspaceCodeExplainer": "I coworker scansionano questo codice QR — o digitano l'ID — per unirsi a questo spazio.",
+  "workspaceCodeExplainer": "Chi scansiona questo codice QR — o digita l'ID — chiede di unirsi a questo spazio.",
   "workspaceCodeCopy": "Copia ID",
   "workspaceCodeCopied": "Copiato",
   "inviteRoleMember": "Invito membro",
@@ -494,6 +494,6 @@
   "@paymentInstructionsSaved": {
     "description": "#4646 the payment instructions page: its Save done; the confirmation names what was saved"
   },
-  "workspaceCodeDemoNoQr": "Nella demo questo codice non fa entrare nessuno. Il Suo spazio di lavoro mostra il codice QR che i coworker scansionano.",
+  "workspaceCodeDemoNoQr": "Nella demo questo codice non fa entrare nessuno. Il Suo spazio di lavoro mostra il codice QR che si scansiona per unirsi.",
   "workspaceCodeChangeEnds": "Ogni codice QR stampato e ogni messaggio già inviato con l'ID {code} smette di funzionare. Gli inviti personali restano validi."
 }

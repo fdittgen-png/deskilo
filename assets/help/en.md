@@ -5958,7 +5958,7 @@ You want people to find your space and ask to join. The **Workspace ID & QR** sc
 
 1. Open [Workspace ID & QR](app:/workspace-code). The **Member invite** tab is shown.
 2. Tap **Copy ID** to paste the ID anywhere, or **Share as PNG** to print or post the QR code.
-3. To choose an ID people can remember, tap **Change workspace ID**, type 4 to 20 letters or digits and tap **Save**.
+3. To choose an ID people can remember, open the menu of the page, choose **Change workspace ID** and confirm: printed QR codes and messages with the old ID stop working. Then type 4 to 20 letters or digits and tap **Save**.
 
 **Good to know**
 
@@ -6004,7 +6004,7 @@ You want to send a friendly, ready-made invitation instead of a bare code.
 2. Fill in **First name (optional)**, **Last name (optional)** and the phone number if you want.
 3. Under **Roles on arrival**, tap any role this person should receive when they join.
 4. Pick the **Message language**.
-5. Send it with **WhatsApp**, **SMS** or **Share…**.
+5. Send it with **WhatsApp**, **SMS** or **Share…**. The code and the message stay in the window, each with a button to copy, until you close it; **Make the code without sending it** shows them without sending.
 
 **Good to know**
 
@@ -12932,7 +12932,7 @@ You want to choose how people reach your space and who lets them in. Four ways e
 
 **Steps**
 
-1. Open [Workspace ID & QR](app:/workspace-code). Choose an ID people can remember with **Change workspace ID**: 4 to 20 letters or digits, unique across DesKilo.
+1. Open [Workspace ID & QR](app:/workspace-code). Choose an ID people can remember with **Change workspace ID** in the menu of the page: 4 to 20 letters or digits, unique across DesKilo.
 2. For a named person, tap **Invite someone**. Fill in the name, tick **Roles on arrival** if they should receive a role, pick the **Message language** and send.
 3. When someone asks to join, their row in [Members & plans](app:/members) says **Pending**. Open it and choose **Approve membership** or **Reject membership**.
 
@@ -12971,7 +12971,7 @@ You want an invitation that sounds like your space, in the language of the perso
 | `{firstName}` `{lastName}` `{phone}` | What you typed in **Invite someone**. Empty if you typed nothing. |
 | `{workspaceName}` | The name of your space. |
 | `{workspaceId}` | The personal invitation code of this message (not the public workspace ID). |
-| `{inviteLink}` | A link that opens the app on the right server with the code filled in. |
+| `{inviteLink}` | A web address that opens the app in any browser, on the right server with the code filled in. Where no web address is known, it says how to type the code. |
 | `{downloadUrl}` | The store page of the app. |
 | `{role}` | The role the invitation offers, in the language of the message. |
 

@@ -31839,6 +31839,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'The invitation could not be checked — status not updated. Nothing was changed; try again.';
 
   @override
+  String invitationCodeTemplate(
+    String firstName,
+    String workspaceName,
+    String workspaceId,
+    String downloadUrl,
+  ) {
+    return 'Hi$firstName! You\'re invited to join \"$workspaceName\" on DesKilo.\n\n1. Download the app:\n$downloadUrl\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n$workspaceId\n\nIf the app does not find the code, scan the QR code we show you: it also names our server.\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at $workspaceName!';
+  }
+
+  @override
   String get invitationContinue => 'Continue to this workspace';
 
   @override
@@ -31849,7 +31859,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String downloadUrl,
     String inviteLink,
   ) {
-    return 'Hi$firstName! You\'re invited to join our coworking space \"$workspaceName\" on DesKilo.\n\n1. Download the app:\n$downloadUrl\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n$workspaceId\n(invitation link: $inviteLink)\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at $workspaceName!';
+    return 'Hi$firstName! You\'re invited to join \"$workspaceName\" on DesKilo.\n\nOpen this address in your browser, then create your account or sign in:\n$inviteLink\n\nOr use the app on your phone:\n\n1. Download the app:\n$downloadUrl\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n$workspaceId\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at $workspaceName!';
   }
 
   @override
@@ -31949,6 +31959,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String invitationThisDevice(String host) {
     return 'This device uses $host. An invitation is only checked on its own server.';
+  }
+
+  @override
+  String invitationTypeCode(String code) {
+    return 'open the DesKilo app, choose \"Join a workspace\" and type the code $code';
   }
 
   @override
@@ -46735,7 +46750,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewMembershipsDefinition =>
-      'The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.';
+      'The active people with a plan above 0 or a running membership, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.';
 
   @override
   String get overviewMoreFigures => 'More figures';
@@ -88143,14 +88158,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspaceCodeDemoNoQr =>
-      'In the Demo, this code joins nobody. Your own workspace shows the QR code your coworkers scan.';
+      'In the Demo, this code joins nobody. Your own workspace shows the QR code that people scan to join.';
 
   @override
   String get workspaceCodeEdit => 'Change workspace ID';
 
   @override
   String get workspaceCodeExplainer =>
-      'Coworkers scan this QR code — or type the ID — to join this workspace.';
+      'Whoever scans this QR code — or types the ID — asks to join this workspace.';
 
   @override
   String get workspaceCodeHint => '4–20 letters or digits, unique';

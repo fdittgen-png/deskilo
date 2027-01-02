@@ -6231,7 +6231,7 @@ Vuole che le persone trovino il suo spazio e chiedano di unirsi. La schermata **
 
 1. Apra [ID dello spazio e QR](https://fdittgen-png.github.io/deskilo/#/workspace-code). Viene mostrata la scheda **Invito membro**.
 2. Tocchi **Copia ID** per incollare l'ID dove vuole, oppure **Condividi come PNG** per stampare o affiggere il codice QR.
-3. Per scegliere un ID facile da ricordare, tocchi **Cambia l'ID dello spazio**, digiti da 4 a 20 lettere o cifre e tocchi **Salva**.
+3. Per scegliere un ID facile da ricordare, apra il menu della pagina, scelga **Cambia l'ID dello spazio** e confermi: i codici QR stampati e i messaggi con il vecchio ID smettono di funzionare. Poi digiti da 4 a 20 lettere o cifre e tocchi **Salva**.
 
 **Da sapere**
 
@@ -6279,7 +6279,7 @@ Vuole inviare un invito cordiale e già pronto invece di un semplice codice.
 2. Compili **Nome (facoltativo)**, **Cognome (facoltativo)** e, se vuole, il numero di telefono.
 3. Sotto **Ruoli all'arrivo**, tocchi i ruoli che questa persona deve ricevere quando si unisce.
 4. Scelga la **Lingua del messaggio**.
-5. Lo invii con **WhatsApp**, **SMS** o **Condividi…**.
+5. Lo invii con **WhatsApp**, **SMS** o **Condividi…**. Il codice e il messaggio restano nella finestra, ciascuno con un pulsante per copiare, finché non la chiude; **Creare il codice senza inviarlo** li mostra senza inviare nulla.
 
 **Da sapere**
 

@@ -7,6 +7,7 @@ import '../../../../core/backend/backend_settings.dart';
 import '../../../../core/l10n/app_language.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/links/link_launcher.dart';
+import '../../../../core/links/web_app_address.dart';
 import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/share/text_sharer.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -155,6 +156,8 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
       _making = false;
       _made = made;
     });
+    // The code is made: closing the window loses nothing that was typed.
+    if (made != null) TaskSession.maybeOf(context)?.completed();
     return made;
   }
 
@@ -199,16 +202,19 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
       return null;
     }
     if (!mounted || code == null) return null;
+    final link = InviteUriCodec.webLink(
+      webApp: ref.read(webAppAddressProvider),
+      code: code!,
+      role: widget.role,
+      target: target,
+    );
     String message({required bool monospace}) => buildInvitationMessage(
       workspace: widget.workspace,
       code: code!,
-      role: widget.role,
       languageCode: language,
-      firstName: firstName,
-      lastName: lastName,
-      phone: phone,
+      invitee: Invitee(role: widget.role, firstName: firstName, lastName: lastName, phone: phone),
       monospaceCode: monospace,
-      target: target,
+      link: link,
     );
     return MadeInvitation(
       code: code!,
@@ -219,17 +225,20 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
 
   /// Empties the form for the next person, who gets a code of their own and
   /// nothing that was chosen for the one before: no role, no production.
-  void _another() => setState(() {
-    _made = null;
-    _notShared = false;
-    _alsoProd = false;
-    _roleKeys = const {};
-    _phoneError = null;
-    _language = null;
-    for (final field in [_firstName, _lastName, _phone, _phoneCountry]) {
-      field.clear();
-    }
-  });
+  void _another() {
+    setState(() {
+      _made = null;
+      _notShared = false;
+      _alsoProd = false;
+      _roleKeys = const {};
+      _phoneError = null;
+      _language = null;
+      for (final field in [_firstName, _lastName, _phone, _phoneCountry]) {
+        field.clear();
+      }
+    });
+    TaskSession.maybeOf(context)?.completed();
+  }
 
   /// #2085 — a new member's invitation can carry roles; an Administrator
   /// invitation is the Administrator, and a handover carries the profile.

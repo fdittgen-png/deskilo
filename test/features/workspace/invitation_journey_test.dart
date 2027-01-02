@@ -451,6 +451,21 @@ void main() {
     },
   );
 
+  testWidgets(
+    'the web address of an invitation opens the same page with the same link',
+    (tester) async {
+      final repo = _Repo();
+      final router = await _pump(tester, repo);
+      await router.routeInformationProvider.didPushRouteInformation(
+        RouteInformation(uri: Uri.parse('/join?role=user&code=GOODCODE22')),
+      );
+      await tester.pumpAndSettle();
+      expect(router.state.uri.toString(), '/onboarding?join=1');
+      expect(_field(tester), 'deskilo://join?role=user&code=GOODCODE22');
+      expect(repo.previewCalls + repo.joinByInvitationCalls, 0);
+    },
+  );
+
   for (final locale in ['en', 'fr', 'de', 'es', 'it']) {
     testWidgets('$locale: the review speaks the language', (tester) async {
       final router = await _pump(tester, _Repo(), locale: locale);

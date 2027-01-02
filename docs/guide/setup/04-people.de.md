@@ -153,7 +153,7 @@ Sie möchten wählen, wie Personen zu Ihrem Space kommen und wer sie hereinläss
 
 **Schritte**
 
-1. Öffnen Sie [Workspace-ID & QR](app:/workspace-code). Wählen Sie mit **Workspace-ID ändern** eine ID, die man sich merken kann: 4 bis 20 Buchstaben oder Ziffern, in ganz DesKilo eindeutig.
+1. Öffnen Sie [Workspace-ID & QR](app:/workspace-code). Wählen Sie mit **Workspace-ID ändern** im Menü der Seite eine ID, die man sich merken kann: 4 bis 20 Buchstaben oder Ziffern, in ganz DesKilo eindeutig.
 2. Tippen Sie für eine namentlich bekannte Person auf **Jemanden einladen**. Tragen Sie den Namen ein, haken Sie **Rollen bei der Ankunft** an, wenn sie eine Rolle bekommen soll, wählen Sie die **Sprache der Nachricht** und senden Sie.
 3. Bittet jemand um Beitritt, steht in seiner Zeile unter [Mitglieder & Tarife](app:/members) **Ausstehend**. Öffnen Sie sie und wählen Sie **Mitgliedschaft bestätigen** oder **Mitgliedschaft ablehnen**.
 
@@ -193,7 +193,7 @@ Sie möchten eine Einladung, die nach Ihrem Space klingt, in der Sprache der Per
 | `{firstName}` `{lastName}` `{phone}` | Dem, was Sie unter **Jemanden einladen** eingetippt haben. Leer, wenn Sie nichts eingetippt haben. |
 | `{workspaceName}` | Dem Namen Ihres Spaces. |
 | `{workspaceId}` | Dem persönlichen Einladungscode dieser Nachricht (nicht der öffentlichen Workspace-ID). |
-| `{inviteLink}` | Einem Link, der die App auf dem richtigen Server mit ausgefülltem Code öffnet. |
+| `{inviteLink}` | Einer Webadresse, die die App in jedem Browser auf dem richtigen Server mit ausgefülltem Code öffnet. Wo keine Webadresse bekannt ist, steht dort, wie man den Code eingibt. |
 | `{downloadUrl}` | Der Store-Seite der App. |
 | `{role}` | Der Rolle, die die Einladung anbietet, in der Sprache der Nachricht. |
 

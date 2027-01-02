@@ -6231,7 +6231,7 @@ You want people to find your space and ask to join. The **Workspace ID & QR** sc
 
 1. Open [Workspace ID & QR](https://fdittgen-png.github.io/deskilo/#/workspace-code). The **Member invite** tab is shown.
 2. Tap **Copy ID** to paste the ID anywhere, or **Share as PNG** to print or post the QR code.
-3. To choose an ID people can remember, tap **Change workspace ID**, type 4 to 20 letters or digits and tap **Save**.
+3. To choose an ID people can remember, open the menu of the page, choose **Change workspace ID** and confirm: printed QR codes and messages with the old ID stop working. Then type 4 to 20 letters or digits and tap **Save**.
 
 **Good to know**
 
@@ -6279,7 +6279,7 @@ You want to send a friendly, ready-made invitation instead of a bare code.
 2. Fill in **First name (optional)**, **Last name (optional)** and the phone number if you want.
 3. Under **Roles on arrival**, tap any role this person should receive when they join.
 4. Pick the **Message language**.
-5. Send it with **WhatsApp**, **SMS** or **Share…**.
+5. Send it with **WhatsApp**, **SMS** or **Share…**. The code and the message stay in the window, each with a button to copy, until you close it; **Make the code without sending it** shows them without sending.
 
 **Good to know**
 

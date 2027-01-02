@@ -47708,6 +47708,17 @@ abstract class AppLocalizations {
   /// **'The invitation could not be checked — status not updated. Nothing was changed; try again.'**
   String get invitationCheckFailed;
 
+  /// Invitation message of an installation that knows no web address: the code and how to type it, no link. firstName is '' or ' Name'.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi{firstName}! You\'re invited to join \"{workspaceName}\" on DesKilo.\n\n1. Download the app:\n{downloadUrl}\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n{workspaceId}\n\nIf the app does not find the code, scan the QR code we show you: it also names our server.\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at {workspaceName}!'**
+  String invitationCodeTemplate(
+    String firstName,
+    String workspaceName,
+    String workspaceId,
+    String downloadUrl,
+  );
+
   /// Shown as a text in invitation join panel (workspace).
   ///
   /// In en, this message translates to:
@@ -47717,7 +47728,7 @@ abstract class AppLocalizations {
   /// Default invitation message; firstName is '' or ' Name'
   ///
   /// In en, this message translates to:
-  /// **'Hi{firstName}! You\'re invited to join our coworking space \"{workspaceName}\" on DesKilo.\n\n1. Download the app:\n{downloadUrl}\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n{workspaceId}\n(invitation link: {inviteLink})\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at {workspaceName}!'**
+  /// **'Hi{firstName}! You\'re invited to join \"{workspaceName}\" on DesKilo.\n\nOpen this address in your browser, then create your account or sign in:\n{inviteLink}\n\nOr use the app on your phone:\n\n1. Download the app:\n{downloadUrl}\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n{workspaceId}\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at {workspaceName}!'**
   String invitationDefaultTemplate(
     String firstName,
     String workspaceName,
@@ -47875,6 +47886,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This device uses {host}. An invitation is only checked on its own server.'**
   String invitationThisDevice(String host);
+
+  /// Stands in a business's own invitation message in the place of the invitation link where the installation knows no web address. {code} is the personal code, never a count.
+  ///
+  /// In en, this message translates to:
+  /// **'open the DesKilo app, choose \"Join a workspace\" and type the code {code}'**
+  String invitationTypeCode(String code);
 
   /// Shown as a text in invitation join panel (workspace).
   ///
@@ -70415,7 +70432,7 @@ abstract class AppLocalizations {
   /// #2583 the overview's own figures
   ///
   /// In en, this message translates to:
-  /// **'The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.'**
+  /// **'The active people with a plan above 0 or a running membership, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.'**
   String get overviewMembershipsDefinition;
 
   /// A figure the Overview puts first for a kind of business
@@ -132316,7 +132333,7 @@ abstract class AppLocalizations {
   /// #4879 the workspace code page in the Demo: in place of the QR code, which would name a real server with a code that exists only in the Demo
   ///
   /// In en, this message translates to:
-  /// **'In the Demo, this code joins nobody. Your own workspace shows the QR code your coworkers scan.'**
+  /// **'In the Demo, this code joins nobody. Your own workspace shows the QR code that people scan to join.'**
   String get workspaceCodeDemoNoQr;
 
   /// Shown as the title in workspace code screen (workspace), and 1 other place.
@@ -132328,7 +132345,7 @@ abstract class AppLocalizations {
   /// Shown as the text in workspace code screen (workspace), and 1 other place.
   ///
   /// In en, this message translates to:
-  /// **'Coworkers scan this QR code — or type the ID — to join this workspace.'**
+  /// **'Whoever scans this QR code — or types the ID — asks to join this workspace.'**
   String get workspaceCodeExplainer;
 
   /// Shown as the text in workspace code screen (workspace).
