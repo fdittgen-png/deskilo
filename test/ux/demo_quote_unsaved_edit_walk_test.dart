@@ -19,7 +19,7 @@ Future<void> _settle(WidgetTester tester) async {
 
 Future<void> _openDraft(WidgetTester tester) async {
   final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
-  final quotes = await tester.runAsync(() => container.read(customerQuotesProvider('ws-1').future));
+  final quotes = await tester.runAsync(() => container.read(customerQuoteRepositoryProvider).quotes('ws-1'));
   final draft = quotes!.firstWhere((q) => q.status == QuoteStatus.draft);
   container.read(routerProvider).go('/money/quotes/${draft.id}/edit');
   await _settle(tester);

@@ -13,6 +13,7 @@ import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
+import 'package:deskilo/features/money/providers/sales_list_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -83,7 +84,7 @@ Future<void> _pump(WidgetTester tester, RemoteSide side, {List<RemoteOrder> remo
   for (var i = 0; i < 2; i++) {
     sales.seedDraft(ws, subjectId: 'c-1', lines: const [_line], orderedOn: _now);
   }
-  container.invalidate(customerOrdersProvider(ws));
+  container.invalidate(customerOrderPagesProvider);
   await tester.pumpAndSettle();
 }
 

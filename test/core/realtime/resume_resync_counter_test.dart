@@ -27,6 +27,7 @@ import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
+import 'package:deskilo/features/money/providers/sales_list_providers.dart';
 import 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_queries.dart';
@@ -92,17 +93,17 @@ class _CustomerOrders extends Fake implements CustomerOrderRepository {
   final _Server server;
 
   @override
-  Future<CustomerOrderList> orders(
-    String workspaceId, {
-    OrderStatus? status,
-    OrderType? type,
-    bool late = false,
-  }) async => CustomerOrderList(
-    orders: [
-      for (var i = 0; i < server.records; i++)
-        CustomerOrder(id: 'co-$i', subjectId: 'c', reference: 'SO-$i', status: OrderStatus.confirmed, revisions: const []),
-    ],
-  );
+  Future<SalesListPage<CustomerOrderRow>> ordersPage(
+    String workspaceId,
+    SalesListQuery query, {
+    Map<String, Object?>? after,
+    int limit = salesListPageSize,
+    SalesListKnown known = nothingKnown,
+    bool fresh = true,
+  }) async => orderPageOf([
+    for (var i = 0; i < server.records; i++)
+      CustomerOrder(id: 'co-$i', subjectId: 'c', reference: 'SO-$i', status: OrderStatus.confirmed, revisions: const []),
+  ], query);
 }
 
 class _Bank extends Fake implements BankStatementRepository {
@@ -275,8 +276,8 @@ void main() {
         (c) => c.read(purchaseOrdersProvider('ws-a')).requireValue.length,
       ),
       'a customer order': (
-        customerOrdersProvider('ws-a'),
-        (c) => c.read(customerOrdersProvider('ws-a')).requireValue.orders.length,
+        customerOrderPagesProvider((workspaceId: 'ws-a', customer: null)),
+        (c) => c.read(customerOrderPagesProvider((workspaceId: 'ws-a', customer: null))).requireValue.rows.length,
       ),
       'a bank movement': (
         bankStatementsProvider('ws-a'),

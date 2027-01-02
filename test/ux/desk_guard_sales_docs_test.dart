@@ -28,6 +28,7 @@ import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/sales_list_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/member_identity.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -136,8 +137,8 @@ Future<void> _openDocs(WidgetTester tester, String path, Size size) async {
     ..seedConfirmed(ws, subjectId: 'c-1', lines: const [_line], orderedOn: today)
     ..seedDraft(ws, subjectId: 'c-1', lines: const [_line], orderedOn: today);
   container
-    ..invalidate(customerQuotesProvider(ws))
-    ..invalidate(customerOrdersProvider(ws))
+    ..invalidate(customerQuotePagesProvider)
+    ..invalidate(customerOrderPagesProvider)
     ..invalidate(billingCustomersProvider(ws));
   await tester.pumpAndSettle();
   router.go(path);

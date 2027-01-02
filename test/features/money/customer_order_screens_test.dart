@@ -24,6 +24,7 @@ import 'package:deskilo/features/money/providers/billing_customer_providers.dart
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show invoicesProvider;
+import 'package:deskilo/features/money/providers/sales_list_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -127,7 +128,7 @@ Future<_Setup> _open(
       ..seedDraft(workspaceId, subjectId: 'c-1', lines: const [_aprons], orderedOn: addCalendarDays(today, 0));
   }
   container
-    ..invalidate(customerOrdersProvider(workspaceId))
+    ..invalidate(customerOrderPagesProvider)
     ..invalidate(billingCustomersProvider(workspaceId))
     ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: 'order-1')))
     ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: 'order-2')));
@@ -194,7 +195,7 @@ void main() {
     setup.orders.failNext = Exception('offline');
     ProviderScope.containerOf(
       tester.element(find.byType(Scaffold).first),
-    ).invalidate(customerOrdersProvider(setup.workspaceId));
+    ).invalidate(customerOrderPagesProvider);
     await _settle(tester);
     expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
     expect(find.byKey(const ValueKey('orders-empty')), findsNothing);
@@ -208,7 +209,7 @@ void main() {
     setup.orders.failNext = const OrderRefusal(OrderRefusalKind.featureOff);
     ProviderScope.containerOf(
       tester.element(find.byType(Scaffold).first),
-    ).invalidate(customerOrdersProvider(setup.workspaceId));
+    ).invalidate(customerOrderPagesProvider);
     await _settle(tester);
     expect(find.textContaining(_en.orderFeatureOff), findsOneWidget);
   });
@@ -471,7 +472,7 @@ void main() {
         ..seedConfirmed(setup.workspaceId, subjectId: 'c-1', lines: const [mugs], orderedOn: _now);
       ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
         ..invalidate(customerOrderProvider)
-        ..invalidate(customerOrdersProvider);
+        ..invalidate(customerOrderPagesProvider);
       await _settle(tester);
       String chip() => [
         for (final text in tester.widgetList<Text>(
@@ -515,7 +516,7 @@ void main() {
         ..seedConfirmed(setup.workspaceId, subjectId: 'c-1', lines: const [mugs], orderedOn: _now)
         ..markDelivered('order-4');
       ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
-          .invalidate(customerOrdersProvider(setup.workspaceId));
+          .invalidate(customerOrderPagesProvider);
       await _settle(tester);
       expect(find.textContaining(_en.ordersToDeliver), findsWidgets);
       // a phone keeps the chips on one sideways row: the third is scrolled in

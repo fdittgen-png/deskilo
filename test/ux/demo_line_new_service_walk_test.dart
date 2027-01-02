@@ -23,7 +23,7 @@ void main() {
   testWidgets('a service made from a line of a quote is on that line, as a day, beside the quantity typed before', (tester) async {
     await pumpDemo(tester, openHub: false, size: const Size(1432, 1400));
     final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
-    final quotes = await tester.runAsync(() => container.read(customerQuotesProvider('ws-1').future));
+    final quotes = await tester.runAsync(() => container.read(customerQuoteRepositoryProvider).quotes('ws-1'));
     final draft = quotes!.firstWhere((q) => q.status == QuoteStatus.draft);
     container.read(routerProvider).go('/money/quotes/${draft.id}/edit');
     await _settle(tester);

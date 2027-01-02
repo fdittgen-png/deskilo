@@ -20,6 +20,7 @@ import 'package:deskilo/features/money/presentation/screens/service_fulfilments_
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show invoicesProvider;
+import 'package:deskilo/features/money/providers/sales_list_providers.dart';
 import 'package:deskilo/features/money/providers/service_fulfilment_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -283,7 +284,7 @@ Future<_Setup> _open(
         0,
         decidedOn: _now.subtract(const Duration(days: 1)),
       );
-    container.invalidate(customerQuotesProvider(workspaceId));
+    container.invalidate(customerQuotePagesProvider);
   }
   await _settle(tester);
   final read = container.read(serviceFulfilmentRepositoryProvider) as _Repo;

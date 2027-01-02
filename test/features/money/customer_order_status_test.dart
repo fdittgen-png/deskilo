@@ -22,6 +22,7 @@ import 'package:deskilo/features/money/presentation/screens/customer_order_scree
 import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
+import 'package:deskilo/features/money/providers/sales_list_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_export_sources.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -79,17 +80,22 @@ class _CountingServer extends FakeCustomerOrderRepository {
   int cancelledElsewhere = 0;
 
   @override
-  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type, bool late = false}) async {
-    final read = await super.orders(workspaceId, status: status, type: type, late: late);
-    final c = read.counts!;
-    return CustomerOrderList(
-      orders: read.orders,
-      counts: OrderCounts(
-        draft: c.draft,
-        confirmed: c.confirmed,
-        invoiced: c.invoiced,
-        cancelled: c.cancelled + cancelledElsewhere,
-      ),
+  Future<SalesListPage<CustomerOrderRow>> ordersPage(
+    String workspaceId,
+    SalesListQuery query, {
+    Map<String, Object?>? after,
+    int limit = salesListPageSize,
+    SalesListKnown known = nothingKnown,
+    bool fresh = true,
+  }) async {
+    final read = await super.ordersPage(workspaceId, query, after: after, limit: limit, known: known, fresh: fresh);
+    return SalesListPage(
+      rows: read.rows,
+      counts: {...read.counts, 'cancelled': (read.counts['cancelled'] ?? 0) + cancelledElsewhere},
+      matched: read.matched,
+      totals: read.totals,
+      withoutTotal: read.withoutTotal,
+      next: read.next,
     );
   }
 }
@@ -130,7 +136,7 @@ Future<({_CountingServer orders, String workspaceId, ProviderContainer container
     ..seedConfirmed(workspaceId, subjectId: 'c-1', lines: const [_aprons], orderedOn: DateTime(2026, 12, 16))
     ..seedDraft(workspaceId, subjectId: 'c-1', lines: const [_aprons], orderedOn: DateTime(2026, 12, 18));
   container
-    ..invalidate(customerOrdersProvider(workspaceId))
+    ..invalidate(customerOrderPagesProvider)
     ..invalidate(billingCustomersProvider(workspaceId))
     ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: 'order-1')))
     ..invalidate(customerOrderHistoryProvider((workspaceId: workspaceId, orderId: 'order-1')));
@@ -160,7 +166,7 @@ void main() {
   testWidgets('the state chips of the list carry the counts the server answered', (tester) async {
     final setup = await _open(tester, const CustomerOrdersScreen());
     setup.orders.cancelledElsewhere = 3;
-    setup.container.invalidate(customerOrdersProvider(setup.workspaceId));
+    setup.container.invalidate(customerOrderPagesProvider);
     await _settle(tester);
     expect(find.text('${_en.orderStatusOpen} 1'), findsOneWidget);
     expect(find.text('${_en.orderStatusConfirmed} 1'), findsOneWidget);
@@ -175,7 +181,7 @@ void main() {
   testWidgets('a confirmed order with an amendment open reads "Revision 2 in draft" in the list', (tester) async {
     final setup = await _open(tester, const CustomerOrdersScreen());
     await setup.orders.amend(setup.workspaceId, 'order-1');
-    setup.container.invalidate(customerOrdersProvider(setup.workspaceId));
+    setup.container.invalidate(customerOrderPagesProvider);
     await _settle(tester);
     expect(find.widgetWithText(StatusChip, _en.salesRevisionInDraft('2')), findsOneWidget);
     expect(find.text('${_en.orderStatusConfirmed} 1'), findsOneWidget,

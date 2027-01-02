@@ -10,6 +10,7 @@ import 'package:deskilo/features/money/presentation/orders/order_text.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo/features/money/providers/realtime_invalidations.dart';
+import 'package:deskilo/features/money/providers/sales_list_providers.dart';
 import 'package:deskilo/features/stock/providers/realtime_invalidations.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -69,6 +70,6 @@ void main() {
       for (final c in [...moneyInvalidations, ...stockInvalidations])
         if (c.tables.contains('stock_movements')) ...c.providers,
     };
-    expect(read, containsAll([customerOrderProvider, customerOrdersProvider, orderBacklogProvider, goodsDeliveriesProvider, stockReversibleProvider]));
+    expect(read, containsAll([customerOrderProvider, customerOrderPagesProvider, orderBacklogProvider, goodsDeliveriesProvider, stockReversibleProvider]));
   });
 }

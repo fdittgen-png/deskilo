@@ -171,7 +171,7 @@ void main() {
     await _settle(tester);
     expect(tester.widget<EditableText>(amount).controller.text, '24.00');
     final container = ProviderScope.containerOf(tester.element(find.byType(InvoicePage)));
-    expect(container.exists(businessOrdersProvider('ws-1')), isFalse);
+    expect((container.read(customerOrderRepositoryProvider) as FakeCustomerOrderRepository).pagesAsked, isEmpty);
   });
 
   testWidgets('a credit note takes no payment', (tester) async {

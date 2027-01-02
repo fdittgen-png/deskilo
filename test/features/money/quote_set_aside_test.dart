@@ -17,6 +17,7 @@ import 'package:deskilo/features/money/presentation/screens/customer_quotes_scre
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/sales_list_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -126,7 +127,7 @@ Future<FakeCustomerQuoteRepository> _open(
     )
     ..seedAccepted(workspaceId, 0, decidedOn: now);
   container
-    ..invalidate(customerQuotesProvider(workspaceId))
+    ..invalidate(customerQuotePagesProvider)
     ..invalidate(customerQuoteProvider((workspaceId: workspaceId, quoteId: 'quote-1')));
   await _settle(tester);
   return quotes;
@@ -256,7 +257,7 @@ void main() {
     final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
     final workspaceId = container.read(currentWorkspaceProvider).value!.id;
     await quotes.setAside(workspaceId, 'quote-1', reason: 'Gone', dropDrafts: false);
-    container.invalidate(customerQuotesProvider(workspaceId));
+    container.invalidate(customerQuotePagesProvider);
     await _settle(tester);
     expect(find.widgetWithText(StatusChip, _en.quoteStatusSetAside), findsOneWidget);
     expect(find.text(_en.quoteStatusCancelled), findsNothing);

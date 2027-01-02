@@ -20,6 +20,7 @@ import 'package:deskilo/features/money/presentation/screens/customer_orders_scre
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
+import 'package:deskilo/features/money/providers/sales_list_providers.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -128,7 +129,7 @@ Future<({FakeCustomerOrderRepository orders, String workspaceId, ProviderContain
       kind: const DemoOrderKind(type: OrderType.returnOrder, returnsOrderId: 'order-1'),
     );
   container
-    ..invalidate(customerOrdersProvider(workspaceId))
+    ..invalidate(customerOrderPagesProvider)
     ..invalidate(billingCustomersProvider(workspaceId))
     ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: 'order-1')))
     ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: 'order-2')));
@@ -233,7 +234,7 @@ void main() {
     await _settle(tester);
     expect(find.text('ORD-2026-0002'), findsWidgets);
     expect(find.text('ORD-2026-0001'), findsNothing);
-    expect(setup.orders.typesAsked.last, OrderType.returnOrder);
+    expect(setup.orders.pagesAsked.last.query.type, OrderType.returnOrder.wire);
   });
 
   test('the Demo refuses a return order of another customer, and its invoice', () async {

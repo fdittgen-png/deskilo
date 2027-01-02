@@ -88,9 +88,6 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// The calls the screens made, for tests.
   final List<String> calls = [];
 
-  /// The kind each read of the list asked for (null: every kind), for tests.
-  final List<OrderType?> typesAsked = [];
-
   /// #4623 SO2 -- the accepted quote an order is made from, as the space's quotes read it (null: unknown or not
   /// accepted).
   DemoQuoteForOrder? Function(String workspaceId, String quoteId) quoteOf = (_, _) => null;
@@ -707,7 +704,6 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     bool late = false,
   }) async {
     _check('orders');
-    typesAsked.add(type);
     final all = _of(workspaceId).reversed.where((o) => type == null || o.kind.type == type);
     final shown = [for (final o in all) if (status == null || o.status == status) _view(o)];
     return CustomerOrderList(

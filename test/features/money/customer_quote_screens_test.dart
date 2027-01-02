@@ -33,6 +33,7 @@ import 'package:deskilo/features/money/providers/business_day_provider.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
+import 'package:deskilo/features/money/providers/sales_list_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -148,7 +149,7 @@ Future<_Setup> _open(
       );
   }
   container
-    ..invalidate(customerQuotesProvider(workspaceId))
+    ..invalidate(customerQuotePagesProvider)
     ..invalidate(billingCustomersProvider(workspaceId))
     ..invalidate(customerQuoteProvider((workspaceId: workspaceId, quoteId: 'quote-1')))
     ..invalidate(customerQuoteProvider((workspaceId: workspaceId, quoteId: 'quote-2')));
@@ -379,7 +380,7 @@ void main() {
     expect(find.byKey(const ValueKey('quotes-empty')), findsOneWidget);
     setup.quotes.failNext = Exception('offline');
     ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
-        .invalidate(customerQuotesProvider(setup.workspaceId));
+        .invalidate(customerQuotePagesProvider);
     await _settle(tester);
     expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
     expect(find.byKey(const ValueKey('quotes-empty')), findsNothing);

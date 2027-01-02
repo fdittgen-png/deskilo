@@ -44,14 +44,22 @@ class _Orders extends Fake implements CustomerOrderRepository {
   int reads = 0;
 
   @override
-  Future<CustomerOrderList> orders(String workspaceId, {OrderStatus? status, OrderType? type, bool late = false}) async {
+  Future<SalesListPage<CustomerOrderRow>> ordersPage(
+    String workspaceId,
+    SalesListQuery query, {
+    Map<String, Object?>? after,
+    int limit = salesListPageSize,
+    SalesListKnown known = nothingKnown,
+    bool fresh = true,
+  }) async {
     reads++;
     if (fails) throw Exception('SocketException: Connection reset by peer');
     Map<String, Object?> order(String id, {Map<String, Object?>? invoicing}) => {
       'order_id': id, 'subject_id': 'c-1', 'reference': 'A-$id', 'status': 'confirmed', 'revisions': <Object>[],
       'order_type': 'project', 'project_id': 'p-1', 'invoicing': invoicing, //
     };
-    return CustomerOrderList.fromJson([order('7', invoicing: {'invoice_id': 'i-1', 'number': 'R-1'}), order('8')]);
+    final all = CustomerOrderList.fromJson([order('7', invoicing: {'invoice_id': 'i-1', 'number': 'R-1'}), order('8')]);
+    return orderPageOf(all.orders, query);
   }
 }
 

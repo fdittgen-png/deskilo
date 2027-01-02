@@ -22,6 +22,7 @@ import 'package:deskilo/features/money/presentation/screens/customer_orders_scre
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
+import 'package:deskilo/features/money/providers/sales_list_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -128,8 +129,8 @@ Future<(FakeCustomerOrderRepository, FakeBillingCustomerRepository, String)> _op
   await orders.saveDraft(workspaceId, input: const OrderDraftInput(subjectId: 'c-1', lines: [_mugs]));
   before?.call(orders, workspaceId);
   container
-    ..invalidate(customerOrdersProvider(workspaceId))
-    ..invalidate(businessOrdersProvider(workspaceId))
+    ..invalidate(customerOrderPagesProvider)
+    ..invalidate(ordersOfCustomerProvider)
     ..invalidate(billingCustomersProvider(workspaceId));
   for (final id in ['order-1', 'order-2', 'order-3', 'order-4', 'order-5']) {
     container.invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: id)));
@@ -273,7 +274,7 @@ void main() {
     orders
       ..seedConfirmed(workspaceId, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 20))
       ..seedInvoicedLast(workspaceId, 'INV-2026-0012', paidMinor: 1000, givenUpMinor: 1400);
-    ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(customerOrdersProvider(workspaceId));
+    ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(customerOrderPagesProvider);
     await _settle(tester);
     final chip = find.byWidgetPredicate(
       (w) => w is StatusChip && w.label.contains('10.00') && w.label.contains('14.00') && w.label.contains('given up'),
@@ -298,7 +299,7 @@ void main() {
       ..seedInvoicedLast(workspaceId, 'INV-2026-0010', creditedMinor: 2400)
       ..seedConfirmed(workspaceId, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 19))
       ..seedInvoicedLast(workspaceId, 'INV-2026-0011', creditedMinor: 600, paidMinor: 1800);
-    ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(customerOrdersProvider(workspaceId));
+    ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(customerOrderPagesProvider);
     await _settle(tester);
     expect(find.widgetWithText(StatusChip, _en.orderPaymentVoid), findsOneWidget);
     expect(find.widgetWithText(StatusChip, _en.invoicingStatusCredited), findsOneWidget);

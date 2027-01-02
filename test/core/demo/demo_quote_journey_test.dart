@@ -53,7 +53,7 @@ void main() {
       'its number and freezes its amounts; an amendment is a revision',
       () async {
     final id = (await container.read(currentWorkspaceProvider.future))!.id;
-    final quotes = await container.read(customerQuotesProvider(id).future);
+    final quotes = await container.read(customerQuoteRepositoryProvider).quotes(id);
     final sent = quotes.singleWhere((q) => q.status == QuoteStatus.sent);
     // the other draft is for goods that go abroad, and asks who sends them
     final draft = quotes.singleWhere((q) => q.status == QuoteStatus.draft && q.subjectId != _nordlicht);
@@ -91,13 +91,13 @@ void main() {
     container.read(activeWorkspaceIdProvider.notifier).activate(demoSecondSpaceId);
     final other = await container.read(currentWorkspaceProvider.future);
     expect(other?.id, demoSecondSpaceId);
-    expect(await container.read(customerQuotesProvider(other!.id).future), isEmpty);
+    expect(await container.read(customerQuoteRepositoryProvider).quotes(other!.id), isEmpty);
   });
 
   test('the head\'s accepted quote is previewed and invoiced once; the same '
       'quote answers the same invoice whatever the request', () async {
     final id = (await container.read(currentWorkspaceProvider.future))!.id;
-    final quotes = await container.read(customerQuotesProvider(id).future);
+    final quotes = await container.read(customerQuoteRepositoryProvider).quotes(id);
     // the accepted quote that waits for its invoice; the others became an order or have a deposit
     final accepted = quotes.singleWhere(
       (q) => q.status == QuoteStatus.accepted && q.order == null && q.deposit == null,
@@ -138,7 +138,7 @@ void main() {
   test('#4623 SO2 the head\'s quote that became an order names it, the order names the quote, and the quote is '
       'invoiced from its order only', () async {
     final id = (await container.read(currentWorkspaceProvider.future))!.id;
-    final quotes = await container.read(customerQuotesProvider(id).future);
+    final quotes = await container.read(customerQuoteRepositoryProvider).quotes(id);
     final withOrder = quotes.singleWhere((q) => q.order != null);
     expect(withOrder.status, QuoteStatus.accepted);
     expect(withOrder.invoicedFromOrder, isTrue);
@@ -153,7 +153,7 @@ void main() {
   test('#4623 SO3 the head\'s order from a quote is invoiced once, and its quote is converted by the same invoice',
       () async {
     final id = (await container.read(currentWorkspaceProvider.future))!.id;
-    final quote = (await container.read(customerQuotesProvider(id).future)).singleWhere((q) => q.order != null);
+    final quote = (await container.read(customerQuoteRepositoryProvider).quotes(id)).singleWhere((q) => q.order != null);
     final orders = container.read(customerOrderRepositoryProvider);
     final prep = await orders.prepareInvoice(id, quote.order!.id, serviceDate: DateTime(2026, 12, 4), dueOn: DateTime(2026, 12, 31));
     expect(prep.missing, isEmpty);
@@ -168,7 +168,7 @@ void main() {
   test('#4623 SO5 four of the telephone order\'s six mugs left the store on the Thursday of its week, delivered from the order',
       () async {
     final id = (await container.read(currentWorkspaceProvider.future))!.id;
-    final telephone = (await container.read(customerOrdersProvider(id).future)).orders.singleWhere(
+    final telephone = (await container.read(customerOrderRepositoryProvider).orders(id)).orders.singleWhere(
       (o) => o.originQuoteId == null && o.status == OrderStatus.confirmed && o.reference == 'ORD-${o.current!.orderedOn.year}-0001',
     );
     // its goods go to the customer's warehouse, not to the address it is billed at
@@ -275,7 +275,7 @@ void main() {
   test('the seeded accepted quote to Nordlicht and the invoice it becomes carry no tax and say reverse charge',
       () async {
     final id = (await container.read(currentWorkspaceProvider.future))!.id;
-    final quotes = await container.read(customerQuotesProvider(id).future);
+    final quotes = await container.read(customerQuoteRepositoryProvider).quotes(id);
     final accepted = quotes.singleWhere((q) => q.subjectId == _nordlicht && q.status == QuoteStatus.accepted);
     expect(accepted.current!.totals!.totalCents, 65000);
     final commands = container.read(customerQuoteCommandProvider);

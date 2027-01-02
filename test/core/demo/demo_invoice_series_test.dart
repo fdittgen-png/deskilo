@@ -133,7 +133,7 @@ void main() {
   test('#4852 an invoice made from a quote and one made from an order take the next numbers of the series, and '
       'both are in the space\'s invoices', () async {
     const id = demoFirstSpaceId;
-    final quotes = await container.read(customerQuotesProvider(id).future);
+    final quotes = await container.read(customerQuoteRepositoryProvider).quotes(id);
     final day = fixture.seededAt;
     final due = day.add(const Duration(days: 14));
 

@@ -18,6 +18,7 @@ import 'package:deskilo/features/money/presentation/screens/customer_orders_scre
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
+import 'package:deskilo/features/money/providers/sales_list_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -112,7 +113,7 @@ Future<void> _open(WidgetTester tester, Widget screen) async {
     )
     ..seedCurrencyLast(workspaceId, 'CHF');
   container
-    ..invalidate(customerOrdersProvider(workspaceId))
+    ..invalidate(customerOrderPagesProvider)
     ..invalidate(billingCustomersProvider(workspaceId))
     ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: 'order-2')));
   await _settle(tester);
