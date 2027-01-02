@@ -5,10 +5,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../core/l10n/context_l10n.dart';
-import '../../../../../core/time/workspace_time.dart';
 import '../../../../../core/ui/dropdown_field.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../domain/booking_gate.dart';
+import '../../../domain/picked_time.dart';
 import '../../../domain/reservation_repository.dart';
 import '../booking_sheet_parts.dart';
 
@@ -19,16 +19,6 @@ String seriesPatternLabel(AppLocalizations l10n, SeriesPattern? pattern) => swit
       SeriesPattern.weekdays => l10n.repeatWeekdays,
       SeriesPattern.weekly => l10n.repeatWeekly,
     };
-
-/// The last moment at which a repeat may begin a booking: on the day [until] stands on, at the time of day [start] begins.
-/// A repeat runs until a day, that day included, while the series is made by comparing instants: a day taken as its
-/// midnight would leave out the booking of that day, and so would the proposed day once the start was moved later.
-DateTime seriesLastStart(DateTime until, DateTime start) {
-  final day = WorkspaceTime.dateOf(until), time = WorkspaceTime.wall(start);
-  // what a wall clock does not show of the start, its seconds, still counts when instants are compared
-  final withinMinute = Duration(microseconds: start.microsecondsSinceEpoch % Duration.microsecondsPerMinute);
-  return WorkspaceTime.at(day.year, day.month, day.day, time.hour, time.minute).add(withinMinute);
-}
 
 /// The repeat of a booking and the last day it runs to.
 class BookingRepeatOptions extends StatelessWidget {
@@ -76,7 +66,7 @@ class BookingRepeatOptions extends StatelessWidget {
             first: first,
             lastDays: maxSeriesDays ?? seriesDaysWhenUnread,
             // a picked date is a day of the business, not a midnight of the device
-            onPicked: (d) => onChanged((pattern: pattern, until: WorkspaceTime.at(d.year, d.month, d.day))),
+            onPicked: (d) => onChanged((pattern: pattern, until: pickedInstantAt(d, 0, 0))),
           ),
       ],
     );

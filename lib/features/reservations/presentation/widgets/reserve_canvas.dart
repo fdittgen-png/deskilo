@@ -13,6 +13,7 @@ import '../../../plan/presentation/widgets/plan_canvas.dart';
 import '../../../plan/presentation/widgets/seat_photos.dart';
 import '../../../profile/domain/profile.dart';
 import '../../domain/reservation.dart';
+import '../../domain/seat_state_logic.dart' show withoutStaysLeft;
 import '../../domain/space_code.dart';
 import '../../providers/reservation_providers.dart' show placeClassSpansProvider;
 // The plan's and the workspace's types and providers, through the seat actions' one door to the other features.
@@ -69,14 +70,8 @@ class ReserveCanvas extends ConsumerWidget {
   final ReserveFocus focus;
   final void Function(Seat seat) onSeatTap;
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final names = ref.watch(memberNamesProvider).value ?? const {};
-    final myMemberId = ref.watch(myMemberProvider).value?.id;
-    final now = ref.watch(clockProvider).now();
-    final seatDayOn = ref
-        .watch(enabledFeaturesSyncProvider)
-        .contains(WorkspaceFeature.seatDayTimeline);
+  /// The photo of the person on each seat, among the bookings [standing] in the window; none while the photos are off.
+  Map<String, String> _photoPaths(WidgetRef ref, List<Reservation> standing) {
     // #620 — occupant profile photos on every map, kiosk or not.
     final photosOn = ref
         .watch(enabledFeaturesSyncProvider)
@@ -87,24 +82,34 @@ class ReserveCanvas extends ConsumerWidget {
     };
     final memberProfiles =
         ref.watch(memberProfilesProvider).value ?? const <String, Profile>{};
+    if (!photosOn) return const {};
+    return {
+      for (final seat in plan.seats)
+        if (occupantOnSeat(
+              plan: plan,
+              seat: seat,
+              reservations: standing,
+              from: window.start,
+              to: window.end,
+            )?.memberId
+            case final occupantMemberId?)
+          if (memberUserIds[occupantMemberId] case final userId?)
+            if (memberProfiles[userId]?.avatarPath case final path? when path.isNotEmpty)
+              seat.id: path,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final names = ref.watch(memberNamesProvider).value ?? const {};
+    final myMemberId = ref.watch(myMemberProvider).value?.id;
+    final now = ref.watch(clockProvider).now();
+    final standing = withoutStaysLeft(reservations, from: window.start, to: window.end, now: now);
+    final seatDayOn = ref
+        .watch(enabledFeaturesSyncProvider)
+        .contains(WorkspaceFeature.seatDayTimeline);
     return SeatPhotoLoader(
-      seatPhotoPaths: !photosOn
-          ? const {}
-          : {
-              for (final seat in plan.seats)
-                if (occupantOnSeat(
-                      plan: plan,
-                      seat: seat,
-                      reservations: reservations,
-                      from: window.start,
-                      to: window.end,
-                      now: now,
-                    )?.memberId
-                    case final occupantMemberId?)
-                  if (memberUserIds[occupantMemberId] case final userId?)
-                    if (memberProfiles[userId]?.avatarPath case final path? when path.isNotEmpty)
-                      seat.id: path,
-            },
+      seatPhotoPaths: _photoPaths(ref, standing),
       builder: (context, seatPhotos) => PlanCanvas(
         officePalette: ref.watch(workspaceOfficePaletteProvider),
         seatPhotos: seatPhotos,
@@ -147,14 +152,19 @@ class ReserveCanvas extends ConsumerWidget {
         // Presence dots: same rule as the directory and Plan tab.
         onlineSeatIds: onlineSeatIdsFor(
           plan: plan,
-          reservations: reservations,
+          reservations: standing,
           members: ref.watch(workspaceMembersProvider).value ?? const [],
           profiles: ref.watch(memberProfilesProvider).value ?? const {},
           window: (from: window.start, to: window.end, now: now),
           onlineWindow: ref.watch(directoryWindowsProvider).onlineWindow,
         ),
-        presentSeatIds: presentSeatIdsFor(plan: plan, reservations: reservations, memberId: myMemberId,
-            from: window.start, to: window.end, now: now),
+        presentSeatIds: presentSeatIdsFor(
+          plan: plan,
+          reservations: standing,
+          memberId: myMemberId,
+          from: window.start,
+          to: window.end,
+        ),
         deskOpacity:
             ref.watch(currentWorkspaceProvider).value?.deskOpacityFraction ?? 1,
         background: ref.watch(levelBackgroundProvider(level.id)).value,
@@ -166,11 +176,10 @@ class ReserveCanvas extends ConsumerWidget {
         },
         seatStates: withClassSeats(_holdsIn(context, ref, plan, window).seats, seatStatesFor(
           plan: plan,
-          reservations: reservations,
+          reservations: standing,
           myMemberId: myMemberId,
           from: window.start,
           to: window.end,
-          now: now,
           dayOpen: dayOpen,
         )),
         // #575 — the day-phase rings on the hub's plan too.
@@ -197,11 +206,10 @@ class ReserveCanvas extends ConsumerWidget {
             seat.id: occupantLabelFor(
               plan: plan,
               seat: seat,
-              reservations: reservations,
+              reservations: standing,
               names: names,
               from: window.start,
               to: window.end,
-              now: now,
             ),
         },
         // #462: the room/table itself reads reserved, with the

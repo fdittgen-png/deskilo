@@ -339,6 +339,10 @@ class SeatListView extends ConsumerWidget {
     ].join(' · ');
   }
 
+  /// The bookings that hold a place in the browsed window up to [windowEnd]: a seat left early is free again.
+  List<Reservation> _standing(WidgetRef ref, DateTime windowEnd) =>
+      withoutStaysLeft(reservations, from: at, to: windowEnd, now: ref.watch(clockProvider).now());
+
   Widget _seatRow(
     BuildContext context,
     WidgetRef ref,
@@ -350,7 +354,6 @@ class SeatListView extends ConsumerWidget {
     final words = l10n;
     final timeFormat = ref.watch(appFormatProvider); // #1150
     final myMemberId = ref.watch(myMemberProvider).value?.id;
-    final now = ref.watch(clockProvider).now();
         // Browsing (#184): the row mirrors the canvas — occupancy over the
         // whole window, instant-based in live mode. Closed day (#186):
         // every row muted like the canvas, tap gated in [_onSeatTap].
@@ -368,11 +371,10 @@ class SeatListView extends ConsumerWidget {
                 : seatStateInRange(
                     plan: plan,
                     seat: seat,
-                    reservations: reservations,
+                    reservations: _standing(ref, windowEnd),
                     myMemberId: myMemberId,
                     from: at,
                     to: windowEnd,
-                    now: now,
                   );
         final covering = windowEnd == null
             ? reservationOnSeatAt(
@@ -384,10 +386,9 @@ class SeatListView extends ConsumerWidget {
             : reservationOnSeatInRange(
                 plan: plan,
                 seat: seat,
-                reservations: reservations,
+                reservations: _standing(ref, windowEnd),
                 from: at,
                 to: windowEnd,
-                now: now,
               );
         final until = covering == null
             ? null

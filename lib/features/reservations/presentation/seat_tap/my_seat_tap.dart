@@ -86,7 +86,7 @@ Future<void> openMySeat(
     final repeats = mine.seriesId != null;
     scopeOfCancel = goAhead.asked && !repeats
         ? CancelScope.thisOne
-        : await askCancelScope(context, ref, mine, repeats: repeats);
+        : await CancelScopeQuestion.ask(context, ref, mine, repeats: repeats);
     if (scopeOfCancel == null || !context.mounted) return;
   }
   // #1881 — the attempt before the command, its real answer after.

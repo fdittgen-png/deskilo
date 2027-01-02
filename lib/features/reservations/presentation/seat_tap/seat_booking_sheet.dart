@@ -224,11 +224,10 @@ bool Function(DateTime start, DateTime end)? _overlapsOf(
           seatStateInRange(
             plan: seatPlan,
             seat: at.seat,
-            reservations: at.reservations,
+            reservations: withoutStaysLeft(at.reservations, from: start, to: end, now: now),
             myMemberId: myMemberId,
             from: start,
             to: end,
-            now: now,
           ) !=
           SeatState.free;
 

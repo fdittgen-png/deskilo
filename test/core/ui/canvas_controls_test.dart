@@ -119,9 +119,8 @@ void main() {
     final left = controller.value.getTranslation().x;
     expect(left, greaterThanOrEqualTo(0));
     expect(left + bounds.width * scale, lessThanOrEqualTo(400));
-    await tester.tap(find.byIcon(Icons.remove).first, warnIfMissed: false);
-    await tester.pumpAndSettle();
-    expect(controller.value.entry(0, 0), moreOrLessEquals(scale));
+    // the smallest scale is reached: the button is off
+    expect(tester.widget<InkWell>(find.byKey(const ValueKey('canvas-zoom-out'))).onTap, isNull);
   });
 
   testWidgets('no fitBounds leaves the transform at identity', (tester) async {

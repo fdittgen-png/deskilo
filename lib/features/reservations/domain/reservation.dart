@@ -163,17 +163,8 @@ sealed class Reservation with _$Reservation implements SystemStamped {
   /// day-end sweep on the very next read (0075), and used to vanish
   /// right after its success message. Decisions about a new booking
   /// stay on [coversRange] and the server.
-  ///
-  /// With [now], a window that is running ends for a completed stay at the
-  /// moment of leaving: the person is gone and the place is free, while the
-  /// same stay goes on being shown in a window that is over.
-  bool holdsRange(DateTime from, DateTime to, {DateTime? now}) =>
+  bool holdsRange(DateTime from, DateTime to) =>
       held &&
-      !(now != null &&
-          status == ReservationStatus.completed &&
-          !now.isBefore(from) &&
-          now.isBefore(to) &&
-          !heldUntil.isAfter(now)) &&
       startsAt.isBefore(heldUntil) &&
       from.isBefore(heldUntil) &&
       startsAt.isBefore(to);

@@ -17,6 +17,12 @@ import 'kit/kit_metrics.dart';
 import 'me_kit/me_tokens.dart';
 import 'open_modal.dart';
 
+/// The button of a notice that takes back what was done. Its notice stays when the page is left or covered: the way back
+/// must not go before its time.
+class UndoAction extends SnackBarAction {
+  const UndoAction({super.key, super.textColor, required super.label, required super.onPressed});
+}
+
 /// The colours of a notice, the mark before its message, and its width where
 /// it does not take the window's, and a small line under the message; without one, a notice has the theme's
 /// default look.
@@ -48,7 +54,7 @@ typedef _Look = ({
 /// way out (`wayOut`) waits until the person follows it, closes it, or the
 /// next notice takes its place. A notice belongs to its page: it goes when the
 /// person opens another, and when a dialog or a sheet opens over the page, whose
-/// buttons it would cover. One that offers an undo (`undo`) stays in both cases, and a
+/// buttons it would cover. One that offers an [UndoAction] stays in both cases, and a
 /// refusal with its way out goes with its page only if it says so (`ofPage`).
 /// A bar that comes in at the end of
 /// the page while a notice stands there goes under it: the notice moves up.
@@ -126,8 +132,6 @@ abstract final class AppSnack {
     /// On a wide window no wider than a sentence needs, for a page that is
     /// itself under a bar across the window (the Demo).
     bool narrow = false,
-    /// Whether [action] takes back what was done: the notice then stays when the page is left.
-    bool undo = false,
   }) {
     final brightness = Theme.of(context).brightness;
     final foreground = AppStatusColors.onSuccessOf(brightness);
@@ -143,7 +147,6 @@ abstract final class AppSnack {
       ),
       replace: replace,
       actions: [?secondaryAction, ?action],
-      undo: undo,
     );
   }
 
@@ -159,10 +162,8 @@ abstract final class AppSnack {
     SnackBarAction? action,
     RefusalAction? wayOut,
     bool ofPage = false,
-    /// As in [success].
-    bool undo = false,
   }) {
-    final notice = _show(context, text, replace: replace, actions: [?action], wayOut: wayOut, undo: undo);
+    final notice = _show(context, text, replace: replace, actions: [?action], wayOut: wayOut);
     if (wayOut != null && (ofPage || wayOut.ofPage)) _goesWithPage(context, notice);
   }
 
@@ -179,7 +180,6 @@ abstract final class AppSnack {
     required bool replace,
     List<SnackBarAction> actions = const [],
     RefusalAction? wayOut,
-    bool undo = false,
   }) {
     assert(actions.isEmpty || wayOut == null, 'a way out is the only button of its notice');
     final messenger = ScaffoldMessenger.of(context);
@@ -208,7 +208,7 @@ abstract final class AppSnack {
     notice = _Notice(
       messenger,
       waits: waits,
-      undo: undo,
+      undo: actions.any((action) => action is UndoAction),
       above: (bar) => SnackBar(
         persist: waits,
         onVisible: () => notice.seen = true,
@@ -226,7 +226,7 @@ abstract final class AppSnack {
       ),
     );
     _raise(notice);
-    if (!waits && !undo) _goesWithPage(context, notice);
+    if (!waits && !notice.undo) _goesWithPage(context, notice);
     return notice;
   }
 

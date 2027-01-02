@@ -256,6 +256,8 @@ class _BookingSheetState extends State<BookingSheet> {
   bool get _hoursWalkUp => _walkUp &&
       widget.granularity == BookingGranularity.hours;
   bool get _showRepeat => !_walkUp && !_forOther && widget.allowSeries;
+  /// The switch beside a running window. Nobody is checked in for somebody else: they are not at the desk, and may decline.
+  bool get _offersCheckIn => _liveWindow && !_offerModes && !_forOther;
   bool get _offerModes => widget.walkUpOption != null && !_forOther;
 
   @override
@@ -317,8 +319,7 @@ class _BookingSheetState extends State<BookingSheet> {
                   // recorder-key-exempt: a section, not a control; its dropdown and date tile carry their keys
                   maxSeriesDays: widget.maxSeriesDays, onChanged: _setRepeat),
             _seriesPreview(),
-            // nobody is checked in for somebody else: they are not at the desk, and may decline
-            if (_liveWindow && !_offerModes && !_forOther) _checkInSwitch(l10n),
+            if (_offersCheckIn) _checkInSwitch(l10n),
             if (widget.seatId != null) BookingRateOption(seatId: widget.seatId!),
             if (widget.allowBlocking)
               BookingManagementOptions(onBlock: () => Navigator.of(context).pop(
@@ -369,7 +370,7 @@ class _BookingSheetState extends State<BookingSheet> {
                   ? null
                   : () => Navigator.of(context).pop(
                 BookingChoice(
-                  checkInNow: _liveWindow && !_offerModes && !_forOther && _checkInNow,
+                  checkInNow: _offersCheckIn && _checkInNow,
                   walkUp: _walkUp,
                   _start,
                   _end,

@@ -30,7 +30,7 @@ Future<GoRouter> _pump(WidgetTester tester) async {
 
 BuildContext _at(GoRouter router) => router.routerDelegate.navigatorKey.currentContext!;
 
-final _undo = SnackBarAction(label: 'Undo', onPressed: () {});
+final _undo = UndoAction(label: 'Undo', onPressed: () {});
 
 void main() {
   /// Opens another page and gives the message raised before it time to go.
@@ -58,7 +58,7 @@ void main() {
 
     testWidgets('a message with an undo stays when $name opens', (tester) async {
       final router = await _pump(tester);
-      AppSnack.info(_at(router), 'removed', action: _undo, undo: true);
+      AppSnack.info(_at(router), 'removed', action: _undo);
       await tester.pumpAndSettle();
       await go(tester, router);
       expect(find.text('removed'), findsOneWidget);

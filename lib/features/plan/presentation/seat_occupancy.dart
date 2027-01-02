@@ -19,14 +19,13 @@ String _firstNameOf(String name) => name.split(' ').firstOrNull ?? name;
 
 /// The reservation holding [seat] over the browsed window: at the instant
 /// [from] when [to] is null (walk-up "now" browsing), else anywhere within
-/// `[from, to)`. [now] frees a seat that was left early in the running window.
+/// `[from, to)`.
 Reservation? occupantOnSeat({
   required FloorPlan plan,
   required Seat seat,
   required List<Reservation> reservations,
   required DateTime from,
   DateTime? to,
-  DateTime? now,
 }) =>
     to == null
         ? reservationOnSeatAt(
@@ -41,7 +40,6 @@ Reservation? occupantOnSeat({
             reservations: reservations,
             from: from,
             to: to,
-            now: now,
           );
 
 /// The seats [memberId] has checked in on within the window: their own seat reads the same booked and taken otherwise.
@@ -50,11 +48,10 @@ Set<String> presentSeatIdsFor({
   required List<Reservation> reservations,
   required String? memberId,
   required DateTime from,
-  required DateTime now,
   DateTime? to,
 }) => {
   for (final seat in plan.seats)
-    if (occupantOnSeat(plan: plan, seat: seat, reservations: reservations, from: from, to: to, now: now) case final r?
+    if (occupantOnSeat(plan: plan, seat: seat, reservations: reservations, from: from, to: to) case final r?
         when r.memberId == memberId && r.status == ReservationStatus.checkedIn)
       seat.id,
 };
@@ -67,7 +64,6 @@ String occupantLabelFor({
   required Map<String, String> names,
   required DateTime from,
   DateTime? to,
-  DateTime? now,
 }) {
   final r = occupantOnSeat(
     plan: plan,
@@ -75,7 +71,6 @@ String occupantLabelFor({
     reservations: reservations,
     from: from,
     to: to,
-    now: now,
   );
   if (r == null) return '';
   return _firstNameOf(names[r.memberId] ?? '');
@@ -136,7 +131,6 @@ Map<String, SeatState> seatStatesFor({
   required String? myMemberId,
   required DateTime from,
   DateTime? to,
-  DateTime? now,
   bool dayOpen = true,
 }) =>
     {
@@ -158,7 +152,6 @@ Map<String, SeatState> seatStatesFor({
                     myMemberId: myMemberId,
                     from: from,
                     to: to,
-                    now: now,
                   ),
     };
 

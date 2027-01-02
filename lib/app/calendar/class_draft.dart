@@ -255,8 +255,7 @@ Future<void> discardClassDraft(
   AppSnack.info(
     context,
     l10n.sessionPlannerDraftEmpty,
-    undo: true,
-    action: SnackBarAction(
+    action: UndoAction(
       label: l10n.shortcutUndo,
       onPressed: () async => show((await commands.replace(workspaceId, draft, changes)).refusal),
     ),

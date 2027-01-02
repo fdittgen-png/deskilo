@@ -1607,6 +1607,7 @@ Map<String, _Getter> _part2() => {
   'bookRolePurchasesGoods': (l) => l.bookRolePurchasesGoods,
   'bookRoleRevenueGoods': (l) => l.bookRoleRevenueGoods,
   'bookingMembershipPaused': (l) => l.bookingMembershipPaused,
+  'bookingOutsideHoursCounts': (l) => l.bookingOutsideHoursCounts,
   'bookingRecoveryNotCommitted': (l) => l.bookingRecoveryNotCommitted,
   'businessExampleVatRegistered': (l) => l.businessExampleVatRegistered,
   'businessKindNoChange': (l) => l.businessKindNoChange,
@@ -9010,6 +9011,8 @@ Map<String, _Getter> _part12() => {
   'bookReportTotal': (l) => l.bookReportTotal,
   'bookRoleWriteOff': (l) => l.bookRoleWriteOff,
   'bookSaveFailed': (l) => l.bookSaveFailed,
+  'bookingOutsideHoursFree': (l) => l.bookingOutsideHoursFree,
+  'bookingOutsideHoursUnlessBooked': (l) => l.bookingOutsideHoursUnlessBooked,
   'bookingRecoveryResume': (l) => l.bookingRecoveryResume,
   'bookingRentedFloorClosed': (l) => l.bookingRentedFloorClosed,
   'buildingPlaceOwesWhy': (l) => l.buildingPlaceOwesWhy,
@@ -10394,6 +10397,7 @@ Map<String, _Getter> _part13() => {
 };
 
 Map<String, _Getter> _part14() => {
+  'a11ySeatMinePresent': (l) => l.a11ySeatMinePresent,
   'absenceKindMissing': (l) => l.absenceKindMissing,
   'accessoriesName': (l) => l.accessoriesName,
   'accountingExportsBy': (l) => l.accountingExportsBy,

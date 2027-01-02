@@ -11,7 +11,6 @@ import '../../../../core/settings/booking_windows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/time/clock.dart';
-import '../../../../core/time/workspace_time.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -239,7 +238,7 @@ class SpaceActFormState extends State<SpaceActForm> {
     final picked = await showAppTimePicker(
       context: context,
       // the clock of the business, which the picked time is read on below
-      initialTime: TimeOfDay.fromDateTime(WorkspaceTime.wall(base)),
+      initialTime: TimeOfDay.fromDateTime(businessClockFormatOf(context).wall(base)),
     );
     if (picked == null || !mounted) return;
     final now = widget.clock.now();
@@ -249,7 +248,7 @@ class SpaceActFormState extends State<SpaceActForm> {
     // #1082 — on the WORKSPACE clock. A bare DateTime here is the
     // device's, and it was then compared against `now` and assigned to
     // `_start`/`_end`, which are workspace instants.
-    var at = pickedInstantAt(WorkspaceTime.dateOf(now), minutes ~/ 60, minutes % 60);
+    var at = pickedInstantAt(businessClockFormatOf(context).wall(now), minutes ~/ 60, minutes % 60);
     _choose(() {
       if (isStart) {
         if (at.isBefore(now)) at = now;
@@ -403,7 +402,7 @@ class SpaceActFormState extends State<SpaceActForm> {
                         : () => _pickTime(isStart: true),
                     label: Text(
                       l10n.planFromTermTime(lexiconText(context, key: 'planFromLabel', fallback: l10n.planFromLabel),
-                          format.wallTime(WorkspaceTime.wall(_start))),
+                          businessClockFormatOf(context).time(_start)),
                     ),
                   ),
                 ),
@@ -415,7 +414,7 @@ class SpaceActFormState extends State<SpaceActForm> {
                     onPressed: () => _pickTime(isStart: false),
                     label: Text(
                       l10n.planToTime(
-                          format.wallTime(WorkspaceTime.wall(_end))),
+                          businessClockFormatOf(context).time(_end)),
                     ),
                   ),
                 ),

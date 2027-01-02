@@ -40,11 +40,10 @@ SeatState tappedSeatState(
     : seatStateInRange(
         plan: plan,
         seat: at.seat,
-        reservations: at.reservations,
+        reservations: withoutStaysLeft(at.reservations, from: at.window.start, to: at.window.end, now: now),
         myMemberId: myMemberId,
         from: at.window.start,
         to: at.window.end,
-        now: now,
       );
 
 /// #814 — what the gate refuses before the booking sheet opens for [booked],

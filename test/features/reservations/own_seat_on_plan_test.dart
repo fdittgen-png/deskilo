@@ -3,9 +3,10 @@
 // What a person does with their own seat on the plan: a cancellation is asked about with the seat and the day, and is
 // confirmed; arriving and leaving are said; a seat that was left early is free from that moment, on the plan and in the
 // form.
-import 'package:deskilo/core/theme/seat_state_colors.dart';
 import 'package:deskilo/features/plan/presentation/widgets/plan_canvas.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/features/reservations/domain/seat_state_logic.dart';
+import 'package:deskilo/features/reservations/presentation/widgets/cancel_question.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -25,7 +26,10 @@ Reservation _mine({ReservationStatus status = ReservationStatus.reserved, DateTi
   seriesId: series,
 );
 
-final _question = find.byKey(const ValueKey('reservation-cancel-question'));
+final _question = find.descendant(
+  of: find.byType(CancelScopeQuestion),
+  matching: find.byKey(const ValueKey('reservation-cancel-question')),
+);
 
 /// Opens the sheet of the seat on the plan.
 Future<void> _tapSeat(WidgetTester tester) async {
@@ -104,7 +108,7 @@ void main() {
   test('a completed stay stays a past presence in a window that is over', () {
     final left = kTestNow.subtract(const Duration(minutes: 30));
     final stay = _mine(status: ReservationStatus.completed, left: left);
-    bool held(DateTime from, DateTime to) => stay.holdsRange(from, to, now: kTestNow);
+    bool held(DateTime from, DateTime to) => withoutStaysLeft([stay], from: from, to: to, now: kTestNow).isNotEmpty;
     expect(held(kTestNow.subtract(const Duration(hours: 1)), kTestNow.add(const Duration(hours: 1))), isFalse);
     expect(held(kTestNow.subtract(const Duration(hours: 1)), kTestNow.subtract(const Duration(minutes: 10))), isTrue);
   });

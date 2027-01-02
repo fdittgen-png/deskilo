@@ -70,8 +70,7 @@ Future<MySeatAction?> showMySeatSheet(
               // opening time two lines up already reads that way.
               '${appFormatOf(context).shortDate(mine.startsAt)}, '
               '${appFormatOf(context).time(mine.startsAt)}'
-              ' – '
-              '${appFormatOf(context).time(mine.endsAt)}',
+              ' – ${appFormatOf(context).time(mine.endsAt)}',
             ),
           ),
           if (mine.status == ReservationStatus.checkedIn)
