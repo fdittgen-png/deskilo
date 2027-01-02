@@ -29,6 +29,7 @@ import '../domain/session_booking.dart' show SessionBookingAnswer;
 import '../providers/session_booking_providers.dart';
 import '../providers/session_desk_customer_providers.dart' show deskCustomersProvider;
 import '../providers/session_roster_providers.dart' show rosterDayProvider;
+import 'appointment_refusal_text.dart';
 import 'session_client_picker.dart';
 
 /// Where the desk opens the picker: the practitioner and the day of the free time tapped on the grid, and the instant
@@ -394,7 +395,7 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
         }
       case SessionCommandRefused(:final error):
         _pick(() {}, next: nextFreeTimesOf(refusalCodeOf(error).details));
-        AppSnack.error(context, knownRefusalText(l10n, error) ?? l10n.sessionBookingFailed);
+        AppSnack.error(context, appointmentRefusalText(l10n, error));
       case SessionCommandLost():
         _pick(() {}, time: time);
         AppSnack.error(

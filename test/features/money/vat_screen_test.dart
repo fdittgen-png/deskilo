@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/text/text_limits.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -52,6 +53,19 @@ void main() {
 
     expect(find.byKey(const ValueKey('vat-empty')), findsOneWidget);
     expect(find.byKey(const ValueKey('vat-rate-label-0')), findsNothing);
+  });
+
+  testWidgets('without VAT the page says that the kept rates are not used, with VAT what they do', (tester) async {
+    final en = AppLocalizationsEn();
+    for (final regime in ['exempt', 'vat_registered']) {
+      final workspace = FakeWorkspaceRepository.withWorkspace();
+      workspace.workspaces[0] = workspace.workspaces[0].copyWith(vatRegime: regime);
+      await pumpVat(tester, workspace: workspace);
+      final charges = regime == 'vat_registered';
+      expect(find.text(en.vatIntro), charges ? findsOneWidget : findsNothing);
+      expect(find.text(en.vatIntroNotCharged), charges ? findsNothing : findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
   });
 
   testWidgets(

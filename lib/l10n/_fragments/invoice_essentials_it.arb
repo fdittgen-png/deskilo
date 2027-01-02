@@ -35,7 +35,7 @@
   "invoiceMissingSellerCountry": "Il paese dell'attività deve essere uno Stato membro dell'Unione europea, il Regno Unito, la Svizzera o il Canada per emettere qui — gli altri paesi si emettono fuori dall'app",
   "invoiceMissingVatRate": "Un'aliquota IVA in vigore per l'aliquota predefinita dell'attività (altrimenti si fatturerebbe lo 0 %)",
   "invoiceMissingVatZeroLine": "Un'aliquota IVA per ogni addebito: un addebito è fatturato allo 0 % senza esportazione, esenzione o inversione contabile che lo spieghi",
-  "invoiceMissingVatNotRegistered": "Nessuna IVA sulle righe: l'attività non applica l'IVA, ma un'aliquota è impostata sull'abbonamento o su un accessorio",
+  "invoiceMissingVatNotRegistered": "L'attività non applica l'IVA, ma un importo di questa fattura è stato registrato con l'IVA",
   "invoiceMissingVatTreatment": "Le fatture con inversione contabile, di esportazione o esenti devono essere verificate ed emesse fuori dall’app con il proprio commercialista. Gli estratti conto restano disponibili.",
   "invoiceExternalIssuingTitle": "Emetti questa fattura fuori dall’app",
   "invoiceMissingSellerTaxNumber": "La partita IVA o il codice fiscale dell'attività (il campo di registrazione riporta il numero fiscale)",
@@ -121,5 +121,6 @@
   "sellerFactsRequired": "Le Sue fatture devono indicarlo.",
   "sellerFactsAnswerRequired": "Scelga una delle tre risposte.",
   "sellerFactsVatIdFormat": "Non sembra una partita IVA: controlli le lettere e le cifre.",
-  "sellerFactsRegistrationIfAny": "Lo lasci vuoto se la Sua organizzazione non ha un numero."
+  "sellerFactsRegistrationIfAny": "Lo lasci vuoto se la Sua organizzazione non ha un numero.",
+  "invoiceMissingLineChargedVat": "la riga {number} è stata registrata con {rate} di IVA"
 }

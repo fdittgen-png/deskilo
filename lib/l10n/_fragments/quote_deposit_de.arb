@@ -20,5 +20,7 @@
   "quoteDepositPaidOn": "Bezahlt am {date}.",
   "quoteDepositPaid": "Bezahlt.",
   "quoteDepositCredited": "Davon wurden {amount} gutgeschrieben.",
-  "quoteDepositInvoiceRest": "Den Rest berechnen"
+  "quoteDepositInvoiceRest": "Den Rest berechnen",
+  "quoteDepositIntroNoVat": "Die Anzahlung bekommt eine eigene Rechnung. Ist sie bezahlt, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.",
+  "quoteDepositAmountNoVat": "Betrag der Anzahlung"
 }

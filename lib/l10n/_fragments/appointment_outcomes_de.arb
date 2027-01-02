@@ -20,5 +20,6 @@
   "appointmentMoved": "Ihr Termin wurde verschoben. Seine Anzahlung und sein Preis gehen mit.",
   "meCommitmentKindAppointment": "Termin",
   "refusalSessionAppointmentNotMovable": "Nur eine bevorstehende Buchung kann verschoben werden.",
-  "refusalSessionAppointmentTooLate": "Die kostenlose Stornierung ist vorbei, deshalb kann diese Buchung nicht mehr verschoben werden."
+  "refusalSessionAppointmentTooLate": "Die kostenlose Stornierung ist vorbei, deshalb kann diese Buchung nicht mehr verschoben werden.",
+  "appointmentCannotInvoice": "Nichts wurde gebucht: Der Betrieb kann die Rechnung der Anzahlung nicht ausstellen. {facts}."
 }

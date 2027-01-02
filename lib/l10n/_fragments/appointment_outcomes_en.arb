@@ -101,5 +101,14 @@
   "refusalSessionAppointmentTooLate": "Its free cancellation has ended, so this booking can no longer be moved.",
   "@refusalSessionAppointmentTooLate": {
     "description": "#3637 a move refused: too late"
+  },
+  "appointmentCannotInvoice": "Nothing was booked: the business cannot issue the invoice of the deposit. {facts}.",
+  "@appointmentCannotInvoice": {
+    "description": "Why an appointment with a deposit was not booked: the server could not write the invoice of the deposit; facts names what it lacks",
+    "placeholders": {
+      "facts": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -1783,6 +1783,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appointmentBooked => 'Votre rendez-vous est réservé.';
 
   @override
+  String appointmentCannotInvoice(String facts) {
+    return 'Rien n\'a été réservé : l\'établissement ne peut pas émettre la facture de l\'acompte. $facts.';
+  }
+
+  @override
   String get appointmentConfirm => 'Réserver';
 
   @override
@@ -19501,6 +19506,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'En automatique, c’est le numéro du pays où vont les marchandises, sinon le premier du client.';
 
   @override
+  String get documentVatNotApplicable => 'TVA non applicable';
+
+  @override
   String documentVatRateLine(String rate, String amount) {
     return 'TVA $rate : $amount';
   }
@@ -19588,6 +19596,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get draftTotalOpen => 'Total dès que chaque ligne a un prix';
+
+  @override
+  String draftTotalSoFar(String amount) {
+    return 'Total : $amount';
+  }
 
   @override
   String get dsfinvkAttach => 'Joindre l\'export du fournisseur de la TSE';
@@ -33194,6 +33207,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le fondement légal de l\'exonération de TVA';
 
   @override
+  String invoiceMissingLineChargedVat(String number, String rate) {
+    return 'la ligne $number a été enregistrée avec $rate de TVA';
+  }
+
+  @override
   String get invoiceMissingNationalCurrency =>
       'La TVA dans la monnaie nationale : un vendeur d\'un État membre hors zone euro facture ici la TVA dans sa propre monnaie (art. 230 de la directive TVA)';
 
@@ -33263,7 +33281,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoiceMissingVatNotRegistered =>
-      'Aucune TVA sur les lignes : l\'entreprise ne facture pas la TVA, mais un taux est réglé sur l\'abonnement ou un accessoire';
+      'L\'entreprise ne facture pas la TVA, mais un montant de cette facture a été enregistré avec de la TVA';
 
   @override
   String get invoiceMissingVatRate =>
@@ -54986,6 +55004,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmountNoVat => 'Montant de l\'acompte';
+
+  @override
   String get quoteDepositAmountRefused =>
       'Saisissez un montant supérieur à zéro et inférieur au total.';
 
@@ -55023,6 +55044,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get quoteDepositIntro =>
       'L\'acompte fait l\'objet de sa propre facture, avec sa TVA. Une fois payé, il est déduit de la facture finale. Rien n\'est émis avant votre confirmation.';
+
+  @override
+  String get quoteDepositIntroNoVat =>
+      'L\'acompte fait l\'objet de sa propre facture. Une fois payé, il est déduit de la facture finale. Rien n\'est émis avant votre confirmation.';
 
   @override
   String get quoteDepositInvoiceRest => 'Facturer le reste';
@@ -87074,6 +87099,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get vatIntro =>
       'Dans DesKilo les prix sont TTC. Ajouter des taux ne change rien à ce que les membres paient : la taxe est extraite du prix déjà facturé et affichée sur la facture.';
+
+  @override
+  String get vatIntroNotCharged =>
+      'Votre entreprise ne facture pas la TVA : aucun devis, aucune facture ni aucun reçu n\'utilise ces taux. Ils sont conservés pour le jour où vous la facturerez.';
 
   @override
   String get vatKeptRate =>

@@ -16,6 +16,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/order_next_step.dart';
+import '../../providers/credit_providers.dart' show businessChargesVatProvider;
 import '../engagements/follow_line_button.dart';
 import '../quote_print.dart';
 import '../standalone/line_facts.dart';
@@ -28,7 +29,7 @@ import 'quote_text.dart';
 
 /// Who the offer is for, how much it comes to once sent, and where it
 /// stands: the state is said here and nowhere else on the page.
-class QuoteSummaryCard extends StatelessWidget {
+class QuoteSummaryCard extends ConsumerWidget {
   const QuoteSummaryCard({super.key, required this.workspaceId, required this.quote, this.customer, this.next});
 
   /// The business whose document it is.
@@ -43,7 +44,7 @@ class QuoteSummaryCard extends StatelessWidget {
   final String? customer;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final quiet = TextStyle(color: theme.colorScheme.onSurfaceVariant);
@@ -89,7 +90,11 @@ class QuoteSummaryCard extends StatelessWidget {
               key: const ValueKey('quote-amendment'),
             ),
             if (next.missing.isEmpty)
-              Text(draftNetText(context, next.lines), key: const ValueKey('quote-amendment-net'), style: quiet),
+              Text(
+                draftNetText(context, next.lines, chargesVat: ref.watch(businessChargesVatProvider)),
+                key: const ValueKey('quote-amendment-net'),
+                style: quiet,
+              ),
           ],
           if (next case final step?)
             Text(

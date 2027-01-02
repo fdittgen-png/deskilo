@@ -5,6 +5,8 @@
 // checks switch on it. A key's prefix still says whose fact it is
 // (`seller_`, `buyer_`, `vat_`), so a key from a newer server that this app
 // does not know is shown as its own text and still counted on the right side.
+///
+/// A line that was recorded with VAT by a business that charges none is named beside them ([lineChargedVat]).
 enum InvoiceMissing {
   invoiceFeatureDisabled('invoice_feature_disabled'),
   sellerAddress('seller_address'),
@@ -59,4 +61,13 @@ enum InvoiceMissing {
     }
     return unknown;
   }
+}
+
+final _chargedLine = RegExp(r'^line_(\d+)_vat_charged:(\d+(?:\.\d+)?)$');
+
+/// [key] read as a line of the invoice that was recorded with VAT (`line_2_vat_charged:5.5`): its place and its rate in
+/// percent; null for any other key.
+({String position, num percent})? lineChargedVat(String key) {
+  final m = _chargedLine.firstMatch(key);
+  return m == null ? null : (position: m.group(1)!, percent: num.parse(m.group(2)!));
 }

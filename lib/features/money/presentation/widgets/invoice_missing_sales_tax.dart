@@ -3,12 +3,13 @@
 // #2362 -- the words for what a seller in the United States is missing before
 // an invoice can be issued (stable server keys, 0434). Every other key is its
 // own text: a key this app does not know is shown as itself.
+import '../../../../core/i18n/rate_format.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/invoice_missing.dart';
 
 /// #1916 — the words for one missing essential (stable server keys, 0365);
 /// #2362 sales tax, #2363 a site outside VAT, #4105 the region (0792), #5113 a
-/// site that is a house (1212).
+/// site that is a house (1212). A line that was recorded with VAT is named with its rate.
 String invoiceMissingLabel(AppLocalizations l10n, String key) =>
     switch (InvoiceMissing.fromWire(key)) {
       InvoiceMissing.salesTaxRateUnset => l10n.invoiceMissingSalesTaxRate,
@@ -43,7 +44,11 @@ String invoiceMissingLabel(AppLocalizations l10n, String key) =>
       InvoiceMissing.buyerTaxId ||
       InvoiceMissing.buyerCapacityUnknown =>
         _buyerMissingLabel(l10n, InvoiceMissing.fromWire(key)),
-      InvoiceMissing.unknown => key,
+      InvoiceMissing.unknown => switch (lineChargedVat(key)) {
+        (:final position, :final percent) =>
+          l10n.invoiceMissingLineChargedVat(position, ratePercentText(percent, locale: l10n.localeName)),
+        null => key,
+      },
     };
 
 /// The business's own missing facts (`seller_*`).

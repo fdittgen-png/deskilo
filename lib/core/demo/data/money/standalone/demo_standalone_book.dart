@@ -146,14 +146,22 @@ class DemoStandaloneBook {
     final rental = demoRentalLines(rentals?.call(), d.subjectMemberId, d.lines);
     missing.addAll(rental.missing);
     final lines = <Map<String, Object?>>[];
+    final untaxed = tax.untaxedCategory(workspaceId);
     for (final (i, l) in rental.lines.indexed) {
+      // a charge recorded with VAT keeps its rate, and no invoice of a business that charges none can carry it
+      if (rental.rates[l.reservationChargeId] case final charged? when untaxed.isNotEmpty && charged > 0) {
+        if (!missing.contains('vat_charged_not_registered')) missing.add('vat_charged_not_registered');
+        missing.add('line_${i + 1}_vat_charged:${'$charged'.replaceFirst(RegExp(r'\.0$'), '')}');
+        continue;
+      }
       final rate = money.vatRates.where((r) => r.id == l.vatRateId).firstOrNull;
       final judged = tax.taxOf(workspaceId, d.subjectMemberId, l);
       if (judged.ask case final ask?) {
         missing.add('line_${i + 1}_${ask.wire}');
         continue;
       }
-      final category = DemoGoodsAbroad.categoryOf(sent, l, rental.lines, judged.vat.category);
+      final kind = DemoGoodsAbroad.categoryOf(sent, l, rental.lines, judged.vat.category);
+      final category = kind == '' ? untaxed : kind;
       if (category == null) {
         missing.add('line_${i + 1}_goods_charge');
         continue;

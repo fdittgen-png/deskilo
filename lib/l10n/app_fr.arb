@@ -811,6 +811,7 @@
   },
   "appointmentAnyone": "N’importe qui",
   "appointmentBooked": "Votre rendez-vous est réservé.",
+  "appointmentCannotInvoice": "Rien n'a été réservé : l'établissement ne peut pas émettre la facture de l'acompte. {facts}.",
   "appointmentConfirm": "Réserver",
   "appointmentConfirmAt": "Réserver {service} le {when}",
   "appointmentDay": "Jour",
@@ -9197,6 +9198,7 @@
   "@documentVatIdHelper": {
     "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
+  "documentVatNotApplicable": "TVA non applicable",
   "documentVatRateLine": "TVA {rate} : {amount}",
   "@documentVatRateLine": {
     "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
@@ -9303,6 +9305,7 @@
   "draftSavedMissing": "Brouillon enregistré. Il manque encore à la ligne {line} : {what}.",
   "draftShowMissing": "Aller au champ",
   "draftTotalOpen": "Total dès que chaque ligne a un prix",
+  "draftTotalSoFar": "Total : {amount}",
   "dsfinvkAttach": "Joindre l'export du fournisseur de la TSE",
   "@dsfinvkAttach": {
     "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
@@ -16327,6 +16330,7 @@
   "@invoiceMissingExemptionReason": {
     "description": "#1916 invoice essentials: invoiceMissingExemptionReason"
   },
+  "invoiceMissingLineChargedVat": "la ligne {number} a été enregistrée avec {rate} de TVA",
   "invoiceMissingNationalCurrency": "La TVA dans la monnaie nationale : un vendeur d'un État membre hors zone euro facture ici la TVA dans sa propre monnaie (art. 230 de la directive TVA)",
   "@invoiceMissingNationalCurrency": {
     "description": "#2356: invoiceMissingNationalCurrency"
@@ -16389,7 +16393,7 @@
   "@invoiceMissingTitle": {
     "description": "#1916 invoice essentials: invoiceMissingTitle"
   },
-  "invoiceMissingVatNotRegistered": "Aucune TVA sur les lignes : l'entreprise ne facture pas la TVA, mais un taux est réglé sur l'abonnement ou un accessoire",
+  "invoiceMissingVatNotRegistered": "L'entreprise ne facture pas la TVA, mais un montant de cette facture a été enregistré avec de la TVA",
   "invoiceMissingVatRate": "Un taux de TVA en vigueur pour le taux par défaut de l'entreprise (sinon 0 % serait facturé)",
   "invoiceMissingVatTreatment": "Les factures en autoliquidation, à l’export ou exonérées doivent être vérifiées et émises hors de l’application avec votre comptable. Les relevés restent disponibles.",
   "invoiceMissingVatZeroLine": "Un taux de TVA pour chaque prestation : une prestation est facturée à 0 % sans export, exonération ni autoliquidation qui l'explique",
@@ -26717,6 +26721,7 @@
   "quoteDecisionNote": "Note : {note}",
   "quoteDepositAmount": "Montant TTC",
   "quoteDepositAmountBelow": "Un acompte est supérieur à zéro et inférieur au total de {amount}.",
+  "quoteDepositAmountNoVat": "Montant de l'acompte",
   "quoteDepositAmountRefused": "Saisissez un montant supérieur à zéro et inférieur au total.",
   "quoteDepositAsk": "Demander un acompte",
   "quoteDepositAsked": "Vous demandez {amount}",
@@ -26735,6 +26740,7 @@
     }
   },
   "quoteDepositIntro": "L'acompte fait l'objet de sa propre facture, avec sa TVA. Une fois payé, il est déduit de la facture finale. Rien n'est émis avant votre confirmation.",
+  "quoteDepositIntroNoVat": "L'acompte fait l'objet de sa propre facture. Une fois payé, il est déduit de la facture finale. Rien n'est émis avant votre confirmation.",
   "quoteDepositInvoiceRest": "Facturer le reste",
   "quoteDepositPaid": "Payé.",
   "quoteDepositPaidOn": "Payé le {date}.",
@@ -42075,6 +42081,7 @@
     "description": "#947 VAT groups: vatGroupZero"
   },
   "vatIntro": "Dans DesKilo les prix sont TTC. Ajouter des taux ne change rien à ce que les membres paient : la taxe est extraite du prix déjà facturé et affichée sur la facture.",
+  "vatIntroNotCharged": "Votre entreprise ne facture pas la TVA : aucun devis, aucune facture ni aucun reçu n'utilise ces taux. Ils sont conservés pour le jour où vous la facturerez.",
   "vatKeptRate": "Un taux encore utilisé par une facture ou un service est conservé, désactivé.",
   "vatLeftOutCount": "{count, plural, one{{count} facture n'est pas dans cette déclaration : TVA {tax}} other{{count} factures ne sont pas dans cette déclaration : TVA {tax}}}",
   "vatLeftOutReason": "{reason, select, input_vat_off{La déduction de la TVA est désactivée pour cette entreprise.} no_rate{Aucun taux de TVA n'est indiqué.} no_share{La part déductible n'est pas indiquée.} tax_not_rate{La TVA ne correspond pas à son taux.} no_exchange_rate{Le taux de change manque.} no_date{Le document n'a pas de date.} other{La TVA n'est pas indiquée.}}",

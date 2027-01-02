@@ -250,7 +250,7 @@ class _PurchasesTable extends StatelessWidget {
   /// What stands above the records and scrolls away with them.
   final Widget above;
 
-  /// Whether the business charges VAT, so that a bill without its VAT is marked.
+  /// Whether the business charges VAT, so that the table has the net and the VAT of a bill and marks one without it.
   final bool asksVat;
 
   /// Whether the person may state the VAT of an approved bill.
@@ -409,8 +409,8 @@ class _PurchasesTable extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
         ),
-        // The first to go: the gross says the amount.
-        RecordColumn(
+        // The first to go: the gross says the amount, and is all there is where the business charges no VAT.
+        if (asksVat) RecordColumn(
           id: 'net',
           label: l.purchaseOrderSummaryNet,
           kind: RecordColumnKind.number,
@@ -419,7 +419,7 @@ class _PurchasesTable extends StatelessWidget {
           flex: 3,
           cell: (_, r) => Text(figure(r, r.doc.netCents)),
         ),
-        RecordColumn(
+        if (asksVat) RecordColumn(
           id: 'vat',
           label: l.vatTitle,
           kind: RecordColumnKind.number,

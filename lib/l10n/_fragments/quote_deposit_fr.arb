@@ -20,5 +20,7 @@
   "quoteDepositPaidOn": "Payé le {date}.",
   "quoteDepositPaid": "Payé.",
   "quoteDepositCredited": "{amount} ont fait l'objet d'un avoir.",
-  "quoteDepositInvoiceRest": "Facturer le reste"
+  "quoteDepositInvoiceRest": "Facturer le reste",
+  "quoteDepositIntroNoVat": "L'acompte fait l'objet de sa propre facture. Une fois payé, il est déduit de la facture finale. Rien n'est émis avant votre confirmation.",
+  "quoteDepositAmountNoVat": "Montant de l'acompte"
 }

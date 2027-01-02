@@ -20,5 +20,6 @@
   "appointmentMoved": "Su cita se ha movido. Su anticipo y su precio la siguen.",
   "meCommitmentKindAppointment": "Cita",
   "refusalSessionAppointmentNotMovable": "Solo se puede cambiar una reserva que aún no ha pasado.",
-  "refusalSessionAppointmentTooLate": "La cancelación gratuita ha terminado: esta reserva ya no se puede cambiar."
+  "refusalSessionAppointmentTooLate": "La cancelación gratuita ha terminado: esta reserva ya no se puede cambiar.",
+  "appointmentCannotInvoice": "No se ha reservado nada: la empresa no puede emitir la factura del anticipo. {facts}."
 }

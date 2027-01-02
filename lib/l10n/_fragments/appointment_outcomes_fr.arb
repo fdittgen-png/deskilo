@@ -20,5 +20,6 @@
   "appointmentMoved": "Votre rendez-vous a été déplacé. Son acompte et son prix le suivent.",
   "meCommitmentKindAppointment": "Rendez-vous",
   "refusalSessionAppointmentNotMovable": "Seule une réservation à venir peut être déplacée.",
-  "refusalSessionAppointmentTooLate": "L’annulation gratuite est terminée : cette réservation ne peut plus être déplacée."
+  "refusalSessionAppointmentTooLate": "L’annulation gratuite est terminée : cette réservation ne peut plus être déplacée.",
+  "appointmentCannotInvoice": "Rien n'a été réservé : l'établissement ne peut pas émettre la facture de l'acompte. {facts}."
 }

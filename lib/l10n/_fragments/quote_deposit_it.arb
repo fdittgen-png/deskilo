@@ -20,5 +20,7 @@
   "quoteDepositPaidOn": "Pagato il {date}.",
   "quoteDepositPaid": "Pagato.",
   "quoteDepositCredited": "{amount} sono stati accreditati.",
-  "quoteDepositInvoiceRest": "Fatturare il resto"
+  "quoteDepositInvoiceRest": "Fatturare il resto",
+  "quoteDepositIntroNoVat": "L'acconto ha una fattura propria. Una volta pagato, la fattura finale lo detrae. Non viene emesso nulla prima della sua conferma.",
+  "quoteDepositAmountNoVat": "Importo dell'acconto"
 }

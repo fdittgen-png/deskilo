@@ -19,6 +19,7 @@ import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/order_next_step.dart';
+import '../../providers/credit_providers.dart' show businessChargesVatProvider;
 import '../order_print.dart';
 import '../payment_method_labels.dart';
 import '../quotes/document_vat_lines.dart';
@@ -81,9 +82,9 @@ class OrderSummaryCard extends ConsumerWidget {
     ];
   }
 
-  /// Which revision is a draft and which is in force, and what the draft comes to before VAT; nothing while no amendment
-  /// is written.
-  List<Widget> _amended(BuildContext context, TextStyle quiet) {
+  /// Which revision is a draft and which is in force, and what the draft comes to (before VAT where the business
+  /// [chargesVat]); nothing while no amendment is written.
+  List<Widget> _amended(BuildContext context, TextStyle quiet, {required bool chargesVat}) {
     final l10n = context.l10n;
     return [
       if (order.amendment case final next?) ...[
@@ -92,7 +93,11 @@ class OrderSummaryCard extends ConsumerWidget {
           key: const ValueKey('order-amendment'),
         ),
         if (next.missing.isEmpty)
-          Text(draftNetText(context, next.lines), key: const ValueKey('order-amendment-net'), style: quiet),
+          Text(
+            draftNetText(context, next.lines, chargesVat: chargesVat),
+            key: const ValueKey('order-amendment-net'),
+            style: quiet,
+          ),
       ],
     ];
   }
@@ -137,7 +142,7 @@ class OrderSummaryCard extends ConsumerWidget {
             ],
           ),
           if (order.saidTotals case final totals?) DocumentVatLines(totals: totals),
-          ..._amended(context, quiet),
+          ..._amended(context, quiet, chargesVat: ref.watch(businessChargesVatProvider)),
           ?_nextByOthers(context, quiet),
           if (shown != null) ...[
             Text(l10n.orderOrderedOnLine(quoteDate(context, shown.orderedOn)), style: quiet),

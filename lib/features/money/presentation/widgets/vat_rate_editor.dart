@@ -23,7 +23,8 @@ class VatRateDraft {
   VatRateDraft(this.rate, {String locale = 'en'})
     : label = TextEditingController(text: rate.label),
       percent = TextEditingController(
-        text: rate.percent == 0 ? '' : vatPercentText(rate.percent, locale: locale),
+        // only a row that was just added waits empty: a stored rate of zero is the rate the business wrote
+        text: rate.percent == 0 && rate.id.isEmpty && rate.label.isEmpty ? '' : vatPercentText(rate.percent, locale: locale),
       ),
       group = rate.group,
       validFrom = rate.validFrom,

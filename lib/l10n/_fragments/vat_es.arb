@@ -37,5 +37,6 @@
     "description": "#2355 FEC export: the collected-VAT account the tax waits on until its tax point (receipts, service month)"
   },
   "vatSeedWithRates": "Usar los tipos habituales ({rates})",
-  "vatRateOnDocuments": "En los documentos: {name}"
+  "vatRateOnDocuments": "En los documentos: {name}",
+  "vatIntroNotCharged": "Su empresa no cobra IVA: ningún presupuesto, factura ni recibo usa estos tipos. Se conservan para el día en que lo cobre."
 }

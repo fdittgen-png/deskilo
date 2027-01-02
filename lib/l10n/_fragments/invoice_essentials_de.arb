@@ -35,7 +35,7 @@
   "invoiceMissingSellerCountry": "Das Land des Betriebs muss ein Mitgliedstaat der Europäischen Union, das Vereinigte Königreich, die Schweiz oder Kanada sein, um hier auszustellen — andere Länder werden außerhalb der App ausgestellt",
   "invoiceMissingVatRate": "Ein gültiger Steuersatz für den Standardsatz des Betriebs (sonst würde 0 % berechnet)",
   "invoiceMissingVatZeroLine": "Ein MwSt.-Satz für jede Leistung: eine Leistung wird mit 0 % berechnet, ohne Export, Befreiung oder Reverse Charge als Grund",
-  "invoiceMissingVatNotRegistered": "Keine MwSt. auf den Positionen: der Betrieb berechnet keine MwSt., aber für das Abonnement oder ein Zubehör ist ein Satz eingestellt",
+  "invoiceMissingVatNotRegistered": "Der Betrieb berechnet keine MwSt., aber ein Betrag dieser Rechnung wurde mit MwSt. erfasst",
   "invoiceMissingVatTreatment": "Rechnungen mit Reverse Charge, Ausfuhr oder Steuerbefreiung müssen mit Ihrer Buchhaltung außerhalb der App geprüft und ausgestellt werden. Kontoauszüge bleiben verfügbar.",
   "invoiceExternalIssuingTitle": "Diese Rechnung außerhalb der App ausstellen",
   "invoiceMissingSellerTaxNumber": "Die USt-IdNr. oder die Steuernummer des Betriebs (das Feld Registrierung trägt die Steuernummer)",
@@ -121,5 +121,6 @@
   "sellerFactsRequired": "Ihre Rechnungen müssen das angeben.",
   "sellerFactsAnswerRequired": "Wählen Sie eine der drei Antworten.",
   "sellerFactsVatIdFormat": "Das sieht nicht nach einer USt-IdNr. aus: Prüfen Sie Buchstaben und Ziffern.",
-  "sellerFactsRegistrationIfAny": "Lassen Sie das Feld leer, wenn Ihre Organisation keine Nummer hat."
+  "sellerFactsRegistrationIfAny": "Lassen Sie das Feld leer, wenn Ihre Organisation keine Nummer hat.",
+  "invoiceMissingLineChargedVat": "Position {number} wurde mit {rate} MwSt. erfasst"
 }

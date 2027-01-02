@@ -1765,6 +1765,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointmentBooked => 'Your appointment is booked.';
 
   @override
+  String appointmentCannotInvoice(String facts) {
+    return 'Nothing was booked: the business cannot issue the invoice of the deposit. $facts.';
+  }
+
+  @override
   String get appointmentConfirm => 'Book';
 
   @override
@@ -19288,6 +19293,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'By itself it is the number of the country the goods go to, otherwise the customer’s first one.';
 
   @override
+  String get documentVatNotApplicable => 'VAT does not apply';
+
+  @override
   String documentVatRateLine(String rate, String amount) {
     return 'VAT $rate: $amount';
   }
@@ -19375,6 +19383,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get draftTotalOpen => 'Total once every line has a price';
+
+  @override
+  String draftTotalSoFar(String amount) {
+    return 'Total: $amount';
+  }
 
   @override
   String get dsfinvkAttach => 'Attach the TSE provider\'s export';
@@ -32816,6 +32829,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The legal basis for the VAT exemption';
 
   @override
+  String invoiceMissingLineChargedVat(String number, String rate) {
+    return 'line $number was recorded with $rate VAT';
+  }
+
+  @override
   String get invoiceMissingNationalCurrency =>
       'The VAT in the national currency: a seller in a member state outside the euro invoices VAT in its own currency here (art. 230 of the VAT Directive)';
 
@@ -32884,7 +32902,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceMissingVatNotRegistered =>
-      'No VAT on any line: the business does not charge VAT, but a rate is set on the subscription or an accessory';
+      'The business does not charge VAT, but a charge on this invoice was recorded with VAT';
 
   @override
   String get invoiceMissingVatRate =>
@@ -54380,6 +54398,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmountNoVat => 'Amount of the deposit';
+
+  @override
   String get quoteDepositAmountRefused =>
       'Enter an amount above zero and below the total.';
 
@@ -54417,6 +54438,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get quoteDepositIntro =>
       'The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.';
+
+  @override
+  String get quoteDepositIntroNoVat =>
+      'The deposit gets an invoice of its own. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.';
 
   @override
   String get quoteDepositInvoiceRest => 'Invoice the rest';
@@ -85964,6 +85989,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get vatIntro =>
       'Prices in DesKilo include VAT. Adding rates changes nothing about what members pay — the tax is extracted from the price you already charge and shown on the invoice.';
+
+  @override
+  String get vatIntroNotCharged =>
+      'Your business charges no VAT, so no quote, invoice or receipt uses these rates. They are kept for the day you charge VAT.';
 
   @override
   String get vatKeptRate =>

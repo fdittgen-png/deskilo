@@ -35,7 +35,7 @@
   "invoiceMissingSellerCountry": "El país de la empresa debe ser un Estado miembro de la Unión Europea, el Reino Unido, Suiza o Canadá para emitir aquí — los demás países se emiten fuera de la aplicación",
   "invoiceMissingVatRate": "Un tipo de IVA vigente para el tipo por defecto de la empresa (si no, se facturaría 0 %)",
   "invoiceMissingVatZeroLine": "Un tipo de IVA para cada cargo: un cargo se factura al 0 % sin exportación, exención ni inversión del sujeto pasivo que lo explique",
-  "invoiceMissingVatNotRegistered": "Ningún IVA en las líneas: la empresa no cobra IVA, pero hay un tipo configurado en la suscripción o en un accesorio",
+  "invoiceMissingVatNotRegistered": "La empresa no cobra IVA, pero un importe de esta factura se registró con IVA",
   "invoiceMissingVatTreatment": "Las facturas con inversión del sujeto pasivo, de exportación o exentas deben revisarse y emitirse fuera de la aplicación con su contable. Los extractos siguen disponibles.",
   "invoiceExternalIssuingTitle": "Emita esta factura fuera de la aplicación",
   "invoiceMissingSellerTaxNumber": "El número de IVA o el NIF de la empresa (el campo de registro lleva el NIF)",
@@ -121,5 +121,6 @@
   "sellerFactsRequired": "Sus facturas deben indicarlo.",
   "sellerFactsAnswerRequired": "Elija una de las tres respuestas.",
   "sellerFactsVatIdFormat": "Esto no parece un número de IVA: compruebe las letras y las cifras.",
-  "sellerFactsRegistrationIfAny": "Déjelo vacío si su organización no tiene número."
+  "sellerFactsRegistrationIfAny": "Déjelo vacío si su organización no tiene número.",
+  "invoiceMissingLineChargedVat": "la línea {number} se registró con {rate} de IVA"
 }

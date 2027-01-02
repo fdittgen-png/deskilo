@@ -31,6 +31,7 @@ import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/order_next_step.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../../providers/credit_providers.dart' show businessChargesVatProvider;
 import '../../providers/customer_quote_providers.dart';
 import '../quotes/quote_text.dart';
 import 'customer_quote_screen.dart';
@@ -143,7 +144,7 @@ class _Body extends ConsumerWidget {
   }
 }
 
-class _QuotesTable extends StatelessWidget {
+class _QuotesTable extends ConsumerWidget {
   const _QuotesTable({
     required this.quotes,
     required this.state,
@@ -157,14 +158,15 @@ class _QuotesTable extends StatelessWidget {
   final Map<String, String> names;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final chargesVat = ref.watch(businessChargesVatProvider);
     final l10n = context.l10n;
     String customer(CustomerQuote q) => names[q.subjectId] ?? '';
     String until(CustomerQuote q) => switch (q.shown?.validUntil) {
       final day? => quoteDate(context, day),
       null => '',
     };
-    String amount(CustomerQuote q) => quoteRowAmount(context, q);
+    String amount(CustomerQuote q) => quoteRowAmount(context, q, chargesVat: chargesVat);
     bool stands(CustomerQuote q, QuoteStatus status) =>
         q.status == status && !(q.expired && status == QuoteStatus.sent);
     return RecordsTable<CustomerQuote>(

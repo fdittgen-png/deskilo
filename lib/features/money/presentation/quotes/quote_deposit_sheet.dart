@@ -24,6 +24,7 @@ import '../../application/quote_deposit_commands.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/previewed_document.dart';
+import '../../providers/credit_providers.dart' show businessChargesVatProvider;
 import '../../providers/customer_order_providers.dart' show orderDepositCommandProvider;
 import '../../providers/customer_quote_providers.dart';
 import '../orders/order_text.dart' show orderRefusalText;
@@ -121,7 +122,8 @@ Future<bool> _showAsk(
 }) {
   final (:workspaceId, :subjectId, isOrder: _, id: documentId) = goods.document;
   final format = appFormatOf(context);
-  final front = _DepositFront(format);
+  final chargesVat = ProviderScope.containerOf(context, listen: false).read(businessChargesVatProvider);
+  final front = _DepositFront(format, chargesVat: chargesVat);
   return showInvoiceFromDocument(
     context,
     InvoiceFromDocument(
@@ -134,7 +136,7 @@ Future<bool> _showAsk(
       serviceDated: false,
       words: (l10n) => InvoiceFromDocumentWords(
         title: l10n.quoteDepositAsk,
-        intro: l10n.quoteDepositIntro,
+        intro: chargesVat ? l10n.quoteDepositIntro : l10n.quoteDepositIntroNoVat,
         agreed: l10n.quoteDepositAsked,
         differs: l10n.quoteDepositDiffers,
         unreached: l10n.quoteUnreached,
@@ -177,9 +179,12 @@ String _depositRefusalText(AppLocalizations l10n, QuoteDepositRefusal refusal, A
 
 /// The share or the amount that is asked, as the person writes it.
 class _DepositFront implements InvoiceFront {
-  _DepositFront(this._format);
+  _DepositFront(this._format, {required this.chargesVat});
 
   final AppFormat _format;
+
+  /// Whether the business charges VAT, so that the amount is said to include it.
+  final bool chargesVat;
   final _share = TextEditingController(text: _usualShare);
   final _amount = TextEditingController();
   final _byShare = ValueNotifier(true);
@@ -257,7 +262,7 @@ class _DepositFront implements InvoiceFront {
             AppAmountField(
               key: const ValueKey('quote-deposit-amount'),
               controller: _amount,
-              label: l10n.quoteDepositAmount,
+              label: chargesVat ? l10n.quoteDepositAmount : l10n.quoteDepositAmountNoVat,
               currency: _format.currencyCode,
               allowNegative: false,
               enabled: enabled,

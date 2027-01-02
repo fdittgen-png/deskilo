@@ -2393,6 +2393,15 @@
   "@appointmentBooked": {
     "description": "#3637 the appointment booked"
   },
+  "appointmentCannotInvoice": "Nothing was booked: the business cannot issue the invoice of the deposit. {facts}.",
+  "@appointmentCannotInvoice": {
+    "description": "Why an appointment with a deposit was not booked: the server could not write the invoice of the deposit; facts names what it lacks",
+    "placeholders": {
+      "facts": {
+        "type": "String"
+      }
+    }
+  },
   "appointmentConfirm": "Book",
   "@appointmentConfirm": {
     "description": "#3637 the confirm button before a time is picked"
@@ -25902,6 +25911,10 @@
   "@documentVatIdHelper": {
     "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
+  "documentVatNotApplicable": "VAT does not apply",
+  "@documentVatNotApplicable": {
+    "description": "Under the total of a quote or an order of a business that charges no VAT and wrote no sentence of its own about it"
+  },
   "documentVatRateLine": "VAT {rate}: {amount}",
   "@documentVatRateLine": {
     "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
@@ -26035,6 +26048,15 @@
   "draftTotalOpen": "Total once every line has a price",
   "@draftTotalOpen": {
     "description": "in place of the total of an unfinished draft"
+  },
+  "draftTotalSoFar": "Total: {amount}",
+  "@draftTotalSoFar": {
+    "description": "What the lines of a draft come to, for a business that charges no VAT; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "dsfinvkAttach": "Attach the TSE provider's export",
   "@dsfinvkAttach": {
@@ -43541,6 +43563,18 @@
   "@invoiceMissingExemptionReason": {
     "description": "#1916 invoice essentials: invoiceMissingExemptionReason"
   },
+  "invoiceMissingLineChargedVat": "line {number} was recorded with {rate} VAT",
+  "@invoiceMissingLineChargedVat": {
+    "description": "What an invoice is refused for when the business charges no VAT: the line and the VAT rate it was recorded with; number is the place of the line, rate arrives formatted with its percent sign",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceMissingNationalCurrency": "The VAT in the national currency: a seller in a member state outside the euro invoices VAT in its own currency here (art. 230 of the VAT Directive)",
   "@invoiceMissingNationalCurrency": {
     "description": "#2356: invoiceMissingNationalCurrency"
@@ -43609,7 +43643,7 @@
   "@invoiceMissingTitle": {
     "description": "#1916 invoice essentials: invoiceMissingTitle"
   },
-  "invoiceMissingVatNotRegistered": "No VAT on any line: the business does not charge VAT, but a rate is set on the subscription or an accessory",
+  "invoiceMissingVatNotRegistered": "The business does not charge VAT, but a charge on this invoice was recorded with VAT",
   "@invoiceMissingVatNotRegistered": {
     "description": "#1917 essentials key vat_charged_not_registered (0393)"
   },
@@ -72484,6 +72518,10 @@
       }
     }
   },
+  "quoteDepositAmountNoVat": "Amount of the deposit",
+  "@quoteDepositAmountNoVat": {
+    "description": "The label of the amount asked as a deposit, for a business that charges no VAT"
+  },
   "quoteDepositAmountRefused": "Enter an amount above zero and below the total.",
   "@quoteDepositAmountRefused": {
     "description": "deposit on a quote: under the field for the amount of a deposit"
@@ -72538,6 +72576,10 @@
   "quoteDepositIntro": "The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.",
   "@quoteDepositIntro": {
     "description": "deposit on a quote: what the form of a deposit says first"
+  },
+  "quoteDepositIntroNoVat": "The deposit gets an invoice of its own. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.",
+  "@quoteDepositIntroNoVat": {
+    "description": "The introduction of the sheet that asks for a deposit, for a business that charges no VAT"
   },
   "quoteDepositInvoiceRest": "Invoice the rest",
   "@quoteDepositInvoiceRest": {
@@ -112175,6 +112217,10 @@
   "vatIntro": "Prices in DesKilo include VAT. Adding rates changes nothing about what members pay — the tax is extracted from the price you already charge and shown on the invoice.",
   "@vatIntro": {
     "description": "Explains that prices are VAT-inclusive and the tax is extracted"
+  },
+  "vatIntroNotCharged": "Your business charges no VAT, so no quote, invoice or receipt uses these rates. They are kept for the day you charge VAT.",
+  "@vatIntroNotCharged": {
+    "description": "The introduction of the VAT rates page while the business charges no VAT"
   },
   "vatKeptRate": "A rate still used by an invoice or a service is kept, deactivated.",
   "@vatKeptRate": {

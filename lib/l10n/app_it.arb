@@ -811,6 +811,7 @@
   },
   "appointmentAnyone": "Chiunque",
   "appointmentBooked": "Il Suo appuntamento è prenotato.",
+  "appointmentCannotInvoice": "Nulla è stato prenotato: l'attività non può emettere la fattura dell'acconto. {facts}.",
   "appointmentConfirm": "Prenota",
   "appointmentConfirmAt": "Prenota {service} il {when}",
   "appointmentDay": "Giorno",
@@ -9197,6 +9198,7 @@
   "@documentVatIdHelper": {
     "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
+  "documentVatNotApplicable": "IVA non applicabile",
   "documentVatRateLine": "IVA {rate}: {amount}",
   "@documentVatRateLine": {
     "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
@@ -9303,6 +9305,7 @@
   "draftSavedMissing": "Bozza salvata. Nella riga {line} manca ancora qualcosa: {what}.",
   "draftShowMissing": "Vai al campo",
   "draftTotalOpen": "Totale appena ogni riga ha un prezzo",
+  "draftTotalSoFar": "Totale: {amount}",
   "dsfinvkAttach": "Allegare l'esportazione del fornitore della TSE",
   "@dsfinvkAttach": {
     "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
@@ -16327,6 +16330,7 @@
   "@invoiceMissingExemptionReason": {
     "description": "#1916 invoice essentials: invoiceMissingExemptionReason"
   },
+  "invoiceMissingLineChargedVat": "la riga {number} è stata registrata con {rate} di IVA",
   "invoiceMissingNationalCurrency": "L'IVA nella valuta nazionale: un venditore di uno Stato membro fuori dall'euro fattura qui l'IVA nella propria valuta (art. 230 della direttiva IVA)",
   "@invoiceMissingNationalCurrency": {
     "description": "#2356: invoiceMissingNationalCurrency"
@@ -16389,7 +16393,7 @@
   "@invoiceMissingTitle": {
     "description": "#1916 invoice essentials: invoiceMissingTitle"
   },
-  "invoiceMissingVatNotRegistered": "Nessuna IVA sulle righe: l'attività non applica l'IVA, ma un'aliquota è impostata sull'abbonamento o su un accessorio",
+  "invoiceMissingVatNotRegistered": "L'attività non applica l'IVA, ma un importo di questa fattura è stato registrato con l'IVA",
   "invoiceMissingVatRate": "Un'aliquota IVA in vigore per l'aliquota predefinita dell'attività (altrimenti si fatturerebbe lo 0 %)",
   "invoiceMissingVatTreatment": "Le fatture con inversione contabile, di esportazione o esenti devono essere verificate ed emesse fuori dall’app con il proprio commercialista. Gli estratti conto restano disponibili.",
   "invoiceMissingVatZeroLine": "Un'aliquota IVA per ogni addebito: un addebito è fatturato allo 0 % senza esportazione, esenzione o inversione contabile che lo spieghi",
@@ -26717,6 +26721,7 @@
   "quoteDecisionNote": "Nota: {note}",
   "quoteDepositAmount": "Importo IVA inclusa",
   "quoteDepositAmountBelow": "Un acconto è maggiore di zero e minore del totale di {amount}.",
+  "quoteDepositAmountNoVat": "Importo dell'acconto",
   "quoteDepositAmountRefused": "Inserisca un importo maggiore di zero e minore del totale.",
   "quoteDepositAsk": "Chiedere un acconto",
   "quoteDepositAsked": "Lei chiede {amount}",
@@ -26735,6 +26740,7 @@
     }
   },
   "quoteDepositIntro": "L'acconto ha una fattura propria, con la sua IVA. Una volta pagato, la fattura finale lo detrae. Nulla viene emesso finché Lei non conferma.",
+  "quoteDepositIntroNoVat": "L'acconto ha una fattura propria. Una volta pagato, la fattura finale lo detrae. Non viene emesso nulla prima della sua conferma.",
   "quoteDepositInvoiceRest": "Fatturare il resto",
   "quoteDepositPaid": "Pagato.",
   "quoteDepositPaidOn": "Pagato il {date}.",
@@ -42075,6 +42081,7 @@
     "description": "#947 VAT groups: vatGroupZero"
   },
   "vatIntro": "In DesKilo i prezzi sono IVA inclusa. Aggiungere aliquote non cambia nulla di ciò che i membri pagano: l'imposta viene estratta dal prezzo già applicato e mostrata in fattura.",
+  "vatIntroNotCharged": "La sua attività non applica l'IVA: nessun preventivo, fattura o ricevuta usa queste aliquote. Restano conservate per il giorno in cui la applicherà.",
   "vatKeptRate": "Un'aliquota ancora usata da una fattura o da un servizio viene conservata, disattivata.",
   "vatLeftOutCount": "{count, plural, one{{count} fattura non è in questa dichiarazione: IVA {tax}} other{{count} fatture non sono in questa dichiarazione: IVA {tax}}}",
   "vatLeftOutReason": "{reason, select, input_vat_off{La detrazione dell'IVA è disattivata per questa attività.} no_rate{Non è indicata l'aliquota IVA.} no_share{Non è indicata la quota detraibile.} tax_not_rate{L'IVA non corrisponde alla sua aliquota.} no_exchange_rate{Manca il tasso di cambio.} no_date{Il documento non ha una data.} other{L'IVA non è indicata.}}",

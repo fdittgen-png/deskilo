@@ -130,21 +130,26 @@ String revisionTotalText(BuildContext context, int revision, QuoteTotals totals)
 }
 
 /// What the row of [quote] says in place of a sum: the total the customer has, once one was sent; for a first draft what
-/// its lines come to before VAT, or that the total waits while a part is missing.
-String quoteRowAmount(BuildContext context, CustomerQuote quote) {
+/// its lines come to (before VAT where the business [chargesVat]), or that the total waits while a part is missing.
+String quoteRowAmount(BuildContext context, CustomerQuote quote, {required bool chargesVat}) {
   if (quote.saidTotals case final totals?) return quoteAmount(context, totals);
   if (quote.shown?.missing.isNotEmpty ?? false) return context.l10n.draftTotalOpen;
-  return draftNetText(context, quote.draft?.lines ?? const []);
+  return draftNetText(context, quote.draft?.lines ?? const [], chargesVat: chargesVat);
 }
 
-/// What the [lines] of a draft come to before VAT; empty while one of them has no amount.
-String draftNetText(BuildContext context, List<StandaloneLine> lines) {
+/// What the [lines] of a draft come to: before VAT where the business [chargesVat], else their total; empty while one of
+/// them has no amount.
+String draftNetText(BuildContext context, List<StandaloneLine> lines, {required bool chargesVat}) {
   final format = appFormatOf(context);
   final nets = [for (final line in lines) quoteLineNetMinor(line, format.currencyCode)];
   if (nets.isEmpty || nets.contains(null)) return '';
   final net = nets.fold<int>(0, (sum, n) => sum + n!);
-  return context.l10n.quoteNetSoFar(format.money(net, currency: format.currencyCode));
+  return draftSumText(context.l10n, format.money(net, currency: format.currencyCode), chargesVat: chargesVat);
 }
+
+/// The sum of a draft in words: [amount] is what it comes to before VAT where the business [chargesVat], else its total.
+String draftSumText(AppLocalizations l10n, String amount, {required bool chargesVat}) =>
+    chargesVat ? l10n.quoteNetSoFar(amount) : l10n.draftTotalSoFar(amount);
 
 /// The customers' names by subject, for the rows that name one.
 Map<String, String> quoteCustomerNames(List<BillingParty> customers) => {

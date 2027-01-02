@@ -23,10 +23,13 @@ import '../../helpers/mock_providers.dart';
 final _start = kTestNow.add(const Duration(days: 1)).toUtc();
 
 class _Port implements AppointmentPort {
-  _Port({this.refusal});
+  _Port({this.refusal, this.code = DkCode.dko08});
 
   /// The detail the booking is refused with; null books it, held for its deposit.
   final String? refusal;
+
+  /// The code of that refusal.
+  final String code;
 
   @override
   Future<List<AppointmentService>> services(String workspaceId) async => const [
@@ -42,7 +45,7 @@ class _Port implements AppointmentPort {
   Future<AppointmentAnswer> book(String workspaceId, {required String requestId, required String serviceId,
       String? practitionerId, required DateTime startsAt, required String memberId}) async {
     if (refusal case final detail?) {
-      throw PostgrestException(message: 'refused', code: DkCode.dko08, details: detail);
+      throw PostgrestException(message: 'refused', code: code, details: detail);
     }
     return AppointmentAnswer(
       booking: SessionBookingAnswer(
@@ -104,6 +107,12 @@ void main() {
   testWidgets('a person at the business\'s limit of unpaid deposits is told the limit', (tester) async {
     await _book(tester, _Port(refusal: '{"reason": "deposit_pending", "max": 2}'));
     expect(find.textContaining('2 appointments'), findsOneWidget);
+  });
+
+  testWidgets('a deposit whose invoice cannot be issued says what it lacks', (tester) async {
+    await _book(tester, _Port(code: DkCode.dki01, refusal: 'vat_charged_not_registered,line_1_vat_charged:20'));
+    expect(find.textContaining('does not charge VAT'), findsOneWidget);
+    expect(find.textContaining('line 1 was recorded with 20'), findsOneWidget);
   });
 
   testWidgets('where no deposit is invoiced, the refusal says so', (tester) async {

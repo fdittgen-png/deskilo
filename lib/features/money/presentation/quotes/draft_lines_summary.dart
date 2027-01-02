@@ -5,17 +5,19 @@
 // the desk (LongTaskPage), after the fields on a phone. One summary for both editors: the amounts themselves are worked
 // out by the server when the document is sent or confirmed, which [note] says.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/standalone_line.dart';
+import '../../providers/credit_providers.dart' show businessChargesVatProvider;
 import '../standalone/document_composer.dart';
 import 'quote_text.dart';
 
 /// What the lines of [draft] come to while they are edited. Keys are `<keyPrefix>-line-amount-<i>` and
 /// `<keyPrefix>-net-so-far`; [note] (keyed [noteKey]) closes it.
-class DraftLinesSummary extends StatelessWidget {
+class DraftLinesSummary extends ConsumerWidget {
   const DraftLinesSummary({
     super.key,
     required this.draft,
@@ -30,7 +32,7 @@ class DraftLinesSummary extends StatelessWidget {
   final ValueKey<String> noteKey;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final currency = format.currencyCode;
@@ -72,7 +74,11 @@ class DraftLinesSummary extends StatelessWidget {
             ),
         if (lines.isNotEmpty && !nets.contains(null))
           Text(
-            l10n.quoteNetSoFar(format.money(nets.fold<int>(0, (a, b) => a + b!), currency: currency)),
+            draftSumText(
+              l10n,
+              format.money(nets.fold<int>(0, (a, b) => a + b!), currency: currency),
+              chargesVat: ref.watch(businessChargesVatProvider),
+            ),
             key: ValueKey('$keyPrefix-net-so-far'),
             style: theme.textTheme.titleLarge?.copyWith(color: theme.colorScheme.primary),
             textAlign: TextAlign.end,

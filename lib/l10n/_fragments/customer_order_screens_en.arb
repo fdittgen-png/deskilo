@@ -316,5 +316,18 @@
   "orderCancelBuyerDone": "Your customer's own order is already complete or closed, so this order can no longer be cancelled.",
   "@orderCancelBuyerDone": {
     "description": "Said when a sales order is cancelled whose linked customer has its own order complete or closed."
+  },
+  "documentVatNotApplicable": "VAT does not apply",
+  "@documentVatNotApplicable": {
+    "description": "Under the total of a quote or an order of a business that charges no VAT and wrote no sentence of its own about it"
+  },
+  "draftTotalSoFar": "Total: {amount}",
+  "@draftTotalSoFar": {
+    "description": "What the lines of a draft come to, for a business that charges no VAT; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

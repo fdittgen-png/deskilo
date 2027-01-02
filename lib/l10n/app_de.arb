@@ -811,6 +811,7 @@
   },
   "appointmentAnyone": "Egal wer",
   "appointmentBooked": "Ihr Termin ist gebucht.",
+  "appointmentCannotInvoice": "Nichts wurde gebucht: Der Betrieb kann die Rechnung der Anzahlung nicht ausstellen. {facts}.",
   "appointmentConfirm": "Buchen",
   "appointmentConfirmAt": "{service} am {when} buchen",
   "appointmentDay": "Tag",
@@ -9197,6 +9198,7 @@
   "@documentVatIdHelper": {
     "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
+  "documentVatNotApplicable": "Keine MwSt.",
   "documentVatRateLine": "MwSt. {rate}: {amount}",
   "@documentVatRateLine": {
     "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
@@ -9303,6 +9305,7 @@
   "draftSavedMissing": "Entwurf gespeichert. In Position {line} fehlt noch etwas: {what}.",
   "draftShowMissing": "Zum Feld",
   "draftTotalOpen": "Summe, sobald jede Position einen Preis hat",
+  "draftTotalSoFar": "Summe: {amount}",
   "dsfinvkAttach": "Export des TSE-Anbieters beifügen",
   "@dsfinvkAttach": {
     "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
@@ -16327,6 +16330,7 @@
   "@invoiceMissingExemptionReason": {
     "description": "#1916 invoice essentials: invoiceMissingExemptionReason"
   },
+  "invoiceMissingLineChargedVat": "Position {number} wurde mit {rate} MwSt. erfasst",
   "invoiceMissingNationalCurrency": "Die Mehrwertsteuer in Landeswährung: ein Verkäufer aus einem Mitgliedstaat außerhalb des Euro stellt die Steuer hier in seiner eigenen Währung in Rechnung (Art. 230 MwStSystRL)",
   "@invoiceMissingNationalCurrency": {
     "description": "#2356: invoiceMissingNationalCurrency"
@@ -16389,7 +16393,7 @@
   "@invoiceMissingTitle": {
     "description": "#1916 invoice essentials: invoiceMissingTitle"
   },
-  "invoiceMissingVatNotRegistered": "Keine MwSt. auf den Positionen: der Betrieb berechnet keine MwSt., aber für das Abonnement oder ein Zubehör ist ein Satz eingestellt",
+  "invoiceMissingVatNotRegistered": "Der Betrieb berechnet keine MwSt., aber ein Betrag dieser Rechnung wurde mit MwSt. erfasst",
   "invoiceMissingVatRate": "Ein gültiger Steuersatz für den Standardsatz des Betriebs (sonst würde 0 % berechnet)",
   "invoiceMissingVatTreatment": "Rechnungen mit Reverse Charge, Ausfuhr oder Steuerbefreiung müssen mit Ihrer Buchhaltung außerhalb der App geprüft und ausgestellt werden. Kontoauszüge bleiben verfügbar.",
   "invoiceMissingVatZeroLine": "Ein MwSt.-Satz für jede Leistung: eine Leistung wird mit 0 % berechnet, ohne Export, Befreiung oder Reverse Charge als Grund",
@@ -26717,6 +26721,7 @@
   "quoteDecisionNote": "Notiz: {note}",
   "quoteDepositAmount": "Betrag inkl. MwSt.",
   "quoteDepositAmountBelow": "Eine Anzahlung liegt über null und unter dem Gesamtbetrag von {amount}.",
+  "quoteDepositAmountNoVat": "Betrag der Anzahlung",
   "quoteDepositAmountRefused": "Geben Sie einen Betrag über null und unter dem Gesamtbetrag ein.",
   "quoteDepositAsk": "Anzahlung verlangen",
   "quoteDepositAsked": "Sie verlangen {amount}",
@@ -26735,6 +26740,7 @@
     }
   },
   "quoteDepositIntro": "Die Anzahlung erhält eine eigene Rechnung mit ihrer MwSt. Sobald sie bezahlt ist, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.",
+  "quoteDepositIntroNoVat": "Die Anzahlung bekommt eine eigene Rechnung. Ist sie bezahlt, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.",
   "quoteDepositInvoiceRest": "Den Rest berechnen",
   "quoteDepositPaid": "Bezahlt.",
   "quoteDepositPaidOn": "Bezahlt am {date}.",
@@ -42075,6 +42081,7 @@
     "description": "#947 VAT groups: vatGroupZero"
   },
   "vatIntro": "Preise in DesKilo sind Bruttopreise. Sätze anzulegen ändert nichts daran, was Mitglieder zahlen — die Steuer wird aus dem bestehenden Preis herausgerechnet und auf der Rechnung ausgewiesen.",
+  "vatIntroNotCharged": "Ihr Betrieb berechnet keine MwSt.: Kein Angebot, keine Rechnung und kein Beleg verwendet diese Sätze. Sie bleiben für den Tag erhalten, an dem Sie MwSt. berechnen.",
   "vatKeptRate": "Ein Satz, den eine Rechnung oder eine Leistung noch nutzt, bleibt erhalten und wird deaktiviert.",
   "vatLeftOutCount": "{count, plural, one{{count} Rechnung fehlt in dieser Meldung: Vorsteuer {tax}} other{{count} Rechnungen fehlen in dieser Meldung: Vorsteuer {tax}}}",
   "vatLeftOutReason": "{reason, select, input_vat_off{Der Vorsteuerabzug ist für diesen Betrieb ausgeschaltet.} no_rate{Es ist kein Steuersatz angegeben.} no_share{Der abziehbare Anteil ist nicht angegeben.} tax_not_rate{Die Steuer passt nicht zum Steuersatz.} no_exchange_rate{Der Wechselkurs fehlt.} no_date{Der Beleg hat kein Datum.} other{Die Vorsteuer ist nicht angegeben.}}",

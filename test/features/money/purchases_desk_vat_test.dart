@@ -130,6 +130,18 @@ void main() {
     expect(find.byKey(const ValueKey('records-action-more')), findsNothing);
   });
 
+  testWidgets('a business without VAT reads the total of a bill alone, one with VAT its net and its VAT too', (tester) async {
+    final en = AppLocalizationsEn();
+    for (final chargesVat in [false, true]) {
+      await open(tester, chargesVat: chargesVat, size: const Size(1920, 900));
+      final amounts = chargesVat ? findsWidgets : findsNothing;
+      // the head of the table writes its columns in capitals
+      expect(find.text(en.purchaseOrderSummaryNet.toUpperCase()), amounts);
+      expect(find.text(en.vatTitle.toUpperCase()), amounts);
+      expect(find.text(en.purchasesTotal.toUpperCase()), findsWidgets);
+    }
+  });
+
   testWidgets('a bill waiting for its decision is marked, and states nothing yet', (tester) async {
     final d = purchases.held.first;
     purchases.held[0] = PurchaseDetail(

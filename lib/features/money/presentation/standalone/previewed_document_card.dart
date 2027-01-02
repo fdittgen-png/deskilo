@@ -5,6 +5,7 @@
 // invoice and the conversion of an accepted quote show the same card.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -13,12 +14,13 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/invoice_line_text.dart' show lineQuantityText, rentalLineText;
 import '../../domain/previewed_document.dart';
+import '../../providers/credit_providers.dart' show businessChargesVatProvider;
 import '../report_strings_l10n.dart' show reportStringsOf;
 import 'line_no_vat_reason.dart';
 
 /// What the server would freeze: each line with its exact quantity and unit,
-/// the tax and the total, as it answered.
-class PreviewedDocumentCard extends StatelessWidget {
+/// the tax and the total, as it answered. A business that charges no VAT reads the total alone.
+class PreviewedDocumentCard extends ConsumerWidget {
   const PreviewedDocumentCard({super.key, required this.preview, this.buyer});
 
   final PreviewedDocument preview;
@@ -27,8 +29,9 @@ class PreviewedDocumentCard extends StatelessWidget {
   final Widget? buyer;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    final chargesVat = ref.watch(businessChargesVatProvider);
     final format = appFormatOf(context).moneyNamed(preview.currency);
     final net = preview.vatTotals.fold<int>(0, (s, t) => s + t.netCents);
     final tax = preview.vatTotals.fold<int>(0, (s, t) => s + t.vatCents);
@@ -49,7 +52,7 @@ class PreviewedDocumentCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(_lineWords(context, line)),
-                          if (lineNoVatReason(l, line) case final reason?)
+                          if (lineNoVatReason(l, line, chargesVat: chargesVat) case final reason?)
                             Text(reason, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                         ],
                       ),
@@ -59,8 +62,10 @@ class PreviewedDocumentCard extends StatelessWidget {
                 ),
               ),
             const Divider(),
-            _row(l.standaloneInvoicePreviewNet, format.formatMinor(net)),
-            _row(l.standaloneInvoicePreviewTax, format.formatMinor(tax)),
+            if (chargesVat || tax != 0) ...[
+              _row(l.standaloneInvoicePreviewNet, format.formatMinor(net)),
+              _row(l.standaloneInvoicePreviewTax, format.formatMinor(tax)),
+            ],
             _row(l.standaloneInvoicePreviewTotal, format.formatMinor(preview.totalCents), bold: true),
           ],
         ),

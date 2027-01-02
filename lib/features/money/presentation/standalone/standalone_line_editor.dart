@@ -151,7 +151,7 @@ class StandaloneLineEditor extends ConsumerWidget {
     if (form.policies.partialDelivery != null) l.lineMoreParts,
     if (form.policies.deliveryCharges != null) l.documentChargesTitle,
     if (_asksPlace && form.placeCountry != null) l.buildingPlaceCountry,
-    if (form.gross) l.standaloneInvoiceLineGross,
+    if (form.gross && noVat == null) l.standaloneInvoiceLineGross,
     ?linePriceBase(context, form.baseQuantity),
     if (form.priced?.percent != null) for (final fact in priceFacts) fact.text,
   ];
@@ -477,7 +477,8 @@ class StandaloneLineEditor extends ConsumerWidget {
           enabled: enabled,
           onChanged: (_) => changed(),
         ),
-      SwitchListTile(
+      // without VAT a price is the same with it and before it
+      if (noVat == null) SwitchListTile(
         key: ValueKey('standalone-line-$index-gross'),
         contentPadding: EdgeInsets.zero,
         title: Text(l.standaloneInvoiceLineGross),

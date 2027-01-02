@@ -37,5 +37,6 @@
     "description": "#2355 FEC export: the collected-VAT account the tax waits on until its tax point (receipts, service month)"
   },
   "vatSeedWithRates": "Übliche Sätze übernehmen ({rates})",
-  "vatRateOnDocuments": "Auf Dokumenten: {name}"
+  "vatRateOnDocuments": "Auf Dokumenten: {name}",
+  "vatIntroNotCharged": "Ihr Betrieb berechnet keine MwSt.: Kein Angebot, keine Rechnung und kein Beleg verwendet diese Sätze. Sie bleiben für den Tag erhalten, an dem Sie MwSt. berechnen."
 }

@@ -2948,6 +2948,12 @@ abstract class AppLocalizations {
   /// **'Your appointment is booked.'**
   String get appointmentBooked;
 
+  /// Why an appointment with a deposit was not booked: the server could not write the invoice of the deposit; facts names what it lacks
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was booked: the business cannot issue the invoice of the deposit. {facts}.'**
+  String appointmentCannotInvoice(String facts);
+
   /// #3637 the confirm button before a time is picked
   ///
   /// In en, this message translates to:
@@ -28390,6 +28396,12 @@ abstract class AppLocalizations {
   /// **'By itself it is the number of the country the goods go to, otherwise the customer’s first one.'**
   String get documentVatIdHelper;
 
+  /// Under the total of a quote or an order of a business that charges no VAT and wrote no sentence of its own about it
+  ///
+  /// In en, this message translates to:
+  /// **'VAT does not apply'**
+  String get documentVatNotApplicable;
+
   /// under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted
   ///
   /// In en, this message translates to:
@@ -28551,6 +28563,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total once every line has a price'**
   String get draftTotalOpen;
+
+  /// What the lines of a draft come to, for a business that charges no VAT; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {amount}'**
+  String draftTotalSoFar(String amount);
 
   /// #4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file
   ///
@@ -49250,6 +49268,12 @@ abstract class AppLocalizations {
   /// **'The legal basis for the VAT exemption'**
   String get invoiceMissingExemptionReason;
 
+  /// What an invoice is refused for when the business charges no VAT: the line and the VAT rate it was recorded with; number is the place of the line, rate arrives formatted with its percent sign
+  ///
+  /// In en, this message translates to:
+  /// **'line {number} was recorded with {rate} VAT'**
+  String invoiceMissingLineChargedVat(String number, String rate);
+
   /// #2356: invoiceMissingNationalCurrency
   ///
   /// In en, this message translates to:
@@ -49355,7 +49379,7 @@ abstract class AppLocalizations {
   /// #1917 essentials key vat_charged_not_registered (0393)
   ///
   /// In en, this message translates to:
-  /// **'No VAT on any line: the business does not charge VAT, but a rate is set on the subscription or an accessory'**
+  /// **'The business does not charge VAT, but a charge on this invoice was recorded with VAT'**
   String get invoiceMissingVatNotRegistered;
 
   /// Shown as a text in invoice missing sales tax (money).
@@ -82186,6 +82210,12 @@ abstract class AppLocalizations {
   /// **'A deposit is above zero and below the total of {amount}.'**
   String quoteDepositAmountBelow(String amount);
 
+  /// The label of the amount asked as a deposit, for a business that charges no VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Amount of the deposit'**
+  String get quoteDepositAmountNoVat;
+
   /// deposit on a quote: under the field for the amount of a deposit
   ///
   /// In en, this message translates to:
@@ -82245,6 +82275,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.'**
   String get quoteDepositIntro;
+
+  /// The introduction of the sheet that asks for a deposit, for a business that charges no VAT
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit gets an invoice of its own. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.'**
+  String get quoteDepositIntroNoVat;
 
   /// the action that makes the final invoice of a quote or an order whose deposit stands
   ///
@@ -129116,6 +129152,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prices in DesKilo include VAT. Adding rates changes nothing about what members pay — the tax is extracted from the price you already charge and shown on the invoice.'**
   String get vatIntro;
+
+  /// The introduction of the VAT rates page while the business charges no VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Your business charges no VAT, so no quote, invoice or receipt uses these rates. They are kept for the day you charge VAT.'**
+  String get vatIntroNotCharged;
 
   /// Explains that a referenced rate is deactivated, not deleted
   ///

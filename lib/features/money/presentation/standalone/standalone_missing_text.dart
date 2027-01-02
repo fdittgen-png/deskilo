@@ -5,6 +5,7 @@
 // every essential the existing invoice refusals already name. #4418: the keys
 // are decoded once in the domain; this switches on the names.
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/invoice_missing.dart' show lineChargedVat;
 import '../../domain/sales_policy.dart';
 import '../../domain/standalone_missing.dart';
 import '../orders/partial_delivery_field.dart';
@@ -12,7 +13,8 @@ import '../widgets/invoice_missing_sales_tax.dart';
 
 String _text(AppLocalizations l, String key) {
   final line = standaloneLineMissing(key);
-  if (line == null) return _draftText(l, key);
+  // a line recorded with VAT has one sentence, here and for the invoice of a month
+  if (line == null || lineChargedVat(key) != null) return _draftText(l, key);
   final fact = _lineFact(l, line.fact) ?? _goodsFact(l, line.fact) ?? _abroadFact(l, line.fact) ?? _placeFact(l, line.fact) ?? line.raw;
   return l.standaloneInvoiceMissingLine(line.position, switch (line.component) {
     final component? => l.standaloneFieldOfComponent(component, fact),

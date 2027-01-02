@@ -1779,6 +1779,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appointmentBooked => 'Ihr Termin ist gebucht.';
 
   @override
+  String appointmentCannotInvoice(String facts) {
+    return 'Nichts wurde gebucht: Der Betrieb kann die Rechnung der Anzahlung nicht ausstellen. $facts.';
+  }
+
+  @override
   String get appointmentConfirm => 'Buchen';
 
   @override
@@ -19467,6 +19472,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Von selbst ist es die Nummer des Landes, in das die Ware geht, sonst die erste des Kunden.';
 
   @override
+  String get documentVatNotApplicable => 'Keine MwSt.';
+
+  @override
   String documentVatRateLine(String rate, String amount) {
     return 'MwSt. $rate: $amount';
   }
@@ -19554,6 +19562,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get draftTotalOpen => 'Summe, sobald jede Position einen Preis hat';
+
+  @override
+  String draftTotalSoFar(String amount) {
+    return 'Summe: $amount';
+  }
 
   @override
   String get dsfinvkAttach => 'Export des TSE-Anbieters beifügen';
@@ -33158,6 +33171,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Rechtsgrundlage der Umsatzsteuerbefreiung';
 
   @override
+  String invoiceMissingLineChargedVat(String number, String rate) {
+    return 'Position $number wurde mit $rate MwSt. erfasst';
+  }
+
+  @override
   String get invoiceMissingNationalCurrency =>
       'Die Mehrwertsteuer in Landeswährung: ein Verkäufer aus einem Mitgliedstaat außerhalb des Euro stellt die Steuer hier in seiner eigenen Währung in Rechnung (Art. 230 MwStSystRL)';
 
@@ -33226,7 +33244,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoiceMissingVatNotRegistered =>
-      'Keine MwSt. auf den Positionen: der Betrieb berechnet keine MwSt., aber für das Abonnement oder ein Zubehör ist ein Satz eingestellt';
+      'Der Betrieb berechnet keine MwSt., aber ein Betrag dieser Rechnung wurde mit MwSt. erfasst';
 
   @override
   String get invoiceMissingVatRate =>
@@ -54908,6 +54926,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmountNoVat => 'Betrag der Anzahlung';
+
+  @override
   String get quoteDepositAmountRefused =>
       'Geben Sie einen Betrag über null und unter dem Gesamtbetrag ein.';
 
@@ -54945,6 +54966,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get quoteDepositIntro =>
       'Die Anzahlung erhält eine eigene Rechnung mit ihrer MwSt. Sobald sie bezahlt ist, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.';
+
+  @override
+  String get quoteDepositIntroNoVat =>
+      'Die Anzahlung bekommt eine eigene Rechnung. Ist sie bezahlt, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.';
 
   @override
   String get quoteDepositInvoiceRest => 'Den Rest berechnen';
@@ -86843,6 +86868,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get vatIntro =>
       'Preise in DesKilo sind Bruttopreise. Sätze anzulegen ändert nichts daran, was Mitglieder zahlen — die Steuer wird aus dem bestehenden Preis herausgerechnet und auf der Rechnung ausgewiesen.';
+
+  @override
+  String get vatIntroNotCharged =>
+      'Ihr Betrieb berechnet keine MwSt.: Kein Angebot, keine Rechnung und kein Beleg verwendet diese Sätze. Sie bleiben für den Tag erhalten, an dem Sie MwSt. berechnen.';
 
   @override
   String get vatKeptRate =>

@@ -3,6 +3,7 @@
 // What VAT is in a total: the net, each rate's VAT, or that there is none and why, read from the frozen totals.
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/presentation/quotes/document_vat_lines.dart';
+import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/replacing_overrides.dart';
 
 /// The totals as the server freezes them, each group as (percent, category, net, vat).
 QuoteTotals _totals(List<(num, String, int, int)> groups) => QuoteTotals.fromJson(
@@ -23,9 +25,13 @@ QuoteTotals _totals(List<(num, String, int, int)> groups) => QuoteTotals.fromJso
   }, context: 'totals'),
 );
 
-/// The lines shown under [totals].
+/// The lines shown under [totals] by a business that charges VAT today.
 Future<List<String>> _shown(WidgetTester tester, QuoteTotals totals) async {
-  await pumpApp(tester, Scaffold(body: DocumentVatLines(totals: totals)), overrides: standardTestOverrides());
+  await pumpApp(
+    tester,
+    Scaffold(body: DocumentVatLines(totals: totals)),
+    overrides: replacingOverrides(standardTestOverrides(), [businessNoVatProvider.overrideWithValue(null)]),
+  );
   await tester.pumpAndSettle();
   return [
     for (final t in tester.widgetList<Text>(find.descendant(of: find.byType(DocumentVatLines), matching: find.byType(Text)))) t.data!,
@@ -42,7 +48,7 @@ void main() {
     expect(lines.last, allOf(contains('20'), contains('90.00')));
   });
 
-  testWidgets('one of a business not subject to VAT says so, the net being the total', (tester) async {
+  testWidgets('one of the time before the business charged VAT says so, the net being the total', (tester) async {
     final lines = await _shown(tester, _totals([(0, 'O', 54000, 0)]));
     expect(lines.first, contains('540.00'));
     expect(lines.last, en.documentNoVatLine(en.documentNoVatNotSubject));

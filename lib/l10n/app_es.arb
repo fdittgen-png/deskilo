@@ -811,6 +811,7 @@
   },
   "appointmentAnyone": "Cualquiera",
   "appointmentBooked": "Su cita está reservada.",
+  "appointmentCannotInvoice": "No se ha reservado nada: la empresa no puede emitir la factura del anticipo. {facts}.",
   "appointmentConfirm": "Reservar",
   "appointmentConfirmAt": "Reservar {service} el {when}",
   "appointmentDay": "Día",
@@ -9197,6 +9198,7 @@
   "@documentVatIdHelper": {
     "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
+  "documentVatNotApplicable": "IVA no aplicable",
   "documentVatRateLine": "IVA {rate}: {amount}",
   "@documentVatRateLine": {
     "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
@@ -9303,6 +9305,7 @@
   "draftSavedMissing": "Borrador guardado. Aún falta algo en la línea {line}: {what}.",
   "draftShowMissing": "Ir al campo",
   "draftTotalOpen": "Total cuando cada línea tenga un precio",
+  "draftTotalSoFar": "Total: {amount}",
   "dsfinvkAttach": "Adjuntar la exportación del proveedor de la TSE",
   "@dsfinvkAttach": {
     "description": "#4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file"
@@ -16327,6 +16330,7 @@
   "@invoiceMissingExemptionReason": {
     "description": "#1916 invoice essentials: invoiceMissingExemptionReason"
   },
+  "invoiceMissingLineChargedVat": "la línea {number} se registró con {rate} de IVA",
   "invoiceMissingNationalCurrency": "El IVA en la moneda nacional: un vendedor de un Estado miembro fuera del euro factura aquí el IVA en su propia moneda (art. 230 de la Directiva del IVA)",
   "@invoiceMissingNationalCurrency": {
     "description": "#2356: invoiceMissingNationalCurrency"
@@ -16389,7 +16393,7 @@
   "@invoiceMissingTitle": {
     "description": "#1916 invoice essentials: invoiceMissingTitle"
   },
-  "invoiceMissingVatNotRegistered": "Ningún IVA en las líneas: la empresa no cobra IVA, pero hay un tipo configurado en la suscripción o en un accesorio",
+  "invoiceMissingVatNotRegistered": "La empresa no cobra IVA, pero un importe de esta factura se registró con IVA",
   "invoiceMissingVatRate": "Un tipo de IVA vigente para el tipo por defecto de la empresa (si no, se facturaría 0 %)",
   "invoiceMissingVatTreatment": "Las facturas con inversión del sujeto pasivo, de exportación o exentas deben revisarse y emitirse fuera de la aplicación con su contable. Los extractos siguen disponibles.",
   "invoiceMissingVatZeroLine": "Un tipo de IVA para cada cargo: un cargo se factura al 0 % sin exportación, exención ni inversión del sujeto pasivo que lo explique",
@@ -26717,6 +26721,7 @@
   "quoteDecisionNote": "Nota: {note}",
   "quoteDepositAmount": "Importe con IVA",
   "quoteDepositAmountBelow": "Un anticipo es superior a cero e inferior al total de {amount}.",
+  "quoteDepositAmountNoVat": "Importe del anticipo",
   "quoteDepositAmountRefused": "Introduzca un importe superior a cero e inferior al total.",
   "quoteDepositAsk": "Pedir un anticipo",
   "quoteDepositAsked": "Usted pide {amount}",
@@ -26735,6 +26740,7 @@
     }
   },
   "quoteDepositIntro": "El anticipo tiene su propia factura, con su IVA. Una vez pagado, la factura final lo descuenta. No se emite nada hasta que usted confirme.",
+  "quoteDepositIntroNoVat": "El anticipo tiene su propia factura. Una vez pagado, la factura final lo descuenta. No se emite nada hasta que usted lo confirme.",
   "quoteDepositInvoiceRest": "Facturar el resto",
   "quoteDepositPaid": "Pagado.",
   "quoteDepositPaidOn": "Pagado el {date}.",
@@ -42075,6 +42081,7 @@
     "description": "#947 VAT groups: vatGroupZero"
   },
   "vatIntro": "En DesKilo los precios incluyen IVA. Añadir tipos no cambia nada de lo que pagan los miembros: el impuesto se extrae del precio que ya cobra y se muestra en la factura.",
+  "vatIntroNotCharged": "Su empresa no cobra IVA: ningún presupuesto, factura ni recibo usa estos tipos. Se conservan para el día en que lo cobre.",
   "vatKeptRate": "Un tipo que todavía usa una factura o un servicio se conserva, desactivado.",
   "vatLeftOutCount": "{count, plural, one{{count} factura no está en esta declaración: IVA {tax}} other{{count} facturas no están en esta declaración: IVA {tax}}}",
   "vatLeftOutReason": "{reason, select, input_vat_off{La deducción del IVA está desactivada en esta empresa.} no_rate{No se ha indicado el tipo de IVA.} no_share{No se ha indicado la parte deducible.} tax_not_rate{El IVA no corresponde a su tipo.} no_exchange_rate{Falta el tipo de cambio.} no_date{El documento no tiene fecha.} other{No se ha indicado el IVA.}}",

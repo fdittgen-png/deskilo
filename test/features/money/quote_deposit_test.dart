@@ -12,6 +12,7 @@ import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/credit_providers.dart' show businessNoVatProvider;
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -120,6 +121,7 @@ Future<void> _openAccepted(
   required double width,
   Set<WorkspacePermission> permissions = const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances},
   bool standaloneOn = true,
+  bool chargesVat = true,
 }) async {
   tester.view.physicalSize = Size(width, 900);
   tester.view.devicePixelRatio = 1;
@@ -135,6 +137,7 @@ Future<void> _openAccepted(
       ...standardTestOverrides(),
       customerQuoteRepositoryProvider.overrideWithValue(quotes),
       quoteDepositPortProvider.overrideWithValue(deposits),
+      businessNoVatProvider.overrideWithValue(chargesVat ? null : (exempt: true, wording: '')),
       billingCustomerRepositoryProvider.overrideWithValue(customers),
       billingCustomersReadableProvider.overrideWithValue(true),
       myPermissionsProvider.overrideWithValue(permissions),
@@ -209,6 +212,19 @@ void main() {
       expect(deposits.issued, [1]);
       expect(find.text(_en.quoteConvertDone('INV-0007')), findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('the sheet speaks of VAT only where the business charges it ($width)', (tester) async {
+      for (final chargesVat in [true, false]) {
+        await _openAccepted(tester, _Deposits(), width: width, chargesVat: chargesVat);
+        await _ask(tester);
+        await _tap(tester, 'quote-deposit-by-amount');
+        expect(find.text(_en.quoteDepositIntro), chargesVat ? findsOneWidget : findsNothing);
+        expect(find.textContaining(_en.quoteDepositAmount), chargesVat ? findsWidgets : findsNothing);
+        expect(find.text(_en.quoteDepositIntroNoVat), chargesVat ? findsNothing : findsOneWidget);
+        expect(find.textContaining(_en.quoteDepositAmountNoVat), chargesVat ? findsNothing : findsWidgets);
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
     });
 
     testWidgets('an amount is asked in place of a share; what may not be asked is said at its field ($width)', (tester) async {

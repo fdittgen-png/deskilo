@@ -287,7 +287,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
           PageSection(
             id: 'rates',
             title: l10n.vatRatesTile,
-            description: l10n.vatIntro,
+            description: regime == VatRegime.vatRegistered ? l10n.vatIntro : l10n.vatIntroNotCharged,
             padded: true,
             children: [
               if (_drafts.isEmpty)

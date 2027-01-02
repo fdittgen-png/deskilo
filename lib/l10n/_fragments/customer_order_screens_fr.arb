@@ -139,5 +139,7 @@
   "@documentNoVatZeroRate": {
     "description": "reason in documentNoVatLine: the rate is zero"
   },
-  "orderCancelBuyerDone": "La commande de votre client est déjà complète ou close : cette commande ne peut plus être annulée."
+  "orderCancelBuyerDone": "La commande de votre client est déjà complète ou close : cette commande ne peut plus être annulée.",
+  "documentVatNotApplicable": "TVA non applicable",
+  "draftTotalSoFar": "Total : {amount}"
 }

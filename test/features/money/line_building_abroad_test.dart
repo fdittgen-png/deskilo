@@ -153,7 +153,7 @@ void main() {
 
   testWidgets('a line at home and two abroad each say their own', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(
+      ProviderScope(overrides: [businessNoVatProvider.overrideWithValue(null)], child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -169,7 +169,7 @@ void main() {
             ),
           ),
         ),
-      ),
+      )),
     );
     await tester.pumpAndSettle();
     expect(find.textContaining('No VAT'), findsNWidgets(2));

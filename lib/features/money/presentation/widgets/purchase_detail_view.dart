@@ -14,6 +14,7 @@ import '../../../../core/ui/loading_view.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_approval_reads.dart';
 import '../../domain/purchase_status.dart';
+import '../../providers/credit_providers.dart' show businessChargesVatProvider;
 import '../../providers/purchase_order_providers.dart';
 import '../../providers/purchase_providers.dart';
 import '../purchase_order_stock_seam.dart';
@@ -139,7 +140,7 @@ class PurchaseDetailView extends ConsumerWidget {
   }
 
   /// What [detail] charges line by line, and its total.
-  List<Widget> _lines(BuildContext context, PurchaseDetail detail) {
+  List<Widget> _lines(BuildContext context, PurchaseDetail detail, {required bool chargesVat}) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final money = appFormatOf(context).moneyIn(detail.summary.currency);
@@ -152,9 +153,10 @@ class PurchaseDetailView extends ConsumerWidget {
           title: Text(line.description),
           subtitle: Text(
             [
-              if (line.taxStated)
+              // a business that charges no VAT enters the total alone: no VAT is no news to it
+              if (line.taxStated && (chargesVat || line.taxCents != 0))
                 l10n.labelWithValue(l10n.purchasesTaxField, money.formatMinor(line.taxCents!))
-              else
+              else if (chargesVat)
                 l10n.purchasesTaxNotStated,
               // #2573 — what it is for and where its cost belongs.
               purchasePurposeLabel(l10n, line.purpose),
@@ -248,7 +250,7 @@ class PurchaseDetailView extends ConsumerWidget {
         const SizedBox(height: AppSpacing.sm),
         ..._facts(context, detail),
         const SizedBox(height: AppSpacing.lg),
-        ..._lines(context, detail),
+        ..._lines(context, detail, chargesVat: ref.watch(businessChargesVatProvider)),
         // Another currency than the space's: the rate the books read it at.
         if (approval == null)
           PurchaseExchangeRateTile(

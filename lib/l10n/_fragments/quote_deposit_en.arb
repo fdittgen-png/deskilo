@@ -121,5 +121,13 @@
   "quoteDepositInvoiceRest": "Invoice the rest",
   "@quoteDepositInvoiceRest": {
     "description": "the action that makes the final invoice of a quote or an order whose deposit stands"
+  },
+  "quoteDepositIntroNoVat": "The deposit gets an invoice of its own. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.",
+  "@quoteDepositIntroNoVat": {
+    "description": "The introduction of the sheet that asks for a deposit, for a business that charges no VAT"
+  },
+  "quoteDepositAmountNoVat": "Amount of the deposit",
+  "@quoteDepositAmountNoVat": {
+    "description": "The label of the amount asked as a deposit, for a business that charges no VAT"
   }
 }

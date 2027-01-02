@@ -82,6 +82,13 @@ class DemoLineTax {
     );
   }
 
+  /// The category every domestic line of [workspaceId] takes while it charges no VAT: none of its rates applies then, as on
+  /// the server; '' for a business that charges it.
+  String untaxedCategory(String workspaceId) {
+    final seller = _business()?.workspaces.where((w) => w.id == workspaceId).firstOrNull;
+    return switch (seller?.vatRegime) { 'exempt' => 'E', 'not_subject' => 'O', _ => '' };
+  }
+
   DemoBuyerTax _buyer(
     FakeWorkspaceRepository business,
     String workspaceId,

@@ -1776,6 +1776,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appointmentBooked => 'Su cita está reservada.';
 
   @override
+  String appointmentCannotInvoice(String facts) {
+    return 'No se ha reservado nada: la empresa no puede emitir la factura del anticipo. $facts.';
+  }
+
+  @override
   String get appointmentConfirm => 'Reservar';
 
   @override
@@ -19400,6 +19405,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'En automático es el número del país al que va la mercancía; si no lo hay, el primero del cliente.';
 
   @override
+  String get documentVatNotApplicable => 'IVA no aplicable';
+
+  @override
   String documentVatRateLine(String rate, String amount) {
     return 'IVA $rate: $amount';
   }
@@ -19487,6 +19495,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get draftTotalOpen => 'Total cuando cada línea tenga un precio';
+
+  @override
+  String draftTotalSoFar(String amount) {
+    return 'Total: $amount';
+  }
 
   @override
   String get dsfinvkAttach => 'Adjuntar la exportación del proveedor de la TSE';
@@ -33044,6 +33057,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'El fundamento legal de la exención de IVA';
 
   @override
+  String invoiceMissingLineChargedVat(String number, String rate) {
+    return 'la línea $number se registró con $rate de IVA';
+  }
+
+  @override
   String get invoiceMissingNationalCurrency =>
       'El IVA en la moneda nacional: un vendedor de un Estado miembro fuera del euro factura aquí el IVA en su propia moneda (art. 230 de la Directiva del IVA)';
 
@@ -33112,7 +33130,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceMissingVatNotRegistered =>
-      'Ningún IVA en las líneas: la empresa no cobra IVA, pero hay un tipo configurado en la suscripción o en un accesorio';
+      'La empresa no cobra IVA, pero un importe de esta factura se registró con IVA';
 
   @override
   String get invoiceMissingVatRate =>
@@ -54729,6 +54747,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get quoteDepositAmountNoVat => 'Importe del anticipo';
+
+  @override
   String get quoteDepositAmountRefused =>
       'Introduzca un importe superior a cero e inferior al total.';
 
@@ -54766,6 +54787,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get quoteDepositIntro =>
       'El anticipo tiene su propia factura, con su IVA. Una vez pagado, la factura final lo descuenta. No se emite nada hasta que usted confirme.';
+
+  @override
+  String get quoteDepositIntroNoVat =>
+      'El anticipo tiene su propia factura. Una vez pagado, la factura final lo descuenta. No se emite nada hasta que usted lo confirme.';
 
   @override
   String get quoteDepositInvoiceRest => 'Facturar el resto';
@@ -86577,6 +86602,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get vatIntro =>
       'En DesKilo los precios incluyen IVA. Añadir tipos no cambia nada de lo que pagan los miembros: el impuesto se extrae del precio que ya cobra y se muestra en la factura.';
+
+  @override
+  String get vatIntroNotCharged =>
+      'Su empresa no cobra IVA: ningún presupuesto, factura ni recibo usa estos tipos. Se conservan para el día en que lo cobre.';
 
   @override
   String get vatKeptRate =>

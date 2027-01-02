@@ -35,7 +35,7 @@
   "invoiceMissingSellerCountry": "Le pays de l'entreprise doit être un État membre de l'Union européenne, le Royaume-Uni, la Suisse ou le Canada pour émettre ici — les autres pays sont émis hors de l'application",
   "invoiceMissingVatRate": "Un taux de TVA en vigueur pour le taux par défaut de l'entreprise (sinon 0 % serait facturé)",
   "invoiceMissingVatZeroLine": "Un taux de TVA pour chaque prestation : une prestation est facturée à 0 % sans export, exonération ni autoliquidation qui l'explique",
-  "invoiceMissingVatNotRegistered": "Aucune TVA sur les lignes : l'entreprise ne facture pas la TVA, mais un taux est réglé sur l'abonnement ou un accessoire",
+  "invoiceMissingVatNotRegistered": "L'entreprise ne facture pas la TVA, mais un montant de cette facture a été enregistré avec de la TVA",
   "invoiceMissingVatTreatment": "Les factures en autoliquidation, à l’export ou exonérées doivent être vérifiées et émises hors de l’application avec votre comptable. Les relevés restent disponibles.",
   "invoiceExternalIssuingTitle": "Émettez cette facture hors de l’application",
   "invoiceMissingSellerTaxNumber": "Le numéro de TVA ou le numéro fiscal de l'entreprise (le champ d'immatriculation porte la Steuernummer ou le NIF)",
@@ -121,5 +121,6 @@
   "sellerFactsRequired": "Vos factures doivent l’indiquer.",
   "sellerFactsAnswerRequired": "Choisissez l’une des trois réponses.",
   "sellerFactsVatIdFormat": "Cela ne ressemble pas à un numéro de TVA : vérifiez les lettres et les chiffres.",
-  "sellerFactsRegistrationIfAny": "Laissez vide si votre organisation n’a pas de numéro."
+  "sellerFactsRegistrationIfAny": "Laissez vide si votre organisation n’a pas de numéro.",
+  "invoiceMissingLineChargedVat": "la ligne {number} a été enregistrée avec {rate} de TVA"
 }

@@ -7,8 +7,8 @@ import '../../../../core/i18n/country_names.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// The one sentence beside the zero of [line], read from its frozen category and place; null for a line with VAT, and for
-/// one the business itself charges none on, which is no matter of the line.
-String? lineNoVatReason(AppLocalizations l, InvoiceLine line) {
+/// one the business itself charges none on ([chargesVat]), which is no matter of the line.
+String? lineNoVatReason(AppLocalizations l, InvoiceLine line, {bool chargesVat = true}) {
   final facts = line.commercial;
   final place = facts is CommercialLineV1 ? facts.placeCountry : '';
   // work on a building at home takes no other category unless the customer's treatment says so
@@ -20,7 +20,7 @@ String? lineNoVatReason(AppLocalizations l, InvoiceLine line) {
     uncl5305UnionGoods => l.documentNoVatUnionGoods,
     'G' when line.goodsFreeOfVat != null => l.documentNoVatGoodsLeave,
     'G' => l.documentNoVatExport,
-    'E' => l.documentNoVatExempt,
+    'E' when chargesVat => l.documentNoVatExempt,
     _ => null,
   };
   return reason == null ? null : l.documentNoVatLine(reason);

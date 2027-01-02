@@ -127,5 +127,9 @@
         "type": "String"
       }
     }
+  },
+  "vatIntroNotCharged": "Your business charges no VAT, so no quote, invoice or receipt uses these rates. They are kept for the day you charge VAT.",
+  "@vatIntroNotCharged": {
+    "description": "The introduction of the VAT rates page while the business charges no VAT"
   }
 }

@@ -20,5 +20,6 @@
   "appointmentMoved": "Il suo appuntamento è stato spostato. Il suo acconto e il suo prezzo lo seguono.",
   "meCommitmentKindAppointment": "Appuntamento",
   "refusalSessionAppointmentNotMovable": "Si può spostare solo una prenotazione ancora da venire.",
-  "refusalSessionAppointmentTooLate": "La cancellazione gratuita è terminata: questa prenotazione non può più essere spostata."
+  "refusalSessionAppointmentTooLate": "La cancellazione gratuita è terminata: questa prenotazione non può più essere spostata.",
+  "appointmentCannotInvoice": "Nulla è stato prenotato: l'attività non può emettere la fattura dell'acconto. {facts}."
 }

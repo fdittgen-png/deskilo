@@ -41,7 +41,7 @@
     "description": "Shown as a text in invoice missing sales tax (money)."
   },
   "invoiceMissingVatZeroLine": "A VAT rate for every charge: a charge is billed at 0 % with no export, exemption or reverse charge explaining it",
-  "invoiceMissingVatNotRegistered": "No VAT on any line: the business does not charge VAT, but a rate is set on the subscription or an accessory",
+  "invoiceMissingVatNotRegistered": "The business does not charge VAT, but a charge on this invoice was recorded with VAT",
   "@invoiceMissingVatZeroLine": {
     "description": "#1917 essentials key vat_line_zero_unexplained (0393)"
   },
@@ -159,5 +159,17 @@
   "sellerFactsVatIdFormat": "This does not look like a VAT number: check its letters and digits.",
   "@sellerFactsVatIdFormat": {"description": "The short sheet that asks what the business's invoices must state: sellerFactsVatIdFormat"},
   "sellerFactsRegistrationIfAny": "Leave it empty if your organisation has no number.",
-  "@sellerFactsRegistrationIfAny": {"description": "The short sheet that asks what the business's invoices must state: sellerFactsRegistrationIfAny"}
+  "@sellerFactsRegistrationIfAny": {"description": "The short sheet that asks what the business's invoices must state: sellerFactsRegistrationIfAny"},
+  "invoiceMissingLineChargedVat": "line {number} was recorded with {rate} VAT",
+  "@invoiceMissingLineChargedVat": {
+    "description": "What an invoice is refused for when the business charges no VAT: the line and the VAT rate it was recorded with; number is the place of the line, rate arrives formatted with its percent sign",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  }
 }
