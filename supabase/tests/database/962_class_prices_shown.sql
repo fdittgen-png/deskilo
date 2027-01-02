@@ -125,7 +125,7 @@ select pg_temp.u(v.id), pg_temp.u(101), pg_temp.u(v.svc), pg_temp.u(501), pg_tem
 -- the day from which appointments are charged lies after the massage of four days ago, whatever day this runs on
 do $$ begin
   execute format('create or replace function public.appointment_charged_from() returns date language sql immutable as $q$ select %L::date $q$',
-                 current_date - 1);
+                 public.workspace_today(pg_temp.u(101)) - 1);
 end $$;
 insert into public.session_entitlement_products (id, workspace_id, kind, name, sessions, validity_days, category_ids, price_minor, currency)
 values (pg_temp.u(901), pg_temp.u(101), 'session_pass', 'Ten classes', 10, 180, '{}', 16000, 'EUR');
