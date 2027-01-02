@@ -2828,6 +2828,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get attentionPaymentsLeftOpenUnread =>
+      'Non è stato possibile leggere i pagamenti che hanno lasciato una fattura aperta';
+
+  @override
   String attentionReceiveTransfers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4782,6 +4786,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankLineRecorded => 'Pagamento registrato, ancora senza fattura';
+
+  @override
+  String bankLineRecordedBy(String name) {
+    return 'Registrato da $name';
+  }
 
   @override
   String bankLineRefund(String number) {
@@ -48169,6 +48178,33 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get paymentInstructionsWiseLabel => 'Wisetag o link di pagamento Wise';
+
+  @override
+  String paymentLeftOpen(String reason, String number) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'used':
+          'La fattura $number è ancora aperta: del pagamento non restava nulla per essa.',
+      'currency':
+          'La fattura $number è ancora aperta: il pagamento è in un’altra valuta.',
+      'closed':
+          'Il pagamento non è stato abbinato alla fattura $number: era già abbinata, annullata o parte di un’altra fattura.',
+      'other':
+          'La fattura $number è ancora aperta: non è stato possibile abbinarla al pagamento.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentLeftOpenMatch => 'Abbina il pagamento';
+
+  @override
+  String paymentLeftOpenPayment(String amount, String day) {
+    return 'Pagamento di $amount del $day';
+  }
+
+  @override
+  String get paymentLeftOpenUnread =>
+      'Il pagamento è approvato. Non è stato possibile leggere se la sua fattura è ancora aperta.';
 
   @override
   String get paymentLydiaHelper =>

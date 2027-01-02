@@ -16,12 +16,14 @@ import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/decision_tasks.dart';
 import '../../domain/event_decision.dart';
+import '../../domain/left_out_invoice.dart';
 import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
 import '../../providers/event_providers.dart';
 import '../event_destination.dart';
 import '../event_lines.dart';
 import '../event_when.dart';
+import '../left_out_words.dart';
 import 'decline_reason_form.dart';
 import 'validation_trail.dart';
 import 'waiting_request.dart';
@@ -72,6 +74,8 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
     // A refusal the app knows is said in its own sentence, such as the invoice that already uses a payment's credit.
     String? sentence;
     var before = false;
+    // taken now: the page may be gone once the answer is there
+    final events = ref.read(eventRepositoryProvider);
     final refusal = await decideEvent(
       ref,
       event.id,
@@ -81,6 +85,7 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
           sentence = declineWordsUnknown(e) ? l10n.declineReasonUnknown : guardedFailureText(l10n, e, otherwise: ''),
       onDecidedBefore: () => before = true,
     );
+    final left = refusal == null && accept && !before ? await invoicesLeftOut(events, event) : const <LeftOutInvoice>[];
     _sent.remove(event.id);
     // after a refusal the words stay where they were written
     if (refusal == null && _declining == event.id) _declining = null;
@@ -95,7 +100,11 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
       return;
     }
     if (refusal == null) {
-      // a decision says what it did, naming the request
+      // a decision says what it did, naming the request, and which invoice its payment did not reach
+      if (leftOutAfterApproval(l10n, left) case final words?) {
+        AppSnack.info(page, '${l10n.eventDecidedAccepted(line)}\n$words');
+        return;
+      }
       AppSnack.success(page, accept ? l10n.eventDecidedAccepted(line) : l10n.eventDecidedDeclined(line));
       return;
     }

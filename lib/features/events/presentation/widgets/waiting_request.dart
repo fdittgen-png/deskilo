@@ -20,10 +20,12 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/left_out_invoice.dart';
 import '../../domain/request_waits_from_json.dart';
 import '../../domain/workspace_event.dart';
 import '../../providers/event_providers.dart';
 import '../event_lines.dart';
+import '../left_out_words.dart';
 import '../request_proposal_words.dart';
 import 'own_request_dialogs.dart';
 
@@ -114,18 +116,25 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
     if (answer == null || !mounted) return;
     final (:accept, :reason) = answer;
     setState(() => _busy = true);
+    final events = ref.read(eventRepositoryProvider);
     var now = true;
+    List<LeftOutInvoice>? left = const [];
     final done = await runGuarded(
       context,
       domain: 'events',
       message: 'decide own request failed',
       errorText: l10n.requestDecideFailed,
-      action: () async => now = await answerEvent(ref, _event.id, accept: accept, reason: reason),
+      action: () async {
+        now = await answerEvent(ref, _event.id, accept: accept, reason: reason);
+        if (accept && now) left = await invoicesLeftOut(events, _event);
+      },
     );
     if (!mounted) return;
     if (done && !now) {
       // done, though perhaps not by this person or not this way: what was asked for is not claimed
       AppSnack.info(context, l10n.refusalAlreadyDecided);
+    } else if (done && leftOutAfterApproval(l10n, left) != null) {
+      AppSnack.info(context, '${l10n.eventDecidedAccepted(widget.line)}\n${leftOutAfterApproval(l10n, left)}');
     } else if (done) {
       AppSnack.success(context, accept ? l10n.eventDecidedAccepted(widget.line) : l10n.eventDecidedDeclined(widget.line));
     }

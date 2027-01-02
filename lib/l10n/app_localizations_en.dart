@@ -2808,6 +2808,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get attentionPaymentsLeftOpenUnread =>
+      'The payments that left an invoice open could not be read';
+
+  @override
   String attentionReceiveTransfers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4736,6 +4740,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankLineRecorded => 'Payment recorded, no invoice yet';
+
+  @override
+  String bankLineRecordedBy(String name) {
+    return 'Recorded by $name';
+  }
 
   @override
   String bankLineRefund(String number) {
@@ -47778,6 +47787,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentInstructionsWiseLabel => 'Wisetag or Wise payment link';
+
+  @override
+  String paymentLeftOpen(String reason, String number) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'used':
+          'Invoice $number is still open: nothing was left of the payment for it.',
+      'currency':
+          'Invoice $number is still open: the payment is in another currency.',
+      'closed':
+          'The payment was not matched with invoice $number: the invoice was already matched, cancelled or part of another invoice.',
+      'other':
+          'Invoice $number is still open: it could not be matched with the payment.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentLeftOpenMatch => 'Match the payment';
+
+  @override
+  String paymentLeftOpenPayment(String amount, String day) {
+    return 'Payment of $amount from $day';
+  }
+
+  @override
+  String get paymentLeftOpenUnread =>
+      'The payment is approved. It could not be read whether its invoice is still open.';
 
   @override
   String get paymentLydiaHelper =>

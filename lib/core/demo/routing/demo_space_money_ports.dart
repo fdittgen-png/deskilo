@@ -12,6 +12,7 @@ import '../data/money/demo_credit_moves.dart';
 import '../data/money/demo_deliveries_domain.dart' show creditNoteGoodsPortProvider, goodsWithCustomerPortProvider;
 import '../data/money/demo_goods_delivery.dart';
 import '../data/money/demo_invoice_goods_catalogue.dart';
+import '../data/money/demo_payments_left_open.dart';
 import '../data/money/demo_settlement_reviews.dart';
 import '../data/money/demo_small_business_turnover.dart';
 import '../demo_fixture.dart';
@@ -87,6 +88,7 @@ List<Override> demoMoneyPortOverrides(
   smallBusinessTurnoverReaderProvider.overrideWith((ref) => DemoSmallBusinessTurnover.of(money(ref))),
   billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),
   documentNumberingProvider.overrideWith((ref) => money(ref).numbering),
+  paymentsLeftOpenReaderProvider.overrideWith((ref) => DemoPaymentsLeftOpen(money(ref), () => _rightsOf(ref))),
   paymentGatewayRepositoryProvider.overrideWith(
     (ref) => money(ref).paymentGateway,
   ),

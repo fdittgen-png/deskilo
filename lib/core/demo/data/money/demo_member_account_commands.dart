@@ -15,6 +15,7 @@ import '../demo_money.dart';
 import '../purchases/demo_purchase_rules.dart' show demoRefused;
 import '../workspace_repository.dart';
 import 'demo_charge_bills.dart';
+import 'demo_payments_left_open.dart' show DemoLeftOut;
 
 /// #2591 — what is recorded against a member's account, in the demo: answered
 /// from one space's in-memory money store ([DemoMoney]); every other
@@ -68,19 +69,26 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
       paidOn: claim.paidOn,
       period: claim.standalone ? null : claim.period,
     );
-    if (claim.standalone) _spendOnlyByAllocations(id);
+    if (claim.standalone) _write(id, {'allocation_mode': 'explicit'});
+    _write(id, {
+      'claim': [
+        for (final i in _m.invoices)
+          if (claim.invoiceIds.contains(i.id)) {'invoice_id': i.id, 'number': i.number},
+      ],
+    });
 
     // #3556 — the invoices it pays wait for the business's approval.
     _m.claims[id] = [...claim.invoiceIds];
     return id;
   }
 
-  /// #4165 — a standalone declaration is spent only by the allocations that name it (0901): its event says so.
-  void _spendOnlyByAllocations(String eventId) {
+  /// Adds [facts] to what the event of a declaration says: that it is spent only by the allocations that name it (0901), and
+  /// the invoices it names.
+  void _write(String eventId, Map<String, Object?> facts) {
     final events = _m.eventRepository?.events;
     final at = events?.indexWhere((e) => e.id == eventId) ?? -1;
     if (events == null || at < 0) return;
-    events[at] = events[at].copyWith(payload: {...events[at].payload, 'allocation_mode': 'explicit'});
+    events[at] = events[at].copyWith(payload: {...events[at].payload, ...facts});
   }
 
   /// The pending declaration of exactly the invoices of [claim], if any.
@@ -374,6 +382,9 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
 mixin DemoClaimsStore {
   final claims = <String, List<String>>{};
   final withdrawnClaims = <String>[];
+
+  /// What each payment left out of the invoices it named, by its entry, and whether it was made online.
+  final leftOutByPayment = <String, ({bool online, List<DemoLeftOut> leftOut})>{};
 
   DemoMemberAccountCommands get accountCommands;
   DemoPaymentGateway get paymentGateway;

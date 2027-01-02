@@ -4203,6 +4203,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Pay out 1 refund} other{Pay out {count} refunds}}'**
   String attentionPayOutRefunds(int count);
 
+  /// A row of What needs you: this part could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The payments that left an invoice open could not be read'**
+  String get attentionPaymentsLeftOpenUnread;
+
   /// What needs you: the line for stock transfers on their way, to receive
   ///
   /// In en, this message translates to:
@@ -6799,6 +6805,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment recorded, no invoice yet'**
   String get bankLineRecorded;
+
+  /// In the bank movements and on the bank reconciliation report, after the state of a movement: who of the business recorded its payment
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by {name}'**
+  String bankLineRecordedBy(String name);
 
   /// BK1 #5204 Movement status: money out that paid back the refund recorded on a credit note. number is the credit note's number, a reference.
   ///
@@ -72057,6 +72069,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wisetag or Wise payment link'**
   String get paymentInstructionsWiseLabel;
+
+  /// What is said of an invoice that a recorded payment named and did not reach: to who approves the payment, as a line of What needs you and on the page of the invoice. reason is why: used, currency, closed (the invoice could not be matched at that time) or other
+  ///
+  /// In en, this message translates to:
+  /// **'{reason, select, used{Invoice {number} is still open: nothing was left of the payment for it.} currency{Invoice {number} is still open: the payment is in another currency.} closed{The payment was not matched with invoice {number}: the invoice was already matched, cancelled or part of another invoice.} other{Invoice {number} is still open: it could not be matched with the payment.}}'**
+  String paymentLeftOpen(String reason, String number);
+
+  /// The button that opens the payments of the customer to match
+  ///
+  /// In en, this message translates to:
+  /// **'Match the payment'**
+  String get paymentLeftOpenMatch;
+
+  /// On the page of an open invoice: the payment that did not reach it, its amount and its day
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of {amount} from {day}'**
+  String paymentLeftOpenPayment(String amount, String day);
+
+  /// After a payment was approved: what became of its invoice could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The payment is approved. It could not be read whether its invoice is still open.'**
+  String get paymentLeftOpenUnread;
 
   /// #4648 under a payment instructions field
   ///

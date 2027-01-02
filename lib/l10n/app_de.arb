@@ -1207,6 +1207,7 @@
   "@attentionPayOutRefunds": {
     "description": "What needs you: the line for refunds to pay out"
   },
+  "attentionPaymentsLeftOpenUnread": "Die Zahlungen, nach denen eine Rechnung offen blieb, konnten nicht gelesen werden",
   "attentionReceiveTransfers": "{count, plural, one{{count} Umlagerung unterwegs annehmen} other{{count} Umlagerungen unterwegs annehmen}}",
   "@attentionReceiveTransfers": {
     "description": "What needs you: the line for stock transfers on their way, to receive"
@@ -1831,6 +1832,7 @@
   "bankLinePending": "{number}: wartet auf Freigabe",
   "bankLineReconciled": "Mit einer erfassten Zahlung abgeglichen",
   "bankLineRecorded": "Zahlung erfasst, noch keine Rechnung",
+  "bankLineRecordedBy": "Erfasst von {name}",
   "bankLineRefund": "Erstattung der Gutschrift {number}",
   "bankLineReturnOf": "Rückkehr der Zahlung vom {day}",
   "bankLineReview": "Möglicherweise bereits importiert: prüfen",
@@ -23533,6 +23535,10 @@
   "paymentInstructionsValueCopied": "In die Zwischenablage kopiert.",
   "paymentInstructionsWeroLabel": "Wero-Telefonnummer",
   "paymentInstructionsWiseLabel": "Wisetag oder Wise-Zahlungslink",
+  "paymentLeftOpen": "{reason, select, used{Rechnung {number} ist noch offen: Von der Zahlung war für sie nichts mehr übrig.} currency{Rechnung {number} ist noch offen: Die Zahlung ist in einer anderen Währung.} closed{Die Zahlung wurde Rechnung {number} nicht zugeordnet: Die Rechnung war schon zugeordnet, storniert oder Teil einer anderen Rechnung.} other{Rechnung {number} ist noch offen: Sie konnte der Zahlung nicht zugeordnet werden.}}",
+  "paymentLeftOpenMatch": "Zahlung zuordnen",
+  "paymentLeftOpenPayment": "Zahlung über {amount} vom {day}",
+  "paymentLeftOpenUnread": "Die Zahlung ist genehmigt. Ob ihre Rechnung noch offen ist, konnte nicht gelesen werden.",
   "paymentLydiaHelper": "Die Telefonnummer oder der Benutzername Ihres Lydia-Kontos.",
   "paymentMatchCandidate": "{number} · {amount} offen",
   "paymentMatchDecide": "Anderer Betrag: Sie wählen, wie die Differenz beglichen wird",

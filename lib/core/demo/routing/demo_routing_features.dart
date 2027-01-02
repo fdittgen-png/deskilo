@@ -46,6 +46,7 @@ export 'package:deskilo/features/money/providers/guest_pass_providers.dart';
 export 'package:deskilo/features/money/providers/hmrc_providers.dart';
 export 'package:deskilo/features/money/providers/invoice_original_providers.dart';
 export 'package:deskilo/features/money/providers/money_providers.dart';
+export 'package:deskilo/features/money/providers/payments_left_open_provider.dart';
 export 'package:deskilo/features/money/providers/provider_fee_providers.dart';
 export 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 export 'package:deskilo/features/money/providers/purchase_providers.dart';

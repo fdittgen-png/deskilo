@@ -120,7 +120,7 @@ class BankToClarify {
 /// What a movement carries of its own, beside payments and bills.
 @immutable
 class BankLineBooked {
-  const BankLineBooked({this.entries = const [], this.toClarify});
+  const BankLineBooked({this.entries = const [], this.toClarify, this.recordedBy = ''});
 
   /// The members of a row of `bank_statement_lines_v1`; nothing from a server that tells none.
   factory BankLineBooked.fromJson(JsonReader r) => BankLineBooked(
@@ -129,6 +129,7 @@ class BankLineBooked {
       null => null,
       final c => BankToClarify.fromJson(c),
     },
+    recordedBy: r.stringOr('recorded_by_name'),
   );
 
   /// The costs, the fee and the income that stand, in the order they were booked.
@@ -136,6 +137,13 @@ class BankLineBooked {
 
   /// Set while the movement is open and waits for an answer.
   final BankToClarify? toClarify;
+
+  /// Who of the business recorded the payment of the movement; empty for one the customer declared, and when nobody may be
+  /// named.
+  final String recordedBy;
+
+  /// This with the payment recorded by [name].
+  BankLineBooked recordedAs(String name) => BankLineBooked(entries: entries, toClarify: toClarify, recordedBy: name);
 
   /// What the entries take of the movement; the fee the bank kept gives its
   /// amount, for the customers paid that much more than arrived.
@@ -152,12 +160,13 @@ class BankLineBooked {
 
   /// This with [entry] too.
   BankLineBooked plus(BankLineEntry entry) =>
-      BankLineBooked(entries: [...entries, entry], toClarify: toClarify);
+      BankLineBooked(entries: [...entries, entry], toClarify: toClarify, recordedBy: recordedBy);
 
   /// This without the entry [id].
   BankLineBooked without(String id) => BankLineBooked(
     entries: [for (final e in entries) if (e.id != id) e],
     toClarify: toClarify,
+    recordedBy: recordedBy,
   );
 
   /// This without the notes and names a person typed: what a recording may show of it.
@@ -180,7 +189,8 @@ class BankLineBooked {
   );
 
   /// These entries with the reason to wait [note], or none.
-  BankLineBooked waitingFor(BankToClarify? note) => BankLineBooked(entries: entries, toClarify: note);
+  BankLineBooked waitingFor(BankToClarify? note) =>
+      BankLineBooked(entries: entries, toClarify: note, recordedBy: recordedBy);
 }
 
 /// Why an earlier movement is equal: the same account of the other side, or the same text.

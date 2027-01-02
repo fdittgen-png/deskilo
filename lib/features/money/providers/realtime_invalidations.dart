@@ -26,6 +26,7 @@ import 'money_providers.dart';
 import 'month_bills_provider.dart';
 import 'order_payments_left_out_providers.dart';
 import 'payment_reversals_provider.dart';
+import 'payments_left_open_provider.dart';
 import 'period_check_providers.dart' show periodCheckChangeProvider;
 import 'pickable_units_provider.dart';
 import 'premises_lease_providers.dart';
@@ -118,6 +119,11 @@ final moneyInvalidations = [
   InvalidationContribution(
     const ['ledger_entries', 'invoices', 'invoice_matches'],
     [receivedPaymentsProvider, recordedPaymentsPageProvider],
+  ),
+  // an invoice a payment left open: gone once it is matched, cancelled or carried by another one
+  InvalidationContribution(
+    const ['ledger_entries', 'payment_intents', 'invoice_matches', 'invoices'],
+    [paymentsLeftOpenProvider],
   ),
   // a payment no invoice has taken keeps its customer's reminders back and offers the match on their invoices
   InvalidationContribution(const ['ledger_entries'], [unassignedMoneyProvider]),

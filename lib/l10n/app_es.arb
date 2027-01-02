@@ -1207,6 +1207,7 @@
   "@attentionPayOutRefunds": {
     "description": "What needs you: the line for refunds to pay out"
   },
+  "attentionPaymentsLeftOpenUnread": "No se pudieron leer los pagos que dejaron una factura abierta",
   "attentionReceiveTransfers": "{count, plural, one{Recibir {count} traspaso en camino} other{Recibir {count} traspasos en camino}}",
   "@attentionReceiveTransfers": {
     "description": "What needs you: the line for stock transfers on their way, to receive"
@@ -1831,6 +1832,7 @@
   "bankLinePending": "{number}: pendiente de aprobación",
   "bankLineReconciled": "Conciliado con un pago registrado",
   "bankLineRecorded": "Pago registrado, aún sin factura",
+  "bankLineRecordedBy": "Registrado por {name}",
   "bankLineRefund": "Reembolso de la factura rectificativa {number}",
   "bankLineReturnOf": "Devolución del pago del {day}",
   "bankLineReview": "Posiblemente ya importado: revíselo",
@@ -23533,6 +23535,10 @@
   "paymentInstructionsValueCopied": "Copiado al portapapeles.",
   "paymentInstructionsWeroLabel": "Número de teléfono de Wero",
   "paymentInstructionsWiseLabel": "Wisetag o enlace de pago de Wise",
+  "paymentLeftOpen": "{reason, select, used{La factura {number} sigue abierta: no quedaba nada del pago para ella.} currency{La factura {number} sigue abierta: el pago está en otra moneda.} closed{El pago no se asignó a la factura {number}: ya estaba asignada, anulada o incluida en otra factura.} other{La factura {number} sigue abierta: no se pudo asignar al pago.}}",
+  "paymentLeftOpenMatch": "Asignar el pago",
+  "paymentLeftOpenPayment": "Pago de {amount} del {day}",
+  "paymentLeftOpenUnread": "El pago está aprobado. No se pudo leer si su factura sigue abierta.",
   "paymentLydiaHelper": "El número de teléfono o el usuario de su cuenta Lydia.",
   "paymentMatchCandidate": "{number} · {amount} pendientes",
   "paymentMatchDecide": "Otro importe: usted elige cómo saldar la diferencia",

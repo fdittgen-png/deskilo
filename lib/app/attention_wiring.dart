@@ -24,6 +24,7 @@ import 'attention_sources/event_attention_source.dart';
 import 'attention_sources/installation_attention_sources.dart';
 import 'attention_sources/money_attention_sources.dart';
 import 'attention_sources/money_review_attention_sources.dart';
+import 'attention_sources/payments_left_open_attention_source.dart';
 import 'attention_sources/people_attention_sources.dart';
 import 'attention_sources/stock_attention_sources.dart';
 import 'attention_sources/stopped_outside_attention_sources.dart';
@@ -40,6 +41,7 @@ final List<Override> attentionFromFeatures = [
     ...moneyAttentionSources,
     ...moneyReviewAttentionSources,
     customerKindsAttention,
+    paymentsLeftOpenAttention,
     ...stoppedOutsideAttentionSources,
     ...stockAttentionSources,
     ...peopleAttentionSources,
@@ -82,6 +84,8 @@ const _attentionTables = {
   'language': {'workspaces'},
   // the legal identity may state one kind for every customer
   'customerKinds': {'workspaces'},
+  // a payment confirmed, an invoice matched, cancelled or carried by another one
+  'paymentsLeftOpen': {'ledger_entries', 'payment_intents', 'invoice_matches', 'invoices'},
   // money received and not yet assigned to an invoice
   'invoicing': {'ledger_entries'},
   // a rental made, cancelled, or taken by an invoice

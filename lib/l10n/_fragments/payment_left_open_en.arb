@@ -1,0 +1,47 @@
+{
+  "paymentLeftOpen": "{reason, select, used{Invoice {number} is still open: nothing was left of the payment for it.} currency{Invoice {number} is still open: the payment is in another currency.} closed{The payment was not matched with invoice {number}: the invoice was already matched, cancelled or part of another invoice.} other{Invoice {number} is still open: it could not be matched with the payment.}}",
+  "@paymentLeftOpen": {
+    "description": "What is said of an invoice that a recorded payment named and did not reach: to who approves the payment, as a line of What needs you and on the page of the invoice. reason is why: used, currency, closed (the invoice could not be matched at that time) or other",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentLeftOpenUnread": "The payment is approved. It could not be read whether its invoice is still open.",
+  "@paymentLeftOpenUnread": {
+    "description": "After a payment was approved: what became of its invoice could not be read"
+  },
+  "paymentLeftOpenPayment": "Payment of {amount} from {day}",
+  "@paymentLeftOpenPayment": {
+    "description": "On the page of an open invoice: the payment that did not reach it, its amount and its day",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentLeftOpenMatch": "Match the payment",
+  "@paymentLeftOpenMatch": {
+    "description": "The button that opens the payments of the customer to match"
+  },
+  "attentionPaymentsLeftOpenUnread": "The payments that left an invoice open could not be read",
+  "@attentionPaymentsLeftOpenUnread": {
+    "description": "A row of What needs you: this part could not be read"
+  },
+  "bankLineRecordedBy": "Recorded by {name}",
+  "@bankLineRecordedBy": {
+    "description": "In the bank movements and on the bank reconciliation report, after the state of a movement: who of the business recorded its payment",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

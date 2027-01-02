@@ -20,6 +20,8 @@ import '../../../core/realtime/saved_to.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../domain/event_repository.dart';
+import '../domain/left_out_invoice.dart';
 import '../domain/workspace_event.dart';
 import '../providers/decided_here_provider.dart';
 import '../providers/event_providers.dart';
@@ -99,6 +101,20 @@ Future<bool> answerEvent(WidgetRef ref, String eventId, {required bool accept, S
   }
   await _leavesPile(container, eventId);
   return now;
+}
+
+/// The invoices the payment [asked], approved a moment ago, named and did not reach, read from [events]: the answer of the
+/// decision does not carry them. Empty without a read for any other request, and while other people still have to approve.
+/// Null when it could not be read: that is not known then, and never "nothing".
+Future<List<LeftOutInvoice>?> invoicesLeftOut(EventRepository events, WorkspaceEvent asked) async {
+  if (!namesInvoices(asked)) return const [];
+  try {
+    final now = await events.fetchEvent(asked.id);
+    return now == null ? null : leftOutInvoicesOf(now);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('events', 'what an approved payment left open was not read', error: e, stackTrace: st);
+    return null;
+  }
 }
 
 /// #3587 — records this member's decision on [eventId] and reads the event

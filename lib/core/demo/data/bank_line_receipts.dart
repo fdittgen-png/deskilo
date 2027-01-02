@@ -89,6 +89,9 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
   /// The first payment each movement became, by the movement.
   final paymentsByLine = <String, String>{};
 
+  /// Who recorded the payment a movement became, by the movement.
+  final recorderByLine = <String, String?>{};
+
   /// The payments of customers beyond the first, by the movement: the next one to take the first place comes first.
   final furtherPayments = <String, List<String>>{};
 
@@ -188,8 +191,25 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
     // in the order they were paid; those of one moment as the payments stand
     parts.sort((a, b) => a.at == b.at ? a.n - b.n : a.at.compareTo(b.at));
     return line.copyWith(
+      booked: line.booked.recordedAs(_recordedBy(line)),
       allocated: (parts: [for (final p in parts) p.part], creditLeft: left, leftOnLine: leftOnLine(line)),
     );
+  }
+
+  /// Who of the business recorded the payments of [line], as bank_line_recorded_by_name: whoever entered one for the
+  /// customer, or took it from the movement; nobody for one the customer declared.
+  String _recordedBy(StoredBankLine line) {
+    final names = <String>{};
+    for (final id in receiptsOf(line)) {
+      final asked = money.eventRepository?.events.where((e) => 'ledger-${e.id}' == id).firstOrNull;
+      final by = asked == null
+          ? recorderByLine[line.id]
+          : asked.actorMemberId == asked.subjectMemberId
+          ? null
+          : asked.actorMemberId;
+      if (by != null) names.add(memberName(by));
+    }
+    return (names.toList()..sort()).join(', ');
   }
 
   /// The part [row] of [invoice] as the server says it; [cents] is without the credit it made.

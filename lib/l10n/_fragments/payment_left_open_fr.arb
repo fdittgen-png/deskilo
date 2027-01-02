@@ -1,0 +1,8 @@
+{
+  "paymentLeftOpen": "{reason, select, used{La facture {number} reste ouverte : il ne restait rien du paiement pour elle.} currency{La facture {number} reste ouverte : le paiement est dans une autre devise.} closed{Le paiement n’a pas été rapproché de la facture {number} : elle était déjà rapprochée, annulée ou reprise dans une autre facture.} other{La facture {number} reste ouverte : elle n’a pas pu être rapprochée du paiement.}}",
+  "paymentLeftOpenUnread": "Le paiement est approuvé. Impossible de lire si sa facture reste ouverte.",
+  "paymentLeftOpenPayment": "Paiement de {amount} du {day}",
+  "paymentLeftOpenMatch": "Rapprocher le paiement",
+  "attentionPaymentsLeftOpenUnread": "Les paiements qui ont laissé une facture ouverte n’ont pas pu être lus",
+  "bankLineRecordedBy": "Enregistré par {name}"
+}

@@ -51,6 +51,8 @@ String bankLineStatusLabel(
   _standing(l10n, line, names: names, money: money, date: date),
   if (money != null && !_isBookedAlone(line))
     for (final e in line.booked.entries) '${bankEntryName(l10n, e, moneyIn: line.isMoneyIn)} ${money(e.amountCents)}',
+  // who of the business recorded its payment; no words without a name
+  if (line.booked.recordedBy.isNotEmpty) l10n.bankLineRecordedBy(line.booked.recordedBy),
 ].join(' · ');
 
 /// Where [line] stands, without what else was booked from it.

@@ -1,0 +1,8 @@
+{
+  "paymentLeftOpen": "{reason, select, used{La fattura {number} è ancora aperta: del pagamento non restava nulla per essa.} currency{La fattura {number} è ancora aperta: il pagamento è in un’altra valuta.} closed{Il pagamento non è stato abbinato alla fattura {number}: era già abbinata, annullata o parte di un’altra fattura.} other{La fattura {number} è ancora aperta: non è stato possibile abbinarla al pagamento.}}",
+  "paymentLeftOpenUnread": "Il pagamento è approvato. Non è stato possibile leggere se la sua fattura è ancora aperta.",
+  "paymentLeftOpenPayment": "Pagamento di {amount} del {day}",
+  "paymentLeftOpenMatch": "Abbina il pagamento",
+  "attentionPaymentsLeftOpenUnread": "Non è stato possibile leggere i pagamenti che hanno lasciato una fattura aperta",
+  "bankLineRecordedBy": "Registrato da {name}"
+}

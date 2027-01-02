@@ -2839,6 +2839,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get attentionPaymentsLeftOpenUnread =>
+      'Les paiements qui ont laissé une facture ouverte n’ont pas pu être lus';
+
+  @override
   String attentionReceiveTransfers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4799,6 +4803,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankLineRecorded => 'Paiement enregistré, sans facture';
+
+  @override
+  String bankLineRecordedBy(String name) {
+    return 'Enregistré par $name';
+  }
 
   @override
   String bankLineRefund(String number) {
@@ -48314,6 +48323,33 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paymentInstructionsWiseLabel => 'Wisetag ou lien de paiement Wise';
+
+  @override
+  String paymentLeftOpen(String reason, String number) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'used':
+          'La facture $number reste ouverte : il ne restait rien du paiement pour elle.',
+      'currency':
+          'La facture $number reste ouverte : le paiement est dans une autre devise.',
+      'closed':
+          'Le paiement n’a pas été rapproché de la facture $number : elle était déjà rapprochée, annulée ou reprise dans une autre facture.',
+      'other':
+          'La facture $number reste ouverte : elle n’a pas pu être rapprochée du paiement.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentLeftOpenMatch => 'Rapprocher le paiement';
+
+  @override
+  String paymentLeftOpenPayment(String amount, String day) {
+    return 'Paiement de $amount du $day';
+  }
+
+  @override
+  String get paymentLeftOpenUnread =>
+      'Le paiement est approuvé. Impossible de lire si sa facture reste ouverte.';
 
   @override
   String get paymentLydiaHelper =>

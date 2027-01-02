@@ -483,7 +483,13 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
   // event she may take back and drops the claim once Bruno decides it.
   const declaredId = 'evt-payment-kessler-a2';
   money.eventRepository?.events.add(
-    demoDeclaredPayment(declaredId, demoKesslerChiaraId, addCalendarDays(today, -2), cents: 6000),
+    demoDeclaredPayment(
+      declaredId,
+      demoKesslerChiaraId,
+      addCalendarDays(today, -2),
+      cents: 6000,
+      invoice: (id: 'kessler-a2', number: money.invoices.firstWhere((i) => i.id == 'kessler-a2').number),
+    ),
   );
   money.claims[declaredId] = ['kessler-a2'];
 }

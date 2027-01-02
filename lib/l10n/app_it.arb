@@ -1207,6 +1207,7 @@
   "@attentionPayOutRefunds": {
     "description": "What needs you: the line for refunds to pay out"
   },
+  "attentionPaymentsLeftOpenUnread": "Non è stato possibile leggere i pagamenti che hanno lasciato una fattura aperta",
   "attentionReceiveTransfers": "{count, plural, one{Ricevere {count} trasferimento in arrivo} other{Ricevere {count} trasferimenti in arrivo}}",
   "@attentionReceiveTransfers": {
     "description": "What needs you: the line for stock transfers on their way, to receive"
@@ -1831,6 +1832,7 @@
   "bankLinePending": "{number}: in attesa di approvazione",
   "bankLineReconciled": "Riconciliato con un pagamento registrato",
   "bankLineRecorded": "Pagamento registrato, ancora senza fattura",
+  "bankLineRecordedBy": "Registrato da {name}",
   "bankLineRefund": "Rimborso della nota di credito {number}",
   "bankLineReturnOf": "Ritorno del pagamento del {day}",
   "bankLineReview": "Forse già importato: da verificare",
@@ -23533,6 +23535,10 @@
   "paymentInstructionsValueCopied": "Copiato negli appunti.",
   "paymentInstructionsWeroLabel": "Numero di telefono Wero",
   "paymentInstructionsWiseLabel": "Wisetag o link di pagamento Wise",
+  "paymentLeftOpen": "{reason, select, used{La fattura {number} è ancora aperta: del pagamento non restava nulla per essa.} currency{La fattura {number} è ancora aperta: il pagamento è in un’altra valuta.} closed{Il pagamento non è stato abbinato alla fattura {number}: era già abbinata, annullata o parte di un’altra fattura.} other{La fattura {number} è ancora aperta: non è stato possibile abbinarla al pagamento.}}",
+  "paymentLeftOpenMatch": "Abbina il pagamento",
+  "paymentLeftOpenPayment": "Pagamento di {amount} del {day}",
+  "paymentLeftOpenUnread": "Il pagamento è approvato. Non è stato possibile leggere se la sua fattura è ancora aperta.",
   "paymentLydiaHelper": "Il numero di telefono o il nome utente del suo account Lydia.",
   "paymentMatchCandidate": "{number} · {amount} aperti",
   "paymentMatchDecide": "Altro importo: sceglie come saldare la differenza",

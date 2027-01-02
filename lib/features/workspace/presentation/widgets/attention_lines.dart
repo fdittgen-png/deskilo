@@ -342,6 +342,7 @@ String _attentionTitle(AppLocalizations l10n, Attention item, AppFormat format) 
       AttentionAction.reviewSettlements =>
         l10n.attentionReviewSettlements(item.count),
       AttentionAction.sayCustomerKinds => l10n.attentionSayCustomerKinds(item.count),
+      AttentionAction.matchLeftOpen => l10n.paymentLeftOpen(item.subject, item.number),
       AttentionAction.reviewEInvoices =>
         l10n.attentionReviewEInvoices(item.count),
       AttentionAction.takeOverInvoices => _deliveredTitle(l10n, item, format),
@@ -457,7 +458,7 @@ String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.unblock => '/features',
       AttentionAction.confirmLanguage => '/workspace-settings',
       AttentionAction.reviewReversals => '/money/payments',
-      AttentionAction.invoicingTodo => '/invoices',
+      AttentionAction.invoicingTodo || AttentionAction.matchLeftOpen => '/invoices',
       AttentionAction.approvePurchases => '/money/purchases/approvals',
       AttentionAction.settleClassPlaces => Routes.sessionRoster,
       AttentionAction.reviewSettlements => '/payment-config',

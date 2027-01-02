@@ -1207,6 +1207,7 @@
   "@attentionPayOutRefunds": {
     "description": "What needs you: the line for refunds to pay out"
   },
+  "attentionPaymentsLeftOpenUnread": "Les paiements qui ont laissé une facture ouverte n’ont pas pu être lus",
   "attentionReceiveTransfers": "{count, plural, one{Réceptionner {count} transfert en route} other{Réceptionner {count} transferts en route}}",
   "@attentionReceiveTransfers": {
     "description": "What needs you: the line for stock transfers on their way, to receive"
@@ -1831,6 +1832,7 @@
   "bankLinePending": "{number} : en attente de validation",
   "bankLineReconciled": "Rapproché d'un paiement enregistré",
   "bankLineRecorded": "Paiement enregistré, sans facture",
+  "bankLineRecordedBy": "Enregistré par {name}",
   "bankLineRefund": "Remboursement de l'avoir {number}",
   "bankLineReturnOf": "Retour du paiement du {day}",
   "bankLineReview": "Peut-être déjà importé : à vérifier",
@@ -23533,6 +23535,10 @@
   "paymentInstructionsValueCopied": "Copié dans le presse-papiers.",
   "paymentInstructionsWeroLabel": "Numéro de téléphone Wero",
   "paymentInstructionsWiseLabel": "Wisetag ou lien de paiement Wise",
+  "paymentLeftOpen": "{reason, select, used{La facture {number} reste ouverte : il ne restait rien du paiement pour elle.} currency{La facture {number} reste ouverte : le paiement est dans une autre devise.} closed{Le paiement n’a pas été rapproché de la facture {number} : elle était déjà rapprochée, annulée ou reprise dans une autre facture.} other{La facture {number} reste ouverte : elle n’a pas pu être rapprochée du paiement.}}",
+  "paymentLeftOpenMatch": "Rapprocher le paiement",
+  "paymentLeftOpenPayment": "Paiement de {amount} du {day}",
+  "paymentLeftOpenUnread": "Le paiement est approuvé. Impossible de lire si sa facture reste ouverte.",
   "paymentLydiaHelper": "Le numéro de téléphone ou l'identifiant de votre compte Lydia.",
   "paymentMatchCandidate": "{number} · {amount} dus",
   "paymentMatchDecide": "Autre montant : vous choisissez comment régler l'écart",

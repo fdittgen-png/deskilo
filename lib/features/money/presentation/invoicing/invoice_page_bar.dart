@@ -11,10 +11,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/kit_action_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../events/domain/left_out_invoice.dart';
+import '../../../events/presentation/left_out_words.dart';
 import '../../application/confirmed_payment.dart';
 import '../../application/receivables.dart';
 import '../../application/unassigned_money.dart';
@@ -22,6 +25,7 @@ import '../../providers/credit_move_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/money_workspace_seam.dart' show WorkspacePermission, joinedRecordsProvider, myPermissionsProvider;
 import '../../providers/pay_back_providers.dart';
+import '../../providers/payments_left_open_provider.dart';
 import '../invoice_actions.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
 import '../widgets/invoice_journey_view.dart';
@@ -74,6 +78,7 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
   }) async {
     final l = context.l10n;
     final decision = ref.read(declaredPaymentDecisionProvider);
+    final before = {...?ref.read(paymentsLeftOpenProvider(invoice.workspaceId)).value?.map((left) => left.key)};
     var decided = DeclaredPaymentDecided.ended;
     final done = await runGuarded(
       context,
@@ -115,7 +120,25 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
       case ConfirmOutcome.awaitsApproval:
         AppSnack.info(context, l.invoicePageConfirmedAwaitsApproval);
       case ConfirmOutcome.confirmedOnly:
-        AppSnack.info(context, l.invoicePageConfirmed);
+        final open = await _leftOpen(invoice, before);
+        if (mounted) AppSnack.info(context, [l.invoicePageConfirmed, ?open].join('\n'));
+    }
+  }
+
+  /// Which invoices the payment confirmed a moment ago did not reach, and why: what the list holds beyond [before]. Null
+  /// when it reached them all; said as not known when the list cannot be read.
+  Future<String?> _leftOpen(Invoice invoice, Set<String> before) async {
+    final l = context.l10n;
+    try {
+      final now = await ref.refresh(paymentsLeftOpenProvider(invoice.workspaceId).future);
+      return leftOutAfterApproval(l, [
+        for (final left in now)
+          if (!before.contains(left.key))
+            LeftOutInvoice(invoiceId: left.invoiceId, number: left.number, reason: left.reason),
+      ]);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'what a confirmed payment left open was not read', error: e, stackTrace: st);
+      return leftOutAfterApproval(l, null);
     }
   }
 

@@ -14,6 +14,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import '../demo_money.dart';
 import '../demo_workspace_domain.dart';
 import 'demo_payment_reports.dart';
+import 'demo_payments_left_open.dart' show demoLeftOutOf;
 
 /// #3961 — what the Demo's stand-in for the provider's page answers.
 enum DemoPaymentOutcome { paid, cancelled, noAnswer }
@@ -474,6 +475,9 @@ class DemoPaymentGateway implements PaymentGatewayRepository {
     // withdrawn applies to nothing: the money is the member's credit.
     final withdrawn = _m.withdrawnClaims.contains(intent.orderId);
     final claim = withdrawn ? const <String>[] : _m.claims.remove(intent.orderId);
+    if (claim != null && claim.isNotEmpty) {
+      _m.leftOutByPayment[ledgerId] = (online: true, leftOut: demoLeftOutOf(_m, claim, intent.amountCents));
+    }
     final open = [
       for (final inv in _m.invoices)
         if (inv.memberId == intent.memberId &&

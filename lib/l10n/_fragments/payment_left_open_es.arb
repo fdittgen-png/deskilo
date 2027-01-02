@@ -1,0 +1,8 @@
+{
+  "paymentLeftOpen": "{reason, select, used{La factura {number} sigue abierta: no quedaba nada del pago para ella.} currency{La factura {number} sigue abierta: el pago está en otra moneda.} closed{El pago no se asignó a la factura {number}: ya estaba asignada, anulada o incluida en otra factura.} other{La factura {number} sigue abierta: no se pudo asignar al pago.}}",
+  "paymentLeftOpenUnread": "El pago está aprobado. No se pudo leer si su factura sigue abierta.",
+  "paymentLeftOpenPayment": "Pago de {amount} del {day}",
+  "paymentLeftOpenMatch": "Asignar el pago",
+  "attentionPaymentsLeftOpenUnread": "No se pudieron leer los pagos que dejaron una factura abierta",
+  "bankLineRecordedBy": "Registrado por {name}"
+}

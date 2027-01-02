@@ -125,6 +125,10 @@ enum AttentionAction {
   /// Say of [Attention.count] customers whether they buy as a consumer or as a professional.
   sayCustomerKinds,
 
+  /// Match an invoice that stayed open though a payment was recorded for it; [Attention.number] is the invoice and
+  /// [Attention.subject] why the payment did not reach it.
+  matchLeftOpen,
+
   /// Match the bank movements still waiting for a person.
   matchBankLines,
 
@@ -319,7 +323,8 @@ class Attention {
   /// The linked business, or the one on another server whose order the line is about; empty for every other line.
   final String business;
 
-  /// The number of the document that stopped outside DesKilo; empty for every other line.
+  /// The number of the document that stopped outside DesKilo, or of the invoice a payment left open; empty for every other
+  /// line.
   final String number;
 
   /// Says that the work of the line is done, for a line the person ends here with one tap; null for a line that ends elsewhere.

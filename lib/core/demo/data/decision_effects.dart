@@ -33,6 +33,7 @@ import 'event_repository.dart';
 import 'money/demo_charge_bills.dart';
 import 'money/demo_credit_note_refund.dart';
 import 'money/demo_payment_apply.dart' show demoInvoiceBalance, demoStillDue;
+import 'money/demo_payments_left_open.dart' show demoClaimOutcome, demoLeftOutOf;
 import 'money/demo_waiting_match.dart';
 import 'reservation_repository.dart';
 import 'workspace_repository.dart';
@@ -409,12 +410,20 @@ Future<void> _applyDeclared(
 ) async {
   final claim = money.claims.remove(e.id);
   if (claim == null) return;
+  // what it cannot reach is kept on the payment, as the server keeps it
+  final leftOut = demoLeftOutOf(money, claim, amountCents);
+  money.leftOutByPayment[ledgerId] = (online: false, leftOut: leftOut);
+  final events = money.eventRepository?.events;
+  final at = events?.indexWhere((x) => x.id == e.id) ?? -1;
+  if (events != null && at >= 0) {
+    events[at] = events[at].copyWith(payload: {...events[at].payload, 'claim_outcome': demoClaimOutcome(leftOut)});
+  }
   // Each invoice takes what is due on it, as far as the payment goes: a part leaves the last one open.
   var left = amountCents;
   var isPart = false;
   final parts = <({String invoiceId, int amountCents})>[];
   for (final inv in money.invoices) {
-    if (!claim.contains(inv.id)) continue;
+    if (!claim.contains(inv.id) || leftOut.any((o) => o.invoiceId == inv.id)) continue;
     final due = demoStillDue(money, inv);
     final part = min(due, left);
     if (part <= 0) continue;

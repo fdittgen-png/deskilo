@@ -2833,6 +2833,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get attentionPaymentsLeftOpenUnread =>
+      'Die Zahlungen, nach denen eine Rechnung offen blieb, konnten nicht gelesen werden';
+
+  @override
   String attentionReceiveTransfers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4797,6 +4801,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankLineRecorded => 'Zahlung erfasst, noch keine Rechnung';
+
+  @override
+  String bankLineRecordedBy(String name) {
+    return 'Erfasst von $name';
+  }
 
   @override
   String bankLineRefund(String number) {
@@ -48240,6 +48249,33 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paymentInstructionsWiseLabel => 'Wisetag oder Wise-Zahlungslink';
+
+  @override
+  String paymentLeftOpen(String reason, String number) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'used':
+          'Rechnung $number ist noch offen: Von der Zahlung war für sie nichts mehr übrig.',
+      'currency':
+          'Rechnung $number ist noch offen: Die Zahlung ist in einer anderen Währung.',
+      'closed':
+          'Die Zahlung wurde Rechnung $number nicht zugeordnet: Die Rechnung war schon zugeordnet, storniert oder Teil einer anderen Rechnung.',
+      'other':
+          'Rechnung $number ist noch offen: Sie konnte der Zahlung nicht zugeordnet werden.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentLeftOpenMatch => 'Zahlung zuordnen';
+
+  @override
+  String paymentLeftOpenPayment(String amount, String day) {
+    return 'Zahlung über $amount vom $day';
+  }
+
+  @override
+  String get paymentLeftOpenUnread =>
+      'Die Zahlung ist genehmigt. Ob ihre Rechnung noch offen ist, konnte nicht gelesen werden.';
 
   @override
   String get paymentLydiaHelper =>

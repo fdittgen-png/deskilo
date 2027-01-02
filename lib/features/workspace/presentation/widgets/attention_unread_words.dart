@@ -60,6 +60,7 @@ const _otherServerParts = {'otherServers', 'otherServerCustomers', 'otherServerO
 String attentionUnreadTitle(AppLocalizations l10n, String part) => switch (part) {
   'goodsProofs' => l10n.attentionGoodsProofsUnread,
   'customerKinds' => l10n.attentionCustomerKindsUnread,
+  'paymentsLeftOpen' => l10n.attentionPaymentsLeftOpenUnread,
   _ when _rentalParts.contains(part) => l10n.attentionRentalsUnread,
   _ when _otherServerParts.contains(part) => l10n.attentionOtherServersUnread,
   _ when _moneyParts.contains(part) => l10n.attentionUnreadMoney(part),

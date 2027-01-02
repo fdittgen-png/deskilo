@@ -11,7 +11,7 @@ import '../demo_fixture.dart';
 import '../demo_space_ids.dart';
 
 /// The payment of [cents] that [customer] declared on [day] and the business has not confirmed.
-WorkspaceEvent demoDeclaredPayment(String id, String customer, DateTime day, {required int cents}) => WorkspaceEvent(
+WorkspaceEvent demoDeclaredPayment(String id, String customer, DateTime day, {required int cents, required ({String id, String number}) invoice}) => WorkspaceEvent(
   id: id,
   workspaceId: demoFreelancerSpaceId,
   type: EventType.payment,
@@ -24,6 +24,9 @@ WorkspaceEvent demoDeclaredPayment(String id, String customer, DateTime day, {re
     'method': '',
     'paid_on': isoDay(day),
     'period': yearMonth(day.year, day.month),
+    'claim': [
+      {'invoice_id': invoice.id, 'number': invoice.number},
+    ],
   },
   status: EventStatus.pending,
   createdAt: day,
