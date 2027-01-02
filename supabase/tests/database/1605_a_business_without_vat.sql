@@ -6,7 +6,7 @@
 begin;
 select plan(37);
 
-create function pg_temp.u(n int) returns uuid language sql immutable as $$ select ('00000000-0000-4000-8000-00016910' || lpad(n::text, 4, '0'))::uuid $$;
+create function pg_temp.u(n int) returns uuid language sql immutable as $$ select ('00000000-0000-4000-8000-00016050' || lpad(n::text, 4, '0'))::uuid $$;
 -- as person n: the statement's text, or the refusal's state and detail
 create function pg_temp.run_as(n int, p_sql text) returns text language plpgsql as $f$
 declare v text; d text;

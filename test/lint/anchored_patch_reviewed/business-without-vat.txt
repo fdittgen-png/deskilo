@@ -1,5 +1,0 @@
-# Restates create_invoice (whole in 1217) from its snapshot (supabase/schema/functions, pg_get_functiondef of the schema replayed
-# up to the migration before), which carries every patch at an anchor since. Compared line by line: one line differs, the one that
-# collects what the invoice lacks, which adds the lines with VAT on them and their rates. pgTAP 1691 reads that refusal; 183, 150,
-# 425 and 806 issue through the function as before.
-create_invoice@1691

@@ -665,6 +665,9 @@ const _overPatchCeiling = <String, int>{
   // classes, asked and refused the same way; 1443 the hours and the margin of the projects, for the same app, which has
   // to see a missing right as the refusal of the batch.
   'bi_query_batch_v1': 7,
+  // 1605 changes one line of it, what a refusal names. Another migration of the same days patches the same function for the
+  // lines of a replacement and the name of the issuer: a whole text here would take that back.
+  'create_invoice': 3,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'create_sample_data': 3,
   'delete_plan_object': 3,
