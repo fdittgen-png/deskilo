@@ -36,6 +36,7 @@ import 'package:deskilo/features/money/domain/accounting_connection.dart';
 import 'package:deskilo/features/money/domain/accounting_target.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
+import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/domain/counterpart.dart' show CounterpartSide;
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
@@ -172,6 +173,13 @@ RentalToInvoice _rental(int i, DateTime startsAt) => RentalToInvoice(
   vatPercent: 20,
   currency: 'EUR',
 );
+
+/// A business in France, which reports its sales by the kind of its customers.
+FakeWorkspaceRepository _frenchBusiness() {
+  final workspace = FakeWorkspaceRepository.withWorkspace();
+  workspace.workspaces[0] = workspace.workspaces.first.copyWith(countryCode: 'FR');
+  return workspace;
+}
 
 final _fixtures = <String, _Fixture>{
   'events': _Fixture(
@@ -407,6 +415,20 @@ final _fixtures = <String, _Fixture>{
             reason: SettlementReviewReason.costsChanged,
             handledAt: _now,
           ),
+        ],
+      ),
+    ],
+  ),
+  'customerKinds': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(workspace: _frenchBusiness()),
+      billingCustomersProvider.overrideWith(
+        (ref, id) async => [
+          for (var i = 0; i < n; i++) BillingParty(subjectId: 'c$i', revision: 1, draft: BillingPartyDraft(lastName: 'Client $i')),
+          // Said already: not waiting.
+          const BillingParty(subjectId: 'said', revision: 1, draft: BillingPartyDraft(lastName: 'Petit'), capacity: 'consumer'),
         ],
       ),
     ],

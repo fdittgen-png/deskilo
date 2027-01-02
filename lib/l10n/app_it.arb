@@ -1234,6 +1234,15 @@
   "@attentionReviewSettlements": {
     "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review"
   },
+  "attentionSayCustomerKinds": "{count, plural, one{Indicare se 1 cliente è fatturato come azienda o come privato} other{Indicare se {count} clienti sono fatturati come azienda o come privato}}",
+  "@attentionSayCustomerKinds": {
+    "description": "The line of What needs you for a French business; count is how many customers have no kind: attentionSayCustomerKinds",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "attentionSessionsWithoutTeacher": "{count, plural, one{1 sessione è senza insegnante dopo un’assenza} other{{count} sessioni sono senza insegnante dopo un’assenza}}",
   "attentionSetUp": "Da configurare: {area}",
   "@attentionSetUp": {
@@ -1273,7 +1282,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, linkedInvoices{Non è stato possibile leggere le fatture delle attività collegate} purchaseApprovals{Non è stato possibile leggere i documenti d’acquisto da decidere} settlementReviews{Non è stato possibile leggere i rendiconti di regolamento trattenuti} eInvoiceInbox{Non è stato possibile leggere le fatture elettroniche dei fornitori ricevute} bankLines{Non è stato possibile leggere i movimenti bancari da abbinare} vatReturns{Non è stato possibile leggere le dichiarazioni IVA} openClassPlaces{Non è stato possibile leggere i posti a lezione da pagare} accountingConnections{Non è stato possibile leggere i collegamenti contabili} other{Non è stato possibile leggere una parte di questo elenco}}",
+  "attentionUnreadMoney": "{part, select, customerKinds{Non è stato possibile leggere i clienti senza tipo indicato} linkedInvoices{Non è stato possibile leggere le fatture delle attività collegate} purchaseApprovals{Non è stato possibile leggere i documenti d’acquisto da decidere} settlementReviews{Non è stato possibile leggere i rendiconti di regolamento trattenuti} eInvoiceInbox{Non è stato possibile leggere le fatture elettroniche dei fornitori ricevute} bankLines{Non è stato possibile leggere i movimenti bancari da abbinare} vatReturns{Non è stato possibile leggere le dichiarazioni IVA} openClassPlaces{Non è stato possibile leggere i posti a lezione da pagare} accountingConnections{Non è stato possibile leggere i collegamenti contabili} other{Non è stato possibile leggere una parte di questo elenco}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
@@ -23271,7 +23280,7 @@
   "partyLinkIntroTeacher": "Un insegnante con una propria attività su DesKilo: inserisca il codice di collegamento che quell'attività Le ha dato; il suo amministratore conferma. Il collegamento dice chi è l'insegnante; non legge nulla e non concede nulla.",
   "partyLinkShareHours": "Condividere le lezioni tenute e le loro ore con {business}",
   "partyLinksAskedTitle": "Insegnanti e fornitori",
-  "partyNumberDigits": "Queste cifre non vanno d'accordo. Una è probabilmente sbagliata.",
+  "partyNumberDigits": "Queste cifre non vanno d’accordo. Una è probabilmente sbagliata.",
   "@partyNumberDigits": {
     "description": "Under a registration or VAT number whose check digit does not fit: partyNumberDigits"
   },
@@ -23287,7 +23296,7 @@
   "@partyNumberSirenLength": {
     "description": "Under a French registration number of another length: partyNumberSirenLength"
   },
-  "partyNumberVatForm": "Una partita IVA che inizia con {prefix} ha un'altra forma. La controlli.",
+  "partyNumberVatForm": "Una partita IVA che inizia con {prefix} ha un’altra forma. La controlli.",
   "@partyNumberVatForm": {
     "description": "Under a VAT number; prefix is the country letters it starts with: partyNumberVatForm",
     "placeholders": {

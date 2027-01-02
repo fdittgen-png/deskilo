@@ -2950,6 +2950,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String attentionSayCustomerKinds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Indicare se $count clienti sono fatturati come azienda o come privato',
+      one: 'Indicare se 1 cliente è fatturato come azienda o come privato',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionSessionsWithoutTeacher(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3154,6 +3166,8 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String attentionUnreadMoney(String part) {
     String _temp0 = intl.Intl.selectLogic(part, {
+      'customerKinds':
+          'Non è stato possibile leggere i clienti senza tipo indicato',
       'linkedInvoices':
           'Non è stato possibile leggere le fatture delle attività collegate',
       'purchaseApprovals':
@@ -47348,7 +47362,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get partyNumberDigits =>
-      'Queste cifre non vanno d\'accordo. Una è probabilmente sbagliata.';
+      'Queste cifre non vanno d’accordo. Una è probabilmente sbagliata.';
 
   @override
   String get partyNumberOtherSiren => 'Questa partita IVA è di un altro SIREN.';
@@ -47362,7 +47376,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String partyNumberVatForm(String prefix) {
-    return 'Una partita IVA che inizia con $prefix ha un\'altra forma. La controlli.';
+    return 'Una partita IVA che inizia con $prefix ha un’altra forma. La controlli.';
   }
 
   @override

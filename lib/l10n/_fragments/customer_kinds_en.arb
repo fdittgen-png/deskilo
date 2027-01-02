@@ -1,0 +1,5 @@
+{
+  "@@locale": "en",
+  "attentionSayCustomerKinds": "{count, plural, one{Say whether 1 customer is billed as a business or as a person} other{Say whether {count} customers are billed as a business or as a person}}",
+  "@attentionSayCustomerKinds": {"description":"The line of What needs you for a French business; count is how many customers have no kind: attentionSayCustomerKinds","placeholders":{"count":{"type":"int"}}}
+}

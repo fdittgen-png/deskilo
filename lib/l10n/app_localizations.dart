@@ -4257,6 +4257,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Look at 1 settlement report kept for review} other{Look at {count} settlement reports kept for review}}'**
   String attentionReviewSettlements(int count);
 
+  /// The line of What needs you for a French business; count is how many customers have no kind: attentionSayCustomerKinds
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Say whether 1 customer is billed as a business or as a person} other{Say whether {count} customers are billed as a business or as a person}}'**
+  String attentionSayCustomerKinds(int count);
+
   /// What needs you: one entry for all of them
   ///
   /// In en, this message translates to:
@@ -4392,7 +4398,7 @@ abstract class AppLocalizations {
   /// What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed.
   ///
   /// In en, this message translates to:
-  /// **'{part, select, linkedInvoices{The invoices of linked businesses could not be read} purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} openClassPlaces{The class places still open could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
+  /// **'{part, select, customerKinds{The customers without a stated kind could not be read} linkedInvoices{The invoices of linked businesses could not be read} purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} openClassPlaces{The class places still open could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
   String attentionUnreadMoney(String part);
 
   /// Line of What needs you: which part of the work that stopped outside DesKilo could not be read.

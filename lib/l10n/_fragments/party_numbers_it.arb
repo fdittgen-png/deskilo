@@ -1,10 +1,10 @@
 {
   "@@locale": "it",
-  "partyNumberDigits": "Queste cifre non vanno d'accordo. Una è probabilmente sbagliata.",
+  "partyNumberDigits": "Queste cifre non vanno d’accordo. Una è probabilmente sbagliata.",
   "@partyNumberDigits": {"description":"Under a registration or VAT number whose check digit does not fit: partyNumberDigits"},
   "partyNumberSirenLength": "Un SIREN ha 9 cifre, un SIRET ne ha 14.",
   "@partyNumberSirenLength": {"description":"Under a French registration number of another length: partyNumberSirenLength"},
-  "partyNumberVatForm": "Una partita IVA che inizia con {prefix} ha un'altra forma. La controlli.",
+  "partyNumberVatForm": "Una partita IVA che inizia con {prefix} ha un’altra forma. La controlli.",
   "@partyNumberVatForm": {"description":"Under a VAT number; prefix is the country letters it starts with: partyNumberVatForm","placeholders":{"prefix":{"type":"String"}}},
   "partyNumberOtherSiren": "Questa partita IVA è di un altro SIREN.",
   "@partyNumberOtherSiren": {"description":"Under a VAT number that does not hold the SIREN entered beside it: partyNumberOtherSiren"},

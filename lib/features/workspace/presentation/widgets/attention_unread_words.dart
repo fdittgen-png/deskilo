@@ -13,6 +13,7 @@ const _moneyParts = {
   'bankLines',
   'vatReturns',
   'accountingConnections',
+  'customerKinds',
 };
 
 /// The parts of the stock's, the people's and the assistant's work, which

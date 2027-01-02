@@ -1234,6 +1234,15 @@
   "@attentionReviewSettlements": {
     "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review"
   },
+  "attentionSayCustomerKinds": "{count, plural, one{Angeben, ob 1 Kunde als Unternehmen oder als Privatperson abgerechnet wird} other{Angeben, ob {count} Kunden als Unternehmen oder als Privatperson abgerechnet werden}}",
+  "@attentionSayCustomerKinds": {
+    "description": "The line of What needs you for a French business; count is how many customers have no kind: attentionSayCustomerKinds",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "attentionSessionsWithoutTeacher": "{count, plural, one{1 Termin ist nach einer Abwesenheit ohne Lehrkraft} other{{count} Termine sind nach einer Abwesenheit ohne Lehrkraft}}",
   "attentionSetUp": "Einzurichten: {area}",
   "@attentionSetUp": {
@@ -1273,7 +1282,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, linkedInvoices{Die Rechnungen verbundener Betriebe konnten nicht gelesen werden} purchaseApprovals{Die zu entscheidenden Einkaufsbelege konnten nicht gelesen werden} settlementReviews{Die zur Prüfung zurückgehaltenen Abrechnungen konnten nicht gelesen werden} eInvoiceInbox{Die eingegangenen Lieferanten-E-Rechnungen konnten nicht gelesen werden} bankLines{Die zuzuordnenden Kontobewegungen konnten nicht gelesen werden} vatReturns{Die Umsatzsteuererklärungen konnten nicht gelesen werden} openClassPlaces{Die offenen Kursplätze konnten nicht gelesen werden} accountingConnections{Die Buchhaltungsverbindungen konnten nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
+  "attentionUnreadMoney": "{part, select, customerKinds{Die Kunden ohne Angabe privat oder geschäftlich konnten nicht gelesen werden} linkedInvoices{Die Rechnungen verbundener Betriebe konnten nicht gelesen werden} purchaseApprovals{Die zu entscheidenden Einkaufsbelege konnten nicht gelesen werden} settlementReviews{Die zur Prüfung zurückgehaltenen Abrechnungen konnten nicht gelesen werden} eInvoiceInbox{Die eingegangenen Lieferanten-E-Rechnungen konnten nicht gelesen werden} bankLines{Die zuzuordnenden Kontobewegungen konnten nicht gelesen werden} vatReturns{Die Umsatzsteuererklärungen konnten nicht gelesen werden} openClassPlaces{Die offenen Kursplätze konnten nicht gelesen werden} accountingConnections{Die Buchhaltungsverbindungen konnten nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },

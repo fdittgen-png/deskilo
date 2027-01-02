@@ -2956,6 +2956,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionSayCustomerKinds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Angeben, ob $count Kunden als Unternehmen oder als Privatperson abgerechnet werden',
+      one: 'Angeben, ob 1 Kunde als Unternehmen oder als Privatperson abgerechnet wird',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionSessionsWithoutTeacher(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3160,6 +3172,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String attentionUnreadMoney(String part) {
     String _temp0 = intl.Intl.selectLogic(part, {
+      'customerKinds': 'Die Kunden ohne Angabe privat oder geschäftlich konnten nicht gelesen werden',
       'linkedInvoices':
           'Die Rechnungen verbundener Betriebe konnten nicht gelesen werden',
       'purchaseApprovals':

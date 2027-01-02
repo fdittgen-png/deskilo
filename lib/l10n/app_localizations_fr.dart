@@ -2961,6 +2961,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String attentionSayCustomerKinds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Dire si $count clients sont facturés comme entreprise ou comme particulier',
+      one: 'Dire si 1 client est facturé comme entreprise ou comme particulier',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionSessionsWithoutTeacher(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3168,6 +3180,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String attentionUnreadMoney(String part) {
     String _temp0 = intl.Intl.selectLogic(part, {
+      'customerKinds': 'Les clients dont le type manque n’ont pas pu être lus',
       'linkedInvoices':
           'Les factures des entreprises liées n’ont pas pu être lues',
       'purchaseApprovals':
@@ -47486,11 +47499,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyNumberDigits =>
-      'Ces chiffres ne vont pas ensemble. L\'un d\'eux est sans doute mal saisi.';
+      'Ces chiffres ne vont pas ensemble. L’un d’eux est sans doute mal saisi.';
 
   @override
   String get partyNumberOtherSiren =>
-      'Ce numéro de TVA est celui d\'un autre SIREN.';
+      'Ce numéro de TVA est celui d’un autre SIREN.';
 
   @override
   String get partyNumberPostalCode => 'Un code postal français a 5 chiffres.';
