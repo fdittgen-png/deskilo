@@ -294,6 +294,7 @@ session_deposit_reconcile_v1 | state | the row is locked and a decided one is re
 session_entitlement_freeze_v1 | request | the request id is unique in session_entitlement_freezes | -
 session_entitlement_give_back_v1 | request | the first answer is given again from session_requests | -
 session_entitlement_grant_v1 | request | the request id is kept on the row and answered again under a lock | -
+session_entitlement_sell_core | request | the first answer is given again from financial_command_receipts, through session_entitlement_sell_from | supabase/tests/database/814_class_place_purchase.sql
 session_entitlement_sell_v1 | request | the first answer is given again from financial_command_receipts, through session_entitlement_sell_core | supabase/tests/database/1552_a_pass_at_zero.sql
 session_entry_save | state | the entry is locked; its revision refuses the repeat | scripts/session_timetable_race.sh
 session_exception_save | state | the entry is locked; its revision refuses the repeat | -
@@ -320,6 +321,7 @@ session_room_hire_bill_tick | job | a scheduled run; it finds only what is due a
 session_room_hire_invoice_v1 | request | the first answer is given again from financial_command_receipts, through issue_standalone_invoice_v1 | -
 session_sales_earlier | job | ran once in a migration | -
 session_subscription_change_v1 | request | the request id is unique in session_subscription_changes | -
+session_subscription_end_v1 | request | the request id is unique in session_subscription_changes, and an end that stands is answered again | supabase/tests/database/1609_a_subscription_every_month.sql
 session_subscription_open_v1 | request | the request id is unique in session_subscriptions | -
 session_subscriptions_bill_due | job | the run of the day; each invoice, period or occurrence has its own unique key | -
 session_substitute_request_v1 | request | the first answer is given again from session_requests | -
