@@ -305,5 +305,9 @@
   "captureRecordingHidden": "Hidden while your screen is recorded or mirrored.",
   "@captureRecordingHidden": {
     "description": "Shown instead of a conversation while the screen is recorded or mirrored (iOS) (#1824)"
+  },
+  "messageFieldLabel": "Write a message",
+  "@messageFieldLabel": {
+    "description": "Name of the field a message of a conversation is written in, shown in it while it is empty and read by a screen reader"
   }
 }

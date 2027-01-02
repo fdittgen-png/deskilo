@@ -17,3 +17,13 @@ import '../../../core/time/workspace_time.dart';
 /// `TimeOfDay` carries rather than the widget type itself.
 DateTime pickedInstantAt(DateTime day, int hour, int minute) =>
     WorkspaceTime.at(day.year, day.month, day.day, hour, minute);
+
+/// The last moment at which a repeat may begin a booking: on the day [until] stands on, at the time of day [start] begins.
+/// A repeat runs until a day, that day included, while the series is made by comparing instants: a day taken as its
+/// midnight would leave out the booking of that day, and so would the proposed day once the start was moved later.
+DateTime seriesLastStart(DateTime until, DateTime start) {
+  final day = WorkspaceTime.dateOf(until), time = WorkspaceTime.wall(start);
+  // what a wall clock does not show of the start, its seconds, still counts when instants are compared
+  final withinMinute = Duration(microseconds: start.microsecondsSinceEpoch % Duration.microsecondsPerMinute);
+  return WorkspaceTime.at(day.year, day.month, day.day, time.hour, time.minute).add(withinMinute);
+}

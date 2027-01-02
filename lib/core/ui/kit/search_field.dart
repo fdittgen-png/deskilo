@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/context_l10n.dart';
 import '../../theme/app_radius.dart';
+import 'kit_metrics.dart';
 
 /// Names the text field [child] for a screen reader once it holds text.
 ///
@@ -142,6 +143,7 @@ class _AppSearchFieldState extends State<AppSearchField> {
               labelText: widget.label,
               hintText: widget.hint,
               helperText: widget.helper,
+              helperMaxLines: KitMetrics.helpLines,
               border: switch (widget) {
                 AppSearchField(bare: true) => InputBorder.none,
                 AppSearchField(pill: true) => const OutlineInputBorder(

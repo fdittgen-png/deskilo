@@ -68,9 +68,9 @@ Future<MySeatAction?> showMySeatSheet(
               // #908 — the space's clock (or the member's own, when they
               // asked for it) — never the device's behind its back: the
               // opening time two lines up already reads that way.
+              '${appFormatOf(context).shortDate(mine.startsAt)}, '
               '${appFormatOf(context).time(mine.startsAt)}'
-              ' – '
-              '${appFormatOf(context).time(mine.endsAt)}',
+              ' – ${appFormatOf(context).time(mine.endsAt)}',
             ),
           ),
           if (mine.status == ReservationStatus.checkedIn)

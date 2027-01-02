@@ -128,7 +128,7 @@ Future<void> openSeatBookingSheet(
         // #2016 — the check-in-right-away switch follows the window the member
         // edits, not the one the hub browsed.
         now: ref.read(clockProvider).now(),
-        overlaps: _overlapsOf(seatPlan, at, myMemberId),
+        overlaps: _overlapsOf(seatPlan, at, myMemberId, ref.read(clockProvider).now()),
         fixedEnd: effective.isDayBased,
         members: candidates,
         myMemberId: myMemberId,
@@ -217,13 +217,14 @@ bool Function(DateTime start, DateTime end)? _overlapsOf(
   FloorPlan? seatPlan,
   SeatTapAt at,
   String? myMemberId,
+  DateTime now,
 ) => seatPlan == null
     ? null
     : (start, end) =>
           seatStateInRange(
             plan: seatPlan,
             seat: at.seat,
-            reservations: at.reservations,
+            reservations: withoutStaysLeft(at.reservations, from: start, to: end, now: now),
             myMemberId: myMemberId,
             from: start,
             to: end,

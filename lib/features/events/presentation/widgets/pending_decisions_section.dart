@@ -128,23 +128,18 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
         onPressed: sent
             ? null
             : () => setState(() => _declining = event.id),
+        // as high as Accept beside it, at every width
+        style: IconButton.styleFrom(
+          visualDensity: VisualDensity.standard,
+          minimumSize: const Size.square(kMinInteractiveDimension),
+        ),
         icon: const Icon(Icons.close),
       ),
       FilledButton.icon(
         key: ValueKey('pending-decisions-section-event-accept-${event.id}'),
         style: FilledButton.styleFrom(
-          // The desk's compact density is for the desk window; on
-          // a touch-sized one the button keeps its 48 dp (#4036).
-          visualDensity:
-              WindowClass.of(context).atLeast(WindowClass.expanded)
-              ? VisualDensity.compact
-              : VisualDensity.standard,
-          minimumSize: Size(
-            64,
-            WindowClass.of(context).atLeast(WindowClass.expanded)
-                ? 0
-                : kMinInteractiveDimension,
-          ),
+          visualDensity: VisualDensity.standard,
+          minimumSize: const Size(64, kMinInteractiveDimension),
           backgroundColor: AppStatusColors.successOf(
             Theme.of(context).brightness,
           ),

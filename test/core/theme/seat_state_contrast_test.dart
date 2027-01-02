@@ -14,14 +14,7 @@ import 'package:deskilo/core/theme/seat_state_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// WCAG 2.x contrast ratio between two opaque colors.
-double contrastRatio(Color a, Color b) {
-  final la = a.computeLuminance();
-  final lb = b.computeLuminance();
-  final lighter = la > lb ? la : lb;
-  final darker = la > lb ? lb : la;
-  return (lighter + 0.05) / (darker + 0.05);
-}
+import '../../helpers/contrast.dart';
 
 /// Alpha the painter applies to a live seat's state fill — keep in sync
 /// with floor_plan_painter.dart (`accent.withValues(alpha: ... 0.45)`).

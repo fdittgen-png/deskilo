@@ -1437,7 +1437,7 @@ Sie möchten einen Kollegen oder eine Kollegin etwas fragen, ohne den Workspace 
 **Schritte**
 
 1. Öffnen Sie [Mitglieder](https://fdittgen-png.github.io/deskilo/#/directory), tippen Sie auf eine Karte, um die Seite des Mitglieds zu öffnen, und tippen Sie dann auf **Nachrichten**.
-2. Schreiben Sie in das Feld **Ihre Nachricht**.
+2. Schreiben Sie in das Feld **Eine Nachricht schreiben**.
 3. Tippen Sie auf **Senden**.
 
 **Gut zu wissen**

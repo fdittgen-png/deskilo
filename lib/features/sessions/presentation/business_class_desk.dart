@@ -255,7 +255,7 @@ class BusinessClassActs implements ClassActs {
           replace: true,
           action: back == null || !inTime
               ? null
-              : SnackBarAction(
+              : UndoAction(
                   key: const ValueKey('session-undo'),
                   label: l10n.shortcutUndo,
                   onPressed: () => unawaited(back(answer)),

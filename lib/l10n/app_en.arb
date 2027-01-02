@@ -32,6 +32,10 @@
   "@a11ySeatMine": {
     "description": "Screen-reader state of the signed-in member’s own seat."
   },
+  "a11ySeatMinePresent": "your seat, you are here",
+  "@a11ySeatMinePresent": {
+    "description": "screen reader: the state of one’s own seat on the plan after the check-in"
+  },
   "a11ySeatOccupied": "occupied",
   "@a11ySeatOccupied": {
     "description": "Screen-reader state of an occupied seat."
@@ -14270,6 +14274,15 @@
       }
     }
   },
+  "bookingCheckedOutOf": "{space}: checked out, the seat is free again.",
+  "@bookingCheckedOutOf": {
+    "description": "message after a person left their seat on the plan",
+    "placeholders": {
+      "space": {
+        "type": "String"
+      }
+    }
+  },
   "bookingEndMustLieAhead": "The new end must be later than now.",
   "@bookingEndMustLieAhead": {
     "description": "#3810 booking refusal DKK32: a new end in the past"
@@ -14347,9 +14360,33 @@
   "@bookingOpenDetails": {
     "description": "Action on the booking success message opening the new reservation's sheet (#1301)"
   },
+  "bookingOutsideHours": "Outside the opening hours ({from}–{to}).",
+  "@bookingOutsideHours": {
+    "description": "booking sheet: the chosen time is not within the hours the business is open; a sentence about the cost follows",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingOutsideHoursCounts": "This booking counts and costs like any other.",
+  "@bookingOutsideHoursCounts": {
+    "description": "booking sheet, after the opening hours: a booking that reaches into them is an ordinary one"
+  },
   "bookingOutsideHoursError": "Bookings must stay within the working hours.",
   "@bookingOutsideHoursError": {
     "description": "Shown as a text in booking error text (reservations)."
+  },
+  "bookingOutsideHoursFree": "This booking uses nothing and costs nothing.",
+  "@bookingOutsideHoursFree": {
+    "description": "booking sheet, after the opening hours: bookings outside them are free here"
+  },
+  "bookingOutsideHoursUnlessBooked": "This booking counts and costs like any other, unless there is already one within the opening hours that day.",
+  "@bookingOutsideHoursUnlessBooked": {
+    "description": "booking sheet, after the opening hours: a booking wholly outside them is counted, except on a day with an ordinary booking"
   },
   "bookingOutsideOffError": "Bookings outside the opening hours are not allowed.",
   "@bookingOutsideOffError": {
@@ -16166,6 +16203,15 @@
   "calendarEntryRemindedAt": "Reminder sent at {time}",
   "@calendarEntryRemindedAt": {
     "description": "calendar: beside a booking, when its member was reminded of it",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarEntryReminderPlannedAt": "Reminder planned for {time}",
+  "@calendarEntryReminderPlannedAt": {
+    "description": "calendar: beside a booking, when the reminder of it is set for a time still to come",
     "placeholders": {
       "time": {
         "type": "String"
@@ -56366,6 +56412,10 @@
   "@membersTitle": {
     "description": "Title of the owner-only member management screen + its settings entry"
   },
+  "messageFieldLabel": "Write a message",
+  "@messageFieldLabel": {
+    "description": "Name of the field a message of a conversation is written in, shown in it while it is empty and read by a screen reader"
+  },
   "messageInfo": "Message info",
   "@messageInfo": {
     "description": "workspace groups: rename, description, admins, info"
@@ -66206,6 +66256,15 @@
       }
     }
   },
+  "planRoomTapHint": "{space}: tap twice to book it.",
+  "@planRoomTapHint": {
+    "description": "message after a single touch on a bookable room without seats",
+    "placeholders": {
+      "space": {
+        "type": "String"
+      }
+    }
+  },
   "planSeatBlocked": "This seat is blocked for maintenance.",
   "@planSeatBlocked": {
     "description": "Snackbar when tapping a blocked seat"
@@ -66220,6 +66279,15 @@
     "placeholders": {
       "minutes": {
         "type": "int"
+      }
+    }
+  },
+  "planSpaceBookSemantics": "Book {space}",
+  "@planSpaceBookSemantics": {
+    "description": "screen reader: a room or a table on the plan that can be booked as a whole",
+    "placeholders": {
+      "space": {
+        "type": "String"
       }
     }
   },

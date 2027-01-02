@@ -102,6 +102,20 @@ Reservation? reservationOnSeatAt({
   return null;
 }
 
+/// [reservations] as the running window [from]..[to] sees them at [now]: without the stays that were left early. The
+/// person is gone and the place is free, while the same stay goes on being shown in a window that is over.
+List<Reservation> withoutStaysLeft(
+  List<Reservation> reservations, {
+  required DateTime from,
+  required DateTime to,
+  required DateTime now,
+}) => now.isBefore(from) || !now.isBefore(to)
+    ? reservations
+    : [
+        for (final r in reservations)
+          if (r.status != ReservationStatus.completed || r.heldUntil.isAfter(now)) r,
+      ];
+
 /// State of [seat] over the half-open window `[from, to)` (#184) — drives
 /// the plan while browsing a time frame: any overlap with the window
 /// counts, so a seat is only [SeatState.free] when it is free for the

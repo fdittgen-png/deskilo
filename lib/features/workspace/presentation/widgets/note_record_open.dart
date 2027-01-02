@@ -39,7 +39,10 @@ Future<void> openRecordById(
   switch (kind) {
     case NoteRecordKind.alert:
       openInbox(ref, InboxTab.alerts);
-      context.go(Routes.messages);
+      final router = GoRouter.of(context);
+      // a conversation read in a sheet lies over every page: closed first, so that the alerts are seen
+      Navigator.of(context).popUntil((route) => route is! ModalBottomSheetRoute);
+      router.go(Routes.messages);
     case NoteRecordKind.validation:
       await showValidationTrailSheet(context, eventId: id);
     case NoteRecordKind.payment:

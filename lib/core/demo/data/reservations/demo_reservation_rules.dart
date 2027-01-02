@@ -4,7 +4,6 @@
 // the exclusion constraint, enforce_one_place, sweep_day_end and complete_check_out decide, from the values they read.
 // No state here: the book (demo_reservation_book.dart) holds it and asks these.
 import '../../../codes/dk_code.dart';
-import '../../../time/calendar_days.dart';
 import '../../../time/work_hours.dart';
 import '../../../time/workspace_time.dart';
 import '../demo_booking_refusal.dart';
@@ -243,8 +242,17 @@ void demoCheckInWindow(
   return (start: start, end: end);
 }
 
+/// [first] the given number of [days] later, at the same time of day on the clock of the business.
+DateTime _sameTimeLater(DateTime first, int days) {
+  final wall = WorkspaceTime.wall(first);
+  // what the clock does not show, the seconds, goes along
+  final rest = first.difference(WorkspaceTime.at(wall.year, wall.month, wall.day, wall.hour, wall.minute));
+  return WorkspaceTime.at(wall.year, wall.month, wall.day + days, wall.hour, wall.minute).add(rest);
+}
+
 /// The windows a series steps through up to [until]: by calendar days, a week at a time for a weekly one, and only
-/// Monday to Friday for a weekdays one.
+/// Monday to Friday for a weekdays one. The days are those of the business: on a device in another zone every date
+/// keeps its hour.
 Iterable<({DateTime start, DateTime end})> demoSeriesWindows(
   DateTime firstStart,
   DateTime firstEnd,
@@ -253,12 +261,10 @@ Iterable<({DateTime start, DateTime end})> demoSeriesWindows(
 ) sync* {
   final step = pattern == SeriesPattern.weekly ? DateTime.daysPerWeek : 1;
   var start = firstStart;
-  var end = firstEnd;
-  while (!start.isAfter(until)) {
-    if (pattern != SeriesPattern.weekdays || start.weekday <= DateTime.friday) {
-      yield (start: start, end: end);
+  for (var days = step; !start.isAfter(until); days += step) {
+    if (pattern != SeriesPattern.weekdays || WorkspaceTime.wall(start).weekday <= DateTime.friday) {
+      yield (start: start, end: _sameTimeLater(firstEnd, days - step));
     }
-    start = addCalendarDays(start, step);
-    end = addCalendarDays(end, step);
+    start = _sameTimeLater(firstStart, days);
   }
 }

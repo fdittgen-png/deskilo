@@ -15,7 +15,15 @@ class ProviderLog {
   /// Opens a page before any container of a test exists.
   ProviderLog.open() {
     _openPage();
+    _ofThisProcess = this;
   }
+
+  /// The log flutter_test_config.dart has opened; there is one for each process, as Riverpod has one.
+  static ProviderLog? _ofThisProcess;
+
+  /// Empties the log in the middle of a test that starts one app after another: the config does it only when a test has ended,
+  /// and until then every app the test has already closed stays in memory.
+  static void emptyWithinTest() => _ofThisProcess?.empty();
 
   /// The task with which Riverpod closes the page: kept here instead of run, because it would close it at once.
   void Function()? _closePage;

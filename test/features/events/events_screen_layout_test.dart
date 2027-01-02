@@ -42,6 +42,12 @@ void main() {
     expect(tester.getRect(accept).left, greaterThan(tester.getRect(sentence).right));
     expect(tester.getRect(filter).left, greaterThan(tester.getRect(row).right));
 
+    // both answers are as high as each other, and high enough to hit
+    final refuse = find.byKey(const ValueKey('pending-decisions-section-event-reject-evt-pending'));
+    Finder drawn(Finder button) => find.descendant(of: button, matching: find.byType(Material)).first;
+    expect(tester.getSize(drawn(accept)).height, greaterThanOrEqualTo(40));
+    expect(tester.getSize(drawn(accept)).height, tester.getSize(drawn(refuse)).height);
+
     await tester.tap(find.text('Accept'));
     await tester.pumpAndSettle();
     expect(repo.events.firstWhere((e) => e.id == 'evt-pending').status, EventStatus.confirmed);

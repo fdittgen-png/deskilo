@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/motion/motion.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/canvas_controls.dart';
 import '../../../reservations/domain/seat_state_logic.dart';
 import '../../domain/desk.dart';
@@ -58,6 +59,7 @@ class PlanCanvas extends StatefulWidget {
     this.highlightedOfficeId,
     this.highlightLevel = false,
     this.onlineSeatIds = const {},
+    this.presentSeatIds = const {},
     this.deskOpacity = 1,
     this.spaceOverlays = const {},
     this.background,
@@ -114,6 +116,9 @@ class PlanCanvas extends StatefulWidget {
   /// Seats whose occupant is online (presence dot).
   final Set<String> onlineSeatIds;
 
+  /// The seats whose person is there now; see [FloorPlanPainter.presentSeatIds].
+  final Set<String> presentSeatIds;
+
   /// Desk fill opacity 0..1 (0040).
   final double deskOpacity;
 
@@ -147,6 +152,35 @@ class _PlanCanvasState extends State<PlanCanvas>
   /// The pre-change states of ONLY the seats whose state just changed —
   /// the painter lerps these toward the current map.
   Map<String, SeatState>? _previousSeatStates;
+
+  /// The smallest scale of the plan: the one that shows the whole floor where that is below the usual one.
+  double _minScale = CanvasControls.defaultMinScale;
+
+  /// The rooms and tables this person may book as a whole here.
+  Set<String> get _bookableWholes => {
+    if (widget.onSpaceDoubleTap != null) ...[
+      for (final office in widget.plan.offices)
+        if (office.bookableAsWhole) office.id,
+      for (final desk in widget.plan.desks)
+        if (desk.bookableAsWhole) desk.id,
+    ],
+  };
+
+  /// Opens the room or the table [id] as the double touch on it does, for a person who cannot aim at it.
+  void _openWhole(String id) {
+    final desk = widget.plan.desks.where((d) => d.id == id).firstOrNull;
+    final office = widget.plan.offices.where((o) => o.id == (desk?.officeId ?? id)).firstOrNull;
+    widget.onSpaceDoubleTap?.call(desk, office);
+  }
+
+  /// A single touch on a bookable room without seats says how it is booked. A room with seats says nothing: there a
+  /// touch beside a seat is a missed seat.
+  void _tellHowToBook(Office? office) {
+    if (office == null || !_bookableWholes.contains(office.id)) return;
+    final desks = {for (final d in widget.plan.desks) if (d.officeId == office.id) d.id};
+    if (widget.plan.seats.any((s) => desks.contains(s.deskId))) return;
+    AppSnack.info(context, context.l10n.planRoomTapHint(office.name), replace: true);
+  }
 
   @override
   void didUpdateWidget(PlanCanvas oldWidget) {
@@ -190,11 +224,19 @@ class _PlanCanvasState extends State<PlanCanvas>
           SeatState.blocked => l10n.a11ySeatBlocked,
           SeatState.free || null => l10n.a11ySeatFree,
         };
+    final wholes = _bookableWholes;
     return {
+      for (final office in widget.plan.offices)
+        if (wholes.contains(office.id)) office.id: l10n.planSpaceBookSemantics(office.name),
+      for (final desk in widget.plan.desks)
+        if (wholes.contains(desk.id)) desk.id: l10n.planSpaceBookSemantics(desk.name),
       for (final seat in widget.plan.seats)
         seat.id: [
           seat.name,
-          stateName(widget.seatStates[seat.id]),
+          if (widget.presentSeatIds.contains(seat.id))
+            l10n.a11ySeatMinePresent
+          else
+            stateName(widget.seatStates[seat.id]),
           if ((widget.seatLabels[seat.id] ?? '').isNotEmpty)
             widget.seatLabels[seat.id]!,
         ].join(' · '),
@@ -208,7 +250,7 @@ class _PlanCanvasState extends State<PlanCanvas>
         InteractiveViewer(
           transformationController: _viewTransform,
           constrained: false,
-          minScale: CanvasControls.defaultMinScale,
+          minScale: _minScale,
           maxScale: CanvasControls.defaultMaxScale,
           // UNBOUNDED pan (field report): the auto-fit centres a SMALL
           // level by translating beyond any finite margin — the first
@@ -230,7 +272,8 @@ class _PlanCanvasState extends State<PlanCanvas>
               final y = (details.localPosition.dy / cell).floor();
               final seat = widget.plan.seatAtCell(x, y) ??
                   _seatNear(details.localPosition);
-              if (seat != null) widget.onSeatTap(seat);
+              if (seat != null) return widget.onSeatTap(seat);
+              _tellHowToBook(widget.plan.officeAtCell(x, y));
             },
             onDoubleTapDown: widget.onSpaceDoubleTap == null
                 ? null
@@ -274,12 +317,15 @@ class _PlanCanvasState extends State<PlanCanvas>
                 semanticLabels: _semanticLabels(context),
                 semanticsDirection: Directionality.of(context),
                 onSeatSemanticTap: widget.onSeatTap,
+                semanticObjectIds: _bookableWholes,
+                onObjectSemanticTap: widget.onSpaceDoubleTap == null ? null : _openWhole,
                 seatTouchSide: _touchSide,
                 highlightedSeatId: widget.highlightedSeatId,
                 highlightedDeskId: widget.highlightedDeskId,
                 highlightedOfficeId: widget.highlightedOfficeId,
                 highlightLevel: widget.highlightLevel,
                 onlineSeatIds: widget.onlineSeatIds,
+                presentSeatIds: widget.presentSeatIds,
                 deskOpacity: widget.deskOpacity,
                 background: widget.background,
                 images: widget.images,
@@ -298,6 +344,9 @@ class _PlanCanvasState extends State<PlanCanvas>
               PlanCanvasMetrics.cellSize,
             ),
             fitKey: widget.plan.levelId,
+            onMinScale: (scale) {
+              if (scale != _minScale) setState(() => _minScale = scale);
+            },
             scrollbarsOnlyWhenNeeded: true,
             coveredCorner: widget.coveredCorner,
           ),

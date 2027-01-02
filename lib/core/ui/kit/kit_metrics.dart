@@ -15,6 +15,10 @@ abstract final class KitMetrics {
   /// The smallest tap target.
   static const double minTarget = 48;
 
+  /// The lines a help text may take under its field: as many as the longest one needs in the narrowest field. Without a
+  /// number the platform cuts a help text at the end of its first line.
+  static const int helpLines = 30;
+
   /// The gap between the parts of a row.
   static const double gap = 10;
 

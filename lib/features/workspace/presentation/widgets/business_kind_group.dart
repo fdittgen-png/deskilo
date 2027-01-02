@@ -78,7 +78,9 @@ class BusinessKindGroup extends StatelessWidget {
                 title: Text(businessKindNameOrCode(l10n, code)),
                 subtitle: Text(_kindDescription(l10n, code)),
               ),
-              if (code == chosen) ?underChosen,
+              // a control of its own: without it a screen reader hears its name as part of the group's
+              if (underChosen case final asked? when code == chosen)
+                Semantics(container: true, explicitChildNodes: true, child: asked),
             ],
           ],
         ),

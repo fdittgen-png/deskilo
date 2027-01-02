@@ -15,6 +15,17 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference;
 import '../vat_tax_point_labels.dart';
 
+/// The words the field shows for [value] in [country], for a form that asks whether they fit beside another field; empty
+/// while the tax reference is not read.
+String vatTaxPointChosen(BuildContext context, WidgetRef ref, {required String country, required VatTaxPointOption value}) {
+  final reference = watchWorkspaceTaxReference(ref);
+  if (reference == null) return '';
+  final policy = vatTaxPointPolicy(country, reference: reference);
+  final goodsApart = vatGoodsTaxPoint(country, asOf: isoDay(ref.watch(clockProvider).now()), reference: reference) != null;
+  return vatTaxPointOptionLabel(context.l10n, policy, policy.effective(value), goodsApart: goodsApart);
+}
+
+/// When the VAT falls due, chosen among what the law of [country] allows.
 class VatTaxPointField extends ConsumerWidget {
   const VatTaxPointField({
     super.key,

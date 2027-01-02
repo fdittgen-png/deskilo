@@ -1437,7 +1437,7 @@ Vous voulez poser une question à un collègue sans quitter l'espace.
 **Étapes**
 
 1. Ouvrez [Membres](https://fdittgen-png.github.io/deskilo/#/directory), touchez une carte pour ouvrir la page du membre, puis touchez **Messages**.
-2. Saisissez votre texte dans le champ **Votre message**.
+2. Saisissez votre texte dans le champ **Écrire un message**.
 3. Touchez **Envoyer**.
 
 **Bon à savoir**

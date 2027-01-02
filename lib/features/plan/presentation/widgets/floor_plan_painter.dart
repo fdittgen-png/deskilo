@@ -45,6 +45,8 @@ class FloorPlanPainter extends CustomPainter {
     this.officePalette = const [],
     this.spaceOverlays,
     this.onlineSeatIds = const {},
+    this.presentSeatIds = const {},
+    this.semanticObjectIds,
     this.semanticLabels,
     this.semanticsDirection = TextDirection.ltr,
     this.onSeatSemanticTap,
@@ -140,6 +142,13 @@ class FloorPlanPainter extends CustomPainter {
   /// seat avatar gets a green online dot. Live mode only.
   final Set<String> onlineSeatIds;
 
+  /// The seats whose person has checked in, where the state alone does not say it: one's own seat has the same colour
+  /// booked and taken, and carries the check of a present person once its person is there.
+  final Set<String> presentSeatIds;
+
+  /// The offices and desks that are nodes for a screen reader; null for all of them, as in the editor.
+  final Set<String>? semanticObjectIds;
+
   /// A11y (#402): seat id → the full localized label a screen reader
   /// announces ("A1 · free", "A1 · occupied — Ana"). Null = no semantics
   /// (the editor's schematic mode). Composed by the CALLER, which has the
@@ -233,6 +242,7 @@ class FloorPlanPainter extends CustomPainter {
       !mapEquals(old.seatLabels, seatLabels) ||
       !mapEquals(old.spaceOverlays, spaceOverlays) ||
       !setEquals(old.onlineSeatIds, onlineSeatIds) ||
+      !setEquals(old.presentSeatIds, presentSeatIds) ||
       old.labelScale != labelScale ||
       old.identifierStyle != identifierStyle;
 
@@ -268,9 +278,11 @@ class FloorPlanPainter extends CustomPainter {
     return (Size size) => [
           if (onObject != null) ...[
             for (final office in plan.offices)
-              _objectNode('office', office.id, office.name, gridRectToPx(office.rect, cellSize), semanticsDirection, onObject),
+              if (semanticObjectIds?.contains(office.id) ?? true)
+              _objectNode('office', office.id, labels?[office.id] ?? office.name, gridRectToPx(office.rect, cellSize), semanticsDirection, onObject),
             for (final desk in plan.desks)
-              _objectNode('desk', desk.id, desk.name, gridRectToPx(desk.rect, cellSize), semanticsDirection, onObject),
+              if (semanticObjectIds?.contains(desk.id) ?? true)
+              _objectNode('desk', desk.id, labels?[desk.id] ?? desk.name, gridRectToPx(desk.rect, cellSize), semanticsDirection, onObject),
           ],
           if (labels != null)
           for (final seat in plan.seats)

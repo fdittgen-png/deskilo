@@ -14,5 +14,13 @@
   "bookingUseCharged": "Fuori dal piano: {amount}",
   "bookingUseBeyond": "{count, plural, one{1 mezza giornata oltre il piano} other{{count} mezze giornate oltre il piano}}",
   "bookingUseNone": "Non usa altre mezze giornate",
-  "bookingUseRefusedOfMember": "Quota mensile di mezze giornate raggiunta. Altre mezze giornate arrivano da un carnet o da un piano più grande, sulla pagina del socio."
+  "bookingUseRefusedOfMember": "Quota mensile di mezze giornate raggiunta. Altre mezze giornate arrivano da un carnet o da un piano più grande, sulla pagina del socio.",
+  "bookingOutsideHours": "Fuori dall’orario di apertura ({from}–{to}).",
+  "bookingOutsideHoursFree": "Questa prenotazione non viene conteggiata e non costa nulla.",
+  "bookingOutsideHoursUnlessBooked": "Questa prenotazione conta e costa come ogni altra, a meno che quel giorno ce ne sia già una nell’orario di apertura.",
+  "bookingOutsideHoursCounts": "Questa prenotazione conta e costa come ogni altra.",
+  "bookingCheckedOutOf": "{space}: uscita registrata, il posto è di nuovo libero.",
+  "a11ySeatMinePresent": "il suo posto, lei è qui",
+  "planSpaceBookSemantics": "Prenota {space}",
+  "planRoomTapHint": "{space}: tocchi due volte per prenotare."
 }

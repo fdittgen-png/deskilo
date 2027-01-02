@@ -10,7 +10,7 @@ import '../../../../core/ui/me_kit/me_face.dart';
 import '../../../../core/ui/me_kit/me_peek.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../invoice_journey.dart';
-import 'invoice_journey_view.dart';
+import 'invoice_journey_bar.dart';
 
 /// #812 — "How invoicing works": the four steps of the journey, each with
 /// what the WORKSPACE does and what the MEMBER does. One sheet for both

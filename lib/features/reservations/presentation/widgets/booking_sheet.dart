@@ -26,6 +26,7 @@ import 'booking_sheet/booking_refusal_row.dart';
 import 'booking_sheet/booking_repeat_options.dart';
 import 'booking_sheet/booking_series_consequences.dart';
 import 'booking_sheet/booking_sheet_rules.dart';
+import 'booking_sheet/outside_hours_notice.dart';
 import 'booking_sheet_parts.dart';
 import 'next_booking_line.dart';
 
@@ -255,6 +256,8 @@ class _BookingSheetState extends State<BookingSheet> {
   bool get _hoursWalkUp => _walkUp &&
       widget.granularity == BookingGranularity.hours;
   bool get _showRepeat => !_walkUp && !_forOther && widget.allowSeries;
+  /// The switch beside a running window. Nobody is checked in for somebody else: they are not at the desk, and may decline.
+  bool get _offersCheckIn => _liveWindow && !_offerModes && !_forOther;
   bool get _offerModes => widget.walkUpOption != null && !_forOther;
 
   @override
@@ -309,13 +312,14 @@ class _BookingSheetState extends State<BookingSheet> {
 
             NextBookingLine(next: _nextToday, cap: _capped ? _cap : null, onOpen: widget.onOpenNext),
             if (overlap) const BookingOverlapNotice(),
-            if (refusal != null) BookingRefusalRow(text: _refusalText(refusal, l10n)),
+            if (refusal != null) BookingRefusalRow(text: _refusalText(refusal, l10n))
+            else if (hasProviderScope(context)) OutsideHoursNotice(start: _start, end: _end),
             if (_showRepeat)
               BookingRepeatOptions(repeat: (pattern: _pattern, until: _until), first: widget.start,
                   // recorder-key-exempt: a section, not a control; its dropdown and date tile carry their keys
                   maxSeriesDays: widget.maxSeriesDays, onChanged: _setRepeat),
             _seriesPreview(),
-            if (_liveWindow && !_offerModes) _checkInSwitch(l10n), // #3284 one "present"
+            if (_offersCheckIn) _checkInSwitch(l10n),
             if (widget.seatId != null) BookingRateOption(seatId: widget.seatId!),
             if (widget.allowBlocking)
               BookingManagementOptions(onBlock: () => Navigator.of(context).pop(
@@ -339,7 +343,7 @@ class _BookingSheetState extends State<BookingSheet> {
     final preview = widget.previewSeries;
     if (!_showRepeat || pattern == null || preview == null) return const SizedBox.shrink();
     return BookingSeriesConsequences(preview: preview, dateOf: WorkspaceTime.dateOf,
-        draft: (start: _start, end: _end, pattern: pattern, until: _until),
+        draft: (start: _start, end: _end, pattern: pattern, until: seriesLastStart(_until, _start)),
         memberId: hasProviderScope(context) ? _forMemberId : null, seatId: widget.seatId);
   }
 
@@ -366,12 +370,12 @@ class _BookingSheetState extends State<BookingSheet> {
                   ? null
                   : () => Navigator.of(context).pop(
                 BookingChoice(
-                  checkInNow: _liveWindow && !_offerModes && _checkInNow,
+                  checkInNow: _offersCheckIn && _checkInNow,
                   walkUp: _walkUp,
                   _start,
                   _end,
                   _forOther ? null : _pattern,
-                  _forOther || _pattern == null ? null : _until,
+                  _forOther || _pattern == null ? null : seriesLastStart(_until, _start),
                   _forMemberId,
                 ),
               ),

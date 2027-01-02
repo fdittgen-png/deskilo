@@ -237,7 +237,8 @@ class SpaceActFormState extends State<SpaceActForm> {
     final base = isStart ? _start : _end;
     final picked = await showAppTimePicker(
       context: context,
-      initialTime: TimeOfDay.fromDateTime(base),
+      // the clock of the business, which the picked time is read on below
+      initialTime: TimeOfDay.fromDateTime(businessClockFormatOf(context).wall(base)),
     );
     if (picked == null || !mounted) return;
     final now = widget.clock.now();
@@ -247,7 +248,7 @@ class SpaceActFormState extends State<SpaceActForm> {
     // #1082 — on the WORKSPACE clock. A bare DateTime here is the
     // device's, and it was then compared against `now` and assigned to
     // `_start`/`_end`, which are workspace instants.
-    var at = pickedInstantAt(now, minutes ~/ 60, minutes % 60);
+    var at = pickedInstantAt(businessClockFormatOf(context).wall(now), minutes ~/ 60, minutes % 60);
     _choose(() {
       if (isStart) {
         if (at.isBefore(now)) at = now;
@@ -401,7 +402,7 @@ class SpaceActFormState extends State<SpaceActForm> {
                         : () => _pickTime(isStart: true),
                     label: Text(
                       l10n.planFromTermTime(lexiconText(context, key: 'planFromLabel', fallback: l10n.planFromLabel),
-                          format.wallTime(_start)),
+                          businessClockFormatOf(context).time(_start)),
                     ),
                   ),
                 ),
@@ -413,7 +414,7 @@ class SpaceActFormState extends State<SpaceActForm> {
                     onPressed: () => _pickTime(isStart: false),
                     label: Text(
                       l10n.planToTime(
-                          format.wallTime(_end)),
+                          businessClockFormatOf(context).time(_end)),
                     ),
                   ),
                 ),

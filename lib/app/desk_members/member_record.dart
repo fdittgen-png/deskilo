@@ -26,6 +26,7 @@ import '../../features/members/presentation/widgets/member_money_card.dart';
 import '../../features/members/presentation/widgets/shown_member_name.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/domain/reservation.dart';
+import '../../features/reservations/presentation/getting_started_copy.dart';
 import '../../features/reservations/presentation/widgets/reservation_detail_sheet.dart';
 import '../../features/workspace/domain/member.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -198,7 +199,7 @@ class _Bookings extends ConsumerWidget {
             key: ValueKey('member-booking-${r.id}'),
             title: Text(r.spaceNameFrom(targets)),
             subtitle: Text(
-              format.dates(DateShape.weekdayDate).format(r.startsAt),
+              [_when(format, r), GettingStartedCopy.bookingState(l, r.status.name)].join(' · '),
             ),
             trailing:
                 r.startsAt.isAfter(now) ||
@@ -210,6 +211,15 @@ class _Bookings extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// The day and the hours of [r] on the clock of the business; the last day too where the booking ends on another one.
+String _when(AppFormat format, Reservation r) {
+  final start = format.wall(r.startsAt), end = format.wall(r.endsAt);
+  String day(DateTime at) => format.dates(DateShape.weekdayDate).format(at);
+  return DateUtils.isSameDay(start, end)
+      ? '${day(start)}, ${format.time(r.startsAt)}–${format.time(r.endsAt)}'
+      : '${day(start)}, ${format.time(r.startsAt)} – ${day(end)}, ${format.time(r.endsAt)}';
 }
 
 /// Notes with the member: write one, or open the conversation.

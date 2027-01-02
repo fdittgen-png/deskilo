@@ -152,6 +152,12 @@ abstract class AppLocalizations {
   /// **'your seat'**
   String get a11ySeatMine;
 
+  /// screen reader: the state of one’s own seat on the plan after the check-in
+  ///
+  /// In en, this message translates to:
+  /// **'your seat, you are here'**
+  String get a11ySeatMinePresent;
+
   /// Screen-reader state of an occupied seat.
   ///
   /// In en, this message translates to:
@@ -15558,6 +15564,12 @@ abstract class AppLocalizations {
   /// **'Checked in until {until}.'**
   String bookingCheckedInUntil(String until);
 
+  /// message after a person left their seat on the plan
+  ///
+  /// In en, this message translates to:
+  /// **'{space}: checked out, the seat is free again.'**
+  String bookingCheckedOutOf(String space);
+
   /// #3810 booking refusal DKK32: a new end in the past
   ///
   /// In en, this message translates to:
@@ -15654,11 +15666,35 @@ abstract class AppLocalizations {
   /// **'Details'**
   String get bookingOpenDetails;
 
+  /// booking sheet: the chosen time is not within the hours the business is open; a sentence about the cost follows
+  ///
+  /// In en, this message translates to:
+  /// **'Outside the opening hours ({from}–{to}).'**
+  String bookingOutsideHours(String from, String to);
+
+  /// booking sheet, after the opening hours: a booking that reaches into them is an ordinary one
+  ///
+  /// In en, this message translates to:
+  /// **'This booking counts and costs like any other.'**
+  String get bookingOutsideHoursCounts;
+
   /// Shown as a text in booking error text (reservations).
   ///
   /// In en, this message translates to:
   /// **'Bookings must stay within the working hours.'**
   String get bookingOutsideHoursError;
+
+  /// booking sheet, after the opening hours: bookings outside them are free here
+  ///
+  /// In en, this message translates to:
+  /// **'This booking uses nothing and costs nothing.'**
+  String get bookingOutsideHoursFree;
+
+  /// booking sheet, after the opening hours: a booking wholly outside them is counted, except on a day with an ordinary booking
+  ///
+  /// In en, this message translates to:
+  /// **'This booking counts and costs like any other, unless there is already one within the opening hours that day.'**
+  String get bookingOutsideHoursUnlessBooked;
 
   /// Shown as a text in booking error text (reservations), and 1 other place.
   ///
@@ -17691,6 +17727,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminder sent at {time}'**
   String calendarEntryRemindedAt(String time);
+
+  /// calendar: beside a booking, when the reminder of it is set for a time still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder planned for {time}'**
+  String calendarEntryReminderPlannedAt(String time);
 
   /// Shown as a text in calendar item row (calendar).
   ///
@@ -63832,6 +63874,12 @@ abstract class AppLocalizations {
   /// **'Members & plans'**
   String get membersTitle;
 
+  /// Name of the field a message of a conversation is written in, shown in it while it is empty and read by a screen reader
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message'**
+  String get messageFieldLabel;
+
   /// workspace groups: rename, description, admins, info
   ///
   /// In en, this message translates to:
@@ -74837,6 +74885,12 @@ abstract class AppLocalizations {
   /// **'Reserved by {name}'**
   String planReservedBy(String name);
 
+  /// message after a single touch on a bookable room without seats
+  ///
+  /// In en, this message translates to:
+  /// **'{space}: tap twice to book it.'**
+  String planRoomTapHint(String space);
+
   /// Snackbar when tapping a blocked seat
   ///
   /// In en, this message translates to:
@@ -74854,6 +74908,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bookings must start and end on the {minutes, plural, one{1-minute grid} other{{minutes}-minute grid}}.'**
   String planSlotError(int minutes);
+
+  /// screen reader: a room or a table on the plan that can be booked as a whole
+  ///
+  /// In en, this message translates to:
+  /// **'Book {space}'**
+  String planSpaceBookSemantics(String space);
 
   /// Walk-up check-in: the start time is the current time
   ///

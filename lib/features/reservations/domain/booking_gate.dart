@@ -150,3 +150,11 @@ class BookingGate {
         BookingRefusal.outsideHoursAheadOnly => 'spontaneous check-in',
       };
 }
+
+/// The opening hours a booking from [start] to [end] leaves, and whether it touches none of them at all; null for a
+/// booking within them. Only a booking that touches none is spared by the setting that makes them free.
+({WorkHours hours, bool wholly})? outsideOpeningHours(DateTime start, DateTime end) {
+  final open = workDayWindow(WorkspaceTime.dateOf(start));
+  if (!start.isBefore(open.start) && !end.isAfter(open.end)) return null;
+  return (hours: WorkHours.current, wholly: !end.isAfter(open.start) || !start.isBefore(open.end));
+}

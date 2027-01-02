@@ -328,7 +328,7 @@ void _paintSeatContent(Canvas canvas, _SeatDraw d) {
       accent: accent,
       brightness: p.brightness,
       photo: p.seatPhotos[seat.id],
-      checkedIn: state == SeatState.occupied,
+      checkedIn: state == SeatState.occupied || p.presentSeatIds.contains(seat.id),
       online: p.onlineSeatIds.contains(seat.id),
       // #908 — the seat changes hands today: say how many bookings it
       // carries instead of letting one avatar speak for the day.

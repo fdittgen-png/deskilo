@@ -21,6 +21,7 @@ import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/kept_unless_refused.dart';
 import '../../core/state/settled_value.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/time/clock.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/board/app_board.dart';
 import '../../core/ui/board/board_file.dart';
@@ -116,6 +117,7 @@ class _MyCalendarState extends ConsumerState<MyCalendar> with CalendarItemOpenin
         l10n: l10n,
         format: format,
         zone: zone,
+        now: ref.watch(clockProvider).now(),
         subject: known.subjectMemberId,
         isMine: memberId == null || memberId == me,
         names: names,

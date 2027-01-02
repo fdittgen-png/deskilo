@@ -48,5 +48,6 @@
   "messengerRefusedUnavailable": "Este negocio no acepta consultas ahora mismo.",
   "messengerRefusedLimit": "Demasiados a la vez. Espere un minuto.",
   "captureWebNotice": "Su navegador no puede impedir capturas de pantalla de esta conversación.",
-  "captureRecordingHidden": "Oculto mientras su pantalla se graba o se duplica."
+  "captureRecordingHidden": "Oculto mientras su pantalla se graba o se duplica.",
+  "messageFieldLabel": "Escribir un mensaje"
 }

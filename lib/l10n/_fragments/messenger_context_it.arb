@@ -48,5 +48,6 @@
   "messengerRefusedUnavailable": "Questa attività non accetta richieste al momento.",
   "messengerRefusedLimit": "Troppi in una volta. Attenda un minuto.",
   "captureWebNotice": "Il suo browser non può impedire gli screenshot di questa conversazione.",
-  "captureRecordingHidden": "Nascosto mentre lo schermo viene registrato o duplicato."
+  "captureRecordingHidden": "Nascosto mentre lo schermo viene registrato o duplicato.",
+  "messageFieldLabel": "Scrivere un messaggio"
 }

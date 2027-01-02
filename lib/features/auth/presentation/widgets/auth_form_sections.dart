@@ -35,10 +35,12 @@ class AuthSocialSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final handoff = ref.watch(federationHandoffAvailableProvider);
-    final offersDeskilo =
-        (ref.watch(availableSocialProvidersProvider).value ??
-                const <SocialProvider>[])
-            .contains(SocialProvider.deskilo);
+    final offered =
+        ref.watch(availableSocialProvidersProvider).value ??
+        const <SocialProvider>[];
+    // the line announces what stands below it
+    if (offered.isEmpty) return const SizedBox.shrink();
+    final offersDeskilo = offered.contains(SocialProvider.deskilo);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -46,16 +48,16 @@ class AuthSocialSection extends ConsumerWidget {
         // no vendor SDKs. The session lands via
         // the deskilo:// callback; errors (provider not enabled
         // on the server) surface as a snack.
-        Row(
+        LayoutBuilder(builder: (context, box) => Row(
           children: [
             const Expanded(child: Divider()),
-            // #1205 — Flexible, not a bare Padding: at a large
-            // text scale "or continue with" is wider than the
-            // rules leave it, and a fixed child in a Row answers
-            // that by overflowing off the right of a phone.
-            // Flexible lets the sentence wrap to two lines
-            // instead, which is what the rest of this form does.
-            Flexible(
+            // At a large text size the words are wider than the
+            // lines leave them: they wrap within half the width
+            // and never run off a phone. Not a flex child: it
+            // would keep a share it does not fill and leave the
+            // line on the right short.
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: box.maxWidth / 2),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                 child: Text(
@@ -67,16 +69,14 @@ class AuthSocialSection extends ConsumerWidget {
             ),
             const Expanded(child: Divider()),
           ],
-        ),
+        )),
         const SizedBox(height: AppSpacing.md),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           alignment: WrapAlignment.center,
           children: [
-            for (final provider
-                in ref.watch(availableSocialProvidersProvider).value ??
-                    const <SocialProvider>[])
+            for (final provider in offered)
               if (provider != SocialProvider.deskilo || !handoff)
                 OutlinedButton(
                   key: ValueKey('auth-social-${provider.name}'),

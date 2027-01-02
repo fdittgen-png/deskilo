@@ -8,6 +8,7 @@
   "a11ySeatBlocked": "non disponibile",
   "a11ySeatFree": "libero",
   "a11ySeatMine": "il suo posto",
+  "a11ySeatMinePresent": "il suo posto, lei è qui",
   "a11ySeatOccupied": "occupato",
   "a11ySeatReserved": "prenotato",
   "a11yZoomIn": "Ingrandisci",
@@ -5185,6 +5186,7 @@
       }
     }
   },
+  "bookingCheckedOutOf": "{space}: uscita registrata, il posto è di nuovo libero.",
   "bookingEndMustLieAhead": "La nuova fine deve essere successiva a ora.",
   "@bookingEndMustLieAhead": {
     "description": "#3810 booking refusal DKK32: a new end in the past"
@@ -5226,7 +5228,11 @@
     "description": "#3810 booking refusal DKK33: only upcoming bookings can be edited"
   },
   "bookingOpenDetails": "Dettagli",
+  "bookingOutsideHours": "Fuori dall’orario di apertura ({from}–{to}).",
+  "bookingOutsideHoursCounts": "Questa prenotazione conta e costa come ogni altra.",
   "bookingOutsideHoursError": "Le prenotazioni devono restare negli orari di lavoro.",
+  "bookingOutsideHoursFree": "Questa prenotazione non viene conteggiata e non costa nulla.",
+  "bookingOutsideHoursUnlessBooked": "Questa prenotazione conta e costa come ogni altra, a meno che quel giorno ce ne sia già una nell’orario di apertura.",
   "bookingOutsideOffError": "Le prenotazioni fuori dagli orari di apertura non sono consentite.",
   "bookingOutsideWalkUpError": "Fuori dagli orari di apertura è possibile solo un check-in spontaneo, non una prenotazione in anticipo.",
   "bookingOverlapsAnother": "Il posto è già prenotato per parte di questo orario.",
@@ -5864,6 +5870,7 @@
     }
   },
   "calendarEntryRemindedAt": "Promemoria inviato alle {time}",
+  "calendarEntryReminderPlannedAt": "Promemoria previsto alle {time}",
   "calendarEventActionApproved": "approvata",
   "calendarEventActionCancelled": "annullata",
   "calendarEventActionCreated": "creata",
@@ -21537,6 +21544,7 @@
   "membersTabPlan": "Piano",
   "membersTabProfile": "Profilo",
   "membersTitle": "Membri e piani",
+  "messageFieldLabel": "Scrivere un messaggio",
   "messageInfo": "Info messaggio",
   "@messageInfo": {
     "description": "workspace groups: rename, description, admins, info"
@@ -24437,9 +24445,11 @@
   "planReserveButton": "Prenota",
   "planReserveFreeStretch": "Prenotare il tempo libero, dalle {from} alle {to}",
   "planReservedBy": "Prenotato da {name}",
+  "planRoomTapHint": "{space}: tocchi due volte per prenotare.",
   "planSeatBlocked": "Questo posto è bloccato per manutenzione.",
   "planSendForConfirmation": "Invia per conferma",
   "planSlotError": "Le prenotazioni devono iniziare e finire sul{minutes, plural, one{la griglia di 1 minuto} other{la griglia di {minutes} minuti}}.",
+  "planSpaceBookSemantics": "Prenota {space}",
   "planStartNow": "Inizia adesso",
   "planStartsAt": "Inizia alle {time}",
   "planStateFree": "Libero",

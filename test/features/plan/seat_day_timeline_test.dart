@@ -361,8 +361,10 @@ void main() {
 
     // The afternoon's own sheet: its hours, and the cancel it offers
     // for one booking on its own seat.
-    expect(find.text('13:00 – 17:00'), findsOneWidget);
+    expect(find.textContaining('13:00 – 17:00'), findsOneWidget);
     await tester.tap(find.text('Cancel reservation'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('reservation-detail-sheet-plan-cancel-reservation-button')));
     await tester.pumpAndSettle();
 
     ReservationStatus statusOf(String id) =>

@@ -16,6 +16,7 @@ import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -205,30 +206,12 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Flexible(
-                      child: SegmentedButton<InviteRole>(
-                        segments: [
-                          ButtonSegment(
-                            value: InviteRole.user,
-                            icon: const Icon(Icons.person_outline),
-                            label: Text(
-                              l10n.inviteRoleMember,
-                            ),
-                          ),
-                          ButtonSegment(
-                            value: InviteRole.admin,
-                            icon: const Icon(Icons.shield_outlined),
-                            label: Text(
-                              l10n.inviteRoleAdmin,
-                            ),
-                          ),
-                        ],
-                        selected: {_role},
-                        onSelectionChanged: (selection) {
-                          setState(() => _role = selection.first);
-                          if (selection.first == InviteRole.admin &&
-                              _adminCode == null) {
-                            unawaited(_mintAdminCode());
-                          }
+                      child: _RoleChoice(
+                        key: const ValueKey('workspace-code-role'),
+                        role: _role,
+                        onRole: (role) {
+                          setState(() => _role = role);
+                          if (role == InviteRole.admin && _adminCode == null) unawaited(_mintAdminCode());
                         },
                       ),
                     ),
@@ -418,4 +401,36 @@ class _WithoutCode extends ConsumerWidget {
       ),
     ),
   );
+}
+
+/// Whom the code invites: a member, or one more administrator.
+class _RoleChoice extends StatelessWidget {
+  const _RoleChoice({required this.role, required this.onRole, super.key});
+
+  /// The role the code shown stands for.
+  final InviteRole role;
+  final ValueChanged<InviteRole> onRole;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return SegmentedButton<InviteRole>(
+      // one under the other on a phone: half its width breaks the longer name
+      direction: WindowClass.of(context) == WindowClass.compact ? Axis.vertical : Axis.horizontal,
+      segments: [
+        ButtonSegment(
+          value: InviteRole.user,
+          icon: const Icon(Icons.person_outline),
+          label: Text(l10n.inviteRoleMember),
+        ),
+        ButtonSegment(
+          value: InviteRole.admin,
+          icon: const Icon(Icons.shield_outlined),
+          label: Text(l10n.inviteRoleAdmin),
+        ),
+      ],
+      selected: {role},
+      onSelectionChanged: (selection) => onRole(selection.first),
+    );
+  }
 }

@@ -35,6 +35,7 @@ class CanvasControls extends StatefulWidget {
     this.fitKey,
     this.scrollbarsOnlyWhenNeeded = false,
     this.coveredCorner = Size.zero,
+    this.onMinScale,
   });
 
   /// Canonical zoom limits and pan margin of every plan canvas (live plan,
@@ -42,11 +43,18 @@ class CanvasControls extends StatefulWidget {
   /// values — reference these instead of re-declaring the numbers.
   static const double defaultMinScale = 0.4;
   static const double defaultMaxScale = 3;
+
+  /// How far the fit itself may go down: a wide floor on a phone needs less than [defaultMinScale] to be seen whole.
+  static const double fitFloor = 0.05;
   static const double defaultBoundaryMargin = 200;
 
   /// The automatic fit may zoom this many times past [maxScale] so a small
   /// plan fills the room it is given.
   static const double autoFitCeilingFactor = 2;
+
+  /// Told the smallest scale of this canvas after each fit, for the paired [InteractiveViewer]: [minScale], or the scale
+  /// of the fit where that is smaller.
+  final ValueChanged<double>? onMinScale;
 
   final TransformationController controller;
   final Size contentSize;
@@ -147,6 +155,12 @@ class _CanvasControlsState extends State<CanvasControls>
     _glide.forward(from: 0);
   }
 
+  /// The scale of the last fit; null before the first.
+  double? _fitted;
+
+  /// The smallest scale a person can reach: what shows the whole drawing stays within reach.
+  double get _minScale => math.min(widget.minScale, _fitted ?? widget.minScale);
+
   /// #4822 — the x scale. getMaxScaleOnAxis also reads the unscaled z
   /// axis, so a plan fitted below 1:1 (a phone) read as 1: the bars and
   /// the zoom steps worked from a window smaller than the one on screen.
@@ -185,7 +199,7 @@ class _CanvasControlsState extends State<CanvasControls>
 
   void _zoomAround(double factor, Offset viewportPoint, Size viewport) {
     final old = _scaleOf(widget.controller.value);
-    final next = (old * factor).clamp(widget.minScale, widget.maxScale);
+    final next = (old * factor).clamp(_minScale, widget.maxScale);
     if (next == old) return;
     final anchorScene = widget.controller.toScene(viewportPoint);
     final topLeft =
@@ -224,7 +238,7 @@ class _CanvasControlsState extends State<CanvasControls>
     // A small plan in a tall viewport fills it: the automatic fit may go
     // beyond the manual zoom ceiling, which still limits pinching.
     return (scale * pad).clamp(
-      widget.minScale,
+      CanvasControls.fitFloor,
       widget.maxScale * CanvasControls.autoFitCeilingFactor,
     );
   }
@@ -264,6 +278,8 @@ class _CanvasControlsState extends State<CanvasControls>
     final area =
         _fitArea(bounds, viewport, horizontal: _clusterLies(viewport));
     final fitted = _fitScale(bounds, area);
+    _fitted = fitted;
+    widget.onMinScale?.call(_minScale);
     final topLeft = bounds.center - area.center / fitted;
     _applyTransform(
       Matrix4.diagonal3Values(fitted, fitted, 1)
@@ -397,7 +413,7 @@ class _CanvasControlsState extends State<CanvasControls>
                         _zoomAround(1 / widget.zoomStep, center, viewport),
                     onReset: () => _reset(viewport),
                     atMax: scale >= widget.maxScale - 1e-6,
-                    atMin: scale <= widget.minScale + 1e-6,
+                    atMin: scale <= _minScale + 1e-6,
                   ),
                 ),
               ],

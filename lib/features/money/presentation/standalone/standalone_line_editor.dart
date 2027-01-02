@@ -267,7 +267,7 @@ class StandaloneLineEditor extends ConsumerWidget {
             if (rate == null)
               _price(l)
             else
-              FieldPair(labels: (l.standaloneInvoiceLinePrice, l.standaloneInvoiceLineRate), first: _price(l), second: rate),
+              FieldPair(labels: (l.standaloneInvoiceLinePrice, l.standaloneInvoiceLineRate), values: ('', rate.shown(context)), first: _price(l), second: rate),
             if (dated) ?day,
             ...under,
             Wrap(alignment: WrapAlignment.spaceBetween, spacing: AppSpacing.md, children: [
@@ -384,7 +384,7 @@ class StandaloneLineEditor extends ConsumerWidget {
   );
 
   /// The VAT rate, or why there is none; null where there is nothing to say.
-  Widget? _rate() => noVat == null && rates.isEmpty
+  LineRateField? _rate() => noVat == null && rates.isEmpty
       ? null
       : LineRateField(key: ValueKey('standalone-line-$index-rate-field'), index: index, form: form, rates: rates, noVat: noVat, enabled: enabled, onChanged: onChanged);
 

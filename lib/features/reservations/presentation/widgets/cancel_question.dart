@@ -10,6 +10,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../application/change_reservation.dart';
 import '../../domain/reservation.dart';
 import '../seat_tap/seat_tap_features.dart';
@@ -40,6 +41,17 @@ class CancelScopeQuestion extends StatelessWidget {
 
   /// Whether the dates after this one can be cancelled with it.
   final bool repeats;
+
+  /// Asks before [r] is cancelled, with its day, its times and its place, and hears what to cancel; null when the person
+  /// keeps it. With [repeats] the dates after it can go with it.
+  static Future<CancelScope?> ask(BuildContext context, WidgetRef ref, Reservation r, {required bool repeats}) {
+    final question = cancelQuestion(context, ref, r);
+    return showTask<CancelScope>(
+      context,
+      size: TaskSize.short,
+      builder: (_) => CancelScopeQuestion(question: question, repeats: repeats),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

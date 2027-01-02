@@ -48,5 +48,6 @@
   "messengerRefusedUnavailable": "Dieser Betrieb nimmt gerade keine Anfragen an.",
   "messengerRefusedLimit": "Zu viele auf einmal. Bitte eine Minute warten.",
   "captureWebNotice": "Ihr Browser kann Bildschirmfotos dieser Unterhaltung nicht verhindern.",
-  "captureRecordingHidden": "Ausgeblendet, solange Ihr Bildschirm aufgezeichnet oder gespiegelt wird."
+  "captureRecordingHidden": "Ausgeblendet, solange Ihr Bildschirm aufgezeichnet oder gespiegelt wird.",
+  "messageFieldLabel": "Eine Nachricht schreiben"
 }

@@ -1437,7 +1437,7 @@ You want to ask a colleague something without leaving the workspace.
 **Steps**
 
 1. Open [Members](https://fdittgen-png.github.io/deskilo/#/directory), tap a card to open the member's page, then tap **Messages**.
-2. Type in the **Your message** field.
+2. Type in the **Write a message** field.
 3. Tap **Send**.
 
 **Good to know**

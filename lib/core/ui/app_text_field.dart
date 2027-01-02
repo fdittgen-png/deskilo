@@ -10,6 +10,7 @@ import 'package:flutter/services.dart' show TextInputFormatter;
 
 import 'form_kit.dart' show FormErrorsScope;
 import 'kit/headed_field.dart';
+import 'kit/kit_metrics.dart';
 
 /// One text field of a form, styled by the theme.
 ///
@@ -56,6 +57,7 @@ class AppTextField extends StatelessWidget {
     this.style,
     this.bare = false,
     this.prefixText,
+    this.buttonHeight = false,
   });
 
   final TextEditingController controller;
@@ -127,6 +129,10 @@ class AppTextField extends StatelessWidget {
   /// #4795 -- no border and no label room: a line edited where it stands on a canvas.
   final bool bare;
 
+  /// Whether the field is as high as one with a button in it, for the fields that stand over or under such a field: in a
+  /// browser on a computer a field without a button is lower.
+  final bool buttonHeight;
+
   /// #4795 -- a fixed start the value always has (`text.`).
   final String? prefixText;
 
@@ -163,12 +169,13 @@ class AppTextField extends StatelessWidget {
     contentPadding: headed ? HeadedField.padding : null,
     border: bare ? InputBorder.none : null,
     helperText: helper,
-    helperMaxLines: 3,
+    helperMaxLines: KitMetrics.helpLines,
     errorText: shown,
     errorMaxLines: 3,
     counterText: counter ? null : '',
     suffixText: suffixText,
-    suffixIcon: _suffix,
+    suffixIcon: _suffix ?? (buttonHeight ? const SizedBox.shrink() : null),
+    suffixIconConstraints: buttonHeight ? const BoxConstraints(minHeight: KitMetrics.minTarget) : null,
   );
 
   @override

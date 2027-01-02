@@ -301,6 +301,15 @@ class _Two {
   }
 }
 
+/// The answer that cancels, on the question after "Cancel reservation".
+final _cancelAnswer = find.byKey(const ValueKey('reservation-detail-sheet-plan-cancel-reservation-button'));
+
+/// Touches [what] and lets the page come to rest.
+Future<void> _tap(WidgetTester tester, Finder what) async {
+  await tester.tap(what);
+  await tester.pumpAndSettle();
+}
+
 bool _stillReserved(FakeReservationRepository repo) =>
     repo.reservations.single.status == ReservationStatus.reserved;
 
@@ -351,11 +360,29 @@ void main() {
 
       two.switchToB(tester);
       await tester.pump();
-      await tester.tap(find.text('Cancel reservation'));
-      await tester.pumpAndSettle();
+      await _tap(tester, find.text('Cancel reservation'));
 
       expect(_stillReserved(two.a), isTrue, reason: 'A was not written');
       expect(_stillReserved(two.b), isTrue, reason: 'B was not written');
+      expect(find.text(_en.reservationContextChanged), findsOneWidget);
+      expect(find.text(_en.reservationCancelledSnack), findsNothing);
+    });
+
+    testWidgets('a cancel whose question is answered after the switch sends nothing to either and says so', (tester) async {
+      final two = _Two();
+      await _pumpHub(tester, two);
+      await tester.tapAt(seatCenter(tester));
+      await tester.pumpAndSettle();
+      await _tap(tester, find.text('Cancel reservation'));
+      expect(_cancelAnswer, findsOneWidget);
+
+      two.switchToB(tester);
+      await tester.pump();
+      await _tap(tester, _cancelAnswer);
+
+      expect(_stillReserved(two.a), isTrue, reason: 'A was not written');
+      expect(_stillReserved(two.b), isTrue, reason: 'B was not written');
+      expect(_cancelAnswer, findsNothing, reason: 'nothing is asked about A any more');
       expect(find.text(_en.reservationContextChanged), findsOneWidget);
       expect(find.text(_en.reservationCancelledSnack), findsNothing);
     });
@@ -367,8 +394,8 @@ void main() {
       await _pumpHub(tester, two);
       await tester.tapAt(seatCenter(tester));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Cancel reservation'));
-      await tester.pumpAndSettle();
+      await _tap(tester, find.text('Cancel reservation'));
+      await _tap(tester, _cancelAnswer);
 
       expect(two.a.reservations.single.status, ReservationStatus.cancelled);
       expect(_stillReserved(two.b), isTrue);

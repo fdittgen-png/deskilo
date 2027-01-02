@@ -8,6 +8,7 @@ import '../../../../../core/l10n/context_l10n.dart';
 import '../../../../../core/ui/dropdown_field.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../domain/booking_gate.dart';
+import '../../../domain/picked_time.dart';
 import '../../../domain/reservation_repository.dart';
 import '../booking_sheet_parts.dart';
 
@@ -19,6 +20,7 @@ String seriesPatternLabel(AppLocalizations l10n, SeriesPattern? pattern) => swit
       SeriesPattern.weekly => l10n.repeatWeekly,
     };
 
+/// The repeat of a booking and the last day it runs to.
 class BookingRepeatOptions extends StatelessWidget {
   const BookingRepeatOptions({
     super.key,
@@ -63,7 +65,8 @@ class BookingRepeatOptions extends StatelessWidget {
             value: until,
             first: first,
             lastDays: maxSeriesDays ?? seriesDaysWhenUnread,
-            onPicked: (d) => onChanged((pattern: pattern, until: d)),
+            // a picked date is a day of the business, not a midnight of the device
+            onPicked: (d) => onChanged((pattern: pattern, until: pickedInstantAt(d, 0, 0))),
           ),
       ],
     );

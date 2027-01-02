@@ -270,7 +270,7 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
             widget.onChanged?.call(_asSent(text)); // a draft is stored too
             if (widget.compact) setState(() {});
           },
-          label: l10n.memberNoteHint,
+          label: l10n.messageFieldLabel,
           // #821 — silent until the limit is near, then it says how
           // much room is left instead of just stopping the keys.
           counter: counterShown(compact: widget.compact,

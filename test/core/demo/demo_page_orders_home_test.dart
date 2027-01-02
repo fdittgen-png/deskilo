@@ -8,16 +8,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_page_orders.dart';
 
-const _here = [DemoSpaceKey.home, DemoSpaceKey.twin];
-
 void main() {
-  demoPagesInThreeOrders(_here);
+  demoPagesInThreeOrders(const [DemoSpaceKey.home, DemoSpaceKey.twin]);
 
   test('every business of the Demo has its walk', () {
-    expect({
-      ..._here,
-      ...demoCityWalks,
-      ...demoOtherWalks,
-    }, DemoSpaceKey.values.toSet());
+    final walks = demoWalksByFile();
+    // one file each: a business in two files would cost its minutes twice
+    expect([for (final names in walks.values) ...names]..sort(), [
+      for (final key in DemoSpaceKey.values) key.name,
+    ]..sort(), reason: 'the files and what they walk: $walks');
   });
 }

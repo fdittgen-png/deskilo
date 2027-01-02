@@ -34,6 +34,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get a11ySeatMine => 'your seat';
 
   @override
+  String get a11ySeatMinePresent => 'your seat, you are here';
+
+  @override
   String get a11ySeatOccupied => 'occupied';
 
   @override
@@ -10780,6 +10783,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String bookingCheckedOutOf(String space) {
+    return '$space: checked out, the seat is free again.';
+  }
+
+  @override
   String get bookingEndMustLieAhead => 'The new end must be later than now.';
 
   @override
@@ -10844,8 +10852,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingOpenDetails => 'Details';
 
   @override
+  String bookingOutsideHours(String from, String to) {
+    return 'Outside the opening hours ($from–$to).';
+  }
+
+  @override
+  String get bookingOutsideHoursCounts =>
+      'This booking counts and costs like any other.';
+
+  @override
   String get bookingOutsideHoursError =>
       'Bookings must stay within the working hours.';
+
+  @override
+  String get bookingOutsideHoursFree =>
+      'This booking uses nothing and costs nothing.';
+
+  @override
+  String get bookingOutsideHoursUnlessBooked =>
+      'This booking counts and costs like any other, unless there is already one within the opening hours that day.';
 
   @override
   String get bookingOutsideOffError =>
@@ -12324,6 +12349,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String calendarEntryRemindedAt(String time) {
     return 'Reminder sent at $time';
+  }
+
+  @override
+  String calendarEntryReminderPlannedAt(String time) {
+    return 'Reminder planned for $time';
   }
 
   @override
@@ -42260,6 +42290,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersTitle => 'Members & plans';
 
   @override
+  String get messageFieldLabel => 'Write a message';
+
+  @override
   String get messageInfo => 'Message info';
 
   @override
@@ -49622,6 +49655,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String planRoomTapHint(String space) {
+    return '$space: tap twice to book it.';
+  }
+
+  @override
   String get planSeatBlocked => 'This seat is blocked for maintenance.';
 
   @override
@@ -49636,6 +49674,11 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1-minute grid',
     );
     return 'Bookings must start and end on the $_temp0.';
+  }
+
+  @override
+  String planSpaceBookSemantics(String space) {
+    return 'Book $space';
   }
 
   @override

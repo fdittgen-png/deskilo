@@ -34,6 +34,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get a11ySeatMine => 'il suo posto';
 
   @override
+  String get a11ySeatMinePresent => 'il suo posto, lei è qui';
+
+  @override
   String get a11ySeatOccupied => 'occupato';
 
   @override
@@ -10855,6 +10858,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String bookingCheckedOutOf(String space) {
+    return '$space: uscita registrata, il posto è di nuovo libero.';
+  }
+
+  @override
   String get bookingEndMustLieAhead =>
       'La nuova fine deve essere successiva a ora.';
 
@@ -10923,8 +10931,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookingOpenDetails => 'Dettagli';
 
   @override
+  String bookingOutsideHours(String from, String to) {
+    return 'Fuori dall’orario di apertura ($from–$to).';
+  }
+
+  @override
+  String get bookingOutsideHoursCounts =>
+      'Questa prenotazione conta e costa come ogni altra.';
+
+  @override
   String get bookingOutsideHoursError =>
       'Le prenotazioni devono restare negli orari di lavoro.';
+
+  @override
+  String get bookingOutsideHoursFree =>
+      'Questa prenotazione non viene conteggiata e non costa nulla.';
+
+  @override
+  String get bookingOutsideHoursUnlessBooked =>
+      'Questa prenotazione conta e costa come ogni altra, a meno che quel giorno ce ne sia già una nell’orario di apertura.';
 
   @override
   String get bookingOutsideOffError =>
@@ -12410,6 +12435,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String calendarEntryRemindedAt(String time) {
     return 'Promemoria inviato alle $time';
+  }
+
+  @override
+  String calendarEntryReminderPlannedAt(String time) {
+    return 'Promemoria previsto alle $time';
   }
 
   @override
@@ -42618,6 +42648,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get membersTitle => 'Membri e piani';
 
   @override
+  String get messageFieldLabel => 'Scrivere un messaggio';
+
+  @override
   String get messageInfo => 'Info messaggio';
 
   @override
@@ -50034,6 +50067,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String planRoomTapHint(String space) {
+    return '$space: tocchi due volte per prenotare.';
+  }
+
+  @override
   String get planSeatBlocked => 'Questo posto è bloccato per manutenzione.';
 
   @override
@@ -50048,6 +50086,11 @@ class AppLocalizationsIt extends AppLocalizations {
       one: 'la griglia di 1 minuto',
     );
     return 'Le prenotazioni devono iniziare e finire sul$_temp0.';
+  }
+
+  @override
+  String planSpaceBookSemantics(String space) {
+    return 'Prenota $space';
   }
 
   @override

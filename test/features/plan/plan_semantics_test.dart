@@ -59,7 +59,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Check in'));
     await tester.pumpAndSettle();
-    tester.semantics.tap(seat);
+    // the seat now says that its person is there
+    tester.semantics.tap(find.semantics.byLabel('A1 · your seat, you are here · Flo'));
     await tester.pumpAndSettle();
     expect(find.text('Check out'), findsOneWidget);
     expect(find.text('Check in'), findsNothing);

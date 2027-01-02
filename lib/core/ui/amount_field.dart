@@ -16,6 +16,7 @@ import '../format/amount_input.dart';
 import '../i18n/format_controller.dart';
 import '../l10n/context_l10n.dart';
 import 'form_kit.dart';
+import 'kit/kit_metrics.dart';
 import 'lines_pasted.dart';
 
 export '../format/amount_input.dart'
@@ -210,7 +211,7 @@ class _AppAmountFieldState extends State<AppAmountField> {
             floatingLabelBehavior: widget.hint == null
                 ? null
                 : FloatingLabelBehavior.always,
-            helperMaxLines: 3,
+            helperMaxLines: KitMetrics.helpLines,
             errorText: _problem(),
             errorMaxLines: 3,
             suffixText: widget.currency,
