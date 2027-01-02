@@ -220,8 +220,9 @@ Map<String, Object?> _invoiceLegalMentionData(
     ),
     ...statutory,
     ...invoiceTaxRuleData(strings, invoice),
-    if (stamp != null)
-      'exemption_reason': [statutory['exemption_reason'], stamp]
+    if ((stamp, exemptionCertificateLines(invoice.vatTotals, strings.exemptCertificate)) case (final stamp, final certificates)
+        when stamp != null || certificates.isNotEmpty)
+      'exemption_reason': [statutory['exemption_reason'], stamp, ...certificates]
           .whereType<String>()
           .where((t) => t.isNotEmpty)
           .join('\n'),

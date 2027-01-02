@@ -27,6 +27,7 @@ ReportStrings reportStringsOf(
     dateLocale: dateLocale,
     formatLocale: formatLocale,
     depositReceivedLine: l10n.invoicePdfDepositReceived,
+    exemptCertificate: l10n.invoicePdfExemptCertificate,
     correctionReasonLine: (reason) => l10n.creditReasonPrinted(creditNoteReasonText(l10n, reason)),
     paymentTermsDefault: l10n.invoiceLegalPaymentTermsDefault,
     latePenaltyDefault: l10n.invoiceLegalLatePenaltyDefault,

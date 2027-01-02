@@ -78,6 +78,7 @@ class ReportStrings {
     this.nameDashLabel = '{name} — {label}',
     this.cancelledLine = _cancelledLine,
     this.creditedLine = _creditedLine,
+    this.exemptCertificate = 'Exemption certificate',
     this.noVatGoodsExported = 'No VAT charged: goods exported outside the European Union.',
     this.noVatServicesOutside = 'No VAT charged: services supplied outside the European Union.',
     this.noVatGoodsAndServicesOutside =
@@ -213,6 +214,9 @@ class ReportStrings {
   final String Function(int line, String number) creditedLine;
   static String _creditedLine(int line, String number) =>
       'Credits line $line of invoice $number';
+
+  /// What precedes the number of the certificate a customer buys free of a sales tax by.
+  final String exemptCertificate;
 
   /// Why goods for a customer outside the Union bear no VAT.
   final String noVatGoodsExported;

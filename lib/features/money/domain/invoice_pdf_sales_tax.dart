@@ -12,6 +12,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/i18n/rate_format.dart';
 import 'invoice_pdf.dart' show InvoicePdfStrings;
+import 'invoice_sales_tax.dart';
 
 /// The tax of [invoice] per jurisdiction, in the order it was frozen: the
 /// components of every taxed total, those of one name added together.
@@ -33,23 +34,6 @@ List<({String name, double percent, int taxCents})> salesTaxByJurisdiction(
     for (final e in byName.entries)
       (name: e.key, percent: e.value.percent, taxCents: e.value.taxCents),
   ];
-}
-
-/// The certificate every exempt-by-certificate total cites, once each.
-@visibleForTesting
-List<String> exemptionCertificateLines(
-  List<InvoiceVatTotal> totals,
-  String caption,
-) {
-  final seen = <String>{};
-  for (final total in totals) {
-    if (total.exemptionBasis != 'certificate') continue;
-    final number = '${total.certificate['number'] ?? ''}'.trim();
-    if (number.isEmpty) continue;
-    final state = '${total.certificate['state'] ?? ''}'.trim();
-    seen.add('$caption $number${state.isEmpty ? '' : ' ($state)'}');
-  }
-  return seen.toList();
 }
 
 /// The block the invoice sheet prints in place of the VAT one.

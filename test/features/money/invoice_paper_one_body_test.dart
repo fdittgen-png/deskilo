@@ -6,6 +6,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/money/domain/credit_transfer_code.dart';
+import 'package:deskilo/features/money/domain/credit_transfer_code_pdf.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/customer_quote_lines.dart';
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
@@ -161,6 +163,24 @@ void main() {
       if (rate == 0) expect(paper.screen, isNot(contains(contains('HT'))));
     });
   }
+
+  testWidgets('the annex of a detailed invoice writes its days in words', (tester) async {
+    final paper = await _papers(tester, _sold().copyWith(detailed: true, detailLedger: const [
+      InvoiceDetailEntry(on: '2027-01-02', category: 'service', label: 'Café', amountCents: 450),
+    ]));
+    expect(paper.pdf, contains(_bare('2 janv. 2027')));
+    expect(paper.pdf, isNot(contains('2027-01-02')));
+  });
+
+  test('a caption wider than the place of the payment code breaks inside it', () async {
+    final block = creditTransferCodeBlock(
+      CreditTransferCode(name: 'Durand', iban: 'FR7630006000011234567890189', amountCents: 10000, remittance: 'F-1'), caption: 'Payer par virement : scannez ce code avec votre banque', amount: '100,00 €');
+    final document = pw.Document(theme: pw.ThemeData.withFont(base: _font('Regular'), bold: _font('Bold')))
+      ..addPage(pw.Page(build: (_) => pw.SizedBox(width: 110, child: block)));
+    await document.save();
+    final column = ((block as pw.Row).children.single as pw.Flexible).child as pw.Column;
+    expect(column.children.map((w) => w.box!.width), everyElement(lessThanOrEqualTo(110)));
+  });
 
   test('a quote states its prices before tax, the tax and the total, on the screen and in the PDF', () async {
     final words = lookupAppLocalizations(const Locale('fr'));
