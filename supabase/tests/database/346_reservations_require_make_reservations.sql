@@ -74,6 +74,8 @@ reset role;
 update public.workspaces
    set booking_rules = booking_rules ||
         '{"open_weekdays":[1,2,3,4,5,6,7],"granularity":"flexible","work_start_minutes":0,"work_end_minutes":1440,"min_duration_minutes":1}',
+       -- a business that wrote no list for its administrators: the usual rights hold
+       role_permissions = role_permissions - 'admin',
        feature_flags = feature_flags || '{"customRoles":true,"kioskMode":true}'
  where id = pg_temp.ws();
 insert into public.members (workspace_id, user_id, status, is_admin, is_kiosk) values

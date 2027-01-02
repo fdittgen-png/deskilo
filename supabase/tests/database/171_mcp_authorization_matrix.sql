@@ -143,8 +143,8 @@ update public.workspaces set feature_flags = coalesce(feature_flags, '{}'::jsonb
 -- #3269: a member books only with the right; the owner grants it, as the setup step says.
 update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb) || jsonb_build_object(
     'member', coalesce(role_permissions->'member', '[]'::jsonb) || '["makeReservations"]'::jsonb,
-    'admin', coalesce(role_permissions->'admin',
-      '["manageMembers","manageDocuments","manageServices","approveExpenses","viewFinances","viewNegotiations","manageNegotiations","manageSites","manageReservations","operateKiosk","exportData","viewPersonalData","deployToDev","accessProd"]'::jsonb)
+    -- the list this matrix is about, whatever a new business starts with
+    'admin', '["manageMembers","manageDocuments","manageServices","approveExpenses","viewFinances","viewNegotiations","manageNegotiations","manageSites","manageReservations","operateKiosk","exportData","viewPersonalData","deployToDev","accessProd"]'::jsonb
       || '["makeReservations"]'::jsonb)
  where id in (current_setting('t.a')::uuid, current_setting('t.t')::uuid);
 insert into public.members (workspace_id, user_id, status, is_admin, subscription_pct)
