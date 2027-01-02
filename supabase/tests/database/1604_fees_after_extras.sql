@@ -1,11 +1,12 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- The fees of a month are invoiced once its extras are, each once; credits alone make no document; an invoice names the business
--- where its customer pressed the button; a closed period says who closed it. Rolled back.
+-- The fees of a month are invoiced once its extras are, each once; a credit larger than the fee comes back in a credit note; an
+-- invoice names the business where its customer pressed the button; a closed period says who closed it. Rolled back.
 --
 -- Worked out by hand: a plan of 100 % costs 100.00 and one of 50 % costs 50.00. Person 2 (100 %) has 74.70 of extras. Person 3
--- (50 %) has 87.50 of an approved expense. The owner (no plan) has 87.50 of their own. 100.00 + 50.00 = 150.00 of fees.
+-- (50 %) has 87.50 of an approved expense, person 6 (50 %) has paid 200.00 without an invoice. The owner (no plan) has 87.50 of
+-- an expense of their own, and later 97.50 of use.
 begin;
-select plan(42);
+select plan(32);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005943' || lpad(n::text, 4, '0'))::uuid;
 $$;
@@ -87,21 +88,6 @@ select is(public.billing_business_run(pg_temp.u(101)), 0, 'a second night invoic
 select is(pg_temp.standing(202), 'subscription 10000 Person 1, usage 7470 Person 1', 'the fee beside the extras still stands once');
 select is((select max(n) from (select count(*) n from public.invoices where workspace_id = pg_temp.u(101) and voided_at is null
              group by member_id, period, kind) c), 1::bigint, 'and nobody has two invoices of a kind for a month');
-
--- ── credits alone ──
-select set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'aal', 'aal2')::text, true);
-select is(public.invoice_lines_for(pg_temp.u(201), pg_temp.month(), 'full'), '[]'::jsonb, 'the own expense of the owner is no line of a document');
-select set_config('request.jwt.claims', '', true);
-select is(pg_temp.issue(1, 201, 'full'), 'ERR DKN02', 'issuing it by hand: nothing to invoice');
-select ok(not pg_temp.try(201, 'usage'), 'nor at night');
-select is(pg_temp.standing(201), 'none', 'so there is no credit note');
-select is(pg_temp.total(201), '-8750', 'and the 87.50 stay on the account');
-select is(pg_temp.run_as(1, format('select string_agg(m ->> ''member_id'', '','') from jsonb_array_elements(public.preview_invoices_v1(%L, %L, array[%L]::uuid[]) -> ''members'') m',
-  pg_temp.u(101), pg_temp.month(), pg_temp.u(201))), 'null', 'the list of who has a month to invoice leaves it out');
-select ok(pg_temp.standing(203) in ('none', 'subscription 5000 Person 1'), 'of the fee and a larger expense, the night makes the fee or nothing');
-select ok(pg_temp.standing(203) <> 'none' or pg_temp.try(203, 'subscription'), 'the fee of 50.00 is issued');
-select ok(not pg_temp.try(203, 'usage'), 'and the 87.50 beside it make no credit note');
-select is(pg_temp.standing(203), 'subscription 5000 Person 1', 'the fee stands alone');
 
 -- ── a month of 0.00 ──
 select throws_ok(format($$ insert into public.ledger_entries (workspace_id, member_id, kind, category, description, amount_cents, period)

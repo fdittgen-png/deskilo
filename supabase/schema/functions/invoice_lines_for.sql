@@ -153,19 +153,14 @@ declare
   v_line jsonb;
 begin
   v_all := public.invoice_lines_for(p_member_id, p_period);
+  if p_kind = 'full' then return v_all; end if;
   for v_line in select * from jsonb_array_elements(v_all) loop
-    if p_kind = 'full' then
-      v_out := v_out || v_line;
-    elsif p_kind = 'subscription' and v_line->>'kind' = 'subscription' then
+    if p_kind = 'subscription' and v_line->>'kind' = 'subscription' then
       v_out := v_out || v_line;
     elsif p_kind = 'usage' and v_line->>'kind' is distinct from 'subscription' then
       v_out := v_out || v_line;
     end if;
   end loop;
-  -- Credits alone make no document: they stay on the account, for a reimbursement or another invoice.
-  if not exists (select 1 from jsonb_array_elements(v_out) l where (l ->> 'amount_cents')::int > 0) then
-    return '[]'::jsonb;
-  end if;
   return v_out;
 end;
 $function$

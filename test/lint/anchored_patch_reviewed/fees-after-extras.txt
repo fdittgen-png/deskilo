@@ -1,7 +1,4 @@
-# Restates invoice_lines_for(uuid, text, text) and settle_invoices from their snapshots (supabase/schema/functions, pg_get_functiondef
-# of the schema replayed up to 1595), which carry every patch at an anchor before. invoice_lines_for with a kind splits the month as
-# before and answers nothing where no line is a charge; the function without a kind is not touched. settle_invoices asks
-# invoice_issued_by for the name it stores, and each of its refusals has a code beside the same words. pgTAP 1604_fees_after_extras
-# runs the first, 14, 908, 996, 1531 and 1541 run the second.
-invoice_lines_for@1604
+# Restates settle_invoices from its snapshot (supabase/schema/functions, pg_get_functiondef of the schema replayed up to 1595), which
+# carries every patch at an anchor before. settle_invoices asks invoice_issued_by for the name it stores, and each of its refusals has
+# a code beside the same words. pgTAP 14, 908, 996, 1531 and 1541 run it.
 settle_invoices@1604

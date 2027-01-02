@@ -3,19 +3,13 @@
 -- apps: additive
 -- (no call changes its name, its parameters or the shape of its answer; the answer about a closed period names one thing more)
 --
--- What a month's invoice is made of, and whose name stands on it (#5943, #5945).
+-- Whose name stands on an invoice, and who closed a period (#5943, #5945).
 --
--- 1. A month that holds credits alone makes no document: an approved expense of an owner who works alone, or a payment without
---    an invoice. invoice_lines_for with a kind answers no line for it, and every way to an invoice of the month asks it: the night
---    run, the issue by hand, the request that waits for an approval, and the list of who has a month to invoice. The credit stays
---    on the account. preview_invoice goes on naming it, because the figures of an account are read there. A replacement takes the
---    place of a document that stands, so it reads the lines as they are.
---
--- 2. An invoice names a person as its issuer only when that person may issue invoices of the business and is not its customer.
+-- 1. An invoice names a person as its issuer only when that person may issue invoices of the business and is not its customer.
 --    Otherwise the business issued it: somebody who buys online presses the button, and does not invoice themselves. Who pressed
 --    stays in issuer_member_id. The signature covers the name that is stored. No stored invoice changes.
 --
--- 3. A closed period says who closed it.
+-- 2. A closed period says who closed it.
 
 create or replace function pg_temp.fees_patch(p_function text, p_pairs text[]) returns void language plpgsql as $fn$
 declare
@@ -32,42 +26,7 @@ end
 $fn$;
 revoke execute on function pg_temp.fees_patch(text, text[]) from public, anon;
 
--- 1. Credits alone make no document
--- restates 1319
-CREATE OR REPLACE FUNCTION public.invoice_lines_for(p_member_id uuid, p_period text, p_kind text)
- RETURNS jsonb
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare
-  v_all jsonb;
-  v_out jsonb := '[]'::jsonb;
-  v_line jsonb;
-begin
-  v_all := public.invoice_lines_for(p_member_id, p_period);
-  for v_line in select * from jsonb_array_elements(v_all) loop
-    if p_kind = 'full' then
-      v_out := v_out || v_line;
-    elsif p_kind = 'subscription' and v_line->>'kind' = 'subscription' then
-      v_out := v_out || v_line;
-    elsif p_kind = 'usage' and v_line->>'kind' is distinct from 'subscription' then
-      v_out := v_out || v_line;
-    end if;
-  end loop;
-  -- Credits alone make no document: they stay on the account, for a reimbursement or another invoice.
-  if not exists (select 1 from jsonb_array_elements(v_out) l where (l ->> 'amount_cents')::int > 0) then
-    return '[]'::jsonb;
-  end if;
-  return v_out;
-end;
-$function$;
-revoke execute on function public.invoice_lines_for(uuid, text, text) from public, anon, authenticated;
-
-select pg_temp.fees_patch('public.preview_invoices_v1(uuid, text, uuid[])', array[
-  array['public.invoice_lines_for(v_id, p_period);', 'public.invoice_lines_for(v_id, p_period, ''full'');']]);
-
--- 2. Whose name stands on an invoice
+-- 1. Whose name stands on an invoice
 create function public.invoice_issued_by(p_workspace_id uuid, p_actor public.members, p_customer uuid, p_business text)
  returns text
  language sql
@@ -89,15 +48,6 @@ comment on function public.invoice_issued_by(uuid, public.members, uuid, text) i
   'The issuer an invoice names: the person who made it when they may issue invoices of the business and are not its customer, else the business.';
 
 select pg_temp.fees_patch('public.create_invoice(uuid, uuid, text, uuid, boolean, text, boolean, text, text, text)', array[
-  array['  v_lines := public.invoice_lines_for(p_member_id, p_period, p_kind);',
-'  if p_replaces is null then
-    v_lines := public.invoice_lines_for(p_member_id, p_period, p_kind);
-  else
-    -- what takes the place of a document that stands states its month as it is, credits alone included
-    select coalesce(jsonb_agg(t.line order by t.ord), ''[]''::jsonb) into v_lines
-      from jsonb_array_elements(public.invoice_lines_for(p_member_id, p_period)) with ordinality as t(line, ord)
-     where p_kind = ''full'' or (p_kind = ''subscription'') = (t.line ->> ''kind'' is not distinct from ''subscription'');
-  end if;'],
   array['  v_id := gen_random_uuid();
 ',
 '  v_issuer_name := public.invoice_issued_by(p_workspace_id, v_actor, v_subject.id, v_workspace.name);
@@ -307,7 +257,7 @@ end;
 $function$;
 revoke execute on function public.settle_invoices(uuid, uuid, uuid[], text) from public, anon;
 
--- 3. Who closed a period
+-- 2. Who closed a period
 -- restates 0504
 create or replace function public.book_period_json(p public.book_periods)
  returns jsonb
