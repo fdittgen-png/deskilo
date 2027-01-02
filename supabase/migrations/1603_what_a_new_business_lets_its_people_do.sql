@@ -30,7 +30,7 @@ $fn$;
 revoke execute on function public.members_may_book(uuid) from public, anon, authenticated;
 comment on function public.members_may_book(uuid) is 'Whether somebody who administers nothing may book: by the role of every member, or by a role of the business they hold.';
 
--- restates 1308: 6 of 79 lines change
+-- restates 1308: 13 of 67 lines change
 create or replace function public.create_workspace(p_name text, p_country_code text, p_currency_code text, p_timezone text, p_environment text DEFAULT 'dev'::text, p_with_twin boolean DEFAULT true, p_feature_flags jsonb DEFAULT NULL::jsonb)
  RETURNS uuid
  LANGUAGE plpgsql
@@ -101,7 +101,7 @@ end;
 $function$;
 revoke execute on function public.create_workspace(text, text, text, text, text, boolean, jsonb) from public, anon;
 
--- restates 0228: 12 of 53 lines change
+-- restates 0228: 25 of 69 lines change
 create or replace function public.create_workspace_once(p_client_request_id uuid, p_name text, p_country_code text, p_currency_code text, p_timezone text, p_environment text DEFAULT 'dev'::text, p_with_twin boolean DEFAULT true, p_feature_flags jsonb DEFAULT NULL::jsonb, p_template_id uuid DEFAULT NULL::uuid)
  RETURNS uuid
  LANGUAGE plpgsql
@@ -179,7 +179,7 @@ end;
 $function$;
 revoke execute on function public.create_workspace_once(uuid, text, text, text, text, text, boolean, jsonb, uuid) from public, anon;
 
--- restates 1426: 1 of 29 lines change
+-- restates 1426: 6 of 27 lines change
 create or replace function public.setup_goal_missing_steps()
  RETURNS jsonb
  LANGUAGE sql
@@ -210,7 +210,7 @@ AS $function$
 $function$;
 revoke execute on function public.setup_goal_missing_steps() from public, anon, authenticated;
 
--- restates 1426: 5 of 33 lines change
+-- restates 1426: 6 of 36 lines change
 create or replace function public.setup_goal_ready(p_workspace_id uuid, p_goal text)
  RETURNS jsonb
  LANGUAGE plpgsql

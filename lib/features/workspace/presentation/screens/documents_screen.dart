@@ -8,6 +8,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/links/link_launcher.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/dropdown_field.dart';
@@ -229,7 +230,7 @@ class DocumentsScreen extends ConsumerWidget {
     WorkspaceDocument document,
   ) async {
     final l10n = context.l10n;
-    final workspace = ref.read(currentWorkspaceProvider).value;
+    final workspace = ref.read(currentWorkspaceProvider).settled;
     var minRole = WorkspaceDocument.roles.contains(document.minRole)
         ? document.minRole
         : 'member';
