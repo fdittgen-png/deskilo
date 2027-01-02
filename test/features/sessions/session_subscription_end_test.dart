@@ -141,7 +141,7 @@ Future<void> _mine(WidgetTester tester, _Own own, HeldSubscription sub, {bool en
       ownSubscriptionsPortProvider.overrideWithValue(own),
       sessionHoldingsPortProvider.overrideWithValue(
         InMemorySessionHoldings((_, _) => SessionHoldings(
-          subscriptions: [ends && own.requests.isNotEmpty ? sub.endedAfter(DateTime(2027, 1, 31)) : sub],
+          subscriptions: [if (ends && own.requests.isNotEmpty) sub.endedAfter(DateTime(2027, 1, 31)) else sub],
         )),
       ),
     ],
