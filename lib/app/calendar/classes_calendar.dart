@@ -111,7 +111,7 @@ class _ClassesCalendarState extends ConsumerState<ClassesCalendar> {
             options: widget.board.options.copyWith(creates: ready && !projects),
             hours: widget.board.hours,
             resourceHours: plan != null && rows == PlanColumnSource.practitioners.wire
-                ? teacherHours(plan.ground.practitioners, closures: widget.board.hours.closures)
+                ? teacherHours(plan.ground.practitioners.map((it) => it.times), closures: widget.board.hours.closures)
                 : const {},
             resources: shown.rows,
             editing: projects ? null : _editing.board,

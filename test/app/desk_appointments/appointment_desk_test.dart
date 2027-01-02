@@ -3,17 +3,21 @@
 // The appointments at the desk (1440 wide): one column per practitioner the caller may book with, an appointment opened
 // beside the board, a practitioner's free time tapped opening "book for a client" in the panel on that practitioner and
 // the first free time from the tap; a refused time offering the next free times; an answer lost sent again with the same
-// request id and booked once; nothing to book, and nothing booked yet. On a phone (390 wide) the page as it was.
+// request id and booked once; lunch, a day off and a closed day never free; nothing to book, and nothing booked yet. On
+// a phone (390 wide) the page as it was.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/ui/board/app_board.dart';
 import 'package:deskilo/features/sessions/data/in_memory_client_booking.dart';
+import 'package:deskilo/features/sessions/data/in_memory_session_resources.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_roster.dart';
 import 'package:deskilo/features/sessions/domain/appointments.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/sessions/domain/session_clients.dart';
+import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/providers/client_booking_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -23,6 +27,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:schedule_board/schedule_board.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/board_finders.dart';
@@ -128,7 +133,40 @@ class _Times implements AppointmentPort {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-Future<void> _pump(WidgetTester tester, _Clients clients, {Size size = _desk, bool appointments = true}) async {
+/// The hours of the practitioners, not read as long as the server is [away].
+class _HoursLost extends InMemorySessionResources {
+  _HoursLost() : super(offered: (_, _) async => true, practitioners: {'ws-1': _always});
+
+  bool away = true;
+
+  @override
+  Future<List<PractitionerTimes>> practitionerTimes(String workspaceId) {
+    if (away) throw const PostgrestException(message: 'statement timeout', code: '57014');
+    return super.practitionerTimes(workspaceId);
+  }
+}
+
+/// Hours from [from] to [to] on each of [weekdays].
+List<WeeklyHours> _on(Iterable<int> weekdays, int from, int to) => [
+  for (final weekday in weekdays) (weekday: weekday, startMinute: from * 60, endMinute: to * 60),
+];
+
+/// Emil and Dalia at work at every hour of every day.
+final _always = [
+  for (final id in const ['p-emil', 'p-dalia'])
+    SessionPractitioner(id: id, displayName: id, hours: _on(const [1, 2, 3, 4, 5, 6, 7], 0, 24)),
+];
+
+/// The page on [size], with the hours of [practitioners], in a business open on [openWeekdays].
+Future<void> _pump(
+  WidgetTester tester,
+  _Clients clients, {
+  Size size = _desk,
+  bool appointments = true,
+  List<SessionPractitioner>? practitioners,
+  Set<int>? openWeekdays,
+  InMemorySessionResources? resources,
+}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -137,7 +175,15 @@ Future<void> _pump(WidgetTester tester, _Clients clients, {Size size = _desk, bo
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(sessionBooking: book),
+        ...standardTestOverrides(
+          sessionBooking: book,
+          sessionResources:
+              resources ??
+              InMemorySessionResources(
+                offered: (_, _) async => true,
+                practitioners: {'ws-1': practitioners ?? _always},
+              ),
+        ),
         enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
         sessionClientsPortProvider.overrideWithValue(clients),
         // no classes: the page is the appointments' grid
@@ -153,6 +199,12 @@ Future<void> _pump(WidgetTester tester, _Clients clients, {Size size = _desk, bo
     ),
   );
   await tester.pumpAndSettle();
+  if (openWeekdays != null) {
+    final app = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+    await app.read(workspaceRepositoryProvider).setOpenWeekdays('ws-1', [...openWeekdays]);
+    app.invalidate(workspaceContextProvider);
+    await tester.pumpAndSettle();
+  }
   unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push(Routes.sessionAppointmentForClient));
   await tester.pumpAndSettle();
 }
@@ -268,6 +320,57 @@ void main() {
     expect(clients.asked.last.requestId, clients.asked.first.requestId);
     expect(clients.booked, hasLength(1));
     expect(find.text('The appointment of Camille Roux is booked.'), findsOneWidget);
+  });
+
+  testWidgets('lunch, a day off and a day the business is closed are never free, in the rows of people and of days', (
+    tester,
+  ) async {
+    // Emil works Tuesday to Saturday with a lunch break and is off this Wednesday; Dalia works on Monday too, when the
+    // business is closed, and on Wednesday until noon; the business is open Tuesday to Saturday.
+    const tuesday = 2, wednesday = 3;
+    final monday = Day.fromDate(kTestNow).startOfWeek(DateTime.monday) + 7;
+    await _pump(
+      tester,
+      _Clients(),
+      practitioners: [
+        SessionPractitioner(
+          id: 'p-emil',
+          displayName: 'Emil Brandt',
+          hours: [..._on(const [2, 3, 4, 5, 6], 9, 12), ..._on(const [2, 3, 4, 5, 6], 13, 18)],
+          exceptions: [
+            (day: DateTime((monday + 2).year, (monday + 2).month, (monday + 2).dayOfMonth), startMinute: 0, endMinute: 1440, available: false),
+          ],
+        ),
+        SessionPractitioner(
+          id: 'p-dalia',
+          displayName: 'Dalia Rossi',
+          hours: [..._on(const [DateTime.monday], 9, 17), ..._on(const [tuesday, wednesday], 9, 12)],
+        ),
+      ],
+      openWeekdays: const {2, 3, 4, 5, 6},
+    );
+    final board = tester.widget<AppBoard<BookableSession>>(_key('appointment-desk-board'));
+    final emil = board.resourceHours['p-emil']!, dalia = board.resourceHours['p-dalia']!;
+    expect(emil.on(monday + 1), [(from: 540, to: 720), (from: 780, to: 1080)], reason: 'lunch is not free');
+    expect(emil.isOpenOn(monday + 2), isFalse, reason: 'a day off is not free');
+    expect(emil.isOpenOn(monday + 3), isTrue);
+    expect(dalia.isOpenOn(monday), isFalse, reason: 'the business is closed, whatever her hours say');
+    expect(dalia.isOpenOn(monday + 4), isFalse);
+    // where the rows are days an hour is free when somebody works
+    expect(board.hours!.isOpenOn(monday), isFalse);
+    expect(board.hours!.on(monday + 1), [(from: 540, to: 720), (from: 780, to: 1080)]);
+    expect(board.hours!.on(monday + 2), [(from: 540, to: 720)], reason: 'only Dalia works, until noon');
+  });
+
+  testWidgets('hours that could not be read are said, and read again', (tester) async {
+    final resources = _HoursLost();
+    await _pump(tester, _Clients(), resources: resources);
+    expect(_key('appointment-desk-board'), findsOneWidget);
+    expect(find.text('Try again'), findsOneWidget);
+    resources.away = false;
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(find.text('Try again'), findsNothing);
   });
 
   testWidgets('nothing booked in the period says how to book one', (tester) async {

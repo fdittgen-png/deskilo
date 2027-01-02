@@ -146,7 +146,8 @@ class _SessionTimetableBoardState extends ConsumerState<SessionTimetableBoard> {
               ],
             ),
       resourceHours: rows == PlanColumnSource.practitioners && timetable != null
-          ? teacherHours(timetable.practitioners)
+          // the timetable is a week without dates: a dated exception has no place in it
+          ? teacherHours([for (final p in timetable.practitioners) (id: p.id, hours: p.hours, exceptions: const [])])
           : const {},
       editing: _editing,
       onOpen: (item) => unawaited(TimetableEditor.open(context, ref, widget.workspaceId, item.data)),

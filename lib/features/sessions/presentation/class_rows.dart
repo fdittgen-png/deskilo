@@ -102,17 +102,41 @@ List<BoardResource> classRows(
       if (named.contains(row)) BoardResource(id: row, title: withoutRoomText(l10n, online: row == onlineRow)),
 ];
 
-/// When each of [practitioners] usually works, so that the rest of their row is shaded; closed on [closures] like the
-/// business.
-Map<String, OpenHours> teacherHours(List<SessionPractitioner> practitioners, {Map<Day, String> closures = const {}}) =>
-    {
-      for (final teacher in practitioners)
-        if (teacher.hours.isNotEmpty)
-          teacher.id: OpenHours({
-            for (final weekday in {for (final hours in teacher.hours) hours.weekday})
-              weekday: [
-                for (final hours in teacher.hours)
-                  if (hours.weekday == weekday) (from: hours.startMinute, to: hours.endMinute),
-              ],
-          }, closures: closures),
-    };
+/// When each of [teachers] works, on a date that differs from the week too, so that the rest of their row is shaded;
+/// closed on [closures] like the business. [openOn] keeps the week to the weekdays the business opens; null to all of them.
+Map<String, OpenHours> teacherHours(
+  Iterable<PractitionerTimes> teachers, {
+  Map<Day, String> closures = const {},
+  Iterable<int>? openOn,
+}) => {
+  for (final teacher in teachers)
+    if (teacher.hours.isNotEmpty || teacher.exceptions.isNotEmpty)
+      teacher.id: _workedBy(teacher, closures: closures, openOn: openOn),
+};
+
+/// The hours of [teacher]. A date with an exception has the hours of its weekday and those added to it, less those off.
+OpenHours _workedBy(PractitionerTimes teacher, {required Map<Day, String> closures, required Iterable<int>? openOn}) {
+  final week = {
+    for (final weekday in {for (final hours in teacher.hours) hours.weekday})
+      if (openOn == null || openOn.contains(weekday))
+        weekday: [
+          for (final hours in teacher.hours)
+            if (hours.weekday == weekday) (from: hours.startMinute, to: hours.endMinute),
+        ],
+  };
+  List<MinuteSpan> spansOn(Day day, {required bool available}) => [
+    for (final other in teacher.exceptions)
+      if (Day.fromDate(other.day) == day && other.available == available) (from: other.startMinute, to: other.endMinute),
+  ];
+  return OpenHours(
+    week,
+    closures: closures,
+    dated: {
+      for (final day in {for (final other in teacher.exceptions) Day.fromDate(other.day)})
+        day: freeSpans(
+          joinedSpans([...?week[day.weekday], ...spansOn(day, available: true)]),
+          spansOn(day, available: false),
+        ),
+    },
+  );
+}

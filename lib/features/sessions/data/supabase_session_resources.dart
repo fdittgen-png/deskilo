@@ -99,6 +99,21 @@ class SupabaseSessionResources implements SessionResourceRepository {
             .eq('workspace_id', workspaceId)
             .order('practitioner_id', ascending: true)
             .order('service_id', ascending: true));
+    final timesOf = {for (final times in await practitionerTimes(workspaceId)) times.id: times};
+    final travelOf = await _travelMinutes(workspaceId);
+    final servicesOf = <String, Set<String>>{};
+    for (final s in services) {
+      final r = JsonReader.of(s, context: _services);
+      (servicesOf[r.string('practitioner_id')] ??= {}).add(r.string('service_id'));
+    }
+    return [
+      for (final row in rows)
+        _practitionerOf(row, servicesOf, timesOf, travelOf),
+    ];
+  }
+
+  @override
+  Future<List<PractitionerTimes>> practitionerTimes(String workspaceId) async {
     final hours = await fetchAllPages(
         table: _hours,
         build: () => _client
@@ -107,12 +122,6 @@ class SupabaseSessionResources implements SessionResourceRepository {
             .eq('workspace_id', workspaceId)
             .order('practitioner_id', ascending: true)
             .order('starts', ascending: true));
-    final travelOf = await _travelMinutes(workspaceId);
-    final servicesOf = <String, Set<String>>{};
-    for (final s in services) {
-      final r = JsonReader.of(s, context: _services);
-      (servicesOf[r.string('practitioner_id')] ??= {}).add(r.string('service_id'));
-    }
     final hoursOf = <String, List<WeeklyHours>>{};
     final exceptionsOf = <String, List<HoursException>>{};
     for (final h in hours) {
@@ -129,8 +138,12 @@ class SupabaseSessionResources implements SessionResourceRepository {
       }
     }
     return [
-      for (final row in rows)
-        _practitionerOf(row, servicesOf, hoursOf, exceptionsOf, travelOf),
+      for (final id in {...hoursOf.keys, ...exceptionsOf.keys})
+        (
+          id: id,
+          hours: PractitionerHours.sortedWeekly(hoursOf[id] ?? const []),
+          exceptions: PractitionerHours.sortedExceptions(exceptionsOf[id] ?? const []),
+        ),
     ];
   }
 
@@ -158,7 +171,7 @@ class SupabaseSessionResources implements SessionResourceRepository {
   }
 
   SessionPractitioner _practitionerOf(Map<String, Object?> row, Map<String, Set<String>> servicesOf,
-      Map<String, List<WeeklyHours>> hoursOf, Map<String, List<HoursException>> exceptionsOf, Map<String, int> travelOf) {
+      Map<String, PractitionerTimes> timesOf, Map<String, int> travelOf) {
     final r = JsonReader.of(row, context: _practitioners);
     final id = r.string('id');
     return SessionPractitioner(
@@ -169,8 +182,8 @@ class SupabaseSessionResources implements SessionResourceRepository {
       linkedToMember: r.stringOrNull('member_id') != null,
       memberId: r.stringOrNull('member_id'),
       serviceIds: servicesOf[id] ?? const {},
-      hours: PractitionerHours.sortedWeekly(hoursOf[id] ?? const []),
-      exceptions: PractitionerHours.sortedExceptions(exceptionsOf[id] ?? const []),
+      hours: timesOf[id]?.hours ?? const [],
+      exceptions: timesOf[id]?.exceptions ?? const [],
       travelMinutes: travelOf[id] ?? 0,
       retired: r.stringOrNull('retired_at') != null,
       revision: r.intOrNull('revision') ?? 1,

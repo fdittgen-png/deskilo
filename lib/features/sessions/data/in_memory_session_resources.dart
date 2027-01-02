@@ -149,6 +149,12 @@ class InMemorySessionResources implements SessionResourceRepository {
   Future<List<SessionPractitioner>> practitioners(String workspaceId) async =>
       [...(_practitioners[workspaceId] ?? const [])]..sort((a, b) => compareNames(a.displayName, b.displayName));
 
+  @override
+  Future<List<PractitionerTimes>> practitionerTimes(String workspaceId) async => [
+    for (final practitioner in _practitioners[workspaceId] ?? const <SessionPractitioner>[])
+      if (practitioner.hours.isNotEmpty || practitioner.exceptions.isNotEmpty) practitioner.times,
+  ];
+
   /// The rooms of [workspaceId] an engagement may be given.
   Set<String> _roomsInUse(String workspaceId) => {
     for (final r in _rooms[workspaceId] ?? const <SessionRoom>[])

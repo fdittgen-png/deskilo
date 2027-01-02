@@ -25,9 +25,12 @@ import '../../features/sessions/domain/appointment_reassign.dart';
 import '../../features/sessions/domain/appointments.dart';
 import '../../features/sessions/domain/class_calendar_file.dart' show classUid;
 import '../../features/sessions/domain/session_booking.dart';
+import '../../features/sessions/domain/session_resources.dart' show PractitionerTimes;
 import '../../features/sessions/presentation/appointment_picker.dart' show AppointmentDeskStart;
 import '../../features/sessions/presentation/appointment_reassign_sheet.dart';
+import '../../features/sessions/presentation/class_rows.dart' show teacherHours;
 import '../../features/sessions/providers/session_booking_providers.dart';
+import '../../features/sessions/providers/session_resource_providers.dart' show practitionerTimesProvider;
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/business_board.dart';
@@ -136,7 +139,8 @@ class _AppointmentDeskBoardState extends ConsumerState<AppointmentDeskBoard> {
       from: board.zone.instantOf(_board.weeks.first, 0),
       to: board.zone.instantOf(_board.weeks.last + 1, 0),
     );
-    final read = ref.watch(appointmentSessionsProvider(key));
+    final read = ref.watch(appointmentSessionsProvider(key)), times = ref.watch(practitionerTimesProvider(workspaceId));
+    final worked = _worked(times.value, practitioners.keys), lost = times.hasError && !times.hasValue;
     final items = switch (read.value) {
       null => null,
       final sessions => [
@@ -153,14 +157,18 @@ class _AppointmentDeskBoardState extends ConsumerState<AppointmentDeskBoard> {
           child: AppBoard<BookableSession>(
             key: const ValueKey('appointment-desk-board'),
             controller: _board,
-            read: read,
-            items: items,
-            onRetry: () => ref.invalidate(appointmentSessionsProvider(key)),
+            // without the hours of the practitioners the board would call a day off free
+            read: lost ? AsyncError<Object?>(times.error!, times.stackTrace!) : read,
+            items: worked == null ? null : items,
+            onRetry: () => ref
+              ..invalidate(practitionerTimesProvider(workspaceId))
+              ..invalidate(appointmentSessionsProvider(key)),
             zone: board.zone,
             compact: board.compact,
             // a free time leads to the booking of a client whatever the calendar allows by hand
             options: board.options.copyWith(creates: true),
-            hours: board.hours,
+            hours: worked == null || worked.isEmpty ? board.hours : OpenHours.ofAny(worked.values),
+            resourceHours: worked ?? const {},
             resources: [
               for (final MapEntry(:key, :value) in practitioners.entries) BoardResource(id: key, title: value),
             ],
@@ -195,6 +203,15 @@ class _AppointmentDeskBoardState extends ConsumerState<AppointmentDeskBoard> {
         ?_beside(context, practitioners),
       ],
     );
+  }
+
+  /// When each of [practitioners] works by [times] while the business is open, so that lunch, a day off and a closed day
+  /// are not called free; whoever has no hours is never free. Null until the hours are read.
+  Map<String, OpenHours>? _worked(List<PractitionerTimes>? times, Iterable<String> practitioners) {
+    if (times == null) return null;
+    final OpenHours(:byWeekday, :closures) = widget.board.hours;
+    final worked = teacherHours(times, closures: closures, openOn: byWeekday.keys);
+    return {for (final id in practitioners) id: worked[id] ?? OpenHours(const {}, closures: closures)};
   }
 
   BoardItem<BookableSession> _itemOf(BookableSession session, Map<String, String> practitioners) {

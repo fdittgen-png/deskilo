@@ -27,6 +27,12 @@ final sessionPractitionersProvider = FutureProvider.autoDispose.family<List<Sess
   name: 'sessionPractitionersProvider',
 );
 
+/// When each practitioner of [workspaceId] who has hours works, for whoever books with them.
+final practitionerTimesProvider = FutureProvider.autoDispose.family<List<PractitionerTimes>, String>(
+  (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).practitionerTimes(workspaceId),
+  name: 'practitionerTimesProvider',
+);
+
 /// #3631 -- the repository of the timetable. The Demo overrides it.
 final sessionTimetableRepositoryProvider = Provider<SessionTimetableRepository>(
   (ref) => SupabaseSessionTimetable(ref.watch(selectedWorkspaceClientProvider)),

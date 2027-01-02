@@ -106,6 +106,9 @@ typedef WeeklyHours = ({int weekday, int startMinute, int endMinute});
 /// worked ([available]) or not.
 typedef HoursException = ({DateTime day, int startMinute, int endMinute, bool available});
 
+/// When one practitioner works: the week, and the dates that differ from it.
+typedef PractitionerTimes = ({String id, List<WeeklyHours> hours, List<HoursException> exceptions});
+
 /// What can be wrong with a span of hours a person writes.
 enum HoursProblem {
   /// The span ends at or before it starts.
@@ -204,6 +207,9 @@ class SessionPractitioner {
   /// The minutes the practitioner needs between a class here and a time taken elsewhere; 0 asks for none.
   final int travelMinutes;
   final bool retired;
+
+  /// When the practitioner works.
+  PractitionerTimes get times => (id: id, hours: hours, exceptions: exceptions);
 }
 
 /// What a person saves of a practitioner.
@@ -272,6 +278,10 @@ abstract interface class SessionResourceRepository {
   Future<void> setRoomRetired(String workspaceId, String id, {required DateTime? retiredAt});
 
   Future<List<SessionPractitioner>> practitioners(String workspaceId);
+
+  /// When each practitioner who has hours works. Every member may read it, also who books for clients without managing
+  /// the practitioners.
+  Future<List<PractitionerTimes>> practitionerTimes(String workspaceId);
 
   /// #4801 -- a change of [id] is saved over [expectedRevision] only; another one is refused as changed (DKO05).
   /// It answers the id of the practitioner saved, a new one's too: whatever follows a save goes by it.
