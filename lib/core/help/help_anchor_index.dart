@@ -17,6 +17,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.advancedErrorReports,
   HelpAnchor.advancedDiagnostics,
   HelpAnchor.advancedJobs,
+  HelpAnchor.advancedVisitors,
   HelpAnchor.advancedAppAvailability,
   HelpAnchor.workspaceBusinessKind,
   HelpAnchor.collaborateAttention,

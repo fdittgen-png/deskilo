@@ -39,6 +39,7 @@ public.account_public_profiles.personal_native_session
 public.account_whatsapp_shares.mcp_delegated_deny
 public.account_whatsapp_shares.personal_native_session
 public.accounting_connections.accounting_connections_select
+public.accounting_connections.look_withheld
 public.accounting_connections.mcp_delegated_deny
 public.accounting_deliveries.accounting_deliveries_select
 public.accounting_deliveries.mcp_delegated_deny
@@ -91,10 +92,12 @@ public.bi_cost_allocation_rules.mcp_delegated_deny
 public.bi_export_evidence.mcp_delegated_deny
 public.bi_views.mcp_delegated_deny
 public.billing_access_grants.billing_access_grants_select
+public.billing_access_grants.look_withheld
 public.billing_access_grants.mcp_delegated_deny
 public.billing_parties.billing_parties_select
 public.billing_parties.mcp_delegated_deny
 public.billing_party_link_codes.billing_party_link_codes_select
+public.billing_party_link_codes.look_withheld
 public.billing_party_link_codes.mcp_delegated_deny
 public.billing_party_link_decisions.billing_party_link_decisions_select
 public.billing_party_link_decisions.mcp_delegated_deny
@@ -181,6 +184,7 @@ public.closure_days.closure_days_write
 public.closure_days.closure_days_write_permitted
 public.closure_days.mcp_delegated_deny
 public.command_request.command_request_select
+public.command_request.look_withheld
 public.command_request.mcp_delegated_deny
 public.configuration_choice_events.configuration_choice_events_read
 public.configuration_choice_events.mcp_delegated_deny
@@ -247,6 +251,7 @@ public.counter_tills.mcp_delegated_deny
 public.counter_tse_clients.counter_tse_clients_select
 public.counter_tse_clients.mcp_delegated_deny
 public.counter_tse_connections.counter_tse_connections_select
+public.counter_tse_connections.look_withheld
 public.counter_tse_connections.mcp_delegated_deny
 public.counter_tse_outages.counter_tse_outages_select
 public.counter_tse_outages.mcp_delegated_deny
@@ -415,6 +420,7 @@ public.interworkspace_deliveries.mcp_delegated_deny
 public.interworkspace_orders.interworkspace_orders_select
 public.interworkspace_orders.mcp_delegated_deny
 public.invitations.invitations_select
+public.invitations.look_withheld
 public.invitations.mcp_delegated_deny
 public.invoice_dunning_holds.invoice_dunning_holds_select
 public.invoice_dunning_holds.mcp_delegated_deny
@@ -488,6 +494,14 @@ public.levels.mcp_delegated_deny
 public.licence_plans.licence_plans_read
 public.licence_plans.mcp_delegated_deny
 public.licence_plans.personal_native_session
+public.look_days.mcp_delegated_deny
+public.look_days.personal_native_session
+public.look_readings.mcp_delegated_deny
+public.look_readings.personal_native_session
+public.look_scenarios.mcp_delegated_deny
+public.look_scenarios.personal_native_session
+public.look_visits.mcp_delegated_deny
+public.look_visits.personal_native_session
 public.maintenance_runs.mcp_delegated_deny
 public.maintenance_runs.personal_native_session
 public.maintenance_state.mcp_delegated_deny
@@ -528,6 +542,7 @@ public.me_meetings.mcp_delegated_deny
 public.me_meetings.personal_native_session
 public.member_absences.mcp_delegated_deny
 public.member_absences.member_absences_select
+public.member_badges.look_withheld
 public.member_badges.mcp_delegated_deny
 public.member_badges.member_badges_select
 public.member_column_decisions.mcp_delegated_deny
@@ -580,6 +595,7 @@ public.moved_rows_waiting.mcp_delegated_deny
 public.moved_rows_waiting.moved_rows_waiting_select
 public.national_channel_acceptances.mcp_delegated_deny
 public.national_channel_acceptances.national_channel_acceptances_select
+public.national_channel_authorisations.look_withheld
 public.national_channel_authorisations.mcp_delegated_deny
 public.national_channel_authorisations.national_channel_authorisations_select
 public.number_sequences.mcp_delegated_deny
@@ -675,6 +691,7 @@ public.profile_birthdays.profile_birthdays_own_delete
 public.profile_birthdays.profile_birthdays_own_update
 public.profile_birthdays.profile_birthdays_own_write
 public.profile_birthdays.profile_birthdays_select
+public.profiles.look_people_only
 public.profiles.mcp_delegated_deny
 public.profiles.personal_native_session
 public.profiles.profiles_select
@@ -720,6 +737,7 @@ public.purchase_obligations.purchase_obligations_select
 public.purchase_order_counters.mcp_delegated_deny
 public.purchase_order_lines.mcp_delegated_deny
 public.purchase_order_lines.purchase_order_lines_select
+public.purchase_order_mail_settings.look_withheld
 public.purchase_order_mail_settings.mcp_delegated_deny
 public.purchase_order_mail_settings.purchase_order_mail_settings_select
 public.purchase_order_receipt_lines.mcp_delegated_deny
@@ -741,6 +759,7 @@ public.purchase_supplier_refunds.mcp_delegated_deny
 public.purchase_supplier_refunds.purchase_supplier_refunds_select
 public.push_config.mcp_delegated_deny
 public.push_config.personal_native_session
+public.push_endpoints.look_withheld
 public.push_endpoints.mcp_delegated_deny
 public.push_endpoints.personal_native_session
 public.push_endpoints.push_endpoints_own
@@ -979,6 +998,8 @@ public.setting_values.mcp_delegated_deny
 public.setting_values.setting_values_select
 public.setup_step_drafts.mcp_delegated_deny
 public.setup_step_timings.mcp_delegated_deny
+public.shown_businesses.mcp_delegated_deny
+public.shown_businesses.shown_businesses_select
 public.sites.mcp_delegated_deny
 public.sites.sites_select
 public.small_business_till_told.mcp_delegated_deny
@@ -1161,6 +1182,7 @@ public.workspace_template_audiences.personal_native_session
 public.workspace_template_grants.mcp_delegated_deny
 public.workspace_template_grants.personal_native_session
 public.workspace_template_grants.workspace_template_grants_read
+public.workspace_templates.look_withheld
 public.workspace_templates.mcp_delegated_deny
 public.workspace_templates.personal_native_session
 public.workspace_templates.workspace_templates_read

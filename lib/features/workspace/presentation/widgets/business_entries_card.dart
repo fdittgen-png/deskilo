@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/looking_around/look_environment.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/business_entries.dart';
@@ -129,7 +130,7 @@ class BusinessEntriesCard extends StatelessWidget {
                       '/invoices',
                     ),
                   },
-                entry(
+                if (LookEnvironment.maybeOf(context) == null) entry(
                   'business-entry-me',
                   Icons.person_outline,
                   l10n.meTabMe,

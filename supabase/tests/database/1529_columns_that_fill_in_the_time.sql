@@ -39,7 +39,7 @@ insert into sorted values
    federation_inbox_receipts.received_at federation_keys.created_at guest_participation_audit.at identity_bindings.bound_at
    identity_status_assertions.received_at instance_delegates.granted_at instance_notices.created_at instance_owner_claims.created_at
    invitations.created_at invitations.expires_at invoice_dunning_holds.created_at invoice_issue_notices.queued_at invoice_maturities.created_at
-   invoice_transmissions.sent_at kiosk_devices.enrolled_at levels.created_at maintenance_runs.finished_at mcp_action_confirmations.created_at
+   invoice_transmissions.sent_at kiosk_devices.enrolled_at levels.created_at look_scenarios.saved_at maintenance_runs.finished_at mcp_action_confirmations.created_at
    mcp_connection_preparations.created_at mcp_connection_preparations.expires_at mcp_connection_scopes.consented_at mcp_connections.created_at
    mcp_eligibility_grants.decided_at mcp_eligibility_requests.requested_at mcp_endpoint_probes.requested_at mcp_idempotency.created_at
    mcp_usage.created_at me_calendar_feeds.made_at member_badges.created_at member_notes.created_at membership_facts.received_at
@@ -54,7 +54,7 @@ insert into sorted values
    record_joinings.joined_at reminder_attempts.at reminder_attempts.created_at reminder_intents.created_at reminder_intents.prepared_at
    reservation_origins.created_at reservation_requests.claimed_at reservation_target_history.recorded_at
    retired_invite_codes.retired_at rights_requests.created_at rights_requests.received_at sample_data_batches.created_at seat_accessories.created_at
-   seats.created_at services.created_at session_notice_attempts.at setup_step_drafts.updated_at
+   seats.created_at services.created_at session_notice_attempts.at setup_step_drafts.updated_at shown_businesses.shown_at
    setup_step_timings.recorded_at sites.created_at space_inquiries.created_at space_inquiries.last_message_at space_inquiry_messages.created_at
    supplier_bank_revisions.changed_at till_terminal_leases.requested_at till_terminals.claimed_at trace_reports.reported_at
    trace_timings.reported_at vat_rates.created_at workspace_application_messages.created_at workspace_clock_changes.changed_at workspace_clocks.moved_at

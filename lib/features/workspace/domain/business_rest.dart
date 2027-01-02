@@ -14,6 +14,9 @@ enum RestReason {
 
   /// This server has let it go: only the code of the hand-back wakes it here, and nobody chooses this reason.
   movedAway('moved_away'),
+
+  /// Visitors may look at it: only showing it gives this reason, and nobody chooses it.
+  shown('shown'),
   other('other');
 
   const RestReason(this.wire);

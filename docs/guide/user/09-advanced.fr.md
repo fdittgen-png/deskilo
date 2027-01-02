@@ -378,7 +378,7 @@ Vous gérez l'installation et voulez voir, au même endroit, ce qui s'est mal pa
 2. **Erreurs** liste les rapports d'erreur, les plus récents d'abord, comme sous Rapports d'erreur.
 3. **Temps de chargement** liste les formulaires ouverts dans la période choisie (le dernier jour, la dernière semaine ou les deux dernières), les plus lents d'abord : combien de fois chacun a été ouvert, le temps habituel d'affichage et celui des ouvertures lentes.
 4. Touchez un formulaire pour voir où son temps est passé : les données chargées, les appels au serveur, les tâches comme un PDF et les images lentes, chacun avec son total, son cas lent et son plus long, puis les attentes les plus longues du formulaire.
-5. **Entreprises** montre à quel point le serveur est rempli : combien d'entreprises il héberge et combien il en accepte, la taille de la base de données, les personnes ayant un compte et les tables les plus grandes. **Modifier la limite** fixe le nombre et, avec **Accepter de nouvelles entreprises**, ferme ou ouvre le serveur. Votre second facteur est demandé. En dessous, **Autres serveurs avec lesquels ce serveur travaille** nomme les serveurs dont les entreprises peuvent se connecter à celles d’ici : **Ajouter un serveur** et **Retirer le serveur** changent la liste.
+5. **Entreprises** montre à quel point le serveur est rempli : combien d'entreprises il héberge et combien il en accepte, la taille de la base de données, les personnes ayant un compte et les tables les plus grandes. **Modifier la limite** fixe le nombre et, avec **Accepter de nouvelles entreprises**, ferme ou ouvre le serveur. Votre second facteur est demandé. En dessous, **Autres serveurs avec lesquels ce serveur travaille** nomme les serveurs dont les entreprises peuvent se connecter à celles d’ici : **Ajouter un serveur** et **Retirer le serveur** changent la liste. **Exemples pour les visiteurs** laisse chacun regarder dans des entreprises inventées : [Montrer des entreprises inventées aux visiteurs](help:user.advanced.visitors).
 6. **Tâches** montre ce que le serveur fait de lui-même, la dernière exécution de chaque tâche et ce qui est bloqué : [Les tâches de l'installation](help:user.advanced.jobs).
 
 **Bon à savoir**
@@ -425,6 +425,33 @@ Votre serveur fait une partie du travail de lui-même, à heures fixes : rappels
 - Le contrôle du serveur signale la même chose : **Lancer le contrôle de sécurité** dans l'application, ou `dart run tool/instance.dart doctor` dans un terminal.
 
 **Voir aussi:** [Diagnostic](help:user.advanced.diagnostics) · [Qui fait quoi](help:setup.before.who)
+
+<!-- anchor: user.advanced.visitors -->
+### Montrer des entreprises inventées aux visiteurs
+
+**Public:** Opérateur·rice
+
+Qui pense à utiliser DesKilo veut voir une entreprise au travail avant d’ouvrir un compte. Vous pouvez laisser chacun regarder dans des entreprises inventées sur votre serveur. Les visiteurs voient chaque page, comme propriétaire ou comme membre, et ne peuvent rien changer.
+
+**Étapes**
+
+1. Créez les entreprises comme entreprises de test, avec des personnes inventées seulement. Chaque adresse e-mail doit finir par `.example`, `.test` ou `.invalid`, ou par `example.com`, `example.net` ou `example.org`. Le serveur refuse une entreprise qui contient une autre adresse et dit où elle se trouve.
+2. Écrivez le fichier du scénario. Il nomme les entreprises, dit en cinq langues au plus ce que chacune fait, et contient le pays, la monnaie, le fuseau horaire et les jours. Partez de [cet exemple](https://github.com/fdittgen-png/deskilo/blob/master/docs/examples/island-harbour.scenario.json) ; [les étapes pour opérateurs](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#examples-for-visitors) expliquent chaque ligne (en anglais).
+3. Ouvrez **Diagnostic**, puis **Entreprises**. Sous **Exemples pour les visiteurs**, appuyez sur **Charger un scénario** et choisissez le fichier.
+4. Sous **Au repos**, mettez chaque entreprise au repos, avec **Une autre raison**. Elle doit porter le même nom que dans le fichier.
+5. Sous **Pourraient être montrées**, appuyez sur **Montrer aux visiteurs** près de l’entreprise, lisez ce que cela signifie et confirmez.
+6. Regardez la ligne de l’entreprise. **Ouverte aux visiteurs depuis** et un jour : les visiteurs entrent. **Encore fermée** : elle traite avec une entreprise qui n’est pas montrée, et une facture la nommerait. Montrez aussi les entreprises indiquées.
+
+**Bon à savoir**
+
+- **Retirer** ferme une entreprise aussitôt, aussi pour les visiteurs qui s’y trouvent. Elle reste au repos, et vous pouvez la montrer de nouveau.
+- Pour changer quelque chose dans une entreprise, réveillez-la sous **Au repos**. Elle est alors retirée aux visiteurs. Ensuite, remettez-la au repos et montrez-la de nouveau.
+- Sous **Visiteurs**, vous lisez combien sont venus chacun des derniers jours. Le serveur ne garde aucune adresse.
+- Dans les paramètres, **Visites des exemples par jour**, **Visites des exemples par visiteur et par jour**, **Minutes que dure une visite des exemples** et **Appels de visiteurs traités en même temps** gardent le serveur rapide pour vos entreprises. Avec 0 visite par jour, personne n’entre. **Les moteurs de recherche peuvent lister les exemples** est désactivé tant que vous ne l’activez pas.
+- Une personne qui gère le serveur ne peut pas être le propriétaire ou le membre dont les visiteurs empruntent le regard.
+- Qui est connecté à votre serveur trouve aussi les exemples dans Moi, sous [Mes lieux](app:/me/spaces).
+
+**Voir aussi:** [Diagnostic](help:user.advanced.diagnostics)
 
 <!-- anchor: user.advanced.recorder -->
 ### L'enregistreur de tâches et les visites guidées

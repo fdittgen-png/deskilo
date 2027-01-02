@@ -86,6 +86,9 @@ class InMemoryScanPrefsStore implements ScanPrefsStore {
 class InMemoryThemeStore implements ThemeStore {
   String? mode;
 
+  /// Takes over what the app around is [shown] in, while nothing was chosen here.
+  void adopt(String? shown) => mode ??= shown;
+
   @override
   Future<String?> read() async => mode;
 
