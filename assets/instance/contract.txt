@@ -9077,8 +9077,8 @@ routine public.session_entitlement_payers(p_workspace_id uuid, p_member_id uuid,
 routine public.session_entitlement_product_for_sale(p_workspace_id uuid, p_product_id uuid, p_holder uuid) -> session_entitlement_products | function | invoker | volatile | exec:service_role | body:02931ae6f124
 routine public.session_entitlement_rules() -> trigger | function | invoker | volatile | exec:service_role | body:a67cee88cadb
 routine public.session_entitlement_sell_core(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_credit_reason text, p_actor members) -> jsonb | function | definer | volatile | exec:service_role | body:3ecd25aae4e7
-routine public.session_entitlement_sell_from(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_credit_reason text, p_actor members, p_start date) -> jsonb | function | definer | volatile | exec:service_role | body:5c1cd2f45b32
-routine public.session_entitlement_sell_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_policy text, p_reason text, p_start date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7348915ed737
+routine public.session_entitlement_sell_from(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_credit_reason text, p_actor members, p_start date) -> jsonb | function | definer | volatile | exec:service_role | body:58fa560247d3
+routine public.session_entitlement_sell_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_policy text, p_reason text, p_start date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:554fe49f9a67
 routine public.session_entitlement_snapshot(p_product session_entitlement_products) -> jsonb | function | invoker | immutable | exec:service_role | body:3e2e343cc260
 routine public.session_entitlement_take(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:f4d975b11fcb
 routine public.session_entitlements_follow_settlement(p_workspace_id uuid, p_invoice_id uuid) -> void | function | definer | volatile | exec:service_role | body:e55f939505af
@@ -9335,7 +9335,7 @@ routine public.session_subscription_bill(p_sub session_subscriptions, p_period t
 routine public.session_subscription_change_v1(p_workspace_id uuid, p_request_id uuid, p_subscription_id uuid, p_expected_revision integer, p_action text, p_from date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0573f781ee69
 routine public.session_subscription_follow_month() -> trigger | function | definer | volatile | exec:service_role | body:5496d733b8da
 routine public.session_subscription_later_months_back(p_subscription uuid, p_withdrawn uuid) -> void | function | definer | volatile | exec:service_role | body:bcbc8390ae4a
-routine public.session_subscription_month(p_sub session_subscriptions, p_period text, p_due date, p_request_id uuid) -> session_entitlements | function | definer | volatile | exec:service_role | body:b2c36e8ab778
+routine public.session_subscription_month(p_sub session_subscriptions, p_period text, p_due date, p_request_id uuid) -> session_entitlements | function | definer | volatile | exec:service_role | body:c73c12489884
 routine public.session_subscription_open_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_start date, p_policy text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bd3b7f36cc56
 routine public.session_subscription_sell(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product session_entitlement_products, p_start date, p_credit_reason text, p_seller uuid, p_due date) -> jsonb | function | definer | volatile | exec:service_role | body:06e12c81eecf
 routine public.session_subscription_undone(p_subscription uuid) -> boolean | function | definer | stable | exec:service_role | body:83921414749d

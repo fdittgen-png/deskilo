@@ -42,7 +42,7 @@ begin
                                            state, source_kind, source_line_id, source_invoice_id, credit_by_member_id,
                                            credit_reason, request_id)
   values (p_sub.workspace_id, p_sub.member_id, p_sub.product_id, p_sub.product - 'price_minor' - 'currency', null, v_start,
-          (v_start + interval '1 month')::date - 1,
+          (v_start + make_interval(months => 1))::date - 1,
           case when v_renewed or p_sub.credit_by_member_id is not null then 'active' else 'pending' end, 'sale',
           (select (i.lines -> 0 -> 'commercial' ->> 'line_id')::uuid from public.invoices i where i.id = v_invoice), v_invoice,
           p_sub.credit_by_member_id, p_sub.credit_reason, p_request_id)

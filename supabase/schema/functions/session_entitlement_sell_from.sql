@@ -49,7 +49,7 @@ begin
   end if;
   v_today := public.workspace_today(p_workspace_id);
   if p_start is not null and (v_p.kind <> 'membership' or v_p.price_minor = 0
-                              or p_start not in (v_today, (date_trunc('month', v_today) + interval '1 month')::date)) then
+                              or p_start not in (v_today, (date_trunc('month', v_today) + make_interval(months => 1))::date)) then
     perform public.refuse('DKO07', '{"reason": "subscription_start"}'::jsonb,
                           'a monthly subscription starts today or on the first of the next month');
   end if;

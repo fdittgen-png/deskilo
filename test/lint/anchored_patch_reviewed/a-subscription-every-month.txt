@@ -1,0 +1,5 @@
+# Restates session_subscription_bill from its snapshot (supabase/schema/functions, pg_get_functiondef of the schema replayed up
+# to 1607), which carries every patch at an anchor before. Its body moved to session_subscription_month, compared line by line:
+# the line still says that it sells a service (1418) and the invoice is still due by the payment terms, at most a year ahead and
+# never before its month (1559). pgTAP 682, 918 and 1559 run the earlier rules, 1609 the new ones.
+session_subscription_bill@1609

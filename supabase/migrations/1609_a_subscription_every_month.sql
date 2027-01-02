@@ -136,7 +136,7 @@ begin
                                            state, source_kind, source_line_id, source_invoice_id, credit_by_member_id,
                                            credit_reason, request_id)
   values (p_sub.workspace_id, p_sub.member_id, p_sub.product_id, p_sub.product - 'price_minor' - 'currency', null, v_start,
-          (v_start + interval '1 month')::date - 1,
+          (v_start + make_interval(months => 1))::date - 1,
           case when v_renewed or p_sub.credit_by_member_id is not null then 'active' else 'pending' end, 'sale',
           (select (i.lines -> 0 -> 'commercial' ->> 'line_id')::uuid from public.invoices i where i.id = v_invoice), v_invoice,
           p_sub.credit_by_member_id, p_sub.credit_reason, p_request_id)
@@ -207,7 +207,7 @@ begin
   v_def := pg_temp.place_replace(v_def, 'p_actor\s+(public\.)?members\)', 'p_actor public.members, p_start date)');
   v_def := pg_temp.place_replace(v_def, 'v_today\s*:=\s*public\.workspace_today\(p_workspace_id\);', $new$\&
   if p_start is not null and (v_p.kind <> 'membership' or v_p.price_minor = 0
-                              or p_start not in (v_today, (date_trunc('month', v_today) + interval '1 month')::date)) then
+                              or p_start not in (v_today, (date_trunc('month', v_today) + make_interval(months => 1))::date)) then
     perform public.refuse('DKO07', '{"reason": "subscription_start"}'::jsonb,
                           'a monthly subscription starts today or on the first of the next month');
   end if;
@@ -305,6 +305,9 @@ begin
   end if;
   if p_request_id is null or v_policy not in ('settled', 'credit') then
     perform public.refuse('DKO07', '{"reason": "sale_shape"}'::jsonb, 'a sale names its request and its policy');
+  end if;
+  if not public.has_permission(p_workspace_id, 'issueInvoices') then
+    perform public.refuse('DKN01', null, 'a pass is sold by whoever issues the invoices');
   end if;
   -- the reason travels only with a sale on credit, empty when none was given, so the core refuses it as before
   return public.session_entitlement_sell_from(p_workspace_id, p_request_id, p_holder, p_product_id,
