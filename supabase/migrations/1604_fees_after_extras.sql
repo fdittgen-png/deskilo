@@ -17,7 +17,7 @@
 --
 -- 3. A closed period says who closed it.
 
-create function pg_temp.fees_patch(p_function text, p_pairs text[]) returns void language plpgsql as $fn$
+create or replace function pg_temp.fees_patch(p_function text, p_pairs text[]) returns void language plpgsql as $fn$
 declare
   v text := pg_get_functiondef(p_function::regprocedure);
 begin
@@ -323,4 +323,4 @@ as $function$
 $function$;
 revoke execute on function public.book_period_json(public.book_periods) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1603);
+select public.set_deskilo_schema_version(1604);
