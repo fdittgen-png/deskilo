@@ -33,6 +33,8 @@ class Rows:
         self.copy, self.columns, self.move, self.owner, self.codes = copy, there['columns'], move, owner, codes
         self.changes, self.server = copy.rule.changes, there['server']
         self.old_owner = copy.manifest['owner']
+        # Whose sign-in of the new server is known from the start: the owner's, and those of made-up people.
+        self.accounts = {**copy.people, self.old_owner: owner}
         self.rooms = copy.manifest['businesses']
         self.live = self.rooms[0]
         # Columns that name a business, by their key or by their name.
@@ -98,7 +100,7 @@ class Rows:
     def _without_sign_in(self, member):
         """Whether the name and address of [member] have to come from the old sign-in."""
         user = self.members[member]['user_id']
-        return member in self.named and user not in (NULL, self.old_owner)
+        return member in self.named and user != NULL and user not in self.accounts
 
     def _name(self, member, held):
         """The name of a member who comes without a sign-in; one that stands there already is kept."""
@@ -129,7 +131,7 @@ class Rows:
         if how == 'owner':
             return self.owner
         if how == 'person':
-            return self.owner if held == self.old_owner else NULL
+            return self.accounts.get(held, NULL)
         if how == 'people':
             return held if held == NULL else str(uuid.uuid5(uuid.UUID(self.move), held))
         if how == 'name':
@@ -154,7 +156,7 @@ class Rows:
     def _waits(self, table, record, names):
         """Whether a row cannot be without its person, or without a parent that waits. Returns that and the old sign-in."""
         for name in names:
-            if self.changes.get(f'{table}.{name}') == 'person' and self.columns[table][name][1] and record[name] != self.old_owner:
+            if self.changes.get(f'{table}.{name}') == 'person' and self.columns[table][name][1] and record[name] not in self.accounts:
                 return True, record[name]
         if table in self.behind:
             column, parent = self.behind[table]
@@ -166,7 +168,8 @@ class Rows:
         names = self.copy.manifest['tables'][table]['columns']
         kept, prints = self.written_columns(table), Counter()
         people = [n for n in names if self.changes.get(f'{table}.{n}') in ('person', 'owner')]
-        noted = [n for n in names if f'{table}.{n}' in self.copy.rule.keeps_person and table not in OF_THE_MOVE]
+        # A whole record kept as JSON names its business and its members beside a sign-in, and nobody can tell them apart there.
+        noted = [n for n in names if f'{table}.{n}' in self.copy.rule.keeps_person and table not in OF_THE_MOVE and self.columns[table][n][0] != 'jsonb']
         keyed = [n for n in names if n in ('id', 'member_id') or n.endswith('_id') and self.columns[table][n][1]]
         rows = 0
         for record in self.records(table):
@@ -180,7 +183,8 @@ class Rows:
                 self.waiting_ids.add((table, record.get('id')))
                 continue
             for n in people:
-                if record[n] != NULL:
+                # The place of a made-up person is filled already, and nobody confirms it later.
+                if record[n] != NULL and record[n] not in self.copy.people:
                     self.places.append((room, table, {k: value(record[k]) for k in (['id'] if 'id' in names else keyed) if k != n}, n, record[n]))
             if self.columns[table].get('id', [''])[0] == 'uuid' and table not in OF_THE_MOVE:
                 self.origins.append((room, table, record['id']))

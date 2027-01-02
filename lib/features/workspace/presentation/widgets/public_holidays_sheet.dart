@@ -175,14 +175,14 @@ class _PublicHolidaysSheetState extends ConsumerState<_PublicHolidaysSheet> {
               const Spacer(),
               IconButton(
                 key: const ValueKey('holidays-year-previous'),
-                tooltip: MaterialLocalizations.of(context).previousMonthTooltip,
+                tooltip: l10n.publicHolidaysYearBefore,
                 icon: const Icon(Icons.chevron_left),
                 onPressed: _busy ? null : () => _shiftYear(-1),
               ),
               Text(yearLabel, style: Theme.of(context).textTheme.titleMedium),
               IconButton(
                 key: const ValueKey('holidays-year-next'),
-                tooltip: MaterialLocalizations.of(context).nextMonthTooltip,
+                tooltip: l10n.publicHolidaysYearAfter,
                 icon: const Icon(Icons.chevron_right),
                 onPressed: _busy ? null : () => _shiftYear(1),
               ),

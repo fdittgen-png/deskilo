@@ -77,5 +77,5 @@ fastlane/metadata/ios/review_information/phone_number.txt
 /.guard_lint.log
 /.prep.log
 
-# What Python leaves beside a script it ran
+# What Python keeps of a test it ran
 __pycache__/

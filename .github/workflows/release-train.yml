@@ -348,6 +348,9 @@ jobs:
             echo "## What failed, in the logs' own words" >> report.md
             gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" \
               --paginate --jq '.jobs[] | {id, name, conclusion, html_url}' > jobs.jsonl
+            # gh prints no log with colours in it unless it is told to (since
+            # version 2.108); an older one does not know the option.
+            raw=$(gh api --help 2>/dev/null | grep -o -e '--allow-escape-sequences' | head -1 || true)
             for leg in "${failed[@]}"; do
               while IFS=$'\t' read -r job_id job_name job_url; do
                 echo "" >> report.md
@@ -355,7 +358,7 @@ jobs:
                 log=""
                 for attempt in 1 2 3; do
                   log=$(gh api "repos/${GITHUB_REPOSITORY}/actions/jobs/${job_id}/logs" \
-                    2>/dev/null || true)
+                    $raw 2>/dev/null || true)
                   [ -n "$log" ] && break
                   sleep 10
                 done
@@ -369,14 +372,11 @@ jobs:
                     | grep -v '^.\{0,29\}##\[group\]' | tail -n 60 \
                     | cut -c1-400 >> report.md
                 else
+                  echo "The log could not be read: follow the job link above." >> report.md
                   notes=$(gh api "repos/${GITHUB_REPOSITORY}/check-runs/${job_id}/annotations" \
                     --jq '.[] | select(.annotation_level != "warning" and .annotation_level != "notice")
                           | "\(.annotation_level): \(.message)"' 2>/dev/null || true)
-                  if [ -n "$notes" ]; then
-                    printf '%s\n' "$notes" >> report.md
-                  else
-                    echo "log not retrievable — follow the job link above" >> report.md
-                  fi
+                  if [ -n "$notes" ]; then printf '%s\n' "$notes" >> report.md; fi
                 fi
                 echo '```' >> report.md
               done < <(jq -r --arg leg "$leg" \
