@@ -6,7 +6,7 @@
 -- the whole list, by every column and both ways, also when a document is added between two of them. Filters, counts and totals are over
 -- every document; an amount nobody knows is in no sum. A member without the right, another business and a wrong word get nothing. Rolled back.
 begin;
-select plan(29);
+select plan(31);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00159900' || lpad(n::text, 4, '0'))::uuid;
@@ -230,6 +230,8 @@ begin
   perform pg_temp.customer('theirs', '{"company": "Atelier Lumi"}', 4, 102);
   perform pg_temp.sale('their order', 'theirs', 2, jsonb_build_array(pg_temp.line('work', '1')), true, null, 4, 102);
 end $offers$;
+insert into public.freelance_projects (id, workspace_id, customer, title, starts) values
+  (pg_temp.u(501), pg_temp.u(101), pg_temp.u(203), 'Sign', '2026-01-05'), (pg_temp.u(502), pg_temp.u(101), pg_temp.u(203), 'Shelf', '2026-01-05');
 -- the days go by: an order every hour, each fourth at the time of the one before; one offer is past its day
 set local session_replication_role = replica;
 with n as (select id, row_number() over (order by md5(id::text)) as i from public.customer_orders where workspace_id = pg_temp.u(101))
@@ -237,6 +239,9 @@ update public.customer_orders o set created_datetime = now() - (i - case when i 
 with n as (select id, row_number() over (order by md5(id::text)) as i from public.customer_quotes where workspace_id = pg_temp.u(101))
 update public.customer_quotes q set created_datetime = now() - (i - case when i % 4 = 0 then 1 else 0 end) * interval '1 hour' from n where n.id = q.id;
 update public.customer_quote_revisions set valid_until = issued_on where quote_id = pg_temp.d('q expired');
+-- three orders were for two projects, one of them invoiced
+update public.customer_orders set order_type = 'project', project_id = pg_temp.u(case id when pg_temp.d('in time') then 502 else 501 end)
+ where id in (pg_temp.d('work'), pg_temp.d('invoiced part'), pg_temp.d('in time'));
 set local session_replication_role = origin;
 
 -- ── what the whole documents say ──
@@ -321,7 +326,7 @@ do $d$ begin perform pg_temp.read_whole(); end $d$;
 -- the fixture is as mixed as it says
 select is((select string_agg(distinct x ->> 'status', ' ') || ' | ' || string_agg(distinct coalesce(x #>> '{delivery,state}', '-'), ' ') || ' | ' || string_agg(distinct x #>> '{payment,state}', ' ')
                   || ' | ' || string_agg(distinct x ->> 'order_type', ' ') || ' | ' || string_agg(distinct x #>> '{totals,currency}', ' ') from whole where list = 'orders'),
-  'cancelled confirmed draft invoiced | - complete none partial | credited given_up none paid partly unpaid void | return sales | EUR USD', 'the orders are in every state, delivered and paid in every way, in two currencies');
+  'cancelled confirmed draft invoiced | - complete none partial | credited given_up none paid partly unpaid void | project return sales | EUR USD', 'the orders are in every state, delivered and paid in every way, in two currencies');
 select is((select string_agg(k || ' ' || coalesce(x #>> '{delivery,state}', '-') || coalesce(' ' || (x #>> '{delivery,delivered}') || '/' || (x #>> '{delivery,ordered}') || '/' || (x #>> '{delivery,left}'), '')
                              || case when (x #>> '{delivery,counts_lines}')::boolean then ' lines' else '' end || case when (x ->> 'late')::boolean then ' late' else '' end, '; ' order by k collate "C")
              from whole join doc using (id) where k in ('waits', 'part', 'whole', 'two lines', 'two units', 'again', 'for good', 'line days', 'ships', 'line ships', 'amended', 'closed', 'ahead', 'rest credited', 'at once', 'from quote', 'work')),
@@ -400,11 +405,11 @@ end $f$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 select is((select string_agg(pg_temp.filter_says('orders', q::jsonb, k), E'\n' order by i) from (values
     (1, '{"status": "draft"}', $$x ->> 'status' = 'draft'$$), (2, '{"status": "confirmed"}', $$x ->> 'status' = 'confirmed'$$), (3, '{"status": "invoiced"}', $$x ->> 'status' = 'invoiced'$$), (4, '{"status": "cancelled"}', $$x ->> 'status' = 'cancelled'$$),
-    (5, '{"type": "return"}', $$x ->> 'order_type' = 'return'$$), (6, '{"type": "sales"}', $$x ->> 'order_type' = 'sales'$$), (7, '{"standing": "to-deliver"}', $$(x ->> 'goods_to_deliver')::boolean$$),
+    (5, '{"type": "return"}', $$x ->> 'order_type' = 'return'$$), (6, '{"type": "sales"}', $$x ->> 'order_type' = 'sales'$$), (16, '{"type": "project"}', $$x ->> 'order_type' = 'project'$$), (7, '{"standing": "to-deliver"}', $$(x ->> 'goods_to_deliver')::boolean$$),
     (8, '{"standing": "part-delivered"}', $$x #>> '{delivery,state}' = 'partial'$$), (9, '{"standing": "late"}', $$(x ->> 'late')::boolean$$), (10, '{"standing": "late", "status": "invoiced"}', $$(x ->> 'late')::boolean and x ->> 'status' = 'invoiced'$$),
     (11, '{"text": "ÉLAN"}', $$x ->> 'subject_id' = pg_temp.d('elan')::text$$), (12, '{"text": "elan", "status": "invoiced"}', 'false'), (13, '{"text": "nobody"}', 'false'), (14, '{"customer_ids": []}', 'false'), (15, '{"text": " ", "status": null}', 'true')) v (i, q, k)),
   concat_ws(E'\n', '{"status": "draft"} 2', '{"status": "confirmed"} many', '{"status": "invoiced"} many', '{"status": "cancelled"} 1', '{"type": "return"} 1', '{"type": "sales"} many', '{"standing": "to-deliver"} many',
-    '{"standing": "part-delivered"} many', '{"standing": "late"} many', '{"status": "invoiced", "standing": "late"} many', '{"text": "ÉLAN"} many', '{"text": "elan", "status": "invoiced"} 0', '{"text": "nobody"} 0', '{"customer_ids": []} 0', '{"text": " ", "status": null} many'),
+    '{"standing": "part-delivered"} many', '{"standing": "late"} many', '{"status": "invoiced", "standing": "late"} many', '{"text": "ÉLAN"} many', '{"text": "elan", "status": "invoiced"} 0', '{"text": "nobody"} 0', '{"customer_ids": []} 0', '{"text": " ", "status": null} many', '{"type": "project"} many'),
   'each filter of the orders finds, counts and adds up over all of them, whatever page is read, each currency for itself; a draft has no amount and is in no sum');
 select is((select string_agg(pg_temp.filter_says('quotes', q::jsonb, k), E'\n' order by i) from (values
     (1, '{"status": "draft"}', $$x ->> 'status' = 'draft'$$), (2, '{"status": "sent"}', $$x ->> 'status' = 'sent' and not (x ->> 'expired')::boolean$$), (3, '{"status": "accepted"}', $$x ->> 'status' = 'accepted'$$),
@@ -412,6 +417,13 @@ select is((select string_agg(pg_temp.filter_says('quotes', q::jsonb, k), E'\n' o
   concat_ws(E'\n', '{"status": "draft"} 2', '{"status": "sent"} many', '{"status": "accepted"} 2', '{"text": "fils"} many', '{} many'), 'so does each of the quotes; an offer past its day is not among the sent ones');
 select is(pg_temp.filter_says('orders', jsonb_build_object('customer_ids', jsonb_build_array(pg_temp.d('bo'), pg_temp.u(203))), format($$x ->> 'subject_id' in (%L, %L)$$, pg_temp.d('bo'), pg_temp.u(203))) like '% many', true, 'the orders of two customers are found, counted and added up');
 select is((select (pg_temp.page('orders', jsonb_build_object('text', x ->> 'reference'), 2)::jsonb #>> '{orders,0,order_id}')::uuid from whole join doc using (id) where k = 'waits'), pg_temp.d('waits'), 'a number finds its order');
+select is((select string_agg(pg_temp.filter_says('orders', q, k), E'\n' order by i) from (values
+    (1, jsonb_build_object('project_id', pg_temp.u(501)), format('id in (%L, %L)', pg_temp.d('work'), pg_temp.d('invoiced part'))), (2, jsonb_build_object('project_id', pg_temp.u(502), 'type', 'project'), format('id = %L', pg_temp.d('in time'))),
+    (3, jsonb_build_object('project_id', pg_temp.u(503)), 'false'), (4, '{"project_id": null}'::jsonb, 'true')) v (i, q, k)),
+  format(E'{"project_id": "%s"} 2\n{"type": "project", "project_id": "%s"} 1\n{"project_id": "%s"} 0\n{"project_id": null} many', pg_temp.u(501), pg_temp.u(502), pg_temp.u(503)),
+  'the orders of one project are found, counted and added up; a project without orders has none');
+select is((select string_agg(e #>> '{invoicing,number}', ' ') from jsonb_array_elements(pg_temp.page('orders', jsonb_build_object('project_id', pg_temp.u(501)))::jsonb -> 'orders') e),
+  (select number from public.invoices where id = pg_temp.d('invoice of invoiced part')), 'and a row says which of them is invoiced');
 
 -- the chips count what type, customers and text keep, whichever of them is chosen
 create function pg_temp.chips(p_keep text) returns jsonb language plpgsql as $f$
@@ -431,10 +443,12 @@ select is(pg_temp.page('quotes', '{"status": "draft"}', 1)::jsonb -> 'counts', '
 -- ── what is refused, and who reads nothing ──
 select is((select string_agg(l || ' ' || q || ' ' || pg_temp.page(l, q::jsonb), E'\n' order by i) from (values
     (1, 'orders', '{"status": "sold"}'), (2, 'orders', '{"type": "gift"}'), (3, 'orders', '{"standing": "soon"}'), (4, 'orders', '{"sort": "colour"}'), (5, 'orders', '{"colour": "red"}'), (6, 'orders', '{"colour": null}'), (7, 'orders', '{"descending": "yes"}'),
-    (8, 'orders', '{"customer_ids": "all"}'), (9, 'orders', '{"customer_ids": ["x"]}'), (10, 'orders', '{"text": 5}'), (11, 'orders', '["draft"]'), (12, 'quotes', '{"status": "declined"}'), (13, 'quotes', '{"standing": "late"}'), (14, 'quotes', '{"sort": "payment"}')) v (i, l, q)),
+    (8, 'orders', '{"customer_ids": "all"}'), (9, 'orders', '{"customer_ids": ["x"]}'), (10, 'orders', '{"text": 5}'), (11, 'orders', '["draft"]'), (12, 'quotes', '{"status": "declined"}'), (13, 'quotes', '{"standing": "late"}'), (14, 'quotes', '{"sort": "payment"}'),
+    (15, 'orders', '{"project_id": "sign"}'), (16, 'orders', '{"project_id": ["sign"]}'), (17, 'quotes', '{"project_id": null}')) v (i, l, q)),
   concat_ws(E'\n', 'orders {"status": "sold"} ERR DKQ06 status', 'orders {"type": "gift"} ERR DKQ06 type', 'orders {"standing": "soon"} ERR DKQ06 standing', 'orders {"sort": "colour"} ERR DKQ06 sort', 'orders {"colour": "red"} ERR DKQ06 colour',
     'orders {"colour": null} ERR DKQ06 colour', 'orders {"descending": "yes"} ERR DKQ06 descending', 'orders {"customer_ids": "all"} ERR DKQ06 customer_ids', 'orders {"customer_ids": ["x"]} ERR DKQ06 customer_ids', 'orders {"text": 5} ERR DKQ06 text',
-    'orders ["draft"] ERR DKQ06 query', 'quotes {"status": "declined"} ERR DKQ06 status', 'quotes {"standing": "late"} ERR DKQ06 standing', 'quotes {"sort": "payment"} ERR DKQ06 sort'), 'a word or a filter the list does not know is refused by its name, never left out');
+    'orders ["draft"] ERR DKQ06 query', 'quotes {"status": "declined"} ERR DKQ06 status', 'quotes {"standing": "late"} ERR DKQ06 standing', 'quotes {"sort": "payment"} ERR DKQ06 sort',
+    'orders {"project_id": "sign"} ERR DKQ06 project_id', 'orders {"project_id": ["sign"]} ERR DKQ06 project_id', 'quotes {"project_id": null} ERR DKQ06 project_id'), 'a word or a filter the list does not know is refused by its name, never left out');
 create temp table cursors as select pg_temp.page('orders', '{"sort": "total"}', 2)::jsonb -> 'next' as total, pg_temp.page('orders', '{}', 2)::jsonb -> 'next' as newest;
 grant select on cursors to authenticated;
 select is((select concat_ws('; ', pg_temp.page('orders', '{"sort": "number"}', 2, total), pg_temp.page('orders', '{"sort": "total", "descending": true}', 2, total), pg_temp.page('orders', '{}', 2, total), pg_temp.page('orders', '{"sort": "total"}', 2, newest),

@@ -15,7 +15,9 @@ begin
     raise exception 'a list is asked by an object of filters' using errcode = 'DKQ06', detail = 'query';
   end if;
   for v_key, v_value in select e.key, e.value from jsonb_each(p_query) e loop
-    if p_words ? v_key then
+    if p_words -> v_key = '"id"'::jsonb then
+      v_ok := jsonb_typeof(v_value) = 'string' and (v_value #>> '{}') ~* '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$';
+    elsif p_words ? v_key then
       v_ok := jsonb_typeof(v_value) = 'string' and (p_words -> v_key) @> jsonb_build_array(v_value);
     elsif v_key = 'customer_ids' then
       v_ok := jsonb_typeof(v_value) = 'array' and not exists (

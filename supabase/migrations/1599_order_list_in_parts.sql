@@ -23,7 +23,9 @@ begin
     raise exception 'a list is asked by an object of filters' using errcode = 'DKQ06', detail = 'query';
   end if;
   for v_key, v_value in select e.key, e.value from jsonb_each(p_query) e loop
-    if p_words ? v_key then
+    if p_words -> v_key = '"id"'::jsonb then
+      v_ok := jsonb_typeof(v_value) = 'string' and (v_value #>> '{}') ~* '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$';
+    elsif p_words ? v_key then
       v_ok := jsonb_typeof(v_value) = 'string' and (p_words -> v_key) @> jsonb_build_array(v_value);
     elsif v_key = 'customer_ids' then
       v_ok := jsonb_typeof(v_value) = 'array' and not exists (
@@ -48,7 +50,7 @@ end;
 $function$;
 revoke execute on function public.sales_list_query_check(jsonb, jsonb) from public, anon, authenticated;
 comment on function public.sales_list_query_check(jsonb, jsonb) is
-  'Refuses (DKQ06, the key in the detail) what a page of orders or quotes cannot be asked by: a key it does not know, or a word that p_words does not name for its key.';
+  'Refuses (DKQ06, the key in the detail) what a page of orders or quotes cannot be asked by: a key it does not know, or a word that p_words does not name for its key. A key that p_words calls "id" takes the id of one record.';
 
 create function public.sales_list_cursor(p_after jsonb, p_sort text, p_descending boolean, p_by_text boolean,
   out after_number numeric, out after_text text, out after_blank boolean, out after_created timestamptz, out after_id uuid)
@@ -213,6 +215,7 @@ declare
   v_status text;
   v_type text;
   v_standing text;
+  v_project uuid;
   v_sort text;
   v_text text;
   v_buyers uuid[];
@@ -228,10 +231,12 @@ begin
     "status": ["draft", "confirmed", "invoiced", "cancelled"],
     "type": ["sales", "return", "project", "retail"],
     "standing": ["to-deliver", "part-delivered", "late"],
+    "project_id": "id",
     "sort": ["number", "type", "customer", "state", "delivery", "payment", "wanted-by", "ships-on", "total"]}');
   v_status := v_query ->> 'status';
   v_type := v_query ->> 'type';
   v_standing := v_query ->> 'standing';
+  v_project := (v_query ->> 'project_id')::uuid;
   v_sort := v_query ->> 'sort';
   v_text := public.fold_for_search(nullif(btrim(v_query ->> 'text'), ''));
   if jsonb_typeof(v_query -> 'customer_ids') = 'array' then
@@ -249,6 +254,7 @@ begin
     select o.id, o.subject_member_id as buyer, o.reference, o.status, o.order_type, o.created_datetime as created -- real time: newest first is the order the documents were entered in
       from public.customer_orders o
      where o.workspace_id = p_workspace_id and (v_type is null or o.order_type = v_type) and (v_buyers is null or o.subject_member_id = any (v_buyers))
+       and (v_project is null or o.project_id = v_project)
   ), named as materialized (
     -- the names of all are read only where they are searched or sorted by
     select b.buyer, public.billing_customer_name(b.buyer) as name

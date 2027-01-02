@@ -6686,7 +6686,7 @@ routine public.customer_order_revision_currency(p_rev customer_order_revisions) 
 routine public.customer_order_type_set(p_workspace_id uuid, p_order customer_orders, p_header jsonb, p_lines jsonb) -> customer_orders | function | invoker | volatile | exec:service_role | body:810ec93a8ae4
 routine public.customer_order_v1(p_workspace_id uuid, p_order_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:743a7342d760
 routine public.customer_orders_goods(p_workspace_id uuid, p_order_ids uuid[]) -> TABLE(order_id uuid, goods_left boolean, late boolean, state text, delivered numeric, ordered numeric, still numeric, counts_lines boolean) | function | definer | stable | exec:service_role | body:17b857f265d4
-routine public.customer_orders_page_v1(p_workspace_id uuid, p_query jsonb, p_limit integer, p_after jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d6f2aa81074c
+routine public.customer_orders_page_v1(p_workspace_id uuid, p_query jsonb, p_limit integer, p_after jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2a7600b2150d
 routine public.customer_orders_payment_states(p_workspace_id uuid, p_order_ids uuid[]) -> TABLE(order_id uuid, state text) | function | definer | stable | exec:service_role | body:5afc30fff238
 routine public.customer_orders_readable(p_workspace uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:4fca48999865
 routine public.customer_orders_v1(p_workspace_id uuid, p_status text, p_counts boolean, p_type text, p_late boolean) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:274a3afd198e
@@ -8839,7 +8839,7 @@ routine public.sales_contribution_draft_net(p_workspace_id uuid, p_line jsonb, p
 routine public.sales_contribution_left(p_workspace_id uuid, p_quote_id uuid, p_order_id uuid) -> TABLE(line_id text, quantity numeric, known numeric, cost numeric) | function | definer | stable | exec:service_role | body:6fa1f1ba6c05
 routine public.sales_contribution_v1(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b9fab071a901
 routine public.sales_list_cursor(p_after jsonb, p_sort text, p_descending boolean, p_by_text boolean, OUT after_number numeric, OUT after_text text, OUT after_blank boolean, OUT after_created timestamp with time zone, OUT after_id uuid) -> record | function | invoker | immutable | exec:service_role | body:0a02953355e3
-routine public.sales_list_query_check(p_query jsonb, p_words jsonb) -> void | function | invoker | immutable | exec:service_role | body:6d19a0a18adc
+routine public.sales_list_query_check(p_query jsonb, p_words jsonb) -> void | function | invoker | immutable | exec:service_role | body:a0c0f92cde57
 routine public.sales_policies_clean(p_policies jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:4af84213c0cd
 routine public.sales_policies_json(p_workspace_id uuid, p_scope text, p_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:4ac5bf5dc2a9
 routine public.sales_policies_v1(p_workspace_id uuid, p_scope text, p_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e97ca5a07898

@@ -12,6 +12,7 @@ declare
   v_status text;
   v_type text;
   v_standing text;
+  v_project uuid;
   v_sort text;
   v_text text;
   v_buyers uuid[];
@@ -27,10 +28,12 @@ begin
     "status": ["draft", "confirmed", "invoiced", "cancelled"],
     "type": ["sales", "return", "project", "retail"],
     "standing": ["to-deliver", "part-delivered", "late"],
+    "project_id": "id",
     "sort": ["number", "type", "customer", "state", "delivery", "payment", "wanted-by", "ships-on", "total"]}');
   v_status := v_query ->> 'status';
   v_type := v_query ->> 'type';
   v_standing := v_query ->> 'standing';
+  v_project := (v_query ->> 'project_id')::uuid;
   v_sort := v_query ->> 'sort';
   v_text := public.fold_for_search(nullif(btrim(v_query ->> 'text'), ''));
   if jsonb_typeof(v_query -> 'customer_ids') = 'array' then
@@ -48,6 +51,7 @@ begin
     select o.id, o.subject_member_id as buyer, o.reference, o.status, o.order_type, o.created_datetime as created -- real time: newest first is the order the documents were entered in
       from public.customer_orders o
      where o.workspace_id = p_workspace_id and (v_type is null or o.order_type = v_type) and (v_buyers is null or o.subject_member_id = any (v_buyers))
+       and (v_project is null or o.project_id = v_project)
   ), named as materialized (
     -- the names of all are read only where they are searched or sorted by
     select b.buyer, public.billing_customer_name(b.buyer) as name
