@@ -9,14 +9,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/l10n/context_l10n.dart';
 import '../core/navigation/routes.dart';
+import '../core/privacy/recording_providers.dart';
 import '../core/text/search_match.dart';
 import '../features/money/domain/billing_customer.dart';
+import '../features/money/domain/customer_order.dart';
+import '../features/money/domain/customer_quote.dart' show CustomerQuoteRow;
 import '../features/money/presentation/orders/order_text.dart' show orderTypeLabel;
 import '../features/money/presentation/quotes/quote_text.dart' show quoteCustomerNames;
 import '../features/money/providers/billing_customer_providers.dart';
 import '../features/money/providers/customer_order_providers.dart';
 import '../features/money/providers/customer_quote_providers.dart';
 import '../features/money/providers/purchase_order_providers.dart';
+import '../features/money/providers/sales_list_providers.dart' show recordedQuestion;
 import '../features/projects/presentation/project_contacts.dart' show projectCustomerNames;
 import '../features/projects/providers/project_providers.dart';
 import '../features/search/domain/search_result.dart';
@@ -48,35 +52,37 @@ List<SearchSource> recordSearchSources(BuildContext context, WidgetRef ref) {
       _RecordSource(id, read, l10n.searchRecordWhere);
   return [
     if (on(WorkspaceFeature.customerQuotes) && sales)
-      source('quote', () async {
-        final names = _customerNames(ref, workspaceId, quoteCustomerNames);
-        final quotes = await searchRead(ref, customerQuotesProvider(workspaceId).future);
-        final customers = await names;
-        return quotes.map(
-          (q) => (
-            id: q.id,
-            name: q.reference,
-            kind: l10n.reportDocQuote,
-            who: customers[q.subjectId] ?? '',
-            route: Routes.moneyQuote(Uri.encodeComponent(q.id)),
-          ),
-        );
-      }),
+      _salesSource<CustomerQuoteRow>(
+        ref,
+        'quote',
+        workspaceId,
+        where: l10n.searchRecordWhere,
+        page: ref.read(customerQuoteRepositoryProvider).quotesPage,
+        record: (r) => (
+          id: r.id,
+          name: r.reference,
+          kind: l10n.reportDocQuote,
+          subject: r.subjectId,
+          customer: r.customerName,
+          route: Routes.moneyQuote(Uri.encodeComponent(r.id)),
+        ),
+      ),
     if (on(WorkspaceFeature.salesOrders) && sales)
-      source('order', () async {
-        final names = _customerNames(ref, workspaceId, quoteCustomerNames);
-        final list = await searchRead(ref, businessOrdersProvider(workspaceId).future);
-        final customers = await names;
-        return list.orders.map(
-          (o) => (
-            id: o.id,
-            name: o.reference,
-            kind: orderTypeLabel(l10n, o.type),
-            who: customers[o.subjectId] ?? '',
-            route: Routes.moneyOrder(Uri.encodeComponent(o.id)),
-          ),
-        );
-      }),
+      _salesSource<CustomerOrderRow>(
+        ref,
+        'order',
+        workspaceId,
+        where: l10n.searchRecordWhere,
+        page: ref.read(customerOrderRepositoryProvider).ordersPage,
+        record: (r) => (
+          id: r.id,
+          name: r.reference,
+          kind: orderTypeLabel(l10n, r.type),
+          subject: r.subjectId,
+          customer: r.customerName,
+          route: Routes.moneyOrder(Uri.encodeComponent(r.id)),
+        ),
+      ),
     if (on(WorkspaceFeature.purchases) &&
         on(WorkspaceFeature.purchaseOrders) &&
         may(const {WorkspacePermission.viewFinances, WorkspacePermission.managePurchases}))
@@ -140,6 +146,65 @@ Future<Map<String, String>> _customerNames(
   ),
 );
 
+/// How many documents of a list search takes: the server puts the newest first.
+const _salesFound = 20;
+
+/// Reads the page of a sales list that a question asks for, as its repository does.
+typedef _SalesPage<R> =
+    Future<SalesListPage<R>> Function(String workspaceId, SalesListQuery query, {int limit, SalesListKnown known});
+
+/// The documents of a sales list: its server is asked with the typed text, and the few it finds are named as the list names them.
+SearchSource _salesSource<R>(
+  WidgetRef ref,
+  String id,
+  String workspaceId, {
+  required String Function(String kind, String who) where,
+  required _SalesPage<R> page,
+  required ({String id, String? name, String kind, String subject, String customer, String route}) Function(R row) record,
+}) {
+  final recorded = ref.read(recordingPrivacyProvider);
+  return _AskedSource(id, (text) async {
+    final names = await _customerNames(ref, workspaceId, quoteCustomerNames);
+    final query = SalesListQuery(text: text);
+    final found = await page(
+      workspaceId,
+      recorded ? recordedQuestion(query, names) : query,
+      limit: _salesFound,
+      known: (names: names, currency: null),
+    );
+    return [
+      for (final r in found.rows.map(record))
+        // an invented name takes the place of the server's
+        (id: r.id, name: r.name, kind: r.kind, who: names[r.subject] ?? (recorded ? '' : r.customer), route: r.route),
+    ];
+  }, where);
+}
+
+/// A kind of record whose server finds what fits the typed text.
+class _AskedSource implements SearchSource {
+  const _AskedSource(this.id, this._ask, this._where);
+
+  @override
+  final String id;
+
+  final Future<List<_Record>> Function(String text) _ask;
+  final String Function(String kind, String who) _where;
+
+  @override
+  Future<List<SearchResult>> search(String query) async =>
+      query.trim().isEmpty ? const [] : [for (final r in await _ask(query)) _result(id, r, _where)];
+}
+
+/// What search shows of [r], a record of the source [id].
+SearchResult _result(String id, _Record r, String Function(String kind, String who) where) => SearchResult(
+  id: '$id:${r.id}',
+  kind: SearchKind.record,
+  source: id,
+  title: r.name ?? r.who,
+  where: r.name == null || r.who.isEmpty ? r.kind : where(r.kind, r.who),
+  route: r.route,
+);
+
 /// One kind of record, found by its number or name and by whom it is for.
 class _RecordSource implements SearchSource {
   const _RecordSource(this.id, this._read, this._where);
@@ -157,14 +222,6 @@ class _RecordSource implements SearchSource {
   @override
   Future<List<SearchResult>> search(String query) async => [
     for (final r in await _read())
-      if (searchMatches(query, [r.name, r.who]))
-        SearchResult(
-          id: '$id:${r.id}',
-          kind: SearchKind.record,
-          source: id,
-          title: r.name ?? r.who,
-          where: r.name == null || r.who.isEmpty ? r.kind : _where(r.kind, r.who),
-          route: r.route,
-        ),
+      if (searchMatches(query, [r.name, r.who])) _result(id, r, _where),
   ];
 }

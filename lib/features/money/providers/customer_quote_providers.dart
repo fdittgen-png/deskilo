@@ -31,17 +31,6 @@ final quoteDepositCommandProvider = Provider<QuoteDepositCommands>(
   (ref) => QuoteDepositCommands(ref.watch(quoteDepositPortProvider), ref.watch(customerQuoteCommandProvider)),
 );
 
-/// The quotes of one workspace. A refusal (no right, switched off, an older
-/// host) stays an error the screen words; it is never read as "no quotes".
-/// No silent retry: the screen offers its own.
-final customerQuotesProvider = FutureProvider.autoDispose
-    .family<List<CustomerQuote>, String>(
-      (ref, workspaceId) =>
-          ref.watch(customerQuoteRepositoryProvider).quotes(workspaceId),
-      retry: (_, _) => null,
-      name: 'customerQuotesProvider',
-    );
-
 /// One quote with its revisions, as the server answers it now.
 final customerQuoteProvider = FutureProvider.autoDispose
     .family<CustomerQuote, ({String workspaceId, String quoteId})>(

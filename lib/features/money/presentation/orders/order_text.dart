@@ -42,22 +42,33 @@ StatusTone _statusTone(OrderStatus s) => statusToneOf(switch (s) {
 
 /// The state of [o] as the list and the order's own page say it: a confirmed
 /// order whose amendment is open says so, its confirmed revision still holding.
-StatusChip orderStatusChip(AppLocalizations l10n, CustomerOrder o, {required AppFormat format, Key? key}) => StatusChip(
+StatusChip orderStatusChip(AppLocalizations l10n, CustomerOrder o, {required AppFormat format, Key? key}) =>
+    _storedStateChip(l10n, o.status, format: format, closed: o.closed, changeOpen: o.hasOpenChange, key: key);
+
+/// The chip of a stored state: of a confirmed order, whether a change of it is open or its rest was closed.
+StatusChip _storedStateChip(
+  AppLocalizations l10n,
+  OrderStatus status, {
+  required AppFormat format,
+  required OrderClosedRest? closed,
+  bool changeOpen = false,
+  Key? key,
+}) => StatusChip(
   key: key,
-  label: switch (o) {
-    CustomerOrder(status: OrderStatus.confirmed, hasOpenChange: true) => l10n.orderStatusChangeOpen,
+  label: switch (status) {
+    OrderStatus.confirmed when changeOpen => l10n.orderStatusChangeOpen,
     // a closed rest says how much came of the order, until its invoice stands
-    CustomerOrder(status: OrderStatus.confirmed, :final closed?) => salesRestClosedText(l10n, format, closed.count),
-    _ => orderStatusLabel(l10n, o.status),
+    OrderStatus.confirmed when closed != null => salesRestClosedText(l10n, format, closed.count),
+    _ => orderStatusLabel(l10n, status),
   },
-  tone: _statusTone(o.status),
+  tone: _statusTone(status),
 );
 
 /// Where [o] stands in words: "12 of 20 delivered · not invoiced", "Delivered · INV-0098, 288.00 to pay", "Done". Null
 /// when there is nothing to say of it. The page's first line and the list's State column both say this.
-String? orderStandingText(BuildContext context, CustomerOrder o, {required bool deliveriesOn}) {
+String? orderStandingText(BuildContext context, CustomerOrderRow o, {required bool deliveriesOn}) {
   final l10n = context.l10n;
-  final s = orderStanding(o, deliveriesOn: deliveriesOn);
+  final s = orderRowStanding(o, deliveriesOn: deliveriesOn);
   if (s == null) return null;
   if (s.done) return l10n.orderStandDone;
   final goods = switch (s) {
@@ -98,14 +109,14 @@ String stillToDeliverText(AppLocalizations l10n, GoodsCount count) => count.coun
 
 /// The state of [o] in the table of the orders, in one short word: what is delivered and what is to pay have their own
 /// columns there. An order of which nothing is left to do is done; a closed rest is said until the invoice stands.
-StatusChip orderStateChip(AppLocalizations l10n, CustomerOrder o, {required bool deliveriesOn}) {
+StatusChip orderStateChip(AppLocalizations l10n, CustomerOrderRow o, {required bool deliveriesOn}) {
   if (o.amendment case final next?) {
     return StatusChip(
-      label: l10n.salesRevisionInDraft('${next.revision}'),
+      label: l10n.salesRevisionInDraft('$next'),
       tone: statusToneOf(InvoiceStatusKind.draft),
     );
   }
-  final done = orderStanding(o, deliveriesOn: deliveriesOn)?.done ?? false;
+  final done = orderRowStanding(o, deliveriesOn: deliveriesOn)?.done ?? false;
   return StatusChip(
     label: done
         ? l10n.orderStandDone
@@ -117,16 +128,16 @@ StatusChip orderStateChip(AppLocalizations l10n, CustomerOrder o, {required bool
 }
 
 /// The state of [o] on its card, as its page says it: the draft of an amended order, else where the order stands, else its stored state.
-StatusChip orderRowChip(BuildContext context, CustomerOrder o, {required bool deliveriesOn}) {
+StatusChip orderRowChip(BuildContext context, CustomerOrderRow o, {required bool deliveriesOn}) {
   final l10n = context.l10n;
   final standing = orderStandingText(context, o, deliveriesOn: deliveriesOn);
   return switch (o.amendment) {
     final next? => StatusChip(
-      label: l10n.salesRevisionInDraft('${next.revision}'),
+      label: l10n.salesRevisionInDraft('$next'),
       tone: statusToneOf(InvoiceStatusKind.draft),
     ),
     null when standing != null => StatusChip(label: standing, tone: _statusTone(o.status), whole: true),
-    null => orderStatusChip(l10n, o, format: appFormatOf(context)),
+    null => _storedStateChip(l10n, o.status, format: appFormatOf(context), closed: o.closed),
   };
 }
 
@@ -149,15 +160,15 @@ String orderStepLabel(AppLocalizations l10n, CustomerOrder order, SalesStep step
     };
 
 /// What is open on the invoice of [o], in the order's currency, which is its invoice's.
-String _openAmount(BuildContext context, CustomerOrder o) => _amountOf(context, o, o.payment.openMinor);
+String _openAmount(BuildContext context, CustomerOrderRow o) => _amountOf(context, o, o.payment.openMinor);
 
 /// [minor] as money of the order [o], in the format of the person who reads.
-String _amountOf(BuildContext context, CustomerOrder o, int minor) => personalFormatOf(context)
-    .moneyNamed(o.shown?.currency ?? appFormatOf(context).currencyCode)
+String _amountOf(BuildContext context, CustomerOrderRow o, int minor) => personalFormatOf(context)
+    .moneyNamed(o.currency ?? appFormatOf(context).currencyCode)
     .formatMinor(minor);
 
 /// What of the invoice of [o] was paid and what was given up, side by side: one of them alone would read as the whole.
-String _paidAndGivenUp(BuildContext context, CustomerOrder o) => o.payment.amountsKnown
+String _paidAndGivenUp(BuildContext context, CustomerOrderRow o) => o.payment.amountsKnown
     ? context.l10n.orderPaymentGivenUp(
         _amountOf(context, o, o.payment.paidMinor),
         _amountOf(context, o, o.payment.givenUpMinor),
@@ -167,7 +178,7 @@ String _paidAndGivenUp(BuildContext context, CustomerOrder o) => o.payment.amoun
 /// The state of the payment of [o]'s invoice as a chip, in the words and tones
 /// the invoices use for the same meaning; null while the order has no invoice:
 /// an order is never shown as paid, or as owing, before it is invoiced.
-StatusChip? orderPaymentChip(BuildContext context, CustomerOrder o, {Key? key}) {
+StatusChip? orderPaymentChip(BuildContext context, CustomerOrderRow o, {Key? key}) {
   final l10n = context.l10n;
   String open() => _openAmount(context, o);
   final (label, kind) = switch (o.payment.state) {

@@ -123,14 +123,19 @@ StatusChip _stateChip(AppLocalizations l10n, RemoteOrder order) => StatusChip(
 
 /// The column of a list of orders with the state of each at another server; [orderOf] finds the order of a row. Where the
 /// room is short it goes before the order's own state, its customer and what is to pay, and the row's menu says it.
-RecordColumn<T> remoteOrderColumn<T>(AppLocalizations l10n, RemoteOrder? Function(T row) orderOf) => RecordColumn(
+RecordColumn<T> remoteOrderColumn<T>(
+  AppLocalizations l10n,
+  RemoteOrder? Function(T row) orderOf, {
+  // a list its server sorts knows nothing of the other servers
+  bool sorts = true,
+}) => RecordColumn(
   id: 'other-server',
   label: l10n.backendServerTitle,
   kind: RecordColumnKind.state,
   rank: 3,
   staysBeside: false,
   flex: 3,
-  sortKey: (row) => orderOf(row)?.state.index ?? -1,
+  sortKey: sorts ? (row) => orderOf(row)?.state.index ?? -1 : null,
   cell: (_, row) => Align(
     alignment: AlignmentDirectional.centerStart,
     child: switch (orderOf(row)) {

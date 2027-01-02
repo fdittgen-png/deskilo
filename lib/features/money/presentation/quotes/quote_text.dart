@@ -2,8 +2,6 @@
 //
 // #4166 (cut 2) -- the words of the quote screens that more than one of them
 // says: a status, a server refusal, the amount of a sent revision and a date.
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show parseCommercialDecimal;
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies;
 import 'package:flutter/material.dart';
 
 import '../../../../core/failure/problem_report.dart';
@@ -16,14 +14,20 @@ import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/order_next_step.dart';
+import '../../domain/quote_net.dart';
 import '../../domain/standalone_invoice.dart'
     show StandaloneLine, lineUnitComposerHour, lineUnitDay, lineUnitFlatRate, lineUnitHalfDay, lineUnitHour, lineUnitJob, lineUnitMonth, lineUnitPiece, lineUnitWeek, lineUnitYear;
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../standalone/line_pricing.dart' show linePricesRefusalText;
 import '../standalone/standalone_missing_text.dart' show salesDocumentMissingList;
 
+export '../../domain/quote_net.dart' show quoteLineNetMinor;
+
+/// What the state of a quote is said from, whole or in its row.
+typedef _QuoteState = ({QuoteStatus status, bool expired, bool setAside});
+
 /// The status a person reads: a sent quote past its validity says expired.
-String _statusLabel(AppLocalizations l10n, CustomerQuote q) {
+String _statusLabel(AppLocalizations l10n, _QuoteState q) {
   if (q.expired && q.status == QuoteStatus.sent) return l10n.quoteStatusExpired;
   return switch (q.status) {
     QuoteStatus.draft => l10n.invoicingStatusDraft,
@@ -31,7 +35,7 @@ String _statusLabel(AppLocalizations l10n, CustomerQuote q) {
     QuoteStatus.accepted => l10n.quoteStatusAccepted,
     QuoteStatus.declined => l10n.quoteStatusDeclined,
     // the customer had accepted it: that is not a sent quote the business took back
-    QuoteStatus.cancelled => q.setAside == null ? l10n.quoteStatusCancelled : l10n.quoteStatusSetAside,
+    QuoteStatus.cancelled => q.setAside ? l10n.quoteStatusSetAside : l10n.quoteStatusCancelled,
     QuoteStatus.converted => l10n.quoteStatusConverted,
   };
 }
@@ -41,7 +45,7 @@ String _statusLabel(AppLocalizations l10n, CustomerQuote q) {
 /// draft and a cancelled offer say nothing to act on, a sent one waits for
 /// its customer, an accepted or invoiced one is done, a declined one is a
 /// refusal, and a validity that ran out asks for a look.
-StatusTone _statusTone(CustomerQuote q) => statusToneOf(
+StatusTone _statusTone(_QuoteState q) => statusToneOf(
   q.expired && q.status == QuoteStatus.sent
       ? InvoiceStatusKind.onHold
       : switch (q.status) {
@@ -70,13 +74,17 @@ String quoteStepLabel(AppLocalizations l10n, CustomerQuote quote, SalesStep step
 };
 
 /// The state of [q] in the list: a quote being amended says so, its own page says the state and the draft apart.
-StatusChip quoteRowChip(AppLocalizations l10n, CustomerQuote q) => switch (q.amendment) {
-  final next? => StatusChip(label: l10n.salesRevisionInDraft('${next.revision}'), tone: statusToneOf(InvoiceStatusKind.draft)),
-  null => quoteStatusChip(l10n, q),
+StatusChip quoteRowChip(AppLocalizations l10n, CustomerQuoteRow q) => switch (q.amendment) {
+  final next? => StatusChip(label: l10n.salesRevisionInDraft('$next'), tone: statusToneOf(InvoiceStatusKind.draft)),
+  null => _stateChip(l10n, (status: q.status, expired: q.expired, setAside: q.wasSetAside)),
 };
 
 /// The state of [q] as the list and the quote's own page say it: its words on its tone.
 StatusChip quoteStatusChip(AppLocalizations l10n, CustomerQuote q, {Key? key}) =>
+    _stateChip(l10n, (status: q.status, expired: q.expired, setAside: q.setAside != null), key: key);
+
+/// The chip of a quote's state: its words on its tone.
+StatusChip _stateChip(AppLocalizations l10n, _QuoteState q, {Key? key}) =>
     StatusChip(key: key, label: _statusLabel(l10n, q), tone: _statusTone(q));
 
 /// What to say for a refusal of the server; nothing was written.
@@ -131,10 +139,13 @@ String revisionTotalText(BuildContext context, int revision, QuoteTotals totals)
 
 /// What the row of [quote] says in place of a sum: the total the customer has, once one was sent; for a first draft what
 /// its lines come to before VAT, or that the total waits while a part is missing.
-String quoteRowAmount(BuildContext context, CustomerQuote quote) {
-  if (quote.saidTotals case final totals?) return quoteAmount(context, totals);
-  if (quote.shown?.missing.isNotEmpty ?? false) return context.l10n.draftTotalOpen;
-  return draftNetText(context, quote.draft?.lines ?? const []);
+String quoteRowAmount(BuildContext context, CustomerQuoteRow quote) {
+  if (quote.totals case final totals?) return quoteAmount(context, totals);
+  if (quote.incomplete) return context.l10n.draftTotalOpen;
+  return switch (quote.netSoFar) {
+    final net? => context.l10n.quoteNetSoFar(appFormatOf(context).money(net.minor, currency: net.currency)),
+    null => '',
+  };
 }
 
 /// What the [lines] of a draft come to before VAT; empty while one of them has no amount.
@@ -181,22 +192,6 @@ String quoteLineText(AppLocalizations l10n, AppFormat format, StandaloneLine lin
   final price = line.unitPriceMinorIn(currency);
   return l10n.quoteLineReading(quantity, price == null ? line.unitPrice : format.money(price, currency: currency));
 }
-
-
-/// What [line] comes to as entered, in minor units of [currency]: its quantity times its unit price, shared out over the
-/// quantity that price is for, worked out exactly and rounded once, halves away from zero, as the issuer rounds a line. A
-/// price given with VAT included counts as entered. Null while a part is missing or is no number.
-int? quoteLineNetMinor(StandaloneLine line, String currency) {
-  final quantity = parseCommercialDecimal(line.quantity, positive: false).value?.value;
-  final price = parseCommercialDecimal(line.unitPrice, positive: false).value?.value;
-  final base = parseCommercialDecimal(line.baseQuantity).value?.value;
-  if (quantity == null || price == null || base == null) return null;
-  final minor = quantity.units * price.units * BigInt.from(10).pow(Currencies.minorDigits(currency)) * base.denominator;
-  final shared = quantity.denominator * price.denominator * base.units;
-  final whole = (minor.abs() * BigInt.two + shared) ~/ (shared * BigInt.two);
-  return (minor.isNegative ? -whole : whole).toInt();
-}
-
 /// #4996 -- a quotation's or an order's line as its pages show it: its number as stored, then its description.
 String numberedLineText(StandaloneLine line) => switch (line.lineNo) {
   final no? when no.isNotEmpty => '$no  ${line.description}',

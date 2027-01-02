@@ -17,7 +17,7 @@ import '../../../../core/ui/kit/choice_menu.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/customer_statement.dart';
-import '../../providers/customer_order_providers.dart';
+import '../../providers/sales_list_providers.dart';
 import '../invoicing/invoicing_customer_actions.dart' show customersPath;
 import '../invoicing/invoicing_reads.dart';
 import '../orders/order_text.dart';
@@ -95,14 +95,14 @@ class CustomerFiguresSection extends ConsumerWidget {
 
   /// How many orders of the customer are neither invoiced nor cancelled; it opens the orders of this customer.
   Widget _orders(BuildContext context, WidgetRef ref) => AsyncReadBody.part(
-    value: ref.watch(customerOrdersProvider(workspaceId)),
+    value: ref.watch(openOrdersOfCustomerProvider((workspaceId: workspaceId, subjectId: _id))),
     retryKey: const ValueKey('customer-figure-orders-retry'),
-    onRetry: () => ref.invalidate(customerOrdersProvider(workspaceId)),
+    onRetry: () => ref.invalidate(openOrdersOfCustomerProvider((workspaceId: workspaceId, subjectId: _id))),
     refusal: (error) => error is OrderRefusal ? orderRefusalText(context.l10n, error) : null,
-    data: (read) => _Figure(
+    data: (open) => _Figure(
       name: 'customer-figure-orders',
       label: context.l10n.customerFiguresOrders,
-      values: ['${read.orders.where((o) => o.subjectId == _id && o.openForActions).length}'],
+      values: ['$open'],
       opens: () => unawaited(context.push(Routes.moneyOrdersOf(_id))),
     ),
   );

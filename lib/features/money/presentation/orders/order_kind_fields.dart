@@ -13,7 +13,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/order_project_choice.dart';
-import '../../providers/customer_order_providers.dart';
+import '../../providers/sales_list_providers.dart';
 import 'order_header_fields.dart' show OrderHeaderScope;
 import 'order_text.dart';
 
@@ -110,12 +110,13 @@ class _ReturnedOrderPicker extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final orders = ref.watch(businessOrdersProvider(scope.workspaceId)).value?.orders ??
-        const <CustomerOrder>[]; // empty-ok: no orders read yet means nothing to choose, and the field says so
+    final orders = switch (scope.subjectId) {
+      final subject? => ref.watch(ordersOfCustomerProvider((workspaceId: scope.workspaceId, subjectId: subject))).value,
+      null => null,
+    } ?? const <CustomerOrderRow>[]; // empty-ok: no orders read yet means nothing to choose, and the field says so
     final candidates = [
       for (final o in orders)
-        if (o.subjectId == scope.subjectId &&
-            o.id != scope.orderId &&
+        if (o.id != scope.orderId &&
             o.type != OrderType.returnOrder &&
             (o.status == OrderStatus.confirmed || o.status == OrderStatus.invoiced))
           (o.id, o.reference ?? l10n.orderDocName),

@@ -7,7 +7,8 @@
 // #4492 -- the list is a records table like the invoices beside it: number,
 // customer, state, validity and amount as columns (cards on a phone), a
 // filter, the states as chips and the total per currency.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show DocumentNumber;
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +18,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/storage/pane_width_store.dart';
@@ -29,12 +31,12 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_card_parts.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/customer_quote.dart';
-import '../../domain/order_next_step.dart';
 import '../../providers/billing_customer_providers.dart';
-import '../../providers/customer_quote_providers.dart';
+import '../../providers/sales_list_providers.dart';
 import '../quotes/quote_text.dart';
 import 'customer_quote_screen.dart';
 import 'money_view_data.dart';
+import 'sales_list_served.dart';
 
 class CustomerQuotesScreen extends ConsumerWidget {
   const CustomerQuotesScreen({super.key});
@@ -97,7 +99,9 @@ class _Body extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final quotes = ref.watch(customerQuotesProvider(workspaceId));
+    final SalesListKey list = (workspaceId: workspaceId, customer: null);
+    final pages = customerQuotePagesProvider(list);
+    final quotes = ref.watch(pages);
     // empty-ok: the names only label the rows; without them a row names no customer
     final names = quoteCustomerNames(
       ref.watch(billingCustomersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ?? const [], // empty-ok: the names only label the rows
@@ -128,13 +132,19 @@ class _Body extends ConsumerWidget {
                     ? quoteRefusalText(l10n, error)
                     : null,
                 retryKey: const ValueKey('quotes-retry'),
-                onRetry: () => ref.invalidate(customerQuotesProvider(workspaceId)),
+                onRetry: () => ref.invalidate(pages),
               ),
             ),
             _ => _QuotesTable(
-              quotes: quotes.value ?? const <CustomerQuote>[], // empty-ok: the table shows loading while it is not read
-              state: quotes.hasValue ? RecordsState.ready : RecordsState.loading,
+              shown: quotes.value,
+              query: ref.watch(quoteListAskingProvider(list).select((asked) => asked.table)),
+              served: servedList(
+                quotes,
+                onQuery: ref.read(quoteListAskingProvider(list).notifier).table,
+                onMore: () => unawaited(ref.read(pages.notifier).showMore()),
+              ),
               names: names,
+              namesOnly: ref.watch(recordingPrivacyProvider),
             ),
           },
         ),
@@ -145,13 +155,24 @@ class _Body extends ConsumerWidget {
 
 class _QuotesTable extends StatelessWidget {
   const _QuotesTable({
-    required this.quotes,
-    required this.state,
+    required this.shown,
+    required this.query,
+    required this.served,
     required this.names,
+    required this.namesOnly,
   });
 
-  final List<CustomerQuote> quotes;
-  final RecordsState state;
+  /// The quotes read so far; null while the first ones are.
+  final SalesListShown<CustomerQuoteRow>? shown;
+
+  /// What is asked of the list now: the table opens with it.
+  final RecordsQuery query;
+
+  /// What the server says of the quotes beside the rows, and how it is asked for others.
+  final RecordsServed served;
+
+  /// Whether nobody is named but by [names]: invented names are shown.
+  final bool namesOnly;
 
   /// The customers' names by subject.
   final Map<String, String> names;
@@ -159,18 +180,19 @@ class _QuotesTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    String customer(CustomerQuote q) => names[q.subjectId] ?? '';
-    String until(CustomerQuote q) => switch (q.shown?.validUntil) {
+    String customer(CustomerQuoteRow q) => names[q.subjectId] ?? (namesOnly ? '' : q.customerName);
+    String until(CustomerQuoteRow q) => switch (q.validUntil) {
       final day? => quoteDate(context, day),
       null => '',
     };
-    String amount(CustomerQuote q) => quoteRowAmount(context, q);
-    bool stands(CustomerQuote q, QuoteStatus status) =>
-        q.status == status && !(q.expired && status == QuoteStatus.sent);
-    return RecordsTable<CustomerQuote>(
+    String amount(CustomerQuoteRow q) => quoteRowAmount(context, q);
+    RecordChip<CustomerQuoteRow> chip(String id, String label) => RecordChip(id: id, label: label, keeps: (_) => true);
+    return RecordsTable<CustomerQuoteRow>(
       tableId: 'customer-quotes',
-      rows: quotes,
-      state: state,
+      rows: shown?.rows ?? const [], // empty-ok: the table shows loading while none is read
+      state: shown == null ? RecordsState.loading : RecordsState.ready,
+      initialQuery: query,
+      served: served,
       keyOf: (q) => q.id,
       searchText: (q) => '${q.reference ?? ''} ${customer(q)}',
       onOpen: (q) => openRecord(context, Routes.moneyQuotes, q.id),
@@ -180,23 +202,11 @@ class _QuotesTable extends StatelessWidget {
         title: l10n.quotesEmpty,
       ),
       chips: [
-        RecordChip(
-          id: 'draft',
-          label: l10n.invoicingStatusDraft,
-          keeps: (q) => stands(q, QuoteStatus.draft),
-        ),
-        RecordChip(
-          id: 'sent',
-          label: l10n.quoteStatusSent,
-          keeps: (q) => stands(q, QuoteStatus.sent),
-        ),
-        RecordChip(
-          id: 'accepted',
-          label: l10n.quoteStatusAccepted,
-          keeps: (q) => stands(q, QuoteStatus.accepted),
-        ),
+        chip(QuoteStatus.draft.name, l10n.invoicingStatusDraft),
+        chip(QuoteStatus.sent.name, l10n.quoteStatusSent),
+        chip(QuoteStatus.accepted.name, l10n.quoteStatusAccepted),
       ],
-      amountOf: (q) => switch (q.saidTotals) {
+      amountOf: (q) => switch (q.totals) {
         final totals? => (currency: totals.currency, minor: totals.totalCents),
         null => null,
       },
@@ -212,7 +222,7 @@ class _QuotesTable extends StatelessWidget {
           kind: RecordColumnKind.documentNumber,
           flex: 2,
           hideable: false,
-          sortKey: (q) => DocumentNumber(q.reference ?? ''),
+          sortKey: sortedByServer,
           cell: (_, q) => Text(q.reference ?? ''),
         ),
         RecordColumn(
@@ -220,7 +230,7 @@ class _QuotesTable extends StatelessWidget {
           label: l10n.invoicingColCustomer,
           rank: 0,
           flex: 4,
-          sortKey: customer,
+          sortKey: sortedByServer,
           cell: (_, q) => Text(customer(q), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
@@ -229,7 +239,7 @@ class _QuotesTable extends StatelessWidget {
           kind: RecordColumnKind.state,
           rank: 0,
           flex: 3,
-          sortKey: (q) => q.status.index,
+          sortKey: sortedByServer,
           cell: (_, q) => Align(
             alignment: AlignmentDirectional.centerStart,
             child: quoteRowChip(l10n, q),
@@ -242,7 +252,7 @@ class _QuotesTable extends StatelessWidget {
           rank: 1,
           staysBeside: false,
           flex: 3,
-          sortKey: (q) => q.shown?.validUntil ?? DateTime(0),
+          sortKey: sortedByServer,
           cell: (_, q) => Text(until(q)),
         ),
         RecordColumn(
@@ -251,7 +261,7 @@ class _QuotesTable extends StatelessWidget {
           kind: RecordColumnKind.number,
           rank: 0,
           flex: 3,
-          sortKey: (q) => q.saidTotals?.totalCents ?? 0,
+          sortKey: sortedByServer,
           cell: (_, q) => Text(amount(q)),
         ),
       ],

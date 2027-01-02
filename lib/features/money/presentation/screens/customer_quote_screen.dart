@@ -39,6 +39,7 @@ import '../../providers/all_at_once_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../../providers/goods_delivery_providers.dart';
+import '../../providers/sales_list_providers.dart';
 import '../orders/all_at_once_sheet.dart';
 import '../orders/order_text.dart';
 import '../quotes/quote_conversion_sheet.dart';
@@ -125,7 +126,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
     final outcome = await act(ref.read(customerQuoteCommandProvider));
     if (!mounted) return;
     ref
-      ..invalidate(customerQuotesProvider(workspaceId))
+      ..invalidate(customerQuotePagesProvider)
       ..invalidate(customerQuoteProvider((workspaceId: workspaceId, quoteId: widget.quoteId)));
     final l10n = context.l10n;
     setState(() {
@@ -151,9 +152,9 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
     final outcome = await ref.read(customerOrderCommandProvider).fromQuote(workspaceId, quote.id);
     if (!mounted) return;
     ref
-      ..invalidate(customerQuotesProvider(workspaceId))
+      ..invalidate(customerQuotePagesProvider)
       ..invalidate(customerQuoteProvider((workspaceId: workspaceId, quoteId: widget.quoteId)))
-      ..invalidate(customerOrdersProvider(workspaceId));
+      ..invalidate(customerOrderPagesProvider);
     final l10n = context.l10n;
     setState(() {
       _busy = false;
@@ -204,7 +205,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
         : await QuoteDecisionSheet.show(context, workspaceId: workspaceId, quote: quote);
     if (!done || !mounted) return;
     ref
-      ..invalidate(customerQuotesProvider(workspaceId))
+      ..invalidate(customerQuotePagesProvider)
       ..invalidate(customerQuoteProvider((workspaceId: workspaceId, quoteId: widget.quoteId)));
   }
 

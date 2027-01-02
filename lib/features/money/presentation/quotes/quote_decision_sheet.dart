@@ -15,6 +15,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_quote.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_quote_providers.dart';
+import '../../providers/sales_list_providers.dart';
 import 'quote_text.dart';
 
 /// The sources the issuer can name, by the server's own words.
@@ -92,7 +93,7 @@ abstract final class QuoteDecisionSheet {
           if (outcome is CommandDone) {
             // the server kept the answer: the quote and the list are read again now
             ref
-              ..invalidate(customerQuotesProvider(workspaceId))
+              ..invalidate(customerQuotePagesProvider)
               ..invalidate(customerQuoteProvider((workspaceId: workspaceId, quoteId: quote.id)));
           }
           return switch (outcome) {

@@ -30,6 +30,7 @@ import '../../providers/invoice_payment_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/outstanding_attempts.dart';
 import '../../providers/pay_back_providers.dart';
+import '../../providers/sales_list_providers.dart';
 import '../payment_method_labels.dart';
 import 'credit_note_held.dart';
 import 'invoicing_reads.dart' show paymentFormWaysProvider;
@@ -236,8 +237,9 @@ class InvoicePaymentForm {
   void _readAgain() {
     readAfterPayBack(_form);
     _form
-      ..invalidate(businessOrdersProvider(invoice.workspaceId))
-      ..invalidate(customerOrdersProvider(invoice.workspaceId))
+      ..invalidate(openOrdersOfCustomerProvider)
+      ..invalidate(ordersOfCustomerProvider)
+      ..invalidate(customerOrderPagesProvider)
       // the page of the order may be open under the invoice's, and which order that is the invoice does not say
       ..invalidate(customerOrderProvider);
   }

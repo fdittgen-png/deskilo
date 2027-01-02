@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../app/desk_members/demo_employment.dart' show demoEmployeesOf;
 import '../../app/record_joining/record_joining_providers.dart';
+import '../../features/money/domain/sales_list.dart';
 import '../../features/money/providers/accounting_connection_providers.dart';
 import '../../features/money/providers/asset_providers.dart';
 import '../../features/money/providers/book_period_providers.dart';
@@ -431,8 +432,8 @@ Future<List<({String currency, int minor})>> demoOpenPayables(Ref ref, String wo
 
 /// How many quotes of [workspaceId] are sent, still valid and not answered, as its page of quotes marks them.
 Future<int> demoOpenQuotes(Ref ref, String workspaceId) async {
-  final all = await ref.read(customerQuoteRepositoryProvider).quotes(workspaceId);
-  return all.where((q) => q.status == .sent && !q.expired).length;
+  final page = await ref.read(customerQuoteRepositoryProvider).quotesPage(workspaceId, const SalesListQuery(), limit: 1);
+  return page.counts['sent'] ?? 0;
 }
 
 /// The functions the business [workspaceId] of the Demo has switched on now.
@@ -460,7 +461,8 @@ class _DemoFeatureRecords implements FeatureRecordsReader {
   late final Map<WorkspaceFeature, Future<int> Function(String workspaceId)> _counts = {
     WorkspaceFeature.assetRegister: (id) => _length(_ref.read(workspaceAssetRepositoryProvider).fetchAssets(id)),
     WorkspaceFeature.billingCustomers: (id) => _length(_stores.billingCustomers.fetch(id)),
-    WorkspaceFeature.customerQuotes: (id) => _length(_ref.read(customerQuoteRepositoryProvider).quotes(id)),
+    WorkspaceFeature.customerQuotes: (id) async =>
+        (await _ref.read(customerQuoteRepositoryProvider).quotesPage(id, const SalesListQuery(), limit: 1)).matched,
     WorkspaceFeature.externalRooms: (id) => _length(_ref.read(roomRentalRepositoryProvider).fetchPlans(id)),
     WorkspaceFeature.guestPasses: (id) => _length(_stores.guestPasses.repository.passesSold(id)),
     WorkspaceFeature.oneTimeCustomers: (id) async {
@@ -471,10 +473,8 @@ class _DemoFeatureRecords implements FeatureRecordsReader {
     WorkspaceFeature.premisesLease: (id) => _length(_ref.read(premisesLeaseRepositoryProvider).fetchLeases(id)),
     WorkspaceFeature.purchaseOrders: (id) => _length(_stores.orders.fetchOrders(id)),
     WorkspaceFeature.purchases: (id) => _length(_stores.buying.purchases.fetchPurchases(id)),
-    WorkspaceFeature.salesOrders: (id) async {
-      final list = await _ref.read(customerOrderRepositoryProvider).orders(id);
-      return list.orders.length;
-    },
+    WorkspaceFeature.salesOrders: (id) async =>
+        (await _ref.read(customerOrderRepositoryProvider).ordersPage(id, const SalesListQuery(), limit: 1)).matched,
     WorkspaceFeature.serviceFulfilment: (id) =>
         _length(_ref.read(serviceFulfilmentRepositoryProvider).fulfilments(id)),
     WorkspaceFeature.spaceRental: (id) => _bookings(id, rented: true),

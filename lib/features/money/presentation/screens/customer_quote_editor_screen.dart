@@ -37,6 +37,7 @@ import '../../providers/customer_quote_providers.dart';
 import '../../providers/line_price_provider.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
+import '../../providers/sales_list_providers.dart';
 import '../quotes/draft_lines_summary.dart';
 import '../quotes/quote_editor_form.dart';
 import '../quotes/quote_line_fields.dart';
@@ -163,7 +164,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
         _pricesSaid = _pricesOf(workspaceId).afterSave(l10n, _form.doc.lines, saved);
         // the page's close now leads to the quote it made
         setState(() => _form.markClean(context));
-        ref.invalidate(customerQuotesProvider(workspaceId));
+        ref.invalidate(customerQuotePagesProvider);
         return true;
       case CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)):
         _form.refused(_form.doc.refusalText(l10n, refusal.missing, () => quoteRefusalText(l10n, refusal)), quoteMissingFacts(refusal));
@@ -218,7 +219,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     if (!mounted) return;
     final l10n = context.l10n;
     ref
-      ..invalidate(customerQuotesProvider(workspaceId))
+      ..invalidate(customerQuotePagesProvider)
       ..invalidate(customerQuoteProvider((workspaceId: workspaceId, quoteId: id)));
     switch (outcome) {
       case CommandDone():

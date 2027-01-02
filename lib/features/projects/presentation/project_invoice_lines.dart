@@ -176,7 +176,7 @@ class ProjectOrderNotice extends ConsumerWidget {
     }
     return Column(
       children: [
-        for (final order in read.value ?? const <CustomerOrder>[]) // empty-ok: the notice above said a failure, and one being read says nothing yet
+        for (final order in read.value ?? const <CustomerOrderRow>[]) // empty-ok: the notice above said a failure, and one being read says nothing yet
           InlineBanner(
             icon: Icons.info_outline,
             text: l10n.projectsChoiceOrder(order.reference ?? ''),

@@ -34,6 +34,7 @@ import 'purchase_approval_provider.dart';
 import 'purchase_order_providers.dart';
 import 'purchase_providers.dart';
 import 'sales_contribution_providers.dart';
+import 'sales_list_providers.dart';
 import 'small_business_providers.dart' show smallBusinessStandingProvider;
 import 'standalone_invoice_providers.dart' show invoiceServicesProvider;
 import 'supplier_balance_provider.dart';
@@ -214,7 +215,7 @@ final moneyInvalidations = [
     const ['purchase_orders'],
     [purchaseOrdersProvider, purchaseOrderReceiptsProvider, purchaseOrderSendsProvider],
   ),
-  InvalidationContribution(const ['customer_quotes'], [customerQuotesProvider, customerQuoteProvider]),
+  InvalidationContribution(const ['customer_quotes'], [customerQuotePagesProvider, customerQuoteProvider]),
   // what two linked businesses share stands or falls with the document it was made from
   InvalidationContribution(const ['customer_quotes', 'customer_orders', 'purchase_orders'], [counterpartsProvider]),
   // The deposit of a quote is read with the quote and with its order: asked, paid, waiting for approval or credited, both
@@ -228,8 +229,9 @@ final moneyInvalidations = [
   InvalidationContribution(
     const ['customer_orders', 'goods_deliveries', 'stock_movements'],
     [
-      customerOrdersProvider,
-      businessOrdersProvider,
+      customerOrderPagesProvider,
+      ordersOfCustomerProvider,
+      openOrdersOfCustomerProvider,
       orderBacklogProvider,
       customerOrderProvider,
       customerOrderHistoryProvider,

@@ -121,7 +121,7 @@ class OrderSummaryCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpacing.sm,
         children: [
-          if (orderStandingText(context, order, deliveriesOn: deliveriesOn) case final standing?)
+          if (orderStandingText(context, CustomerOrderRow.of(order), deliveriesOn: deliveriesOn) case final standing?)
             Text(standing, key: const ValueKey('order-standing'), style: theme.textTheme.titleMedium),
           if (customer case final name?)
             Text(name, key: const ValueKey('order-customer'), style: theme.textTheme.titleSmall),
@@ -133,7 +133,7 @@ class OrderSummaryCard extends ConsumerWidget {
               ..._total(context),
               orderStatusChip(l10n, order, format: appFormatOf(context), key: const ValueKey('order-status')),
               // whether its invoice was paid, read from the invoice; nothing before there is one
-              ?orderPaymentChip(context, order, key: const ValueKey('order-payment')),
+              ?orderPaymentChip(context, CustomerOrderRow.of(order), key: const ValueKey('order-payment')),
             ],
           ),
           if (order.saidTotals case final totals?) DocumentVatLines(totals: totals),

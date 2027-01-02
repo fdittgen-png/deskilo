@@ -36,6 +36,7 @@ import '../../providers/customer_order_providers.dart';
 import '../../providers/line_price_provider.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
+import '../../providers/sales_list_providers.dart';
 import '../orders/order_editor_actions.dart';
 import '../orders/order_editor_form.dart';
 import '../orders/order_editor_line_facts.dart';
@@ -182,7 +183,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         if (input.oneTimeParty != null) unawaited(savedTo(ref, const ['billing_customers']));
         // the page's close now leads to the order it made
         if (mounted) setState(() {});
-        ref.invalidate(customerOrdersProvider(workspaceId));
+        ref.invalidate(customerOrderPagesProvider);
         return true;
       case CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)):
         _say(_form.doc.refusalText(l10n, refusal.missing, () => orderRefusalText(l10n, refusal, format: appFormatOf(context))), busy: true);

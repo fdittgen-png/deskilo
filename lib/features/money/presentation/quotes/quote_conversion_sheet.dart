@@ -14,6 +14,7 @@ import '../../domain/goods_delivery.dart';
 import '../../domain/order_next_step.dart';
 import '../../domain/previewed_document.dart';
 import '../../providers/customer_quote_providers.dart';
+import '../../providers/sales_list_providers.dart';
 import '../orders/order_text.dart' show stillToDeliverText;
 import '../standalone/invoice_from_document_sheet.dart';
 import '../standalone/invoiced_goods.dart';
@@ -76,7 +77,7 @@ abstract final class QuoteConversion {
         refusalText: (l10n, cause) =>
             cause is QuoteRefusal ? quoteRefusalText(l10n, cause) : null,
         settled: (ref) => ref
-          ..invalidate(customerQuotesProvider(workspaceId))
+          ..invalidate(customerQuotePagesProvider)
           ..invalidate(
             customerQuoteProvider((
               workspaceId: workspaceId,

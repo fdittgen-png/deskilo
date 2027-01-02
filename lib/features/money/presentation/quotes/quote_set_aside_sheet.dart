@@ -14,6 +14,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_quote.dart';
 import '../../providers/customer_quote_providers.dart';
+import '../../providers/sales_list_providers.dart';
 import '../screens/money_view_data.dart';
 import 'quote_text.dart';
 
@@ -41,7 +42,7 @@ Future<void> showQuoteSetAside(
           .setAside(workspaceId, quoteId, reason: reason.values[_reason]!, dropDrafts: dropDrafts);
       // also after a refusal: what stands in the way may be new to the page
       ref
-        ..invalidate(customerQuotesProvider(workspaceId))
+        ..invalidate(customerQuotePagesProvider)
         ..invalidate(customerQuoteProvider((workspaceId: workspaceId, quoteId: quoteId)));
       refused = switch (outcome) {
         CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)) => refusal,
