@@ -112,12 +112,11 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
   /// A screen a step opened lies over the page it was opened from. Once nothing lies over the page (a menu entry was
   /// chosen, which drops what was open) the step is left, and so is the way back to it.
   void _leftByMenu() {
-    final shown = widget.router.routerDelegate.currentConfiguration;
-    if (shown.isEmpty || !ref.read(setupReturnPendingProvider) || hasPushedPage(shown.matches)) return;
+    // asked after the frame: the router may speak while this bar is being moved in the tree
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
+      if (!mounted || !ref.read(setupReturnPendingProvider)) return;
       final now = widget.router.routerDelegate.currentConfiguration;
-      if (!hasPushedPage(now.matches)) ref.read(setupReturnPendingProvider.notifier).set(open: false);
+      if (now.isNotEmpty && !hasPushedPage(now.matches)) ref.read(setupReturnPendingProvider.notifier).set(open: false);
     });
   }
 

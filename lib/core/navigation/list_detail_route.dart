@@ -236,6 +236,15 @@ class _BesideRoute extends Route<void> {
   @override
   List<OverlayEntry> get overlayEntries => _entries;
 
+  /// Nothing moves out of sight here, so the entry is over at once: one that never says so stays in the navigator's
+  /// history, over the pages that are closed after it.
+  @override
+  bool didPop(void result) {
+    final popped = super.didPop(result);
+    navigator?.finalizeRoute(this);
+    return popped;
+  }
+
   @override
   void dispose() {
     for (final e in _entries) {
