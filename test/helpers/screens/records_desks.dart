@@ -412,8 +412,8 @@ final invoicingCustomersDesk = RecordsDesk<CustomerLine>((t, locale) => _invoici
 const purchasesDesk = RecordsDesk<({PurchaseSummary doc, String supplier, int? open, BillState state})>(_purchases);
 const purchaseOrdersDesk = RecordsDesk<PurchaseOrder>(_purchaseOrders);
 const purchaseApprovalsDesk = RecordsDesk<PurchaseSummary>(_approvals);
-const salesOrdersDesk = RecordsDesk<CustomerOrder>(_orders);
+const salesOrdersDesk = RecordsDesk<CustomerOrderRow>(_orders);
 const orderBacklogDesk = RecordsDesk<OrderBacklogLine>(_backlog);
-const quotesDesk = RecordsDesk<CustomerQuote>(_quotes);
+const quotesDesk = RecordsDesk<CustomerQuoteRow>(_quotes);
 const suppliersDesk = RecordsDesk<Supplier>(_supplierList);
 const membersDesk = RecordsDesk<Member>(_members);
