@@ -69,14 +69,18 @@ class _SampleDataBodyState extends ConsumerState<_SampleDataBody> {
     _settle(ok ? _Failure.none : _Failure.fill);
   }
 
-  /// Asks with the numbers of [batch] before it is erased, and says afterwards what was.
-  Future<void> _clear(SampleDataBatch batch) async {
-    final l10n = context.l10n;
+  /// Asks with the numbers of [batch] before it is erased.
+  Future<void> _askToClear(SampleDataBatch batch) async {
     final sure = await showAppDialog<bool>(
       context: context,
       builder: (_) => SampleDataClearQuestion(batch: batch),
     );
-    if (sure != true || !mounted) return;
+    if (sure == true && mounted) await _clear(batch);
+  }
+
+  /// Erases [batch] and says what was erased; a second try after a failure comes here, for the answer is known.
+  Future<void> _clear(SampleDataBatch batch) async {
+    final l10n = context.l10n;
     setState(() => _busy = true);
     final ok = await runGuarded(
       context,
@@ -173,7 +177,7 @@ class _SampleDataBodyState extends ConsumerState<_SampleDataBody> {
           const SizedBox(height: AppSpacing.sm),
           OutlinedButton(
             key: const ValueKey('sample-data-clear'),
-            onPressed: _busy ? null : () => _clear(batch),
+            onPressed: _busy ? null : () => _askToClear(batch),
             child: Text(l10n.sampleDataClear),
           ),
         ],
@@ -184,6 +188,7 @@ class _SampleDataBodyState extends ConsumerState<_SampleDataBody> {
 }
 
 /// The question before the sample data goes: how much of [batch] is erased, and that the person's own data stays.
+@visibleForTesting
 class SampleDataClearQuestion extends StatelessWidget {
   const SampleDataClearQuestion({super.key, required this.batch});
 

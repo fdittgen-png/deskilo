@@ -186,10 +186,12 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const ValueKey('sample-data-counts')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 300)); // the question has gone
     await tester.tap(find.text('Try again'));
     for (var i = 0; i < 4; i++) {
       await tester.pump();
     }
+    expect(find.byType(SampleDataClearQuestion), findsNothing, reason: 'the yes was given already');
     expect(repository.calls, ['clear', 'clear']);
     expect(find.byKey(const ValueKey('sample-data-not-cleared')), findsNothing);
     expect(find.byKey(const ValueKey('sample-data-fill')), findsOneWidget);
