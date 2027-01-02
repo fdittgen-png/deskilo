@@ -38,4 +38,4 @@ begin
   execute v_def;
 end $do$;
 
-select public.set_deskilo_schema_version(1600);
+select public.set_deskilo_schema_version(1601);
