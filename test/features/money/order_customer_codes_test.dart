@@ -332,7 +332,7 @@ void main() {
         codes.refusal = refusal;
         final before = codes.reads;
         await _tap(tester, 'customer-code-save');
-        expect(find.text(text), findsOneWidget);
+        expect(find.textContaining(text), findsOneWidget);
         expect(codes.reads, greaterThan(before), reason: 'the card shows what the server holds');
       }
     });

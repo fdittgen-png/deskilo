@@ -90,7 +90,7 @@ Set<String> _stateProblems(_State state) {
   // The two shared primitives that say a read failed: the banner of a list
   // and the failed row of a records table.
   final failed =
-      find.text('This could not be loaded. Try again.').evaluate().isNotEmpty ||
+      find.textContaining('This could not be loaded. Try again.').evaluate().isNotEmpty ||
       find.text('The list could not be read.').evaluate().isNotEmpty;
   final denied = find
       .text(

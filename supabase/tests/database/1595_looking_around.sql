@@ -330,7 +330,7 @@ select is(concat_ws(', ', pg_temp.look_enter('2001:db8:1:2::1'), pg_temp.look_en
 select is((select visitors || ' of ' || visits from public.look_days), '4 of 6', 'the operator counts four visitors and six visits');
 do $$ begin perform pg_temp.look_limit('instance.look_visits_per_day', 6); end $$;
 select is(pg_temp.look_enter('198.51.100.9'), 'ERR DKR38 day_full', 'all visitors together have a limit as well');
--- a fingerprint may hold any three digits by chance, so its form is asked for: an address has dots or colons
+-- a fingerprint is 32 random hexadecimal digits: looking for the digits of an address in it finds some by chance
 select is((select count(*)::int from public.look_visits where caller !~ '^[0-9a-f]{32}$'), 0, 'no address is kept');
 select is(pg_temp.look_as(1, $q$select public.operator_shown_businesses_v1() #>> '{days,0,visitors}'$q$), '4', 'the operator reads how many came');
 select is(pg_temp.look_as(1, $q$select min(s ->> 'owner') from jsonb_array_elements(public.operator_shown_businesses_v1() -> 'shown') s where s ->> 'name' = 'Mill'$q$),
