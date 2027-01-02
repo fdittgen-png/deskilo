@@ -297,6 +297,7 @@ class _SetupLegalIdentityStepState
             ),
             const FormGap(),
             LegalAddressFields(
+              country: _stored?.countryCode ?? '',
               street: _fields['street'],
               postalCode: _fields['postalCode'],
               city: _fields['city'],

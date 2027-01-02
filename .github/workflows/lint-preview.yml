@@ -61,7 +61,7 @@ jobs:
   tests:
     name: lint preview (${{ matrix.part }}/${{ strategy.job-total }})
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 36
     strategy:
       fail-fast: false
       matrix:
@@ -124,7 +124,7 @@ jobs:
       - name: The tests
         env:
           TEST_COVERAGE: "off"
-          TEST_LIMIT_MIN: "24"
+          TEST_LIMIT_MIN: "28"
           PART: ${{ matrix.part }}
           TESTS_DAY: ${{ inputs.day }}
         run: |

@@ -2567,6 +2567,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get attentionCustomerKindsUnread =>
+      'Die Kunden ohne Angabe privat oder geschäftlich konnten nicht gelesen werden';
+
+  @override
   String attentionDecide(String subject) {
     return 'Entscheiden: $subject';
   }
@@ -2956,6 +2960,18 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count zur Prüfung zurückgehaltene Abrechnungen ansehen',
       one: '1 zur Prüfung zurückgehaltene Abrechnung ansehen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSayCustomerKinds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Angeben, ob $count Kunden als Unternehmen oder als Privatperson abgerechnet werden',
+      one: 'Angeben, ob 1 Kunde als Unternehmen oder als Privatperson abgerechnet wird',
     );
     return '$_temp0';
   }
@@ -38389,6 +38405,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get linkedDetailsVat => 'Berechnet Umsatzsteuer';
 
   @override
+  String linkedDetailsWaiting(String name) {
+    return '$name hat die Verknüpfung bestätigt, aber die Adresse steht noch nicht in Ihrem Datensatz: Das Dokument würde nur den Namen tragen. Übernehmen Sie zuerst die Angaben.';
+  }
+
+  @override
   String get linkedDetailsYours => 'Ihre Angaben';
 
   @override
@@ -47429,6 +47450,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get partyLinksAskedTitle => 'Lehrkräfte und Lieferanten';
+
+  @override
+  String get partyNumberDigits =>
+      'Diese Ziffern passen nicht zusammen. Eine davon ist wahrscheinlich vertippt.';
+
+  @override
+  String get partyNumberOtherSiren =>
+      'Diese USt-IdNr. gehört zu einer anderen SIREN.';
+
+  @override
+  String get partyNumberPostalCode =>
+      'Eine französische Postleitzahl hat 5 Ziffern.';
+
+  @override
+  String get partyNumberSirenLength =>
+      'Eine SIREN hat 9 Ziffern, eine SIRET 14.';
+
+  @override
+  String partyNumberVatForm(String prefix) {
+    return 'Eine USt-IdNr., die mit $prefix beginnt, hat eine andere Form. Bitte prüfen Sie sie.';
+  }
 
   @override
   String passesEndingClassesLeft(int count) {

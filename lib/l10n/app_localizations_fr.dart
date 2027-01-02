@@ -2573,6 +2573,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get attentionCustomerKindsUnread =>
+      'Les clients dont le type manque n’ont pas pu être lus';
+
+  @override
   String attentionDecide(String subject) {
     return 'À décider : $subject';
   }
@@ -2961,6 +2965,19 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Examiner $count relevés de règlement mis en attente',
       one: 'Examiner $count relevé de règlement mis en attente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSayCustomerKinds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Dire si $count clients sont facturés comme entreprise ou comme particulier',
+      one:
+          'Dire si $count client est facturé comme entreprise ou comme particulier',
     );
     return '$_temp0';
   }
@@ -38430,6 +38447,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkedDetailsVat => 'Facture la TVA';
 
   @override
+  String linkedDetailsWaiting(String name) {
+    return '$name a confirmé le lien, mais son adresse n’est pas encore dans votre fiche : le document ne porterait que le nom. Reprenez d’abord ses coordonnées.';
+  }
+
+  @override
   String get linkedDetailsYours => 'Les vôtres';
 
   @override
@@ -47501,6 +47523,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partyLinksAskedTitle => 'Enseignants et fournisseurs';
+
+  @override
+  String get partyNumberDigits =>
+      'Ces chiffres ne vont pas ensemble. L’un d’eux est sans doute mal saisi.';
+
+  @override
+  String get partyNumberOtherSiren =>
+      'Ce numéro de TVA est celui d’un autre SIREN.';
+
+  @override
+  String get partyNumberPostalCode => 'Un code postal français a 5 chiffres.';
+
+  @override
+  String get partyNumberSirenLength =>
+      'Un SIREN a 9 chiffres, un SIRET en a 14.';
+
+  @override
+  String partyNumberVatForm(String prefix) {
+    return 'Un numéro de TVA qui commence par $prefix a une autre forme. Vérifiez-le.';
+  }
 
   @override
   String passesEndingClassesLeft(int count) {
