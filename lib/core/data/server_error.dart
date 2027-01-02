@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:supabase_flutter/supabase_flutter.dart'
-    show AuthException, AuthRetryableFetchException, PostgrestException;
+    show AuthException, AuthRetryableFetchException, FunctionException, PostgrestException;
 
 import '../failure/app_failure.dart';
 
@@ -49,6 +49,16 @@ String? serverErrorCode(Object error) => switch (error) {
 String? serverErrorDetails(Object error) => switch (error) {
       PostgrestException(:final details) => details?.toString(),
       Refusal(:final details) => details,
+      _ => null,
+    };
+
+final _requestId = RegExp(r'^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$');
+
+/// The number a server function named for its failure: the beginning of the request's id, under which its log line
+/// stands. Null when it named none.
+String? serverFailureNumber(Object error) => switch (error) {
+      FunctionException(details: {'request_id': final String id}) when _requestId.hasMatch(id) => id.substring(0, 8),
+      AppFailure(:final cause?) => serverFailureNumber(cause),
       _ => null,
     };
 

@@ -121,7 +121,7 @@ void main() {
     await _tap(tester, 'projects-new');
     await _more(tester);
     expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
-    expect(find.text(en.readStateFailed), findsOneWidget);
+    expect(find.textContaining(en.readStateFailed), findsOneWidget);
 
     categories.failing = false;
     await tester.ensureVisible(

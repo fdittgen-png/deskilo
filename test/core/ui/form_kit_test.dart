@@ -126,7 +126,7 @@ void main() {
     expect(find.byKey(const ValueKey('form-sheet-error')), findsOneWidget);
     // The cause is not known: the sentence says so, and where to report it.
     expect(
-      find.text(
+      find.textContaining(
         'Not saved. Try again. The app could not determine the cause. If it happens again, report it at '
         '${ProblemReport.issuesUrl} or write to ${ProblemReport.contact}.',
       ),

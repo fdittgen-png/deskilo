@@ -25,6 +25,12 @@ runner_fault() {
     slow != "" && /##\[error\].*git.* failed with exit code/ { print "\"" slow "\" in line " at; f = 1; exit }
     END { exit !f }'
 }
+# The commits that belong to a batch alone, from the head of the batch before ($1) to its own ($2). Left out is what master
+# has already: the work of others comes in with each merge of master, and its "Closes" would stand in this batch's text
+# again (batch 355 named 30 issues of other pull requests). A "v3 batch N:" subject is the squash of an earlier batch.
+own_commits() {
+  git log --no-merges --format='%H %s' "$1..$2" --not origin/master | grep -vE '^[0-9a-f]+ v3 batch [0-9]+:' | cut -d' ' -f1
+}
 open_pr() { # $1 = batch
   local k=$1 h body
   git fetch -q origin --prune
@@ -56,8 +62,7 @@ open_pr() { # $1 = batch
   if [ ! -s "$body" ]; then
     # The squash of the previous batch reaches r(N+1) through the bridge, and its body carries every Closes it
     # shipped, so it would close those issues again (a reopened one too) and the list grew every batch.
-    # Only this batch's own commits count: a "v3 batch N:" subject is the squash of an earlier batch.
-    local own; own=$(git log --no-merges --format='%H %s' "$base".."$h" | grep -vE '^[0-9a-f]+ v3 batch [0-9]+:' | cut -d' ' -f1)
+    local own; own=$(own_commits "$base" "$h")
     { echo "v3 batch $k."; echo;
       [ -n "$own" ] && git log --no-walk=unsorted --format='- %s' $own | grep -vE '^- (Merge|chore\(int\)|record applied)' | sort -u | head -40
       echo; [ -n "$own" ] && git log --no-walk=unsorted --format='%b' $own | grep -oE '(Closes|Refs) #[0-9]+' | sort -u | tr '\n' ' '
