@@ -23,6 +23,7 @@ extension NavTableEntries on DrawerEntries {
             onBranch(nav.branch);
           },
           selected: currentIndex == nav.branch,
+          address: nav.location ?? shellBranchAddress(nav.branch),
         )
       else
         DrawerEntry(

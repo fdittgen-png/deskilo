@@ -31,6 +31,21 @@ import '../route_access.dart';
 import '../route_env.dart';
 import 'whatsapp_group_route.dart';
 
+/// The employees, and one of them at an address of its own.
+GoRoute _employeesRoute(RouteEnv env) => GoRoute(
+  path: Routes.membersEmployees,
+  onExit: leaveRecord,
+  redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.employees])),
+  builder: (context, state) => const EmployeesScreen(),
+  routes: [
+    GoRoute(
+      path: ':id',
+      onExit: leaveRecord,
+      pageBuilder: (context, state) => recordPage(context, state, (id) => EmployeeRecord(memberId: id)),
+    ),
+  ],
+);
+
 /// Routes of the members feature.
 List<RouteBase> membersRoutes(RouteEnv env) {
   return [
@@ -71,6 +86,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
     // #3278 — the personal data admin: rights requests and privacy incidents.
     GoRoute(
       path: '/members/privacy',
+      onExit: leaveRecord,
       redirect: env.guard(
         const RouteAccess(
           features: [WorkspaceFeature.memberDataExport],
@@ -86,6 +102,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
       routes: [
         GoRoute(
           path: ':id',
+          onExit: leaveRecord,
           pageBuilder: (context, state) => recordPage(
             context,
             state,
@@ -107,22 +124,13 @@ List<RouteBase> membersRoutes(RouteEnv env) {
       builder: (context, state) => const ClientRecordDisposalPage(),
     ),
     // The employees and one of them, before the members' own ':id' for the same reason.
-    GoRoute(
-      path: Routes.membersEmployees,
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.employees])),
-      builder: (context, state) => const EmployeesScreen(),
-      routes: [
-        GoRoute(
-          path: ':id',
-          pageBuilder: (context, state) => recordPage(context, state, (id) => EmployeeRecord(memberId: id)),
-        ),
-      ],
-    ),
+    _employeesRoute(env),
     // #3618 — the plans: the fee bands with their members, a plan beside
     // the table on a large window, a page otherwise. Before '/members', so
     // its ':id' never takes 'plans'.
     GoRoute(
       path: plansPath,
+      onExit: leaveRecord,
       // The plans are the fee bands: money, as Pricing & packages is.
       redirect: env.guard(
         const RouteAccess(
@@ -136,6 +144,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
       routes: [
         GoRoute(
           path: ':id',
+          onExit: leaveRecord,
           pageBuilder: (context, state) =>
               recordPage(context, state, (id) => PlanRecord(bandId: id)),
         ),
@@ -143,6 +152,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
     ),
     GoRoute(
       path: membersPath,
+      onExit: leaveRecord,
       // Admins reach member management too (0044: they set reservation
       // limits and issue badges); owner-only controls gate inside.
       redirect: env.guard(_membersAccess),
@@ -173,6 +183,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
       routes: [
         GoRoute(
           path: ':id',
+          onExit: leaveRecord,
           pageBuilder: (context, state) =>
               recordPage(context, state, (id) => MemberRecord(memberId: id)),
         ),

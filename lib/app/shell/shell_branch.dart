@@ -23,3 +23,13 @@ abstract final class ShellBranch {
   /// like Messages: never feature-gated, active by default.
   static const int reserve = 4;
 }
+
+/// The address of the tab [branch]'s own page, or null for a branch without one.
+String? shellBranchAddress(int branch) => switch (branch) {
+  ShellBranch.messages => '/messages',
+  ShellBranch.calendar => '/calendar',
+  ShellBranch.directory => '/directory',
+  ShellBranch.money => '/money',
+  ShellBranch.reserve => '/reserve',
+  _ => null,
+};

@@ -17,6 +17,7 @@ import 'package:flutter/scheduler.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
+import 'menu_link.dart';
 import 'shell_drawer_entries.dart';
 import 'shell_nav_groups.dart';
 
@@ -63,7 +64,7 @@ class DrawerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final e = entry;
-    return ListTile(
+    return MenuLink(address: e.address, onTap: e.onTap, builder: (onTap) => ListTile(
       key: ValueKey(e.key),
       leading: depth == 0 ? Icon(e.icon) : null,
       title: Text(e.label, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -80,8 +81,8 @@ class DrawerTile extends StatelessWidget {
       trailing:
           trailing ??
           (badge > 0 ? Badge.count(count: badge, maxCount: 99) : null),
-      onTap: e.onTap,
-    );
+      onTap: onTap,
+    ));
   }
 }
 

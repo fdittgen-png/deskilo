@@ -209,12 +209,14 @@ void main() {
           expect(_goLive, findsNothing);
           samples.keepsIt = true;
           await _press(tester, clear);
+          await _press(tester, find.byKey(const ValueKey('sample-data-clear-confirm')));
           expect(here(_sentence('Not cleared')), findsOneWidget);
           expect(_goLive, findsNothing);
 
           samples.keepsIt = false;
           await _press(tester, clear);
-          expect(here(_sentence('sample data')), findsNothing);
+          await _press(tester, find.byKey(const ValueKey('sample-data-clear-confirm')));
+          expect(here(_sentence('still holds sample data')), findsNothing);
           await _press(tester, _goLive);
           await _press(tester, find.text('Declare it real'));
           expect(find.text('This business is live.'), findsOneWidget);
@@ -471,6 +473,7 @@ void main() {
         )..unreadOnceCleared = true,
       );
       await _press(tester, find.text('Clear sample data').last);
+      await _press(tester, find.byKey(const ValueKey('sample-data-clear-confirm')));
       expect(_sentence('still holds sample data'), findsNothing);
       await _press(tester, _goLive);
       await _press(tester, find.text('Declare it real'));
