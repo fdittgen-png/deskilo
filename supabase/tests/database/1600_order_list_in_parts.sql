@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- utc-date-file: every row is dated by the database's own clock; a day is only compared with workspace_today()
 --
--- The lists of the orders and of the quotes, read a page at a time (1599). A row says of each order of a mixed shop what the whole
+-- The lists of the orders and of the quotes, read a page at a time (1600). A row says of each order of a mixed shop what the whole
 -- document says: its state, its amount, what is delivered and left, whether that is late, and its payment. The pages put together are
 -- the whole list, by every column and both ways, also when a document is added between two of them. Filters, counts and totals are over
 -- every document; an amount nobody knows is in no sum. A member without the right, another business and a wrong word get nothing. Rolled back.
@@ -9,7 +9,7 @@ begin;
 select plan(31);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
-  select ('00000000-0000-4000-8000-00159900' || lpad(n::text, 4, '0'))::uuid;
+  select ('00000000-0000-4000-8000-00160000' || lpad(n::text, 4, '0'))::uuid;
 $$;
 create function pg_temp.today() returns date language sql stable security definer as $$ select public.workspace_today(pg_temp.u(101)) $$;
 -- one command as user n: its answer, or ERR with the state and the detail

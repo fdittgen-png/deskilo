@@ -279,7 +279,7 @@ select is(pg_temp.look_as(2, 'select count(*)::text from public.invitations'), '
 select is(pg_temp.look_read('Mill', 'owner', 'members', 'select count(*)::text from public.invitations'), '0', 'the visitor with the eyes of the owner does not, by whatever way the table is reached');
 select is(pg_temp.look_read('Mill', 'owner', 'members', $q$select count(*)::text from jsonb_array_elements(public.my_settings(null)) s where s ->> 'key' like 'instance.%'$q$), '0', 'nor the settings of the server');
 
--- ── the lists of the orders and the quotes, a page at a time (1599) ─────────────────────────────────────────────────
+-- ── the lists of the orders and the quotes, a page at a time (1600) ─────────────────────────────────────────────────
 do $$ begin
   perform pg_temp.look_write(format($q$update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"moneyTab": true, "invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "customerQuotes": true, "salesOrders": true}' where id = %L$q$, pg_temp.look_shop('Mill')));
   perform pg_temp.look_write(format($q$with who as (select workspace_id, id from public.members where workspace_id = %L and user_id = %L),
