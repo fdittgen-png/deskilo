@@ -106,10 +106,13 @@ Future<bool> answerEvent(WidgetRef ref, String eventId, {required bool accept, S
 /// The invoices the payment [asked], approved a moment ago, named and did not reach, read from [events]: the answer of the
 /// decision does not carry them. Empty without a read for any other request, and while other people still have to approve.
 /// Null when it could not be read: that is not known then, and never "nothing".
-Future<List<LeftOutInvoice>?> invoicesLeftOut(EventRepository events, WorkspaceEvent asked) async {
-  if (!namesInvoices(asked)) return const [];
+Future<List<LeftOutInvoice>?> invoicesLeftOut(EventRepository events, WorkspaceEvent asked) async =>
+    namesInvoices(asked) ? leftOutOfPayment(events, asked.id) : const [];
+
+/// The same of a payment known to name an invoice, by the [id] of its event.
+Future<List<LeftOutInvoice>?> leftOutOfPayment(EventRepository events, String id) async {
   try {
-    final now = await events.fetchEvent(asked.id);
+    final now = await events.fetchEvent(id);
     return now == null ? null : leftOutInvoicesOf(now);
   } on Object catch (e, st) {
     TraceLogger.instance.warn('events', 'what an approved payment left open was not read', error: e, stackTrace: st);

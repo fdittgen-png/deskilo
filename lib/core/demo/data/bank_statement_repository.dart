@@ -304,8 +304,6 @@ class FakeBankStatementRepository
   }) {
     final (statement, i) = _find(lineId);
     final memberId = payment?.memberId;
-    // who matches a movement with a customer or an invoice records its payment
-    if (memberId != null || invoice?.id != null) recorderByLine[lineId] = money.eventRepository?.respondingMemberId;
     _lines[statement]![i] = _lines[statement]![i].copyWith(
       status: status,
       invoiceId: invoice?.id,

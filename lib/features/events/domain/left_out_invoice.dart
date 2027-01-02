@@ -41,11 +41,12 @@ class LeftOutInvoice {
 }
 
 /// Whether the payment [event] named invoices it is to pay.
-bool namesInvoices(WorkspaceEvent event) => event.type == EventType.payment && event.payload['claim'] is List;
+bool namesInvoices(WorkspaceEvent event) =>
+    event.type == EventType.payment && JsonReader.of(event.payload, context: 'payment').raw('claim') is List;
 
 /// What the payment [event] left out, as its outcome says it: nothing while it waits, and nothing for an outcome without it.
 List<LeftOutInvoice> leftOutInvoicesOf(WorkspaceEvent event) {
-  final outcome = event.payload['claim_outcome'];
+  final outcome = JsonReader.of(event.payload, context: 'payment').raw('claim_outcome');
   if (event.type != EventType.payment || outcome is! Map) return const [];
   return [
     for (final row in JsonReader.of(outcome, context: 'payment').list('left_out'))

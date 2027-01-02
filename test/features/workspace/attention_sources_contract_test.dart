@@ -25,6 +25,7 @@ import 'package:deskilo/features/auth/domain/database_capabilities.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/directory/providers/blocks_providers.dart';
+import 'package:deskilo/features/events/domain/left_out_invoice.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/mcp/domain/mcp_access_status.dart';
@@ -43,6 +44,7 @@ import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
+import 'package:deskilo/features/money/domain/payment_left_open.dart';
 import 'package:deskilo/features/money/domain/price_units.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
 import 'package:deskilo/features/money/domain/rental_charges.dart';
@@ -58,6 +60,7 @@ import 'package:deskilo/features/money/providers/finance_overview_provider.dart'
 import 'package:deskilo/features/money/providers/goods_proof_providers.dart';
 import 'package:deskilo/features/money/providers/link_limit_notice_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/payments_left_open_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/rental_charge_providers.dart';
 import 'package:deskilo/features/money/providers/settlement_review_providers.dart';
@@ -201,6 +204,21 @@ final _fixtures = <String, _Fixture>{
               payload: const {},
               status: EventStatus.pending,
               createdAt: _since(i),
+            ),
+        ],
+      ),
+    ],
+  ),
+  'paymentsLeftOpen': _Fixture(
+    _Shape.perRecord,
+    (n) => [
+      ...standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace()),
+      paymentsLeftOpenProvider.overrideWith(
+        (ref, id) async => [
+          for (var i = 0; i < n; i++)
+            PaymentLeftOpen(
+              invoiceId: 'invoice-$i', number: 'A$i', paymentId: 'payment-$i', payerId: 'member-2', amountCents: 6000,
+              reason: LeftOutReason.used, leftCents: 0, currency: 'EUR', paidOn: _since(i),
             ),
         ],
       ),

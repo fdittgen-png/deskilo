@@ -426,6 +426,7 @@ void main() {
       AttentionAction.confirmLanguage: '/workspace-settings',
       AttentionAction.reviewReversals: '/money/payments',
       AttentionAction.invoicingTodo: '/invoices',
+      AttentionAction.matchLeftOpen: '/invoices',
       AttentionAction.approvePurchases: '/money/purchases/approvals',
       AttentionAction.settleClassPlaces: '/sessions/roster',
       AttentionAction.reviewSettlements: '/payment-config',

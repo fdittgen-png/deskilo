@@ -89,8 +89,11 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
   /// The first payment each movement became, by the movement.
   final paymentsByLine = <String, String>{};
 
-  /// Who recorded the payment a movement became, by the movement.
-  final recorderByLine = <String, String?>{};
+  /// Who took a payment from a movement, by the payment.
+  final recorderByPayment = <String, String>{};
+
+  /// The Demo's names of the people of the business, wired by its space.
+  String Function(String memberId) recorderName = (_) => '';
 
   /// The payments of customers beyond the first, by the movement: the next one to take the first place comes first.
   final furtherPayments = <String, List<String>>{};
@@ -201,13 +204,16 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
   String _recordedBy(StoredBankLine line) {
     final names = <String>{};
     for (final id in receiptsOf(line)) {
-      final asked = money.eventRepository?.events.where((e) => 'ledger-${e.id}' == id).firstOrNull;
+      // entered by hand, or credited by the decision on its request
+      final asked = money.eventRepository?.events
+          .where((e) => id == 'ledger-${e.id}' || RegExp('^decided-${RegExp.escape(e.id)}-[0-9]+\$').hasMatch(id))
+          .firstOrNull;
       final by = asked == null
-          ? recorderByLine[line.id]
+          ? recorderByPayment[id]
           : asked.actorMemberId == asked.subjectMemberId
           ? null
           : asked.actorMemberId;
-      if (by != null) names.add(memberName(by));
+      if (by != null && recorderName(by).isNotEmpty) names.add(recorderName(by));
     }
     return (names.toList()..sort()).join(', ');
   }
@@ -252,6 +258,7 @@ mixin DemoBankLineReceipts implements BankStatementRepository {
       occurredOn: line.valueDate,
     );
     money.ledger.add(explicit ? entry.copyWith(allocationMode: 'explicit') : entry);
+    if (money.eventRepository?.respondingMemberId case final by?) recorderByPayment[id] = by;
     return id;
   }
 

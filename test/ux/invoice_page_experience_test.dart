@@ -9,9 +9,11 @@ import 'dart:async';
 
 import 'package:deskilo/app/theme.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/parties/joined_records.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/events/providers/decidable_requests_provider.dart';
+import 'package:deskilo/features/events/providers/event_providers.dart' show eventRepositoryProvider;
 import 'package:deskilo/features/money/application/unassigned_money.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/member_account_queries.dart';
@@ -148,6 +150,8 @@ Future<void> _pump(
       // #3680 — the declarations are a named source of the page: answered
       // here (the facts themselves are stubbed below).
       eventsProvider.overrideWith((ref) async => const []),
+      // after a confirmation the page reads what the payment did not reach
+      eventRepositoryProvider.overrideWithValue(FakeEventRepository()),
       // One reminder shared by hand on 0063, as its history shows it.
       reminderEvidenceProvider.overrideWith(
         (ref, invoiceId) async => [

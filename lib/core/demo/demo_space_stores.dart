@@ -117,8 +117,11 @@ class DemoSpaceStores {
     ..use = DemoPlaceUse(fixture.space(key), key);
 
   /// The bank names a customer who is no member, as the server does; the page knows the members' names itself.
-  void _nameBankCustomers() => bank.memberName = (id) =>
-      billingCustomers.of(key.id).where((p) => p.subjectId == id).map((p) => p.displayName).firstOrNull ?? '';
+  /// It names who of the business recorded a payment too.
+  void _nameBankCustomers() => bank
+    ..memberName = ((id) =>
+        billingCustomers.of(key.id).where((p) => p.subjectId == id).map((p) => p.displayName).firstOrNull ?? '')
+    ..recorderName = ((id) => fixture.space(key).workspaces.memberNames[id] ?? '');
 
   /// The inbox tells whose an arrived invoice is by the numbers the business holds when it is filed; the reference
   /// business's platform has handed two over, and a linked business sent one to the practice.
