@@ -68,7 +68,7 @@ class InMemorySessionSubscriptions {
   DateTime? leave(String requestId, HeldSubscription? held, DateTime today) {
     if (held == null) throw _refused(DkCode.dkn01, 'not_yours');
     if (_answered.contains(requestId)) return held.endDate;
-    final last = held.lastDayIfLeftOn(today);
+    final last = held.lastDayIfEndedOn(today);
     if (last == null) throw _refused(DkCode.dko07, 'not_now');
     _answered.add(requestId);
     return (_ended[held.id] = held.endedAfter(last)).endDate;

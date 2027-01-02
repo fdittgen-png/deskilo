@@ -179,7 +179,7 @@ class _Holdings extends StatelessWidget {
 
   /// A subscription with where it stands, and its end while it has none.
   Widget _subscription(AppLocalizations l10n, AppFormat format, HeldSubscription s) {
-    final lastDay = s.lastDayIfLeftOn(today);
+    final lastDay = s.lastDayIfEndedOn(today);
     return _HeldCard(
       key: ValueKey('session-subscription-${s.id}'),
       title: s.name,

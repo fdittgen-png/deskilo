@@ -150,28 +150,27 @@ Future<void> _mine(WidgetTester tester, _Own own, HeldSubscription sub, {bool en
 }
 
 void main() {
-  test('the last day: of the last month invoiced at the desk, of the month that runs for the holder', () {
+  test('the last day is that of the month that runs, also when a later month is invoiced', () {
     expect(_sub().lastDayIfEndedOn(_today), DateTime(2027, 1, 31));
-    expect(_sub(until: '2027-02').lastDayIfEndedOn(_today), DateTime(2027, 2, 28));
-    expect(_sub(until: '2027-02').lastDayIfLeftOn(_today), DateTime(2027, 1, 31));
+    expect(_sub(until: '2027-02').lastDayIfEndedOn(_today), DateTime(2027, 1, 31));
     expect(_sub().lastDayIfEndedOn(DateTime(2027, 2, 2)), DateTime(2027, 2, 28), reason: 'the night has not invoiced it yet');
     final later = HeldSubscription(id: 's', name: 'S', priceMinor: 1, currency: 'EUR', startDate: DateTime(2027, 2),
         state: HeldSubscriptionState.active, billed: const {'2027-02'});
-    expect((later.lastDayIfEndedOn(_today), later.lastDayIfLeftOn(_today)), (DateTime(2027, 2, 28), DateTime(2027, 2, 28)));
+    expect(later.lastDayIfEndedOn(_today), DateTime(2027, 2, 28));
     final ended = _sub().endedAfter(DateTime(2027, 1, 31));
-    expect((ended.lastDayIfEndedOn(_today), ended.lastDayIfLeftOn(_today), ended.revision), (null, null, 4));
+    expect((ended.lastDayIfEndedOn(_today), ended.revision), (null, 4));
     expect(ended.nextBilledMonth(_today), isNull);
     expect(_sub(state: HeldSubscriptionState.paused).lastDayIfEndedOn(_today), DateTime(2027, 1, 31));
   });
 
-  testWidgets('the desk reads the months and ends it after the last one invoiced', (tester) async {
+  testWidgets('the desk reads the months and ends it with the one that runs', (tester) async {
     final desk = _Desk();
     await _pane(tester, desk, _sub(until: '2027-02'));
     for (final line in ['€69.00 a month', 'Month running: January 2027', 'Invoiced until Feb 28, 2027', 'Next month billed: March 2027']) {
       expect(find.textContaining(line), findsOneWidget, reason: line);
     }
     await _tap(tester, 'desk-subscription-end-s-1');
-    expect(find.textContaining('Its last day is Feb 28, 2027.'), findsOneWidget);
+    expect(find.textContaining('Its last day is Jan 31, 2027.'), findsOneWidget);
     expect(find.textContaining('is credited, unless a class is booked'), findsOneWidget);
     desk.gate = Completer();
     await tester.tap(_key('subscription-end-submit'));
@@ -181,9 +180,9 @@ void main() {
     desk.gate!.complete();
     await tester.pumpAndSettle();
     expect(desk.requests, hasLength(1), reason: 'a second press sends nothing');
-    expect(desk.ended.single, containsPair('from', DateTime(2027, 3)));
+    expect(desk.ended.single, containsPair('from', DateTime(2027, 2)));
     expect(desk.ended.single, containsPair('revision', 3));
-    expect(find.text('The subscription ends on Feb 28, 2027.'), findsOneWidget);
+    expect(find.text('The subscription ends on Jan 31, 2027.'), findsOneWidget);
   });
 
   testWidgets('the desk: a refusal and a lost answer are said, and the same request is sent again', (tester) async {

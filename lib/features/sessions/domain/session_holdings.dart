@@ -282,18 +282,9 @@ class HeldSubscription {
   bool runsOn(DateTime today) =>
       billed.contains(billingMonth(today)) && !startDate.isAfter(today) && !overOn(today);
 
-  /// The last day it would have if the business ended it on [today]: that of the last month invoiced. The month that runs
-  /// counts as invoiced, since its invoice comes with the next night. Null when it has an end already.
-  DateTime? lastDayIfEndedOn(DateTime today) {
-    if (state == HeldSubscriptionState.cancelled || endDate != null) return null;
-    final running = monthEndOf(startDate.isAfter(today) ? startDate : today);
-    final invoiced = invoicedUntil;
-    return invoiced != null && invoiced.isAfter(running) ? invoiced : running;
-  }
-
-  /// The last day it would have if its holder ended it on [today]: that of the month that runs, or of the first month when
-  /// it has not begun. Null when it has an end already.
-  DateTime? lastDayIfLeftOn(DateTime today) => state == HeldSubscriptionState.cancelled || endDate != null
+  /// The last day it would have if it was ended on [today], by its holder or by the business: that of the month that runs,
+  /// or of the first month when it has not begun. Null when it has an end already.
+  DateTime? lastDayIfEndedOn(DateTime today) => state == HeldSubscriptionState.cancelled || endDate != null
       ? null
       : monthEndOf(startDate.isAfter(today) ? startDate : today);
 
