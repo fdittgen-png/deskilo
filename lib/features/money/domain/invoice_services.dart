@@ -56,7 +56,7 @@ class InvoiceService {
   final int? durationMinutes;
 
   /// The unit the price of the service is for.
-  String get soldIn => serviceSoldIn(saleUnit: saleUnit, durationMinutes: durationMinutes);
+  String get soldIn => _soldIn(saleUnit: saleUnit, durationMinutes: durationMinutes);
 
   /// #4681 -- the service as a line picked on [day] (a business date) takes it: at its promotional price while
   /// [promotionsOn] and the promotion runs that day.
@@ -87,7 +87,7 @@ abstract interface class InvoiceServiceCatalogue {
 
 /// The unit a service is sold in: the [saleUnit] the business gave it, else a session for one that takes time, else a
 /// piece. How long it takes never changes the word: its price is for the whole of it, an hour or not.
-String serviceSoldIn({String? saleUnit, int? durationMinutes}) {
+String _soldIn({String? saleUnit, int? durationMinutes}) {
   if (saleUnit != null && saleUnit.isNotEmpty) return saleUnit;
   return durationMinutes == null ? lineUnitPiece : lineUnitSession;
 }

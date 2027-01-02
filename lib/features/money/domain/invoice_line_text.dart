@@ -200,7 +200,7 @@ String lineQuantityText(ReportStrings strings, InvoiceLine line) {
   final facts = line.exactFacts;
   final count = facts == null ? null : num.tryParse(facts.quantity.text);
   if (facts == null || count == null) return line.printedQuantity;
-  return strings.unitQuantity(facts.unit.code, count) ?? '${strings.quantityNumber(facts.quantity.text)} ${facts.unit.label}';
+  return strings.unitQuantity(facts.unit.code, count) ?? strings.ownUnitQuantity(facts.quantity.text, facts.unit.label);
 }
 
 /// The unit price a commercial [line] was entered with, as money of the

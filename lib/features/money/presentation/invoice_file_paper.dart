@@ -13,6 +13,7 @@ import 'package:intl/intl.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/i18n/money_format.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/address_window.dart';
 import '../domain/invoice_line_text.dart';
@@ -225,8 +226,9 @@ class BandedInvoicePaper {
 Future<List<int>> bandedInvoicePdf(BandedInvoicePaper front, List<BandedInvoicePaper> behind) async {
   try {
     return await buildInvoicePdf(front.banded, behind: [for (final paper in behind) paper.banded]);
-  } on LayoutException {
-    // which of them it was is asked one by one; each says it in the trace
+  } on LayoutException catch (e, st) {
+    // which of them it was is asked one by one, and each says it itself; the error names values of the design, so only its kind is kept
+    TraceLogger.instance.log(TraceLevel.debug, 'money', 'no room in a file of several invoices (${e.error.name})', stackTrace: st);
     final fitted = [for (final paper in [front, ...behind]) await paper.fitted()];
     return buildInvoicePdf(fitted.first, behind: fitted.sublist(1));
   }

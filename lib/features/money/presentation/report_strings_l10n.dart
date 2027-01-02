@@ -85,7 +85,8 @@ ReportStrings reportStringsOf(
     daysOpen: l10n.reminderPdfDaysOpenLine,
     daysLate: l10n.moneyOverdueBy,
     unitQuantity: (code, count) => composerUnitQuantity(l10n, code, count),
-    quantityNumber: AppFormat(locale: l10n.localeName, currencyCode: '').quantityText,
+    ownUnitQuantity: (quantity, unit) =>
+        l10n.purchaseOrderQuantityInUnit(AppFormat(locale: l10n.localeName, currencyCode: '').quantityText(quantity), unit),
     onDate: l10n.invoicePdfOnDate,
     countryName: (code) => localizedCountryName(l10n, code),
     paymentMethodLine: (method) => switch (PaymentMethod.fromWire(method)) {

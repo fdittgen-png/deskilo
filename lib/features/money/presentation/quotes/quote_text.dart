@@ -3,11 +3,10 @@
 // #4166 (cut 2) -- the words of the quote screens that more than one of them
 // says: a status, a server refusal, the amount of a sent revision and a date.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show parseCommercialDecimal;
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, ExactQuantity, exactQuantityScale;
 import 'package:flutter/material.dart';
 
 import '../../../../core/failure/problem_report.dart';
-import '../../../../core/format/decimal_input.dart' show withoutEmptyDecimals;
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -172,20 +171,29 @@ String? composerUnitQuantity(AppLocalizations l10n, String code, num count, {Str
   };
 }
 
-/// [quantity], kept as text, in the numbers of [format] and with its unit in its number ("4,5 heures"); a unit the business
-/// named itself keeps its [label] after the quantity ("12 500 mot"), which is stored in one form only. A text that is no
-/// quantity is shown as it is.
-String ownUnitQuantity(AppLocalizations l10n, AppFormat format, String quantity, {required String code, required String label}) {
-  final count = num.tryParse(quantity);
-  if (count == null) return quantity;
-  final shown = format.quantityText(withoutEmptyDecimals(quantity));
-  return composerUnitQuantity(l10n, code, count, shown: shown) ?? '$shown $label'.trim();
+/// [quantity] in the numbers of [format] and with its unit in its number ("4,5 heures"); a unit the business named itself
+/// keeps its [label] after the quantity ("12 500 mot"), as the business wrote one form of it.
+String _ownUnitQuantity(AppLocalizations l10n, AppFormat format, ExactQuantity quantity, {required String code, required String label}) {
+  final shown = format.quantity(quantity);
+  return composerUnitQuantity(l10n, code, quantity.micro / _oneInMicro, shown: shown) ??
+      (label.isEmpty ? shown : l10n.purchaseOrderQuantityInUnit(shown, label));
 }
+
+/// [quantity], kept as text, in the numbers of [format] and with its unit in its number, or with the [label] the business
+/// gave the unit; a text that is no quantity is shown as it is.
+String ownUnitQuantityText(AppLocalizations l10n, AppFormat format, String quantity, {required String code, required String label}) =>
+    switch (ExactQuantity.tryParse(quantity).value) {
+      final exact? => _ownUnitQuantity(l10n, format, exact, code: code, label: label),
+      null => quantity,
+    };
+
+/// One whole unit in the millionths a quantity is kept in.
+final BigInt _oneInMicro = BigInt.from(10).pow(exactQuantityScale);
 
 /// #4817 -- a line as a person reads it: "2 hours × 100.00 €", the quantity with its unit in its plural and the unit
 /// price as money of [currency]; a unit of the business's own keeps its label after the quantity.
 String quoteLineText(AppLocalizations l10n, AppFormat format, StandaloneLine line, String currency) {
-  final quantity = ownUnitQuantity(l10n, format, line.quantity, code: line.unitCode, label: line.unitLabel);
+  final quantity = ownUnitQuantityText(l10n, format, line.quantity, code: line.unitCode, label: line.unitLabel);
   final price = line.unitPriceMinorIn(currency);
   return l10n.quoteLineReading(quantity, price == null ? line.unitPrice : format.money(price, currency: currency));
 }

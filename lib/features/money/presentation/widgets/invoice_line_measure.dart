@@ -11,7 +11,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../quotes/quote_text.dart' show ownUnitQuantity;
+import '../quotes/quote_text.dart' show ownUnitQuantityText;
 
 /// The measure of [line] for the invoice sheet; null on a legacy line, which
 /// shows only its label and amount as it always did.
@@ -21,10 +21,10 @@ String? invoiceLineMeasureText(AppLocalizations l10n, InvoiceLine line, AppForma
     // #5002 -- the unit price as money is written, every digit it holds kept
     final price = format.exactMajor(v1.unitPrice.amount.text, v1.unitPrice.currency);
     final base = v1.unitPrice.baseQuantity;
-    String inUnit(String quantity) => ownUnitQuantity(l10n, format, quantity, code: v1.unit.code, label: v1.unit.label);
+    String inUnit(CommercialDecimal amount) => ownUnitQuantityText(l10n, format, amount.text, code: v1.unit.code, label: v1.unit.label);
     return base.text == '1'
-        ? l10n.commercialLineMeasure(inUnit(v1.quantity.text), price)
-        : l10n.commercialLineMeasurePer(inUnit(v1.quantity.text), price, inUnit(base.text));
+        ? l10n.commercialLineMeasure(inUnit(v1.quantity), price)
+        : l10n.commercialLineMeasurePer(inUnit(v1.quantity), price, inUnit(base));
   }
   final unsupported = line.unsupportedFacts;
   if (unsupported == null) return null;

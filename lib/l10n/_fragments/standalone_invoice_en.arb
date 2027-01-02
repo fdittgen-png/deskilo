@@ -367,7 +367,7 @@
   },
   "standaloneUnitSessionsCount": "{count, plural, one{{quantity} session} other{{quantity} sessions}}",
   "@standaloneUnitSessionsCount": {
-    "description": "A line's quantity in sessions or appointments, as a person reads it and as the document prints it; {count} only picks the word",
+    "description": "A line's quantity in sessions or appointments, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted",
     "placeholders": {
       "count": {
         "type": "num"

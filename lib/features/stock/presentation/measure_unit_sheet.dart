@@ -54,7 +54,8 @@ Future<void> showMeasureUnitSheet(
   });
   final requestId = newRequestId();
   var dimension = unit?.dimension;
-  ExactQuantity? factor() => exactQuantityFromInput(fields['factor'].text, locale: locale).value;
+  String factorTyped() => fields['factor'].text.trim();
+  ExactQuantity? factor() => exactQuantityFromInput(factorTyped(), locale: locale).value;
   Set<MeasureUnitField> problems() => measureUnitProblems(
     MeasureUnitInput(
       isNew: isNew,
@@ -74,7 +75,7 @@ Future<void> showMeasureUnitSheet(
       submitLabel: l10n.commonSave,
       submitKey: const ValueKey('measure-unit-save'),
       onDispose: fields.dispose,
-      validate: () => {for (final p in problems()) p.name: measureUnitProblemText(l10n, p, factorTyped: fields['factor'].text.trim().isNotEmpty)},
+      validate: () => {for (final p in problems()) p.name: measureUnitProblemText(l10n, p, factorTyped: factorTyped().isNotEmpty)},
       onSubmit: () async {
         final exact = factor();
         final fraction = exact == null ? null : factorOfQuantity(exact);

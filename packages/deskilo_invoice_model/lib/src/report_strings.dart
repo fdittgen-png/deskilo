@@ -87,7 +87,7 @@ class ReportStrings {
     this.daysOpen = _daysOpen,
     this.daysLate = _daysLate,
     this.unitQuantity = _noUnitWords,
-    this.quantityNumber = _asStored,
+    this.ownUnitQuantity = _ownUnitQuantity,
     this.onDate = _onDate,
     this.countryName = _countryCode,
     this.paymentMethodLine = _paymentMethodLine,
@@ -245,9 +245,10 @@ class ReportStrings {
   /// ("2 days") by the unit's code; null for a unit the business named itself.
   final String? Function(String unitCode, num count) unitQuantity;
   static String? _noUnitWords(String unitCode, num count) => null;
-  /// A quantity kept as text (`12500.5`) in the numbers of the document's language ('12 500,5').
-  final String Function(String quantity) quantityNumber;
-  static String _asStored(String quantity) => quantity;
+  /// A quantity kept as text (`12500.5`) in the numbers of the document's language, with the unit the business named
+  /// itself after it (`12 500,5 mot`).
+  final String Function(String quantity, String unit) ownUnitQuantity;
+  static String _ownUnitQuantity(String quantity, String unit) => '$quantity $unit';
   /// The day a sale was supplied on, in words: "on 22 Dec 2026".
   final String Function(String date) onDate;
   static String _onDate(String date) => 'on $date';

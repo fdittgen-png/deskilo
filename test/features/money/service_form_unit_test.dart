@@ -73,13 +73,17 @@ Future<void> _pump(WidgetTester tester, {required Size size}) async {
   await tester.pumpAndSettle();
 }
 
+/// A service as an invoice offers it, with the unit and the length the business gave it.
+InvoiceService _service({String? saleUnit, int? durationMinutes}) =>
+    InvoiceService(id: 's', name: 'Haircut', priceCents: 4500, saleUnit: saleUnit, durationMinutes: durationMinutes);
+
 void main() {
   test('an appointment is sold by the session whatever its length, and a chosen unit goes first', () {
     for (final minutes in [15, 45, 60, 90, 480]) {
-      expect(serviceSoldIn(durationMinutes: minutes), 'session', reason: '$minutes');
-      expect(serviceSoldIn(saleUnit: 'h', durationMinutes: minutes), 'h', reason: '$minutes');
+      expect(_service(durationMinutes: minutes).soldIn, 'session', reason: '$minutes');
+      expect(_service(saleUnit: 'h', durationMinutes: minutes).soldIn, 'h', reason: '$minutes');
     }
-    expect(serviceSoldIn(), 'piece');
+    expect(_service().soldIn, 'piece');
   });
 
   testWidgets('a new service is given its unit in the form, and the list names it', (tester) async {
