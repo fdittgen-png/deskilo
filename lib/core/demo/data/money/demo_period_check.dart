@@ -381,21 +381,22 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
           },
       for (final b in book.blockers)
         {'reason': 'blocked', 'block': wire(b.block), 'subject': b.subject},
-      ?_cardsUnpaid(end),
+      ?_unpaid(end, kind: 'card', reason: 'till_cards_unpaid', days: SettingDefaults.bankCardDaysUnpaid),
+      ?_unpaid(end, kind: 'meal_voucher', reason: 'till_vouchers_unpaid', days: SettingDefaults.bankMealVoucherDaysUnpaid),
     ]);
   }
 
-  /// The card sales of the till before [end] that the bank should have paid by now, as one line; null without any.
-  Map<String, Object?>? _cardsUnpaid(DateTime end) {
-    const days = SettingDefaults.bankCardDaysUnpaid;
-    final last = now().subtract(const Duration(days: days + 1));
+  /// The takings of [kind] at the till before [end] that the bank should have by now, more than [days] days later, as one
+  /// line for [reason]; null without any.
+  Map<String, Object?>? _unpaid(DateTime end, {required String kind, required String reason, required int days}) {
+    final last = now().subtract(Duration(days: days + 1));
     final late = [
-      for (final d in _money.till()?.cardsOpen(_money.cardsPaid) ?? const <({DateTime day, int cents})>[])
-        if (isoDay(d.day).compareTo(isoDay(end)) < 0 && isoDay(d.day).compareTo(isoDay(last)) <= 0) d,
+      for (final d in _money.till()?.cardsOpen(_money.cardsPaid) ?? const <({DateTime day, String kind, int cents})>[])
+        if (d.kind == kind && isoDay(d.day).compareTo(isoDay(end)) < 0 && isoDay(d.day).compareTo(isoDay(last)) <= 0) d,
     ];
     if (late.isEmpty) return null;
     return {
-      'reason': 'till_cards_unpaid',
+      'reason': reason,
       'day': isoDay(late.first.day),
       'last_day': isoDay(late.last.day),
       'count': late.length,

@@ -90,8 +90,8 @@ class DemoTillDrawer implements TillDrawerPort {
   /// What the closed days of the tills sent to the bank.
   List<({String sessionId, String till, String day, int minor})> sentToBank() => _day.sentToBank();
 
-  /// The card sales of the closed days, which the bank pays.
-  List<({String tillId, String till, String day, int minor})> cardSales() => _day.cardSales();
+  /// The card sales and the meal vouchers of the closed days, which reach the bank later.
+  List<DemoCardDay> cardSales() => _day.cardSales();
 
   // ── the tills (till/demo_drawer_tills.dart) ──
 
@@ -120,9 +120,9 @@ class DemoTillDrawer implements TillDrawerPort {
 
   /// #4867 -- a sale on [tillId]'s open session: its cash into the drawer, all of it into the day's sales by tender and rate.
   void recordSale(String tillId, {required int grossMinor, required int taxMinor, required num vatPercent,
-      required int cashMinor, String number = ''}) =>
+      required int cashMinor, int voucherMinor = 0, String number = ''}) =>
       _cash.recordSale(tillId, grossMinor: grossMinor, taxMinor: taxMinor, vatPercent: vatPercent, cashMinor: cashMinor,
-          number: number);
+          voucherMinor: voucherMinor, number: number);
 
   /// #4867 -- a correction of a sale made on [tillId].
   void recordCorrection(String tillId, int grossMinor, {String number = ''}) =>

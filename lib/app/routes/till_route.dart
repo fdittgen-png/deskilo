@@ -74,7 +74,7 @@ class TillRoute extends ConsumerWidget {
     final made = [
       for (final s in services)
         if (s.atTill && s.active && s.kind == ItemKind.service)
-          TillKey(id: s.id, name: s.name, unit: '', grossMinor: prices[s.id], category: s.category, vatPercent: vat[s.id], currency: workspace?.currencyCode ?? ''),
+          TillKey(id: s.id, name: s.name, unit: '', grossMinor: prices[s.id], category: s.category.isEmpty ? null : s.category, vatPercent: vat[s.id], currency: workspace?.currencyCode ?? ''),
     ];
     final keys = workspaceId == null
         ? const AsyncValue<List<TillKey>>.loading()

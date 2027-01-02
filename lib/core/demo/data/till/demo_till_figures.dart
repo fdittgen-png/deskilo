@@ -7,6 +7,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../book_profile_repository.dart' show demoDayOf;
 import '../demo_till_drawer.dart';
+import 'demo_drawer_day.dart' show DemoCardDay;
 import 'demo_till_domain.dart';
 import 'demo_till_rules.dart' show demoTillTax;
 import 'demo_till_setup.dart';
@@ -23,7 +24,7 @@ typedef DemoTillAccounts = ({
 
 /// Card sales of one day and till a movement of the bank paid, as the books read them: [cents] below zero takes an earlier
 /// one back, both on the day the money arrived.
-typedef DemoCardsPaid = ({String id, String? tillId, DateTime day, int cents, DateTime receivedOn, String reference});
+typedef DemoCardsPaid = ({String id, String? tillId, DateTime day, String kind, int cents, DateTime receivedOn, String reference});
 
 /// The till beside the invoices, as the figures take it.
 typedef DemoTillKpi = ({int salesMinor, int correctionsMinor, int sales, int receivedMinor});
@@ -314,13 +315,14 @@ class DemoTillFigures {
         ),
   ];
 
-  /// The card sales of the closed days that none of [paid] paid whole, the oldest first, each with what is still to come.
-  List<({DateTime day, int cents})> cardsOpen(Iterable<DemoCardsPaid> paid) => [
-    for (final s in _drawer?.cardSales() ?? const <({String tillId, String till, String day, int minor})>[])
+  /// The card sales and the meal vouchers ([kind]) of the closed days that none of [paid] paid whole, the oldest first, each
+  /// with what is still to come.
+  List<({DateTime day, String kind, int cents})> cardsOpen(Iterable<DemoCardsPaid> paid) => [
+    for (final s in _drawer?.cardSales() ?? const <DemoCardDay>[])
       if (DateTime.parse('${s.day}T00:00:00Z') case final day)
-        if (paid.where((p) => p.tillId == s.tillId && p.day == day).fold(s.minor, (left, p) => left - p.cents)
+        if (paid.where((p) => p.tillId == s.tillId && p.day == day && p.kind == s.kind).fold(s.minor, (left, p) => left - p.cents)
             case final left when left != 0)
-          (day: day, cents: left),
+          (day: day, kind: s.kind, cents: left),
   ];
 
   /// The entries of the card sales [paid] by the bank: the whole takings leave the card receipts, named by the closing of
@@ -337,10 +339,13 @@ class DemoTillFigures {
         bankReference: p.reference,
         lines: [
           ?_line(book, BookRole.bank, p.cents, p.receivedOn),
-          ?_line(book, BookRole.cardReceipts, -p.cents, p.receivedOn),
+          ?_line(book, BookRole.cardReceipts, -p.cents, p.receivedOn, group: _waiting(p.kind)),
         ],
       ),
   ];
+
+  /// The qualifier the takings of [kind] wait under on the card receipts; null for cards, whose account it is.
+  static String? _waiting(String kind) => kind == 'card' ? null : kind;
 
   /// The number the closing of [day] has; the day itself where none has one.
   String _closingOf(DateTime day) {
@@ -354,6 +359,7 @@ class DemoTillFigures {
     final numbers = _drawer!.receiptsOf(d.dayCloseId);
     final sold = [for (final r in _finished) if (numbers.contains(r.number)) ..._soldOn(r)];
     final cash = d.salesByTender['cash'] ?? 0, card = d.salesByTender['card'] ?? 0;
+    final vouchers = (d.salesByTender['meal_voucher'] ?? 0) - (d.refunds['meal_voucher'] ?? 0);
     final back = d.refunds['cash'] ?? 0;
     final moved = d.paidOutMinor - d.paidInMinor;
     return Posting(
@@ -366,7 +372,8 @@ class DemoTillFigures {
       lines: [
         ?_line(book, BookRole.cash, cash - back - moved + d.differencesMinor, day),
         ?_line(book, BookRole.cardReceipts, card, day),
-        ?_line(book, BookRole.customers, back, day),
+        ?_line(book, BookRole.cardReceipts, vouchers, day, group: 'meal_voucher'),
+        ?_line(book, BookRole.customers, back + (d.refunds['meal_voucher'] ?? 0), day),
         ?_line(book, BookRole.clearing, moved, day),
         ?_line(book, BookRole.cashDifference, -d.differencesMinor, day),
         ..._soldLines(sold, book, day, groupOf),

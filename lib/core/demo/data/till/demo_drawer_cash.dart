@@ -41,13 +41,14 @@ class DemoDrawerCash {
   }
 
   /// #4867 -- a sale of [grossMinor] (its tax [taxMinor] at [vatPercent]) on [tillId]'s open session, taken as
-  /// [cashMinor] in cash and the rest by card: the cash goes into the drawer, all of it into the day's sales.
+  /// [cashMinor] in cash, [voucherMinor] in meal vouchers and the rest by card: the cash goes into the drawer, all of it into the day's sales.
   void recordSale(
     String tillId, {
     required int grossMinor,
     required int taxMinor,
     required num vatPercent,
     required int cashMinor,
+    int voucherMinor = 0,
     String number = '',
   }) {
     final s = _s.openOn(tillId);
@@ -55,7 +56,8 @@ class DemoDrawerCash {
     final r = s.byRate[vatPercent];
     s
       ..cashSales += cashMinor
-      ..cardSales += grossMinor - cashMinor;
+      ..voucherSales += voucherMinor
+      ..cardSales += grossMinor - cashMinor - voucherMinor;
     s.byRate[vatPercent] = (gross: (r?.gross ?? 0) + grossMinor, tax: (r?.tax ?? 0) + taxMinor);
     if (number.isNotEmpty) s.receipts.add(number);
   }

@@ -42,6 +42,9 @@ class DemoDrawerSession {
   /// #4576 -- the card sales of the session: not in the drawer, in the day's sales by tender.
   int cardSales = 0;
 
+  /// What meal vouchers paid in the session: not in the drawer, in the day's sales by tender.
+  int voucherSales = 0;
+
   /// #4373 -- the cash of offline sales the server refused: it is in the drawer, so it is in the expected cash.
   int offlineRefused = 0;
 

@@ -70,8 +70,19 @@ final List<SettingVersion> _secondPersonSeed = [
       ),
 ];
 
+/// The Demo business that sells coffee at its till takes meal vouchers.
+final List<SettingVersion> _mealVoucherSeed = [
+  SettingVersion(
+    scope: SettingScope.workspace,
+    workspaceId: DemoSpaceKey.home.id,
+    key: 'counter.meal_vouchers',
+    value: true,
+    validFrom: 'v1',
+  ),
+];
+
 /// Every setting value about the till that the Demo starts with.
-final List<SettingVersion> demoTillSettingSeed = [..._declarationSeed, ..._secondPersonSeed];
+final List<SettingVersion> demoTillSettingSeed = [..._declarationSeed, ..._secondPersonSeed, ..._mealVoucherSeed];
 
 /// The tills of a Demo session, one per business, each over its own drawer. They belong to the session's fixture, so an
 /// open shift, its sales and its cash stand whoever the visitor looks as; a Demo started over has tills of its own.
@@ -87,8 +98,17 @@ class DemoTills {
 
   final DemoSpaces<DemoTill> _tills;
 
-  /// Hands [money], the money of the business [key], its till: the return, the books and the figures read it there.
-  void join(DemoSpaceKey key, DemoMoney money) => money.till = () => _tills.at(key).figures;
+  /// Hands [money], the money of the business [key], its till: the return, the books and the figures read it there. The till
+  /// reads there what the services with a key of their own cost.
+  void join(DemoSpaceKey key, DemoMoney money) {
+    money.till = () => _tills.at(key).figures;
+    final till = _tills.at(key);
+    till.madePrice = (id) {
+      final made = money.services.where((s) => s.id == id && s.atTill && s.active).firstOrNull;
+      final day = till.clock?.call();
+      return day != null && (made?.promotion.runsOn(day) ?? false) ? made!.promotion.priceCents : made?.priceCents;
+    };
+  }
 
   /// The till of the open business as [ref]'s container looks at it. Whatever a sale or its drawer asks of the person
   /// and the settings is handed over again each time: any port of the till may be the first a container reads.
@@ -98,7 +118,8 @@ class DemoTills {
     final till = demoPickSpace(ref, _tills)
       // #5230 -- the readiness reads the declaration the business's settings hold, as the server does
       ..declaration = ((ws) async =>
-          '${(await source.load(ws)).effective[_fiscalObligationKey] ?? 'register_required'}');
+          '${(await source.load(ws)).effective[_fiscalObligationKey] ?? 'register_required'}')
+      ..mealVouchers = (() => viewer.settings?.read<bool>('counter.meal_vouchers') ?? false);
     // #4367 -- the till's own drawer (the till seeds it) follows the business's settings and the person's rights
     till.drawer!
       ..rules = (() => switch (viewer.settings) {

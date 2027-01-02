@@ -10,6 +10,9 @@ import 'demo_drawer_setup.dart';
 import 'demo_drawer_store.dart';
 import 'demo_till_domain.dart';
 
+/// What one way of paying ([kind]) brought at one till on one closed day and that reaches the bank later.
+typedef DemoCardDay = ({String tillId, String till, String day, String kind, int minor});
+
 class DemoDrawerDay {
   DemoDrawerDay(this._t, this._s);
 
@@ -114,17 +117,19 @@ class DemoDrawerDay {
         (sessionId: s.id, till: _s.till(s.tillId)?.name ?? '', day: day, minor: s.banked),
   ];
 
-  /// The card sales of every closed day and till less what was given back by card, the oldest first.
-  List<({String tillId, String till, String day, int minor})> cardSales() {
-    final sums = <(String, String), int>{};
+  /// The card sales of every closed day and till, and its meal vouchers, each less what was given back that way, the oldest first.
+  List<DemoCardDay> cardSales() {
+    final sums = <(String, String, String), int>{};
     for (final s in _s.sessions.values) {
       if (s.businessDate case final day? when s.inDayClose) {
-        sums[(day, s.tillId)] = (sums[(day, s.tillId)] ?? 0) + s.cardSales - (s.refunds['card'] ?? 0);
+        for (final (kind, sold) in [('card', s.cardSales), ('meal_voucher', s.voucherSales)]) {
+          sums[(day, s.tillId, kind)] = (sums[(day, s.tillId, kind)] ?? 0) + sold - (s.refunds[kind] ?? 0);
+        }
       }
     }
     return [
-      for (final MapEntry(key: (day, till), value: minor) in sums.entries)
-        if (minor != 0) (tillId: till, till: _s.till(till)?.name ?? '', day: day, minor: minor),
+      for (final MapEntry(key: (day, till, kind), value: minor) in sums.entries)
+        if (minor != 0) (tillId: till, till: _s.till(till)?.name ?? '', day: day, kind: kind, minor: minor),
     ]..sort((a, b) => a.day.compareTo(b.day));
   }
 
@@ -141,6 +146,7 @@ class DemoDrawerDay {
   DayReport _report(List<DemoDrawerSession> sessions, String businessDate) {
     final sold = sessions.fold<int>(0, (a, s) => a + s.cashSales);
     final card = sessions.fold<int>(0, (a, s) => a + s.cardSales);
+    final vouchers = sessions.fold<int>(0, (a, s) => a + s.voucherSales);
     final numbers = _asIssued([for (final s in sessions) ...s.receipts]);
     final id = _s.id('day');
     _s.closeReceipts[id] = numbers.toSet();
@@ -168,8 +174,8 @@ class DemoDrawerDay {
       ],
       differencesMinor: sessions.fold(0, (a, s) => a + s.counted - s.expected),
       salesByRate: _rates(sessions),
-      salesByTender: {if (sold != 0) 'cash': sold, if (card != 0) 'card': card},
-      salesTotalMinor: sold + card,
+      salesByTender: {if (sold != 0) 'cash': sold, if (card != 0) 'card': card, if (vouchers != 0) 'meal_voucher': vouchers},
+      salesTotalMinor: sold + card + vouchers,
       firstReceipt: numbers.isEmpty ? '' : numbers.first,
       lastReceipt: numbers.isEmpty ? '' : numbers.last,
       correctionsMinor: sessions.fold(0, (a, s) => a + s.corrections),
