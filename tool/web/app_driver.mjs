@@ -8,6 +8,7 @@
 // (showWords), and a control without an accessible name cannot be found here: that is a fault of the app.
 import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 
 export const MIME = {
@@ -127,6 +128,8 @@ export function controlOf(all, words, { beside, below, under, nth, exact, opens,
   for (const row of saying(all, beside).filter((n) => !n.typed).sort((a, b) => later(a) - later(b))) {
     // the middle of the control lies in the row: a row may be much higher than its button
     const there = found.filter((n) => n.y + n.height / 2 >= row.y && n.y + n.height / 2 <= row.y + row.height);
+    // what holds the rows of others too is no row: the button of the first of them would be taken for the one that is still out of view
+    if (later(row) && there.some((n) => rank(n) === rank(there[0]) && Math.abs(n.y - there[0].y) > there[0].height)) continue;
     if (there.length) return there;
   }
   return [];
@@ -164,9 +167,12 @@ export function fieldsOf(all, label, { below } = {}) {
   return exact.length ? exact : fields;
 }
 
-/** The words of [all] from the top down, one line for each node and once each, never what stands in a field. */
-export function wordsOf(all) {
-  return linesOf(all.filter((n) => n.shown));
+/**
+ * The words of [all] from the top down, one line for each node and once each, never what stands in a field. With [each], rows of a list that say
+ * the same are there as often as they stand below each other.
+ */
+export function wordsOf(all, { each = false } = {}) {
+  return linesOf(all.filter((n) => n.shown), each);
 }
 
 /** The controls and fields of [all] that are there but not in view, in the same lines. */
@@ -175,13 +181,15 @@ export function unseenOf(all) {
   return linesOf(all.filter((n) => !n.shown && (CONTROLS.has(n.role) || n.role === 'field'))).filter((line) => !seen.has(line));
 }
 
-/** One line for each of [nodes] that says something of its own: its role, its words and whether it can be used. */
-function linesOf(nodes) {
+/** One line for each of [nodes] that says something of its own: its role, its words and whether it can be used; the same line once, or with [each] once at each height. */
+function linesOf(nodes, each = false) {
+  const heights = new Set();
   const lines = nodes
     .filter((n) => n.whole && !n.typed)
     .sort((a, b) => Math.round(a.y) - Math.round(b.y) || a.x - b.x)
-    .map((n) => (n.role ? n.role + ': ' : '') + n.text.replace(/\s+/g, ' ') + (n.off ? ' (switched off)' : ''));
-  return [...new Set(lines)];
+    .map((n) => ({ y: Math.round(n.y), line: (n.role ? n.role + ': ' : '') + n.text.replace(/\s+/g, ' ') + (n.off ? ' (switched off)' : '') }));
+  if (!each) return [...new Set(lines.map(({ line }) => line))];
+  return lines.filter(({ y, line }) => !heights.has(y + line) && heights.add(y + line)).map(({ line }) => line);
 }
 
 /**
@@ -189,8 +197,10 @@ function linesOf(nodes) {
  * [txt] turns a label as the caller writes it into words on the page, [lang] is the language of those words.
  * [did] hears of every turn a person would take here, right before it is taken: "typed" for a field that is filled in,
  * "chosen" for an entry picked from a list, "pressed" for any other click or key. What only looks at the page is none.
+ * [late] are the words of a part that did not come in time, { says, press }: whoever waits for something in it presses
+ * its button, as a person would, up to three times.
  */
-export function appDriver(current, { lang = 'en', txt = (s) => s, did = async () => {} } = {}) {
+export function appDriver(current, { lang = 'en', txt = (s) => s, did = async () => {}, late } = {}) {
   const sleep = (ms) => current().waitForTimeout(ms);
 
   /**
@@ -253,6 +263,8 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
       const found = await reach(async () => fieldsOf(await nodes(), label, { below }).at(nth), 'no field "' + label + '"', timeout);
       await current().mouse.click(found.x + found.width / 2, found.y + found.height / 2);
       await sleep(700); // the page may scroll to the field meanwhile
+      // the page moved in between and a list beside the field came up: it would cover the field
+      if (!await focused.count() && await current().locator('[role=menu]').count()) { await current().keyboard.press('Escape'); await sleep(500); }
     }
     if (!await focused.count()) throw new Error('the field "' + label + '" does not take the cursor');
   }
@@ -432,13 +444,26 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
 
   /** Asks [look] until it answers something, for [timeout] ms; then fails with [otherwise]. */
   async function until(look, otherwise, timeout) {
-    const end = Date.now() + timeout;
-    for (;;) {
+    let end = Date.now() + timeout;
+    for (let asked = 0; ;) {
       const found = await look();
       if (found != null) return found;
+      if (asked < 3 && await askAgain()) { asked++; end = Date.now() + timeout; }
       if (Date.now() >= end) throw new Error(otherwise);
       await sleep(250);
     }
+  }
+
+  /** Presses the button of a part of the page that says it took too long; answers whether there was one. */
+  async function askAgain() {
+    if (!late) return false;
+    const all = await nodes(), says = saying(all, late.says)[0];
+    const button = says && controlOf(all, late.press, { exact: true }).find((n) => n.shown && !n.off);
+    if (!button) return false;
+    await did('pressed');
+    await current().mouse.click(button.x + button.width / 2, button.y + button.height / 2);
+    await sleep(700);
+    return true;
   }
 
   /** Waits until the page says [words]. */
@@ -448,17 +473,21 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
   /**
    * Turns the wheel over the page until [look] answers a node that is in view, or for [timeout] ms: down first, and
    * from the end back to the top. A long page builds its lower half only when it is scrolled to. The node has to lie
-   * still for one look: what still moves is missed, and Flutter drops a click that comes within 200 ms of another.
+   * still for one look: what still moves is missed, and Flutter drops a click that comes within 200 ms of another. After
+   * a turn of the wheel it waits once more: on a busy computer the names stand at their new place before the app itself
+   * has moved its list, and the click would land on the row that was there before.
    */
   async function reach(look, otherwise, timeout) {
     let step = 300;
     let still = 0;
-    let before = null;
     let last = null;
+    let turned = false;
+    const standing = async () => JSON.stringify((await nodes()).map((n) => [n.text, Math.round(n.y)]));
     return until(async () => {
       const found = await look();
       const place = found?.shown ? [found.x, found.y, found.width, found.height].map(Math.round).join() : null;
       if (place) {
+        if (turned) { turned = false; await sleep(700); return null; }
         if (place === last) return found;
         last = place;
         return null;
@@ -470,19 +499,29 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
         .filter((r) => r.width > 0 && r.height > 0)
         .map((r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 })));
       // a node that is there but out of view says itself which way it lies
-      if (found) step = found.y + found.height / 2 > (found.pane?.y ?? current().viewportSize().height / 2) ? 300 : -300;
+      // and how far: one turn of the wheel brings it to the middle, where many small ones would take seconds
+      const away = found && found.y + found.height / 2 - (found.pane?.y ?? current().viewportSize().height / 2);
+      if (found) step = Math.sign(away || 1) * Math.max(Math.abs(away), 300);
       // Nothing moves any more: the end of the list, so look the other way. A node that is there still has to come: its
       // list stands at that end already, and the page lost the place while something around it was put anew. It is told
       // again only when the list moves, so one turn back is made.
       if (still >= 2) { step = -step; still = 0; }
+      const was = await standing();
       for (const p of places) {
         await current().mouse.move(p.x, p.y);
         await current().mouse.wheel(0, step);
       }
-      await sleep(300);
-      const now = JSON.stringify((await nodes()).map((n) => [n.text, Math.round(n.y)]));
-      still = now === before ? still + 1 : 0;
-      before = now;
+      turned = true;
+      // On a busy computer the list comes late. It has to have moved and to stand before anybody looks again: who turns the
+      // wheel a second time meanwhile moves it twice, and the click lands on another row.
+      let now = was;
+      for (let i = 0; i < 20; i++) {
+        await sleep(200);
+        const next = await standing();
+        if (next === now && (next !== was || i >= 5)) break;
+        now = next;
+      }
+      still = now === was ? still + 1 : 0;
       return null;
     }, otherwise, timeout);
   }
@@ -540,14 +579,23 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
     return controlOf(await nodes(), words, { below, opens }).some((n) => name.test(n.text));
   }
 
+  /** Whether a field named [label] is there now. A field is no control: [has] never finds one. */
+  const hasField = async (label) => fieldsOf(await nodes(), label).length > 0;
+
   /** Taps [words], which saves a file, and answers its [name] and the [text] in it; [which] of them: controlOf. */
   async function download(words, which = {}) {
     const saved = current().waitForEvent('download', { timeout: 60000 });
     saved.catch(() => {}); // when the tap fails its own error is the one to report
     await tap(words, which);
     const file = await saved;
-    const bytes = fs.readFileSync(await file.path());
-    return { name: file.suggestedFilename(), text: bytes.toString('utf8'), bytes };
+    const into = fs.mkdtempSync(path.join(os.tmpdir(), 'saved-')), at = path.join(into, 'file');
+    try {
+      await file.saveAs(at); // a browser that was connected to, and not started here, gives no path
+      const bytes = fs.readFileSync(at);
+      return { name: file.suggestedFilename(), text: bytes.toString('utf8'), bytes };
+    } finally {
+      fs.rmSync(into, { recursive: true, force: true });
+    }
   }
 
   /** Taps [words], which asks for a file, and hands over one named [name] that holds [text]; [which] of them: controlOf. */
@@ -559,7 +607,7 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
   }
 
   /** What the page says now, line by line and without what stands in its fields; for the report of a failed step. */
-  const words = async () => wordsOf(await nodes());
+  const words = async (how) => wordsOf(await nodes(), how);
 
   /** The words of every row that begins with [words]: rowsOf. */
   const rows = async (words) => rowsOf(await nodes(), words);
@@ -669,6 +717,6 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
     await idle();
   }
 
-  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, download, amount, rows, idle, words, unseen, held, press, reload,
+  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, hasField, upload, download, amount, rows, idle, words, unseen, held, press, reload,
     busy, typedIn, reaches, layout, scroll, resize, view };
 }

@@ -301,7 +301,7 @@ class _PlaceTile extends ConsumerWidget {
                     FilledButton.tonal(
                       key: ValueKey('roster-checkin-${place.bookingId}'),
                       onPressed: () => _checkIn(context, ref),
-                      child: Text(l10n.sessionRosterCheckIn),
+                      child: _forPerson(l10n.sessionRosterCheckIn),
                     ),
                   if (state.canMarkAbsent)
                     TextButton(
@@ -309,13 +309,13 @@ class _PlaceTile extends ConsumerWidget {
                       onPressed: started
                           ? () => _mark(context, ref, came: false)
                           : null,
-                      child: Text(l10n.sessionRosterDidNotCome),
+                      child: _forPerson(l10n.sessionRosterDidNotCome),
                     ),
                   if (state == RosterPlaceState.noShow)
                     TextButton(
                       key: ValueKey('roster-undo-${place.bookingId}'),
                       onPressed: () => _mark(context, ref, came: true),
-                      child: Text(l10n.sessionRosterUndo),
+                      child: _forPerson(l10n.sessionRosterUndo),
                     ),
                 ],
               ),
@@ -326,7 +326,7 @@ class _PlaceTile extends ConsumerWidget {
                 child: TextButton(
                   key: ValueKey('roster-business-cancel-${place.bookingId}'),
                   onPressed: () => BusinessCancelSheet.open(context, ref, workspaceId: workspaceId, place: place),
-                  child: Text(l10n.sessionBusinessCancelAction),
+                  child: _forPerson(l10n.sessionBusinessCancelAction),
                 ),
               ),
             if (reportsLate && !waits && state == RosterPlaceState.noShow) ...[
@@ -343,7 +343,7 @@ class _PlaceTile extends ConsumerWidget {
                         .reportLateCheckIn(workspaceId, bookingId: place.bookingId),
                     (l10n) => l10n.sessionRosterLateSent(place.person),
                   ),
-                  child: Text(l10n.sessionRosterReportLate),
+                  child: _forPerson(l10n.sessionRosterReportLate),
                 ),
               ),
             ],
@@ -352,6 +352,9 @@ class _PlaceTile extends ConsumerWidget {
       ),
     );
   }
+
+  /// The words of a button; a screen reader also says whose it is, as the same button stands in every row.
+  Widget _forPerson(String action) => Text(action, semanticsLabel: '$action, ${place.person}');
 
   Future<void> _checkIn(BuildContext context, WidgetRef ref) => _run(
     context,

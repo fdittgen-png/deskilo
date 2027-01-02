@@ -393,6 +393,21 @@ void main() {
     },
   );
 
+  testWidgets('each button of a person names them to a screen reader: the same words stand in every row', (tester) async {
+    await _pump(tester, route: Routes.sessionRosterOf(_yoga));
+    for (final action in ['Check in', 'Did not come']) {
+      expect(find.bySemanticsLabel('$action, Jade Perrin'), findsOneWidget, reason: action);
+      expect(find.bySemanticsLabel(action), findsNothing, reason: '$action without a person');
+    }
+    expect(find.bySemanticsLabel('Undo, Hugo Lambert'), findsOneWidget);
+  });
+
+  testWidgets('the cancellation of a class still to come names whose booking it cancels', (tester) async {
+    await _pump(tester, route: Routes.sessionRosterOf(_pilates));
+    expect(find.bySemanticsLabel(RegExp('^Cancel for the business, .')), findsWidgets);
+    expect(find.bySemanticsLabel('Cancel for the business'), findsNothing);
+  });
+
   testWidgets(
     'a closed attendance is said, and nobody can be checked in or marked',
     (tester) async {
