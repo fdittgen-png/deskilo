@@ -10,7 +10,6 @@ import 'dart:convert' show jsonEncode;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../../features/sessions/domain/appointment_terms.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../../text/collation.dart';
@@ -696,7 +695,12 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort, Appo
 
   /// What cancelling the appointment [bookingId] does to the money, as `session_cancel_terms_v1` decides it: [late] past
   /// the free cancellation, [price] what it was agreed at.
-  Future<CancelTerms> _cancelTerms(String workspaceId, String bookingId, {required bool late, required int price}) async {
+  Future<CancelTerms> _cancelTerms(
+    String workspaceId,
+    String bookingId, {
+    required bool late,
+    required int price,
+  }) async {
     final paid = deposits.outcomes.paidAmountOf(bookingId);
     final costs = late && SettingDefaults.sessionsLateCancelCost != 'nothing';
     final treatment = await deposits.outcomes.keptTreatment(workspaceId);

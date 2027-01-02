@@ -151,7 +151,7 @@ class _ServiceSheet extends ConsumerStatefulWidget {
 
 class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
   /// Whether the business's invoices call a deposit arrhes, so that its field here says the same; not while unknown.
-  bool _depositArrhes() => switch (ref.watch(currentWorkspaceProvider).value?.countryCode) {
+  bool _depositArrhes() => switch (ref.watch(currentWorkspaceProvider).settled?.countryCode) {
     final country? => ref.watch(readyWorkspaceContextProvider)?.taxReference.set.depositIsArrhes(country) ?? false,
     null => false,
   };

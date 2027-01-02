@@ -57,6 +57,7 @@ export '../domain/appointment_reassign.dart' show AppointmentReassignPort, Reass
 export '../domain/appointments.dart'; // #3637: the Demo's appointments answer the same port
 // #3632 -- what the Demo's book of bookings needs, through the one import the Demo makes of the sessions
 export '../domain/my_sessions.dart' show MySessionItem; // #3634: my sessions in Me
+export '../domain/appointment_terms.dart';
 export '../domain/practitioner_engagements.dart' show EngagementKind, PractitionerEngagement; // #4352: the Demo's seed
 export '../domain/roster_payment.dart' show CourseOwed, PlacePaidBy, PlacePaidKind, PlacePayment, SettleHow;
 export '../domain/session_analysis_lists.dart';

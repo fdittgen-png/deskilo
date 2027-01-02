@@ -20,18 +20,18 @@ import '../providers/session_booking_providers.dart';
 /// paid. [terms] null says that it could not be read.
 List<String> cancelTermsLines(AppLocalizations l10n, AppFormat format, CancelTerms? terms) {
   if (terms == null) return [l10n.cancelTermsUnread];
-  String money(int minor) => format.money(minor, currency: terms.currency);
+  String spoken(int minor) => format.money(minor, currency: terms.currency);
   return [
     if (terms.depositMinor case final deposit?)
       switch ((terms.depositKept, terms.late, terms.arrhes)) {
-        (true, _, false) => l10n.cancelTermsDepositKept(money(deposit)),
-        (true, _, true) => l10n.cancelTermsDepositKeptArrhes(money(deposit)),
-        (false, true, false) => l10n.cancelTermsDepositReturnedLate(money(deposit)),
-        (false, true, true) => l10n.cancelTermsDepositReturnedLateArrhes(money(deposit)),
-        (false, false, false) => l10n.cancelTermsDepositReturned(money(deposit)),
-        (false, false, true) => l10n.cancelTermsDepositReturnedArrhes(money(deposit)),
+        (true, _, false) => l10n.cancelTermsDepositKept(spoken(deposit)),
+        (true, _, true) => l10n.cancelTermsDepositKeptArrhes(spoken(deposit)),
+        (false, true, false) => l10n.cancelTermsDepositReturnedLate(spoken(deposit)),
+        (false, true, true) => l10n.cancelTermsDepositReturnedLateArrhes(spoken(deposit)),
+        (false, false, false) => l10n.cancelTermsDepositReturned(spoken(deposit)),
+        (false, false, true) => l10n.cancelTermsDepositReturnedArrhes(spoken(deposit)),
       },
-    if (terms.chargedMinor case final price?) l10n.cancelTermsPriceCharged(money(price)),
+    if (terms.chargedMinor case final price?) l10n.cancelTermsPriceCharged(spoken(price)),
   ];
 }
 

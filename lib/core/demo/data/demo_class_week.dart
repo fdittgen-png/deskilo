@@ -5,7 +5,6 @@
 // day has none, a date cancelled or moved is so for all of them, and a class added to the timetable can be booked.
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../../features/sessions/domain/appointment_terms.dart';
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_clock.dart' show demoDateOf;
 import '../demo_space_ids.dart';

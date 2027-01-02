@@ -17,6 +17,7 @@ import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/form_kit.dart';
@@ -301,7 +302,7 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
     final router = GoRouter.of(context);
     // in the word of the invoice, as the terms above the button said it
     final arrhes =
-        ref.read(appointmentTermsProvider((workspaceId: widget.workspaceId, serviceId: _service.id))).value?.arrhes ??
+        ref.read(appointmentTermsProvider((workspaceId: widget.workspaceId, serviceId: _service.id))).settled?.arrhes ??
         false;
     final amount = format.moneyIn(deposit.currency).formatMinor(deposit.amountMinor);
     AppSnack.success(

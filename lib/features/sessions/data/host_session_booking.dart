@@ -46,12 +46,10 @@ class HostSessionBooking implements SessionBookingPort, CancelTermsPort {
   }) => _on((port) => port.book(workspaceId, requestId: requestId, sessionId: sessionId, memberId: memberId));
 
   @override
-  Future<CancelTerms> cancelTerms(String workspaceId, {required String bookingId}) => _on(
-    (port) => switch (port) {
-      final CancelTermsPort terms => terms.cancelTerms(workspaceId, bookingId: bookingId),
-      _ => throw UnsupportedError('this host does not say what a cancellation costs'),
-    },
-  );
+  Future<CancelTerms> cancelTerms(String workspaceId, {required String bookingId}) => _on((port) {
+    if (port is CancelTermsPort) return (port as CancelTermsPort).cancelTerms(workspaceId, bookingId: bookingId);
+    throw UnsupportedError('this host does not say what a cancellation costs');
+  });
 
   @override
   Future<SessionBookingAnswer> cancel(String workspaceId, {required String requestId, required String bookingId}) =>

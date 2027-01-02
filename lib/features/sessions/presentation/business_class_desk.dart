@@ -195,7 +195,8 @@ class BusinessClassActs implements ClassActs {
     return [l10n.sessionBookingCancelBody(spoken), if (inCourse) l10n.courseEvening].join('\n\n');
   }
 
-  /// An appointment's cancellation says what it does to a deposit or to the price. A late cancellation of a class says what it may cost, one in time which class it frees, leaving the list that the person's turn is
+  /// An appointment's cancellation says what it does to a deposit or to the price. A late one of a class says what it may
+  /// cost, one in time which class it frees, leaving the list that the person's turn is
   /// given up. One date of a course the person is in never costs anything by itself.
   Future<void> _cancel(ClassOffer offer) async {
     final l10n = context.l10n, booking = offer.mine!, spoken = _spoken(offer);
@@ -206,7 +207,10 @@ class BusinessClassActs implements ClassActs {
     final terms = told ? await _commands.cancelTerms(_workspaceId, bookingId: booking.id) : null;
     if (!context.mounted) return;
     final late = !waiting && !inCourse && (terms?.late ?? booking.lateAt(_now));
-    final money = told ? cancelTermsLines(l10n, businessClockFormatOf(context), terms) : const <String>[];
+    final body = told
+        ? [l10n.sessionBookingCancelBody(spoken), ...cancelTermsLines(l10n, businessClockFormatOf(context), terms)]
+              .join('\n\n')
+        : _cancelBody(spoken, late: late, waiting: waiting, inCourse: inCourse);
     final go = await showAppDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
@@ -218,11 +222,7 @@ class BusinessClassActs implements ClassActs {
               : l10n.sessionBookingCancelTitle,
         ),
         scrollable: true,
-        content: Text(
-          told
-              ? [l10n.sessionBookingCancelBody(spoken), ...money].join('\n\n')
-              : _cancelBody(spoken, late: late, waiting: waiting, inCourse: inCourse),
-        ),
+        content: Text(body),
         actions: [
           TextButton(
             key: const ValueKey('session-cancel-keep'),

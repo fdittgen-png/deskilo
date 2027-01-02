@@ -1,6 +1,8 @@
-# Restates two functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
+# Restates three functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
 # carry every patch made before. session_place_open_minor lets an appointment owe its price once it was attended, missed or
 # cancelled late; what it says of a class and of a course is unchanged. session_place_invoice names an absence and a late
-# cancellation on the line. pgTAP 1612, 959, 962, 963, 995 and 996 run them.
+# cancellation on the line. session_roster_core
+# opens the page of a late-cancelled appointment for whoever settles it. pgTAP 1612, 959, 962, 963, 995 and 996 run them.
 session_place_open_minor@1612
 session_place_invoice@1612
+session_roster_core@1612

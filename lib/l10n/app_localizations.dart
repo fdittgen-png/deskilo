@@ -3013,7 +3013,7 @@ abstract class AppLocalizations {
     String number,
   );
 
-  /// After an appointment is booked, where the invoice calls the deposit arrhes: until when it is held and what to pay.
+  /// After an appointment is booked, where the invoice calls the deposit arrhes: until when it is held and what to pay. The amount arrives formatted, the number is the reference of the invoice.
   ///
   /// In en, this message translates to:
   /// **'Held until {time}: pay the arrhes (deposit) of {amount} (invoice {number}) to confirm it.'**
@@ -3167,13 +3167,13 @@ abstract class AppLocalizations {
   /// **'What'**
   String get appointmentService;
 
-  /// Before an appointment is booked: the deposit, and until when it has to be paid.
+  /// Before an appointment is booked: the deposit, and until when it has to be paid. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Deposit: {amount}, to be paid by {until}. The time is held until then.'**
   String appointmentTermsDeposit(String amount, String until);
 
-  /// Before an appointment is booked: the deposit, and until when it has to be paid. In a country whose invoice calls the deposit arrhes.
+  /// Before an appointment is booked: the deposit, and until when it has to be paid. In a country whose invoice calls the deposit arrhes. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Arrhes (deposit): {amount}, to be paid by {until}. The time is held until then.'**
@@ -18046,43 +18046,43 @@ abstract class AppLocalizations {
   /// **'Who can see this'**
   String get calendarWhoCanSee;
 
-  /// In the question before a person cancels late: the business keeps the paid deposit.
+  /// In the question before a person cancels late: the business keeps the paid deposit. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'The free cancellation is over, so the business keeps the deposit of {amount} you paid.'**
   String cancelTermsDepositKept(String amount);
 
-  /// In the question before a person cancels late: the business keeps the paid deposit. In a country whose invoice calls the deposit arrhes.
+  /// In the question before a person cancels late: the business keeps the paid deposit. In a country whose invoice calls the deposit arrhes. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'The free cancellation is over, so the business keeps the arrhes (deposit) of {amount} you paid.'**
   String cancelTermsDepositKeptArrhes(String amount);
 
-  /// In the question before a person cancels: their paid deposit comes back, in time.
+  /// In the question before a person cancels: their paid deposit comes back, in time. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'The deposit of {amount} you paid is given back: the free cancellation is not over yet.'**
   String cancelTermsDepositReturned(String amount);
 
-  /// In the question before a person cancels: their paid deposit comes back, in time. In a country whose invoice calls the deposit arrhes.
+  /// In the question before a person cancels: their paid deposit comes back, in time. In a country whose invoice calls the deposit arrhes. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'The arrhes (deposit) of {amount} you paid are given back: the free cancellation is not over yet.'**
   String cancelTermsDepositReturnedArrhes(String amount);
 
-  /// In the question before a person cancels late: the business gives the paid deposit back all the same.
+  /// In the question before a person cancels late: the business gives the paid deposit back all the same. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'The free cancellation is over. The business gives the deposit of {amount} back all the same.'**
   String cancelTermsDepositReturnedLate(String amount);
 
-  /// In the question before a person cancels late: the business gives the paid deposit back all the same. In a country whose invoice calls the deposit arrhes.
+  /// In the question before a person cancels late: the business gives the paid deposit back all the same. In a country whose invoice calls the deposit arrhes. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'The free cancellation is over. The business gives the arrhes (deposit) of {amount} back all the same.'**
   String cancelTermsDepositReturnedLateArrhes(String amount);
 
-  /// In the question before a person cancels an appointment late: its price may be charged.
+  /// In the question before a person cancels an appointment late: its price may be charged. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'The free cancellation is over: the business may charge you the price of {amount}.'**

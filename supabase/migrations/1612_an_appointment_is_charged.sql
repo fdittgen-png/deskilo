@@ -47,6 +47,7 @@ revoke execute on function public.session_booking_rule_costs(uuid, text) from pu
 comment on function public.session_booking_rule_costs(uuid, text) is
   'Whether the rule a place was booked under (late_cost or no_show_cost) makes it cost something; without a rule it does.';
 
+-- restates 1297
 create or replace function public.session_place_open_minor(p_booking_id uuid)
  RETURNS bigint
  LANGUAGE sql
@@ -93,10 +94,11 @@ AS $function$
            case when p_late then 'Late cancellation: %s' else 'Missed appointment: %s' end),
          btrim(coalesce(p_service, '')))
 $function$;
-revoke execute on function public.unattended_line_label(text, boolean, text) from public, anon;
+revoke execute on function public.unattended_line_label(text, boolean, text) from public, anon, authenticated;
 comment on function public.unattended_line_label(text, boolean, text) is
   'The invoice line of an appointment that did not take place: missed, or cancelled late, in the language of the paper.';
 
+-- restates 1323
 create or replace function public.session_place_invoice(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid)
  RETURNS uuid
  LANGUAGE sql
@@ -152,19 +154,6 @@ begin
   end if;
   execute v_def;
 
-  -- the page of a cancelled appointment opens for whoever settles it, while its late cancellation costs something
-  v_def := pg_temp.place_replace(
-    pg_get_functiondef('public.session_roster_core(uuid, uuid)'::regprocedure),
-    'v_s\.id\s+is\s+null\s+or\s+v_s\.state\s+not\s+in\s+\(''scheduled'',\s*''completed''\)',
-    $new$v_s.id is null or (v_s.state not in ('scheduled', 'completed')
-       and not (v_money and v_s.state = 'cancelled' and public.session_cancelled_owed(p_workspace_id, v_s.id) <> '{}'::jsonb))$new$);
-  v_def := pg_temp.place_replace(v_def, 'public\.session_course_owed\(p_workspace_id,\s*v_s\.id\)',
-    '\& || public.session_cancelled_owed(p_workspace_id, v_s.id)');
-  if v_def is null then
-    raise exception '1612: the refusal or the owed courses in session_roster_core are not found exactly once' using errcode = 'DKG11';
-  end if;
-  execute v_def;
-
   -- attended and missed appointments are told by what the place owes; only the one still booked keeps its own line
   v_def := pg_temp.place_replace(
     pg_get_functiondef('public.session_worth_open(uuid)'::regprocedure),
@@ -176,8 +165,50 @@ begin
 end
 $do$;
 revoke execute on function public.session_open_places_v1(uuid) from public, anon;
-revoke execute on function public.session_roster_core(uuid, uuid) from public, anon, authenticated;
 revoke execute on function public.session_worth_open(uuid) from public, anon, authenticated;
+
+-- The page of a cancelled appointment opens for whoever settles it, while its late cancellation costs something, and the
+-- answer says under `cancelled_owed` what it costs. The rest is the function as every patch before left it.
+-- restates 1297
+create or replace function public.session_roster_core(p_workspace_id uuid, p_session_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_s public.sessions;
+  -- who sees what a place costs and what paid it: whoever manages the billing or the services, never an assistant
+  v_money boolean := not public.mcp_is_delegated() and (public.has_permission(p_workspace_id, 'manageBilling')
+                                                        or public.has_permission(p_workspace_id, 'manageServices'));
+begin
+  select * into v_s from public.sessions s where s.workspace_id = p_workspace_id and s.id = p_session_id;
+  if v_s.id is null or (v_s.state not in ('scheduled', 'completed')
+       and not (v_money and v_s.state = 'cancelled' and public.session_cancelled_owed(p_workspace_id, v_s.id) <> '{}'::jsonb)) then
+    perform public.refuse('DKO14', '{"reason": "unknown"}'::jsonb, 'no such session');
+  end if;
+  return jsonb_build_object(
+    'session_id', v_s.id, 'starts_at', v_s.starts_at, 'ends_at', v_s.ends_at, 'state', v_s.state,
+    'service', (select sv.name from public.services sv where sv.id = v_s.service_id),
+    'practitioner', (select p.display_name from public.session_practitioners p where p.id = v_s.practitioner_id),
+    'leaders', public.session_leaders_json(v_s.id),
+    'room', (select r.name from public.session_rooms r where r.id = v_s.room_id),
+    'capacity', v_s.capacity,
+    'closes_at', v_s.ends_at + public.session_setting_minutes(p_workspace_id, 'sessions.attendance_close_minutes'),
+    'places', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'booking_id', b.id, 'member_id', b.member_id,
+               'person', public.session_person_name(m),
+               'state', b.state, 'checked_in_at', b.checked_in_at, 'checked_in_via', b.checked_in_via)
+             || case when v_money then public.session_place_payment(b.id) else '{}'::jsonb end
+             order by public.session_person_name(m), b.id)
+        from public.session_bookings b join public.members m on m.id = b.member_id
+       where b.workspace_id = p_workspace_id and b.session_id = v_s.id
+         and b.state in ('booked', 'held', 'attended', 'no_show')), '[]'::jsonb))
+    || case when v_money then public.session_course_owed(p_workspace_id, v_s.id) || public.session_cancelled_owed(p_workspace_id, v_s.id) else '{}'::jsonb end;
+end;
+$function$;
+revoke execute on function public.session_roster_core(uuid, uuid) from public, anon, authenticated;
 
 create or replace function public.appointment_terms_v1(p_workspace_id uuid, p_service_id uuid)
  RETURNS jsonb

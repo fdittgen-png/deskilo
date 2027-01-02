@@ -15,7 +15,6 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show creditabl
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show minorToText;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceQueries;
 
-import '../../../features/sessions/domain/appointment_terms.dart';
 import '../../codes/dk_code.dart';
 import '../../documents/deposit_wording.dart';
 import '../../settings/setting_defaults.g.dart';

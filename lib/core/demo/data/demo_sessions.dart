@@ -27,7 +27,6 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../../features/sessions/domain/appointment_terms.dart';
 import '../../calendar/calendar_item.dart';
 import '../../calendar/class_role.dart';
 import '../../codes/dk_code.dart';
@@ -1602,7 +1601,9 @@ class DemoSessionBooking implements SessionBookingPort, CancelTermsPort {
     return [
       for (final i in _rowsOf(s.id))
         if (_bookings[i] case (:final booking, :final memberId)
-            when booking.state == SessionBookingState.cancelled && booking.cancelledLate && !depositCollects(booking.id))
+            when booking.state == SessionBookingState.cancelled &&
+                booking.cancelledLate &&
+                !depositCollects(booking.id))
           CourseOwed(
             bookingId: booking.id, memberId: memberId, person: nameOf(memberId),
             payment: _payments[booking.id] ?? PlacePayment(currency: currency, openMinor: price),
