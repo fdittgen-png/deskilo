@@ -49,6 +49,7 @@ String? tillQualifierLabel(
   Iterable<CashReason> reasons = const [],
 }) => switch ((role, qualifier)) {
   (BookRole.cardReceipts, 'other') => l10n.bookQualifierOther,
+  (BookRole.cardReceipts, 'meal_voucher') => l10n.bookQualifierMealVoucher,
   (BookRole.clearing, 'cash_deposit') => l10n.bookQualifierCashDeposit,
   (BookRole.clearing, 'supplier_bill') => l10n.bookQualifierSupplierBill,
   (BookRole.clearing, 'refused_sale') => l10n.bookQualifierRefusedSale,

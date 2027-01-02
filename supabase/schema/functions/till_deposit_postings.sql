@@ -18,7 +18,7 @@ AS $function$
     -- the whole takings leave the card receipts; the charge the bank kept is an entry of its own (bank_line_entries)
     select m.received_on, m.created_datetime, -- real time: the order in which they were written
            m.original_match_id is not null, m.id, m.line_id, m.amount_cents,
-           'till_cards', 'card_receipts', null,
+           'till_cards', 'card_receipts', case when m.kind = 'meal_voucher' then m.kind end,
            coalesce((select c.number from public.counter_till_sessions s
                        join public.counter_day_closes c on c.workspace_id = s.workspace_id and c.id = s.day_close_id
                       where s.workspace_id = m.workspace_id and s.till_id = m.till_id and c.business_date = m.day

@@ -41,8 +41,8 @@ begin
     perform public.refuse('DKB06', jsonb_build_object('day', v_line.value_date, 'what', 'till_cards'),
       'this movement is dated inside a closed period of the books');
   end if;
-  insert into public.till_card_matches (workspace_id, till_id, day, line_id, amount_cents, received_on, fee_entry_id, original_match_id, reason, request_id, actor_member_id)
-  select m.workspace_id, m.till_id, m.day, m.line_id, -m.amount_cents, m.received_on, m.fee_entry_id, m.id, v_reason, p_request_id, v_me
+  insert into public.till_card_matches (workspace_id, till_id, day, kind, line_id, amount_cents, received_on, fee_entry_id, original_match_id, reason, request_id, actor_member_id)
+  select m.workspace_id, m.till_id, m.day, m.kind, m.line_id, -m.amount_cents, m.received_on, m.fee_entry_id, m.id, v_reason, p_request_id, v_me
     from public.till_card_matches m where m.id = any (v_ids) order by m.day, m.id;
   for v_fee in select distinct m.fee_entry_id from public.till_card_matches m where m.id = any (v_ids) and m.fee_entry_id is not null order by 1 loop
     perform public.unbook_bank_line_v1(v_line.id, v_reason, md5(p_request_id::text || v_fee::text)::uuid, v_fee);

@@ -62,7 +62,7 @@ begin
   v_vat := public.counter_tse_vat_amounts(p_workspace_id, p_receipt_id);
   if coalesce(jsonb_typeof(p_tenders), '') <> 'array' or jsonb_array_length(p_tenders) = 0
      or exists (select 1 from jsonb_array_elements(p_tenders) e
-                 where coalesce(e ->> 'kind', '') not in ('cash', 'card', 'other')
+                 where coalesce(e ->> 'kind', '') not in ('cash', 'card', 'meal_voucher', 'other')
                     or coalesce(e ->> 'amount_minor', '') !~ '^[0-9]{1,15}$' or (e ->> 'amount_minor')::bigint <= 0) then
     perform public.refuse('DKL02', '{"reason": "tse_tenders"}'::jsonb, 'a sale is signed with the tenders it takes');
   end if;

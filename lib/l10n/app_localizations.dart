@@ -8258,6 +8258,18 @@ abstract class AppLocalizations {
   /// **'Undo the match with the till'**
   String get bankTillDepositUndo;
 
+  /// The bank: the meal vouchers one till took on one day, which a movement paid or can pay [till: the name of the till; day: the formatted date].
+  ///
+  /// In en, this message translates to:
+  /// **'Meal vouchers {till}, {day}'**
+  String bankTillVoucherDay(String till, String day);
+
+  /// The bank: the meal vouchers of one day without a till [day: the formatted date].
+  ///
+  /// In en, this message translates to:
+  /// **'Meal vouchers, {day}'**
+  String bankTillVoucherDayOnly(String day);
+
   /// #4496 the bank accounts of a business (Master data) and the account a statement is imported into
   ///
   /// In en, this message translates to:
@@ -15162,6 +15174,12 @@ abstract class AppLocalizations {
   /// **'cash brought to the bank'**
   String get bookQualifierCashDeposit;
 
+  /// The chart of accounts: beside the kind of entry for card receipts, the meal vouchers the voucher company has not paid yet.
+  ///
+  /// In en, this message translates to:
+  /// **'meal vouchers'**
+  String get bookQualifierMealVoucher;
+
   /// Accounting: after a role, as in "Card receipts on their way · other ways of paying".
   ///
   /// In en, this message translates to:
@@ -21434,6 +21452,12 @@ abstract class AppLocalizations {
   /// **'Money back against {number}'**
   String counterSaleRefundTitle(String number);
 
+  /// The sheet that gives money back: how much of it goes back as a meal voucher and how much as money.
+  ///
+  /// In en, this message translates to:
+  /// **'As a meal voucher, at most {voucher} go back; as money, at most {other}.'**
+  String counterSaleRefundVoucherHint(String voucher, String other);
+
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
   ///
   /// In en, this message translates to:
@@ -21553,6 +21577,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{kind} {amount}: {state}'**
   String counterSaleTenderLine(String kind, String amount, String state);
+
+  /// The way of paying with a meal voucher (Essensgutschein, titre-restaurant), on paper or as a card, at the till, on receipts and on the day report.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal voucher'**
+  String get counterSaleTenderMealVoucher;
 
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
   ///
@@ -73001,6 +73031,23 @@ abstract class AppLocalizations {
   /// **'the till'**
   String get periodCheckTillUnnamed;
 
+  /// The check of a period: meal vouchers the voucher company has not paid yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Meal vouchers of {from}: the bank has not received {amount} yet} other{Meal vouchers of {count} days from {from} to {to}: the bank has not received {amount} yet}}'**
+  String periodCheckTillVouchers(
+    int count,
+    String amount,
+    String from,
+    String to,
+  );
+
+  /// The check of a period: what to do about meal vouchers the voucher company has not paid yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{More than one day has passed.} other{More than {days} days have passed.}} Open the bank and match the movement that paid these days. If there is none, ask the voucher company.'**
+  String periodCheckTillVouchersHelp(int days);
+
   /// heading of the check on the accounting page and in the hand-over: whether the figures of a period agree
   ///
   /// In en, this message translates to:
@@ -86332,6 +86379,12 @@ abstract class AppLocalizations {
   /// **'Line {line} of the basket cannot be sold as it is: the article was changed or withdrawn, or its price or VAT is missing. Take the line out, or have the article checked.'**
   String refusalSaleLine(String line);
 
+  /// A sale was refused because the business takes no meal vouchers.
+  ///
+  /// In en, this message translates to:
+  /// **'This business does not take meal vouchers. Its settings say whether it does.'**
+  String get refusalSaleNoVouchers;
+
   /// Refusal: only a paid sale without a receipt is given back this way.
   ///
   /// In en, this message translates to:
@@ -86385,6 +86438,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The security module (TSE) has not signed this sale. Try again in a moment; if it stays unavailable, have the till’s setup checked.'**
   String get refusalSaleTseUnsigned;
+
+  /// Money back was refused because more would go back as a meal voucher than vouchers paid.
+  ///
+  /// In en, this message translates to:
+  /// **'That is more than the vouchers paid on this sale. Only what they paid goes back as a voucher.'**
+  String get refusalSaleVoucherBeyond;
+
+  /// Money back was refused because the part paid with a meal voucher would go back as money.
+  ///
+  /// In en, this message translates to:
+  /// **'A part of this sale was paid with a meal voucher. That part goes back as a voucher, not as money.'**
+  String get refusalSaleVoucherFirst;
 
   /// Refusal: the total of the basket is zero.
   ///
@@ -94178,6 +94243,12 @@ abstract class AppLocalizations {
   /// **'euro, pound, dollar'**
   String get searchWordsSettingLocaleDefaultCurrency;
 
+  /// Search words (never shown) that lead to the settings of meal vouchers.
+  ///
+  /// In en, this message translates to:
+  /// **'meal vouchers, lunch vouchers, luncheon vouchers, voucher card'**
+  String get searchWordsSettingMealVouchers;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Menu: what members see first"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -95075,6 +95146,18 @@ abstract class AppLocalizations {
     String minStep,
     String maxStep,
   );
+
+  /// The form for a service: the switch that gives the service a key at the till.
+  ///
+  /// In en, this message translates to:
+  /// **'Show at the till'**
+  String get servicesAtTill;
+
+  /// The form for a service: under the switch that gives the service a key at the till.
+  ///
+  /// In en, this message translates to:
+  /// **'For what you make on the spot, such as a coffee or a dish of the day. Nothing is counted in stock.'**
+  String get servicesAtTillHint;
 
   /// #3637 the service's own buffer after
   ///
@@ -100429,6 +100512,12 @@ abstract class AppLocalizations {
   /// **'How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A provider\'s payout is suggested when its expected day is as many days from the payment. A person always confirms.'**
   String get settingHintBankMatchWindowDays;
 
+  /// Settings: hint below the number of days after which unpaid meal vouchers are named.
+  ///
+  /// In en, this message translates to:
+  /// **'After how many days the check of the month names meal vouchers the voucher company has not paid yet.'**
+  String get settingHintBankMealVoucherDaysUnpaid;
+
   /// Explains that setting.
   ///
   /// In en, this message translates to:
@@ -100698,6 +100787,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The largest discount, in percent, a cashier may give on a till line. 0 means no discount at the till.'**
   String get settingHintCounterMaxDiscount;
+
+  /// Settings: hint below the switch for meal vouchers at the till.
+  ///
+  /// In en, this message translates to:
+  /// **'The till then has a key for meal vouchers, on paper or as a card. Nothing is given back as change on a voucher, and the voucher company owes you the amount until the bank has it.'**
+  String get settingHintCounterMealVouchers;
 
   /// #4373 setting hint
   ///
@@ -101827,6 +101922,12 @@ abstract class AppLocalizations {
   /// **'A payment without a reference may match invoices of the last'**
   String get settingLabelBankMatchWindowDays;
 
+  /// Settings: label of the number of days after which unpaid meal vouchers are named; the number and its unit follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal vouchers of the till are overdue after'**
+  String get settingLabelBankMealVoucherDaysUnpaid;
+
   /// Name of the setting: up to which share of the payments a payout is proposed for them.
   ///
   /// In en, this message translates to:
@@ -102096,6 +102197,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Largest discount at the till'**
   String get settingLabelCounterMaxDiscount;
+
+  /// Settings: label of the switch for meal vouchers at the till.
+  ///
+  /// In en, this message translates to:
+  /// **'Take meal vouchers at the till'**
+  String get settingLabelCounterMealVouchers;
 
   /// #4373 setting label
   ///
@@ -124685,6 +124792,12 @@ abstract class AppLocalizations {
   /// **'The sale is not confirmed'**
   String get tillLeaveTitle;
 
+  /// The till: what the customer still pays after a meal voucher was taken for a part of the sale.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to pay: {amount}'**
+  String tillLeftToPay(String amount);
+
   /// #4366 the seller chooses the lot a till line is sold from
   ///
   /// In en, this message translates to:
@@ -124736,7 +124849,7 @@ abstract class AppLocalizations {
   /// #4939 a sale with a customer or a note is not made offline
   ///
   /// In en, this message translates to:
-  /// **'A sale to a customer or with a note is not made offline: it is made once the connection is back. The basket is kept.'**
+  /// **'A sale to a customer, with a note or with a meal voucher is not made offline: it is made once the connection is back. The basket is kept.'**
   String get tillNeedsConnectionSale;
 
   /// The button of a till without an item to sell: makes a new item.
@@ -126056,6 +126169,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This register is not commissioned ({missing}). It keeps selling while the commissioning only warns; each session and receipt records it.'**
   String tillUncommissionedNotice(String missing);
+
+  /// The till: the worth typed for a meal voucher is no amount.
+  ///
+  /// In en, this message translates to:
+  /// **'An amount above zero.'**
+  String get tillVoucherInvalid;
+
+  /// The till: under the field for the worth of a meal voucher.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is given back as change on a voucher. What it does not cover is paid in cash or by card.'**
+  String get tillVoucherNoChange;
+
+  /// The till: what the meal voucher pays of the sale.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal voucher: {amount}'**
+  String tillVoucherPays(String amount);
+
+  /// The till: takes the meal voucher out of the sale again.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the voucher'**
+  String get tillVoucherRemove;
+
+  /// The till: the button that takes the meal voucher for the sale.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the voucher'**
+  String get tillVoucherTake;
+
+  /// The till: the worth typed for a meal voucher is more than what is left to pay.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {amount}: nothing is given back as change on a voucher.'**
+  String tillVoucherTooMuch(String amount);
+
+  /// The till: the field for the worth of the meal vouchers the customer hands over.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth of the vouchers'**
+  String get tillVoucherWorth;
 
   /// #4574 a weighed item sold by price
   ///

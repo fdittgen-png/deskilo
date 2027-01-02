@@ -11,6 +11,7 @@ abstract final class ItemColumn {
   static const duration = 'duration_minutes';
   static const category = 'category_id';
   static const isPublic = 'is_public';
+  static const atTill = 'at_till';
   static const promoFrom = 'promo_from';
   static const promoUntil = 'promo_until';
 }

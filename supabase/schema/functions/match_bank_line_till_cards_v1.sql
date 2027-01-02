@@ -54,11 +54,12 @@ begin
              from jsonb_to_recordset(p_days) x(till_id uuid, day date) order by 1 loop
     perform pg_advisory_xact_lock(hashtextextended(d.key, 0));
   end loop;
-  if exists (select 1 from jsonb_to_recordset(p_days) x(till_id uuid, day date, left_cents bigint)
+  if exists (select 1 from jsonb_to_recordset(p_days) x(till_id uuid, day date, kind text, left_cents bigint)
               left join public.till_cards_left(v_ws, (select min(y.day) from jsonb_to_recordset(p_days) y(day date)),
-                                                    (select max(y.day) from jsonb_to_recordset(p_days) y(day date))) o on o.till_id is not distinct from x.till_id and o.day = x.day
+                                                    (select max(y.day) from jsonb_to_recordset(p_days) y(day date))) o
+                     on o.till_id is not distinct from x.till_id and o.day = x.day and o.kind = coalesce(x.kind, 'card')
               where x.left_cents is distinct from o.left_cents or o.left_cents is null)
-     or (select count(*) <> count(distinct (coalesce(x.till_id::text, ''), x.day)) from jsonb_to_recordset(p_days) x(till_id uuid, day date)) then
+     or (select count(*) <> count(distinct (coalesce(x.till_id::text, ''), x.day, coalesce(x.kind, 'card'))) from jsonb_to_recordset(p_days) x(till_id uuid, day date, kind text)) then
     perform public.refuse('DKB02', '{"field": "card_days", "reason": "changed"}'::jsonb,
       'the card takings of these days changed meanwhile, or somebody matched them: read the list again');
   end if;
@@ -82,12 +83,12 @@ begin
     v_fee := (public.book_bank_line_v1(v_line.id, v_category, null, '', md5(p_request_id::text || ':fee')::uuid, p_fee_cents) ->> 'entry_id')::uuid;
   end if;
   -- days below zero first and whole, then the oldest: what is not enough for all stays open on the latest
-  for d in select x.* from jsonb_to_recordset(p_days) x(till_id uuid, day date, left_cents bigint)
-            order by x.left_cents > 0, x.day, x.till_id nulls first loop
+  for d in select x.* from jsonb_to_recordset(p_days) x(till_id uuid, day date, kind text, left_cents bigint)
+            order by x.left_cents > 0, x.day, x.till_id nulls first, x.kind nulls first loop
     v_take := least(d.left_cents, v_rest);
     if v_take <> 0 then
-      insert into public.till_card_matches (workspace_id, till_id, day, line_id, amount_cents, received_on, fee_entry_id, request_id, actor_member_id)
-      values (v_ws, d.till_id, d.day, v_line.id, v_take, v_line.value_date, v_fee, p_request_id, v_me);
+      insert into public.till_card_matches (workspace_id, till_id, day, kind, line_id, amount_cents, received_on, fee_entry_id, request_id, actor_member_id)
+      values (v_ws, d.till_id, d.day, coalesce(d.kind, 'card'), v_line.id, v_take, v_line.value_date, v_fee, p_request_id, v_me);
     end if;
     v_rest := v_rest - v_take;
   end loop;

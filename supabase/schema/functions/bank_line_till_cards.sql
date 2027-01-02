@@ -14,7 +14,7 @@ AS $function$
   )
   select jsonb_build_object(
     'till_cards', coalesce((
-        select jsonb_agg(jsonb_build_object('match_id', m.id, 'till_id', m.till_id, 'till', coalesce(t.name, ''), 'day', m.day, 'amount_cents', m.amount_cents)
+        select jsonb_agg(jsonb_build_object('match_id', m.id, 'till_id', m.till_id, 'till', coalesce(t.name, ''), 'day', m.day, 'kind', m.kind, 'amount_cents', m.amount_cents)
                          order by m.day, m.id)
           from public.till_card_matches m left join public.counter_tills t on t.workspace_id = m.workspace_id and t.id = m.till_id
          where m.line_id = l.id and m.original_match_id is null

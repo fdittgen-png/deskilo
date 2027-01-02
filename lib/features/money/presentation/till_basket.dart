@@ -70,6 +70,8 @@ class TillBasket extends StatelessWidget {
     this.onReceipt,
     this.onCard,
     this.onCardAnswer,
+    this.onVoucher,
+    this.onRemoveVoucher,
     this.onLot,
     this.onAskApproval,
     this.note,
@@ -107,6 +109,12 @@ class TillBasket extends StatelessWidget {
 
   /// #4185 -- records the terminal's answer to the card asked: `accepted`, `refused` or `unknown`.
   final void Function(String outcome)? onCardAnswer;
+
+  /// Takes meal vouchers for the sale; null where the business takes none.
+  final VoidCallback? onVoucher;
+
+  /// Hands the vouchers of the sale back.
+  final VoidCallback? onRemoveVoucher;
 
   /// #4575 -- asks a supervisor to approve the discount the server refused beyond the limit; null where the till cannot.
   final VoidCallback? onAskApproval;
@@ -223,6 +231,8 @@ class TillBasket extends StatelessWidget {
             onPay: onPay,
             onRetry: onRetry,
             onCard: offline.active ? null : onCard,
+            onVoucher: offline.active ? null : onVoucher,
+            onRemoveVoucher: onRemoveVoucher,
             onAskApproval: offline.active ? null : onAskApproval,
           ),
   );

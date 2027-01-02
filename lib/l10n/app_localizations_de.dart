@@ -5846,6 +5846,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankTillDepositUndo => 'Zuordnung zur Kasse rückgängig machen';
 
   @override
+  String bankTillVoucherDay(String till, String day) {
+    return 'Essensgutscheine $till, $day';
+  }
+
+  @override
+  String bankTillVoucherDayOnly(String day) {
+    return 'Essensgutscheine, $day';
+  }
+
+  @override
   String get bankUnattachedAssign => 'Einem Konto hinzufügen';
 
   @override
@@ -10651,6 +10661,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookQualifierCashDeposit => 'zur Bank gebrachtes Bargeld';
 
   @override
+  String get bookQualifierMealVoucher => 'Essensgutscheine';
+
+  @override
   String get bookQualifierOther => 'andere Zahlungsarten';
 
   @override
@@ -14963,6 +14976,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String counterSaleRefundVoucherHint(String voucher, String other) {
+    return 'Als Essensgutschein gehen höchstens $voucher zurück, als Geld höchstens $other.';
+  }
+
+  @override
   String counterSaleRefunded(String refunded, String total) {
     return 'Zurückgezahlt $refunded von $total';
   }
@@ -15039,6 +15057,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String counterSaleTenderLine(String kind, String amount, String state) {
     return '$kind $amount: $state';
   }
+
+  @override
+  String get counterSaleTenderMealVoucher => 'Essensgutschein';
 
   @override
   String get counterSaleTenderOther => 'Andere';
@@ -48908,6 +48929,35 @@ class AppLocalizationsDe extends AppLocalizations {
   String get periodCheckTillUnnamed => 'die Kasse';
 
   @override
+  String periodCheckTillVouchers(
+    int count,
+    String amount,
+    String from,
+    String to,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Essensgutscheine von $count Tagen vom $from bis $to: $amount sind noch nicht auf der Bank eingegangen',
+      one:
+          'Essensgutscheine vom $from: $amount sind noch nicht auf der Bank eingegangen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckTillVouchersHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Es sind mehr als $days Tage vergangen.',
+      one: 'Es ist mehr als ein Tag vergangen.',
+    );
+    return '$_temp0 Öffnen Sie die Bank und ordnen Sie die Bewegung zu, die diese Tage bezahlt hat. Gibt es keine, fragen Sie den Gutscheinanbieter.';
+  }
+
+  @override
   String get periodCheckTitle => 'Geht der Zeitraum auf?';
 
   @override
@@ -57917,6 +57967,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get refusalSaleNoVouchers =>
+      'Dieser Betrieb nimmt keine Essensgutscheine an. Ob er es tut, steht in den Einstellungen.';
+
+  @override
   String get refusalSaleNotHanging =>
       'Dieser Verkauf hat seinen Beleg oder ist hier nicht bekannt. Geld eines Belegs geben Sie unter Belege mit einer Korrektur zurück.';
 
@@ -57952,6 +58006,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSaleTseUnsigned =>
       'Die technische Sicherheitseinrichtung (TSE) hat diesen Verkauf nicht signiert. Versuchen Sie es gleich noch einmal; bleibt sie nicht erreichbar, lassen Sie die Einrichtung der Kasse prüfen.';
+
+  @override
+  String get refusalSaleVoucherBeyond =>
+      'Das ist mehr, als die Gutscheine bei diesem Verkauf bezahlt haben. Nur so viel geht als Gutschein zurück.';
+
+  @override
+  String get refusalSaleVoucherFirst =>
+      'Ein Teil dieses Verkaufs wurde mit einem Essensgutschein bezahlt. Dieser Teil geht als Gutschein zurück, nicht als Geld.';
 
   @override
   String get refusalSaleZero =>
@@ -63217,6 +63279,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'euro, franken, pfund, dollar';
 
   @override
+  String get searchWordsSettingMealVouchers =>
+      'Essensgutschein, Essensmarke, Restaurantgutschein, Sachbezugskarte';
+
+  @override
   String get searchWordsSettingMenuMemberFirstActivity =>
       'startseite, hauptseite, erste seite';
 
@@ -63779,6 +63845,13 @@ class AppLocalizationsDe extends AppLocalizations {
   ) {
     return 'Freigehaltene Minuten: 0 bis $max. Zwischen freien Zeiten: $minStep bis $maxStep.';
   }
+
+  @override
+  String get servicesAtTill => 'An der Kasse zeigen';
+
+  @override
+  String get servicesAtTillHint =>
+      'Für alles, was Sie vor Ort zubereiten, etwa einen Kaffee oder ein Tagesgericht. Es wird kein Bestand geführt.';
 
   @override
   String get servicesBufferAfter =>
@@ -67365,6 +67438,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie viele Tage vor einer Zahlung ihre Rechnung ausgestellt sein darf, um allein nach Betrag und Zahler vorgeschlagen zu werden. Eine Auszahlung eines Anbieters wird vorgeschlagen, wenn ihr erwarteter Tag höchstens so viele Tage von der Zahlung entfernt ist. Bestätigt wird immer von einer Person.';
 
   @override
+  String get settingHintBankMealVoucherDaysUnpaid =>
+      'Nach wie vielen Tagen die Prüfung des Monats Essensgutscheine nennt, die der Gutscheinanbieter noch nicht bezahlt hat.';
+
+  @override
   String get settingHintBankPayoutFeePercent =>
       'Eine Auszahlung eines Zahlungsdienstes wird von Hand erfassten Zahlungen zugeordnet, wenn die Differenz höchstens diesen Anteil ausmacht. Sie können die Zahlungen immer selbst wählen.';
 
@@ -67543,6 +67620,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintCounterMaxDiscount =>
       'Der größte Rabatt in Prozent, den eine Kassiererin oder ein Kassierer auf eine Kassenzeile geben darf. 0 heißt: kein Rabatt an der Kasse.';
+
+  @override
+  String get settingHintCounterMealVouchers =>
+      'Die Kasse hat dann eine Taste für Essensgutscheine, auf Papier oder als Karte. Auf einen Gutschein gibt es kein Rückgeld, und der Gutscheinanbieter schuldet Ihnen den Betrag, bis er auf der Bank ist.';
 
   @override
   String get settingHintCounterOfflineMaxMinutes =>
@@ -68287,6 +68368,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zahlung ohne Referenz: Vergleich mit Rechnungen der letzten';
 
   @override
+  String get settingLabelBankMealVoucherDaysUnpaid =>
+      'Essensgutscheine der Kasse sind überfällig nach';
+
+  @override
   String get settingLabelBankPayoutFeePercent =>
       'Höchste Gebühr beim Vorschlagen einer Auszahlung';
 
@@ -68440,6 +68525,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelCounterMaxDiscount => 'Größter Rabatt an der Kasse';
+
+  @override
+  String get settingLabelCounterMealVouchers =>
+      'Essensgutscheine an der Kasse annehmen';
 
   @override
   String get settingLabelCounterOfflineMaxMinutes =>
@@ -83914,6 +84003,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillLeaveTitle => 'Der Verkauf ist nicht bestätigt';
 
   @override
+  String tillLeftToPay(String amount) {
+    return 'Noch zu zahlen: $amount';
+  }
+
+  @override
   String get tillLotChoose => 'Charge wählen';
 
   @override
@@ -83952,7 +84046,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillNeedsConnectionSale =>
-      'Ein Verkauf an eine Kundin oder einen Kunden oder mit einer Notiz wird nicht offline gemacht: Er erfolgt, sobald die Verbindung zurück ist. Der Warenkorb bleibt.';
+      'Ein Verkauf an eine Kundin oder einen Kunden, mit einer Notiz oder mit einem Essensgutschein wird nicht offline gemacht: Er erfolgt, sobald die Verbindung zurück ist. Der Warenkorb bleibt.';
 
   @override
   String get tillNewItem => 'Neuer Artikel';
@@ -84835,6 +84929,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String tillUncommissionedNotice(String missing) {
     return 'Diese Kasse ist nicht in Betrieb genommen ($missing). Sie verkauft weiter, solange die Inbetriebnahme nur warnt; jede Sitzung und jeder Beleg hält es fest.';
   }
+
+  @override
+  String get tillVoucherInvalid => 'Ein Betrag über null.';
+
+  @override
+  String get tillVoucherNoChange =>
+      'Auf einen Gutschein gibt es kein Rückgeld. Was er nicht deckt, wird bar oder mit Karte bezahlt.';
+
+  @override
+  String tillVoucherPays(String amount) {
+    return 'Essensgutschein: $amount';
+  }
+
+  @override
+  String get tillVoucherRemove => 'Gutschein entfernen';
+
+  @override
+  String get tillVoucherTake => 'Gutschein annehmen';
+
+  @override
+  String tillVoucherTooMuch(String amount) {
+    return 'Höchstens $amount: Auf einen Gutschein gibt es kein Rückgeld.';
+  }
+
+  @override
+  String get tillVoucherWorth => 'Wert der Gutscheine';
 
   @override
   String get tillWeighByPrice => 'Nach Preis';

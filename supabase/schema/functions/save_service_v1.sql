@@ -72,7 +72,7 @@ begin
   v_new.name := btrim(v_new.name);
   v_was := to_jsonb(v_seen);
   v_will := to_jsonb(v_new);
-  foreach v_key in array array['name', 'price_cents', 'active', 'supply_class', 'is_public'] loop
+  foreach v_key in array array['name', 'price_cents', 'active', 'supply_class', 'is_public', 'at_till'] loop
     if nullif(v_will -> v_key, '""'::jsonb) is null or v_will -> v_key = 'null'::jsonb then
       perform public.stock_config_refuse(v_key, 'required');
     end if;
@@ -114,7 +114,8 @@ begin
          delivery = v_new.delivery, session_join = v_new.session_join,
          session_buffer_before_minutes = v_new.session_buffer_before_minutes, session_buffer_after_minutes = v_new.session_buffer_after_minutes,
          session_step_minutes = v_new.session_step_minutes, session_deposit_percent = v_new.session_deposit_percent,
-         promo_price_cents = v_new.promo_price_cents, promo_from = v_new.promo_from, promo_until = v_new.promo_until
+         promo_price_cents = v_new.promo_price_cents, promo_from = v_new.promo_from, promo_until = v_new.promo_until,
+         at_till = v_new.at_till
    where s.id = v_row.id
   returning * into v_row;
   -- what create_service_v1 answers, and the values only a save knows

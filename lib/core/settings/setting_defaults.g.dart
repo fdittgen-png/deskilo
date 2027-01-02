@@ -34,6 +34,8 @@ abstract final class SettingDefaults {
   static const int bankImportMaxLines = 5000;
   /// `bank.match_window_days`
   static const int bankMatchWindowDays = 60;
+  /// `bank.meal_voucher_days_unpaid`
+  static const int bankMealVoucherDaysUnpaid = 45;
   /// `bank.payout_fee_percent`
   static const int bankPayoutFeePercent = 10;
   /// `bi.batch_max_requests`
@@ -124,6 +126,8 @@ abstract final class SettingDefaults {
   static const int counterLayoutMaxCells = 200;
   /// `counter.max_discount_percent`
   static const int counterMaxDiscountPercent = 0;
+  /// `counter.meal_vouchers`
+  static const bool counterMealVouchers = false;
   /// `counter.offline_max_minutes`
   static const int counterOfflineMaxMinutes = 240;
   /// `counter.offline_max_sales`

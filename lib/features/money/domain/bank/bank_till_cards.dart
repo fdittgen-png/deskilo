@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The card sales of the tills and the bank movements that pay them: the days a
+// The card sales and the meal vouchers of the tills and the bank movements that pay them: the days a
 // movement paid, and those the bank has not paid yet. Pure Dart.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
-/// The card sales of one day at one till, as a movement names them: paid by it ([matchId] set), or still open.
+/// The card sales, or the meal vouchers, of one day at one till, as a movement names them: paid by it ([matchId] set), or still open.
 @immutable
 class TillCardDay {
-  const TillCardDay({required this.day, required this.cents, this.tillId, this.till = '', this.matchId});
+  const TillCardDay({required this.day, required this.cents, this.tillId, this.till = '', this.matchId, this.kind = card});
 
   /// One entry of a movement's `till_cards` (what it paid) or `till_card_candidates` (what is still open).
   factory TillCardDay.fromJson(Object? json, {required bool paid}) {
@@ -20,8 +20,18 @@ class TillCardDay {
       tillId: r.stringOrNull('till_id'),
       till: r.stringOr('till'),
       matchId: r.stringOrNull('match_id'),
+      kind: r.stringOr('kind', card),
     );
   }
+
+  /// The [kind] of card sales.
+  static const card = 'card';
+
+  /// The [kind] of meal vouchers, which the voucher company pays.
+  static const mealVoucher = 'meal_voucher';
+
+  /// Who owes the money: [card] or [mealVoucher]; sent back as it was read.
+  final String kind;
 
   /// The business day of the sales.
   final DateTime day;
@@ -41,11 +51,11 @@ class TillCardDay {
   /// The day as the server writes it.
   String get dayText => day.toIso8601String().substring(0, 10);
 
-  /// Names this day of this till among all others.
-  String get key => '${tillId ?? 'none'}-$dayText';
+  /// Names this day of this till and way of paying among all others.
+  String get key => '${tillId ?? 'none'}-$dayText${kind == card ? '' : '-$kind'}';
 
   /// The day as it is sent to be matched, with the amount the person saw: the server refuses it once that changed.
-  Map<String, Object?> toJson() => {'till_id': tillId, 'day': dayText, 'left_cents': cents};
+  Map<String, Object?> toJson() => {'till_id': tillId, 'day': dayText, 'kind': kind, 'left_cents': cents};
 }
 
 /// Everything a movement says of card sales; empty for a business without them and from a server that does not know them.

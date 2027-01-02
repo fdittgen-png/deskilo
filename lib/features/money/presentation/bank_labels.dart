@@ -183,9 +183,14 @@ String _carriedLabel(
     ? _tillDepositLabel(l10n, line, money: money, date: date)
     : _supplierRefundLabel(l10n, line, money);
 
-/// The card sales of [day] as every list names them: the till, where there is one, and the day.
+/// The card sales or the meal vouchers of [day] as every list names them: the till, where there is one, and the day.
 String bankCardDayName(AppLocalizations l10n, TillCardDay day, String Function(DateTime day) date) =>
-    day.till.isEmpty ? l10n.bankTillCardsDayOnly(date(day.day)) : l10n.bankTillCardsDay(day.till, date(day.day));
+    switch ((day.kind == TillCardDay.mealVoucher, day.till)) {
+      (false, '') => l10n.bankTillCardsDayOnly(date(day.day)),
+      (false, final till) => l10n.bankTillCardsDay(till, date(day.day)),
+      (true, '') => l10n.bankTillVoucherDayOnly(date(day.day)),
+      (true, final till) => l10n.bankTillVoucherDay(till, date(day.day)),
+    };
 
 /// The payment [payment] as the page of a payout names it: who paid, how and when, and the invoices it paid.
 String bankRecordedPaymentName(AppLocalizations l10n, RecordedPayment payment, String Function(DateTime day) date) => [

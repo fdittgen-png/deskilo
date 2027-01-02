@@ -183,6 +183,8 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
 
   bool get _promotionsOn => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions);
 
+  bool get _tillOn => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterReceipts);
+
   bool get _sessionsOn => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions);
 
   @override
@@ -199,6 +201,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
       appFormatOf(context),
       promotions: _promotionsOn,
       sessions: _sessionsOn && !widget.goods,
+      till: _tillOn && !widget.goods,
       // for goods the price is not asked here: the promotion is held against the stored one
       storedPrice: widget.goods ? widget.service!.priceCents : null,
     );
@@ -245,7 +248,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
       seen: widget.service,
       told: told,
       left: left,
-      requestId: _intent.idFor('${[draft.name, draft.priceCents, draft.vatRateId, draft.supplyClass, draft.details.toRow()]}'),
+      requestId: _intent.idFor('${[draft.name, draft.priceCents, draft.vatRateId, draft.supplyClass, draft.details.toRow(), draft.atTill]}'),
     );
   }
 
@@ -317,6 +320,18 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
             draft: _held.promotion,
             priceProblem: _problems.contains(ServiceProblem.promotionPrice),
             datesProblem: _problems.contains(ServiceProblem.promotionDates),
+          ),
+        ),
+      // what is made on the spot, such as a coffee or a dish: a key at the till without a count. Goods have one by being for sale.
+      if (!goods && features.contains(WorkspaceFeature.counterReceipts))
+        MovedValuePlace(
+          columns: const {'at_till'},
+          child: AppSwitchRow(
+            key: const ValueKey('services-at-till'),
+            title: l10n.servicesAtTill,
+            subtitle: l10n.servicesAtTillHint,
+            value: _held.atTill,
+            onChanged: (v) => _held.change(atTill: v),
           ),
         ),
       MovedValuePlace(

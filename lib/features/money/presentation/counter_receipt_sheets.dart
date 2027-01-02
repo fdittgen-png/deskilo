@@ -111,20 +111,30 @@ Future<String?> showCounterCorrectSheet(
 
 /// Money given back against [correction]: an amount (never above what it still credits), in cash or another way.
 /// #4820 -- [paidByCard]: the sale was paid by card, so the money goes back on the terminal and is recorded as Other.
+/// [vouchers]: a meal voucher paid a part of the sale, so each way gets back at most what it paid; the amount is filled in.
 Future<bool> showCounterRefundSheet(
   BuildContext context, {
   required CounterBookReceipt correction,
   required Future<void> Function(String requestId, CounterRefundPart part) refund,
   String? tillId,
   bool paidByCard = false,
+  ({int voucher, int otherwise})? vouchers,
 }) {
   final l10n = context.l10n;
   final format = appFormatOf(context);
   final money = format.moneyIn(correction.currency);
-  final left = correction.refundLeftMinor;
-  final fields = FormControllers({_amountField: ''});
   final ids = _RequestIds();
-  var kind = paidByCard ? 'other' : 'cash';
+  var kind = (vouchers?.voucher ?? 0) > 0
+      ? TenderKind.mealVoucher
+      : paidByCard
+      ? TenderKind.other
+      : TenderKind.cash;
+  int left() => switch (vouchers) {
+    null => correction.refundLeftMinor,
+    final v => kind == TenderKind.mealVoucher ? v.voucher : v.otherwise,
+  };
+  String proposed() => vouchers == null || left() == 0 ? '' : amountInputText(left(), currency: correction.currency, locale: format.locale);
+  final fields = FormControllers({_amountField: proposed()});
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -132,31 +142,38 @@ Future<bool> showCounterRefundSheet(
       submitLabel: l10n.counterSaleRefundSubmit,
       submitKey: const ValueKey('counter-refund-submit'),
       onDispose: fields.dispose,
-      validate: () => switch (counterRefundCheck(format.parseMinor(fields[_amountField].text), left)) {
+      validate: () => switch (counterRefundCheck(format.parseMinor(fields[_amountField].text), left())) {
         CounterRefundCheck.invalid => {_amountField: l10n.counterSaleRefundInvalid},
-        CounterRefundCheck.beyond => {_amountField: l10n.counterSaleAtMost(money.formatMinor(left))},
+        CounterRefundCheck.beyond => {_amountField: l10n.counterSaleAtMost(money.formatMinor(left()))},
         CounterRefundCheck.ok => const {},
       },
       onSubmit: () {
-        final part = CounterRefundPart(kind: kind, amountMinor: format.parseMinor(fields[_amountField].text)!, tillId: kind == TenderKind.cash.wire ? tillId : null);
+        final part = CounterRefundPart(kind: kind.wire, amountMinor: format.parseMinor(fields[_amountField].text)!, tillId: kind == TenderKind.cash ? tillId : null);
         return _run(l10n, 'refund', () => refund(ids.of('${part.kind}:${part.amountMinor}'), part));
       },
       builder: (context, refresh) => [
         Text(l10n.counterSaleRefunded(money.formatMinor(correction.refundedMinor), money.formatMinor(correction.totalMinor))),
+        if (vouchers case final v?) ...[
+          const FormGap.small(),
+          Text(l10n.counterSaleRefundVoucherHint(money.formatMinor(v.voucher), money.formatMinor(v.otherwise)), key: const ValueKey('counter-refund-voucher-hint')),
+        ],
         if (paidByCard) ...[
           const FormGap.small(),
           Text(l10n.counterSaleRefundCardHint, key: const ValueKey('counter-refund-card-hint')),
         ],
         const FormGap(),
-        AppChoiceChips<String>(
+        AppChoiceChips<TenderKind>(
           key: const ValueKey('counter-refund-kind'),
           choices: [
-            AppChoice(value: 'cash', label: l10n.counterSaleTenderCash, key: const ValueKey('counter-refund-kind-cash')),
-            AppChoice(value: 'other', label: l10n.counterSaleTenderOther, key: const ValueKey('counter-refund-kind-other')),
+            if (vouchers != null)
+              AppChoice(value: TenderKind.mealVoucher, label: l10n.counterSaleTenderMealVoucher, key: const ValueKey('counter-refund-kind-voucher')),
+            AppChoice(value: TenderKind.cash, label: l10n.counterSaleTenderCash, key: const ValueKey('counter-refund-kind-cash')),
+            AppChoice(value: TenderKind.other, label: l10n.counterSaleTenderOther, key: const ValueKey('counter-refund-kind-other')),
           ],
           selected: kind,
           onSelected: (v) {
             kind = v;
+            if (vouchers != null) fields[_amountField].text = proposed();
             refresh();
           },
         ),
@@ -165,7 +182,7 @@ Future<bool> showCounterRefundSheet(
           key: const ValueKey('counter-refund-amount'),
           controller: fields[_amountField],
           fieldKey: _amountField,
-          label: l10n.counterSaleRefundAmount(money.formatMinor(left)),
+          label: l10n.counterSaleRefundAmount(money.formatMinor(left())),
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           inputFormatters: _quantityChars,
         ),

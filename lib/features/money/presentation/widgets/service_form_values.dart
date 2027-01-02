@@ -30,6 +30,7 @@ class ServiceFormValues extends ChangeNotifier {
       category = ValueNotifier((id: service?.categoryId ?? '', label: service?.category ?? '')),
       active = service?.active ?? true,
       isPublic = service?.isPublic ?? false,
+      atTill = service?.atTill ?? false,
       vatRateId = service?.vatRateId ?? '',
       session = ServiceSessionDraft(service?.session ?? ServiceSessionFacts.none),
       promotion = _promotionOf(service?.promotion ?? ItemPromotion.none),
@@ -44,13 +45,15 @@ class ServiceFormValues extends ChangeNotifier {
   final ValueNotifier<({String id, String label})> category;
   bool active;
   bool isPublic;
+  bool atTill;
   String vatRateId;
   SupplyClass supplyClass;
 
   /// Changes the values without a controller of their own and says so to the form.
-  void change({bool? active, bool? isPublic, String? vatRateId, SupplyClass? supplyClass}) {
+  void change({bool? active, bool? isPublic, bool? atTill, String? vatRateId, SupplyClass? supplyClass}) {
     this.active = active ?? this.active;
     this.isPublic = isPublic ?? this.isPublic;
+    this.atTill = atTill ?? this.atTill;
     this.vatRateId = vatRateId ?? this.vatRateId;
     this.supplyClass = supplyClass ?? this.supplyClass;
     notifyListeners();
@@ -82,9 +85,9 @@ class ServiceFormValues extends ChangeNotifier {
     super.dispose();
   }
 
-  /// What the fields say, read with [format]. The [promotions] and the [sessions] are left as they are stored while these
-  /// are off; [storedPrice] stands for the price where the form does not ask it.
-  ServiceDraft draft(AppFormat format, {required bool promotions, required bool sessions, int? storedPrice}) {
+  /// What the fields say, read with [format]. The [promotions], the [sessions] and the key at the [till] are left as they are
+  /// stored while these are off; [storedPrice] stands for the price where the form does not ask it.
+  ServiceDraft draft(AppFormat format, {required bool promotions, required bool sessions, bool till = false, int? storedPrice}) {
     final minutes = typedServiceDuration(duration.text);
     final promoted = promotions ? promotion.promotion(format) : null;
     final compared = terms.terms(format);
@@ -106,6 +109,7 @@ class ServiceFormValues extends ChangeNotifier {
       ),
       session: sessions ? session.facts : null,
       promotion: promoted,
+      atTill: till ? atTill : null,
       promotionIsPrice: !promotions || promoted != null,
       offerTermsAreNumbers: compared != null,
     );
@@ -142,6 +146,8 @@ class ServiceFormValues extends ChangeNotifier {
         category.value = (id: now as String? ?? '', label: value.label ?? '');
       case ItemColumn.isPublic:
         isPublic = now! as bool;
+      case ItemColumn.atTill:
+        atTill = now! as bool;
       case ItemColumn.active:
         active = now! as bool;
       case ItemColumn.vatRate:

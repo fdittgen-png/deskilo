@@ -61,7 +61,7 @@ const double _keyHeight = 48;
 
 /// The total to pay with its tax, what was refused, and the pay keys; the parts the till's layout shows are left out.
 class TillPayFooter extends StatelessWidget {
-  const TillPayFooter({super.key, required this.state, required this.money, required this.offline, required this.compact, required this.onPay, required this.onRetry, required this.onCard, required this.onAskApproval});
+  const TillPayFooter({super.key, required this.state, required this.money, required this.offline, required this.compact, required this.onPay, required this.onRetry, required this.onCard, required this.onAskApproval, this.onVoucher, this.onRemoveVoucher});
 
   final TillState state;
   final MoneyFormat money;
@@ -76,6 +76,12 @@ class TillPayFooter extends StatelessWidget {
   final VoidCallback? onCard;
   final VoidCallback? onAskApproval;
 
+  /// Takes meal vouchers; null where the business takes none.
+  final VoidCallback? onVoucher;
+
+  /// Hands the vouchers of the sale back.
+  final VoidCallback? onRemoveVoucher;
+
   @override
   Widget build(BuildContext context) {
     // the till's layout may show the total and hold the Take cash and Take card keys: then the basket leaves them out
@@ -89,7 +95,7 @@ class TillPayFooter extends StatelessWidget {
           // beside each other where the bar is wide, and where it is too low to stack them: a phone held wide with its
           // keyboard open
           final oneLine = compact && (wide || box.maxHeight < _leastHeight(context, oneLine: false));
-          final totals = _totals(context, laid, amountOnly: oneLine && !wide);
+          final totals = _withVoucher(context, _totals(context, laid, amountOnly: oneLine && !wide), iconOnly: oneLine && !wide);
           final keys = _pay(context, laid, payable: state.draft != null && !state.busy);
           final fixed = oneLine ? _besideTotals(totals, keys, wide: wide) : _underTotals(totals, keys);
           final body = Column(
@@ -153,9 +159,31 @@ class TillPayFooter extends StatelessWidget {
 
   /// The refusal of the last act in words, and what can be done about it; empty when there is none.
   List<Widget> _said(BuildContext context) {
-    final l10n = context.l10n;
     final problem = state.problem;
-    if (problem == null) return const [];
+    return [
+      if (state.voucherMinor > 0) _voucherLine(context),
+      if (problem != null) ..._refused(context, problem),
+    ];
+  }
+
+  /// What the vouchers pay of the sale, and the way to hand them back.
+  Widget _voucherLine(BuildContext context) {
+    final l10n = context.l10n;
+    return Row(
+      children: [
+        Expanded(child: Text(l10n.tillVoucherPays(money.formatMinor(state.voucherPaysMinor)), key: const ValueKey('till-voucher-pays'))),
+        IconButton(
+          key: const ValueKey('till-voucher-remove'),
+          tooltip: l10n.tillVoucherRemove,
+          icon: const Icon(Icons.close),
+          onPressed: state.busy ? null : onRemoveVoucher,
+        ),
+      ],
+    );
+  }
+
+  List<Widget> _refused(BuildContext context, Object problem) {
+    final l10n = context.l10n;
     return [
       Text(tillProblemText(l10n, problem), key: const ValueKey('till-problem'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
       if (state.draft == null && !state.busy && !state.empty) ...[
@@ -170,7 +198,33 @@ class TillPayFooter extends StatelessWidget {
     ];
   }
 
-  /// The total and under it the tax in it: both from one answer of the server, so neither is ever without the other, on
+  /// [totals] with the key for meal vouchers at its end, where the business takes them. The pay keys keep their place and size.
+  Widget? _withVoucher(BuildContext context, Widget? totals, {required bool iconOnly}) {
+    final take = onVoucher;
+    if (totals == null || take == null) return totals;
+    final label = context.l10n.counterSaleTenderMealVoucher;
+    final onPressed = state.draft == null || state.busy || (state.toPayMinor ?? 0) <= 0 ? null : take;
+    return Row(
+      children: [
+        Expanded(flex: 3, child: totals),
+        const SizedBox(width: AppSpacing.sm),
+        if (iconOnly)
+          IconButton(key: const ValueKey('till-pay-voucher'), tooltip: label, icon: const Icon(Icons.restaurant), onPressed: onPressed)
+        else
+          Flexible(
+            flex: 2,
+            child: OutlinedButton(
+              key: const ValueKey('till-pay-voucher'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size(0, _keyHeight), padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs)),
+              onPressed: onPressed,
+              child: Text(label, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis),
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// The total and under it the tax in it, or, once vouchers pay a part, what is left to pay and under it the total: both from one answer of the server, so neither is ever without the other, on
   /// two lines that are there too while the price is asked. Null for an empty basket on a larger window.
   /// With [amountOnly] the total is its amount alone, large beside the keys; a screen reader still hears the whole line.
   Widget? _totals(BuildContext context, TillInSight laid, {required bool amountOnly}) {
@@ -189,6 +243,8 @@ class TillPayFooter extends StatelessWidget {
     }
 
     final total = laid.has(TillWidgetKind.totalDisplay);
+    final split = state.voucherPaysMinor > 0;
+    final due = totals == null ? '' : (split ? l10n.tillLeftToPay : l10n.tillTotalDue)(money.formatMinor(state.toPayMinor!));
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -196,16 +252,16 @@ class TillPayFooter extends StatelessWidget {
         if (!total)
           if (totals != null)
             line(
-              amountOnly ? money.formatMinor(totals.grossMinor) : l10n.tillTotalDue(money.formatMinor(totals.grossMinor)),
+              amountOnly ? money.formatMinor(state.toPayMinor!) : due,
               large,
               key: const ValueKey('till-total'),
-              heard: l10n.tillTotalDue(money.formatMinor(totals.grossMinor)),
+              heard: due,
             )
           else
             line(state.busy ? l10n.tillPricing : l10n.counterSaleTotalLabel, large),
         if (!offline)
           line(
-            totals != null ? l10n.tillTaxIncluded(money.formatMinor(totals.taxMinor)) : (total && state.busy ? l10n.tillPricing : ''),
+            totals != null && split ? l10n.tillTotalDue(money.formatMinor(totals.grossMinor)) : totals != null ? l10n.tillTaxIncluded(money.formatMinor(totals.taxMinor)) : (total && state.busy ? l10n.tillPricing : ''),
             theme.textTheme.bodyMedium,
           ),
       ],

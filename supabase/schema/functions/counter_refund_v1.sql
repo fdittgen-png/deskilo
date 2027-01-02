@@ -39,7 +39,7 @@ begin
   end if;
   perform public.counter_require_operation(p_workspace_id, 'reconcile_tender');
   for v_t in select value from jsonb_array_elements(p_refunds) loop
-    if coalesce(v_t ->> 'kind', '') not in ('cash', 'other') or coalesce(v_t ->> 'amount_minor', '') !~ '^[0-9]{1,12}$' or (v_t ->> 'amount_minor')::bigint <= 0 then
+    if coalesce(v_t ->> 'kind', '') not in ('cash', 'meal_voucher', 'other') or coalesce(v_t ->> 'amount_minor', '') !~ '^[0-9]{1,12}$' or (v_t ->> 'amount_minor')::bigint <= 0 then
       raise exception 'this refund is not taken here' using errcode = 'DKL06', detail = 'refund_part';
     end if;
     v_sum := v_sum + (v_t ->> 'amount_minor')::bigint;
@@ -49,6 +49,7 @@ begin
     raise exception 'more is refunded than the correction credits' using errcode = 'DKL08',
       detail = jsonb_build_object('reason', 'refund_beyond', 'left', (v_rec.total_minor - v_given)::text)::text;
   end if;
+  perform public.counter_refund_vouchers_require(p_workspace_id, v_rec.corrects_receipt_id, p_refunds);
   -- a second person where the business asks for one, decided before the TSE signs anything and before anything is written
   v_second := public.counter_refund_second_person(p_workspace_id, v_me, v_rec, p_request_id, v_sum, p_approval_id);
   -- #4614 -- under Germany's register obligation the money given back is signed by the TSE first: TRANSFER, CASH out of

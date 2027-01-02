@@ -12,6 +12,7 @@ import 'take_on_setting_words.dart';
 String? settingWords(AppLocalizations l10n, String key) => switch (key) {
   'business.first_goal' => l10n.searchWordsSettingBusinessFirstGoal,
   'bank.card_days_offered' || 'bank.card_days_unpaid' => l10n.searchWordsSettingBankCardDaysUnpaid,
+  'bank.meal_voucher_days_unpaid' || 'counter.meal_vouchers' => l10n.searchWordsSettingMealVouchers,
   'booking.check_in_leeway_minutes' => l10n.searchWordsSettingBookingCheckInLeewayMinutes,
   'calendar.hours' => l10n.searchWordsSettingCalendarHours,
   'calendar.weekdays' => l10n.searchWordsSettingCalendarWeekdays,

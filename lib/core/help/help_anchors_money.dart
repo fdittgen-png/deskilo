@@ -153,6 +153,9 @@ abstract final class MoneyHelpAnchor {
   static const moneyTillKeys = 'user.money.till.keys';
   static const moneyTillWeighed = 'user.money.till.weighed';
   static const moneyTillPay = 'user.money.till.pay';
+
+  /// A sale paid with a meal voucher, in whole or in part, and its money back.
+  static const moneyTillVoucher = 'user.money.till.voucher';
   static const moneyGoodsDelivery = 'user.money.goods-delivery'; // #4561 goods delivered apart from the invoice
   static const moneyTillDrawer = 'user.money.till-drawer';
   static const moneyTillDrawerOpen =

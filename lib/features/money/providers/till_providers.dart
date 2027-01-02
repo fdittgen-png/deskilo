@@ -165,3 +165,6 @@ final tillCustomersProvider = Provider.family<AsyncValue<List<TillCustomer>>, St
 /// #4583 -- whether the business names a customer on every counter sale (`counter.customerless_sales` = `refused`): the till
 /// says so before the sale is made. The app wires it (`counterCustomerRequiredFromApp`); not required where nothing is wired.
 final counterCustomerRequiredProvider = Provider.family<bool, String>((ref, workspaceId) => false);
+
+/// Whether the business takes meal vouchers at the till. The app wires it (`counterMealVouchersFromApp`); none where nothing is wired.
+final counterMealVouchersProvider = Provider.family<bool, String>((ref, workspaceId) => false);

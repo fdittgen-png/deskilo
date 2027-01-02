@@ -108,7 +108,7 @@ class SupabaseCounterBook implements CounterBookPort {
     final refunds = await fetchAllIn(
       table: 'counter_refunds',
       ids: ids,
-      build: (chunk) => _client.from('counter_refunds').select('id, receipt_id, amount_minor').eq('workspace_id', workspaceId).inFilter('receipt_id', chunk).order('id', ascending: true),
+      build: (chunk) => _client.from('counter_refunds').select('id, receipt_id, kind, amount_minor').eq('workspace_id', workspaceId).inFilter('receipt_id', chunk).order('id', ascending: true),
     );
     final sessions = {for (final r in all) if (r['till_session_id'] != null) r['till_session_id'] as String};
     final tillOf = <String, String>{};
@@ -131,10 +131,12 @@ class SupabaseCounterBook implements CounterBookPort {
     for (final t in tenders) {
       (tendersOf[t['receipt_id'] as String] ??= []).add(CounterBookTender.fromJson(t));
     }
-    final refundedOf = <String, int>{};
+    final refundedOf = <String, int>{}, voucherOf = <String, int>{};
     for (final f in refunds) {
       final id = f['receipt_id'] as String;
-      refundedOf[id] = (refundedOf[id] ?? 0) + ((f['amount_minor'] as num?)?.toInt() ?? 0);
+      final amount = (f['amount_minor'] as num?)?.toInt() ?? 0;
+      refundedOf[id] = (refundedOf[id] ?? 0) + amount;
+      if (f['kind'] == TenderKind.mealVoucher.wire) voucherOf[id] = (voucherOf[id] ?? 0) + amount;
     }
     return CounterBook([
       for (final r in all)
@@ -144,6 +146,7 @@ class SupabaseCounterBook implements CounterBookPort {
           tenders: tendersOf[r['id']] ?? const [],
           tillId: tillOf[r['till_session_id']],
           refundedMinor: refundedOf[r['id']] ?? 0,
+          refundedVoucherMinor: voucherOf[r['id']] ?? 0,
           returned: {
             for (final l in linesOf[r['id']] ?? const <CounterBookLine>[])
               l.id: ?returned[l.id],

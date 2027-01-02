@@ -5777,6 +5777,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankTillDepositUndo => 'Undo the match with the till';
 
   @override
+  String bankTillVoucherDay(String till, String day) {
+    return 'Meal vouchers $till, $day';
+  }
+
+  @override
+  String bankTillVoucherDayOnly(String day) {
+    return 'Meal vouchers, $day';
+  }
+
+  @override
   String get bankUnattachedAssign => 'Add to an account';
 
   @override
@@ -10547,6 +10557,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookQualifierCashDeposit => 'cash brought to the bank';
 
   @override
+  String get bookQualifierMealVoucher => 'meal vouchers';
+
+  @override
   String get bookQualifierOther => 'other ways of paying';
 
   @override
@@ -14826,6 +14839,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String counterSaleRefundVoucherHint(String voucher, String other) {
+    return 'As a meal voucher, at most $voucher go back; as money, at most $other.';
+  }
+
+  @override
   String counterSaleRefunded(String refunded, String total) {
     return 'Refunded $refunded of $total';
   }
@@ -14902,6 +14920,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String counterSaleTenderLine(String kind, String amount, String state) {
     return '$kind $amount: $state';
   }
+
+  @override
+  String get counterSaleTenderMealVoucher => 'Meal voucher';
 
   @override
   String get counterSaleTenderOther => 'Other';
@@ -48440,6 +48461,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get periodCheckTillUnnamed => 'the till';
 
   @override
+  String periodCheckTillVouchers(
+    int count,
+    String amount,
+    String from,
+    String to,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Meal vouchers of $count days from $from to $to: the bank has not received $amount yet',
+      one: 'Meal vouchers of $from: the bank has not received $amount yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckTillVouchersHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'More than $days days have passed.',
+      one: 'More than one day has passed.',
+    );
+    return '$_temp0 Open the bank and match the movement that paid these days. If there is none, ask the voucher company.';
+  }
+
+  @override
   String get periodCheckTitle => 'Does the period add up?';
 
   @override
@@ -57368,6 +57417,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalSaleNoVouchers =>
+      'This business does not take meal vouchers. Its settings say whether it does.';
+
+  @override
   String get refusalSaleNotHanging =>
       'This sale has its receipt, or is not known here. Money of a receipt is given back with a correction in Receipts.';
 
@@ -57403,6 +57456,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSaleTseUnsigned =>
       'The security module (TSE) has not signed this sale. Try again in a moment; if it stays unavailable, have the till’s setup checked.';
+
+  @override
+  String get refusalSaleVoucherBeyond =>
+      'That is more than the vouchers paid on this sale. Only what they paid goes back as a voucher.';
+
+  @override
+  String get refusalSaleVoucherFirst =>
+      'A part of this sale was paid with a meal voucher. That part goes back as a voucher, not as money.';
 
   @override
   String get refusalSaleZero =>
@@ -62601,6 +62662,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchWordsSettingLocaleDefaultCurrency => 'euro, pound, dollar';
 
   @override
+  String get searchWordsSettingMealVouchers =>
+      'meal vouchers, lunch vouchers, luncheon vouchers, voucher card';
+
+  @override
   String get searchWordsSettingMenuMemberFirstActivity =>
       'home page, start page';
 
@@ -63144,6 +63209,13 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return 'Minutes kept free: 0 to $max. Between free times: $minStep to $maxStep.';
   }
+
+  @override
+  String get servicesAtTill => 'Show at the till';
+
+  @override
+  String get servicesAtTillHint =>
+      'For what you make on the spot, such as a coffee or a dish of the day. Nothing is counted in stock.';
 
   @override
   String get servicesBufferAfter =>
@@ -66707,6 +66779,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many days before a payment its invoice may have been issued to be suggested by amount and payer alone. A provider\'s payout is suggested when its expected day is as many days from the payment. A person always confirms.';
 
   @override
+  String get settingHintBankMealVoucherDaysUnpaid =>
+      'After how many days the check of the month names meal vouchers the voucher company has not paid yet.';
+
+  @override
   String get settingHintBankPayoutFeePercent =>
       'A payout of a payment service is matched with payments you recorded by hand when the difference is at most this share of them. You can always choose the payments yourself.';
 
@@ -66885,6 +66961,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintCounterMaxDiscount =>
       'The largest discount, in percent, a cashier may give on a till line. 0 means no discount at the till.';
+
+  @override
+  String get settingHintCounterMealVouchers =>
+      'The till then has a key for meal vouchers, on paper or as a card. Nothing is given back as change on a voucher, and the voucher company owes you the amount until the bank has it.';
 
   @override
   String get settingHintCounterOfflineMaxMinutes =>
@@ -67628,6 +67708,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A payment without a reference may match invoices of the last';
 
   @override
+  String get settingLabelBankMealVoucherDaysUnpaid =>
+      'Meal vouchers of the till are overdue after';
+
+  @override
   String get settingLabelBankPayoutFeePercent =>
       'Largest fee when proposing a payout';
 
@@ -67778,6 +67862,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelCounterMaxDiscount => 'Largest discount at the till';
+
+  @override
+  String get settingLabelCounterMealVouchers =>
+      'Take meal vouchers at the till';
 
   @override
   String get settingLabelCounterOfflineMaxMinutes =>
@@ -83062,6 +83150,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillLeaveTitle => 'The sale is not confirmed';
 
   @override
+  String tillLeftToPay(String amount) {
+    return 'Left to pay: $amount';
+  }
+
+  @override
   String get tillLotChoose => 'Choose the lot';
 
   @override
@@ -83100,7 +83193,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillNeedsConnectionSale =>
-      'A sale to a customer or with a note is not made offline: it is made once the connection is back. The basket is kept.';
+      'A sale to a customer, with a note or with a meal voucher is not made offline: it is made once the connection is back. The basket is kept.';
 
   @override
   String get tillNewItem => 'New item';
@@ -83973,6 +84066,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillUncommissionedNotice(String missing) {
     return 'This register is not commissioned ($missing). It keeps selling while the commissioning only warns; each session and receipt records it.';
   }
+
+  @override
+  String get tillVoucherInvalid => 'An amount above zero.';
+
+  @override
+  String get tillVoucherNoChange =>
+      'Nothing is given back as change on a voucher. What it does not cover is paid in cash or by card.';
+
+  @override
+  String tillVoucherPays(String amount) {
+    return 'Meal voucher: $amount';
+  }
+
+  @override
+  String get tillVoucherRemove => 'Remove the voucher';
+
+  @override
+  String get tillVoucherTake => 'Take the voucher';
+
+  @override
+  String tillVoucherTooMuch(String amount) {
+    return 'At most $amount: nothing is given back as change on a voucher.';
+  }
+
+  @override
+  String get tillVoucherWorth => 'Worth of the vouchers';
 
   @override
   String get tillWeighByPrice => 'By price';

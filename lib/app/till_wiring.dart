@@ -262,6 +262,11 @@ final Override counterCustomerRequiredFromApp = counterCustomerRequiredProvider.
   (ref, workspaceId) => ref.watch(settingsSetProvider(workspaceId)).value?.effective['counter.customerless_sales'] == 'refused',
 );
 
+/// Whether the business takes meal vouchers, read from its settings (`counter.meal_vouchers`).
+final Override counterMealVouchersFromApp = counterMealVouchersProvider.overrideWith(
+  (ref, workspaceId) => ref.watch(settingsSetProvider(workspaceId)).value?.effective['counter.meal_vouchers'] == true,
+);
+
 /// #4184 -- the counter's settings are edited in the registry editor, by whoever may change the workspace's settings.
 final Override counterSettingsEditorFromApp = counterSettingsEditorProvider.overrideWithValue(
   (workspaceId, hidden) => Consumer(

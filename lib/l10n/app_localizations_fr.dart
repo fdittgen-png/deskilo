@@ -5847,6 +5847,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankTillDepositUndo => 'Annuler le rapprochement avec la caisse';
 
   @override
+  String bankTillVoucherDay(String till, String day) {
+    return 'Titres-restaurant $till, $day';
+  }
+
+  @override
+  String bankTillVoucherDayOnly(String day) {
+    return 'Titres-restaurant, $day';
+  }
+
+  @override
   String get bankUnattachedAssign => 'Ajouter à un compte';
 
   @override
@@ -10661,6 +10671,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookQualifierCashDeposit => 'espèces déposées à la banque';
 
   @override
+  String get bookQualifierMealVoucher => 'titres-restaurant';
+
+  @override
   String get bookQualifierOther => 'autres moyens de paiement';
 
   @override
@@ -14988,6 +15001,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String counterSaleRefundVoucherHint(String voucher, String other) {
+    return 'En titre-restaurant, au plus $voucher sont rendus ; en argent, au plus $other.';
+  }
+
+  @override
   String counterSaleRefunded(String refunded, String total) {
     return 'Remboursé $refunded sur $total';
   }
@@ -15065,6 +15083,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String counterSaleTenderLine(String kind, String amount, String state) {
     return '$kind $amount : $state';
   }
+
+  @override
+  String get counterSaleTenderMealVoucher => 'Titre-restaurant';
 
   @override
   String get counterSaleTenderOther => 'Autre';
@@ -48979,6 +49000,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String get periodCheckTillUnnamed => 'la caisse';
 
   @override
+  String periodCheckTillVouchers(
+    int count,
+    String amount,
+    String from,
+    String to,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Titres-restaurant de $count jours du $from au $to : la banque n’a pas encore reçu $amount',
+      one:
+          'Titres-restaurant de $count jour, le $from : la banque n’a pas encore reçu $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckTillVouchersHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Plus de $days jours se sont écoulés.',
+      one: 'Plus de $days jour s’est écoulé.',
+    );
+    return '$_temp0 Ouvrez la banque et rapprochez le mouvement qui a payé ces jours. S’il n’y en a pas, demandez à l’émetteur des titres.';
+  }
+
+  @override
   String get periodCheckTitle => 'La période est-elle juste ?';
 
   @override
@@ -57999,6 +58049,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get refusalSaleNoVouchers =>
+      'Cet établissement n’accepte pas les titres-restaurant. Ses réglages disent s’il les accepte.';
+
+  @override
   String get refusalSaleNotHanging =>
       'Cette vente a son ticket, ou n’est pas connue ici. L’argent d’un ticket se rembourse par une correction dans Tickets.';
 
@@ -58034,6 +58088,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSaleTseUnsigned =>
       'Le module de sécurité (TSE) n’a pas signé cette vente. Réessayez dans un instant ; s’il reste indisponible, faites vérifier la configuration de la caisse.';
+
+  @override
+  String get refusalSaleVoucherBeyond =>
+      'C’est plus que ce que les titres ont payé sur cette vente. Seul ce montant est rendu en titres.';
+
+  @override
+  String get refusalSaleVoucherFirst =>
+      'Une partie de cette vente a été payée avec un titre-restaurant. Cette partie est rendue en titre, pas en argent.';
 
   @override
   String get refusalSaleZero =>
@@ -63302,6 +63364,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'euro, franc suisse, livre sterling, dollar, monnaie';
 
   @override
+  String get searchWordsSettingMealVouchers =>
+      'tickets restaurant, chèques déjeuner, carte restaurant, titres repas';
+
+  @override
   String get searchWordsSettingMenuMemberFirstActivity =>
       'accueil, page de départ, première page';
 
@@ -63865,6 +63931,13 @@ class AppLocalizationsFr extends AppLocalizations {
   ) {
     return 'Minutes gardées libres : 0 à $max. Entre les créneaux : $minStep à $maxStep.';
   }
+
+  @override
+  String get servicesAtTill => 'Afficher à la caisse';
+
+  @override
+  String get servicesAtTillHint =>
+      'Pour ce que vous préparez sur place, comme un café ou un plat du jour. Aucun stock n’est tenu.';
 
   @override
   String get servicesBufferAfter =>
@@ -67463,6 +67536,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Combien de jours avant un paiement sa facture peut avoir été émise pour être proposée d\'après le seul montant et le payeur. Un versement d\'un prestataire est proposé quand son jour prévu est à autant de jours du paiement. Une personne confirme toujours.';
 
   @override
+  String get settingHintBankMealVoucherDaysUnpaid =>
+      'Après combien de jours le contrôle du mois signale les titres-restaurant que l’émetteur n’a pas encore payés.';
+
+  @override
   String get settingHintBankPayoutFeePercent =>
       'Un versement d’un service de paiement est rapproché des paiements saisis à la main quand la différence ne dépasse pas cette part. Vous pouvez toujours choisir les paiements vous-même.';
 
@@ -67641,6 +67718,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHintCounterMaxDiscount =>
       'La remise maximale, en pourcentage, qu\'un caissier peut accorder sur une ligne de caisse. 0 signifie aucune remise à la caisse.';
+
+  @override
+  String get settingHintCounterMealVouchers =>
+      'La caisse a alors une touche pour les titres-restaurant, en papier ou en carte. Aucune monnaie n’est rendue sur un titre, et l’émetteur vous doit le montant jusqu’à ce que la banque l’ait reçu.';
 
   @override
   String get settingHintCounterOfflineMaxMinutes =>
@@ -68388,6 +68469,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un paiement sans référence est comparé aux factures des derniers';
 
   @override
+  String get settingLabelBankMealVoucherDaysUnpaid =>
+      'Les titres-restaurant de la caisse sont en retard après';
+
+  @override
   String get settingLabelBankPayoutFeePercent =>
       'Frais maximaux pour proposer un versement';
 
@@ -68544,6 +68629,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelCounterMaxDiscount => 'Remise maximale à la caisse';
+
+  @override
+  String get settingLabelCounterMealVouchers =>
+      'Accepter les titres-restaurant à la caisse';
 
   @override
   String get settingLabelCounterOfflineMaxMinutes =>
@@ -84135,6 +84224,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillLeaveTitle => 'La vente n\'est pas confirmée';
 
   @override
+  String tillLeftToPay(String amount) {
+    return 'Reste à payer : $amount';
+  }
+
+  @override
   String get tillLotChoose => 'Choisir le lot';
 
   @override
@@ -84173,7 +84267,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillNeedsConnectionSale =>
-      'Une vente à un client ou avec une note ne se fait pas hors ligne : elle se fait dès que la connexion revient. Le panier est conservé.';
+      'Une vente à un client, avec une note ou avec un titre-restaurant ne se fait pas hors ligne : elle se fait dès que la connexion revient. Le panier est conservé.';
 
   @override
   String get tillNewItem => 'Nouvel article';
@@ -85059,6 +85153,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String tillUncommissionedNotice(String missing) {
     return 'Cette caisse n\'est pas mise en service ($missing). Elle continue de vendre tant que la mise en service ne fait qu\'avertir ; chaque session et ticket l\'enregistre.';
   }
+
+  @override
+  String get tillVoucherInvalid => 'Un montant supérieur à zéro.';
+
+  @override
+  String get tillVoucherNoChange =>
+      'Aucune monnaie n’est rendue sur un titre. Ce qu’il ne couvre pas se paie en espèces ou par carte.';
+
+  @override
+  String tillVoucherPays(String amount) {
+    return 'Titre-restaurant : $amount';
+  }
+
+  @override
+  String get tillVoucherRemove => 'Retirer le titre';
+
+  @override
+  String get tillVoucherTake => 'Accepter le titre';
+
+  @override
+  String tillVoucherTooMuch(String amount) {
+    return 'Au plus $amount : aucune monnaie n’est rendue sur un titre.';
+  }
+
+  @override
+  String get tillVoucherWorth => 'Valeur des titres';
 
   @override
   String get tillWeighByPrice => 'Au prix';

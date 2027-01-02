@@ -11,5 +11,5 @@ AS $function$
                'offer_unit', 'offer_resource', 'offer_party_size', 'offer_eligibility', 'offer_fees_cents',
                'offered_as', 'usual_capacity', 'level', 'room_kind', 'delivery', 'session_join',
                'session_buffer_before_minutes', 'session_buffer_after_minutes', 'session_step_minutes', 'session_deposit_percent',
-               'promo_price_cents', 'promo_from', 'promo_until'];
+               'promo_price_cents', 'promo_from', 'promo_until', 'at_till'];
 $function$

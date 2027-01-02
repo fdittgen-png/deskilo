@@ -98,6 +98,9 @@ enum PeriodCheckReason {
   /// Card takings of the till that the bank has not paid after the days of the setting.
   tillCardsUnpaid('till_cards_unpaid'),
 
+  /// Meal vouchers of the till that the voucher company has not paid after the days of the setting.
+  tillVouchersUnpaid('till_vouchers_unpaid'),
+
   /// A reason this build does not know: what it stands for is not checked.
   unknown('');
 

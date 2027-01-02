@@ -239,6 +239,7 @@ class TillSession {
     _set(_now.copyWith(lines: lines, problem: () => null, sold: () => null, draft: () => null));
     _finalAttempt = null;
     if (lines.isEmpty) {
+      _set(_now.withVoucher(0));
       _draftAttempt = null;
       _letGo();
       return;
@@ -285,7 +286,7 @@ class TillSession {
   TillNeedsConnection? _offlineBlock(List<TillLine> lines) {
     final at = tillOfflineBlockedLine(lines, passes: passes());
     if (at != null) return TillNeedsConnection(lines[at].name);
-    if (note.value.isNotEmpty || customer.value != null) return const TillNeedsConnection();
+    if (note.value.isNotEmpty || customer.value != null || _now.voucherMinor > 0) return const TillNeedsConnection();
     return null;
   }
 
@@ -316,8 +317,32 @@ class TillSession {
     }
   }
 
-  /// Takes [givenMinor] in cash for the whole basket: the server records the total as the tender, the till says the
-  /// change. Less than the total is refused here, before anything is sent. The same sale again (a retry after a lost
+  /// Meal vouchers worth [minor] are handed over, beside the ones already there: they pay their part of the basket, and the rest
+  /// is paid in cash or by card. Vouchers that pay all of it make the sale. More than is left to pay is never taken, as nothing
+  /// is given back on a voucher.
+  Future<void> payVoucher(int minor) => _serial(() async {
+    final draft = _now.draft;
+    final left = _now.toPayMinor;
+    if (draft == null || left == null || !_open || _offlineMode.status.value.active || minor <= 0 || minor > left) return;
+    final taken = _now.voucherPaysMinor + minor;
+    _set(_now.copyWith(problem: () => null).withVoucher(taken));
+    if (taken < draft.totals.grossMinor) return;
+    _givenMinor = taken;
+    await _finalize(draft, _voucher);
+  });
+
+  /// The vouchers are handed back: the whole basket is paid another way.
+  Future<void> removeVoucher() => _serial(() {
+    if (!_open || _now.voucherMinor == 0) return Future.value();
+    _set(_now.copyWith(problem: () => null).withVoucher(0));
+    return _now.draft == null ? _price(_now.lines) : Future.value();
+  });
+
+  /// The vouchers of the sale as its tender; empty for none.
+  List<TillTender> get _voucher => [if (_now.voucherPaysMinor > 0) TillTender(kind: TenderKind.mealVoucher.wire, amountMinor: _now.voucherPaysMinor)];
+
+  /// Takes [givenMinor] in cash for the whole basket, or for what its vouchers leave: the server records that as the tender, the
+  /// till says the change. Less than it is refused here, before anything is sent. The same sale again (a retry after a lost
   /// answer) goes under the request id it already had.
   Future<void> payCash(int givenMinor) => _serial(() async {
     final draft = _now.draft;
@@ -329,16 +354,16 @@ class TillSession {
     }
     // A sale that may have been made is confirmed as it was sent, whatever the cash typed now.
     if (_now.unconfirmed) return _finalize(draft);
-    final total = draft.totals.grossMinor;
+    final total = _now.toPayMinor!;
     if (givenMinor < total) {
       _set(_now.copyWith(problem: () => const TillCashShort()));
       return;
     }
-    _givenMinor = givenMinor;
-    await _finalize(draft, [TillTender(kind: 'cash', amountMinor: total, cashGivenMinor: givenMinor)]);
+    _givenMinor = givenMinor + _now.voucherPaysMinor;
+    await _finalize(draft, [..._voucher, TillTender(kind: 'cash', amountMinor: total, cashGivenMinor: givenMinor)]);
   });
 
-  /// #4185 -- asks the terminal for the total by card ([TillCardFlow.ask]).
+  /// #4185 -- asks the terminal for what is left to pay by card ([TillCardFlow.ask]).
   Future<void> payCard() => _serial(_card.ask);
 
   /// #4185 -- the terminal's answer to the card asked ([TillCardFlow.answer]).
@@ -493,6 +518,6 @@ class _Host implements TillOfflineHost, TillCardHost {
   @override
   Future<void> sellBy(TillDraft draft, TillTender tender) {
     _session._givenMinor = draft.totals.grossMinor;
-    return _session._finalize(draft, [tender]);
+    return _session._finalize(draft, [..._session._voucher, tender]);
   }
 }

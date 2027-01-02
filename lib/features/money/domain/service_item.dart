@@ -49,6 +49,8 @@ sealed class ServiceItem with _$ServiceItem implements SystemStamped {
     @Default(false) bool stockable,
     /// #4455 — sold at the till and its boards (`services.sellable`): an item off sale stays in the catalogue.
     @Default(true) bool sellable,
+    /// A service with a key at the till (`services.at_till`): made on the spot, never counted. Goods have one by being [sellable].
+    @Default(false) bool atTill,
     /// Whether the business buys it ([ServiceItem.stockable] goods only): what is not bought is not offered on an order to a supplier.
     @Default(true) bool purchasable,
     /// #3630 -- how it is offered as a session; [ServiceSessionFacts.none] when it is not.
@@ -164,6 +166,7 @@ class ServiceChange {
     this.details,
     this.session,
     this.promotion,
+    this.atTill,
     this.told = const {},
     this.left = const {},
   });
@@ -182,6 +185,9 @@ class ServiceChange {
 
   /// #4681 -- its promotion; [ItemPromotion.none] removes it, null leaves it as it is.
   final ItemPromotion? promotion;
+
+  /// Whether it has a key at the till; null leaves it as it is.
+  final bool? atTill;
 
   /// By column, the values somebody else stored since the form was opened and the person was told of: these count as
   /// what they saw.

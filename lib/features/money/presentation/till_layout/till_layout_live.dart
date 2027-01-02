@@ -50,6 +50,8 @@ class TillTotalTool extends StatelessWidget {
               key: const ValueKey('till-layout-total'),
               money == null
                   ? l10n.tillLayoutKindTotal
+                  : s.sold == null && s.voucherMinor > 0
+                  ? l10n.tillLeftToPay(money.formatMinor(s.toPayMinor ?? 0))
                   : l10n.tillTotalDue(money.formatMinor(totals!.grossMinor)),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
@@ -131,7 +133,7 @@ List<int> tillNotesFor(TillState s) {
   final totals = s.sold != null || s.busy ? null : s.draft?.totals;
   if (totals == null) return const [];
   return tillCashSuggestions(
-    totals.grossMinor,
+    s.toPayMinor!,
     minorDigits: Currencies.minorDigits(totals.currency),
     notes: cashNotesOf(totals.currency),
   );

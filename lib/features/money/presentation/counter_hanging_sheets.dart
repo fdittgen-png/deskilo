@@ -14,9 +14,9 @@ import '../domain/counter_till.dart' show TillTender;
 
 const _referenceField = 'reference';
 
-/// Asks how the rest of [sale] is paid, cash or another way, and finishes it with [finish], which answers null or the
+/// Asks how the rest of [sale] is paid, cash, by meal voucher where the business takes them ([vouchers]) or another way, and finishes it with [finish], which answers null or the
 /// refusal in words. True once the sale has its receipt.
-Future<bool> showCounterHangingRestSheet(BuildContext context, {required HangingSale sale, required int leftMinor, required Future<String?> Function(TillTender rest) finish}) {
+Future<bool> showCounterHangingRestSheet(BuildContext context, {required HangingSale sale, required int leftMinor, bool vouchers = false, required Future<String?> Function(TillTender rest) finish}) {
   final l10n = context.l10n;
   final money = appFormatOf(context).moneyIn(sale.receipt.currency);
   var kind = TenderKind.cash;
@@ -34,6 +34,8 @@ Future<bool> showCounterHangingRestSheet(BuildContext context, {required Hanging
           key: const ValueKey('counter-hanging-rest-kind'),
           choices: [
             AppChoice(value: TenderKind.cash, label: l10n.counterSaleTenderCash, key: const ValueKey('counter-hanging-rest-cash')),
+            if (vouchers)
+              AppChoice(value: TenderKind.mealVoucher, label: l10n.counterSaleTenderMealVoucher, key: const ValueKey('counter-hanging-rest-voucher')),
             AppChoice(value: TenderKind.other, label: l10n.counterSaleTenderOther, key: const ValueKey('counter-hanging-rest-other')),
           ],
           selected: kind,
