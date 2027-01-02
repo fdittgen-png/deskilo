@@ -28,12 +28,16 @@ void answerForTheDevice() {
 }
 
 /// The same answers for a test that does not think of the device: flutter_test_config.dart calls it before each test, so none
-/// finds the settings another one has kept. A question for a folder stays open there, because a map that is told there is none
-/// fails the test. A test without widgets gets no device: that would take the real clock and the network from it.
+/// finds the settings another one has kept. A test without widgets gets no device: that would take the real clock and the
+/// network from it.
 void answerForTheDeviceOfAnyTest() {
   SharedPreferences.setMockInitialValues(const {});
-  if (BindingBase.debugBindingType() != null) _answerQuestions(except: _folders);
+  if (BindingBase.debugBindingType() != null) _answerQuestions();
 }
+
+/// For a test that draws a map: told that there is no folder for its pictures, the map fails the test, so that one question
+/// stays open. Only for those, because an open question keeps the app of its test in memory.
+void leaveTheFolderQuestionOpen() => _answerQuestions(except: _folders);
 
 void _answerQuestions({String? except}) {
   final messenger = TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
