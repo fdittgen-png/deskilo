@@ -176,6 +176,16 @@ abstract final class SettingDefaults {
   static const int instanceLinkTellAfterDays = 14;
   /// `instance.linked_servers`
   static const String instanceLinkedServers = '';
+  /// `instance.look_calls_at_once`
+  static const int instanceLookCallsAtOnce = 4;
+  /// `instance.look_in_search_engines`
+  static const bool instanceLookInSearchEngines = false;
+  /// `instance.look_visit_minutes`
+  static const int instanceLookVisitMinutes = 30;
+  /// `instance.look_visits_per_day`
+  static const int instanceLookVisitsPerDay = 1000;
+  /// `instance.look_visits_per_visitor`
+  static const int instanceLookVisitsPerVisitor = 20;
   /// `instance.max_businesses`
   static const int instanceMaxBusinesses = 50;
   /// `instance.move_rest_minutes`

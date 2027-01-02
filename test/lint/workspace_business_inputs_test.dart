@@ -28,6 +28,9 @@ const _allowed = <String, String>{
   'lib/core/demo/demo_workspace_context.dart':
       'a demonstration has no installation: its context takes the snapshot '
           'the app installed from its bundled copy',
+  'lib/core/demo/look_workspace.dart':
+      'a visit to an example keeps what was installed before it, only to put '
+          'it back when it is left',
 };
 
 /// Where the adapter is written, and from what.

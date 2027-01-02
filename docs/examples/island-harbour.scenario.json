@@ -1,0 +1,67 @@
+{
+  "format": "deskilo.scenario",
+  "version": 1,
+  "key": "island-harbour",
+  "country": "DK",
+  "currency": "DKK",
+  "language": "da",
+  "time_zone": "Europe/Copenhagen",
+  "first_day": "2027-03-01",
+  "last_day": "2027-08-31",
+  "name": {
+    "en": "An island harbour",
+    "de": "Ein Inselhafen",
+    "fr": "Un port sur une île",
+    "es": "Un puerto en una isla",
+    "it": "Un porto su un’isola"
+  },
+  "about": {
+    "en": "Four made-up businesses on a small Danish island, from the quiet of March to the full quay of August.",
+    "de": "Vier erfundene Betriebe auf einer kleinen dänischen Insel, vom stillen März bis zum vollen Kai im August.",
+    "fr": "Quatre entreprises inventées sur une petite île danoise, du calme de mars au quai plein du mois d’août.",
+    "es": "Cuatro empresas inventadas en una pequeña isla danesa, de la calma de marzo al muelle lleno de agosto.",
+    "it": "Quattro aziende inventate su una piccola isola danese, dalla calma di marzo alla banchina piena di agosto."
+  },
+  "businesses": [
+    {
+      "name": "Havnens Bådeværft",
+      "about": {
+        "en": "A boatyard: repairs on quotes, parts from the shelf and hours of two boatbuilders.",
+        "de": "Eine Bootswerft: Reparaturen nach Angebot, Teile aus dem Lager und die Stunden von zwei Bootsbauern.",
+        "fr": "Un chantier naval : des réparations sur devis, des pièces en stock et les heures de deux constructeurs.",
+        "es": "Un astillero: reparaciones con presupuesto, piezas del almacén y las horas de dos carpinteros de ribera.",
+        "it": "Un cantiere navale: riparazioni su preventivo, pezzi dal magazzino e le ore di due maestri d’ascia."
+      }
+    },
+    {
+      "name": "Fyrets Gæstehus",
+      "about": {
+        "en": "A guest house with six rooms, booked by the night, and breakfast on the bill.",
+        "de": "Ein Gästehaus mit sechs Zimmern, nach Nächten gebucht, das Frühstück auf der Rechnung.",
+        "fr": "Une maison d’hôtes de six chambres, réservées à la nuit, le petit déjeuner sur la facture.",
+        "es": "Una casa de huéspedes con seis habitaciones, reservadas por noches, y el desayuno en la factura.",
+        "it": "Una pensione con sei camere, prenotate a notte, e la colazione sul conto."
+      }
+    },
+    {
+      "name": "Kajens Bageri",
+      "about": {
+        "en": "A bakery with a till on the quay that delivers rolls to the guest house every morning.",
+        "de": "Eine Bäckerei mit einer Kasse am Kai, die dem Gästehaus jeden Morgen Brötchen liefert.",
+        "fr": "Une boulangerie avec une caisse sur le quai, qui livre chaque matin des petits pains à la maison d’hôtes.",
+        "es": "Una panadería con una caja en el muelle que lleva panecillos cada mañana a la casa de huéspedes.",
+        "it": "Un panificio con una cassa sulla banchina che ogni mattina porta i panini alla pensione."
+      }
+    },
+    {
+      "name": "Øens Kontor",
+      "about": {
+        "en": "An office with desks to share and a bookkeeper who keeps the books of the other three.",
+        "de": "Ein Büro mit Schreibtischen zum Teilen und einer Buchhaltung, die die Bücher der anderen drei führt.",
+        "fr": "Un bureau avec des postes à partager et une comptable qui tient les livres des trois autres.",
+        "es": "Una oficina con mesas compartidas y una contable que lleva los libros de las otras tres.",
+        "it": "Un ufficio con scrivanie da condividere e una contabile che tiene i libri delle altre tre."
+      }
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import '../codes/pg_code.dart';
 import '../data/app_failure_from.dart';
 import '../data/server_error.dart';
 import '../failure/app_failure.dart';
+import '../looking_around/look_refusals.dart';
 import 'business_rest_refusals.dart';
 import 'chosen_date_refusals.dart';
 import 'feature_refusals.dart';
@@ -18,6 +19,7 @@ import 'refusal_action.dart';
 import 'role_refusals.dart';
 import 'sample_data_refusals.dart';
 import 'settled_status_refusals.dart';
+import 'shown_business_refusals.dart';
 
 /// #1305 S2 — the refusals every surface can meet, whatever it was doing.
 ///
@@ -328,6 +330,8 @@ String? _topicText(AppLocalizations l10n, Object error) =>
     componentRefusalText(l10n, error) ??
     otherServerRefusalText(l10n, error) ??
     businessRestRefusalText(l10n, error) ??
+    lookRefusalText(l10n, error) ??
+    shownBusinessRefusalText(l10n, error) ??
     settledStatusRefusalText(l10n, error) ??
     chosenDateRefusalText(l10n, error) ??
     sampleDataRefusalText(l10n, error) ??

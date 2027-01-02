@@ -421,7 +421,7 @@ final Map<String, String Function(AppLocalizations, num count)> _unitLabels = {
   'characters': (l, n) => l.settingUnitCharacters(n),
   'pages': (l, n) => l.settingUnitPages(n),
   'cards': (l, n) => l.settingUnitCards(n),
-  'tags': (l, n) => l.settingUnitTags(n),
+  'tags': (l, n) => l.settingUnitTags(n), 'visits': (l, n) => l.settingUnitVisits(n),
   'cells': (l, n) => l.settingUnitCells(n), 'spans': (l, n) => l.settingUnitSpans(n), // #4731 trace.timings_batch_max
   'bytes': (l, n) => l.settingUnitBytes(n), 'percent': (l, _) => l.settingUnitPercent, // #4968
   'url': (l, _) => l.settingUnitUrl,

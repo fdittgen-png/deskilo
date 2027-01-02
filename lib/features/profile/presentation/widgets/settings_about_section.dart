@@ -7,6 +7,7 @@ import '../../../../core/failure/problem_report.dart';
 import '../../../../core/help/guide_site.dart';
 import '../../../../core/links/external_hosts.dart';
 import '../../../../core/links/link_launcher.dart';
+import '../../../../core/looking_around/look_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -134,8 +135,8 @@ List<Widget> aboutSettingsTiles(
           // Sign out sits apart from the sections, with the destructive
           // foreground treatment used elsewhere (colorScheme.error, as in
           // the billing validation message).
-          const Divider(),
-          ListTile(
+          if (!ref.watch(lookingAroundProvider)) const Divider(),
+          if (!ref.watch(lookingAroundProvider)) ListTile(
             key: const ValueKey('settings-about-section-auth-sign-out'),
             leading: Icon(Icons.logout, color: colorScheme.error),
             title: Text(
