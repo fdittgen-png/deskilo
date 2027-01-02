@@ -32,5 +32,7 @@
   "setupPlacesPlanLabel": "Plano de {level}",
   "setupPlacesPreviewTitle": "Lo que un miembro puede reservar",
   "setupPlacesPreviewNone": "Todavía no hay nada que reservar.",
-  "setupPlacesWholeSpace": "Se reserva entero"
+  "setupPlacesWholeSpace": "Se reserva entero",
+  "setupPlacesEmptyEditor": "Todavía no hay plazas. Dibuje las salas, las mesas y los puestos en el editor.",
+  "setupReturnClose": "Cerrar esta barra"
 }

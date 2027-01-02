@@ -60,6 +60,7 @@ List<RouteBase> moneyRoutes(RouteEnv env) => [
 /// and a customer's payments to match.
 GoRoute _invoicesRoute(RouteEnv env) => GoRoute(
   path: '/invoices',
+  onExit: leaveRecord,
   redirect: env.guard(
     const RouteAccess(features: [WorkspaceFeature.invoicing], to: '/money'),
   ),
@@ -70,6 +71,7 @@ GoRoute _invoicesRoute(RouteEnv env) => GoRoute(
     // #3614 — a customer's address, the same way.
     GoRoute(
       path: 'customer/:id',
+      onExit: leaveRecord,
       pageBuilder: (context, state) => recordPage(
         context,
         state,
@@ -88,6 +90,7 @@ GoRoute _invoicesRoute(RouteEnv env) => GoRoute(
     GoRoute(path: 'goods-proofs', builder: (context, state) => const GoodsProofsWaitingScreen()),
     GoRoute(
       path: ':id',
+      onExit: leaveRecord,
       pageBuilder: (context, state) => recordPage(
         context,
         state,

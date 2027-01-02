@@ -74,5 +74,6 @@
   "systemDateWasChangedByGone": "Cambiata il {moment}, ora reale, da una persona che ora non è in questa attività",
   "systemDateReallyMade": "Creato in realtà il {moment}",
   "systemDateStuck": "Attività di prova con un giorno bloccato",
-  "systemDateResetAsk": "Riportare questa attività all’ora reale? Ciò che è stato creato alla data scelta resta."
+  "systemDateResetAsk": "Riportare questa attività all’ora reale? Ciò che è stato creato alla data scelta resta.",
+  "systemDateRunsOnActive": "Attivo: l’ora scorre normalmente a partire dalla data scelta."
 }

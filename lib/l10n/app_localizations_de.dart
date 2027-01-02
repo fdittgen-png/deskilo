@@ -3500,7 +3500,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get availabilityGranularityFlexible => 'Freier Zeitraum';
 
   @override
+  String get availabilityGranularityFlexibleHint =>
+      'Freier Zeitraum: Jede Buchung hat den Beginn und das Ende, die die Person wählt.';
+
+  @override
   String get availabilityGranularityFullDay => 'Nur ganze Tage';
+
+  @override
+  String get availabilityGranularityFullDayHint =>
+      'Ganze Tage: Jede Buchung umfasst den ganzen Arbeitstag.';
+
+  @override
+  String availabilityGranularityGridHint(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'in Schritten von $minutes Minuten',
+      one: 'in Schritten von 1 Minute',
+    );
+    return 'Zeitraster: Buchungen beginnen und enden $_temp0.';
+  }
 
   @override
   String get availabilityGranularityHalfDay =>
@@ -3509,6 +3528,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get availabilityGranularityHours =>
       'Echte Uhrzeiten (exakt von–bis, Halb-/Ganztage als Schnellwahl)';
+
+  @override
+  String get availabilityGranularityHoursHint =>
+      'Stunden: Eine Buchung hat einen genauen Beginn und ein genaues Ende; halbe Tage und der ganze Tag bleiben wählbar.';
 
   @override
   String get availabilityGranularityTitle => 'Buchungsraster';
@@ -62581,6 +62604,55 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sampleDataClear => 'Beispieldaten löschen';
 
   @override
+  String sampleDataClearAsk(int members, int bookings, int payments) {
+    String _temp0 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members Mitglieder',
+      one: '1 Mitglied',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: '$bookings Buchungen',
+      one: '1 Buchung',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      payments,
+      locale: localeName,
+      other: '$payments Zahlungen',
+      one: '1 Zahlung',
+    );
+    return 'Das wird in diesem Bereich gelöscht: $_temp0, $_temp1, $_temp2. Ihre eigenen Mitglieder, Buchungen und Zahlungen bleiben.';
+  }
+
+  @override
+  String get sampleDataClearTitle => 'Beispieldaten löschen?';
+
+  @override
+  String sampleDataCleared(int members, int bookings, int payments) {
+    String _temp0 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members Mitglieder',
+      one: '1 Mitglied',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: '$bookings Buchungen',
+      one: '1 Buchung',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      payments,
+      locale: localeName,
+      other: '$payments Zahlungen',
+      one: '1 Zahlung',
+    );
+    return 'Die Beispieldaten sind gelöscht: $_temp0, $_temp1, $_temp2.';
+  }
+
+  @override
   String sampleDataCounts(int members, int bookings, int payments) {
     String _temp0 = intl.Intl.pluralLogic(
       members,
@@ -71446,6 +71518,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Noch keine Plätze. Zeichnen Sie Räume, Tische und Plätze im Editor oder beginnen Sie mit einer Vorlage.';
 
   @override
+  String get setupPlacesEmptyEditor =>
+      'Noch keine Plätze. Zeichnen Sie die Räume, Tische und Sitzplätze im Editor.';
+
+  @override
   String get setupPlacesFromTemplate => 'Mit einer Vorlage beginnen';
 
   @override
@@ -71728,6 +71804,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupReasonVatRegistered => 'Weil Sie Umsatzsteuer berechnen';
+
+  @override
+  String get setupReturnClose => 'Diese Leiste schließen';
 
   @override
   String get setupRightsApplied => 'Mitglieder haben diese Rechte bereits.';
@@ -78837,6 +78916,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get systemDateRunsOn => 'Läuft von dort weiter';
+
+  @override
+  String get systemDateRunsOnActive =>
+      'An: Die Zeit läuft ab dem gesetzten Datum normal weiter.';
 
   @override
   String get systemDateRunsOnHint =>

@@ -422,7 +422,7 @@ class DrawerEntries {
           Icons.account_balance_outlined,
           labels.uxReportsFinance,
           () => go('/reports?section=finance'),
-          selected: onSection('finance'),
+          selected: onSection('finance'), address: '/reports?section=finance',
         ),
       if (sections.contains('documents'))
         DrawerEntry(
@@ -430,7 +430,7 @@ class DrawerEntries {
           Icons.summarize_outlined,
           labels.uxReportsWorkspace,
           () => go('/reports?section=documents'),
-          selected: onSection('documents'),
+          selected: onSection('documents'), address: '/reports?section=documents',
         ),
       // #1923 — the BI area, on every platform.
       if (sections.contains('analytics'))
@@ -451,7 +451,7 @@ class DrawerEntries {
           Icons.edit_note_outlined,
           labels.uxReportsTemplates,
           () => go('/reports?section=templates'),
-          selected: onSection('templates'),
+          selected: onSection('templates'), address: '/reports?section=templates',
         ),
     ];
   }
