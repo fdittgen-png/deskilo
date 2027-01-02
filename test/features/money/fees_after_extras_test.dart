@@ -206,22 +206,21 @@ void main() {
       expect(billPartOf(month, InvoiceKind.full).totalCents, 17470);
     });
 
-    test('of 0.00 alone is stated as it is', () {
+    test('of 0.00 is stated as it is', () {
       const free = (lines: [InvoiceLine(kind: 'service', label: 'Free trial', amountCents: 0)], totalCents: 0);
       expect(billPartOf(free, InvoiceKind.full).lines, hasLength(1));
       expect(billPartOf(free, InvoiceKind.usage).lines, hasLength(1));
       expect(billPartOf(free, InvoiceKind.subscription).lines, isEmpty);
     });
 
-    test('is nothing when it holds credits alone', () {
-      const own = (lines: [_expense], totalCents: -8750);
-      for (final kind in [InvoiceKind.full, InvoiceKind.usage, InvoiceKind.subscription]) {
-        expect(billPartOf(own, kind).lines, isEmpty, reason: kind.name);
-      }
-      // 50.00 of fee and 87.50 of expense: once the fee is invoiced the expense is no document of its own.
+    test('is a credit of its own beside the fee, and nothing once invoices hold the whole month', () {
+      // 50.00 of fee and 87.50 of expense: 87.50 come back beside the fee, 37.50 when one document holds both.
       const both = (lines: [_halfFee, _expense], totalCents: -3750);
-      expect(billPartOf(both, InvoiceKind.usage).lines, isEmpty);
+      expect(billPartOf(both, InvoiceKind.usage).lines, [_expense]);
+      expect(billPartOf(both, InvoiceKind.usage).totalCents, -8750);
       expect(billPartOf(both, InvoiceKind.subscription).totalCents, 5000);
+      expect(billPartOf(both, InvoiceKind.full).totalCents, -3750);
+      expect(billPartOf(both, null).lines, isEmpty);
     });
   });
 
@@ -298,10 +297,14 @@ void main() {
     expect(_on(tester, _submit), isFalse);
   });
 
-  testWidgets('a month with credits alone offers no document', (tester) async {
+  testWidgets('a month with an expense alone is offered and issued: 87.50 come back to the customer', (tester) async {
     final money = _Money()..lines['m-anna'] = const [_expense];
     await _openForm(tester, money);
-    expect(find.byKey(const ValueKey('invoice-preview-empty')), findsOneWidget);
-    expect(_on(tester, _submit), isFalse);
+    expect(find.byKey(const ValueKey('invoice-preview-empty')), findsNothing);
+    expect(_on(tester, _submit), isTrue);
+    await tester.ensureVisible(_submit);
+    await tester.tap(_submit);
+    await tester.pumpAndSettle();
+    expect(money.issued, [('m-anna', InvoiceKind.full)]);
   });
 }

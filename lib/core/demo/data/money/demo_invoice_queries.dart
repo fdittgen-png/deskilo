@@ -158,12 +158,12 @@ class DemoInvoiceQueries implements InvoiceQueries {
     for (final id in memberIds) {
       if (!(months?.billableIn(id, period, InvoiceKind.usage) ?? true)) continue;
       final bill = await previewInvoice(workspaceId: workspaceId, memberId: id, period: period);
-      if (billPartOf(bill, InvoiceKind.full).lines.isNotEmpty) bills[id] = bill;
+      if (bill.lines.isNotEmpty) bills[id] = bill;
     }
     final left = <LeftMonth>[];
     for (final p in months?.leftIn(period) ?? const <DemoLeftMonth>[]) {
       final bill = await previewInvoice(workspaceId: workspaceId, memberId: p.memberId, period: period);
-      if (billPartOf(bill, InvoiceKind.full).lines.isEmpty) continue;
+      if (bill.lines.isEmpty) continue;
       left.add((memberId: p.memberId, name: p.name, until: p.until, kind: p.kind, bill: bill));
     }
     return (bills: bills, failed: const <String>{}, left: left);
