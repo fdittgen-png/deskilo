@@ -54,15 +54,19 @@ Future<bool> showSellPassSheet(BuildContext context, {required String workspaceI
 
 /// The price of [p] as its invoice will say it, and what it gives: "€120.00 incl. VAT 20% · 10 sessions, valid 180 days".
 String _productOffer(AppLocalizations l10n, AppFormat format, SessionProduct p, SessionProductVat vat) => [
-  classAmountText(
+  sessionProductPriceText(
     l10n,
-    format,
-    ClassPrice(
-      sessionId: '',
-      priceMinor: p.priceMinor,
-      currency: p.currency,
-      vatCharged: vat.charged,
-      vatPercent: vat.percentOf(p.catalogueItemId),
+    p,
+    classAmountText(
+      l10n,
+      format,
+      ClassPrice(
+        sessionId: '',
+        priceMinor: p.priceMinor,
+        currency: p.currency,
+        vatCharged: vat.charged,
+        vatPercent: vat.percentOf(p.catalogueItemId),
+      ),
     ),
   ),
   sessionProductLineTerms(l10n, p),

@@ -13,6 +13,11 @@ String sessionProductKindName(AppLocalizations l10n, SessionProductKind kind) =>
   SessionProductKind.membership => l10n.sessionProductKindMembership,
 };
 
+/// The price of [p] as a person reads it: [amount], and "a month" where it is asked every month. A membership without a
+/// price is asked never.
+String sessionProductPriceText(AppLocalizations l10n, SessionProduct p, String amount) =>
+    p.kind == SessionProductKind.membership && p.priceMinor > 0 ? l10n.sessionSubscriptionPrice(amount) : amount;
+
 /// What a product of [kind] gives, in one line: its [sessions] and [validityDays], or a membership's [quota] per
 /// [quotaPeriod] (unlimited without one).
 String sessionProductTerms(
