@@ -6,11 +6,13 @@
 // say the same problems.
 import 'package:flutter/material.dart';
 
+import '../../../../core/parties/party_number_doubts.dart';
 import '../../../../core/parties/party_values.dart';
 import '../../../../core/people/already_here.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../core/ui/party_fields.dart';
+import '../../../../core/ui/party_number_check.dart';
 import '../../../../core/ui/postal_address_fields.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_customer.dart';
@@ -18,6 +20,9 @@ import 'party_lookup.dart';
 
 /// The fields of one billing party being entered: their controllers and the region chosen.
 class BillingPartyFields {
+  /// The name of the field of the registration number.
+  static const _legal = 'legal';
+
   /// Fields filled from [from], or those of a new party, which starts in [homeCountry], the business's own.
   BillingPartyFields([BillingPartyDraft? from, String homeCountry = ''])
     : this._(from, from == null ? PartyValues.startingIn(homeCountry) : _valuesOf(from));
@@ -28,7 +33,7 @@ class BillingPartyFields {
         'courtesy': from?.courtesy ?? '',
         'firstName': from?.firstName ?? '',
         'lastName': from?.lastName ?? '',
-        'legal': from?.legalId ?? '',
+        _legal: from?.legalId ?? '',
         'email': from?.email ?? '',
         'phone': from?.phone ?? '',
       });
@@ -52,6 +57,7 @@ class BillingPartyFields {
       ),
     ),
     start: _start,
+    registrationKey: _legal,
   );
 
   /// What the EU VAT register filled in, once it was offered.
@@ -139,11 +145,16 @@ class BillingPartyFields {
     ..._person(l10n, enabled),
     if (here != null) AlreadyHereLines(here, reasons: const {'name', 'name_postal_code'}),
     const FormGap(),
-    AppTextField(
-      key: const ValueKey('billing-customer-legal-id'),
-      controller: fields['legal'],
-      label: l10n.billingCustomerLegalId,
-      enabled: enabled,
+    PartyNumberCheck(
+      number: fields[_legal],
+      besides: [fields[PostalAddressFields.country]],
+      doubtOf: (number, _) => registrationDoubt(number, country: fields.text(PostalAddressFields.country)),
+      child: AppTextField(
+        key: const ValueKey('billing-customer-legal-id'),
+        controller: fields[_legal],
+        label: l10n.billingCustomerLegalId,
+        enabled: enabled,
+      ),
     ),
     if (here != null) AlreadyHereLines(here, reasons: const {'legal_id'}),
   ];

@@ -8,7 +8,6 @@
     "lib/features/workspace/presentation/report_editor/bi_report_editor_view.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/report_editor/bi_report_editor_view.dart::showAppSheet>inline": 1,
     "lib/features/workspace/presentation/screens/availability_actions.dart::showAppDatePicker>inline": 1,
-    "lib/features/workspace/presentation/screens/availability_actions.dart::showAppDialog>ReasonDialog": 1,
     "lib/features/workspace/presentation/screens/availability_actions.dart::showAppTimePicker>inline": 1,
     "lib/features/workspace/presentation/screens/deployment_screen.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/screens/documents_screen.dart::showAppDialog>inline": 2,

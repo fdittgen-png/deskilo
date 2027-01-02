@@ -5,5 +5,8 @@
   "sampleDataCounts": "Dieser Bereich enthält Beispieldaten: {members, plural, one{1 Mitglied} other{{members} Mitglieder}}, {bookings, plural, one{1 Buchung} other{{bookings} Buchungen}}, {payments, plural, one{1 Zahlung} other{{payments} Zahlungen}}.",
   "sampleDataClear": "Beispieldaten löschen",
   "sampleDataNotCleared": "Nicht gelöscht: Die Beispieldaten sind noch in diesem Bereich.",
-  "sampleDataFillFailed": "Die Beispieldaten konnten nicht angelegt werden."
+  "sampleDataFillFailed": "Die Beispieldaten konnten nicht angelegt werden.",
+  "sampleDataClearTitle": "Beispieldaten löschen?",
+  "sampleDataClearAsk": "Das wird in diesem Bereich gelöscht: {members, plural, one{1 Mitglied} other{{members} Mitglieder}}, {bookings, plural, one{1 Buchung} other{{bookings} Buchungen}}, {payments, plural, one{1 Zahlung} other{{payments} Zahlungen}}. Ihre eigenen Mitglieder, Buchungen und Zahlungen bleiben.",
+  "sampleDataCleared": "Die Beispieldaten sind gelöscht: {members, plural, one{1 Mitglied} other{{members} Mitglieder}}, {bookings, plural, one{1 Buchung} other{{bookings} Buchungen}}, {payments, plural, one{1 Zahlung} other{{payments} Zahlungen}}."
 }

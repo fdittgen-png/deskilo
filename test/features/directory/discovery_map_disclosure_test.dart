@@ -24,6 +24,7 @@ import 'package:deskilo/features/directory/providers/discovery_view_providers.da
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/device_answers.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -86,6 +87,8 @@ Future<void> _frames(WidgetTester tester) async {
 }
 
 void main() {
+  setUp(leaveTheFolderQuestionOpen);
+
   testWidgets(
     'DISC-02: the provider is named before the map loads; staying with the list '
     'loads and stores nothing, and the next attempt asks again',

@@ -122,6 +122,9 @@ enum AttentionAction {
   /// Take over the invoices linked businesses sent; [Attention.document] names the one, when it is one.
   takeOverInvoices,
 
+  /// Say of [Attention.count] customers whether they buy as a consumer or as a professional.
+  sayCustomerKinds,
+
   /// Match the bank movements still waiting for a person.
   matchBankLines,
 

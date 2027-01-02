@@ -20,6 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/device_answers.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -113,6 +114,8 @@ Future<void> _save(WidgetTester tester) async {
 }
 
 void main() {
+  setUp(leaveTheFolderQuestionOpen);
+
   test('the save refuses half a place and a place off the globe', () {
     const actions = PublicationActions(_NoRepo());
     for (final place in [

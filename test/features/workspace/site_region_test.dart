@@ -10,6 +10,7 @@ import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/site_edit_dialog.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _brera = Site(
@@ -37,15 +38,17 @@ Future<List<SiteEditResult?>> _open(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Builder(
-        builder: (context) => TextButton(
-          onPressed: () async => results.add(
-            await showSiteForm(context, site: site, workspaceId: 'ws-1', home: home),
+    ProviderScope(
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () async => results.add(
+              await showSiteForm(context, site: site, workspaceId: 'ws-1', home: home),
+            ),
+            child: const Text('open'),
           ),
-          child: const Text('open'),
         ),
       ),
     ),

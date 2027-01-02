@@ -354,7 +354,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
           title: l10n.legalSectionAddress,
           help: HelpDot(l10n.helpTopicLegalIdentity, anchor: HelpAnchor.legalAddress),
           padded: true,
-          children: [LegalAddressFields(street: _street, postalCode: _postalCode, city: _city)],
+          children: [LegalAddressFields(country: countryCode, street: _street, postalCode: _postalCode, city: _city)],
         ),
         PageSection(
           id: 'mentions',
