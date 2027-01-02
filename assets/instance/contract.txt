@@ -5931,6 +5931,7 @@ routine public.bank_line_receipt_follows_move() -> trigger | function | definer 
 routine public.bank_line_receipts_of(l bank_statement_lines) -> TABLE(ledger_id uuid, is_first boolean) | function | definer | stable | exec:service_role | body:5d518a9f2f4c
 routine public.bank_line_recorded(l bank_statement_lines, p_payments jsonb, p_fee_bills jsonb, p_back integer, p_fee_percent integer) -> jsonb | function | definer | stable | exec:service_role | body:674bb5e67561
 routine public.bank_line_recorded_answer(p_line_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:c6ffb69a615b
+routine public.bank_line_recorded_by_name(l bank_statement_lines) -> text | function | definer | stable | exec:service_role | body:3aac9fe662aa
 routine public.bank_line_refund_answer(p_line_id uuid, p_credit_ids uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:a42e71b7fa54
 routine public.bank_line_refund_core(p_actor uuid, p_line_id uuid, p_invoice_id uuid, p_refund_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:c86f0298ce15
 routine public.bank_line_refunded_cents(p_line_id uuid) -> bigint | function | definer | stable | exec:service_role | body:8df6412c78d8
@@ -5959,7 +5960,7 @@ routine public.bank_refunds_unpaid(p_workspace_id uuid) -> TABLE(invoice_id uuid
 routine public.bank_statement_candidates(p_statement_id uuid, p_takes_payouts boolean, p_pays_bills boolean) -> TABLE(line_id uuid, declared jsonb, refunds jsonb, pairs jsonb, returns jsonb) | function | definer | stable | exec:service_role | body:712bb9a918c2
 routine public.bank_statement_counts(p_workspace_id uuid) -> TABLE(statement_id uuid, lines bigint, open bigint) | function | definer | stable | exec:service_role | body:17affe7e439e
 routine public.bank_statement_line_fill() -> trigger | function | invoker | volatile | exec:service_role | body:8e3a5b9be051
-routine public.bank_statement_lines_v1(p_statement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e3f2826a3cd9
+routine public.bank_statement_lines_v1(p_statement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dc993a65933d
 routine public.bank_statement_reader(p_workspace_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:40e3eb8e6cf6
 routine public.bank_statements_attach(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:87eea260a3ec
 routine public.bank_statements_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4cc374d5340d
@@ -8249,6 +8250,7 @@ routine public.payment_term_profiles_guard() -> trigger | function | invoker | v
 routine public.payment_terms_clean(p jsonb) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:5d564cd5085a
 routine public.payment_test_check(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:17dae5ea6441
 routine public.payment_used_cents(p_ledger uuid) -> bigint | function | definer | stable | exec:service_role | body:cc260b00becf
+routine public.payments_left_open_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:686da3675510
 routine public.people_tell_apart_v1(p_workspace uuid, p_kind text, p_id uuid, p_others jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9c4830e07ac4
 routine public.people_told_apart_lift() -> trigger | function | definer | volatile | exec:service_role | body:d71fadacc1e9
 routine public.period_check_cards(p_workspace_id uuid, p_issuer_site_id uuid, p_unassigned boolean, p_to date) -> jsonb | function | definer | stable | exec:service_role | body:12990aea5d85

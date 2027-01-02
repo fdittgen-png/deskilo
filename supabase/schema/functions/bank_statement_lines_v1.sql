@@ -295,6 +295,8 @@ begin
       -- the money of the till: deposits carried, deposits to match
       || public.bank_line_till_money(l, v_deposits, public.has_permission(v_ws, 'issueInvoices'))
       || public.bank_line_till_cards(l, coalesce(v_cards, '[]'::jsonb), v_back)
+      -- who of the business recorded the payment of the movement; null where nobody did or may be named
+      || jsonb_build_object('recorded_by_name', public.bank_line_recorded_by_name(l))
       || public.bank_line_recorded(l, v_recorded, v_fee_bills, v_paid_back, (public.setting_value(v_ws, 'bank.payout_fee_percent') #>> '{}')::int)
       order by l.position)
       from public.bank_statement_lines l
