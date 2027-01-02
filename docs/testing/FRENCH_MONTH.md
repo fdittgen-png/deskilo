@@ -5,7 +5,7 @@ An invented business, "Atelier des Deux Rives" in Lyon, registered for VAT and w
 Its figures were worked out on paper first and are compared with what the app says. People, papers and amounts are made up.
 
 **State: the paper is finished and the whole month is walked, from 1 to 28 February with the VAT return and the accounting
-file.** Every figure equals the paper, but for the 2.57 of fees named below. No figure is read from a printed paper.
+file.** Every figure equals the paper. No figure is read from a printed paper.
 
 The figures stand in `tool/web/walk/french_month.mjs`; `node tool/web/walk/run_test.mjs` works them out from the documents and
 the bank account and compares them. A figure is not changed because the app says another one.
@@ -140,7 +140,7 @@ From the second half of the month:
 
 | February | Step | Where | Read |
 |---|---|---|---|
-| 19 | sets the payout for F7 and F8 aside as À éclaircir | the statement, Pas une facture | see "What was found" |
+| 19 | finds F7 and F8 in the payout of 135.63 and books the fee that was kept | the statement, the two payments with their ticks | 138.20 chosen; the fee: 2.57; the movement holds both payments |
 | 19 | records the supplier's credit B3c for the price, 5.00 before VAT, and applies it | Achats, Ajouter, Avoir d'un fournisseur | 5.28; 63.30 left of B3, no longer held; no book goes back |
 | 23 | records the 60.00 of A2 paid back on the 20th, and 40.00 of A3 on the 22nd | the credit note, Rembourser, Montant and Jour | what is owed: 60.00, then 84.40 |
 | 23 | orders and receives B4, records its bill from the order | as B2 | total 24.00 |
@@ -151,7 +151,7 @@ From the second half of the month:
 | 28 | finds the three movements paid back for A2 and A3 | the statement | each names its credit note |
 | 28 | pays B3 less its credit | the statement | 63.30; nothing stays open |
 | 28 | books the charges of the bank | the statement, Pas une facture, Comptabiliser | Frais bancaires, 12.00 |
-| 28 | sets the 45.00 of M. Lambert aside as À éclaircir | the statement, Pas une facture | one movement to be clarified in this statement and one in the one before |
+| 28 | sets the 45.00 of M. Lambert aside as À éclaircir | the statement, Pas une facture | one movement to be clarified in this statement and none in the one before |
 | 28 | gives up the last of F4 and accepts it alone | the invoice, Plus, Passer le reste en perte; the page of requests | 5.00 |
 | 28 | looks at the stock | Stock, Rapports, Valeur du stock | 17 books and 11 mugs, 248.00 |
 | 28 | looks at what is open | Ventes, Factures; Achats | 1,524.20 received; 92.00 open; 24.00 to the supplier |
@@ -187,19 +187,13 @@ saves it; the walk reads it again and keeps it with the run (`browser-walk-trace
 | Purchases, costs and stock (6 and 3), without the two lines below | 860.00 |
 | VAT to deduct (4456) | 128.50 |
 | Given up (654): 5.00 less its VAT, which is due only when the money comes and so never was | 4.17 |
-| Charges (627): the fee of F3 and the bank | 14.59 |
-| Bank (512): 5,299.14 less 45.00, and 2.57 more | 5,256.71 |
+| Charges (627): the 5.16 of the provider and the 12.00 of the bank | 17.16 |
+| Bank (512): 5,299.14 less 45.00 | 5,254.14 |
 
-The bank's account in the file is not the balance of the bank: the 45.00 nobody knows are set aside, and the 2.57 the provider
-kept of F7 and F8 are missing as a cost. These lines are the accountant's work at the end of the month.
+The bank's account in the file is not the balance of the bank: the 45.00 nobody knows are set aside. That line is the accountant's
+work at the end of the month.
 
-One difference between the paper and the books stays open, with an issue of its own:
-
-| What | On paper | In the books | Issue |
-|---|---|---|---|
-| Fees of the payment provider | 5.16 | 2.59; the 2.57 of F7 and F8 are missing | second branch of #5845 |
-
-The 45.00 of M. Lambert are no difference: nobody knows yet what they are, on paper either.
+No difference between the paper and the books stays open. The 45.00 of M. Lambert are no difference: nobody knows yet what they are, on paper either.
 
 **Open, for a person:** the tax office's own program, "Test Compta Demat", has not read the file. Take the file named
 `…FEC20271231.txt` out of the run and have that program check it. The two checks here do not replace it.
@@ -223,18 +217,14 @@ What was found on the way:
 - The making of the file asked the server for the closed periods although that function was off, and the server refused. It is no
   longer asked (#5752).
 - All other costs share one account, whatever their category: the rent stands on 606000 and belongs on 613200. The accountant moves it.
-- A payout of a provider that is not connected cannot be found for payments recorded by hand. The movement of 135.63 is set aside
-  to be clarified, and the fees in it, 2.57, are not in the books. A movement set aside is
-  booked nowhere (`lib/features/money/presentation/widgets/bank_line_ends.dart`): money in can become a payment, an income, a payout
-  of a connected provider or an open invoice, and none of these is a fee kept from payments that are recorded already. So the fees in
-  the books are 2.59 and not 5.16.
+- A payout of a provider that is not connected could not be found for payments recorded by hand, and the fees in it stood nowhere.
+  Since #5845 the app offers the payments it comes from, already ticked, and books what is missing as the fee that was kept.
 - Own money put in had no end of its own at the bank and was set aside as Privé, which books nothing. Since #5845 it is booked. The
   chart suggests its account only to a business that stated its legal form.
 - The walk has no way to read a PDF. F1 and A1 are compared with the words of the page: number, amounts before VAT, VAT and total, for
   F1 the day as well. Whether the printed papers carry the VAT number, the rate and, on A1, the number of F2 is for a person to look at.
-- The 40.00 of F6 name their invoice, and 40.00 were paid back for A3 two days before. The app asks first whether that payment came
-  back, with it chosen; "Décider autrement" leads on to the invoice. Nothing is booked without a reason typed in. The better order is
-  the invoice first (second branch of #5845).
+- The 40.00 of F6 name their invoice, and 40.00 were paid back for A3 two days before. The app asked first whether that payment came
+  back. Since #5845 it asks about the invoice that is named; "Un paiement revenu" stands among the other ends.
 - The comparison of a bill with its order showed the code of the unit, "10 piece". It says "10 pièces" now, as the other pages do.
 
 ## Found without the guide
@@ -247,7 +237,7 @@ where a page leads on and where it does not. Looked at on 1 January 2027, on the
 | Sales, credit notes, payments, money paid back | yes | nothing found |
 | Orders, goods received, supplier's bill | yes | the rate of a new article starts as the one made last |
 | Supplier's credit for the price | yes | nothing found |
-| Statement of the bank | yes | F6: the app first asks whether money came back; "Décider autrement" leads on |
+| Statement of the bank | yes | nothing found |
 | Own money | yes, under Pas une facture | it waits for an account in the books when the legal form is not stated |
 | VAT return | yes | its line Totaux names the sales before VAT beside the VAT that is left to pay, 60.14, not the VAT on the sales, 188.64 |
 | Accounting file | yes, each refusal names its page | legal form and registration number are asked for only here; better stated on the first day. Nothing says that the charges of the bank need an account of their own, nor that the rent stands among the supplies |

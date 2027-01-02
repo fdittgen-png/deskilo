@@ -26,14 +26,13 @@ export function outputOf() {
 const lost = Math.round(LEFT.givenUp.F4 / 1.2);
 
 /**
- * What the accounts of the file come to. The 45.00 nobody knows are set aside at the bank, which books nothing; the
- * payout of F7 and F8 is set aside too, so the bank account holds their payments whole, without the fees. Of the 5.00
- * given up 4.17 are the loss: their 0.83 of VAT was due only with the money, so it is taken back and never owed.
+ * What the accounts of the file come to. The 45.00 nobody knows are set aside at the bank, which books nothing. Of the
+ * 5.00 given up 4.17 are the loss: their 0.83 of VAT was due only with the money, so it is taken back and never owed.
  */
 export const BOOKS = {
   sales: RESULTS.sales.net, vatOnSales: RESULTS.sales.vat - (LEFT.givenUp.F4 - lost), purchases: RESULTS.bills.net, vatDeducted: RESULTS.bills.vat,
-  givenUp: lost, fees: fee('F3') + 1200,
-  bank: RESULTS.bank - LEFT.unknown + fee('F7') + fee('F8'),
+  givenUp: lost, fees: fee('F3') + fee('F7') + fee('F8') + 1200,
+  bank: RESULTS.bank - LEFT.unknown,
 };
 
 /** 28 February: gives up the last 5.00 of F4, which the owner, being alone, then accepts. */
