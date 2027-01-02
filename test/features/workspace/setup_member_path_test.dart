@@ -308,8 +308,9 @@ void main() {
               reservations: reservations,
               localSetup: guide,
             ),
-            textSharerProvider.overrideWithValue((text) async {
+            textSharingProvider.overrideWithValue((text) async {
               shared.add(text);
+              return TextShareOutcome.shared;
             }),
           ],
           child: const DeskiloApp(),
@@ -372,6 +373,8 @@ void main() {
     expect(invitation.isAdmin, isFalse);
     final message = shared.single;
     expect(message, contains(invitation.code));
+    await _until(tester, _key('invite-copy-code'));
+    await _tap(tester, _key('sheet-close'));
     await _backToGuide(tester);
     SetupStepState firstBooking(SetupStatus status) =>
         status.steps.firstWhere((s) => s.step == 'first_booking').state;

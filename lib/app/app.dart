@@ -46,6 +46,7 @@ import 'search_wiring.dart';
 import 'shell/desk_frame.dart';
 import 'shell/desk_scaffold.dart';
 import 'shell/layer_chrome.dart';
+import 'shell/snack_scope.dart';
 import 'shell/window_title.dart';
 import 'switcher_cover_host.dart';
 import 'theme.dart';
@@ -159,7 +160,7 @@ class DeskiloApp extends ConsumerWidget {
             child: LayerChrome(
               router: router,
               animations: animations,
-              child: ClosedPageNoticeHost(router: router, child: PdfGlyphGapNoticeHost(router: router, child: DesignFallbackNoticeHost(router: router, child: BootSplash(child: SystemInsetsGuard(child: RoutedBuilder(
+              child: SignedOutNotices(child: ClosedPageNoticeHost(router: router, child: PdfGlyphGapNoticeHost(router: router, child: DesignFallbackNoticeHost(router: router, child: BootSplash(child: SystemInsetsGuard(child: RoutedBuilder(
                 router: router,
                 builder: (context, path) => Consumer(
                   builder: (context, ref, _) {
@@ -211,7 +212,7 @@ class DeskiloApp extends ConsumerWidget {
                     );
                   },
                 ),
-              )))))),
+              ))))))),
             ),
             ),
           ),

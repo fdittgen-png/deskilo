@@ -3,6 +3,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../core/i18n/format_prefs.dart';
 import '../../../core/phone/phone_entry.dart';
 import 'personal_info.dart';
+import 'presence_from_json.dart';
 
 /// Rules for the self-set status line (#231). The cap is enforced three
 /// times with this single constant: the editor's `maxLength`, the
@@ -29,6 +30,7 @@ class Profile implements SystemStamped {
     this.countryCode = '',
     this.vatId = '',
     this.lastSeenAt,
+    this.neverSeen = false,
     this.birthday,
     this.avatarPath,
     this.preferredLocale = '',
@@ -80,6 +82,9 @@ class Profile implements SystemStamped {
 
   /// Last foreground heartbeat (UTC); null until the first beat.
   final DateTime? lastSeenAt;
+
+  /// Whether the server knows that this person never signed in; false also when it says nothing of it.
+  final bool neverSeen;
 
   /// #3278 (0668) — the calendar day of the person's birthday, a date with no
   /// time. Read only by the person, `viewPersonalData` and `managePrivacy`
@@ -170,9 +175,8 @@ class Profile implements SystemStamped {
     address: db['address'] as String? ?? '',
     countryCode: db['country_code'] as String? ?? '',
     vatId: db['vat_id'] as String? ?? '',
-    lastSeenAt: db['last_seen_at'] == null
-        ? null
-        : DateTime.parse(db['last_seen_at'] as String).toUtc(),
+    lastSeenAt: lastSeenFromJson(db),
+    neverSeen: neverSeenFromJson(db),
     birthday: _dateOrNull(db['birthday']),
     avatarPath: db['avatar_path'] as String?,
     preferredLocale: db['preferred_locale'] as String? ?? '',
@@ -195,6 +199,7 @@ class Profile implements SystemStamped {
     'country_code': countryCode,
     'vat_id': vatId,
     'last_seen_at': lastSeenAt?.toUtc().toIso8601String(),
+    'never_seen': neverSeen,
     'birthday': birthday == null ? null : birthdayWire(birthday!),
     'avatar_path': avatarPath,
     'privacy_accepted_version': privacyAcceptedVersion,
@@ -224,7 +229,7 @@ class Profile implements SystemStamped {
     address: address ?? this.address,
     countryCode: countryCode ?? this.countryCode,
     vatId: vatId ?? this.vatId,
-    lastSeenAt: lastSeenAt ?? this.lastSeenAt,
+    lastSeenAt: lastSeenAt ?? this.lastSeenAt, neverSeen: neverSeen,
     birthday: birthday,
     avatarPath: avatarPath ?? this.avatarPath,
     // copyWith used to DROP these two: a status edit reset the
@@ -252,6 +257,7 @@ class Profile implements SystemStamped {
         countryCode: countryCode,
         vatId: vatId,
         lastSeenAt: lastSeenAt,
+        neverSeen: neverSeen,
         birthday: birthday,
         avatarPath: avatarPath,
         preferredLocale: preferredLocale,
@@ -276,6 +282,7 @@ class Profile implements SystemStamped {
     countryCode: countryCode,
     vatId: vatId,
     lastSeenAt: lastSeenAt,
+    neverSeen: neverSeen,
     birthday: day,
     avatarPath: avatarPath,
     preferredLocale: preferredLocale,

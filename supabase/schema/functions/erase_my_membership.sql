@@ -11,7 +11,7 @@ declare
 begin
   v_me := public.my_erasable_member(p_workspace_id);
   -- a workspace may turn direct access off; its controllers never are.
-  if not coalesce((public.setting_value(p_workspace_id, 'privacy.member_self_service') #>> '{}')::boolean, true)
+  if not coalesce((public.setting_value_core(p_workspace_id, 'privacy.member_self_service') #>> '{}')::boolean, true)
      and not public.rights_controller(p_workspace_id) then
     raise exception 'privacy_self_service_off: file a rights request instead'
       using errcode = 'DKZ01';

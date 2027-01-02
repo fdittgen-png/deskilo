@@ -519,8 +519,12 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
     if (minted == null && code != 'GOODCODE22') {
       return const InvitationAnswer(InvitationState.invalid);
     }
+    final plan = newMemberPlan?.call();
     return InvitationAnswer(
       InvitationState.valid,
+      planPct: plan?.pct,
+      planMonthMinor: plan?.minor,
+      currencyCode: plan?.currency,
       workspaceName: 'Joined Space',
       environment: 'dev',
       offeredRole: minted?.isAdmin ?? false

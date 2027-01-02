@@ -64,6 +64,6 @@ begin
     end if;
   end if;
   -- Every join lands pending until the validators decide (0052).
-  return v_public || jsonb_build_object('state', 'valid', 'requires_approval', true);
+  return v_public || jsonb_build_object('state', 'valid', 'requires_approval', true) || public.joining_plan(v_ws.id, v_inv.member_id);
 end;
 $function$

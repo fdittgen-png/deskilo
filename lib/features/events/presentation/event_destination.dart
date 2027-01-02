@@ -34,6 +34,8 @@ String? eventDestination(WorkspaceEvent event) =>
       (EventType.whatsappLinkBroken || EventType.businessRest, _) => '/workspace-settings',
       // #3855 — the suppliers, where the link is seen and changed.
       (EventType.supplierPartyLink, _) => '/money/suppliers',
+      // who left, with what is still open there
+      (EventType.memberLeft, _) => '/members/${Uri.encodeComponent(event.subjectMemberId)}',
       // #4690 — the teachers first when one was left, else the suppliers.
       (EventType.memberRolesLeft, _) when RolesLeft.fromJson(event.payload).teachers.isNotEmpty =>
         '/sessions/practitioners',

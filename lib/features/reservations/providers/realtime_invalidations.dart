@@ -3,6 +3,7 @@
 // #2495 — what reservations cache, by table. Composed in
 // lib/app/realtime_invalidations.dart.
 import '../../../core/realtime/invalidation_registry.dart';
+import 'free_bookings_provider.dart';
 import 'reservation_providers.dart';
 
 final reservationsInvalidations = [
@@ -14,6 +15,7 @@ final reservationsInvalidations = [
       reservationsForDayProvider,
       reservationsForMonthProvider,
       myUpcomingReservationsProvider,
+      comingBookingsOfProvider,
     ],
   ),
 ];

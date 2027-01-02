@@ -242,7 +242,7 @@ Sie möchten sich umsehen, bevor Sie sich festlegen. Die Demo ist ein erfundener
 
 **Zielgruppe:** Alle
 
-Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalten und möchten hinein. Sie beantragen den Beitritt als Mitglied, und ein Administrator lässt Sie ein.
+Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalten und möchten hinein. Sie beantragen den Beitritt als Mitglied, und ein Administrator lässt Sie ein. Bevor Sie beitreten, zeigt die App den Tarif, mit dem Sie beginnen, und seinen Monatspreis, sofern der Betrieb einen berechnet. Wer Sie aufnimmt, liest dasselbe und auch, ob Sie Administrator werden.
 
 <p><img src="images/user-start-join.de.b8fa17aa9.jpg" width="280"></p>
 
@@ -427,7 +427,7 @@ Sie gehören mehreren Betrieben an und möchten Ihre eigene Reihenfolge. Herzen,
 - Solange Sie keinen Ort selbst verschoben haben, stehen die zuletzt genutzten Orte oben. Ihr erstes Verschieben behält die Reihenfolge, die Sie sehen, und macht sie zu **Meine Reihenfolge**.
 - Halten Sie in **Meine Reihenfolge** einen Ort eine Sekunde lang gedrückt, um ihn zu ziehen, oder nutzen Sie **Nach oben** und **Nach unten** in seinem Menü.
 - Tippen Sie auf den Namen einer Gruppe, um sie einzuklappen. Selbst angelegte Gruppen lassen sich über ihr Menü umbenennen oder löschen; **Favoriten** und **Andere** sind immer da.
-- **Diesen Ort verlassen** steht im Menü eines Ortes ganz unten. Sie sind dann kein Mitglied mehr; Buchungen, Rechnungen und Nachrichten bleiben beim Betrieb. Inhaber übergeben den Betrieb zuerst.
+- **Diesen Ort verlassen** steht im Menü eines Ortes ganz unten. Sie sind dann kein Mitglied mehr; Buchungen, Rechnungen und Nachrichten bleiben beim Betrieb. Wer die Mitglieder verwaltet, liest, dass Sie gegangen sind und wie viele Buchungen noch bevorstehen; die Buchungen bleiben, bis dort jemand sie freigibt. Inhaber übergeben den Betrieb zuerst.
 
 **Siehe auch:** [Profile: ein Konto, mehrere Spaces](#profile-ein-konto-mehrere-spaces) · [Meine Daten löschen](#meine-daten-löschen)
 
@@ -2554,6 +2554,7 @@ Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 - Es storniert Ihre offenen Buchungen und löscht die Nachrichten, die Sie in diesem Betrieb gesendet haben. Nachrichten von Person zu Person außerhalb eines Betriebs bleiben, bis Sie sie löschen. Vergangene Buchungen bleiben als Belegungsnachweis des Betriebs.
 - Ihr Profil wird geleert, wenn nichts anderes von Ihnen es braucht. Es bleibt, solange Sie Mitglied in einem anderen Betrieb sind, auch wenn die Mitgliedschaft pausiert, solange eine Beitrittsanfrage auf die Antwort wartet oder solange Sie Zugang zu Rechnungen haben. Vor dem Löschen nennt die Frage, wofür es bleibt.
 - Um überall zu verschwinden, löschen Sie Ihre Daten in jedem Betrieb, auch wo Ihre Mitgliedschaft pausiert. Der letzte leert das Profil.
+- Wer gegangen ist, sieht, was aufbewahrt wird, und kann es löschen: **Datenschutz & Daten** unter Ich führt die Betriebe auf, die Sie verlassen haben, bis zur Löschung.
 - Gehören Sie zu mehreren Betrieben und verlassen einen, der nicht geöffnet ist, bleiben Sie angemeldet und in dem Betrieb, den Sie geöffnet haben. Verlassen Sie den geöffneten oder Ihren einzigen, werden Sie abgemeldet.
 - Was dieses Gerät von dem verlassenen Betrieb behalten hat, geht mit, auch eine laufende Zeitmessung und noch nicht gespeicherte Zeiten. Speichern Sie sie vorher, wenn der Betrieb sie haben soll.
 - Buchhaltungsunterlagen bleiben für die gesetzliche Aufbewahrungsfrist erhalten, mit Kennung und nicht mit Namen.
@@ -6233,7 +6234,7 @@ Sie möchten, dass Menschen Ihren Space finden und den Beitritt anfragen. Der Bi
 
 1. Öffnen Sie [Workspace-ID & QR](https://fdittgen-png.github.io/deskilo/#/workspace-code). Der Tab **Mitglieder-Einladung** ist geöffnet.
 2. Tippen Sie auf **ID kopieren**, um die ID irgendwo einzufügen, oder auf **Als PNG teilen**, um den QR-Code zu drucken oder zu veröffentlichen.
-3. Um eine einprägsame ID zu wählen, tippen Sie auf **Workspace-ID ändern**, geben 4 bis 20 Buchstaben oder Ziffern ein und tippen auf **Speichern**.
+3. Um eine einprägsame ID zu wählen, öffnen Sie das Menü der Seite, wählen **Workspace-ID ändern** und bestätigen: Gedruckte QR-Codes und Nachrichten mit der alten ID funktionieren dann nicht mehr. Geben Sie danach 4 bis 20 Buchstaben oder Ziffern ein und tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
@@ -6281,7 +6282,7 @@ Sie möchten eine freundliche, fertige Einladung schicken statt eines nackten Co
 2. Füllen Sie **Vorname (optional)**, **Nachname (optional)** und, wenn Sie möchten, die Telefonnummer aus.
 3. Tippen Sie unter **Rollen bei der Ankunft** auf jede Rolle, die diese Person beim Beitritt erhalten soll.
 4. Wählen Sie die **Sprache der Nachricht**.
-5. Senden Sie sie mit **WhatsApp**, **SMS** oder **Teilen…**.
+5. Senden Sie sie mit **WhatsApp**, **SMS** oder **Teilen…**. Der Code und die Nachricht bleiben im Fenster stehen, jeweils mit einem Knopf zum Kopieren, bis Sie es schließen; **Code erstellen, ohne ihn zu senden** zeigt sie, ohne zu senden.
 
 **Gut zu wissen**
 
@@ -8697,6 +8698,7 @@ Ein Neuzugang wartet auf Ihre Entscheidung oder ein Mitglied macht eine Pause, u
 - Das Pausieren ist Inhabern vorbehalten und behält den gesamten Verlauf.
 - Ein Mitglied, das gegangen ist, zeigt **Ausgetreten** und kann nicht pausiert werden.
 - Eine Pause und eine Änderung des Anteils zählen in ganzen Monaten, ab dem ersten Monat, dessen erster Tag auf ihr Datum oder danach fällt; nichts wird anteilig berechnet. Ein bereits abgerechneter Monat behält, was seine Rechnung sagt; eine Änderung zählt ab dem ersten noch nicht abgerechneten Monat. Ein ab dem Monatsersten pausierter Monat schuldet keine Abonnementgebühr und enthält keine Halbtage; eine Pause ab dem 15. lässt diesen Monat voll berechnet und macht den nächsten frei. Der Reiter **Tarif** eines Mitglieds listet die geplanten Änderungen mit den berechneten und freien Monaten und der ersten Abrechnung, auf der eine Änderung des Anteils erscheint. Beim Ändern eines Tarifs wählen Sie **So bald wie möglich** oder **Ab dem Ersten eines Monats**; eine Pause nimmt den Tag, an dem sie beginnt, und, falls bekannt, den Tag **Wieder aktiv am**. Vor dem Anwenden sagt die Aufgabe, was die Änderung an Geld bedeutet und wie viele Buchungen in die freien Monate fallen; ein nicht mögliches Datum wird mit dem frühesten möglichen abgelehnt.
+- Eine Pause wird dem Mitglied mit dem ersten Tag und dem Tag, ab dem die Mitgliedschaft wieder läuft, mitgeteilt und steht in seinen eigenen Finanzen. Wird eine geplante Pause abgesagt oder kann sie an ihrem Tag nicht beginnen, wird das ebenfalls mitgeteilt. Der Tarifwechsel einer Person zeigt den Namen, den jetzigen und den neuen Tarif, jeweils mit Preis.
 
 **Siehe auch:** [Ein Mitglied einladen](#ein-mitglied-einladen)
 

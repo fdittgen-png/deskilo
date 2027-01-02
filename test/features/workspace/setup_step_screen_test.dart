@@ -8,12 +8,13 @@
 // language, the ID is copied, and a personal invitation is minted and
 // shared. Every page is one column on a phone and two panes when wide.
 import 'package:deskilo/core/backend/backend_settings.dart';
+import 'package:deskilo/core/links/web_app_address.dart';
 import 'package:deskilo/core/share/text_sharer.dart';
 import 'package:deskilo/features/workspace/application/grant_member_essentials.dart';
 import 'package:deskilo/features/workspace/domain/invite_uri.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_step_screen.dart';
-import 'package:deskilo/features/workspace/presentation/widgets/invite_sheet.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/invitation_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -174,9 +175,13 @@ void main() {
       String expected(String language) => buildInvitationMessage(
         workspace: repo.workspaces.first,
         code: 'GOODCODE22',
-        role: InviteRole.user,
         languageCode: language,
-        target: container.read(activeBackendProvider).value,
+        link: InviteUriCodec.webLink(
+          webApp: container.read(webAppAddressProvider),
+          code: 'GOODCODE22',
+          role: InviteRole.user,
+          target: container.read(activeBackendProvider).value,
+        ),
       );
       expect(_message(tester), expected('en'));
 
@@ -218,8 +223,9 @@ void main() {
         'invite',
         repo: repo,
         extra: [
-          textSharerProvider.overrideWithValue((text) async {
+          textSharingProvider.overrideWithValue((text) async {
             shared.add(text);
+            return TextShareOutcome.shared;
           }),
         ],
       );

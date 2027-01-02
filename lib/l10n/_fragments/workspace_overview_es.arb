@@ -15,7 +15,7 @@
   "overviewOverdueTitle": "Cobros vencidos",
   "overviewOverdueBasis": "{count, plural, one{1 factura vencida; {unknown} sin vencimiento probado y {held} en suspenso, aparte} other{{count} facturas vencidas; {unknown} sin vencimiento probado y {held} en suspenso, aparte}}",
   "overviewOverdueDefinition": "Lo que los miembros aún deben de facturas emitidas pasado su vencimiento probado, tras abonos, pagos parciales y pérdidas, según las reglas de recordatorio. Una factura sin vencimiento probado, o en suspenso, se cuenta aparte y no entra en el importe.",
-  "overviewMembershipsDefinition": "Las personas activas con un plan superior a 0 o una membresía del estudio en curso, cada una contada una vez. Quien está en pausa o se ha ido no cuenta, ni tampoco una membresía que no ha empezado o que ha terminado. El número de personas de al lado incluye a todas las que están activas.",
+  "overviewMembershipsDefinition": "Las personas activas con un plan superior a 0 o una membresía en curso, cada una contada una vez. Quien está en pausa o se ha ido no cuenta, ni tampoco una membresía que no ha empezado o que ha terminado. El número de personas de al lado incluye a todas las que están activas.",
   "overviewCurrentState": "Cifra de hoy: no se guarda historial para un periodo pasado.",
   "overviewPendingActions": "En espera de una decisión",
   "overviewPendingActionsDefinition": "Las solicitudes que los validadores del espacio aún no han decidido y las personas que piden unirse, hoy.",

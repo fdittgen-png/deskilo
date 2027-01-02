@@ -29558,11 +29558,96 @@
       }
     }
   },
+  "eventMemberJoinAdmin": "New member: {name}, who becomes an administrator",
+  "@eventMemberJoinAdmin": {
+    "description": "A request to join with the code of an administrator.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "eventMemberJoinOf": "New member: {name}",
   "@eventMemberJoinOf": {
     "description": "Shown as a line in event lines (events): the person who asks to join or was brought in. Placeholders: {name} (String).",
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberLeft": "{count, plural, =0{{name} left.} one{{name} left. {count} booking was still ahead.} other{{name} left. {count} bookings were still ahead.}}",
+  "@eventMemberLeft": {
+    "description": "The notice in the feed; count is how many bookings were ahead on leaving.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {}
+    }
+  },
+  "eventMemberPauseAsked": "Asked: a pause of the membership of {name} from {from}, active again on {until}.",
+  "@eventMemberPauseAsked": {
+    "description": "A pause that waits for a decision or was refused.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberPauseAskedOpen": "Asked: a pause of the membership of {name} from {from} until it is resumed.",
+  "@eventMemberPauseAskedOpen": {
+    "description": "A pause without a last day that waits for a decision or was refused.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberPauseCalledOff": "The pause of the membership of {name} planned from {from} does not take place.",
+  "@eventMemberPauseCalledOff": {
+    "description": "The entry of a planned pause that was called off or refused before its first day.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberPaused": "The membership of {name} is paused from {from} and active again on {until}.",
+  "@eventMemberPaused": {
+    "description": "The entry of a pause that applies or is planned.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberPausedOpen": "The membership of {name} is paused from {from} until it is resumed.",
+  "@eventMemberPausedOpen": {
+    "description": "The entry of a pause without a last day.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
         "type": "String"
       }
     }
@@ -30411,6 +30496,10 @@
   "eventTypeMemberJoin": "New member",
   "@eventTypeMemberJoin": {
     "description": "Shown as a text in event labels (events)."
+  },
+  "eventTypeMemberLeft": "Member left",
+  "@eventTypeMemberLeft": {
+    "description": "The type name of the notice that a member left, in the feed."
   },
   "eventTypeMemberRolesLeft": "Roles left without their person",
   "@eventTypeMemberRolesLeft": {
@@ -42425,11 +42514,29 @@
   "@invitationCheckFailed": {
     "description": "Shown as a text in invitation join panel (workspace)."
   },
+  "invitationCodeTemplate": "Hi{firstName}! You're invited to join \"{workspaceName}\" on DesKilo.\n\n1. Download the app:\n{downloadUrl}\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n{workspaceId}\n\nIf the app does not find the code, scan the QR code we show you: it also names our server.\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at {workspaceName}!",
+  "@invitationCodeTemplate": {
+    "description": "Invitation message of an installation that knows no web address: the code and how to type it, no link. firstName is '' or ' Name'.",
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      },
+      "workspaceName": {
+        "type": "String"
+      },
+      "workspaceId": {
+        "type": "String"
+      },
+      "downloadUrl": {
+        "type": "String"
+      }
+    }
+  },
   "invitationContinue": "Continue to this workspace",
   "@invitationContinue": {
     "description": "Shown as a text in invitation join panel (workspace)."
   },
-  "invitationDefaultTemplate": "Hi{firstName}! You're invited to join our coworking space \"{workspaceName}\" on DesKilo.\n\n1. Download the app:\n{downloadUrl}\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n{workspaceId}\n(invitation link: {inviteLink})\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at {workspaceName}!",
+  "invitationDefaultTemplate": "Hi{firstName}! You're invited to join \"{workspaceName}\" on DesKilo.\n\nOpen this address in your browser, then create your account or sign in:\n{inviteLink}\n\nOr use the app on your phone:\n\n1. Download the app:\n{downloadUrl}\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n{workspaceId}\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at {workspaceName}!",
   "@invitationDefaultTemplate": {
     "description": "Default invitation message; firstName is '' or ' Name'",
     "placeholders": {
@@ -42510,6 +42617,27 @@
       }
     }
   },
+  "invitationPlanAgreed": "Your plan: {share}, at the price agreed with you",
+  "@invitationPlanAgreed": {
+    "description": "Before joining: the plan where a price was agreed with the person.",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationPlanMonth": "Your plan: {share}, {amount} a month",
+  "@invitationPlanMonth": {
+    "description": "Before joining: the plan the person begins with and its price for a month. The amount arrives formatted.",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "invitationReviewButton": "Review invitation",
   "@invitationReviewButton": {
     "description": "Shown as a text in onboarding join form (workspace)."
@@ -42577,6 +42705,15 @@
       }
     }
   },
+  "invitationTypeCode": "open the DesKilo app, choose \"Join a workspace\" and type the code {code}",
+  "@invitationTypeCode": {
+    "description": "Stands in a business's own invitation message in the place of the invitation link where the installation knows no web address. {code} is the personal code, never a count.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "invitationUnknownAnswer": "The server gave an answer this version of the app cannot read. Nothing was changed.",
   "@invitationUnknownAnswer": {
     "description": "Shown as a text in invitation join panel (workspace)."
@@ -42605,6 +42742,10 @@
   "@inviteAlsoProdTitle": {
     "description": "Shown as a title in invite sheet (workspace)."
   },
+  "inviteAnother": "Invite somebody else",
+  "@inviteAnother": {
+    "description": "A quiet button below an invitation that was made: empties the form for the next person, who gets a code of their own."
+  },
   "inviteCreateFailed": "Could not create the invitation. Check your connection and try again.",
   "@inviteCreateFailed": {
     "description": "Shown as the error under a field in workspace code screen (workspace), and 1 other place."
@@ -42620,6 +42761,26 @@
   "inviteLastNameLabel": "Last name (optional)",
   "@inviteLastNameLabel": {
     "description": "Shown as the label of a field in invite sheet (workspace)."
+  },
+  "inviteMadeCodeLabel": "Invitation code",
+  "@inviteMadeCodeLabel": {
+    "description": "Label over the code of an invitation that was just made; a copy button stands beside the code."
+  },
+  "inviteMadeMessageLabel": "Message to send",
+  "@inviteMadeMessageLabel": {
+    "description": "Label over the message of an invitation that was just made; a copy button stands beside the message."
+  },
+  "inviteMadeNote": "The invitation is ready. Its code is for one person and works once.",
+  "@inviteMadeNote": {
+    "description": "Shown above the code and the message of an invitation that was just made."
+  },
+  "inviteMakeOnly": "Make the code without sending it",
+  "@inviteMakeOnly": {
+    "description": "A quiet button in the window of an invitation: makes the personal code and shows it with the message, without opening another app."
+  },
+  "inviteNotShared": "This device cannot share a text. Copy the message and send it yourself.",
+  "@inviteNotShared": {
+    "description": "Shown in the window of an invitation when the device has no way to share a text; the message to copy stands below it."
   },
   "inviteOwnerNote": "There is no owner invite — only an owner can grant ownership, in Members & plans.",
   "@inviteOwnerNote": {
@@ -46536,6 +46697,27 @@
   "itemPriceNotSold": "Not sold",
   "@itemPriceNotSold": {
     "description": "In the place of the price of an item the business does not sell"
+  },
+  "joinRequestPlanAgreed": "They will be on the plan {share}, at the price agreed with them.",
+  "@joinRequestPlanAgreed": {
+    "description": "Under a request to join: the plan where a price was agreed.",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "joinRequestPlanMonth": "They will be on the plan {share}, {amount} a month.",
+  "@joinRequestPlanMonth": {
+    "description": "Under a request to join, for whoever accepts: the plan and its price. The amount arrives formatted.",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "journalBlocked": "These kinds of entry have no account yet: {roles}.",
   "@journalBlocked": {
@@ -54965,6 +55147,14 @@
   "@meStartedProfile": {
     "description": "#3545 Getting started: the step done by a name and a photo on the profile."
   },
+  "meStartedProfileName": "Add your name",
+  "@meStartedProfileName": {
+    "description": "First step of a new account when the photo is there and only the name is missing."
+  },
+  "meStartedProfilePhoto": "Add your photo",
+  "@meStartedProfilePhoto": {
+    "description": "First step of a new account when the name is known and only the photo is missing."
+  },
   "meStartedSpace": "Find a place",
   "@meStartedSpace": {
     "description": "#3545 Getting started: the step done by joining or asking to join a place."
@@ -55367,6 +55557,24 @@
       }
     }
   },
+  "memberChangeNewPlan": "New plan: {plan}",
+  "@memberChangeNewPlan": {
+    "description": "Changing the plan of one person; plan is the share with its price.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "memberChangePresentPlan": "Present plan: {plan}",
+  "@memberChangePresentPlan": {
+    "description": "Changing the plan of one person; plan is the share with its price.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
   "memberCoOwnerChip": "Co-owner",
   "@memberCoOwnerChip": {
     "description": "Members-list chip for an active co-owner"
@@ -55431,6 +55639,51 @@
   "memberKioskLabel": "Kiosk",
   "@memberKioskLabel": {
     "description": "Subtitle chip of a kiosk device account in the members list (0043)"
+  },
+  "memberLeftFree": "{count, plural, one{Free {count} booking} other{Free {count} bookings}}",
+  "@memberLeftFree": {
+    "description": "The action that frees the coming bookings of who left.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memberLeftFreeBody": "{count, plural, one{{name} still has {count} booking ahead, on {date}. It is cancelled and its place is free again.} other{{name} still has {count} bookings ahead, the last one on {date}. They are cancelled and their places are free again.}}",
+  "@memberLeftFreeBody": {
+    "description": "The question; date is the day of the last coming booking.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {},
+      "date": {}
+    }
+  },
+  "memberLeftFreeTitle": "Free the coming bookings?",
+  "@memberLeftFreeTitle": {
+    "description": "The title of the question before they are freed."
+  },
+  "memberLeftFreed": "{count, plural, one{{count} booking was freed.} other{{count} bookings were freed.}}",
+  "@memberLeftFreed": {
+    "description": "Said after all were freed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memberLeftFreedPartly": "{freed, plural, =0{No booking was freed.} one{{freed} booking was freed.} other{{freed} bookings were freed.}} {kept, plural, one{{kept} booking was not and can be opened in the calendar.} other{{kept} bookings were not and can be opened in the calendar.}}",
+  "@memberLeftFreedPartly": {
+    "description": "Said when some could not be freed.",
+    "placeholders": {
+      "freed": {
+        "type": "int"
+      },
+      "kept": {
+        "type": "int"
+      }
+    }
   },
   "memberMakeAdmin": "Give the Administrator role",
   "@memberMakeAdmin": {
@@ -57910,6 +58163,27 @@
       },
       "left": {
         "type": "int"
+      }
+    }
+  },
+  "myMembershipPaused": "Your membership is paused from {from} and active again on {until}.",
+  "@myMembershipPaused": {
+    "description": "The member’s own finances: the pause with its days.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "myMembershipPausedOpen": "Your membership is paused from {from} until it is resumed.",
+  "@myMembershipPausedOpen": {
+    "description": "The member’s own finances: a pause without a last day.",
+    "placeholders": {
+      "from": {
+        "type": "String"
       }
     }
   },
@@ -62349,7 +62623,7 @@
   "@overviewLayoutSaved": {
     "description": "#2583 C2 overview layout"
   },
-  "overviewMembershipsDefinition": "The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.",
+  "overviewMembershipsDefinition": "The active people with a plan above 0 or a running membership, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.",
   "@overviewMembershipsDefinition": {
     "description": "#2583 the overview's own figures"
   },
@@ -64375,7 +64649,7 @@
   "@paymentsPendingTag": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
   },
-  "pendingApprovalBody": "You have joined {workspace}. An administrator must approve your membership before you can use the workspace — you will get access as soon as they confirm.",
+  "pendingApprovalBody": "You have asked to join {workspace}. An administrator has not decided yet. You can use the workspace as soon as your request is accepted.",
   "@pendingApprovalBody": {
     "description": "Shown as a text in pending approval screen (workspace). Placeholders: {workspace} (String).",
     "placeholders": {
@@ -67433,6 +67707,15 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
+  "privacyEraseLeft": "Erase my data at {name}",
+  "@privacyEraseLeft": {
+    "description": "The row that erases the person in a business they have left.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "privacyEraseNamed": "Leave {business} and erase my data",
   "@privacyEraseNamed": {
     "description": "Privacy & data: the row that leaves one business and erases the person's data there; business is its name.",
@@ -67511,6 +67794,14 @@
   "privacyIntro": "Your data is never tracked or sold, and is readable only by the roles the rules below name; where it is hosted is in this installation's privacy notice. These are your rights under the GDPR — each one is a button.",
   "@privacyIntro": {
     "description": "#719 - privacy & data"
+  },
+  "privacyLeftIntro": "Who has left sees what is kept and can erase it.",
+  "@privacyLeftIntro": {
+    "description": "Under the title of the businesses one has left."
+  },
+  "privacyLeftTitle": "Businesses you have left",
+  "@privacyLeftTitle": {
+    "description": "The page of one’s own data: the businesses one has left."
   },
   "privacyNoticeController": "Controller: {name} — {contact}",
   "@privacyNoticeController": {
@@ -115068,6 +115359,15 @@
   "@workspaceAddressMissing": {
     "description": "Workspace settings: in place of the address printed on documents, when the business gave none"
   },
+  "workspaceCodeChangeEnds": "Every printed QR code and every message sent so far with the ID {code} stops working. Personal invitations keep working.",
+  "@workspaceCodeChangeEnds": {
+    "description": "Question before the ID of the workspace is changed: what stops working. {code} is the present ID, never a count.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "workspaceCodeCopied": "Copied",
   "@workspaceCodeCopied": {
     "description": "Shown as the text in workspace code screen (workspace), and 1 other place."
@@ -115076,7 +115376,7 @@
   "@workspaceCodeCopy": {
     "description": "Shown as the text in workspace code screen (workspace), and 1 other place."
   },
-  "workspaceCodeDemoNoQr": "In the Demo, this code joins nobody. Your own workspace shows the QR code your coworkers scan.",
+  "workspaceCodeDemoNoQr": "In the Demo, this code joins nobody. Your own workspace shows the QR code that people scan to join.",
   "@workspaceCodeDemoNoQr": {
     "description": "#4879 the workspace code page in the Demo: in place of the QR code, which would name a real server with a code that exists only in the Demo"
   },
@@ -115084,7 +115384,7 @@
   "@workspaceCodeEdit": {
     "description": "Shown as the title in workspace code screen (workspace), and 1 other place."
   },
-  "workspaceCodeExplainer": "Coworkers scan this QR code — or type the ID — to join this workspace.",
+  "workspaceCodeExplainer": "Whoever scans this QR code — or types the ID — asks to join this workspace.",
   "@workspaceCodeExplainer": {
     "description": "Shown as the text in workspace code screen (workspace), and 1 other place."
   },

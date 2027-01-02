@@ -242,7 +242,7 @@ You want to look around before you commit to anything. The demo is a made-up spa
 
 **Audience:** Everyone
 
-You were given a workspace ID, a QR code or an invitation message, and you want in. You ask to join as a member, and an administrator lets you in.
+You were given a workspace ID, a QR code or an invitation message, and you want in. You ask to join as a member, and an administrator lets you in. Before you join, the app shows the plan you begin with and its price for a month, where the business charges one. Whoever accepts you reads the same, and whether you become an administrator.
 
 <p><img src="images/user-start-join.en.b8fa17aa9.jpg" width="280"></p>
 
@@ -427,7 +427,7 @@ You belong to several businesses and want your own order. Hearts, groups, stars 
 - Until you move a place yourself, the list shows the places you used last first. Your first move keeps the order you see and turns it into **My order**.
 - In **My order**, hold a place for a second to drag it, or use **Move up** and **Move down** in its menu.
 - Tap a group's name to fold it. Groups you made can be renamed or deleted from their menu; **Favorites** and **Other** are always there.
-- **Leave this place** stands at the end of its menu. You stop being a member; bookings, invoices and messages stay with the business. Owners hand the business over first.
+- **Leave this place** stands at the end of its menu. You stop being a member; bookings, invoices and messages stay with the business. Whoever manages the members reads that you left and how many bookings are still ahead; the bookings stay until somebody there frees them. Owners hand the business over first.
 
 **See also:** [Profiles: one account, several spaces](#profiles-one-account-several-spaces) · [Erase my data](#erase-my-data)
 
@@ -2554,6 +2554,7 @@ You want to leave a workspace and have your data erased.
 - It cancels your open bookings and deletes the messages you sent in this business. Messages from person to person, outside any business, stay until you delete them. Past bookings stay as the business's occupancy record.
 - Your profile is cleared when nothing else of yours needs it. It stays while you are a member of another business, also a paused one, while a request to join waits for its answer, or while you have access to invoices. Before you erase, the question names what it stays for.
 - To be gone everywhere, erase your data in each business, also where your membership is paused. The last one clears the profile.
+- Who has left sees what is kept and can erase it: **Privacy & data** in Me lists the businesses you have left, until the erasure.
 - If you belong to several businesses and leave one that is not open, you stay signed in and in the business you have open. If you leave the open one, or your only one, you are signed out.
 - What this device kept of the business you leave goes with it, also a running timer and times that were not saved yet. Save them first if the business should have them.
 - Accounting records stay for the legal retention period, by identifier and not by name.
@@ -6233,7 +6234,7 @@ You want people to find your space and ask to join. The **Workspace ID & QR** sc
 
 1. Open [Workspace ID & QR](https://fdittgen-png.github.io/deskilo/#/workspace-code). The **Member invite** tab is shown.
 2. Tap **Copy ID** to paste the ID anywhere, or **Share as PNG** to print or post the QR code.
-3. To choose an ID people can remember, tap **Change workspace ID**, type 4 to 20 letters or digits and tap **Save**.
+3. To choose an ID people can remember, open the menu of the page, choose **Change workspace ID** and confirm: printed QR codes and messages with the old ID stop working. Then type 4 to 20 letters or digits and tap **Save**.
 
 **Good to know**
 
@@ -6281,7 +6282,7 @@ You want to send a friendly, ready-made invitation instead of a bare code.
 2. Fill in **First name (optional)**, **Last name (optional)** and the phone number if you want.
 3. Under **Roles on arrival**, tap any role this person should receive when they join.
 4. Pick the **Message language**.
-5. Send it with **WhatsApp**, **SMS** or **Share…**.
+5. Send it with **WhatsApp**, **SMS** or **Share…**. The code and the message stay in the window, each with a button to copy, until you close it; **Make the code without sending it** shows them without sending.
 
 **Good to know**
 
@@ -8697,6 +8698,7 @@ A newcomer waits for your decision, or a member takes a break, and you want the 
 - Pausing is for owners and keeps all history.
 - A member who left shows **Exited**, and cannot be paused.
 - A pause and a share change count in whole months, from the first month whose first day is on or after their date; nothing is prorated. A month already invoiced keeps what its invoice says; a change counts from the first month not yet invoiced. A month paused on its first day owes no subscription fee and includes no half-days; a pause starting on the 15th leaves that month charged in full and frees the next. A member's **Plan** tab lists the scheduled changes with the months they charge and free, and the first statement a share change shows on. When you change a plan, choose **As soon as possible** or **From the first of a month**; a pause takes the day it starts and, if known, the day the member is **Active again on**. Before you apply, the task says what the change means in money and how many bookings fall in the freed months; a date that cannot be taken is refused with the earliest one.
+- A pause is told to the member with its first day and the day the membership is active again, and stands in their own finances. A planned pause that is called off or cannot begin on its day is told as well. Changing the plan of one person shows their name, the present plan and the new one, each with its price.
 
 **See also:** [Invite a member](#invite-a-member)
 

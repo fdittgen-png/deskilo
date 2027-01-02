@@ -210,6 +210,7 @@ const Map<EventType, _Event> _eventTypes = {
   EventType.purchaseHoldEnded: _notice,
   EventType.partyLinkRequested: _Condition('linkRequests'),
   EventType.memberRolesLeft: _notice,
+  EventType.memberLeft: _notice,
   EventType.sessionBooked: _notice,
   EventType.sessionReminder: _notice,
   EventType.sessionPlaceOffered: _Condition('placeOffers'),

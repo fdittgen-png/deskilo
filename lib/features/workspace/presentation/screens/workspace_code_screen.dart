@@ -20,11 +20,14 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/qr_png.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/invite_uri.dart';
 import '../../providers/workspace_providers.dart';
+import '../widgets/code_change_question.dart';
 import '../widgets/invite_sheet.dart';
 
 /// Owner surface (#88): role-scoped invites. Every invite is bound to a
@@ -72,10 +75,26 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
     });
   }
 
+  /// The lines of the page's menu; none while the page shows no ID of the business ([ownId]).
+  List<PageMoreEntry> _menuOf(AppLocalizations l10n, {required bool ownId}) => [
+    if (ownId)
+      PageMoreEntry(
+        key: const ValueKey('workspace-code-edit'),
+        label: l10n.workspaceCodeEdit,
+        onSelected: () => unawaited(_editCode(context)),
+      ),
+  ];
+
+  /// Changes the ID of the business, after the question what that ends.
   Future<void> _editCode(BuildContext context) async {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
+    final goesOn = await showAppDialog<bool>(
+      context: context,
+      builder: (_) => CodeChangeQuestion(code: workspace.inviteCode),
+    );
+    if (goesOn != true || !context.mounted) return;
     final controller = TextEditingController(text: workspace.inviteCode);
     final code = await showAppDialog<String>(
       context: context,
@@ -186,6 +205,13 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
     return Scaffold(
       appBar: pageBar(context,
         title: l10n.workspaceCodeTitle,
+        actions: [
+          // it ends what is printed and sent, so it stands apart from what people come here for
+          PageMoreMenu(
+            key: const ValueKey('workspace-code-more'),
+            entries: _menuOf(l10n, ownId: !isAdminInvite && payload != null),
+          ),
+        ],
       ),
       body: Center(
         child: SingleChildScrollView(
@@ -265,38 +291,15 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: AppSpacing.lg),
-              // #4879 -- the two buttons wrap on a phone instead of running past its edge
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: AppSpacing.md,
-                runSpacing: AppSpacing.sm,
-                children: [
-                  OutlinedButton.icon(
-                    key: const ValueKey('workspace-code-copied'),
-                    onPressed: () async {
-                      await Clipboard.setData(ClipboardData(text: code));
-                      if (!context.mounted) return;
-                      AppSnack.success(
-                        context,
-                        l10n.workspaceCodeCopied,
-                      );
-                    },
-                    icon: const Icon(Icons.copy),
-                    label: Text(
-                      l10n.workspaceCodeCopy,
-                    ),
-                  ),
-                  if (!isAdminInvite) ...[
-                    FilledButton.icon(
-                      key: const ValueKey('workspace-code-edit'),
-                      onPressed: () => _editCode(context),
-                      icon: const Icon(Icons.edit),
-                      label: Text(
-                        l10n.workspaceCodeEdit,
-                      ),
-                    ),
-                  ],
-                ],
+              OutlinedButton.icon(
+                key: const ValueKey('workspace-code-copied'),
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: code));
+                  if (!context.mounted) return;
+                  AppSnack.success(context, l10n.workspaceCodeCopied);
+                },
+                icon: const Icon(Icons.copy),
+                label: Text(l10n.workspaceCodeCopy),
               ),
               const SizedBox(height: AppSpacing.md),
               _ShareImageButton(demo: demo, onPressed: () => _sharePng(context, code, payload)), // recorder-key-exempt: its button carries workspace-code-share-png
@@ -316,7 +319,7 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
               // Personal invitation (0049): a ready-made explanation of
               // download → account → join, over WhatsApp, SMS, or any
               // share target, in the invitee's language.
-              FilledButton.tonalIcon(
+              FilledButton.icon(
                 key: const ValueKey('invite-someone'),
                 onPressed: () => showInviteSheet(
                   context,

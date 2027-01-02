@@ -413,6 +413,7 @@ const Set<String> demoOverriddenProviders = {
   'typedFileSaverProvider',
   'fileSharerProvider',
   'textSharerProvider',
+  'textSharingProvider',
   'linkLauncherProvider',
   // #1564 — the backend services that are not repositories, and every
   // per-device preference.
@@ -457,6 +458,7 @@ const Set<String> outwardEdgeProviders = {
   'typedFileSaverProvider',
   'fileSharerProvider',
   'textSharerProvider',
+  'textSharingProvider',
   'linkLauncherProvider',
   'pushConnectorProvider',
   'pushEndpointRepositoryProvider',

@@ -19,11 +19,13 @@ import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/ids/request_id.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/state/settled_value.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/calendar_days.dart';
 import '../../core/time/clock.dart';
 import '../../core/ui/adaptive/task_choice.dart';
 import '../../core/ui/adaptive/task_surface.dart';
+import '../../core/ui/app_snack.dart';
 import '../../core/ui/date_field.dart';
 import '../../core/ui/form_choice_controls.dart';
 import '../../features/money/providers/money_providers.dart';
@@ -34,6 +36,7 @@ import '../../features/workspace/providers/member_term_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/app_localizations.dart';
 import 'member_batch_change.dart';
+import 'member_plan.dart';
 import 'member_terms_view.dart';
 
 /// Opens the task that applies [change] to [members]; a [ChangePlan] asks
@@ -131,11 +134,46 @@ class _MemberChangeTaskState extends ConsumerState<_MemberChangeTask> {
     ref
       ..invalidate(workspaceMembersProvider)
       ..invalidate(memberTermChangesProvider);
+    // One person's plan is done in this window: what became of it is said as it closes, no list is left to be closed.
+    if (widget.change is ChangePlan && widget.members.length == 1) {
+      final result = results.values.firstOrNull;
+      if (result != null && const {MemberChangeOutcome.applied, MemberChangeOutcome.scheduled, MemberChangeOutcome.held}.contains(result.outcome)) {
+        final said = _outcomeText(context.l10n, appFormatOf(context), result);
+        AppSnack.success(context, said);
+        Navigator.of(context).pop();
+        return;
+      }
+    }
     setState(() {
       _running = false;
       _results = results;
     });
   }
+
+  /// [share] with what it costs a month, as the bands of the business price it; the share alone while no fee is known.
+  String _planText(AppLocalizations l, AppFormat format, int share) {
+    if (share == 0) return l.planNone;
+    final fee = planFeeOf(ref.watch(feeBandsProvider).settled ?? const [], share); // empty-ok: no price is said before the bands are read
+    final currency = ref.watch(currentWorkspaceProvider).settled?.currencyCode;
+    return switch (fee) {
+      BandFee(:final cents) when currency != null => l.planLevelMonth(
+        format.ratePercent(share),
+        format.moneyIn(currency).formatMinor(cents),
+      ),
+      _ => format.ratePercent(share),
+    };
+  }
+
+  /// Who the change is about and the plan they have: one line each, before the choice.
+  List<Widget> _person(AppLocalizations l, AppFormat format, Member member, String? name) => [
+    Text(name ?? '', key: const ValueKey('member-change-name'), style: Theme.of(context).textTheme.titleMedium),
+    if (widget.change is ChangePlan)
+      Text(
+        l.memberChangePresentPlan(_planText(l, format, member.subscriptionPct)),
+        key: const ValueKey('member-change-present'),
+      ),
+    const SizedBox(height: AppSpacing.md),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -162,6 +200,7 @@ class _MemberChangeTaskState extends ConsumerState<_MemberChangeTask> {
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (results == null && single != null) ..._person(l, format, single, names[single.id]),
           if (results == null) ...switch (change) {
             ChangePlan() => _planFields(l, format, offered, earliest),
             PauseMembers() => _pauseFields(l, today),
@@ -347,8 +386,10 @@ class _MemberChangeTaskState extends ConsumerState<_MemberChangeTask> {
     final lines = <String>[
       ...switch (widget.change) {
         ChangePlan() => [
-          if (_draft.share case final pct?)
+          if (_draft.share case final pct?) ...[
+            l.memberChangeNewPlan(_planText(l, format, pct)),
             memberShareText(l, format, pct, _draft.month ?? earliest, invoiced),
+          ],
         ],
         PauseMembers() => [
           memberPauseMoneyText(

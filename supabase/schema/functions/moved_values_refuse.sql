@@ -13,7 +13,7 @@ begin
              'field', m.first,
              'label', p_labels -> m.first,
              'changed_at', m.note -> 'at',
-             'changed_by', case when cardinality(public.member_profile_purposes(p_workspace_id, (m.note ->> 'by')::uuid)) > 0
+             'changed_by', case when 'community' = any (public.member_profile_purposes(p_workspace_id, (m.note ->> 'by')::uuid))
                                 then nullif(public.account_display_name((m.note ->> 'by')::uuid), '') end,
              'also', m.also))
              || jsonb_build_object('now', p_row -> m.first) order by m.place)

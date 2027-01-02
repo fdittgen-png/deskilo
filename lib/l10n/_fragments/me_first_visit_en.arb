@@ -79,5 +79,13 @@
         "type": "String"
       }
     }
+  },
+  "meStartedProfilePhoto": "Add your photo",
+  "@meStartedProfilePhoto": {
+    "description": "First step of a new account when the name is known and only the photo is missing."
+  },
+  "meStartedProfileName": "Add your name",
+  "@meStartedProfileName": {
+    "description": "First step of a new account when the photo is there and only the name is missing."
   }
 }

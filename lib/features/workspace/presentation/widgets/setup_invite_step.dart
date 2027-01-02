@@ -16,6 +16,7 @@ import '../../../../core/backend/backend_settings.dart';
 import '../../../../core/l10n/app_language.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/language_words.dart';
+import '../../../../core/links/web_app_address.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -26,6 +27,7 @@ import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/invite_uri.dart';
 import '../../domain/workspace.dart';
 import '../../providers/business_server_providers.dart';
+import 'invitation_text.dart';
 import 'invite_sheet.dart';
 
 class SetupInviteStep extends ConsumerStatefulWidget {
@@ -74,6 +76,12 @@ class _SetupInviteStepState extends ConsumerState<SetupInviteStep> {
       role: InviteRole.user,
       target: target,
     );
+    final link = InviteUriCodec.webLink(
+      webApp: ref.watch(webAppAddressProvider),
+      code: code,
+      role: InviteRole.user,
+      target: target,
+    );
     return SetupStepLayout(
       form: _InviteForm(workspace: workspace, code: code, payload: payload),
       preview: ValueListenableBuilder<String?>(
@@ -86,9 +94,8 @@ class _SetupInviteStepState extends ConsumerState<SetupInviteStep> {
             message: () => buildInvitationMessage(
               workspace: workspace,
               code: code,
-              role: InviteRole.user,
               languageCode: language,
-              target: target,
+              link: link,
             ),
           );
         },

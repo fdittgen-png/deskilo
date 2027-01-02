@@ -1,0 +1,176 @@
+{
+  "@@locale": "en",
+  "invitationPlanMonth": "Your plan: {share}, {amount} a month",
+  "@invitationPlanMonth": {
+    "description": "Before joining: the plan the person begins with and its price for a month. The amount arrives formatted.",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationPlanAgreed": "Your plan: {share}, at the price agreed with you",
+  "@invitationPlanAgreed": {
+    "description": "Before joining: the plan where a price was agreed with the person.",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "joinRequestPlanMonth": "They will be on the plan {share}, {amount} a month.",
+  "@joinRequestPlanMonth": {
+    "description": "Under a request to join, for whoever accepts: the plan and its price. The amount arrives formatted.",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "joinRequestPlanAgreed": "They will be on the plan {share}, at the price agreed with them.",
+  "@joinRequestPlanAgreed": {
+    "description": "Under a request to join: the plan where a price was agreed.",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberJoinAdmin": "New member: {name}, who becomes an administrator",
+  "@eventMemberJoinAdmin": {
+    "description": "A request to join with the code of an administrator.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberPaused": "The membership of {name} is paused from {from} and active again on {until}.",
+  "@eventMemberPaused": {
+    "description": "The entry of a pause that applies or is planned.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberPausedOpen": "The membership of {name} is paused from {from} until it is resumed.",
+  "@eventMemberPausedOpen": {
+    "description": "The entry of a pause without a last day.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberPauseAsked": "Asked: a pause of the membership of {name} from {from}, active again on {until}.",
+  "@eventMemberPauseAsked": {
+    "description": "A pause that waits for a decision or was refused.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberPauseAskedOpen": "Asked: a pause of the membership of {name} from {from} until it is resumed.",
+  "@eventMemberPauseAskedOpen": {
+    "description": "A pause without a last day that waits for a decision or was refused.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "myMembershipPaused": "Your membership is paused from {from} and active again on {until}.",
+  "@myMembershipPaused": {
+    "description": "The member’s own finances: the pause with its days.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "myMembershipPausedOpen": "Your membership is paused from {from} until it is resumed.",
+  "@myMembershipPausedOpen": {
+    "description": "The member’s own finances: a pause without a last day.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "memberChangePresentPlan": "Present plan: {plan}",
+  "@memberChangePresentPlan": {
+    "description": "Changing the plan of one person; plan is the share with its price.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "memberChangeNewPlan": "New plan: {plan}",
+  "@memberChangeNewPlan": {
+    "description": "Changing the plan of one person; plan is the share with its price.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyLeftTitle": "Businesses you have left",
+  "@privacyLeftTitle": {
+    "description": "The page of one’s own data: the businesses one has left."
+  },
+  "privacyLeftIntro": "Who has left sees what is kept and can erase it.",
+  "@privacyLeftIntro": {
+    "description": "Under the title of the businesses one has left."
+  },
+  "privacyEraseLeft": "Erase my data at {name}",
+  "@privacyEraseLeft": {
+    "description": "The row that erases the person in a business they have left.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberPauseCalledOff": "The pause of the membership of {name} planned from {from} does not take place.",
+  "@eventMemberPauseCalledOff": {
+    "description": "The entry of a planned pause that was called off or refused before its first day.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  }
+}

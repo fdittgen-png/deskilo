@@ -1,0 +1,20 @@
+{
+  "@@locale": "fr",
+  "invitationPlanMonth": "Votre formule : {share}, {amount} par mois",
+  "invitationPlanAgreed": "Votre formule : {share}, au prix convenu avec vous",
+  "joinRequestPlanMonth": "La personne aura la formule {share}, {amount} par mois.",
+  "joinRequestPlanAgreed": "La personne aura la formule {share}, au prix convenu avec elle.",
+  "eventMemberJoinAdmin": "Nouveau membre : {name}, qui devient administrateur",
+  "eventMemberPaused": "L’adhésion de {name} est en pause à partir du {from} et reprend le {until}.",
+  "eventMemberPausedOpen": "L’adhésion de {name} est en pause à partir du {from}, jusqu’à sa reprise.",
+  "eventMemberPauseAsked": "Demandé : une pause de l’adhésion de {name} à partir du {from}, avec reprise le {until}.",
+  "eventMemberPauseAskedOpen": "Demandé : une pause de l’adhésion de {name} à partir du {from}, jusqu’à sa reprise.",
+  "myMembershipPaused": "Votre adhésion est en pause à partir du {from} et reprend le {until}.",
+  "myMembershipPausedOpen": "Votre adhésion est en pause à partir du {from}, jusqu’à sa reprise.",
+  "memberChangePresentPlan": "Formule actuelle : {plan}",
+  "memberChangeNewPlan": "Nouvelle formule : {plan}",
+  "privacyLeftTitle": "Entreprises que vous avez quittées",
+  "privacyLeftIntro": "Qui est parti voit ce qui est conservé et peut l’effacer.",
+  "privacyEraseLeft": "Effacer mes données chez {name}",
+  "eventMemberPauseCalledOff": "La pause de l’adhésion de {name} prévue à partir du {from} n’a pas lieu."
+}

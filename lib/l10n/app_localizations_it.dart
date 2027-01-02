@@ -22139,8 +22139,50 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventMemberJoinAdmin(String name) {
+    return 'Nuovo membro: $name, che diventa amministratore';
+  }
+
+  @override
   String eventMemberJoinOf(String name) {
     return 'Nuovo membro: $name';
+  }
+
+  @override
+  String eventMemberLeft(int count, Object name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name non è più membro. Restavano $count prenotazioni future.',
+      one: '$name non è più membro. Restava $count prenotazione futura.',
+      zero: '$name non è più membro.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventMemberPauseAsked(String name, String from, String until) {
+    return 'Richiesto: una pausa dell’iscrizione di $name dal $from, con ripresa il $until.';
+  }
+
+  @override
+  String eventMemberPauseAskedOpen(String name, String from) {
+    return 'Richiesto: una pausa dell’iscrizione di $name dal $from, fino alla ripresa.';
+  }
+
+  @override
+  String eventMemberPauseCalledOff(String name, String from) {
+    return 'La pausa dell’iscrizione di $name prevista dal $from non ha luogo.';
+  }
+
+  @override
+  String eventMemberPaused(String name, String from, String until) {
+    return 'L’iscrizione di $name è in pausa dal $from e riprende il $until.';
+  }
+
+  @override
+  String eventMemberPausedOpen(String name, String from) {
+    return 'L’iscrizione di $name è in pausa dal $from, fino alla ripresa.';
   }
 
   @override
@@ -22636,6 +22678,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypeMemberJoin => 'Nuovo membro';
+
+  @override
+  String get eventTypeMemberLeft => 'Un membro è uscito';
 
   @override
   String get eventTypeMemberRolesLeft => 'Ruoli rimasti senza la loro persona';
@@ -32167,6 +32212,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Impossibile controllare l’invito — stato non aggiornato. Non è cambiato nulla; riprovi.';
 
   @override
+  String invitationCodeTemplate(
+    String firstName,
+    String workspaceName,
+    String workspaceId,
+    String downloadUrl,
+  ) {
+    return 'Salve$firstName! È invitato a unirsi a «$workspaceName» su DesKilo.\n\n1. Scarichi l\'app:\n$downloadUrl\n\n2. La apra, crei il suo account (e-mail + password) e acceda.\n\n3. Scelga «Unirsi a uno spazio» e inserisca il suo codice d\'invito personale:\n$workspaceId\n\nSe l\'app non trova il codice, scansioni il codice QR che Le mostriamo: indica anche il nostro server.\n\nSuggerimento: copi semplicemente questo intero messaggio e lo incolli nell\'app — il codice viene rilevato automaticamente. Il suo codice è personale, monouso e valido per 14 giorni.\n\nA presto da $workspaceName!';
+  }
+
+  @override
   String get invitationContinue => 'Continua verso questo spazio';
 
   @override
@@ -32177,7 +32232,7 @@ class AppLocalizationsIt extends AppLocalizations {
     String downloadUrl,
     String inviteLink,
   ) {
-    return 'Salve$firstName! È invitato a unirsi al nostro spazio di coworking «$workspaceName» su DesKilo.\n\n1. Scarichi l\'app:\n$downloadUrl\n\n2. La apra, crei il suo account (e-mail + password) e acceda.\n\n3. Scelga «Unirsi a uno spazio» e inserisca il suo codice d\'invito personale:\n$workspaceId\n(link d\'invito: $inviteLink)\n\nSuggerimento: copi semplicemente questo intero messaggio e lo incolli nell\'app — il codice viene rilevato automaticamente. Il suo codice è personale, monouso e valido per 14 giorni.\n\nA presto da $workspaceName!';
+    return 'Salve$firstName! È invitato a unirsi a «$workspaceName» su DesKilo.\n\nApra questo indirizzo nel suo browser, poi crei il suo account o acceda:\n$inviteLink\n\nOppure usi l\'app sul suo telefono:\n\n1. Scarichi l\'app:\n$downloadUrl\n\n2. La apra, crei il suo account (e-mail + password) e acceda.\n\n3. Scelga «Unirsi a uno spazio» e inserisca il suo codice d\'invito personale:\n$workspaceId\n\nSuggerimento: copi semplicemente questo intero messaggio e lo incolli nell\'app — il codice viene rilevato automaticamente. Il suo codice è personale, monouso e valido per 14 giorni.\n\nA presto da $workspaceName!';
   }
 
   @override
@@ -32219,6 +32274,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String invitationPaused(String workspace) {
     return 'La sua adesione a $workspace è sospesa. Solo un amministratore dello spazio può riprenderla.';
+  }
+
+  @override
+  String invitationPlanAgreed(String share) {
+    return 'Il suo piano: $share, al prezzo concordato con lei';
+  }
+
+  @override
+  String invitationPlanMonth(String share, String amount) {
+    return 'Il suo piano: $share, $amount al mese';
   }
 
   @override
@@ -32270,6 +32335,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String invitationTypeCode(String code) {
+    return 'apra l\'app DesKilo, scelga «Unirsi a uno spazio» e digiti il codice $code';
+  }
+
+  @override
   String get invitationUnknownAnswer =>
       'Il server ha dato una risposta che questa versione dell’app non sa leggere. Non è cambiato nulla.';
 
@@ -32295,6 +32365,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get inviteAlsoProdTitle => 'Dare anche accesso allo spazio reale';
 
   @override
+  String get inviteAnother => 'Invitare un\'altra persona';
+
+  @override
   String get inviteCreateFailed =>
       'Impossibile creare l\'invito. Controlli la connessione e riprovi.';
 
@@ -32306,6 +32379,23 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get inviteLastNameLabel => 'Cognome (facoltativo)';
+
+  @override
+  String get inviteMadeCodeLabel => 'Codice d\'invito';
+
+  @override
+  String get inviteMadeMessageLabel => 'Messaggio da inviare';
+
+  @override
+  String get inviteMadeNote =>
+      'L\'invito è pronto. Il suo codice è per una sola persona e vale una volta.';
+
+  @override
+  String get inviteMakeOnly => 'Creare il codice senza inviarlo';
+
+  @override
+  String get inviteNotShared =>
+      'Questo dispositivo non può condividere un testo. Copi il messaggio e lo invii Lei.';
 
   @override
   String get inviteOwnerNote =>
@@ -35357,6 +35447,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get itemPriceNotSold => 'Non in vendita';
+
+  @override
+  String joinRequestPlanAgreed(String share) {
+    return 'La persona avrà il piano $share, al prezzo concordato con lei.';
+  }
+
+  @override
+  String joinRequestPlanMonth(String share, String amount) {
+    return 'La persona avrà il piano $share, $amount al mese.';
+  }
 
   @override
   String journalBlocked(String roles) {
@@ -41542,6 +41642,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meStartedProfile => 'Aggiunga il suo nome e la sua foto';
 
   @override
+  String get meStartedProfileName => 'Aggiunga il suo nome';
+
+  @override
+  String get meStartedProfilePhoto => 'Aggiunga la sua foto';
+
+  @override
   String get meStartedSpace => 'Trovare un posto';
 
   @override
@@ -41824,6 +41930,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String memberChangeNewPlan(String plan) {
+    return 'Nuovo piano: $plan';
+  }
+
+  @override
+  String memberChangePresentPlan(String plan) {
+    return 'Piano attuale: $plan';
+  }
+
+  @override
   String get memberCoOwnerChip => 'Comproprietario';
 
   @override
@@ -41873,6 +41989,64 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get memberKioskLabel => 'Chiosco';
+
+  @override
+  String memberLeftFree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Libera $count prenotazioni',
+      one: 'Libera $count prenotazione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memberLeftFreeBody(int count, Object name, Object date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$name ha ancora $count prenotazioni future, l’ultima il $date. Vengono annullate e i posti tornano liberi.',
+      one:
+          '$name ha ancora $count prenotazione futura, il $date. Viene annullata e il posto torna libero.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberLeftFreeTitle => 'Liberare le prossime prenotazioni?';
+
+  @override
+  String memberLeftFreed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prenotazioni sono state liberate.',
+      one: '$count prenotazione è stata liberata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memberLeftFreedPartly(int freed, int kept) {
+    String _temp0 = intl.Intl.pluralLogic(
+      freed,
+      locale: localeName,
+      other: '$freed prenotazioni sono state liberate.',
+      one: '$freed prenotazione è stata liberata.',
+      zero: 'Nessuna prenotazione è stata liberata.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      kept,
+      locale: localeName,
+      other:
+          '$kept prenotazioni non sono state liberate e si possono aprire nel calendario.',
+      one:
+          '$kept prenotazione non è stata liberata e si può aprire nel calendario.',
+    );
+    return '$_temp0 $_temp1';
+  }
 
   @override
   String get memberMakeAdmin => 'Dai il ruolo Amministratore';
@@ -43753,6 +43927,16 @@ class AppLocalizationsIt extends AppLocalizations {
       one: '$left rimasta',
     );
     return '$_temp0 questo mese: $_temp1, $_temp2';
+  }
+
+  @override
+  String myMembershipPaused(String from, String until) {
+    return 'La sua iscrizione è in pausa dal $from e riprende il $until.';
+  }
+
+  @override
+  String myMembershipPausedOpen(String from) {
+    return 'La sua iscrizione è in pausa dal $from, fino alla ripresa.';
   }
 
   @override
@@ -47073,7 +47257,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get overviewMembershipsDefinition =>
-      'Le persone attive con un piano superiore a 0 o un abbonamento dello studio in corso, ciascuna contata una volta. Chi è in pausa o se n\'è andato non conta, e nemmeno un abbonamento non ancora iniziato o terminato. Il numero di persone accanto comprende tutte quelle attive.';
+      'Le persone attive con un piano superiore a 0 o un abbonamento in corso, ciascuna contata una volta. Chi è in pausa o se n\'è andato non conta, e nemmeno un abbonamento non ancora iniziato o terminato. Il numero di persone accanto comprende tutte quelle attive.';
 
   @override
   String get overviewMoreFigures => 'Altre cifre';
@@ -48612,7 +48796,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String pendingApprovalBody(String workspace) {
-    return 'Si è unito a $workspace. Un amministratore deve approvare la sua adesione prima che Lei possa usare lo spazio — avrà accesso appena confermata.';
+    return 'Ha chiesto di unirsi a $workspace. Un amministratore non ha ancora deciso. Potrà usare lo spazio appena la sua richiesta sarà accettata.';
   }
 
   @override
@@ -51000,6 +51184,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Annulla le sue prenotazioni, elimina i suoi messaggi in quell’attività e cancella il suo profilo quando nient’altro ne ha bisogno. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).';
 
   @override
+  String privacyEraseLeft(String name) {
+    return 'Cancella i miei dati presso $name';
+  }
+
+  @override
   String privacyEraseNamed(String business) {
     return 'Lasciare $business e cancellare i miei dati';
   }
@@ -51058,6 +51247,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get privacyIntro =>
       'I suoi dati non vengono mai tracciati né venduti e sono leggibili solo dai ruoli indicati dalle regole qui sotto; dove sono ospitati è indicato nell\'informativa privacy di questa installazione. Questi sono i suoi diritti secondo il GDPR — ognuno è un pulsante.';
+
+  @override
+  String get privacyLeftIntro =>
+      'Chi è andato via vede ciò che è conservato e può cancellarlo.';
+
+  @override
+  String get privacyLeftTitle => 'Attività che ha lasciato';
 
   @override
   String privacyNoticeController(String name, String contact) {
@@ -88882,6 +89078,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ancora nessun indirizzo. Il proprietario lo inserisce in Identità legale.';
 
   @override
+  String workspaceCodeChangeEnds(String code) {
+    return 'Ogni codice QR stampato e ogni messaggio già inviato con l\'ID $code smette di funzionare. Gli inviti personali restano validi.';
+  }
+
+  @override
   String get workspaceCodeCopied => 'Copiato';
 
   @override
@@ -88889,14 +89090,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get workspaceCodeDemoNoQr =>
-      'Nella demo questo codice non fa entrare nessuno. Il Suo spazio di lavoro mostra il codice QR che i coworker scansionano.';
+      'Nella demo questo codice non fa entrare nessuno. Il Suo spazio di lavoro mostra il codice QR che si scansiona per unirsi.';
 
   @override
   String get workspaceCodeEdit => 'Cambia l\'ID dello spazio';
 
   @override
   String get workspaceCodeExplainer =>
-      'I coworker scansionano questo codice QR — o digitano l\'ID — per unirsi a questo spazio.';
+      'Chi scansiona questo codice QR — o digita l\'ID — chiede di unirsi a questo spazio.';
 
   @override
   String get workspaceCodeHint => '4–20 lettere o cifre, univoco';

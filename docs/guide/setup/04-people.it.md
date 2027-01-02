@@ -153,7 +153,7 @@ Vuole scegliere come le persone raggiungono il suo spazio e chi le fa entrare. E
 
 **Passaggi**
 
-1. Apra [ID dello spazio e QR](app:/workspace-code). Scelga un ID che le persone possano ricordare con **Cambia l'ID dello spazio**: da 4 a 20 lettere o cifre, unico in tutto DesKilo.
+1. Apra [ID dello spazio e QR](app:/workspace-code). Scelga un ID che le persone possano ricordare con **Cambia l'ID dello spazio** nel menu della pagina: da 4 a 20 lettere o cifre, unico in tutto DesKilo.
 2. Per una persona precisa, tocchi **Invita qualcuno**. Compili il nome, spunti **Ruoli all'arrivo** se deve ricevere un ruolo, scelga la **Lingua del messaggio** e invii.
 3. Quando qualcuno chiede di partecipare, la sua riga in [Membri e piani](app:/members) riporta **In attesa**. La apra e scelga **Approva l'adesione** o **Rifiuta l'adesione**.
 
@@ -193,7 +193,7 @@ Vuole un invito che suoni come il suo spazio, nella lingua di chi lo riceve. Ogn
 | `{firstName}` `{lastName}` `{phone}` | Ciò che ha digitato in **Invita qualcuno**. Vuoto se non ha digitato nulla. |
 | `{workspaceName}` | Il nome del suo spazio. |
 | `{workspaceId}` | Il codice d’invito personale di questo messaggio (non l’ID pubblico dello spazio). |
-| `{inviteLink}` | Un link che apre l’app sul server giusto con il codice già inserito. |
+| `{inviteLink}` | Un indirizzo web che apre l’app in qualsiasi browser, sul server giusto con il codice già inserito. Dove non è noto alcun indirizzo web, dice come digitare il codice. |
 | `{downloadUrl}` | La pagina dell’app nello store. |
 | `{role}` | Il ruolo offerto dall’invito, nella lingua del messaggio. |
 

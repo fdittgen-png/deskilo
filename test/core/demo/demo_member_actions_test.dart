@@ -167,6 +167,18 @@ void main() {
     });
   }
 
+  test('a pause without a rule applies or is planned, and one entry tells the member its days', () async {
+    open(DemoPersona.admin);
+    final spaces = fixture.workspaces;
+    final id = ordinary().id;
+    final today = spaces.termToday;
+    final from = DateTime(today.year, today.month, today.day + 10);
+    await spaces.scheduleMemberPause(id, from, DateTime(today.year, today.month, today.day + 20), 'r-plain');
+    final told = fixture.events.events.where((e) => e.type == EventType.memberStatusChange && e.subjectMemberId == id);
+    expect(told.single.status, EventStatus.applied);
+    expect(told.single.payload['until'], isNotNull);
+  });
+
   test('a change of status is confirmed for nobody who waits: the request stays open and is declined', () async {
     const confirmed = {EventType.memberStatusChange};
     open(DemoPersona.admin, confirmed: confirmed);

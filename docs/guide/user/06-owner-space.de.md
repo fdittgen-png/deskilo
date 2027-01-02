@@ -230,7 +230,7 @@ Sie möchten, dass Menschen Ihren Space finden und den Beitritt anfragen. Der Bi
 
 1. Öffnen Sie [Workspace-ID & QR](app:/workspace-code). Der Tab **Mitglieder-Einladung** ist geöffnet.
 2. Tippen Sie auf **ID kopieren**, um die ID irgendwo einzufügen, oder auf **Als PNG teilen**, um den QR-Code zu drucken oder zu veröffentlichen.
-3. Um eine einprägsame ID zu wählen, tippen Sie auf **Workspace-ID ändern**, geben 4 bis 20 Buchstaben oder Ziffern ein und tippen auf **Speichern**.
+3. Um eine einprägsame ID zu wählen, öffnen Sie das Menü der Seite, wählen **Workspace-ID ändern** und bestätigen: Gedruckte QR-Codes und Nachrichten mit der alten ID funktionieren dann nicht mehr. Geben Sie danach 4 bis 20 Buchstaben oder Ziffern ein und tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
@@ -278,7 +278,7 @@ Sie möchten eine freundliche, fertige Einladung schicken statt eines nackten Co
 2. Füllen Sie **Vorname (optional)**, **Nachname (optional)** und, wenn Sie möchten, die Telefonnummer aus.
 3. Tippen Sie unter **Rollen bei der Ankunft** auf jede Rolle, die diese Person beim Beitritt erhalten soll.
 4. Wählen Sie die **Sprache der Nachricht**.
-5. Senden Sie sie mit **WhatsApp**, **SMS** oder **Teilen…**.
+5. Senden Sie sie mit **WhatsApp**, **SMS** oder **Teilen…**. Der Code und die Nachricht bleiben im Fenster stehen, jeweils mit einem Knopf zum Kopieren, bis Sie es schließen; **Code erstellen, ohne ihn zu senden** zeigt sie, ohne zu senden.
 
 **Gut zu wissen**
 

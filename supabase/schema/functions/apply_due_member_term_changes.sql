@@ -37,6 +37,12 @@ begin
       end if;
       update public.member_term_changes set state = 'refused', reason = v_reason
        where id = v_c.id and state = 'scheduled';
+      begin
+        perform public.tell_pause_called_off(v_c.id, null);
+      exception when others then
+        if public.maintenance_run_ends(sqlstate) then raise; end if;
+        raise log 'the pause % was refused and its entry not written (%)', v_c.id, sqlstate;
+      end;
       v_state := 'refused';
     end;
     if v_state in ('applied', 'refused') then v_n := v_n + 1; end if;

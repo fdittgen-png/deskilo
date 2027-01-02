@@ -86,7 +86,7 @@ begin
              'label', case c when 'vat_rate_id' then (select r.label from public.vat_rates r where r.id = v_row.vat_rate_id)
                              when 'category_id' then v_row.category end,
              'changed_at', v_row.value_changes -> c -> 'at',
-             'changed_by', case when cardinality(public.member_profile_purposes(p_workspace_id, (v_row.value_changes -> c ->> 'by')::uuid)) > 0
+             'changed_by', case when 'community' = any (public.member_profile_purposes(p_workspace_id, (v_row.value_changes -> c ->> 'by')::uuid))
                                 then nullif(public.account_display_name((v_row.value_changes -> c ->> 'by')::uuid), '') end))
              || jsonb_build_object('now', v_now -> c) order by array_position(v_columns, c))
     into v_moved

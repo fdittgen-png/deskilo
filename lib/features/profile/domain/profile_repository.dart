@@ -89,6 +89,9 @@ abstract class ProfileRepository {
   /// #1915 — my requests, in every space, newest first.
   Future<List<RightsRequest>> fetchMyRightsRequests();
 
+  /// The businesses I have left and have not had erased; none on a server that does not answer this yet.
+  Future<List<LeftBusiness>> fetchMyLeftBusinesses();
+
   /// #1915 — what erasing my membership of [workspaceId] would do.
   Future<ErasurePreview> previewMyErasure(String workspaceId);
 

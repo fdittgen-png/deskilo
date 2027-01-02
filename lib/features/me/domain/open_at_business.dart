@@ -16,7 +16,7 @@ class OpenAtBusiness {
   /// The booked places and sessions still to come, up to the day [until]; null when that is not known.
   final CountedThings? places;
 
-  /// The last day the bookings were asked for.
+  /// The day of the last booking found; where there is none, the last day the bookings were asked for.
   final DateTime? until;
 
   /// The invoices still owed; null when that is not known.

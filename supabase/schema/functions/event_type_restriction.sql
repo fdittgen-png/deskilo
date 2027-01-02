@@ -7,6 +7,7 @@ CREATE OR REPLACE FUNCTION public.event_type_restriction(p_type text)
 AS $function$
   select case p_type
     when 'privacy_incident' then 'managePrivacy'
+    when 'member_left' then 'manageMembers'
     when 'payment_attempt_unreadable' then 'viewFinances'
   end;
 $function$

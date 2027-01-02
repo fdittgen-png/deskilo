@@ -202,6 +202,28 @@ void main() {
     },
   );
 
+  testWidgets('the plan and its price stand in the review before the press; without a plan nothing does', (tester) async {
+    InvitationAnswer valid(Map<String, Object?> plan) =>
+        InvitationAnswer.fromJson({'state': 'valid', 'workspace_name': 'Joined Space', 'requires_approval': true, ...plan});
+    final repo = _Repo()
+      ..invitationAnswers['GOODCODE22'] = valid({'plan_pct': 100, 'plan_month_minor': 25000, 'currency_code': 'EUR'});
+    final router = await _pump(tester, repo);
+    await _openJoin(tester, router);
+    await _review(tester, 'GOODCODE22');
+    final row = find.byKey(const ValueKey('invitation-plan'));
+    expect(find.descendant(of: row, matching: find.textContaining('100')), findsOneWidget);
+    expect(find.descendant(of: row, matching: find.textContaining('250')), findsOneWidget);
+    expect(repo.joinByInvitationCalls, 0);
+
+    // a server from before, or a business that charges no plan
+    await tester.tap(find.byKey(const ValueKey('invitation-cancel')));
+    await tester.pump();
+    repo.invitationAnswers['GOODCODE22'] = valid(const {});
+    await _review(tester, 'GOODCODE22');
+    expect(find.byKey(const ValueKey('invitation-join')), findsOneWidget);
+    expect(row, findsNothing);
+  });
+
   final refusals = {
     InvitationState.expired: 'invitation-expired',
     InvitationState.revoked: 'invitation-revoked',
@@ -411,23 +433,24 @@ void main() {
     },
   );
 
-  testWidgets(
-    'an invitation link opened from outside selects Join with the link '
-    'in the field, out of the location, and joins nothing',
-    (tester) async {
-      final repo = _Repo();
-      final router = await _pump(tester, repo);
-      await router.routeInformationProvider.didPushRouteInformation(
-        RouteInformation(
-          uri: Uri.parse('deskilo://join?role=user&code=GOODCODE22'),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(router.state.uri.toString(), '/onboarding?join=1');
-      expect(_field(tester), 'deskilo://join?role=user&code=GOODCODE22');
-      expect(repo.previewCalls + repo.joinByInvitationCalls, 0);
-    },
-  );
+  // the link of the app, and the address of the web app an invitation holds
+  for (final address in ['deskilo://join', '/join']) {
+    testWidgets(
+      'an invitation opened from outside at $address selects Join with the '
+      'link in the field, out of the location, and joins nothing',
+      (tester) async {
+        final repo = _Repo();
+        final router = await _pump(tester, repo);
+        await router.routeInformationProvider.didPushRouteInformation(
+          RouteInformation(uri: Uri.parse('$address?role=user&code=GOODCODE22')),
+        );
+        await tester.pumpAndSettle();
+        expect(router.state.uri.toString(), '/onboarding?join=1');
+        expect(_field(tester), 'deskilo://join?role=user&code=GOODCODE22');
+        expect(repo.previewCalls + repo.joinByInvitationCalls, 0);
+      },
+    );
+  }
 
   for (final locale in ['en', 'fr', 'de', 'es', 'it']) {
     testWidgets('$locale: the review speaks the language', (tester) async {

@@ -6,8 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/backend/backend_settings.dart';
 import '../../../../core/l10n/app_language.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/l10n/language_words.dart';
 import '../../../../core/links/link_launcher.dart';
+import '../../../../core/links/web_app_address.dart';
 import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/share/text_sharer.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -21,80 +21,18 @@ import '../../../../core/ui/phone_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../profile/domain/personal_info.dart';
 import '../../application/assign_role.dart';
-import '../../domain/invitation_message.dart';
 import '../../domain/invite_uri.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
+import 'invitation_text.dart';
+import 'invite_made.dart';
 import 'invite_roles_picker.dart';
 
-/// The five help/app languages, by endonym — the invitee reads the
-/// message, so the sender picks THEIR language, defaulting to the app's.
-const inviteLanguages = <String, String>{
-  'en': 'English',
-  'fr': 'Français',
-  'de': 'Deutsch',
-  'es': 'Español',
-  'it': 'Italiano',
-};
-
-/// Builds the invitation text for [languageCode] (0049): the workspace's
-/// custom template when set — its {tag}s filled — otherwise the localized
-/// built-in message explaining download → account → join.
-///
-/// [monospaceCode] wraps the code in WhatsApp's ```…``` monospace markers
-/// (#318) so it renders as a visually distinct code; [InviteUriCodec.
-/// extractCode] strips them back out when the whole message is pasted into
-/// the join field. The caller has waited for the words of [languageCode].
-String buildInvitationMessage({
-  required Workspace workspace,
-  required String code,
-  required InviteRole role,
-  required String languageCode,
-  String firstName = '',
-  String lastName = '',
-  String phone = '',
-  bool monospaceCode = false,
-  BackendEndpoint? target,
-}) {
-  // #1652 — with [target], the link names the server it was issued on.
-  final link = InviteUriCodec.encode(code: code, role: role, target: target);
-  final shownCode = monospaceCode ? '```$code```' : code;
-  final l10n = wordsInMemory(languageCode);
-  // #486 — the chosen language's own template wins; the legacy single
-  // template is the fallback for every language; else the built-in.
-  final perLocale =
-      ((workspace.invitationTemplates[languageCode] as String?) ?? '')
-          .trim();
-  final template = perLocale.isNotEmpty
-      ? perLocale
-      : workspace.invitationTemplate.trim();
-  if (template.isEmpty) {
-    return l10n.invitationDefaultTemplate(
-      firstName.isEmpty ? '' : ' $firstName',
-      workspace.name,
-      shownCode,
-      StoreLinks.downloadLine,
-      link,
-    );
-  }
-  return fillInvitationTemplate(template, {
-    'firstName': firstName,
-    'lastName': lastName,
-    'phone': phone,
-    'workspaceName': workspace.name,
-    'workspaceId': shownCode,
-    'inviteLink': link,
-    'downloadUrl': StoreLinks.downloadLine,
-    'role': role == InviteRole.admin
-        ? (l10n.inviteRoleAdmin)
-        : (l10n.inviteRoleMember),
-  });
-}
-
 /// Opens the invite sheet for the current invite tab (member or admin).
-/// Every send mints its own personal, single-use invitation code (#319)
-/// — the workspace ID is never what an invitation carries. [asTask]
+/// Every person gets their own personal, single-use invitation code (#319)
+/// — the workspace ID is never what an invitation carries. What was made
+/// stays in the window until the person closes it. [asTask]
 /// (#3618): the same form as a short task, a dialog at the desk.
 Future<void> showInviteSheet(
   BuildContext context, {
@@ -163,6 +101,15 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
   /// #2085 — the workspace's own roles the person holds on arrival.
   Set<String> _roleKeys = const {};
 
+  /// The invitation this window made; every way to send it sends this one.
+  MadeInvitation? _made;
+
+  /// Whether a code is being made: a second press makes no second code.
+  bool _making = false;
+
+  /// Whether the device could not share the message the last time.
+  bool _notShared = false;
+
   /// #486 — the WORKSPACE's configured language is the default; the
   /// sender still overrides per send. Null = not yet touched → resolved
   /// at build (workspace language, else the app's).
@@ -197,11 +144,25 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
     super.dispose();
   }
 
+  /// The invitation of this window, made at the first press and shown from
+  /// then on. Null when none could be made (already traced + said).
+  Future<MadeInvitation?> _invitation() async {
+    if (_made case final made?) return made;
+    if (_making) return null;
+    _making = true;
+    final made = await _mint();
+    _making = false;
+    if (!mounted) return null;
+    setState(() => _made = made);
+    // The code is made: closing the window loses nothing that was typed.
+    if (made != null) TaskSession.maybeOf(context)?.completed();
+    return made;
+  }
+
   /// Mints a fresh personal, single-use invitation (#319) and composes
-  /// the message around its code. Every send button mints its own code —
-  /// a code is one person's, for one join, in the role of this sheet.
-  /// Null when minting failed (already traced + snackbarred).
-  Future<String?> _composeWithFreshCode({required bool monospace}) async {
+  /// the message around its code: one person's, for one join, in the role
+  /// of this sheet. Null when minting failed (already traced + snackbarred).
+  Future<MadeInvitation?> _mint() async {
     final l10n = context.l10n;
     final language = _language ?? _defaultLanguage(context);
     // As they stand at the tap: the fields stay open while the language is fetched and the code is made.
@@ -239,17 +200,42 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
       return null;
     }
     if (!mounted || code == null) return null;
-    return buildInvitationMessage(
-      workspace: widget.workspace,
+    final link = InviteUriCodec.webLink(
+      webApp: ref.read(webAppAddressProvider),
       code: code!,
       role: widget.role,
-      languageCode: language,
-      firstName: firstName,
-      lastName: lastName,
-      phone: phone,
-      monospaceCode: monospace,
       target: target,
     );
+    String message({required bool monospace}) => buildInvitationMessage(
+      workspace: widget.workspace,
+      code: code!,
+      languageCode: language,
+      invitee: Invitee(role: widget.role, firstName: firstName, lastName: lastName, phone: phone),
+      monospaceCode: monospace,
+      link: link,
+    );
+    return MadeInvitation(
+      code: code!,
+      message: message(monospace: false),
+      whatsappMessage: message(monospace: true),
+    );
+  }
+
+  /// Empties the form for the next person, who gets a code of their own and
+  /// nothing that was chosen for the one before: no role, no production.
+  void _another() {
+    setState(() {
+      _made = null;
+      _notShared = false;
+      _alsoProd = false;
+      _roleKeys = const {};
+      _phoneError = null;
+      _language = null;
+      for (final field in [_firstName, _lastName, _phone, _phoneCountry]) {
+        field.clear();
+      }
+    });
+    TaskSession.maybeOf(context)?.completed();
   }
 
   /// #2085 — a new member's invitation can carry roles; an Administrator
@@ -271,17 +257,29 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
     final problem = entry.extension.isNotEmpty && entry.isValidated
         ? context.l10n.phoneExtensionNoMessage
         : phoneProblemText(context.l10n, entry);
-    setState(() => _phoneError = problem);
+    _sayAboutPhone(problem);
     return problem == null ? entry : null;
   }
 
+  /// Shows [problem] at the phone number; null takes away what stood there.
+  void _sayAboutPhone(String? problem) => setState(() => _phoneError = problem);
+
+  /// Keeps what was chosen in the form; what is null stays as it is.
+  void _choose({bool? alsoProd, Set<String>? roleKeys, String? language}) => setState(() {
+    _alsoProd = alsoProd ?? _alsoProd;
+    _roleKeys = roleKeys ?? _roleKeys;
+    _language = language ?? _language;
+  });
+
+  /// Opens another app with the message of the invitation; the window stays.
   Future<void> _send(
     Uri Function(String message) uriOf, {
     required bool monospace,
   }) async {
     final l10n = context.l10n;
-    final message = await _composeWithFreshCode(monospace: monospace);
-    if (message == null || !mounted) return;
+    final made = await _invitation();
+    if (made == null || !mounted) return;
+    final message = monospace ? made.whatsappMessage : made.message;
     final opened = await ref.read(linkLauncherProvider)(uriOf(message));
     if (!mounted) return;
     if (!opened) {
@@ -294,7 +292,6 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
         l10n.inviteSendFailed,
       );
     }
-    if (mounted) Navigator.of(context).pop();
   }
 
   Future<void> _whatsapp() async {
@@ -319,11 +316,12 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
     );
   }
 
+  /// Shares the message, and keeps whether the device could.
   Future<void> _share() async {
-    final message = await _composeWithFreshCode(monospace: false);
-    if (message == null || !mounted) return;
-    await ref.read(textSharerProvider)(message);
-    if (mounted) Navigator.of(context).pop();
+    final made = await _invitation();
+    if (made == null || !mounted) return;
+    final outcome = await ref.read(textSharingProvider)(made.message);
+    if (mounted) setState(() => _notShared = outcome == TextShareOutcome.notPossible);
   }
 
   @override
@@ -331,6 +329,35 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
     final l10n = context.l10n;
     // Held while the sheet is open, so the buttons find the server of the business already read.
     ref.watch(businessServerProvider(widget.workspace.id));
+    final made = _made;
+    return SheetShell(
+      title: l10n.inviteSectionTitle,
+      children: [
+        const SizedBox(height: AppSpacing.md),
+        if (made == null) ..._form(context) else InviteMadePart(made: made, notShared: _notShared),
+        const SizedBox(height: AppSpacing.md),
+        _ways(l10n),
+        const SizedBox(height: AppSpacing.sm),
+        if (made == null)
+          TextButton(
+            key: const ValueKey('invite-make'),
+            onPressed: _invitation,
+            child: Text(l10n.inviteMakeOnly),
+          )
+        // a member's own record is handed over to one person only
+        else if (widget.memberId == null)
+          TextButton(
+            key: const ValueKey('invite-another'),
+            onPressed: _another,
+            child: Text(l10n.inviteAnother),
+          ),
+      ],
+    );
+  }
+
+  /// Who is invited, and in which language: what an invitation is made of.
+  List<Widget> _form(BuildContext context) {
+    final l10n = context.l10n;
     final selected =
         _language ?? _defaultLanguage(context);
     // Only a DEV workspace that HAS a twin can offer the choice: joining
@@ -342,10 +369,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
             .contains(WorkspaceFeature.memberEnvironments) &&
         widget.workspace.pairId.isNotEmpty &&
         widget.workspace.env.isDevelopment;
-    return SheetShell(
-      title: l10n.inviteSectionTitle,
-      children: [
-        const SizedBox(height: AppSpacing.md),
+    return [
         Row(children: [
           Expanded(
             child: AppTextField(
@@ -375,7 +399,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
           fieldKey: 'invite-phone',
           error: _phoneError,
           onChanged: () {
-            if (_phoneError != null) setState(() => _phoneError = null);
+            if (_phoneError != null) _sayAboutPhone(null);
           },
         ),
         if (canChooseEnvironments) ...[
@@ -383,7 +407,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
           AppSwitchRow(
             key: const ValueKey('invite-also-prod'),
             value: _alsoProd,
-            onChanged: (value) => setState(() => _alsoProd = value),
+            onChanged: (value) => _choose(alsoProd: value),
             title: l10n.inviteAlsoProdTitle,
             subtitle: l10n.inviteAlsoProdSubtitle,
           ),
@@ -392,7 +416,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
           InviteRolesPicker(
             key: const ValueKey('invite-roles-picker'),
             selected: _roleKeys,
-            onChanged: (keys) => setState(() => _roleKeys = keys),
+            onChanged: (keys) => _choose(roleKeys: keys),
           ),
         const SizedBox(height: AppSpacing.md),
         Text(
@@ -411,10 +435,13 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
               ),
           ],
           selected: selected,
-          onSelected: (language) => setState(() => _language = language),
+          onSelected: (language) => _choose(language: language),
         ),
-        const SizedBox(height: AppSpacing.md),
-        Row(children: [
+    ];
+  }
+
+  /// The ways an invitation goes out: WhatsApp, a text message, the device's share window.
+  Widget _ways(AppLocalizations l10n) => Row(children: [
           Expanded(
             child: OutlinedButton.icon(
               key: const ValueKey('invite-whatsapp'),
@@ -441,8 +468,5 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
               label: Text(l10n.libraryShare),
             ),
           ),
-        ]),
-      ],
-    );
-  }
+        ]);
 }

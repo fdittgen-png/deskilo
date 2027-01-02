@@ -162,6 +162,8 @@ insert into listed (sig, reason) values
    'callable by the service role only: confirms the request a command just recorded, and says whether it did'),
   ('stuck_decision_events(uuid,uuid)',
    'callable by the service role only: the requests of people without a login, each with whether the given member may decide it'),
+  ('tell_pause_called_off(uuid,uuid)',
+   'for other server functions only, answers nothing: takes back the request that waits for a pause that was called off, and asks whether the member was told already'),
   ('unchosen_plan_people(uuid)',
    'callable by the service role only: whether a change of somebody''s share is on record; no event is returned'),
   ('unchosen_plans_clear_v1(uuid,text,uuid[])',

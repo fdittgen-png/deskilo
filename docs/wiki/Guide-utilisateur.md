@@ -242,7 +242,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 **Public:** Tout le monde
 
-On vous a donné un identifiant d'espace, un QR code ou un message d'invitation, et vous voulez entrer. Vous demandez à rejoindre l'espace comme membre, et un administrateur vous accepte.
+On vous a donné un identifiant d'espace, un QR code ou un message d'invitation, et vous voulez entrer. Vous demandez à rejoindre l'espace comme membre, et un administrateur vous accepte. Avant votre adhésion, l'application montre la formule avec laquelle vous commencez et son prix mensuel, si l'entreprise en facture une. La personne qui vous accepte lit la même chose, et si vous devenez administrateur.
 
 <p><img src="images/user-start-join.fr.b8fa17aa9.jpg" width="280"></p>
 
@@ -427,7 +427,7 @@ Vous appartenez à plusieurs entreprises et voulez votre propre ordre. Les cœur
 - Tant que vous n'avez déplacé aucun lieu, les lieux utilisés en dernier sont en tête. Votre premier déplacement garde l'ordre que vous voyez et en fait **Mon ordre**.
 - Dans **Mon ordre**, maintenez un lieu appuyé une seconde pour le faire glisser, ou utilisez **Monter** et **Descendre** dans son menu.
 - Touchez le nom d'un groupe pour le replier. Les groupes que vous avez créés peuvent être renommés ou supprimés depuis leur menu ; **Favoris** et **Autres** sont toujours là.
-- **Quitter ce lieu** se trouve à la fin du menu d'un lieu. Vous cessez d'être membre ; les réservations, les factures et les messages restent dans l'entreprise. Les propriétaires transmettent d'abord l'entreprise.
+- **Quitter ce lieu** se trouve à la fin du menu d'un lieu. Vous cessez d'être membre ; les réservations, les factures et les messages restent dans l'entreprise. Les personnes qui gèrent les membres lisent que vous êtes parti et combien de réservations sont encore à venir ; les réservations restent jusqu'à ce que quelqu'un les libère. Les propriétaires transmettent d'abord l'entreprise.
 
 **Voir aussi:** [Profils : un compte, plusieurs espaces](#profils--un-compte-plusieurs-espaces) · [Effacer mes données](#effacer-mes-données)
 
@@ -2554,6 +2554,7 @@ Vous voulez quitter un espace et faire effacer vos données.
 - Cela annule vos réservations en cours et supprime les messages que vous avez envoyés dans cette entreprise. Les messages de personne à personne, hors de toute entreprise, restent jusqu'à ce que vous les supprimiez. Les réservations passées restent comme registre d'occupation de l'entreprise.
 - Votre profil est effacé quand rien d'autre n'en a besoin. Il reste tant que vous êtes membre d'une autre entreprise, même en pause, tant qu'une demande d'adhésion attend sa réponse ou tant que vous avez accès à des factures. Avant d'effacer, la question indique pourquoi il reste.
 - Pour disparaître partout, effacez vos données dans chaque entreprise, même là où votre adhésion est en pause. La dernière efface le profil.
+- Qui est parti voit ce qui est conservé et peut l'effacer : **Confidentialité et données** dans Moi liste les entreprises que vous avez quittées, jusqu'à l'effacement.
 - Si vous appartenez à plusieurs entreprises et en quittez une qui n'est pas ouverte, vous restez connecté et dans l'entreprise que vous avez ouverte. Si vous quittez celle qui est ouverte, ou la seule que vous ayez, vous êtes déconnecté.
 - Ce que cet appareil gardait de l'entreprise quittée disparaît avec elle, y compris un chronomètre en marche et des temps pas encore enregistrés. Enregistrez-les d'abord si l'entreprise doit les avoir.
 - Les pièces comptables sont conservées pendant la durée légale de conservation, par identifiant et non par nom.
@@ -6233,7 +6234,7 @@ Vous voulez que l'on trouve votre espace et que l'on demande à le rejoindre. L'
 
 1. Ouvrez [ID de l'espace et QR](https://fdittgen-png.github.io/deskilo/#/workspace-code). L'onglet **Invitation membre** s'affiche.
 2. Touchez **Copier l'ID** pour le coller où vous voulez, ou **Partager en PNG** pour imprimer ou afficher le code QR.
-3. Pour choisir un ID facile à retenir, touchez **Changer l'ID de l'espace**, saisissez 4 à 20 lettres ou chiffres et touchez **Enregistrer**.
+3. Pour choisir un ID facile à retenir, ouvrez le menu de la page, choisissez **Changer l'ID de l'espace** et confirmez : les QR codes imprimés et les messages avec l'ancien ID cessent de fonctionner. Saisissez ensuite 4 à 20 lettres ou chiffres et touchez **Enregistrer**.
 
 **Bon à savoir**
 
@@ -6281,7 +6282,7 @@ Vous voulez envoyer une invitation chaleureuse et toute prête plutôt qu'un sim
 2. Remplissez **Prénom (facultatif)**, **Nom (facultatif)** et, si vous le souhaitez, le numéro de téléphone.
 3. Sous **Rôles à l'arrivée**, touchez chaque rôle que cette personne doit recevoir en rejoignant l'espace.
 4. Choisissez la **Langue du message**.
-5. Envoyez-le avec **WhatsApp**, **SMS** ou **Partager…**.
+5. Envoyez-le avec **WhatsApp**, **SMS** ou **Partager…**. Le code et le message restent dans la fenêtre, chacun avec un bouton pour copier, jusqu'à ce que vous la fermiez ; **Créer le code sans l'envoyer** les montre sans rien envoyer.
 
 **Bon à savoir**
 
@@ -8697,6 +8698,7 @@ Un nouvel arrivant attend votre décision, ou un membre fait une pause, et vous 
 - La mise en pause est réservée aux propriétaires et conserve tout l'historique.
 - Un membre parti affiche **Parti** et ne peut pas être mis en pause.
 - Une suspension et un changement de part comptent par mois entiers, à partir du premier mois dont le premier jour tombe à leur date ou après ; rien n'est calculé au prorata. Un mois déjà facturé garde ce que dit sa facture ; un changement compte à partir du premier mois pas encore facturé. Un mois suspendu dès son premier jour ne doit aucun abonnement et n'inclut aucune demi-journée ; une suspension qui commence le 15 laisse ce mois facturé en entier et libère le suivant. L'onglet **Formule** d'un membre liste les changements programmés, avec les mois facturés et libérés, et le premier relevé où figure un changement de part. Pour changer une formule, choisissez **Dès que possible** ou **À partir du premier d'un mois** ; une suspension prend le jour où elle commence et, s'il est connu, le jour **De nouveau actif le**. Avant d'appliquer, la tâche dit ce que le changement signifie en argent et combien de réservations tombent dans les mois libérés ; une date impossible est refusée avec la plus proche possible.
+- Une pause est annoncée au membre avec son premier jour et le jour de la reprise, et figure dans ses propres finances. Une pause prévue qui est annulée, ou qui ne peut pas commencer le jour venu, est annoncée aussi. Changer la formule d'une personne montre son nom, la formule actuelle et la nouvelle, chacune avec son prix.
 
 **Voir aussi:** [Inviter un membre](#inviter-un-membre)
 

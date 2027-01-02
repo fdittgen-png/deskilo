@@ -7,10 +7,7 @@ CREATE OR REPLACE FUNCTION public.unchosen_plan_people(p_workspace_id uuid)
  SET search_path TO 'public'
 AS $function$
   select m.id, m.subscription_pct,
-         coalesce((select b.fee_cents from public.fee_bands b
-                    where b.workspace_id = m.workspace_id and b.from_pct < m.subscription_pct
-                      and m.subscription_pct <= b.to_pct
-                    limit 1), 0)::bigint
+         coalesce(public.plan_month_fee(m.workspace_id, m.subscription_pct), 0)
     from public.members m
     join public.workspaces w on w.id = m.workspace_id
     -- the same person here and on the other side of the pair, from where a member is copied with their share

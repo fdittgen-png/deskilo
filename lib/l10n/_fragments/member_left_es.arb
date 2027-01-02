@@ -1,0 +1,9 @@
+{
+  "eventTypeMemberLeft": "Baja de un miembro",
+  "eventMemberLeft": "{count, plural, =0{{name} ya no es miembro.} one{{name} ya no es miembro. Quedaba {count} reserva por delante.} other{{name} ya no es miembro. Quedaban {count} reservas por delante.}}",
+  "memberLeftFree": "{count, plural, one{Liberar {count} reserva} other{Liberar {count} reservas}}",
+  "memberLeftFreeTitle": "¿Liberar las próximas reservas?",
+  "memberLeftFreeBody": "{count, plural, one{{name} tiene todavía {count} reserva por delante, el {date}. Se cancela y su plaza vuelve a quedar libre.} other{{name} tiene todavía {count} reservas por delante, la última el {date}. Se cancelan y sus plazas vuelven a quedar libres.}}",
+  "memberLeftFreed": "{count, plural, one{Se ha liberado {count} reserva.} other{Se han liberado {count} reservas.}}",
+  "memberLeftFreedPartly": "{freed, plural, =0{No se liberó ninguna reserva.} one{Se liberó {freed} reserva.} other{Se liberaron {freed} reservas.}} {kept, plural, one{{kept} reserva no se liberó y se puede abrir en el calendario.} other{{kept} reservas no se liberaron y se pueden abrir en el calendario.}}"
+}

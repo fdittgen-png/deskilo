@@ -111,7 +111,7 @@ Member _member(
       statusText: 'In a call · back at 14:00',
       lastSeenAt: now.subtract(const Duration(minutes: 1)),
     ),
-    const Profile(id: 'user-4', displayName: 'Cara'),
+    const Profile(id: 'user-4', displayName: 'Cara', neverSeen: true),
     Profile(
       id: 'user-5',
       displayName: 'Dora',

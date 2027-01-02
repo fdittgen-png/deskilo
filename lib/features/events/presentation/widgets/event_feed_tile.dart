@@ -14,8 +14,10 @@ import '../../domain/event_decision.dart';
 import '../../domain/event_payload_from_json.dart';
 import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
+import '../../providers/member_left_seam.dart';
 import '../event_destination.dart';
 import '../event_lines.dart';
+import '../event_person_name.dart';
 import '../event_when.dart';
 import 'event_feed_facts.dart';
 import 'events_filter_bar.dart';
@@ -75,6 +77,11 @@ class EventFeedTile extends ConsumerWidget {
           ),
           if (progress != null) Text(progress),
           if (event.isPending) WaitingRequest(event: event, line: line),
+          if (event.type == EventType.memberLeft)
+            ?ref.watch(memberLeftActionProvider)?.call(
+              event.subjectMemberId,
+              eventPersonName(l10n, facts.names, event.subjectMemberId),
+            ),
         ],
       ),
       // #196 -- semantic outcome trailing: pending waits, applied/confirmed succeeded (green), rejected failed (red).
@@ -114,6 +121,7 @@ IconData _eventIcon(WorkspaceEvent event) {
     EventType.invoiceVoid: Icons.cancel_presentation_outlined,
     EventType.refund: Icons.undo_outlined,
     EventType.memberStatusChange: Icons.person_off_outlined,
+    EventType.memberLeft: Icons.person_off_outlined,
     EventType.subscriptionChange: Icons.percent_outlined,
     EventType.matrixChange: Icons.admin_panel_settings_outlined,
     EventType.badgeSecurityAlert: Icons.security_outlined,

@@ -32686,11 +32686,53 @@ abstract class AppLocalizations {
   /// **'{person} will be away'**
   String eventMemberAbsenceLine(String person);
 
+  /// A request to join with the code of an administrator.
+  ///
+  /// In en, this message translates to:
+  /// **'New member: {name}, who becomes an administrator'**
+  String eventMemberJoinAdmin(String name);
+
   /// Shown as a line in event lines (events): the person who asks to join or was brought in. Placeholders: {name} (String).
   ///
   /// In en, this message translates to:
   /// **'New member: {name}'**
   String eventMemberJoinOf(String name);
+
+  /// The notice in the feed; count is how many bookings were ahead on leaving.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{{name} left.} one{{name} left. {count} booking was still ahead.} other{{name} left. {count} bookings were still ahead.}}'**
+  String eventMemberLeft(int count, Object name);
+
+  /// A pause that waits for a decision or was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked: a pause of the membership of {name} from {from}, active again on {until}.'**
+  String eventMemberPauseAsked(String name, String from, String until);
+
+  /// A pause without a last day that waits for a decision or was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked: a pause of the membership of {name} from {from} until it is resumed.'**
+  String eventMemberPauseAskedOpen(String name, String from);
+
+  /// The entry of a planned pause that was called off or refused before its first day.
+  ///
+  /// In en, this message translates to:
+  /// **'The pause of the membership of {name} planned from {from} does not take place.'**
+  String eventMemberPauseCalledOff(String name, String from);
+
+  /// The entry of a pause that applies or is planned.
+  ///
+  /// In en, this message translates to:
+  /// **'The membership of {name} is paused from {from} and active again on {until}.'**
+  String eventMemberPaused(String name, String from, String until);
+
+  /// The entry of a pause without a last day.
+  ///
+  /// In en, this message translates to:
+  /// **'The membership of {name} is paused from {from} until it is resumed.'**
+  String eventMemberPausedOpen(String name, String from);
 
   /// #3855/#4690 the events feed
   ///
@@ -33351,6 +33393,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New member'**
   String get eventTypeMemberJoin;
+
+  /// The type name of the notice that a member left, in the feed.
+  ///
+  /// In en, this message translates to:
+  /// **'Member left'**
+  String get eventTypeMemberLeft;
 
   /// #3855/#4690 the events feed
   ///
@@ -47803,6 +47851,17 @@ abstract class AppLocalizations {
   /// **'The invitation could not be checked — status not updated. Nothing was changed; try again.'**
   String get invitationCheckFailed;
 
+  /// Invitation message of an installation that knows no web address: the code and how to type it, no link. firstName is '' or ' Name'.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi{firstName}! You\'re invited to join \"{workspaceName}\" on DesKilo.\n\n1. Download the app:\n{downloadUrl}\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n{workspaceId}\n\nIf the app does not find the code, scan the QR code we show you: it also names our server.\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at {workspaceName}!'**
+  String invitationCodeTemplate(
+    String firstName,
+    String workspaceName,
+    String workspaceId,
+    String downloadUrl,
+  );
+
   /// Shown as a text in invitation join panel (workspace).
   ///
   /// In en, this message translates to:
@@ -47812,7 +47871,7 @@ abstract class AppLocalizations {
   /// Default invitation message; firstName is '' or ' Name'
   ///
   /// In en, this message translates to:
-  /// **'Hi{firstName}! You\'re invited to join our coworking space \"{workspaceName}\" on DesKilo.\n\n1. Download the app:\n{downloadUrl}\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n{workspaceId}\n(invitation link: {inviteLink})\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at {workspaceName}!'**
+  /// **'Hi{firstName}! You\'re invited to join \"{workspaceName}\" on DesKilo.\n\nOpen this address in your browser, then create your account or sign in:\n{inviteLink}\n\nOr use the app on your phone:\n\n1. Download the app:\n{downloadUrl}\n\n2. Open it, create your account (e-mail + password) and sign in.\n\n3. Choose \"Join a workspace\" and enter your personal invitation code:\n{workspaceId}\n\nTip: simply copy this whole message and paste it into the app — the code is found automatically. Your code is personal, single-use and valid for 14 days.\n\nSee you soon at {workspaceName}!'**
   String invitationDefaultTemplate(
     String firstName,
     String workspaceName,
@@ -47880,6 +47939,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your membership in {workspace} is paused. Only an administrator there can resume it.'**
   String invitationPaused(String workspace);
+
+  /// Before joining: the plan where a price was agreed with the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan: {share}, at the price agreed with you'**
+  String invitationPlanAgreed(String share);
+
+  /// Before joining: the plan the person begins with and its price for a month. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan: {share}, {amount} a month'**
+  String invitationPlanMonth(String share, String amount);
 
   /// Shown as a text in onboarding join form (workspace).
   ///
@@ -47959,6 +48030,12 @@ abstract class AppLocalizations {
   /// **'This device uses {host}. An invitation is only checked on its own server.'**
   String invitationThisDevice(String host);
 
+  /// Stands in a business's own invitation message in the place of the invitation link where the installation knows no web address. {code} is the personal code, never a count.
+  ///
+  /// In en, this message translates to:
+  /// **'open the DesKilo app, choose \"Join a workspace\" and type the code {code}'**
+  String invitationTypeCode(String code);
+
   /// Shown as a text in invitation join panel (workspace).
   ///
   /// In en, this message translates to:
@@ -48001,6 +48078,12 @@ abstract class AppLocalizations {
   /// **'Also give access to the real space'**
   String get inviteAlsoProdTitle;
 
+  /// A quiet button below an invitation that was made: empties the form for the next person, who gets a code of their own.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite somebody else'**
+  String get inviteAnother;
+
   /// Shown as the error under a field in workspace code screen (workspace), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -48024,6 +48107,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last name (optional)'**
   String get inviteLastNameLabel;
+
+  /// Label over the code of an invitation that was just made; a copy button stands beside the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code'**
+  String get inviteMadeCodeLabel;
+
+  /// Label over the message of an invitation that was just made; a copy button stands beside the message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message to send'**
+  String get inviteMadeMessageLabel;
+
+  /// Shown above the code and the message of an invitation that was just made.
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation is ready. Its code is for one person and works once.'**
+  String get inviteMadeNote;
+
+  /// A quiet button in the window of an invitation: makes the personal code and shows it with the message, without opening another app.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the code without sending it'**
+  String get inviteMakeOnly;
+
+  /// Shown in the window of an invitation when the device has no way to share a text; the message to copy stands below it.
+  ///
+  /// In en, this message translates to:
+  /// **'This device cannot share a text. Copy the message and send it yourself.'**
+  String get inviteNotShared;
 
   /// Footnote on the invite screen: owner role is never invitable
   ///
@@ -52516,6 +52629,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not sold'**
   String get itemPriceNotSold;
+
+  /// Under a request to join: the plan where a price was agreed.
+  ///
+  /// In en, this message translates to:
+  /// **'They will be on the plan {share}, at the price agreed with them.'**
+  String joinRequestPlanAgreed(String share);
+
+  /// Under a request to join, for whoever accepts: the plan and its price. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'They will be on the plan {share}, {amount} a month.'**
+  String joinRequestPlanMonth(String share, String amount);
 
   /// Journal export (#2370): roles the posting engine could not resolve
   ///
@@ -62097,6 +62222,18 @@ abstract class AppLocalizations {
   /// **'Add your name and photo'**
   String get meStartedProfile;
 
+  /// First step of a new account when the photo is there and only the name is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your name'**
+  String get meStartedProfileName;
+
+  /// First step of a new account when the name is known and only the photo is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your photo'**
+  String get meStartedProfilePhoto;
+
   /// #3545 Getting started: the step done by joining or asking to join a place.
   ///
   /// In en, this message translates to:
@@ -62559,6 +62696,18 @@ abstract class AppLocalizations {
   /// **'No booking since {date}'**
   String memberBookingsNone(String date);
 
+  /// Changing the plan of one person; plan is the share with its price.
+  ///
+  /// In en, this message translates to:
+  /// **'New plan: {plan}'**
+  String memberChangeNewPlan(String plan);
+
+  /// Changing the plan of one person; plan is the share with its price.
+  ///
+  /// In en, this message translates to:
+  /// **'Present plan: {plan}'**
+  String memberChangePresentPlan(String plan);
+
   /// Members-list chip for an active co-owner
   ///
   /// In en, this message translates to:
@@ -62648,6 +62797,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Kiosk'**
   String get memberKioskLabel;
+
+  /// The action that frees the coming bookings of who left.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Free {count} booking} other{Free {count} bookings}}'**
+  String memberLeftFree(int count);
+
+  /// The question; date is the day of the last coming booking.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{name} still has {count} booking ahead, on {date}. It is cancelled and its place is free again.} other{{name} still has {count} bookings ahead, the last one on {date}. They are cancelled and their places are free again.}}'**
+  String memberLeftFreeBody(int count, Object name, Object date);
+
+  /// The title of the question before they are freed.
+  ///
+  /// In en, this message translates to:
+  /// **'Free the coming bookings?'**
+  String get memberLeftFreeTitle;
+
+  /// Said after all were freed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} booking was freed.} other{{count} bookings were freed.}}'**
+  String memberLeftFreed(int count);
+
+  /// Said when some could not be freed.
+  ///
+  /// In en, this message translates to:
+  /// **'{freed, plural, =0{No booking was freed.} one{{freed} booking was freed.} other{{freed} bookings were freed.}} {kept, plural, one{{kept} booking was not and can be opened in the calendar.} other{{kept} bookings were not and can be opened in the calendar.}}'**
+  String memberLeftFreedPartly(int freed, int kept);
 
   /// Owner action promoting a member to admin (0035)
   ///
@@ -65396,6 +65575,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{included, plural, one{{included} half-day included} other{{included} half-days included}} this month: {used, plural, one{{used} used} other{{used} used}}, {left, plural, one{{left} left} other{{left} left}}'**
   String myMembershipAllowance(int included, int used, int left);
+
+  /// The member’s own finances: the pause with its days.
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership is paused from {from} and active again on {until}.'**
+  String myMembershipPaused(String from, String until);
+
+  /// The member’s own finances: a pause without a last day.
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership is paused from {from} until it is resumed.'**
+  String myMembershipPausedOpen(String from);
 
   /// #4844 Settings, My membership: the member's plan as their subscription share, no amounts
   ///
@@ -70390,7 +70581,7 @@ abstract class AppLocalizations {
   /// #2583 the overview's own figures
   ///
   /// In en, this message translates to:
-  /// **'The active people with a plan above 0 or a running membership of the studio, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.'**
+  /// **'The active people with a plan above 0 or a running membership, each counted once. A paused or departed person does not count, nor does a membership that has not begun or is over. The number of people beside it is everyone who is active.'**
   String get overviewMembershipsDefinition;
 
   /// A figure the Overview puts first for a kind of business
@@ -72698,7 +72889,7 @@ abstract class AppLocalizations {
   /// Shown as a text in pending approval screen (workspace). Placeholders: {workspace} (String).
   ///
   /// In en, this message translates to:
-  /// **'You have joined {workspace}. An administrator must approve your membership before you can use the workspace — you will get access as soon as they confirm.'**
+  /// **'You have asked to join {workspace}. An administrator has not decided yet. You can use the workspace as soon as your request is accepted.'**
   String pendingApprovalBody(String workspace);
 
   /// Shown as a title in pending approval screen (workspace).
@@ -76222,6 +76413,12 @@ abstract class AppLocalizations {
   /// **'Cancels your bookings, deletes your messages there, and clears your profile when nothing else of yours needs it. Accounting records stay under the legal retention, by id, not by name (art. 17).'**
   String get privacyEraseHint;
 
+  /// The row that erases the person in a business they have left.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase my data at {name}'**
+  String privacyEraseLeft(String name);
+
   /// Privacy & data: the row that leaves one business and erases the person's data there; business is its name.
   ///
   /// In en, this message translates to:
@@ -76317,6 +76514,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your data is never tracked or sold, and is readable only by the roles the rules below name; where it is hosted is in this installation\'s privacy notice. These are your rights under the GDPR — each one is a button.'**
   String get privacyIntro;
+
+  /// Under the title of the businesses one has left.
+  ///
+  /// In en, this message translates to:
+  /// **'Who has left sees what is kept and can erase it.'**
+  String get privacyLeftIntro;
+
+  /// The page of one’s own data: the businesses one has left.
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses you have left'**
+  String get privacyLeftTitle;
 
   /// #1914 privacy notice: privacyNoticeController
   ///
@@ -132318,6 +132527,12 @@ abstract class AppLocalizations {
   /// **'No address yet. The owner enters it under Legal identity.'**
   String get workspaceAddressMissing;
 
+  /// Question before the ID of the workspace is changed: what stops working. {code} is the present ID, never a count.
+  ///
+  /// In en, this message translates to:
+  /// **'Every printed QR code and every message sent so far with the ID {code} stops working. Personal invitations keep working.'**
+  String workspaceCodeChangeEnds(String code);
+
   /// Shown as the text in workspace code screen (workspace), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -132333,7 +132548,7 @@ abstract class AppLocalizations {
   /// #4879 the workspace code page in the Demo: in place of the QR code, which would name a real server with a code that exists only in the Demo
   ///
   /// In en, this message translates to:
-  /// **'In the Demo, this code joins nobody. Your own workspace shows the QR code your coworkers scan.'**
+  /// **'In the Demo, this code joins nobody. Your own workspace shows the QR code that people scan to join.'**
   String get workspaceCodeDemoNoQr;
 
   /// Shown as the title in workspace code screen (workspace), and 1 other place.
@@ -132345,7 +132560,7 @@ abstract class AppLocalizations {
   /// Shown as the text in workspace code screen (workspace), and 1 other place.
   ///
   /// In en, this message translates to:
-  /// **'Coworkers scan this QR code — or type the ID — to join this workspace.'**
+  /// **'Whoever scans this QR code — or types the ID — asks to join this workspace.'**
   String get workspaceCodeExplainer;
 
   /// Shown as the text in workspace code screen (workspace).

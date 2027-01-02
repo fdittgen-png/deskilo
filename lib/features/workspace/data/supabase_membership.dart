@@ -18,6 +18,7 @@ import '../domain/member_term_change.dart';
 import '../domain/membership_repository.dart';
 import '../domain/new_member_defaults.dart';
 import '../domain/overage_policy.dart';
+import 'member_name_row.dart';
 import 'supabase_managed_identity.dart';
 import 'supabase_member_status.dart';
 import 'supabase_workspace_rows.dart';
@@ -180,27 +181,8 @@ mixin SupabaseMembership on SupabaseWorkspaceRows, SupabaseManagedIdentity
     // #886 — a structured name outranks the display name on lists that
     // feed documents, for whoever may read it (the operational group);
     // the display name stays the fallback.
-    String nameOf(Map<String, dynamic> r) {
-      Map<String, dynamic> group(String purpose) =>
-          (r['purposes'] as List<dynamic>? ?? const <dynamic>[]).contains(
-                purpose,
-              ) &&
-              r[purpose] is Map
-          ? (r[purpose] as Map).cast<String, dynamic>()
-          : const <String, dynamic>{};
-      final operational = group('operational');
-      final first = (operational['first_name'] as String? ?? '').trim();
-      final last = (operational['last_name'] as String? ?? '')
-          .trim()
-          .toUpperCase();
-      final full = [first, last].where((s) => s.isNotEmpty).join(' ');
-      return full.isNotEmpty
-          ? full
-          : group('community')['display_name'] as String? ?? '';
-    }
-
     final nameByUser = {
-      for (final r in profileRows) r['id'] as String: nameOf(r),
+      for (final r in profileRows) r['id'] as String: memberNameOfRow(r),
     };
     return {
       for (final r in memberRows)

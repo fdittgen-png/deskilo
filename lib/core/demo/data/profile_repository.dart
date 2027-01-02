@@ -123,6 +123,15 @@ class FakeProfileRepository implements ProfileRepository {
   /// It names the other businesses the person is a member of.
   List<String> Function(String workspaceId)? neededElsewhere;
 
+  /// The businesses the person has left and not had erased.
+  final List<LeftBusiness> leftBusinesses = [];
+
+  /// Notes that the person has left the business [id], named [name].
+  void left(String id, String name) => leftBusinesses.add(LeftBusiness(id: id, name: name));
+
+  @override
+  Future<List<LeftBusiness>> fetchMyLeftBusinesses() async => List.of(leftBusinesses);
+
   /// #1915 — what [previewMyErasure] answers.
   ErasurePreview erasurePreview = const ErasurePreview();
 

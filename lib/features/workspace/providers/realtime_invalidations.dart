@@ -10,6 +10,7 @@ import 'attention_changes.dart';
 import 'attention_providers.dart';
 import 'conversation_providers.dart';
 import 'local_setup_providers.dart';
+import 'member_term_providers.dart';
 import 'overview_kpi_providers.dart';
 import 'site_figures_providers.dart';
 import 'workspace_clock_providers.dart';
@@ -25,6 +26,8 @@ final workspaceInvalidations = [
     [myMembershipsProvider],
     scope: InvalidationScope.account,
   ),
+  // A planned change of a membership reports itself by its entry alone: made, decided, applied or called off.
+  InvalidationContribution(const ['events'], [memberTermChangesProvider]),
   // The names every feature prints (#2495: moved from reservations).
   InvalidationContribution(
     const ['members', 'profiles'],

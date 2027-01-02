@@ -181,7 +181,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 **Public:** Tout le monde
 
-On vous a donné un identifiant d'espace, un QR code ou un message d'invitation, et vous voulez entrer. Vous demandez à rejoindre l'espace comme membre, et un administrateur vous accepte.
+On vous a donné un identifiant d'espace, un QR code ou un message d'invitation, et vous voulez entrer. Vous demandez à rejoindre l'espace comme membre, et un administrateur vous accepte. Avant votre adhésion, l'application montre la formule avec laquelle vous commencez et son prix mensuel, si l'entreprise en facture une. La personne qui vous accepte lit la même chose, et si vous devenez administrateur.
 
 <p><img src="images/user-start-join.fr.jpg" width="280"></p>
 
@@ -366,7 +366,7 @@ Vous appartenez à plusieurs entreprises et voulez votre propre ordre. Les cœur
 - Tant que vous n'avez déplacé aucun lieu, les lieux utilisés en dernier sont en tête. Votre premier déplacement garde l'ordre que vous voyez et en fait **Mon ordre**.
 - Dans **Mon ordre**, maintenez un lieu appuyé une seconde pour le faire glisser, ou utilisez **Monter** et **Descendre** dans son menu.
 - Touchez le nom d'un groupe pour le replier. Les groupes que vous avez créés peuvent être renommés ou supprimés depuis leur menu ; **Favoris** et **Autres** sont toujours là.
-- **Quitter ce lieu** se trouve à la fin du menu d'un lieu. Vous cessez d'être membre ; les réservations, les factures et les messages restent dans l'entreprise. Les propriétaires transmettent d'abord l'entreprise.
+- **Quitter ce lieu** se trouve à la fin du menu d'un lieu. Vous cessez d'être membre ; les réservations, les factures et les messages restent dans l'entreprise. Les personnes qui gèrent les membres lisent que vous êtes parti et combien de réservations sont encore à venir ; les réservations restent jusqu'à ce que quelqu'un les libère. Les propriétaires transmettent d'abord l'entreprise.
 
 **Voir aussi:** [Profils : un compte, plusieurs espaces](help:user.profile.profiles) · [Effacer mes données](help:user.privacy.erase)
 

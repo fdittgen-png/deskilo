@@ -20,6 +20,7 @@ import '../core/state/settled_value.dart';
 import '../core/time/business_calendar.dart';
 import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
+import '../features/events/providers/member_left_seam.dart';
 import '../features/mcp/presentation/national_channels_sheet.dart';
 import '../features/members/data/supabase_client_record_repository.dart';
 import '../features/members/domain/client_record_repository.dart';
@@ -38,6 +39,7 @@ import '../features/money/presentation/note_money_records_of_money.dart';
 import '../features/money/presentation/purchase_order_stock_seam.dart';
 import '../features/money/presentation/screens/tax_reference_screen.dart';
 import '../features/money/presentation/widgets/invoice_template_sheet.dart';
+import '../features/money/presentation/widgets/membership_pause_notice.dart';
 import '../features/money/presentation/widgets/money_settings_rows.dart';
 import '../features/money/providers/agreed_articles_provider.dart' show agreedArticleSaverProvider;
 import '../features/money/providers/billing_customer_names.dart';
@@ -61,6 +63,7 @@ import '../features/plan/providers/floor_plan_providers.dart' show levelsProvide
 import '../features/profile/presentation/widgets/whatsapp_dialog.dart';
 import '../features/profile/providers/profile_providers.dart' show retentionPoliciesProvider;
 import '../features/projects/providers/project_providers.dart' show projectListProvider;
+import '../features/reservations/presentation/widgets/free_bookings_button.dart';
 import '../features/stock/application/save_agreed_article.dart';
 import '../features/stock/domain/group_unit_defaults.dart';
 import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUnit, StockItemConfig, StockUnitDraft, UnitChange, stockAddressJoint;
@@ -96,9 +99,11 @@ import 'device_erasure_wiring.dart';
 import 'goods_leave_from.dart';
 import 'guest_pass_places.dart';
 import 'item_customer_codes.dart';
+import 'join_plan.dart';
 import 'lease_places_wiring.dart';
 import 'left_business_wiring.dart';
 import 'member_time_deciders.dart';
+import 'membership_pause_notice.dart';
 import 'needed_functions.dart';
 import 'place_page/place_uses_wiring.dart';
 import 'project_places/project_places_wiring.dart';
@@ -387,6 +392,12 @@ final List<Override> featureSheetsFromApp = [
   leaseSiteNamesProvider.overrideWith((ref) => {for (final s in ref.watch(sitesProvider).value ?? const <Site>[]) s.id: s.name}), // empty-ok: no sites read yet means no names to show
   // #4294 — the names the low-stock notice of the inbox reads (events never import the stock).
   eventNameSourcesProvider.overrideWithValue(const [stockEventNames]),
+  // the plan under a request to join (events never import the money)
+  joinPlanProvider.overrideWith(joinPlanOf),
+  // the pause in the member's own finances (the money reads no more of the workspace than it has to)
+  membershipPauseNoticeProvider.overrideWithValue((memberId) => MembershipPauseNotice(memberId: memberId)),
+  // the line that a member left frees their coming bookings (events never import the reservations)
+  memberLeftActionProvider.overrideWithValue((id, name) => FreeBookingsButton(memberId: id, name: name)),
   // whoever is billed has a name wherever members are named (the workspace never imports money).
   memberNameSourcesProvider.overrideWithValue(const [billingCustomerNames]),
   // a VAT number typed in a form is held against the forms of the countries this business knows

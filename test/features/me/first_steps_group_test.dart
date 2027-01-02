@@ -101,7 +101,7 @@ Future<GoRouter> _today(
 }
 
 final _group = find.byKey(const ValueKey('me-first-steps-group'));
-const _left = 'One step left · Add your name and photo';
+const _left = 'One step left · Add your photo';
 
 void main() {
   testWidgets('the first group one is not in stands below the open step and leads to its page', (tester) async {

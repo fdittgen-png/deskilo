@@ -33,6 +33,17 @@ begin
   if not exists (select 1 from public.members m
                   where m.workspace_id = p_workspace and m.user_id = p_subject
                     and m.status in ('active', 'paused')) then
+    -- who has left and was not erased keeps a name, and only that, for whoever manages the members
+    if exists (select 1 from public.members m
+                where m.workspace_id = p_workspace and m.user_id = p_subject
+                  and m.status = 'exited')
+       -- after an erasure no name is read, also in the twin of the business
+       and not exists (select 1 from public.members m
+                        where m.user_id = p_subject and m.workspace_id in (p_workspace, public.workspace_twin_id(p_workspace))
+                          and public.member_profile_closed(m.id))
+       and public.has_permission(p_workspace, 'manageMembers') then
+      return array['name'];
+    end if;
     return v_purposes;
   end if;
   v_purposes := array['community'];

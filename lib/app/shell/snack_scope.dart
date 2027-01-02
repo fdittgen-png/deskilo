@@ -13,10 +13,11 @@
 // Demo dataset wherever it is first read; a read from the shell would build
 // it again inside every Demo scope and inside every live session
 // (test/lint/demo_session_reads_test.dart).
-import 'package:flutter/material.dart' show ScaffoldMessenger;
+import 'package:flutter/material.dart' show BuildContext, ScaffoldMessenger, Widget;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/session/session_source.dart';
+import '../../core/ui/app_snack.dart';
 import '../../core/ui/scoped_messenger.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 
@@ -32,4 +33,23 @@ void watchSnackScope(WidgetRef ref) {
   ref
     ..listen(activeWorkspaceIdProvider, (p, n) => clear(p?.value, n.value))
     ..listen(sessionStateProvider, (p, n) => clear(p?.value, n.value));
+}
+
+/// Clears every notice of the app when the person who was signed in is no longer: signed out, or another account. It stands above
+/// all pages, because the sign-in page and Me have no shell that would do it.
+class SignedOutNotices extends ConsumerWidget {
+  const SignedOutNotices({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(sessionStateProvider, (before, after) {
+      final was = before?.value, now = after.value;
+      if (was == null || !after.hasValue || was == now) return;
+      AppSnack.clear(context);
+      ref.read(noticeContextProvider.notifier).changed();
+    });
+    return child;
+  }
 }

@@ -151,6 +151,9 @@ class PersonalSpaceRow {
   PersonalSpaceEntry? get testSide =>
       sides.length > 1 ? sides.skip(1).first : null;
 
+  /// Whether the person has left: nothing of the card is a place of theirs any more.
+  bool get left => sides.every((s) => s.ref.status == RefStatus.exited);
+
   /// Kept on this device, or saved on my account.
   bool favoriteIn(SpacePrefs prefs) =>
       prefs.favorites.contains(key) || sides.any((s) => s.ref.isFavorite);

@@ -27,6 +27,7 @@ String eventTypeLabel(AppLocalizations l10n, EventType type) {
     EventType.purchaseTaxQualified: l10n.eventTypePurchaseTaxQualified,
     EventType.purchaseHoldEnded: l10n.eventTypePurchaseHoldEnded,
     EventType.memberRolesLeft: l10n.eventTypeMemberRolesLeft,
+    EventType.memberLeft: l10n.eventTypeMemberLeft,
     EventType.sessionBooked: l10n.eventTypeSessionBooked,
     EventType.sessionReminder: l10n.eventTypeSessionReminder,
     EventType.sessionPlaceOffered: l10n.eventTypeSessionPlaceOffered,

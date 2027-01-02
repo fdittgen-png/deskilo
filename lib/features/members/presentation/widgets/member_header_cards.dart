@@ -29,6 +29,7 @@ class MemberHeaderCard extends StatelessWidget {
     required this.statusText,
     required this.presence,
     required this.now,
+    this.neverSeen = false,
   });
 
   /// Half the width of the picture; the page's skeleton draws it as large.
@@ -41,6 +42,9 @@ class MemberHeaderCard extends StatelessWidget {
   final String statusText;
   final DirectoryPresence presence;
   final DateTime now;
+
+  /// Whether it is known that this person never signed in. Without a last time and without this, the card says nothing.
+  final bool neverSeen;
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +86,7 @@ class MemberHeaderCard extends StatelessWidget {
     final presenceText = online
         ? (l10n.directoryOnline)
         : presence.lastSeenAt == null
-            ? (l10n.memberPageNeverSeen)
+            ? (neverSeen ? l10n.memberPageNeverSeen : null)
             : relativeLastSeen(l10n, now, presence.lastSeenAt!);
     final joined = member.joinedAt;
     return Card(
@@ -151,7 +155,7 @@ class MemberHeaderCard extends StatelessWidget {
                           key: const ValueKey('member-page-status-text'),
                           style: theme.textTheme.bodyMedium),
                     ),
-                  Padding(
+                  if (presenceText != null) Padding(
                     padding: const EdgeInsets.only(top: AppSpacing.sm),
                     child: Row(children: [
                       Icon(Icons.circle,

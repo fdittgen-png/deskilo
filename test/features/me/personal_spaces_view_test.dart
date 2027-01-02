@@ -120,6 +120,30 @@ void main() {
   group('the entries', () {
     final local = _stamped().workspaces;
 
+    testWidgets('a place the person has left is not counted and stands under the past ones', (tester) async {
+      final me = FakeMeRepository()
+        ..workspaceRefs = _refs([
+          _ref(_home, _one, freshness: 'local', status: 'active', label: 'Pézenas'),
+          _ref(_home, _two, freshness: 'local', status: 'exited', label: 'Second Space'),
+        ]);
+      final router = await _pump(tester, me: me);
+      await goTo(tester, router, '/me/spaces');
+      expect(find.text('1 place'), findsOneWidget);
+      final past = _key('me-places-group-past');
+      expect(find.descendant(of: past, matching: find.text('Past')), findsOneWidget);
+      expect(find.descendant(of: past, matching: find.text('Second Space')), findsOneWidget);
+      expect(find.descendant(of: past, matching: find.text('Pézenas')), findsNothing);
+    });
+
+    testWidgets('who has left the only place reads that there is none, and finds it under the past ones', (tester) async {
+      final me = FakeMeRepository()
+        ..workspaceRefs = _refs([_ref(_away, _one, status: 'exited', label: 'Old shop')]);
+      final router = await _pump(tester, me: me, workspace: FakeWorkspaceRepository()..workspaces.clear());
+      await goTo(tester, router, '/me/spaces');
+      expect(find.text('No place'), findsOneWidget);
+      expect(find.descendant(of: _key('me-places-group-past'), matching: find.text('Old shop')), findsOneWidget);
+    });
+
     test('equal local ids on two installations stay two spaces, and only '
         'this server\'s is matched to its space', () {
       final entries = personalSpaceEntries(

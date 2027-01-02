@@ -7,7 +7,7 @@
   "inviteLanguageLabel": "Langue du message",
   "inviteSendFailed": "Impossible d'ouvrir l'application d'envoi. Le message a été copié à la place.",
   "inviteCreateFailed": "Impossible de créer l'invitation. Vérifiez votre connexion et réessayez.",
-  "invitationDefaultTemplate": "Bonjour{firstName} ! Vous êtes invité·e à rejoindre notre espace de coworking « {workspaceName} » sur DesKilo.\n\n1. Téléchargez l'application :\n{downloadUrl}\n\n2. Ouvrez-la, créez votre compte (e-mail + mot de passe) et connectez-vous.\n\n3. Choisissez « Rejoindre un espace » et saisissez votre code d'invitation personnel :\n{workspaceId}\n(lien d'invitation : {inviteLink})\n\nAstuce : copiez simplement ce message entier et collez-le dans l'application — le code est détecté automatiquement. Votre code est personnel, à usage unique et valable 14 jours.\n\nÀ bientôt chez {workspaceName} !",
+  "invitationDefaultTemplate": "Bonjour{firstName} ! Vous êtes invité·e à rejoindre « {workspaceName} » sur DesKilo.\n\nOuvrez cette adresse dans votre navigateur, puis créez votre compte ou connectez-vous :\n{inviteLink}\n\nOu utilisez l'application sur votre téléphone :\n\n1. Téléchargez l'application :\n{downloadUrl}\n\n2. Ouvrez-la, créez votre compte (e-mail + mot de passe) et connectez-vous.\n\n3. Choisissez « Rejoindre un espace » et saisissez votre code d'invitation personnel :\n{workspaceId}\n\nAstuce : copiez simplement ce message entier et collez-le dans l'application — le code est détecté automatiquement. Votre code est personnel, à usage unique et valable 14 jours.\n\nÀ bientôt chez {workspaceName} !",
   "invitationTemplateTitle": "Message d'invitation",
   "invitationTemplateHelp": "Envoyé quand vous invitez quelqu'un par WhatsApp, SMS ou partage. Laissez vide pour utiliser le message intégré dans la langue choisie. Balises disponibles :",
   "invitationTemplateLanguage": "Langue du message",
@@ -17,5 +17,13 @@
   "inviteAlsoProdTitle": "Donner aussi accès à l'espace réel",
   "inviteAlsoProdSubtitle": "La personne rejoint l'espace de test dans tous les cas. Le rôle doit malgré tout autoriser l'accès à l'espace réel.",
   "featureMemberEnvironmentsTitle": "Choisir les environnements sur lesquels une personne est activée",
-  "featureMemberEnvironmentsDesc": "Quand vous invitez quelqu'un, choisissez s'il atteint aussi l'espace réel. Il rejoint l'espace de test dans tous les cas, et le rôle doit malgré tout autoriser l'accès à l'espace réel."
+  "featureMemberEnvironmentsDesc": "Quand vous invitez quelqu'un, choisissez s'il atteint aussi l'espace réel. Il rejoint l'espace de test dans tous les cas, et le rôle doit malgré tout autoriser l'accès à l'espace réel.",
+  "inviteMadeNote": "L'invitation est prête. Son code est pour une seule personne et ne sert qu'une fois.",
+  "inviteMadeCodeLabel": "Code d'invitation",
+  "inviteMadeMessageLabel": "Message à envoyer",
+  "inviteNotShared": "Cet appareil ne peut pas partager de texte. Copiez le message et envoyez-le vous-même.",
+  "inviteMakeOnly": "Créer le code sans l'envoyer",
+  "inviteAnother": "Inviter quelqu'un d'autre",
+  "invitationCodeTemplate": "Bonjour{firstName} ! Vous êtes invité·e à rejoindre « {workspaceName} » sur DesKilo.\n\n1. Téléchargez l'application :\n{downloadUrl}\n\n2. Ouvrez-la, créez votre compte (e-mail + mot de passe) et connectez-vous.\n\n3. Choisissez « Rejoindre un espace » et saisissez votre code d'invitation personnel :\n{workspaceId}\n\nSi l'application ne trouve pas le code, scannez le QR code que nous vous montrons : il indique aussi notre serveur.\n\nAstuce : copiez simplement ce message entier et collez-le dans l'application — le code est détecté automatiquement. Votre code est personnel, à usage unique et valable 14 jours.\n\nÀ bientôt chez {workspaceName} !",
+  "invitationTypeCode": "ouvrez l'application DesKilo, choisissez « Rejoindre un espace » et saisissez le code {code}"
 }

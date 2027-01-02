@@ -21,7 +21,10 @@ enum ProfilePurpose {
 
   /// #3278 — the birthday: the person, `viewPersonalData` and `managePrivacy`
   /// holders only, never an invoicing clerk (a group of its own).
-  birthday('birthday');
+  birthday('birthday'),
+
+  /// Who has left the business: the name alone, for those who manage its members.
+  nameOnly('name');
 
   const ProfilePurpose(this.wire);
 
@@ -40,6 +43,7 @@ const Map<ProfilePurpose, List<String>> profilePurposeFields = {
     'whatsapp',
     'status_text',
     'last_seen_at',
+    'never_seen',
   ],
   ProfilePurpose.operational: [
     PersonalInfo.keyCourtesy,
@@ -59,6 +63,7 @@ const Map<ProfilePurpose, List<String>> profilePurposeFields = {
     'preferred_locale',
   ],
   ProfilePurpose.birthday: ['birthday'],
+  ProfilePurpose.nameOnly: ['display_name'],
 };
 
 /// The purposes one projection row was granted: listed in `purposes` AND

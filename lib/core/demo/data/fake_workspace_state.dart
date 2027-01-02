@@ -91,6 +91,9 @@ abstract class FakeWorkspaceState {
   })?
   askPlannedPause;
 
+  /// The plan a new member begins with and its price for a month, as the business charges it; null where it charges none.
+  ({int pct, int minor, String currency})? Function()? newMemberPlan;
+
   /// The rights the signed-in person holds, by their role and by the roles of the business. Wired by the Demo; without it
   /// no right is asked.
   Set<WorkspacePermission> Function()? heldRights;

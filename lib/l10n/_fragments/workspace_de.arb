@@ -29,7 +29,7 @@
   "workspaceCodeHint": "4–20 Buchstaben oder Ziffern, eindeutig",
   "workspaceCodeEdit": "Workspace-ID ändern",
   "workspaceCodeRejected": "ID abgelehnt — sie muss 4–20 Buchstaben oder Ziffern haben und darf nicht vergeben sein.",
-  "workspaceCodeExplainer": "Coworker scannen diesen QR-Code — oder tippen die ID ein — um diesem Workspace beizutreten.",
+  "workspaceCodeExplainer": "Wer diesen QR-Code scannt — oder die ID eintippt — fragt an, diesem Workspace beizutreten.",
   "workspaceCodeCopy": "ID kopieren",
   "workspaceCodeCopied": "Kopiert",
   "inviteRoleMember": "Mitglieder-Einladung",
@@ -494,5 +494,6 @@
   "@paymentInstructionsSaved": {
     "description": "#4646 the payment instructions page: its Save done; the confirmation names what was saved"
   },
-  "workspaceCodeDemoNoQr": "In der Demo tritt mit diesem Code niemand bei. Ihr eigener Bereich zeigt den QR-Code, den Ihre Coworker scannen."
+  "workspaceCodeDemoNoQr": "In der Demo tritt mit diesem Code niemand bei. Ihr eigener Bereich zeigt den QR-Code, den man zum Beitreten scannt.",
+  "workspaceCodeChangeEnds": "Jeder gedruckte QR-Code und jede bisher gesendete Nachricht mit der ID {code} funktioniert dann nicht mehr. Persönliche Einladungen funktionieren weiter."
 }

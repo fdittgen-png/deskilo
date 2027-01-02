@@ -82,6 +82,7 @@ const Set<String> validationRuleKeys = {
   'business_rest',
   'supplier_party_link',
   'member_roles_left',
+  'member_left',
   'party_link_requested',
   'session_booked',
   'session_reminder',

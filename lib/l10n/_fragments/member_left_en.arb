@@ -1,0 +1,61 @@
+{
+  "eventTypeMemberLeft": "Member left",
+  "@eventTypeMemberLeft": {
+    "description": "The type name of the notice that a member left, in the feed."
+  },
+  "eventMemberLeft": "{count, plural, =0{{name} left.} one{{name} left. {count} booking was still ahead.} other{{name} left. {count} bookings were still ahead.}}",
+  "@eventMemberLeft": {
+    "description": "The notice in the feed; count is how many bookings were ahead on leaving.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {}
+    }
+  },
+  "memberLeftFree": "{count, plural, one{Free {count} booking} other{Free {count} bookings}}",
+  "@memberLeftFree": {
+    "description": "The action that frees the coming bookings of who left.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memberLeftFreeTitle": "Free the coming bookings?",
+  "@memberLeftFreeTitle": {
+    "description": "The title of the question before they are freed."
+  },
+  "memberLeftFreeBody": "{count, plural, one{{name} still has {count} booking ahead, on {date}. It is cancelled and its place is free again.} other{{name} still has {count} bookings ahead, the last one on {date}. They are cancelled and their places are free again.}}",
+  "@memberLeftFreeBody": {
+    "description": "The question; date is the day of the last coming booking.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {},
+      "date": {}
+    }
+  },
+  "memberLeftFreed": "{count, plural, one{{count} booking was freed.} other{{count} bookings were freed.}}",
+  "@memberLeftFreed": {
+    "description": "Said after all were freed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memberLeftFreedPartly": "{freed, plural, =0{No booking was freed.} one{{freed} booking was freed.} other{{freed} bookings were freed.}} {kept, plural, one{{kept} booking was not and can be opened in the calendar.} other{{kept} bookings were not and can be opened in the calendar.}}",
+  "@memberLeftFreedPartly": {
+    "description": "Said when some could not be freed.",
+    "placeholders": {
+      "freed": {
+        "type": "int"
+      },
+      "kept": {
+        "type": "int"
+      }
+    }
+  }
+}

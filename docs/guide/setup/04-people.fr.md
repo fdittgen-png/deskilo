@@ -153,7 +153,7 @@ Vous voulez choisir comment les gens arrivent dans votre espace et qui les laiss
 
 **Étapes**
 
-1. Ouvrez [ID de l’espace et QR](app:/workspace-code). Choisissez un ID dont on peut se souvenir avec **Changer l'ID de l'espace** : de 4 à 20 lettres ou chiffres, unique dans tout DesKilo.
+1. Ouvrez [ID de l’espace et QR](app:/workspace-code). Choisissez un ID dont on peut se souvenir avec **Changer l'ID de l'espace** dans le menu de la page : de 4 à 20 lettres ou chiffres, unique dans tout DesKilo.
 2. Pour une personne nommée, touchez **Inviter quelqu'un**. Renseignez le nom, cochez **Rôles à l'arrivée** si elle doit recevoir un rôle, choisissez la **Langue du message** et envoyez.
 3. Quand quelqu’un demande à rejoindre, sa ligne dans [Membres et forfaits](app:/members) indique **En attente**. Ouvrez-la et choisissez **Approuver l'adhésion** ou **Refuser l'adhésion**.
 
@@ -193,7 +193,7 @@ Vous voulez une invitation qui ressemble à votre espace, dans la langue de la p
 | `{firstName}` `{lastName}` `{phone}` | Ce que vous avez saisi dans **Inviter quelqu'un**. Vide si vous n’avez rien saisi. |
 | `{workspaceName}` | Le nom de votre espace. |
 | `{workspaceId}` | Le code d’invitation personnel de ce message (pas l’ID public de l’espace). |
-| `{inviteLink}` | Un lien qui ouvre l’application sur le bon serveur, avec le code déjà rempli. |
+| `{inviteLink}` | Une adresse web qui ouvre l’application dans tout navigateur, sur le bon serveur, avec le code déjà rempli. Là où aucune adresse web n’est connue, il est dit comment saisir le code. |
 | `{downloadUrl}` | La page de l’application dans la boutique. |
 | `{role}` | Le rôle que propose l’invitation, dans la langue du message. |
 

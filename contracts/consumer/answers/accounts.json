@@ -120,6 +120,13 @@
       ],
       "paths": {
         "(answer)": "object",
+        "currency_code": {
+          "kind": "text",
+          "missing": [
+            "joined before",
+            "no such code"
+          ]
+        },
         "environment": {
           "kind": "text",
           "missing": [
@@ -136,6 +143,20 @@
         "offered_role": {
           "kind": "text",
           "missing": [
+            "no such code"
+          ]
+        },
+        "plan_month_minor": {
+          "kind": "number",
+          "missing": [
+            "joined before",
+            "no such code"
+          ]
+        },
+        "plan_pct": {
+          "kind": "number",
+          "missing": [
+            "joined before",
             "no such code"
           ]
         },
@@ -203,6 +224,9 @@
         }
       },
       "not_seen": [
+        "currency_code",
+        "plan_month_minor",
+        "plan_pct",
         "requires_approval"
       ]
     },

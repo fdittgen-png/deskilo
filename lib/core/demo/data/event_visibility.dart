@@ -86,6 +86,7 @@ const Map<String, List<String>> _viewers = {
   'lease_change': ['manageLease', 'viewFinances'],
   'matrix_change': ['manageRoles', 'manageMembers'],
   'member_join': ['manageMembers'],
+  'member_left': ['manageMembers'],
   'member_roles_left': ['manageMembers'],
   'member_status_change': ['manageMembers'],
   'party_link_requested': ['manageMembers'],

@@ -96,6 +96,18 @@ final goesOnAfterLeavingProvider = Provider.autoDispose.family<bool, String>((re
   return ref.watch(myWorkspacesProvider).value?.any((w) => w.id != id) ?? false;
 }, name: 'goesOnAfterLeavingProvider');
 
+/// The businesses the person has left and that still keep something about them.
+final myLeftBusinessesProvider = FutureProvider.autoDispose<List<LeftBusiness>>((ref) async {
+  if (ref.watch(authStateProvider).value == null) return const [];
+  return ref.watch(profileRepositoryProvider).fetchMyLeftBusinesses();
+}, name: 'myLeftBusinessesProvider');
+
+/// What erasing the person in the business of an id would remove, and what it keeps until when.
+final myErasureInProvider = FutureProvider.autoDispose.family<ErasurePreview, String>(
+  (ref, id) => ref.watch(profileRepositoryOfProvider(id)).previewMyErasure(id),
+  name: 'myErasureInProvider',
+);
+
 /// #1915 — my rights requests, newest first.
 @riverpod
 Future<List<RightsRequest>> myRightsRequests(Ref ref) async {

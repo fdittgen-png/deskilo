@@ -89,7 +89,7 @@ values (pg_temp.id('0999c0000001'), pg_temp.w(1), pg_temp.u(1), true, true, 'non
 select is(has_function_privilege('anon', 'public.leave_workspace(uuid)', 'EXECUTE')::text
           || ' ' || has_function_privilege('authenticated', 'public.leave_workspace(uuid)', 'EXECUTE')::text,
   'false true', 'authenticated alone executes leave_workspace');
-select is(pg_temp.leave(null, 1), 'P0001 not authenticated',
+select is(pg_temp.leave(null, 1), 'DKN01 not authenticated',
   'with no session nothing is left');
 
 -- ── the owner without a handover: refused, nothing changes ───────────

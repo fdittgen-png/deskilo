@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/ids/request_id.dart';
@@ -20,6 +21,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/event_payload_from_json.dart';
 import '../../domain/request_waits_from_json.dart';
 import '../../domain/workspace_event.dart';
 import '../../providers/event_providers.dart';
@@ -132,6 +134,20 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
     _finish(done: done);
   }
 
+  /// The plan the person who asks to join would be on, with its price; null for any other request and while it is not known.
+  String? _joinPlan(AppLocalizations l10n, MoneyFormat currency, AppFormat format) {
+    if (_event.type != EventType.memberJoin) return null;
+    final ask = (memberId: _event.subjectMemberId, again: _event.joinsAgain, kept: _event.takesOverRecord);
+    // what cannot be read is left out: the request can be decided without it, as before
+    final plan = ref.watch(joinPlanProvider(ask)).settled;
+    if (plan == null) return null;
+    final share = format.ratePercent(plan.share);
+    return switch (plan.monthMinor) {
+      final fee? => l10n.joinRequestPlanMonth(share, currency.formatMinor(fee)),
+      null => l10n.joinRequestPlanAgreed(share),
+    };
+  }
+
   /// Frees the buttons and reads the lists again.
   void _finish({required bool done}) {
     setState(() => _busy = false);
@@ -166,7 +182,7 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
     final me = ref.watch(requestReaderProvider);
     final mine = me.memberId == _event.actorMemberId;
     final ownAlone = mine && me.isOwner && (waits?.alone ?? false);
-    final proposal = requestProposalText(l10n, _event, currency, format);
+    final proposal = requestProposalText(l10n, _event, currency, format) ?? _joinPlan(l10n, currency, format);
     final lines = [
       ?proposal,
       if (widget.showSince)

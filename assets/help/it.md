@@ -230,7 +230,7 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 
 **Destinatari:** Tutti
 
-Ha ricevuto un ID dello spazio, un codice QR o un messaggio di invito e vuole entrare. Chiede di aderire come membro e un amministratore la accoglie.
+Ha ricevuto un ID dello spazio, un codice QR o un messaggio di invito e vuole entrare. Chiede di aderire come membro e un amministratore la accoglie. Prima dell'adesione, l'app mostra il piano con cui inizia e il suo prezzo mensile, se l'attività ne addebita uno. Chi la accetta legge lo stesso, e se diventa amministratore.
 
 ![](assets/help/images/user-start-join.it.b8fa17aa9.jpg)
 
@@ -405,7 +405,7 @@ Appartiene a più attività e vuole un ordine tutto suo. Cuori, gruppi, stelle e
 - Finché non ha spostato alcun posto, i posti usati per ultimi sono in cima. Il Suo primo spostamento mantiene l'ordine che vede e lo trasforma in **Il mio ordine**.
 - In **Il mio ordine**, tenga premuto un posto per un secondo per trascinarlo, oppure usi **Sposta su** e **Sposta giù** nel suo menu.
 - Tocchi il nome di un gruppo per comprimerlo. I gruppi che ha creato possono essere rinominati o eliminati dal loro menu; **Preferiti** e **Altri** ci sono sempre.
-- **Lascia questo posto** si trova alla fine del menu di un posto. Smette di essere membro; prenotazioni, fatture e messaggi restano all'attività. I proprietari cedono prima l'attività.
+- **Lascia questo posto** si trova alla fine del menu di un posto. Smette di essere membro; prenotazioni, fatture e messaggi restano all'attività. Chi gestisce i membri legge che lei è uscito e quante prenotazioni restano; le prenotazioni rimangono finché qualcuno non le libera. I proprietari cedono prima l'attività.
 
 **Vedi anche:** [Profili: un account, più spazi](help:user.profile.profiles) · [Cancellare i miei dati](help:user.privacy.erase)
 
@@ -2448,6 +2448,7 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 - Annulla le sue prenotazioni aperte ed elimina i messaggi che ha inviato in questa attività. I messaggi da persona a persona, fuori da ogni attività, restano finché lei non li elimina. Le prenotazioni passate restano come registro di occupazione dell'attività.
 - Il suo profilo viene cancellato quando nient'altro ne ha bisogno. Resta finché lei è membro di un'altra attività, anche in pausa, finché una richiesta di adesione attende la risposta o finché ha accesso a delle fatture. Prima di cancellare, la domanda indica per che cosa resta.
 - Per sparire ovunque, cancelli i suoi dati in ogni attività, anche dove la sua iscrizione è in pausa. L'ultima cancella il profilo.
+- Chi è andato via vede ciò che è conservato e può cancellarlo: **Privacy e dati** in Io elenca le attività che ha lasciato, fino alla cancellazione.
 - Se appartiene a più attività e ne lascia una che non è aperta, resta collegato e nell'attività che ha aperto. Se lascia quella aperta, o l'unica che ha, viene scollegato.
 - Ciò che questo dispositivo conservava dell'attività lasciata se ne va con essa, anche un cronometro in corso e i tempi non ancora salvati. Li salvi prima, se l'attività deve averli.
 - Le registrazioni contabili restano per il periodo di conservazione previsto dalla legge, per identificativo e non per nome.
@@ -5960,7 +5961,7 @@ Vuole che le persone trovino il suo spazio e chiedano di unirsi. La schermata **
 
 1. Apra [ID dello spazio e QR](app:/workspace-code). Viene mostrata la scheda **Invito membro**.
 2. Tocchi **Copia ID** per incollare l'ID dove vuole, oppure **Condividi come PNG** per stampare o affiggere il codice QR.
-3. Per scegliere un ID facile da ricordare, tocchi **Cambia l'ID dello spazio**, digiti da 4 a 20 lettere o cifre e tocchi **Salva**.
+3. Per scegliere un ID facile da ricordare, apra il menu della pagina, scelga **Cambia l'ID dello spazio** e confermi: i codici QR stampati e i messaggi con il vecchio ID smettono di funzionare. Poi digiti da 4 a 20 lettere o cifre e tocchi **Salva**.
 
 **Da sapere**
 
@@ -6006,7 +6007,7 @@ Vuole inviare un invito cordiale e già pronto invece di un semplice codice.
 2. Compili **Nome (facoltativo)**, **Cognome (facoltativo)** e, se vuole, il numero di telefono.
 3. Sotto **Ruoli all'arrivo**, tocchi i ruoli che questa persona deve ricevere quando si unisce.
 4. Scelga la **Lingua del messaggio**.
-5. Lo invii con **WhatsApp**, **SMS** o **Condividi…**.
+5. Lo invii con **WhatsApp**, **SMS** o **Condividi…**. Il codice e il messaggio restano nella finestra, ciascuno con un pulsante per copiare, finché non la chiude; **Creare il codice senza inviarlo** li mostra senza inviare nulla.
 
 **Da sapere**
 
@@ -8315,6 +8316,7 @@ Un nuovo arrivato attende la Sua decisione, oppure un membro si prende una pausa
 - La sospensione è riservata ai proprietari e conserva tutta la cronologia.
 - Un membro che se n'è andato mostra **Uscito** e non può essere sospeso.
 - Una sospensione e una modifica della quota contano a mesi interi, dal primo mese il cui primo giorno cade alla loro data o dopo; nulla è calcolato pro rata. Un mese già fatturato mantiene quanto indica la sua fattura; una modifica conta dal primo mese non ancora fatturato. Un mese sospeso dal primo giorno non deve alcuna quota di abbonamento e non include mezze giornate; una sospensione che inizia il 15 lascia quel mese addebitato per intero e libera il successivo. La scheda **Piano** di un membro elenca le modifiche programmate, con i mesi addebitati e liberi, e il primo estratto in cui compare una modifica della quota. Per cambiare un piano, scegliete **Il prima possibile** o **Dal primo di un mese**; una sospensione prende il giorno in cui inizia e, se noto, il giorno **Di nuovo attivo il**. Prima di applicare, l'attività dice cosa significa il cambiamento in denaro e quante prenotazioni cadono nei mesi liberati; una data impossibile viene rifiutata con la più vicina possibile.
+- Una pausa viene comunicata al membro con il primo giorno e il giorno della ripresa, e compare nelle sue finanze. Viene comunicato anche se una pausa prevista è annullata o non può iniziare nel suo giorno. Cambiando il piano di una persona si vedono il nome, il piano attuale e quello nuovo, ciascuno con il prezzo.
 
 **Vedi anche:** [Invitare un membro](help:user.members.invite)
 
@@ -12936,7 +12938,7 @@ Vuole scegliere come le persone raggiungono il suo spazio e chi le fa entrare. E
 
 **Passaggi**
 
-1. Apra [ID dello spazio e QR](app:/workspace-code). Scelga un ID che le persone possano ricordare con **Cambia l'ID dello spazio**: da 4 a 20 lettere o cifre, unico in tutto DesKilo.
+1. Apra [ID dello spazio e QR](app:/workspace-code). Scelga un ID che le persone possano ricordare con **Cambia l'ID dello spazio** nel menu della pagina: da 4 a 20 lettere o cifre, unico in tutto DesKilo.
 2. Per una persona precisa, tocchi **Invita qualcuno**. Compili il nome, spunti **Ruoli all'arrivo** se deve ricevere un ruolo, scelga la **Lingua del messaggio** e invii.
 3. Quando qualcuno chiede di partecipare, la sua riga in [Membri e piani](app:/members) riporta **In attesa**. La apra e scelga **Approva l'adesione** o **Rifiuta l'adesione**.
 
@@ -12975,7 +12977,7 @@ Vuole un invito che suoni come il suo spazio, nella lingua di chi lo riceve. Ogn
 | `{firstName}` `{lastName}` `{phone}` | Ciò che ha digitato in **Invita qualcuno**. Vuoto se non ha digitato nulla. |
 | `{workspaceName}` | Il nome del suo spazio. |
 | `{workspaceId}` | Il codice d’invito personale di questo messaggio (non l’ID pubblico dello spazio). |
-| `{inviteLink}` | Un link che apre l’app sul server giusto con il codice già inserito. |
+| `{inviteLink}` | Un indirizzo web che apre l’app in qualsiasi browser, sul server giusto con il codice già inserito. Dove non è noto alcun indirizzo web, dice come digitare il codice. |
 | `{downloadUrl}` | La pagina dell’app nello store. |
 | `{role}` | Il ruolo offerto dall’invito, nella lingua del messaggio. |
 

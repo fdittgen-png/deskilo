@@ -230,7 +230,7 @@ Vous voulez que l'on trouve votre espace et que l'on demande à le rejoindre. L'
 
 1. Ouvrez [ID de l'espace et QR](app:/workspace-code). L'onglet **Invitation membre** s'affiche.
 2. Touchez **Copier l'ID** pour le coller où vous voulez, ou **Partager en PNG** pour imprimer ou afficher le code QR.
-3. Pour choisir un ID facile à retenir, touchez **Changer l'ID de l'espace**, saisissez 4 à 20 lettres ou chiffres et touchez **Enregistrer**.
+3. Pour choisir un ID facile à retenir, ouvrez le menu de la page, choisissez **Changer l'ID de l'espace** et confirmez : les QR codes imprimés et les messages avec l'ancien ID cessent de fonctionner. Saisissez ensuite 4 à 20 lettres ou chiffres et touchez **Enregistrer**.
 
 **Bon à savoir**
 
@@ -278,7 +278,7 @@ Vous voulez envoyer une invitation chaleureuse et toute prête plutôt qu'un sim
 2. Remplissez **Prénom (facultatif)**, **Nom (facultatif)** et, si vous le souhaitez, le numéro de téléphone.
 3. Sous **Rôles à l'arrivée**, touchez chaque rôle que cette personne doit recevoir en rejoignant l'espace.
 4. Choisissez la **Langue du message**.
-5. Envoyez-le avec **WhatsApp**, **SMS** ou **Partager…**.
+5. Envoyez-le avec **WhatsApp**, **SMS** ou **Partager…**. Le code et le message restent dans la fenêtre, chacun avec un bouton pour copier, jusqu'à ce que vous la fermiez ; **Créer le code sans l'envoyer** les montre sans rien envoyer.
 
 **Bon à savoir**
 

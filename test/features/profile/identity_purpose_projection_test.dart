@@ -18,6 +18,7 @@ import 'dart:convert';
 
 import 'package:deskilo/features/profile/data/supabase_profile_repository.dart';
 import 'package:deskilo/features/profile/domain/profile_projection.dart';
+import 'package:deskilo/features/workspace/data/member_name_row.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -108,6 +109,31 @@ typedef _Call = ({String path, Object? body});
 }
 
 void main() {
+  test('who has left is read by name alone', () {
+    final row = <String, dynamic>{
+      'id': 'u-1',
+      'purposes': ['name'],
+      'name': {'display_name': 'Ann', 'phone': '+33'},
+      'community': {'whatsapp': '+33'},
+    };
+    final profile = profileFromProjection(row);
+    expect((profile.displayName, profile.identity.phone, profile.whatsapp, profile.neverSeen), ('Ann', '', '', false));
+    expect(memberNameOfRow(row), 'Ann');
+  });
+
+  test('the name of a list is the structured one where it may be read', () {
+    expect(
+      memberNameOfRow({
+        'id': 'u-1',
+        'purposes': ['community', 'operational'],
+        'community': {'display_name': 'annie'},
+        'operational': {'first_name': 'Ann', 'last_name': 'Lee'},
+      }),
+      'Ann LEE',
+    );
+    expect(memberNameOfRow({'id': 'u-1', 'purposes': <String>[]}), '');
+  });
+
   test('a space mate read carries no billing identity', () async {
     final f = _fixture([_communityRow]);
     addTearDown(f.client.dispose);
@@ -256,7 +282,11 @@ void main() {
     });
 
     test('every purpose names its fields, and no field is in two', () {
-      final all = [for (final fields in profilePurposeFields.values) ...fields];
+      final all = [
+        for (final MapEntry(key: purpose, value: fields) in profilePurposeFields.entries)
+          // the name of who has left is the community's name, answered without the rest of it
+          if (purpose != ProfilePurpose.nameOnly) ...fields,
+      ];
       expect(profilePurposeFields.keys.toSet(), ProfilePurpose.values.toSet());
       expect(all.toSet().length, all.length);
       expect(all, isNot(contains('pin_hash')));

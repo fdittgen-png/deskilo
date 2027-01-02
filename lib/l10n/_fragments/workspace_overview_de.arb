@@ -15,7 +15,7 @@
   "overviewOverdueTitle": "Überfällige Forderungen",
   "overviewOverdueBasis": "{count, plural, one{1 Rechnung überfällig; {unknown} ohne belegte Fälligkeit und {held} angehalten, gesondert} other{{count} Rechnungen überfällig; {unknown} ohne belegte Fälligkeit und {held} angehalten, gesondert}}",
   "overviewOverdueDefinition": "Was Mitglieder auf ausgestellte Rechnungen nach ihrer belegten Fälligkeit noch schulden, nach Gutschriften, Teilzahlungen und Abschreibungen, nach den Mahnregeln. Eine Rechnung ohne belegte Fälligkeit oder mit Mahnsperre wird gesondert gezählt und ist nicht im Betrag.",
-  "overviewMembershipsDefinition": "Die aktiven Personen mit einem Plan über 0 oder einer laufenden Mitgliedschaft des Studios, jede einmal gezählt. Wer pausiert oder ausgetreten ist, zählt nicht, ebenso wenig eine Mitgliedschaft, die noch nicht begonnen hat oder vorbei ist. Die Zahl der Personen daneben umfasst alle, die aktiv sind.",
+  "overviewMembershipsDefinition": "Die aktiven Personen mit einem Plan über 0 oder einer laufenden Mitgliedschaft, jede einmal gezählt. Wer pausiert oder ausgetreten ist, zählt nicht, ebenso wenig eine Mitgliedschaft, die noch nicht begonnen hat oder vorbei ist. Die Zahl der Personen daneben umfasst alle, die aktiv sind.",
   "overviewCurrentState": "Heutiger Wert: für einen vergangenen Zeitraum wird kein Verlauf gespeichert.",
   "overviewPendingActions": "Wartet auf eine Entscheidung",
   "overviewPendingActionsDefinition": "Die Anträge, über die die Prüfer des Raums noch nicht entschieden haben, und die Personen, die beitreten möchten, heute.",

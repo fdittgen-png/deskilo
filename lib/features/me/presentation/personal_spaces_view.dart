@@ -108,19 +108,12 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
     final linked = ref.watch(linkedServerSpacesProvider).value ?? const <LinkedServerSpaces>[]; // empty-ok: a server that did not answer says so among them
     // a place on a linked server is one of the person's like any other
     final some = loaded != null && !noSpaceAtAll(loaded, local, linked);
-    final count = loaded == null ? 0 : _countOf(personalSpaceRows(loaded, local), linked);
-    final shown = loaded == null || !_narrowed
-        ? count
-        : _countOf(
-            personalSpaceRows(loaded, local, query: _query, filter: _filter),
-            linkedPlaces(linked, query: _query, filter: _filter),
-          );
     return MePage(
       title: l10n.meMySpaces,
       about: loaded == null
           ? null
           : Text(
-              some && _narrowed ? l10n.mySpacesCountOf(shown, count) : l10n.mySpacesCount(count),
+              _counted(l10n, loaded, local, linked, narrowed: some && _narrowed),
               key: const ValueKey('my-spaces-count'),
             ),
       moreKey: const ValueKey('my-spaces-more'),
@@ -195,6 +188,28 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
         }),
       ],
     ];
+  }
+
+  /// How many places the person has; while the page is [narrowed], how many of all are shown. A place they have left is none
+  /// of theirs, but it is found when looking, so the narrowed page counts among all.
+  String _counted(
+    AppLocalizations l10n,
+    PersonalWorkspaceRefs loaded,
+    List<Workspace> local,
+    List<LinkedServerSpaces> linked, {
+    required bool narrowed,
+  }) {
+    final every = personalSpaceRows(loaded, local);
+    if (!narrowed) {
+      return l10n.mySpacesCount(
+        _countOf([for (final row in every) if (!row.left) row], linkedPlaces(linked, present: true)),
+      );
+    }
+    final shown = _countOf(
+      personalSpaceRows(loaded, local, query: _query, filter: _filter),
+      linkedPlaces(linked, query: _query, filter: _filter),
+    );
+    return l10n.mySpacesCountOf(shown, _countOf(every, linked));
   }
 
   /// How many places [rows] and those on linked servers are: a business and its test side are one.
@@ -329,7 +344,20 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
             ],
           ),
         ),
-      ..._groups(rows, personalSpaceRows(loaded, local, prefs: prefs), prefs),
+      ..._groups([for (final row in rows) if (!row.left) row], personalSpaceRows(loaded, local, prefs: prefs), prefs),
+      if ([for (final row in rows) if (row.left) row] case final past when past.isNotEmpty)
+        MePlacesGroup(
+          group: (id: MePlacesGroup.pastId, rows: past),
+          prefs: prefs,
+          beside: _beside,
+          hold: false,
+          place: (row) => MePlace(
+            row: row,
+            prefs: prefs,
+            hosted: past.any((row) => row.main.host == PersonalSpaceHost.elsewhere),
+            where: true,
+          ),
+        ),
       if (elsewhere.isNotEmpty) LinkedSpacesSection(servers: elsewhere, beside: _beside),
       if (showVisits) const MyVisitsSection(),
       if (examples.isNotEmpty) MeExamplePlaces(places: examples, beside: _beside),

@@ -217,6 +217,20 @@ final requestReaderProvider = Provider.autoDispose<({String? memberId, bool isOw
   );
 });
 
+/// A request to join, as the plan behind it is looked up: the member's row, and whether the person comes back or takes over a
+/// record the business kept for them.
+typedef JoinAsk = ({String memberId, bool again, bool kept});
+
+/// The plan whoever asks to join would be on, in percent, with its price for a month in minor units (null where a price was
+/// agreed with them); null where the business charges none. The app wires it: the events never import the money.
+typedef JoinPlan = ({int share, int? monthMinor});
+
+/// The [JoinPlan] of a request, read when its card is shown.
+final joinPlanProvider = FutureProvider.autoDispose.family<JoinPlan?, JoinAsk>(
+  (ref, ask) async => null,
+  name: 'joinPlanProvider',
+);
+
 /// Member names, plus what the wired sources add.
 final eventNamesProvider = FutureProvider<Map<String, String>>((ref) async {
   final names = {...await ref.watch(memberNamesProvider.future)};

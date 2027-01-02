@@ -8,6 +8,7 @@ import '../../money/domain/usage_record.dart';
 import '../domain/event_decision.dart';
 import '../domain/event_payload_from_json.dart';
 import '../domain/later_bill_from_json.dart';
+import '../domain/member_left_from_json.dart';
 import '../domain/party_roles_from_json.dart';
 import '../domain/payment_terms_change_from_json.dart';
 import '../domain/session_notice_from_json.dart';
@@ -17,6 +18,7 @@ import 'event_booking_changed_line.dart';
 import 'event_credential_change_line.dart';
 import 'event_join_line.dart';
 import 'event_pass_ending_line.dart';
+import 'event_pause_line.dart';
 import 'event_person_name.dart';
 import 'event_project_time_line.dart';
 import 'event_session_request_line.dart';
@@ -66,6 +68,7 @@ String eventLine(
   final cents = event.payload['amount_cents'] as int?;
   final amount = cents == null ? '' : currency.formatMinor(cents);
   var line = switch ((event.type, event.action)) {
+    (EventType.memberStatusChange, _) => memberStatusLine(l10n, event, names, format),
     (EventType.reservation, EventAction.created) =>
       l10n.eventReservationCreated(actor, target),
     (EventType.reservation, EventAction.modified) =>
@@ -304,8 +307,8 @@ bool _appendsSubject(WorkspaceEvent event) {
       event.type == EventType.billingPartyLinkRequested ||
       event.type == EventType.supplierPartyLink ||
       event.type == EventType.soleDecision ||
-      event.type == EventType.memberRolesLeft ||
-      event.type == EventType.memberAbsence ||
+      event.type == EventType.memberRolesLeft || event.type == EventType.memberLeft ||
+      event.type == EventType.memberAbsence || event.pauseDays != null || event.calledOffPause != null ||
       event.type == EventType.partyLinkRequested) {
     return false;
   }
@@ -413,6 +416,7 @@ String _noticeOrFallbackLine(
   WorkspaceEvent event,
   String actor,
 ) => switch (event.type) {
+  EventType.memberLeft => l10n.eventMemberLeft(bookingsAheadOnLeaving(event.payload), actor),
   EventType.badgeSecurityAlert => l10n.eventBadgeSecurityAlert(
     (event.payload['failures'] as num?)?.toInt() ?? 0,
     (event.payload['window_minutes'] as num?)?.toInt() ?? 0,

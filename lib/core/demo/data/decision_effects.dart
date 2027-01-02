@@ -97,6 +97,7 @@ void wireDecisionEffects(
 
   _wireShareRequests(events, workspaces, now);
   _wireStatusRequests(events, workspaces, now);
+  _wireNewMemberPlan(workspaces, money);
 
   // a proposal taken back ends as a refused one does, and a payment frees the invoices it named
   events.onWithdrawn = (e) {
@@ -236,22 +237,36 @@ void _wireShareRequests(FakeEventRepository events, FakeWorkspaceRepository work
   };
 }
 
+/// Who joins [workspaces] with a code reads the plan of a new member and its price in [money], as invitation_preview has it.
+void _wireNewMemberPlan(FakeWorkspaceRepository workspaces, DemoMoney money) => workspaces.newMemberPlan = () {
+  final business = workspaces.workspaces.firstOrNull;
+  final pct = workspaces.newMemberDefaults[business?.id]?.subscriptionPct ?? 100;
+  final fee = money.feeBands.where((b) => b.fromPct < pct && pct <= b.toPct).firstOrNull?.feeCents ?? 0;
+  return business == null || fee == 0 ? null : (pct: pct, minor: fee, currency: business.currencyCode);
+};
+
 /// A pause, or a membership taken up again, waits in [events] where the business has a rule for it, as
 /// request_member_status_change has it: asked for twice it stays one request. A planned pause waits as
 /// schedule_member_pause has it, its request naming the change.
 void _wireStatusRequests(FakeEventRepository events, FakeWorkspaceRepository workspaces, DateTime Function() now) {
   bool confirmed() => events.policies.any((p) => p.eventType == EventType.memberStatusChange.dbName);
-  String file(String memberId, MemberStatus before, MemberStatus after, [Map<String, Object?> planned = const {}]) {
+  String file(
+    String memberId,
+    MemberStatus before,
+    MemberStatus after, {
+    Map<String, Object?> planned = const {},
+    bool applied = false,
+  }) {
     final id = 'status-${events.events.length + 1}';
     events.events.add(WorkspaceEvent(
       id: id,
       workspaceId: events.workspaceId,
       type: EventType.memberStatusChange,
-      action: EventAction.submitted,
+      action: applied ? EventAction.created : EventAction.submitted,
       actorMemberId: events.respondingMemberId,
       subjectMemberId: memberId,
       payload: {'member_id': memberId, 'before': before.name, 'after': after.name, ...planned},
-      status: EventStatus.pending,
+      status: applied ? EventStatus.applied : EventStatus.pending,
       createdAt: now(),
     ));
     return id;
@@ -288,13 +303,14 @@ void _wireStatusRequests(FakeEventRepository events, FakeWorkspaceRepository wor
       return waiting(memberId, after) ?? file(memberId, before, after);
     })
     ..askPlannedPause = (memberId, {required before, required changeId, required from, until}) {
-      if (!confirmed()) return false;
-      file(memberId, before, MemberStatus.paused, {
+      final waits = confirmed();
+      // without a rule it applies, and its entry tells the member
+      file(memberId, before, MemberStatus.paused, applied: !waits, planned: {
         'change_id': changeId,
         'effective_on': isoDay(from),
         'until': until == null ? null : isoDay(until),
       });
-      return true;
+      return waits;
     };
 }
 

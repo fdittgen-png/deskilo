@@ -25,6 +25,8 @@ import '../../../calendar/presentation/widgets/access_sheet.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/rights_requests.dart';
+import '../../providers/profile_providers.dart';
+import '../widgets/left_business_data.dart';
 import '../widgets/privacy_choice_tiles.dart';
 import '../widgets/privacy_erase_tile.dart';
 import '../widgets/rights_requests_tile.dart';
@@ -150,7 +152,32 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
             ),
           ],
         ),
+      ?_left(),
     ];
+  }
+
+  /// The businesses the person has left, each with what it keeps and the erasure; null without one. A list that could not be
+  /// read says so, as somebody's right to an erasure stands behind it.
+  PageSection? _left() {
+    final l10n = context.l10n;
+    final left = ref.watch(myLeftBusinessesProvider);
+    // nothing is said before the list is read, nor of an empty one
+    if (left case AsyncLoading() || AsyncData(value: [])) return null;
+    return PageSection(
+      id: 'left',
+      title: l10n.privacyLeftTitle,
+      description: l10n.privacyLeftIntro,
+      children: [
+        AsyncReadBody.part(
+          value: left,
+          onRetry: () => ref.invalidate(myLeftBusinessesProvider),
+          data: (list) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [for (final business in list) LeftBusinessData(business: business)],
+          ),
+        ),
+      ],
+    );
   }
 
   /// The page about the one business that is open.
@@ -194,6 +221,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
           if (open != null) SpaceNoticeTile(workspaceId: open.id),
         ],
       ),
+      if (widget.place == PrivacyPlace.apart) ?_left(),
       PageSection(
         id: 'device',
         title: l10n.privacySectionDevice,

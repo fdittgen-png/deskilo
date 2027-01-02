@@ -230,7 +230,7 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 
 **Público:** Todos
 
-Le han dado un identificador de espacio, un código QR o un mensaje de invitación, y quiere entrar. Usted solicita unirse como miembro y un administrador le da acceso.
+Le han dado un identificador de espacio, un código QR o un mensaje de invitación, y quiere entrar. Usted solicita unirse como miembro y un administrador le da acceso. Antes de unirse, la aplicación muestra el plan con el que empieza y su precio mensual, si el negocio cobra uno. Quien le acepta lee lo mismo, y si pasa a ser administrador.
 
 ![](assets/help/images/user-start-join.es.b8fa17aa9.jpg)
 
@@ -405,7 +405,7 @@ Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los g
 - Mientras no mueva usted ningún lugar, la lista muestra primero los que usó más recientemente. Su primer movimiento conserva el orden que ve y lo convierte en **Mi orden**.
 - En **Mi orden**, mantenga pulsado un lugar durante un segundo para arrastrarlo, o use **Subir** y **Bajar** en su menú.
 - Toque el nombre de un grupo para plegarlo. Los grupos que haya creado pueden renombrarse o eliminarse desde su menú; **Favoritos** y **Otros** siempre están ahí.
-- **Salir de este lugar** está al final del menú de cada lugar. Usted deja de ser miembro; las reservas, las facturas y los mensajes se quedan en el negocio. Los propietarios transmiten antes el negocio.
+- **Salir de este lugar** está al final del menú de cada lugar. Usted deja de ser miembro; las reservas, las facturas y los mensajes se quedan en el negocio. Quien gestiona los miembros lee que usted se ha ido y cuántas reservas quedan por delante; las reservas siguen hasta que alguien las libere. Los propietarios transmiten antes el negocio.
 
 **Véase también:** [Perfiles: una cuenta, varios espacios](help:user.profile.profiles) · [Borrar mis datos](help:user.privacy.erase)
 
@@ -2448,6 +2448,7 @@ Usted quiere dejar un espacio y que se borren sus datos.
 - Cancela sus reservas abiertas y borra los mensajes que envió en este negocio. Los mensajes de persona a persona, fuera de cualquier negocio, se conservan hasta que usted los borre. Las reservas pasadas se conservan como registro de ocupación del negocio.
 - Su perfil se borra cuando nada más lo necesita. Se conserva mientras usted sea miembro de otro negocio, también si la membresía está en pausa, mientras una solicitud para unirse espere respuesta o mientras tenga acceso a facturas. Antes de borrar, la pregunta indica para qué se conserva.
 - Para desaparecer de todas partes, borre sus datos en cada negocio, también donde su membresía esté en pausa. El último borra el perfil.
+- Quien se ha ido ve lo que se conserva y puede borrarlo: **Privacidad y datos** en Yo muestra los negocios que ha dejado, hasta el borrado.
 - Si pertenece a varios negocios y abandona uno que no está abierto, su sesión sigue iniciada y usted sigue en el negocio que tiene abierto. Si abandona el que está abierto, o el único que tiene, se cierra su sesión.
 - Lo que este dispositivo guardaba del negocio que abandona desaparece con él, también un cronómetro en marcha y los tiempos aún sin guardar. Guárdelos antes si el negocio debe tenerlos.
 - Los registros contables se conservan durante el plazo legal de conservación, por identificador y no por nombre.
@@ -5960,7 +5961,7 @@ Usted quiere que la gente encuentre su espacio y pida unirse. La pantalla **ID d
 
 1. Abra [ID del espacio y QR](app:/workspace-code). Se muestra la pestaña **Invitación de miembro**.
 2. Toque **Copiar ID** para pegar el ID donde quiera, o **Compartir como PNG** para imprimir o publicar el código QR.
-3. Para elegir un ID fácil de recordar, toque **Cambiar el ID del espacio**, escriba de 4 a 20 letras o dígitos y toque **Guardar**.
+3. Para elegir un ID fácil de recordar, abra el menú de la página, elija **Cambiar el ID del espacio** y confirme: los códigos QR impresos y los mensajes con el ID antiguo dejan de funcionar. Después escriba de 4 a 20 letras o dígitos y toque **Guardar**.
 
 **Conviene saber**
 
@@ -6006,7 +6007,7 @@ Usted quiere enviar una invitación amable y ya redactada en lugar de un código
 2. Rellene **Nombre (opcional)**, **Apellido (opcional)** y, si quiere, el número de teléfono.
 3. En **Roles al llegar**, toque cualquier rol que esta persona deba recibir al unirse.
 4. Elija el **Idioma del mensaje**.
-5. Envíelo con **WhatsApp**, **SMS** o **Compartir…**.
+5. Envíelo con **WhatsApp**, **SMS** o **Compartir…**. El código y el mensaje permanecen en la ventana, cada uno con un botón para copiar, hasta que la cierre; **Crear el código sin enviarlo** los muestra sin enviar nada.
 
 **Conviene saber**
 
@@ -8315,6 +8316,7 @@ Un recién llegado espera su decisión, o un miembro se toma un descanso, y quie
 - La pausa es cosa de los propietarios y conserva todo el historial.
 - Un miembro que se fue aparece como **Salido** y no se puede pausar.
 - Una pausa y un cambio de cuota cuentan por meses enteros, desde el primer mes cuyo primer día cae en su fecha o después; nada se prorratea. Un mes ya facturado conserva lo que dice su factura; un cambio cuenta desde el primer mes aún no facturado. Un mes en pausa desde su primer día no debe cuota de suscripción ni incluye medias jornadas; una pausa que empieza el 15 deja ese mes cobrado completo y libera el siguiente. La pestaña **Plan** de un miembro lista los cambios programados, con los meses cobrados y libres, y el primer extracto en que aparece un cambio de cuota. Al cambiar un plan, elija **Lo antes posible** o **Desde el primero de un mes**; una pausa toma el día en que empieza y, si se conoce, el día **De nuevo activo el**. Antes de aplicar, la tarea dice lo que el cambio supone en dinero y cuántas reservas caen en los meses liberados; una fecha imposible se rechaza con la más temprana posible.
+- Una pausa se comunica al miembro con su primer día y el día en que se reanuda, y figura en sus propias finanzas. También se comunica si una pausa prevista se cancela o no puede empezar en su día. Al cambiar el plan de una persona se ven su nombre, el plan actual y el nuevo, cada uno con su precio.
 
 **Véase también:** [Invite a un miembro](help:user.members.invite)
 
@@ -12936,7 +12938,7 @@ Usted quiere elegir cómo llega la gente a su espacio y quién la deja entrar. E
 
 **Pasos**
 
-1. Abra [ID del espacio y QR](app:/workspace-code). Elija un ID que la gente pueda recordar con **Cambiar el ID del espacio**: de 4 a 20 letras o cifras, único en todo DesKilo.
+1. Abra [ID del espacio y QR](app:/workspace-code). Elija un ID que la gente pueda recordar con **Cambiar el ID del espacio** en el menú de la página: de 4 a 20 letras o cifras, único en todo DesKilo.
 2. Para una persona con nombre, toque **Invitar a alguien**. Rellene el nombre, marque **Roles al llegar** si debe recibir un rol, elija el **Idioma del mensaje** y envíe.
 3. Cuando alguien pide unirse, su fila en [Miembros y planes](app:/members) dice **Pendiente**. Ábrala y elija **Aprobar membresía** o **Rechazar membresía**.
 
@@ -12975,7 +12977,7 @@ Usted quiere una invitación que suene a su espacio, en el idioma de quien la re
 | `{firstName}` `{lastName}` `{phone}` | Lo que escribió en **Invitar a alguien**. Vacío si no escribió nada. |
 | `{workspaceName}` | El nombre de su espacio. |
 | `{workspaceId}` | El código de invitación personal de este mensaje (no el ID público del espacio). |
-| `{inviteLink}` | Un enlace que abre la aplicación en el servidor correcto con el código ya rellenado. |
+| `{inviteLink}` | Una dirección web que abre la aplicación en cualquier navegador, en el servidor correcto y con el código ya rellenado. Donde no se conoce ninguna dirección web, dice cómo escribir el código. |
 | `{downloadUrl}` | La página de la aplicación en la tienda. |
 | `{role}` | El rol que ofrece la invitación, en el idioma del mensaje. |
 

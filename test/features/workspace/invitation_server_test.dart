@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/backend/connected_installations.dart';
 import 'package:deskilo/core/backend/context_client_providers.dart';
+import 'package:deskilo/core/links/web_app_address.dart';
 import 'package:deskilo/core/share/text_sharer.dart';
 import 'package:deskilo/features/workspace/domain/invite_uri.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -55,7 +56,11 @@ void main() {
         ...standardTestOverrides(workspace: repo, connectedSources: connected),
         if (elsewhere) selectedWorkspaceHostProvider.overrideWith(() => _Elsewhere(business.id)),
         if (elsewhere) currentWorkspaceProvider.overrideWith((ref) async => business),
-        textSharerProvider.overrideWithValue((text) async => shared.add(text)),
+        browserPageProvider.overrideWithValue(Uri.parse('https://app.example.org/?utm=1#/workspace-code')),
+        textSharingProvider.overrideWithValue((text) async {
+          shared.add(text);
+          return TextShareOutcome.shared;
+        }),
       ],
     );
     await tester.pumpAndSettle();
@@ -77,7 +82,8 @@ void main() {
   testWidgets('the personal invitation names the server of the business', (tester) async {
     await pump(tester, (_) => const SizedBox.shrink());
     await invite(tester);
-    expect(shared.single, contains('far.example'));
+    expect(shared.single, contains('https://app.example.org/#/join?'));
+    expect(InvitationReader.read(shared.single).target?.endpoint.url, _far.url);
   });
 
   testWidgets('the code of the business names the server of the business', (tester) async {
