@@ -12,8 +12,7 @@ declare
   v_pair uuid;
   v_other text;
   -- who administers the business also reads its messages, books and opens its calendar; the owner changes it under Roles
-  v_roles jsonb := jsonb_build_object('admin', to_jsonb(public.role_default_permissions('admin')
-           || array['useMessages', 'makeReservations', 'viewCalendar']));
+  v_roles jsonb := public.new_business_rights();
   -- Only an object is accepted. A client that sends an array or a
   -- string does not get to decide the shape of this column.
   v_flags jsonb := case

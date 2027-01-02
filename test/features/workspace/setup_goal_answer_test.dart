@@ -62,6 +62,20 @@ void main() {
     expect(_studio(missing: 'no_customer').nextStep?.step, 'session_services', reason: 'no step repairs it');
   });
 
+  test('a piece this app does not know is an open question, and the guide still names the next step', () {
+    final status = SetupStatus.fromJson({
+      'first_goal': {
+        'goal': 'class_booking',
+        'steps': ['session_services', 'member_rights'],
+        'reached': false,
+        'can': {'state': 'missing', 'missing': 'a_piece_of_a_later_server', 'step': 'member_rights'},
+      },
+      'steps': [_step('session_services', 'ready'), _step('member_rights', 'needs_configuration')],
+    });
+    expect(status.firstGoal?.can, isA<SetupGoalUnchecked>());
+    expect(status.nextStep?.step, 'member_rights');
+  });
+
   test('a goal that has happened lacks nothing', () {
     final status = _studio(reached: true);
     expect(status.firstGoal?.can, isNull);

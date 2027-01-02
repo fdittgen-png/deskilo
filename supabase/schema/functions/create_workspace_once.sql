@@ -57,6 +57,10 @@ begin
          on t.pair_id = s.pair_id and t.id <> s.id
       where s.id = v_id and s.pair_id is not null;
     perform set_config('deskilo.being_made', '', true);
+    -- a template that names no rights of the administrators leaves those a new business starts with
+    update public.workspaces w set role_permissions = w.role_permissions || public.new_business_rights()
+      from public.workspaces s
+     where s.id = v_id and (w.id = s.id or w.pair_id = s.pair_id) and not w.role_permissions ? 'admin';
   end if;
   -- 0284: created as a pair, it is shown as one.
   if p_with_twin then

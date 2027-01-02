@@ -6637,8 +6637,8 @@ routine public.create_series(p_workspace_id uuid, p_seat_id uuid, p_first_start 
 routine public.create_service_v1(p_workspace_id uuid, p_request_id uuid, p_service jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f5cb29267106
 routine public.create_stock_item_v1(p_workspace_id uuid, p_request_id uuid, p_item jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1af1ae2871ea
 routine public.create_subscription_level(p_workspace_id uuid, p_percent integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1da31a0f2287
-routine public.create_workspace(p_name text, p_country_code text, p_currency_code text, p_timezone text, p_environment text, p_with_twin boolean, p_feature_flags jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:f7f7c0ec60e3
-routine public.create_workspace_once(p_client_request_id uuid, p_name text, p_country_code text, p_currency_code text, p_timezone text, p_environment text, p_with_twin boolean, p_feature_flags jsonb, p_template_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:c0955114ce76
+routine public.create_workspace(p_name text, p_country_code text, p_currency_code text, p_timezone text, p_environment text, p_with_twin boolean, p_feature_flags jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:3cf2ea85c486
+routine public.create_workspace_once(p_client_request_id uuid, p_name text, p_country_code text, p_currency_code text, p_timezone text, p_environment text, p_with_twin boolean, p_feature_flags jsonb, p_template_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:aa1dcca0a2fc
 routine public.create_workspace_twin(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:972ecab594dc
 routine public.credit_note_goods_back(p_workspace_id uuid, p_credit_id uuid) -> TABLE(reversal_id uuid, movement_id uuid, sale_id uuid, line_id text, still numeric) | function | definer | stable | exec:service_role | body:46892c1df245
 routine public.credit_note_goods_lines(p_workspace_id uuid, p_credit_id uuid) -> TABLE(line_id text, name text, unit text, quantity numeric, place text, may_go_again boolean, closed_order_id uuid, closed_order text) | function | definer | stable | exec:service_role | body:d5cb12bb1847
@@ -7951,6 +7951,7 @@ routine public.members_customer_group_rules() -> trigger | function | invoker | 
 routine public.members_invitation_roles() -> trigger | function | definer | volatile | exec:service_role | body:bd2f17c947c3
 routine public.members_joined_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:cf762e637d48
 routine public.members_left_since(p_workspace_id uuid, p_day date) -> SETOF uuid | function | definer | stable | exec:service_role | body:156b24770ce8
+routine public.members_may_book(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:04ab1756e7c2
 routine public.members_mcp_invalidate() -> trigger | function | definer | volatile | exec:service_role | body:780fabdcf82f
 routine public.members_mirror_to_twin() -> trigger | function | definer | volatile | exec:service_role | body:bedd100ddcbd
 routine public.members_permitted(p_workspace_id uuid, p_permissions text[]) -> TABLE(permission text, member_id uuid) | function | definer | stable | exec:service_role | body:a90585329617
@@ -8065,6 +8066,7 @@ routine public.national_channel_of(p_country text) -> text | function | invoker 
 routine public.national_channel_state_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b4057a26d1b4
 routine public.national_channel_states(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:1c422b7803ef
 routine public.negotiated_item_price(p_member_id uuid, p_kind text, p_item_id uuid) -> integer | function | definer | stable | exec:authenticated,service_role | body:7207fa37a89e
+routine public.new_business_rights() -> jsonb | function | invoker | immutable | exec:service_role | body:1802a6bc829a
 routine public.new_member_overage(p_workspace_id uuid, p_share integer) -> text | function | definer | stable | exec:service_role | body:99fcf2e4c525
 routine public.new_member_share(p_workspace_id uuid) -> integer | function | definer | stable | exec:service_role | body:9e07a8cd2263
 routine public.newer_workspace_templates_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:476cf1e482ec
@@ -9489,7 +9491,7 @@ routine public.setup_goal_next_step(p_status jsonb) -> text | function | invoker
 routine public.setup_goal_place_free(p_workspace_id uuid, p_slot integer, p_from timestamp with time zone, p_to timestamp with time zone) -> boolean | function | definer | stable | exec:service_role | body:29c2f03a6d77
 routine public.setup_goal_place_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:9312efb7e809
 routine public.setup_goal_reached(p_workspace_id uuid, p_goal text, p_steps jsonb) -> boolean | function | definer | stable | exec:service_role | body:901fd379fcd3
-routine public.setup_goal_ready(p_workspace_id uuid, p_goal text) -> jsonb | function | definer | stable | exec:service_role | body:6a580cd425fa
+routine public.setup_goal_ready(p_workspace_id uuid, p_goal text) -> jsonb | function | definer | stable | exec:service_role | body:e35ac1667166
 routine public.setup_goal_ready_v1(p_workspace_id uuid, p_goal text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8f42b9528c9c
 routine public.setup_goal_table() -> jsonb | function | invoker | immutable | exec:service_role | body:ad308337653f
 routine public.setup_goal_time_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:99d501d5ee2d

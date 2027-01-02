@@ -178,8 +178,7 @@ class RolesScreen extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref, {
     required Workspace? workspace,
-    required bool canEdit,
-    required PermissionRole? myRole,
+    required ({bool canEdit, PermissionRole? role}) mine,
     required List<DeskRole> roles,
     required Widget? ownRoles,
   }) {
@@ -196,9 +195,9 @@ class RolesScreen extends ConsumerWidget {
       ),
       body: RolesDesk(
         workspace: workspace,
-        canEdit: canEdit,
-        myRole: myRole,
-        intro: canEdit ? l10n.rolesIntroEditor : l10n.rolesIntroReadOnly,
+        canEdit: mine.canEdit,
+        myRole: mine.role,
+        intro: mine.canEdit ? l10n.rolesIntroEditor : l10n.rolesIntroReadOnly,
         roles: roles,
         onToggle: (role, permission, current) => _toggle(context, ref,
             role: role, permission: permission, current: current),
@@ -238,8 +237,7 @@ class RolesScreen extends ConsumerWidget {
     if (WindowClass.of(context).index >= WindowClass.expanded.index) {
       return _desk(context, ref,
           workspace: workspace,
-          canEdit: canEdit,
-          myRole: myRole,
+          mine: (canEdit: canEdit, role: myRole),
           roles: _deskRoles(l10n, roles, locale,
               administrator: administrator, ownRolesLink: ownRolesLink),
           ownRoles: ownRolesLink ? _ownRolesTile(context) : null);

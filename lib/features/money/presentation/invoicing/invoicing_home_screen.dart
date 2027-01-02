@@ -252,6 +252,12 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     return LooseChargesCard(workspaceId: workspace.id, currency: workspace.currencyCode);
   }
 
+  /// The payments received in [window]; none are asked for where they are not [shown].
+  AsyncValue<List<ReceivedPayment>> _receivedIn(
+    ({String workspaceId, DateTime from, DateTime to}) window, {
+    required bool shown,
+  }) => shown ? ref.watch(receivedPaymentsProvider(window)) : const AsyncData([]);
+
   Widget _home(BuildContext context, List<Invoice> invoices) {
     // #3680 — while a status read is still running, nothing is counted.
     if (ref.watch(invoicingStatusesWaitingProvider)) return const LoadingView();
@@ -274,7 +280,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     );
     // the payments are for who reads the finances; nobody else's page asks for them
     final paymentsShown = ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewFinances);
-    final received = paymentsShown ? ref.watch(receivedPaymentsProvider(window)) : null;
+    final received = _receivedIn(window, shown: paymentsShown);
     final reader = ref.watch(invoicingReaderProvider);
     final receivables = reader.read(invoices);
     final rentals = ref.watch(customersWithRentalsDueProvider);
@@ -312,7 +318,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
       ],
       // Each payment dated by its match on the business's calendar.
       received: [
-        for (final p in received?.value ?? const <ReceivedPayment>[]) // empty-ok: a failed read is the named source `payments`
+        for (final p in received.value ?? const <ReceivedPayment>[]) // empty-ok: a failed read is the named source `payments`
           (currency: p.currency, minor: p.minor, on: dayOf(p.on)),
       ],
       paymentsShown: paymentsShown,
@@ -320,7 +326,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
       failed: {
         ...ref.watch(invoicingFailedSourcesProvider),
         // #4414 kept: the failed sources the banner names
-        if (received?.hasError ?? false) InvoicingSource.payments,
+        if (received.hasError) InvoicingSource.payments,
         // #4414 kept: same; #4946 a member whose preview failed leaves the month's list incomplete: named, retried
         if (overview.hasError || _partial(overview)) InvoicingSource.toInvoice,
         ..._failedEntries(rentals, runs),
