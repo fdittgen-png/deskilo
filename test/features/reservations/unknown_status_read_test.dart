@@ -88,7 +88,11 @@ class _Window extends FakeReservationRepository {
 }
 
 void main() {
-  setUp(UnreadableRows.instance.reset);
+  setUp(() {
+    UnreadableRows.instance.reset();
+    // its own store: one that other files have filled keeps its length when an entry is added
+    TraceLogger.instance = TraceLogger();
+  });
 
   test('three rows, one with a future status: two come back, one is counted, '
       'returned and traced', () {
