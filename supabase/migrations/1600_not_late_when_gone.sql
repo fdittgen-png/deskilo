@@ -8,6 +8,7 @@
 -- late while its delivery said complete. Both reads now ask what is left, as the delivery and the list of what is still to
 -- deliver do: the whole order (order_goods_left), and the list read a page at a time (customer_orders_goods).
 
+-- restates 1258
 create or replace function public.customer_order_late(o public.customer_orders) returns boolean
 language sql stable set search_path = public as $fn$
   select o.order_type <> 'return' and o.status in ('confirmed', 'invoiced') and exists (
