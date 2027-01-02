@@ -103,6 +103,8 @@ insert into of_members values
   ('accessories', 'offer'), ('credit_products', 'offer'), ('fee_bands', 'offer'), ('guest_pass_offers', 'offer'), ('packages', 'offer'),
   ('plans', 'offer'), ('services', 'offer'), ('session_course_series', 'offer'), ('session_entitlement_products', 'offer'),
   ('till_categories', 'offer'), ('vat_rates', 'offer'),
+  -- the timetable: the classes, who leads each and who teaches what
+  ('sessions', 'offer'), ('session_leaders', 'offer'), ('session_practitioner_services', 'offer'),
   ('desks', 'place'), ('levels', 'place'), ('offices', 'place'), ('seats', 'place'), ('session_room_kinds', 'place'), ('session_rooms', 'place'),
   ('sites', 'place'), ('workspaces', 'place'),
   ('closure_days', 'rule'), ('counter_cash_reasons', 'rule'), ('expense_categories', 'rule'), ('number_sequences', 'rule'),
@@ -295,7 +297,7 @@ declare
   u_teacher uuid := gen_random_uuid();
   u_member uuid := gen_random_uuid();
   ws uuid; ws_own uuid; m_host uuid; v_id uuid; u record;
-  m_customer uuid; m_teacher uuid;
+  m_customer uuid; m_teacher uuid; v_service uuid;
 begin
   for u in select * from (values (u_host, 'host'), (u_stranger, 'stranger'), (u_left, 'left'), (u_payer, 'payer'),
                                  (u_payer_ended, 'payer_ended'), (u_teacher, 'teacher_left'), (u_member, 'member')) v(id, who) loop
@@ -340,6 +342,17 @@ begin
      set feature_flags = (select jsonb_object_agg(k, true) from jsonb_object_keys(public.feature_registry()) k)
    where id = ws;
   perform pg_temp.fill(ws, m_host);
+
+  -- a class of tomorrow with the owner's own place in it: who asks by the id of a booking is asked about one that is there
+  insert into public.services (workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery)
+  values (ws, 'Rights class', 1500, 60, 'class', 12, 'online') returning id into v_service;
+  insert into public.session_practitioners (workspace_id, display_name) values (ws, 'Rights teacher') returning id into v_id;
+  insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values (ws, v_id, v_service);
+  insert into public.sessions (workspace_id, service_id, practitioner_id, starts_at, ends_at, capacity, origin, state)
+  values (ws, v_service, v_id, now() + interval '1 day', now() + interval '25 hours', 8, 'single', 'scheduled') returning id into v_id;
+  insert into public.session_bookings (workspace_id, session_id, member_id, state) values (ws, v_id, m_host, 'booked') returning id into v_id;
+  delete from pg_temp.seed_ids where tbl = 'session_bookings';
+  insert into pg_temp.seed_ids values ('session_bookings', v_id);
 
   insert into public.members (workspace_id, user_id, is_owner, is_admin) values (ws, u_member, false, false);
   -- a customer without an account, whose bills somebody else may see; for one of the two that right was withdrawn
