@@ -111,7 +111,14 @@ Future<Uint8List> _print(
               template: template,
               facturXml: facturXml,
               colorProfile: colorProfile,
-              annexInvoices: annexInvoices,
+              annexInvoices: [
+                for (final source in annexInvoices)
+                  (
+                    invoice: source,
+                    options: InvoicePdfFileOptions(
+                        reference: ActiveTaxReference.current, workspace: workspace, template: template),
+                  ),
+              ],
               proforma: proforma,
             ),
           );

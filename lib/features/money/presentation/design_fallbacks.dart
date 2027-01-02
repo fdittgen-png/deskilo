@@ -7,6 +7,7 @@
 // its place in the design, stands in the trace.
 import 'package:flutter/foundation.dart';
 
+import '../domain/invoice_report.dart';
 import 'printed_design.dart';
 
 /// Holds that an own design was not printed, until the person was told.
@@ -37,4 +38,16 @@ final designFallbacks = DesignFallbacks();
 /// the trace and nobody is told about "your design".
 void reportRefusedDesign(PrintedDesign design) {
   if (design.own) designFallbacks.add();
+}
+
+/// The bands of [design] filled with [data]: the business's own, or the
+/// shipped ones where its own do not render, which is reported. The file and
+/// the screen both ask here, for an invoice as for each one behind it.
+({InvoiceReport report, bool own}) filledBands(BandDesign design, Map<String, Object?> data) {
+  if (design.own) {
+    final report = renderReportBands(bands: design.bands, data: data);
+    if (report != null) return (report: report, own: true);
+    designFallbacks.add();
+  }
+  return (report: renderReportBands(bands: design.shipped, data: data)!, own: false);
 }

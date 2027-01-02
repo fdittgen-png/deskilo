@@ -9,7 +9,6 @@ import '../domain/invoice_national_mentions.dart' show documentReasonLine;
 import '../domain/invoice_pdf.dart';
 import '../domain/invoice_report.dart';
 import '../domain/invoice_sales_tax.dart';
-import 'period_label.dart';
 import 'report_strings_l10n.dart' show reportStringsOf;
 
 /// The words the invoice PDF prints, in the document's language: [l10n] and
@@ -88,27 +87,6 @@ InvoicePdfStrings invoicePdfStringsOf(
     lineAmount: words.reportColTotal,
   );
 }
-
-/// #837 — every appended invoice keeps its OWN issue date and period;
-/// only the stamp is about where it went. [mentionsOf] says the lines required
-/// by law of each.
-List<InvoiceAnnex> invoiceAnnexesOf(
-  Invoice invoice,
-  List<Invoice> annexInvoices,
-  DateFormat dateFormat, {
-  required AppLocalizations l10n,
-  required String localeName,
-  required List<String> Function(Invoice source) mentionsOf,
-}) => [
-  for (final source in annexInvoices)
-    (
-      invoice: source,
-      dateLabel: dateFormat.format(source.issuedAt),
-      periodLabel: invoicePeriodLabelOf(localeName, source),
-      watermark: l10n.invoicePdfSettledIn(invoice.number),
-      mentions: mentionsOf(source),
-    ),
-];
 
 /// #488 — the pictures the report bands name, resolved by the caller.
 Future<Map<String, Uint8List>> reportImagesOf(

@@ -39,7 +39,6 @@ class InvoicePdfRequest {
     this.facturXml = '',
     this.report,
     this.colorProfile,
-    this.annexes = const [],
     this.addressWindow = AddressWindow.off,
     this.qrBillPage,
     this.paymentCode,
@@ -99,11 +98,6 @@ class InvoicePdfRequest {
   /// annex and page numbers stay non-templated regardless.
   final InvoiceReport? report;
   final Uint8List? colorProfile;
-
-  /// #837 — invoices appended AFTER this one as reference, in order.
-  /// A settlement uses it to carry the invoices it regrouped, each
-  /// stamped with the number that now owes their balance.
-  final List<InvoiceAnnex> annexes;
 
   /// #869 — where the recipient sits so it shows through a window
   /// envelope. Resolved by the caller from the template and the seller's
@@ -351,46 +345,23 @@ const String _producer = 'DesKilo';
 /// an annex listing every check-in and every booked movement of the
 /// month. Everything renders from the invoice's SNAPSHOT fields; the
 /// caller supplies localized wording so this builder stays l10n-free.
-/// #837 — one invoice appended to another as documentation: its own
-/// pages, its own stamp. [dateLabel] and [periodLabel] are the caller's
-/// formatted values, as for the main document.
-typedef InvoiceAnnex = ({
-  Invoice invoice,
-  String dateLabel,
-  String periodLabel,
-  String watermark,
-
-  /// The lines required by law of THIS invoice, as [InvoicePdfRequest.mentions].
-  List<String> mentions,
-});
-
-/// The archive PDF of one invoice: the document metadata (and, for a
-/// Factur-X, the embedded XML), then the invoice's own sheets, the QR-bill
-/// page and the appended annexes.
-Future<Uint8List> buildInvoicePdf(InvoicePdfRequest request) async {
+///
+/// The file holds its metadata (and, for a Factur-X, the embedded XML), then
+/// the invoice's own sheets, the QR-bill page and the invoices of [behind] it, in order: each on sheets of its own,
+/// printed from a request as the front one is and stamped by its own strings.
+Future<Uint8List> buildInvoicePdf(
+  InvoicePdfRequest request, {
+  List<InvoicePdfRequest> behind = const [],
+}) async {
   final doc = invoicePdfDocument(request);
   final theme = pw.ThemeData.withFont(
     base: request.baseFont,
     bold: request.boldFont,
   );
-  InvoiceSheet.primary(request, theme).addTo(doc);
+  InvoiceSheet(request, theme).addTo(doc);
   if (request.qrBillPage != null) doc.addPage(request.qrBillPage!);
-  // The regrouped invoices behind this one, each stamped with where it
-  // went. They are documentation, so they carry no report bands and are
-  // never a proforma or a copy of anything.
-  for (final annex in request.annexes) {
-    InvoiceSheet(
-      request,
-      theme,
-      invoice: annex.invoice,
-      proforma: false,
-      copy: false,
-      report: null,
-      dateLabel: annex.dateLabel,
-      periodLabel: annex.periodLabel,
-      watermarkOverride: annex.watermark,
-      mentions: annex.mentions,
-    ).addTo(doc);
+  for (final further in behind) {
+    InvoiceSheet(further, theme).addTo(doc);
   }
   // #3853 — the bytes depend only on the invoice: its issue instant, never
   // the moment it is rendered.

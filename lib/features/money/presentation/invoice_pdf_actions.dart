@@ -23,9 +23,8 @@ import '../../../core/ui/print_or_retry.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/invoice_pdf_template.dart';
-import '../domain/invoice_report.dart';
-import '../domain/report_data.dart';
 import '../providers/money_providers.dart';
+import 'design_fallbacks.dart' show filledBands;
 import 'document_pictures.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
 import 'invoice_document_locale.dart';
@@ -141,8 +140,11 @@ InvoicePdfFileOptions invoiceShareOptions(
   dueAt: invoiceDueAt(ref, invoice),
   copy: copy || rendersCopy(ref),
   settledIn: settledStampOf(ref, invoice)(words),
-  // each states the day it was due itself, as its own document does
-  annexInvoices: [for (final a in annexes) a.copyWith(dueOn: invoiceDueAt(ref, a))],
+  // each with the facts its own document is printed from
+  annexInvoices: [
+    for (final source in annexes)
+      (invoice: source, options: invoiceShareOptions(context, ref, source, const [], words: words)),
+  ],
   template: invoicePdfTemplateFor(ref),
   workspace: ref.read(currentWorkspaceProvider).value,
   // #4892 — a copy says what is still owed.
@@ -224,28 +226,17 @@ Future<void> quickViewInvoice(
     // #837 — the regrouped invoices as further sheets, same stamp as the
     // PDF, each below the one before it.
     final stamp = words.invoicePdfSettledIn(invoice.number);
-    final annexReports = <QuickPreviewAnnex>[];
-    for (final source in annexes) {
-      final sourceReport = renderReportBands(
-        bands: letter.design.onBands.bands,
-        data: withOwnerTexts(
-          {...invoiceReportData(
-            said,
-            source,
-            memberTerms: memberTermsFor(ref, source.memberId),
-            proforma: false,
-            copy: rendersCopy(ref),
-            workspace: ref.read(currentWorkspaceProvider).value,
-            reference: reference,
-            dueAt: invoiceDueAt(ref, source),
-          ), ...invoicePrintPeopleOf(ref, source).data},
-          template.texts,
+    final annexReports = <QuickPreviewAnnex>[
+      for (final (invoice: source, options: own) in options.annexInvoices)
+        (
+          number: source.number,
+          report: filledBands(
+            letter.design.onBands,
+            withOwnerTexts(invoicePaperData(said, source, own), template.texts),
+          ).report.onPaper(letter.paper ?? letter.report.paper),
+          stamp: stamp,
         ),
-      );
-      if (sourceReport != null) {
-        annexReports.add((report: sourceReport.onPaper(letter.paper ?? sourceReport.paper), stamp: stamp));
-      }
-    }
+    ];
     // #3853 — what an invoice that keeps its original shows is a preview
     final keeps = invoice.keepsOriginal;
     await letter.show(context, ref, annexes: annexReports,

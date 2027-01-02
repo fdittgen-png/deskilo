@@ -87,10 +87,13 @@ Future<String> _print(
       builder: (context) => TextButton(
         key: const ValueKey('go'),
         onPressed: () async {
-          final options = InvoicePdfFileOptions(
-            reference: ActiveTaxReference.current, workspace: business, template: template,
-            dueAt: dueAt, annexInvoices: annexes, proforma: proforma,
-          );
+          InvoicePdfFileOptions optionsOf(DateTime? dueAt, [List<RegroupedInvoice> behind = const []]) =>
+              InvoicePdfFileOptions(
+                reference: ActiveTaxReference.current, workspace: business, template: template,
+                dueAt: dueAt, annexInvoices: behind, proforma: proforma,
+              );
+          final options = optionsOf(
+              dueAt, [for (final annex in annexes) (invoice: annex, options: optionsOf(annex.dueOn))]);
           final pdf = await buildInvoicePdfFile(context, invoice, options);
           bytes = Uint8List.fromList(pdf.bytes);
         },

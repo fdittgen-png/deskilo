@@ -11,6 +11,10 @@ import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_print_people.dart';
 import '../providers/money_workspace_seam.dart' show Workspace;
 
+/// An invoice printed behind the one that took it over, with what its own
+/// paper is made from: the same facts as when it is printed alone.
+typedef RegroupedInvoice = ({Invoice invoice, InvoicePdfFileOptions options});
+
 /// What [buildInvoicePdfFile] renders besides the invoice itself.
 class InvoicePdfFileOptions {
   const InvoicePdfFileOptions({
@@ -52,7 +56,7 @@ class InvoicePdfFileOptions {
   /// #837 — the invoices this one regrouped, appended after its own
   /// pages as documentation. The caller resolves them, because only it
   /// holds the archive; each is stamped with this document's number.
-  final List<Invoice> annexInvoices;
+  final List<RegroupedInvoice> annexInvoices;
 
   /// Who issued it and for whom; callers with a ref pass [invoicePrintPeopleOf].
   final InvoicePrintPeople people;

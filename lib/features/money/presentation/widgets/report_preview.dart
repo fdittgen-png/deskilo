@@ -121,9 +121,9 @@ class ReportBlocksView extends StatelessWidget {
 /// Opens the quick preview as a PAGE (#548): white A4-wide paper at the
 /// document's own margins, panning sideways on narrow screens instead
 /// of reflowing — the preview never lies about the layout.
-/// #837 — a document shown after the main one as reference, wearing the
-/// stamp its PDF page wears.
-typedef QuickPreviewAnnex = ({InvoiceReport report, String stamp});
+/// #837 — the document [number] shown after the main one as reference, wearing
+/// the stamp its PDF page wears.
+typedef QuickPreviewAnnex = ({String number, InvoiceReport report, String stamp});
 
 /// #5221 — the document shown, named by its caller; without a name a preview
 /// of real data is a quick view, never "your newest invoice". #3853 — an
@@ -181,7 +181,7 @@ Future<void> showReportQuickPreview(
                       for (final annex in annexes) ...[
                         const SizedBox(height: AppSpacing.lg),
                         _PreviewSheet(
-                          key: ValueKey('preview-annex-${annex.stamp}'),
+                          key: ValueKey('preview-annex-${annex.number}'),
                           report: annex.report,
                           images: images,
                           stamp: annex.stamp,

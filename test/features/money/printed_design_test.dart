@@ -149,7 +149,10 @@ void main() {
         memberName: 'Ana', memberAddress: '', workspaceName: 'Test Space', workspaceAddress: '', issuerName: 'Flo', signature: '');
     String printed(InvoicePdfTemplate template, List<Invoice> annexes) => _said(invoiceDesignOf(
       invoice,
-      InvoicePdfFileOptions(reference: ActiveTaxReference.current, template: template, annexInvoices: annexes),
+      InvoicePdfFileOptions(reference: ActiveTaxReference.current, template: template, annexInvoices: [
+        for (final annex in annexes)
+          (invoice: annex, options: InvoicePdfFileOptions(reference: ActiveTaxReference.current, template: template)),
+      ]),
       language: 'en', features: _features(standard: true), l10n: englishL10n)).what;
     final own = _designed(kinds, 'base', layout: true, bands: true);
     expect(printed(own, const []), _layoutOf('invoice', 'base'));

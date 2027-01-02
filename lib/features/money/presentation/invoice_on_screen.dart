@@ -8,9 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../domain/invoice_pdf_template.dart';
-import '../domain/invoice_report.dart';
 import '../providers/money_workspace_seam.dart' show enabledFeaturesSyncProvider;
-import 'design_fallbacks.dart' show designFallbacks;
+import 'design_fallbacks.dart' show filledBands;
 import 'invoice_document_locale.dart';
 import 'invoice_pdf_file_options.dart';
 import 'prepared_letter.dart';
@@ -30,18 +29,12 @@ PreparedLetter invoiceLetter(
   final design = invoiceDesignOf(invoice, options,
       language: locale.language, features: ref.read(enabledFeaturesSyncProvider), l10n: words);
   final texted = withOwnerTexts(data, options.template.forLocale(locale.language).texts);
-  final bands = design.onBands;
-  var report = renderReportBands(bands: bands.bands, data: texted);
-  if (report == null) {
-    designFallbacks.add();
-    report = renderReportBands(bands: bands.shipped, data: texted)!;
-  }
   return PreparedLetter(
     kind: options.proforma ? 'proforma' : 'invoice',
     title: invoice.number,
     data: texted,
     design: design,
-    report: report,
+    report: filledBands(design.onBands, texted).report,
     pageLabel: words.invoicePdfPage,
     paper: Paper.fromWire(invoice.paper) ?? Paper.a4,
   );

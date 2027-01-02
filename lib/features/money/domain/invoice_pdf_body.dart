@@ -229,9 +229,8 @@ pw.Table(
     return rows.isEmpty ? _totals() : pw.Column(children: [_totals(), ...rows]);
   }
 
-  /// The balance of the request's own invoice; an annexed one prints its total.
-  InvoiceBalance? get _balance =>
-      invoice.id == sheet.request.invoice.id ? sheet.request.balance : null;
+  /// What the invoice of this sheet still owes, as its request knows it.
+  InvoiceBalance? get _balance => sheet.request.balance;
 
   List<pw.Widget> _balanceRows(InvoiceBalance? balance) {
     if (balance == null || !balance.moved || strings.remaining.isEmpty) {

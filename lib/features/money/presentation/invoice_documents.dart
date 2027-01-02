@@ -6,22 +6,17 @@
 // shows a notice; everything here returns a document or a fact about
 // one.
 import 'dart:async';
-import 'dart:typed_data';
 
-import 'package:deskilo_document_model/layout_units.dart' show LayoutException;
 import 'package:deskilo_document_model/paper.dart';
 import 'package:deskilo_document_pdf/named_drawing.dart' show NamedDrawing;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
-import 'package:intl/intl.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../../core/files/file_names.dart';
-import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/locale/report_language.dart';
 import '../../../core/time/calendar_days.dart';
@@ -31,30 +26,24 @@ import '../../../l10n/app_localizations.dart';
 import '../../events/providers/event_providers.dart';
 import '../../plan/providers/accessory_providers.dart';
 import '../../plan/providers/floor_plan_providers.dart';
-import '../domain/invoice_line_text.dart';
 import '../domain/invoice_pdf.dart';
 import '../domain/invoice_pdf_sheet.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_kind.dart';
-import '../domain/seller_address.dart';
 import '../providers/money_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import '../providers/usage_providers.dart';
 import 'design_fallbacks.dart';
 import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_document_locale.dart';
-import 'invoice_paper_data.dart';
+import 'invoice_file_paper.dart';
 import 'invoice_payment_code.dart';
 import 'invoice_pdf_file_options.dart';
-import 'invoice_pdf_file_parts.dart';
-import 'invoice_sheet_mentions.dart';
 import 'invoice_status.dart';
 import 'letter_words.dart';
-import 'period_label.dart';
 import 'printed_design.dart';
 import 'report_layout_actions.dart';
-import 'report_strings_l10n.dart';
 import 'swiss_qr_page.dart';
 
 // #3742 — the documents' policies, read before any of them is drawn.
@@ -224,9 +213,6 @@ String developmentMark(BuildContext context, WidgetRef ref) =>
         : '';
 
 
-Future<pw.Font> _asset(String asset) async =>
-    pw.Font.ttf(await rootBundle.load(asset));
-
 Future<({List<int> bytes, String fileName})> buildInvoicePdfFile(
   BuildContext context,
   Invoice invoice,
@@ -258,38 +244,14 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   final l10n = await l10nForLanguage(language);
   final proforma = options.proforma;
   final template = options.template.forLocale(language);
-  final formatLocale = locale.formatLocale;
-  final periodLabel = invoicePeriodLabelOf(language, invoice);
-  final said = documentStringsIn(l10n, locale);
-  final reportData = {
-    ...invoicePaperData(said, invoice, options),
-    if (code != null) paymentCodeName: true,
-  };
-  final features = effectiveFeatures(
-    resolveEnabledFeatures(workspace?.featureFlags ?? const {}),
-  );
-  final strings = invoicePdfStringsOf(
-    invoice,
-    settledIn: options.settledIn,
-    development: workspace?.isDevelopment ?? false,
+  final style = InvoiceFileStyle(
     l10n: l10n,
-    localeName: language,
-  );
-  final stem = _invoiceFileStem(invoice, proforma: proforma, periodLabel: periodLabel, l10n: l10n);
-  // Not the file's name: it holds the customer's, which has no place in a trace.
-  final what = invoice.number.isEmpty ? 'a proforma of $periodLabel' : invoice.number;
-  final design = invoiceDesignOf(invoice, options, language: language, features: features, l10n: l10n);
-  // #3852 — the paper frozen at issue; an invoice issued before it, A4.
-  final paper = Paper.fromWire(invoice.paper) ?? Paper.a4;
-  final dateFormat = DateFormat.yMMMd(language);
-  final annexes = invoiceAnnexesOf(
-    invoice,
-    options.annexInvoices,
-    dateFormat,
-    l10n: l10n,
-    localeName: language,
-    mentionsOf: (source) => annexMentions(source,
-        front: invoice, options: options, said: said, l10n: l10n, creditReason: strings.creditReason),
+    locale: locale,
+    template: template,
+    baseFont: await documentFont('assets/fonts/Roboto-Regular.ttf'),
+    boldFont: await documentFont('assets/fonts/Roboto-Bold.ttf'),
+    // #3852 — the paper frozen at issue; an invoice issued before it, A4.
+    paper: Paper.fromWire(invoice.paper) ?? Paper.a4,
   );
   // #2360 — a Swiss seller's invoice ends on the QR-bill its customer pays with.
   final qrPage = await swissQrPageFor(
@@ -298,115 +260,49 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     workspace?.paymentInstructions ?? const {},
     workspace?.countryCode ?? '',
     proforma: proforma,
-    font: _asset,
+    font: documentFont,
   );
-  final association = InvoiceLegal.fromJson(workspace?.invoiceLegal ?? const {}).isAssociation;
-  final words = reportStringsOf(l10n, formatLocale: formatLocale);
-  final baseFont = await _asset('assets/fonts/Roboto-Regular.ttf');
-  final boldFont = await _asset('assets/fonts/Roboto-Bold.ttf');
-  // the plain sheet, where no design renders, says the same of the seller
-  final onSheet = invoice.copyWith(
-      workspaceAddress: invoiceSellerBlock(said, invoice, workspace), issuerName: options.people.issuedBy);
-  // What the paper says of the invoice, before any design: the layout and the
-  // bands both print into the file and between the legal parts made from it.
-  InvoicePdfRequest printedWith(InvoiceReport? report, [Map<String, Uint8List> reportImages = const {}]) => InvoicePdfRequest(
-    qrBillPage: qrPage,
-    paymentCode: code,
-    addressWindow: invoiceAddressWindowOf(options, features),
-    paper: paper,
-    invoice: onSheet,
-    mentions: plainSheetMentions(reportData, l10n: l10n, printed: onSheet, creditReason: strings.creditReason),
-    balance: options.balance,
-    reportImages: reportImages,
-    lineText: (line) => invoiceLineTextFor(words, invoice, line,
-        liveAssociation: association),
-    activityText: (entry) => annexEntryText(words, entry),
-    strings: strings,
-    // #5121 -- every amount of the printed invoice names a shared symbol's
-    // currency by its code (#3851), on the banded sheet as on a layout.
-    money: documentMoneyFormat(invoice.currency, locale: formatLocale).formatMinor,
-    dateLabel: dateFormat.format(invoice.issuedAt),
-    // a day that cannot be read is printed as it is stored: it must not keep the invoice from being printed
-    dayText: (day) => switch (DateTime.tryParse(day)) { final at? => dateFormat.format(at), null => day },
-    // the stored title is the raw period ('2026-07'), never printed
-    periodLabel: invoicePeriodText(said, invoice, dateFormat),
-    annexes: annexes,
-    proforma: proforma,
-    copy: options.copy,
-    facturXml: options.facturXml,
-    colorProfile: options.colorProfile,
-    report: report,
-    baseFont: baseFont,
-    boldFont: boldFont,
+  final front = InvoiceFilePaper(style, invoice, options, code: code, qrPage: qrPage);
+  final strings = front.strings;
+  final stem = _invoiceFileStem(invoice, proforma: proforma, periodLabel: front.periodLabel, l10n: l10n);
+  final features = effectiveFeatures(
+    resolveEnabledFeatures(workspace?.featureFlags ?? const {}),
   );
+  final design = invoiceDesignOf(invoice, options, language: language, features: features, l10n: l10n);
   if (design is LayoutDesign) {
-    final request = printedWith(null);
-    final sheet = InvoiceSheet.primary(request, pw.ThemeData.withFont(base: baseFont, bold: boldFont));
+    final request = front.request();
+    final sheet = InvoiceSheet(request, style.theme);
     final bytes = await tryLayoutPdf(
       layoutXml: design.xml,
-      data: withOwnerTexts(reportData, template.texts),
-      what: what,
+      data: withOwnerTexts(front.data, template.texts),
+      what: front.what,
       print: LayoutPrint(
         documentTitle: strings.titleLine(invoice.number),
         pageLabel: strings.page,
-        watermark: invoiceWatermark(strings, proforma: proforma, voided: invoice.isVoided, copy: options.copy),
+        watermark: sheet.watermark,
         signatureLabel: strings.signature,
         signature: proforma ? '' : invoice.signature,
         lastPage: qrPage,
         newDocument: () => invoicePdfDocument(request),
         leadingBody: sheet.legalBefore,
         additionalBody: [if (code != null) NamedDrawing(paymentCodeName, code), ...sheet.legalAfter],
-        paper: paper,
+        paper: style.paper,
         // #3853 — an issued invoice is dated by its issue, a proforma by now
         datedAt: proforma ? null : invoice.issuedAt,
       ),
-      font: _asset,
+      font: documentFont,
       image: options.reportImage,
     );
     if (bytes != null) return (bytes: bytes, fileName: '$stem.pdf');
     reportRefusedDesign(design);
   }
-  // The shipped bands print as own ones do, and the screen shows them: the address alone goes to the window where the
-  // sheet has one.
-  final BandDesign(:bands, :own, :shipped) = design.onBands;
-  final windowed = InvoiceSheet.primary(printedWith(null), pw.ThemeData.withFont(base: baseFont, bold: boldFont)).windowOn;
-  final texted = withOwnerTexts({...reportData, if (windowed) 'address_window': true}, template.texts);
-  final ownReport = own ? renderReportBands(bands: bands, data: texted) : null;
-  if (own && ownReport == null) designFallbacks.add();
-  final shippedReport = renderReportBands(bands: shipped, data: texted)!;
-  final report = ownReport ?? shippedReport;
-  final bytes = await _bandedInvoicePdf(
-    printedWith(report, await reportImagesOf(report, options.reportImage)),
-    what: what,
-    own: ownReport != null,
-    // its clauses after the totals, which break over pages, where the foot of a page has no room for them
-    flowing: () => printedWith(RenderedReport(
-      header: shippedReport.header,
-      body: [...shippedReport.body, ...shippedReport.footer],
-      footer: const [],
-    )),
-  );
+  // The bands that print the front invoice print each one behind it.
+  final bands = design.onBands;
+  final bytes = await bandedInvoicePdf(await front.onBands(bands), [
+    for (final further in options.annexInvoices)
+      await InvoiceFilePaper.behind(style, further, front: invoice).onBands(bands),
+  ]);
   return (bytes: bytes, fileName: '$stem.pdf');
-}
-
-/// The PDF of [banded], or of the shipped bands [flowing] where a page has no
-/// room for it. Only a design of the business's [own] that gives way is traced,
-/// under what the document is called in a trace ([what]), and reported.
-Future<List<int>> _bandedInvoicePdf(
-  InvoicePdfRequest banded, {
-  required String what,
-  required bool own,
-  required InvoicePdfRequest Function() flowing,
-}) async {
-  try {
-    return await buildInvoicePdf(banded);
-  } on LayoutException catch (e, st) {
-    if (own) {
-      traceRefusedDesign('report bands for $what', e, st, instead: 'printing the shipped bands');
-      designFallbacks.add();
-    }
-    return buildInvoicePdf(flowing());
-  }
 }
 
 /// The name of an invoice's file, without its ending. A proforma is named after what it covers — it has no number to be

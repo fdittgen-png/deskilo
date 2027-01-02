@@ -20,52 +20,23 @@ import 'invoice_pdf_style.dart';
 import 'invoice_report.dart';
 import 'invoice_sales_tax.dart';
 
-/// #837 — ONE invoice's sheets. Used for the document itself and then once
-/// per appended reference, so every annex starts on a fresh page and can
-/// never overlap the pages before it. One method per part of the sheet.
+/// ONE invoice's sheets, printed from its [request]: the document itself, and
+/// each invoice behind a collective one. Every invoice starts on a fresh page,
+/// so none can overlap the pages before it. One method per part of the sheet.
 class InvoiceSheet {
-  InvoiceSheet(
-    this.request,
-    this.theme, {
-    required this.invoice,
-    required this.proforma,
-    required this.copy,
-    required this.report,
-    required this.dateLabel,
-    required this.periodLabel,
-    this.watermarkOverride,
-    this.mentions = const [],
-    // #869 — only the sheet that goes in the envelope carries the
-    // address window; an annex is documentation behind it.
-    this.primary = false,
-  });
-
-  /// The sheet of the invoice [request] is about, the one that goes in the
-  /// envelope; the invoices behind it are sheets of their own.
-  InvoiceSheet.primary(this.request, this.theme)
-      : invoice = request.invoice,
-        proforma = request.proforma,
-        copy = request.copy,
-        report = request.report,
-        dateLabel = request.dateLabel,
-        periodLabel = request.periodLabel,
-        watermarkOverride = null,
-        mentions = request.mentions,
-        primary = true;
+  InvoiceSheet(this.request, this.theme);
 
   final InvoicePdfRequest request;
   final pw.ThemeData theme;
-  final Invoice invoice;
-  final bool proforma;
-  final bool copy;
-  final InvoiceReport? report;
-  final String dateLabel;
-  final String periodLabel;
-  final String? watermarkOverride;
+
+  Invoice get invoice => request.invoice;
+  bool get proforma => request.proforma;
+  InvoiceReport? get report => request.report;
+  String get dateLabel => request.dateLabel;
+  String get periodLabel => request.periodLabel;
 
   /// The lines required by law this sheet prints when no [report] does.
-  final List<String> mentions;
-  final bool primary;
+  List<String> get mentions => request.mentions;
 
   InvoicePdfStrings get strings => request.strings;
   AddressWindow get addressWindow => request.addressWindow;
@@ -78,7 +49,7 @@ class InvoiceSheet {
   /// #3981 — the window is used when the recipient fits its field; one
   /// that does not is printed whole in the flow, as when the window is off
   /// for the document, and the field stays empty.
-  late final bool windowOn = primary && addressWindow.isOn && _recipientFits;
+  late final bool windowOn = addressWindow.isOn && _recipientFits;
 
   bool get _recipientFits => addressFitsField(
         name: invoice.clientName,
@@ -133,21 +104,12 @@ class InvoiceSheet {
   // photocopied, or seen upside down on someone's desk (0071): the word
   // runs across the whole sheet, diagonally, BEHIND the content — every
   // page of it, annex included.
-  // #837 — an appended reference carries the stamp that says where it
-  // went; everything else follows the document's own state.
-  // #917 — the development mark is absolute: even an appended annex,
-  // which normally carries the stamp saying where it went, is first of
-  // all a page that is not real.
-  late final String watermark = _stamp();
-  String _stamp() =>strings.development.isNotEmpty
-        ? strings.development.toUpperCase()
-        : watermarkOverride ??
-            invoiceWatermark(
-              strings,
-              proforma: proforma,
-              voided: invoice.isVoided,
-              copy: copy,
-            );
+  late final String watermark = invoiceWatermark(
+    strings,
+    proforma: proforma,
+    voided: invoice.isVoided,
+    copy: request.copy,
+  );
 
   /// #470: the header band replaces the letterhead wholesale.
   List<pw.Widget> _headerWidgets() {
@@ -309,7 +271,13 @@ class InvoiceSheet {
           buildForeground: reportWatermarkForeground(watermark),
         );
 
-  pw.Widget _header(pw.Context context) => context.pageNumber == 1
+  /// The page of the file this invoice starts on: 1, or the page after the
+  /// invoice before it.
+  int? _firstPage;
+
+  /// The letterhead on the invoice's own first page, wherever in the file that
+  /// is, and the short strip on the pages after it.
+  pw.Widget _header(pw.Context context) => context.pageNumber == (_firstPage ??= context.pageNumber)
             ? pw.Column(
                 crossAxisAlignment: pw.CrossAxisAlignment.stretch,
                 children: [
@@ -362,7 +330,7 @@ class InvoiceSheet {
 
   List<pw.Widget> _body(pw.Context context) {
     final report = this.report;
-    final code = primary ? request.paymentCode : null;
+    final code = request.paymentCode;
     return [
       ..._identification(),
       ...legalBefore,

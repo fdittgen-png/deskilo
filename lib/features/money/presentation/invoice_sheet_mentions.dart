@@ -6,9 +6,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../domain/report_data.dart';
 import '../domain/report_placeholder.dart';
-import 'invoice_pdf_file_options.dart';
 
 /// The lines of [data] (`invoiceReportData`) that the plain sheet of [printed] does not say elsewhere, in the order of
 /// the shipped bands and in the words of [l10n]; a line without a value is not there at all.
@@ -55,33 +53,4 @@ List<String> plainSheetMentions(
     else
       special,
   ].where((line) => line.isNotEmpty).toList();
-}
-
-/// The lines of [source], an invoice regrouped by [front] and printed behind it: from its own frozen facts and the day
-/// it was due itself. The conditions of the customer in [options] are those of the customer of [front] alone.
-List<String> annexMentions(
-  Invoice source, {
-  required Invoice front,
-  required InvoicePdfFileOptions options,
-  required ReportStrings said,
-  required AppLocalizations l10n,
-  required String creditReason,
-}) {
-  final sameCustomer = source.memberId == front.memberId;
-  return plainSheetMentions(
-    invoiceReportData(
-      said,
-      source,
-      proforma: false,
-      copy: false,
-      workspace: options.workspace,
-      memberTerms: sameCustomer ? options.memberTerms : null,
-      memberCapacity: sameCustomer ? options.memberCapacity : null,
-      dueAt: source.dueOn,
-      reference: options.reference,
-    ),
-    l10n: l10n,
-    printed: source,
-    creditReason: creditReason,
-  );
 }
