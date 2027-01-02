@@ -4,10 +4,10 @@
 -- owner saved for it; a rate in force while an invoice was issued changes
 -- only as a new version. Real create_invoice runs, rolled back.
 -- #2585: the preview_invoice answer the app decodes, against amounts written
--- here from the seed (35.00 fee + 10.00 supply; 35.00 fee - 50.00 advance),
--- the empty month, and a stranger from another workspace refused.
+-- here from the seed (35.00 fee + 10.00 supply; 35.00 fee, whose advance of
+-- 50.00 stays on the account), the empty month, and a stranger from another workspace refused.
 begin;
-select plan(29);
+select plan(33);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -21,7 +21,7 @@ begin
   insert into public.workspaces(name,country_code,currency_code,timezone,created_by,street,city,postal_code,
                                 vat_regime,vat_id,feature_flags)
    values ('Content 2356','FR','EUR','Europe/Paris',uo,'1 rue du Pilote','Pézenas','34120',
-           'vat_registered','FR12345678901','{"invoicing":true,"numberSequences":true,"vatManagement":true}')
+           'vat_registered','FR12345678901','{"invoicing":true,"numberSequences":true,"vatManagement":true,"standaloneInvoicing":true,"invoiceCreditNotes":true}')
    returning id into ws;
   -- its first invoice waits for no answer about VAT
   update public.workspaces set vat_regime_confirmed_at = now()
@@ -38,7 +38,7 @@ begin
   -- September: the subscription at 20 % and a supply priced at 0 %.
   insert into public.ledger_entries(workspace_id,member_id,kind,category,amount_cents,description,period,vat_percent)
    values (ws,mm,'charge','adjustment',1000,'Zero-rated supply','2026-09',0);
-  -- July and August: more money received than supplied — credit notes.
+  -- July and August: more money received than supplied. A month pays nothing out: the advance stays on the account.
   insert into public.ledger_entries(workspace_id,member_id,kind,category,amount_cents,description,period)
    values (ws,mm,'credit','payment',5000,'Advance','2026-07'),
           (ws,mm,'credit','payment',5000,'Advance','2026-08');
@@ -74,10 +74,10 @@ select is((current_setting('deskilo.s.p_sep')::jsonb)->>'total_cents', '4500',
 select is((select array_agg((l->>'amount_cents')::int order by o)
              from jsonb_array_elements((current_setting('deskilo.s.p_sep')::jsonb)->'lines') with ordinality t(l, o)),
           array[3500, 1000], 'the lines carry the seeded amounts, in order');
-select is((current_setting('deskilo.s.p_aug')::jsonb)->>'total_cents', '-1500',
-          'a month with more received than supplied previews negative: 3500 - 5000');
-select is((select (l->>'amount_cents')::int from jsonb_array_elements((current_setting('deskilo.s.p_aug')::jsonb)->'lines') l
-            where l->>'kind' = 'payment'), -5000, 'the advance is a negative payment line');
+select is((current_setting('deskilo.s.p_aug')::jsonb)->>'total_cents', '3500',
+          'a month with more received than supplied asks for its fee: the advance of 5000 is larger and stays on the account');
+select is((select string_agg(l->>'kind', ',') from jsonb_array_elements((current_setting('deskilo.s.p_aug')::jsonb)->'lines') l),
+          'subscription', 'and the advance is no line of it');
 select is(jsonb_array_length((current_setting('deskilo.s.p_dec')::jsonb)->'lines'), 0,
           'a month before the member joined: an explicit empty list, not a missing one');
 select is((current_setting('deskilo.s.p_dec')::jsonb)->>'total_cents', '0', 'and an explicit zero total');
@@ -148,21 +148,43 @@ select ok((select number like 'INV-%' from public.invoices
           'an invoice takes the invoice series');
 
 -- ── the credit-note series ────────────────────────────────────────────
+-- A month is never a credit note, so the notes credit an invoice of 100.00 made by hand, one hour of ten at a time.
+create or replace function pg_temp.credit_note() returns uuid language plpgsql as $f$
+declare
+  v_ws uuid := current_setting('deskilo.s.ws')::uuid;
+  v_line text;
+begin
+  if current_setting('deskilo.s.hand', true) is null then
+    perform set_config('deskilo.s.hand', public.issue_standalone_invoice_v1(v_ws, (public.save_standalone_invoice_draft_v1(v_ws, null, null,
+      current_setting('deskilo.s.m')::uuid, (now() at time zone 'Europe/Paris')::date, (now() at time zone 'Europe/Paris')::date + 30, '', '',
+      '[{"description": "Course", "quantity": "10", "unit_price": "10", "basis": "gross", "supply": "general", "unit": {"code": "hour", "label": "Hour", "un_ece_code": "HUR"}}]')
+      ->> 'draft_id')::uuid, 1, gen_random_uuid()) ->> 'invoice_id', false);
+  end if;
+  select i.lines #>> '{0,commercial,line_id}' into v_line from public.invoices i where i.id = current_setting('deskilo.s.hand')::uuid;
+  return (public.issue_invoice_credit_note_v1(v_ws, current_setting('deskilo.s.hand')::uuid, gen_random_uuid(),
+    jsonb_build_array(jsonb_build_object('line_id', v_line, 'quantity', '1'))) ->> 'invoice_id')::uuid;
+end
+$f$;
+grant execute on function pg_temp.credit_note() to authenticated;
 set local role authenticated;
 select lives_ok($$select public.create_invoice(current_setting('deskilo.s.ws')::uuid,
-          current_setting('deskilo.s.m')::uuid, '2026-07')$$, 'a credit note is issued');
+          current_setting('deskilo.s.m')::uuid, '2026-07')$$, 'the month with the advance is invoiced');
+select lives_ok($$select set_config('deskilo.s.n1', pg_temp.credit_note()::text, false)$$, 'a credit note is issued');
 reset role;
-select ok((select total_cents < 0 and number like 'INV-%' from public.invoices
-            where member_id = current_setting('deskilo.s.m')::uuid and period = '2026-07'),
+select is((select total_cents from public.invoices
+            where member_id = current_setting('deskilo.s.m')::uuid and period = '2026-07'), 3500, 'the month is an invoice of 3500, no credit note');
+select ok((select total_cents = -1000 and number like 'INV-%' from public.invoices where id = current_setting('deskilo.s.n1')::uuid),
           'no credit-note series saved: it takes an invoice number, as before');
 insert into public.number_sequences(workspace_id, journal, prefix, date_part, reset)
  values (current_setting('deskilo.s.ws')::uuid, 'credit_note', 'AV-', 'year', 'yearly');
 set local role authenticated;
 select lives_ok($$select public.create_invoice(current_setting('deskilo.s.ws')::uuid,
-          current_setting('deskilo.s.m')::uuid, '2026-08')$$, 'the next credit note is issued');
+          current_setting('deskilo.s.m')::uuid, '2026-08')$$, 'the next month with an advance is invoiced');
+select lives_ok($$select set_config('deskilo.s.n2', pg_temp.credit_note()::text, false)$$, 'the next credit note is issued');
 reset role;
-select ok((select total_cents < 0 and number like 'AV-%' from public.invoices
-            where member_id = current_setting('deskilo.s.m')::uuid and period = '2026-08'),
+select ok((select total_cents = 3500 and number like 'INV-%' from public.invoices
+            where member_id = current_setting('deskilo.s.m')::uuid and period = '2026-08'), 'the month keeps its invoice number');
+select ok((select total_cents = -1000 and number like 'AV-%' from public.invoices where id = current_setting('deskilo.s.n2')::uuid),
           'the saved credit-note series numbers it');
 
 -- ── a rate in force changes as a new version ──────────────────────────

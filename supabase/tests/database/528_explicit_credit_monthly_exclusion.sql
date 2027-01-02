@@ -5,7 +5,7 @@
 -- lets an explicit credit settle a standalone invoice where a legacy credit of an invoiced month is refused; and the
 -- credit-note excess of an explicit payment stays explicit. Rolled back.
 begin;
-select plan(13);
+select plan(14);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -35,13 +35,15 @@ begin
   insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, allocation_mode)
   values (ws, m_a, 'credit', 'payment', 800, 'explicit receipt', p, 'explicit'),
          (ws, m_a, 'credit', 'payment', 300, 'legacy receipt', p, 'legacy'),
+         (ws, m_a, 'credit', 'payment', 300, 'legacy left', p, 'legacy'),
          (ws, m_a, 'credit', 'payment', 1500, 'explicit overpayment', p, 'explicit'),
          (ws, m_a, 'credit', 'payment', 200, 'explicit to move', p, 'explicit');
-  -- A monthly invoice of the credits' month, issued after them.
+  -- A monthly invoice of the credits' month, issued after them. It holds one of the two legacy receipts.
   insert into public.invoices (workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency,
                                member_name, workspace_name, issuer_name, signature, period, issued_at, kind,
                                source, service_date, due_on)
-  values (ws, m_a, m_o, 'EC-M1', 'M1', '[]'::jsonb, 2000, 'EUR', 'Ada', 'Explicit credit', 'Owner', 'sig', p, now() + interval '1 minute', 'full', 'monthly', null, null),
+  values (ws, m_a, m_o, 'EC-M1', 'M1',
+          '[{"kind": "subscription", "label": "Fee", "amount_cents": 2300}, {"kind": "payment", "label": "legacy receipt", "amount_cents": -300}]'::jsonb, 2000, 'EUR', 'Ada', 'Explicit credit', 'Owner', 'sig', p, now() + interval '1 minute', 'full', 'monthly', null, null),
          (ws, m_a, m_o, 'EC-S1', 'S1', '[]'::jsonb, 800, 'EUR', 'Ada', 'Explicit credit', 'Owner', 'sig', null, now() + interval '1 minute', 'full', 'standalone', d, d + 10),
          (ws, m_a, m_o, 'EC-S2', 'S2', '[]'::jsonb, 300, 'EUR', 'Ada', 'Explicit credit', 'Owner', 'sig', null, now() + interval '1 minute', 'full', 'standalone', d, d + 10),
          (ws, m_a, m_o, 'EC-S3', 'S3', '[]'::jsonb, 1000, 'EUR', 'Ada', 'Explicit credit', 'Owner', 'sig', null, now() + interval '1 minute', 'full', 'standalone', d, d + 10);
@@ -75,26 +77,29 @@ select pg_temp.act('a1');
 select is((select coalesce(sum((l ->> 'amount_cents')::int), 0)::int from jsonb_array_elements(
              public.invoice_lines_for(current_setting('t.m_a')::uuid, current_setting('t.p'))) l
             where l ->> 'kind' = 'payment'),
-  -300, 'a month''s bill deducts its legacy credit only, never the explicit ones');
+  -600, 'a month''s bill deducts its two legacy credits only, never the explicit ones');
 
 -- ── The customer statement, after the monthly invoice of their month ────
 select is((select string_agg(line ->> 'description', ', ' order by line ->> 'description')
              from public.customer_statement_items(current_setting('t.ws')::uuid, current_setting('t.m_a')::uuid,
                                                   now() + interval '1 hour')
             where kind = 'credit'),
-  'explicit overpayment, explicit receipt, explicit to move', 'the explicit credits stay on the statement; the legacy one counts as deducted');
+  'explicit overpayment, explicit receipt, explicit to move, legacy left',
+  'the explicit credits stay on the statement, and the legacy one no invoice holds; the one the invoice holds counts as deducted');
 
 select is((public.member_account(current_setting('t.m_a')::uuid) ->> 'credit_cents')::int, 2500,
-  'on Me the explicit credits are credit on account at once; the legacy one of the running month is not');
-select is((public.member_statement(current_setting('t.m_a')::uuid, current_setting('t.p')) ->> 'credits_cents')::int, 300,
-  'the month''s balance counts its legacy credit only, as its bill deducts');
+  'on Me the explicit credits are credit on account at once; the legacy ones of the running month are not');
+select is((public.member_statement(current_setting('t.m_a')::uuid, current_setting('t.p')) ->> 'credits_cents')::int, 600,
+  'the month''s balance counts its legacy credits only');
 
 -- ── Allocation ───────────────────────────────────────────────────────────
 select lives_ok($$select public.match_invoice_part(pg_temp.owner(), pg_temp.inv('EC-S1'), pg_temp.credit('explicit receipt'), 'exact', '', 800)$$,
   'an explicit credit settles a standalone invoice although a monthly invoice of its month was issued');
 select is(public.invoice_still_due_cents(pg_temp.inv('EC-S1')), 0::bigint, 'and the standalone invoice is paid');
 select is(pg_temp.refusal($$select public.match_invoice_part(pg_temp.owner(), pg_temp.inv('EC-S2'), pg_temp.credit('legacy receipt'), 'exact', '', 300)$$),
-  'credit already deducted on an issued invoice', 'a legacy credit of an invoiced month is still refused');
+  'credit already deducted on an issued invoice', 'a legacy credit the invoice of its month holds is still refused');
+select lives_ok($$select public.match_invoice_part(pg_temp.owner(), pg_temp.inv('EC-S2'), pg_temp.credit('legacy left'), 'exact', '', 300)$$,
+  'the one it does not hold pays an invoice');
 select lives_ok($$select public.match_invoice_part(pg_temp.owner(), pg_temp.inv('EC-S3'), pg_temp.credit('explicit overpayment'), 'over_credit_note', '', 1500)$$,
   'an explicit overpayment settles a standalone invoice with a credit note for the excess');
 select is((select l.allocation_mode || ':' || l.amount_cents from public.ledger_entries l
@@ -103,7 +108,7 @@ select is((select l.allocation_mode || ':' || l.amount_cents from public.ledger_
   'explicit:500', 'the excess credit stays explicit');
 select is((select count(*)::int from public.ledger_entries
             where member_id = current_setting('t.m_a')::uuid and allocation_mode = 'legacy'),
-  1, 'nothing else became legacy');
+  2, 'nothing else became legacy');
 select pg_temp.act('a1');
 set local role authenticated;
 select lives_ok($$select public.move_payment_credit_v1(pg_temp.credit('explicit to move'), current_setting('t.m_b')::uuid, 'paid for Ben', '00000000-0000-4000-8000-00000416f501')$$,
@@ -113,7 +118,7 @@ select is((select allocation_mode from public.ledger_entries
             where member_id = current_setting('t.m_b')::uuid and kind = 'credit'),
   'explicit', 'the moved credit stays explicit');
 select is((public.member_statement(current_setting('t.m_a')::uuid, current_setting('t.p')) ->> 'credits_cents')::int, 300,
-  'and Ada''s month balance is unchanged by the move: its reversal is explicit too');
+  'and Ada''s month balance, 300 after the payment of an invoice, is unchanged by the move: its reversal is explicit too');
 
 select * from finish();
 rollback;

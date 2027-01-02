@@ -15,7 +15,7 @@
 --   E the table: own rows only, no client write, a frozen identity, the keys
 --   F the detail carries the claim for the claimant and the manager only
 begin;
-select plan(38);
+select plan(39);
 
 create function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
 begin
@@ -200,6 +200,13 @@ select is((select count(*)::int
               and (r -> 'obligation' ->> 'remaining_cents')::int = (r -> 'obligation' ->> 'amount_cents')::int
               and r -> 'obligation' -> 'applied_invoice' = 'null'::jsonb), 3,
   'C: before any invoice the three claims are open: nothing applied, the whole amount remaining');
+-- Two expenses of 50.00 are more than the fee of 35.00: a month pays nothing out, so both stay on the account.
+select is((select string_agg((l ->> 'kind') || ':' || (l ->> 'amount_cents'), ',')
+             from jsonb_array_elements(public.invoice_lines_for(pg_temp.mem(2, 't.a'), '2026-09', 'full')) l), 'subscription:3500',
+  'C: a month of 35.00 leaves out the expenses of 100.00');
+-- With a hall hire of 100.00 the month is 135.00 and holds them: 35.00 stays to pay.
+insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, vat_percent)
+values (current_setting('t.a')::uuid, pg_temp.mem(2, 't.a'), 'charge', 'adjustment', 10000, 'Hall hire', '2026-09', 20);
 -- a third equal credit AFTER the invoice (September, created later)
 select pg_temp.act_as(pg_temp.u(1));
 select set_config('t.inv', public.create_invoice(current_setting('t.a')::uuid, pg_temp.mem(2, 't.a'), '2026-09')::text, true);
@@ -208,7 +215,7 @@ select is((select count(*)::int from public.invoices where id = current_setting(
   'C: the September invoice is issued');
 select is((select count(*)::int from public.invoices i, jsonb_array_elements(i.lines) x
             where i.id = current_setting('t.inv')::uuid and x ->> 'kind' = 'expense' and (x ->> 'amount_cents')::int = -5000), 2,
-  'C: it carries both expense credits as negative lines (35.00 fee, minus 100.00)');
+  'C: it carries both expense credits as negative lines (35.00 fee and 100.00 hall hire, minus 100.00)');
 insert into public.events (id, workspace_id, type, action, actor_member_id, subject_member_id, payload, status, decided_at)
 values (pg_temp.ev(7), current_setting('t.a')::uuid, 'expense', 'submitted', pg_temp.mem(2, 't.a'), pg_temp.mem(2, 't.a'),
         '{"amount_cents": 5000, "category": "coffee", "note": "Coffee three"}', 'confirmed', now());

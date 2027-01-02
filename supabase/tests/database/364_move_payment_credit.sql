@@ -10,7 +10,7 @@
 -- left, an invoiced month, a second move, a reused request id; a retry
 -- answers the same move.
 begin;
-select plan(19);
+select plan(21);
 
 create or replace function pg_temp.u(p text) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-0000002380' || p)::uuid
@@ -138,16 +138,30 @@ select throws_ok($$ select pg_temp.mv(current_setting('deskilo.mv.c1')::uuid, 'a
   '22023', 'this request id was already used for a different request', 'a request id names one move');
 reset role;
 
--- 19-20. a matched credit and an invoiced month
+-- 19-22. a matched credit and an invoiced month: a credit moves unless the invoice of its month holds it
+insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on)
+values (pg_temp.ws(), pg_temp.m('a4'), 'credit', 'payment', 700, 'Cash in May', '2026-05', '2026-05-02');
+select set_config('deskilo.mv.c3', (select id from public.ledger_entries where member_id = pg_temp.m('a4') and amount_cents = 700)::text, true);
+insert into public.invoices (workspace_id, member_id, issuer_member_id, number, period, title, lines, total_cents,
+                             currency, member_name, workspace_name, issuer_name, signature, kind)
+values (pg_temp.ws(), pg_temp.m('a4'), pg_temp.m('a1'), 'T-0', '2026-05', '2026-05', '[{"kind": "subscription", "label": "Fee", "amount_cents": 500}]',
+        500, 'EUR', 'A4', 'W', 'O', repeat('s', 64), 'full');
+select pg_temp.act_as('a1');
+select lives_ok($$ select pg_temp.mv(current_setting('deskilo.mv.c3')::uuid, 'a3', 'r9') $$,
+  'a payment the invoice of its month does not hold moves, also once that month is invoiced');
+reset role;
+select is((select string_agg(amount_cents::text, ',') from public.ledger_entries where member_id = pg_temp.m('a3') and period = '2026-05' and kind = 'credit'),
+  '700', 'and is a credit of the right member');
 insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on)
 values (pg_temp.ws(), pg_temp.m('a4'), 'credit', 'payment', 1500, 'Cash', '2026-04', '2026-04-02');
 select set_config('deskilo.mv.c2', (select id from public.ledger_entries where member_id = pg_temp.m('a4') and amount_cents = 1500)::text, true);
 insert into public.invoices (workspace_id, member_id, issuer_member_id, number, period, title, lines, total_cents,
                              currency, member_name, workspace_name, issuer_name, signature, kind)
-values (pg_temp.ws(), pg_temp.m('a4'), pg_temp.m('a1'), 'T-1', '2026-04', '2026-04', '[]', 0, 'EUR', 'A4', 'W', 'O', repeat('s', 64), 'full');
+values (pg_temp.ws(), pg_temp.m('a4'), pg_temp.m('a1'), 'T-1', '2026-04', '2026-04',
+        '[{"kind": "subscription", "label": "Fee", "amount_cents": 1500}, {"kind": "payment", "label": "Cash", "amount_cents": -1500}]', 0, 'EUR', 'A4', 'W', 'O', repeat('s', 64), 'full');
 select pg_temp.act_as('a1');
 select throws_ok($$ select pg_temp.mv(current_setting('deskilo.mv.c2')::uuid, 'a3', 'r7') $$,
-  '22023', 'this month is already invoiced to the member: correct that invoice first', 'an invoiced month is not reopened by a move');
+  '22023', 'this month is already invoiced to the member: correct that invoice first', 'a credit the invoice of its month holds is not moved');
 reset role;
 insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, status, payment_ledger_id)
 select pg_temp.ws(), id, 1500, 'exact', 'confirmed', current_setting('deskilo.mv.c2')::uuid

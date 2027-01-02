@@ -98,8 +98,8 @@ select is((select string_agg(l ->> 'kind', ',') from jsonb_array_elements(pg_tem
   'subscription,overage,service', 'and they are the fee, the half-days beyond it and the charge');
 select is(pg_temp.said(current_setting('t.month'), 212), pg_temp.single(212), 'a charge: the same');
 select is(pg_temp.said(current_setting('t.month'), 212) ->> 'total_cents', '1200', 'and it is the charge');
-select is(pg_temp.said(current_setting('t.month'), 213), pg_temp.single(213), 'a credit: the same');
-select is(pg_temp.said(current_setting('t.month'), 213) ->> 'total_cents', '-500', 'and it is owed to the person');
+select is(pg_temp.single(213), '{"lines": [], "total_cents": 0}'::jsonb, 'a credit alone is no bill: it stays on the account');
+select ok(pg_temp.said(current_setting('t.month'), 213) is null, 'and the month leaves the person out');
 select is(pg_temp.said(current_setting('t.month'), 217), pg_temp.single(217), 'a fee of their own without a plan: the same');
 select is(pg_temp.said(current_setting('t.month'), 218), pg_temp.single(218), 'a booking without a plan: the same');
 select is(pg_temp.said(current_setting('t.month'), 218) ->> 'total_cents', '700', 'and it is the price of the level');
@@ -113,7 +113,7 @@ select ok(pg_temp.said(current_setting('t.month'), 205) is null, 'a person of an
 
 -- 15-16. one bill that cannot be computed
 select is(pg_temp.said(current_setting('t.month'), 216), '{"failed": true}'::jsonb, 'a bill that cannot be computed is named as failed');
-select is((select count(*)::int from jsonb_array_elements(case when current_setting('t.month') like '{%' then current_setting('t.month')::jsonb -> 'members' end)), 7, 'and sinks nobody else''s');
+select is((select count(*)::int from jsonb_array_elements(case when current_setting('t.month') like '{%' then current_setting('t.month')::jsonb -> 'members' end)), 6, 'and sinks nobody else''s: 211, 212, 217, 218 and 219 are there');
 
 -- 17-21. who may
 select is(pg_temp.month(2, array[202]), 'ERR DKN01', 'a member without the right is refused, also for their own bill');

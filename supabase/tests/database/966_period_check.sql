@@ -8,7 +8,7 @@
 -- is due later. Then each damage prevents a clean answer and names its document: a payment gone from the ledger, one
 -- applied twice, a section that cannot be read, a change after the export. Rolled back.
 begin;
-select plan(54);
+select plan(55);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-0000539500%s', lpad(n::text, 2, '0'))::uuid
@@ -318,7 +318,14 @@ select is(pg_temp.after($q$
     set local session_replication_role = replica;
     update public.invoices set period = '2026-01' where id = pg_temp.id('T');
     set local session_replication_role = origin;
-  $q$, 'select pg_temp.december()'), '1950 applied -1200 deducted -1350 freed 400 received 1200 1000 clean', 'credits not assigned to an invoice, as they once were, are used up by the next invoice of their month');
+  $q$, 'select pg_temp.december()'), '1950 applied -1200 freed 400 received 1200 2350 clean', 'an invoice of their month that does not hold them uses up no credit: 23.50 stays');
+-- 2.50 nobody applied, 4.00 free again on 3 December and 7.00 free again in November, each a line of the invoice
+select is(pg_temp.after($q$
+    set local session_replication_role = replica;
+    update public.invoices set period = '2026-01', lines = '[{"kind": "payment", "label": "W", "amount_cents": -250},
+      {"kind": "payment", "label": "P-J", "amount_cents": -400}, {"kind": "payment", "label": "P-U", "amount_cents": -700}]' where id = pg_temp.id('T');
+    set local session_replication_role = origin;
+  $q$, 'select pg_temp.december()'), '1950 applied -1200 deducted -1350 freed 400 received 1200 1000 clean', 'credits not assigned to an invoice, as they once were, are used up by the invoice that holds them');
 select is(pg_temp.after($q$
     set local session_replication_role = replica;
     insert into public.events (id, workspace_id, company_id, type, action, actor_member_id, subject_member_id, payload, status, created_at, decided_at)

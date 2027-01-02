@@ -14,7 +14,7 @@
 --   G the invoice guard
 -- Two sessions racing the last of a claim: scripts/reimbursement_offset_race.sh (#4203).
 begin;
-select plan(47);
+select plan(48);
 
 create function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
 begin
@@ -217,13 +217,20 @@ select is((select (ledger = (select count(*) from public.ledger_entries) and pay
 select is(pg_temp.rev(1), 2, 'B: and the claim is still at revision 2');
 
 -- ── C: the invoice nets the credit; applied is final ───────────────────
+-- 70.00 left of the claim is more than the fee of 35.00: the month leaves it on the account. With a hall hire of 50.00 it holds it.
+select is((select string_agg((l ->> 'kind') || ':' || (l ->> 'amount_cents'), ',')
+             from jsonb_array_elements(public.invoice_lines_for(pg_temp.mem(2, 't.a'), '2026-09', 'full')) l), 'subscription:3500',
+  'C: a month of 35.00 leaves out the 70.00 still to pay back');
+insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, vat_percent) values
+ (current_setting('t.a')::uuid, pg_temp.mem(2, 't.a'), 'charge', 'adjustment', 5000, 'Hall hire', '2026-09', 20),
+ (current_setting('t.a')::uuid, pg_temp.mem(2, 't.a'), 'charge', 'adjustment', 10000, 'Hall hire Aug', '2026-08', 20);
 select pg_temp.act_as(pg_temp.u(1));
 select set_config('t.inv1', public.create_invoice(current_setting('t.a')::uuid, pg_temp.mem(2, 't.a'), '2026-09')::text, true);
 reset role;
 select is((select string_agg((x ->> 'kind') || ':' || (x ->> 'amount_cents'), ',' order by x ->> 'kind')
              from public.invoices i, jsonb_array_elements(i.lines) x where i.id = current_setting('t.inv1')::uuid),
-  'expense:-7000,subscription:3500', 'C: golden: the September invoice states the credit net of the cash (-70.00), no reimbursement line');
-select is((select total_cents from public.invoices where id = current_setting('t.inv1')::uuid), -3500, 'C: total 35.00 - 70.00 = -35.00 (a credit note)');
+  'adjustment:5000,expense:-7000,subscription:3500', 'C: golden: the September invoice states the credit net of the cash (-70.00), no reimbursement line');
+select is((select total_cents from public.invoices where id = current_setting('t.inv1')::uuid), 1500, 'C: total 35.00 + 50.00 - 70.00 = 15.00');
 select is((pg_temp.page_obligation(1) ->> 'paid_cents') || '/' || (pg_temp.page_obligation(1) ->> 'applied_cents') || '/' || (pg_temp.page_obligation(1) ->> 'remaining_cents'),
   '5000/7000/0', 'C: paid 50 + applied 70 = the whole 120, nothing remaining');
 select ok((pg_temp.pay(pg_temp.u(1), 1, 100, 2, 14)::text) like '%already applied to an invoice%', 'C: a claim applied to an invoice cannot be paid again');
@@ -254,7 +261,7 @@ select set_config('t.inv2', public.create_invoice(current_setting('t.a')::uuid, 
 reset role;
 select is((select string_agg((x ->> 'kind') || ':' || (x ->> 'amount_cents'), ',' order by x ->> 'kind')
              from public.invoices i, jsonb_array_elements(i.lines) x where i.id = current_setting('t.inv2')::uuid),
-  'expense:-12000,subscription:3500', 'D: the August invoice carries the whole credit again after the reversal');
+  'adjustment:10000,expense:-12000,subscription:3500', 'D: the August invoice carries the whole credit again after the reversal');
 
 -- ── E: a claim paid in full ────────────────────────────────────────────
 select set_config('t.r4', pg_temp.pay(pg_temp.u(1), 3, 5000, 1, 30)::text, true);

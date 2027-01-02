@@ -156,8 +156,12 @@ begin
         values (pg_temp.id('ws'), gen_random_uuid(), gen_random_uuid(), pg_temp.id('A' || c), pg_temp.id('P' || c), gen_random_uuid(), gen_random_uuid(), 10000 + c,
                 gen_random_uuid(), pg_temp.id('me'), '2026-10-22 10:00+02');
       when 13 then
-        -- used up by the next invoice of its month
+        -- used up by the next invoice of its month, which holds it: a line below zero with its wording. Without that line the
+        -- payment stays on the account, and the functions as they were before 1409, which looked at the month alone, answer otherwise.
         perform pg_temp.credit(c, 'P', '2026-10-02 10:00+02', 3000, p_mode => 'legacy');
+        update public.invoices set lines = jsonb_build_array(jsonb_build_object('kind', 'subscription', 'label', 'Fee', 'amount_cents', 8000 + c),
+                                                             jsonb_build_object('kind', 'payment', 'label', 'P' || c, 'amount_cents', -3000))
+         where id = pg_temp.id('B' || c);
       when 14 then
         perform pg_temp.bill(c, 'Y', '2026-09-18 10:00+02', 700 + c, null, 'JPY', 'annex');
         perform pg_temp.bill(c, 'Z', '2026-10-18 10:00+02', 800 + c, null, 'JPY', 'annex');
@@ -431,7 +435,9 @@ begin
   ), names (kind, what) as (
     values ('invoice', 'invoiced'), ('invoice', 'credited'), ('invoice', 'voided'), ('invoice', 'grouped'), ('invoice', 'paid'), ('invoice', 'overpaid'),
            ('invoice', 'refunded'), ('invoice', 'reopened'), ('invoice', 'written_off'),
-           ('credit', 'received'), ('credit', 'credited'), ('credit', 'applied'), ('credit', 'freed'), ('credit', 'moved'), ('credit', 'reversed'), ('credit', 'deducted')
+           ('credit', 'received'), ('credit', 'credited'), ('credit', 'applied'), ('credit', 'freed'), ('credit', 'moved'), ('credit', 'reversed'), ('credit', 'deducted'),
+           -- a name that came later, with the expenses paid back: none is in this file, it stands here so that the answers compare
+           ('credit', 'refunded')
   ), sums as (
     select c.currency, k.kind,
            coalesce(sum(r.cents) filter (where r.what = 'opening'), 0) as opening, coalesce(sum(r.cents) filter (where r.what = 'closing'), 0) as closing,

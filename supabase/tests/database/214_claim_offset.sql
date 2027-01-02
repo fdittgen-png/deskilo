@@ -236,6 +236,9 @@ select ok((pg_temp.off(pg_temp.u(1), 2, current_setting('t.ijun'), 1501, 1, 50):
 select is(pg_temp.off(pg_temp.u(1), 2, current_setting('t.ijun'), 1500, 1, 51) ->> 'resolution', 'exact', 'F: what it leaves due settles the invoice');
 
 -- ── D: the claim applied to an invoice ─────────────────────────────────
+-- What is left of the claims is more than the fee of 35.00, so the month holds them only beside a hall hire of 120.00.
+insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, vat_percent)
+values (current_setting('t.a')::uuid, pg_temp.mem(2, 't.a'), 'charge', 'adjustment', 12000, 'Hall hire', '2026-09', 20);
 select pg_temp.act_as(pg_temp.u(1));
 select set_config('t.isep', public.create_invoice(current_setting('t.a')::uuid, pg_temp.mem(2, 't.a'), '2026-09')::text, true);
 reset role;

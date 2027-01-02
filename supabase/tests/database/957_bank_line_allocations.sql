@@ -7,7 +7,7 @@
 -- month deducted, a voided invoice, a part awaiting approval and its rejection, a declared payment. The readers of a
 -- statement read the keys, nobody else does, and the helpers are nobody's.
 begin;
-select plan(33);
+select plan(34);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -272,7 +272,7 @@ select ok(not has_function_privilege('authenticated', 'public.payment_left_cents
           and not has_function_privilege('anon', 'public.bank_line_money_in(public.bank_statement_lines)', 'execute'),
           'the helpers are nobody''s');
 
--- ── a credit a later invoice of its month deducted; last, as that month then takes no other credit ───────
+-- ── a credit a later invoice of its month holds, and one that it does not hold ───────
 do $s$
 begin
   delete from public.validation_policies where workspace_id = pg_temp.v('ws')::uuid;
@@ -284,7 +284,17 @@ begin
     from public.ledger_entries where id = pg_temp.credit_of('MONTH');
 end
 $s$;
-select is(pg_temp.says('month'), 'MONTH 10000/0 | 0', 'a credit the next invoice of its month deducted is not left');
+select is(pg_temp.says('month'), 'MONTH 10000/0 | 5000', 'a credit that is no line of the next invoice of its month is still left');
+do $s$
+begin
+  set local session_replication_role = replica;
+  update public.invoices i set lines = jsonb_build_array(jsonb_build_object('kind', 'subscription', 'label', 'Fee', 'amount_cents', 6000),
+                                                         jsonb_build_object('kind', le.category, 'label', le.description, 'amount_cents', -5000))
+    from public.ledger_entries le where i.number = 'LATER' and i.workspace_id = pg_temp.v('ws')::uuid and le.id = pg_temp.credit_of('MONTH');
+  set local session_replication_role = origin;
+end
+$s$;
+select is(pg_temp.says('month'), 'MONTH 10000/0 | 0', 'one the next invoice of its month holds is not left');
 
 select * from finish();
 rollback;

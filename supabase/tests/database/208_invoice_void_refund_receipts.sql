@@ -62,7 +62,7 @@ begin
   insert into public.ledger_entries(workspace_id,member_id,kind,category,amount_cents,description,period,vat_percent)
    values (ws,mm,'charge','adjustment',1000,'Supply','2026-09',20),
           (ws,mm,'charge','adjustment',500,'Supply','2026-08',20);
-  -- July: more received than supplied, a credit note of 3500 - 5000 = -1500.
+  -- July: more received than supplied. Before 1694 such a month became a credit note of 3500 - 5000 = -1500.
   insert into public.ledger_entries(workspace_id,member_id,kind,category,amount_cents,description,period)
    values (ws,mm,'credit','payment',5000,'Advance','2026-07');
   -- A stranger owns another workspace.
@@ -86,15 +86,26 @@ end;
 $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
--- Invoices issued the ordinary way: September (4500), August (600), July (-1500).
+-- Invoices issued the ordinary way: September (4500) and August (600). July is a credit note as a month was made before: a month
+-- of today is 3500 and leaves the advance on the account, so there is nothing of it to pay back.
 set local role authenticated;
 select pg_temp.act_owner();
 select set_config('deskilo.v.sep', public.create_invoice(current_setting('deskilo.r.ws')::uuid, current_setting('deskilo.r.m')::uuid, '2026-09')::text, false);
 select set_config('deskilo.v.aug', public.create_invoice(current_setting('deskilo.r.ws')::uuid, current_setting('deskilo.r.m')::uuid, '2026-08')::text, false);
-select set_config('deskilo.v.jul', public.create_invoice(current_setting('deskilo.r.ws')::uuid, current_setting('deskilo.r.m')::uuid, '2026-07')::text, false);
 select set_config('deskilo.v.void1', public.request_invoice_void_v1(current_setting('deskilo.v.sep')::uuid, '00000000-0000-4000-8000-0000002585d1', 'wrong month')::text, false);
 select set_config('deskilo.v.void1b', public.request_invoice_void_v1(current_setting('deskilo.v.sep')::uuid, '00000000-0000-4000-8000-0000002585d1', 'wrong month')::text, false);
 reset role;
+
+with n as (
+  insert into public.invoices (workspace_id, member_id, issuer_member_id, number, period, title, lines, total_cents, currency, member_name,
+                               workspace_name, issuer_name, signature, kind)
+  select m.workspace_id, m.id, o.id, 'OLD-7', '2026-07', 'July',
+         '[{"kind": "subscription", "label": "Fee", "amount_cents": 3500}, {"kind": "payment", "label": "Advance", "amount_cents": -5000}]',
+         -1500, 'EUR', 'Synthetic Client', 'Receipt void 2585', 'Owner', 'sig', 'full'
+    from public.members m join public.members o on o.workspace_id = m.workspace_id and o.is_owner
+   where m.id = current_setting('deskilo.r.m')::uuid
+  returning id)
+select set_config('deskilo.v.jul', (select id from n)::text, false);
 
 -- ── A: void applied once ──────────────────────────────────────────────
 select is((current_setting('deskilo.v.void1')::jsonb)->>'pending', 'false', 'the void applies');
