@@ -11,6 +11,7 @@ import '../../theme/app_spacing.dart';
 import 'records_table_controller.dart';
 import 'records_table_parts.dart';
 import 'records_table_reveal.dart';
+import 'records_table_served.dart';
 
 /// The rows [controller] shows, each as a card.
 class RecordsCards<T> extends StatelessWidget {
@@ -26,8 +27,12 @@ class RecordsCards<T> extends StatelessWidget {
     required this.cardOf,
     required this.actOf,
     required this.onOpen,
+    this.end,
     super.key,
   });
+
+  /// What stands under the last card of a table a server holds the rows of.
+  final RecordsEnd? end;
 
   final RecordsController<T> controller;
 
@@ -85,11 +90,14 @@ class RecordsCards<T> extends StatelessWidget {
               children: [for (final (i, r) in shown.indexed) _card(context, i, r)],
             ),
           ),
+          ?end,
         ],
       );
     }
     Widget between(BuildContext _, int _) => const SizedBox(height: AppSpacing.sm);
-    Widget cardAt(BuildContext context, int i) => _card(context, i, shown[i]);
+    // the end is the last of them, where there is one
+    final count = shown.length + (end == null ? 0 : 1);
+    Widget cardAt(BuildContext context, int i) => i == shown.length ? end! : _card(context, i, shown[i]);
     final page = above;
     if (page == null) {
       return Column(
@@ -97,17 +105,19 @@ class RecordsCards<T> extends StatelessWidget {
           toolbar,
           ?bar,
           Expanded(
-            child: ListView.separated(
-              padding: padding,
-              itemCount: shown.length,
-              separatorBuilder: between,
-              itemBuilder: cardAt,
+            child: _watched(
+              ListView.separated(
+                padding: padding,
+                itemCount: count,
+                separatorBuilder: between,
+                itemBuilder: cardAt,
+              ),
             ),
           ),
         ],
       );
     }
-    return CustomScrollView(
+    return _watched(CustomScrollView(
       slivers: [
         SliverToBoxAdapter(child: page),
         PinnedHeaderSliver(
@@ -118,11 +128,14 @@ class RecordsCards<T> extends StatelessWidget {
         ),
         SliverPadding(
           padding: padding,
-          sliver: SliverList.separated(itemCount: shown.length, separatorBuilder: between, itemBuilder: cardAt),
+          sliver: SliverList.separated(itemCount: count, separatorBuilder: between, itemBuilder: cardAt),
         ),
       ],
-    );
+    ));
   }
+
+  /// The scroll of the [cards], which asks for the next part near its end.
+  Widget _watched(Widget cards) => end?.watching(cards) ?? cards;
 }
 
 /// A row as a card, on a phone: its [words], which open it, its own [act]

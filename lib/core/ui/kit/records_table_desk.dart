@@ -15,6 +15,7 @@ import 'records_table_fit.dart';
 import 'records_table_model.dart';
 import 'records_table_parts.dart';
 import 'records_table_reveal.dart';
+import 'records_table_served.dart';
 import 'row_menu.dart';
 
 /// The header and the rows of [controller], in the columns of [fit].
@@ -31,6 +32,7 @@ class RecordsDesk<T> extends StatefulWidget {
     required this.rowHeight,
     required this.selectable,
     required this.onFilter,
+    this.end,
     required this.onOpen,
     required this.nameOf,
     required this.actionsOf,
@@ -60,6 +62,9 @@ class RecordsDesk<T> extends StatefulWidget {
 
   /// Brings the keyboard to the filter.
   final VoidCallback onFilter;
+
+  /// What stands under the last row of a table a server holds the rows of.
+  final RecordsEnd? end;
   final void Function(T row) onOpen;
   final String Function(T row)? nameOf;
   final List<RecordAction<T>> Function(T row)? actionsOf;
@@ -182,10 +187,11 @@ class _RecordsDeskState<T> extends State<RecordsDesk<T>> {
           widget.toolbar,
           head,
           for (var i = 0; i < shown.length; i++) ...[if (i > 0) const Divider(height: 1), _built(shown, i)],
+          ?widget.end,
         ],
       );
     }
-    return CustomScrollView(
+    final rows = CustomScrollView(
       key: const ValueKey('records-rows'),
       controller: widget.place.scroll,
       slivers: [
@@ -200,7 +206,9 @@ class _RecordsDeskState<T> extends State<RecordsDesk<T>> {
           separatorBuilder: (_, _) => const Divider(height: 1),
           itemBuilder: (context, i) => _built(shown, i),
         ),
+        if (widget.end case final end?) SliverToBoxAdapter(child: end),
       ],
     );
+    return widget.end?.watching(rows) ?? rows;
   }
 }

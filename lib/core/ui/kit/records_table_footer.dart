@@ -6,6 +6,7 @@
 // columns that have one (what remains to pay), each under its column's name.
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
 import '../adaptive/window_class.dart';
@@ -79,6 +80,7 @@ class RecordsFooter extends StatelessWidget {
     this.totalOf,
     this.sums = const [],
     this.dropped = 0,
+    this.found,
     super.key,
   });
 
@@ -105,6 +107,9 @@ class RecordsFooter extends StatelessWidget {
   final TotalScope scope;
   final String Function(String currency, int minor) format;
   final int dropped;
+
+  /// How many records a server found, of which [loaded] are here; null where every record is among the rows held.
+  final int? found;
 
   @override
   Widget build(BuildContext context) {
@@ -148,7 +153,9 @@ class RecordsFooter extends StatelessWidget {
         runSpacing: AppSpacing.xs,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          if (filter.isEmpty)
+          if (found case final found?)
+            _served(context, found)
+          else if (filter.isEmpty)
             if (counted)
               Text(l10n.recordsShown(shown), key: const ValueKey('records-count'))
             else
@@ -164,18 +171,10 @@ class RecordsFooter extends StatelessWidget {
                   )
                 else
                   uncounted,
-                TextButton(
-                  key: const ValueKey('records-show-all'),
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(48, 48),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  onPressed: onShowAll,
-                  child: Text(l10n.recordsShowAll),
-                ),
+                _showAll(l10n),
               ],
             ),
-          if (counted && !complete)
+          if (counted && !complete && found == null)
             Text(
               l10n.recordsPartlyRead(loaded),
               key: const ValueKey('records-partly-read'),
@@ -208,6 +207,35 @@ class RecordsFooter extends StatelessWidget {
               ),
         ],
       ),
+    );
+  }
+
+  /// The way back from a filter to every record.
+  Widget _showAll(AppLocalizations l10n) => TextButton(
+    key: const ValueKey('records-show-all'),
+    style: TextButton.styleFrom(
+      minimumSize: const Size(48, 48),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    ),
+    onPressed: onShowAll,
+    child: Text(l10n.recordsShowAll),
+  );
+
+  /// What a server [found]: how many, how many of them are here while that is not all, and what they are filtered by.
+  Widget _served(BuildContext context, int found) {
+    final l10n = context.l10n;
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(
+          [
+            if (complete) l10n.recordsShown(found) else l10n.recordsPartOf(loaded, found),
+            if (filter.isNotEmpty) l10n.recordsFilteredBy(filter),
+          ].join(' · '),
+          key: const ValueKey('records-count'),
+        ),
+        if (filter.isNotEmpty) _showAll(l10n),
+      ],
     );
   }
 }

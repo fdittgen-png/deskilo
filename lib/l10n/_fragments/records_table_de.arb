@@ -18,5 +18,10 @@
   "recordsShownFiltered": "{count, plural, one{{shown} von 1 angezeigt} other{{shown} von {count} angezeigt}} · Filter: {filter}",
   "recordsNotAllRead": "Noch nicht alles gelesen.",
   "recordsShowAll": "Alle anzeigen",
-  "searchTextClear": "Text löschen"
+  "searchTextClear": "Text löschen",
+  "recordsPartOf": "{loaded} von {count} geladen",
+  "recordsFilteredBy": "Filter: {filter}",
+  "recordsMore": "Mehr anzeigen",
+  "recordsMoreFailed": "Der nächste Teil konnte nicht gelesen werden.",
+  "recordsNoneFound": "Nichts entspricht dem Filter."
 }

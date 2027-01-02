@@ -29,6 +29,7 @@ class RecordsToolbar<T> extends StatefulWidget {
     required this.compact,
     this.counted = true,
     this.complete = true,
+    this.served,
     this.fieldKey,
     this.hint,
     super.key,
@@ -50,6 +51,9 @@ class RecordsToolbar<T> extends StatefulWidget {
 
   /// Whether every record is read ([RecordsTable.complete]): only then is a filter that finds none empty.
   final bool complete;
+
+  /// How many records each chip holds over all a server has; null where the rows held are counted.
+  final Map<String, int>? served;
   final Key? fieldKey;
   final String? hint;
 
@@ -66,14 +70,16 @@ class _RecordsToolbarState<T> extends State<RecordsToolbar<T>> {
   /// The filters there is something behind, the one chosen, and those already offered while somebody is at them.
   List<RecordChip<T>> _chips(Map<String, int> counts) {
     final c = widget.controller;
-    final behind = c.query.text.trim().isEmpty ? counts : chipCounts(c.rows, '', searchText: c.searchText, chips: c.chips);
+    final typed = c.query.text.trim().isNotEmpty;
+    final behind = !typed || widget.served != null ? counts : chipCounts(c.rows, '', searchText: c.searchText, chips: c.chips);
     final held = _pointed || _focused;
     final offered = [
       for (final chip in c.chips)
         if (chip.id == c.query.chip ||
             (behind[chip.id] ?? 0) > 0 ||
-            (chip.total == null && !(widget.counted && widget.complete)) ||
-            (held && _offered.contains(chip.id)))
+            (chip.total == null && widget.served == null && !(widget.counted && widget.complete)) ||
+            // a server counts what the text finds: typing takes no filter away there either
+            ((held || (typed && widget.served != null)) && _offered.contains(chip.id)))
           chip,
     ];
     _offered = {for (final chip in offered) chip.id};
@@ -97,7 +103,7 @@ class _RecordsToolbarState<T> extends State<RecordsToolbar<T>> {
   Widget _bar(BuildContext context) {
     final c = widget.controller;
     final counted = widget.counted;
-    final counts = chipCounts(
+    final counts = widget.served ?? chipCounts(
       c.rows,
       c.query.text,
       searchText: c.searchText,

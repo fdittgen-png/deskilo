@@ -84244,6 +84244,12 @@ abstract class AppLocalizations {
   /// **'Filter'**
   String get recordsFilter;
 
+  /// After the number of records under a list: the words the list is filtered by, such as "Draft, Lumi".
+  ///
+  /// In en, this message translates to:
+  /// **'filter: {filter}'**
+  String recordsFilteredBy(String filter);
+
   /// the preview of joining two records is out of date
   ///
   /// In en, this message translates to:
@@ -84328,6 +84334,12 @@ abstract class AppLocalizations {
   /// **'Not declared by the operator of this installation: the app states no location'**
   String get recordsLocationUndeclared;
 
+  /// The button under the last row of a list read in parts: reads the next part.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get recordsMore;
+
   /// #3606 records table
   ///
   /// In en, this message translates to:
@@ -84340,11 +84352,29 @@ abstract class AppLocalizations {
   /// **'More actions for {name}'**
   String recordsMoreActionsFor(String name);
 
+  /// Beside a button to try again under the last row: the rows above stay.
+  ///
+  /// In en, this message translates to:
+  /// **'The next part could not be read.'**
+  String get recordsMoreFailed;
+
+  /// In place of rows, where the filter or the typed text finds no record; the list itself is not empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches the filter.'**
+  String get recordsNoneFound;
+
   /// a list in the place of its count, while something its rows are read from has not answered
   ///
   /// In en, this message translates to:
   /// **'Not everything is read yet.'**
   String get recordsNotAllRead;
+
+  /// Under a list read from the server in parts: how many of the records found are loaded so far.
+  ///
+  /// In en, this message translates to:
+  /// **'{loaded} of {count} loaded'**
+  String recordsPartOf(int loaded, int count);
 
   /// #3606 records table
   ///

@@ -74316,6 +74316,15 @@
   "@recordsFilter": {
     "description": "#3606 records table"
   },
+  "recordsFilteredBy": "filter: {filter}",
+  "@recordsFilteredBy": {
+    "description": "After the number of records under a list: the words the list is filtered by, such as \"Draft, Lumi\".",
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
   "recordsJoinChanged": "One of the two records changed in the meantime. Open the preview again and check it.",
   "@recordsJoinChanged": {
     "description": "the preview of joining two records is out of date"
@@ -74382,6 +74391,10 @@
   "@recordsLocationUndeclared": {
     "description": "#2378 records location"
   },
+  "recordsMore": "Show more",
+  "@recordsMore": {
+    "description": "The button under the last row of a list read in parts: reads the next part."
+  },
   "recordsMoreActions": "More actions",
   "@recordsMoreActions": {
     "description": "#3606 records table"
@@ -74395,9 +74408,29 @@
       }
     }
   },
+  "recordsMoreFailed": "The next part could not be read.",
+  "@recordsMoreFailed": {
+    "description": "Beside a button to try again under the last row: the rows above stay."
+  },
+  "recordsNoneFound": "Nothing matches the filter.",
+  "@recordsNoneFound": {
+    "description": "In place of rows, where the filter or the typed text finds no record; the list itself is not empty."
+  },
   "recordsNotAllRead": "Not everything is read yet.",
   "@recordsNotAllRead": {
     "description": "a list in the place of its count, while something its rows are read from has not answered"
+  },
+  "recordsPartOf": "{loaded} of {count} loaded",
+  "@recordsPartOf": {
+    "description": "Under a list read from the server in parts: how many of the records found are loaded so far.",
+    "placeholders": {
+      "loaded": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "recordsPartlyRead": "{loaded, plural, one{1 loaded — not everything is read yet} other{{loaded} loaded — not everything is read yet}}",
   "@recordsPartlyRead": {

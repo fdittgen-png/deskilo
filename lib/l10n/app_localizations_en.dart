@@ -55925,6 +55925,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordsFilter => 'Filter';
 
   @override
+  String recordsFilteredBy(String filter) {
+    return 'filter: $filter';
+  }
+
+  @override
   String get recordsJoinChanged =>
       'One of the two records changed in the meantime. Open the preview again and check it.';
 
@@ -55981,6 +55986,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Not declared by the operator of this installation: the app states no location';
 
   @override
+  String get recordsMore => 'Show more';
+
+  @override
   String get recordsMoreActions => 'More actions';
 
   @override
@@ -55989,7 +55997,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get recordsMoreFailed => 'The next part could not be read.';
+
+  @override
+  String get recordsNoneFound => 'Nothing matches the filter.';
+
+  @override
   String get recordsNotAllRead => 'Not everything is read yet.';
+
+  @override
+  String recordsPartOf(int loaded, int count) {
+    return '$loaded of $count loaded';
+  }
 
   @override
   String recordsPartlyRead(int loaded) {

@@ -215,6 +215,9 @@ class RecordChip<T> {
   final int? total;
 }
 
+/// The sort key of a column whose rows a server sorts: it says that the column sorts, and is asked for no value.
+Comparable<Object?> sortedByServer(Object? row) => 0;
+
 /// An amount a row adds to the totals.
 typedef RecordAmount = ({String currency, int minor});
 

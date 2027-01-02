@@ -36,11 +36,13 @@ import 'records_table_footer.dart';
 import 'records_table_model.dart';
 import 'records_table_parts.dart';
 import 'records_table_reveal.dart';
+import 'records_table_served.dart';
 import 'records_table_toolbar.dart';
 
 export 'records_table_controller.dart';
 export 'records_table_fit.dart' show RecordWidth, columnsFitting, recordColumnWidths;
 export 'records_table_model.dart';
+export 'records_table_served.dart' show RecordsMore, RecordsServed;
 
 /// Where the table's rows stand.
 enum RecordsState { loading, failed, ready }
@@ -77,8 +79,13 @@ class RecordsTable<T> extends StatefulWidget {
     this.filterHint,
     this.onFiltered,
     this.above,
+    this.served,
     super.key,
   });
+
+  /// The server that holds the records, of which [rows] are the first: it finds, sorts, counts and adds up, and the table asks
+  /// it. Null: [rows] are the records, and the table does all that itself.
+  final RecordsServed? served;
 
   /// What the page puts above its records (doors, a filter of its own): at the desk it scrolls away with the rows, so
   /// that the table has the height of the window; it stays while the records are read, failed or none.
@@ -164,6 +171,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
     rankOf: widget.rankOf,
     chips: widget.chips,
     columns: widget.columns,
+    served: widget.served != null,
   )..rowsChanged(widget.rows, chips: widget.chips, columns: widget.columns);
   // #3895 — a finger's sizes until a mouse is connected (or a mouse click
   // says so): the first tap of a tablet meets a 48 dp target.
@@ -178,6 +186,9 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
   late final _filter = TextEditingController(text: widget.initialQuery.text); // #4876 opened on a search: shown
   final _filterFocus = FocusNode();
 
+  /// What the person asks a server for.
+  late final _asking = RecordsAsking(widget.initialQuery, (query) => widget.served?.onQuery(query));
+
   PrefsStringStore get _store =>
       widget.columnStore ??
       PrefsStringStore('records_columns_${widget.tableId}');
@@ -188,6 +199,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
   void initState() {
     super.initState();
     _filter.addListener(() => widget.onFiltered?.call(_filter.text));
+    if (widget.served != null) _c.addListener(() => _asking.changed(_c.query));
     unawaited(
       _store.read().then(
         (v) {
@@ -227,6 +239,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
 
   @override
   void dispose() {
+    _asking.dispose();
     _c.dispose();
     _place.dispose();
     _filter.dispose();
@@ -244,7 +257,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
     final instead = switch (widget.state) {
       RecordsState.loading => const Center(child: CircularProgressIndicator()),
       RecordsState.failed => RecordsFailed(error: widget.error, onRetry: widget.onRetry),
-      RecordsState.ready when widget.rows.isEmpty => widget.empty,
+      RecordsState.ready when widget.rows.isEmpty && !(widget.served?.narrowed ?? false) => widget.empty,
       RecordsState.ready => null,
     };
     if (instead == null) {
@@ -312,6 +325,8 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
             keys: _c.selected,
             onClear: _c.clear,
           );
+    final served = widget.served;
+    final end = served == null ? null : RecordsEnd(served: served, none: shown.isEmpty);
     final rows = drawn == null
         ? RecordsCards<T>(
             controller: _c,
@@ -324,6 +339,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
             selectable: _selectable,
             cardOf: widget.cardBuilder,
             actOf: widget.cardAction,
+            end: end,
             onOpen: widget.onOpen,
           )
         : RecordsDesk<T>(
@@ -341,12 +357,16 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
             onOpen: widget.onOpen,
             nameOf: widget.nameOf,
             actionsOf: widget.rowActions,
+            end: end,
           );
     final column = Column(
       mainAxisSize: fills ? MainAxisSize.max : MainAxisSize.min,
       children: [
         if (fills) Expanded(child: rows) else rows,
-        const Divider(height: 1),
+        if (served?.asking ?? false)
+          const LinearProgressIndicator(key: ValueKey('records-asking'), minHeight: 1)
+        else
+          const Divider(height: 1),
         _footer(shown, drawn: drawn?.columns ?? _columnsOfCards(context)),
       ],
     );
@@ -391,6 +411,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
     compact: compact,
     counted: widget.counted,
     complete: widget.complete,
+    served: widget.served?.counts,
     fieldKey: widget.filterKey,
     hint: widget.filterHint,
   );
@@ -408,16 +429,21 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
     ];
     final scope = selection.isEmpty ? TotalScope.shown : TotalScope.selection;
     final added = selection.isEmpty ? shown : selection;
+    final served = widget.served;
     return RecordsFooter(
       shown: shown.length,
       loaded: widget.rows.length,
-      complete: widget.complete,
+      found: served?.matched,
+      complete: served == null ? widget.complete : served.more == null,
       counted: widget.counted,
       // A filter that hides nothing leaves nothing to show again.
-      filter: shown.length < widget.rows.length ? _c.filterWords : '',
+      filter: served != null || shown.length < widget.rows.length ? _c.filterWords : '',
       onShowAll: _clearFilter,
       totals: amountOf == null
           ? const {}
+          // a selection is among the rows here, whoever holds the rest
+          : served != null && selection.isEmpty
+          ? served.totals
           : totalsByCurrency(added, amountOf),
       sums: [
         for (final c in widget.columns)

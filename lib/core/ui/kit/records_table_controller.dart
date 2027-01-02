@@ -30,7 +30,11 @@ class RecordsController<T> extends ChangeNotifier {
     this._rankOf,
     required this._chips,
     required this._columns,
+    this.served = false,
   });
+
+  /// Whether a server finds and sorts the rows: they are then shown as they came.
+  final bool served;
 
   final String Function(T row) keyOf;
   String Function(T row) _searchText;
@@ -80,7 +84,7 @@ class RecordsController<T> extends ChangeNotifier {
   List<RecordChip<T>> get chips => _chips;
 
   /// The rows the query keeps, in its order.
-  List<T> get shown => _shown ??= queryRows(
+  List<T> get shown => _shown ??= served ? _rows : queryRows(
     _rows,
     _query,
     searchText: _searchText,
