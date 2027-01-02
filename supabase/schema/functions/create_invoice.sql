@@ -448,6 +448,7 @@ begin
                              and s.journal = 'credit_note')
          then 'credit_note' else 'invoice' end);
 
+  v_issuer_name := public.invoice_issued_by(p_workspace_id, v_actor, v_subject.id, v_workspace.name);
   v_id := gen_random_uuid();
   v_signature := encode(extensions.digest(convert_to(concat_ws('|',
       v_id::text, v_number, p_workspace_id::text, v_subject.id::text,

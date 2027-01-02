@@ -1405,9 +1405,13 @@
   "availabilityGranularity60": "Créneaux d'une heure",
   "availabilityGranularityDescription": "Demi-journées : les réservations couvrent le matin, l'après-midi ou la journée entière — les créneaux suivent les horaires de travail configurés.",
   "availabilityGranularityFlexible": "Plage horaire libre",
+  "availabilityGranularityFlexibleHint": "Plage horaire libre : chaque réservation a le début et la fin que la personne choisit.",
   "availabilityGranularityFullDay": "Journées entières uniquement",
+  "availabilityGranularityFullDayHint": "Journées entières : chaque réservation couvre toute la journée de travail.",
+  "availabilityGranularityGridHint": "Grille horaire : les réservations commencent et finissent {minutes, plural, one{par pas de {minutes} minute} other{par pas de {minutes} minutes}}.",
   "availabilityGranularityHalfDay": "Demi-journées (matin et après-midi)",
   "availabilityGranularityHours": "Heures réelles (de–à exact, demi/journées en raccourcis)",
+  "availabilityGranularityHoursHint": "Heures : une réservation a un début et une fin précis ; les demi-journées et la journée entière restent possibles.",
   "availabilityGranularityTitle": "Granularité des réservations",
   "availabilityHalfBoundary": "Limite de demi-journée",
   "availabilityHalfDayHours": "Heures facturées comme demi-journée",
@@ -4391,6 +4395,7 @@
   "@billInvoiceRemaining": {
     "description": "Bill invoice card: what is still owed on a partially paid invoice"
   },
+  "billInvoiceStillOpen": "Une facture reste à payer",
   "billInvoiceTotal": "Total de la facture",
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
@@ -4985,9 +4990,34 @@
   "@bookPeriodsClose": {
     "description": "#2365 accounting periods"
   },
+  "bookPeriodsCloseAnyway": "Vous pouvez quand même clôturer la période.",
+  "@bookPeriodsCloseAnyway": {
+    "description": "Closing a period: below what is still open, which warns and does not prevent the closing"
+  },
   "bookPeriodsCloseBody": "Choisissez le premier et le dernier jour. Une période qui n’est pas terminée ne peut pas être clôturée : le dernier jour possible est le {day}.",
   "@bookPeriodsCloseBody": {
     "description": "Closing a period of the books: what to choose; day is yesterday, the last day a period can end on",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bookPeriodsClosedBy": "Clôturée par {name} le {day}",
+  "@bookPeriodsClosedBy": {
+    "description": "A closed period: the person who closed it and the day",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bookPeriodsClosedOn": "Clôturée le {day}",
+  "@bookPeriodsClosedOn": {
+    "description": "A closed period whose closing names nobody: the day",
     "placeholders": {
       "day": {
         "type": "String"
@@ -5001,6 +5031,19 @@
   "bookPeriodsClosedVat": "Clôturée au dépôt de sa déclaration de TVA",
   "@bookPeriodsClosedVat": {
     "description": "#2365 accounting periods"
+  },
+  "bookPeriodsDifferences": "Le contrôle de ces jours a trouvé {count, plural, one{{count} écart} other{{count} écarts}}.",
+  "@bookPeriodsDifferences": {
+    "description": "Closing a period: how many differences the check of the chosen days lists",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookPeriodsDifferencesUnknown": "Non connu : si le contrôle de ces jours trouve des écarts.",
+  "@bookPeriodsDifferencesUnknown": {
+    "description": "Closing a period: said instead of a figure when the check could not be read or not every part of it was checked"
   },
   "bookPeriodsEmpty": "Aucune période n'est clôturée.",
   "@bookPeriodsEmpty": {
@@ -5033,7 +5076,7 @@
   "@bookPeriodsFrom": {
     "description": "#2365 accounting periods"
   },
-  "bookPeriodsIntro": "Une période clôturée est définitive : aucune facture émise dans cette période ne peut être annulée et aucun règlement daté dans cette période ne peut être rapproché. Les corrections vont dans la période ouverte, par exemple un avoir. Chaque export comptable est consigné ci-dessous.",
+  "bookPeriodsIntro": "Tant qu’une période est clôturée, aucune facture émise dans cette période ne peut être annulée et aucun règlement daté dans cette période ne peut être rapproché. Les corrections vont dans la période ouverte, par exemple un avoir. Un propriétaire peut rouvrir une période en donnant la raison. Chaque export comptable est consigné ci-dessous.",
   "@bookPeriodsIntro": {
     "description": "#2365 accounting periods"
   },
@@ -5053,6 +5096,22 @@
         "type": "String"
       }
     }
+  },
+  "bookPeriodsOpenFees": "Pas encore facturé sur ces mois : {amount} pour {people, plural, one{{people} personne} other{{people} personnes}}.",
+  "@bookPeriodsOpenFees": {
+    "description": "Closing a period of the books: the amount (it arrives formatted) and the number of people whose fees and use of the months are not invoiced",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
+  },
+  "bookPeriodsOpenFeesUnknown": "Non connu : si tout est facturé sur ces mois.",
+  "@bookPeriodsOpenFeesUnknown": {
+    "description": "Closing a period: said instead of a figure when the bills of the months could not all be read"
   },
   "bookPeriodsReason": "Pourquoi elle est rouverte",
   "@bookPeriodsReason": {
@@ -30707,6 +30766,9 @@
     "description": "#2362 sales tax: salesTaxWorksheetEmpty"
   },
   "sampleDataClear": "Effacer les données d'exemple",
+  "sampleDataClearAsk": "Seront effacés de cet espace : {members, plural, one{{members} membre} other{{members} membres}}, {bookings, plural, one{{bookings} réservation} other{{bookings} réservations}}, {payments, plural, one{{payments} paiement} other{{payments} paiements}}. Vos propres membres, réservations et paiements restent.",
+  "sampleDataClearTitle": "Effacer les données d'exemple ?",
+  "sampleDataCleared": "Les données d'exemple sont effacées : {members, plural, one{{members} membre} other{{members} membres}}, {bookings, plural, one{{bookings} réservation} other{{bookings} réservations}}, {payments, plural, one{{payments} paiement} other{{payments} paiements}}.",
   "sampleDataCounts": "Cet espace contient des données d'exemple : {members, plural, one{{members} membre} other{{members} membres}}, {bookings, plural, one{{bookings} réservation} other{{bookings} réservations}}, {payments, plural, one{{payments} paiement} other{{payments} paiements}}.",
   "sampleDataExplain": "Remplissez cet espace de test avec quelques membres d'exemple, leurs réservations des deux dernières et des deux prochaines semaines et quelques paiements, construits à partir de vos propres places et de vos prix. Rien n'est envoyé à personne, et vous pouvez tout effacer ensuite.",
   "sampleDataFill": "Remplir avec des données d'exemple",
@@ -34513,6 +34575,7 @@
   "setupPaymentsSaveFailed": "Les instructions de paiement n'ont pas pu être enregistrées. Réessayez.",
   "setupPlacesCounts": "{rooms, plural, =0{aucune salle} one{1 salle} other{{rooms} salles}} · {desks, plural, =0{aucun bureau} one{1 bureau} other{{desks} bureaux}} · {seats, plural, =0{aucun poste} one{1 poste} other{{seats} postes}}",
   "setupPlacesEmpty": "Aucune place pour l’instant. Dessinez les salles, les bureaux et les postes dans l’éditeur, ou partez d’un modèle.",
+  "setupPlacesEmptyEditor": "Aucune place pour l'instant. Dessinez les salles, les bureaux et les places dans l'éditeur.",
   "setupPlacesFromTemplate": "Partir d’un modèle",
   "setupPlacesOpenEditor": "Ouvrir l’éditeur",
   "setupPlacesPlanLabel": "Plan de {level}",
@@ -34591,6 +34654,7 @@
   "setupReasonStartSimple": "Parce que vous voulez commencer simplement",
   "setupReasonTracksPurchases": "Parce que vous suivez vos achats",
   "setupReasonVatRegistered": "Parce que vous facturez la TVA",
+  "setupReturnClose": "Fermer cette barre",
   "setupRightsApplied": "Les membres ont déjà ces droits.",
   "setupRightsApplyFailed": "Les droits n’ont pas pu être modifiés. Réessayez.",
   "setupRightsNeedsManageRoles": "Seule une personne qui gère les rôles peut changer ce que les membres peuvent faire.",
@@ -35547,9 +35611,18 @@
   "statementDeskBalanceCredit": "Ce mois-ci : ce montant est en votre faveur",
   "statementDeskBalanceOwed": "Ce mois-ci : vous devez ce montant",
   "statementDeskBalanceSettled": "Ce mois-ci : rien n'est dû",
+  "statementDeskCharges": "Autres frais",
   "statementDeskColLine": "Ligne",
+  "statementDeskCreditedOnInvoices": "Avoirs de ce mois",
+  "statementDeskInvoiceRest": "Autres montants des factures, comme les taxes",
+  "statementDeskLedgerUnread": "Frais et paiements ensemble : leur détail n'a pas pu être lu",
+  "statementDeskMovedCharges": "Compté sur un autre document",
   "statementDeskNoMovements": "Aucun autre mouvement ce mois-ci : les chiffres ci-dessus forment tout le relevé.",
+  "statementDeskOwnInvoice": "Sur une facture à part",
+  "statementDeskPaidBack": "Remboursé",
+  "statementDeskPaidOnInvoices": "Payé sur les factures de ce mois",
   "statementDeskUsed": "{used} sur {allowance, plural, one{{allowance} demi-journée} other{{allowance} demi-journées}}",
+  "statementDeskUsedForInvoices": "Déjà utilisé pour payer des factures",
   "statusAwaiting": "En attente",
   "@statusAwaiting": {
     "description": "#934 workspace status / repartition wizard: statusAwaiting"
@@ -38317,6 +38390,7 @@
   "systemDateResetAsk": "Redonner l’heure réelle à cette entreprise ? Ce qui a été créé à la date choisie reste.",
   "systemDateRowHint": "Choisissez le jour où elle se trouve, ou revenez à l’heure réelle",
   "systemDateRunsOn": "Continue à partir de là",
+  "systemDateRunsOnActive": "Activé : l’heure avance normalement à partir de la date choisie.",
   "systemDateRunsOnHint": "Désactivé : l’heure ne bouge pas jusqu’à ce que vous la changiez.",
   "systemDateSecondHour": "La seconde fois",
   "systemDateStop": "Arrêter après ce jour",

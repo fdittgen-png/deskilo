@@ -3505,7 +3505,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get availabilityGranularityFlexible => 'Plage horaire libre';
 
   @override
+  String get availabilityGranularityFlexibleHint =>
+      'Plage horaire libre : chaque réservation a le début et la fin que la personne choisit.';
+
+  @override
   String get availabilityGranularityFullDay => 'Journées entières uniquement';
+
+  @override
+  String get availabilityGranularityFullDayHint =>
+      'Journées entières : chaque réservation couvre toute la journée de travail.';
+
+  @override
+  String availabilityGranularityGridHint(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'par pas de $minutes minutes',
+      one: 'par pas de $minutes minute',
+    );
+    return 'Grille horaire : les réservations commencent et finissent $_temp0.';
+  }
 
   @override
   String get availabilityGranularityHalfDay =>
@@ -3514,6 +3533,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get availabilityGranularityHours =>
       'Heures réelles (de–à exact, demi/journées en raccourcis)';
+
+  @override
+  String get availabilityGranularityHoursHint =>
+      'Heures : une réservation a un début et une fin précis ; les demi-journées et la journée entière restent possibles.';
 
   @override
   String get availabilityGranularityTitle => 'Granularité des réservations';
@@ -8817,6 +8840,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billInvoiceRemaining => 'Restant dû';
 
   @override
+  String get billInvoiceStillOpen => 'Une facture reste à payer';
+
+  @override
   String get billInvoiceTotal => 'Total de la facture';
 
   @override
@@ -10586,8 +10612,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookPeriodsClose => 'Clôturer une période';
 
   @override
+  String get bookPeriodsCloseAnyway =>
+      'Vous pouvez quand même clôturer la période.';
+
+  @override
   String bookPeriodsCloseBody(String day) {
     return 'Choisissez le premier et le dernier jour. Une période qui n’est pas terminée ne peut pas être clôturée : le dernier jour possible est le $day.';
+  }
+
+  @override
+  String bookPeriodsClosedBy(String name, String day) {
+    return 'Clôturée par $name le $day';
+  }
+
+  @override
+  String bookPeriodsClosedOn(String day) {
+    return 'Clôturée le $day';
   }
 
   @override
@@ -10596,6 +10636,21 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bookPeriodsClosedVat =>
       'Clôturée au dépôt de sa déclaration de TVA';
+
+  @override
+  String bookPeriodsDifferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count écarts',
+      one: '$count écart',
+    );
+    return 'Le contrôle de ces jours a trouvé $_temp0.';
+  }
+
+  @override
+  String get bookPeriodsDifferencesUnknown =>
+      'Non connu : si le contrôle de ces jours trouve des écarts.';
 
   @override
   String get bookPeriodsEmpty => 'Aucune période n\'est clôturée.';
@@ -10617,7 +10672,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bookPeriodsIntro =>
-      'Une période clôturée est définitive : aucune facture émise dans cette période ne peut être annulée et aucun règlement daté dans cette période ne peut être rapproché. Les corrections vont dans la période ouverte, par exemple un avoir. Chaque export comptable est consigné ci-dessous.';
+      'Tant qu’une période est clôturée, aucune facture émise dans cette période ne peut être annulée et aucun règlement daté dans cette période ne peut être rapproché. Les corrections vont dans la période ouverte, par exemple un avoir. Un propriétaire peut rouvrir une période en donnant la raison. Chaque export comptable est consigné ci-dessous.';
 
   @override
   String get bookPeriodsInvalid =>
@@ -10630,6 +10685,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String bookPeriodsNothingYet(String day) {
     return 'Tous les jours passés sont déjà clôturés. Vous pourrez clôturer la prochaine période à partir du $day.';
   }
+
+  @override
+  String bookPeriodsOpenFees(String amount, int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      people,
+      locale: localeName,
+      other: '$people personnes',
+      one: '$people personne',
+    );
+    return 'Pas encore facturé sur ces mois : $amount pour $_temp0.';
+  }
+
+  @override
+  String get bookPeriodsOpenFeesUnknown =>
+      'Non connu : si tout est facturé sur ces mois.';
 
   @override
   String get bookPeriodsReason => 'Pourquoi elle est rouverte';
@@ -62661,6 +62731,55 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sampleDataClear => 'Effacer les données d\'exemple';
 
   @override
+  String sampleDataClearAsk(int members, int bookings, int payments) {
+    String _temp0 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members membres',
+      one: '$members membre',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: '$bookings réservations',
+      one: '$bookings réservation',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      payments,
+      locale: localeName,
+      other: '$payments paiements',
+      one: '$payments paiement',
+    );
+    return 'Seront effacés de cet espace : $_temp0, $_temp1, $_temp2. Vos propres membres, réservations et paiements restent.';
+  }
+
+  @override
+  String get sampleDataClearTitle => 'Effacer les données d\'exemple ?';
+
+  @override
+  String sampleDataCleared(int members, int bookings, int payments) {
+    String _temp0 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members membres',
+      one: '$members membre',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: '$bookings réservations',
+      one: '$bookings réservation',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      payments,
+      locale: localeName,
+      other: '$payments paiements',
+      one: '$payments paiement',
+    );
+    return 'Les données d\'exemple sont effacées : $_temp0, $_temp1, $_temp2.';
+  }
+
+  @override
   String sampleDataCounts(int members, int bookings, int payments) {
     String _temp0 = intl.Intl.pluralLogic(
       members,
@@ -71597,6 +71716,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune place pour l’instant. Dessinez les salles, les bureaux et les postes dans l’éditeur, ou partez d’un modèle.';
 
   @override
+  String get setupPlacesEmptyEditor =>
+      'Aucune place pour l\'instant. Dessinez les salles, les bureaux et les places dans l\'éditeur.';
+
+  @override
   String get setupPlacesFromTemplate => 'Partir d’un modèle';
 
   @override
@@ -71888,6 +72011,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupReasonVatRegistered => 'Parce que vous facturez la TVA';
+
+  @override
+  String get setupReturnClose => 'Fermer cette barre';
 
   @override
   String get setupRightsApplied => 'Les membres ont déjà ces droits.';
@@ -74103,11 +74229,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statementDeskBalanceSettled => 'Ce mois-ci : rien n\'est dû';
 
   @override
+  String get statementDeskCharges => 'Autres frais';
+
+  @override
   String get statementDeskColLine => 'Ligne';
+
+  @override
+  String get statementDeskCreditedOnInvoices => 'Avoirs de ce mois';
+
+  @override
+  String get statementDeskInvoiceRest =>
+      'Autres montants des factures, comme les taxes';
+
+  @override
+  String get statementDeskLedgerUnread =>
+      'Frais et paiements ensemble : leur détail n\'a pas pu être lu';
+
+  @override
+  String get statementDeskMovedCharges => 'Compté sur un autre document';
 
   @override
   String get statementDeskNoMovements =>
       'Aucun autre mouvement ce mois-ci : les chiffres ci-dessus forment tout le relevé.';
+
+  @override
+  String get statementDeskOwnInvoice => 'Sur une facture à part';
+
+  @override
+  String get statementDeskPaidBack => 'Remboursé';
+
+  @override
+  String get statementDeskPaidOnInvoices => 'Payé sur les factures de ce mois';
 
   @override
   String statementDeskUsed(int used, int allowance) {
@@ -74119,6 +74271,10 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$used sur $_temp0';
   }
+
+  @override
+  String get statementDeskUsedForInvoices =>
+      'Déjà utilisé pour payer des factures';
 
   @override
   String get statusAwaiting => 'En attente';
@@ -78976,6 +79132,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get systemDateRunsOn => 'Continue à partir de là';
+
+  @override
+  String get systemDateRunsOnActive =>
+      'Activé : l’heure avance normalement à partir de la date choisie.';
 
   @override
   String get systemDateRunsOnHint =>

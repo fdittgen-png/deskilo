@@ -89,7 +89,7 @@ class InvoiceDetailsSection extends ConsumerWidget {
           line(
             [
               l.invoicePdfIssuedOnDate(dates.format(invoice.issuedAt)),
-              if (invoice.issuerName.isNotEmpty) l.invoicePdfIssuedByName(invoice.issuerName),
+              if (invoice.shownIssuer.isNotEmpty) l.invoicePdfIssuedByName(invoice.shownIssuer),
             ].join(' · '),
           ),
           line(l.labelWithValue(l.invoicePdfBilledTo, facts.billedTo)),

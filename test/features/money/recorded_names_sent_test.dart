@@ -164,7 +164,8 @@ void main() {
       final members = await ref.read(workspaceMembersProvider.future);
       final invoice = (await ref.read(shownInvoicesReadProvider)).single;
       final issuedBy = members.firstWhere((m) => m.userId.isNotEmpty).id;
-      return invoicePrintPeopleOf(ref, invoice.copyWith(issuerMemberId: issuedBy)).issuedBy;
+      // for somebody else: a document its own customer bought names the business
+      return invoicePrintPeopleOf(ref, invoice.copyWith(issuerMemberId: issuedBy, memberId: 'member-other')).issuedBy;
     }
 
     final plain = await _act(tester, issuer, recording: false);

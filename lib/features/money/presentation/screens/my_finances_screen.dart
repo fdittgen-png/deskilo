@@ -117,6 +117,10 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
     if (widget.workspaceId != old.workspaceId) _filter = _filter.copyWith(workspaceId: () => widget.workspaceId);
   }
 
+  /// What the page is narrowed to, its business named whole among [all] the documents.
+  FinanceFilter _filterOn(FinanceOverview all) =>
+      _filter.on(all, home: ref.watch(financeHomeInstallationProvider).value);
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -129,7 +133,8 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
     // shown apart, in the development colour, and never counted.
     final devIds = ref.watch(financeDevelopmentWorkspaceIdsProvider);
     final group = ref.watch(invoiceGroupViewsProvider)[_groupId];
-    final kept = group == null ? _filter.apply(all) : _filter.apply(all).where(group.shows);
+    final filter = _filterOn(all);
+    final kept = group == null ? filter.apply(all) : filter.apply(all).where(group.shows);
     final mine = kept.production(devIds), tests = kept.development(devIds);
     final groups = ref.watch(invoiceGroupsProvider);
     // #4167 — My businesses is reachable only for a person who may read at least
@@ -156,7 +161,7 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
             FinancesShown.reminders: mine.invoices.where((i) => i.isOpen && i.reminderCount > 0).length,
           },
           years: financeYears(all),
-          filter: _filter,
+          filter: filter,
           onFilter: (to) => setState(() => _filter = to),
           workspaces: {for (final (id, name) in all.workspaces) id: name},
           tests: devIds,
@@ -292,7 +297,7 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
           FinancesShown.payments || FinancesShown.businesses => [
             if (!roomy) const PersonalPaymentProvider(),
             FinancesPayments(
-              filter: _filter,
+              filter: _filterOn(all),
               devIds: ref.watch(financeDevelopmentWorkspaceIdsProvider),
               zones: financeZones(all),
               hostPayments: all.payments,

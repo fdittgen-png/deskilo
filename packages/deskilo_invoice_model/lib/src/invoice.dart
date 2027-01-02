@@ -484,3 +484,10 @@ List<InvoiceVatTotal> vatBreakdownOf(
         for (final l in invoice.lines)
           (amountCents: l.amountCents, vatPercent: l.vatPercent),
       ], zeroCategory: zeroCategory, reference: reference);
+
+/// Whose name a document shows as the one who issued it.
+extension InvoiceIssuedBy on Invoice {
+  /// The stored issuer, or the business where the stored one is the customer: whoever bought online pressed the button and
+  /// did not invoice themselves. The stored name stays as the signature covers it.
+  String get shownIssuer => issuerMemberId != null && issuerMemberId == memberId ? workspaceName : issuerName;
+}

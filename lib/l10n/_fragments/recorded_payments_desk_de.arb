@@ -8,5 +8,15 @@
   "statementDeskBalanceOwed": "Dieser Monat: Sie schulden diesen Betrag",
   "statementDeskBalanceCredit": "Dieser Monat: dieser Betrag steht Ihnen zu",
   "statementDeskBalanceSettled": "Dieser Monat: nichts ist offen",
-  "statementDeskNoMovements": "Keine weiteren Bewegungen in diesem Monat: die Zahlen oben sind die ganze Abrechnung."
+  "statementDeskNoMovements": "Keine weiteren Bewegungen in diesem Monat: die Zahlen oben sind die ganze Abrechnung.",
+  "statementDeskCharges": "Weitere Kosten",
+  "statementDeskLedgerUnread": "Kosten und Zahlungen zusammen: Die Einzelposten konnten nicht gelesen werden",
+  "statementDeskOwnInvoice": "Auf einer eigenen Rechnung",
+  "statementDeskMovedCharges": "Auf einem anderen Beleg gezählt",
+  "statementDeskUsedForInvoices": "Bereits für Rechnungen verwendet",
+  "statementDeskPaidOnInvoices": "Auf die Rechnungen dieses Monats gezahlt",
+  "statementDeskCreditedOnInvoices": "Gutschriften dieses Monats",
+  "statementDeskPaidBack": "An Sie zurückgezahlt",
+  "statementDeskInvoiceRest": "Weitere Beträge der Rechnungen, etwa Steuern",
+  "billInvoiceStillOpen": "Eine Rechnung ist noch offen"
 }

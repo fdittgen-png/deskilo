@@ -181,11 +181,7 @@ begin
   if public.credit_note_lacks_deposit_line(v_inv, v_lines) then
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'deposit_line';
   end if;
-  select coalesce(display_name, '') into v_issuer_name from public.profiles where id = p_actor.user_id;
-  -- no profile behind the acting record (a guest's purchase): the business's name as the corrected invoice froze it
-  if not found then
-    v_issuer_name := v_inv.workspace_name;
-  end if;
+  v_issuer_name := public.invoice_issued_by(p_workspace_id, p_actor, v_inv.member_id, v_inv.workspace_name);
   -- #2356's rule: a credit note takes the series the owner set up for it
   v_number := public.next_document_number(p_workspace_id,
     case when public.feature_effective(p_workspace_id, 'numberSequences')

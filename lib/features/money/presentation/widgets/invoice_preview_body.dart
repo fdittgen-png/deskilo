@@ -26,6 +26,7 @@ class InvoicePreviewBody extends ConsumerWidget {
     required this.currency,
     required this.association,
     required this.period,
+    this.invoiced = false,
   });
 
   final bool memberPicked;
@@ -36,6 +37,9 @@ class InvoicePreviewBody extends ConsumerWidget {
   final MoneyFormat currency;
   final bool association;
   final String period;
+
+  /// Whether invoices already hold the whole month, so that an empty [preview] is no month without anything in it.
+  final bool invoiced;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,7 +60,9 @@ class InvoicePreviewBody extends ConsumerWidget {
       );
     }
     if (preview.lines.isEmpty) {
-      return _Note(l10n.invoiceNothingToInvoice, 'invoice-preview-empty');
+      return invoiced
+          ? _Note(l10n.invoiceAlreadyInvoiced, 'invoice-preview-invoiced')
+          : _Note(l10n.invoiceNothingToInvoice, 'invoice-preview-empty');
     }
     return Column(
       mainAxisSize: MainAxisSize.min,

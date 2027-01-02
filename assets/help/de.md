@@ -10584,7 +10584,7 @@ Was Sie an der Kasse verkaufen, wird hier noch nicht mitgeprüft. Neben dem Erge
 - **Nicht festgehalten** neben **An die Buchhaltung gesendet** heißt, dass Buchungszeiträume und Buchhaltungssysteme ausgeschaltet sind. Das ist eine Einstellung, kein Fehler.
 - Die Prüfung nennt auch eine Rechnung, wenn in einem abgeschlossenen Zeitraum ein anderer Zahlungseingang steht, als die Zahlungen dieser Tage ergeben. Sie entscheiden: Öffnen Sie den Zeitraum mit einem Grund wieder und exportieren Sie ihn erneut, oder lassen Sie die Abweichung von Ihrer Buchhaltung in einem offenen Zeitraum buchen. Zu viel im abgeschlossenen Zeitraum: Kunden im Soll, Bank im Haben. Zu wenig: umgekehrt.
 - Eine Zahlung zählt an dem Tag, an dem das Geld eingegangen ist, auch wenn Sie sie später erfassen oder genehmigen, solange dieser Monat offen und seine Umsatzsteuererklärung nicht abgegeben ist. Sonst wird sie am Tag der Erfassung oder Genehmigung gebucht, und ihr Text in den Büchern nennt den Tag, an dem das Geld eingegangen ist.
-- Ein Inhaber schließt eine Periode unter **Buchungsperioden** mit **Periode abschließen** ab, sobald ihr letzter Tag in Ihrem Betrieb vorbei ist: einen Monat also ab dem ersten Tag des nächsten. Der erste Tag öffnet nach der letzten abgeschlossenen Periode, und gestern ist der letzte wählbare Tag.
+- Ein Inhaber schließt eine Periode unter **Buchungsperioden** mit **Periode abschließen** ab, sobald ihr letzter Tag in Ihrem Betrieb vorbei ist: einen Monat also ab dem ersten Tag des nächsten. Die nächsten Tage sind vorgeschlagen und lassen sich ändern; gestern ist der letzte wählbare Tag. Das Fenster nennt, was in diesen Monaten noch nicht berechnet ist und wie viele Abweichungen die Prüfung findet. Das ist ein Hinweis: Sie können trotzdem abschließen.
 - Die Prüfung zeigt nur. Sie berichtigt nichts und bucht nichts.
 - Bei mehreren Standorten betreffen die Buchungen und die Exporte nur den gewählten Standort. Die übrigen Teile betreffen den ganzen Betrieb.
 
@@ -11852,7 +11852,7 @@ Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich 
 
 Ist alles Nötige erledigt, hat **Prüfen und live gehen** die Schaltfläche **Live gehen**. Ein Testunternehmen ohne echte Seite wird selbst zum echten: DesKilo fragt **Diesen Space für echt erklären?**, und nach Ihrem Ja steht auf der Seite **Dieses Unternehmen ist live.** Das können nur Inhaber oder Mitinhaber.
 
-- Beispieldaten müssen vorher weg. Solange es welche gibt, sagt die Seite das und hat an der Stelle der Schaltfläche **Beispieldaten löschen**.
+- Beispieldaten müssen vorher weg. Solange es welche gibt, sagt die Seite das und hat an der Stelle der Schaltfläche **Beispieldaten löschen**. Vorher wird gefragt, mit der Zahl der Mitglieder, Buchungen und Zahlungen, die wegfallen; Ihre eigenen bleiben.
 - Ein Unternehmen, das einmal ein gewähltes Datum hatte, bleibt ein Testunternehmen. Beginnen Sie mit einem neuen richtig.
 - In einem Paar bleibt die Testseite ein Test. **Live gehen** bringt Sie auf die echte Seite; dort wählen Sie unter [Ausrollung](app:/deployment), was kopiert wird. Ist **Ausrollungen** dort ausgeschaltet, tippen Sie zuerst auf **Einschalten**.
 

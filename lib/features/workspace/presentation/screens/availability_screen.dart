@@ -170,7 +170,7 @@ class _AvailabilityPage extends ConsumerWidget {
         PageSection(
           id: 'granularity',
           title: l10n.availabilityGranularityTitle,
-          description: l10n.availabilityGranularityDescription,
+          description: granularityHint(l10n, granularity),
           help: HelpDot(
             l10n.availabilityTitle,
             anchor: AvailabilityHelpAnchor.availabilityGranularity,

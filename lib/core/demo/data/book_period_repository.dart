@@ -27,6 +27,7 @@ class FakeBookPeriodRepository implements BookPeriodRepository {
     Iterable<BookPeriod> periods = const [],
     Iterable<BookExport> exports = const [],
     this.actorMemberId,
+    this.actorName = '',
   }) : periods = [...periods],
        exports = [...exports];
 
@@ -34,6 +35,9 @@ class FakeBookPeriodRepository implements BookPeriodRepository {
 
   /// The member the server would name as the one who exported.
   final String? actorMemberId;
+
+  /// The name the server would give of who closes a period.
+  final String actorName;
   final List<BookPeriod> periods;
   final List<BookExport> exports;
   var _next = 1;
@@ -64,6 +68,8 @@ class FakeBookPeriodRepository implements BookPeriodRepository {
       from: from,
       to: to,
       reason: BookPeriodReason.owner,
+      closedAt: today,
+      closedBy: actorName,
     );
     periods.add(period);
     return period;
@@ -82,6 +88,8 @@ class FakeBookPeriodRepository implements BookPeriodRepository {
       reason: p.reason,
       reopenedAt: today,
       reopenReason: reason.trim(),
+      closedAt: p.closedAt,
+      closedBy: p.closedBy,
     );
   }
 

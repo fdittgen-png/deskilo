@@ -1,0 +1,4 @@
+# Restates settle_invoices from its snapshot (supabase/schema/functions, pg_get_functiondef of the schema replayed up to 1595), which
+# carries every patch at an anchor before. settle_invoices asks invoice_issued_by for the name it stores, and each of its refusals has
+# a code beside the same words. pgTAP 14, 908, 996, 1531 and 1541 run it.
+settle_invoices@1604

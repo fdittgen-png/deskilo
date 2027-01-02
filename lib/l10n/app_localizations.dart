@@ -4839,11 +4839,29 @@ abstract class AppLocalizations {
   /// **'Free time period'**
   String get availabilityGranularityFlexible;
 
+  /// availability: what the free time range means
+  ///
+  /// In en, this message translates to:
+  /// **'Free time range: each booking has the start and the end the person chooses.'**
+  String get availabilityGranularityFlexibleHint;
+
   /// Radio option: every booking covers the whole day (0032)
   ///
   /// In en, this message translates to:
   /// **'Full days only'**
   String get availabilityGranularityFullDay;
+
+  /// availability: what whole days mean
+  ///
+  /// In en, this message translates to:
+  /// **'Full days: each booking covers the whole working day.'**
+  String get availabilityGranularityFullDayHint;
+
+  /// availability: what a grid of minutes means
+  ///
+  /// In en, this message translates to:
+  /// **'Time grid: bookings start and end {minutes, plural, one{on a step of 1 minute} other{on a step of {minutes} minutes}}.'**
+  String availabilityGranularityGridHint(int minutes);
 
   /// Radio option: bookings must cover a half day or the full day
   ///
@@ -4856,6 +4874,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Real hours (exact from–to, half/full days as shortcuts)'**
   String get availabilityGranularityHours;
+
+  /// availability: what real hours mean
+  ///
+  /// In en, this message translates to:
+  /// **'Hours: a booking has an exact start and end; the half days and the full day can still be chosen.'**
+  String get availabilityGranularityHoursHint;
 
   /// Section header above the booking-granularity radio options
   ///
@@ -12373,6 +12397,12 @@ abstract class AppLocalizations {
   /// **'Remaining to pay'**
   String get billInvoiceRemaining;
 
+  /// Small label beside the balance of a month with nothing to pay while an invoice of the member is still open.
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is still open'**
+  String get billInvoiceStillOpen;
+
   /// Bill invoice card: face value line; issue date renders as detail
   ///
   /// In en, this message translates to:
@@ -15024,11 +15054,29 @@ abstract class AppLocalizations {
   /// **'Close a period'**
   String get bookPeriodsClose;
 
+  /// Closing a period: below what is still open, which warns and does not prevent the closing
+  ///
+  /// In en, this message translates to:
+  /// **'You can close the period all the same.'**
+  String get bookPeriodsCloseAnyway;
+
   /// Closing a period of the books: what to choose; day is yesterday, the last day a period can end on
   ///
   /// In en, this message translates to:
   /// **'Choose the first and the last day. A period that has not ended cannot be closed: {day} is the last day you can choose.'**
   String bookPeriodsCloseBody(String day);
+
+  /// A closed period: the person who closed it and the day
+  ///
+  /// In en, this message translates to:
+  /// **'Closed by {name} on {day}'**
+  String bookPeriodsClosedBy(String name, String day);
+
+  /// A closed period whose closing names nobody: the day
+  ///
+  /// In en, this message translates to:
+  /// **'Closed on {day}'**
+  String bookPeriodsClosedOn(String day);
 
   /// #2365 accounting periods
   ///
@@ -15041,6 +15089,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Closed when its VAT return was filed'**
   String get bookPeriodsClosedVat;
+
+  /// Closing a period: how many differences the check of the chosen days lists
+  ///
+  /// In en, this message translates to:
+  /// **'The check of these days found {count, plural, one{{count} difference} other{{count} differences}}.'**
+  String bookPeriodsDifferences(int count);
+
+  /// Closing a period: said instead of a figure when the check could not be read or not every part of it was checked
+  ///
+  /// In en, this message translates to:
+  /// **'Not known: whether the check of these days finds differences.'**
+  String get bookPeriodsDifferencesUnknown;
 
   /// #2365 accounting periods
   ///
@@ -15075,7 +15135,7 @@ abstract class AppLocalizations {
   /// #2365 accounting periods
   ///
   /// In en, this message translates to:
-  /// **'A closed period is final: no invoice issued inside it can be voided and no payment dated inside it can be matched. Corrections go to the open period, for example a credit note. Every accounting export is logged below.'**
+  /// **'While a period is closed, no invoice issued inside it can be voided and no payment dated inside it can be matched. Corrections go to the open period, for example a credit note. An owner can reopen a period and says why. Every accounting export is logged below.'**
   String get bookPeriodsIntro;
 
   /// #2365 accounting periods
@@ -15095,6 +15155,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every day that is over is closed already. The next period can be closed from {day} on.'**
   String bookPeriodsNothingYet(String day);
+
+  /// Closing a period of the books: the amount (it arrives formatted) and the number of people whose fees and use of the months are not invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'Not invoiced yet in these months: {amount} for {people, plural, one{{people} person} other{{people} people}}.'**
+  String bookPeriodsOpenFees(String amount, int people);
+
+  /// Closing a period: said instead of a figure when the bills of the months could not all be read
+  ///
+  /// In en, this message translates to:
+  /// **'Not known: whether everything in these months is invoiced.'**
+  String get bookPeriodsOpenFeesUnknown;
 
   /// #2365 accounting periods
   ///
@@ -93212,6 +93284,24 @@ abstract class AppLocalizations {
   /// **'Clear sample data'**
   String get sampleDataClear;
 
+  /// setup guide: the question before the sample data is erased, with what it holds
+  ///
+  /// In en, this message translates to:
+  /// **'This erases from this space: {members, plural, one{1 member} other{{members} members}}, {bookings, plural, one{1 booking} other{{bookings} bookings}}, {payments, plural, one{1 payment} other{{payments} payments}}. Your own members, bookings and payments stay.'**
+  String sampleDataClearAsk(int members, int bookings, int payments);
+
+  /// setup guide: title of the question before the sample data is erased
+  ///
+  /// In en, this message translates to:
+  /// **'Erase the sample data?'**
+  String get sampleDataClearTitle;
+
+  /// setup guide: said once the sample data is erased, with what was erased
+  ///
+  /// In en, this message translates to:
+  /// **'The sample data is erased: {members, plural, one{1 member} other{{members} members}}, {bookings, plural, one{1 booking} other{{bookings} bookings}}, {payments, plural, one{1 payment} other{{payments} payments}}.'**
+  String sampleDataCleared(int members, int bookings, int payments);
+
   /// #2872 setup guide: what the open sample data batch holds
   ///
   /// In en, this message translates to:
@@ -106387,6 +106477,12 @@ abstract class AppLocalizations {
   /// **'No places yet. Draw the rooms, desks and seats in the editor, or start from a template.'**
   String get setupPlacesEmpty;
 
+  /// setup places: no places yet, where the templates are not offered
+  ///
+  /// In en, this message translates to:
+  /// **'No places yet. Draw the rooms, desks and seats in the editor.'**
+  String get setupPlacesEmptyEditor;
+
   /// #2870 setup steps: setupPlacesFromTemplate
   ///
   /// In en, this message translates to:
@@ -106854,6 +106950,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Because you charge VAT'**
   String get setupReasonVatRegistered;
+
+  /// setup guide: the cross that puts the bar back to the guide away
+  ///
+  /// In en, this message translates to:
+  /// **'Close this bar'**
+  String get setupReturnClose;
 
   /// #2870 setup steps: setupRightsApplied
   ///
@@ -110159,11 +110261,41 @@ abstract class AppLocalizations {
   /// **'This month: nothing is owed'**
   String get statementDeskBalanceSettled;
 
+  /// Title of the tile with what the member was charged in the month besides the subscription; also a charge that has no words of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Other charges'**
+  String get statementDeskCharges;
+
   /// #3627 Column header of the month's statement lines at the desk.
   ///
   /// In en, this message translates to:
   /// **'Line'**
   String get statementDeskColLine;
+
+  /// Line for what credit notes took off the invoices of this month.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit notes of this month'**
+  String get statementDeskCreditedOnInvoices;
+
+  /// Line for what the invoices of the month state beyond the lines above.
+  ///
+  /// In en, this message translates to:
+  /// **'Other amounts on the invoices, such as taxes'**
+  String get statementDeskInvoiceRest;
+
+  /// Line of the month when its charges and payments could not be read one by one: only their sum is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges and payments together: their lines could not be read'**
+  String get statementDeskLedgerUnread;
+
+  /// Line that takes out of the month a charge another document counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted on another document'**
+  String get statementDeskMovedCharges;
 
   /// #4068 Shown in place of the lines table when the month has no line beyond the subscription and the payments the tiles already show.
   ///
@@ -110171,11 +110303,35 @@ abstract class AppLocalizations {
   /// **'No other movements this month: the figures above are the whole statement.'**
   String get statementDeskNoMovements;
 
+  /// Line that takes out of the month what an invoice of its own asks for, such as a pass bought online.
+  ///
+  /// In en, this message translates to:
+  /// **'On an invoice of its own'**
+  String get statementDeskOwnInvoice;
+
+  /// Line for money paid back to the member on a credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid back to you'**
+  String get statementDeskPaidBack;
+
+  /// Line for what was paid on the invoices of this month in another month.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on this month\'s invoices'**
+  String get statementDeskPaidOnInvoices;
+
   /// #4068 Usage tile of My finances at the desk: half-days used of the half-days allowed this month. [not a count: used]
   ///
   /// In en, this message translates to:
   /// **'{used} of {allowance, plural, one{1 half-day} other{{allowance} half-days}}'**
   String statementDeskUsed(int used, int allowance);
+
+  /// Line for the part of the month's payments that invoices have used already.
+  ///
+  /// In en, this message translates to:
+  /// **'Already used to pay invoices'**
+  String get statementDeskUsedForInvoices;
 
   /// #934 workspace status / repartition wizard: statusAwaiting
   ///
@@ -117602,6 +117758,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Runs on from there'**
   String get systemDateRunsOn;
+
+  /// business date: under the switch while the date runs on
+  ///
+  /// In en, this message translates to:
+  /// **'On: the time runs on at normal speed from the date you set.'**
+  String get systemDateRunsOnActive;
 
   /// The page and the banner of the chosen date of a test business: Off: the time stands still until you change it.
   ///

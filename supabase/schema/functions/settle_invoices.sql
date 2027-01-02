@@ -30,17 +30,17 @@ begin
   v_actor := public.issuing_member(p_workspace_id);
   select * into v_workspace from public.workspaces where id = p_workspace_id;
   if not public.feature_effective_in(v_workspace.feature_flags, 'invoiceSettlement') then
-    raise exception 'invoice settlement is not enabled';
+    raise exception 'invoice settlement is not enabled' using errcode = 'DKN01';
   end if;
 
   select * into v_subject from public.members
     where id = p_member_id and workspace_id = p_workspace_id
       and status = 'active' and not is_kiosk;
-  if v_subject.id is null then raise exception 'unknown subject member'; end if;
+  if v_subject.id is null then raise exception 'unknown subject member' using errcode = 'DKN04'; end if;
 
   if p_invoice_ids is null or array_length(p_invoice_ids, 1) is null
      or array_length(p_invoice_ids, 1) < 2 then
-    raise exception 'settle at least two invoices';
+    raise exception 'settle at least two invoices' using errcode = 'DKN02';
   end if;
 
   perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
@@ -52,23 +52,23 @@ begin
   loop
     v_n := v_n + 1;
     if v_src.workspace_id <> p_workspace_id then
-      raise exception 'invoice % is not in this workspace', v_src.number;
+      raise exception 'invoice % is not in this workspace', v_src.number using errcode = 'DKN04';
     end if;
     if v_src.member_id <> p_member_id then
-      raise exception 'invoice % belongs to another member', v_src.number;
+      raise exception 'invoice % belongs to another member', v_src.number using errcode = 'DKN02';
     end if;
     if v_src.voided_at is not null then
-      raise exception 'invoice % is void', v_src.number;
+      raise exception 'invoice % is void', v_src.number using errcode = 'DKN02';
     end if;
     if v_src.settled_by_invoice_id is not null then
-      raise exception 'invoice % is already settled', v_src.number;
+      raise exception 'invoice % is already settled', v_src.number using errcode = 'DKN02';
     end if;
     if v_src.kind = 'settlement' then
-      raise exception 'invoice % is itself a settlement', v_src.number;
+      raise exception 'invoice % is itself a settlement', v_src.number using errcode = 'DKN02';
     end if;
     if exists (select 1 from public.invoice_matches m
                 where m.invoice_id = v_src.id) then
-      raise exception 'invoice % already has a payment', v_src.number;
+      raise exception 'invoice % already has a payment', v_src.number using errcode = 'DKN02';
     end if;
 
     v_total := v_total + v_src.total_cents;
@@ -93,7 +93,7 @@ begin
   end loop;
 
   if v_n <> array_length(p_invoice_ids, 1) then
-    raise exception 'unknown invoice in the selection';
+    raise exception 'unknown invoice in the selection' using errcode = 'DKN04';
   end if;
 
   -- The VAT breakdown of the carried lines, as create_invoice (0142)
@@ -119,8 +119,7 @@ begin
       'vat_cents', gross - net) order by percent desc), '[]'::jsonb)
     into v_vat from by_rate;
 
-  select coalesce(display_name, '') into v_issuer_name
-    from public.profiles where id = v_actor.user_id;
+  v_issuer_name := public.invoice_issued_by(p_workspace_id, v_actor, v_subject.id, v_workspace.name);
 
   v_number := public.next_document_number(p_workspace_id, 'invoice');
 

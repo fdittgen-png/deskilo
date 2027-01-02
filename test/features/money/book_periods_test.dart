@@ -15,9 +15,14 @@ import 'package:deskilo/features/money/presentation/money_refusal_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/book_periods_sheet.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/business_day_provider.dart';
+import 'package:deskilo/features/money/providers/closing_warnings_provider.dart';
+import 'package:deskilo/features/money/providers/invoicing_overview_providers.dart' show ToInvoiceEntry, monthToInvoiceProvider;
+import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_de.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceKind;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -259,13 +264,71 @@ void main() {
     expect(repo.periods.single.reopenReason, 'Error found');
   });
 
-  testWidgets('closing: no days sends nothing', (tester) async {
+  testWidgets('closing: the next open month stands proposed, and the card says who closed it and when', (tester) async {
     final repo = seedDemoBookPeriods(_today);
-    await _show(tester, repo);
-    await _tap(tester, 'book-period-close');
+    await _openClosing(tester, repo);
+    expect(find.text('First day: Jan 1, 2026'), findsOneWidget);
+    expect(find.text('Last day: Jan 31, 2026'), findsOneWidget);
     await _tap(tester, 'book-period-close-save');
-    expect(find.byKey(const ValueKey('book-period-invalid')), findsOneWidget);
+    expect((repo.periods.last.from, repo.periods.last.to), (DateTime(2026), DateTime(2026, 1, 31)));
+    expect(find.text('Closed by Ada Lindqvist on Oct 18, 2026'), findsOneWidget);
+  });
+
+  // Worked out by hand: 100.00 and 50.00 of fees are open in September, 150.00 for two people.
+  Future<void> openWith(WidgetTester tester, FakeBookPeriodRepository repo, List<Override> more) async {
+    await tester.pumpWidget(_app(
+      const BookPeriodsView(workspaceId: 'ws', isOwner: true),
+      [
+        bookPeriodRepositoryProvider.overrideWithValue(repo),
+        currentWorkspaceProvider.overrideWith((ref) async => const Workspace(id: 'ws', name: 'Atelier', countryCode: 'FR', currencyCode: 'EUR', inviteCode: 'x', defaultLocale: 'en', timezone: 'Europe/Paris')),
+        ...more,
+      ],
+    ));
+    await tester.pumpAndSettle();
+    await _tap(tester, 'book-period-close');
+  }
+
+  ToInvoiceEntry fee(String id, int cents) =>
+      (memberId: id, name: id, totalCents: cents, kind: InvoiceKind.subscription, wasMember: null);
+
+  testWidgets('closing names the open fees and the differences first, and closes all the same', (tester) async {
+    final repo = FakeBookPeriodRepository(today: _today);
+    final asked = <String>[];
+    await openWith(tester, repo, [
+      monthToInvoiceProvider.overrideWith((ref, month) async {
+        asked.add(month.period);
+        return (toInvoice: [fee('anna', 10000), fee('ben', 5000)], charges: {'anna': 10000, 'ben': 5000}, unchecked: <String>{});
+      }),
+      closingDifferencesProvider.overrideWith((ref, days) async => (count: 4, known: true)),
+    ]);
+    expect(asked, ['2026-09'], reason: 'the month the chosen days lie in');
+    expect(tester.widget<Text>(find.byKey(const ValueKey('book-period-open'))).data, allOf(contains('150.00'), contains('2 people')));
+    expect(find.text('The check of these days found 4 differences.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('book-period-open-unknown')), findsNothing);
+    await _tap(tester, 'book-period-close-save');
     expect(repo.periods, hasLength(1));
+  });
+
+  testWidgets('what could not be read is unknown, never nothing', (tester) async {
+    await openWith(tester, FakeBookPeriodRepository(today: _today), [
+      monthToInvoiceProvider.overrideWith((ref, month) async => (toInvoice: <ToInvoiceEntry>[], charges: <String, int>{}, unchecked: {'anna'})),
+      closingDifferencesProvider.overrideWith((ref, days) async => (count: 0, known: false)),
+    ]);
+    expect(find.byKey(const ValueKey('book-period-open')), findsNothing);
+    expect(find.byKey(const ValueKey('book-period-open-unknown')), findsOneWidget);
+    expect(find.byKey(const ValueKey('book-period-differences-unknown')), findsOneWidget);
+  });
+
+  testWidgets('a month with nothing open warns of nothing', (tester) async {
+    await openWith(tester, FakeBookPeriodRepository(today: _today), [
+      monthToInvoiceProvider.overrideWith((ref, month) async => (toInvoice: <ToInvoiceEntry>[], charges: <String, int>{}, unchecked: <String>{})),
+      closingDifferencesProvider.overrideWith((ref, days) async => (count: 0, known: true)),
+    ]);
+    expect(find.byIcon(Icons.warning_amber_outlined), findsNothing);
+  });
+
+  test('a period over the turn of a year asks for each month it touches', () {
+    expect(monthsOf((workspaceId: 'ws', from: DateTime(2025, 11, 15), to: DateTime(2026, 1, 3))), ['2025-11', '2025-12', '2026-01']);
   });
 
   testWidgets('the first day opens after the last closed period, the last one at the end of that month; both end yesterday', (tester) async {
@@ -307,6 +370,8 @@ void main() {
     await _takeDay(tester);
     expect(find.text('First day: Oct 2, 2026'), findsOneWidget);
     expect(find.text('Last day: –'), findsOneWidget);
+    await _tap(tester, 'book-period-close-save');
+    expect(find.byKey(const ValueKey('book-period-invalid')), findsOneWidget, reason: 'without a last day nothing is sent');
   });
 
   testWidgets('closed up to yesterday: no calendar, but the day from which something can be closed', (tester) async {

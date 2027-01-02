@@ -9,7 +9,7 @@ import 'invoice_balance.dart';
 import 'invoice_queries.dart' show LeftMonth;
 import 'month_unbilled.dart';
 
-export 'month_unbilled.dart' show lineBelongsTo;
+export 'month_unbilled.dart' show billPartOf, lineBelongsTo;
 
 /// #827 — the invoicing wizard's pure side: which RUN the calendar
 /// calls for, which PERIOD and invoice KIND it works on, and the plan of
@@ -195,10 +195,7 @@ List<WizardIssueItem> issuePlan({
                 i.kind == InvoiceKind.unknown))
         .firstOrNull;
     final preview = member.bill;
-    final lines = [
-      for (final l in preview?.lines ?? const <InvoiceLine>[])
-        if (lineBelongsTo(l, kind)) l,
-    ];
+    final lines = preview == null ? const <InvoiceLine>[] : billPartOf(preview, kind).lines;
     if (issued == null && lines.isEmpty) continue;
     items.add(WizardIssueItem(
       memberId: member.id,

@@ -135,7 +135,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       memberAddress: buyer.address,
       workspaceName: seller.name,
       workspaceAddress: seller.address,
-      issuerName: seller.issuer,
+      issuerName: demoIssuedBy(_m, buyer: buyer.name),
       signature: 'f' * 64, vatTotals: demoGrossVatTotals(lines), // #4833 frozen as the server does
       replacesInvoiceId: replacesId,
       replacesNumber: replacesNumber,

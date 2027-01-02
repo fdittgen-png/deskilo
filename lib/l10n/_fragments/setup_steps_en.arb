@@ -166,5 +166,13 @@
   "setupPlacesWholeSpace": "Booked as a whole",
   "@setupPlacesWholeSpace": {
     "description": "#2870 setup steps: setupPlacesWholeSpace"
+  },
+  "setupPlacesEmptyEditor": "No places yet. Draw the rooms, desks and seats in the editor.",
+  "@setupPlacesEmptyEditor": {
+    "description": "setup places: no places yet, where the templates are not offered"
+  },
+  "setupReturnClose": "Close this bar",
+  "@setupReturnClose": {
+    "description": "setup guide: the cross that puts the bar back to the guide away"
   }
 }

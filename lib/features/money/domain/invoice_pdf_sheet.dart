@@ -97,7 +97,7 @@ class InvoiceSheet {
           : '${strings.proforma} · ${invoice.number}')
       : strings.titleLine(invoice.number);
   String get issuedOnLine => strings.issuedOnLine(dateLabel);
-  String get issuedByLine => strings.issuedByLine(invoice.issuerName);
+  String get issuedByLine => strings.issuedByLine(invoice.shownIssuer);
   String get replacesLine => strings.replacesLine(invoice.replacesNumber);
 
   /// The lines that sell something or give it back: each prints its rate.
@@ -194,7 +194,7 @@ class InvoiceSheet {
                   pw.SizedBox(height: 3),
                   PdfText(issuedOnLine,
                       style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
-                  if (invoice.issuerName.isNotEmpty)
+                  if (invoice.shownIssuer.isNotEmpty)
                     PdfText(issuedByLine,
                       style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
                   if (invoice.replacesNumber.isNotEmpty)
@@ -397,7 +397,7 @@ class InvoiceSheet {
             pw.SizedBox(height: 3),
             PdfText(issuedOnLine,
                 style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
-            if (invoice.issuerName.isNotEmpty)
+            if (invoice.shownIssuer.isNotEmpty)
               PdfText(issuedByLine,
                 style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
             if (invoice.replacesNumber.isNotEmpty)

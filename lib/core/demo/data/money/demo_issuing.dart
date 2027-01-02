@@ -26,6 +26,13 @@ typedef DemoSeller = ({String name, String address, bool chargesVat, bool issues
       null => (name: 'Test Space', address: '2 Place du Marché, 34120 Pézenas', issuer: 'Flo', chargesVat: false),
     };
 
+/// The issuer a document for the customer named [buyer] states: the person who acts, or the business where they are that
+/// customer, as the server writes it.
+String demoIssuedBy(DemoMoney m, {required String buyer}) {
+  final seller = demoIssuerOf(m);
+  return seller.issuer.isEmpty || seller.issuer == buyer ? seller.name : seller.issuer;
+}
+
 /// The person who acts on a document of [m]: who issued, voided or matched it.
 String demoActorOf(DemoMoney m) => demoIssuerOf(m).issuer;
 

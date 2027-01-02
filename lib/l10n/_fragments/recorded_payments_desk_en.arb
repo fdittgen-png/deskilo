@@ -48,5 +48,45 @@
   "statementDeskNoMovements": "No other movements this month: the figures above are the whole statement.",
   "@statementDeskNoMovements": {
     "description": "#4068 Shown in place of the lines table when the month has no line beyond the subscription and the payments the tiles already show."
+  },
+  "statementDeskCharges": "Other charges",
+  "@statementDeskCharges": {
+    "description": "Title of the tile with what the member was charged in the month besides the subscription; also a charge that has no words of its own."
+  },
+  "statementDeskLedgerUnread": "Charges and payments together: their lines could not be read",
+  "@statementDeskLedgerUnread": {
+    "description": "Line of the month when its charges and payments could not be read one by one: only their sum is known."
+  },
+  "statementDeskOwnInvoice": "On an invoice of its own",
+  "@statementDeskOwnInvoice": {
+    "description": "Line that takes out of the month what an invoice of its own asks for, such as a pass bought online."
+  },
+  "statementDeskMovedCharges": "Counted on another document",
+  "@statementDeskMovedCharges": {
+    "description": "Line that takes out of the month a charge another document counts."
+  },
+  "statementDeskUsedForInvoices": "Already used to pay invoices",
+  "@statementDeskUsedForInvoices": {
+    "description": "Line for the part of the month's payments that invoices have used already."
+  },
+  "statementDeskPaidOnInvoices": "Paid on this month's invoices",
+  "@statementDeskPaidOnInvoices": {
+    "description": "Line for what was paid on the invoices of this month in another month."
+  },
+  "statementDeskCreditedOnInvoices": "Credit notes of this month",
+  "@statementDeskCreditedOnInvoices": {
+    "description": "Line for what credit notes took off the invoices of this month."
+  },
+  "statementDeskPaidBack": "Paid back to you",
+  "@statementDeskPaidBack": {
+    "description": "Line for money paid back to the member on a credit note."
+  },
+  "statementDeskInvoiceRest": "Other amounts on the invoices, such as taxes",
+  "@statementDeskInvoiceRest": {
+    "description": "Line for what the invoices of the month state beyond the lines above."
+  },
+  "billInvoiceStillOpen": "An invoice is still open",
+  "@billInvoiceStillOpen": {
+    "description": "Small label beside the balance of a month with nothing to pay while an invoice of the member is still open."
   }
 }

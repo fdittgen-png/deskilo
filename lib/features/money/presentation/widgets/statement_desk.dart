@@ -2,16 +2,19 @@
 //
 // #3627 (desk M8) — the month at the desk: a dashboard of the statement's
 // figures (the balance, what was used of what is included, the subscription,
-// the payments and credits) over the lines of the month as a records table.
-// Every line is a figure the server computed (`member_statement`), signed as
-// the balance is — negative is owed — so the lines add up to the balance
-// under them. A tile shows only its own lines; choosing it again shows all.
+// the other charges, the payments and credits) over the lines of the month as
+// a records table. What was charged and what was paid stand apart, one by one
+// ([statementMovements]), beside the figures the server computed
+// (`member_statement`), all signed as the balance is — negative is owed — so
+// the lines add up to the balance above them. A tile shows only its own lines; choosing it again shows all.
 // #4851 — once an invoice covers the month, the invoice decides the balance,
 // as on the phone (one rule, [monthBalanceCents]), and its card is shown.
 // #4863 — a tile is a button only where choosing it changes the table.
 // #5222 — the balance note speaks of the month; the account across months
 // stands beside it in words, with a way to its open invoices; a quota or a
 // subscription the member does not have is no tile.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
@@ -24,6 +27,7 @@ import '../../domain/account_standing.dart';
 import '../../domain/member_account.dart';
 import '../../domain/month_parts.dart';
 import '../../domain/statement.dart';
+import '../../domain/statement_movements.dart';
 import '../invoice_status.dart';
 import 'bill_view_cards.dart';
 import 'month_parts_note.dart';
@@ -47,15 +51,55 @@ String _balanceNote(AppLocalizations l, int balanceCents) => balanceCents < 0
     : l.statementDeskBalanceSettled;
 
 /// Whether the month has a line the tiles do not already show: the
-/// subscription and the payments and credits are tiles of their own.
+/// subscription is a tile of its own, and a sum not read one by one has no lines.
 bool _hasMovements(List<StatementLine> lines) => lines.any(
   (line) =>
       line.kind != StatementLineKind.subscription &&
-      line.kind != StatementLineKind.credits,
+      line.kind != StatementLineKind.unread,
 );
 
-/// What a line of the month is, and the tile it belongs to.
-enum StatementLineKind { subscription, overage, supplement, credits }
+/// What a line of the month is, and the tile it belongs to. [unread] is the sum of charges and payments that could not
+/// be read one by one: it is no tile's figure, as nobody can say what of it is which.
+enum StatementLineKind { subscription, overage, supplement, charge, credits, unread }
+
+/// The lines of the tile "Other charges".
+const _charges = {StatementLineKind.overage, StatementLineKind.supplement, StatementLineKind.charge};
+
+/// The words of [m]: what the entry says of itself, or what the line stands for.
+String _movementLabel(AppLocalizations l, StatementMovement m) => switch (m.kind) {
+  StatementMovementKind.charge || StatementMovementKind.payment => switch (m.entry) {
+    LedgerEntry(:final description) when description.isNotEmpty => description,
+    LedgerEntry(category: LedgerCategory.subscription) => l.ledgerCategorySubscription,
+    LedgerEntry(category: LedgerCategory.overage) => l.ledgerCategoryOverage,
+    LedgerEntry(category: LedgerCategory.adjustment) => l.ledgerCategoryAdjustment,
+    LedgerEntry(category: LedgerCategory.expense || LedgerCategory.reimbursement) => l.ledgerCategoryExpense,
+    LedgerEntry(category: LedgerCategory.refund) => l.statementDeskPaidBack,
+    LedgerEntry(category: LedgerCategory.payment) => l.eventTypePayment,
+    _ => l.statementDeskCharges,
+  },
+  StatementMovementKind.unread => l.statementDeskLedgerUnread,
+  StatementMovementKind.ownInvoice => l.statementDeskOwnInvoice,
+  StatementMovementKind.movedCharges => l.statementDeskMovedCharges,
+  StatementMovementKind.usedForInvoices => l.statementDeskUsedForInvoices,
+  StatementMovementKind.paidOnInvoices => l.statementDeskPaidOnInvoices,
+  StatementMovementKind.creditedOnInvoices => l.statementDeskCreditedOnInvoices,
+  StatementMovementKind.paidBack => l.statementDeskPaidBack,
+  StatementMovementKind.invoiceRest => l.statementDeskInvoiceRest,
+};
+
+/// The tile the line of [m] belongs to.
+StatementLineKind _kindOf(StatementMovement m) => switch (m.kind) {
+  StatementMovementKind.charge ||
+  StatementMovementKind.ownInvoice ||
+  StatementMovementKind.movedCharges ||
+  StatementMovementKind.invoiceRest => StatementLineKind.charge,
+  StatementMovementKind.unread => StatementLineKind.unread,
+  StatementMovementKind.payment ||
+  StatementMovementKind.usedForInvoices ||
+  StatementMovementKind.paidOnInvoices ||
+  StatementMovementKind.creditedOnInvoices ||
+  StatementMovementKind.paidBack => StatementLineKind.credits,
+};
 
 /// One line of the month: a figure of the statement, signed as the balance.
 typedef StatementLine = ({
@@ -65,9 +109,16 @@ typedef StatementLine = ({
   int cents,
 });
 
-/// The month's lines, from the statement alone: their sum is its balance.
+/// The month's lines, charges and payments apart: their sum is the balance the
+/// page shows. [entries] is the member's account, null while it was not read;
+/// [settlement] holds the invoices of the month.
 @visibleForTesting
-List<StatementLine> statementLines(AppLocalizations l, Statement s) => [
+List<StatementLine> statementLines(
+  AppLocalizations l,
+  Statement s, {
+  List<LedgerEntry>? entries,
+  PeriodSettlement? settlement,
+}) => [
   // #5222 -- no subscription, no line: a fee of zero is not a figure of the month
   if (s.feeCents != 0)
     (
@@ -91,12 +142,8 @@ List<StatementLine> statementLines(AppLocalizations l, Statement s) => [
   ])
     if (cents != 0)
       (id: id, kind: StatementLineKind.supplement, label: label, cents: -cents),
-  (
-    id: 'credits',
-    kind: StatementLineKind.credits,
-    label: l.billPaymentsCredits,
-    cents: s.creditsCents,
-  ),
+  for (final m in statementMovements(s, entries: entries, settlement: settlement))
+    (id: m.id, kind: _kindOf(m), label: _movementLabel(l, m), cents: m.cents),
 ];
 
 class StatementDesk extends StatefulWidget {
@@ -104,6 +151,7 @@ class StatementDesk extends StatefulWidget {
     super.key,
     required this.statement,
     required this.currencyCode,
+    this.entries,
     this.settlement,
     this.cards = const [],
     this.account,
@@ -113,6 +161,9 @@ class StatementDesk extends StatefulWidget {
 
   final Statement statement;
   final String currencyCode;
+
+  /// The member's account, entry by entry; null while it could not be read whole.
+  final List<LedgerEntry>? entries;
 
   /// The invoice covering the month, when one does (#510): it decides the
   /// balance and is shown as the phone shows it.
@@ -136,10 +187,12 @@ class StatementDesk extends StatefulWidget {
 }
 
 class _StatementDeskState extends State<StatementDesk> {
-  StatementLineKind? _only;
+  /// The kinds of line the table is narrowed to; null shows all of them.
+  Set<StatementLineKind>? _only;
 
-  void _choose(StatementLineKind kind) =>
-      setState(() => _only = _only == kind ? null : kind);
+  /// Narrows the table to [kinds], or widens it again when it shows them already.
+  void _choose(Set<StatementLineKind> kinds) =>
+      setState(() => _only = setEquals(_only, kinds) ? null : kinds);
 
   /// The month's balance as a figure, with what it means for the person or what it leaves out.
   Widget _balanceTile(AppLocalizations l, String Function(int cents) money) {
@@ -162,17 +215,20 @@ class _StatementDeskState extends State<StatementDesk> {
     final l = context.l10n;
     final s = widget.statement;
     final money = appFormatOf(context).moneyIn(widget.currencyCode);
-    final lines = statementLines(l, s);
+    final lines = statementLines(l, s, entries: widget.entries, settlement: widget.settlement);
     final shown = [
       for (final line in lines)
-        if (_only == null || line.kind == _only) line,
+        if (_only?.contains(line.kind) ?? true) line,
     ];
+    int sumOf(Set<StatementLineKind> kinds) =>
+        lines.fold<int>(0, (sum, line) => kinds.contains(line.kind) ? sum + line.cents : sum);
+    final charged = lines.any((line) => _charges.contains(line.kind));
     final allowance = s.includedHalfDays + s.grantedHalfDays;
     final drawn = _hasMovements(lines);
     // #4863 — choosing a tile filters the table: only a tile whose lines
     // the drawn table holds is a button.
-    VoidCallback? choose(StatementLineKind kind) =>
-        drawn && lines.any((line) => line.kind == kind) ? () => _choose(kind) : null;
+    VoidCallback? choose(Set<StatementLineKind> kinds) =>
+        drawn && lines.any((line) => kinds.contains(line.kind)) ? () => _choose(kinds) : null;
     final settlement = widget.settlement;
     final account = widget.account;
     // #5222 -- no included days and none used: the member has no quota to show; no fee: no subscription
@@ -200,20 +256,33 @@ class _StatementDeskState extends State<StatementDesk> {
               figure: l.statementDeskUsed(s.usedHalfDays, allowance),
               figureKey: const ValueKey('statement-desk-used'),
               tapKey: const ValueKey('statement-desk-tile-overage'),
-              onTap: choose(StatementLineKind.overage),
+              onTap: choose(const {StatementLineKind.overage}),
             ),
             if (hasSubscription)
             KpiTile(
               label: l.ledgerCategorySubscription,
               figure: money.formatMinor(-s.feeCents),
               tapKey: const ValueKey('statement-desk-tile-subscription'),
-              onTap: choose(StatementLineKind.subscription),
+              onTap: choose(const {StatementLineKind.subscription}),
             ),
+            if (charged)
+              KpiTile(
+                label: l.statementDeskCharges,
+                figure: money.formatMinor(sumOf(_charges)),
+                figureKey: const ValueKey('statement-desk-charges'),
+                tapKey: const ValueKey('statement-desk-tile-charges'),
+                onTap: choose(_charges),
+              ),
             KpiTile(
               label: l.billPaymentsCredits,
-              figure: money.formatMinor(s.creditsCents),
+              // what was not read one by one is not known to be a payment
+              figure: widget.entries == null ? '—' : money.formatMinor(sumOf(const {StatementLineKind.credits})),
+              note: widget.entries == null && s.creditsCents != 0
+                  ? l.labelWithValue(l.statementDeskLedgerUnread, money.formatMinor(s.creditsCents))
+                  : null,
+              figureKey: const ValueKey('statement-desk-credits'),
               tapKey: const ValueKey('statement-desk-tile-credits'),
-              onTap: choose(StatementLineKind.credits),
+              onTap: choose(const {StatementLineKind.credits}),
             ),
           ],
         ),
@@ -253,7 +322,7 @@ class _StatementDeskState extends State<StatementDesk> {
       rows: shown,
       keyOf: (line) => line.id,
       searchText: (line) => line.label,
-      onOpen: (line) => _choose(line.kind),
+      onOpen: (line) => _choose({line.kind}),
       cardBuilder: (context, line) => ListTile(
         title: Text(line.label),
         trailing: Text(money.formatMinor(line.cents)),

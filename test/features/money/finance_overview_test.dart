@@ -57,10 +57,10 @@ void main() {
         ),
       ],
     ).onInstallation('inst-b');
-    // The network id is not the workspace's own: a name looked up there by
-    // the workspace id misses, and the coverage line printed "ws-9".
-    expect(overview.workspaces.single.$1, isNot('ws-9'));
-    expect(overview.workspaceNames, {'ws-9': 'Atelier'});
+    // The name stands under the id the document carries: the coverage line
+    // makes a source's own ids whole with its installation, and finds it.
+    expect(overview.workspaceNames, {overview.invoices.single.networkId: 'Atelier'});
+    expect(overview.workspaceNames, {'inst-b:ws-9': 'Atelier'});
   });
 
   test('(a) a first partial of 40 awaiting approval: 40 being validated, '

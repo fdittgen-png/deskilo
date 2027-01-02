@@ -10584,7 +10584,7 @@ Ce que vous vendez à la caisse n’est pas encore vérifié ici. À côté du r
 - **Non enregistré** à côté de **Envoyé au comptable** veut dire que les périodes comptables et les systèmes comptables sont désactivés. C'est un réglage, pas une erreur.
 - La vérification nomme aussi une facture quand une période clôturée contient un autre montant encaissé que les paiements de ces jours. C'est vous qui décidez : rouvrez la période avec un motif et exportez-la à nouveau, ou faites enregistrer l'écart par votre comptable dans une période ouverte. Trop dans la période clôturée : clients au débit, banque au crédit. Pas assez : l'inverse.
 - Un paiement compte le jour où l'argent est arrivé, même si vous le saisissez ou l'approuvez plus tard, tant que ce mois est ouvert et que sa déclaration de TVA n'est pas déposée. Sinon il est enregistré le jour de la saisie ou de l'approbation, et son libellé dans les livres nomme le jour où l'argent est arrivé.
-- Un propriétaire clôture une période sous **Périodes comptables** avec **Clôturer une période**, une fois son dernier jour passé dans votre entreprise : un mois se clôture dès le premier jour du suivant. Le premier jour s’ouvre après la dernière période clôturée, et hier est le dernier jour que vous pouvez choisir.
+- Un propriétaire clôture une période sous **Périodes comptables** avec **Clôturer une période**, une fois son dernier jour passé dans votre entreprise : un mois se clôture dès le premier jour du suivant. Les prochains jours à clôturer sont proposés et restent modifiables ; hier est le dernier jour que vous pouvez choisir. La fenêtre nomme ce qui n’est pas encore facturé sur ces mois et le nombre d’écarts que trouve le contrôle. C’est un avertissement : vous pouvez quand même clôturer.
 - La vérification montre seulement. Elle ne corrige rien et n'enregistre aucune écriture.
 - Avec plusieurs sites, les écritures et les exports ne concernent que le site choisi. Les autres parties concernent toute l'entreprise.
 
@@ -11852,7 +11852,7 @@ Le guide dit aussi si cette première réservation ou facture est vraiment possi
 
 Quand tout ce qui est nécessaire est fait, **Vérifier et ouvrir** affiche le bouton **Ouvrir**. Une entreprise de test sans côté réel devient elle-même l’entreprise réelle : DesKilo demande **Déclarer cet espace réel ?** et, après votre accord, la page dit **Cette entreprise est ouverte.** Seul le propriétaire ou un copropriétaire peut le faire.
 
-- Les données d’exemple doivent partir d’abord. Tant qu’il y en a, la page le dit et propose **Effacer les données d'exemple** à la place du bouton.
+- Les données d’exemple doivent partir d’abord. Tant qu’il y en a, la page le dit et propose **Effacer les données d'exemple** à la place du bouton. Une question vient d’abord, avec le nombre de membres, de réservations et de paiements qui partent ; les vôtres restent.
 - Une entreprise qui a eu une date choisie reste une entreprise de test. Commencez pour de vrai avec une nouvelle.
 - Dans une paire, le côté test reste un test. **Ouvrir** vous mène au côté réel, où vous choisissez dans [Déploiement](app:/deployment) ce qui est copié. Si **Déploiements** y est désactivé, touchez d’abord **Activer**.
 

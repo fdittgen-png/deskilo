@@ -1814,7 +1814,7 @@ What you sell at the till is not part of the check yet. Beside the result, also 
 - **Not recorded** beside **Sent to the accountant** means that accounting periods and accounting systems are both switched off. It is a setting, not an error.
 - The check also names an invoice when a closed period holds another amount received than the payments of those days. You decide: reopen the period with a reason and export it again, or have your accountant book the difference in an open period. Too much in the closed period: customers debit, bank credit. Too little: the other way round.
 - A payment counts on the day the money came in, also when you enter or approve it later, as long as that month is open and its VAT return is not filed. Otherwise it is booked on the day you enter or approve it, and its text in the books names the day the money came in.
-- An owner closes a period under **Accounting periods** with **Close a period**, once its last day is over in your business: a month can be closed from the first day of the next one. The first day opens after the last closed period, and yesterday is the last day you can choose.
+- An owner closes a period under **Accounting periods** with **Close a period**, once its last day is over in your business: a month can be closed from the first day of the next one. The next days to close stand proposed and can be changed; yesterday is the last day you can choose. The window names what is not invoiced yet in these months and how many differences the check finds. That is a warning: you can close all the same.
 - The check only shows. It repairs nothing and books nothing.
 - With several sites, the entries and the exports cover the chosen site only. The other parts cover the whole business.
 

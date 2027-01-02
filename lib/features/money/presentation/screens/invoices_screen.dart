@@ -31,7 +31,11 @@ import '../widgets/wizard_context.dart';
 /// their own invoices in the archive. The actions live in
 /// invoice_actions.dart.
 class InvoicesScreen extends ConsumerWidget {
-  const InvoicesScreen({super.key});
+  const InvoicesScreen({super.key, this.openOnly = false});
+
+  /// Whether the list of somebody who issues no invoices begins with those still to be paid. Who issues them lands on a
+  /// page that begins with them anyway.
+  final bool openOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -70,6 +74,7 @@ class InvoicesScreen extends ConsumerWidget {
             Expanded(
               child: InvoiceArchiveTab(
                 canIssue: false,
+                openOnly: openOnly,
                 showMemberNames: showMemberNames,
                 countryCode: countryCode,
                 isEu: isEu,
@@ -131,7 +136,8 @@ List<MoreEntry> _moreEntries(
       canIssue && features.contains(WorkspaceFeature.invoiceSettlement);
   final wizardOn =
       canIssue && features.contains(WorkspaceFeature.invoicingWizard);
-  // The setup guide when it is on, the workspace settings otherwise.
+  // What stands on every invoice: the identity of the business, on its own page or as the step of the setup guide
+  // for a person who may only configure.
   final setupOn =
       canIssue &&
       perms.contains(WorkspacePermission.manageConfiguration) &&
@@ -158,7 +164,11 @@ List<MoreEntry> _moreEntries(
         'invoicing-setup-guide',
         Icons.settings_outlined,
         l10n.invoicingMoreSettings,
-        () => context.push(setupOn ? '/setup' : '/workspace-settings'),
+        () => context.push(
+          perms.contains(WorkspacePermission.workspaceSettings)
+              ? Routes.legalIdentity
+              : Routes.setupStep('legal_identity'),
+        ),
       ),
     (
       'invoice-register-button',

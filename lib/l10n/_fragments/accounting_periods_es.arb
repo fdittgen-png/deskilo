@@ -11,7 +11,7 @@
   "@bookPeriodsTitle": {
     "description": "#2365 accounting periods"
   },
-  "bookPeriodsIntro": "Un periodo cerrado es definitivo: no se puede anular ninguna factura emitida en él ni conciliar ningún cobro fechado en él. Las correcciones van al periodo abierto, por ejemplo una factura rectificativa. Cada exportación contable queda registrada abajo.",
+  "bookPeriodsIntro": "Mientras un periodo está cerrado, no se puede anular ninguna factura emitida en él ni conciliar ningún cobro fechado en él. Las correcciones van al periodo abierto, por ejemplo una factura rectificativa. Un propietario puede reabrir un periodo indicando el motivo. Cada exportación contable queda registrada abajo.",
   "@bookPeriodsIntro": {
     "description": "#2365 accounting periods"
   },
@@ -138,5 +138,59 @@
   "bookPeriodsExportClosed": "periodo cerrado: siempre el mismo archivo",
   "@bookPeriodsExportClosed": {
     "description": "#2365 accounting periods"
+  },
+  "bookPeriodsOpenFees": "Sin facturar todavía en estos meses: {amount} de {people, plural, one{{people} persona} other{{people} personas}}.",
+  "@bookPeriodsOpenFees": {
+    "description": "Closing a period of the books: the amount (it arrives formatted) and the number of people whose fees and use of the months are not invoiced",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
+  },
+  "bookPeriodsOpenFeesUnknown": "No se sabe si todo está facturado en estos meses.",
+  "@bookPeriodsOpenFeesUnknown": {
+    "description": "Closing a period: said instead of a figure when the bills of the months could not all be read"
+  },
+  "bookPeriodsDifferences": "El control de estos días encontró {count, plural, one{{count} diferencia} other{{count} diferencias}}.",
+  "@bookPeriodsDifferences": {
+    "description": "Closing a period: how many differences the check of the chosen days lists",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookPeriodsDifferencesUnknown": "No se sabe si el control de estos días encuentra diferencias.",
+  "@bookPeriodsDifferencesUnknown": {
+    "description": "Closing a period: said instead of a figure when the check could not be read or not every part of it was checked"
+  },
+  "bookPeriodsCloseAnyway": "Aun así puede cerrar el periodo.",
+  "@bookPeriodsCloseAnyway": {
+    "description": "Closing a period: below what is still open, which warns and does not prevent the closing"
+  },
+  "bookPeriodsClosedBy": "Cerrado por {name} el {day}",
+  "@bookPeriodsClosedBy": {
+    "description": "A closed period: the person who closed it and the day",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bookPeriodsClosedOn": "Cerrado el {day}",
+  "@bookPeriodsClosedOn": {
+    "description": "A closed period whose closing names nobody: the day",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   }
 }

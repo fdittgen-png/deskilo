@@ -62,12 +62,10 @@ const String _setupPath = '/setup';
 bool _stepsBeside(BuildContext context) =>
     WindowClass.of(context).atLeast(WindowClass.expanded);
 
-/// The page of an address under the guide: nothing drawn on the desk (the
-/// guide draws it beside its steps), else [page] as a page of its own.
+/// The page of an address under the guide: nothing drawn on the desk over the
+/// guide (which draws it beside its steps), else [page] as a page of its own.
 Page<void> setupPage(BuildContext context, GoRouterState state, Widget page) =>
-    _stepsBeside(context)
-    ? besidePage(state)
-    : MaterialPage<void>(key: state.pageKey, child: page);
+    besidePage(context, state, beside: _stepsBeside(context), page: () => page);
 
 /// The page an address under the guide names: `levels`, `launch` or
 /// `step/<id>`; null for any other.
@@ -99,11 +97,11 @@ String? _addressIn(String path) {
   return rest.isEmpty ? null : rest;
 }
 
-/// Whether the guide's list stands beside the page at [path]: a page of the
-/// guide, in a window that holds both. What only leads back to that list, or
+/// Whether the guide's list stands beside the page at [path], the one on top of
+/// [router]: a page of the guide opened over it, in a window that holds both. What only leads back to that list, or
 /// repeats its next step, has nothing to add there.
-bool setupListBeside(BuildContext context, String path) =>
-    (path == _setupPath || _addressIn(path) != null) && _stepsBeside(context);
+bool setupListBeside(BuildContext context, GoRouter router, String path) =>
+    (path == _setupPath || (_addressIn(path) != null && listUnderTop(router))) && _stepsBeside(context);
 
 class _SetupDesk extends ConsumerStatefulWidget {
   const _SetupDesk({required this.pageFor, required this.mayLeave});
@@ -142,7 +140,8 @@ class _SetupDeskState extends ConsumerState<_SetupDesk> {
   Widget build(BuildContext context) {
     // The router's own configuration, not the reported address: a way out
     // a step refused (`onExit`) leaves the configuration where it was.
-    final delegate = GoRouter.of(context).routerDelegate;
+    final router = GoRouter.of(context);
+    final delegate = router.routerDelegate;
     final plan = _plan(ref);
     return ListenableBuilder(
       listenable: delegate,
@@ -152,7 +151,8 @@ class _SetupDeskState extends ConsumerState<_SetupDesk> {
         final path = delegate.currentConfiguration.isEmpty
             ? ''
             : delegate.state.uri.path;
-        final open = _addressIn(path);
+        // a step opened from another page over the guide draws itself
+        final open = listUnderTop(router) ? _addressIn(path) : null;
         final shown = path == _setupPath || open != null;
         if (shown && open != _keysFor) {
           _keysFor = open;

@@ -13,7 +13,6 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/navigation/routes.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -21,6 +20,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../money/domain/passes_by_activity.dart';
+import '../../money/presentation/pay_in_my_finances.dart';
 import '../../money/providers/service_category_providers.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_booking_refusal.dart';
@@ -142,7 +142,8 @@ class UnpaidBooking {
           format: _format,
           now: _container.read(clockProvider).now,
           // the person's invoices of this business, where the purchase is paid
-          onPay: (_) => _router?.push('${Routes.accountActivity}?workspace=$workspaceId'),
+          onPay: (purchase) =>
+              payInMyFinances(_container, _router, workspaceId: workspaceId, invoiceId: purchase.invoiceId),
           grouped: _grouping(ref),
         ),
       ),

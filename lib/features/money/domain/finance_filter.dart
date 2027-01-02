@@ -54,6 +54,12 @@ class FinanceFilter {
       .inWorkspace(workspaceId)
       .where((i) => inPeriod(i.issuedAt, timezone: i.timezone) && type.accepts(i));
 
+  /// This filter with the whole id of its business, as [wholeBusinessId] reads it from [overview].
+  FinanceFilter on(FinanceOverview overview, {String? home}) {
+    final whole = wholeBusinessId(overview, workspaceId, home: home);
+    return whole == workspaceId ? this : copyWith(workspaceId: () => whole);
+  }
+
   FinanceFilter copyWith({
     String? Function()? workspaceId,
     int? Function()? year,
@@ -63,6 +69,26 @@ class FinanceFilter {
     year: year == null ? this.year : year(),
     type: type ?? this.type,
   );
+}
+
+/// The whole id (server and business) of the business [asked] for, among the documents of [overview]; null for every
+/// business. An old link names a business by its own id alone: that is the business on the person's [home] server, or the
+/// only one that holds the id. Where two hold it and nothing says which, no business is left out: a page that hides an
+/// open invoice says that nothing is owed.
+@visibleForTesting
+String? wholeBusinessId(FinanceOverview overview, String? asked, {String? home}) {
+  if (asked == null || asked.isEmpty) return null;
+  if (asked.contains(':')) return asked;
+  final holders = {
+    for (final i in [...overview.invoices, ...overview.billed])
+      if (i.workspaceId == asked) i.networkId,
+    for (final p in overview.payments)
+      if (p.workspaceId == asked) p.networkId,
+  };
+  final server = home ?? overview.answered.where((s) => s.origin == null).firstOrNull?.installationId;
+  final there = server == null ? asked : '$server:$asked';
+  if (holders.isEmpty || holders.contains(there)) return there;
+  return holders.length == 1 ? holders.single : null;
 }
 
 /// The year of [at] on the calendar of the business whose zone is [timezone].

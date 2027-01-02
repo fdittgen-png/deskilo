@@ -519,7 +519,7 @@ select is(public.session_place_purchase_holds_tick()::text || ' ' || (pg_temp.pp
           '{"holds_failed": 0, "holds_lapsed": 1} lapsed', 'and the next run lets the third go');
 select is((select format('%s|%s', (select c.issuer_name from public.invoices c where c.id = (pg_temp.pp(707, 3)).credit_note_id),
                          (select c.issuer_name from public.invoices c where c.id = (pg_temp.pp(707, 7)).credit_note_id))),
-          'Person 3|', 'a member''s credit note names its issuer as before, also one whose display name is empty');
+          'Studio Place|Studio Place', 'a place a customer bought and lost is credited by the business, not by the customer');
 
 -- ── a place whose invoice a credit note lowered ─────────────────────────────────────────────────────────────────────
 do $$ begin

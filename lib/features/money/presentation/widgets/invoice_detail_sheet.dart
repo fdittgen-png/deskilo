@@ -375,8 +375,8 @@ class _InvoiceDetailBody extends ConsumerWidget {
     return [
       _line(context, [
         l10n.invoicePdfIssuedOnDate(dateFormat.format(invoice.issuedAt)),
-        if (invoice.issuerName.isNotEmpty)
-          l10n.invoicePdfIssuedByName(invoice.issuerName),
+        if (invoice.shownIssuer.isNotEmpty)
+          l10n.invoicePdfIssuedByName(invoice.shownIssuer),
       ].join(' · ')),
       // #5220 -- the day it falls due, frozen at issue (#1913): the date the document prints and the list counts from
       if (invoice.dueOn case final due? when !invoice.isCreditNote && invoice.number.isNotEmpty)

@@ -174,7 +174,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 Text(l10n.setupLevelsIntro),
-                if (saved?.updatedByName case final String name)
+                if (saved?.updatedByName?.trim() case final String name when name.isNotEmpty)
                   Text(l10n.setupJourneySavedBy(name)),
                 const SizedBox(height: AppSpacing.md),
                 FeatureMissingNeeds(workspace: workspace),

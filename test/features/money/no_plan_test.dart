@@ -3,12 +3,14 @@
 // My finances and Settings for a member without a plan: no fee and no
 // half-days, "You have no plan" and the balance; what was used and is priced
 // for itself is still there.
+import 'package:deskilo/features/money/domain/account_standing.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
 import 'package:deskilo/features/money/presentation/widgets/bill_view.dart';
 import 'package:deskilo/features/money/presentation/widgets/bill_view_cards.dart';
 import 'package:deskilo/features/money/presentation/widgets/my_membership_plan_tile.dart';
 import 'package:deskilo/features/money/presentation/widgets/statement_desk.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -28,7 +30,8 @@ const _none = Statement(
   balanceCents: 0,
 );
 
-Widget _bill(Statement statement) => Scaffold(
+/// The bill of a month on the phone; [standing] is how the account stands across months.
+Widget _bill(Statement statement, {AccountStanding? standing}) => Scaffold(
   body: SingleChildScrollView(
     child: BillView(
       statement: statement,
@@ -37,11 +40,28 @@ Widget _bill(Statement statement) => Scaffold(
       currencyCode: 'EUR',
       memberId: 'member-1',
       nowPeriod: statement.period,
+      standing: standing,
     ),
   ),
 );
 
 void main() {
+  testWidgets('a month with nothing to pay is settled only when nothing is open and the account was read', (tester) async {
+    final l = AppLocalizationsEn();
+    // what the page says beside the 0.00: settled, still open, or nothing while it is not known
+    for (final (standing, settled, open) in [
+      (AccountStanding.settled, 1, 0),
+      (AccountStanding.owes, 0, 1),
+      (AccountStanding.unknown, 0, 0),
+    ]) {
+      await pumpStateScreen(tester, _bill(_none, standing: standing),
+          overrides: standardTestOverrides(), size: const Size(390, 900));
+      await tester.pumpAndSettle();
+      expect(find.text(l.billSettled), findsNWidgets(settled), reason: standing.name);
+      expect(find.text(l.billInvoiceStillOpen), findsNWidgets(open), reason: standing.name);
+    }
+  });
+
   for (final width in [390.0, 768.0, 1440.0]) {
     testWidgets('the bill says there is no plan and a balance of zero '
         '(${width.toInt()} wide)', (tester) async {
