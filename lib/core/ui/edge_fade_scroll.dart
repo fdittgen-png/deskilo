@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 
 import '../l10n/context_l10n.dart';
 import '../motion/motion.dart';
@@ -25,6 +28,9 @@ import 'mouse_presence.dart';
 /// #3611 — with a mouse, a fading side also carries an arrow that pages
 /// the strip that way (a wheel scrolls a page down, not a strip
 /// sideways), and the strip can be dragged.
+///
+/// A chip of the strip that gets chosen is brought into sight whole, by an arrow's width clear of both edges: neither
+/// arrow lies over what was just picked, and a strip opens with its chosen chip on show.
 class EdgeFadeScroll extends StatefulWidget {
   const EdgeFadeScroll({
     super.key,
@@ -59,6 +65,9 @@ class EdgeFadeScroll extends StatefulWidget {
   /// wide enough to read as a fade rather than a hard crop.
   static const double fadeWidth = 24;
 
+  /// The room an arrow takes at its edge, and so how far a chosen chip stands clear of the edge.
+  static const double arrowWidth = 48;
+
   /// The share of the visible width one arrow press moves the strip:
   /// most of a view, so the chip cut at the edge stays in sight.
   static const double arrowPage = 0.8;
@@ -83,7 +92,17 @@ class _EdgeFadeScrollState extends State<EdgeFadeScroll> {
     _controller.addListener(_sync);
     // The first frame is the one that knows whether the row overflows:
     // before layout there are no metrics to ask.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _sync());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _sync();
+      _showChosen(opening: true);
+    });
+  }
+
+  @override
+  void didUpdateWidget(EdgeFadeScroll old) {
+    super.didUpdateWidget(old);
+    // the chips come in with the strip: a choice made in one of them builds it again
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showChosen());
   }
 
   @override
@@ -91,6 +110,48 @@ class _EdgeFadeScrollState extends State<EdgeFadeScroll> {
     _controller.removeListener(_sync);
     if (widget.controller == null) _controller.dispose();
     super.dispose();
+  }
+
+  /// The chosen chips as last seen, each by its key, or by its place where it has none.
+  var _chosen = const <Object>{};
+
+  /// Scrolls a chip chosen since the last look clear of the arrows; at once when the strip is [opening]. Only as far as
+  /// it takes, and not at all while the strip is already on its way, as where its page centres the choice itself.
+  void _showChosen({bool opening = false}) {
+    if (!mounted) return;
+    final chips = <Object, RenderObject>{};
+    var place = 0;
+    void look(Element at) {
+      if (at.widget case final SelectableChipAttributes chip) {
+        place++;
+        if (at.findRenderObject() case final box? when chip.selected) chips[at.widget.key ?? place] = box;
+      } else {
+        at.visitChildElements(look);
+      }
+    }
+
+    _strip.currentContext?.visitChildElements(look);
+    final picked = chips.entries.where((chip) => !_chosen.contains(chip.key)).firstOrNull?.value;
+    _chosen = chips.keys.toSet();
+    if (picked == null || !_controller.hasClients || _controller.position.isScrollingNotifier.value) return;
+    final position = _controller.position, view = RenderAbstractViewport.maybeOf(picked);
+    if (view == null || !position.hasContentDimensions) return;
+    final atStart = view.getOffsetToReveal(picked, 0).offset - EdgeFadeScroll.arrowWidth;
+    final atEnd = view.getOffsetToReveal(picked, 1).offset + EdgeFadeScroll.arrowWidth;
+    // a chip wider than the room between the arrows shows its beginning
+    final wanted = position.pixels > atStart || atEnd > atStart ? atStart : math.max(position.pixels, atEnd);
+    _scrollTo(wanted.clamp(position.minScrollExtent, position.maxScrollExtent), atOnce: opening);
+  }
+
+  /// Brings the strip to [target], gently unless it is to be [atOnce] or the person turned motion off.
+  void _scrollTo(double target, {bool atOnce = false}) {
+    if (target == _controller.position.pixels) return;
+    final duration = motionDuration(context, MotionTokens.standard);
+    if (atOnce || duration == Duration.zero) {
+      _controller.jumpTo(target);
+    } else {
+      _controller.animateTo(target, duration: duration, curve: MotionTokens.ease);
+    }
   }
 
   void _sync() {
@@ -115,15 +176,8 @@ class _EdgeFadeScrollState extends State<EdgeFadeScroll> {
     if (!_controller.hasClients) return;
     final position = _controller.position;
     final step = position.viewportDimension * EdgeFadeScroll.arrowPage;
-    final target = (position.pixels + (forward ? step : -step))
-        .clamp(position.minScrollExtent, position.maxScrollExtent);
-    final duration = motionDuration(context, MotionTokens.standard);
-    if (duration == Duration.zero) {
-      _controller.jumpTo(target);
-    } else {
-      _controller.animateTo(target,
-          duration: duration, curve: MotionTokens.ease);
-    }
+    _scrollTo((position.pixels + (forward ? step : -step))
+        .clamp(position.minScrollExtent, position.maxScrollExtent));
   }
 
   @override
