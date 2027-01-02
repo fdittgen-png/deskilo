@@ -265,9 +265,10 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
+-- 103: leaving counts the own bookings ahead
 -- 102: a configuration names the charging stations of its plan that stand here already (#5862)
 -- 101: goods sent abroad ask for the postal code of the place they leave from, and only server functions read it
-select ok((select count(*) from listed) = 102, 'the list holds 102 reasoned exceptions');
+select ok((select count(*) from listed) = 103, 'the list holds 103 reasoned exceptions');
 
 select * from finish();
 rollback;
