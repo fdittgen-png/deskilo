@@ -33,6 +33,7 @@ begin
                                            from public.workspaces w where w.id = p_workspace_id), 3), 0), 28);
   for s in select * from public.session_subscriptions x where x.workspace_id = p_workspace_id and x.start_date <= v_next
             order by x.id for update loop
+    perform public.session_subscription_settle_end(s);
     for v_period in select unnest(array[date_trunc('month', v_today)::date] ||
                                   case when v_today >= v_next - v_advance then array[v_next] else '{}'::date[] end) loop
       continue when (v_period + make_interval(months => 1))::date - 1 < s.start_date;

@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_subscription_later_months_back(p_subscription uuid, p_withdrawn uuid)
+CREATE OR REPLACE FUNCTION public.session_subscription_later_months_back(p_subscription uuid, p_period text)
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -14,7 +14,7 @@ begin
              from public.session_subscription_periods p
              join public.session_entitlements e on e.id = p.entitlement_id
             where p.subscription_id = p_subscription and e.state <> 'revoked'
-              and p.period > (select w.period from public.session_subscription_periods w where w.entitlement_id = p_withdrawn)
+              and p.period > p_period
               and not exists (select 1 from public.session_entitlement_uses u where u.entitlement_id = e.id and u.state = 'used')
             order by p.period
   loop

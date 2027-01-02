@@ -17,7 +17,8 @@ begin
        set state = 'cancelled', state_from = v_today, end_date = greatest(s.start_date, v_today), revision = s.revision + 1
      where s.id = v_s and s.state <> 'cancelled';
     if new.state = 'revoked' and exists (select 1 from public.session_withdrawal_notices n where n.entitlement_id = new.id) then
-      perform public.session_subscription_later_months_back(v_s, new.id);
+      perform public.session_subscription_later_months_back(
+        v_s, (select p.period from public.session_subscription_periods p where p.entitlement_id = new.id));
     end if;
   elsif new.state <> 'revoked' then
     update public.session_subscriptions s set state = 'active', state_from = null, end_date = null, revision = s.revision + 1

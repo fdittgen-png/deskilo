@@ -20,6 +20,6 @@ begin
   end if;
   -- the reason travels only with a sale on credit, empty when none was given, so the core refuses it as before
   return public.session_entitlement_sell_from(p_workspace_id, p_request_id, p_holder, p_product_id,
-                                              case when v_policy = 'credit' then coalesce(p_reason, '') end, null, p_start);
+                                              case when v_policy = 'credit' then coalesce(p_reason, '') end, null, p_start, true);
 end;
 $function$

@@ -45,6 +45,7 @@ begin
   returning * into v_s;
   insert into public.session_subscription_changes (workspace_id, subscription_id, request_id, action, effective_from, changed_by_member_id)
   values (p_workspace_id, v_s.id, p_request_id, p_action, p_from, v_me);
+  if p_action = 'cancel' then perform public.session_subscription_settle_end(v_s); end if;
   return jsonb_build_object('state', v_s.state, 'from', p_from, 'revision', v_s.revision, 'replayed', false);
 end;
 $function$

@@ -3,7 +3,7 @@
 -- the night run bills each further month once, run twice, a day late and over the turn of the year; a further month may be
 -- used at once and pays for no new booking while the subscription is behind; it ends at the end of a month or with its sale.
 begin;
-select plan(54);
+select plan(76);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001609' || lpad(n::text, 4, '0'))::uuid;
@@ -39,9 +39,15 @@ create function pg_temp.sell(n int, p_req int, p_holder int, p_product int, p_st
   select pg_temp.run_as(n, format('select public.session_entitlement_sell_v1(%L, %L, %L, %L, %L, %L, %L)::text',
     pg_temp.u(101), pg_temp.u(p_req), pg_temp.u(p_holder), pg_temp.u(p_product), p_policy, p_reason, p_start))
 $f$;
+-- the purchase of an app that showed the monthly terms
 create function pg_temp.buy(n int, p_req int, p_session int, p_product int) returns text language sql as $f$
-  select pg_temp.run_as(n, format('select public.class_buy_v1(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_req),
+  select pg_temp.run_as(n, format('select public.class_buy_v1(%L, %L, %L, %L, p_monthly => true)::text', pg_temp.u(101), pg_temp.u(p_req),
                                   pg_temp.u(p_session), case when p_product is null then null else pg_temp.u(p_product) end))
+$f$;
+-- the client ends the subscription of a person
+create function pg_temp.ends(n int, p_req int, p_holder int) returns text language sql as $f$
+  select pg_temp.run_as(n, format('select public.session_subscription_end_v1(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_req),
+    (select s.id from public.session_subscriptions s where s.member_id = pg_temp.u(p_holder))))
 $f$;
 -- the months billed of a person, in order, each with its state
 create function pg_temp.months(p_holder int) returns text language sql as $f$
@@ -75,12 +81,19 @@ create function pg_temp.standing(p_holder int) returns int language sql as $f$
   select count(*)::int from public.session_subscription_periods p join public.session_subscriptions s on s.id = p.subscription_id
    where s.member_id = pg_temp.u(p_holder) and not public.invoice_cancelled_whole(p.invoice_id)
 $f$;
+-- how a subscription stands: its state, its last day, its months and how many of their invoices are credited in full
+create function pg_temp.stands(p_holder int) returns text language sql as $f$
+  select format('%s %s / %s / %s', s.state, s.end_date, pg_temp.months(p_holder),
+                (select count(*) from public.session_subscription_periods p join public.invoices c on c.credit_of_invoice_id = p.invoice_id
+                  where p.subscription_id = s.id and c.total_cents = -6900))
+    from public.session_subscriptions s where s.member_id = pg_temp.u(p_holder)
+$f$;
 create function pg_temp.night() returns int language sql as $f$ select public.session_subscriptions_bill_due(pg_temp.u(101)) $f$;
 grant execute on all functions in schema pg_temp to authenticated;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'monthly1609-' || n || '@example.test',
-       '', now(), now(), now() from generate_series(1, 12) n;
+       '', now(), now(), now() from generate_series(1, 21) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags, role_permissions,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address, default_locale) values
   (pg_temp.u(101), 'Studio Mois', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'dev',
@@ -90,9 +103,9 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
 update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);
 delete from public.validation_policies where workspace_id = pg_temp.u(101);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
-select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n = 1, 'active', '2026-01-01' from generate_series(1, 12) n;
+select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n = 1, 'active', '2026-01-01' from generate_series(1, 21) n;
 update public.profiles set display_name = 'Person ' || right(id::text, 1), street = '1 rue X', postal_code = '75001',
-       city = 'Paris', country_code = 'FR' where id in (select pg_temp.u(n) from generate_series(2, 12) n);
+       city = 'Paris', country_code = 'FR' where id in (select pg_temp.u(n) from generate_series(2, 21) n);
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from) values
   (pg_temp.u(601), pg_temp.u(101), 'Normal 20 %', 20, 'S', true, true, '2000-01-01'),
   (pg_temp.u(602), pg_temp.u(101), 'Réduit 5,5 %', 5.5, 'S', false, true, '2000-01-01') on conflict do nothing;
@@ -114,12 +127,13 @@ insert into public.sessions (id, workspace_id, service_id, practitioner_id, room
 select pg_temp.u(700 + n), pg_temp.u(101), pg_temp.u(301), pg_temp.u(501), pg_temp.u(401), s, s + interval '1 hour', 4, 'single',
        'scheduled', 1500, 'EUR'
   from (values (1, '2031-11-25 10:00+01'::timestamptz), (2, '2031-11-26 10:00+01'), (3, '2031-12-02 10:00+01'),
-               (4, '2031-12-30 10:00+01'), (5, '2031-11-30 10:00+01')) v(n, s);
+               (4, '2031-12-30 10:00+01'), (5, '2031-11-30 10:00+01'),
+               (6, '2032-03-20 10:00+01'), (7, '2032-04-10 10:00+02')) v(n, s);
 insert into public.class_public_workspaces (workspace_id) values (pg_temp.u(101));
 insert into public.class_teacher_opt_ins (workspace_id, practitioner_id, member_id, account_id)
 values (pg_temp.u(101), pg_temp.u(501), pg_temp.u(201), pg_temp.u(1));
 insert into public.class_listings (workspace_id, session_id, practitioner_id, service_id, audience)
-select pg_temp.u(101), pg_temp.u(700 + n), pg_temp.u(501), pg_temp.u(301), 'members' from generate_series(1, 5) n;
+select pg_temp.u(101), pg_temp.u(700 + n), pg_temp.u(501), pg_temp.u(301), 'members' from generate_series(1, 7) n;
 insert into public.session_entitlement_products (id, workspace_id, kind, name, sessions, validity_days, price_minor, currency, catalogue_item_id) values
   (pg_temp.u(901), pg_temp.u(101), 'session_pass', 'Cinq cours', 5, 60, 6000, 'EUR', null),
   (pg_temp.u(903), pg_temp.u(101), 'membership', 'Abonnement', null, null, 6900, 'EUR', pg_temp.u(301)),
@@ -245,15 +259,78 @@ do $$ begin perform pg_temp.night(), pg_temp.night(); end $$;
 select is(pg_temp.months(202), '2032-01 active, 2032-02 active, 2032-03 active', 'January, February, March, each once');
 select is(pg_temp.months(203), '2031-11 active, 2031-12 active, 2032-01 active', 'the ended one has no further month and keeps what it had');
 
+-- ── who ends it, and what was billed in advance ──
+do $$ begin perform pg_temp.clock('2032-03-10'); end $$;
+select is(pg_temp.f(pg_temp.run_as(13, format('select public.class_buy_v1(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1030),
+  pg_temp.u(706), pg_temp.u(903))), 'state') || ' ' || pg_temp.stands(213), 'held cancelled 2032-03-31 / 2032-03 pending / 0',
+  'an app that does not say it showed the monthly terms buys one month, which ends by itself');
+select is(pg_temp.f(pg_temp.buy(14, 1031, 706, 903), 'state') || ' ' || pg_temp.stands(214), 'held active  / 2032-03 pending / 0',
+  'with the monthly terms it goes on');
+select is((select count(*)::int from generate_series(15, 21) n, lateral (select pg_temp.sell(1, 1040 + n, 200 + n, 903) a) x
+            where pg_temp.f(x.a, 'state') = 'pending'), 7, 'seven more at the desk');
+do $$ begin perform pg_temp.pay(200 + n, '2032-03') from generate_series(13, 21) n; end $$;
+do $$ begin perform pg_temp.clock('2032-03-30'); end $$;
+do $$ begin perform pg_temp.night(); end $$;
+select is(pg_temp.months(213) || ' / ' || pg_temp.months(214), '2032-03 active / 2032-03 active, 2032-04 active',
+  'the one month is not followed by another, the monthly one is');
+do $$ begin perform pg_temp.pay(214, '2032-04'); end $$;
+select is(pg_temp.ends(15, 1050, 214), 'ERR DKN01', 'nobody ends the subscription of somebody else');
+select is(pg_temp.f(pg_temp.ends(14, 1050, 214), 'end_date') || ' ' || pg_temp.stands(214),
+  '2032-03-31 cancelled 2032-03-31 / 2032-03 active, 2032-04 revoked / 1',
+  'ended by the client with the month that runs; the next one, billed and paid in advance, is credited');
+select is(pg_temp.f(pg_temp.ends(14, 1050, 214), 'replayed') || ' ' || pg_temp.f(pg_temp.ends(14, 1051, 214), 'replayed') || ' '
+  || (select count(*) from public.session_subscription_changes c where c.subscription_id = (pg_temp.sub(214)).id), 'true true 1',
+  'the same request, and a second one, find the end that stands');
+select is(pg_temp.ends(15, 1050, 215), 'ERR DKO10', 'a request ends one subscription');
+select is(pg_temp.f(pg_temp.run_as(1, format('select public.session_subscription_change_v1(%L, %L, %L, 1, ''cancel'', ''2032-04-01'')::text',
+  pg_temp.u(101), pg_temp.u(1052), (pg_temp.sub(215)).id)), 'state') || ' ' || pg_temp.stands(215),
+  'cancelled cancelled 2032-03-31 / 2032-03 active, 2032-04 revoked / 1', 'ended by the desk the same way');
+update public.members set status = 'paused' where id = pg_temp.u(216);
+select is(pg_temp.f(pg_temp.ends(16, 1053, 216), 'state') || ' ' || pg_temp.stands(216),
+  'cancelled cancelled 2032-03-31 / 2032-03 active, 2032-04 revoked / 1', 'a paused member ends it too');
+select is(pg_temp.run_as(17, format('select ''done'' from public.leave_workspace(%L)', pg_temp.u(101))) || ' ' || pg_temp.stands(217),
+  'done cancelled 2032-03-31 / 2032-03 active, 2032-04 revoked / 1', 'who leaves ends it');
+do $$ begin perform pg_temp.run_as(1, format('select public.request_member_status_change(%L, %L)::text', pg_temp.u(218), 'exited')); end $$;
+select is((select m.status::text from public.members m where m.id = pg_temp.u(218)) || ' ' || pg_temp.stands(218),
+  'exited cancelled 2032-03-31 / 2032-03 active, 2032-04 revoked / 1', 'who is removed has none that goes on');
+select is(pg_temp.run_as(19, format('select ''done'' from public.erase_my_membership(%L)', pg_temp.u(101))) || ' ' || pg_temp.stands(219),
+  'done cancelled 2032-03-31 / 2032-03 active, 2032-04 revoked / 1', 'nor has who erases the membership');
+select is((select count(*)::int from public.session_subscription_changes c where c.changed_by_member_id is null
+            and c.subscription_id in ((pg_temp.sub(217)).id, (pg_temp.sub(218)).id, (pg_temp.sub(219)).id)), 3, 'each end is written down once');
+-- something is booked with the month billed in advance
+select is(pg_temp.f(pg_temp.buy(20, 1054, 707, null), 'state'), 'booked', 'a class of April, booked with April');
+select is(pg_temp.f(pg_temp.ends(20, 1055, 220), 'end_date') || ' ' || pg_temp.stands(220),
+  '2032-03-31 cancelled 2032-03-31 / 2032-03 active, 2032-04 active / 0', 'a month something is booked with stays, and its invoice');
+select is(pg_temp.pays(220, 707), 1, 'and what is invoiced goes on paying');
+do $$ begin perform pg_temp.run_as(20, format('select public.cancel_session_booking(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1059), b.id))
+  from public.session_bookings b where b.member_id = pg_temp.u(220); end $$;
+do $$ begin perform pg_temp.night(); end $$;
+select is(pg_temp.stands(220), 'cancelled 2032-03-31 / 2032-03 active, 2032-04 revoked / 1',
+  'the booking given back before the month begins, the night run credits it');
+-- a subscription that is paused
+do $$ begin perform pg_temp.run_as(1, format('select public.session_subscription_change_v1(%L, %L, %L, 1, ''pause'', ''2032-04-01'')::text',
+  pg_temp.u(101), pg_temp.u(1056), (pg_temp.sub(221)).id)); end $$;
+select is(pg_temp.f(pg_temp.ends(21, 1057, 221), 'state') || ' ' || (pg_temp.sub(221)).end_date, 'cancelled 2032-03-31', 'a paused subscription is ended too');
+do $$ begin perform pg_temp.clock('2032-05-02'); end $$;
+do $$ begin perform pg_temp.night(); end $$;
+select is(pg_temp.months(221), '2032-03 active, 2032-04 revoked', 'and has no invoice for May');
+select is(pg_temp.months(214) || ' / ' || pg_temp.months(217), '2032-03 active, 2032-04 revoked / 2032-03 active, 2032-04 revoked',
+  'what was ended has no further month');
+
 -- ── nobody gains a right ──
 select is((select count(*)::int from pg_proc p where p.pronamespace = 'public'::regnamespace
             and p.proname in ('session_month_renewed', 'session_month_held_back', 'session_subscription_month', 'session_subscription_bill',
                               'session_subscription_sell', 'session_entitlement_sell_core', 'session_entitlement_sell_from', 'session_subscription_follow_month',
-                              'session_subscription_undone', 'session_subscription_waits', 'session_subscription_later_months_back')
+                              'session_subscription_undone', 'session_subscription_waits', 'session_subscription_later_months_back',
+                              'session_subscription_settle_end', 'session_subscription_month_end', 'session_subscription_end',
+                              'session_subscriptions_end_with_member')
             and (has_function_privilege('authenticated', p.oid, 'execute') or has_function_privilege('anon', p.oid, 'execute'))), 0,
   'the steps behind the sale are called by no client');
 select is((select string_agg(format('%s %s', has_function_privilege('authenticated', p.oid, 'execute'), has_function_privilege('anon', p.oid, 'execute')), ',')
-             from pg_proc p where p.proname = 'session_entitlement_sell_v1'), 't f', 'one command of the sale, for signed-in people');
+             from pg_proc p where p.proname in ('session_entitlement_sell_v1', 'class_buy_v1', 'session_subscription_end_v1')), 't f,t f,t f',
+  'one command each for the sale, the purchase and the end, for signed-in people');
+select is(pg_temp.run_as(99, format('select public.session_subscription_end_v1(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1058),
+  (pg_temp.sub(202)).id)), 'ERR DKN01', 'an account that is not there ends nothing');
 select is(pg_temp.run_as(3, 'select count(*)::text from public.session_subscriptions'), '1', 'a client reads their own subscription and no other');
 select is(pg_temp.run_as(3, 'select count(*)::text from public.session_subscription_periods'), '3', 'and its months');
 select * from finish();

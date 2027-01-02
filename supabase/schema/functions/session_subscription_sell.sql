@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_subscription_sell(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product session_entitlement_products, p_start date, p_credit_reason text, p_seller uuid, p_due date)
+CREATE OR REPLACE FUNCTION public.session_subscription_sell(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product session_entitlement_products, p_start date, p_credit_reason text, p_seller uuid, p_due date, p_goes_on boolean)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -28,6 +28,10 @@ begin
           p_start, p_seller, case when p_credit_reason is not null then p_seller end, btrim(p_credit_reason), p_request_id)
   returning * into v_s;
   v_e := public.session_subscription_month(v_s, to_char(p_start, 'YYYY-MM'), p_due, p_request_id);
+  if not p_goes_on then
+    perform public.session_subscription_end(v_s, public.session_subscription_month_end(v_s),
+                                            md5('session_subscription_one_month:' || p_request_id::text)::uuid, null);
+  end if;
   return jsonb_build_object('entitlement_id', v_e.id, 'invoice_id', v_e.source_invoice_id, 'state', v_e.state, 'replayed', false);
 end;
 $function$
