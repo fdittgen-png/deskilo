@@ -25,6 +25,7 @@ List<String> _listed() => [
 const _nightly = [
   'scripts/take_on_volume_check.sh',
   'scripts/broken_upgrade_check.sh',
+  'scripts/upgrade_equivalence_check.sh',
 ];
 
 /// Runs the runner with [names] in a folder where every script only says which
