@@ -149,7 +149,7 @@ class SupabaseCounterBook implements CounterBookPort {
   }
 
   /// What the [refunds] gave back for each correction, in all and to the meal vouchers of its sale.
-  static Map<String, ({int all, int toVouchers})> _refunded(List<Map<String, dynamic>> refunds) {
+  static Map<String, ({int all, int toVouchers})> _refunded(List<Map<String, Object?>> refunds) {
     final found = <String, ({int all, int toVouchers})>{};
     for (final f in refunds) {
       final id = f['receipt_id'] as String;
