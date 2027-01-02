@@ -168,6 +168,7 @@ class DeskCustomerBooking {
     required this.startsAt,
     required this.service,
     required this.state,
+    this.sessionId = '',
     this.cancelled = false,
     this.cancelledLate = false,
   });
@@ -178,6 +179,7 @@ class DeskCustomerBooking {
     final session = JsonReader.of(r.objectOrEmpty('sessions'), context: 'session_bookings.sessions');
     return DeskCustomerBooking(
       id: r.string('id'),
+      sessionId: session.stringOr('id'),
       startsAt: session.dateTimeOrNull('starts_at') ?? DateTime.fromMillisecondsSinceEpoch(0),
       service: JsonReader.of(session.objectOrEmpty('services'), context: 'sessions.services').stringOr('name'),
       state: RosterPlaceState.of(r.stringOrNull('state')),
@@ -187,6 +189,9 @@ class DeskCustomerBooking {
   }
 
   final String id;
+
+  /// The session it holds a place in; empty when it could not be read.
+  final String sessionId;
   final DateTime startsAt;
 
   /// The service's name; empty when it could not be read.

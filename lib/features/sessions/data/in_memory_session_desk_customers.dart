@@ -144,6 +144,12 @@ class InMemoryDeskCustomers implements DeskCustomersPort {
       ? const []
       : bookings[memberId] ?? [
         for (final (s, p) in _placesOf(memberId))
-          DeskCustomerBooking(id: p.bookingId, startsAt: s.startsAt, service: s.service, state: p.state),
+          DeskCustomerBooking(
+            id: p.bookingId,
+            sessionId: s.sessionId,
+            startsAt: s.startsAt,
+            service: s.service,
+            state: p.state,
+          ),
       ];
 }

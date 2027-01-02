@@ -19,6 +19,7 @@ import '../features/sessions/providers/practitioner_record_cards.dart';
 import 'desk_members/end_membership_task.dart';
 import 'employment_erasure_wiring.dart';
 import 'employment_wiring.dart';
+import 'member_coming_sessions.dart';
 import 'person_roles/person_roles_section.dart';
 import 'person_roles/roles_left.dart';
 import 'record_joining/record_joining_section.dart';
@@ -54,6 +55,7 @@ final List<Override> memberRolesFromFeatures = [
     (workspaceId, memberId, name) =>
         PersonAbsences(workspaceId: workspaceId, person: (memberId: memberId, name: name)),
   ),
+  memberComingSessionsFromApp,
   practitionerRecordCardsProvider.overrideWithValue([
     (workspaceId, id, name) =>
         PartyLinkCard(workspaceId: workspaceId, kind: PartyLinkKind.teacher, subjectId: id, subjectName: name),

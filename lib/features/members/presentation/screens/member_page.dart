@@ -34,6 +34,7 @@ import '../../providers/directory_providers.dart';
 import '../../providers/employment_providers.dart';
 import '../../providers/member_absence_seam.dart';
 import '../../providers/member_roles_seam.dart';
+import '../../providers/member_sessions_seam.dart';
 import '../member_profile_link.dart';
 import '../widgets/employment_section.dart';
 import '../widgets/member_activity_tiles.dart';
@@ -274,6 +275,7 @@ class _MemberPageBody extends ConsumerWidget {
                 upcoming: upcoming,
                 waiting: ref.watch(waitingBookingIdsProvider),
                 targets: targets,
+                sessions: ref.watch(memberComingSessionsProvider((workspaceId: member.workspaceId, memberId: member.id))),
                 onOpen: (r) => showReservationDetail(context, ref, r),
                 // The calendar, filtered to this member.
                 onAll: () => context.go(

@@ -32,7 +32,7 @@ class SupabaseDeskCustomers implements DeskCustomersPort {
       'session_desk_customer_bookings',
       () => _client
           .from('session_bookings')
-          .select('id, state, cancelled_late, sessions(starts_at, services(name))')
+          .select('id, state, cancelled_late, sessions(id, starts_at, services(name))')
           .eq('workspace_id', workspaceId)
           .eq('member_id', memberId)
           .order('created_datetime', ascending: false)

@@ -9,6 +9,7 @@ import 'package:deskilo/app/calendar/calendar_address.dart';
 import 'package:deskilo/core/ui/kit/kit_metrics.dart';
 import 'package:deskilo/features/members/domain/directory_status.dart';
 import 'package:deskilo/features/members/presentation/widgets/member_header_cards.dart';
+import 'package:deskilo/features/members/providers/member_sessions_seam.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -48,6 +49,7 @@ Future<List<String>> _pump(
                   : UpcomingReservation(upcoming.first),
               waiting: const {},
               upcoming: upcoming,
+              sessions: noComingSessions,
               targets: const {'seat-1': 'A1'},
               onOpen: (r) => opened.add(r.id),
               onAll: () => opened.add('all'),
