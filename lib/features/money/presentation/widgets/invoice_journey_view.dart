@@ -17,6 +17,7 @@ import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/pay_back_providers.dart' show furtherPaymentsKnownProvider;
+import '../../providers/unassigned_money_provider.dart';
 import '../invoice_journey.dart';
 import '../invoice_status.dart';
 import '../invoicing/receivables_adapter.dart';
@@ -89,9 +90,21 @@ InvoiceJourney? _journey(
   final withoutLogin = watch
       ? ref.watch(_membersWithoutLoginProvider)
       : ref.read(_membersWithoutLoginProvider);
+  final money = watch
+      ? ref.watch(unassignedMoneyProvider)
+      : ref.read(unassignedMoneyProvider);
+  final joined = watch
+      ? ref.watch(joinedRecordsProvider).value
+      : ref.read(joinedRecordsProvider).value;
+  final free = freeMoneyOf(
+    money,
+    customerId: joined?.keptOf(invoice.memberId) ?? invoice.memberId,
+    currency: invoice.currency,
+  );
   // #3742 — no journey on the default rules: none until the business's own
-  // are read.
-  if (rules == null) return null;
+  // are read. Nor without what is free of the payments: whose move it is
+  // depends on it.
+  if (rules == null || free == null) return null;
   return InvoiceJourney.of(
     invoice: invoice,
     match: match,
@@ -101,8 +114,8 @@ InvoiceJourney? _journey(
     facts: withCredits(
       journeyFactsOf(
         invoice,
-        match,
         events ?? const [],
+        freeCents: free,
         memberHasLogin: !withoutLogin.contains(invoice.memberId),
         partWaiting: ref.watch(furtherPaymentsKnownProvider).contains(invoice.id),
       ),
@@ -280,7 +293,8 @@ String invoiceMoveText(
   final due = dateFormat.format(journey.dueOn);
   final declared = currency.formatMinor(journey.facts.declaredCents);
   final recorded = currency.formatMinor(journey.facts.recordedForMemberCents);
-  final registered = currency.formatMinor(journey.facts.registeredCents);
+  // named only where a payment is to be matched, and then it is known
+  final registered = currency.formatMinor(journey.facts.registeredCents ?? 0);
   final refund = currency.formatMinor(-invoice.totalCents);
   return switch (journey.move) {
     InvoiceMove.memberPays => _memberPaysText(context, journey, name: name, owed: owed, due: due, issuer: issuer),
@@ -412,11 +426,17 @@ final invoiceEventFactsProvider =
         final events = ref.watch(eventsProvider).value ?? const []; // empty-ok: a failed read is the source `declarations`, whose figures and actions the invoicing screens withhold
         final withoutLogin = ref.watch(_membersWithoutLoginProvider);
         final further = ref.watch(furtherPaymentsKnownProvider);
-        return (invoice, match) => (
+        final money = ref.watch(unassignedMoneyProvider);
+        final joined = ref.watch(joinedRecordsProvider).value;
+        return (invoice, _) => (
           journey: journeyFactsOf(
             invoice,
-            match,
             events,
+            freeCents: freeMoneyOf(
+              money,
+              customerId: joined?.keptOf(invoice.memberId) ?? invoice.memberId,
+              currency: invoice.currency,
+            ),
             memberHasLogin: !withoutLogin.contains(invoice.memberId),
             partWaiting: further.contains(invoice.id),
           ),

@@ -116,6 +116,11 @@ class UnassignedMoney {
       if (!p.waits) p,
   ];
 
+  /// What of their payments [customerId] can still assign to an invoice in
+  /// [ofCurrency]: zero in any currency but the ledger's own.
+  int freeFor(String customerId, String ofCurrency) =>
+      ofCurrency == currency ? creditMinorOf(assignableOf(customerId)) : 0;
+
   /// The customers of [receivables] who hold money they can assign in a
   /// currency they owe in (`holdsUnassignedMoney`). One whose only money waits
   /// for an approval is not among them: there is nothing to match yet, and it

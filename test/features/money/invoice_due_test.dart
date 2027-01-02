@@ -44,7 +44,7 @@ InvoiceJourney _journey(Invoice i, DateTime now, DunningRules rules) =>
       at: (now: now, today: _day(now)),
       match: null,
       reminder: null,
-      facts: journeyFactsOf(i, null, const []),
+      facts: journeyFactsOf(i, const [], freeCents: 0),
     );
 
 InvoiceExposure _exposure(Invoice i, DateTime now, DunningRules rules) =>

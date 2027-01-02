@@ -102,6 +102,7 @@ InvoiceJourney _journey(
   DateTime? now,
   String replacedBy = '',
   bool memberHasLogin = true,
+  int? freeCents = 0,
 }) =>
     InvoiceJourney.of(
       invoice: invoice,
@@ -109,7 +110,7 @@ InvoiceJourney _journey(
       reminder: reminder,
       rules: _rules,
       at: (now: now ?? kTestNow, today: _day(now ?? kTestNow)),
-      facts: journeyFactsOf(invoice, match, events, memberHasLogin: memberHasLogin),
+      facts: journeyFactsOf(invoice, events, freeCents: freeCents, memberHasLogin: memberHasLogin),
       replacedByNumber: replacedBy,
     );
 
@@ -180,25 +181,20 @@ void main() {
       expect(j.steps[InvoiceStep.confirmation], InvoiceStepState.current);
     });
 
-    test('a CONFIRMED payment booked after issue waits for its match', () {
+    test('a CONFIRMED payment no invoice has taken waits for its match', () {
       final j = _journey(
         _invoice(),
         events: [_payment(id: 'e1', status: EventStatus.confirmed)],
+        freeCents: 25000,
       );
       expect(j.move, InvoiceMove.issuerMatchesPayment);
       expect(j.facts.registeredCents, 25000);
     });
 
-    test('a payment booked BEFORE issue was netted into the document', () {
+    test('a confirmed payment of which nothing is free pays nothing here', () {
       final j = _journey(
         _invoice(),
-        events: [
-          _payment(
-            id: 'e1',
-            status: EventStatus.applied,
-            createdAt: kTestNow.subtract(const Duration(days: 3)),
-          ),
-        ],
+        events: [_payment(id: 'e1', status: EventStatus.applied)],
       );
       expect(j.move, InvoiceMove.memberPays);
       expect(j.facts.registeredCents, 0);
@@ -209,8 +205,8 @@ void main() {
         _invoice(),
         events: [
           _payment(id: 'e1', status: EventStatus.pending, amountCents: 100),
-          _payment(id: 'e2', status: EventStatus.confirmed, amountCents: 200),
         ],
+        freeCents: 200,
       );
       expect(j.move, InvoiceMove.issuerMatchesPayment);
     });
@@ -257,14 +253,13 @@ void main() {
       expect(j.facts.writeoffPending, isTrue);
     });
 
-    test('a partial only counts payments booked AFTER its match', () {
-      final matchedAt = kTestNow.add(const Duration(days: 2));
+    test('a part payment the invoice took is not money for it again', () {
       final j = _journey(
         _invoice(),
         match: _match(
           paidCents: 10000,
           resolution: 'under_accepted',
-          matchedAt: matchedAt,
+          matchedAt: kTestNow.add(const Duration(days: 2)),
         ),
         events: [
           // The one the partial match consumed.
@@ -511,9 +506,19 @@ void main() {
         (tester) async {
       final money = DemoMoney();
       final id = await openInvoice(money);
-      final events = FakeEventRepository()
-        ..events.add(_payment(id: 'e1', status: EventStatus.confirmed));
-      await pump(tester, money: money, events: events);
+      money.ledger.add(
+        LedgerEntry(
+          id: 'pay-1',
+          memberId: 'member-1',
+          kind: LedgerKind.credit,
+          category: LedgerCategory.payment,
+          amountCents: 25000,
+          description: 'Transfer',
+          period: kTestPeriod,
+          createdAt: kTestNow.add(const Duration(hours: 1)),
+        ),
+      );
+      await pump(tester, money: money);
       await openFromHome(tester, id);
       expect(find.text('A payment is on the account: match it'),
           findsOneWidget);

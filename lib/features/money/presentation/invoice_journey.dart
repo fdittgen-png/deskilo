@@ -105,10 +105,9 @@ typedef InvoiceJourneyFacts = ({
   /// Whether the member has a login, without which they confirm nothing.
   bool memberHasLogin,
 
-  /// Sum of the member's CONFIRMED payments booked since the invoice was
-  /// issued (or since its standing partial match) — money on the ledger
-  /// that no match has consumed yet, as far as the feed can tell.
-  int registeredCents,
+  /// What of the member's confirmed payments no invoice has taken: all that
+  /// may still pay this one. Null while it is not known; unknown is not none.
+  int? registeredCents,
 
   /// Whether a write-off of the remainder is pending its quorum.
   bool writeoffPending,
@@ -154,29 +153,22 @@ InvoiceJourneyFacts withCredits(
 );
 
 /// Reads the [InvoiceJourneyFacts] of [invoice] out of the workspace's
-/// event feed. A payment counts as registered when it was booked AFTER
-/// the invoice (a payment recorded before issue was netted into the
-/// document itself, 0063) — or after the standing partial match, which
-/// consumed what came before it. [memberHasLogin] says whether the invoice's
+/// event feed. The feed tells what waits for a decision; a confirmed payment
+/// counts by [freeCents], what of it no invoice has taken (`UnassignedMoney`,
+/// the answer Payments to match reads), null while that is not known: the feed
+/// cannot tell which invoice a payment paid. [memberHasLogin] says whether the invoice's
 /// member can confirm a payment recorded for them, [partWaiting] whether a
 /// further payment of this invoice waits for its approval.
 InvoiceJourneyFacts journeyFactsOf(
   Invoice invoice,
-  InvoiceMatch? match,
   Iterable<WorkspaceEvent> events, {
+  required int? freeCents,
   bool memberHasLogin = true,
   bool partWaiting = false,
 }) {
   var declared = 0;
   var recordedForMember = 0;
-  var registered = 0;
   var writeoffPending = false;
-  final partialSince = match != null &&
-          !match.pending &&
-          match.settles == MatchResolution.underAccepted &&
-          match.writeoffAt == null
-      ? match.matchedAt
-      : invoice.issuedAt;
   for (final event in events) {
     if (event.type == EventType.invoiceWriteoff) {
       if (event.isPending &&
@@ -186,29 +178,22 @@ InvoiceJourneyFacts journeyFactsOf(
       continue;
     }
     if (event.type != EventType.payment ||
+        !event.isPending ||
         event.subjectMemberId != invoice.memberId) {
       continue;
     }
     final amount = (event.payload['amount_cents'] as num?)?.toInt() ?? 0;
-    if (event.isPending) {
-      if (event.actorIsSubject) {
-        declared += amount;
-      } else {
-        recordedForMember += amount;
-      }
-      continue;
-    }
-    final confirmed = event.status == EventStatus.confirmed ||
-        event.status == EventStatus.applied;
-    if (confirmed && event.createdAt.isAfter(partialSince)) {
-      registered += amount;
+    if (event.actorIsSubject) {
+      declared += amount;
+    } else {
+      recordedForMember += amount;
     }
   }
   return (
     declaredCents: declared,
     recordedForMemberCents: recordedForMember,
     memberHasLogin: memberHasLogin,
-    registeredCents: registered,
+    registeredCents: freeCents,
     writeoffPending: writeoffPending,
     partWaiting: partWaiting,
     credits: const <Invoice>[],
@@ -404,7 +389,8 @@ class InvoiceJourney {
     if (lifecycle == InvoiceLifecycle.partiallyPaid && facts.writeoffPending) {
       return InvoiceMove.validatorsDecideWriteoff;
     }
-    if (facts.registeredCents > 0) return InvoiceMove.issuerMatchesPayment;
+    // unknown names no payment: the screens say that the payments were not read, and remind nobody
+    if ((facts.registeredCents ?? 0) > 0) return InvoiceMove.issuerMatchesPayment;
     if (facts.declaredCents > 0) return InvoiceMove.adminConfirmsPayment;
     if (facts.recordedForMemberCents > 0) {
       return facts.memberHasLogin

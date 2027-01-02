@@ -59,7 +59,7 @@ InvoiceJourney _journey(Iterable<Invoice> all) => InvoiceJourney.of(
   reminder: null,
   rules: _rules,
   at: (now: _late, today: _day(_late)),
-  facts: withCredits(journeyFactsOf(_invoice120, null, const []), all),
+  facts: withCredits(journeyFactsOf(_invoice120, const [], freeCents: 0), all),
 );
 
 ReceivablesReader get _reader => ReceivablesReader(

@@ -379,7 +379,7 @@ void main() {
       now: today,
       dayOf: (instant) => DateTime.utc(instant.year, instant.month, instant.day),
       eventFactsOf: (invoice, match) => (
-        journey: journeyFactsOf(invoice, match, events),
+        journey: journeyFactsOf(invoice, events, freeCents: 0),
         declaration: declarationOf(invoice, events),
       ),
     );

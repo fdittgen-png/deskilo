@@ -77,6 +77,7 @@ ReceivablesReader _reader({
   Map<String, InvoiceTransmission> transmissions = const {},
   Set<String> held = const {},
   bool Function(String eventId)? mayDecide,
+  int? freeCents = 0,
 }) => ReceivablesReader(
   matches: {'inv-1': ?match},
   reminders: reminders,
@@ -87,7 +88,7 @@ ReceivablesReader _reader({
   now: _now,
   dayOf: (d) => DateTime(d.year, d.month, d.day),
   eventFactsOf: (invoice, m) => (
-    journey: journeyFactsOf(invoice, m, events),
+    journey: journeyFactsOf(invoice, events, freeCents: freeCents),
     declaration: declarationOf(invoice, events),
   ),
 );
@@ -213,13 +214,19 @@ void main() {
     expect((await readFor('user-1')).awaitingCustomerConfirmation, isTrue);
   });
 
-  test('a confirmed payment on the account is to match', () {
-    final r = _read(events: [_payment(status: EventStatus.confirmed)]);
+  test('a payment on the account no invoice has taken is to match', () {
+    final r = _reader(freeCents: 25000).read([_invoice()]).single;
     expect(r.paymentToMatch, isTrue);
     expect(
       actionOf(r, DateTime(2026, 11, 10), ReminderMode.byHand),
       InvoiceAction.match,
     );
+  });
+
+  test('a confirmed payment of which nothing is free leaves the invoice owed', () {
+    final r = _read(events: [_payment(status: EventStatus.confirmed)]);
+    expect(r.paymentToMatch, isFalse);
+    expect(r.paymentPending, isFalse);
   });
 
   test('a match waiting for its quorum waits for a second approval', () {

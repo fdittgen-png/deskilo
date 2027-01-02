@@ -431,7 +431,7 @@ void main() {
       rules: const DunningRules(),
       now: DateTime(2026, 10, 25),
       dayOf: (d) => DateTime(d.year, d.month, d.day),
-      eventFactsOf: (i, m) => (journey: journeyFactsOf(i, m, events, partWaiting: furtherPaymentsOf(events).contains(i.id)), declaration: null),
+      eventFactsOf: (i, m) => (journey: journeyFactsOf(i, events, freeCents: 0, partWaiting: furtherPaymentsOf(events).contains(i.id)), declaration: null),
     ).read([_invoice('0064')]).single;
     final today = DateTime(2026, 10, 25);
     expect(reminderToShare(read(const []), ReminderMode.byHand), isTrue, reason: 'part paid and late');
