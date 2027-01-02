@@ -41,7 +41,7 @@ class SetupMemberRightsStep extends ConsumerWidget {
       form: _PresetForm(
         applied: member.containsAll(memberEssentials),
         canApply: canApply,
-        onApply: () => letMembersBook(context, ref, workspace.id),
+        onApply: () => MembersBookGiver(ref).give(context, workspace.id),
         onOpenRoles: rolesOn ? () => context.push(Routes.roles) : null,
       ),
       preview: _MemberCanDo(granted: member),

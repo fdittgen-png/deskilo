@@ -12,7 +12,7 @@ import '../../domain/workspace_permission.dart';
 import '../screens/roles_screen_labels.dart';
 
 /// Whether the members of [workspace] do not open the documents, although a document is for [minRole], all of them.
-bool documentsClosedToMembers(Workspace? workspace, String minRole) {
+bool _closedToMembers(Workspace? workspace, String minRole) {
   if (workspace == null || minRole != DocumentAudience.member.wire) return false;
   final held = permissionsForRole(PermissionRole.member, workspace);
   return !held.contains(WorkspacePermission.viewDocuments) && !held.contains(WorkspacePermission.manageDocuments);
@@ -27,7 +27,7 @@ class DocumentAudienceNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!documentsClosedToMembers(workspace, minRole)) return const SizedBox.shrink();
+    if (!_closedToMembers(workspace, minRole)) return const SizedBox.shrink();
     final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),

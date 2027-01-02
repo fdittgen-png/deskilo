@@ -17,6 +17,7 @@ import '../core/instance/app_compatibility.dart';
 import '../core/instance/schema_compatibility.dart';
 import '../core/looking_around/look_providers.dart' show lookingAroundProvider;
 import '../core/navigation/routes.dart' show Routes, kHomeAddress;
+import '../features/calendar/providers/calendar_view_request.dart' show CalendarAddressWords;
 import '../features/auth/providers/auth_providers.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
 import '../features/mcp/providers/business_moved_providers.dart';
@@ -110,7 +111,7 @@ String? _refusedByPermissions(RouteEnv env, RouteFacts facts, Uri at) {
         ? null
         : RouteRefusal.notOpen,
     // the alerts in the calendar have a page of their own for who decides and does not open the calendar
-    (refusal) => path == Routes.calendar && at.queryParameters['view'] == 'alerts' && env.ref.read(opensDecisionsProvider)
+    (refusal) => path == Routes.calendar && at.queryParameters[CalendarAddressWords.view] == CalendarAddressWords.alerts && env.ref.read(opensDecisionsProvider)
         ? Routes.events
         : env.closed(refusal),
   );

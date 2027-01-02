@@ -18,21 +18,28 @@ import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
 import '../../providers/workspace_providers.dart';
 
-/// Gives the members of [workspaceId] the everyday rights and says so; a failure is said too.
-Future<void> letMembersBook(BuildContext context, WidgetRef ref, String workspaceId) async {
-  final l10n = context.l10n;
-  final saves = SavedTables(ref, const ['workspaces']);
-  final ok = await runGuarded(
-    context,
-    domain: 'workspace',
-    message: 'giving the members the everyday rights failed',
-    errorText: l10n.setupRightsApplyFailed,
-    action: () => ref.read(memberEssentialsGrantProvider).grant(workspaceId),
-  );
-  // The matrix lives on the workspace row: the chain root reads it again
-  // whether or not every permission made it.
-  unawaited(saves.refresh());
-  if (ok && context.mounted) AppSnack.success(context, l10n.readinessGrantMembersDone);
+/// Lets the members of a business book, from wherever that is offered.
+class MembersBookGiver {
+  const MembersBookGiver(this._ref);
+
+  final WidgetRef _ref;
+
+  /// Gives the members of [workspaceId] the everyday rights and says so; a failure is said too.
+  Future<void> give(BuildContext context, String workspaceId) async {
+    final l10n = context.l10n;
+    final saves = SavedTables(_ref, const ['workspaces']);
+    final ok = await runGuarded(
+      context,
+      domain: 'workspace',
+      message: 'giving the members the everyday rights failed',
+      errorText: l10n.setupRightsApplyFailed,
+      action: () => _ref.read(memberEssentialsGrantProvider).grant(workspaceId),
+    );
+    // The matrix lives on the workspace row: the chain root reads it again
+    // whether or not every permission made it.
+    unawaited(saves.refresh());
+    if (ok && context.mounted) AppSnack.success(context, l10n.readinessGrantMembersDone);
+  }
 }
 
 /// Says that members cannot book yet; nothing where they can, and nothing in a business without anything to book.
@@ -49,7 +56,7 @@ class _MembersCannotBookNoteState extends ConsumerState<MembersCannotBookNote> {
 
   Future<void> _give(String workspaceId) async {
     setState(() => _busy = true);
-    await letMembersBook(context, ref, workspaceId);
+    await MembersBookGiver(ref).give(context, workspaceId);
     if (mounted) setState(() => _busy = false);
   }
 

@@ -238,6 +238,7 @@ class DocumentsScreen extends ConsumerWidget {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (dialogContext, setState) => AlertDialog(
+          scrollable: true,
           title: Text(l10n.documentsEditAudience),
           content: Column(
             mainAxisSize: MainAxisSize.min,
