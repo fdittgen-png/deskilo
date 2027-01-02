@@ -74,7 +74,14 @@ begin
     return jsonb_build_object('change_id', v_id, 'state', 'pending', 'event_id', v_event)
       || public.member_pause_money(p_member_id, p_from, p_to);
   end if;
-  return jsonb_build_object('change_id', v_id, 'state', public.apply_member_term_change(v_id))
+  v_state := public.apply_member_term_change(v_id);
+  if v_state = 'scheduled' then
+    v_event := public.record_applied_event(v_m.workspace_id, 'member_status_change', v_actor.id, p_member_id,
+      jsonb_build_object('member_id', p_member_id, 'before', v_m.status, 'after', 'paused',
+        'change_id', v_id, 'effective_on', p_from, 'until', p_to));
+    update public.member_term_changes set event_id = v_event where id = v_id;
+  end if;
+  return jsonb_build_object('change_id', v_id, 'state', v_state)
     || public.member_pause_money(p_member_id, p_from, p_to);
 end;
 $function$

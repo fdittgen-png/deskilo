@@ -80,7 +80,11 @@ begin
         'before', case when v_c.kind = 'share' then to_jsonb(coalesce(v_m.subscription_pct, 100))
                        else to_jsonb(v_m.status) end,
         'after', case when v_c.kind = 'share' then to_jsonb(v_c.to_pct) else to_jsonb(v_c.to_status) end,
-        'effective_on', v_c.due_on));
+        'effective_on', v_c.due_on)
+        || case when v_c.kind = 'status' and v_c.to_status = 'paused' then jsonb_build_object('until',
+             (select e.due_on from public.member_term_changes e
+               where e.group_id = v_c.group_id and e.id <> v_c.id and e.to_status = 'active' limit 1))
+           else '{}'::jsonb end);
   end if;
   return 'applied';
 end;
