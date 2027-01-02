@@ -88,6 +88,9 @@ Iterable<RouteMatch> _entries(List<RouteMatchBase> matches) sync* {
   }
 }
 
+/// Whether one of [matches] was opened over another page (a push) and not gone to.
+bool hasPushedPage(List<RouteMatchBase> matches) => _entries(matches).any((e) => e is ImperativeRouteMatch);
+
 /// Whether the page under the entry [key] at [location] is the one that lists it: its address begins that location.
 /// Entries beside their list draw nothing and are passed over. An entry the history does not hold yet counts as one
 /// over its list, which is what a direct link gives it.

@@ -125,12 +125,38 @@ void main() {
     expect(find.byKey(const ValueKey('sample-data-clear')), findsOneWidget);
   });
 
+  testWidgets('erasing asks with the numbers, keeps all on Cancel, and says afterwards what was erased', (tester) async {
+    final repository = _FakeSampleData(open: _batch);
+    await _pump(tester, repository);
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear')));
+    await tester.pumpAndSettle();
+    expect(repository.calls, isEmpty);
+    expect(
+      find.text('This erases from this space: 6 members, 40 bookings, 3 payments. '
+          'Your own members, bookings and payments stay.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear-cancel')));
+    await tester.pumpAndSettle();
+    expect(repository.calls, isEmpty);
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear-confirm')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(repository.calls, ['clear']);
+    expect(find.text('The sample data is erased: 6 members, 40 bookings, 3 payments.'), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+  });
+
   testWidgets('with a batch, it clears and offers the fill again', (
     tester,
   ) async {
     final repository = _FakeSampleData(open: _batch);
     await _pump(tester, repository);
     await tester.tap(find.byKey(const ValueKey('sample-data-clear')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear-confirm')));
     for (var i = 0; i < 4; i++) {
       await tester.pump();
     }
@@ -145,6 +171,8 @@ void main() {
     final repository = _FakeSampleData(open: _batch, failClears: 1);
     await _pump(tester, repository);
     await tester.tap(find.byKey(const ValueKey('sample-data-clear')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear-confirm')));
     for (var i = 0; i < 4; i++) {
       await tester.pump();
     }

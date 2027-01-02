@@ -6,11 +6,13 @@
 // navigation (desk_scaffold.dart). A route still on `framed` keeps today's
 // frame (app_frame.dart: 960, canvas pages 1200); a route with its own
 // measure is drawn in it, and no page file wraps itself.
-import 'package:flutter/material.dart' show Theme;
+import 'package:flutter/material.dart' show Colors, Theme;
 import 'package:flutter/widgets.dart';
 
 import '../core/ui/adaptive/page_measure.dart';
+import '../core/ui/adaptive/task_surface.dart' show taskShown;
 import '../core/ui/app_frame.dart';
+import '../core/ui/open_modal.dart' show modalOpen;
 import 'route_classes.dart';
 
 /// [child], the page at [path], in its measure. [inside]: framing the desk's
@@ -46,8 +48,21 @@ class _Framed extends StatelessWidget {
       final f = _figures(media, room, boxHeight);
       final theme = Theme.of(context);
       // The framed column's backdrop; no colour paints nothing, in the same tree.
-      return DecoratedBox(
-        decoration: BoxDecoration(color: f.column ? theme.scaffoldBackgroundColor : null),
+      // The window's navigator stands in the column, and with it the barrier of a dialog: the sides darken with it,
+      // so that nothing beside the dialog looks usable. A task keeps its page readable and darkens nothing here.
+      return ListenableBuilder(
+        listenable: Listenable.merge([modalOpen, taskShown]),
+        builder: (context, page) {
+          final shaded = !inside && modalOpen.value && !taskShown.value && f.width < room;
+          final plain = theme.scaffoldBackgroundColor;
+          return DecoratedBox(
+            key: const ValueKey('page-frame-sides'),
+            decoration: BoxDecoration(
+              color: shaded ? Color.alphaBlend(Colors.black54, plain) : (f.column ? plain : null),
+            ),
+            child: page,
+          );
+        },
         child: Center(
           child: SizedBox(
             width: f.width,

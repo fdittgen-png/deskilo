@@ -104,5 +104,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "availabilityGranularityFlexibleHint": "Fascia oraria libera: ogni prenotazione ha l'inizio e la fine scelti dalla persona.",
+  "availabilityGranularityGridHint": "Griglia oraria: le prenotazioni iniziano e finiscono a passi di {minutes} minuti.",
+  "availabilityGranularityFullDayHint": "Giornate intere: ogni prenotazione copre l'intera giornata lavorativa.",
+  "availabilityGranularityHoursHint": "Ore: una prenotazione ha un inizio e una fine precisi; le mezze giornate e la giornata intera restano disponibili."
 }

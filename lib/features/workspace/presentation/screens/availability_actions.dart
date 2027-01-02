@@ -10,6 +10,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/text/text_limits.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/work_hours.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -251,7 +252,7 @@ class AvailabilityActions {
     if (day == null || !context.mounted) return;
     final reason = await showAppDialog<String>(
       context: context,
-      builder: (context) => const ReasonDialog(),
+      builder: (context) => ReasonDialog(day: day),
     );
     if (reason == null) return; // cancelled
 
@@ -317,9 +318,11 @@ class AvailabilityActions {
   }
 }
 
-/// Asks for the reason of a closure day.
+/// Asks for the reason of the closure day [day], which it names above the field.
 class ReasonDialog extends StatefulWidget {
-  const ReasonDialog({super.key});
+  const ReasonDialog({required this.day, super.key});
+
+  final DateTime day;
 
   @override
   State<ReasonDialog> createState() => ReasonDialogState();
@@ -339,11 +342,23 @@ class ReasonDialogState extends State<ReasonDialog> {
     final l10n = context.l10n;
     return AlertDialog(
       title: Text(l10n.availabilityAddClosure),
-      content: AppTextField(
-        controller: _reason,
-        autofocus: true,
-        maxLength: TextLimits.closureReason,
-        label: l10n.reservationDeleteReasonLabel,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            appFormatOf(context).dates(DateShape.longDate).format(widget.day),
+            key: const ValueKey('availability-closure-day'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AppTextField(
+            controller: _reason,
+            autofocus: true,
+            maxLength: TextLimits.closureReason,
+            label: l10n.reservationDeleteReasonLabel,
+          ),
+        ],
       ),
       actions: [
         TextButton(

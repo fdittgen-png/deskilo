@@ -4821,11 +4821,29 @@ abstract class AppLocalizations {
   /// **'Free time period'**
   String get availabilityGranularityFlexible;
 
+  /// availability: what the free time range means
+  ///
+  /// In en, this message translates to:
+  /// **'Free time range: each booking has the start and the end the person chooses.'**
+  String get availabilityGranularityFlexibleHint;
+
   /// Radio option: every booking covers the whole day (0032)
   ///
   /// In en, this message translates to:
   /// **'Full days only'**
   String get availabilityGranularityFullDay;
+
+  /// availability: what whole days mean
+  ///
+  /// In en, this message translates to:
+  /// **'Full days: each booking covers the whole working day.'**
+  String get availabilityGranularityFullDayHint;
+
+  /// availability: what a grid of minutes means
+  ///
+  /// In en, this message translates to:
+  /// **'Time grid: bookings start and end on a step of {minutes} minutes.'**
+  String availabilityGranularityGridHint(int minutes);
 
   /// Radio option: bookings must cover a half day or the full day
   ///
@@ -4838,6 +4856,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Real hours (exact from–to, half/full days as shortcuts)'**
   String get availabilityGranularityHours;
+
+  /// availability: what real hours mean
+  ///
+  /// In en, this message translates to:
+  /// **'Hours: a booking has an exact start and end; the half days and the full day can still be chosen.'**
+  String get availabilityGranularityHoursHint;
 
   /// Section header above the booking-granularity radio options
   ///
@@ -93128,6 +93152,24 @@ abstract class AppLocalizations {
   /// **'Clear sample data'**
   String get sampleDataClear;
 
+  /// setup guide: the question before the sample data is erased, with what it holds
+  ///
+  /// In en, this message translates to:
+  /// **'This erases from this space: {members, plural, one{1 member} other{{members} members}}, {bookings, plural, one{1 booking} other{{bookings} bookings}}, {payments, plural, one{1 payment} other{{payments} payments}}. Your own members, bookings and payments stay.'**
+  String sampleDataClearAsk(int members, int bookings, int payments);
+
+  /// setup guide: title of the question before the sample data is erased
+  ///
+  /// In en, this message translates to:
+  /// **'Erase the sample data?'**
+  String get sampleDataClearTitle;
+
+  /// setup guide: said once the sample data is erased, with what was erased
+  ///
+  /// In en, this message translates to:
+  /// **'The sample data is erased: {members, plural, one{1 member} other{{members} members}}, {bookings, plural, one{1 booking} other{{bookings} bookings}}, {payments, plural, one{1 payment} other{{payments} payments}}.'**
+  String sampleDataCleared(int members, int bookings, int payments);
+
   /// #2872 setup guide: what the open sample data batch holds
   ///
   /// In en, this message translates to:
@@ -106303,6 +106345,12 @@ abstract class AppLocalizations {
   /// **'No places yet. Draw the rooms, desks and seats in the editor, or start from a template.'**
   String get setupPlacesEmpty;
 
+  /// setup places: no places yet, where the templates are not offered
+  ///
+  /// In en, this message translates to:
+  /// **'No places yet. Draw the rooms, desks and seats in the editor.'**
+  String get setupPlacesEmptyEditor;
+
   /// #2870 setup steps: setupPlacesFromTemplate
   ///
   /// In en, this message translates to:
@@ -106770,6 +106818,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Because you charge VAT'**
   String get setupReasonVatRegistered;
+
+  /// setup guide: the cross that puts the bar back to the guide away
+  ///
+  /// In en, this message translates to:
+  /// **'Close this bar'**
+  String get setupReturnClose;
 
   /// #2870 setup steps: setupRightsApplied
   ///
@@ -117518,6 +117572,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Runs on from there'**
   String get systemDateRunsOn;
+
+  /// business date: under the switch while the date runs on
+  ///
+  /// In en, this message translates to:
+  /// **'On: the time runs on at normal speed from the date you set.'**
+  String get systemDateRunsOnActive;
 
   /// The page and the banner of the chosen date of a test business: Off: the time stands still until you change it.
   ///

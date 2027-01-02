@@ -11,8 +11,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../application/sample_data_commands.dart';
 import '../../domain/sample_data.dart';
 import '../../domain/workspace.dart';
@@ -67,7 +69,30 @@ class _SampleDataBodyState extends ConsumerState<_SampleDataBody> {
     _settle(ok ? _Failure.none : _Failure.fill);
   }
 
+  /// Asks with the numbers of [batch] before it is erased, and says afterwards what was.
   Future<void> _clear(SampleDataBatch batch) async {
+    final l10n = context.l10n;
+    final sure = await showAppDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        key: const ValueKey('sample-data-clear-ask'),
+        title: Text(l10n.sampleDataClearTitle),
+        content: Text(l10n.sampleDataClearAsk(batch.members, batch.bookings, batch.payments)),
+        actions: [
+          TextButton(
+            key: const ValueKey('sample-data-clear-cancel'),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            key: const ValueKey('sample-data-clear-confirm'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.sampleDataClear),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
     setState(() => _busy = true);
     final ok = await runGuarded(
       context,
@@ -80,6 +105,7 @@ class _SampleDataBodyState extends ConsumerState<_SampleDataBody> {
         if (!cleared) throw StateError('the sample data batch is still open');
       },
     );
+    if (ok && mounted) AppSnack.success(context, l10n.sampleDataCleared(batch.members, batch.bookings, batch.payments));
     _settle(ok ? _Failure.none : _Failure.clear);
   }
 

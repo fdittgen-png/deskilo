@@ -104,5 +104,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "availabilityGranularityFlexibleHint": "Franja horaria libre: cada reserva tiene el inicio y el fin que la persona elige.",
+  "availabilityGranularityGridHint": "Cuadrícula horaria: las reservas empiezan y terminan en pasos de {minutes} minutos.",
+  "availabilityGranularityFullDayHint": "Días completos: cada reserva cubre toda la jornada laboral.",
+  "availabilityGranularityHoursHint": "Horas: una reserva tiene un inicio y un fin exactos; las medias jornadas y el día completo siguen disponibles."
 }
