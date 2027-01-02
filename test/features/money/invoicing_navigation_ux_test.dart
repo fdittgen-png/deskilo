@@ -142,7 +142,7 @@ void main() {
     },
   );
 
-  testWidgets('setup shortcut opens the guide', (tester) async {
+  testWidgets('the shortcut to the settings opens what stands on every invoice', (tester) async {
     await _pump(
       tester,
       money: DemoMoney(),
@@ -150,7 +150,8 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('invoicing-setup-guide')));
     await tester.pumpAndSettle();
-    expect(find.text('Configure workspace'), findsWidgets);
+    final top = GoRouter.of(tester.element(find.byType(Scaffold).last));
+    expect(top.state.uri.path, '/legal-identity');
   });
 
   testWidgets('workspace settings remain reachable when the guide is off', (
@@ -172,7 +173,7 @@ void main() {
     await tester.pump();
     expect(
       router.routeInformationProvider.value.uri.path,
-      '/workspace-settings',
+      '/legal-identity',
     );
   });
 

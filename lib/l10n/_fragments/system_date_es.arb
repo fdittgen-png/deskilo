@@ -74,5 +74,6 @@
   "systemDateWasChangedByGone": "Cambiada el {moment}, hora real, por alguien que ahora no está en este negocio",
   "systemDateReallyMade": "Creado en realidad el {moment}",
   "systemDateStuck": "Negocios de prueba con un día detenido",
-  "systemDateResetAsk": "¿Devolver la hora real a este negocio? Lo creado en la fecha elegida se queda."
+  "systemDateResetAsk": "¿Devolver la hora real a este negocio? Lo creado en la fecha elegida se queda.",
+  "systemDateRunsOnActive": "Activado: la hora avanza con normalidad a partir de la fecha elegida."
 }

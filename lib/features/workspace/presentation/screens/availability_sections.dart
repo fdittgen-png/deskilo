@@ -11,6 +11,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/work_hours.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/booking_granularity.dart';
 import '../../domain/closure_day.dart';
 import '../widgets/availability_tiles.dart';
@@ -122,7 +123,7 @@ class AvailabilityGranularity extends StatelessWidget {
           Padding(
             padding: AppSpacing.lgH,
             child: Text(
-              l10n.availabilityGranularityDescription,
+              granularityHint(l10n, granularity),
               style: Theme.of(context).textTheme.bodySmall,
             ),
         ),
@@ -362,3 +363,15 @@ Widget? _closureSubtitle(BuildContext context, ClosureDay closure) {
   ];
   return lines.isEmpty ? null : Text(lines.join('\n'));
 }
+
+/// What [granularity] means for a booking: one sentence for the choice made.
+String granularityHint(AppLocalizations l10n, BookingGranularity granularity) => switch (granularity) {
+  BookingGranularity.flexible => l10n.availabilityGranularityFlexibleHint,
+  BookingGranularity.halfDay => l10n.availabilityGranularityDescription,
+  BookingGranularity.fullDay => l10n.availabilityGranularityFullDayHint,
+  BookingGranularity.hours => l10n.availabilityGranularityHoursHint,
+  BookingGranularity.minutes5 ||
+  BookingGranularity.minutes15 ||
+  BookingGranularity.minutes30 ||
+  BookingGranularity.minutes60 => l10n.availabilityGranularityGridHint(granularity.snapStepMinutes),
+};

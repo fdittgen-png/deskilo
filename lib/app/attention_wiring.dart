@@ -19,6 +19,7 @@ import '../features/workspace/providers/workspace_attention_sources.dart';
 import '../features/workspace/providers/workspace_providers.dart' show selectedWorkspaceClientProvider;
 import 'attention_decision_words.dart';
 import 'attention_sources/absence_attention_source.dart';
+import 'attention_sources/customer_kind_attention_source.dart';
 import 'attention_sources/event_attention_source.dart';
 import 'attention_sources/installation_attention_sources.dart';
 import 'attention_sources/money_attention_sources.dart';
@@ -38,6 +39,7 @@ final List<Override> attentionFromFeatures = [
     ...workspaceAttentionSources,
     ...moneyAttentionSources,
     ...moneyReviewAttentionSources,
+    customerKindsAttention,
     ...stoppedOutsideAttentionSources,
     ...stockAttentionSources,
     ...peopleAttentionSources,
@@ -78,6 +80,8 @@ const _attentionTables = {
   // the row of the business says both
   'features': {'workspaces'},
   'language': {'workspaces'},
+  // the legal identity may state one kind for every customer
+  'customerKinds': {'workspaces'},
   // money received and not yet assigned to an invoice
   'invoicing': {'ledger_entries'},
   // a rental made, cancelled, or taken by an invoice

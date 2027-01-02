@@ -257,5 +257,26 @@
         "type": "int"
       }
     }
+  },
+  "availabilityGranularityFlexibleHint": "Free time range: each booking has the start and the end the person chooses.",
+  "@availabilityGranularityFlexibleHint": {
+    "description": "availability: what the free time range means"
+  },
+  "availabilityGranularityGridHint": "Time grid: bookings start and end {minutes, plural, one{on a step of 1 minute} other{on a step of {minutes} minutes}}.",
+  "@availabilityGranularityGridHint": {
+    "description": "availability: what a grid of minutes means",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "availabilityGranularityFullDayHint": "Full days: each booking covers the whole working day.",
+  "@availabilityGranularityFullDayHint": {
+    "description": "availability: what whole days mean"
+  },
+  "availabilityGranularityHoursHint": "Hours: a booking has an exact start and end; the half days and the full day can still be chosen.",
+  "@availabilityGranularityHoursHint": {
+    "description": "availability: what real hours mean"
   }
 }

@@ -37,6 +37,7 @@ import '../data/supabase_supplier_terms_reader.dart';
 import '../domain/handling_units.dart';
 import '../domain/item_groups.dart';
 import '../domain/item_labels.dart';
+import '../domain/on_hand_by_place.dart';
 import '../domain/stock_code_resolver.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
@@ -72,11 +73,14 @@ final stockOnHandWalkProvider = NotifierProvider.autoDispose
       (filters) => StockWalk<StockOnHandRow>(
         (ref) {
           final queries = ref.read(stockQueriesProvider);
-          return (after) => queries.onHandPage(
-            filters.workspaceId,
-            itemId: filters.itemId,
-            locationId: filters.locationId,
-            after: after,
+          return (after) => readOnHand(
+            (cursor) => queries.onHandPage(
+              filters.workspaceId,
+              itemId: filters.itemId,
+              locationId: filters.locationId,
+              after: cursor,
+            ),
+            after,
           );
         },
       ),

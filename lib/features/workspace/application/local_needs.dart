@@ -9,6 +9,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../domain/configuration_refusal.dart';
 import '../domain/known_business_kind.dart';
 import '../domain/local_setup.dart';
+import '../domain/setup_guide_plan.dart';
 import '../domain/setup_status.dart';
 import '../providers/local_setup_providers.dart';
 import '../providers/workspace_providers.dart';
@@ -63,7 +64,9 @@ Future<({List<LocalSlot> needs, SetupGoal? ready})> stillToDo(
     ...chosen,
     for (final piece in pieces) LocalSlot.goalPiece(piece, route: _routeOf(piece, status)),
   ];
-  return (needs: needs, ready: needs.isEmpty && answer is SetupGoalCan ? goal!.goal : null);
+  // ready is what the guide behind calls ready: no step before the goal is left
+  final ready = status != null && SetupGuidePlan.of(status).ready;
+  return (needs: needs, ready: ready && needs.isEmpty && answer is SetupGoalCan ? goal!.goal : null);
 }
 
 /// Whether [chosen] already names what [piece] asks for.

@@ -100,6 +100,51 @@ void main() {
     );
   });
 
+  /// The guide with its step's screen open over it, under the bar.
+  Future<GoRouter> stepOpen(WidgetTester tester) async {
+    final router = GoRouter(
+      initialLocation: '/setup',
+      routes: [
+        GoRoute(path: '/setup', builder: (_, _) => const SetupGuideScreen()),
+        GoRoute(path: '/editor', builder: (_, _) => const Scaffold(body: Text('editor'))),
+        GoRoute(path: '/money', builder: (_, _) => const Scaffold(body: Text('money'))),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: standardTestOverrides(localSetup: FakeLocalSetupRepository(status: _status)),
+        child: MaterialApp.router(
+          routerConfig: router,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => SetupReturnBar(router: router, child: child!),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('setup-guide-next-places')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('setup-return-bar')), findsOneWidget);
+    return router;
+  }
+
+  testWidgets('leaving the step by the menu takes the bar away', (tester) async {
+    final router = await stepOpen(tester);
+    router.go('/money');
+    await tester.pumpAndSettle();
+    expect(find.text('money'), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-return-bar')), findsNothing);
+  });
+
+  testWidgets('its cross puts the bar away, and the page stays', (tester) async {
+    await stepOpen(tester);
+    await tester.tap(find.byKey(const ValueKey('setup-return-close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('setup-return-bar')), findsNothing);
+    expect(find.text('editor'), findsOneWidget);
+  });
+
   // #2870 — the bar comes and goes without the router noticing: a tree
   // above the navigator that changed shape rebuilt the Router, which
   // restored the stack from the location last reported, so Back from a
@@ -277,7 +322,8 @@ void main() {
       ProviderScope.containerOf(tester.element(find.byType(SetupReturnBar)))
           .read(setupReturnPendingProvider.notifier)
           .set(open: true);
-      GoRouter.of(tester.element(find.byType(Navigator).first)).go('/services');
+      // as a step opens the screen it is done on
+      GoRouter.of(tester.element(find.byType(Navigator).first)).push('/services').ignore();
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('setup-return-bar')), findsOneWidget);
     });

@@ -5,6 +5,7 @@
 // RouteAccess; router.dart composes the list.
 import 'package:go_router/go_router.dart';
 
+import '../../core/navigation/list_detail_route.dart';
 import '../../core/navigation/routes.dart';
 import '../../features/money/presentation/screens/billing_customers_screen.dart';
 import '../../features/money/presentation/screens/customer_groups_screen.dart';
@@ -16,6 +17,7 @@ import '../route_env.dart';
 List<RouteBase> billingCustomerRoutes(RouteEnv env) => [
   GoRoute(
     path: '/money/customers',
+    onExit: leaveRecord,
     redirect: env.guard(
       const RouteAccess(
         features: [WorkspaceFeature.billingCustomers],
@@ -26,6 +28,7 @@ List<RouteBase> billingCustomerRoutes(RouteEnv env) => [
   ),
   GoRoute(
     path: Routes.moneyCustomerGroups,
+    onExit: leaveRecord,
     redirect: env.guard(
       const RouteAccess(
         features: [WorkspaceFeature.billingCustomers],

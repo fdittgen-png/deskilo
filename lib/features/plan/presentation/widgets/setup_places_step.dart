@@ -90,7 +90,7 @@ class _PlacesForm extends StatelessWidget {
         Text(l10n.setupStepHint('places')),
         const SizedBox(height: AppSpacing.md),
         if (levels.isEmpty)
-          Text(l10n.setupPlacesEmpty, key: const ValueKey('setup-places-empty'))
+          Text(libraryOn ? l10n.setupPlacesEmpty : l10n.setupPlacesEmptyEditor, key: const ValueKey('setup-places-empty'))
         else if (sites.isEmpty)
           for (final level in levels) _LevelCard(level, plans[level])
         else
