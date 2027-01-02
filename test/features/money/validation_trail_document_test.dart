@@ -33,11 +33,11 @@ Future<({DemoMoney money, FakeEventRepository events, String id})>
   final money = await seededMoney(matched: false, events: events)
     ..matchPolicyConfigured = true;
   final invoice = money.invoices.single;
-  // The payment is registered, so the invoice page offers its match.
+  // The payment stands on the customer's account, so the invoice page offers its match.
   events.events
       .addAll(registeredPayment('member-1', invoice.totalCents).events);
-  await pumpInvoices(tester, money: money, events: events);
   final payId = money.seedPayment('member-1', invoice.totalCents);
+  await pumpInvoices(tester, money: money, events: events);
   // #3587 R1-d — matched from the invoice page's bottom bar, opened from
   // the home.
   await openInvoice(tester, invoice.id);

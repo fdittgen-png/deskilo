@@ -94,6 +94,7 @@ void main() {
     final money = await seededMoney(matched: false);
     final invoice = money.invoices.single;
     money.invoiceMatchesStore[invoice.id] = partialMatch(invoice.id);
+    money.seedPayment('member-1', 5000);
     await pumpInvoices(
       tester,
       money: money,

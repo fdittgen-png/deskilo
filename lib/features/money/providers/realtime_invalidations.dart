@@ -43,6 +43,7 @@ import 'supplier_providers.dart';
 import 'till_bills_providers.dart' show tillBillsWaitingProvider;
 import 'till_providers.dart' show tillStockProvider;
 import 'till_sales_left_out_providers.dart';
+import 'unassigned_money_provider.dart';
 import 'use_catalogue_providers.dart';
 import 'vat_declaration_providers.dart';
 import 'vies_providers.dart';
@@ -118,6 +119,8 @@ final moneyInvalidations = [
     const ['ledger_entries', 'invoices', 'invoice_matches'],
     [receivedPaymentsProvider, recordedPaymentsPageProvider],
   ),
+  // a payment no invoice has taken keeps its customer's reminders back and offers the match on their invoices
+  InvalidationContribution(const ['ledger_entries'], [unassignedMoneyProvider]),
   // what counts against the limit for small businesses, and that somebody has read what the till changed
   InvalidationContribution(
     // where the law counts money received, a payment moves the turnover: each one, and each refund, writes the match

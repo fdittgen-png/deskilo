@@ -9,9 +9,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/core/share/file_sharer.dart';
 import 'package:deskilo/core/ui/form_sheet.dart';
-import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
@@ -713,8 +713,8 @@ void main() {
       (tester) async {
     final money = await seededMoney(matched: false);
     final invoice = money.invoices.single;
-    // #3587 R1-d — a payment event says money came, but nothing is on the
-    // member's ledger to map it to.
+    // The page offers the match of the payment it read.
+    final payId = money.seedPayment('member-1', invoice.totalCents);
     await pumpInvoices(
       tester,
       money: money,
@@ -723,6 +723,8 @@ void main() {
 
     // Matched from the invoice page's bottom bar, opened from the home.
     await openInvoice(tester, invoice.id);
+    // Meanwhile the payment is gone from the customer's account.
+    money.ledger.removeWhere((e) => e.id == payId);
     await tester.tap(find.byKey(const ValueKey('invoice-page-match')));
     await tester.pumpAndSettle();
 
@@ -989,8 +991,9 @@ void main() {
         money.seedPayment('member-1', invoice.totalCents, description: 'IBAN');
     events.events.addAll(
         registeredPayment('member-1', invoice.totalCents).events);
-    ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)))
-        .invalidate(eventsProvider);
+    // What the live change of the account reads again.
+    final container = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+    invalidationFor('ledger_entries').providers.forEach(container.invalidate);
     await tester.pumpAndSettle();
     // The page now leads with "Match the payment".
     await openInvoice(tester, invoice.id);
@@ -1022,6 +1025,7 @@ void main() {
       'OVERPAYMENT (0067): the dialog offers forced-OK or a credit note '
       '— the credit note lands the excess on the ledger', (tester) async {
     final money = await seededMoney(matched: false);
+    final payId = money.seedPayment('member-1', 20000);
     await pumpInvoices(
       tester,
       money: money,
@@ -1029,7 +1033,6 @@ void main() {
     );
     final invoice = money.invoices.single;
 
-    final payId = money.seedPayment('member-1', 20000);
     // #3587 R1-d — matched from the invoice page's bottom bar, opened from
     // the home.
     await openInvoice(tester, invoice.id);
@@ -1060,6 +1063,7 @@ void main() {
       'UNDERPAYMENT (0067): accepting less REQUIRES a note — the inline '
       'error blocks an empty one', (tester) async {
     final money = await seededMoney(matched: false);
+    final payId = money.seedPayment('member-1', 10000);
     await pumpInvoices(
       tester,
       money: money,
@@ -1067,7 +1071,6 @@ void main() {
     );
     final invoice = money.invoices.single;
 
-    final payId = money.seedPayment('member-1', 10000);
     // #3587 R1-d — matched from the invoice page's bottom bar, opened from
     // the home.
     await openInvoice(tester, invoice.id);
@@ -1099,13 +1102,13 @@ void main() {
     final money = await seededMoney(matched: false)
       ..matchPolicyConfigured = true;
     final invoice = money.invoices.single;
+    final payId = money.seedPayment('member-1', invoice.totalCents);
     await pumpInvoices(
       tester,
       money: money,
       events: registeredPayment('member-1', invoice.totalCents),
     );
 
-    final payId = money.seedPayment('member-1', invoice.totalCents);
     // #3587 R1-d — matched from the invoice page's bottom bar, opened from
     // the home.
     await openInvoice(tester, invoice.id);
