@@ -28,6 +28,8 @@ void main() {
     'myWorkspacesProvider',
     'personalWorkspaceRefsProvider',
     'businessCapacitiesProvider',
+    // the businesses a person has left
+    'myLeftBusinessesProvider',
     'defaultWorkspaceIdProvider',
     'conversationsProvider',
     'conversationMessagesProvider',
