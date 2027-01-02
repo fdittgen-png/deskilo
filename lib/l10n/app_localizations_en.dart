@@ -21826,6 +21826,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventMemberJoinAdmin(String name) {
+    return 'New member: $name, who becomes an administrator';
+  }
+
+  @override
   String eventMemberJoinOf(String name) {
     return 'New member: $name';
   }
@@ -21840,6 +21845,26 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: '$name left.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String eventMemberPauseAsked(String name, String from, String until) {
+    return 'Asked: a pause of the membership of $name from $from until $until.';
+  }
+
+  @override
+  String eventMemberPauseAskedOpen(String name, String from) {
+    return 'Asked: a pause of the membership of $name from $from until it is resumed.';
+  }
+
+  @override
+  String eventMemberPaused(String name, String from, String until) {
+    return 'The membership of $name is paused from $from until $until.';
+  }
+
+  @override
+  String eventMemberPausedOpen(String name, String from) {
+    return 'The membership of $name is paused from $from until it is resumed.';
   }
 
   @override
@@ -31830,6 +31855,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String invitationPlanAgreed(String share) {
+    return 'Your plan: $share, at the price agreed with you';
+  }
+
+  @override
+  String invitationPlanMonth(String share, String amount) {
+    return 'Your plan: $share, $amount a month';
+  }
+
+  @override
   String get invitationReviewButton => 'Review invitation';
 
   @override
@@ -34935,6 +34970,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemPriceNotSold => 'Not sold';
+
+  @override
+  String joinRequestPlanAgreed(String share) {
+    return 'They will be on the plan $share, at the price agreed with them.';
+  }
+
+  @override
+  String joinRequestPlanMonth(String share, String amount) {
+    return 'They will be on the plan $share, $amount a month.';
+  }
 
   @override
   String journalBlocked(String roles) {
@@ -41336,6 +41381,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String memberChangeNewPlan(String plan) {
+    return 'New plan: $plan';
+  }
+
+  @override
+  String memberChangePresentPlan(String plan) {
+    return 'Present plan: $plan';
+  }
+
+  @override
   String get memberCoOwnerChip => 'Co-owner';
 
   @override
@@ -43301,6 +43356,16 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '$left left',
     );
     return '$_temp0 this month: $_temp1, $_temp2';
+  }
+
+  @override
+  String myMembershipPaused(String from, String until) {
+    return 'Your membership is paused from $from until $until.';
+  }
+
+  @override
+  String myMembershipPausedOpen(String from) {
+    return 'Your membership is paused from $from until it is resumed.';
   }
 
   @override
@@ -50476,6 +50541,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Cancels your bookings, deletes your messages there, and clears your profile when nothing else of yours needs it. Accounting records stay under the legal retention, by id, not by name (art. 17).';
 
   @override
+  String privacyEraseLeft(String name) {
+    return 'Erase my data at $name';
+  }
+
+  @override
   String privacyEraseNamed(String business) {
     return 'Leave $business and erase my data';
   }
@@ -50534,6 +50604,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyIntro =>
       'Your data is never tracked or sold, and is readable only by the roles the rules below name; where it is hosted is in this installation\'s privacy notice. These are your rights under the GDPR — each one is a button.';
+
+  @override
+  String get privacyLeftIntro =>
+      'Who has left sees what is kept and can erase it.';
+
+  @override
+  String get privacyLeftTitle => 'Businesses you have left';
 
   @override
   String privacyNoticeController(String name, String contact) {

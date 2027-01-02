@@ -22071,6 +22071,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventMemberJoinAdmin(String name) {
+    return 'Nouveau membre : $name, qui devient administrateur';
+  }
+
+  @override
   String eventMemberJoinOf(String name) {
     return 'Nouveau membre : $name';
   }
@@ -22086,6 +22091,26 @@ class AppLocalizationsFr extends AppLocalizations {
       zero: '$name n’est plus membre.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String eventMemberPauseAsked(String name, String from, String until) {
+    return 'Demandé : une pause de l’adhésion de $name du $from au $until.';
+  }
+
+  @override
+  String eventMemberPauseAskedOpen(String name, String from) {
+    return 'Demandé : une pause de l’adhésion de $name à partir du $from, jusqu’à sa reprise.';
+  }
+
+  @override
+  String eventMemberPaused(String name, String from, String until) {
+    return 'L’adhésion de $name est en pause du $from au $until.';
+  }
+
+  @override
+  String eventMemberPausedOpen(String name, String from) {
+    return 'L’adhésion de $name est en pause à partir du $from, jusqu’à sa reprise.';
   }
 
   @override
@@ -32197,6 +32222,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String invitationPlanAgreed(String share) {
+    return 'Votre formule : $share, au prix convenu avec vous';
+  }
+
+  @override
+  String invitationPlanMonth(String share, String amount) {
+    return 'Votre formule : $share, $amount par mois';
+  }
+
+  @override
   String get invitationReviewButton => 'Vérifier l’invitation';
 
   @override
@@ -35331,6 +35366,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get itemPriceNotSold => 'Non vendu';
+
+  @override
+  String joinRequestPlanAgreed(String share) {
+    return 'La personne aura la formule $share, au prix convenu avec elle.';
+  }
+
+  @override
+  String joinRequestPlanMonth(String share, String amount) {
+    return 'La personne aura la formule $share, $amount par mois.';
+  }
 
   @override
   String journalBlocked(String roles) {
@@ -41807,6 +41852,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String memberChangeNewPlan(String plan) {
+    return 'Nouvelle formule : $plan';
+  }
+
+  @override
+  String memberChangePresentPlan(String plan) {
+    return 'Formule actuelle : $plan';
+  }
+
+  @override
   String get memberCoOwnerChip => 'Copropriétaire';
 
   @override
@@ -43786,6 +43841,16 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '$left restante',
     );
     return '$_temp0 ce mois-ci : $_temp1, $_temp2';
+  }
+
+  @override
+  String myMembershipPaused(String from, String until) {
+    return 'Votre adhésion est en pause du $from au $until.';
+  }
+
+  @override
+  String myMembershipPausedOpen(String from) {
+    return 'Votre adhésion est en pause à partir du $from, jusqu’à sa reprise.';
   }
 
   @override
@@ -51038,6 +51103,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Annule vos réservations, supprime vos messages dans cette entreprise et efface votre profil quand rien d’autre n’en a besoin. Les pièces comptables restent pendant la durée légale, par identifiant, pas par nom (art. 17).';
 
   @override
+  String privacyEraseLeft(String name) {
+    return 'Effacer mes données chez $name';
+  }
+
+  @override
   String privacyEraseNamed(String business) {
     return 'Quitter $business et effacer mes données';
   }
@@ -51096,6 +51166,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get privacyIntro =>
       'Vos données ne sont jamais pistées ni vendues, et ne sont lisibles que par les rôles que les règles ci-dessous nomment ; leur hébergement figure dans la notice de confidentialité de cette installation. Voici vos droits au titre du RGPD — chacun est un bouton.';
+
+  @override
+  String get privacyLeftIntro =>
+      'Qui est parti voit ce qui est conservé et peut l’effacer.';
+
+  @override
+  String get privacyLeftTitle => 'Entreprises que vous avez quittées';
 
   @override
   String privacyNoticeController(String name, String contact) {

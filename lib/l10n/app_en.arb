@@ -29332,6 +29332,15 @@
       }
     }
   },
+  "eventMemberJoinAdmin": "New member: {name}, who becomes an administrator",
+  "@eventMemberJoinAdmin": {
+    "description": "A request to join with the code of an administrator.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "eventMemberJoinOf": "New member: {name}",
   "@eventMemberJoinOf": {
     "description": "Shown as a line in event lines (events): the person who asks to join or was brought in. Placeholders: {name} (String).",
@@ -29349,6 +29358,60 @@
         "type": "int"
       },
       "name": {}
+    }
+  },
+  "eventMemberPauseAsked": "Asked: a pause of the membership of {name} from {from} until {until}.",
+  "@eventMemberPauseAsked": {
+    "description": "A pause that waits for a decision or was refused.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberPauseAskedOpen": "Asked: a pause of the membership of {name} from {from} until it is resumed.",
+  "@eventMemberPauseAskedOpen": {
+    "description": "A pause without a last day that waits for a decision or was refused.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberPaused": "The membership of {name} is paused from {from} until {until}.",
+  "@eventMemberPaused": {
+    "description": "The entry of a pause that applies or is planned.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMemberPausedOpen": "The membership of {name} is paused from {from} until it is resumed.",
+  "@eventMemberPausedOpen": {
+    "description": "The entry of a pause without a last day.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
     }
   },
   "eventMemberRolesLeft": "{actor} left: {roles}. These stay without them.",
@@ -42285,6 +42348,27 @@
       }
     }
   },
+  "invitationPlanAgreed": "Your plan: {share}, at the price agreed with you",
+  "@invitationPlanAgreed": {
+    "description": "Before joining: the plan where a price was agreed with the person.",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationPlanMonth": "Your plan: {share}, {amount} a month",
+  "@invitationPlanMonth": {
+    "description": "Before joining: the plan the person begins with and its price for a month.",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "invitationReviewButton": "Review invitation",
   "@invitationReviewButton": {
     "description": "Shown as a text in onboarding join form (workspace)."
@@ -46311,6 +46395,27 @@
   "itemPriceNotSold": "Not sold",
   "@itemPriceNotSold": {
     "description": "In the place of the price of an item the business does not sell"
+  },
+  "joinRequestPlanAgreed": "They will be on the plan {share}, at the price agreed with them.",
+  "@joinRequestPlanAgreed": {
+    "description": "Under a request to join: the plan where a price was agreed.",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "joinRequestPlanMonth": "They will be on the plan {share}, {amount} a month.",
+  "@joinRequestPlanMonth": {
+    "description": "Under a request to join, for whoever accepts: the plan and its price.",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "journalBlocked": "These kinds of entry have no account yet: {roles}.",
   "@journalBlocked": {
@@ -55133,6 +55238,24 @@
       }
     }
   },
+  "memberChangeNewPlan": "New plan: {plan}",
+  "@memberChangeNewPlan": {
+    "description": "Changing the plan of one person; plan is the share with its price.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "memberChangePresentPlan": "Present plan: {plan}",
+  "@memberChangePresentPlan": {
+    "description": "Changing the plan of one person; plan is the share with its price.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
   "memberCoOwnerChip": "Co-owner",
   "@memberCoOwnerChip": {
     "description": "Members-list chip for an active co-owner"
@@ -57706,6 +57829,27 @@
       },
       "left": {
         "type": "int"
+      }
+    }
+  },
+  "myMembershipPaused": "Your membership is paused from {from} until {until}.",
+  "@myMembershipPaused": {
+    "description": "The member’s own finances: the pause with its days.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "myMembershipPausedOpen": "Your membership is paused from {from} until it is resumed.",
+  "@myMembershipPausedOpen": {
+    "description": "The member’s own finances: a pause without a last day.",
+    "placeholders": {
+      "from": {
+        "type": "String"
       }
     }
   },
@@ -67204,6 +67348,15 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
+  "privacyEraseLeft": "Erase my data at {name}",
+  "@privacyEraseLeft": {
+    "description": "The row that erases the person in a business they have left.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "privacyEraseNamed": "Leave {business} and erase my data",
   "@privacyEraseNamed": {
     "description": "Privacy & data: the row that leaves one business and erases the person's data there; business is its name.",
@@ -67282,6 +67435,14 @@
   "privacyIntro": "Your data is never tracked or sold, and is readable only by the roles the rules below name; where it is hosted is in this installation's privacy notice. These are your rights under the GDPR — each one is a button.",
   "@privacyIntro": {
     "description": "#719 - privacy & data"
+  },
+  "privacyLeftIntro": "Who has left sees what is kept and can erase it.",
+  "@privacyLeftIntro": {
+    "description": "Under the title of the businesses one has left."
+  },
+  "privacyLeftTitle": "Businesses you have left",
+  "@privacyLeftTitle": {
+    "description": "The page of one’s own data: the businesses one has left."
   },
   "privacyNoticeController": "Controller: {name} — {contact}",
   "@privacyNoticeController": {

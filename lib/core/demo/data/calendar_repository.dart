@@ -73,5 +73,9 @@ class FakeCalendarRepository implements CalendarRepository {
   Future<void> eraseMyMembership(String workspaceId) async {
     if (eraseFailure != null) throw eraseFailure!;
     erased = true;
+    onErased?.call(workspaceId);
   }
+
+  /// Told of the business the person was erased in, so that it leaves the list of those they have left.
+  void Function(String workspaceId)? onErased;
 }

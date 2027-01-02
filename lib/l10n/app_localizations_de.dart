@@ -22036,6 +22036,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventMemberJoinAdmin(String name) {
+    return 'Neues Mitglied: $name, mit der Rolle Administrator';
+  }
+
+  @override
   String eventMemberJoinOf(String name) {
     return 'Neues Mitglied: $name';
   }
@@ -22050,6 +22055,26 @@ class AppLocalizationsDe extends AppLocalizations {
       zero: '$name ist ausgetreten.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String eventMemberPauseAsked(String name, String from, String until) {
+    return 'Beantragt: eine Pause der Mitgliedschaft von $name vom $from bis zum $until.';
+  }
+
+  @override
+  String eventMemberPauseAskedOpen(String name, String from) {
+    return 'Beantragt: eine Pause der Mitgliedschaft von $name ab dem $from, bis sie wieder aufgenommen wird.';
+  }
+
+  @override
+  String eventMemberPaused(String name, String from, String until) {
+    return 'Die Mitgliedschaft von $name pausiert vom $from bis zum $until.';
+  }
+
+  @override
+  String eventMemberPausedOpen(String name, String from) {
+    return 'Die Mitgliedschaft von $name pausiert ab dem $from, bis sie wieder aufgenommen wird.';
   }
 
   @override
@@ -32160,6 +32185,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String invitationPlanAgreed(String share) {
+    return 'Ihr Tarif: $share, zum mit Ihnen vereinbarten Preis';
+  }
+
+  @override
+  String invitationPlanMonth(String share, String amount) {
+    return 'Ihr Tarif: $share, $amount im Monat';
+  }
+
+  @override
   String get invitationReviewButton => 'Einladung prüfen';
 
   @override
@@ -35291,6 +35326,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemPriceNotSold => 'Nicht verkauft';
+
+  @override
+  String joinRequestPlanAgreed(String share) {
+    return 'Die Person bekommt den Tarif $share, zum vereinbarten Preis.';
+  }
+
+  @override
+  String joinRequestPlanMonth(String share, String amount) {
+    return 'Die Person bekommt den Tarif $share, $amount im Monat.';
+  }
 
   @override
   String journalBlocked(String roles) {
@@ -41752,6 +41797,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String memberChangeNewPlan(String plan) {
+    return 'Neuer Tarif: $plan';
+  }
+
+  @override
+  String memberChangePresentPlan(String plan) {
+    return 'Jetziger Tarif: $plan';
+  }
+
+  @override
   String get memberCoOwnerChip => 'Mitinhaber';
 
   @override
@@ -43728,6 +43783,16 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '$left übrig',
     );
     return '$_temp0 in diesem Monat: $_temp1, $_temp2';
+  }
+
+  @override
+  String myMembershipPaused(String from, String until) {
+    return 'Ihre Mitgliedschaft pausiert vom $from bis zum $until.';
+  }
+
+  @override
+  String myMembershipPausedOpen(String from) {
+    return 'Ihre Mitgliedschaft pausiert ab dem $from, bis sie wieder aufgenommen wird.';
   }
 
   @override
@@ -50963,6 +51028,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Storniert Ihre Buchungen, löscht Ihre Nachrichten dort und leert Ihr Profil, wenn nichts anderes von Ihnen es braucht. Buchhaltungsbelege bleiben für die gesetzliche Frist, per ID, nicht per Name (Art. 17).';
 
   @override
+  String privacyEraseLeft(String name) {
+    return 'Meine Daten bei $name löschen';
+  }
+
+  @override
   String privacyEraseNamed(String business) {
     return '$business verlassen und meine Daten löschen';
   }
@@ -51021,6 +51091,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get privacyIntro =>
       'Ihre Daten werden nie verfolgt oder verkauft und sind nur für die Rollen lesbar, die die Regeln unten nennen; wo sie gespeichert sind, steht in den Datenschutzhinweisen dieser Installation. Das sind Ihre Rechte nach der DSGVO — jedes ist eine Schaltfläche.';
+
+  @override
+  String get privacyLeftIntro =>
+      'Wer gegangen ist, sieht, was aufbewahrt wird, und kann es löschen.';
+
+  @override
+  String get privacyLeftTitle => 'Betriebe, die Sie verlassen haben';
 
   @override
   String privacyNoticeController(String name, String contact) {

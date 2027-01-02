@@ -10963,8 +10963,13 @@
   "eventLineForSubject": "{line} für {name}",
   "eventLineRepeated": "{line} ×{count}",
   "eventMemberAbsenceLine": "{person} ist nicht da",
+  "eventMemberJoinAdmin": "Neues Mitglied: {name}, mit der Rolle Administrator",
   "eventMemberJoinOf": "Neues Mitglied: {name}",
   "eventMemberLeft": "{count, plural, =0{{name} ist ausgetreten.} one{{name} ist ausgetreten. {count} Buchung stand noch bevor.} other{{name} ist ausgetreten. {count} Buchungen standen noch bevor.}}",
+  "eventMemberPauseAsked": "Beantragt: eine Pause der Mitgliedschaft von {name} vom {from} bis zum {until}.",
+  "eventMemberPauseAskedOpen": "Beantragt: eine Pause der Mitgliedschaft von {name} ab dem {from}, bis sie wieder aufgenommen wird.",
+  "eventMemberPaused": "Die Mitgliedschaft von {name} pausiert vom {from} bis zum {until}.",
+  "eventMemberPausedOpen": "Die Mitgliedschaft von {name} pausiert ab dem {from}, bis sie wieder aufgenommen wird.",
   "eventMemberRolesLeft": "{actor} ist gegangen: {roles}. Diese bleiben ohne die Person.",
   "eventOpenSource": "Einkaufsbeleg öffnen",
   "eventOrderOpenAgain": "Auftrag {number} ist wieder offen",
@@ -15562,6 +15567,8 @@
   "invitationOtherServer": "Diese Einladung gehört zu einem anderen Server: {host}.",
   "invitationPasteButton": "Einfügen",
   "invitationPaused": "Ihre Mitgliedschaft in {workspace} ist pausiert. Nur ein Administrator dort kann sie fortsetzen.",
+  "invitationPlanAgreed": "Ihr Tarif: {share}, zum mit Ihnen vereinbarten Preis",
+  "invitationPlanMonth": "Ihr Tarif: {share}, {amount} im Monat",
   "invitationReviewButton": "Einladung prüfen",
   "invitationReviewTitle": "Vor dem Beitritt prüfen",
   "invitationRevoked": "Dieser Bereichscode wurde ersetzt. Bitten Sie die Person, die ihn geschickt hat, um den aktuellen.",
@@ -17806,6 +17813,8 @@
   "itemKindService": "Eine Leistung: kein Bestand wird geführt",
   "itemPriceFree": "Kostenlos",
   "itemPriceNotSold": "Nicht verkauft",
+  "joinRequestPlanAgreed": "Die Person bekommt den Tarif {share}, zum vereinbarten Preis.",
+  "joinRequestPlanMonth": "Die Person bekommt den Tarif {share}, {amount} im Monat.",
   "journalBlocked": "Diese Buchungsarten haben noch kein Konto: {roles}.",
   "journalBlockedDocuments": "Diese Belege konnten nicht gebucht werden: {documents}",
   "journalFecMissingRate": "Diese Belege lauten auf eine andere Währung als die Buchführung, und für sie ist kein Wechselkurs erfasst; der FEC wurde nicht erstellt: {documents}",
@@ -21118,6 +21127,8 @@
   "memberBeforeTries": "Nach zehn falschen Codes in einer Stunde müssen Sie eine Stunde warten.",
   "memberBeforeWaits": "Der Betrieb muss Sie noch aufnehmen. Bis dahin warten Sie hier wie vor dem Umzug.",
   "memberBookingsNone": "Keine Buchung seit {date}",
+  "memberChangeNewPlan": "Neuer Tarif: {plan}",
+  "memberChangePresentPlan": "Jetziger Tarif: {plan}",
   "memberCoOwnerChip": "Mitinhaber",
   "memberCoOwnerPassiveChip": "Nachfolge",
   "memberContactHeading": "Kontakt",
@@ -21826,6 +21837,8 @@
     "description": "invoicing hub vs my finances"
   },
   "myMembershipAllowance": "{included, plural, one{{included} Halbtag inklusive} other{{included} Halbtage inklusive}} in diesem Monat: {used, plural, one{{used} genutzt} other{{used} genutzt}}, {left, plural, one{{left} übrig} other{{left} übrig}}",
+  "myMembershipPaused": "Ihre Mitgliedschaft pausiert vom {from} bis zum {until}.",
+  "myMembershipPausedOpen": "Ihre Mitgliedschaft pausiert ab dem {from}, bis sie wieder aufgenommen wird.",
   "myMembershipPlanShare": "Ihr Tarif: ein Anteil von {share}",
   "myReservationsActionFailed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
   "myReservationsCancel": "Reservierung stornieren",
@@ -24711,6 +24724,7 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
+  "privacyEraseLeft": "Meine Daten bei {name} löschen",
   "privacyEraseNamed": "{business} verlassen und meine Daten löschen",
   "@privacyEraseNamed": {
     "description": "Privacy & data: the row that leaves one business and erases the person's data there; business is its name.",
@@ -24769,6 +24783,8 @@
   "@privacyIntro": {
     "description": "#719 - privacy & data"
   },
+  "privacyLeftIntro": "Wer gegangen ist, sieht, was aufbewahrt wird, und kann es löschen.",
+  "privacyLeftTitle": "Betriebe, die Sie verlassen haben",
   "privacyNoticeController": "Verantwortlicher: {name} — {contact}",
   "@privacyNoticeController": {
     "description": "#1914 privacy notice: privacyNoticeController",

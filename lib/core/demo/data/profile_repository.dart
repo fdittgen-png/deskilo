@@ -5,6 +5,7 @@ import 'package:deskilo/core/data/media_reference_steps.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/phone/phone_entry.dart';
 import 'package:deskilo/core/privacy/privacy_policy.dart';
+import 'package:deskilo/features/profile/domain/left_business.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/profile/domain/privacy_notice.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
@@ -122,6 +123,12 @@ class FakeProfileRepository implements ProfileRepository {
   /// What else of the person needs their profile when they erase in the business of an id; null where a test says it itself.
   /// It names the other businesses the person is a member of.
   List<String> Function(String workspaceId)? neededElsewhere;
+
+  /// The businesses the person has left and not had erased.
+  final List<LeftBusiness> leftBusinesses = [];
+
+  @override
+  Future<List<LeftBusiness>> fetchMyLeftBusinesses() async => List.of(leftBusinesses);
 
   /// #1915 — what [previewMyErasure] answers.
   ErasurePreview erasurePreview = const ErasurePreview();

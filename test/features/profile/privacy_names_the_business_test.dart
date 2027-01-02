@@ -6,8 +6,10 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/privacy/privacy_policy.dart';
 import 'package:deskilo/features/members/domain/employment_repository.dart';
 import 'package:deskilo/features/members/providers/employment_providers.dart';
+import 'package:deskilo/features/profile/domain/left_business.dart';
 import 'package:deskilo/features/profile/domain/privacy_notice.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
+import 'package:deskilo/features/profile/domain/rights_request.dart';
 import 'package:deskilo/features/profile/presentation/widgets/privacy_erase_tile.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -98,6 +100,7 @@ Future<({_Eraser server, _Notices profile, ProviderContainer app})> _pump(
   bool ownsOpen = false,
   bool businesses = true,
   List<Override> more = const [],
+  List<LeftBusiness> left = const [],
   Size size = const Size(800, 2400),
 }) async {
   final space = businesses
@@ -118,7 +121,8 @@ Future<({_Eraser server, _Notices profile, ProviderContainer app})> _pump(
     space.myMember = _member('ws-1', owner: ownsOpen);
     space.extraMyMemberships.add(_member('ws-2'));
   }
-  final server = _Eraser(), profile = _Notices();
+  final server = _Eraser(), profile = _Notices()..leftBusinesses.addAll(left);
+  server.onErased = (id) => profile.leftBusinesses.removeWhere((business) => business.id == id);
   tester.view
     ..physicalSize = size
     ..devicePixelRatio = 1;
@@ -262,6 +266,25 @@ void main() {
     expect(_key('privacy-policy'), findsOneWidget);
     expect(_key('privacy-erase'), findsNothing);
     expect(_key('privacy-rights-requests'), findsNothing);
+  });
+
+  testWidgets('who has left reads what is kept and erases it, signed in and in no business', (tester) async {
+    final (:server, :profile, app: _) = await _pump(
+      tester,
+      businesses: false,
+      left: const [LeftBusiness(id: 'ws-9', name: 'Loft Sud')],
+    );
+    profile.erasurePreview = const ErasurePreview(retained: [ErasureStore(store: 'invoices', count: 2)]);
+    expect(_key('privacy-left-ws-9'), findsOneWidget);
+    expect(find.descendant(of: _key('privacy-left-ws-9'), matching: _key('erasure-preview')), findsOneWidget);
+    await _tap(tester, 'privacy-erase-left-ws-9');
+    await tester.enterText(_key('privacy-erase-phrase'), 'ERASE');
+    await tester.pumpAndSettle();
+    await tester.tap(_key('privacy-erase-confirm'));
+    await tester.pumpAndSettle();
+    expect(server.asked, ['ws-9']);
+    expect(_key('privacy-left-ws-9'), findsNothing, reason: 'after the erasure it is on the list no more');
+    expect(_key('privacy-policy'), findsOneWidget, reason: 'the person stays where they are');
   });
 
   for (final (width, scale, language, row) in const [

@@ -3,11 +3,13 @@ import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_names.dart';
 import '../../../core/i18n/format_prefs.dart';
 import '../../../core/phone/phone_entry.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../domain/left_business.dart';
 import '../domain/personal_info.dart';
 import '../domain/privacy_notice.dart';
 import '../domain/profile.dart';
@@ -315,6 +317,21 @@ class SupabaseProfileRepository implements ProfileRepository {
           context: 'my_rights_requests',
         ),
     ];
+  }
+
+  @override
+  Future<List<LeftBusiness>> fetchMyLeftBusinesses() async {
+    try {
+      final rows = await _client.rpc<dynamic>('my_left_businesses_v1');
+      return [
+        for (final row in rows is List ? rows : const <Object?>[])
+          if (row is Map) LeftBusiness.fromJson(Map<String, dynamic>.from(row)),
+      ];
+    } on PostgrestException catch (e) {
+      // a server from before this answer: the page names the businesses one belongs to, as it did
+      if (e.code != PgCode.pgrstFunctionNotFound) rethrow;
+      return const [];
+    }
   }
 
   @override

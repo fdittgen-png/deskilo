@@ -21999,6 +21999,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventMemberJoinAdmin(String name) {
+    return 'Nuovo membro: $name, che diventa amministratore';
+  }
+
+  @override
   String eventMemberJoinOf(String name) {
     return 'Nuovo membro: $name';
   }
@@ -22013,6 +22018,26 @@ class AppLocalizationsIt extends AppLocalizations {
       zero: '$name non è più membro.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String eventMemberPauseAsked(String name, String from, String until) {
+    return 'Richiesto: una pausa dell’iscrizione di $name dal $from al $until.';
+  }
+
+  @override
+  String eventMemberPauseAskedOpen(String name, String from) {
+    return 'Richiesto: una pausa dell’iscrizione di $name dal $from, fino alla ripresa.';
+  }
+
+  @override
+  String eventMemberPaused(String name, String from, String until) {
+    return 'L’iscrizione di $name è in pausa dal $from al $until.';
+  }
+
+  @override
+  String eventMemberPausedOpen(String name, String from) {
+    return 'L’iscrizione di $name è in pausa dal $from, fino alla ripresa.';
   }
 
   @override
@@ -32088,6 +32113,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String invitationPlanAgreed(String share) {
+    return 'Il suo piano: $share, al prezzo concordato con lei';
+  }
+
+  @override
+  String invitationPlanMonth(String share, String amount) {
+    return 'Il suo piano: $share, $amount al mese';
+  }
+
+  @override
   String get invitationReviewButton => 'Controlla l’invito';
 
   @override
@@ -35223,6 +35258,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get itemPriceNotSold => 'Non in vendita';
+
+  @override
+  String joinRequestPlanAgreed(String share) {
+    return 'La persona avrà il piano $share, al prezzo concordato con lei.';
+  }
+
+  @override
+  String joinRequestPlanMonth(String share, String amount) {
+    return 'La persona avrà il piano $share, $amount al mese.';
+  }
 
   @override
   String journalBlocked(String roles) {
@@ -41685,6 +41730,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String memberChangeNewPlan(String plan) {
+    return 'Nuovo piano: $plan';
+  }
+
+  @override
+  String memberChangePresentPlan(String plan) {
+    return 'Piano attuale: $plan';
+  }
+
+  @override
   String get memberCoOwnerChip => 'Comproprietario';
 
   @override
@@ -43667,6 +43722,16 @@ class AppLocalizationsIt extends AppLocalizations {
       one: '$left rimasta',
     );
     return '$_temp0 questo mese: $_temp1, $_temp2';
+  }
+
+  @override
+  String myMembershipPaused(String from, String until) {
+    return 'La sua iscrizione è in pausa dal $from al $until.';
+  }
+
+  @override
+  String myMembershipPausedOpen(String from) {
+    return 'La sua iscrizione è in pausa dal $from, fino alla ripresa.';
   }
 
   @override
@@ -50895,6 +50960,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Annulla le sue prenotazioni, elimina i suoi messaggi in quell’attività e cancella il suo profilo quando nient’altro ne ha bisogno. I documenti contabili restano per la conservazione legale, per id, non per nome (art. 17).';
 
   @override
+  String privacyEraseLeft(String name) {
+    return 'Cancella i miei dati presso $name';
+  }
+
+  @override
   String privacyEraseNamed(String business) {
     return 'Lasciare $business e cancellare i miei dati';
   }
@@ -50953,6 +51023,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get privacyIntro =>
       'I suoi dati non vengono mai tracciati né venduti e sono leggibili solo dai ruoli indicati dalle regole qui sotto; dove sono ospitati è indicato nell\'informativa privacy di questa installazione. Questi sono i suoi diritti secondo il GDPR — ognuno è un pulsante.';
+
+  @override
+  String get privacyLeftIntro =>
+      'Chi è andato via vede ciò che è conservato e può cancellarlo.';
+
+  @override
+  String get privacyLeftTitle => 'Attività che ha lasciato';
 
   @override
   String privacyNoticeController(String name, String contact) {

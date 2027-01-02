@@ -10963,8 +10963,13 @@
   "eventLineForSubject": "{line} per {name}",
   "eventLineRepeated": "{line} ×{count}",
   "eventMemberAbsenceLine": "{person} sarà assente",
+  "eventMemberJoinAdmin": "Nuovo membro: {name}, che diventa amministratore",
   "eventMemberJoinOf": "Nuovo membro: {name}",
   "eventMemberLeft": "{count, plural, =0{{name} non è più membro.} one{{name} non è più membro. Restava {count} prenotazione futura.} other{{name} non è più membro. Restavano {count} prenotazioni future.}}",
+  "eventMemberPauseAsked": "Richiesto: una pausa dell’iscrizione di {name} dal {from} al {until}.",
+  "eventMemberPauseAskedOpen": "Richiesto: una pausa dell’iscrizione di {name} dal {from}, fino alla ripresa.",
+  "eventMemberPaused": "L’iscrizione di {name} è in pausa dal {from} al {until}.",
+  "eventMemberPausedOpen": "L’iscrizione di {name} è in pausa dal {from}, fino alla ripresa.",
   "eventMemberRolesLeft": "{actor} se n'è andato: {roles}. Restano senza questa persona.",
   "eventOpenSource": "Apri il documento di acquisto",
   "eventOrderOpenAgain": "L’ordine {number} è di nuovo aperto",
@@ -15562,6 +15567,8 @@
   "invitationOtherServer": "Questo invito è per un altro server: {host}.",
   "invitationPasteButton": "Incolla",
   "invitationPaused": "La sua adesione a {workspace} è sospesa. Solo un amministratore dello spazio può riprenderla.",
+  "invitationPlanAgreed": "Il suo piano: {share}, al prezzo concordato con lei",
+  "invitationPlanMonth": "Il suo piano: {share}, {amount} al mese",
   "invitationReviewButton": "Controlla l’invito",
   "invitationReviewTitle": "Controlli prima di aderire",
   "invitationRevoked": "Questo codice dello spazio è stato sostituito. Chieda quello attuale a chi gliel’ha inviato.",
@@ -17806,6 +17813,8 @@
   "itemKindService": "Un servizio: nessuna giacenza è gestita",
   "itemPriceFree": "Gratuito",
   "itemPriceNotSold": "Non in vendita",
+  "joinRequestPlanAgreed": "La persona avrà il piano {share}, al prezzo concordato con lei.",
+  "joinRequestPlanMonth": "La persona avrà il piano {share}, {amount} al mese.",
   "journalBlocked": "Questi tipi di scrittura non hanno ancora un conto: {roles}.",
   "journalBlockedDocuments": "Questi documenti non sono stati registrati: {documents}",
   "journalFecMissingRate": "Questi documenti sono in una valuta diversa da quella della contabilità e non hanno un tasso di cambio registrato; il FEC non è stato generato: {documents}",
@@ -21118,6 +21127,8 @@
   "memberBeforeTries": "Dopo dieci codici sbagliati in un’ora deve aspettare un’ora.",
   "memberBeforeWaits": "L’attività deve ancora ammetterla. Fino ad allora attende qui come prima del trasferimento.",
   "memberBookingsNone": "Nessuna prenotazione dal {date}",
+  "memberChangeNewPlan": "Nuovo piano: {plan}",
+  "memberChangePresentPlan": "Piano attuale: {plan}",
   "memberCoOwnerChip": "Comproprietario",
   "memberCoOwnerPassiveChip": "Successore",
   "memberContactHeading": "Contatti",
@@ -21826,6 +21837,8 @@
     "description": "invoicing hub vs my finances"
   },
   "myMembershipAllowance": "{included, plural, one{{included} mezza giornata inclusa} other{{included} mezze giornate incluse}} questo mese: {used, plural, one{{used} usata} other{{used} usate}}, {left, plural, one{{left} rimasta} other{{left} rimaste}}",
+  "myMembershipPaused": "La sua iscrizione è in pausa dal {from} al {until}.",
+  "myMembershipPausedOpen": "La sua iscrizione è in pausa dal {from}, fino alla ripresa.",
   "myMembershipPlanShare": "Il suo piano: una quota del {share}",
   "myReservationsActionFailed": "Non è stato possibile farlo. Riprovi tra un momento.",
   "myReservationsCancel": "Annulla la prenotazione",
@@ -24711,6 +24724,7 @@
   "@privacyEraseHint": {
     "description": "#719 - privacy & data"
   },
+  "privacyEraseLeft": "Cancella i miei dati presso {name}",
   "privacyEraseNamed": "Lasciare {business} e cancellare i miei dati",
   "@privacyEraseNamed": {
     "description": "Privacy & data: the row that leaves one business and erases the person's data there; business is its name.",
@@ -24769,6 +24783,8 @@
   "@privacyIntro": {
     "description": "#719 - privacy & data"
   },
+  "privacyLeftIntro": "Chi è andato via vede ciò che è conservato e può cancellarlo.",
+  "privacyLeftTitle": "Attività che ha lasciato",
   "privacyNoticeController": "Titolare del trattamento: {name} — {contact}",
   "@privacyNoticeController": {
     "description": "#1914 privacy notice: privacyNoticeController",

@@ -13,6 +13,7 @@ import '../../../../core/links/external_hosts.dart';
 import '../../../../core/links/link_launcher.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/share/file_sharer.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -25,6 +26,8 @@ import '../../../calendar/presentation/widgets/access_sheet.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/rights_requests.dart';
+import '../../providers/profile_providers.dart';
+import '../widgets/left_business_data.dart';
 import '../widgets/privacy_choice_tiles.dart';
 import '../widgets/privacy_erase_tile.dart';
 import '../widgets/rights_requests_tile.dart';
@@ -150,7 +153,31 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
             ),
           ],
         ),
+      ?_left(),
     ];
+  }
+
+  /// The businesses the person has left, each with what it keeps and the erasure; null without one. A list that could not be
+  /// read says so, as somebody's right to an erasure stands behind it.
+  PageSection? _left() {
+    final l10n = context.l10n;
+    final left = ref.watch(myLeftBusinessesProvider);
+    if (!left.hasError && (left.settled ?? const []).isEmpty) return null; // empty-ok: nothing is said before the list is read
+    return PageSection(
+      id: 'left',
+      title: l10n.privacyLeftTitle,
+      description: l10n.privacyLeftIntro,
+      children: [
+        AsyncReadBody.part(
+          value: left,
+          onRetry: () => ref.invalidate(myLeftBusinessesProvider),
+          data: (list) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [for (final business in list) LeftBusinessData(business: business)],
+          ),
+        ),
+      ],
+    );
   }
 
   /// The page about the one business that is open.
@@ -194,6 +221,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
           if (open != null) SpaceNoticeTile(workspaceId: open.id),
         ],
       ),
+      if (widget.place == PrivacyPlace.apart) ?_left(),
       PageSection(
         id: 'device',
         title: l10n.privacySectionDevice,

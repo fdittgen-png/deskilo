@@ -26,13 +26,16 @@ import 'erasure_preview_view.dart';
 
 /// The row that leaves the business [id] and erases the person's data there: closed for its owner, who hands it over first.
 class PrivacyEraseTile extends ConsumerStatefulWidget {
-  const PrivacyEraseTile({super.key, required this.id, required this.name});
+  const PrivacyEraseTile({super.key, required this.id, required this.name, this.left = false});
 
   /// The business the request goes to, whichever one is open.
   final String id;
 
   /// What the row and the question call it.
   final String name;
+
+  /// Whether the person has left it already: the erasure then changes nothing about where they are in the app.
+  final bool left;
 
   @override
   ConsumerState<PrivacyEraseTile> createState() => _PrivacyEraseTileState();
@@ -52,12 +55,16 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
     // Closed until the ownership is read. A read that failed takes nobody's right away: the server refuses an owner.
     final closed = owns.value ?? owns.isLoading;
     return ListTile(
-      key: const ValueKey('privacy-erase'),
+      key: ValueKey(widget.left ? 'privacy-erase-left-${widget.id}' : 'privacy-erase'),
       leading: RowSign(Icons.person_remove_outlined, color: error),
       // #1185 — the destructive row keeps its error colour AND the help symbol where the other rows have theirs
-      title: Text(l10n.privacyEraseNamed(widget.name), style: TextStyle(color: error)),
+      title: Text(
+        widget.left ? l10n.privacyEraseLeft(widget.name) : l10n.privacyEraseNamed(widget.name),
+        style: TextStyle(color: error),
+      ),
       trailing: HelpColumn(topic: l10n.helpHintPrivacyTopic, anchor: HelpAnchor.privacyErase),
-      subtitle: Text(isOwner ? l10n.privacyEraseOwner : l10n.privacyEraseHint),
+      // who has left ends no membership any more: the row says all of it
+      subtitle: widget.left ? null : Text(isOwner ? l10n.privacyEraseOwner : l10n.privacyEraseHint),
       enabled: !closed,
       onTap: closed || _busy ? null : _erase,
     );
@@ -80,7 +87,7 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
   Future<void> _ask() async {
     final l10n = context.l10n;
     // Held for the whole act: another choice on the page meanwhile changes neither the question nor the request.
-    final PrivacyEraseTile(:id, :name) = widget;
+    final PrivacyEraseTile(:id, :name, :left) = widget;
     // #1915 — say what goes and what stays before anything is asked.
     final preview = await previewErasureOrNull(ref, id);
     if (!mounted) return;
@@ -93,7 +100,7 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
     );
     if (confirmed != true || !mounted) return;
     // Asked before the request: afterwards the lists no longer name the business.
-    final stays = ref.read(goesOnAfterLeavingProvider(id));
+    final stays = left || ref.read(goesOnAfterLeavingProvider(id));
     final erase = prepareErasure(ref, id), lists = SavedTables(ref, const ['members', 'workspaces']);
     final ok = await runGuarded(
       context,
@@ -106,6 +113,7 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
     // Read again even if the page was closed meanwhile: the business they left stands on no list.
     if (stays) unawaited(lists.refresh());
     if (!mounted) return;
+    if (left) ref.invalidate(myLeftBusinessesProvider);
     AppSnack.success(context, l10n.privacyErasedIn(name));
     if (stays) return;
     await signOutAndForget(ref);

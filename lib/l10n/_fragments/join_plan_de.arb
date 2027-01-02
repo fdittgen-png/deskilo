@@ -1,0 +1,19 @@
+{
+  "@@locale": "de",
+  "invitationPlanMonth": "Ihr Tarif: {share}, {amount} im Monat",
+  "invitationPlanAgreed": "Ihr Tarif: {share}, zum mit Ihnen vereinbarten Preis",
+  "joinRequestPlanMonth": "Die Person bekommt den Tarif {share}, {amount} im Monat.",
+  "joinRequestPlanAgreed": "Die Person bekommt den Tarif {share}, zum vereinbarten Preis.",
+  "eventMemberJoinAdmin": "Neues Mitglied: {name}, mit der Rolle Administrator",
+  "eventMemberPaused": "Die Mitgliedschaft von {name} pausiert vom {from} bis zum {until}.",
+  "eventMemberPausedOpen": "Die Mitgliedschaft von {name} pausiert ab dem {from}, bis sie wieder aufgenommen wird.",
+  "eventMemberPauseAsked": "Beantragt: eine Pause der Mitgliedschaft von {name} vom {from} bis zum {until}.",
+  "eventMemberPauseAskedOpen": "Beantragt: eine Pause der Mitgliedschaft von {name} ab dem {from}, bis sie wieder aufgenommen wird.",
+  "myMembershipPaused": "Ihre Mitgliedschaft pausiert vom {from} bis zum {until}.",
+  "myMembershipPausedOpen": "Ihre Mitgliedschaft pausiert ab dem {from}, bis sie wieder aufgenommen wird.",
+  "memberChangePresentPlan": "Jetziger Tarif: {plan}",
+  "memberChangeNewPlan": "Neuer Tarif: {plan}",
+  "privacyLeftTitle": "Betriebe, die Sie verlassen haben",
+  "privacyLeftIntro": "Wer gegangen ist, sieht, was aufbewahrt wird, und kann es löschen.",
+  "privacyEraseLeft": "Meine Daten bei {name} löschen"
+}

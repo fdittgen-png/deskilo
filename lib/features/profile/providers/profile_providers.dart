@@ -17,6 +17,7 @@ import '../application/my_profile_edits.dart';
 import '../application/privacy_record_commands.dart';
 import '../data/supabase_privacy_record_repository.dart';
 import '../data/supabase_profile_repository.dart';
+import '../domain/left_business.dart';
 import '../domain/member_monogram.dart';
 import '../domain/privacy_notice.dart';
 import '../domain/privacy_records.dart';
@@ -95,6 +96,18 @@ final goesOnAfterLeavingProvider = Provider.autoDispose.family<bool, String>((re
   if (now.value case final open?) return open.id != id;
   return ref.watch(myWorkspacesProvider).value?.any((w) => w.id != id) ?? false;
 }, name: 'goesOnAfterLeavingProvider');
+
+/// The businesses the person has left and that still keep something about them.
+final myLeftBusinessesProvider = FutureProvider.autoDispose<List<LeftBusiness>>((ref) async {
+  if (ref.watch(authStateProvider).value == null) return const [];
+  return ref.watch(profileRepositoryProvider).fetchMyLeftBusinesses();
+}, name: 'myLeftBusinessesProvider');
+
+/// What erasing the person in the business of an id would remove, and what it keeps until when.
+final myErasureInProvider = FutureProvider.autoDispose.family<ErasurePreview, String>(
+  (ref, id) => ref.watch(profileRepositoryOfProvider(id)).previewMyErasure(id),
+  name: 'myErasureInProvider',
+);
 
 /// #1915 — my rights requests, newest first.
 @riverpod

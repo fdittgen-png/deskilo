@@ -32525,6 +32525,12 @@ abstract class AppLocalizations {
   /// **'{person} will be away'**
   String eventMemberAbsenceLine(String person);
 
+  /// A request to join with the code of an administrator.
+  ///
+  /// In en, this message translates to:
+  /// **'New member: {name}, who becomes an administrator'**
+  String eventMemberJoinAdmin(String name);
+
   /// Shown as a line in event lines (events): the person who asks to join or was brought in. Placeholders: {name} (String).
   ///
   /// In en, this message translates to:
@@ -32536,6 +32542,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{{name} left.} one{{name} left. {count} booking was still ahead.} other{{name} left. {count} bookings were still ahead.}}'**
   String eventMemberLeft(int count, Object name);
+
+  /// A pause that waits for a decision or was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked: a pause of the membership of {name} from {from} until {until}.'**
+  String eventMemberPauseAsked(String name, String from, String until);
+
+  /// A pause without a last day that waits for a decision or was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked: a pause of the membership of {name} from {from} until it is resumed.'**
+  String eventMemberPauseAskedOpen(String name, String from);
+
+  /// The entry of a pause that applies or is planned.
+  ///
+  /// In en, this message translates to:
+  /// **'The membership of {name} is paused from {from} until {until}.'**
+  String eventMemberPaused(String name, String from, String until);
+
+  /// The entry of a pause without a last day.
+  ///
+  /// In en, this message translates to:
+  /// **'The membership of {name} is paused from {from} until it is resumed.'**
+  String eventMemberPausedOpen(String name, String from);
 
   /// #3855/#4690 the events feed
   ///
@@ -47720,6 +47750,18 @@ abstract class AppLocalizations {
   /// **'Your membership in {workspace} is paused. Only an administrator there can resume it.'**
   String invitationPaused(String workspace);
 
+  /// Before joining: the plan where a price was agreed with the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan: {share}, at the price agreed with you'**
+  String invitationPlanAgreed(String share);
+
+  /// Before joining: the plan the person begins with and its price for a month.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan: {share}, {amount} a month'**
+  String invitationPlanMonth(String share, String amount);
+
   /// Shown as a text in onboarding join form (workspace).
   ///
   /// In en, this message translates to:
@@ -52355,6 +52397,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not sold'**
   String get itemPriceNotSold;
+
+  /// Under a request to join: the plan where a price was agreed.
+  ///
+  /// In en, this message translates to:
+  /// **'They will be on the plan {share}, at the price agreed with them.'**
+  String joinRequestPlanAgreed(String share);
+
+  /// Under a request to join, for whoever accepts: the plan and its price.
+  ///
+  /// In en, this message translates to:
+  /// **'They will be on the plan {share}, {amount} a month.'**
+  String joinRequestPlanMonth(String share, String amount);
 
   /// Journal export (#2370): roles the posting engine could not resolve
   ///
@@ -62392,6 +62446,18 @@ abstract class AppLocalizations {
   /// **'No booking since {date}'**
   String memberBookingsNone(String date);
 
+  /// Changing the plan of one person; plan is the share with its price.
+  ///
+  /// In en, this message translates to:
+  /// **'New plan: {plan}'**
+  String memberChangeNewPlan(String plan);
+
+  /// Changing the plan of one person; plan is the share with its price.
+  ///
+  /// In en, this message translates to:
+  /// **'Present plan: {plan}'**
+  String memberChangePresentPlan(String plan);
+
   /// Members-list chip for an active co-owner
   ///
   /// In en, this message translates to:
@@ -65253,6 +65319,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{included, plural, one{{included} half-day included} other{{included} half-days included}} this month: {used, plural, one{{used} used} other{{used} used}}, {left, plural, one{{left} left} other{{left} left}}'**
   String myMembershipAllowance(int included, int used, int left);
+
+  /// The member’s own finances: the pause with its days.
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership is paused from {from} until {until}.'**
+  String myMembershipPaused(String from, String until);
+
+  /// The member’s own finances: a pause without a last day.
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership is paused from {from} until it is resumed.'**
+  String myMembershipPausedOpen(String from);
 
   /// #4844 Settings, My membership: the member's plan as their subscription share, no amounts
   ///
@@ -76049,6 +76127,12 @@ abstract class AppLocalizations {
   /// **'Cancels your bookings, deletes your messages there, and clears your profile when nothing else of yours needs it. Accounting records stay under the legal retention, by id, not by name (art. 17).'**
   String get privacyEraseHint;
 
+  /// The row that erases the person in a business they have left.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase my data at {name}'**
+  String privacyEraseLeft(String name);
+
   /// Privacy & data: the row that leaves one business and erases the person's data there; business is its name.
   ///
   /// In en, this message translates to:
@@ -76144,6 +76228,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your data is never tracked or sold, and is readable only by the roles the rules below name; where it is hosted is in this installation\'s privacy notice. These are your rights under the GDPR — each one is a button.'**
   String get privacyIntro;
+
+  /// Under the title of the businesses one has left.
+  ///
+  /// In en, this message translates to:
+  /// **'Who has left sees what is kept and can erase it.'**
+  String get privacyLeftIntro;
+
+  /// The page of one’s own data: the businesses one has left.
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses you have left'**
+  String get privacyLeftTitle;
 
   /// #1914 privacy notice: privacyNoticeController
   ///

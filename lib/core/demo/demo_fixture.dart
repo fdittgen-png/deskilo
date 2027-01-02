@@ -13,6 +13,7 @@
 //     any real person reaches this file, and none ever may;
 //   * **it is a production-looking workspace**, because a visitor should
 //     see what the product looks like in use, not a development strip.
+import '../../features/profile/domain/left_business.dart';
 import '../../features/profile/domain/profile.dart';
 import '../../features/workspace/domain/bi_saved_view.dart';
 import 'data/accessory_repository.dart';
@@ -507,6 +508,7 @@ class DemoFixture implements DemoSpaceParts {
     // so Settings shows that person's own name and contact block
     // instead of the first member's (#1514).
     profiles.myUserId = persona.userId;
+    calendar.onErased = (id) => profiles.leftBusinesses.removeWhere((business) => business.id == id);
     auth.signInAs(persona.userId);
   }
 }
@@ -524,6 +526,8 @@ FakeProfileRepository _profilesForSpaces(DemoListings spaces, DateTime today, Fa
         ...demoCityProfiles(listing.workspaces, city.prefix),
       ...demoCityProfiles(spaces.practice.workspaces, 'practice'),
     ])
+    // a business the person was a member of once: the page of their own data still names it
+    ..leftBusinesses.add(const LeftBusiness(id: 'ws-left', name: 'Atelier Nord'))
     ..neededElsewhere = (left) => [
       for (final other in mine.workspaces)
         if (other.id != left) other.name,

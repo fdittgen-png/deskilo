@@ -1,0 +1,19 @@
+{
+  "@@locale": "it",
+  "invitationPlanMonth": "Il suo piano: {share}, {amount} al mese",
+  "invitationPlanAgreed": "Il suo piano: {share}, al prezzo concordato con lei",
+  "joinRequestPlanMonth": "La persona avrà il piano {share}, {amount} al mese.",
+  "joinRequestPlanAgreed": "La persona avrà il piano {share}, al prezzo concordato con lei.",
+  "eventMemberJoinAdmin": "Nuovo membro: {name}, che diventa amministratore",
+  "eventMemberPaused": "L’iscrizione di {name} è in pausa dal {from} al {until}.",
+  "eventMemberPausedOpen": "L’iscrizione di {name} è in pausa dal {from}, fino alla ripresa.",
+  "eventMemberPauseAsked": "Richiesto: una pausa dell’iscrizione di {name} dal {from} al {until}.",
+  "eventMemberPauseAskedOpen": "Richiesto: una pausa dell’iscrizione di {name} dal {from}, fino alla ripresa.",
+  "myMembershipPaused": "La sua iscrizione è in pausa dal {from} al {until}.",
+  "myMembershipPausedOpen": "La sua iscrizione è in pausa dal {from}, fino alla ripresa.",
+  "memberChangePresentPlan": "Piano attuale: {plan}",
+  "memberChangeNewPlan": "Nuovo piano: {plan}",
+  "privacyLeftTitle": "Attività che ha lasciato",
+  "privacyLeftIntro": "Chi è andato via vede ciò che è conservato e può cancellarlo.",
+  "privacyEraseLeft": "Cancella i miei dati presso {name}"
+}
