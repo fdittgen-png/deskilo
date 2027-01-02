@@ -7013,7 +7013,7 @@ Sus bonos, clases de prueba, sesiones sueltas y abonos en el negocio en el que e
 
 1. Abra **Clases** y toque **Mis bonos y abonos**, o elíjalo en el menú de los tres puntos de [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/me/data?view=finances).
 2. Cada bono muestra las sesiones que quedan de las vendidas y el día hasta el que es válido; un abono con cupo muestra las sesiones usadas esta semana o este mes.
-3. En **Abonos mensuales**, cada uno muestra su precio al mes, el próximo mes facturado y el día en que una pausa, una cancelación o un fin tiene efecto.
+3. En **Abonos mensuales**, cada uno muestra su precio al mes, el mes en curso, el próximo mes facturado y el día en que una pausa, una cancelación o un fin tiene efecto. **Terminar el abono** lo termina con el mes en curso, sin dar un motivo; la pregunta indica el último día.
 
 **Conviene saber**
 
@@ -7353,7 +7353,7 @@ También se encuentra a quien hasta ahora solo ha recibido una factura cuando us
 1. Abra **Clientes** desde el menú, en el grupo del estudio.
 2. Escriba parte de un nombre en el filtro para encontrar a alguien, o toque **Tiene algo** para quedarse con quienes tienen un bono o una membresía ahora.
 3. Toque el encabezado de una columna para ordenar por ella: **Hasta** pone arriba lo que termina primero.
-4. Para vender antes de cualquier reserva, toque **Vender un bono**. Escriba el nombre del cliente y selecciónelo, elija el producto (cada uno muestra su precio con IVA y lo que da) y toque **Vender un bono**. Se emite la factura, y el bono cuenta en cuanto se paga.
+4. Para vender antes de cualquier reserva, toque **Vender un bono**. Escriba el nombre del cliente y selecciónelo, elija el producto (cada uno muestra su precio con IVA y lo que da) y toque **Vender un bono**. Se emite la factura, y el bono cuenta en cuanto se paga. Un abono con precio se vende por meses: elija si empieza hoy o el primer día del mes siguiente, y lea qué días cubre el primer precio.
 5. Para una persona nueva, toque **Nuevo cliente** (en un teléfono, bajo ⋮) y reserve su primera clase o cita. Después está en la lista y puede venderle un bono.
 6. Para su factura, abra a la persona y toque **Dirección y datos fiscales**: se abre el formulario de la ficha que ya tiene. Quien tiene una cuenta mantiene ambos en su propio perfil, y la página lo dice.
 
@@ -7361,6 +7361,7 @@ También se encuentra a quien hasta ahora solo ha recibido una factura cuando us
 
 - El personal con **Gestionar reservas de otros** o **Gestionar servicios y paquetes** ve a todos los clientes: una persona aparece en cuanto está reservada en una sesión o tiene algo. En **Tiene**, un bono muestra las sesiones restantes, uno congelado el día en que termina la congelación, y uno vendido y aún no pagado lo indica.
 - Un profesional con **Ver las listas de asistencia de las clases**, **Registrar la asistencia a las clases** o **Reservar citas para mis clientes** ve solo a sus propios clientes, con su última visita con él. No ve nada de lo que tiene un cliente, ni cancelaciones tardías ni ausencias.
+- En la página de un cliente, cada abono mensual muestra el mes en curso y el siguiente; quien puede emitir facturas lo termina allí con **Terminar el abono**, y la pregunta indica el último día.
 - La columna **Pendiente** y el filtro **Con importe pendiente** solo aparecen para quien tiene **Ver las finanzas del espacio** o **Emitir facturas y conciliar pagos**. Cada moneda va en su propia línea; los importes en dos monedas nunca se suman.
 - Si falta un producto, créelo desde la venta con **Nuevo bono o membresía**, si puede gestionar los servicios. Una venta emite una factura: mientras las facturas a clientes estén desactivadas, se rechaza y lo dice. También se rechaza mientras los datos del negocio para las facturas estén incompletos, y nombra lo que falta. Si se corta la conexión, toque **Vender un bono** otra vez: se vende una sola vez.
 - Quien gestiona la facturación encuentra también **Válido enseguida, pagado más tarde** en la venta. Úselo cuando factura primero y cobra después, por ejemplo a una empresa a fin de mes: el bono cuenta desde el día de la venta, su factura queda pendiente y el motivo que indique se guarda con el bono. Déjelo desactivado cuando la persona paga ahora o en línea: el bono cuenta entonces una vez pagado.

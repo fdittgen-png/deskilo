@@ -6700,7 +6700,7 @@ I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in
 
 1. Apra **Lezioni** e tocchi **I miei carnet e abbonamenti**, oppure lo scelga nel menu a tre puntini di [Le mie finanze](app:/me/data?view=finances).
 2. Ogni carnet mostra le lezioni rimaste su quelle vendute e il giorno fino al quale è valido; un abbonamento con una quota mostra le lezioni usate questa settimana o questo mese.
-3. In **Abbonamenti mensili**, ciascuno mostra il prezzo al mese, il prossimo mese fatturato e il giorno in cui una sospensione, una disdetta o una fine ha effetto.
+3. In **Abbonamenti mensili**, ciascuno mostra il prezzo al mese, il mese in corso, il prossimo mese fatturato e il giorno in cui una sospensione, una disdetta o una fine ha effetto. **Terminare l'abbonamento** lo chiude con il mese in corso, senza dare un motivo; la domanda indica l'ultimo giorno.
 
 **Da sapere**
 
@@ -7028,7 +7028,7 @@ Anche chi finora ha ricevuto solo una fattura viene trovato quando Lei prenota o
 1. Apra **Clienti** dal menu, nel gruppo dello studio.
 2. Scriva parte di un nome nel filtro per trovare qualcuno, oppure tocchi **Possiede qualcosa** per tenere chi possiede ora un carnet o un abbonamento.
 3. Tocchi l'intestazione di una colonna per ordinare: **Fino al** mette in alto ciò che finisce per primo.
-4. Per vendere prima di qualsiasi prenotazione, tocchi **Vendere una tessera**. Scriva il nome del cliente e lo scelga, scelga il prodotto (ognuno mostra il prezzo con IVA e ciò che offre) e tocchi **Vendere una tessera**. La fattura viene emessa, e la tessera vale appena è pagata.
+4. Per vendere prima di qualsiasi prenotazione, tocchi **Vendere una tessera**. Scriva il nome del cliente e lo scelga, scelga il prodotto (ognuno mostra il prezzo con IVA e ciò che offre) e tocchi **Vendere una tessera**. La fattura viene emessa, e la tessera vale appena è pagata. Un abbonamento con un prezzo si vende al mese: scelga se comincia oggi o il primo del mese successivo, e legga quali giorni copre il primo prezzo.
 5. Per una persona nuova, tocchi **Nuovo cliente** (su un telefono, sotto ⋮) e prenoti la sua prima lezione o il suo primo appuntamento. Poi è nell'elenco, e può venderle una tessera.
 6. Per la fattura, apra la persona e tocchi **Indirizzo e dati fiscali**: si apre il modulo della scheda che ha già. Chi ha un account tiene entrambi nel proprio profilo, e la pagina lo dice.
 
@@ -7036,6 +7036,7 @@ Anche chi finora ha ricevuto solo una fattura viene trovato quando Lei prenota o
 
 - Il personale con **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti** vede tutti i clienti: una persona compare appena è prenotata a una sessione o possiede qualcosa. In **Possiede**, un carnet mostra le sessioni rimaste, uno sospeso il giorno in cui finisce la sospensione, e uno venduto e non ancora pagato lo dice.
 - Un professionista con **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** o **Prenotare appuntamenti per i miei clienti** vede solo i propri clienti, con la loro ultima visita con lui. Non vede nulla di ciò che un cliente possiede, né cancellazioni tardive né assenze.
+- Nella pagina di un cliente, ogni abbonamento mensile mostra il mese in corso e il successivo; chi può emettere fatture lo chiude lì con **Terminare l'abbonamento**, e la domanda indica l'ultimo giorno.
 - La colonna **Da pagare** e il filtro **Con importo aperto** compaiono solo per chi ha **Consultare le finanze dello spazio** o **Emettere fatture e riconciliare pagamenti**. Ogni valuta ha la sua riga; importi in due valute non vengono mai sommati.
 - Un prodotto che manca si crea dalla vendita con **Nuovo carnet o abbonamento**, se può gestire i servizi. Una vendita emette una fattura: finché le fatture ai clienti sono disattivate, viene rifiutata e lo dice. Viene rifiutata anche finché i dati dell'attività per le fatture sono incompleti, e nomina ciò che manca. Se cade la connessione, tocchi di nuovo **Vendere una tessera**: si vende una volta sola.
 - Chi gestisce la fatturazione trova nella vendita anche **Valida subito, pagata più tardi**. La usi quando prima fattura e poi viene pagato, per esempio da un datore di lavoro a fine mese: la tessera vale dal giorno della vendita, la sua fattura resta aperta e il motivo indicato resta registrato con la tessera. La lasci disattivata quando la persona paga ora o online: la tessera vale allora una volta pagata.
