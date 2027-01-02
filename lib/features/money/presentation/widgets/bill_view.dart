@@ -13,6 +13,7 @@ import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/presentation/widgets/event_validation_trail.dart';
 import '../../../workspace/domain/payment_instructions.dart';
+import '../../domain/account_standing.dart';
 import '../../domain/bill_sections.dart';
 import '../../domain/money_face.dart';
 import '../../domain/month_parts.dart';
@@ -42,12 +43,17 @@ class BillView extends StatelessWidget {
     this.face,
     this.onPayOnline,
     this.settlement,
+    this.standing,
     // #870 — an association collects a participation.
     this.association = false,
   });
 
 
   final Statement statement;
+
+  /// How the member's account stands across months; null where the page says nothing of it. A month with nothing to pay
+  /// is called settled only when nothing else is open and the account was read.
+  final AccountStanding? standing;
   final List<LedgerEntry> ledger;
   final List<WorkspaceEvent> pendingMoneyEvents;
   final String currencyCode;
@@ -104,7 +110,7 @@ class BillView extends StatelessWidget {
     // whole bill (face null) is both, for the classic column and the PDF.
     final showStatement = face == null || face == MoneyFace.statement;
     final showPayments = face == null || face == MoneyFace.payments;
-    final balance = _BalanceFooter(statement: statement, settlement: settlement,
+    final balance = _BalanceFooter(statement: statement, settlement: settlement, standing: standing,
         money: currency.formatMinor, prominent: face != null);
     final cards = <Widget>[
       // #3913 — the ledger rows this version could not read, counted.
@@ -355,9 +361,13 @@ class _BalanceFooter extends StatelessWidget {
   const _BalanceFooter({
     required this.statement,
     required this.settlement,
+    required this.standing,
     required this.money, this.prominent = false,
   });
   final Statement statement;
+
+  /// How the account stands beyond this month, as the page around it gives it.
+  final AccountStanding? standing;
   /// When set, the month's documents and what none of them holds decide
   /// the amount — not the month's ledger arithmetic (#510).
   final PeriodSettlement? settlement;
@@ -379,13 +389,25 @@ class _BalanceFooter extends StatelessWidget {
         .textTheme
         .titleMedium
         ?.copyWith(fontWeight: FontWeight.bold, color: color);
+    // "Settled" speaks of the person, not of one month: with an invoice open elsewhere, or an account that was not
+    // read, the month's nothing is not called so.
+    final state = balanceCents == null
+        ? null
+        : incomplete
+        ? l10n.invoiceStatusUnverified
+        : !isSettled
+        ? l10n.billOutstanding
+        : switch (standing) {
+            AccountStanding.owes => l10n.billInvoiceStillOpen,
+            AccountStanding.unknown => null,
+            _ => l10n.billSettled,
+          };
     final content = <Widget>[
             Text(l10n.bookReportBalance, style: prominent
                 ? Theme.of(context).textTheme.titleMedium : style),
             // An amount that could not be read stands in no state: the words below say why there is none.
-            if (balanceCents != null) ReadOnlyChip(
-              label: incomplete ? l10n.invoiceStatusUnverified : isSettled ? (l10n.billSettled)
-                  : (l10n.billOutstanding),
+            if (state != null) ReadOnlyChip(
+              label: state,
               compact: true,
               look: ChipThemeData(
                 labelStyle: Theme.of(context).textTheme.labelSmall?.copyWith(color: color),

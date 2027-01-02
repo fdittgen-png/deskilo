@@ -14,10 +14,12 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/account_standing.dart';
 import '../../domain/expense_schedule.dart';
 import '../../domain/money_face.dart';
 import '../../providers/expense_schedule_providers.dart';
 import '../../providers/money_face_controller.dart';
+import '../../providers/money_queries_providers.dart' show ledgerLeftOut;
 import '../widgets/account_card.dart';
 import '../widgets/bill_view.dart';
 import '../widgets/documents_face.dart';
@@ -69,6 +71,8 @@ class MoneyFaceContent {
       MoneyFace.statement: StatementDesk(
         statement: statement,
         currencyCode: data.currencyCode,
+        // an account with rows this version cannot read is not shown line by line: what is missing would look counted
+        entries: ledgerLeftOut(data.member?.id ?? '') == 0 ? data.ledger : null,
         // #4851 — the invoice decides the month, and the cards the phone
         // shows beside the bill are shown at the desk too.
         settlement: data.settlement,
@@ -192,6 +196,7 @@ class MoneyFaceContent {
             data.onlinePaymentsOn,
         onPayOnline: ops.payOnline,
         settlement: data.settlement,
+        standing: accountStandingOf(data.account),
         face: face,
       );
 

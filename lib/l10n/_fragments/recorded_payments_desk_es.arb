@@ -8,5 +8,15 @@
   "statementDeskBalanceOwed": "Este mes: usted debe este importe",
   "statementDeskBalanceCredit": "Este mes: este importe es a su favor",
   "statementDeskBalanceSettled": "Este mes: no se debe nada",
-  "statementDeskNoMovements": "Ningún otro movimiento este mes: las cifras de arriba son todo el extracto."
+  "statementDeskNoMovements": "Ningún otro movimiento este mes: las cifras de arriba son todo el extracto.",
+  "statementDeskCharges": "Otros cargos",
+  "statementDeskLedgerUnread": "Cargos y pagos juntos: no se pudo leer el detalle",
+  "statementDeskOwnInvoice": "En una factura aparte",
+  "statementDeskMovedCharges": "Contado en otro documento",
+  "statementDeskUsedForInvoices": "Ya usado para pagar facturas",
+  "statementDeskPaidOnInvoices": "Pagado en las facturas de este mes",
+  "statementDeskCreditedOnInvoices": "Facturas rectificativas de este mes",
+  "statementDeskPaidBack": "Devuelto a usted",
+  "statementDeskInvoiceRest": "Otros importes de las facturas, como impuestos",
+  "billInvoiceStillOpen": "Queda una factura abierta"
 }

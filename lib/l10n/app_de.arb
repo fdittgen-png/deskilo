@@ -4377,6 +4377,7 @@
   "@billInvoiceRemaining": {
     "description": "Bill invoice card: what is still owed on a partially paid invoice"
   },
+  "billInvoiceStillOpen": "Eine Rechnung ist noch offen",
   "billInvoiceTotal": "Rechnungsbetrag",
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
@@ -35548,9 +35549,18 @@
   "statementDeskBalanceCredit": "Dieser Monat: dieser Betrag steht Ihnen zu",
   "statementDeskBalanceOwed": "Dieser Monat: Sie schulden diesen Betrag",
   "statementDeskBalanceSettled": "Dieser Monat: nichts ist offen",
+  "statementDeskCharges": "Weitere Kosten",
   "statementDeskColLine": "Posten",
+  "statementDeskCreditedOnInvoices": "Gutschriften dieses Monats",
+  "statementDeskInvoiceRest": "Weitere Beträge der Rechnungen, etwa Steuern",
+  "statementDeskLedgerUnread": "Kosten und Zahlungen zusammen: Die Einzelposten konnten nicht gelesen werden",
+  "statementDeskMovedCharges": "Auf einem anderen Beleg gezählt",
   "statementDeskNoMovements": "Keine weiteren Bewegungen in diesem Monat: die Zahlen oben sind die ganze Abrechnung.",
+  "statementDeskOwnInvoice": "Auf einer eigenen Rechnung",
+  "statementDeskPaidBack": "An Sie zurückgezahlt",
+  "statementDeskPaidOnInvoices": "Auf die Rechnungen dieses Monats gezahlt",
   "statementDeskUsed": "{used} von {allowance, plural, one{1 Halbtag} other{{allowance} Halbtagen}}",
+  "statementDeskUsedForInvoices": "Bereits für Rechnungen verwendet",
   "statusAwaiting": "Offen",
   "@statusAwaiting": {
     "description": "#934 workspace status / repartition wizard: statusAwaiting"

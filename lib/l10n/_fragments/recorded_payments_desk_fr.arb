@@ -8,5 +8,15 @@
   "statementDeskBalanceOwed": "Ce mois-ci : vous devez ce montant",
   "statementDeskBalanceCredit": "Ce mois-ci : ce montant est en votre faveur",
   "statementDeskBalanceSettled": "Ce mois-ci : rien n'est dû",
-  "statementDeskNoMovements": "Aucun autre mouvement ce mois-ci : les chiffres ci-dessus forment tout le relevé."
+  "statementDeskNoMovements": "Aucun autre mouvement ce mois-ci : les chiffres ci-dessus forment tout le relevé.",
+  "statementDeskCharges": "Autres frais",
+  "statementDeskLedgerUnread": "Frais et paiements ensemble : leur détail n'a pas pu être lu",
+  "statementDeskOwnInvoice": "Sur une facture à part",
+  "statementDeskMovedCharges": "Compté sur un autre document",
+  "statementDeskUsedForInvoices": "Déjà utilisé pour payer des factures",
+  "statementDeskPaidOnInvoices": "Payé sur les factures de ce mois",
+  "statementDeskCreditedOnInvoices": "Avoirs de ce mois",
+  "statementDeskPaidBack": "Remboursé",
+  "statementDeskInvoiceRest": "Autres montants des factures, comme les taxes",
+  "billInvoiceStillOpen": "Une facture reste à payer"
 }

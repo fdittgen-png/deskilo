@@ -12355,6 +12355,12 @@ abstract class AppLocalizations {
   /// **'Remaining to pay'**
   String get billInvoiceRemaining;
 
+  /// Small label beside the balance of a month with nothing to pay while an invoice of the member is still open.
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is still open'**
+  String get billInvoiceStillOpen;
+
   /// Bill invoice card: face value line; issue date renders as detail
   ///
   /// In en, this message translates to:
@@ -110117,11 +110123,41 @@ abstract class AppLocalizations {
   /// **'This month: nothing is owed'**
   String get statementDeskBalanceSettled;
 
+  /// Title of the tile with what the member was charged in the month besides the subscription; also a charge that has no words of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Other charges'**
+  String get statementDeskCharges;
+
   /// #3627 Column header of the month's statement lines at the desk.
   ///
   /// In en, this message translates to:
   /// **'Line'**
   String get statementDeskColLine;
+
+  /// Line for what credit notes took off the invoices of this month.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit notes of this month'**
+  String get statementDeskCreditedOnInvoices;
+
+  /// Line for what the invoices of the month state beyond the lines above.
+  ///
+  /// In en, this message translates to:
+  /// **'Other amounts on the invoices, such as taxes'**
+  String get statementDeskInvoiceRest;
+
+  /// Line of the month when its charges and payments could not be read one by one: only their sum is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges and payments together: their lines could not be read'**
+  String get statementDeskLedgerUnread;
+
+  /// Line that takes out of the month a charge another document counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted on another document'**
+  String get statementDeskMovedCharges;
 
   /// #4068 Shown in place of the lines table when the month has no line beyond the subscription and the payments the tiles already show.
   ///
@@ -110129,11 +110165,35 @@ abstract class AppLocalizations {
   /// **'No other movements this month: the figures above are the whole statement.'**
   String get statementDeskNoMovements;
 
+  /// Line that takes out of the month what an invoice of its own asks for, such as a pass bought online.
+  ///
+  /// In en, this message translates to:
+  /// **'On an invoice of its own'**
+  String get statementDeskOwnInvoice;
+
+  /// Line for money paid back to the member on a credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid back to you'**
+  String get statementDeskPaidBack;
+
+  /// Line for what was paid on the invoices of this month in another month.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on this month\'s invoices'**
+  String get statementDeskPaidOnInvoices;
+
   /// #4068 Usage tile of My finances at the desk: half-days used of the half-days allowed this month. [not a count: used]
   ///
   /// In en, this message translates to:
   /// **'{used} of {allowance, plural, one{1 half-day} other{{allowance} half-days}}'**
   String statementDeskUsed(int used, int allowance);
+
+  /// Line for the part of the month's payments that invoices have used already.
+  ///
+  /// In en, this message translates to:
+  /// **'Already used to pay invoices'**
+  String get statementDeskUsedForInvoices;
 
   /// #934 workspace status / repartition wizard: statusAwaiting
   ///

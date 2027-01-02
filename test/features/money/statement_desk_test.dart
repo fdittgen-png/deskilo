@@ -9,6 +9,7 @@ import 'package:deskilo/features/money/domain/member_account.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
 import 'package:deskilo/features/money/presentation/widgets/statement_desk.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -31,6 +32,20 @@ const _statement = Statement(
   deskSupplementCents: 800,
 );
 
+/// An entry of the account in the month of [_statement].
+LedgerEntry _entry(String words, int cents, {LedgerKind kind = LedgerKind.charge}) => LedgerEntry(
+  id: words,
+  memberId: 'm-1',
+  kind: kind,
+  category: kind == LedgerKind.credit ? LedgerCategory.payment : LedgerCategory.service,
+  amountCents: cents,
+  description: words,
+  period: _statement.period,
+  createdAt: DateTime.utc(2026),
+);
+
+final _transfer = [_entry('Transfer', 15000, kind: LedgerKind.credit)];
+
 Future<void> _pump(
   WidgetTester tester, {
   Statement statement = _statement,
@@ -38,6 +53,7 @@ Future<void> _pump(
   bool showAccount = false,
   MemberAccount? account,
   VoidCallback? onOpenInvoices,
+  List<LedgerEntry>? entries,
 }) => pumpStateScreen(
   tester,
   Scaffold(
@@ -47,6 +63,7 @@ Future<void> _pump(
       showAccount: showAccount,
       account: account,
       onOpenInvoices: onOpenInvoices,
+      entries: entries,
     ),
   ),
   overrides: standardTestOverrides(),
@@ -75,7 +92,7 @@ void main() {
 
   testWidgets('the balance above equals the total of the lines under it; a '
       'tile shows its own lines, chosen again all of them', (tester) async {
-    await _pump(tester);
+    await _pump(tester, entries: _transfer);
     await tester.pumpAndSettle();
     final balance = tester
         .widget<Text>(find.byKey(const ValueKey('statement-desk-balance')))
@@ -138,7 +155,37 @@ void main() {
     expect(find.text(en.statementDeskBalanceSettled), findsOneWidget);
   });
 
-  testWidgets('a month with only the subscription and credits shows no table '
+  testWidgets('what was charged and what was paid stand in two figures that, with the fee, make the balance', (tester) async {
+    // by hand: 100.00 + 24.70 + 50.00 = 174.70 charged, 20.00 paid, 154.70 owed
+    await _pump(
+      tester,
+      statement: _statement.copyWith(
+        feeCents: 10000, overageCents: 0, accessorySupplementCents: 0, deskSupplementCents: 0,
+        creditsCents: -5470, balanceCents: -15470,
+      ),
+      entries: [_entry('Day pass', 2470), _entry('Massage', 5000), _entry('Cash', 2000, kind: LedgerKind.credit)],
+    );
+    await tester.pumpAndSettle();
+    expect(_text(tester, 'statement-desk-balance'), '-€154.70');
+    expect(_text(tester, 'statement-desk-charges'), '-€74.70');
+    expect(_text(tester, 'statement-desk-credits'), '€20.00');
+    for (final bought in ['Day pass', 'Massage', 'Cash']) {
+      expect(find.text(bought), findsOneWidget);
+    }
+    await tester.tap(find.byKey(const ValueKey('statement-desk-tile-charges')));
+    await tester.pumpAndSettle();
+    expect(find.text('Massage'), findsOneWidget);
+    expect(find.text('Cash'), findsNothing, reason: 'a payment is no charge');
+  });
+
+  testWidgets('an account that was not read is not shown as payments', (tester) async {
+    await _pump(tester);
+    await tester.pumpAndSettle();
+    expect(_text(tester, 'statement-desk-credits'), '—');
+    expect(find.textContaining(AppLocalizationsEn().statementDeskLedgerUnread), findsWidgets);
+  });
+
+  testWidgets('a month with only the subscription shows no table '
       'repeating the tiles', (tester) async {
     await _pump(
       tester,
@@ -146,8 +193,10 @@ void main() {
         overageCents: 0,
         accessorySupplementCents: 0,
         deskSupplementCents: 0,
-        balanceCents: -5000,
+        creditsCents: 0,
+        balanceCents: -20000,
       ),
+      entries: const [],
     );
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const ValueKey('statement-desk-lines')), findsNothing);

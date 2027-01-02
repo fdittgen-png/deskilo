@@ -8748,6 +8748,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billInvoiceRemaining => 'Pendiente de pago';
 
   @override
+  String get billInvoiceStillOpen => 'Queda una factura abierta';
+
+  @override
   String get billInvoiceTotal => 'Total de la factura';
 
   @override
@@ -73717,11 +73720,39 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statementDeskBalanceSettled => 'Este mes: no se debe nada';
 
   @override
+  String get statementDeskCharges => 'Otros cargos';
+
+  @override
   String get statementDeskColLine => 'Línea';
+
+  @override
+  String get statementDeskCreditedOnInvoices =>
+      'Facturas rectificativas de este mes';
+
+  @override
+  String get statementDeskInvoiceRest =>
+      'Otros importes de las facturas, como impuestos';
+
+  @override
+  String get statementDeskLedgerUnread =>
+      'Cargos y pagos juntos: no se pudo leer el detalle';
+
+  @override
+  String get statementDeskMovedCharges => 'Contado en otro documento';
 
   @override
   String get statementDeskNoMovements =>
       'Ningún otro movimiento este mes: las cifras de arriba son todo el extracto.';
+
+  @override
+  String get statementDeskOwnInvoice => 'En una factura aparte';
+
+  @override
+  String get statementDeskPaidBack => 'Devuelto a usted';
+
+  @override
+  String get statementDeskPaidOnInvoices =>
+      'Pagado en las facturas de este mes';
 
   @override
   String statementDeskUsed(int used, int allowance) {
@@ -73733,6 +73764,9 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$used de $_temp0';
   }
+
+  @override
+  String get statementDeskUsedForInvoices => 'Ya usado para pagar facturas';
 
   @override
   String get statusAwaiting => 'Pendiente';
