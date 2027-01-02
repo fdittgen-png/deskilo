@@ -49,6 +49,9 @@ import 'till_route.dart' show tillRoutes;
 /// The part of an address that names the record a page is about.
 const _idParam = 'id';
 
+/// What of a list its address asks for, such as the open invoices.
+const _showParam = 'show';
+
 /// Routes of the money feature.
 List<RouteBase> moneyRoutes(RouteEnv env) => [
   ..._invoicingRoutes(env),
@@ -64,7 +67,7 @@ GoRoute _invoicesRoute(RouteEnv env) => GoRoute(
     const RouteAccess(features: [WorkspaceFeature.invoicing], to: '/money'),
   ),
   // a figure of what is left to collect asks for the open ones
-  builder: (context, state) => InvoicesScreen(openOnly: state.uri.queryParameters['show'] == 'open'),
+  builder: (context, state) => InvoicesScreen(openOnly: state.uri.queryParameters[_showParam] == 'open'),
   // #3607 — an open invoice's address: beside the list on a large
   // window, a page of its own otherwise.
   routes: [

@@ -339,26 +339,16 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
             spacing: AppSpacing.sm,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-            if (widget.canIssue)
-              Padding(
-                padding: const EdgeInsets.only(right: AppSpacing.xs),
-                child: FilterChip(
-                  key: const ValueKey('invoice-filter-hide-voided'),
-                  label: Text(
-                    l10n.invoiceShowCancelled,
-                  ),
-                  selected: !_hideVoided,
-                  onSelected: (show) =>
-                      setState(() => _hideVoided = !show),
-                ),
-              )
-            else
-              FilterChip(
-                key: const ValueKey('invoice-filter-open'),
-                label: Text(l10n.invoicingFilterOpen),
-                selected: _openOnly,
-                onSelected: (open) => setState(() => _openOnly = open),
+            // who issues invoices brings the cancelled ones back, anybody else keeps to those still to be paid
+            Padding(
+              padding: const EdgeInsets.only(right: AppSpacing.xs),
+              child: FilterChip(
+                key: ValueKey(widget.canIssue ? 'invoice-filter-hide-voided' : 'invoice-filter-open'),
+                label: Text(widget.canIssue ? l10n.invoiceShowCancelled : l10n.invoicingFilterOpen),
+                selected: widget.canIssue ? !_hideVoided : _openOnly,
+                onSelected: (on) => setState(() => widget.canIssue ? _hideVoided = !on : _openOnly = on),
               ),
+            ),
             Text(
               l10n.invoiceCountShown(shown),
               key: const ValueKey('invoice-count'),
