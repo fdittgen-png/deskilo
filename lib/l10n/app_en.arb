@@ -56062,6 +56062,14 @@
       }
     }
   },
+  "membersCannotBookAsk": "Somebody who manages the roles can give it.",
+  "@membersCannotBookAsk": {
+    "description": "After membersCannotBookYet, for a reader who does not manage the roles themselves"
+  },
+  "membersCannotBookYet": "Members cannot book yet: their role lacks the right to do so.",
+  "@membersCannotBookYet": {
+    "description": "Under a request to join that waits for a decision, while the role of the members has no right to book"
+  },
   "membersChangeApply": "Apply",
   "@membersChangeApply": {
     "description": "#3618 members at the desk: bulk task button"
@@ -91713,6 +91721,10 @@
   "setupLacksIdentity": "Your address or your number is missing.",
   "@setupLacksIdentity": {
     "description": "Setup: what is missing before the first invoice: the seller's address or company number."
+  },
+  "setupLacksMemberRights": "Members may not book yet.",
+  "@setupLacksMemberRights": {
+    "description": "What is missing before a client can book: the role of the members lacks the right to book"
   },
   "setupLacksOpenDay": "No open day can be booked.",
   "@setupLacksOpenDay": {

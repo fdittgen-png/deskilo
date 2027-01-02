@@ -63460,6 +63460,18 @@ abstract class AppLocalizations {
   /// **'Resume {count, plural, one{1 member} other{{count} members}}'**
   String membersBulkResume(int count);
 
+  /// After membersCannotBookYet, for a reader who does not manage the roles themselves
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody who manages the roles can give it.'**
+  String get membersCannotBookAsk;
+
+  /// Under a request to join that waits for a decision, while the role of the members has no right to book
+  ///
+  /// In en, this message translates to:
+  /// **'Members cannot book yet: their role lacks the right to do so.'**
+  String get membersCannotBookYet;
+
   /// #3618 members at the desk: bulk task button
   ///
   /// In en, this message translates to:
@@ -105246,6 +105258,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your address or your number is missing.'**
   String get setupLacksIdentity;
+
+  /// What is missing before a client can book: the role of the members lacks the right to book
+  ///
+  /// In en, this message translates to:
+  /// **'Members may not book yet.'**
+  String get setupLacksMemberRights;
 
   /// Setup: what is missing before the first booking of a place.
   ///

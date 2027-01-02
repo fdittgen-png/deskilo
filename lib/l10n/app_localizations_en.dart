@@ -42019,6 +42019,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get membersCannotBookAsk =>
+      'Somebody who manages the roles can give it.';
+
+  @override
+  String get membersCannotBookYet =>
+      'Members cannot book yet: their role lacks the right to do so.';
+
+  @override
   String get membersChangeApply => 'Apply';
 
   @override
@@ -69993,6 +70001,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupLacksIdentity => 'Your address or your number is missing.';
+
+  @override
+  String get setupLacksMemberRights => 'Members may not book yet.';
 
   @override
   String get setupLacksOpenDay => 'No open day can be booked.';

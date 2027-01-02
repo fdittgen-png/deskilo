@@ -11,6 +11,9 @@ declare
   twin_id uuid;
   v_pair uuid;
   v_other text;
+  -- who administers the business also reads its messages, books and opens its calendar; the owner changes it under Roles
+  v_roles jsonb := jsonb_build_object('admin', to_jsonb(public.role_default_permissions('admin')
+           || array['useMessages', 'makeReservations', 'viewCalendar']));
   -- Only an object is accepted. A client that sends an array or a
   -- string does not get to decide the shape of this column.
   v_flags jsonb := case
@@ -27,9 +30,9 @@ begin
   v_pair := case when p_with_twin then gen_random_uuid() else null end;
   insert into public.workspaces
     (name, country_code, currency_code, timezone, created_by, environment,
-     pair_id)
+     pair_id, role_permissions)
   values (p_name, upper(p_country_code), upper(p_currency_code), p_timezone,
-          auth.uid(), coalesce(p_environment, 'dev'), v_pair)
+          auth.uid(), coalesce(p_environment, 'dev'), v_pair, v_roles)
   returning id into ws_id;
   if v_flags <> '{}'::jsonb then
     perform public.feature_flags_write(ws_id, v_flags, null, '{"source": "creation"}'::jsonb);
@@ -50,9 +53,9 @@ begin
     v_other := case when coalesce(p_environment, 'dev') = 'dev' then 'prod' else 'dev' end;
     insert into public.workspaces
       (name, country_code, currency_code, timezone, created_by, environment,
-       pair_id)
+       pair_id, role_permissions)
     values (p_name, upper(p_country_code), upper(p_currency_code), p_timezone,
-            auth.uid(), v_other, v_pair)
+            auth.uid(), v_other, v_pair, v_roles)
     returning id into twin_id;
     if v_flags <> '{}'::jsonb then
       perform public.feature_flags_write(twin_id, v_flags, null, '{"source": "creation"}'::jsonb);

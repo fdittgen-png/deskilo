@@ -20,6 +20,11 @@ begin
       when 'invoice', 'quote' then v_missing := public.setup_goal_customer_missing(p_workspace_id);
       when 'time' then v_missing := public.setup_goal_time_missing(p_workspace_id);
     end case;
+    -- what there is to book is booked by a member, who needs the right to it
+    if v_missing is null and p_goal in ('class_booking', 'appointment', 'place_booking')
+       and not public.role_holds(p_workspace_id, 'member', 'makeReservations') then
+      v_missing := 'members_may_not_book';
+    end if;
   exception
     -- Whole classes by their first name: a fault or a refusal (any DK code) from inside the check. The reader has been
     -- judged before, so the rest of the guide goes on. What stops the whole server, or the time limit, is not caught.

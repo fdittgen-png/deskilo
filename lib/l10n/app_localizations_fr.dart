@@ -42492,6 +42492,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get membersCannotBookAsk =>
+      'Une personne qui gère les rôles peut le donner.';
+
+  @override
+  String get membersCannotBookYet =>
+      'Les membres ne peuvent pas encore réserver : il manque ce droit à leur rôle.';
+
+  @override
   String get membersChangeApply => 'Appliquer';
 
   @override
@@ -70834,6 +70842,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get setupLacksIdentity =>
       'Il manque votre adresse ou votre numéro d’entreprise.';
+
+  @override
+  String get setupLacksMemberRights =>
+      'Les membres ne peuvent pas encore réserver.';
 
   @override
   String get setupLacksOpenDay =>

@@ -14,6 +14,7 @@ import '../../../features/money/domain/invoice_pdf_template.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../../../features/workspace/domain/setup_status.dart';
+import '../../../features/workspace/domain/setup_step_id.dart';
 import '../../../features/workspace/domain/setup_steps.dart';
 import '../../../features/workspace/domain/workspace.dart';
 import '../../settings/settings.dart' show SettingsStore;

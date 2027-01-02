@@ -20,6 +20,7 @@ AS $function$
     "no_price": "pricing",
     "no_fee": "pricing",
     "nobody_on_fee": "invite",
+    "members_may_not_book": "member_rights",
     "no_identity": "legal_identity",
     "no_vat": "legal_identity",
     "no_customer": null,

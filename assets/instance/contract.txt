@@ -6637,7 +6637,7 @@ routine public.create_series(p_workspace_id uuid, p_seat_id uuid, p_first_start 
 routine public.create_service_v1(p_workspace_id uuid, p_request_id uuid, p_service jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f5cb29267106
 routine public.create_stock_item_v1(p_workspace_id uuid, p_request_id uuid, p_item jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1af1ae2871ea
 routine public.create_subscription_level(p_workspace_id uuid, p_percent integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1da31a0f2287
-routine public.create_workspace(p_name text, p_country_code text, p_currency_code text, p_timezone text, p_environment text, p_with_twin boolean, p_feature_flags jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:186395720cd9
+routine public.create_workspace(p_name text, p_country_code text, p_currency_code text, p_timezone text, p_environment text, p_with_twin boolean, p_feature_flags jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:f7f7c0ec60e3
 routine public.create_workspace_once(p_client_request_id uuid, p_name text, p_country_code text, p_currency_code text, p_timezone text, p_environment text, p_with_twin boolean, p_feature_flags jsonb, p_template_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:c0955114ce76
 routine public.create_workspace_twin(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:972ecab594dc
 routine public.credit_note_goods_back(p_workspace_id uuid, p_credit_id uuid) -> TABLE(reversal_id uuid, movement_id uuid, sale_id uuid, line_id text, still numeric) | function | definer | stable | exec:service_role | body:46892c1df245
@@ -9484,14 +9484,14 @@ routine public.setup_goal_class_missing(p_workspace_id uuid) -> text | function 
 routine public.setup_goal_customer_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:6c8d366d5716
 routine public.setup_goal_fee_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:42df3d04cd14
 routine public.setup_goal_invoice_missing(p_workspace_id uuid, p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:8defcb64d1f2
-routine public.setup_goal_missing_steps() -> jsonb | function | invoker | immutable | exec:service_role | body:568454c16cbe
+routine public.setup_goal_missing_steps() -> jsonb | function | invoker | immutable | exec:service_role | body:1be868d8f445
 routine public.setup_goal_next_step(p_status jsonb) -> text | function | invoker | stable | exec:service_role | body:ee47df0728d5
 routine public.setup_goal_place_free(p_workspace_id uuid, p_slot integer, p_from timestamp with time zone, p_to timestamp with time zone) -> boolean | function | definer | stable | exec:service_role | body:29c2f03a6d77
 routine public.setup_goal_place_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:9312efb7e809
 routine public.setup_goal_reached(p_workspace_id uuid, p_goal text, p_steps jsonb) -> boolean | function | definer | stable | exec:service_role | body:901fd379fcd3
-routine public.setup_goal_ready(p_workspace_id uuid, p_goal text) -> jsonb | function | definer | stable | exec:service_role | body:b4adbe2afe89
+routine public.setup_goal_ready(p_workspace_id uuid, p_goal text) -> jsonb | function | definer | stable | exec:service_role | body:6a580cd425fa
 routine public.setup_goal_ready_v1(p_workspace_id uuid, p_goal text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8f42b9528c9c
-routine public.setup_goal_table() -> jsonb | function | invoker | immutable | exec:service_role | body:f4f82dde4857
+routine public.setup_goal_table() -> jsonb | function | invoker | immutable | exec:service_role | body:ad308337653f
 routine public.setup_goal_time_missing(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:99d501d5ee2d
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
