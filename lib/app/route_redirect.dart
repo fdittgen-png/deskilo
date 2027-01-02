@@ -107,11 +107,11 @@ String? _refusedByPermissions(RouteEnv env, RouteFacts facts, Uri at) {
   if (_isKioskAccount(env, env.ref.read(myMemberProvider).value)) return null;
   return env.refusedOrWaits(
     path,
-    () => mayOpen(path, env.permissions) || path == Routes.events && env.ref.read(opensDecisionsProvider)
+    () => mayOpen(path, env.permissions) || path == Routes.events && env.ref.read(readsDecisionsProvider)
         ? null
         : RouteRefusal.notOpen,
     // the alerts in the calendar have a page of their own for who decides and does not open the calendar
-    (refusal) => path == Routes.calendar && at.queryParameters[CalendarAddressWords.view] == CalendarAddressWords.alerts && env.ref.read(opensDecisionsProvider)
+    (refusal) => path == Routes.calendar && at.queryParameters[CalendarAddressWords.view] == CalendarAddressWords.alerts && env.ref.read(readsDecisionsProvider)
         ? Routes.events
         : env.closed(refusal),
   );

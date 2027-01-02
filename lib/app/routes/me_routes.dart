@@ -55,6 +55,7 @@ import '../../features/sessions/domain/my_sessions_list.dart';
 import '../../features/sessions/presentation/my_sessions_list_section.dart';
 import '../../features/sessions/providers/my_sessions_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import '../decisions_access.dart';
 import '../route_env.dart';
 import '../shell/space_entry.dart';
 import 'me_adapters.dart';
@@ -103,6 +104,7 @@ Future<void> _openMeRecord(BuildContext context, WidgetRef ref, MeCalendarItem i
     _ => null,
   };
   if (location == null) return;
+  if (item.kind.onRequest) ref.read(askedThereProvider.notifier).came(item.businessId);
   final spaces = await ref.read(myWorkspacesProvider.future);
   if (!context.mounted) return;
   for (final space in spaces) {

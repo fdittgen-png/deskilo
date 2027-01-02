@@ -4,6 +4,7 @@
 // stand there only for somebody whose page they open.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/closed_page_notice.dart';
+import 'package:deskilo/app/decisions_access.dart';
 import 'package:deskilo/app/route_access.dart' show RouteRefusal;
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/app/shell/shell_bottom_bar.dart';
@@ -101,6 +102,19 @@ void main() {
     await _open(tester, 'member');
     expect(find.byKey(const ValueKey('shell-events-bell')), findsNothing);
   });
+
+  for (final came in [true, false]) {
+    testWidgets('a member without messages ${came ? 'reads what was decided on their own request' : 'is led to their start page'}', (tester) async {
+      await _open(tester, 'member');
+      final container = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+      if (came) container.read(askedThereProvider.notifier).came('ws-1');
+      container.read(routerProvider).go('/events');
+      await tester.pumpAndSettle();
+      final at = container.read(routerProvider).state.uri.path;
+      expect(at, came ? '/events' : isNot('/events'));
+      expect(find.byKey(const ValueKey('shell-events-bell')), findsNothing);
+    });
+  }
 
   for (final role in _roles.keys) {
     testWidgets('no link of the overview leads the $role to a closed page', (tester) async {
