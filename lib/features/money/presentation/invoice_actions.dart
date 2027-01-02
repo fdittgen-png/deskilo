@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -129,4 +130,4 @@ String sellerKindHere(WidgetRef ref, {String? legalFormCode, bool watch = true})
 
 /// Whether the current business is stored as an association, which is what an invoice freezes.
 bool storedAsAssociation(WidgetRef ref) =>
-    InvoiceLegal.fromJson(ref.watch(currentWorkspaceProvider).value?.invoiceLegal ?? const {}).isAssociation;
+    InvoiceLegal.fromJson(ref.watch(currentWorkspaceProvider).settled?.invoiceLegal ?? const {}).isAssociation;
