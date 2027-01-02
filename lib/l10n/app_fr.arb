@@ -27162,6 +27162,7 @@
   "recordsShown": "{count, plural, one{{count} affiché} other{{count} affichés}}",
   "recordsShownFiltered": "{count, plural, one{{shown} sur {count} affiché} other{{shown} sur {count} affichés}} · filtre : {filter}",
   "recordsSortBy": "Trier par {column}",
+  "recordsTotalOfFound": "Total de tout ce qui a été trouvé",
   "recordsTotalOfSelection": "Total de la sélection",
   "recordsTotalOfShown": "Total des lignes affichées",
   "recordsTryAgain": "Réessayer",

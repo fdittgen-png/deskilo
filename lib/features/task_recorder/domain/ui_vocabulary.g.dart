@@ -23615,6 +23615,7 @@ const Set<String> uiLabelKeys = {
   'recordsNotAllRead',
   'recordsSelectRow',
   'recordsShowAll',
+  'recordsTotalOfFound',
   'recordsTotalOfSelection',
   'recordsTotalOfShown',
   'recordsTryAgain',

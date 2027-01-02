@@ -56077,6 +56077,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get recordsTotalOfFound => 'Total of everything found';
+
+  @override
   String get recordsTotalOfSelection => 'Total of the selection';
 
   @override

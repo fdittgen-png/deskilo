@@ -190,9 +190,7 @@ class RecordsFooter extends StatelessWidget {
             Text(totalOf!, key: const ValueKey('records-total-of')),
           if (total.isNotEmpty)
             Text(
-              scope == TotalScope.selection
-                  ? l10n.recordsTotalOfSelection
-                  : l10n.recordsTotalOfShown,
+              _scopeWords(l10n),
               key: const ValueKey('records-total-scope'),
               style: muted,
             ),
@@ -209,6 +207,14 @@ class RecordsFooter extends StatelessWidget {
       ),
     );
   }
+
+  /// Which records the totals are of.
+  String _scopeWords(AppLocalizations l10n) => switch (scope) {
+    TotalScope.selection => l10n.recordsTotalOfSelection,
+    // a server adds up what it found, loaded or not
+    _ when found != null && !complete => l10n.recordsTotalOfFound,
+    _ => l10n.recordsTotalOfShown,
+  };
 
   /// The way back from a filter to every record.
   Widget _showAll(AppLocalizations l10n) => TextButton(

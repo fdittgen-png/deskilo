@@ -5,6 +5,7 @@
   "recordsSelectShown": "{count, plural, one{Den 1 angezeigten auswählen} other{Die {count} angezeigten auswählen}}",
   "recordsClearSelection": "Auswahl aufheben",
   "recordsTotalOfShown": "Summe der angezeigten Zeilen",
+  "recordsTotalOfFound": "Summe von allem, was gefunden wurde",
   "recordsTotalOfSelection": "Summe der Auswahl",
   "recordsPartlyRead": "{loaded, plural, one{1 geladen — noch nicht alles gelesen} other{{loaded} geladen — noch nicht alles gelesen}}",
   "recordsDropped": "{count, plural, one{1 ausgewählte Zeile ist nicht mehr da und wurde ausgelassen} other{{count} ausgewählte Zeilen sind nicht mehr da und wurden ausgelassen}}",

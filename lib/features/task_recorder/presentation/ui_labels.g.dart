@@ -15252,6 +15252,7 @@ Map<String, _Getter> _part20() => {
   'recordPolicyNoneOpen': (l) => l.recordPolicyNoneOpen,
   'recordedPaymentsColMatched': (l) => l.recordedPaymentsColMatched,
   'recordsJoinUsed': (l) => l.recordsJoinUsed,
+  'recordsTotalOfFound': (l) => l.recordsTotalOfFound,
   'recurringCostColNext': (l) => l.recurringCostColNext,
   'recurringCostEndTitle': (l) => l.recurringCostEndTitle,
   'recurringCostMatchFirst': (l) => l.recurringCostMatchFirst,

@@ -5,6 +5,7 @@
   "recordsSelectShown": "{count, plural, =0{Sélectionner les {count} affichés} one{Sélectionner le seul affiché} other{Sélectionner les {count} affichés}}",
   "recordsClearSelection": "Effacer la sélection",
   "recordsTotalOfShown": "Total des lignes affichées",
+  "recordsTotalOfFound": "Total de tout ce qui a été trouvé",
   "recordsTotalOfSelection": "Total de la sélection",
   "recordsPartlyRead": "{loaded, plural, one{{loaded} chargé — tout n’est pas encore lu} other{{loaded} chargés — tout n’est pas encore lu}}",
   "recordsDropped": "{count, plural, one{{count} ligne sélectionnée n’est plus là et a été écartée} other{{count} lignes sélectionnées ne sont plus là et ont été écartées}}",

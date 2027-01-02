@@ -84424,6 +84424,12 @@ abstract class AppLocalizations {
   /// **'Sort by {column}'**
   String recordsSortBy(String column);
 
+  /// Before the totals under a table while not every record found is loaded: they are of all that were found.
+  ///
+  /// In en, this message translates to:
+  /// **'Total of everything found'**
+  String get recordsTotalOfFound;
+
   /// #3606 records table
   ///
   /// In en, this message translates to:

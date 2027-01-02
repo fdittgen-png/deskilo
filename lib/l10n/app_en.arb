@@ -74500,6 +74500,10 @@
       }
     }
   },
+  "recordsTotalOfFound": "Total of everything found",
+  "@recordsTotalOfFound": {
+    "description": "Before the totals under a table while not every record found is loaded: they are of all that were found."
+  },
   "recordsTotalOfSelection": "Total of the selection",
   "@recordsTotalOfSelection": {
     "description": "#3606 records table"

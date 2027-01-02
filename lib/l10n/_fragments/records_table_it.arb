@@ -5,6 +5,7 @@
   "recordsSelectShown": "{count, plural, one{Seleziona l'unico mostrato} other{Seleziona i {count} mostrati}}",
   "recordsClearSelection": "Annulla la selezione",
   "recordsTotalOfShown": "Totale delle righe mostrate",
+  "recordsTotalOfFound": "Totale di tutto ciò che è stato trovato",
   "recordsTotalOfSelection": "Totale della selezione",
   "recordsPartlyRead": "{loaded, plural, one{1 caricato — non è ancora stato letto tutto} other{{loaded} caricati — non è ancora stato letto tutto}}",
   "recordsDropped": "{count, plural, one{1 riga selezionata non c’è più ed è stata esclusa} other{{count} righe selezionate non ci sono più e sono state escluse}}",
