@@ -110,6 +110,8 @@ begin
 
   select coalesce(display_name, '') into v_actor_name
     from public.profiles where id = v_actor.user_id;
+  -- a customer without an account has no profile: the name the business gave them
+  v_actor_name := coalesce(v_actor_name, v_actor.managed_name, '');
 
   v_has_policy := exists (
     select 1 from public.validation_policies vp

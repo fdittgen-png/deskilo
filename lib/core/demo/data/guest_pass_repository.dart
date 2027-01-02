@@ -4,8 +4,8 @@
 // does them: the seller needs issueInvoices, the space's passes need
 // manageServices; a sale writes a customer record of origin guest (no
 // account, no subscription), books the place day by day, charges the pass
-// and issues its own invoice to the guest, and files the payment as a
-// pending request when the money was taken. The same request id never
+// and issues its own invoice to the guest, and takes the payment on that
+// invoice when the money was taken at the desk. The same request id never
 // sells twice. Nothing leaves the visitor's session: no money moves.
 // #3829 — a revoked pass cancels its bookings not started yet, as
 // revoke_guest_pass (0749) does; the same request id never acts twice.
@@ -14,6 +14,8 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../features/money/domain/guest_pass.dart';
+import '../../../features/money/domain/invoice_payment.dart';
+import '../../../features/money/domain/payment_method.dart';
 import '../../../features/plan/domain/seat.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
@@ -23,6 +25,7 @@ import '../../text/collation.dart';
 import '../demo_clock.dart';
 import 'booking_right_reservations.dart';
 import 'demo_money.dart';
+import 'money/demo_invoice_payment.dart';
 import 'reservation_repository.dart';
 import 'workspace_repository.dart';
 
@@ -237,14 +240,18 @@ class FakeGuestPassRepository implements GuestPassRepository {
         ),
       );
       if (draft.paid) {
-        paymentId = await DemoMemberAccountCommands(money).recordPayment(
-          workspaceId: workspaceId,
-          memberId: memberId,
-          amountCents: amount,
-          note: offer.name,
-          paidOn: at,
-          period: period,
+        // taken on the invoice, as the server takes it: the payment settles it, or names it while it waits
+        await money.invoiceCommands.takeInvoicePayment(
+          InvoicePaymentRequest(
+            requestId: requestId,
+            workspaceId: workspaceId,
+            invoiceId: invoiceId,
+            amountCents: amount,
+            method: PaymentMethod.fromWire(draft.method) ?? PaymentMethod.other,
+            note: offer.name,
+          ),
         );
+        paymentId = DemoInvoicePayments.eventIdOf(requestId);
       }
     }
     final sale = GuestPassSale(

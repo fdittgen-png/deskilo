@@ -8,6 +8,7 @@
 // sells twice; a persona without issueInvoices is refused.
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/guest_pass_repository.dart';
+import 'package:deskilo/core/demo/data/money/demo_payment_apply.dart' show demoStillDue;
 import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
@@ -131,6 +132,19 @@ void main() {
     expect(invoice.currency, 'GBP');
     expect(invoice.totalCents, sale.amountCents);
     expect(invoice.memberName, 'Gwen Guest');
+    final match = fixture.london.money.invoiceMatchesStore[invoice.id];
+    expect((match?.pending, match?.paidCents), (false, sale.amountCents),
+        reason: 'paid at the desk: the payment settles the invoice, nothing is left to match');
+    expect(demoStillDue(fixture.london.money, invoice), 0);
+    final counted = (fixture.london.money.ledger.length, fixture.london.money.eventRepository!.events.length);
+    final again = await passes.sell(
+      demoLondonSpaceId,
+      draft: GuestPassDraft(offer: offer, seatId: seat, day: slot.day, startMinutes: 540, endMinutes: 1080, days: 2, paid: true, method: 'card'),
+      guest: const {'first_name': 'Gwen', 'last_name': 'Guest', 'email': 'gwen@guest.test'},
+      requestId: 'r-london',
+    );
+    expect(again.replayed, isTrue);
+    expect((fixture.london.money.ledger.length, fixture.london.money.eventRepository!.events.length), counted, reason: 'sent again, nothing is recorded twice');
     // #3837 — the pass keeps the invoice its sale made: not corrected while
     // it stands as issued, credited once the guest has a credit note.
     final record = (await passes.passesSold(demoLondonSpaceId)).firstWhere((p) => p.id == sale.passId);
