@@ -9263,6 +9263,7 @@
   "@documentsLinkNotHttps": {
     "description": "Document library, the add form: said under the link field when the link is not an https:// one"
   },
+  "documentsMembersLackRight": "Mitglieder öffnen die Dokumente noch nicht: Ihrer Rolle fehlt das Recht „{right}“. Sie geben es unter Rollen.",
   "documentsProviderLabel": "Gespeichert auf",
   "@documentsProviderLabel": {
     "description": "Workspace document library (#500)"
@@ -30169,10 +30170,13 @@
   "@roleEditorHolders": {
     "description": "#1528 the roles of a space: roleEditorHolders"
   },
+  "roleEditorKeyBuiltIn": "Dieser Schlüssel gehört zu einer eingebauten Rolle. Wählen Sie einen anderen.",
   "roleEditorKeyHelp": "Kleinbuchstaben, Ziffern und Unterstriche. Er ändert sich nie: die Personen mit der Rolle hängen daran.",
   "@roleEditorKeyHelp": {
     "description": "#1528 the roles of a space: roleEditorKeyHelp"
   },
+  "roleEditorMissingKey": "Geben Sie zum Speichern einen Schlüssel ein: Kleinbuchstaben, Ziffern und Unterstriche, mit einem Buchstaben am Anfang.",
+  "roleEditorMissingName": "Geben Sie zum Speichern den Namen der Rolle ein (Sprache: {language}).",
   "roleEditorNameFor": "Name ({locale})",
   "@roleEditorNameFor": {
     "description": "#1528 the roles of a space: roleEditorNameFor",

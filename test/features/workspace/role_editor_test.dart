@@ -70,6 +70,30 @@ void main() {
     expect(saveEnabled(tester), isTrue);
   });
 
+  testWidgets('only the name in the language of the business is asked for, and what is missing is said', (tester) async {
+    final saved = await pumpEditor(tester, workspaceLocale: 'fr');
+    expect(find.byKey(RoleEditorSheet.missingKey), findsOneWidget);
+    expect(find.textContaining('enter a key'), findsOneWidget);
+
+    await tester.enterText(find.byKey(RoleEditorSheet.keyFieldKey), 'accueil');
+    await tester.pump();
+    expect(find.textContaining('name in French'), findsOneWidget);
+    expect(saveEnabled(tester), isFalse);
+
+    await tester.enterText(find.byKey(RoleEditorSheet.nameKeyFor('fr')), 'Accueil');
+    await tester.pumpAndSettle();
+    expect(find.byKey(RoleEditorSheet.missingKey), findsNothing);
+    await tester.ensureVisible(find.byKey(RoleEditorSheet.saveKey));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(RoleEditorSheet.saveKey));
+    expect(saved.single.names, {'fr': 'Accueil'});
+    // the language that counts is the first one asked for
+    expect(
+      tester.getTopLeft(find.byKey(RoleEditorSheet.nameKeyFor('fr'))).dy,
+      lessThan(tester.getTopLeft(find.byKey(RoleEditorSheet.nameKeyFor('en'))).dy),
+    );
+  });
+
   testWidgets('the four built-in keys are refused, because they mean the same '
       'thing in every space', (tester) async {
     await pumpEditor(tester);

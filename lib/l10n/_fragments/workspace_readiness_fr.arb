@@ -66,6 +66,8 @@
   "readinessSetAside": "Mis de côté pour plus tard",
   "readinessSetAsideUndo": "Annuler",
   "readinessSetAsideFailed": "Impossible d’enregistrer. Réessayez.",
+  "membersCannotBookYet": "Les membres ne peuvent pas encore réserver : il manque ce droit à leur rôle.",
+  "membersCannotBookAsk": "Une personne qui gère les rôles peut le donner.",
   "readinessGrantMembers": "Permettre aux membres de réserver",
   "readinessGrantMembersDone": "Les membres peuvent maintenant réserver, voir le calendrier, s’écrire et voir leur compte."
 }

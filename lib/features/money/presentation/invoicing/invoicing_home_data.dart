@@ -24,6 +24,7 @@ class InvoicingHomeData {
     this.toInvoicePartial = false,
     this.toInvoiceMonth = '',
     this.received = const [],
+    this.paymentsShown = true,
     this.failed = const {},
     this.holdsUnassigned = const {},
     this.creditsKnown = true,
@@ -50,6 +51,9 @@ class InvoicingHomeData {
   /// named gap ([failed] names it), and is no complete list of the month.
   final bool toInvoicePartial;
   final List<ReceivedPayment> received;
+
+  /// Whether the person reads the payments of the business; without that right the month shows no figure of them.
+  final bool paymentsShown;
   final Set<InvoicingSource> failed;
 
   /// The customers who hold money received and not assigned

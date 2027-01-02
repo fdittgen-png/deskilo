@@ -18,6 +18,7 @@ import '../core/instance/schema_compatibility.dart';
 import '../core/looking_around/look_providers.dart' show lookingAroundProvider;
 import '../core/navigation/routes.dart' show Routes, kHomeAddress;
 import '../features/auth/providers/auth_providers.dart';
+import '../features/events/providers/decisions_access.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
 import '../features/mcp/providers/business_moved_providers.dart';
 import '../features/members/domain/whatsapp_group_address.dart';
@@ -91,21 +92,27 @@ String? appRedirect(RouteEnv env, GoRouterState state) {
   }
   // #4866 — a page the person's role does not open: their own start page,
   // with the word why.
-  return decision.redirect ?? _refusedByPermissions(env, facts, state.uri.path);
+  return decision.redirect ?? _refusedByPermissions(env, facts, state.uri);
 }
 
 /// Beyond what every member has, a screen opens only for someone who
 /// holds one of its permissions (route_access.dart); whoever does not is sent
 /// to their start page. Until the rights are known the page waits: a
 /// delegate's grants arrive with the roles, and a deep link must not bounce.
-String? _refusedByPermissions(RouteEnv env, RouteFacts facts, String path) {
+String? _refusedByPermissions(RouteEnv env, RouteFacts facts, Uri at) {
+  final path = at.path;
   final admitted = facts.membership == MembershipFact.active || facts.membership == MembershipFact.loading;
   if (!admitted || !asksForRight(path)) return null;
   if (_isKioskAccount(env, env.ref.read(myMemberProvider).value)) return null;
   return env.refusedOrWaits(
     path,
-    () => mayOpen(path, env.permissions) ? null : RouteRefusal.notOpen,
-    env.closed,
+    () => mayOpen(path, env.permissions) || path == Routes.events && env.ref.read(opensDecisionsProvider)
+        ? null
+        : RouteRefusal.notOpen,
+    // the alerts in the calendar have a page of their own for who decides and does not open the calendar
+    (refusal) => path == Routes.calendar && at.queryParameters['view'] == 'alerts' && env.ref.read(opensDecisionsProvider)
+        ? Routes.events
+        : env.closed(refusal),
   );
 }
 

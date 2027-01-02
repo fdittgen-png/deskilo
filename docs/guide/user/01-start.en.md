@@ -579,7 +579,7 @@ You open a space and are not sure what to do first. The **Get started** card nam
 
 **Audience:** Owner
 
-The setup guide leads your business to its first goal, for example the first invoice, the first booking or the first quote. At most two steps stand before it. Everything else can wait.
+The setup guide leads your business to its first goal, for example the first invoice, the first booking or the first quote. At most three steps stand before it. Everything else can wait.
 
 <p><img src="images/user-start-guide-goal.en.jpg" width="280"></p>
 
@@ -619,11 +619,13 @@ When your goal is reached, a card says so, for example **Your first quote is sen
 
 | Kind of business | Suggested goal | Its steps |
 |---|---|---|
-| **Coworking space** | Take your first booking of a place | **Places on the plan** · **Prices and plans** |
-| **Studio** | Take your first class booking | **Classes and appointments** · **Weekly timetable** |
-| **Practice** · **Salon** | Take your first appointment | **Classes and appointments** · **Teachers and their hours** |
+| **Coworking space** | Take your first booking of a place | **Places on the plan** · **Prices and plans** · **What members may do** |
+| **Studio** | Take your first class booking | **Classes and appointments** · **Weekly timetable** · **What members may do** |
+| **Practice** · **Salon** | Take your first appointment | **Classes and appointments** · **Teachers and their hours** · **What members may do** |
 | **Shop** · **Freelancer** · **Service business** | Send your first invoice | **Legal identity** · **How you get paid** |
 | **Association** | Charge the first membership fee | **Prices and plans** · **Invite members** |
+
+For classes, appointments and places the last step is **What members may do**: a member books only once the role of the members has the right to. The card that asks you to let somebody in says so too, with the button **Let members book**.
 
 **Good to know**
 

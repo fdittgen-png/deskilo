@@ -41,6 +41,23 @@
   "@roleEditorActive": {
     "description": "#1528 the roles of a space: roleEditorActive"
   },
+  "roleEditorMissingKey": "To save, enter a key: lower-case letters, digits and underscores, starting with a letter.",
+  "@roleEditorMissingKey": {
+    "description": "Over the save button of a role: its key is missing or not in the allowed form"
+  },
+  "roleEditorKeyBuiltIn": "This key belongs to a built-in role. Choose another one.",
+  "@roleEditorKeyBuiltIn": {
+    "description": "Over the save button of a role: the key is one of the four built-in roles"
+  },
+  "roleEditorMissingName": "To save, enter the role's name in {language}.",
+  "@roleEditorMissingName": {
+    "description": "Over the save button of a role: the name in the language of the business is missing; language is the name of that language in the language of the reader",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
   "roleEditorSave": "Save the role",
   "@roleEditorSave": {
     "description": "#1528 the roles of a space: roleEditorSave"

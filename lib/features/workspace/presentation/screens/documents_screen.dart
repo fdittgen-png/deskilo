@@ -15,9 +15,11 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/workspace.dart';
 import '../../domain/workspace_document.dart';
 import '../../domain/workspace_permission.dart';
 import '../../providers/workspace_providers.dart';
+import '../widgets/document_audience_note.dart';
 import '../widgets/documents_table.dart';
 
 /// The workspace DOCUMENT LIBRARY (#500): statutes, guides, financial
@@ -76,8 +78,9 @@ class DocumentsScreen extends ConsumerWidget {
   static List<Widget> _addFields(
     AppLocalizations l10n,
     _AddDraft draft,
-    VoidCallback refresh,
-  ) {
+    VoidCallback refresh, {
+    required Workspace workspace,
+  }) {
     final topic = l10n.helpTopicDocumentLibrary;
     return [
       AppTextField(
@@ -142,6 +145,7 @@ class DocumentsScreen extends ConsumerWidget {
         },
         help: HelpDot(topic, anchor: HelpAnchor.documentsRole),
       ),
+      DocumentAudienceNote(workspace: workspace, minRole: draft.minRole),
     ];
   }
 
@@ -173,7 +177,7 @@ class DocumentsScreen extends ConsumerWidget {
           );
           return ok ? null : failed;
         },
-        builder: (context, refresh) => _addFields(l10n, draft, refresh),
+        builder: (context, refresh) => _addFields(l10n, draft, refresh, workspace: workspace),
       ),
     );
     if (saved) ref.invalidate(workspaceDocumentsProvider);
@@ -225,6 +229,7 @@ class DocumentsScreen extends ConsumerWidget {
     WorkspaceDocument document,
   ) async {
     final l10n = context.l10n;
+    final workspace = ref.read(currentWorkspaceProvider).value;
     var minRole = WorkspaceDocument.roles.contains(document.minRole)
         ? document.minRole
         : 'member';
@@ -233,15 +238,22 @@ class DocumentsScreen extends ConsumerWidget {
       builder: (dialogContext) => StatefulBuilder(
         builder: (dialogContext, setState) => AlertDialog(
           title: Text(l10n.documentsEditAudience),
-          content: AppDropdownField<String>(
-            key: const ValueKey('document-audience-edit'),
-            label: l10n.documentsRoleLabel,
-            value: minRole,
-            items: [
-              for (final r in WorkspaceDocument.roles)
-                (r, audienceName(l10n, r)),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppDropdownField<String>(
+                key: const ValueKey('document-audience-edit'),
+                label: l10n.documentsRoleLabel,
+                value: minRole,
+                items: [
+                  for (final r in WorkspaceDocument.roles)
+                    (r, audienceName(l10n, r)),
+                ],
+                onChanged: (v) => setState(() => minRole = v ?? minRole),
+              ),
+              DocumentAudienceNote(workspace: workspace, minRole: minRole),
             ],
-            onChanged: (v) => setState(() => minRole = v ?? minRole),
           ),
           actions: [
             TextButton(

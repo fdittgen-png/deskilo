@@ -59,10 +59,10 @@ select is((select string_agg(b.kind || ' ' || (s ->> 'step') || ' ' || coalesce(
 select is(pg_temp.goal('shop'), 'invoice legal_identity+payment_methods 0 false next legal_identity', 'a shop: an invoice');
 select is(pg_temp.goal('service'), 'invoice legal_identity+payment_methods 0 false next legal_identity', 'a service company: an invoice');
 select is(pg_temp.goal('freelancer'), 'invoice legal_identity+payment_methods 0 false next legal_identity', 'a freelancer: an invoice');
-select is(pg_temp.goal('studio'), 'class_booking session_services+session_timetable 0 false next session_services', 'a studio: a class booked');
-select is(pg_temp.goal('practice'), 'appointment session_services+session_practitioners 0 false next session_services', 'a practice: an appointment');
-select is(pg_temp.goal('salon'), 'appointment session_services+session_practitioners 0 false next session_services', 'a salon: an appointment');
-select is(pg_temp.goal('coworking'), 'place_booking places+pricing 0 false next places', 'a coworking space: a place booked');
+select is(pg_temp.goal('studio'), 'class_booking session_services+session_timetable+member_rights 0 false next session_services', 'a studio: a class booked');
+select is(pg_temp.goal('practice'), 'appointment session_services+session_practitioners+member_rights 0 false next session_services', 'a practice: an appointment');
+select is(pg_temp.goal('salon'), 'appointment session_services+session_practitioners+member_rights 0 false next session_services', 'a salon: an appointment');
+select is(pg_temp.goal('coworking'), 'place_booking places+pricing+member_rights 0 false next places', 'a coworking space: a place booked');
 select is(pg_temp.goal('association'), 'membership_fee pricing+invite 0 false next pricing', 'an association: a membership fee; it has the fees step without having places');
 
 -- the fees step belongs to a business with places, and to an association that charges its members

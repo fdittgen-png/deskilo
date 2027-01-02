@@ -6,18 +6,13 @@
 // permission by permission; nothing administrative is ever part of it. The
 // preview lists what a member can do now, in the role matrix's own words,
 // read from the stored matrix, so it changes only once the server has.
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
-import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/setup_step_layout.dart';
 import '../../../../l10n/dictionary_labels.dart';
@@ -27,28 +22,11 @@ import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
 import '../../providers/workspace_providers.dart';
 import '../screens/roles_screen_labels.dart';
+import 'members_cannot_book_note.dart';
 
 class SetupMemberRightsStep extends ConsumerWidget {
   const SetupMemberRightsStep({super.key, required this.workspace});
   final Workspace workspace;
-
-  Future<void> _apply(BuildContext context, WidgetRef ref) async {
-    final l10n = context.l10n;
-    final saves = SavedTables(ref, const ['workspaces']);
-    final ok = await runGuarded(
-      context,
-      domain: 'workspace',
-      message: 'setup member rights preset failed',
-      errorText: l10n.setupRightsApplyFailed,
-      action: () => ref.read(memberEssentialsGrantProvider).grant(workspace.id),
-    );
-    // The matrix lives on the workspace row: the chain root reads it again
-    // whether or not every permission made it.
-    unawaited(saves.refresh());
-    if (ok && context.mounted) {
-      AppSnack.success(context, l10n.readinessGrantMembersDone);
-    }
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -63,7 +41,7 @@ class SetupMemberRightsStep extends ConsumerWidget {
       form: _PresetForm(
         applied: member.containsAll(memberEssentials),
         canApply: canApply,
-        onApply: () => _apply(context, ref),
+        onApply: () => letMembersBook(context, ref, workspace.id),
         onOpenRoles: rolesOn ? () => context.push(Routes.roles) : null,
       ),
       preview: _MemberCanDo(granted: member),

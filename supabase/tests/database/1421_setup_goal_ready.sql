@@ -2,7 +2,7 @@
 -- "Ready" means the first goal can really be done: for every goal the pieces that can be missing, one after the other,
 -- then a yes, and right after the yes the action itself through the function the app uses. Rolled back.
 begin;
-select plan(54);
+select plan(57);
 
 create temp table held (name text primary key, value text);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
@@ -71,6 +71,9 @@ create function pg_temp.guide(p_place text) returns text language sql as $f$
   select pg_temp.keep('status', pg_temp.says(1, format('select public.workspace_setup_status(%L)::text', pg_temp.g(p_place))));
   select concat_ws(' ', s #>> '{first_goal,goal}', s #>> '{first_goal,can,state}', s #>> '{first_goal,can,missing}', s #>> '{first_goal,can,step}',
     'next', public.setup_goal_next_step(s)) from (select pg_temp.g('status')::jsonb as s) x $f$;
+-- the members of [p_place] may book from now on
+create function pg_temp.members_book(p_place text) returns void language sql as $f$
+  update public.workspaces set role_permissions = role_permissions || '{"member": ["makeReservations"]}' where id = pg_temp.g(p_place)::uuid $f$;
 grant execute on all functions in schema pg_temp to authenticated;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
@@ -91,6 +94,8 @@ do $d$ begin
 end $d$;
 select is(pg_temp.can('studio', 'class_booking'), 'missing no_class session_timetable', 'a service, a teacher and a room are no class yet');
 do $d$ begin perform pg_temp.class_on('monday', 3, 'room'); end $d$;
+select is(pg_temp.can('studio', 'class_booking'), 'missing members_may_not_book member_rights', 'a class, and nobody of the members may book it');
+select pg_temp.members_book('studio');
 select is(pg_temp.can('studio', 'class_booking'), 'ready', 'a class with a free place, a teacher and a room: ready');
 select matches(pg_temp.books('monday', 'Ada'), '"?booked|[0-9a-f-]{36}', 'after ready the class is booked');
 select is(pg_temp.can('studio', 'class_booking'), 'missing class_full session_timetable',
@@ -129,6 +134,8 @@ delete from public.session_practitioner_services where practitioner_id = pg_temp
 do $d$ begin perform pg_temp.practitioner('practice', 'nurse', 'visit', true); end $d$;
 select is(pg_temp.can('practice', 'appointment'), 'missing no_room session_rooms', 'no room of the kind the service is given in');
 insert into public.session_rooms (workspace_id, name, kind, capacity) values (pg_temp.g('practice')::uuid, 'Room 1', 'studio', 2);
+select is(pg_temp.can('practice', 'appointment'), 'missing members_may_not_book member_rights', 'a free time, and nobody of the members may book it');
+select pg_temp.members_book('practice');
 select is(pg_temp.can('practice', 'appointment'), 'ready', 'a service, a person with hours and a room: ready');
 insert into public.closure_days (workspace_id, day)
 select pg_temp.g('practice')::uuid, (pg_temp.day_on(n) at time zone 'Europe/Paris')::date from generate_series(-1, 3) n;
@@ -151,6 +158,8 @@ do $d$ declare ws uuid := pg_temp.g('coworking')::uuid; l uuid; o uuid; d uuid; 
   insert into public.seats (workspace_id, desk_id, x, y) values (ws, d, 1, 1) returning id into s;
   perform pg_temp.keep('seat', s::text);
 end $d$;
+select is(pg_temp.can('coworking', 'place_booking'), 'missing members_may_not_book member_rights', 'a place, and nobody of the members may book it');
+select pg_temp.members_book('coworking');
 select is(pg_temp.can('coworking', 'place_booking'), 'ready', 'a place, the usual opening days and the usual fees: ready');
 update public.seats set blocked_from = now() - interval '1 day', blocked_to = null where id = pg_temp.g('seat')::uuid;
 select is(pg_temp.can('coworking', 'place_booking'), 'missing no_place places', 'the only place is blocked: no place');

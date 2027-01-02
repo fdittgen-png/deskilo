@@ -8,13 +8,22 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show isEuCount
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/locale/report_language.dart';
 import '../../../core/trace/workspace_context_not_ready.dart';
+import '../domain/workspace.dart';
 import 'operation_context_providers.dart';
 
 /// The tax reference the selected workspace's context captured from its own
 /// installation; null while none is ready.
 TaxReferenceSet? workspaceTaxReference(WidgetRef ref) =>
     ref.read(readyWorkspaceContextProvider)?.taxReference.set;
+
+/// The language [workspace] reads: the one it chose, else the first the app speaks of those of its country in [reference],
+/// else English. The same rule as for its documents.
+String businessLanguageOf(Workspace workspace, TaxReferenceSet? reference) => businessDocumentLanguage(
+  workspaceLocale: workspace.defaultLocale,
+  countryLanguages: reference?.documentLanguagesOf(workspace.countryCode)?.languages ?? const [],
+);
 
 /// The workspace's day-of function (its calendar's `dateOf`, in the
 /// workspace's own zone); null while no context is ready. Read it in the same

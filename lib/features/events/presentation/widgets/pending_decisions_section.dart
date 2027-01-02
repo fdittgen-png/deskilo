@@ -13,6 +13,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
+import '../../../workspace/presentation/widgets/members_cannot_book_note.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/decision_tasks.dart';
 import '../../domain/event_decision.dart';
@@ -260,6 +261,8 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
                               child: Text(l10n.absenceDecideFirst),
                             ),
                           ),
+                      // whoever lets somebody in learns here that members cannot book yet
+                      if (event.type == EventType.memberJoin) const MembersCannotBookNote(),
                       WaitingRequest(
                         event: event,
                         line: line,

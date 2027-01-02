@@ -15,6 +15,7 @@
   "setupLacksFreeTime": "Es ist kein freier Termin buchbar.",
   "setupLacksPlace": "Es ist kein Platz buchbar.",
   "setupLacksOpenDay": "Es ist kein geöffneter Tag buchbar.",
+  "setupLacksMemberRights": "Mitglieder dürfen noch nicht buchen.",
   "setupLacksPrice": "Es fehlt ein Preis.",
   "setupLacksFee": "Noch keine Mitgliedschaft hat einen Beitrag.",
   "setupLacksPayingMember": "Noch niemand hat eine Mitgliedschaft mit Beitrag.",

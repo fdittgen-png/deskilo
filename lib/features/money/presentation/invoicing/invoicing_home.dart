@@ -384,7 +384,7 @@ class _InvoicingHomeState extends State<InvoicingHome> {
         values: values(month.invoiced),
       ),
       // No figure is shown that was not read.
-      if (!data.failed.contains(InvoicingSource.payments))
+      if (data.paymentsShown && !data.failed.contains(InvoicingSource.payments))
         (
           label: l.invoicingReceivedIn(data.month),
           values: values(month.received),

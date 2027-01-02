@@ -21,6 +21,7 @@ import '../project_places/reserve_for_project.dart';
 import '../resource_agenda/resource_agenda.dart';
 import '../route_access.dart';
 import '../route_env.dart';
+import '../routes/events_routes.dart' show decisionsRoute;
 import 'shell_screen.dart';
 
 /// The reserve hub's address: the place to open and the day to show.
@@ -53,6 +54,7 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
           // messenger in Me (#2210: the old conversation list is gone).
           builder: (context, state) => const InboxScreen(),
         ),
+        decisionsRoute(env),
         // #2583 / #3060 — the overview: what needs the person, then the
         // figures. Inside the shell so the drawer or the sidebar is there
         // from every entry (a deep link included).

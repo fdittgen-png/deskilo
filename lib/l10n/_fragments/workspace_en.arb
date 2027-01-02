@@ -444,6 +444,15 @@
   "@documentsProviderLabel": {
     "description": "Workspace document library (#500)"
   },
+  "documentsMembersLackRight": "Members do not open the documents yet: their role lacks the right “{right}”. You give it under Roles.",
+  "@documentsMembersLackRight": {
+    "description": "Under who may see a document, when it is for all members and the role of the members does not open the documents; right is the name of that right",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "documentsRoleLabel": "Visible to",
   "@documentsRoleLabel": {
     "description": "Workspace document library (#500)"

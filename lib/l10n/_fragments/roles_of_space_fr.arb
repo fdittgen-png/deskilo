@@ -41,6 +41,9 @@
   "@roleEditorActive": {
     "description": "#1528 the roles of a space: roleEditorActive"
   },
+  "roleEditorMissingKey": "Pour enregistrer, saisissez une clé : minuscules, chiffres et tirets bas, en commençant par une lettre.",
+  "roleEditorKeyBuiltIn": "Cette clé appartient à un rôle intégré. Choisissez-en une autre.",
+  "roleEditorMissingName": "Pour enregistrer, saisissez le nom du rôle (langue : {language}).",
   "roleEditorSave": "Enregistrer le rôle",
   "@roleEditorSave": {
     "description": "#1528 the roles of a space: roleEditorSave"

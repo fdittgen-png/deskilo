@@ -579,7 +579,7 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 
 **Zielgruppe:** Inhaber
 
-Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel, zum Beispiel der ersten Rechnung, der ersten Buchung oder dem ersten Angebot. Davor stehen höchstens zwei Schritte. Alles andere kann warten.
+Der Einrichtungsassistent führt Ihr Unternehmen zu seinem ersten Ziel, zum Beispiel der ersten Rechnung, der ersten Buchung oder dem ersten Angebot. Davor stehen höchstens drei Schritte. Alles andere kann warten.
 
 <p><img src="images/user-start-guide-goal.de.jpg" width="280"></p>
 
@@ -619,11 +619,13 @@ Ist Ihr Ziel erreicht, sagt es eine Karte, zum Beispiel **Ihr erstes Angebot ist
 
 | Art des Unternehmens | Vorgeschlagenes Ziel | Seine Schritte |
 |---|---|---|
-| **Coworking-Space** | Nehmen Sie die erste Platzbuchung an | **Plätze auf dem Plan** · **Preise und Tarife** |
-| **Studio** | Nehmen Sie die erste Kursbuchung an | **Kurse und Termine** · **Wochenplan** |
-| **Praxis** · **Salon** | Nehmen Sie den ersten Termin an | **Kurse und Termine** · **Kursleitung und Zeiten** |
+| **Coworking-Space** | Nehmen Sie die erste Platzbuchung an | **Plätze auf dem Plan** · **Preise und Tarife** · **Was Mitglieder dürfen** |
+| **Studio** | Nehmen Sie die erste Kursbuchung an | **Kurse und Termine** · **Wochenplan** · **Was Mitglieder dürfen** |
+| **Praxis** · **Salon** | Nehmen Sie den ersten Termin an | **Kurse und Termine** · **Kursleitung und Zeiten** · **Was Mitglieder dürfen** |
 | **Laden** · **Freiberufler:in** · **Dienstleistungsunternehmen** | Verschicken Sie Ihre erste Rechnung | **Rechtliche Angaben** · **Wie Sie bezahlt werden** |
 | **Verein** | Berechnen Sie den ersten Mitgliedsbeitrag | **Preise und Tarife** · **Mitglieder einladen** |
+
+Bei Kursen, Terminen und Plätzen ist der letzte Schritt **Was Mitglieder dürfen**: Ein Mitglied bucht erst, wenn die Rolle der Mitglieder das Recht dazu hat. Das steht auch auf der Karte, auf der Sie jemanden aufnehmen, mit der Schaltfläche **Mitglieder buchen lassen**.
 
 **Gut zu wissen**
 

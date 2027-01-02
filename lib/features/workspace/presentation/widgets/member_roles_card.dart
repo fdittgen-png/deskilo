@@ -254,7 +254,8 @@ Future<void> showRoleAssignSheet(
   final adminRefusal = administratorRefusal(caller: me, subject: member);
   final candidates = [
     for (final role in orderedRoles(roles))
-      if (role.active && !heldIds.contains(role.id)) role,
+      // the built-in one is asked for above, by the request that is validated
+      if (role.active && !role.builtin && !heldIds.contains(role.id)) role,
   ];
 
   final chosen = await showAppSheet<Object>(

@@ -22,7 +22,9 @@ import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/reservations/domain/seat_state_logic.dart';
 import '../../features/reservations/providers/reservation_providers.dart';
+import '../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/app_localizations.dart';
+import '../route_access.dart' show mayOpen;
 import 'today_read_failure.dart';
 
 /// Per kind, the places of [plans] that can be booked at [now] (not blocked), and how many of them [bookings]
@@ -84,11 +86,12 @@ class PlacesInUseCard extends ConsumerWidget {
             Row(
               children: [
                 Expanded(child: Text(l10n.overviewPlacesInUse, style: Theme.of(context).textTheme.titleSmall)),
-                TextButton(
-                  key: const ValueKey('overview-today-places-plan'),
-                  onPressed: () => context.push(Routes.reserve),
-                  child: Text(l10n.overviewPlacesPlan),
-                ),
+                if (mayOpen(Routes.reserve, ref.watch(myPermissionsProvider)))
+                  TextButton(
+                    key: const ValueKey('overview-today-places-plan'),
+                    onPressed: () => context.push(Routes.reserve),
+                    child: Text(l10n.overviewPlacesPlan),
+                  ),
               ],
             ),
             if (failure != null)

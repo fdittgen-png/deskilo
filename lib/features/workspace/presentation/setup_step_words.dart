@@ -59,6 +59,7 @@ String setupGoalLacksWords(AppLocalizations l10n, SetupGoalPiece piece) => switc
   SetupGoalPiece.noPrice => l10n.setupLacksPrice,
   SetupGoalPiece.noFee => l10n.setupLacksFee,
   SetupGoalPiece.nobodyOnFee => l10n.setupLacksPayingMember,
+  SetupGoalPiece.membersMayNotBook => l10n.setupLacksMemberRights,
   SetupGoalPiece.noIdentity => l10n.setupLacksIdentity,
   SetupGoalPiece.noVat => l10n.setupLacksVat,
   SetupGoalPiece.noCustomer => l10n.setupLacksCustomer,

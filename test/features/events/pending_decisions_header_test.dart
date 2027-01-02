@@ -53,6 +53,34 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('whoever lets somebody in gives the members the right to book with one press', (tester) async {
+    final repo = FakeWorkspaceRepository.withWorkspace();
+    repo.workspaces[0] = repo.workspaces[0].copyWith(rolePermissions: const {'member': <String>[]});
+    final asked = WorkspaceEvent(
+      id: 'join',
+      workspaceId: 'ws-1',
+      type: EventType.memberJoin,
+      action: EventAction.created,
+      status: EventStatus.pending,
+      actorMemberId: 'member-2',
+      subjectMemberId: 'member-2',
+      payload: const {},
+      createdAt: kTestNow,
+    );
+    await pumpApp(
+      tester,
+      Scaffold(body: SingleChildScrollView(child: PendingDecisionsSection(pending: [asked]))),
+      overrides: standardTestOverrides(workspace: repo),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('members-cannot-book')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('members-cannot-book-give')));
+    await tester.pumpAndSettle();
+    expect(repo.workspaces[0].rolePermissions['member'], contains('makeReservations'));
+    expect(find.byKey(const ValueKey('members-cannot-book')), findsNothing);
+  });
+
   testWidgets('beside a request for time away stands the way to the sessions concerned', (tester) async {
     final asked = WorkspaceEvent(
       id: 'e',

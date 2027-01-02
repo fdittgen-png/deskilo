@@ -19479,6 +19479,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get documentsLinkNotHttps => 'Il link deve iniziare con https://.';
 
   @override
+  String documentsMembersLackRight(String right) {
+    return 'I membri non aprono ancora i documenti: al loro ruolo manca il permesso «$right». Lo assegna in Ruoli.';
+  }
+
+  @override
   String get documentsProviderLabel => 'Archiviato su';
 
   @override
@@ -61536,8 +61541,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get roleEditorHolders => 'Membri con questo ruolo';
 
   @override
+  String get roleEditorKeyBuiltIn =>
+      'Questa chiave appartiene a un ruolo predefinito. Ne scelga un’altra.';
+
+  @override
   String get roleEditorKeyHelp =>
       'Minuscole, cifre e trattini bassi. Non cambia mai: le persone che hanno il ruolo vi si appoggiano.';
+
+  @override
+  String get roleEditorMissingKey =>
+      'Per salvare, inserisca una chiave: minuscole, cifre e trattini bassi, iniziando con una lettera.';
+
+  @override
+  String roleEditorMissingName(String language) {
+    return 'Per salvare, inserisca il nome del ruolo (lingua: $language).';
+  }
 
   @override
   String roleEditorNameFor(String locale) {

@@ -145,6 +145,7 @@
   "@documentsProviderLabel": {
     "description": "Workspace document library (#500)"
   },
+  "documentsMembersLackRight": "Los miembros aún no abren los documentos: a su rol le falta el permiso «{right}». Lo da en Roles.",
   "documentsRoleLabel": "Visible para",
   "@documentsRoleLabel": {
     "description": "Workspace document library (#500)"

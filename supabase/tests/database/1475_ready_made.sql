@@ -112,6 +112,8 @@ begin
     end if;
   end loop;
 end $$;
+-- what members may do is the owner's to say: no configuration gives the right to book
+update public.workspaces w set role_permissions = role_permissions || '{"member": ["makeReservations"]}' from made where made.id = w.id and made.lang = 'en';
 select is(pg_temp.can(k), (public.setup_goal_table()->'order'->k->>0) || ' ready', k || ': once the needs are filled in, its usual goal is ready')
   from unnest(array['studio', 'practice', 'salon', 'shop', 'service', 'freelancer']) k;
 

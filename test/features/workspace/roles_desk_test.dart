@@ -9,6 +9,8 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/permission_modules.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/presentation/screens/roles_of_space_screen.dart';
+import 'package:deskilo/features/workspace/presentation/screens/roles_screen.dart';
 import 'package:deskilo/features/workspace/presentation/screens/roles_screen_labels.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/roles_desk.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -34,12 +36,13 @@ const _ana = Member(
 Future<FakeWorkspaceRepository> _pump(
   WidgetTester tester, {
   Set<WorkspacePermission>? permissions,
+  Map<String, dynamic>? flags,
   List<Member> others = const [_ana],
 }) async {
   tester.view.physicalSize = const Size(1440, 900);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final workspace = FakeWorkspaceRepository.withWorkspace()
+  final workspace = (flags == null ? FakeWorkspaceRepository.withWorkspace() : FakeWorkspaceRepository.withWorkspace(featureFlags: flags))
     ..otherMembers.addAll(others)
     ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana', 'member-3': 'Eli'};
   await tester.pumpWidget(
@@ -65,6 +68,14 @@ void main() {
     ];
     expect(placed.toSet(), WorkspacePermission.values.toSet());
     expect(placed.length, WorkspacePermission.values.length);
+  });
+
+  testWidgets('the desk leads to the roles the business defines, also before there is one', (tester) async {
+    await _pump(tester, flags: const {'customRoles': true});
+    await tester.ensureVisible(find.byKey(RolesScreen.ownRolesKey));
+    await tester.tap(find.byKey(RolesScreen.ownRolesKey));
+    await tester.pumpAndSettle();
+    expect(find.byType(RolesOfSpaceScreen), findsOneWidget);
   });
 
   testWidgets('the roles are listed with how many people hold each', (

@@ -26,6 +26,7 @@ import '../../domain/workspace_role.dart';
 import '../../domain/workspace_tasks.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_roles_providers.dart';
+import '../../providers/workspace_tax_reference.dart';
 import '../widgets/role_editor_sheet.dart';
 import '../widgets/role_right_lock.dart';
 import '../widgets/roles_desk.dart';
@@ -112,8 +113,7 @@ class RolesScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
-    final locale =
-        workspace.defaultLocale.isEmpty ? 'en' : workspace.defaultLocale;
+    final locale = businessLanguageOf(workspace, workspaceTaxReference(ref));
     final draft = await showTask<WorkspaceRole>(
       context,
       size: TaskSize.standard,
@@ -164,6 +164,15 @@ class RolesScreen extends ConsumerWidget {
             (id: 'own-${own.key}', name: own.nameIn(locale), base: null, own: own),
     ];
 
+  /// The way to the roles the business defines, the same on a phone and at the desk.
+  Widget _ownRolesTile(BuildContext context) => ListTile(
+    key: RolesScreen.ownRolesKey,
+    leading: const Icon(Icons.badge_outlined),
+    title: Text(context.l10n.rolesOwnRolesLink),
+    trailing: const Icon(Icons.chevron_right),
+    onTap: () => context.push(Routes.settingsRolesOfThisSpace),
+  );
+
   /// #3628 — the roles beside the chosen role's permissions.
   Widget _desk(
     BuildContext context,
@@ -172,6 +181,7 @@ class RolesScreen extends ConsumerWidget {
     required bool canEdit,
     required PermissionRole? myRole,
     required List<DeskRole> roles,
+    required Widget? ownRoles,
   }) {
     final l10n = context.l10n;
     return Scaffold(
@@ -193,6 +203,7 @@ class RolesScreen extends ConsumerWidget {
         onToggle: (role, permission, current) => _toggle(context, ref,
             role: role, permission: permission, current: current),
         onEditOwn: (_) => context.push(Routes.settingsRolesOfThisSpace),
+        ownRoles: ownRoles,
       ),
     );
   }
@@ -230,7 +241,8 @@ class RolesScreen extends ConsumerWidget {
           canEdit: canEdit,
           myRole: myRole,
           roles: _deskRoles(l10n, roles, locale,
-              administrator: administrator, ownRolesLink: ownRolesLink));
+              administrator: administrator, ownRolesLink: ownRolesLink),
+          ownRoles: ownRolesLink ? _ownRolesTile(context) : null);
     }
     return Scaffold(
       appBar: pageBar(context,
@@ -251,16 +263,7 @@ class RolesScreen extends ConsumerWidget {
             canEdit ? l10n.rolesIntroEditor : l10n.rolesIntroReadOnly,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
-          if (ownRolesLink)
-            Card(
-              child: ListTile(
-                key: RolesScreen.ownRolesKey,
-                leading: const Icon(Icons.badge_outlined),
-                title: Text(l10n.rolesOwnRolesLink),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push(Routes.settingsRolesOfThisSpace),
-              ),
-            ),
+          if (ownRolesLink) Card(child: _ownRolesTile(context)),
         ],
         sections: [
           for (final role in PermissionRole.values)

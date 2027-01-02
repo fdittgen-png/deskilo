@@ -41,6 +41,9 @@
   "@roleEditorActive": {
     "description": "#1528 the roles of a space: roleEditorActive"
   },
+  "roleEditorMissingKey": "Geben Sie zum Speichern einen Schlüssel ein: Kleinbuchstaben, Ziffern und Unterstriche, mit einem Buchstaben am Anfang.",
+  "roleEditorKeyBuiltIn": "Dieser Schlüssel gehört zu einer eingebauten Rolle. Wählen Sie einen anderen.",
+  "roleEditorMissingName": "Geben Sie zum Speichern den Namen der Rolle ein (Sprache: {language}).",
   "roleEditorSave": "Rolle speichern",
   "@roleEditorSave": {
     "description": "#1528 the roles of a space: roleEditorSave"

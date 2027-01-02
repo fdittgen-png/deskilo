@@ -66,6 +66,8 @@
   "readinessSetAside": "Rimandato a più tardi",
   "readinessSetAsideUndo": "Annulla",
   "readinessSetAsideFailed": "Impossibile salvare. Riprovi.",
+  "membersCannotBookYet": "I membri non possono ancora prenotare: al loro ruolo manca questo permesso.",
+  "membersCannotBookAsk": "Chi gestisce i ruoli può assegnarlo.",
   "readinessGrantMembers": "Consenti ai membri di prenotare",
   "readinessGrantMembersDone": "I membri ora possono prenotare, vedere il calendario, scriversi e vedere il proprio conto."
 }

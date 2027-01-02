@@ -22,6 +22,7 @@ enum SetupGoalPiece {
   noPrice('no_price', SetupStepId.pricing),
   noFee('no_fee', SetupStepId.pricing),
   nobodyOnFee('nobody_on_fee', SetupStepId.invite),
+  membersMayNotBook('members_may_not_book', SetupStepId.memberRights),
   noIdentity('no_identity', SetupStepId.legalIdentity),
   noVat('no_vat', SetupStepId.legalIdentity),
   noCustomer('no_customer', null),

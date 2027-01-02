@@ -64,6 +64,7 @@ class RolesDesk extends ConsumerStatefulWidget {
     required this.myRole,
     required this.onToggle,
     required this.onEditOwn,
+    this.ownRoles,
     required this.intro,
   });
 
@@ -84,6 +85,9 @@ class RolesDesk extends ConsumerStatefulWidget {
 
   /// Opens the editor of one of the space's own roles.
   final void Function(WorkspaceRole role) onEditOwn;
+
+  /// The way to the roles the business defines, under the list; null for who neither defines nor gives them.
+  final Widget? ownRoles;
 
   /// The sentence over the permissions (editable or read only).
   final String intro;
@@ -186,6 +190,7 @@ class _RolesDeskState extends ConsumerState<RolesDesk> {
                     subtitle: Text(count(r)),
                     onTap: () => _choose(r.id),
                   ),
+                if (widget.ownRoles case final link?) ...[const Divider(), link],
               ],
             ),
           ),

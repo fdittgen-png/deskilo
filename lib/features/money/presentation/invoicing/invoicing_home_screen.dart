@@ -38,6 +38,7 @@ import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/scoped_messenger.dart';
+import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/receivables.dart';
 import '../../application/receivables_answers.dart';
@@ -271,7 +272,9 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
       from: DateTime(today.year, today.month),
       to: DateTime(today.year, today.month + 1, 0),
     );
-    final received = ref.watch(receivedPaymentsProvider(window));
+    // the payments are for who reads the finances; nobody else's page asks for them
+    final paymentsShown = ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewFinances);
+    final received = paymentsShown ? ref.watch(receivedPaymentsProvider(window)) : null;
     final reader = ref.watch(invoicingReaderProvider);
     final receivables = reader.read(invoices);
     final rentals = ref.watch(customersWithRentalsDueProvider);
@@ -309,14 +312,15 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
       ],
       // Each payment dated by its match on the business's calendar.
       received: [
-        for (final p in received.value ?? const <ReceivedPayment>[]) // empty-ok: a failed read is the named source `payments`
+        for (final p in received?.value ?? const <ReceivedPayment>[]) // empty-ok: a failed read is the named source `payments`
           (currency: p.currency, minor: p.minor, on: dayOf(p.on)),
       ],
+      paymentsShown: paymentsShown,
       toInvoicePartial: _partial(overview),
       failed: {
         ...ref.watch(invoicingFailedSourcesProvider),
         // #4414 kept: the failed sources the banner names
-        if (received.hasError) InvoicingSource.payments,
+        if (received?.hasError ?? false) InvoicingSource.payments,
         // #4414 kept: same; #4946 a member whose preview failed leaves the month's list incomplete: named, retried
         if (overview.hasError || _partial(overview)) InvoicingSource.toInvoice,
         ..._failedEntries(rentals, runs),

@@ -15,6 +15,7 @@
   "setupLacksFreeTime": "Aucun créneau libre ne peut être réservé.",
   "setupLacksPlace": "Aucune place ne peut être réservée.",
   "setupLacksOpenDay": "Aucun jour d’ouverture ne peut être réservé.",
+  "setupLacksMemberRights": "Les membres ne peuvent pas encore réserver.",
   "setupLacksPrice": "Il manque un prix.",
   "setupLacksFee": "Aucune adhésion n’a encore de cotisation.",
   "setupLacksPayingMember": "Personne n’a encore d’adhésion avec cotisation.",

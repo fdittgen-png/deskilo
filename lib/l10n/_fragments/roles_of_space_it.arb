@@ -41,6 +41,9 @@
   "@roleEditorActive": {
     "description": "#1528 the roles of a space: roleEditorActive"
   },
+  "roleEditorMissingKey": "Per salvare, inserisca una chiave: minuscole, cifre e trattini bassi, iniziando con una lettera.",
+  "roleEditorKeyBuiltIn": "Questa chiave appartiene a un ruolo predefinito. Ne scelga un’altra.",
+  "roleEditorMissingName": "Per salvare, inserisca il nome del ruolo (lingua: {language}).",
   "roleEditorSave": "Salva il ruolo",
   "@roleEditorSave": {
     "description": "#1528 the roles of a space: roleEditorSave"

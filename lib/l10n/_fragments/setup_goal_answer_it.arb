@@ -15,6 +15,7 @@
   "setupLacksFreeTime": "Nessun orario libero è prenotabile.",
   "setupLacksPlace": "Nessuna postazione è prenotabile.",
   "setupLacksOpenDay": "Nessun giorno di apertura è prenotabile.",
+  "setupLacksMemberRights": "I membri non possono ancora prenotare.",
   "setupLacksPrice": "Manca un prezzo.",
   "setupLacksFee": "Nessuna iscrizione ha ancora una quota.",
   "setupLacksPayingMember": "Nessuno ha ancora un’iscrizione con quota.",

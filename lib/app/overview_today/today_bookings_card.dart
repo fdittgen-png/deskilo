@@ -26,6 +26,7 @@ import '../../features/reservations/presentation/widgets/my_reservations_layout.
 import '../../features/reservations/providers/reservation_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../resource_agenda/resource_agenda_places.dart';
+import '../route_access.dart' show mayOpen;
 import 'today_read_failure.dart';
 
 /// How many of the day's next bookings the card lists; "All" opens the rest.
@@ -72,11 +73,12 @@ class TodayBookingsCard extends ConsumerWidget {
             Row(
               children: [
                 Expanded(child: Text(l10n.overviewTodayBookings, style: Theme.of(context).textTheme.titleSmall)),
-                TextButton(
-                  key: const ValueKey('overview-today-bookings-all'),
-                  onPressed: () => context.push('${Routes.calendar}?day=$day'),
-                  child: Text(l10n.overviewTodayAll),
-                ),
+                if (mayOpen(Routes.calendar, ref.watch(myPermissionsProvider)))
+                  TextButton(
+                    key: const ValueKey('overview-today-bookings-all'),
+                    onPressed: () => context.push('${Routes.calendar}?day=$day'),
+                    child: Text(l10n.overviewTodayAll),
+                  ),
               ],
             ),
             if (failure != null)
@@ -100,7 +102,9 @@ class TodayBookingsCard extends ConsumerWidget {
                           waiting: ref.watch(waitingBookingIdsProvider).contains(b.id)),
                     ].where((p) => p.trim().isNotEmpty).join(' · '),
                   ),
-                  onTap: () => context.push(Routes.reservation(b.id)),
+                  onTap: mayOpen(Routes.reservation(b.id), ref.watch(myPermissionsProvider))
+                      ? () => context.push(Routes.reservation(b.id))
+                      : null,
                 ),
           ],
         ),

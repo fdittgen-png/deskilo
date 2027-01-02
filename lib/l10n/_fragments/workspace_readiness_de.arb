@@ -66,6 +66,8 @@
   "readinessSetAside": "Für später zurückgestellt",
   "readinessSetAsideUndo": "Rückgängig",
   "readinessSetAsideFailed": "Das konnte nicht gespeichert werden. Bitte erneut versuchen.",
+  "membersCannotBookYet": "Mitglieder können noch nicht buchen: Ihrer Rolle fehlt das Recht dazu.",
+  "membersCannotBookAsk": "Wer die Rollen verwaltet, kann es geben.",
   "readinessGrantMembers": "Mitglieder buchen lassen",
   "readinessGrantMembersDone": "Mitglieder können jetzt buchen, den Kalender sehen, einander schreiben und ihr eigenes Konto sehen."
 }

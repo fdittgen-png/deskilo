@@ -29,6 +29,7 @@ import '../../domain/workspace_role.dart';
 import '../../domain/workspace_tasks.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_roles_providers.dart';
+import '../../providers/workspace_tax_reference.dart';
 import '../widgets/role_editor_sheet.dart';
 import '../widgets/role_holders_section.dart';
 import 'roles_screen_labels.dart';
@@ -50,8 +51,7 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
   Future<void> _edit(WorkspaceRole? role) async {
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
-    final locale =
-        workspace.defaultLocale.isEmpty ? 'en' : workspace.defaultLocale;
+    final locale = businessLanguageOf(workspace, workspaceTaxReference(ref));
     var saved = false; // #1884 B — a sheet closed unsaved is a step too
     // #4795 -- opens as a task: a sheet on a phone, a dialog or a side panel at the desk
     await showTask<void>(
@@ -116,7 +116,7 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
     final l10n = context.l10n;
     final roles = ref.watch(workspaceRolesProvider);
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    final locale = (workspace?.defaultLocale.isEmpty ?? true) ? 'en' : workspace!.defaultLocale;
+    final locale = workspace == null ? 'en' : businessLanguageOf(workspace, watchWorkspaceTaxReference(ref));
     String may(WorkspaceRole role) => role.builtin
         ? l10n.roleBuiltInSubtitle
         : role.permissions.isEmpty

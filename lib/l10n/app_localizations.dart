@@ -28474,6 +28474,12 @@ abstract class AppLocalizations {
   /// **'The link must start with https://.'**
   String get documentsLinkNotHttps;
 
+  /// Under who may see a document, when it is for all members and the role of the members does not open the documents; right is the name of that right
+  ///
+  /// In en, this message translates to:
+  /// **'Members do not open the documents yet: their role lacks the right “{right}”. You give it under Roles.'**
+  String documentsMembersLackRight(String right);
+
   /// Workspace document library (#500)
   ///
   /// In en, this message translates to:
@@ -91928,11 +91934,29 @@ abstract class AppLocalizations {
   /// **'Members in this role'**
   String get roleEditorHolders;
 
+  /// Over the save button of a role: the key is one of the four built-in roles
+  ///
+  /// In en, this message translates to:
+  /// **'This key belongs to a built-in role. Choose another one.'**
+  String get roleEditorKeyBuiltIn;
+
   /// #1528 the roles of a space: roleEditorKeyHelp
   ///
   /// In en, this message translates to:
   /// **'Lower-case letters, digits and underscores. It never changes: the people who hold the role point at it.'**
   String get roleEditorKeyHelp;
+
+  /// Over the save button of a role: its key is missing or not in the allowed form
+  ///
+  /// In en, this message translates to:
+  /// **'To save, enter a key: lower-case letters, digits and underscores, starting with a letter.'**
+  String get roleEditorMissingKey;
+
+  /// Over the save button of a role: the name in the language of the business is missing; language is the name of that language in the language of the reader
+  ///
+  /// In en, this message translates to:
+  /// **'To save, enter the role\'s name in {language}.'**
+  String roleEditorMissingName(String language);
 
   /// #1528 the roles of a space: roleEditorNameFor
   ///

@@ -255,6 +255,35 @@ void main() {
     expect(repo.documents.map((d) => d.id), ['d2']);
   });
 
+  testWidgets('a document for all members says when their role does not open the documents', (tester) async {
+    final repo = FakeWorkspaceRepository.withWorkspace()..documents.add(doc('d1', 'House rules'));
+    repo.workspaces[0] = repo.workspaces[0].copyWith(rolePermissions: const {'member': <String>[]});
+    await pumpDocuments(tester, workspace: repo);
+    await tester.tap(rowMenu('d1'));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('records-action-audience')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('document-audience-note')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('document-audience-cancel')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('documents-add')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('document-audience-note')), findsOneWidget, reason: 'the add form says it too');
+  });
+
+  testWidgets('a document for all members says nothing when their role opens the documents', (tester) async {
+    final repo = FakeWorkspaceRepository.withWorkspace()..documents.add(doc('d1', 'House rules'));
+    repo.workspaces[0] = repo.workspaces[0].copyWith(rolePermissions: const {'member': ['viewDocuments']});
+    await pumpDocuments(tester, workspace: repo);
+    await tester.tap(rowMenu('d1'));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('records-action-audience')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('document-audience-edit')), findsOneWidget);
+    expect(find.byKey(const ValueKey('document-audience-note')), findsNothing);
+  });
+
   testWidgets('#4070 Edit audience changes who sees the document',
       (tester) async {
     final repo = FakeWorkspaceRepository.withWorkspace()

@@ -256,7 +256,12 @@ SetupGoalAnswer _goalAnswer(SetupGoal goal, _GoalFacts facts) {
       (SetupGoalPiece.noCustomer, !facts.members.any((m) => !m.isOwner)),
     ]),
   };
-  return lacks == null ? const SetupGoalCan() : SetupGoalLacks(lacks);
+  if (lacks != null) return SetupGoalLacks(lacks);
+  // who is to book needs the right to it, once there is something to book
+  final booked = goal.steps.contains(SetupStepId.memberRights);
+  return booked && !facts.ready.contains('member_rights')
+      ? const SetupGoalLacks(SetupGoalPiece.membersMayNotBook)
+      : const SetupGoalCan();
 }
 
 /// The first piece of [checks] that is missing; null when none is.

@@ -66,6 +66,8 @@
   "readinessSetAside": "Dejado para más tarde",
   "readinessSetAsideUndo": "Deshacer",
   "readinessSetAsideFailed": "No se pudo guardar. Inténtelo de nuevo.",
+  "membersCannotBookYet": "Los miembros aún no pueden reservar: a su rol le falta ese permiso.",
+  "membersCannotBookAsk": "Quien gestiona los roles puede darlo.",
   "readinessGrantMembers": "Permitir que los miembros reserven",
   "readinessGrantMembersDone": "Los miembros ya pueden reservar, ver el calendario, escribirse y ver su propia cuenta."
 }

@@ -63,6 +63,10 @@
   "@setupLacksOpenDay": {
     "description": "Setup: what is missing before the first booking of a place."
   },
+  "setupLacksMemberRights": "Members may not book yet.",
+  "@setupLacksMemberRights": {
+    "description": "What is missing before a client can book: the role of the members lacks the right to book"
+  },
   "setupLacksPrice": "A price is missing.",
   "@setupLacksPrice": {
     "description": "Setup: what is missing before the first booking of a place."

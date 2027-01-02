@@ -16,6 +16,7 @@ import '../../core/shortcuts/shortcut_scope.dart';
 import '../../core/ui/kit/row_menu.dart';
 import '../../features/events/presentation/attention_words.dart';
 import '../../features/events/providers/attention_providers.dart';
+import '../../features/events/providers/decisions_access.dart';
 import '../../features/reservations/presentation/widgets/space_scan.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
@@ -167,7 +168,7 @@ List<ShellBarControl> shellBarControls(
     // person's own pages (#1823); the avatar below is one tap away.
     if (features.contains(WorkspaceFeature.quickSearch))
       _searchControl(context),
-    if (features.contains(WorkspaceFeature.eventsTab))
+    if (features.contains(WorkspaceFeature.eventsTab) && ref.watch(opensDecisionsProvider))
       () {
         final label = l10n.titleDashDetail(
           lexiconText(context, key: 'tabEvents', fallback: l10n.tabEvents),

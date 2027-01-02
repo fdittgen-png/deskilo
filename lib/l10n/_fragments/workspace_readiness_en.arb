@@ -228,6 +228,14 @@
   "@readinessSetAsideFailed": {
     "description": "#1636 workspace_readiness (0307)"
   },
+  "membersCannotBookYet": "Members cannot book yet: their role lacks the right to do so.",
+  "@membersCannotBookYet": {
+    "description": "Under a request to join that waits for a decision, while the role of the members has no right to book"
+  },
+  "membersCannotBookAsk": "Somebody who manages the roles can give it.",
+  "@membersCannotBookAsk": {
+    "description": "After membersCannotBookYet, for a reader who does not manage the roles themselves"
+  },
   "readinessGrantMembers": "Let members book",
   "readinessGrantMembersDone": "Members can now book, see the calendar, write to each other and see their own account.",
   "@readinessGrantMembers": {

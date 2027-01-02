@@ -161,6 +161,14 @@ void main() {
     expect(find.byKey(MemberRolesCard.chipKeyFor('tresorier')), findsNothing);
   });
 
+  testWidgets('the Administrator is offered once, by the request that is validated', (tester) async {
+    final s = _seed();
+    await _pump(tester, const MemberPage(memberId: 'ben'), workspace: s.workspace, roles: s.roles);
+    await _openAddSheet(tester);
+    expect(find.byKey(const ValueKey('role-assign-administrator')), findsOneWidget);
+    expect(find.byKey(const ValueKey('role-assign-admin')), findsNothing);
+  });
+
   testWidgets('the Administrator role asked for again after a lost answer is one request', (tester) async {
     final s = _seed(made: _LostRoleChange.new);
     final workspace = s.workspace as _LostRoleChange;

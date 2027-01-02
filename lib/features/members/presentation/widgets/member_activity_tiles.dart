@@ -26,8 +26,9 @@ import 'member_page_context.dart';
 List<Widget> _memberMoneyTiles(
   Member m,
   Set<WorkspaceFeature> f,
-  Set<WorkspacePermission> p,
-) => [
+  Set<WorkspacePermission> p, {
+  required bool own,
+}) => [
   // carnets, VIES, certificates
   // #3863 — a carnet is spent by place bookings, so only with the places.
   if (f.contains(WorkspaceFeature.placeBooking) &&
@@ -43,8 +44,11 @@ List<Widget> _memberMoneyTiles(
       !m.isKiosk &&
       (p.contains(WorkspacePermission.viewFinances) || p.contains(WorkspacePermission.issueInvoices)))
     MemberAllowanceTile(memberId: m.id),
-  // #4718 -- what the member holds of the business's catalogue
-  if (f.contains(WorkspaceFeature.useCatalogue) && !m.isKiosk)
+  // #4718 -- what the member holds of the business's catalogue: theirs to read, and for who reads the finances or manages
+  // the services, as the server's use_catalogue_balance_v1 asks
+  if (f.contains(WorkspaceFeature.useCatalogue) &&
+      !m.isKiosk &&
+      (own || p.contains(WorkspacePermission.viewFinances) || p.contains(WorkspacePermission.manageServices)))
     HeldUsesTile(workspaceId: m.workspaceId, memberId: m.id),
   if (f.contains(WorkspaceFeature.viesVerification) &&
       !m.isKiosk &&
@@ -178,7 +182,7 @@ List<Widget> memberBillingTiles(MemberPageContext c) {
   final member = c.member;
   final l10n = c.l10n;
   return <Widget>[
-    ..._memberMoneyTiles(member, c.facts.features, c.facts.rights),
+    ..._memberMoneyTiles(member, c.facts.features, c.facts.rights, own: c.isSelf),
     ...memberActionRow(
       c,
       MemberAction.subscription,

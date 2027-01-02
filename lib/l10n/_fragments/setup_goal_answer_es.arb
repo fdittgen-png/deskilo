@@ -15,6 +15,7 @@
   "setupLacksFreeTime": "No hay ningún hueco libre que se pueda reservar.",
   "setupLacksPlace": "No se puede reservar ningún puesto.",
   "setupLacksOpenDay": "No se puede reservar ningún día de apertura.",
+  "setupLacksMemberRights": "Los miembros aún no pueden reservar.",
   "setupLacksPrice": "Falta un precio.",
   "setupLacksFee": "Ninguna membresía tiene cuota todavía.",
   "setupLacksPayingMember": "Todavía nadie tiene una membresía con cuota.",

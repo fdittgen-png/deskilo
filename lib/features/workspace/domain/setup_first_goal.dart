@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The first thing a business wants to have done, by what kind of business it
-// is, and the one or two steps of the setup guide before it. The table here
+// is, and the few steps of the setup guide before it. The table here
 // is the one table: the server's `setup_goal_table()` is generated from it,
 // and a test holds the two equal. Pure Dart.
 import 'dart:convert';
@@ -18,9 +18,9 @@ const setupGoalSettingKey = 'business.first_goal';
 /// A first goal, with the [steps] that come before it.
 enum SetupGoal {
   invoice('invoice', WorkspaceFeature.invoicing, [SetupStepId.legalIdentity, SetupStepId.paymentMethods]),
-  classBooking('class_booking', WorkspaceFeature.sessions, [SetupStepId.sessionServices, SetupStepId.sessionTimetable]),
-  appointment('appointment', WorkspaceFeature.sessionAppointments, [SetupStepId.sessionServices, SetupStepId.sessionPractitioners]),
-  placeBooking('place_booking', WorkspaceFeature.placeBooking, [SetupStepId.places, SetupStepId.pricing]),
+  classBooking('class_booking', WorkspaceFeature.sessions, [SetupStepId.sessionServices, SetupStepId.sessionTimetable, SetupStepId.memberRights]),
+  appointment('appointment', WorkspaceFeature.sessionAppointments, [SetupStepId.sessionServices, SetupStepId.sessionPractitioners, SetupStepId.memberRights]),
+  placeBooking('place_booking', WorkspaceFeature.placeBooking, [SetupStepId.places, SetupStepId.pricing, SetupStepId.memberRights]),
   membershipFee('membership_fee', WorkspaceFeature.subscriptionInvoices, [SetupStepId.pricing, SetupStepId.invite]),
   quote('quote', WorkspaceFeature.customerQuotes, [SetupStepId.legalIdentity]),
   time('time', WorkspaceFeature.projectTime, []);
@@ -52,7 +52,7 @@ class SetupFirstGoal {
 
   final SetupGoal goal;
 
-  /// The steps before the goal that apply to the business, one or two.
+  /// The steps before the goal that apply to the business, three at most.
   final List<SetupStepStatus> steps;
 
   /// Whether it has happened: the invoice is issued, the class is booked.

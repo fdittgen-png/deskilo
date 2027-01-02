@@ -12,6 +12,7 @@
 // nobody holds.
 import 'package:flutter/material.dart';
 
+import '../../../../core/i18n/country_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_choice_controls.dart';
@@ -55,6 +56,7 @@ class RoleEditorSheet extends StatefulWidget {
   final bool readOnly;
 
   static const Key saveKey = Key('role-editor-save');
+  static const Key missingKey = Key('role-editor-missing');
   static const Key keyFieldKey = Key('role-editor-key');
   static const Key builtInNoteKey = Key('role-editor-builtin-note');
   static const Key readOnlyNoteKey = Key('role-editor-read-only-note');
@@ -69,7 +71,15 @@ class RoleEditorSheet extends StatefulWidget {
 }
 
 class _RoleEditorSheetState extends State<RoleEditorSheet> {
-  static const _locales = ['en', 'fr', 'de', 'es', 'it'];
+  static const _shipped = ['en', 'fr', 'de', 'es', 'it'];
+
+  /// The languages a name can be given in, the one that is asked for first.
+  late final _locales = [
+    for (final l in _shipped)
+      if (l == widget.workspaceLocale) l,
+    for (final l in _shipped)
+      if (l != widget.workspaceLocale) l,
+  ];
 
   late final TextEditingController _key;
   late final Map<String, TextEditingController> _names;
@@ -128,6 +138,14 @@ class _RoleEditorSheetState extends State<RoleEditorSheet> {
   bool get _canSave =>
       !widget.saving &&
       roleProblem(_draft, widget.workspaceLocale) == null;
+
+  /// What is still missing before the role can be saved, in words; null when nothing is.
+  String? _missing(AppLocalizations l10n) => switch (roleProblem(_draft, widget.workspaceLocale)) {
+    null => null,
+    RoleProblem.key => l10n.roleEditorMissingKey,
+    RoleProblem.builtIn => l10n.roleEditorKeyBuiltIn,
+    RoleProblem.name => l10n.roleEditorMissingName(localizedLanguageName(l10n, widget.workspaceLocale)),
+  };
 
   /// Whether the role is in use, and a switch for each right it adds; one the person may not give is locked and says why.
   List<Widget> _rights(AppLocalizations l10n, ThemeData theme) => [
@@ -221,6 +239,11 @@ class _RoleEditorSheetState extends State<RoleEditorSheet> {
               ],
               if (!widget.readOnly) ...[
                 const SizedBox(height: AppSpacing.lg),
+                if (_missing(l10n) case final missing?)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                    child: Text(missing, key: RoleEditorSheet.missingKey, style: theme.textTheme.bodyMedium),
+                  ),
                 FilledButton(
                   key: RoleEditorSheet.saveKey,
                   onPressed: _canSave ? () => widget.onSave(_draft) : null,
