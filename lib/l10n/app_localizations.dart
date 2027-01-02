@@ -57088,6 +57088,12 @@ abstract class AppLocalizations {
   /// **'Charges VAT'**
   String get linkedDetailsVat;
 
+  /// On a document for a linked business whose record has no address; name is the business: linkedDetailsWaiting
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has confirmed the link, but its address is not in your record yet: the document would carry the name only. Take its details over first.'**
+  String linkedDetailsWaiting(String name);
+
   /// Column: what this business has on the record.
   ///
   /// In en, this message translates to:

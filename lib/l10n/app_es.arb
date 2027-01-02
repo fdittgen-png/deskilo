@@ -19662,6 +19662,15 @@
   "linkedDetailsUnread": "No se han podido leer sus propios datos.",
   "linkedDetailsUse": "Usar los de la empresa",
   "linkedDetailsVat": "Cobra IVA",
+  "linkedDetailsWaiting": "{name} ha confirmado el vínculo, pero su dirección aún no está en su ficha: el documento solo llevaría el nombre. Tome primero sus datos.",
+  "@linkedDetailsWaiting": {
+    "description": "On a document for a linked business whose record has no address; name is the business: linkedDetailsWaiting",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "linkedDetailsYours": "Los suyos",
   "linkedInvoiceCreditBillMissing": "Corrige la factura {number} y ninguna factura aprobada de este vendedor lleva ese número. Elija la factura.",
   "linkedInvoiceCreditNoBill": "No cita ninguna factura. Elija la factura que corrige.",

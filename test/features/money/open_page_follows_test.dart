@@ -113,8 +113,8 @@ void main() {
     for (final table in ['ledger_entries', 'invoices', 'invoice_matches']) {
       test('follows a change of $table', () async {
         final payments = _Payments();
-        final container = _container(payments: payments);
-        container.listen(receivedPaymentsProvider(january), (_, _) {});
+        final container = _container(payments: payments)
+          ..listen(receivedPaymentsProvider(january), (_, _) {});
         expect(await container.read(receivedPaymentsProvider(january).future), isEmpty);
 
         payments.amounts.add(12000);
@@ -129,9 +129,9 @@ void main() {
       final container = _container(
         payments: payments,
         overrides: [invoiceMatchesProvider.overrideWith((ref) async => const {})],
-      );
-      container.listen(invoiceMatchesProvider, (_, _) {});
-      container.listen(receivedPaymentsProvider(january), (_, _) {});
+      )
+        ..listen(invoiceMatchesProvider, (_, _) {})
+        ..listen(receivedPaymentsProvider(january), (_, _) {});
       await _settle();
       expect(payments.reads, 1);
 
@@ -145,8 +145,8 @@ void main() {
   });
 
   test('the last export is the one just made', () async {
-    final container = _container(overrides: [bookPeriodRepositoryProvider.overrideWithValue(FakeBookPeriodRepository(today: DateTime(2027, 1, 2)))]);
-    container.listen(bookPeriodsProvider('ws-1'), (_, _) {});
+    final container = _container(overrides: [bookPeriodRepositoryProvider.overrideWithValue(FakeBookPeriodRepository(today: DateTime(2027, 1, 2)))])
+      ..listen(bookPeriodsProvider('ws-1'), (_, _) {});
     final before = (await container.read(bookPeriodsProvider('ws-1').future)).exports.length;
 
     await container
@@ -159,8 +159,8 @@ void main() {
 
   test('a customer made at the desk has their name in the rows of the open money page', () async {
     final customers = _Customers();
-    final container = _container(overrides: [billingCustomerRepositoryProvider.overrideWithValue(customers)]);
-    container.listen(billingCustomersProvider('ws-1'), (_, _) {});
+    final container = _container(overrides: [billingCustomerRepositoryProvider.overrideWithValue(customers)])
+      ..listen(billingCustomersProvider('ws-1'), (_, _) {});
     expect(await container.read(billingCustomersProvider('ws-1').future), isEmpty);
 
     customers.all.add(

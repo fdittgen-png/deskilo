@@ -38384,6 +38384,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get linkedDetailsVat => 'Berechnet Umsatzsteuer';
 
   @override
+  String linkedDetailsWaiting(String name) {
+    return '$name hat die Verknüpfung bestätigt, aber die Adresse steht noch nicht in Ihrem Datensatz: Das Dokument würde nur den Namen tragen. Übernehmen Sie zuerst die Angaben.';
+  }
+
+  @override
   String get linkedDetailsYours => 'Ihre Angaben';
 
   @override

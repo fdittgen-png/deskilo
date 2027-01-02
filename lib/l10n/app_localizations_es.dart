@@ -38257,6 +38257,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get linkedDetailsVat => 'Cobra IVA';
 
   @override
+  String linkedDetailsWaiting(String name) {
+    return '$name ha confirmado el vínculo, pero su dirección aún no está en su ficha: el documento solo llevaría el nombre. Tome primero sus datos.';
+  }
+
+  @override
   String get linkedDetailsYours => 'Los suyos';
 
   @override

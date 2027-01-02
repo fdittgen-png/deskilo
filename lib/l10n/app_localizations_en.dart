@@ -38003,6 +38003,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkedDetailsVat => 'Charges VAT';
 
   @override
+  String linkedDetailsWaiting(String name) {
+    return '$name has confirmed the link, but its address is not in your record yet: the document would carry the name only. Take its details over first.';
+  }
+
+  @override
   String get linkedDetailsYours => 'Yours';
 
   @override

@@ -42,6 +42,7 @@ import 'customer_figures_section.dart';
 import 'customer_vat_numbers_section.dart';
 import 'held_classes_card.dart';
 import 'linked_business_details.dart';
+import 'linked_details_waiting.dart' show useTheirsInCustomer;
 import 'linked_business_write.dart';
 
 /// A line of a section: what it is and its value.
@@ -87,17 +88,6 @@ class BillingCustomerRecord extends ConsumerWidget {
       if (billingCustomerProblemText(l10n, outcome) case final problem?) AppSnack.error(context, problem);
     }
     if (outcome is CommandDone) await left?.endTicked();
-  }
-
-  /// Saves the details [taken] from the linked business in the customer, at the revision it was read; the list is read
-  /// again either way.
-  Future<String?> _useTheirs(BuildContext context, WidgetRef ref, List<DetailDifference> taken) async {
-    final l10n = context.l10n;
-    final outcome = await ref
-        .read(billingCustomerCommandProvider)
-        .save(workspaceId, customer, customerWithTheirs(customer, taken), capacity: customer.capacity);
-    if (context.mounted) ref.invalidate(billingCustomersProvider(workspaceId));
-    return billingCustomerProblemText(l10n, outcome);
   }
 
   @override
@@ -196,7 +186,7 @@ class BillingCustomerRecord extends ConsumerWidget {
                   linkId: id,
                   mine: customerDetails(customer),
                   region: d.subdivision,
-                  onUse: mayChange ? (taken) => _useTheirs(context, ref, taken) : null,
+                  onUse: mayChange ? (taken) => useTheirsInCustomer(context, ref, workspaceId: workspaceId, customer: customer, taken: taken) : null,
                 ),
               ),
             LinkedWriteButton(party: (workspaceId: workspaceId, kind: NewLinkedRecordKind.customer, recordId: id)),

@@ -38315,6 +38315,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get linkedDetailsVat => 'Applica l’IVA';
 
   @override
+  String linkedDetailsWaiting(String name) {
+    return '$name ha confermato il collegamento, ma il suo indirizzo non è ancora nella scheda: il documento porterebbe solo il nome. Riprendi prima i suoi dati.';
+  }
+
+  @override
   String get linkedDetailsYours => 'I Suoi';
 
   @override

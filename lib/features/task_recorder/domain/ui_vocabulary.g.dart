@@ -4184,6 +4184,7 @@ const Set<String> uiKeys = {
   'linked-details-saved',
   'linked-details-terms',
   'linked-details-use',
+  'linked-details-waiting',
   'linked-invoice-again',
   'linked-invoice-became',
   'linked-invoice-close',

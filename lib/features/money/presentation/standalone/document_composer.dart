@@ -28,6 +28,7 @@ import 'document_charges_block.dart';
 import 'document_code_field.dart';
 import 'document_composer_words.dart';
 import 'document_customer_field.dart';
+import '../widgets/linked_details_waiting.dart';
 import 'document_lines_room.dart';
 import 'document_section_head.dart';
 import 'document_terms_field.dart';
@@ -138,8 +139,24 @@ class DocumentComposer extends ConsumerWidget {
     return untaxed.exempt ? context.l10n.documentNoVatExempt : context.l10n.documentNoVatNotSubject;
   }
 
-  /// Who the document is for: the shared customer field. A new document starts here.
-  Widget _customerField() => LongTaskStart(
+  /// Who the document is for: the shared customer field, and under it the details of a linked business that wait to be taken
+  /// over. A new document starts here.
+  Widget _customerField() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _customerChoice(),
+      if (draft.subject case final subject? when !locked)
+        LinkedDetailsWaiting(
+          key: ValueKey('${words.keyPrefix}-linked-details-$subject'),
+          workspaceId: workspaceId,
+          subjectId: subject,
+          onTaken: onChanged,
+        ),
+    ],
+  );
+
+  /// The field the customer is chosen in.
+  Widget _customerChoice() => LongTaskStart(
     active: draft.subject == null,
     child: DocumentCustomerField(
       keyPrefix: words.keyPrefix,

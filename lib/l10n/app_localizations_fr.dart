@@ -38425,6 +38425,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkedDetailsVat => 'Facture la TVA';
 
   @override
+  String linkedDetailsWaiting(String name) {
+    return '$name a confirmé le lien, mais son adresse n’est pas encore dans votre fiche : le document ne porterait que le nom. Reprenez d’abord ses coordonnées.';
+  }
+
+  @override
   String get linkedDetailsYours => 'Les vôtres';
 
   @override
