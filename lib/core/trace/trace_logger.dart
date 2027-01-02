@@ -7,6 +7,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../codes/pg_code.dart';
 import '../failure/app_failure.dart';
 import 'redaction.dart';
+import 'support_number.dart';
 
 part 'trace_logger.g.dart';
 
@@ -90,6 +91,7 @@ class TraceEntry {
     this.errorType,
     this.errorCode,
     this.source,
+    this.number,
   });
 
   final DateTime ts;
@@ -108,6 +110,9 @@ class TraceEntry {
   /// The name the program gives what failed: a provider's or a server function's. Never a class (a release build
   /// shortens those), a key or a value; null where the program has no name for it.
   final String? source;
+
+  /// What the failure is found by when a person reads it out; null for a line that is no failure.
+  final String? number;
 }
 
 
@@ -123,6 +128,7 @@ class TraceLogger {
     this.capacity = 500,
     this.maxFileBytes = 512 * 1024,
     this.errorCodeOf = _failureCodeOf,
+    this.serverNumberOf = _noServerNumber,
   });
 
   /// #4416 — the code an error carried (a refusal's, a database answer's),
@@ -130,6 +136,10 @@ class TraceLogger {
   /// the database's too (`createAppTraceLogger`): this file stays free of the
   /// server client, so the command-line tools that reach it still run.
   final String? Function(Object error) errorCodeOf;
+
+  /// The number a server function named for its failure, which is then the number here too. A plain logger knows none.
+  final String? Function(Object error) serverNumberOf;
+  static String? _noServerNumber(Object _) => null;
 
   /// Global fallback for call sites without a Riverpod ref (main-zone
   /// hooks, repositories). Set during bootstrap; defaults to a
@@ -186,6 +196,9 @@ class TraceLogger {
       errorType: error?.runtimeType.toString(),
       errorCode: error == null ? null : errorCodeOf(error),
       source: source,
+      number: error == null || level.index < TraceLevel.warn.index
+          ? null
+          : giveSupportNumber(error, server: serverNumberOf(error)),
     );
     _buffer.add(entry);
     if (_buffer.length > capacity) {
@@ -256,6 +269,7 @@ class TraceLogger {
       ..write(e.area)
       ..write(': ')
       ..write(e.message.replaceAll('\n', r'\n'));
+    if (e.number != null) b.write(' | number ${e.number}');
     if (e.error != null) b.write(' | ${e.error!.replaceAll('\n', r'\n')}');
     if (e.stack != null) b.write(' | ${e.stack!.replaceAll('\n', r'\n')}');
     // #1240 — masked HERE, at the single point every entry passes

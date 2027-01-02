@@ -9,7 +9,9 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../browser/page_reload.dart';
 import '../cache/read_failure.dart';
+import '../failure/problem_report.dart';
 import '../looking_around/look_refusals.dart';
+import '../trace/support_number.dart';
 
 /// The icon and the text for the read that failed with [error].
 ///
@@ -25,5 +27,9 @@ import '../looking_around/look_refusals.dart';
       _ when readTookTooLong(error) => (icon: Icons.hourglass_disabled_outlined, text: l10n.readStateTooLong),
       ReadFailure.transient => (icon: Icons.cloud_off_outlined, text: l10n.readStateOffline),
       ReadFailure.denied => (icon: Icons.lock_outline, text: l10n.readStateDenied),
-      ReadFailure.other => (icon: Icons.error_outline, text: l10n.readStateFailed),
+      // nothing more can be said of it, so it names the number its line in the log is found by
+      ReadFailure.other => (
+        icon: Icons.error_outline,
+        text: withSupportNumber(l10n, l10n.readStateFailed, supportNumberOf(error)),
+      ),
     };

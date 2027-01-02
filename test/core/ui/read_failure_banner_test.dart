@@ -71,7 +71,7 @@ void main() {
         tester,
         ReadFailureBanner(error: StateError('x'), onRetry: () => retried++),
       );
-      expect(find.text(_en.readStateFailed), findsOneWidget);
+      expect(find.textContaining(_en.readStateFailed), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('inline-banner-action')));
       expect(retried, 1);
     },
@@ -91,7 +91,7 @@ void main() {
       ),
     );
     expect(find.text('This quote is not yours to see.'), findsOneWidget);
-    expect(find.text(_en.readStateFailed), findsNothing);
+    expect(find.textContaining(_en.readStateFailed), findsNothing);
     await tester.tap(find.byKey(const ValueKey('quote-retry')));
     expect(retried, 1);
   });

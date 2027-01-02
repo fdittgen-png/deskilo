@@ -15,6 +15,7 @@ import 'trace_place.dart';
 TraceLogger createAppTraceLogger() => TraceLogger(
   directoryProvider: getApplicationSupportDirectory,
   errorCodeOf: traceErrorCode,
+  serverNumberOf: serverFailureNumber,
 );
 
 /// The code the trace keeps of [error]: the server's own, or, for a refusal a

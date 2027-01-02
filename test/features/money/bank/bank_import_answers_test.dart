@@ -314,7 +314,7 @@ void main() {
     await _pressImport(tester);
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(
-      find.descendant(of: find.byKey(const ValueKey('form-sheet-error')), matching: find.text(_saveFailed)).hitTestable(),
+      find.descendant(of: find.byKey(const ValueKey('form-sheet-error')), matching: find.textContaining(_saveFailed)).hitTestable(),
       findsOneWidget,
     );
 

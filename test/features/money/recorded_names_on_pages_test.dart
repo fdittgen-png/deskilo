@@ -201,7 +201,7 @@ void main() {
       expect(await start.of(recordingInvoice(_invoice)), same(_invoice));
       expect(await start.of(recordingInvoice(_invoice).copyWith(id: 'i-2')), isNull);
       await tester.pump();
-      expect(find.text(AppLocalizationsEn().readStateFailed), findsOneWidget);
+      expect(find.textContaining(AppLocalizationsEn().readStateFailed), findsOneWidget);
     });
   });
 
