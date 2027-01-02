@@ -68,6 +68,7 @@ Future<FakeWorkspaceRepository> _open(
 }) async {
   final space = _space(owner: owner)
     ..memberTermChanges.addAll(terms)
+    ..memberNames = {'member-1': 'Flo', 'member-2': 'Iris JANSEN'}
     // the demo's dated commands read the test's day
     ..termClock = FixedClock(kTestNow);
   await pumpRoute(
@@ -529,14 +530,20 @@ void main() {
                 )
                 .data ??
             '',
-        contains('first on the statement of June 2026'),
+        allOf(contains('New plan: No plan'), contains('first on the statement of June 2026')),
+      );
+      // whose plan it is, and the one they have with its price
+      expect(tester.widget<Text>(find.byKey(const ValueKey('member-change-name'))).data, 'Iris JANSEN');
+      expect(
+        tester.widget<Text>(find.byKey(const ValueKey('member-change-present'))).data,
+        allOf(startsWith('Present plan: 50'), contains('a month')),
       );
       await tester.tap(find.byKey(const ValueKey('member-change-apply')));
       await tester.pumpAndSettle();
-      expect(
-        textOf(find.byKey(const ValueKey('member-change-outcome-member-2'))),
-        contains('Takes effect on'),
-      );
+      // the window closes and says what became of it; no second one is left to be closed
+      expect(find.byKey(const ValueKey('member-change-close')), findsNothing);
+      expect(find.byKey(const ValueKey('member-change-apply')), findsNothing);
+      expect(find.textContaining('Takes effect on'), findsWidgets);
       // Waiting for its day: the share has not changed yet.
       expect(space.memberOf('member-2')?.subscriptionPct, 50);
       expect(space.memberTermChanges.single.state, MemberTermState.scheduled);
