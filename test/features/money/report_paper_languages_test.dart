@@ -159,22 +159,15 @@ void _golden(String name, String actual) {
   );
 }
 
-/// The words of the document in [language], by the app's own bundle.
+/// The words of the document in [language], by the app's own bundle. An invoice without tax and without a payment has
+/// neither a total before tax nor a row of payments, in either drawing.
 List<String> _words(AppLocalizations l10n, {required bool positioned}) => [
   l10n.invoicePdfIssuedOn,
   l10n.invoicePdfDescription,
-  l10n.invoiceBalance,
-  if (positioned) ...[
-    l10n.invoicePdfPayments,
-    l10n.vatPdfNet,
-    l10n.reportColQty,
-    l10n.reportColUnitPrice,
-    l10n.reportColTotal,
-    l10n.invoicePdfTitle,
-  ] else ...[
-    l10n.invoicePdfIssuedBy,
-    l10n.invoicePdfCharges,
-  ],
+  l10n.reportColTotal,
+  l10n.reportColQty,
+  l10n.reportColUnitPrice,
+  if (positioned) l10n.invoicePdfTitle,
 ];
 
 /// A space of any width is a space.

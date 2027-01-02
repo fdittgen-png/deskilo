@@ -33548,13 +33548,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicePdfBilledTo => 'Billed to';
 
   @override
-  String get invoicePdfBuyerReference => 'Service reference';
+  String get invoicePdfBuyerReference => 'Your reference';
 
   @override
   String get invoicePdfCharges => 'Charges';
 
   @override
   String get invoicePdfCopy => 'Copy';
+
+  @override
+  String invoicePdfCorrects(String number) {
+    return 'Credit note on invoice $number';
+  }
+
+  @override
+  String invoicePdfCorrectsOf(String number, String day) {
+    return 'Credit note on invoice $number of $day';
+  }
 
   @override
   String get invoicePdfCreditNote => 'Credit note';
@@ -33628,7 +33638,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get invoicePdfPurchaseOrder => 'Order reference';
+  String get invoicePdfPurchaseOrder => 'Your order';
 
   @override
   String get invoicePdfReplaces => 'Replaces';
@@ -33661,7 +33671,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicePdfSubtotal => 'Subtotal';
 
   @override
+  String invoicePdfSupplied(String period) {
+    return 'Supplied: $period';
+  }
+
+  @override
   String get invoicePdfTitle => 'Invoice';
+
+  @override
+  String get invoicePdfTotalGross => 'Total incl. VAT';
 
   @override
   String invoicePdfVoidedOn(String date) {
@@ -58714,6 +58732,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderPdfLevelLabel => 'Reminder level';
 
   @override
+  String reminderPdfNewDeadline(String day) {
+    return 'Please pay by $day at the latest.';
+  }
+
+  @override
   String get reminderPdfOpeningFirm =>
       'despite our previous reminder, the invoice below remains unpaid. Please settle the amount without delay.';
 
@@ -59211,10 +59234,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportCoaTitle => 'Chart of accounts — preview';
 
   @override
+  String get reportColLineNet => 'Total excl. VAT';
+
+  @override
   String get reportColQty => 'Qty';
 
   @override
   String get reportColTotal => 'Total';
+
+  @override
+  String get reportColUnitNet => 'Unit price excl. VAT';
 
   @override
   String get reportColUnitPrice => 'Unit price';

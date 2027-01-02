@@ -16848,12 +16848,14 @@
   "invoicePdfAnnex": "Anexo — detalles",
   "invoicePdfAttendance": "Asistencias",
   "invoicePdfBilledTo": "Facturar a",
-  "invoicePdfBuyerReference": "Servicio",
+  "invoicePdfBuyerReference": "Su referencia",
   "@invoicePdfBuyerReference": {
     "description": "#922 chorus pro: invoicePdfBuyerReference"
   },
   "invoicePdfCharges": "Cargos",
   "invoicePdfCopy": "Copia",
+  "invoicePdfCorrects": "Abono de la factura {number}",
+  "invoicePdfCorrectsOf": "Abono de la factura {number} del {day}",
   "invoicePdfCreditNote": "Nota de crédito",
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
@@ -16882,7 +16884,7 @@
   "invoicePdfPayments": "Pagos",
   "invoicePdfProforma": "Proforma",
   "invoicePdfProformaNamed": "Proforma {name}",
-  "invoicePdfPurchaseOrder": "Referencia de pedido",
+  "invoicePdfPurchaseOrder": "Su pedido",
   "@invoicePdfPurchaseOrder": {
     "description": "#922 chorus pro: invoicePdfPurchaseOrder"
   },
@@ -16907,7 +16909,9 @@
   "@invoicePdfSubtotal": {
     "description": "#2362 sales tax: invoicePdfSubtotal"
   },
+  "invoicePdfSupplied": "Entrega o servicio: {period}",
   "invoicePdfTitle": "Factura",
+  "invoicePdfTotalGross": "Total IVA incl.",
   "invoicePdfVoidedOn": "ERRÓNEA — anulada el {date}",
   "invoicePickMember": "Elija un miembro para ver lo que registró su mes.",
   "invoicePreviewUnavailable": "No se pudo leer la vista previa, así que no se muestra nada y no se puede emitir nada. Cambie de mes o inténtelo de nuevo.",
@@ -28187,6 +28191,7 @@
   "reminderPdfDaysOpen": "Abierta desde hace",
   "reminderPdfDaysOpenLine": "{days, plural, one{Abierta desde hace {days} día} other{Abierta desde hace {days} días}}",
   "reminderPdfLevelLabel": "Nivel de recordatorio",
+  "reminderPdfNewDeadline": "Pague a más tardar el {day}, por favor.",
   "reminderPdfOpeningFirm": "a pesar de nuestro recordatorio anterior, la factura de abajo sigue sin pagar. Por favor, liquida el importe sin demora.",
   "reminderPdfOpeningFriendly": "este es un recordatorio amistoso: la factura de abajo sigue abierta. Seguramente un simple despiste — sin problema.",
   "reminderPdfTitleFirm": "Recordatorio",
@@ -28483,6 +28488,7 @@
   "@reportCoaTitle": {
     "description": "#671 - report document text (reportCoaTitle)"
   },
+  "reportColLineNet": "Total sin IVA",
   "reportColQty": "Cant.",
   "@reportColQty": {
     "description": "French facture layout: line-table column headers (#482)"
@@ -28491,6 +28497,7 @@
   "@reportColTotal": {
     "description": "French facture layout: line-table column headers (#482)"
   },
+  "reportColUnitNet": "Precio unit. sin IVA",
   "reportColUnitPrice": "Precio unit.",
   "@reportColUnitPrice": {
     "description": "French facture layout: line-table column headers (#482)"

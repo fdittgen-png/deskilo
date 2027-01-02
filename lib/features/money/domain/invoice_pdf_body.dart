@@ -362,7 +362,7 @@ pw.Table(
                     pw.TableRow(children: [
                       pw.Padding(
                         padding: const pw.EdgeInsets.symmetric(vertical: 3),
-                        child: PdfText(row.startsAt.split('T').first,
+                        child: PdfText(sheet.request.dayText(row.startsAt.split('T').first),
                             style: const pw.TextStyle(
                                 fontSize: 9, color: pdfInk)),
                       ),
@@ -406,7 +406,7 @@ pw.Table(
                     pw.TableRow(children: [
                       pw.Padding(
                         padding: const pw.EdgeInsets.symmetric(vertical: 3),
-                        child: PdfText(entry.on,
+                        child: PdfText(sheet.request.dayText(entry.on),
                             style: const pw.TextStyle(
                                 fontSize: 9, color: pdfInk)),
                       ),

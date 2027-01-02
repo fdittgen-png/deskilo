@@ -224,6 +224,14 @@ class InvoiceBalance {
       remainingCents != totalCents && (paidCents != 0 || creditedCents != 0);
 }
 
+/// What an original of [invoice] says was paid: the payment of [match] when it was made on the day of the sale, which is
+/// then one document with its payment; null for any later payment, which never changes an original, and for one that
+/// still awaits its approval. [dayOf] gives the day of an instant on the calendar of the business.
+InvoiceBalance? balancePaidWithSale(Invoice invoice, InvoiceMatch? match, {required DateTime Function(DateTime at) dayOf}) {
+  if (match == null || match.pending) return null;
+  return dayOf(invoice.issuedAt) == dayOf(match.matchedAt) ? invoiceBalanceOf(invoice, match) : null;
+}
+
 /// The balance of [invoice] under [match]; [all] holds its credit notes
 /// (#4558, `creditOfInvoiceId`) and [matches] what was paid back on them. An
 /// invoice: its total less what is settled of it; a payment that awaits its

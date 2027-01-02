@@ -12,3 +12,19 @@ extension InvoiceSalesTax on Invoice {
   int quotedCents(InvoiceLine line) =>
       isSalesTax ? line.netCents ?? line.amountCents : line.amountCents;
 }
+
+/// The certificate every exempt-by-certificate total cites, once each.
+List<String> exemptionCertificateLines(
+  List<InvoiceVatTotal> totals,
+  String caption,
+) {
+  final seen = <String>{};
+  for (final total in totals) {
+    if (total.exemptionBasis != 'certificate') continue;
+    final number = '${total.certificate['number'] ?? ''}'.trim();
+    if (number.isEmpty) continue;
+    final state = '${total.certificate['state'] ?? ''}'.trim();
+    seen.add('$caption $number${state.isEmpty ? '' : ' ($state)'}');
+  }
+  return seen.toList();
+}

@@ -78,12 +78,14 @@ class ReportStrings {
     this.nameDashLabel = '{name} — {label}',
     this.cancelledLine = _cancelledLine,
     this.creditedLine = _creditedLine,
+    this.exemptCertificate = 'Exemption certificate',
     this.noVatGoodsExported = 'No VAT charged: goods exported outside the European Union.',
     this.noVatServicesOutside = 'No VAT charged: services supplied outside the European Union.',
     this.noVatGoodsAndServicesOutside =
         'No VAT charged: goods exported and services supplied outside the European Union.',
     this.noVatReverseCharge = 'Reverse charge: the customer owes the VAT.',
     this.daysOpen = _daysOpen,
+    this.daysLate = _daysLate,
     this.unitQuantity = _noUnitWords,
     this.onDate = _onDate,
     this.countryName = _countryCode,
@@ -214,6 +216,9 @@ class ReportStrings {
   static String _creditedLine(int line, String number) =>
       'Credits line $line of invoice $number';
 
+  /// What precedes the number of the certificate a customer buys free of a sales tax by.
+  final String exemptCertificate;
+
   /// Why goods for a customer outside the Union bear no VAT.
   final String noVatGoodsExported;
 
@@ -228,6 +233,10 @@ class ReportStrings {
 
   /// #3768 -- how long a reminded invoice has been open, with the plural of
   /// the day count in the document's language (`days_open_text`).
+  /// How long a payment is late, as a whole line.
+  final String Function(int days) daysLate;
+  static String _daysLate(int days) => days == 1 ? 'Overdue by 1 day' : 'Overdue by $days days';
+
   final String Function(int days) daysOpen;
   static String _daysOpen(int days) =>
       days == 1 ? 'Open for 1 day' : 'Open for $days days';

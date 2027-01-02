@@ -29,6 +29,9 @@ ReportBands professionalReportBands({
         ReportDocument.purchaseOrder ||
         // #4561 — a delivery note states its own date and the document it delivers.
         ReportDocument.deliveryNote ||
+        // a customer's statements name the customer, the day or the period themselves.
+        ReportDocument.customerStatement ||
+        ReportDocument.customerStatementPeriod ||
         ReportDocument.biAnalytics ||
         ReportDocument.workspaceConfiguration ||
         ReportDocument.bankReconciliation ||
@@ -54,10 +57,10 @@ ReportBands professionalReportBands({
 {% if client_address != "" %}> {{ client_address }}{% endif %}
 {% if period != "" %}> {{ period }}{% endif %}
 {% if issued != "" %}> ${l10n.invoicePdfIssuedOn} {{ issued }}{% endif %}
-{% if vat_period != "" %}> {{ vat_period }}{% endif %}
-{% if vat_basis_note != "" %}> {{ vat_basis_note }}{% endif %}
-{% if status_from != "" %}> {{ status_from }} → {{ status_to }}{% endif %}
-{% if coa_chart_name != "" %}> {{ coa_chart_name }} ({{ coa_chart_code }}) · {{ country }}{% endif %}''',
+{% if vat_period != nil and vat_period != "" %}> {{ vat_period }}{% endif %}
+{% if vat_basis_note != nil and vat_basis_note != "" %}> {{ vat_basis_note }}{% endif %}
+{% if status_from != nil and status_from != "" %}> {{ status_from }} – {{ status_to }}{% endif %}
+{% if coa_chart_name != nil and coa_chart_name != "" %}> {{ coa_chart_name }} ({{ coa_chart_code }}) · {{ country }}{% endif %}''',
     body: content.body,
     // Operational summaries and badge sheets must not request payment
     // or claim statutory late-payment penalties merely by sharing a style.

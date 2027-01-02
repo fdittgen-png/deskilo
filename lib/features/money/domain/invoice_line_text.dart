@@ -2,7 +2,7 @@
 import 'dart:collection';
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, JsonReader;
 import 'package:intl/intl.dart';
 
 import '../../../core/i18n/app_format.dart';
@@ -211,3 +211,18 @@ String? lineUnitPriceText(InvoiceLine line, MoneyFormat currency) {
   final price = entered == null ? null : num.tryParse(entered);
   return price == null ? entered : currency.formatUnitPrice(price);
 }
+
+/// The price of one unit of [line] before tax: as entered where it was entered
+/// so, else the line's own [netCents] over its quantity, to four places at
+/// most, which is as far as a reader multiplies it back by hand.
+String lineUnitNetText(InvoiceLine line, MoneyFormat currency, {required int netCents}) {
+  final facts = line.exactFacts;
+  final entered = facts == null || facts.unitPrice.gross ? null : lineUnitPriceText(line, currency);
+  if (entered != null) return entered;
+  final count = (facts == null ? line.quantity : num.tryParse(facts.quantity.text)) ?? 1;
+  return currency.formatUnitPrice(netOfOneUnit(netCents, count, minorPerMajor: Currencies.minorPerMajor(currency.code)));
+}
+
+/// [netCents] shared over [count] units, in the major unit of its currency and to four places at most.
+num netOfOneUnit(int netCents, num count, {required int minorPerMajor}) =>
+    (netCents / (count == 0 ? 1 : count) / minorPerMajor * 10000).round() / 10000;

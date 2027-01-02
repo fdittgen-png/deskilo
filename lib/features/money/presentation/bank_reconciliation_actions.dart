@@ -28,8 +28,8 @@ class BankReconciliationActions {
     required String workspaceId,
     required String statementId,
     required String title,
-    required BankReconciliationWords words,
   }) async {
+    final l10n = context.l10n;
     final actorState = ref.read(authStateProvider);
     // #4414 kept: a command's precondition, not a view
     if (actorState.isLoading || actorState.hasError) {
@@ -71,6 +71,7 @@ class BankReconciliationActions {
       invoicePdfTemplateProvider,
       invoicePdfTemplateProvider.future,
     );
+    final words = await readBankReconciliationWords(ref, l10n);
     if (!context.mounted) return;
     final workspaceState = ref.read(currentWorkspaceProvider);
     final workspace = workspaceState.value;

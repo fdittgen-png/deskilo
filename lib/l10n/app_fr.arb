@@ -16848,12 +16848,14 @@
   "invoicePdfAnnex": "Annexe — détails",
   "invoicePdfAttendance": "Présences",
   "invoicePdfBilledTo": "Facturé à",
-  "invoicePdfBuyerReference": "Service exécutant",
+  "invoicePdfBuyerReference": "Votre référence",
   "@invoicePdfBuyerReference": {
     "description": "#922 chorus pro: invoicePdfBuyerReference"
   },
   "invoicePdfCharges": "Charges",
   "invoicePdfCopy": "Copie",
+  "invoicePdfCorrects": "Avoir sur la facture {number}",
+  "invoicePdfCorrectsOf": "Avoir sur la facture {number} du {day}",
   "invoicePdfCreditNote": "Avoir",
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
@@ -16882,7 +16884,7 @@
   "invoicePdfPayments": "Paiements",
   "invoicePdfProforma": "Proforma",
   "invoicePdfProformaNamed": "Proforma {name}",
-  "invoicePdfPurchaseOrder": "N° d'engagement",
+  "invoicePdfPurchaseOrder": "Votre commande",
   "@invoicePdfPurchaseOrder": {
     "description": "#922 chorus pro: invoicePdfPurchaseOrder"
   },
@@ -16907,7 +16909,9 @@
   "@invoicePdfSubtotal": {
     "description": "#2362 sales tax: invoicePdfSubtotal"
   },
+  "invoicePdfSupplied": "Livraison ou prestation : {period}",
   "invoicePdfTitle": "Facture",
+  "invoicePdfTotalGross": "Total TTC",
   "invoicePdfVoidedOn": "ERRONÉE — annulée le {date}",
   "invoicePickMember": "Choisissez un membre pour voir ce que son mois a enregistré.",
   "invoicePreviewUnavailable": "L’aperçu n’a pas pu être lu : rien n’est affiché et rien ne peut être émis. Changez de mois ou réessayez.",
@@ -28187,6 +28191,7 @@
   "reminderPdfDaysOpen": "Ouverte depuis",
   "reminderPdfDaysOpenLine": "{days, plural, one{Ouverte depuis {days} jour} other{Ouverte depuis {days} jours}}",
   "reminderPdfLevelLabel": "Niveau de relance",
+  "reminderPdfNewDeadline": "Merci de régler au plus tard le {day}.",
   "reminderPdfOpeningFirm": "malgré notre relance précédente, la facture ci-dessous reste impayée. Merci de régler le montant sans délai.",
   "reminderPdfOpeningFriendly": "petit rappel amical : la facture ci-dessous est encore ouverte. Un simple oubli, sans doute — pas d'inquiétude.",
   "reminderPdfTitleFirm": "Relance",
@@ -28483,6 +28488,7 @@
   "@reportCoaTitle": {
     "description": "#671 - report document text (reportCoaTitle)"
   },
+  "reportColLineNet": "Total HT",
   "reportColQty": "Qté",
   "@reportColQty": {
     "description": "French facture layout: line-table column headers (#482)"
@@ -28491,6 +28497,7 @@
   "@reportColTotal": {
     "description": "French facture layout: line-table column headers (#482)"
   },
+  "reportColUnitNet": "Prix unit. HT",
   "reportColUnitPrice": "Prix unit.",
   "@reportColUnitPrice": {
     "description": "French facture layout: line-table column headers (#482)"

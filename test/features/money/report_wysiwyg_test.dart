@@ -20,6 +20,14 @@ final _png = base64Decode(
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQ'
     'DwAEhQGAhKmMIQAAAABJRU5ErkJggg==');
 
+/// Takes the shipped design; its button stands under the whole page, however long the page is.
+Future<void> _reset(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const ValueKey('invoice-template-reset')));
+  await tester.pump();
+  await tester.tap(find.byKey(const ValueKey('invoice-template-reset')));
+  await tester.pump();
+}
+
 void main() {
   group('![name] markup (#488)', () {
     test('parses to a ReportImage block', () {
@@ -84,25 +92,24 @@ void main() {
     await pumpInvoices(tester, money: await seededMoney());
 
     await tapInvoicingTool(tester, 'invoice-template-button');
-    await tester.tap(find.byKey(const ValueKey('invoice-template-reset')));
-    await tester.pump();
+    await _reset(tester);
     await tester.ensureVisible(
         find.byKey(const ValueKey('invoice-template-mode')));
     await tester.tap(find.text('Visual'));
     await tester.pumpAndSettle();
 
-    // #498 — the band renders STYLED; line 0 is the layout's columns
-    // fence (a boundary), line 1 the title. Tap it → in-place editor.
+    // #498 — the band renders STYLED; line 0 is the title, the name of the
+    // business. Tap it → in-place editor.
     await tester.ensureVisible(
-        find.byKey(const ValueKey('visual-header-line-1')));
-    await tester.tap(find.byKey(const ValueKey('visual-header-line-1')));
+        find.byKey(const ValueKey('visual-header-line-0')));
+    await tester.tap(find.byKey(const ValueKey('visual-header-line-0')));
     await tester.pumpAndSettle();
     await tester.enterText(
-      find.byKey(const ValueKey('visual-header-field-1')),
+      find.byKey(const ValueKey('visual-header-field-0')),
       'MY COMPANY',
     );
     await tester
-        .tap(find.byKey(const ValueKey('visual-header-done-1')));
+        .tap(find.byKey(const ValueKey('visual-header-done-0')));
     await tester.pumpAndSettle();
     // Back to markup: the visual edit is IN the controller.
     await tester.ensureVisible(
@@ -122,8 +129,7 @@ void main() {
     await pumpInvoices(tester, money: await seededMoney());
 
     await tapInvoicingTool(tester, 'invoice-template-button');
-    await tester.tap(find.byKey(const ValueKey('invoice-template-reset')));
-    await tester.pump();
+    await _reset(tester);
     await tester.ensureVisible(
         find.byKey(const ValueKey('invoice-template-mode')));
     await tester.tap(find.text('Visual'));
@@ -132,8 +138,8 @@ void main() {
     // No raw-markup row list: the band paints STYLED elements —
     // tapping the title line opens the in-place editor with a palette.
     await tester.ensureVisible(
-        find.byKey(const ValueKey('visual-header-line-1')));
-    await tester.tap(find.byKey(const ValueKey('visual-header-line-1')));
+        find.byKey(const ValueKey('visual-header-line-0')));
+    await tester.tap(find.byKey(const ValueKey('visual-header-line-0')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('visual-header-palette')),
         findsOneWidget);
@@ -143,7 +149,7 @@ void main() {
         .tap(find.byKey(const ValueKey('visual-header-token-member')));
     await tester.pumpAndSettle();
     final text = tester
-        .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('visual-header-field-1')), matching: find.byType(TextField), matchRoot: true))
+        .widget<TextField>(find.descendant(of: find.byKey(const ValueKey('visual-header-field-0')), matching: find.byType(TextField), matchRoot: true))
         .controller!
         .text;
     expect(text, contains('{{ member }}'));
@@ -188,8 +194,7 @@ void main() {
       (tester) async {
     await pumpInvoices(tester, money: await seededMoney());
     await tapInvoicingTool(tester, 'invoice-template-button');
-    await tester.tap(find.byKey(const ValueKey('invoice-template-reset')));
-    await tester.pump();
+    await _reset(tester);
     await tester.ensureVisible(
         find.byKey(const ValueKey('invoice-template-mode')));
     await tester.tap(find.text('Visual'));
@@ -208,7 +213,7 @@ void main() {
     // the styled span sits under Text.rich's default wrapper.
     final wrapper = tester
         .widgetList<RichText>(find.descendant(
-            of: find.byKey(const ValueKey('visual-header-line-1')),
+            of: find.byKey(const ValueKey('visual-header-line-0')),
             matching: find.byType(RichText)))
         .first
         .text as TextSpan;
@@ -224,8 +229,7 @@ void main() {
       'out, values in — and back', (tester) async {
     await pumpInvoices(tester, money: await seededMoney());
     await tapInvoicingTool(tester, 'invoice-template-button');
-    await tester.tap(find.byKey(const ValueKey('invoice-template-reset')));
-    await tester.pump();
+    await _reset(tester);
     await tester.ensureVisible(
         find.byKey(const ValueKey('invoice-template-mode')));
     await tester.tap(find.text('Visual'));
@@ -246,14 +250,14 @@ void main() {
             of: find.byKey(const ValueKey('report-designer-preview')),
             matching: find.textContaining('{{', findRichText: true)),
         findsNothing);
-    expect(find.byKey(const ValueKey('visual-header-line-1')),
+    expect(find.byKey(const ValueKey('visual-header-line-0')),
         findsNothing);
 
     await tester.tap(find.descendant(
         of: find.byKey(const ValueKey('report-designer-mode')),
         matching: find.text('Design')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('visual-header-line-1')),
+    expect(find.byKey(const ValueKey('visual-header-line-0')),
         findsOneWidget);
 
     // The zoom control offers fixed scales beside fit-width.
@@ -262,7 +266,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('100%'));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('visual-header-line-1')),
+    expect(find.byKey(const ValueKey('visual-header-line-0')),
         findsOneWidget);
   });
 }

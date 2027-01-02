@@ -50,26 +50,30 @@ ReportBands _quoteBands(AppLocalizations l10n) {
   final issuedLine = l10n.invoicePdfIssuedOnDate('{{ issued }}');
   return ReportBands(
     header:
-        '# {{ workspace }}\n{{ workspace_address }}\n${reportSellerNumbers(l10n)}\n---\n'
+        '# $reportSellerName\n{{ workspace_address }}\n${reportSellerNumbers(l10n)}\n---\n'
         '{{ client_name }}\n{{ client_address }}\n---\n'
         '# $title {{ number }}\n> $issuedLine · '
         "${l10n.quoteValidUntil('{{ valid_until }}')}"
+        '{% if purchase_order != "" %}\n> ${l10n.invoicePdfPurchaseOrder} {{ purchase_order }}{% endif %}'
+        '{% if buyer_reference != "" %}\n> ${l10n.invoicePdfBuyerReference} {{ buyer_reference }}{% endif %}'
         "{% if delivery_term != nil and delivery_term != \"\" %}\n> ${l10n.handoverTermLine('{{ delivery_term }}')}{% endif %}",
     continuation: '{{ workspace }} — $title {{ number }}\n---',
-    body:
+    // the lines with their taxes, then the total: two blocks of rows
+    body: [
         // #4996 -- each line under its number
-        '{% for line in lines %}{% if line.no != "" %}{{ line.no }} {% endif %}{{ line.label }} · {{ line.qty }} × '
-        '{{ line.unit_price }} | {{ line.amount }}\n{% endfor %}'
-        '---\n${l10n.vatPdfNet} | {{ net_total }}\n'
-        '{% if has_vat %}{% for v in vat %}${l10n.vatPdfVat} {{ v.rate }} | '
-        '{{ v.amount }}\n{% endfor %}{% endif %}'
-        '= ${l10n.reportColTotal} | {{ total }}\n'
+        // every amount of a line before tax, as its column says; the tax stands under them
+        '= ${l10n.invoicePdfDescription} | ${l10n.reportColQty} | ${reportNetColumn(l10n.reportColUnitNet, l10n.reportColUnitPrice)} | ${reportNetColumn(l10n.reportColLineNet, l10n.reportColTotal)}\n'
+        '{% for line in lines %}{% if line.no != "" %}{{ line.no }} {% endif %}{{ line.label }} | {{ line.qty }} | '
+        '{{ line.unit_net }} | {{ line.amount }}\n{% endfor %}'
+        '---\n${reportTaxLines(l10n)}',
+        '= ${reportGrossTotal(l10n)} | {{ total }}\n'
         '{% if note != "" %}\n{{ note }}\n{% endif %}'
         // #4715 -- the payment clauses of the terms the quote names, else the customer's
         '{% if payment_terms != "" %}\n> {{ payment_terms }}\n{% endif %}'
         '{% if escompte != "" %}> {{ escompte }}\n{% endif %}'
         '{% if late_penalty != "" %}> {{ late_penalty }}\n{% endif %}'
         '{% if recovery_indemnity != "" %}> {{ recovery_indemnity }}\n{% endif %}',
+    ].join(),
     footer: _signedFooter,
   );
 }

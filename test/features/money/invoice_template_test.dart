@@ -200,8 +200,9 @@ void main() {
         },
       );
       expect(report, isNotNull);
-      // #482 — the facture layout opens with the brand/title column row.
-      expect(report!.header.first, isA<ReportColumns>());
+      // #482 — the letterhead stands alone in the header, the paper and its customer side by side under it.
+      expect(report!.header.first, isA<ReportHeading>());
+      expect(report.body.first, isA<ReportColumns>());
       expect(report.body.whereType<ReportTableRow>().length,
           greaterThanOrEqualTo(3));
     });
@@ -229,7 +230,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('invoice-template-save')));
     await tester.pumpAndSettle();
 
-    expect(money.pdfTemplate.header, contains('{{ number }}'));
+    expect(money.pdfTemplate.body, contains('{{ number }}'));
     expect(money.pdfTemplate.body, contains('{% for line in lines %}'));
     expect(money.pdfTemplate.footer,
         'Payable within 30 days. {% if voided %}VOID{% endif %}');

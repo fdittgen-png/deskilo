@@ -310,6 +310,7 @@ void reportDataTests() {
       [for (final v in data['vat']! as List<Object?>) (v! as Map)['rate']],
       ['New York State 4%', 'New York City 4.5%', 'MCTD 0.375%'],
     );
+    expect(data['exemption_reason'], contains('Exemption certificate ST-119.1 (NY)'));
     expect(data['net_total'], 'USD\u00A0150.00');
     expect(data['vat_total'], 'USD\u00A08.88');
     expect(data['total'], 'USD\u00A0158.88');

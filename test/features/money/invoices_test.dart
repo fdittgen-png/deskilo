@@ -306,9 +306,9 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    expect(saved.single.name, 'inv-2026-0001.pdf');
+    expect(saved.single.name, 'rechnung-inv-2026-0001-flo-2026-05-13.pdf');
     expect(String.fromCharCodes(saved.single.bytes.sublist(0, 5)), '%PDF-');
-    expect(find.textContaining('Download/inv-2026-0001.pdf'), findsOneWidget);
+    expect(find.textContaining('Download/rechnung-inv-2026-0001-flo-2026-05-13.pdf'), findsOneWidget);
   });
 
   testWidgets(
@@ -334,7 +334,7 @@ void main() {
     });
     await tester.pumpAndSettle();
 
-    expect(shared.single.name, 'inv-2026-0001.pdf');
+    expect(shared.single.name, 'rechnung-inv-2026-0001-flo-2026-05-13.pdf');
     expect(shared.single.mime, 'application/pdf');
     expect(String.fromCharCodes(shared.single.bytes.sublist(0, 5)), '%PDF-');
   });

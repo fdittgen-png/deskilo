@@ -33,7 +33,6 @@ class BankReconciliationArchive {
     final title = l10n.bankReconTitle;
     final coverageNotice =
         [l10n.bankReconCoverage, l10n.bankReconBooksUnavailable, l10n.bankReconClearingUnavailable].join('\n');
-    final words = bankReconciliationWordsOf(l10n);
     final actorState = ref.read(authStateProvider);
     // #4414 kept: a command's precondition, not a view
     if (actorState.isLoading || actorState.hasError) {
@@ -70,6 +69,10 @@ class BankReconciliationArchive {
       throw StateError('report context no longer available');
     }
     if (!sameScope()) throw StateError('workspace or account changed');
+    final words = await readBankReconciliationWords(ref, l10n);
+    if (!context.mounted) {
+      throw StateError('report context no longer available');
+    }
     final files = <String, List<int>>{
       'bank-reconciliation/coverage.txt': textBytes(coverageNotice),
     };

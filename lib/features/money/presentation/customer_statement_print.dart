@@ -25,6 +25,7 @@ import '../providers/money_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import 'business_shown.dart';
 import 'invoice_documents.dart';
+import 'paper_file_name.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
 
@@ -108,6 +109,9 @@ class CustomerStatementPrint {
       l10n.reportDocCustomerStatement,
       if (name.isNotEmpty) name,
     ].join(' · ');
+    final file = await businessPaperFileName(ref, (words) => words.reportDocCustomerStatement, customer: name, day: now);
+    if (!context.mounted) return;
+    stopUnlessShown(ref, space.workspaceId);
     final letter = prepareLetter(
       context,
       ref,
@@ -120,7 +124,7 @@ class CustomerStatementPrint {
       ref,
       keyPrefix: 'customer-statement',
       logMessage: 'customer statement pdf failed',
-      document: SheetDocument.letter(ref, letter, fileName: 'statement-${one.currency.toLowerCase()}.pdf'),
+      document: SheetDocument.letter(ref, letter, fileName: file),
     );
   }
 

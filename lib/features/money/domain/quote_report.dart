@@ -9,13 +9,14 @@
 library;
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show Currencies, isoDay;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 import 'package:intl/intl.dart';
 
 import '../../../core/i18n/money_format.dart';
 import 'customer_quote.dart';
 import 'customer_quote_lines.dart';
+import 'invoice_line_text.dart' show netOfOneUnit;
 import 'no_vat_notes.dart';
 import 'previewed_document.dart';
 import 'report_data_marks.dart';
@@ -31,6 +32,8 @@ typedef QuoteFormats = ({
   String Function(double percent) percent,
   // #5281 -- a quantity of a composer unit (hour, day, piece, job) in the document's words and number; null for any other unit
   String? Function(String unitCode, num count) unitQuantity,
+  // how many minor units of the currency make one major
+  int minorPerMajor,
 });
 
 /// The formats of a document written in [language] with the number
@@ -56,6 +59,7 @@ QuoteFormats quoteFormatsFor({
     price: (text) => money.formatUnitPrice(num.tryParse(text) ?? 0),
     percent: (percent) => rate.format(percent / 100),
     unitQuantity: unitQuantity,
+    minorPerMajor: Currencies.minorPerMajor(currency),
   );
 }
 
@@ -120,6 +124,7 @@ Map<String, Object?> quoteReportData(
     'net_total': format.money(net),
     'vat_total': format.money(tax),
     'has_vat': tax != 0,
+    'vat_lines': tax != 0,
     'vat': documentVatRows(revision.frozen, format),
     'total': format.money(total),
     'note': revision.notes,
@@ -138,8 +143,16 @@ Map<String, Object?> documentRow(
   'label': line.description,
   'qty': _quantityText(line, format),
   'unit_price': format.price(line.unitPrice),
+  'unit_net': amounts == null || !line.grossPrice ? format.price(line.unitPrice) : _unitNet(line, amounts, format),
   'amount': amounts == null ? '' : format.money(amounts.netCents),
 };
+
+/// What one unit of [line] costs before tax where its price was entered with the tax in it: its net amount over its
+/// quantity, to four places at most, which is as far as a reader multiplies it back by hand.
+String _unitNet(StandaloneLine line, QuoteLineAmounts amounts, QuoteFormats format) {
+  final net = netOfOneUnit(amounts.netCents, line.quantityValue ?? 1, minorPerMajor: format.minorPerMajor);
+  return format.price('$net');
+}
 
 /// #5281 -- a composer unit in the document's language and number ("2,5 heures"), a unit the business named itself as named.
 String _quantityText(StandaloneLine line, QuoteFormats format) {

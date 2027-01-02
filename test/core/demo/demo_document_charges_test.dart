@@ -265,6 +265,7 @@ void main() {
         price: (text) => text,
         percent: (p) => '$p',
         unitQuantity: (_, _) => null,
+        minorPerMajor: 100,
       ),
       head: (kind: 'Order confirmation', issuedBy: 'Atelier du Marché'),
     );

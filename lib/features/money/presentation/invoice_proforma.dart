@@ -18,7 +18,6 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../../profile/domain/personal_info.dart';
 import '../../workspace/providers/workspace_providers.dart';
-import '../domain/report_data.dart';
 import '../domain/seller_address.dart';
 import '../providers/money_providers.dart';
 import 'document_pictures.dart';
@@ -26,6 +25,8 @@ import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
 import 'invoice_on_screen.dart';
+import 'invoice_paper_data.dart';
+import 'paper_file_name.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
 import 'sent_invoice.dart';
@@ -91,25 +92,12 @@ Future<void> shareProforma(
             options,
             locale: locale,
             words: words,
-            data: {
-              ...invoiceReportData(
-                documentStringsIn(words, locale),
-                invoice,
-                memberTerms: options.memberTerms,
-                memberCapacity: options.memberCapacity,
-                dueAt: options.dueAt,
-                proforma: true,
-                copy: false,
-                workspace: options.workspace,
-                reference: reference,
-              ),
-              ...options.people.data,
-            },
+            data: invoicePaperData(documentStringsIn(words, locale), invoice, options),
           );
         },
         file: () async {
           final pdf = await buildInvoicePdfFile(context, invoice, options);
-          return (bytes: Uint8List.fromList(pdf.bytes), fileName: pdf.fileName);
+          return (bytes: Uint8List.fromList(pdf.bytes), fileName: await invoiceFileName(ref, invoice, proforma: true));
         },
       ),
     );

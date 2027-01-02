@@ -74,6 +74,8 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
   int? visualEditing;
   @override
   final visualEditController = TextEditingController();
+  @override
+  final visualLineFocus = FocusNode(debugLabel: 'the selected report line', canRequestFocus: false, skipTraversal: true);
 
   @override
   void initState() {
@@ -89,6 +91,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
   @override
   void dispose() {
     visualEditController.dispose();
+    visualLineFocus.dispose();
     super.dispose();
   }
 
@@ -110,7 +113,12 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
     final line = visualLines[index];
     final side = ReportPageScale.onPage(context, KitMetrics.minTarget);
     final target = BoxConstraints(minWidth: side, minHeight: side);
-    return Container(
+    return Focus(
+      focusNode: visualLineFocus,
+      // the node was made to hold the focus of others only
+      canRequestFocus: false,
+      skipTraversal: true,
+      child: Container(
       decoration: BoxDecoration(
         color: ReportPage.backdrop.withValues(alpha: .6),
         borderRadius: const BorderRadius.all(Radius.circular(6)),
@@ -226,6 +234,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
           ]),
         ],
       ),
+      ),
     );
   }
 
@@ -272,11 +281,7 @@ class ReportVisualEditorState extends ConsumerState<ReportVisualEditor>
               child: visualKindMenu(
                 key: ValueKey('${widget.bandKey}-add'),
                 tooltip: l10n.reportDesignerInsert,
-                onSelected: (kind) => visualMutate(() {
-                  visualAdopt(visualEdit.insertBelow(
-                      visualLines.length - 1, ReportVisualLine(kind, '')));
-                  visualEditController.text = '';
-                }),
+                onSelected: (kind) => visualInsertBelow(visualLines.length - 1, kind),
                 child: TextButton.icon(
                   icon: const Icon(Icons.add, size: 18),
                   label: Text(l10n.reportVisualAddLine),

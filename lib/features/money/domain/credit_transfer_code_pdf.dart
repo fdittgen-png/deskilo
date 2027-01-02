@@ -28,7 +28,8 @@ pw.Widget creditTransferCodeBlock(
 }) => pw.Row(
   mainAxisAlignment: pw.MainAxisAlignment.end,
   children: [
-    pw.Column(
+    // bounded, so that a caption wider than its place breaks instead of running over the margin
+    pw.Flexible(child: pw.Column(
       mainAxisSize: pw.MainAxisSize.min,
       children: [
         pw.BarcodeWidget(
@@ -39,10 +40,10 @@ pw.Widget creditTransferCodeBlock(
           drawText: false,
         ),
         pw.SizedBox(height: 3),
-        PdfText(caption, style: const pw.TextStyle(fontSize: 8, color: pdfInk)),
+        PdfText(caption, textAlign: pw.TextAlign.center, style: const pw.TextStyle(fontSize: 8, color: pdfInk)),
         PdfText(amount, style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: pdfInk)),
       ],
-    ),
+    )),
   ],
 );
 

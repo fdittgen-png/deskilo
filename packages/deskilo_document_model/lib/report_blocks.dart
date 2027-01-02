@@ -284,6 +284,8 @@ List<ReportBlock> _parseLines(List<String> lines) {
 /// One line of markup that is neither a column group nor an image: a divider, a heading, a muted line, a table row or text.
 ReportBlock _lineBlock(String trimmed) {
   if (trimmed == '---') return const ReportDivider();
+  // a heading of a lower order is set as a section too: its marks are never printed
+  if (trimmed.startsWith('### ')) return ReportSubheading(_plain(trimmed.substring(4).trim()));
   if (trimmed.startsWith('## ')) return ReportSubheading(_plain(trimmed.substring(3).trim()));
   if (trimmed.startsWith('# ')) return ReportHeading(_plain(trimmed.substring(2).trim()));
   if (trimmed.startsWith('> ')) return ReportMuted(_plain(trimmed.substring(2).trim()));

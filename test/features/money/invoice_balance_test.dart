@@ -6,6 +6,8 @@
 // remains; the statement reads the same balance on the phone (390) and at the
 // desk (1440), so a paid month never reads "owed"; and a desk tile is a button
 // only where pressing it changes the table.
+import 'package:deskilo/core/time/business_calendar.dart';
+import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo/features/money/domain/money_face.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
 import 'package:deskilo/features/money/presentation/invoice_status.dart';
@@ -76,6 +78,16 @@ void main() {
       );
       expect((b.totalCents, b.paidCents, b.remainingCents), (22655, 11327, 11328));
       expect(b.showsRemainder, isTrue);
+    });
+
+    test('an original states the payment made with the sale, and no later or waiting one', () {
+      final sale = _invoice('sale', 12000);
+      InvoiceMatch paid(DateTime at, String resolution) =>
+          InvoiceMatch(invoiceId: 'sale', paidCents: 12000, resolution: resolution, matchedAt: at);
+      DateTime day(DateTime at) => businessDayOf(null, at);
+      expect(balancePaidWithSale(sale, paid(kTestNow, 'exact'), dayOf: day)?.paidCents, 12000);
+      expect(balancePaidWithSale(sale, paid(kTestNow.add(const Duration(days: 1)), 'exact'), dayOf: day), isNull);
+      expect(balancePaidWithSale(sale, null, dayOf: day), isNull);
     });
 
     test('a refunded credit note owes nothing; open, the workspace owes it', () {

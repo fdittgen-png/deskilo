@@ -85,7 +85,7 @@ void main() {
   testWidgets('the file of a letter is printed from the same layout', (tester) async {
     final shared = await openBusinessLetter(tester, 'quote', template: const InvoicePdfTemplate(layouts: {'quote': _layout}));
     expect(await shareBusinessLetter(tester, 'quote', shared), contains('Mise en page'));
-    expect(shared.single.name, 'quote-QUO-0001.pdf');
+    expect(shared.single.name, 'devis-quo-0001-2026-11-16.pdf');
   });
 
   testWidgets('the standard letter is shown in the words it prints', (tester) async {

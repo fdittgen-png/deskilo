@@ -110,7 +110,7 @@
 6 lib/features/money/domain/invoice_issue_draft.dart
 6 lib/features/money/domain/invoice_line_text.dart
 7 lib/features/money/domain/invoice_original.dart
-2 lib/features/money/domain/invoice_pdf_sales_tax.dart
+2 lib/features/money/domain/invoice_sales_tax.dart
 7 lib/features/money/domain/package.dart
 19 lib/features/money/domain/payment_intent.dart
 2 lib/features/money/domain/report_data.dart

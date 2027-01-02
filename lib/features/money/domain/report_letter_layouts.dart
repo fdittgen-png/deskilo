@@ -12,6 +12,7 @@ import 'package:deskilo_document_model/paper.dart';
 import 'address_window.dart';
 import 'invoice_pdf_template.dart';
 import 'report_kind.dart';
+import 'report_letter_invoice_body.dart';
 import 'report_letter_strings.dart';
 import 'report_order_heading.dart';
 import 'report_till_layouts.dart';
@@ -60,23 +61,6 @@ String? resolveTillLayoutXml(InvoicePdfTemplate template, String kindId,
         {Paper roll = Paper.roll80, bool bandsDesigned = false}) =>
     template.layoutFor(kindId) ?? (bandsDesigned ? null : defaultTillLayoutXml(kindId, paper: roll));
 
-/// #4892 — the bottom row of an invoice or a reminder: the total as the
-/// [balance] due, or, once something was paid or credited, the invoice total,
-/// what was credited and paid, and the bold remainder.
-String _balanceRows(LetterStrings s, String balance) =>
-    '{% if remaining_to_pay != "" %}'
-    '<row><cell>${_esc(s.invoiceTotal)}</cell><cell>{{ total }}</cell></row>'
-    '{% if credited != "" %}<row><cell>${_esc(s.credited)}</cell><cell>{{ credited }}</cell></row>{% endif %}'
-    '{% if paid_so_far != "" %}<row><cell>${_esc(s.paidSoFar)}</cell><cell>{{ paid_so_far }}</cell></row>{% endif %}'
-    '<row bold="true"><cell>${_esc(s.remaining)}</cell><cell>{{ remaining_to_pay }}</cell></row>'
-    '{% else %}<row bold="true"><cell>$balance</cell><cell>{{ total }}</cell></row>{% endif %}';
-
-String _esc(String s) => s
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-
 /// The default positioned layout of [kindId] (the reminders share one
 /// body, the level printed from the data).
 ///
@@ -89,20 +73,17 @@ String defaultLetterLayoutXml(String kindId, LetterStrings s,
     ReportReminderSlot(:final level) => level,
     _ => 0,
   };
-  final title = _esc(_letterTitle(kindId, s, level));
-  final issuedOn = _esc(s.issuedOn);
-  final dueOn = _esc(s.dueOn);
-  final sites = _esc(s.sites);
-  final orderRef = _esc(s.orderRef);
-  final serviceRef = _esc(s.serviceRef);
-  final description = _esc(s.description);
-  final colQty = _esc(s.qty);
-  final colUnit = _esc(s.unitPrice);
-  final colTotal = _esc(s.total);
-  final payments = _esc(s.paymentsLabel);
-  final balance = _esc(s.balance);
-  final regards = _esc(s.regards);
-  final records = _esc(s.records);
+  final title = letterText(_letterTitle(kindId, s, level));
+  final issuedOn = letterText(s.issuedOn);
+  final dueOn = letterText(s.dueOn);
+  final description = letterText(s.description);
+  final colQty = letterText(s.qty);
+  final colUnit = letterText(s.unitPrice);
+  final colTotal = letterText(s.total);
+  final payments = letterText(s.paymentsLabel);
+  final balance = letterText(s.balance);
+  final regards = letterText(s.regards);
+  final records = letterText(s.records);
   final recipientWindow = switch (window) {
     AddressWindow.right => 'fr',
     AddressWindow.left => 'din',
@@ -128,52 +109,8 @@ String defaultLetterLayoutXml(String kindId, LetterStrings s,
       <row><cell>{{ line.label }}</cell><cell>{{ line.amount }}</cell></row>
       {% endfor %}
     </table>''';
-  const mentions = '''
-    <spacer size="6mm"/>
-    {% if vat_exigibility_mention != "" %}<text style="small">{{ vat_exigibility_mention }}</text>{% endif %}
-    {% if payment_terms != "" %}<text style="small">{{ payment_terms }}</text>{% endif %}
-    {% if escompte != "" %}<text style="small">{{ escompte }}</text>{% endif %}
-    {% if late_penalty != "" %}<text style="small">{{ late_penalty }}</text>{% endif %}
-    {% if recovery_indemnity != "" %}<text style="small">{{ recovery_indemnity }}</text>{% endif %}''';
-
   final body = switch (kindId) {
-    'invoice' || 'proforma' => '''
-    <text style="heading">{% if credit_note %}${_esc(s.creditNote)}{% elsif proforma %}${_esc(s.proforma)}{% elsif deposit_invoice %}${_esc(s.depositInvoice)}{% elsif final_invoice %}${_esc(s.finalInvoice)}{% else %}$title{% endif %} {{ number }}</text>
-    <text style="small">$issuedOn {{ issued }}{% if issued_by != "" %} · {{ issued_by }}{% endif %}</text>
-    {% if replaces != "" %}<text style="small">${_esc(s.replaces)} {{ replaces }}</text>{% endif %}
-    {% if due_date != "" %}<text style="small">$dueOn {{ due_date }}</text>{% endif %}
-    {% if usage_sites != "" %}<text style="small">$sites {{ usage_sites }}</text>{% endif %}
-    <text style="small">{{ period }}</text>
-    {% if client_vat_id != "" %}<text style="small">${_esc(s.vatNumber)}: {{ client_vat_id }}</text>{% endif %}{% if client_member_number != "" %}<text style="small">${_esc(s.memberNumber)}: {{ client_member_number }}</text>{% endif %}
-    {% if client_legal_id != "" %}<text style="small">{{ client_legal_id }}</text>{% endif %}
-    {% if purchase_order != "" %}<text style="small">$orderRef {{ purchase_order }}</text>{% endif %}
-    {% if buyer_reference != "" %}<text style="small">$serviceRef {{ buyer_reference }}</text>{% endif %}${_deliveryTermLine(s)}
-    <spacer size="4mm"/>
-$linesTable
-    <rule/>
-    <columns>
-      <column>
-        {% if exemption_reason != "" %}<text style="small">{{ exemption_reason }}</text>{% endif %}
-      </column>
-      <column>
-        <table>
-          <col w="60%"/><col w="40%" align="right"/>
-          <row><cell>${_esc(s.net)}</cell><cell>{{ net_total }}</cell></row>
-          {% if has_vat %}<row><cell>${_esc(s.vat)}</cell><cell>{{ vat_total }}</cell></row>{% endif %}
-          <row><cell>$payments</cell><cell>{{ payments }}</cell></row>
-          ${_balanceRows(s, balance)}
-        </table>
-      </column>
-    </columns>
-    {% if payment_code == true %}<columns><column>{% endif %}{% if has_vat %}
-    <spacer size="4mm"/>
-    <table>
-      <col w="30%"/><col w="35%" align="right"/><col w="35%" align="right"/>
-      <row bold="true"><cell>${_esc(s.vat)}</cell><cell>${_esc(s.net)}</cell><cell>${_esc(s.vat)}</cell></row>
-      {% for v in vat %}<row><cell>{{ v.rate }}</cell><cell>{{ v.net }}</cell><cell>{{ v.amount }}</cell></row>{% endfor %}
-    </table>
-    {% endif %}
-$mentions{% if payment_code == true %}</column><column><spacer size="4mm"/><image name="payment_code"/></column></columns>{% endif %}''',
+    'invoice' || 'proforma' => letterInvoiceBody(s, title),
     'statement' => '''
     <text style="heading">$title — {{ period }}</text>
     <text style="small">$issuedOn {{ issued }}</text>
@@ -201,14 +138,14 @@ $simpleLines
     // address in the window.
     'purchase_order' || 'quote' || 'order' || 'delivery_note' => _salesBody(kindId, s, title, linesTable),
     'status' => '''
-    <text style="heading">$title — {{ status_from }} → {{ status_to }}</text>
+    <text style="heading">$title — {{ status_from }} – {{ status_to }}</text>
     <text style="small">{{ workspace }} · {{ issued }}</text>
     <spacer size="4mm"/>
 $simpleLines
     <rule/>
     <table>
       <col w="70%"/><col w="30%" align="right"/>
-      <row bold="true"><cell>${_esc(s.statusNet)}</cell><cell>{{ status_net }}</cell></row>
+      <row bold="true"><cell>${letterText(s.statusNet)}</cell><cell>{{ status_net }}</cell></row>
     </table>
     <spacer size="4mm"/>
     <table>
@@ -234,14 +171,16 @@ $simpleLines
     _ => '''
     <text style="heading">$title — {{ number }}</text>
     <text style="small">{{ reminder_date }} · {{ days_open_text }}</text>
+    {% if due_date != nil and due_date != "" %}<text style="small">$dueOn {{ due_date }}{% if days_late_text != nil and days_late_text != "" %} · {{ days_late_text }}{% endif %}</text>{% endif %}
+    {% if new_deadline != nil and new_deadline != "" %}<text style="small">${letterText(s.newDeadline)}</text>{% endif %}
     <spacer size="4mm"/>
 $linesTable
     <rule/>
     <table>
       <col w="70%"/><col w="30%" align="right"/>
-      ${_balanceRows(s, balance)}
+      ${letterBalanceRows(s, total: s.invoiceTotal, due: s.balance)}
     </table>
-$mentions''',
+$letterMentions''',
   };
 
   return '''<report-layout version="1" page="A4" margin="20mm" margin-top="8mm" margin-bottom="8mm">
@@ -270,13 +209,13 @@ $body
       <column>
         <text style="small">{{ workspace }}{% if number != "" %} · {{ number }}{% endif %}</text>
         <text style="small">{{ workspace_address }}</text>
-        {% if seller_vat_id != "" %}<text style="small">${_esc(s.vatNumber)}: {{ seller_vat_id }}</text>{% endif %}
+        {% if seller_vat_id != "" %}<text style="small">${letterText(s.vatNumber)}: {{ seller_vat_id }}</text>{% endif %}
         {% if seller_registration != "" %}<text style="small">{{ seller_registration }}</text>{% endif %}
       </column>
       <column>
-        {% if iban != "" %}<text style="small">IBAN {{ iban }}</text>{% endif %}
-        {% if bic != "" %}<text style="small">BIC {{ bic }}</text>{% endif %}{% if invoice_reference != "" %}<text style="small">${_esc(s.paymentReference)} {{ invoice_reference }}</text>{% endif %}
-        {% if account_holder != "" %}<text style="small">{{ account_holder }}</text>{% endif %}
+        {% if credit_note != true %}{% if iban != "" %}<text style="small">IBAN {{ iban }}</text>{% endif %}
+        {% if bic != "" %}<text style="small">BIC {{ bic }}</text>{% endif %}{% if invoice_reference != "" %}<text style="small">${letterText(s.paymentReference)} {{ invoice_reference }}</text>{% endif %}
+        {% if account_holder != "" %}<text style="small">{{ account_holder }}</text>{% endif %}{% endif %}
       </column>
     </columns>
   </footer>
@@ -305,7 +244,7 @@ ${_priceGroup(s.included, 'included_items')}
 /// row leaves its heading out.
 String _priceGroup(String heading, String list) => '''
     {% for row in $list %}{% if forloop.first %}<spacer size="4mm"/>
-    <text style="subheading">${_esc(heading)}</text>
+    <text style="subheading">${letterText(heading)}</text>
     <table>
       <col w="130mm"/><col w="40mm" align="right"/>{% endif %}
       <row><cell>{{ row.label }}{% if row.when != "" %} · {{ row.when }}{% endif %}</cell><cell>{{ row.amount }}</cell></row>
@@ -332,7 +271,7 @@ String _letterTitle(String kindId, LetterStrings s, int level) =>
 /// The body of the document a business sends before or after trading: a
 /// purchase order to a supplier, a quote to a customer, the note that goes with goods delivered.
 String _salesBody(String kindId, LetterStrings s, String title, String lines) => switch (kindId) {
-  'quote' => _quoteBody(s, title, lines),
+  'quote' => _quoteBody(s, title),
   'order' => _orderBody(s, orderHeading(title), lines), // #4623
   'delivery_note' => _deliveryNoteBody(s, title), // #4561
   _ => _purchaseOrderBody(s, title, lines),
@@ -342,21 +281,21 @@ String _salesBody(String kindId, LetterStrings s, String title, String lines) =>
 /// Nothing in any other kind, whose lines have no such fact.
 String _listPriceBeside(String kindId, LetterStrings s) => kindId != 'order'
     ? ''
-    : '{% if line.list_price != nil and line.list_price != "" %} (${_esc(s.listPrice)} {{ line.list_price }}'
+    : '{% if line.list_price != nil and line.list_price != "" %} (${letterText(s.listPrice)} {{ line.list_price }}'
     '{% if line.discount != "" %}, −{{ line.discount }}{% endif %}){% endif %}';
 
 /// After the label of an order's line: the day it is wanted by and the day it ships, where the order's own days do not
 /// stand for them. Nothing in any other kind, whose lines have no such days.
 String _lineDays(String kindId, LetterStrings s) => kindId != 'order'
     ? ''
-    : '{% if line.wanted != nil and line.wanted != "" %} · ${_esc(s.wantedBy)} {{ line.wanted }}{% endif %}'
-    '{% if line.shipped != nil and line.shipped != "" %} · ${_esc(s.shipsOn)} {{ line.shipped }}{% endif %}';
+    : '{% if line.wanted != nil and line.wanted != "" %} · ${letterText(s.wantedBy)} {{ line.wanted }}{% endif %}'
+    '{% if line.shipped != nil and line.shipped != "" %} · ${letterText(s.shipsOn)} {{ line.shipped }}{% endif %}';
 
 /// Under the line of an order or a note, in a table of [columns]: the customer's own code for the article. Nothing where it
 /// has none.
 String _yourArticleRow(LetterStrings s, {required int columns}) =>
     '{% if line.your_article != nil and line.your_article != "" %}'
-    '<row><cell>${_esc(s.yourArticle)} {{ line.your_article }}</cell>${'<cell></cell>' * (columns - 1)}</row>{% endif %}';
+    '<row><cell>${letterText(s.yourArticle)} {{ line.your_article }}</cell>${'<cell></cell>' * (columns - 1)}</row>{% endif %}';
 
 /// The customer's own code under a line of an order. Nothing in any other kind that shares the table of lines.
 String _orderArticleRow(String kindId, LetterStrings s) => kindId == 'order' ? _yourArticleRow(s, columns: 4) : '';
@@ -365,34 +304,30 @@ String _orderArticleRow(String kindId, LetterStrings s) => kindId == 'order' ? _
 const _valueColumns = '''
       <col w="70%"/><col w="30%" align="right"/>''';
 
-/// The line of the delivery term, in a quote, an order and an invoice alike. Nothing where the document names none.
-String _deliveryTermLine(LetterStrings s) =>
-    '{% if delivery_term != nil and delivery_term != "" %}<text style="small">${_esc(s.deliveryTerm)} {{ delivery_term }}</text>{% endif %}';
-
 /// #4166 — the body of a quote: its reference (never an invoice number), its
 /// date and validity, the customer's own references, the lines, the net, the
 /// VAT per rate, the total, the notes and the regards.
-String _quoteBody(LetterStrings s, String title, String linesTable) =>
+String _quoteBody(LetterStrings s, String title) =>
     '''
     <text style="heading">$title {{ number }}</text>
-    <text style="small">${_esc(s.issuedOn)} {{ issued }} · ${_esc(s.validUntil)} {{ valid_until }}</text>
-    {% if purchase_order != "" %}<text style="small">${_esc(s.orderRef)} {{ purchase_order }}</text>{% endif %}
-    {% if buyer_reference != "" %}<text style="small">${_esc(s.serviceRef)} {{ buyer_reference }}</text>{% endif %}
-    ${_deliveryTermLine(s)}
+    <text style="small">${letterText(s.issuedOn)} {{ issued }} · ${letterText(s.validUntil)} {{ valid_until }}</text>
+    {% if purchase_order != "" %}<text style="small">${letterText(s.orderRef)} {{ purchase_order }}</text>{% endif %}
+    {% if buyer_reference != "" %}<text style="small">${letterText(s.serviceRef)} {{ buyer_reference }}</text>{% endif %}
+    ${letterDeliveryTermLine(s)}
     <spacer size="4mm"/>
-$linesTable
+${letterNetLines(s, invoice: false)}
     <rule/>
     <table>
 $_valueColumns
-      <row><cell>${_esc(s.net)}</cell><cell>{{ net_total }}</cell></row>
-      {% if has_vat %}{% for v in vat %}<row><cell>${_esc(s.vat)} {{ v.rate }}</cell><cell>{{ v.amount }}</cell></row>{% endfor %}{% endif %}
-      <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}</cell></row>
+      {% if has_vat %}<row><cell>${letterText(s.net)}</cell><cell>{{ net_total }}</cell></row>
+      {% for v in vat %}<row><cell>${letterTaxName(s)}</cell><cell>{{ v.amount }}</cell></row>{% endfor %}{% endif %}
+      <row bold="true"><cell>${letterGrossTotal(s)}</cell><cell>{{ total }}</cell></row>
     </table>
     {% if exemption_reason != "" %}<text style="small">{{ exemption_reason }}</text>{% endif %}
     {% if note != "" %}<spacer size="4mm"/><text>{{ note }}</text>{% endif %}
 $_quotePaymentClauses
     <spacer size="6mm"/>
-    <text>${_esc(s.regards)}</text>
+    <text>${letterText(s.regards)}</text>
     <text>{{ issued_by }}</text>''';
 
 /// #4623 — the body of an order confirmation: its reference, the day it was taken, the day it is wanted by and the day
@@ -401,26 +336,26 @@ $_quotePaymentClauses
 String _orderBody(LetterStrings s, String title, String linesTable) =>
     '''
     <text style="heading">$title {{ number }}</text>
-    <text style="small">${_esc(s.orderedOn)} {{ ordered }}{% if wanted != "" %} · ${_esc(s.wantedBy)} {{ wanted }}{% endif %}{% if shipped != "" %} · ${_esc(s.shipsOn)} {{ shipped }}{% endif %}</text>
-    {% if purchase_order != "" %}<text style="small">${_esc(s.orderRef)} {{ purchase_order }}</text>{% endif %}
-    {% if origin_quote != "" %}<text style="small">${_esc(s.fromQuote)} {{ origin_quote }}</text>{% endif %}
-    {% if order_discount != nil and order_discount != "" %}<text style="small">${_esc(s.orderDiscount)} {{ order_discount }}</text>{% endif %}
+    <text style="small">${letterText(s.orderedOn)} {{ ordered }}{% if wanted != "" %} · ${letterText(s.wantedBy)} {{ wanted }}{% endif %}{% if shipped != "" %} · ${letterText(s.shipsOn)} {{ shipped }}{% endif %}</text>
+    {% if purchase_order != "" %}<text style="small">${letterText(s.orderRef)} {{ purchase_order }}</text>{% endif %}
+    {% if origin_quote != "" %}<text style="small">${letterText(s.fromQuote)} {{ origin_quote }}</text>{% endif %}
+    {% if order_discount != nil and order_discount != "" %}<text style="small">${letterText(s.orderDiscount)} {{ order_discount }}</text>{% endif %}
     {% if handover != nil and handover != "" %}<text style="small">{{ handover }}</text>{% endif %}
     {% if ship_to != nil and ship_to != "" %}<text style="small">{{ ship_to }}</text>{% endif %}
-    ${_deliveryTermLine(s)}
+    ${letterDeliveryTermLine(s)}
     <spacer size="4mm"/>
 $linesTable
     <rule/>
     <table>
 $_valueColumns
-      <row><cell>${_esc(s.net)}</cell><cell>{{ net_total }}</cell></row>
-      {% if has_vat %}{% for v in vat %}<row><cell>${_esc(s.vat)} {{ v.rate }}</cell><cell>{{ v.amount }}</cell></row>{% endfor %}{% endif %}
-      <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}</cell></row>
+      <row><cell>${letterText(s.net)}</cell><cell>{{ net_total }}</cell></row>
+      {% if has_vat %}{% for v in vat %}<row><cell>${letterText(s.vat)} {{ v.rate }}</cell><cell>{{ v.amount }}</cell></row>{% endfor %}{% endif %}
+      <row bold="true"><cell>${letterText(s.total)}</cell><cell>{{ total }}</cell></row>
     </table>
     {% if note != "" %}<spacer size="4mm"/><text>{{ note }}</text>{% endif %}
 $_quotePaymentClauses
     <spacer size="6mm"/>
-    <text>${_esc(s.regards)}</text>
+    <text>${letterText(s.regards)}</text>
     <text>{{ issued_by }}</text>''';
 
 /// #4715 -- the payment clauses of the terms the quote names, else the customer's, as an invoice prints them.
@@ -435,19 +370,19 @@ const _quotePaymentClauses = '''
 String _deliveryNoteBody(LetterStrings s, String title) =>
     '''
     <text style="heading">$title</text>
-    <text style="small">${_esc(s.deliveredOn)} {{ delivered }} · ${_esc(s.deliveredFor)} {{ source }}</text>
-    {% if purchase_order != "" %}<text style="small">${_esc(s.orderRef)} {{ purchase_order }}</text>{% endif %}
+    <text style="small">${letterText(s.deliveredOn)} {{ delivered }} · ${letterText(s.deliveredFor)} {{ source }}</text>
+    {% if purchase_order != "" %}<text style="small">${letterText(s.orderRef)} {{ purchase_order }}</text>{% endif %}
     {% if ship_to != nil and ship_to != "" %}<text style="small">{{ ship_to }}</text>{% endif %}
     {% if carrier != nil and carrier != "" %}<text style="small">{{ carrier }}</text>{% endif %}
     {% if tracking_code != nil and tracking_code != "" %}<text style="small">{{ tracking_code }}</text>{% endif %}
     <spacer size="4mm"/>
     <table>
       <col w="102mm"/><col w="34mm" align="right"/><col w="34mm" align="right"/>
-      <row bold="true"><cell>${_esc(s.description)}</cell><cell>${_esc(s.qty)}</cell><cell>${_esc(s.left)}</cell></row>
+      <row bold="true"><cell>${letterText(s.description)}</cell><cell>${letterText(s.qty)}</cell><cell>${letterText(s.left)}</cell></row>
       {% for line in lines %}<row><cell>{{ line.label }}</cell><cell>{{ line.qty }}</cell><cell>{{ line.left }}</cell></row>${_yourArticleRow(s, columns: 3)}{% if line.tracked != nil and line.tracked != "" %}<row><cell>{{ line.tracked }}</cell><cell></cell><cell></cell></row>{% endif %}{% endfor %}
     </table>
     <spacer size="6mm"/>
-    <text>${_esc(s.regards)}</text>
+    <text>${letterText(s.regards)}</text>
     <text>{{ issued_by }}</text>''';
 
 /// #3307 — the body of the purchase order: its number and dates, the
@@ -455,18 +390,18 @@ String _deliveryNoteBody(LetterStrings s, String title) =>
 String _purchaseOrderBody(LetterStrings s, String title, String linesTable) =>
     '''
     <text style="heading">$title {{ number }}</text>
-    <text style="small">${_esc(s.issuedOn)} {{ issued }}</text>
-    {% if expected_on != "" %}<text style="small">${_esc(s.expectedOn)} {{ expected_on }}</text>{% endif %}
+    <text style="small">${letterText(s.issuedOn)} {{ issued }}</text>
+    {% if expected_on != "" %}<text style="small">${letterText(s.expectedOn)} {{ expected_on }}</text>{% endif %}
     <spacer size="4mm"/>
 $linesTable
     <rule/>
     <table>
 $_valueColumns
-      {% if net_total != "" %}<row><cell>${_esc(s.net)}</cell><cell>{{ net_total }}</cell></row>{% endif %}
-      {% if has_vat %}<row><cell>${_esc(s.vat)}</cell><cell>{{ vat_total }}</cell></row>{% endif %}
-      <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}</cell></row>
+      {% if net_total != "" %}<row><cell>${letterText(s.net)}</cell><cell>{{ net_total }}</cell></row>{% endif %}
+      {% if has_vat %}<row><cell>${letterText(s.vat)}</cell><cell>{{ vat_total }}</cell></row>{% endif %}
+      <row bold="true"><cell>${letterText(s.total)}</cell><cell>{{ total }}</cell></row>
     </table>
     {% if note != "" %}<spacer size="4mm"/><text>{{ note }}</text>{% endif %}
     <spacer size="6mm"/>
-    <text>${_esc(s.regards)}</text>
+    <text>${letterText(s.regards)}</text>
     <text>{{ issued_by }}</text>''';

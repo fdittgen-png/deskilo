@@ -44433,7 +44433,7 @@
   "@invoicePdfBilledTo": {
     "description": "PDF: label above the member block"
   },
-  "invoicePdfBuyerReference": "Service reference",
+  "invoicePdfBuyerReference": "Your reference",
   "@invoicePdfBuyerReference": {
     "description": "#922 chorus pro: invoicePdfBuyerReference"
   },
@@ -44444,6 +44444,27 @@
   "invoicePdfCopy": "Copy",
   "@invoicePdfCopy": {
     "description": "The word stamped across a member's own render of an invoice (0072)"
+  },
+  "invoicePdfCorrects": "Credit note on invoice {number}",
+  "@invoicePdfCorrects": {
+    "description": "Printed credit note: the invoice it corrects, when its day is not known. number is that invoice's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicePdfCorrectsOf": "Credit note on invoice {number} of {day}",
+  "@invoicePdfCorrectsOf": {
+    "description": "Printed credit note: the invoice it corrects. number is that invoice's own reference, day its day as written out",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "invoicePdfCreditNote": "Credit note",
   "@invoicePdfCreditNote": {
@@ -44556,7 +44577,7 @@
       }
     }
   },
-  "invoicePdfPurchaseOrder": "Order reference",
+  "invoicePdfPurchaseOrder": "Your order",
   "@invoicePdfPurchaseOrder": {
     "description": "#922 chorus pro: invoicePdfPurchaseOrder"
   },
@@ -44607,9 +44628,22 @@
   "@invoicePdfSubtotal": {
     "description": "#2362 sales tax: invoicePdfSubtotal"
   },
+  "invoicePdfSupplied": "Supplied: {period}",
+  "@invoicePdfSupplied": {
+    "description": "Printed invoice: the day or the period its goods or services were supplied",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePdfTitle": "Invoice",
   "@invoicePdfTitle": {
     "description": "PDF: the word before the invoice number"
+  },
+  "invoicePdfTotalGross": "Total incl. VAT",
+  "@invoicePdfTotalGross": {
+    "description": "Total of a printed invoice or quote with its VAT, beside the total before tax"
   },
   "invoicePdfVoidedOn": "ERRONEOUS — voided on {date}",
   "@invoicePdfVoidedOn": {
@@ -77518,6 +77552,15 @@
   "@reminderPdfLevelLabel": {
     "description": "Mahnwesen / reminder letters (#472)"
   },
+  "reminderPdfNewDeadline": "Please pay by {day} at the latest.",
+  "@reminderPdfNewDeadline": {
+    "description": "Printed payment reminder: the day by which the customer is asked to pay now",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "reminderPdfOpeningFirm": "despite our previous reminder, the invoice below remains unpaid. Please settle the amount without delay.",
   "@reminderPdfOpeningFirm": {
     "description": "Mahnwesen / reminder letters (#472)"
@@ -78102,6 +78145,10 @@
   "@reportCoaTitle": {
     "description": "#671 - report document text (reportCoaTitle)"
   },
+  "reportColLineNet": "Total excl. VAT",
+  "@reportColLineNet": {
+    "description": "Column of a printed invoice or quote: the total of a line before VAT"
+  },
   "reportColQty": "Qty",
   "@reportColQty": {
     "description": "French facture layout: line-table column headers (#482)"
@@ -78109,6 +78156,10 @@
   "reportColTotal": "Total",
   "@reportColTotal": {
     "description": "French facture layout: line-table column headers (#482)"
+  },
+  "reportColUnitNet": "Unit price excl. VAT",
+  "@reportColUnitNet": {
+    "description": "Column of a printed invoice or quote: the price of one unit before VAT"
   },
   "reportColUnitPrice": "Unit price",
   "@reportColUnitPrice": {

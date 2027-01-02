@@ -161,7 +161,7 @@ class WorkspaceFacts {
 
 /// A reminder letter (#472/#474).
 class ReminderFacts {
-  const ReminderFacts({required this.now, this.workspace, this.memberTerms, this.balance});
+  const ReminderFacts({required this.now, this.workspace, this.memberTerms, this.balance, this.dueAt, this.deadline});
 
   final DateTime now;
   final Workspace? workspace;
@@ -170,6 +170,12 @@ class ReminderFacts {
   /// #4892 — what the reminded invoice still owes (`invoiceBalanceOf`); null
   /// prints its total as the balance due.
   final InvoiceBalance? balance;
+
+  /// The day the reminded invoice was due; null says nothing of it.
+  final DateTime? dueAt;
+
+  /// The day the letter asks to be paid by, or null.
+  final DateTime? deadline;
 }
 
 /// The seller lines of a legal identity the owner is typing and has not

@@ -2768,5 +2768,56 @@
   "invoiceStatusUnverified": "Awaiting verification",
   "@invoiceStatusUnverified": {
     "description": "#4959: an invoice matched under a settlement this app does not know: neither paid nor an amount owed"
+  },
+  "invoicePdfTotalGross": "Total incl. VAT",
+  "@invoicePdfTotalGross": {
+    "description": "Total of a printed invoice or quote with its VAT, beside the total before tax"
+  },
+  "reportColUnitNet": "Unit price excl. VAT",
+  "@reportColUnitNet": {
+    "description": "Column of a printed invoice or quote: the price of one unit before VAT"
+  },
+  "reportColLineNet": "Total excl. VAT",
+  "@reportColLineNet": {
+    "description": "Column of a printed invoice or quote: the total of a line before VAT"
+  },
+  "invoicePdfSupplied": "Supplied: {period}",
+  "@invoicePdfSupplied": {
+    "description": "Printed invoice: the day or the period its goods or services were supplied",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicePdfCorrectsOf": "Credit note on invoice {number} of {day}",
+  "@invoicePdfCorrectsOf": {
+    "description": "Printed credit note: the invoice it corrects. number is that invoice's own reference, day its day as written out",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicePdfCorrects": "Credit note on invoice {number}",
+  "@invoicePdfCorrects": {
+    "description": "Printed credit note: the invoice it corrects, when its day is not known. number is that invoice's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPdfNewDeadline": "Please pay by {day} at the latest.",
+  "@reminderPdfNewDeadline": {
+    "description": "Printed payment reminder: the day by which the customer is asked to pay now",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   }
 }

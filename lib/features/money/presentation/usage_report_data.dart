@@ -16,6 +16,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../domain/period_label.dart';
 import '../domain/report_data.dart';
 import '../domain/seller_address.dart';
 import '../domain/usage_record.dart';
@@ -85,7 +86,7 @@ Map<String, Object?> usageReportData(
     'workspace_address': sellerAddressOf(workspace: workspace),
     'member': memberName,
     'number': '',
-    'period': period,
+    'period': monthLabelOf(l10n.localeName, period),
     'issued': dateFormat.format(ref.read(clockProvider).now()),
     'issued_by': workspace?.name ?? '',
     'replaces': '',

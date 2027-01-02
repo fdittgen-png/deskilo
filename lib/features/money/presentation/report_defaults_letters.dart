@@ -161,13 +161,13 @@ ReportBands defaultStatusBands(AppLocalizations l10n) => ReportBands(
 > {{ workspace_address }}
 > {{ issued }}
 
-## ${l10n.reportDocStatus} — {{ status_from }} → {{ status_to }}''',
+## ${l10n.reportDocStatus} — {{ status_from }} – {{ status_to }}''',
   body:
       '''
 {% for line in lines %}{{ line.label }} | {{ line.amount }}
 {% endfor %}= ${l10n.statusNet} | {{ status_net }}
 
-### ${l10n.statusMembers}
+## ${l10n.statusMembers}
 {% for m in status_members %}{{ m.number }} {{ m.name }} ({{ m.pct }} %) | {{ m.invoiced }} / {{ m.paid }}
 {% endfor %}''',
   footer: '> {{ workspace }}',
@@ -213,7 +213,7 @@ ReportBands vatReportBands(AppLocalizations l10n) => ReportBands(
   body:
       '''
 ## ${l10n.vatReportPositions}
-{% for p in vat_positions %}{{ p.number }} · {{ p.date }} · {{ p.customer }}{% if p.reverses != "" %} ⟲ {{ p.reverses }}{% endif %} | {{ p.rate }} {{ p.category }} | {{ p.net }} | {{ p.vat }} | {{ p.gross }}
+{% for p in vat_positions %}{{ p.number }} · {{ p.date }} · {{ p.customer }}{% if p.reverses != "" %} ({{ p.reverses }}){% endif %} | {{ p.rate }} {{ p.category }} | {{ p.net }} | {{ p.vat }} | {{ p.gross }}
 {% endfor %}
 ## ${l10n.vatReportByRate}
 {% for t in vat_rate_totals %}{{ t.rate }} {{ t.category }} · {{ t.count }} | {{ t.net }} | {{ t.vat }} | {{ t.gross }}

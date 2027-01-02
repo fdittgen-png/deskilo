@@ -61,7 +61,21 @@ class LetterStrings {
     this.statusNet = 'Net',
     this.paymentReference = 'Payment reference',
     this.memberNumber = 'Member number',
+    this.unitNet = 'Unit price excl. VAT',
+    this.lineNet = 'Total excl. VAT',
+    this.totalGross = 'Total incl. VAT',
+    this.supplied = 'Supplied: {{ period }}',
+    this.correctsOf = 'Credit note on invoice {{ corrected_number }} of {{ corrected_issued }}',
+    this.corrects = 'Credit note on invoice {{ corrected_number }}',
+    this.newDeadline = 'Please pay by {{ new_deadline }} at the latest.',
   });
+
+  /// The headings of the prices of a line before tax, and the name of the total with its VAT.
+  final String unitNet, lineNet, totalGross;
+
+  /// Whole sentences that carry their placeholders: the period supplied, the invoice a credit note corrects with and
+  /// without its day, and the new deadline of a reminder.
+  final String supplied, correctsOf, corrects, newDeadline;
 
   /// The headings of the three groups of a member's prices.
   final String everyMonth, onlyWhenUsed, included;
@@ -87,3 +101,10 @@ class LetterStrings {
       // the label of the delivery term of a quote, an order and their invoice
       deliveryTerm;
 }
+
+/// [s] as the text of a layout element, its mark-up characters escaped. Placeholders in it stay placeholders.
+String letterText(String s) => s
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');

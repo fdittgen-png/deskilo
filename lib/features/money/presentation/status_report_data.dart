@@ -11,6 +11,7 @@ import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/period_label.dart';
 import '../domain/report_data.dart';
 import '../domain/seller_address.dart';
 import '../domain/workspace_status.dart';
@@ -31,6 +32,9 @@ Map<String, Object?> workspaceStatusReportData(
   final issued = DateFormat.yMMMd(
     localeName ?? Localizations.maybeLocaleOf(context)?.toString(),
   ).format(ref.read(clockProvider).now());
+  // the months as they are said, never as they are stored
+  final language = localeName ?? l10n.localeName;
+  final from = monthLabelOf(language, status.from), to = monthLabelOf(language, status.to);
   final lines = <Map<String, Object?>>[
     {'label': l10n.statusInvoiced, 'amount': currency.formatMinor(status.invoicedLessCreditsCents)},
     {'label': l10n.statusCreditNotes, 'amount': currency.formatMinor(-status.creditNotesCents), 'negative': true},
@@ -45,7 +49,7 @@ Map<String, Object?> workspaceStatusReportData(
     'workspace_address': sellerAddressOf(workspace: workspace),
     'member': '',
     'number': '',
-    'period': '${status.from} → ${status.to}',
+    'period': '$from – $to',
     'issued': issued,
     'issued_by': workspace?.name ?? '',
     'replaces': '',
@@ -60,8 +64,8 @@ Map<String, Object?> workspaceStatusReportData(
     'has_vat': false,
     'lines': lines,
     'vat': const <Map<String, Object?>>[],
-    'status_from': status.from,
-    'status_to': status.to,
+    'status_from': from,
+    'status_to': to,
     'status_invoiced': currency.formatMinor(status.invoicedLessCreditsCents),
     'status_credit_notes': currency.formatMinor(status.creditNotesCents),
     'status_payments': currency.formatMinor(status.paymentsMatchedCents),
