@@ -357,7 +357,8 @@ class DemoTillFigures {
   Posting _day(DayReport d, DemoTillAccounts book, String Function(num percent) groupOf) {
     final day = DateTime.parse(d.businessDate);
     final numbers = _drawer!.receiptsOf(d.dayCloseId);
-    final sold = [for (final r in _finished) if (numbers.contains(r.number)) ..._soldOn(r)];
+    // a correction of the day is an entry of its own
+    final sold = [for (final r in _finished) if (r.kind == 'sale' && numbers.contains(r.number)) ..._soldOn(r)];
     final cash = d.salesByTender['cash'] ?? 0, card = d.salesByTender['card'] ?? 0;
     final vouchers = (d.salesByTender['meal_voucher'] ?? 0) - (d.refunds['meal_voucher'] ?? 0);
     final back = d.refunds['cash'] ?? 0;

@@ -117,6 +117,39 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
+      testWidgets('a sale paid by voucher and cash gives each back in its own way, at most what was paid that way', (tester) async {
+        late String saleId;
+        final till = await _open(tester, size, before: (till) async {
+          till.mealVouchers = () => true;
+          final d = await till.draft('ws-1', requestId: 'lunch', lines: const [TillLine(itemId: 'demo-item-milk', name: 'Oat milk', quantity: '1', unit: 'l')]);
+          saleId = d.receiptId;
+          await till.finalize('ws-1', requestId: 'lunch-paid', receiptId: saleId, expectedRevision: d.revision, tenders: [
+            const TillTender(kind: 'meal_voucher', amountMinor: 100),
+            TillTender(kind: 'cash', amountMinor: d.totals.grossMinor - 100),
+          ]);
+          final line = (await till.book('ws-1')).byId(saleId)!.lines.single;
+          await till.correct('ws-1', requestId: 'lunch-back', originalId: saleId, reason: 'Sour', lines: [CounterBookQuantity(lineId: line.id, quantity: '1')]);
+        });
+        final correction = (await _book(till)).receipts.singleWhere((r) => r.correctsId == saleId);
+        final cash = correction.totalMinor - 100;
+
+        await _tap(tester, 'counter-refund-${correction.id}');
+        expect(find.byKey(const ValueKey('counter-refund-voucher-hint')), findsOneWidget);
+        await _type(tester, 'counter-refund-amount', '1.01');
+        await _tap(tester, 'counter-refund-submit');
+        expect(find.text(_en.counterSaleAtMost('€1.00')), findsOneWidget, reason: 'the voucher gets back what it paid');
+        await _type(tester, 'counter-refund-amount', '1.00');
+        await _tap(tester, 'counter-refund-submit');
+
+        await _tap(tester, 'counter-refund-${correction.id}');
+        await _tap(tester, 'counter-refund-kind-cash');
+        await _type(tester, 'counter-refund-amount', (cash / 100).toStringAsFixed(2));
+        await _tap(tester, 'counter-refund-submit');
+        final after = (await _book(till)).byId(correction.id)!;
+        expect((after.refundedVoucherMinor, after.refundedMinor), (100, correction.totalMinor));
+        expect(tester.takeException(), isNull);
+      });
+
       testWidgets('the goods of a correction come back once, and no further return is offered', (tester) async {
         final till = await _open(tester, size);
         final correction = await _correctOneMilk(tester, till);

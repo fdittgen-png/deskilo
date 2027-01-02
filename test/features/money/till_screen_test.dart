@@ -23,6 +23,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -113,7 +114,7 @@ class _Codes implements StockCodeResolver {
   }
 }
 
-Future<void> _open(WidgetTester tester, TillPort till, Size size, {Future<List<StockItem>> Function()? items}) async {
+Future<void> _open(WidgetTester tester, TillPort till, Size size, {Future<List<StockItem>> Function()? items, DemoMoney? money}) async {
   _shared.clear();
   final config = DemoStockConfigCommands('ws-1');
   final ledger = DemoStockLedger('ws-1', config);
@@ -122,7 +123,7 @@ Future<void> _open(WidgetTester tester, TillPort till, Size size, {Future<List<S
     const TillRoute(),
     size: size,
     overrides: [
-      ...standardTestOverrides(),
+      ...standardTestOverrides(money: money),
       stockQueriesProvider.overrideWithValue(items == null ? DemoStockQueries(ledger) : _Items(ledger, items)),
       tillPortProvider.overrideWithValue(till),
       // #4530 -- the business's till categories: the chips are named and ordered by them
@@ -419,10 +420,12 @@ void main() {
       });
 
       testWidgets('no item to sell says so, and a failing item read is said in words', (tester) async {
-        await _open(tester, _ready(), size, items: () async => const []);
+        // a business without an article and without anything made on the spot
+        final money = DemoMoney()..services.clear();
+        await _open(tester, _ready(), size, items: () async => const [], money: money);
         expect(find.text(_en.tillNothingToSell), findsOneWidget);
         expect(find.text(_en.tillAskItemManager), findsOneWidget);
-        await _open(tester, _ready(), size, items: () => Future.error(const PostgrestException(message: 'down', code: '08006')));
+        await _open(tester, _ready(), size, money: money, items: () => Future.error(const PostgrestException(message: 'down', code: '08006')));
         expect(find.text(_en.tillFailed), findsOneWidget);
       });
 
