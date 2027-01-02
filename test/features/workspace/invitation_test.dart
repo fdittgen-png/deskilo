@@ -232,6 +232,17 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('invite-whatsapp')));
       await tester.pumpAndSettle();
       expect(repo.mintedInvitations.single.alsoProd, isTrue);
+
+      // the next person reaches production only when that is chosen again
+      await tester.ensureVisible(find.byKey(const ValueKey('invite-another')));
+      await tester.tap(find.byKey(const ValueKey('invite-another')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<AppSwitchRow>(toggle).value, isFalse);
+      await tester.ensureVisible(find.byKey(const ValueKey('invite-make')));
+      await tester.tap(find.byKey(const ValueKey('invite-make')));
+      await tester.pumpAndSettle();
+      expect(repo.mintedInvitations, hasLength(2));
+      expect(repo.mintedInvitations.last.alsoProd, isFalse);
     });
 
     testWidgets('without the choice, an invitation is dev-only',

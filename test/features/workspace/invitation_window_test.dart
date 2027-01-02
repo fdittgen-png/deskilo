@@ -118,11 +118,20 @@ void main() {
   testWidgets('somebody else gets a code of their own', (tester) async {
     await open(tester);
     await tester.enterText(_key('invite-first-name'), 'Alice');
+    await press(tester, 'invite-lang-fr');
+    await press(tester, 'invite-make');
+    // a number that no message can go to is refused under the field, which the next person does not see
+    await press(tester, 'invite-another');
+    await tester.enterText(_key('invite-phone-number'), '+0612345678');
+    await press(tester, 'invite-sms');
+    expect(find.text('This cannot be a phone number of the chosen country.'), findsOneWidget);
     await press(tester, 'invite-make');
     await press(tester, 'invite-another');
+    expect(find.text('This cannot be a phone number of the chosen country.'), findsNothing);
+    expect(tester.widget<ChoiceChip>(_key('invite-lang-en')).selected, isTrue);
     expect(tester.widget<EditableText>(find.descendant(of: _key('invite-first-name'), matching: find.byType(EditableText))).controller.text, isEmpty);
     await press(tester, 'invite-make');
-    expect(repo.mintedInvitations.map((i) => i.code).toSet(), hasLength(2));
+    expect(repo.mintedInvitations.map((i) => i.code).toSet(), hasLength(3));
     expect(repo.mintedInvitations.last.firstName, isEmpty);
   });
 

@@ -217,11 +217,16 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
     );
   }
 
-  /// Empties the form for the next person, who gets a code of their own.
+  /// Empties the form for the next person, who gets a code of their own and
+  /// nothing that was chosen for the one before: no role, no production.
   void _another() => setState(() {
     _made = null;
     _notShared = false;
-    for (final field in [_firstName, _lastName, _phone]) {
+    _alsoProd = false;
+    _roleKeys = const {};
+    _phoneError = null;
+    _language = null;
+    for (final field in [_firstName, _lastName, _phone, _phoneCountry]) {
       field.clear();
     }
   });

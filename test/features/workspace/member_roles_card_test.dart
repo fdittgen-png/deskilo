@@ -403,6 +403,19 @@ void main() {
 
     final code = s.workspace.mintedInvitations.single.code;
     expect(s.roles.invitationRoles[code], ['lecteur']);
+
+    // the next person starts without the role that was chosen for this one
+    await tester.tap(find.byKey(const ValueKey('invite-another')));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<FilterChip>(find.byKey(InviteRolesPicker.chipKeyFor('lecteur'))).selected,
+      isFalse,
+    );
+    await tester.tap(find.byKey(const ValueKey('invite-whatsapp')));
+    await tester.pumpAndSettle();
+    final next = s.workspace.mintedInvitations.last.code;
+    expect(next, isNot(code));
+    expect(s.roles.invitationRoles[next] ?? const <String>[], isEmpty);
   });
 
   // #2137 — the member page offers "Add a service" to whoever holds
