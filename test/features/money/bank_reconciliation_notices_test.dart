@@ -19,7 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final l10n = AppLocalizationsEn();
-  final words = bankReconciliationWordsOf(l10n);
+  final words = bankReconciliationWordsOf(l10n, names: const {});
   final report = BankReconciliationReport(
     statement: StoredBankStatement(
       id: 'statement',

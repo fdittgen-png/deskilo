@@ -10,8 +10,9 @@ import '../domain/invoice_report.dart';
 import 'bank_labels.dart';
 import 'bank_statement_check_words.dart';
 
-/// The words of the report in the reader's language.
-BankReconciliationWords bankReconciliationWordsOf(AppLocalizations l10n) =>
+/// The words of the report in the reader's language. [names] are the customers' names by member, for a payment whose
+/// movement names nobody: whoever makes the paper reads them first.
+BankReconciliationWords bankReconciliationWordsOf(AppLocalizations l10n, {required Map<String, String> names}) =>
     BankReconciliationWords(
       account: l10n.bankReconAccount,
       coverageUnavailable: l10n.bankReconCoverage,
@@ -35,7 +36,7 @@ BankReconciliationWords bankReconciliationWordsOf(AppLocalizations l10n) =>
       },
       total: l10n.bookReportTotal,
       status: (line, money, date) =>
-          bankToClarifyLabel(l10n, line) ?? bankLineStatusLabel(l10n, line, money: money, date: date),
+          bankToClarifyLabel(l10n, line) ?? bankLineStatusLabel(l10n, line, names: names, money: money, date: date),
       unmappedLabel: l10n.bankReconUnmappedCount,
       fileArithmeticScope: l10n.bankReconFileArithmeticScope,
       sourceIssueText: (issue) => switch (issue) {

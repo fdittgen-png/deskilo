@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/trace/guarded.dart';
-import '../../domain/bank/reconciliation_report.dart';
 import '../bank_reconciliation_actions.dart';
 
 /// A read-only report for a statement the caller may already read.
@@ -13,7 +12,6 @@ class BankReconciliationButton extends ConsumerWidget {
     required this.statementId,
     required this.title,
     required this.errorText,
-    required this.words,
     super.key,
   });
 
@@ -21,7 +19,6 @@ class BankReconciliationButton extends ConsumerWidget {
   final String statementId;
   final String title;
   final String errorText;
-  final BankReconciliationWords words;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => OutlinedButton.icon(
@@ -37,7 +34,6 @@ class BankReconciliationButton extends ConsumerWidget {
         workspaceId: workspaceId,
         statementId: statementId,
         title: title,
-        words: words,
       ),
     ),
   );

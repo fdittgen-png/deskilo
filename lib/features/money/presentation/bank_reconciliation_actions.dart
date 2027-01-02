@@ -8,6 +8,7 @@ import '../../../core/state/policy_read.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../auth/providers/auth_providers.dart';
+import '../../workspace/providers/workspace_providers.dart' show memberNamesAsSentProvider;
 import '../domain/bank/bank_records.dart' show BankRowsUnreadable;
 import '../domain/bank/reconciliation_report.dart';
 import '../domain/seller_address.dart';
@@ -28,7 +29,6 @@ class BankReconciliationActions {
     required String workspaceId,
     required String statementId,
     required String title,
-    required BankReconciliationWords words,
   }) async {
     final actorState = ref.read(authStateProvider);
     // #4414 kept: a command's precondition, not a view
@@ -71,7 +71,10 @@ class BankReconciliationActions {
       invoicePdfTemplateProvider,
       invoicePdfTemplateProvider.future,
     );
+    // the page shows the names as soon as they are there; a paper is made once, so it waits for them
+    final names = await ref.read(memberNamesAsSentProvider);
     if (!context.mounted) return;
+    final words = bankReconciliationWordsOf(context.l10n, names: names);
     final workspaceState = ref.read(currentWorkspaceProvider);
     final workspace = workspaceState.value;
     if (!sameScope() || workspace == null) {
