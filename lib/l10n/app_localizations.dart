@@ -860,6 +860,24 @@ abstract class AppLocalizations {
   /// **'Invoice issued'**
   String get accountInvoiceIssued;
 
+  /// State of an invoice in the activity of an account that no payment settled: credit notes took it whole, or the business gave up the rest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to pay'**
+  String get accountInvoiceNothingLeft;
+
+  /// State of an invoice in the activity of an account: nothing is left to pay.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice paid'**
+  String get accountInvoicePaid;
+
+  /// State of an invoice in the activity of an account: a payment or a credit note took a part, and this amount is left to pay. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice issued, {left} left to pay'**
+  String accountInvoicePartOpen(String left);
+
   /// Shown as a text in account activity screen (money), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -55267,6 +55285,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscription'**
   String get ledgerCategorySubscription;
+
+  /// Text of a credit entry on the account of a customer: money that stays as their credit, with the number of the document it comes from (an invoice paid too much, or a credit note). It is never called a credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit kept from {number}'**
+  String ledgerCreditKept(String number);
+
+  /// Text of a payment entry on the account of a customer: an invoice paid at the till, with the number of the receipt and of the invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment {number} at the till for invoice {invoice}'**
+  String ledgerTillPayment(String number, String invoice);
 
   /// #919 association regime: legalIdentityAssociationRegime
   ///

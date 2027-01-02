@@ -77,6 +77,8 @@ class ReportStrings {
     this.subscriptionMonth = _subscriptionMonth,
     this.nameDashLabel = '{name} — {label}',
     this.cancelledLine = _cancelledLine,
+    this.creditKept = _creditKept,
+    this.tillPayment = _tillPayment,
     this.creditedLine = _creditedLine,
     this.noVatGoodsExported = 'No VAT charged: goods exported outside the European Union.',
     this.noVatServicesOutside = 'No VAT charged: services supplied outside the European Union.',
@@ -207,6 +209,14 @@ class ReportStrings {
   /// #3809 — a charge taken back, printed from its frozen facts.
   final String Function(String what) cancelledLine;
   static String _cancelledLine(String what) => 'Cancelled: $what';
+
+  /// A credit entry kept for a customer, by the number of the document it comes from.
+  final String Function(String number) creditKept;
+  static String _creditKept(String number) => 'Credit kept from $number';
+
+  /// An invoice paid at the till, by the number of the receipt and of the invoice.
+  final String Function(String number, String invoice) tillPayment;
+  static String _tillPayment(String number, String invoice) => 'Payment $number at the till for invoice $invoice';
 
   /// #4162 -- a credit-note line's note in the structured invoice (BT-127):
   /// the line of the invoice it credits, by its position there.

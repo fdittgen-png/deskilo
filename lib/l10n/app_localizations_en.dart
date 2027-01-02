@@ -452,6 +452,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountInvoiceIssued => 'Invoice issued';
 
   @override
+  String get accountInvoiceNothingLeft => 'Nothing left to pay';
+
+  @override
+  String get accountInvoicePaid => 'Invoice paid';
+
+  @override
+  String accountInvoicePartOpen(String left) {
+    return 'Invoice issued, $left left to pay';
+  }
+
+  @override
   String get accountInvoiceRegrouped => 'Included in a settlement invoice';
 
   @override
@@ -36878,6 +36889,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerCategorySubscription => 'Subscription';
+
+  @override
+  String ledgerCreditKept(String number) {
+    return 'Credit kept from $number';
+  }
+
+  @override
+  String ledgerTillPayment(String number, String invoice) {
+    return 'Payment $number at the till for invoice $invoice';
+  }
 
   @override
   String get legalIdentityAssociationRegime =>

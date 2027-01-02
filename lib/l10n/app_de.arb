@@ -270,6 +270,9 @@
   },
   "accountImputationHintTheirs": "Das Guthaben des Mitglieds kann offene Rechnungen begleichen — der Space rechnet es beim Zuordnen der Zahlungen an.",
   "accountInvoiceIssued": "Rechnung ausgestellt",
+  "accountInvoiceNothingLeft": "Nichts mehr zu zahlen",
+  "accountInvoicePaid": "Rechnung bezahlt",
+  "accountInvoicePartOpen": "Rechnung ausgestellt, es bleiben {left} zu zahlen",
   "accountInvoiceRegrouped": "In einer Sammelrechnung enthalten",
   "accountInvoiceVoided": "Rechnung storniert",
   "accountNet": "Nettoposition",
@@ -19065,6 +19068,8 @@
   "ledgerCategoryExpense": "Auslagenerstattung",
   "ledgerCategoryOverage": "Mehrnutzung",
   "ledgerCategorySubscription": "Abo",
+  "ledgerCreditKept": "Guthaben behalten aus {number}",
+  "ledgerTillPayment": "Zahlung {number} an der Kasse für Rechnung {invoice}",
   "legalIdentityAssociationRegime": "Ein gemeinnütziger Verein ohne wirtschaftliche Tätigkeit unterliegt nicht der Umsatzsteuer: Wählen Sie „Unsere Tätigkeit unterliegt nicht der Umsatzsteuer (Verein, öffentliche Einrichtung)“, nicht „Steuerbefreit“. Die Befreiung verlangt eine USt-IdNr., die Sie nicht haben, und die E-Rechnung würde abgelehnt. Nicht steuerbar identifiziert Ihre Registernummer den Verein.",
   "@legalIdentityAssociationRegime": {
     "description": "#919 association regime: legalIdentityAssociationRegime"

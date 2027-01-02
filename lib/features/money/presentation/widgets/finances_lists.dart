@@ -24,6 +24,7 @@ import '../my_finances_open.dart';
 import '../screens/my_finances_screen.dart' show accountActivityPage;
 import 'dev_label.dart';
 import 'finance_document_views.dart';
+import 'host_activity.dart' show paymentDescription;
 import 'host_payment_pages.dart';
 import 'my_finances_parts.dart';
 
@@ -313,7 +314,7 @@ class FinancesPayments extends ConsumerWidget {
         key: ValueKey('finances-payment-${e.id}'),
         child: MeEntry(
           key: ValueKey('finances-payment-open-${e.id}'),
-          title: e.description.isEmpty ? context.l10n.eventTypePayment : e.description,
+          title: e.description.isEmpty ? context.l10n.eventTypePayment : paymentDescription(context.l10n, e),
           hue: financeHueOf(context, e.networkId, isTest: isTest),
           from: day.from,
           to: day.to,

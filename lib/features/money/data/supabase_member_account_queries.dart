@@ -174,6 +174,7 @@ class SupabaseMemberAccountQueries implements MemberAccountQueries {
           ? null
           : DateTime.parse(row['occurred_on'] as String),
       allocationMode: row['allocation_mode'] as String? ?? 'legacy',
+      textFacts: (row['text_facts'] as Map?)?.cast<String, Object?>(),
     );
   }
 }

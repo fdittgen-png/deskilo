@@ -13,7 +13,7 @@ import '../../features/money/domain/billing_rules.dart';
 import '../../features/money/domain/finance_overview.dart';
 import 'data/account_activity_repository.dart';
 import 'data/demo_money.dart';
-import 'data/money/demo_payment_apply.dart' show demoRefundDue, demoStillDue;
+import 'data/money/demo_payment_apply.dart' show demoInvoiceBalance, demoRefundDue, demoStillDue;
 import 'demo_fixture.dart';
 import 'demo_space_ids.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
@@ -250,26 +250,37 @@ List<AccountActivity> _accountActivity(
   ];
 }
 
+/// The member's documents, an issued invoice with what is left to pay of it, as the server answers them.
 List<AccountActivity> _invoiceRows(_Space s, String me) => [
   for (final i in s.money.invoices)
-    if (i.memberId == me)
-      AccountActivity(
-        id: i.id,
-        workspaceId: i.workspaceId,
-        workspaceName: s.name,
-        occurredAt: i.issuedAt,
-        reference: i.number,
-        description: i.title,
-        currency: i.currency,
-        status: i.voidedAt != null
-            ? 'voided'
-            : i.settledByInvoiceId != null
-            ? 'regrouped'
-            : 'issued',
-        amountCents: i.totalCents,
-        creditsInvoice: i.creditOfInvoiceId != null,
-      ),
+    if (i.memberId == me) _invoiceRow(s, i),
 ];
+
+/// The row of the document [i].
+AccountActivity _invoiceRow(_Space s, Invoice i) {
+  final counts = i.voidedAt == null && i.settledByInvoiceId == null && i.totalCents >= 0 && i.creditOfInvoiceId == null;
+  final balance = counts ? demoInvoiceBalance(s.money, i) : null;
+  // a payment that waits for its approval has paid nothing yet
+  final left = balance == null ? null : balance.toCollect + balance.waiting;
+  return AccountActivity(
+    id: i.id,
+    workspaceId: i.workspaceId,
+    workspaceName: s.name,
+    occurredAt: i.issuedAt,
+    reference: i.number,
+    description: i.title,
+    currency: i.currency,
+    status: i.voidedAt != null
+        ? 'voided'
+        : i.settledByInvoiceId != null
+        ? 'regrouped'
+        : 'issued',
+    amountCents: i.totalCents,
+    creditsInvoice: i.creditOfInvoiceId != null,
+    stillDueCents: left,
+    paidInFull: balance != null && left == 0 && balance.givenUp == 0 && balance.paid > 0,
+  );
+}
 
 List<AccountActivity> _paymentRows(_Space s, String me) => [
   for (final l in s.money.ledger)

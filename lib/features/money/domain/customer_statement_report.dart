@@ -14,6 +14,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/i18n/money_format.dart';
 import 'customer_statement.dart';
+import 'ledger_entry_text.dart';
 
 /// Who the statement is for and who issues it: the customer in the
 /// address window, the day and the person issuing, and the [letterhead]
@@ -40,12 +41,13 @@ class StatementLetter {
 ///
 /// `rows` is one flat list, so the bands need no nested loop: a `document`
 /// row, then its `part` rows, then its `due` row; then one `credit` row per
-/// credit not yet applied.
+/// credit not yet applied; [words] say the credits the server wrote in the language of the document.
 Map<String, Object?> customerStatementReportData(
   StatementCurrency statement,
   StatementLetter letter, {
   required DateTime asOf,
   required String locale,
+  LedgerWords? words,
 }) {
   final format = (
     money: moneyFormat(statement.currency, locale: locale).formatMinor,
@@ -89,7 +91,7 @@ Map<String, Object?> customerStatementReportData(
       for (final credit in statement.credits)
         {
           'kind': 'credit',
-          'label': credit.description,
+          'label': words?.stored(credit.description, category: credit.category) ?? credit.description,
           'on': day(credit.on),
           'amount': format.money(credit.leftCents),
         },

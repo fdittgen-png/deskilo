@@ -241,8 +241,8 @@ ReminderQueue reminderQueueOf(
 }) {
   final checkFirst = <String, CheckFirstCustomer>{
     for (final r in invoices)
-      if (holdsUnassigned.contains(r.customerId) &&
-          todoKindOf(r, mode) == TodoKind.shareReminders)
+      // the free money itself makes a payment to match of it, so the reminder is asked for without that
+      if (holdsUnassigned.contains(r.customerId) && !r.eInvoiceRejected && reminderOnceMatched(r, mode))
         r.customerId: (customerId: r.customerId, customerName: r.customerName),
   }.values.toList()..sort((a, b) => a.customerName.compareTo(b.customerName));
   final lines =

@@ -12726,6 +12726,8 @@ const Set<String> uiLabelKeys = {
   'accountImputationHint',
   'accountImputationHintTheirs',
   'accountInvoiceIssued',
+  'accountInvoiceNothingLeft',
+  'accountInvoicePaid',
   'accountInvoiceRegrouped',
   'accountInvoiceVoided',
   'accountNet',

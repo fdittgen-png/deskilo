@@ -83,6 +83,8 @@ class AccountActivity {
     this.minutes,
     this.financialSubjectId,
     this.creditsInvoice = false,
+    this.stillDueCents,
+    this.paidInFull = false,
   });
   final String id,
       workspaceId,
@@ -111,6 +113,8 @@ class AccountActivity {
     minutes: minutes,
     financialSubjectId: financialSubjectId,
     creditsInvoice: creditsInvoice,
+    stillDueCents: stillDueCents,
+    paidInFull: paidInFull,
   );
 
   /// #4164 B2 (0911) — the financial subject the row belongs to (the
@@ -120,6 +124,13 @@ class AccountActivity {
   /// Whether the document names an invoice it credits (1419); false for a
   /// payment, for a usage and from a host that does not answer it.
   final bool creditsInvoice;
+
+  /// What is left to pay of an invoice, a payment that waits for its approval not counted; null for anything else and
+  /// from a server that does not say it.
+  final int? stillDueCents;
+
+  /// Whether payments brought an invoice to its end: false too where credit notes or the business took the rest off.
+  final bool paidInFull;
 
   final DateTime occurredAt;
   final int? amountCents, minutes;
@@ -152,6 +163,8 @@ class AccountActivity {
       minutes: r.intOrNull('minutes'),
       financialSubjectId: r.stringOrNull('financial_subject_id'),
       creditsInvoice: r.boolOr('credits_invoice', fallback: false),
+      stillDueCents: r.intOrNull('still_due_cents'),
+      paidInFull: r.boolOr('paid_in_full', fallback: false),
     );
   }
 }

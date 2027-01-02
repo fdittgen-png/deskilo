@@ -6,6 +6,7 @@
 import 'dart:convert';
 
 import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/money/domain/ledger_entry_text.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -53,6 +54,11 @@ void demoCreditTheRest(DemoMoney m, Invoice invoice, LedgerEntry payment, int ce
       category: LedgerCategory.adjustment,
       amountCents: cents,
       description: 'Credit note ${invoice.number}${note.isEmpty ? '' : ' — $note'}',
+      textFacts: {
+        'kind': LedgerWords.creditKeptKind,
+        'version': 1,
+        'values': {'number': invoice.number, if (note.isNotEmpty) 'note': note},
+      },
       period: yearMonth(now.year, now.month),
       createdAt: now,
       // A credit that waits is assigned by a person, also once it is approved: no month deducts it by itself.

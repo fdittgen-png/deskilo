@@ -453,6 +453,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountInvoiceIssued => 'Fattura emessa';
 
   @override
+  String get accountInvoiceNothingLeft => 'Niente più da pagare';
+
+  @override
+  String get accountInvoicePaid => 'Fattura pagata';
+
+  @override
+  String accountInvoicePartOpen(String left) {
+    return 'Fattura emessa, restano $left da pagare';
+  }
+
+  @override
   String get accountInvoiceRegrouped => 'Incluso in una fattura di conguaglio';
 
   @override
@@ -37180,6 +37191,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get ledgerCategorySubscription => 'Abbonamento';
+
+  @override
+  String ledgerCreditKept(String number) {
+    return 'Credito conservato da $number';
+  }
+
+  @override
+  String ledgerTillPayment(String number, String invoice) {
+    return 'Pagamento $number in cassa per la fattura $invoice';
+  }
 
   @override
   String get legalIdentityAssociationRegime =>

@@ -5,6 +5,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../core/i18n/money_format.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/invoice_payment_from_json.dart';
 import '../domain/workspace_event.dart';
 
 /// The line of the payment [event]; [amount] is what was paid, formatted in [currency].
@@ -12,12 +13,8 @@ import '../domain/workspace_event.dart';
 /// The event keeps what was due when the payment came. Where it does not say so, or a credit note was paid back, no
 /// rest is named: what is not known is not announced.
 String invoicePaymentLine(AppLocalizations l10n, WorkspaceEvent event, String amount, MoneyFormat currency) {
-  final number = event.payload['number'] as String? ?? '';
-  final due = (event.payload['due_cents'] as num?)?.toInt();
-  final paid = (event.payload['paid_cents'] as num?)?.toInt();
-  final left = due == null || paid == null ? 0 : due - paid;
-  if (left <= 0 || event.payload['resolution'] == MatchResolution.refunded.wire) {
-    return l10n.eventInvoicePaid(number, amount);
-  }
-  return l10n.eventInvoicePartPaid(amount, number, currency.formatMinor(left));
+  final payment = invoicePaymentFromJson(event, refunded: MatchResolution.refunded.wire);
+  return payment.paidBack || payment.leftCents == 0
+      ? l10n.eventInvoicePaid(payment.number, amount)
+      : l10n.eventInvoicePartPaid(amount, payment.number, currency.formatMinor(payment.leftCents));
 }

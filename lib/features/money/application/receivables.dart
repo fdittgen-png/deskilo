@@ -399,12 +399,16 @@ enum ReminderMode { automatic, byHand }
 
 /// The reminder [r] can be shared by hand now: due by the rules, nothing on
 /// its way, not on hold, the ladder not exhausted. Never in automatic mode.
-bool reminderToShare(Receivable r, ReminderMode mode) =>
+bool reminderToShare(Receivable r, ReminderMode mode) => !r.paymentToMatch && reminderOnceMatched(r, mode);
+
+/// As [reminderToShare], for a customer whose free money is looked at first: a payment to match keeps the reminder back
+/// without ending it.
+bool reminderOnceMatched(Receivable r, ReminderMode mode) =>
     mode == ReminderMode.byHand &&
     r.isOutstanding &&
     r.reminderDueLevel != null &&
     !r.onHold &&
-    !r.paymentPending &&
+    !r.paymentWaits &&
     !r.awaitingCustomerConfirmation &&
     !r.remindersExhausted;
 

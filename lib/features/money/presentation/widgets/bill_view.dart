@@ -18,6 +18,7 @@ import '../../domain/money_face.dart';
 import '../../domain/month_parts.dart';
 import '../../domain/statement.dart';
 import '../invoice_status.dart';
+import '../ledger_words.dart';
 import 'bill_invoiced_card.dart';
 import 'bill_view_cards.dart';
 import 'how_to_pay_tiles.dart';
@@ -340,7 +341,7 @@ class _CreditsCard extends StatelessWidget {
               BillLine(
                 label: entry.description.isEmpty
                     ? _label(l10n, entry)
-                    : entry.description,
+                    : ledgerWordsOf(l10n).of(entry),
                 detail: appFormatOf(context).dates(DateShape.date).format(appFormatOf(context).wall(entry.on)),
                 value: '+${money(entry.amountCents)}',
               ),

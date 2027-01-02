@@ -455,6 +455,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get accountInvoiceIssued => 'Rechnung ausgestellt';
 
   @override
+  String get accountInvoiceNothingLeft => 'Nichts mehr zu zahlen';
+
+  @override
+  String get accountInvoicePaid => 'Rechnung bezahlt';
+
+  @override
+  String accountInvoicePartOpen(String left) {
+    return 'Rechnung ausgestellt, es bleiben $left zu zahlen';
+  }
+
+  @override
   String get accountInvoiceRegrouped => 'In einer Sammelrechnung enthalten';
 
   @override
@@ -37249,6 +37260,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ledgerCategorySubscription => 'Abo';
+
+  @override
+  String ledgerCreditKept(String number) {
+    return 'Guthaben behalten aus $number';
+  }
+
+  @override
+  String ledgerTillPayment(String number, String invoice) {
+    return 'Zahlung $number an der Kasse für Rechnung $invoice';
+  }
 
   @override
   String get legalIdentityAssociationRegime =>

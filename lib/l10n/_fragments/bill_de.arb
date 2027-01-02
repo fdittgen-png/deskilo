@@ -204,6 +204,8 @@
       }
     }
   },
+  "ledgerCreditKept": "Guthaben behalten aus {number}",
+  "ledgerTillPayment": "Zahlung {number} an der Kasse für Rechnung {invoice}",
   "payOnlineReversedTitle": "Online-Zahlung rückgängig gemacht",
   "payOnlineReversedDetail": "Die Zahlung {reference} ({amount} über {provider}) wurde vom Anbieter rückgängig gemacht (eine Erstattung oder ein Widerspruch). Das Unternehmen berichtigt Ihren Saldo.",
   "payOnlineTestKeys": "Online-Zahlung ist nicht verfügbar: Der Zahlungsanbieter ist mit Testzugangsdaten eingerichtet. Das Unternehmen muss seine Live-Schlüssel eingeben.",

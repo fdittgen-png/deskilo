@@ -4,6 +4,7 @@
 import '../../../l10n/app_localizations.dart';
 import '../domain/report_data_bill.dart';
 import '../domain/statement.dart';
+import 'ledger_words.dart';
 import 'widgets/month_parts_note.dart' show monthPartWords;
 
 /// The words in the rows of the bill of [statement], from [l10n].
@@ -19,6 +20,7 @@ BillWords billWordsOf(AppLocalizations l10n, Statement statement) => BillWords(
       paymentFallback: l10n.eventTypePayment,
       expenseFallback: l10n.ledgerCategoryExpense,
       adjustmentFallback: l10n.ledgerCategoryAdjustment,
+      ledger: ledgerWordsOf(l10n),
       eventPayment: l10n.eventTypePayment,
       eventExpense: l10n.eventTypeExpense,
       eventAdjustment: l10n.eventTypeAdjustment,

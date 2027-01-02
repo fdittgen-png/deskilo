@@ -9,6 +9,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/period_words.dart';
 import '../../../core/i18n/rate_format.dart';
+import 'ledger_entry_text.dart';
 import 'period_label.dart';
 
 /// #3809 (part of #3657) — what a line says, printed from the facts the
@@ -43,7 +44,7 @@ String? _lineFactsText(ReportStrings strings, Map<String, Object?>? facts) {
           strings, of is Map ? {for (final e in of.entries) '${e.key}': e.value} : null);
       return what == null ? null : strings.cancelledLine(what);
   }
-  return null;
+  return LedgerWords.ofDocument(strings).fromFacts(facts);
 }
 
 /// What the facts [facts] of a rental's line say in the language of [strings]: the place, the day and the hours; null for
@@ -121,9 +122,10 @@ String invoiceLineText(
           (line.label.isNotEmpty ? line.label : strings.lineAdjustment),
       // 0063 — credits: payments and expense reimbursements carry
       // their ledger note behind the category label.
-      'payment' => line.label.isEmpty
-          ? (strings.categoryPayment)
-          : '${strings.categoryPayment} · ${line.label}',
+      'payment' => switch (_lineFactsText(strings, line.text) ?? line.label) {
+          '' => strings.categoryPayment,
+          final text => '${strings.categoryPayment} · $text',
+        },
       'expense' => line.label.isEmpty
           ? (strings.categoryExpense)
           : '${strings.categoryExpense}'

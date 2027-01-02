@@ -4,6 +4,7 @@
 // names, each read through its own verified client, page after page. One
 // host that does not answer is named with its own Try again while the
 // others stay; the personal home's own installation is the home's list.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,6 +17,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/account_activity.dart';
 import '../../domain/finance_hosts.dart';
 import '../../providers/finance_host_providers.dart';
+import '../ledger_words.dart';
 
 class HostActivity extends ConsumerWidget {
   const HostActivity({super.key, required this.kind});
@@ -133,26 +135,48 @@ class _HostSectionState extends ConsumerState<_HostSection> {
   }
 }
 
-/// One row's facts: reference, description, the provider's own status
-/// (an issued invoice is not a paid one), the day, the amount in its own
-/// currency, the minutes. The account screen's phone card says the same.
+/// One row's facts: reference, description, where it stands now (an issued invoice is not a paid one), the day once, the
+/// amount in its own currency, the minutes. The account screen's phone card says the same.
 String activityLine(
   BuildContext context,
   AppLocalizations l10n,
   AccountActivity entry,
 ) => [
   entry.reference,
-  entry.description,
-  activityStateText(l10n, entry),
+  activityDescription(l10n, entry, personalFormatOf(context)),
+  activityStateText(l10n, entry, personalFormatOf(context)),
   personalFormatOf(context).dates(DateShape.date).format(personalFormatOf(context).wall(entry.occurredAt)),
   if (entry.amountCents case final amount?)
     personalFormatOf(context).moneyNamed(entry.currency).formatMinor(amount),
   if (entry.minutes case final minutes?) l10n.accountUsageMinutes(minutes),
 ].where((s) => s.isNotEmpty).join(' · ');
 
-/// Where the row [entry] stands, as the account screen and a provider's rows
-/// say it: its status, in the words of a credit note where it is one.
-String activityStateText(AppLocalizations l10n, AccountActivity entry) => switch (entry.state) {
+/// What the row [entry] is about. The server stores the day of a sale (2026-11-05) or the month of a bill (2026-11) as the
+/// title of the invoice: a month is written in [format], a day is left out, since the row says its day already.
+String activityDescription(AppLocalizations l10n, AccountActivity entry, AppFormat format) {
+  final raw = _rawDate.firstMatch(entry.description);
+  if (raw == null) return paymentDescription(l10n, entry);
+  if (raw.group(3) != null) return '';
+  return format.dates(DateShape.monthYear).format(DateTime(int.parse(raw.group(1)!), int.parse(raw.group(2)!)));
+}
+
+final _rawDate = RegExp(r'^(\d{4})-(\d{2})(-\d{2})?$');
+
+/// The text of a payment of the account; one the server wrote by itself is said in the language of the screen.
+String paymentDescription(AppLocalizations l10n, AccountActivity entry) =>
+    ledgerWordsOf(l10n).stored(entry.description, category: LedgerCategory.payment.name);
+
+/// Where the row [entry] stands now, as the account screen and a provider's rows say it, in the words of a credit note
+/// where it is one. An invoice says what became of it where its server tells; amounts are written in [format].
+String activityStateText(AppLocalizations l10n, AccountActivity entry, AppFormat format) => switch (entry.state) {
+  ActivityStatus.issued when !entry.isCreditNote && entry.stillDueCents != null =>
+    entry.paidInFull
+        ? l10n.accountInvoicePaid
+        : entry.stillDueCents == 0
+        ? l10n.accountInvoiceNothingLeft
+        : entry.stillDueCents! < (entry.amountCents ?? 0)
+        ? l10n.accountInvoicePartOpen(format.moneyNamed(entry.currency).formatMinor(entry.stillDueCents!))
+        : l10n.accountInvoiceIssued,
   final status when !entry.isCreditNote => activityStatusText(l10n, status),
   ActivityStatus.issued => l10n.accountCreditNoteIssued,
   ActivityStatus.voided => l10n.accountCreditNoteVoided,

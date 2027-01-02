@@ -75,6 +75,8 @@ ReportStrings reportStringsOf(
     subscriptionMonth: l10n.billSubscriptionMonth,
     nameDashLabel: l10n.titleDashDetail('{name}', '{label}'),
     cancelledLine: l10n.invoiceLineCancelled,
+    creditKept: l10n.ledgerCreditKept,
+    tillPayment: l10n.ledgerTillPayment,
     creditedLine: l10n.invoiceCreditNoteCitesLine,
     noVatGoodsExported: l10n.invoiceNoVatGoodsExported,
     noVatServicesOutside: l10n.invoiceNoVatServicesOutside,

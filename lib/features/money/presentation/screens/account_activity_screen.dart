@@ -147,7 +147,7 @@ class _ActivityState extends ConsumerState<AccountActivityScreen> {
             tableId: 'account-activity',
             rows: entries,
             keyOf: (e) => '${e.workspaceId}-${e.id}',
-            searchText: (e) => '${e.workspaceName} ${e.reference} ${e.description}',
+            searchText: (e) => '${e.workspaceName} ${e.reference} ${activityDescription(l10n, e, format)}',
             onOpen: (_) {},
             empty: Center(child: Text(l10n.accountActivityEmpty)),
             initialQuery: const RecordsQuery(sortColumn: 'date', ascending: false),
@@ -177,7 +177,7 @@ class _ActivityState extends ConsumerState<AccountActivityScreen> {
                 flex: 3,
                 staysBeside: false,
                 shownFrom: WindowClass.expanded,
-                cell: (_, e) => Text(e.description, overflow: TextOverflow.ellipsis),
+                cell: (_, e) => Text(activityDescription(l10n, e, format), overflow: TextOverflow.ellipsis),
               ),
               RecordColumn(
                 id: 'state',
@@ -186,7 +186,7 @@ class _ActivityState extends ConsumerState<AccountActivityScreen> {
                 flex: 2,
                 // a reversed payment or a voided invoice is not a paid one: the status stays at every width
                 hideable: false,
-                cell: (_, e) => Text(activityStateText(l10n, e)),
+                cell: (_, e) => Text(activityStateText(l10n, e, format)),
               ),
               RecordColumn(
                 id: 'date',

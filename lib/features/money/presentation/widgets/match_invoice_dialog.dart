@@ -9,6 +9,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../application/payment_candidates.dart';
+import '../ledger_words.dart';
 
 /// What the match dialog returns (0068): the selected REGISTERED
 /// payment plus the resolution its amount demands.
@@ -141,7 +142,7 @@ class _MatchInvoiceDialogState extends State<MatchInvoiceDialog> {
                         title: Text(
                           '${widget.currency.formatMinor(left.leftCents)}'
                           ' · ${dateFormat.format(left.entry.on)}'
-                          '${left.entry.description.isEmpty ? '' : ' · ${left.entry.description}'}',
+                          '${left.entry.description.isEmpty ? '' : ' · ${ledgerWordsOf(l10n).of(left.entry)}'}',
                         ),
                       ),
                   ],

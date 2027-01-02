@@ -15,11 +15,12 @@ import '../../../../core/parties/joined_records.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../providers/money_workspace_seam.dart' show joinedRecordsProvider;
+import '../ledger_words.dart';
 
 /// What a credit line is, as the bill names it when it has no description.
 String _creditLabel(AppLocalizations l, LedgerEntry e) =>
     e.description.isNotEmpty
-    ? e.description
+    ? ledgerWordsOf(l).of(e)
     : switch (e.category) {
         LedgerCategory.expense => l.ledgerCategoryExpense,
         LedgerCategory.adjustment => l.ledgerCategoryAdjustment,

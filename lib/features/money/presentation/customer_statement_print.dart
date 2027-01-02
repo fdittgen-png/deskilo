@@ -25,6 +25,7 @@ import '../providers/money_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import 'business_shown.dart';
 import 'invoice_documents.dart';
+import 'ledger_words.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
 
@@ -102,6 +103,7 @@ class CustomerStatementPrint {
       ),
       asOf: statement.asOf,
       locale: language.isEmpty ? l10n.localeName : language,
+      words: ledgerWordsOf(l10n),
     );
     final name = customer?.memberName ?? '';
     final title = [

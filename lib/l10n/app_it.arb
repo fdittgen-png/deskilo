@@ -270,6 +270,9 @@
   },
   "accountImputationHintTheirs": "Il credito del membro può saldare le fatture aperte: lo spazio lo imputa durante la riconciliazione dei pagamenti.",
   "accountInvoiceIssued": "Fattura emessa",
+  "accountInvoiceNothingLeft": "Niente più da pagare",
+  "accountInvoicePaid": "Fattura pagata",
+  "accountInvoicePartOpen": "Fattura emessa, restano {left} da pagare",
   "accountInvoiceRegrouped": "Incluso in una fattura di conguaglio",
   "accountInvoiceVoided": "Fattura annullata",
   "accountNet": "Posizione netta",
@@ -19065,6 +19068,8 @@
   "ledgerCategoryExpense": "Rimborso spesa",
   "ledgerCategoryOverage": "Eccedenza",
   "ledgerCategorySubscription": "Abbonamento",
+  "ledgerCreditKept": "Credito conservato da {number}",
+  "ledgerTillPayment": "Pagamento {number} in cassa per la fattura {invoice}",
   "legalIdentityAssociationRegime": "Un'associazione senza attività commerciale non è soggetta a IVA: scelga «La nostra attività è fuori campo IVA (associazione, ente pubblico)», non «Esente». Il regime di esenzione richiede una partita IVA che non ha, e la fattura elettronica verrebbe respinta. Fuori campo, è il suo numero di registro a identificare l'associazione.",
   "@legalIdentityAssociationRegime": {
     "description": "#919 association regime: legalIdentityAssociationRegime"

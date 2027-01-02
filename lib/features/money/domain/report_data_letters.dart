@@ -21,6 +21,7 @@ import 'invoice_balance.dart';
 import 'invoice_client_block.dart';
 import 'invoice_issuer_country.dart';
 import 'invoice_line_text.dart';
+import 'ledger_entry_text.dart';
 import 'own_price_groups.dart';
 import 'period_label.dart';
 import 'report_data.dart';
@@ -297,7 +298,7 @@ Map<String, Object?> paymentsReportData(
       for (final entry in ledger)
         {
           'label':
-              '${dateFormat.format(WorkspaceTime.dateOf(entry.occurredOn ?? entry.createdAt))} · ${entry.description.isEmpty ? strings.paymentsCredits : entry.description}',
+              '${dateFormat.format(WorkspaceTime.dateOf(entry.occurredOn ?? entry.createdAt))} · ${entry.description.isEmpty ? strings.paymentsCredits : LedgerWords.ofDocument(strings).of(entry)}',
           'amount': currency.formatMinor(entry.amountCents),
         },
       for (final event in pending)

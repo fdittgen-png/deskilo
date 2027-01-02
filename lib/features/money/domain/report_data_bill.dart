@@ -11,6 +11,7 @@ import '../../events/domain/event_payload_from_json.dart';
 import '../../events/domain/workspace_event.dart';
 import 'bill_sections.dart';
 import 'invoice_balance.dart';
+import 'ledger_entry_text.dart';
 import 'month_parts.dart';
 import 'report_facts.dart';
 
@@ -25,6 +26,7 @@ class BillWords {
     required this.paymentFallback,
     required this.expenseFallback,
     required this.adjustmentFallback,
+    this.ledger,
     required this.eventPayment,
     required this.eventExpense,
     required this.eventAdjustment,
@@ -45,6 +47,9 @@ class BillWords {
 
   /// What an entry without a description is called, by its kind.
   final String serviceFallback, paymentFallback, expenseFallback, adjustmentFallback;
+
+  /// The sentences for the entries the server writes by itself; null prints their stored text.
+  final LedgerWords? ledger;
 
   /// What a pending payment, expense or adjustment is called.
   final String eventPayment, eventExpense, eventAdjustment;
@@ -108,7 +113,7 @@ Map<String, Object?> billReportData(
     'payments_credits': [
       for (final entry in sections.creditEntries)
         _row(
-          '${entry.description.isEmpty ? _creditFallback(words, entry) : entry.description} '
+          '${entry.description.isEmpty ? _creditFallback(words, entry) : words.ledger?.of(entry) ?? entry.description} '
               '(${dates.format(businessDateOf(entry.on, bill.timezone))})',
           credit(entry.amountCents),
         ),

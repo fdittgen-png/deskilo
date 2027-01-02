@@ -55,6 +55,10 @@ sealed class LedgerEntry with _$LedgerEntry implements SystemStamped {
     /// rental invoiced for itself: the month then does not count it. Null for
     /// every charge that is on none.
     String? ownInvoiceNumber,
+
+    /// What the description says, as facts: a kind and its values. The reader's language words them; [description] is
+    /// the stored text for whoever cannot read them. Null for a text somebody wrote.
+    Map<String, Object?>? textFacts,
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _LedgerEntry;

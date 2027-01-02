@@ -39,6 +39,23 @@
   "@accountInvoiceIssued": {
     "description": "Shown as a text in account activity screen (money)."
   },
+  "accountInvoicePaid": "Invoice paid",
+  "@accountInvoicePaid": {
+    "description": "State of an invoice in the activity of an account: nothing is left to pay."
+  },
+  "accountInvoicePartOpen": "Invoice issued, {left} left to pay",
+  "@accountInvoicePartOpen": {
+    "description": "State of an invoice in the activity of an account: a payment or a credit note took a part, and this amount is left to pay. The amount arrives formatted.",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "accountInvoiceNothingLeft": "Nothing left to pay",
+  "@accountInvoiceNothingLeft": {
+    "description": "State of an invoice in the activity of an account that no payment settled: credit notes took it whole, or the business gave up the rest."
+  },
   "accountUsageCorrected": "Corrected billable usage",
   "@accountUsageCorrected": {
     "description": "Shown as a text in account activity screen (money)."

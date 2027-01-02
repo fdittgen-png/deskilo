@@ -387,6 +387,27 @@
       }
     }
   },
+  "ledgerCreditKept": "Credit kept from {number}",
+  "@ledgerCreditKept": {
+    "description": "Text of a credit entry on the account of a customer: money that stays as their credit, with the number of the document it comes from (an invoice paid too much, or a credit note). It is never called a credit note.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "ledgerTillPayment": "Payment {number} at the till for invoice {invoice}",
+  "@ledgerTillPayment": {
+    "description": "Text of a payment entry on the account of a customer: an invoice paid at the till, with the number of the receipt and of the invoice.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "invoice": {
+        "type": "String"
+      }
+    }
+  },
   "payOnlineReversedTitle": "Online payment reversed",
   "payOnlineReversedDetail": "Payment {reference} ({amount} via {provider}) was reversed by the provider (a refund or a dispute). The business corrects your balance.",
   "payOnlineTestKeys": "Online payment isn't available: the payment provider is set up with test credentials. The business needs to enter its live keys.",
