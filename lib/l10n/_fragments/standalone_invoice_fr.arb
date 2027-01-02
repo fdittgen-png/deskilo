@@ -267,6 +267,7 @@
   "standaloneUnitWeeksCount": "{count, plural, one{{quantity} semaine} other{{quantity} semaines}}",
   "standaloneUnitMonthsCount": "{count, plural, one{{quantity} mois} other{{quantity} mois}}",
   "standaloneUnitYearsCount": "{count, plural, one{{quantity} année} other{{quantity} années}}",
+  "standaloneUnitSessionsCount": "{count, plural, one{{quantity} séance} other{{quantity} séances}}",
   "standaloneUnitFlatRatesCount": "{count, plural, one{{quantity} forfait} other{{quantity} forfaits}}",
   "standaloneRateFromItem": "{rate} · de l’article",
   "@standaloneRateFromItem": {

@@ -172,7 +172,8 @@ void main() {
   testWidgets('for goods that step names the item and asks only what the form does not hold', (tester) async {
     final app = await _open(tester);
     await _further(tester);
-    final sheet = find.ancestor(of: _key('services-save'), matching: find.byType(SingleChildScrollView)).first;
+    // Save stands below the fields that scroll, so the two share the sheet and not the scroll view
+    final sheet = find.ancestor(of: _key('services-save'), matching: find.byWidgetPredicate((w) => '${w.runtimeType}' == '_ServiceSheet'));
     expect(find.descendant(of: sheet, matching: find.text('Wine')), findsOneWidget);
     for (final key in ['name', 'price', 'description', 'duration', 'sale-unit-field', 'vat-rate-field', 'supply-class-field', 'session-fields']) {
       expect(_key('services-$key'), findsNothing, reason: key);

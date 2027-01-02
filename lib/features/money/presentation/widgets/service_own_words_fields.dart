@@ -62,6 +62,7 @@ class ServiceOwnWordsFields extends ConsumerWidget {
             maxLength: ServiceLimits.nameMaxLength,
           ),
         ),
+        const FormGap(),
         MovedValuePlace(
           columns: const {'price_cents'},
           child: AppAmountField(
@@ -87,6 +88,7 @@ class ServiceOwnWordsFields extends ConsumerWidget {
             maxLength: ServiceLimits.descriptionMaxLength,
           ),
         ),
+        const FormGap(),
         MovedValuePlace(
           columns: const {'duration_minutes'},
           child: AppTextField(

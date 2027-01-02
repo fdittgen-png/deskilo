@@ -365,6 +365,18 @@
       }
     }
   },
+  "standaloneUnitSessionsCount": "{count, plural, one{{quantity} session} other{{quantity} sessions}}",
+  "@standaloneUnitSessionsCount": {
+    "description": "A line's quantity in sessions or appointments, as a person reads it and as the document prints it; {count} only picks the word",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
   "standaloneUnitFlatRatesCount": "{count, plural, one{{quantity} flat rate} other{{quantity} flat rates}}",
   "@standaloneUnitFlatRatesCount": {
     "description": "A line's quantity in flat rates, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted",

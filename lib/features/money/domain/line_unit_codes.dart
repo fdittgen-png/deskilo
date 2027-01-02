@@ -26,5 +26,12 @@ const lineUnitFlatRate = 'flat';
 /// The UN/ECE code of the flat rate: a lump sum.
 const lineUnitFlatRateUnEce = 'LS';
 
+/// One session or appointment, whatever its length: what a service that takes
+/// time is sold in when the business names no unit for it.
+const lineUnitSession = 'session';
+
+/// The UN/ECE code of a session: a service unit.
+const lineUnitSessionUnEce = 'E48';
+
 /// Half a day of a rental; no UN/ECE code names it.
 const lineUnitHalfDay = 'half_day';

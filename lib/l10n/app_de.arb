@@ -35546,6 +35546,7 @@
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitPiecesCount": "{count, plural, one{{quantity} Stück} other{{quantity} Stück}}",
+  "standaloneUnitSessionsCount": "{count, plural, one{{quantity} Termin} other{{quantity} Termine}}",
   "standaloneUnitWeeksCount": "{count, plural, one{{quantity} Woche} other{{quantity} Wochen}}",
   "standaloneUnitYearsCount": "{count, plural, one{{quantity} Jahr} other{{quantity} Jahre}}",
   "statementDeskAccountCovered": "Ihr Guthaben deckt die offenen Rechnungen",

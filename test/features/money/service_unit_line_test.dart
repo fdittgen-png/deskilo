@@ -16,7 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/open_line.dart';
 
-const _consulting = InvoiceService(id: 'consulting', name: 'Consulting', priceCents: 45000, durationMinutes: 480);
+const _consulting = InvoiceService(id: 'consulting', name: 'Consulting', priceCents: 45000, saleUnit: 'day', durationMinutes: 480);
 const _halfDay = InvoiceService(id: 'half', name: 'Half a day', priceCents: 24000, durationMinutes: 240);
 const _hour = InvoiceService(id: 'hour', name: 'Coaching', priceCents: 6000, durationMinutes: 60);
 const _short = InvoiceService(id: 'short', name: 'Short talk', priceCents: 2000, durationMinutes: 45);
@@ -86,10 +86,10 @@ void main() {
     expect((wire['quantity'], form.unit, wire['unit_price']), ('2', 'day', '450.00'));
   });
 
-  testWidgets('the length of a service says its unit, and its own unit goes first', (tester) async {
+  testWidgets('an appointment is sold by the session whatever its length, and its own unit goes first', (tester) async {
     final form = newForm();
     await _pump(tester, form, units: const [LineUnit(code: 'drum', label: 'Drum')]);
-    for (final (name, unit) in [('Half a day', 'piece'), ('Coaching', 'h'), ('Short talk', 'piece'), ('Cable', 'drum')]) {
+    for (final (name, unit) in [('Half a day', 'session'), ('Coaching', 'session'), ('Short talk', 'session'), ('Cable', 'drum')]) {
       await _pick(tester, 'standalone-line-0-service', name);
       expect(form.unit, unit, reason: name);
       expect(form.unitNotOffered, isNull, reason: name);

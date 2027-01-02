@@ -35546,6 +35546,7 @@
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitPiecesCount": "{count, plural, one{{quantity} pezzo} other{{quantity} pezzi}}",
+  "standaloneUnitSessionsCount": "{count, plural, one{{quantity} sessione} other{{quantity} sessioni}}",
   "standaloneUnitWeeksCount": "{count, plural, one{{quantity} settimana} other{{quantity} settimane}}",
   "standaloneUnitYearsCount": "{count, plural, one{{quantity} anno} other{{quantity} anni}}",
   "statementDeskAccountCovered": "Il suo credito copre le fatture aperte",

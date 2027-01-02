@@ -110153,6 +110153,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{quantity} piece} other{{quantity} pieces}}'**
   String standaloneUnitPiecesCount(num count, String quantity);
 
+  /// A line's quantity in sessions or appointments, as a person reads it and as the document prints it; {count} only picks the word
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{quantity} session} other{{quantity} sessions}}'**
+  String standaloneUnitSessionsCount(num count, String quantity);
+
   /// A line's quantity in weeks, as a person reads it and as the document prints it; {count} only picks the word, {quantity} is the number, already formatted
   ///
   /// In en, this message translates to:

@@ -17,7 +17,7 @@ import '../../domain/billing_customer.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/order_next_step.dart';
 import '../../domain/standalone_invoice.dart'
-    show StandaloneLine, lineUnitComposerHour, lineUnitDay, lineUnitFlatRate, lineUnitHalfDay, lineUnitHour, lineUnitJob, lineUnitMonth, lineUnitPiece, lineUnitWeek, lineUnitYear;
+    show StandaloneLine, lineUnitComposerHour, lineUnitDay, lineUnitFlatRate, lineUnitHalfDay, lineUnitHour, lineUnitJob, lineUnitMonth, lineUnitPiece, lineUnitSession, lineUnitWeek, lineUnitYear;
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 import '../standalone/line_pricing.dart' show linePricesRefusalText;
 import '../standalone/standalone_missing_text.dart' show salesDocumentMissingList;
@@ -165,6 +165,7 @@ String? composerUnitQuantity(AppLocalizations l10n, String code, num count, {Str
     lineUnitMonth => l10n.standaloneUnitMonthsCount(count, number),
     lineUnitYear => l10n.standaloneUnitYearsCount(count, number),
     lineUnitFlatRate => l10n.standaloneUnitFlatRatesCount(count, number),
+    lineUnitSession => l10n.standaloneUnitSessionsCount(count, number),
     lineUnitHalfDay => l10n.standaloneUnitHalfDaysCount(count, number),
     _ => null,
   };

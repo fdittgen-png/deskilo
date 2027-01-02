@@ -30,6 +30,7 @@ import '../../providers/money_workspace_seam.dart' show WorkspaceFeature, enable
 import '../../providers/service_catalogue_providers.dart';
 import '../../providers/service_room_kinds_provider.dart';
 import '../vat_price_label.dart';
+import '../widgets/service_choice_fields.dart' show watchServiceUnitWords;
 import '../widgets/service_room_kind_field.dart' show ServiceRoomKindNotice;
 import '../widgets/service_sheet.dart';
 
@@ -74,6 +75,7 @@ class ServicesScreen extends ConsumerWidget {
       vatRates: vatRates,
       currency: currency,
       inactiveColor: inactiveColor,
+      unitOf: watchServiceUnitWords(ref, l10n, ref.watch(currentWorkspaceProvider).value?.id ?? ''),
     );
 
     // #3614 — N: a new service, beside the table at the desk.
@@ -119,6 +121,7 @@ class ServicesScreen extends ConsumerWidget {
                           vatRates: vatRates,
                           currency: currency,
                           inactiveColor: inactiveColor,
+                          unitWords: look.unitOf(service),
                           beyondPublicPage: beyondPage.contains(service.id),
                         ),
                       ),
@@ -171,6 +174,7 @@ class ServicesScreen extends ConsumerWidget {
             vatRates: vatRates,
             currency: currency,
             inactiveColor: inactiveColor,
+            unitWords: look.unitOf(s),
             beyondPublicPage: beyondPage.contains(s.id),
           ),
         ),
@@ -221,7 +225,11 @@ class ServicesScreen extends ConsumerWidget {
         label: l10n.scheduleUnitLabel,
         rank: 3,
         flex: 2,
-        cell: (_, s) => muted(s, _unitOf(l10n, s)),
+        // the shelf count for a supply; a service says what it is sold in
+        cell: (_, s) => switch (_shelfOf(l10n, s)) {
+          final shelf? => muted(s, shelf),
+          null => muted(s, look.unitOf(s)),
+        },
       ),
       RecordColumn(
         id: 'price',
@@ -278,18 +286,12 @@ class ServicesScreen extends ConsumerWidget {
     ];
   }
 
-  /// What a service is counted in: its duration, its shelf, or nothing.
-  static String _unitOf(AppLocalizations l10n, ServiceItem s) {
-    if (s.durationMinutes case final minutes?) {
-      return l10n.servicesDurationShort(minutes);
-    }
-    // #731 — the shelf count for a supply.
-    return switch (s.stock) {
-      null => '',
-      0 => l10n.serviceOutOfStock,
-      final n => l10n.serviceStockCount(n),
-    };
-  }
+  /// What lies on the shelf of a supply; null for a service that counts nothing.
+  static String? _shelfOf(AppLocalizations l10n, ServiceItem s) => switch (s.stock) {
+    null => null,
+    0 => l10n.serviceOutOfStock,
+    final n => l10n.serviceStockCount(n),
+  };
 }
 
 /// How the services are drawn: the VAT regime and rates, the currency and
@@ -299,6 +301,7 @@ typedef _Look = ({
   List<VatRate> vatRates,
   MoneyFormat currency,
   Color inactiveColor,
+  String Function(ServiceItem service) unitOf,
 });
 
 /// One service: its price (with the VAT it includes), its duration, its
@@ -311,6 +314,7 @@ class _ServiceTile extends StatelessWidget {
     required this.vatRates,
     required this.currency,
     required this.inactiveColor,
+    required this.unitWords,
     this.beyondPublicPage = false,
   });
 
@@ -321,6 +325,9 @@ class _ServiceTile extends StatelessWidget {
   final List<VatRate> vatRates;
   final MoneyFormat currency;
   final Color inactiveColor;
+
+  /// What the service is sold in; empty while that is not known.
+  final String unitWords;
 
   @override
   Widget build(BuildContext context) {
@@ -337,7 +344,7 @@ class _ServiceTile extends StatelessWidget {
         : service.stock == 0
         ? l10n.serviceOutOfStock
         : l10n.serviceStockCount(service.stock!);
-    final minutes = service.durationMinutes;
+    final unit = service.stock == null ? unitWords : '';
     final sold = ItemOffer.isSold(service);
     return ListTile(
       key: ValueKey('services-price-vat-included-${service.id}'),
@@ -358,7 +365,7 @@ class _ServiceTile extends StatelessWidget {
           if (rate != null && sold && service.priceCents != 0) l10n.priceVatIncluded(rate),
           // #4681 -- its promotion, whatever its dates
           if (service.promotion.priceCents case final promo?) l10n.servicePromoLine(currency.formatMinor(promo)),
-          if (minutes != null) l10n.servicesDurationShort(minutes),
+          if (unit.isNotEmpty) unit,
           ?stock,
           if (beyondPublicPage) l10n.servicesNotOnPublicPage,
         ].join(' · '),

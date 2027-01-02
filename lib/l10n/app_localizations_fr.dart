@@ -74126,6 +74126,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String standaloneUnitSessionsCount(num count, String quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$quantity séances',
+      one: '$quantity séance',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String standaloneUnitWeeksCount(num count, String quantity) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

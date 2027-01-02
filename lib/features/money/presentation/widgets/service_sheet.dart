@@ -95,14 +95,14 @@ abstract final class ServiceEditor {
     saleUnit.dispose();
     if (saved == null || !context.mounted) return null;
     final saver = ref.read(serviceSaleUnitSaverProvider);
-    final id = service?.id;
-    if (picked != null && saver != null && id != null) {
+    // a new service is there to be given its unit once it is saved
+    if (picked != null && saver != null && (service != null || picked.isNotEmpty)) {
       await runGuarded(
         context,
         domain: 'money',
         message: 'service sale unit save failed',
         errorText: l10n.servicesSaveFailed,
-        action: () => saver(workspaceId: workspaceId, serviceId: id, unit: picked),
+        action: () => saver(workspaceId: workspaceId, serviceId: saved.id, unit: picked),
       );
     }
     await savedTo(ref, const ['services']);
@@ -286,11 +286,11 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
   ) {
     final goods = widget.goods;
     return [
-      if (widget.service != null && !goods)
+      if (!goods)
         ServiceSaleUnitField(
           key: const ValueKey('services-sale-unit-field'),
           workspaceId: widget.workspaceId,
-          serviceId: widget.service!.id,
+          serviceId: widget.service?.id,
           picked: widget.saleUnit,
         ),
       if (!goods && features.contains(WorkspaceFeature.sessions))
@@ -387,63 +387,89 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
         top: AppSpacing.xl,
         bottom: MediaQuery.of(context).viewInsets.bottom + AppSpacing.xl,
       ),
-      child: SingleChildScrollView(
-        child: MovedValuesScope(values: _moved, words: _movedWords, child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Flexible(
-                  child: Text(
-                    goods
-                        ? widget.service!.name
-                        : widget.service == null
-                        ? l10n.servicesNew
-                        : l10n.servicesEdit,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Flexible(
+                child: Text(
+                  goods
+                      ? widget.service!.name
+                      : widget.service == null
+                      ? l10n.servicesNew
+                      : l10n.servicesEdit,
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
-                HelpDot(l10n.servicesTitle, anchor: HelpAnchor.serviceOverview),
-              ],
-            ),
-            if (goods) Text(l10n.stockItemFormServiceSettings, style: Theme.of(context).textTheme.bodySmall),
-            const FormGap(),
-            if (!goods)
-              ServiceOwnWordsFields(
-                name: _held.name,
-                price: _held.price,
-                description: _held.description,
-                duration: _held.duration,
-                problems: _problems,
-                isNew: widget.service == null,
               ),
-            MovedValuePlace(
-              columns: const {'category_id'},
-              child: ServiceCategoryField(
-                key: const ValueKey('services-category-field'),
-                workspaceId: widget.workspaceId,
-                held: widget.service,
-                category: _held.category,
-              ),
-            ),
-            ..._settings(l10n, features, rates, first),
-            const FormGap(),
-            if (_refused case final refused?) ...[
-              Semantics(
-                liveRegion: true,
-                child: InlineBanner(key: const ValueKey('services-refused'), icon: Icons.error_outline, text: refused),
-              ),
-              const FormGap(),
+              HelpDot(l10n.servicesTitle, anchor: HelpAnchor.serviceOverview),
             ],
-            FilledButton(
-              key: const ValueKey('services-save'),
-              // Saved only with the VAT rates read, where they are asked.
-              onPressed: !_saving && (goods || rates.hasValue) ? _submit : null,
-              child: Text(l10n.commonSave),
+          ),
+          if (goods) Text(l10n.stockItemFormServiceSettings, style: Theme.of(context).textTheme.bodySmall),
+          const FormGap(),
+          Flexible(
+            child: SingleChildScrollView(
+              // the scroll bar has this room beside the fields, and the label of the first field the room above it
+              padding: const EdgeInsets.only(top: AppSpacing.sm, right: AppSpacing.md),
+              child: MovedValuesScope(
+                values: _moved,
+                words: _movedWords,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (!goods)
+                      ServiceOwnWordsFields(
+                        name: _held.name,
+                        price: _held.price,
+                        description: _held.description,
+                        duration: _held.duration,
+                        problems: _problems,
+                        isNew: widget.service == null,
+                      ),
+                    MovedValuePlace(
+                      columns: const {'category_id'},
+                      child: ServiceCategoryField(
+                        key: const ValueKey('services-category-field'),
+                        workspaceId: widget.workspaceId,
+                        held: widget.service,
+                        category: _held.category,
+                      ),
+                    ),
+                    ..._settings(l10n, features, rates, first),
+                  ],
+                ),
+              ),
             ),
+          ),
+          const FormGap(),
+          if (_refused case final refused?) ...[
+            Semantics(
+              liveRegion: true,
+              child: InlineBanner(key: const ValueKey('services-refused'), icon: Icons.error_outline, text: refused),
+            ),
+            const FormGap(),
           ],
-        )),
+          OverflowBar(
+            alignment: MainAxisAlignment.end,
+            spacing: AppSpacing.sm,
+            overflowSpacing: AppSpacing.sm,
+            children: [
+              TextButton(
+                key: const ValueKey('services-cancel'),
+                onPressed: _saving ? null : () => Navigator.of(context).maybePop(),
+                child: Text(l10n.commonCancel),
+              ),
+              FilledButton(
+                key: const ValueKey('services-save'),
+                // Saved only with the VAT rates read, where they are asked.
+                onPressed: !_saving && (goods || rates.hasValue) ? _submit : null,
+                child: Text(l10n.commonSave),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

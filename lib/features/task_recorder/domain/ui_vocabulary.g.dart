@@ -6812,6 +6812,7 @@ const Set<String> uiKeys = {
   'services-appointment-step',
   'services-buffer-after',
   'services-buffer-before',
+  'services-cancel',
   'services-category',
   'services-category-field',
   'services-deposit-percent',

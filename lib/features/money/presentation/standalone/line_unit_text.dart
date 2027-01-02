@@ -17,6 +17,7 @@ import '../../domain/standalone_invoice.dart'
         lineUnitJob,
         lineUnitMonth,
         lineUnitPiece,
+        lineUnitSession,
         lineUnitSquareMetre,
         lineUnitWeek,
         lineUnitYear;
@@ -39,6 +40,7 @@ String freeLineUnitName(AppLocalizations l10n, LineUnit unit) {
     lineUnitMonth => l10n.spaceRentalUnitMonth,
     lineUnitYear => l10n.spaceRentalUnitYear,
     lineUnitFlatRate => l10n.standaloneUnitFlatRate,
+    lineUnitSession => l10n.spaceRentalUnitSession,
     lineUnitJob => l10n.standaloneUnitJob,
     final code => lineUnitName(l10n, code: code),
   };

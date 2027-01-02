@@ -6,7 +6,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'item_promotion.dart';
-import 'standalone_invoice.dart' show lineUnitDay, lineUnitHour, lineUnitPiece;
+import 'standalone_invoice.dart' show lineUnitPiece, lineUnitSession;
 
 /// One service of the catalogue, as a line offers it.
 class InvoiceService {
@@ -55,17 +55,8 @@ class InvoiceService {
   /// How long one of the service lasts, in minutes; null when it has no length.
   final int? durationMinutes;
 
-  /// The unit the price of the service is for: the one the business gave it, else the one its length amounts to, else a
-  /// piece.
-  String get soldIn {
-    if (saleUnit case final unit? when unit.isNotEmpty) return unit;
-    return switch (durationMinutes) {
-      480 => lineUnitDay,
-      60 => lineUnitHour,
-      // no unit stands for another length, half a day included: its price is for the whole of it, never for one hour
-      _ => lineUnitPiece,
-    };
-  }
+  /// The unit the price of the service is for.
+  String get soldIn => serviceSoldIn(saleUnit: saleUnit, durationMinutes: durationMinutes);
 
   /// #4681 -- the service as a line picked on [day] (a business date) takes it: at its promotional price while
   /// [promotionsOn] and the promotion runs that day.
@@ -92,4 +83,11 @@ class InvoiceService {
 /// Reads the services a business has on offer that are not kept in stock.
 abstract interface class InvoiceServiceCatalogue {
   Future<List<InvoiceService>> services(String workspaceId);
+}
+
+/// The unit a service is sold in: the [saleUnit] the business gave it, else a session for one that takes time, else a
+/// piece. How long it takes never changes the word: its price is for the whole of it, an hour or not.
+String serviceSoldIn({String? saleUnit, int? durationMinutes}) {
+  if (saleUnit != null && saleUnit.isNotEmpty) return saleUnit;
+  return durationMinutes == null ? lineUnitPiece : lineUnitSession;
 }

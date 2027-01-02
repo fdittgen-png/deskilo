@@ -18,6 +18,8 @@ import '../domain/standalone_invoice.dart'
         lineUnitHour,
         lineUnitMonth,
         lineUnitPiece,
+        lineUnitSession,
+        lineUnitSessionUnEce,
         lineUnitWeek,
         lineUnitYear;
 import 'pickable_units_provider.dart';
@@ -40,6 +42,7 @@ const _appLineUnits = [
   LineUnit(code: lineUnitMonth, unEceCode: 'MON'),
   LineUnit(code: lineUnitYear, unEceCode: 'ANN'),
   flatRateLineUnit,
+  LineUnit(code: lineUnitSession, unEceCode: lineUnitSessionUnEce),
 ];
 
 /// The one list of units of a free line: the piece, the [business]'s own, those of the app it has none for, and the
