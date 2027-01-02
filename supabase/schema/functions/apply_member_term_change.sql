@@ -68,6 +68,7 @@ begin
          set state = 'cancelled', reason = 'its pause was refused'
        where group_id = v_c.group_id and id <> p_change_id and state in ('pending', 'scheduled');
     end if;
+    perform public.tell_pause_called_off(p_change_id, null);
     return 'refused';
   end if;
   -- an approved change's event already stands

@@ -30,6 +30,14 @@ String _line(AppLocalizations l10n, EventType type, Map<String, dynamic> payload
   format: AppFormat(locale: l10n.localeName, currencyCode: 'EUR'),
 );
 
+/// What the server writes when a planned pause is called off: it names no status, as none changed.
+const _calledOff = <String, dynamic>{
+  'member_id': 'bruno',
+  'change_id': 'change-1',
+  'called_off': true,
+  'effective_on': '2027-01-05',
+};
+
 void main() {
   setUpAll(initializeDateFormatting);
 
@@ -59,5 +67,33 @@ void main() {
       _line(l10n, EventType.memberStatusChange, const {'after': 'active'}, EventStatus.applied),
       isNot(contains('paused')),
     );
+  });
+
+  test('a planned pause that does not come is said as such, in each language', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      final line = _line(l10n, EventType.memberStatusChange, _calledOff, EventStatus.applied);
+      final day = AppFormat(locale: l10n.localeName, currencyCode: 'EUR').date(DateTime(2027, 1, 5));
+      expect(line, l10n.eventMemberPauseCalledOff('Bruno', day));
+      expect(line, allOf(contains('Bruno'), contains(day)));
+    }
+    final english = lookupAppLocalizations(const Locale('en'));
+    expect(
+      _line(english, EventType.memberStatusChange, _calledOff, EventStatus.applied),
+      allOf(startsWith('The pause of the membership of Bruno'), endsWith('does not take place.')),
+    );
+  });
+
+  test('an app that does not know the word for it reads a change of the membership, never a pause', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      // what such an app reads: every key but the new one
+      final line = _line(l10n, EventType.memberStatusChange, {..._calledOff}..remove('called_off'), EventStatus.applied);
+      expect(line, startsWith(l10n.eventTypeMemberStatusChange));
+      for (final pause in [l10n.eventMemberPausedOpen('Bruno', ''), l10n.eventMemberPauseAskedOpen('Bruno', '')]) {
+        expect(line, isNot(contains(pause.substring(0, 12))));
+      }
+    }
+    expect(_calledOff.keys, isNot(contains('after')));
   });
 }

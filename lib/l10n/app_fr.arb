@@ -10985,6 +10985,7 @@
   "eventMemberLeft": "{count, plural, =0{{name} n’est plus membre.} one{{name} n’est plus membre. {count} réservation était encore à venir.} other{{name} n’est plus membre. {count} réservations étaient encore à venir.}}",
   "eventMemberPauseAsked": "Demandé : une pause de l’adhésion de {name} à partir du {from}, avec reprise le {until}.",
   "eventMemberPauseAskedOpen": "Demandé : une pause de l’adhésion de {name} à partir du {from}, jusqu’à sa reprise.",
+  "eventMemberPauseCalledOff": "La pause de l’adhésion de {name} prévue à partir du {from} n’a pas lieu.",
   "eventMemberPaused": "L’adhésion de {name} est en pause à partir du {from} et reprend le {until}.",
   "eventMemberPausedOpen": "L’adhésion de {name} est en pause à partir du {from}, jusqu’à sa reprise.",
   "eventMemberRolesLeft": "{actor} est parti : {roles}. Ils restent sans cette personne.",

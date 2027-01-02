@@ -10985,6 +10985,7 @@
   "eventMemberLeft": "{count, plural, =0{{name} ist ausgetreten.} one{{name} ist ausgetreten. {count} Buchung stand noch bevor.} other{{name} ist ausgetreten. {count} Buchungen standen noch bevor.}}",
   "eventMemberPauseAsked": "Beantragt: eine Pause der Mitgliedschaft von {name} ab dem {from}; ab dem {until} läuft sie wieder.",
   "eventMemberPauseAskedOpen": "Beantragt: eine Pause der Mitgliedschaft von {name} ab dem {from}, bis sie wieder aufgenommen wird.",
+  "eventMemberPauseCalledOff": "Die ab dem {from} geplante Pause der Mitgliedschaft von {name} findet nicht statt.",
   "eventMemberPaused": "Die Mitgliedschaft von {name} pausiert ab dem {from} und läuft ab dem {until} wieder.",
   "eventMemberPausedOpen": "Die Mitgliedschaft von {name} pausiert ab dem {from}, bis sie wieder aufgenommen wird.",
   "eventMemberRolesLeft": "{actor} ist gegangen: {roles}. Diese bleiben ohne die Person.",

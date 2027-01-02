@@ -5856,12 +5856,12 @@ routine public.app_floor_raise_earliest(p_number integer) -> date | function | d
 routine public.app_promised_channels() -> text[] | function | definer | stable | exec:service_role | body:fd210957288b
 routine public.apply_business_kind_v1(p_workspace uuid, p_request_id uuid, p_kind text, p_more_kinds text, p_reviewed_version integer, p_reviewed_digest text, p_flags jsonb, p_expected jsonb, p_shop_type text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a64d210a120f
 routine public.apply_declared_payment_claim() -> trigger | function | definer | volatile | exec:service_role | body:77ed10671be0
-routine public.apply_due_member_term_changes(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:8bd5898ffb9f
+routine public.apply_due_member_term_changes(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:8660ff6b0b53
 routine public.apply_expense_occurrence_decision() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:7345bbfc47c5
 routine public.apply_expense_repartition(p_id uuid) -> void | function | definer | volatile | exec:service_role | body:523c677eca5e
 routine public.apply_expense_repartition_decision() -> trigger | function | definer | volatile | exec:service_role | body:d9654d31dd95
 routine public.apply_expense_schedule_decision() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:e1995e4252a0
-routine public.apply_member_term_change(p_change_id uuid) -> text | function | definer | volatile | exec:service_role | body:edc893f150ac
+routine public.apply_member_term_change(p_change_id uuid) -> text | function | definer | volatile | exec:service_role | body:7421492cdd63
 routine public.apply_negotiation_on_decision() -> trigger | function | definer | volatile | exec:service_role | body:8663131d0514
 routine public.apply_payment_claim(p_ledger uuid, p_ids uuid[], p_payer uuid, p_source uuid, p_currency text) -> jsonb | function | definer | volatile | exec:service_role | body:cf42519d2863
 routine public.apply_payment_terms_decision() -> trigger | function | definer | volatile | exec:service_role | body:39401d83a38c
@@ -6254,7 +6254,7 @@ routine public.cancel_customer_order_core(p_workspace_id uuid, p_actor uuid, p_o
 routine public.cancel_customer_order_v1(p_workspace_id uuid, p_order_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5d9049a64e86
 routine public.cancel_customer_quote_v1(p_workspace_id uuid, p_quote_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:503a57085d71
 routine public.cancel_expense_schedule(p_schedule_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:3bf8e3c1d2d4
-routine public.cancel_member_term_change(p_change_id uuid) -> integer | function | definer | volatile | exec:authenticated,service_role | body:c429fc10d25a
+routine public.cancel_member_term_change(p_change_id uuid) -> integer | function | definer | volatile | exec:authenticated,service_role | body:ce7c2ce6d699
 routine public.cancel_my_guest_visit(p_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:121eecdb38f2
 routine public.cancel_purchase_order_core(p_workspace_id uuid, p_actor uuid, p_order_id uuid, p_revision integer, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:0b923e6ab55f
 routine public.cancel_purchase_order_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d56f81157a24
@@ -9867,6 +9867,7 @@ routine public.tax_reference_valid(p_domain text, p_value jsonb) -> boolean | fu
 routine public.tax_threshold_cents(p_country text, p_key text) -> bigint | function | definer | stable | exec:service_role | body:cea8f901ff15
 routine public.tax_threshold_cents_on(p_country text, p_key text, p_on date) -> bigint | function | definer | stable | exec:service_role | body:774927b4e749
 routine public.tell_owners_kiosk_device(p_workspace_id uuid, p_change text, p_device kiosk_devices) -> void | function | definer | volatile | exec:service_role | body:e78deb327e4f
+routine public.tell_pause_called_off(p_change_id uuid, p_actor uuid) -> void | function | definer | volatile | exec:service_role | body:a2c8af35d10b
 routine public.template_blocked_validations(p_tables jsonb, p_selected text[]) -> jsonb | function | invoker | immutable | exec:service_role | body:c094ee38e47a
 routine public.template_compatibility(p_template workspace_templates, p_groups text[]) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:99d317191047
 routine public.template_customizations(p_workspace_id uuid, p_template workspace_templates, p_groups jsonb) -> jsonb | function | definer | stable | exec:service_role | body:7b36e7b93263

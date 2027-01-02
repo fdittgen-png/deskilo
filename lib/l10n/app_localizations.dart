@@ -32591,6 +32591,12 @@ abstract class AppLocalizations {
   /// **'Asked: a pause of the membership of {name} from {from} until it is resumed.'**
   String eventMemberPauseAskedOpen(String name, String from);
 
+  /// The entry of a planned pause that was called off or refused before its first day.
+  ///
+  /// In en, this message translates to:
+  /// **'The pause of the membership of {name} planned from {from} does not take place.'**
+  String eventMemberPauseCalledOff(String name, String from);
+
   /// The entry of a pause that applies or is planned.
   ///
   /// In en, this message translates to:

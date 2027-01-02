@@ -8310,7 +8310,7 @@ A newcomer waits for your decision, or a member takes a break, and you want the 
 - Pausing is for owners and keeps all history.
 - A member who left shows **Exited**, and cannot be paused.
 - A pause and a share change count in whole months, from the first month whose first day is on or after their date; nothing is prorated. A month already invoiced keeps what its invoice says; a change counts from the first month not yet invoiced. A month paused on its first day owes no subscription fee and includes no half-days; a pause starting on the 15th leaves that month charged in full and frees the next. A member's **Plan** tab lists the scheduled changes with the months they charge and free, and the first statement a share change shows on. When you change a plan, choose **As soon as possible** or **From the first of a month**; a pause takes the day it starts and, if known, the day the member is **Active again on**. Before you apply, the task says what the change means in money and how many bookings fall in the freed months; a date that cannot be taken is refused with the earliest one.
-- A pause is told to the member with its first day and the day the membership is active again, and stands in their own finances. Changing the plan of one person shows their name, the present plan and the new one, each with its price.
+- A pause is told to the member with its first day and the day the membership is active again, and stands in their own finances. A planned pause that is called off or cannot begin on its day is told as well. Changing the plan of one person shows their name, the present plan and the new one, each with its price.
 
 **See also:** [Invite a member](help:user.members.invite)
 

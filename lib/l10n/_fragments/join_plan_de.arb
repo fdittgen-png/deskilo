@@ -15,5 +15,6 @@
   "memberChangeNewPlan": "Neuer Tarif: {plan}",
   "privacyLeftTitle": "Betriebe, die Sie verlassen haben",
   "privacyLeftIntro": "Wer gegangen ist, sieht, was aufbewahrt wird, und kann es löschen.",
-  "privacyEraseLeft": "Meine Daten bei {name} löschen"
+  "privacyEraseLeft": "Meine Daten bei {name} löschen",
+  "eventMemberPauseCalledOff": "Die ab dem {from} geplante Pause der Mitgliedschaft von {name} findet nicht statt."
 }

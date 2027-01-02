@@ -15,5 +15,6 @@
   "memberChangeNewPlan": "Nuovo piano: {plan}",
   "privacyLeftTitle": "Attività che ha lasciato",
   "privacyLeftIntro": "Chi è andato via vede ciò che è conservato e può cancellarlo.",
-  "privacyEraseLeft": "Cancella i miei dati presso {name}"
+  "privacyEraseLeft": "Cancella i miei dati presso {name}",
+  "eventMemberPauseCalledOff": "La pausa dell’iscrizione di {name} prevista dal {from} non ha luogo."
 }

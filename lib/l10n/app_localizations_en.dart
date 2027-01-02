@@ -21897,6 +21897,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventMemberPauseCalledOff(String name, String from) {
+    return 'The pause of the membership of $name planned from $from does not take place.';
+  }
+
+  @override
   String eventMemberPaused(String name, String from, String until) {
     return 'The membership of $name is paused from $from and active again on $until.';
   }

@@ -15,5 +15,6 @@
   "memberChangeNewPlan": "Nouvelle formule : {plan}",
   "privacyLeftTitle": "Entreprises que vous avez quittées",
   "privacyLeftIntro": "Qui est parti voit ce qui est conservé et peut l’effacer.",
-  "privacyEraseLeft": "Effacer mes données chez {name}"
+  "privacyEraseLeft": "Effacer mes données chez {name}",
+  "eventMemberPauseCalledOff": "La pause de l’adhésion de {name} prévue à partir du {from} n’a pas lieu."
 }

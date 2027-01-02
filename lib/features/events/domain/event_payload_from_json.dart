@@ -162,6 +162,11 @@ extension EventPayloadValues on WorkspaceEvent {
       ? (from: DateTime.tryParse('${payload['effective_on']}'), until: DateTime.tryParse('${payload['until']}'))
       : null;
 
+  /// The day a pause was planned from that does not come: it was called off, or refused on that day; null for any other entry.
+  DateTime? get calledOffPause => type == EventType.memberStatusChange && payload['called_off'] == true
+      ? DateTime.tryParse('${payload['effective_on']}')
+      : null;
+
   /// What the request is for, when it names it: the service with how often, or the place of a lease; empty otherwise.
   String get askedFor => switch (type) {
     EventType.serviceCharge => servedQuantity > 1 && servedName.isNotEmpty ? '$servedName ×$servedQuantity' : servedName,

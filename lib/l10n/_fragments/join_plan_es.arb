@@ -15,5 +15,6 @@
   "memberChangeNewPlan": "Plan nuevo: {plan}",
   "privacyLeftTitle": "Negocios que ha dejado",
   "privacyLeftIntro": "Quien se ha ido ve lo que se conserva y puede borrarlo.",
-  "privacyEraseLeft": "Borrar mis datos en {name}"
+  "privacyEraseLeft": "Borrar mis datos en {name}",
+  "eventMemberPauseCalledOff": "La pausa de la membresía de {name} prevista desde el {from} no tiene lugar."
 }

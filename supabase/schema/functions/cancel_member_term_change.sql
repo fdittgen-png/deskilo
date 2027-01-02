@@ -46,6 +46,7 @@ begin
    where state in ('pending', 'scheduled')
      and (id = p_change_id or (v_c.group_id is not null and group_id = v_c.group_id));
   get diagnostics v_n = row_count;
+  perform public.tell_pause_called_off(p_change_id, (public.my_active_member(v_c.workspace_id)).id);
   return v_n;
 end;
 $function$

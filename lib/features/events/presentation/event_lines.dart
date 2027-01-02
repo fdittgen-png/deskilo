@@ -308,7 +308,7 @@ bool _appendsSubject(WorkspaceEvent event) {
       event.type == EventType.supplierPartyLink ||
       event.type == EventType.soleDecision ||
       event.type == EventType.memberRolesLeft || event.type == EventType.memberLeft ||
-      event.type == EventType.memberAbsence || event.pauseDays != null ||
+      event.type == EventType.memberAbsence || event.pauseDays != null || event.calledOffPause != null ||
       event.type == EventType.partyLinkRequested) {
     return false;
   }
