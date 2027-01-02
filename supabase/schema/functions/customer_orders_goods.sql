@@ -63,7 +63,7 @@ AS $function$
       left join public.customer_order_ship_dates own on own.order_id = l.order_id and own.line_id = l.line_id
   ), counted as (
     select w.order_id, bool_or(w.still > 0) as goods_left,
-           coalesce(bool_or(w.ordered > w.delivered + w.credited and w.due < (select k.today from known k)), false) as late,
+           coalesce(bool_or(w.still > 0 and w.due < (select k.today from known k)), false) as late,
            case when bool_and(w.still = 0) then 'complete'
                 when bool_and(greatest(w.delivered, w.ordered - w.still - w.credited) = 0) then 'none' else 'partial' end as state,
            -- goods that left with the invoice are no delivery, so what is not left counts as delivered too

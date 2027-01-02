@@ -6689,7 +6689,7 @@ routine public.customer_order_header_defaults(p_workspace_id uuid, p_subject uui
 routine public.customer_order_history_v1(p_workspace_id uuid, p_order_id uuid, p_limit integer, p_before jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ba763da15803
 routine public.customer_order_in_force(p_order_id uuid) -> customer_order_revisions | function | definer | stable | exec:service_role | body:798b0605aab5
 routine public.customer_order_json(o customer_orders) -> jsonb | function | definer | stable | exec:service_role | body:d7be27f16702
-routine public.customer_order_late(o customer_orders) -> boolean | function | invoker | stable | exec:service_role | body:0e06cbccfedb
+routine public.customer_order_late(o customer_orders) -> boolean | function | invoker | stable | exec:service_role | body:2718da5e5be3
 routine public.customer_order_line_customer_code(o customer_orders, r customer_order_revisions) -> jsonb | function | definer | stable | exec:service_role | body:0623c76b24f5
 routine public.customer_order_line_dates(o customer_orders, r customer_order_revisions) -> jsonb | function | invoker | stable | exec:service_role | body:ced67464fc33
 routine public.customer_order_line_origins(o customer_orders, p_lines jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:9f1522bb57f3
@@ -6706,7 +6706,7 @@ routine public.customer_order_return_check(p_workspace_id uuid, p_order customer
 routine public.customer_order_revision_currency(p_rev customer_order_revisions) -> text | function | invoker | stable | exec:service_role | body:f038dde4d7dc
 routine public.customer_order_type_set(p_workspace_id uuid, p_order customer_orders, p_header jsonb, p_lines jsonb) -> customer_orders | function | invoker | volatile | exec:service_role | body:810ec93a8ae4
 routine public.customer_order_v1(p_workspace_id uuid, p_order_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:743a7342d760
-routine public.customer_orders_goods(p_workspace_id uuid, p_order_ids uuid[]) -> TABLE(order_id uuid, goods_left boolean, late boolean, state text, delivered numeric, ordered numeric, still numeric, counts_lines boolean) | function | definer | stable | exec:service_role | body:17b857f265d4
+routine public.customer_orders_goods(p_workspace_id uuid, p_order_ids uuid[]) -> TABLE(order_id uuid, goods_left boolean, late boolean, state text, delivered numeric, ordered numeric, still numeric, counts_lines boolean) | function | definer | stable | exec:service_role | body:5f7a303ef9e9
 routine public.customer_orders_page_v1(p_workspace_id uuid, p_query jsonb, p_limit integer, p_after jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fbab18a59099
 routine public.customer_orders_payment_states(p_workspace_id uuid, p_order_ids uuid[]) -> TABLE(order_id uuid, state text) | function | definer | stable | exec:service_role | body:5afc30fff238
 routine public.customer_orders_readable(p_workspace uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:4fca48999865

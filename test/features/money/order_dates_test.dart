@@ -20,7 +20,7 @@ import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, JsonReader;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -194,6 +194,36 @@ void main() {
     expect(whole.ship.shipOn, DateTime(2026, 11, 25));
     expect({for (final l in lines) whole.current!.lineDates[l.lineId]?.shipSource}, {OrderDateSource.order});
     expect(whole.ship.late, isFalse);
+  });
+
+  test('only goods left to deliver make an order late: not a line that left whole, nor goods that left with the '
+      'invoice', () async {
+    for (final withInvoice in [false, true]) {
+      var delivered = const <String, ExactQuantity>{};
+      final orders =
+          FakeCustomerOrderRepository(clock: () => DateTime(2026, 11, 21))
+            ..deliveredOf = ((_, _) => delivered)
+            ..goodsLeaveWithInvoice = (() => withInvoice)
+            ..seedConfirmed(
+              'w',
+              subjectId: 'c-1',
+              lines: [
+                _line('Mugs', supply: 'goods', wanted: DateTime(2026, 11, 20)),
+                _line('Plates', supply: 'goods', wanted: DateTime(2026, 11, 25)),
+              ],
+              orderedOn: DateTime(2026, 11, 16),
+            );
+      final open = await orders.orderById('w', 'order-1');
+      expect(open.ship.late, isTrue, reason: 'the mugs were wanted yesterday');
+      if (withInvoice) {
+        orders.seedInvoicedLast('w', 'INV-1');
+      } else {
+        final mugs = orders.deliveryOf('w', 'order-1')!.lines.first;
+        delivered = {mugs.lineId: mugs.ordered};
+      }
+      expect((await orders.orderById('w', 'order-1')).ship.late, isFalse, reason: 'with the invoice: $withInvoice');
+      expect((await orders.orders('w', late: true)).orders, isEmpty);
+    }
   });
 
   testWidgets("while the order's own day is set, each line's day field is locked and says why", (tester) async {

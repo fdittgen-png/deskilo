@@ -235,7 +235,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   ({bool allLeft, bool late, OrderDelivery? delivery}) _goods(DemoOrderRow o) {
     final delivery = _delivery(o);
     final allLeft = _settled(o) || delivery?.state == OrderDeliveryState.complete;
-    return (allLeft: allLeft, late: demoOrderLate(o, today: _today, delivered: allLeft), delivery: delivery);
+    // where nothing says what was delivered, every line is left until all goods are gone
+    bool left(String? lineId) => !allLeft && !(delivery?.lines.any((l) => l.lineId == lineId && l.left.isZero) ?? false);
+    return (allLeft: allLeft, late: demoOrderLate(o, today: _today, left: left), delivery: delivery);
   }
 
   /// What the order [orderId] delivered and what is left: what its next delivery is held to.

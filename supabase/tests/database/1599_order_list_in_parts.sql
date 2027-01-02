@@ -330,7 +330,7 @@ select is((select string_agg(distinct x ->> 'status', ' ') || ' | ' || string_ag
 select is((select string_agg(k || ' ' || coalesce(x #>> '{delivery,state}', '-') || coalesce(' ' || (x #>> '{delivery,delivered}') || '/' || (x #>> '{delivery,ordered}') || '/' || (x #>> '{delivery,left}'), '')
                              || case when (x #>> '{delivery,counts_lines}')::boolean then ' lines' else '' end || case when (x ->> 'late')::boolean then ' late' else '' end, '; ' order by k collate "C")
              from whole join doc using (id) where k in ('waits', 'part', 'whole', 'two lines', 'two units', 'again', 'for good', 'line days', 'ships', 'line ships', 'amended', 'closed', 'ahead', 'rest credited', 'at once', 'from quote', 'work')),
-  'again partial 3/5/2 late; ahead partial 2/6/1 late; amended none 0/7/7; at once complete 2/2/0 lines late; closed complete 4/4/0; for good complete 5/5/0; from quote partial 2/5/3; line days none 0/2/2 late; line ships none 0/2/2 late; '
+  'again partial 3/5/2 late; ahead partial 2/6/1 late; amended none 0/7/7; at once complete 2/2/0 lines; closed complete 4/4/0; for good complete 5/5/0; from quote partial 2/5/3; line days none 0/2/2 late; line ships none 0/2/2 late; '
   || 'part partial 2/6/4 late; rest credited complete 2/6/0; ships none 0/2/2; two lines partial 1.5/6.5/5; two units partial 1/2/1 lines; waits none 0/6/6 late; whole complete 4/4/0; work -', 'and their goods stand as the steps left them');
 
 -- ── a row says what the whole document says ──
@@ -410,7 +410,7 @@ select is((select string_agg(pg_temp.filter_says('orders', q::jsonb, k), E'\n' o
     (11, '{"text": "ÉLAN"}', $$x ->> 'subject_id' = pg_temp.d('elan')::text$$), (12, '{"text": "elan", "status": "invoiced"}', 'false'), (13, '{"text": "nobody"}', 'false'), (14, '{"customer_ids": []}', 'false'), (15, '{"text": " ", "status": null}', 'true'),
     (17, '{"text": "élan  ANA"}', $$x ->> 'subject_id' = pg_temp.d('elan')::text$$), (18, '{"text": "elan lumi"}', 'false')) v (i, q, k)),
   concat_ws(E'\n', '{"status": "draft"} 2', '{"status": "confirmed"} many', '{"status": "invoiced"} many', '{"status": "cancelled"} 1', '{"type": "return"} 1', '{"type": "sales"} many', '{"standing": "to-deliver"} many',
-    '{"standing": "part-delivered"} many', '{"standing": "late"} many', '{"status": "invoiced", "standing": "late"} many', '{"text": "ÉLAN"} many', '{"text": "elan", "status": "invoiced"} 0', '{"text": "nobody"} 0', '{"customer_ids": []} 0', '{"text": " ", "status": null} many', '{"type": "project"} many', '{"text": "élan  ANA"} many', '{"text": "elan lumi"} 0'),
+    '{"standing": "part-delivered"} many', '{"standing": "late"} many', '{"status": "invoiced", "standing": "late"} 2', '{"text": "ÉLAN"} many', '{"text": "elan", "status": "invoiced"} 0', '{"text": "nobody"} 0', '{"customer_ids": []} 0', '{"text": " ", "status": null} many', '{"type": "project"} many', '{"text": "élan  ANA"} many', '{"text": "elan lumi"} 0'),
   'each filter of the orders finds, counts and adds up over all of them, whatever page is read, each currency for itself; a draft has no amount and is in no sum');
 select is((select string_agg(pg_temp.filter_says('quotes', q::jsonb, k), E'\n' order by i) from (values
     (1, '{"status": "draft"}', $$x ->> 'status' = 'draft'$$), (2, '{"status": "sent"}', $$x ->> 'status' = 'sent' and not (x ->> 'expired')::boolean$$), (3, '{"status": "accepted"}', $$x ->> 'status' = 'accepted'$$),

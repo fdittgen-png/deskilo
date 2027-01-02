@@ -43,16 +43,16 @@ Map<String, Object?> _lineDates(DateTime? wanted, String wantedSource, DateTime?
 
 String? _day(DateTime? d) => d?.toIso8601String().substring(0, 10);
 
-/// Whether [o] is late on [today], as the server reads it: goods left to deliver ([delivered] false) on a goods line
-/// of the revision in force whose ship day, else its day wanted, is before [today].
-bool demoOrderLate(DemoOrderRow o, {required DateTime today, required bool delivered}) {
-  if (delivered || o.kind.type == OrderType.returnOrder) return false;
+/// Whether [o] is late on [today], as the server reads it: something is left to deliver ([left], asked by the identity of
+/// the line) of a goods line of the revision in force whose ship day, else its day wanted, is before [today].
+bool demoOrderLate(DemoOrderRow o, {required DateTime today, required bool Function(String? lineId) left}) {
+  if (o.kind.type == OrderType.returnOrder) return false;
   if (o.status != OrderStatus.confirmed && o.status != OrderStatus.invoiced) return false;
   final inForce = o.revisions.where((r) => r.confirmed && !r.superseded).lastOrNull;
   if (inForce == null) return false;
   final dates = demoLineDates(o, inForce);
   return inForce.lines.any((l) {
-    if (l.supply != 'goods') return false;
+    if (l.supply != 'goods' || !left(l.lineId)) return false;
     final d = dates[l.lineId];
     final day = DateTime.tryParse('${d?['ship_confirmed_on'] ?? d?['requested_on'] ?? ''}');
     return day != null && day.isBefore(today);
