@@ -134,7 +134,8 @@ export function movementRow(cents, language) {
 async function openMovement(app, t, cents) {
   await app.see(t('bankPageStatements')); // the page loaded again is drawn before it is read
   await app.idle();
-  if (await app.has(t('bankPageChoose'))) {
+  // the page says in plain words that a statement is to be chosen; no control is named so
+  if (await app.see(t('bankPageChoose'), { timeout: 0 }).then(() => true, () => false)) {
     const { day } = BANK.find(({ amount }) => amount === cents);
     await app.tap(shownDay(february(STATEMENTS.findLast((first) => first <= day)), t.language) + ' –');
   }
@@ -157,17 +158,10 @@ async function payBill(owner, t, key, { gross } = totalsOf(BILLS[key])) {
   });
 }
 
-/**
- * Takes the movement of [cents] as a part of the invoice [key], of which [rest] then stays open. With [asBack] the same
- * amount left the bank a few days before, so the app asks first whether that payment came back: it did not.
- */
-async function takePart(owner, t, key, { cents, rest, asBack = false }) {
+/** Takes the movement of [cents] as a part of the invoice [key], which it names and of which [rest] then stays open. */
+async function takePart(owner, t, key, { cents, rest }) {
   await owner.step('takes the part of ' + key, async (app) => {
     await openMovement(app, t, cents);
-    if (asBack) {
-      await app.see(t('bankReturnTitle'));
-      await app.tap(t('bankPairElse'));
-    }
     await app.tap(numberOf(key));
     await app.see(t('bankReviewRestOpen', { amount: money(rest, t.language) }));
     await app.tap(t('bankReviewConfirmPartial', { amount: money(cents, t.language) }));
@@ -254,17 +248,25 @@ export async function settleByNineteenth(owner, t) {
   await confirmSure(owner, t, ['F5', 'F9'], paid);
   await payBill(owner, t, 'B2');
   await findRefund(owner, t, 'A1', -paid[BACK]);
-  // F7 and F8 were recorded as paid on their own days, and F8 was credited before this money came. No payment recorded by
-  // hand can be found for a movement that came in, so the payout and its fee stay to be clarified.
-  await setAside(owner, t, 'the payout for F7 and F8', {
-    cents: paid[PAYOUT_2], kind: 'bankSetAsideKindToClarify',
-    note: 'Versement pour ' + numberOf('F7') + ' et ' + numberOf('F8') + ', frais retenus : ' + money(ONLINE.F7 + ONLINE.F8 - paid[PAYOUT_2], t.language),
+  // F7 and F8 were recorded as paid on their own days. The app finds the two payments that this money comes from, and what
+  // is missing is the fee the provider kept.
+  await owner.step('finds the payments of F7 and F8 in the payout and books the fee that was kept', async (app) => {
+    const say = (cents) => money(cents, t.language);
+    const whole = ONLINE.F7 + ONLINE.F8;
+    await openMovement(app, t, paid[PAYOUT_2]);
+    await app.see(t('bankServicePayoutTitle'));
+    await app.see(t('bankServicePayoutFits'));
+    for (const key of ['F7', 'F8']) await app.see(numberOf(key) + ' · ' + say(ONLINE[key]));
+    await app.see(t('bankTillCardsSum', { chosen: say(whole), paid: say(paid[PAYOUT_2]) }));
+    await app.set(t('bankServicePayoutFee', { amount: say(whole - paid[PAYOUT_2]) }), true);
+    await app.tap(t('bankServicePayoutMatch'));
+    await app.see(t('bankServicePayoutLine', { count: 2 }));
   });
 }
 
 /**
  * 28 February: reads the statement of 20 to 28 February, which ends at the balance of the paper, and gives each of its
- * eight movements its end. The money nobody knows stays to be clarified, beside the payout of the 16th.
+ * eight movements its end. The money nobody knows stays to be clarified.
  */
 export async function settleByMonthEnd(owner, t) {
   const lines = paidBetween(20, 28);
@@ -272,7 +274,7 @@ export async function settleByMonthEnd(owner, t) {
   await startOver(owner, t);
   await readFile(owner, t, lines, 3);
   await takePart(owner, t, 'F4', { cents: paid[REST], rest: LEFT.givenUp.F4 });
-  await takePart(owner, t, 'F6', { cents: paid[F6_PART], rest: LEFT.customers.F6, asBack: true });
+  await takePart(owner, t, 'F6', { cents: paid[F6_PART], rest: LEFT.customers.F6 });
   await findRefund(owner, t, 'A2', -paid[CARD_BACK]);
   await findRefund(owner, t, 'A3', -paid[BACK_1]);
   await findRefund(owner, t, 'A3', -paid[BACK_2]);
@@ -285,9 +287,9 @@ export async function settleByMonthEnd(owner, t) {
     await app.see(t('bankLineBookedAs', { what }));
   });
   await setAside(owner, t, 'the money of M. Lambert', { cents: paid[UNKNOWN], kind: 'bankSetAsideKindToClarify', note: 'M. Lambert, inconnu' });
-  await owner.step('sees one movement to be clarified in this statement and one in the one before', async (app) => {
+  await owner.step('sees one movement to be clarified in this statement and none in the one before', async (app) => {
     await app.see(t('bankStatementCounts', { count: lines.length, open: 1 }));
-    await app.see(t('bankStatementCounts', { count: paidBetween(11, 19).length, open: 1 }));
+    await app.see(t('bankStatementCounts', { count: paidBetween(11, 19).length, open: 0 }));
   });
 }
 

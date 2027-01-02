@@ -21,6 +21,7 @@ import { askedOf, countOf } from './calls.mjs';
 import { assertLocal, endOf, failureReport, stackOf, wordsFrom } from './guard.mjs';
 import { Person, StepFailure } from './person.mjs';
 import { measureForm, SIZES, sizeLines, sizesVerdict } from './sizes.mjs';
+import { timeUp, within } from './time_up.mjs';
 import { ALLOWED, taskLines, turnsVerdict } from './turns.mjs';
 import { arrive, enterBusiness } from './ways.mjs';
 
@@ -163,16 +164,18 @@ function goingOn(person, t, report) {
 /**
  * Walks one journey and answers how it ended (verdictOf). On a failure the trace, the last picture, the calls, the step
  * and the words of every page stay in [out]; with [goOn] those of every step that failed, and the verdict's [later]
- * says which ones.
+ * says which ones. Once [time] is up the step under way fails and no other begins; the verdict is then told to [early]
+ * before the traces are kept, which may take longer than the run still has.
  */
-async function walk(browser, stack, base, journey, words, { out, goOn }) {
+async function walk(browser, stack, base, journey, words, { out, goOn, time, early }) {
   const opened = [];
   const tablets = []; // the windows in which forms are measured
   const failures = [];
   const measured = [];
   const dir = path.join(out, journey.name);
   /** Keeps what every page shows at this failure; the first is "failure.txt", the next "failure-2.txt". */
-  const report = async (e) => {
+  const report = async (e, { last = false } = {}) => {
+    if (time.is && !last) throw new Error('the journey has ended');
     failures.push(e instanceof StepFailure
       ? { step: e.step, text: e.message, expected: e.expected, seen: e.seen }
       : { text: 'the walk itself failed: ' + (e.stack ?? e) });
@@ -212,22 +215,34 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
       });
     }
     if (goOn) for (const { person } of opened) person.goOn = goingOn(person, words, report);
-    await journey.run({ t: words, live: stack.live, keep, ...Object.fromEntries(opened.map((o) => [o.person.who, o.person])) });
+    const people = Object.fromEntries(opened.map((o) => [o.person.who, o.person]));
+    await Promise.race([journey.run({ t: words, live: stack.live, keep, ...people }), time.came]);
   } catch (e) {
-    if (failures.length < ENOUGH) await report(e);
+    if (time.is) {
+      // the journey behind it may go on until its page is gone; what it still reports is not kept
+      const last = opened.map(({ person }) => person.who + ' ' + (person.step_ ?? 'had not begun')).join('; ');
+      await report(new StepFailure('the run', 'goes on to the end of the journey', e.message + ', at: ' + last), { last: true });
+    } else if (failures.length < ENOUGH) {
+      await report(e);
+    }
   }
   const sizes = sizesVerdict(measured);
   const turns = turnsVerdict(opened.flatMap((o) => o.person.tasks), ALLOWED[journey.name], { ended: !failures.length });
   // a form that does not fit, or a task that costs more, needs its pictures as much as a step that failed
   const failed = failures.length > 0 || sizes.faults.length > 0 || turns.faults.length > 0;
   if (failed) fs.mkdirSync(dir, { recursive: true });
+  const end = { ...endOf(journey, failures, sizes, measured.length, turns), asked: askedOf(opened.map((o) => o.person)) };
+  if (time.is) early(end);
   for (const { person, context } of [...opened, ...tablets]) {
     if (failed) {
       if (person.traces.length) fs.writeFileSync(path.join(dir, person.who + '.errors.txt'), person.traces.join('\n\n') + '\n');
       fs.writeFileSync(path.join(dir, person.who + '.calls.json'), JSON.stringify(person.calls, null, 1) + '\n');
     }
-    await context.tracing.stop(failed ? { path: path.join(dir, person.who + '.trace.zip') } : {});
-    await context.close();
+    const kept = async () => {
+      await context.tracing.stop(failed ? { path: path.join(dir, person.who + '.trace.zip') } : {});
+      await context.close();
+    };
+    await (time.is ? within(45000, kept()) : kept());
   }
   for (const m of measured) {
     // a control that was cut in every look was not judged; that is said, not passed over
@@ -235,10 +250,11 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
     console.log('     form "' + m.form + '" (' + m.seconds + ' s): ' + m.names.length + ' controls, ' + m.faults.length + ' faults' + cut);
   }
   if (failed) fs.writeFileSync(path.join(dir, 'sizes.json'), JSON.stringify(measured, null, 1) + '\n');
-  return { ...endOf(journey, failures, sizes, measured.length, turns), asked: askedOf(opened.map((o) => o.person)) };
+  return end;
 }
 
 async function main() {
+  const time = timeUp();
   const stack = server();
   stack.live = await hasLive(stack);
   if (!stack.live) console.log('note: this server has no live updates; what another person does shows after a reload');
@@ -259,6 +275,7 @@ async function main() {
   const executablePath = process.env.BROWSER_EXECUTABLE;
   const browser = await chromium.launch({
     ...(executablePath ? { executablePath } : {}),
+    handleSIGTERM: false, // the browser is still asked what stood on the page when the time was up
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   });
   const host = await serve(web);
@@ -266,8 +283,16 @@ async function main() {
   for (const journey of journeys) {
     const from = Date.now();
     const words = wordsIn(journey.language);
-    const end = await walk(browser, stack, 'http://localhost:' + host.port + '/', journey, words, { out, goOn: argv.includes('--go-on') });
-    const seconds = Math.round((Date.now() - from) / 1000);
+    const kept = (verdict) => {
+      const seconds = Math.round((Date.now() - from) / 1000);
+      fs.mkdirSync(out, { recursive: true });
+      fs.writeFileSync(path.join(out, journey.name + '.json'), JSON.stringify({ journey: journey.name, seconds, ...verdict }, null, 1) + '\n');
+      return seconds;
+    };
+    const end = await walk(browser, stack, 'http://localhost:' + host.port + '/', journey, words, {
+      out, goOn: argv.includes('--go-on'), time, early: kept,
+    });
+    const seconds = kept(end);
     if (end.red) failed++;
     console.log((end.word + ' ' + journey.name + ' (' + seconds + ' s, ' + end.forms + ' forms measured) ' + end.note).trimEnd());
     console.log('     server calls: ' + countOf(end.asked) + ', stopped by the time limit: ' + (end.asked.stopped.join('; ') || 'none'));
@@ -275,13 +300,14 @@ async function main() {
     for (const line of [...sizeLines(end.sizes.faults), ...sizeLines(end.sizes.open)]) console.log('     size: ' + line);
     for (const line of taskLines(end.turns)) console.log('     ' + line);
     for (const mark of end.sizes.over) console.log('     size: the fault of issue ' + mark.issue + ' in "' + mark.form + '" is gone: take the mark off');
-    fs.mkdirSync(out, { recursive: true });
-    fs.writeFileSync(path.join(out, journey.name + '.json'), JSON.stringify({ journey: journey.name, seconds, ...end }, null, 1) + '\n');
+    if (time.is) break;
   }
-  await browser.close();
+  await within(10000, browser.close());
   host.close();
   if (failed) console.log('Traces, pictures and calls: ' + out);
   process.exitCode = failed ? 1 : 0;
+  if (time.is) process.exit(); // nothing that still hangs keeps the run open beyond its limit
 }
 
-main().catch((e) => { console.error(e.message); process.exitCode = 2; });
+// A run that broke off ends here: the page it served would keep it open until somebody stops it.
+main().catch((e) => { console.error(e.message); process.exit(2); });
