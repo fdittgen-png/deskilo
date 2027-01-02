@@ -1583,7 +1583,8 @@ class DemoSessionBooking implements SessionBookingPort, CancelTermsPort {
   }
 
   /// What [place] of the appointment [s] owes, as the server decides it: its price once it was attended or missed, unless
-  /// a deposit collects it or it is settled.
+  /// a deposit collects it or it is settled. The server's first day of this charge is left out: it spares what a business
+  /// settled by other means before, and the Demo has no such appointments.
   PlacePayment _appointmentOwes(BookableSession s, RosterPlace place, {required String currency}) {
     if (place.payment case final paid? when paid.paidBy != null) return paid;
     final price = _agreedPriceOf(s);

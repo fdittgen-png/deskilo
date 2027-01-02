@@ -13,7 +13,8 @@
 --   * the person cancelled it after the free cancellation, and that rule says that this costs something.
 -- An appointment that is only booked owes nothing yet, and one the business cancelled owes nothing. A deposit that is
 -- held, paid and not decided, applied or kept leaves nothing open here: its own way collects the rest. A deposit that was
--- given back leaves the price open. A class and a course owe what they owed before.
+-- given back leaves the price open. A class and a course owe what they owed before. So does an appointment that began before
+-- 1 January 2027 in the time zone of its business: it is not charged by this way, and the month says of it what it said.
 --
 -- The invoice of an absence or of a late cancellation says so, in the language of the paper.
 --
@@ -47,8 +48,24 @@ revoke execute on function public.session_booking_rule_costs(uuid, text) from pu
 comment on function public.session_booking_rule_costs(uuid, text) is
   'Whether the rule a place was booked under (late_cost or no_show_cost) makes it cost something; without a rule it does.';
 
--- restates 1297
-create or replace function public.session_place_open_minor(p_booking_id uuid)
+-- The first day whose appointments are charged by this way. Those before it were settled by other means, and nobody can tell
+-- from the rows which of them were. It is one day for every server, written here and not kept as a setting: a year of books
+-- begins there, and a business that moves to another server keeps what it has.
+create or replace function public.appointment_charged_from()
+ RETURNS date
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO ''
+AS $function$
+  select date '2027-01-01'
+$function$;
+revoke execute on function public.appointment_charged_from() from public, anon, authenticated;
+comment on function public.appointment_charged_from() is
+  'The first day whose appointments owe their price once they took place, were missed or were cancelled late. The same on every server, so a business that moves keeps what it has; no setting. Earlier appointments stay as they were.';
+
+-- What a place owes and what its cancellation would make it owe are one decision, so that nobody is told another price before
+-- the press than is asked after it.
+create or replace function public.session_place_owes(p_booking_id uuid, p_state text, p_late boolean, p_deposit_back boolean)
  RETURNS bigint
  LANGUAGE sql
  STABLE SECURITY DEFINER
@@ -58,25 +75,41 @@ AS $function$
     from public.session_bookings b join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
    where b.id = p_booking_id and s.offered_price_minor > 0
      and case when s.origin = 'appointment' then
+           public.business_day(s.workspace_id, s.starts_at) >= public.appointment_charged_from()
            -- only booked, it owes nothing yet; cancelled, only the person's late cancellation may cost
-           (b.state in ('attended', 'no_show')
-            or (b.state = 'cancelled' and b.cancelled_late and b.cancelled_side = 'person'
-                and public.session_booking_rule_costs(b.id, 'late_cost')))
+           and (p_state in ('attended', 'no_show')
+                or (p_state = 'cancelled' and p_late and public.session_booking_rule_costs(b.id, 'late_cost')))
            -- a deposit collects on its own way, until it is given back
            and not exists (select 1 from public.session_deposits d
                             where d.booking_id = b.id
-                              and (d.state = 'held' or (d.state = 'paid' and d.outcome is distinct from 'returned')))
-         else b.state in ('booked', 'attended', 'no_show') end
+                              and (d.state = 'held'
+                                   or (d.state = 'paid' and case when d.outcome is null then not p_deposit_back
+                                                                 else d.outcome <> 'returned' end)))
+         else p_state in ('booked', 'attended', 'no_show') end
      and public.session_place_paid_by(b.id) is null
      and not exists (select 1 from public.session_enrolments e where e.id = b.enrolment_id and e.price_minor is not null)
      -- the rules the place was booked under say what a no-show costs
-     and (b.state <> 'no_show' or public.session_booking_rule_costs(b.id, 'no_show_cost'))
+     and (p_state <> 'no_show' or public.session_booking_rule_costs(b.id, 'no_show_cost'))
      -- an accepted late check-in gave the session back: the business decided that it costs nothing
      and not exists (select 1 from public.session_entitlement_uses u where u.booking_id = b.id and u.state = 'given_back');
 $function$;
+revoke execute on function public.session_place_owes(uuid, text, boolean, boolean) from public, anon, authenticated;
+comment on function public.session_place_owes(uuid, text, boolean, boolean) is
+  'What a place owes in the state p_state, null when nothing. p_late: cancelled by the person after the free cancellation. p_deposit_back: a paid deposit that is not decided yet is given back.';
+
+-- restates 1297
+create or replace function public.session_place_open_minor(p_booking_id uuid)
+ RETURNS bigint
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select public.session_place_owes(b.id, b.state, coalesce(b.cancelled_late and b.cancelled_side = 'person', false), false)
+    from public.session_bookings b where b.id = p_booking_id;
+$function$;
 revoke execute on function public.session_place_open_minor(uuid) from public, anon, authenticated;
 comment on function public.session_place_open_minor(uuid) is
-  'What one place still owes, null when nothing: a class from its booking on, an appointment once it was attended, or missed or cancelled late where its rule makes that cost.';
+  'What one place still owes, null when nothing: a class from its booking on, an appointment from the day appointment_charged_from names, once it was attended, or missed or cancelled late where its rule makes that cost.';
 
 create or replace function public.unattended_line_label(p_service text, p_late boolean, p_lang text)
  RETURNS text
@@ -154,10 +187,13 @@ begin
   end if;
   execute v_def;
 
-  -- attended and missed appointments are told by what the place owes; only the one still booked keeps its own line
+  -- an attended appointment is told by what the place owes from the day the charge begins; before it, and while it is only
+  -- booked, it keeps the line it had
   v_def := pg_temp.place_replace(
     pg_get_functiondef('public.session_worth_open(uuid)'::regprocedure),
-    'b\.state\s+in\s+\(''booked'',\s*''attended''\)\s+and\s+b\.paid_kind\s+is\s+null', 'b.state = ''booked'' and b.paid_kind is null');
+    'b\.state\s+in\s+\(''booked'',\s*''attended''\)\s+and\s+b\.paid_kind\s+is\s+null',
+    $new$(b.state = 'booked' or (b.state = 'attended'
+               and public.business_day(s.workspace_id, s.starts_at) < public.appointment_charged_from())) and b.paid_kind is null$new$);
   if v_def is null then
     raise exception '1612: the appointments in session_worth_open are not found exactly once' using errcode = 'DKG11';
   end if;
@@ -285,8 +321,9 @@ begin
   return jsonb_build_object('late', v_late, 'cancel_deadline', v_b.cancel_deadline,
     'deposit_minor', v_d.amount_minor, 'deposit_kept', v_kept,
     'arrhes', v_d.id is not null and public.deposit_is_arrhes(p_workspace_id),
-    'charged_minor', case when v_s.origin = 'appointment' and v_costs and not v_kept and v_s.offered_price_minor > 0
-                          then v_s.offered_price_minor end,
+    -- asked of the same decision as after the cancellation; once it has begun a person cancels nothing any more
+    'charged_minor', case when v_s.starts_at > public.business_now(p_workspace_id)
+                          then public.session_place_owes(v_b.id, 'cancelled', v_late, not v_kept) end,
     'currency', coalesce(v_d.currency, v_s.currency));
 end;
 $function$;

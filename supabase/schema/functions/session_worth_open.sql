@@ -12,7 +12,8 @@ AS $function$
     cross join lateral (
       select 'to_pay' as reason
        where b.state = 'held' or d.state = 'held' or public.session_place_open_minor(b.id) is not null
-          or (s.origin = 'appointment' and s.offered_price_minor > 0 and d.id is null and b.state = 'booked' and b.paid_kind is null)
+          or (s.origin = 'appointment' and s.offered_price_minor > 0 and d.id is null and (b.state = 'booked' or (b.state = 'attended'
+               and public.business_day(s.workspace_id, s.starts_at) < public.appointment_charged_from())) and b.paid_kind is null)
           or exists (select 1 from public.session_enrolments e where e.id = b.enrolment_id and public.session_enrolment_open_minor(e.id) is not null)
       union all
       select 'not_invoiced' where d.state = 'paid' and d.outcome is null and s.offered_price_minor > d.amount_minor

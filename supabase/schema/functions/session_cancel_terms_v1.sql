@@ -35,8 +35,9 @@ begin
   return jsonb_build_object('late', v_late, 'cancel_deadline', v_b.cancel_deadline,
     'deposit_minor', v_d.amount_minor, 'deposit_kept', v_kept,
     'arrhes', v_d.id is not null and public.deposit_is_arrhes(p_workspace_id),
-    'charged_minor', case when v_s.origin = 'appointment' and v_costs and not v_kept and v_s.offered_price_minor > 0
-                          then v_s.offered_price_minor end,
+    -- asked of the same decision as after the cancellation; once it has begun a person cancels nothing any more
+    'charged_minor', case when v_s.starts_at > public.business_now(p_workspace_id)
+                          then public.session_place_owes(v_b.id, 'cancelled', v_late, not v_kept) end,
     'currency', coalesce(v_d.currency, v_s.currency));
 end;
 $function$

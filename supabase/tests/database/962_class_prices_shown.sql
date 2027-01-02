@@ -122,6 +122,11 @@ select pg_temp.u(v.id), pg_temp.u(101), pg_temp.u(v.svc), pg_temp.u(501), pg_tem
                (711, 301, interval '-3 days', 2000, 'EUR', 'scheduled'), (712, 303, interval '-40 days', 2500, 'EUR', 'completed'),
                (713, 302, interval '-4 days', 6000, 'EUR', 'completed'), (714, 301, interval '-5 days', 2000, 'EUR', 'cancelled'),
                (715, 301, interval '-6 days', 2100, 'CHF', 'completed')) v(id, svc, at, price, cur, state);
+-- the day from which appointments are charged lies after the massage of four days ago, whatever day this runs on
+do $$ begin
+  execute format('create or replace function public.appointment_charged_from() returns date language sql immutable as $q$ select %L::date $q$',
+                 current_date - 1);
+end $$;
 insert into public.session_entitlement_products (id, workspace_id, kind, name, sessions, validity_days, category_ids, price_minor, currency)
 values (pg_temp.u(901), pg_temp.u(101), 'session_pass', 'Ten classes', 10, 180, '{}', 16000, 'EUR');
 insert into public.session_entitlements (workspace_id, member_id, product_id, product, sessions_left, valid_from, valid_until,
@@ -187,7 +192,7 @@ insert into public.session_bookings (id, workspace_id, session_id, member_id, st
   (pg_temp.u(806), pg_temp.u(101), pg_temp.u(714), pg_temp.u(203), 'booked', null), -- its class was called off
   (pg_temp.u(807), pg_temp.u(101), pg_temp.u(703), pg_temp.u(203), 'booked', null), -- free
   (pg_temp.u(808), pg_temp.u(101), pg_temp.u(715), pg_temp.u(205), 'attended', null);
-select is(pg_temp.open_places(1), 'CHF 1 2100 715, EUR 5 15000 712',
+select is(pg_temp.open_places(1), 'CHF 1 2100 715, EUR 4 9000 712',
           'the places of past days are among them, each currency apart, with the oldest class');
 select is(pg_temp.sums(), pg_temp.rosters(), 'and they are the sum of what every roster shows');
 select is(pg_temp.open_places(4), 'ERR DKN01', 'the reception, who does not manage the billing, is refused');
@@ -200,7 +205,7 @@ select is(has_function_privilege('anon', 'public.session_open_places_v1(uuid)', 
 
 -- ── settled, they are gone ──
 select is(pg_temp.settle(1101, pg_temp.u(804), 'invoice'), '{"paid_by', 'the oldest place is charged');
-select is(pg_temp.open_places(1), 'CHF 1 2100 715, EUR 4 12500 713', 'one less, and the attended appointment is the oldest');
+select is(pg_temp.open_places(1), 'CHF 1 2100 715, EUR 3 6500 711', 'one less, and the next class is the oldest');
 select is(pg_temp.sums(), pg_temp.rosters(), 'as the rosters show it');
 -- a pass bought with a class place, its invoice not paid yet
 insert into public.session_place_purchases (workspace_id, session_id, booking_id, entitlement_id, invoice_id, request_id, amount_minor,
@@ -213,7 +218,7 @@ delete from public.session_place_purchases where entitlement_id in (select id fr
 select is(pg_temp.prices(2), '701 2000 EUR 20% covered, 702 2500 EUR 5.5% covered', 'and does without a purchase that runs');
 do $$ begin perform pg_temp.run_as(1, format('select public.void_invoice(%L)::text',
   (select paid_ref from public.session_bookings where id = pg_temp.u(804)))); end $$;
-select is(pg_temp.open_places(1), 'CHF 1 2100 715, EUR 5 15000 712', 'a voided invoice opens the place again');
+select is(pg_temp.open_places(1), 'CHF 1 2100 715, EUR 4 9000 712', 'a voided invoice opens the place again');
 delete from public.session_bookings where id = pg_temp.u(808);
 do $$ begin
   perform pg_temp.settle(1200 + right(b.session_id::text, 2)::int * 10 + right(b.member_id::text, 1)::int, b.id, 'invoice') from public.session_bookings b

@@ -2,9 +2,10 @@
 -- An appointment with a price owes it once it was attended, missed or cancelled late where the rule it was booked under
 -- makes that cost; booked, cancelled in time or by the business it owes nothing. A deposit is never asked a second time.
 -- One press makes the invoice, a second none, and its line says what was missed. What an appointment costs and what its
--- cancellation does to the money is read before the press. Rolled back.
+-- cancellation does to the money is read before the press, and is what the cancellation then does. Appointments before the
+-- day the charge begins stay as they were. Rolled back.
 begin;
-select plan(36);
+select plan(42);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00161200' || lpad(n::text, 4, '0'))::uuid;
@@ -241,6 +242,96 @@ select is((select concat_ws(' ', t ->> 'late', t ->> 'deposit_kept', t ->> 'char
 do $$ begin perform pg_temp.cancel(3, 732, (pg_temp.dep('11:00', 3, 2)).booking_id); end $$;
 select is((select d.outcome || ' ' || pg_temp.opened(d.booking_id) from public.session_deposits d join public.session_bookings b on b.id = d.booking_id
             where b.member_id = pg_temp.u(203) and d.workspace_id = pg_temp.u(101)), 'returned 6000', 'and so it happens');
+
+-- ── the day the charge begins ───────────────────────────────────────────────────────────────────────────────────────
+-- what an appointment of Clara that began at [p_start] owes in the state [p_state], and what its page says is still open
+create function pg_temp.began(p_start timestamptz, p_state text) returns text language plpgsql as $f$
+declare v_s uuid; v text;
+begin
+  select session_id into v_s from public.session_bookings where id = pg_temp.got('early');
+  begin
+    set local session_replication_role = replica;
+    update public.sessions set starts_at = p_start, ends_at = p_start + interval '1 hour' where id = v_s;
+    update public.session_bookings set state = p_state where id = pg_temp.got('early');
+    set local session_replication_role = origin;
+    v := concat_ws(' ', coalesce(pg_temp.opened(pg_temp.got('early'))::text, '-'), public.session_worth_open(v_s)::text,
+                   coalesce(public.session_place_payment(pg_temp.got('early')) ->> 'open_minor', '-'));
+    raise exception using errcode = 'ZZ001', message = v;
+  exception when sqlstate 'ZZ001' then return sqlerrm;
+  end;
+end $f$;
+insert into kept select 'early', pg_temp.brush(3, '11:00', 1);
+select is(pg_temp.began('2027-01-01 00:00+01', 'attended'), '3000 {to_pay} 3000', 'from 1 January 2027 on, in the time zone of the business, an attended appointment owes its price');
+select is(pg_temp.began('2026-12-31 23:30+01', 'attended'), '- {to_pay} -', 'one of the day before owes nothing here, and the month still says that it is not paid');
+select is(pg_temp.began('2026-12-31 23:30+01', 'no_show'), '- {} -', 'an absence of the day before stays as it was: nothing is said of it');
+select is(pg_temp.began('2026-12-31 23:30+01', 'booked'), '- {to_pay} -', 'and one only booked is told as it was');
+
+-- ── what is said before a cancellation is what it then does ─────────────────────────────────────────────────────────
+create function pg_temp.charged_from(p_day date) returns void language plpgsql as $f$
+begin
+  execute format('create or replace function public.appointment_charged_from() returns date language sql immutable as $q$ select %L::date $q$', p_day);
+end $f$;
+-- something the case needs, written as it stands; the guards of the tables rest meanwhile
+create function pg_temp.given(p_what text) returns void language plpgsql as $f$
+declare v_b uuid := pg_temp.got('ask'); v_e uuid := gen_random_uuid();
+        v_co uuid := (select m.company_id from public.members m where m.id = pg_temp.u(204));
+begin
+  set local session_replication_role = replica;
+  if p_what in ('pass', 'given back') then
+    insert into public.session_entitlements (id, workspace_id, company_id, member_id, product_id, product, sessions_left, valid_from, valid_until,
+                                             state, source_kind, granted_by_member_id, grant_reason)
+    values (v_e, pg_temp.u(101), v_co, pg_temp.u(204), pg_temp.u(901), '{"kind": "session_pass", "name": "Ten", "sessions": 10, "category_ids": []}', 9,
+            public.workspace_today(pg_temp.u(101)) - 10, public.workspace_today(pg_temp.u(101)) + 60, 'active', 'grant', pg_temp.u(201), 'welcome');
+    insert into public.session_entitlement_uses (id, workspace_id, company_id, entitlement_id, booking_id, period_date, units, state, given_back_at)
+    values (pg_temp.u(950), pg_temp.u(101), v_co, v_e, v_b, public.workspace_today(pg_temp.u(101)), 1,
+            case p_what when 'pass' then 'used' else 'given_back' end, case p_what when 'pass' then null else now() end);
+    if p_what = 'pass' then
+      update public.session_bookings set paid_kind = 'session_entitlement', paid_ref = pg_temp.u(950) where id = v_b;
+    end if;
+  elsif p_what = 'invoice' then
+    update public.session_bookings set paid_kind = 'invoice', paid_ref = (select b.paid_ref from public.session_bookings b where b.id = pg_temp.got('a')) where id = v_b;
+  elsif p_what = 'course' then
+    insert into public.session_course_series (id, workspace_id, company_id, site_id, service_id, title, occurrences)
+    select pg_temp.u(952), m.workspace_id, m.company_id, m.site_id, pg_temp.u(302), 'Course', 5 from public.members m where m.id = pg_temp.u(204);
+    insert into public.session_enrolments (id, workspace_id, company_id, site_id, member_id, course_series_id, state, price_minor, currency, first_starts_at)
+    select pg_temp.u(951), m.workspace_id, m.company_id, m.site_id, m.id, pg_temp.u(952), 'active', 9000, 'EUR', now() from public.members m where m.id = pg_temp.u(204);
+    update public.session_bookings set enrolment_id = pg_temp.u(951) where id = v_b;
+  elsif p_what = 'deposit kept' then
+    insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'sessions.kept_deposit_treatment', '"kept_invoiced"');
+  elsif p_what = 'begun' then
+    update public.sessions set starts_at = now() - interval '5 minutes', ends_at = now() + interval '55 minutes'
+     where id = (select session_id from public.session_bookings where id = v_b);
+  elsif p_what = 'in time' then
+    update public.session_bookings set cancel_deadline = now() + interval '1 day' where id = v_b;
+  elsif p_what = 'no cost' then
+    perform pg_temp.costs_nothing(v_b, 'late_cost');
+  elsif p_what = 'before the day' then
+    perform pg_temp.charged_from((now() + interval '30 days')::date);
+  end if;
+  set local session_replication_role = origin;
+end $f$;
+-- person [p_m] reads the terms of Dora's late cancellation and cancels: what was said, and what is open after it
+create function pg_temp.said_and_done(p_what text, p_m int default 4) returns text language plpgsql as $f$
+declare v_said text; v_answer text; v_b uuid := pg_temp.got(case when p_what like 'deposit%' then 'deposit' else 'ask' end);
+begin
+  perform pg_temp.given(p_what);
+  v_said := coalesce(pg_temp.f(pg_temp.terms(p_m, v_b), 'charged_minor'), '-');
+  v_answer := pg_temp.cancel(p_m, 790, v_b);
+  raise exception using errcode = 'ZZ001', message = format('%s: %s %s%s', p_what, v_said, coalesce(pg_temp.opened(v_b)::text, '-'),
+                                                            case when v_answer like 'ERR%' then ' ' || v_answer else '' end);
+exception when sqlstate 'ZZ001' then return sqlerrm;
+end $f$;
+insert into kept select 'ask', pg_temp.brush(4, '12:00', 1);
+do $$ begin perform pg_temp.past_deadline(pg_temp.got('ask')); perform pg_temp.book(4, 791, '09:00', 3); perform pg_temp.pay('09:00', 4, 3); end $$;
+insert into kept select 'deposit', (pg_temp.dep('09:00', 4, 3)).booking_id;
+do $$ begin perform pg_temp.past_deadline(pg_temp.got('deposit')); end $$;
+select is((select string_agg(pg_temp.said_and_done(w), ', ' order by n)
+             from unnest(array['late', 'in time', 'no cost', 'pass', 'invoice', 'course', 'given back', 'before the day', 'deposit kept',
+                               'deposit returned', 'begun']) with ordinality c(w, n)),
+          'late: 3000 3000, in time: - -, no cost: - -, pass: - -, invoice: - -, course: - -, given back: - -, before the day: - -, '
+          || 'deposit kept: - -, deposit returned: 6000 6000, begun: - - ERR DKO09 closed',
+          'the price named before a cancellation is the price open after it, in every case');
+select is(pg_temp.said_and_done('by the desk', 1), 'by the desk: - -', 'and the desk, which cancels for the business, reads that nothing is charged');
 
 select * from finish();
 rollback;
