@@ -125,6 +125,8 @@ start() {
   supabase start --network-id "deskilo-town-$1" --workdir "$dir" -x "$LEFT_OUT" >"$dir/start.log" 2>&1 || { tail -30 "$dir/start.log" >&2; exit 1; }
   # data of an earlier version of this working copy gets the migrations that have come since, whatever their numbers
   supabase migration up --include-all --local --workdir "$dir" >>"$dir/start.log" 2>&1 || { tail -30 "$dir/start.log" >&2; exit 1; }
+  # the migrations leave the address of a real installation there: this one calls nobody
+  docker exec -i "supabase_db_deskilo-town-$1" psql -U postgres -q -v ON_ERROR_STOP=1 <scripts/calls_nobody.sql
   # a name for the data of this stack: the book of a run belongs to it (book.mjs)
   [ -f "$dir/born" ] || python3 -c 'import uuid; print(uuid.uuid4())' >"$dir/born"
   only_here "$1" || { supabase stop --workdir "$dir" >/dev/null 2>&1; exit 4; }
