@@ -15,6 +15,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/data/server_error.dart';
 import 'package:deskilo/core/demo/demo_entry.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/core/looking_around/look_providers.dart';
 import 'package:deskilo/core/trace/trace_logger.dart';
 import 'package:deskilo/core/trace/trace_report.dart';
 import 'package:deskilo/core/trace/trace_report_device.dart';
@@ -22,6 +23,8 @@ import 'package:deskilo/core/trace/trace_reporter.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../looking_around/look_samples.dart';
 
 class _Sink implements TraceReportSink {
   final sent = <TraceReport>[];
@@ -285,11 +288,12 @@ void main() {
   });
 
   group('the wiring', () {
-    ProviderContainer container(_Store store, _Sink sink, {bool demo = false}) {
+    ProviderContainer container(_Store store, _Sink sink, {bool demo = false, bool visit = false}) {
       final c = ProviderContainer(
         overrides: [
           authStateProvider.overrideWith((ref) => Stream.value('user-1')),
           traceReportDeviceStoreProvider.overrideWithValue(store),
+          if (visit) lookVisitProvider.overrideWith(SampleVisitGoesOn.new),
           traceReportSinkProvider.overrideWithValue(sink),
           traceLoggerProvider.overrideWithValue(TraceLogger()),
           appVersionProvider.overrideWith((ref) async => '2.2.0'),
@@ -316,6 +320,18 @@ void main() {
         await Future<void>.delayed(Duration.zero);
       }
     }
+
+    test('what goes wrong in a visit to the made-up businesses is not reported as the person\'s', () async {
+      final sink = _Sink();
+      final c = container(_Store(), sink, visit: true);
+      await ready(c);
+      await fail(c);
+      expect(sink.sent, isEmpty);
+      c.read(lookVisitProvider.notifier).leave();
+      await ready(c);
+      await fail(c);
+      expect(sink.sent, hasLength(1), reason: 'their own app reports again');
+    });
 
     test(
       'signed in with the switch on, an error reaches the installation',

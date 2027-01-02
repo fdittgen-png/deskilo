@@ -107,8 +107,8 @@ scripts/settlement_record_race.sh
 scripts/feature_flags_race.sh
 scripts/twice_is_once_check.sh
 '
-# What a file of a real size takes, and an upgrade that breaks: too long for every merge, and nothing two sessions decide.
-NIGHTLY='scripts/take_on_volume_check.sh scripts/broken_upgrade_check.sh'
+# What a file of a real size takes, an upgrade that breaks, and one that runs through against a new server: too long for every merge, and nothing two sessions decide.
+NIGHTLY='scripts/take_on_volume_check.sh scripts/broken_upgrade_check.sh scripts/upgrade_equivalence_check.sh'
 # The scripts that work on two databases at once: each gets two copies and both addresses.
 TWO='scripts/business_exchange_check.sh scripts/business_move_check.sh scripts/business_move_in_check.sh scripts/business_move_switch_check.sh'
 [ "${GITHUB_EVENT_NAME:-}" != schedule ] || ALL="$NIGHTLY $ALL"

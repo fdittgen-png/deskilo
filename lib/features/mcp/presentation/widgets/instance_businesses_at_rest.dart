@@ -26,6 +26,7 @@ String restReasonText(AppLocalizations l10n, RestReason reason) => switch (reaso
   RestReason.movingAway => l10n.businessRestMoving,
   RestReason.arrived => l10n.businessRestArrived,
   RestReason.movedAway => l10n.businessRestMoved,
+  RestReason.shown => l10n.businessRestShown,
   RestReason.other => l10n.businessRestOther,
 };
 
@@ -35,7 +36,7 @@ class BusinessesAtRestSection extends ConsumerWidget {
 
   /// Asks for the second factor and reads the list with it.
   Future<void> _show(BuildContext context, WidgetRef ref) async {
-    if (await SecondFactorSheet.ask(context, ref) && context.mounted) ref.invalidate(businessesAtRestProvider);
+    if (await SecondFactorSheet.ask(context, ref) && context.mounted) ref.read(readRestingAgainProvider)();
   }
 
   /// Asks for the second factor when this session has none, then opens the form.
@@ -151,12 +152,15 @@ class _Entry extends StatelessWidget {
             Text(l10n.businessRestArrivedWhy, key: ValueKey('business-arrived-${business.id}'))
           else if (business.reason == RestReason.movedAway)
             Text(l10n.businessRestMovedWhy, key: ValueKey('business-moved-${business.id}'))
-          else
+          else ...[
+            if (business.reason == RestReason.shown)
+              Text(l10n.businessRestShownWhy, key: ValueKey('business-shown-${business.id}')),
             TextButton(
               key: ValueKey('business-wake-${business.id}'),
               onPressed: onWake,
               child: Text(l10n.businessRestWake),
             ),
+          ],
         ],
       ),
     );

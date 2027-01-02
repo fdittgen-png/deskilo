@@ -4,6 +4,7 @@
 // (whole_app_gate.dart, its only importer): the sign-in is shown without it (front_door.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../core/cache/read_retry.dart';
 import '../core/instance/tax_reference_bundle_asset.dart';
@@ -26,6 +27,7 @@ import '../features/workspace/providers/task_context_wiring.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import '../features/workspace/providers/workspace_roles_providers.dart';
 import 'app.dart';
+import 'app_seams.dart';
 import 'attention_wiring.dart';
 import 'board_install_wiring.dart';
 import 'business_day_wiring.dart';
@@ -72,6 +74,49 @@ Future<void> prepareWholeApp() async {
 /// #5851 -- how long ago each list was read that no live update reports on.
 final _ages = ReadAges(clock: const SystemClock(), reads: readsWithoutFeed, steady: steadyReads);
 
+/// What each part of the app gets from another one, in every scope the app runs in.
+final List<Override> _seams = [
+  sessionSourceFromAuth, // #2495
+  captureReaderNameFromProfile, // #2495
+  enabledFeatureKeysFromWorkspace, // #2495
+  taskContextFromWorkspace, // #3608
+  activeSettingsFromWorkspace, // #2486
+  platformSettingsFromWorkspace, // #2553
+  audienceRolesFromWorkspace, // #2575
+  audienceMembersFromReservations, // #2575
+  myReservationsSourcesFromMe, ...mySessionsFromMe, // #2553, #3634
+  pendingAdmissionsFromMe, // #3696
+  financeHostsFromMe, ...memberRolesFromFeatures, ...overviewTodayFromFeatures, ...attentionFromFeatures, waitingFiguresFromServer, attentionAfterThePage, countryChoiceNoticeFromMoney, usualVatRatesFromMoney, setupStepValuesFromFeatures, // #2557, #4690, #4935; the coverage beside a country choice
+  ...takeOnFromApp, // what of a file a person may bring, and its records
+  financeHomeFromMe, ...meMoneyFromApp, // #3556; the open invoices of a business and ending an access, for Me
+  financeWorkspaceEntryFromApp, // #3556 1b
+  financeBilledEntryFromApp, // #4165
+  samePersonFromApp,
+  businessWorkspacesFromApp, // #4167
+  tillPortFromApp, // #4366
+  tillDrawerPortFromApp, tseConnectionPortFromApp, dsfinvkPortFromApp, tillJournalPortFromApp, tillCommissioningPortFromApp, // #4367, #4369, #4371, #4932
+  tillSessionsFromApp, tillBillsOfferedFromApp, // #4367
+  tillTagReaderFromApp, tillSellingPlaceFromApp, tillPassKeysFromApp, tillPassesOfferedFromApp, cashReasonsEditableFromApp, cashReasonAccountsEditableFromApp, cashReasonIssuersFromApp, serviceRoomKindsFromApp, serviceActivityBusinessFromApp, sessionActivityStartFromApp, serviceActivityRoomsFromApp, serviceActivityPeopleFromApp, classFilterNamesFromApp, biTeacherNamesFromApp, serviceDepositsFromApp, placeClassSpansFromApp, rosterOutboxOwnerFromApp, planClassInRoomFromApp, openRoomRateCardFromApp, openPlaceRateCardFromApp, openRentedRoomsFromApp, rentOutPlacesFromApp, planPlacesFromApp, // #4578, #4473, #4629, #4690, #5254
+  drawerSettingsFromApp, // #4367
+  tillOfflinePortFromApp, // #4373
+  tillOfflineStoreFromApp, // #4373
+  timeDraftStoreFromApp,
+  tillOfflineEnabledFromApp, tillOfflineDeciderFromApp, // #4373, #4962
+  counterDocumentChannelFromApp, // #4184
+  tillCustomersFromApp, counterCustomerRequiredFromApp, // #4583
+  counterSettingsEditorFromApp, // #4184
+  counterBookPortFromApp, counterHangingPortFromApp, tillInvoicePaymentFromApp, tillSecondPersonFromApp, // #4185, #4970
+  tillLayoutPortFromApp, tillBoardPortFromApp, deviceScopeFromApp, tillLayoutsOnFromApp, mayLayOutTillsFromApp, tillPrinterOnFromApp, tillBusinessFromApp, usbLinkHostFromApp, boardInstallTargetFromApp, boardInstallerFromApp, // #4448, #4368, #4906, #4466
+  businessDayFromApp, // #4426
+  ...systemDateFromApp,
+  businessIconFromApp,
+  privateValuesFromAccount, // #2552
+  eventSourceOpenersFromMoney, // #2573
+  ...realtimeWiringFromApp, // #2495
+  ...recorderTargetsFromApp, employmentFromApp, whatsappGroupsFromApp, whatsappAudienceChoicesFromApp, whatsappGroupsListFromApp, conversationWhatsappFromApp, classWhatsappFromApp, // #4158
+  ...featureSheetsFromApp, clientRecordsFromApp, clientRecordDisposalFromApp, clientRecordHoldsFromApp, // #2495, #4182
+];
+
 /// Shows the app in its scope, in place of what stood before it: a scope of its own, never the one before it with other
 /// overrides.
 void openWholeApp(AppStart start) => runApp(
@@ -85,45 +130,8 @@ void openWholeApp(AppStart start) => runApp(
       notificationServiceProvider.overrideWithValue(start.notifications),
       notificationTapsProvider.overrideWithValue(start.taps),
       handedOverRouteProvider.overrideWithValue(start.address),
-      sessionSourceFromAuth, // #2495
-      captureReaderNameFromProfile, // #2495
-      enabledFeatureKeysFromWorkspace, // #2495
-      taskContextFromWorkspace, // #3608
-      activeSettingsFromWorkspace, // #2486
-      platformSettingsFromWorkspace, // #2553
-      audienceRolesFromWorkspace, // #2575
-      audienceMembersFromReservations, // #2575
-      myReservationsSourcesFromMe, ...mySessionsFromMe, // #2553, #3634
-      pendingAdmissionsFromMe, // #3696
-      financeHostsFromMe, ...memberRolesFromFeatures, ...overviewTodayFromFeatures, ...attentionFromFeatures, waitingFiguresFromServer, attentionAfterThePage, countryChoiceNoticeFromMoney, usualVatRatesFromMoney, setupStepValuesFromFeatures, // #2557, #4690, #4935; the coverage beside a country choice
-      ...takeOnFromApp, // what of a file a person may bring, and its records
-      financeHomeFromMe, ...meMoneyFromApp, // #3556; the open invoices of a business and ending an access, for Me
-      financeWorkspaceEntryFromApp, // #3556 1b
-      financeBilledEntryFromApp, // #4165
-      samePersonFromApp,
-      businessWorkspacesFromApp, // #4167
-      tillPortFromApp, // #4366
-      tillDrawerPortFromApp, tseConnectionPortFromApp, dsfinvkPortFromApp, tillJournalPortFromApp, tillCommissioningPortFromApp, // #4367, #4369, #4371, #4932
-      tillSessionsFromApp, tillBillsOfferedFromApp, // #4367
-      tillTagReaderFromApp, tillSellingPlaceFromApp, tillPassKeysFromApp, tillPassesOfferedFromApp, cashReasonsEditableFromApp, cashReasonAccountsEditableFromApp, cashReasonIssuersFromApp, serviceRoomKindsFromApp, serviceActivityBusinessFromApp, sessionActivityStartFromApp, serviceActivityRoomsFromApp, serviceActivityPeopleFromApp, classFilterNamesFromApp, biTeacherNamesFromApp, serviceDepositsFromApp, placeClassSpansFromApp, rosterOutboxOwnerFromApp, planClassInRoomFromApp, openRoomRateCardFromApp, openPlaceRateCardFromApp, openRentedRoomsFromApp, rentOutPlacesFromApp, planPlacesFromApp, // #4578, #4473, #4629, #4690, #5254
-      drawerSettingsFromApp, // #4367
-      tillOfflinePortFromApp, // #4373
-      tillOfflineStoreFromApp, // #4373
-      timeDraftStoreFromApp,
-      tillOfflineEnabledFromApp, tillOfflineDeciderFromApp, // #4373, #4962
-      counterDocumentChannelFromApp, // #4184
-      tillCustomersFromApp, counterCustomerRequiredFromApp, // #4583
-      counterSettingsEditorFromApp, // #4184
-      counterBookPortFromApp, counterHangingPortFromApp, tillInvoicePaymentFromApp, tillSecondPersonFromApp, // #4185, #4970
-      tillLayoutPortFromApp, tillBoardPortFromApp, deviceScopeFromApp, tillLayoutsOnFromApp, mayLayOutTillsFromApp, tillPrinterOnFromApp, tillBusinessFromApp, usbLinkHostFromApp, boardInstallTargetFromApp, boardInstallerFromApp, // #4448, #4368, #4906, #4466
-      businessDayFromApp, // #4426
-      ...systemDateFromApp,
-      businessIconFromApp,
-      privateValuesFromAccount, // #2552
-      eventSourceOpenersFromMoney, // #2573
-      ...realtimeWiringFromApp, readAgesProvider.overrideWithValue(_ages), // #2495, #5851
-      ...recorderTargetsFromApp, employmentFromApp, whatsappGroupsFromApp, whatsappAudienceChoicesFromApp, whatsappGroupsListFromApp, conversationWhatsappFromApp, classWhatsappFromApp, // #4158
-      ...featureSheetsFromApp, clientRecordsFromApp, clientRecordDisposalFromApp, clientRecordHoldsFromApp, // #2495, #4182
+      readAgesProvider.overrideWithValue(_ages), // #5851
+      ..._seams, appSeamsProvider.overrideWithValue(_seams),
     ],
     child: const DeskiloRoot(),
   ),

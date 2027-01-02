@@ -18,6 +18,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/help/help_hint_providers.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/lexicon.dart';
+import '../../../../core/looking_around/look_providers.dart';
 import '../../../../core/navigation/navigation_style.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/navigation/start_page_menu.dart';
@@ -202,7 +203,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ]),
         Expanded(child: IndexedStack(index: scope, children: [SettingsTaskPane(pane: 'personal',
         children: [
-          ListTile(
+          if (!ref.watch(lookingAroundProvider)) ListTile(
             key: const ValueKey('settings-space-back-to-me'),
             leading: const Icon(Icons.switch_account_outlined),
             title: Text(l10n.spaceBackToMe),

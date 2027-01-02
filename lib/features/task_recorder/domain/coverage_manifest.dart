@@ -98,6 +98,7 @@ const List<RouteCoverage> routeCoverage = [
   // #3235 — the demo's public entry; its journey is walked in
   // test/ux/demo_while_signed_in_test.dart, not yet recorded as a task.
   RouteCoverage('/demo', CoverageStatus.planned, owner: '#1881 B', title: 'demoEntryTitle'),
+  RouteCoverage('/look', CoverageStatus.planned, owner: '#1881 B', title: 'lookTitle'),
   RouteCoverage('/help', CoverageStatus.planned, owner: '#1881 C', title: 'helpTitle'),
   RouteCoverage.excluded('/privacy', ProtectedSurface.identity, title: 'privacyTitle'),
   RouteCoverage.excluded('/business-privacy', ProtectedSurface.identity, title: 'privacyTitle'),
