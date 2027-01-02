@@ -76,7 +76,7 @@ export function priceOf({ gross, quantity }) {
 
 /** Chooses the usual rate for a purchase; who charges no VAT deducts none and is not asked. */
 async function chooseRate(app, field, plan) {
-  if (plan.outfit.identity?.vatId) await app.choose(field, 'Standard 20 %', { nth: -1 });
+  if (plan.outfit.identity?.vatId) await app.choose(field, 'Taux normal 20 %', { nth: -1 });
 }
 
 /** States the day on which the bill [doc] of the scenario is due; without one the app works it out from its terms. */

@@ -11,7 +11,7 @@ import { february } from './setup.mjs';
  */
 export const GOODS = {
   book: { name: 'Livre Les quais de Lyon', list: '21,10', rate: 'Réduit 5,5 %', cost: 1200 },
-  mug: { name: 'Tasse des Deux Rives', list: '12,00', rate: 'Standard 20 %', cost: 400 },
+  mug: { name: 'Tasse des Deux Rives', list: '12,00', rate: 'Taux normal 20 %', cost: 400 },
 };
 
 /** What is credited: the first line of the invoice [of], how much of it, and why, in the words the customer reads. */

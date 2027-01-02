@@ -29,7 +29,7 @@ const VAT_ON_SALES = '156.80';
 // The form counts in whole euros: 156.80 is 157 there.
 const VAT_DUE = 15700;
 // A bill of 120.00 with 20 % VAT in it: 100.00 + 20.00. The usual rates carry their French names in every language.
-const BILL = { gross: '120.00', tax: '20.00', cents: 12000, deductible: 2000, rate: 'Standard 20 %' };
+const BILL = { gross: '120.00', tax: '20.00', cents: 12000, deductible: 2000, rate: 'Taux normal 20 %' };
 
 // Lines 16 and 23 of the French return. The form is French in every language of the app.
 const LINE_DUE = 'Total de la TVA brute due';

@@ -272,7 +272,7 @@ export async function registerForVat(person, t, address) {
   });
   await person.step('finds the usual VAT rates in place', async (app) => {
     await open(app, money, t('vatTitle'));
-    await app.see(t('vatRateRowName', { name: 'Standard 20 %' }));
+    await app.see(t('vatRateRowName', { name: 'Taux normal 20 %' }));
   });
 }
 

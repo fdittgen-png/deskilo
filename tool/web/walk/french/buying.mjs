@@ -65,7 +65,7 @@ export async function recordRent(owner, t) {
     await app.choose(t('purchaseBillOptional', { label: t('purchasesSupplier') }), who);
     await app.fill(t('purchasesReference'), REFERENCES.B0);
     await app.fill(t('purchasesGross'), typedAmount(gross));
-    await app.choose(t('expenseVatRate'), 'Standard 20 %');
+    await app.choose(t('expenseVatRate'), 'Taux normal 20 %');
   });
   // the form works the VAT out of the total: "TVA 20 % · 100,00 € · déductible 100,00 €"
   await owner.expectAmount(t('purchaseBillVatLine').split('{tax}')[1].split('{deductible}')[0].trim(), vat);

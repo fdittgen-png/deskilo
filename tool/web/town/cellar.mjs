@@ -37,7 +37,7 @@ export async function orderBottles(context, { line, plan, all }, asOwner = owner
         if (at) await app.tap(t('purchaseOrderAddLine'));
         await app.choose(t('purchaseOrderItem'), item, { nth: -1 });
         await app.fill(t('purchasesQuantity'), quantity, { nth: -1 });
-        await app.choose(t('purchaseOrderSummaryVat'), known.find(({ name }) => name === item).alcohol ? 'Standard 20 %' : rate, { nth: -1 });
+        await app.choose(t('purchaseOrderSummaryVat'), known.find(({ name }) => name === item).alcohol ? 'Taux normal 20 %' : rate, { nth: -1 });
         await app.set(t('standaloneInvoiceLineGross'), true, { nth: -1 });
         await app.fill(t('purchaseOrderColumnPriceWithTax'), price, { nth: -1 });
       }
