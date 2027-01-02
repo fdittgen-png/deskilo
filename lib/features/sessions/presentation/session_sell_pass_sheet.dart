@@ -14,13 +14,14 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/state/settled_value.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/server_answer_text.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
-import '../../../core/ui/form_choice_controls.dart' show AppSwitchRow;
+import '../../../core/ui/form_choice_controls.dart' show AppChoice, AppChoiceChips, AppSwitchRow;
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/application/refused_invoice.dart';
@@ -29,9 +30,11 @@ import '../../money/presentation/widgets/pass_group_heading.dart';
 import '../../money/presentation/widgets/refused_invoice_notice.dart';
 import '../../money/providers/service_category_providers.dart';
 import '../../workspace/domain/workspace_permission.dart';
+import '../../workspace/providers/business_date_provider.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myPermissionsProvider;
 import '../application/session_refusal_reads.dart' show saleNeedsInvoices;
 import '../domain/class_price.dart';
+import '../domain/membership_month.dart';
 import '../domain/session_desk_customers.dart';
 import '../domain/session_desk_tasks.dart';
 import '../providers/session_desk_customer_providers.dart';
@@ -42,6 +45,7 @@ import 'class_price_words.dart';
 import 'session_client_picker.dart';
 import 'session_product_sheet.dart';
 import 'session_product_words.dart';
+import 'session_subscription_words.dart';
 
 /// Opens the sale in [workspaceId], to [customer] when it was opened from one; true when a pass was sold.
 Future<bool> showSellPassSheet(BuildContext context, {required String workspaceId, DeskCustomer? customer}) async =>
@@ -96,6 +100,12 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
   /// The pass is to be valid at once and paid later, as chosen here; [_onCredit] says whether the sale is one.
   bool _paidLater = false;
 
+  /// The business's day when the sale was opened: the days said on the sheet are those the sale is sent with.
+  late final DateTime _today = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
+
+  /// A membership asked every month is to start on the first of the next month, as chosen here; [_laterStart] is that day.
+  bool _fromNextMonth = false;
+
   /// The sale was refused because the business writes no invoices to customers.
   bool _invoicesOff = false;
 
@@ -119,6 +129,12 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
     if (sold.any((p) => p.id == _product)) return _product;
     return sold.length == 1 ? sold.single.id : null;
   }
+
+  /// Whether the product to sell is asked every month, so that its start is chosen and its first month explained.
+  bool get _monthly => (_onSale ?? const []).any((p) => p.id == _chosen && p.monthly); // empty-ok: nothing is chosen before the read
+
+  /// The first of the next month when the membership is to start then; null for a sale that starts today.
+  DateTime? get _laterStart => _monthly && _fromNextMonth ? nextMonthStartOf(_today) : null;
 
   /// Whether a pass paid later is offered: to whoever manages the billing, for a product that has a price.
   bool get _offersCredit =>
@@ -149,7 +165,11 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
       },
       onSubmit: _sell,
       builder: (context, refresh) => [
-        Text(_onCredit ? l10n.sellPassPaidLaterNote : l10n.deskTaskSellNote),
+        Text(switch (_laterStart) {
+          _ when !_onCredit => l10n.deskTaskSellNote,
+          final start? => l10n.sellPassPaidLaterFromNote(appFormatOf(context).calendarDay(start)),
+          null => l10n.sellPassPaidLaterNote,
+        }),
         const FormGap(),
         if (widget.customer case final customer?)
           Text(customer.name, style: Theme.of(context).textTheme.titleMedium)
@@ -173,6 +193,7 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
               onPressed: _newProduct,
             ),
           ),
+        if (_monthly) ..._startFields(l10n, refresh),
         if (_offersCredit) ..._creditFields(l10n, refresh),
         if (_invoicesOff && held.contains(WorkspacePermission.manageConfiguration))
           Align(
@@ -231,12 +252,46 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
     );
   }
 
+  /// The choice of the first day of a membership asked every month, and which days its first price covers.
+  List<Widget> _startFields(AppLocalizations l10n, VoidCallback refresh) {
+    final format = appFormatOf(context);
+    return [
+      Text(l10n.sellMembershipStart, style: Theme.of(context).textTheme.titleSmall),
+      const FormGap.small(),
+      AppChoiceChips<bool>(
+        key: const ValueKey('sell-pass-start'),
+        choices: [
+          AppChoice(value: false, label: l10n.sellMembershipFromToday, key: const ValueKey('sell-pass-start-today')),
+          AppChoice(
+            value: true,
+            label: l10n.sellMembershipFromNext(format.calendarDay(nextMonthStartOf(_today))),
+            key: const ValueKey('sell-pass-start-next'),
+          ),
+        ],
+        selected: _fromNextMonth,
+        onSelected: (next) {
+          _fromNextMonth = next;
+          refresh();
+        },
+      ),
+      const FormGap.small(),
+      Text(
+        membershipFirstPriceText(l10n, format, _laterStart ?? _today),
+        key: const ValueKey('sell-pass-first-month'),
+      ),
+      const FormGap(),
+    ];
+  }
+
   /// The choice that the pass is valid at once and paid later, with its reason while it is chosen; what was typed stays
   /// when the choice is taken back.
   List<Widget> _creditFields(AppLocalizations l10n, VoidCallback refresh) => [
     AppSwitchRow(
       key: const ValueKey('sell-pass-paid-later'),
-      title: l10n.sellPassPaidLater,
+      title: switch (_laterStart) {
+        final start? => l10n.sellPassPaidLaterFrom(appFormatOf(context).calendarDay(start)),
+        null => l10n.sellPassPaidLater,
+      },
       value: _paidLater,
       onChanged: (on) {
         _paidLater = on;
@@ -245,7 +300,13 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
     ),
     if (_paidLater) ...[
       // under the line, not in it: with large text on a phone the line would not fit what is seen of the form
-      Text(l10n.sellPassPaidLaterHint, style: Theme.of(context).textTheme.bodySmall),
+      Text(
+        switch (_laterStart) {
+          final start? => l10n.sellPassPaidLaterFromHint(appFormatOf(context).calendarDay(start)),
+          null => l10n.sellPassPaidLaterHint,
+        },
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
       const FormGap(),
       AppTextField(
         key: const ValueKey('sell-pass-credit-reason'),
@@ -287,7 +348,7 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
       memberId: buyer.id,
       choice: product,
       reason: _onCredit ? _fields[_creditReasonField].text : '',
-      from: null,
+      from: _laterStart,
       to: null,
     ));
     if (!mounted) return null;

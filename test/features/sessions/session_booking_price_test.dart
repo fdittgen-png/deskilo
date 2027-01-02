@@ -86,7 +86,7 @@ class _Shop extends Fake implements ClassDirectory {
 
   @override
   Future<ClassBuyOutcome> buy(String workspace, String session, String? product,
-      {required String requestId, PersonalInfo? buyer}) async {
+      {required String requestId, PersonalInfo? buyer, bool monthly = false}) async {
     bought.add('$workspace $session $product');
     return const ClassBuyOutcome(booking: SessionBookingState.booked);
   }

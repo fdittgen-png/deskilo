@@ -38,7 +38,7 @@ class _Shop implements ClassDirectory {
 
   @override
   Future<ClassBuyOutcome> buy(String workspace, String session, String? product,
-      {required String requestId, PersonalInfo? buyer}) async {
+      {required String requestId, PersonalInfo? buyer, bool monthly = false}) async {
     asked.add((request: requestId, pass: product));
     if (failures.isNotEmpty) throw failures.removeAt(0);
     return ClassBuyOutcome(
@@ -68,6 +68,7 @@ Future<void> _open(WidgetTester tester, _Shop shop, {bool ofTheBusiness = false}
         row: ClassListing(id: 'c1', workspace: 'ws-1', service: 'Pilates', name: 'Studio', start: _now, end: _now, capacity: 6, left: 2),
         format: const AppFormat(locale: 'en', currencyCode: 'EUR'),
         now: () => _now,
+        today: () => _now,
         onPay: (_) {},
         ofTheBusiness: ofTheBusiness,
       ),

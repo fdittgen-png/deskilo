@@ -31,6 +31,7 @@ import '../../profile/domain/personal_info.dart';
 import '../providers/class_directory_provider.dart';
 import 'class_booked_dialog.dart' show classBookedWords;
 import 'class_buyer_form.dart';
+import 'session_subscription_words.dart';
 
 /// The purchase of a place in [row], over [directory]. Pops a [ClassBuyOutcome] once the class is booked directly, and
 /// nothing otherwise: a held place is shown here until the person pays it ([onPay], which takes them to their invoices)
@@ -42,6 +43,7 @@ class ClassBuyDialog extends StatefulWidget {
     required this.row,
     required this.format,
     required this.now,
+    required this.today,
     required this.onPay,
     this.grouped,
     this.ofTheBusiness = false,
@@ -53,6 +55,9 @@ class ClassBuyDialog extends StatefulWidget {
 
   /// The clock the time left is read against.
   final DateTime Function() now;
+
+  /// The day of the business that sells: a membership bought starts then.
+  final DateTime Function() today;
 
   /// Takes the person to the invoice of [purchase], to pay it through the payment path.
   final void Function(ClassPurchase purchase) onPay;
@@ -161,10 +166,10 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
   }
 
   /// Buys [product] (null books the class with what the person holds), invoiced to [buyer] when a guest
-  /// named one: a direct booking closes the dialog with its outcome, a held place stays shown here to be paid.
+  /// named one; a membership is bought by the month, as the dialog said under it: a direct booking closes the dialog with its outcome, a held place stays shown here to be paid.
   Future<void> buy(String? product, {PersonalInfo? buyer}) => ask('a class purchase was not made', buys: true, () async {
     final outcome = await widget.directory.buy(widget.row.workspace, widget.row.id, product,
-        requestId: request, buyer: buyer);
+        requestId: request, buyer: buyer, monthly: offer?.products.any((p) => p.id == product && p.monthly) ?? false);
     if (!mounted) return;
     if (outcome.purchase == null) Navigator.of(context).pop(outcome);
     pending = outcome.purchase;
@@ -261,6 +266,7 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
         Text(l.classBuyPass, style: Theme.of(context).textTheme.labelLarge),
         ...passes(offer.products, chosen),
         if (chosen != null) spoken(l.classBuyTotal(format.money(chosen.priceMinor, currency: chosen.currency)), 'class-buy-total'),
+        if (chosen != null && chosen.monthly) spoken(membershipFirstPriceText(l, format, widget.today()), 'class-buy-first-month'),
         Text(l.classBuyCancelPolicy(offer.cancelHours)),
         ...withdrawal(chosen),
         Text(l.classBuyHoldFor(offer.holdMinutes)),
@@ -282,13 +288,19 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
         for (final p in group.passes)
           ChoiceChip(
             key: ValueKey('class-buy-pass-${p.id}'),
-            label: Text('${p.name} · ${widget.format.money(p.priceMinor, currency: p.currency)}'),
+            label: Text('${p.name} · ${price(p)}'),
             selected: p.id == chosen?.id,
             onSelected: busy || unanswered ? null : (_) => setState(() => this.chosen = p.id),
           ),
       ]),
     ],
   ];
+
+  /// The price of [pass], a month where it is asked every month.
+  String price(ClassPassOption pass) {
+    final amount = widget.format.money(pass.priceMinor, currency: pass.currency);
+    return pass.monthly ? context.l10n.sessionSubscriptionPrice(amount) : amount;
+  }
 
   /// Until when a withdrawal notice could be sent for [chosen], or that none can or no period is recorded; nothing where
   /// the server says nothing.

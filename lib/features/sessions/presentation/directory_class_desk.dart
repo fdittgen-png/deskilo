@@ -259,6 +259,8 @@ class _DirectoryActs implements ClassActs {
         row: row,
         format: format,
         now: () => nowOf(row.workspace),
+        // that clock stands on the business's own time, so its date is the business's day
+        today: () => nowOf(row.workspace),
         ofTheBusiness: ofTheBusiness,
         // the person's invoices of that business, where the purchase is paid
         onPay: (_) => router?.push('${Routes.accountActivity}?workspace=${row.workspace}'),

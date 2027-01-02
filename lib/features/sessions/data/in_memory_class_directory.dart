@@ -113,7 +113,7 @@ class InMemoryClassDirectory implements ClassDirectory {
 
   @override
   Future<ClassBuyOutcome> buy(String workspace, String session, String? product,
-      {required String requestId, PersonalInfo? buyer}) async {
+      {required String requestId, PersonalInfo? buyer, bool monthly = false}) async {
     final booked = await book.book(workspace, requestId: requestId, sessionId: session, memberId: member());
     return ClassBuyOutcome(booking: booked.state);
   }
