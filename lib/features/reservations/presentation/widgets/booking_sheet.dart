@@ -317,7 +317,8 @@ class _BookingSheetState extends State<BookingSheet> {
                   // recorder-key-exempt: a section, not a control; its dropdown and date tile carry their keys
                   maxSeriesDays: widget.maxSeriesDays, onChanged: _setRepeat),
             _seriesPreview(),
-            if (_liveWindow && !_offerModes) _checkInSwitch(l10n), // #3284 one "present"
+            // nobody is checked in for somebody else: they are not at the desk, and may decline
+            if (_liveWindow && !_offerModes && !_forOther) _checkInSwitch(l10n),
             if (widget.seatId != null) BookingRateOption(seatId: widget.seatId!),
             if (widget.allowBlocking)
               BookingManagementOptions(onBlock: () => Navigator.of(context).pop(
@@ -368,7 +369,7 @@ class _BookingSheetState extends State<BookingSheet> {
                   ? null
                   : () => Navigator.of(context).pop(
                 BookingChoice(
-                  checkInNow: _liveWindow && !_offerModes && _checkInNow,
+                  checkInNow: _liveWindow && !_offerModes && !_forOther && _checkInNow,
                   walkUp: _walkUp,
                   _start,
                   _end,

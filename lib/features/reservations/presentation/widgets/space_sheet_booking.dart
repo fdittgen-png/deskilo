@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -11,6 +12,7 @@ import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/booking_granularity.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/booking_success_text.dart';
 import '../../domain/reservation_repository.dart';
 import '../../domain/series_preview.dart';
 import '../../domain/space_bookability.dart';
@@ -35,6 +37,8 @@ class SpaceSheetBooking {
     required this.isBusy,
     required this.setBusy,
     required this.window,
+    required this.place,
+    required this.price,
   });
 
   /// The sheet's own context: a success closes the sheet.
@@ -46,6 +50,12 @@ class SpaceSheetBooking {
 
   /// The time the sheet says, read when a booking starts.
   final ({DateTime start, DateTime end}) Function() window;
+
+  /// The name of the room, the table or the level as the sheet shows it.
+  final String Function() place;
+
+  /// The price the sheet shows; null where it has none.
+  final String? Function() price;
 
   /// Books [ids] for myself — checked in now when [checkIn], else for
   /// [startsAt]..[endsAt] (the time of the sheet by default).
@@ -95,10 +105,20 @@ class SpaceSheetBooking {
       return;
     }
     if (!context.mounted) return;
+    final said = bookingSuccessText(
+      l10n,
+      appFormatOf(context),
+      checkedIn: checkIn,
+      start: startsAt ?? window.start,
+      end: endsAt ?? window.end,
+      spaceName: place(),
+      now: ref.read(clockProvider).now(),
+    );
+    final price = this.price();
     Navigator.of(context).pop();
     AppSnack.success(
       context,
-      l10n.kioskDone,
+      price == null ? said : '$said $price',
       replace: true,
     );
     ref.read(bookingsMadeProvider.notifier).tell(made);

@@ -22,7 +22,8 @@ final _ask = BookingUseAsk(
 
 final _now = DateTime(2026, 5, 13, 10);
 
-Widget _sheet({required bool offerModes}) => BookingSheet(
+Widget _sheet({required bool offerModes, List<({String id, String name})> members = const [(id: 'flo', name: 'Flo')]}) =>
+    BookingSheet(
   seatName: 'A1',
   resourceContext: const ['Demo'],
   timezone: 'Europe/Berlin',
@@ -38,7 +39,7 @@ Widget _sheet({required bool offerModes}) => BookingSheet(
       ? (start: _now, end: DateTime(2026, 5, 13, 12), cap: null, capped: false)
       : null,
   myMemberId: 'flo',
-  members: const [(id: 'flo', name: 'Flo')],
+  members: members,
 );
 
 Future<void> _pump(
@@ -91,6 +92,17 @@ void main() {
       ],
     );
     expect(find.byKey(checkIn), findsOneWidget);
+  });
+
+  testWidgets('a booking for somebody else offers no check-in: they are not at the desk', (tester) async {
+    await _pump(
+      tester,
+      _sheet(offerModes: false, members: const [(id: 'ana', name: 'Ana')]),
+      overrides: [
+        bookingUseProvider.overrideWith((_, _) => null),
+      ],
+    );
+    expect(find.byKey(checkIn), findsNothing);
   });
 
   Widget summary() => BookingReviewSummary(

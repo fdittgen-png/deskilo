@@ -217,7 +217,12 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
         isBusy: () => _busy,
         setBusy: _setBusy,
         window: () => _window,
+        place: () => _title(widget.space.plan),
+        price: () => _priceShown,
       );
+
+  /// The price the sheet shows, which the confirmation repeats.
+  String? _priceShown;
 
   /// The subjects the reserve picker offers (#638): myself when I hold
   /// the whole-space grant, plus every candidate the caller passed. An
@@ -386,10 +391,10 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
 
     final priceLine = wholeTarget != null && wholeTarget.priceCents > 0
         ? l10n.levelPriceLine(
-            '${centsToMajor(wholeTarget.priceCents)} '
-            '${workspace?.currencyCode ?? ''}',
+            appFormatOf(context).money(wholeTarget.priceCents, currency: workspace?.currencyCode),
           )
         : null;
+    _priceShown = priceLine;
 
     return SheetShell(
       title: title,

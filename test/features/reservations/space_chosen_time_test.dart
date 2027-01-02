@@ -28,9 +28,10 @@ Future<FakeReservationRepository> _open(
   ({DateTime start, DateTime end})? taken,
   Size size = const Size(800, 1400),
   double textScale = 1,
+  int priceCents = 0,
 }) async {
   final plans = FakeFloorPlanRepository()..seedSmallPlan();
-  plans.offices[0] = plans.offices[0].copyWith(bookableAsWhole: true);
+  plans.offices[0] = plans.offices[0].copyWith(bookableAsWhole: true, priceCents: priceCents);
   final reservations = FakeReservationRepository()..now = (() => _now);
   if (taken != null) {
     reservations.reservations.add(
@@ -112,6 +113,23 @@ void main() {
     final made = reservations.reservations.single;
     expect((made.startsAt, made.endsAt), (chosen.start, chosen.end));
     expect(made.status, ReservationStatus.checkedIn);
+  });
+
+  testWidgets('the booking of a room is confirmed with the room, the day, the hours and the price', (tester) async {
+    await _open(tester, chosen: _evening, priceCents: 4000);
+    final price = find.textContaining('demi-journée');
+    expect(price, findsOneWidget);
+    expect(tester.widget<Text>(price).data, allOf(contains('€'), isNot(contains('EUR'))));
+    await tester.tap(find.byKey(const ValueKey('space-reserve')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const ValueKey('booking-confirm')));
+    await tester.tap(find.byKey(const ValueKey('booking-confirm')));
+    await tester.pumpAndSettle();
+    final said = tester
+        .widgetList<Text>(find.descendant(of: find.byType(SnackBar), matching: find.byType(Text)))
+        .map((text) => text.data)
+        .join();
+    expect(said, allOf(contains('Ground floor'), contains('15'), contains('17:45–19:45'), contains('€')));
   });
 
   testWidgets('a chosen time that is over gives way to the time from now on', (tester) async {
