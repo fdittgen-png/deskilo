@@ -4,6 +4,8 @@
 // never saved, and asks only then. One guard for every screen of that kind,
 // so the question, its two answers and the moment it is asked do not differ
 // per screen.
+import 'dart:async' show unawaited;
+
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
 
@@ -52,7 +54,17 @@ class UnsavedChangesGuard extends StatefulWidget {
 /// #4686 -- the guards on screen, so a page left by the router (a menu entry, a link, the browser) asks as Back does:
 /// a guarded route's `onExit` calls [mayLeave].
 abstract final class LeaveGuards {
-  static final Set<_UnsavedChangesGuardState> _onScreen = {};
+  static final Set<UnsavedWork> _onScreen = {};
+
+  /// The work that has its answer while a way out is followed, and how many ways out follow it.
+  static final Map<UnsavedWork, int> _answered = {};
+
+  /// Counts [work] among what is on screen, until [gone].
+  static void shown(UnsavedWork work) => _onScreen.add(work);
+
+  /// [work] has left the screen.
+  static void gone(UnsavedWork work) => _onScreen.remove(work);
+
   static Future<bool>? _asking;
 
   /// True when the page may be left: no guard on screen holds unsaved work, or the person chose to drop it. A question
@@ -66,9 +78,11 @@ abstract final class LeaveGuards {
     final dirty = _dirty.toList();
     return _asking = confirmDiscardChanges(context).then((leave) {
       if (leave) {
-        for (final guard in dirty) {
-          if (guard.mounted) guard.widget.onDiscard?.call();
+        for (final work in dirty) {
+          work.discard();
         }
+        // a record and its list ask one after the other: the answer given to the first is the answer to both
+        unawaited(_goReleased(() {}, dirty));
       }
       return leave;
     }).whenComplete(() => _asking = null);
@@ -78,8 +92,7 @@ abstract final class LeaveGuards {
   static bool get holdUnsaved => _dirty.isNotEmpty;
 
   /// The guards on screen that hold unsaved work.
-  static Iterable<_UnsavedChangesGuardState> get _dirty =>
-      _onScreen.where((g) => g.mounted && g._active && !g._released && g.widget.isDirty());
+  static Iterable<UnsavedWork> get _dirty => _onScreen.where((w) => !_answered.containsKey(w) && w.holdsUnsaved);
 
   /// Leaves the page by [go] for somebody who is not on it, such as a guide: asks before unsaved work is lost on ANY
   /// page ([mayLeave], [typedIn]), whether or not its address asks on its way out, and asks once. False when the person
@@ -98,7 +111,7 @@ abstract final class LeaveGuards {
   static Future<bool> _leaveAfter(
     Future<bool> asked,
     VoidCallback go,
-    List<_UnsavedChangesGuardState> dirty,
+    List<UnsavedWork> dirty,
   ) async {
     if (!await asked) return false;
     await _goReleased(go, dirty);
@@ -110,20 +123,34 @@ abstract final class LeaveGuards {
   static Future<void> stay(VoidCallback go) => _goReleased(go, _dirty.toList());
 
   /// Runs [go] while [guards] ask nothing, until the router has followed it.
-  static Future<void> _goReleased(VoidCallback go, List<_UnsavedChangesGuardState> guards) async {
+  static Future<void> _goReleased(VoidCallback go, List<UnsavedWork> guards) async {
     for (final guard in guards) {
-      guard._released = true;
+      _answered.update(guard, (n) => n + 1, ifAbsent: () => 1);
     }
     go();
     await WidgetsBinding.instance.endOfFrame;
     await WidgetsBinding.instance.endOfFrame;
     for (final guard in guards) {
-      guard._released = false;
+      final left = (_answered.remove(guard) ?? 1) - 1;
+      if (left > 0) _answered[guard] = left;
     }
   }
 }
 
-class _UnsavedChangesGuardState extends State<UnsavedChangesGuard> {
+/// Work on screen that is lost when its page is left: the edits of a screen ([UnsavedChangesGuard]) or what was typed in
+/// a task over a page. [LeaveGuards] asks for it before the router takes the page away.
+abstract interface class UnsavedWork {
+  /// Where the question is asked from.
+  BuildContext get context;
+
+  /// Whether something would be lost now.
+  bool get holdsUnsaved;
+
+  /// The person chose to drop it.
+  void discard();
+}
+
+class _UnsavedChangesGuardState extends State<UnsavedChangesGuard> implements UnsavedWork {
   /// Set once the person chose to drop the changes: the leaving that follows asks nothing more.
   bool _released = false;
 
@@ -146,16 +173,24 @@ class _UnsavedChangesGuardState extends State<UnsavedChangesGuard> {
   @override
   void initState() {
     super.initState();
-    LeaveGuards._onScreen.add(this);
+    LeaveGuards.shown(this);
   }
 
   @override
   void dispose() {
-    LeaveGuards._onScreen.remove(this);
+    LeaveGuards.gone(this);
     super.dispose();
   }
 
   bool isDirty() => widget.isDirty();
+
+  @override
+  bool get holdsUnsaved => mounted && _active && !_released && widget.isDirty();
+
+  @override
+  void discard() {
+    if (mounted) widget.onDiscard?.call();
+  }
 
   Widget _scope(BuildContext context, Widget? child) => PopScope<Object?>(
     canPop: widget.stepBack == null && !isDirty(),

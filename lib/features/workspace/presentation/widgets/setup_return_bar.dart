@@ -139,7 +139,7 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
       children: [
         Expanded(child: widget.child),
         // the bar stands outside the navigator, so no task's barrier covers it: while one is open the bar is away
-        if ((pending || routeStep != null) && _path != '/setup' && !_taskOpen && !setupListBeside(context, _path))
+        if ((pending || routeStep != null) && _path != '/setup' && !_taskOpen && !setupListBeside(context, widget.router, _path))
           Material(
             key: const ValueKey('setup-return-bar'),
             color: Theme.of(context).colorScheme.secondaryContainer,

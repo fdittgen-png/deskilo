@@ -71,6 +71,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
     // #3278 — the personal data admin: rights requests and privacy incidents.
     GoRoute(
       path: '/members/privacy',
+      onExit: leaveRecord,
       redirect: env.guard(
         const RouteAccess(
           features: [WorkspaceFeature.memberDataExport],
@@ -86,6 +87,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
       routes: [
         GoRoute(
           path: ':id',
+          onExit: leaveRecord,
           pageBuilder: (context, state) => recordPage(
             context,
             state,
@@ -109,11 +111,13 @@ List<RouteBase> membersRoutes(RouteEnv env) {
     // The employees and one of them, before the members' own ':id' for the same reason.
     GoRoute(
       path: Routes.membersEmployees,
+      onExit: leaveRecord,
       redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.employees])),
       builder: (context, state) => const EmployeesScreen(),
       routes: [
         GoRoute(
           path: ':id',
+          onExit: leaveRecord,
           pageBuilder: (context, state) => recordPage(context, state, (id) => EmployeeRecord(memberId: id)),
         ),
       ],
@@ -123,6 +127,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
     // its ':id' never takes 'plans'.
     GoRoute(
       path: plansPath,
+      onExit: leaveRecord,
       // The plans are the fee bands: money, as Pricing & packages is.
       redirect: env.guard(
         const RouteAccess(
@@ -136,6 +141,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
       routes: [
         GoRoute(
           path: ':id',
+          onExit: leaveRecord,
           pageBuilder: (context, state) =>
               recordPage(context, state, (id) => PlanRecord(bandId: id)),
         ),
@@ -143,6 +149,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
     ),
     GoRoute(
       path: membersPath,
+      onExit: leaveRecord,
       // Admins reach member management too (0044: they set reservation
       // limits and issue badges); owner-only controls gate inside.
       redirect: env.guard(_membersAccess),
@@ -173,6 +180,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
       routes: [
         GoRoute(
           path: ':id',
+          onExit: leaveRecord,
           pageBuilder: (context, state) =>
               recordPage(context, state, (id) => MemberRecord(memberId: id)),
         ),
