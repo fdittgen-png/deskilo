@@ -8,8 +8,12 @@
   "customerPageStory": "Verlauf",
   "customerStoryIssued": "Rechnung {number} ausgestellt",
   "customerStoryPaid": "Rechnung {number} bezahlt",
+  "customerStoryPayment": "Zahlung von {amount} für Rechnung {number}",
+  "customerStoryPaymentLast": "Zahlung von {amount}: Rechnung {number} ist jetzt bezahlt",
+  "customerStoryPaymentFree": "Zahlung von {amount}, noch keiner Rechnung zugeordnet",
   "customerStoryDeclared": "Sagt, Rechnung {number} bezahlt zu haben",
   "customerStoryReminders": "{count, plural, one{Mahnung für {number} geteilt} other{{count} Mahnungen für {number} geteilt}}",
+  "customerStoryReminder": "Mahnung {level} für Rechnung {number}",
   "customerStoryNow": "Jetzt: {words}",
   "customerPageMatch": "Zahlung zuordnen"
 }

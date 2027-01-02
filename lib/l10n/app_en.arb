@@ -22588,6 +22588,51 @@
       }
     }
   },
+  "customerStoryPayment": "Payment of {amount} for invoice {number}",
+  "@customerStoryPayment": {
+    "description": "History of a customer: one payment on an invoice, a part of it or not. The amount arrives formatted; the day stands beside the line.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "customerStoryPaymentFree": "Payment of {amount}, not assigned to an invoice yet",
+  "@customerStoryPaymentFree": {
+    "description": "History of a customer: the part of a payment that is assigned to no invoice yet. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "customerStoryPaymentLast": "Payment of {amount}: invoice {number} is now paid",
+  "@customerStoryPaymentLast": {
+    "description": "History of a customer: the payment that paid the rest of an invoice. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "customerStoryReminder": "Reminder {level} for invoice {number}",
+  "@customerStoryReminder": {
+    "description": "History of a customer: one reminder for an invoice; level 1 is the first one.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "customerStoryReminders": "{count, plural, one{Reminder shared for {number}} other{{count} reminders shared for {number}}}",
   "@customerStoryReminders": {
     "description": "#3587 R1-g: the customer page (customerStoryReminders)",

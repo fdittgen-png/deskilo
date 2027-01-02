@@ -12,6 +12,7 @@ import 'package:deskilo/features/money/domain/credit_note_goods.dart';
 import 'package:deskilo/features/money/domain/goods_with_customer.dart';
 import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
 import 'package:deskilo/features/money/domain/invoice_queries.dart';
+import 'package:deskilo/features/money/domain/invoice_steps.dart';
 import 'package:deskilo/features/money/domain/reminder_evidence.dart';
 import 'package:deskilo/features/money/domain/tax_reporting_repository.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -71,6 +72,10 @@ class _Reads implements InvoiceQueries {
 
   @override
   Future<List<Invoice>> fetchInvoices(String workspaceId) async => const [];
+
+  @override
+  Future<InvoiceSteps> fetchInvoiceSteps({required String workspaceId, required String customerId}) async =>
+      const InvoiceSteps();
 
   @override
   Future<Map<String, List<TaxPointPayment>>> fetchInvoiceInstalments(

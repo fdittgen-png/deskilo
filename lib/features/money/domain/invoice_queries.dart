@@ -3,6 +3,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import 'billing_rules.dart';
 import 'command_receipt.dart';
+import 'invoice_steps.dart';
 import 'reminder_evidence.dart';
 
 /// When a payment was received: the calendar day it states ([occurredOn], no
@@ -107,6 +108,10 @@ abstract interface class InvoiceQueries {
   Future<Map<String, ({int count, DateTime last})>> fetchInvoiceReminders(
     String workspaceId,
   );
+
+  /// What happened to the invoices of the member [customerId], with its day: every payment that counts and every
+  /// reminder, one by one.
+  Future<InvoiceSteps> fetchInvoiceSteps({required String workspaceId, required String customerId});
 
   /// invoiceId → its match (0067). status 'pending' while a validation
   /// quorum decides; a reject deletes the row (the invoice reopens).

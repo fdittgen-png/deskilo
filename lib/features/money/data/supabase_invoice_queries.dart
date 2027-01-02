@@ -12,10 +12,12 @@ import '../domain/billing_rules.dart';
 import '../domain/command_receipt.dart';
 import '../domain/invoice_match_row.dart';
 import '../domain/invoice_queries.dart';
+import '../domain/invoice_steps.dart';
 import '../domain/reminder_evidence.dart';
 import 'command_receipt_decoder.dart';
 import 'invoice_preview_decoder.dart';
 import 'invoice_reminder_fold.dart';
+import 'supabase_invoice_steps.dart';
 import 'workspace_timezone_read.dart';
 
 /// What is read of an invoice: the due date and the track ids of its goods lines were frozen with it and travel with it.
@@ -232,6 +234,10 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
         invoiceInstalmentOf(JsonReader(row, context: 'invoice_match_payments'), timezone: timezone),
     ]);
   }
+
+  @override
+  Future<InvoiceSteps> fetchInvoiceSteps({required String workspaceId, required String customerId}) =>
+      readInvoiceSteps(_client, workspaceId, customerId);
 
   @override
   Future<List<ReminderEvidence>> fetchReminderEvidence(String invoiceId) async {

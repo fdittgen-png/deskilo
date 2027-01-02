@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/invoice_queries.dart';
+import 'package:deskilo/features/money/domain/invoice_steps.dart';
 import 'package:deskilo/features/money/domain/reminder_evidence.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
@@ -111,6 +112,31 @@ class DemoInvoiceQueries implements InvoiceQueries {
   Future<Map<String, List<TaxPointPayment>>> fetchInvoiceInstalments(
     String workspaceId,
   ) async => demoInvoiceInstalments(_m);
+
+  /// The confirmed payments and the reminders of the member's invoices, as the server tells them.
+  @override
+  Future<InvoiceSteps> fetchInvoiceSteps({required String workspaceId, required String customerId}) async {
+    final mine = {
+      for (final i in _m.invoices)
+        // what a credit note gave back is no payment of the customer
+        if (i.memberId == customerId && i.creditOfInvoiceId == null) i.id,
+    };
+    return InvoiceSteps(
+      payments: {
+        for (final MapEntry(key: id, value: match) in _m.invoiceMatchesStore.entries)
+          if (mine.contains(id))
+            id: [
+              // an invoice paid at once keeps no row beside its match
+              for (final p in _m.invoiceMatchPaymentsStore[id] ?? [match])
+                if (!p.pending) TaxPointPayment(p.matchedAt, p.paidCents),
+            ],
+      },
+      reminders: {
+        for (final MapEntry(key: id, value: days) in _m.invoiceReminders.entries)
+          if (mine.contains(id)) id: [...days]..sort(),
+      },
+    );
+  }
 
   /// #1922 — the demo sends by hand only, and its share sheet always
   /// completes: every reminder is the sender's declaration.

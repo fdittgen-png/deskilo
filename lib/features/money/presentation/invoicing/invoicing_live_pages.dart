@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../application/payment_candidates.dart';
 import '../../application/receivables.dart';
@@ -76,6 +77,7 @@ class LiveCustomerPage extends ConsumerWidget {
     final now = _now(ref);
     final known = unassignedMoneyKnown(ref.watch(unassignedMoneyProvider));
     final payments = known?.paymentsOf[customerId] ?? const <PaymentLeft>[];
+    final steps = ref.watch(customerStepsProvider(customerId));
     final name =
         (now.receivables ?? const <Receivable>[])
             .where((r) => r.customerId == customerId)
@@ -107,6 +109,16 @@ class LiveCustomerPage extends ConsumerWidget {
           ? null
           : ref.watch(customerStatementProvider(customerId)).value,
       payments: payments,
+      ledgerCurrency: ref.watch(invoicingBusinessProvider).currency,
+      steps: steps.value,
+      storyNotice: steps.hasError
+          ? ReadFailureBanner(
+              key: const ValueKey('customer-page-story-unread'),
+              error: steps.error!,
+              onRetry: () => ref.invalidate(customerStepsProvider(customerId)),
+            )
+          : null,
+      dayOf: ref.watch(invoicingBusinessProvider).dayOf,
       onAssign: (payment) => showAssignPayment(
         context,
         paymentId: payment.id,

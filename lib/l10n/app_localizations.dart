@@ -24533,6 +24533,30 @@ abstract class AppLocalizations {
   /// **'Invoice {number} paid'**
   String customerStoryPaid(String number);
 
+  /// History of a customer: one payment on an invoice, a part of it or not. The amount arrives formatted; the day stands beside the line.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of {amount} for invoice {number}'**
+  String customerStoryPayment(String amount, String number);
+
+  /// History of a customer: the part of a payment that is assigned to no invoice yet. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of {amount}, not assigned to an invoice yet'**
+  String customerStoryPaymentFree(String amount);
+
+  /// History of a customer: the payment that paid the rest of an invoice. The amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of {amount}: invoice {number} is now paid'**
+  String customerStoryPaymentLast(String amount, String number);
+
+  /// History of a customer: one reminder for an invoice; level 1 is the first one.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder {level} for invoice {number}'**
+  String customerStoryReminder(int level, String number);
+
   /// #3587 R1-g: the customer page (customerStoryReminders)
   ///
   /// In en, this message translates to:

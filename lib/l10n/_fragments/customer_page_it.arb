@@ -8,8 +8,12 @@
   "customerPageStory": "Storia",
   "customerStoryIssued": "Fattura {number} emessa",
   "customerStoryPaid": "Fattura {number} pagata",
+  "customerStoryPayment": "Pagamento di {amount} per la fattura {number}",
+  "customerStoryPaymentLast": "Pagamento di {amount}: la fattura {number} è ora pagata",
+  "customerStoryPaymentFree": "Pagamento di {amount}, non ancora assegnato a una fattura",
   "customerStoryDeclared": "Dice di aver pagato la fattura {number}",
   "customerStoryReminders": "{count, plural, one{Sollecito condiviso per {number}} other{{count} solleciti condivisi per {number}}}",
+  "customerStoryReminder": "Sollecito {level} per la fattura {number}",
   "customerStoryNow": "Adesso: {words}",
   "customerPageMatch": "Abbina il pagamento"
 }

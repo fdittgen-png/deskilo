@@ -23,13 +23,15 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/kit/split_bar.dart';
 import '../../../../core/ui/kit/status_chip.dart';
-import '../../../../core/ui/kit/story.dart';
 import '../../../../core/ui/kit/two_line_row.dart';
+import '../../application/customer_history.dart';
 import '../../application/payment_candidates.dart';
 import '../../application/receivables.dart';
 import '../../application/receivables_answers.dart';
 import '../../domain/customer_statement.dart';
 import '../../domain/invoice_due.dart';
+import '../../domain/invoice_steps.dart';
+import 'customer_story.dart';
 import 'invoicing_dates.dart';
 import 'invoicing_words.dart';
 
@@ -44,6 +46,10 @@ class CustomerPage extends StatelessWidget {
     required this.onAction,
     this.statement,
     this.payments = const [],
+    this.ledgerCurrency = '',
+    this.steps,
+    this.storyNotice,
+    this.dayOf,
     this.onAssign,
     this.onStatement,
     this.onStatementPeriod,
@@ -82,6 +88,18 @@ class CustomerPage extends StatelessWidget {
   /// that waits for an approval has none either: it is only in the amount.
   final List<PaymentLeft> payments;
   final ValueChanged<PaymentLeft>? onAssign;
+
+  /// The currency [payments] are in.
+  final String ledgerCurrency;
+
+  /// The payments and the reminders of the customer's invoices, one by one; null while they are not read.
+  final InvoiceSteps? steps;
+
+  /// A line over the history: that its payments and reminders could not be read.
+  final Widget? storyNotice;
+
+  /// The day of an instant at the business.
+  final DateTime Function(DateTime instant)? dayOf;
 
   /// #3673 — prints the customer's statement of account; null, no button.
   /// #3614 — set when the page stands beside the list: its close button.
@@ -175,6 +193,7 @@ class CustomerPage extends StatelessWidget {
                 const SizedBox(height: AppSpacing.md),
                 KitLabel(l.customerPageStory),
                 const SizedBox(height: AppSpacing.sm),
+                if (storyNotice case final note?) ...[note, const SizedBox(height: AppSpacing.sm)],
                 _story(context, mine, row),
               ],
             ),
@@ -414,7 +433,7 @@ class CustomerPage extends StatelessWidget {
     );
   }
 
-  /// Dated lines of what happened, the latest first, and where it stands now.
+  /// What happened with its days, and where it stands now.
   Widget _story(
     BuildContext context,
     List<Receivable> mine,
@@ -422,41 +441,6 @@ class CustomerPage extends StatelessWidget {
   ) {
     final l = context.l10n;
     final format = appFormatOf(context);
-    String day(DateTime d) => invoicingDay(format, d, today);
-    final events = <(DateTime, StoryLine)>[
-      for (final r in mine) ...[
-        (
-          r.issuedOn,
-          (
-            text: r.isCreditNote
-                ? l.creditStoryCredited(
-                    r.number,
-                    format.moneyIn(r.currency).formatMinor(r.totalMinor),
-                  )
-                : l.customerStoryIssued(r.number),
-            when: day(r.issuedOn),
-          ),
-        ),
-        if (r.remindersSent > 0)
-          (
-            r.dueOn ?? r.issuedOn,
-            (
-              text: l.customerStoryReminders(r.remindersSent, r.number),
-              when: '',
-            ),
-          ),
-        if (r.paymentDeclared && r.declaredOn != null)
-          (
-            r.declaredOn!,
-            (text: l.customerStoryDeclared(r.number), when: day(r.declaredOn!)),
-          ),
-        if (r.paidOn != null)
-          (
-            r.paidOn!,
-            (text: l.customerStoryPaid(r.number), when: day(r.paidOn!)),
-          ),
-      ],
-    ]..sort((a, b) => a.$1.compareTo(b.$1));
     final String standing;
     if (row == null) {
       standing = l.customerPageNothingOwed;
@@ -471,12 +455,10 @@ class CustomerPage extends StatelessWidget {
         today,
       );
     }
-    return KitCard(
-      key: const ValueKey('customer-page-story'),
-      child: Story(
-        lines: [for (final e in events) e.$2],
-        now: (text: l.customerStoryNow(standing), when: ''),
-      ),
+    return CustomerStory(
+      steps: customerStepsOf(mine, steps: steps, free: payments, ledgerCurrency: ledgerCurrency, dayOf: dayOf),
+      today: today,
+      standing: standing,
     );
   }
 }

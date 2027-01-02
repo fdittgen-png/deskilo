@@ -1736,6 +1736,7 @@ const Set<String> uiKeys = {
   'customer-page-statement',
   'customer-page-statement-period',
   'customer-page-story',
+  'customer-page-story-unread',
   'customer-page-unreadable',
   'customer-pick-new',
   'customer-pick-search',

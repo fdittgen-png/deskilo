@@ -8,8 +8,12 @@
   "customerPageStory": "Historial",
   "customerStoryIssued": "Factura {number} emitida",
   "customerStoryPaid": "Factura {number} pagada",
+  "customerStoryPayment": "Pago de {amount} de la factura {number}",
+  "customerStoryPaymentLast": "Pago de {amount}: la factura {number} ya está pagada",
+  "customerStoryPaymentFree": "Pago de {amount}, aún sin asignar a una factura",
   "customerStoryDeclared": "Dice haber pagado la factura {number}",
   "customerStoryReminders": "{count, plural, one{Recordatorio compartido para {number}} other{{count} recordatorios compartidos para {number}}}",
+  "customerStoryReminder": "Recordatorio {level} de la factura {number}",
   "customerStoryNow": "Ahora: {words}",
   "customerPageMatch": "Conciliar el pago"
 }

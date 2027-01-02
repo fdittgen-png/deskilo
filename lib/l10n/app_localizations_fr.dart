@@ -17007,6 +17007,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String customerStoryPayment(String amount, String number) {
+    return 'Paiement de $amount pour la facture $number';
+  }
+
+  @override
+  String customerStoryPaymentFree(String amount) {
+    return 'Paiement de $amount, pas encore affecté à une facture';
+  }
+
+  @override
+  String customerStoryPaymentLast(String amount, String number) {
+    return 'Paiement de $amount : la facture $number est maintenant payée';
+  }
+
+  @override
+  String customerStoryReminder(int level, String number) {
+    return 'Relance $level pour la facture $number';
+  }
+
+  @override
   String customerStoryReminders(int count, String number) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

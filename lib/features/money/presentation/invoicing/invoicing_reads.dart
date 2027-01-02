@@ -14,6 +14,7 @@ import '../../domain/customer_statement.dart';
 import '../../domain/dunning.dart';
 import '../../domain/invoice_commands.dart';
 import '../../domain/invoice_queries.dart' show ReceiptDay;
+import '../../domain/invoice_steps.dart';
 import '../../providers/bank_statement_providers.dart'
     show WorkspaceFeature, enabledFeaturesSyncProvider;
 import '../../providers/billing_run_overview_providers.dart';
@@ -204,6 +205,17 @@ final customerStatementProvider = FutureProvider.autoDispose
       await matches;
       return reader.read(business.id, customerId, today);
     }, name: 'customerStatementProvider');
+
+/// The payments and the reminders of one customer's invoices, one by one with their day. Read again after a payment or a
+/// reminder.
+final customerStepsProvider = FutureProvider.autoDispose.family<InvoiceSteps, String>((ref, customerId) {
+  ref
+    ..watch(invoiceMatchesProvider)
+    ..watch(invoiceRemindersProvider);
+  return ref
+      .watch(invoiceQueriesProvider)
+      .fetchInvoiceSteps(workspaceId: ref.watch(invoicingBusinessProvider).id, customerId: customerId);
+}, name: 'customerStepsProvider');
 
 /// The ways of paying the payment form of an invoice looks at for its proposal, the newest first.
 final paymentFormWaysProvider = Provider.autoDispose<List<String?>>((ref) => ref.watch(usedPaymentWaysProvider));
