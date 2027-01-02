@@ -45,12 +45,14 @@ all=$(for id in $runs; do
     | jq -c --arg run "$id" '. + {run: $run}'
 done | jq -s '.')
 
+# gh prints no log with colours in it unless it is told to (since version 2.108); an older one does not know the option.
+RAW=$("$GH" api --help 2>/dev/null | grep -o -e '--allow-escape-sequences' | head -1 || true)
 # The cache state of one code job, from its log: the SDK cache of
 # flutter-action and the pub cache of actions/cache (exact key, a
 # restore-key prefix, or nothing). `?` when the log could not be read.
 cache_state() {
   local log
-  log=$("$GH" api "repos/${REPO}/actions/jobs/$1/logs" 2>/dev/null) || { echo 'sdk:? pub:?'; return; }
+  log=$("$GH" api "repos/${REPO}/actions/jobs/$1/logs" $RAW 2>/dev/null) || { echo 'sdk:? pub:?'; return; }
   local sdk=miss pub=miss
   grep -q 'Cache hit for: flutter-' <<< "$log" && sdk=hit
   if grep -q 'Cache hit for: pub-' <<< "$log"; then pub=exact
