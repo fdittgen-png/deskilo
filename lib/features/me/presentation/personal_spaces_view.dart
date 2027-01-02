@@ -108,7 +108,11 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
     final linked = ref.watch(linkedServerSpacesProvider).value ?? const <LinkedServerSpaces>[]; // empty-ok: a server that did not answer says so among them
     // a place on a linked server is one of the person's like any other
     final some = loaded != null && !noSpaceAtAll(loaded, local, linked);
-    final count = loaded == null ? 0 : _countOf(personalSpaceRows(loaded, local), linked);
+    final every = loaded == null ? const <PersonalSpaceRow>[] : personalSpaceRows(loaded, local);
+    // the page says how many places the person has; one they left is found when looking, so a search counts among all
+    final count = _narrowed
+        ? _countOf(every, linked)
+        : _countOf([for (final row in every) if (!row.left) row], linkedPlaces(linked, present: true));
     final shown = loaded == null || !_narrowed
         ? count
         : _countOf(
@@ -329,7 +333,20 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
             ],
           ),
         ),
-      ..._groups(rows, personalSpaceRows(loaded, local, prefs: prefs), prefs),
+      ..._groups([for (final row in rows) if (!row.left) row], personalSpaceRows(loaded, local, prefs: prefs), prefs),
+      if ([for (final row in rows) if (row.left) row] case final past when past.isNotEmpty)
+        MePlacesGroup(
+          group: (id: MePlacesGroup.pastId, rows: past),
+          prefs: prefs,
+          beside: _beside,
+          hold: false,
+          place: (row) => MePlace(
+            row: row,
+            prefs: prefs,
+            hosted: past.any((row) => row.main.host == PersonalSpaceHost.elsewhere),
+            where: true,
+          ),
+        ),
       if (elsewhere.isNotEmpty) LinkedSpacesSection(servers: elsewhere, beside: _beside),
       if (showVisits) const MyVisitsSection(),
       if (examples.isNotEmpty) MeExamplePlaces(places: examples, beside: _beside),

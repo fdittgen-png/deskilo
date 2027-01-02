@@ -21,7 +21,10 @@ enum ProfilePurpose {
 
   /// #3278 — the birthday: the person, `viewPersonalData` and `managePrivacy`
   /// holders only, never an invoicing clerk (a group of its own).
-  birthday('birthday');
+  birthday('birthday'),
+
+  /// Who has left the business: the name alone, for those who manage its members.
+  nameOnly('name');
 
   const ProfilePurpose(this.wire);
 
@@ -40,6 +43,7 @@ const Map<ProfilePurpose, List<String>> profilePurposeFields = {
     'whatsapp',
     'status_text',
     'last_seen_at',
+    'never_seen',
   ],
   ProfilePurpose.operational: [
     PersonalInfo.keyCourtesy,
@@ -59,6 +63,7 @@ const Map<ProfilePurpose, List<String>> profilePurposeFields = {
     'preferred_locale',
   ],
   ProfilePurpose.birthday: ['birthday'],
+  ProfilePurpose.nameOnly: ['display_name'],
 };
 
 /// The purposes one projection row was granted: listed in `purposes` AND
@@ -73,6 +78,14 @@ Set<ProfilePurpose> projectionPurposes(Map<String, dynamic> row) {
     for (final purpose in ProfilePurpose.values)
       if (listed.contains(purpose.wire) && row[purpose.wire] is Map) purpose,
   };
+}
+
+/// The name lists write for one `member_profiles` row: the structured name for whoever may read it, since lists feed
+/// documents; else the name the person shows. Empty when the row carries none.
+String nameFromProjection(Map<String, dynamic> row) {
+  final profile = profileFromProjection(row);
+  final full = [profile.identity.firstName.trim(), profile.identity.lastName.trim().toUpperCase()].where((s) => s.isNotEmpty).join(' ');
+  return full.isNotEmpty ? full : profile.displayName;
 }
 
 /// One `member_profiles` row as a [Profile]. Fields of a purpose the

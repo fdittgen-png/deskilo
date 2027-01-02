@@ -7,11 +7,13 @@ import '../domain/my_spaces.dart';
 import '../domain/space_pairs.dart';
 import 'personal_spaces_view.dart';
 
-/// [servers] with the places [query] and [filter] let through; both sides of a business stay together.
+/// [servers] with the places [query] and [filter] let through; both sides of a business stay together. With [present] the places
+/// the person has left are not among them.
 List<LinkedServerSpaces> linkedPlaces(
   List<LinkedServerSpaces> servers, {
   String query = '',
   PersonalSpaceFilter filter = PersonalSpaceFilter.all,
+  bool present = false,
 }) {
   final needle = foldForSearch(query.trim());
   bool shown(LinkedSpace place) =>
@@ -21,6 +23,7 @@ List<LinkedServerSpaces> linkedPlaces(
         PersonalSpaceFilter.requests => place.standing == MySpaceStanding.pending,
         PersonalSpaceFilter.history => place.standing == MySpaceStanding.left,
       } &&
+      !(present && place.standing == MySpaceStanding.left) &&
       (needle.isEmpty || foldForSearch(place.name).contains(needle));
   return [
     for (final server in servers)

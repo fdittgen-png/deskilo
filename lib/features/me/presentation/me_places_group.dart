@@ -38,6 +38,9 @@ class MePlacesGroup extends ConsumerWidget {
     this.others = false,
   });
 
+  /// The group of the places the person has left: it stands last, and nothing is carried out of it or onto it.
+  static const String pastId = 'past';
+
   final PersonalSpaceGroup group;
 
   /// The person's layout as the page read it.
@@ -65,13 +68,14 @@ class MePlacesGroup extends ConsumerWidget {
     final notifier = ref.read(spacePrefsProvider.notifier);
     final (:id, :rows) = group;
     final folded = prefs.folded.contains(id), house = organisation, tokens = MeTokens.of(context);
+    final past = house == null && id == pastId;
     final places = [
       // they arrive one after the other the first time
       for (final (i, row) in rows.indexed)
         MeStagger(
           key: ValueKey('me-stagger-${row.key}'),
           index: i,
-          child: house == null ? _carried(row, tokens) : place(row),
+          child: house == null && !past ? _carried(row, tokens) : place(row),
         ),
     ];
     final content = Column(
@@ -79,7 +83,7 @@ class MePlacesGroup extends ConsumerWidget {
       children: [
         MeGroupHeader(
           id: id,
-          title: house?.name ?? MeSpaceGroupActions.nameOf(l10n, prefs, id),
+          title: past ? l10n.mySpacesFilterHistory : house?.name ?? MeSpaceGroupActions.nameOf(l10n, prefs, id),
           count: rows.length,
           folded: folded,
           own: prefs.groups.any((g) => g.id == id),
@@ -109,7 +113,7 @@ class MePlacesGroup extends ConsumerWidget {
         ],
       ],
     );
-    if (house != null) return KeyedSubtree(key: ValueKey('me-places-group-$id'), child: content);
+    if (house != null || past) return KeyedSubtree(key: ValueKey('me-places-group-$id'), child: content);
     return DragTarget<PersonalSpaceRow>(
       key: ValueKey('me-places-group-$id'),
       onWillAcceptWithDetails: (d) => personalSpaceGroupOf(d.data, prefs) != id,

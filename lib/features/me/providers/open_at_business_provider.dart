@@ -35,7 +35,7 @@ final openAtBusinessProvider = FutureProvider.autoDispose
           : MyReservationsWindow.fromToday(now, defaultDays: limits.maxDays, maxDays: limits.maxDays);
 
       /// The booked places and sessions; null where no source holds the business or one of the two reads failed.
-      Future<CountedThings?> places() async {
+      Future<({CountedThings places, DateTime? last})?> places() async {
         if (window == null) return null;
         final source = (await sourcesAnswer)
             .where((s) => s.hostedHere && s.workspaceIds.contains(workspaceId))
@@ -51,11 +51,14 @@ final openAtBusinessProvider = FutureProvider.autoDispose
             if (r.workspaceId == workspaceId &&
                 r.endsAt.isAfter(now) &&
                 (r.status == ReservationStatus.reserved || r.status == ReservationStatus.checkedIn))
-              r.id,
+              r.startsAt,
           for (final s in classes.items)
-            if (s.workspaceId == workspaceId && s.endsAt.isAfter(now) && s.state.confirmed) s.id,
+            if (s.workspaceId == workspaceId && s.endsAt.isAfter(now) && s.state.confirmed) s.startsAt,
         ];
-        return (count: ahead.length, more: seats.hasMore || classes.hasMore);
+        return (
+          places: (count: ahead.length, more: seats.hasMore || classes.hasMore),
+          last: ahead.fold<DateTime?>(null, (last, at) => last == null || at.isAfter(last) ? at : last)?.toLocal(),
+        );
       }
 
       final (booked, owed) = await (
@@ -63,8 +66,9 @@ final openAtBusinessProvider = FutureProvider.autoDispose
         _known('the open invoices', () => bounded(openInvoicesAt(workspaceId))),
       ).wait;
       return OpenAtBusiness(
-        places: booked,
-        until: window?.lastDay,
+        places: booked?.places,
+        // where nothing is booked, the last day that was asked for
+        until: booked?.last ?? window?.lastDay,
         invoices: owed,
       );
     }, name: 'openAtBusinessProvider');

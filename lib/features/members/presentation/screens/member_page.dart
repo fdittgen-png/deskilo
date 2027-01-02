@@ -254,6 +254,7 @@ class _MemberPageBody extends ConsumerWidget {
                 statusText: profile?.statusText ?? '',
                 presence: presence,
                 now: now,
+                neverSeen: profile?.neverSeen ?? false,
               ),
               // #4069 — who they are and their status, then what the
               // reader may do, then the money; the bookings after.
