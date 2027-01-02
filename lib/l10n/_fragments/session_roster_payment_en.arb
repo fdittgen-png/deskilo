@@ -99,7 +99,7 @@
   "@rosterUsePass": {
     "description": "the roster: takes the class from a pass the person holds"
   },
-  "rosterCharge": "Charge this class",
+  "rosterCharge": "Make the invoice",
   "@rosterCharge": {
     "description": "the roster: issues an invoice of this one class"
   },

@@ -62247,7 +62247,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rosterCharge => 'Facturer cette séance';
+  String get rosterCharge => 'Établir la facture';
 
   @override
   String rosterCharged(String person, String number, String amount) {

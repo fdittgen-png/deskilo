@@ -62063,7 +62063,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get rosterCharge => 'Addebita questa lezione';
+  String get rosterCharge => 'Emetti la fattura';
 
   @override
   String rosterCharged(String person, String number, String amount) {

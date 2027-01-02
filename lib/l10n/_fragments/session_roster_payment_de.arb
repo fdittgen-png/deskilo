@@ -14,7 +14,7 @@
   "rosterPaidOther": "Bezahlt",
   "rosterPaymentActions": "Bezahlung von {person}",
   "rosterUsePass": "Karte verwenden",
-  "rosterCharge": "Diese Stunde berechnen",
+  "rosterCharge": "Rechnung ausstellen",
   "rosterPassUsed": "{person}: Die Karte hat diese Stunde bezahlt.",
   "rosterCharged": "{person}: Rechnung {number} ausgestellt, {amount}.",
   "rosterPassSoldPays": "Karte an {person} verkauft. Sobald die Rechnung bezahlt ist, wählen Sie „Karte verwenden“, um diese Stunde zu bezahlen.",

@@ -62160,7 +62160,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get rosterCharge => 'Diese Stunde berechnen';
+  String get rosterCharge => 'Rechnung ausstellen';
 
   @override
   String rosterCharged(String person, String number, String amount) {

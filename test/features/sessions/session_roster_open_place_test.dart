@@ -215,8 +215,8 @@ void main() {
     final handle = tester.ensureSemantics();
     final s = await _pump(tester, size: _wide);
     final walter = _bookingOf(s, 'walter');
-    expect(find.bySemanticsLabel('Charge this class, Walter Pohl'), findsOneWidget);
-    Focus.of(tester.element(find.text('Charge this class'))).requestFocus();
+    expect(find.bySemanticsLabel('Make the invoice, Walter Pohl'), findsOneWidget);
+    Focus.of(tester.element(find.text('Make the invoice'))).requestFocus();
     await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();

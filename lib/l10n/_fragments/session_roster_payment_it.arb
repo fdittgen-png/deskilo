@@ -14,7 +14,7 @@
   "rosterPaidOther": "Pagato",
   "rosterPaymentActions": "Pagamento di {person}",
   "rosterUsePass": "Usa una tessera",
-  "rosterCharge": "Addebita questa lezione",
+  "rosterCharge": "Emetti la fattura",
   "rosterPassUsed": "{person}: la tessera ha pagato questa lezione.",
   "rosterCharged": "{person}: fattura {number} emessa, {amount}.",
   "rosterPassSoldPays": "Tessera venduta a {person}. Quando la fattura è pagata, scelga «Usa una tessera» per pagare questa lezione.",

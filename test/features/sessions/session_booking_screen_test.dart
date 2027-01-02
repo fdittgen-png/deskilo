@@ -5,8 +5,11 @@
 // words; the classes narrow by class and level; the address opens a day or a class; and every width shows it whole.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/seed/demo_session_facts.dart' show demoSessionCancelHours;
+import 'package:deskilo/features/sessions/domain/appointment_terms.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
+import 'package:deskilo/features/sessions/providers/session_booking_providers.dart' show upcomingSessionsProvider;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -115,6 +118,34 @@ void main() {
     await tapSeen(tester, find.byKey(const ValueKey('session-cancel-confirm')));
     expect(find.text('Cancelled in time.'), findsOneWidget);
     expect(await placesHeld(tester, book), isNot(contains('yoga-2')));
+  });
+
+  testWidgets('an appointment says before it is cancelled what happens to the deposit, as the server decides it', (tester) async {
+    final book = await pumpClassesToBook(tester, query: '?day=2026-05-15');
+    final classes = await book.upcoming('ws-1', from: kTestNow, to: kTestNow.add(const Duration(days: 14)));
+    final was = classes.firstWhere((s) => s.id == 'demo-session-yoga-2');
+    book
+      ..put(
+        BookableSession(
+          id: was.id,
+          serviceId: was.serviceId,
+          serviceName: was.serviceName,
+          practitionerId: was.practitionerId,
+          startsAt: was.startsAt,
+          endsAt: was.endsAt,
+          capacity: was.capacity,
+          taken: was.taken,
+          appointment: true,
+        ),
+      )
+      ..cancelTermsNow = (_, _, {required late, required price}) async =>
+          const CancelTerms(currency: 'EUR', depositMinor: 1500, arrhes: true);
+    ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(upcomingSessionsProvider);
+    await tester.pumpAndSettle();
+    await tapSeen(tester, classAct('cancel', 'yoga-2'));
+    expect(find.textContaining('are given back: the free cancellation is not over yet'), findsOneWidget);
+    await tapSeen(tester, find.byKey(const ValueKey('session-cancel-keep')));
+    expect(await placesHeld(tester, book), contains('yoga-2'), reason: 'reading what it costs cancels nothing');
   });
 
   testWidgets('after the free cancellation the question says what it may cost', (tester) async {

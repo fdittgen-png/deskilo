@@ -88,7 +88,7 @@ void main() {
       ];
       expect((owed.length, owed.fold(0, (a, b) => a + b)), (unpaid.length, 15400));
       expect(owed, hasLength(12));
-      expect(find.text('13 class or course places open, £244.00'), findsOneWidget);
+      expect(find.text('13 classes, courses or appointments open, £244.00'), findsOneWidget);
       expect(
         {
           for (final o in await container.read(

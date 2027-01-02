@@ -14,7 +14,7 @@
   "rosterPaidOther": "Réglé",
   "rosterPaymentActions": "Règlement de {person}",
   "rosterUsePass": "Utiliser une carte",
-  "rosterCharge": "Facturer cette séance",
+  "rosterCharge": "Établir la facture",
   "rosterPassUsed": "{person} : la carte a réglé cette séance.",
   "rosterCharged": "{person} : facture {number} émise, {amount}.",
   "rosterPassSoldPays": "Carte vendue à {person}. Une fois sa facture réglée, choisissez « Utiliser une carte » pour régler cette séance.",

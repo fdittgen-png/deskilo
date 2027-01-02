@@ -92693,7 +92693,7 @@ abstract class AppLocalizations {
   /// the roster: issues an invoice of this one class
   ///
   /// In en, this message translates to:
-  /// **'Charge this class'**
+  /// **'Make the invoice'**
   String get rosterCharge;
 
   /// after an open place was charged; amount arrives formatted with its currency; number is the reference printed on the invoice

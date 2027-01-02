@@ -186,7 +186,16 @@ class BusinessClassActs implements ClassActs {
 
   String _spoken(ClassOffer offer) => classSpokenName(context.l10n, businessClockFormatOf(context), offer);
 
-  /// A late cancellation says what it may cost, one in time which class it frees, leaving the list that the person's turn is
+  /// The question about the class [spoken]: late, what it may cost; waiting, that the turn is given up; of a course, that
+  /// only this date is.
+  String _cancelBody(String spoken, {required bool late, required bool waiting, required bool inCourse}) {
+    final l10n = context.l10n;
+    if (late) return '$spoken\n\n${l10n.sessionBookingLateBody}';
+    if (waiting) return l10n.sessionBookingLeaveBody(spoken);
+    return [l10n.sessionBookingCancelBody(spoken), if (inCourse) l10n.courseEvening].join('\n\n');
+  }
+
+  /// An appointment's cancellation says what it does to a deposit or to the price. A late cancellation of a class says what it may cost, one in time which class it frees, leaving the list that the person's turn is
   /// given up. One date of a course the person is in never costs anything by itself.
   Future<void> _cancel(ClassOffer offer) async {
     final l10n = context.l10n, booking = offer.mine!, spoken = _spoken(offer);
@@ -212,11 +221,7 @@ class BusinessClassActs implements ClassActs {
         content: Text(
           told
               ? [l10n.sessionBookingCancelBody(spoken), ...money].join('\n\n')
-              : late
-              ? '$spoken\n\n${l10n.sessionBookingLateBody}'
-              : waiting
-              ? l10n.sessionBookingLeaveBody(spoken)
-              : [l10n.sessionBookingCancelBody(spoken), if (inCourse) l10n.courseEvening].join('\n\n'),
+              : _cancelBody(spoken, late: late, waiting: waiting, inCourse: inCourse),
         ),
         actions: [
           TextButton(

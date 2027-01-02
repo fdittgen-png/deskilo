@@ -61566,7 +61566,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rosterCharge => 'Charge this class';
+  String get rosterCharge => 'Make the invoice';
 
   @override
   String rosterCharged(String person, String number, String amount) {

@@ -30593,7 +30593,7 @@
   },
   "rosterCancelledOwedTitle": "Annulé tardivement",
   "rosterCannotInvoice": "Cette séance ne peut pas encore être facturée. Il manque : {what}.",
-  "rosterCharge": "Facturer cette séance",
+  "rosterCharge": "Établir la facture",
   "rosterCharged": "{person} : facture {number} émise, {amount}.",
   "rosterCourseCannotInvoice": "Ce cycle ne peut pas encore être facturé. Il manque : {what}.",
   "rosterCourseCharge": "Facturer ce cycle",

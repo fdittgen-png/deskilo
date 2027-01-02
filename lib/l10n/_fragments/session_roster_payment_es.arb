@@ -14,7 +14,7 @@
   "rosterPaidOther": "Pagado",
   "rosterPaymentActions": "Pago de {person}",
   "rosterUsePass": "Usar un bono",
-  "rosterCharge": "Cobrar esta clase",
+  "rosterCharge": "Emitir la factura",
   "rosterPassUsed": "{person}: el bono ha pagado esta clase.",
   "rosterCharged": "{person}: factura {number} emitida, {amount}.",
   "rosterPassSoldPays": "Bono vendido a {person}. Cuando la factura esté pagada, elija «Usar un bono» para pagar esta clase.",

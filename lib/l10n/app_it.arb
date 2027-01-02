@@ -30593,7 +30593,7 @@
   },
   "rosterCancelledOwedTitle": "Annullato in ritardo",
   "rosterCannotInvoice": "Questa lezione non può ancora essere fatturata. Manca: {what}.",
-  "rosterCharge": "Addebita questa lezione",
+  "rosterCharge": "Emetti la fattura",
   "rosterCharged": "{person}: fattura {number} emessa, {amount}.",
   "rosterCourseCannotInvoice": "Questo corso non può ancora essere fatturato. Manca: {what}.",
   "rosterCourseCharge": "Addebita questo corso",
