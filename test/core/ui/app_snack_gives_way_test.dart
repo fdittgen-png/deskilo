@@ -65,6 +65,14 @@ void main() {
     });
   }
 
+  testWidgets('a failure stays when a sheet opens by itself after it', (tester) async {
+    final router = await _pump(tester);
+    AppSnack.error(_at(router), 'not remembered');
+    await tester.pumpAndSettle();
+    await openSheet(tester, router);
+    expect(find.text('not remembered'), findsOneWidget);
+  });
+
   testWidgets('a message raised with the way to another page is read there', (tester) async {
     final router = await _pump(tester);
     AppSnack.success(_at(router), 'saved');

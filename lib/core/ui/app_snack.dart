@@ -54,10 +54,10 @@ typedef _Look = ({
 /// way out (`wayOut`) waits until the person follows it, closes it, or the
 /// next notice takes its place. A notice belongs to its page: it goes when the
 /// person opens another, and when a dialog or a sheet opens over the page, whose
-/// buttons it would cover. One that offers an [UndoAction] stays in both cases, and a
-/// refusal with its way out goes with its page only if it says so (`ofPage`).
-/// A bar that comes in at the end of
-/// the page while a notice stands there goes under it: the notice moves up.
+/// buttons it would cover. A failure stays there until it was read: a dialog may open by itself right
+/// after it. One that offers an [UndoAction] stays in both cases, and a refusal with its
+/// way out goes with its page only if it says so (`ofPage`).
+/// A bar that comes in at the end of the page while a notice stands there goes under it: the notice moves up.
 abstract final class AppSnack {
   /// The notice of each messenger that waits for the person, so that the next
   /// one replaces it instead of queuing behind it for ever.
@@ -113,6 +113,7 @@ abstract final class AppSnack {
       replace: replace,
       actions: [?action],
       wayOut: wayOut,
+      failure: true,
     );
     if (wayOut?.ofPage ?? false) _goesWithPage(context, notice);
   }
@@ -172,7 +173,7 @@ abstract final class AppSnack {
   static void clear(BuildContext context) =>
       ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
 
-  /// Shows [text] with [actions], in the order they stand, or with [wayOut].
+  /// Shows [text] with [actions], in the order they stand, or with [wayOut]. [failure]: it says that something failed.
   static _Notice _show(
     BuildContext context,
     String text, {
@@ -180,6 +181,7 @@ abstract final class AppSnack {
     required bool replace,
     List<SnackBarAction> actions = const [],
     RefusalAction? wayOut,
+    bool failure = false,
   }) {
     assert(actions.isEmpty || wayOut == null, 'a way out is the only button of its notice');
     final messenger = ScaffoldMessenger.of(context);
@@ -209,6 +211,7 @@ abstract final class AppSnack {
       messenger,
       waits: waits,
       undo: actions.any((action) => action is UndoAction),
+      failure: failure,
       above: (bar) => SnackBar(
         persist: waits,
         onVisible: () => notice.seen = true,
@@ -240,10 +243,10 @@ abstract final class AppSnack {
     });
   }
 
-  /// A dialog or a sheet opens over the page: the notices that stand there make room for its buttons.
+  /// A dialog or a sheet opens over the page: the notices that stand there make room for its buttons, except a failure.
   static void _giveWay() {
     for (final notice in _standing) {
-      if (notice.seen && !notice.waits && !notice.undo) _takeAway(notice);
+      if (notice.seen && !notice.waits && !notice.undo && !notice.failure) _takeAway(notice);
     }
   }
 
@@ -331,7 +334,7 @@ abstract final class AppSnack {
 
 /// A notice from when it is raised until it closes.
 class _Notice {
-  _Notice(this.messenger, {required this.waits, required this.undo, required this.above});
+  _Notice(this.messenger, {required this.waits, required this.undo, required this.failure, required this.above});
 
   final ScaffoldMessengerState messenger;
 
@@ -340,6 +343,9 @@ class _Notice {
 
   /// Whether it offers to take back what was done.
   final bool undo;
+
+  /// Whether it says that something failed.
+  final bool failure;
 
   /// Whether it has come in before the eyes of the person; one that waits behind another has not.
   bool seen = false;

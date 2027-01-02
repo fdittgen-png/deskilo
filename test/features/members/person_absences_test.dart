@@ -42,6 +42,7 @@ void main() {
       await settle(t);
       await t.tap(_key('absence-report-send'));
       await settle(t);
+      expect(find.text('Mia Berg is reported away.'), findsOneWidget);
       final days = (from: kTestNow.subtract(const Duration(days: 2)), to: kTestNow.add(const Duration(days: 2)));
       final stored = (await kept.absences(space, from: days.from, to: days.to)).single;
       expect(stored.memberId, person);
@@ -51,7 +52,6 @@ void main() {
       await settle(t);
       expect(find.text('Mia Berg stays away longer'), findsWidgets);
       expect(find.textContaining('Your absence'), findsNothing);
-      expect(find.text('Mia Berg is reported away.'), findsOneWidget);
       Navigator.of(t.element(_key('absence-extend-send'))).pop();
       await settle(t);
       await t.tap(_key('absence-back-${stored.id}'));
