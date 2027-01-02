@@ -27,6 +27,7 @@ import '../../../../core/ui/qr_png.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/invite_uri.dart';
 import '../../providers/workspace_providers.dart';
+import '../widgets/code_change_question.dart';
 import '../widgets/invite_sheet.dart';
 
 /// Owner surface (#88): role-scoped invites. Every invite is bound to a
@@ -89,7 +90,11 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
-    if (!await _confirmCodeChange(context, workspace.inviteCode) || !context.mounted) return;
+    final goesOn = await showAppDialog<bool>(
+      context: context,
+      builder: (_) => CodeChangeQuestion(code: workspace.inviteCode),
+    );
+    if (goesOn != true || !context.mounted) return;
     final controller = TextEditingController(text: workspace.inviteCode);
     final code = await showAppDialog<String>(
       context: context,
@@ -340,33 +345,6 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
     );
   }
 }
-
-/// Asks before the ID [code] of the business is changed, naming what stops working with it; false when it stays.
-Future<bool> _confirmCodeChange(BuildContext context, String code) async =>
-    await showAppDialog<bool>(
-      context: context,
-      builder: (dialog) {
-        final l10n = dialog.l10n;
-        return AlertDialog(
-          scrollable: true,
-          title: Text(l10n.workspaceCodeEdit),
-          content: Text(l10n.workspaceCodeChangeEnds(code)),
-          actions: [
-            TextButton(
-              key: const ValueKey('workspace-code-change-cancel'),
-              onPressed: () => Navigator.of(dialog).pop(false),
-              child: Text(l10n.commonCancel),
-            ),
-            FilledButton(
-              key: const ValueKey('workspace-code-change-go'),
-              onPressed: () => Navigator.of(dialog).pop(true),
-              child: Text(l10n.workspaceCodeEdit),
-            ),
-          ],
-        );
-      },
-    ) ??
-    false;
 
 /// #4879 -- the code's QR code; in the Demo, whose code exists nowhere else, a sentence in its place: no QR code names
 /// a server with it.

@@ -433,38 +433,24 @@ void main() {
     },
   );
 
-  testWidgets(
-    'an invitation link opened from outside selects Join with the link '
-    'in the field, out of the location, and joins nothing',
-    (tester) async {
-      final repo = _Repo();
-      final router = await _pump(tester, repo);
-      await router.routeInformationProvider.didPushRouteInformation(
-        RouteInformation(
-          uri: Uri.parse('deskilo://join?role=user&code=GOODCODE22'),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(router.state.uri.toString(), '/onboarding?join=1');
-      expect(_field(tester), 'deskilo://join?role=user&code=GOODCODE22');
-      expect(repo.previewCalls + repo.joinByInvitationCalls, 0);
-    },
-  );
-
-  testWidgets(
-    'the web address of an invitation opens the same page with the same link',
-    (tester) async {
-      final repo = _Repo();
-      final router = await _pump(tester, repo);
-      await router.routeInformationProvider.didPushRouteInformation(
-        RouteInformation(uri: Uri.parse('/join?role=user&code=GOODCODE22')),
-      );
-      await tester.pumpAndSettle();
-      expect(router.state.uri.toString(), '/onboarding?join=1');
-      expect(_field(tester), 'deskilo://join?role=user&code=GOODCODE22');
-      expect(repo.previewCalls + repo.joinByInvitationCalls, 0);
-    },
-  );
+  // the link of the app, and the address of the web app an invitation holds
+  for (final address in ['deskilo://join', '/join']) {
+    testWidgets(
+      'an invitation opened from outside at $address selects Join with the '
+      'link in the field, out of the location, and joins nothing',
+      (tester) async {
+        final repo = _Repo();
+        final router = await _pump(tester, repo);
+        await router.routeInformationProvider.didPushRouteInformation(
+          RouteInformation(uri: Uri.parse('$address?role=user&code=GOODCODE22')),
+        );
+        await tester.pumpAndSettle();
+        expect(router.state.uri.toString(), '/onboarding?join=1');
+        expect(_field(tester), 'deskilo://join?role=user&code=GOODCODE22');
+        expect(repo.previewCalls + repo.joinByInvitationCalls, 0);
+      },
+    );
+  }
 
   for (final locale in ['en', 'fr', 'de', 'es', 'it']) {
     testWidgets('$locale: the review speaks the language', (tester) async {

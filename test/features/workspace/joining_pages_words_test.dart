@@ -4,6 +4,7 @@
 // inviting is the one filled button, and changing the code stands in the menu and asks first.
 import 'package:deskilo/features/workspace/presentation/screens/pending_approval_screen.dart';
 import 'package:deskilo/features/workspace/presentation/screens/workspace_code_screen.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/code_change_question.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -53,6 +54,7 @@ void main() {
     await pump(tester, const WorkspaceCodeScreen());
     final before = repo.workspaces.first.inviteCode;
     await askToChange(tester);
+    expect(find.byType(CodeChangeQuestion), findsOneWidget);
     expect(
       find.text(
         'Every printed QR code and every message sent so far with the ID $before stops working. '

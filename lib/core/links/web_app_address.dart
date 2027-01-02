@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The web address of the app, for a link that somebody opens in a browser.
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../backend/backend_config.dart';
@@ -9,6 +9,7 @@ import '../demo/demo_entry.dart';
 import '../instance/instance_builder.dart';
 
 /// The page of the browser the app runs in; null outside a browser.
+@visibleForTesting
 final browserPageProvider = Provider<Uri?>((ref) => kIsWeb ? Uri.base : null, name: 'browserPageProvider');
 
 /// Where the web app stands: in a browser the address the person uses it at, on a device the web address the sign-in of

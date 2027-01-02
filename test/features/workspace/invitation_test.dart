@@ -266,23 +266,22 @@ void main() {
       expect(tester.widget<AppSwitchRow>(toggle).value, isFalse,
           reason: 'production is opted INTO, never the default');
 
-      await tester.tap(toggle);
-      await tester.pumpAndSettle();
       // the invitation opens as a task: in the test window its buttons sit below the fold
-      await tester.ensureVisible(find.byKey(const ValueKey('invite-whatsapp')));
-      await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('invite-whatsapp')));
-      await tester.pumpAndSettle();
+      Future<void> press(String key) async {
+        await tester.ensureVisible(find.byKey(ValueKey(key)));
+        await tester.pump();
+        await tester.tap(find.byKey(ValueKey(key)));
+        await tester.pumpAndSettle();
+      }
+
+      await press('invite-also-prod');
+      await press('invite-whatsapp');
       expect(repo.mintedInvitations.single.alsoProd, isTrue);
 
       // the next person reaches production only when that is chosen again
-      await tester.ensureVisible(find.byKey(const ValueKey('invite-another')));
-      await tester.tap(find.byKey(const ValueKey('invite-another')));
-      await tester.pumpAndSettle();
+      await press('invite-another');
       expect(tester.widget<AppSwitchRow>(toggle).value, isFalse);
-      await tester.ensureVisible(find.byKey(const ValueKey('invite-make')));
-      await tester.tap(find.byKey(const ValueKey('invite-make')));
-      await tester.pumpAndSettle();
+      await press('invite-make');
       expect(repo.mintedInvitations, hasLength(2));
       expect(repo.mintedInvitations.last.alsoProd, isFalse);
     });

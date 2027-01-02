@@ -149,13 +149,11 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
   Future<MadeInvitation?> _invitation() async {
     if (_made case final made?) return made;
     if (_making) return null;
-    setState(() => _making = true);
+    _making = true;
     final made = await _mint();
+    _making = false;
     if (!mounted) return null;
-    setState(() {
-      _making = false;
-      _made = made;
-    });
+    setState(() => _made = made);
     // The code is made: closing the window loses nothing that was typed.
     if (made != null) TaskSession.maybeOf(context)?.completed();
     return made;
@@ -259,9 +257,19 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
     final problem = entry.extension.isNotEmpty && entry.isValidated
         ? context.l10n.phoneExtensionNoMessage
         : phoneProblemText(context.l10n, entry);
-    setState(() => _phoneError = problem);
+    _sayAboutPhone(problem);
     return problem == null ? entry : null;
   }
+
+  /// Shows [problem] at the phone number; null takes away what stood there.
+  void _sayAboutPhone(String? problem) => setState(() => _phoneError = problem);
+
+  /// Keeps what was chosen in the form; what is null stays as it is.
+  void _choose({bool? alsoProd, Set<String>? roleKeys, String? language}) => setState(() {
+    _alsoProd = alsoProd ?? _alsoProd;
+    _roleKeys = roleKeys ?? _roleKeys;
+    _language = language ?? _language;
+  });
 
   /// Opens another app with the message of the invitation; the window stays.
   Future<void> _send(
@@ -391,7 +399,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
           fieldKey: 'invite-phone',
           error: _phoneError,
           onChanged: () {
-            if (_phoneError != null) setState(() => _phoneError = null);
+            if (_phoneError != null) _sayAboutPhone(null);
           },
         ),
         if (canChooseEnvironments) ...[
@@ -399,7 +407,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
           AppSwitchRow(
             key: const ValueKey('invite-also-prod'),
             value: _alsoProd,
-            onChanged: (value) => setState(() => _alsoProd = value),
+            onChanged: (value) => _choose(alsoProd: value),
             title: l10n.inviteAlsoProdTitle,
             subtitle: l10n.inviteAlsoProdSubtitle,
           ),
@@ -408,7 +416,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
           InviteRolesPicker(
             key: const ValueKey('invite-roles-picker'),
             selected: _roleKeys,
-            onChanged: (keys) => setState(() => _roleKeys = keys),
+            onChanged: (keys) => _choose(roleKeys: keys),
           ),
         const SizedBox(height: AppSpacing.md),
         Text(
@@ -427,7 +435,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
               ),
           ],
           selected: selected,
-          onSelected: (language) => setState(() => _language = language),
+          onSelected: (language) => _choose(language: language),
         ),
     ];
   }
