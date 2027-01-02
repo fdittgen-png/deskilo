@@ -55,11 +55,12 @@ base class _Builds extends ProviderObserver {
 ///
 /// The orders with businesses on other servers are one more, read once for both sides. One asks for the owner whether the business has
 /// moved, which the app reads anyway to know its first page. What stopped outside DesKilo is one read for its six sources, and one
-/// more asks whether the person is an operator of the server, who alone is told of a refused message.
-const _requests = 57;
+/// more asks whether the person is an operator of the server, who alone is told of a refused message. The customers are one, read
+/// in France to say of how many nobody has stated whether they buy as a consumer or as a professional.
+const _requests = 58;
 
 /// The same where the server gives no figures of What needs you: each of the sixteen reads its own list.
-const _requestsByList = 72;
+const _requestsByList = 73;
 
 /// Asked twice for two different things: on which installation the person's own documents are at home, and on which one those of
 /// the open business are.
