@@ -4,11 +4,11 @@
 
 /// The structured name for whoever may read it, since lists feed documents; else the name the person shows; else, of somebody
 /// who has left, the name kept for those who manage the members. Empty when the row carries none.
-String memberNameOfRow(Map<String, dynamic> row) {
-  final listed = row['purposes'] as List<dynamic>? ?? const <dynamic>[];
-  Map<String, dynamic> group(String purpose) => switch (row[purpose]) {
-    final Map<dynamic, dynamic> read when listed.contains(purpose) => read.cast<String, dynamic>(),
-    _ => const <String, dynamic>{},
+String memberNameOfRow(Map<String, Object?> row) {
+  final listed = row['purposes'] as List<Object?>? ?? const [];
+  Map<String, Object?> group(String purpose) => switch (row[purpose]) {
+    final Map<Object?, Object?> read when listed.contains(purpose) => read.cast<String, Object?>(),
+    _ => const {},
   };
   final operational = group('operational');
   final first = (operational['first_name'] as String? ?? '').trim();
