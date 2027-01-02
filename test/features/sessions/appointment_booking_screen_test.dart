@@ -11,9 +11,11 @@ import 'package:deskilo/features/sessions/domain/appointments.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -67,7 +69,12 @@ class _Port implements AppointmentPort {
       String? practitionerId, required DateTime startsAt}) => throw UnimplementedError('this page books, it moves nothing');
 }
 
-Future<void> _pump(WidgetTester tester, _Port port, {Set<WorkspaceFeature>? features}) async {
+/// The app at 390 x 844 on the page [at]; null stays where the business opens.
+Future<void> _pump(WidgetTester tester, _Port port, {
+  Set<WorkspaceFeature>? features,
+  List<Override> more = const [],
+  String? at = '/sessions/book',
+}) async {
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -77,12 +84,14 @@ Future<void> _pump(WidgetTester tester, _Port port, {Set<WorkspaceFeature>? feat
         ...standardTestOverrides(),
         enabledFeaturesSyncProvider.overrideWithValue(features ?? WorkspaceFeature.values.toSet()),
         appointmentPortProvider.overrideWithValue(port),
+        ...more,
       ],
       child: const DeskiloApp(),
     ),
   );
   await tester.pumpAndSettle();
-  unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push('/sessions/book'));
+  if (at == null) return;
+  unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push(at));
   await tester.pumpAndSettle();
 }
 
@@ -115,6 +124,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(port.asked.last.startsAt, _later);
     expect(_key('appointment-confirm'), findsNothing, reason: 'booked: back on Classes');
+  });
+
+  testWidgets('a practice without classes: from the business to a free time in at most three taps', (tester) async {
+    await _pump(tester, _Port(), at: null, more: [
+      upcomingSessionsProvider.overrideWith((ref, _) async => const []),
+      // a client: they book, and read nothing of the practice
+      myPermissionsProvider.overrideWithValue({WorkspacePermission.makeReservations}),
+    ]);
+    var taps = 0;
+    Future<void> tap(Finder what) async {
+      taps++;
+      await tester.tap(what);
+      await tester.pumpAndSettle();
+    }
+
+    final entry = find.text('Classes');
+    if (entry.evaluate().isEmpty) await tap(find.byIcon(Icons.menu).first);
+    await tap(entry.last);
+    expect(find.textContaining('No class is planned'), findsNothing);
+    expect(find.text('Choose a service and the time that suits you.'), findsOneWidget);
+    await tap(find.widgetWithText(FilledButton, 'Book an appointment'));
+    expect(_keyStarting('appointment-time-'), findsWidgets);
+    expect(taps, lessThanOrEqualTo(3));
   });
 
   for (final scale in [1.0, 2.0]) {

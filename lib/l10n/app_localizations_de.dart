@@ -1779,6 +1779,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appointmentBooked => 'Ihr Termin ist gebucht.';
 
   @override
+  String get appointmentChooseOne =>
+      'Wählen Sie eine Leistung und die Uhrzeit, die Ihnen passt.';
+
+  @override
   String get appointmentConfirm => 'Buchen';
 
   @override
@@ -1857,10 +1861,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'An diesem Tag keine freie Zeit. Versuchen Sie einen anderen Tag oder egal wer.';
 
   @override
+  String get appointmentNobodyBooked => 'Niemand hat gebucht';
+
+  @override
   String get appointmentPayDeposit => 'Bezahlen';
 
   @override
   String get appointmentPractitioner => 'Mit wem';
+
+  @override
+  String get appointmentPractitionerNotNamed => 'Behandler nicht genannt';
 
   @override
   String get appointmentReassignAction => 'Neu zuweisen';
@@ -1930,10 +1940,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appointmentService => 'Was';
 
   @override
+  String get appointmentStillFree => 'Noch frei';
+
+  @override
+  String get appointmentTaken => 'Schon vergeben';
+
+  @override
   String get appointmentTime => 'Freie Zeiten';
 
   @override
   String get appointmentTitle => 'Termin buchen';
+
+  @override
+  String get appointmentYours => 'Das ist Ihr Termin';
 
   @override
   String get archiveSwissNeedsExportLog =>
@@ -66530,10 +66549,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionRosterNextDay => 'Nächster Tag';
 
   @override
-  String get sessionRosterNone => 'An diesem Tag findet kein Kurs statt.';
+  String get sessionRosterNone => 'An diesem Tag ist nichts geplant.';
 
   @override
-  String get sessionRosterNoneMine => 'Sie geben an diesem Tag keinen Kurs.';
+  String get sessionRosterNoneMine => 'Sie haben an diesem Tag nichts geplant.';
 
   @override
   String get sessionRosterNotSent => 'Noch nicht gesendet';
@@ -66585,8 +66604,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count andere Kurse zeigen',
-      one: '$count anderen Kurs zeigen',
+      other: '$count weitere zeigen',
+      one: '$count weiteren zeigen',
     );
     return '$_temp0';
   }

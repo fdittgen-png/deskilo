@@ -1776,6 +1776,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appointmentBooked => 'Su cita está reservada.';
 
   @override
+  String get appointmentChooseOne =>
+      'Elija un servicio y la hora que le convenga.';
+
+  @override
   String get appointmentConfirm => 'Reservar';
 
   @override
@@ -1854,10 +1858,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ninguna hora libre ese día. Pruebe otro día o cualquiera.';
 
   @override
+  String get appointmentNobodyBooked => 'Nadie ha reservado';
+
+  @override
   String get appointmentPayDeposit => 'Pagar';
 
   @override
   String get appointmentPractitioner => 'Con quién';
+
+  @override
+  String get appointmentPractitionerNotNamed => 'Profesional no indicado';
 
   @override
   String get appointmentReassignAction => 'Reasignar';
@@ -1924,10 +1934,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appointmentService => 'Qué';
 
   @override
+  String get appointmentStillFree => 'Todavía libre';
+
+  @override
+  String get appointmentTaken => 'Ya ocupada';
+
+  @override
   String get appointmentTime => 'Horas libres';
 
   @override
   String get appointmentTitle => 'Reservar una cita';
+
+  @override
+  String get appointmentYours => 'Esta es su cita';
 
   @override
   String get archiveSwissNeedsExportLog =>
@@ -66313,10 +66332,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionRosterNextDay => 'Día siguiente';
 
   @override
-  String get sessionRosterNone => 'No hay clases este día.';
+  String get sessionRosterNone => 'No hay nada previsto este día.';
 
   @override
-  String get sessionRosterNoneMine => 'Usted no da ninguna clase este día.';
+  String get sessionRosterNoneMine => 'No tiene nada previsto este día.';
 
   @override
   String get sessionRosterNotSent => 'Aún no enviado';
@@ -66368,8 +66387,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Ver $count clases más',
-      one: 'Ver $count clase más',
+      other: 'Ver $count más',
+      one: 'Ver $count más',
     );
     return '$_temp0';
   }

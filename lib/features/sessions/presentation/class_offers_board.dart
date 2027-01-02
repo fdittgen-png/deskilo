@@ -26,7 +26,7 @@ import 'class_offer_item.dart';
 import 'session_booking_act.dart';
 
 class ClassOffersBoard extends ConsumerStatefulWidget {
-  const ClassOffersBoard({required this.desk, required this.name, this.day, this.asked, super.key});
+  const ClassOffersBoard({required this.desk, required this.name, this.day, this.asked, this.nothing, super.key});
 
   final ClassDesk desk;
 
@@ -38,6 +38,9 @@ class ClassOffersBoard extends ConsumerStatefulWidget {
 
   /// The class it asks for, by its own id or that of the person's place in it: it is opened.
   final String? asked;
+
+  /// What is said where there is no class, instead of the desk's own words: the way to an appointment.
+  final String? nothing;
 
   @override
   ConsumerState<ClassOffersBoard> createState() => _ClassOffersBoardState();
@@ -75,7 +78,7 @@ class _ClassOffersBoardState extends ConsumerState<ClassOffersBoard> {
             child: EmptyState(
               key: const ValueKey('session-booking-none'),
               icon: Icons.event_available_outlined,
-              title: desk.nothing(context, ref),
+              title: widget.nothing ?? desk.nothing(context, ref),
             ),
           ),
         ],

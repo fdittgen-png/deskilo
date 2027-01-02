@@ -114,6 +114,9 @@ class RosterDaySession {
 
   /// Who leads the session, in their order, each with their role; empty from a server that names the [practitioner] alone.
   final List<SessionLeader> leaders;
+
+  /// One person comes: an appointment, said by who it is and not by how many places are taken.
+  bool get isAppointment => capacity == 1;
 }
 
 /// One person's place in a session.

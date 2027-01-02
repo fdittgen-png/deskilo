@@ -1765,6 +1765,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointmentBooked => 'Your appointment is booked.';
 
   @override
+  String get appointmentChooseOne =>
+      'Choose a service and the time that suits you.';
+
+  @override
   String get appointmentConfirm => 'Book';
 
   @override
@@ -1842,10 +1846,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'No free time that day. Try another day or anyone.';
 
   @override
+  String get appointmentNobodyBooked => 'Nobody has booked';
+
+  @override
   String get appointmentPayDeposit => 'Pay';
 
   @override
   String get appointmentPractitioner => 'With whom';
+
+  @override
+  String get appointmentPractitionerNotNamed => 'Practitioner not named';
 
   @override
   String get appointmentReassignAction => 'Reassign';
@@ -1913,10 +1923,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointmentService => 'What';
 
   @override
+  String get appointmentStillFree => 'Still free';
+
+  @override
+  String get appointmentTaken => 'Taken';
+
+  @override
   String get appointmentTime => 'Free times';
 
   @override
   String get appointmentTitle => 'Book an appointment';
+
+  @override
+  String get appointmentYours => 'This is your appointment';
 
   @override
   String get archiveSwissNeedsExportLog =>
@@ -65872,10 +65891,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRosterNextDay => 'Next day';
 
   @override
-  String get sessionRosterNone => 'No class on this day.';
+  String get sessionRosterNone => 'Nothing is planned on this day.';
 
   @override
-  String get sessionRosterNoneMine => 'You give no class on this day.';
+  String get sessionRosterNoneMine => 'You have nothing planned on this day.';
 
   @override
   String get sessionRosterNotSent => 'Not sent yet';
@@ -65927,8 +65946,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Show $count other classes',
-      one: 'Show $count other class',
+      other: 'Show $count more',
+      one: 'Show $count more',
     );
     return '$_temp0';
   }

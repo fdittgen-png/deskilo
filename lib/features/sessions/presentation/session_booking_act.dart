@@ -21,11 +21,15 @@ String sessionWhenText(AppFormat format, BookableSession session, {DateShape day
     '${format.dates(day).format(format.wall(session.startsAt))}, '
     '${format.time(session.startsAt)}–${format.time(session.endsAt)}';
 
-/// Who leads the class of [offer], or that nobody of them agreed to be named; after its [activity]'s word for a teacher
+/// Who leads the class or gives the appointment of [offer], or that nobody of them agreed to be named; after its [activity]'s word for a teacher
 /// when everybody named is one.
 String classLeadersText(AppLocalizations l10n, ClassOffer offer, {ActivityWords? activity}) =>
     activityLeaderText(l10n, offer.onlyTeachersNamed ? activity : null, offer.leaders) ??
-    (offer.leaders.isEmpty ? l10n.sessionBookingTeacherNotNamed : leaderNamesJoined(l10n, offer.leaders));
+    switch (offer.leaders) {
+      [] when offer.session.appointment => l10n.appointmentPractitionerNotNamed,
+      [] => l10n.sessionBookingTeacherNotNamed,
+      final leaders => leaderNamesJoined(l10n, leaders),
+    };
 
 /// The class of [offer] in words a screen reader says with each act: its name, day, time, room and who leads it.
 String classSpokenName(AppLocalizations l10n, AppFormat format, ClassOffer offer) => [
@@ -36,16 +40,20 @@ String classSpokenName(AppLocalizations l10n, AppFormat format, ClassOffer offer
   ?leadersSentence(l10n, offer.leaders),
 ].where((part) => part.isNotEmpty).join(', ');
 
-/// The places [session] has left, or that it is full (with how many wait): said whatever the person holds in it.
-String sessionPlacesText(AppLocalizations l10n, BookableSession session) => session.placesLeft > 0
-    ? l10n.sessionBookingPlacesLeft(session.placesLeft)
-    : l10n.sessionBookingFull(session.waiting);
+/// The places [session] has left, or that it is full (with how many wait): said whatever the person holds in it. An
+/// appointment is for one person: still free, or taken.
+String sessionPlacesText(AppLocalizations l10n, BookableSession session) => switch (session.placesLeft > 0) {
+  final free when session.appointment => free ? l10n.appointmentStillFree : l10n.appointmentTaken,
+  true => l10n.sessionBookingPlacesLeft(session.placesLeft),
+  false => l10n.sessionBookingFull(session.waiting),
+};
 
 /// Where the class stands for the person: in, waiting, a place held; without a place, where their latest request stands;
 /// null when there is nothing to say.
 String? sessionMineText(AppLocalizations l10n, AppFormat format, ClassOffer offer) => switch (offer.mine?.state) {
   _ when offer.unpaid => l10n.classBuyPending,
-  SessionBookingState.booked || SessionBookingState.held => l10n.sessionBookingYouAreIn,
+  SessionBookingState.booked || SessionBookingState.held =>
+    offer.session.appointment ? l10n.appointmentYours : l10n.sessionBookingYouAreIn,
   SessionBookingState.waiting => sessionWaitingText(l10n, offer.mine?.waitingPosition),
   SessionBookingState.offered => l10n.sessionBookingHeldForYou(
     format.time(offer.mine?.offeredUntil ?? offer.session.startsAt),

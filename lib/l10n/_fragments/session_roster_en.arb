@@ -68,15 +68,15 @@
   "@sessionRosterNextDay": {
     "description": "#3635 the roster: next day button"
   },
-  "sessionRosterNone": "No class on this day.",
+  "sessionRosterNone": "Nothing is planned on this day.",
   "@sessionRosterNone": {
     "description": "#3635 the roster: a day without a session"
   },
-  "sessionRosterNoneMine": "You give no class on this day.",
+  "sessionRosterNoneMine": "You have nothing planned on this day.",
   "@sessionRosterNoneMine": {
     "description": "The roster of a day, narrowed to the classes the reader gives, when others give classes that day or that is not known."
   },
-  "sessionRosterShowOthers": "{count, plural, one{Show {count} other class} other{Show {count} other classes}}",
+  "sessionRosterShowOthers": "{count, plural, one{Show {count} more} other{Show {count} more}}",
   "@sessionRosterShowOthers": {
     "description": "The button under that sentence: shows the classes the others give that day, and says how many they are.",
     "placeholders": {

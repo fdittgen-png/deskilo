@@ -7,11 +7,14 @@ import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../../core/trace/trace_logger.dart';
+import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/operation_context_providers.dart'
     show selectedWorkspaceClientProvider, workspaceContextProvider;
+import '../../workspace/providers/workspace_providers.dart' show memberNamesProvider, myPermissionsProvider;
 import '../application/business_cancel_commands.dart';
 import '../application/roster_outbox.dart';
 import '../application/session_roster_commands.dart';
+import '../data/appointment_clients.dart';
 import '../data/in_memory_business_cancel.dart';
 import '../data/in_memory_session_roster.dart';
 import '../data/in_memory_session_substitute.dart';
@@ -19,6 +22,7 @@ import '../data/prefs_roster_outbox_store.dart';
 import '../data/supabase_business_cancel.dart';
 import '../data/supabase_session_roster.dart';
 import '../data/supabase_session_substitute.dart';
+import '../domain/appointment_clients.dart';
 import '../domain/business_cancel.dart';
 import '../domain/roster_outbox.dart';
 import '../domain/session_roster.dart';
@@ -166,6 +170,38 @@ final sessionRosterProvider = FutureProvider.autoDispose
       },
       name: 'sessionRosterProvider',
     );
+
+/// Where the clients of a day's appointments are read: the server, or the rosters kept in memory.
+@visibleForTesting
+final appointmentClientsPortProvider = Provider<AppointmentClientsPort>(
+  (ref) => switch (ref.watch(sessionRosterPortProvider)) {
+    SupabaseSessionRoster() => SupabaseAppointmentClients(ref.watch(selectedWorkspaceClientProvider)),
+    final rosters => RosterAppointmentClients(rosters),
+  },
+);
+
+/// The name of who comes to each appointment (one place, taken) of a day, by session, in one read for the whole day; it
+/// is read again with the day. Empty for a reader who does not manage the services: the server tells them no bookings of
+/// others, and nothing is asked.
+final rosterDayClientsProvider = FutureProvider.autoDispose
+    .family<Map<String, String>, ({String workspaceId, DateTime day, bool mine})>((ref, key) async {
+      final mayRead = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageServices);
+      if (!mayRead) return const {};
+      final port = ref.watch(appointmentClientsPortProvider);
+      // asked before the wait: the day may be left while it is read
+      final namesRead = ref.watch(memberNamesProvider.future)..ignore();
+      final taken = [
+        for (final s in await ref.watch(rosterDayProvider(key).future))
+          if (s.isAppointment && s.booked > 0) s.id,
+      ];
+      if (taken.isEmpty) return const {};
+      final clients = await port.clientsOf(key.workspaceId, taken);
+      final names = await namesRead;
+      return {
+        for (final MapEntry(key: session, value: client) in clients.entries)
+          if (names[client.memberId] ?? client.name case final name? when name.isNotEmpty) session: name,
+      };
+    }, name: 'rosterDayClientsProvider');
 
 /// Reads again, through [invalidate], who is in a class: the rosters, and the list of the day that counts the same people.
 void refreshRosters(void Function(ProviderOrFamily provider) invalidate) =>

@@ -1783,6 +1783,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appointmentBooked => 'Votre rendez-vous est réservé.';
 
   @override
+  String get appointmentChooseOne =>
+      'Choisissez une prestation et l\'heure qui vous convient.';
+
+  @override
   String get appointmentConfirm => 'Réserver';
 
   @override
@@ -1861,10 +1865,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucun créneau libre ce jour-là. Essayez un autre jour ou n’importe qui.';
 
   @override
+  String get appointmentNobodyBooked => 'Personne n\'a réservé';
+
+  @override
   String get appointmentPayDeposit => 'Payer';
 
   @override
   String get appointmentPractitioner => 'Avec qui';
+
+  @override
+  String get appointmentPractitionerNotNamed => 'Praticien non communiqué';
 
   @override
   String get appointmentReassignAction => 'Réattribuer';
@@ -1934,10 +1944,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appointmentService => 'Quoi';
 
   @override
+  String get appointmentStillFree => 'Encore libre';
+
+  @override
+  String get appointmentTaken => 'Déjà pris';
+
+  @override
   String get appointmentTime => 'Créneaux libres';
 
   @override
   String get appointmentTitle => 'Prendre rendez-vous';
+
+  @override
+  String get appointmentYours => 'C\'est votre rendez-vous';
 
   @override
   String get archiveSwissNeedsExportLog =>
@@ -66623,10 +66642,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionRosterNextDay => 'Jour suivant';
 
   @override
-  String get sessionRosterNone => 'Aucun cours ce jour-là.';
+  String get sessionRosterNone => 'Rien n\'est prévu ce jour-là.';
 
   @override
-  String get sessionRosterNoneMine => 'Vous ne donnez aucun cours ce jour-là.';
+  String get sessionRosterNoneMine => 'Vous n\'avez rien de prévu ce jour-là.';
 
   @override
   String get sessionRosterNotSent => 'Pas encore envoyé';
@@ -66678,8 +66697,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Voir les $count autres cours',
-      one: 'Voir $count autre cours',
+      other: 'Voir $count de plus',
+      one: 'Voir $count de plus',
     );
     return '$_temp0';
   }

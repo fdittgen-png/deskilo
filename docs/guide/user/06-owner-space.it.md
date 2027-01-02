@@ -1068,7 +1068,7 @@ Quando l’attività invia gli avvisi di sessione, viene avvisato nel suo accoun
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne prenota uno in un orario libero di un professionista: un servizio, un professionista o chiunque, un giorno e uno degli orari liberi.
+Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne prenota uno in un orario libero di un professionista: un servizio, un professionista o chiunque, un giorno e uno degli orari liberi. Il pulsante per farlo è scritto a parole in fondo alla pagina, e dove l’attività non tiene lezioni è l’unica cosa che la pagina offre.
 
 **Passaggi**
 

@@ -69,6 +69,18 @@
   "@refusalSessionAppointmentTaken": {
     "description": "#3637 an appointment's time taken meanwhile"
   },
+  "appointmentChooseOne": "Choose a service and the time that suits you.",
+  "@appointmentChooseOne": { "description": "Said on the page to book on where a business has no class and gives appointments." },
+  "appointmentNobodyBooked": "Nobody has booked",
+  "@appointmentNobodyBooked": { "description": "Under an appointment on the list of the day that nobody has booked." },
+  "appointmentStillFree": "Still free",
+  "@appointmentStillFree": { "description": "An appointment nobody holds." },
+  "appointmentTaken": "Taken",
+  "@appointmentTaken": { "description": "An appointment somebody holds." },
+  "appointmentYours": "This is your appointment",
+  "@appointmentYours": { "description": "An appointment the reader holds." },
+  "appointmentPractitionerNotNamed": "Practitioner not named",
+  "@appointmentPractitionerNotNamed": { "description": "Nobody who gives this appointment agreed to be named." },
   "appointmentTitle": "Book an appointment",
   "@appointmentTitle": {
     "description": "#3637 the page and its button on Classes"

@@ -2948,6 +2948,12 @@ abstract class AppLocalizations {
   /// **'Your appointment is booked.'**
   String get appointmentBooked;
 
+  /// Said on the page to book on where a business has no class and gives appointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a service and the time that suits you.'**
+  String get appointmentChooseOne;
+
   /// #3637 the confirm button before a time is picked
   ///
   /// In en, this message translates to:
@@ -3061,6 +3067,12 @@ abstract class AppLocalizations {
   /// **'No free time that day. Try another day or anyone.'**
   String get appointmentNoTimes;
 
+  /// Under an appointment on the list of the day that nobody has booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has booked'**
+  String get appointmentNobodyBooked;
+
   /// #3637 the action that opens the person's finances to pay a deposit
   ///
   /// In en, this message translates to:
@@ -3072,6 +3084,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'With whom'**
   String get appointmentPractitioner;
+
+  /// Nobody who gives this appointment agreed to be named.
+  ///
+  /// In en, this message translates to:
+  /// **'Practitioner not named'**
+  String get appointmentPractitionerNotNamed;
 
   /// the desk's appointments: hand the appointment opened to another practitioner (button and form title)
   ///
@@ -3161,6 +3179,18 @@ abstract class AppLocalizations {
   /// **'What'**
   String get appointmentService;
 
+  /// An appointment nobody holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Still free'**
+  String get appointmentStillFree;
+
+  /// An appointment somebody holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get appointmentTaken;
+
   /// #3637 the free times of the day
   ///
   /// In en, this message translates to:
@@ -3172,6 +3202,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Book an appointment'**
   String get appointmentTitle;
+
+  /// An appointment the reader holds.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your appointment'**
+  String get appointmentYours;
 
   /// #2377 The Swiss archive refused: no export log is kept (neither book periods nor accounting systems on).
   ///
@@ -98891,13 +98927,13 @@ abstract class AppLocalizations {
   /// #3635 the roster: a day without a session
   ///
   /// In en, this message translates to:
-  /// **'No class on this day.'**
+  /// **'Nothing is planned on this day.'**
   String get sessionRosterNone;
 
   /// The roster of a day, narrowed to the classes the reader gives, when others give classes that day or that is not known.
   ///
   /// In en, this message translates to:
-  /// **'You give no class on this day.'**
+  /// **'You have nothing planned on this day.'**
   String get sessionRosterNoneMine;
 
   /// #5254 the roster: a place whose command waits on the device
@@ -98963,7 +98999,7 @@ abstract class AppLocalizations {
   /// The button under that sentence: shows the classes the others give that day, and says how many they are.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{Show {count} other class} other{Show {count} other classes}}'**
+  /// **'{count, plural, one{Show {count} more} other{Show {count} more}}'**
   String sessionRosterShowOthers(int count);
 
   /// the name a screen reader says for a class of the roster: its service, its start and how many places are booked

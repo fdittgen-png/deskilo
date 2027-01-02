@@ -313,7 +313,7 @@ void main() {
     (tester) async {
       await _pump(tester);
       await _tap(tester, _key('roster-next-day'));
-      expect(_text(tester, 'roster-none'), 'No class on this day.', reason: 'nobody gives one, whatever is chosen');
+      expect(_text(tester, 'roster-none'), 'Nothing is planned on this day.', reason: 'nobody gives one, whatever is chosen');
       expect(_key('roster-show-others'), findsNothing);
       await _tap(tester, _key('roster-previous-day'));
       expect(_key('roster-session-$_yoga'), findsOneWidget);
@@ -326,9 +326,9 @@ void main() {
     ) async {
       await _pump(tester, size: size, givesOtherDay: true);
       expect(tester.widget<SegmentedButton<bool>>(_key('roster-scope')).selected, {true}, reason: 'theirs are chosen');
-      expect(_text(tester, 'roster-none'), 'You give no class on this day.');
+      expect(_text(tester, 'roster-none'), 'You have nothing planned on this day.');
       expect(_key('roster-session-$_yoga'), findsNothing);
-      await _tap(tester, find.text('Show 2 other classes'));
+      await _tap(tester, find.text('Show 2 more'));
       expect(_key('roster-session-$_yoga'), findsOneWidget);
       expect(_key('roster-session-$_barre'), findsOneWidget);
       expect(tester.widget<SegmentedButton<bool>>(_key('roster-scope')).selected, {false}, reason: 'All is chosen');
@@ -338,20 +338,20 @@ void main() {
 
   testWidgets('the others that could not be read are said, and read again on request', (tester) async {
     final roster = await _pump(tester, size: _phone, givesOtherDay: true, othersUnread: true);
-    expect(_text(tester, 'roster-none'), 'You give no class on this day.');
+    expect(_text(tester, 'roster-none'), 'You have nothing planned on this day.');
     expect(_key('roster-show-others'), findsNothing);
     expect(_key('read-failure'), findsOneWidget);
     roster.down = false;
     await _tap(tester, find.text('Try again'));
     expect(_key('read-failure'), findsNothing);
-    expect(find.text('Show 2 other classes'), findsOneWidget);
+    expect(find.text('Show 2 more'), findsOneWidget);
   });
 
   for (final (language, none, others) in const [
-    ('de', 'Sie geben an diesem Tag keinen Kurs.', '2 andere Kurse zeigen'),
-    ('fr', 'Vous ne donnez aucun cours ce jour-là.', 'Voir les 2 autres cours'),
-    ('es', 'Usted no da ninguna clase este día.', 'Ver 2 clases más'),
-    ('it', 'In questo giorno non tiene corsi.', 'Mostra altri 2 corsi'),
+    ('de', 'Sie haben an diesem Tag nichts geplant.', '2 weitere zeigen'),
+    ('fr', "Vous n'avez rien de prévu ce jour-là.", 'Voir 2 de plus'),
+    ('es', 'No tiene nada previsto este día.', 'Ver 2 más'),
+    ('it', 'Non ha nulla in programma in questo giorno.', 'Mostra 2 in più'),
   ]) {
     testWidgets('in $language, at 390, 820 and 1280, the day of others only', (tester) async {
       for (final width in const [390.0, 820.0, 1280.0]) {

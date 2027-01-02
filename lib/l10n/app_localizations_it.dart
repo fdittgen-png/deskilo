@@ -1776,6 +1776,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appointmentBooked => 'Il Suo appuntamento è prenotato.';
 
   @override
+  String get appointmentChooseOne =>
+      'Scelga un servizio e l\'ora che le va bene.';
+
+  @override
   String get appointmentConfirm => 'Prenota';
 
   @override
@@ -1854,10 +1858,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessun orario libero quel giorno. Provi un altro giorno o chiunque.';
 
   @override
+  String get appointmentNobodyBooked => 'Nessuno ha prenotato';
+
+  @override
   String get appointmentPayDeposit => 'Paga';
 
   @override
   String get appointmentPractitioner => 'Con chi';
+
+  @override
+  String get appointmentPractitionerNotNamed => 'Professionista non indicato';
 
   @override
   String get appointmentReassignAction => 'Riassegna';
@@ -1925,10 +1935,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appointmentService => 'Cosa';
 
   @override
+  String get appointmentStillFree => 'Ancora libero';
+
+  @override
+  String get appointmentTaken => 'Già occupato';
+
+  @override
   String get appointmentTime => 'Orari liberi';
 
   @override
   String get appointmentTitle => 'Prenota un appuntamento';
+
+  @override
+  String get appointmentYours => 'Questo è il suo appuntamento';
 
   @override
   String get archiveSwissNeedsExportLog =>
@@ -66423,10 +66442,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionRosterNextDay => 'Giorno successivo';
 
   @override
-  String get sessionRosterNone => 'Nessun corso in questo giorno.';
+  String get sessionRosterNone => 'Non è previsto nulla in questo giorno.';
 
   @override
-  String get sessionRosterNoneMine => 'In questo giorno non tiene corsi.';
+  String get sessionRosterNoneMine =>
+      'Non ha nulla in programma in questo giorno.';
 
   @override
   String get sessionRosterNotSent => 'Non ancora inviato';
@@ -66478,8 +66498,8 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Mostra altri $count corsi',
-      one: 'Mostra $count altro corso',
+      other: 'Mostra $count in più',
+      one: 'Mostra $count in più',
     );
     return '$_temp0';
   }

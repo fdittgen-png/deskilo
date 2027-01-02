@@ -9,25 +9,33 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/settled_value.dart';
+import '../../../core/ui/kit/bottom_action_bar.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider, myPermissionsProvider;
+import '../providers/session_booking_providers.dart' show appointmentServicesProvider;
 
-class AppointmentBookButton extends ConsumerWidget {
+/// Whether the business [workspaceId] gives appointments a person can book now: they are on, and a service is offered so.
+bool givesAppointments(WidgetRef ref, String workspaceId) =>
+    ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments) &&
+    (ref.watch(appointmentServicesProvider(workspaceId)).settled ?? const []).isNotEmpty;
+
+/// The main action of the page to book on, in words under the thumb: an appointment in a practitioner's free time.
+class AppointmentBookButton extends StatelessWidget {
   const AppointmentBookButton({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments)) {
-      return const SizedBox.shrink();
-    }
-    return IconButton(
-      key: const ValueKey('appointment-open'),
-      tooltip: context.l10n.appointmentTitle,
-      icon: const Icon(Icons.event_available_outlined),
-      onPressed: () => context.push(Routes.sessionAppointment),
-    );
-  }
+  Widget build(BuildContext context) => BottomActionBar(
+    actions: [
+      FilledButton.icon(
+        key: const ValueKey('appointment-open'),
+        icon: const Icon(Icons.event_available_outlined),
+        label: Text(context.l10n.appointmentTitle),
+        onPressed: () => context.push(Routes.sessionAppointment),
+      ),
+    ],
+  );
 }
 
 /// #4356 -- whether [permissions] book an appointment for a client: one's own clients, or any practitioner's (the server

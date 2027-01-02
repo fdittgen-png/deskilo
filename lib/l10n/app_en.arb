@@ -2393,6 +2393,10 @@
   "@appointmentBooked": {
     "description": "#3637 the appointment booked"
   },
+  "appointmentChooseOne": "Choose a service and the time that suits you.",
+  "@appointmentChooseOne": {
+    "description": "Said on the page to book on where a business has no class and gives appointments."
+  },
   "appointmentConfirm": "Book",
   "@appointmentConfirm": {
     "description": "#3637 the confirm button before a time is picked"
@@ -2526,6 +2530,10 @@
   "@appointmentNoTimes": {
     "description": "#3637 no free time on the day"
   },
+  "appointmentNobodyBooked": "Nobody has booked",
+  "@appointmentNobodyBooked": {
+    "description": "Under an appointment on the list of the day that nobody has booked."
+  },
   "appointmentPayDeposit": "Pay",
   "@appointmentPayDeposit": {
     "description": "#3637 the action that opens the person's finances to pay a deposit"
@@ -2533,6 +2541,10 @@
   "appointmentPractitioner": "With whom",
   "@appointmentPractitioner": {
     "description": "#3637 the practitioner picked"
+  },
+  "appointmentPractitionerNotNamed": "Practitioner not named",
+  "@appointmentPractitionerNotNamed": {
+    "description": "Nobody who gives this appointment agreed to be named."
   },
   "appointmentReassignAction": "Reassign",
   "@appointmentReassignAction": {
@@ -2665,6 +2677,14 @@
   "@appointmentService": {
     "description": "#3637 the service picked"
   },
+  "appointmentStillFree": "Still free",
+  "@appointmentStillFree": {
+    "description": "An appointment nobody holds."
+  },
+  "appointmentTaken": "Taken",
+  "@appointmentTaken": {
+    "description": "An appointment somebody holds."
+  },
   "appointmentTime": "Free times",
   "@appointmentTime": {
     "description": "#3637 the free times of the day"
@@ -2672,6 +2692,10 @@
   "appointmentTitle": "Book an appointment",
   "@appointmentTitle": {
     "description": "#3637 the page and its button on Classes"
+  },
+  "appointmentYours": "This is your appointment",
+  "@appointmentYours": {
+    "description": "An appointment the reader holds."
   },
   "archiveSwissNeedsExportLog": "This Swiss archive's procedures document states that every download is written to the export log, and this space keeps none: switch on the book periods or the accounting systems first.",
   "@archiveSwissNeedsExportLog": {
@@ -86856,11 +86880,11 @@
   "@sessionRosterNextDay": {
     "description": "#3635 the roster: next day button"
   },
-  "sessionRosterNone": "No class on this day.",
+  "sessionRosterNone": "Nothing is planned on this day.",
   "@sessionRosterNone": {
     "description": "#3635 the roster: a day without a session"
   },
-  "sessionRosterNoneMine": "You give no class on this day.",
+  "sessionRosterNoneMine": "You have nothing planned on this day.",
   "@sessionRosterNoneMine": {
     "description": "The roster of a day, narrowed to the classes the reader gives, when others give classes that day or that is not known."
   },
@@ -86924,7 +86948,7 @@
   "@sessionRosterSendAgain": {
     "description": "#3635 the roster: send a command again"
   },
-  "sessionRosterShowOthers": "{count, plural, one{Show {count} other class} other{Show {count} other classes}}",
+  "sessionRosterShowOthers": "{count, plural, one{Show {count} more} other{Show {count} more}}",
   "@sessionRosterShowOthers": {
     "description": "The button under that sentence: shows the classes the others give that day, and says how many they are.",
     "placeholders": {

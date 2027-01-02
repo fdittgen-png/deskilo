@@ -27,6 +27,8 @@ import 'session_notices_dialog.dart';
 const _dayParam = 'day';
 const _sessionParam = 'session';
 
+/// The page a person books on: the classes, where there are any, and where the business gives appointments the way to one
+/// as its main action.
 class SessionBookingScreen extends ConsumerWidget {
   const SessionBookingScreen({super.key, this.query = const {}});
 
@@ -39,6 +41,7 @@ class SessionBookingScreen extends ConsumerWidget {
     final memberId = ref.watch(myMemberProvider).value?.id;
     // where the studio's pages show, the page is named as its row: the breadcrumb reads the studio's path
     final studio = studioPagesShown(ref.watch(enabledFeaturesSyncProvider), ref.watch(myPermissionsProvider));
+    final appointments = workspace != null && givesAppointments(ref, workspace.id);
     return Scaffold(
       appBar: pageBar(
         context,
@@ -51,11 +54,11 @@ class SessionBookingScreen extends ConsumerWidget {
             onPressed: () => context.go(Routes.calendar),
           ),
           const SessionHoldingsButton(),
-          const AppointmentBookButton(),
           const SessionNoticesButton(),
           HelpDot(l10n.sessionBookingTitle, anchor: HelpAnchor.sessionBooking),
         ],
       ),
+      bottomNavigationBar: appointments ? const AppointmentBookButton() : null,
       body: workspace == null || memberId == null || board == null
           ? const LoadingView()
           : ClassOffersBoard(
@@ -65,6 +68,7 @@ class SessionBookingScreen extends ConsumerWidget {
               name: workspace.name,
               day: Day.tryParse(query[_dayParam]),
               asked: query[_sessionParam],
+              nothing: appointments ? l10n.appointmentChooseOne : null,
             ),
     );
   }
