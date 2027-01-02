@@ -20,7 +20,7 @@
   "recordsNotAllRead": "Non è ancora stato letto tutto.",
   "recordsShowAll": "Mostra tutto",
   "searchTextClear": "Cancella il testo",
-  "recordsPartOf": "{loaded} di {count} caricati",
+  "recordsPartOf": "{count, plural, one{{loaded} di {count} caricato} other{{loaded} di {count} caricati}}",
   "recordsFilteredBy": "filtro: {filter}",
   "recordsMore": "Mostra altri",
   "recordsMoreFailed": "Non è stato possibile leggere la parte successiva.",

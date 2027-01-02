@@ -23,16 +23,16 @@ import 'money_workspace_seam.dart';
 typedef SalesListKey = ({String workspaceId, String? customer});
 
 /// What the person asks a list for: in its table, and of which customer.
-typedef SalesListAsked = ({RecordsQuery table, String? customer});
+typedef _SalesListAsked = ({RecordsQuery table, String? customer});
 
 /// Holds what is asked of a list while its page is open.
-class SalesListAsking extends Notifier<SalesListAsked> {
-  SalesListAsking(this._key);
+class _SalesListAsking extends Notifier<_SalesListAsked> {
+  _SalesListAsking(this._key);
 
   final SalesListKey _key;
 
   @override
-  SalesListAsked build() => (table: const RecordsQuery(), customer: _key.customer);
+  _SalesListAsked build() => (table: const RecordsQuery(), customer: _key.customer);
 
   /// The chip, the text and the order of the table.
   void table(RecordsQuery query) => state = (table: query, customer: state.customer);
@@ -42,11 +42,11 @@ class SalesListAsking extends Notifier<SalesListAsked> {
 }
 
 /// What is asked of the order list, and of the quote list.
-final orderListAskingProvider = NotifierProvider.autoDispose.family<SalesListAsking, SalesListAsked, SalesListKey>(
-  SalesListAsking.new,
+final orderListAskingProvider = NotifierProvider.autoDispose.family<_SalesListAsking, _SalesListAsked, SalesListKey>(
+  _SalesListAsking.new,
 );
-final quoteListAskingProvider = NotifierProvider.autoDispose.family<SalesListAsking, SalesListAsked, SalesListKey>(
-  SalesListAsking.new,
+final quoteListAskingProvider = NotifierProvider.autoDispose.family<_SalesListAsking, _SalesListAsked, SalesListKey>(
+  _SalesListAsking.new,
 );
 
 /// The rows of a list read so far, with what the server counts over all the question finds.
@@ -67,7 +67,7 @@ class SalesListShown<R> {
 }
 
 /// Reads a list a part at a time.
-abstract class SalesListWalk<R> extends AsyncNotifier<SalesListShown<R>> {
+abstract class _SalesListWalk<R> extends AsyncNotifier<SalesListShown<R>> {
   /// Counts the questions: an answer to one before is nobody's.
   int _round = 0;
 
@@ -115,7 +115,7 @@ abstract class SalesListWalk<R> extends AsyncNotifier<SalesListShown<R>> {
 
   /// [asked] as a question: its chip is a state, or how goods stand where [standings] names it.
   SalesListQuery questionOf(
-    SalesListAsked asked, {
+    _SalesListAsked asked, {
     required ProviderListenable<AsyncValue<List<BillingParty>>> customers,
     String? type,
     Set<String> standings = const {},
@@ -174,7 +174,7 @@ final customerOrderPagesProvider = AsyncNotifierProvider.autoDispose
 /// The chips of the order list that say how the goods stand.
 const _orderStandings = {'to-deliver', 'part-delivered', 'late'};
 
-class _OrderWalk extends SalesListWalk<CustomerOrderRow> {
+class _OrderWalk extends _SalesListWalk<CustomerOrderRow> {
   _OrderWalk(this._key);
 
   final SalesListKey _key;
@@ -213,7 +213,7 @@ final customerQuotePagesProvider = AsyncNotifierProvider.autoDispose
       name: 'customerQuotePagesProvider',
     );
 
-class _QuoteWalk extends SalesListWalk<CustomerQuoteRow> {
+class _QuoteWalk extends _SalesListWalk<CustomerQuoteRow> {
   _QuoteWalk(this._key);
 
   final SalesListKey _key;

@@ -56373,7 +56373,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String recordsPartOf(int loaded, int count) {
-    return '$loaded de $count cargados';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$loaded de $count cargados',
+      one: '$loaded de $count cargado',
+    );
+    return '$_temp0';
   }
 
   @override

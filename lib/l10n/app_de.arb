@@ -27153,7 +27153,7 @@
   "recordsMoreFailed": "Der nächste Teil konnte nicht gelesen werden.",
   "recordsNoneFound": "Nichts entspricht dem Filter.",
   "recordsNotAllRead": "Noch nicht alles gelesen.",
-  "recordsPartOf": "{loaded} von {count} geladen",
+  "recordsPartOf": "{count, plural, one{{loaded} von 1 geladen} other{{loaded} von {count} geladen}}",
   "recordsPartlyRead": "{loaded, plural, one{1 geladen — noch nicht alles gelesen} other{{loaded} geladen — noch nicht alles gelesen}}",
   "recordsSelectRow": "Diese Zeile auswählen",
   "recordsSelectShown": "{count, plural, one{Den 1 angezeigten auswählen} other{Die {count} angezeigten auswählen}}",

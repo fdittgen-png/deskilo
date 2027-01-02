@@ -243,8 +243,10 @@ Comparable<Object?>? Function(W document)? _keyOf<W>(String? sort, SalesListRule
 
 /// Where the page after [after] begins in [sorted]. The row it names may be gone: then as many rows are passed as were shown.
 int _placeAfter<W>(Map<String, Object?> after, List<W> sorted, SalesListRules<W> rules) {
-  final at = sorted.indexWhere((d) => rules.id(d) == after['id']);
-  return at < 0 ? (after['place'] as int? ?? 0).clamp(0, sorted.length) : at + 1;
+  final last = JsonReader.of(after, context: 'the place of a page');
+  final id = last.stringOrNull('id');
+  final at = sorted.indexWhere((d) => rules.id(d) == id);
+  return at < 0 ? (last.intOrNull('place') ?? 0).clamp(0, sorted.length) : at + 1;
 }
 
 /// [found] by [key]: a document without the value comes last whichever way it is sorted, and equal ones stay newest first.

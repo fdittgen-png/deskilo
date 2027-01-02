@@ -237,7 +237,6 @@ class InvoicePaymentForm {
   void _readAgain() {
     readAfterPayBack(_form);
     _form
-      ..invalidate(openOrdersOfCustomerProvider)
       ..invalidate(ordersOfCustomerProvider)
       ..invalidate(customerOrderPagesProvider)
       // the page of the order may be open under the invoice's, and which order that is the invoice does not say

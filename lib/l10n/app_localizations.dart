@@ -84370,10 +84370,10 @@ abstract class AppLocalizations {
   /// **'Not everything is read yet.'**
   String get recordsNotAllRead;
 
-  /// Under a list read from the server in parts: how many of the records found are loaded so far.
+  /// Under a list read from the server in parts: how many of the records found are loaded so far [not a count: loaded]
   ///
   /// In en, this message translates to:
-  /// **'{loaded} of {count} loaded'**
+  /// **'{count, plural, one{{loaded} of 1 loaded} other{{loaded} of {count} loaded}}'**
   String recordsPartOf(int loaded, int count);
 
   /// #3606 records table

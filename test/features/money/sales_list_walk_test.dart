@@ -11,7 +11,6 @@ import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/core/ui/kit/records_table.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
-import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
@@ -49,7 +48,7 @@ class _Server extends FakeCustomerOrderRepository {
   /// What the next answers wait for, and what they fail with.
   final List<Completer<void>> held = [];
   bool holds = false;
-  Object? fault;
+  Exception? fault;
 
   @override
   Future<SalesListPage<CustomerOrderRow>> ordersPage(
@@ -94,7 +93,7 @@ SalesListShown<CustomerOrderRow>? Function() _listen(ProviderContainer c, [Sales
 }
 
 /// Lets everything that waits for nothing run.
-Future<void> _turn() => Future<void>.delayed(const Duration(milliseconds: 1));
+Future<void> _turn() => pumpEventQueue();
 
 void main() {
   test('each thing a person asks goes out as the server knows it', () async {

@@ -129,9 +129,9 @@
   "@searchTextClear": {
     "description": "a records table or a search field"
   },
-  "recordsPartOf": "{loaded} of {count} loaded",
+  "recordsPartOf": "{count, plural, one{{loaded} of 1 loaded} other{{loaded} of {count} loaded}}",
   "@recordsPartOf": {
-    "description": "Under a list read from the server in parts: how many of the records found are loaded so far.",
+    "description": "Under a list read from the server in parts: how many of the records found are loaded so far [not a count: loaded]",
     "placeholders": {
       "loaded": {
         "type": "int"

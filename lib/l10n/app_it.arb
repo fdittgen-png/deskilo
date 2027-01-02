@@ -27153,7 +27153,7 @@
   "recordsMoreFailed": "Non è stato possibile leggere la parte successiva.",
   "recordsNoneFound": "Niente corrisponde al filtro.",
   "recordsNotAllRead": "Non è ancora stato letto tutto.",
-  "recordsPartOf": "{loaded} di {count} caricati",
+  "recordsPartOf": "{count, plural, one{{loaded} di {count} caricato} other{{loaded} di {count} caricati}}",
   "recordsPartlyRead": "{loaded, plural, one{1 caricato — non è ancora stato letto tutto} other{{loaded} caricati — non è ancora stato letto tutto}}",
   "recordsSelectRow": "Seleziona questa riga",
   "recordsSelectShown": "{count, plural, one{Seleziona l'unico mostrato} other{Seleziona i {count} mostrati}}",

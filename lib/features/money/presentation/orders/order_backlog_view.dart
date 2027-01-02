@@ -24,12 +24,8 @@ import '../widgets/purchase_labels.dart';
 import 'order_text.dart';
 import 'partial_delivery_field.dart';
 
-/// How much of an order's goods left, as a chip; null for an order that delivers none, or none yet. A state this app does
-/// not know is named by the server's own word.
-StatusChip? orderDeliveryChip(AppLocalizations l10n, OrderDelivery? delivery) =>
-    deliveryStateChip(l10n, delivery?.state, word: delivery?.stateWord);
-
-/// The chip of a delivery [state], which the server calls [word]; as [orderDeliveryChip].
+/// How much of an order's goods left, as the chip of the delivery [state]; null for an order that delivers none, or none yet. A
+/// state this app does not know is named by the server's own [word].
 StatusChip? deliveryStateChip(AppLocalizations l10n, OrderDeliveryState? state, {String? word}) => switch (state) {
   OrderDeliveryState.partial => StatusChip(label: l10n.orderDeliveryPartial, tone: StatusTone.warn),
   OrderDeliveryState.complete => StatusChip(label: l10n.orderDeliveryComplete, tone: StatusTone.ok),

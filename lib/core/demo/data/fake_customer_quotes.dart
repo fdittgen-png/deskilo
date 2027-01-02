@@ -283,3 +283,9 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
     _drafting.discard(workspaceId, quoteId);
   }
 }
+
+/// How many quotes of a business there are in all, and how many wait with their customer.
+Future<({int all, int sent})> demoQuoteCounts(CustomerQuoteRepository quotes, String workspaceId) async {
+  final page = await quotes.quotesPage(workspaceId, const SalesListQuery(), limit: 1);
+  return (all: page.matched, sent: page.counts[QuoteStatus.sent.name] ?? 0);
+}

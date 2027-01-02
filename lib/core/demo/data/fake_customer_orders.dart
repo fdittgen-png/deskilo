@@ -1313,3 +1313,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _story.note(o.id, OrderEventKind.confirmed, revision: 1);
   }
 }
+
+/// How many orders a business has.
+Future<int> demoOrderCount(CustomerOrderRepository orders, String workspaceId) async =>
+    (await orders.ordersPage(workspaceId, const SalesListQuery(), limit: 1)).matched;

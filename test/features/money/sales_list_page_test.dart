@@ -3,9 +3,7 @@
 // The page of the orders and of the quotes made of whole documents, for the Demo and for an older server: the cases of the pgTAP file
 // of the two server functions, so that both answer the same question the same way.
 import 'package:deskilo/features/money/domain/customer_order.dart';
-import 'package:deskilo/features/money/domain/customer_order_row.dart' show orderPageOf;
 import 'package:deskilo/features/money/domain/customer_quote.dart';
-import 'package:deskilo/features/money/domain/customer_quote_row.dart' show quotePageOf;
 import 'package:flutter_test/flutter_test.dart';
 
 /// A whole order as an older server answers it.

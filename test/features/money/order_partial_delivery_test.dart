@@ -346,7 +346,7 @@ void main() {
     final partial = held.lines.single.partial;
     expect((partial.source, partial.sourceWord, partial.allowed), (SalesPolicySource.unknown, 'region', false));
     expect(partialDeliverySourceText(_en, partial), _en.partialDeliverySourceUnknown('region'));
-    expect(orderDeliveryChip(_en, held)!.label, _en.orderDeliveryUnknown('on_hold'));
+    expect(deliveryStateChip(_en, held.state, word: held.stateWord)!.label, _en.orderDeliveryUnknown('on_hold'));
     final customer = PartialDelivery.fromPolicies(const {
       'partial_delivery': {'allowed': false, 'source': 'region', 'own': false},
     });
