@@ -133,6 +133,30 @@ Future<void> _pump(WidgetTester tester, _Passes passes, Set<WorkspacePermission>
   await tester.pumpAndSettle();
 }
 
+/// Presses [target], scrolled to first, and waits for what it does.
+Future<void> _press(WidgetTester tester, Finder target) async {
+  await tester.ensureVisible(target);
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
+/// Opens the sale and fills in the guest.
+Future<void> _guest(WidgetTester tester) async {
+  await _press(tester, find.byKey(const ValueKey('guest-pass-sell')));
+  await tester.enterText(find.byKey(const ValueKey('personal-info-first-name')), 'Gina');
+  await tester.enterText(find.byKey(const ValueKey('personal-info-last-name')), 'Guest');
+}
+
+/// Opens the sale and fills in the guest and the place.
+Future<void> _fill(WidgetTester tester) async {
+  await _guest(tester);
+  await _press(tester, find.byKey(const ValueKey('guest-pass-seat')));
+  await _press(tester, find.text('Ground · A1').last);
+}
+
+/// Presses the button that sells.
+Future<void> _save(WidgetTester tester) => _press(tester, find.byKey(const ValueKey('personal-info-save')));
+
 void main() {
   testWidgets('the passes are listed; pricing and selling follow the rights', (tester) async {
     await _pump(tester, _Passes(), {WorkspacePermission.issueInvoices, WorkspacePermission.manageServices});
@@ -150,22 +174,12 @@ void main() {
   testWidgets('one Save sells: the guest from the identity form, the pass from its section', (tester) async {
     final passes = _Passes();
     await _pump(tester, passes, {WorkspacePermission.issueInvoices});
-    await tester.tap(find.byKey(const ValueKey('guest-pass-sell')));
-    await tester.pumpAndSettle();
-
-    await tester.enterText(find.byKey(const ValueKey('personal-info-first-name')), 'Gina');
-    await tester.enterText(find.byKey(const ValueKey('personal-info-last-name')), 'Guest');
-    await tester.tap(find.byKey(const ValueKey('guest-pass-seat')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Ground · A1').last);
-    await tester.pumpAndSettle();
+    await _fill(tester);
     await tester.tap(find.byKey(const ValueKey('guest-pass-days-more')));
     await tester.pumpAndSettle();
     expect(find.textContaining('2 ×'), findsOneWidget, reason: 'the total says what will be charged');
 
-    await tester.ensureVisible(find.byKey(const ValueKey('personal-info-save')));
-    await tester.tap(find.byKey(const ValueKey('personal-info-save')));
-    await tester.pumpAndSettle();
+    await _save(tester);
 
     final sale = passes.sold.single;
     expect(sale.guest['first_name'], 'Gina');
@@ -180,35 +194,11 @@ void main() {
   testWidgets('without a place the pass is not sent', (tester) async {
     final passes = _Passes();
     await _pump(tester, passes, {WorkspacePermission.issueInvoices});
-    await tester.tap(find.byKey(const ValueKey('guest-pass-sell')));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('personal-info-first-name')), 'Gina');
-    await tester.enterText(find.byKey(const ValueKey('personal-info-last-name')), 'Guest');
+    await _guest(tester);
     expect(find.text('Choose a place.'), findsOneWidget);
-    await tester.ensureVisible(find.byKey(const ValueKey('personal-info-save')));
-    await tester.tap(find.byKey(const ValueKey('personal-info-save')));
-    await tester.pumpAndSettle();
+    await _save(tester);
     expect(passes.sold, isEmpty);
   });
-
-  /// Opens the sale and fills in the guest and the place.
-  Future<void> fill(WidgetTester tester) async {
-    await tester.tap(find.byKey(const ValueKey('guest-pass-sell')));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('personal-info-first-name')), 'Gina');
-    await tester.enterText(find.byKey(const ValueKey('personal-info-last-name')), 'Guest');
-    await tester.tap(find.byKey(const ValueKey('guest-pass-seat')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Ground · A1').last);
-    await tester.pumpAndSettle();
-  }
-
-  /// Presses the button that sells.
-  Future<void> save(WidgetTester tester) async {
-    await tester.ensureVisible(find.byKey(const ValueKey('personal-info-save')));
-    await tester.tap(find.byKey(const ValueKey('personal-info-save')));
-    await tester.pumpAndSettle();
-  }
 
   testWidgets('a sale refused for what the invoice lacks names it and leads to where it is entered', (tester) async {
     final passes = _Passes()
@@ -216,9 +206,9 @@ void main() {
         const PostgrestException(message: 'refused', code: DkCode.dki01, details: 'seller_region,seller_address'),
       );
     await _pump(tester, passes, {WorkspacePermission.issueInvoices, WorkspacePermission.workspaceSettings});
-    await fill(tester);
+    await _fill(tester);
     expect(find.byKey(const ValueKey('invoice-missing-essentials')), findsNothing);
-    await save(tester);
+    await _save(tester);
 
     final notice = find.byKey(const ValueKey('invoice-missing-essentials'));
     expect(find.descendant(of: notice, matching: find.textContaining("The region of the business's address")), findsOneWidget);
@@ -226,7 +216,7 @@ void main() {
     expect(find.byKey(const ValueKey('inline-banner-action')), findsOneWidget);
     expect(find.textContaining('The place may be taken'), findsNothing, reason: 'the place is not what stops the sale');
 
-    await save(tester);
+    await _save(tester);
     expect(notice, findsNothing);
     expect(find.textContaining('Pass sold'), findsOneWidget);
     expect(passes.sold.map((s) => s.requestId).toSet(), hasLength(1), reason: 'it is the same sale, sent again');
@@ -236,8 +226,8 @@ void main() {
     final passes = _Passes()
       ..saleRefusals.add(const PostgrestException(message: 'refused', code: DkCode.dki01, details: 'seller_address'));
     await _pump(tester, passes, {WorkspacePermission.issueInvoices});
-    await fill(tester);
-    await save(tester);
+    await _fill(tester);
+    await _save(tester);
     expect(find.textContaining("The business's postal address"), findsOneWidget);
     expect(find.byKey(const ValueKey('inline-banner-action')), findsNothing);
   });
@@ -245,13 +235,13 @@ void main() {
   testWidgets('another refusal speaks of the place and the opening hours, and reads again what is taken', (tester) async {
     final passes = _Passes()..saleRefusals.add(const PostgrestException(message: 'refused', code: PgCode.raiseException));
     await _pump(tester, passes, {WorkspacePermission.issueInvoices});
-    await fill(tester);
+    await _fill(tester);
     passes.taken = {'seat-1'};
-    await save(tester);
+    await _save(tester);
     expect(find.textContaining('The place may be taken'), findsOneWidget);
     expect(find.text('Ground · A1 (taken at this time)'), findsOneWidget);
     expect(find.byKey(const ValueKey('guest-pass-problem')), findsOneWidget);
-    await save(tester);
+    await _save(tester);
     expect(passes.sold, hasLength(1), reason: 'a pass for a taken place is not sent');
     expect(find.byKey(const ValueKey('invoice-missing-essentials')), findsNothing);
   });

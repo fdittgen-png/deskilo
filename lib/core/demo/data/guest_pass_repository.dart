@@ -14,8 +14,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../features/money/domain/guest_pass.dart';
-import '../../../features/money/domain/invoice_payment.dart';
-import '../../../features/money/domain/payment_method.dart';
 import '../../../features/plan/domain/seat.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
@@ -254,14 +252,7 @@ class FakeGuestPassRepository implements GuestPassRepository {
       if (draft.paid) {
         // taken on the invoice, as the server takes it: the payment settles it, or names it while it waits
         await money.invoiceCommands.takeInvoicePayment(
-          InvoicePaymentRequest(
-            requestId: requestId,
-            workspaceId: workspaceId,
-            invoiceId: invoiceId,
-            amountCents: amount,
-            method: PaymentMethod.fromWire(draft.method) ?? PaymentMethod.other,
-            note: offer.name,
-          ),
+          draft.paymentOn(invoiceId, workspaceId: workspaceId, requestId: requestId, amountCents: amount),
         );
         paymentId = DemoInvoicePayments.eventIdOf(requestId);
       }

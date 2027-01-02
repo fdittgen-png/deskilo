@@ -22,6 +22,7 @@ import 'former_member_providers.dart';
 import 'goods_abroad_providers.dart' show goodsAbroadFactsProvider, goodsFormReadsProvider;
 import 'goods_proof_providers.dart';
 import 'goods_with_customer_providers.dart';
+import 'guest_pass_providers.dart' show guestPassOffersProvider;
 import 'money_providers.dart';
 import 'month_bills_provider.dart';
 import 'order_payments_left_out_providers.dart';
@@ -130,6 +131,7 @@ final moneyInvalidations = [
     [servicesProvider, allServicesProvider, invoiceServicesProvider],
   ),
   InvalidationContribution(const ['fee_bands'], [feeBandsProvider]),
+  InvalidationContribution(const ['guest_pass_offers'], [guestPassOffersProvider]),
   InvalidationContribution(
     const ['packages'],
     [packagesProvider, allPackagesProvider],

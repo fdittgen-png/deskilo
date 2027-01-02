@@ -71,6 +71,12 @@ Future<GuestPassDraft Function()> _pump(
   return () => current;
 }
 
+/// Presses [target] and waits for what it does.
+Future<void> _press(WidgetTester tester, Finder target) async {
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
 String _problem(WidgetTester tester) =>
     tester.widget<Text>(find.byKey(const ValueKey('guest-pass-problem'))).data ?? '';
 
@@ -86,13 +92,10 @@ void main() {
       places: two,
       taken: (_) => {'seat-1'},
     );
-    await tester.tap(find.byKey(const ValueKey('guest-pass-seat')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Ground · A1 (taken at this time)').last);
-    await tester.pumpAndSettle();
+    await _press(tester, find.byKey(const ValueKey('guest-pass-seat')));
+    await _press(tester, find.text('Ground · A1 (taken at this time)').last);
     expect(draft().seatId, isNull);
-    await tester.tap(find.text('Ground · A2').last);
-    await tester.pumpAndSettle();
+    await _press(tester, find.text('Ground · A2').last);
     expect(draft().seatId, 'seat-2');
     expect(find.byKey(const ValueKey('guest-pass-problem')), findsNothing);
   });
@@ -105,12 +108,10 @@ void main() {
       taken: (time) => {if (time.days > 1) 'seat-1'},
     );
     expect(find.byKey(const ValueKey('guest-pass-problem')), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('guest-pass-days-more')));
-    await tester.pumpAndSettle();
+    await _press(tester, find.byKey(const ValueKey('guest-pass-days-more')));
     expect(_problem(tester), 'This place is taken at the time of the pass. Choose another place or another time.');
     expect(find.text('Ground · A1 (taken at this time)'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('guest-pass-days-less')));
-    await tester.pumpAndSettle();
+    await _press(tester, find.byKey(const ValueKey('guest-pass-days-less')));
     expect(find.byKey(const ValueKey('guest-pass-problem')), findsNothing);
   });
 

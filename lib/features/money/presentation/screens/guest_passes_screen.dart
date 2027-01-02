@@ -5,15 +5,17 @@
 // identity form (PersonalInfoForm), the pass in its extra section, and
 // one Save sells: the server books the place, charges and invoices the
 // pass, and records the payment when the money was taken.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/data/server_error.dart';
 import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/shortcuts/app_shortcuts.dart';
 import '../../../../core/shortcuts/shortcut_scope.dart';
 import '../../../../core/state/settled_value.dart';
@@ -21,6 +23,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/business_calendar.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/refusal_text.dart' show serverAnswered;
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -307,7 +310,8 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
       offers: read.offers,
       places: read.places,
       taken: switch (draft.time) {
-        final time? => ref.read(guestPassTakenSeatsProvider(time)).settled ?? const {},
+        final time? =>
+          ref.read(guestPassTakenSeatsProvider(time)).settled ?? const {}, // empty-ok: not read, the server refuses a taken place
         null => const {},
       },
     );
@@ -340,7 +344,7 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
         } on Object catch (error, st) {
           if (!mounted) rethrow;
           // refused: somebody may have taken the place since it was read
-          if (serverErrorCode(error) != null) ref.invalidate(guestPassTakenSeatsProvider);
+          if (serverAnswered(error)) ref.invalidate(guestPassTakenSeatsProvider);
           final missing = invoiceFactsMissingIn(error);
           if (missing.isEmpty) rethrow;
           // the place and the hours are fine: the form itself says what the invoice lacks
@@ -412,7 +416,7 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
                 ),
           );
           if (!ok) return l10n.guestPassSaveFailed;
-          ref.invalidate(guestPassOffersProvider(workspace.id));
+          unawaited(savedTo(ref, const ['guest_pass_offers']));
           return null;
         },
         builder: (context, refresh) => [

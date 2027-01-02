@@ -146,8 +146,8 @@ class GuestPassSaleSection extends ConsumerWidget {
     final format = appFormatOf(context);
     final window = guestPassWindowOf(ref);
     final taken = switch (draft.time) {
-      // while it is not known what is taken, nothing is marked: the server holds the sale to it
-      final time? => ref.watch(guestPassTakenSeatsProvider(time)).settled ?? const <String>{},
+      final time? =>
+        ref.watch(guestPassTakenSeatsProvider(time)).settled ?? const <String>{}, // empty-ok: not read, nothing is marked and the server refuses a taken place
       null => const <String>{},
     };
     final problems = guestPassProblems(

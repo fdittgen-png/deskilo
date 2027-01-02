@@ -8,6 +8,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/text/collation.dart';
+import 'invoice_payment.dart';
+import 'payment_method.dart';
 
 /// What a pass is counted in.
 enum GuestPassUnit {
@@ -96,6 +98,21 @@ class GuestPassDraft {
   DateTime get startsAt =>
       DateTime(day.year, day.month, day.day, 0, startMinutes);
   DateTime get endsAt => DateTime(day.year, day.month, day.day, 0, endMinutes);
+
+  /// The payment of the pass at the desk, on the invoice of its sale: whole, by the method the seller named.
+  InvoicePaymentRequest paymentOn(
+    String invoiceId, {
+    required String workspaceId,
+    required String requestId,
+    required int amountCents,
+  }) => InvoicePaymentRequest(
+    requestId: requestId,
+    workspaceId: workspaceId,
+    invoiceId: invoiceId,
+    amountCents: amountCents,
+    method: PaymentMethod.fromWire(method) ?? PaymentMethod.other,
+    note: offer?.name ?? '',
+  );
 
   /// The time the pass asks its place for; null while the draft names none (an end before its start, no day at all).
   GuestPassTime? get time => endMinutes <= startMinutes || days < 1 || days > guestPassMaxDays
