@@ -860,6 +860,7 @@
       }
     }
   },
+  "appointmentForClientHeldArrhes": "La cita de {name} está reservada hasta las {time}: el cliente paga las arras de {amount} (factura {number}) para confirmarla.",
   "appointmentHeldForArrhes": "Reservada hasta las {time}: pague las arras de {amount} (factura {number}) para confirmarla.",
   "appointmentHeldForDeposit": "Reservada hasta las {time}: pague el anticipo de {amount} (factura {number}) para confirmarla.",
   "appointmentMove": "Mover",

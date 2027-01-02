@@ -1,6 +1,7 @@
 {
   "@@locale": "it",
   "appointmentForClientHeld": "L'appuntamento di {name} è riservato fino alle {time}: il cliente paga l’acconto di {amount} (fattura {number}) per confermarlo.",
+  "appointmentForClientHeldArrhes": "L’appuntamento di {name} è riservato fino alle {time}: il cliente paga la caparra di {amount} (fattura {number}) per confermarlo.",
   "@appointmentForClientHeld": {
     "description": "the desk's appointments: an appointment booked for a client and held while the client pays its deposit; amount arrives formatted in the deposit's currency, number is the invoice reference",
     "placeholders": {

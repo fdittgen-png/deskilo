@@ -1823,6 +1823,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String appointmentForClientHeldArrhes(
+    String name,
+    String amount,
+    String time,
+    String number,
+  ) {
+    return 'L’appuntamento di $name è riservato fino alle $time: il cliente paga la caparra di $amount (fattura $number) per confermarlo.';
+  }
+
+  @override
   String appointmentHeldForArrhes(String time, String amount, String number) {
     return 'Riservato fino alle $time: paghi la caparra di $amount (fattura $number) per confermarlo.';
   }

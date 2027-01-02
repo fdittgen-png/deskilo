@@ -860,6 +860,7 @@
       }
     }
   },
+  "appointmentForClientHeldArrhes": "L’appuntamento di {name} è riservato fino alle {time}: il cliente paga la caparra di {amount} (fattura {number}) per confermarlo.",
   "appointmentHeldForArrhes": "Riservato fino alle {time}: paghi la caparra di {amount} (fattura {number}) per confermarlo.",
   "appointmentHeldForDeposit": "Riservato fino alle {time}: paghi l’acconto di {amount} (fattura {number}) per confermarlo.",
   "appointmentMove": "Spostare",

@@ -300,14 +300,10 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
     }
     final format = businessClockFormatOf(context);
     final router = GoRouter.of(context);
-    // in the word of the invoice, as the terms above the button said it
-    final arrhes =
-        ref.read(appointmentTermsProvider((workspaceId: widget.workspaceId, serviceId: _service.id))).settled?.arrhes ??
-        false;
     final amount = format.moneyIn(deposit.currency).formatMinor(deposit.amountMinor);
     AppSnack.success(
       context,
-      arrhes
+      _arrhes()
           ? l10n.appointmentHeldForArrhes(format.time(until), amount, deposit.number)
           : l10n.appointmentHeldForDeposit(amount, format.time(until), deposit.number),
       action: SnackBarAction(
@@ -316,6 +312,12 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
         onPressed: () => router.push('${Routes.accountActivity}?workspace=${widget.workspaceId}'),
       ),
     );
+  }
+
+  /// Whether the invoice calls the deposit arrhes, as the terms above the button said it.
+  bool _arrhes() {
+    final terms = ref.read(appointmentTermsProvider((workspaceId: widget.workspaceId, serviceId: _service.id)));
+    return terms.settled?.arrhes ?? false;
   }
 
   /// Booked for [client]: what pays is said with it -- the deposit due and until when the time is held, where the
@@ -329,9 +331,10 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
       return;
     }
     final format = businessClockFormatOf(context);
+    final said = _arrhes() ? l10n.appointmentForClientHeldArrhes : l10n.appointmentForClientHeld;
     AppSnack.success(
       context,
-      l10n.appointmentForClientHeld(
+      said(
         client,
         format.moneyIn(deposit.currency).formatMinor(deposit.amountMinor),
         format.time(until),

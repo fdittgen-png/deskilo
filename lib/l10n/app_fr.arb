@@ -860,6 +860,7 @@
       }
     }
   },
+  "appointmentForClientHeldArrhes": "Le rendez-vous de {name} est réservé jusqu’à {time} : le client paie les arrhes de {amount} (facture {number}) pour le confirmer.",
   "appointmentHeldForArrhes": "Réservé jusqu’à {time} : payez les arrhes de {amount} (facture {number}) pour le confirmer.",
   "appointmentHeldForDeposit": "Réservé jusqu’à {time} : payez l’acompte de {amount} (facture {number}) pour le confirmer.",
   "appointmentMove": "Déplacer",

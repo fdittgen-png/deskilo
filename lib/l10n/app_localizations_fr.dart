@@ -1830,6 +1830,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String appointmentForClientHeldArrhes(
+    String name,
+    String amount,
+    String time,
+    String number,
+  ) {
+    return 'Le rendez-vous de $name est réservé jusqu’à $time : le client paie les arrhes de $amount (facture $number) pour le confirmer.';
+  }
+
+  @override
   String appointmentHeldForArrhes(String time, String amount, String number) {
     return 'Réservé jusqu’à $time : payez les arrhes de $amount (facture $number) pour le confirmer.';
   }

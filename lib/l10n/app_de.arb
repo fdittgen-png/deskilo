@@ -860,6 +860,7 @@
       }
     }
   },
+  "appointmentForClientHeldArrhes": "Der Termin von {name} ist bis {time} reserviert: Der Kunde bezahlt die Anzahlung (Arrhes) von {amount} (Rechnung {number}), um ihn zu bestätigen.",
   "appointmentHeldForArrhes": "Bis {time} reserviert: zahlen Sie die Anzahlung (Arrhes) von {amount} (Rechnung {number}), um den Termin zu bestätigen.",
   "appointmentHeldForDeposit": "Reserviert bis {time}: Bezahlen Sie die Anzahlung von {amount} (Rechnung {number}), um ihn zu bestätigen.",
   "appointmentMove": "Verschieben",
