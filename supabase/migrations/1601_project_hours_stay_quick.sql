@@ -55,5 +55,6 @@ language sql stable set search_path to 'public' as $function$
     case when k.category<>'' then 0 else coalesce(r.percent,0) end,'',l.day)#>>'{line,commercial,amounts,net_minor}')::bigint,0)
   from line l cross join business b join rule k on k.customer=l.customer and k.day=l.day and k.supply=l.supply left join rate r on r.id=l.rate and r.day=l.day
 $function$;
+revoke execute on function public.project_sales_net(uuid, public.project_entries[]) from public, anon, authenticated;
 
 select public.set_deskilo_schema_version(1601);
