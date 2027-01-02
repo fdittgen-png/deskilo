@@ -3,7 +3,7 @@
 -- nobody reads it (1604). Leaving writes one entry for the same readers, with the bookings still ahead, which stay. The export
 -- of one's own data holds the sign-in address, and never_seen stands only where it is known. Rolled back.
 begin;
-select plan(31);
+select plan(44);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001604' || lpad(n::text, 4, '0'))::uuid;
@@ -12,11 +12,11 @@ $$;
 create function pg_temp.who(n int) returns void language sql as $$
   select set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated')::text, true);
 $$;
--- What person [n] is answered about person [p], as text.
-create function pg_temp.reads(n int, p int) returns text language plpgsql as $f$
+-- What person [n] is answered about person [p] in the business [p_space], as text.
+create function pg_temp.reads(n int, p int, p_space int default 100) returns text language plpgsql as $f$
 declare
   v jsonb;
-  v_space uuid := pg_temp.u(100);
+  v_space uuid := pg_temp.u(p_space);
   v_person uuid := pg_temp.u(p);
 begin
   perform pg_temp.who(n);
@@ -47,14 +47,24 @@ begin
   reset role;
 end $f$;
 
--- 1 owner · 2 administrator who manages members · 3 member · 4 leaves with bookings · 5 waits · 6 stranger · 7 erases
+-- Person [n] erases the membership in the business [p_space].
+create function pg_temp.erases(n int, p_space int) returns void language plpgsql as $f$
+declare v_space uuid := pg_temp.u(p_space);
+begin
+  perform pg_temp.who(n);
+  set local role authenticated;
+  perform public.erase_my_membership(v_space);
+  reset role;
+end $f$;
+
+-- 1 owner · 2 administrator who manages members · 3 member · 4 leaves with bookings · 5 waits · 6 stranger · 7 erases · 8 is in three businesses
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at, last_sign_in_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'p' || n || '@left.test', '', now(), now(), now(),
        case when n <> 3 then now() end
-  from generate_series(1, 7) n;
+  from generate_series(1, 8) n;
 update public.profiles set display_name = 'Person ' || right(id::text, 1), phone = 'PHONE-CANARY', last_name = 'LAST-CANARY',
        status_text = 'STATUS-CANARY', avatar_path = id || '/avatar', whatsapp = '+33600001604'
- where id in (select pg_temp.u(n) from generate_series(1, 7) n);
+ where id in (select pg_temp.u(n) from generate_series(1, 8) n);
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, role_permissions, feature_flags)
 values (pg_temp.u(100), 'Left shop', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'dev', '{"admin":["manageMembers"]}', '{}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status)
@@ -115,6 +125,34 @@ select pg_temp.who(7);
 select lives_ok($$select public.erase_my_membership(pg_temp.u(100))$$, 'a member erases the membership');
 select is(pg_temp.reads(1, 7), '[]', 'the owner reads no name of them');
 select is(pg_temp.reads(2, 7), '[]', 'nor does who manages the members');
+
+-- who has left can still erase what is kept of them
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, role_permissions, feature_flags)
+select pg_temp.u(n), 'Left shop ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), case when n = 101 then 'prod' else 'dev' end, '{}', '{}'
+  from unnest(array[101, 102]) n;
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status)
+select pg_temp.u(n * 10 + p), pg_temp.u(n), pg_temp.u(p), p = 1, p = 1, 'active'
+  from (values (101, 1), (102, 1), (102, 4), (100, 8), (101, 8), (102, 8)) v(n, p);
+select lives_ok($$select pg_temp.erases(4, 100)$$, 'who has left erases the membership');
+select is(public.member_erased(pg_temp.u(204)), true, 'it is erased');
+select is((select display_name from public.profiles where id = pg_temp.u(4)), 'Person 4', 'the profile stays, another business needs it');
+select is(pg_temp.reads(1, 4), '[]', 'and the business left reads no name');
+select is((select count(*)::int from public.events where type = 'member_left'), 1, 'the erasure writes no second entry');
+select throws_ok($$select pg_temp.erases(4, 100)$$, 'DKK28', null, 'what is erased is not erased again');
+reset role;
+
+-- a business and its test side are one: an erasure in either takes the name in both
+update public.workspaces set pair_id = pg_temp.u(900) where id in (pg_temp.u(100), pg_temp.u(101));
+select is(public.workspace_twin_id(pg_temp.u(100)), pg_temp.u(101), 'the two businesses are a pair');
+do $$ begin perform pg_temp.leaves(8); end $$;
+update public.members set status = 'exited' where id = pg_temp.u(1018) and status <> 'exited';
+select is(pg_temp.reads(1, 8) || pg_temp.reads(1, 8, 101), repeat(jsonb_build_array(jsonb_build_object('id', pg_temp.u(8), 'purposes', array['name'], 'name', jsonb_build_object('display_name', 'Person 8')))::text, 2),
+  'who left both is named in both');
+select lives_ok($$select pg_temp.erases(8, 101)$$, 'the membership of one side is erased');
+select is((select display_name from public.profiles where id = pg_temp.u(8)), 'Person 8', 'the profile stays for the third business');
+select is(pg_temp.reads(1, 8, 101), '[]', 'that side reads no name');
+select is(pg_temp.reads(1, 8), '[]', 'nor does the other');
+select is(pg_temp.reads(1, 8, 102)::jsonb -> 0 -> 'community' ->> 'display_name', 'Person 8', 'the third business reads it as before');
 
 -- ── the export ──────────────────────────────────────────────────────────────────────────────────────────────────────
 select pg_temp.who(3);

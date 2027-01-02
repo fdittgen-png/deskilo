@@ -29,7 +29,11 @@ begin
     -- who has left and was not erased keeps a name, and only that, for whoever manages the members
     if exists (select 1 from public.members m
                 where m.workspace_id = p_workspace and m.user_id = p_subject
-                  and m.status = 'exited' and not public.member_erased(m.id))
+                  and m.status = 'exited')
+       -- after an erasure no name is read, also in the twin of the business
+       and not exists (select 1 from public.members m
+                        where m.user_id = p_subject and m.workspace_id in (p_workspace, public.workspace_twin_id(p_workspace))
+                          and public.member_profile_closed(m.id))
        and public.has_permission(p_workspace, 'manageMembers') then
       return array['name'];
     end if;\2$n$);
@@ -71,6 +75,36 @@ begin
     $p$(when\s+'privacy_incident'\s+then\s+'managePrivacy')$p$, $n$\1
     when 'member_left' then 'manageMembers'$n$);
   if v_def is null then raise exception 'event_type_restriction is not as expected' using errcode = 'DKN02'; end if;
+  execute v_def;
+end
+$patch$;
+
+-- The caller's own membership that can be erased: the one they have, or the one they have left, until it is erased. Who has left
+-- can still erase what is kept of them.
+create or replace function public.my_erasable_member(p_workspace_id uuid)
+returns public.members language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_member public.members;
+begin
+  select * into v_member from public.members m
+   where m.workspace_id = p_workspace_id and m.user_id = auth.uid()
+     and (m.status in ('active', 'paused') or m.status = 'exited' and not public.member_erased(m.id));
+  if v_member.id is null then
+    raise exception 'not a member of this workspace' using errcode = 'DKK28';
+  end if;
+  return v_member;
+end;
+$fn$;
+revoke execute on function public.my_erasable_member(uuid) from public, anon, authenticated;
+
+-- The rule whether members may erase for themselves is read here as the server reads it: who has left is no member any more.
+do $patch$
+declare
+  v_def text := pg_temp.place_replace(pg_get_functiondef('public.erase_my_membership(uuid)'::regprocedure),
+    $p$public\.setting_value\(\s*p_workspace_id,\s*'privacy\.member_self_service'\s*\)$p$,
+    'public.setting_value_core(p_workspace_id, ''privacy.member_self_service'')');
+begin
+  if v_def is null then raise exception 'erase_my_membership is not as expected' using errcode = 'DKN02'; end if;
   execute v_def;
 end
 $patch$;
