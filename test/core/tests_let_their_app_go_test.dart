@@ -17,6 +17,7 @@ import 'package:go_router/go_router.dart';
 import '../helpers/demo_journey.dart';
 import '../helpers/let_go.dart';
 import '../helpers/screens/demo_journeys.dart' show pumpDemo;
+import '../helpers/who_holds.dart';
 
 final _number = Provider<int>((ref) => 1, name: 'number');
 
@@ -24,6 +25,9 @@ final _number = Provider<int>((ref) => 1, name: 'number');
 final _built = <String, WeakReference<Object>>{};
 
 void main() {
+  // in a bundle its entrypoint stands on this stack, and it names the files that ran before this one
+  final declared = StackTrace.current;
+
   test('a test reads a provider and ends', () {
     final container = ProviderContainer();
     addTearDown(container.dispose);
@@ -106,8 +110,15 @@ void main() {
 
   test('afterwards nobody holds any of them', () async {
     await throwAwayWhatNobodyHolds();
-    expect([for (final MapEntry(:key, :value) in _built.entries) if (value.target != null) key], isEmpty,
-        reason: 'the memory of every test before stays in use until its process ends; what holds an object says the '
-            'getRetainingPath of the VM service');
-  });
+    final stillThere = [for (final MapEntry(:key, :value) in _built.entries) if (value.target != null) key];
+    var who = '';
+    if (stillThere.isNotEmpty) {
+      final before = filesBefore('test/core/tests_let_their_app_go_test.dart', declared);
+      who = '\n${await whoHolds(_built)}\nFiles that ran before in the same process: '
+          '${before.isEmpty ? 'none' : '${before.length}, the last one first\n    ${before.reversed.join('\n    ')}'}';
+    }
+    expect(stillThere, isEmpty,
+        reason: 'the memory of every test before stays in use until its process ends$who');
+    // a failing run writes its whole memory down and reads it
+  }, timeout: const Timeout(Duration(minutes: 5)));
 }
