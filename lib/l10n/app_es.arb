@@ -11774,6 +11774,8 @@
   "failureNothingSaved": "No se ha guardado nada.",
   "failureServerNoAnswer": "El servidor no ha respondido. No sabemos si se ha guardado. Compruébelo antes de intentarlo de nuevo.",
   "failureServerTooSlow": "El servidor ha tardado demasiado y se ha detenido. No se ha guardado nada. Inténtelo de nuevo.",
+  "failureSupportNumber": "Número para el soporte: {reference}",
+  "failureWithSupportNumber": "{what} Número para el soporte: {reference}.",
   "favoriteKeptOnDeviceRefused": "Guardado solo en este dispositivo: su cuenta no puede guardar este lugar.",
   "favoriteKeptOnDeviceUnreachable": "Guardado solo en este dispositivo: no se pudo contactar con su cuenta. Inténtelo de nuevo más tarde.",
   "featureAccessorySupplements": "Suplementos de accesorios",
