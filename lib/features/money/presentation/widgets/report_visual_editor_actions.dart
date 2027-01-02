@@ -27,6 +27,9 @@ mixin ReportVisualEditorActions on ConsumerState<ReportVisualEditor> {
   abstract List<ReportVisualLine> visualLines;
   abstract int? visualEditing;
   TextEditingController get visualEditController;
+
+  /// What the field and the toolbar of the selected line stand in; takes no focus of its own.
+  FocusNode get visualLineFocus;
   void visualUpdate(VoidCallback fn);
 
 
@@ -63,13 +66,23 @@ mixin ReportVisualEditorActions on ConsumerState<ReportVisualEditor> {
     visualSync();
   }
 
+  /// Opens the line at [index] for editing, the keyboard on it.
   void visualSelect(int index) {
     visualUpdate(() {
       visualCommitEditing();
       visualEditing = index;
       visualEditController.text = visualLines[index].content;
     });
+    _visualFocusLine();
   }
+
+  /// Puts the keyboard on the line just opened: on its field, or on the first tool of a line without one.
+  ///
+  /// The line that was chosen is gone with its focus, which then falls back to whatever had it before; the field's own
+  /// wish for the focus does not count once anything had it. So it is given here, when the editor stands.
+  void _visualFocusLine() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) visualLineFocus.traversalDescendants.firstOrNull?.requestFocus();
+      });
 
   void visualDeselect() {
     visualUpdate(() {
@@ -142,11 +155,13 @@ mixin ReportVisualEditorActions on ConsumerState<ReportVisualEditor> {
     return line;
   }
 
+  /// Inserts an empty line of [kind] below the one at [index] and opens it for editing.
   void visualInsertBelow(int index, ReportLineKind kind) {
     visualMutate(() {
       visualAdopt(visualEdit.insertBelow(index, ReportVisualLine(kind, '')));
       visualEditController.text = '';
     });
+    _visualFocusLine();
   }
 
   void visualDelete(int index) {

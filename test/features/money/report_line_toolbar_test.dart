@@ -123,6 +123,7 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('$_band-up-0')), findsOneWidget);
+    expect(_focusedIn('$_band-field-0'), isTrue, reason: 'the line that was chosen has the keyboard');
     expect(
       // The first line cannot go up: that arrow is off and takes no focus.
       await _tabTo(tester, '$_band-insert-0', limit: 20),
