@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 542,
-            "columns": 8840,
+            "columns": 8843,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1491
+            "foreignKeys": 1492
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "896f2dc23756d0b6148a4071887230259dc7a8bac042ac95ed48362949a93989",
+        "checksum": "a107e310ab8220891befaa7f04a97a12e3cfbdee8023a96b257edd897689fac0",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1566,
+        "schemaMarker": 1568,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -51625,6 +51625,27 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 21
+                },
+                {
+                    "name": "handled_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When an operator settled the refused message in another way; null while it waits or was never refused.",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "handled_by",
+                    "type": "uuid",
+                    "comment": "The operator who settled it; null once that account is gone.",
+                    "notNull": false,
+                    "position": 23
+                },
+                {
+                    "name": "handled_note",
+                    "type": "text",
+                    "comment": "With whom and how it was settled, in the words of the operator.",
+                    "notNull": false,
+                    "position": 24
                 }
             ],
             "comment": "#2562 C2b -- identity status assertions this personal home committed for its enrolled workspace installations, and how their delivery went.",
@@ -51677,6 +51698,41 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((valid_until > issued_at))"
+                },
+                {
+                    "name": "identity_status_outbox_handled_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "handled_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (handled_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "users",
+                        "schema": "auth",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "identity_status_outbox_handled_check",
+                    "type": "check",
+                    "columns": [
+                        "handled_at",
+                        "handled_note"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((handled_at IS NULL) = (handled_note IS NULL)) AND ((char_length(handled_note) >= 1) AND (char_length(handled_note) <= 500))))"
                 },
                 {
                     "name": "identity_status_outbox_pkey",

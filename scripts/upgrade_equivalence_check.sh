@@ -152,7 +152,7 @@ run_stream() { # <db> <label>: stdin is the stream
 
 echo "--- fresh: every migration onto the empty project"
 t=$SECONDS
-for f in supabase/migrations/*.sql; do emit "$f"; done | run_stream "$FRESH" fresh
+{ for f in supabase/migrations/*.sql; do emit "$f"; done; emit "$HERE/calls_nobody.sql"; } | run_stream "$FRESH" fresh
 [ "$(marker "$FRESH")" = "$latest" ] || fail "fresh: the marker reads '$(marker "$FRESH")', not $latest"
 say "$count migrations, marker $latest ($((SECONDS - t))s)"
 
@@ -162,6 +162,7 @@ t=$SECONDS
   for f in supabase/migrations/*.sql; do
     [ "$(version_of "$f")" -le "$((10#$BASELINE))" ] && emit "$f"
   done
+  emit "$HERE/calls_nobody.sql"
   emit "$SEED"
   for f in supabase/migrations/*.sql; do
     v="$(version_of "$f")"
@@ -382,6 +383,7 @@ for f in supabase/migrations/*.sql; do
   emit "$f"
 done | run_stream "$PROBE" probe
 [ "$(marker "$PROBE")" = "$latest" ] || fail "probe: the marker reads '$(marker "$PROBE")', not $latest"
+psq "$PROBE" -q -v ON_ERROR_STOP=1 < "$HERE/calls_nobody.sql" || fail "probe: the address of a real installation stayed"
 psq "$PROBE" -At -F $'\t' -c "select migration, fn, verdict, regexp_replace(coalesce(detail, ''), '\s+', ' ', 'g')
                                 from zz_probe.results order by 1, 2" > "$OUT/anchor-trials.tsv" \
   || fail "could not read the trials"

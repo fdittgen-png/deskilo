@@ -555,6 +555,25 @@ one transaction, so it has changed nothing: start the same migration again, then
 go on with the next. If it stops the same way again, look for the other process
 in the database log, where the lines after the error name both.
 
+### An update stops, or the server is lost in the middle of one
+
+Each migration is applied as a whole or not at all, also when the connection breaks. So a stopped update leaves a working server at the
+version before the migration that stopped: `select public.deskilo_schema_version();` says which. People can go on working with it.
+
+1. **Look at the error first.** The sections above and below have the two that are known. Change nothing by hand.
+2. **Go on.** `dart run tool/instance.dart install --ref PROJECT-REF` starts with the migration that stopped and runs only what is missing.
+   Nothing is lost. If the same one stops again, leave the server at its version and report the number of the migration and the error.
+3. **The server does not work, but it can still be read**: make a backup of it now, as under "By hand". It has everything up to this
+   minute, and it is of the version at which the update stopped. Bring it into a new project as under "Restore". You need a checkout that
+   ends at that version: when there is none, move the files with a higher number out of `supabase/migrations` before `create`, and back
+   again before you update.
+4. **The server is gone**: take the last backup and the checkout of its version, as under "Restore", and update the new server when it
+   works. What people did after that backup is missing. Ask them for it.
+
+**Make a backup right before each update.** Then the fourth case loses minutes and not a day.
+
+Every night a check breaks an update in the middle and goes all three ways: [what it shows, and how long it took](../testing/BROKEN_UPGRADE.md).
+
 ### An update stops with DKR24
 
 The migration writes to a business that is at rest, and the server refused it
