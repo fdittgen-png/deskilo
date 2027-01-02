@@ -1515,9 +1515,7 @@ begin
   perform pg_temp.does(1, 'one transfer of B', 'record_standalone_payment_v1', jsonb_build_object('p_workspace_id', a, 'p_financial_subject_id', pg_temp.id('B at A'), 'p_amount_cents', 8398, 'p_note', '',
     'p_method', 'bank_transfer', 'p_paid_on', '2027-07-28', 'p_invoice_ids', '{' || concat_ws(',', pg_temp.id('A5'), pg_temp.id('A9'), pg_temp.id('A12')) || '}', 'p_request_id', pg_temp.req()));
   perform pg_temp.does(1, 'transfer of B confirmed', 'respond_to_event', jsonb_build_object('p_event_id', pg_temp.id('one transfer of B'), 'p_accept', true));
-  perform pg_temp.does(1, 'transfer of B assigned', 'apply_payment_to_invoices', jsonb_build_object('p_workspace_id', a, 'p_payment_ledger_id',
-    (select id from public.ledger_entries where event_id::text = pg_temp.id('one transfer of B')), 'p_allocations', (select jsonb_agg(jsonb_build_object('invoice_id', pg_temp.id(x.k), 'amount_cents', x.cents))
-      from (values ('A5', 3039), ('A9', 3349), ('A12', 2010)) x(k, cents))));
+  -- the payment names its three invoices, so the yes settles them; nobody assigns it by hand
   -- 29: A invoices Ana 75 printed pages; it was 57
   perform clock.move('2027-07-29 09:00+02');
   perform pg_temp.bills(1, 'A14', pg_temp.u(204)::text, '2027-07-29', jsonb_build_array(jsonb_build_object('line_id', gen_random_uuid(), 'description', 'Impression, pages', 'quantity', '75',
