@@ -429,6 +429,7 @@ void main() {
       AttentionAction.approvePurchases: '/money/purchases/approvals',
       AttentionAction.settleClassPlaces: '/sessions/roster',
       AttentionAction.reviewSettlements: '/payment-config',
+      AttentionAction.sayCustomerKinds: '/money/customers',
       AttentionAction.takeOverInvoices: '/money/purchases',
       AttentionAction.reviewEInvoices: '/einvoice-config',
       AttentionAction.matchBankLines: '/money/bank?match=1',

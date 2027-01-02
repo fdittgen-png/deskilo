@@ -4,12 +4,15 @@
 // what happens now. The server answers it: before the check-in opens the client is booked, from then on booked and
 // checked in at once, on a full class they wait. What pays, or what stays open, stands under it. An answer that never
 // came is sent again with the same request: the person is never booked twice.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/privacy/recording_providers.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
@@ -228,15 +231,18 @@ class _AddClientSheetState extends ConsumerState<_AddClientSheet> {
     return rosterRefusalText(context, error) ?? sessionNotDoneText(l10n, error);
   }
 
-  /// Everything that shows who is in a class is read again.
-  void _added() => ref
-    ..invalidate(sessionRosterProvider)
-    ..invalidate(rosterDayProvider)
-    ..invalidate(openPlacesProvider)
-    ..invalidate(clientPlaceProvider)
-    // somebody's first booking puts them on the page of the clients, which may stay open behind this one
-    ..invalidate(deskCustomersProvider)
-    ..invalidate(clientBookingOptionsProvider);
+  /// Everything that shows who is in a class is read again, and who the customers of the business are.
+  void _added() {
+    refreshRosters(ref.invalidate);
+    ref
+      ..invalidate(openPlacesProvider)
+      ..invalidate(clientPlaceProvider)
+      // somebody's first booking puts them on the page of the clients, which may stay open behind this one
+      ..invalidate(deskCustomersProvider)
+      ..invalidate(clientBookingOptionsProvider);
+    // whoever was new has a customer record from now on
+    unawaited(savedTo(ref, const ['billing_customers']));
+  }
 
   /// The notice of [answer]; when the check-in opened while the sheet stood open, it offers to check [name] in.
   void _sayBooked(AppLocalizations l10n, ClientBookingAnswer answer, String name) {

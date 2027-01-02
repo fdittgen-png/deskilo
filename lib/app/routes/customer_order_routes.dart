@@ -24,12 +24,14 @@ List<RouteBase> customerOrderRoutes(RouteEnv env) {
   return [
     GoRoute(
       path: '/money/orders',
+      onExit: leaveRecord,
       redirect: guard,
       builder: (context, state) => CustomerOrdersScreen(customerId: state.uri.queryParameters[customerQuery]),
       // #4795 -- an order is a child of its list: beside it on a large window, a page of its own over it below that
       routes: [
         GoRoute(
           path: ':$_orderIdParam',
+          onExit: leaveRecord,
           redirect: guard,
           pageBuilder: (context, state) => recordPage(context, state, (id) => CustomerOrderScreen(orderId: id)),
         ),

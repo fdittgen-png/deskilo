@@ -33,6 +33,7 @@ import 'provider_fee_providers.dart';
 import 'purchase_approval_provider.dart';
 import 'purchase_order_providers.dart';
 import 'purchase_providers.dart';
+import 'recorded_payments_providers.dart' show receivedPaymentsProvider, recordedPaymentsPageProvider;
 import 'sales_contribution_providers.dart';
 import 'small_business_providers.dart' show smallBusinessStandingProvider;
 import 'standalone_invoice_providers.dart' show invoiceServicesProvider;
@@ -112,6 +113,11 @@ final moneyInvalidations = [
     [memberStatementProvider, heldUsesProvider],
   ),
   InvalidationContribution(const ['invoices'], [invoicesProvider, invoiceByIdProvider]),
+  // the sum received in a month and the list behind it: a payment books an entry, settles an invoice and writes the match
+  InvalidationContribution(
+    const ['ledger_entries', 'invoices', 'invoice_matches'],
+    [receivedPaymentsProvider, recordedPaymentsPageProvider],
+  ),
   // what counts against the limit for small businesses, and that somebody has read what the till changed
   InvalidationContribution(
     // where the law counts money received, a payment moves the turnover: each one, and each refund, writes the match
@@ -177,6 +183,8 @@ final moneyInvalidations = [
       supplierCreditsProvider,
     ],
   ),
+  // An expense a member hands in is filed as a bill in the same step in which its event is written, and a decision on it too.
+  InvalidationContribution(const ['events'], [purchasesProvider, payablesProvider, toPayProvider]),
   // What a movement has become changes the work list, what an equal movement is offered, and the counts of its statement.
   InvalidationContribution(
     const ['bank_statement_lines'],
@@ -249,8 +257,9 @@ final moneyInvalidations = [
     const ['invoices', 'goods_deliveries', 'stock_movements'],
     [goodsWithCustomerProvider, goodsOfInvoiceProvider, goodsOfCreditNoteProvider],
   ),
+  // a customer made with their first booking or sale is a new member row: their name stands in the rows at once
   InvalidationContribution(
-    const ['billing_customers'],
+    const ['billing_customers', 'members'],
     [billingCustomersProvider, billingCustomersWithOneTimeProvider, billingCustomersAsSentProvider],
   ),
   // the country a customer or a member lives in says what goods on a document being written still need

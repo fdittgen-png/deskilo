@@ -21,12 +21,13 @@ import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
 /// A setup whose first goal is an invoice, with [can] as the answer whether it can be written.
-SetupStatus _status(SetupGoalAnswer can) => SetupStatus(
-  firstGoal: SetupFirstGoal(goal: SetupGoal.invoice, steps: const [], reached: false, can: can),
+/// [steps] stand before that goal.
+SetupStatus _status(SetupGoalAnswer can, {List<SetupStepStatus> steps = const []}) => SetupStatus(
+  firstGoal: SetupFirstGoal(goal: SetupGoal.invoice, steps: steps, reached: false, can: can),
 );
 
 /// Says what is left in a business created from [templateId], and gives the page the person chose.
-Future<List<String?>> _created(WidgetTester tester, String templateId, {KnownBusinessKind? kind, SetupGoalAnswer can = const SetupGoalUnchecked()}) async {
+Future<List<String?>> _created(WidgetTester tester, String templateId, {KnownBusinessKind? kind, SetupGoalAnswer can = const SetupGoalUnchecked(), List<SetupStepStatus> steps = const []}) async {
   final chosen = <String?>[];
   await pumpApp(
     tester,
@@ -39,7 +40,7 @@ Future<List<String?>> _created(WidgetTester tester, String templateId, {KnownBus
       ),
     ),
     overrides: [
-      ...standardTestOverrides(workspace: _demo(), localSetup: FakeLocalSetupRepository(status: _status(can))),
+      ...standardTestOverrides(workspace: _demo(), localSetup: FakeLocalSetupRepository(status: _status(can, steps: steps))),
     ],
   );
   await tester.tap(find.text('go'));
@@ -79,6 +80,18 @@ void main() {
     await _created(tester, 'tpl-tiny', can: const SetupGoalCan());
     expect(find.text('Everything is ready'), findsOneWidget);
     expect(find.text('You can write your first invoice.'), findsOneWidget);
+  });
+
+  testWidgets('a step the guide still counts as open: nobody is told that everything is ready', (tester) async {
+    const open = SetupStepStatus(
+      step: 'pricing',
+      milestone: 'invoice',
+      required: true,
+      state: SetupStepState.needsConfiguration,
+      route: '/setup/step/pricing',
+    );
+    await _created(tester, 'tpl-tiny', can: const SetupGoalCan(), steps: const [open]);
+    expect(find.text('Everything is ready'), findsNothing);
   });
 
   test('prices without a currency are asked for in a sentence of their own, in five languages', () {

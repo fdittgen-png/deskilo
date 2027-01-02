@@ -6,9 +6,11 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../parties/party_number_doubts.dart';
 import '../parties/party_values.dart';
 import 'country_field.dart';
 import 'form_kit.dart';
+import 'party_number_check.dart';
 import 'postal_address_fields.dart';
 
 /// The widget keys of a business's controls, which the tests and the task recorder drive.
@@ -33,8 +35,13 @@ class PartySlots {
 
 /// The fields of one business being entered, over the controllers of [fields] that [texts] names.
 class PartyFields {
-  PartyFields(this.fields, {required this.keys, required PartyValues start, CountryList list = CountryList.postal})
-    : _address = PostalAddressFields(fields, keys: keys.address, start: start.address, list: list);
+  PartyFields(this.fields, {
+    required this.keys,
+    required PartyValues start,
+    CountryList list = CountryList.postal,
+    String? registrationKey,
+  }) : _registration = registrationKey == null ? null : fields[registrationKey],
+       _address = PostalAddressFields(fields, keys: keys.address, start: start.address, list: list);
 
   static const vat = 'vat';
   static const name = 'name';
@@ -49,6 +56,10 @@ class PartyFields {
   final FormControllers fields;
   final PartyKeys keys;
   final PostalAddressFields _address;
+
+  /// Where the form holds the registration number of the business, which the VAT number is told against; null for a form
+  /// that asks for none.
+  final TextEditingController? _registration;
 
   /// The business as entered.
   PartyValues read() => PartyValues(name: fields.text(name), vatId: fields.text(vat), address: _address.read());
@@ -78,7 +89,17 @@ class PartyFields {
   }) => [
     if (slots.source case final source?) ...[source, const FormGap()],
     if (asksVat) ...[
-      _text(keys.vat, vat, l10n.billingCustomerVatId, extras),
+      PartyNumberCheck(
+        number: fields[vat],
+        besides: [?_registration, fields[PostalAddressFields.country]],
+        doubtOf: (number, forms) => vatNumberDoubt(
+          number,
+          reference: forms,
+          registration: _registration?.text ?? '',
+          country: fields.text(PostalAddressFields.country),
+        ),
+        child: _text(keys.vat, vat, l10n.billingCustomerVatId, extras),
+      ),
       if (slots.belowVat case final belowVat?) ...[const FormGap.small(), belowVat],
       const FormGap(),
     ],
