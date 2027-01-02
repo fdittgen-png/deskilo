@@ -242,7 +242,7 @@ export default {
   async run({ owner, ana, ben, live, t }) {
     await signIn(owner, t);
     await createBusiness(owner, t, BUSINESS, {
-      country: 'countryNameFR', kind: 'businessKindDescCoworking', plan: 'templateTinyName', notice: 'setupGoalReady',
+      country: 'countryNameFR', kind: 'businessKindDescCoworking', plan: 'templateTinyName',
     });
     await switchOn(owner, t, ['featureSystemDateTitle']);
     const first = firstOfNextMonth(clock().date);
