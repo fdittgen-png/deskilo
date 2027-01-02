@@ -61,7 +61,7 @@ export 'order_results.dart';
 // the line an order carries, for whoever reads an order (the Demo's orders among them)
 export 'quote_conversion.dart';
 // whether an order may be delivered in parts: what each level says, and the business's own setting
-export 'sales_list.dart' hide SalesListRules, salesListPageOf;
+export 'sales_list.dart';
 export 'sales_policy.dart';
 export 'sales_policy_setting.dart';
 export 'standalone_invoice.dart' show DocumentCharge, DocumentTerms, StandaloneLine;

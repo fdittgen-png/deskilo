@@ -30,7 +30,7 @@ export 'quote_decision.dart';
 export 'quote_deposit.dart';
 export 'quote_refusal.dart';
 export 'quote_totals.dart';
-export 'sales_list.dart' hide SalesListRules, salesListPageOf;
+export 'sales_list.dart';
 
 /// Where a quote stands. A quote with anything sent is never deleted.
 enum QuoteStatus {
