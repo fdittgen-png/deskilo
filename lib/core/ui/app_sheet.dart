@@ -21,6 +21,8 @@ import 'open_modal.dart';
 /// side at the desk, and with its handle from below on a phone, over the whole
 /// page with the bar at its end.
 ///
+/// It lies over the whole page area with one shade, and a touch anywhere beside it closes it.
+///
 /// Both ways are opened here and not in a helper: the list of surfaces leaves
 /// out what the kit's own openers call, and names whoever called them.
 Future<T?> showAppSheet<T>({
@@ -42,7 +44,8 @@ Future<T?> showAppSheet<T>({
     isScrollControlled: isScrollControlled,
     showDragHandle: showDragHandle ?? (inMe ? true : null),
     useSafeArea: useSafeArea,
-    useRootNavigator: inMe,
+    // over the whole window, not over the page alone: the room a page leaves free at its sides would stay bright
+    useRootNavigator: true,
     // one that only says how high it may be would else be as wide as a tablet
     constraints: inMe ? constraints?.enforce(const BoxConstraints(maxWidth: MeLayout.sheetWidth)) : constraints,
     sheetAnimationStyle: sheetAnimationStyle,

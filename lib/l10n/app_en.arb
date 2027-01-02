@@ -56392,6 +56392,10 @@
   "@membersTitle": {
     "description": "Title of the owner-only member management screen + its settings entry"
   },
+  "messageFieldLabel": "Write a message",
+  "@messageFieldLabel": {
+    "description": "Name of the field a message of a conversation is written in, shown in it while it is empty and read by a screen reader"
+  },
   "messageInfo": "Message info",
   "@messageInfo": {
     "description": "workspace groups: rename, description, admins, info"

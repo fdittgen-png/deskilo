@@ -42749,6 +42749,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get membersTitle => 'Membres et forfaits';
 
   @override
+  String get messageFieldLabel => 'Écrire un message';
+
+  @override
   String get messageInfo => 'Infos du message';
 
   @override

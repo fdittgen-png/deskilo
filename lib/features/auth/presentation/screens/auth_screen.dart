@@ -268,6 +268,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               AppTextField(
                 controller: _displayName,
                 label: l10n.authDisplayNameLabel,
+                buttonHeight: true,
                 textInputAction: TextInputAction.next,
                 validator: (v) => (v == null || v.trim().isEmpty)
                     ? (l10n.taxRefRequired)
@@ -279,6 +280,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               controller: _email,
               focusNode: _emailFocus,
               label: l10n.authEmailLabel,
+              buttonHeight: true,
               keyboardType: TextInputType.emailAddress,
               autofillHints: const [AutofillHints.email],
               textInputAction: TextInputAction.next,
@@ -291,6 +293,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               key: const ValueKey('auth-password'),
               controller: _password,
               label: l10n.authPasswordLabel,
+              buttonHeight: true,
               action: IconButton(
                   key: const ValueKey('auth-show-password'),
                   tooltip: _obscurePassword

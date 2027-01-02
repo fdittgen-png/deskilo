@@ -13,7 +13,7 @@ import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/money_face.dart';
 import 'package:deskilo/features/money/presentation/invoice_journey.dart';
 import 'package:deskilo/features/money/presentation/invoice_status.dart';
-import 'package:deskilo/features/money/presentation/widgets/invoice_journey_view.dart';
+import 'package:deskilo/features/money/presentation/widgets/invoice_journey_bar.dart';
 import 'package:deskilo/features/money/providers/money_face_controller.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';

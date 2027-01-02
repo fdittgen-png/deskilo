@@ -42274,6 +42274,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersTitle => 'Members & plans';
 
   @override
+  String get messageFieldLabel => 'Write a message';
+
+  @override
   String get messageInfo => 'Message info';
 
   @override

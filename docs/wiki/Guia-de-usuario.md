@@ -1437,7 +1437,7 @@ Usted quiere preguntarle algo a un compañero sin salir del espacio.
 **Pasos**
 
 1. Abra [Miembros](https://fdittgen-png.github.io/deskilo/#/directory), toque una tarjeta para abrir la página del miembro y toque **Mensajes**.
-2. Escriba en el campo **Su mensaje**.
+2. Escriba en el campo **Escribir un mensaje**.
 3. Toque **Enviar**.
 
 **Conviene saber**

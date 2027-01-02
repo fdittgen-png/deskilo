@@ -91,6 +91,10 @@ class LegalIdentityVatFields extends ConsumerWidget {
         // #2357 -- how often the return is filed, beside when the tax falls due (#4644).
         if (declarations)
           FieldPair(
+            values: (
+              vatTaxPointChosen(context, ref, country: country, value: taxPoint),
+              vatDeclarationPeriodName(l10n, declarationPeriod ?? VatDeclarationPeriod.fallback),
+            ),
             first: taxPointField,
             second: VatDeclarationPeriodField(
               key: const ValueKey('legal-identity-period-field'),

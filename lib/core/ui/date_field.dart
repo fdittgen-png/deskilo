@@ -23,6 +23,7 @@ import 'adaptive/task_surface.dart';
 import 'app_date_picker.dart';
 import 'form_kit.dart';
 import 'kit/headed_field.dart';
+import 'kit/kit_metrics.dart';
 
 export '../format/date_input.dart' show DateInputProblem, DateRead;
 
@@ -252,7 +253,7 @@ class _AppDateFieldState extends State<AppDateField> {
               : context.l10n.dateFieldReadAs(
                   DateFormat.yMMMMEEEEd(_locale).format(date),
                 ),
-          helperMaxLines: 3,
+          helperMaxLines: KitMetrics.helpLines,
           errorText: _problem(read),
           errorMaxLines: 3,
           suffixIcon: Row(

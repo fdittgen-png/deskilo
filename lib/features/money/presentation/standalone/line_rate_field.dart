@@ -56,6 +56,13 @@ class LineRateField extends StatelessWidget {
     return vatRateText(appFormatOf(context), rate);
   }
 
+  /// The words of the rate chosen, for a line that asks whether they fit beside the price; empty where none is asked.
+  String shown(BuildContext context) {
+    if (noVat != null || rates.isEmpty) return '';
+    final chosen = rates.where((rate) => rate.id == form.rateId).firstOrNull;
+    return chosen == null ? usualRateText(context.l10n, appFormatOf(context), rates) : _word(context, chosen);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

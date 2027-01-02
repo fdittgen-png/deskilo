@@ -3,6 +3,8 @@
 // The closed field of a choice whose list opens as a task of its own, with a search in it.
 import 'package:flutter/material.dart';
 
+import '../../../../core/ui/kit/kit_metrics.dart';
+
 /// The closed field: a labelled box that opens the list, by tap or by keyboard.
 class ListFieldFace extends StatelessWidget {
   const ListFieldFace({
@@ -45,6 +47,7 @@ class ListFieldFace extends StatelessWidget {
           hintText: hint,
           errorText: error,
           helperText: helper,
+          helperMaxLines: KitMetrics.helpLines,
           enabled: onTap != null,
           suffixIcon: const Icon(Icons.arrow_drop_down),
         ),

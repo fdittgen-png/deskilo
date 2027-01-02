@@ -42629,6 +42629,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get membersTitle => 'Membri e piani';
 
   @override
+  String get messageFieldLabel => 'Scrivere un messaggio';
+
+  @override
   String get messageInfo => 'Info messaggio';
 
   @override

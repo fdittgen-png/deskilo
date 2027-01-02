@@ -18,6 +18,7 @@ import '../core/motion/motion.dart';
 import '../core/privacy/recording_banner.dart';
 import '../core/shortcuts/bare_keys_switch.dart';
 import '../core/shortcuts/shortcut_scope.dart';
+import '../core/ui/adaptive/touch_sizes.dart';
 import '../core/ui/app_scroll_behavior.dart';
 import '../core/ui/kit/form_scroll.dart';
 import '../core/ui/kit/page_title.dart';
@@ -131,7 +132,7 @@ class DeskiloApp extends ConsumerWidget {
       // shows on every route there is, and above the splash, so it is
       // there from the first frame the workspace is known.
       // #970 — the demo blur sits above everything, banner included.
-      builder: (context, child) => MotionSettings(
+      builder: (context, child) => TouchSizes(child: MotionSettings(
         animationsEnabled: animations,
         // #1379 — the demonstration bar renders INSIDE the app, where a
         // theme and five languages exist. In live mode there is no
@@ -216,7 +217,7 @@ class DeskiloApp extends ConsumerWidget {
             ),
           ),
           ),
-        )),
+        ))),
       ),
       routerConfig: ref.watch(appRouterConfigProvider),
       ),

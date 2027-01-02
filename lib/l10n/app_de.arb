@@ -21539,6 +21539,7 @@
   "membersTabPlan": "Tarif",
   "membersTabProfile": "Profil",
   "membersTitle": "Mitglieder & Tarife",
+  "messageFieldLabel": "Eine Nachricht schreiben",
   "messageInfo": "Nachrichteninfo",
   "@messageInfo": {
     "description": "workspace groups: rename, description, admins, info"

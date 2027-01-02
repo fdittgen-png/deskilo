@@ -129,10 +129,14 @@ class _CaptureShieldState extends ConsumerState<CaptureShield> {
             horizontal: AppSpacing.lg,
             vertical: AppSpacing.xs,
           ),
-          child: Text(
-            l10n.captureWebNotice,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          // a sentence of its own: else a screen reader takes it for the name of the page around the thread
+          child: Semantics(
+            container: true,
+            child: Text(
+              l10n.captureWebNotice,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
           ),
         ),
         Expanded(

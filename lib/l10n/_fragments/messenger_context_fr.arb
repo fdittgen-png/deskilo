@@ -48,5 +48,6 @@
   "messengerRefusedUnavailable": "Cette entreprise n’accepte pas de demandes pour le moment.",
   "messengerRefusedLimit": "Trop d’un coup. Veuillez patienter une minute.",
   "captureWebNotice": "Votre navigateur ne peut pas empêcher les captures d’écran de cette conversation.",
-  "captureRecordingHidden": "Masqué pendant l’enregistrement ou la recopie de votre écran."
+  "captureRecordingHidden": "Masqué pendant l’enregistrement ou la recopie de votre écran.",
+  "messageFieldLabel": "Écrire un message"
 }

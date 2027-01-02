@@ -72,7 +72,7 @@ Vuole chiedere qualcosa a un collega senza lasciare lo spazio di lavoro.
 **Passaggi**
 
 1. Apra [Membri](app:/directory), tocchi una scheda per aprire la pagina del membro e poi tocchi **Messaggi**.
-2. Scriva nel campo **Il suo messaggio**.
+2. Scriva nel campo **Scrivere un messaggio**.
 3. Tocchi **Invia**.
 
 **Da sapere**

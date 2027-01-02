@@ -37,6 +37,12 @@
 
   <title>DesKilo</title>
   <link rel="manifest" href="manifest.json">
+  <!-- With a screen reader on, Flutter lays an element over each control and writes the control's name into it. A name
+       longer than its control ran out of the element and took the clicks on the control below; it ends at the box. -->
+  <style>
+    flt-semantics[role="button"], flt-semantics[role="link"], flt-semantics[role="tab"], flt-semantics[role="menuitem"],
+    flt-semantics[role="checkbox"], flt-semantics[role="radio"], flt-semantics[role="switch"] { overflow: hidden; }
+  </style>
   <!-- #5218: the page's own status until Flutter's first frame (boot_status.js). -->
   <style>
     #boot-status { position: fixed; inset: 0; z-index: 2147483647; display: flex; flex-direction: column;

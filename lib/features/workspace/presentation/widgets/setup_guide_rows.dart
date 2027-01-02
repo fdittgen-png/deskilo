@@ -139,18 +139,16 @@ class SetupNextCard extends ConsumerWidget {
           child: Text(l10n.setupGuideTryDemo),
         ),
     ];
-    final card = Card(
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-      color: theme.colorScheme.primaryContainer,
+    final card = _SetupCard(
       shape: selected
           ? RoundedRectangleBorder(
               borderRadius: AppRadius.mdAll,
               side: BorderSide(color: theme.colorScheme.primary, width: 2),
             )
           : null,
-      child: Padding(
-        padding: AppSpacing.mdAll,
-        child: Column(
+      builder: (context) {
+        final theme = Theme.of(context);
+        return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (missing case final words?) ...[
@@ -172,10 +170,43 @@ class SetupNextCard extends ConsumerWidget {
               Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.xs, children: buttons),
             ],
           ],
+        );
+      },
+    );
+    return Semantics(key: const ValueKey('setup-guide-next'), container: true, selected: selected, child: card);
+  }
+}
+
+/// A card of the guide in the strong colour of what comes next. Its texts and its buttons without a colour of their own
+/// take the colour made for that ground: the page's own text colour is light in the dark theme, and so is the card.
+class _SetupCard extends StatelessWidget {
+  const _SetupCard({required this.builder, this.shape, super.key});
+
+  /// What the card says, built with the colours of the card.
+  final WidgetBuilder builder;
+  final ShapeBorder? shape;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final on = theme.colorScheme.onPrimaryContainer;
+    final words = ButtonStyle(foregroundColor: WidgetStatePropertyAll(on));
+    return Card(
+      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+      color: theme.colorScheme.primaryContainer,
+      shape: shape,
+      child: Theme(
+        data: theme.copyWith(
+          textTheme: theme.textTheme.apply(bodyColor: on, displayColor: on),
+          textButtonTheme: TextButtonThemeData(style: words.merge(theme.textButtonTheme.style)),
+          outlinedButtonTheme: OutlinedButtonThemeData(style: words.merge(theme.outlinedButtonTheme.style)),
+        ),
+        child: DefaultTextStyle.merge(
+          style: TextStyle(color: on),
+          child: Padding(padding: AppSpacing.mdAll, child: Builder(builder: builder)),
         ),
       ),
     );
-    return Semantics(key: const ValueKey('setup-guide-next'), container: true, selected: selected, child: card);
   }
 }
 
@@ -190,14 +221,9 @@ class SetupReadyCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    return Card(
+    return _SetupCard(
       key: const ValueKey('setup-guide-ready'),
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-      color: theme.colorScheme.primaryContainer,
-      child: Padding(
-        padding: AppSpacing.mdAll,
-        child: Column(
+      builder: (context) => Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -211,7 +237,6 @@ class SetupReadyCard extends ConsumerWidget {
             },
           ],
         ),
-      ),
     );
   }
 

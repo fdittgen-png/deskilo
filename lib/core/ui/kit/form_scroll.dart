@@ -90,9 +90,9 @@ class PageTraversalPolicy extends ReadingOrderTraversalPolicy {
     // Each sorted apart: a control scrolled under the bar shares no band
     // with the bar's own. A form's controls in the order they are built.
     for (final MapEntry(key: scroll, value: block) in blocks.entries) {
-      if (!block.every(_inForm)) {
-        blocks[scroll] = super.sortDescendants(block, currentNode).toList();
-      }
+      blocks[scroll] = block.every(_inForm)
+          ? _asTheyStand(scroll, block)
+          : super.sortDescendants(block, currentNode).toList();
     }
     final outside = standing.isEmpty
         ? const <FocusNode>[]
@@ -111,6 +111,20 @@ class PageTraversalPolicy extends ReadingOrderTraversalPolicy {
       out.addAll(blocks[order[next]]!);
     }
     return out;
+  }
+
+  /// The controls of a form, [block], in the order they stand in the tree under [scroll]. The order they come in says
+  /// when each was built: a pair of fields measures its room first and is built after the single fields under it.
+  static List<FocusNode> _asTheyStand(ScrollableState scroll, List<FocusNode> block) {
+    final waiting = {for (final node in block) node.context: node};
+    final found = <FocusNode>[];
+    void look(Element element) {
+      if (waiting.remove(element) case final node?) found.add(node);
+      if (waiting.isNotEmpty) element.visitChildren(look);
+    }
+
+    scroll.context.visitChildElements(look);
+    return [...found, ...waiting.values];
   }
 
   /// The outermost vertical scrolling area that holds [node] and the top of

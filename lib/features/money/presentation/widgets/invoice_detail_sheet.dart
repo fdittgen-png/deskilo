@@ -27,6 +27,7 @@ import '../invoice_journey.dart';
 import '../invoice_status.dart';
 import '../period_label.dart';
 import 'invoice_detail_sections.dart';
+import 'invoice_journey_bar.dart';
 import 'invoice_journey_view.dart';
 import 'invoice_payment_code_card.dart';
 import 'invoice_sheet_actions.dart';

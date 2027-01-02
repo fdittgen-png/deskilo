@@ -430,16 +430,37 @@ export function appDriver(current, { lang = 'en', txt = (s) => s, did = async ()
   /**
    * Gives the window another size and waits until the page has it. The cursor leaves its field first: on a phone a
    * window that shrinks while somebody types is taken for the keyboard coming up, and the page keeps its old size.
+   *
+   * Lists go back to their top before. When a list that was scrolled fits whole into the new window, the web engine keeps
+   * its old scroll position in the nodes a screen reader uses: they stand lower than what is drawn, by that much.
    */
   async function resize({ width, height }) {
     await current().evaluate(() => document.activeElement?.blur());
     await sleep(300);
+    await listsToTop();
     await current().setViewportSize({ width, height });
     await until(() => current().evaluate(() => {
       const r = document.getElementById('flt-semantic-node-0')?.getBoundingClientRect();
       return r && Math.abs(r.width - innerWidth) < 2 && Math.abs(r.height - innerHeight) < 2 ? true : null;
     }), 'the page does not take the size ' + width + 'x' + height, 10000);
     await idle();
+  }
+
+  /** Turns every list that was scrolled back to its top; one that does not go there is left as it is. */
+  async function listsToTop() {
+    const scrolled = () => current().evaluate(() => [...document.querySelectorAll('flt-semantics')]
+      .filter((e) => e.scrollTop > 0)
+      .map((e) => e.getBoundingClientRect())
+      .filter((r) => r.width > 0 && r.height > 0)
+      .map((r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 })));
+    await until(async () => {
+      const places = await scrolled();
+      for (const p of places) {
+        await current().mouse.move(p.x, p.y);
+        await current().mouse.wheel(0, -20000);
+      }
+      return places.length ? null : true;
+    }, '', 4000).catch(() => {});
   }
 
   /** Asks [look] until it answers something, for [timeout] ms; then fails with [otherwise]. */
