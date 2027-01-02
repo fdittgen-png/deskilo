@@ -147,7 +147,8 @@ String _stepStateLabel(AppLocalizations l10n, InvoiceStepState state) =>
 /// The four steps as a bar: a dot per step joined by a line, done steps
 /// filled, the current one ringed, the closed step of an erroneous
 /// invoice crossed. Labels under the dots so the bar reads without a
-/// legend.
+/// legend. Where a word of a step is wider than a quarter of the card, the
+/// steps stand one under the other, each beside its dot.
 class InvoiceJourneyBar extends StatelessWidget {
   const InvoiceJourneyBar({super.key, required this.journey});
 
@@ -158,14 +159,32 @@ class InvoiceJourneyBar extends StatelessWidget {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final steps = journey.steps;
-    final labelStyle = Theme.of(context).textTheme.labelSmall;
+    Widget label(InvoiceStep step) => Text(
+      invoiceStepLabel(l10n, step),
+      key: ValueKey('invoice-journey-step-${step.name}'),
+      style: _labelStyle(context, steps[step]!),
+      textAlign: TextAlign.center,
+    );
     return Semantics(
       label: [
         for (final step in InvoiceStep.values)
           l10n.labelWithValue(invoiceStepLabel(l10n, step), _stepStateLabel(l10n, steps[step]!)),
       ].join(', '),
       // #3285 — fits a phone: four columns, labels wrap, no sideways scroll.
-      child: Row(
+      child: LayoutBuilder(builder: (context, box) => !_wordsFit(context, box.maxWidth / InvoiceStep.values.length)
+          ? Column(
+        key: const ValueKey('invoice-journey-bar'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.xs,
+        children: [
+          for (final step in InvoiceStep.values)
+            Row(
+              spacing: AppSpacing.sm,
+              children: [_Dot(state: steps[step]!), Flexible(child: label(step))],
+            ),
+        ],
+      )
+          : Row(
         key: const ValueKey('invoice-journey-bar'),
         children: [
           for (final (i, step) in InvoiceStep.values.indexed)
@@ -191,28 +210,45 @@ class InvoiceJourneyBar extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    invoiceStepLabel(l10n, step),
-                    key: ValueKey('invoice-journey-step-${step.name}'),
-                    style: labelStyle?.copyWith(
-                      color: switch (steps[step]!) {
-                        InvoiceStepState.current => scheme.primary,
-                        InvoiceStepState.cancelled => scheme.error,
-                        InvoiceStepState.done => scheme.onSurface,
-                        InvoiceStepState.todo => scheme.outline,
-                      },
-                      fontWeight: steps[step] == InvoiceStepState.current
-                          ? FontWeight.bold
-                          : null,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
+                  label(step),
                 ],
               ),
             ),
         ],
-      ),
+      )),
     );
+  }
+
+  /// How the name of a step in [state] is written.
+  TextStyle? _labelStyle(BuildContext context, InvoiceStepState state) {
+    final scheme = Theme.of(context).colorScheme;
+    return Theme.of(context).textTheme.labelSmall?.copyWith(
+      color: switch (state) {
+        InvoiceStepState.current => scheme.primary,
+        InvoiceStepState.cancelled => scheme.error,
+        InvoiceStepState.done => scheme.onSurface,
+        InvoiceStepState.todo => scheme.outline,
+      },
+      fontWeight: state == InvoiceStepState.current ? FontWeight.bold : null,
+    );
+  }
+
+  /// Whether the longest word of each step is whole in [width], at the reader's text size.
+  bool _wordsFit(BuildContext context, double width) {
+    for (final step in InvoiceStep.values) {
+      final painter = TextPainter(
+        text: TextSpan(
+          text: invoiceStepLabel(context.l10n, step),
+          style: DefaultTextStyle.of(context).style.merge(_labelStyle(context, journey.steps[step]!)),
+        ),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout();
+      final widest = painter.minIntrinsicWidth;
+      painter.dispose();
+      if (widest > width) return false;
+    }
+    return true;
   }
 
   /// The line INTO a step takes that step's colour: reached steps draw a

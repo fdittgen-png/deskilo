@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import 'form_kit.dart' show FormErrorsScope;
 import 'kit/headed_field.dart';
+import 'kit/kit_metrics.dart';
 import 'me_kit/me_tokens.dart';
 
 /// One value of [T] chosen from [items], with a [hint] while none is and an
@@ -92,7 +93,7 @@ class AppDropdownField<T> extends StatelessWidget {
         errorText: shown,
         errorMaxLines: 4,
         helperText: helper,
-        helperMaxLines: 5,
+        helperMaxLines: KitMetrics.helpLines,
         suffixIcon: headed ? null : help,
       ),
       hint: hint == null ? null : Text(hint!),

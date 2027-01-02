@@ -24,6 +24,7 @@ class FieldPair extends StatelessWidget {
     this.firstFlex = 1,
     this.secondFlex = 1,
     this.labels,
+    this.values,
     this.minRoom = 0,
     this.stackedOnPhone = false,
     super.key,
@@ -37,6 +38,10 @@ class FieldPair extends StatelessWidget {
   /// The two fields' labels: the pair stands side by side only where both are read whole.
   final (String, String)? labels;
 
+  /// The values the two fields show, for choices out of a list: the pair stands side by side only where both are read
+  /// whole beside the sign that opens the list.
+  final (String, String)? values;
+
   /// The room a pair with [labels] asks for beside whole labels: a form that is one column on a phone gives
   /// [FieldPairMetrics.pairMinWidth].
   final double minRoom;
@@ -47,15 +52,18 @@ class FieldPair extends StatelessWidget {
   // content-fit: the room a field's own padding takes from its label, on both sides
   static const double _labelInset = 2 * AppSpacing.md;
 
-  /// Whether [label] is whole on one line in a field [width] wide, at the reader's text size.
-  bool _whole(BuildContext context, String label, double width) {
+  // content-fit: the room a choice takes from its value: its padding on both sides and the sign that opens the list
+  static const double _choiceInset = 2 * AppSpacing.lg + 24;
+
+  /// Whether [text], written in [style], is whole on one line in [width], at the reader's text size.
+  bool _whole(BuildContext context, String text, double width, TextStyle? style) {
     final painter = TextPainter(
-      text: TextSpan(text: label, style: Theme.of(context).textTheme.bodyLarge),
+      text: TextSpan(text: text, style: style),
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
       maxLines: 1,
     )..layout();
-    final whole = painter.width <= width - _labelInset;
+    final whole = painter.width <= width;
     painter.dispose();
     return whole;
   }
@@ -63,11 +71,19 @@ class FieldPair extends StatelessWidget {
   /// Whether the two stand side by side in [room].
   bool _paired(BuildContext context, double room) {
     if (stackedOnPhone && WindowClass.of(context) == WindowClass.compact) return false;
+    final part = (room - AppSpacing.md) / (firstFlex + secondFlex);
+    final type = Theme.of(context).textTheme;
+    if (values case (final first, final second)?) {
+      if (!_whole(context, first, part * firstFlex - _choiceInset, type.titleMedium) ||
+          !_whole(context, second, part * secondFlex - _choiceInset, type.titleMedium)) {
+        return false;
+      }
+    }
     final labels = this.labels;
     if (labels == null) return room >= FieldPairMetrics.pairMinWidth;
     if (room < minRoom) return false;
-    final part = (room - AppSpacing.md) / (firstFlex + secondFlex);
-    return _whole(context, labels.$1, part * firstFlex) && _whole(context, labels.$2, part * secondFlex);
+    return _whole(context, labels.$1, part * firstFlex - _labelInset, type.bodyLarge) &&
+        _whole(context, labels.$2, part * secondFlex - _labelInset, type.bodyLarge);
   }
 
   @override
