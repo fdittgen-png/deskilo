@@ -16,6 +16,8 @@ begin
     raise exception 'invalid cursor' using errcode = '22023';
   end if;
   return coalesce((select jsonb_agg(page order by page.occurred_at desc,page.id desc) from (
+    -- only the documents of this page are asked what is left of them
+    select listed.*, left_of.still_due_cents, left_of.paid_in_full from (
     select activity.* from (
       select i.id,i.workspace_id,w.name as workspace_name,i.issued_at as occurred_at,
         i.number as reference,i.title as description,i.total_cents as amount_cents,i.currency,
@@ -49,6 +51,13 @@ begin
     ) activity
     where p_before_at is null or (activity.occurred_at,activity.id)<(p_before_at,p_before_id)
     order by activity.occurred_at desc,activity.id desc limit 50
+    ) listed
+    left join lateral (
+      -- a payment that waits for its approval has paid nothing yet
+      select b.to_collect + b.waiting as still_due_cents,
+             b.to_collect + b.waiting = 0 and b.given_up = 0 and b.paid > 0 as paid_in_full
+        from public.invoice_balance(listed.id) b
+    ) left_of on p_kind = 'invoices' and listed.status = 'issued' and not listed.credits_invoice and listed.amount_cents >= 0
   ) page),'[]'::jsonb);
 end;
 $function$

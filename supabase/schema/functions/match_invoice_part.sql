@@ -119,12 +119,15 @@ begin
   if p_resolution = 'over_credit_note' then
     insert into public.ledger_entries
       (workspace_id, member_id, kind, category, amount_cents,
-       description, period, allocation_mode)
+       description, text_facts, period, allocation_mode)
     values
       (v_invoice.workspace_id, v_invoice.member_id, 'credit',
        'adjustment', v_paid - v_due,
        'Credit note ' || v_invoice.number
          || case when v_note = '' then '' else ' — ' || v_note end,
+       -- the same said as facts: whoever reads it reads it in their own language
+       jsonb_build_object('kind', 'credit_kept', 'version', 1, 'values',
+         jsonb_strip_nulls(jsonb_build_object('number', v_invoice.number, 'note', nullif(v_note, '')))),
        to_char(public.workspace_today(v_invoice.workspace_id), 'YYYY-MM'),
        -- a credit that waits is assigned by a person: no month deducts it by itself
        case when v_has_policy then 'explicit' else v_payment.allocation_mode end)

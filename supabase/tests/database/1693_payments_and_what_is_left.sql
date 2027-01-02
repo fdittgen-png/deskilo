@@ -88,9 +88,11 @@ select results_eq($t$select l.amount_cents, l.description, l.text_facts from pub
   $t$values (1000, 'Credit note L-2 — rounding'::text, '{"kind": "credit_kept", "version": 1, "values": {"number": "L-2", "note": "rounding"}}'::jsonb),
             (500, 'Credit note L-3', '{"kind": "credit_kept", "version": 1, "values": {"number": "L-3"}}')$t$,
   'each credit names its invoice, and its note where there is one');
+select set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'aal', 'aal2')::text, true);
 select is((select count(*)::int from jsonb_array_elements(
              public.invoice_lines_for(pg_temp.u(203), to_char(public.workspace_today(pg_temp.u(101)), 'YYYY-MM'))) e
             where e -> 'text' ->> 'kind' = 'credit_kept'), 2, 'the next invoice carries the facts of both on its lines');
+select set_config('request.jwt.claims', '', true);
 
 -- ---- the activity ----
 select is(pg_temp.match(304, 404, 'under_accepted', 'a part'), 'done', '30.00 is paid on 120.00 of which 20.00 was credited');
@@ -110,7 +112,7 @@ select is((select count(*)::int from jsonb_array_elements(pg_temp.run_as(3, 'sel
 
 -- ---- who may ask ----
 select is(pg_temp.run_as(2, 'select jsonb_array_length(public.my_financial_activity_v2(''invoices''))::text'), '0', 'another member sees none of it');
-select throws_ok($t$select public.my_financial_activity_v2('invoices')$t$, '42501', null, 'who is not signed in is refused');
+select throws_ok($t$select public.my_financial_activity_v2('invoices')$t$, 'P0001', 'not authenticated', 'who is not signed in is refused');
 select is(has_function_privilege('anon', 'public.my_financial_activity_v2(text, timestamptz, uuid)', 'execute')
        or has_function_privilege('anon', 'public.counter_invoice_payment_v1(uuid, uuid, uuid, uuid, bigint, jsonb)', 'execute')
        or has_function_privilege('authenticated', 'public.match_invoice_part(public.members, uuid, uuid, text, text, integer, uuid)', 'execute'),

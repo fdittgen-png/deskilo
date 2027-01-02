@@ -84,10 +84,11 @@ begin
   v_number := public.next_document_number(p_workspace_id, 'receipt');
   v_today := public.workspace_today(p_workspace_id);
   insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on,
-                                     allocation_mode)
+                                     allocation_mode, text_facts)
   values (p_workspace_id, v_inv.member_id, 'credit', 'payment', p_amount_minor::int,
           'Till payment ' || v_number || ' of invoice ' || coalesce(v_inv.number, ''), to_char(v_today, 'YYYY-MM'), v_today,
-          'explicit')
+          'explicit', jsonb_build_object('kind', 'till_payment', 'version', 1, 'values',
+            jsonb_build_object('number', v_number, 'invoice', coalesce(v_inv.number, ''))))
   returning id into v_ledger;
   select * into v_actor from public.members m where m.id = v_me and m.user_id = auth.uid();
   perform public.match_invoice_part(v_actor, p_invoice_id, v_ledger,
