@@ -6,6 +6,8 @@ import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 /// The address and public key of the installation [client] talks to, or null without a key.
 ({String server, String publicKey})? installationPublicEndpoint(SupabaseClient client) {
-  final key = client.rest.headers['apikey'];
+  // the client keeps its key for itself and adds it as a call leaves; its live connection is the one part that says it, and it says it for
+  // a client that signs in elsewhere too, whose `auth` may not be asked
+  final key = client.rest.headers['apikey'] ?? client.realtime.headers['apikey'];
   return key == null || key.isEmpty ? null : (server: Uri.parse(client.rest.url).origin, publicKey: key);
 }

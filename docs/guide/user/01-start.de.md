@@ -337,6 +337,7 @@ Sie möchten an einer Stelle sehen, was als Nächstes kommt, was auf Sie wartet 
 - Gehören Sie zu mehreren Betrieben, nennt **Wartet auf Sie** auch jeden Betrieb, in dem etwas auf Sie wartet: wie viel zu entscheiden ist und seit wann. **Öffnen** führt zur Liste dieses Betriebs. Ein Testbetrieb ist so benannt und steht zuletzt.
 - Die Zahl bei einem Ort zählt, was dort auf Sie wartet. Ein Ort, an dem Ihre Anfrage noch offen ist, zeigt **Anfrage gesendet · wartet auf eine Antwort** statt Ihrer Rolle.
 - Ein Ort auf einem anderen Server steht unter dem Namen dieses Servers und öffnet sich auf ihm, mit Ihrem dortigen Konto.
+- **Beispielbetriebe** steht unter Ihren Orten, wenn der Server, auf dem Sie angemeldet sind, welche zeigt. Drücken Sie auf **Als Inhaber ansehen** oder **Als Mitglied ansehen**, um sich in einem umzusehen. Dort lässt sich nichts ändern, und beim Verlassen kommen Sie zu Ihren Orten zurück.
 - Ein Betrieb steht in einem Quadrat mit runden Ecken, eine Person in einem Kreis. Ein Betrieb auf einem anderen Server zeigt nur die ersten Buchstaben seines Namens, nie sein Bild (siehe [Symbol des Betriebs](help:user.workspace.settings.branding)).
 
 **Siehe auch:** [Ihre Orte ordnen](help:user.me.organise) · [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles)

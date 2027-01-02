@@ -14,6 +14,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/l10n/context_l10n.dart';
+import '../../core/looking_around/look_environment.dart';
 import '../../core/navigation/navigation_style.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/theme/app_spacing.dart';
@@ -346,7 +347,7 @@ Widget _drawerHead(
           ),
           // A node of its own: it is the only line of the head, and without
           // one its tap would be that of everything around the sidebar.
-          MergeSemantics(
+          if (LookEnvironment.maybeOf(context) == null) MergeSemantics(
             child: ListTile(
               key: const ValueKey('drawer-back-to-me'),
               leading: const PersonalAvatar(),

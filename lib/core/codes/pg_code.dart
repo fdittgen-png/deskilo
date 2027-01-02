@@ -17,6 +17,9 @@ abstract final class PgCode {
   /// `serialization_failure`: the transaction is retried.
   static const serializationFailure = '40001';
 
+  /// `read_only_sql_transaction`: a change in a call that may only read, as every call of a visitor is.
+  static const readOnlyTransaction = '25006';
+
   /// `undefined_function`: a server that does not have the function yet.
   static const undefinedFunction = '42883';
 

@@ -204,9 +204,12 @@ abstract interface class MeEntryControl implements Widget {}
 /// An act inside a line of an entry: as high as its words, and reached within a finger's room around them, which the entry
 /// lends it.
 class MeLineAct extends StatelessWidget implements MeEntryControl {
-  const MeLineAct(this.label, {super.key, required this.onPressed});
+  const MeLineAct(this.label, {super.key, this.said, required this.onPressed});
 
   final String label;
+
+  /// What a screen reader says for it, where the words alone do not tell which thing it is about.
+  final String? said;
   final VoidCallback? onPressed;
 
   /// A button that takes no more room than its words.
@@ -219,7 +222,7 @@ class MeLineAct extends StatelessWidget implements MeEntryControl {
 
   @override
   // recorder-key-exempt: the key of the act is on the whole of it
-  Widget build(BuildContext context) => TapRoom(child: TextButton(style: bare, onPressed: onPressed, child: Text(label)));
+  Widget build(BuildContext context) => TapRoom(child: TextButton(style: bare, onPressed: onPressed, child: Text(label, semanticsLabel: said)));
 }
 
 /// What went wrong with an act on the thing of an entry, said in its lines, and the way to do it again.

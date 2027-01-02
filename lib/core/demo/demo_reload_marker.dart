@@ -20,12 +20,18 @@ bool needsDemoReloadEntry(DemoReloadMarkerState state, Uri route) {
       state == DemoReloadMarkerState.unavailable) {
     return false;
   }
-  if (route.path == '/demo') return false;
+  return !isEntryLink(route);
+}
+
+/// Whether [route] is a way in of its own, a link to the Demo, an invitation or the answer of a sign-in: whoever opens one means it,
+/// whatever this tab was in before.
+bool isEntryLink(Uri route) {
+  if (route.path == '/demo') return true;
   if (route.path == '/onboarding' && route.queryParameters['join'] == '1') {
-    return false;
+    return true;
   }
   if (route.path == '/auth') {
-    if (route.queryParameters['demo'] == '1') return false;
+    if (route.queryParameters['demo'] == '1') return true;
     if (route.queryParameters.keys.any(
       const {
         'code',
@@ -35,11 +41,11 @@ bool needsDemoReloadEntry(DemoReloadMarkerState state, Uri route) {
         'token_hash',
       }.contains,
     )) {
-      return false;
+      return true;
     }
   }
-  if (route.scheme == 'deskilo' && route.host == 'join') return false;
-  return true;
+  if (route.scheme == 'deskilo' && route.host == 'join') return true;
+  return false;
 }
 
 /// A tab-local storage adapter. Implementations may throw when unavailable.

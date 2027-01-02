@@ -12,6 +12,7 @@ import '../core/backend/context_client_providers.dart';
 import '../core/data/supabase_trace_report_sink.dart';
 import '../core/demo/demo_entry.dart';
 import '../core/instance/schema_compatibility.dart';
+import '../core/looking_around/look_providers.dart';
 import '../core/settings/active_settings.dart';
 import '../core/settings/setting_defaults.g.dart';
 import '../core/time/clock.dart';
@@ -33,7 +34,9 @@ final traceReportingProvider = Provider<void>((ref) {
   final demo = ref.watch(demoEntryProvider);
   // Until the switch is read nothing is sent: off is the safe side of unknown.
   final on = ref.watch(traceReportsSwitchProvider).value ?? false;
-  if (!signedIn || demo || !on) return;
+  // What goes wrong in a visit to the made-up businesses is not the person's to report.
+  final looking = ref.watch(lookVisitProvider.select((visit) => visit != null));
+  if (!signedIn || demo || looking || !on) return;
   final settings = ref.watch(platformSettingsProvider).value;
   int setting(String key, int registryDefault) =>
       settings != null && settings.definitions.containsKey(key)

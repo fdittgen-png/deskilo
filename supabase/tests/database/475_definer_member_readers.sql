@@ -270,6 +270,10 @@ insert into listed (sig, reason) values
    'edits a managed identity: refused for a customer-only row (managed columns frozen, and managed_identities carries the refusal trigger); its billing identity is in billing_parties'),
   ('vies_check_subject(uuid,uuid,uuid)',
    'by one subject id, under an explicit finance or customer right: a customer-only subject is a legitimate target, the seller bills it'),
+  ('look_people()',
+   'for a visitor''s call alone, and nobody else: the ids of the people of made-up businesses the operator shows, a former one too, whose name stands on the records; a customer-only subject has no login'),
+  ('operator_shown_businesses_v1()',
+   'for the operator of the server alone: names the owner and the member whose sight a made-up business lends, one of each, by role and login'),
   ('workspace_owners(uuid)',
    'the owners, by role and login');
 
@@ -351,7 +355,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 125, 'the list holds 125 reasoned exceptions');
+select ok((select count(*) from listed) = 127, 'the list holds 127 reasoned exceptions');
 
 select * from finish();
 rollback;

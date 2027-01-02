@@ -281,6 +281,8 @@ abstract final class DkCode {
   static const dkr34 = 'DKR34';
   static const dkr35 = 'DKR35';
   static const dkr36 = 'DKR36';
+  static const dkr37 = 'DKR37';
+  static const dkr38 = 'DKR38';
   static const dks01 = 'DKS01';
   static const dks02 = 'DKS02';
   static const dkt01 = 'DKT01';
@@ -364,10 +366,10 @@ abstract final class DkCode {
     dkr01, dkr02, dkr03, dkr04, dkr05, dkr06, dkr07, dkr08, dkr09, dkr10, dkr11, dkr12,
     dkr13, dkr14, dkr15, dkr16, dkr17, dkr18, dkr19, dkr20, dkr21, dkr22, dkr23, dkr24,
     dkr25, dkr26, dkr27, dkr28, dkr29, dkr30, dkr31, dkr32, dkr33, dkr34, dkr35, dkr36,
-    dks01, dks02, dkt01, dkt02, dkt03, dkt04, dkt05, dkt06, dku01, dku02, dku03, dku04,
-    dku05, dku06, dku07, dku08, dku09, dku10, dku11, dku12, dku13, dku14, dku15, dku16,
-    dku17, dku18, dku19, dku20, dku21, dku22, dku23, dku24, dku25, dkv01, dkv02, dkv03,
-    dkv04, dkw01, dkw02, dkx01, dkx02, dkx03, dkx04, dkx05, dkx06, dkx07, dkx08, dkx09,
-    dkx10, dkx11, dkx12, dkx13, dkx14, dky01, dky02, dky03, dkz01,
+    dkr37, dkr38, dks01, dks02, dkt01, dkt02, dkt03, dkt04, dkt05, dkt06, dku01, dku02,
+    dku03, dku04, dku05, dku06, dku07, dku08, dku09, dku10, dku11, dku12, dku13, dku14,
+    dku15, dku16, dku17, dku18, dku19, dku20, dku21, dku22, dku23, dku24, dku25, dkv01,
+    dkv02, dkv03, dkv04, dkw01, dkw02, dkx01, dkx02, dkx03, dkx04, dkx05, dkx06, dkx07,
+    dkx08, dkx09, dkx10, dkx11, dkx12, dkx13, dkx14, dky01, dky02, dky03, dkz01,
   };
 }
