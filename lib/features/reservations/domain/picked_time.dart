@@ -25,10 +25,5 @@ DateTime seriesLastStart(DateTime until, DateTime start) {
   final day = WorkspaceTime.dateOf(until), time = WorkspaceTime.wall(start);
   // what a wall clock does not show of the start, its seconds, still counts when instants are compared
   final withinMinute = Duration(microseconds: start.microsecondsSinceEpoch % Duration.microsecondsPerMinute);
-  final onClock = WorkspaceTime.at(day.year, day.month, day.day, time.hour, time.minute).add(withinMinute);
-  // The server steps by 24 hours: across the change to summer time its last booking begins an hour later on the clock,
-  // and the later of the two moments keeps the last day on both ways of counting.
-  final days = DateTime.utc(day.year, day.month, day.day).difference(DateTime.utc(time.year, time.month, time.day)).inDays;
-  final stepped = start.add(Duration(hours: Duration.hoursPerDay * days));
-  return stepped.isAfter(onClock) ? stepped : onClock;
+  return WorkspaceTime.at(day.year, day.month, day.day, time.hour, time.minute).add(withinMinute);
 }

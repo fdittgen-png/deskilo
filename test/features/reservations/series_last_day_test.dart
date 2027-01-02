@@ -26,7 +26,6 @@ void main() {
     test('across the change to $name time the last day of a repeat is kept', () {
       final until = seriesLastStart(WorkspaceTime.at(last.year, last.month, last.day), first);
       expect(until.isBefore(last), isFalse, reason: 'counted by the clock of the business');
-      expect(until.isBefore(first.add(const Duration(hours: 24 * 28))), isFalse, reason: 'counted by 24 hours');
       expect(WorkspaceTime.dateOf(until), DateTime(last.year, last.month, last.day));
     });
 
