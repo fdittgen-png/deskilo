@@ -2557,6 +2557,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get attentionCustomerKindsUnread =>
+      'Non è stato possibile leggere i clienti senza tipo indicato';
+
+  @override
   String attentionDecide(String subject) {
     return 'Da decidere: $subject';
   }
@@ -2945,6 +2949,18 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: 'Esaminare $count rendiconti di regolamento trattenuti',
       one: 'Esaminare 1 rendiconto di regolamento trattenuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSayCustomerKinds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Indicare se $count clienti sono fatturati come azienda o come privato',
+      one: 'Indicare se 1 cliente è fatturato come azienda o come privato',
     );
     return '$_temp0';
   }
@@ -38301,6 +38317,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get linkedDetailsVat => 'Applica l’IVA';
 
   @override
+  String linkedDetailsWaiting(String name) {
+    return '$name ha confermato il collegamento, ma il suo indirizzo non è ancora nella scheda: il documento porterebbe solo il nome. Riprendi prima i suoi dati.';
+  }
+
+  @override
   String get linkedDetailsYours => 'I Suoi';
 
   @override
@@ -47345,6 +47366,25 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get partyLinksAskedTitle => 'Insegnanti e fornitori';
+
+  @override
+  String get partyNumberDigits =>
+      'Queste cifre non vanno d’accordo. Una è probabilmente sbagliata.';
+
+  @override
+  String get partyNumberOtherSiren => 'Questa partita IVA è di un altro SIREN.';
+
+  @override
+  String get partyNumberPostalCode => 'Un codice postale francese ha 5 cifre.';
+
+  @override
+  String get partyNumberSirenLength =>
+      'Un SIREN ha 9 cifre, un SIRET ne ha 14.';
+
+  @override
+  String partyNumberVatForm(String prefix) {
+    return 'Una partita IVA che inizia con $prefix ha un’altra forma. La controlli.';
+  }
 
   @override
   String passesEndingClassesLeft(int count) {

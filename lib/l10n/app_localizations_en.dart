@@ -2538,6 +2538,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get attentionCustomerKindsUnread =>
+      'The customers without a stated kind could not be read';
+
+  @override
   String attentionDecide(String subject) {
     return 'Decide: $subject';
   }
@@ -2925,6 +2929,18 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Look at $count settlement reports kept for review',
       one: 'Look at 1 settlement report kept for review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSayCustomerKinds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Say whether $count customers are billed as a business or as a person',
+      one: 'Say whether 1 customer is billed as a business or as a person',
     );
     return '$_temp0';
   }
@@ -37990,6 +38006,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkedDetailsVat => 'Charges VAT';
 
   @override
+  String linkedDetailsWaiting(String name) {
+    return '$name has confirmed the link, but its address is not in your record yet: the document would carry the name only. Take its details over first.';
+  }
+
+  @override
   String get linkedDetailsYours => 'Yours';
 
   @override
@@ -46957,6 +46978,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyLinksAskedTitle => 'Teachers and suppliers';
+
+  @override
+  String get partyNumberDigits =>
+      'These digits do not fit together. One of them is probably mistyped.';
+
+  @override
+  String get partyNumberOtherSiren =>
+      'This VAT number belongs to another SIREN.';
+
+  @override
+  String get partyNumberPostalCode => 'A French postal code has 5 digits.';
+
+  @override
+  String get partyNumberSirenLength => 'A SIREN has 9 digits, a SIRET has 14.';
+
+  @override
+  String partyNumberVatForm(String prefix) {
+    return 'A VAT number that starts with $prefix has another form. Please check it.';
+  }
 
   @override
   String passesEndingClassesLeft(int count) {

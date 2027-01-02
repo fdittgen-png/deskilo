@@ -3958,6 +3958,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Confirm 1 declared payment} other{Confirm {count} declared payments}}'**
   String attentionConfirmPayments(int count);
 
+  /// A row of What needs you: the customers whose kind nobody has said could not be read; a tap reads them again: attentionCustomerKindsUnread
+  ///
+  /// In en, this message translates to:
+  /// **'The customers without a stated kind could not be read'**
+  String get attentionCustomerKindsUnread;
+
   /// #2326: attentionDecide
   ///
   /// In en, this message translates to:
@@ -4256,6 +4262,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Look at 1 settlement report kept for review} other{Look at {count} settlement reports kept for review}}'**
   String attentionReviewSettlements(int count);
+
+  /// The line of What needs you for a French business; count is how many customers have no kind: attentionSayCustomerKinds
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Say whether 1 customer is billed as a business or as a person} other{Say whether {count} customers are billed as a business or as a person}}'**
+  String attentionSayCustomerKinds(int count);
 
   /// What needs you: one entry for all of them
   ///
@@ -57082,6 +57094,12 @@ abstract class AppLocalizations {
   /// **'Charges VAT'**
   String get linkedDetailsVat;
 
+  /// On a document for a linked business whose record has no address; name is the business: linkedDetailsWaiting
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has confirmed the link, but its address is not in your record yet: the document would carry the name only. Take its details over first.'**
+  String linkedDetailsWaiting(String name);
+
   /// Column: what this business has on the record.
   ///
   /// In en, this message translates to:
@@ -70801,6 +70819,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Teachers and suppliers'**
   String get partyLinksAskedTitle;
+
+  /// Under a registration or VAT number whose check digit does not fit: partyNumberDigits
+  ///
+  /// In en, this message translates to:
+  /// **'These digits do not fit together. One of them is probably mistyped.'**
+  String get partyNumberDigits;
+
+  /// Under a VAT number that does not hold the SIREN entered beside it: partyNumberOtherSiren
+  ///
+  /// In en, this message translates to:
+  /// **'This VAT number belongs to another SIREN.'**
+  String get partyNumberOtherSiren;
+
+  /// Under a French postal code of another length: partyNumberPostalCode
+  ///
+  /// In en, this message translates to:
+  /// **'A French postal code has 5 digits.'**
+  String get partyNumberPostalCode;
+
+  /// Under a French registration number of another length: partyNumberSirenLength
+  ///
+  /// In en, this message translates to:
+  /// **'A SIREN has 9 digits, a SIRET has 14.'**
+  String get partyNumberSirenLength;
+
+  /// Under a VAT number; prefix is the country letters it starts with: partyNumberVatForm
+  ///
+  /// In en, this message translates to:
+  /// **'A VAT number that starts with {prefix} has another form. Please check it.'**
+  String partyNumberVatForm(String prefix);
 
   /// The figures on memberships, places and passes, and the lists behind them
   ///

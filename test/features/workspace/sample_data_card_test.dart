@@ -4,6 +4,8 @@
 // and only for someone who configures it. With no batch it explains and
 // fills; with one it shows the counts and clears; a clear that did not
 // happen says "not cleared" and offers a retry that clears, never "done".
+import 'package:deskilo/app/realtime_invalidations.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/domain/sample_data.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -66,6 +68,7 @@ Future<void> _pump(
   _FakeSampleData repository, {
   String environment = 'dev',
   bool configures = true,
+  void Function()? onLedgerRead,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -76,6 +79,11 @@ Future<void> _pump(
         ),
         myPermissionsProvider.overrideWithValue({
           if (configures) WorkspacePermission.manageConfiguration,
+        }),
+        ...realtimeWiringFromApp,
+        myLedgerProvider.overrideWith((ref) async {
+          onLedgerRead?.call();
+          return const [];
         }),
       ],
       child: const MaterialApp(
@@ -137,6 +145,20 @@ void main() {
     expect(repository.calls, ['clear']);
     expect(find.byKey(const ValueKey('sample-data-fill')), findsOneWidget);
     expect(find.byKey(const ValueKey('sample-data-not-cleared')), findsNothing);
+  });
+
+  testWidgets('a clear has the open pages and the badges of the menu read again', (tester) async {
+    var reads = 0;
+    await _pump(tester, _FakeSampleData(open: _batch), onLedgerRead: () => reads++);
+    // the menu counts from the entries while this page is open
+    ProviderScope.containerOf(tester.element(find.byType(SampleDataCard))).listen(myLedgerProvider, (_, _) {});
+    await tester.pump();
+    expect(reads, 1);
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear')));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump();
+    }
+    expect(reads, 2);
   });
 
   testWidgets('a failed clear says not cleared, and the retry clears', (
