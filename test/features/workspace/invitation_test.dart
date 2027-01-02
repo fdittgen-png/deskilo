@@ -14,6 +14,7 @@ import 'package:deskilo/core/ui/form_choice_controls.dart';
 import 'package:deskilo/features/workspace/domain/invitation_message.dart';
 import 'package:deskilo/features/workspace/domain/invite_uri.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/invitation_text.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/invite_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -188,8 +189,9 @@ void main() {
               launched.add(uri);
               return true;
             }),
-            textSharerProvider.overrideWithValue((text) async {
+            textSharingProvider.overrideWithValue((text) async {
               shared.add(text);
+              return TextShareOutcome.shared;
             }),
           ],
           child: const DeskiloApp(),

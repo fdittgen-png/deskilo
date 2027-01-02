@@ -47918,6 +47918,12 @@ abstract class AppLocalizations {
   /// **'Also give access to the real space'**
   String get inviteAlsoProdTitle;
 
+  /// A quiet button below an invitation that was made: empties the form for the next person, who gets a code of their own.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite somebody else'**
+  String get inviteAnother;
+
   /// Shown as the error under a field in workspace code screen (workspace), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -47941,6 +47947,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last name (optional)'**
   String get inviteLastNameLabel;
+
+  /// Label over the code of an invitation that was just made; a copy button stands beside the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code'**
+  String get inviteMadeCodeLabel;
+
+  /// Label over the message of an invitation that was just made; a copy button stands beside the message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message to send'**
+  String get inviteMadeMessageLabel;
+
+  /// Shown above the code and the message of an invitation that was just made.
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation is ready. Its code is for one person and works once.'**
+  String get inviteMadeNote;
+
+  /// A quiet button in the window of an invitation: makes the personal code and shows it with the message, without opening another app.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the code without sending it'**
+  String get inviteMakeOnly;
+
+  /// Shown in the window of an invitation when the device has no way to share a text; the message to copy stands below it.
+  ///
+  /// In en, this message translates to:
+  /// **'This device cannot share a text. Copy the message and send it yourself.'**
+  String get inviteNotShared;
 
   /// Footnote on the invite screen: owner role is never invitable
   ///

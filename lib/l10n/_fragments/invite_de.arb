@@ -17,5 +17,11 @@
   "inviteAlsoProdTitle": "Auch Zugang zum echten Raum geben",
   "inviteAlsoProdSubtitle": "Die Person tritt dem Testraum in jedem Fall bei. Die Rolle muss den Zugang zum echten Raum trotzdem erlauben.",
   "featureMemberEnvironmentsTitle": "Die Umgebungen wählen, für die eine Person freigeschaltet wird",
-  "featureMemberEnvironmentsDesc": "Wenn Sie jemanden einladen, wählen Sie, ob er auch den echten Raum erreicht. Dem Testraum tritt er in jedem Fall bei, und die Rolle muss den Zugang zum echten Raum trotzdem erlauben."
+  "featureMemberEnvironmentsDesc": "Wenn Sie jemanden einladen, wählen Sie, ob er auch den echten Raum erreicht. Dem Testraum tritt er in jedem Fall bei, und die Rolle muss den Zugang zum echten Raum trotzdem erlauben.",
+  "inviteMadeNote": "Die Einladung ist fertig. Ihr Code gilt für eine Person und funktioniert einmal.",
+  "inviteMadeCodeLabel": "Einladungscode",
+  "inviteMadeMessageLabel": "Nachricht zum Versenden",
+  "inviteNotShared": "Dieses Gerät kann keinen Text teilen. Kopieren Sie die Nachricht und senden Sie sie selbst.",
+  "inviteMakeOnly": "Code erstellen, ohne ihn zu senden",
+  "inviteAnother": "Eine weitere Person einladen"
 }

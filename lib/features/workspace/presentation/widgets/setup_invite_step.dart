@@ -26,6 +26,7 @@ import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/invite_uri.dart';
 import '../../domain/workspace.dart';
 import '../../providers/business_server_providers.dart';
+import 'invitation_text.dart';
 import 'invite_sheet.dart';
 
 class SetupInviteStep extends ConsumerStatefulWidget {

@@ -32235,6 +32235,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get inviteAlsoProdTitle => 'Dare anche accesso allo spazio reale';
 
   @override
+  String get inviteAnother => 'Invitare un\'altra persona';
+
+  @override
   String get inviteCreateFailed =>
       'Impossibile creare l\'invito. Controlli la connessione e riprovi.';
 
@@ -32246,6 +32249,23 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get inviteLastNameLabel => 'Cognome (facoltativo)';
+
+  @override
+  String get inviteMadeCodeLabel => 'Codice d\'invito';
+
+  @override
+  String get inviteMadeMessageLabel => 'Messaggio da inviare';
+
+  @override
+  String get inviteMadeNote =>
+      'L\'invito è pronto. Il suo codice è per una sola persona e vale una volta.';
+
+  @override
+  String get inviteMakeOnly => 'Creare il codice senza inviarlo';
+
+  @override
+  String get inviteNotShared =>
+      'Questo dispositivo non può condividere un testo. Copi il messaggio e lo invii Lei.';
 
   @override
   String get inviteOwnerNote =>

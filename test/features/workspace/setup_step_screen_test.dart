@@ -13,7 +13,7 @@ import 'package:deskilo/features/workspace/application/grant_member_essentials.d
 import 'package:deskilo/features/workspace/domain/invite_uri.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_step_screen.dart';
-import 'package:deskilo/features/workspace/presentation/widgets/invite_sheet.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/invitation_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -218,8 +218,9 @@ void main() {
         'invite',
         repo: repo,
         extra: [
-          textSharerProvider.overrideWithValue((text) async {
+          textSharingProvider.overrideWithValue((text) async {
             shared.add(text);
+            return TextShareOutcome.shared;
           }),
         ],
       );

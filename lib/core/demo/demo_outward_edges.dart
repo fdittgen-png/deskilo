@@ -31,6 +31,7 @@ import '../instance/schema_compatibility.dart';
 import '../push/push_connector.dart';
 import '../push/push_endpoint_repository.dart';
 import '../share/file_sharer.dart';
+import '../share/text_sharer.dart';
 
 /// Everything a session was asked to send outwards, in order.
 class DemoOutwardEdges {
@@ -112,7 +113,11 @@ class DemoOutwardEdges {
     return FileShareOutcome.sent;
   }
 
-  Future<void> shareText(String text) async => sharedTexts.add(text);
+  /// Keeps the text instead of sharing it, and answers as a device that did share it.
+  Future<TextShareOutcome> shareText(String text) async {
+    sharedTexts.add(text);
+    return TextShareOutcome.shared;
+  }
 
   Future<bool> openLink(Uri uri) async {
     openedLinks.add(uri);

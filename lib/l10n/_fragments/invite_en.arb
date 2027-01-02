@@ -91,5 +91,29 @@
   "featureMemberEnvironmentsDesc": "When you invite somebody, choose whether they also reach the real space. They join the test space either way, and the role still has to allow access to the real one.",
   "@featureMemberEnvironmentsDesc": {
     "description": "Shown as a text in feature copy (workspace)."
+  },
+  "inviteMadeNote": "The invitation is ready. Its code is for one person and works once.",
+  "@inviteMadeNote": {
+    "description": "Shown above the code and the message of an invitation that was just made."
+  },
+  "inviteMadeCodeLabel": "Invitation code",
+  "@inviteMadeCodeLabel": {
+    "description": "Label over the code of an invitation that was just made; a copy button stands beside the code."
+  },
+  "inviteMadeMessageLabel": "Message to send",
+  "@inviteMadeMessageLabel": {
+    "description": "Label over the message of an invitation that was just made; a copy button stands beside the message."
+  },
+  "inviteNotShared": "This device cannot share a text. Copy the message and send it yourself.",
+  "@inviteNotShared": {
+    "description": "Shown in the window of an invitation when the device has no way to share a text; the message to copy stands below it."
+  },
+  "inviteMakeOnly": "Make the code without sending it",
+  "@inviteMakeOnly": {
+    "description": "A quiet button in the window of an invitation: makes the personal code and shows it with the message, without opening another app."
+  },
+  "inviteAnother": "Invite somebody else",
+  "@inviteAnother": {
+    "description": "A quiet button below an invitation that was made: empties the form for the next person, who gets a code of their own."
   }
 }

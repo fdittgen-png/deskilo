@@ -55,7 +55,10 @@ void main() {
         ...standardTestOverrides(workspace: repo, connectedSources: connected),
         if (elsewhere) selectedWorkspaceHostProvider.overrideWith(() => _Elsewhere(business.id)),
         if (elsewhere) currentWorkspaceProvider.overrideWith((ref) async => business),
-        textSharerProvider.overrideWithValue((text) async => shared.add(text)),
+        textSharingProvider.overrideWithValue((text) async {
+          shared.add(text);
+          return TextShareOutcome.shared;
+        }),
       ],
     );
     await tester.pumpAndSettle();

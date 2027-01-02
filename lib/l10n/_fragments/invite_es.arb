@@ -17,5 +17,11 @@
   "inviteAlsoProdTitle": "Dar también acceso al espacio real",
   "inviteAlsoProdSubtitle": "La persona se une al espacio de prueba en cualquier caso. El rol todavía tiene que permitir el acceso al espacio real.",
   "featureMemberEnvironmentsTitle": "Elegir los entornos en los que se activa a una persona",
-  "featureMemberEnvironmentsDesc": "Cuando invite a alguien, elija si también llega al espacio real. Se une al espacio de prueba en cualquier caso, y el rol todavía tiene que permitir el acceso al espacio real."
+  "featureMemberEnvironmentsDesc": "Cuando invite a alguien, elija si también llega al espacio real. Se une al espacio de prueba en cualquier caso, y el rol todavía tiene que permitir el acceso al espacio real.",
+  "inviteMadeNote": "La invitación está lista. Su código es para una sola persona y sirve una vez.",
+  "inviteMadeCodeLabel": "Código de invitación",
+  "inviteMadeMessageLabel": "Mensaje para enviar",
+  "inviteNotShared": "Este dispositivo no puede compartir un texto. Copie el mensaje y envíelo usted.",
+  "inviteMakeOnly": "Crear el código sin enviarlo",
+  "inviteAnother": "Invitar a otra persona"
 }

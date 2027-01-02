@@ -38,7 +38,7 @@ import '../../providers/workspace_providers.dart';
 import '../country_change_confirm.dart';
 import 'business_icon_tile.dart';
 import 'business_kind_sheet.dart';
-import 'invite_sheet.dart';
+import 'invitation_text.dart';
 import 'setup_basics_preview.dart';
 import 'setup_draft_frame.dart';
 

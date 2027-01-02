@@ -17,5 +17,11 @@
   "inviteAlsoProdTitle": "Donner aussi accès à l'espace réel",
   "inviteAlsoProdSubtitle": "La personne rejoint l'espace de test dans tous les cas. Le rôle doit malgré tout autoriser l'accès à l'espace réel.",
   "featureMemberEnvironmentsTitle": "Choisir les environnements sur lesquels une personne est activée",
-  "featureMemberEnvironmentsDesc": "Quand vous invitez quelqu'un, choisissez s'il atteint aussi l'espace réel. Il rejoint l'espace de test dans tous les cas, et le rôle doit malgré tout autoriser l'accès à l'espace réel."
+  "featureMemberEnvironmentsDesc": "Quand vous invitez quelqu'un, choisissez s'il atteint aussi l'espace réel. Il rejoint l'espace de test dans tous les cas, et le rôle doit malgré tout autoriser l'accès à l'espace réel.",
+  "inviteMadeNote": "L'invitation est prête. Son code est pour une seule personne et ne sert qu'une fois.",
+  "inviteMadeCodeLabel": "Code d'invitation",
+  "inviteMadeMessageLabel": "Message à envoyer",
+  "inviteNotShared": "Cet appareil ne peut pas partager de texte. Copiez le message et envoyez-le vous-même.",
+  "inviteMakeOnly": "Créer le code sans l'envoyer",
+  "inviteAnother": "Inviter quelqu'un d'autre"
 }
