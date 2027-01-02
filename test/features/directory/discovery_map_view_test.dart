@@ -22,6 +22,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../core/ui/me_kit/me_host.dart';
+import '../../helpers/device_answers.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../ux/experience_guards.dart' show loadSheetFonts;
@@ -135,6 +136,8 @@ void _expectInFront(WidgetTester tester, PublicWorkspace place) =>
     expect(tester.getCenter(_card(place)).dx, closeTo(tester.view.physicalSize.width / 2, 1), reason: place.name);
 
 void main() {
+  setUp(leaveTheFolderQuestionOpen);
+
   // the room of a card and of a pin is measured in the letters of the app: those of a test are twice as wide
   setUpAll(() => loadSheetFonts(always: true));
 

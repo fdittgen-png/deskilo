@@ -14,6 +14,7 @@ import '../core/navigation/feature_sheets.dart'
         memberProfileOpenerProvider, settingEditOpenerProvider, whatsappNumberOpenerProvider;
 import '../core/navigation/needed_function.dart' show neededFunctionsProvider;
 import '../core/navigation/note_money_records.dart';
+import '../core/parties/number_forms_provider.dart';
 import '../core/state/keeps_shown_people.dart';
 import '../core/state/settled_value.dart';
 import '../core/time/business_calendar.dart';
@@ -396,6 +397,8 @@ final List<Override> featureSheetsFromApp = [
   memberLeftActionProvider.overrideWithValue((id, name) => FreeBookingsButton(memberId: id, name: name)),
   // whoever is billed has a name wherever members are named (the workspace never imports money).
   memberNameSourcesProvider.overrideWithValue(const [billingCustomerNames]),
+  // a VAT number typed in a form is held against the forms of the countries this business knows
+  numberFormsProvider.overrideWith((ref) => ref.watch(readyWorkspaceContextProvider)?.taxReference.set),
 ];
 
 /// #4479 -- the units an item reads of its group, for a line that starts in one: none while the groups feature is off.

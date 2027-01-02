@@ -1,0 +1,7 @@
+{
+  "@@locale": "fr",
+  "attentionSayCustomerKinds": "{count, plural, one{Dire si {count} client est facturé comme entreprise ou comme particulier} other{Dire si {count} clients sont facturés comme entreprise ou comme particulier}}",
+  "@attentionSayCustomerKinds": {"description":"The line of What needs you for a French business; count is how many customers have no kind: attentionSayCustomerKinds","placeholders":{"count":{"type":"int"}}},
+  "attentionCustomerKindsUnread": "Les clients dont le type manque n’ont pas pu être lus",
+  "@attentionCustomerKindsUnread": {"description":"A row of What needs you: the customers whose kind nobody has said could not be read; a tap reads them again: attentionCustomerKindsUnread"}
+}

@@ -3958,6 +3958,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Confirm 1 declared payment} other{Confirm {count} declared payments}}'**
   String attentionConfirmPayments(int count);
 
+  /// A row of What needs you: the customers whose kind nobody has said could not be read; a tap reads them again: attentionCustomerKindsUnread
+  ///
+  /// In en, this message translates to:
+  /// **'The customers without a stated kind could not be read'**
+  String get attentionCustomerKindsUnread;
+
   /// #2326: attentionDecide
   ///
   /// In en, this message translates to:
@@ -4256,6 +4262,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Look at 1 settlement report kept for review} other{Look at {count} settlement reports kept for review}}'**
   String attentionReviewSettlements(int count);
+
+  /// The line of What needs you for a French business; count is how many customers have no kind: attentionSayCustomerKinds
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Say whether 1 customer is billed as a business or as a person} other{Say whether {count} customers are billed as a business or as a person}}'**
+  String attentionSayCustomerKinds(int count);
 
   /// What needs you: one entry for all of them
   ///
@@ -4821,11 +4833,29 @@ abstract class AppLocalizations {
   /// **'Free time period'**
   String get availabilityGranularityFlexible;
 
+  /// availability: what the free time range means
+  ///
+  /// In en, this message translates to:
+  /// **'Free time range: each booking has the start and the end the person chooses.'**
+  String get availabilityGranularityFlexibleHint;
+
   /// Radio option: every booking covers the whole day (0032)
   ///
   /// In en, this message translates to:
   /// **'Full days only'**
   String get availabilityGranularityFullDay;
+
+  /// availability: what whole days mean
+  ///
+  /// In en, this message translates to:
+  /// **'Full days: each booking covers the whole working day.'**
+  String get availabilityGranularityFullDayHint;
+
+  /// availability: what a grid of minutes means
+  ///
+  /// In en, this message translates to:
+  /// **'Time grid: bookings start and end {minutes, plural, one{on a step of 1 minute} other{on a step of {minutes} minutes}}.'**
+  String availabilityGranularityGridHint(int minutes);
 
   /// Radio option: bookings must cover a half day or the full day
   ///
@@ -4838,6 +4868,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Real hours (exact from–to, half/full days as shortcuts)'**
   String get availabilityGranularityHours;
+
+  /// availability: what real hours mean
+  ///
+  /// In en, this message translates to:
+  /// **'Hours: a booking has an exact start and end; the half days and the full day can still be chosen.'**
+  String get availabilityGranularityHoursHint;
 
   /// Section header above the booking-granularity radio options
   ///
@@ -57148,6 +57184,12 @@ abstract class AppLocalizations {
   /// **'Charges VAT'**
   String get linkedDetailsVat;
 
+  /// On a document for a linked business whose record has no address; name is the business: linkedDetailsWaiting
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has confirmed the link, but its address is not in your record yet: the document would carry the name only. Take its details over first.'**
+  String linkedDetailsWaiting(String name);
+
   /// Column: what this business has on the record.
   ///
   /// In en, this message translates to:
@@ -70921,6 +70963,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Teachers and suppliers'**
   String get partyLinksAskedTitle;
+
+  /// Under a registration or VAT number whose check digit does not fit: partyNumberDigits
+  ///
+  /// In en, this message translates to:
+  /// **'These digits do not fit together. One of them is probably mistyped.'**
+  String get partyNumberDigits;
+
+  /// Under a VAT number that does not hold the SIREN entered beside it: partyNumberOtherSiren
+  ///
+  /// In en, this message translates to:
+  /// **'This VAT number belongs to another SIREN.'**
+  String get partyNumberOtherSiren;
+
+  /// Under a French postal code of another length: partyNumberPostalCode
+  ///
+  /// In en, this message translates to:
+  /// **'A French postal code has 5 digits.'**
+  String get partyNumberPostalCode;
+
+  /// Under a French registration number of another length: partyNumberSirenLength
+  ///
+  /// In en, this message translates to:
+  /// **'A SIREN has 9 digits, a SIRET has 14.'**
+  String get partyNumberSirenLength;
+
+  /// Under a VAT number; prefix is the country letters it starts with: partyNumberVatForm
+  ///
+  /// In en, this message translates to:
+  /// **'A VAT number that starts with {prefix} has another form. Please check it.'**
+  String partyNumberVatForm(String prefix);
 
   /// The figures on memberships, places and passes, and the lists behind them
   ///
@@ -93266,6 +93338,24 @@ abstract class AppLocalizations {
   /// **'Clear sample data'**
   String get sampleDataClear;
 
+  /// setup guide: the question before the sample data is erased, with what it holds
+  ///
+  /// In en, this message translates to:
+  /// **'This erases from this space: {members, plural, one{1 member} other{{members} members}}, {bookings, plural, one{1 booking} other{{bookings} bookings}}, {payments, plural, one{1 payment} other{{payments} payments}}. Your own members, bookings and payments stay.'**
+  String sampleDataClearAsk(int members, int bookings, int payments);
+
+  /// setup guide: title of the question before the sample data is erased
+  ///
+  /// In en, this message translates to:
+  /// **'Erase the sample data?'**
+  String get sampleDataClearTitle;
+
+  /// setup guide: said once the sample data is erased, with what was erased
+  ///
+  /// In en, this message translates to:
+  /// **'The sample data is erased: {members, plural, one{1 member} other{{members} members}}, {bookings, plural, one{1 booking} other{{bookings} bookings}}, {payments, plural, one{1 payment} other{{payments} payments}}.'**
+  String sampleDataCleared(int members, int bookings, int payments);
+
   /// #2872 setup guide: what the open sample data batch holds
   ///
   /// In en, this message translates to:
@@ -106441,6 +106531,12 @@ abstract class AppLocalizations {
   /// **'No places yet. Draw the rooms, desks and seats in the editor, or start from a template.'**
   String get setupPlacesEmpty;
 
+  /// setup places: no places yet, where the templates are not offered
+  ///
+  /// In en, this message translates to:
+  /// **'No places yet. Draw the rooms, desks and seats in the editor.'**
+  String get setupPlacesEmptyEditor;
+
   /// #2870 setup steps: setupPlacesFromTemplate
   ///
   /// In en, this message translates to:
@@ -106908,6 +107004,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Because you charge VAT'**
   String get setupReasonVatRegistered;
+
+  /// setup guide: the cross that puts the bar back to the guide away
+  ///
+  /// In en, this message translates to:
+  /// **'Close this bar'**
+  String get setupReturnClose;
 
   /// #2870 setup steps: setupRightsApplied
   ///
@@ -117656,6 +117758,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Runs on from there'**
   String get systemDateRunsOn;
+
+  /// business date: under the switch while the date runs on
+  ///
+  /// In en, this message translates to:
+  /// **'On: the time runs on at normal speed from the date you set.'**
+  String get systemDateRunsOnActive;
 
   /// The page and the banner of the chosen date of a test business: Off: the time stands still until you change it.
   ///

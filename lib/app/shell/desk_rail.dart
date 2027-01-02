@@ -15,6 +15,7 @@ import '../../features/profile/presentation/widgets/personal_avatar.dart';
 import '../../features/workspace/domain/workspace.dart';
 import '../../features/workspace/presentation/widgets/workspace_avatar.dart';
 import 'house_switch.dart';
+import 'menu_link.dart';
 import 'shell_drawer_entries.dart';
 import 'shell_nav_groups.dart';
 
@@ -102,13 +103,17 @@ class _DeskRailState extends State<DeskRail> {
     final DeskRail(:houses, :current, :groups, :account) = widget;
     Widget item(DrawerEntry e) => ValueListenableBuilder(
       valueListenable: _open,
-      builder: (context, _, _) => _RailItem(
-        key: ValueKey('rail-${e.key}'),
-        icon: Icon(e.icon),
-        label: e.label,
-        selected: _current(e),
-        badge: widget.badgeOf(e),
+      builder: (context, _, _) => MenuLink(
+        address: e.address,
         onTap: e.onTap,
+        builder: (onTap) => _RailItem(
+          key: ValueKey('rail-${e.key}'),
+          icon: Icon(e.icon),
+          label: e.label,
+          selected: _current(e),
+          badge: widget.badgeOf(e),
+          onTap: onTap,
+        ),
       ),
     );
     return Material(
@@ -352,7 +357,7 @@ class _RailGroup extends StatelessWidget {
         : null;
     return [
       for (final e in g.entries)
-        MenuItemButton(
+        MenuLink(address: e.address, onTap: e.onTap, builder: (onTap) => MenuItemButton(
           key: ValueKey('rail-${e.key}'),
           // The page the person is on, marked as the drawer marks it.
           style: e.key == active.entry
@@ -363,9 +368,9 @@ class _RailGroup extends StatelessWidget {
                   padding: indent,
                 )
               : MenuItemButton.styleFrom(padding: indent),
-          onPressed: e.onTap,
+          onPressed: onTap,
           child: Text(e.label),
-        ),
+        )),
       for (final s in g.sub.where((s) => !s.isEmpty)) ...[
         _RailLevelHeading(
           key: ValueKey('rail-group-${s.id}'),

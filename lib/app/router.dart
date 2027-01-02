@@ -15,6 +15,7 @@ import '../core/navigation/routes.dart' show kHomeAddress;
 import '../core/observe/task_observer.dart' show taskObserver;
 import '../core/realtime/old_reads.dart';
 import '../core/trace/trace_place.dart';
+import '../core/ui/unsaved_changes_guard.dart';
 import '../features/auth/providers/auth_providers.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
 import '../features/mcp/providers/business_moved_providers.dart';
@@ -91,7 +92,8 @@ GoRouter router(Ref ref) {
       // That read may end this router; its provider counts as mounted until it is built again.
       if (gone) return;
       keeper.reasking = true;
-      reaskRedirect(router);
+      // somebody signed out or sent away by a change did not choose to leave: open forms ask nothing
+      LeaveGuards.sentAway(() => reaskRedirect(router));
       keeper.reasking = false;
       if (ref.read(openRightsProvider).whole) ref.read(pageWaitsProvider).settle(router);
       // Whoever may stay where they already are has arrived there only now.

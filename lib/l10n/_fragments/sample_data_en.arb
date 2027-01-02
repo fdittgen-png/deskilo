@@ -37,5 +37,39 @@
   "sampleDataFillFailed": "The sample data could not be created.",
   "@sampleDataFillFailed": {
     "description": "#2872 setup guide: a fill that did not happen"
+  },
+  "sampleDataClearTitle": "Erase the sample data?",
+  "@sampleDataClearTitle": {
+    "description": "setup guide: title of the question before the sample data is erased"
+  },
+  "sampleDataClearAsk": "This erases from this space: {members, plural, one{1 member} other{{members} members}}, {bookings, plural, one{1 booking} other{{bookings} bookings}}, {payments, plural, one{1 payment} other{{payments} payments}}. Your own members, bookings and payments stay.",
+  "@sampleDataClearAsk": {
+    "description": "setup guide: the question before the sample data is erased, with what it holds",
+    "placeholders": {
+      "members": {
+        "type": "int"
+      },
+      "bookings": {
+        "type": "int"
+      },
+      "payments": {
+        "type": "int"
+      }
+    }
+  },
+  "sampleDataCleared": "The sample data is erased: {members, plural, one{1 member} other{{members} members}}, {bookings, plural, one{1 booking} other{{bookings} bookings}}, {payments, plural, one{1 payment} other{{payments} payments}}.",
+  "@sampleDataCleared": {
+    "description": "setup guide: said once the sample data is erased, with what was erased",
+    "placeholders": {
+      "members": {
+        "type": "int"
+      },
+      "bookings": {
+        "type": "int"
+      },
+      "payments": {
+        "type": "int"
+      }
+    }
   }
 }

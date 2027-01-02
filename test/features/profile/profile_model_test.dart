@@ -22,6 +22,7 @@ void main() {
         'country_code': 'FR',
         'vat_id': 'FR12812345678',
         'last_seen_at': '2026-07-11T09:30:00.000Z',
+        'never_seen': false,
         // 0668 (#3278) — a date column, a calendar day with no time.
         'birthday': '1990-04-12',
         'avatar_path': 'user-1/avatar',

@@ -8,7 +8,7 @@
 -- the bookings stay until somebody frees them. A projection says 'never_seen' only where it is known, and the export of one's
 -- own data holds the address one signs in with.
 
-create function pg_temp.place_replace(p_def text, p_pattern text, p_new text) returns text language plpgsql as $fn$
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text) returns text language plpgsql as $fn$
 begin
   if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
   return regexp_replace(p_def, p_pattern, p_new, 'i');

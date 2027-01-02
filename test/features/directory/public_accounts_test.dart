@@ -30,6 +30,7 @@ import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/device_answers.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -60,6 +61,8 @@ class _BlankTiles extends TileProvider {
 }
 
 void main() {
+  setUp(leaveTheFolderQuestionOpen);
+
   testWidgets(
     'signed-out visitor can open public discovery from the existing sign-in form',
     (tester) async {

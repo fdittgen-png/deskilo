@@ -1,0 +1,5 @@
+{
+  "@@locale": "en",
+  "linkedDetailsWaiting": "{name} has confirmed the link, but its address is not in your record yet: the document would carry the name only. Take its details over first.",
+  "@linkedDetailsWaiting": {"description":"On a document for a linked business whose record has no address; name is the business: linkedDetailsWaiting","placeholders":{"name":{"type":"String"}}}
+}
