@@ -32,7 +32,9 @@ Future<void> runRosterCommand(
       AppSnack.success(context, done(l10n));
     case RosterCommandRefused(:final error):
       // a refusal may mean the roster moved (the attendance closed meanwhile): read it again
-      container.invalidate(sessionRosterProvider);
+      container
+        ..invalidate(sessionRosterProvider)
+        ..invalidate(rosterDayProvider);
       AppSnack.error(context, rosterRefusalText(context, error) ?? sessionNotDoneText(l10n, error));
     case RosterCommandQueued():
       // kept on the device: the place says so, and the roster's next read sends it
