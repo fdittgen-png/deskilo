@@ -44411,6 +44411,27 @@
   "@invoicePdfCopy": {
     "description": "The word stamped across a member's own render of an invoice (0072)"
   },
+  "invoicePdfCorrects": "Credit note on invoice {number}",
+  "@invoicePdfCorrects": {
+    "description": "Printed credit note: the number of the invoice it corrects, when its day is not known",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicePdfCorrectsOf": "Credit note on invoice {number} of {day}",
+  "@invoicePdfCorrectsOf": {
+    "description": "Printed credit note: the number and the day of the invoice it corrects",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePdfCreditNote": "Credit note",
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
@@ -77462,6 +77483,15 @@
   "reminderPdfLevelLabel": "Reminder level",
   "@reminderPdfLevelLabel": {
     "description": "Mahnwesen / reminder letters (#472)"
+  },
+  "reminderPdfNewDeadline": "Please pay by {day} at the latest.",
+  "@reminderPdfNewDeadline": {
+    "description": "Printed payment reminder: the day by which the customer is asked to pay now",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "reminderPdfOpeningFirm": "despite our previous reminder, the invoice below remains unpaid. Please settle the amount without delay.",
   "@reminderPdfOpeningFirm": {

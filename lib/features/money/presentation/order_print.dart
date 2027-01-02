@@ -12,6 +12,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/files/file_names.dart';
 import '../../../core/privacy/recording_providers.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../domain/billing_customer.dart';
@@ -128,7 +129,7 @@ class OrderPrint {
       logMessage: 'order pdf failed',
       // the order's contact first: the person the order says to talk to, else the customer's own address
       shareTo: shownOrderShareAddress(ref, revision.header, party),
-      document: SheetDocument.letter(ref, letter, fileName: 'order-${order.reference ?? order.id}.pdf'),
+      document: SheetDocument.letter(ref, letter, fileName: paperFileName(orderDocumentTitle(l10n, order), customer: customer.name, day: paperNowOf(ref))),
     );
   });
 }

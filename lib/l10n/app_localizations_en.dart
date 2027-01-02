@@ -33518,6 +33518,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicePdfCopy => 'Copy';
 
   @override
+  String invoicePdfCorrects(String number) {
+    return 'Credit note on invoice $number';
+  }
+
+  @override
+  String invoicePdfCorrectsOf(String number, String day) {
+    return 'Credit note on invoice $number of $day';
+  }
+
+  @override
   String get invoicePdfCreditNote => 'Credit note';
 
   @override
@@ -58657,6 +58667,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderPdfLevelLabel => 'Reminder level';
+
+  @override
+  String reminderPdfNewDeadline(String day) {
+    return 'Please pay by $day at the latest.';
+  }
 
   @override
   String get reminderPdfOpeningFirm =>

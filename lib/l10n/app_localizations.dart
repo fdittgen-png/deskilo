@@ -50246,6 +50246,18 @@ abstract class AppLocalizations {
   /// **'Copy'**
   String get invoicePdfCopy;
 
+  /// Printed credit note: the number of the invoice it corrects, when its day is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note on invoice {number}'**
+  String invoicePdfCorrects(String number);
+
+  /// Printed credit note: the number and the day of the invoice it corrects
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note on invoice {number} of {day}'**
+  String invoicePdfCorrectsOf(String number, String day);
+
   /// Negative invoices are credit notes the workspace refunds (#508)
   ///
   /// In en, this message translates to:
@@ -88131,6 +88143,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminder level'**
   String get reminderPdfLevelLabel;
+
+  /// Printed payment reminder: the day by which the customer is asked to pay now
+  ///
+  /// In en, this message translates to:
+  /// **'Please pay by {day} at the latest.'**
+  String reminderPdfNewDeadline(String day);
 
   /// Mahnwesen / reminder letters (#472)
   ///

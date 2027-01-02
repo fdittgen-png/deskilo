@@ -16837,6 +16837,8 @@
   },
   "invoicePdfCharges": "Posten",
   "invoicePdfCopy": "Kopie",
+  "invoicePdfCorrects": "Gutschrift zur Rechnung {number}",
+  "invoicePdfCorrectsOf": "Gutschrift zur Rechnung {number} vom {day}",
   "invoicePdfCreditNote": "Gutschrift",
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
@@ -28138,6 +28140,7 @@
   "reminderPdfDaysOpen": "Offen seit",
   "reminderPdfDaysOpenLine": "{days, plural, one{Offen seit {days} Tag} other{Offen seit {days} Tagen}}",
   "reminderPdfLevelLabel": "Mahnstufe",
+  "reminderPdfNewDeadline": "Bitte zahlen Sie bis spätestens {day}.",
   "reminderPdfOpeningFirm": "trotz unserer vorherigen Mahnung ist die untenstehende Rechnung weiterhin unbezahlt. Bitte begleichen Sie den Betrag umgehend.",
   "reminderPdfOpeningFriendly": "dies ist eine freundliche Erinnerung: die untenstehende Rechnung ist noch offen. Sicher nur übersehen — kein Problem.",
   "reminderPdfTitleFirm": "Mahnung",

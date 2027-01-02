@@ -103,7 +103,7 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
       'reminder_level': 1,
       'reminder_date': '2026-08-15',
       'days_open': 15,
-      'days_open_text': 'Open for 15 days',
+      'days_open_text': 'Open for 15 days', 'days_late_text': 'Overdue by 5 days', 'new_deadline': '3 oct. 2026',
       // #480 — the legal mention variables, filled like a French SARL.
       'seller_legal_form': 'SARL au capital de 7 500 €',
       'seller_registration': 'RCS Demo City 123 456 789',
@@ -142,11 +142,11 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
         {'date': '2026-09-02', 'space': 'A1', 'counted': '4 h 00'},
         {'date': '2026-09-04', 'space': 'A1', 'counted': '8 h 00'},
       ],
-      'vat_period': '2026-09',
+      'vat_period': 'Sep 1, 2026 – Sep 30, 2026',
       // #934 — the workspace status.
       'site_name': '', 'site_address': '', 'usage_sites': '',
       'pending_payments_total': '', 'pending_expenses_total': '',
-      'status_from': '2026-07', 'status_to': '2026-09',
+      'status_from': 'July 2026', 'status_to': 'September 2026',
       'status_invoiced': '1 730,00 €', 'status_credit_notes': '120,00 €',
       'status_payments': '1 600,00 €', 'status_reimbursed': '86,40 €',
       'status_repartitioned': '240,00 €', 'status_credits': '0,00 €',

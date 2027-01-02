@@ -23,11 +23,14 @@ String reportSellerNumbers(AppLocalizations l10n) => '''
 /// carry: payment terms + escompte, penalty + recovery indemnity, then
 /// the optional insurance and special-regime mentions.
 String reportLegalFooter(AppLocalizations l10n) => '''
-> {{ payment_terms }}{% if escompte != "" %} — {{ escompte }}{% endif %}
+{% if payment_terms != "" %}> {{ payment_terms }}{% if escompte != "" %} — {{ escompte }}{% endif %}{% endif %}
 {% if late_penalty != "" %}> {{ late_penalty }}{% endif %}
 {% if recovery_indemnity != "" %}> {{ recovery_indemnity }}{% endif %}
 {% if insurance != "" %}> {{ insurance }}{% endif %}
 {% if special_mentions != "" %}> {{ special_mentions }}{% endif %}''';
+
+/// The account a document is paid into, on one line: IBAN and BIC.
+const reportBankLine = '> IBAN {{ iban }}{% if bic != "" %} · BIC {{ bic }}{% endif %}';
 
 /// #4892 — the bottom line of an invoice or a reminder: the total as the
 /// balance due, or, once something was paid or credited, the invoice total,

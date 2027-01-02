@@ -12,7 +12,9 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/state/settled_value.dart';
+import '../../../core/time/business_calendar.dart';
 import '../../../core/time/business_day.dart';
+import '../../../core/time/calendar_days.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/work_hours.dart';
 import '../../../l10n/app_localizations.dart';
@@ -35,6 +37,7 @@ import '../providers/own_prices_provider.dart';
 import '../providers/payment_term_profile_providers.dart';
 import 'bill_words.dart';
 import 'document_policies.dart';
+import 'invoice_documents.dart' show invoiceDueAt;
 
 /// Now, on the clock of the open business: a paper is dated with the business's day, whatever the device's is. Read when
 /// the paper is made and never kept, so neither another business's zone nor the date a test business was set to stays. A
@@ -179,6 +182,12 @@ ReminderFacts reminderFactsOf(WidgetRef ref, Invoice invoice) => ReminderFacts(
       workspace: ref.read(currentWorkspaceProvider).value,
       memberTerms: memberTermsFor(ref, invoice.memberId),
       balance: invoiceBalanceFor(ref, invoice),
+      dueAt: invoiceDueAt(ref, invoice),
+      // the next reminder would leave after these days: until then the customer has time
+      deadline: switch (ref.read(dunningRulesProvider).value) {
+        final rules? => addCalendarDays(paperNowOf(ref), rules.betweenDays),
+        null => null,
+      },
     );
 
 /// #4892 — what [invoice] still owes, as its documents print it: less its
@@ -191,9 +200,16 @@ InvoiceBalance invoiceBalanceFor(WidgetRef ref, Invoice invoice) =>
       matches: ref.read(invoiceMatchesProvider).settled ?? const {}, // empty-ok: no match read, nothing paid back
     );
 
+/// The invoice the credit note [invoice] corrects, among the invoices as read; null for another document, or when it is
+/// not among them.
+Invoice? creditedInvoiceOf(WidgetRef ref, Invoice invoice) => invoice.creditOfInvoiceId == null
+    ? null
+    : ref.read(invoicesProvider).value?.where((i) => i.id == invoice.creditOfInvoiceId).firstOrNull;
+
 /// What the original of [invoice] says was paid: the payment made with the sale, or null.
 InvoiceBalance? balanceOfSaleFor(WidgetRef ref, Invoice invoice) =>
-    balancePaidWithSale(invoice, ref.read(invoiceMatchesProvider).settled?[invoice.id]);
+    balancePaidWithSale(invoice, ref.read(invoiceMatchesProvider).settled?[invoice.id],
+        dayOf: (at) => businessDayOf(ref.read(businessCalendarProvider), at));
 
 /// The setup guide's sample invoice: the current workspace, [seller] laid
 /// over its stored identity, its line taxed as an issued one would be.

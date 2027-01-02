@@ -29,7 +29,7 @@ ${reportSellerNumbers(l10n)}''';
 {% endif %}{% if purchase_order != "" %}> ${l10n.invoicePdfPurchaseOrder} {{ purchase_order }}
 {% endif %}{% if buyer_reference != "" %}> ${l10n.invoicePdfBuyerReference} {{ buyer_reference }}
 {% endif %}{% if delivery_term != nil and delivery_term != "" %}> ${l10n.handoverTermLine('{{ delivery_term }}')}
-{% endif %}{% if replaces != "" %}> ${l10n.invoicePdfReplaces} {{ replaces }}{% endif %}
+{% endif %}{% if corrected_number != nil and corrected_number != "" %}{% if corrected_issued != "" %}${l10n.invoicePdfCorrectsOf('{{ corrected_number }}', '{{ corrected_issued }}')}{% else %}${l10n.invoicePdfCorrects('{{ corrected_number }}')}{% endif %}{% elsif replaces != "" %}> ${l10n.invoicePdfReplaces} {{ replaces }}{% endif %}
 |||
 {% if address_window != true %}${l10n.invoicePdfBilledTo}
 {{ member }}
@@ -58,7 +58,7 @@ ${l10n.invoicePdfPayments} | {{ taken_off }}
   const mentions = '''
 {% if exemption_reason != "" %}> {{ exemption_reason }}
 {% endif %}{% if vat_exigibility_mention != "" %}> {{ vat_exigibility_mention }}
-{% endif %}{% if iban != "" and credit_note != true %}> IBAN {{ iban }}{% if bic != "" %} · BIC {{ bic }}{% endif %}{% endif %}''';
+{% endif %}{% if iban != "" and credit_note != true %}$reportBankLine{% endif %}''';
   switch (style) {
     case ReportPresetStyle.simple:
       return ReportBands(

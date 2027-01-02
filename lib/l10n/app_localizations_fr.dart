@@ -33907,6 +33907,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoicePdfCopy => 'Copie';
 
   @override
+  String invoicePdfCorrects(String number) {
+    return 'Avoir sur la facture $number';
+  }
+
+  @override
+  String invoicePdfCorrectsOf(String number, String day) {
+    return 'Avoir sur la facture $number du $day';
+  }
+
+  @override
   String get invoicePdfCreditNote => 'Avoir';
 
   @override
@@ -59294,6 +59304,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reminderPdfLevelLabel => 'Niveau de relance';
+
+  @override
+  String reminderPdfNewDeadline(String day) {
+    return 'Merci de régler au plus tard le $day.';
+  }
 
   @override
   String get reminderPdfOpeningFirm =>

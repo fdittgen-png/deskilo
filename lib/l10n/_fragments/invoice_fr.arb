@@ -1375,5 +1375,8 @@
   "invoicePdfTotalGross": "Total TTC",
   "reportColUnitNet": "Prix unit. HT",
   "reportColLineNet": "Total HT",
-  "invoicePdfSupplied": "Livraison ou prestation : {period}"
+  "invoicePdfSupplied": "Livraison ou prestation : {period}",
+  "invoicePdfCorrectsOf": "Avoir sur la facture {number} du {day}",
+  "invoicePdfCorrects": "Avoir sur la facture {number}",
+  "reminderPdfNewDeadline": "Merci de régler au plus tard le {day}."
 }

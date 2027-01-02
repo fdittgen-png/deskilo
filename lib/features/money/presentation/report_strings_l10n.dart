@@ -82,6 +82,7 @@ ReportStrings reportStringsOf(
     noVatGoodsAndServicesOutside: l10n.invoiceNoVatGoodsAndServicesOutside,
     noVatReverseCharge: l10n.invoiceNoVatReverseCharge,
     daysOpen: l10n.reminderPdfDaysOpenLine,
+    daysLate: l10n.moneyOverdueBy,
     unitQuantity: (code, count) => composerUnitQuantity(l10n, code, count),
     onDate: l10n.invoicePdfOnDate,
     countryName: (code) => localizedCountryName(l10n, code),

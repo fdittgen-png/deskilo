@@ -19,6 +19,7 @@ import '../../events/domain/workspace_event.dart';
 import 'fee_band.dart';
 import 'invoice_balance.dart';
 import 'invoice_client_block.dart';
+import 'invoice_due.dart' show isOverdueOn;
 import 'invoice_issuer_country.dart';
 import 'invoice_line_text.dart';
 import 'own_price_groups.dart';
@@ -271,7 +272,7 @@ Map<String, Object?> paymentsReportData(
     'workspace_address': sellerAddressOf(workspace: workspace),
     'member': memberName,
     'number': '',
-    'period': period,
+    'period': monthLabelOf(strings.localeName, period),
     'issued': dateFormat.format(facts.now),
     'issued_by': workspace?.name ?? '',
     'replaces': '',
@@ -416,6 +417,11 @@ Map<String, Object?> reminderReportData(
     'days_open': daysOpen,
     // #3768 — the same count as a whole line with its plural.
     'days_open_text': strings.daysOpen(daysOpen),
+    'due_date': facts.dueAt == null ? '' : dateFormat.format(facts.dueAt!),
+    'days_late_text': facts.dueAt != null && isOverdueOn(facts.dueAt!, now)
+        ? strings.daysLate(calendarDaysBetween(facts.dueAt!, now))
+        : '',
+    'new_deadline': facts.deadline == null ? '' : dateFormat.format(facts.deadline!),
     // #480 — a reminder cites the same statutory payment clauses.
     ...legalMentionData(
       strings,

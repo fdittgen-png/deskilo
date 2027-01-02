@@ -15,13 +15,14 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/widgets.dart' as pw;
 
-import '../../../core/files/file_names.dart';
+import '../../../core/state/policy_read.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/invoice_pdf.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data_letters.dart';
+import '../providers/money_providers.dart';
 import 'business_shown.dart';
 import 'design_fallbacks.dart' show designFallbacks, reportRefusedDesign;
 import 'document_pictures.dart';
@@ -34,6 +35,7 @@ import 'invoice_documents.dart'
         resolveMemberReportLanguage;
 import 'invoice_payment_code.dart';
 import 'letter_words.dart';
+import 'paper_file_name.dart';
 import 'printed_design.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
@@ -90,11 +92,11 @@ reminderLetterReport(
   final locale = invoiceDocumentLocale(ref, invoice);
   final language = locale.language;
   final l10n = await l10nForLanguage(language);
+  // the days between two reminders are the customer's new time to pay: no letter names a deadline from rules not read yet
+  if (!ref.read(dunningRulesProvider).hasValue) await readPolicy(ref, dunningRulesProvider, dunningRulesProvider.future);
   // No reminder is made without its page, or on another business's paper.
   stopUnlessShown(ref, invoice.workspaceId);
-  final title = level <= 1
-      ? (l10n.reminderPdfTitleFriendly)
-      : l10n.reminderPdfTitleLevel(level);
+  final title = _reminderTitle(l10n, level);
   final data = reminderReportData(
     documentStringsIn(l10n, locale),
     reminderFactsOf(ref, invoice),
@@ -123,6 +125,10 @@ reminderLetterReport(
     language: language,
   );
 }
+
+/// What the reminder of [level] is called in [words].
+String _reminderTitle(AppLocalizations words, int level) =>
+    level <= 1 ? words.reminderPdfTitleFriendly : words.reminderPdfTitleLevel(level);
 
 /// The file of the reminder LETTER for [invoice] at [level] (#472), printed by
 /// the design [printedDesignOf] answers: a layout with the payment code where
@@ -194,11 +200,17 @@ buildReminderPdfFile(
     boldFont: await font('assets/fonts/Roboto-Bold.ttf'),
     watermark: mark,
   ).toPdf());
+  final fileName = await businessPaperFileName(
+    ref,
+    (words) => '${_reminderTitle(words, level)} ${invoice.number}',
+    customer: invoice.clientName,
+    day: paperNowOf(ref),
+  );
   // What answers is mailed, shared and counted as a reminder at once.
   stopUnlessShown(ref, invoice.workspaceId);
   return (
     bytes: bytes,
-    fileName: '${safeFileSlug('$title ${invoice.number}')}.pdf',
+    fileName: fileName,
     title: title,
     language: letter.language,
   );

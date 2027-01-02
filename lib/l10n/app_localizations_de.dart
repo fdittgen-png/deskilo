@@ -33867,6 +33867,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoicePdfCopy => 'Kopie';
 
   @override
+  String invoicePdfCorrects(String number) {
+    return 'Gutschrift zur Rechnung $number';
+  }
+
+  @override
+  String invoicePdfCorrectsOf(String number, String day) {
+    return 'Gutschrift zur Rechnung $number vom $day';
+  }
+
+  @override
   String get invoicePdfCreditNote => 'Gutschrift';
 
   @override
@@ -59215,6 +59225,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reminderPdfLevelLabel => 'Mahnstufe';
+
+  @override
+  String reminderPdfNewDeadline(String day) {
+    return 'Bitte zahlen Sie bis spätestens $day.';
+  }
 
   @override
   String get reminderPdfOpeningFirm =>

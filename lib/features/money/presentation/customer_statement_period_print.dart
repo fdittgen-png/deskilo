@@ -28,6 +28,7 @@ import '../providers/money_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import 'business_shown.dart';
 import 'invoice_documents.dart';
+import 'paper_file_name.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
 
@@ -141,6 +142,9 @@ class CustomerStatementPeriodPrint {
       l10n.reportDocCustomerStatementPeriod,
       if (name.isNotEmpty) name,
     ].join(' · ');
+    final file = await businessPaperFileName(ref, (words) => words.reportDocCustomerStatementPeriod, customer: name, day: now);
+    if (!context.mounted) return;
+    stopUnlessShown(ref, space.workspaceId);
     final letter = prepareLetter(
       context,
       ref,
@@ -153,7 +157,7 @@ class CustomerStatementPeriodPrint {
       ref,
       keyPrefix: 'customer-statement-period',
       logMessage: 'customer statement period pdf failed',
-      document: SheetDocument.letter(ref, letter, fileName: 'statement-period-${one.currency.toLowerCase()}.pdf'),
+      document: SheetDocument.letter(ref, letter, fileName: file),
     );
   }
 

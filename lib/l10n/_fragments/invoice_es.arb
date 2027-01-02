@@ -1375,5 +1375,8 @@
   "invoicePdfTotalGross": "Total IVA incl.",
   "reportColUnitNet": "Precio unit. sin IVA",
   "reportColLineNet": "Total sin IVA",
-  "invoicePdfSupplied": "Entrega o servicio: {period}"
+  "invoicePdfSupplied": "Entrega o servicio: {period}",
+  "invoicePdfCorrectsOf": "Abono de la factura {number} del {day}",
+  "invoicePdfCorrects": "Abono de la factura {number}",
+  "reminderPdfNewDeadline": "Pague a más tardar el {day}, por favor."
 }

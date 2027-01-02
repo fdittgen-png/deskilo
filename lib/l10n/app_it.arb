@@ -16837,6 +16837,8 @@
   },
   "invoicePdfCharges": "Addebiti",
   "invoicePdfCopy": "Copia",
+  "invoicePdfCorrects": "Nota di credito sulla fattura {number}",
+  "invoicePdfCorrectsOf": "Nota di credito sulla fattura {number} del {day}",
   "invoicePdfCreditNote": "Nota di credito",
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
@@ -28138,6 +28140,7 @@
   "reminderPdfDaysOpen": "Aperta da",
   "reminderPdfDaysOpenLine": "{days, plural, one{Aperta da {days} giorno} other{Aperta da {days} giorni}}",
   "reminderPdfLevelLabel": "Livello di sollecito",
+  "reminderPdfNewDeadline": "La preghiamo di pagare entro il {day}.",
   "reminderPdfOpeningFirm": "nonostante il nostro sollecito precedente, la fattura qui sotto risulta ancora non pagata. La preghiamo di saldare l'importo senza indugio.",
   "reminderPdfOpeningFriendly": "questo è un promemoria amichevole: la fattura qui sotto è ancora aperta. Probabilmente una semplice svista — nessun problema.",
   "reminderPdfTitleFirm": "Sollecito",

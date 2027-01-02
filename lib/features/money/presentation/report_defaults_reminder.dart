@@ -22,11 +22,19 @@ ReportBands reminderPresetBands(
 ) {
   final title = _reminderTitle(level, l10n);
   final opening = _reminderOpening(level, l10n);
+  // The day it was due and how late it is; then the day to pay by and the account, under the amount.
+  final due =
+      '{% if due_date != nil and due_date != "" %}${l10n.invoicePdfDueOn} {{ due_date }}{% if days_late_text != "" %} · {{ days_late_text }}{% endif %}{% endif %}';
+  final payBy =
+      '${reportBalanceLines(l10n)}\n'
+      '{% if new_deadline != nil and new_deadline != "" %}${l10n.reminderPdfNewDeadline('{{ new_deadline }}')}\n{% endif %}'
+      '{% if iban != nil and iban != "" %}$reportBankLine{% endif %}';
   final invoiceRecap =
       '''
 ## ${l10n.invoicePdfTitle}
 {{ number }} · ${l10n.invoicePdfIssuedOn} {{ issued }} | {{ total }}
-> {{ days_open_text }} · ${l10n.reminderPdfLevelLabel} {{ reminder_level }}''';
+> {{ days_open_text }} · ${l10n.reminderPdfLevelLabel} {{ reminder_level }}
+$due''';
   final closing = '> ${l10n.reminderPdfClosing}';
   // A reminder cites the statutory late-payment clauses (#480) — on the
   // firm levels they are the point of the letter.
@@ -41,7 +49,8 @@ ReportBands reminderPresetBands(
         body: '''
 {{ member }} — {{ number }} ({{ issued }})
 > {{ days_open_text }}
-${reportBalanceLines(l10n)}''',
+$due
+$payBy''',
         footer: '$clauses\n$closing',
       );
     case ReportPresetStyle.verbose:
@@ -63,7 +72,7 @@ $invoiceRecap
 ---
 > {{ payment_terms }}
 $clauses
-${reportBalanceLines(l10n)}''',
+$payBy''',
         footer: closing,
       );
     case ReportPresetStyle.formal:
@@ -85,9 +94,10 @@ ${reportSellerBlock(l10n)}
 $opening
 
 {{ number }} · {{ issued }} | {{ total }}
+$due
 ---
 $clauses
-${reportBalanceLines(l10n)}''',
+$payBy''',
         footer:
             '''
 $closing
@@ -112,7 +122,7 @@ $opening
 $invoiceRecap
 ---
 $clauses
-${reportBalanceLines(l10n)}''',
+$payBy''',
         footer: closing,
       );
   }

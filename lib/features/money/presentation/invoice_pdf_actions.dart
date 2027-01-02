@@ -148,6 +148,7 @@ InvoicePdfFileOptions invoiceShareOptions(
   // #4892 — a copy says what is still owed.
   balance: invoiceBalanceFor(ref, invoice),
   owed: owedNow(ref, invoice),
+  credited: creditedInvoiceOf(ref, invoice),
 );
 
 Future<void> downloadInvoicePdf(

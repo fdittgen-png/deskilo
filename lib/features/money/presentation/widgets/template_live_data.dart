@@ -13,6 +13,7 @@ import '../../domain/report_facts.dart' show StatementFacts;
 import '../../domain/report_kind.dart';
 import '../../providers/money_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
+import '../period_label.dart';
 import '../report_facts_of.dart';
 import '../report_strings_l10n.dart';
 
@@ -69,7 +70,7 @@ Map<String, Object?>? _liveReportData(
           statement: statement,
           workspaceName: workspace.name,
           memberName: names[me?.id] ?? '',
-          periodLabel: statement.period,
+          periodLabel: monthLabel(context, statement.period),
           currencyCode: workspace.currencyCode,
           workspace: workspace,
           memberTerms: me == null ? null : memberTermsFor(ref, me.id),

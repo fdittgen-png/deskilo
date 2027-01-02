@@ -4,6 +4,7 @@
 // screen ask here, so neither can say what the other leaves out.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
+import '../domain/credit_note_paper.dart';
 import '../domain/report_data.dart';
 import '../domain/report_data_balance.dart';
 import 'invoice_pdf_file_options.dart';
@@ -25,4 +26,5 @@ Map<String, Object?> invoicePaperData(ReportStrings said, Invoice invoice, Invoi
   ),
   ...options.people.data,
   ...invoiceBalanceData(said, invoice.currency, options.balance),
+  ...creditNotePaperData(invoice, credited: options.credited, dateLocale: said.documentDateLocale),
 };

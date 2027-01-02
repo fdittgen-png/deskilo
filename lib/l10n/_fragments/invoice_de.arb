@@ -1375,5 +1375,8 @@
   "invoicePdfTotalGross": "Gesamt inkl. MwSt.",
   "reportColUnitNet": "Einzelpreis netto",
   "reportColLineNet": "Gesamt netto",
-  "invoicePdfSupplied": "Leistung: {period}"
+  "invoicePdfSupplied": "Leistung: {period}",
+  "invoicePdfCorrectsOf": "Gutschrift zur Rechnung {number} vom {day}",
+  "invoicePdfCorrects": "Gutschrift zur Rechnung {number}",
+  "reminderPdfNewDeadline": "Bitte zahlen Sie bis spätestens {day}."
 }

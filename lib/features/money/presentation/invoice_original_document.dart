@@ -37,6 +37,7 @@ import 'invoice_actions.dart' show requireWorkspaceTaxReference;
 import 'invoice_documents.dart';
 import 'invoice_factur_x_xml.dart';
 import 'invoice_pdf_actions.dart' show invoiceShareOptions, savePdfToDownloads;
+import 'paper_file_name.dart';
 import 'report_facts_of.dart';
 import 'sent_invoice.dart';
 import 'widgets/report_image_picker.dart' show showReportImagePicker;
@@ -70,10 +71,12 @@ class InvoiceDocumentFlow {
         invoice,
         invoiceShareOptions(context, ref, invoice, annexes, words: words, copy: true),
       );
+      final name = await invoiceFileName(ref, invoice);
       stopUnlessShown(ref, invoice.workspaceId);
-      return bundle;
+      return (bytes: bundle.bytes, fileName: name);
     }
     final document = await documentOf(invoice);
+    final name = await invoiceFileName(ref, invoice);
     stopUnlessShown(ref, invoice.workspaceId);
     final why = _whyACopy(document);
     if (why != null && context.mounted) {
@@ -92,7 +95,7 @@ class InvoiceDocumentFlow {
             : null,
       );
     }
-    return (bytes: document.bytes, fileName: document.fileName);
+    return (bytes: document.bytes, fileName: name);
   }
 
   /// The Factur-X of [invoice] as it leaves for a platform or a download:
@@ -336,6 +339,7 @@ class InvoiceDocumentFlow {
     // #4892 — a copy says what is still owed; the original is as issued, with the payment made with the sale alone.
     final balance = copy ? invoiceBalanceFor(ref, invoice) : balanceOfSaleFor(ref, invoice);
     final owed = owedNow(ref, invoice);
+    final credited = creditedInvoiceOf(ref, invoice);
     var xml = '';
     Uint8List? icc;
     if (!copy && workspace != null) {
@@ -371,6 +375,7 @@ class InvoiceDocumentFlow {
         workspace: workspace,
         balance: balance,
         owed: owed,
+        credited: credited,
       ),
     );
     stopUnlessShown(ref, invoice.workspaceId);

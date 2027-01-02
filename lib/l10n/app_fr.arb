@@ -16837,6 +16837,8 @@
   },
   "invoicePdfCharges": "Charges",
   "invoicePdfCopy": "Copie",
+  "invoicePdfCorrects": "Avoir sur la facture {number}",
+  "invoicePdfCorrectsOf": "Avoir sur la facture {number} du {day}",
   "invoicePdfCreditNote": "Avoir",
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
@@ -28138,6 +28140,7 @@
   "reminderPdfDaysOpen": "Ouverte depuis",
   "reminderPdfDaysOpenLine": "{days, plural, one{Ouverte depuis {days} jour} other{Ouverte depuis {days} jours}}",
   "reminderPdfLevelLabel": "Niveau de relance",
+  "reminderPdfNewDeadline": "Merci de régler au plus tard le {day}.",
   "reminderPdfOpeningFirm": "malgré notre relance précédente, la facture ci-dessous reste impayée. Merci de régler le montant sans délai.",
   "reminderPdfOpeningFriendly": "petit rappel amical : la facture ci-dessous est encore ouverte. Un simple oubli, sans doute — pas d'inquiétude.",
   "reminderPdfTitleFirm": "Relance",

@@ -138,7 +138,7 @@ String? resolveLayoutXmlFor({
   };
   final content = '## $heading\n'
       '${_underTitle(reminder: kind.isReminder)}\n'
-      '${kind.document == ReportDocument.status ? '{{ status_from }} → {{ status_to }}' : ''}'
+      '${kind.document == ReportDocument.status ? '{{ status_from }} – {{ status_to }}' : ''}'
       '\n\n${bands.body}\n\n${_withoutLetterFooter(bands.footer)}';
   final body = content.replaceAll('&', '&amp;')
       .replaceAll('<', '&lt;').replaceAll('>', '&gt;');

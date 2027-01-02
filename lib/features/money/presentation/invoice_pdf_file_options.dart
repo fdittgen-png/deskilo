@@ -29,6 +29,7 @@ class InvoicePdfFileOptions {
     this.memberCapacity,
     this.balance,
     this.owed,
+    this.credited,
     this.people = const InvoicePrintPeople(),
   });
 
@@ -76,4 +77,7 @@ class InvoicePdfFileOptions {
   /// original prints no balance, but its code must not ask for more than is
   /// owed. Null, when the payments are not known, prints no code.
   final InvoiceBalance? owed;
+
+  /// The invoice a credit note corrects (`creditedInvoiceOf`), for its number and day; null on any other document.
+  final Invoice? credited;
 }

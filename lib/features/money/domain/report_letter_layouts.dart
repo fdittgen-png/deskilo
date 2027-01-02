@@ -201,7 +201,7 @@ $simpleLines
     // address in the window.
     'purchase_order' || 'quote' || 'order' || 'delivery_note' => _salesBody(kindId, s, title, linesTable),
     'status' => '''
-    <text style="heading">$title — {{ status_from }} → {{ status_to }}</text>
+    <text style="heading">$title — {{ status_from }} – {{ status_to }}</text>
     <text style="small">{{ workspace }} · {{ issued }}</text>
     <spacer size="4mm"/>
 $simpleLines

@@ -2789,5 +2789,35 @@
         "type": "String"
       }
     }
+  },
+  "invoicePdfCorrectsOf": "Credit note on invoice {number} of {day}",
+  "@invoicePdfCorrectsOf": {
+    "description": "Printed credit note: the number and the day of the invoice it corrects",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicePdfCorrects": "Credit note on invoice {number}",
+  "@invoicePdfCorrects": {
+    "description": "Printed credit note: the number of the invoice it corrects, when its day is not known",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPdfNewDeadline": "Please pay by {day} at the latest.",
+  "@reminderPdfNewDeadline": {
+    "description": "Printed payment reminder: the day by which the customer is asked to pay now",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   }
 }

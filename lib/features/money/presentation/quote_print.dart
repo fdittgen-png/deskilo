@@ -10,6 +10,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxRefere
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/files/file_names.dart';
 import '../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../domain/billing_customer.dart';
@@ -124,7 +125,7 @@ class QuotePrint {
       ref,
       keyPrefix: 'quote-print',
       logMessage: 'quote pdf failed',
-      document: SheetDocument.letter(ref, letter, fileName: 'quote-${quote.reference ?? quote.id}.pdf'),
+      document: SheetDocument.letter(ref, letter, fileName: paperFileName(l10n.reportDocQuoteTitle(quote.reference ?? ''), customer: customer.name, day: revision.issuedOn)),
     );
   });
 }

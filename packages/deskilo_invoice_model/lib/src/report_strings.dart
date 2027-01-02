@@ -85,6 +85,7 @@ class ReportStrings {
         'No VAT charged: goods exported and services supplied outside the European Union.',
     this.noVatReverseCharge = 'Reverse charge: the customer owes the VAT.',
     this.daysOpen = _daysOpen,
+    this.daysLate = _daysLate,
     this.unitQuantity = _noUnitWords,
     this.onDate = _onDate,
     this.countryName = _countryCode,
@@ -232,6 +233,10 @@ class ReportStrings {
 
   /// #3768 -- how long a reminded invoice has been open, with the plural of
   /// the day count in the document's language (`days_open_text`).
+  /// How long a payment is late, as a whole line.
+  final String Function(int days) daysLate;
+  static String _daysLate(int days) => days == 1 ? 'Overdue by 1 day' : 'Overdue by $days days';
+
   final String Function(int days) daysOpen;
   static String _daysOpen(int days) =>
       days == 1 ? 'Open for 1 day' : 'Open for $days days';

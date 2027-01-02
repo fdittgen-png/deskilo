@@ -16837,6 +16837,8 @@
   },
   "invoicePdfCharges": "Cargos",
   "invoicePdfCopy": "Copia",
+  "invoicePdfCorrects": "Abono de la factura {number}",
+  "invoicePdfCorrectsOf": "Abono de la factura {number} del {day}",
   "invoicePdfCreditNote": "Nota de crédito",
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
@@ -28138,6 +28140,7 @@
   "reminderPdfDaysOpen": "Abierta desde hace",
   "reminderPdfDaysOpenLine": "{days, plural, one{Abierta desde hace {days} día} other{Abierta desde hace {days} días}}",
   "reminderPdfLevelLabel": "Nivel de recordatorio",
+  "reminderPdfNewDeadline": "Pague a más tardar el {day}, por favor.",
   "reminderPdfOpeningFirm": "a pesar de nuestro recordatorio anterior, la factura de abajo sigue sin pagar. Por favor, liquida el importe sin demora.",
   "reminderPdfOpeningFriendly": "este es un recordatorio amistoso: la factura de abajo sigue abierta. Seguramente un simple despiste — sin problema.",
   "reminderPdfTitleFirm": "Recordatorio",
