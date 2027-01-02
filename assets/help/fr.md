@@ -610,7 +610,7 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 **Public:** Propriétaire
 
-Le guide de mise en place mène votre entreprise à son premier objectif, par exemple la première facture, la première réservation ou le premier devis. Deux étapes au plus l’en séparent. Tout le reste peut attendre.
+Le guide de mise en place mène votre entreprise à son premier objectif, par exemple la première facture, la première réservation ou le premier devis. Trois étapes au plus l’en séparent. Tout le reste peut attendre.
 
 ![](assets/help/images/user-start-guide-goal.fr.b7202cc01.jpg)
 
@@ -650,11 +650,13 @@ Quand votre objectif est atteint, une carte le dit, par exemple **Votre premier 
 
 | Genre d’activité | Objectif suggéré | Ses étapes |
 |---|---|---|
-| **Espace de coworking** | Prenez la première réservation d’une place | **Places sur le plan** · **Tarifs et formules** |
-| **Studio** | Prenez la première réservation d’un cours | **Cours et rendez-vous** · **Planning hebdomadaire** |
-| **Cabinet** · **Salon** | Prenez votre premier rendez-vous | **Cours et rendez-vous** · **Intervenants et horaires** |
+| **Espace de coworking** | Prenez la première réservation d’une place | **Places sur le plan** · **Tarifs et formules** · **Ce que les membres peuvent faire** |
+| **Studio** | Prenez la première réservation d’un cours | **Cours et rendez-vous** · **Planning hebdomadaire** · **Ce que les membres peuvent faire** |
+| **Cabinet** · **Salon** | Prenez votre premier rendez-vous | **Cours et rendez-vous** · **Intervenants et horaires** · **Ce que les membres peuvent faire** |
 | **Commerce** · **Indépendant·e** · **Entreprise de services** | Envoyez votre première facture | **Identité légale** · **Comment recevoir vos paiements** |
 | **Association** | Facturez la première cotisation | **Tarifs et formules** · **Inviter des membres** |
+
+Pour les cours, les rendez-vous et les places, la dernière étape est **Ce que les membres peuvent faire** : un membre ne réserve qu’une fois que le rôle des membres en a le droit. La carte qui vous demande d’accueillir quelqu’un le dit aussi, avec le bouton **Permettre aux membres de réserver**.
 
 **Bon à savoir**
 

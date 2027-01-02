@@ -640,7 +640,7 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 
 **Destinatari:** Proprietario
 
-La guida alla configurazione porta la Sua attività al suo primo obiettivo, per esempio la prima fattura, la prima prenotazione o il primo preventivo. Prima ci sono al massimo due passi. Tutto il resto può aspettare.
+La guida alla configurazione porta la Sua attività al suo primo obiettivo, per esempio la prima fattura, la prima prenotazione o il primo preventivo. Prima ci sono al massimo tre passi. Tutto il resto può aspettare.
 
 <p><img src="images/user-start-guide-goal.it.b7202cc01.jpg" width="280"></p>
 
@@ -680,11 +680,13 @@ Quando il Suo obiettivo è raggiunto, una scheda lo dice, per esempio **Il Suo p
 
 | Tipo di attività | Obiettivo suggerito | I suoi passi |
 |---|---|---|
-| **Spazio di coworking** | Riceva la prima prenotazione di un posto | **Posti sulla pianta** · **Prezzi e piani** |
-| **Studio** | Riceva la prima prenotazione di una lezione | **Lezioni e appuntamenti** · **Orario settimanale** |
-| **Ambulatorio** · **Salone** | Riceva il Suo primo appuntamento | **Lezioni e appuntamenti** · **Insegnanti e orari** |
+| **Spazio di coworking** | Riceva la prima prenotazione di un posto | **Posti sulla pianta** · **Prezzi e piani** · **Cosa possono fare i membri** |
+| **Studio** | Riceva la prima prenotazione di una lezione | **Lezioni e appuntamenti** · **Orario settimanale** · **Cosa possono fare i membri** |
+| **Ambulatorio** · **Salone** | Riceva il Suo primo appuntamento | **Lezioni e appuntamenti** · **Insegnanti e orari** · **Cosa possono fare i membri** |
 | **Negozio** · **Libero professionista** · **Impresa di servizi** | Invii la Sua prima fattura | **Identità legale** · **Come riceve i pagamenti** |
 | **Associazione** | Addebiti la prima quota associativa | **Prezzi e piani** · **Invitare membri** |
+
+Per le lezioni, gli appuntamenti e i posti l’ultimo passo è **Cosa possono fare i membri**: un membro prenota solo quando il ruolo dei membri ne ha il diritto. Lo dice anche la scheda che Le chiede di accogliere qualcuno, con il pulsante **Consenti ai membri di prenotare**.
 
 **Da sapere**
 

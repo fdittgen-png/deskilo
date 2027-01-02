@@ -610,7 +610,7 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 
 **Público:** Propietario
 
-La guía de configuración lleva su empresa a su primer objetivo, por ejemplo la primera factura, la primera reserva o el primer presupuesto. Antes hay dos pasos como máximo. Todo lo demás puede esperar.
+La guía de configuración lleva su empresa a su primer objetivo, por ejemplo la primera factura, la primera reserva o el primer presupuesto. Antes hay tres pasos como máximo. Todo lo demás puede esperar.
 
 ![](assets/help/images/user-start-guide-goal.es.b7202cc01.jpg)
 
@@ -650,11 +650,13 @@ Cuando alcanza su objetivo, una tarjeta lo dice, por ejemplo **Su primer presupu
 
 | Tipo de negocio | Objetivo sugerido | Sus pasos |
 |---|---|---|
-| **Espacio de coworking** | Reciba la primera reserva de una plaza | **Puestos en el plano** · **Precios y planes** |
-| **Estudio** | Reciba la primera reserva de una clase | **Clases y citas** · **Horario semanal** |
-| **Consulta** · **Salón** | Reciba su primera cita | **Clases y citas** · **Profesores y horarios** |
+| **Espacio de coworking** | Reciba la primera reserva de una plaza | **Puestos en el plano** · **Precios y planes** · **Qué pueden hacer los miembros** |
+| **Estudio** | Reciba la primera reserva de una clase | **Clases y citas** · **Horario semanal** · **Qué pueden hacer los miembros** |
+| **Consulta** · **Salón** | Reciba su primera cita | **Clases y citas** · **Profesores y horarios** · **Qué pueden hacer los miembros** |
 | **Tienda** · **Profesional independiente** · **Empresa de servicios** | Envíe su primera factura | **Identidad legal** · **Cómo le pagan** |
 | **Asociación** | Cobre la primera cuota de socio | **Precios y planes** · **Invitar a miembros** |
+
+Para las clases, las citas y las plazas, el último paso es **Qué pueden hacer los miembros**: un miembro solo reserva cuando el rol de los miembros tiene permiso para ello. La tarjeta que le pide admitir a alguien también lo dice, con el botón **Permitir que los miembros reserven**.
 
 **Conviene saber**
 
