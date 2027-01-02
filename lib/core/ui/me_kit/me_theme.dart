@@ -4,6 +4,7 @@
 // so a page that was written for a business and is shown in Me too is drawn like Me's own pages.
 import 'package:flutter/material.dart';
 
+import '../../theme/button_room.dart';
 import '../../theme/personal_theme.dart';
 import 'me_tokens.dart';
 
@@ -30,12 +31,16 @@ ThemeData meThemeFrom(ThemeData base) {
       toolbarHeight: MeLayout.headHeight,
       titleTextStyle: text.titleLarge?.copyWith(color: t.text).meDisplay,
     ),
-    filledButtonTheme: const FilledButtonThemeData(style: ButtonStyle(shape: WidgetStatePropertyAll(pill))),
+    filledButtonTheme: FilledButtonThemeData(
+      style: withButtonRoom(const ButtonStyle(shape: WidgetStatePropertyAll(pill))),
+    ),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        shape: pill,
-        foregroundColor: t.text,
-        side: BorderSide(color: t.interactiveBorder),
+      style: withButtonRoom(
+        OutlinedButton.styleFrom(
+          shape: pill,
+          foregroundColor: t.text,
+          side: BorderSide(color: t.interactiveBorder),
+        ),
       ),
     ),
     textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(shape: pill, foregroundColor: t.accent)),

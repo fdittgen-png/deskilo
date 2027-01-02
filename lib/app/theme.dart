@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../core/theme/app_radius.dart';
 import '../core/theme/app_spacing.dart';
+import '../core/theme/button_room.dart';
 import '../core/theme/contrast.dart';
 import '../core/theme/contrast_audit.dart';
 import '../core/theme/shell_metrics.dart';
@@ -92,6 +93,9 @@ ThemeData _finish(ThemeData base, {required bool animations}) {
   return base.copyWith(
     colorScheme: scheme,
     scaffoldBackgroundColor: page,
+    // the words of a button never touch its edges, however many lines they take
+    filledButtonTheme: FilledButtonThemeData(style: withButtonRoom(base.filledButtonTheme.style)),
+    outlinedButtonTheme: OutlinedButtonThemeData(style: withButtonRoom(base.outlinedButtonTheme.style)),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(
         foregroundColor: ink,

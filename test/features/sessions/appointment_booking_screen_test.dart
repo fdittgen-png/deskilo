@@ -117,6 +117,30 @@ void main() {
     expect(_key('appointment-confirm'), findsNothing, reason: 'booked: back on Classes');
   });
 
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('the button that books keeps room above and below its lines, text at ${(scale * 100).round()} %', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await _pump(tester, _Port());
+      await tester.tap(_key('appointment-open'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(_key('appointment-day-1'));
+      await tester.tap(_key('appointment-day-1'));
+      await tester.pumpAndSettle();
+      final time = _keyStarting('appointment-time-').first;
+      await tester.ensureVisible(time);
+      await tester.tap(time);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(_key('appointment-confirm'));
+      await tester.pumpAndSettle();
+      final button = tester.getRect(find.descendant(of: _key('appointment-confirm'), matching: find.byType(Material)));
+      final words = tester.getRect(find.descendant(of: _key('appointment-confirm'), matching: find.byType(Text)));
+      expect(words.height, greaterThan(30 * scale), reason: 'two lines or more');
+      expect(words.top - button.top, greaterThanOrEqualTo(6));
+      expect(button.bottom - words.bottom, greaterThanOrEqualTo(6));
+    });
+  }
+
   testWidgets('without the appointments Classes shows no way to one', (tester) async {
     await _pump(tester, _Port(), features: WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.sessionAppointments));
     expect(_key('appointment-open'), findsNothing);
