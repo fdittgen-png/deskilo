@@ -174,7 +174,11 @@ class DemoDrawerDay {
       ],
       differencesMinor: sessions.fold(0, (a, s) => a + s.counted - s.expected),
       salesByRate: _rates(sessions),
-      salesByTender: {if (sold != 0) 'cash': sold, if (card != 0) 'card': card, if (vouchers != 0) 'meal_voucher': vouchers},
+      salesByTender: {
+        if (sold != 0) 'cash': sold,
+        if (card != 0) 'card': card,
+        if (vouchers != 0) 'meal_voucher': vouchers,
+      },
       salesTotalMinor: sold + card + vouchers,
       firstReceipt: numbers.isEmpty ? '' : numbers.first,
       lastReceipt: numbers.isEmpty ? '' : numbers.last,

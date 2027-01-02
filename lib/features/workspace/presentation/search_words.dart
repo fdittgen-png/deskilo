@@ -12,7 +12,6 @@ import 'take_on_setting_words.dart';
 String? settingWords(AppLocalizations l10n, String key) => switch (key) {
   'business.first_goal' => l10n.searchWordsSettingBusinessFirstGoal,
   'bank.card_days_offered' || 'bank.card_days_unpaid' => l10n.searchWordsSettingBankCardDaysUnpaid,
-  'bank.meal_voucher_days_unpaid' || 'counter.meal_vouchers' => l10n.searchWordsSettingMealVouchers,
   'booking.check_in_leeway_minutes' => l10n.searchWordsSettingBookingCheckInLeewayMinutes,
   'calendar.hours' => l10n.searchWordsSettingCalendarHours,
   'calendar.weekdays' => l10n.searchWordsSettingCalendarWeekdays,
@@ -67,6 +66,7 @@ String? _settingWordsFromS(AppLocalizations l10n, String key) => switch (key) {
 /// The everyday words of the settings that say up to where the app proposes or compares something by itself.
 String? _settingWordsOfProposals(AppLocalizations l10n, String key) => switch (key) {
   'bank.payout_fee_percent' => l10n.searchWordsSettingBankPayoutFeePercent,
+  'bank.meal_voucher_days_unpaid' || 'counter.meal_vouchers' => l10n.searchWordsSettingMealVouchers,
   'kpi.few_days' => l10n.searchWordsSettingKpiFewDays,
   _ => takeOnSettingWords(l10n, key),
 };

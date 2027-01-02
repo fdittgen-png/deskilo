@@ -399,7 +399,7 @@ class _TillCounterState extends ConsumerState<TillCounter> {
                         ? () => unawaited(_session.repairOfflineStore(decidedBy: ref.read(tillOfflineDeciderProvider)))
                         : null,
                     onReadOfflineAgain: () => unawaited(_session.readOfflineStoreAgain()),
-                    onVoucher: ref.watch(counterMealVouchersProvider(widget.workspaceId)) ? () => unawaited(_voucher(state)) : null,
+                    onVoucher: ref.watch(counterMealVouchersProvider(widget.workspaceId)) && !offline.active ? () => unawaited(_voucher(state)) : null,
                     onRemoveVoucher: () => unawaited(_session.removeVoucher()),
                     onCard: () => unawaited(_session.payCard()), // #4958 the stock moves on the accepted sale, not the request
                     onCardAnswer: (outcome) =>

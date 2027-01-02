@@ -290,8 +290,7 @@ class CounterBookReceipt {
     required List<CounterBookLine> lines,
     required List<CounterBookTender> tenders,
     String? tillId,
-    int refundedMinor = 0,
-    int refundedVoucherMinor = 0,
+    ({int all, int toVouchers}) refunded = (all: 0, toVouchers: 0),
     Map<String, String> returned = const {},
   }) {
     final r = JsonReader.of(json, context: 'counter_receipts');
@@ -312,8 +311,8 @@ class CounterBookReceipt {
       correctsId: r.stringOrNull('corrects_receipt_id'),
       reason: frozen.objectOrAbsent('corrects').stringOr('reason'),
       tillId: tillId,
-      refundedMinor: refundedMinor,
-      refundedVoucherMinor: refundedVoucherMinor,
+      refundedMinor: refunded.all,
+      refundedVoucherMinor: refunded.toVouchers,
       returned: returned,
     );
   }

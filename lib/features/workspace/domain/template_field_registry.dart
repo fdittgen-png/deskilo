@@ -337,7 +337,7 @@ List<TemplateFieldSpec> _tables() => [
         for (final c in ['row_key', 'name', 'currency', 'supply_class', 'description', 'vat_rate', 'activity', 'group', 'inventory_unit', 'offered_as',
           'level', 'room_kind', 'delivery', 'session_join', 'offer_unit', 'offer_resource', 'offer_eligibility']) c: _text,
         for (final c in ['price_cents', 'offer_fees_cents']) c: _cents,
-        for (final c in ['active', 'stockable', 'purchasable', 'sellable']) c: _bool,
+        for (final c in ['active', 'stockable', 'purchasable', 'sellable', 'at_till']) c: _bool,
         for (final c in ['stock', 'duration_minutes', 'sort_order', 'min_age', 'usual_capacity', 'session_buffer_before_minutes',
           'session_buffer_after_minutes', 'session_step_minutes', 'session_deposit_percent', 'offer_party_size']) c: _int,
         ..._sessionRules,

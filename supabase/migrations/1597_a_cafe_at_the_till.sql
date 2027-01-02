@@ -32,6 +32,7 @@ on conflict (key) do nothing;
 alter table public.services add column at_till boolean not null default false;
 comment on column public.services.at_till is 'The service has a key at the till. An article of the stock has one by being for sale.';
 
+-- restates 1422
 CREATE OR REPLACE FUNCTION public.service_saved_columns()
  RETURNS text[]
  LANGUAGE sql
@@ -45,6 +46,14 @@ AS $function$
                'session_buffer_before_minutes', 'session_buffer_after_minutes', 'session_step_minutes', 'session_deposit_percent',
                'promo_price_cents', 'promo_from', 'promo_until', 'at_till'];
 $function$;
+revoke execute on function public.service_saved_columns() from public, anon, authenticated;
+
+-- a saved configuration carries it
+-- BEGIN TEMPLATE FIELD ROWS (dart run tool/build_template_field_registry_sql.dart)
+insert into public.template_field_entries (field_id, entry) values
+('tables.services[].at_till', '{"entity":"services","type":"boolean","portability":"literal","absent":"inherit","key":"name","process":"membershipCommerce"}')
+on conflict (field_id) do update set entry = excluded.entry;
+-- END TEMPLATE FIELD ROWS
 
 -- ── a way of paying of its own ────────────────────────────────────────────────────────────────────────────────────
 alter table public.counter_tenders drop constraint counter_tenders_kind_check;
@@ -188,6 +197,7 @@ AS $function$
                             order by x.day, x.till collate "C", x.till_id, x.kind), '[]'::jsonb)
     from public.till_cards_left(p_workspace_id, p_from, p_to) x;
 $function$;
+revoke execute on function public.till_cards_open(uuid, date, date) from public, anon, authenticated;
 CREATE OR REPLACE FUNCTION public.bank_line_till_cards(l bank_statement_lines, p_open jsonb, p_back integer)
  RETURNS jsonb
  LANGUAGE sql
@@ -212,6 +222,7 @@ AS $function$
           from line, jsonb_array_elements(p_open) with ordinality d(v, n)
          where line.open and (d.v ->> 'day') collate "C" between (line.day - p_back)::text and line.day::text), '[]'::jsonb));
 $function$;
+revoke execute on function public.bank_line_till_cards(public.bank_statement_lines, jsonb, int) from public, anon, authenticated;
 CREATE OR REPLACE FUNCTION public.period_check_cards(p_workspace_id uuid, p_issuer_site_id uuid, p_unassigned boolean, p_to date)
  RETURNS jsonb
  LANGUAGE sql
@@ -233,6 +244,7 @@ AS $function$
    where l.day + l.days < public.workspace_today(p_workspace_id) and public.feature_effective(p_workspace_id, 'bankImport')
    group by l.voucher) g;
 $function$;
+revoke execute on function public.period_check_cards(uuid, uuid, boolean, date) from public, anon, authenticated;
 
 -- ── where a way of paying is asked, booked and matched ────────────────────────────────────────────────────────────
 do $patch$

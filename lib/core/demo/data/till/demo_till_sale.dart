@@ -190,6 +190,18 @@ class DemoTillSale {
     _passes.check(workspaceId, rec!.subjectId, receiptId, _s.lines[receiptId]);
   }
 
+  /// A meal voucher is taken only where the business takes them; a sale a card already paid is finished as it was offered.
+  void _requireVouchersTaken(DemoTillReceipt rec, List<TillTender> tenders) {
+    if (!tenders.any((t) => t.tenderId == null && t.kind == TenderKind.mealVoucher.wire)) return;
+    if (_t.mealVouchers?.call() ?? false) return;
+    if (rec.tenders.any((t) => t.kind == 'card' && t.settles)) return;
+    throw const PostgrestException(
+      message: 'this tender is not taken here',
+      code: DkCode.dkl06,
+      details: 'meal_vouchers_off',
+    );
+  }
+
   /// Every check of a sale, before anything of it is written: the draft, its session, its tenders and its goods. A sale a
   /// card paid is not refused for its goods: what is not there is [short], to be counted. [asking]: a card is about to be
   /// asked, so an authorization still open is not in the way.
@@ -224,15 +236,7 @@ class DemoTillSale {
     if (!asking && rec.tenders.any((t) => t.open || t.needsReconciliation)) {
       throw demoTillRefused(DkCode.dkl06, 'tender_open');
     }
-    if (tenders.any((t) => t.tenderId == null && t.kind == TenderKind.mealVoucher.wire) &&
-        !(_t.mealVouchers?.call() ?? false) &&
-        !rec.tenders.any((t) => t.kind == 'card' && t.settles)) {
-      throw const PostgrestException(
-        message: 'this tender is not taken here',
-        code: DkCode.dkl06,
-        details: 'meal_vouchers_off',
-      );
-    }
+    _requireVouchersTaken(rec, tenders);
     var sum = 0;
     for (final t in tenders) {
       if (t.tenderId == null) {
@@ -352,8 +356,7 @@ class DemoTillSale {
         grossMinor: e.value.gross,
         taxMinor: e.value.tax,
         vatPercent: e.key,
-        cashMinor: inCash,
-        voucherMinor: inVouchers,
+        paid: (cash: inCash, vouchers: inVouchers),
         number: first ? number : '',
       );
       first = false;

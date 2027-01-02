@@ -73031,7 +73031,7 @@ abstract class AppLocalizations {
   /// **'the till'**
   String get periodCheckTillUnnamed;
 
-  /// The check of a period: meal vouchers the voucher company has not paid yet.
+  /// The check of a period: meal vouchers the voucher company has not paid yet [amount, from and to arrive formatted].
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{Meal vouchers of {from}: the bank has not received {amount} yet} other{Meal vouchers of {count} days from {from} to {to}: the bank has not received {amount} yet}}'**
@@ -124792,7 +124792,7 @@ abstract class AppLocalizations {
   /// **'The sale is not confirmed'**
   String get tillLeaveTitle;
 
-  /// The till: what the customer still pays after a meal voucher was taken for a part of the sale.
+  /// The till: what the customer still pays after a meal voucher was taken for a part of the sale [the amount arrives formatted].
   ///
   /// In en, this message translates to:
   /// **'Left to pay: {amount}'**
@@ -126182,7 +126182,7 @@ abstract class AppLocalizations {
   /// **'Nothing is given back as change on a voucher. What it does not cover is paid in cash or by card.'**
   String get tillVoucherNoChange;
 
-  /// The till: what the meal voucher pays of the sale.
+  /// The till: what the meal voucher pays of the sale [the amount arrives formatted].
   ///
   /// In en, this message translates to:
   /// **'Meal voucher: {amount}'**
@@ -126200,7 +126200,7 @@ abstract class AppLocalizations {
   /// **'Take the voucher'**
   String get tillVoucherTake;
 
-  /// The till: the worth typed for a meal voucher is more than what is left to pay.
+  /// The till: the worth typed for a meal voucher is more than what is left to pay [the amount arrives formatted].
   ///
   /// In en, this message translates to:
   /// **'At most {amount}: nothing is given back as change on a voucher.'**

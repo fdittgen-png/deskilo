@@ -200,7 +200,11 @@ class DemoTillCorrection {
       throw demoTillRefused(DkCode.dkl08, 'more goes back to the vouchers than they paid', reason: 'refund_voucher');
     }
     if (backOther + nowOther > sale.totals.grossMinor - paid) {
-      throw demoTillRefused(DkCode.dkl08, 'what a voucher paid goes back to the voucher', reason: 'refund_voucher_first');
+      throw demoTillRefused(
+        DkCode.dkl08,
+        'what a voucher paid goes back to the voucher',
+        reason: 'refund_voucher_first',
+      );
     }
     return now;
   }

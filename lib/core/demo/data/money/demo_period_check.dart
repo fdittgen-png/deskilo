@@ -382,7 +382,12 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
       for (final b in book.blockers)
         {'reason': 'blocked', 'block': wire(b.block), 'subject': b.subject},
       ?_unpaid(end, kind: 'card', reason: 'till_cards_unpaid', days: SettingDefaults.bankCardDaysUnpaid),
-      ?_unpaid(end, kind: 'meal_voucher', reason: 'till_vouchers_unpaid', days: SettingDefaults.bankMealVoucherDaysUnpaid),
+      ?_unpaid(
+        end,
+        kind: 'meal_voucher',
+        reason: 'till_vouchers_unpaid',
+        days: SettingDefaults.bankMealVoucherDaysUnpaid,
+      ),
     ]);
   }
 

@@ -120,9 +120,9 @@ class DemoTillDrawer implements TillDrawerPort {
 
   /// #4867 -- a sale on [tillId]'s open session: its cash into the drawer, all of it into the day's sales by tender and rate.
   void recordSale(String tillId, {required int grossMinor, required int taxMinor, required num vatPercent,
-      required int cashMinor, int voucherMinor = 0, String number = ''}) =>
-      _cash.recordSale(tillId, grossMinor: grossMinor, taxMinor: taxMinor, vatPercent: vatPercent, cashMinor: cashMinor,
-          voucherMinor: voucherMinor, number: number);
+      required ({int cash, int vouchers}) paid, String number = ''}) =>
+      _cash.recordSale(tillId, grossMinor: grossMinor, taxMinor: taxMinor, vatPercent: vatPercent, paid: paid,
+          number: number);
 
   /// #4867 -- a correction of a sale made on [tillId].
   void recordCorrection(String tillId, int grossMinor, {String number = ''}) =>

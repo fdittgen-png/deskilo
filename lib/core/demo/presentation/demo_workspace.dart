@@ -24,7 +24,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/demo_visit.dart';
 import '../../../app/router.dart';
-import '../../../app/till_wiring.dart' show counterCustomerRequiredFromApp, counterMealVouchersFromApp, deviceScopeFromApp, tillCustomersFromApp;
+import '../../../app/till_wiring.dart'
+    show counterCustomerRequiredFromApp, counterMealVouchersFromApp, deviceScopeFromApp, tillCustomersFromApp;
 import '../../../features/workspace/providers/active_workspace_providers.dart';
 import '../../locale/locale_controller.dart';
 import '../demo_entry.dart';

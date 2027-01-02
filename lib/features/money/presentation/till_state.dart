@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 
 import '../../../core/failure/app_failure.dart' show TypedRefusal;
+import '../domain/counter_book.dart' show TenderKind;
 import '../domain/counter_till.dart';
 
 /// What the till shows: the basket, its price, a sale made, or the refusal of the last act.
@@ -54,6 +55,18 @@ class TillState {
   int? get toPayMinor => switch (draft) {
     final d? => d.totals.grossMinor - voucherPaysMinor,
     null => null,
+  };
+
+  /// The vouchers of the sale as its tender; empty for none.
+  List<TillTender> get voucherTenders => [
+    if (voucherPaysMinor > 0) TillTender(kind: TenderKind.mealVoucher.wire, amountMinor: voucherPaysMinor),
+  ];
+
+  /// The same state with vouchers worth [minor] beside the ones already there; null where there is no price or more than is
+  /// left to pay is handed over, as nothing is given back on a voucher.
+  TillState? withMoreVouchers(int minor) => switch (toPayMinor) {
+    final left? when minor > 0 && minor <= left => withVoucher(voucherPaysMinor + minor),
+    _ => null,
   };
 
   bool get empty => lines.isEmpty;

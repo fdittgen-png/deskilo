@@ -110,7 +110,7 @@ class TillBasket extends StatelessWidget {
   /// #4185 -- records the terminal's answer to the card asked: `accepted`, `refused` or `unknown`.
   final void Function(String outcome)? onCardAnswer;
 
-  /// Takes meal vouchers for the sale; null where the business takes none.
+  /// Takes meal vouchers for the sale; null where the business takes none, and while the till sells offline.
   final VoidCallback? onVoucher;
 
   /// Hands the vouchers of the sale back.
@@ -231,7 +231,7 @@ class TillBasket extends StatelessWidget {
             onPay: onPay,
             onRetry: onRetry,
             onCard: offline.active ? null : onCard,
-            onVoucher: offline.active ? null : onVoucher,
+            onVoucher: onVoucher,
             onRemoveVoucher: onRemoveVoucher,
             onAskApproval: offline.active ? null : onAskApproval,
           ),

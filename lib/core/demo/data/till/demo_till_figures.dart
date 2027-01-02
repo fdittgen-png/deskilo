@@ -24,7 +24,15 @@ typedef DemoTillAccounts = ({
 
 /// Card sales of one day and till a movement of the bank paid, as the books read them: [cents] below zero takes an earlier
 /// one back, both on the day the money arrived.
-typedef DemoCardsPaid = ({String id, String? tillId, DateTime day, String kind, int cents, DateTime receivedOn, String reference});
+typedef DemoCardsPaid = ({
+  String id,
+  String? tillId,
+  DateTime day,
+  String kind,
+  int cents,
+  DateTime receivedOn,
+  String reference,
+});
 
 /// The till beside the invoices, as the figures take it.
 typedef DemoTillKpi = ({int salesMinor, int correctionsMinor, int sales, int receivedMinor});
@@ -320,7 +328,9 @@ class DemoTillFigures {
   List<({DateTime day, String kind, int cents})> cardsOpen(Iterable<DemoCardsPaid> paid) => [
     for (final s in _drawer?.cardSales() ?? const <DemoCardDay>[])
       if (DateTime.parse('${s.day}T00:00:00Z') case final day)
-        if (paid.where((p) => p.tillId == s.tillId && p.day == day && p.kind == s.kind).fold(s.minor, (left, p) => left - p.cents)
+        if (paid
+                .where((p) => p.tillId == s.tillId && p.day == day && p.kind == s.kind)
+                .fold(s.minor, (left, p) => left - p.cents)
             case final left when left != 0)
           (day: day, kind: s.kind, cents: left),
   ];

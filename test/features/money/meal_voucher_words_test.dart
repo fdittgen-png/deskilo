@@ -5,12 +5,12 @@
 import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/domain/bank/bank_till_cards.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show BookRole;
 import 'package:deskilo/features/money/domain/period_check.dart';
 import 'package:deskilo/features/money/presentation/bank_labels.dart';
 import 'package:deskilo/features/money/presentation/books/book_chart_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/period_check_words.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show BookRole;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

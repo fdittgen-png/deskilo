@@ -128,7 +128,8 @@ mixin DemoBankTillCards on DemoBankTillDeposits, DemoBankLineEntries {
     for (final d in order) {
       final take = d.cents < rest ? d.cents : rest;
       if (take != 0) {
-        paid.add(TillCardDay(day: d.day, cents: take, tillId: d.tillId, till: d.till, kind: d.kind, matchId: newId('till-cards')));
+        final matchId = newId('till-cards');
+        paid.add(TillCardDay(day: d.day, cents: take, tillId: d.tillId, till: d.till, kind: d.kind, matchId: matchId));
       }
       rest -= take;
     }
@@ -157,7 +158,14 @@ mixin DemoBankTillCards on DemoBankTillDeposits, DemoBankLineEntries {
     _cardRequests[requestId] = asked;
     _post(line, [
       for (final d in line.tillMoney.cards.days)
-        TillCardDay(day: d.day, cents: -d.cents, tillId: d.tillId, till: d.till, kind: d.kind, matchId: newId('till-cards')),
+        TillCardDay(
+          day: d.day,
+          cents: -d.cents,
+          tillId: d.tillId,
+          till: d.till,
+          kind: d.kind,
+          matchId: newId('till-cards'),
+        ),
     ]);
     changeLine(
       lineId,

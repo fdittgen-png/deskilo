@@ -66,6 +66,12 @@ FakeBankStatementRepository demoBankOf(Ref ref, DemoSpaces<FakeBankStatementRepo
     ])
     ..tillCardSales = (() => [
       for (final s in drawer.cardSales())
-        TillCardDay(day: DateTime.parse('${s.day}T00:00:00Z'), cents: s.minor, tillId: s.tillId, till: s.till, kind: s.kind),
+        TillCardDay(
+          day: DateTime.parse('${s.day}T00:00:00Z'),
+          cents: s.minor,
+          tillId: s.tillId,
+          till: s.till,
+          kind: s.kind,
+        ),
     ]);
 }

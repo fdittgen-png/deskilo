@@ -84,7 +84,7 @@ void main() {
     await refund('r3', 'meal_voucher', 200);
     expect((await till.book(_ws)).voucherSplitOf((await till.book(_ws)).byId(correction.id)!), (voucher: 300, otherwise: sale.total - 500));
 
-    final expected = (await drawer.expected(_ws, sessionId: opened.sessionId)).expectedMinor ?? 10000 + sale.total - 500;
+    final expected = (await drawer.expected(_ws, sessionId: opened.sessionId)).expectedMinor;
     await drawer.closeSession(_ws, requestId: 'close', sessionId: opened.sessionId, count: DrawerCount(countedMinor: expected, bankedMinor: 0));
     final day = await drawer.closeDay(_ws, requestId: 'day', businessDate: today);
     expect(day.salesByTender, {'cash': sale.total - 500, 'meal_voucher': 500});

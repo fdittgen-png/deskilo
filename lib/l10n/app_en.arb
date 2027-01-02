@@ -64729,7 +64729,7 @@
   },
   "periodCheckTillVouchers": "{count, plural, one{Meal vouchers of {from}: the bank has not received {amount} yet} other{Meal vouchers of {count} days from {from} to {to}: the bank has not received {amount} yet}}",
   "@periodCheckTillVouchers": {
-    "description": "The check of a period: meal vouchers the voucher company has not paid yet.",
+    "description": "The check of a period: meal vouchers the voucher company has not paid yet [amount, from and to arrive formatted].",
     "placeholders": {
       "count": {
         "type": "int"
@@ -108514,7 +108514,7 @@
   },
   "tillLeftToPay": "Left to pay: {amount}",
   "@tillLeftToPay": {
-    "description": "The till: what the customer still pays after a meal voucher was taken for a part of the sale.",
+    "description": "The till: what the customer still pays after a meal voucher was taken for a part of the sale [the amount arrives formatted].",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -109833,7 +109833,7 @@
   },
   "tillVoucherPays": "Meal voucher: {amount}",
   "@tillVoucherPays": {
-    "description": "The till: what the meal voucher pays of the sale.",
+    "description": "The till: what the meal voucher pays of the sale [the amount arrives formatted].",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -109850,7 +109850,7 @@
   },
   "tillVoucherTooMuch": "At most {amount}: nothing is given back as change on a voucher.",
   "@tillVoucherTooMuch": {
-    "description": "The till: the worth typed for a meal voucher is more than what is left to pay.",
+    "description": "The till: the worth typed for a meal voucher is more than what is left to pay [the amount arrives formatted].",
     "placeholders": {
       "amount": {
         "type": "String"
