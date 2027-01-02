@@ -92,7 +92,7 @@ test('an order holds each thing on a line, and what the scenario brings less of 
   const seen = [], owner = { step: (_, act) => act(pageOf(seen, ['PO-2031-0001'])) };
   const context = { file: FILE, t, book: { of: () => ({ gave: { number: 'PO-2031-0001' } }), once: async (_, { act }) => act() } };
   await orderBottles(context, the('P1'), async () => owner);
-  assert.deepEqual(seen.filter((one) => /Item|Quantity|Vat|Price|AddLine/.test(one)), ['purchaseOrderItem: Cider bottle', 'purchasesQuantity = 12', 'purchaseOrderSummaryVat: Standard 20 %', 'purchaseOrderColumnPriceWithTax = 4.00',
+  assert.deepEqual(seen.filter((one) => /Item|Quantity|Vat|Price|AddLine/.test(one)), ['purchaseOrderItem: Cider bottle', 'purchasesQuantity = 12', 'purchaseOrderSummaryVat: Taux normal 20 %', 'purchaseOrderColumnPriceWithTax = 4.00',
     'tap purchaseOrderAddLine', 'purchaseOrderItem: Juice bottle', 'purchasesQuantity = 24', 'purchaseOrderSummaryVat: Reduced 10 %', 'purchaseOrderColumnPriceWithTax = 1.25']);
   seen.length = 0;
   await receiveBottles(context, the('S1'), async () => owner);
