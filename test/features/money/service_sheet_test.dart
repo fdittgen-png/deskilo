@@ -277,6 +277,31 @@ void main() {
     expect(_key('services-sale-unit'), findsOneWidget);
   });
 
+  testWidgets('a coffee gets its key at the till from the form, a business without a till is not asked', (tester) async {
+    DemoMoney coffee() => DemoMoney()
+      ..services.clear()
+      ..services.add(const ServiceItem(id: 'a', workspaceId: 'ws-1', name: 'Coffee', priceCents: 150, active: true));
+    await _pump(tester, money: coffee(), workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: {'standaloneInvoicing': true, 'counterReceipts': false}));
+    await _tap(tester, find.text('Coffee'));
+    expect(_key('services-at-till'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+
+    final money = coffee();
+    await _pump(tester, money: money, workspace: FakeWorkspaceRepository.withWorkspace(featureFlags: {'standaloneInvoicing': true, 'counterReceipts': true}));
+    await _tap(tester, find.text('Coffee'));
+    await _tap(tester, _key('services-at-till'));
+    await _tap(tester, _key('services-save'));
+    expect(money.services.single.atTill, isTrue);
+
+    // a new one is made with its key
+    await _openNew(tester);
+    await tester.enterText(_key('services-name'), 'Dish of the day');
+    await tester.enterText(_key('services-price'), '12.50');
+    await _tap(tester, _key('services-at-till'));
+    await _tap(tester, _key('services-save'));
+    expect([for (final s in money.services) (s.name, s.atTill)], [('Coffee', true), ('Dish of the day', true)]);
+  });
+
   test('the duration bounds are the domain\'s: 5 and 1440 minutes are '
       'accepted, 4 and 1441 are a duration problem', () {
     Set<ServiceProblem> of(int minutes) => serviceProblems(

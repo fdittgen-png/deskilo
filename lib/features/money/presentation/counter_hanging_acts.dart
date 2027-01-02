@@ -81,7 +81,7 @@ class CounterHangingActs extends ConsumerWidget {
     });
     final left = sale.leftMinor ?? 0;
     if (left > 0) {
-      final done = await showCounterHangingRestSheet(context, sale: sale, leftMinor: left, finish: finish);
+      final done = await showCounterHangingRestSheet(context, sale: sale, leftMinor: left, vouchers: ref.read(counterMealVouchersProvider(workspaceId)), finish: finish);
       if (!done) return;
     } else if (await finish() case final refused?) {
       if (context.mounted) AppSnack.error(context, refused);

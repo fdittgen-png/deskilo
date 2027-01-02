@@ -190,6 +190,7 @@ String _tenderState(AppLocalizations l10n, CounterBookTender t) {
 String _tenderKind(AppLocalizations l10n, CounterBookTender t) => switch (t.tenderKind) {
   TenderKind.cash => l10n.counterSaleTenderCash,
   TenderKind.card => l10n.paymentMethodCard,
+  TenderKind.mealVoucher => l10n.counterSaleTenderMealVoucher,
   TenderKind.other => l10n.counterSaleTenderOther,
   TenderKind.unknown => t.kind,
 };

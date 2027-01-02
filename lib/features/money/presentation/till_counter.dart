@@ -30,6 +30,7 @@ import 'till_offline_report.dart';
 import 'till_prompts.dart';
 import 'till_scan.dart';
 import 'till_session.dart';
+import 'till_voucher_dialog.dart';
 import 'till_weigh_dialog.dart';
 
 /// What a code scanned at the till rings up, as the route reads it from the stock (#4436).
@@ -182,10 +183,18 @@ class _TillCounterState extends ConsumerState<TillCounter> {
         note ??
         await showTillCashDialog(
           context,
-          totalMinor: draft.totals.grossMinor,
+          totalMinor: state.toPayMinor!,
           currency: draft.totals.currency,
         );
     if (given != null) await _session.payCash(given); // #4520, #4958: the sale made, the keys read the stock again
+  }
+
+  /// Meal vouchers: what they are worth is asked, at most what is left to pay.
+  Future<void> _voucher(TillState state) async {
+    final draft = state.draft;
+    if (draft == null) return;
+    final worth = await showTillVoucherDialog(context, leftMinor: state.toPayMinor!, currency: draft.totals.currency);
+    if (worth != null) await _session.payVoucher(worth);
   }
 
   /// A tap on a key: a weighed item asks the weight first, an age-restricted one the customer's age, an item with a
@@ -390,6 +399,8 @@ class _TillCounterState extends ConsumerState<TillCounter> {
                         ? () => unawaited(_session.repairOfflineStore(decidedBy: ref.read(tillOfflineDeciderProvider)))
                         : null,
                     onReadOfflineAgain: () => unawaited(_session.readOfflineStoreAgain()),
+                    onVoucher: ref.watch(counterMealVouchersProvider(widget.workspaceId)) && !offline.active ? () => unawaited(_voucher(state)) : null,
+                    onRemoveVoucher: () => unawaited(_session.removeVoucher()),
                     onCard: () => unawaited(_session.payCard()), // #4958 the stock moves on the accepted sale, not the request
                     onCardAnswer: (outcome) =>
                         unawaited(_session.cardAnswer(outcome)),

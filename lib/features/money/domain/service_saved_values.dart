@@ -20,7 +20,7 @@ const serviceSavedColumns = [
   'offer_unit', 'offer_resource', 'offer_party_size', 'offer_eligibility', 'offer_fees_cents',
   'offered_as', 'usual_capacity', 'level', 'room_kind', 'delivery', 'session_join',
   'session_buffer_before_minutes', 'session_buffer_after_minutes', 'session_step_minutes', 'session_deposit_percent',
-  'promo_price_cents', 'promo_from', 'promo_until',
+  'promo_price_cents', 'promo_from', 'promo_until', 'at_till',
 ];
 
 /// Empty text is stored as no value.
@@ -46,6 +46,7 @@ Map<String, Object?> serviceSavedValues(ServiceItem service) {
     if (session.join != ServiceJoin.unknown) 'session_join': session.join?.wire,
     ...session.appointment.toRow(),
     ...itemPromotionRow(service.promotion),
+    'at_till': service.atTill,
   };
 }
 
@@ -64,6 +65,7 @@ ServiceValues changedServiceValues(ServiceItem seen, ServiceChange change) {
     ...?change.details?.toRow(),
     ...?change.session?.toRow(),
     if (change.promotion case final promotion?) ...itemPromotionRow(promotion),
+    'at_till': ?change.atTill,
   };
   final moved = [
     for (final column in serviceSavedColumns)
@@ -109,6 +111,7 @@ ServiceItem serviceWithValues(ServiceItem service, Map<String, Object?> values) 
     offerTerms: ServiceOfferTerms.fromRow(row),
     session: ServiceSessionFacts.fromRow({...service.session.ruleOverrides, ...row}),
     promotion: itemPromotionFromRow(row),
+    atTill: r.isTrue(ItemColumn.atTill),
   );
 }
 

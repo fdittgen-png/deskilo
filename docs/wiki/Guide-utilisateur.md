@@ -5476,6 +5476,8 @@ Chaque article vendu au comptoir est une touche, dans la couleur que lui donne s
 
 **Quand il n'y a encore rien à vendre.** Une caisse sans article en vente affiche **Rien à vendre pour l’instant**, et une catégorie sans article le dit à sa place. **Choisir les articles** ouvre la liste des articles gérés en stock qui ont un prix : une coche met un article en vente à la caisse, l'enlever le retire de la vente, et rien ne change que vous n'ayez coché ou décoché vous-même. Après **Enregistrer**, les touches sont aussitôt sur la caisse et la vente commencée reste. **Nouvel article** crée un article et revient à la caisse. Un article avec des tailles ou des couleurs ne se vend pas à la caisse, mais avec une facture. La disposition de la caisse reste la même : un article qui n'y a pas de touche se trouve sous **Tous les articles**. Pour choisir les articles, il faut le droit de gérer le stock ; sans lui, la caisse dit à qui s'adresser.
 
+**Ce que vous préparez sur place.** Un café, un plat du jour ou une part de gâteau n’est pas tenu en stock. Créez-le sous [Services](https://fdittgen-png.github.io/deskilo/#/services) avec son prix et activez **Afficher à la caisse** : il a aussitôt une touche, dans sa catégorie, et la caisse le vend sans comptage. Un article tenu en stock a sa touche parce qu’il est en vente.
+
 <!-- anchor: user.money.till.weighed -->
 #### Articles pesés
 
@@ -5487,6 +5489,21 @@ Pour le vendre **Au prix**, touchez ce choix et tapez le **Montant demandé**, p
 #### Encaisser en espèces
 
 **Encaisser en espèces** demande les **Espèces remises** ; les billets proposés sont calculés à partir de la devise, et **Compte juste** prend le total. Un montant inférieur au total est refusé avant tout envoi. La caisse indique ensuite la monnaie à rendre, et **Client suivant** ouvre un panier vide. Quand le paiement par carte est configuré, **Encaisser par carte** règle le même panier par carte. Sur un téléphone, le total, sa taxe et les deux touches restent visibles en bas, quel que soit le défilement ; seule une disposition qui tient entière à l'écran les garde à leur place.
+
+<!-- anchor: user.money.till.voucher -->
+#### Titres-restaurant
+
+Une personne paie avec un titre-restaurant, en papier ou avec la carte d’un émetteur. Votre établissement dit une fois qu’il les accepte : activez **Accepter les titres-restaurant à la caisse** dans les [réglages](https://fdittgen-png.github.io/deskilo/#/settings/values). D’ici là, la caisse n’affiche aucune touche pour eux.
+
+1. Enregistrez la vente et touchez **Titre-restaurant**.
+2. Saisissez la **Valeur des titres**, par exemple 9,00, ou choisissez le montant entier, puis touchez **Accepter le titre**.
+3. Le reste à payer s’affiche à la place du total. Encaissez-le comme toujours, en espèces ou par carte. Si le titre couvre tout, la vente est terminée aussitôt.
+
+- Aucune monnaie n’est rendue sur un titre : sa valeur est au plus le total. Tant que le reste n’est pas payé, **Retirer le titre** l’enlève.
+- Le reçu indique les deux moyens de paiement. Si vous remboursez plus tard, chaque part revient comme elle a été payée : la fenêtre dit combien revient en titre et combien en argent.
+- Le rapport du jour a une ligne à part pour les titres-restaurant. L’émetteur vous doit le montant jusqu’à ce que la banque l’ait reçu : sur la page de la banque, ces jours figurent à côté des ventes par carte et se rapprochent de la même façon ([Ventes par carte de la caisse](#ventes-par-carte-de-la-caisse)). Ce que l’émetteur garde est sa commission.
+- Si un jour n’est pas payé après 45 jours, **La période est-elle juste ?** le signale. Le nombre de jours se change dans les réglages.
+- Sans connexion, la caisse n’accepte pas de titres.
 
 <!-- anchor: user.money.till.invoice -->
 ### Payer une facture

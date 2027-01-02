@@ -108,7 +108,7 @@ class SupabaseCounterBook implements CounterBookPort {
     final refunds = await fetchAllIn(
       table: 'counter_refunds',
       ids: ids,
-      build: (chunk) => _client.from('counter_refunds').select('id, receipt_id, amount_minor').eq('workspace_id', workspaceId).inFilter('receipt_id', chunk).order('id', ascending: true),
+      build: (chunk) => _client.from('counter_refunds').select('id, receipt_id, kind, amount_minor').eq('workspace_id', workspaceId).inFilter('receipt_id', chunk).order('id', ascending: true),
     );
     final sessions = {for (final r in all) if (r['till_session_id'] != null) r['till_session_id'] as String};
     final tillOf = <String, String>{};
@@ -131,11 +131,7 @@ class SupabaseCounterBook implements CounterBookPort {
     for (final t in tenders) {
       (tendersOf[t['receipt_id'] as String] ??= []).add(CounterBookTender.fromJson(t));
     }
-    final refundedOf = <String, int>{};
-    for (final f in refunds) {
-      final id = f['receipt_id'] as String;
-      refundedOf[id] = (refundedOf[id] ?? 0) + ((f['amount_minor'] as num?)?.toInt() ?? 0);
-    }
+    final refundedOf = _refunded(refunds);
     return CounterBook([
       for (final r in all)
         CounterBookReceipt.fromJson(
@@ -143,13 +139,28 @@ class SupabaseCounterBook implements CounterBookPort {
           lines: linesOf[r['id']] ?? const [],
           tenders: tendersOf[r['id']] ?? const [],
           tillId: tillOf[r['till_session_id']],
-          refundedMinor: refundedOf[r['id']] ?? 0,
+          refunded: refundedOf[r['id']] ?? (all: 0, toVouchers: 0),
           returned: {
             for (final l in linesOf[r['id']] ?? const <CounterBookLine>[])
               l.id: ?returned[l.id],
           },
         ),
     ]);
+  }
+
+  /// What the [refunds] gave back for each correction, in all and to the meal vouchers of its sale.
+  static Map<String, ({int all, int toVouchers})> _refunded(List<Map<String, Object?>> refunds) {
+    final found = <String, ({int all, int toVouchers})>{};
+    for (final f in refunds) {
+      final id = f['receipt_id'] as String;
+      final amount = (f['amount_minor'] as num?)?.toInt() ?? 0;
+      final before = found[id] ?? (all: 0, toVouchers: 0);
+      found[id] = (
+        all: before.all + amount,
+        toVouchers: before.toVouchers + (f['kind'] == TenderKind.mealVoucher.wire ? amount : 0),
+      );
+    }
+    return found;
   }
 
   /// The goods already taken back per line of the [corrections], in the unit of the line. The server adds them up (#5918): a

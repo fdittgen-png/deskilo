@@ -30,7 +30,7 @@ mixin DemoBankTillCards on DemoBankTillDeposits, DemoBankLineEntries {
   List<TillCardDay> _openCards() => [
     for (final d in [...tillCardSales()]..sort((a, b) => a.day.compareTo(b.day)))
       if (_leftOf(d) case final left when left != 0)
-        TillCardDay(day: d.day, cents: left, tillId: d.tillId, till: d.till),
+        TillCardDay(day: d.day, cents: left, tillId: d.tillId, till: d.till, kind: d.kind),
   ];
 
   /// [line] with the card sales it could be; none where it is not open or in another currency than the tills.
@@ -85,6 +85,7 @@ mixin DemoBankTillCards on DemoBankTillDeposits, DemoBankLineEntries {
         id: d.matchId!,
         tillId: d.tillId,
         day: d.day,
+        kind: d.kind,
         cents: d.cents,
         receivedOn: line.valueDate,
         reference: line.reference,
@@ -127,7 +128,8 @@ mixin DemoBankTillCards on DemoBankTillDeposits, DemoBankLineEntries {
     for (final d in order) {
       final take = d.cents < rest ? d.cents : rest;
       if (take != 0) {
-        paid.add(TillCardDay(day: d.day, cents: take, tillId: d.tillId, till: d.till, matchId: newId('till-cards')));
+        final matchId = newId('till-cards');
+        paid.add(TillCardDay(day: d.day, cents: take, tillId: d.tillId, till: d.till, kind: d.kind, matchId: matchId));
       }
       rest -= take;
     }
@@ -156,7 +158,14 @@ mixin DemoBankTillCards on DemoBankTillDeposits, DemoBankLineEntries {
     _cardRequests[requestId] = asked;
     _post(line, [
       for (final d in line.tillMoney.cards.days)
-        TillCardDay(day: d.day, cents: -d.cents, tillId: d.tillId, till: d.till, matchId: newId('till-cards')),
+        TillCardDay(
+          day: d.day,
+          cents: -d.cents,
+          tillId: d.tillId,
+          till: d.till,
+          kind: d.kind,
+          matchId: newId('till-cards'),
+        ),
     ]);
     changeLine(
       lineId,

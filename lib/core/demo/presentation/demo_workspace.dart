@@ -24,7 +24,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/demo_visit.dart';
 import '../../../app/router.dart';
-import '../../../app/till_wiring.dart' show counterCustomerRequiredFromApp, deviceScopeFromApp, tillCustomersFromApp;
+import '../../../app/till_wiring.dart'
+    show counterCustomerRequiredFromApp, counterMealVouchersFromApp, deviceScopeFromApp, tillCustomersFromApp;
 import '../../../features/workspace/providers/active_workspace_providers.dart';
 import '../../locale/locale_controller.dart';
 import '../demo_entry.dart';
@@ -87,7 +88,7 @@ class _DemoWorkspaceState extends ConsumerState<DemoWorkspace> {
     final container = _container = ProviderContainer(overrides: [
       ...demoOverrides(session.fixture),
       // #4583 — the till names a sale's customer among the Demo's members, under the Demo's settings, as the app does.
-      tillCustomersFromApp, counterCustomerRequiredFromApp,
+      tillCustomersFromApp, counterCustomerRequiredFromApp, counterMealVouchersFromApp,
       // Settings › Devices acts for the Demo's open business, its owner offered the board commands, as the app does.
       deviceScopeFromApp,
       // Only the outer router handles a tab reload; the Demo router must not

@@ -3,7 +3,6 @@
 // #4366, #4373 -- the Demo till's tenders and drawer: a card asked, answered and reconciled; a sale completed from its
 // card tenders; the offline sales synced into the drawer's session, each request once, a gap reported.
 import '../../../codes/dk_code.dart';
-import '../demo_promotions.dart' show demoTillPrice;
 import '../demo_till_parts.dart';
 import 'demo_till_domain.dart';
 import 'demo_till_rules.dart';
@@ -151,7 +150,7 @@ class DemoTillTenders {
         throw demoTillRefused(DkCode.dkl12, 'open the till first');
       }
       final priced = [
-        for (final l in sale.lines) demoTillPrice(l.itemId, demoTillUnstocked),
+        for (final l in sale.lines) _t.price(l.itemId),
       ];
       final reason =
           [

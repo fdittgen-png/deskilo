@@ -5253,6 +5253,8 @@ Every item sold at the counter is a key, in the colour its item group gives it. 
 
 **When there is nothing to sell yet.** A till without an item on sale says **Nothing to sell yet**, and a category without one says so in its place. **Choose items** opens the list of the items that are kept in stock and have a price: a tick puts an item on sale at the till, taking the tick away takes it off sale, and nothing changes that you did not tick or untick yourself. After **Save** the keys stand on the till at once, and the sale you had begun stays. **New item** makes an item and comes back to the till. An item with sizes or colours is not sold at the till but with an invoice. The till's layout stays as it is: an item without a key on it is under **All items**. Choosing items needs the right to manage the stock; without it the till says whom to ask.
 
+**What you make on the spot.** A coffee, a dish of the day or a slice of cake is not kept in stock. Make it under [Services](app:/services) with its price and switch on **Show at the till**: it has a key at once, under its category, and the till sells it without a count. An item that is kept in stock has its key by being on sale.
+
 #### Weighed goods
 
 An item sold by weight asks its **Weight in** kg (in the item's unit) when its key is tapped: type the exact weight from the scale, for example 0.350. No weight, or a weight of 0, is refused with *Weigh this item first.* Weighing the same item again adds that weight exactly to its line.
@@ -5262,6 +5264,20 @@ To sell it **By price**, tap that choice and type the **Amount asked**, for exam
 #### Take cash
 
 **Take cash** asks the **Cash given**; the notes offered are worked out from the currency, and **Exact amount** takes the total. Less than the total is refused before anything is sent. The till then says the change due, and **Next customer** starts a clean basket. Where card payments are set up, **Take card** pays the same basket by card. On a phone the total, its tax and both keys stay in sight at the bottom, whatever you scroll; only a layout that is whole on the screen keeps them where it placed them.
+
+#### Meal vouchers
+
+A customer pays with a meal voucher, on paper or as a card of a voucher company. Your business says once that it takes them: switch on **Take meal vouchers at the till** in the [settings](app:/settings/values). Until then the till shows no key for it.
+
+1. Ring up the sale and press **Meal voucher**.
+2. Type the **Worth of the vouchers**, for example 9.00, or choose the whole amount, and press **Take the voucher**.
+3. What is left to pay stands in the place of the total. Take it in cash or by card as always. Where the voucher covers everything, the sale is finished at once.
+
+- Nothing is given back as change on a voucher, so its worth is at most the total. Before the rest is paid, **Remove the voucher** takes it out again.
+- The receipt names both ways of paying. When you give money back later, each part goes back the way it was paid: the sheet says how much goes back as a voucher and how much as money.
+- The day's report has a line of its own for meal vouchers. The voucher company owes you the amount until the bank has it: on the bank page these days stand beside the card sales, and you match them the same way ([Card sales of the till](help:user.money.bank.cards)). What the company keeps is its charge.
+- When a day is not paid after 45 days, **Does the period add up?** names it. You can change the number of days in the settings.
+- Without a connection the till takes no vouchers.
 
 ### Pay an invoice
 

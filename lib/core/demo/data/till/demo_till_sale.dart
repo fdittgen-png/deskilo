@@ -3,9 +3,9 @@
 // #4366 -- a sale at the Demo's till: a draft priced line by line, its finalize (the tenders summed, the passes it
 // sells written, the traced lines kept, the version-1 document frozen, the drawer told), and reading a sale back.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show LineTrack;
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
-import '../demo_promotions.dart' show demoTillPrice;
 import '../demo_stock_registry.dart';
 import '../demo_till_parts.dart';
 import 'demo_till_domain.dart';
@@ -65,7 +65,7 @@ class DemoTillSale {
     final frozen = <Map<String, Object?>>[];
     final booked = <CounterBookLine>[];
     for (final sent in lines) {
-      final unit = demoTillPrice(sent.itemId, demoTillUnstocked);
+      final unit = _t.price(sent.itemId);
       if (unit == null) {
         throw demoTillRefused(
           DkCode.dkl02,
@@ -190,6 +190,18 @@ class DemoTillSale {
     _passes.check(workspaceId, rec!.subjectId, receiptId, _s.lines[receiptId]);
   }
 
+  /// A meal voucher is taken only where the business takes them; a sale a card already paid is finished as it was offered.
+  void _requireVouchersTaken(DemoTillReceipt rec, List<TillTender> tenders) {
+    if (!tenders.any((t) => t.tenderId == null && t.kind == TenderKind.mealVoucher.wire)) return;
+    if (_t.mealVouchers?.call() ?? false) return;
+    if (rec.tenders.any((t) => t.kind == 'card' && t.settles)) return;
+    throw const PostgrestException(
+      message: 'this tender is not taken here',
+      code: DkCode.dkl06,
+      details: 'meal_vouchers_off',
+    );
+  }
+
   /// Every check of a sale, before anything of it is written: the draft, its session, its tenders and its goods. A sale a
   /// card paid is not refused for its goods: what is not there is [short], to be counted. [asking]: a card is about to be
   /// asked, so an authorization still open is not in the way.
@@ -224,6 +236,7 @@ class DemoTillSale {
     if (!asking && rec.tenders.any((t) => t.open || t.needsReconciliation)) {
       throw demoTillRefused(DkCode.dkl06, 'tender_open');
     }
+    _requireVouchersTaken(rec, tenders);
     var sum = 0;
     for (final t in tenders) {
       if (t.tenderId == null) {
@@ -325,20 +338,25 @@ class DemoTillSale {
     return _s.done[requestId] = sold;
   }
 
-  /// #4819 -- the sale reaches [till]'s day by rate: the cash is counted against the rates in turn, so the drawer's
-  /// cash and the day's sales by rate both add up to the receipt.
+  /// #4819 -- the sale reaches [till]'s day by rate: the cash and then the vouchers are counted against the rates in turn,
+  /// so the drawer's cash and the day's sales by rate both add up to the receipt.
   void _recordByRate(String till, Map<num, ({int gross, int tax})> rates, List<TillTender> tenders, String number) {
-    var cash = tenders.where((t) => t.kind == 'cash').fold(0, (a, t) => a + t.amountMinor);
+    int paid(TenderKind kind) => tenders.where((t) => t.kind == kind.wire).fold(0, (a, t) => a + t.amountMinor);
+    var cash = paid(TenderKind.cash);
+    var vouchers = paid(TenderKind.mealVoucher);
     var first = true;
     for (final e in rates.entries) {
       final inCash = cash < e.value.gross ? cash : e.value.gross;
       cash -= inCash;
+      final left = e.value.gross - inCash;
+      final inVouchers = vouchers < left ? vouchers : left;
+      vouchers -= inVouchers;
       _t.drawer?.recordSale(
         till,
         grossMinor: e.value.gross,
         taxMinor: e.value.tax,
         vatPercent: e.key,
-        cashMinor: inCash,
+        paid: (cash: inCash, vouchers: inVouchers),
         number: first ? number : '',
       );
       first = false;

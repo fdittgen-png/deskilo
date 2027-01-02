@@ -50,7 +50,7 @@ void main() {
       'till_card_candidates': [{'till_id': 't1', 'till': 'Bar', 'day': '2026-11-01', 'left_cents': -500}],
     }))!;
     expect((line.tillMoney.cards.days.single.tillId, line.tillMoney.depositedCents), (null, 100));
-    expect(line.tillMoney.cards.candidates.single.toJson(), {'till_id': 't1', 'day': '2026-11-01', 'left_cents': -500});
+    expect(line.tillMoney.cards.candidates.single.toJson(), {'till_id': 't1', 'day': '2026-11-01', 'kind': 'card', 'left_cents': -500});
     final old = StoredBankLine.fromJson(row({}))!;
     expect(old.tillMoney.carries, isFalse);
     expect(old.tillMoney.cards.candidates, isEmpty);

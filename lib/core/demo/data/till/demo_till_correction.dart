@@ -143,13 +143,14 @@ class DemoTillCorrection {
     final rec = _s.correction(correctionId);
     final sum = parts.fold<int>(0, (a, p) => a + p.amountMinor);
     if (parts.any(
-      (p) => p.amountMinor <= 0 || (p.kind != 'cash' && p.kind != 'other'),
+      (p) => p.amountMinor <= 0 || !const {'cash', 'meal_voucher', 'other'}.contains(p.kind),
     )) {
       throw demoTillRefused(DkCode.dkl06, 'refund_part');
     }
     if (rec.refunded + sum > rec.totals.grossMinor) {
       throw demoTillRefused(DkCode.dkl08, '{"reason":"refund_beyond"}');
     }
+    final toVoucher = _requireVouchers(rec, parts);
     final second = _t.drawer?.second;
     final givenBack = _s.book.values
         .where((r) => r.correctsId == rec.correctsId)
@@ -169,7 +170,9 @@ class DemoTillCorrection {
         approvalId: approvalId,
       );
     }
-    rec.refunded += sum;
+    rec
+      ..refunded += sum
+      ..refundedVoucher += toVoucher;
     // #4868 -- the money given back leaves that till: cash out of its drawer
     if (_s.soldOn[rec.id] case final till?) {
       for (final p in parts) {
@@ -177,6 +180,33 @@ class DemoTillCorrection {
       }
     }
     _s.replayed[requestId] = true;
+  }
+
+  /// What of [parts] goes back to the vouchers of the sale [rec] corrects; refused where more goes back one way than was paid
+  /// that way.
+  int _requireVouchers(DemoTillReceipt rec, List<CounterRefundPart> parts) {
+    final sale = _s.book[rec.correctsId];
+    final paid = [
+      for (final t in sale?.tenders ?? const <CounterBookTender>[])
+        if (t.tenderKind == TenderKind.mealVoucher && t.settles) t.amountMinor,
+    ].fold(0, (a, m) => a + m);
+    final now = parts.where((p) => p.kind == TenderKind.mealVoucher.wire).fold(0, (a, p) => a + p.amountMinor);
+    if (sale == null || (paid == 0 && now == 0)) return now;
+    final all = _s.book.values.where((r) => r.correctsId == sale.id);
+    final back = all.fold(0, (a, r) => a + r.refundedVoucher);
+    final backOther = all.fold(0, (a, r) => a + r.refunded) - back;
+    final nowOther = parts.fold(0, (a, p) => a + p.amountMinor) - now;
+    if (back + now > paid) {
+      throw demoTillRefused(DkCode.dkl08, 'more goes back to the vouchers than they paid', reason: 'refund_voucher');
+    }
+    if (backOther + nowOther > sale.totals.grossMinor - paid) {
+      throw demoTillRefused(
+        DkCode.dkl08,
+        'what a voucher paid goes back to the voucher',
+        reason: 'refund_voucher_first',
+      );
+    }
+    return now;
   }
 
   Future<void> returnGoods(

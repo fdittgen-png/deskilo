@@ -40,6 +40,7 @@ String dayTenderName(AppLocalizations l10n, String kind) =>
     switch (TenderKind.of(kind)) {
       TenderKind.cash => l10n.tillDayTenderCash,
       TenderKind.card => l10n.paymentMethodCard,
+      TenderKind.mealVoucher => l10n.counterSaleTenderMealVoucher,
       TenderKind.other || TenderKind.unknown => l10n.tillDayTenderOther,
     };
 

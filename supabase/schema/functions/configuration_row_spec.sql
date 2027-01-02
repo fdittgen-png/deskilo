@@ -32,7 +32,7 @@ AS $function$
        "session_opens_days","session_closes_minutes","session_cancel_hours","session_late_cost","session_no_show_cost",
        "session_min_participants","session_max_places","session_waiting_list","session_promote_until_minutes",
        "session_buffer_before_minutes","session_buffer_after_minutes","session_step_minutes","session_deposit_percent",
-       "session_join","offer_unit","offer_resource","offer_party_size","offer_eligibility","offer_fees_cents"]},
+       "session_join","at_till","offer_unit","offer_resource","offer_party_size","offer_eligibility","offer_fees_cents"]},
     {"table":"item_units","entity":"services","list":true,"gone":"never","match":["item","unit"],"must":["item","unit"],
      "columns":["unit","factor_num","factor_den","default_purchase","default_sale","price_cents"],
      "money":["price_cents"],"refs":{"item":["services","item_id"]}},

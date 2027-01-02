@@ -3,15 +3,18 @@
 // #4366 -- what the till shows (the basket, its price, a sale made, the refusal of the last act) and the two refusals the till
 // says by itself. Kept apart from the session that changes it so the parts that serve it (the offline selling, #4373) can read
 // and show it without importing the session back.
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 
 import '../../../core/failure/app_failure.dart' show TypedRefusal;
+import '../domain/counter_book.dart' show TenderKind;
 import '../domain/counter_till.dart';
 
 /// What the till shows: the basket, its price, a sale made, or the refusal of the last act.
 @immutable
 class TillState {
-  const TillState({this.lines = const [], this.draft, this.sold, this.busy = false, this.problem, this.change, this.unconfirmed = false, this.card, this.cardUnknown = false, this.cardPaid = false, this.soldCash = false});
+  const TillState({this.lines = const [], this.draft, this.sold, this.busy = false, this.problem, this.change, this.unconfirmed = false, this.card, this.cardUnknown = false, this.cardPaid = false, this.soldCash = false, this.voucherMinor = 0});
 
   final List<TillLine> lines;
   final TillDraft? draft;
@@ -42,6 +45,30 @@ class TillState {
   /// #4368 -- the sale just made took cash: the drawer an attached printer drives opens for it.
   final bool soldCash;
 
+  /// What the meal vouchers handed over for this sale are worth, in minor units; zero for none.
+  final int voucherMinor;
+
+  /// What the vouchers pay of the basket as it is priced now: never more than it comes to, as nothing is given back on them.
+  int get voucherPaysMinor => math.min(voucherMinor, draft?.totals.grossMinor ?? 0);
+
+  /// What is left to pay in cash or by card, once the vouchers are taken off; null while there is no price.
+  int? get toPayMinor => switch (draft) {
+    final d? => d.totals.grossMinor - voucherPaysMinor,
+    null => null,
+  };
+
+  /// The vouchers of the sale as its tender; empty for none.
+  List<TillTender> get voucherTenders => [
+    if (voucherPaysMinor > 0) TillTender(kind: TenderKind.mealVoucher.wire, amountMinor: voucherPaysMinor),
+  ];
+
+  /// The same state with vouchers worth [minor] beside the ones already there; null where there is no price or more than is
+  /// left to pay is handed over, as nothing is given back on a voucher.
+  TillState? withMoreVouchers(int minor) => switch (toPayMinor) {
+    final left? when minor > 0 && minor <= left => withVoucher(voucherPaysMinor + minor),
+    _ => null,
+  };
+
   bool get empty => lines.isEmpty;
 
   TillState copyWith({
@@ -63,6 +90,7 @@ class TillState {
     cardUnknown: cardUnknown,
     cardPaid: cardPaid,
     soldCash: soldCash,
+    voucherMinor: voucherMinor,
   );
 
   /// The same state with the card asked of the terminal set (null: none asked, and none paid).
@@ -77,11 +105,14 @@ class TillState {
   /// #4368 -- the same state with the sale just made marked as taking cash, or not.
   TillState withSoldCash({required bool value}) => _with(soldCash: value);
 
+  /// The same state with meal vouchers worth [minor] handed over, zero for none.
+  TillState withVoucher(int minor) => _with(voucherMinor: minor);
+
   /// The same state with the sale marked as waiting to be confirmed, or not.
   TillState withUnconfirmed({required bool value}) => _with(unconfirmed: value);
 
   /// The same basket and sale with another standing of its payment.
-  TillState _with({bool? unconfirmed, TillCardAsked? Function()? card, bool? cardUnknown, bool? cardPaid, bool? soldCash}) => TillState(
+  TillState _with({bool? unconfirmed, TillCardAsked? Function()? card, bool? cardUnknown, bool? cardPaid, bool? soldCash, int? voucherMinor}) => TillState(
     lines: lines,
     draft: draft,
     sold: sold,
@@ -93,6 +124,7 @@ class TillState {
     cardUnknown: cardUnknown ?? this.cardUnknown,
     cardPaid: cardPaid ?? this.cardPaid,
     soldCash: soldCash ?? this.soldCash,
+    voucherMinor: voucherMinor ?? this.voucherMinor,
   );
 }
 

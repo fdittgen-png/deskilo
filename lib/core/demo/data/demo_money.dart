@@ -559,6 +559,7 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
       priceCents: 150,
       active: true,
       promotion: ItemPromotion(priceCents: 120), // #4681 on promotion, with no end
+      atTill: true,
     ),
     const ServiceItem(
       id: 'service-locker',

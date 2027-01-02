@@ -53,6 +53,12 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   /// the readiness and the settings editor read one value. Unset (a till built alone), the Demo's declared case `none`.
   Future<String> Function(String workspaceId)? declaration;
 
+  /// Whether the business takes meal vouchers (`counter.meal_vouchers`), as its settings have it; unset, it takes none.
+  bool Function()? mealVouchers;
+
+  /// The price of a service with a key at the till, as the business's services have it now.
+  int? Function(String itemId)? madePrice;
+
   /// #4718 P4 -- the catalogue whose passes a finalized sale writes and a correction takes back.
   final DemoUseCatalogue Function()? passes;
 
@@ -81,7 +87,8 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
 
   final _s = DemoTillStore();
   late final _setup = DemoTillSetup(country: country, currency: currency, vatPercent: vatPercent, ready: ready,
-      minorDigits: minorDigits, drawer: drawer, clock: clock, pricing: pricing, tse: tse, reducedRates: reducedRates);
+      minorDigits: minorDigits, drawer: drawer, clock: clock, pricing: pricing, tse: tse, reducedRates: reducedRates,
+      mealVouchers: () => mealVouchers?.call() ?? false, madePrice: (id) => madePrice?.call(id));
   late final _passes = DemoTillPasses(passes);
   late final _sale = DemoTillSale(_setup, _s, this, _passes, _line, () => goods?.call());
   late final _correction = DemoTillCorrection(_setup, _s, _passes, () => goods?.call());

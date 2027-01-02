@@ -25,6 +25,7 @@ class ServiceDraft {
     this.durationIsMinutes = true,
     this.session,
     this.promotion,
+    this.atTill,
     this.promotionIsPrice = true,
     this.offerTermsAreNumbers = true,
   });
@@ -49,6 +50,9 @@ class ServiceDraft {
 
   /// #4681 -- its promotion; null leaves it as it is (the promotions are off), [ItemPromotion.none] removes it.
   final ItemPromotion? promotion;
+
+  /// Whether it has a key at the till; null leaves it as it is (the business has no till).
+  final bool? atTill;
 
   /// #4681 -- false when a promotional price was typed that is not a price.
   final bool promotionIsPrice;
@@ -135,6 +139,7 @@ class SaveService {
           details: draft.details,
           session: draft.session,
           promotion: draft.promotion,
+          atTill: draft.atTill,
           told: told,
           left: left,
         ),
@@ -207,7 +212,7 @@ class SaveService {
     );
   }
 
-  /// A new service, then (#3630) how it is offered as a session: the create keeps its replayed request id, and the session
+  /// A new service, then (#3630) how it is offered as a session and whether it has a key at the till: the create keeps its replayed request id, and the session
   /// facts are one update of the service it answered.
   Future<ServiceItem> _create(String workspaceId, ServiceDraft draft,
       {required String? vat, required SupplyClass supplyClass, required String? requestId}) async {
@@ -221,14 +226,15 @@ class SaveService {
       requestId: requestId,
     );
     final session = draft.session;
-    // #4681 -- and its promotion, in the same one update: the create command takes neither
+    // #4681 -- and its promotion, in the same one update: the create command takes none of them
     final promotion = draft.promotion;
     final offered = session != null && session.offered;
     final promoted = promotion != null && promotion.isSet;
-    if (!offered && !promoted) return made;
+    final atTill = draft.atTill ?? false;
+    if (!offered && !promoted && !atTill) return made;
     return _terms.updateService(
       made,
-      ServiceChange(session: offered ? session : null, promotion: promoted ? promotion : null),
+      ServiceChange(session: offered ? session : null, promotion: promoted ? promotion : null, atTill: atTill ? true : null),
     );
   }
 }

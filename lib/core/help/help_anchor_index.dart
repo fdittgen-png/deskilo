@@ -93,6 +93,7 @@ const helpAnchorIndex = <String>{
   MoneyHelpAnchor.moneyTillKeys,
   MoneyHelpAnchor.moneyTillWeighed,
   MoneyHelpAnchor.moneyTillPay,
+  MoneyHelpAnchor.moneyTillVoucher,
   MoneyHelpAnchor.moneyGoodsDelivery,
   MoneyHelpAnchor.moneyTillDrawer,
   MoneyHelpAnchor.moneyTillDrawerOpen,

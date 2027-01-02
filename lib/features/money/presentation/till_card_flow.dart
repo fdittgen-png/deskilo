@@ -25,7 +25,7 @@ abstract interface class TillCardHost {
   /// A new request id.
   String requestId();
 
-  /// Makes the sale of [draft] with [tender], the whole total.
+  /// Makes the sale of [draft] with [tender], which pays all that its vouchers leave.
   Future<void> sellBy(TillDraft draft, TillTender tender);
 }
 
@@ -46,13 +46,13 @@ class TillCardFlow {
     _answerAttempt = null;
   }
 
-  /// #4185 -- asks the terminal for the total by card: the server records the authorization (its key is what the
+  /// #4185 -- asks the terminal for the total by card, less what vouchers pay: the server records the authorization (its key is what the
   /// terminal is given), and the till waits for the terminal's answer. A retry after a lost answer goes under the same
   /// request id, so the authorization is recorded once.
   Future<void> ask() async {
     final draft = _host.current.draft;
-    if (draft == null || !_host.open) return;
-    final total = draft.totals.grossMinor;
+    final total = _host.current.toPayMinor;
+    if (draft == null || total == null || !_host.open) return;
     final key = '${draft.receiptId}|${draft.revision}|card:$total';
     final attempt = TillAttempt.again(_cardAttempt, key, _host.requestId);
     _cardAttempt = attempt;

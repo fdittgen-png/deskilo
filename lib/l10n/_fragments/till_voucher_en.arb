@@ -1,0 +1,157 @@
+{
+  "bankTillVoucherDay": "Meal vouchers {till}, {day}",
+  "@bankTillVoucherDay": {
+    "description": "The bank: the meal vouchers one till took on one day, which a movement paid or can pay [till: the name of the till; day: the formatted date].",
+    "placeholders": {
+      "till": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillVoucherDayOnly": "Meal vouchers, {day}",
+  "@bankTillVoucherDayOnly": {
+    "description": "The bank: the meal vouchers of one day without a till [day: the formatted date].",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bookQualifierMealVoucher": "meal vouchers",
+  "@bookQualifierMealVoucher": {
+    "description": "The chart of accounts: beside the kind of entry for card receipts, the meal vouchers the voucher company has not paid yet."
+  },
+  "counterSaleRefundVoucherHint": "As a meal voucher, at most {voucher} go back; as money, at most {other}.",
+  "@counterSaleRefundVoucherHint": {
+    "description": "The sheet that gives money back: how much of it goes back as a meal voucher and how much as money.",
+    "placeholders": {
+      "voucher": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "counterSaleTenderMealVoucher": "Meal voucher",
+  "@counterSaleTenderMealVoucher": {
+    "description": "The way of paying with a meal voucher (Essensgutschein, titre-restaurant), on paper or as a card, at the till, on receipts and on the day report."
+  },
+  "periodCheckTillVouchers": "{count, plural, one{Meal vouchers of {from}: the bank has not received {amount} yet} other{Meal vouchers of {count} days from {from} to {to}: the bank has not received {amount} yet}}",
+  "@periodCheckTillVouchers": {
+    "description": "The check of a period: meal vouchers the voucher company has not paid yet [amount, from and to arrive formatted].",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillVouchersHelp": "{days, plural, one{More than one day has passed.} other{More than {days} days have passed.}} Open the bank and match the movement that paid these days. If there is none, ask the voucher company.",
+  "@periodCheckTillVouchersHelp": {
+    "description": "The check of a period: what to do about meal vouchers the voucher company has not paid yet.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalSaleNoVouchers": "This business does not take meal vouchers. Its settings say whether it does.",
+  "@refusalSaleNoVouchers": {
+    "description": "A sale was refused because the business takes no meal vouchers."
+  },
+  "refusalSaleVoucherBeyond": "That is more than the vouchers paid on this sale. Only what they paid goes back as a voucher.",
+  "@refusalSaleVoucherBeyond": {
+    "description": "Money back was refused because more would go back as a meal voucher than vouchers paid."
+  },
+  "refusalSaleVoucherFirst": "A part of this sale was paid with a meal voucher. That part goes back as a voucher, not as money.",
+  "@refusalSaleVoucherFirst": {
+    "description": "Money back was refused because the part paid with a meal voucher would go back as money."
+  },
+  "searchWordsSettingMealVouchers": "meal vouchers, lunch vouchers, luncheon vouchers, voucher card",
+  "@searchWordsSettingMealVouchers": {
+    "description": "Search words (never shown) that lead to the settings of meal vouchers."
+  },
+  "servicesAtTill": "Show at the till",
+  "@servicesAtTill": {
+    "description": "The form for a service: the switch that gives the service a key at the till."
+  },
+  "servicesAtTillHint": "For what you make on the spot, such as a coffee or a dish of the day. Nothing is counted in stock.",
+  "@servicesAtTillHint": {
+    "description": "The form for a service: under the switch that gives the service a key at the till."
+  },
+  "settingHintBankMealVoucherDaysUnpaid": "After how many days the check of the month names meal vouchers the voucher company has not paid yet.",
+  "@settingHintBankMealVoucherDaysUnpaid": {
+    "description": "Settings: hint below the number of days after which unpaid meal vouchers are named."
+  },
+  "settingHintCounterMealVouchers": "The till then has a key for meal vouchers, on paper or as a card. Nothing is given back as change on a voucher, and the voucher company owes you the amount until the bank has it.",
+  "@settingHintCounterMealVouchers": {
+    "description": "Settings: hint below the switch for meal vouchers at the till."
+  },
+  "settingLabelBankMealVoucherDaysUnpaid": "Meal vouchers of the till are overdue after",
+  "@settingLabelBankMealVoucherDaysUnpaid": {
+    "description": "Settings: label of the number of days after which unpaid meal vouchers are named; the number and its unit follow."
+  },
+  "settingLabelCounterMealVouchers": "Take meal vouchers at the till",
+  "@settingLabelCounterMealVouchers": {
+    "description": "Settings: label of the switch for meal vouchers at the till."
+  },
+  "tillLeftToPay": "Left to pay: {amount}",
+  "@tillLeftToPay": {
+    "description": "The till: what the customer still pays after a meal voucher was taken for a part of the sale [the amount arrives formatted].",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillVoucherInvalid": "An amount above zero.",
+  "@tillVoucherInvalid": {
+    "description": "The till: the worth typed for a meal voucher is no amount."
+  },
+  "tillVoucherNoChange": "Nothing is given back as change on a voucher. What it does not cover is paid in cash or by card.",
+  "@tillVoucherNoChange": {
+    "description": "The till: under the field for the worth of a meal voucher."
+  },
+  "tillVoucherPays": "Meal voucher: {amount}",
+  "@tillVoucherPays": {
+    "description": "The till: what the meal voucher pays of the sale [the amount arrives formatted].",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillVoucherRemove": "Remove the voucher",
+  "@tillVoucherRemove": {
+    "description": "The till: takes the meal voucher out of the sale again."
+  },
+  "tillVoucherTake": "Take the voucher",
+  "@tillVoucherTake": {
+    "description": "The till: the button that takes the meal voucher for the sale."
+  },
+  "tillVoucherTooMuch": "At most {amount}: nothing is given back as change on a voucher.",
+  "@tillVoucherTooMuch": {
+    "description": "The till: the worth typed for a meal voucher is more than what is left to pay [the amount arrives formatted].",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillVoucherWorth": "Worth of the vouchers",
+  "@tillVoucherWorth": {
+    "description": "The till: the field for the worth of the meal vouchers the customer hands over."
+  }
+}

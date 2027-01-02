@@ -131,8 +131,12 @@ begin
       continue;
     end if;
     v_kind := v_t ->> 'kind';
-    if v_kind is null or v_kind not in ('cash', 'other') then
+    if v_kind is null or v_kind not in ('cash', 'meal_voucher', 'other') then
       raise exception 'this tender is not taken here' using errcode = 'DKL06', detail = 'tender_kind';
+    end if;
+    -- asked before the card was charged, never again once it paid
+    if v_kind = 'meal_voucher' and not p_paid and (public.setting_value(p_workspace_id, 'counter.meal_vouchers') #>> '{}')::boolean is not true then
+      raise exception 'this business takes no meal vouchers' using errcode = 'DKL06', detail = 'meal_vouchers_off';
     end if;
     if coalesce(v_t ->> 'amount_minor', '') !~ '^[0-9]{1,12}$' or (v_t ->> 'amount_minor')::bigint <= 0 then
       raise exception 'this tender has no amount' using errcode = 'DKL06', detail = 'tender_amount';

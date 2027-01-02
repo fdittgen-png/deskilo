@@ -17,7 +17,6 @@ import '../domain/counter_book.dart' show TenderKind;
 import '../domain/counter_till.dart';
 import '../domain/till_attempt.dart';
 import '../domain/till_basket.dart';
-import '../domain/till_keypad.dart';
 import '../domain/till_quantity.dart';
 import '../domain/till_sale_cancel.dart';
 import 'till_card_flow.dart';
@@ -172,20 +171,12 @@ class TillSession {
 
   /// #4476 -- line [index] at [price] for [reason], or [discount] % off (#4575: approved above the limit), or (both null) at the item's price; false if not exact.
   Future<bool> setPricing(int index, {String? price, String? reason, String? reasonCode, String? discount, ({String id, String by})? approval}) async {
-    final p = price == null ? null : tillMillionths(price);
-    final d = discount == null ? null : tillMillionths(discount);
-    if ((price != null && (p == null || p < 0)) || (discount != null && (d == null || d <= 0)) || index < 0 || index >= _now.lines.length) {
-      return false;
-    }
+    final pricing = (price: price, reason: reason, reasonCode: reasonCode, discount: discount, approval: approval);
+    List<TillLine>? priced() => tillLinesWithPricing(_now.lines, index, pricing);
+    if (priced() == null) return false;
     await _serial(() {
-      if (!_open || index >= _now.lines.length) return Future.value();
-      final lines = [..._now.lines];
-      lines[index] = lines[index].withPricing(
-        price: p == null ? null : tillDecimalText(p),
-        reason: reason?.trim(), reasonCode: reasonCode, discount: d == null ? null : tillDecimalText(d),
-        discountApproval: approval?.id, discountApprovedBy: approval?.by,
-      );
-      return _price(lines);
+      final lines = _open ? priced() : null;
+      return lines == null ? Future.value() : _price(lines);
     });
     return true;
   }
@@ -239,6 +230,7 @@ class TillSession {
     _set(_now.copyWith(lines: lines, problem: () => null, sold: () => null, draft: () => null));
     _finalAttempt = null;
     if (lines.isEmpty) {
+      _set(_now.withVoucher(0));
       _draftAttempt = null;
       _letGo();
       return;
@@ -250,13 +242,7 @@ class TillSession {
     // selling offline: the device prices the basket from what it holds, until the connection is back -- #4939 only a basket it
     // can carry as it is
     if (_offlineMode.status.value.active) {
-      final blocked = _offlineBlock(lines);
-      if (blocked != null) {
-        _set(_now.copyWith(draft: () => null, problem: () => blocked));
-        return;
-      }
-      _offlineMode.priceLocally(lines);
-      return;
+      return _priceOffline(lines);
     }
     try {
       final draft = await _draft(lines, receiptId: _last?.receiptId, revision: _last?.revision, reuse: again ? _draftAttempt : null);
@@ -266,26 +252,23 @@ class TillSession {
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'till pricing refused', error: e, stackTrace: st);
       // no answer at all: the till goes on selling for cash, when the business has that on and the till has its session
-      if (_offlineMode.connectionLost(e)) {
-        final blocked = _offlineBlock(lines);
-        if (blocked != null) {
-          _set(_now.copyWith(draft: () => null, problem: () => blocked));
-          return;
-        }
-        if (await _offlineMode.enter()) {
-          _offlineMode.priceLocally(lines);
-          return;
-        }
-      }
+      if (_offlineMode.connectionLost(e) && (_offlineBlock(lines) != null || await _offlineMode.enter())) return _priceOffline(lines);
       _set(_now.copyWith(draft: () => null, problem: () => e));
     }
+  }
+
+  /// The device prices [lines], or says why it cannot.
+  void _priceOffline(List<TillLine> lines) {
+    final blocked = _offlineBlock(lines);
+    if (blocked == null) return _offlineMode.priceLocally(lines);
+    _set(_now.copyWith(draft: () => null, problem: () => blocked));
   }
 
   /// #4939 -- why [lines] cannot be sold offline as they are, or null: one check for going offline, pricing and paying.
   TillNeedsConnection? _offlineBlock(List<TillLine> lines) {
     final at = tillOfflineBlockedLine(lines, passes: passes());
     if (at != null) return TillNeedsConnection(lines[at].name);
-    if (note.value.isNotEmpty || customer.value != null) return const TillNeedsConnection();
+    if (note.value.isNotEmpty || customer.value != null || _now.voucherMinor > 0) return const TillNeedsConnection();
     return null;
   }
 
@@ -316,8 +299,30 @@ class TillSession {
     }
   }
 
-  /// Takes [givenMinor] in cash for the whole basket: the server records the total as the tender, the till says the
-  /// change. Less than the total is refused here, before anything is sent. The same sale again (a retry after a lost
+  /// Meal vouchers worth [minor] pay their part of the basket; the rest is paid in cash or by card. Vouchers that pay all of it
+  /// make the sale. Never offline.
+  Future<void> payVoucher(int minor) => _serial(() async {
+    final next = _open && !offline.value.active ? _now.withMoreVouchers(minor) : null;
+    if (next == null) return;
+    _set(next.copyWith(problem: () => null));
+    if (next.toPayMinor == 0) await _sellFor(next.draft!, next.voucherTenders);
+  });
+
+  /// The vouchers are handed back: the whole basket is paid another way.
+  Future<void> removeVoucher() => _serial(() {
+    if (!_open || _now.voucherMinor == 0) return Future.value();
+    _set(_now.copyWith(problem: () => null).withVoucher(0));
+    return _now.draft == null ? _price(_now.lines) : Future.value();
+  });
+
+  /// Makes the sale with [tenders], with nothing to give back.
+  Future<void> _sellFor(TillDraft draft, List<TillTender> tenders) {
+    _givenMinor = draft.totals.grossMinor;
+    return _finalize(draft, tenders);
+  }
+
+  /// Takes [givenMinor] in cash for the whole basket, or for what its vouchers leave: the server records that as the tender, the
+  /// till says the change. Less than it is refused here, before anything is sent. The same sale again (a retry after a lost
   /// answer) goes under the request id it already had.
   Future<void> payCash(int givenMinor) => _serial(() async {
     final draft = _now.draft;
@@ -329,16 +334,16 @@ class TillSession {
     }
     // A sale that may have been made is confirmed as it was sent, whatever the cash typed now.
     if (_now.unconfirmed) return _finalize(draft);
-    final total = draft.totals.grossMinor;
+    final total = _now.toPayMinor!;
     if (givenMinor < total) {
       _set(_now.copyWith(problem: () => const TillCashShort()));
       return;
     }
-    _givenMinor = givenMinor;
-    await _finalize(draft, [TillTender(kind: 'cash', amountMinor: total, cashGivenMinor: givenMinor)]);
+    _givenMinor = givenMinor + _now.voucherPaysMinor;
+    await _finalize(draft, [..._now.voucherTenders, TillTender(kind: 'cash', amountMinor: total, cashGivenMinor: givenMinor)]);
   });
 
-  /// #4185 -- asks the terminal for the total by card ([TillCardFlow.ask]).
+  /// #4185 -- asks the terminal for what is left to pay by card ([TillCardFlow.ask]).
   Future<void> payCard() => _serial(_card.ask);
 
   /// #4185 -- the terminal's answer to the card asked ([TillCardFlow.answer]).
@@ -491,8 +496,5 @@ class _Host implements TillOfflineHost, TillCardHost {
   String requestId() => _session._requestIds();
 
   @override
-  Future<void> sellBy(TillDraft draft, TillTender tender) {
-    _session._givenMinor = draft.totals.grossMinor;
-    return _session._finalize(draft, [tender]);
-  }
+  Future<void> sellBy(TillDraft draft, TillTender tender) => _session._sellFor(draft, [...current.voucherTenders, tender]);
 }

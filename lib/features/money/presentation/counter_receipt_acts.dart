@@ -76,6 +76,7 @@ class CounterReceiptActs extends ConsumerWidget {
       correction: receipt,
       tillId: sale?.tillId,
       paidByCard: sale?.tenders.any((t) => t.kind == TenderKind.card.wire) ?? false,
+      vouchers: book.voucherSplitOf(receipt),
       refund: (id, part) => sentRequests.send(
         id,
         () => _giveBack(

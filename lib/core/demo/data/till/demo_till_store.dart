@@ -36,6 +36,9 @@ class DemoTillReceipt {
   String? subjectId; // #4583
   final List<CounterBookTender> tenders = [];
   int refunded = 0;
+
+  /// What of [refunded] went back as meal vouchers.
+  int refundedVoucher = 0;
   final Map<String, int> returned = {};
 
   CounterBookReceipt read() => CounterBookReceipt(
@@ -54,6 +57,7 @@ class DemoTillReceipt {
     reason: reason,
     tillId: tillId,
     refundedMinor: refunded,
+    refundedVoucherMinor: refundedVoucher,
     returned: {
       for (final e in returned.entries) e.key: counterQuantityText(e.value),
     },

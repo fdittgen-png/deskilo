@@ -57,6 +57,7 @@ String _field(AppLocalizations l10n, String column) => _fields[column]?.call(l10
 /// By column, the label the form for services gives its field.
 final Map<String, String Function(AppLocalizations)> _fields = {
   'is_public': (l) => l.servicesPublic,
+  'at_till': (l) => l.servicesAtTill,
   'supply_class': (l) => l.featureMore,
   'offer_unit': (l) => l.serviceOfferUnit,
   'offer_resource': (l) => l.serviceOfferResource,

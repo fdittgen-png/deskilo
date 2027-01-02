@@ -33,7 +33,7 @@ begin
       -- Money of the drawer: debit above zero. The key a card payment bears is the reference of that one payment, typed
       -- in at the terminal: it names no provider, so the card receipts are one sum.
       select x.doc, x.doc_number, x.doc_final_at, x.loose, x.day, x.currency, case when t.kind = 'cash' then 1 else 2 end,
-             case when t.kind = 'cash' then 'cash' else 'card_receipts' end, case when t.kind = 'other' then 'other' end, null, t.amount_minor
+             case when t.kind = 'cash' then 'cash' else 'card_receipts' end, case when t.kind in ('meal_voucher', 'other') then t.kind end, null, t.amount_minor
         from sales x join public.counter_tenders t on t.workspace_id = p_workspace_id and t.receipt_id = x.id and t.state = 'accepted'
       union all
       select s.close_id, s.number, s.final_at, s.loose, s.day, p_currency, s.n, s.role, s.qualifier, s.reason, s.amount
@@ -86,7 +86,7 @@ begin
     select 'till_refund', f.id, k.number, t.site_id is null, y.day, public.till_book_day(p_workspace_id, y.day, coalesce(f.happened_at, f.created_datetime), p_tz), k.currency,
            jsonb_build_array(jsonb_build_object('role', 'customers', 'amount', f.amount_minor),
              jsonb_build_object('role', case when f.kind = 'cash' then 'cash' else 'card_receipts' end, 'amount', -f.amount_minor,
-               'qualifier', case when f.kind <> 'cash' and not exists (select 1 from public.counter_tenders x
+               'qualifier', case when f.kind = 'meal_voucher' then f.kind when f.kind <> 'cash' and not exists (select 1 from public.counter_tenders x
                   where x.workspace_id = p_workspace_id and x.receipt_id = o.id and x.state = 'accepted' and x.kind = 'card') then 'other' end)),
            -- all of them bear the number of their correction
            row_number() over (partition by f.receipt_id order by coalesce(f.happened_at, f.created_datetime), f.id), null

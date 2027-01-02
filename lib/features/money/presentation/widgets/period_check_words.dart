@@ -126,7 +126,8 @@ PeriodCheckLine periodCheckLine(
       PeriodCheckReason.tillDayOpen ||
       PeriodCheckReason.tillDayOtherDate ||
       PeriodCheckReason.tillInTransit ||
-      PeriodCheckReason.tillCardsUnpaid => _tillWords(l, format, f, number, amount),
+      PeriodCheckReason.tillCardsUnpaid ||
+      PeriodCheckReason.tillVouchersUnpaid => _tillWords(l, format, f, number, amount),
       PeriodCheckReason.unknown => l.periodCheckUnknown,
     },
     why: _whyOf(l, format, f, number),
@@ -163,11 +164,11 @@ String _feeLine(AppLocalizations l, PeriodCheckFinding f, String amount) =>
     };
 
 /// What the check says about the till: the sales of [amount] on a day nobody closed, or the day report [number] that was
-/// closed on another day than the sales it holds, or the money that is left on money in transit, or the card takings the
-/// bank has not paid.
+/// closed on another day than the sales it holds, or the money that is left on money in transit, or the card takings or
+/// meal vouchers the bank has not received.
 String _tillWords(AppLocalizations l, AppFormat format, PeriodCheckFinding f, String number, String amount) {
   if (f.reason == PeriodCheckReason.tillInTransit) return _transitWords(l, format, f);
-  if (f.reason == PeriodCheckReason.tillCardsUnpaid) return _cardWords(l, format, f, amount);
+  if (_isUnpaid(f)) return _cardWords(l, format, f, amount);
   final day = f.day;
   if (day == null) return l.periodCheckUnknown;
   final dates = format.dates(DateShape.weekdayDate);
@@ -180,13 +181,18 @@ String _tillWords(AppLocalizations l, AppFormat format, PeriodCheckFinding f, St
       : l.periodCheckTillDayOtherDate(number, dates.format(closed), dates.format(day));
 }
 
-/// What the check says about card takings of the till the bank has not paid: [amount] of one day, or of several between
-/// two dates.
+/// Whether [f] is about takings of the till that somebody else owes: the bank for cards, a company for meal vouchers.
+bool _isUnpaid(PeriodCheckFinding f) =>
+    f.reason == PeriodCheckReason.tillCardsUnpaid || f.reason == PeriodCheckReason.tillVouchersUnpaid;
+
+/// What the check says about card takings or meal vouchers the bank has not received: [amount] of one day, or of several
+/// between two dates.
 String _cardWords(AppLocalizations l, AppFormat format, PeriodCheckFinding f, String amount) {
   final (day, count) = (f.day, f.documents);
   if (day == null || count == null || f.amountCents == null) return l.periodCheckUnknown;
   final dates = format.dates(DateShape.date);
-  return l.periodCheckTillCards(count, amount, dates.format(day), dates.format(f.lastDay ?? day));
+  final words = f.reason == PeriodCheckReason.tillVouchersUnpaid ? l.periodCheckTillVouchers : l.periodCheckTillCards;
+  return words(count, amount, dates.format(day), dates.format(f.lastDay ?? day));
 }
 
 /// What the check says about the money of the drawer left on money in transit: how much, which way it went, and by which
@@ -282,6 +288,7 @@ String? _whyOf(
     };
   }
   if ((f.reason, f.days) case (PeriodCheckReason.tillCardsUnpaid, final days?)) return l.periodCheckTillCardsHelp(days);
+  if ((f.reason, f.days) case (PeriodCheckReason.tillVouchersUnpaid, final days?)) return l.periodCheckTillVouchersHelp(days);
   if (f.reason != PeriodCheckReason.capturedNotCredited) return null;
   final reference = factLine(l, [f.reference]);
   return reference.isEmpty ? null : reference;
@@ -325,7 +332,7 @@ String? _pathOf(PeriodCheckFinding f) {
       _ => null,
     };
   }
-  if (f.reason == PeriodCheckReason.tillCardsUnpaid) return Routes.moneyBankToMatch;
+  if (_isUnpaid(f)) return Routes.moneyBankToMatch;
   if (f.reason == PeriodCheckReason.feeKindMissing) {
     return booksStepPath(BookStep.fees);
   }

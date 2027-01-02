@@ -108,6 +108,9 @@ class CounterBookLine {
 enum TenderKind {
   cash('cash'),
   card('card'),
+
+  /// A meal voucher: nothing is given back as change on it, and the company behind it pays it later.
+  mealVoucher('meal_voucher'),
   other('other'),
   unknown('unknown');
 
@@ -156,7 +159,7 @@ class CounterBookTender {
   final int? cashGivenMinor;
   final int? changeMinor;
 
-  /// `cash`, `card` or `other`.
+  /// `cash`, `card`, `meal_voucher` or `other`.
   final String kind;
   final int amountMinor;
 
@@ -218,6 +221,7 @@ class CounterBookReceipt {
     this.reason = '',
     this.tillId,
     this.refundedMinor = 0,
+    this.refundedVoucherMinor = 0,
     this.returned = const {},
   });
 
@@ -248,6 +252,12 @@ class CounterBookReceipt {
 
   /// What was given back against this correction, in minor units.
   final int refundedMinor;
+
+  /// What of it went back to the meal vouchers of the sale.
+  final int refundedVoucherMinor;
+
+  /// What meal vouchers paid of this sale.
+  int get voucherMinor => tenders.where((t) => t.tenderKind == TenderKind.mealVoucher && t.settles).fold(0, (a, t) => a + t.amountMinor);
 
   /// Per goods line of this correction, the quantity already taken back (exact text).
   final Map<String, String> returned;
@@ -280,7 +290,7 @@ class CounterBookReceipt {
     required List<CounterBookLine> lines,
     required List<CounterBookTender> tenders,
     String? tillId,
-    int refundedMinor = 0,
+    ({int all, int toVouchers}) refunded = (all: 0, toVouchers: 0),
     Map<String, String> returned = const {},
   }) {
     final r = JsonReader.of(json, context: 'counter_receipts');
@@ -301,7 +311,8 @@ class CounterBookReceipt {
       correctsId: r.stringOrNull('corrects_receipt_id'),
       reason: frozen.objectOrAbsent('corrects').stringOr('reason'),
       tillId: tillId,
-      refundedMinor: refundedMinor,
+      refundedMinor: refunded.all,
+      refundedVoucherMinor: refunded.toVouchers,
       returned: returned,
     );
   }
@@ -326,6 +337,19 @@ class CounterBook {
       if (r.id == id) return r;
     }
     return null;
+  }
+
+  /// What of [correction] can still go back to the meal vouchers of its sale, and what another way: each at most what was paid
+  /// that way and not given back yet. Null where no voucher paid the sale.
+  ({int voucher, int otherwise})? voucherSplitOf(CounterBookReceipt correction) {
+    final sale = byId(correction.correctsId ?? '');
+    final paid = sale?.voucherMinor ?? 0;
+    if (sale == null || paid == 0) return null;
+    final back = [for (final r in receipts) if (r.isCorrection && r.correctsId == sale.id) r];
+    final toVoucher = back.fold(0, (a, r) => a + r.refundedVoucherMinor);
+    final otherwise = back.fold(0, (a, r) => a + r.refundedMinor) - toVoucher;
+    int left(int most) => most.clamp(0, correction.refundLeftMinor);
+    return (voucher: left(paid - toVoucher), otherwise: left(sale.totalMinor - paid - otherwise));
   }
 
   /// What of [line] of a sale is still to be corrected: its quantity less every correction of it.
@@ -358,7 +382,7 @@ class CounterBookQuantity {
   };
 }
 
-/// One part of a refund: `cash` (out of a drawer: the till where sessions run) or `other`.
+/// One part of a refund: `cash` (out of a drawer: the till where sessions run), `meal_voucher` or `other`.
 class CounterRefundPart {
   const CounterRefundPart({required this.kind, required this.amountMinor, this.tillId});
 

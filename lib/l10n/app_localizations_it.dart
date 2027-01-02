@@ -5830,6 +5830,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankTillDepositUndo => 'Annulla l\'abbinamento con la cassa';
 
   @override
+  String bankTillVoucherDay(String till, String day) {
+    return 'Buoni pasto $till, $day';
+  }
+
+  @override
+  String bankTillVoucherDayOnly(String day) {
+    return 'Buoni pasto, $day';
+  }
+
+  @override
   String get bankUnattachedAssign => 'Aggiungere a un conto';
 
   @override
@@ -10622,6 +10632,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookQualifierCashDeposit => 'contante portato in banca';
 
   @override
+  String get bookQualifierMealVoucher => 'buoni pasto';
+
+  @override
   String get bookQualifierOther => 'altri modi di pagamento';
 
   @override
@@ -14932,6 +14945,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String counterSaleRefundVoucherHint(String voucher, String other) {
+    return 'Come buono pasto si restituiscono al massimo $voucher; in denaro, al massimo $other.';
+  }
+
+  @override
   String counterSaleRefunded(String refunded, String total) {
     return 'Rimborsato $refunded su $total';
   }
@@ -15009,6 +15027,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String counterSaleTenderLine(String kind, String amount, String state) {
     return '$kind $amount: $state';
   }
+
+  @override
+  String get counterSaleTenderMealVoucher => 'Buono pasto';
 
   @override
   String get counterSaleTenderOther => 'Altro';
@@ -48850,6 +48871,34 @@ class AppLocalizationsIt extends AppLocalizations {
   String get periodCheckTillUnnamed => 'la cassa';
 
   @override
+  String periodCheckTillVouchers(
+    int count,
+    String amount,
+    String from,
+    String to,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Buoni pasto di $count giorni dal $from al $to: la banca non ha ancora ricevuto $amount',
+      one: 'Buoni pasto del $from: la banca non ha ancora ricevuto $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckTillVouchersHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Sono passati più di $days giorni.',
+      one: 'È passato più di un giorno.',
+    );
+    return '$_temp0 Apra la banca e abbini il movimento che ha pagato questi giorni. Se non c’è, chieda alla società dei buoni pasto.';
+  }
+
+  @override
   String get periodCheckTitle => 'Il periodo quadra?';
 
   @override
@@ -57844,6 +57893,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get refusalSaleNoVouchers =>
+      'Questa attività non accetta buoni pasto. Le impostazioni dicono se li accetta.';
+
+  @override
   String get refusalSaleNotHanging =>
       'Questa vendita ha il suo scontrino o non è nota qui. Il denaro di uno scontrino si restituisce con una correzione in Scontrini.';
 
@@ -57879,6 +57932,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSaleTseUnsigned =>
       'Il modulo di sicurezza (TSE) non ha firmato questa vendita. Riprovi tra un momento; se resta non disponibile, faccia controllare la configurazione della cassa.';
+
+  @override
+  String get refusalSaleVoucherBeyond =>
+      'È più di quanto i buoni hanno pagato in questa vendita. Solo quella parte si restituisce in buoni.';
+
+  @override
+  String get refusalSaleVoucherFirst =>
+      'Una parte di questa vendita è stata pagata con un buono pasto. Quella parte si restituisce come buono, non in denaro.';
 
   @override
   String get refusalSaleZero =>
@@ -63136,6 +63197,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'euro, franco svizzero, sterlina, dollaro';
 
   @override
+  String get searchWordsSettingMealVouchers =>
+      'buoni pasto, ticket restaurant, buoni mensa, carta pasto';
+
+  @override
   String get searchWordsSettingMenuMemberFirstActivity =>
       'pagina iniziale, home, prima pagina';
 
@@ -63696,6 +63761,13 @@ class AppLocalizationsIt extends AppLocalizations {
   ) {
     return 'Minuti tenuti liberi: da 0 a $max. Tra gli orari liberi: da $minStep a $maxStep.';
   }
+
+  @override
+  String get servicesAtTill => 'Mostra alla cassa';
+
+  @override
+  String get servicesAtTillHint =>
+      'Per ciò che prepara sul posto, come un caffè o un piatto del giorno. Non si tiene alcuna scorta.';
 
   @override
   String get servicesBufferAfter =>
@@ -67274,6 +67346,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quanti giorni prima di un pagamento può essere stata emessa la sua fattura per essere proposta in base al solo importo e al pagatore. Un versamento di un fornitore di pagamenti è proposto quando il giorno previsto dista al massimo altrettanti giorni dal pagamento. Conferma sempre una persona.';
 
   @override
+  String get settingHintBankMealVoucherDaysUnpaid =>
+      'Dopo quanti giorni il controllo del mese segnala i buoni pasto che la società emittente non ha ancora pagato.';
+
+  @override
   String get settingHintBankPayoutFeePercent =>
       'Un accredito di un servizio di pagamento viene proposto per i pagamenti registrati a mano quando la differenza non supera questa quota. Può sempre scegliere i pagamenti da sé.';
 
@@ -67452,6 +67528,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintCounterMaxDiscount =>
       'Lo sconto massimo, in percentuale, che un cassiere può applicare a una riga di cassa. 0 significa nessuno sconto alla cassa.';
+
+  @override
+  String get settingHintCounterMealVouchers =>
+      'La cassa ha allora un tasto per i buoni pasto, di carta o elettronici. Su un buono non si dà resto, e la società emittente le deve l’importo finché non arriva in banca.';
 
   @override
   String get settingHintCounterOfflineMaxMinutes =>
@@ -68198,6 +68278,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Pagamento senza riferimento: confronto con fatture degli ultimi';
 
   @override
+  String get settingLabelBankMealVoucherDaysUnpaid =>
+      'I buoni pasto della cassa sono in ritardo dopo';
+
+  @override
   String get settingLabelBankPayoutFeePercent =>
       'Commissione massima per proporre un accredito';
 
@@ -68353,6 +68437,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingLabelCounterMaxDiscount => 'Sconto massimo alla cassa';
+
+  @override
+  String get settingLabelCounterMealVouchers =>
+      'Accettare buoni pasto alla cassa';
 
   @override
   String get settingLabelCounterOfflineMaxMinutes =>
@@ -83792,6 +83880,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillLeaveTitle => 'La vendita non è confermata';
 
   @override
+  String tillLeftToPay(String amount) {
+    return 'Resta da pagare: $amount';
+  }
+
+  @override
   String get tillLotChoose => 'Scegliere il lotto';
 
   @override
@@ -83830,7 +83923,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillNeedsConnectionSale =>
-      'Una vendita a un cliente o con una nota non si fa offline: si fa quando torna la connessione. Il carrello resta.';
+      'Una vendita a un cliente, con una nota o con un buono pasto non si fa offline: si fa quando torna la connessione. Il carrello resta.';
 
   @override
   String get tillNewItem => 'Nuovo articolo';
@@ -84713,6 +84806,32 @@ class AppLocalizationsIt extends AppLocalizations {
   String tillUncommissionedNotice(String missing) {
     return 'Questa cassa non è messa in servizio ($missing). Continua a vendere finché la messa in servizio si limita ad avvisare; ogni sessione e scontrino lo registra.';
   }
+
+  @override
+  String get tillVoucherInvalid => 'Un importo superiore a zero.';
+
+  @override
+  String get tillVoucherNoChange =>
+      'Su un buono non si dà resto. Quello che non copre si paga in contanti o con carta.';
+
+  @override
+  String tillVoucherPays(String amount) {
+    return 'Buono pasto: $amount';
+  }
+
+  @override
+  String get tillVoucherRemove => 'Togli il buono';
+
+  @override
+  String get tillVoucherTake => 'Accetta il buono';
+
+  @override
+  String tillVoucherTooMuch(String amount) {
+    return 'Al massimo $amount: su un buono non si dà resto.';
+  }
+
+  @override
+  String get tillVoucherWorth => 'Valore dei buoni';
 
   @override
   String get tillWeighByPrice => 'A prezzo';

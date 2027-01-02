@@ -337,7 +337,7 @@ const List<ExportSource> workspaceExportSources = [
       // #3552 — what a service says about itself.
       'category', 'duration_minutes', 'description', 'is_public', 'sort_order',
       // #3824 — what the item is to the goods ledger.
-      'purchasable', 'stockable', 'sellable', 'inventory_unit', 'tracking',
+      'purchasable', 'stockable', 'sellable', 'at_till', 'inventory_unit', 'tracking',
       'shelf_life_days',
       // #3630 — how it is offered as a session.
       'offered_as', 'usual_capacity', 'level', 'room_kind', 'delivery', 'session_join', // and how its classes are joined

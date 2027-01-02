@@ -5821,6 +5821,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankTillDepositUndo => 'Deshacer la conciliación con la caja';
 
   @override
+  String bankTillVoucherDay(String till, String day) {
+    return 'Vales de comida $till, $day';
+  }
+
+  @override
+  String bankTillVoucherDayOnly(String day) {
+    return 'Vales de comida, $day';
+  }
+
+  @override
   String get bankUnattachedAssign => 'Añadir a una cuenta';
 
   @override
@@ -10608,6 +10618,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bookQualifierCashDeposit => 'efectivo llevado al banco';
 
   @override
+  String get bookQualifierMealVoucher => 'vales de comida';
+
+  @override
   String get bookQualifierOther => 'otras formas de pago';
 
   @override
@@ -14910,6 +14923,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String counterSaleRefundVoucherHint(String voucher, String other) {
+    return 'Como vale de comida se devuelven como máximo $voucher; en dinero, como máximo $other.';
+  }
+
+  @override
   String counterSaleRefunded(String refunded, String total) {
     return 'Devuelto $refunded de $total';
   }
@@ -14987,6 +15005,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String counterSaleTenderLine(String kind, String amount, String state) {
     return '$kind $amount: $state';
   }
+
+  @override
+  String get counterSaleTenderMealVoucher => 'Vale de comida';
 
   @override
   String get counterSaleTenderOther => 'Otro';
@@ -48764,6 +48785,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get periodCheckTillUnnamed => 'la caja';
 
   @override
+  String periodCheckTillVouchers(
+    int count,
+    String amount,
+    String from,
+    String to,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Vales de comida de $count días del $from al $to: el banco aún no ha recibido $amount',
+      one: 'Vales de comida del $from: el banco aún no ha recibido $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckTillVouchersHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Han pasado más de $days días.',
+      one: 'Ha pasado más de un día.',
+    );
+    return '$_temp0 Abra el banco y concilie el movimiento que pagó estos días. Si no hay ninguno, pregunte a la empresa emisora de los vales.';
+  }
+
+  @override
   String get periodCheckTitle => '¿Cuadra el periodo?';
 
   @override
@@ -57753,6 +57802,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get refusalSaleNoVouchers =>
+      'Este negocio no acepta vales de comida. Sus ajustes dicen si los acepta.';
+
+  @override
   String get refusalSaleNotHanging =>
       'Esta venta tiene su ticket o no se conoce aquí. El dinero de un ticket se devuelve con una corrección en Tickets.';
 
@@ -57788,6 +57841,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSaleTseUnsigned =>
       'El módulo de seguridad (TSE) no ha firmado esta venta. Inténtelo de nuevo en un momento; si sigue sin responder, haga revisar la configuración de la caja.';
+
+  @override
+  String get refusalSaleVoucherBeyond =>
+      'Es más de lo que pagaron los vales en esta venta. Solo esa parte se devuelve en vales.';
+
+  @override
+  String get refusalSaleVoucherFirst =>
+      'Una parte de esta venta se pagó con un vale de comida. Esa parte se devuelve como vale, no como dinero.';
 
   @override
   String get refusalSaleZero =>
@@ -63031,6 +63092,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'euro, dólar, libra, divisa';
 
   @override
+  String get searchWordsSettingMealVouchers =>
+      'vale de comida, tique restaurante, cheque gourmet, tarjeta restaurante';
+
+  @override
   String get searchWordsSettingMenuMemberFirstActivity =>
       'página de inicio, pantalla inicial, portada';
 
@@ -63591,6 +63656,13 @@ class AppLocalizationsEs extends AppLocalizations {
   ) {
     return 'Minutos libres: de 0 a $max. Entre horas libres: de $minStep a $maxStep.';
   }
+
+  @override
+  String get servicesAtTill => 'Mostrar en la caja';
+
+  @override
+  String get servicesAtTillHint =>
+      'Para lo que prepara al momento, como un café o un plato del día. No se lleva ninguna existencia.';
 
   @override
   String get servicesBufferAfter =>
@@ -67164,6 +67236,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuántos días antes de un pago puede haberse emitido su factura para proponerla solo por el importe y el pagador. Una liquidación de un proveedor se propone cuando su día previsto dista como mucho esos días del pago. Siempre confirma una persona.';
 
   @override
+  String get settingHintBankMealVoucherDaysUnpaid =>
+      'Tras cuántos días el control del mes señala los vales de comida que la empresa emisora aún no ha pagado.';
+
+  @override
   String get settingHintBankPayoutFeePercent =>
       'Un abono de un servicio de pago se propone para los pagos registrados a mano cuando la diferencia no supera esta parte. Siempre puede elegir los pagos usted mismo.';
 
@@ -67342,6 +67418,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintCounterMaxDiscount =>
       'El descuento máximo, en porcentaje, que un cajero puede aplicar a una línea de caja. 0 significa ningún descuento en la caja.';
+
+  @override
+  String get settingHintCounterMealVouchers =>
+      'La caja tiene entonces una tecla para vales de comida, en papel o en tarjeta. Con un vale no se devuelve cambio, y la empresa emisora le debe el importe hasta que llega al banco.';
 
   @override
   String get settingHintCounterOfflineMaxMinutes =>
@@ -68091,6 +68171,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un pago sin referencia se compara con facturas de los últimos';
 
   @override
+  String get settingLabelBankMealVoucherDaysUnpaid =>
+      'Los vales de comida de la caja están atrasados tras';
+
+  @override
   String get settingLabelBankPayoutFeePercent =>
       'Comisión máxima para proponer un abono';
 
@@ -68247,6 +68331,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingLabelCounterMaxDiscount => 'Descuento máximo en la caja';
+
+  @override
+  String get settingLabelCounterMealVouchers =>
+      'Aceptar vales de comida en la caja';
 
   @override
   String get settingLabelCounterOfflineMaxMinutes =>
@@ -83668,6 +83756,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillLeaveTitle => 'La venta no está confirmada';
 
   @override
+  String tillLeftToPay(String amount) {
+    return 'Queda por pagar: $amount';
+  }
+
+  @override
   String get tillLotChoose => 'Elegir el lote';
 
   @override
@@ -83706,7 +83799,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillNeedsConnectionSale =>
-      'Una venta a un cliente o con una nota no se hace sin conexión: se hace cuando vuelva la conexión. La cesta se conserva.';
+      'Una venta a un cliente, con una nota o con un vale de comida no se hace sin conexión: se hace cuando vuelva la conexión. La cesta se conserva.';
 
   @override
   String get tillNewItem => 'Artículo nuevo';
@@ -84585,6 +84678,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String tillUncommissionedNotice(String missing) {
     return 'Esta caja no está puesta en servicio ($missing). Sigue vendiendo mientras la puesta en servicio solo avise; cada sesión y ticket lo registra.';
   }
+
+  @override
+  String get tillVoucherInvalid => 'Un importe superior a cero.';
+
+  @override
+  String get tillVoucherNoChange =>
+      'Con un vale no se devuelve cambio. Lo que no cubre se paga en efectivo o con tarjeta.';
+
+  @override
+  String tillVoucherPays(String amount) {
+    return 'Vale de comida: $amount';
+  }
+
+  @override
+  String get tillVoucherRemove => 'Quitar el vale';
+
+  @override
+  String get tillVoucherTake => 'Aceptar el vale';
+
+  @override
+  String tillVoucherTooMuch(String amount) {
+    return 'Como máximo $amount: con un vale no se devuelve cambio.';
+  }
+
+  @override
+  String get tillVoucherWorth => 'Valor de los vales';
 
   @override
   String get tillWeighByPrice => 'Por precio';

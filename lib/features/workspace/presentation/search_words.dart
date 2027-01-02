@@ -66,6 +66,7 @@ String? _settingWordsFromS(AppLocalizations l10n, String key) => switch (key) {
 /// The everyday words of the settings that say up to where the app proposes or compares something by itself.
 String? _settingWordsOfProposals(AppLocalizations l10n, String key) => switch (key) {
   'bank.payout_fee_percent' => l10n.searchWordsSettingBankPayoutFeePercent,
+  'bank.meal_voucher_days_unpaid' || 'counter.meal_vouchers' => l10n.searchWordsSettingMealVouchers,
   'kpi.few_days' => l10n.searchWordsSettingKpiFewDays,
   _ => takeOnSettingWords(l10n, key),
 };

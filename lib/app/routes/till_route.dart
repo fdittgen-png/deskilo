@@ -33,16 +33,36 @@ import '../route_access.dart';
 import '../route_env.dart';
 import 'counter_receipts_route.dart';
 
-/// The keys of the stocked articles [stocked], then the [passes] no article already stands for: a pass is sold whether its
-/// item is kept in stock or not.
-List<TillKey> _withPasses(List<TillKey> passes, List<TillKey> stocked) {
+/// The keys of the stocked articles [stocked], then those of [beside] no article already stands for: a pass is sold whether its
+/// item is kept in stock or not, and what is made on the spot is never kept in stock.
+List<TillKey> _withOthers(List<TillKey> beside, List<TillKey> stocked) {
   final there = {for (final k in stocked) k.id};
   return [
     ...stocked,
-    for (final p in passes)
-      if (there.add(p.id)) p,
+    for (final k in beside)
+      if (there.add(k.id)) k,
   ];
 }
+
+/// The keys of the [services] that have one (a coffee, a dish), each under its service category: none of them is counted.
+List<TillKey> _madeKeys(
+  List<ServiceItem> services, {
+  required Map<String, int> prices,
+  required Map<String, String> vat,
+  required String currency,
+}) => [
+  for (final s in services)
+    if (s.atTill && s.active && s.kind == ItemKind.service)
+      TillKey(
+        id: s.id,
+        name: s.name,
+        unit: '',
+        grossMinor: prices[s.id],
+        category: s.category.isEmpty ? null : s.category,
+        vatPercent: vat[s.id],
+        currency: currency,
+      ),
+];
 
 @visibleForTesting
 class TillRoute extends ConsumerWidget {
@@ -70,11 +90,12 @@ class TillRoute extends ConsumerWidget {
     final stock = workspaceId == null ? const <String, String>{} : ref.watch(tillStockProvider(workspaceId)).value ?? const <String, String>{}; // empty-ok: the stock is information only, a key without it still sells
     // #4530 -- the business's till categories by code: the name and the place of each chip; a code the list does not have shows as stored
     final categories = {for (final c in (workspaceId == null ? null : ref.watch(tillCategoriesProvider(workspaceId)).value) ?? const <TillCategory>[]) c.code: c}; // empty-ok: a key whose category is not read yet shows its code, and sells
+    final made = _madeKeys(services, prices: prices, vat: vat, currency: workspace?.currencyCode ?? '');
     final keys = workspaceId == null
         ? const AsyncValue<List<TillKey>>.loading()
         : ref
               .watch(stockItemsProvider(workspaceId))
-              .whenData((items) => _withPasses(ref.watch(tillPassKeysProvider(workspaceId)), [
+              .whenData((items) => _withOthers([...ref.watch(tillPassKeysProvider(workspaceId)), ...made], [
                 for (final i in items)
                   if (i.active && i.sellable)
                     TillKey(

@@ -4,6 +4,7 @@
 // a new quantity or a removal makes of the lines, and whether a draft prices them. Pure: the session prices what these
 // answer, and keeps the state.
 import 'counter_till.dart';
+import 'till_keypad.dart';
 import 'till_quantity.dart';
 
 /// One ring-up: [quantity] (exact) of an item; the age the operator confirmed; the amount asked for a weighed item
@@ -127,6 +128,38 @@ List<TillLine>? tillLinesWithLot(
   final more = tillQuantitySum(out[at].quantity, '1');
   if (more == null) return null;
   return out..[at] = out[at].withQuantity(more);
+}
+
+/// What the operator makes of a line's price: [price] for a reason, or [discount] % off (with who approved it above the
+/// limit), or neither for the item's own price.
+typedef TillLinePricing = ({
+  String? price,
+  String? reason,
+  String? reasonCode,
+  String? discount,
+  ({String id, String by})? approval,
+});
+
+/// [lines] with line [index] at [pricing]; null where there is no such line or an amount is not exact.
+List<TillLine>? tillLinesWithPricing(
+  List<TillLine> lines,
+  int index,
+  TillLinePricing pricing,
+) {
+  final (:price, :reason, :reasonCode, :discount, :approval) = pricing;
+  final p = price == null ? null : tillMillionths(price);
+  final d = discount == null ? null : tillMillionths(discount);
+  if (index < 0 || index >= lines.length) return null;
+  if (price != null && (p == null || p < 0)) return null;
+  if (discount != null && (d == null || d <= 0)) return null;
+  return [...lines]..[index] = lines[index].withPricing(
+    price: p == null ? null : tillDecimalText(p),
+    reason: reason?.trim(),
+    reasonCode: reasonCode,
+    discount: d == null ? null : tillDecimalText(d),
+    discountApproval: approval?.id,
+    discountApprovedBy: approval?.by,
+  );
 }
 
 /// [lines] with line [index] at [quantity]; the deposit line that belongs to it follows.

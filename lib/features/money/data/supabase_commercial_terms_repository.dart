@@ -325,6 +325,7 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
     stockable: row['stockable'] as bool? ?? false,
     sellable: row['sellable'] as bool? ?? true,
     purchasable: row['purchasable'] as bool? ?? true,
+    atTill: row['at_till'] as bool? ?? false,
     session: ServiceSessionFacts.fromRow(row),
     promotion: itemPromotionFromRow(row), // #4681
     offerTerms: ServiceOfferTerms.fromRow(row), // #2833
