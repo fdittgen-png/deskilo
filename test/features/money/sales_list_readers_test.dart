@@ -6,7 +6,7 @@ import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
-import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quotes_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
@@ -36,7 +36,45 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
+/// A server on which an order read already moves into the next part while the rest is read.
+class _Moving extends FakeCustomerOrderRepository {
+  _Moving() : super(clock: () => _now);
+
+  CustomerOrderRow? _first;
+
+  @override
+  Future<SalesListPage<CustomerOrderRow>> ordersPage(
+    String workspaceId,
+    SalesListQuery query, {
+    Map<String, Object?>? after,
+    int limit = salesListPageSize,
+    SalesListKnown known = nothingKnown,
+    bool fresh = true,
+  }) async {
+    final page = await super.ordersPage(workspaceId, query, after: after, limit: limit, known: known, fresh: fresh);
+    final moved = _first ??= page.rows.first;
+    if (after == null) return page;
+    return SalesListPage(
+      rows: [moved, ...page.rows],
+      counts: page.counts,
+      matched: page.matched,
+      totals: page.totals,
+      withoutTotal: page.withoutTotal,
+      next: page.next,
+    );
+  }
+}
+
 void main() {
+  test('an order that moves while all of them are read is in the choice once', () async {
+    final orders = _Moving();
+    for (var i = 0; i < 210; i++) {
+      orders.seedConfirmed(_ws, subjectId: 'c-1', lines: const [_hours], orderedOn: _now);
+    }
+    final all = await everyOrder(orders, _ws, const SalesListQuery());
+    expect((all.length, {for (final o in all) o.id}.length), (210, 210));
+  });
+
   test('the choice of the order a return gives back holds every order of the customer, and the figure is counted', () async {
     final orders = FakeCustomerOrderRepository(clock: () => _now);
     for (var i = 0; i < 450; i++) {

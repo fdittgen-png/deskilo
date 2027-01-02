@@ -117,6 +117,8 @@ void main() {
       ('a name, whatever its accents', SalesListQuery(text: 'ÉLAN'), 'o9 o5 o1'),
       ('a name and a state', SalesListQuery(text: 'elan', status: 'invoiced'), 'o1'),
       ('a number', SalesListQuery(text: 'ord-7'), 'o7'),
+      ('a name before its number', SalesListQuery(text: 'élan  ORD-9'), 'o9'),
+      ('a name with the number of another', SalesListQuery(text: 'elan ord-7'), ''),
       ('nobody', SalesListQuery(text: 'nobody'), ''),
       ('two customers', SalesListQuery(customerIds: ['c-bo', 'c-elan']), 'o9 o8 o6 o5 o2 o1'),
       ('no customer', SalesListQuery(customerIds: []), ''),

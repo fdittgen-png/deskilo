@@ -6686,7 +6686,7 @@ routine public.customer_order_revision_currency(p_rev customer_order_revisions) 
 routine public.customer_order_type_set(p_workspace_id uuid, p_order customer_orders, p_header jsonb, p_lines jsonb) -> customer_orders | function | invoker | volatile | exec:service_role | body:810ec93a8ae4
 routine public.customer_order_v1(p_workspace_id uuid, p_order_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:743a7342d760
 routine public.customer_orders_goods(p_workspace_id uuid, p_order_ids uuid[]) -> TABLE(order_id uuid, goods_left boolean, late boolean, state text, delivered numeric, ordered numeric, still numeric, counts_lines boolean) | function | definer | stable | exec:service_role | body:17b857f265d4
-routine public.customer_orders_page_v1(p_workspace_id uuid, p_query jsonb, p_limit integer, p_after jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2a7600b2150d
+routine public.customer_orders_page_v1(p_workspace_id uuid, p_query jsonb, p_limit integer, p_after jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fbab18a59099
 routine public.customer_orders_payment_states(p_workspace_id uuid, p_order_ids uuid[]) -> TABLE(order_id uuid, state text) | function | definer | stable | exec:service_role | body:5afc30fff238
 routine public.customer_orders_readable(p_workspace uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:4fca48999865
 routine public.customer_orders_v1(p_workspace_id uuid, p_status text, p_counts boolean, p_type text, p_late boolean) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:274a3afd198e
@@ -6700,7 +6700,7 @@ routine public.customer_quote_kept_by(p_quote customer_quotes) -> jsonb | functi
 routine public.customer_quote_line_clean(p_line jsonb, p_index integer) -> jsonb | function | invoker | stable | exec:service_role | body:4b88fe57235a
 routine public.customer_quote_lines_clean(p_lines jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:07ce631a5a1c
 routine public.customer_quote_v1(p_workspace_id uuid, p_quote_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:20334cce7f88
-routine public.customer_quotes_page_v1(p_workspace_id uuid, p_query jsonb, p_limit integer, p_after jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f9669a5906c9
+routine public.customer_quotes_page_v1(p_workspace_id uuid, p_query jsonb, p_limit integer, p_after jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:240927e9d036
 routine public.customer_quotes_readable(p_workspace uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:c9117d02d948
 routine public.customer_quotes_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2af9c98607e0
 routine public.customer_record_kept(p_member members) -> boolean | function | invoker | stable | exec:service_role | body:21fb64f22de9

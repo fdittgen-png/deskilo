@@ -102,7 +102,6 @@ class _Items extends Fake implements StockQueries {
   ];
 }
 
-/// Quotes that cannot be read.
 /// A server: it knows the customers by their true names, whatever the app shows.
 class _Quotes extends FakeCustomerQuoteRepository {
   _Quotes() : super(clock: () => _today);
@@ -118,6 +117,7 @@ class _Quotes extends FakeCustomerQuoteRepository {
   }) => super.quotesPage(workspaceId, query, after: after, limit: limit, known: (names: const {'c-1': 'Atelier Lumi'}, currency: 'EUR'));
 }
 
+/// Quotes that cannot be read.
 class _NoQuotes extends FakeCustomerQuoteRepository {
   _NoQuotes() : super(clock: () => _today);
 

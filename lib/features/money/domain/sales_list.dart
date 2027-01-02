@@ -197,13 +197,19 @@ SalesListPage<W> salesListPageOf<W>(
 /// The documents that the chips count: of the kind, the project and the customers asked for, with the typed text in their number or
 /// their customer's name.
 List<W> _kept<W>(List<W> all, SalesListQuery query, SalesListRules<W> rules, Map<String, String> names) {
-  final text = foldForSearch(query.text.trim());
+  final text = query.text.trim();
   final buyers = query.customerIds?.toSet();
-  bool says(W d) => foldForSearch('${rules.reference(d) ?? ''} ${names[rules.subject(d)] ?? ''}').contains(text);
+  bool says(W d) => saysEachWord('${rules.reference(d) ?? ''} ${names[rules.subject(d)] ?? ''}', text);
   return [
     for (final d in all)
       if (rules.keeps(d, query) && (buyers == null || buyers.contains(rules.subject(d))) && (text.isEmpty || says(d))) d,
   ];
+}
+
+/// Whether each word [typed] is in [text], in whatever order; capitals and accents do not count.
+bool saysEachWord(String text, String typed) {
+  final said = foldForSearch(text);
+  return foldForSearch(typed.trim()).split(RegExp(r'\s+')).every(said.contains);
 }
 
 /// What [found] come to, each currency for itself, and how many of them have no amount yet.

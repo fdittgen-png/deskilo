@@ -50,6 +50,9 @@ class _Server extends FakeCustomerOrderRepository {
   bool holds = false;
   Exception? fault;
 
+  /// A row shown already that changed meanwhile, so that its place is in the next part now.
+  CustomerOrderRow? moved;
+
   @override
   Future<SalesListPage<CustomerOrderRow>> ordersPage(
     String workspaceId,
@@ -65,7 +68,16 @@ class _Server extends FakeCustomerOrderRepository {
       await held.last.future;
     }
     if (fault case final fault?) throw fault;
-    return page;
+    final again = after == null ? null : moved;
+    if (again == null) return page;
+    return SalesListPage(
+      rows: [again, ...page.rows],
+      counts: page.counts,
+      matched: page.matched,
+      totals: page.totals,
+      withoutTotal: page.withoutTotal,
+      next: page.next,
+    );
   }
 }
 
@@ -184,6 +196,17 @@ void main() {
     await walk.showMore();
     await walk.showMore();
     expect((shown()?.rows.length, {for (final r in shown()!.rows) r.id}.length, shown()?.page.next), (120, 120, null));
+  });
+
+  test('a row that moved into the next part is not shown twice', () async {
+    final server = _Server(120);
+    final c = _over(server);
+    final shown = _listen(c);
+    await _turn();
+    server.moved = shown()!.rows[3];
+    await c.read(customerOrderPagesProvider(_list).notifier).showMore();
+    expect((shown()?.rows.length, {for (final r in shown()!.rows) r.id}.length), (100, 100));
+    expect(shown()?.rows[3].id, server.moved?.id, reason: 'it stays where the person saw it');
   });
 
   test('a change somewhere else reads as many rows again as were shown, with the same question', () async {

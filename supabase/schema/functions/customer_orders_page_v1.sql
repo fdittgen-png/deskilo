@@ -15,6 +15,7 @@ declare
   v_project uuid;
   v_sort text;
   v_text text;
+  v_words text[];
   v_buyers uuid[];
   v_descending boolean;
   v_by_text boolean;
@@ -36,6 +37,7 @@ begin
   v_project := (v_query ->> 'project_id')::uuid;
   v_sort := v_query ->> 'sort';
   v_text := public.fold_for_search(nullif(btrim(v_query ->> 'text'), ''));
+  v_words := regexp_split_to_array(v_text, '\s+');
   if jsonb_typeof(v_query -> 'customer_ids') = 'array' then
     v_buyers := array(select x::uuid from jsonb_array_elements_text(v_query -> 'customer_ids') x);
   end if;
@@ -58,7 +60,9 @@ begin
       from (select distinct x.buyer from business x) b where v_text is not null or v_sort = 'customer'
   ), kept as materialized (
     select b.*, n.name from business b left join named n on n.buyer = b.buyer
-     where v_text is null or position(v_text in public.fold_for_search(concat(b.reference, ' ', n.name))) > 0
+     cross join lateral (select case when v_text is not null then public.fold_for_search(concat(b.reference, ' ', n.name)) end as said) t
+     -- each typed word is in the number or in the name, in whatever order
+     where v_text is null or not exists (select 1 from unnest(v_words) w where position(w in t.said) = 0)
   ), goods as materialized (
     select g.* from public.customer_orders_goods(p_workspace_id, array(select k.id from kept k where k.status in ('confirmed', 'invoiced'))) g
   ), matched as materialized (

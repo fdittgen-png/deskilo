@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:meta/meta.dart';
 
 import '../../../core/privacy/recording_providers.dart';
-import '../../../core/text/collation.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/kit/records_table_model.dart' show RecordsQuery;
 import '../domain/billing_customer.dart';
@@ -74,6 +73,15 @@ abstract class _SalesListWalk<R> extends AsyncNotifier<SalesListShown<R>> {
   /// The question as the server is asked it; what it is made of is watched here.
   SalesListQuery question();
 
+  /// The id of the document [row] shows.
+  String idOf(R row);
+
+  /// [rows] with those of the next [part]. A document that changed meanwhile can stand in both: it stays where it was seen.
+  List<R> _with(List<R> rows, List<R> part) {
+    final seen = {for (final row in rows) idOf(row)};
+    return [...rows, for (final row in part) if (seen.add(idOf(row))) row];
+  }
+
   /// Reads one page from the repository.
   Future<SalesListPage<R>> read(SalesListQuery query, {Map<String, Object?>? after, required int limit, required bool fresh});
 
@@ -87,10 +95,10 @@ abstract class _SalesListWalk<R> extends AsyncNotifier<SalesListShown<R>> {
     final wanted = again ? before?.rows.length ?? 0 : 0;
     int part(int have) => (wanted - have).clamp(salesListPageSize, salesListPageMost);
     var page = await read(query, limit: part(0), fresh: again);
-    final rows = [...page.rows];
+    var rows = page.rows;
     while (rows.length < wanted && page.next != null) {
       page = await read(query, after: page.next, limit: part(rows.length), fresh: again);
-      rows.addAll(page.rows);
+      rows = _with(rows, page.rows);
     }
     return SalesListShown(query: query, rows: rows, page: page);
   }
@@ -105,7 +113,7 @@ abstract class _SalesListWalk<R> extends AsyncNotifier<SalesListShown<R>> {
     SalesListShown<R> answer;
     try {
       final page = await read(shown.query, after: next, limit: salesListPageSize, fresh: false);
-      answer = SalesListShown(query: shown.query, rows: [...shown.rows, ...page.rows], page: page);
+      answer = SalesListShown(query: shown.query, rows: _with(shown.rows, page.rows), page: page);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the next part of a list was not read', error: e, stackTrace: st);
       answer = SalesListShown(query: shown.query, rows: shown.rows, page: shown.page, failed: true);
@@ -155,10 +163,9 @@ Map<String, String> _names(AsyncValue<List<BillingParty>> customers) => {
 /// [query] while invented names are shown: a text that fits some of the [invented] asks for those customers, whom the server
 /// knows by other names.
 SalesListQuery recordedQuestion(SalesListQuery query, Map<String, String> invented) {
-  final text = foldForSearch(query.text.trim());
   final meant = {
     for (final MapEntry(key: id, value: name) in invented.entries)
-      if (foldForSearch(name).contains(text)) id,
+      if (saysEachWord(name, query.text)) id,
   };
   return meant.isEmpty ? query : query.ofCustomers(meant);
 }
@@ -178,6 +185,9 @@ class _OrderWalk extends _SalesListWalk<CustomerOrderRow> {
   _OrderWalk(this._key);
 
   final SalesListKey _key;
+
+  @override
+  String idOf(CustomerOrderRow row) => row.id;
 
   @override
   SalesListQuery question() => questionOf(
@@ -219,6 +229,9 @@ class _QuoteWalk extends _SalesListWalk<CustomerQuoteRow> {
   final SalesListKey _key;
 
   @override
+  String idOf(CustomerQuoteRow row) => row.id;
+
+  @override
   SalesListQuery question() => questionOf(
     ref.watch(quoteListAskingProvider(_key)),
     customers: billingCustomersProvider(_key.workspaceId),
@@ -245,12 +258,15 @@ class _QuoteWalk extends _SalesListWalk<CustomerQuoteRow> {
 /// Every order that [query] finds, page after page to the last one.
 Future<List<CustomerOrderRow>> everyOrder(CustomerOrderRepository orders, String workspaceId, SalesListQuery query) async {
   var page = await orders.ordersPage(workspaceId, query, limit: salesListPageMost);
-  final rows = [...page.rows];
+  // by id: an order that changed meanwhile can stand in two parts
+  final rows = {for (final row in page.rows) row.id: row};
   while (page.next != null) {
     page = await orders.ordersPage(workspaceId, query, after: page.next, limit: salesListPageMost);
-    rows.addAll(page.rows);
+    for (final row in page.rows) {
+      rows.putIfAbsent(row.id, () => row);
+    }
   }
-  return rows;
+  return [...rows.values];
 }
 
 /// The orders of one customer, for the choice of the one a return gives back.
