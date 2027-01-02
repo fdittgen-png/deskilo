@@ -137,7 +137,7 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
   /// The plan the person who asks to join would be on, with its price; null for any other request and while it is not known.
   String? _joinPlan(AppLocalizations l10n, MoneyFormat currency, AppFormat format) {
     if (_event.type != EventType.memberJoin) return null;
-    final ask = (memberId: _event.subjectMemberId, again: _event.joinsAgain, kept: _event.payload['claimed'] == true);
+    final ask = (memberId: _event.subjectMemberId, again: _event.joinsAgain, kept: _event.takesOverRecord);
     // what cannot be read is left out: the request can be decided without it, as before
     final plan = ref.watch(joinPlanProvider(ask)).settled;
     if (plan == null) return null;

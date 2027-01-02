@@ -3,7 +3,6 @@ import 'dart:typed_data';
 
 import '../../../core/i18n/format_prefs.dart';
 import '../../../core/phone/phone_entry.dart';
-import 'left_business.dart';
 import 'personal_info.dart';
 import 'privacy_notice.dart';
 import 'profile.dart';

@@ -5,7 +5,6 @@ import 'package:deskilo/core/data/media_reference_steps.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/phone/phone_entry.dart';
 import 'package:deskilo/core/privacy/privacy_policy.dart';
-import 'package:deskilo/features/profile/domain/left_business.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/profile/domain/privacy_notice.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
@@ -126,6 +125,9 @@ class FakeProfileRepository implements ProfileRepository {
 
   /// The businesses the person has left and not had erased.
   final List<LeftBusiness> leftBusinesses = [];
+
+  /// Notes that the person has left the business [id], named [name].
+  void left(String id, String name) => leftBusinesses.add(LeftBusiness(id: id, name: name));
 
   @override
   Future<List<LeftBusiness>> fetchMyLeftBusinesses() async => List.of(leftBusinesses);

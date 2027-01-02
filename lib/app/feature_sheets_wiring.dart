@@ -38,6 +38,7 @@ import '../features/money/presentation/note_money_records_of_money.dart';
 import '../features/money/presentation/purchase_order_stock_seam.dart';
 import '../features/money/presentation/screens/tax_reference_screen.dart';
 import '../features/money/presentation/widgets/invoice_template_sheet.dart';
+import '../features/money/presentation/widgets/membership_pause_notice.dart';
 import '../features/money/presentation/widgets/money_settings_rows.dart';
 import '../features/money/providers/agreed_articles_provider.dart' show agreedArticleSaverProvider;
 import '../features/money/providers/billing_customer_names.dart';
@@ -100,6 +101,7 @@ import 'join_plan.dart';
 import 'lease_places_wiring.dart';
 import 'left_business_wiring.dart';
 import 'member_time_deciders.dart';
+import 'membership_pause_notice.dart';
 import 'needed_functions.dart';
 import 'place_page/place_uses_wiring.dart';
 import 'project_places/project_places_wiring.dart';
@@ -388,6 +390,8 @@ final List<Override> featureSheetsFromApp = [
   eventNameSourcesProvider.overrideWithValue(const [stockEventNames]),
   // the plan under a request to join (events never import the money)
   joinPlanProvider.overrideWith(joinPlanOf),
+  // the pause in the member's own finances (the money reads no more of the workspace than it has to)
+  membershipPauseNoticeProvider.overrideWithValue((memberId) => MembershipPauseNotice(memberId: memberId)),
   // the line that a member left frees their coming bookings (events never import the reservations)
   memberLeftActionProvider.overrideWithValue((id, name) => FreeBookingsButton(memberId: id, name: name)),
   // whoever is billed has a name wherever members are named (the workspace never imports money).

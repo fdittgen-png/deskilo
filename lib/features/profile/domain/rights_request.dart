@@ -298,3 +298,20 @@ enum RightsRequestStatus {
   /// Still waiting for an answer.
   bool get isOpen => this == received || this == extended;
 }
+
+/// A business the person has left and where something about them is still kept.
+class LeftBusiness {
+  const LeftBusiness({required this.id, required this.name, this.test = false});
+
+  /// One row of my_left_businesses_v1.
+  factory LeftBusiness.fromJson(Object? row) {
+    final r = JsonReader.of(row, context: 'my_left_businesses_v1');
+    return LeftBusiness(id: r.string('workspace_id'), name: r.string('name'), test: r.textOrAbsent('environment') == 'dev');
+  }
+
+  final String id;
+  final String name;
+
+  /// Whether it is the test side of a business.
+  final bool test;
+}

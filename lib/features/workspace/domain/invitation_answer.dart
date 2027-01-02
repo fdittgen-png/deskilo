@@ -77,7 +77,6 @@ class InvitationAnswer {
       _ => InvitationState.unknown,
     };
     final approval = r.json['requires_approval'];
-    final share = r.json['plan_pct'], fee = r.json['plan_month_minor'];
     return InvitationAnswer(
       state,
       workspaceId: text('workspace_id'),
@@ -95,8 +94,8 @@ class InvitationAnswer {
         'paused' => MemberStatus.paused,
         _ => null,
       },
-      planPct: share is int ? share : null,
-      planMonthMinor: fee is int ? fee : null,
+      planPct: r.intOrAbsent('plan_pct'),
+      planMonthMinor: r.intOrAbsent('plan_month_minor'),
       currencyCode: text('currency_code'),
     );
   }

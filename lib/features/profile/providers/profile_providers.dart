@@ -17,7 +17,6 @@ import '../application/my_profile_edits.dart';
 import '../application/privacy_record_commands.dart';
 import '../data/supabase_privacy_record_repository.dart';
 import '../data/supabase_profile_repository.dart';
-import '../domain/left_business.dart';
 import '../domain/member_monogram.dart';
 import '../domain/privacy_notice.dart';
 import '../domain/privacy_records.dart';

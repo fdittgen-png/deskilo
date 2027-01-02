@@ -113,7 +113,6 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
     // Read again even if the page was closed meanwhile: the business they left stands on no list.
     if (stays) unawaited(lists.refresh());
     if (!mounted) return;
-    if (left) ref.invalidate(myLeftBusinessesProvider);
     AppSnack.success(context, l10n.privacyErasedIn(name));
     if (stays) return;
     await signOutAndForget(ref);

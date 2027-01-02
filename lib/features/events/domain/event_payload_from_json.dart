@@ -154,6 +154,9 @@ extension EventPayloadValues on WorkspaceEvent {
   /// Whether the person who joins had left this business: they begin with what a new member is given.
   bool get joinsAgain => payload['returning'] == true;
 
+  /// Whether the person who joins takes over the record the business kept for them.
+  bool get takesOverRecord => payload['claimed'] == true;
+
   /// The first day of the pause this entry is about and its last one, where it has one; null for any other entry.
   ({DateTime? from, DateTime? until})? get pauseDays => type == EventType.memberStatusChange && payload['after'] == 'paused'
       ? (from: DateTime.tryParse('${payload['effective_on']}'), until: DateTime.tryParse('${payload['until']}'))

@@ -42359,7 +42359,7 @@
   },
   "invitationPlanMonth": "Your plan: {share}, {amount} a month",
   "@invitationPlanMonth": {
-    "description": "Before joining: the plan the person begins with and its price for a month.",
+    "description": "Before joining: the plan the person begins with and its price for a month. The amount arrives formatted.",
     "placeholders": {
       "share": {
         "type": "String"
@@ -46407,7 +46407,7 @@
   },
   "joinRequestPlanMonth": "They will be on the plan {share}, {amount} a month.",
   "@joinRequestPlanMonth": {
-    "description": "Under a request to join, for whoever accepts: the plan and its price.",
+    "description": "Under a request to join, for whoever accepts: the plan and its price. The amount arrives formatted.",
     "placeholders": {
       "share": {
         "type": "String"

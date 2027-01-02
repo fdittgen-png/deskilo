@@ -13,7 +13,6 @@ import '../../../../core/links/external_hosts.dart';
 import '../../../../core/links/link_launcher.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/share/file_sharer.dart';
-import '../../../../core/state/settled_value.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -162,7 +161,8 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
   PageSection? _left() {
     final l10n = context.l10n;
     final left = ref.watch(myLeftBusinessesProvider);
-    if (!left.hasError && (left.settled ?? const []).isEmpty) return null; // empty-ok: nothing is said before the list is read
+    // nothing is said before the list is read, nor of an empty one
+    if (left case AsyncLoading() || AsyncData(value: [])) return null;
     return PageSection(
       id: 'left',
       title: l10n.privacyLeftTitle,

@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../domain/left_business.dart';
+import '../../domain/rights_request.dart';
 import '../../providers/profile_providers.dart';
 import 'erasure_preview_view.dart';
 import 'privacy_erase_tile.dart';

@@ -6,7 +6,6 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/privacy/privacy_policy.dart';
 import 'package:deskilo/features/members/domain/employment_repository.dart';
 import 'package:deskilo/features/members/providers/employment_providers.dart';
-import 'package:deskilo/features/profile/domain/left_business.dart';
 import 'package:deskilo/features/profile/domain/privacy_notice.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:deskilo/features/profile/domain/rights_request.dart';
@@ -279,7 +278,7 @@ void main() {
     expect(find.descendant(of: _key('privacy-left-ws-9'), matching: _key('erasure-preview')), findsOneWidget);
     await _tap(tester, 'privacy-erase-left-ws-9');
     await tester.enterText(_key('privacy-erase-phrase'), 'ERASE');
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(_key('privacy-erase-confirm'));
     await tester.pumpAndSettle();
     expect(server.asked, ['ws-9']);

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Which pause a member reads in their own finances: the one that holds or comes next, with its end.
-import 'package:deskilo/features/money/presentation/widgets/membership_pause_notice.dart';
+import 'package:deskilo/app/membership_pause_notice.dart';
 import 'package:deskilo/features/workspace/domain/member_term_change.dart';
 import 'package:flutter_test/flutter_test.dart';
 

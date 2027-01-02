@@ -217,7 +217,7 @@ void main() {
 
     // a server from before, or a business that charges no plan
     await tester.tap(find.byKey(const ValueKey('invitation-cancel')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     repo.invitationAnswers['GOODCODE22'] = valid(const {});
     await _review(tester, 'GOODCODE22');
     expect(find.byKey(const ValueKey('invitation-join')), findsOneWidget);

@@ -3,6 +3,7 @@
 // What Me caches, by table. All of it is about the person, across businesses: account-scoped.
 // Composed in lib/app/realtime_invalidations.dart.
 import '../../../core/realtime/invalidation_registry.dart';
+import '../../profile/providers/profile_providers.dart' show myLeftBusinessesProvider;
 import 'business_capacities_provider.dart';
 import 'me_providers.dart';
 import 'my_waiting_provider.dart' show myWaitingProvider;
@@ -14,6 +15,8 @@ final meInvalidations = [
     [personalWorkspaceRefsProvider, businessCapacitiesProvider],
     scope: InvalidationScope.account,
   ),
+  // whoever leaves a business, or is erased in one they have left, finds their own data in step
+  InvalidationContribution(const ['members'], [myLeftBusinessesProvider], scope: InvalidationScope.account),
   // an answer to a linked business takes its quote or order from what waits for the person; so does what was done for one on
   // another server, and a right that was given or taken away changes what is counted at all
   InvalidationContribution(

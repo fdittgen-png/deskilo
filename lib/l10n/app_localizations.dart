@@ -47756,7 +47756,7 @@ abstract class AppLocalizations {
   /// **'Your plan: {share}, at the price agreed with you'**
   String invitationPlanAgreed(String share);
 
-  /// Before joining: the plan the person begins with and its price for a month.
+  /// Before joining: the plan the person begins with and its price for a month. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Your plan: {share}, {amount} a month'**
@@ -52404,7 +52404,7 @@ abstract class AppLocalizations {
   /// **'They will be on the plan {share}, at the price agreed with them.'**
   String joinRequestPlanAgreed(String share);
 
-  /// Under a request to join, for whoever accepts: the plan and its price.
+  /// Under a request to join, for whoever accepts: the plan and its price. The amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'They will be on the plan {share}, {amount} a month.'**

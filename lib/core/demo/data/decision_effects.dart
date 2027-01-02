@@ -21,8 +21,6 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/fee_band.dart';
-import '../../../features/workspace/domain/new_member_defaults.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../demo_fixture.dart';
@@ -242,8 +240,8 @@ void _wireShareRequests(FakeEventRepository events, FakeWorkspaceRepository work
 /// Who joins [workspaces] with a code reads the plan of a new member and its price in [money], as invitation_preview has it.
 void _wireNewMemberPlan(FakeWorkspaceRepository workspaces, DemoMoney money) => workspaces.newMemberPlan = () {
   final business = workspaces.workspaces.firstOrNull;
-  final pct = (workspaces.newMemberDefaults[business?.id] ?? const NewMemberDefaults()).subscriptionPct;
-  final fee = feeBandFor(money.feeBands, pct)?.feeCents ?? 0;
+  final pct = workspaces.newMemberDefaults[business?.id]?.subscriptionPct ?? 100;
+  final fee = money.feeBands.where((b) => b.fromPct < pct && pct <= b.toPct).firstOrNull?.feeCents ?? 0;
   return business == null || fee == 0 ? null : (pct: pct, minor: fee, currency: business.currencyCode);
 };
 

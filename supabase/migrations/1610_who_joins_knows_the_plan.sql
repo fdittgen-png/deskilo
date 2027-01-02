@@ -60,14 +60,14 @@ begin
   v_def := pg_temp.place_replace(pg_get_functiondef('public.unchosen_plan_people(uuid)'::regprocedure),
     $p$coalesce\(\(select\s+b\.fee_cents\s+from\s+public\.fee_bands\s+b\s+where\s+b\.workspace_id\s*=\s*m\.workspace_id\s+and\s+b\.from_pct\s*<\s*m\.subscription_pct\s+and\s+m\.subscription_pct\s*<=\s*b\.to_pct\s+limit\s+1\),\s*0\)::bigint$p$,
     $n$coalesce(public.plan_month_fee(m.workspace_id, m.subscription_pct), 0)$n$);
-  if v_def is null then raise exception 'unchosen_plan_people: the price was not found'; end if;
+  if v_def is null then raise exception 'unchosen_plan_people: the price was not found' using errcode = 'DKN02'; end if;
   execute v_def;
 
   -- only a code that can be used says the plan: every other answer stays as it was
   v_def := pg_temp.place_replace(pg_get_functiondef('public.invitation_state(text)'::regprocedure),
     $p$(return\s+v_public\s*\|\|\s*jsonb_build_object\('state',\s*'valid',\s*'requires_approval',\s*true\));$p$,
     $n$\1 || public.joining_plan(v_ws.id, v_inv.member_id);$n$);
-  if v_def is null then raise exception 'invitation_state: the answer for a valid code was not found'; end if;
+  if v_def is null then raise exception 'invitation_state: the answer for a valid code was not found' using errcode = 'DKN02'; end if;
   execute v_def;
 
   -- ── 2. a pause nobody has to decide ────────────────────────────────────────────────────────────────────────────────
@@ -83,7 +83,7 @@ begin
     update public.member_term_changes set event_id = v_event where id = v_id;
   end if;
   return jsonb_build_object('change_id', v_id, 'state', v_state)$n$);
-  if v_def is null then raise exception 'schedule_member_pause: its end was not found'; end if;
+  if v_def is null then raise exception 'schedule_member_pause: its end was not found' using errcode = 'DKN02'; end if;
   execute v_def;
 
   -- a pause that applies at once has its entry from here; it says the last day too
@@ -94,7 +94,7 @@ begin
              (select e.due_on from public.member_term_changes e
                where e.group_id = v_c.group_id and e.id <> v_c.id and e.to_status = 'active' limit 1))
            else '{}'::jsonb end\2$n$);
-  if v_def is null then raise exception 'apply_member_term_change: its entry was not found'; end if;
+  if v_def is null then raise exception 'apply_member_term_change: its entry was not found' using errcode = 'DKN02'; end if;
   execute v_def;
 end
 $patch$;

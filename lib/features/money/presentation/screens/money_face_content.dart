@@ -81,7 +81,7 @@ class MoneyFaceContent {
             : () => ref.read(moneyFaceControllerProvider.notifier).show(MoneyFace.invoices),
         cards: [
           // the reader's own pause before what it leaves to pay
-          MembershipPauseNotice(memberId: data.member?.id),
+          MembershipPausePlace(memberId: data.member?.id),
           ...data.attemptsCard,
           if (data.account case final account? when account.isNotable)
             AccountCard(
@@ -244,7 +244,7 @@ class MoneyFaceContent {
   List<Widget> billChildren() {
     final account = data.account;
     return [
-      MembershipPauseNotice(memberId: data.member?.id),
+      MembershipPausePlace(memberId: data.member?.id),
       if (account != null && account.isNotable) ...[
         AccountCard(account: account, currencyCode: data.currencyCode),
         const SizedBox(height: AppSpacing.sm),
