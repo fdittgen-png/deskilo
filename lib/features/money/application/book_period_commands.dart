@@ -10,9 +10,12 @@ import '../../../core/trace/trace_logger.dart';
 /// the entry cannot be right (the server decides again on every write); null
 /// tells the caller nothing was sent.
 class BookPeriodCommands {
-  const BookPeriodCommands(this._repository);
+  const BookPeriodCommands(this._repository, {this.onLogged});
 
   final BookPeriodRepository _repository;
+
+  /// Told the workspace whose export was just logged, so whoever shows the last export reads it again.
+  final void Function(String workspaceId)? onLogged;
 
   /// A period that ends before it starts, or whose last day is not before [today] of the business, is not sent.
   Future<BookPeriod?> close(
@@ -92,7 +95,7 @@ class BookPeriodCommands {
     BookExportRecord what,
   ) async {
     try {
-      return await _repository.recordExport(
+      final logged = await _repository.recordExport(
         workspaceId,
         BookExportRecord(
           formatId: what.formatId,
@@ -105,6 +108,8 @@ class BookPeriodCommands {
           profileId: what.profileId,
         ),
       );
+      onLogged?.call(workspaceId);
+      return logged;
     } on Exception catch (e, st) {
       TraceLogger.instance.error(
         'money',

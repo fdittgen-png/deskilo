@@ -32,5 +32,7 @@
   "setupPlacesPlanLabel": "Pianta di {level}",
   "setupPlacesPreviewTitle": "Cosa può prenotare un membro",
   "setupPlacesPreviewNone": "Ancora nulla da prenotare.",
-  "setupPlacesWholeSpace": "Prenotabile per intero"
+  "setupPlacesWholeSpace": "Prenotabile per intero",
+  "setupPlacesEmptyEditor": "Ancora nessun posto. Disegni le sale, le scrivanie e i posti nell'editor.",
+  "setupReturnClose": "Chiudi questa barra"
 }

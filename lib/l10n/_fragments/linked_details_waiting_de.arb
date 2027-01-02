@@ -1,0 +1,5 @@
+{
+  "@@locale": "de",
+  "linkedDetailsWaiting": "{name} hat die Verknüpfung bestätigt, aber die Adresse steht noch nicht in Ihrem Datensatz: Das Dokument würde nur den Namen tragen. Übernehmen Sie zuerst die Angaben.",
+  "@linkedDetailsWaiting": {"description":"On a document for a linked business whose record has no address; name is the business: linkedDetailsWaiting","placeholders":{"name":{"type":"String"}}}
+}

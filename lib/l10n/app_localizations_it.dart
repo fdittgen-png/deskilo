@@ -2557,6 +2557,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get attentionCustomerKindsUnread =>
+      'Non è stato possibile leggere i clienti senza tipo indicato';
+
+  @override
   String attentionDecide(String subject) {
     return 'Da decidere: $subject';
   }
@@ -2945,6 +2949,18 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: 'Esaminare $count rendiconti di regolamento trattenuti',
       one: 'Esaminare 1 rendiconto di regolamento trattenuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSayCustomerKinds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Indicare se $count clienti sono fatturati come azienda o come privato',
+      one: 'Indicare se 1 cliente è fatturato come azienda o come privato',
     );
     return '$_temp0';
   }
@@ -3474,7 +3490,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String get availabilityGranularityFlexible => 'Fascia oraria libera';
 
   @override
+  String get availabilityGranularityFlexibleHint =>
+      'Fascia oraria libera: ogni prenotazione ha l\'inizio e la fine scelti dalla persona.';
+
+  @override
   String get availabilityGranularityFullDay => 'Solo giornate intere';
+
+  @override
+  String get availabilityGranularityFullDayHint =>
+      'Giornate intere: ogni prenotazione copre l\'intera giornata lavorativa.';
+
+  @override
+  String availabilityGranularityGridHint(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'a passi di $minutes minuti',
+      one: 'a passi di 1 minuto',
+    );
+    return 'Griglia oraria: le prenotazioni iniziano e finiscono $_temp0.';
+  }
 
   @override
   String get availabilityGranularityHalfDay =>
@@ -3483,6 +3518,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get availabilityGranularityHours =>
       'Orari reali (da–a esatto, mezze/giornate come scorciatoie)';
+
+  @override
+  String get availabilityGranularityHoursHint =>
+      'Ore: una prenotazione ha un inizio e una fine precisi; le mezze giornate e la giornata intera restano disponibili.';
 
   @override
   String get availabilityGranularityTitle => 'Granularità delle prenotazioni';
@@ -38301,6 +38340,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get linkedDetailsVat => 'Applica l’IVA';
 
   @override
+  String linkedDetailsWaiting(String name) {
+    return '$name ha confermato il collegamento, ma il suo indirizzo non è ancora nella scheda: il documento porterebbe solo il nome. Riprendi prima i suoi dati.';
+  }
+
+  @override
   String get linkedDetailsYours => 'I Suoi';
 
   @override
@@ -47348,6 +47392,25 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get partyLinksAskedTitle => 'Insegnanti e fornitori';
+
+  @override
+  String get partyNumberDigits =>
+      'Queste cifre non vanno d’accordo. Una è probabilmente sbagliata.';
+
+  @override
+  String get partyNumberOtherSiren => 'Questa partita IVA è di un altro SIREN.';
+
+  @override
+  String get partyNumberPostalCode => 'Un codice postale francese ha 5 cifre.';
+
+  @override
+  String get partyNumberSirenLength =>
+      'Un SIREN ha 9 cifre, un SIRET ne ha 14.';
+
+  @override
+  String partyNumberVatForm(String prefix) {
+    return 'Una partita IVA che inizia con $prefix ha un’altra forma. La controlli.';
+  }
 
   @override
   String passesEndingClassesLeft(int count) {
@@ -62415,6 +62478,55 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sampleDataClear => 'Cancella i dati di esempio';
 
   @override
+  String sampleDataClearAsk(int members, int bookings, int payments) {
+    String _temp0 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members membri',
+      one: '1 membro',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: '$bookings prenotazioni',
+      one: '1 prenotazione',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      payments,
+      locale: localeName,
+      other: '$payments pagamenti',
+      one: '1 pagamento',
+    );
+    return 'Da questo spazio verranno cancellati: $_temp0, $_temp1, $_temp2. I suoi membri, le sue prenotazioni e i suoi pagamenti restano.';
+  }
+
+  @override
+  String get sampleDataClearTitle => 'Cancellare i dati di esempio?';
+
+  @override
+  String sampleDataCleared(int members, int bookings, int payments) {
+    String _temp0 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members membri',
+      one: '1 membro',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: '$bookings prenotazioni',
+      one: '1 prenotazione',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      payments,
+      locale: localeName,
+      other: '$payments pagamenti',
+      one: '1 pagamento',
+    );
+    return 'I dati di esempio sono stati cancellati: $_temp0, $_temp1, $_temp2.';
+  }
+
+  @override
   String sampleDataCounts(int members, int bookings, int payments) {
     String _temp0 = intl.Intl.pluralLogic(
       members,
@@ -71284,6 +71396,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ancora nessun posto. Disegni sale, scrivanie e postazioni nell’editor, oppure parta da un modello.';
 
   @override
+  String get setupPlacesEmptyEditor =>
+      'Ancora nessun posto. Disegni le sale, le scrivanie e i posti nell\'editor.';
+
+  @override
   String get setupPlacesFromTemplate => 'Parta da un modello';
 
   @override
@@ -71566,6 +71682,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupReasonVatRegistered => 'Perché addebita l’IVA';
+
+  @override
+  String get setupReturnClose => 'Chiudi questa barra';
 
   @override
   String get setupRightsApplied => 'I membri hanno già questi diritti.';
@@ -78637,6 +78756,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get systemDateRunsOn => 'Prosegue da lì';
+
+  @override
+  String get systemDateRunsOnActive =>
+      'Attivo: l’ora scorre normalmente a partire dalla data scelta.';
 
   @override
   String get systemDateRunsOnHint =>

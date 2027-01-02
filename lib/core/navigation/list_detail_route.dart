@@ -18,7 +18,12 @@ import 'package:go_router/go_router.dart';
 
 import '../ui/adaptive/task_surface.dart' show taskOnScreen;
 import '../ui/adaptive/window_class.dart';
+import '../ui/unsaved_changes_guard.dart';
 import 'address_query.dart';
+
+/// The way out of a list and of its records (`onExit`): a form open at the side asks before what was typed is lost,
+/// as a full page does.
+Future<bool> leaveRecord(BuildContext _, GoRouterState _) => LeaveGuards.mayLeave();
 
 /// Whether the window holds a record beside its list: a large window.
 bool recordBesideList(BuildContext context) =>
@@ -33,7 +38,7 @@ const _besideKept = 32;
 final _beside = <LocalKey, bool>{};
 
 /// The page of the record [state] names: nothing drawn beside a list on a
-/// large window, else [page] as a page of its own. #4795 -- while a task is
+/// large window that has the list under it, else [page] as a page of its own. #4795 -- while a task is
 /// open over it the record keeps the kind it has: a new kind is a new route,
 /// and the navigator would close the task standing on the old one.
 Page<void> recordPage(
@@ -48,18 +53,64 @@ Page<void> recordPage(
       !over &&
       ((taskOnScreen ? _beside[state.pageKey] : null) ??
           recordBesideList(context));
+  return besidePage(context, state, beside: beside, page: () => page(id));
+}
+
+/// The page of the entry [state]: where [beside] says that the window holds it beside its list, and that list is
+/// under it, an entry in the history that draws nothing (#3629): the page under it reads the address and draws what it
+/// names. Otherwise [page] as a page of its own: pushed from the overview or from a task there is no list to draw it,
+/// and the address would change while the page stayed as it was.
+Page<void> besidePage(
+  BuildContext context,
+  GoRouterState state, {
+  required bool beside,
+  required Widget Function() page,
+}) {
+  final router = GoRouter.maybeOf(context);
+  final drawn = beside && (router == null || _listUnder(router, state.pageKey, state.matchedLocation));
   // removed first, so that a record built again counts as the latest
   _beside
     ..remove(state.pageKey)
-    ..[state.pageKey] = beside;
+    ..[state.pageKey] = drawn;
   if (_beside.length > _besideKept) _beside.remove(_beside.keys.first);
-  if (beside) return besidePage(state);
-  return MaterialPage<void>(key: state.pageKey, child: page(id));
+  if (drawn) return _BesidePage(key: state.pageKey);
+  return MaterialPage<void>(key: state.pageKey, child: page());
 }
 
-/// #3629 — the entry in the history for [state] that draws nothing: the
-/// page under it reads the address and draws what it names.
-Page<void> besidePage(GoRouterState state) => _BesidePage(key: state.pageKey);
+/// The entries of the history in their order, those inside a shell in the shell's place.
+Iterable<RouteMatch> _entries(List<RouteMatchBase> matches) sync* {
+  for (final match in matches) {
+    if (match is ShellRouteMatch) {
+      yield* _entries(match.matches);
+    } else if (match is RouteMatch) {
+      yield match;
+    }
+  }
+}
+
+/// Whether one of [matches] was opened over another page (a push) and not gone to.
+bool hasPushedPage(List<RouteMatchBase> matches) => _entries(matches).any((e) => e is ImperativeRouteMatch);
+
+/// Whether the page under the entry [key] at [location] is the one that lists it: its address begins that location.
+/// Entries beside their list draw nothing and are passed over. An entry the history does not hold yet counts as one
+/// over its list, which is what a direct link gives it.
+bool _listUnder(GoRouter router, LocalKey key, String location) {
+  final entries = _entries(router.routerDelegate.currentConfiguration.matches).toList();
+  final at = entries.indexWhere((e) => e.pageKey == key);
+  if (at < 0) return true;
+  for (final under in entries.take(at).toList().reversed) {
+    if (_beside[under.pageKey] ?? false) continue;
+    return location.startsWith('${under.matchedLocation}/');
+  }
+  return false;
+}
+
+/// Whether the page on top of [router] has the page that lists it under it: what stands beside that list needs no way
+/// back to it, a page opened from elsewhere does.
+bool listUnderTop(GoRouter router) {
+  final top = _entries(router.routerDelegate.currentConfiguration.matches).lastOrNull;
+  return top != null && _listUnder(router, top.pageKey, top.matchedLocation);
+}
 
 /// The record [path] names under [listPath] (`/x/a` → `a`), or null.
 String? _recordIn(String path, String listPath) {
@@ -184,6 +235,15 @@ class _BesideRoute extends Route<void> {
 
   @override
   List<OverlayEntry> get overlayEntries => _entries;
+
+  /// Nothing moves out of sight here, so the entry is over at once: one that never says so stays in the navigator's
+  /// history, over the pages that are closed after it.
+  @override
+  bool didPop(void result) {
+    final popped = super.didPop(result);
+    navigator?.finalizeRoute(this);
+    return popped;
+  }
 
   @override
   void dispose() {

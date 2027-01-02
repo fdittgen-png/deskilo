@@ -23,6 +23,7 @@ List<RouteBase> customerQuoteRoutes(RouteEnv env) {
   return [
     GoRoute(
       path: '/money/quotes',
+      onExit: leaveRecord,
       redirect: guard,
       builder: (context, state) => const CustomerQuotesScreen(),
       // #4795 -- a quote is a child of its list: beside it on a large window,
@@ -30,6 +31,7 @@ List<RouteBase> customerQuoteRoutes(RouteEnv env) {
       routes: [
         GoRoute(
           path: ':id',
+          onExit: leaveRecord,
           redirect: guard,
           pageBuilder: (context, state) => recordPage(context, state, (id) => CustomerQuoteScreen(quoteId: id)),
         ),

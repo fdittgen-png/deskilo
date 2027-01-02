@@ -2,6 +2,8 @@
 //
 // The page on which the owner of a test business chooses the date and time it stands on, runs the days in between and goes back to
 // real time. Before anything is set it says what will happen; below it stands what happened.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,6 +14,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/clock.dart';
 import '../../../../core/trace/chosen_date_refusals.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -26,6 +29,9 @@ import '../../providers/workspace_clock_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../clock_words.dart';
 import '../widgets/clock_history_list.dart';
+
+/// How often the time on the page is read again: the clock there shows minutes.
+const Duration _clockTick = Duration(minutes: 1);
 
 /// The date of the selected test business, for its owner; or the one of another [business], for the operator of the installation, who
 /// came from the list of stuck days and reads its name above the page.
@@ -104,6 +110,31 @@ class _OwnersClockState extends ConsumerState<_OwnersClock> {
   bool _twice = false;
   ClockHour? _hour;
 
+  /// When the clock of the business was read, and the redraw of each minute since.
+  late DateTime _readAt = ref.read(clockProvider).now();
+  Timer? _minute;
+
+  @override
+  void initState() {
+    super.initState();
+    _minute = Timer.periodic(_clockTick, (_) => setState(() {}));
+  }
+
+  @override
+  void didUpdateWidget(_OwnersClock old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.clock, widget.clock)) _readAt = ref.read(clockProvider).now();
+  }
+
+  @override
+  void dispose() {
+    _minute?.cancel();
+    super.dispose();
+  }
+
+  /// [read], an instant told when the clock was read, as it is now.
+  DateTime _onward(DateTime read) => read.add(ref.read(clockProvider).now().difference(_readAt));
+
   WorkspaceClock get _clock => widget.clock;
   DateTime get _wall => _picked ?? _clock.wall(_clock.now);
   SystemDateCommands get _commands => ref.read(systemDateCommandsProvider(_clock.workspaceId).notifier);
@@ -174,11 +205,11 @@ class _OwnersClockState extends ConsumerState<_OwnersClock> {
         const SizedBox(height: AppSpacing.lg),
         SectionHeading(l10n.systemDateInForce),
         Text(
-          '${clockMoment(format, clock, clock.now)} · ${clock.timezone}',
+          '${clockMoment(format, clock, busy || (clock.dated && !clock.runs) ? clock.now : _onward(clock.now))} · ${clock.timezone}',
           key: const ValueKey('system-date-now'),
           style: Theme.of(context).textTheme.titleMedium,
         ),
-        Text(clock.dated ? l10n.systemDateReal(clockMoment(format, clock, clock.realNow)) : l10n.systemDateIsReal),
+        Text(clock.dated ? l10n.systemDateReal(clockMoment(format, clock, _onward(clock.realNow))) : l10n.systemDateIsReal),
         if (clock.dated && !busy)
           TextButton(key: const ValueKey('system-date-reset'), onPressed: _reset, child: Text(l10n.systemDateReset)),
         if (clock.daysLeft > 0 || clock.stopped != null) ..._days(clock, format, way) else ..._choice(format, busy: busy),
@@ -268,7 +299,7 @@ class _OwnersClockState extends ConsumerState<_OwnersClock> {
         key: const ValueKey('system-date-runs'),
         contentPadding: EdgeInsets.zero,
         title: Text(l10n.systemDateRunsOn),
-        subtitle: Text(l10n.systemDateRunsOnHint),
+        subtitle: Text((_runs ?? _clock.runs) ? l10n.systemDateRunsOnActive : l10n.systemDateRunsOnHint),
         value: _runs ?? _clock.runs,
         onChanged: busy ? null : (on) => setState(() => _runs = on),
       ),

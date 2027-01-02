@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart' show hasPushedPage;
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart' show taskShown;
 import '../../providers/local_setup_providers.dart';
@@ -77,6 +78,9 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
   /// Whether a task is open over the page.
   bool _taskOpen = taskShown.value;
 
+  /// Put away by its cross: until the step it leads back from is left.
+  bool _closed = false;
+
   /// Follows [taskShown].
   void _taskChanged() => setState(() => _taskOpen = taskShown.value);
 
@@ -96,11 +100,23 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
   /// The delegate announces a route while the Router itself is building,
   /// so the top route is re-read after that frame rather than inside it.
   void _routed() {
+    _leftByMenu();
     if (_pathOnTop() == _path) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final path = _pathOnTop();
       if (path != _path) setState(() => _path = path);
+    });
+  }
+
+  /// A screen a step opened lies over the page it was opened from. Once nothing lies over the page (a menu entry was
+  /// chosen, which drops what was open) the step is left, and so is the way back to it.
+  void _leftByMenu() {
+    // asked after the frame: the router may speak while this bar is being moved in the tree
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !ref.read(setupReturnPendingProvider)) return;
+      final now = widget.router.routerDelegate.currentConfiguration;
+      if (now.isNotEmpty && !hasPushedPage(now.matches)) ref.read(setupReturnPendingProvider.notifier).set(open: false);
     });
   }
 
@@ -132,6 +148,8 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
   Widget build(BuildContext context) {
     final routeStep = _routeStep;
     final pending = ref.watch(setupReturnPendingProvider);
+    final ofStep = pending || routeStep != null;
+    if (!ofStep) _closed = false;
     // One shape whether the bar shows or not: a parent of the Router that
     // changes type rebuilds the Router, which restores the stack from the
     // location last reported, so a step just closed by Back opened again.
@@ -139,7 +157,7 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
       children: [
         Expanded(child: widget.child),
         // the bar stands outside the navigator, so no task's barrier covers it: while one is open the bar is away
-        if ((pending || routeStep != null) && _path != '/setup' && !_taskOpen && !setupListBeside(context, _path))
+        if (ofStep && !_closed && _path != '/setup' && !_taskOpen && !setupListBeside(context, widget.router, _path))
           Material(
             key: const ValueKey('setup-return-bar'),
             color: Theme.of(context).colorScheme.secondaryContainer,
@@ -150,26 +168,38 @@ class _SetupReturnBarState extends ConsumerState<SetupReturnBar> {
                   horizontal: AppSpacing.md,
                   vertical: AppSpacing.xs,
                 ),
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
+                child: Row(
                   children: [
-                    TextButton.icon(
-                      key: const ValueKey('setup-return'),
-                      icon: const Icon(Icons.checklist_outlined),
-                      label: Text(context.l10n.setupGuideReturn),
-                      // Going there drops the step page, whose push then never
-                      // answers: the way back is taken, so the bar goes too.
-                      onPressed: () {
-                        ref
-                            .read(setupReturnPendingProvider.notifier)
-                            .set(open: false);
-                        widget.router.go('/setup');
-                        // what the step saved is read again, whichever list shows it
-                        ref.invalidate(workspaceSetupStatusProvider);
-                      },
+                    Expanded(
+                      child: Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          TextButton.icon(
+                            key: const ValueKey('setup-return'),
+                            icon: const Icon(Icons.checklist_outlined),
+                            label: Text(context.l10n.setupGuideReturn),
+                            // Going there drops the step page, whose push then never
+                            // answers: the way back is taken, so the bar goes too.
+                            onPressed: () {
+                              ref
+                                  .read(setupReturnPendingProvider.notifier)
+                                  .set(open: false);
+                              widget.router.go('/setup');
+                              // what the step saved is read again, whichever list shows it
+                              ref.invalidate(workspaceSetupStatusProvider);
+                            },
+                          ),
+                          SetupNextStepButton(router: widget.router, routeStep: routeStep),
+                        ],
+                      ),
                     ),
-                    SetupNextStepButton(router: widget.router, routeStep: routeStep),
+                    IconButton(
+                      key: const ValueKey('setup-return-close'),
+                      // no tooltip: the bar stands outside the navigator, where none can be drawn
+                      icon: Icon(Icons.close, semanticLabel: context.l10n.setupReturnClose),
+                      onPressed: () => setState(() => _closed = true),
+                    ),
                   ],
                 ),
               ),

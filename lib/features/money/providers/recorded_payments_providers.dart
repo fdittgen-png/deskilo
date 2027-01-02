@@ -7,6 +7,7 @@ import '../application/receivables_answers.dart';
 import '../data/supabase_recorded_payments_repository.dart';
 import '../domain/recorded_payments.dart';
 import 'credit_providers.dart';
+import 'invoice_book_providers.dart' show invoiceMatchesProvider;
 
 final recordedPaymentsRepositoryProvider = Provider<RecordedPaymentsRepository>(
   (ref) => SupabaseRecordedPaymentsRepository(ref.watch(moneyClientProvider)),
@@ -74,15 +75,22 @@ Future<List<ReceivedPayment>> _receivedPaymentsIn(
   return out;
 }
 
-/// #3587 — the money received in a window (the home's "Received in" figure).
+/// The money received in a window (the home's "Received in" figure). It is read again with the matches, which every payment,
+/// refund and assignment of this app reads again.
 final receivedPaymentsProvider = FutureProvider.autoDispose
     .family<List<ReceivedPayment>, _ReceivedWindow>(
-      (ref, window) => _receivedPaymentsIn(
-        ref.watch(recordedPaymentsRepositoryProvider),
-        window,
-        // The instant of each match; the screen dates it on the business's
-        // calendar.
-        dayOf: (instant) => instant,
-      ),
+      (ref, window) {
+        // Heard weakly: the matches are not asked for by this sum. Their first answer is no news, only a later one is.
+        ref.listen(invoiceMatchesProvider, weak: true, (before, now) {
+          if ((before?.hasValue ?? false) && now.hasValue && !now.isLoading) ref.invalidateSelf();
+        });
+        return _receivedPaymentsIn(
+          ref.watch(recordedPaymentsRepositoryProvider),
+          window,
+          // The instant of each match; the screen dates it on the business's
+          // calendar.
+          dayOf: (instant) => instant,
+        );
+      },
       name: 'receivedPaymentsProvider',
     );
