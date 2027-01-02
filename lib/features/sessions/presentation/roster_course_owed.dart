@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The courses somebody cancelled and still owes, below the people of the roster of their first session: the place is gone,
-// the amount is not, and it is settled here as a place is.
+// The courses somebody cancelled and still owes, below the people of the roster of their first session, and on the page of
+// an appointment the late cancellation it was given up by: the place is gone, the amount is not, and it is settled here as
+// a place is.
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
@@ -26,7 +27,14 @@ class RosterCourseOwed extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const FormGap(),
-        Text(context.l10n.rosterCourseOwedTitle, key: const ValueKey('roster-course-owed'), style: text.titleMedium),
+        Text(
+          // a session has the one or the other: no appointment belongs to a course
+          roster.courseOwed.first.lateAppointment
+              ? context.l10n.rosterCancelledOwedTitle
+              : context.l10n.rosterCourseOwedTitle,
+          key: const ValueKey('roster-course-owed'),
+          style: text.titleMedium,
+        ),
         const SizedBox(height: AppSpacing.sm),
         for (final owed in roster.courseOwed)
           Card(

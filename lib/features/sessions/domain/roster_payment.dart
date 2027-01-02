@@ -78,8 +78,8 @@ class PlacePayment {
   }
 }
 
-/// A course somebody gave up and still owes, named on the roster of its first session: the place is gone, the amount is
-/// not. It is settled under [bookingId], as a place is.
+/// A course somebody gave up and still owes, named on the roster of its first session, or an appointment cancelled late
+/// that costs something: the place is gone, the amount is not. It is settled under [bookingId], as a place is.
 @immutable
 class CourseOwed {
   const CourseOwed({required this.bookingId, required this.memberId, required this.person, required this.payment});
@@ -99,8 +99,15 @@ class CourseOwed {
   final String memberId;
   final String person;
 
-  /// What is owed, with the title of the course.
+  /// What is owed, with the title of the course; an appointment names none.
   final PlacePayment payment;
+
+  /// Whether this is an appointment cancelled late, and no course.
+  bool get lateAppointment => payment.course == null;
+
+  /// The same with [next] as what is owed or paid it.
+  CourseOwed withPayment(PlacePayment next) =>
+      CourseOwed(bookingId: bookingId, memberId: memberId, person: person, payment: next);
 }
 
 /// How the desk settles an open place.

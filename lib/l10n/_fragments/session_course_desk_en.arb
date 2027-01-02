@@ -44,5 +44,9 @@
         "type": "String"
       }
     }
+  },
+  "rosterCancelledOwedTitle": "Cancelled late",
+  "@rosterCancelledOwedTitle": {
+    "description": "Above the late cancellation of an appointment, on its page at the desk: who cancelled, what it costs and what settles it."
   }
 }

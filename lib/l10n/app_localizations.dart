@@ -92588,6 +92588,12 @@ abstract class AppLocalizations {
   /// **'From {from}, no end date'**
   String roomRentWindowOpen(String from);
 
+  /// Above the late cancellation of an appointment, on its page at the desk: who cancelled, what it costs and what settles it.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled late'**
+  String get rosterCancelledOwedTitle;
+
   /// an open place whose invoice the server refused; what arrives as a list of the missing facts in words
   ///
   /// In en, this message translates to:

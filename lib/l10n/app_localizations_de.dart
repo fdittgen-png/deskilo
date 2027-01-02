@@ -62079,6 +62079,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get rosterCancelledOwedTitle => 'Spät abgesagt';
+
+  @override
   String rosterCannotInvoice(String what) {
     return 'Diese Stunde kann noch nicht berechnet werden. Es fehlt: $what.';
   }

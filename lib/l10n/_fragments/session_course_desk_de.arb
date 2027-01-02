@@ -5,5 +5,6 @@
   "rosterCourseCharge": "Diese Kursreihe berechnen",
   "rosterCourseOwedTitle": "Stornierte Kursreihen, noch offen",
   "rosterCourseSettleLost": "Die Antwort ist nicht angekommen: Es ist nicht bekannt, ob diese Kursreihe bezahlt ist. Sie können es gefahrlos erneut versuchen, nichts wird doppelt berechnet.",
-  "rosterCourseCannotInvoice": "Diese Kursreihe kann noch nicht berechnet werden. Es fehlt: {what}."
+  "rosterCourseCannotInvoice": "Diese Kursreihe kann noch nicht berechnet werden. Es fehlt: {what}.",
+  "rosterCancelledOwedTitle": "Spät abgesagt"
 }

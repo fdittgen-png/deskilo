@@ -19,6 +19,10 @@ class InMemoryOpenPlaces implements OpenPlacesPort {
       for (final session in _roster.sessions)
         for (final place in session.openPlaces)
           if (place.payment!.course == null) (session: session, payment: place.payment!),
+      // an appointment cancelled late has no place any more; a course given up is told by the courses
+      for (final session in _roster.sessions)
+        for (final owed in session.courseOwed)
+          if (owed.lateAppointment && owed.payment.openMinor != null) (session: session, payment: owed.payment),
       ...?_roster.courses?.open,
     ]..sort((a, b) => a.session.startsAt.compareTo(b.session.startsAt));
     for (final (:session, :payment) in earliestFirst) {

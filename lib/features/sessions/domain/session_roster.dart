@@ -255,6 +255,8 @@ class SessionRoster {
       courseOwed: [
         if (r.json.containsKey('course_owed'))
           for (final o in r.list('course_owed')) CourseOwed.fromJson(o),
+        if (r.json.containsKey('cancelled_owed'))
+          for (final o in r.list('cancelled_owed')) CourseOwed.fromJson(o),
       ],
       leaders: sessionLeadersOf(r),
       // a server before 1593 does not say who waits
@@ -290,14 +292,16 @@ class SessionRoster {
   /// The places that owe the class, as far as the roster tells this reader.
   Iterable<RosterPlace> get openPlaces => places.where((p) => p.payment?.openMinor != null);
 
-  /// The courses given up and still owed whose first session this is.
+  /// The courses given up and still owed whose first session this is, and the late cancellation of an appointment that
+  /// costs something ([CourseOwed.lateAppointment]), until it is charged and after.
   final List<CourseOwed> courseOwed;
 
   /// Everything that can be settled from this roster: the open places, a place of a course standing for the whole course,
   /// and the courses given up that are still owed.
   List<PlacePayment> get openPayments => [
     for (final p in openPlaces) p.payment!,
-    for (final o in courseOwed) o.payment,
+    for (final o in courseOwed)
+      if (o.payment.openMinor != null) o.payment,
   ];
 
   /// Attendance is closed: nobody is checked in or marked any more.

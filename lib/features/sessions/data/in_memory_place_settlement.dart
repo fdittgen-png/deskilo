@@ -26,8 +26,13 @@ class InMemoryPlaceSettlement implements PlaceSettlementPort {
       return courses.settle(workspaceId, requestId: requestId, bookingId: bookingId, how: how);
     }
     final place = _roster.placeOf(bookingId);
-    final payment = place?.payment;
-    if (place == null || payment == null) throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire);
+    final session = _roster.sessions
+        .where((s) => s.places.any((p) => p.bookingId == bookingId) || s.courseOwed.any((o) => o.bookingId == bookingId))
+        .firstOrNull;
+    final owed = session?.courseOwed.where((o) => o.bookingId == bookingId).firstOrNull;
+    final payment = place?.payment ?? owed?.payment;
+    final memberId = place?.memberId ?? owed?.memberId;
+    if (memberId == null || payment == null) throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire);
     if (payment.paidBy case final paid?) {
       // the same place twice answers what paid it first; the other way is told
       if ((paid.kind == PlacePaidKind.invoice) == (how == SettleHow.invoice)) return paid;
@@ -35,12 +40,17 @@ class InMemoryPlaceSettlement implements PlaceSettlementPort {
     }
     if (payment.openMinor == null) throw _refused(DkCode.dko14, SessionRosterRefusal.nothingOpen.wire);
     final paid = _roster.payments?.pay(
-      place.memberId,
+      memberId,
       how,
-      sessionId: _roster.sessions.where((s) => s.places.any((p) => p.bookingId == bookingId)).firstOrNull?.sessionId,
+      sessionId: session?.sessionId,
     );
     if (paid == null) throw _refused(DkCode.dko03, 'nothing_to_take');
-    _roster.replacePlace(place.withPayment(PlacePayment(currency: payment.currency, paidBy: paid)));
+    final settled = PlacePayment(currency: payment.currency, paidBy: paid);
+    if (place != null) {
+      _roster.replacePlace(place.withPayment(settled));
+    } else {
+      _roster.replaceOwed(session!, owed!.withPayment(settled));
+    }
     return paid;
   }
 

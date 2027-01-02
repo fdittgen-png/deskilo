@@ -1548,6 +1548,7 @@ class DemoSessionBooking implements SessionBookingPort {
     final regulars = s.serviceId == demoInversionsServiceId
         ? const {demoStudioInversionsMember: 'Ellie Hughes'}
         : demoClassRegulars;
+    if (s.appointment) return [for (final p in named) p.withPayment(_appointmentOwes(s, p, currency: currency))];
     return [
       ...named,
       if (!_kept.containsKey(s.id))
@@ -1557,11 +1558,51 @@ class DemoSessionBooking implements SessionBookingPort {
     ];
   }
 
+  /// Whether the deposit of a booking collects its price on its own way. The Demo sets it where deposits are taken.
+  bool Function(String bookingId) depositCollects = (_) => false;
+
+  /// What the service of the appointment [s] costs; without a week, what the book was told it costs.
+  int _agreedPriceOf(BookableSession s) => switch (_week) {
+    final week? => week.money.services.where((v) => v.id == s.serviceId).firstOrNull?.priceCents ?? 0,
+    null => _priceOf(s.serviceId),
+  };
+
+  /// What [place] of the appointment [s] owes, as the server decides it: its price once it was attended or missed, unless
+  /// a deposit collects it or it is settled.
+  PlacePayment _appointmentOwes(BookableSession s, RosterPlace place, {required String currency}) {
+    if (place.payment case final paid? when paid.paidBy != null) return paid;
+    final price = _agreedPriceOf(s);
+    final marked = place.state == RosterPlaceState.attended || place.state == RosterPlaceState.noShow;
+    return PlacePayment(
+      currency: currency,
+      openMinor: marked && price > 0 && !depositCollects(place.bookingId) ? price : null,
+    );
+  }
+
+  /// The late cancellations of the appointment [s] that cost its price, each settled one with what settled it.
+  List<CourseOwed> lateOwedOf(BookableSession s, {required String currency, required String Function(String) nameOf}) {
+    final price = _agreedPriceOf(s);
+    if (!s.appointment || price <= 0) return const [];
+    return [
+      for (final i in _rowsOf(s.id))
+        if (_bookings[i] case (:final booking, :final memberId)
+            when booking.state == SessionBookingState.cancelled && booking.cancelledLate && !depositCollects(booking.id))
+          CourseOwed(
+            bookingId: booking.id, memberId: memberId, person: nameOf(memberId),
+            payment: _payments[booking.id] ?? PlacePayment(currency: currency, openMinor: price),
+          ),
+    ];
+  }
+
   /// Keeps the places of [roster] as the desk changed them, counted in the places taken.
   void keepPlaces(SessionRoster roster) {
     final s = _sessions.byId(roster.sessionId);
     if (s == null) return;
     _kept[s.id] = roster.places;
+    // a late cancellation settled at the desk keeps what settled it
+    for (final o in roster.courseOwed) {
+      if (o.lateAppointment && o.payment.paidBy != null) _payments[o.bookingId] = o.payment;
+    }
     final states = {for (final p in roster.places) p.bookingId: p.state};
     var freed = 0;
     for (final i in _rowsOf(s.id)) {

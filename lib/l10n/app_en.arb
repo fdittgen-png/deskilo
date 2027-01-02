@@ -81038,6 +81038,10 @@
       }
     }
   },
+  "rosterCancelledOwedTitle": "Cancelled late",
+  "@rosterCancelledOwedTitle": {
+    "description": "Above the late cancellation of an appointment, on its page at the desk: who cancelled, what it costs and what settles it."
+  },
   "rosterCannotInvoice": "This class cannot be invoiced yet. Missing: {what}.",
   "@rosterCannotInvoice": {
     "description": "an open place whose invoice the server refused; what arrives as a list of the missing facts in words",

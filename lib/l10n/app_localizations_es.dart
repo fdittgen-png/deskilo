@@ -61883,6 +61883,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get rosterCancelledOwedTitle => 'Cancelado fuera de plazo';
+
+  @override
   String rosterCannotInvoice(String what) {
     return 'Esta clase aún no se puede facturar. Falta: $what.';
   }

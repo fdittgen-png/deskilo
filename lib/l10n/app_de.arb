@@ -30576,6 +30576,7 @@
       }
     }
   },
+  "rosterCancelledOwedTitle": "Spät abgesagt",
   "rosterCannotInvoice": "Diese Stunde kann noch nicht berechnet werden. Es fehlt: {what}.",
   "rosterCharge": "Diese Stunde berechnen",
   "rosterCharged": "{person}: Rechnung {number} ausgestellt, {amount}.",

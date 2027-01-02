@@ -61486,6 +61486,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get rosterCancelledOwedTitle => 'Cancelled late';
+
+  @override
   String rosterCannotInvoice(String what) {
     return 'This class cannot be invoiced yet. Missing: $what.';
   }

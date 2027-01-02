@@ -30576,6 +30576,7 @@
       }
     }
   },
+  "rosterCancelledOwedTitle": "Cancelado fuera de plazo",
   "rosterCannotInvoice": "Esta clase aún no se puede facturar. Falta: {what}.",
   "rosterCharge": "Cobrar esta clase",
   "rosterCharged": "{person}: factura {number} emitida, {amount}.",

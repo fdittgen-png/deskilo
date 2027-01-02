@@ -353,6 +353,13 @@ class InMemorySessionRoster implements SessionRosterPort {
     );
   }
 
+  /// [session] with [owed] in place of what the same booking owed: an appointment cancelled late, settled.
+  void replaceOwed(SessionRoster session, CourseOwed owed) => _keep(
+    session.withPlaces(session.places, courseOwed: [
+      for (final o in session.courseOwed) o.bookingId == owed.bookingId ? owed : o,
+    ]),
+  );
+
   /// The place of [bookingId] taken off its session, as a cancelled booking leaves the server's roster; false when no
   /// session holds it (already cancelled, or unknown). The business's cancel sheet in memory calls it.
   bool dropPlace(String bookingId) {

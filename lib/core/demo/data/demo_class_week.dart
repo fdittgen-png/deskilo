@@ -412,7 +412,7 @@ class DemoClassRosters implements RosterCourses {
   @override
   Iterable<SessionRoster> get rosters => [
     for (final s in book.offered)
-      if (!s.appointment && courses.rosterOf(s.id) == null) _of(s),
+      if (courses.rosterOf(s.id) == null) _of(s),
     ...courses.rosters,
   ];
 
@@ -421,7 +421,7 @@ class DemoClassRosters implements RosterCourses {
     final course = courses.rosterOf(sessionId);
     if (course != null) return course;
     final s = book.sessionOf(sessionId);
-    return s == null || s.appointment || !book.isOffered(sessionId) ? null : _of(s);
+    return s == null || !book.isOffered(sessionId) ? null : _of(s);
   }
 
   /// The rosters of the classes that are over, each with the places it was made from: years of them are read at once, and
@@ -450,6 +450,7 @@ class DemoClassRosters implements RosterCourses {
       practitioner: names[s.practitionerId] ?? '',
       capacity: s.capacity,
       places: book.placesOf(s, currency: currency, nameOf: nameOf),
+      courseOwed: book.lateOwedOf(s, currency: currency, nameOf: nameOf),
       leaders: [
         for (final l in leaders) SessionLeader(l.practitionerId, role: l.role, name: names[l.practitionerId] ?? ''),
       ],

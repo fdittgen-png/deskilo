@@ -681,7 +681,9 @@ typedef _Held = ({String sessionId, String practitionerId, String? room, DateTim
 /// the booking in it, held while a deposit is paid; a time no longer free is refused with the next free times. #5348 --
 /// the desk hands one to another practitioner at the same time, as 1252 does. A business starts with those [bookBefore] took.
 class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
-  DemoAppointments(this._money, this._book);
+  DemoAppointments(this._money, this._book) {
+    _book.depositCollects = (bookingId) => deposits.outcomes.collects(bookingId);
+  }
 
   final DemoMoney _money;
   final DemoSessionBooking _book;
