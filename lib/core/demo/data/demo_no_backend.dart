@@ -15,6 +15,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../backend/context_client_providers.dart';
 import '../../backend/context_clients.dart';
+import '../../looking_around/data/look_scenario.dart';
+import '../../looking_around/look_providers.dart';
 
 /// Thrown by every use of the Demo's stand-in client.
 @visibleForTesting
@@ -39,4 +41,6 @@ List<Override> demoNoBackendOverrides() => [
   contextClientsProvider.overrideWith(
     (ref) => ContextClients(const DemoNoBackendClient()),
   ),
+  // the Demo's own businesses are the example: no server's stand among them
+  lookPlacesProvider.overrideWith((_) async => const LookOffer(scenarios: [])),
 ];

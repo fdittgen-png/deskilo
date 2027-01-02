@@ -379,7 +379,7 @@ You run the installation and want to see, in one place, what went wrong in the a
 2. **Errors** lists the error reports, the newest first, as under Error reports.
 3. **Performance** lists the forms opened in the chosen window (the last day, week or two weeks), the slowest first: how often each was opened, how long it usually took to show and how long the slow openings took.
 4. Tap a form to see where its time went: the data it loaded, the server calls, the tasks such as a PDF, and the slow frames, each with its total, its slow case and its longest, then the form's longest waits.
-5. **Businesses** shows how full the server is: how many businesses it holds of how many it takes, the size of the database, the people with an account and the largest tables. **Change the limit** sets the number and, with **Take new businesses**, closes or opens the server. It asks for your second factor. Below that, **Other servers this server works with** names the servers whose businesses may connect with those here: **Add server** and **Remove server** change the list.
+5. **Businesses** shows how full the server is: how many businesses it holds of how many it takes, the size of the database, the people with an account and the largest tables. **Change the limit** sets the number and, with **Take new businesses**, closes or opens the server. It asks for your second factor. Below that, **Other servers this server works with** names the servers whose businesses may connect with those here: **Add server** and **Remove server** change the list. **Examples for visitors** lets everybody look around in made-up businesses: [Show made-up businesses to visitors](help:user.advanced.visitors).
 6. **Jobs** shows what the server does by itself, when each job last ran and what is stuck: [The jobs of the installation](help:user.advanced.jobs).
 
 **Good to know**
@@ -427,6 +427,33 @@ Your server does part of the work by itself, at set times: payment reminders, in
 - The check of the server reports the same: **Run the security check** in the app, or `dart run tool/instance.dart doctor` in a terminal.
 
 **See also:** [Diagnostics](help:user.advanced.diagnostics) · [Who does what](help:setup.before.who)
+
+<!-- anchor: user.advanced.visitors -->
+### Show made-up businesses to visitors
+
+**Audience:** Operator
+
+Whoever thinks about using DesKilo wants to see a business at work before opening an account. You can let everybody look around in made-up businesses on your server. Visitors see every page, as the owner or as a member, and can change nothing.
+
+**Steps**
+
+1. Make the businesses as test businesses, with invented people only. Every e-mail address in them has to end in `.example`, `.test` or `.invalid`, or in `example.com`, `example.net` or `example.org`. The server refuses a business that holds any other address and says where it stands.
+2. Write the file of the scenario. It names the businesses, says in up to five languages what each does, and holds the country, the currency, the time zone and the days. Start from [this example](https://github.com/fdittgen-png/deskilo/blob/master/docs/examples/island-harbour.scenario.json); [the steps for operators](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#examples-for-visitors) explain each line.
+3. Open **Diagnostics**, then **Businesses**. Under **Examples for visitors** press **Load a scenario** and choose the file.
+4. Under **At rest** put each business to rest, with **Another reason**. Its name has to be the one in the file.
+5. Under **Could be shown** press **Show to visitors** at the business, read what it means and confirm.
+6. Look at the entry of the business. **Open to visitors since** and a day: visitors get in. **Still closed**: it deals with a business that is not shown, and a bill would name it. Show the businesses listed there too.
+
+**Good to know**
+
+- **Take away** closes a business at once, for visitors inside too. It stays at rest, and you can show it again.
+- To change something in a business, wake it under **At rest**. That takes it away from the visitors. Put it to rest and show it again afterwards.
+- Under **Visitors** you read how many came on each of the last days. The server keeps no address of them.
+- In the settings, **Visits of the examples per day**, **Visits of the examples per visitor and day**, **Minutes a visit of the examples lasts** and **Calls of visitors answered at the same time** keep the server quick for your businesses. With 0 visits per day nobody gets in. **Search engines may list the examples** is off until you switch it on.
+- Whoever runs the server cannot be the owner or the member visitors look through.
+- Whoever is signed in to your server finds the examples in Me too, under [My places](app:/me/spaces).
+
+**See also:** [Diagnostics](help:user.advanced.diagnostics)
 
 <!-- anchor: user.advanced.recorder -->
 ### The task recorder and guided tours

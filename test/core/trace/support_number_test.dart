@@ -9,6 +9,7 @@ import 'package:deskilo/core/failure/problem_report.dart';
 import 'package:deskilo/core/trace/guarded.dart';
 import 'package:deskilo/core/trace/support_number.dart';
 import 'package:deskilo/core/trace/trace_logger.dart';
+import 'package:deskilo/core/ui/app_snack.dart';
 import 'package:deskilo/core/ui/async_read_body.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -56,6 +57,24 @@ void main() {
     final found = log.split('\n').where((line) => line.contains(number)).toList();
     expect(found, hasLength(1));
     expect(found.single, allOf(contains('a fee was not saved'), isNot(contains('dana'))));
+  });
+
+  testWidgets('on a phone the number makes the message no taller, so it covers no button it did not cover before', (tester) async {
+    tester.view
+      ..physicalSize = const Size(390, 844)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_page(() async {}));
+    final page = tester.element(find.text('save'));
+    Future<Size> sizeOf({String? detail}) async {
+      AppSnack.error(page, 'The declaration could not be recorded. Try again.', replace: true, detail: detail);
+      await tester.pumpAndSettle();
+      return tester.getSize(find.descendant(of: find.byType(SnackBar), matching: find.byType(Material)).first);
+    }
+
+    final alone = await sizeOf();
+    expect(await sizeOf(detail: l10n.failureSupportNumber('3f2a9c1e')), alone);
+    expect(find.text(l10n.failureSupportNumber('3f2a9c1e')), findsOneWidget);
   });
 
   testWidgets('a server function that fails gives its own number, the beginning of the id in its log', (tester) async {

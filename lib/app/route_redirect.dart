@@ -15,6 +15,7 @@ import '../core/backend/app_floor.dart';
 import '../core/backend/schema_version.dart';
 import '../core/instance/app_compatibility.dart';
 import '../core/instance/schema_compatibility.dart';
+import '../core/looking_around/look_providers.dart' show lookingAroundProvider;
 import '../core/navigation/routes.dart' show Routes, kHomeAddress;
 import '../features/auth/providers/auth_providers.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
@@ -69,6 +70,7 @@ String? appRedirect(RouteEnv env, GoRouterState state) {
   // being updated that is a rebuild twice in one frame. The policy
   // knows AuthFact.loading for its table; the router never sends it.
   if (auth.isLoading) return null;
+  if (ref.read(lookingAroundProvider) && !isOpenToVisitors(state.uri.path)) return env.closed(RouteRefusal.notForVisitors);
   ref.read(pageWaitsProvider).asks(state.uri.path);
   // A cold start opens where the account was last; the policy then
   // decides about that location as about any other.

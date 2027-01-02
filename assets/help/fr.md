@@ -377,6 +377,7 @@ Moi compte cinq pages : **Aujourd'hui**, **Agenda**, **Mes lieux**, **Messages**
 - Si vous faites partie de plusieurs entreprises, **Vous attend** nomme aussi chacune de celles où quelque chose vous attend : combien de choses à décider et depuis quand. **Ouvrir** mène à la liste de cette entreprise. Une entreprise de test est signalée comme telle et vient en dernier.
 - Le nombre à côté d'un lieu compte ce qui vous y attend. Un lieu où votre demande est encore ouverte affiche **Demande envoyée · en attente de réponse** à la place de votre rôle.
 - Un lieu hébergé sur un autre serveur figure sous le nom de ce serveur et s'ouvre là-bas, avec le compte que vous y avez.
+- **Entreprises d’exemple** figure sous vos lieux quand le serveur où vous êtes connecté en montre. Appuyez sur **Voir comme propriétaire** ou **Voir comme membre** pour regarder dans l’une d’elles. Rien ne peut y être changé, et en partant vous revenez à vos lieux.
 - Une entreprise figure dans un carré aux coins arrondis, une personne dans un cercle. Une entreprise d’un autre serveur ne montre que les premières lettres de son nom, jamais son image (voir [Icône de l’entreprise](help:user.workspace.settings.branding)).
 
 **Voir aussi:** [Mettre de l'ordre dans vos lieux](help:user.me.organise) · [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
@@ -6894,6 +6895,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 - Il faut les droits **Voir les listes de présence des cours** pour lire une liste et **Pointer les présences aux cours** pour pointer. Les administrateurs les ont par défaut ; les autres les reçoivent par la gestion des rôles.
 - L'équipe pointe à partir de 30 minutes avant le début par défaut (réglage **Cours : ouverture du pointage avant le début**) ; une personne se pointe depuis l'app à partir de 15 minutes avant et jusqu'à la fin (**Cours : pointage par la personne ouvert avant le début**, 0 le désactive), jamais sur une place que l'équipe a marquée comme absente. Qui se pointe trop tôt lit quand le pointage ouvre : **Le pointage ouvre à 12:00.**
 - À côté de l'heure d'arrivée, la feuille de présence dit comment la personne a été pointée quand ce n'est pas par l'équipe : **Pointé depuis l'app** pour une personne qui s'est pointée elle-même, **Pointé à l'accueil** pour un badge présenté à la tablette de l'entrée.
+- Quand un cours est complet, la **Liste d'attente** figure sous ses participants : d'abord la personne à qui une place libérée est réservée, avec l'heure limite, puis les autres avec leur numéro. Appelez-les si elles n'utilisent pas l'app. La liste disparaît une fois le cours terminé, et les rendez-vous n'en ont pas.
 - Les présences closent 30 minutes après la fin par défaut (réglage **Cours : les présences restent ouvertes après la fin pendant**) : plus personne n'est pointé ni marqué ensuite, et qui n'est pas venu compte alors comme absent selon la règle d'absence de l'entreprise.
 - Après la clôture, une personne marquée absente qui était bien là peut encore compter : touchez **Signaler un pointage tardif** sur sa ligne. C'est une demande que les validateurs décident (règle de validation **Pointage tardif à un cours**) ; la ligne reste **N'est pas venu** tant qu'elle n'est pas acceptée. Acceptée, la personne compte comme pointée et ce que sa place a consommé revient une fois ; refusée, rien ne change. Une place est examinée une seule fois, et la demande n'a pas de délai.
 - Sur une séance de **Les miennes** encore à venir, touchez **Demander un remplaçant** si vous ne pouvez pas l'assurer. Ajoutez une note si vous le souhaitez et touchez **Envoyer la demande** : les personnes qui planifient les séances la reçoivent une fois et en décident (règle de validation **Remplaçant pour une séance**). Vous restez l'intervenant de la séance jusqu'à ce que la planification le change ; tant qu'une demande est ouverte, une seconde pour la même séance est refusée.
@@ -11179,7 +11181,7 @@ Vous gérez l'installation et voulez voir, au même endroit, ce qui s'est mal pa
 2. **Erreurs** liste les rapports d'erreur, les plus récents d'abord, comme sous Rapports d'erreur.
 3. **Temps de chargement** liste les formulaires ouverts dans la période choisie (le dernier jour, la dernière semaine ou les deux dernières), les plus lents d'abord : combien de fois chacun a été ouvert, le temps habituel d'affichage et celui des ouvertures lentes.
 4. Touchez un formulaire pour voir où son temps est passé : les données chargées, les appels au serveur, les tâches comme un PDF et les images lentes, chacun avec son total, son cas lent et son plus long, puis les attentes les plus longues du formulaire.
-5. **Entreprises** montre à quel point le serveur est rempli : combien d'entreprises il héberge et combien il en accepte, la taille de la base de données, les personnes ayant un compte et les tables les plus grandes. **Modifier la limite** fixe le nombre et, avec **Accepter de nouvelles entreprises**, ferme ou ouvre le serveur. Votre second facteur est demandé. En dessous, **Autres serveurs avec lesquels ce serveur travaille** nomme les serveurs dont les entreprises peuvent se connecter à celles d’ici : **Ajouter un serveur** et **Retirer le serveur** changent la liste.
+5. **Entreprises** montre à quel point le serveur est rempli : combien d'entreprises il héberge et combien il en accepte, la taille de la base de données, les personnes ayant un compte et les tables les plus grandes. **Modifier la limite** fixe le nombre et, avec **Accepter de nouvelles entreprises**, ferme ou ouvre le serveur. Votre second facteur est demandé. En dessous, **Autres serveurs avec lesquels ce serveur travaille** nomme les serveurs dont les entreprises peuvent se connecter à celles d’ici : **Ajouter un serveur** et **Retirer le serveur** changent la liste. **Exemples pour les visiteurs** laisse chacun regarder dans des entreprises inventées : [Montrer des entreprises inventées aux visiteurs](help:user.advanced.visitors).
 6. **Tâches** montre ce que le serveur fait de lui-même, la dernière exécution de chaque tâche et ce qui est bloqué : [Les tâches de l'installation](help:user.advanced.jobs).
 
 **Bon à savoir**
@@ -11226,6 +11228,32 @@ Votre serveur fait une partie du travail de lui-même, à heures fixes : rappels
 - Le contrôle du serveur signale la même chose : **Lancer le contrôle de sécurité** dans l'application, ou `dart run tool/instance.dart doctor` dans un terminal.
 
 **Voir aussi:** [Diagnostic](help:user.advanced.diagnostics) · [Qui fait quoi](help:setup.before.who)
+
+### Montrer des entreprises inventées aux visiteurs
+
+**Public:** Opérateur·rice
+
+Qui pense à utiliser DesKilo veut voir une entreprise au travail avant d’ouvrir un compte. Vous pouvez laisser chacun regarder dans des entreprises inventées sur votre serveur. Les visiteurs voient chaque page, comme propriétaire ou comme membre, et ne peuvent rien changer.
+
+**Étapes**
+
+1. Créez les entreprises comme entreprises de test, avec des personnes inventées seulement. Chaque adresse e-mail doit finir par `.example`, `.test` ou `.invalid`, ou par `example.com`, `example.net` ou `example.org`. Le serveur refuse une entreprise qui contient une autre adresse et dit où elle se trouve.
+2. Écrivez le fichier du scénario. Il nomme les entreprises, dit en cinq langues au plus ce que chacune fait, et contient le pays, la monnaie, le fuseau horaire et les jours. Partez de [cet exemple](https://github.com/fdittgen-png/deskilo/blob/master/docs/examples/island-harbour.scenario.json) ; [les étapes pour opérateurs](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#examples-for-visitors) expliquent chaque ligne (en anglais).
+3. Ouvrez **Diagnostic**, puis **Entreprises**. Sous **Exemples pour les visiteurs**, appuyez sur **Charger un scénario** et choisissez le fichier.
+4. Sous **Au repos**, mettez chaque entreprise au repos, avec **Une autre raison**. Elle doit porter le même nom que dans le fichier.
+5. Sous **Pourraient être montrées**, appuyez sur **Montrer aux visiteurs** près de l’entreprise, lisez ce que cela signifie et confirmez.
+6. Regardez la ligne de l’entreprise. **Ouverte aux visiteurs depuis** et un jour : les visiteurs entrent. **Encore fermée** : elle traite avec une entreprise qui n’est pas montrée, et une facture la nommerait. Montrez aussi les entreprises indiquées.
+
+**Bon à savoir**
+
+- **Retirer** ferme une entreprise aussitôt, aussi pour les visiteurs qui s’y trouvent. Elle reste au repos, et vous pouvez la montrer de nouveau.
+- Pour changer quelque chose dans une entreprise, réveillez-la sous **Au repos**. Elle est alors retirée aux visiteurs. Ensuite, remettez-la au repos et montrez-la de nouveau.
+- Sous **Visiteurs**, vous lisez combien sont venus chacun des derniers jours. Le serveur ne garde aucune adresse.
+- Dans les paramètres, **Visites des exemples par jour**, **Visites des exemples par visiteur et par jour**, **Minutes que dure une visite des exemples** et **Appels de visiteurs traités en même temps** gardent le serveur rapide pour vos entreprises. Avec 0 visite par jour, personne n’entre. **Les moteurs de recherche peuvent lister les exemples** est désactivé tant que vous ne l’activez pas.
+- Une personne qui gère le serveur ne peut pas être le propriétaire ou le membre dont les visiteurs empruntent le regard.
+- Qui est connecté à votre serveur trouve aussi les exemples dans Moi, sous [Mes lieux](app:/me/spaces).
+
+**Voir aussi:** [Diagnostic](help:user.advanced.diagnostics)
 
 ### L'enregistreur de tâches et les visites guidées
 

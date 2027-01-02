@@ -149,6 +149,9 @@ abstract final class HelpAnchor {
   /// The jobs of the installation: what each state means and what its operator does about it.
   static const advancedJobs = 'user.advanced.jobs';
 
+  /// Letting everybody look around in made-up businesses: the file, showing one, and why one stays closed.
+  static const advancedVisitors = 'user.advanced.visitors';
+
   /// Since when each app is available on each promised channel (#3732).
   static const advancedAppAvailability = 'user.advanced.app-availability';
 

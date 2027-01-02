@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 
 import '../../core/l10n/context_l10n.dart';
+import '../../core/looking_around/look_environment.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../features/profile/presentation/widgets/personal_avatar.dart';
@@ -130,7 +131,8 @@ class _DeskRailState extends State<DeskRail> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _RailItem(
+                    // a visitor looks at businesses; the made-up person's own layer is none of them
+                    if (LookEnvironment.maybeOf(context) == null) _RailItem(
                       key: const ValueKey('rail-back-to-me'),
                       icon: const PersonalAvatar(),
                       label: context.l10n.spaceBackToMe,

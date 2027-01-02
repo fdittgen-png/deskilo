@@ -147,6 +147,7 @@ stays | organisations, organisation_houses | a group of businesses, see the stop
 stays | directory_people | one person across businesses, made again there
 stays | mcp_action_confirmations, mcp_connection_scopes, mcp_idempotency, mcp_usage | a queue, a limit or a mark of this server
 stays | workspace_mcp_policies, workspace_mcp_policy_revisions, badge_auth_attempts | a queue, a limit or a mark of this server
+stays | shown_businesses, look_scenarios, look_days, look_visits, look_readings | what visitors of this server may look at, and how many came
 stays | business_inbox, business_outbox, realtime_deletions, public_availability_reads | a queue, a limit or a mark of this server
 stays | counter_journal_tries | a queue, a limit or a mark of this server
 stays | public_workspace_cards, provider_settlement_polls, payment_reconciliation_state | a queue, a limit or a mark of this server

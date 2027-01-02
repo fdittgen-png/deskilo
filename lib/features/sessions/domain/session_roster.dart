@@ -183,6 +183,42 @@ class RosterPlace {
   );
 }
 
+/// Somebody without a place who asked for one: they wait, or a freed place is offered to them for a while.
+@immutable
+class RosterWaiting {
+  const RosterWaiting({
+    required this.bookingId,
+    required this.memberId,
+    required this.person,
+    this.position,
+    this.offeredUntil,
+  });
+
+  factory RosterWaiting.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'session_roster_v1.waiting');
+    return RosterWaiting(
+      bookingId: r.string('booking_id'),
+      memberId: r.string('member_id'),
+      person: r.stringOr('person'),
+      position: r.intOrNull('position'),
+      offeredUntil: r.dateTimeOrNull('offered_until'),
+    );
+  }
+
+  final String bookingId;
+  final String memberId;
+  final String person;
+
+  /// Their number in the line; null for who has an offer.
+  final int? position;
+
+  /// How long a freed place is theirs to take; null while they wait.
+  final DateTime? offeredUntil;
+
+  /// A freed place is held for them.
+  bool get offered => offeredUntil != null;
+}
+
 /// A session with the people booked into it (`session_roster_v1`).
 @immutable
 class SessionRoster {
@@ -199,6 +235,7 @@ class SessionRoster {
     this.closesAt,
     this.courseOwed = const [],
     this.leaders = const [],
+    this.waiting = const [],
   });
 
   factory SessionRoster.fromJson(Object? json) {
@@ -220,6 +257,11 @@ class SessionRoster {
           for (final o in r.list('course_owed')) CourseOwed.fromJson(o),
       ],
       leaders: sessionLeadersOf(r),
+      // a server before 1593 does not say who waits
+      waiting: [
+        if (r.json.containsKey('waiting'))
+          for (final w in r.list('waiting')) RosterWaiting.fromJson(w),
+      ],
     );
   }
 
@@ -239,6 +281,12 @@ class SessionRoster {
   final DateTime? closesAt;
   final List<RosterPlace> places;
 
+  /// Who waits for a place, first whoever a freed one is offered to, then the line in its order.
+  final List<RosterWaiting> waiting;
+
+  /// The people a freed place is held for, by member.
+  Set<String> get heldFor => {for (final w in waiting) if (w.offered) w.memberId};
+
   /// The places that owe the class, as far as the roster tells this reader.
   Iterable<RosterPlace> get openPlaces => places.where((p) => p.payment?.openMinor != null);
 
@@ -255,8 +303,8 @@ class SessionRoster {
   /// Attendance is closed: nobody is checked in or marked any more.
   bool get closed => state == RosterSessionState.completed;
 
-  /// The same session with [next] as its places, and [courseOwed] when it changes too.
-  SessionRoster withPlaces(List<RosterPlace> next, {List<CourseOwed>? courseOwed}) => SessionRoster(
+  /// The same session with [next] as its places, and [courseOwed] and [waiting] when they change too.
+  SessionRoster withPlaces(List<RosterPlace> next, {List<CourseOwed>? courseOwed, List<RosterWaiting>? waiting}) => SessionRoster(
     sessionId: sessionId,
     startsAt: startsAt,
     endsAt: endsAt,
@@ -269,6 +317,7 @@ class SessionRoster {
     places: next,
     courseOwed: courseOwed ?? this.courseOwed,
     leaders: leaders,
+    waiting: waiting ?? this.waiting,
   );
 }
 

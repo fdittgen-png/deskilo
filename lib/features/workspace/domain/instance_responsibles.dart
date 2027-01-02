@@ -15,6 +15,7 @@ import 'instance_trace_report.dart';
 import 'instance_trace_timings.dart';
 import 'linked_servers.dart';
 import 'operator_old_records.dart';
+import 'shown_business.dart';
 import 'workspace_clock.dart' show StuckBusiness;
 
 export '../../../core/instance/instance_jobs.dart';
@@ -22,6 +23,7 @@ export 'business_rest.dart';
 export 'instance_capacity.dart';
 export 'linked_servers.dart';
 export 'operator_old_records.dart';
+export 'shown_business.dart';
 export 'workspace_clock.dart' show StuckBusiness;
 
 /// What the signed-in person is for the installation.
@@ -192,6 +194,19 @@ abstract interface class InstanceRepository {
 
   /// Asks the owner of the business [id] about its old records from now on, after a no as well. Only the owner answers.
   Future<void> askOldRecords(String id);
+
+  /// The scenarios, the businesses visitors may look at and how many came, for the operator with the second factor only; null
+  /// from a server that does not know it yet.
+  Future<ShownBusinesses?> shownBusinesses();
+
+  /// Keeps the [file] of a scenario, in place of the one with the same key.
+  Future<void> saveLookScenario(Map<String, Object?> file);
+
+  /// Lets visitors look at the business [id] as a part of [scenario].
+  Future<void> showBusiness(String id, String scenario);
+
+  /// Takes the business [id] away from the visitors, at once; it stays at rest.
+  Future<void> hideBusiness(String id);
 
   /// A pass with which the tool on the command line acts for the operator for 15 minutes. Needs the second factor.
   Future<String> movePass();

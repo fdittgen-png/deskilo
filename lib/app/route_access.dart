@@ -19,6 +19,7 @@ import 'package:meta/meta.dart';
 import '../core/navigation/routes.dart' show Routes;
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
+import 'route_classes.dart' show isPersonalLayer;
 
 typedef _P = WorkspacePermission;
 
@@ -358,6 +359,9 @@ enum RouteRefusal {
 
   /// The cash page at the desk, whose doors are entries of the menu there ([cashDeskLanding]).
   cashInMenu,
+
+  /// A page of the made-up person, for somebody who visits one of their businesses.
+  notForVisitors,
 }
 
 /// Who may open a route, declared beside the route and evaluated by ONE
@@ -446,3 +450,8 @@ class RouteAccess {
 
 /// A role that passes a [RouteAccess] without the permission.
 enum RoleBypass { none, owner, administrator }
+
+/// Whether somebody who visits a made-up business may open [path]: its pages and the guide. The made-up person's own pages over all
+/// their businesses belong to an account nobody has, the operator's to the operator, and the other public pages lead to other businesses
+/// or to another visit. The keys of the payment providers are shown to no visitor, and with them the page that is made of them.
+bool isOpenToVisitors(String path) => (!isPersonalLayer(path) || path == '/help') && path != '/payment-config';
