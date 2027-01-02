@@ -67,6 +67,34 @@ GoRoute _recurringCostRoute(RouteEnv env) => GoRoute(
   ],
 );
 
+/// The suppliers as a screen: list, search, and each supplier at an address of its own.
+GoRoute _suppliersRoute(RouteEnv env) => GoRoute(
+  path: '/money/suppliers',
+  onExit: leaveRecord,
+  redirect: env.guard(RouteAccess.sharedBy(supplierFeatures, to: '/money')),
+  builder: (context, state) => const SuppliersScreen(),
+  // #3615 — a supplier's address: beside the table on a large window,
+  // their payables as a page otherwise.
+  routes: [
+    GoRoute(
+      path: ':id',
+      onExit: leaveRecord,
+      pageBuilder: (context, state) => recordPage(
+        context,
+        state,
+        (id) => Consumer(
+          builder: (context, ref, _) => SupplierRecord(
+            workspaceId:
+                ref.watch(currentWorkspaceProvider).value?.id ?? '',
+            supplierId: id,
+            held: MoneyViewData.purchasePermissionNames(ref),
+          ),
+        ),
+      ),
+    ),
+  ],
+);
+
 /// Who sees what the business pays regularly: whoever manages the purchases, with both functions on.
 const _recurringCostAccess = RouteAccess(
   permission: WorkspacePermission.managePurchases,
@@ -132,33 +160,7 @@ List<RouteBase> purchaseRoutes(RouteEnv env) {
     ),
     // The money master data a desk sells or files under (#4718 Master data).
     ..._moneyMasterDataRoutes(env),
-    // #3070 — the suppliers as a screen: list, search, a deep link.
-    GoRoute(
-      path: '/money/suppliers',
-      onExit: leaveRecord,
-      redirect: env.guard(RouteAccess.sharedBy(supplierFeatures, to: '/money')),
-      builder: (context, state) => const SuppliersScreen(),
-      // #3615 — a supplier's address: beside the table on a large window,
-      // their payables as a page otherwise.
-      routes: [
-        GoRoute(
-          path: ':id',
-          onExit: leaveRecord,
-          pageBuilder: (context, state) => recordPage(
-            context,
-            state,
-            (id) => Consumer(
-              builder: (context, ref, _) => SupplierRecord(
-                workspaceId:
-                    ref.watch(currentWorkspaceProvider).value?.id ?? '',
-                supplierId: id,
-                held: MoneyViewData.purchasePermissionNames(ref),
-              ),
-            ),
-          ),
-        ),
-      ],
-    ),
+    _suppliersRoute(env),
     // what the business owes its freelance teachers, by month, and one supplier's statement
     GoRoute(
       path: Routes.moneyFeeStatements,

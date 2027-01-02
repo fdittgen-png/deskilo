@@ -31,6 +31,21 @@ import '../route_access.dart';
 import '../route_env.dart';
 import 'whatsapp_group_route.dart';
 
+/// The employees, and one of them at an address of its own.
+GoRoute _employeesRoute(RouteEnv env) => GoRoute(
+  path: Routes.membersEmployees,
+  onExit: leaveRecord,
+  redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.employees])),
+  builder: (context, state) => const EmployeesScreen(),
+  routes: [
+    GoRoute(
+      path: ':id',
+      onExit: leaveRecord,
+      pageBuilder: (context, state) => recordPage(context, state, (id) => EmployeeRecord(memberId: id)),
+    ),
+  ],
+);
+
 /// Routes of the members feature.
 List<RouteBase> membersRoutes(RouteEnv env) {
   return [
@@ -109,19 +124,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
       builder: (context, state) => const ClientRecordDisposalPage(),
     ),
     // The employees and one of them, before the members' own ':id' for the same reason.
-    GoRoute(
-      path: Routes.membersEmployees,
-      onExit: leaveRecord,
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.employees])),
-      builder: (context, state) => const EmployeesScreen(),
-      routes: [
-        GoRoute(
-          path: ':id',
-          onExit: leaveRecord,
-          pageBuilder: (context, state) => recordPage(context, state, (id) => EmployeeRecord(memberId: id)),
-        ),
-      ],
-    ),
+    _employeesRoute(env),
     // #3618 — the plans: the fee bands with their members, a plan beside
     // the table on a large window, a page otherwise. Before '/members', so
     // its ':id' never takes 'plans'.

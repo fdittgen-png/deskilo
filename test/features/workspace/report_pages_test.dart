@@ -9,6 +9,7 @@ import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/report_pages.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/reports_table.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/workspace_reports.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -30,6 +31,8 @@ Future<void> _pump(
   required Size size,
   required Set<WorkspaceFeature> features,
   required Set<WorkspacePermission> permissions,
+  List<Widget> documents = const [],
+  String? section,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -41,11 +44,11 @@ Future<void> _pump(
         myPermissionsProvider.overrideWithValue(permissions),
         myMemberProvider.overrideWith((ref) async => _admin),
       ],
-      child: const MaterialApp(
+      child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
-          body: WorkspaceReports(workspaceName: 'Space', documents: []),
+          body: WorkspaceReports(workspaceName: 'Space', documents: documents, initialSection: section),
         ),
       ),
     ),
@@ -89,6 +92,23 @@ Future<Set<String>> _shown(WidgetTester tester, {required bool desk}) async {
 }
 
 void main() {
+  testWidgets('at the desk the documents entry opens the documents, and finance only its own reports', (tester) async {
+    Future<void> open(String section) => _pump(
+      tester,
+      size: const Size(1440, 900),
+      features: WorkspaceFeature.values.toSet(),
+      permissions: WorkspacePermission.values.toSet(),
+      documents: const [ListTile(title: Text('a document'))],
+      section: section,
+    );
+    await open('documents');
+    expect(find.text('a document'), findsOneWidget);
+    expect(find.byType(ReportsTable), findsNothing);
+    await open('finance');
+    expect(find.byType(ReportsTable), findsOneWidget);
+    expect(find.byKey(const ValueKey('reports-tools')), findsNothing);
+  });
+
   final everyFeature = WorkspaceFeature.values.toSet();
   final cases = <String, Set<WorkspacePermission>>{
     'a finance reader': {WorkspacePermission.viewFinances},
