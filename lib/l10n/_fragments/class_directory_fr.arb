@@ -46,6 +46,7 @@
   "classBuyDetailsIntro": "L’établissement vous facture avec ces coordonnées. Vous devenez son client, pas un membre.",
   "classBuyBuyerMissing": "Il manque encore à la facture : {fields}.",
   "classBuyBuyerName": "nom ou société",
+  "classBuyBusinessIncomplete": "Ce cours ne peut pas être vendu pour le moment : l’établissement doit d’abord compléter ses propres informations pour la facture. Adressez-vous à l’établissement.",
   "classBuyNotInvoiceable": "Cet établissement ne peut pas vous facturer avec ces coordonnées. Vérifiez votre adresse et votre numéro de TVA, ou demandez à l’établissement.",
   "settingLabelSessionsGuestPurchases": "Cours : vendre des abonnements aux personnes qui ne sont pas membres",
   "settingHintSessionsGuestPurchases": "Permet à toute personne connectée d’acheter un abonnement pour un cours ouvert à tous les comptes. Elle confirme ses coordonnées pour la facture et devient cliente de l’établissement, jamais membre. Désactivé : membres uniquement."

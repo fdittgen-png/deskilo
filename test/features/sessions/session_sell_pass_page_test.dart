@@ -215,6 +215,40 @@ void main() {
     expect(_key('sell-pass-open-features'), findsNothing);
   });
 
+  testWidgets('a sale refused for what the invoice lacks names it and opens the page of the legal identity', (tester) async {
+    final server = _Server()
+      ..refuse = const PostgrestException(message: 'refused', code: DkCode.dki01, details: 'seller_region');
+    await _pump(tester, server, const Size(1440, 900));
+    await _fill(tester);
+    expect(_key('invoice-missing-essentials'), findsNothing);
+    await _tap(tester, 'desk-task-sell-submit');
+    expect(find.text('The invoice was not issued: required details are missing.'), findsOneWidget);
+    expect(find.textContaining("The region of the business's address"), findsOneWidget);
+    await _tap(tester, 'inline-banner-action');
+    expect(GoRouter.of(tester.element(find.byType(Scaffold).first)).state.uri.path, Routes.legalIdentity);
+  });
+
+  testWidgets('a seller who may not change the business reads what is missing, without the way; then the sale goes through',
+      (tester) async {
+    final server = _Server()
+      ..refuse = const PostgrestException(message: 'refused', code: DkCode.dki01, details: 'seller_address');
+    await _pump(
+      tester,
+      server,
+      const Size(390, 844),
+      held: {WorkspacePermission.issueInvoices, WorkspacePermission.manageReservations},
+    );
+    await _fill(tester);
+    await _tap(tester, 'desk-task-sell-submit');
+    expect(find.textContaining("The business's postal address"), findsOneWidget);
+    expect(_key('inline-banner-action'), findsNothing);
+
+    server.refuse = null;
+    await _tap(tester, 'desk-task-sell-submit');
+    expect(_key('invoice-missing-essentials'), findsNothing);
+    expect(server.sent, hasLength(1));
+  });
+
   testWidgets('a lost answer sent again sells once', (tester) async {
     expect(isTransientNetworkFailure(const _Lost()), isTrue);
     final server = _Server()..losesAnswers = true;

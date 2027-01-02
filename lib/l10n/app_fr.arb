@@ -6308,6 +6308,7 @@
   "classBookedTitle": "Votre place est réservée",
   "classBookedZone": "Heures dans le fuseau horaire de l’établissement ({zone})",
   "classBuyAction": "Acheter pour ce cours",
+  "classBuyBusinessIncomplete": "Ce cours ne peut pas être vendu pour le moment : l’établissement doit d’abord compléter ses propres informations pour la facture. Adressez-vous à l’établissement.",
   "classBuyBuyerMissing": "Il manque encore à la facture : {fields}.",
   "classBuyBuyerName": "nom ou société",
   "classBuyCancelPolicy": "{hours, plural, one{Annulation gratuite jusqu’à {hours} heure avant le cours} other{Annulation gratuite jusqu’à {hours} heures avant le cours}}",

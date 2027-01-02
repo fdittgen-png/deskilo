@@ -46,6 +46,7 @@
   "classBuyDetailsIntro": "El negocio le factura con estos datos. Usted pasa a ser su cliente, no un miembro.",
   "classBuyBuyerMissing": "A la factura aún le falta: {fields}.",
   "classBuyBuyerName": "nombre o empresa",
+  "classBuyBusinessIncomplete": "Esta clase no se puede vender por el momento: el negocio primero tiene que completar sus propios datos para la factura. Pregunte al negocio.",
   "classBuyNotInvoiceable": "Este negocio no puede facturarle con estos datos. Compruebe su dirección y su número de IVA, o pregunte al negocio.",
   "settingLabelSessionsGuestPurchases": "Clases: vender bonos a personas que no son miembros",
   "settingHintSessionsGuestPurchases": "Permite que cualquier persona con sesión iniciada compre un bono para una clase abierta a todas las cuentas. Confirma sus datos para la factura y pasa a ser cliente del negocio, nunca miembro. Desactivado: solo miembros."

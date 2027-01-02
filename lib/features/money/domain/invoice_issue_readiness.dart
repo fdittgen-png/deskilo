@@ -47,7 +47,10 @@ class InvoiceIssueReadiness {
   bool get canIssue => memberId != null && lineCount > 0 && missing.isEmpty;
 
   /// The banner's explanation; [InvoiceIssueBlock.none] hides it.
-  InvoiceIssueBlock get block => lineCount == 0 || missing.isEmpty
+  InvoiceIssueBlock get block => lineCount == 0 ? InvoiceIssueBlock.none : blockOf(missing);
+
+  /// The explanation of the [missing] facts alone, for an invoice that the server refused.
+  static InvoiceIssueBlock blockOf(List<String> missing) => missing.isEmpty
       ? InvoiceIssueBlock.none
       : missing.contains(InvoiceMissing.invoiceFeatureDisabled.wire)
       ? InvoiceIssueBlock.disabled

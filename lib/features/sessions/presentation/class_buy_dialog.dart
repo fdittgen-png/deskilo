@@ -20,10 +20,12 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../money/application/refused_invoice.dart';
 import '../../money/domain/late_deposits.dart' show LateDepositState;
 import '../../money/domain/passes_by_activity.dart';
 import '../../money/domain/withdrawal_notices.dart' show WithdrawalTerms;
 import '../../money/presentation/widgets/pass_group_heading.dart';
+import '../../money/presentation/widgets/refused_invoice_notice.dart';
 import '../../money/presentation/widgets/withdrawal_words.dart';
 import '../../profile/domain/personal_info.dart';
 import '../providers/class_directory_provider.dart';
@@ -42,6 +44,7 @@ class ClassBuyDialog extends StatefulWidget {
     required this.now,
     required this.onPay,
     this.grouped,
+    this.ofTheBusiness = false,
   });
 
   final ClassDirectory directory;
@@ -58,6 +61,10 @@ class ClassBuyDialog extends StatefulWidget {
   /// the directory: the passes then stand in one list.
   final List<PassGroup<ClassPassOption>> Function(List<ClassPassOption> passes)? grouped;
 
+  /// Whether the person who buys may change the details of the business that sells: they read which facts its invoice lacks
+  /// and where to enter them. Any other buyer is told only that the business has to complete its details.
+  final bool ofTheBusiness;
+
   @override
   State<ClassBuyDialog> createState() => _ClassBuyDialogState();
 }
@@ -67,6 +74,9 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
   ClassPurchase? pending;
   String? chosen;
   String? problem;
+
+  /// What the business's invoice was refused for, where the person who buys can enter it; else empty.
+  List<String> lacking = const [];
 
   /// The buyer a guest confirmed here, kept so a refused purchase asks nothing twice.
   PersonalInfo? buyer;
@@ -98,6 +108,7 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
       setState(() {
         busy = true;
         problem = null;
+        lacking = const [];
       });
     }
     Object? failure;
@@ -113,6 +124,7 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
       if (buys) unanswered = failure != null && writeMayBeSaved(failure, earlier: unanswered);
       if (failure == null) return;
       problem = buys && unanswered ? context.l10n.sessionBookingLost : refusal(failure);
+      if (widget.ofTheBusiness) lacking = invoiceFactsMissingIn(failure);
       if (buys && !unanswered) request = newRequestId();
     });
   }
@@ -125,11 +137,17 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
     chosen = next.products.firstOrNull?.id;
   }
 
-  /// Why the server refused, in words; an invoice it could not issue (DKI01) is said of the buyer's details, which is
-  /// what the person can change.
-  String refusal(Object error) => refusalCodeOf(error).code == DkCode.dki01
-      ? context.l10n.classBuyNotInvoiceable
-      : knownRefusalText(context.l10n, error) ?? context.l10n.sessionBookingFailed;
+  /// Why the server refused, in words. An invoice it could not issue (DKI01) is said of the business where the business
+  /// holds it back, else of the buyer's details, which is what the person can change.
+  String refusal(Object error) {
+    final l10n = context.l10n;
+    final invoice = refusalCodeOf(error).code == DkCode.dki01;
+    if (invoice && widget.ofTheBusiness && invoiceFactsMissingIn(error).isNotEmpty) return l10n.invoiceEssentialsRefused;
+    if (invoice && !widget.ofTheBusiness) {
+      return invoiceHeldByBusiness(error) ? l10n.classBuyBusinessIncomplete : l10n.classBuyNotInvoiceable;
+    }
+    return knownRefusalText(l10n, error) ?? l10n.sessionBookingFailed;
+  }
 
   /// Buys [pass]: a member at once, a guest once they confirmed who the invoice names. Closing that form buys nothing.
   /// A purchase without an answer is sent again as it was, and asks nothing.
@@ -185,6 +203,13 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
                 child: Text(problem, key: const ValueKey('class-buy-problem'),
                     style: TextStyle(color: Theme.of(context).colorScheme.error)),
               ),
+            RefusedInvoiceNotice(
+              missing: lacking,
+              onFilled: () => setState(() {
+                lacking = const [];
+                problem = null;
+              }),
+            ),
           ],
         ),
       ),

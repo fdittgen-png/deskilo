@@ -3,7 +3,7 @@
 // The sale of a pass at the desk, before any booking: the client first, unless the sale was opened from one, then the
 // product with its price and what it gives. The product missing can be made from here by whoever may make one. The
 // sale writes an invoice: refused while the invoices to customers are switched off, whoever may switch them on is shown
-// the page. Whoever manages the billing may sell it valid at once and paid later, saying why. An answer that was lost is
+// the page; refused for what the invoice lacks, it names the facts and where they are entered. Whoever manages the billing may sell it valid at once and paid later, saying why. An answer that was lost is
 // asked for again by the same button, and the pass is sold once.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,8 +23,10 @@ import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_choice_controls.dart' show AppSwitchRow;
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/application/refused_invoice.dart';
 import '../../money/domain/passes_by_activity.dart';
 import '../../money/presentation/widgets/pass_group_heading.dart';
+import '../../money/presentation/widgets/refused_invoice_notice.dart';
 import '../../money/providers/service_category_providers.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myPermissionsProvider;
@@ -92,6 +94,9 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
 
   /// The sale was refused because the business writes no invoices to customers.
   bool _invoicesOff = false;
+
+  /// What the invoice of the sale was refused for; empty while nothing was.
+  List<String> _lacking = const [];
 
   @override
   void dispose() {
@@ -174,6 +179,10 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
               child: Text(l10n.sessionSaleOpenFeatures),
             ),
           ),
+        RefusedInvoiceNotice(
+          missing: _lacking,
+          onFilled: () => setState(() => _lacking = const []),
+        ),
       ],
     );
   }
@@ -279,7 +288,11 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
     ));
     if (!mounted) return null;
     if (error != null) {
-      setState(() => _invoicesOff = saleNeedsInvoices(error));
+      setState(() {
+        _invoicesOff = saleNeedsInvoices(error);
+        _lacking = invoiceFactsMissingIn(error);
+      });
+      if (_lacking.isNotEmpty) return l10n.invoiceEssentialsRefused;
       return serverAnswerText(l10n, error) ?? knownRefusalText(l10n, error) ?? l10n.sessionSaveFailed;
     }
     ref

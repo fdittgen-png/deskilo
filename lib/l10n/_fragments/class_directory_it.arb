@@ -46,6 +46,7 @@
   "classBuyDetailsIntro": "L’attività Le emette la fattura con questi dati. Lei diventa un suo cliente, non un membro.",
   "classBuyBuyerMissing": "Alla fattura manca ancora: {fields}.",
   "classBuyBuyerName": "nome o azienda",
+  "classBuyBusinessIncomplete": "Questa lezione al momento non può essere venduta: l’attività deve prima completare i propri dati per la fattura. Chieda all’attività.",
   "classBuyNotInvoiceable": "Questa attività non può emetterLe fattura con questi dati. Controlli l’indirizzo e la partita IVA, oppure chieda all’attività.",
   "settingLabelSessionsGuestPurchases": "Lezioni: vendere abbonamenti a chi non è membro",
   "settingHintSessionsGuestPurchases": "Consente a chiunque abbia effettuato l’accesso di acquistare un abbonamento per una lezione aperta a tutti gli account. La persona conferma i propri dati per la fattura e diventa cliente dell’attività, mai membro. Disattivato: solo membri."

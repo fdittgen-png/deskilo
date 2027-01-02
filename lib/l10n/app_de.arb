@@ -6308,6 +6308,7 @@
   "classBookedTitle": "Ihr Platz ist gebucht",
   "classBookedZone": "Zeiten in der Zeitzone des Betriebs ({zone})",
   "classBuyAction": "Für diesen Kurs kaufen",
+  "classBuyBusinessIncomplete": "Dieser Kurs kann im Moment nicht verkauft werden: Das Unternehmen muss zuerst seine eigenen Angaben für die Rechnung vervollständigen. Bitte fragen Sie das Unternehmen.",
   "classBuyBuyerMissing": "Für die Rechnung fehlt noch: {fields}.",
   "classBuyBuyerName": "Name oder Firma",
   "classBuyCancelPolicy": "{hours, plural, one{Kostenlose Stornierung bis {hours} Stunde vor dem Kurs} other{Kostenlose Stornierung bis {hours} Stunden vor dem Kurs}}",

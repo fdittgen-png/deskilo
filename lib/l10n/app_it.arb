@@ -6308,6 +6308,7 @@
   "classBookedTitle": "Il suo posto è prenotato",
   "classBookedZone": "Orari nel fuso orario dell’attività ({zone})",
   "classBuyAction": "Acquista per questa lezione",
+  "classBuyBusinessIncomplete": "Questa lezione al momento non può essere venduta: l’attività deve prima completare i propri dati per la fattura. Chieda all’attività.",
   "classBuyBuyerMissing": "Alla fattura manca ancora: {fields}.",
   "classBuyBuyerName": "nome o azienda",
   "classBuyCancelPolicy": "{hours, plural, one{Cancellazione gratuita fino a {hours} ora prima della lezione} other{Cancellazione gratuita fino a {hours} ore prima della lezione}}",

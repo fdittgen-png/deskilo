@@ -22,6 +22,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../money/domain/passes_by_activity.dart';
 import '../../money/providers/service_category_providers.dart';
+import '../../workspace/providers/workspace_providers.dart' show mayChangeLegalIdentityProvider;
 import '../domain/session_booking.dart';
 import '../domain/session_booking_refusal.dart';
 import '../domain/session_refusal.dart';
@@ -144,6 +145,7 @@ class UnpaidBooking {
           // the person's invoices of this business, where the purchase is paid
           onPay: (_) => _router?.push('${Routes.accountActivity}?workspace=$workspaceId'),
           grouped: _grouping(ref),
+          ofTheBusiness: ref.watch(mayChangeLegalIdentityProvider),
         ),
       ),
     );

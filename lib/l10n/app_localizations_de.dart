@@ -13200,6 +13200,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get classBuyAction => 'Für diesen Kurs kaufen';
 
   @override
+  String get classBuyBusinessIncomplete =>
+      'Dieser Kurs kann im Moment nicht verkauft werden: Das Unternehmen muss zuerst seine eigenen Angaben für die Rechnung vervollständigen. Bitte fragen Sie das Unternehmen.';
+
+  @override
   String classBuyBuyerMissing(String fields) {
     return 'Für die Rechnung fehlt noch: $fields.';
   }

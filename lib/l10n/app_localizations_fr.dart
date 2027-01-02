@@ -13222,6 +13222,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classBuyAction => 'Acheter pour ce cours';
 
   @override
+  String get classBuyBusinessIncomplete =>
+      'Ce cours ne peut pas être vendu pour le moment : l’établissement doit d’abord compléter ses propres informations pour la facture. Adressez-vous à l’établissement.';
+
+  @override
   String classBuyBuyerMissing(String fields) {
     return 'Il manque encore à la facture : $fields.';
   }

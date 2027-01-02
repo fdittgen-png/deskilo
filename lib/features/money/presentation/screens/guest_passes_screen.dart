@@ -19,6 +19,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/business_calendar.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -31,10 +32,12 @@ import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../profile/domain/personal_info.dart';
 import '../../../profile/presentation/widgets/personal_info_form.dart';
+import '../../application/refused_invoice.dart';
 import '../../domain/guest_pass.dart';
 import '../../providers/guest_pass_providers.dart';
 import '../widgets/guest_pass_records.dart';
 import '../widgets/guest_pass_sale_section.dart';
+import '../widgets/refused_invoice_notice.dart';
 
 /// The most of the page the offers take above the passes sold.
 const double _offersShare = 0.45;
@@ -51,6 +54,16 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
   String _requestId = newRequestId();
   bool _saving = false;
 
+  /// What the invoice of the last sale was refused for; empty while nothing was.
+  final _lacking = ValueNotifier<List<String>>(const []);
+
+  @override
+  void dispose() {
+    _lacking.dispose();
+    super.dispose();
+  }
+
+  /// The draft a sale starts with: the first pass on offer, today from nine to six.
   GuestPassDraft _fresh(List<GuestPassOffer> offers) {
     final now = ref.read(clockProvider).now();
     return GuestPassDraft(
@@ -217,9 +230,11 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
     );
   }
 
+  /// Opens the form of a new sale.
   void _startSale(List<GuestPassOffer> offers) => setState(() {
     _draft = _fresh(offers);
     _requestId = newRequestId();
+    _lacking.value = const [];
   });
 
   /// The sale of one pass: the guest in the identity form, the pass in its extra section.
@@ -245,13 +260,24 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
       saving: _saving,
       intro: l10n.guestPassSaleIntro,
       layout: PersonalInfoLayout.paired,
-      extraSection: GuestPassSaleSection(
-        key: const ValueKey('guest-pass-section'),
-        draft: draft,
-        offers: offers,
-        places: places,
-        currency: currency,
-        onChanged: (d) => setState(() => _draft = d),
+      extraSection: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          GuestPassSaleSection(
+            key: const ValueKey('guest-pass-section'),
+            draft: draft,
+            offers: offers,
+            places: places,
+            currency: currency,
+            onChanged: (d) => setState(() => _draft = d),
+          ),
+          // right above the button that was pressed
+          ValueListenableBuilder(
+            valueListenable: _lacking,
+            builder: (_, missing, _) =>
+                RefusedInvoiceNotice(missing: missing, onFilled: () => _lacking.value = const []),
+          ),
+        ],
       ),
       onSave: (info) => _sell(workspace, info, currency, (offers: offers, places: places)),
     );
@@ -288,6 +314,7 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
       return;
     }
     setState(() => _saving = true);
+    _lacking.value = const [];
     GuestPassSale? sale;
     final ok = await runGuarded(
       context,
@@ -296,12 +323,20 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
       requestId: _requestId,
       errorText: l10n.guestPassSaleFailed,
       action: () async {
-        sale = await ref.read(guestPassCommandsProvider).sell(
-              workspace.id,
-              draft: draft,
-              guest: guest.toDb(),
-              requestId: _requestId,
-            );
+        try {
+          sale = await ref.read(guestPassCommandsProvider).sell(
+                workspace.id,
+                draft: draft,
+                guest: guest.toDb(),
+                requestId: _requestId,
+              );
+        } on Object catch (error, st) {
+          final missing = invoiceFactsMissingIn(error);
+          if (missing.isEmpty || !mounted) rethrow;
+          // the place and the hours are fine: the form itself says what the invoice lacks
+          TraceLogger.instance.warn('money', 'guest pass not sold: its invoice lacks facts', error: error, stackTrace: st);
+          _lacking.value = missing;
+        }
       },
     );
     if (!mounted) return;

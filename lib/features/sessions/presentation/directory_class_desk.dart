@@ -18,6 +18,7 @@ import '../../../core/i18n/site_time_text.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -26,7 +27,7 @@ import '../../../core/ui/board/board_preferences.dart' show CalendarColour;
 import '../../../core/ui/board/board_words.dart';
 import '../../../core/ui/board/board_zones.dart';
 import '../../../core/ui/open_modal.dart';
-import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
+import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, mayChangeLegalIdentityProvider;
 import '../application/session_join_request_commands.dart' show refusedForRequest;
 import '../application/session_refusal_reads.dart' show courseToBookOf;
 import '../domain/class_calendar_file.dart' show classUid;
@@ -248,6 +249,9 @@ class _DirectoryActs implements ClassActs {
   Future<void> _buy(ClassListing row) async {
     final router = GoRouter.maybeOf(context), directory = _directory, format = _format;
     final nowOf = ref.read(nowOfProvider);
+    // the rights are those in the business that is open: in any other one the person is a customer
+    final ofTheBusiness =
+        row.workspace == ref.read(currentWorkspaceProvider).settled?.id && ref.read(mayChangeLegalIdentityProvider);
     final outcome = await showAppDialog<ClassBuyOutcome>(
       context: context,
       builder: (_) => ClassBuyDialog(
@@ -255,6 +259,7 @@ class _DirectoryActs implements ClassActs {
         row: row,
         format: format,
         now: () => nowOf(row.workspace),
+        ofTheBusiness: ofTheBusiness,
         // the person's invoices of that business, where the purchase is paid
         onPay: (_) => router?.push('${Routes.accountActivity}?workspace=${row.workspace}'),
       ),

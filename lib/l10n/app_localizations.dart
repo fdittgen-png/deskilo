@@ -18891,6 +18891,12 @@ abstract class AppLocalizations {
   /// **'Buy for this class'**
   String get classBuyAction;
 
+  /// A purchase refused: the business still lacks details of its own that its invoices must state. Said to the customer, who cannot enter them.
+  ///
+  /// In en, this message translates to:
+  /// **'This class cannot be sold at the moment: the business first has to complete its own details for the invoice. Please ask the business.'**
+  String get classBuyBusinessIncomplete;
+
   /// Under that form, and as a refusal: what the invoice still needs before the place is held.
   ///
   /// In en, this message translates to:
