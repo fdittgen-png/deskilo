@@ -7068,7 +7068,7 @@ Cuando el negocio envía avisos de sesión, recibe un aviso en su cuenta y por n
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Cuando el negocio ofrece citas (un masaje, una clase particular), usted reserva una en una hora libre de un profesional: un servicio, un profesional o cualquiera, un día y una de las horas libres. El botón para ello está escrito con palabras al pie de la página, y donde el negocio no da clases es lo único que ofrece la página.
+Cuando el negocio ofrece citas (un masaje, una clase particular), usted reserva una en una hora libre de un profesional: un servicio, un profesional o cualquiera, un día y una de las horas libres. El botón para ello está escrito con palabras al pie de la página, y donde el negocio no da clases es lo único que ofrece la página. La página empieza en el primer día de apertura que aún tiene una hora libre; al mover una cita, arriba se dice cuál es, con su hora anterior; una vez reservada o movida, la página muestra su día.
 
 **Pasos**
 

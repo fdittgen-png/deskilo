@@ -1851,7 +1851,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get appointmentMoved =>
+      'Votre rendez-vous a été déplacé. Son prix le suit.';
+
+  @override
+  String get appointmentMovedWithDeposit =>
       'Votre rendez-vous a été déplacé. Son acompte et son prix le suivent.';
+
+  @override
+  String appointmentMoving(String service, String when) {
+    return 'Vous déplacez : $service, $when.';
+  }
+
+  @override
+  String appointmentMovingWith(String service, String person, String when) {
+    return 'Vous déplacez : $service avec $person, $when.';
+  }
 
   @override
   String get appointmentNextTimes => 'Créneaux libres suivants';
@@ -1863,6 +1877,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get appointmentNoTimes =>
       'Aucun créneau libre ce jour-là. Essayez un autre jour ou n’importe qui.';
+
+  @override
+  String get appointmentNoTimesOnePerson =>
+      'Aucun créneau libre ce jour-là. Essayez un autre jour.';
 
   @override
   String get appointmentNobodyBooked => 'Personne n\'a réservé';

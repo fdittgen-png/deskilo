@@ -20,6 +20,7 @@ import '../../../core/ui/empty_state.dart';
 import '../domain/class_filter.dart';
 import '../domain/class_offer.dart';
 import '../domain/session_booking.dart';
+import '../providers/session_booking_providers.dart' show appointmentBookedAtProvider;
 import 'class_desk.dart';
 import 'class_offer_details.dart';
 import 'class_offer_item.dart';
@@ -51,6 +52,9 @@ class _ClassOffersBoardState extends ConsumerState<ClassOffersBoard> {
   BoardController? _board;
   var _filter = ClassFilter.none;
 
+  /// The day of an appointment booked or moved from this page, where it stands from then on.
+  Day? _bookedOn;
+
   /// The page holds the acts, not the line of a class: a notice still offers to take one back once its line is gone.
   late final _acts = widget.desk.acts(context, ref);
 
@@ -64,6 +68,11 @@ class _ClassOffersBoardState extends ConsumerState<ClassOffersBoard> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(appointmentBookedAtProvider, (_, at) {
+      if (at == null) return;
+      final day = _bookedOn = _ground.zone.wallOf(at).day;
+      _board?.goTo(day);
+    });
     final desk = widget.desk, offers = desk.watch(ref), classes = offers.classes;
     void again() => desk.readAgain(ref);
     if (classes == null) {
@@ -165,7 +174,7 @@ class _ClassOffersBoardState extends ConsumerState<ClassOffersBoard> {
         where((offer) => offer.mine?.state == SessionBookingState.offered) ??
         classes.reduce((a, b) => b.session.startsAt.isBefore(a.session.startsAt) ? b : a);
     final board = BoardController(
-      anchor: (asked == null ? widget.day : null) ?? _ground.zone.wallOf(first.session.startsAt).day,
+      anchor: _bookedOn ?? (asked == null ? widget.day : null) ?? _ground.zone.wallOf(first.session.startsAt).day,
       period: widget.desk.firstPeriod(ref, wide: WindowClass.of(context).atLeast(WindowClass.expanded)),
       form: BoardForm.list,
       firstWeekday: _ground.options.firstWeekday,

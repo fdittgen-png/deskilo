@@ -113,6 +113,10 @@
   "@appointmentNoTimes": {
     "description": "#3637 no free time on the day"
   },
+  "appointmentNoTimesOnePerson": "No free time that day. Try another day.",
+  "@appointmentNoTimesOnePerson": {
+    "description": "No time is free on the day picked and only one practitioner gives the service"
+  },
   "appointmentNextTimes": "Next free times",
   "@appointmentNextTimes": {
     "description": "#3637 the next free times a refusal names"

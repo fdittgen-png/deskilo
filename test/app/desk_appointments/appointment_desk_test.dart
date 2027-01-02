@@ -288,6 +288,19 @@ void main() {
     expect(_key('appointment-desk-panel'), findsNothing, reason: 'booked: the panel closes, the board stays');
   });
 
+  testWidgets('booked for another day than the one shown, the board goes to the day of the appointment', (tester) async {
+    await _pump(tester, _Clients());
+    await _tomorrowsDay(tester);
+    await _tapEmilsFreeTime(tester);
+    await _pickCamille(tester);
+    await _tap(tester, _key('appointment-day-3'));
+    await _tap(tester, _keyStarting('appointment-time-').first);
+    await _tap(tester, _key('appointment-confirm'));
+    expect(_key('appointment-desk-panel'), findsNothing);
+    final board = tester.widget<AppBoard<BookableSession>>(_key('appointment-desk-board'));
+    expect(board.controller.anchor, Day.fromDate(kTestNow) + 3);
+  });
+
   testWidgets('a refused time offers the next free times; the one picked is booked', (tester) async {
     final clients = _Clients(refuseFirst: true);
     await _pump(tester, clients);

@@ -1832,7 +1832,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appointmentMoved =>
+      'Your appointment has moved. Its price follows it.';
+
+  @override
+  String get appointmentMovedWithDeposit =>
       'Your appointment has moved. Its deposit and its price follow it.';
+
+  @override
+  String appointmentMoving(String service, String when) {
+    return 'You are moving: $service, $when.';
+  }
+
+  @override
+  String appointmentMovingWith(String service, String person, String when) {
+    return 'You are moving: $service with $person, $when.';
+  }
 
   @override
   String get appointmentNextTimes => 'Next free times';
@@ -1844,6 +1858,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appointmentNoTimes =>
       'No free time that day. Try another day or anyone.';
+
+  @override
+  String get appointmentNoTimesOnePerson =>
+      'No free time that day. Try another day.';
 
   @override
   String get appointmentNobodyBooked => 'Nobody has booked';

@@ -89,7 +89,7 @@ class _AppointmentDeskBoardState extends ConsumerState<AppointmentDeskBoard> {
   @override
   void initState() {
     super.initState();
-    if (widget.first != null) _booking = AppointmentDeskStart(day: _board.anchor.date, onBooked: _close);
+    if (widget.first != null) _booking = AppointmentDeskStart(day: _board.anchor.date, onBooked: _booked);
   }
 
   @override
@@ -109,13 +109,19 @@ class _AppointmentDeskBoardState extends ConsumerState<AppointmentDeskBoard> {
 
   void _close() => _panel();
 
+  /// An appointment was booked that starts at [startsAt]: the panel closes and the board shows its day.
+  void _booked(DateTime startsAt) {
+    _close();
+    _board.goTo(widget.board.zone.wallOf(startsAt).day);
+  }
+
   /// Opens the panel that books, on [day] or the one the board shows.
   void _book({DateTime? day, String? practitionerId, DateTime? at, AppointmentService? first}) => _panel(
     booking: AppointmentDeskStart(
       practitionerId: practitionerId,
       day: day ?? _board.anchor.date,
       at: at,
-      onBooked: _close,
+      onBooked: _booked,
     ),
     first: first,
   );

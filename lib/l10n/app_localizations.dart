@@ -3046,8 +3046,26 @@ abstract class AppLocalizations {
   /// #3637 the message after a person moved their appointment to another free time
   ///
   /// In en, this message translates to:
-  /// **'Your appointment has moved. Its deposit and its price follow it.'**
+  /// **'Your appointment has moved. Its price follows it.'**
   String get appointmentMoved;
+
+  /// Said once an appointment has moved for which a deposit is asked
+  ///
+  /// In en, this message translates to:
+  /// **'Your appointment has moved. Its deposit and its price follow it.'**
+  String get appointmentMovedWithDeposit;
+
+  /// Above the picker while an appointment is moved and nobody may be named: which one it is, and its day and time until now
+  ///
+  /// In en, this message translates to:
+  /// **'You are moving: {service}, {when}.'**
+  String appointmentMoving(String service, String when);
+
+  /// Above the picker while an appointment is moved: which one it is, who gives it, and its day and time until now
+  ///
+  /// In en, this message translates to:
+  /// **'You are moving: {service} with {person}, {when}.'**
+  String appointmentMovingWith(String service, String person, String when);
 
   /// #3637 the next free times a refusal names
   ///
@@ -3066,6 +3084,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No free time that day. Try another day or anyone.'**
   String get appointmentNoTimes;
+
+  /// No time is free on the day picked and only one practitioner gives the service
+  ///
+  /// In en, this message translates to:
+  /// **'No free time that day. Try another day.'**
+  String get appointmentNoTimesOnePerson;
 
   /// Under an appointment on the list of the day that nobody has booked.
   ///

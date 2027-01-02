@@ -27,6 +27,7 @@
   "appointmentDay": "Giorno",
   "appointmentTime": "Orari liberi",
   "appointmentNoTimes": "Nessun orario libero quel giorno. Provi un altro giorno o chiunque.",
+  "appointmentNoTimesOnePerson": "Nessun orario libero quel giorno. Provi un altro giorno.",
   "appointmentNextTimes": "Orari liberi successivi",
   "appointmentConfirm": "Prenota",
   "appointmentConfirmAt": "Prenota {service} il {when}",

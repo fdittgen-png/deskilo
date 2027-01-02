@@ -115,7 +115,7 @@ void main() {
     await _tap(tester, _key('appointment-day-1'));
     await _tap(tester, _keyStarting('appointment-time-').first);
     await _tap(tester, _key('appointment-confirm'));
-    expect(port.asked.single.practitionerId, isNull, reason: 'anyone, as picked by default');
+    expect(port.asked.single.practitionerId, 'p-lea', reason: 'the one person who gives it, without asking');
     final next = _keyStarting('appointment-next-');
     expect(next, findsOneWidget);
     await tester.ensureVisible(next);

@@ -7068,7 +7068,7 @@ Quand le commerce envoie les avis de séance, vous êtes averti dans votre compt
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Quand le commerce propose des rendez-vous (un massage, un cours particulier), vous en prenez un sur un créneau libre d’un praticien : une prestation, un praticien ou n’importe qui, un jour et l’un des créneaux libres. Le bouton pour cela est écrit en toutes lettres en bas de la page, et quand le commerce ne donne pas de cours, la page ne propose que lui.
+Quand le commerce propose des rendez-vous (un massage, un cours particulier), vous en prenez un sur un créneau libre d’un praticien : une prestation, un praticien ou n’importe qui, un jour et l’un des créneaux libres. Le bouton pour cela est écrit en toutes lettres en bas de la page, et quand le commerce ne donne pas de cours, la page ne propose que lui. La page commence au premier jour d’ouverture qui a encore un créneau libre ; quand vous déplacez un rendez-vous, il est nommé en haut avec son ancienne heure ; une fois réservé ou déplacé, la page montre son jour.
 
 **Étapes**
 

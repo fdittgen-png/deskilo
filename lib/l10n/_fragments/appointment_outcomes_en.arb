@@ -86,9 +86,40 @@
       }
     }
   },
-  "appointmentMoved": "Your appointment has moved. Its deposit and its price follow it.",
+  "appointmentMoved": "Your appointment has moved. Its price follows it.",
   "@appointmentMoved": {
     "description": "#3637 the message after a person moved their appointment to another free time"
+  },
+  "appointmentMovedWithDeposit": "Your appointment has moved. Its deposit and its price follow it.",
+  "@appointmentMovedWithDeposit": {
+    "description": "Said once an appointment has moved for which a deposit is asked"
+  },
+  "appointmentMovingWith": "You are moving: {service} with {person}, {when}.",
+  "@appointmentMovingWith": {
+    "description": "Above the picker while an appointment is moved: which one it is, who gives it, and its day and time until now",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "person": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentMoving": "You are moving: {service}, {when}.",
+  "@appointmentMoving": {
+    "description": "Above the picker while an appointment is moved and nobody may be named: which one it is, and its day and time until now",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
   },
   "meCommitmentKindAppointment": "Appointment",
   "@meCommitmentKindAppointment": {

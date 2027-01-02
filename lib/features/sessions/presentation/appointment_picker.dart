@@ -5,6 +5,8 @@
 // once. An answer that never came is sent again with the same request (it is never booked twice). Times are the
 // business's, on its clock. The booking page holds it on a phone; at the desk it stands in the panel beside the
 // appointments' grid, opened on the practitioner, the day and the time tapped there ([AppointmentDeskStart]).
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -22,13 +24,14 @@ import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../money/providers/activity_words_provider.dart';
 import '../../money/providers/business_day_provider.dart';
-import '../../workspace/providers/workspace_providers.dart' show myMemberProvider;
+import '../../workspace/providers/workspace_providers.dart' show myMemberProvider, readyWorkspaceContextProvider;
 import '../application/session_booking_commands.dart';
 import '../domain/appointments.dart';
 import '../domain/session_booking.dart' show SessionBookingAnswer;
 import '../providers/session_booking_providers.dart';
 import '../providers/session_desk_customer_providers.dart' show deskCustomersProvider;
 import '../providers/session_roster_providers.dart' show rosterDayProvider;
+import 'appointment_moving_line.dart';
 import 'session_client_picker.dart';
 
 /// Where the desk opens the picker: the practitioner and the day of the free time tapped on the grid, and the instant
@@ -41,7 +44,9 @@ class AppointmentDeskStart {
   final String? practitionerId;
   final DateTime day;
   final DateTime? at;
-  final VoidCallback onBooked;
+
+  /// Told when the appointment booked starts.
+  final ValueChanged<DateTime> onBooked;
 }
 
 /// Picks and books an appointment: for oneself (the signed-in member), for a client ([forClient]), or one's own moved
@@ -71,6 +76,9 @@ class AppointmentPicker extends ConsumerStatefulWidget {
 /// How many days ahead the picker offers (the server still decides which hold free times).
 const _daysOffered = 14;
 
+/// How many open days are asked at most, one after the other, to find the first with a free time.
+const _daysAsked = 7;
+
 class _PickerState extends ConsumerState<AppointmentPicker> {
   /// At the desk, the first service the practitioner tapped gives; otherwise the first one.
   late AppointmentService _service =
@@ -90,9 +98,9 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
   static bool _gives(AppointmentService s, String? practitionerId) =>
       practitionerId != null && s.practitioners.any((p) => p.id == practitionerId);
 
-  /// The practitioner a service starts on: none when booking for oneself (anyone).
+  /// The practitioner a service starts on: none when booking for oneself (anyone), unless one person alone gives it.
   String? _firstFor(AppointmentService s) => !widget.forClient
-      ? null
+      ? (s.practitioners.length == 1 ? s.practitioners.single.id : null)
       : _gives(s, widget.desk?.practitionerId)
       ? widget.desk?.practitionerId
       : s.practitioners.firstOrNull?.id;
@@ -100,6 +108,10 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
   /// The day picked; at the desk, the day tapped.
   late DateTime? _day = widget.desk?.day;
   FreeTime? _time;
+
+  /// The chip of the day shown, which may stand beyond the edge: it is brought into view whenever that day changes.
+  final _dayChip = GlobalKey();
+  DateTime? _dayInView;
 
   /// The next free times a refusal named, offered until another pick.
   List<FreeTime> _next = const [];
@@ -122,19 +134,58 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
         _sending = sending;
       });
 
+  /// The day shown until one is picked: the first from [today] on which the business opens and a time is free. The days
+  /// are read one after the other, the next only once the one before has answered that nothing is free, and each answer is
+  /// the one the page then shows.
+  DateTime _firstFreeDay(DateTime today) {
+    final calendar = ref.watch(readyWorkspaceContextProvider)?.calendar;
+    final open = [
+      for (var i = 0; i < _daysOffered; i++)
+        if (DateTime(today.year, today.month, today.day + i) case final day
+            when calendar == null || calendar.openWeekdays.contains(day.weekday) && !calendar.isClosedOn(day))
+          day,
+    ].take(_daysAsked).toList();
+    for (final day in open) {
+      // a day still being read, or that could not be, is the one shown
+      if (ref.watch(freeTimesProvider(_keyOf(day))).value?.isNotEmpty ?? true) return day;
+    }
+    return open.firstOrNull ?? today;
+  }
+
+  /// Brings the chip of [day] into view, without moving the page.
+  void _showDay(DateTime day) {
+    if (_dayInView == day) return;
+    _dayInView = day;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final chip = _dayChip.currentContext;
+      if (chip == null || !chip.mounted) return;
+      unawaited(Scrollable.of(chip).position.ensureVisible(chip.findRenderObject()!, alignment: 0.5));
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
     // the first day offered: today on the business's calendar
     final first = ref.watch(businessDayProvider);
-    final day = _day ?? first;
+    final day = _day ?? _firstFreeDay(first);
+    _showDay(day);
     final time = _time ?? _suggested(day);
     return ListView(
       padding: AppSpacing.gutterAll,
       children: [
         if (_client case final client?) ...[
           SessionClientPicker(workspaceId: widget.workspaceId, controller: client),
+          const FormGap(),
+        ],
+        if ((widget.moving, ref.watch(myMemberProvider).value?.id) case (final moving?, final memberId?)) ...[
+          AppointmentMovingLine(
+            workspaceId: widget.workspaceId,
+            memberId: memberId,
+            bookingId: moving,
+            service: _service,
+          ),
           const FormGap(),
         ],
         Text(l10n.appointmentService, style: Theme.of(context).textTheme.titleSmall),
@@ -170,8 +221,8 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
         Wrap(
           spacing: AppSpacing.sm,
           children: [
-            // for a client, a practitioner is always named
-            if (!widget.forClient)
+            // for a client, a practitioner is always named; one person alone leaves nothing to choose
+            if (!widget.forClient && _service.practitioners.length != 1)
               ChoiceChip(
                 key: const ValueKey('appointment-anyone'),
                 label: Text(l10n.appointmentAnyone),
@@ -195,6 +246,7 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
               for (var i = 0; i < _daysOffered; i++)
                 if (DateTime(first.year, first.month, first.day + i) case final d)
                   Padding(
+                    key: DateUtils.isSameDay(d, day) ? _dayChip : null,
                     padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
                     child: ChoiceChip(
                       key: ValueKey('appointment-day-$i'),
@@ -261,7 +313,7 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
       value: ref.watch(freeTimesProvider(key)),
       onRetry: () => ref.invalidate(freeTimesProvider(key)),
       data: (times) => times.isEmpty
-          ? Text(l10n.appointmentNoTimes, key: const ValueKey('appointment-no-times'))
+          ? Text(_service.practitioners.length == 1 ? l10n.appointmentNoTimesOnePerson : l10n.appointmentNoTimes, key: const ValueKey('appointment-no-times'))
           : Wrap(
               spacing: AppSpacing.sm,
               children: [
@@ -270,7 +322,7 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
                     key: ValueKey('appointment-time-${format.time(t.startsAt)}'),
                     label: Text(format.time(t.startsAt)),
                     selected: picked == t,
-                    onSelected: (_) => _pick(() {}, time: t),
+                    onSelected: (_) => _pick(() => _day = day, time: t),
                   ),
               ],
             ),
@@ -383,13 +435,16 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
           ref.invalidate(deskCustomersProvider(widget.workspaceId));
           _toldBookedFor(context, client.display, answer);
         } else if (moving != null) {
-          AppSnack.success(context, l10n.appointmentMoved);
+          // the answer names a deposit only while its place is held for it
+          final deposit = answer.deposit != null || answer.heldUntil != null;
+          AppSnack.success(context, deposit ? l10n.appointmentMovedWithDeposit : l10n.appointmentMoved);
         } else {
           _toldBooked(context, answer);
         }
         if (widget.desk case final desk?) {
-          desk.onBooked();
+          desk.onBooked(time.startsAt);
         } else if (context.canPop()) {
+          ref.read(appointmentBookedAtProvider.notifier).tell(time.startsAt);
           context.pop();
         }
       case SessionCommandRefused(:final error):

@@ -1068,7 +1068,7 @@ Wenn der Betrieb Hinweise zu Einheiten sendet, werden Sie im Konto und per Push 
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Bietet der Betrieb Termine an (eine Massage, eine Einzelstunde), buchen Sie einen in der freien Zeit einer behandelnden Person: eine Leistung, eine behandelnde Person oder egal wer, einen Tag und eine der freien Zeiten. Die Schaltfläche dafür steht in Worten unten auf der Seite, und wo der Betrieb keine Kurse gibt, bietet die Seite nur sie an.
+Bietet der Betrieb Termine an (eine Massage, eine Einzelstunde), buchen Sie einen in der freien Zeit einer behandelnden Person: eine Leistung, eine behandelnde Person oder egal wer, einen Tag und eine der freien Zeiten. Die Schaltfläche dafür steht in Worten unten auf der Seite, und wo der Betrieb keine Kurse gibt, bietet die Seite nur sie an. Die Seite beginnt am ersten geöffneten Tag mit einer freien Zeit; beim Verschieben steht oben, um welchen Termin es geht, mit seiner alten Zeit; danach zeigt die Seite den Tag des Termins.
 
 **Schritte**
 

@@ -27,6 +27,7 @@
   "appointmentDay": "Jour",
   "appointmentTime": "Créneaux libres",
   "appointmentNoTimes": "Aucun créneau libre ce jour-là. Essayez un autre jour ou n’importe qui.",
+  "appointmentNoTimesOnePerson": "Aucun créneau libre ce jour-là. Essayez un autre jour.",
   "appointmentNextTimes": "Créneaux libres suivants",
   "appointmentConfirm": "Réserver",
   "appointmentConfirmAt": "Réserver {service} le {when}",

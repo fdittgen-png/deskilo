@@ -17,7 +17,10 @@
   "appointmentMove": "Mover",
   "appointmentMoveTitle": "Mover una cita",
   "appointmentMoveTo": "Mover al {when}",
-  "appointmentMoved": "Su cita se ha movido. Su anticipo y su precio la siguen.",
+  "appointmentMoved": "Su cita se ha movido. Su precio la sigue.",
+  "appointmentMovedWithDeposit": "Su cita se ha movido. Su anticipo y su precio la siguen.",
+  "appointmentMovingWith": "Está moviendo: {service} con {person}, {when}.",
+  "appointmentMoving": "Está moviendo: {service}, {when}.",
   "meCommitmentKindAppointment": "Cita",
   "refusalSessionAppointmentNotMovable": "Solo se puede cambiar una reserva que aún no ha pasado.",
   "refusalSessionAppointmentTooLate": "La cancelación gratuita ha terminado: esta reserva ya no se puede cambiar."

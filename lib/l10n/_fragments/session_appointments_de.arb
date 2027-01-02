@@ -27,6 +27,7 @@
   "appointmentDay": "Tag",
   "appointmentTime": "Freie Zeiten",
   "appointmentNoTimes": "An diesem Tag keine freie Zeit. Versuchen Sie einen anderen Tag oder egal wer.",
+  "appointmentNoTimesOnePerson": "An diesem Tag ist nichts frei. Versuchen Sie einen anderen Tag.",
   "appointmentNextTimes": "Nächste freie Zeiten",
   "appointmentConfirm": "Buchen",
   "appointmentConfirmAt": "{service} am {when} buchen",

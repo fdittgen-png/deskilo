@@ -17,7 +17,10 @@
   "appointmentMove": "Verschieben",
   "appointmentMoveTitle": "Einen Termin verschieben",
   "appointmentMoveTo": "Auf {when} verschieben",
-  "appointmentMoved": "Ihr Termin wurde verschoben. Seine Anzahlung und sein Preis gehen mit.",
+  "appointmentMoved": "Ihr Termin wurde verschoben. Sein Preis geht mit.",
+  "appointmentMovedWithDeposit": "Ihr Termin wurde verschoben. Seine Anzahlung und sein Preis gehen mit.",
+  "appointmentMovingWith": "Sie verschieben: {service} bei {person}, {when}.",
+  "appointmentMoving": "Sie verschieben: {service}, {when}.",
   "meCommitmentKindAppointment": "Termin",
   "refusalSessionAppointmentNotMovable": "Nur eine bevorstehende Buchung kann verschoben werden.",
   "refusalSessionAppointmentTooLate": "Die kostenlose Stornierung ist vorbei, deshalb kann diese Buchung nicht mehr verschoben werden."

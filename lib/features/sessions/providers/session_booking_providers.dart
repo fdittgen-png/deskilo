@@ -73,6 +73,22 @@ final freeTimesProvider = FutureProvider.autoDispose
       name: 'freeTimesProvider',
     );
 
+/// When the appointment booked or moved last starts; null while none was. The page of the sessions under the picker goes to
+/// its day, whichever way the picker was opened.
+final appointmentBookedAtProvider = NotifierProvider.autoDispose<AppointmentBookedAt, DateTime?>(
+  AppointmentBookedAt.new,
+  name: 'appointmentBookedAtProvider',
+);
+
+/// Keeps when the last appointment starts, told by the picker.
+class AppointmentBookedAt extends Notifier<DateTime?> {
+  @override
+  DateTime? build() => null;
+
+  /// An appointment that starts at [startsAt] was booked, or moved there.
+  void tell(DateTime startsAt) => state = startsAt;
+}
+
 /// #3635 #4356 -- where clients are found and an appointment is booked for one. The Demo overrides it.
 final sessionClientsPortProvider = Provider<SessionClientsPort>(
   (ref) => SupabaseSessionClients(ref.watch(selectedWorkspaceClientProvider)),

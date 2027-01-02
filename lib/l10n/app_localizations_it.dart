@@ -1844,7 +1844,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get appointmentMoved =>
+      'Il suo appuntamento è stato spostato. Il suo prezzo lo segue.';
+
+  @override
+  String get appointmentMovedWithDeposit =>
       'Il suo appuntamento è stato spostato. Il suo acconto e il suo prezzo lo seguono.';
+
+  @override
+  String appointmentMoving(String service, String when) {
+    return 'Sta spostando: $service, $when.';
+  }
+
+  @override
+  String appointmentMovingWith(String service, String person, String when) {
+    return 'Sta spostando: $service con $person, $when.';
+  }
 
   @override
   String get appointmentNextTimes => 'Orari liberi successivi';
@@ -1856,6 +1870,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get appointmentNoTimes =>
       'Nessun orario libero quel giorno. Provi un altro giorno o chiunque.';
+
+  @override
+  String get appointmentNoTimesOnePerson =>
+      'Nessun orario libero quel giorno. Provi un altro giorno.';
 
   @override
   String get appointmentNobodyBooked => 'Nessuno ha prenotato';
