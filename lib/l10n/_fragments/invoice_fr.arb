@@ -1371,5 +1371,9 @@
   "legalSectionEinvoice": "Facturation électronique",
   "legalSectionWindow": "Fenêtre d'enveloppe",
   "legalSectionCountry": "Règles de votre pays",
-  "invoiceStatusUnverified": "En attente de vérification"
+  "invoiceStatusUnverified": "En attente de vérification",
+  "invoicePdfTotalGross": "Total TTC",
+  "reportColUnitNet": "Prix unit. HT",
+  "reportColLineNet": "Total HT",
+  "invoicePdfSupplied": "Livraison ou prestation : {period}"
 }

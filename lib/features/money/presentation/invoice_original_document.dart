@@ -333,8 +333,8 @@ class InvoiceDocumentFlow {
     final people = invoicePrintPeopleOf(ref, invoice);
     final dueAt = invoiceDueAt(ref, invoice);
     final template = invoicePdfTemplateFor(ref);
-    // #4892 — a copy says what is still owed; the original is as issued.
-    final balance = copy ? invoiceBalanceFor(ref, invoice) : null;
+    // #4892 — a copy says what is still owed; the original is as issued, with the payment made with the sale alone.
+    final balance = copy ? invoiceBalanceFor(ref, invoice) : balanceOfSaleFor(ref, invoice);
     final owed = owedNow(ref, invoice);
     var xml = '';
     Uint8List? icc;

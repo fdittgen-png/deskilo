@@ -44399,7 +44399,7 @@
   "@invoicePdfBilledTo": {
     "description": "PDF: label above the member block"
   },
-  "invoicePdfBuyerReference": "Service reference",
+  "invoicePdfBuyerReference": "Your reference",
   "@invoicePdfBuyerReference": {
     "description": "#922 chorus pro: invoicePdfBuyerReference"
   },
@@ -44522,7 +44522,7 @@
       }
     }
   },
-  "invoicePdfPurchaseOrder": "Order reference",
+  "invoicePdfPurchaseOrder": "Your order",
   "@invoicePdfPurchaseOrder": {
     "description": "#922 chorus pro: invoicePdfPurchaseOrder"
   },
@@ -44573,9 +44573,22 @@
   "@invoicePdfSubtotal": {
     "description": "#2362 sales tax: invoicePdfSubtotal"
   },
+  "invoicePdfSupplied": "Supplied: {period}",
+  "@invoicePdfSupplied": {
+    "description": "Printed invoice: the day or the period its goods or services were supplied",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePdfTitle": "Invoice",
   "@invoicePdfTitle": {
     "description": "PDF: the word before the invoice number"
+  },
+  "invoicePdfTotalGross": "Total incl. VAT",
+  "@invoicePdfTotalGross": {
+    "description": "Total of a printed invoice or quote with its VAT, beside the total before tax"
   },
   "invoicePdfVoidedOn": "ERRONEOUS — voided on {date}",
   "@invoicePdfVoidedOn": {
@@ -78034,6 +78047,10 @@
   "@reportCoaTitle": {
     "description": "#671 - report document text (reportCoaTitle)"
   },
+  "reportColLineNet": "Total excl. VAT",
+  "@reportColLineNet": {
+    "description": "Column of a printed invoice or quote: the total of a line before VAT"
+  },
   "reportColQty": "Qty",
   "@reportColQty": {
     "description": "French facture layout: line-table column headers (#482)"
@@ -78041,6 +78058,10 @@
   "reportColTotal": "Total",
   "@reportColTotal": {
     "description": "French facture layout: line-table column headers (#482)"
+  },
+  "reportColUnitNet": "Unit price excl. VAT",
+  "@reportColUnitNet": {
+    "description": "Column of a printed invoice or quote: the price of one unit before VAT"
   },
   "reportColUnitPrice": "Unit price",
   "@reportColUnitPrice": {

@@ -33738,7 +33738,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicePdfBilledTo => 'Facturar a';
 
   @override
-  String get invoicePdfBuyerReference => 'Servicio';
+  String get invoicePdfBuyerReference => 'Su referencia';
 
   @override
   String get invoicePdfCharges => 'Cargos';
@@ -33818,7 +33818,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get invoicePdfPurchaseOrder => 'Referencia de pedido';
+  String get invoicePdfPurchaseOrder => 'Su pedido';
 
   @override
   String get invoicePdfReplaces => 'Reemplaza a';
@@ -33851,7 +33851,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicePdfSubtotal => 'Subtotal';
 
   @override
+  String invoicePdfSupplied(String period) {
+    return 'Entrega o servicio: $period';
+  }
+
+  @override
   String get invoicePdfTitle => 'Factura';
+
+  @override
+  String get invoicePdfTotalGross => 'Total IVA incl.';
 
   @override
   String invoicePdfVoidedOn(String date) {
@@ -59520,10 +59528,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportCoaTitle => 'Plan de cuentas — vista previa';
 
   @override
+  String get reportColLineNet => 'Total sin IVA';
+
+  @override
   String get reportColQty => 'Cant.';
 
   @override
   String get reportColTotal => 'Total';
+
+  @override
+  String get reportColUnitNet => 'Precio unit. sin IVA';
 
   @override
   String get reportColUnitPrice => 'Precio unit.';

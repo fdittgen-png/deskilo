@@ -20,11 +20,11 @@
   "@invoiceGapPublicSectorRefs": {
     "description": "#922 chorus pro: invoiceGapPublicSectorRefs"
   },
-  "invoicePdfPurchaseOrder": "Order reference",
+  "invoicePdfPurchaseOrder": "Your order",
   "@invoicePdfPurchaseOrder": {
     "description": "#922 chorus pro: invoicePdfPurchaseOrder"
   },
-  "invoicePdfBuyerReference": "Service reference",
+  "invoicePdfBuyerReference": "Your reference",
   "@invoicePdfBuyerReference": {
     "description": "#922 chorus pro: invoicePdfBuyerReference"
   },

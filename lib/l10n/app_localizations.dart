@@ -50231,7 +50231,7 @@ abstract class AppLocalizations {
   /// #922 chorus pro: invoicePdfBuyerReference
   ///
   /// In en, this message translates to:
-  /// **'Service reference'**
+  /// **'Your reference'**
   String get invoicePdfBuyerReference;
 
   /// PDF subtotal caption: sum of positive positions
@@ -50363,7 +50363,7 @@ abstract class AppLocalizations {
   /// #922 chorus pro: invoicePdfPurchaseOrder
   ///
   /// In en, this message translates to:
-  /// **'Order reference'**
+  /// **'Your order'**
   String get invoicePdfPurchaseOrder;
 
   /// Label before the replaced invoice's number (row, sheet banner, PDF)
@@ -50414,11 +50414,23 @@ abstract class AppLocalizations {
   /// **'Subtotal'**
   String get invoicePdfSubtotal;
 
+  /// Printed invoice: the day or the period its goods or services were supplied
+  ///
+  /// In en, this message translates to:
+  /// **'Supplied: {period}'**
+  String invoicePdfSupplied(String period);
+
   /// PDF: the word before the invoice number
   ///
   /// In en, this message translates to:
   /// **'Invoice'**
   String get invoicePdfTitle;
+
+  /// Total of a printed invoice or quote with its VAT, beside the total before tax
+  ///
+  /// In en, this message translates to:
+  /// **'Total incl. VAT'**
+  String get invoicePdfTotalGross;
 
   /// PDF: the erroneous-document mark with the date it was voided.
   ///
@@ -88816,6 +88828,12 @@ abstract class AppLocalizations {
   /// **'Chart of accounts — preview'**
   String get reportCoaTitle;
 
+  /// Column of a printed invoice or quote: the total of a line before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Total excl. VAT'**
+  String get reportColLineNet;
+
   /// French facture layout: line-table column headers (#482)
   ///
   /// In en, this message translates to:
@@ -88827,6 +88845,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total'**
   String get reportColTotal;
+
+  /// Column of a printed invoice or quote: the price of one unit before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price excl. VAT'**
+  String get reportColUnitNet;
 
   /// French facture layout: line-table column headers (#482)
   ///

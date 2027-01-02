@@ -211,8 +211,8 @@ void main() {
       final report = renderReportBands(bands: bands, data: data)!;
       final text =
           [...report.header, ...report.body].map(blockText).join('\n');
-      expect(text, contains('Unit price | Qty'));
-      expect(text, contains('120,00 € | 1 | 100,00 €'));
+      expect(text, contains('Unit price excl. VAT | Qty'));
+      expect(text, contains('100,00 € | 1 | 100,00 € | 20 % | 120,00 €'));
     });
 
     test('optional mentions stay OFF the document until declared', () {
@@ -287,20 +287,20 @@ Client SARL
     });
 
     test('the default invoice follows the reference structure: '
-        'brand|title row, seller|client row, 4-column line table, '
+        'letterhead, title|client row, line table before tax, '
         'right-aligned totals', () {
       final report = renderReportBands(
         bands: defaultBandsForDoc('invoice', englishL10n),
         data: sampleReportData(englishL10n),
       )!;
-      // Header: two column rows (brand/title, seller/client) around a
-      // divider.
-      final headerColumns =
-          report.header.whereType<ReportColumns>().toList();
-      expect(headerColumns, hasLength(2));
+      // The letterhead stands alone in the header; the paper and its
+      // customer are the first lines of the body.
+      expect(report.header.whereType<ReportColumns>(), isEmpty);
+      final columns = report.body.whereType<ReportColumns>().toList();
+      expect(columns, hasLength(2));
       // The client box carries the client's own identifiers (B2B).
       final clientBox =
-          headerColumns[1].columns[1].map(blockText).join('\n');
+          columns.first.columns[1].map(blockText).join('\n');
       expect(clientBox, contains('Alex Sample'));
       expect(clientBox, contains('FR 79 849 149 108'));
       // Body: the line table header names the statutory columns…
@@ -308,9 +308,9 @@ Client SARL
           .whereType<ReportTableRow>()
           .firstWhere((r) => r.bold);
       expect(tableHeader.cells,
-          ['Description', 'Unit price', 'Qty', 'Total']);
+          ['Description', 'Qty', 'Unit price excl. VAT', 'VAT', 'Total excl. VAT']);
       // …and the totals sit in a right-pushed column group.
-      final totals = report.body.whereType<ReportColumns>().single;
+      final totals = columns.last;
       expect(totals.columns.first, isEmpty);
       expect(totals.columns.last.map(blockText).join('\n'),
           contains('145,00 €'));

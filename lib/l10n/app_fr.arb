@@ -16831,7 +16831,7 @@
   "invoicePdfAnnex": "Annexe — détails",
   "invoicePdfAttendance": "Présences",
   "invoicePdfBilledTo": "Facturé à",
-  "invoicePdfBuyerReference": "Service exécutant",
+  "invoicePdfBuyerReference": "Votre référence",
   "@invoicePdfBuyerReference": {
     "description": "#922 chorus pro: invoicePdfBuyerReference"
   },
@@ -16865,7 +16865,7 @@
   "invoicePdfPayments": "Paiements",
   "invoicePdfProforma": "Proforma",
   "invoicePdfProformaNamed": "Proforma {name}",
-  "invoicePdfPurchaseOrder": "N° d'engagement",
+  "invoicePdfPurchaseOrder": "Votre commande",
   "@invoicePdfPurchaseOrder": {
     "description": "#922 chorus pro: invoicePdfPurchaseOrder"
   },
@@ -16890,7 +16890,9 @@
   "@invoicePdfSubtotal": {
     "description": "#2362 sales tax: invoicePdfSubtotal"
   },
+  "invoicePdfSupplied": "Livraison ou prestation : {period}",
   "invoicePdfTitle": "Facture",
+  "invoicePdfTotalGross": "Total TTC",
   "invoicePdfVoidedOn": "ERRONÉE — annulée le {date}",
   "invoicePickMember": "Choisissez un membre pour voir ce que son mois a enregistré.",
   "invoicePreviewUnavailable": "L’aperçu n’a pas pu être lu : rien n’est affiché et rien ne peut être émis. Changez de mois ou réessayez.",
@@ -28432,6 +28434,7 @@
   "@reportCoaTitle": {
     "description": "#671 - report document text (reportCoaTitle)"
   },
+  "reportColLineNet": "Total HT",
   "reportColQty": "Qté",
   "@reportColQty": {
     "description": "French facture layout: line-table column headers (#482)"
@@ -28440,6 +28443,7 @@
   "@reportColTotal": {
     "description": "French facture layout: line-table column headers (#482)"
   },
+  "reportColUnitNet": "Prix unit. HT",
   "reportColUnitPrice": "Prix unit.",
   "@reportColUnitPrice": {
     "description": "French facture layout: line-table column headers (#482)"

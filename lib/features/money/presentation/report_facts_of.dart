@@ -191,6 +191,10 @@ InvoiceBalance invoiceBalanceFor(WidgetRef ref, Invoice invoice) =>
       matches: ref.read(invoiceMatchesProvider).settled ?? const {}, // empty-ok: no match read, nothing paid back
     );
 
+/// What the original of [invoice] says was paid: the payment made with the sale, or null.
+InvoiceBalance? balanceOfSaleFor(WidgetRef ref, Invoice invoice) =>
+    balancePaidWithSale(invoice, ref.read(invoiceMatchesProvider).settled?[invoice.id]);
+
 /// The setup guide's sample invoice: the current workspace, [seller] laid
 /// over its stored identity, its line taxed as an issued one would be.
 SampleInvoiceFacts sampleInvoiceFactsOf(WidgetRef ref, {SellerDraft? seller}) {

@@ -1371,5 +1371,9 @@
   "legalSectionEinvoice": "Factura electrónica",
   "legalSectionWindow": "Ventana del sobre",
   "legalSectionCountry": "Normas de su país",
-  "invoiceStatusUnverified": "Pendiente de verificación"
+  "invoiceStatusUnverified": "Pendiente de verificación",
+  "invoicePdfTotalGross": "Total IVA incl.",
+  "reportColUnitNet": "Precio unit. sin IVA",
+  "reportColLineNet": "Total sin IVA",
+  "invoicePdfSupplied": "Entrega o servicio: {period}"
 }

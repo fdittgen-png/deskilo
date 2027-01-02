@@ -1371,5 +1371,9 @@
   "legalSectionEinvoice": "Fatturazione elettronica",
   "legalSectionWindow": "Finestra della busta",
   "legalSectionCountry": "Norme del suo paese",
-  "invoiceStatusUnverified": "In attesa di verifica"
+  "invoiceStatusUnverified": "In attesa di verifica",
+  "invoicePdfTotalGross": "Totale IVA inclusa",
+  "reportColUnitNet": "Prezzo unit. IVA esclusa",
+  "reportColLineNet": "Totale IVA esclusa",
+  "invoicePdfSupplied": "Consegna o prestazione: {period}"
 }

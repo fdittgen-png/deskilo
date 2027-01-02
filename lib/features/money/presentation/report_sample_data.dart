@@ -64,7 +64,7 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
       'copy': false,
       'credit_note': false,
       'refund_total': '',
-      'has_vat': true,
+      'has_vat': true, 'vat_lines': true,
       'lines': [
         {
           'label': l10n.invoicePdfDescription,
@@ -74,7 +74,7 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
           'amount': '120,00 €',
           'negative': false,
           'qty': '1',
-          'unit_price': '120,00 €',
+          'unit_price': '120,00 €', 'unit_net': '100,00 €',
           'vat_rate': '20 %',
           'net': '100,00 €',
         },
@@ -83,7 +83,7 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
           'amount': '25,00 €',
           'negative': false,
           'qty': '1',
-          'unit_price': '25,00 €',
+          'unit_price': '25,00 €', 'unit_net': '20,83 €',
           'vat_rate': '20 %',
           'net': '20,83 €',
         },

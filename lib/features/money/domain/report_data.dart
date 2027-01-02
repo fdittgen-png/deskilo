@@ -12,7 +12,6 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
-import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:intl/intl.dart';
 import 'package:meta/meta.dart';
 
@@ -30,6 +29,7 @@ import 'no_vat_notes.dart';
 import 'period_label.dart';
 import 'report_data_marks.dart';
 import 'report_data_tax_rules.dart';
+import 'report_data_totals.dart';
 import 'seller_address.dart';
 import 'stamp_duty.dart';
 
@@ -257,6 +257,7 @@ Map<String, Object?> _lineData(ReportStrings strings, Invoice invoice,
     'unit_price': lineUnitPriceText(line, currency) ??
         currency.formatMinor(
             line.quantity > 1 ? quoted ~/ line.quantity : quoted),
+    ...lineBeforeTaxData(invoice, line, currency),
     'vat_rate': line.vatPercent > 0 && !invoice.isSalesTax
         ? _rateText(strings, line.vatPercent)
         : '',
@@ -353,26 +354,7 @@ Map<String, Object?> invoiceReportData(
       for (final line in invoice.lines)
         _lineData(strings, invoice, line, currency, association: association),
     ],
-    'vat': [
-      for (final t in invoice.vatTotals.where((t) => t.vatCents > 0))
-        // #2361 — a Canadian total states its GST / HST / QST apart, each on
-        // its own base: GST 5 % 50.00, QST 9,975 % 99.75.
-        if (t.components.isEmpty)
-          {
-            'rate': _rateText(strings, t.percent),
-            'net': currency.formatMinor(t.netCents),
-            'amount': currency.formatMinor(t.vatCents),
-          }
-        else
-          for (final c in t.components)
-            {
-              // #2362 -- a sales tax goes by the jurisdiction that levies it.
-              'rate': '${c.name.isNotEmpty ? c.name : taxSchemeName(c.scheme, strings.localeName ?? '')} '
-                  '${_rateText(strings, c.percent)}',
-              'net': currency.formatMinor(c.baseCents),
-              'amount': currency.formatMinor(c.taxCents),
-            },
-    ],
+    'vat': invoiceTaxRows(strings, invoice, currency), ...invoiceTotalMarks(invoice, currency),
     ...withDueTerms(strings, legalData, invoice, dueAt), // #5220
     ...invoiceMentionsBesideLegal('${legalData['special_mentions'] ?? ''}', documentReasonLine(strings, invoice), national),
   };

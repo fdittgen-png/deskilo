@@ -258,6 +258,7 @@ void main() {
       price: (text) => text,
       percent: (p) => '${p.toStringAsFixed(0)} %',
       unitQuantity: (_, _) => null,
+      minorPerMajor: 100,
     );
 
     CustomerOrder orderOf({String? requestedOn, String type = 'sales'}) {

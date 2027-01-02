@@ -182,7 +182,7 @@ void main() {
         final text = await _print(tester, _complete(), template,
             of: _business(legal: _stated), dueAt: DateTime(2027, 2, 10));
         for (final line in [
-          ..._stated.values, _everything, 'Échéance 10 févr. 2027', "N° d'engagement BC-77", 'Service exécutant SERV-9',
+          ..._stated.values, _everything, 'Échéance 10 févr. 2027', 'Votre commande BC-77', 'Votre référence SERV-9',
           'Numéro de TVA: FR32732829320', 'Numéro de TVA: FR40303265045',
         ]) {
           expect(_times(text, line), 1, reason: '$line in $text');
@@ -190,13 +190,12 @@ void main() {
       });
     }
 
-    testWidgets('has them under the totals, in the order of the shipped bands', (tester) async {
+    testWidgets('names the paper, its references and its customer, then the total and the legal reasons', (tester) async {
       final text = await _print(tester, _complete(), plain,
           of: _business(legal: _stated), dueAt: DateTime(2027, 2, 10));
       final places = [
         for (final line in [
-          'Solde', 'SARL au capital', 'Échéance', 'BC-77', 'SERV-9', 'FR32732829320', 'FR40303265045', _everything,
-          'Paiement sous 45', 'Pas escompte', 'Retard au taux', 'Forfait de', 'MAAF', 'Artisan inscrit',
+          'SARL au capital', 'FR32732829320', 'Échéance', 'BC-77', 'SERV-9', 'FR40303265045', 'Total TTC', _everything,
         ])
           text.indexOf(line),
       ];
@@ -227,7 +226,7 @@ void main() {
       final said = plainSheetMentions(data, l10n: l10n, printed: _complete(), creditReason: '').join('\n');
       const inTheHeadOrTheTotals = {
         'number', 'workspace_address', 'client_address', 'period', 'issued', 'issued_by', 'replaces',
-        'total', 'payments', 'net_total', 'vat_total', 'paid_so_far', 'credited', 'remaining_to_pay',
+        'total', 'charges', 'payments', 'net_total', 'vat_total', 'paid_so_far', 'credited', 'remaining_to_pay',
       };
       // How to pay and where the customer sat: a service of the design, which no law asks of an invoice.
       const notRequired = {

@@ -36,8 +36,6 @@ import '../domain/invoice_pdf.dart';
 import '../domain/invoice_pdf_sheet.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
-import '../domain/report_data.dart';
-import '../domain/report_data_balance.dart';
 import '../domain/report_kind.dart';
 import '../domain/seller_address.dart';
 import '../providers/money_providers.dart';
@@ -46,6 +44,7 @@ import '../providers/usage_providers.dart';
 import 'design_fallbacks.dart';
 import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_document_locale.dart';
+import 'invoice_paper_data.dart';
 import 'invoice_payment_code.dart';
 import 'invoice_pdf_file_options.dart';
 import 'invoice_pdf_file_parts.dart';
@@ -263,19 +262,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   final periodLabel = invoicePeriodLabelOf(language, invoice);
   final said = documentStringsIn(l10n, locale);
   final reportData = {
-    ...invoiceReportData(
-      said,
-      invoice,
-      memberTerms: options.memberTerms,
-      proforma: proforma,
-      copy: options.copy,
-      workspace: workspace,
-      dueAt: options.dueAt,
-      memberCapacity: options.memberCapacity,
-      reference: options.reference,
-    ),
-    ...options.people.data,
-    ...invoiceBalanceData(said, invoice.currency, options.balance),
+    ...invoicePaperData(said, invoice, options),
     if (code != null) paymentCodeName: true,
   };
   final features = effectiveFeatures(
@@ -339,6 +326,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     // currency by its code (#3851), on the banded sheet as on a layout.
     money: documentMoneyFormat(invoice.currency, locale: formatLocale).formatMinor,
     dateLabel: dateFormat.format(invoice.issuedAt),
+    dayText: (day) => dateFormat.format(DateTime.parse(day)),
     // the stored title is the raw period ('2026-07'), never printed
     periodLabel: invoicePeriodText(said, invoice, dateFormat),
     annexes: annexes,
@@ -377,29 +365,46 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     if (bytes != null) return (bytes: bytes, fileName: '$stem.pdf');
     reportRefusedDesign(design);
   }
-  // The design an invoice is shipped with is the built-in sheet: only own bands are rendered.
-  final BandDesign(:bands, :own) = design.onBands;
-  final report = own ? renderReportBands(bands: bands, data: withOwnerTexts(reportData, template.texts)) : null;
-  if (own && report == null) designFallbacks.add();
-  final request = printedWith(report, await reportImagesOf(report, options.reportImage));
-  return (bytes: await _bandedInvoicePdf(request, what: what, builtIn: () => printedWith(null)), fileName: '$stem.pdf');
+  // The shipped bands print as own ones do, and the screen shows them: the address alone goes to the window where the
+  // sheet has one.
+  final BandDesign(:bands, :own, :shipped) = design.onBands;
+  final windowed = InvoiceSheet.primary(printedWith(null), pw.ThemeData.withFont(base: baseFont, bold: boldFont)).windowOn;
+  final texted = withOwnerTexts({...reportData, if (windowed) 'address_window': true}, template.texts);
+  final ownReport = own ? renderReportBands(bands: bands, data: texted) : null;
+  if (own && ownReport == null) designFallbacks.add();
+  final shippedReport = renderReportBands(bands: shipped, data: texted)!;
+  final report = ownReport ?? shippedReport;
+  final bytes = await _bandedInvoicePdf(
+    printedWith(report, await reportImagesOf(report, options.reportImage)),
+    what: what,
+    own: ownReport != null,
+    // its clauses after the totals, which break over pages, where the foot of a page has no room for them
+    flowing: () => printedWith(RenderedReport(
+      header: shippedReport.header,
+      body: [...shippedReport.body, ...shippedReport.footer],
+      footer: const [],
+    )),
+  );
+  return (bytes: bytes, fileName: '$stem.pdf');
 }
 
-/// The PDF of [banded]. Own bands that the page has no room for are traced
-/// under what the document is called in a trace ([what]) and reported, and the invoice comes out on
-/// the [builtIn] sheet, which breaks where it has to.
+/// The PDF of [banded], or of the shipped bands [flowing] where a page has no
+/// room for it. Only a design of the business's [own] that gives way is traced,
+/// under what the document is called in a trace ([what]), and reported.
 Future<List<int>> _bandedInvoicePdf(
   InvoicePdfRequest banded, {
   required String what,
-  required InvoicePdfRequest Function() builtIn,
+  required bool own,
+  required InvoicePdfRequest Function() flowing,
 }) async {
   try {
     return await buildInvoicePdf(banded);
   } on LayoutException catch (e, st) {
-    if (banded.report == null) rethrow;
-    traceRefusedDesign('report bands for $what', e, st, instead: 'printing the built-in sheet');
-    designFallbacks.add();
-    return buildInvoicePdf(builtIn());
+    if (own) {
+      traceRefusedDesign('report bands for $what', e, st, instead: 'printing the shipped bands');
+      designFallbacks.add();
+    }
+    return buildInvoicePdf(flowing());
   }
 }
 

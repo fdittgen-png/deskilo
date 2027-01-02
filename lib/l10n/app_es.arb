@@ -16831,7 +16831,7 @@
   "invoicePdfAnnex": "Anexo — detalles",
   "invoicePdfAttendance": "Asistencias",
   "invoicePdfBilledTo": "Facturar a",
-  "invoicePdfBuyerReference": "Servicio",
+  "invoicePdfBuyerReference": "Su referencia",
   "@invoicePdfBuyerReference": {
     "description": "#922 chorus pro: invoicePdfBuyerReference"
   },
@@ -16865,7 +16865,7 @@
   "invoicePdfPayments": "Pagos",
   "invoicePdfProforma": "Proforma",
   "invoicePdfProformaNamed": "Proforma {name}",
-  "invoicePdfPurchaseOrder": "Referencia de pedido",
+  "invoicePdfPurchaseOrder": "Su pedido",
   "@invoicePdfPurchaseOrder": {
     "description": "#922 chorus pro: invoicePdfPurchaseOrder"
   },
@@ -16890,7 +16890,9 @@
   "@invoicePdfSubtotal": {
     "description": "#2362 sales tax: invoicePdfSubtotal"
   },
+  "invoicePdfSupplied": "Entrega o servicio: {period}",
   "invoicePdfTitle": "Factura",
+  "invoicePdfTotalGross": "Total IVA incl.",
   "invoicePdfVoidedOn": "ERRÓNEA — anulada el {date}",
   "invoicePickMember": "Elija un miembro para ver lo que registró su mes.",
   "invoicePreviewUnavailable": "No se pudo leer la vista previa, así que no se muestra nada y no se puede emitir nada. Cambie de mes o inténtelo de nuevo.",
@@ -28432,6 +28434,7 @@
   "@reportCoaTitle": {
     "description": "#671 - report document text (reportCoaTitle)"
   },
+  "reportColLineNet": "Total sin IVA",
   "reportColQty": "Cant.",
   "@reportColQty": {
     "description": "French facture layout: line-table column headers (#482)"
@@ -28440,6 +28443,7 @@
   "@reportColTotal": {
     "description": "French facture layout: line-table column headers (#482)"
   },
+  "reportColUnitNet": "Precio unit. sin IVA",
   "reportColUnitPrice": "Precio unit.",
   "@reportColUnitPrice": {
     "description": "French facture layout: line-table column headers (#482)"

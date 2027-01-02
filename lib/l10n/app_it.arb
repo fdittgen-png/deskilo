@@ -16831,7 +16831,7 @@
   "invoicePdfAnnex": "Allegato — dettagli",
   "invoicePdfAttendance": "Presenze",
   "invoicePdfBilledTo": "Intestata a",
-  "invoicePdfBuyerReference": "Servizio",
+  "invoicePdfBuyerReference": "Vostro riferimento",
   "@invoicePdfBuyerReference": {
     "description": "#922 chorus pro: invoicePdfBuyerReference"
   },
@@ -16865,7 +16865,7 @@
   "invoicePdfPayments": "Pagamenti",
   "invoicePdfProforma": "Proforma",
   "invoicePdfProformaNamed": "Proforma {name}",
-  "invoicePdfPurchaseOrder": "Riferimento d'ordine",
+  "invoicePdfPurchaseOrder": "Vostro ordine",
   "@invoicePdfPurchaseOrder": {
     "description": "#922 chorus pro: invoicePdfPurchaseOrder"
   },
@@ -16890,7 +16890,9 @@
   "@invoicePdfSubtotal": {
     "description": "#2362 sales tax: invoicePdfSubtotal"
   },
+  "invoicePdfSupplied": "Consegna o prestazione: {period}",
   "invoicePdfTitle": "Fattura",
+  "invoicePdfTotalGross": "Totale IVA inclusa",
   "invoicePdfVoidedOn": "ERRATA — annullata il {date}",
   "invoicePickMember": "Scelga un membro per vedere cosa ha registrato il suo mese.",
   "invoicePreviewUnavailable": "L’anteprima non è stata letta, quindi non viene mostrato nulla e nulla può essere emesso. Cambi mese o riprovi.",
@@ -28432,6 +28434,7 @@
   "@reportCoaTitle": {
     "description": "#671 - report document text (reportCoaTitle)"
   },
+  "reportColLineNet": "Totale IVA esclusa",
   "reportColQty": "Qtà",
   "@reportColQty": {
     "description": "French facture layout: line-table column headers (#482)"
@@ -28440,6 +28443,7 @@
   "@reportColTotal": {
     "description": "French facture layout: line-table column headers (#482)"
   },
+  "reportColUnitNet": "Prezzo unit. IVA esclusa",
   "reportColUnitPrice": "Prezzo unit.",
   "@reportColUnitPrice": {
     "description": "French facture layout: line-table column headers (#482)"

@@ -163,7 +163,7 @@ void _golden(String name, String actual) {
 List<String> _words(AppLocalizations l10n, {required bool positioned}) => [
   l10n.invoicePdfIssuedOn,
   l10n.invoicePdfDescription,
-  l10n.invoiceBalance,
+  l10n.reportColTotal,
   if (positioned) ...[
     l10n.invoicePdfPayments,
     l10n.vatPdfNet,
@@ -172,8 +172,8 @@ List<String> _words(AppLocalizations l10n, {required bool positioned}) => [
     l10n.reportColTotal,
     l10n.invoicePdfTitle,
   ] else ...[
-    l10n.invoicePdfIssuedBy,
-    l10n.invoicePdfCharges,
+    l10n.reportColQty,
+    l10n.reportColUnitPrice,
   ],
 ];
 

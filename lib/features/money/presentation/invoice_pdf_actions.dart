@@ -25,7 +25,6 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data.dart';
-import '../domain/report_data_balance.dart';
 import '../providers/money_providers.dart';
 import 'document_pictures.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
@@ -33,6 +32,7 @@ import 'invoice_document_locale.dart';
 import 'invoice_documents.dart';
 import 'invoice_on_screen.dart';
 import 'invoice_original_document.dart';
+import 'invoice_paper_data.dart';
 import 'period_label.dart';
 import 'report_facts_of.dart';
 import 'sent_invoice.dart';
@@ -211,30 +211,14 @@ Future<void> quickViewInvoice(
     if (words == null || !context.mounted) return;
     final said = documentStringsIn(words, locale);
     final template = invoicePdfTemplateFor(ref).forLocale(locale.language);
-    final data = {
-      ...invoiceReportData(
-        said,
-        invoice,
-        memberTerms: memberTermsFor(ref, invoice.memberId),
-        proforma: false,
-        copy: rendersCopy(ref),
-        workspace: ref.read(currentWorkspaceProvider).value,
-        reference: reference,
-        // #5220 -- the due date the PDF prints, so the preview states the same deadline
-        dueAt: invoiceDueAt(ref, invoice),
-      ),
-      ...invoicePrintPeopleOf(ref, invoice).data,
-      // #4892 — what is still owed, as the PDF prints it.
-      ...invoiceBalanceData(said, invoice.currency,
-            invoiceBalanceFor(ref, invoice)),
-    };
+    final options = invoiceShareOptions(context, ref, invoice, annexes, words: words);
     final letter = invoiceLetter(
       ref,
       invoice,
-      invoiceShareOptions(context, ref, invoice, annexes, words: words),
+      options,
       locale: locale,
       words: words,
-      data: data,
+      data: invoicePaperData(said, invoice, options),
     );
     // #837 — the regrouped invoices as further sheets, same stamp as the
     // PDF, each below the one before it.

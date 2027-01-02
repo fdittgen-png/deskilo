@@ -118,8 +118,8 @@ Map<String, Object?> _invoiceData(Invoice invoice, InvoiceBalance? balance) => {
 };
 
 /// What the remainder rows of [balance] read, in order.
-List<String> _remainderRows(Invoice invoice, InvoiceBalance balance) => [
-  '${_en.billInvoiceTotal} | ${_money(invoice.totalCents)}',
+List<String> _remainderRows(Invoice invoice, InvoiceBalance balance, {String? total}) => [
+  '${total ?? _en.billInvoiceTotal} | ${_money(invoice.totalCents)}',
   if (balance.creditedCents != 0)
     '${_en.billInvoiceCredited} | ${_money(-balance.creditedCents)}',
   if (balance.paidCents != 0)
@@ -145,17 +145,17 @@ void main() {
           bands: defaultBandsForDoc('invoice', _en),
           data: _invoiceData(invoice, balance),
         )!);
-        expect(rows, containsAllInOrder(_remainderRows(invoice, balance)));
+        expect(rows, containsAllInOrder(_remainderRows(invoice, balance, total: _en.reportColTotal)));
         expect(rows.where((r) => r.contains(_en.invoiceBalance)), isEmpty);
       });
     }
 
-    test('an invoice nothing was paid on prints its total as the balance due', () {
+    test('an invoice nothing was paid on prints its total, and nothing of a balance', () {
       final rows = _rows(renderReportBands(
         bands: defaultBandsForDoc('invoice', _en),
         data: _invoiceData(_invoice120, invoiceBalanceOf(_invoice120, null)),
       )!);
-      expect(rows, contains('= ${_en.invoiceBalance} | ${_money(12000)}'));
+      expect(rows, contains('= ${_en.reportColTotal} | ${_money(12000)}'));
       expect(rows.where((r) => r.contains(_en.billInvoiceRemaining)), isEmpty);
     });
   });
@@ -380,14 +380,14 @@ void main() {
 
   group('the printed invoice PDF', () {
     for (final positioned in [false, true]) {
-      final engine = positioned ? 'letter-standard layout' : 'built-in sheet';
+      final engine = positioned ? 'letter-standard layout' : 'shipped bands';
       for (final MapEntry(key: name, value: (invoice, balance)) in _cases.entries) {
         testWidgets('a $name invoice, $engine: total, paid, credited, remaining',
             (tester) async {
           final text = (await _print(tester, invoice, balance, positioned: positioned))
               .replaceAll(RegExp('[  ]'), ' ');
           for (final word in [
-            _en.billInvoiceTotal,
+            if (positioned) _en.billInvoiceTotal else _en.reportColTotal,
             _en.billInvoiceRemaining,
             if (balance.paidCents != 0) _en.billInvoicePaid,
             if (balance.creditedCents != 0) _en.billInvoiceCredited,
@@ -402,8 +402,8 @@ void main() {
       testWidgets('an unpaid invoice, $engine: the total is the balance due',
           (tester) async {
         final text = await _print(tester, _invoice120, null, positioned: positioned);
-        // Once, over the total: the lines' amount column says its own word.
-        expect(_en.invoiceBalance.allMatches(text), hasLength(1));
+        // The letter says it once, over the total; the sheet names its total as what it is.
+        expect(_en.invoiceBalance.allMatches(text), hasLength(positioned ? 1 : 0));
         expect(text, contains(_en.reportColTotal));
         expect(text, isNot(contains(_en.billInvoiceRemaining)));
       });
