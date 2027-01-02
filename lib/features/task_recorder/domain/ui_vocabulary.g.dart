@@ -13102,6 +13102,7 @@ const Set<String> uiLabelKeys = {
   'attentionAskMatrix',
   'attentionColumnAbout',
   'attentionConfirmDocumentLanguage',
+  'attentionCustomerKindsUnread',
   'attentionGoodsProofsUnread',
   'attentionKindConfiguration',
   'attentionKindInstance',

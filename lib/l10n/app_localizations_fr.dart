@@ -2568,6 +2568,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get attentionCustomerKindsUnread =>
+      'Les clients dont le type manque n’ont pas pu être lus';
+
+  @override
   String attentionDecide(String subject) {
     return 'À décider : $subject';
   }
@@ -3181,7 +3185,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String attentionUnreadMoney(String part) {
     String _temp0 = intl.Intl.selectLogic(part, {
-      'customerKinds': 'Les clients dont le type manque n’ont pas pu être lus',
       'linkedInvoices':
           'Les factures des entreprises liées n’ont pas pu être lues',
       'purchaseApprovals':

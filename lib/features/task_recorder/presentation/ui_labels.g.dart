@@ -11154,6 +11154,7 @@ Map<String, _Getter> _part15() => {
   'appAvailabilityTitle': (l) => l.appAvailabilityTitle,
   'appointmentMoveTitle': (l) => l.appointmentMoveTitle,
   'assignRefusePartOver': (l) => l.assignRefusePartOver,
+  'attentionCustomerKindsUnread': (l) => l.attentionCustomerKindsUnread,
   'attentionRentalsUnread': (l) => l.attentionRentalsUnread,
   'authSignUpButton': (l) => l.authSignUpButton,
   'authVerifyHint': (l) => l.authVerifyHint,

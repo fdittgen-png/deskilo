@@ -3958,6 +3958,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Confirm 1 declared payment} other{Confirm {count} declared payments}}'**
   String attentionConfirmPayments(int count);
 
+  /// A row of What needs you: the customers whose kind nobody has said could not be read; a tap reads them again: attentionCustomerKindsUnread
+  ///
+  /// In en, this message translates to:
+  /// **'The customers without a stated kind could not be read'**
+  String get attentionCustomerKindsUnread;
+
   /// #2326: attentionDecide
   ///
   /// In en, this message translates to:
@@ -4398,7 +4404,7 @@ abstract class AppLocalizations {
   /// What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed.
   ///
   /// In en, this message translates to:
-  /// **'{part, select, customerKinds{The customers without a stated kind could not be read} linkedInvoices{The invoices of linked businesses could not be read} purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} openClassPlaces{The class places still open could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
+  /// **'{part, select, linkedInvoices{The invoices of linked businesses could not be read} purchaseApprovals{The purchase documents to decide could not be read} settlementReviews{The settlement reports kept for review could not be read} eInvoiceInbox{The supplier e-invoices could not be read} bankLines{The bank movements to match could not be read} vatReturns{The VAT returns could not be read} openClassPlaces{The class places still open could not be read} accountingConnections{The accounting connections could not be read} other{A part of this list could not be read}}'**
   String attentionUnreadMoney(String part);
 
   /// Line of What needs you: which part of the work that stopped outside DesKilo could not be read.

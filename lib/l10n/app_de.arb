@@ -1134,6 +1134,10 @@
   "@attentionConfirmPayments": {
     "description": "What needs you: the line for payments customers declared, to confirm"
   },
+  "attentionCustomerKindsUnread": "Die Kunden ohne Angabe privat oder geschäftlich konnten nicht gelesen werden",
+  "@attentionCustomerKindsUnread": {
+    "description": "A row of What needs you: the customers whose kind nobody has said could not be read; a tap reads them again: attentionCustomerKindsUnread"
+  },
   "attentionDecide": "Entscheiden: {subject}",
   "@attentionDecide": {
     "description": "#2326: attentionDecide"
@@ -1282,7 +1286,7 @@
       }
     }
   },
-  "attentionUnreadMoney": "{part, select, customerKinds{Die Kunden ohne Angabe privat oder geschäftlich konnten nicht gelesen werden} linkedInvoices{Die Rechnungen verbundener Betriebe konnten nicht gelesen werden} purchaseApprovals{Die zu entscheidenden Einkaufsbelege konnten nicht gelesen werden} settlementReviews{Die zur Prüfung zurückgehaltenen Abrechnungen konnten nicht gelesen werden} eInvoiceInbox{Die eingegangenen Lieferanten-E-Rechnungen konnten nicht gelesen werden} bankLines{Die zuzuordnenden Kontobewegungen konnten nicht gelesen werden} vatReturns{Die Umsatzsteuererklärungen konnten nicht gelesen werden} openClassPlaces{Die offenen Kursplätze konnten nicht gelesen werden} accountingConnections{Die Buchhaltungsverbindungen konnten nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
+  "attentionUnreadMoney": "{part, select, linkedInvoices{Die Rechnungen verbundener Betriebe konnten nicht gelesen werden} purchaseApprovals{Die zu entscheidenden Einkaufsbelege konnten nicht gelesen werden} settlementReviews{Die zur Prüfung zurückgehaltenen Abrechnungen konnten nicht gelesen werden} eInvoiceInbox{Die eingegangenen Lieferanten-E-Rechnungen konnten nicht gelesen werden} bankLines{Die zuzuordnenden Kontobewegungen konnten nicht gelesen werden} vatReturns{Die Umsatzsteuererklärungen konnten nicht gelesen werden} openClassPlaces{Die offenen Kursplätze konnten nicht gelesen werden} accountingConnections{Die Buchhaltungsverbindungen konnten nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },

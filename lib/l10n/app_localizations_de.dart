@@ -2562,6 +2562,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get attentionCustomerKindsUnread =>
+      'Die Kunden ohne Angabe privat oder geschäftlich konnten nicht gelesen werden';
+
+  @override
   String attentionDecide(String subject) {
     return 'Entscheiden: $subject';
   }
@@ -3172,7 +3176,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String attentionUnreadMoney(String part) {
     String _temp0 = intl.Intl.selectLogic(part, {
-      'customerKinds': 'Die Kunden ohne Angabe privat oder geschäftlich konnten nicht gelesen werden',
       'linkedInvoices':
           'Die Rechnungen verbundener Betriebe konnten nicht gelesen werden',
       'purchaseApprovals':

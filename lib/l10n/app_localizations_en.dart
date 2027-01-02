@@ -2538,6 +2538,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get attentionCustomerKindsUnread =>
+      'The customers without a stated kind could not be read';
+
+  @override
   String attentionDecide(String subject) {
     return 'Decide: $subject';
   }
@@ -3143,7 +3147,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String attentionUnreadMoney(String part) {
     String _temp0 = intl.Intl.selectLogic(part, {
-      'customerKinds': 'The customers without a stated kind could not be read',
       'linkedInvoices': 'The invoices of linked businesses could not be read',
       'purchaseApprovals': 'The purchase documents to decide could not be read',
       'settlementReviews':
