@@ -9,6 +9,26 @@ import 'package:flutter_test/flutter_test.dart';
 
 const _apple = 'Release train (alpha): 1 leg(s) failed — apple';
 
+/// What the release train writes about one failed job, by its own lines. [gh] answers in place of gh.
+String _leg(String gh) {
+  final dir = Directory.systemTemp.createTempSync('failed-leg');
+  addTearDown(() => dir.deleteSync(recursive: true));
+  File('${dir.path}/gh').writeAsStringSync('#!/usr/bin/env bash\n$gh');
+  File('${dir.path}/sleep').writeAsStringSync('#!/usr/bin/env bash\n');
+  Process.runSync('chmod', ['+x', '${dir.path}/gh', '${dir.path}/sleep']);
+  final train = File('.github/workflows/release-train.yml').readAsStringSync();
+  final ask = RegExp(r'^ *raw=.*$', multiLine: true).firstMatch(train)![0]!;
+  final from = train.indexOf('log=""');
+  final lines = train.substring(from, train.indexOf('done < <(jq', from)).replaceAll('report.md', '"\$REPORT"');
+  final r = Process.runSync('bash', ['-c', 'set -euo pipefail\njob_id=7\n$ask\n$lines'], environment: {
+    'PATH': '${dir.path}:${Platform.environment['PATH']}',
+    'GITHUB_REPOSITORY': 'o/r',
+    'REPORT': '${dir.path}/report.md',
+  });
+  expect(r.exitCode, 0, reason: '${r.stderr}');
+  return File('${dir.path}/report.md').readAsStringSync();
+}
+
 /// Runs the cause script with [log] on its input.
 String _cause(String log) {
   final dir = Directory.systemTemp.createTempSync('failure-cause');
@@ -61,6 +81,23 @@ void main() {
       '##[error]version code 12 was already used\n[!] red\n',
     );
     expect(_cause('2026-12-01T10:00:00.1234567Z all quiet\n'), isEmpty);
+  });
+
+  test('the report has the lines of the log, whether gh holds back colours or is older', () {
+    const log = r"printf '2026-12-01T10:00:00.1234567Z \033[31m##[error]version code 12 was already used\033[0m\n'";
+    const option = '--allow-escape-sequences';
+    final newer = _leg('case "\$*" in *--help*) echo "  $option[=true|false]" ;; *$option*) $log ;; *) exit 1 ;; esac\n');
+    final older = _leg('case "\$*" in *--help*) ;; *$option*) exit 1 ;; */logs*) $log ;; esac\n');
+    for (final report in [newer, older]) {
+      expect(report, contains('version code 12 was already used'));
+      expect(report, isNot(contains('could not be read')));
+    }
+  });
+
+  test('a log that could not be read is named, also beside the notes of the job', () {
+    expect(_leg('exit 1\n'), contains('The log could not be read'));
+    final noted = _leg('case "\$*" in */annotations*) echo "failure: the upload was refused" ;; *) exit 1 ;; esac\n');
+    expect(noted, allOf(contains('The log could not be read'), contains('failure: the upload was refused')));
   });
 
   test('a second failure of the same leg comments on the open issue', () {

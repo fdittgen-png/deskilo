@@ -7187,7 +7187,7 @@ abstract class AppLocalizations {
   /// #5136 4a Dialog text: what taking money in as a customer's payment does.
   ///
   /// In en, this message translates to:
-  /// **'The money is recorded as this customer\'s payment, with no invoice yet. It then waits in Invoices, To do, where it is assigned to one invoice or several.'**
+  /// **'The money is recorded as this customer\'s payment, with no invoice yet. It stands as credit on the customer\'s page. As soon as the customer has an open invoice, Invoices, To do, asks you to match it.'**
   String get bankPayerBody;
 
   /// #5136 4a Dialog button: record the payment.
@@ -79141,6 +79141,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Public holidays'**
   String get publicHolidaysSheetTitle;
+
+  /// the arrow beside the year of the public holidays that goes to the next year
+  ///
+  /// In en, this message translates to:
+  /// **'Next year'**
+  String get publicHolidaysYearAfter;
+
+  /// the arrow beside the year of the public holidays that goes to the year before
+  ///
+  /// In en, this message translates to:
+  /// **'Previous year'**
+  String get publicHolidaysYearBefore;
 
   /// Public profile editor or preview: Select only facts you can confirm. An unselected item means no information is published about it.
   ///

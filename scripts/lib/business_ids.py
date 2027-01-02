@@ -33,11 +33,12 @@ def ids(values):
 
 
 class Strangers:
-    """The ids of the server [db] that a copy may not hold: every business but the [rooms] of the copy, every account but the [owner]."""
+    """The ids of the server [db] that a copy may not hold: every business but the [rooms] of the copy, every account but
+    the [own] ones: the owner's, and those of made-up people."""
 
-    def __init__(self, db, rooms, owner):
+    def __init__(self, db, rooms, own):
         self.businesses = set(db.ask(f'select id from public.workspaces where id <> all({ids(rooms)});'))
-        self.accounts = set(db.ask('select id from auth.users;')) - {owner}
+        self.accounts = set(db.ask('select id from auth.users;')) - set(own)
 
     def among(self, held):
         """What the ids [held] name of this server, in words."""

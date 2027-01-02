@@ -56,13 +56,23 @@ void _commit(String message) {
 }
 
 /// Batch 1 is squashed into master and batch 2 holds one item. In the next
-/// [late] pushes to batch 2 another item arrives there first.
-void _repositories({required int late}) {
+/// [late] pushes to batch 2 another item arrives there first. The web app of
+/// master asks for version 2, and the server answers [server].
+void _repositories({required int late, String server = 'echo 2'}) {
   _git(['init', '-q', '--bare', _origin], at: _tmp.path);
   _git(['init', '-q', '-b', 'master', _seed], at: _tmp.path);
   _git(['remote', 'add', 'origin', _origin]);
   _write('supabase/migrations/1_a.sql', 'select 1;\n');
   _write('supabase/APPLIED.sha256', 'x  1_a.sql\n');
+  _write(
+    'lib/core/instance/schema_compatibility.dart',
+    'const int requiredSchemaVersion = 2;\n',
+  );
+  _write(
+    'lib/core/backend/backend_config.dart',
+    "  static const String referenceUrl = 'https://server.invalid';\n"
+        "  static const String referenceKey =\n      'sb_publishable_x';\n",
+  );
   _commit('base');
   _git(['checkout', '-q', '-b', 'int/v3-r1']);
   _write('supabase/migrations/2_b.sql', 'select 2;\n');
@@ -81,7 +91,12 @@ void _repositories({required int late}) {
 
   final bin = '${_tmp.path}/bin';
   _script('$bin/supabase', 'exit 0\n');
-  _script('$bin/gh', '[ "\$1" = pr ] && echo "MERGED $head"; exit 0\n');
+  _script('$bin/curl', '$server\n');
+  _script(
+    '$bin/gh',
+    'echo "\$*" >> "${_tmp.path}/asked"\n'
+        '[ "\$1" = pr ] && echo "MERGED $head"; exit 0\n',
+  );
   _script('$bin/dart', 'echo "x  2_b.sql" >> supabase/APPLIED.sha256\n');
   File('${_tmp.path}/late').writeAsStringSync('$late');
   _script('${_tmp.path}/main/.git/hooks/pre-push', '''
@@ -99,6 +114,11 @@ ProcessResult _afterMerge() => Process.runSync('bash', [
   '1',
   '9',
 ], environment: _env);
+
+/// Whether the web app was sent off, and with the commit that was compared.
+bool _published() => File('${_tmp.path}/asked').readAsStringSync().contains(
+  'workflow run web.yml -f ref=${_git(['rev-parse', 'master'])} ',
+);
 
 String _onNext(String path) => _git(['show', '$_next:$path'], at: _origin);
 
@@ -128,6 +148,31 @@ void main() {
     expect(_onNext('late1.txt'), 'late');
     expect(_onNext('lib/next.txt'), 'an item of batch 2');
   });
+
+  test('the web app is published when the server has the version it asks for', () {
+    _repositories(late: 0);
+    final r = _afterMerge();
+    expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
+    expect(_published(), isTrue);
+  });
+
+  for (final (what, server) in [
+    ('has an older database', 'echo 1'),
+    ('has a newer database', 'echo 3'),
+    ('does not answer', 'exit 22'),
+    ('answers with something else', 'echo "{}"'),
+  ]) {
+    test('the web app is not published when the server $what; the rest of '
+        'the work is done', () {
+      _repositories(late: 0, server: server);
+      final r = _afterMerge();
+      expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
+      expect('${r.stdout}', contains('WEB APP NOT PUBLISHED'));
+      expect('${r.stdout}', contains('AFTER_MERGE 1 DONE'));
+      expect(_published(), isFalse);
+      expect(_linked(), isTrue);
+    });
+  }
 
   test('a step that stays undone after three tries is named, and the script '
       'does not say it is done', () {

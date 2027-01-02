@@ -15,6 +15,7 @@ from lib.business_copy import COLUMNS, CannotLook, as_data, fingerprint, lists, 
 from lib.business_ids import Strangers, as_written, ids_in
 from lib.business_manifest import whole
 from lib.business_move_files import files_fit, said_missing, service_for, whole_files, without_file
+from lib.business_move_people import problems, read
 
 # So many rows go into one question, and so many bytes are a manifest: one million, and 300 for each file of the business.
 ROWS, MANIFEST = 5000, 64_000_000
@@ -71,6 +72,8 @@ class Copy:
         whole_files(self.folder, self.held, regular)
         # What the values are is known once the server has said it: see fits_catalogue.
         self.tables = {}
+        # The old sign-ins of made-up people and their new ones: see business_move_people.py.
+        self.people = {}
 
     def _manifest(self):
         """The manifest, if each of its parts is of the kind it has to be and its fingerprint is that of its columns."""
@@ -244,14 +247,15 @@ def room(there):
 
 def strangers(db, copy, owner):
     """What the copy, as it came and before anything of it is changed, names of this server that is not its own."""
-    here = Strangers(db, copy.manifest['businesses'], owner)
+    # A made-up person may have kept the id of their sign-in; any other new id has no business in a copy.
+    here = Strangers(db, copy.manifest['businesses'], {owner, *(new for old, new in copy.people.items() if old == new)})
     return sorted({f'{place} {said}' for place, held in copy.named() for said in here.among(held)})
 
 
 def inside(db, copy, owner):
     """What the server says to the rows of the copy: room, ids and names. Returns what is missing and what is good to know."""
     rows = lambda sql: [json.loads(line) for line in db.ask(sql)]
-    missing, notes = [*strangers(db, copy, owner), *room(rows(ROOM)[0])], []
+    missing, notes = [*strangers(db, copy, owner), *problems(db, copy, owner), *room(rows(ROOM)[0])], []
     same = counted(db, taken(copy, rows(INDEXES)))
     if 'workspaces (id)' in same:
         # Every other id is taken as well then; one line says it.
@@ -287,9 +291,10 @@ def asked(db, copy, owner):
     return missing, notes, there
 
 
-def look(db, path, owner):
+def look(db, path, owner, people=None):
     """Compares the copy with the server and prints what is missing. Returns the exit: 0 fits, 1 does not."""
     copy = Copy(path, lists())
+    copy.people = read(people)
     service = service_for(copy.held)
     missing, notes, _ = asked(db, copy, owner)
     if service:

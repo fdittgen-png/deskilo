@@ -1035,7 +1035,7 @@ Un abono de tarjetas con la comisión que el banco retuvo:
 - **El IVA de un gasto, y cuándo es mejor una factura.** Si el documento del banco lleva IVA y su negocio trabaja con IVA, elija el tipo en **IVA** antes de contabilizar: la parte deducible cuenta como IVA soportado. Si un proveedor le envía una factura por ese dinero, use **Registrar la factura del proveedor** en lugar de contabilizar un gasto, para que la propia factura esté en los libros.
 - **Una segunda persona para un gasto.** A partir del importe del ajuste **Una sola persona puede aprobar una factura de menos de** otra persona debe aprobar un gasto o una comisión, salvo que usted sea la única que puede hacerlo; con 0 son todos los gastos. DesKilo no contabiliza nada y lo dice. Toque **Registrar la factura del proveedor**: una factura puede esperar su aprobación. Sin la comisión, las facturas de un abono de tarjetas se pueden pagar en parte.
 - Una factura se paga desde un movimiento en la fecha valor del banco, por transferencia, y solo por un importe que la factura aún debe.
-- El número de movimientos por asignar no cuenta el pago de un cliente: cuenta en Facturas, **Pendiente**, hasta que se asigna.
+- El número de movimientos por asignar no cuenta el pago de un cliente: figura como saldo a favor en la página del cliente, y Facturas, **Pendiente**, le pide que lo asigne en cuanto el cliente tenga una factura abierta.
 - Una liquidación marcada como recibida no registra nada en los libros: los pagos que contiene y la propia liquidación se registran desde el informe del proveedor. Una liquidación llega por un solo movimiento.
 - Un movimiento apartado tampoco registra nada: ni gasto, ni traspaso entre cuentas. Solo sale de los movimientos por asignar. **Por aclarar** es la excepción: el movimiento sigue pendiente. Una comisión bancaria se contabiliza como gasto y no se aparta. La que apartó antes como **Comisión bancaria** conserva ese nombre; para llevarla a los libros, ábrala de nuevo con **Reabrir** y contabilice el gasto.
 - **Reabrir** vuelve a abrir la llegada de una liquidación o un movimiento apartado, con un motivo que queda registrado.
@@ -2428,7 +2428,7 @@ Viene de otro programa y quiere tener aquí sus clientes, sus proveedores y sus 
 
 Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Todo lo relativo a artículos y existencias se alcanza allí, y solo allí se configura. Sus páginas de cada día están directamente bajo su nombre; **Informes** reúne el valor de las existencias y el informe de caducidad, y **Configuración** las ubicaciones, las unidades de manipulación, los grupos de artículos y los ajustes de existencias.
 
-- **Existencias** muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta. La página tiene dos pestañas, **En existencias** y **Movimientos**. **Movimientos** es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.
+- **Existencias** muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta. Las entregas de un artículo sin código de lote cuentan juntas en su ubicación. La página tiene dos pestañas, **En existencias** y **Movimientos**. **Movimientos** es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.
 - **Traslados** muestra la mercancía que está en camino entre dos sedes; desde allí mueve mercancía, recibe lo que llegó y retira mercancía.
 - **Artículos** es el registro de artículos: los ajustes de existencias de cada uno, sus variantes y sus artículos de proveedor.
 - **Ubicaciones** reúne los sitios, zonas, estantes y cajones con sus direcciones.
@@ -3303,7 +3303,7 @@ Emite y reclama las facturas de todo el espacio y quiere saber por dónde empeza
 
 1. Abra [Facturación](app:/invoices).
 2. Lea **Por cobrar**: lo que está **Vencido** y lo que está **Aún no vencido**.
-3. Avance por **Pendiente**: cada entrada se abre con **Ver**, hasta que dice **Todo está al día.**
+3. Avance por **Pendiente**: cada entrada tiene un botón que abre su trabajo, hasta que dice **Todo está al día.**
 4. Debajo, lea los clientes y sus facturas; pulse **Nueva** para una sola factura y **Más** para las demás herramientas.
 
 **Conviene saber**

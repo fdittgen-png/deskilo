@@ -5002,7 +5002,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankPayerBody =>
-      'The money is recorded as this customer\'s payment, with no invoice yet. It then waits in Invoices, To do, where it is assigned to one invoice or several.';
+      'The money is recorded as this customer\'s payment, with no invoice yet. It stands as credit on the customer\'s page. As soon as the customer has an open invoice, Invoices, To do, asks you to match it.';
 
   @override
   String get bankPayerConfirm => 'Record the payment';
@@ -52534,6 +52534,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publicHolidaysSheetTitle => 'Public holidays';
+
+  @override
+  String get publicHolidaysYearAfter => 'Next year';
+
+  @override
+  String get publicHolidaysYearBefore => 'Previous year';
 
   @override
   String get publicPageFactsHelp =>

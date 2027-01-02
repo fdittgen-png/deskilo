@@ -3736,7 +3736,7 @@ Un versement de cartes avec les frais que la banque a retenus :
 - **La TVA d'une charge, et quand une facture vaut mieux.** Si le document de la banque porte de la TVA et que votre entreprise travaille avec la TVA, choisissez le taux sous **TVA** avant de comptabiliser : la part récupérable compte comme TVA déductible. Si un fournisseur vous envoie une facture pour cet argent, utilisez **Saisir la facture du fournisseur** au lieu de comptabiliser une charge, afin que la facture elle-même soit dans les livres.
 - **Une deuxième personne pour une charge.** À partir du montant du réglage **Une seule personne peut approuver une facture de moins de**, une autre personne doit approuver une charge ou des frais, sauf si vous êtes la seule à pouvoir le faire ; à 0, ce sont toutes les charges. DesKilo ne comptabilise alors rien et le dit. Touchez **Saisir la facture du fournisseur** : une facture peut attendre son approbation. Sans les frais, les factures d'un versement de cartes peuvent tout de même être payées en partie.
 - Une facture est payée depuis un mouvement à la date de valeur de la banque, par virement, et seulement pour un montant qu'elle doit encore.
-- Le nombre de mouvements à affecter ne compte pas le paiement d'un client : il compte dans Factures, **À faire**, jusqu'à son affectation.
+- Le nombre de mouvements à affecter ne compte pas le paiement d'un client : il figure comme avoir sur la page du client, et Factures, **À faire**, vous demande de l'affecter dès que le client a une facture ouverte.
 - Un versement marqué arrivé n'inscrit rien dans les livres : les paiements qu'il porte et le versement lui-même sont enregistrés depuis le relevé du prestataire. Un versement arrive par un seul mouvement.
 - Un mouvement mis de côté n'inscrit rien non plus : ni dépense, ni virement entre comptes. Il quitte seulement les mouvements à affecter. **À éclaircir** est l'exception : le mouvement reste à faire. Des frais bancaires sont comptabilisés en charge et non mis de côté. Ceux que vous avez mis de côté auparavant comme **Frais bancaires** gardent ce nom ; pour les avoir dans les livres, rouvrez-les avec **Rouvrir** et comptabilisez la charge.
 - **Rouvrir** rouvre l'arrivée d'un versement ou un mouvement mis de côté, avec une raison qui reste consignée.
@@ -5129,7 +5129,7 @@ Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fourni
 
 Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qui touche aux articles et au stock s'y trouve, et ne se règle que là. Ses pages de tous les jours sont directement sous son nom ; **Rapports** réunit la valeur du stock et le rapport de péremption, et **Paramétrage** les emplacements, les unités de manutention, les groupes d'articles et les réglages du stock.
 
-- **Stock** montre ce qui est en stock par article, variante, lot et emplacement, avec la quantité exacte. La page a deux onglets, **En stock** et **Mouvements**. **Mouvements** est le journal de chaque mouvement ; ouvrez-en un pour voir ce qui a bougé, tel que stocké et tel que saisi.
+- **Stock** montre ce qui est en stock par article, variante, lot et emplacement, avec la quantité exacte. Les livraisons d'un article sans code de lot comptent ensemble à leur emplacement. La page a deux onglets, **En stock** et **Mouvements**. **Mouvements** est le journal de chaque mouvement ; ouvrez-en un pour voir ce qui a bougé, tel que stocké et tel que saisi.
 - **Transferts** montre les marchandises en route entre deux sites ; c'est là que vous déplacez des marchandises, réceptionnez ce qui est arrivé et sortez des marchandises.
 - **Articles** est le registre des articles : les réglages de stock de chacun, ses variantes et ses articles fournisseur.
 - **Emplacements** réunit les sites, zones, étagères et bacs avec leurs adresses.
@@ -6004,7 +6004,7 @@ Vous émettez et relancez les factures de tout l'espace et voulez savoir par où
 
 1. Ouvrez [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Lisez **À recevoir** : ce qui est **En retard** et ce qui est **Pas encore échu**.
-3. Avancez dans **À faire** : chaque entrée s'ouvre avec **Voir**, jusqu'à ce qu'elle indique **Tout est à jour.**
+3. Avancez dans **À faire** : chaque entrée a un bouton qui ouvre son travail, jusqu'à ce qu'elle indique **Tout est à jour.**
 4. En dessous, lisez les clients et leurs factures ; touchez **Nouvelle** pour une seule facture et **Plus** pour les autres outils.
 
 **Bon à savoir**
@@ -10468,7 +10468,7 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 
 1. Ouvrez [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Lisez **À recevoir** : ce qui est **En retard**, ce qui est **Pas encore échu**, et ce qui a été **Facturé en** et **Encaissé en** ce mois-ci.
-3. Avancez dans **À faire** : chaque entrée dit quoi faire, pour combien, et s'ouvre avec **Voir**. Quand il ne reste rien, elle indique **Tout est à jour.**
+3. Avancez dans **À faire** : chaque entrée dit quoi faire, pour combien, et a un bouton qui l'ouvre. Quand il ne reste rien, elle indique **Tout est à jour.**
 4. En dessous, choisissez **Ouvertes**, **En retard**, **À confirmer**, **Payées** ou **Avoirs**, et lisez la liste par **Clients** ou par **Factures**. **Rechercher** trouve un client ou un numéro.
 5. Touchez **Nouvelle** pour une seule facture, et **Plus** pour **Factures payées et closes**, **Mes propres factures**, **Registre des factures**, **Modèle PDF des factures** et **Comment fonctionne la facturation**.
 
@@ -10506,7 +10506,7 @@ Le mois qui vient de s'achever a des clients encore à facturer, et vous les fac
 
 **Étapes**
 
-1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), trouvez **Facturer** et le mois dans **À faire**, et touchez **Voir**.
+1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), trouvez **Facturer** et le mois dans **À faire**, et touchez le bouton de ce mois, par exemple **Vérifier avril 2027**.
 2. Lisez la liste : chaque client qui a quelque chose à facturer est coché, avec son montant. **Tous** coche ou décoche tout ensemble.
 3. Un client marqué **À compléter** dit ce qui manque. Touchez **Compléter**, complétez, puis revenez : le client est relu.
 4. Touchez **Émettre** avec le nombre et le montant.
@@ -10797,7 +10797,7 @@ Dans votre espace, les relances se partagent à la main, et certaines sont dues.
 
 **Étapes**
 
-1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), trouvez **Partager les relances à la main** dans **À faire** et touchez **Voir**.
+1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), trouvez **Partager les relances à la main** dans **À faire** et touchez **Partager les relances**.
 2. Chaque ligne nomme le client, le montant et le retard, avec son niveau (Relance 1, …). **Aperçu** montre la lettre.
 3. Touchez **Partager** sur une ligne et envoyez la lettre comme vous le souhaitez ; le bouton sous la liste partage la suivante.
 4. Quand le client a une adresse e-mail, **Envoyer par e-mail** l'envoie ; un bouton à la fin envoie par e-mail chaque ligne qui a une adresse.
@@ -10836,7 +10836,7 @@ Un paiement est déjà sur le compte du client, par exemple depuis le relevé ba
 
 **Étapes**
 
-1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), trouvez **Rapprocher des paiements** dans **À faire** et touchez **Voir**, puis **Rapprocher** sur le client.
+1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), trouvez **Rapprocher des paiements** dans **À faire** et touchez **Rapprocher des paiements**, puis **Rapprocher** sur le client.
 2. **Paiements à rapprocher** montre chaque paiement reçu avec les factures qu'il peut payer ; **Même montant** marque celle qui correspond.
 3. Touchez cette facture pour la rapprocher, ou **Affecter aux factures** pour répartir un paiement sur plusieurs.
 4. Dans **Affecter aux factures**, cochez les factures et vérifiez les montants ; la plus ancienne est payée d'abord. Touchez **Affecter aux factures** pour confirmer.
@@ -10872,7 +10872,7 @@ L'entreprise doit de l'argent à un client sur un avoir, et vous enregistrez qu'
 
 **Étapes**
 
-1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), trouvez **Rembourser les avoirs** dans **À faire** et touchez **Voir**.
+1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), trouvez **Rembourser les avoirs** dans **À faire** et touchez **Rembourser les avoirs**.
 2. Touchez le client, puis l'avoir : il indique **Remboursement dû** et **L’entreprise doit ce remboursement**.
 3. Touchez **Rembourser**, vérifiez le montant, le jour et le mode, puis touchez **Rembourser**. [Rembourser un avoir au client](#rembourser-un-avoir-au-client) explique le formulaire.
 

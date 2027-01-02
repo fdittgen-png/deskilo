@@ -3736,7 +3736,7 @@ Eine Kartenauszahlung mit der Gebühr, die die Bank einbehalten hat:
 - **Umsatzsteuer auf Kosten, und wann eine Rechnung besser ist.** Weist der Beleg der Bank Umsatzsteuer aus und arbeitet Ihr Unternehmen mit Umsatzsteuer, wählen Sie vor dem Buchen den Satz unter **Umsatzsteuer**: Der abziehbare Teil zählt als Vorsteuer. Schickt Ihnen ein Lieferant eine Rechnung über das Geld, nehmen Sie **Lieferantenrechnung erfassen**, statt Kosten zu buchen, damit die Rechnung selbst in den Büchern steht.
 - **Eine zweite Person für Kosten.** Ab dem Betrag der Einstellung **Eine Person darf Rechnungen allein genehmigen unter** muss eine andere Person Kosten oder eine Gebühr genehmigen, außer Sie sind die einzige, die es kann; bei 0 sind das alle Kosten. DesKilo bucht dann nichts und sagt es. Tippen Sie auf **Lieferantenrechnung erfassen**: Eine Rechnung kann auf ihre Genehmigung warten. Ohne die Gebühr lassen sich die Rechnungen einer Kartenauszahlung trotzdem teilweise bezahlen.
 - Eine Rechnung wird aus einer Bewegung mit dem Valutadatum der Bank per Überweisung bezahlt, und nur für einen Betrag, den die Rechnung noch schuldet.
-- Die Zahl der noch zuzuordnenden Bewegungen lässt die Zahlung eines Kunden aus: Sie zählt in Rechnungen unter **Zu tun**, bis sie zugeordnet ist.
+- Die Zahl der noch zuzuordnenden Bewegungen lässt die Zahlung eines Kunden aus: Sie steht als Guthaben auf der Seite des Kunden, und Rechnungen fordert Sie unter **Zu tun** auf, sie zuzuordnen, sobald der Kunde eine offene Rechnung hat.
 - Eine als eingegangen markierte Auszahlung trägt nichts in die Bücher ein: Die enthaltenen Zahlungen und die Auszahlung selbst werden aus der Abrechnung des Anbieters erfasst. Eine Auszahlung geht über eine einzige Bewegung ein.
 - Auch eine beiseitegelegte Bewegung trägt nichts ein: keine Ausgabe, keinen Übertrag zwischen Konten. Sie verlässt nur die noch zuzuordnenden Bewegungen. **Zu klären** ist die Ausnahme: Die Bewegung bleibt zu tun. Eine Bankgebühr wird als Kosten gebucht und nicht beiseitegelegt. Eine früher als **Bankgebühr** beiseitegelegte behält diesen Namen; soll sie in die Bücher, öffnen Sie sie mit **Wieder öffnen** und buchen Sie die Kosten.
 - **Wieder öffnen** öffnet den Eingang einer Auszahlung oder eine beiseitegelegte Bewegung wieder, mit einem Grund, der festgehalten bleibt.
@@ -5129,7 +5129,7 @@ Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren
 
 Öffnen Sie **Lager** im Menü, direkt unter **Einkäufe und Lieferanten**. Alles zu Artikeln und Beständen erreichen Sie dort, und nur dort wird es eingerichtet. Ihre Seiten des Alltags stehen direkt unter ihrem Namen; **Berichte** enthält den Lagerwert und den Verfallsbericht, **Einrichtung** die Lagerorte, die Packeinheiten, die Artikelgruppen und die Lagereinstellungen.
 
-- **Lager** zeigt, was nach Artikel, Variante, Charge und Lagerort vorrätig ist, mit der genauen Menge. Die Seite hat zwei Reiter, **Bestand** und **Bewegungen**. **Bewegungen** ist das Protokoll jeder Bewegung; öffnen Sie eine, um zu sehen, was sich bewegt hat, wie gespeichert und wie eingegeben.
+- **Lager** zeigt, was nach Artikel, Variante, Charge und Lagerort vorrätig ist, mit der genauen Menge. Lieferungen eines Artikels ohne Chargencode zählen an ihrem Lagerort zusammen. Die Seite hat zwei Reiter, **Bestand** und **Bewegungen**. **Bewegungen** ist das Protokoll jeder Bewegung; öffnen Sie eine, um zu sehen, was sich bewegt hat, wie gespeichert und wie eingegeben.
 - **Umlagerungen** zeigt die Ware, die zwischen zwei Standorten unterwegs ist; hier lagern Sie Ware um, empfangen, was angekommen ist, und entnehmen Ware.
 - **Artikel** ist das Artikelregister: die Lagereinstellungen jedes Artikels, seine Varianten und seine Lieferantenartikel.
 - **Lagerorte** enthält die Standorte, Zonen, Regale und Fächer mit ihren Adressen.
@@ -6004,7 +6004,7 @@ Sie stellen die Rechnungen des ganzen Arbeitsbereichs aus, mahnen sie und möcht
 
 1. Öffnen Sie die [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Lesen Sie **Offen an Sie**: was **Überfällig** und was **Noch nicht fällig** ist.
-3. Arbeiten Sie **Zu tun** ab: Jeder Eintrag öffnet sich mit **Ansehen**, bis dort **Alles ist erledigt.** steht.
+3. Arbeiten Sie **Zu tun** ab: Jeder Eintrag hat eine Schaltfläche, die seine Arbeit öffnet, bis dort **Alles ist erledigt.** steht.
 4. Lesen Sie darunter die Kunden und ihre Rechnungen; tippen Sie auf **Neu** für eine einzelne Rechnung und auf **Mehr** für die anderen Werkzeuge.
 
 **Gut zu wissen**
@@ -10468,7 +10468,7 @@ Sie öffnen die Rechnungsstellung und sehen, was Ihnen geschuldet wird, was als 
 
 1. Öffnen Sie die [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Lesen Sie **Offen an Sie**: was **Überfällig** ist, was **Noch nicht fällig** ist, und die Zahlen **Berechnet im** und **Eingegangen im** dieses Monats.
-3. Arbeiten Sie **Zu tun** ab: Jeder Eintrag sagt, was zu tun ist und für wie viele, und öffnet sich mit **Ansehen**. Ist nichts mehr übrig, steht dort **Alles ist erledigt.**
+3. Arbeiten Sie **Zu tun** ab: Jeder Eintrag sagt, was zu tun ist und für wie viele, und hat eine Schaltfläche, die ihn öffnet. Ist nichts mehr übrig, steht dort **Alles ist erledigt.**
 4. Wählen Sie darunter **Offen**, **Überfällig**, **Zu bestätigen**, **Bezahlt** oder **Gutschriften**, und lesen Sie die Liste nach **Kunden** oder nach **Rechnungen**. **Suchen** findet einen Kunden oder eine Nummer.
 5. Tippen Sie auf **Neu** für eine einzelne Rechnung und auf **Mehr** für **Bezahlte und abgeschlossene Rechnungen**, **Meine eigenen Rechnungen**, **Rechnungsregister**, **PDF-Vorlage der Rechnung** und **So funktioniert die Abrechnung**.
 
@@ -10506,7 +10506,7 @@ Im gerade beendeten Monat sind noch Kunden abzurechnen, und Sie stellen ihre Rec
 
 **Schritte**
 
-1. Suchen Sie in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) unter **Zu tun** den Eintrag mit dem Monat (zum Beispiel „April abrechnen“) und tippen Sie auf **Ansehen**.
+1. Suchen Sie in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) unter **Zu tun** den Eintrag mit dem Monat (zum Beispiel „April abrechnen“) und tippen Sie auf die Schaltfläche dieses Monats, zum Beispiel **April 2027 prüfen**.
 2. Lesen Sie die Liste: Jeder Kunde mit etwas abzurechnen ist angehakt, mit seinem Betrag. **Alle** hakt alle zusammen an oder ab.
 3. Ein Kunde mit **Muss ergänzt werden** sagt, was fehlt. Tippen Sie auf **Ergänzen**, vervollständigen Sie es und kehren Sie zurück: Der Kunde wird neu gelesen.
 4. Tippen Sie auf die Schaltfläche zum Ausstellen mit Anzahl und Betrag.
@@ -10797,7 +10797,7 @@ In Ihrem Raum werden Mahnungen von Hand geteilt, und einige sind fällig.
 
 **Schritte**
 
-1. Suchen Sie in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) unter **Zu tun** **Mahnungen von Hand teilen** und tippen Sie auf **Ansehen**.
+1. Suchen Sie in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) unter **Zu tun** **Mahnungen von Hand teilen** und tippen Sie auf **Mahnungen teilen**.
 2. Jede Zeile nennt den Kunden, den Betrag und den Verzug, mit ihrer Stufe (Mahnung 1, …). **Vorschau** zeigt das Schreiben.
 3. Tippen Sie in einer Zeile auf **Teilen** und senden Sie das Schreiben auf dem Weg Ihrer Wahl; die Schaltfläche unter der Liste teilt die nächste.
 4. Hat der Kunde eine E-Mail-Adresse, sendet **Per E-Mail senden** sie; eine Schaltfläche am Ende sendet jede Zeile mit Adresse per E-Mail.
@@ -10836,7 +10836,7 @@ Eine Zahlung steht schon auf dem Konto des Kunden, zum Beispiel aus dem Kontoaus
 
 **Schritte**
 
-1. Suchen Sie in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) unter **Zu tun** **Zahlungen zuordnen**, tippen Sie auf **Ansehen** und dann beim Kunden auf **Zuordnen**.
+1. Suchen Sie in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) unter **Zu tun** **Zahlungen zuordnen**, tippen Sie auf **Zahlungen zuordnen** und dann beim Kunden auf **Zuordnen**.
 2. **Zahlungen zuordnen** zeigt jede eingegangene Zahlung mit den Rechnungen, die sie bezahlen kann; **Gleicher Betrag** kennzeichnet die passende.
 3. Tippen Sie auf diese Rechnung, um sie zuzuordnen, oder auf **Rechnungen zuordnen**, um eine Zahlung auf mehrere zu verteilen.
 4. Haken Sie in **Rechnungen zuordnen** die Rechnungen an und prüfen Sie die Beträge; die älteste wird zuerst bezahlt. Tippen Sie zur Bestätigung auf **Rechnungen zuordnen**.
@@ -10872,7 +10872,7 @@ Der Betrieb schuldet einem Kunden Geld aus einer Gutschrift, und Sie erfassen, d
 
 **Schritte**
 
-1. Suchen Sie in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) unter **Zu tun** **Erstattungen auszahlen** und tippen Sie auf **Ansehen**.
+1. Suchen Sie in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) unter **Zu tun** **Erstattungen auszahlen** und tippen Sie auf **Erstattungen auszahlen**.
 2. Tippen Sie auf den Kunden und dann auf die Gutschrift: Dort steht **Erstattung offen** und **Der Betrieb schuldet diese Erstattung**.
 3. Tippen Sie auf **Zurückzahlen**, prüfen Sie Betrag, Tag und Art, und tippen Sie dann auf **Zurückzahlen**. [Eine Gutschrift zurückzahlen](#eine-gutschrift-zurückzahlen) erklärt das Formular.
 

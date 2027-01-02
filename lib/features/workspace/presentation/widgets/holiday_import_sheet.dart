@@ -265,15 +265,14 @@ class _HolidayImportSheetState extends ConsumerState<_HolidayImportSheet> {
                 const Spacer(),
                 IconButton(
                   key: const ValueKey('holiday-import-year-previous'),
-                  tooltip: MaterialLocalizations.of(context)
-                      .previousMonthTooltip,
+                  tooltip: l10n.publicHolidaysYearBefore,
                   icon: const Icon(Icons.chevron_left),
                   onPressed: _busy ? null : () => _shiftYear(-1),
                 ),
                 Text(yearLabel, style: theme.textTheme.titleMedium),
                 IconButton(
                   key: const ValueKey('holiday-import-year-next'),
-                  tooltip: MaterialLocalizations.of(context).nextMonthTooltip,
+                  tooltip: l10n.publicHolidaysYearAfter,
                   icon: const Icon(Icons.chevron_right),
                   onPressed: _busy ? null : () => _shiftYear(1),
                 ),

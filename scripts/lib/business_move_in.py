@@ -21,6 +21,7 @@ from lib.business_copy import CannotLook, Refused, as_data, field, fingerprint, 
 from lib.business_ids import ids
 from lib.business_move_files import bring_files, in_database, service_for
 from lib.business_move_look import KEYS, ROOM, Copy, asked, room
+from lib.business_move_people import read
 from lib.business_move_proof import answered, read_back, tied, without_target
 from lib.business_move_rows import NULL, Rows
 from lib.business_move_sheet import NEW, of_in, save
@@ -82,7 +83,7 @@ def note_the_move(talk, rows, print_of_copy):
     talk.load('business_moves', ['id', 'workspace_id', 'from_server', 'from_network_id', 'copy_fingerprint', 'row_counts', 'connections'],
               [line(rows.move, r, rows.copy.manifest['server'], rows.network[r], print_of_copy, counts, connections) for r in rows.rooms])
     talk.load('record_origins', ['move_id', 'workspace_id', 'table_name', 'record_id'], (line(rows.move, room, table, value(record)) for room, table, record in rows.origins))
-    known = lambda old: (rows.owner, 'now') if old == rows.old_owner else (None, None)
+    known = lambda old: (rows.accounts[old], 'now') if old in rows.accounts else (None, None)
     talk.load('moved_people', ['move_id', 'workspace_id', 'old_user_id', 'member_id', 'new_user_id', 'confirmed_at', 'code_print'],
               (line(rows.move, room, value(old), value(member), *known(old), rows.prints.get(member)) for room, old, member in rows.people()))
     taken = talk.ask(f'select public.business_move_codes_problem({ids(rows.rooms)});')[0]
@@ -182,10 +183,11 @@ def files_first(db, copy, owner, print_of_copy):
     return bring_files(db, service, copy, done)
 
 
-def bring(db, path, owner):
+def bring(db, path, owner, people=None):
     """Writes the copy into the server, or compares it when it is there already. Returns the exit."""
     start = time.monotonic()
     copy = Copy(path, lists())
+    copy.people = read(people)
     print_of_copy = fingerprint(copy.manifest)
     if copy.manifest['move'] and not finished(db, copy, print_of_copy):
         place_free(db, copy.manifest)
@@ -237,7 +239,7 @@ def bring(db, path, owner):
     if copy.held:
         print(f'{len(copy.held)} file(s), each read back and compared; {brought} of them written now.')
     print('It is at rest: nobody writes to it, no job runs for it, nothing is sent in its name. The old server is as before.')
-    print(f'{len({old for _, old, _ in rows.people()} - {rows.old_owner})} person(s) come without a sign-in; {len(rows.waiting)} row(s) wait for their person.')
+    print(f'{len({old for _, old, _ in rows.people()} - set(rows.accounts))} person(s) come without a sign-in; {len(rows.waiting)} row(s) wait for their person.')
     if rows.prints:
         print('After the start each of them confirms with the own code, which they read on the old server once it has let the business go.')
     if copy.manifest['move']:
