@@ -242,25 +242,8 @@ class OrderStanding {
 /// Where [order] stands, from the server's own figures; null when there is nothing to say of it: it is not confirmed, was
 /// cancelled, takes goods back, or its delivery is in a state this app does not know. With [deliveriesOn] false nothing
 /// is said of goods.
-OrderStanding? orderStanding(CustomerOrder order, {required bool deliveriesOn}) {
-  final stands = order.status == OrderStatus.confirmed || order.status == OrderStatus.invoiced;
-  final delivery = deliveriesOn ? order.delivery : null;
-  if (!stands || !order.movesGoods || delivery?.state == OrderDeliveryState.unknown) return null;
-  final goods = delivery?.lines ?? const <OrderDeliveryLine>[];
-  if (goods.isEmpty) return OrderStanding(payment: order.payment, invoice: order.invoice);
-  final count = countGoods([
-    for (final l in goods) (lineId: l.lineId, ordered: l.ordered, delivered: l.delivered, left: l.left),
-  ], order.current?.lines ?? const []);
-  return OrderStanding(
-    delivered: count.delivered,
-    ordered: count.ordered,
-    left: count.left,
-    countsLines: count.countsLines,
-    allDelivered: order.closed != null || goods.every((l) => l.left.isZero),
-    invoice: order.invoice,
-    payment: order.payment,
-  );
-}
+OrderStanding? orderStanding(CustomerOrder order, {required bool deliveriesOn}) =>
+    orderRowStanding(CustomerOrderRow.of(order), deliveriesOn: deliveriesOn);
 
 /// How much of the goods of a quote or an order left and how much stays: pieces of one unit, or whole lines while
 /// [countsLines].

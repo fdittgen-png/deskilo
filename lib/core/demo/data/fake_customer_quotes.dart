@@ -150,6 +150,22 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
       (await quotes(workspaceId)).any((quote) => quote.status != QuoteStatus.draft);
 
   @override
+  Future<SalesListPage<CustomerQuoteRow>> quotesPage(
+    String workspaceId,
+    SalesListQuery query, {
+    Map<String, Object?>? after,
+    int limit = salesListPageSize,
+    SalesListKnown known = nothingKnown,
+    bool fresh = true,
+  }) async {
+    pagesAsked.add((query: query, after: after, limit: limit));
+    return quotePageOf(await quotes(workspaceId), query, after: after, limit: limit, known: known);
+  }
+
+  /// The questions the list asked, in their order.
+  final List<({SalesListQuery query, Map<String, Object?>? after, int limit})> pagesAsked = [];
+
+  @override
   Future<List<CustomerQuote>> quotes(String workspaceId) async {
     check('quotes');
     return [for (final q in of(workspaceId).reversed) view(workspaceId, q)];

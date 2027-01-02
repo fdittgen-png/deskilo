@@ -16,6 +16,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../domain/customer_order.dart';
 import 'order_refusals.dart';
 import 'refusal_facts.dart';
+import 'sales_list_reader.dart';
 import 'supabase_standalone_invoice_commands.dart' show setDocumentPaymentTermsRpc;
 
 /// The detail of the refusal to cancel an order whose linked buyer has its own complete or closed.
@@ -25,9 +26,32 @@ const _buyerDone = 'buyer_done';
 OrderRefusalKind _stateRefusal(String? details) => details == _buyerDone ? OrderRefusalKind.buyerDone : OrderRefusalKind.state;
 
 class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
-  const SupabaseCustomerOrderRepository(this._client);
+  SupabaseCustomerOrderRepository(this._client);
 
   final SupabaseClient _client;
+
+  /// The list, a page at a time.
+  late final _pages = SalesListReader<CustomerOrder, CustomerOrderRow>(
+    function: 'customer_orders_page_v1',
+    askPage: (params) async => SalesListPage.fromJson(
+      await _asRefusal(() => _client.rpc<Object?>('customer_orders_page_v1', params: params)),
+      key: 'orders',
+      row: CustomerOrderRow.fromJson,
+    ),
+    askWhole: (workspaceId) async => (await orders(workspaceId)).orders,
+    pageOf: orderPageOf,
+  );
+
+  @override
+  Future<SalesListPage<CustomerOrderRow>> ordersPage(
+    String workspaceId,
+    SalesListQuery query, {
+    Map<String, Object?>? after,
+    int limit = salesListPageSize,
+    SalesListKnown known = nothingKnown,
+    bool fresh = true,
+  }) =>
+      _pages.page(workspaceId, query, after: after, limit: limit, known: known, fresh: fresh);
 
   /// Asks for the counts too, so the list and its chips are one answer of the server; the kind filters both. The late
   /// filter is sent only when asked, so the call stays the one an older server answers.

@@ -13,18 +13,24 @@ import 'package:meta/meta.dart';
 
 import 'customer_quote_header.dart';
 import 'customer_quote_lines.dart';
+import 'customer_quote_row.dart';
 import 'goods_abroad.dart';
 import 'quote_conversion.dart';
 import 'quote_decision.dart';
 import 'quote_deposit.dart';
+import 'quote_totals.dart';
+import 'sales_list.dart';
 import 'standalone_invoice.dart';
 
 export 'customer_quote_header.dart';
+export 'customer_quote_row.dart';
 export 'document_handover.dart';
 export 'quote_conversion.dart';
 export 'quote_decision.dart';
 export 'quote_deposit.dart';
 export 'quote_refusal.dart';
+export 'quote_totals.dart';
+export 'sales_list.dart' hide SalesListRules, salesListPageOf;
 
 /// Where a quote stands. A quote with anything sent is never deleted.
 enum QuoteStatus {
@@ -41,31 +47,6 @@ enum QuoteStatus {
     }
     return null;
   }
-}
-
-/// The totals a sent revision froze (from the real invoice issuer's dry run): the total, VAT included, and what VAT is in
-/// it.
-@immutable
-class QuoteTotals {
-  const QuoteTotals({required this.totalCents, required this.currency, this.vatTotals = const []});
-
-  factory QuoteTotals.fromJson(JsonReader r) => QuoteTotals(
-    totalCents: r.integer('total_cents'),
-    currency: r.stringOr('currency'),
-    vatTotals: r.objects('vat_totals', (v) => InvoiceVatTotal.fromJson(v.json)),
-  );
-
-  final int totalCents;
-  final String currency;
-
-  /// The VAT per rate and category; empty when the server named none.
-  final List<InvoiceVatTotal> vatTotals;
-
-  /// Whether there is VAT in the total: not for a business that charges none, nor where the server named none.
-  bool get hasVat => vatTotals.any((t) => t.vatCents != 0);
-
-  /// The total without its VAT.
-  int get netCents => vatTotals.fold(totalCents, (left, t) => left - t.vatCents);
 }
 
 /// One revision of a quote: the working draft (editable at its version) or a
@@ -431,6 +412,17 @@ class QuoteDecisionInput {
 
 /// The server's reads and writes of customer quotes.
 abstract interface class CustomerQuoteRepository {
+  /// A page of the list of the quotes that [query] asks for; [after], [known] and [fresh] as in the list of the orders.
+  Future<SalesListPage<CustomerQuoteRow>> quotesPage(
+    String workspaceId,
+    SalesListQuery query, {
+    Map<String, Object?>? after,
+    int limit = salesListPageSize,
+    SalesListKnown known = nothingKnown,
+    bool fresh = true,
+  });
+
+  /// Every quote whole, newest first, as a server that knows no [quotesPage] answers; the app asks no other for it.
   Future<List<CustomerQuote>> quotes(String workspaceId);
 
   Future<CustomerQuote> quote(String workspaceId, String quoteId);

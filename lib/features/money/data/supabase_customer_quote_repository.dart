@@ -11,12 +11,36 @@ import '../../../core/codes/dk_code.dart';
 import '../domain/customer_quote.dart';
 import 'quote_refusals.dart';
 import 'refusal_facts.dart';
+import 'sales_list_reader.dart';
 import 'supabase_standalone_invoice_commands.dart' show setDocumentPaymentTermsRpc;
 
 class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
-  const SupabaseCustomerQuoteRepository(this._client);
+  SupabaseCustomerQuoteRepository(this._client);
 
   final SupabaseClient _client;
+
+  /// The list, a page at a time.
+  late final _pages = SalesListReader<CustomerQuote, CustomerQuoteRow>(
+    function: 'customer_quotes_page_v1',
+    askPage: (params) async => SalesListPage.fromJson(
+      await asQuoteRefusal(() => _client.rpc<Object?>('customer_quotes_page_v1', params: params)),
+      key: 'quotes',
+      row: CustomerQuoteRow.fromJson,
+    ),
+    askWhole: quotes,
+    pageOf: quotePageOf,
+  );
+
+  @override
+  Future<SalesListPage<CustomerQuoteRow>> quotesPage(
+    String workspaceId,
+    SalesListQuery query, {
+    Map<String, Object?>? after,
+    int limit = salesListPageSize,
+    SalesListKnown known = nothingKnown,
+    bool fresh = true,
+  }) =>
+      _pages.page(workspaceId, query, after: after, limit: limit, known: known, fresh: fresh);
 
   @override
   Future<List<CustomerQuote>> quotes(String workspaceId) async {

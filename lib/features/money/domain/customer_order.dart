@@ -15,6 +15,7 @@ import 'billing_customer.dart' show BillingPartyDraft;
 import 'customer_order_header.dart';
 import 'customer_order_payment.dart';
 import 'customer_order_revision.dart';
+import 'customer_order_row.dart';
 import 'customer_order_status.dart';
 import 'customer_order_type.dart';
 import 'order_closed_rest.dart';
@@ -24,6 +25,7 @@ import 'order_deposit.dart';
 import 'order_results.dart';
 import 'quote_conversion.dart';
 import 'quote_deposit.dart';
+import 'sales_list.dart';
 import 'standalone_invoice.dart';
 
 // an order's one-time customer is written with the customer form's party and checked by its rules
@@ -35,6 +37,7 @@ export 'customer_order_header.dart';
 export 'customer_order_payment.dart';
 // one revision of an order
 export 'customer_order_revision.dart';
+export 'customer_order_row.dart' hide rowTotals;
 // where orders stand: the counts of the list and the story of one order
 export 'customer_order_status.dart';
 // what kind an order is
@@ -58,6 +61,7 @@ export 'order_results.dart';
 // the line an order carries, for whoever reads an order (the Demo's orders among them)
 export 'quote_conversion.dart';
 // whether an order may be delivered in parts: what each level says, and the business's own setting
+export 'sales_list.dart' hide SalesListRules, salesListPageOf;
 export 'sales_policy.dart';
 export 'sales_policy_setting.dart';
 export 'standalone_invoice.dart' show DocumentCharge, DocumentTerms, StandaloneLine;
@@ -379,6 +383,20 @@ class OrderRefusal implements TypedRefusal {
 /// The server's reads and writes of sales orders.
 abstract interface class CustomerOrderRepository
     implements OrderShipDatesWriter, OrderPaymentRecorder, OrderDepositWork, OrderRestCloser, OrderSupplyReader {
+  /// A page of the list of the orders that [query] asks for, after the row [after] names (the [SalesListPage.next] of the page
+  /// before, sent back unchanged). [known] is what an older server's orders do not say; with [fresh] false the orders such a
+  /// server answered last will do: only the question is another.
+  Future<SalesListPage<CustomerOrderRow>> ordersPage(
+    String workspaceId,
+    SalesListQuery query, {
+    Map<String, Object?>? after,
+    int limit = salesListPageSize,
+    SalesListKnown known = nothingKnown,
+    bool fresh = true,
+  });
+
+  /// What a server that knows no [ordersPage] answers, and asked of no other: every order whole.
+  ///
   /// The orders of the business, newest first, only those in [status] and of
   /// the kind [type] when they are given, and only the late ones with [late], with the count of every state over
   /// all the orders of that kind (of every kind without [type]).

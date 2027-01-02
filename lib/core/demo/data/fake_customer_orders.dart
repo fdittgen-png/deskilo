@@ -684,6 +684,22 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   );
 
   @override
+  Future<SalesListPage<CustomerOrderRow>> ordersPage(
+    String workspaceId,
+    SalesListQuery query, {
+    Map<String, Object?>? after,
+    int limit = salesListPageSize,
+    SalesListKnown known = nothingKnown,
+    bool fresh = true,
+  }) async {
+    pagesAsked.add((query: query, after: after, limit: limit));
+    return orderPageOf((await orders(workspaceId)).orders, query, after: after, limit: limit, known: known);
+  }
+
+  /// The questions the list asked, in their order.
+  final List<({SalesListQuery query, Map<String, Object?>? after, int limit})> pagesAsked = [];
+
+  @override
   Future<CustomerOrderList> orders(
     String workspaceId, {
     OrderStatus? status,
