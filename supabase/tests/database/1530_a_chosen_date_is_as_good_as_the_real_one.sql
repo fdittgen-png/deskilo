@@ -5,6 +5,9 @@
 -- only becomes shorter. The year lies far ahead so that the real date never comes between. Rolled back.
 begin;
 select no_plan();
+-- The notices need an address to be handed over to; this one is nobody's, and the test is rolled back.
+insert into public.push_config (id, functions_url, anon_key) values (true, 'https://functions.example.test', 'public-test-key')
+  on conflict (id) do update set functions_url = excluded.functions_url, anon_key = excluded.anon_key;
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$ select ('15240000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $f$;
 -- what a person gets from a call, or the code of its refusal; 0 is the server itself
 create function pg_temp.as_(p_user int, p_sql text) returns text language plpgsql as $f$

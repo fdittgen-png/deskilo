@@ -140,7 +140,9 @@ runs:
       run: |
         url=$(supabase status ${WORKDIR:+--workdir "$WORKDIR"} -o env | sed -n 's/^DB_URL="\(.*\)"$/\1/p')
         [ -n "$url" ] || { echo "::error::local stack: supabase status reports no DB_URL"; exit 1; }
-        # pgTAP for every consumer that wants it; idempotent.
+        # pgTAP for every consumer that wants it; idempotent. And the address the migrations leave behind goes: a stack
+        # of a job calls no server of anybody.
         psql "$url" -v ON_ERROR_STOP=1 \
-          -c 'create extension if not exists pgtap with schema extensions;'
+          -c 'create extension if not exists pgtap with schema extensions;' \
+          -f scripts/calls_nobody.sql
         echo "db-url=$url" >> "$GITHUB_OUTPUT"
