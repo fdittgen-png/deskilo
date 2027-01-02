@@ -24,6 +24,7 @@ language sql stable set search_path = public as $fn$
              r.requested_on,
              public.document_day(e ->> 'requested_on')) < public.workspace_today(o.workspace_id));
 $fn$;
+revoke execute on function public.customer_order_late(public.customer_orders) from public, anon, authenticated;
 
 -- the text p_def with p_old replaced by p_new; null unless p_old stands in it exactly once
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text) returns text language sql as $fn$
