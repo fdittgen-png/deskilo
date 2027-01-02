@@ -18,7 +18,7 @@ const _readers = <String, List<String>>{
     'invoice_balance', 'invoice_paid_answer', 'invoice_payments_standing', 'invoice_settled_by_payment', 'invoice_settled_cents',
   ],
   'asks the answer for an invoice in a collective one, and reads the payments of an invoice alone beside it': [
-    'deposit_paid_at_another_rate', 'deposit_rate_pairs', 'invoices_collected_follow', 'quote_deposit_json', 'service_fulfilment_json',
+    'customer_orders_payment_states', 'deposit_paid_at_another_rate', 'deposit_rate_pairs', 'invoices_collected_follow', 'quote_deposit_json', 'service_fulfilment_json',
     'session_deposits_on_capture', 'session_place_purchases_on_capture', 'standalone_invoice_deposit_lines',
   ],
   'writes, confirms or undoes a match, or keeps its history': [

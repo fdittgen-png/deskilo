@@ -246,7 +246,7 @@ begin
   end if;
 
   with business as materialized (
-    select o.id, o.subject_member_id as buyer, o.reference, o.status, o.order_type, o.created_datetime as created
+    select o.id, o.subject_member_id as buyer, o.reference, o.status, o.order_type, o.created_datetime as created -- real time: newest first is the order the documents were entered in
       from public.customer_orders o
      where o.workspace_id = p_workspace_id and (v_type is null or o.order_type = v_type) and (v_buyers is null or o.subject_member_id = any (v_buyers))
   ), named as materialized (
@@ -411,7 +411,7 @@ begin
   end if;
 
   with business as materialized (
-    select q.id, q.subject_member_id as buyer, q.reference, q.status, q.created_datetime as created, q.set_aside_at is not null as set_aside
+    select q.id, q.subject_member_id as buyer, q.reference, q.status, q.created_datetime as created, q.set_aside_at is not null as set_aside -- real time: newest first is the order the documents were entered in
       from public.customer_quotes q
      where q.workspace_id = p_workspace_id and (v_buyers is null or q.subject_member_id = any (v_buyers))
   ), named as materialized (

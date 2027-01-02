@@ -43,7 +43,7 @@ begin
   end if;
 
   with business as materialized (
-    select q.id, q.subject_member_id as buyer, q.reference, q.status, q.created_datetime as created, q.set_aside_at is not null as set_aside
+    select q.id, q.subject_member_id as buyer, q.reference, q.status, q.created_datetime as created, q.set_aside_at is not null as set_aside -- real time: newest first is the order the documents were entered in
       from public.customer_quotes q
      where q.workspace_id = p_workspace_id and (v_buyers is null or q.subject_member_id = any (v_buyers))
   ), named as materialized (
