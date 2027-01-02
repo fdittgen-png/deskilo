@@ -56,10 +56,21 @@ def resolve(path, uri):
     return None if ':' in uri else os.path.normpath(os.path.join(os.path.dirname(path), uri))
 
 
-def shown(rest):
-    """The names of a 'show' list; None without one, then every name counts."""
-    m = re.search(r'\bshow\b(.*)', re.sub(r'\bhide\b.*', '', rest, flags=re.S), re.S)
+def listed(word, rest):
+    """The names after 'show' or 'hide' in a directive; None when the word is not there."""
+    m = re.search(rf'\b{word}\b(.*?)(?=\b(?:show|hide)\b|$)', rest, re.S)
     return frozenset(n.strip() for n in m[1].split(',') if n.strip()) if m else None
+
+
+def shown(rest):
+    """The names of a 'show' list without those of a 'hide' list; None without 'show', then every name counts."""
+    names = listed('show', rest)
+    return names if names is None else names - hidden(rest)
+
+
+def hidden(rest):
+    """The names of a 'hide' list, which the directive does not bring."""
+    return listed('hide', rest) or frozenset()
 
 
 def both(a, b):
@@ -69,7 +80,7 @@ def both(a, b):
 
 def exports(ref):
     """What each library of this repository exports itself: {library: {file: names or None}}."""
-    out = {}
+    out, hiding = {}, []
     for line in git('grep', '-lE', '^export ', ref, '--', 'lib/*.dart', 'test/*.dart').split('\n'):
         if ':' not in line:
             continue
@@ -78,6 +89,17 @@ def exports(ref):
             target = resolve(f, uri) if kind == 'export' else None
             if target:
                 out.setdefault(f, {})[target] = shown(rest)
+                if hidden(rest) and shown(rest) is None:
+                    hiding.append((f, target, hidden(rest)))
+    # An export with 'hide' passes on the names of its file without the hidden ones. That file may itself export with
+    # 'hide', so the lists are read again until none gets shorter.
+    shorter = True
+    while shorter:
+        shorter = False
+        for f, target, without in hiding:
+            names = frozenset(brings(ref, out, target, None)) - without
+            if out[f][target] is None or names < out[f][target]:
+                out[f][target], shorter = names, True
     return out
 
 
@@ -142,9 +164,12 @@ def main():
                 rest = {resolve(f, u): r for k, u, r in DIRECTIVE.findall(text) if k == 'import'}
                 if re.search(r'\b(as|if)\b', rest.get(target, '') + rest.get(library, '')):
                     continue
-                body = set(re.findall(r'\w+', re.sub(r'^\s*//.*$', '', DIRECTIVE.sub('', text), flags=re.M)))
-                mine = brings(head, after, target, shown(rest.get(target, ''))) & body
-                other = brings(head, after, library, shown(rest.get(library, ''))) & body
+                code = re.sub(r'^\s*//.*$', '', DIRECTIVE.sub('', text), flags=re.M)
+                # for the analyzer a name in brackets in a description is a use of it
+                described = ' '.join(re.findall(r'^\s*///.*$', text, re.M))
+                body = set(re.findall(r'\w+', code)) | set(re.findall(r'\[(\w+)', described))
+                mine = (brings(head, after, target, shown(rest.get(target, ''))) - hidden(rest.get(target, ''))) & body
+                other = (brings(head, after, library, shown(rest.get(library, ''))) - hidden(rest.get(library, ''))) & body
                 if mine and mine < other:
                     found.append(f'{f}:{lines[target]}: the import of {target} is unnecessary, {library} brings its names')
     print('\n'.join(dict.fromkeys(found)), end='\n' if found else '')
