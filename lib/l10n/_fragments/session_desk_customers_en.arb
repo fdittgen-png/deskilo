@@ -243,5 +243,64 @@
   "deskCustomerDetailsOwn": "This person has an account and keeps their address and tax number in their own profile.",
   "@deskCustomerDetailsOwn": {
     "description": "In place of that form, for a customer with an account"
+  },
+  "membershipFirstPrice": "The first price covers {from} to {to}, and from {next} the price is asked again every month.",
+  "@membershipFirstPrice": {
+    "description": "What the first price of a membership asked every month covers, at the sale and at a client's own purchase; the three dates are formatted",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "sellMembershipStart": "When it starts",
+  "@sellMembershipStart": {
+    "description": "Over the choice of the first day of a membership sold at the desk"
+  },
+  "sellMembershipFromToday": "From today",
+  "@sellMembershipFromToday": {
+    "description": "A choice of the first day of a membership"
+  },
+  "sellMembershipFromNext": "From {date}",
+  "@sellMembershipFromNext": {
+    "description": "A choice of the first day of a membership: the first of the next month, formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sellPassPaidLaterFrom": "Valid from {date}, paid later",
+  "@sellPassPaidLaterFrom": {
+    "description": "The choice of a sale on credit, for a membership that starts later; the date is formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sellPassPaidLaterFromHint": "The pass counts from {date}, even if its invoice is not paid by then. Say why: the reason is kept with the pass.",
+  "@sellPassPaidLaterFromHint": {
+    "description": "Under that choice; the date is formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sellPassPaidLaterFromNote": "An invoice is issued for the chosen product. The pass is valid from {date}, and its invoice is paid later.",
+  "@sellPassPaidLaterFromNote": {
+    "description": "At the top of a sale on credit of a membership that starts later; the date is formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

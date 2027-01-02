@@ -136,6 +136,9 @@ class SessionProduct {
   final int? sharePct;
   final String feeRule;
 
+  /// Whether its price is asked every month: a membership with a price is sold as a monthly subscription.
+  bool get monthly => kind == SessionProductKind.membership && priceMinor > 0;
+
   /// Whether this page's sheet holds every term of the product: a session counted with its own price, a fixed quota, and
   /// a pass valid for a number of days. Any other product is edited in the catalogue; saving it from here would write
   /// terms it does not have.

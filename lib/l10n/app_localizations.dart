@@ -31498,6 +31498,30 @@ abstract class AppLocalizations {
   /// **'Yes is proposed because an order is still running.'**
   String get endMembershipWhyOrder;
 
+  /// Asked before a client ends their own monthly subscription; name is the product, date its last day, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'End the subscription {name}? Its last day is {date}. You do not need to give a reason. What is paid stays valid until then. A month already invoiced after that day is credited, unless a class is booked with it.'**
+  String endOwnSubscriptionQuestion(String name, String date);
+
+  /// The desk ends a customer's monthly subscription: button, title and confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'End subscription'**
+  String get endSubscription;
+
+  /// Said once the subscription was ended; the date is formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The subscription ends on {date}.'**
+  String endSubscriptionDone(String date);
+
+  /// Asked before a monthly subscription is ended; name is the product, date its last day, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'End the subscription {name}? Its last day is {date}. What is paid stays valid until then, and no further month is asked. A month already invoiced after that day is credited, unless a class is booked with it.'**
+  String endSubscriptionQuestion(String name, String date);
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
@@ -63754,6 +63778,12 @@ abstract class AppLocalizations {
   /// **'Members & plans'**
   String get membersTitle;
 
+  /// What the first price of a membership asked every month covers, at the sale and at a client's own purchase; the three dates are formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The first price covers {from} to {to}, and from {next} the price is asked again every month.'**
+  String membershipFirstPrice(String from, String to, String next);
+
   /// workspace groups: rename, description, admins, info
   ///
   /// In en, this message translates to:
@@ -87640,6 +87670,12 @@ abstract class AppLocalizations {
   /// **'This item has variants: name which one (colour, size) to move, sell or count. Nothing was changed.'**
   String get refusalStockVariant;
 
+  /// A monthly subscription could not be ended
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription can no longer be ended: it is over or not known here. Open the page again.'**
+  String get refusalSubscriptionNotEnded;
+
   /// #4518 supplier contacts: refusalSupplierContact
   ///
   /// In en, this message translates to:
@@ -94460,11 +94496,47 @@ abstract class AppLocalizations {
   /// **'Seat {seat} today'**
   String seatDayTitle(String seat);
 
+  /// A choice of the first day of a membership: the first of the next month, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}'**
+  String sellMembershipFromNext(String date);
+
+  /// A choice of the first day of a membership
+  ///
+  /// In en, this message translates to:
+  /// **'From today'**
+  String get sellMembershipFromToday;
+
+  /// Over the choice of the first day of a membership sold at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'When it starts'**
+  String get sellMembershipStart;
+
   /// the sale of a pass: a switch, the pass is valid at once and its invoice is paid later
   ///
   /// In en, this message translates to:
   /// **'Valid at once, paid later'**
   String get sellPassPaidLater;
+
+  /// The choice of a sale on credit, for a membership that starts later; the date is formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Valid from {date}, paid later'**
+  String sellPassPaidLaterFrom(String date);
+
+  /// Under that choice; the date is formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The pass counts from {date}, even if its invoice is not paid by then. Say why: the reason is kept with the pass.'**
+  String sellPassPaidLaterFromHint(String date);
+
+  /// At the top of a sale on credit of a membership that starts later; the date is formatted
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is issued for the chosen product. The pass is valid from {date}, and its invoice is paid later.'**
+  String sellPassPaidLaterFromNote(String date);
 
   /// the sale of a pass: what the switch does, and that a reason is asked for
   ///
@@ -99442,8 +99514,14 @@ abstract class AppLocalizations {
   /// #3633 what I hold
   ///
   /// In en, this message translates to:
-  /// **'To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.'**
+  /// **'You can end a subscription here yourself. To pause one, ask the business: it makes the change, and billing follows it.'**
   String get sessionSubscriptionHowToChange;
+
+  /// A monthly subscription invoiced further than the month that runs: the last day invoiced, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced until {date}'**
+  String sessionSubscriptionInvoicedUntil(String date);
 
   /// #3633 what I hold
   ///
@@ -99468,6 +99546,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{price} a month'**
   String sessionSubscriptionPrice(String price);
+
+  /// A monthly subscription: the month of today, already invoiced; formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Month running: {month}'**
+  String sessionSubscriptionRunning(String month);
 
   /// #3633 what I hold
   ///

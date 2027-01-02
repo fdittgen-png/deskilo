@@ -97,7 +97,7 @@
   "@sessionSubscriptionsSection": {
     "description": "#3633 what I hold"
   },
-  "sessionSubscriptionHowToChange": "Um ein Abonnement zu pausieren oder zu kündigen, wenden Sie sich an den Betrieb: Er nimmt die Änderung vor, und die Abrechnung folgt ihr.",
+  "sessionSubscriptionHowToChange": "Ein Abonnement können Sie hier selbst beenden. Für eine Pause fragen Sie den Betrieb: Er trägt sie ein, und die Abrechnung folgt ihr.",
   "@sessionSubscriptionHowToChange": {
     "description": "#3633 what I hold"
   },
@@ -149,5 +149,12 @@
         "type": "String"
       }
     }
-  }
+  },
+  "sessionSubscriptionRunning": "Laufender Monat: {month}",
+  "sessionSubscriptionInvoicedUntil": "Berechnet bis {date}",
+  "endSubscription": "Abonnement beenden",
+  "endSubscriptionQuestion": "Das Abonnement {name} beenden? Der letzte Tag ist der {date}. Was bezahlt ist, gilt bis dahin, und kein weiterer Monat wird verlangt. Ein schon berechneter Monat danach wird gutgeschrieben, außer wenn damit ein Kurs gebucht ist.",
+  "endSubscriptionDone": "Das Abonnement endet am {date}.",
+  "endOwnSubscriptionQuestion": "Das Abonnement {name} beenden? Der letzte Tag ist der {date}. Sie brauchen keinen Grund anzugeben. Was bezahlt ist, gilt bis dahin. Ein schon berechneter Monat danach wird gutgeschrieben, außer wenn damit ein Kurs gebucht ist.",
+  "refusalSubscriptionNotEnded": "Dieses Abonnement lässt sich nicht mehr beenden: Es ist vorbei oder hier nicht bekannt. Öffnen Sie die Seite neu."
 }

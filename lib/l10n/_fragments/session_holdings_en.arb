@@ -97,7 +97,7 @@
   "@sessionSubscriptionsSection": {
     "description": "#3633 what I hold"
   },
-  "sessionSubscriptionHowToChange": "To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.",
+  "sessionSubscriptionHowToChange": "You can end a subscription here yourself. To pause one, ask the business: it makes the change, and billing follows it.",
   "@sessionSubscriptionHowToChange": {
     "description": "#3633 what I hold"
   },
@@ -149,5 +149,64 @@
         "type": "String"
       }
     }
+  },
+  "sessionSubscriptionRunning": "Month running: {month}",
+  "@sessionSubscriptionRunning": {
+    "description": "A monthly subscription: the month of today, already invoiced; formatted",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionInvoicedUntil": "Invoiced until {date}",
+  "@sessionSubscriptionInvoicedUntil": {
+    "description": "A monthly subscription invoiced further than the month that runs: the last day invoiced, formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "endSubscription": "End subscription",
+  "@endSubscription": {
+    "description": "The desk ends a customer's monthly subscription: button, title and confirmation"
+  },
+  "endSubscriptionQuestion": "End the subscription {name}? Its last day is {date}. What is paid stays valid until then, and no further month is asked. A month already invoiced after that day is credited, unless a class is booked with it.",
+  "@endSubscriptionQuestion": {
+    "description": "Asked before a monthly subscription is ended; name is the product, date its last day, formatted",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "endSubscriptionDone": "The subscription ends on {date}.",
+  "@endSubscriptionDone": {
+    "description": "Said once the subscription was ended; the date is formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "endOwnSubscriptionQuestion": "End the subscription {name}? Its last day is {date}. You do not need to give a reason. What is paid stays valid until then. A month already invoiced after that day is credited, unless a class is booked with it.",
+  "@endOwnSubscriptionQuestion": {
+    "description": "Asked before a client ends their own monthly subscription; name is the product, date its last day, formatted",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSubscriptionNotEnded": "This subscription can no longer be ended: it is over or not known here. Open the page again.",
+  "@refusalSubscriptionNotEnded": {
+    "description": "A monthly subscription could not be ended"
   }
 }

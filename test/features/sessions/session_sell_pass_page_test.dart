@@ -61,6 +61,7 @@ class _Server extends InMemoryDeskTasks {
     required String holderId,
     required String productId,
     String? creditReason,
+    DateTime? start,
   }) async {
     asked++;
     if (sent.every((s) => s.requestId != requestId)) {
@@ -70,6 +71,7 @@ class _Server extends InMemoryDeskTasks {
         holderId: holderId,
         productId: productId,
         creditReason: creditReason,
+        start: start,
       );
     }
     if (losesAnswers) throw const _Lost();

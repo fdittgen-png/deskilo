@@ -413,14 +413,14 @@ List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
   }),
   deskTasksPortProvider.overrideWith((ref) {
     final books = money(ref);
-    return _demoDeskStore(ref, books, (ws, {required requestId, required holderId, required product}) async {
+    return _demoDeskStore(ref, books, (ws, {required requestId, required holderId, required product, month}) async {
       final id = await issueDemoPassInvoice(
         books,
         ws,
         requestId: requestId,
         holderId: holderId,
         sold: (
-          name: product.name,
+          name: [product.name, ?month].join(' '),
           priceMinor: product.priceMinor,
           currency: product.currency,
           serviceId: product.catalogueItemId ?? '',
@@ -435,7 +435,18 @@ List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
   }),
   // #3633 -- what each person holds in the reference business
   sessionHoldingsPortProvider.overrideWith((ref) {
-    return _demoHoldings(demoDateOf(money(ref).clock()), _demoDeskTasksOf(ref));
+    return _demoHoldings(_demoDeskTasksOf(ref));
+  }),
+  ownSubscriptionsPortProvider.overrideWith((ref) {
+    final tasks = _demoDeskTasksOf(ref);
+    return InMemoryOwnSubscriptions(
+      tasks.subscriptions,
+      mine: (_) async => switch (await ref.read(myMemberProvider.future)) {
+        final me? => tasks.subscriptionsOf(me.id),
+        null => const [],
+      },
+      today: () => demoDateOf(money(ref).clock()),
+    );
   }),
 ];
 
@@ -869,12 +880,7 @@ class _BookedDeskCustomers extends InMemoryDeskCustomers {
 
 /// The desk's tasks over the holdings of the business whose money is [books], for the person who looks: their rights are
 /// asked on every task. A sale writes [invoice], and its pass counts once those books hold it as paid.
-InMemorySessionDeskTasks _demoDeskStore(Ref ref, DemoMoney books, Future<String> Function(
-  String workspaceId, {
-  required String requestId,
-  required String holderId,
-  required SessionProduct product,
-}) invoice) {
+InMemorySessionDeskTasks _demoDeskStore(Ref ref, DemoMoney books, PassInvoice invoice) {
   Future<List<SessionProduct>> products(String ws) => ref.read(sessionProductRepositoryProvider).products(ws);
   bool invoicesOn() => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.standaloneInvoicing);
   DateTime today() => demoDateOf(books.clock());
@@ -909,6 +915,10 @@ InMemorySessionDeskTasks _demoDeskStore(Ref ref, DemoMoney books, Future<String>
             ..._demoClientsRead(ref),
             ..._demoInvoicedPeople(ref, demoClassesOf(books).workspaceId),
           ].any((c) => c.memberId == memberId)))
+    // a client of the desk has no subscription to start with: the membership seeded is the Demo's person's
+    ..seedSubscriptions = ((memberId, day) => store!.heldBy(memberId).any((e) => e.id == 'demo-held-membership')
+        ? demoSessionHoldings(day).subscriptions
+        : const [])
     ..rights = (() async => (
       held: await _demoRights(ref),
       passesOn: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionPasses),
@@ -1039,15 +1049,12 @@ Future<({Map<String, String> people, bool Function(String sessionId) teaches})?>
   );
 }
 
-/// What each person holds: the entitlements of the desk's store, and the subscriptions seeded on [today].
-InMemorySessionHoldings _demoHoldings(DateTime today, InMemorySessionDeskTasks tasks) {
-  final subscriptions = demoSessionHoldings(today).subscriptions;
-  return InMemorySessionHoldings((_, memberId) => SessionHoldings(
-    entitlements: tasks.heldBy(memberId),
-    // a client of the desk has no subscription: the membership seeded is the Demo's person's
-    subscriptions: tasks.heldBy(memberId).any((e) => e.id == 'demo-held-membership') ? subscriptions : const [],
-  ));
-}
+/// What each person holds and subscribed to, by the desk's store.
+InMemorySessionHoldings _demoHoldings(InMemorySessionDeskTasks tasks) =>
+    InMemorySessionHoldings((_, memberId) => SessionHoldings(
+      entitlements: tasks.heldBy(memberId),
+      subscriptions: tasks.subscriptionsOf(memberId),
+    ));
 
 /// Reads the classes of the open business that start in `[from, to)`, with what became of their places: from the rosters
 /// the desk marks, and from the book for who cancelled or still waited.
@@ -2095,8 +2102,8 @@ class _ClassDirectories implements ClassDirectory {
 
   @override
   Future<ClassBuyOutcome> buy(String workspace, String session, String? product,
-          {required String requestId, PersonalInfo? buyer}) =>
-      _at(workspace).buy(workspace, session, product, requestId: requestId, buyer: buyer);
+          {required String requestId, PersonalInfo? buyer, bool monthly = false}) =>
+      _at(workspace).buy(workspace, session, product, requestId: requestId, buyer: buyer, monthly: monthly);
 
   @override
   Future<ClassPurchase> release(String workspace, String purchase) => _at(workspace).release(workspace, purchase);

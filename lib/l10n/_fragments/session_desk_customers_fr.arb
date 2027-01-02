@@ -51,5 +51,12 @@
   "refusalSessionGiveBackUpcoming": "Cette réservation est à venir : veuillez plutôt l'annuler, ce qui rend sa séance.",
   "refusalSessionGiveBackRefused": "La séance n'a pas pu être rendue.",
   "deskCustomerDetails": "Adresse et informations fiscales",
-  "deskCustomerDetailsOwn": "Cette personne a un compte et tient son adresse et son numéro fiscal dans son propre profil."
+  "deskCustomerDetailsOwn": "Cette personne a un compte et tient son adresse et son numéro fiscal dans son propre profil.",
+  "membershipFirstPrice": "Le premier prix couvre la période du {from} au {to}, et à partir du {next} le prix est demandé chaque mois.",
+  "sellMembershipStart": "Début",
+  "sellMembershipFromToday": "Dès aujourd'hui",
+  "sellMembershipFromNext": "À partir du {date}",
+  "sellPassPaidLaterFrom": "Valable à partir du {date}, payée plus tard",
+  "sellPassPaidLaterFromHint": "La carte compte à partir du {date}, même si sa facture n'est pas encore payée. Indiquez pourquoi : le motif est conservé avec la carte.",
+  "sellPassPaidLaterFromNote": "Une facture est émise pour le produit choisi. La carte est valable à partir du {date} et sa facture est payée plus tard."
 }

@@ -132,6 +132,10 @@ final _commands = <String, Future<Object?> Function() Function(_Server server)>{
     final c = SessionJoinRequestCommands(_Joins(s));
     return () => c.withdraw('ws-1', joinRequestId: 'j-1');
   },
+  'end of a subscription': (s) {
+    final c = DeskTaskCommands(_Tasks(s));
+    return () => c.endSubscription('ws-1', subscriptionId: 's-1', revision: 1, from: DateTime(2027, 2));
+  },
   'place settlement': (s) {
     final c = PlaceSettleCommands(_Settlements(s));
     return () => c.settle('ws-1', bookingId: 'b-1', how: SettleHow.pass);

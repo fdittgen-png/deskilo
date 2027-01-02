@@ -8,19 +8,23 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
 import '../../workspace/domain/workspace_permission.dart';
+import '../domain/membership_month.dart';
 import '../domain/roster_payment.dart';
 import '../domain/session_desk_customers.dart';
 import '../domain/session_desk_tasks.dart';
 import '../domain/session_holdings.dart';
 import '../domain/session_products.dart';
 import 'in_memory_place_payments.dart' show HeldPasses;
+import 'in_memory_session_subscriptions.dart';
 
 /// Writes the invoice of a sale of a product to a client, in the store the memory's business keeps, and answers its id.
+/// [month] is the month it is for (`YYYY-MM`), for a membership asked every month.
 typedef PassInvoice = Future<String> Function(
   String workspaceId, {
   required String requestId,
   required String holderId,
   required SessionProduct product,
+  String? month,
 });
 
 /// What decides the tasks the caller may run: whether the session passes are on, and the caller's rights.
@@ -28,7 +32,7 @@ typedef DeskTaskRights = ({bool passesOn, Set<WorkspacePermission> held});
 
 /// A pass sold: the invoice that pays for it, the days it is valid from its payment (null: no end), and whether it was sold
 /// valid at once and paid later.
-typedef _Sale = ({String invoiceId, int? days, bool onCredit});
+typedef _Sale = ({String invoiceId, int? days, bool onCredit, bool monthly});
 
 /// Where a held thing stands and the days it is valid, set together (no last day: no end).
 typedef _Standing = ({HeldState state, DateTime from, DateTime? until});
@@ -63,6 +67,9 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
   List<HeldEntitlement> Function(String memberId, DateTime today)? seed;
   Future<DeskTaskRights> Function()? rights;
   bool Function(String sessionId, String memberId)? upcoming;
+
+  /// The monthly subscriptions a member has when they are first read (null: none).
+  List<HeldSubscription> Function(String memberId, DateTime today)? seedSubscriptions;
   String? Function(String sessionId)? categoryOf;
 
   /// What each member holds, by member id, and the sale behind each pass sold.
@@ -76,6 +83,9 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
   final Map<String, String> _sessionOf = {};
   final Set<String> _givenBack = {};
   int _taken = 0;
+
+  /// The monthly subscriptions sold here, and the ends the desk set.
+  final subscriptions = InMemorySessionSubscriptions();
 
   /// The requests answered, each with what it asked, and the answers of the give-backs.
   final Map<String, String> _answered = {};
@@ -92,6 +102,12 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
       if (_sales[e.id] case final sale?) held[i] = _followed(e, sale);
     }
     return List.unmodifiable(held);
+  }
+
+  /// The monthly subscriptions of [memberId]; one whose month was taken back is over with it.
+  List<HeldSubscription> subscriptionsOf(String memberId) {
+    final held = heldBy(memberId);
+    return subscriptions.of(memberId, held, started: seedSubscriptions?.call(memberId, today()) ?? const []);
   }
 
   /// The passes of [memberId] that can still be used, by id: what goes with them when two records are joined.
@@ -172,6 +188,8 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
   HeldEntitlement _asPaid(HeldEntitlement e, _Sale sale) {
     final settled = paid(sale.invoiceId);
     if (settled && e.state == HeldState.pending) {
+      // a month keeps its own days, whenever it is paid
+      if (sale.monthly) return _with(e, stands: (state: HeldState.active, from: e.validFrom, until: e.validUntil));
       final from = today();
       return _with(e, stands: (state: HeldState.active, from: from, until: _lastDay(from, sale.days)));
     }
@@ -186,10 +204,15 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
     required String holderId,
     required String productId,
     String? creditReason,
+    DateTime? start,
   }) async {
     await _mayRun(DeskTask.sell);
     if (_replayed(DeskTask.sell, requestId, '$holderId|$productId')) return;
     final product = await _product(workspaceId, productId);
+    final day = today();
+    if (start != null && !(product.monthly && (start == day || start == nextMonthStartOf(day)))) {
+      throw _refused(DkCode.dko07, '{"reason": "subscription_start"}');
+    }
     if (creditReason != null) {
       if (!((await rights?.call())?.held.contains(WorkspacePermission.manageBilling) ?? true)) throw _refused(DkCode.dkn01, '');
       _reasonGiven(creditReason, code: DkCode.dko07, missing: 'credit_reason');
@@ -201,11 +224,35 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
       return;
     }
     if (!invoicesOn()) throw _refused(DkCode.dki01, 'invoice_feature_disabled');
-    final id = await invoice(workspaceId, requestId: requestId, holderId: holderId, product: product);
+    final id = await invoice(workspaceId, requestId: requestId, holderId: holderId, product: product,
+        month: product.monthly ? billingMonth(start ?? day) : null);
     final onCredit = creditReason != null;
-    _give(requestId, holderId, product, onCredit ? HeldState.active : HeldState.pending);
-    _sales['demo-given-$requestId'] = (invoiceId: id, days: product.validityDays, onCredit: onCredit);
+    _give(requestId, holderId, product, onCredit ? HeldState.active : HeldState.pending,
+        monthOf: product.monthly ? start ?? day : null);
+    if (product.monthly) subscriptions.open(requestId, holderId, product, start ?? day);
+    _sales['demo-given-$requestId'] = (invoiceId: id, days: product.validityDays, onCredit: onCredit, monthly: product.monthly);
     _answered['${DeskTask.sell.name}|$requestId'] = '$holderId|$productId';
+  }
+
+  /// Ends the subscription, for whoever issues invoices.
+  @override
+  Future<void> endSubscription(
+    String workspaceId, {
+    required String requestId,
+    required String subscriptionId,
+    required int revision,
+    required DateTime from,
+  }) async {
+    final caller = await rights?.call();
+    if (caller != null && !mayEndSubscriptions(passesOn: caller.passesOn, held: caller.held)) {
+      throw _refused(DkCode.dkn01, '');
+    }
+    final held = [
+      for (final memberId in [..._held.keys])
+        for (final s in subscriptionsOf(memberId))
+          if (s.id == subscriptionId) s,
+    ].firstOrNull;
+    subscriptions.end(requestId, held, revision: revision, from: from, today: today());
   }
 
   @override
@@ -365,9 +412,9 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
       (await products(workspaceId)).where((p) => p.id == id && p.active).firstOrNull ??
       (throw _refused(DkCode.dko07, '{"reason": "product_unknown"}'));
 
-  /// Keeps [product] as held by [holderId] from today.
-  void _give(String requestId, String holderId, SessionProduct product, HeldState state) {
-    final from = today();
+  /// Keeps [product] as held by [holderId] from today, or for the calendar month of [monthOf].
+  void _give(String requestId, String holderId, SessionProduct product, HeldState state, {DateTime? monthOf}) {
+    final from = monthOf == null ? today() : DateTime(monthOf.year, monthOf.month);
     heldBy(holderId);
     _held[holderId]!.add(
       HeldEntitlement(
@@ -376,7 +423,7 @@ class InMemorySessionDeskTasks implements DeskTasksPort, HeldPasses {
         name: product.name,
         state: state,
         validFrom: from,
-        validUntil: _lastDay(from, product.validityDays),
+        validUntil: monthOf == null ? _lastDay(from, product.validityDays) : monthEndOf(from),
         sessions: product.sessions,
         sessionsLeft: product.sessions,
         quotaPeriod: product.quotaPeriod,

@@ -16,7 +16,7 @@ void main() {
     final desk = InMemorySessionDeskTasks(
       products: (_) async => [_product('free', 0), _product('paid', 1500)],
       invoicesOn: () => true,
-      invoice: (_, {required requestId, required holderId, required product}) async {
+      invoice: (_, {required requestId, required holderId, required product, month}) async {
         invoiced.add(product.id);
         return 'invoice';
       },

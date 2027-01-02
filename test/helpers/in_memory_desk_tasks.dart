@@ -20,6 +20,21 @@ class InMemoryDeskTasks implements DeskTasksPort {
   /// The tasks sent and kept, oldest first.
   final List<SentDeskTask> sent = [];
 
+  /// The subscriptions ended, as each was asked, oldest first.
+  final List<Map<String, Object?>> ended = [];
+
+  @override
+  Future<void> endSubscription(
+    String workspaceId, {
+    required String requestId,
+    required String subscriptionId,
+    required int revision,
+    required DateTime from,
+  }) async {
+    if (refuse case final error?) throw error;
+    ended.add({'request': requestId, 'subscription': subscriptionId, 'revision': revision, 'from': from});
+  }
+
   void _keep(DeskTask task, String requestId, Map<String, Object?> args) {
     if (refuse case final error?) throw error;
     sent.add((task: task, requestId: requestId, args: args));
@@ -32,7 +47,12 @@ class InMemoryDeskTasks implements DeskTasksPort {
     required String holderId,
     required String productId,
     String? creditReason,
-  }) async => _keep(DeskTask.sell, requestId, {'holder': holderId, 'product': productId, 'credit': ?creditReason});
+    DateTime? start,
+  }) async => _keep(
+    DeskTask.sell,
+    requestId,
+    {'holder': holderId, 'product': productId, 'credit': ?creditReason, 'start': ?start},
+  );
 
   @override
   Future<void> grant(

@@ -21277,6 +21277,24 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se propone sí porque aún hay un pedido en curso.';
 
   @override
+  String endOwnSubscriptionQuestion(String name, String date) {
+    return '¿Terminar el abono $name? Su último día es el $date. No hace falta dar ningún motivo. Lo pagado sigue siendo válido hasta entonces. Un mes ya facturado después de ese día se abona, salvo si hay una clase reservada con él.';
+  }
+
+  @override
+  String get endSubscription => 'Terminar el abono';
+
+  @override
+  String endSubscriptionDone(String date) {
+    return 'El abono termina el $date.';
+  }
+
+  @override
+  String endSubscriptionQuestion(String name, String date) {
+    return '¿Terminar el abono $name? Su último día es el $date. Lo pagado sigue siendo válido hasta entonces y no se pide ningún mes más. Un mes ya facturado después de ese día se abona, salvo si hay una clase reservada con él.';
+  }
+
+  @override
   String get engagementBilledOn => 'Facturado en';
 
   @override
@@ -42478,6 +42496,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get membersTitle => 'Miembros y planes';
 
   @override
+  String membershipFirstPrice(String from, String to, String next) {
+    return 'El primer precio cubre del $from al $to, y a partir del $next el precio se pide cada mes.';
+  }
+
+  @override
   String get messageInfo => 'Info del mensaje';
 
   @override
@@ -58717,6 +58740,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este artículo tiene variantes: indique cuál (color, talla) mover, vender o contar. No se cambió nada.';
 
   @override
+  String get refusalSubscriptionNotEnded =>
+      'Este abono ya no se puede terminar: ha acabado o no se conoce aquí. Abra la página de nuevo.';
+
+  @override
   String get refusalSupplierContact =>
       'No se puede guardar este contacto de proveedor: compruebe su nombre, su rol y su correo electrónico, o pida al propietario que recupere un rol retirado.';
 
@@ -63198,7 +63225,33 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String sellMembershipFromNext(String date) {
+    return 'A partir del $date';
+  }
+
+  @override
+  String get sellMembershipFromToday => 'Desde hoy';
+
+  @override
+  String get sellMembershipStart => 'Comienzo';
+
+  @override
   String get sellPassPaidLater => 'Válido enseguida, pagado más tarde';
+
+  @override
+  String sellPassPaidLaterFrom(String date) {
+    return 'Válido a partir del $date, pagado más tarde';
+  }
+
+  @override
+  String sellPassPaidLaterFromHint(String date) {
+    return 'El bono cuenta a partir del $date, aunque su factura no esté pagada todavía. Indique por qué: el motivo se guarda con el bono.';
+  }
+
+  @override
+  String sellPassPaidLaterFromNote(String date) {
+    return 'Se emite una factura por el producto elegido. El bono es válido a partir del $date y su factura se paga más tarde.';
+  }
 
   @override
   String get sellPassPaidLaterHint =>
@@ -66535,7 +66588,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionSubscriptionHowToChange =>
-      'Para pausar o cancelar un abono, diríjase al negocio: hace el cambio, y la facturación lo sigue.';
+      'Aquí puede terminar usted mismo un abono. Para una pausa, pregunte al negocio: hace el cambio y la facturación lo sigue.';
+
+  @override
+  String sessionSubscriptionInvoicedUntil(String date) {
+    return 'Facturado hasta el $date';
+  }
 
   @override
   String sessionSubscriptionNext(String month) {
@@ -66553,6 +66611,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String sessionSubscriptionPrice(String price) {
     return '$price al mes';
+  }
+
+  @override
+  String sessionSubscriptionRunning(String month) {
+    return 'Mes en curso: $month';
   }
 
   @override

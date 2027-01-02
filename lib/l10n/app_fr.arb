@@ -10359,6 +10359,10 @@
   "endMembershipWhyBoth": "Oui est proposé, car une facture est encore due et une commande est en cours.",
   "endMembershipWhyInvoice": "Oui est proposé, car une facture est encore due.",
   "endMembershipWhyOrder": "Oui est proposé, car une commande est encore en cours.",
+  "endOwnSubscriptionQuestion": "Mettre fin à l'abonnement {name} ? Son dernier jour est le {date}. Vous n'avez pas à donner de raison. Ce qui est payé reste valable jusque-là. Un mois déjà facturé après ce jour est crédité, sauf si un cours est réservé avec lui.",
+  "endSubscription": "Mettre fin à l'abonnement",
+  "endSubscriptionDone": "L'abonnement prend fin le {date}.",
+  "endSubscriptionQuestion": "Mettre fin à l'abonnement {name} ? Son dernier jour est le {date}. Ce qui est payé reste valable jusque-là et aucun autre mois n'est demandé. Un mois déjà facturé après ce jour est crédité, sauf si un cours est réservé avec lui.",
   "engagementBilledOn": "Facturée sur",
   "@engagementBilledOn": {
     "description": "service engagements (#4178)"
@@ -21505,6 +21509,7 @@
   "membersTabPlan": "Formule",
   "membersTabProfile": "Profil",
   "membersTitle": "Membres et forfaits",
+  "membershipFirstPrice": "Le premier prix couvre la période du {from} au {to}, et à partir du {next} le prix est demandé chaque mois.",
   "messageInfo": "Infos du message",
   "@messageInfo": {
     "description": "workspace groups: rename, description, admins, info"
@@ -27928,6 +27933,7 @@
   "@refusalStockVariant": {
     "description": "#4169 (0837) DKG12: an item with variants moved, sold or counted without naming one."
   },
+  "refusalSubscriptionNotEnded": "Il n'est plus possible de mettre fin à cet abonnement : il est terminé ou inconnu ici. Ouvrez la page à nouveau.",
   "refusalSupplierContact": "Ce contact de fournisseur ne peut pas être enregistré : vérifiez son nom, son rôle et son e-mail, ou demandez au propriétaire de rétablir un rôle retiré.",
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
@@ -31022,7 +31028,13 @@
       }
     }
   },
+  "sellMembershipFromNext": "À partir du {date}",
+  "sellMembershipFromToday": "Dès aujourd'hui",
+  "sellMembershipStart": "Début",
   "sellPassPaidLater": "Valable tout de suite, payée plus tard",
+  "sellPassPaidLaterFrom": "Valable à partir du {date}, payée plus tard",
+  "sellPassPaidLaterFromHint": "La carte compte à partir du {date}, même si sa facture n'est pas encore payée. Indiquez pourquoi : le motif est conservé avec la carte.",
+  "sellPassPaidLaterFromNote": "Une facture est émise pour le produit choisi. La carte est valable à partir du {date} et sa facture est payée plus tard.",
   "sellPassPaidLaterHint": "La carte compte dès aujourd'hui, avant le paiement de sa facture. Indiquez pourquoi : le motif est conservé avec la carte.",
   "sellPassPaidLaterNote": "Une facture est émise pour le produit choisi. La carte est valable tout de suite et sa facture est payée plus tard.",
   "sellerFactsAnswerRequired": "Choisissez l’une des trois réponses.",
@@ -32483,10 +32495,11 @@
       }
     }
   },
-  "sessionSubscriptionHowToChange": "Pour suspendre ou résilier un abonnement, adressez-vous à l'entreprise : elle fait le changement, et la facturation le suit.",
+  "sessionSubscriptionHowToChange": "Vous pouvez mettre fin vous-même à un abonnement ici. Pour une pause, demandez à l'entreprise : elle fait le changement et la facturation le suit.",
   "@sessionSubscriptionHowToChange": {
     "description": "#3633 what I hold"
   },
+  "sessionSubscriptionInvoicedUntil": "Facturé jusqu'au {date}",
   "sessionSubscriptionNext": "Prochain mois facturé : {month}",
   "@sessionSubscriptionNext": {
     "description": "#3633 what I hold",
@@ -32518,6 +32531,7 @@
       }
     }
   },
+  "sessionSubscriptionRunning": "Mois en cours : {month}",
   "sessionSubscriptionsSection": "Abonnements mensuels",
   "@sessionSubscriptionsSection": {
     "description": "#3633 what I hold"

@@ -33,6 +33,10 @@ Set<DeskTask> deskTasksFor({required bool passesOn, required Set<WorkspacePermis
   },
 };
 
+/// Whether a person holding [held] is offered to end a customer's monthly subscription: the right the server asks for it.
+bool mayEndSubscriptions({required bool passesOn, required Set<WorkspacePermission> held}) =>
+    passesOn && held.contains(WorkspacePermission.issueInvoices);
+
 /// Why a task's form cannot be sent yet.
 enum DeskTaskProblem {
   /// No product was chosen.
@@ -81,12 +85,14 @@ typedef DeskGiveBackDone = ({int? sessionsLeft, bool replayed});
 /// the same id with the same content is answered once, never done twice.
 abstract interface class DeskTasksPort {
   /// Sells [productId] to [holderId]: valid when its invoice is paid, or at once, paid later, for [creditReason].
+  /// [start] is the first day of a membership with a price, the first of the next month; null starts it today.
   Future<void> sell(
     String workspaceId, {
     required String requestId,
     required String holderId,
     required String productId,
     String? creditReason,
+    DateTime? start,
   });
 
   /// Grants [productId] to [holderId] for free, for [reason].
@@ -113,5 +119,14 @@ abstract interface class DeskTasksPort {
     required String requestId,
     required String useId,
     required String reason,
+  });
+
+  /// Ends the monthly subscription [subscriptionId], read at [revision], from the day [from] on.
+  Future<void> endSubscription(
+    String workspaceId, {
+    required String requestId,
+    required String subscriptionId,
+    required int revision,
+    required DateTime from,
   });
 }
