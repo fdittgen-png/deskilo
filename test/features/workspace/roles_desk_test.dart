@@ -74,7 +74,8 @@ void main() {
     await _pump(tester, flags: const {'customRoles': true});
     await tester.ensureVisible(find.byKey(RolesScreen.ownRolesKey));
     await tester.tap(find.byKey(RolesScreen.ownRolesKey));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
     expect(find.byType(RolesOfSpaceScreen), findsOneWidget);
   });
 

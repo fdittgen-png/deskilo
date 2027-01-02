@@ -11,7 +11,7 @@
     "lib/features/workspace/presentation/screens/availability_actions.dart::showAppDialog>ReasonDialog": 1,
     "lib/features/workspace/presentation/screens/availability_actions.dart::showAppTimePicker>inline": 1,
     "lib/features/workspace/presentation/screens/deployment_screen.dart::showAppDialog>inline": 1,
-    "lib/features/workspace/presentation/screens/documents_screen.dart::showAppDialog>inline": 2,
+    "lib/features/workspace/presentation/screens/documents_screen.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/screens/documents_screen.dart::showScopedFormSheet>inline": 1,
     "lib/features/workspace/presentation/screens/kiosk_devices_screen.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/screens/members_screen.dart::showAppSheet>inline": 1,

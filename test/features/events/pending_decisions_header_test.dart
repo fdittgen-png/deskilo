@@ -9,6 +9,8 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/presentation/widgets/pending_decisions_section.dart';
+import 'package:deskilo/features/events/providers/join_request_note_seam.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/members_cannot_book_note.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -70,7 +72,10 @@ void main() {
     await pumpApp(
       tester,
       Scaffold(body: SingleChildScrollView(child: PendingDecisionsSection(pending: [asked]))),
-      overrides: standardTestOverrides(workspace: repo),
+      overrides: [
+        ...standardTestOverrides(workspace: repo),
+        joinRequestNoteProvider.overrideWithValue(const MembersCannotBookNote()),
+      ],
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('members-cannot-book')), findsOneWidget);

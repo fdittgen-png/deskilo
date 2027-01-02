@@ -7,12 +7,13 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/workspace.dart';
+import '../../domain/workspace_document.dart' show DocumentAudience;
 import '../../domain/workspace_permission.dart';
 import '../screens/roles_screen_labels.dart';
 
 /// Whether the members of [workspace] do not open the documents, although a document is for [minRole], all of them.
 bool documentsClosedToMembers(Workspace? workspace, String minRole) {
-  if (workspace == null || minRole != 'member') return false;
+  if (workspace == null || minRole != DocumentAudience.member.wire) return false;
   final held = permissionsForRole(PermissionRole.member, workspace);
   return !held.contains(WorkspacePermission.viewDocuments) && !held.contains(WorkspacePermission.manageDocuments);
 }

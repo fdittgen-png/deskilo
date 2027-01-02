@@ -36,6 +36,9 @@ enum SetupGoal {
   /// What has to be set before the goal can be reached, in order; empty for a goal no step of the guide leads to.
   final List<SetupStepId> steps;
 
+  /// Whether members book here, and so need the right to it.
+  bool get membersBook => steps.contains(SetupStepId.memberRights);
+
   /// The goal [code] names; null for one this app does not know.
   static SetupGoal? fromCode(String? code) {
     for (final goal in values) {

@@ -19,6 +19,7 @@ import '../core/state/settled_value.dart';
 import '../core/time/business_calendar.dart';
 import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
+import '../features/events/providers/join_request_note_seam.dart';
 import '../features/mcp/presentation/national_channels_sheet.dart';
 import '../features/members/data/supabase_client_record_repository.dart';
 import '../features/members/domain/client_record_repository.dart';
@@ -80,6 +81,7 @@ import '../features/workspace/domain/site.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/installation_features_sheet.dart';
+import '../features/workspace/presentation/widgets/members_cannot_book_note.dart';
 import '../features/workspace/presentation/widgets/setting_edit_sheet.dart';
 import '../features/workspace/presentation/widgets/switched_off_notice.dart';
 import '../features/workspace/providers/allocation_categories_provider.dart';
@@ -140,6 +142,8 @@ final List<Override> featureSheetsFromApp = [
     FeatureSheet.mailSender: _openMailSender,
   }),
   memberProfileOpenerProvider.overrideWithValue(openMemberProfile),
+  // whoever lets somebody in learns there that members cannot book yet (the requests never import the workspace's pages).
+  joinRequestNoteProvider.overrideWithValue(const MembersCannotBookNote()),
   // the field a conversation needs filled before it goes on in WhatsApp (directory never imports the profile's pages).
   whatsappNumberOpenerProvider.overrideWithValue(WhatsappDialog.ask),
   // the one setting a page of another feature needs changed (money never imports the workspace's settings for it).

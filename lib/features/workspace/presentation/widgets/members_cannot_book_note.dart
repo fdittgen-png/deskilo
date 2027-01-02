@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -54,7 +55,7 @@ class _MembersCannotBookNoteState extends ConsumerState<MembersCannotBookNote> {
 
   @override
   Widget build(BuildContext context) {
-    final workspace = ref.watch(currentWorkspaceProvider).value;
+    final workspace = ref.watch(currentWorkspaceProvider).settled;
     final features = ref.watch(enabledFeaturesSyncProvider);
     final books = features.contains(WorkspaceFeature.placeBooking) || features.contains(WorkspaceFeature.sessions);
     if (workspace == null ||

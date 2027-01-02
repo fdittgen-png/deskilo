@@ -101,7 +101,7 @@ end;
 $function$;
 revoke execute on function public.create_workspace(text, text, text, text, text, boolean, jsonb) from public, anon;
 
--- restates 1588: 5 of 66 lines change
+-- restates 0228: 12 of 53 lines change
 create or replace function public.create_workspace_once(p_client_request_id uuid, p_name text, p_country_code text, p_currency_code text, p_timezone text, p_environment text DEFAULT 'dev'::text, p_with_twin boolean DEFAULT true, p_feature_flags jsonb DEFAULT NULL::jsonb, p_template_id uuid DEFAULT NULL::uuid)
  RETURNS uuid
  LANGUAGE plpgsql
@@ -250,6 +250,7 @@ end;
 $function$;
 revoke execute on function public.setup_goal_ready(uuid, text) from public, anon, authenticated;
 
+-- restates 1426: 1 of 3 lines change
 -- written by tool/build_setup_steps.dart
 create or replace function public.setup_goal_table()
 returns jsonb language sql immutable set search_path = public as $fn$

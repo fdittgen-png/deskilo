@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
 import 'package:deskilo/features/workspace/domain/workspace_document.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/document_audience_note.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -281,6 +282,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('records-action-audience')));
     await _settle(tester);
     expect(find.byKey(const ValueKey('document-audience-edit')), findsOneWidget);
+    expect(find.byType(DocumentAudienceNote), findsOneWidget);
     expect(find.byKey(const ValueKey('document-audience-note')), findsNothing);
   });
 

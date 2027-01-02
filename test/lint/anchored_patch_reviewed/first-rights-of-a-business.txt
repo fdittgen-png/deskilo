@@ -1,0 +1,6 @@
+# Restates create_workspace and create_workspace_once from their snapshots (supabase/schema/functions, pg_get_functiondef of the
+# schema replayed up to 1602), which carry the later patches: of create_workspace only the rights the business starts with are
+# new, of create_workspace_once only the statement that leaves those rights beside a template that names none for the
+# administrators; what 1417 and 1588 put into it stands unchanged. pgTAP 1603, 1421, 994, 1475, 25 and 959 run both.
+create_workspace@1603
+create_workspace_once@1603

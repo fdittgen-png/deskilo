@@ -38,7 +38,6 @@ import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/scoped_messenger.dart';
-import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/receivables.dart';
 import '../../application/receivables_answers.dart';
@@ -49,6 +48,7 @@ import '../../providers/customer_rentals_providers.dart';
 import '../../providers/invoice_original_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/recorded_payments_providers.dart';
+import '../../providers/small_business_providers.dart' show readsFinancesProvider;
 import '../e_invoice_identity.dart';
 import '../invoice_actions.dart';
 import '../invoice_original_document.dart';
@@ -279,7 +279,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
       to: DateTime(today.year, today.month + 1, 0),
     );
     // the payments are for who reads the finances; nobody else's page asks for them
-    final paymentsShown = ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewFinances);
+    final paymentsShown = ref.watch(readsFinancesProvider);
     final received = _receivedIn(window, shown: paymentsShown);
     final reader = ref.watch(invoicingReaderProvider);
     final receivables = reader.read(invoices);

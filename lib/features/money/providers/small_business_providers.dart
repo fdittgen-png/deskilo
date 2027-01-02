@@ -20,6 +20,12 @@ final smallBusinessTurnoverReaderProvider = Provider<SmallBusinessTurnoverReader
   (ref) => SupabaseSmallBusinessTurnover(ref.watch(moneyClientProvider)),
 );
 
+/// Whether the person sees the finances of the open business.
+final readsFinancesProvider = Provider.autoDispose<bool>(
+  (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewFinances),
+  name: 'readsFinancesProvider',
+);
+
 /// Which business the standing is asked of.
 typedef _SmallBusinessPlace = ({String country, String currency});
 
@@ -34,7 +40,7 @@ final smallBusinessStandingProvider = FutureProvider.autoDispose.family<SmallBus
   final calendar = ref.watch(readyWorkspaceContextProvider)?.calendar;
   if (calendar != null) ref.watch(businessTodayProvider(calendar.timezone));
   final today = business.dayOf(ref.watch(clockProvider).now());
-  if (!ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewFinances)) return null;
+  if (!ref.watch(readsFinancesProvider)) return null;
   if (smallBusinessThresholds(country: place.country, currency: place.currency, asOf: isoDay(today)).isEmpty) return null;
   final reader = ref.watch(smallBusinessTurnoverReaderProvider);
   // the invoices are asked for only when the server has no answer

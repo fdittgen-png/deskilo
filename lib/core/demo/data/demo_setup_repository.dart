@@ -14,7 +14,6 @@ import '../../../features/money/domain/invoice_pdf_template.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../../../features/workspace/domain/setup_status.dart';
-import '../../../features/workspace/domain/setup_step_id.dart';
 import '../../../features/workspace/domain/setup_steps.dart';
 import '../../../features/workspace/domain/workspace.dart';
 import '../../settings/settings.dart' show SettingsStore;
@@ -259,8 +258,7 @@ SetupGoalAnswer _goalAnswer(SetupGoal goal, _GoalFacts facts) {
   };
   if (lacks != null) return SetupGoalLacks(lacks);
   // who is to book needs the right to it, once there is something to book
-  final booked = goal.steps.contains(SetupStepId.memberRights);
-  return booked && !facts.ready.contains('member_rights')
+  return goal.membersBook && !facts.ready.contains('member_rights')
       ? const SetupGoalLacks(SetupGoalPiece.membersMayNotBook)
       : const SetupGoalCan();
 }

@@ -13,13 +13,13 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
-import '../../../workspace/presentation/widgets/members_cannot_book_note.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/decision_tasks.dart';
 import '../../domain/event_decision.dart';
 import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
 import '../../providers/event_providers.dart';
+import '../../providers/join_request_note_seam.dart';
 import '../event_destination.dart';
 import '../event_lines.dart';
 import '../event_when.dart';
@@ -262,7 +262,7 @@ class _PendingDecisionsSectionState extends ConsumerState<PendingDecisionsSectio
                             ),
                           ),
                       // whoever lets somebody in learns here that members cannot book yet
-                      if (event.type == EventType.memberJoin) const MembersCannotBookNote(),
+                      if (event.type == EventType.memberJoin) ?ref.watch(joinRequestNoteProvider),
                       WaitingRequest(
                         event: event,
                         line: line,

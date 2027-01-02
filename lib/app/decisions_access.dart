@@ -5,15 +5,16 @@
 // page that turns the person away.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../workspace/domain/workspace_permission.dart';
-import '../../workspace/providers/workspace_providers.dart';
-import 'event_providers.dart';
+import '../core/state/settled_value.dart';
+import '../features/events/providers/event_providers.dart';
+import '../features/workspace/domain/workspace_permission.dart';
+import '../features/workspace/providers/workspace_providers.dart';
 
 /// Whether the person opens the page of the decisions in the open business.
 final opensDecisionsProvider = Provider.autoDispose<bool>(
   (ref) =>
       ref.watch(myPermissionsProvider).contains(WorkspacePermission.useMessages) ||
-      (ref.watch(myMemberProvider).value?.canAdminister ?? false) ||
-      (ref.watch(myPendingEventsProvider).value?.isNotEmpty ?? false),
+      (ref.watch(myMemberProvider).settled?.canAdminister ?? false) ||
+      (ref.watch(myPendingEventsProvider).settled?.isNotEmpty ?? false),
   name: 'opensDecisionsProvider',
 );
