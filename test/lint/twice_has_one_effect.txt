@@ -321,7 +321,7 @@ session_room_hire_bill_tick | job | a scheduled run; it finds only what is due a
 session_room_hire_invoice_v1 | request | the first answer is given again from financial_command_receipts, through issue_standalone_invoice_v1 | -
 session_sales_earlier | job | ran once in a migration | -
 session_subscription_change_v1 | request | the request id is unique in session_subscription_changes | -
-session_subscription_end_v1 | request | the request id is unique in session_subscription_changes, and an end that stands is answered again | supabase/tests/database/1609_a_subscription_every_month.sql
+session_subscription_end_v1 | request | the request id is unique in session_subscription_changes, and an end that stands is answered again | supabase/tests/database/1610_a_subscription_every_month.sql
 session_subscription_open_v1 | request | the request id is unique in session_subscriptions | -
 session_subscriptions_bill_due | job | the run of the day; each invoice, period or occurrence has its own unique key | -
 session_substitute_request_v1 | request | the first answer is given again from session_requests | -

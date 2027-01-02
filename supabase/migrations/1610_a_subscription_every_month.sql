@@ -231,7 +231,7 @@ begin
                                             p_actor.id is null or coalesce(p_goes_on, false));
   end if;$new$);
   if v_def is null then
-    raise exception '1609: the sale of a pass is not as expected' using errcode = 'DKG11';
+    raise exception '1610: the sale of a pass is not as expected' using errcode = 'DKG11';
   end if;
   execute v_def;
 
@@ -241,7 +241,7 @@ begin
     'and\s+\(case\s+when\s+e\.sessions_left\s+is\s+not\s+null',
     E'and not public.session_month_held_back(p_workspace_id, e.id)\n       \\&');
   if v_def is null then
-    raise exception '1609: what pays for a booking is not as expected' using errcode = 'DKG11';
+    raise exception '1610: what pays for a booking is not as expected' using errcode = 'DKG11';
   end if;
   execute v_def;
 
@@ -251,7 +251,7 @@ begin
     'e\.state\s*=\s*''active''\s+and\s+e\.credit_by_member_id\s+is\s+null',
     E'\\&\n       and not public.session_month_renewed(e.id)');
   if v_def is null then
-    raise exception '1609: what follows a settlement is not as expected' using errcode = 'DKG11';
+    raise exception '1610: what follows a settlement is not as expected' using errcode = 'DKG11';
   end if;
   execute v_def;
   v_def := pg_temp.place_replace(
@@ -259,7 +259,7 @@ begin
     'when\s+e\.credit_by_member_id\s+is\s+not\s+null\s+or\s+exists',
     'when e.credit_by_member_id is not null or public.session_month_renewed(e.id) or exists');
   if v_def is null then
-    raise exception '1609: what follows a cancellation is not as expected' using errcode = 'DKG11';
+    raise exception '1610: what follows a cancellation is not as expected' using errcode = 'DKG11';
   end if;
   execute v_def;
 
@@ -271,7 +271,7 @@ begin
       -- a further month counts on a first one that was paid, or sold on credit
       continue when public.session_subscription_waits(s.id);$new$);
   if v_def is null then
-    raise exception '1609: the months of the night run are not as expected' using errcode = 'DKG11';
+    raise exception '1610: the months of the night run are not as expected' using errcode = 'DKG11';
   end if;
   execute v_def;
 
@@ -285,7 +285,7 @@ begin
              = date_trunc('month', public.workspace_today(p_s.workspace_id)::timestamp))
      and (p_p.kind = 'membership' or p_p.validity_days is null$new$);
   if v_def is null then
-    raise exception '1609: which products pay for a class is not as expected' using errcode = 'DKG11';
+    raise exception '1610: which products pay for a class is not as expected' using errcode = 'DKG11';
   end if;
   execute v_def;
 end
@@ -476,7 +476,7 @@ begin
     pg_get_functiondef('public.session_subscriptions_bill_due(uuid)'::regprocedure),
     'for\s+v_period\s+in\s+select\s+unnest', E'perform public.session_subscription_settle_end(s);\n    \\&');
   if v_def is null then
-    raise exception '1609: the subscriptions of the night run are not as expected' using errcode = 'DKG11';
+    raise exception '1610: the subscriptions of the night run are not as expected' using errcode = 'DKG11';
   end if;
   execute v_def;
 
@@ -490,7 +490,7 @@ begin
   v_def := pg_temp.place_replace(v_def, 'p_action,\s*p_from,\s*v_me\);',
     E'\\&\n  if p_action = ''cancel'' then perform public.session_subscription_settle_end(v_s); end if;');
   if v_def is null then
-    raise exception '1609: the change of a subscription is not as expected' using errcode = 'DKG11';
+    raise exception '1610: the change of a subscription is not as expected' using errcode = 'DKG11';
   end if;
   execute v_def;
 
@@ -502,7 +502,7 @@ begin
   v_def := pg_temp.place_replace(v_def, 'public\.session_entitlement_sell_core\(', 'public.session_entitlement_sell_from(');
   v_def := pg_temp.place_replace(v_def, 'v_p\.id,\s*null,\s*v_who\);', 'v_p.id, null, v_who, null, p_monthly);');
   if v_def is null then
-    raise exception '1609: the purchase of a class is not as expected' using errcode = 'DKG11';
+    raise exception '1610: the purchase of a class is not as expected' using errcode = 'DKG11';
   end if;
   drop function public.class_buy_v1(uuid, uuid, uuid, uuid, jsonb);
   execute v_def;
@@ -543,4 +543,4 @@ create trigger session_entitlements_subscription after update of state on public
   for each row when ((old.state = 'revoked') is distinct from (new.state = 'revoked'))
   execute function public.session_subscription_follow_month();
 
-select public.set_deskilo_schema_version(1609);
+select public.set_deskilo_schema_version(1610);

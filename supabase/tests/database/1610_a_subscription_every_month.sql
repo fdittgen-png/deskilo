@@ -1,12 +1,12 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A membership with a price is a monthly subscription (1609): its sale, at the desk and by the client, bills the first month;
+-- A membership with a price is a monthly subscription (1610): its sale, at the desk and by the client, bills the first month;
 -- the night run bills each further month once, run twice, a day late and over the turn of the year; a further month may be
 -- used at once and pays for no new booking while the subscription is behind; it ends at the end of a month or with its sale.
 begin;
 select plan(80);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
-  select ('00000000-0000-4000-8000-00001609' || lpad(n::text, 4, '0'))::uuid;
+  select ('00000000-0000-4000-8000-00001610' || lpad(n::text, 4, '0'))::uuid;
 $$;
 create function pg_temp.run_as(n int, p_sql text) returns text language plpgsql as $f$
 declare v text; d text;
@@ -92,7 +92,7 @@ create function pg_temp.night() returns int language sql as $f$ select public.se
 grant execute on all functions in schema pg_temp to authenticated;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'monthly1609-' || n || '@example.test',
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'monthly1610-' || n || '@example.test',
        '', now(), now(), now() from generate_series(1, 23) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags, role_permissions,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address, default_locale) values
