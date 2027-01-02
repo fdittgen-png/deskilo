@@ -5067,7 +5067,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankPayerBody =>
-      'L\'argent est enregistré comme paiement de ce client, sans facture pour l\'instant. Il attend ensuite dans Factures, À faire, où il est affecté à une ou plusieurs factures.';
+      'L\'argent est enregistré comme paiement de ce client, sans facture pour l\'instant. Il figure comme avoir sur la page du client. Dès que le client a une facture ouverte, Factures, À faire, vous demande de le rapprocher.';
 
   @override
   String get bankPayerConfirm => 'Enregistrer le paiement';
@@ -53102,6 +53102,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get publicHolidaysSheetTitle => 'Jours fériés';
+
+  @override
+  String get publicHolidaysYearAfter => 'Année suivante';
+
+  @override
+  String get publicHolidaysYearBefore => 'Année précédente';
 
   @override
   String get publicPageFactsHelp =>

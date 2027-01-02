@@ -13,6 +13,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/backend/context_clients.dart';
+import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/host_read_rpc.dart';
 import '../../../core/data/paged_fetch.dart';
@@ -130,8 +131,9 @@ class HostMyReservationsRepository implements MyReservationsRepository {
   static MyReservationsFailure? _refusalOf(PostgrestException e) =>
       switch (e.code) {
         PgCode.pgrstFunctionNotFound => MyReservationsFailure.unsupported,
-        PgCode.insufficientPrivilege => MyReservationsFailure.forbidden,
-        PgCode.invalidParameterValue => MyReservationsFailure.invalid,
+        // the codes of the project, and the ones an installation before its update answers with
+        DkCode.dkn01 || PgCode.insufficientPrivilege => MyReservationsFailure.forbidden,
+        DkCode.dkn02 || PgCode.invalidParameterValue => MyReservationsFailure.invalid,
         PgCode.raiseException when e.message.contains('unknown setting') =>
           MyReservationsFailure.misconfigured,
         _ => null,

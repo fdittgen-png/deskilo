@@ -71,6 +71,8 @@
   "@publicHolidaysSheetTitle": {
     "description": "#1274 the preview sheet's title"
   },
+  "publicHolidaysYearBefore": "Anno precedente",
+  "publicHolidaysYearAfter": "Anno successivo",
   "publicHolidaysPreviewNone": "Nessun giorno festivo per quest'anno.",
   "@publicHolidaysPreviewNone": {
     "description": "#1274 the preview came back empty"

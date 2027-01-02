@@ -14,6 +14,8 @@ select plan(6);
 
 create temp table listed (sig text primary key, reason text not null check (length(reason) > 0));
 insert into listed (sig, reason) values
+  ('me_bookings_page(uuid,timestamp with time zone,timestamp with time zone,uuid,text,timestamp with time zone,uuid)',
+   'callable by the service role only: whether a decision on a booking of the person it is given is still open, yes or no, and nothing else of the event'),
   ('own_role_change(uuid,uuid,text,text[],jsonb,integer,boolean,boolean)',
    'callable by the service role only: finds the change of a role of the business that still waits; answers its id and that it waits'),
   ('role_change_waits(uuid,uuid,jsonb,text[])',

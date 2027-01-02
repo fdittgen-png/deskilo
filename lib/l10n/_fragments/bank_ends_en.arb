@@ -17,7 +17,7 @@
   "@bankPayerTitle": {
     "description": "#5136 4a Dialog title: whose payment the money in is."
   },
-  "bankPayerBody": "The money is recorded as this customer's payment, with no invoice yet. It then waits in Invoices, To do, where it is assigned to one invoice or several.",
+  "bankPayerBody": "The money is recorded as this customer's payment, with no invoice yet. It stands as credit on the customer's page. As soon as the customer has an open invoice, Invoices, To do, asks you to match it.",
   "@bankPayerBody": {
     "description": "#5136 4a Dialog text: what taking money in as a customer's payment does."
   },

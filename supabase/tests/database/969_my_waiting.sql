@@ -177,7 +177,7 @@ select is((select string_agg(distinct k, ',' order by k) from jsonb_array_elemen
   'failed,invoices,joins,links,other_servers,requests,workspace_id', 'no name and no amount leaves the server');
 
 -- ── who may ask ─────────────────────────────────────────────────────────────────────────────────────────────────────
-select is(pg_temp.run_as(1, 'select public.my_waiting_v1()::text', true), '[]', 'an assistant acting for the person reads nothing');
+select is(pg_temp.run_as(1, 'select public.my_waiting_v1()::text', true), 'ERR DKN01', 'an assistant acting for the person is refused, not told that nothing waits');
 select is(has_function_privilege('anon', 'public.my_waiting_v1()', 'execute'), false, 'an anonymous caller cannot run it');
 
 -- ── twenty businesses, ten things waiting in each ───────────────────────────────────────────────────────────────────

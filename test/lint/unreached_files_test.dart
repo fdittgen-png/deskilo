@@ -15,6 +15,8 @@ import '../../tool/dead_code/scan.dart';
 
 /// Path → who reads it, or the issue that wires it in or removes it.
 const Map<String, String> _reviewed = {
+  'lib/core/me_api/me_operations.g.dart':
+      'test/tool/me_contract_test.dart; the client of the service me-api reads it once Me asks there',
   'lib/core/diagnostics/doctor_support.dart':
       'tool/instance/support_doctor.dart',
   'lib/core/instance/mcp_auth_checks.dart':

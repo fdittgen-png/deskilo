@@ -88,6 +88,13 @@ defined,public.bank_line_receipts,payment_ledger_id,public.ledger_entries,id,ban
 defined,public.bank_line_receipts,workspace_id,public.workspaces,id,bank_line_receipts_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.bank_line_receipts,workspace_id actor_member_id,public.members,workspace_id id,bank_line_receipts_workspace_id_actor_member_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_line_receipts,workspace_id member_id,public.members,workspace_id id,bank_line_receipts_workspace_id_member_id_fkey,NO ACTION,NO ACTION,true
+defined,public.bank_line_recorded_parts,workspace_id,public.workspaces,id,bank_line_recorded_parts_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.bank_line_recorded_parts,workspace_id actor_member_id,public.members,workspace_id id,bank_line_recorded_parts_workspace_id_actor_member_id_fkey,NO ACTION,NO ACTION,true
+defined,public.bank_line_recorded_parts,workspace_id fee_entry_id,public.bank_line_entries,workspace_id id,bank_line_recorded_parts_workspace_id_fee_entry_id_fkey,NO ACTION,NO ACTION,true
+defined,public.bank_line_recorded_parts,workspace_id fee_purchase_id,public.purchase_documents,workspace_id id,bank_line_recorded_parts_workspace_id_fee_purchase_id_fkey,NO ACTION,NO ACTION,true
+defined,public.bank_line_recorded_parts,workspace_id line_id,public.bank_statement_lines,workspace_id id,bank_line_recorded_parts_workspace_id_line_id_fkey,CASCADE,NO ACTION,true
+defined,public.bank_line_recorded_parts,workspace_id original_part_id,public.bank_line_recorded_parts,workspace_id id,bank_line_recorded_parts_workspace_id_original_part_id_fkey,NO ACTION,NO ACTION,true
+defined,public.bank_line_recorded_parts,workspace_id payment_ledger_id,public.ledger_entries,workspace_id id,bank_line_recorded_parts_workspace_id_payment_ledger_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_line_reopenings,closure_id,public.bank_line_closures,id,bank_line_reopenings_closure_id_fkey,NO ACTION,NO ACTION,true
 defined,public.bank_line_reopenings,line_id,public.bank_statement_lines,id,bank_line_reopenings_line_id_fkey,CASCADE,NO ACTION,true
 defined,public.bank_line_reopenings,workspace_id,public.workspaces,id,bank_line_reopenings_workspace_id_fkey,CASCADE,NO ACTION,true
@@ -612,6 +619,7 @@ defined,public.level_sites,workspace_id,public.workspaces,id,level_sites_workspa
 defined,public.level_sites,workspace_id floor_id,public.levels,workspace_id id,level_sites_workspace_id_floor_id_fkey,CASCADE,NO ACTION,true
 defined,public.levels,workspace_id,public.workspaces,id,levels_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.levels,workspace_id site_id,public.sites,workspace_id id,levels_site_id_fkey,SET NULL (site_id),NO ACTION,true
+defined,public.look_visits,day,public.look_days,day,look_visits_day_fkey,CASCADE,NO ACTION,true
 defined,public.managed_identities,member_id,public.members,id,managed_identities_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.managed_identities,workspace_id,public.workspaces,id,managed_identities_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.managed_identities,workspace_id member_id,public.members,workspace_id id,managed_identities_member_id_same_workspace,CASCADE,NO ACTION,true
@@ -692,6 +700,7 @@ defined,public.members,plan_id,public.plans,id,members_plan_id_fkey,SET NULL,NO 
 defined,public.members,user_id,auth.users,id,members_user_id_fkey,SET NULL,NO ACTION,true
 defined,public.members,workspace_id,public.workspaces,id,members_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.members,workspace_id customer_group_id,public.customer_groups,workspace_id id,members_customer_group_id_fkey,NO ACTION,NO ACTION,true
+defined,public.membership_fact_state,handled_by,auth.users,id,membership_fact_state_handled_by_fkey,SET NULL,NO ACTION,true
 defined,public.membership_facts,user_id,auth.users,id,membership_facts_user_id_fkey,CASCADE,NO ACTION,true
 defined,public.message_events,actor_user_id,auth.users,id,message_events_actor_user_id_fkey,SET NULL,NO ACTION,true
 defined,public.message_reactions,user_id,auth.users,id,message_reactions_user_id_fkey,CASCADE,NO ACTION,true
@@ -1215,6 +1224,8 @@ defined,public.setting_values,workspace_id,public.workspaces,id,setting_values_w
 defined,public.setup_step_drafts,updated_by,auth.users,id,setup_step_drafts_updated_by_fkey,SET NULL,NO ACTION,true
 defined,public.setup_step_drafts,workspace_id,public.workspaces,id,setup_step_drafts_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.setup_step_timings,workspace_id,public.workspaces,id,setup_step_timings_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.shown_businesses,scenario_key,public.look_scenarios,key,shown_businesses_scenario_key_fkey,CASCADE,NO ACTION,true
+defined,public.shown_businesses,workspace_id,public.businesses_at_rest,workspace_id,shown_businesses_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.sites,workspace_id,public.workspaces,id,sites_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.small_business_till_told,workspace_id,public.workspaces,id,small_business_till_told_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.space_inquiries,requester_user_id,auth.users,id,space_inquiries_requester_user_id_fkey,SET NULL,NO ACTION,true

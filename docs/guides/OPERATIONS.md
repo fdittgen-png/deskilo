@@ -303,6 +303,10 @@ python3 -B scripts/business_move.py clear-files ~/moves/house                   
   named has a sign-in; everybody else is in it with name and address and without one. What belongs to a person alone, such
   as favourites, waits for them. Links to other businesses and to accounting programs have to be made again, and a code to
   join that is taken there is a new one.
+- **A business made up as an example**, to be looked at only: its invented members can have their sign-in from the start. Write a file with
+  one line for each of them, the old user id, a space and the new one, and give it to `look` and `in` with `--example-people FILE`. Every
+  account named, the owner's too, has to end in `.invalid`, `.test` or `.example`, which no mail can reach, and the copy must be one
+  without a place, so it can never start. Nobody can say this for the members of a real business: they confirm with their own codes.
 - A copy that names an account of the new server other than the owner's is refused, so a business cannot come back for now to a
   server where its people still have their accounts.
 - `clear` takes away a business that came in and never started, and no other. It asks you to type the name, and keeps

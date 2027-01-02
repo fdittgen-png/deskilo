@@ -100,6 +100,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('availability-public-holidays')));
     await tester.pumpAndSettle();
 
+    // the arrows change the year and say so, to whoever lets the page read aloud
+    expect([find.byTooltip('Previous year').evaluate().length, find.byTooltip('Next year').evaluate().length], [1, 1]);
     expect(workspace.holidayCalls.single.apply, isFalse,
         reason: 'the sheet opens on a PREVIEW; an apply on open would '
             'write before the owner confirmed');

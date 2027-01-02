@@ -50,6 +50,9 @@ update public.invoices v set signature_algo = 1, signature = encode(extensions.d
   coalesce(v.replaces_number, ''), coalesce(v.details::text, ''), v.parties::text, v.vat_totals::text, v.kind), 'UTF8'), 'sha256'), 'hex')
  where v.workspace_id = '$business';
 commit;" > /dev/null
+# A record kept whole as JSON: who did it beside the business itself. The business is no person because both stand in one text.
+sql "$a" "insert into public.services (workspace_id, company_id, name, price_cents, value_changes)
+select w.id, w.company_id, 'Kept as it was', 100, jsonb_build_object('price_cents', jsonb_build_object('at', now(), 'by', w.created_by, 'of', w.id)) from public.workspaces w where w.id = '$business';" > /dev/null
 sign_up "$b" "$owner" move-owner
 sign_up "$b" "$stranger" move-stranger
 sql "$b" "insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by) values ('$elsewhere', 'Move elsewhere', 'FR', 'EUR', 'Europe/Paris', '$owner');" > /dev/null
@@ -211,6 +214,41 @@ sql "$b" "update public.businesses_at_rest set reason = 'arrived' where workspac
 taken "$move_id" 'Restore A'
 ends 'the business is taken away' 0 'taken away'
 [[ "$(sql "$b" "select count(*) from public.workspaces where id = '$business';")" == 0 && "$before" == "$(sql "$b" "$rest")" ]] || fail 'not only the business was taken away'
+
+# An example business: its people are made up, and the operator says whose sign-in each of them has here. Not without an account kept for
+# examples, not for somebody who is no member, and not for the owner, who is named otherwise.
+here=00000000-0000-4000-8000-00000000d0e5
+sign_up "$b" "$here" move-anna-here
+before=$(sql "$b" "$rest")
+# example LABEL CODE WORDS LINE: the copy comes with these example people, or does not and nothing is left behind.
+example() {
+  printf '%s\n' "$4" > "$scratch/people"
+  move "$b" in "$scratch/copy" --owner "$owner" --example-people "$scratch/people"
+  ends "$1" "$2" "$3"
+  [[ "$2" == 0 || "$(sql "$b" "select count(*) from public.workspaces where id = '$business';")" == 0 ]] || fail "$1: something was left behind"
+}
+example 'a file that names one person twice' 2 'twice' "$anna $here"$'\n'"$stranger $here"
+example 'a file without pairs' 2 'one line for each' "$anna"
+example 'an example person who is no member' 1 'not of a member' "$elsewhere $here"
+example 'the owner among the example people' 1 'given as --owner' "$anna $owner"
+example 'an account that is not there' 1 'not made up' "$anna $elsewhere"
+sql "$b" "update auth.users set email = 'anna@deskilo.test.org' where id = '$here';"
+example 'an account somebody could own' 1 'not made up' "$anna $here"
+sql "$b" "update auth.users set email = 'move-anna-here@deskilo.test' where id = '$here';"
+example 'an example business comes in with its people' 0 'arrived' "$anna $here"
+[[ "$said" == *'0 person(s) come without a sign-in; 0 row(s) wait'* ]] || fail "somebody of the example waits: $said"
+[[ "$(sql "$b" "select (select user_id from public.members where id = '$place') || ' ' || (select count(*) from public.workspace_favorites where workspace_id = '$business' and user_id = '$here')
+  || ' ' || (select count(*) from public.moved_people where old_user_id = '$anna' and new_user_id = '$here' and confirmed_at is not null);")" == "$here 1 1" ]] || fail 'the member of the example has no sign-in here'
+[[ "$(sql "$b" "select reason from public.businesses_at_rest where workspace_id = '$business';")" == arrived ]] || fail 'the example does not rest'
+example 'a second run with its people' 0 'already here' "$anna $here"
+move "$b" in "$scratch/copy" --owner "$owner"
+ends 'a second run that forgets its people' 1 'no longer as it came'
+move_id=$(sql "$b" "select id from public.business_moves where workspace_id = '$business';")
+taken "$move_id" 'Restore A'
+ends 'the example is taken away' 0 'taken away'
+[[ "$before" == "$(sql "$b" "$rest")" ]] || fail 'not only the example was taken away'
+sql "$b" "delete from public.profiles where id = '$here'; delete from auth.users where id = '$here';" > /dev/null
+before=$(sql "$b" "$rest")
 
 # With its files: two small storage services stand beside the databases and keep a row there for each file, as a real one does.
 SERVICE=files-of-the-check

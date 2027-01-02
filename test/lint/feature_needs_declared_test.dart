@@ -36,6 +36,7 @@ const Map<String, String> _asksForBoth = {
   'lease_places_standing': 'the classes and the bookings are two parts of what stands on a place, each left out while its function is off',
   'member_permission_raw': 'own roles and invoicing by an administrator are two ways to a right',
   'member_statement': 'extras and agreed prices are two parts of a statement',
+  'my_businesses_v1': 'each way in that Me offers asks for the function of its own page; the look of a business is a part of its own',
   'my_businesses_summary_v1': 'the classes of today are one line of the summary',
   'organisation_overview_v1': 'the state and the figures of a house are two parts of the overview',
   'public_availability_read': 'a public page also shows classes, and asks for places only when a place is asked for',

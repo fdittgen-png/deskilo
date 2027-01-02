@@ -16,10 +16,10 @@ declare
 begin
   -- a personal read across businesses: no one, or an assistant acting for someone, reads nothing
   if auth.uid() is null then
-    return '[]'::jsonb;
+    perform public.refuse('DKN01', '{"reason": "not_signed_in"}'::jsonb, 'sign in to read what waits for you');
   end if;
   if public.mcp_is_delegated() then
-    return '[]'::jsonb;
+    perform public.refuse('DKN01', '{"reason": "assistant"}'::jsonb, 'an assistant does not read what waits for the person');
   end if;
 
   -- each kind is one statement over all the businesses; one that is refused leaves its variable null and the others stand

@@ -127,6 +127,7 @@ void main() {
 
     final preview = workspace.holidayImportCalls.single;
     expect(preview.apply, isFalse, reason: 'opening the sheet writes nothing');
+    expect([find.byTooltip('Previous year').evaluate().length, find.byTooltip('Next year').evaluate().length], [1, 1]);
     expect(workspace.closureDays, isEmpty);
     final y = preview.days.first.day.year;
     expect(preview.days.map((d) => d.name), [

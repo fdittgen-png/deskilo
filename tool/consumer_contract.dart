@@ -19,6 +19,9 @@
 // is still there. A name an answer is read by still stands in the text of its
 // function.
 //
+// What the app asks of the service me-api stands under "me", from the first release that has the contract
+// (contracts/me/operations.txt); test/tool/me_contract_test.dart checks that it is still answered.
+//
 // The kinds of value of the answers that must not go wrong go along as
 // "answer_kinds": the notes of the tree (tool/consumer_answers.dart), or for a
 // tag from before the notes those its contract has already.
@@ -31,6 +34,8 @@ import 'consumer_contract/answer_releases.dart';
 import 'consumer_contract/answers.dart';
 import 'consumer_contract/extract.dart';
 import 'consumer_contract/source_tree.dart';
+import 'me_contract/parse.dart';
+import 'me_contract/released.dart';
 
 /// Extracts the contract of the tree at [root]: every Dart file under `lib/`
 /// and `packages/*/lib/`, generated files included. With [answers] it also
@@ -143,6 +148,8 @@ void main(List<String> args) {
     final before = File(out).existsSync() ? jsonDecode(File(out).readAsStringSync()) as Map<String, Object?> : null;
     if (before != null) keepDeclared(json, before);
     putKinds(json, root, before);
+    final me = File('$root/contracts/me/operations.txt');
+    if (me.existsSync()) json['me'] = releasedMeOperations(parseMeContract(me.readAsStringSync()));
     File(out)
       ..createSync(recursive: true)
       ..writeAsStringSync(

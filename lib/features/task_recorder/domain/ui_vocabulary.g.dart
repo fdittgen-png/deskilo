@@ -22954,6 +22954,8 @@ const Set<String> uiLabelKeys = {
   'publicHolidaysPresent',
   'publicHolidaysPreviewNone',
   'publicHolidaysSheetTitle',
+  'publicHolidaysYearAfter',
+  'publicHolidaysYearBefore',
   'publicPageFactsHelp',
   'publicPageFieldAccessibility',
   'publicPageFieldAmenities',

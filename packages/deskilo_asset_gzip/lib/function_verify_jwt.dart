@@ -16,6 +16,9 @@ const Map<String, bool> functionVerifyJwt = {
   // and secret are its authority, checked by the database functions only the
   // service role may call. Tested in supabase/functions/embedded-till/handler_test.ts.
   'embedded-till': true,
+  // The person's own token is checked by the database that receives it; certified apps, which come later, bring none of
+  // this project.
+  'me-api': false,
   // The MCP endpoint verifies every bearer itself (auth.getUser,
   // delegated tokens only) before any handler, and serves anonymous
   // protected-resource metadata; the gateway's legacy check would refuse
