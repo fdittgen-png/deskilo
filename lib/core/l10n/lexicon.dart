@@ -79,6 +79,9 @@ const Map<String, LexiconTerm> lexiconAllowList = {
   'sessionRosterParticipants': LexiconTerm(LexiconSurface.sessions),
 };
 
+/// A business's own words, and the words of its kind under them.
+typedef LexiconWords = ({Map<String, Map<String, String>> own, String? Function(AppLocalizations l10n, String key)? kind});
+
 /// #1277 — a workspace's own words for allow-listed product terms.
 ///
 /// An association calls a seat «une place»; a space with private offices
@@ -160,6 +163,15 @@ abstract final class Lexicon {
   /// The active business kind's default for [key], or null.
   static String? kindWord(AppLocalizations l10n, String key) =>
       _kindWords?.call(l10n, key);
+
+  /// The words that are installed now, for [putBack].
+  static LexiconWords get installed => (own: _current, kind: _kindWords);
+
+  /// Puts back [words] that stood before another business's.
+  static void putBack(LexiconWords words) {
+    _current = words.own;
+    _kindWords = words.kind;
+  }
 
   /// Back to no overrides (tests, sign-out, profile switch).
   static void reset() {

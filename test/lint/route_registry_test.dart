@@ -98,6 +98,8 @@ const Map<String, String> _notWorkspace = {
   // #3235 — the demo's public entry: the demoMode flag is answered on the
   // page itself, which says so instead of redirecting.
   '/demo': 'entry',
+  // the made-up businesses this server shows to anybody
+  '/look': 'entry',
   // #2211 — readable by anyone, signed in or not.
   '/p/:id': 'entry',
   '/connections': 'account',

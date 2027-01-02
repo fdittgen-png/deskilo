@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../browser/page_reload.dart';
 import '../cache/read_failure.dart';
+import '../looking_around/look_refusals.dart';
 
 /// The icon and the text for the read that failed with [error].
 ///
@@ -17,6 +18,8 @@ import '../cache/read_failure.dart';
 /// its own.
 ({IconData icon, String text}) readFailureWords(AppLocalizations l10n, Object error) =>
     switch (classifyReadFailure(error)) {
+      // a part of a made-up business that is not shown to a visitor
+      _ when lookRefusalText(l10n, error) != null => (icon: Icons.visibility_off_outlined, text: lookRefusalText(l10n, error)!),
       // a part of the web app that did not arrive because the browser is offline
       _ when error is DeferredLoadException && !pageIsOnline() => (icon: Icons.cloud_off_outlined, text: l10n.readStateOffline),
       _ when readTookTooLong(error) => (icon: Icons.hourglass_disabled_outlined, text: l10n.readStateTooLong),

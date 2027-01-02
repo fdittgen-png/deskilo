@@ -377,6 +377,7 @@ In Io trova cinque pagine: **Oggi**, **Calendario**, **I miei posti**, **Messagg
 - Se fa parte di più attività, **La aspetta** nomina anche ciascuna di quelle in cui qualcosa La aspetta: quante cose ci sono da decidere e da quando. **Apri** porta all'elenco di quell'attività. Un'attività di prova è indicata come tale e viene per ultima.
 - Il numero accanto a un posto conta ciò che La aspetta lì. Un posto in cui la sua richiesta è ancora aperta mostra **Richiesta inviata · in attesa di risposta** invece del suo ruolo.
 - Un posto che si trova su un altro server sta sotto il nome di quel server e si apre lì, con l'account che ha su quel server.
+- **Aziende di esempio** sta sotto i Suoi posti quando il server a cui ha effettuato l’accesso ne mostra. Prema **Vedere come proprietario** o **Vedere come membro** per guardarne una. Lì non si può cambiare nulla, e uscendo torna ai Suoi posti.
 - Un’azienda sta in un quadrato con gli angoli arrotondati, una persona in un cerchio. Un’azienda su un altro server mostra solo le prime lettere del suo nome, mai la sua immagine (veda [Icona dell’azienda](help:user.workspace.settings.branding)).
 
 **Vedi anche:** [Tenere in ordine i propri posti](help:user.me.organise) · [Profili: un account, più spazi](help:user.profile.profiles)
@@ -11178,7 +11179,7 @@ Gestisce l'installazione e vuole vedere, in un solo posto, cosa è andato storto
 2. **Errori** elenca le segnalazioni di errore, prima le più recenti, come in Segnalazioni di errore.
 3. **Prestazioni** elenca i moduli aperti nel periodo scelto (l'ultimo giorno, l'ultima settimana o le ultime due), prima i più lenti: quante volte è stato aperto ciascuno, quanto ha impiegato di solito a comparire e quanto le aperture lente.
 4. Tocchi un modulo per vedere dove è andato il suo tempo: i dati caricati, le chiamate al server, le attività come un PDF e i fotogrammi lenti, ognuno con il totale, il caso lento e il più lungo, poi le attese più lunghe del modulo.
-5. **Aziende** mostra quanto è pieno il server: quante aziende ospita e quante ne accetta, la dimensione del database, le persone con un account e le tabelle più grandi. **Modifica il limite** stabilisce il numero e, con **Accetta nuove aziende**, chiude o apre il server. Serve il suo secondo fattore. Sotto, **Altri server con cui lavora questo server** nomina i server le cui aziende possono collegarsi con quelle di qui: **Aggiungi server** e **Rimuovi server** cambiano l’elenco.
+5. **Aziende** mostra quanto è pieno il server: quante aziende ospita e quante ne accetta, la dimensione del database, le persone con un account e le tabelle più grandi. **Modifica il limite** stabilisce il numero e, con **Accetta nuove aziende**, chiude o apre il server. Serve il suo secondo fattore. Sotto, **Altri server con cui lavora questo server** nomina i server le cui aziende possono collegarsi con quelle di qui: **Aggiungi server** e **Rimuovi server** cambiano l’elenco. **Esempi per i visitatori** lascia che chiunque guardi in aziende inventate: [Mostrare aziende inventate ai visitatori](help:user.advanced.visitors).
 6. **Attività** mostra che cosa fa il server da solo, l'ultima esecuzione di ogni attività e che cosa è bloccato: [Le attività dell'installazione](help:user.advanced.jobs).
 
 **Da sapere**
@@ -11224,6 +11225,32 @@ Il Suo server fa da solo una parte del lavoro, a orari fissi: solleciti di pagam
 - Il controllo del server segnala le stesse cose: **Avvia il controllo di sicurezza** nell'app, oppure `dart run tool/instance.dart doctor` in un terminale.
 
 **Vedi anche:** [Diagnostica](help:user.advanced.diagnostics) · [Chi fa che cosa](help:setup.before.who)
+
+### Mostrare aziende inventate ai visitatori
+
+**Destinatari:** Operatore
+
+Chi pensa di usare DesKilo vuole vedere un’azienda al lavoro prima di aprire un account. Può lasciare che chiunque guardi in aziende inventate sul suo server. I visitatori vedono ogni pagina, come proprietario o come membro, e non possono cambiare nulla.
+
+**Passaggi**
+
+1. Crei le aziende come aziende di prova, solo con persone inventate. Ogni indirizzo e-mail deve finire in `.example`, `.test` o `.invalid`, oppure in `example.com`, `example.net` o `example.org`. Il server rifiuta un’azienda che contiene un altro indirizzo e dice dove si trova.
+2. Scriva il file dello scenario. Nomina le aziende, dice in al massimo cinque lingue che cosa fa ciascuna e contiene il paese, la valuta, il fuso orario e i giorni. Parta da [questo esempio](https://github.com/fdittgen-png/deskilo/blob/master/docs/examples/island-harbour.scenario.json); [i passi per gli operatori](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#examples-for-visitors) spiegano ogni riga (in inglese).
+3. Apra **Diagnostica**, poi **Aziende**. In **Esempi per i visitatori** prema **Carica uno scenario** e scelga il file.
+4. In **A riposo** metta a riposo ogni azienda, con **Un altro motivo**. Deve chiamarsi come nel file.
+5. In **Si potrebbero mostrare** prema **Mostra ai visitatori** accanto all’azienda, legga che cosa significa e confermi.
+6. Guardi la voce dell’azienda. **Aperta ai visitatori dal** e un giorno: i visitatori entrano. **Ancora chiusa**: ha a che fare con un’azienda che non è mostrata, e una fattura la nominerebbe. Mostri anche le aziende indicate.
+
+**Da sapere**
+
+- **Togli** chiude un’azienda subito, anche per i visitatori che sono dentro. Resta a riposo e può mostrarla di nuovo.
+- Per cambiare qualcosa in un’azienda, la risvegli in **A riposo**. Così viene tolta ai visitatori. Poi la rimetta a riposo e la mostri di nuovo.
+- In **Visitatori** legge quanti sono venuti in ciascuno degli ultimi giorni. Il server non conserva alcun loro indirizzo.
+- Nelle impostazioni, **Visite degli esempi al giorno**, **Visite degli esempi per visitatore e giorno**, **Minuti che dura una visita degli esempi** e **Chiamate di visitatori servite nello stesso momento** mantengono il server veloce per le sue aziende. Con 0 visite al giorno non entra nessuno. **I motori di ricerca possono elencare gli esempi** è spento finché non lo accende.
+- Chi gestisce il server non può essere il proprietario o il membro con i cui occhi guardano i visitatori.
+- Chi ha effettuato l’accesso al suo server trova gli esempi anche in Io, in [I miei posti](app:/me/spaces).
+
+**Vedi anche:** [Diagnostica](help:user.advanced.diagnostics)
 
 ### Il registratore di attività e le visite guidate
 

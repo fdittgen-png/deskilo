@@ -411,7 +411,8 @@ List<Widget> spaceAccountTiles(BuildContext context, WidgetRef ref) {
   ];
   final exception = named.join(' · ');
   return [
-    ListTile(
+    // a visitor has no account here, and Me is closed to them
+    if (!ref.watch(lookingAroundProvider)) ListTile(
       key: const ValueKey('settings-open-me'),
       leading: const RowSign(Icons.person_outline),
       title: Text(l10n.meAccountInMe),

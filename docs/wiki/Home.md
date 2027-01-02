@@ -67,6 +67,8 @@ What the product is for and what it covers, module by module; delivery status li
 
 How one person's **Me** gathers every business they belong to, and how businesses connect (organisations of houses abroad, supplier and teacher links, the public directory), drawn from the Demo's businesses: [Me space and organisations](Me-Space-and-Organisations).
 
+How **My places** is put together, and how the example businesses of a server come to stand there: [My places and the example businesses](My-Places-and-Examples).
+
 ## Build it
 
 See [CI and automation](CI-and-Automation) for merge gates, test shards, database checks, releases, artifacts, and troubleshooting.

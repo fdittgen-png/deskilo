@@ -366,6 +366,60 @@ may read no reason: the file simply stays. An address for an upload that was mad
 - A device that worked offline: sales of the till and check-ins to a session wait on the device and are sent after waking. A
   check-in that arrives after its attendance was closed becomes a late check-in, which somebody confirms.
 
+## Examples for visitors
+
+You can let everybody look around in made-up businesses on your server: no account, every page, and nothing can be changed. A visitor
+sees a business through the eyes of its owner or of one of its members. Nothing is shown until you show it, business by business.
+
+In the app, with the second factor: **Diagnostics, Businesses, Examples for visitors**.
+
+1. **Make the businesses** as test businesses, with invented people. Every e-mail address in them, those of the sign-ins included, has to
+   end in `.example`, `.test`, `.invalid` or `.localhost`, or in `example.com`, `example.net` or `example.org`.
+2. **Write the file of the scenario** and load it with "Load a scenario". Loading a file with the same `key` again replaces the first one.
+3. **Put each business to rest** under "At rest", with "Another reason". A copy that came in with
+   `scripts/business_move.py` rests already and is offered as it is. Take it away from the visitors before `clear`.
+4. **Show it** with "Show to visitors" under "Could be shown". It is offered once a scenario names it.
+
+### The file of a scenario
+
+A scenario holds the businesses together that visitors see as one group. [island-harbour.scenario.json](../examples/island-harbour.scenario.json)
+is a whole one, with invented names. Nothing in it is tied to one country or one number of businesses. The file only describes: it makes no
+business and changes none.
+
+| Line | What it holds |
+|---|---|
+| `format`, `version` | Always `"deskilo.scenario"` and `1` |
+| `key` | A short name for the address: small letters, digits and hyphens, 2 to 40 |
+| `country`, `currency` | Two and three letters, as the businesses have them: `"DK"`, `"DKK"` |
+| `language` | The language of the data itself, two letters |
+| `time_zone` | As in `"Europe/Copenhagen"` |
+| `first_day`, `last_day` | The days the scenario runs through, as `"2027-03-01"` |
+| `name`, `about` | The words by language. English has to be there; German, French, Spanish and Italian may be |
+| `businesses` | 1 to 200, each with its `name`, exactly as the business has it, and its `about` |
+
+The whole file stays under 200,000 characters, and each text under 600.
+
+### Why a business is refused or stays closed
+
+- **An address may belong to a real person**: the message names the tables and how many entries. Wake the business,
+  change these addresses, put it to rest and show it again.
+- **It has to rest first**, **it is no test business**, **the scenario does not name it**: the message says which.
+- **It is connected with a business on another server**: such a business cannot be shown, because its records name somebody who is not
+  asked.
+- **It has no active owner with an account**, or its owner or the member runs this server: let an invented person own it.
+- **Still closed**: it is shown, but it deals with a business that is not, and a bill would name that one. Show it too; both open then.
+
+### While visitors are there
+
+- "Take away" closes a business at once, for those inside too. It stays at rest. Waking it does the same.
+- While it is shown, the invitation code of the business is one that opens nothing. Afterwards it gets a new one.
+- Files, live messages and server functions stay shut for visitors.
+- `instance.look_visits_per_day` at 0 lets nobody in and leaves everything else as it is. `instance.look_visits_per_visitor`,
+  `instance.look_visit_minutes` and `instance.look_calls_at_once` keep visitors from being felt by the other businesses.
+- The list "Visitors" counts visitors and visits by day. No address is kept.
+- Whoever is signed in to your server finds the same examples in Me, below "My places". Such a visit counts like any other.
+- `database_authority_audit` holds who loaded a scenario, and who showed or took away which business.
+
 ## Moving a business to another server
 
 > **Do not move a business with members yet.** The servers know the codes with which the people confirm who they are, but the pages on

@@ -20,6 +20,6 @@ begin
              'source', d.source, 'note', d.note,
              'value', public.setting_value(p_workspace, d.key),
              'origin', public.setting_origin(p_workspace, d.key)) order by d.group_key, d.key)
-      from public.setting_definitions d), '[]'::jsonb);
+      from public.setting_definitions d where not (public.look_call() and d.key like 'instance.%')), '[]'::jsonb);
 end;
 $function$
