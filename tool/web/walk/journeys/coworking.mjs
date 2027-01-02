@@ -141,6 +141,8 @@ async function wantTheSameSeat({ ana, ben, live, t }, first) {
   await ana.step('cancels her booking', async (app) => {
     await app.tap(SEAT + ' · ' + t('a11ySeatMine'));
     await app.tap(t('planCancelReservationButton'));
+    await app.see(SEAT + '?'); // it asks first, and its button has the same name
+    await app.tap(t('planCancelReservationButton'));
     await app.see(SEAT + ' · ' + t('a11ySeatFree'));
   });
   if (!live) await openPlan(ben, t, first, day);
