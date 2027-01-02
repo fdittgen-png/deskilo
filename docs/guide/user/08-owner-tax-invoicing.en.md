@@ -1139,7 +1139,7 @@ You open Invoicing and see what you are owed, what to do next and every customer
 
 1. Open [Invoicing](app:/invoices).
 2. Read **Owed to you**: what is **Overdue**, what is **Not yet due**, and what was **Invoiced in** and **Received in** this month.
-3. Work down **To do**: each entry says what to do, for how many, and opens it with **Review**. When nothing is left it reads **You are all caught up.**
+3. Work down **To do**: each entry says what to do, for how many, and has a button that opens it. When nothing is left it reads **You are all caught up.**
 4. Below, choose **Open**, **Overdue**, **To confirm**, **Paid** or **Credit notes**, and read the list by **Customers** or by **Invoices**. **Search** finds a customer or a number.
 5. Tap **New** for a single invoice, and **More** for **Paid and closed invoices**, **My own invoices**, **Invoice register**, **Invoice PDF template** and **How invoicing works**.
 
@@ -1177,7 +1177,7 @@ The month just ended has customers still to invoice, and you issue them in one g
 
 **Steps**
 
-1. In [Invoicing](app:/invoices), find **Invoice** and the month in **To do**, and tap **Review**.
+1. In [Invoicing](app:/invoices), find **Invoice** and the month in **To do**, and tap the button that reviews that month, for example **Review April 2027**.
 2. Read the list: every customer with something to invoice is ticked, with the amount. **All** ticks or unticks them together.
 3. A customer marked **Needs a fix** says what is missing. Tap **Fix**, complete it, and come back: the customer is read again.
 4. Tap **Issue** with the count and the amount.
@@ -1468,7 +1468,7 @@ Reminders are shared by hand in your space, and some are due.
 
 **Steps**
 
-1. In [Invoicing](app:/invoices), find **Share reminders by hand** in **To do** and tap **Review**.
+1. In [Invoicing](app:/invoices), find **Share reminders by hand** in **To do** and tap **Share reminders**.
 2. Each line names the customer, the amount and how late it is, with its level (Reminder 1, …). **Preview** shows the letter.
 3. Tap **Share** on a line and send the letter the way you choose; the button below the list shares the next one.
 4. Where the customer has an e-mail address, **Send by e-mail** sends it; a button at the end e-mails every line that has an address.
@@ -1507,7 +1507,7 @@ A payment is already on the customer's account, for example from the bank statem
 
 **Steps**
 
-1. In [Invoicing](app:/invoices), find **Match payments** in **To do** and tap **Review**, then **Match** on the customer.
+1. In [Invoicing](app:/invoices), find **Match payments** in **To do** and tap **Match payments**, then **Match** on the customer.
 2. **Payments to match** shows each payment received with the invoices it may pay; **Same amount** marks the one that fits.
 3. Tap that invoice to match it, or **Assign to invoices** to share one payment over several.
 4. In **Assign to invoices**, tick the invoices and check the amounts; the oldest is paid first. Tap **Assign to invoices** to confirm.
@@ -1543,7 +1543,7 @@ The business owes a customer money back on a credit note, and you record that it
 
 **Steps**
 
-1. In [Invoicing](app:/invoices), find **Pay out refunds** in **To do** and tap **Review**.
+1. In [Invoicing](app:/invoices), find **Pay out refunds** in **To do** and tap **Pay out refunds**.
 2. Tap the customer, then the credit note: it reads **Refund owed** and **The business owes this refund**.
 3. Tap **Pay back**, check the amount, the day and the way, then tap **Pay back**. [Pay back a credit note](help:user.money.invoices.pay-back) explains the form.
 

@@ -4920,7 +4920,7 @@ Vous venez d’un autre logiciel et voulez retrouver ici vos clients, vos fourni
 
 Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qui touche aux articles et au stock s'y trouve, et ne se règle que là. Ses pages de tous les jours sont directement sous son nom ; **Rapports** réunit la valeur du stock et le rapport de péremption, et **Paramétrage** les emplacements, les unités de manutention, les groupes d'articles et les réglages du stock.
 
-- **Stock** montre ce qui est en stock par article, variante, lot et emplacement, avec la quantité exacte. La page a deux onglets, **En stock** et **Mouvements**. **Mouvements** est le journal de chaque mouvement ; ouvrez-en un pour voir ce qui a bougé, tel que stocké et tel que saisi.
+- **Stock** montre ce qui est en stock par article, variante, lot et emplacement, avec la quantité exacte. Les livraisons d'un article sans code de lot comptent ensemble à leur emplacement. La page a deux onglets, **En stock** et **Mouvements**. **Mouvements** est le journal de chaque mouvement ; ouvrez-en un pour voir ce qui a bougé, tel que stocké et tel que saisi.
 - **Transferts** montre les marchandises en route entre deux sites ; c'est là que vous déplacez des marchandises, réceptionnez ce qui est arrivé et sortez des marchandises.
 - **Articles** est le registre des articles : les réglages de stock de chacun, ses variantes et ses articles fournisseur.
 - **Emplacements** réunit les sites, zones, étagères et bacs avec leurs adresses.
@@ -5725,7 +5725,7 @@ Vous émettez et relancez les factures de tout l'espace et voulez savoir par où
 
 1. Ouvrez [Facturation](app:/invoices).
 2. Lisez **À recevoir** : ce qui est **En retard** et ce qui est **Pas encore échu**.
-3. Avancez dans **À faire** : chaque entrée s'ouvre avec **Voir**, jusqu'à ce qu'elle indique **Tout est à jour.**
+3. Avancez dans **À faire** : chaque entrée a un bouton qui ouvre son travail, jusqu'à ce qu'elle indique **Tout est à jour.**
 4. En dessous, lisez les clients et leurs factures ; touchez **Nouvelle** pour une seule facture et **Plus** pour les autres outils.
 
 **Bon à savoir**
@@ -9972,7 +9972,7 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 
 1. Ouvrez [Facturation](app:/invoices).
 2. Lisez **À recevoir** : ce qui est **En retard**, ce qui est **Pas encore échu**, et ce qui a été **Facturé en** et **Encaissé en** ce mois-ci.
-3. Avancez dans **À faire** : chaque entrée dit quoi faire, pour combien, et s'ouvre avec **Voir**. Quand il ne reste rien, elle indique **Tout est à jour.**
+3. Avancez dans **À faire** : chaque entrée dit quoi faire, pour combien, et a un bouton qui l'ouvre. Quand il ne reste rien, elle indique **Tout est à jour.**
 4. En dessous, choisissez **Ouvertes**, **En retard**, **À confirmer**, **Payées** ou **Avoirs**, et lisez la liste par **Clients** ou par **Factures**. **Rechercher** trouve un client ou un numéro.
 5. Touchez **Nouvelle** pour une seule facture, et **Plus** pour **Factures payées et closes**, **Mes propres factures**, **Registre des factures**, **Modèle PDF des factures** et **Comment fonctionne la facturation**.
 
@@ -10002,7 +10002,7 @@ Le mois qui vient de s'achever a des clients encore à facturer, et vous les fac
 
 **Étapes**
 
-1. Dans [Facturation](app:/invoices), trouvez **Facturer** et le mois dans **À faire**, et touchez **Voir**.
+1. Dans [Facturation](app:/invoices), trouvez **Facturer** et le mois dans **À faire**, et touchez le bouton de ce mois, par exemple **Vérifier avril 2027**.
 2. Lisez la liste : chaque client qui a quelque chose à facturer est coché, avec son montant. **Tous** coche ou décoche tout ensemble.
 3. Un client marqué **À compléter** dit ce qui manque. Touchez **Compléter**, complétez, puis revenez : le client est relu.
 4. Touchez **Émettre** avec le nombre et le montant.
@@ -10271,7 +10271,7 @@ Dans votre espace, les relances se partagent à la main, et certaines sont dues.
 
 **Étapes**
 
-1. Dans [Facturation](app:/invoices), trouvez **Partager les relances à la main** dans **À faire** et touchez **Voir**.
+1. Dans [Facturation](app:/invoices), trouvez **Partager les relances à la main** dans **À faire** et touchez **Partager les relances**.
 2. Chaque ligne nomme le client, le montant et le retard, avec son niveau (Relance 1, …). **Aperçu** montre la lettre.
 3. Touchez **Partager** sur une ligne et envoyez la lettre comme vous le souhaitez ; le bouton sous la liste partage la suivante.
 4. Quand le client a une adresse e-mail, **Envoyer par e-mail** l'envoie ; un bouton à la fin envoie par e-mail chaque ligne qui a une adresse.
@@ -10302,7 +10302,7 @@ Un paiement est déjà sur le compte du client, par exemple depuis le relevé ba
 
 **Étapes**
 
-1. Dans [Facturation](app:/invoices), trouvez **Rapprocher des paiements** dans **À faire** et touchez **Voir**, puis **Rapprocher** sur le client.
+1. Dans [Facturation](app:/invoices), trouvez **Rapprocher des paiements** dans **À faire** et touchez **Rapprocher des paiements**, puis **Rapprocher** sur le client.
 2. **Paiements à rapprocher** montre chaque paiement reçu avec les factures qu'il peut payer ; **Même montant** marque celle qui correspond.
 3. Touchez cette facture pour la rapprocher, ou **Affecter aux factures** pour répartir un paiement sur plusieurs.
 4. Dans **Affecter aux factures**, cochez les factures et vérifiez les montants ; la plus ancienne est payée d'abord. Touchez **Affecter aux factures** pour confirmer.
@@ -10330,7 +10330,7 @@ L'entreprise doit de l'argent à un client sur un avoir, et vous enregistrez qu'
 
 **Étapes**
 
-1. Dans [Facturation](app:/invoices), trouvez **Rembourser les avoirs** dans **À faire** et touchez **Voir**.
+1. Dans [Facturation](app:/invoices), trouvez **Rembourser les avoirs** dans **À faire** et touchez **Rembourser les avoirs**.
 2. Touchez le client, puis l'avoir : il indique **Remboursement dû** et **L’entreprise doit ce remboursement**.
 3. Touchez **Rembourser**, vérifiez le montant, le jour et le mode, puis touchez **Rembourser**. [Rembourser un avoir au client](help:user.money.invoices.pay-back) explique le formulaire.
 
@@ -11852,7 +11852,7 @@ Le guide dit aussi si cette première réservation ou facture est vraiment possi
 
 Quand tout ce qui est nécessaire est fait, **Vérifier et ouvrir** affiche le bouton **Ouvrir**. Une entreprise de test sans côté réel devient elle-même l’entreprise réelle : DesKilo demande **Déclarer cet espace réel ?** et, après votre accord, la page dit **Cette entreprise est ouverte.** Seul le propriétaire ou un copropriétaire peut le faire.
 
-- Les données d’exemple doivent partir d’abord. Tant qu’il y en a, la page le dit et propose **Effacer les données d'exemple** à la place du bouton.
+- Les données d’exemple doivent partir d’abord. Tant qu’il y en a, la page le dit et propose **Effacer les données d'exemple** à la place du bouton. Une question vient d’abord, avec le nombre de membres, de réservations et de paiements qui partent ; les vôtres restent.
 - Une entreprise qui a eu une date choisie reste une entreprise de test. Commencez pour de vrai avec une nouvelle.
 - Dans une paire, le côté test reste un test. **Ouvrir** vous mène au côté réel, où vous choisissez dans [Déploiement](app:/deployment) ce qui est copié. Si **Déploiements** y est désactivé, touchez d’abord **Activer**.
 

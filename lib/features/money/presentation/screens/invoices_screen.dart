@@ -136,7 +136,8 @@ List<MoreEntry> _moreEntries(
       canIssue && features.contains(WorkspaceFeature.invoiceSettlement);
   final wizardOn =
       canIssue && features.contains(WorkspaceFeature.invoicingWizard);
-  // The setup guide when it is on, the workspace settings otherwise.
+  // What stands on every invoice: the identity of the business, on its own page or as the step of the setup guide
+  // for a person who may only configure.
   final setupOn =
       canIssue &&
       perms.contains(WorkspacePermission.manageConfiguration) &&
@@ -163,7 +164,11 @@ List<MoreEntry> _moreEntries(
         'invoicing-setup-guide',
         Icons.settings_outlined,
         l10n.invoicingMoreSettings,
-        () => context.push(setupOn ? '/setup' : '/workspace-settings'),
+        () => context.push(
+          perms.contains(WorkspacePermission.workspaceSettings)
+              ? Routes.legalIdentity
+              : Routes.setupStep('legal_identity'),
+        ),
       ),
     (
       'invoice-register-button',

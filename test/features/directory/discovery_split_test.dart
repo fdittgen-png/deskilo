@@ -28,6 +28,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../helpers/device_answers.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -104,6 +105,8 @@ bool _rowSelected(WidgetTester tester, String id) => tester
     .selected;
 
 void main() {
+  setUp(leaveTheFolderQuestionOpen);
+
   test('the split needs 330 px for each pane at 53:47', () {
     expect(DiscoverySplit.listFlex, 53);
     expect(DiscoverySplit.mapFlex, 47);

@@ -1134,6 +1134,10 @@
   "@attentionConfirmPayments": {
     "description": "What needs you: the line for payments customers declared, to confirm"
   },
+  "attentionCustomerKindsUnread": "Die Kunden ohne Angabe privat oder geschäftlich konnten nicht gelesen werden",
+  "@attentionCustomerKindsUnread": {
+    "description": "A row of What needs you: the customers whose kind nobody has said could not be read; a tap reads them again: attentionCustomerKindsUnread"
+  },
   "attentionDecide": "Entscheiden: {subject}",
   "@attentionDecide": {
     "description": "#2326: attentionDecide"
@@ -1233,6 +1237,15 @@
   "attentionReviewSettlements": "{count, plural, one{1 zur Prüfung zurückgehaltene Abrechnung ansehen} other{{count} zur Prüfung zurückgehaltene Abrechnungen ansehen}}",
   "@attentionReviewSettlements": {
     "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review"
+  },
+  "attentionSayCustomerKinds": "{count, plural, one{Angeben, ob 1 Kunde als Unternehmen oder als Privatperson abgerechnet wird} other{Angeben, ob {count} Kunden als Unternehmen oder als Privatperson abgerechnet werden}}",
+  "@attentionSayCustomerKinds": {
+    "description": "The line of What needs you for a French business; count is how many customers have no kind: attentionSayCustomerKinds",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "attentionSessionsWithoutTeacher": "{count, plural, one{1 Termin ist nach einer Abwesenheit ohne Lehrkraft} other{{count} Termine sind nach einer Abwesenheit ohne Lehrkraft}}",
   "attentionSetUp": "Einzurichten: {area}",
@@ -1391,9 +1404,13 @@
   "availabilityGranularity60": "1-Stunden-Slots",
   "availabilityGranularityDescription": "Halbe Tage: Buchungen umfassen den Vormittag, den Nachmittag oder den ganzen Arbeitstag — die Fenster folgen den konfigurierten Arbeitszeiten.",
   "availabilityGranularityFlexible": "Freier Zeitraum",
+  "availabilityGranularityFlexibleHint": "Freier Zeitraum: Jede Buchung hat den Beginn und das Ende, die die Person wählt.",
   "availabilityGranularityFullDay": "Nur ganze Tage",
+  "availabilityGranularityFullDayHint": "Ganze Tage: Jede Buchung umfasst den ganzen Arbeitstag.",
+  "availabilityGranularityGridHint": "Zeitraster: Buchungen beginnen und enden {minutes, plural, one{in Schritten von 1 Minute} other{in Schritten von {minutes} Minuten}}.",
   "availabilityGranularityHalfDay": "Halbe Tage (Vormittag & Nachmittag)",
   "availabilityGranularityHours": "Echte Uhrzeiten (exakt von–bis, Halb-/Ganztage als Schnellwahl)",
+  "availabilityGranularityHoursHint": "Stunden: Eine Buchung hat einen genauen Beginn und ein genaues Ende; halbe Tage und der ganze Tag bleiben wählbar.",
   "availabilityGranularityTitle": "Buchungsraster",
   "availabilityHalfBoundary": "Halbtagsgrenze",
   "availabilityHalfDayHours": "Stunden, die als halber Tag gelten",
@@ -19708,6 +19725,15 @@
   "linkedDetailsUnread": "Die eigenen Angaben des Unternehmens konnten nicht gelesen werden.",
   "linkedDetailsUse": "Deren Angaben übernehmen",
   "linkedDetailsVat": "Berechnet Umsatzsteuer",
+  "linkedDetailsWaiting": "{name} hat die Verknüpfung bestätigt, aber die Adresse steht noch nicht in Ihrem Datensatz: Das Dokument würde nur den Namen tragen. Übernehmen Sie zuerst die Angaben.",
+  "@linkedDetailsWaiting": {
+    "description": "On a document for a linked business whose record has no address; name is the business: linkedDetailsWaiting",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "linkedDetailsYours": "Ihre Angaben",
   "linkedInvoiceCreditBillMissing": "Sie korrigiert Rechnung {number}, und keine freigegebene Rechnung dieses Verkäufers hat diese Nummer. Wählen Sie die Rechnung.",
   "linkedInvoiceCreditNoBill": "Sie nennt keine Rechnung. Wählen Sie die Rechnung, die sie korrigiert.",
@@ -23326,6 +23352,31 @@
   "partyLinkIntroTeacher": "Eine Lehrkraft mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Die Verknüpfung sagt, wer die Lehrkraft ist; sie liest nichts und gewährt nichts.",
   "partyLinkShareHours": "Gehaltene Kurse und ihre Stunden mit {business} teilen",
   "partyLinksAskedTitle": "Lehrkräfte und Lieferanten",
+  "partyNumberDigits": "Diese Ziffern passen nicht zusammen. Eine davon ist wahrscheinlich vertippt.",
+  "@partyNumberDigits": {
+    "description": "Under a registration or VAT number whose check digit does not fit: partyNumberDigits"
+  },
+  "partyNumberOtherSiren": "Diese USt-IdNr. gehört zu einer anderen SIREN.",
+  "@partyNumberOtherSiren": {
+    "description": "Under a VAT number that does not hold the SIREN entered beside it: partyNumberOtherSiren"
+  },
+  "partyNumberPostalCode": "Eine französische Postleitzahl hat 5 Ziffern.",
+  "@partyNumberPostalCode": {
+    "description": "Under a French postal code of another length: partyNumberPostalCode"
+  },
+  "partyNumberSirenLength": "Eine SIREN hat 9 Ziffern, eine SIRET 14.",
+  "@partyNumberSirenLength": {
+    "description": "Under a French registration number of another length: partyNumberSirenLength"
+  },
+  "partyNumberVatForm": "Eine USt-IdNr., die mit {prefix} beginnt, hat eine andere Form. Bitte prüfen Sie sie.",
+  "@partyNumberVatForm": {
+    "description": "Under a VAT number; prefix is the country letters it starts with: partyNumberVatForm",
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
   "passesEndingClassesLeft": "{count, plural, one{Noch {count} Kurs} other{Noch {count} Kurse}}",
   "passesEndingColLeft": "Übrig",
   "passesEndingColPass": "Karte",
@@ -30709,6 +30760,9 @@
     "description": "#2362 sales tax: salesTaxWorksheetEmpty"
   },
   "sampleDataClear": "Beispieldaten löschen",
+  "sampleDataClearAsk": "Das wird in diesem Bereich gelöscht: {members, plural, one{1 Mitglied} other{{members} Mitglieder}}, {bookings, plural, one{1 Buchung} other{{bookings} Buchungen}}, {payments, plural, one{1 Zahlung} other{{payments} Zahlungen}}. Ihre eigenen Mitglieder, Buchungen und Zahlungen bleiben.",
+  "sampleDataClearTitle": "Beispieldaten löschen?",
+  "sampleDataCleared": "Die Beispieldaten sind gelöscht: {members, plural, one{1 Mitglied} other{{members} Mitglieder}}, {bookings, plural, one{1 Buchung} other{{bookings} Buchungen}}, {payments, plural, one{1 Zahlung} other{{payments} Zahlungen}}.",
   "sampleDataCounts": "Dieser Bereich enthält Beispieldaten: {members, plural, one{1 Mitglied} other{{members} Mitglieder}}, {bookings, plural, one{1 Buchung} other{{bookings} Buchungen}}, {payments, plural, one{1 Zahlung} other{{payments} Zahlungen}}.",
   "sampleDataExplain": "Füllen Sie diesen Testbereich mit einigen Beispielmitgliedern, ihren Buchungen der letzten und der kommenden zwei Wochen und einigen Zahlungen, gebildet aus Ihren eigenen Plätzen und Preisen. Es wird nichts an jemanden gesendet, und Sie können alles wieder löschen.",
   "sampleDataFill": "Mit Beispieldaten füllen",
@@ -34515,6 +34569,7 @@
   "setupPaymentsSaveFailed": "Die Zahlungshinweise konnten nicht gespeichert werden. Bitte erneut versuchen.",
   "setupPlacesCounts": "{rooms, plural, =0{keine Räume} one{1 Raum} other{{rooms} Räume}} · {desks, plural, =0{keine Tische} one{1 Tisch} other{{desks} Tische}} · {seats, plural, =0{keine Plätze} one{1 Platz} other{{seats} Plätze}}",
   "setupPlacesEmpty": "Noch keine Plätze. Zeichnen Sie Räume, Tische und Plätze im Editor oder beginnen Sie mit einer Vorlage.",
+  "setupPlacesEmptyEditor": "Noch keine Plätze. Zeichnen Sie die Räume, Tische und Sitzplätze im Editor.",
   "setupPlacesFromTemplate": "Mit einer Vorlage beginnen",
   "setupPlacesOpenEditor": "Editor öffnen",
   "setupPlacesPlanLabel": "Plan von {level}",
@@ -34593,6 +34648,7 @@
   "setupReasonStartSimple": "Weil Sie einfach beginnen möchten",
   "setupReasonTracksPurchases": "Weil Sie verfolgen, was Sie einkaufen",
   "setupReasonVatRegistered": "Weil Sie Umsatzsteuer berechnen",
+  "setupReturnClose": "Diese Leiste schließen",
   "setupRightsApplied": "Mitglieder haben diese Rechte bereits.",
   "setupRightsApplyFailed": "Die Rechte konnten nicht geändert werden. Bitte versuchen Sie es erneut.",
   "setupRightsNeedsManageRoles": "Nur wer Rollen verwaltet, kann ändern, was Mitglieder dürfen.",
@@ -38328,6 +38384,7 @@
   "systemDateResetAsk": "Diesem Betrieb wieder die echte Zeit geben? Was am gewählten Datum erstellt wurde, bleibt.",
   "systemDateRowHint": "Wählen Sie den Tag, auf dem er steht, oder kehren Sie zur echten Zeit zurück",
   "systemDateRunsOn": "Läuft von dort weiter",
+  "systemDateRunsOnActive": "An: Die Zeit läuft ab dem gesetzten Datum normal weiter.",
   "systemDateRunsOnHint": "Aus: Die Zeit steht still, bis Sie sie ändern.",
   "systemDateSecondHour": "Das zweite Mal",
   "systemDateStop": "Nach diesem Tag anhalten",

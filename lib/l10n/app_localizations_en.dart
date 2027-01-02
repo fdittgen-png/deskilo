@@ -2538,6 +2538,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get attentionCustomerKindsUnread =>
+      'The customers without a stated kind could not be read';
+
+  @override
   String attentionDecide(String subject) {
     return 'Decide: $subject';
   }
@@ -2925,6 +2929,18 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Look at $count settlement reports kept for review',
       one: 'Look at 1 settlement report kept for review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attentionSayCustomerKinds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Say whether $count customers are billed as a business or as a person',
+      one: 'Say whether 1 customer is billed as a business or as a person',
     );
     return '$_temp0';
   }
@@ -3434,7 +3450,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get availabilityGranularityFlexible => 'Free time period';
 
   @override
+  String get availabilityGranularityFlexibleHint =>
+      'Free time range: each booking has the start and the end the person chooses.';
+
+  @override
   String get availabilityGranularityFullDay => 'Full days only';
+
+  @override
+  String get availabilityGranularityFullDayHint =>
+      'Full days: each booking covers the whole working day.';
+
+  @override
+  String availabilityGranularityGridHint(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'on a step of $minutes minutes',
+      one: 'on a step of 1 minute',
+    );
+    return 'Time grid: bookings start and end $_temp0.';
+  }
 
   @override
   String get availabilityGranularityHalfDay =>
@@ -3443,6 +3478,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get availabilityGranularityHours =>
       'Real hours (exact from–to, half/full days as shortcuts)';
+
+  @override
+  String get availabilityGranularityHoursHint =>
+      'Hours: a booking has an exact start and end; the half days and the full day can still be chosen.';
 
   @override
   String get availabilityGranularityTitle => 'Booking granularity';
@@ -38036,6 +38075,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkedDetailsVat => 'Charges VAT';
 
   @override
+  String linkedDetailsWaiting(String name) {
+    return '$name has confirmed the link, but its address is not in your record yet: the document would carry the name only. Take its details over first.';
+  }
+
+  @override
   String get linkedDetailsYours => 'Yours';
 
   @override
@@ -47003,6 +47047,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyLinksAskedTitle => 'Teachers and suppliers';
+
+  @override
+  String get partyNumberDigits =>
+      'These digits do not fit together. One of them is probably mistyped.';
+
+  @override
+  String get partyNumberOtherSiren =>
+      'This VAT number belongs to another SIREN.';
+
+  @override
+  String get partyNumberPostalCode => 'A French postal code has 5 digits.';
+
+  @override
+  String get partyNumberSirenLength => 'A SIREN has 9 digits, a SIRET has 14.';
+
+  @override
+  String partyNumberVatForm(String prefix) {
+    return 'A VAT number that starts with $prefix has another form. Please check it.';
+  }
 
   @override
   String passesEndingClassesLeft(int count) {
@@ -61961,6 +62024,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sampleDataClear => 'Clear sample data';
 
   @override
+  String sampleDataClearAsk(int members, int bookings, int payments) {
+    String _temp0 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members members',
+      one: '1 member',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: '$bookings bookings',
+      one: '1 booking',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      payments,
+      locale: localeName,
+      other: '$payments payments',
+      one: '1 payment',
+    );
+    return 'This erases from this space: $_temp0, $_temp1, $_temp2. Your own members, bookings and payments stay.';
+  }
+
+  @override
+  String get sampleDataClearTitle => 'Erase the sample data?';
+
+  @override
+  String sampleDataCleared(int members, int bookings, int payments) {
+    String _temp0 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members members',
+      one: '1 member',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: '$bookings bookings',
+      one: '1 booking',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      payments,
+      locale: localeName,
+      other: '$payments payments',
+      one: '1 payment',
+    );
+    return 'The sample data is erased: $_temp0, $_temp1, $_temp2.';
+  }
+
+  @override
   String sampleDataCounts(int members, int bookings, int payments) {
     String _temp0 = intl.Intl.pluralLogic(
       members,
@@ -70727,6 +70839,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'No places yet. Draw the rooms, desks and seats in the editor, or start from a template.';
 
   @override
+  String get setupPlacesEmptyEditor =>
+      'No places yet. Draw the rooms, desks and seats in the editor.';
+
+  @override
   String get setupPlacesFromTemplate => 'Start from a template';
 
   @override
@@ -71004,6 +71120,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupReasonVatRegistered => 'Because you charge VAT';
+
+  @override
+  String get setupReturnClose => 'Close this bar';
 
   @override
   String get setupRightsApplied => 'Members already hold these rights.';
@@ -78050,6 +78169,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get systemDateRunsOn => 'Runs on from there';
+
+  @override
+  String get systemDateRunsOnActive =>
+      'On: the time runs on at normal speed from the date you set.';
 
   @override
   String get systemDateRunsOnHint =>

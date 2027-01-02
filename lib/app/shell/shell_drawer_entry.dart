@@ -18,6 +18,7 @@ class DrawerEntry {
     this.route,
     this.tabs = const [],
     this.words,
+    this._address,
   });
   final String key;
   final IconData icon;
@@ -25,6 +26,12 @@ class DrawerEntry {
   final VoidCallback onTap;
   final bool selected;
   final String? route;
+
+  /// The address of an entry that has no [route] to be current on: a section of a page, a tab.
+  final String? _address;
+
+  /// Where the entry leads, for a link to it; null where it has no address.
+  String? get address => _address ?? route;
 
   /// The tabs of this page that have an address of their own. The menu does not list them; the search finds them by
   /// name, under the same rights as the entry.

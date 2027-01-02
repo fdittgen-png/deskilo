@@ -55,12 +55,42 @@ const _orderWriteAccess = RouteAccess(
 /// What the business pays its suppliers again and again, each cost at its own address.
 GoRoute _recurringCostRoute(RouteEnv env) => GoRoute(
   path: Routes.moneyRecurringCosts,
+  onExit: leaveRecord,
   redirect: env.guard(_recurringCostAccess),
   builder: (context, state) => const RecurringCostsScreen(),
   routes: [
     GoRoute(
       path: ':id',
+      onExit: leaveRecord,
       pageBuilder: (context, state) => recordPage(context, state, (id) => RecurringCostRecord(costId: id)),
+    ),
+  ],
+);
+
+/// The suppliers as a screen: list, search, and each supplier at an address of its own.
+GoRoute _suppliersRoute(RouteEnv env) => GoRoute(
+  path: '/money/suppliers',
+  onExit: leaveRecord,
+  redirect: env.guard(RouteAccess.sharedBy(supplierFeatures, to: '/money')),
+  builder: (context, state) => const SuppliersScreen(),
+  // #3615 — a supplier's address: beside the table on a large window,
+  // their payables as a page otherwise.
+  routes: [
+    GoRoute(
+      path: ':id',
+      onExit: leaveRecord,
+      pageBuilder: (context, state) => recordPage(
+        context,
+        state,
+        (id) => Consumer(
+          builder: (context, ref, _) => SupplierRecord(
+            workspaceId:
+                ref.watch(currentWorkspaceProvider).value?.id ?? '',
+            supplierId: id,
+            held: MoneyViewData.purchasePermissionNames(ref),
+          ),
+        ),
+      ),
     ),
   ],
 );
@@ -77,6 +107,7 @@ List<RouteBase> purchaseRoutes(RouteEnv env) {
     // #2577 — the purchase side on its own page.
     GoRoute(
       path: '/money/purchases',
+      onExit: leaveRecord,
       redirect: env.guard(
         const RouteAccess(features: [WorkspaceFeature.purchases], to: '/money'),
       ),
@@ -86,6 +117,7 @@ List<RouteBase> purchaseRoutes(RouteEnv env) {
       routes: [
         GoRoute(
           path: 'doc/:id',
+          onExit: leaveRecord,
           pageBuilder: (context, state) => recordPage(
             context,
             state,
@@ -128,31 +160,7 @@ List<RouteBase> purchaseRoutes(RouteEnv env) {
     ),
     // The money master data a desk sells or files under (#4718 Master data).
     ..._moneyMasterDataRoutes(env),
-    // #3070 — the suppliers as a screen: list, search, a deep link.
-    GoRoute(
-      path: '/money/suppliers',
-      redirect: env.guard(RouteAccess.sharedBy(supplierFeatures, to: '/money')),
-      builder: (context, state) => const SuppliersScreen(),
-      // #3615 — a supplier's address: beside the table on a large window,
-      // their payables as a page otherwise.
-      routes: [
-        GoRoute(
-          path: ':id',
-          pageBuilder: (context, state) => recordPage(
-            context,
-            state,
-            (id) => Consumer(
-              builder: (context, ref, _) => SupplierRecord(
-                workspaceId:
-                    ref.watch(currentWorkspaceProvider).value?.id ?? '',
-                supplierId: id,
-                held: MoneyViewData.purchasePermissionNames(ref),
-              ),
-            ),
-          ),
-        ),
-      ],
-    ),
+    _suppliersRoute(env),
     // what the business owes its freelance teachers, by month, and one supplier's statement
     GoRoute(
       path: Routes.moneyFeeStatements,
@@ -174,6 +182,7 @@ List<RouteBase> purchaseRoutes(RouteEnv env) {
     // #3307 — the space's orders to its suppliers.
     GoRoute(
       path: '/money/purchase-orders',
+      onExit: leaveRecord,
       redirect: env.guard(
         const RouteAccess(
           features: [
@@ -201,6 +210,7 @@ List<RouteBase> purchaseRoutes(RouteEnv env) {
         // keeps `new` from being read as an order.
         GoRoute(
           path: 'order/:id',
+          onExit: leaveRecord,
           pageBuilder: (context, state) => recordPage(
             context,
             state,

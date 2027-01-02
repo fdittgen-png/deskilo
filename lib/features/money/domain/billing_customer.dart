@@ -203,6 +203,16 @@ class BillingParty {
       nameOnInvoice(firstName: draft.firstName, lastName: draft.lastName, company: draft.company);
 }
 
+/// Those of [customers] who can still be billed and of whom nobody has said whether they buy as a consumer or as a
+/// professional. None while [usualKind], what the legal identity states for every customer, says it.
+List<BillingParty> customersWithoutKind(List<BillingParty> customers, {required String usualKind}) =>
+    CustomerCapacity.fromWire(usualKind) != null
+    ? const []
+    : [
+        for (final c in customers)
+          if (c.capacity == null && c.keepsRecord && !c.archived && !c.oneTime) c,
+      ];
+
 /// A problem a form shows under its own field.
 enum BillingPartyProblem {
   nameMissing,

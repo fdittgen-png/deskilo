@@ -342,8 +342,8 @@ void main() {
     expect(_card(tester), (
       owed: beforeMatch.owed - transfer,
       invoiced: beforeMatch.invoiced,
-      received: beforeMatch.received,
-    ), reason: 'owed falls by what was matched; it was already received');
+      received: beforeMatch.received + transfer,
+    ), reason: 'owed falls by what was matched, and the month has received it: a payment counts on the day of its match');
 
     // Pay out the credit note: Review, the customer, the credit note, Pay
     // back, Pay back in the form.

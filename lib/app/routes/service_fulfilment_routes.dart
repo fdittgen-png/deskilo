@@ -21,11 +21,13 @@ List<RouteBase> serviceFulfilmentRoutes(RouteEnv env) {
   return [
     GoRoute(
       path: '/money/engagements',
+      onExit: leaveRecord,
       redirect: guard,
       builder: (context, state) => const ServiceFulfilmentsScreen(),
       routes: [
         GoRoute(
           path: ':id',
+          onExit: leaveRecord,
           redirect: guard,
           pageBuilder: (context, state) => recordPage(context, state, (id) => ServiceFulfilmentScreen(fulfilmentId: id)),
         ),

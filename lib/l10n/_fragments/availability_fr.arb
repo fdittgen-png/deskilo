@@ -104,5 +104,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "availabilityGranularityFlexibleHint": "Plage horaire libre : chaque réservation a le début et la fin que la personne choisit.",
+  "availabilityGranularityGridHint": "Grille horaire : les réservations commencent et finissent {minutes, plural, one{par pas de {minutes} minute} other{par pas de {minutes} minutes}}.",
+  "availabilityGranularityFullDayHint": "Journées entières : chaque réservation couvre toute la journée de travail.",
+  "availabilityGranularityHoursHint": "Heures : une réservation a un début et une fin précis ; les demi-journées et la journée entière restent possibles."
 }

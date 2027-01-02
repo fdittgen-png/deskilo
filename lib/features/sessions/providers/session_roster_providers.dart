@@ -3,6 +3,7 @@
 // #3635 (studio S6) -- the roster port, its commands, and what the roster pages read: the sessions of a day and the people
 // of one session. The Demo overrides the port. #5255 -- the substitute requests beside it.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../../core/trace/trace_logger.dart';
@@ -165,3 +166,7 @@ final sessionRosterProvider = FutureProvider.autoDispose
       },
       name: 'sessionRosterProvider',
     );
+
+/// Reads again, through [invalidate], who is in a class: the rosters, and the list of the day that counts the same people.
+void refreshRosters(void Function(ProviderOrFamily provider) invalidate) =>
+    <ProviderOrFamily>[sessionRosterProvider, rosterDayProvider].forEach(invalidate);
