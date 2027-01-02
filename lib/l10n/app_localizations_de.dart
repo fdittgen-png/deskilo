@@ -89045,6 +89045,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Noch keine Adresse. Der Inhaber trägt sie unter Rechtliche Identität ein.';
 
   @override
+  String workspaceCodeChangeEnds(String code) {
+    return 'Jeder gedruckte QR-Code und jede bisher gesendete Nachricht mit der ID $code funktioniert dann nicht mehr. Persönliche Einladungen funktionieren weiter.';
+  }
+
+  @override
   String get workspaceCodeCopied => 'Kopiert';
 
   @override

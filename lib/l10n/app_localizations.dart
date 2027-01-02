@@ -132295,6 +132295,12 @@ abstract class AppLocalizations {
   /// **'No address yet. The owner enters it under Legal identity.'**
   String get workspaceAddressMissing;
 
+  /// Question before the ID of the workspace is changed: what stops working. {code} is the present ID, never a count.
+  ///
+  /// In en, this message translates to:
+  /// **'Every printed QR code and every message sent so far with the ID {code} stops working. Personal invitations keep working.'**
+  String workspaceCodeChangeEnds(String code);
+
   /// Shown as the text in workspace code screen (workspace), and 1 other place.
   ///
   /// In en, this message translates to:

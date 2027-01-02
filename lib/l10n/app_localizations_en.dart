@@ -88131,6 +88131,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'No address yet. The owner enters it under Legal identity.';
 
   @override
+  String workspaceCodeChangeEnds(String code) {
+    return 'Every printed QR code and every message sent so far with the ID $code stops working. Personal invitations keep working.';
+  }
+
+  @override
   String get workspaceCodeCopied => 'Copied';
 
   @override

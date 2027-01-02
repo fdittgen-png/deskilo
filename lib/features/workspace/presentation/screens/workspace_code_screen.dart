@@ -20,6 +20,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/qr_png.dart';
@@ -72,10 +73,12 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
     });
   }
 
+  /// Changes the ID of the business, after the question what that ends.
   Future<void> _editCode(BuildContext context) async {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
+    if (!await _confirmCodeChange(context, workspace.inviteCode) || !context.mounted) return;
     final controller = TextEditingController(text: workspace.inviteCode);
     final code = await showAppDialog<String>(
       context: context,
@@ -186,6 +189,20 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
     return Scaffold(
       appBar: pageBar(context,
         title: l10n.workspaceCodeTitle,
+        actions: [
+          // it ends what is printed and sent, so it stands apart from what people come here for
+          if (!isAdminInvite && payload != null)
+            PageMoreMenu(
+              key: const ValueKey('workspace-code-more'),
+              entries: [
+                PageMoreEntry(
+                  key: const ValueKey('workspace-code-edit'),
+                  label: l10n.workspaceCodeEdit,
+                  onSelected: () => unawaited(_editCode(context)),
+                ),
+              ],
+            ),
+        ],
       ),
       body: Center(
         child: SingleChildScrollView(
@@ -265,38 +282,15 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: AppSpacing.lg),
-              // #4879 -- the two buttons wrap on a phone instead of running past its edge
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: AppSpacing.md,
-                runSpacing: AppSpacing.sm,
-                children: [
-                  OutlinedButton.icon(
-                    key: const ValueKey('workspace-code-copied'),
-                    onPressed: () async {
-                      await Clipboard.setData(ClipboardData(text: code));
-                      if (!context.mounted) return;
-                      AppSnack.success(
-                        context,
-                        l10n.workspaceCodeCopied,
-                      );
-                    },
-                    icon: const Icon(Icons.copy),
-                    label: Text(
-                      l10n.workspaceCodeCopy,
-                    ),
-                  ),
-                  if (!isAdminInvite) ...[
-                    FilledButton.icon(
-                      key: const ValueKey('workspace-code-edit'),
-                      onPressed: () => _editCode(context),
-                      icon: const Icon(Icons.edit),
-                      label: Text(
-                        l10n.workspaceCodeEdit,
-                      ),
-                    ),
-                  ],
-                ],
+              OutlinedButton.icon(
+                key: const ValueKey('workspace-code-copied'),
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: code));
+                  if (!context.mounted) return;
+                  AppSnack.success(context, l10n.workspaceCodeCopied);
+                },
+                icon: const Icon(Icons.copy),
+                label: Text(l10n.workspaceCodeCopy),
               ),
               const SizedBox(height: AppSpacing.md),
               _ShareImageButton(demo: demo, onPressed: () => _sharePng(context, code, payload)), // recorder-key-exempt: its button carries workspace-code-share-png
@@ -316,7 +310,7 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
               // Personal invitation (0049): a ready-made explanation of
               // download → account → join, over WhatsApp, SMS, or any
               // share target, in the invitee's language.
-              FilledButton.tonalIcon(
+              FilledButton.icon(
                 key: const ValueKey('invite-someone'),
                 onPressed: () => showInviteSheet(
                   context,
@@ -342,6 +336,33 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
     );
   }
 }
+
+/// Asks before the ID [code] of the business is changed, naming what stops working with it; false when it stays.
+Future<bool> _confirmCodeChange(BuildContext context, String code) async =>
+    await showAppDialog<bool>(
+      context: context,
+      builder: (dialog) {
+        final l10n = dialog.l10n;
+        return AlertDialog(
+          scrollable: true,
+          title: Text(l10n.workspaceCodeEdit),
+          content: Text(l10n.workspaceCodeChangeEnds(code)),
+          actions: [
+            TextButton(
+              key: const ValueKey('workspace-code-change-cancel'),
+              onPressed: () => Navigator.of(dialog).pop(false),
+              child: Text(l10n.commonCancel),
+            ),
+            FilledButton(
+              key: const ValueKey('workspace-code-change-go'),
+              onPressed: () => Navigator.of(dialog).pop(true),
+              child: Text(l10n.workspaceCodeEdit),
+            ),
+          ],
+        );
+      },
+    ) ??
+    false;
 
 /// #4879 -- the code's QR code; in the Demo, whose code exists nowhere else, a sentence in its place: no QR code names
 /// a server with it.

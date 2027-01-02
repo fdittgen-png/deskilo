@@ -494,5 +494,6 @@
   "@paymentInstructionsSaved": {
     "description": "#4646 the payment instructions page: its Save done; the confirmation names what was saved"
   },
-  "workspaceCodeDemoNoQr": "Dans la démo, ce code ne fait rejoindre personne. Votre propre espace montre le code QR que vos coworkers scannent."
+  "workspaceCodeDemoNoQr": "Dans la démo, ce code ne fait rejoindre personne. Votre propre espace montre le code QR que vos coworkers scannent.",
+  "workspaceCodeChangeEnds": "Chaque QR code imprimé et chaque message déjà envoyé avec l'ID {code} cesse de fonctionner. Les invitations personnelles restent valables."
 }

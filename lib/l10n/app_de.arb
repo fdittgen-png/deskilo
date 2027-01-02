@@ -43034,6 +43034,7 @@
   "workbookWide": "Catalogs, RolePermissions, Validations und Fields zeigen einen Wert, wo die Vorlage ihn festlegt, sonst seinen Zustand",
   "workspaceAddressLabel": "Adresse des Workspace",
   "workspaceAddressMissing": "Noch keine Adresse. Der Inhaber trägt sie unter Rechtliche Identität ein.",
+  "workspaceCodeChangeEnds": "Jeder gedruckte QR-Code und jede bisher gesendete Nachricht mit der ID {code} funktioniert dann nicht mehr. Persönliche Einladungen funktionieren weiter.",
   "workspaceCodeCopied": "Kopiert",
   "workspaceCodeCopy": "ID kopieren",
   "workspaceCodeDemoNoQr": "In der Demo tritt mit diesem Code niemand bei. Ihr eigener Bereich zeigt den QR-Code, den Ihre Coworker scannen.",

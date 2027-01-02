@@ -88897,6 +88897,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ancora nessun indirizzo. Il proprietario lo inserisce in Identità legale.';
 
   @override
+  String workspaceCodeChangeEnds(String code) {
+    return 'Ogni codice QR stampato e ogni messaggio già inviato con l\'ID $code smette di funzionare. Gli inviti personali restano validi.';
+  }
+
+  @override
   String get workspaceCodeCopied => 'Copiato';
 
   @override
